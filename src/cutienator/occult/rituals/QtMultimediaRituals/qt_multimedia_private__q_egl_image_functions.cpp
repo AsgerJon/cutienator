@@ -49,3 +49,38 @@ void ritual_ZN19QtMultimediaPrivate18QEglImageFunctionsD1Ev(
 }
 
 #endif  // QT_CONFIG(linux_dmabuf)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(linux_dmabuf)
+
+//  QtMultimediaPrivate::QEglImageFunctions::QEglImageFunctions(const
+//      QtMultimediaPrivate::QEglImageFunctions &other)
+extern "C" Q_DECL_EXPORT
+QtMultimediaPrivate::QEglImageFunctions *ritual_ZN19QtMultimediaPrivate18QEglImageFunctionsC1ERKS0_(
+    const QtMultimediaPrivate::QEglImageFunctions *other) {
+  return new QtMultimediaPrivate::QEglImageFunctions(*other);
+}
+
+//  reads the data member PFNGLEGLIMAGETARGETTEXTURE2DOESPROC
+//      QtMultimediaPrivate::QEglImageFunctions::m_glEGLImageTargetTexture2DO
+//      ES
+extern "C" Q_DECL_EXPORT
+void *ritual_get_19QtMultimediaPrivate18QEglImageFunctions30m_glEGLImageTargetTexture2DOES(
+    QtMultimediaPrivate::QEglImageFunctions *self) {
+  return reinterpret_cast<void *>(self->m_glEGLImageTargetTexture2DOES);
+}
+
+//  writes the data member PFNGLEGLIMAGETARGETTEXTURE2DOESPROC
+//      QtMultimediaPrivate::QEglImageFunctions::m_glEGLImageTargetTexture2DO
+//      ES
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtMultimediaPrivate18QEglImageFunctions30m_glEGLImageTargetTexture2DOES(
+    QtMultimediaPrivate::QEglImageFunctions *self,
+    void *value) {
+  self->m_glEGLImageTargetTexture2DOES = reinterpret_cast<PFNGLEGLIMAGETARGETTEXTURE2DOESPROC>(value);
+}
+
+#endif  // QT_CONFIG(linux_dmabuf)

@@ -113,6 +113,48 @@
     ],
     "ritual_drop_QWebSocketServerPrivate__QList_QWebSocketProtocol_Version": [
       "nothing", "address"
+    ],
+    "ritual_get_23QWebSocketServerPrivate12m_pTcpServer": [
+      "address", "address"
+    ],
+    "ritual_set_23QWebSocketServerPrivate12m_pTcpServer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QWebSocketServerPrivate12m_serverName": ["text", "address"],
+    "ritual_set_23QWebSocketServerPrivate12m_serverName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QWebSocketServerPrivate12m_secureMode": ["int", "address"],
+    "ritual_set_23QWebSocketServerPrivate12m_secureMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QWebSocketServerPrivate23m_supportedSubprotocols": [
+      "address", "address"
+    ],
+    "ritual_set_23QWebSocketServerPrivate23m_supportedSubprotocols": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QWebSocketServerPrivate7m_error": ["int", "address"],
+    "ritual_set_23QWebSocketServerPrivate7m_error": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QWebSocketServerPrivate13m_errorString": [
+      "text", "address"
+    ],
+    "ritual_set_23QWebSocketServerPrivate13m_errorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QWebSocketServerPrivate23m_maxPendingConnections": [
+      "int", "address"
+    ],
+    "ritual_set_23QWebSocketServerPrivate23m_maxPendingConnections": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QWebSocketServerPrivate18m_handshakeTimeout": [
+      "int", "address"
+    ],
+    "ritual_set_23QWebSocketServerPrivate18m_handshakeTimeout": [
+      "nothing", "address", "int"
     ]
   }
 }

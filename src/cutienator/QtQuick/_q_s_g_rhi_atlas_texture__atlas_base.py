@@ -16,9 +16,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from . import QSGRhiAtlasTexture
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -54,6 +56,9 @@ class AtlasBase(QObject):
   'commitTextureOperations', 'remove', 'renderContext', 'rhi', 'texture',
   'size', 'generateTexture', 'enqueueTextureUpload'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QSGRhiAtlasTexture::AtlasBase that Python can read
+  are attributes, 7 in all: 'm_rc', 'm_rhi', 'm_allocator', 'm_texture',
+  'm_size', 'm_pending_uploads', 'm_allocated'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -134,12 +139,122 @@ class AtlasBase(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGRhiAtlasTexture::AtlasBase, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_rc = Field()
+  m_rhi = Field()
+  m_allocator = Field()
+  m_texture = Field()
+  m_size = Field()
+  m_pending_uploads = Field()
+  m_allocated = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rc.GET
+  def _getM_rc(self) -> Optional[QSGDefaultRenderContext]:
+    """
+    Reads Qt's data member 'QSGDefaultRenderContext *
+    QSGRhiAtlasTexture::AtlasBase::m_rc'.
+    """
+    #  reads the data member QSGDefaultRenderContext *
+    #      QSGRhiAtlasTexture::AtlasBase::m_rc
+    address = self.uglySide.call(
+        'ritual_get_18QSGRhiAtlasTexture9AtlasBase4m_rc',
+    )
+    from . import QSGDefaultRenderContext
+    return QSGDefaultRenderContext._cuteAt(address)
+
+  @m_rhi.GET
+  def _getM_rhi(self) -> Optional[QRhi]:
+    """
+    Reads Qt's data member 'QRhi * QSGRhiAtlasTexture::AtlasBase::m_rhi'.
+    """
+    #  reads the data member QRhi * QSGRhiAtlasTexture::AtlasBase::m_rhi
+    address = self.uglySide.call(
+        'ritual_get_18QSGRhiAtlasTexture9AtlasBase5m_rhi',
+    )
+    from ..QtGui import QRhi
+    return QRhi._cuteAt(address)
+
+  @m_allocator.GET
+  def _getM_allocator(self) -> QSGAreaAllocator:
+    """
+    Reads Qt's data member 'QSGAreaAllocator
+    QSGRhiAtlasTexture::AtlasBase::m_allocator' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSGRhiAtlasTexture::AtlasBase. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSGAreaAllocator
+    #      QSGRhiAtlasTexture::AtlasBase::m_allocator
+    address = self.uglySide.call(
+        'ritual_get_18QSGRhiAtlasTexture9AtlasBase11m_allocator',
+    )
+    from . import QSGAreaAllocator
+    return QSGAreaAllocator._cuteInside(address, self)
+
+  @m_texture.GET
+  def _getM_texture(self) -> Optional[QRhiTexture]:
+    """
+    Reads Qt's data member 'QRhiTexture *
+    QSGRhiAtlasTexture::AtlasBase::m_texture'.
+    """
+    #  reads the data member QRhiTexture *
+    #      QSGRhiAtlasTexture::AtlasBase::m_texture
+    address = self.uglySide.call(
+        'ritual_get_18QSGRhiAtlasTexture9AtlasBase9m_texture',
+    )
+    from ..QtGui import QRhiTexture
+    return QRhiTexture._cuteAt(address)
+
+  @m_size.GET
+  def _getM_size(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QSGRhiAtlasTexture::AtlasBase::m_size' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGRhiAtlasTexture::AtlasBase. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QSize QSGRhiAtlasTexture::AtlasBase::m_size
+    address = self.uglySide.call(
+        'ritual_get_18QSGRhiAtlasTexture9AtlasBase6m_size',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_pending_uploads.GET
+  def _getM_pending_uploads(self) -> QList[QSGRhiAtlasTexture.TextureBase]:
+    """
+    Reads Qt's data member 'QList<QSGRhiAtlasTexture::TextureBase *>
+    QSGRhiAtlasTexture::AtlasBase::m_pending_uploads' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSGRhiAtlasTexture::AtlasBase. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<TextureBase *>
+    #      QSGRhiAtlasTexture::AtlasBase::m_pending_uploads
+    address = self.uglySide.call(
+        'ritual_get_18QSGRhiAtlasTexture9AtlasBase17m_pending_uploads',
+    )
+    return QList[QSGRhiAtlasTexture.TextureBase]._cuteInside(address, self)
+
+  @m_allocated.GET
+  def _getM_allocated(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGRhiAtlasTexture::AtlasBase::m_allocated'.
+    """
+    #  reads the data member bool QSGRhiAtlasTexture::AtlasBase::m_allocated
+    return self.uglySide.call(
+        'ritual_get_18QSGRhiAtlasTexture9AtlasBase11m_allocated',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -251,6 +366,123 @@ class AtlasBase(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rc.SET
+  def _setM_rc(self, value: QSGDefaultRenderContext) -> None:
+    """
+    Writes Qt's data member 'QSGDefaultRenderContext *
+    QSGRhiAtlasTexture::AtlasBase::m_rc'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSGDefaultRenderContext
+    if not isinstance(value, (QSGDefaultRenderContext, NoneType)):
+      raise TypeException('m_rc', value, QSGDefaultRenderContext, NoneType)
+    #  writes the data member QSGDefaultRenderContext *
+    #      QSGRhiAtlasTexture::AtlasBase::m_rc
+    self.uglySide.call(
+        'ritual_set_18QSGRhiAtlasTexture9AtlasBase4m_rc',
+        self._addressOf(value),
+    )
+
+  @m_rhi.SET
+  def _setM_rhi(self, value: QRhi) -> None:
+    """
+    Writes Qt's data member 'QRhi * QSGRhiAtlasTexture::AtlasBase::m_rhi'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhi
+    if not isinstance(value, (QRhi, NoneType)):
+      raise TypeException('m_rhi', value, QRhi, NoneType)
+    #  writes the data member QRhi * QSGRhiAtlasTexture::AtlasBase::m_rhi
+    self.uglySide.call(
+        'ritual_set_18QSGRhiAtlasTexture9AtlasBase5m_rhi',
+        self._addressOf(value),
+    )
+
+  @m_allocator.SET
+  def _setM_allocator(self, value: QSGAreaAllocator) -> None:
+    """
+    Writes Qt's data member 'QSGAreaAllocator
+    QSGRhiAtlasTexture::AtlasBase::m_allocator'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSGAreaAllocator
+    if not isinstance(value, QSGAreaAllocator):
+      raise TypeException('m_allocator', value, QSGAreaAllocator)
+    #  writes the data member QSGAreaAllocator
+    #      QSGRhiAtlasTexture::AtlasBase::m_allocator
+    self.uglySide.call(
+        'ritual_set_18QSGRhiAtlasTexture9AtlasBase11m_allocator',
+        self._valueOf(value),
+    )
+
+  @m_texture.SET
+  def _setM_texture(self, value: QRhiTexture) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture *
+    QSGRhiAtlasTexture::AtlasBase::m_texture'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiTexture
+    if not isinstance(value, (QRhiTexture, NoneType)):
+      raise TypeException('m_texture', value, QRhiTexture, NoneType)
+    #  writes the data member QRhiTexture *
+    #      QSGRhiAtlasTexture::AtlasBase::m_texture
+    self.uglySide.call(
+        'ritual_set_18QSGRhiAtlasTexture9AtlasBase9m_texture',
+        self._addressOf(value),
+    )
+
+  @m_size.SET
+  def _setM_size(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QSGRhiAtlasTexture::AtlasBase::m_size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_size', value, QSize)
+    #  writes the data member QSize QSGRhiAtlasTexture::AtlasBase::m_size
+    self.uglySide.call(
+        'ritual_set_18QSGRhiAtlasTexture9AtlasBase6m_size',
+        self._valueOf(value),
+    )
+
+  @m_pending_uploads.SET
+  def _setM_pending_uploads(
+      self,
+      value: QList[QSGRhiAtlasTexture.TextureBase],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QSGRhiAtlasTexture::TextureBase *>
+    QSGRhiAtlasTexture::AtlasBase::m_pending_uploads'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QSGRhiAtlasTexture.TextureBase](value)
+    if not isinstance(value, QList[QSGRhiAtlasTexture.TextureBase]):
+      raise TypeException(
+          'm_pending_uploads', value, QList[QSGRhiAtlasTexture.TextureBase])
+    #  writes the data member QList<TextureBase *>
+    #      QSGRhiAtlasTexture::AtlasBase::m_pending_uploads
+    self.uglySide.call(
+        'ritual_set_18QSGRhiAtlasTexture9AtlasBase17m_pending_uploads',
+        self._valueOf(value),
+    )
+
+  @m_allocated.SET
+  def _setM_allocated(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSGRhiAtlasTexture::AtlasBase::m_allocated'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_allocated', value, bool)
+    #  writes the data member bool QSGRhiAtlasTexture::AtlasBase::m_allocated
+    self.uglySide.call(
+        'ritual_set_18QSGRhiAtlasTexture9AtlasBase11m_allocated', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

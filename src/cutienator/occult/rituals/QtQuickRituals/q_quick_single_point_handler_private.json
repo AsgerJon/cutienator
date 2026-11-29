@@ -23,6 +23,18 @@
     ],
     "ritual_take_QQuickSinglePointHandlerPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_31QQuickSinglePointHandlerPrivate9pointInfo": [
+      "address", "address"
+    ],
+    "ritual_set_31QQuickSinglePointHandlerPrivate9pointInfo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QQuickSinglePointHandlerPrivate22ignoreAdditionalPoints": [
+      "bool", "address"
+    ],
+    "ritual_set_31QQuickSinglePointHandlerPrivate22ignoreAdditionalPoints": [
+      "nothing", "address", "bool"
     ]
   }
 }

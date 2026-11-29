@@ -24,6 +24,15 @@
     ],
     "ritual_ZN14QObjectPrivate18TaggedSignalVectorD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN14QObjectPrivate18TaggedSignalVectorC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_14QObjectPrivate18TaggedSignalVector1c": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_14QObjectPrivate18TaggedSignalVector1c": [
+      "nothing", "address", "unsigned long long"
     ]
   }
 }

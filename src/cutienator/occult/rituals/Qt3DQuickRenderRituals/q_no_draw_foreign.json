@@ -8,6 +8,8 @@
     "ritual_ZN14QNoDrawForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN14QNoDrawForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN14QNoDrawForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN14QNoDrawForeignC1Ev": ["address"],
+    "ritual_ZN14QNoDrawForeignC1ERKS_": ["address", "address"]
   }
 }

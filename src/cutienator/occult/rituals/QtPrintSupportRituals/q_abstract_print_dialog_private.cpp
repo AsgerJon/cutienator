@@ -533,3 +533,123 @@ bool ritual_take_QAbstractPrintDialogPrivate(
 
 #endif  // QT_CONFIG(printdialog)
 #endif  // QT_CONFIG(printdialog)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(printdialog)
+#if QT_CONFIG(printdialog)
+#include <QtCore/qbytearray.h>
+
+//  reads the data member QPrinter * QAbstractPrintDialogPrivate::printer
+extern "C" Q_DECL_EXPORT
+QPrinter *ritual_get_27QAbstractPrintDialogPrivate7printer(
+    QAbstractPrintDialogPrivate *self) {
+  return self->printer;
+}
+
+//  writes the data member QPrinter * QAbstractPrintDialogPrivate::printer
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QAbstractPrintDialogPrivate7printer(
+    QAbstractPrintDialogPrivate *self,
+    QPrinter *value) {
+  self->printer = value;
+}
+
+//  reads the data member QPrinterPrivate * QAbstractPrintDialogPrivate::pd
+extern "C" Q_DECL_EXPORT
+QPrinterPrivate *ritual_get_27QAbstractPrintDialogPrivate2pd(
+    QAbstractPrintDialogPrivate *self) {
+  return self->pd;
+}
+
+//  writes the data member QPrinterPrivate * QAbstractPrintDialogPrivate::pd
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QAbstractPrintDialogPrivate2pd(
+    QAbstractPrintDialogPrivate *self,
+    QPrinterPrivate *value) {
+  self->pd = value;
+}
+
+//  reads the data member QByteArray
+//      QAbstractPrintDialogPrivate::memberToDisconnectOnClose
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_27QAbstractPrintDialogPrivate25memberToDisconnectOnClose(
+    QAbstractPrintDialogPrivate *self) {
+  return &self->memberToDisconnectOnClose;
+}
+
+//  writes the data member QByteArray
+//      QAbstractPrintDialogPrivate::memberToDisconnectOnClose
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QAbstractPrintDialogPrivate25memberToDisconnectOnClose(
+    QAbstractPrintDialogPrivate *self,
+    const QByteArray *value) {
+  self->memberToDisconnectOnClose = *value;
+}
+
+//  reads the data member QAbstractPrintDialog::PrintDialogOptions
+//      QAbstractPrintDialogPrivate::options
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QAbstractPrintDialogPrivate7options(
+    QAbstractPrintDialogPrivate *self) {
+  return static_cast<int>(self->options.toInt());
+}
+
+//  writes the data member QAbstractPrintDialog::PrintDialogOptions
+//      QAbstractPrintDialogPrivate::options
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QAbstractPrintDialogPrivate7options(
+    QAbstractPrintDialogPrivate *self,
+    int value) {
+  self->options = QFlags<QAbstractPrintDialog::PrintDialogOption>::fromInt(value);
+}
+
+//  reads the data member int QAbstractPrintDialogPrivate::minPage
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QAbstractPrintDialogPrivate7minPage(
+    QAbstractPrintDialogPrivate *self) {
+  return self->minPage;
+}
+
+//  writes the data member int QAbstractPrintDialogPrivate::minPage
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QAbstractPrintDialogPrivate7minPage(
+    QAbstractPrintDialogPrivate *self,
+    int value) {
+  self->minPage = value;
+}
+
+//  reads the data member int QAbstractPrintDialogPrivate::maxPage
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QAbstractPrintDialogPrivate7maxPage(
+    QAbstractPrintDialogPrivate *self) {
+  return self->maxPage;
+}
+
+//  writes the data member int QAbstractPrintDialogPrivate::maxPage
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QAbstractPrintDialogPrivate7maxPage(
+    QAbstractPrintDialogPrivate *self,
+    int value) {
+  self->maxPage = value;
+}
+
+//  reads the data member bool QAbstractPrintDialogPrivate::ownsPrinter
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QAbstractPrintDialogPrivate11ownsPrinter(
+    QAbstractPrintDialogPrivate *self) {
+  return self->ownsPrinter;
+}
+
+//  writes the data member bool QAbstractPrintDialogPrivate::ownsPrinter
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QAbstractPrintDialogPrivate11ownsPrinter(
+    QAbstractPrintDialogPrivate *self,
+    bool value) {
+  self->ownsPrinter = value;
+}
+
+#endif  // QT_CONFIG(printdialog)
+#endif  // QT_CONFIG(printdialog)

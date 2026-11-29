@@ -662,3 +662,104 @@ QQuickPopup::PopupType ritual_own_ZNK19QQuickDrawerPrivate17resolvedPopupTypeEv(
     const QQuickDrawerPrivate *self) {
   return self->QQuickDrawerPrivate::resolvedPopupType();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qquickvelocitycalculator_p_p.h>
+
+//  QQuickDrawerPrivate::QQuickDrawerPrivate()
+extern "C" Q_DECL_EXPORT
+QQuickDrawerPrivate *ritual_ZN19QQuickDrawerPrivateC1Ev() {
+  return new CuteQQuickDrawerPrivate();
+}
+
+//  reads the data member Qt::Edge QQuickDrawerPrivate::edge
+extern "C" Q_DECL_EXPORT
+Qt::Edge ritual_get_19QQuickDrawerPrivate4edge(QQuickDrawerPrivate *self) {
+  return self->edge;
+}
+
+//  writes the data member Qt::Edge QQuickDrawerPrivate::edge
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickDrawerPrivate4edge(
+    QQuickDrawerPrivate *self,
+    Qt::Edge value) {
+  self->edge = value;
+}
+
+//  reads the data member qreal QQuickDrawerPrivate::offset
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QQuickDrawerPrivate6offset(QQuickDrawerPrivate *self) {
+  return self->offset;
+}
+
+//  writes the data member qreal QQuickDrawerPrivate::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickDrawerPrivate6offset(
+    QQuickDrawerPrivate *self,
+    qreal value) {
+  self->offset = value;
+}
+
+//  reads the data member qreal QQuickDrawerPrivate::position
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QQuickDrawerPrivate8position(QQuickDrawerPrivate *self) {
+  return self->position;
+}
+
+//  writes the data member qreal QQuickDrawerPrivate::position
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickDrawerPrivate8position(
+    QQuickDrawerPrivate *self,
+    qreal value) {
+  self->position = value;
+}
+
+//  reads the data member qreal QQuickDrawerPrivate::dragMargin
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QQuickDrawerPrivate10dragMargin(
+    QQuickDrawerPrivate *self) {
+  return self->dragMargin;
+}
+
+//  writes the data member qreal QQuickDrawerPrivate::dragMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickDrawerPrivate10dragMargin(
+    QQuickDrawerPrivate *self,
+    qreal value) {
+  self->dragMargin = value;
+}
+
+//  reads the data member QQuickVelocityCalculator
+//      QQuickDrawerPrivate::velocityCalculator
+extern "C" Q_DECL_EXPORT
+QQuickVelocityCalculator *ritual_get_19QQuickDrawerPrivate18velocityCalculator(
+    QQuickDrawerPrivate *self) {
+  return &self->velocityCalculator;
+}
+
+//  writes the data member QQuickVelocityCalculator
+//      QQuickDrawerPrivate::velocityCalculator
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickDrawerPrivate18velocityCalculator(
+    QQuickDrawerPrivate *self,
+    const QQuickVelocityCalculator *value) {
+  self->velocityCalculator = *value;
+}
+
+//  reads the data member bool QQuickDrawerPrivate::delayedEnterTransition
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickDrawerPrivate22delayedEnterTransition(
+    QQuickDrawerPrivate *self) {
+  return self->delayedEnterTransition;
+}
+
+//  writes the data member bool QQuickDrawerPrivate::delayedEnterTransition
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickDrawerPrivate22delayedEnterTransition(
+    QQuickDrawerPrivate *self,
+    bool value) {
+  self->delayedEnterTransition = value;
+}

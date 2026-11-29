@@ -19,7 +19,7 @@ from worktoy.dispatch import overload
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QMetaObject
 
@@ -55,8 +55,9 @@ class QStyleSheetStyleCaches(QObject):
   What has no ritual
   ------------------
 
-  3 of the 8 functions Qt declares: 2 not a gap; 1 leans on
-  'QStyleSheetStyleCaches.
+  4 of the 9 functions Qt declares: 2 not a gap; 1 the compiler refuses code
+  it writes itself for the class, where the file stands, and names no line of
+  the ritual; 1 leans on 'QStyleSheetStyleCaches.
 
   What to expect
   --------------
@@ -72,6 +73,9 @@ class QStyleSheetStyleCaches(QObject):
   - Qt tells when it has removed the C++ QStyleSheetStyleCaches. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
+  - Each name of Qt's QStyleSheetStyleCaches that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -140,6 +144,21 @@ class QStyleSheetStyleCaches(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QStyleSheetStyleCaches::QStyleSheetStyleCaches()': the compiler
+    refuses code it writes itself for the class, where the file stands, and
+    names no line of the ritual: incomplete type 'QRenderRule' used in type
+    trait expression.
+    """
+    raise NotImplementedError(
+        "'QStyleSheetStyleCaches.__init__' has no cute function yet. Qt's "
+        "'QStyleSheetStyleCaches::QStyleSheetStyleCaches()': the compiler "
+        "refuses code it writes itself for the class, where the file "
+        "stands, and names no line of the ritual: incomplete type "
+        "'QRenderRule' used in type trait expression.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

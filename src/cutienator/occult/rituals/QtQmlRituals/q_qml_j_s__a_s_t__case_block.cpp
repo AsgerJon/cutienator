@@ -265,3 +265,84 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST9CaseBlock18lastSourceLocationE
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::CaseBlock::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member CaseClauses * QQmlJS::AST::CaseBlock::clauses
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::CaseClauses *ritual_get_6QQmlJS3AST9CaseBlock7clauses(
+    QQmlJS::AST::CaseBlock *self) {
+  return self->clauses;
+}
+
+//  writes the data member CaseClauses * QQmlJS::AST::CaseBlock::clauses
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST9CaseBlock7clauses(
+    QQmlJS::AST::CaseBlock *self,
+    QQmlJS::AST::CaseClauses *value) {
+  self->clauses = value;
+}
+
+//  reads the data member DefaultClause *
+//      QQmlJS::AST::CaseBlock::defaultClause
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::DefaultClause *ritual_get_6QQmlJS3AST9CaseBlock13defaultClause(
+    QQmlJS::AST::CaseBlock *self) {
+  return self->defaultClause;
+}
+
+//  writes the data member DefaultClause *
+//      QQmlJS::AST::CaseBlock::defaultClause
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST9CaseBlock13defaultClause(
+    QQmlJS::AST::CaseBlock *self,
+    QQmlJS::AST::DefaultClause *value) {
+  self->defaultClause = value;
+}
+
+//  reads the data member CaseClauses * QQmlJS::AST::CaseBlock::moreClauses
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::CaseClauses *ritual_get_6QQmlJS3AST9CaseBlock11moreClauses(
+    QQmlJS::AST::CaseBlock *self) {
+  return self->moreClauses;
+}
+
+//  writes the data member CaseClauses * QQmlJS::AST::CaseBlock::moreClauses
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST9CaseBlock11moreClauses(
+    QQmlJS::AST::CaseBlock *self,
+    QQmlJS::AST::CaseClauses *value) {
+  self->moreClauses = value;
+}
+
+//  reads the data member SourceLocation QQmlJS::AST::CaseBlock::lbraceToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST9CaseBlock11lbraceToken(
+    QQmlJS::AST::CaseBlock *self) {
+  return &self->lbraceToken;
+}
+
+//  writes the data member SourceLocation QQmlJS::AST::CaseBlock::lbraceToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST9CaseBlock11lbraceToken(
+    QQmlJS::AST::CaseBlock *self,
+    const QQmlJS::SourceLocation *value) {
+  self->lbraceToken = *value;
+}
+
+//  reads the data member SourceLocation QQmlJS::AST::CaseBlock::rbraceToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST9CaseBlock11rbraceToken(
+    QQmlJS::AST::CaseBlock *self) {
+  return &self->rbraceToken;
+}
+
+//  writes the data member SourceLocation QQmlJS::AST::CaseBlock::rbraceToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST9CaseBlock11rbraceToken(
+    QQmlJS::AST::CaseBlock *self,
+    const QQmlJS::SourceLocation *value) {
+  self->rbraceToken = *value;
+}

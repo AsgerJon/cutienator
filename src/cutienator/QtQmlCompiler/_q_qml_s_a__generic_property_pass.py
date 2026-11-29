@@ -22,7 +22,7 @@ from ..occult import Rituals
 from . import QQmlSA
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,6 +47,28 @@ class GenericPropertyPass(QQmlSA.PropertyPass):
   'onCall', 'onWrite'. None can be made from Python: one comes out of a
   function of another class that gives one back.
 
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'reads the data member OnBinding
+    QQmlSA::GenericPropertyPass::m_onBinding': gives a type Python has no way
+    to take yet.
+  - Qt's 'reads the data member OnRead
+    QQmlSA::GenericPropertyPass::m_onRead': gives a type Python has no way to
+    take yet.
+  - Qt's 'reads the data member OnCall
+    QQmlSA::GenericPropertyPass::m_onCall': gives a type Python has no way to
+    take yet.
+  - Qt's 'reads the data member OnWrite
+    QQmlSA::GenericPropertyPass::m_onWrite': gives a type Python has no way
+    to take yet.
+
+  What has no ritual
+  ------------------
+
+  1 of the 9 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
+
   What to expect
   --------------
 
@@ -58,6 +80,9 @@ class GenericPropertyPass(QQmlSA.PropertyPass):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlSA::GenericPropertyPass.
+  - Each name of Qt's QQmlSA::GenericPropertyPass that has no cute function
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -342,6 +367,21 @@ class GenericPropertyPass(QQmlSA.PropertyPass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QQmlSA::GenericPropertyPass::GenericPropertyPass()': the compiler
+    refuses its ritual as it would be written here: call to
+    implicitly-deleted default constructor of
+    'CuteQQmlSA_GenericPropertyPass'.
+    """
+    raise NotImplementedError(
+        "'QQmlSA.GenericPropertyPass.__init__' has no cute function yet. "
+        "Qt's 'QQmlSA::GenericPropertyPass::GenericPropertyPass()': the "
+        "compiler refuses its ritual as it would be written here: call to "
+        "implicitly-deleted default constructor of "
+        "'CuteQQmlSA_GenericPropertyPass'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

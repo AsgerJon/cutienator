@@ -178,3 +178,19 @@ bool ritual_own_ZNK8QSvgLine22requiresGroupRenderingEv(
     const QSvgLine *self) {
   return self->QSvgLine::requiresGroupRendering();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QLineF QSvgLine::m_line
+extern "C" Q_DECL_EXPORT
+QLineF *ritual_get_8QSvgLine6m_line(QSvgLine *self) {
+  return &self->m_line;
+}
+
+//  writes the data member QLineF QSvgLine::m_line
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgLine6m_line(QSvgLine *self, const QLineF *value) {
+  self->m_line = *value;
+}

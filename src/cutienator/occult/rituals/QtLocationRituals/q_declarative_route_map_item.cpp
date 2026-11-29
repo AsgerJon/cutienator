@@ -1005,3 +1005,22 @@ bool ritual_take_QDeclarativeRouteMapItem(
     void *call) {
   return static_cast<CuteQDeclarativeRouteMapItem *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QGeoRoute QDeclarativeRouteMapItem::route_
+extern "C" Q_DECL_EXPORT
+QGeoRoute *ritual_get_24QDeclarativeRouteMapItem6route_(
+    QDeclarativeRouteMapItem *self) {
+  return &self->route_;
+}
+
+//  writes the data member QGeoRoute QDeclarativeRouteMapItem::route_
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QDeclarativeRouteMapItem6route_(
+    QDeclarativeRouteMapItem *self,
+    const QGeoRoute *value) {
+  self->route_ = *value;
+}

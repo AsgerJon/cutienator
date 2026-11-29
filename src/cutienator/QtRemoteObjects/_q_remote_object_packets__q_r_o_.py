@@ -15,10 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from . import QRemoteObjectPackets
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -51,7 +55,10 @@ class QRO_(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QRemoteObjectPackets::QRO_ yet. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 4 ways; see '__init__'. The data members of Qt's
+  QRemoteObjectPackets::QRO_ that Python can read are attributes, 6 in all:
+  'name', 'typeName', 'type', 'isNull', 'classDefinition', 'parameters'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,6 +103,17 @@ class QRO_(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRemoteObjectPackets::QRO_, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  name = Field()
+  typeName = Field()
+  type = Field()
+  isNull = Field()
+  classDefinition = Field()
+  parameters = Field()
 
   #  Virtual Variables
 
@@ -103,9 +121,165 @@ class QRO_(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString QRemoteObjectPackets::QRO_::name'.
+    """
+    #  reads the data member QString QRemoteObjectPackets::QRO_::name
+    return self.uglySide.call('ritual_get_20QRemoteObjectPackets4QRO_4name')
+
+  @typeName.GET
+  def _getTypeName(self) -> str:
+    """
+    Reads Qt's data member 'QString QRemoteObjectPackets::QRO_::typeName'.
+    """
+    #  reads the data member QString QRemoteObjectPackets::QRO_::typeName
+    return self.uglySide.call(
+        'ritual_get_20QRemoteObjectPackets4QRO_8typeName',
+    )
+
+  @type.GET
+  def _getType(self) -> QRemoteObjectPackets.ObjectType:
+    """
+    Reads Qt's data member 'QRemoteObjectPackets::ObjectType
+    QRemoteObjectPackets::QRO_::type'.
+    """
+    #  reads the data member ObjectType QRemoteObjectPackets::QRO_::type
+    return QRemoteObjectPackets.ObjectType(self.uglySide.call(
+        'ritual_get_20QRemoteObjectPackets4QRO_4type',
+    ))
+
+  @isNull.GET
+  def _getIsNull(self) -> bool:
+    """
+    Reads Qt's data member 'bool QRemoteObjectPackets::QRO_::isNull'.
+    """
+    #  reads the data member bool QRemoteObjectPackets::QRO_::isNull
+    return self.uglySide.call(
+        'ritual_get_20QRemoteObjectPackets4QRO_6isNull',
+    )
+
+  @classDefinition.GET
+  def _getClassDefinition(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QRemoteObjectPackets::QRO_::classDefinition' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QRemoteObjectPackets::QRO_. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QRemoteObjectPackets::QRO_::classDefinition
+    address = self.uglySide.call(
+        'ritual_get_20QRemoteObjectPackets4QRO_15classDefinition',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @parameters.GET
+  def _getParameters(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QRemoteObjectPackets::QRO_::parameters' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QRemoteObjectPackets::QRO_. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QRemoteObjectPackets::QRO_::parameters
+    address = self.uglySide.call(
+        'ritual_get_20QRemoteObjectPackets4QRO_10parameters',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QRemoteObjectPackets::QRO_::name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QString QRemoteObjectPackets::QRO_::name
+    self.uglySide.call('ritual_set_20QRemoteObjectPackets4QRO_4name', value)
+
+  @typeName.SET
+  def _setTypeName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QRemoteObjectPackets::QRO_::typeName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('typeName', value, str)
+    #  writes the data member QString QRemoteObjectPackets::QRO_::typeName
+    self.uglySide.call(
+        'ritual_set_20QRemoteObjectPackets4QRO_8typeName', value,
+    )
+
+  @type.SET
+  def _setType(self, value: QRemoteObjectPackets.ObjectType) -> None:
+    """
+    Writes Qt's data member 'QRemoteObjectPackets::ObjectType
+    QRemoteObjectPackets::QRO_::type'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QRemoteObjectPackets.ObjectType):
+      raise TypeException('type', value, QRemoteObjectPackets.ObjectType)
+    #  writes the data member ObjectType QRemoteObjectPackets::QRO_::type
+    self.uglySide.call(
+        'ritual_set_20QRemoteObjectPackets4QRO_4type', value.value,
+    )
+
+  @isNull.SET
+  def _setIsNull(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QRemoteObjectPackets::QRO_::isNull'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isNull', value, bool)
+    #  writes the data member bool QRemoteObjectPackets::QRO_::isNull
+    self.uglySide.call(
+        'ritual_set_20QRemoteObjectPackets4QRO_6isNull', value,
+    )
+
+  @classDefinition.SET
+  def _setClassDefinition(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QRemoteObjectPackets::QRO_::classDefinition'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('classDefinition', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QRemoteObjectPackets::QRO_::classDefinition
+    self.uglySide.call(
+        'ritual_set_20QRemoteObjectPackets4QRO_15classDefinition',
+        self._valueOf(value),
+    )
+
+  @parameters.SET
+  def _setParameters(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QRemoteObjectPackets::QRO_::parameters'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('parameters', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QRemoteObjectPackets::QRO_::parameters
+    self.uglySide.call(
+        'ritual_set_20QRemoteObjectPackets4QRO_10parameters',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -114,6 +288,18 @@ class QRO_(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QRO_:
+    """
+    Gives a new QRemoteObjectPackets::QRO_ made by Qt's copy constructor: a
+    C++ QRemoteObjectPackets::QRO_ of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QRO_(self)
+
+  def __deepcopy__(self, memo: dict) -> QRO_:
+    """As '__copy__': C++ copies a QRemoteObjectPackets::QRO_ whole."""
+    return QRO_(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -177,6 +363,28 @@ class QRO_(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QRO_, lambda: Rituals.call(
         'ritual_ZN20QRemoteObjectPackets4QRO_C1ERK8QVariant',
         self._valueOf(value),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRO_) -> None:
+    """
+    Notes what was given, for Qt's 'QRemoteObjectPackets::QRO_::QRO_(const
+    QRemoteObjectPackets::QRO_ &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectpackets-qro_.html#QRO_
+
+    Parameters
+    ----------
+
+    other : QRO_
+      Passed on as a value: Qt reads the C++ QRemoteObjectPackets::QRO_,
+      which stays Python's own.
+    """
+    #  QRemoteObjectPackets::QRO_::QRO_(const QRemoteObjectPackets::QRO_
+    #      &other)
+    self._noteCreation(QRO_, lambda: Rituals.call(
+        'ritual_ZN20QRemoteObjectPackets4QRO_C1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

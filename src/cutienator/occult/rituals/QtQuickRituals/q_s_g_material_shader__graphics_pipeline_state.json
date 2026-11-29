@@ -7,6 +7,82 @@
   "sigils": {
     "ritual_ZN17QSGMaterialShader21GraphicsPipelineStateD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN17QSGMaterialShader21GraphicsPipelineStateC1Ev": ["address"],
+    "ritual_ZN17QSGMaterialShader21GraphicsPipelineStateC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_17QSGMaterialShader21GraphicsPipelineState11blendEnable": [
+      "bool", "address"
+    ],
+    "ritual_set_17QSGMaterialShader21GraphicsPipelineState11blendEnable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QSGMaterialShader21GraphicsPipelineState8srcColor": [
+      "int", "address"
+    ],
+    "ritual_set_17QSGMaterialShader21GraphicsPipelineState8srcColor": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QSGMaterialShader21GraphicsPipelineState8dstColor": [
+      "int", "address"
+    ],
+    "ritual_set_17QSGMaterialShader21GraphicsPipelineState8dstColor": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QSGMaterialShader21GraphicsPipelineState10colorWrite": [
+      "int", "address"
+    ],
+    "ritual_set_17QSGMaterialShader21GraphicsPipelineState10colorWrite": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QSGMaterialShader21GraphicsPipelineState13blendConstant": [
+      "address", "address"
+    ],
+    "ritual_set_17QSGMaterialShader21GraphicsPipelineState13blendConstant": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSGMaterialShader21GraphicsPipelineState8cullMode": [
+      "int", "address"
+    ],
+    "ritual_set_17QSGMaterialShader21GraphicsPipelineState8cullMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QSGMaterialShader21GraphicsPipelineState11polygonMode": [
+      "int", "address"
+    ],
+    "ritual_set_17QSGMaterialShader21GraphicsPipelineState11polygonMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QSGMaterialShader21GraphicsPipelineState20separateBlendFactors": [
+      "bool", "address"
+    ],
+    "ritual_set_17QSGMaterialShader21GraphicsPipelineState20separateBlendFactors": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QSGMaterialShader21GraphicsPipelineState8srcAlpha": [
+      "int", "address"
+    ],
+    "ritual_set_17QSGMaterialShader21GraphicsPipelineState8srcAlpha": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QSGMaterialShader21GraphicsPipelineState8dstAlpha": [
+      "int", "address"
+    ],
+    "ritual_set_17QSGMaterialShader21GraphicsPipelineState8dstAlpha": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QSGMaterialShader21GraphicsPipelineState7opColor": [
+      "int", "address"
+    ],
+    "ritual_set_17QSGMaterialShader21GraphicsPipelineState7opColor": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QSGMaterialShader21GraphicsPipelineState7opAlpha": [
+      "int", "address"
+    ],
+    "ritual_set_17QSGMaterialShader21GraphicsPipelineState7opAlpha": [
+      "nothing", "address", "int"
     ]
   }
 }

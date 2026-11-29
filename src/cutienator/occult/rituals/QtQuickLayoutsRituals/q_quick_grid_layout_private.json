@@ -10,6 +10,18 @@
     "ritual_ZN23QQuickGridLayoutPrivateC1Ev": ["address"],
     "ritual_take_QQuickGridLayoutPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_23QQuickGridLayoutPrivate7columns": ["int", "address"],
+    "ritual_set_23QQuickGridLayoutPrivate7columns": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQuickGridLayoutPrivate4rows": ["int", "address"],
+    "ritual_set_23QQuickGridLayoutPrivate4rows": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQuickGridLayoutPrivate4flow": ["int", "address"],
+    "ritual_set_23QQuickGridLayoutPrivate4flow": [
+      "nothing", "address", "int"
     ]
   }
 }

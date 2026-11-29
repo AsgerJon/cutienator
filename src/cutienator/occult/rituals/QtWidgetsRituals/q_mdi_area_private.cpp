@@ -1661,3 +1661,467 @@ void ritual_own_ZN15QMdiAreaPrivate22scrollBarPolicyChangedEN2Qt11OrientationENS
 
 #endif  // QT_CONFIG(mdiarea)
 #endif  // QT_CONFIG(mdiarea)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(mdiarea)
+#if QT_CONFIG(mdiarea)
+#include <QtGui/qbrush.h>
+
+//  reads the data member QMdi::Rearranger * QMdiAreaPrivate::cascader
+extern "C" Q_DECL_EXPORT
+QMdi::Rearranger *ritual_get_15QMdiAreaPrivate8cascader(
+    QMdiAreaPrivate *self) {
+  return self->cascader;
+}
+
+//  writes the data member QMdi::Rearranger * QMdiAreaPrivate::cascader
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMdiAreaPrivate8cascader(
+    QMdiAreaPrivate *self,
+    QMdi::Rearranger *value) {
+  self->cascader = value;
+}
+
+//  reads the data member QMdi::Rearranger * QMdiAreaPrivate::regularTiler
+extern "C" Q_DECL_EXPORT
+QMdi::Rearranger *ritual_get_15QMdiAreaPrivate12regularTiler(
+    QMdiAreaPrivate *self) {
+  return self->regularTiler;
+}
+
+//  writes the data member QMdi::Rearranger * QMdiAreaPrivate::regularTiler
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMdiAreaPrivate12regularTiler(
+    QMdiAreaPrivate *self,
+    QMdi::Rearranger *value) {
+  self->regularTiler = value;
+}
+
+//  reads the data member QMdi::Rearranger * QMdiAreaPrivate::iconTiler
+extern "C" Q_DECL_EXPORT
+QMdi::Rearranger *ritual_get_15QMdiAreaPrivate9iconTiler(
+    QMdiAreaPrivate *self) {
+  return self->iconTiler;
+}
+
+//  writes the data member QMdi::Rearranger * QMdiAreaPrivate::iconTiler
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMdiAreaPrivate9iconTiler(
+    QMdiAreaPrivate *self,
+    QMdi::Rearranger *value) {
+  self->iconTiler = value;
+}
+
+//  reads the data member QMdi::Placer * QMdiAreaPrivate::placer
+extern "C" Q_DECL_EXPORT
+QMdi::Placer *ritual_get_15QMdiAreaPrivate6placer(QMdiAreaPrivate *self) {
+  return self->placer;
+}
+
+//  writes the data member QMdi::Placer * QMdiAreaPrivate::placer
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMdiAreaPrivate6placer(
+    QMdiAreaPrivate *self,
+    QMdi::Placer *value) {
+  self->placer = value;
+}
+
+#if QT_CONFIG(rubberband)
+//  reads the data member QRubberBand * QMdiAreaPrivate::rubberBand
+extern "C" Q_DECL_EXPORT
+QRubberBand *ritual_get_15QMdiAreaPrivate10rubberBand(
+    QMdiAreaPrivate *self) {
+  return self->rubberBand;
+}
+#endif  // QT_CONFIG(rubberband)
+
+#if QT_CONFIG(rubberband)
+//  writes the data member QRubberBand * QMdiAreaPrivate::rubberBand
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMdiAreaPrivate10rubberBand(
+    QMdiAreaPrivate *self,
+    QRubberBand *value) {
+  self->rubberBand = value;
+}
+#endif  // QT_CONFIG(rubberband)
+
+//  reads the data member QMdiAreaTabBar * QMdiAreaPrivate::tabBar
+extern "C" Q_DECL_EXPORT
+QMdiAreaTabBar *ritual_get_15QMdiAreaPrivate6tabBar(QMdiAreaPrivate *self) {
+  return self->tabBar;
+}
+
+//  writes the data member QMdiAreaTabBar * QMdiAreaPrivate::tabBar
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMdiAreaPrivate6tabBar(
+    QMdiAreaPrivate *self,
+    QMdiAreaTabBar *value) {
+  self->tabBar = value;
+}
+
+//  reads the data member QList<QMdi::Rearranger *>
+//      QMdiAreaPrivate::pendingRearrangements
+extern "C" Q_DECL_EXPORT
+QList<QMdi::Rearranger *> *ritual_get_15QMdiAreaPrivate21pendingRearrangements(
+    QMdiAreaPrivate *self) {
+  return &self->pendingRearrangements;
+}
+
+//  writes the data member QList<QMdi::Rearranger *>
+//      QMdiAreaPrivate::pendingRearrangements
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMdiAreaPrivate21pendingRearrangements(
+    QMdiAreaPrivate *self,
+    const QList<QMdi::Rearranger *> *value) {
+  self->pendingRearrangements = *value;
+}
+
+//  reads the data member QList<int>
+//      QMdiAreaPrivate::indicesToActivatedChildren
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_15QMdiAreaPrivate26indicesToActivatedChildren(
+    QMdiAreaPrivate *self) {
+  return &self->indicesToActivatedChildren;
+}
+
+//  writes the data member QList<int>
+//      QMdiAreaPrivate::indicesToActivatedChildren
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMdiAreaPrivate26indicesToActivatedChildren(
+    QMdiAreaPrivate *self,
+    const QList<int> *value) {
+  self->indicesToActivatedChildren = *value;
+}
+
+//  reads the data member QBrush QMdiAreaPrivate::background
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_15QMdiAreaPrivate10background(QMdiAreaPrivate *self) {
+  return &self->background;
+}
+
+//  writes the data member QBrush QMdiAreaPrivate::background
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMdiAreaPrivate10background(
+    QMdiAreaPrivate *self,
+    const QBrush *value) {
+  self->background = *value;
+}
+
+//  reads the data member QMdiArea::WindowOrder
+//      QMdiAreaPrivate::activationOrder
+extern "C" Q_DECL_EXPORT
+QMdiArea::WindowOrder ritual_get_15QMdiAreaPrivate15activationOrder(
+    QMdiAreaPrivate *self) {
+  return self->activationOrder;
+}
+
+//  writes the data member QMdiArea::WindowOrder
+//      QMdiAreaPrivate::activationOrder
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMdiAreaPrivate15activationOrder(
+    QMdiAreaPrivate *self,
+    QMdiArea::WindowOrder value) {
+  self->activationOrder = value;
+}
+
+//  reads the data member QMdiArea::AreaOptions QMdiAreaPrivate::options
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QMdiAreaPrivate7options(QMdiAreaPrivate *self) {
+  return static_cast<int>(self->options.toInt());
+}
+
+//  writes the data member QMdiArea::AreaOptions QMdiAreaPrivate::options
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMdiAreaPrivate7options(QMdiAreaPrivate *self, int value) {
+  self->options = QFlags<QMdiArea::AreaOption>::fromInt(value);
+}
+
+//  reads the data member QMdiArea::ViewMode QMdiAreaPrivate::viewMode
+extern "C" Q_DECL_EXPORT
+QMdiArea::ViewMode ritual_get_15QMdiAreaPrivate8viewMode(
+    QMdiAreaPrivate *self) {
+  return self->viewMode;
+}
+
+//  writes the data member QMdiArea::ViewMode QMdiAreaPrivate::viewMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMdiAreaPrivate8viewMode(
+    QMdiAreaPrivate *self,
+    QMdiArea::ViewMode value) {
+  self->viewMode = value;
+}
+
+#if QT_CONFIG(tabbar)
+//  reads the data member bool QMdiAreaPrivate::documentMode
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QMdiAreaPrivate12documentMode(QMdiAreaPrivate *self) {
+  return self->documentMode;
+}
+#endif  // QT_CONFIG(tabbar)
+
+#if QT_CONFIG(tabbar)
+//  writes the data member bool QMdiAreaPrivate::documentMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMdiAreaPrivate12documentMode(
+    QMdiAreaPrivate *self,
+    bool value) {
+  self->documentMode = value;
+}
+#endif  // QT_CONFIG(tabbar)
+
+#if QT_CONFIG(tabbar)
+//  reads the data member bool QMdiAreaPrivate::tabsClosable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QMdiAreaPrivate12tabsClosable(QMdiAreaPrivate *self) {
+  return self->tabsClosable;
+}
+#endif  // QT_CONFIG(tabbar)
+
+#if QT_CONFIG(tabbar)
+//  writes the data member bool QMdiAreaPrivate::tabsClosable
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMdiAreaPrivate12tabsClosable(
+    QMdiAreaPrivate *self,
+    bool value) {
+  self->tabsClosable = value;
+}
+#endif  // QT_CONFIG(tabbar)
+
+#if QT_CONFIG(tabbar)
+//  reads the data member bool QMdiAreaPrivate::tabsMovable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QMdiAreaPrivate11tabsMovable(QMdiAreaPrivate *self) {
+  return self->tabsMovable;
+}
+#endif  // QT_CONFIG(tabbar)
+
+#if QT_CONFIG(tabbar)
+//  writes the data member bool QMdiAreaPrivate::tabsMovable
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMdiAreaPrivate11tabsMovable(
+    QMdiAreaPrivate *self,
+    bool value) {
+  self->tabsMovable = value;
+}
+#endif  // QT_CONFIG(tabbar)
+
+#if QT_CONFIG(tabwidget)
+//  reads the data member QTabWidget::TabShape QMdiAreaPrivate::tabShape
+extern "C" Q_DECL_EXPORT
+QTabWidget::TabShape ritual_get_15QMdiAreaPrivate8tabShape(
+    QMdiAreaPrivate *self) {
+  return self->tabShape;
+}
+#endif  // QT_CONFIG(tabwidget)
+
+#if QT_CONFIG(tabwidget)
+//  writes the data member QTabWidget::TabShape QMdiAreaPrivate::tabShape
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMdiAreaPrivate8tabShape(
+    QMdiAreaPrivate *self,
+    QTabWidget::TabShape value) {
+  self->tabShape = value;
+}
+#endif  // QT_CONFIG(tabwidget)
+
+#if QT_CONFIG(tabwidget)
+//  reads the data member QTabWidget::TabPosition
+//      QMdiAreaPrivate::tabPosition
+extern "C" Q_DECL_EXPORT
+QTabWidget::TabPosition ritual_get_15QMdiAreaPrivate11tabPosition(
+    QMdiAreaPrivate *self) {
+  return self->tabPosition;
+}
+#endif  // QT_CONFIG(tabwidget)
+
+#if QT_CONFIG(tabwidget)
+//  writes the data member QTabWidget::TabPosition
+//      QMdiAreaPrivate::tabPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMdiAreaPrivate11tabPosition(
+    QMdiAreaPrivate *self,
+    QTabWidget::TabPosition value) {
+  self->tabPosition = value;
+}
+#endif  // QT_CONFIG(tabwidget)
+
+//  reads the data member bool QMdiAreaPrivate::ignoreGeometryChange
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QMdiAreaPrivate20ignoreGeometryChange(
+    QMdiAreaPrivate *self) {
+  return self->ignoreGeometryChange;
+}
+
+//  writes the data member bool QMdiAreaPrivate::ignoreGeometryChange
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMdiAreaPrivate20ignoreGeometryChange(
+    QMdiAreaPrivate *self,
+    bool value) {
+  self->ignoreGeometryChange = value;
+}
+
+//  reads the data member bool QMdiAreaPrivate::ignoreWindowStateChange
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QMdiAreaPrivate23ignoreWindowStateChange(
+    QMdiAreaPrivate *self) {
+  return self->ignoreWindowStateChange;
+}
+
+//  writes the data member bool QMdiAreaPrivate::ignoreWindowStateChange
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMdiAreaPrivate23ignoreWindowStateChange(
+    QMdiAreaPrivate *self,
+    bool value) {
+  self->ignoreWindowStateChange = value;
+}
+
+//  reads the data member bool QMdiAreaPrivate::isActivated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QMdiAreaPrivate11isActivated(QMdiAreaPrivate *self) {
+  return self->isActivated;
+}
+
+//  writes the data member bool QMdiAreaPrivate::isActivated
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMdiAreaPrivate11isActivated(
+    QMdiAreaPrivate *self,
+    bool value) {
+  self->isActivated = value;
+}
+
+//  reads the data member bool QMdiAreaPrivate::isSubWindowsTiled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QMdiAreaPrivate17isSubWindowsTiled(QMdiAreaPrivate *self) {
+  return self->isSubWindowsTiled;
+}
+
+//  writes the data member bool QMdiAreaPrivate::isSubWindowsTiled
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMdiAreaPrivate17isSubWindowsTiled(
+    QMdiAreaPrivate *self,
+    bool value) {
+  self->isSubWindowsTiled = value;
+}
+
+//  reads the data member bool QMdiAreaPrivate::showActiveWindowMaximized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QMdiAreaPrivate25showActiveWindowMaximized(
+    QMdiAreaPrivate *self) {
+  return self->showActiveWindowMaximized;
+}
+
+//  writes the data member bool QMdiAreaPrivate::showActiveWindowMaximized
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMdiAreaPrivate25showActiveWindowMaximized(
+    QMdiAreaPrivate *self,
+    bool value) {
+  self->showActiveWindowMaximized = value;
+}
+
+//  reads the data member bool QMdiAreaPrivate::tileCalledFromResizeEvent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QMdiAreaPrivate25tileCalledFromResizeEvent(
+    QMdiAreaPrivate *self) {
+  return self->tileCalledFromResizeEvent;
+}
+
+//  writes the data member bool QMdiAreaPrivate::tileCalledFromResizeEvent
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMdiAreaPrivate25tileCalledFromResizeEvent(
+    QMdiAreaPrivate *self,
+    bool value) {
+  self->tileCalledFromResizeEvent = value;
+}
+
+//  reads the data member bool QMdiAreaPrivate::updatesDisabledByUs
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QMdiAreaPrivate19updatesDisabledByUs(
+    QMdiAreaPrivate *self) {
+  return self->updatesDisabledByUs;
+}
+
+//  writes the data member bool QMdiAreaPrivate::updatesDisabledByUs
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMdiAreaPrivate19updatesDisabledByUs(
+    QMdiAreaPrivate *self,
+    bool value) {
+  self->updatesDisabledByUs = value;
+}
+
+//  reads the data member bool QMdiAreaPrivate::inViewModeChange
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QMdiAreaPrivate16inViewModeChange(QMdiAreaPrivate *self) {
+  return self->inViewModeChange;
+}
+
+//  writes the data member bool QMdiAreaPrivate::inViewModeChange
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMdiAreaPrivate16inViewModeChange(
+    QMdiAreaPrivate *self,
+    bool value) {
+  self->inViewModeChange = value;
+}
+
+//  reads the data member int QMdiAreaPrivate::indexToNextWindow
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QMdiAreaPrivate17indexToNextWindow(QMdiAreaPrivate *self) {
+  return self->indexToNextWindow;
+}
+
+//  writes the data member int QMdiAreaPrivate::indexToNextWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMdiAreaPrivate17indexToNextWindow(
+    QMdiAreaPrivate *self,
+    int value) {
+  self->indexToNextWindow = value;
+}
+
+//  reads the data member int QMdiAreaPrivate::indexToPreviousWindow
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QMdiAreaPrivate21indexToPreviousWindow(
+    QMdiAreaPrivate *self) {
+  return self->indexToPreviousWindow;
+}
+
+//  writes the data member int QMdiAreaPrivate::indexToPreviousWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMdiAreaPrivate21indexToPreviousWindow(
+    QMdiAreaPrivate *self,
+    int value) {
+  self->indexToPreviousWindow = value;
+}
+
+//  reads the data member int QMdiAreaPrivate::indexToHighlighted
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QMdiAreaPrivate18indexToHighlighted(QMdiAreaPrivate *self) {
+  return self->indexToHighlighted;
+}
+
+//  writes the data member int QMdiAreaPrivate::indexToHighlighted
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMdiAreaPrivate18indexToHighlighted(
+    QMdiAreaPrivate *self,
+    int value) {
+  self->indexToHighlighted = value;
+}
+
+//  reads the data member int QMdiAreaPrivate::indexToLastActiveTab
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QMdiAreaPrivate20indexToLastActiveTab(
+    QMdiAreaPrivate *self) {
+  return self->indexToLastActiveTab;
+}
+
+//  writes the data member int QMdiAreaPrivate::indexToLastActiveTab
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMdiAreaPrivate20indexToLastActiveTab(
+    QMdiAreaPrivate *self,
+    int value) {
+  self->indexToLastActiveTab = value;
+}
+
+#endif  // QT_CONFIG(mdiarea)
+#endif  // QT_CONFIG(mdiarea)

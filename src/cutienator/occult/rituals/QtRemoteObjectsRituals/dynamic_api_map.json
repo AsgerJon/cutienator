@@ -64,6 +64,45 @@
       "int", "address", "int", "int"
     ],
     "ritual_ZNK13DynamicApiMap9signatureEi": ["address", "address", "int"],
-    "ritual_ZNK13DynamicApiMap10checkCacheEi": ["nothing", "address", "int"]
+    "ritual_ZNK13DynamicApiMap10checkCacheEi": ["nothing", "address", "int"],
+    "ritual_ZN13DynamicApiMapC1ERKS_": ["address", "address"],
+    "ritual_get_13DynamicApiMap6m_name": ["text", "address"],
+    "ritual_set_13DynamicApiMap6m_name": ["nothing", "address", "text"],
+    "ritual_get_13DynamicApiMap10m_typeName": ["text", "address"],
+    "ritual_set_13DynamicApiMap10m_typeName": ["nothing", "address", "text"],
+    "ritual_get_13DynamicApiMap11m_enumCount": ["int", "address"],
+    "ritual_set_13DynamicApiMap11m_enumCount": ["nothing", "address", "int"],
+    "ritual_get_13DynamicApiMap12m_enumOffset": ["int", "address"],
+    "ritual_set_13DynamicApiMap12m_enumOffset": ["nothing", "address", "int"],
+    "ritual_get_13DynamicApiMap12m_properties": ["address", "address"],
+    "ritual_set_13DynamicApiMap12m_properties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13DynamicApiMap9m_signals": ["address", "address"],
+    "ritual_set_13DynamicApiMap9m_signals": ["nothing", "address", "address"],
+    "ritual_get_13DynamicApiMap9m_methods": ["address", "address"],
+    "ritual_set_13DynamicApiMap9m_methods": ["nothing", "address", "address"],
+    "ritual_get_13DynamicApiMap30m_propertyAssociatedWithSignal": [
+      "address", "address"
+    ],
+    "ritual_set_13DynamicApiMap30m_propertyAssociatedWithSignal": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13DynamicApiMap12m_metaObject": ["address", "address"],
+    "ritual_set_13DynamicApiMap12m_metaObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13DynamicApiMap18m_cachedMetamethod": ["address", "address"],
+    "ritual_set_13DynamicApiMap18m_cachedMetamethod": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13DynamicApiMap23m_cachedMetamethodIndex": ["int", "address"],
+    "ritual_set_13DynamicApiMap23m_cachedMetamethodIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13DynamicApiMap17m_objectSignature": ["address", "address"],
+    "ritual_set_13DynamicApiMap17m_objectSignature": [
+      "nothing", "address", "address"
+    ]
   }
 }

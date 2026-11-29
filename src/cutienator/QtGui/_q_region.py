@@ -87,6 +87,8 @@ class QRegion(CuteMixin, metaclass=MetaCute):
     between other classes, written inside this one.
   - Qt's 'void QRegion::cleanUp(QRegionData *x)': names
     'QRegion::QRegionData', which has no cute class yet.
+  - Qt's 'reads the data member struct QRegionData * QRegion::d': gives
+    'struct QRegion::QRegionData', which has no cute class yet.
 
   What to expect
   --------------
@@ -595,6 +597,17 @@ class QRegion(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QRegion:
+    """
+    Gives a new QRegion made by Qt's copy constructor: a C++ QRegion of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QRegion(self)
+
+  def __deepcopy__(self, memo: dict) -> QRegion:
+    """As '__copy__': C++ copies a QRegion whole."""
+    return QRegion(self)
 
   @overload(THIS)
   def __or__(self, r: QRegion) -> QRegion:

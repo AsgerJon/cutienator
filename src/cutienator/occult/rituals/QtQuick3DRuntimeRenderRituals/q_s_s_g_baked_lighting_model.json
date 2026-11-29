@@ -8,6 +8,17 @@
     "ritual_ZN22QSSGBakedLightingModelC1EPK15QSSGRenderModelRK5QListI26QSSGRenderableObjectHandleE": [
       "address", "address", "address"
     ],
-    "ritual_ZN22QSSGBakedLightingModelD1Ev": ["nothing", "address"]
+    "ritual_ZN22QSSGBakedLightingModelD1Ev": ["nothing", "address"],
+    "ritual_ZN22QSSGBakedLightingModelC1ERKS_": ["address", "address"],
+    "ritual_get_22QSSGBakedLightingModel5model": ["address", "address"],
+    "ritual_set_22QSSGBakedLightingModel5model": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGBakedLightingModel11renderables": [
+      "address", "address"
+    ],
+    "ritual_set_22QSSGBakedLightingModel11renderables": [
+      "nothing", "address", "address"
+    ]
   }
 }

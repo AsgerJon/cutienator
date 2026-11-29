@@ -264,3 +264,23 @@ QByteArray *ritual_own_ZNK11QUtf32Codec18convertFromUnicodeEPK5QChariPN20QString
 #endif  // QT_CONFIG(textcodec)
 
 #endif  // QT_CONFIG(textcodec)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(textcodec)
+
+//  reads the data member DataEndianness QUtf32Codec::e
+extern "C" Q_DECL_EXPORT
+DataEndianness ritual_get_11QUtf32Codec1e(QUtf32Codec *self) {
+  return self->e;
+}
+
+//  writes the data member DataEndianness QUtf32Codec::e
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QUtf32Codec1e(QUtf32Codec *self, DataEndianness value) {
+  self->e = value;
+}
+
+#endif  // QT_CONFIG(textcodec)

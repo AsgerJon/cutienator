@@ -58,3 +58,19 @@ void ritual_ZN10QWhatsThisD1Ev(QWhatsThis *self) {
 
 #endif  // QT_CONFIG(whatsthis)
 #endif  // QT_CONFIG(whatsthis)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(whatsthis)
+#if QT_CONFIG(whatsthis)
+
+//  QWhatsThis::QWhatsThis(const QWhatsThis &other)
+extern "C" Q_DECL_EXPORT
+QWhatsThis *ritual_ZN10QWhatsThisC1ERKS_(const QWhatsThis *other) {
+  return new QWhatsThis(*other);
+}
+
+#endif  // QT_CONFIG(whatsthis)
+#endif  // QT_CONFIG(whatsthis)

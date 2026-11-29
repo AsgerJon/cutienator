@@ -127,6 +127,18 @@ class QWebEngineFindTextResult(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWebEngineFindTextResult:
+    """
+    Gives a new QWebEngineFindTextResult made by Qt's copy constructor: a C++
+    QWebEngineFindTextResult of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QWebEngineFindTextResult(self)
+
+  def __deepcopy__(self, memo: dict) -> QWebEngineFindTextResult:
+    """As '__copy__': C++ copies a QWebEngineFindTextResult whole."""
+    return QWebEngineFindTextResult(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

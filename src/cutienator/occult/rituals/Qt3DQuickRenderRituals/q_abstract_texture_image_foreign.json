@@ -11,6 +11,8 @@
     "ritual_ZN28QAbstractTextureImageForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN28QAbstractTextureImageForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN28QAbstractTextureImageForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN28QAbstractTextureImageForeignC1Ev": ["address"],
+    "ritual_ZN28QAbstractTextureImageForeignC1ERKS_": ["address", "address"]
   }
 }

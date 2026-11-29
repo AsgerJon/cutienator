@@ -58,3 +58,15 @@ void ritual_ZN18qdesigner_internal16DesignerMetaEnumD1Ev(
     qdesigner_internal::DesignerMetaEnum *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  qdesigner_internal::DesignerMetaEnum::DesignerMetaEnum(const
+//      qdesigner_internal::DesignerMetaEnum &other)
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::DesignerMetaEnum *ritual_ZN18qdesigner_internal16DesignerMetaEnumC1ERKS0_(
+    const qdesigner_internal::DesignerMetaEnum *other) {
+  return new qdesigner_internal::DesignerMetaEnum(*other);
+}

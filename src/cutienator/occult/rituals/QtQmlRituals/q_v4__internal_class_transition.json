@@ -11,6 +11,16 @@
     "ritual_ZNK3QV423InternalClassTransitionltERKS0_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN3QV423InternalClassTransitionD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV423InternalClassTransitionD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV423InternalClassTransitionC1Ev": ["address"],
+    "ritual_ZN3QV423InternalClassTransitionC1ERKS0_": ["address", "address"],
+    "ritual_get_3QV423InternalClassTransition6lookup": ["address", "address"],
+    "ritual_set_3QV423InternalClassTransition6lookup": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV423InternalClassTransition5flags": ["int", "address"],
+    "ritual_set_3QV423InternalClassTransition5flags": [
+      "nothing", "address", "int"
+    ]
   }
 }

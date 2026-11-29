@@ -15,11 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from ..QtQml import QQmlParserStatus
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -62,7 +64,9 @@ class QDeclarativeCategory(QObject, QQmlParserStatus):
   'save', 'remove', 'pluginChanged', 'categoryIdChanged', 'nameChanged',
   'visibilityChanged', 'iconChanged', 'statusChanged', 'replyFinished',
   'pluginReady', 'manager'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QDeclarativeCategory that Python can
+  read are attributes, 6 in all: 'm_category', 'm_plugin', 'm_reply',
+  'm_complete', 'm_status', 'm_errorString'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -194,12 +198,93 @@ class QDeclarativeCategory(QObject, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativeCategory, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_category = Field()
+  m_plugin = Field()
+  m_reply = Field()
+  m_complete = Field()
+  m_status = Field()
+  m_errorString = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_category.GET
+  def _getM_category(self) -> QPlaceCategory:
+    """
+    Reads Qt's data member 'QPlaceCategory QDeclarativeCategory::m_category'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QDeclarativeCategory. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPlaceCategory QDeclarativeCategory::m_category
+    address = self.uglySide.call(
+        'ritual_get_20QDeclarativeCategory10m_category',
+    )
+    from . import QPlaceCategory
+    return QPlaceCategory._cuteInside(address, self)
+
+  @m_plugin.GET
+  def _getM_plugin(self) -> Optional[QDeclarativeGeoServiceProvider]:
+    """
+    Reads Qt's data member 'QDeclarativeGeoServiceProvider *
+    QDeclarativeCategory::m_plugin'.
+    """
+    #  reads the data member QDeclarativeGeoServiceProvider *
+    #      QDeclarativeCategory::m_plugin
+    address = self.uglySide.call(
+        'ritual_get_20QDeclarativeCategory8m_plugin',
+    )
+    from . import QDeclarativeGeoServiceProvider
+    return QDeclarativeGeoServiceProvider._cuteAt(address)
+
+  @m_reply.GET
+  def _getM_reply(self) -> Optional[QPlaceReply]:
+    """
+    Reads Qt's data member 'QPlaceReply * QDeclarativeCategory::m_reply'.
+    """
+    #  reads the data member QPlaceReply * QDeclarativeCategory::m_reply
+    address = self.uglySide.call('ritual_get_20QDeclarativeCategory7m_reply')
+    from . import QPlaceReply
+    return QPlaceReply._cuteAt(address)
+
+  @m_complete.GET
+  def _getM_complete(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDeclarativeCategory::m_complete'.
+    """
+    #  reads the data member bool QDeclarativeCategory::m_complete
+    return self.uglySide.call(
+        'ritual_get_20QDeclarativeCategory10m_complete',
+    )
+
+  @m_status.GET
+  def _getM_status(self) -> Status:
+    """
+    Reads Qt's data member 'QDeclarativeCategory::Status
+    QDeclarativeCategory::m_status'.
+    """
+    #  reads the data member Status QDeclarativeCategory::m_status
+    return QDeclarativeCategory.Status(self.uglySide.call(
+        'ritual_get_20QDeclarativeCategory8m_status',
+    ))
+
+  @m_errorString.GET
+  def _getM_errorString(self) -> str:
+    """
+    Reads Qt's data member 'QString QDeclarativeCategory::m_errorString'.
+    """
+    #  reads the data member QString QDeclarativeCategory::m_errorString
+    return self.uglySide.call(
+        'ritual_get_20QDeclarativeCategory13m_errorString',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -350,6 +435,93 @@ class QDeclarativeCategory(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_category.SET
+  def _setM_category(self, value: QPlaceCategory) -> None:
+    """
+    Writes Qt's data member 'QPlaceCategory
+    QDeclarativeCategory::m_category'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QPlaceCategory
+    if not isinstance(value, QPlaceCategory):
+      raise TypeException('m_category', value, QPlaceCategory)
+    #  writes the data member QPlaceCategory QDeclarativeCategory::m_category
+    self.uglySide.call(
+        'ritual_set_20QDeclarativeCategory10m_category',
+        self._valueOf(value),
+    )
+
+  @m_plugin.SET
+  def _setM_plugin(self, value: QDeclarativeGeoServiceProvider) -> None:
+    """
+    Writes Qt's data member 'QDeclarativeGeoServiceProvider *
+    QDeclarativeCategory::m_plugin'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QDeclarativeGeoServiceProvider
+    if not isinstance(value, (QDeclarativeGeoServiceProvider, NoneType)):
+      raise TypeException(
+          'm_plugin', value, QDeclarativeGeoServiceProvider, NoneType)
+    #  writes the data member QDeclarativeGeoServiceProvider *
+    #      QDeclarativeCategory::m_plugin
+    self.uglySide.call(
+        'ritual_set_20QDeclarativeCategory8m_plugin', self._addressOf(value),
+    )
+
+  @m_reply.SET
+  def _setM_reply(self, value: QPlaceReply) -> None:
+    """
+    Writes Qt's data member 'QPlaceReply * QDeclarativeCategory::m_reply'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPlaceReply
+    if not isinstance(value, (QPlaceReply, NoneType)):
+      raise TypeException('m_reply', value, QPlaceReply, NoneType)
+    #  writes the data member QPlaceReply * QDeclarativeCategory::m_reply
+    self.uglySide.call(
+        'ritual_set_20QDeclarativeCategory7m_reply', self._addressOf(value),
+    )
+
+  @m_complete.SET
+  def _setM_complete(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDeclarativeCategory::m_complete'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_complete', value, bool)
+    #  writes the data member bool QDeclarativeCategory::m_complete
+    self.uglySide.call(
+        'ritual_set_20QDeclarativeCategory10m_complete', value,
+    )
+
+  @m_status.SET
+  def _setM_status(self, value: Status) -> None:
+    """
+    Writes Qt's data member 'QDeclarativeCategory::Status
+    QDeclarativeCategory::m_status'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QDeclarativeCategory.Status):
+      raise TypeException('m_status', value, QDeclarativeCategory.Status)
+    #  writes the data member Status QDeclarativeCategory::m_status
+    self.uglySide.call(
+        'ritual_set_20QDeclarativeCategory8m_status', value.value,
+    )
+
+  @m_errorString.SET
+  def _setM_errorString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDeclarativeCategory::m_errorString'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_errorString', value, str)
+    #  writes the data member QString QDeclarativeCategory::m_errorString
+    self.uglySide.call(
+        'ritual_set_20QDeclarativeCategory13m_errorString', value,
+    )
 
   @overload(QDeclarativeGeoServiceProvider)
   @overload(NoneType)
@@ -785,3 +957,16 @@ class QDeclarativeCategory(QObject, QQmlParserStatus):
     address = self.uglySide.call('ritual_ZN20QDeclarativeCategory7managerEv')
     from . import QPlaceManager
     return QPlaceManager._cuteAt(address)
+
+
+#  Qt's 'QList<QDeclarativeCategory *>': the list of QDeclarativeCategory,
+#  which 'QList[QDeclarativeCategory]' gives. It is made here, so that there
+#  is one as soon as there can be a QDeclarativeCategory.
+QList.createKind(
+    QDeclarativeCategory, 'address',
+    make='ritual_list_make_QDeclarativeCategory_ptr',
+    add='ritual_list_add_QDeclarativeCategory_ptr',
+    size='ritual_list_size_QDeclarativeCategory_ptr',
+    at='ritual_list_at_QDeclarativeCategory_ptr',
+    drop='ritual_list_drop_QDeclarativeCategory_ptr',
+)

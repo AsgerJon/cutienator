@@ -15,11 +15,30 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
 from . import QSGBatchRenderer
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+  from ..QtGui import QRhiCommandBuffer, QRhiShaderResourceBindings
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QRhiCommandBuffer = WAIT['QRhiCommandBuffer']
+  QRhiShaderResourceBindings = WAIT['QRhiShaderResourceBindings']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class RhiVisualizer(QSGBatchRenderer.Visualizer):
@@ -40,9 +59,12 @@ class RhiVisualizer(QSGBatchRenderer.Visualizer):
   -----------
 
   Every function of Qt's QSGBatchRenderer::RhiVisualizer that has a ritual
-  and that Python can call so far, 3 names in all: 'prepareVisualize',
-  'visualize', 'releaseResources'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  and that Python can call so far, 4 names in all: 'prepareVisualize',
+  'visualize', 'releaseResources', 'recordDrawCalls'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QSGBatchRenderer::RhiVisualizer that Python can
+  read are attributes, 3 in all: 'm_vs', 'm_fs', 'm_randomGenerator'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,16 +72,11 @@ class RhiVisualizer(QSGBatchRenderer.Visualizer):
   - Qt's 'QSGBatchRenderer::RhiVisualizer::~RhiVisualizer()': the destructor:
     Python removes its C++ QSGBatchRenderer::RhiVisualizer by it, and has no
     other use for it.
-  - Qt's 'void QSGBatchRenderer::RhiVisualizer::recordDrawCalls(const
-    QList<DrawCall> &drawCalls, QRhiCommandBuffer *cb,
-    QRhiShaderResourceBindings *srb, bool blendOneOne)': names
-    'QList<QSGBatchRenderer::RhiVisualizer::DrawCall>', which has no cute
-    class yet.
 
   What has no ritual
   ------------------
 
-  1 of the 6 functions Qt declares: 1 leans on 'QSGBatchRenderer.
+  2 of the 7 functions Qt declares: 2 leans on 'QSGBatchRenderer.
 
   What to expect
   --------------
@@ -74,7 +91,7 @@ class RhiVisualizer(QSGBatchRenderer.Visualizer):
   - A function giving a QSGBatchRenderer::RhiVisualizer back gives a copy the
     ritual made for Python, in a new cute QSGBatchRenderer::RhiVisualizer.
   - Each name of Qt's QSGBatchRenderer::RhiVisualizer that has no cute
-    function yet, '__init__', 'recordDrawCalls', holds a function that raises
+    function yet, '__init__', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -95,9 +112,8 @@ class RhiVisualizer(QSGBatchRenderer.Visualizer):
     What exists
     -----------
 
-    No function of Qt's QSGBatchRenderer::RhiVisualizer::DrawCall yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QSGBatchRenderer::RhiVisualizer::DrawCall yet. It can
+    be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -165,9 +181,61 @@ class RhiVisualizer(QSGBatchRenderer.Visualizer):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> DrawCall:
+      """
+      Gives a new QSGBatchRenderer::RhiVisualizer::DrawCall made by Qt's copy
+      constructor: a C++ QSGBatchRenderer::RhiVisualizer::DrawCall of its
+      own, which Python owns, holding what this one holds.
+      """
+      return RhiVisualizer.DrawCall(self)
+
+    def __deepcopy__(self, memo: dict) -> DrawCall:
+      """As '__copy__': C++ copies a QSGBatchRenderer::RhiVisualizer::DrawCall whole."""
+      return RhiVisualizer.DrawCall(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGBatchRenderer::RhiVisualizer::DrawCall::DrawCall()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgbatchrenderer-rhivisualizer-drawcall.html
+      """
+      #  QSGBatchRenderer::RhiVisualizer::DrawCall::DrawCall()
+      self._noteCreation(RhiVisualizer.DrawCall, lambda: Rituals.call(
+          'ritual_ZN16QSGBatchRenderer13RhiVisualizer8DrawCallC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: RhiVisualizer.DrawCall) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGBatchRenderer::RhiVisualizer::DrawCall::DrawCall(const
+      QSGBatchRenderer::RhiVisualizer::DrawCall &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgbatchrenderer-rhivisualizer-drawcall.html
+
+      Parameters
+      ----------
+
+      other : RhiVisualizer.DrawCall
+        Passed on as a value: Qt reads the C++
+        QSGBatchRenderer::RhiVisualizer::DrawCall, which stays Python's own.
+      """
+      #  QSGBatchRenderer::RhiVisualizer::DrawCall::DrawCall(const
+      #      QSGBatchRenderer::RhiVisualizer::DrawCall &other)
+      self._noteCreation(RhiVisualizer.DrawCall, lambda: Rituals.call(
+          'ritual_ZN16QSGBatchRenderer13RhiVisualizer8DrawCallC1ERKS1_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -188,6 +256,19 @@ class RhiVisualizer(QSGBatchRenderer.Visualizer):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QSGBatchRenderer::RhiVisualizer::DrawCall>': the list of
+  #  QSGBatchRenderer::RhiVisualizer::DrawCall, which 'QList[DrawCall]'
+  #  gives. It is made here, so that there is one as soon as there can be a
+  #  QSGBatchRenderer::RhiVisualizer::DrawCall.
+  QList.createKind(
+      DrawCall, 'value',
+      make='ritual_list_make_QSGBatchRenderer__RhiVisualizer__DrawCall',
+      add='ritual_list_add_QSGBatchRenderer__RhiVisualizer__DrawCall',
+      size='ritual_list_size_QSGBatchRenderer__RhiVisualizer__DrawCall',
+      at='ritual_list_at_QSGBatchRenderer__RhiVisualizer__DrawCall',
+      drop='ritual_list_drop_QSGBatchRenderer__RhiVisualizer__DrawCall',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -216,6 +297,14 @@ class RhiVisualizer(QSGBatchRenderer.Visualizer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGBatchRenderer::RhiVisualizer, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_vs = Field()
+  m_fs = Field()
+  m_randomGenerator = Field()
 
   #  Virtual Variables
 
@@ -223,9 +312,103 @@ class RhiVisualizer(QSGBatchRenderer.Visualizer):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_vs.GET
+  def _getM_vs(self) -> QShader:
+    """
+    Reads Qt's data member 'QShader QSGBatchRenderer::RhiVisualizer::m_vs' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGBatchRenderer::RhiVisualizer. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QShader QSGBatchRenderer::RhiVisualizer::m_vs
+    address = self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer13RhiVisualizer4m_vs',
+    )
+    from ..QtGui import QShader
+    return QShader._cuteInside(address, self)
+
+  @m_fs.GET
+  def _getM_fs(self) -> QShader:
+    """
+    Reads Qt's data member 'QShader QSGBatchRenderer::RhiVisualizer::m_fs' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGBatchRenderer::RhiVisualizer. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QShader QSGBatchRenderer::RhiVisualizer::m_fs
+    address = self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer13RhiVisualizer4m_fs',
+    )
+    from ..QtGui import QShader
+    return QShader._cuteInside(address, self)
+
+  @m_randomGenerator.GET
+  def _getM_randomGenerator(self) -> QRandomGenerator:
+    """
+    Reads Qt's data member 'QRandomGenerator
+    QSGBatchRenderer::RhiVisualizer::m_randomGenerator' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSGBatchRenderer::RhiVisualizer. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QRandomGenerator
+    #      QSGBatchRenderer::RhiVisualizer::m_randomGenerator
+    address = self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer13RhiVisualizer17m_randomGenerator',
+    )
+    from ..QtCore import QRandomGenerator
+    return QRandomGenerator._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_vs.SET
+  def _setM_vs(self, value: QShader) -> None:
+    """
+    Writes Qt's data member 'QShader QSGBatchRenderer::RhiVisualizer::m_vs'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QShader
+    if not isinstance(value, QShader):
+      raise TypeException('m_vs', value, QShader)
+    #  writes the data member QShader QSGBatchRenderer::RhiVisualizer::m_vs
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer13RhiVisualizer4m_vs',
+        self._valueOf(value),
+    )
+
+  @m_fs.SET
+  def _setM_fs(self, value: QShader) -> None:
+    """
+    Writes Qt's data member 'QShader QSGBatchRenderer::RhiVisualizer::m_fs'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QShader
+    if not isinstance(value, QShader):
+      raise TypeException('m_fs', value, QShader)
+    #  writes the data member QShader QSGBatchRenderer::RhiVisualizer::m_fs
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer13RhiVisualizer4m_fs',
+        self._valueOf(value),
+    )
+
+  @m_randomGenerator.SET
+  def _setM_randomGenerator(self, value: QRandomGenerator) -> None:
+    """
+    Writes Qt's data member 'QRandomGenerator
+    QSGBatchRenderer::RhiVisualizer::m_randomGenerator'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRandomGenerator
+    if not isinstance(value, QRandomGenerator):
+      raise TypeException('m_randomGenerator', value, QRandomGenerator)
+    #  writes the data member QRandomGenerator
+    #      QSGBatchRenderer::RhiVisualizer::m_randomGenerator
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer13RhiVisualizer17m_randomGenerator',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -242,16 +425,26 @@ class RhiVisualizer(QSGBatchRenderer.Visualizer):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QSGBatchRenderer::RhiVisualizer::RhiVisualizer(Renderer
-    *renderer)': leans on
-    'QSGBatchRenderer::Visualizer::visualizeChangesPrepare(
-    QSGBatchRenderer::Node*, unsigned int)', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
+    - Qt's 'QSGBatchRenderer::RhiVisualizer::RhiVisualizer(Renderer
+      *renderer)': leans on
+      'QSGBatchRenderer::Visualizer::visualizeChangesPrepare(
+      QSGBatchRenderer::Node*, unsigned int)', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
+    - Qt's 'QSGBatchRenderer::RhiVisualizer::RhiVisualizer(const
+      QSGBatchRenderer::RhiVisualizer &other)': leans on
+      'QSGBatchRenderer::Visualizer::visualizeChangesPrepare(
+      QSGBatchRenderer::Node*, unsigned int)', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QSGBatchRenderer.RhiVisualizer.__init__' has no cute function "
         "yet. Qt's 'QSGBatchRenderer::RhiVisualizer::RhiVisualizer(Renderer "
         "*renderer)': leans on "
+        "'QSGBatchRenderer::Visualizer::visualizeChangesPrepare(QSGBatchRend"
+        "erer::Node*, unsigned int)', which Qt's source does not mark for "
+        "use from outside Qt and has no code for that could be taken. Qt's "
+        "'QSGBatchRenderer::RhiVisualizer::RhiVisualizer(const "
+        "QSGBatchRenderer::RhiVisualizer &other)': leans on "
         "'QSGBatchRenderer::Visualizer::visualizeChangesPrepare(QSGBatchRend"
         "erer::Node*, unsigned int)', which Qt's source does not mark for "
         "use from outside Qt and has no code for that could be taken.")
@@ -316,20 +509,57 @@ class RhiVisualizer(QSGBatchRenderer.Visualizer):
           'Ev')
     self.uglySide.call(ritual)
 
-  @staticmethod
-  def recordDrawCalls(*__, **_) -> Never:
+  @overload(QList[DrawCall], QRhiCommandBuffer, QRhiShaderResourceBindings)
+  @overload(QList[DrawCall], QRhiCommandBuffer, NoneType)
+  @overload(QList[DrawCall], NoneType, QRhiShaderResourceBindings)
+  @overload(QList[DrawCall], NoneType, NoneType)
+  @overload(
+      QList[DrawCall], QRhiCommandBuffer, QRhiShaderResourceBindings, bool,
+  )
+  @overload(QList[DrawCall], QRhiCommandBuffer, NoneType, bool)
+  @overload(QList[DrawCall], NoneType, QRhiShaderResourceBindings, bool)
+  @overload(QList[DrawCall], NoneType, NoneType, bool)
+  def recordDrawCalls(
+      self,
+      drawCalls: QList[DrawCall],
+      cb: Optional[QRhiCommandBuffer],
+      srb: Optional[QRhiShaderResourceBindings],
+      blendOneOne: bool = False,
+  ) -> None:
     """
-    Qt's 'void QSGBatchRenderer::RhiVisualizer::recordDrawCalls(const
+    Calls Qt's 'void QSGBatchRenderer::RhiVisualizer::recordDrawCalls(const
     QList<DrawCall> &drawCalls, QRhiCommandBuffer *cb,
-    QRhiShaderResourceBindings *srb, bool blendOneOne)': names
-    'QList<QSGBatchRenderer::RhiVisualizer::DrawCall>', which has no cute
-    class yet.
+    QRhiShaderResourceBindings *srb, bool blendOneOne)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgbatchrenderer-rhivisualizer.html
+
+    Parameters
+    ----------
+
+    drawCalls : QList[DrawCall]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    cb : Optional[QRhiCommandBuffer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    srb : Optional[QRhiShaderResourceBindings]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    blendOneOne : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
     """
-    raise NotImplementedError(
-        "'QSGBatchRenderer.RhiVisualizer.recordDrawCalls' has no cute "
-        "function yet. Qt's 'void "
-        "QSGBatchRenderer::RhiVisualizer::recordDrawCalls(const "
-        "QList<DrawCall> &drawCalls, QRhiCommandBuffer *cb, "
-        "QRhiShaderResourceBindings *srb, bool blendOneOne)': names "
-        "'QList<QSGBatchRenderer::RhiVisualizer::DrawCall>', which has no "
-        "cute class yet.")
+    #  void QSGBatchRenderer::RhiVisualizer::recordDrawCalls(const
+    #      QList<DrawCall> &drawCalls, QRhiCommandBuffer *cb,
+    #      QRhiShaderResourceBindings *srb, bool blendOneOne)
+    self.uglySide.call(
+        'ritual_ZN16QSGBatchRenderer13RhiVisualizer15recordDrawCallsERK5QLi'
+        'stINS0_8DrawCallEEP17QRhiCommandBufferP26QRhiShaderResourceBinding'
+        'sb',
+        self._valueOf(drawCalls), self._addressOf(cb), self._addressOf(srb),
+        blendOneOne,
+    )

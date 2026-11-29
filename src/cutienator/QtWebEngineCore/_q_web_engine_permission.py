@@ -270,6 +270,18 @@ class QWebEnginePermission(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWebEnginePermission:
+    """
+    Gives a new QWebEnginePermission made by Qt's copy constructor: a C++
+    QWebEnginePermission of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QWebEnginePermission(self)
+
+  def __deepcopy__(self, memo: dict) -> QWebEnginePermission:
+    """As '__copy__': C++ copies a QWebEnginePermission whole."""
+    return QWebEnginePermission(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QWebEnginePermission) -> bool:
     """

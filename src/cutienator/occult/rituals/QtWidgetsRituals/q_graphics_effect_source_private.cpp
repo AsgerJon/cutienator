@@ -475,3 +475,81 @@ bool ritual_take_QGraphicsEffectSourcePrivate(
 
 #endif  // QT_CONFIG(graphicseffect)
 #endif  // QT_CONFIG(graphicseffect)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicseffect)
+#if QT_CONFIG(graphicseffect)
+#include <QtGui/qpixmapcache.h>
+
+//  reads the data member Qt::CoordinateSystem
+//      QGraphicsEffectSourcePrivate::m_cachedSystem
+extern "C" Q_DECL_EXPORT
+Qt::CoordinateSystem ritual_get_28QGraphicsEffectSourcePrivate14m_cachedSystem(
+    QGraphicsEffectSourcePrivate *self) {
+  return self->m_cachedSystem;
+}
+
+//  writes the data member Qt::CoordinateSystem
+//      QGraphicsEffectSourcePrivate::m_cachedSystem
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QGraphicsEffectSourcePrivate14m_cachedSystem(
+    QGraphicsEffectSourcePrivate *self,
+    Qt::CoordinateSystem value) {
+  self->m_cachedSystem = value;
+}
+
+//  reads the data member QGraphicsEffect::PixmapPadMode
+//      QGraphicsEffectSourcePrivate::m_cachedMode
+extern "C" Q_DECL_EXPORT
+QGraphicsEffect::PixmapPadMode ritual_get_28QGraphicsEffectSourcePrivate12m_cachedMode(
+    QGraphicsEffectSourcePrivate *self) {
+  return self->m_cachedMode;
+}
+
+//  writes the data member QGraphicsEffect::PixmapPadMode
+//      QGraphicsEffectSourcePrivate::m_cachedMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QGraphicsEffectSourcePrivate12m_cachedMode(
+    QGraphicsEffectSourcePrivate *self,
+    QGraphicsEffect::PixmapPadMode value) {
+  self->m_cachedMode = value;
+}
+
+//  reads the data member QPoint QGraphicsEffectSourcePrivate::m_cachedOffset
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_28QGraphicsEffectSourcePrivate14m_cachedOffset(
+    QGraphicsEffectSourcePrivate *self) {
+  return &self->m_cachedOffset;
+}
+
+//  writes the data member QPoint
+//      QGraphicsEffectSourcePrivate::m_cachedOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QGraphicsEffectSourcePrivate14m_cachedOffset(
+    QGraphicsEffectSourcePrivate *self,
+    const QPoint *value) {
+  self->m_cachedOffset = *value;
+}
+
+//  reads the data member QPixmapCache::Key
+//      QGraphicsEffectSourcePrivate::m_cacheKey
+extern "C" Q_DECL_EXPORT
+QPixmapCache::Key *ritual_get_28QGraphicsEffectSourcePrivate10m_cacheKey(
+    QGraphicsEffectSourcePrivate *self) {
+  return &self->m_cacheKey;
+}
+
+//  writes the data member QPixmapCache::Key
+//      QGraphicsEffectSourcePrivate::m_cacheKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QGraphicsEffectSourcePrivate10m_cacheKey(
+    QGraphicsEffectSourcePrivate *self,
+    const QPixmapCache::Key *value) {
+  self->m_cacheKey = *value;
+}
+
+#endif  // QT_CONFIG(graphicseffect)
+#endif  // QT_CONFIG(graphicseffect)

@@ -22,7 +22,7 @@ from ..cute import WAIT
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
 
 class QGeometryFactory(Qt3DCore.QAbstractFunctor):
@@ -50,6 +50,13 @@ class QGeometryFactory(Qt3DCore.QAbstractFunctor):
   - Qt's 'bool operator==(const QGeometryFactory &lhs, const QGeometryFactory
     &rhs)': an operator between other classes, written inside this one.
 
+  What has no ritual
+  ------------------
+
+  1 of the 5 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -61,6 +68,9 @@ class QGeometryFactory(Qt3DCore.QAbstractFunctor):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DCore::QGeometryFactory.
+  - Each name of Qt's Qt3DCore::QGeometryFactory that has no cute function
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -160,6 +170,19 @@ class QGeometryFactory(Qt3DCore.QAbstractFunctor):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'Qt3DCore::QGeometryFactory::QGeometryFactory()': the class is
+    abstract, so C++ cannot make one, and the C++ class of ours does not fill
+    in every function it leaves open.
+    """
+    raise NotImplementedError(
+        "'Qt3DCore.QGeometryFactory.__init__' has no cute function yet. "
+        "Qt's 'Qt3DCore::QGeometryFactory::QGeometryFactory()': the class "
+        "is abstract, so C++ cannot make one, and the C++ class of ours "
+        "does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

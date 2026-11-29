@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtCore import QObjectPrivate
@@ -34,7 +36,10 @@ class QQuickKeyNavigationAttachedPrivate(QObjectPrivate):
   -----------
 
   No function of Qt's QQuickKeyNavigationAttachedPrivate yet. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickKeyNavigationAttachedPrivate that Python can read are attributes, 6
+  in all: 'leftSet', 'rightSet', 'upSet', 'downSet', 'tabSet', 'backtabSet';
+  see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -66,6 +71,17 @@ class QQuickKeyNavigationAttachedPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickKeyNavigationAttachedPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  leftSet = Field()
+  rightSet = Field()
+  upSet = Field()
+  downSet = Field()
+  tabSet = Field()
+  backtabSet = Field()
 
   #  Virtual Variables
 
@@ -73,9 +89,162 @@ class QQuickKeyNavigationAttachedPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @leftSet.GET
+  def _getLeftSet(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickKeyNavigationAttachedPrivate::leftSet'.
+    """
+    #  reads the data member bool QQuickKeyNavigationAttachedPrivate::leftSet
+    return self.uglySide.call(
+        'ritual_get_34QQuickKeyNavigationAttachedPrivate7leftSet',
+    )
+
+  @rightSet.GET
+  def _getRightSet(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickKeyNavigationAttachedPrivate::rightSet'.
+    """
+    #  reads the data member bool
+    #      QQuickKeyNavigationAttachedPrivate::rightSet
+    return self.uglySide.call(
+        'ritual_get_34QQuickKeyNavigationAttachedPrivate8rightSet',
+    )
+
+  @upSet.GET
+  def _getUpSet(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickKeyNavigationAttachedPrivate::upSet'.
+    """
+    #  reads the data member bool QQuickKeyNavigationAttachedPrivate::upSet
+    return self.uglySide.call(
+        'ritual_get_34QQuickKeyNavigationAttachedPrivate5upSet',
+    )
+
+  @downSet.GET
+  def _getDownSet(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickKeyNavigationAttachedPrivate::downSet'.
+    """
+    #  reads the data member bool QQuickKeyNavigationAttachedPrivate::downSet
+    return self.uglySide.call(
+        'ritual_get_34QQuickKeyNavigationAttachedPrivate7downSet',
+    )
+
+  @tabSet.GET
+  def _getTabSet(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickKeyNavigationAttachedPrivate::tabSet'.
+    """
+    #  reads the data member bool QQuickKeyNavigationAttachedPrivate::tabSet
+    return self.uglySide.call(
+        'ritual_get_34QQuickKeyNavigationAttachedPrivate6tabSet',
+    )
+
+  @backtabSet.GET
+  def _getBacktabSet(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickKeyNavigationAttachedPrivate::backtabSet'.
+    """
+    #  reads the data member bool
+    #      QQuickKeyNavigationAttachedPrivate::backtabSet
+    return self.uglySide.call(
+        'ritual_get_34QQuickKeyNavigationAttachedPrivate10backtabSet',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @leftSet.SET
+  def _setLeftSet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickKeyNavigationAttachedPrivate::leftSet'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('leftSet', value, bool)
+    #  writes the data member bool
+    #      QQuickKeyNavigationAttachedPrivate::leftSet
+    self.uglySide.call(
+        'ritual_set_34QQuickKeyNavigationAttachedPrivate7leftSet', value,
+    )
+
+  @rightSet.SET
+  def _setRightSet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickKeyNavigationAttachedPrivate::rightSet'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('rightSet', value, bool)
+    #  writes the data member bool
+    #      QQuickKeyNavigationAttachedPrivate::rightSet
+    self.uglySide.call(
+        'ritual_set_34QQuickKeyNavigationAttachedPrivate8rightSet', value,
+    )
+
+  @upSet.SET
+  def _setUpSet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickKeyNavigationAttachedPrivate::upSet'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('upSet', value, bool)
+    #  writes the data member bool QQuickKeyNavigationAttachedPrivate::upSet
+    self.uglySide.call(
+        'ritual_set_34QQuickKeyNavigationAttachedPrivate5upSet', value,
+    )
+
+  @downSet.SET
+  def _setDownSet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickKeyNavigationAttachedPrivate::downSet'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('downSet', value, bool)
+    #  writes the data member bool
+    #      QQuickKeyNavigationAttachedPrivate::downSet
+    self.uglySide.call(
+        'ritual_set_34QQuickKeyNavigationAttachedPrivate7downSet', value,
+    )
+
+  @tabSet.SET
+  def _setTabSet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickKeyNavigationAttachedPrivate::tabSet'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('tabSet', value, bool)
+    #  writes the data member bool QQuickKeyNavigationAttachedPrivate::tabSet
+    self.uglySide.call(
+        'ritual_set_34QQuickKeyNavigationAttachedPrivate6tabSet', value,
+    )
+
+  @backtabSet.SET
+  def _setBacktabSet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickKeyNavigationAttachedPrivate::backtabSet'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('backtabSet', value, bool)
+    #  writes the data member bool
+    #      QQuickKeyNavigationAttachedPrivate::backtabSet
+    self.uglySide.call(
+        'ritual_set_34QQuickKeyNavigationAttachedPrivate10backtabSet', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

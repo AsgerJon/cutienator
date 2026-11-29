@@ -74,3 +74,21 @@ void ritual_ZN30QQuick3DParticleShapeDataUtilsD1Ev(
     QQuick3DParticleShapeDataUtils *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuick3DParticleShapeDataUtils::QQuick3DParticleShapeDataUtils()
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleShapeDataUtils *ritual_ZN30QQuick3DParticleShapeDataUtilsC1Ev() {
+  return new QQuick3DParticleShapeDataUtils();
+}
+
+//  QQuick3DParticleShapeDataUtils::QQuick3DParticleShapeDataUtils(const
+//      QQuick3DParticleShapeDataUtils &other)
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleShapeDataUtils *ritual_ZN30QQuick3DParticleShapeDataUtilsC1ERKS_(
+    const QQuick3DParticleShapeDataUtils *other) {
+  return new QQuick3DParticleShapeDataUtils(*other);
+}

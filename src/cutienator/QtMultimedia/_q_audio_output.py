@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -46,7 +48,8 @@ class QAudioOutput(QObject):
   call so far, 12 names in all: 'metaObject', 'tr', 'device', 'volume',
   'isMuted', 'setDevice', 'setVolume', 'setMuted', 'deviceChanged',
   'volumeChanged', 'mutedChanged', 'handle'. It can be made from Python, in 2
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QAudioOutput that Python can
+  read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -149,12 +152,28 @@ class QAudioOutput(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAudioOutput, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QPlatformAudioOutput]:
+    """
+    Reads Qt's data member 'QPlatformAudioOutput * QAudioOutput::d'.
+    """
+    #  reads the data member QPlatformAudioOutput * QAudioOutput::d
+    address = self.uglySide.call('ritual_get_12QAudioOutput1d')
+    from . import QPlatformAudioOutput
+    return QPlatformAudioOutput._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -230,6 +249,18 @@ class QAudioOutput(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.SET
+  def _setD(self, value: QPlatformAudioOutput) -> None:
+    """
+    Writes Qt's data member 'QPlatformAudioOutput * QAudioOutput::d'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPlatformAudioOutput
+    if not isinstance(value, (QPlatformAudioOutput, NoneType)):
+      raise TypeException('d', value, QPlatformAudioOutput, NoneType)
+    #  writes the data member QPlatformAudioOutput * QAudioOutput::d
+    self.uglySide.call('ritual_set_12QAudioOutput1d', self._addressOf(value))
 
   @overload(QAudioDevice)
   def setDevice(self, device: QAudioDevice) -> None:

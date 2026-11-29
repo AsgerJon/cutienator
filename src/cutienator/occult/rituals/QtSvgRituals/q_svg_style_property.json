@@ -15,6 +15,15 @@
     "ritual_ZNK17QSvgStyleProperty4typeEv": ["unsigned char", "address"],
     "ritual_ZNK17QSvgStyleProperty9isDefaultEv": ["bool", "address"],
     "ritual_take_QSvgStyleProperty": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK17QSvgStyleProperty9isDefaultEv": ["bool", "address"]
+    "ritual_own_ZNK17QSvgStyleProperty9isDefaultEv": ["bool", "address"],
+    "ritual_list_make_QSvgStyleProperty_ptr": ["address"],
+    "ritual_list_add_QSvgStyleProperty_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QSvgStyleProperty_ptr": ["long long", "address"],
+    "ritual_list_at_QSvgStyleProperty_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QSvgStyleProperty_ptr": ["nothing", "address"]
   }
 }

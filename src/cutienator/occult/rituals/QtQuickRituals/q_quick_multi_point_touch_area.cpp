@@ -1259,3 +1259,223 @@ void ritual_drop_QQuickMultiPointTouchArea__QQmlListProperty_QQuickTouchPoint(
     QQmlListProperty<QQuickTouchPoint> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qeventpoint.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QMap<int, QQuickTouchPoint *>
+//      QQuickMultiPointTouchArea::_touchPrototypes
+extern "C" Q_DECL_EXPORT
+QMap<int, QQuickTouchPoint *> *ritual_get_25QQuickMultiPointTouchArea16_touchPrototypes(
+    QQuickMultiPointTouchArea *self) {
+  return &self->_touchPrototypes;
+}
+
+//  writes the data member QMap<int, QQuickTouchPoint *>
+//      QQuickMultiPointTouchArea::_touchPrototypes
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickMultiPointTouchArea16_touchPrototypes(
+    QQuickMultiPointTouchArea *self,
+    const QMap<int, QQuickTouchPoint *> *value) {
+  self->_touchPrototypes = *value;
+}
+
+//  reads the data member QMap<int, QObject *>
+//      QQuickMultiPointTouchArea::_touchPoints
+extern "C" Q_DECL_EXPORT
+QMap<int, QObject *> *ritual_get_25QQuickMultiPointTouchArea12_touchPoints(
+    QQuickMultiPointTouchArea *self) {
+  return &self->_touchPoints;
+}
+
+//  writes the data member QMap<int, QObject *>
+//      QQuickMultiPointTouchArea::_touchPoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickMultiPointTouchArea12_touchPoints(
+    QQuickMultiPointTouchArea *self,
+    const QMap<int, QObject *> *value) {
+  self->_touchPoints = *value;
+}
+
+//  reads the data member QList<QObject *>
+//      QQuickMultiPointTouchArea::_releasedTouchPoints
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_25QQuickMultiPointTouchArea20_releasedTouchPoints(
+    QQuickMultiPointTouchArea *self) {
+  return &self->_releasedTouchPoints;
+}
+
+//  writes the data member QList<QObject *>
+//      QQuickMultiPointTouchArea::_releasedTouchPoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickMultiPointTouchArea20_releasedTouchPoints(
+    QQuickMultiPointTouchArea *self,
+    const QList<QObject *> *value) {
+  self->_releasedTouchPoints = *value;
+}
+
+//  reads the data member QList<QObject *>
+//      QQuickMultiPointTouchArea::_pressedTouchPoints
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_25QQuickMultiPointTouchArea19_pressedTouchPoints(
+    QQuickMultiPointTouchArea *self) {
+  return &self->_pressedTouchPoints;
+}
+
+//  writes the data member QList<QObject *>
+//      QQuickMultiPointTouchArea::_pressedTouchPoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickMultiPointTouchArea19_pressedTouchPoints(
+    QQuickMultiPointTouchArea *self,
+    const QList<QObject *> *value) {
+  self->_pressedTouchPoints = *value;
+}
+
+//  reads the data member QList<QObject *>
+//      QQuickMultiPointTouchArea::_movedTouchPoints
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_25QQuickMultiPointTouchArea17_movedTouchPoints(
+    QQuickMultiPointTouchArea *self) {
+  return &self->_movedTouchPoints;
+}
+
+//  writes the data member QList<QObject *>
+//      QQuickMultiPointTouchArea::_movedTouchPoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickMultiPointTouchArea17_movedTouchPoints(
+    QQuickMultiPointTouchArea *self,
+    const QList<QObject *> *value) {
+  self->_movedTouchPoints = *value;
+}
+
+//  reads the data member int QQuickMultiPointTouchArea::_minimumTouchPoints
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QQuickMultiPointTouchArea19_minimumTouchPoints(
+    QQuickMultiPointTouchArea *self) {
+  return self->_minimumTouchPoints;
+}
+
+//  writes the data member int QQuickMultiPointTouchArea::_minimumTouchPoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickMultiPointTouchArea19_minimumTouchPoints(
+    QQuickMultiPointTouchArea *self,
+    int value) {
+  self->_minimumTouchPoints = value;
+}
+
+//  reads the data member int QQuickMultiPointTouchArea::_maximumTouchPoints
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QQuickMultiPointTouchArea19_maximumTouchPoints(
+    QQuickMultiPointTouchArea *self) {
+  return self->_maximumTouchPoints;
+}
+
+//  writes the data member int QQuickMultiPointTouchArea::_maximumTouchPoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickMultiPointTouchArea19_maximumTouchPoints(
+    QQuickMultiPointTouchArea *self,
+    int value) {
+  self->_maximumTouchPoints = value;
+}
+
+//  reads the data member QList<int>
+//      QQuickMultiPointTouchArea::_lastFilterableTouchPointIds
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_25QQuickMultiPointTouchArea28_lastFilterableTouchPointIds(
+    QQuickMultiPointTouchArea *self) {
+  return &self->_lastFilterableTouchPointIds;
+}
+
+//  writes the data member QList<int>
+//      QQuickMultiPointTouchArea::_lastFilterableTouchPointIds
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickMultiPointTouchArea28_lastFilterableTouchPointIds(
+    QQuickMultiPointTouchArea *self,
+    const QList<int> *value) {
+  self->_lastFilterableTouchPointIds = *value;
+}
+
+//  reads the data member QEventPoint
+//      QQuickMultiPointTouchArea::_mouseQpaTouchPoint
+extern "C" Q_DECL_EXPORT
+QEventPoint *ritual_get_25QQuickMultiPointTouchArea19_mouseQpaTouchPoint(
+    QQuickMultiPointTouchArea *self) {
+  return &self->_mouseQpaTouchPoint;
+}
+
+//  writes the data member QEventPoint
+//      QQuickMultiPointTouchArea::_mouseQpaTouchPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickMultiPointTouchArea19_mouseQpaTouchPoint(
+    QQuickMultiPointTouchArea *self,
+    const QEventPoint *value) {
+  self->_mouseQpaTouchPoint = *value;
+}
+
+//  reads the data member const QPointingDevice *
+//      QQuickMultiPointTouchArea::_touchMouseDevice
+extern "C" Q_DECL_EXPORT
+const QPointingDevice *ritual_get_25QQuickMultiPointTouchArea17_touchMouseDevice(
+    QQuickMultiPointTouchArea *self) {
+  return self->_touchMouseDevice;
+}
+
+//  writes the data member const QPointingDevice *
+//      QQuickMultiPointTouchArea::_touchMouseDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickMultiPointTouchArea17_touchMouseDevice(
+    QQuickMultiPointTouchArea *self,
+    const QPointingDevice *value) {
+  self->_touchMouseDevice = value;
+}
+
+//  reads the data member QPointF QQuickMultiPointTouchArea::_mousePos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_25QQuickMultiPointTouchArea9_mousePos(
+    QQuickMultiPointTouchArea *self) {
+  return &self->_mousePos;
+}
+
+//  writes the data member QPointF QQuickMultiPointTouchArea::_mousePos
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickMultiPointTouchArea9_mousePos(
+    QQuickMultiPointTouchArea *self,
+    const QPointF *value) {
+  self->_mousePos = *value;
+}
+
+//  reads the data member bool QQuickMultiPointTouchArea::_stealMouse
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuickMultiPointTouchArea11_stealMouse(
+    QQuickMultiPointTouchArea *self) {
+  return self->_stealMouse;
+}
+
+//  writes the data member bool QQuickMultiPointTouchArea::_stealMouse
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickMultiPointTouchArea11_stealMouse(
+    QQuickMultiPointTouchArea *self,
+    bool value) {
+  self->_stealMouse = value;
+}
+
+//  reads the data member bool QQuickMultiPointTouchArea::_mouseEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuickMultiPointTouchArea13_mouseEnabled(
+    QQuickMultiPointTouchArea *self) {
+  return self->_mouseEnabled;
+}
+
+//  writes the data member bool QQuickMultiPointTouchArea::_mouseEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickMultiPointTouchArea13_mouseEnabled(
+    QQuickMultiPointTouchArea *self,
+    bool value) {
+  self->_mouseEnabled = value;
+}

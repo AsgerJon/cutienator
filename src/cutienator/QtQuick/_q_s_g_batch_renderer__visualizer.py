@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from . import QSGBatchRenderer
@@ -41,7 +43,9 @@ class Visualizer(CuteMixin, metaclass=MetaCute):
   that Python can call so far, 6 names in all: 'mode', 'setMode',
   'visualizeChangesPrepare', 'prepareVisualize', 'visualize',
   'releaseResources'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QSGBatchRenderer::Visualizer that Python can read are attributes, 2 in all:
+  'm_renderer', 'm_visualizeMode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -139,12 +143,44 @@ class Visualizer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGBatchRenderer::Visualizer, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_renderer = Field()
+  m_visualizeMode = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_renderer.GET
+  def _getM_renderer(self) -> Optional[QSGBatchRenderer.Renderer]:
+    """
+    Reads Qt's data member 'QSGBatchRenderer::Renderer *
+    QSGBatchRenderer::Visualizer::m_renderer'.
+    """
+    #  reads the data member Renderer *
+    #      QSGBatchRenderer::Visualizer::m_renderer
+    address = self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer10Visualizer10m_renderer',
+    )
+    return QSGBatchRenderer.Renderer._cuteAt(address)
+
+  @m_visualizeMode.GET
+  def _getM_visualizeMode(self) -> VisualizeMode:
+    """
+    Reads Qt's data member 'QSGBatchRenderer::Visualizer::VisualizeMode
+    QSGBatchRenderer::Visualizer::m_visualizeMode'.
+    """
+    #  reads the data member VisualizeMode
+    #      QSGBatchRenderer::Visualizer::m_visualizeMode
+    return Visualizer.VisualizeMode(self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer10Visualizer15m_visualizeMode',
+    ))
 
   def mode(self) -> VisualizeMode:
     """
@@ -169,6 +205,39 @@ class Visualizer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_renderer.SET
+  def _setM_renderer(self, value: QSGBatchRenderer.Renderer) -> None:
+    """
+    Writes Qt's data member 'QSGBatchRenderer::Renderer *
+    QSGBatchRenderer::Visualizer::m_renderer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSGBatchRenderer.Renderer, NoneType)):
+      raise TypeException(
+          'm_renderer', value, QSGBatchRenderer.Renderer, NoneType)
+    #  writes the data member Renderer *
+    #      QSGBatchRenderer::Visualizer::m_renderer
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer10Visualizer10m_renderer',
+        self._addressOf(value),
+    )
+
+  @m_visualizeMode.SET
+  def _setM_visualizeMode(self, value: VisualizeMode) -> None:
+    """
+    Writes Qt's data member 'QSGBatchRenderer::Visualizer::VisualizeMode
+    QSGBatchRenderer::Visualizer::m_visualizeMode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Visualizer.VisualizeMode):
+      raise TypeException('m_visualizeMode', value, Visualizer.VisualizeMode)
+    #  writes the data member VisualizeMode
+    #      QSGBatchRenderer::Visualizer::m_visualizeMode
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer10Visualizer15m_visualizeMode',
+        value.value,
+    )
 
   @overload(VisualizeMode)
   def setMode(self, mode: VisualizeMode) -> None:

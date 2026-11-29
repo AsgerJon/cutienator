@@ -59,3 +59,24 @@ void ritual_own_ZN25QQuickRotationAnimatorJob9writeBackEv(
     QQuickRotationAnimatorJob *self) {
   self->QQuickRotationAnimatorJob::writeBack();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickRotationAnimator::RotationDirection
+//      QQuickRotationAnimatorJob::m_direction
+extern "C" Q_DECL_EXPORT
+QQuickRotationAnimator::RotationDirection ritual_get_25QQuickRotationAnimatorJob11m_direction(
+    QQuickRotationAnimatorJob *self) {
+  return self->m_direction;
+}
+
+//  writes the data member QQuickRotationAnimator::RotationDirection
+//      QQuickRotationAnimatorJob::m_direction
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickRotationAnimatorJob11m_direction(
+    QQuickRotationAnimatorJob *self,
+    QQuickRotationAnimator::RotationDirection value) {
+  self->m_direction = value;
+}

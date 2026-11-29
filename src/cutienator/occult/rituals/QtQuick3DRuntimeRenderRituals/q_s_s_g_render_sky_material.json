@@ -25,6 +25,94 @@
     ],
     "ritual_drop_QSSGRenderSkyMaterial__QSSGRhiShaderPipelinePtr": [
       "nothing", "address"
+    ],
+    "ritual_get_21QSSGRenderSkyMaterial15radianceMapSize": ["int", "address"],
+    "ritual_set_21QSSGRenderSkyMaterial15radianceMapSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRenderSkyMaterial14iblSampleCount": ["int", "address"],
+    "ritual_set_21QSSGRenderSkyMaterial14iblSampleCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRenderSkyMaterial18iblSamplesPerFrame": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRenderSkyMaterial18iblSamplesPerFrame": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRenderSkyMaterial15iblRenderFrames": ["int", "address"],
+    "ritual_set_21QSSGRenderSkyMaterial15iblRenderFrames": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRenderSkyMaterial10skyboxMode": ["int", "address"],
+    "ritual_set_21QSSGRenderSkyMaterial10skyboxMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRenderSkyMaterial15wantsMoreFrames": [
+      "bool", "address"
+    ],
+    "ritual_set_21QSSGRenderSkyMaterial15wantsMoreFrames": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QSSGRenderSkyMaterial9enableIBL": ["bool", "address"],
+    "ritual_set_21QSSGRenderSkyMaterial9enableIBL": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QSSGRenderSkyMaterial16propertyUniforms": [
+      "address", "address"
+    ],
+    "ritual_set_21QSSGRenderSkyMaterial16propertyUniforms": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRenderSkyMaterial20fragmentShaderSource": [
+      "address", "address"
+    ],
+    "ritual_set_21QSSGRenderSkyMaterial20fragmentShaderSource": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRenderSkyMaterial13shaderPathKey": [
+      "address", "address"
+    ],
+    "ritual_set_21QSSGRenderSkyMaterial13shaderPathKey": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRenderSkyMaterial7isDirty": ["bool", "address"],
+    "ritual_set_21QSSGRenderSkyMaterial7isDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QSSGRenderSkyMaterial21isFragmentShaderDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_21QSSGRenderSkyMaterial21isFragmentShaderDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QSSGRenderSkyMaterial23isBackgroundShaderDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_21QSSGRenderSkyMaterial23isBackgroundShaderDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QSSGRenderSkyMaterial8bindings": ["address", "address"],
+    "ritual_set_21QSSGRenderSkyMaterial8bindings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRenderSkyMaterial18backgroundBindings": [
+      "address", "address"
+    ],
+    "ritual_set_21QSSGRenderSkyMaterial18backgroundBindings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRenderSkyMaterial22m_backgroundTonemapKey": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QSSGRenderSkyMaterial22m_backgroundTonemapKey": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QSSGRenderSkyMaterial21m_backgroundViewCount": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRenderSkyMaterial21m_backgroundViewCount": [
+      "nothing", "address", "int"
     ]
   }
 }

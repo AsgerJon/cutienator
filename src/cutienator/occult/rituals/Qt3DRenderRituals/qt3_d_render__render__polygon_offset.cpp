@@ -73,3 +73,21 @@ void ritual_own_ZN10Qt3DRender6Render13PolygonOffset16updatePropertiesEPKNS_12QR
     const Qt3DRender::QRenderState *node) {
   self->Qt3DRender::Render::PolygonOffset::updateProperties(node);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::Render::PolygonOffset::PolygonOffset()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::PolygonOffset *ritual_ZN10Qt3DRender6Render13PolygonOffsetC1Ev() {
+  return new CuteQt3DRender_Render_PolygonOffset();
+}
+
+//  Qt3DRender::Render::PolygonOffset::PolygonOffset(const
+//      Qt3DRender::Render::PolygonOffset &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::PolygonOffset *ritual_ZN10Qt3DRender6Render13PolygonOffsetC1ERKS1_(
+    const Qt3DRender::Render::PolygonOffset *other) {
+  return new CuteQt3DRender_Render_PolygonOffset(*other);
+}

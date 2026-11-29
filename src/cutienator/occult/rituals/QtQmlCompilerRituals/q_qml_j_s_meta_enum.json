@@ -73,6 +73,27 @@
     "ritual_drop_QQmlJSMetaEnum__QList_int": ["nothing", "address"],
     "ritual_drop_QQmlJSMetaEnum__QSharedPointer_const_QQmlJSScope": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN14QQmlJSMetaEnumC1ERKS_": ["address", "address"],
+    "ritual_get_14QQmlJSMetaEnum6m_keys": ["address", "address"],
+    "ritual_set_14QQmlJSMetaEnum6m_keys": ["nothing", "address", "address"],
+    "ritual_get_14QQmlJSMetaEnum8m_values": ["address", "address"],
+    "ritual_set_14QQmlJSMetaEnum8m_values": ["nothing", "address", "address"],
+    "ritual_get_14QQmlJSMetaEnum6m_name": ["text", "address"],
+    "ritual_set_14QQmlJSMetaEnum6m_name": ["nothing", "address", "text"],
+    "ritual_get_14QQmlJSMetaEnum7m_alias": ["text", "address"],
+    "ritual_set_14QQmlJSMetaEnum7m_alias": ["nothing", "address", "text"],
+    "ritual_get_14QQmlJSMetaEnum10m_typeName": ["text", "address"],
+    "ritual_set_14QQmlJSMetaEnum10m_typeName": ["nothing", "address", "text"],
+    "ritual_get_14QQmlJSMetaEnum12m_lineNumber": ["int", "address"],
+    "ritual_set_14QQmlJSMetaEnum12m_lineNumber": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QQmlJSMetaEnum8m_isFlag": ["bool", "address"],
+    "ritual_set_14QQmlJSMetaEnum8m_isFlag": ["nothing", "address", "bool"],
+    "ritual_get_14QQmlJSMetaEnum10m_isScoped": ["bool", "address"],
+    "ritual_set_14QQmlJSMetaEnum10m_isScoped": ["nothing", "address", "bool"],
+    "ritual_get_14QQmlJSMetaEnum7m_isQml": ["bool", "address"],
+    "ritual_set_14QQmlJSMetaEnum7m_isQml": ["nothing", "address", "bool"]
   }
 }

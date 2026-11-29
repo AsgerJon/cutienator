@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
 from ..occult import Rituals
@@ -34,7 +36,9 @@ class QStyleOptionDockWidget(QStyleOption):
   -----------
 
   No function of Qt's QStyleOptionDockWidget yet. It can be made from Python,
-  in 3 ways; see '__init__'.
+  in 3 ways; see '__init__'. The data members of Qt's QStyleOptionDockWidget
+  that Python can read are attributes, 5 in all: 'title', 'closable',
+  'movable', 'floatable', 'verticalTitleBar'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,6 +111,16 @@ class QStyleOptionDockWidget(QStyleOption):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStyleOptionDockWidget, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  title = Field()
+  closable = Field()
+  movable = Field()
+  floatable = Field()
+  verticalTitleBar = Field()
 
   #  Virtual Variables
 
@@ -114,9 +128,112 @@ class QStyleOptionDockWidget(QStyleOption):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @title.GET
+  def _getTitle(self) -> str:
+    """
+    Reads Qt's data member 'QString QStyleOptionDockWidget::title'.
+    """
+    #  reads the data member QString QStyleOptionDockWidget::title
+    return self.uglySide.call('ritual_get_22QStyleOptionDockWidget5title')
+
+  @closable.GET
+  def _getClosable(self) -> bool:
+    """
+    Reads Qt's data member 'bool QStyleOptionDockWidget::closable'.
+    """
+    #  reads the data member bool QStyleOptionDockWidget::closable
+    return self.uglySide.call('ritual_get_22QStyleOptionDockWidget8closable')
+
+  @movable.GET
+  def _getMovable(self) -> bool:
+    """
+    Reads Qt's data member 'bool QStyleOptionDockWidget::movable'.
+    """
+    #  reads the data member bool QStyleOptionDockWidget::movable
+    return self.uglySide.call('ritual_get_22QStyleOptionDockWidget7movable')
+
+  @floatable.GET
+  def _getFloatable(self) -> bool:
+    """
+    Reads Qt's data member 'bool QStyleOptionDockWidget::floatable'.
+    """
+    #  reads the data member bool QStyleOptionDockWidget::floatable
+    return self.uglySide.call(
+        'ritual_get_22QStyleOptionDockWidget9floatable',
+    )
+
+  @verticalTitleBar.GET
+  def _getVerticalTitleBar(self) -> bool:
+    """
+    Reads Qt's data member 'bool QStyleOptionDockWidget::verticalTitleBar'.
+    """
+    #  reads the data member bool QStyleOptionDockWidget::verticalTitleBar
+    return self.uglySide.call(
+        'ritual_get_22QStyleOptionDockWidget16verticalTitleBar',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @title.SET
+  def _setTitle(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QStyleOptionDockWidget::title'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('title', value, str)
+    #  writes the data member QString QStyleOptionDockWidget::title
+    self.uglySide.call('ritual_set_22QStyleOptionDockWidget5title', value)
+
+  @closable.SET
+  def _setClosable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QStyleOptionDockWidget::closable'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('closable', value, bool)
+    #  writes the data member bool QStyleOptionDockWidget::closable
+    self.uglySide.call('ritual_set_22QStyleOptionDockWidget8closable', value)
+
+  @movable.SET
+  def _setMovable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QStyleOptionDockWidget::movable'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('movable', value, bool)
+    #  writes the data member bool QStyleOptionDockWidget::movable
+    self.uglySide.call('ritual_set_22QStyleOptionDockWidget7movable', value)
+
+  @floatable.SET
+  def _setFloatable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QStyleOptionDockWidget::floatable'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('floatable', value, bool)
+    #  writes the data member bool QStyleOptionDockWidget::floatable
+    self.uglySide.call(
+        'ritual_set_22QStyleOptionDockWidget9floatable', value,
+    )
+
+  @verticalTitleBar.SET
+  def _setVerticalTitleBar(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QStyleOptionDockWidget::verticalTitleBar'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('verticalTitleBar', value, bool)
+    #  writes the data member bool QStyleOptionDockWidget::verticalTitleBar
+    self.uglySide.call(
+        'ritual_set_22QStyleOptionDockWidget16verticalTitleBar', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -125,6 +242,18 @@ class QStyleOptionDockWidget(QStyleOption):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStyleOptionDockWidget:
+    """
+    Gives a new QStyleOptionDockWidget made by Qt's copy constructor: a C++
+    QStyleOptionDockWidget of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QStyleOptionDockWidget(self)
+
+  def __deepcopy__(self, memo: dict) -> QStyleOptionDockWidget:
+    """As '__copy__': C++ copies a QStyleOptionDockWidget whole."""
+    return QStyleOptionDockWidget(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

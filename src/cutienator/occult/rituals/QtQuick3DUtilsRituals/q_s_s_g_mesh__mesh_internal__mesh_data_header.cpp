@@ -49,3 +49,89 @@ void ritual_ZN8QSSGMesh12MeshInternal14MeshDataHeaderD1Ev(
     QSSGMesh::MeshInternal::MeshDataHeader *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGMesh::MeshInternal::MeshDataHeader::MeshDataHeader()
+extern "C" Q_DECL_EXPORT
+QSSGMesh::MeshInternal::MeshDataHeader *ritual_ZN8QSSGMesh12MeshInternal14MeshDataHeaderC1Ev() {
+  return new QSSGMesh::MeshInternal::MeshDataHeader();
+}
+
+//  QSSGMesh::MeshInternal::MeshDataHeader::MeshDataHeader(const
+//      QSSGMesh::MeshInternal::MeshDataHeader &other)
+extern "C" Q_DECL_EXPORT
+QSSGMesh::MeshInternal::MeshDataHeader *ritual_ZN8QSSGMesh12MeshInternal14MeshDataHeaderC1ERKS1_(
+    const QSSGMesh::MeshInternal::MeshDataHeader *other) {
+  return new QSSGMesh::MeshInternal::MeshDataHeader(*other);
+}
+
+//  reads the data member quint32
+//      QSSGMesh::MeshInternal::MeshDataHeader::fileId
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_8QSSGMesh12MeshInternal14MeshDataHeader6fileId(
+    QSSGMesh::MeshInternal::MeshDataHeader *self) {
+  return self->fileId;
+}
+
+//  writes the data member quint32
+//      QSSGMesh::MeshInternal::MeshDataHeader::fileId
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh12MeshInternal14MeshDataHeader6fileId(
+    QSSGMesh::MeshInternal::MeshDataHeader *self,
+    quint32 value) {
+  self->fileId = value;
+}
+
+//  reads the data member quint16
+//      QSSGMesh::MeshInternal::MeshDataHeader::fileVersion
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_8QSSGMesh12MeshInternal14MeshDataHeader11fileVersion(
+    QSSGMesh::MeshInternal::MeshDataHeader *self) {
+  return self->fileVersion;
+}
+
+//  writes the data member quint16
+//      QSSGMesh::MeshInternal::MeshDataHeader::fileVersion
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh12MeshInternal14MeshDataHeader11fileVersion(
+    QSSGMesh::MeshInternal::MeshDataHeader *self,
+    quint16 value) {
+  self->fileVersion = value;
+}
+
+//  reads the data member quint16
+//      QSSGMesh::MeshInternal::MeshDataHeader::flags
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_8QSSGMesh12MeshInternal14MeshDataHeader5flags(
+    QSSGMesh::MeshInternal::MeshDataHeader *self) {
+  return self->flags;
+}
+
+//  writes the data member quint16
+//      QSSGMesh::MeshInternal::MeshDataHeader::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh12MeshInternal14MeshDataHeader5flags(
+    QSSGMesh::MeshInternal::MeshDataHeader *self,
+    quint16 value) {
+  self->flags = value;
+}
+
+//  reads the data member quint32
+//      QSSGMesh::MeshInternal::MeshDataHeader::sizeInBytes
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_8QSSGMesh12MeshInternal14MeshDataHeader11sizeInBytes(
+    QSSGMesh::MeshInternal::MeshDataHeader *self) {
+  return self->sizeInBytes;
+}
+
+//  writes the data member quint32
+//      QSSGMesh::MeshInternal::MeshDataHeader::sizeInBytes
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh12MeshInternal14MeshDataHeader11sizeInBytes(
+    QSSGMesh::MeshInternal::MeshDataHeader *self,
+    quint32 value) {
+  self->sizeInBytes = value;
+}

@@ -1177,3 +1177,30 @@ QVariant *ritual_own_ZN18QGraphicsVideoItem10itemChangeEN13QGraphicsItem18Graphi
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  reads the data member QGraphicsVideoItemPrivate *
+//      QGraphicsVideoItem::d_ptr
+extern "C" Q_DECL_EXPORT
+QGraphicsVideoItemPrivate *ritual_get_18QGraphicsVideoItem5d_ptr(
+    QGraphicsVideoItem *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QGraphicsVideoItemPrivate *
+//      QGraphicsVideoItem::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGraphicsVideoItem5d_ptr(
+    QGraphicsVideoItem *self,
+    QGraphicsVideoItemPrivate *value) {
+  self->d_ptr = value;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

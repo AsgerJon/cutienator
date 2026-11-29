@@ -64,8 +64,8 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
   'clearcoatNormalStrength', 'transmissionFactor', 'thicknessFactor',
   'attenuationDistance', 'attenuationColor', 'isUnshaded',
   'hasCustomShaderSnippet', 'customShaderSnippet', 'hasCustomShaderFunction',
-  'usesSharedVariables'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'usesSharedVariables'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,8 +74,8 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
     destructor: Python never removes a C++ QSSGShaderMaterialAdapter.
   - Qt's 'void QSSGShaderMaterialAdapter::setCustomPropertyUniforms(char
     *ubufData, QSSGRhiShaderPipeline &shaderPipeline, const
-    QSSGRenderContextInterface &context)': names 'char', which has no cute
-    class yet.
+    QSSGRenderContextInterface &context)': takes the address of numbers Qt
+    writes, 'char', and Python cannot know how many Qt writes there.
 
   What to expect
   --------------
@@ -501,6 +501,21 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGShaderMaterialAdapter::QSSGShaderMaterialAdapter()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshadermaterialadapter.html
+    """
+    #  QSSGShaderMaterialAdapter::QSSGShaderMaterialAdapter()
+    self._noteCreation(QSSGShaderMaterialAdapter, lambda: Rituals.call(
+        'ritual_ZN25QSSGShaderMaterialAdapterC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1425,13 +1440,14 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QSSGShaderMaterialAdapter::setCustomPropertyUniforms(char
     *ubufData, QSSGRhiShaderPipeline &shaderPipeline, const
-    QSSGRenderContextInterface &context)': names 'char', which has no cute
-    class yet.
+    QSSGRenderContextInterface &context)': takes the address of numbers Qt
+    writes, 'char', and Python cannot know how many Qt writes there.
     """
     raise NotImplementedError(
         "'QSSGShaderMaterialAdapter.setCustomPropertyUniforms' has no cute "
         "function yet. Qt's 'void "
         "QSSGShaderMaterialAdapter::setCustomPropertyUniforms(char "
         "*ubufData, QSSGRhiShaderPipeline &shaderPipeline, const "
-        "QSSGRenderContextInterface &context)': names 'char', which has no "
-        "cute class yet.")
+        "QSSGRenderContextInterface &context)': takes the address of "
+        "numbers Qt writes, 'char', and Python cannot know how many Qt "
+        "writes there.")

@@ -17,6 +17,8 @@
     "ritual_ZN22QJSManagedValuePrivateD1Ev": ["nothing", "address"],
     "ritual_drop_QJSManagedValuePrivate__QJSManagedValue": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN22QJSManagedValuePrivateC1Ev": ["address"],
+    "ritual_ZN22QJSManagedValuePrivateC1ERKS_": ["address", "address"]
   }
 }

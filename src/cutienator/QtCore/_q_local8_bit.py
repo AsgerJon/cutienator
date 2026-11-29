@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -32,8 +36,8 @@ class QLocal8Bit(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QLocal8Bit yet. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  No function of Qt's QLocal8Bit yet. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,9 +107,53 @@ class QLocal8Bit(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QLocal8Bit:
+    """
+    Gives a new QLocal8Bit made by Qt's copy constructor: a C++ QLocal8Bit of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QLocal8Bit(self)
+
+  def __deepcopy__(self, memo: dict) -> QLocal8Bit:
+    """As '__copy__': C++ copies a QLocal8Bit whole."""
+    return QLocal8Bit(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QLocal8Bit::QLocal8Bit()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocal8bit.html#QLocal8Bit
+    """
+    #  QLocal8Bit::QLocal8Bit()
+    self._noteCreation(QLocal8Bit, lambda: Rituals.call(
+        'ritual_ZN10QLocal8BitC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QLocal8Bit) -> None:
+    """
+    Notes what was given, for Qt's 'QLocal8Bit::QLocal8Bit(const QLocal8Bit
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocal8bit.html#QLocal8Bit
+
+    Parameters
+    ----------
+
+    other : QLocal8Bit
+      Passed on as a value: Qt reads the C++ QLocal8Bit, which stays Python's
+      own.
+    """
+    #  QLocal8Bit::QLocal8Bit(const QLocal8Bit &other)
+    self._noteCreation(QLocal8Bit, lambda: Rituals.call(
+        'ritual_ZN10QLocal8BitC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

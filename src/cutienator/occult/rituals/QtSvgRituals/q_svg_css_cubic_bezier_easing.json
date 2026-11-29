@@ -19,6 +19,20 @@
     ],
     "ritual_own_ZNK24QSvgCssCubicBezierEasing8progressEd": [
       "double", "address", "double"
+    ],
+    "ritual_get_24QSvgCssCubicBezierEasing13m_easingCurve": [
+      "address", "address"
+    ],
+    "ritual_set_24QSvgCssCubicBezierEasing13m_easingCurve": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSvgCssCubicBezierEasing4m_c1": ["address", "address"],
+    "ritual_set_24QSvgCssCubicBezierEasing4m_c1": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSvgCssCubicBezierEasing4m_c2": ["address", "address"],
+    "ritual_set_24QSvgCssCubicBezierEasing4m_c2": [
+      "nothing", "address", "address"
     ]
   }
 }

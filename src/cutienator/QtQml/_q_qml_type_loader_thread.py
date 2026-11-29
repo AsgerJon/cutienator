@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QQmlThread
@@ -53,7 +55,10 @@ class QQmlTypeLoaderThread(QQmlThread):
   Every function of Qt's QQmlTypeLoaderThread that has a ritual and that
   Python can call so far, 2 names in all: 'initializeExtensionMain',
   'initializeEngineExtensionMain'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's QQmlTypeLoaderThread that Python can read are attributes, 3 in all:
+  'm_loader', 'm_networkAccessManager', 'm_networkReplyProxy'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,7 +86,7 @@ class QQmlTypeLoaderThread(QQmlThread):
   What has no ritual
   ------------------
 
-  14 of the 23 functions Qt declares: 14 leans on 'QQmlThread.
+  15 of the 24 functions Qt declares: 15 leans on 'QQmlThread.
 
   What to expect
   --------------
@@ -128,6 +133,14 @@ class QQmlTypeLoaderThread(QQmlThread):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlTypeLoaderThread, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_loader = Field()
+  m_networkAccessManager = Field()
+  m_networkReplyProxy = Field()
 
   #  Virtual Variables
 
@@ -135,9 +148,105 @@ class QQmlTypeLoaderThread(QQmlThread):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_loader.GET
+  def _getM_loader(self) -> Optional[QQmlTypeLoader]:
+    """
+    Reads Qt's data member 'QQmlTypeLoader * QQmlTypeLoaderThread::m_loader'.
+    """
+    #  reads the data member QQmlTypeLoader * QQmlTypeLoaderThread::m_loader
+    address = self.uglySide.call(
+        'ritual_get_20QQmlTypeLoaderThread8m_loader',
+    )
+    from . import QQmlTypeLoader
+    return QQmlTypeLoader._cuteAt(address)
+
+  @m_networkAccessManager.GET
+  def _getM_networkAccessManager(self) -> Optional[QNetworkAccessManager]:
+    """
+    Reads Qt's data member 'QNetworkAccessManager *
+    QQmlTypeLoaderThread::m_networkAccessManager'.
+    """
+    #  reads the data member QNetworkAccessManager *
+    #      QQmlTypeLoaderThread::m_networkAccessManager
+    address = self.uglySide.call(
+        'ritual_get_20QQmlTypeLoaderThread22m_networkAccessManager',
+    )
+    from ..QtNetwork import QNetworkAccessManager
+    return QNetworkAccessManager._cuteAt(address)
+
+  @m_networkReplyProxy.GET
+  def _getM_networkReplyProxy(
+      self,
+  ) -> Optional[QQmlTypeLoaderNetworkReplyProxy]:
+    """
+    Reads Qt's data member 'QQmlTypeLoaderNetworkReplyProxy *
+    QQmlTypeLoaderThread::m_networkReplyProxy'.
+    """
+    #  reads the data member QQmlTypeLoaderNetworkReplyProxy *
+    #      QQmlTypeLoaderThread::m_networkReplyProxy
+    address = self.uglySide.call(
+        'ritual_get_20QQmlTypeLoaderThread19m_networkReplyProxy',
+    )
+    from . import QQmlTypeLoaderNetworkReplyProxy
+    return QQmlTypeLoaderNetworkReplyProxy._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_loader.SET
+  def _setM_loader(self, value: QQmlTypeLoader) -> None:
+    """
+    Writes Qt's data member 'QQmlTypeLoader *
+    QQmlTypeLoaderThread::m_loader'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlTypeLoader
+    if not isinstance(value, (QQmlTypeLoader, NoneType)):
+      raise TypeException('m_loader', value, QQmlTypeLoader, NoneType)
+    #  writes the data member QQmlTypeLoader * QQmlTypeLoaderThread::m_loader
+    self.uglySide.call(
+        'ritual_set_20QQmlTypeLoaderThread8m_loader', self._addressOf(value),
+    )
+
+  @m_networkAccessManager.SET
+  def _setM_networkAccessManager(self, value: QNetworkAccessManager) -> None:
+    """
+    Writes Qt's data member 'QNetworkAccessManager *
+    QQmlTypeLoaderThread::m_networkAccessManager'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QNetworkAccessManager
+    if not isinstance(value, (QNetworkAccessManager, NoneType)):
+      raise TypeException(
+          'm_networkAccessManager', value, QNetworkAccessManager, NoneType)
+    #  writes the data member QNetworkAccessManager *
+    #      QQmlTypeLoaderThread::m_networkAccessManager
+    self.uglySide.call(
+        'ritual_set_20QQmlTypeLoaderThread22m_networkAccessManager',
+        self._addressOf(value),
+    )
+
+  @m_networkReplyProxy.SET
+  def _setM_networkReplyProxy(
+      self,
+      value: QQmlTypeLoaderNetworkReplyProxy,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQmlTypeLoaderNetworkReplyProxy *
+    QQmlTypeLoaderThread::m_networkReplyProxy'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQmlTypeLoaderNetworkReplyProxy
+    if not isinstance(value, (QQmlTypeLoaderNetworkReplyProxy, NoneType)):
+      raise TypeException(
+          'm_networkReplyProxy', value, QQmlTypeLoaderNetworkReplyProxy, NoneType)
+    #  writes the data member QQmlTypeLoaderNetworkReplyProxy *
+    #      QQmlTypeLoaderThread::m_networkReplyProxy
+    self.uglySide.call(
+        'ritual_set_20QQmlTypeLoaderThread19m_networkReplyProxy',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -154,17 +263,25 @@ class QQmlTypeLoaderThread(QQmlThread):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QQmlTypeLoaderThread::QQmlTypeLoaderThread(QQmlTypeLoader
-    *loader)': leans on 'QQmlThread::discardMessages()', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    - Qt's 'QQmlTypeLoaderThread::QQmlTypeLoaderThread(QQmlTypeLoader
+      *loader)': leans on 'QQmlThread::discardMessages()', which Qt's source
+      does not mark for use from outside Qt and has no code for that could be
+      taken.
+    - Qt's 'QQmlTypeLoaderThread::QQmlTypeLoaderThread(const
+      QQmlTypeLoaderThread &other)': leans on
+      'QQmlThread::discardMessages()', which Qt's source does not mark for
+      use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQmlTypeLoaderThread.__init__' has no cute function yet. Qt's "
         "'QQmlTypeLoaderThread::QQmlTypeLoaderThread(QQmlTypeLoader "
         "*loader)': leans on 'QQmlThread::discardMessages()', which Qt's "
         "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "that could be taken. Qt's "
+        "'QQmlTypeLoaderThread::QQmlTypeLoaderThread(const "
+        "QQmlTypeLoaderThread &other)': leans on "
+        "'QQmlThread::discardMessages()', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

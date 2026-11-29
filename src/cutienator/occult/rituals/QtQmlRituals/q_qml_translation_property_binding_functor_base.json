@@ -13,6 +13,9 @@
     ],
     "ritual_ZN41QQmlTranslationPropertyBindingFunctorBaseD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN41QQmlTranslationPropertyBindingFunctorBaseC1ERKS_": [
+      "address", "address"
     ]
   }
 }

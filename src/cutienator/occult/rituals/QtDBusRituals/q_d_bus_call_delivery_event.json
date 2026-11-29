@@ -8,6 +8,20 @@
     "ritual_ZN22QDBusCallDeliveryEvent13placeMetaCallEP7QObject": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN22QDBusCallDeliveryEventD1Ev": ["nothing", "address"]
+    "ritual_ZN22QDBusCallDeliveryEventD1Ev": ["nothing", "address"],
+    "ritual_get_22QDBusCallDeliveryEvent10connection": ["address", "address"],
+    "ritual_set_22QDBusCallDeliveryEvent10connection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QDBusCallDeliveryEvent7message": ["address", "address"],
+    "ritual_set_22QDBusCallDeliveryEvent7message": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QDBusCallDeliveryEvent9metaTypes": ["address", "address"],
+    "ritual_set_22QDBusCallDeliveryEvent9metaTypes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QDBusCallDeliveryEvent2id": ["int", "address"],
+    "ritual_set_22QDBusCallDeliveryEvent2id": ["nothing", "address", "int"]
   }
 }

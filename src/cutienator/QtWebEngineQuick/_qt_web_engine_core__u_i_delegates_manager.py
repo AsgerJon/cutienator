@@ -16,10 +16,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -50,7 +53,15 @@ class UIDelegatesManager(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QtWebEngineCore::UIDelegatesManager that has a
   ritual and that Python can call so far, 4 names in all: 'tr',
   'addMenuItem', 'addMenu', 'showMenu'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QtWebEngineCore::UIDelegatesManager that Python can read
+  are attributes, 16 in all: 'm_view', 'm_moduleList', 'menuComponent',
+  'menuItemComponent', 'menuSeparatorComponent', 'alertDialogComponent',
+  'colorDialogComponent', 'confirmDialogComponent', 'promptDialogComponent',
+  'filePickerComponent', 'directoryPickerComponent',
+  'authenticationDialogComponent', 'toolTipComponent',
+  'touchHandleComponent', 'touchSelectionMenuComponent',
+  'autofillPopupComponent'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -223,6 +234,27 @@ class UIDelegatesManager(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtWebEngineCore::UIDelegatesManager, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_view = Field()
+  m_moduleList = Field()
+  menuComponent = Field()
+  menuItemComponent = Field()
+  menuSeparatorComponent = Field()
+  alertDialogComponent = Field()
+  colorDialogComponent = Field()
+  confirmDialogComponent = Field()
+  promptDialogComponent = Field()
+  filePickerComponent = Field()
+  directoryPickerComponent = Field()
+  authenticationDialogComponent = Field()
+  toolTipComponent = Field()
+  touchHandleComponent = Field()
+  touchSelectionMenuComponent = Field()
+  autofillPopupComponent = Field()
 
   #  Virtual Variables
 
@@ -230,9 +262,544 @@ class UIDelegatesManager(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_view.GET
+  def _getM_view(self) -> Optional[QQuickWebEngineView]:
+    """
+    Reads Qt's data member 'QQuickWebEngineView *
+    QtWebEngineCore::UIDelegatesManager::m_view'.
+    """
+    #  reads the data member QQuickWebEngineView *
+    #      QtWebEngineCore::UIDelegatesManager::m_view
+    address = self.uglySide.call(
+        'ritual_get_15QtWebEngineCore18UIDelegatesManager6m_view',
+    )
+    from . import QQuickWebEngineView
+    return QQuickWebEngineView._cuteAt(address)
+
+  @m_moduleList.GET
+  def _getM_moduleList(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QtWebEngineCore::UIDelegatesManager::m_moduleList' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QtWebEngineCore::UIDelegatesManager. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QStringList
+    #      QtWebEngineCore::UIDelegatesManager::m_moduleList
+    address = self.uglySide.call(
+        'ritual_get_15QtWebEngineCore18UIDelegatesManager12m_moduleList',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @menuComponent.GET
+  def _getMenuComponent(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    QtWebEngineCore::UIDelegatesManager::menuComponent'.
+    """
+    #  reads the data member QQmlComponent *
+    #      QtWebEngineCore::UIDelegatesManager::menuComponent
+    address = self.uglySide.call(
+        'ritual_get_15QtWebEngineCore18UIDelegatesManager13menuComponent',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @menuItemComponent.GET
+  def _getMenuItemComponent(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    QtWebEngineCore::UIDelegatesManager::menuItemComponent'.
+    """
+    #  reads the data member QQmlComponent *
+    #      QtWebEngineCore::UIDelegatesManager::menuItemComponent
+    address = self.uglySide.call(
+        'ritual_get_15QtWebEngineCore18UIDelegatesManager17menuItemComponen'
+        't',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @menuSeparatorComponent.GET
+  def _getMenuSeparatorComponent(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    QtWebEngineCore::UIDelegatesManager::menuSeparatorComponent'.
+    """
+    #  reads the data member QQmlComponent *
+    #      QtWebEngineCore::UIDelegatesManager::menuSeparatorComponent
+    address = self.uglySide.call(
+        'ritual_get_15QtWebEngineCore18UIDelegatesManager22menuSeparatorCom'
+        'ponent',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @alertDialogComponent.GET
+  def _getAlertDialogComponent(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    QtWebEngineCore::UIDelegatesManager::alertDialogComponent'.
+    """
+    #  reads the data member QQmlComponent *
+    #      QtWebEngineCore::UIDelegatesManager::alertDialogComponent
+    address = self.uglySide.call(
+        'ritual_get_15QtWebEngineCore18UIDelegatesManager20alertDialogCompo'
+        'nent',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @colorDialogComponent.GET
+  def _getColorDialogComponent(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    QtWebEngineCore::UIDelegatesManager::colorDialogComponent'.
+    """
+    #  reads the data member QQmlComponent *
+    #      QtWebEngineCore::UIDelegatesManager::colorDialogComponent
+    address = self.uglySide.call(
+        'ritual_get_15QtWebEngineCore18UIDelegatesManager20colorDialogCompo'
+        'nent',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @confirmDialogComponent.GET
+  def _getConfirmDialogComponent(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    QtWebEngineCore::UIDelegatesManager::confirmDialogComponent'.
+    """
+    #  reads the data member QQmlComponent *
+    #      QtWebEngineCore::UIDelegatesManager::confirmDialogComponent
+    address = self.uglySide.call(
+        'ritual_get_15QtWebEngineCore18UIDelegatesManager22confirmDialogCom'
+        'ponent',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @promptDialogComponent.GET
+  def _getPromptDialogComponent(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    QtWebEngineCore::UIDelegatesManager::promptDialogComponent'.
+    """
+    #  reads the data member QQmlComponent *
+    #      QtWebEngineCore::UIDelegatesManager::promptDialogComponent
+    address = self.uglySide.call(
+        'ritual_get_15QtWebEngineCore18UIDelegatesManager21promptDialogComp'
+        'onent',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @filePickerComponent.GET
+  def _getFilePickerComponent(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    QtWebEngineCore::UIDelegatesManager::filePickerComponent'.
+    """
+    #  reads the data member QQmlComponent *
+    #      QtWebEngineCore::UIDelegatesManager::filePickerComponent
+    address = self.uglySide.call(
+        'ritual_get_15QtWebEngineCore18UIDelegatesManager19filePickerCompon'
+        'ent',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @directoryPickerComponent.GET
+  def _getDirectoryPickerComponent(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    QtWebEngineCore::UIDelegatesManager::directoryPickerComponent'.
+    """
+    #  reads the data member QQmlComponent *
+    #      QtWebEngineCore::UIDelegatesManager::directoryPickerComponent
+    address = self.uglySide.call(
+        'ritual_get_15QtWebEngineCore18UIDelegatesManager24directoryPickerC'
+        'omponent',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @authenticationDialogComponent.GET
+  def _getAuthenticationDialogComponent(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    QtWebEngineCore::UIDelegatesManager::authenticationDialogComponent'.
+    """
+    #  reads the data member QQmlComponent *
+    #      QtWebEngineCore::UIDelegatesManager::authenticationDialogComponent
+    address = self.uglySide.call(
+        'ritual_get_15QtWebEngineCore18UIDelegatesManager29authenticationDi'
+        'alogComponent',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @toolTipComponent.GET
+  def _getToolTipComponent(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    QtWebEngineCore::UIDelegatesManager::toolTipComponent'.
+    """
+    #  reads the data member QQmlComponent *
+    #      QtWebEngineCore::UIDelegatesManager::toolTipComponent
+    address = self.uglySide.call(
+        'ritual_get_15QtWebEngineCore18UIDelegatesManager16toolTipComponent',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @touchHandleComponent.GET
+  def _getTouchHandleComponent(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    QtWebEngineCore::UIDelegatesManager::touchHandleComponent'.
+    """
+    #  reads the data member QQmlComponent *
+    #      QtWebEngineCore::UIDelegatesManager::touchHandleComponent
+    address = self.uglySide.call(
+        'ritual_get_15QtWebEngineCore18UIDelegatesManager20touchHandleCompo'
+        'nent',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @touchSelectionMenuComponent.GET
+  def _getTouchSelectionMenuComponent(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    QtWebEngineCore::UIDelegatesManager::touchSelectionMenuComponent'.
+    """
+    #  reads the data member QQmlComponent *
+    #      QtWebEngineCore::UIDelegatesManager::touchSelectionMenuComponent
+    address = self.uglySide.call(
+        'ritual_get_15QtWebEngineCore18UIDelegatesManager27touchSelectionMe'
+        'nuComponent',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @autofillPopupComponent.GET
+  def _getAutofillPopupComponent(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    QtWebEngineCore::UIDelegatesManager::autofillPopupComponent'.
+    """
+    #  reads the data member QQmlComponent *
+    #      QtWebEngineCore::UIDelegatesManager::autofillPopupComponent
+    address = self.uglySide.call(
+        'ritual_get_15QtWebEngineCore18UIDelegatesManager22autofillPopupCom'
+        'ponent',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_view.SET
+  def _setM_view(self, value: QQuickWebEngineView) -> None:
+    """
+    Writes Qt's data member 'QQuickWebEngineView *
+    QtWebEngineCore::UIDelegatesManager::m_view'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQuickWebEngineView
+    if not isinstance(value, (QQuickWebEngineView, NoneType)):
+      raise TypeException('m_view', value, QQuickWebEngineView, NoneType)
+    #  writes the data member QQuickWebEngineView *
+    #      QtWebEngineCore::UIDelegatesManager::m_view
+    self.uglySide.call(
+        'ritual_set_15QtWebEngineCore18UIDelegatesManager6m_view',
+        self._addressOf(value),
+    )
+
+  @m_moduleList.SET
+  def _setM_moduleList(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QtWebEngineCore::UIDelegatesManager::m_moduleList'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_moduleList', value, QStringList)
+    #  writes the data member QStringList
+    #      QtWebEngineCore::UIDelegatesManager::m_moduleList
+    self.uglySide.call(
+        'ritual_set_15QtWebEngineCore18UIDelegatesManager12m_moduleList',
+        self._valueOf(value),
+    )
+
+  @menuComponent.SET
+  def _setMenuComponent(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    QtWebEngineCore::UIDelegatesManager::menuComponent'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException('menuComponent', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      QtWebEngineCore::UIDelegatesManager::menuComponent
+    self.uglySide.call(
+        'ritual_set_15QtWebEngineCore18UIDelegatesManager13menuComponent',
+        self._addressOf(value),
+    )
+
+  @menuItemComponent.SET
+  def _setMenuItemComponent(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    QtWebEngineCore::UIDelegatesManager::menuItemComponent'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException(
+          'menuItemComponent', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      QtWebEngineCore::UIDelegatesManager::menuItemComponent
+    self.uglySide.call(
+        'ritual_set_15QtWebEngineCore18UIDelegatesManager17menuItemComponen'
+        't',
+        self._addressOf(value),
+    )
+
+  @menuSeparatorComponent.SET
+  def _setMenuSeparatorComponent(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    QtWebEngineCore::UIDelegatesManager::menuSeparatorComponent'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException(
+          'menuSeparatorComponent', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      QtWebEngineCore::UIDelegatesManager::menuSeparatorComponent
+    self.uglySide.call(
+        'ritual_set_15QtWebEngineCore18UIDelegatesManager22menuSeparatorCom'
+        'ponent',
+        self._addressOf(value),
+    )
+
+  @alertDialogComponent.SET
+  def _setAlertDialogComponent(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    QtWebEngineCore::UIDelegatesManager::alertDialogComponent'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException(
+          'alertDialogComponent', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      QtWebEngineCore::UIDelegatesManager::alertDialogComponent
+    self.uglySide.call(
+        'ritual_set_15QtWebEngineCore18UIDelegatesManager20alertDialogCompo'
+        'nent',
+        self._addressOf(value),
+    )
+
+  @colorDialogComponent.SET
+  def _setColorDialogComponent(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    QtWebEngineCore::UIDelegatesManager::colorDialogComponent'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException(
+          'colorDialogComponent', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      QtWebEngineCore::UIDelegatesManager::colorDialogComponent
+    self.uglySide.call(
+        'ritual_set_15QtWebEngineCore18UIDelegatesManager20colorDialogCompo'
+        'nent',
+        self._addressOf(value),
+    )
+
+  @confirmDialogComponent.SET
+  def _setConfirmDialogComponent(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    QtWebEngineCore::UIDelegatesManager::confirmDialogComponent'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException(
+          'confirmDialogComponent', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      QtWebEngineCore::UIDelegatesManager::confirmDialogComponent
+    self.uglySide.call(
+        'ritual_set_15QtWebEngineCore18UIDelegatesManager22confirmDialogCom'
+        'ponent',
+        self._addressOf(value),
+    )
+
+  @promptDialogComponent.SET
+  def _setPromptDialogComponent(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    QtWebEngineCore::UIDelegatesManager::promptDialogComponent'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException(
+          'promptDialogComponent', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      QtWebEngineCore::UIDelegatesManager::promptDialogComponent
+    self.uglySide.call(
+        'ritual_set_15QtWebEngineCore18UIDelegatesManager21promptDialogComp'
+        'onent',
+        self._addressOf(value),
+    )
+
+  @filePickerComponent.SET
+  def _setFilePickerComponent(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    QtWebEngineCore::UIDelegatesManager::filePickerComponent'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException(
+          'filePickerComponent', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      QtWebEngineCore::UIDelegatesManager::filePickerComponent
+    self.uglySide.call(
+        'ritual_set_15QtWebEngineCore18UIDelegatesManager19filePickerCompon'
+        'ent',
+        self._addressOf(value),
+    )
+
+  @directoryPickerComponent.SET
+  def _setDirectoryPickerComponent(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    QtWebEngineCore::UIDelegatesManager::directoryPickerComponent'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException(
+          'directoryPickerComponent', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      QtWebEngineCore::UIDelegatesManager::directoryPickerComponent
+    self.uglySide.call(
+        'ritual_set_15QtWebEngineCore18UIDelegatesManager24directoryPickerC'
+        'omponent',
+        self._addressOf(value),
+    )
+
+  @authenticationDialogComponent.SET
+  def _setAuthenticationDialogComponent(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    QtWebEngineCore::UIDelegatesManager::authenticationDialogComponent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException(
+          'authenticationDialogComponent', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      QtWebEngineCore::UIDelegatesManager::authenticationDialogComponent
+    self.uglySide.call(
+        'ritual_set_15QtWebEngineCore18UIDelegatesManager29authenticationDi'
+        'alogComponent',
+        self._addressOf(value),
+    )
+
+  @toolTipComponent.SET
+  def _setToolTipComponent(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    QtWebEngineCore::UIDelegatesManager::toolTipComponent'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException('toolTipComponent', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      QtWebEngineCore::UIDelegatesManager::toolTipComponent
+    self.uglySide.call(
+        'ritual_set_15QtWebEngineCore18UIDelegatesManager16toolTipComponent',
+        self._addressOf(value),
+    )
+
+  @touchHandleComponent.SET
+  def _setTouchHandleComponent(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    QtWebEngineCore::UIDelegatesManager::touchHandleComponent'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException(
+          'touchHandleComponent', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      QtWebEngineCore::UIDelegatesManager::touchHandleComponent
+    self.uglySide.call(
+        'ritual_set_15QtWebEngineCore18UIDelegatesManager20touchHandleCompo'
+        'nent',
+        self._addressOf(value),
+    )
+
+  @touchSelectionMenuComponent.SET
+  def _setTouchSelectionMenuComponent(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    QtWebEngineCore::UIDelegatesManager::touchSelectionMenuComponent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException(
+          'touchSelectionMenuComponent', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      QtWebEngineCore::UIDelegatesManager::touchSelectionMenuComponent
+    self.uglySide.call(
+        'ritual_set_15QtWebEngineCore18UIDelegatesManager27touchSelectionMe'
+        'nuComponent',
+        self._addressOf(value),
+    )
+
+  @autofillPopupComponent.SET
+  def _setAutofillPopupComponent(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    QtWebEngineCore::UIDelegatesManager::autofillPopupComponent'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException(
+          'autofillPopupComponent', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      QtWebEngineCore::UIDelegatesManager::autofillPopupComponent
+    self.uglySide.call(
+        'ritual_set_15QtWebEngineCore18UIDelegatesManager22autofillPopupCom'
+        'ponent',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

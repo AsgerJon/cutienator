@@ -703,3 +703,124 @@ extern "C" Q_DECL_EXPORT
 QImage *ritual_own_ZN15QPlatformPixmap6bufferEv(QPlatformPixmap *self) {
   return self->QPlatformPixmap::buffer();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QPlatformPixmap::w
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QPlatformPixmap1w(QPlatformPixmap *self) {
+  return self->w;
+}
+
+//  writes the data member int QPlatformPixmap::w
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPlatformPixmap1w(QPlatformPixmap *self, int value) {
+  self->w = value;
+}
+
+//  reads the data member int QPlatformPixmap::h
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QPlatformPixmap1h(QPlatformPixmap *self) {
+  return self->h;
+}
+
+//  writes the data member int QPlatformPixmap::h
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPlatformPixmap1h(QPlatformPixmap *self, int value) {
+  self->h = value;
+}
+
+//  reads the data member int QPlatformPixmap::d
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QPlatformPixmap1d(QPlatformPixmap *self) {
+  return self->d;
+}
+
+//  writes the data member int QPlatformPixmap::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPlatformPixmap1d(QPlatformPixmap *self, int value) {
+  self->d = value;
+}
+
+//  reads the data member bool QPlatformPixmap::is_null
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QPlatformPixmap7is_null(QPlatformPixmap *self) {
+  return self->is_null;
+}
+
+//  writes the data member bool QPlatformPixmap::is_null
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPlatformPixmap7is_null(
+    QPlatformPixmap *self,
+    bool value) {
+  self->is_null = value;
+}
+
+//  reads the data member int QPlatformPixmap::detach_no
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QPlatformPixmap9detach_no(QPlatformPixmap *self) {
+  return self->detach_no;
+}
+
+//  writes the data member int QPlatformPixmap::detach_no
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPlatformPixmap9detach_no(
+    QPlatformPixmap *self,
+    int value) {
+  self->detach_no = value;
+}
+
+//  reads the data member PixelType QPlatformPixmap::type
+extern "C" Q_DECL_EXPORT
+QPlatformPixmap::PixelType ritual_get_15QPlatformPixmap4type(
+    QPlatformPixmap *self) {
+  return self->type;
+}
+
+//  writes the data member PixelType QPlatformPixmap::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPlatformPixmap4type(
+    QPlatformPixmap *self,
+    QPlatformPixmap::PixelType value) {
+  self->type = value;
+}
+
+//  reads the data member int QPlatformPixmap::id
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QPlatformPixmap2id(QPlatformPixmap *self) {
+  return self->id;
+}
+
+//  writes the data member int QPlatformPixmap::id
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPlatformPixmap2id(QPlatformPixmap *self, int value) {
+  self->id = value;
+}
+
+//  reads the data member int QPlatformPixmap::ser_no
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QPlatformPixmap6ser_no(QPlatformPixmap *self) {
+  return self->ser_no;
+}
+
+//  writes the data member int QPlatformPixmap::ser_no
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPlatformPixmap6ser_no(QPlatformPixmap *self, int value) {
+  self->ser_no = value;
+}
+
+//  reads the data member uint QPlatformPixmap::is_cached
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QPlatformPixmap9is_cached(QPlatformPixmap *self) {
+  return self->is_cached;
+}
+
+//  writes the data member uint QPlatformPixmap::is_cached
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPlatformPixmap9is_cached(
+    QPlatformPixmap *self,
+    uint value) {
+  self->is_cached = value;
+}

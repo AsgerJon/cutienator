@@ -15,15 +15,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QMetaObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QByteArray, QMetaObject, QUrl, QVersionNumber
+  from ..QtCore import QByteArray, QUrl, QVersionNumber
   from ..QtGui import QPainter
   from ..QtQuick import QQuickItem
 else:
@@ -60,7 +63,13 @@ class QLottieAnimation(CuteMixin, metaclass=MetaCute):
   'currentFrameChanged', 'loadFinished', 'renderNextFrame',
   'componentComplete', 'setStatus', 'setStartFrame', 'setEndFrame', 'load',
   'parse', 'gotoFrame', 'reset'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QLottieAnimation that Python can read
+  are attributes, 20 in all: 'm_frameRenderThread', 'm_waitForFrameConn',
+  'm_status', 'm_version', 'm_startFrame', 'm_endFrame', 'm_currentFrame',
+  'm_currentPaintedFrame', 'm_frameRate', 'm_animFrameRate', 'm_animWidth',
+  'm_animHeight', 'm_source', 'm_frameAdvance', 'm_quality', 'm_autoPlay',
+  'm_loops', 'm_currentLoop', 'm_direction', 'm_jsonSource'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -213,12 +222,243 @@ class QLottieAnimation(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLottieAnimation, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_frameRenderThread = Field()
+  m_waitForFrameConn = Field()
+  m_status = Field()
+  m_version = Field()
+  m_startFrame = Field()
+  m_endFrame = Field()
+  m_currentFrame = Field()
+  m_currentPaintedFrame = Field()
+  m_frameRate = Field()
+  m_animFrameRate = Field()
+  m_animWidth = Field()
+  m_animHeight = Field()
+  m_source = Field()
+  m_frameAdvance = Field()
+  m_quality = Field()
+  m_autoPlay = Field()
+  m_loops = Field()
+  m_currentLoop = Field()
+  m_direction = Field()
+  m_jsonSource = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_frameRenderThread.GET
+  def _getM_frameRenderThread(self) -> Optional[QBatchRenderer]:
+    """
+    Reads Qt's data member 'QBatchRenderer *
+    QLottieAnimation::m_frameRenderThread'.
+    """
+    #  reads the data member QBatchRenderer *
+    #      QLottieAnimation::m_frameRenderThread
+    address = self.uglySide.call(
+        'ritual_get_16QLottieAnimation19m_frameRenderThread',
+    )
+    from . import QBatchRenderer
+    return QBatchRenderer._cuteAt(address)
+
+  @m_waitForFrameConn.GET
+  def _getM_waitForFrameConn(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QLottieAnimation::m_waitForFrameConn' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QLottieAnimation. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QLottieAnimation::m_waitForFrameConn
+    address = self.uglySide.call(
+        'ritual_get_16QLottieAnimation18m_waitForFrameConn',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @m_status.GET
+  def _getM_status(self) -> Status:
+    """
+    Reads Qt's data member 'QLottieAnimation::Status
+    QLottieAnimation::m_status'.
+    """
+    #  reads the data member Status QLottieAnimation::m_status
+    return QLottieAnimation.Status(self.uglySide.call(
+        'ritual_get_16QLottieAnimation8m_status',
+    ))
+
+  @m_version.GET
+  def _getM_version(self) -> QVersionNumber:
+    """
+    Reads Qt's data member 'QVersionNumber QLottieAnimation::m_version' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QLottieAnimation. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVersionNumber QLottieAnimation::m_version
+    address = self.uglySide.call('ritual_get_16QLottieAnimation9m_version')
+    from ..QtCore import QVersionNumber
+    return QVersionNumber._cuteInside(address, self)
+
+  @m_startFrame.GET
+  def _getM_startFrame(self) -> int:
+    """
+    Reads Qt's data member 'int QLottieAnimation::m_startFrame'.
+    """
+    #  reads the data member int QLottieAnimation::m_startFrame
+    return self.uglySide.call('ritual_get_16QLottieAnimation12m_startFrame')
+
+  @m_endFrame.GET
+  def _getM_endFrame(self) -> int:
+    """
+    Reads Qt's data member 'int QLottieAnimation::m_endFrame'.
+    """
+    #  reads the data member int QLottieAnimation::m_endFrame
+    return self.uglySide.call('ritual_get_16QLottieAnimation10m_endFrame')
+
+  @m_currentFrame.GET
+  def _getM_currentFrame(self) -> int:
+    """
+    Reads Qt's data member 'int QLottieAnimation::m_currentFrame'.
+    """
+    #  reads the data member int QLottieAnimation::m_currentFrame
+    return self.uglySide.call(
+        'ritual_get_16QLottieAnimation14m_currentFrame',
+    )
+
+  @m_currentPaintedFrame.GET
+  def _getM_currentPaintedFrame(self) -> int:
+    """
+    Reads Qt's data member 'int QLottieAnimation::m_currentPaintedFrame'.
+    """
+    #  reads the data member int QLottieAnimation::m_currentPaintedFrame
+    return self.uglySide.call(
+        'ritual_get_16QLottieAnimation21m_currentPaintedFrame',
+    )
+
+  @m_frameRate.GET
+  def _getM_frameRate(self) -> int:
+    """
+    Reads Qt's data member 'int QLottieAnimation::m_frameRate'.
+    """
+    #  reads the data member int QLottieAnimation::m_frameRate
+    return self.uglySide.call('ritual_get_16QLottieAnimation11m_frameRate')
+
+  @m_animFrameRate.GET
+  def _getM_animFrameRate(self) -> int:
+    """
+    Reads Qt's data member 'int QLottieAnimation::m_animFrameRate'.
+    """
+    #  reads the data member int QLottieAnimation::m_animFrameRate
+    return self.uglySide.call(
+        'ritual_get_16QLottieAnimation15m_animFrameRate',
+    )
+
+  @m_animWidth.GET
+  def _getM_animWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal QLottieAnimation::m_animWidth'.
+    """
+    #  reads the data member qreal QLottieAnimation::m_animWidth
+    return self.uglySide.call('ritual_get_16QLottieAnimation11m_animWidth')
+
+  @m_animHeight.GET
+  def _getM_animHeight(self) -> float:
+    """
+    Reads Qt's data member 'qreal QLottieAnimation::m_animHeight'.
+    """
+    #  reads the data member qreal QLottieAnimation::m_animHeight
+    return self.uglySide.call('ritual_get_16QLottieAnimation12m_animHeight')
+
+  @m_source.GET
+  def _getM_source(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QLottieAnimation::m_source' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QLottieAnimation. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QUrl QLottieAnimation::m_source
+    address = self.uglySide.call('ritual_get_16QLottieAnimation8m_source')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_frameAdvance.GET
+  def _getM_frameAdvance(self) -> Optional[QTimer]:
+    """
+    Reads Qt's data member 'QTimer * QLottieAnimation::m_frameAdvance'.
+    """
+    #  reads the data member QTimer * QLottieAnimation::m_frameAdvance
+    address = self.uglySide.call(
+        'ritual_get_16QLottieAnimation14m_frameAdvance',
+    )
+    from ..QtCore import QTimer
+    return QTimer._cuteAt(address)
+
+  @m_quality.GET
+  def _getM_quality(self) -> Quality:
+    """
+    Reads Qt's data member 'QLottieAnimation::Quality
+    QLottieAnimation::m_quality'.
+    """
+    #  reads the data member Quality QLottieAnimation::m_quality
+    return QLottieAnimation.Quality(self.uglySide.call(
+        'ritual_get_16QLottieAnimation9m_quality',
+    ))
+
+  @m_autoPlay.GET
+  def _getM_autoPlay(self) -> bool:
+    """
+    Reads Qt's data member 'bool QLottieAnimation::m_autoPlay'.
+    """
+    #  reads the data member bool QLottieAnimation::m_autoPlay
+    return self.uglySide.call('ritual_get_16QLottieAnimation10m_autoPlay')
+
+  @m_loops.GET
+  def _getM_loops(self) -> int:
+    """
+    Reads Qt's data member 'int QLottieAnimation::m_loops'.
+    """
+    #  reads the data member int QLottieAnimation::m_loops
+    return self.uglySide.call('ritual_get_16QLottieAnimation7m_loops')
+
+  @m_currentLoop.GET
+  def _getM_currentLoop(self) -> int:
+    """
+    Reads Qt's data member 'int QLottieAnimation::m_currentLoop'.
+    """
+    #  reads the data member int QLottieAnimation::m_currentLoop
+    return self.uglySide.call('ritual_get_16QLottieAnimation13m_currentLoop')
+
+  @m_direction.GET
+  def _getM_direction(self) -> int:
+    """
+    Reads Qt's data member 'int QLottieAnimation::m_direction'.
+    """
+    #  reads the data member int QLottieAnimation::m_direction
+    return self.uglySide.call('ritual_get_16QLottieAnimation11m_direction')
+
+  @m_jsonSource.GET
+  def _getM_jsonSource(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QLottieAnimation::m_jsonSource' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QLottieAnimation. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArray QLottieAnimation::m_jsonSource
+    address = self.uglySide.call(
+        'ritual_get_16QLottieAnimation12m_jsonSource',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -237,7 +477,6 @@ class QLottieAnimation(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(
         'ritual_ZNK16QLottieAnimation10metaObjectEv',
     )
-    from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
   def status(self) -> Status:
@@ -386,6 +625,262 @@ class QLottieAnimation(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_frameRenderThread.SET
+  def _setM_frameRenderThread(self, value: QBatchRenderer) -> None:
+    """
+    Writes Qt's data member 'QBatchRenderer *
+    QLottieAnimation::m_frameRenderThread'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QBatchRenderer
+    if not isinstance(value, (QBatchRenderer, NoneType)):
+      raise TypeException(
+          'm_frameRenderThread', value, QBatchRenderer, NoneType)
+    #  writes the data member QBatchRenderer *
+    #      QLottieAnimation::m_frameRenderThread
+    self.uglySide.call(
+        'ritual_set_16QLottieAnimation19m_frameRenderThread',
+        self._addressOf(value),
+    )
+
+  @m_waitForFrameConn.SET
+  def _setM_waitForFrameConn(self, value: QMetaObject.Connection) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QLottieAnimation::m_waitForFrameConn'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_waitForFrameConn', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QLottieAnimation::m_waitForFrameConn
+    self.uglySide.call(
+        'ritual_set_16QLottieAnimation18m_waitForFrameConn',
+        self._valueOf(value),
+    )
+
+  @m_status.SET
+  def _setM_status(self, value: Status) -> None:
+    """
+    Writes Qt's data member 'QLottieAnimation::Status
+    QLottieAnimation::m_status'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QLottieAnimation.Status):
+      raise TypeException('m_status', value, QLottieAnimation.Status)
+    #  writes the data member Status QLottieAnimation::m_status
+    self.uglySide.call('ritual_set_16QLottieAnimation8m_status', value.value)
+
+  @m_version.SET
+  def _setM_version(self, value: QVersionNumber) -> None:
+    """
+    Writes Qt's data member 'QVersionNumber QLottieAnimation::m_version'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVersionNumber
+    if not isinstance(value, QVersionNumber):
+      raise TypeException('m_version', value, QVersionNumber)
+    #  writes the data member QVersionNumber QLottieAnimation::m_version
+    self.uglySide.call(
+        'ritual_set_16QLottieAnimation9m_version', self._valueOf(value),
+    )
+
+  @m_startFrame.SET
+  def _setM_startFrame(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLottieAnimation::m_startFrame'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_startFrame', value, int)
+    #  writes the data member int QLottieAnimation::m_startFrame
+    self.uglySide.call('ritual_set_16QLottieAnimation12m_startFrame', value)
+
+  @m_endFrame.SET
+  def _setM_endFrame(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLottieAnimation::m_endFrame'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_endFrame', value, int)
+    #  writes the data member int QLottieAnimation::m_endFrame
+    self.uglySide.call('ritual_set_16QLottieAnimation10m_endFrame', value)
+
+  @m_currentFrame.SET
+  def _setM_currentFrame(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLottieAnimation::m_currentFrame'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currentFrame', value, int)
+    #  writes the data member int QLottieAnimation::m_currentFrame
+    self.uglySide.call(
+        'ritual_set_16QLottieAnimation14m_currentFrame', value,
+    )
+
+  @m_currentPaintedFrame.SET
+  def _setM_currentPaintedFrame(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLottieAnimation::m_currentPaintedFrame'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currentPaintedFrame', value, int)
+    #  writes the data member int QLottieAnimation::m_currentPaintedFrame
+    self.uglySide.call(
+        'ritual_set_16QLottieAnimation21m_currentPaintedFrame', value,
+    )
+
+  @m_frameRate.SET
+  def _setM_frameRate(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLottieAnimation::m_frameRate'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_frameRate', value, int)
+    #  writes the data member int QLottieAnimation::m_frameRate
+    self.uglySide.call('ritual_set_16QLottieAnimation11m_frameRate', value)
+
+  @m_animFrameRate.SET
+  def _setM_animFrameRate(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLottieAnimation::m_animFrameRate'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_animFrameRate', value, int)
+    #  writes the data member int QLottieAnimation::m_animFrameRate
+    self.uglySide.call(
+        'ritual_set_16QLottieAnimation15m_animFrameRate', value,
+    )
+
+  @m_animWidth.SET
+  def _setM_animWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QLottieAnimation::m_animWidth'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_animWidth', value, int, float)
+    #  writes the data member qreal QLottieAnimation::m_animWidth
+    self.uglySide.call('ritual_set_16QLottieAnimation11m_animWidth', value)
+
+  @m_animHeight.SET
+  def _setM_animHeight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QLottieAnimation::m_animHeight'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_animHeight', value, int, float)
+    #  writes the data member qreal QLottieAnimation::m_animHeight
+    self.uglySide.call('ritual_set_16QLottieAnimation12m_animHeight', value)
+
+  @m_source.SET
+  def _setM_source(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QLottieAnimation::m_source'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_source', value, QUrl)
+    #  writes the data member QUrl QLottieAnimation::m_source
+    self.uglySide.call(
+        'ritual_set_16QLottieAnimation8m_source', self._valueOf(value),
+    )
+
+  @m_frameAdvance.SET
+  def _setM_frameAdvance(self, value: QTimer) -> None:
+    """
+    Writes Qt's data member 'QTimer * QLottieAnimation::m_frameAdvance'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QTimer
+    if not isinstance(value, (QTimer, NoneType)):
+      raise TypeException('m_frameAdvance', value, QTimer, NoneType)
+    #  writes the data member QTimer * QLottieAnimation::m_frameAdvance
+    self.uglySide.call(
+        'ritual_set_16QLottieAnimation14m_frameAdvance',
+        self._addressOf(value),
+    )
+
+  @m_quality.SET
+  def _setM_quality(self, value: Quality) -> None:
+    """
+    Writes Qt's data member 'QLottieAnimation::Quality
+    QLottieAnimation::m_quality'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QLottieAnimation.Quality):
+      raise TypeException('m_quality', value, QLottieAnimation.Quality)
+    #  writes the data member Quality QLottieAnimation::m_quality
+    self.uglySide.call(
+        'ritual_set_16QLottieAnimation9m_quality', value.value,
+    )
+
+  @m_autoPlay.SET
+  def _setM_autoPlay(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QLottieAnimation::m_autoPlay'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_autoPlay', value, bool)
+    #  writes the data member bool QLottieAnimation::m_autoPlay
+    self.uglySide.call('ritual_set_16QLottieAnimation10m_autoPlay', value)
+
+  @m_loops.SET
+  def _setM_loops(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLottieAnimation::m_loops'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_loops', value, int)
+    #  writes the data member int QLottieAnimation::m_loops
+    self.uglySide.call('ritual_set_16QLottieAnimation7m_loops', value)
+
+  @m_currentLoop.SET
+  def _setM_currentLoop(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLottieAnimation::m_currentLoop'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currentLoop', value, int)
+    #  writes the data member int QLottieAnimation::m_currentLoop
+    self.uglySide.call('ritual_set_16QLottieAnimation13m_currentLoop', value)
+
+  @m_direction.SET
+  def _setM_direction(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLottieAnimation::m_direction'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_direction', value, int)
+    #  writes the data member int QLottieAnimation::m_direction
+    self.uglySide.call('ritual_set_16QLottieAnimation11m_direction', value)
+
+  @m_jsonSource.SET
+  def _setM_jsonSource(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QLottieAnimation::m_jsonSource'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_jsonSource', value, QByteArray)
+    #  writes the data member QByteArray QLottieAnimation::m_jsonSource
+    self.uglySide.call(
+        'ritual_set_16QLottieAnimation12m_jsonSource', self._valueOf(value),
+    )
 
   @overload(QUrl)
   def setSource(self, source: QUrl) -> None:

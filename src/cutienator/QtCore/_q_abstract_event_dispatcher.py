@@ -9,11 +9,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import Qt, QEventLoop, QObject
+from . import Qt, QEventLoop, QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -45,13 +48,14 @@ class QAbstractEventDispatcher(QObject):
   -----------
 
   Every function of Qt's QAbstractEventDispatcher that has a ritual and that
-  Python can call so far, 19 names in all: 'metaObject', 'tr', 'd_func',
+  Python can call so far, 21 names in all: 'metaObject', 'tr', 'd_func',
   'instance', 'processEvents', 'registerSocketNotifier',
   'unregisterSocketNotifier', 'registerTimer', 'unregisterTimer',
-  'unregisterTimers', 'remainingTime', 'wakeUp', 'interrupt', 'startingUp',
-  'closingDown', 'installNativeEventFilter', 'removeNativeEventFilter',
-  'aboutToBlock', 'awake'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'unregisterTimers', 'registeredTimers', 'remainingTime', 'timersForObject',
+  'wakeUp', 'interrupt', 'startingUp', 'closingDown',
+  'installNativeEventFilter', 'removeNativeEventFilter', 'aboutToBlock',
+  'awake'. None can be made from Python: one comes out of a function of
+  another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,14 +73,9 @@ class QAbstractEventDispatcher(QObject):
   - Qt's 'Qt::TimerId QAbstractEventDispatcher::registerTimer(Duration
     interval, Qt::TimerType timerType, QObject *object)': takes a type Python
     has no way to hand over yet.
-  - Qt's 'QList<TimerInfo> QAbstractEventDispatcher::registeredTimers(QObject
-    *object) const': gives a type Python has no way to take yet.
   - Qt's 'void QAbstractEventDispatcher::registerTimer(Qt::TimerId timerId,
     Duration interval, Qt::TimerType timerType, QObject *object)': takes a
     type Python has no way to hand over yet.
-  - Qt's 'QList<TimerInfoV2>
-    QAbstractEventDispatcher::timersForObject(QObject *object) const': gives
-    a type Python has no way to take yet.
   - Qt's 'Duration QAbstractEventDispatcher::remainingTime(Qt::TimerId
     timerId) const': gives a type Python has no way to take yet.
   - Qt's 'bool QAbstractEventDispatcher::filterNativeEvent(const QByteArray
@@ -105,9 +104,8 @@ class QAbstractEventDispatcher(QObject):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QAbstractEventDispatcher that has no cute function yet,
-    '__init__', 'filterNativeEvent', 'registeredTimers', 'timersForObject',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    '__init__', 'filterNativeEvent', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QAbstractEventDispatcher, each a class in
@@ -127,7 +125,10 @@ class QAbstractEventDispatcher(QObject):
     -----------
 
     No function of Qt's QAbstractEventDispatcher::TimerInfo yet. It can be
-    made from Python, in 2 ways; see '__init__'.
+    made from Python, in 3 ways; see '__init__'. The data members of Qt's
+    QAbstractEventDispatcher::TimerInfo that Python can read are attributes,
+    3 in all: 'timerId', 'interval', 'timerType'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -173,6 +174,15 @@ class QAbstractEventDispatcher(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QAbstractEventDispatcher::TimerInfo, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    timerId = Field()
+    interval = Field()
+    timerType = Field()
 
     #  Virtual Variables
 
@@ -180,9 +190,91 @@ class QAbstractEventDispatcher(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @timerId.GET
+    def _getTimerId(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QAbstractEventDispatcher::TimerInfo::timerId'.
+      """
+      #  reads the data member int
+      #      QAbstractEventDispatcher::TimerInfo::timerId
+      return self.uglySide.call(
+          'ritual_get_24QAbstractEventDispatcher9TimerInfo7timerId',
+      )
+
+    @interval.GET
+    def _getInterval(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QAbstractEventDispatcher::TimerInfo::interval'.
+      """
+      #  reads the data member int
+      #      QAbstractEventDispatcher::TimerInfo::interval
+      return self.uglySide.call(
+          'ritual_get_24QAbstractEventDispatcher9TimerInfo8interval',
+      )
+
+    @timerType.GET
+    def _getTimerType(self) -> Qt.TimerType:
+      """
+      Reads Qt's data member 'Qt::TimerType
+      QAbstractEventDispatcher::TimerInfo::timerType'.
+      """
+      #  reads the data member Qt::TimerType
+      #      QAbstractEventDispatcher::TimerInfo::timerType
+      return Qt.TimerType(self.uglySide.call(
+          'ritual_get_24QAbstractEventDispatcher9TimerInfo9timerType',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @timerId.SET
+    def _setTimerId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QAbstractEventDispatcher::TimerInfo::timerId'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('timerId', value, int)
+      #  writes the data member int
+      #      QAbstractEventDispatcher::TimerInfo::timerId
+      self.uglySide.call(
+          'ritual_set_24QAbstractEventDispatcher9TimerInfo7timerId', value,
+      )
+
+    @interval.SET
+    def _setInterval(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QAbstractEventDispatcher::TimerInfo::interval'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('interval', value, int)
+      #  writes the data member int
+      #      QAbstractEventDispatcher::TimerInfo::interval
+      self.uglySide.call(
+          'ritual_set_24QAbstractEventDispatcher9TimerInfo8interval', value,
+      )
+
+    @timerType.SET
+    def _setTimerType(self, value: Qt.TimerType) -> None:
+      """
+      Writes Qt's data member 'Qt::TimerType
+      QAbstractEventDispatcher::TimerInfo::timerType'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.TimerType):
+        raise TypeException('timerType', value, Qt.TimerType)
+      #  writes the data member Qt::TimerType
+      #      QAbstractEventDispatcher::TimerInfo::timerType
+      self.uglySide.call(
+          'ritual_set_24QAbstractEventDispatcher9TimerInfo9timerType',
+          value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -191,6 +283,18 @@ class QAbstractEventDispatcher(QObject):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> TimerInfo:
+      """
+      Gives a new QAbstractEventDispatcher::TimerInfo made by Qt's copy
+      constructor: a C++ QAbstractEventDispatcher::TimerInfo of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QAbstractEventDispatcher.TimerInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> TimerInfo:
+      """As '__copy__': C++ copies a QAbstractEventDispatcher::TimerInfo whole."""
+      return QAbstractEventDispatcher.TimerInfo(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -243,6 +347,32 @@ class QAbstractEventDispatcher(QObject):
               id, i, t.value,
           ))
 
+    @overload(THIS)
+    def __init__(self, other: QAbstractEventDispatcher.TimerInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QAbstractEventDispatcher::TimerInfo::TimerInfo(const
+      QAbstractEventDispatcher::TimerInfo &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qabstracteventdispatcher-timerinfo.html
+
+      Parameters
+      ----------
+
+      other : QAbstractEventDispatcher.TimerInfo
+        Passed on as a value: Qt reads the C++
+        QAbstractEventDispatcher::TimerInfo, which stays Python's own.
+      """
+      #  QAbstractEventDispatcher::TimerInfo::TimerInfo(const
+      #      QAbstractEventDispatcher::TimerInfo &other)
+      self._noteCreation(
+          QAbstractEventDispatcher.TimerInfo, lambda: Rituals.call(
+              'ritual_ZN24QAbstractEventDispatcher9TimerInfoC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -263,6 +393,19 @@ class QAbstractEventDispatcher(QObject):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<QAbstractEventDispatcher::TimerInfo>': the list of
+  #  QAbstractEventDispatcher::TimerInfo, which 'QList[TimerInfo]' gives. It
+  #  is made here, so that there is one as soon as there can be a
+  #  QAbstractEventDispatcher::TimerInfo.
+  QList.createKind(
+      TimerInfo, 'value',
+      make='ritual_list_make_QAbstractEventDispatcher__TimerInfo',
+      add='ritual_list_add_QAbstractEventDispatcher__TimerInfo',
+      size='ritual_list_size_QAbstractEventDispatcher__TimerInfo',
+      at='ritual_list_at_QAbstractEventDispatcher__TimerInfo',
+      drop='ritual_list_drop_QAbstractEventDispatcher__TimerInfo',
+  )
+
   class TimerInfoV2(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QAbstractEventDispatcher::TimerInfoV2: a plain
@@ -277,9 +420,11 @@ class QAbstractEventDispatcher(QObject):
     What exists
     -----------
 
-    No function of Qt's QAbstractEventDispatcher::TimerInfoV2 yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QAbstractEventDispatcher::TimerInfoV2 yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QAbstractEventDispatcher::TimerInfoV2 that Python can read are
+    attributes, 2 in all: 'timerId', 'timerType'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -288,6 +433,9 @@ class QAbstractEventDispatcher(QObject):
       destructor: Python removes its C++
       QAbstractEventDispatcher::TimerInfoV2 by it, and has no other use for
       it.
+    - Qt's 'reads the data member Duration
+      QAbstractEventDispatcher::TimerInfoV2::interval': gives a type Python
+      has no way to take yet.
 
     What to expect
     --------------
@@ -328,6 +476,14 @@ class QAbstractEventDispatcher(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QAbstractEventDispatcher::TimerInfoV2, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    timerId = Field()
+    timerType = Field()
 
     #  Virtual Variables
 
@@ -335,9 +491,65 @@ class QAbstractEventDispatcher(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @timerId.GET
+    def _getTimerId(self) -> Qt.TimerId:
+      """
+      Reads Qt's data member 'Qt::TimerId
+      QAbstractEventDispatcher::TimerInfoV2::timerId'.
+      """
+      #  reads the data member Qt::TimerId
+      #      QAbstractEventDispatcher::TimerInfoV2::timerId
+      return Qt.TimerId(self.uglySide.call(
+          'ritual_get_24QAbstractEventDispatcher11TimerInfoV27timerId',
+      ))
+
+    @timerType.GET
+    def _getTimerType(self) -> Qt.TimerType:
+      """
+      Reads Qt's data member 'Qt::TimerType
+      QAbstractEventDispatcher::TimerInfoV2::timerType'.
+      """
+      #  reads the data member Qt::TimerType
+      #      QAbstractEventDispatcher::TimerInfoV2::timerType
+      return Qt.TimerType(self.uglySide.call(
+          'ritual_get_24QAbstractEventDispatcher11TimerInfoV29timerType',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @timerId.SET
+    def _setTimerId(self, value: Qt.TimerId) -> None:
+      """
+      Writes Qt's data member 'Qt::TimerId
+      QAbstractEventDispatcher::TimerInfoV2::timerId'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.TimerId):
+        raise TypeException('timerId', value, Qt.TimerId)
+      #  writes the data member Qt::TimerId
+      #      QAbstractEventDispatcher::TimerInfoV2::timerId
+      self.uglySide.call(
+          'ritual_set_24QAbstractEventDispatcher11TimerInfoV27timerId',
+          value.value,
+      )
+
+    @timerType.SET
+    def _setTimerType(self, value: Qt.TimerType) -> None:
+      """
+      Writes Qt's data member 'Qt::TimerType
+      QAbstractEventDispatcher::TimerInfoV2::timerType'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.TimerType):
+        raise TypeException('timerType', value, Qt.TimerType)
+      #  writes the data member Qt::TimerType
+      #      QAbstractEventDispatcher::TimerInfoV2::timerType
+      self.uglySide.call(
+          'ritual_set_24QAbstractEventDispatcher11TimerInfoV29timerType',
+          value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -347,9 +559,63 @@ class QAbstractEventDispatcher(QObject):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> TimerInfoV2:
+      """
+      Gives a new QAbstractEventDispatcher::TimerInfoV2 made by Qt's copy
+      constructor: a C++ QAbstractEventDispatcher::TimerInfoV2 of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QAbstractEventDispatcher.TimerInfoV2(self)
+
+    def __deepcopy__(self, memo: dict) -> TimerInfoV2:
+      """As '__copy__': C++ copies a QAbstractEventDispatcher::TimerInfoV2 whole."""
+      return QAbstractEventDispatcher.TimerInfoV2(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QAbstractEventDispatcher::TimerInfoV2::TimerInfoV2()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qabstracteventdispatcher-timerinfov2.html
+      """
+      #  QAbstractEventDispatcher::TimerInfoV2::TimerInfoV2()
+      self._noteCreation(
+          QAbstractEventDispatcher.TimerInfoV2, lambda: Rituals.call(
+              'ritual_ZN24QAbstractEventDispatcher11TimerInfoV2C1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QAbstractEventDispatcher.TimerInfoV2) -> None:
+      """
+      Notes what was given, for Qt's
+      'QAbstractEventDispatcher::TimerInfoV2::TimerInfoV2(const
+      QAbstractEventDispatcher::TimerInfoV2 &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qabstracteventdispatcher-timerinfov2.html
+
+      Parameters
+      ----------
+
+      other : QAbstractEventDispatcher.TimerInfoV2
+        Passed on as a value: Qt reads the C++
+        QAbstractEventDispatcher::TimerInfoV2, which stays Python's own.
+      """
+      #  QAbstractEventDispatcher::TimerInfoV2::TimerInfoV2(const
+      #      QAbstractEventDispatcher::TimerInfoV2 &other)
+      self._noteCreation(
+          QAbstractEventDispatcher.TimerInfoV2, lambda: Rituals.call(
+              'ritual_ZN24QAbstractEventDispatcher11TimerInfoV2C1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -370,6 +636,19 @@ class QAbstractEventDispatcher(QObject):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QAbstractEventDispatcher::TimerInfoV2>': the list of
+  #  QAbstractEventDispatcher::TimerInfoV2, which 'QList[TimerInfoV2]' gives.
+  #  It is made here, so that there is one as soon as there can be a
+  #  QAbstractEventDispatcher::TimerInfoV2.
+  QList.createKind(
+      TimerInfoV2, 'value',
+      make='ritual_list_make_QAbstractEventDispatcher__TimerInfoV2',
+      add='ritual_list_add_QAbstractEventDispatcher__TimerInfoV2',
+      size='ritual_list_size_QAbstractEventDispatcher__TimerInfoV2',
+      at='ritual_list_at_QAbstractEventDispatcher__TimerInfoV2',
+      drop='ritual_list_drop_QAbstractEventDispatcher__TimerInfoV2',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -595,6 +874,68 @@ class QAbstractEventDispatcher(QObject):
     )
     from . import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  @overload(QObject)
+  @overload(NoneType)
+  def registeredTimers(self, object: Optional[QObject]) -> QList[TimerInfo]:
+    """
+    Calls Qt's 'QList<TimerInfo>
+    QAbstractEventDispatcher::registeredTimers(QObject *object) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstracteventdispatcher.html#registeredTimers
+
+    Parameters
+    ----------
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QList[TimerInfo]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<TimerInfo> QAbstractEventDispatcher::registeredTimers(QObject
+    #      *object) const
+    address = self.uglySide.call(
+        'ritual_ZNK24QAbstractEventDispatcher16registeredTimersEP7QObject',
+        self._addressOf(object, 'QObject'),
+    )
+    return QList[QAbstractEventDispatcher.TimerInfo]._cuteOwning(address)
+
+  @overload(QObject)
+  @overload(NoneType)
+  def timersForObject(self, object: Optional[QObject]) -> QList[TimerInfoV2]:
+    """
+    Calls Qt's 'QList<TimerInfoV2>
+    QAbstractEventDispatcher::timersForObject(QObject *object) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstracteventdispatcher.html#timersForObject
+
+    Parameters
+    ----------
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QList[TimerInfoV2]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<TimerInfoV2> QAbstractEventDispatcher::timersForObject(QObject
+    #      *object) const
+    address = self.uglySide.call(
+        'ritual_ZNK24QAbstractEventDispatcher15timersForObjectEP7QObject',
+        self._addressOf(object, 'QObject'),
+    )
+    return QList[QAbstractEventDispatcher.TimerInfoV2]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1052,28 +1393,3 @@ class QAbstractEventDispatcher(QObject):
         "yet. Qt's 'bool QAbstractEventDispatcher::filterNativeEvent(const "
         "QByteArray &eventType, void *message, qintptr *result)': names "
         "'void', which has no cute class yet.")
-
-  @staticmethod
-  def registeredTimers(*__, **_) -> Never:
-    """
-    Qt's 'QList<TimerInfo> QAbstractEventDispatcher::registeredTimers(QObject
-    *object) const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractEventDispatcher.registeredTimers' has no cute function "
-        "yet. Qt's 'QList<TimerInfo> "
-        "QAbstractEventDispatcher::registeredTimers(QObject *object) "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def timersForObject(*__, **_) -> Never:
-    """
-    Qt's 'QList<TimerInfoV2>
-    QAbstractEventDispatcher::timersForObject(QObject *object) const': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractEventDispatcher.timersForObject' has no cute function "
-        "yet. Qt's 'QList<TimerInfoV2> "
-        "QAbstractEventDispatcher::timersForObject(QObject *object) const': "
-        "gives a type Python has no way to take yet.")

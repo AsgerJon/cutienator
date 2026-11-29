@@ -159,3 +159,54 @@ QList<Qt3DCore::QTransform *> * ritual_ZNK8Qt3DCore14QEntityPrivate16componentsO
     const Qt3DCore::QEntityPrivate *self) {
   return new QList<Qt3DCore::QTransform *>(self->componentsOfType<Qt3DCore::QTransform>());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QComponentVector
+//      Qt3DCore::QEntityPrivate::m_components
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QComponent *> *ritual_get_8Qt3DCore14QEntityPrivate12m_components(
+    Qt3DCore::QEntityPrivate *self) {
+  return &self->m_components;
+}
+
+//  writes the data member QComponentVector
+//      Qt3DCore::QEntityPrivate::m_components
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore14QEntityPrivate12m_components(
+    Qt3DCore::QEntityPrivate *self,
+    const QList<Qt3DCore::QComponent *> *value) {
+  self->m_components = *value;
+}
+
+//  reads the data member QNodeId Qt3DCore::QEntityPrivate::m_parentEntityId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_8Qt3DCore14QEntityPrivate16m_parentEntityId(
+    Qt3DCore::QEntityPrivate *self) {
+  return &self->m_parentEntityId;
+}
+
+//  writes the data member QNodeId Qt3DCore::QEntityPrivate::m_parentEntityId
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore14QEntityPrivate16m_parentEntityId(
+    Qt3DCore::QEntityPrivate *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_parentEntityId = *value;
+}
+
+//  reads the data member bool Qt3DCore::QEntityPrivate::m_dirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8Qt3DCore14QEntityPrivate7m_dirty(
+    Qt3DCore::QEntityPrivate *self) {
+  return self->m_dirty;
+}
+
+//  writes the data member bool Qt3DCore::QEntityPrivate::m_dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore14QEntityPrivate7m_dirty(
+    Qt3DCore::QEntityPrivate *self,
+    bool value) {
+  self->m_dirty = value;
+}

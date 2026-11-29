@@ -15,7 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from . import Qt3DRender
 
 
 class QAlphaTestData(CuteMixin, metaclass=MetaCute):
@@ -31,8 +38,10 @@ class QAlphaTestData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DRender::QAlphaTestData yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's Qt3DRender::QAlphaTestData yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DRender::QAlphaTestData that Python can read are attributes, 2 in all:
+  'alphaFunction', 'referenceValue'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,6 +86,13 @@ class QAlphaTestData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QAlphaTestData, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  alphaFunction = Field()
+  referenceValue = Field()
 
   #  Virtual Variables
 
@@ -84,9 +100,67 @@ class QAlphaTestData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @alphaFunction.GET
+  def _getAlphaFunction(self) -> Qt3DRender.QAlphaTest.AlphaFunction:
+    """
+    Reads Qt's data member 'Qt3DRender::QAlphaTest::AlphaFunction
+    Qt3DRender::QAlphaTestData::alphaFunction'.
+    """
+    #  reads the data member QAlphaTest::AlphaFunction
+    #      Qt3DRender::QAlphaTestData::alphaFunction
+    return Qt3DRender.QAlphaTest.AlphaFunction(self.uglySide.call(
+        'ritual_get_10Qt3DRender14QAlphaTestData13alphaFunction',
+    ))
+
+  @referenceValue.GET
+  def _getReferenceValue(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DRender::QAlphaTestData::referenceValue'.
+    """
+    #  reads the data member float Qt3DRender::QAlphaTestData::referenceValue
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender14QAlphaTestData14referenceValue',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @alphaFunction.SET
+  def _setAlphaFunction(
+      self,
+      value: Qt3DRender.QAlphaTest.AlphaFunction,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QAlphaTest::AlphaFunction
+    Qt3DRender::QAlphaTestData::alphaFunction'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QAlphaTest.AlphaFunction):
+      raise TypeException(
+          'alphaFunction', value, Qt3DRender.QAlphaTest.AlphaFunction)
+    #  writes the data member QAlphaTest::AlphaFunction
+    #      Qt3DRender::QAlphaTestData::alphaFunction
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender14QAlphaTestData13alphaFunction',
+        value.value,
+    )
+
+  @referenceValue.SET
+  def _setReferenceValue(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DRender::QAlphaTestData::referenceValue'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('referenceValue', value, int, float)
+    #  writes the data member float
+    #      Qt3DRender::QAlphaTestData::referenceValue
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender14QAlphaTestData14referenceValue', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,9 +170,60 @@ class QAlphaTestData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QAlphaTestData:
+    """
+    Gives a new Qt3DRender::QAlphaTestData made by Qt's copy constructor: a
+    C++ Qt3DRender::QAlphaTestData of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QAlphaTestData(self)
+
+  def __deepcopy__(self, memo: dict) -> QAlphaTestData:
+    """As '__copy__': C++ copies a Qt3DRender::QAlphaTestData whole."""
+    return QAlphaTestData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QAlphaTestData::QAlphaTestData()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qalphatestdata.html#QAlphaTestData
+    """
+    #  Qt3DRender::QAlphaTestData::QAlphaTestData()
+    self._noteCreation(QAlphaTestData, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender14QAlphaTestDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QAlphaTestData) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QAlphaTestData::QAlphaTestData(const
+    Qt3DRender::QAlphaTestData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qalphatestdata.html#QAlphaTestData
+
+    Parameters
+    ----------
+
+    other : QAlphaTestData
+      Passed on as a value: Qt reads the C++ Qt3DRender::QAlphaTestData,
+      which stays Python's own.
+    """
+    #  Qt3DRender::QAlphaTestData::QAlphaTestData(const
+    #      Qt3DRender::QAlphaTestData &other)
+    self._noteCreation(QAlphaTestData, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender14QAlphaTestDataC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

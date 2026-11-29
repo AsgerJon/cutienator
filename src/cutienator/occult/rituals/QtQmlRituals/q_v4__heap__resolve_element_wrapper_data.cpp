@@ -13,3 +13,21 @@ void ritual_ZN3QV44Heap25ResolveElementWrapperDataD1Ev(
     QV4::Heap::ResolveElementWrapperData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Heap::ResolveElementWrapperData::ResolveElementWrapperData()
+extern "C" Q_DECL_EXPORT
+QV4::Heap::ResolveElementWrapperData *ritual_ZN3QV44Heap25ResolveElementWrapperDataC1Ev() {
+  return new QV4::Heap::ResolveElementWrapperData();
+}
+
+//  QV4::Heap::ResolveElementWrapperData::ResolveElementWrapperData(const
+//      QV4::Heap::ResolveElementWrapperData &other)
+extern "C" Q_DECL_EXPORT
+QV4::Heap::ResolveElementWrapperData *ritual_ZN3QV44Heap25ResolveElementWrapperDataC1ERKS1_(
+    const QV4::Heap::ResolveElementWrapperData *other) {
+  return new QV4::Heap::ResolveElementWrapperData(*other);
+}

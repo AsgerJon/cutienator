@@ -6,6 +6,11 @@
   ],
   "sigils": {
     "ritual_ZN19QStaticTextUserDataC1ENS_4TypeE": ["address", "int"],
-    "ritual_ZN19QStaticTextUserDataD1Ev": ["nothing", "address"]
+    "ritual_ZN19QStaticTextUserDataD1Ev": ["nothing", "address"],
+    "ritual_ZN19QStaticTextUserDataC1ERKS_": ["address", "address"],
+    "ritual_get_19QStaticTextUserData3ref": ["address", "address"],
+    "ritual_set_19QStaticTextUserData3ref": ["nothing", "address", "address"],
+    "ritual_get_19QStaticTextUserData4type": ["int", "address"],
+    "ritual_set_19QStaticTextUserData4type": ["nothing", "address", "int"]
   }
 }

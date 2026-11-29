@@ -47,6 +47,18 @@
     ],
     "ritual_drop_QRhiShaderResourceBindings__QVector_quint32": [
       "nothing", "address"
+    ],
+    "ritual_get_26QRhiShaderResourceBindings16m_layoutDescHash": [
+      "size_t", "address"
+    ],
+    "ritual_set_26QRhiShaderResourceBindings16m_layoutDescHash": [
+      "nothing", "address", "size_t"
+    ],
+    "ritual_get_26QRhiShaderResourceBindings12m_layoutDesc": [
+      "address", "address"
+    ],
+    "ritual_set_26QRhiShaderResourceBindings12m_layoutDesc": [
+      "nothing", "address", "address"
     ]
   }
 }

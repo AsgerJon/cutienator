@@ -671,3 +671,25 @@ char16_t *ritual_ZN5QChar7unicodeEv(
     QChar *self) {
   return &(self->unicode());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QChar::QChar(const QChar &other)
+extern "C" Q_DECL_EXPORT
+QChar *ritual_ZN5QCharC1ERKS_(const QChar *other) {
+  return new QChar(*other);
+}
+
+//  reads the data member char16_t QChar::ucs
+extern "C" Q_DECL_EXPORT
+char16_t ritual_get_5QChar3ucs(QChar *self) {
+  return self->ucs;
+}
+
+//  writes the data member char16_t QChar::ucs
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QChar3ucs(QChar *self, char16_t value) {
+  self->ucs = value;
+}

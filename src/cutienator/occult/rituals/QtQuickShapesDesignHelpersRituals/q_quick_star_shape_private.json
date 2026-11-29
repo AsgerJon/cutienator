@@ -23,6 +23,24 @@
     ],
     "ritual_take_QQuickStarShapePrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_22QQuickStarShapePrivate12cornerRadius": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickStarShapePrivate12cornerRadius": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickStarShapePrivate10pointCount": ["int", "address"],
+    "ritual_set_22QQuickStarShapePrivate10pointCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickStarShapePrivate5ratio": ["double", "address"],
+    "ritual_set_22QQuickStarShapePrivate5ratio": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickStarShapePrivate4path": ["address", "address"],
+    "ritual_set_22QQuickStarShapePrivate4path": [
+      "nothing", "address", "address"
     ]
   }
 }

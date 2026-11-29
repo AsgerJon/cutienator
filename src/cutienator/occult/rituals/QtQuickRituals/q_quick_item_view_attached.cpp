@@ -410,3 +410,88 @@ bool ritual_take_QQuickItemViewAttached(
 
 #endif  // QT_CONFIG(quick_itemview)
 #endif  // QT_CONFIG(quick_itemview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_itemview)
+#if QT_CONFIG(quick_itemview)
+
+//  reads the data member bool QQuickItemViewAttached::m_isCurrent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickItemViewAttached11m_isCurrent(
+    QQuickItemViewAttached *self) {
+  return self->m_isCurrent;
+}
+
+//  writes the data member bool QQuickItemViewAttached::m_isCurrent
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickItemViewAttached11m_isCurrent(
+    QQuickItemViewAttached *self,
+    bool value) {
+  self->m_isCurrent = value;
+}
+
+//  reads the data member bool QQuickItemViewAttached::m_delayRemove
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickItemViewAttached13m_delayRemove(
+    QQuickItemViewAttached *self) {
+  return self->m_delayRemove;
+}
+
+//  writes the data member bool QQuickItemViewAttached::m_delayRemove
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickItemViewAttached13m_delayRemove(
+    QQuickItemViewAttached *self,
+    bool value) {
+  self->m_delayRemove = value;
+}
+
+//  reads the data member QString QQuickItemViewAttached::m_section
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QQuickItemViewAttached9m_section(
+    QQuickItemViewAttached *self) {
+  return new QString(self->m_section);
+}
+
+//  writes the data member QString QQuickItemViewAttached::m_section
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickItemViewAttached9m_section(
+    QQuickItemViewAttached *self,
+    const QString *value) {
+  self->m_section = *value;
+}
+
+//  reads the data member QString QQuickItemViewAttached::m_prevSection
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QQuickItemViewAttached13m_prevSection(
+    QQuickItemViewAttached *self) {
+  return new QString(self->m_prevSection);
+}
+
+//  writes the data member QString QQuickItemViewAttached::m_prevSection
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickItemViewAttached13m_prevSection(
+    QQuickItemViewAttached *self,
+    const QString *value) {
+  self->m_prevSection = *value;
+}
+
+//  reads the data member QString QQuickItemViewAttached::m_nextSection
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QQuickItemViewAttached13m_nextSection(
+    QQuickItemViewAttached *self) {
+  return new QString(self->m_nextSection);
+}
+
+//  writes the data member QString QQuickItemViewAttached::m_nextSection
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickItemViewAttached13m_nextSection(
+    QQuickItemViewAttached *self,
+    const QString *value) {
+  self->m_nextSection = *value;
+}
+
+#endif  // QT_CONFIG(quick_itemview)
+#endif  // QT_CONFIG(quick_itemview)

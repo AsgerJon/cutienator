@@ -14,12 +14,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..QtCore import QMimeData, QObject, QStringList
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..QtCore import Qt, QMimeData, QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuickDragMimeData(QMimeData):
@@ -36,7 +43,9 @@ class QQuickDragMimeData(QMimeData):
   Every function of Qt's QQuickDragMimeData that has a ritual and that Python
   can call so far, 3 names in all: 'metaObject', 'keys', 'source'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QQuickDragMimeData that Python can
+  read are attributes, 3 in all: 'm_source', 'm_supportedActions', 'm_keys';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,12 +99,53 @@ class QQuickDragMimeData(QMimeData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickDragMimeData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_source = Field()
+  m_supportedActions = Field()
+  m_keys = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.GET
+  def _getM_source(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject * QQuickDragMimeData::m_source'.
+    """
+    #  reads the data member QObject * QQuickDragMimeData::m_source
+    address = self.uglySide.call('ritual_get_18QQuickDragMimeData8m_source')
+    return QObject._cuteAt(address)
+
+  @m_supportedActions.GET
+  def _getM_supportedActions(self) -> Qt.DropActions:
+    """
+    Reads Qt's data member 'Qt::DropActions
+    QQuickDragMimeData::m_supportedActions'.
+    """
+    #  reads the data member Qt::DropActions
+    #      QQuickDragMimeData::m_supportedActions
+    return Qt.DropActions(self.uglySide.call(
+        'ritual_get_18QQuickDragMimeData18m_supportedActions',
+    ))
+
+  @m_keys.GET
+  def _getM_keys(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QQuickDragMimeData::m_keys' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickDragMimeData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QStringList QQuickDragMimeData::m_keys
+    address = self.uglySide.call('ritual_get_18QQuickDragMimeData6m_keys')
+    return QStringList._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -153,6 +203,50 @@ class QQuickDragMimeData(QMimeData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.SET
+  def _setM_source(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject * QQuickDragMimeData::m_source'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('m_source', value, QObject, NoneType)
+    #  writes the data member QObject * QQuickDragMimeData::m_source
+    self.uglySide.call(
+        'ritual_set_18QQuickDragMimeData8m_source',
+        self._addressOf(value, 'QObject'),
+    )
+
+  @m_supportedActions.SET
+  def _setM_supportedActions(self, value: Qt.DropActions) -> None:
+    """
+    Writes Qt's data member 'Qt::DropActions
+    QQuickDragMimeData::m_supportedActions'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.DropActions):
+      raise TypeException('m_supportedActions', value, Qt.DropActions)
+    #  writes the data member Qt::DropActions
+    #      QQuickDragMimeData::m_supportedActions
+    self.uglySide.call(
+        'ritual_set_18QQuickDragMimeData18m_supportedActions', value.value,
+    )
+
+  @m_keys.SET
+  def _setM_keys(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QQuickDragMimeData::m_keys'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_keys', value, QStringList)
+    #  writes the data member QStringList QQuickDragMimeData::m_keys
+    self.uglySide.call(
+        'ritual_set_18QQuickDragMimeData6m_keys', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -14,9 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -30,13 +35,13 @@ class QSSGLightmapper(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSSGLightmapper yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's QSSGLightmapper yet. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has no ritual
   ------------------
 
-  13 of the 13 functions Qt declares: 13 cannot be called and cannot be
+  13 of the 14 functions Qt declares: 13 cannot be called and cannot be
   called through the meta-object and cannot be copied.
 
   What to expect
@@ -50,11 +55,10 @@ class QSSGLightmapper(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSSGLightmapper.
-  - Each name of Qt's QSSGLightmapper that has no cute function yet,
-    '__init__', 'add', 'bake', 'denoise', 'reset', 'run', 'setDenoiseOnly',
-    'setOptions', 'setOutputCallback', 'setRhiBackend', 'setupLights',
-    'waitForInit', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - Each name of Qt's QSSGLightmapper that has no cute function yet, 'add',
+    'bake', 'denoise', 'reset', 'run', 'setDenoiseOnly', 'setOptions',
+    'setOutputCallback', 'setRhiBackend', 'setupLights', 'waitForInit', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSSGLightmapper, each a class in here as in
@@ -91,9 +95,10 @@ class QSSGLightmapper(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QSSGLightmapper::BakingControl yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QSSGLightmapper::BakingControl yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSSGLightmapper::BakingControl that Python can read are attributes, 1 in
+    all: 'cancelled'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -139,6 +144,13 @@ class QSSGLightmapper(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGLightmapper::BakingControl, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    cancelled = Field()
 
     #  Virtual Variables
 
@@ -146,9 +158,35 @@ class QSSGLightmapper(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @cancelled.GET
+    def _getCancelled(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QSSGLightmapper::BakingControl::cancelled'.
+      """
+      #  reads the data member bool QSSGLightmapper::BakingControl::cancelled
+      return self.uglySide.call(
+          'ritual_get_15QSSGLightmapper13BakingControl9cancelled',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @cancelled.SET
+    def _setCancelled(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QSSGLightmapper::BakingControl::cancelled'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('cancelled', value, bool)
+      #  writes the data member bool
+      #      QSSGLightmapper::BakingControl::cancelled
+      self.uglySide.call(
+          'ritual_set_15QSSGLightmapper13BakingControl9cancelled', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -158,9 +196,61 @@ class QSSGLightmapper(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> BakingControl:
+      """
+      Gives a new QSSGLightmapper::BakingControl made by Qt's copy
+      constructor: a C++ QSSGLightmapper::BakingControl of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QSSGLightmapper.BakingControl(self)
+
+    def __deepcopy__(self, memo: dict) -> BakingControl:
+      """As '__copy__': C++ copies a QSSGLightmapper::BakingControl whole."""
+      return QSSGLightmapper.BakingControl(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGLightmapper::BakingControl::BakingControl()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssglightmapper-bakingcontrol.html#BakingControl
+      """
+      #  QSSGLightmapper::BakingControl::BakingControl()
+      self._noteCreation(QSSGLightmapper.BakingControl, lambda: Rituals.call(
+          'ritual_ZN15QSSGLightmapper13BakingControlC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QSSGLightmapper.BakingControl) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGLightmapper::BakingControl::BakingControl(const
+      QSSGLightmapper::BakingControl &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssglightmapper-bakingcontrol.html#BakingControl
+
+      Parameters
+      ----------
+
+      other : QSSGLightmapper.BakingControl
+        Passed on as a value: Qt reads the C++
+        QSSGLightmapper::BakingControl, which stays Python's own.
+      """
+      #  QSSGLightmapper::BakingControl::BakingControl(const
+      #      QSSGLightmapper::BakingControl &other)
+      self._noteCreation(QSSGLightmapper.BakingControl, lambda: Rituals.call(
+          'ritual_ZN15QSSGLightmapper13BakingControlC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -222,25 +312,26 @@ class QSSGLightmapper(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QSSGLightmapper) -> None:
     """
-    Qt's 'QSSGLightmapper::QSSGLightmapper()': cannot be called and cannot be
-    called through the meta-object and cannot be copied: no header file has
-    its code, Qt's source does not mark it or its class for use from outside
-    Qt or writes it 'inline' or nowhere, and it is no signal, slot or
-    invokable function giving back nothing, of a class built on QObject, and
-    Qt's source has no code for it that could be told from the rest.
+    Notes what was given, for Qt's 'QSSGLightmapper::QSSGLightmapper(const
+    QSSGLightmapper &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssglightmapper.html#QSSGLightmapper
+
+    Parameters
+    ----------
+
+    other : QSSGLightmapper
+      Passed on as a value: Qt reads the C++ QSSGLightmapper, which stays
+      Python's own.
     """
-    raise NotImplementedError(
-        "'QSSGLightmapper.__init__' has no cute function yet. Qt's "
-        "'QSSGLightmapper::QSSGLightmapper()': cannot be called and cannot "
-        "be called through the meta-object and cannot be copied: no header "
-        "file has its code, Qt's source does not mark it or its class for "
-        "use from outside Qt or writes it 'inline' or nowhere, and it is no "
-        "signal, slot or invokable function giving back nothing, of a class "
-        "built on QObject, and Qt's source has no code for it that could be "
-        "told from the rest.")
+    #  QSSGLightmapper::QSSGLightmapper(const QSSGLightmapper &other)
+    self._noteCreation(QSSGLightmapper, lambda: Rituals.call(
+        'ritual_ZN15QSSGLightmapperC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

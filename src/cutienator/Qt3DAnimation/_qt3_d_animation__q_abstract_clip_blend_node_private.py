@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DAnimation
 
@@ -41,7 +44,9 @@ class QAbstractClipBlendNodePrivate(Qt3DCore.QNodePrivate):
 
   Every function of Qt's Qt3DAnimation::QAbstractClipBlendNodePrivate that
   has a ritual and that Python can call so far, 1 name in all: 'q_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DAnimation::QAbstractClipBlendNodePrivate that Python can read are
+  attributes, 1 in all: 'm_clips'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,6 +92,13 @@ class QAbstractClipBlendNodePrivate(Qt3DCore.QNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DAnimation::QAbstractClipBlendNodePrivate,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_clips = Field()
 
   #  Virtual Variables
 
@@ -94,9 +106,47 @@ class QAbstractClipBlendNodePrivate(Qt3DCore.QNodePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_clips.GET
+  def _getM_clips(self) -> QList[Qt3DAnimation.QAbstractAnimationClip]:
+    """
+    Reads Qt's data member 'QList<Qt3DAnimation::QAbstractAnimationClip *>
+    Qt3DAnimation::QAbstractClipBlendNodePrivate::m_clips' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DAnimation::QAbstractClipBlendNodePrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QList<QAbstractAnimationClip *>
+    #      Qt3DAnimation::QAbstractClipBlendNodePrivate::m_clips
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation29QAbstractClipBlendNodePrivate7m_clips',
+    )
+    return QList[Qt3DAnimation.QAbstractAnimationClip]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_clips.SET
+  def _setM_clips(
+      self,
+      value: QList[Qt3DAnimation.QAbstractAnimationClip],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DAnimation::QAbstractAnimationClip *>
+    Qt3DAnimation::QAbstractClipBlendNodePrivate::m_clips'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DAnimation.QAbstractAnimationClip](value)
+    if not isinstance(value, QList[Qt3DAnimation.QAbstractAnimationClip]):
+      raise TypeException(
+          'm_clips', value, QList[Qt3DAnimation.QAbstractAnimationClip])
+    #  writes the data member QList<QAbstractAnimationClip *>
+    #      Qt3DAnimation::QAbstractClipBlendNodePrivate::m_clips
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation29QAbstractClipBlendNodePrivate7m_clips',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -22,6 +22,26 @@
     ],
     "ritual_ZN18QDnsLookupRunnable11decodeLabelI13QLatin1StringEE7QStringT_": [
       "text", "chars"
+    ],
+    "ritual_get_18QDnsLookupRunnable11requestName": ["address", "address"],
+    "ritual_set_18QDnsLookupRunnable11requestName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QDnsLookupRunnable10nameserver": ["address", "address"],
+    "ritual_set_18QDnsLookupRunnable10nameserver": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QDnsLookupRunnable11requestType": ["int", "address"],
+    "ritual_set_18QDnsLookupRunnable11requestType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QDnsLookupRunnable4port": ["unsigned short", "address"],
+    "ritual_set_18QDnsLookupRunnable4port": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_18QDnsLookupRunnable8protocol": ["unsigned char", "address"],
+    "ritual_set_18QDnsLookupRunnable8protocol": [
+      "nothing", "address", "unsigned char"
     ]
   }
 }

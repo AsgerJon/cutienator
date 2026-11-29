@@ -39,6 +39,20 @@
       "address", "address", "int", "int", "int", "int", "int", "int"
     ],
     "ritual_take_QRhiSampler": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK11QRhiSampler12resourceTypeEv": ["int", "address"]
+    "ritual_own_ZNK11QRhiSampler12resourceTypeEv": ["int", "address"],
+    "ritual_get_11QRhiSampler11m_magFilter": ["int", "address"],
+    "ritual_set_11QRhiSampler11m_magFilter": ["nothing", "address", "int"],
+    "ritual_get_11QRhiSampler11m_minFilter": ["int", "address"],
+    "ritual_set_11QRhiSampler11m_minFilter": ["nothing", "address", "int"],
+    "ritual_get_11QRhiSampler12m_mipmapMode": ["int", "address"],
+    "ritual_set_11QRhiSampler12m_mipmapMode": ["nothing", "address", "int"],
+    "ritual_get_11QRhiSampler10m_addressU": ["int", "address"],
+    "ritual_set_11QRhiSampler10m_addressU": ["nothing", "address", "int"],
+    "ritual_get_11QRhiSampler10m_addressV": ["int", "address"],
+    "ritual_set_11QRhiSampler10m_addressV": ["nothing", "address", "int"],
+    "ritual_get_11QRhiSampler10m_addressW": ["int", "address"],
+    "ritual_set_11QRhiSampler10m_addressW": ["nothing", "address", "int"],
+    "ritual_get_11QRhiSampler11m_compareOp": ["int", "address"],
+    "ritual_set_11QRhiSampler11m_compareOp": ["nothing", "address", "int"]
   }
 }

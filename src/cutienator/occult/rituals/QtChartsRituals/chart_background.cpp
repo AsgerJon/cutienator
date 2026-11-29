@@ -854,3 +854,38 @@ void ritual_own_ZN15ChartBackground5paintEP8QPainterPK24QStyleOptionGraphicsItem
       option,
       widget);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal ChartBackground::m_diameter
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_15ChartBackground10m_diameter(ChartBackground *self) {
+  return self->m_diameter;
+}
+
+//  writes the data member qreal ChartBackground::m_diameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_15ChartBackground10m_diameter(
+    ChartBackground *self,
+    qreal value) {
+  self->m_diameter = value;
+}
+
+//  reads the data member QGraphicsDropShadowEffect *
+//      ChartBackground::m_dropShadow
+extern "C" Q_DECL_EXPORT
+QGraphicsDropShadowEffect *ritual_get_15ChartBackground12m_dropShadow(
+    ChartBackground *self) {
+  return self->m_dropShadow;
+}
+
+//  writes the data member QGraphicsDropShadowEffect *
+//      ChartBackground::m_dropShadow
+extern "C" Q_DECL_EXPORT
+void ritual_set_15ChartBackground12m_dropShadow(
+    ChartBackground *self,
+    QGraphicsDropShadowEffect *value) {
+  self->m_dropShadow = value;
+}

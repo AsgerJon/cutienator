@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -56,6 +58,9 @@ class QSvgMarker(QSvgSymbolLike):
   call so far, 8 names in all: 'drawCommand', 'drawMarkersForNode',
   'markersBoundsForNode', 'orientation', 'orientationAngle', 'markerUnits',
   'type', 'drawHelper'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QSvgMarker that Python can read are attributes, 3
+  in all: 'm_orientation', 'm_orientationAngle', 'm_markerUnits'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -263,12 +268,50 @@ class QSvgMarker(QSvgSymbolLike):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgMarker, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_orientation = Field()
+  m_orientationAngle = Field()
+  m_markerUnits = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_orientation.GET
+  def _getM_orientation(self) -> Orientation:
+    """
+    Reads Qt's data member 'QSvgMarker::Orientation
+    QSvgMarker::m_orientation'.
+    """
+    #  reads the data member Orientation QSvgMarker::m_orientation
+    return QSvgMarker.Orientation(self.uglySide.call(
+        'ritual_get_10QSvgMarker13m_orientation',
+    ))
+
+  @m_orientationAngle.GET
+  def _getM_orientationAngle(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSvgMarker::m_orientationAngle'.
+    """
+    #  reads the data member qreal QSvgMarker::m_orientationAngle
+    return self.uglySide.call('ritual_get_10QSvgMarker18m_orientationAngle')
+
+  @m_markerUnits.GET
+  def _getM_markerUnits(self) -> MarkerUnits:
+    """
+    Reads Qt's data member 'QSvgMarker::MarkerUnits
+    QSvgMarker::m_markerUnits'.
+    """
+    #  reads the data member MarkerUnits QSvgMarker::m_markerUnits
+    return QSvgMarker.MarkerUnits(self.uglySide.call(
+        'ritual_get_10QSvgMarker13m_markerUnits',
+    ))
 
   def orientation(self) -> Orientation:
     """
@@ -340,6 +383,41 @@ class QSvgMarker(QSvgSymbolLike):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_orientation.SET
+  def _setM_orientation(self, value: Orientation) -> None:
+    """
+    Writes Qt's data member 'QSvgMarker::Orientation
+    QSvgMarker::m_orientation'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QSvgMarker.Orientation):
+      raise TypeException('m_orientation', value, QSvgMarker.Orientation)
+    #  writes the data member Orientation QSvgMarker::m_orientation
+    self.uglySide.call('ritual_set_10QSvgMarker13m_orientation', value.value)
+
+  @m_orientationAngle.SET
+  def _setM_orientationAngle(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSvgMarker::m_orientationAngle'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_orientationAngle', value, int, float)
+    #  writes the data member qreal QSvgMarker::m_orientationAngle
+    self.uglySide.call('ritual_set_10QSvgMarker18m_orientationAngle', value)
+
+  @m_markerUnits.SET
+  def _setM_markerUnits(self, value: MarkerUnits) -> None:
+    """
+    Writes Qt's data member 'QSvgMarker::MarkerUnits
+    QSvgMarker::m_markerUnits'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QSvgMarker.MarkerUnits):
+      raise TypeException('m_markerUnits', value, QSvgMarker.MarkerUnits)
+    #  writes the data member MarkerUnits QSvgMarker::m_markerUnits
+    self.uglySide.call('ritual_set_10QSvgMarker13m_markerUnits', value.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -8,6 +8,13 @@
     "ritual_ZN9CoapFrameC1ERK10QByteArrayRK7QStringt": [
       "address", "address", "text", "unsigned short"
     ],
-    "ritual_ZN9CoapFrameD1Ev": ["nothing", "address"]
+    "ritual_ZN9CoapFrameD1Ev": ["nothing", "address"],
+    "ritual_ZN9CoapFrameC1ERKS_": ["address", "address"],
+    "ritual_get_9CoapFrame10currentPdu": ["address", "address"],
+    "ritual_set_9CoapFrame10currentPdu": ["nothing", "address", "address"],
+    "ritual_get_9CoapFrame4host": ["text", "address"],
+    "ritual_set_9CoapFrame4host": ["nothing", "address", "text"],
+    "ritual_get_9CoapFrame4port": ["unsigned short", "address"],
+    "ritual_set_9CoapFrame4port": ["nothing", "address", "unsigned short"]
   }
 }

@@ -176,3 +176,102 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QCanvasImageTrackerD1Ev(QCanvasImageTracker *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QCanvasImageTracker::QCanvasImageTracker()
+extern "C" Q_DECL_EXPORT
+QCanvasImageTracker *ritual_ZN19QCanvasImageTrackerC1Ev() {
+  return new QCanvasImageTracker();
+}
+
+//  QCanvasImageTracker::QCanvasImageTracker(const QCanvasImageTracker
+//      &other)
+extern "C" Q_DECL_EXPORT
+QCanvasImageTracker *ritual_ZN19QCanvasImageTrackerC1ERKS_(
+    const QCanvasImageTracker *other) {
+  return new QCanvasImageTracker(*other);
+}
+
+//  reads the data member QCanvasPainterPrivate *
+//      QCanvasImageTracker::m_painterPrivate
+extern "C" Q_DECL_EXPORT
+QCanvasPainterPrivate *ritual_get_19QCanvasImageTracker16m_painterPrivate(
+    QCanvasImageTracker *self) {
+  return self->m_painterPrivate;
+}
+
+//  writes the data member QCanvasPainterPrivate *
+//      QCanvasImageTracker::m_painterPrivate
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QCanvasImageTracker16m_painterPrivate(
+    QCanvasImageTracker *self,
+    QCanvasPainterPrivate *value) {
+  self->m_painterPrivate = value;
+}
+
+//  reads the data member QList<QCanvasImage>
+//      QCanvasImageTracker::m_cleanupTextures
+extern "C" Q_DECL_EXPORT
+QList<QCanvasImage> *ritual_get_19QCanvasImageTracker17m_cleanupTextures(
+    QCanvasImageTracker *self) {
+  return &self->m_cleanupTextures;
+}
+
+//  writes the data member QList<QCanvasImage>
+//      QCanvasImageTracker::m_cleanupTextures
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QCanvasImageTracker17m_cleanupTextures(
+    QCanvasImageTracker *self,
+    const QList<QCanvasImage> *value) {
+  self->m_cleanupTextures = *value;
+}
+
+//  reads the data member QList<int> QCanvasImageTracker::m_usedTextureIDs
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_19QCanvasImageTracker16m_usedTextureIDs(
+    QCanvasImageTracker *self) {
+  return &self->m_usedTextureIDs;
+}
+
+//  writes the data member QList<int> QCanvasImageTracker::m_usedTextureIDs
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QCanvasImageTracker16m_usedTextureIDs(
+    QCanvasImageTracker *self,
+    const QList<int> *value) {
+  self->m_usedTextureIDs = *value;
+}
+
+//  reads the data member qsizetype QCanvasImageTracker::m_dataAmount
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_19QCanvasImageTracker12m_dataAmount(
+    QCanvasImageTracker *self) {
+  return self->m_dataAmount;
+}
+
+//  writes the data member qsizetype QCanvasImageTracker::m_dataAmount
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QCanvasImageTracker12m_dataAmount(
+    QCanvasImageTracker *self,
+    qsizetype value) {
+  self->m_dataAmount = value;
+}
+
+//  reads the data member bool QCanvasImageTracker::m_doingResourcesRemoval
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QCanvasImageTracker23m_doingResourcesRemoval(
+    QCanvasImageTracker *self) {
+  return self->m_doingResourcesRemoval;
+}
+
+//  writes the data member bool QCanvasImageTracker::m_doingResourcesRemoval
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QCanvasImageTracker23m_doingResourcesRemoval(
+    QCanvasImageTracker *self,
+    bool value) {
+  self->m_doingResourcesRemoval = value;
+}

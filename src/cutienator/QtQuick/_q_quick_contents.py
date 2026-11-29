@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,7 +51,9 @@ class QQuickContents(CuteMixin, metaclass=MetaCute):
   call so far, 10 names in all: 'rectF', 'calcGeometry', 'complete',
   'itemGeometryChanged', 'itemDestroyed', 'itemChildAdded',
   'itemChildRemoved', 'calcHeight', 'calcWidth', 'updateRect'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickContents that Python can read are attributes, 3 in all:
+  'inDestructor', 'm_item', 'm_contents'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -143,12 +147,50 @@ class QQuickContents(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickContents, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  inDestructor = Field()
+  m_item = Field()
+  m_contents = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @inDestructor.GET
+  def _getInDestructor(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickContents::inDestructor'.
+    """
+    #  reads the data member bool QQuickContents::inDestructor
+    return self.uglySide.call('ritual_get_14QQuickContents12inDestructor')
+
+  @m_item.GET
+  def _getM_item(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem * QQuickContents::m_item'.
+    """
+    #  reads the data member QQuickItem * QQuickContents::m_item
+    address = self.uglySide.call('ritual_get_14QQuickContents6m_item')
+    from . import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @m_contents.GET
+  def _getM_contents(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QQuickContents::m_contents' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QQuickContents. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF QQuickContents::m_contents
+    address = self.uglySide.call('ritual_get_14QQuickContents10m_contents')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
 
   def rectF(self) -> QRectF:
     """
@@ -170,6 +212,45 @@ class QQuickContents(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @inDestructor.SET
+  def _setInDestructor(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickContents::inDestructor'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('inDestructor', value, bool)
+    #  writes the data member bool QQuickContents::inDestructor
+    self.uglySide.call('ritual_set_14QQuickContents12inDestructor', value)
+
+  @m_item.SET
+  def _setM_item(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem * QQuickContents::m_item'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('m_item', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem * QQuickContents::m_item
+    self.uglySide.call(
+        'ritual_set_14QQuickContents6m_item', self._addressOf(value),
+    )
+
+  @m_contents.SET
+  def _setM_contents(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QQuickContents::m_contents'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_contents', value, QRectF)
+    #  writes the data member QRectF QQuickContents::m_contents
+    self.uglySide.call(
+        'ritual_set_14QQuickContents10m_contents', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,7 +49,9 @@ class QHttpServerRouterPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QHttpServerRouterPrivate yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QHttpServerRouterPrivate that Python can read are attributes, 1 in all:
+  'server'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,8 +63,10 @@ class QHttpServerRouterPrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 3 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
+  2 of the 4 functions Qt declares: 1 the compiler refuses code it writes
+  itself for the class, where the file stands, and names no line of the
+  ritual; 1 Qt's library has no name for it, and its code in Qt's source does
+  not compile apart from its file.
 
   What to expect
   --------------
@@ -107,6 +113,12 @@ class QHttpServerRouterPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHttpServerRouterPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  server = Field()
 
   #  Virtual Variables
 
@@ -114,9 +126,40 @@ class QHttpServerRouterPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @server.GET
+  def _getServer(self) -> Optional[QAbstractHttpServer]:
+    """
+    Reads Qt's data member 'QAbstractHttpServer *
+    QHttpServerRouterPrivate::server'.
+    """
+    #  reads the data member QAbstractHttpServer *
+    #      QHttpServerRouterPrivate::server
+    address = self.uglySide.call(
+        'ritual_get_24QHttpServerRouterPrivate6server',
+    )
+    from . import QAbstractHttpServer
+    return QAbstractHttpServer._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @server.SET
+  def _setServer(self, value: QAbstractHttpServer) -> None:
+    """
+    Writes Qt's data member 'QAbstractHttpServer *
+    QHttpServerRouterPrivate::server'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QAbstractHttpServer
+    if not isinstance(value, (QAbstractHttpServer, NoneType)):
+      raise TypeException('server', value, QAbstractHttpServer, NoneType)
+    #  writes the data member QAbstractHttpServer *
+    #      QHttpServerRouterPrivate::server
+    self.uglySide.call(
+        'ritual_set_24QHttpServerRouterPrivate6server',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

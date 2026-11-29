@@ -1413,3 +1413,92 @@ bool ritual_own_ZN22QQuickTextFieldPrivate24setLastFocusChangeReasonEN2Qt11Focus
     Qt::FocusReason reason) {
   return self->QQuickTextFieldPrivate::setLastFocusChangeReason(reason);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qcolor.h>
+
+#if QT_CONFIG(quicktemplates2_hover)
+//  reads the data member bool QQuickTextFieldPrivate::hovered
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextFieldPrivate7hovered(
+    QQuickTextFieldPrivate *self) {
+  return self->hovered;
+}
+#endif  // QT_CONFIG(quicktemplates2_hover)
+
+#if QT_CONFIG(quicktemplates2_hover)
+//  writes the data member bool QQuickTextFieldPrivate::hovered
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextFieldPrivate7hovered(
+    QQuickTextFieldPrivate *self,
+    bool value) {
+  self->hovered = value;
+}
+#endif  // QT_CONFIG(quicktemplates2_hover)
+
+#if QT_CONFIG(quicktemplates2_hover)
+//  reads the data member bool QQuickTextFieldPrivate::explicitHoverEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextFieldPrivate20explicitHoverEnabled(
+    QQuickTextFieldPrivate *self) {
+  return self->explicitHoverEnabled;
+}
+#endif  // QT_CONFIG(quicktemplates2_hover)
+
+#if QT_CONFIG(quicktemplates2_hover)
+//  writes the data member bool QQuickTextFieldPrivate::explicitHoverEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextFieldPrivate20explicitHoverEnabled(
+    QQuickTextFieldPrivate *self,
+    bool value) {
+  self->explicitHoverEnabled = value;
+}
+#endif  // QT_CONFIG(quicktemplates2_hover)
+
+//  reads the data member bool QQuickTextFieldPrivate::resizingBackground
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextFieldPrivate18resizingBackground(
+    QQuickTextFieldPrivate *self) {
+  return self->resizingBackground;
+}
+
+//  writes the data member bool QQuickTextFieldPrivate::resizingBackground
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextFieldPrivate18resizingBackground(
+    QQuickTextFieldPrivate *self,
+    bool value) {
+  self->resizingBackground = value;
+}
+
+//  reads the data member QString QQuickTextFieldPrivate::placeholder
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QQuickTextFieldPrivate11placeholder(
+    QQuickTextFieldPrivate *self) {
+  return new QString(self->placeholder);
+}
+
+//  writes the data member QString QQuickTextFieldPrivate::placeholder
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextFieldPrivate11placeholder(
+    QQuickTextFieldPrivate *self,
+    const QString *value) {
+  self->placeholder = *value;
+}
+
+//  reads the data member QColor QQuickTextFieldPrivate::placeholderColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_22QQuickTextFieldPrivate16placeholderColor(
+    QQuickTextFieldPrivate *self) {
+  return &self->placeholderColor;
+}
+
+//  writes the data member QColor QQuickTextFieldPrivate::placeholderColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextFieldPrivate16placeholderColor(
+    QQuickTextFieldPrivate *self,
+    const QColor *value) {
+  self->placeholderColor = *value;
+}

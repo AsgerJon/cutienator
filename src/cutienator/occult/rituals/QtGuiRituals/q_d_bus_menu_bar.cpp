@@ -639,3 +639,67 @@ QPlatformMenu *ritual_own_ZNK12QDBusMenuBar10menuForTagEy(
 }
 
 #endif  // 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+#include <QtCore/qstring.h>
+
+//  reads the data member QDBusPlatformMenu * QDBusMenuBar::m_menu
+extern "C" Q_DECL_EXPORT
+QDBusPlatformMenu *ritual_get_12QDBusMenuBar6m_menu(QDBusMenuBar *self) {
+  return self->m_menu;
+}
+
+//  writes the data member QDBusPlatformMenu * QDBusMenuBar::m_menu
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QDBusMenuBar6m_menu(
+    QDBusMenuBar *self,
+    QDBusPlatformMenu *value) {
+  self->m_menu = value;
+}
+
+//  reads the data member QDBusMenuAdaptor * QDBusMenuBar::m_menuAdaptor
+extern "C" Q_DECL_EXPORT
+QDBusMenuAdaptor *ritual_get_12QDBusMenuBar13m_menuAdaptor(
+    QDBusMenuBar *self) {
+  return self->m_menuAdaptor;
+}
+
+//  writes the data member QDBusMenuAdaptor * QDBusMenuBar::m_menuAdaptor
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QDBusMenuBar13m_menuAdaptor(
+    QDBusMenuBar *self,
+    QDBusMenuAdaptor *value) {
+  self->m_menuAdaptor = value;
+}
+
+//  reads the data member WId QDBusMenuBar::m_windowId
+extern "C" Q_DECL_EXPORT
+WId ritual_get_12QDBusMenuBar10m_windowId(QDBusMenuBar *self) {
+  return self->m_windowId;
+}
+
+//  writes the data member WId QDBusMenuBar::m_windowId
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QDBusMenuBar10m_windowId(QDBusMenuBar *self, WId value) {
+  self->m_windowId = value;
+}
+
+//  reads the data member QString QDBusMenuBar::m_objectPath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_12QDBusMenuBar12m_objectPath(QDBusMenuBar *self) {
+  return new QString(self->m_objectPath);
+}
+
+//  writes the data member QString QDBusMenuBar::m_objectPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QDBusMenuBar12m_objectPath(
+    QDBusMenuBar *self,
+    const QString *value) {
+  self->m_objectPath = *value;
+}
+
+#endif  // 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))

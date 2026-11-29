@@ -20,3 +20,21 @@ void ritual_ZN25QTorusGeometryViewForeignD1Ev(
     QTorusGeometryViewForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTorusGeometryViewForeign::QTorusGeometryViewForeign()
+extern "C" Q_DECL_EXPORT
+QTorusGeometryViewForeign *ritual_ZN25QTorusGeometryViewForeignC1Ev() {
+  return new QTorusGeometryViewForeign();
+}
+
+//  QTorusGeometryViewForeign::QTorusGeometryViewForeign(const
+//      QTorusGeometryViewForeign &other)
+extern "C" Q_DECL_EXPORT
+QTorusGeometryViewForeign *ritual_ZN25QTorusGeometryViewForeignC1ERKS_(
+    const QTorusGeometryViewForeign *other) {
+  return new QTorusGeometryViewForeign(*other);
+}

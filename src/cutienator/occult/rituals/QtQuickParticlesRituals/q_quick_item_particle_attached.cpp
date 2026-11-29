@@ -453,3 +453,24 @@ bool ritual_take_QQuickItemParticleAttached(
     void *call) {
   return static_cast<CuteQQuickItemParticleAttached *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickItemParticle *
+//      QQuickItemParticleAttached::m_mp
+extern "C" Q_DECL_EXPORT
+QQuickItemParticle *ritual_get_26QQuickItemParticleAttached4m_mp(
+    QQuickItemParticleAttached *self) {
+  return self->m_mp;
+}
+
+//  writes the data member QQuickItemParticle *
+//      QQuickItemParticleAttached::m_mp
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickItemParticleAttached4m_mp(
+    QQuickItemParticleAttached *self,
+    QQuickItemParticle *value) {
+  self->m_mp = value;
+}

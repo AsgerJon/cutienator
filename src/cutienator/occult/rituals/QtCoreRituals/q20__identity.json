@@ -20,6 +20,8 @@
     ],
     "ritual_ZNK3q208identityclIR8QVariantEEOT_S5_": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_ZN3q208identityC1Ev": ["address"],
+    "ritual_ZN3q208identityC1ERKS0_": ["address", "address"]
   }
 }

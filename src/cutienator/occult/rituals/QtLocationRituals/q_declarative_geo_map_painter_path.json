@@ -28,6 +28,12 @@
     ],
     "ritual_ZN29QDeclarativeGeoMapPainterPath9addToPathER12QPainterPathRK14QQuickPathData": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_29QDeclarativeGeoMapPainterPath6m_path": [
+      "address", "address"
+    ],
+    "ritual_set_29QDeclarativeGeoMapPainterPath6m_path": [
+      "nothing", "address", "address"
     ]
   }
 }

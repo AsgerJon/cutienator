@@ -11,6 +11,8 @@
     "ritual_ZN23QTechniqueFilterForeign21qt_qmlMarker_extendedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN23QTechniqueFilterForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN23QTechniqueFilterForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN23QTechniqueFilterForeignC1Ev": ["address"],
+    "ritual_ZN23QTechniqueFilterForeignC1ERKS_": ["address", "address"]
   }
 }

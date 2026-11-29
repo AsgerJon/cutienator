@@ -79,3 +79,24 @@ void ritual_drop_Qt3DRender_Render_SceneManager__std_vector_Qt3DRender_Render_Lo
     std::vector<Qt3DRender::Render::LoadSceneJobPtr> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt3DCore::QDownloadHelperService *
+//      Qt3DRender::Render::SceneManager::m_service
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QDownloadHelperService *ritual_get_10Qt3DRender6Render12SceneManager9m_service(
+    Qt3DRender::Render::SceneManager *self) {
+  return self->m_service;
+}
+
+//  writes the data member Qt3DCore::QDownloadHelperService *
+//      Qt3DRender::Render::SceneManager::m_service
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12SceneManager9m_service(
+    Qt3DRender::Render::SceneManager *self,
+    Qt3DCore::QDownloadHelperService *value) {
+  self->m_service = value;
+}

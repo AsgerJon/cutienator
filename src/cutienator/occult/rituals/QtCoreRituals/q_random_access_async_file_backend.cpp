@@ -297,3 +297,77 @@ bool ritual_take_QRandomAccessAsyncFileBackend(
 }
 
 #endif  // QT_CONFIG(async_io)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(async_io)
+
+//  reads the data member QString QRandomAccessAsyncFileBackend::m_filePath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_29QRandomAccessAsyncFileBackend10m_filePath(
+    QRandomAccessAsyncFileBackend *self) {
+  return new QString(self->m_filePath);
+}
+
+//  writes the data member QString QRandomAccessAsyncFileBackend::m_filePath
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QRandomAccessAsyncFileBackend10m_filePath(
+    QRandomAccessAsyncFileBackend *self,
+    const QString *value) {
+  self->m_filePath = *value;
+}
+
+//  reads the data member QRandomAccessAsyncFile *
+//      QRandomAccessAsyncFileBackend::m_owner
+extern "C" Q_DECL_EXPORT
+QRandomAccessAsyncFile *ritual_get_29QRandomAccessAsyncFileBackend7m_owner(
+    QRandomAccessAsyncFileBackend *self) {
+  return self->m_owner;
+}
+
+//  writes the data member QRandomAccessAsyncFile *
+//      QRandomAccessAsyncFileBackend::m_owner
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QRandomAccessAsyncFileBackend7m_owner(
+    QRandomAccessAsyncFileBackend *self,
+    QRandomAccessAsyncFile *value) {
+  self->m_owner = value;
+}
+
+//  reads the data member QIODeviceBase::OpenMode
+//      QRandomAccessAsyncFileBackend::m_openMode
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QRandomAccessAsyncFileBackend10m_openMode(
+    QRandomAccessAsyncFileBackend *self) {
+  return static_cast<int>(self->m_openMode.toInt());
+}
+
+//  writes the data member QIODeviceBase::OpenMode
+//      QRandomAccessAsyncFileBackend::m_openMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QRandomAccessAsyncFileBackend10m_openMode(
+    QRandomAccessAsyncFileBackend *self,
+    int value) {
+  self->m_openMode = QFlags<QIODeviceBase::OpenModeFlag>::fromInt(value);
+}
+
+//  reads the data member FileState
+//      QRandomAccessAsyncFileBackend::m_fileState
+extern "C" Q_DECL_EXPORT
+QRandomAccessAsyncFileBackend::FileState ritual_get_29QRandomAccessAsyncFileBackend11m_fileState(
+    QRandomAccessAsyncFileBackend *self) {
+  return self->m_fileState;
+}
+
+//  writes the data member FileState
+//      QRandomAccessAsyncFileBackend::m_fileState
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QRandomAccessAsyncFileBackend11m_fileState(
+    QRandomAccessAsyncFileBackend *self,
+    QRandomAccessAsyncFileBackend::FileState value) {
+  self->m_fileState = value;
+}
+
+#endif  // QT_CONFIG(async_io)

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -40,7 +42,9 @@ class QSpriteGridPrivate(Qt3DExtras.QAbstractSpriteSheetPrivate):
   Every function of Qt's Qt3DExtras::QSpriteGridPrivate that has a ritual and
   that Python can call so far, 4 names in all: 'maxIndex', 'updateSizes',
   'updateTransform', 'q_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's Qt3DExtras::QSpriteGridPrivate that
+  Python can read are attributes, 3 in all: 'm_numColumns', 'm_numRows',
+  'm_cellSize'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,12 +83,58 @@ class QSpriteGridPrivate(Qt3DExtras.QAbstractSpriteSheetPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DExtras::QSpriteGridPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_numColumns = Field()
+  m_numRows = Field()
+  m_cellSize = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_numColumns.GET
+  def _getM_numColumns(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DExtras::QSpriteGridPrivate::m_numColumns'.
+    """
+    #  reads the data member int Qt3DExtras::QSpriteGridPrivate::m_numColumns
+    return self.uglySide.call(
+        'ritual_get_10Qt3DExtras18QSpriteGridPrivate12m_numColumns',
+    )
+
+  @m_numRows.GET
+  def _getM_numRows(self) -> int:
+    """
+    Reads Qt's data member 'int Qt3DExtras::QSpriteGridPrivate::m_numRows'.
+    """
+    #  reads the data member int Qt3DExtras::QSpriteGridPrivate::m_numRows
+    return self.uglySide.call(
+        'ritual_get_10Qt3DExtras18QSpriteGridPrivate9m_numRows',
+    )
+
+  @m_cellSize.GET
+  def _getM_cellSize(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF
+    Qt3DExtras::QSpriteGridPrivate::m_cellSize' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DExtras::QSpriteGridPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSizeF
+    #      Qt3DExtras::QSpriteGridPrivate::m_cellSize
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras18QSpriteGridPrivate10m_cellSize',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
 
   def maxIndex(self) -> int:
     """
@@ -102,6 +152,51 @@ class QSpriteGridPrivate(Qt3DExtras.QAbstractSpriteSheetPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_numColumns.SET
+  def _setM_numColumns(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DExtras::QSpriteGridPrivate::m_numColumns'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_numColumns', value, int)
+    #  writes the data member int
+    #      Qt3DExtras::QSpriteGridPrivate::m_numColumns
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras18QSpriteGridPrivate12m_numColumns', value,
+    )
+
+  @m_numRows.SET
+  def _setM_numRows(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int Qt3DExtras::QSpriteGridPrivate::m_numRows'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_numRows', value, int)
+    #  writes the data member int Qt3DExtras::QSpriteGridPrivate::m_numRows
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras18QSpriteGridPrivate9m_numRows', value,
+    )
+
+  @m_cellSize.SET
+  def _setM_cellSize(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF
+    Qt3DExtras::QSpriteGridPrivate::m_cellSize'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('m_cellSize', value, QSizeF)
+    #  writes the data member QSizeF
+    #      Qt3DExtras::QSpriteGridPrivate::m_cellSize
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras18QSpriteGridPrivate10m_cellSize',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

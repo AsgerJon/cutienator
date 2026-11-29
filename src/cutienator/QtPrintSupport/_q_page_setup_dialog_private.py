@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -48,7 +50,10 @@ class QPageSetupDialogPrivate(QDialogPrivate):
 
   Every function of Qt's QPageSetupDialogPrivate that has a ritual and that
   Python can call so far, 2 names in all: 'q_func', 'setPrinter'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QPageSetupDialogPrivate that Python can read are attributes, 3 in all:
+  'printer', 'ownsPrinter', 'memberToDisconnectOnClose'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,6 +97,14 @@ class QPageSetupDialogPrivate(QDialogPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPageSetupDialogPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  printer = Field()
+  ownsPrinter = Field()
+  memberToDisconnectOnClose = Field()
 
   #  Virtual Variables
 
@@ -99,9 +112,93 @@ class QPageSetupDialogPrivate(QDialogPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @printer.GET
+  def _getPrinter(self) -> Optional[QPrinter]:
+    """
+    Reads Qt's data member 'QPrinter * QPageSetupDialogPrivate::printer'.
+    """
+    #  reads the data member QPrinter * QPageSetupDialogPrivate::printer
+    address = self.uglySide.call(
+        'ritual_get_23QPageSetupDialogPrivate7printer',
+    )
+    from . import QPrinter
+    return QPrinter._cuteAt(address)
+
+  @ownsPrinter.GET
+  def _getOwnsPrinter(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPageSetupDialogPrivate::ownsPrinter'.
+    """
+    #  reads the data member bool QPageSetupDialogPrivate::ownsPrinter
+    return self.uglySide.call(
+        'ritual_get_23QPageSetupDialogPrivate11ownsPrinter',
+    )
+
+  @memberToDisconnectOnClose.GET
+  def _getMemberToDisconnectOnClose(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QPageSetupDialogPrivate::memberToDisconnectOnClose' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QPageSetupDialogPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray
+    #      QPageSetupDialogPrivate::memberToDisconnectOnClose
+    address = self.uglySide.call(
+        'ritual_get_23QPageSetupDialogPrivate25memberToDisconnectOnClose',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @printer.SET
+  def _setPrinter(self, value: QPrinter) -> None:
+    """
+    Writes Qt's data member 'QPrinter * QPageSetupDialogPrivate::printer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPrinter
+    if not isinstance(value, (QPrinter, NoneType)):
+      raise TypeException('printer', value, QPrinter, NoneType)
+    #  writes the data member QPrinter * QPageSetupDialogPrivate::printer
+    self.uglySide.call(
+        'ritual_set_23QPageSetupDialogPrivate7printer',
+        self._addressOf(value),
+    )
+
+  @ownsPrinter.SET
+  def _setOwnsPrinter(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPageSetupDialogPrivate::ownsPrinter'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('ownsPrinter', value, bool)
+    #  writes the data member bool QPageSetupDialogPrivate::ownsPrinter
+    self.uglySide.call(
+        'ritual_set_23QPageSetupDialogPrivate11ownsPrinter', value,
+    )
+
+  @memberToDisconnectOnClose.SET
+  def _setMemberToDisconnectOnClose(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QPageSetupDialogPrivate::memberToDisconnectOnClose'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('memberToDisconnectOnClose', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QPageSetupDialogPrivate::memberToDisconnectOnClose
+    self.uglySide.call(
+        'ritual_set_23QPageSetupDialogPrivate25memberToDisconnectOnClose',
+        self._valueOf(value),
+    )
 
   @overload(QPrinter)
   @overload(NoneType)

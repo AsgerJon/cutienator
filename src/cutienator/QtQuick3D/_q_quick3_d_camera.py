@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -59,7 +61,10 @@ class QQuick3DCamera(QQuick3DNode):
   'setFrustumCullingEnabled', 'setLookAtNode', 'setLevelOfDetailBias',
   'frustumCullingEnabledChanged', 'lookAtNodeChanged',
   'levelOfDetailBiasChanged', 'updateSpatialNode', 'updateLookAt'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DCamera that Python can read are attributes, 3 in all:
+  'm_frustumCullingEnabled', 'm_lookAtNode', 'm_levelOfDetailBias'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -152,12 +157,49 @@ class QQuick3DCamera(QQuick3DNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DCamera, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_frustumCullingEnabled = Field()
+  m_lookAtNode = Field()
+  m_levelOfDetailBias = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_frustumCullingEnabled.GET
+  def _getM_frustumCullingEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DCamera::m_frustumCullingEnabled'.
+    """
+    #  reads the data member bool QQuick3DCamera::m_frustumCullingEnabled
+    return self.uglySide.call(
+        'ritual_get_14QQuick3DCamera23m_frustumCullingEnabled',
+    )
+
+  @m_lookAtNode.GET
+  def _getM_lookAtNode(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QQuick3DNode * QQuick3DCamera::m_lookAtNode'.
+    """
+    #  reads the data member QQuick3DNode * QQuick3DCamera::m_lookAtNode
+    address = self.uglySide.call('ritual_get_14QQuick3DCamera12m_lookAtNode')
+    return QQuick3DNode._cuteAt(address)
+
+  @m_levelOfDetailBias.GET
+  def _getM_levelOfDetailBias(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DCamera::m_levelOfDetailBias'.
+    """
+    #  reads the data member float QQuick3DCamera::m_levelOfDetailBias
+    return self.uglySide.call(
+        'ritual_get_14QQuick3DCamera19m_levelOfDetailBias',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -365,6 +407,45 @@ class QQuick3DCamera(QQuick3DNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_frustumCullingEnabled.SET
+  def _setM_frustumCullingEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DCamera::m_frustumCullingEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_frustumCullingEnabled', value, bool)
+    #  writes the data member bool QQuick3DCamera::m_frustumCullingEnabled
+    self.uglySide.call(
+        'ritual_set_14QQuick3DCamera23m_frustumCullingEnabled', value,
+    )
+
+  @m_lookAtNode.SET
+  def _setM_lookAtNode(self, value: QQuick3DNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DNode * QQuick3DCamera::m_lookAtNode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuick3DNode, NoneType)):
+      raise TypeException('m_lookAtNode', value, QQuick3DNode, NoneType)
+    #  writes the data member QQuick3DNode * QQuick3DCamera::m_lookAtNode
+    self.uglySide.call(
+        'ritual_set_14QQuick3DCamera12m_lookAtNode', self._addressOf(value),
+    )
+
+  @m_levelOfDetailBias.SET
+  def _setM_levelOfDetailBias(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DCamera::m_levelOfDetailBias'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_levelOfDetailBias', value, int, float)
+    #  writes the data member float QQuick3DCamera::m_levelOfDetailBias
+    self.uglySide.call(
+        'ritual_set_14QQuick3DCamera19m_levelOfDetailBias', value,
+    )
 
   @overload(bool)
   def setFrustumCullingEnabled(self, frustumCullingEnabled: bool) -> None:

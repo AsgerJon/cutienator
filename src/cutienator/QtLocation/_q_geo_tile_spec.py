@@ -19,6 +19,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 
 
 class QGeoTileSpec(CuteMixin, metaclass=MetaCute):
@@ -299,6 +300,17 @@ class QGeoTileSpec(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGeoTileSpec:
+    """
+    Gives a new QGeoTileSpec made by Qt's copy constructor: a C++
+    QGeoTileSpec of its own, which Python owns, holding what this one holds.
+    """
+    return QGeoTileSpec(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoTileSpec:
+    """As '__copy__': C++ copies a QGeoTileSpec whole."""
+    return QGeoTileSpec(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QGeoTileSpec) -> bool:
     """
@@ -510,3 +522,16 @@ class QGeoTileSpec(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN12QGeoTileSpec4swapERS_', self._addressOf(other),
     )
+
+
+#  Qt's 'QList<QGeoTileSpec>': the list of QGeoTileSpec, which
+#  'QList[QGeoTileSpec]' gives. It is made here, so that there is one as soon
+#  as there can be a QGeoTileSpec.
+QList.createKind(
+    QGeoTileSpec, 'value',
+    make='ritual_list_make_QGeoTileSpec',
+    add='ritual_list_add_QGeoTileSpec',
+    size='ritual_list_size_QGeoTileSpec',
+    at='ritual_list_at_QGeoTileSpec',
+    drop='ritual_list_drop_QGeoTileSpec',
+)

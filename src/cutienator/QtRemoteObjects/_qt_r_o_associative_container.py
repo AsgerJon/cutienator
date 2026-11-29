@@ -14,11 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QtMetaContainerPrivate
+from ..QtCore import QList, QtMetaContainerPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QByteArray
@@ -43,7 +46,10 @@ class QtROAssociativeContainer(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QtROAssociativeContainer that has a ritual and that
   Python can call so far, 1 name in all: 'setTypes'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QtROAssociativeContainer that Python can read are attributes, 6 in all:
+  'm_keyType', 'm_valueType', 'm_typeName', 'm_keyTypeName',
+  'm_valueTypeName', 'm_keys'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,6 +100,17 @@ class QtROAssociativeContainer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtROAssociativeContainer, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_keyType = Field()
+  m_valueType = Field()
+  m_typeName = Field()
+  m_keyTypeName = Field()
+  m_valueTypeName = Field()
+  m_keys = Field()
 
   #  Virtual Variables
 
@@ -101,9 +118,198 @@ class QtROAssociativeContainer(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_keyType.GET
+  def _getM_keyType(self) -> QMetaType:
+    """
+    Reads Qt's data member 'QMetaType QtROAssociativeContainer::m_keyType' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QtROAssociativeContainer. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QMetaType QtROAssociativeContainer::m_keyType
+    address = self.uglySide.call(
+        'ritual_get_24QtROAssociativeContainer9m_keyType',
+    )
+    from ..QtCore import QMetaType
+    return QMetaType._cuteInside(address, self)
+
+  @m_valueType.GET
+  def _getM_valueType(self) -> QMetaType:
+    """
+    Reads Qt's data member 'QMetaType QtROAssociativeContainer::m_valueType'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QtROAssociativeContainer. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QMetaType QtROAssociativeContainer::m_valueType
+    address = self.uglySide.call(
+        'ritual_get_24QtROAssociativeContainer11m_valueType',
+    )
+    from ..QtCore import QMetaType
+    return QMetaType._cuteInside(address, self)
+
+  @m_typeName.GET
+  def _getM_typeName(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QtROAssociativeContainer::m_typeName'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QtROAssociativeContainer. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QByteArray QtROAssociativeContainer::m_typeName
+    address = self.uglySide.call(
+        'ritual_get_24QtROAssociativeContainer10m_typeName',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_keyTypeName.GET
+  def _getM_keyTypeName(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QtROAssociativeContainer::m_keyTypeName' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QtROAssociativeContainer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QtROAssociativeContainer::m_keyTypeName
+    address = self.uglySide.call(
+        'ritual_get_24QtROAssociativeContainer13m_keyTypeName',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_valueTypeName.GET
+  def _getM_valueTypeName(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QtROAssociativeContainer::m_valueTypeName' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QtROAssociativeContainer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QtROAssociativeContainer::m_valueTypeName
+    address = self.uglySide.call(
+        'ritual_get_24QtROAssociativeContainer15m_valueTypeName',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_keys.GET
+  def _getM_keys(self) -> QList[QVariant]:
+    """
+    Reads Qt's data member 'QVariantList QtROAssociativeContainer::m_keys' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QtROAssociativeContainer. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVariantList QtROAssociativeContainer::m_keys
+    address = self.uglySide.call(
+        'ritual_get_24QtROAssociativeContainer6m_keys',
+    )
+    from ..QtCore import QVariant
+    return QList[QVariant]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_keyType.SET
+  def _setM_keyType(self, value: QMetaType) -> None:
+    """
+    Writes Qt's data member 'QMetaType QtROAssociativeContainer::m_keyType'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMetaType
+    if not isinstance(value, QMetaType):
+      raise TypeException('m_keyType', value, QMetaType)
+    #  writes the data member QMetaType QtROAssociativeContainer::m_keyType
+    self.uglySide.call(
+        'ritual_set_24QtROAssociativeContainer9m_keyType',
+        self._valueOf(value),
+    )
+
+  @m_valueType.SET
+  def _setM_valueType(self, value: QMetaType) -> None:
+    """
+    Writes Qt's data member 'QMetaType
+    QtROAssociativeContainer::m_valueType'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMetaType
+    if not isinstance(value, QMetaType):
+      raise TypeException('m_valueType', value, QMetaType)
+    #  writes the data member QMetaType QtROAssociativeContainer::m_valueType
+    self.uglySide.call(
+        'ritual_set_24QtROAssociativeContainer11m_valueType',
+        self._valueOf(value),
+    )
+
+  @m_typeName.SET
+  def _setM_typeName(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QtROAssociativeContainer::m_typeName'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_typeName', value, QByteArray)
+    #  writes the data member QByteArray QtROAssociativeContainer::m_typeName
+    self.uglySide.call(
+        'ritual_set_24QtROAssociativeContainer10m_typeName',
+        self._valueOf(value),
+    )
+
+  @m_keyTypeName.SET
+  def _setM_keyTypeName(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QtROAssociativeContainer::m_keyTypeName'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_keyTypeName', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QtROAssociativeContainer::m_keyTypeName
+    self.uglySide.call(
+        'ritual_set_24QtROAssociativeContainer13m_keyTypeName',
+        self._valueOf(value),
+    )
+
+  @m_valueTypeName.SET
+  def _setM_valueTypeName(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QtROAssociativeContainer::m_valueTypeName'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_valueTypeName', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QtROAssociativeContainer::m_valueTypeName
+    self.uglySide.call(
+        'ritual_set_24QtROAssociativeContainer15m_valueTypeName',
+        self._valueOf(value),
+    )
+
+  @m_keys.SET
+  def _setM_keys(self, value: QList[QVariant]) -> None:
+    """
+    Writes Qt's data member 'QVariantList QtROAssociativeContainer::m_keys'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QList[QVariant](value)
+    if not isinstance(value, QList[QVariant]):
+      raise TypeException('m_keys', value, QList[QVariant])
+    #  writes the data member QVariantList QtROAssociativeContainer::m_keys
+    self.uglySide.call(
+        'ritual_set_24QtROAssociativeContainer6m_keys', self._valueOf(value),
+    )
 
   @overload(QByteArray, QByteArray)
   def setTypes(
@@ -143,6 +349,18 @@ class QtROAssociativeContainer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QtROAssociativeContainer:
+    """
+    Gives a new QtROAssociativeContainer made by Qt's copy constructor: a C++
+    QtROAssociativeContainer of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QtROAssociativeContainer(self)
+
+  def __deepcopy__(self, memo: dict) -> QtROAssociativeContainer:
+    """As '__copy__': C++ copies a QtROAssociativeContainer whole."""
+    return QtROAssociativeContainer(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,6 +404,29 @@ class QtROAssociativeContainer(CuteMixin, metaclass=MetaCute):
         'ritual_ZN24QtROAssociativeContainerC1ERKN22QtMetaContainerPrivate1'
         '1AssociationE',
         self._valueOf(map),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QtROAssociativeContainer) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtROAssociativeContainer::QtROAssociativeContainer(const
+    QtROAssociativeContainer &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtroassociativecontainer.html
+
+    Parameters
+    ----------
+
+    other : QtROAssociativeContainer
+      Passed on as a value: Qt reads the C++ QtROAssociativeContainer, which
+      stays Python's own.
+    """
+    #  QtROAssociativeContainer::QtROAssociativeContainer(const
+    #      QtROAssociativeContainer &other)
+    self._noteCreation(QtROAssociativeContainer, lambda: Rituals.call(
+        'ritual_ZN24QtROAssociativeContainerC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

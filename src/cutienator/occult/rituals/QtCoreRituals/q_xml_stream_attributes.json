@@ -23,6 +23,7 @@
     "ritual_ZNK20QXmlStreamAttributes12hasAttributeE14QAnyStringViewS0_": [
       "bool", "address", "text", "text"
     ],
-    "ritual_ZN20QXmlStreamAttributesD1Ev": ["nothing", "address"]
+    "ritual_ZN20QXmlStreamAttributesD1Ev": ["nothing", "address"],
+    "ritual_ZN20QXmlStreamAttributesC1ERKS_": ["address", "address"]
   }
 }

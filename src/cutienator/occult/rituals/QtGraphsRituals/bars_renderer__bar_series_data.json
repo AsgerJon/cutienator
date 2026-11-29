@@ -8,6 +8,48 @@
     "QtGraphs", "QtCore", "QtGui", "QtQuick", "QtQml", "QtQmlIntegration"
   ],
   "sigils": {
-    "ritual_ZN12BarsRenderer13BarSeriesDataD1Ev": ["nothing", "address"]
+    "ritual_ZN12BarsRenderer13BarSeriesDataD1Ev": ["nothing", "address"],
+    "ritual_ZN12BarsRenderer13BarSeriesDataC1Ev": ["address"],
+    "ritual_ZN12BarsRenderer13BarSeriesDataC1ERKS0_": ["address", "address"],
+    "ritual_get_12BarsRenderer13BarSeriesData4rect": ["address", "address"],
+    "ritual_set_12BarsRenderer13BarSeriesData4rect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12BarsRenderer13BarSeriesData5color": ["address", "address"],
+    "ritual_set_12BarsRenderer13BarSeriesData5color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12BarsRenderer13BarSeriesData11borderColor": [
+      "address", "address"
+    ],
+    "ritual_set_12BarsRenderer13BarSeriesData11borderColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12BarsRenderer13BarSeriesData5label": ["text", "address"],
+    "ritual_set_12BarsRenderer13BarSeriesData5label": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_12BarsRenderer13BarSeriesData10labelColor": [
+      "address", "address"
+    ],
+    "ritual_set_12BarsRenderer13BarSeriesData10labelColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12BarsRenderer13BarSeriesData5value": ["float", "address"],
+    "ritual_set_12BarsRenderer13BarSeriesData5value": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_12BarsRenderer13BarSeriesData11borderWidth": [
+      "float", "address"
+    ],
+    "ritual_set_12BarsRenderer13BarSeriesData11borderWidth": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_12BarsRenderer13BarSeriesData10isSelected": [
+      "bool", "address"
+    ],
+    "ritual_set_12BarsRenderer13BarSeriesData10isSelected": [
+      "nothing", "address", "bool"
+    ]
   }
 }

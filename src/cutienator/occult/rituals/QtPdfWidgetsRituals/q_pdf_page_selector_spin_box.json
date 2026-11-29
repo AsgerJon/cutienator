@@ -39,6 +39,12 @@
     ],
     "ritual_own_ZNK23QPdfPageSelectorSpinBox13textFromValueEi": [
       "text", "address", "int"
+    ],
+    "ritual_get_23QPdfPageSelectorSpinBox33m_documentStatusChangedConnection": [
+      "address", "address"
+    ],
+    "ritual_set_23QPdfPageSelectorSpinBox33m_documentStatusChangedConnection": [
+      "nothing", "address", "address"
     ]
   }
 }

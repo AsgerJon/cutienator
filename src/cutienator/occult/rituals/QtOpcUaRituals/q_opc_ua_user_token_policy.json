@@ -48,6 +48,19 @@
     "ritual_list_at_QOpcUaUserTokenPolicy": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QOpcUaUserTokenPolicy": ["nothing", "address"]
+    "ritual_list_drop_QOpcUaUserTokenPolicy": ["nothing", "address"],
+    "ritual_list_make_QOpcUaUserTokenPolicy__TokenType": ["address"],
+    "ritual_list_add_QOpcUaUserTokenPolicy__TokenType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_size_QOpcUaUserTokenPolicy__TokenType": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QOpcUaUserTokenPolicy__TokenType": [
+      "int", "address", "long long"
+    ],
+    "ritual_list_drop_QOpcUaUserTokenPolicy__TokenType": [
+      "nothing", "address"
+    ]
   }
 }

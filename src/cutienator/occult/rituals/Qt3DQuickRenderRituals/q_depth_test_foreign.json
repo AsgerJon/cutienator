@@ -8,6 +8,8 @@
     "ritual_ZN17QDepthTestForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN17QDepthTestForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN17QDepthTestForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN17QDepthTestForeignC1Ev": ["address"],
+    "ritual_ZN17QDepthTestForeignC1ERKS_": ["address", "address"]
   }
 }

@@ -333,3 +333,115 @@ void ritual_own_ZNK19QCommonStylePrivate9tabLayoutEPK15QStyleOptionTabPK7QWidget
   self->QCommonStylePrivate::tabLayout(opt, widget, textRect, pixmapRect);
 }
 #endif  // QT_CONFIG(tabbar)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(itemviews)
+//  reads the data member QRect QCommonStylePrivate::decorationRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_19QCommonStylePrivate14decorationRect(
+    QCommonStylePrivate *self) {
+  return &self->decorationRect;
+}
+#endif  // QT_CONFIG(itemviews)
+
+#if QT_CONFIG(itemviews)
+//  writes the data member QRect QCommonStylePrivate::decorationRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QCommonStylePrivate14decorationRect(
+    QCommonStylePrivate *self,
+    const QRect *value) {
+  self->decorationRect = *value;
+}
+#endif  // QT_CONFIG(itemviews)
+
+#if QT_CONFIG(itemviews)
+//  reads the data member QRect QCommonStylePrivate::displayRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_19QCommonStylePrivate11displayRect(
+    QCommonStylePrivate *self) {
+  return &self->displayRect;
+}
+#endif  // QT_CONFIG(itemviews)
+
+#if QT_CONFIG(itemviews)
+//  writes the data member QRect QCommonStylePrivate::displayRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QCommonStylePrivate11displayRect(
+    QCommonStylePrivate *self,
+    const QRect *value) {
+  self->displayRect = *value;
+}
+#endif  // QT_CONFIG(itemviews)
+
+#if QT_CONFIG(itemviews)
+//  reads the data member QRect QCommonStylePrivate::checkRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_19QCommonStylePrivate9checkRect(
+    QCommonStylePrivate *self) {
+  return &self->checkRect;
+}
+#endif  // QT_CONFIG(itemviews)
+
+#if QT_CONFIG(itemviews)
+//  writes the data member QRect QCommonStylePrivate::checkRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QCommonStylePrivate9checkRect(
+    QCommonStylePrivate *self,
+    const QRect *value) {
+  self->checkRect = *value;
+}
+#endif  // QT_CONFIG(itemviews)
+
+#if QT_CONFIG(itemviews)
+//  reads the data member QStyleOptionViewItem *
+//      QCommonStylePrivate::cachedOption
+extern "C" Q_DECL_EXPORT
+QStyleOptionViewItem *ritual_get_19QCommonStylePrivate12cachedOption(
+    QCommonStylePrivate *self) {
+  return self->cachedOption;
+}
+#endif  // QT_CONFIG(itemviews)
+
+#if QT_CONFIG(itemviews)
+//  writes the data member QStyleOptionViewItem *
+//      QCommonStylePrivate::cachedOption
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QCommonStylePrivate12cachedOption(
+    QCommonStylePrivate *self,
+    QStyleOptionViewItem *value) {
+  self->cachedOption = value;
+}
+#endif  // QT_CONFIG(itemviews)
+
+//  reads the data member QIcon QCommonStylePrivate::tabBarcloseButtonIcon
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_19QCommonStylePrivate21tabBarcloseButtonIcon(
+    QCommonStylePrivate *self) {
+  return &self->tabBarcloseButtonIcon;
+}
+
+//  writes the data member QIcon QCommonStylePrivate::tabBarcloseButtonIcon
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QCommonStylePrivate21tabBarcloseButtonIcon(
+    QCommonStylePrivate *self,
+    const QIcon *value) {
+  self->tabBarcloseButtonIcon = *value;
+}
+
+//  reads the data member int QCommonStylePrivate::animationFps
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QCommonStylePrivate12animationFps(
+    QCommonStylePrivate *self) {
+  return self->animationFps;
+}
+
+//  writes the data member int QCommonStylePrivate::animationFps
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QCommonStylePrivate12animationFps(
+    QCommonStylePrivate *self,
+    int value) {
+  self->animationFps = value;
+}

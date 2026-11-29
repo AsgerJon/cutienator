@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -121,8 +124,10 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QHighDpiScaling::Point yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QHighDpiScaling::Point yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QHighDpiScaling::Point that Python can read are attributes, 2 in all:
+    'kind', 'point'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -180,6 +185,13 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QHighDpiScaling::Point, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    kind = Field()
+    point = Field()
 
     #  Virtual Variables
 
@@ -187,9 +199,63 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @kind.GET
+    def _getKind(self) -> Kind:
+      """
+      Reads Qt's data member 'QHighDpiScaling::Point::Kind
+      QHighDpiScaling::Point::kind'.
+      """
+      #  reads the data member Kind QHighDpiScaling::Point::kind
+      return QHighDpiScaling.Point.Kind(self.uglySide.call(
+          'ritual_get_15QHighDpiScaling5Point4kind',
+      ))
+
+    @point.GET
+    def _getPoint(self) -> QPoint:
+      """
+      Reads Qt's data member 'QPoint QHighDpiScaling::Point::point' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QHighDpiScaling::Point. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QPoint QHighDpiScaling::Point::point
+      address = self.uglySide.call(
+          'ritual_get_15QHighDpiScaling5Point5point',
+      )
+      from ..QtCore import QPoint
+      return QPoint._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @kind.SET
+    def _setKind(self, value: Kind) -> None:
+      """
+      Writes Qt's data member 'QHighDpiScaling::Point::Kind
+      QHighDpiScaling::Point::kind'. Anything but what the member holds is
+      refused with 'TypeException'.
+      """
+      if not isinstance(value, QHighDpiScaling.Point.Kind):
+        raise TypeException('kind', value, QHighDpiScaling.Point.Kind)
+      #  writes the data member Kind QHighDpiScaling::Point::kind
+      self.uglySide.call(
+          'ritual_set_15QHighDpiScaling5Point4kind', value.value,
+      )
+
+    @point.SET
+    def _setPoint(self, value: QPoint) -> None:
+      """
+      Writes Qt's data member 'QPoint QHighDpiScaling::Point::point'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPoint
+      if not isinstance(value, QPoint):
+        raise TypeException('point', value, QPoint)
+      #  writes the data member QPoint QHighDpiScaling::Point::point
+      self.uglySide.call(
+          'ritual_set_15QHighDpiScaling5Point5point', self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -199,9 +265,54 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Point:
+      """
+      Gives a new QHighDpiScaling::Point made by Qt's copy constructor: a C++
+      QHighDpiScaling::Point of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QHighDpiScaling.Point(self)
+
+    def __deepcopy__(self, memo: dict) -> Point:
+      """As '__copy__': C++ copies a QHighDpiScaling::Point whole."""
+      return QHighDpiScaling.Point(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QHighDpiScaling::Point::Point()', which
+      is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qhighdpiscaling-point.html#Point
+      """
+      #  QHighDpiScaling::Point::Point()
+      self._noteCreation(QHighDpiScaling.Point, lambda: Rituals.call(
+          'ritual_ZN15QHighDpiScaling5PointC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QHighDpiScaling.Point) -> None:
+      """
+      Notes what was given, for Qt's 'QHighDpiScaling::Point::Point(const
+      QHighDpiScaling::Point &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qhighdpiscaling-point.html#Point
+
+      Parameters
+      ----------
+
+      other : QHighDpiScaling.Point
+        Passed on as a value: Qt reads the C++ QHighDpiScaling::Point, which
+        stays Python's own.
+      """
+      #  QHighDpiScaling::Point::Point(const QHighDpiScaling::Point &other)
+      self._noteCreation(QHighDpiScaling.Point, lambda: Rituals.call(
+          'ritual_ZN15QHighDpiScaling5PointC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -236,9 +347,10 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QHighDpiScaling::ScaleAndOrigin yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QHighDpiScaling::ScaleAndOrigin yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QHighDpiScaling::ScaleAndOrigin that Python can read are attributes, 2 in
+    all: 'factor', 'origin'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -284,6 +396,14 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QHighDpiScaling::ScaleAndOrigin, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    factor = Field()
+    origin = Field()
 
     #  Virtual Variables
 
@@ -291,9 +411,65 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @factor.GET
+    def _getFactor(self) -> float:
+      """
+      Reads Qt's data member 'qreal QHighDpiScaling::ScaleAndOrigin::factor'.
+      """
+      #  reads the data member qreal QHighDpiScaling::ScaleAndOrigin::factor
+      return self.uglySide.call(
+          'ritual_get_15QHighDpiScaling14ScaleAndOrigin6factor',
+      )
+
+    @origin.GET
+    def _getOrigin(self) -> QPoint:
+      """
+      Reads Qt's data member 'QPoint QHighDpiScaling::ScaleAndOrigin::origin'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QHighDpiScaling::ScaleAndOrigin. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QPoint QHighDpiScaling::ScaleAndOrigin::origin
+      address = self.uglySide.call(
+          'ritual_get_15QHighDpiScaling14ScaleAndOrigin6origin',
+      )
+      from ..QtCore import QPoint
+      return QPoint._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @factor.SET
+    def _setFactor(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QHighDpiScaling::ScaleAndOrigin::factor'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('factor', value, int, float)
+      #  writes the data member qreal QHighDpiScaling::ScaleAndOrigin::factor
+      self.uglySide.call(
+          'ritual_set_15QHighDpiScaling14ScaleAndOrigin6factor', value,
+      )
+
+    @origin.SET
+    def _setOrigin(self, value: QPoint) -> None:
+      """
+      Writes Qt's data member 'QPoint
+      QHighDpiScaling::ScaleAndOrigin::origin'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPoint
+      if not isinstance(value, QPoint):
+        raise TypeException('origin', value, QPoint)
+      #  writes the data member QPoint
+      #      QHighDpiScaling::ScaleAndOrigin::origin
+      self.uglySide.call(
+          'ritual_set_15QHighDpiScaling14ScaleAndOrigin6origin',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -303,9 +479,63 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ScaleAndOrigin:
+      """
+      Gives a new QHighDpiScaling::ScaleAndOrigin made by Qt's copy
+      constructor: a C++ QHighDpiScaling::ScaleAndOrigin of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QHighDpiScaling.ScaleAndOrigin(self)
+
+    def __deepcopy__(self, memo: dict) -> ScaleAndOrigin:
+      """As '__copy__': C++ copies a QHighDpiScaling::ScaleAndOrigin whole."""
+      return QHighDpiScaling.ScaleAndOrigin(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QHighDpiScaling::ScaleAndOrigin::ScaleAndOrigin()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qhighdpiscaling-scaleandorigin.html
+      """
+      #  QHighDpiScaling::ScaleAndOrigin::ScaleAndOrigin()
+      self._noteCreation(
+          QHighDpiScaling.ScaleAndOrigin, lambda: Rituals.call(
+              'ritual_ZN15QHighDpiScaling14ScaleAndOriginC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QHighDpiScaling.ScaleAndOrigin) -> None:
+      """
+      Notes what was given, for Qt's
+      'QHighDpiScaling::ScaleAndOrigin::ScaleAndOrigin(const
+      QHighDpiScaling::ScaleAndOrigin &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qhighdpiscaling-scaleandorigin.html
+
+      Parameters
+      ----------
+
+      other : QHighDpiScaling.ScaleAndOrigin
+        Passed on as a value: Qt reads the C++
+        QHighDpiScaling::ScaleAndOrigin, which stays Python's own.
+      """
+      #  QHighDpiScaling::ScaleAndOrigin::ScaleAndOrigin(const
+      #      QHighDpiScaling::ScaleAndOrigin &other)
+      self._noteCreation(
+          QHighDpiScaling.ScaleAndOrigin, lambda: Rituals.call(
+              'ritual_ZN15QHighDpiScaling14ScaleAndOriginC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

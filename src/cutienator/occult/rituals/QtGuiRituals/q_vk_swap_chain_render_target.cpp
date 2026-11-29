@@ -247,3 +247,26 @@ int ritual_own_ZNK24QVkSwapChainRenderTarget11sampleCountEv(
 }
 
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(vulkan)
+
+//  reads the data member QVkRenderTargetData QVkSwapChainRenderTarget::d
+extern "C" Q_DECL_EXPORT
+QVkRenderTargetData *ritual_get_24QVkSwapChainRenderTarget1d(
+    QVkSwapChainRenderTarget *self) {
+  return &self->d;
+}
+
+//  writes the data member QVkRenderTargetData QVkSwapChainRenderTarget::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QVkSwapChainRenderTarget1d(
+    QVkSwapChainRenderTarget *self,
+    const QVkRenderTargetData *value) {
+  self->d = *value;
+}
+
+#endif  // QT_CONFIG(vulkan)

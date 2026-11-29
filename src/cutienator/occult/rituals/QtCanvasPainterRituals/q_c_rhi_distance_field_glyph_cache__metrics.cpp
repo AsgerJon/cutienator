@@ -20,3 +20,86 @@ void ritual_ZN28QCRhiDistanceFieldGlyphCache7MetricsD1Ev(
     QCRhiDistanceFieldGlyphCache::Metrics *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QCRhiDistanceFieldGlyphCache::Metrics::Metrics()
+extern "C" Q_DECL_EXPORT
+QCRhiDistanceFieldGlyphCache::Metrics *ritual_ZN28QCRhiDistanceFieldGlyphCache7MetricsC1Ev() {
+  return new QCRhiDistanceFieldGlyphCache::Metrics();
+}
+
+//  QCRhiDistanceFieldGlyphCache::Metrics::Metrics(const
+//      QCRhiDistanceFieldGlyphCache::Metrics &other)
+extern "C" Q_DECL_EXPORT
+QCRhiDistanceFieldGlyphCache::Metrics *ritual_ZN28QCRhiDistanceFieldGlyphCache7MetricsC1ERKS0_(
+    const QCRhiDistanceFieldGlyphCache::Metrics *other) {
+  return new QCRhiDistanceFieldGlyphCache::Metrics(*other);
+}
+
+//  reads the data member qreal QCRhiDistanceFieldGlyphCache::Metrics::width
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_28QCRhiDistanceFieldGlyphCache7Metrics5width(
+    QCRhiDistanceFieldGlyphCache::Metrics *self) {
+  return self->width;
+}
+
+//  writes the data member qreal QCRhiDistanceFieldGlyphCache::Metrics::width
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache7Metrics5width(
+    QCRhiDistanceFieldGlyphCache::Metrics *self,
+    qreal value) {
+  self->width = value;
+}
+
+//  reads the data member qreal QCRhiDistanceFieldGlyphCache::Metrics::height
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_28QCRhiDistanceFieldGlyphCache7Metrics6height(
+    QCRhiDistanceFieldGlyphCache::Metrics *self) {
+  return self->height;
+}
+
+//  writes the data member qreal
+//      QCRhiDistanceFieldGlyphCache::Metrics::height
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache7Metrics6height(
+    QCRhiDistanceFieldGlyphCache::Metrics *self,
+    qreal value) {
+  self->height = value;
+}
+
+//  reads the data member qreal
+//      QCRhiDistanceFieldGlyphCache::Metrics::baselineX
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_28QCRhiDistanceFieldGlyphCache7Metrics9baselineX(
+    QCRhiDistanceFieldGlyphCache::Metrics *self) {
+  return self->baselineX;
+}
+
+//  writes the data member qreal
+//      QCRhiDistanceFieldGlyphCache::Metrics::baselineX
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache7Metrics9baselineX(
+    QCRhiDistanceFieldGlyphCache::Metrics *self,
+    qreal value) {
+  self->baselineX = value;
+}
+
+//  reads the data member qreal
+//      QCRhiDistanceFieldGlyphCache::Metrics::baselineY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_28QCRhiDistanceFieldGlyphCache7Metrics9baselineY(
+    QCRhiDistanceFieldGlyphCache::Metrics *self) {
+  return self->baselineY;
+}
+
+//  writes the data member qreal
+//      QCRhiDistanceFieldGlyphCache::Metrics::baselineY
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache7Metrics9baselineY(
+    QCRhiDistanceFieldGlyphCache::Metrics *self,
+    qreal value) {
+  self->baselineY = value;
+}

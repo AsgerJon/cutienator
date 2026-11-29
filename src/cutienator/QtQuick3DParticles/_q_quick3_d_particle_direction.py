@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -50,7 +52,9 @@ class QQuick3DParticleDirection(QObject):
 
   Every function of Qt's QQuick3DParticleDirection that has a ritual and that
   Python can call so far, 3 names in all: 'metaObject', 'tr', 'sample'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DParticleDirection that Python can read are attributes, 1 in all:
+  'm_system'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -170,12 +174,32 @@ class QQuick3DParticleDirection(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DParticleDirection, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_system = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_system.GET
+  def _getM_system(self) -> Optional[QQuick3DParticleSystem]:
+    """
+    Reads Qt's data member 'QQuick3DParticleSystem *
+    QQuick3DParticleDirection::m_system'.
+    """
+    #  reads the data member QQuick3DParticleSystem *
+    #      QQuick3DParticleDirection::m_system
+    address = self.uglySide.call(
+        'ritual_get_25QQuick3DParticleDirection8m_system',
+    )
+    from . import QQuick3DParticleSystem
+    return QQuick3DParticleSystem._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -202,6 +226,24 @@ class QQuick3DParticleDirection(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_system.SET
+  def _setM_system(self, value: QQuick3DParticleSystem) -> None:
+    """
+    Writes Qt's data member 'QQuick3DParticleSystem *
+    QQuick3DParticleDirection::m_system'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuick3DParticleSystem
+    if not isinstance(value, (QQuick3DParticleSystem, NoneType)):
+      raise TypeException(
+          'm_system', value, QQuick3DParticleSystem, NoneType)
+    #  writes the data member QQuick3DParticleSystem *
+    #      QQuick3DParticleDirection::m_system
+    self.uglySide.call(
+        'ritual_set_25QQuick3DParticleDirection8m_system',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

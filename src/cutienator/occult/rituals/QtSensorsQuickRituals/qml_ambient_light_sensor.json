@@ -29,6 +29,10 @@
     "ritual_own_ZNK21QmlAmbientLightSensor6sensorEv": ["address", "address"],
     "ritual_own_ZNK21QmlAmbientLightSensor13createReadingEv": [
       "address", "address"
+    ],
+    "ritual_get_21QmlAmbientLightSensor8m_sensor": ["address", "address"],
+    "ritual_set_21QmlAmbientLightSensor8m_sensor": [
+      "nothing", "address", "address"
     ]
   }
 }

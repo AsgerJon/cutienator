@@ -14,9 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QBinaryJsonPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -40,8 +42,8 @@ class Array(QBinaryJsonPrivate.Base):
   -----------
 
   Every function of Qt's QBinaryJsonPrivate::Array that has a ritual and that
-  Python can call so far, 1 name in all: 'at'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  Python can call so far, 1 name in all: 'at'. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,7 +57,7 @@ class Array(QBinaryJsonPrivate.Base):
   What has no ritual
   ------------------
 
-  1 of the 4 functions Qt declares: 1 leans on 'QBinaryJsonPrivate.
+  1 of the 6 functions Qt declares: 1 leans on 'QBinaryJsonPrivate.
 
   What to expect
   --------------
@@ -141,9 +143,57 @@ class Array(QBinaryJsonPrivate.Base):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Array:
+    """
+    Gives a new QBinaryJsonPrivate::Array made by Qt's copy constructor: a
+    C++ QBinaryJsonPrivate::Array of its own, which Python owns, holding what
+    this one holds.
+    """
+    return Array(self)
+
+  def __deepcopy__(self, memo: dict) -> Array:
+    """As '__copy__': C++ copies a QBinaryJsonPrivate::Array whole."""
+    return Array(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QBinaryJsonPrivate::Array::Array()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbinaryjsonprivate-array.html#Array
+    """
+    #  QBinaryJsonPrivate::Array::Array()
+    self._noteCreation(Array, lambda: Rituals.call(
+        'ritual_ZN18QBinaryJsonPrivate5ArrayC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Array) -> None:
+    """
+    Notes what was given, for Qt's 'QBinaryJsonPrivate::Array::Array(const
+    QBinaryJsonPrivate::Array &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbinaryjsonprivate-array.html#Array
+
+    Parameters
+    ----------
+
+    other : Array
+      Passed on as a value: Qt reads the C++ QBinaryJsonPrivate::Array, which
+      stays Python's own.
+    """
+    #  QBinaryJsonPrivate::Array::Array(const QBinaryJsonPrivate::Array
+    #      &other)
+    self._noteCreation(Array, lambda: Rituals.call(
+        'ritual_ZN18QBinaryJsonPrivate5ArrayC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QColorMaskForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QColorMaskForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QColorMaskForeign yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QColorMaskForeign yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -43,7 +47,7 @@ class QColorMaskForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -100,9 +104,57 @@ class QColorMaskForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QColorMaskForeign:
+    """
+    Gives a new QColorMaskForeign made by Qt's copy constructor: a C++
+    QColorMaskForeign of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QColorMaskForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QColorMaskForeign:
+    """As '__copy__': C++ copies a QColorMaskForeign whole."""
+    return QColorMaskForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QColorMaskForeign::QColorMaskForeign()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcolormaskforeign.html#QColorMaskForeign
+    """
+    #  QColorMaskForeign::QColorMaskForeign()
+    self._noteCreation(QColorMaskForeign, lambda: Rituals.call(
+        'ritual_ZN17QColorMaskForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QColorMaskForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QColorMaskForeign::QColorMaskForeign(const QColorMaskForeign &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcolormaskforeign.html#QColorMaskForeign
+
+    Parameters
+    ----------
+
+    other : QColorMaskForeign
+      Passed on as a value: Qt reads the C++ QColorMaskForeign, which stays
+      Python's own.
+    """
+    #  QColorMaskForeign::QColorMaskForeign(const QColorMaskForeign &other)
+    self._noteCreation(QColorMaskForeign, lambda: Rituals.call(
+        'ritual_ZN17QColorMaskForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

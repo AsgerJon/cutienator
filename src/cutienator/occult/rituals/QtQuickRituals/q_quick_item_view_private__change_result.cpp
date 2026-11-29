@@ -50,3 +50,106 @@ void ritual_ZN21QQuickItemViewPrivate12ChangeResultD1Ev(
 
 #endif  // QT_CONFIG(quick_itemview)
 #endif  // QT_CONFIG(quick_itemview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_itemview)
+#if QT_CONFIG(quick_itemview)
+
+//  QQuickItemViewPrivate::ChangeResult::ChangeResult(const
+//      QQuickItemViewPrivate::ChangeResult &other)
+extern "C" Q_DECL_EXPORT
+QQuickItemViewPrivate::ChangeResult *ritual_ZN21QQuickItemViewPrivate12ChangeResultC1ERKS0_(
+    const QQuickItemViewPrivate::ChangeResult *other) {
+  return new QQuickItemViewPrivate::ChangeResult(*other);
+}
+
+//  reads the data member bool
+//      QQuickItemViewPrivate::ChangeResult::changedFirstItem
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickItemViewPrivate12ChangeResult16changedFirstItem(
+    QQuickItemViewPrivate::ChangeResult *self) {
+  return self->changedFirstItem;
+}
+
+//  writes the data member bool
+//      QQuickItemViewPrivate::ChangeResult::changedFirstItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate12ChangeResult16changedFirstItem(
+    QQuickItemViewPrivate::ChangeResult *self,
+    bool value) {
+  self->changedFirstItem = value;
+}
+
+//  reads the data member qreal
+//      QQuickItemViewPrivate::ChangeResult::sizeChangesBeforeVisiblePos
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickItemViewPrivate12ChangeResult27sizeChangesBeforeVisiblePos(
+    QQuickItemViewPrivate::ChangeResult *self) {
+  return self->sizeChangesBeforeVisiblePos;
+}
+
+//  writes the data member qreal
+//      QQuickItemViewPrivate::ChangeResult::sizeChangesBeforeVisiblePos
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate12ChangeResult27sizeChangesBeforeVisiblePos(
+    QQuickItemViewPrivate::ChangeResult *self,
+    qreal value) {
+  self->sizeChangesBeforeVisiblePos = value;
+}
+
+//  reads the data member qreal
+//      QQuickItemViewPrivate::ChangeResult::sizeChangesAfterVisiblePos
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickItemViewPrivate12ChangeResult26sizeChangesAfterVisiblePos(
+    QQuickItemViewPrivate::ChangeResult *self) {
+  return self->sizeChangesAfterVisiblePos;
+}
+
+//  writes the data member qreal
+//      QQuickItemViewPrivate::ChangeResult::sizeChangesAfterVisiblePos
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate12ChangeResult26sizeChangesAfterVisiblePos(
+    QQuickItemViewPrivate::ChangeResult *self,
+    qreal value) {
+  self->sizeChangesAfterVisiblePos = value;
+}
+
+//  reads the data member int
+//      QQuickItemViewPrivate::ChangeResult::countChangeBeforeVisible
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickItemViewPrivate12ChangeResult24countChangeBeforeVisible(
+    QQuickItemViewPrivate::ChangeResult *self) {
+  return self->countChangeBeforeVisible;
+}
+
+//  writes the data member int
+//      QQuickItemViewPrivate::ChangeResult::countChangeBeforeVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate12ChangeResult24countChangeBeforeVisible(
+    QQuickItemViewPrivate::ChangeResult *self,
+    int value) {
+  self->countChangeBeforeVisible = value;
+}
+
+//  reads the data member int
+//      QQuickItemViewPrivate::ChangeResult::countChangeAfterVisibleItems
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickItemViewPrivate12ChangeResult28countChangeAfterVisibleItems(
+    QQuickItemViewPrivate::ChangeResult *self) {
+  return self->countChangeAfterVisibleItems;
+}
+
+//  writes the data member int
+//      QQuickItemViewPrivate::ChangeResult::countChangeAfterVisibleItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate12ChangeResult28countChangeAfterVisibleItems(
+    QQuickItemViewPrivate::ChangeResult *self,
+    int value) {
+  self->countChangeAfterVisibleItems = value;
+}
+
+#endif  // QT_CONFIG(quick_itemview)
+#endif  // QT_CONFIG(quick_itemview)

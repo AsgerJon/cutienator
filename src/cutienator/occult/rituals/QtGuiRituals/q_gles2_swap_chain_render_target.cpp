@@ -248,3 +248,28 @@ int ritual_own_ZNK27QGles2SwapChainRenderTarget11sampleCountEv(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+
+//  reads the data member QGles2RenderTargetData
+//      QGles2SwapChainRenderTarget::d
+extern "C" Q_DECL_EXPORT
+QGles2RenderTargetData *ritual_get_27QGles2SwapChainRenderTarget1d(
+    QGles2SwapChainRenderTarget *self) {
+  return &self->d;
+}
+
+//  writes the data member QGles2RenderTargetData
+//      QGles2SwapChainRenderTarget::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QGles2SwapChainRenderTarget1d(
+    QGles2SwapChainRenderTarget *self,
+    const QGles2RenderTargetData *value) {
+  self->d = *value;
+}
+
+#endif  // QT_CONFIG(opengl)

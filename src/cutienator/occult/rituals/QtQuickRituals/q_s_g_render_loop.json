@@ -84,6 +84,7 @@
       "bool", "address"
     ],
     "ritual_own_ZNK13QSGRenderLoop5flagsEv": ["int", "address"],
-    "ritual_drop_QSGRenderLoop__QSet_QQuickWindow": ["nothing", "address"]
+    "ritual_drop_QSGRenderLoop__QSet_QQuickWindow": ["nothing", "address"],
+    "ritual_ZN13QSGRenderLoopC1Ev": ["address"]
   }
 }

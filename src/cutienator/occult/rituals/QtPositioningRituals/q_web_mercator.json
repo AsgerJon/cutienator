@@ -15,6 +15,8 @@
       "address", "address", "address", "double"
     ],
     "ritual_ZN12QWebMercator7realmodEdd": ["double", "double", "double"],
-    "ritual_ZN12QWebMercatorD1Ev": ["nothing", "address"]
+    "ritual_ZN12QWebMercatorD1Ev": ["nothing", "address"],
+    "ritual_ZN12QWebMercatorC1Ev": ["address"],
+    "ritual_ZN12QWebMercatorC1ERKS_": ["address", "address"]
   }
 }

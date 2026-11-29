@@ -80,6 +80,40 @@
     "ritual_take_CuboidGeometry": ["bool", "address", "chars", "address"],
     "ritual_drop_CuboidGeometry__CuboidGeometry_GeometryData": [
       "nothing", "address"
+    ],
+    "ritual_get_14CuboidGeometry9m_xExtent": ["float", "address"],
+    "ritual_set_14CuboidGeometry9m_xExtent": ["nothing", "address", "float"],
+    "ritual_get_14CuboidGeometry9m_yExtent": ["float", "address"],
+    "ritual_set_14CuboidGeometry9m_yExtent": ["nothing", "address", "float"],
+    "ritual_get_14CuboidGeometry9m_zExtent": ["float", "address"],
+    "ritual_set_14CuboidGeometry9m_zExtent": ["nothing", "address", "float"],
+    "ritual_get_14CuboidGeometry18m_yzMeshResolution": ["address", "address"],
+    "ritual_set_14CuboidGeometry18m_yzMeshResolution": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14CuboidGeometry18m_xzMeshResolution": ["address", "address"],
+    "ritual_set_14CuboidGeometry18m_xzMeshResolution": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14CuboidGeometry18m_xyMeshResolution": ["address", "address"],
+    "ritual_set_14CuboidGeometry18m_xyMeshResolution": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14CuboidGeometry14m_asynchronous": ["bool", "address"],
+    "ritual_set_14CuboidGeometry14m_asynchronous": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14CuboidGeometry8m_status": ["int", "address"],
+    "ritual_set_14CuboidGeometry8m_status": ["nothing", "address", "int"],
+    "ritual_get_14CuboidGeometry25m_geometryUpdateRequested": [
+      "bool", "address"
+    ],
+    "ritual_set_14CuboidGeometry25m_geometryUpdateRequested": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14CuboidGeometry20m_pendingAsyncUpdate": ["bool", "address"],
+    "ritual_set_14CuboidGeometry20m_pendingAsyncUpdate": [
+      "nothing", "address", "bool"
     ]
   }
 }

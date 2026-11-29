@@ -4796,3 +4796,88 @@ void ritual_own_ZN17QQmlJSCompilePass18generate_YieldStarEv(
     QQmlJSCompilePass *self) {
   static_cast<OwnQQmlJSCompilePass *>(self)->OwnQQmlJSCompilePass::generate_YieldStar();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const QV4::Compiler::JSUnitGenerator *
+//      QQmlJSCompilePass::m_jsUnitGenerator
+extern "C" Q_DECL_EXPORT
+const QV4::Compiler::JSUnitGenerator *ritual_get_17QQmlJSCompilePass17m_jsUnitGenerator(
+    QQmlJSCompilePass *self) {
+  return self->m_jsUnitGenerator;
+}
+
+//  writes the data member const QV4::Compiler::JSUnitGenerator *
+//      QQmlJSCompilePass::m_jsUnitGenerator
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlJSCompilePass17m_jsUnitGenerator(
+    QQmlJSCompilePass *self,
+    const QV4::Compiler::JSUnitGenerator *value) {
+  self->m_jsUnitGenerator = value;
+}
+
+//  reads the data member const QQmlJSTypeResolver *
+//      QQmlJSCompilePass::m_typeResolver
+extern "C" Q_DECL_EXPORT
+const QQmlJSTypeResolver *ritual_get_17QQmlJSCompilePass14m_typeResolver(
+    QQmlJSCompilePass *self) {
+  return self->m_typeResolver;
+}
+
+//  writes the data member const QQmlJSTypeResolver *
+//      QQmlJSCompilePass::m_typeResolver
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlJSCompilePass14m_typeResolver(
+    QQmlJSCompilePass *self,
+    const QQmlJSTypeResolver *value) {
+  self->m_typeResolver = value;
+}
+
+//  reads the data member QQmlJSRegisterContentPool *
+//      QQmlJSCompilePass::m_pool
+extern "C" Q_DECL_EXPORT
+QQmlJSRegisterContentPool *ritual_get_17QQmlJSCompilePass6m_pool(
+    QQmlJSCompilePass *self) {
+  return self->m_pool;
+}
+
+//  writes the data member QQmlJSRegisterContentPool *
+//      QQmlJSCompilePass::m_pool
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlJSCompilePass6m_pool(
+    QQmlJSCompilePass *self,
+    QQmlJSRegisterContentPool *value) {
+  self->m_pool = value;
+}
+
+//  reads the data member QQmlJSLogger * QQmlJSCompilePass::m_logger
+extern "C" Q_DECL_EXPORT
+QQmlJSLogger *ritual_get_17QQmlJSCompilePass8m_logger(
+    QQmlJSCompilePass *self) {
+  return self->m_logger;
+}
+
+//  writes the data member QQmlJSLogger * QQmlJSCompilePass::m_logger
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlJSCompilePass8m_logger(
+    QQmlJSCompilePass *self,
+    QQmlJSLogger *value) {
+  self->m_logger = value;
+}
+
+//  reads the data member const Function * QQmlJSCompilePass::m_function
+extern "C" Q_DECL_EXPORT
+const QQmlJSCompilePass::Function *ritual_get_17QQmlJSCompilePass10m_function(
+    QQmlJSCompilePass *self) {
+  return self->m_function;
+}
+
+//  writes the data member const Function * QQmlJSCompilePass::m_function
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlJSCompilePass10m_function(
+    QQmlJSCompilePass *self,
+    const QQmlJSCompilePass::Function *value) {
+  self->m_function = value;
+}

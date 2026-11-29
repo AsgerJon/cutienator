@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
 from ..occult import Rituals
@@ -46,7 +48,10 @@ class QAbstractScrollAreaScrollBarContainer(QWidget):
   Every function of Qt's QAbstractScrollAreaScrollBarContainer that has a
   ritual and that Python can call so far, 3 names in all: 'addWidget',
   'widgets', 'scrollBarLayoutIndex'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's
+  QAbstractScrollAreaScrollBarContainer that Python can read are attributes,
+  3 in all: 'scrollBar', 'layout', 'orientation'; see the section
+  'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -104,12 +109,61 @@ class QAbstractScrollAreaScrollBarContainer(QWidget):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractScrollAreaScrollBarContainer, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  scrollBar = Field()
+  layout = Field()
+  orientation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @scrollBar.GET
+  def _getScrollBar(self) -> Optional[QScrollBar]:
+    """
+    Reads Qt's data member 'QScrollBar *
+    QAbstractScrollAreaScrollBarContainer::scrollBar'.
+    """
+    #  reads the data member QScrollBar *
+    #      QAbstractScrollAreaScrollBarContainer::scrollBar
+    address = self.uglySide.call(
+        'ritual_get_37QAbstractScrollAreaScrollBarContainer9scrollBar',
+    )
+    from . import QScrollBar
+    return QScrollBar._cuteAt(address)
+
+  @layout.GET
+  def _getLayout(self) -> Optional[QBoxLayout]:
+    """
+    Reads Qt's data member 'QBoxLayout *
+    QAbstractScrollAreaScrollBarContainer::layout'.
+    """
+    #  reads the data member QBoxLayout *
+    #      QAbstractScrollAreaScrollBarContainer::layout
+    address = self.uglySide.call(
+        'ritual_get_37QAbstractScrollAreaScrollBarContainer6layout',
+    )
+    from . import QBoxLayout
+    return QBoxLayout._cuteAt(address)
+
+  @orientation.GET
+  def _getOrientation(self) -> Qt.Orientation:
+    """
+    Reads Qt's data member 'Qt::Orientation
+    QAbstractScrollAreaScrollBarContainer::orientation'.
+    """
+    #  reads the data member Qt::Orientation
+    #      QAbstractScrollAreaScrollBarContainer::orientation
+    return Qt.Orientation(self.uglySide.call(
+        'ritual_get_37QAbstractScrollAreaScrollBarContainer11orientation',
+    ))
 
   def scrollBarLayoutIndex(self) -> int:
     """
@@ -129,6 +183,56 @@ class QAbstractScrollAreaScrollBarContainer(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @scrollBar.SET
+  def _setScrollBar(self, value: QScrollBar) -> None:
+    """
+    Writes Qt's data member 'QScrollBar *
+    QAbstractScrollAreaScrollBarContainer::scrollBar'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QScrollBar
+    if not isinstance(value, (QScrollBar, NoneType)):
+      raise TypeException('scrollBar', value, QScrollBar, NoneType)
+    #  writes the data member QScrollBar *
+    #      QAbstractScrollAreaScrollBarContainer::scrollBar
+    self.uglySide.call(
+        'ritual_set_37QAbstractScrollAreaScrollBarContainer9scrollBar',
+        self._addressOf(value),
+    )
+
+  @layout.SET
+  def _setLayout(self, value: QBoxLayout) -> None:
+    """
+    Writes Qt's data member 'QBoxLayout *
+    QAbstractScrollAreaScrollBarContainer::layout'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QBoxLayout
+    if not isinstance(value, (QBoxLayout, NoneType)):
+      raise TypeException('layout', value, QBoxLayout, NoneType)
+    #  writes the data member QBoxLayout *
+    #      QAbstractScrollAreaScrollBarContainer::layout
+    self.uglySide.call(
+        'ritual_set_37QAbstractScrollAreaScrollBarContainer6layout',
+        self._addressOf(value),
+    )
+
+  @orientation.SET
+  def _setOrientation(self, value: Qt.Orientation) -> None:
+    """
+    Writes Qt's data member 'Qt::Orientation
+    QAbstractScrollAreaScrollBarContainer::orientation'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Orientation):
+      raise TypeException('orientation', value, Qt.Orientation)
+    #  writes the data member Qt::Orientation
+    #      QAbstractScrollAreaScrollBarContainer::orientation
+    self.uglySide.call(
+        'ritual_set_37QAbstractScrollAreaScrollBarContainer11orientation',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

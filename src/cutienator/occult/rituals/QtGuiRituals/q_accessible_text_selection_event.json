@@ -22,6 +22,18 @@
     ],
     "ritual_take_QAccessibleTextSelectionEvent": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_29QAccessibleTextSelectionEvent16m_selectionStart": [
+      "int", "address"
+    ],
+    "ritual_set_29QAccessibleTextSelectionEvent16m_selectionStart": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QAccessibleTextSelectionEvent14m_selectionEnd": [
+      "int", "address"
+    ],
+    "ritual_set_29QAccessibleTextSelectionEvent14m_selectionEnd": [
+      "nothing", "address", "int"
     ]
   }
 }

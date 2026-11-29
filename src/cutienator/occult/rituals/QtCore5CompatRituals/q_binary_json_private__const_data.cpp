@@ -182,3 +182,14 @@ QJsonDocument *ritual_ZNK18QBinaryJsonPrivate9ConstData14toJsonDocumentEv(
     const QBinaryJsonPrivate::ConstData *self) {
   return new QJsonDocument(self->toJsonDocument());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const uint QBinaryJsonPrivate::ConstData::alloc
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18QBinaryJsonPrivate9ConstData5alloc(
+    QBinaryJsonPrivate::ConstData *self) {
+  return self->alloc;
+}

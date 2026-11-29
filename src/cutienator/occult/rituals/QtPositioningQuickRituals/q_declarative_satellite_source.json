@@ -139,6 +139,92 @@
     ],
     "ritual_drop_QDeclarativeSatelliteSource__QQmlListProperty_QDeclarativePluginParameter": [
       "nothing", "address"
+    ],
+    "ritual_get_27QDeclarativeSatelliteSource12m_parameters": [
+      "address", "address"
+    ],
+    "ritual_set_27QDeclarativeSatelliteSource12m_parameters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QDeclarativeSatelliteSource16m_updateInterval": [
+      "int", "address"
+    ],
+    "ritual_set_27QDeclarativeSatelliteSource16m_updateInterval": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QDeclarativeSatelliteSource7m_error": ["int", "address"],
+    "ritual_set_27QDeclarativeSatelliteSource7m_error": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QDeclarativeSatelliteSource6m_name": ["text", "address"],
+    "ritual_set_27QDeclarativeSatelliteSource6m_name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_27QDeclarativeSatelliteSource18m_satellitesInView": [
+      "address", "address"
+    ],
+    "ritual_set_27QDeclarativeSatelliteSource18m_satellitesInView": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QDeclarativeSatelliteSource17m_satellitesInUse": [
+      "address", "address"
+    ],
+    "ritual_set_27QDeclarativeSatelliteSource17m_satellitesInUse": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QDeclarativeSatelliteSource28m_singleUpdateDesiredTimeout": [
+      "int", "address"
+    ],
+    "ritual_set_27QDeclarativeSatelliteSource28m_singleUpdateDesiredTimeout": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QDeclarativeSatelliteSource8m_active": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_27QDeclarativeSatelliteSource8m_active": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_27QDeclarativeSatelliteSource19m_componentComplete": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_27QDeclarativeSatelliteSource19m_componentComplete": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_27QDeclarativeSatelliteSource23m_parametersInitialized": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_27QDeclarativeSatelliteSource23m_parametersInitialized": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_27QDeclarativeSatelliteSource16m_startRequested": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_27QDeclarativeSatelliteSource16m_startRequested": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_27QDeclarativeSatelliteSource19m_defaultSourceUsed": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_27QDeclarativeSatelliteSource19m_defaultSourceUsed": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_27QDeclarativeSatelliteSource16m_regularUpdates": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_27QDeclarativeSatelliteSource16m_regularUpdates": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_27QDeclarativeSatelliteSource14m_singleUpdate": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_27QDeclarativeSatelliteSource14m_singleUpdate": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_27QDeclarativeSatelliteSource23m_singleUpdateRequested": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_27QDeclarativeSatelliteSource23m_singleUpdateRequested": [
+      "nothing", "address", "unsigned char"
     ]
   }
 }

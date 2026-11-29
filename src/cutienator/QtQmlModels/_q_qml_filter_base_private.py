@@ -14,6 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..occult import Rituals
 from ..QtCore import QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -34,8 +39,10 @@ class QQmlFilterBasePrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QQmlFilterBasePrivate that has a ritual and that
-  Python can call so far, 1 name in all: 'q_func'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 1 name in all: 'q_func'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlFilterBasePrivate that Python can read are attributes, 3 in all:
+  'm_enabled', 'm_inverted', 'm_filterColumn'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,6 +80,14 @@ class QQmlFilterBasePrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlFilterBasePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_enabled = Field()
+  m_inverted = Field()
+  m_filterColumn = Field()
 
   #  Virtual Variables
 
@@ -80,9 +95,74 @@ class QQmlFilterBasePrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_enabled.GET
+  def _getM_enabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlFilterBasePrivate::m_enabled'.
+    """
+    #  reads the data member bool QQmlFilterBasePrivate::m_enabled
+    return self.uglySide.call('ritual_get_21QQmlFilterBasePrivate9m_enabled')
+
+  @m_inverted.GET
+  def _getM_inverted(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlFilterBasePrivate::m_inverted'.
+    """
+    #  reads the data member bool QQmlFilterBasePrivate::m_inverted
+    return self.uglySide.call(
+        'ritual_get_21QQmlFilterBasePrivate10m_inverted',
+    )
+
+  @m_filterColumn.GET
+  def _getM_filterColumn(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlFilterBasePrivate::m_filterColumn'.
+    """
+    #  reads the data member int QQmlFilterBasePrivate::m_filterColumn
+    return self.uglySide.call(
+        'ritual_get_21QQmlFilterBasePrivate14m_filterColumn',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_enabled.SET
+  def _setM_enabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlFilterBasePrivate::m_enabled'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enabled', value, bool)
+    #  writes the data member bool QQmlFilterBasePrivate::m_enabled
+    self.uglySide.call('ritual_set_21QQmlFilterBasePrivate9m_enabled', value)
+
+  @m_inverted.SET
+  def _setM_inverted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlFilterBasePrivate::m_inverted'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_inverted', value, bool)
+    #  writes the data member bool QQmlFilterBasePrivate::m_inverted
+    self.uglySide.call(
+        'ritual_set_21QQmlFilterBasePrivate10m_inverted', value,
+    )
+
+  @m_filterColumn.SET
+  def _setM_filterColumn(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlFilterBasePrivate::m_filterColumn'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_filterColumn', value, int)
+    #  writes the data member int QQmlFilterBasePrivate::m_filterColumn
+    self.uglySide.call(
+        'ritual_set_21QQmlFilterBasePrivate14m_filterColumn', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -95,6 +175,21 @@ class QQmlFilterBasePrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlFilterBasePrivate::QQmlFilterBasePrivate()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlfilterbaseprivate.html#QQmlFilterBasePrivate
+    """
+    #  QQmlFilterBasePrivate::QQmlFilterBasePrivate()
+    self._noteCreation(QQmlFilterBasePrivate, lambda: Rituals.call(
+        'ritual_ZN21QQmlFilterBasePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

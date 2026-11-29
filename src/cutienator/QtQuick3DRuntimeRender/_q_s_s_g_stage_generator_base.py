@@ -14,10 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -55,8 +60,11 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
   'addShaderPass2Marker', 'addShaderIncomingMap', 'addShaderUniformMap',
   'addShaderOutgoingMap', 'appendShaderCode', 'addInclude',
   'buildShaderSourcePass1', 'buildShaderSourcePass2', 'addFunction',
-  'addDefinition', 'addTypeDeclaration', 'addPrefix'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'addDefinition', 'addTypeDeclaration', 'addPrefix'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QSSGStageGeneratorBase that Python can read are attributes, 5 in all:
+  'm_prefixes', 'm_codeBuilder', 'm_finalBuilder', 'm_addedFunctions',
+  'm_mergeContext'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,6 +90,18 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
     QByteArray &itemType, const TStrTableStrMap &cbMap,
     TConstantBufferParamArray cbParamsArray)': names
     'QSSGStageGeneratorBase::TStrTableStrMap', which has no cute class yet.
+  - Qt's 'reads the data member TStrTableStrMap *
+    QSSGStageGeneratorBase::m_outgoing': gives 'QMap<QByteArray,
+    QByteArray>', which has no cute class yet.
+  - Qt's 'reads the data member TStrTableStrMap *
+    QSSGStageGeneratorBase::m_flatOutgoing': gives 'QMap<QByteArray,
+    QByteArray>', which has no cute class yet.
+  - Qt's 'reads the data member QSSGShaderGeneratorStage
+    QSSGStageGeneratorBase::m_stage': gives the enum
+    'QSSGShaderGeneratorStage', whose class cannot be named here.
+  - Qt's 'reads the data member QSSGShaderGeneratorStageFlags
+    QSSGStageGeneratorBase::m_enabledStages': gives the enum
+    'QSSGShaderGeneratorStage', whose class cannot be named here.
 
   What to expect
   --------------
@@ -96,9 +116,9 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
   - A function giving a QSSGStageGeneratorBase back gives a copy the ritual
     made for Python, in a new cute QSSGStageGeneratorBase.
   - Each name of Qt's QSSGStageGeneratorBase that has no cute function yet,
-    '__init__', 'addShaderConstantBufferItemMap', 'addShaderItemMap',
-    'begin', 'stage', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'addShaderConstantBufferItemMap', 'addShaderItemMap', 'begin', 'stage',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QSSGStageGeneratorBase, each a class in here
@@ -270,6 +290,16 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGStageGeneratorBase, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_prefixes = Field()
+  m_codeBuilder = Field()
+  m_finalBuilder = Field()
+  m_addedFunctions = Field()
+  m_mergeContext = Field()
 
   #  Virtual Variables
 
@@ -277,9 +307,179 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_prefixes.GET
+  def _getM_prefixes(self) -> QList[QByteArray]:
+    """
+    Reads Qt's data member 'QList<QByteArray>
+    QSSGStageGeneratorBase::m_prefixes' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSSGStageGeneratorBase. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QByteArray>
+    #      QSSGStageGeneratorBase::m_prefixes
+    address = self.uglySide.call(
+        'ritual_get_22QSSGStageGeneratorBase10m_prefixes',
+    )
+    from ..QtCore import QByteArray
+    return QList[QByteArray]._cuteInside(address, self)
+
+  @m_codeBuilder.GET
+  def _getM_codeBuilder(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QSSGStageGeneratorBase::m_codeBuilder'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGStageGeneratorBase. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QByteArray QSSGStageGeneratorBase::m_codeBuilder
+    address = self.uglySide.call(
+        'ritual_get_22QSSGStageGeneratorBase13m_codeBuilder',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_finalBuilder.GET
+  def _getM_finalBuilder(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QSSGStageGeneratorBase::m_finalBuilder' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGStageGeneratorBase. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QSSGStageGeneratorBase::m_finalBuilder
+    address = self.uglySide.call(
+        'ritual_get_22QSSGStageGeneratorBase14m_finalBuilder',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_addedFunctions.GET
+  def _getM_addedFunctions(self) -> QList[QByteArray]:
+    """
+    Reads Qt's data member 'QList<QByteArray>
+    QSSGStageGeneratorBase::m_addedFunctions' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGStageGeneratorBase. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QByteArray>
+    #      QSSGStageGeneratorBase::m_addedFunctions
+    address = self.uglySide.call(
+        'ritual_get_22QSSGStageGeneratorBase16m_addedFunctions',
+    )
+    from ..QtCore import QByteArray
+    return QList[QByteArray]._cuteInside(address, self)
+
+  @m_mergeContext.GET
+  def _getM_mergeContext(self) -> Optional[QSSGShaderResourceMergeContext]:
+    """
+    Reads Qt's data member 'QSSGShaderResourceMergeContext *
+    QSSGStageGeneratorBase::m_mergeContext'.
+    """
+    #  reads the data member QSSGShaderResourceMergeContext *
+    #      QSSGStageGeneratorBase::m_mergeContext
+    address = self.uglySide.call(
+        'ritual_get_22QSSGStageGeneratorBase14m_mergeContext',
+    )
+    from . import QSSGShaderResourceMergeContext
+    return QSSGShaderResourceMergeContext._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_prefixes.SET
+  def _setM_prefixes(self, value: QList[QByteArray]) -> None:
+    """
+    Writes Qt's data member 'QList<QByteArray>
+    QSSGStageGeneratorBase::m_prefixes'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QList[QByteArray](value)
+    if not isinstance(value, QList[QByteArray]):
+      raise TypeException('m_prefixes', value, QList[QByteArray])
+    #  writes the data member QList<QByteArray>
+    #      QSSGStageGeneratorBase::m_prefixes
+    self.uglySide.call(
+        'ritual_set_22QSSGStageGeneratorBase10m_prefixes',
+        self._valueOf(value),
+    )
+
+  @m_codeBuilder.SET
+  def _setM_codeBuilder(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QSSGStageGeneratorBase::m_codeBuilder'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_codeBuilder', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QSSGStageGeneratorBase::m_codeBuilder
+    self.uglySide.call(
+        'ritual_set_22QSSGStageGeneratorBase13m_codeBuilder',
+        self._valueOf(value),
+    )
+
+  @m_finalBuilder.SET
+  def _setM_finalBuilder(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QSSGStageGeneratorBase::m_finalBuilder'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_finalBuilder', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QSSGStageGeneratorBase::m_finalBuilder
+    self.uglySide.call(
+        'ritual_set_22QSSGStageGeneratorBase14m_finalBuilder',
+        self._valueOf(value),
+    )
+
+  @m_addedFunctions.SET
+  def _setM_addedFunctions(self, value: QList[QByteArray]) -> None:
+    """
+    Writes Qt's data member 'QList<QByteArray>
+    QSSGStageGeneratorBase::m_addedFunctions'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QList[QByteArray](value)
+    if not isinstance(value, QList[QByteArray]):
+      raise TypeException('m_addedFunctions', value, QList[QByteArray])
+    #  writes the data member QList<QByteArray>
+    #      QSSGStageGeneratorBase::m_addedFunctions
+    self.uglySide.call(
+        'ritual_set_22QSSGStageGeneratorBase16m_addedFunctions',
+        self._valueOf(value),
+    )
+
+  @m_mergeContext.SET
+  def _setM_mergeContext(
+      self,
+      value: QSSGShaderResourceMergeContext,
+  ) -> None:
+    """
+    Writes Qt's data member 'QSSGShaderResourceMergeContext *
+    QSSGStageGeneratorBase::m_mergeContext'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSSGShaderResourceMergeContext
+    if not isinstance(value, (QSSGShaderResourceMergeContext, NoneType)):
+      raise TypeException(
+          'm_mergeContext', value, QSSGShaderResourceMergeContext, NoneType)
+    #  writes the data member QSSGShaderResourceMergeContext *
+    #      QSSGStageGeneratorBase::m_mergeContext
+    self.uglySide.call(
+        'ritual_set_22QSSGStageGeneratorBase14m_mergeContext',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,6 +488,18 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSSGStageGeneratorBase:
+    """
+    Gives a new QSSGStageGeneratorBase made by Qt's copy constructor: a C++
+    QSSGStageGeneratorBase of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QSSGStageGeneratorBase(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGStageGeneratorBase:
+    """As '__copy__': C++ copies a QSSGStageGeneratorBase whole."""
+    return QSSGStageGeneratorBase(self)
 
   @overload(QByteArray)
   def __lshift__(self, data: QByteArray) -> Optional[QSSGStageGeneratorBase]:
@@ -333,19 +545,28 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QSSGStageGeneratorBase) -> None:
     """
-    Qt's
-    'QSSGStageGeneratorBase::QSSGStageGeneratorBase(QSSGShaderGeneratorStage
-    inStage)': names the enum 'QSSGShaderGeneratorStage', whose class cannot
-    be named here.
+    Notes what was given, for Qt's
+    'QSSGStageGeneratorBase::QSSGStageGeneratorBase(const
+    QSSGStageGeneratorBase &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgstagegeneratorbase.html#QSSGStageGeneratorBase
+
+    Parameters
+    ----------
+
+    other : QSSGStageGeneratorBase
+      Passed on as a value: Qt reads the C++ QSSGStageGeneratorBase, which
+      stays Python's own.
     """
-    raise NotImplementedError(
-        "'QSSGStageGeneratorBase.__init__' has no cute function yet. Qt's "
-        "'QSSGStageGeneratorBase::QSSGStageGeneratorBase(QSSGShaderGenerator"
-        "Stage inStage)': names the enum 'QSSGShaderGeneratorStage', whose "
-        "class cannot be named here.")
+    #  QSSGStageGeneratorBase::QSSGStageGeneratorBase(const
+    #      QSSGStageGeneratorBase &other)
+    self._noteCreation(QSSGStageGeneratorBase, lambda: Rituals.call(
+        'ritual_ZN22QSSGStageGeneratorBaseC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

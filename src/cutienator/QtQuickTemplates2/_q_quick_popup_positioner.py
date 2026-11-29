@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -60,8 +63,10 @@ class QQuickPopupPositioner(QQuickItemChangeListener):
   Python can call so far, 10 names in all: 'popup', 'parentItem',
   'setParentItem', 'reposition', 'itemGeometryChanged', 'itemParentChanged',
   'itemChildRemoved', 'removeAncestorListeners', 'addAncestorListeners',
-  'repositionPopupWindow'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'repositionPopupWindow'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QQuickPopupPositioner that Python can
+  read are attributes, 4 in all: 'm_positioning', 'm_parentItem', 'm_popup',
+  'm_popupScale'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -123,12 +128,66 @@ class QQuickPopupPositioner(QQuickItemChangeListener):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPopupPositioner, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_positioning = Field()
+  m_parentItem = Field()
+  m_popup = Field()
+  m_popupScale = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_positioning.GET
+  def _getM_positioning(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPopupPositioner::m_positioning'.
+    """
+    #  reads the data member bool QQuickPopupPositioner::m_positioning
+    return self.uglySide.call(
+        'ritual_get_21QQuickPopupPositioner13m_positioning',
+    )
+
+  @m_parentItem.GET
+  def _getM_parentItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem *
+    QQuickPopupPositioner::m_parentItem'.
+    """
+    #  reads the data member QQuickItem * QQuickPopupPositioner::m_parentItem
+    address = self.uglySide.call(
+        'ritual_get_21QQuickPopupPositioner12m_parentItem',
+    )
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @m_popup.GET
+  def _getM_popup(self) -> Optional[QQuickPopup]:
+    """
+    Reads Qt's data member 'QQuickPopup * QQuickPopupPositioner::m_popup'.
+    """
+    #  reads the data member QQuickPopup * QQuickPopupPositioner::m_popup
+    address = self.uglySide.call(
+        'ritual_get_21QQuickPopupPositioner7m_popup',
+    )
+    from . import QQuickPopup
+    return QQuickPopup._cuteAt(address)
+
+  @m_popupScale.GET
+  def _getM_popupScale(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPopupPositioner::m_popupScale'.
+    """
+    #  reads the data member qreal QQuickPopupPositioner::m_popupScale
+    return self.uglySide.call(
+        'ritual_get_21QQuickPopupPositioner12m_popupScale',
+    )
 
   def popup(self) -> Optional[QQuickPopup]:
     """
@@ -173,6 +232,63 @@ class QQuickPopupPositioner(QQuickItemChangeListener):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_positioning.SET
+  def _setM_positioning(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPopupPositioner::m_positioning'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_positioning', value, bool)
+    #  writes the data member bool QQuickPopupPositioner::m_positioning
+    self.uglySide.call(
+        'ritual_set_21QQuickPopupPositioner13m_positioning', value,
+    )
+
+  @m_parentItem.SET
+  def _setM_parentItem(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem *
+    QQuickPopupPositioner::m_parentItem'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('m_parentItem', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem *
+    #      QQuickPopupPositioner::m_parentItem
+    self.uglySide.call(
+        'ritual_set_21QQuickPopupPositioner12m_parentItem',
+        self._addressOf(value),
+    )
+
+  @m_popup.SET
+  def _setM_popup(self, value: QQuickPopup) -> None:
+    """
+    Writes Qt's data member 'QQuickPopup * QQuickPopupPositioner::m_popup'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickPopup
+    if not isinstance(value, (QQuickPopup, NoneType)):
+      raise TypeException('m_popup', value, QQuickPopup, NoneType)
+    #  writes the data member QQuickPopup * QQuickPopupPositioner::m_popup
+    self.uglySide.call(
+        'ritual_set_21QQuickPopupPositioner7m_popup', self._addressOf(value),
+    )
+
+  @m_popupScale.SET
+  def _setM_popupScale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPopupPositioner::m_popupScale'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_popupScale', value, int, float)
+    #  writes the data member qreal QQuickPopupPositioner::m_popupScale
+    self.uglySide.call(
+        'ritual_set_21QQuickPopupPositioner12m_popupScale', value,
+    )
+
   @overload(QQuickItem)
   @overload(NoneType)
   def setParentItem(self, parent: Optional[QQuickItem]) -> None:
@@ -204,6 +320,18 @@ class QQuickPopupPositioner(QQuickItemChangeListener):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickPopupPositioner:
+    """
+    Gives a new QQuickPopupPositioner made by Qt's copy constructor: a C++
+    QQuickPopupPositioner of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQuickPopupPositioner(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickPopupPositioner:
+    """As '__copy__': C++ copies a QQuickPopupPositioner whole."""
+    return QQuickPopupPositioner(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -230,6 +358,29 @@ class QQuickPopupPositioner(QQuickItemChangeListener):
     self._noteCreation(QQuickPopupPositioner, lambda: Rituals.call(
         'ritual_ZN21QQuickPopupPositionerC1EP11QQuickPopup',
         self._addressOf(popup),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickPopupPositioner) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickPopupPositioner::QQuickPopupPositioner(const QQuickPopupPositioner
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickpopuppositioner.html#QQuickPopupPositioner
+
+    Parameters
+    ----------
+
+    other : QQuickPopupPositioner
+      Passed on as a value: Qt reads the C++ QQuickPopupPositioner, which
+      stays Python's own.
+    """
+    #  QQuickPopupPositioner::QQuickPopupPositioner(const
+    #      QQuickPopupPositioner &other)
+    self._noteCreation(QQuickPopupPositioner, lambda: Rituals.call(
+        'ritual_ZN21QQuickPopupPositionerC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

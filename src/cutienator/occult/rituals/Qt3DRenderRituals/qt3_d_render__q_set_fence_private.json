@@ -20,6 +20,18 @@
     ],
     "ritual_take_Qt3DRender_QSetFencePrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DRender16QSetFencePrivate12m_handleType": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender16QSetFencePrivate12m_handleType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender16QSetFencePrivate8m_handle": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender16QSetFencePrivate8m_handle": [
+      "nothing", "address", "address"
     ]
   }
 }

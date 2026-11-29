@@ -5,6 +5,14 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN15QProcessPrivate10UnixExtrasD1Ev": ["nothing", "address"]
+    "ritual_ZN15QProcessPrivate10UnixExtrasD1Ev": ["nothing", "address"],
+    "ritual_ZN15QProcessPrivate10UnixExtrasC1Ev": ["address"],
+    "ritual_ZN15QProcessPrivate10UnixExtrasC1ERKS0_": ["address", "address"],
+    "ritual_get_15QProcessPrivate10UnixExtras17processParameters": [
+      "address", "address"
+    ],
+    "ritual_set_15QProcessPrivate10UnixExtras17processParameters": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -7,6 +7,41 @@
   "sigils": {
     "ritual_ZN11QQmlImports27CompositeSingletonReferenceD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN11QQmlImports27CompositeSingletonReferenceC1Ev": ["address"],
+    "ritual_ZN11QQmlImports27CompositeSingletonReferenceC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_11QQmlImports27CompositeSingletonReference8typeName": [
+      "text", "address"
+    ],
+    "ritual_set_11QQmlImports27CompositeSingletonReference8typeName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_11QQmlImports27CompositeSingletonReference6prefix": [
+      "text", "address"
+    ],
+    "ritual_set_11QQmlImports27CompositeSingletonReference6prefix": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_11QQmlImports27CompositeSingletonReference7version": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlImports27CompositeSingletonReference7version": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QQmlImports__CompositeSingletonReference": ["address"],
+    "ritual_list_add_QQmlImports__CompositeSingletonReference": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQmlImports__CompositeSingletonReference": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQmlImports__CompositeSingletonReference": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQmlImports__CompositeSingletonReference": [
+      "nothing", "address"
     ]
   }
 }

@@ -163,3 +163,33 @@ uint *ritual_ZN3QV415SimpleArrayData3lenEv(
     QV4::SimpleArrayData *self) {
   return &(self->len());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  bool QV4::SimpleArrayData::putArray(Object *o, uint index, const
+//      QList<QV4::Value> &values)
+extern "C" Q_DECL_EXPORT
+bool ritual_listed_ZN3QV415SimpleArrayData8putArrayEPNS_6ObjectEjPKNS_5ValueEj(
+    QV4::Object *o,
+    uint index,
+    const QList<QV4::Value> *values) {
+  return QV4::SimpleArrayData::putArray(
+      o,
+      index,
+      values->constData(), uint(values->size()));
+}
+
+//  void QV4::SimpleArrayData::push_front(Object *o, const QList<QV4::Value>
+//      &values)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN3QV415SimpleArrayData10push_frontEPNS_6ObjectEPKNS_5ValueEj(
+    QV4::Object *o,
+    const QList<QV4::Value> *values) {
+  QV4::SimpleArrayData::push_front(
+      o,
+      values->constData(), uint(values->size()));
+}

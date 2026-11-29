@@ -178,3 +178,27 @@ bool ritual_take_QSimpleTextCodec(
 
 #endif  // QT_CONFIG(textcodec)
 #endif  // QT_CONFIG(textcodec)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(textcodec)
+#if QT_CONFIG(textcodec)
+
+//  reads the data member int QSimpleTextCodec::forwardIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QSimpleTextCodec12forwardIndex(QSimpleTextCodec *self) {
+  return self->forwardIndex;
+}
+
+//  writes the data member int QSimpleTextCodec::forwardIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSimpleTextCodec12forwardIndex(
+    QSimpleTextCodec *self,
+    int value) {
+  self->forwardIndex = value;
+}
+
+#endif  // QT_CONFIG(textcodec)
+#endif  // QT_CONFIG(textcodec)

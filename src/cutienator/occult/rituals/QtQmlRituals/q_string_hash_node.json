@@ -31,6 +31,20 @@
     ],
     "ritual_ZNK15QStringHashNode6equalsERK17QHashedCStringRef": [
       "bool", "address", "address"
+    ],
+    "ritual_get_15QStringHashNode6length": ["int", "address"],
+    "ritual_set_15QStringHashNode6length": ["nothing", "address", "int"],
+    "ritual_get_15QStringHashNode4hash": ["unsigned int", "address"],
+    "ritual_set_15QStringHashNode4hash": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QStringHashNode8symbolId": ["unsigned int", "address"],
+    "ritual_set_15QStringHashNode8symbolId": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QStringHashNode9arrayData": ["address", "address"],
+    "ritual_set_15QStringHashNode9arrayData": [
+      "nothing", "address", "address"
     ]
   }
 }

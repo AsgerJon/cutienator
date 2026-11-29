@@ -541,3 +541,521 @@ void ritual_own_ZN14QWindowPrivate31maybeSynthesizeContextMenuEventEP11QMouseEve
     QMouseEvent *event) {
   self->QWindowPrivate::maybeSynthesizeContextMenuEvent(event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qsurfaceformat.h>
+#include <QtCore/qstring.h>
+#include <QtGui/qicon.h>
+#include <QtGui/qregion.h>
+#include <QtGui/qcursor.h>
+#include <QtCore/qelapsedtimer.h>
+
+//  reads the data member Qt::WindowFlags QWindowPrivate::windowFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QWindowPrivate11windowFlags(QWindowPrivate *self) {
+  return static_cast<int>(self->windowFlags.toInt());
+}
+
+//  writes the data member Qt::WindowFlags QWindowPrivate::windowFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate11windowFlags(
+    QWindowPrivate *self,
+    int value) {
+  self->windowFlags = QFlags<Qt::WindowType>::fromInt(value);
+}
+
+//  reads the data member QWindow * QWindowPrivate::parentWindow
+extern "C" Q_DECL_EXPORT
+QWindow *ritual_get_14QWindowPrivate12parentWindow(QWindowPrivate *self) {
+  return self->parentWindow;
+}
+
+//  writes the data member QWindow * QWindowPrivate::parentWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate12parentWindow(
+    QWindowPrivate *self,
+    QWindow *value) {
+  self->parentWindow = value;
+}
+
+//  reads the data member QPlatformWindow * QWindowPrivate::platformWindow
+extern "C" Q_DECL_EXPORT
+QPlatformWindow *ritual_get_14QWindowPrivate14platformWindow(
+    QWindowPrivate *self) {
+  return self->platformWindow;
+}
+
+//  writes the data member QPlatformWindow * QWindowPrivate::platformWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate14platformWindow(
+    QWindowPrivate *self,
+    QPlatformWindow *value) {
+  self->platformWindow = value;
+}
+
+//  reads the data member bool QWindowPrivate::visible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QWindowPrivate7visible(QWindowPrivate *self) {
+  return self->visible;
+}
+
+//  writes the data member bool QWindowPrivate::visible
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate7visible(QWindowPrivate *self, bool value) {
+  self->visible = value;
+}
+
+//  reads the data member bool QWindowPrivate::visibilityOnDestroy
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QWindowPrivate19visibilityOnDestroy(QWindowPrivate *self) {
+  return self->visibilityOnDestroy;
+}
+
+//  writes the data member bool QWindowPrivate::visibilityOnDestroy
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate19visibilityOnDestroy(
+    QWindowPrivate *self,
+    bool value) {
+  self->visibilityOnDestroy = value;
+}
+
+//  reads the data member bool QWindowPrivate::exposed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QWindowPrivate7exposed(QWindowPrivate *self) {
+  return self->exposed;
+}
+
+//  writes the data member bool QWindowPrivate::exposed
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate7exposed(QWindowPrivate *self, bool value) {
+  self->exposed = value;
+}
+
+//  reads the data member bool QWindowPrivate::inClose
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QWindowPrivate7inClose(QWindowPrivate *self) {
+  return self->inClose;
+}
+
+//  writes the data member bool QWindowPrivate::inClose
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate7inClose(QWindowPrivate *self, bool value) {
+  self->inClose = value;
+}
+
+//  reads the data member QSurfaceFormat QWindowPrivate::requestedFormat
+extern "C" Q_DECL_EXPORT
+QSurfaceFormat *ritual_get_14QWindowPrivate15requestedFormat(
+    QWindowPrivate *self) {
+  return &self->requestedFormat;
+}
+
+//  writes the data member QSurfaceFormat QWindowPrivate::requestedFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate15requestedFormat(
+    QWindowPrivate *self,
+    const QSurfaceFormat *value) {
+  self->requestedFormat = *value;
+}
+
+//  reads the data member QString QWindowPrivate::windowTitle
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QWindowPrivate11windowTitle(QWindowPrivate *self) {
+  return new QString(self->windowTitle);
+}
+
+//  writes the data member QString QWindowPrivate::windowTitle
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate11windowTitle(
+    QWindowPrivate *self,
+    const QString *value) {
+  self->windowTitle = *value;
+}
+
+//  reads the data member QString QWindowPrivate::windowFilePath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QWindowPrivate14windowFilePath(QWindowPrivate *self) {
+  return new QString(self->windowFilePath);
+}
+
+//  writes the data member QString QWindowPrivate::windowFilePath
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate14windowFilePath(
+    QWindowPrivate *self,
+    const QString *value) {
+  self->windowFilePath = *value;
+}
+
+//  reads the data member QIcon QWindowPrivate::windowIcon
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_14QWindowPrivate10windowIcon(QWindowPrivate *self) {
+  return &self->windowIcon;
+}
+
+//  writes the data member QIcon QWindowPrivate::windowIcon
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate10windowIcon(
+    QWindowPrivate *self,
+    const QIcon *value) {
+  self->windowIcon = *value;
+}
+
+//  reads the data member QRect QWindowPrivate::geometry
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_14QWindowPrivate8geometry(QWindowPrivate *self) {
+  return &self->geometry;
+}
+
+//  writes the data member QRect QWindowPrivate::geometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate8geometry(
+    QWindowPrivate *self,
+    const QRect *value) {
+  self->geometry = *value;
+}
+
+//  reads the data member qreal QWindowPrivate::devicePixelRatio
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14QWindowPrivate16devicePixelRatio(QWindowPrivate *self) {
+  return self->devicePixelRatio;
+}
+
+//  writes the data member qreal QWindowPrivate::devicePixelRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate16devicePixelRatio(
+    QWindowPrivate *self,
+    qreal value) {
+  self->devicePixelRatio = value;
+}
+
+//  reads the data member Qt::WindowStates QWindowPrivate::windowState
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QWindowPrivate11windowState(QWindowPrivate *self) {
+  return static_cast<int>(self->windowState.toInt());
+}
+
+//  writes the data member Qt::WindowStates QWindowPrivate::windowState
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate11windowState(
+    QWindowPrivate *self,
+    int value) {
+  self->windowState = QFlags<Qt::WindowState>::fromInt(value);
+}
+
+//  reads the data member QWindow::Visibility QWindowPrivate::visibility
+extern "C" Q_DECL_EXPORT
+QWindow::Visibility ritual_get_14QWindowPrivate10visibility(
+    QWindowPrivate *self) {
+  return self->visibility;
+}
+
+//  writes the data member QWindow::Visibility QWindowPrivate::visibility
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate10visibility(
+    QWindowPrivate *self,
+    QWindow::Visibility value) {
+  self->visibility = value;
+}
+
+//  reads the data member bool QWindowPrivate::resizeEventPending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QWindowPrivate18resizeEventPending(QWindowPrivate *self) {
+  return self->resizeEventPending;
+}
+
+//  writes the data member bool QWindowPrivate::resizeEventPending
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate18resizeEventPending(
+    QWindowPrivate *self,
+    bool value) {
+  self->resizeEventPending = value;
+}
+
+//  reads the data member bool QWindowPrivate::receivedExpose
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QWindowPrivate14receivedExpose(QWindowPrivate *self) {
+  return self->receivedExpose;
+}
+
+//  writes the data member bool QWindowPrivate::receivedExpose
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate14receivedExpose(
+    QWindowPrivate *self,
+    bool value) {
+  self->receivedExpose = value;
+}
+
+//  reads the data member PositionPolicy QWindowPrivate::positionPolicy
+extern "C" Q_DECL_EXPORT
+QWindowPrivate::PositionPolicy ritual_get_14QWindowPrivate14positionPolicy(
+    QWindowPrivate *self) {
+  return self->positionPolicy;
+}
+
+//  writes the data member PositionPolicy QWindowPrivate::positionPolicy
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate14positionPolicy(
+    QWindowPrivate *self,
+    QWindowPrivate::PositionPolicy value) {
+  self->positionPolicy = value;
+}
+
+//  reads the data member bool QWindowPrivate::positionAutomatic
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QWindowPrivate17positionAutomatic(QWindowPrivate *self) {
+  return self->positionAutomatic;
+}
+
+//  writes the data member bool QWindowPrivate::positionAutomatic
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate17positionAutomatic(
+    QWindowPrivate *self,
+    bool value) {
+  self->positionAutomatic = value;
+}
+
+//  reads the data member bool QWindowPrivate::resizeAutomatic
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QWindowPrivate15resizeAutomatic(QWindowPrivate *self) {
+  return self->resizeAutomatic;
+}
+
+//  writes the data member bool QWindowPrivate::resizeAutomatic
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate15resizeAutomatic(
+    QWindowPrivate *self,
+    bool value) {
+  self->resizeAutomatic = value;
+}
+
+//  reads the data member Qt::ScreenOrientation
+//      QWindowPrivate::contentOrientation
+extern "C" Q_DECL_EXPORT
+Qt::ScreenOrientation ritual_get_14QWindowPrivate18contentOrientation(
+    QWindowPrivate *self) {
+  return self->contentOrientation;
+}
+
+//  writes the data member Qt::ScreenOrientation
+//      QWindowPrivate::contentOrientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate18contentOrientation(
+    QWindowPrivate *self,
+    Qt::ScreenOrientation value) {
+  self->contentOrientation = value;
+}
+
+//  reads the data member qreal QWindowPrivate::opacity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14QWindowPrivate7opacity(QWindowPrivate *self) {
+  return self->opacity;
+}
+
+//  writes the data member qreal QWindowPrivate::opacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate7opacity(QWindowPrivate *self, qreal value) {
+  self->opacity = value;
+}
+
+//  reads the data member QRegion QWindowPrivate::mask
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_get_14QWindowPrivate4mask(QWindowPrivate *self) {
+  return &self->mask;
+}
+
+//  writes the data member QRegion QWindowPrivate::mask
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate4mask(
+    QWindowPrivate *self,
+    const QRegion *value) {
+  self->mask = *value;
+}
+
+//  reads the data member QSize QWindowPrivate::minimumSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_14QWindowPrivate11minimumSize(QWindowPrivate *self) {
+  return &self->minimumSize;
+}
+
+//  writes the data member QSize QWindowPrivate::minimumSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate11minimumSize(
+    QWindowPrivate *self,
+    const QSize *value) {
+  self->minimumSize = *value;
+}
+
+//  reads the data member QSize QWindowPrivate::maximumSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_14QWindowPrivate11maximumSize(QWindowPrivate *self) {
+  return &self->maximumSize;
+}
+
+//  writes the data member QSize QWindowPrivate::maximumSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate11maximumSize(
+    QWindowPrivate *self,
+    const QSize *value) {
+  self->maximumSize = *value;
+}
+
+//  reads the data member QSize QWindowPrivate::baseSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_14QWindowPrivate8baseSize(QWindowPrivate *self) {
+  return &self->baseSize;
+}
+
+//  writes the data member QSize QWindowPrivate::baseSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate8baseSize(
+    QWindowPrivate *self,
+    const QSize *value) {
+  self->baseSize = *value;
+}
+
+//  reads the data member QSize QWindowPrivate::sizeIncrement
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_14QWindowPrivate13sizeIncrement(QWindowPrivate *self) {
+  return &self->sizeIncrement;
+}
+
+//  writes the data member QSize QWindowPrivate::sizeIncrement
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate13sizeIncrement(
+    QWindowPrivate *self,
+    const QSize *value) {
+  self->sizeIncrement = *value;
+}
+
+//  reads the data member Qt::WindowModality QWindowPrivate::modality
+extern "C" Q_DECL_EXPORT
+Qt::WindowModality ritual_get_14QWindowPrivate8modality(
+    QWindowPrivate *self) {
+  return self->modality;
+}
+
+//  writes the data member Qt::WindowModality QWindowPrivate::modality
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate8modality(
+    QWindowPrivate *self,
+    Qt::WindowModality value) {
+  self->modality = value;
+}
+
+//  reads the data member bool QWindowPrivate::blockedByModalWindow
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QWindowPrivate20blockedByModalWindow(
+    QWindowPrivate *self) {
+  return self->blockedByModalWindow;
+}
+
+//  writes the data member bool QWindowPrivate::blockedByModalWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate20blockedByModalWindow(
+    QWindowPrivate *self,
+    bool value) {
+  self->blockedByModalWindow = value;
+}
+
+//  reads the data member bool QWindowPrivate::updateRequestPending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QWindowPrivate20updateRequestPending(
+    QWindowPrivate *self) {
+  return self->updateRequestPending;
+}
+
+//  writes the data member bool QWindowPrivate::updateRequestPending
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate20updateRequestPending(
+    QWindowPrivate *self,
+    bool value) {
+  self->updateRequestPending = value;
+}
+
+//  reads the data member bool QWindowPrivate::transientParentPropertySet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QWindowPrivate26transientParentPropertySet(
+    QWindowPrivate *self) {
+  return self->transientParentPropertySet;
+}
+
+//  writes the data member bool QWindowPrivate::transientParentPropertySet
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate26transientParentPropertySet(
+    QWindowPrivate *self,
+    bool value) {
+  self->transientParentPropertySet = value;
+}
+
+#if !defined(QT_NO_CURSOR)
+//  reads the data member QCursor QWindowPrivate::cursor
+extern "C" Q_DECL_EXPORT
+QCursor *ritual_get_14QWindowPrivate6cursor(QWindowPrivate *self) {
+  return &self->cursor;
+}
+#endif  // !defined(QT_NO_CURSOR)
+
+#if !defined(QT_NO_CURSOR)
+//  writes the data member QCursor QWindowPrivate::cursor
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate6cursor(
+    QWindowPrivate *self,
+    const QCursor *value) {
+  self->cursor = *value;
+}
+#endif  // !defined(QT_NO_CURSOR)
+
+#if !defined(QT_NO_CURSOR)
+//  reads the data member bool QWindowPrivate::hasCursor
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QWindowPrivate9hasCursor(QWindowPrivate *self) {
+  return self->hasCursor;
+}
+#endif  // !defined(QT_NO_CURSOR)
+
+#if !defined(QT_NO_CURSOR)
+//  writes the data member bool QWindowPrivate::hasCursor
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate9hasCursor(
+    QWindowPrivate *self,
+    bool value) {
+  self->hasCursor = value;
+}
+#endif  // !defined(QT_NO_CURSOR)
+
+//  reads the data member QElapsedTimer QWindowPrivate::lastComposeTime
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_14QWindowPrivate15lastComposeTime(
+    QWindowPrivate *self) {
+  return &self->lastComposeTime;
+}
+
+//  writes the data member QElapsedTimer QWindowPrivate::lastComposeTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate15lastComposeTime(
+    QWindowPrivate *self,
+    const QElapsedTimer *value) {
+  self->lastComposeTime = *value;
+}
+
+#if QT_CONFIG(vulkan)
+//  reads the data member QVulkanInstance * QWindowPrivate::vulkanInstance
+extern "C" Q_DECL_EXPORT
+QVulkanInstance *ritual_get_14QWindowPrivate14vulkanInstance(
+    QWindowPrivate *self) {
+  return self->vulkanInstance;
+}
+#endif  // QT_CONFIG(vulkan)
+
+#if QT_CONFIG(vulkan)
+//  writes the data member QVulkanInstance * QWindowPrivate::vulkanInstance
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate14vulkanInstance(
+    QWindowPrivate *self,
+    QVulkanInstance *value) {
+  self->vulkanInstance = value;
+}
+#endif  // QT_CONFIG(vulkan)

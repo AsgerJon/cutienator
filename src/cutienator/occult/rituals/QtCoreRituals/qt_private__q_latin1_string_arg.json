@@ -8,6 +8,11 @@
     "ritual_ZN9QtPrivate16QLatin1StringArgC1E13QLatin1String": [
       "address", "address"
     ],
-    "ritual_ZN9QtPrivate16QLatin1StringArgD1Ev": ["nothing", "address"]
+    "ritual_ZN9QtPrivate16QLatin1StringArgD1Ev": ["nothing", "address"],
+    "ritual_ZN9QtPrivate16QLatin1StringArgC1ERKS0_": ["address", "address"],
+    "ritual_get_9QtPrivate16QLatin1StringArg6string": ["address", "address"],
+    "ritual_set_9QtPrivate16QLatin1StringArg6string": [
+      "nothing", "address", "address"
+    ]
   }
 }

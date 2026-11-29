@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -39,7 +41,9 @@ class QLayerPrivate(Qt3DCore.QComponentPrivate):
 
   Every function of Qt's Qt3DRender::QLayerPrivate that has a ritual and that
   Python can call so far, 1 name in all: 'q_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QLayerPrivate that Python can read are attributes, 1 in all:
+  'm_recursive'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,6 +86,12 @@ class QLayerPrivate(Qt3DCore.QComponentPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QLayerPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_recursive = Field()
 
   #  Virtual Variables
 
@@ -89,9 +99,32 @@ class QLayerPrivate(Qt3DCore.QComponentPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_recursive.GET
+  def _getM_recursive(self) -> bool:
+    """
+    Reads Qt's data member 'bool Qt3DRender::QLayerPrivate::m_recursive'.
+    """
+    #  reads the data member bool Qt3DRender::QLayerPrivate::m_recursive
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender13QLayerPrivate11m_recursive',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_recursive.SET
+  def _setM_recursive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Qt3DRender::QLayerPrivate::m_recursive'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_recursive', value, bool)
+    #  writes the data member bool Qt3DRender::QLayerPrivate::m_recursive
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender13QLayerPrivate11m_recursive', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -18,6 +18,7 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -44,8 +45,8 @@ class QSGTransform(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSGTransform that has a ritual and that Python can
   call so far, 6 names in all: 'setMatrix', 'matrix', 'isIdentity', '__eq__',
-  '__ne__', 'compareTo'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  '__ne__', 'compareTo'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -178,6 +179,17 @@ class QSGTransform(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSGTransform:
+    """
+    Gives a new QSGTransform made by Qt's copy constructor: a C++
+    QSGTransform of its own, which Python owns, holding what this one holds.
+    """
+    return QSGTransform(self)
+
+  def __deepcopy__(self, memo: dict) -> QSGTransform:
+    """As '__copy__': C++ copies a QSGTransform whole."""
+    return QSGTransform(self)
+
   @overload(QMatrix4x4)
   def __eq__(self, other: QMatrix4x4) -> bool:
     """
@@ -279,6 +291,39 @@ class QSGTransform(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSGTransform::QSGTransform()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgtransform.html#QSGTransform
+    """
+    #  QSGTransform::QSGTransform()
+    self._noteCreation(QSGTransform, lambda: Rituals.call(
+        'ritual_ZN12QSGTransformC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSGTransform) -> None:
+    """
+    Notes what was given, for Qt's 'QSGTransform::QSGTransform(const
+    QSGTransform &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgtransform.html#QSGTransform
+
+    Parameters
+    ----------
+
+    other : QSGTransform
+      Passed on as a value: Qt reads the C++ QSGTransform, which stays
+      Python's own.
+    """
+    #  QSGTransform::QSGTransform(const QSGTransform &other)
+    self._noteCreation(QSGTransform, lambda: Rituals.call(
+        'ritual_ZN12QSGTransformC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

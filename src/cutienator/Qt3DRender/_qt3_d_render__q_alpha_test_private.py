@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -39,7 +41,9 @@ class QAlphaTestPrivate(Qt3DRender.QRenderStatePrivate):
 
   Every function of Qt's Qt3DRender::QAlphaTestPrivate that has a ritual and
   that Python can call so far, 1 name in all: 'q_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QAlphaTestPrivate that Python can read are attributes, 2 in
+  all: 'm_alphaFunction', 'm_referenceValue'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +87,13 @@ class QAlphaTestPrivate(Qt3DRender.QRenderStatePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QAlphaTestPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_alphaFunction = Field()
+  m_referenceValue = Field()
 
   #  Virtual Variables
 
@@ -90,9 +101,69 @@ class QAlphaTestPrivate(Qt3DRender.QRenderStatePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_alphaFunction.GET
+  def _getM_alphaFunction(self) -> Qt3DRender.QAlphaTest.AlphaFunction:
+    """
+    Reads Qt's data member 'Qt3DRender::QAlphaTest::AlphaFunction
+    Qt3DRender::QAlphaTestPrivate::m_alphaFunction'.
+    """
+    #  reads the data member QAlphaTest::AlphaFunction
+    #      Qt3DRender::QAlphaTestPrivate::m_alphaFunction
+    return Qt3DRender.QAlphaTest.AlphaFunction(self.uglySide.call(
+        'ritual_get_10Qt3DRender17QAlphaTestPrivate15m_alphaFunction',
+    ))
+
+  @m_referenceValue.GET
+  def _getM_referenceValue(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DRender::QAlphaTestPrivate::m_referenceValue'.
+    """
+    #  reads the data member float
+    #      Qt3DRender::QAlphaTestPrivate::m_referenceValue
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender17QAlphaTestPrivate16m_referenceValue',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_alphaFunction.SET
+  def _setM_alphaFunction(
+      self,
+      value: Qt3DRender.QAlphaTest.AlphaFunction,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QAlphaTest::AlphaFunction
+    Qt3DRender::QAlphaTestPrivate::m_alphaFunction'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QAlphaTest.AlphaFunction):
+      raise TypeException(
+          'm_alphaFunction', value, Qt3DRender.QAlphaTest.AlphaFunction)
+    #  writes the data member QAlphaTest::AlphaFunction
+    #      Qt3DRender::QAlphaTestPrivate::m_alphaFunction
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender17QAlphaTestPrivate15m_alphaFunction',
+        value.value,
+    )
+
+  @m_referenceValue.SET
+  def _setM_referenceValue(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DRender::QAlphaTestPrivate::m_referenceValue'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_referenceValue', value, int, float)
+    #  writes the data member float
+    #      Qt3DRender::QAlphaTestPrivate::m_referenceValue
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender17QAlphaTestPrivate16m_referenceValue',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

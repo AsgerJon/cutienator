@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QQmlIntForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QQmlIntForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQmlIntForeign yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's QQmlIntForeign yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -43,7 +47,7 @@ class QQmlIntForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -100,9 +104,54 @@ class QQmlIntForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlIntForeign:
+    """
+    Gives a new QQmlIntForeign made by Qt's copy constructor: a C++
+    QQmlIntForeign of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlIntForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlIntForeign:
+    """As '__copy__': C++ copies a QQmlIntForeign whole."""
+    return QQmlIntForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlIntForeign::QQmlIntForeign()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlintforeign.html#QQmlIntForeign
+    """
+    #  QQmlIntForeign::QQmlIntForeign()
+    self._noteCreation(QQmlIntForeign, lambda: Rituals.call(
+        'ritual_ZN14QQmlIntForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlIntForeign) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlIntForeign::QQmlIntForeign(const
+    QQmlIntForeign &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlintforeign.html#QQmlIntForeign
+
+    Parameters
+    ----------
+
+    other : QQmlIntForeign
+      Passed on as a value: Qt reads the C++ QQmlIntForeign, which stays
+      Python's own.
+    """
+    #  QQmlIntForeign::QQmlIntForeign(const QQmlIntForeign &other)
+    self._noteCreation(QQmlIntForeign, lambda: Rituals.call(
+        'ritual_ZN14QQmlIntForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,9 +16,20 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
+from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import Qt3DInput
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QActionInputPrivate(Qt3DInput.QAbstractActionInputPrivate):
@@ -34,7 +45,9 @@ class QActionInputPrivate(Qt3DInput.QAbstractActionInputPrivate):
   -----------
 
   No function of Qt's Qt3DInput::QActionInputPrivate yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DInput::QActionInputPrivate that Python can read are attributes, 2 in
+  all: 'm_buttons', 'm_sourceDevice'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -71,6 +84,13 @@ class QActionInputPrivate(Qt3DInput.QAbstractActionInputPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::QActionInputPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_buttons = Field()
+  m_sourceDevice = Field()
 
   #  Virtual Variables
 
@@ -78,9 +98,78 @@ class QActionInputPrivate(Qt3DInput.QAbstractActionInputPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_buttons.GET
+  def _getM_buttons(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int>
+    Qt3DInput::QActionInputPrivate::m_buttons' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DInput::QActionInputPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<int>
+    #      Qt3DInput::QActionInputPrivate::m_buttons
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput19QActionInputPrivate9m_buttons',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @m_sourceDevice.GET
+  def _getM_sourceDevice(
+      self,
+  ) -> Optional[Qt3DInput.QAbstractPhysicalDevice]:
+    """
+    Reads Qt's data member 'Qt3DInput::QAbstractPhysicalDevice *
+    Qt3DInput::QActionInputPrivate::m_sourceDevice'.
+    """
+    #  reads the data member QAbstractPhysicalDevice *
+    #      Qt3DInput::QActionInputPrivate::m_sourceDevice
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput19QActionInputPrivate14m_sourceDevice',
+    )
+    return Qt3DInput.QAbstractPhysicalDevice._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_buttons.SET
+  def _setM_buttons(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int>
+    Qt3DInput::QActionInputPrivate::m_buttons'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('m_buttons', value, QList[int])
+    #  writes the data member QList<int>
+    #      Qt3DInput::QActionInputPrivate::m_buttons
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput19QActionInputPrivate9m_buttons',
+        self._valueOf(value),
+    )
+
+  @m_sourceDevice.SET
+  def _setM_sourceDevice(
+      self,
+      value: Qt3DInput.QAbstractPhysicalDevice,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::QAbstractPhysicalDevice *
+    Qt3DInput::QActionInputPrivate::m_sourceDevice'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.QAbstractPhysicalDevice, NoneType)):
+      raise TypeException(
+          'm_sourceDevice', value, Qt3DInput.QAbstractPhysicalDevice, NoneType)
+    #  writes the data member QAbstractPhysicalDevice *
+    #      Qt3DInput::QActionInputPrivate::m_sourceDevice
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput19QActionInputPrivate14m_sourceDevice',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -14,6 +14,14 @@
     "ritual_ZNK19QTextureFileHandler7logNameEv": ["address", "address"],
     "ritual_take_QTextureFileHandler": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_19QTextureFileHandler8m_device": ["address", "address"],
+    "ritual_set_19QTextureFileHandler8m_device": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QTextureFileHandler9m_logName": ["address", "address"],
+    "ritual_set_19QTextureFileHandler9m_logName": [
+      "nothing", "address", "address"
     ]
   }
 }

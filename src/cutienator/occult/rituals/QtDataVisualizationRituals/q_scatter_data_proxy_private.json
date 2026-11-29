@@ -61,6 +61,12 @@
     ],
     "ritual_own_ZN24QScatterDataProxyPrivate9setSeriesEP17QAbstract3DSeries": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_24QScatterDataProxyPrivate11m_dataArray": [
+      "address", "address"
+    ],
+    "ritual_set_24QScatterDataProxyPrivate11m_dataArray": [
+      "nothing", "address", "address"
     ]
   }
 }

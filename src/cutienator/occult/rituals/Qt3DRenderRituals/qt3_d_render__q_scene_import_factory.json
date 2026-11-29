@@ -9,6 +9,10 @@
     "ritual_ZN10Qt3DRender19QSceneImportFactory6createERK7QStringRK5QListIS1_E": [
       "address", "text", "address"
     ],
-    "ritual_ZN10Qt3DRender19QSceneImportFactoryD1Ev": ["nothing", "address"]
+    "ritual_ZN10Qt3DRender19QSceneImportFactoryD1Ev": ["nothing", "address"],
+    "ritual_ZN10Qt3DRender19QSceneImportFactoryC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender19QSceneImportFactoryC1ERKS0_": [
+      "address", "address"
+    ]
   }
 }

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -45,7 +47,9 @@ class ProximityFilter(Qt3DRender.Render.FrameGraphNode):
   Every function of Qt's Qt3DRender::Render::ProximityFilter that has a
   ritual and that Python can call so far, 3 names in all: 'syncFromFrontEnd',
   'distanceThreshold', 'entityId'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's Qt3DRender::Render::ProximityFilter
+  that Python can read are attributes, 2 in all: 'm_distanceThreshold',
+  'm_entityId'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -77,12 +81,48 @@ class ProximityFilter(Qt3DRender.Render.FrameGraphNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::ProximityFilter, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_distanceThreshold = Field()
+  m_entityId = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_distanceThreshold.GET
+  def _getM_distanceThreshold(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DRender::Render::ProximityFilter::m_distanceThreshold'.
+    """
+    #  reads the data member float
+    #      Qt3DRender::Render::ProximityFilter::m_distanceThreshold
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render15ProximityFilter19m_distanceThresho'
+        'ld',
+    )
+
+  @m_entityId.GET
+  def _getM_entityId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::ProximityFilter::m_entityId' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::ProximityFilter. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::ProximityFilter::m_entityId
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render15ProximityFilter10m_entityId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
 
   def distanceThreshold(self) -> float:
     """
@@ -123,6 +163,39 @@ class ProximityFilter(Qt3DRender.Render.FrameGraphNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_distanceThreshold.SET
+  def _setM_distanceThreshold(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DRender::Render::ProximityFilter::m_distanceThreshold'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_distanceThreshold', value, int, float)
+    #  writes the data member float
+    #      Qt3DRender::Render::ProximityFilter::m_distanceThreshold
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render15ProximityFilter19m_distanceThresho'
+        'ld',
+        value,
+    )
+
+  @m_entityId.SET
+  def _setM_entityId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::ProximityFilter::m_entityId'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_entityId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::ProximityFilter::m_entityId
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render15ProximityFilter10m_entityId',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

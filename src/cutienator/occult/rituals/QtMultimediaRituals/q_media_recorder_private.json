@@ -9,6 +9,43 @@
     "ritual_ZNK21QMediaRecorderPrivate6q_funcEv": ["address", "address"],
     "ritual_ZN21QMediaRecorderPrivateC1Ev": ["address"],
     "ritual_ZN21QMediaRecorderPrivate23msgFailedStartRecordingEv": ["text"],
-    "ritual_ZN21QMediaRecorderPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN21QMediaRecorderPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN21QMediaRecorderPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_21QMediaRecorderPrivate14captureSession": [
+      "address", "address"
+    ],
+    "ritual_set_21QMediaRecorderPrivate14captureSession": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QMediaRecorderPrivate7control": ["address", "address"],
+    "ritual_set_21QMediaRecorderPrivate7control": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QMediaRecorderPrivate16initErrorMessage": [
+      "text", "address"
+    ],
+    "ritual_set_21QMediaRecorderPrivate16initErrorMessage": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_21QMediaRecorderPrivate8autoStop": ["bool", "address"],
+    "ritual_set_21QMediaRecorderPrivate8autoStop": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QMediaRecorderPrivate15settingsChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_21QMediaRecorderPrivate15settingsChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QMediaRecorderPrivate15encoderSettings": [
+      "address", "address"
+    ],
+    "ritual_set_21QMediaRecorderPrivate15encoderSettings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QMediaRecorderPrivate5q_ptr": ["address", "address"],
+    "ritual_set_21QMediaRecorderPrivate5q_ptr": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -266,3 +266,57 @@ void ritual_own_ZN6QQmlJS3AST15UiScriptBinding7accept0EPNS0_11BaseVisitorE(
     QQmlJS::AST::BaseVisitor *visitor) {
   self->QQmlJS::AST::UiScriptBinding::accept0(visitor);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member UiQualifiedId *
+//      QQmlJS::AST::UiScriptBinding::qualifiedId
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::UiQualifiedId *ritual_get_6QQmlJS3AST15UiScriptBinding11qualifiedId(
+    QQmlJS::AST::UiScriptBinding *self) {
+  return self->qualifiedId;
+}
+
+//  writes the data member UiQualifiedId *
+//      QQmlJS::AST::UiScriptBinding::qualifiedId
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15UiScriptBinding11qualifiedId(
+    QQmlJS::AST::UiScriptBinding *self,
+    QQmlJS::AST::UiQualifiedId *value) {
+  self->qualifiedId = value;
+}
+
+//  reads the data member Statement * QQmlJS::AST::UiScriptBinding::statement
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::Statement *ritual_get_6QQmlJS3AST15UiScriptBinding9statement(
+    QQmlJS::AST::UiScriptBinding *self) {
+  return self->statement;
+}
+
+//  writes the data member Statement *
+//      QQmlJS::AST::UiScriptBinding::statement
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15UiScriptBinding9statement(
+    QQmlJS::AST::UiScriptBinding *self,
+    QQmlJS::AST::Statement *value) {
+  self->statement = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiScriptBinding::colonToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST15UiScriptBinding10colonToken(
+    QQmlJS::AST::UiScriptBinding *self) {
+  return &self->colonToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiScriptBinding::colonToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15UiScriptBinding10colonToken(
+    QQmlJS::AST::UiScriptBinding *self,
+    const QQmlJS::SourceLocation *value) {
+  self->colonToken = *value;
+}

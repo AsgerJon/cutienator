@@ -6,6 +6,9 @@
   ],
   "sigils": {
     "ritual_ZN31QQmlSslDefaultDtlsConfigurationC1Ev": ["address"],
-    "ritual_ZN31QQmlSslDefaultDtlsConfigurationD1Ev": ["nothing", "address"]
+    "ritual_ZN31QQmlSslDefaultDtlsConfigurationD1Ev": ["nothing", "address"],
+    "ritual_ZN31QQmlSslDefaultDtlsConfigurationC1ERKS_": [
+      "address", "address"
+    ]
   }
 }

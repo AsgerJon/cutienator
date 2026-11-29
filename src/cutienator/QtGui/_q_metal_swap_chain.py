@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from . import QRhiSwapChain
 
@@ -24,6 +26,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QSize
   from . import QRhiCommandBuffer, QRhiRenderPassDescriptor, QRhiRenderTarget
   from . import QRhiSwapChainHdrInfo
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QMetalSwapChain(QRhiSwapChain):
@@ -42,7 +48,15 @@ class QMetalSwapChain(QRhiSwapChain):
   'currentFrameRenderTarget', 'surfacePixelSize', 'isFormatSupported',
   'newCompatibleRenderPassDescriptor', 'createOrResize', 'hdrInfo'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QMetalSwapChain that Python can
+  read are attributes, 6 in all: 'window', 'pixelSize', 'currentFrameSlot',
+  'frameCount', 'samples', 'ds'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'reads the data member QMetalSwapChainData * QMetalSwapChain::d':
+    gives 'QMetalSwapChainData', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -88,6 +102,17 @@ class QMetalSwapChain(QRhiSwapChain):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMetalSwapChain, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  window = Field()
+  pixelSize = Field()
+  currentFrameSlot = Field()
+  frameCount = Field()
+  samples = Field()
+  ds = Field()
 
   #  Virtual Variables
 
@@ -95,9 +120,145 @@ class QMetalSwapChain(QRhiSwapChain):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @window.GET
+  def _getWindow(self) -> Optional[QWindow]:
+    """
+    Reads Qt's data member 'QWindow * QMetalSwapChain::window'.
+    """
+    #  reads the data member QWindow * QMetalSwapChain::window
+    address = self.uglySide.call('ritual_get_15QMetalSwapChain6window')
+    from . import QWindow
+    return QWindow._cuteAt(address)
+
+  @pixelSize.GET
+  def _getPixelSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QMetalSwapChain::pixelSize' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QMetalSwapChain. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSize QMetalSwapChain::pixelSize
+    address = self.uglySide.call('ritual_get_15QMetalSwapChain9pixelSize')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @currentFrameSlot.GET
+  def _getCurrentFrameSlot(self) -> int:
+    """
+    Reads Qt's data member 'int QMetalSwapChain::currentFrameSlot'.
+    """
+    #  reads the data member int QMetalSwapChain::currentFrameSlot
+    return self.uglySide.call(
+        'ritual_get_15QMetalSwapChain16currentFrameSlot',
+    )
+
+  @frameCount.GET
+  def _getFrameCount(self) -> int:
+    """
+    Reads Qt's data member 'int QMetalSwapChain::frameCount'.
+    """
+    #  reads the data member int QMetalSwapChain::frameCount
+    return self.uglySide.call('ritual_get_15QMetalSwapChain10frameCount')
+
+  @samples.GET
+  def _getSamples(self) -> int:
+    """
+    Reads Qt's data member 'int QMetalSwapChain::samples'.
+    """
+    #  reads the data member int QMetalSwapChain::samples
+    return self.uglySide.call('ritual_get_15QMetalSwapChain7samples')
+
+  @ds.GET
+  def _getDs(self) -> Optional[QMetalRenderBuffer]:
+    """
+    Reads Qt's data member 'QMetalRenderBuffer * QMetalSwapChain::ds'.
+    """
+    #  reads the data member QMetalRenderBuffer * QMetalSwapChain::ds
+    address = self.uglySide.call('ritual_get_15QMetalSwapChain2ds')
+    from . import QMetalRenderBuffer
+    return QMetalRenderBuffer._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @window.SET
+  def _setWindow(self, value: QWindow) -> None:
+    """
+    Writes Qt's data member 'QWindow * QMetalSwapChain::window'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QWindow
+    if not isinstance(value, (QWindow, NoneType)):
+      raise TypeException('window', value, QWindow, NoneType)
+    #  writes the data member QWindow * QMetalSwapChain::window
+    self.uglySide.call(
+        'ritual_set_15QMetalSwapChain6window', self._addressOf(value),
+    )
+
+  @pixelSize.SET
+  def _setPixelSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QMetalSwapChain::pixelSize'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('pixelSize', value, QSize)
+    #  writes the data member QSize QMetalSwapChain::pixelSize
+    self.uglySide.call(
+        'ritual_set_15QMetalSwapChain9pixelSize', self._valueOf(value),
+    )
+
+  @currentFrameSlot.SET
+  def _setCurrentFrameSlot(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMetalSwapChain::currentFrameSlot'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentFrameSlot', value, int)
+    #  writes the data member int QMetalSwapChain::currentFrameSlot
+    self.uglySide.call(
+        'ritual_set_15QMetalSwapChain16currentFrameSlot', value,
+    )
+
+  @frameCount.SET
+  def _setFrameCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMetalSwapChain::frameCount'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('frameCount', value, int)
+    #  writes the data member int QMetalSwapChain::frameCount
+    self.uglySide.call('ritual_set_15QMetalSwapChain10frameCount', value)
+
+  @samples.SET
+  def _setSamples(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMetalSwapChain::samples'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('samples', value, int)
+    #  writes the data member int QMetalSwapChain::samples
+    self.uglySide.call('ritual_set_15QMetalSwapChain7samples', value)
+
+  @ds.SET
+  def _setDs(self, value: QMetalRenderBuffer) -> None:
+    """
+    Writes Qt's data member 'QMetalRenderBuffer * QMetalSwapChain::ds'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QMetalRenderBuffer
+    if not isinstance(value, (QMetalRenderBuffer, NoneType)):
+      raise TypeException('ds', value, QMetalRenderBuffer, NoneType)
+    #  writes the data member QMetalRenderBuffer * QMetalSwapChain::ds
+    self.uglySide.call(
+        'ritual_set_15QMetalSwapChain2ds', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

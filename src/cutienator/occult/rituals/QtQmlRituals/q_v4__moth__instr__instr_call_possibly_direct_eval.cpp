@@ -14,3 +14,56 @@ void ritual_ZN3QV44Moth5Instr28instr_CallPossiblyDirectEvalD1Ev(
     QV4::Moth::Instr::instr_CallPossiblyDirectEval *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Moth::Instr::instr_CallPossiblyDirectEval::instr_CallPossiblyDirectE
+//      val()
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_CallPossiblyDirectEval *ritual_ZN3QV44Moth5Instr28instr_CallPossiblyDirectEvalC1Ev() {
+  return new QV4::Moth::Instr::instr_CallPossiblyDirectEval();
+}
+
+//  QV4::Moth::Instr::instr_CallPossiblyDirectEval::instr_CallPossiblyDirectE
+//      val(const QV4::Moth::Instr::instr_CallPossiblyDirectEval &other)
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_CallPossiblyDirectEval *ritual_ZN3QV44Moth5Instr28instr_CallPossiblyDirectEvalC1ERKS2_(
+    const QV4::Moth::Instr::instr_CallPossiblyDirectEval *other) {
+  return new QV4::Moth::Instr::instr_CallPossiblyDirectEval(*other);
+}
+
+//  reads the data member int
+//      QV4::Moth::Instr::instr_CallPossiblyDirectEval::argc
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth5Instr28instr_CallPossiblyDirectEval4argc(
+    QV4::Moth::Instr::instr_CallPossiblyDirectEval *self) {
+  return self->argc;
+}
+
+//  writes the data member int
+//      QV4::Moth::Instr::instr_CallPossiblyDirectEval::argc
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth5Instr28instr_CallPossiblyDirectEval4argc(
+    QV4::Moth::Instr::instr_CallPossiblyDirectEval *self,
+    int value) {
+  self->argc = value;
+}
+
+//  reads the data member int
+//      QV4::Moth::Instr::instr_CallPossiblyDirectEval::argv
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth5Instr28instr_CallPossiblyDirectEval4argv(
+    QV4::Moth::Instr::instr_CallPossiblyDirectEval *self) {
+  return self->argv;
+}
+
+//  writes the data member int
+//      QV4::Moth::Instr::instr_CallPossiblyDirectEval::argv
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth5Instr28instr_CallPossiblyDirectEval4argv(
+    QV4::Moth::Instr::instr_CallPossiblyDirectEval *self,
+    int value) {
+  self->argv = value;
+}

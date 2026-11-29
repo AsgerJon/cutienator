@@ -161,3 +161,80 @@ void ritual_ZN13QQuickPathArc20xAxisRotationChangedEv(QQuickPathArc *self) {
 
 #endif  // QT_CONFIG(quick_path)
 #endif  // QT_CONFIG(quick_path)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_path)
+#if QT_CONFIG(quick_path)
+
+//  reads the data member qreal QQuickPathArc::_radiusX
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_13QQuickPathArc8_radiusX(QQuickPathArc *self) {
+  return self->_radiusX;
+}
+
+//  writes the data member qreal QQuickPathArc::_radiusX
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuickPathArc8_radiusX(QQuickPathArc *self, qreal value) {
+  self->_radiusX = value;
+}
+
+//  reads the data member qreal QQuickPathArc::_radiusY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_13QQuickPathArc8_radiusY(QQuickPathArc *self) {
+  return self->_radiusY;
+}
+
+//  writes the data member qreal QQuickPathArc::_radiusY
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuickPathArc8_radiusY(QQuickPathArc *self, qreal value) {
+  self->_radiusY = value;
+}
+
+//  reads the data member bool QQuickPathArc::_useLargeArc
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QQuickPathArc12_useLargeArc(QQuickPathArc *self) {
+  return self->_useLargeArc;
+}
+
+//  writes the data member bool QQuickPathArc::_useLargeArc
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuickPathArc12_useLargeArc(
+    QQuickPathArc *self,
+    bool value) {
+  self->_useLargeArc = value;
+}
+
+//  reads the data member ArcDirection QQuickPathArc::_direction
+extern "C" Q_DECL_EXPORT
+QQuickPathArc::ArcDirection ritual_get_13QQuickPathArc10_direction(
+    QQuickPathArc *self) {
+  return self->_direction;
+}
+
+//  writes the data member ArcDirection QQuickPathArc::_direction
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuickPathArc10_direction(
+    QQuickPathArc *self,
+    QQuickPathArc::ArcDirection value) {
+  self->_direction = value;
+}
+
+//  reads the data member qreal QQuickPathArc::_xAxisRotation
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_13QQuickPathArc14_xAxisRotation(QQuickPathArc *self) {
+  return self->_xAxisRotation;
+}
+
+//  writes the data member qreal QQuickPathArc::_xAxisRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuickPathArc14_xAxisRotation(
+    QQuickPathArc *self,
+    qreal value) {
+  self->_xAxisRotation = value;
+}
+
+#endif  // QT_CONFIG(quick_path)
+#endif  // QT_CONFIG(quick_path)

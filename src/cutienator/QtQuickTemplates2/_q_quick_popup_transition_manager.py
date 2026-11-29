@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -51,7 +53,9 @@ class QQuickPopupTransitionManager(QQuickTransitionManager):
   Every function of Qt's QQuickPopupTransitionManager that has a ritual and
   that Python can call so far, 3 names in all: 'transitionEnter',
   'transitionExit', 'finished'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickPopupTransitionManager that
+  Python can read are attributes, 1 in all: 'popup'; see the section
+  'NAMESPACE'.
 
   What to expect
   --------------
@@ -90,6 +94,12 @@ class QQuickPopupTransitionManager(QQuickTransitionManager):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPopupTransitionManager, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  popup = Field()
 
   #  Virtual Variables
 
@@ -97,9 +107,40 @@ class QQuickPopupTransitionManager(QQuickTransitionManager):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @popup.GET
+  def _getPopup(self) -> Optional[QQuickPopupPrivate]:
+    """
+    Reads Qt's data member 'QQuickPopupPrivate *
+    QQuickPopupTransitionManager::popup'.
+    """
+    #  reads the data member QQuickPopupPrivate *
+    #      QQuickPopupTransitionManager::popup
+    address = self.uglySide.call(
+        'ritual_get_28QQuickPopupTransitionManager5popup',
+    )
+    from . import QQuickPopupPrivate
+    return QQuickPopupPrivate._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @popup.SET
+  def _setPopup(self, value: QQuickPopupPrivate) -> None:
+    """
+    Writes Qt's data member 'QQuickPopupPrivate *
+    QQuickPopupTransitionManager::popup'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickPopupPrivate
+    if not isinstance(value, (QQuickPopupPrivate, NoneType)):
+      raise TypeException('popup', value, QQuickPopupPrivate, NoneType)
+    #  writes the data member QQuickPopupPrivate *
+    #      QQuickPopupTransitionManager::popup
+    self.uglySide.call(
+        'ritual_set_28QQuickPopupTransitionManager5popup',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

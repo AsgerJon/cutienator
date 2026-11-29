@@ -5,6 +5,42 @@
     "Edited by hand: see the ritual file."
   ],
   "sigils": {
-    "ritual_ZN28QQmlTypeLoaderConfiguredDataC1Ev": ["address"]
+    "ritual_ZN28QQmlTypeLoaderConfiguredDataC1Ev": ["address"],
+    "ritual_get_28QQmlTypeLoaderConfiguredData11importPaths": [
+      "address", "address"
+    ],
+    "ritual_set_28QQmlTypeLoaderConfiguredData11importPaths": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQmlTypeLoaderConfiguredData11pluginPaths": [
+      "address", "address"
+    ],
+    "ritual_set_28QQmlTypeLoaderConfiguredData11pluginPaths": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQmlTypeLoaderConfiguredData15urlInterceptors": [
+      "address", "address"
+    ],
+    "ritual_set_28QQmlTypeLoaderConfiguredData15urlInterceptors": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQmlTypeLoaderConfiguredData16diskCacheOptions": [
+      "int", "address"
+    ],
+    "ritual_set_28QQmlTypeLoaderConfiguredData16diskCacheOptions": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QQmlTypeLoaderConfiguredData11isDebugging": [
+      "bool", "address"
+    ],
+    "ritual_set_28QQmlTypeLoaderConfiguredData11isDebugging": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QQmlTypeLoaderConfiguredData11initialized": [
+      "bool", "address"
+    ],
+    "ritual_set_28QQmlTypeLoaderConfiguredData11initialized": [
+      "nothing", "address", "bool"
+    ]
   }
 }

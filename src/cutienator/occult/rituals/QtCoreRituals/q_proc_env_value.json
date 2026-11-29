@@ -11,6 +11,11 @@
     "ritual_ZNK13QProcEnvValueeqERKS_": ["bool", "address", "address"],
     "ritual_ZNK13QProcEnvValue5bytesEv": ["address", "address"],
     "ritual_ZNK13QProcEnvValue6stringEv": ["text", "address"],
-    "ritual_ZN13QProcEnvValueD1Ev": ["nothing", "address"]
+    "ritual_ZN13QProcEnvValueD1Ev": ["nothing", "address"],
+    "ritual_ZN13QProcEnvValueC1ERKS_": ["address", "address"],
+    "ritual_get_13QProcEnvValue9byteValue": ["address", "address"],
+    "ritual_set_13QProcEnvValue9byteValue": ["nothing", "address", "address"],
+    "ritual_get_13QProcEnvValue11stringValue": ["text", "address"],
+    "ritual_set_13QProcEnvValue11stringValue": ["nothing", "address", "text"]
   }
 }

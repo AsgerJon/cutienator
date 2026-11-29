@@ -30,3 +30,19 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN7CppQPenD1Ev(CppQPen *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  CppQPen::CppQPen()
+extern "C" Q_DECL_EXPORT
+CppQPen *ritual_ZN7CppQPenC1Ev() {
+  return new CppQPen();
+}
+
+//  CppQPen::CppQPen(const CppQPen &other)
+extern "C" Q_DECL_EXPORT
+CppQPen *ritual_ZN7CppQPenC1ERKS_(const CppQPen *other) {
+  return new CppQPen(*other);
+}

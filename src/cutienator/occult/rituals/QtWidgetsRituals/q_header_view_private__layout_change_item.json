@@ -7,6 +7,35 @@
   "sigils": {
     "ritual_ZN18QHeaderViewPrivate16LayoutChangeItemD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN18QHeaderViewPrivate16LayoutChangeItemC1Ev": ["address"],
+    "ritual_ZN18QHeaderViewPrivate16LayoutChangeItemC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_18QHeaderViewPrivate16LayoutChangeItem5index": [
+      "address", "address"
+    ],
+    "ritual_set_18QHeaderViewPrivate16LayoutChangeItem5index": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QHeaderViewPrivate16LayoutChangeItem7section": [
+      "address", "address"
+    ],
+    "ritual_set_18QHeaderViewPrivate16LayoutChangeItem7section": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QHeaderViewPrivate__LayoutChangeItem": ["address"],
+    "ritual_list_add_QHeaderViewPrivate__LayoutChangeItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QHeaderViewPrivate__LayoutChangeItem": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QHeaderViewPrivate__LayoutChangeItem": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QHeaderViewPrivate__LayoutChangeItem": [
+      "nothing", "address"
     ]
   }
 }

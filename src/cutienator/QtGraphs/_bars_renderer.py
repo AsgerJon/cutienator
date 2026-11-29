@@ -14,9 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import Qt
 from ..QtQuick import QQuickItem
 
@@ -60,7 +64,10 @@ class BarsRenderer(QQuickItem):
   'getSetSelectedColor', 'getSetBorderColor', 'getSetBorderWidth',
   'generateLabelText', 'positionLabelItem', 'onSingleTapped',
   'onDoubleTapped', 'onPressedChanged'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's BarsRenderer that Python can read are attributes, 5 in all:
+  'm_graph', 'm_tapHandler', 'm_currentHoverSeries', 'm_colorIndex',
+  'm_barMargin'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -127,9 +134,11 @@ class BarsRenderer(QQuickItem):
     What exists
     -----------
 
-    No function of Qt's BarsRenderer::BarSeriesData yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's BarsRenderer::BarSeriesData yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    BarsRenderer::BarSeriesData that Python can read are attributes, 8 in
+    all: 'rect', 'color', 'borderColor', 'label', 'labelColor', 'value',
+    'borderWidth', 'isSelected'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -174,6 +183,20 @@ class BarsRenderer(QQuickItem):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's BarsRenderer::BarSeriesData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    rect = Field()
+    color = Field()
+    borderColor = Field()
+    label = Field()
+    labelColor = Field()
+    value = Field()
+    borderWidth = Field()
+    isSelected = Field()
 
     #  Virtual Variables
 
@@ -181,9 +204,230 @@ class BarsRenderer(QQuickItem):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @rect.GET
+    def _getRect(self) -> QRectF:
+      """
+      Reads Qt's data member 'QRectF BarsRenderer::BarSeriesData::rect' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this BarsRenderer::BarSeriesData. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QRectF BarsRenderer::BarSeriesData::rect
+      address = self.uglySide.call(
+          'ritual_get_12BarsRenderer13BarSeriesData4rect',
+      )
+      from ..QtCore import QRectF
+      return QRectF._cuteInside(address, self)
+
+    @color.GET
+    def _getColor(self) -> QColor:
+      """
+      Reads Qt's data member 'QColor BarsRenderer::BarSeriesData::color' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this BarsRenderer::BarSeriesData. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QColor BarsRenderer::BarSeriesData::color
+      address = self.uglySide.call(
+          'ritual_get_12BarsRenderer13BarSeriesData5color',
+      )
+      from ..QtGui import QColor
+      return QColor._cuteInside(address, self)
+
+    @borderColor.GET
+    def _getBorderColor(self) -> QColor:
+      """
+      Reads Qt's data member 'QColor
+      BarsRenderer::BarSeriesData::borderColor' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      BarsRenderer::BarSeriesData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QColor
+      #      BarsRenderer::BarSeriesData::borderColor
+      address = self.uglySide.call(
+          'ritual_get_12BarsRenderer13BarSeriesData11borderColor',
+      )
+      from ..QtGui import QColor
+      return QColor._cuteInside(address, self)
+
+    @label.GET
+    def _getLabel(self) -> str:
+      """
+      Reads Qt's data member 'QString BarsRenderer::BarSeriesData::label'.
+      """
+      #  reads the data member QString BarsRenderer::BarSeriesData::label
+      return self.uglySide.call(
+          'ritual_get_12BarsRenderer13BarSeriesData5label',
+      )
+
+    @labelColor.GET
+    def _getLabelColor(self) -> QColor:
+      """
+      Reads Qt's data member 'QColor BarsRenderer::BarSeriesData::labelColor'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this BarsRenderer::BarSeriesData. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QColor BarsRenderer::BarSeriesData::labelColor
+      address = self.uglySide.call(
+          'ritual_get_12BarsRenderer13BarSeriesData10labelColor',
+      )
+      from ..QtGui import QColor
+      return QColor._cuteInside(address, self)
+
+    @value.GET
+    def _getValue(self) -> float:
+      """
+      Reads Qt's data member 'float BarsRenderer::BarSeriesData::value'.
+      """
+      #  reads the data member float BarsRenderer::BarSeriesData::value
+      return self.uglySide.call(
+          'ritual_get_12BarsRenderer13BarSeriesData5value',
+      )
+
+    @borderWidth.GET
+    def _getBorderWidth(self) -> float:
+      """
+      Reads Qt's data member 'float
+      BarsRenderer::BarSeriesData::borderWidth'.
+      """
+      #  reads the data member float BarsRenderer::BarSeriesData::borderWidth
+      return self.uglySide.call(
+          'ritual_get_12BarsRenderer13BarSeriesData11borderWidth',
+      )
+
+    @isSelected.GET
+    def _getIsSelected(self) -> bool:
+      """
+      Reads Qt's data member 'bool BarsRenderer::BarSeriesData::isSelected'.
+      """
+      #  reads the data member bool BarsRenderer::BarSeriesData::isSelected
+      return self.uglySide.call(
+          'ritual_get_12BarsRenderer13BarSeriesData10isSelected',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @rect.SET
+    def _setRect(self, value: QRectF) -> None:
+      """
+      Writes Qt's data member 'QRectF BarsRenderer::BarSeriesData::rect'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QRectF
+      if not isinstance(value, QRectF):
+        raise TypeException('rect', value, QRectF)
+      #  writes the data member QRectF BarsRenderer::BarSeriesData::rect
+      self.uglySide.call(
+          'ritual_set_12BarsRenderer13BarSeriesData4rect',
+          self._valueOf(value),
+      )
+
+    @color.SET
+    def _setColor(self, value: QColor) -> None:
+      """
+      Writes Qt's data member 'QColor BarsRenderer::BarSeriesData::color'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QColor
+      if not isinstance(value, QColor):
+        raise TypeException('color', value, QColor)
+      #  writes the data member QColor BarsRenderer::BarSeriesData::color
+      self.uglySide.call(
+          'ritual_set_12BarsRenderer13BarSeriesData5color',
+          self._valueOf(value),
+      )
+
+    @borderColor.SET
+    def _setBorderColor(self, value: QColor) -> None:
+      """
+      Writes Qt's data member 'QColor
+      BarsRenderer::BarSeriesData::borderColor'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QColor
+      if not isinstance(value, QColor):
+        raise TypeException('borderColor', value, QColor)
+      #  writes the data member QColor
+      #      BarsRenderer::BarSeriesData::borderColor
+      self.uglySide.call(
+          'ritual_set_12BarsRenderer13BarSeriesData11borderColor',
+          self._valueOf(value),
+      )
+
+    @label.SET
+    def _setLabel(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString BarsRenderer::BarSeriesData::label'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('label', value, str)
+      #  writes the data member QString BarsRenderer::BarSeriesData::label
+      self.uglySide.call(
+          'ritual_set_12BarsRenderer13BarSeriesData5label', value,
+      )
+
+    @labelColor.SET
+    def _setLabelColor(self, value: QColor) -> None:
+      """
+      Writes Qt's data member 'QColor
+      BarsRenderer::BarSeriesData::labelColor'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QColor
+      if not isinstance(value, QColor):
+        raise TypeException('labelColor', value, QColor)
+      #  writes the data member QColor
+      #      BarsRenderer::BarSeriesData::labelColor
+      self.uglySide.call(
+          'ritual_set_12BarsRenderer13BarSeriesData10labelColor',
+          self._valueOf(value),
+      )
+
+    @value.SET
+    def _setValue(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float BarsRenderer::BarSeriesData::value'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('value', value, int, float)
+      #  writes the data member float BarsRenderer::BarSeriesData::value
+      self.uglySide.call(
+          'ritual_set_12BarsRenderer13BarSeriesData5value', value,
+      )
+
+    @borderWidth.SET
+    def _setBorderWidth(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      BarsRenderer::BarSeriesData::borderWidth'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('borderWidth', value, int, float)
+      #  writes the data member float
+      #      BarsRenderer::BarSeriesData::borderWidth
+      self.uglySide.call(
+          'ritual_set_12BarsRenderer13BarSeriesData11borderWidth', value,
+      )
+
+    @isSelected.SET
+    def _setIsSelected(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool BarsRenderer::BarSeriesData::isSelected'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('isSelected', value, bool)
+      #  writes the data member bool BarsRenderer::BarSeriesData::isSelected
+      self.uglySide.call(
+          'ritual_set_12BarsRenderer13BarSeriesData10isSelected', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -193,9 +437,60 @@ class BarsRenderer(QQuickItem):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> BarSeriesData:
+      """
+      Gives a new BarsRenderer::BarSeriesData made by Qt's copy constructor:
+      a C++ BarsRenderer::BarSeriesData of its own, which Python owns,
+      holding what this one holds.
+      """
+      return BarsRenderer.BarSeriesData(self)
+
+    def __deepcopy__(self, memo: dict) -> BarSeriesData:
+      """As '__copy__': C++ copies a BarsRenderer::BarSeriesData whole."""
+      return BarsRenderer.BarSeriesData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'BarsRenderer::BarSeriesData::BarSeriesData()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/barsrenderer-barseriesdata.html#BarSeriesData
+      """
+      #  BarsRenderer::BarSeriesData::BarSeriesData()
+      self._noteCreation(BarsRenderer.BarSeriesData, lambda: Rituals.call(
+          'ritual_ZN12BarsRenderer13BarSeriesDataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: BarsRenderer.BarSeriesData) -> None:
+      """
+      Notes what was given, for Qt's
+      'BarsRenderer::BarSeriesData::BarSeriesData(const
+      BarsRenderer::BarSeriesData &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/barsrenderer-barseriesdata.html#BarSeriesData
+
+      Parameters
+      ----------
+
+      other : BarsRenderer.BarSeriesData
+        Passed on as a value: Qt reads the C++ BarsRenderer::BarSeriesData,
+        which stays Python's own.
+      """
+      #  BarsRenderer::BarSeriesData::BarSeriesData(const
+      #      BarsRenderer::BarSeriesData &other)
+      self._noteCreation(BarsRenderer.BarSeriesData, lambda: Rituals.call(
+          'ritual_ZN12BarsRenderer13BarSeriesDataC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -239,12 +534,70 @@ class BarsRenderer(QQuickItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's BarsRenderer, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_graph = Field()
+  m_tapHandler = Field()
+  m_currentHoverSeries = Field()
+  m_colorIndex = Field()
+  m_barMargin = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_graph.GET
+  def _getM_graph(self) -> Optional[QGraphsView]:
+    """
+    Reads Qt's data member 'QGraphsView * BarsRenderer::m_graph'.
+    """
+    #  reads the data member QGraphsView * BarsRenderer::m_graph
+    address = self.uglySide.call('ritual_get_12BarsRenderer7m_graph')
+    from . import QGraphsView
+    return QGraphsView._cuteAt(address)
+
+  @m_tapHandler.GET
+  def _getM_tapHandler(self) -> Optional[QQuickTapHandler]:
+    """
+    Reads Qt's data member 'QQuickTapHandler * BarsRenderer::m_tapHandler'.
+    """
+    #  reads the data member QQuickTapHandler * BarsRenderer::m_tapHandler
+    address = self.uglySide.call('ritual_get_12BarsRenderer12m_tapHandler')
+    from ..QtQuick import QQuickTapHandler
+    return QQuickTapHandler._cuteAt(address)
+
+  @m_currentHoverSeries.GET
+  def _getM_currentHoverSeries(self) -> Optional[QBarSeries]:
+    """
+    Reads Qt's data member 'QBarSeries * BarsRenderer::m_currentHoverSeries'.
+    """
+    #  reads the data member QBarSeries * BarsRenderer::m_currentHoverSeries
+    address = self.uglySide.call(
+        'ritual_get_12BarsRenderer20m_currentHoverSeries',
+    )
+    from . import QBarSeries
+    return QBarSeries._cuteAt(address)
+
+  @m_colorIndex.GET
+  def _getM_colorIndex(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype BarsRenderer::m_colorIndex'.
+    """
+    #  reads the data member qsizetype BarsRenderer::m_colorIndex
+    return self.uglySide.call('ritual_get_12BarsRenderer12m_colorIndex')
+
+  @m_barMargin.GET
+  def _getM_barMargin(self) -> float:
+    """
+    Reads Qt's data member 'float BarsRenderer::m_barMargin'.
+    """
+    #  reads the data member float BarsRenderer::m_barMargin
+    return self.uglySide.call('ritual_get_12BarsRenderer11m_barMargin')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -267,6 +620,73 @@ class BarsRenderer(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_graph.SET
+  def _setM_graph(self, value: QGraphsView) -> None:
+    """
+    Writes Qt's data member 'QGraphsView * BarsRenderer::m_graph'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QGraphsView
+    if not isinstance(value, (QGraphsView, NoneType)):
+      raise TypeException('m_graph', value, QGraphsView, NoneType)
+    #  writes the data member QGraphsView * BarsRenderer::m_graph
+    self.uglySide.call(
+        'ritual_set_12BarsRenderer7m_graph', self._addressOf(value),
+    )
+
+  @m_tapHandler.SET
+  def _setM_tapHandler(self, value: QQuickTapHandler) -> None:
+    """
+    Writes Qt's data member 'QQuickTapHandler * BarsRenderer::m_tapHandler'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickTapHandler
+    if not isinstance(value, (QQuickTapHandler, NoneType)):
+      raise TypeException('m_tapHandler', value, QQuickTapHandler, NoneType)
+    #  writes the data member QQuickTapHandler * BarsRenderer::m_tapHandler
+    self.uglySide.call(
+        'ritual_set_12BarsRenderer12m_tapHandler', self._addressOf(value),
+    )
+
+  @m_currentHoverSeries.SET
+  def _setM_currentHoverSeries(self, value: QBarSeries) -> None:
+    """
+    Writes Qt's data member 'QBarSeries *
+    BarsRenderer::m_currentHoverSeries'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QBarSeries
+    if not isinstance(value, (QBarSeries, NoneType)):
+      raise TypeException(
+          'm_currentHoverSeries', value, QBarSeries, NoneType)
+    #  writes the data member QBarSeries * BarsRenderer::m_currentHoverSeries
+    self.uglySide.call(
+        'ritual_set_12BarsRenderer20m_currentHoverSeries',
+        self._addressOf(value),
+    )
+
+  @m_colorIndex.SET
+  def _setM_colorIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype BarsRenderer::m_colorIndex'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_colorIndex', value, int)
+    #  writes the data member qsizetype BarsRenderer::m_colorIndex
+    self.uglySide.call('ritual_set_12BarsRenderer12m_colorIndex', value)
+
+  @m_barMargin.SET
+  def _setM_barMargin(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float BarsRenderer::m_barMargin'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_barMargin', value, int, float)
+    #  writes the data member float BarsRenderer::m_barMargin
+    self.uglySide.call('ritual_set_12BarsRenderer11m_barMargin', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -243,3 +243,52 @@ void ritual_own_ZN13DocumentModel8DoneData6acceptEPNS_11NodeVisitorE(
     DocumentModel::NodeVisitor *visitor) {
   self->DocumentModel::DoneData::accept(visitor);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString DocumentModel::DoneData::contents
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel8DoneData8contents(
+    DocumentModel::DoneData *self) {
+  return new QString(self->contents);
+}
+
+//  writes the data member QString DocumentModel::DoneData::contents
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel8DoneData8contents(
+    DocumentModel::DoneData *self,
+    const QString *value) {
+  self->contents = *value;
+}
+
+//  reads the data member QString DocumentModel::DoneData::expr
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel8DoneData4expr(
+    DocumentModel::DoneData *self) {
+  return new QString(self->expr);
+}
+
+//  writes the data member QString DocumentModel::DoneData::expr
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel8DoneData4expr(
+    DocumentModel::DoneData *self,
+    const QString *value) {
+  self->expr = *value;
+}
+
+//  reads the data member QList<Param *> DocumentModel::DoneData::params
+extern "C" Q_DECL_EXPORT
+QList<DocumentModel::Param *> *ritual_get_13DocumentModel8DoneData6params(
+    DocumentModel::DoneData *self) {
+  return &self->params;
+}
+
+//  writes the data member QList<Param *> DocumentModel::DoneData::params
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel8DoneData6params(
+    DocumentModel::DoneData *self,
+    const QList<DocumentModel::Param *> *value) {
+  self->params = *value;
+}

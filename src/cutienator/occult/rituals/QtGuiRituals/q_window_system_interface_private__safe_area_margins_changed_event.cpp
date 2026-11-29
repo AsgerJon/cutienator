@@ -22,3 +22,17 @@ void ritual_ZN29QWindowSystemInterfacePrivate27SafeAreaMarginsChangedEventD1Ev(
     QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent::SafeAreaMargi
+//      nsChangedEvent(const
+//      QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent &other)
+extern "C" Q_DECL_EXPORT
+QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent *ritual_ZN29QWindowSystemInterfacePrivate27SafeAreaMarginsChangedEventC1ERKS0_(
+    const QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent *other) {
+  return new QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent(
+      *other);
+}

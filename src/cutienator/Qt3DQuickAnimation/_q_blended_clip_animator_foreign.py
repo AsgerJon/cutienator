@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QBlendedClipAnimatorForeign(CuteMixin, metaclass=MetaCute):
@@ -31,8 +35,8 @@ class QBlendedClipAnimatorForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QBlendedClipAnimatorForeign yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QBlendedClipAnimatorForeign yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,7 +50,7 @@ class QBlendedClipAnimatorForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -103,9 +107,60 @@ class QBlendedClipAnimatorForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QBlendedClipAnimatorForeign:
+    """
+    Gives a new QBlendedClipAnimatorForeign made by Qt's copy constructor: a
+    C++ QBlendedClipAnimatorForeign of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QBlendedClipAnimatorForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QBlendedClipAnimatorForeign:
+    """As '__copy__': C++ copies a QBlendedClipAnimatorForeign whole."""
+    return QBlendedClipAnimatorForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QBlendedClipAnimatorForeign::QBlendedClipAnimatorForeign()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qblendedclipanimatorforeign.html
+    """
+    #  QBlendedClipAnimatorForeign::QBlendedClipAnimatorForeign()
+    self._noteCreation(QBlendedClipAnimatorForeign, lambda: Rituals.call(
+        'ritual_ZN27QBlendedClipAnimatorForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QBlendedClipAnimatorForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QBlendedClipAnimatorForeign::QBlendedClipAnimatorForeign(const
+    QBlendedClipAnimatorForeign &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qblendedclipanimatorforeign.html
+
+    Parameters
+    ----------
+
+    other : QBlendedClipAnimatorForeign
+      Passed on as a value: Qt reads the C++ QBlendedClipAnimatorForeign,
+      which stays Python's own.
+    """
+    #  QBlendedClipAnimatorForeign::QBlendedClipAnimatorForeign(const
+    #      QBlendedClipAnimatorForeign &other)
+    self._noteCreation(QBlendedClipAnimatorForeign, lambda: Rituals.call(
+        'ritual_ZN27QBlendedClipAnimatorForeignC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

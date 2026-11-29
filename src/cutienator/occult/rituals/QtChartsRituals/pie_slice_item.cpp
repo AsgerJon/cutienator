@@ -1230,3 +1230,122 @@ void ritual_own_ZN12PieSliceItem21mouseDoubleClickEventEP24QGraphicsSceneMouseEv
 }
 
 #endif  // QT_CONFIG(charts_pie_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_pie_chart)
+
+//  reads the data member PieSliceData PieSliceItem::m_data
+extern "C" Q_DECL_EXPORT
+PieSliceData *ritual_get_12PieSliceItem6m_data(PieSliceItem *self) {
+  return &self->m_data;
+}
+
+//  writes the data member PieSliceData PieSliceItem::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_12PieSliceItem6m_data(
+    PieSliceItem *self,
+    const PieSliceData *value) {
+  self->m_data = *value;
+}
+
+//  reads the data member QRectF PieSliceItem::m_boundingRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_12PieSliceItem14m_boundingRect(PieSliceItem *self) {
+  return &self->m_boundingRect;
+}
+
+//  writes the data member QRectF PieSliceItem::m_boundingRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_12PieSliceItem14m_boundingRect(
+    PieSliceItem *self,
+    const QRectF *value) {
+  self->m_boundingRect = *value;
+}
+
+//  reads the data member QPainterPath PieSliceItem::m_slicePath
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_12PieSliceItem11m_slicePath(PieSliceItem *self) {
+  return &self->m_slicePath;
+}
+
+//  writes the data member QPainterPath PieSliceItem::m_slicePath
+extern "C" Q_DECL_EXPORT
+void ritual_set_12PieSliceItem11m_slicePath(
+    PieSliceItem *self,
+    const QPainterPath *value) {
+  self->m_slicePath = *value;
+}
+
+//  reads the data member QPainterPath PieSliceItem::m_labelArmPath
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_12PieSliceItem14m_labelArmPath(PieSliceItem *self) {
+  return &self->m_labelArmPath;
+}
+
+//  writes the data member QPainterPath PieSliceItem::m_labelArmPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_12PieSliceItem14m_labelArmPath(
+    PieSliceItem *self,
+    const QPainterPath *value) {
+  self->m_labelArmPath = *value;
+}
+
+//  reads the data member QRectF PieSliceItem::m_labelTextRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_12PieSliceItem15m_labelTextRect(PieSliceItem *self) {
+  return &self->m_labelTextRect;
+}
+
+//  writes the data member QRectF PieSliceItem::m_labelTextRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_12PieSliceItem15m_labelTextRect(
+    PieSliceItem *self,
+    const QRectF *value) {
+  self->m_labelTextRect = *value;
+}
+
+//  reads the data member bool PieSliceItem::m_hovered
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12PieSliceItem9m_hovered(PieSliceItem *self) {
+  return self->m_hovered;
+}
+
+//  writes the data member bool PieSliceItem::m_hovered
+extern "C" Q_DECL_EXPORT
+void ritual_set_12PieSliceItem9m_hovered(PieSliceItem *self, bool value) {
+  self->m_hovered = value;
+}
+
+//  reads the data member QGraphicsTextItem * PieSliceItem::m_labelItem
+extern "C" Q_DECL_EXPORT
+QGraphicsTextItem *ritual_get_12PieSliceItem11m_labelItem(
+    PieSliceItem *self) {
+  return self->m_labelItem;
+}
+
+//  writes the data member QGraphicsTextItem * PieSliceItem::m_labelItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_12PieSliceItem11m_labelItem(
+    PieSliceItem *self,
+    QGraphicsTextItem *value) {
+  self->m_labelItem = value;
+}
+
+//  reads the data member bool PieSliceItem::m_mousePressed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12PieSliceItem14m_mousePressed(PieSliceItem *self) {
+  return self->m_mousePressed;
+}
+
+//  writes the data member bool PieSliceItem::m_mousePressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_12PieSliceItem14m_mousePressed(
+    PieSliceItem *self,
+    bool value) {
+  self->m_mousePressed = value;
+}
+
+#endif  // QT_CONFIG(charts_pie_chart)

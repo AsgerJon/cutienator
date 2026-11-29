@@ -31,6 +31,49 @@
     "ritual_take_QSqlResultPrivate": ["bool", "address", "chars", "address"],
     "ritual_own_ZNK17QSqlResultPrivate11fieldSerialEx": [
       "text", "address", "long long"
+    ],
+    "ritual_ZN17QSqlResultPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_17QSqlResultPrivate5q_ptr": ["address", "address"],
+    "ritual_set_17QSqlResultPrivate5q_ptr": ["nothing", "address", "address"],
+    "ritual_get_17QSqlResultPrivate3sql": ["text", "address"],
+    "ritual_set_17QSqlResultPrivate3sql": ["nothing", "address", "text"],
+    "ritual_get_17QSqlResultPrivate5error": ["address", "address"],
+    "ritual_set_17QSqlResultPrivate5error": ["nothing", "address", "address"],
+    "ritual_get_17QSqlResultPrivate13executedQuery": ["text", "address"],
+    "ritual_set_17QSqlResultPrivate13executedQuery": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QSqlResultPrivate6values": ["address", "address"],
+    "ritual_set_17QSqlResultPrivate6values": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSqlResultPrivate7holders": ["address", "address"],
+    "ritual_set_17QSqlResultPrivate7holders": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSqlResultPrivate5binds": ["int", "address"],
+    "ritual_set_17QSqlResultPrivate5binds": ["nothing", "address", "int"],
+    "ritual_get_17QSqlResultPrivate15precisionPolicy": ["int", "address"],
+    "ritual_set_17QSqlResultPrivate15precisionPolicy": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QSqlResultPrivate3idx": ["int", "address"],
+    "ritual_set_17QSqlResultPrivate3idx": ["nothing", "address", "int"],
+    "ritual_get_17QSqlResultPrivate9bindCount": ["int", "address"],
+    "ritual_set_17QSqlResultPrivate9bindCount": ["nothing", "address", "int"],
+    "ritual_get_17QSqlResultPrivate6active": ["bool", "address"],
+    "ritual_set_17QSqlResultPrivate6active": ["nothing", "address", "bool"],
+    "ritual_get_17QSqlResultPrivate5isSel": ["bool", "address"],
+    "ritual_set_17QSqlResultPrivate5isSel": ["nothing", "address", "bool"],
+    "ritual_get_17QSqlResultPrivate11forwardOnly": ["bool", "address"],
+    "ritual_set_17QSqlResultPrivate11forwardOnly": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QSqlResultPrivate24positionalBindingEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_17QSqlResultPrivate24positionalBindingEnabled": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -57,9 +59,10 @@ class QBezier(CuteMixin, metaclass=MetaCute):
   'addToPolygon', 'bounds', 'length', 'addIfClose', 'tAtLength',
   'stationaryYPoints', 'tForY', 'pt1', 'pt2', 'pt3', 'pt4', 'mapBy',
   'midPoint', 'midTangent', 'startTangent', 'endTangent',
-  'parameterSplitLeft', 'shifted', 'bezierOnInterval', 'getSubRange'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  'parameterSplitLeft', 'shifted', 'bezierOnInterval', 'getSubRange'. It can
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QBezier that Python can read are attributes, 8 in all: 'x1', 'y1', 'x2',
+  'y2', 'x3', 'y3', 'x4', 'y4'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -212,12 +215,89 @@ class QBezier(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBezier, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  x1 = Field()
+  y1 = Field()
+  x2 = Field()
+  y2 = Field()
+  x3 = Field()
+  y3 = Field()
+  x4 = Field()
+  y4 = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @x1.GET
+  def _getX1(self) -> float:
+    """
+    Reads Qt's data member 'qreal QBezier::x1'.
+    """
+    #  reads the data member qreal QBezier::x1
+    return self.uglySide.call('ritual_get_7QBezier2x1')
+
+  @y1.GET
+  def _getY1(self) -> float:
+    """
+    Reads Qt's data member 'qreal QBezier::y1'.
+    """
+    #  reads the data member qreal QBezier::y1
+    return self.uglySide.call('ritual_get_7QBezier2y1')
+
+  @x2.GET
+  def _getX2(self) -> float:
+    """
+    Reads Qt's data member 'qreal QBezier::x2'.
+    """
+    #  reads the data member qreal QBezier::x2
+    return self.uglySide.call('ritual_get_7QBezier2x2')
+
+  @y2.GET
+  def _getY2(self) -> float:
+    """
+    Reads Qt's data member 'qreal QBezier::y2'.
+    """
+    #  reads the data member qreal QBezier::y2
+    return self.uglySide.call('ritual_get_7QBezier2y2')
+
+  @x3.GET
+  def _getX3(self) -> float:
+    """
+    Reads Qt's data member 'qreal QBezier::x3'.
+    """
+    #  reads the data member qreal QBezier::x3
+    return self.uglySide.call('ritual_get_7QBezier2x3')
+
+  @y3.GET
+  def _getY3(self) -> float:
+    """
+    Reads Qt's data member 'qreal QBezier::y3'.
+    """
+    #  reads the data member qreal QBezier::y3
+    return self.uglySide.call('ritual_get_7QBezier2y3')
+
+  @x4.GET
+  def _getX4(self) -> float:
+    """
+    Reads Qt's data member 'qreal QBezier::x4'.
+    """
+    #  reads the data member qreal QBezier::x4
+    return self.uglySide.call('ritual_get_7QBezier2x4')
+
+  @y4.GET
+  def _getY4(self) -> float:
+    """
+    Reads Qt's data member 'qreal QBezier::y4'.
+    """
+    #  reads the data member qreal QBezier::y4
+    return self.uglySide.call('ritual_get_7QBezier2y4')
 
   @overload(float)
   def pointAt(self, t: float) -> QPointF:
@@ -712,6 +792,94 @@ class QBezier(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @x1.SET
+  def _setX1(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QBezier::x1'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('x1', value, int, float)
+    #  writes the data member qreal QBezier::x1
+    self.uglySide.call('ritual_set_7QBezier2x1', value)
+
+  @y1.SET
+  def _setY1(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QBezier::y1'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('y1', value, int, float)
+    #  writes the data member qreal QBezier::y1
+    self.uglySide.call('ritual_set_7QBezier2y1', value)
+
+  @x2.SET
+  def _setX2(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QBezier::x2'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('x2', value, int, float)
+    #  writes the data member qreal QBezier::x2
+    self.uglySide.call('ritual_set_7QBezier2x2', value)
+
+  @y2.SET
+  def _setY2(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QBezier::y2'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('y2', value, int, float)
+    #  writes the data member qreal QBezier::y2
+    self.uglySide.call('ritual_set_7QBezier2y2', value)
+
+  @x3.SET
+  def _setX3(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QBezier::x3'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('x3', value, int, float)
+    #  writes the data member qreal QBezier::x3
+    self.uglySide.call('ritual_set_7QBezier2x3', value)
+
+  @y3.SET
+  def _setY3(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QBezier::y3'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('y3', value, int, float)
+    #  writes the data member qreal QBezier::y3
+    self.uglySide.call('ritual_set_7QBezier2y3', value)
+
+  @x4.SET
+  def _setX4(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QBezier::x4'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('x4', value, int, float)
+    #  writes the data member qreal QBezier::x4
+    self.uglySide.call('ritual_set_7QBezier2x4', value)
+
+  @y4.SET
+  def _setY4(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QBezier::y4'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('y4', value, int, float)
+    #  writes the data member qreal QBezier::y4
+    self.uglySide.call('ritual_set_7QBezier2y4', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -720,9 +888,53 @@ class QBezier(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QBezier:
+    """
+    Gives a new QBezier made by Qt's copy constructor: a C++ QBezier of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QBezier(self)
+
+  def __deepcopy__(self, memo: dict) -> QBezier:
+    """As '__copy__': C++ copies a QBezier whole."""
+    return QBezier(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QBezier::QBezier()', which is called at
+    the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbezier.html#QBezier
+    """
+    #  QBezier::QBezier()
+    self._noteCreation(QBezier, lambda: Rituals.call(
+        'ritual_ZN7QBezierC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QBezier) -> None:
+    """
+    Notes what was given, for Qt's 'QBezier::QBezier(const QBezier &other)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbezier.html#QBezier
+
+    Parameters
+    ----------
+
+    other : QBezier
+      Passed on as a value: Qt reads the C++ QBezier, which stays Python's
+      own.
+    """
+    #  QBezier::QBezier(const QBezier &other)
+    self._noteCreation(QBezier, lambda: Rituals.call(
+        'ritual_ZN7QBezierC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

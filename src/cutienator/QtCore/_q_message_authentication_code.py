@@ -82,6 +82,9 @@ class QMessageAuthenticationCode(CuteMixin, metaclass=MetaCute):
     QByteArrayView> message, QByteArrayView key,
     QCryptographicHash::Algorithm method)': takes a type Python has no way to
     hand over yet.
+  - Qt's 'reads the data member QMessageAuthenticationCodePrivate *
+    QMessageAuthenticationCode::d': gives
+    'QMessageAuthenticationCodePrivate', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -341,9 +344,8 @@ class QMessageAuthenticationCode(CuteMixin, metaclass=MetaCute):
     #  void QMessageAuthenticationCode::reset()
     self.uglySide.call('ritual_ZN26QMessageAuthenticationCode5resetEv')
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def addData(self, data: Optional[str], length: int) -> None:
+  @overload(bytes)
+  def addData(self, data: bytes) -> None:
     """
     Calls Qt's 'void QMessageAuthenticationCode::addData(const char *data,
     qsizetype length)'.
@@ -354,17 +356,15 @@ class QMessageAuthenticationCode(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    length : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  void QMessageAuthenticationCode::addData(const char *data, qsizetype
     #      length)
     self.uglySide.call(
         'ritual_ZN26QMessageAuthenticationCode7addDataEPKcx',
-        self._bytesOf(data), length,
+        data, len(data),
     )
 
   @overload(QByteArrayView)

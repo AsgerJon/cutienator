@@ -17,6 +17,18 @@
     ],
     "ritual_own_ZN10Qt3DRender6Render23ExpandBoundingVolumeJob3runEv": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render23ExpandBoundingVolumeJob6m_node": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render23ExpandBoundingVolumeJob6m_node": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render23ExpandBoundingVolumeJob9m_manager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render23ExpandBoundingVolumeJob9m_manager": [
+      "nothing", "address", "address"
     ]
   }
 }

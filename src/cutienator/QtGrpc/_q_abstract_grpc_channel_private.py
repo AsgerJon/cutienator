@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,7 +48,9 @@ class QAbstractGrpcChannelPrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QAbstractGrpcChannelPrivate that has a ritual and
   that Python can call so far, 1 name in all: 'get'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QAbstractGrpcChannelPrivate that Python can read are attributes, 1 in all:
+  'channelOptions'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,6 +59,9 @@ class QAbstractGrpcChannelPrivate(CuteMixin, metaclass=MetaCute):
     *QAbstractGrpcChannelPrivate::get(QAbstractGrpcChannel *ch)': takes in
     Python what 'const QAbstractGrpcChannelPrivate
     *QAbstractGrpcChannelPrivate::get(const QAbstractGrpcChannel *ch)' takes.
+  - Qt's 'reads the data member const Qt::HANDLE
+    QAbstractGrpcChannelPrivate::threadId': gives 'void', which has no cute
+    class yet.
 
   What to expect
   --------------
@@ -122,6 +129,12 @@ class QAbstractGrpcChannelPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractGrpcChannelPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  channelOptions = Field()
 
   #  Virtual Variables
 
@@ -129,9 +142,42 @@ class QAbstractGrpcChannelPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @channelOptions.GET
+  def _getChannelOptions(self) -> QGrpcChannelOptions:
+    """
+    Reads Qt's data member 'QGrpcChannelOptions
+    QAbstractGrpcChannelPrivate::channelOptions' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QAbstractGrpcChannelPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QGrpcChannelOptions
+    #      QAbstractGrpcChannelPrivate::channelOptions
+    address = self.uglySide.call(
+        'ritual_get_27QAbstractGrpcChannelPrivate14channelOptions',
+    )
+    from . import QGrpcChannelOptions
+    return QGrpcChannelOptions._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @channelOptions.SET
+  def _setChannelOptions(self, value: QGrpcChannelOptions) -> None:
+    """
+    Writes Qt's data member 'QGrpcChannelOptions
+    QAbstractGrpcChannelPrivate::channelOptions'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QGrpcChannelOptions
+    if not isinstance(value, QGrpcChannelOptions):
+      raise TypeException('channelOptions', value, QGrpcChannelOptions)
+    #  writes the data member QGrpcChannelOptions
+    #      QAbstractGrpcChannelPrivate::channelOptions
+    self.uglySide.call(
+        'ritual_set_27QAbstractGrpcChannelPrivate14channelOptions',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

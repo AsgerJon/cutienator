@@ -78,6 +78,59 @@
       "nothing", "address", "float"
     ],
     "ritual_ZN11QSGGeometry17indexDataAsUShortEv": ["address", "address"],
-    "ritual_ZN11QSGGeometry15indexDataAsUIntEv": ["address", "address"]
+    "ritual_ZN11QSGGeometry15indexDataAsUIntEv": ["address", "address"],
+    "ritual_get_11QSGGeometry14m_drawing_mode": ["int", "address"],
+    "ritual_set_11QSGGeometry14m_drawing_mode": ["nothing", "address", "int"],
+    "ritual_get_11QSGGeometry14m_vertex_count": ["int", "address"],
+    "ritual_set_11QSGGeometry14m_vertex_count": ["nothing", "address", "int"],
+    "ritual_get_11QSGGeometry13m_index_count": ["int", "address"],
+    "ritual_set_11QSGGeometry13m_index_count": ["nothing", "address", "int"],
+    "ritual_get_11QSGGeometry12m_index_type": ["int", "address"],
+    "ritual_set_11QSGGeometry12m_index_type": ["nothing", "address", "int"],
+    "ritual_get_11QSGGeometry12m_attributes": ["address", "address"],
+    "ritual_get_11QSGGeometry6m_data": ["address", "address"],
+    "ritual_set_11QSGGeometry6m_data": ["nothing", "address", "address"],
+    "ritual_get_11QSGGeometry19m_index_data_offset": ["int", "address"],
+    "ritual_set_11QSGGeometry19m_index_data_offset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QSGGeometry13m_server_data": ["address", "address"],
+    "ritual_set_11QSGGeometry13m_server_data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QSGGeometry11m_owns_data": ["unsigned int", "address"],
+    "ritual_set_11QSGGeometry11m_owns_data": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QSGGeometry21m_index_usage_pattern": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_11QSGGeometry21m_index_usage_pattern": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QSGGeometry22m_vertex_usage_pattern": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_11QSGGeometry22m_vertex_usage_pattern": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QSGGeometry18m_dirty_index_data": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_11QSGGeometry18m_dirty_index_data": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QSGGeometry19m_dirty_vertex_data": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_11QSGGeometry19m_dirty_vertex_data": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QSGGeometry15m_reserved_bits": ["unsigned int", "address"],
+    "ritual_set_11QSGGeometry15m_reserved_bits": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QSGGeometry12m_line_width": ["float", "address"],
+    "ritual_set_11QSGGeometry12m_line_width": ["nothing", "address", "float"]
   }
 }

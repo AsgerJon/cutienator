@@ -4,6 +4,12 @@
     "QtCore/qpropertyprivate.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN9QtPrivate21BindingFunctionVTableD1Ev": ["nothing", "address"]
+    "ritual_ZN9QtPrivate21BindingFunctionVTableD1Ev": ["nothing", "address"],
+    "ritual_ZN9QtPrivate21BindingFunctionVTableC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_9QtPrivate21BindingFunctionVTable4size": [
+      "long long", "address"
+    ]
   }
 }

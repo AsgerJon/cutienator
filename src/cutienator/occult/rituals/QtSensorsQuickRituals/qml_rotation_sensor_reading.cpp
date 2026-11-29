@@ -392,3 +392,24 @@ void ritual_drop_QmlRotationSensorReading__QBindable_qreal(
     QBindable<qreal> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRotationSensor *
+//      QmlRotationSensorReading::m_sensor
+extern "C" Q_DECL_EXPORT
+QRotationSensor *ritual_get_24QmlRotationSensorReading8m_sensor(
+    QmlRotationSensorReading *self) {
+  return self->m_sensor;
+}
+
+//  writes the data member QRotationSensor *
+//      QmlRotationSensorReading::m_sensor
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QmlRotationSensorReading8m_sensor(
+    QmlRotationSensorReading *self,
+    QRotationSensor *value) {
+  self->m_sensor = value;
+}

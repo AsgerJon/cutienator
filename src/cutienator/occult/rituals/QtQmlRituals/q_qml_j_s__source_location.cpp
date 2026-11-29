@@ -141,3 +141,115 @@ void ritual_drop_QQmlJS_SourceLocation__std_pair_quint32_quint32(
     std::pair<quint32, quint32> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QQmlJS::SourceLocation::SourceLocation(const QQmlJS::SourceLocation
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_ZN6QQmlJS14SourceLocationC1ERKS0_(
+    const QQmlJS::SourceLocation *other) {
+  return new QQmlJS::SourceLocation(*other);
+}
+
+//  reads the data member quint32 QQmlJS::SourceLocation::offset
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_6QQmlJS14SourceLocation6offset(
+    QQmlJS::SourceLocation *self) {
+  return self->offset;
+}
+
+//  writes the data member quint32 QQmlJS::SourceLocation::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS14SourceLocation6offset(
+    QQmlJS::SourceLocation *self,
+    quint32 value) {
+  self->offset = value;
+}
+
+//  reads the data member quint32 QQmlJS::SourceLocation::length
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_6QQmlJS14SourceLocation6length(
+    QQmlJS::SourceLocation *self) {
+  return self->length;
+}
+
+//  writes the data member quint32 QQmlJS::SourceLocation::length
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS14SourceLocation6length(
+    QQmlJS::SourceLocation *self,
+    quint32 value) {
+  self->length = value;
+}
+
+//  reads the data member quint32 QQmlJS::SourceLocation::startLine
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_6QQmlJS14SourceLocation9startLine(
+    QQmlJS::SourceLocation *self) {
+  return self->startLine;
+}
+
+//  writes the data member quint32 QQmlJS::SourceLocation::startLine
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS14SourceLocation9startLine(
+    QQmlJS::SourceLocation *self,
+    quint32 value) {
+  self->startLine = value;
+}
+
+//  reads the data member quint32 QQmlJS::SourceLocation::startColumn
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_6QQmlJS14SourceLocation11startColumn(
+    QQmlJS::SourceLocation *self) {
+  return self->startColumn;
+}
+
+//  writes the data member quint32 QQmlJS::SourceLocation::startColumn
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS14SourceLocation11startColumn(
+    QQmlJS::SourceLocation *self,
+    quint32 value) {
+  self->startColumn = value;
+}
+
+//  QList<QQmlJS::SourceLocation>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlJS::SourceLocation> *ritual_list_make_QQmlJS__SourceLocation() {
+  return new QList<QQmlJS::SourceLocation>();
+}
+
+//  void QList<QQmlJS::SourceLocation>::append(const QQmlJS::SourceLocation
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlJS__SourceLocation(
+    QList<QQmlJS::SourceLocation> *self,
+    const QQmlJS::SourceLocation *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQmlJS::SourceLocation>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlJS__SourceLocation(
+    const QList<QQmlJS::SourceLocation> *self) {
+  return self->size();
+}
+
+//  const QQmlJS::SourceLocation &QList<QQmlJS::SourceLocation>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_list_at_QQmlJS__SourceLocation(
+    const QList<QQmlJS::SourceLocation> *self,
+    long long index) {
+  return new QQmlJS::SourceLocation(self->at(index));
+}
+
+//  QList<QQmlJS::SourceLocation>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlJS__SourceLocation(
+    QList<QQmlJS::SourceLocation> *self) {
+  delete self;
+}

@@ -284,3 +284,46 @@ void ritual_ZN27QQmlDMAbstractItemModelData8setValueEiRK8QVariant(
 }
 
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_delegate_model)
+#include <QtCore/qlist.h>
+
+//  reads the data member VDMAbstractItemModelDataType *
+//      QQmlDMAbstractItemModelData::m_type
+extern "C" Q_DECL_EXPORT
+VDMAbstractItemModelDataType *ritual_get_27QQmlDMAbstractItemModelData6m_type(
+    QQmlDMAbstractItemModelData *self) {
+  return self->m_type;
+}
+
+//  writes the data member VDMAbstractItemModelDataType *
+//      QQmlDMAbstractItemModelData::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQmlDMAbstractItemModelData6m_type(
+    QQmlDMAbstractItemModelData *self,
+    VDMAbstractItemModelDataType *value) {
+  self->m_type = value;
+}
+
+//  reads the data member QList<QVariant>
+//      QQmlDMAbstractItemModelData::m_cachedData
+extern "C" Q_DECL_EXPORT
+QList<QVariant> *ritual_get_27QQmlDMAbstractItemModelData12m_cachedData(
+    QQmlDMAbstractItemModelData *self) {
+  return &self->m_cachedData;
+}
+
+//  writes the data member QList<QVariant>
+//      QQmlDMAbstractItemModelData::m_cachedData
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQmlDMAbstractItemModelData12m_cachedData(
+    QQmlDMAbstractItemModelData *self,
+    const QList<QVariant> *value) {
+  self->m_cachedData = *value;
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)

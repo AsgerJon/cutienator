@@ -761,3 +761,62 @@ bool ritual_take_QGraphAnimation(
 }
 
 #endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))
+#include <QtCore/qlist.h>
+
+//  reads the data member AnimationState QGraphAnimation::m_animating
+extern "C" Q_DECL_EXPORT
+QGraphAnimation::AnimationState ritual_get_15QGraphAnimation11m_animating(
+    QGraphAnimation *self) {
+  return self->m_animating;
+}
+
+//  writes the data member AnimationState QGraphAnimation::m_animating
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QGraphAnimation11m_animating(
+    QGraphAnimation *self,
+    QGraphAnimation::AnimationState value) {
+  self->m_animating = value;
+}
+
+//  QList<QGraphAnimation *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QGraphAnimation *> *ritual_list_make_QGraphAnimation_ptr() {
+  return new QList<QGraphAnimation *>();
+}
+
+//  void QList<QGraphAnimation *>::append(const QGraphAnimation * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QGraphAnimation_ptr(
+    QList<QGraphAnimation *> *self,
+    QGraphAnimation *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QGraphAnimation *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QGraphAnimation_ptr(
+    const QList<QGraphAnimation *> *self) {
+  return self->size();
+}
+
+//  const QGraphAnimation * &QList<QGraphAnimation *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QGraphAnimation *ritual_list_at_QGraphAnimation_ptr(
+    const QList<QGraphAnimation *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QGraphAnimation *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QGraphAnimation_ptr(QList<QGraphAnimation *> *self) {
+  delete self;
+}
+
+#endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))

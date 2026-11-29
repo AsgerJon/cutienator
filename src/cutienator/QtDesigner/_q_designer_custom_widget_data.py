@@ -288,6 +288,18 @@ class QDesignerCustomWidgetData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDesignerCustomWidgetData:
+    """
+    Gives a new QDesignerCustomWidgetData made by Qt's copy constructor: a
+    C++ QDesignerCustomWidgetData of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QDesignerCustomWidgetData(self)
+
+  def __deepcopy__(self, memo: dict) -> QDesignerCustomWidgetData:
+    """As '__copy__': C++ copies a QDesignerCustomWidgetData whole."""
+    return QDesignerCustomWidgetData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

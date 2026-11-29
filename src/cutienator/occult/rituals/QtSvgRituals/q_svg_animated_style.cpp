@@ -70,3 +70,61 @@ void ritual_ZN17QSvgAnimatedStyle10applyStyleEP8QPainterR15QSvgExtraStatesRK14QS
     const QSvgStyleState *currentStyle) {
   self->applyStyle(p, *states, *currentStyle);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qtransform.h>
+
+//  QSvgAnimatedStyle::QSvgAnimatedStyle(const QSvgAnimatedStyle &other)
+extern "C" Q_DECL_EXPORT
+QSvgAnimatedStyle *ritual_ZN17QSvgAnimatedStyleC1ERKS_(
+    const QSvgAnimatedStyle *other) {
+  return new QSvgAnimatedStyle(*other);
+}
+
+//  reads the data member QTransform QSvgAnimatedStyle::m_worldTransform
+extern "C" Q_DECL_EXPORT
+QTransform *ritual_get_17QSvgAnimatedStyle16m_worldTransform(
+    QSvgAnimatedStyle *self) {
+  return &self->m_worldTransform;
+}
+
+//  writes the data member QTransform QSvgAnimatedStyle::m_worldTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSvgAnimatedStyle16m_worldTransform(
+    QSvgAnimatedStyle *self,
+    const QTransform *value) {
+  self->m_worldTransform = *value;
+}
+
+//  reads the data member QTransform QSvgAnimatedStyle::m_transformToNode
+extern "C" Q_DECL_EXPORT
+QTransform *ritual_get_17QSvgAnimatedStyle17m_transformToNode(
+    QSvgAnimatedStyle *self) {
+  return &self->m_transformToNode;
+}
+
+//  writes the data member QTransform QSvgAnimatedStyle::m_transformToNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSvgAnimatedStyle17m_transformToNode(
+    QSvgAnimatedStyle *self,
+    const QTransform *value) {
+  self->m_transformToNode = *value;
+}
+
+//  reads the data member QSvgStyleState QSvgAnimatedStyle::m_static
+extern "C" Q_DECL_EXPORT
+QSvgStyleState *ritual_get_17QSvgAnimatedStyle8m_static(
+    QSvgAnimatedStyle *self) {
+  return &self->m_static;
+}
+
+//  writes the data member QSvgStyleState QSvgAnimatedStyle::m_static
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSvgAnimatedStyle8m_static(
+    QSvgAnimatedStyle *self,
+    const QSvgStyleState *value) {
+  self->m_static = *value;
+}

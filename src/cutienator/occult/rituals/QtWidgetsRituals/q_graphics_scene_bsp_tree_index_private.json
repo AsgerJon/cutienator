@@ -31,6 +31,84 @@
     ],
     "ritual_ZN33QGraphicsSceneBspTreeIndexPrivate9sortItemsEP5QListIP13QGraphicsItemEN2Qt9SortOrderEbb": [
       "nothing", "address", "int", "bool", "bool"
+    ],
+    "ritual_get_33QGraphicsSceneBspTreeIndexPrivate3bsp": [
+      "address", "address"
+    ],
+    "ritual_set_33QGraphicsSceneBspTreeIndexPrivate3bsp": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QGraphicsSceneBspTreeIndexPrivate9sceneRect": [
+      "address", "address"
+    ],
+    "ritual_set_33QGraphicsSceneBspTreeIndexPrivate9sceneRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QGraphicsSceneBspTreeIndexPrivate12bspTreeDepth": [
+      "int", "address"
+    ],
+    "ritual_set_33QGraphicsSceneBspTreeIndexPrivate12bspTreeDepth": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_33QGraphicsSceneBspTreeIndexPrivate17restartIndexTimer": [
+      "bool", "address"
+    ],
+    "ritual_set_33QGraphicsSceneBspTreeIndexPrivate17restartIndexTimer": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_33QGraphicsSceneBspTreeIndexPrivate15regenerateIndex": [
+      "bool", "address"
+    ],
+    "ritual_set_33QGraphicsSceneBspTreeIndexPrivate15regenerateIndex": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_33QGraphicsSceneBspTreeIndexPrivate13lastItemCount": [
+      "int", "address"
+    ],
+    "ritual_set_33QGraphicsSceneBspTreeIndexPrivate13lastItemCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_33QGraphicsSceneBspTreeIndexPrivate12indexedItems": [
+      "address", "address"
+    ],
+    "ritual_set_33QGraphicsSceneBspTreeIndexPrivate12indexedItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QGraphicsSceneBspTreeIndexPrivate14unindexedItems": [
+      "address", "address"
+    ],
+    "ritual_set_33QGraphicsSceneBspTreeIndexPrivate14unindexedItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QGraphicsSceneBspTreeIndexPrivate20untransformableItems": [
+      "address", "address"
+    ],
+    "ritual_set_33QGraphicsSceneBspTreeIndexPrivate20untransformableItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QGraphicsSceneBspTreeIndexPrivate15freeItemIndexes": [
+      "address", "address"
+    ],
+    "ritual_set_33QGraphicsSceneBspTreeIndexPrivate15freeItemIndexes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QGraphicsSceneBspTreeIndexPrivate12purgePending": [
+      "bool", "address"
+    ],
+    "ritual_set_33QGraphicsSceneBspTreeIndexPrivate12purgePending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_33QGraphicsSceneBspTreeIndexPrivate16sortCacheEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_33QGraphicsSceneBspTreeIndexPrivate16sortCacheEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_33QGraphicsSceneBspTreeIndexPrivate17updatingSortCache": [
+      "bool", "address"
+    ],
+    "ritual_set_33QGraphicsSceneBspTreeIndexPrivate17updatingSortCache": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -11,6 +11,7 @@
     "ritual_ZN14QScreenPrivate24updatePrimaryOrientationEv": [
       "nothing", "address"
     ],
-    "ritual_cast_QScreenPrivate_QScreenData": ["address", "address"]
+    "ritual_cast_QScreenPrivate_QScreenData": ["address", "address"],
+    "ritual_ZN14QScreenPrivateC1Ev": ["address"]
   }
 }

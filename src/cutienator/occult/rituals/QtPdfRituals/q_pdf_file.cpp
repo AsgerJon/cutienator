@@ -47,3 +47,19 @@ extern "C" Q_DECL_EXPORT
 QPdfDocument *ritual_ZN8QPdfFile8documentEv(QPdfFile *self) {
   return self->document();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPdfDocument * QPdfFile::m_document
+extern "C" Q_DECL_EXPORT
+QPdfDocument *ritual_get_8QPdfFile10m_document(QPdfFile *self) {
+  return self->m_document;
+}
+
+//  writes the data member QPdfDocument * QPdfFile::m_document
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QPdfFile10m_document(QPdfFile *self, QPdfDocument *value) {
+  self->m_document = value;
+}

@@ -14,25 +14,27 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import QQuickControlPrivate
+from ..QtCore import Qt
+from . import QQuickControlPrivate, QQuickScrollBar
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QPointF
   from ..QtQuick import QQuickItem
-  from . import QQuickScrollBar
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QPointF = WAIT['QPointF']
   QQuickItem = WAIT['QQuickItem']
-  QQuickScrollBar = WAIT['QQuickScrollBar']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -56,9 +58,13 @@ class QQuickScrollBarPrivate(QQuickControlPrivate):
   'logicalPosition', 'setPosition', 'snapPosition', 'positionAt',
   'setInteractive', 'updateActive', 'resizeContent',
   'itemImplicitWidthChanged', 'itemImplicitHeightChanged', 'handlePress',
-  'handleMove', 'handleRelease', 'handleUngrab', 'visualAreaChange'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  'handleMove', 'handleRelease', 'handleUngrab', 'visualAreaChange'. It can
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickScrollBarPrivate that Python can read are attributes, 15 in all:
+  'decreaseVisual', 'increaseVisual', 'size', 'position', 'stepSize',
+  'offset', 'minimumSize', 'active', 'pressed', 'moving', 'interactive',
+  'explicitInteractive', 'orientation', 'snapMode', 'policy'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,7 +109,9 @@ class QQuickScrollBarPrivate(QQuickControlPrivate):
     -----------
 
     No function of Qt's QQuickScrollBarPrivate::VisualArea yet. It can be
-    made from Python, in 1 way; see '__init__'.
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickScrollBarPrivate::VisualArea that Python can read are attributes, 2
+    in all: 'position', 'size'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -149,6 +157,14 @@ class QQuickScrollBarPrivate(QQuickControlPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickScrollBarPrivate::VisualArea, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    position = Field()
+    size = Field()
 
     #  Virtual Variables
 
@@ -156,9 +172,62 @@ class QQuickScrollBarPrivate(QQuickControlPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @position.GET
+    def _getPosition(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickScrollBarPrivate::VisualArea::position'.
+      """
+      #  reads the data member qreal
+      #      QQuickScrollBarPrivate::VisualArea::position
+      return self.uglySide.call(
+          'ritual_get_22QQuickScrollBarPrivate10VisualArea8position',
+      )
+
+    @size.GET
+    def _getSize(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickScrollBarPrivate::VisualArea::size'.
+      """
+      #  reads the data member qreal QQuickScrollBarPrivate::VisualArea::size
+      return self.uglySide.call(
+          'ritual_get_22QQuickScrollBarPrivate10VisualArea4size',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @position.SET
+    def _setPosition(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickScrollBarPrivate::VisualArea::position'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('position', value, int, float)
+      #  writes the data member qreal
+      #      QQuickScrollBarPrivate::VisualArea::position
+      self.uglySide.call(
+          'ritual_set_22QQuickScrollBarPrivate10VisualArea8position', value,
+      )
+
+    @size.SET
+    def _setSize(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickScrollBarPrivate::VisualArea::size'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('size', value, int, float)
+      #  writes the data member qreal
+      #      QQuickScrollBarPrivate::VisualArea::size
+      self.uglySide.call(
+          'ritual_set_22QQuickScrollBarPrivate10VisualArea4size', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -167,6 +236,18 @@ class QQuickScrollBarPrivate(QQuickControlPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> VisualArea:
+      """
+      Gives a new QQuickScrollBarPrivate::VisualArea made by Qt's copy
+      constructor: a C++ QQuickScrollBarPrivate::VisualArea of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuickScrollBarPrivate.VisualArea(self)
+
+    def __deepcopy__(self, memo: dict) -> VisualArea:
+      """As '__copy__': C++ copies a QQuickScrollBarPrivate::VisualArea whole."""
+      return QQuickScrollBarPrivate.VisualArea(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -195,6 +276,32 @@ class QQuickScrollBarPrivate(QQuickControlPrivate):
       self._noteCreation(
           QQuickScrollBarPrivate.VisualArea, lambda: Rituals.call(
               'ritual_ZN22QQuickScrollBarPrivate10VisualAreaC1Edd', pos, sz,
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickScrollBarPrivate.VisualArea) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickScrollBarPrivate::VisualArea::VisualArea(const
+      QQuickScrollBarPrivate::VisualArea &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickscrollbarprivate-visualarea.html
+
+      Parameters
+      ----------
+
+      other : QQuickScrollBarPrivate.VisualArea
+        Passed on as a value: Qt reads the C++
+        QQuickScrollBarPrivate::VisualArea, which stays Python's own.
+      """
+      #  QQuickScrollBarPrivate::VisualArea::VisualArea(const
+      #      QQuickScrollBarPrivate::VisualArea &other)
+      self._noteCreation(
+          QQuickScrollBarPrivate.VisualArea, lambda: Rituals.call(
+              'ritual_ZN22QQuickScrollBarPrivate10VisualAreaC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -273,12 +380,183 @@ class QQuickScrollBarPrivate(QQuickControlPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickScrollBarPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  decreaseVisual = Field()
+  increaseVisual = Field()
+  size = Field()
+  position = Field()
+  stepSize = Field()
+  offset = Field()
+  minimumSize = Field()
+  active = Field()
+  pressed = Field()
+  moving = Field()
+  interactive = Field()
+  explicitInteractive = Field()
+  orientation = Field()
+  snapMode = Field()
+  policy = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @decreaseVisual.GET
+  def _getDecreaseVisual(self) -> Optional[QQuickIndicatorButton]:
+    """
+    Reads Qt's data member 'QQuickIndicatorButton *
+    QQuickScrollBarPrivate::decreaseVisual'.
+    """
+    #  reads the data member QQuickIndicatorButton *
+    #      QQuickScrollBarPrivate::decreaseVisual
+    address = self.uglySide.call(
+        'ritual_get_22QQuickScrollBarPrivate14decreaseVisual',
+    )
+    from . import QQuickIndicatorButton
+    return QQuickIndicatorButton._cuteAt(address)
+
+  @increaseVisual.GET
+  def _getIncreaseVisual(self) -> Optional[QQuickIndicatorButton]:
+    """
+    Reads Qt's data member 'QQuickIndicatorButton *
+    QQuickScrollBarPrivate::increaseVisual'.
+    """
+    #  reads the data member QQuickIndicatorButton *
+    #      QQuickScrollBarPrivate::increaseVisual
+    address = self.uglySide.call(
+        'ritual_get_22QQuickScrollBarPrivate14increaseVisual',
+    )
+    from . import QQuickIndicatorButton
+    return QQuickIndicatorButton._cuteAt(address)
+
+  @size.GET
+  def _getSize(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickScrollBarPrivate::size'.
+    """
+    #  reads the data member qreal QQuickScrollBarPrivate::size
+    return self.uglySide.call('ritual_get_22QQuickScrollBarPrivate4size')
+
+  @position.GET
+  def _getPosition(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickScrollBarPrivate::position'.
+    """
+    #  reads the data member qreal QQuickScrollBarPrivate::position
+    return self.uglySide.call('ritual_get_22QQuickScrollBarPrivate8position')
+
+  @stepSize.GET
+  def _getStepSize(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickScrollBarPrivate::stepSize'.
+    """
+    #  reads the data member qreal QQuickScrollBarPrivate::stepSize
+    return self.uglySide.call('ritual_get_22QQuickScrollBarPrivate8stepSize')
+
+  @offset.GET
+  def _getOffset(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickScrollBarPrivate::offset'.
+    """
+    #  reads the data member qreal QQuickScrollBarPrivate::offset
+    return self.uglySide.call('ritual_get_22QQuickScrollBarPrivate6offset')
+
+  @minimumSize.GET
+  def _getMinimumSize(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickScrollBarPrivate::minimumSize'.
+    """
+    #  reads the data member qreal QQuickScrollBarPrivate::minimumSize
+    return self.uglySide.call(
+        'ritual_get_22QQuickScrollBarPrivate11minimumSize',
+    )
+
+  @active.GET
+  def _getActive(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickScrollBarPrivate::active'.
+    """
+    #  reads the data member bool QQuickScrollBarPrivate::active
+    return self.uglySide.call('ritual_get_22QQuickScrollBarPrivate6active')
+
+  @pressed.GET
+  def _getPressed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickScrollBarPrivate::pressed'.
+    """
+    #  reads the data member bool QQuickScrollBarPrivate::pressed
+    return self.uglySide.call('ritual_get_22QQuickScrollBarPrivate7pressed')
+
+  @moving.GET
+  def _getMoving(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickScrollBarPrivate::moving'.
+    """
+    #  reads the data member bool QQuickScrollBarPrivate::moving
+    return self.uglySide.call('ritual_get_22QQuickScrollBarPrivate6moving')
+
+  @interactive.GET
+  def _getInteractive(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickScrollBarPrivate::interactive'.
+    """
+    #  reads the data member bool QQuickScrollBarPrivate::interactive
+    return self.uglySide.call(
+        'ritual_get_22QQuickScrollBarPrivate11interactive',
+    )
+
+  @explicitInteractive.GET
+  def _getExplicitInteractive(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickScrollBarPrivate::explicitInteractive'.
+    """
+    #  reads the data member bool QQuickScrollBarPrivate::explicitInteractive
+    return self.uglySide.call(
+        'ritual_get_22QQuickScrollBarPrivate19explicitInteractive',
+    )
+
+  @orientation.GET
+  def _getOrientation(self) -> Qt.Orientation:
+    """
+    Reads Qt's data member 'Qt::Orientation
+    QQuickScrollBarPrivate::orientation'.
+    """
+    #  reads the data member Qt::Orientation
+    #      QQuickScrollBarPrivate::orientation
+    return Qt.Orientation(self.uglySide.call(
+        'ritual_get_22QQuickScrollBarPrivate11orientation',
+    ))
+
+  @snapMode.GET
+  def _getSnapMode(self) -> QQuickScrollBar.SnapMode:
+    """
+    Reads Qt's data member 'QQuickScrollBar::SnapMode
+    QQuickScrollBarPrivate::snapMode'.
+    """
+    #  reads the data member QQuickScrollBar::SnapMode
+    #      QQuickScrollBarPrivate::snapMode
+    return QQuickScrollBar.SnapMode(self.uglySide.call(
+        'ritual_get_22QQuickScrollBarPrivate8snapMode',
+    ))
+
+  @policy.GET
+  def _getPolicy(self) -> QQuickScrollBar.Policy:
+    """
+    Reads Qt's data member 'QQuickScrollBar::Policy
+    QQuickScrollBarPrivate::policy'.
+    """
+    #  reads the data member QQuickScrollBar::Policy
+    #      QQuickScrollBarPrivate::policy
+    return QQuickScrollBar.Policy(self.uglySide.call(
+        'ritual_get_22QQuickScrollBarPrivate6policy',
+    ))
 
   def visualArea(self) -> VisualArea:
     """
@@ -366,6 +644,205 @@ class QQuickScrollBarPrivate(QQuickControlPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @decreaseVisual.SET
+  def _setDecreaseVisual(self, value: QQuickIndicatorButton) -> None:
+    """
+    Writes Qt's data member 'QQuickIndicatorButton *
+    QQuickScrollBarPrivate::decreaseVisual'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickIndicatorButton
+    if not isinstance(value, (QQuickIndicatorButton, NoneType)):
+      raise TypeException(
+          'decreaseVisual', value, QQuickIndicatorButton, NoneType)
+    #  writes the data member QQuickIndicatorButton *
+    #      QQuickScrollBarPrivate::decreaseVisual
+    self.uglySide.call(
+        'ritual_set_22QQuickScrollBarPrivate14decreaseVisual',
+        self._addressOf(value),
+    )
+
+  @increaseVisual.SET
+  def _setIncreaseVisual(self, value: QQuickIndicatorButton) -> None:
+    """
+    Writes Qt's data member 'QQuickIndicatorButton *
+    QQuickScrollBarPrivate::increaseVisual'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickIndicatorButton
+    if not isinstance(value, (QQuickIndicatorButton, NoneType)):
+      raise TypeException(
+          'increaseVisual', value, QQuickIndicatorButton, NoneType)
+    #  writes the data member QQuickIndicatorButton *
+    #      QQuickScrollBarPrivate::increaseVisual
+    self.uglySide.call(
+        'ritual_set_22QQuickScrollBarPrivate14increaseVisual',
+        self._addressOf(value),
+    )
+
+  @size.SET
+  def _setSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickScrollBarPrivate::size'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('size', value, int, float)
+    #  writes the data member qreal QQuickScrollBarPrivate::size
+    self.uglySide.call('ritual_set_22QQuickScrollBarPrivate4size', value)
+
+  @position.SET
+  def _setPosition(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickScrollBarPrivate::position'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('position', value, int, float)
+    #  writes the data member qreal QQuickScrollBarPrivate::position
+    self.uglySide.call('ritual_set_22QQuickScrollBarPrivate8position', value)
+
+  @stepSize.SET
+  def _setStepSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickScrollBarPrivate::stepSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('stepSize', value, int, float)
+    #  writes the data member qreal QQuickScrollBarPrivate::stepSize
+    self.uglySide.call('ritual_set_22QQuickScrollBarPrivate8stepSize', value)
+
+  @offset.SET
+  def _setOffset(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickScrollBarPrivate::offset'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('offset', value, int, float)
+    #  writes the data member qreal QQuickScrollBarPrivate::offset
+    self.uglySide.call('ritual_set_22QQuickScrollBarPrivate6offset', value)
+
+  @minimumSize.SET
+  def _setMinimumSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickScrollBarPrivate::minimumSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('minimumSize', value, int, float)
+    #  writes the data member qreal QQuickScrollBarPrivate::minimumSize
+    self.uglySide.call(
+        'ritual_set_22QQuickScrollBarPrivate11minimumSize', value,
+    )
+
+  @active.SET
+  def _setActive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickScrollBarPrivate::active'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('active', value, bool)
+    #  writes the data member bool QQuickScrollBarPrivate::active
+    self.uglySide.call('ritual_set_22QQuickScrollBarPrivate6active', value)
+
+  @pressed.SET
+  def _setPressed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickScrollBarPrivate::pressed'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('pressed', value, bool)
+    #  writes the data member bool QQuickScrollBarPrivate::pressed
+    self.uglySide.call('ritual_set_22QQuickScrollBarPrivate7pressed', value)
+
+  @moving.SET
+  def _setMoving(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickScrollBarPrivate::moving'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('moving', value, bool)
+    #  writes the data member bool QQuickScrollBarPrivate::moving
+    self.uglySide.call('ritual_set_22QQuickScrollBarPrivate6moving', value)
+
+  @interactive.SET
+  def _setInteractive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickScrollBarPrivate::interactive'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('interactive', value, bool)
+    #  writes the data member bool QQuickScrollBarPrivate::interactive
+    self.uglySide.call(
+        'ritual_set_22QQuickScrollBarPrivate11interactive', value,
+    )
+
+  @explicitInteractive.SET
+  def _setExplicitInteractive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickScrollBarPrivate::explicitInteractive'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('explicitInteractive', value, bool)
+    #  writes the data member bool
+    #      QQuickScrollBarPrivate::explicitInteractive
+    self.uglySide.call(
+        'ritual_set_22QQuickScrollBarPrivate19explicitInteractive', value,
+    )
+
+  @orientation.SET
+  def _setOrientation(self, value: Qt.Orientation) -> None:
+    """
+    Writes Qt's data member 'Qt::Orientation
+    QQuickScrollBarPrivate::orientation'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Orientation):
+      raise TypeException('orientation', value, Qt.Orientation)
+    #  writes the data member Qt::Orientation
+    #      QQuickScrollBarPrivate::orientation
+    self.uglySide.call(
+        'ritual_set_22QQuickScrollBarPrivate11orientation', value.value,
+    )
+
+  @snapMode.SET
+  def _setSnapMode(self, value: QQuickScrollBar.SnapMode) -> None:
+    """
+    Writes Qt's data member 'QQuickScrollBar::SnapMode
+    QQuickScrollBarPrivate::snapMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickScrollBar.SnapMode):
+      raise TypeException('snapMode', value, QQuickScrollBar.SnapMode)
+    #  writes the data member QQuickScrollBar::SnapMode
+    #      QQuickScrollBarPrivate::snapMode
+    self.uglySide.call(
+        'ritual_set_22QQuickScrollBarPrivate8snapMode', value.value,
+    )
+
+  @policy.SET
+  def _setPolicy(self, value: QQuickScrollBar.Policy) -> None:
+    """
+    Writes Qt's data member 'QQuickScrollBar::Policy
+    QQuickScrollBarPrivate::policy'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickScrollBar.Policy):
+      raise TypeException('policy', value, QQuickScrollBar.Policy)
+    #  writes the data member QQuickScrollBar::Policy
+    #      QQuickScrollBarPrivate::policy
+    self.uglySide.call(
+        'ritual_set_22QQuickScrollBarPrivate6policy', value.value,
+    )
+
   @overload(float)
   @overload(float, bool)
   def setPosition(
@@ -428,6 +905,21 @@ class QQuickScrollBarPrivate(QQuickControlPrivate):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickScrollBarPrivate::QQuickScrollBarPrivate()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickscrollbarprivate.html#QQuickScrollBarPrivate
+    """
+    #  QQuickScrollBarPrivate::QQuickScrollBarPrivate()
+    self._noteCreation(QQuickScrollBarPrivate, lambda: Rituals.call(
+        'ritual_ZN22QQuickScrollBarPrivateC1Ev',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -465,7 +957,6 @@ class QQuickScrollBarPrivate(QQuickControlPrivate):
     address = self.uglySide.call(
         'ritual_ZN22QQuickScrollBarPrivate6q_funcEv',
     )
-    from . import QQuickScrollBar
     return QQuickScrollBar._cuteAt(address)
 
   def updateActive(self) -> None:

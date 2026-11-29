@@ -5,6 +5,8 @@
     "are lost."
   ],
   "sigils": {
-    "ritual_ZN19QDesignerComponentsD1Ev": ["nothing", "address"]
+    "ritual_ZN19QDesignerComponentsD1Ev": ["nothing", "address"],
+    "ritual_ZN19QDesignerComponentsC1Ev": ["address"],
+    "ritual_ZN19QDesignerComponentsC1ERKS_": ["address", "address"]
   }
 }

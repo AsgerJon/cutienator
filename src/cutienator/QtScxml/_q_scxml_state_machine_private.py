@@ -16,10 +16,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObjectPrivate
+from . import QScxmlCompilerPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -75,7 +78,12 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
   '_qt_property_m_tableData_offset', 'invokedServicesActualCalculation',
   '_qt_property_m_invokedServicesComputedProperty_offset', 'isRunnable',
   'isPaused', 'isFinished'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QScxmlStateMachinePrivate that Python
+  can read are attributes, 12 in all: 'm_sessionId', 'm_isInvoked',
+  'm_isProcessingEvents', 'm_defaultLoader', 'm_executionEngine',
+  'm_stateTable', 'm_parentStateMachine', 'm_metaObject', 'm_configuration',
+  'm_internalQueue', 'm_externalQueue', 'm_infoSignalProxy'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,6 +113,9 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     cute class yet.
   - Qt's 'int QScxmlStateMachinePrivate::findLCCA(OrderedSet &&states)
     const': takes a type Python has no way to hand over yet.
+  - Qt's 'writes the data member const StateTable *
+    QScxmlStateMachinePrivate::m_stateTable': names
+    'QScxmlStateMachinePrivate::StateTable', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -149,7 +160,7 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
 
     Every function of Qt's QScxmlStateMachinePrivate::HistoryContent that has
     a ritual and that Python can call so far, 1 name in all: 'value'. It can
-    be made from Python, in 1 way; see '__init__'.
+    be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -162,7 +173,7 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     What has no ritual
     ------------------
 
-    1 of the 4 functions Qt declares: 1 takes or gives a type that cannot be
+    1 of the 5 functions Qt declares: 1 takes or gives a type that cannot be
     passed yet.
 
     What to expect
@@ -244,6 +255,18 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> HistoryContent:
+      """
+      Gives a new QScxmlStateMachinePrivate::HistoryContent made by Qt's copy
+      constructor: a C++ QScxmlStateMachinePrivate::HistoryContent of its
+      own, which Python owns, holding what this one holds.
+      """
+      return QScxmlStateMachinePrivate.HistoryContent(self)
+
+    def __deepcopy__(self, memo: dict) -> HistoryContent:
+      """As '__copy__': C++ copies a QScxmlStateMachinePrivate::HistoryContent whole."""
+      return QScxmlStateMachinePrivate.HistoryContent(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -262,6 +285,35 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
       self._noteCreation(
           QScxmlStateMachinePrivate.HistoryContent, lambda: Rituals.call(
               'ritual_ZN25QScxmlStateMachinePrivate14HistoryContentC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QScxmlStateMachinePrivate.HistoryContent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QScxmlStateMachinePrivate::HistoryContent::HistoryContent(const
+      QScxmlStateMachinePrivate::HistoryContent &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qscxmlstatemachineprivate-historycontent.html
+
+      Parameters
+      ----------
+
+      other : QScxmlStateMachinePrivate.HistoryContent
+        Passed on as a value: Qt reads the C++
+        QScxmlStateMachinePrivate::HistoryContent, which stays Python's own.
+      """
+      #  QScxmlStateMachinePrivate::HistoryContent::HistoryContent(const
+      #      QScxmlStateMachinePrivate::HistoryContent &other)
+      self._noteCreation(
+          QScxmlStateMachinePrivate.HistoryContent, lambda: Rituals.call(
+              'ritual_ZN25QScxmlStateMachinePrivate14HistoryContentC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -301,7 +353,7 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     Every function of Qt's QScxmlStateMachinePrivate::OrderedSet that has a
     ritual and that Python can call so far, 7 names in all: 'contains',
     'remove', 'removeHead', 'isEmpty', 'add', 'intersectsWith', 'clear'. It
-    can be made from Python, in 1 way; see '__init__'.
+    can be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -446,6 +498,18 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> OrderedSet:
+      """
+      Gives a new QScxmlStateMachinePrivate::OrderedSet made by Qt's copy
+      constructor: a C++ QScxmlStateMachinePrivate::OrderedSet of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QScxmlStateMachinePrivate.OrderedSet(self)
+
+    def __deepcopy__(self, memo: dict) -> OrderedSet:
+      """As '__copy__': C++ copies a QScxmlStateMachinePrivate::OrderedSet whole."""
+      return QScxmlStateMachinePrivate.OrderedSet(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -464,6 +528,32 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
       self._noteCreation(
           QScxmlStateMachinePrivate.OrderedSet, lambda: Rituals.call(
               'ritual_ZN25QScxmlStateMachinePrivate10OrderedSetC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QScxmlStateMachinePrivate.OrderedSet) -> None:
+      """
+      Notes what was given, for Qt's
+      'QScxmlStateMachinePrivate::OrderedSet::OrderedSet(const
+      QScxmlStateMachinePrivate::OrderedSet &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qscxmlstatemachineprivate-orderedset.html
+
+      Parameters
+      ----------
+
+      other : QScxmlStateMachinePrivate.OrderedSet
+        Passed on as a value: Qt reads the C++
+        QScxmlStateMachinePrivate::OrderedSet, which stays Python's own.
+      """
+      #  QScxmlStateMachinePrivate::OrderedSet::OrderedSet(const
+      #      QScxmlStateMachinePrivate::OrderedSet &other)
+      self._noteCreation(
+          QScxmlStateMachinePrivate.OrderedSet, lambda: Rituals.call(
+              'ritual_ZN25QScxmlStateMachinePrivate10OrderedSetC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -607,9 +697,10 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     What exists
     -----------
 
-    No function of Qt's QScxmlStateMachinePrivate::ParserData yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QScxmlStateMachinePrivate::ParserData yet. It can be
+    made from Python, in 1 way; see '__init__'. The data members of Qt's
+    QScxmlStateMachinePrivate::ParserData that Python can read are
+    attributes, 1 in all: 'm_errors'; see the section 'NAMESPACE'.
 
     What to expect
     --------------
@@ -641,6 +732,13 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QScxmlStateMachinePrivate::ParserData, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    m_errors = Field()
 
     #  Virtual Variables
 
@@ -648,9 +746,45 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @m_errors.GET
+    def _getM_errors(self) -> QList[QScxmlError]:
+      """
+      Reads Qt's data member 'QList<QScxmlError>
+      QScxmlStateMachinePrivate::ParserData::m_errors' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QScxmlStateMachinePrivate::ParserData. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QList<QScxmlError>
+      #      QScxmlStateMachinePrivate::ParserData::m_errors
+      address = self.uglySide.call(
+          'ritual_get_25QScxmlStateMachinePrivate10ParserData8m_errors',
+      )
+      from . import QScxmlError
+      return QList[QScxmlError]._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_errors.SET
+    def _setM_errors(self, value: QList[QScxmlError]) -> None:
+      """
+      Writes Qt's data member 'QList<QScxmlError>
+      QScxmlStateMachinePrivate::ParserData::m_errors'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QScxmlError
+      if isinstance(value, (list, tuple)):
+        value = QList[QScxmlError](value)
+      if not isinstance(value, QList[QScxmlError]):
+        raise TypeException('m_errors', value, QList[QScxmlError])
+      #  writes the data member QList<QScxmlError>
+      #      QScxmlStateMachinePrivate::ParserData::m_errors
+      self.uglySide.call(
+          'ritual_set_25QScxmlStateMachinePrivate10ParserData8m_errors',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -663,6 +797,22 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QScxmlStateMachinePrivate::ParserData::ParserData()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qscxmlstatemachineprivate-parserdata.html
+      """
+      #  QScxmlStateMachinePrivate::ParserData::ParserData()
+      self._noteCreation(
+          QScxmlStateMachinePrivate.ParserData, lambda: Rituals.call(
+              'ritual_ZN25QScxmlStateMachinePrivate10ParserDataC1Ev',
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -699,7 +849,9 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
 
     Every function of Qt's QScxmlStateMachinePrivate::Queue that has a ritual
     and that Python can call so far, 3 names in all: 'enqueue', 'isEmpty',
-    'dequeue'. It can be made from Python, in 1 way; see '__init__'.
+    'dequeue'. It can be made from Python, in 2 ways; see '__init__'. The
+    data members of Qt's QScxmlStateMachinePrivate::Queue that Python can
+    read are attributes, 1 in all: 'storage'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -751,12 +903,36 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QScxmlStateMachinePrivate::Queue, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    storage = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @storage.GET
+    def _getStorage(self) -> QList[QScxmlEvent]:
+      """
+      Reads Qt's data member 'QList<QScxmlEvent *>
+      QScxmlStateMachinePrivate::Queue::storage' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QScxmlStateMachinePrivate::Queue. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QList<QScxmlEvent *>
+      #      QScxmlStateMachinePrivate::Queue::storage
+      address = self.uglySide.call(
+          'ritual_get_25QScxmlStateMachinePrivate5Queue7storage',
+      )
+      from . import QScxmlEvent
+      return QList[QScxmlEvent]._cuteInside(address, self)
 
     def isEmpty(self) -> bool:
       """
@@ -774,6 +950,25 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @storage.SET
+    def _setStorage(self, value: QList[QScxmlEvent]) -> None:
+      """
+      Writes Qt's data member 'QList<QScxmlEvent *>
+      QScxmlStateMachinePrivate::Queue::storage'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QScxmlEvent
+      if isinstance(value, (list, tuple)):
+        value = QList[QScxmlEvent](value)
+      if not isinstance(value, QList[QScxmlEvent]):
+        raise TypeException('storage', value, QList[QScxmlEvent])
+      #  writes the data member QList<QScxmlEvent *>
+      #      QScxmlStateMachinePrivate::Queue::storage
+      self.uglySide.call(
+          'ritual_set_25QScxmlStateMachinePrivate5Queue7storage',
+          self._valueOf(value),
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -781,6 +976,18 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Queue:
+      """
+      Gives a new QScxmlStateMachinePrivate::Queue made by Qt's copy
+      constructor: a C++ QScxmlStateMachinePrivate::Queue of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QScxmlStateMachinePrivate.Queue(self)
+
+    def __deepcopy__(self, memo: dict) -> Queue:
+      """As '__copy__': C++ copies a QScxmlStateMachinePrivate::Queue whole."""
+      return QScxmlStateMachinePrivate.Queue(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -800,6 +1007,32 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
       self._noteCreation(
           QScxmlStateMachinePrivate.Queue, lambda: Rituals.call(
               'ritual_ZN25QScxmlStateMachinePrivate5QueueC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QScxmlStateMachinePrivate.Queue) -> None:
+      """
+      Notes what was given, for Qt's
+      'QScxmlStateMachinePrivate::Queue::Queue(const
+      QScxmlStateMachinePrivate::Queue &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qscxmlstatemachineprivate-queue.html#Queue
+
+      Parameters
+      ----------
+
+      other : QScxmlStateMachinePrivate.Queue
+        Passed on as a value: Qt reads the C++
+        QScxmlStateMachinePrivate::Queue, which stays Python's own.
+      """
+      #  QScxmlStateMachinePrivate::Queue::Queue(const
+      #      QScxmlStateMachinePrivate::Queue &other)
+      self._noteCreation(
+          QScxmlStateMachinePrivate.Queue, lambda: Rituals.call(
+              'ritual_ZN25QScxmlStateMachinePrivate5QueueC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1046,12 +1279,189 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QScxmlStateMachinePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_sessionId = Field()
+  m_isInvoked = Field()
+  m_isProcessingEvents = Field()
+  m_defaultLoader = Field()
+  m_executionEngine = Field()
+  m_stateTable = Field()
+  m_parentStateMachine = Field()
+  m_metaObject = Field()
+  m_configuration = Field()
+  m_internalQueue = Field()
+  m_externalQueue = Field()
+  m_infoSignalProxy = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sessionId.GET
+  def _getM_sessionId(self) -> str:
+    """
+    Reads Qt's data member 'QString QScxmlStateMachinePrivate::m_sessionId'.
+    """
+    #  reads the data member QString QScxmlStateMachinePrivate::m_sessionId
+    return self.uglySide.call(
+        'ritual_get_25QScxmlStateMachinePrivate11m_sessionId',
+    )
+
+  @m_isInvoked.GET
+  def _getM_isInvoked(self) -> bool:
+    """
+    Reads Qt's data member 'bool QScxmlStateMachinePrivate::m_isInvoked'.
+    """
+    #  reads the data member bool QScxmlStateMachinePrivate::m_isInvoked
+    return self.uglySide.call(
+        'ritual_get_25QScxmlStateMachinePrivate11m_isInvoked',
+    )
+
+  @m_isProcessingEvents.GET
+  def _getM_isProcessingEvents(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QScxmlStateMachinePrivate::m_isProcessingEvents'.
+    """
+    #  reads the data member bool
+    #      QScxmlStateMachinePrivate::m_isProcessingEvents
+    return self.uglySide.call(
+        'ritual_get_25QScxmlStateMachinePrivate20m_isProcessingEvents',
+    )
+
+  @m_defaultLoader.GET
+  def _getM_defaultLoader(self) -> QScxmlCompilerPrivate.DefaultLoader:
+    """
+    Reads Qt's data member 'QScxmlCompilerPrivate::DefaultLoader
+    QScxmlStateMachinePrivate::m_defaultLoader' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QScxmlStateMachinePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QScxmlCompilerPrivate::DefaultLoader
+    #      QScxmlStateMachinePrivate::m_defaultLoader
+    address = self.uglySide.call(
+        'ritual_get_25QScxmlStateMachinePrivate15m_defaultLoader',
+    )
+    return QScxmlCompilerPrivate.DefaultLoader._cuteInside(address, self)
+
+  @m_executionEngine.GET
+  def _getM_executionEngine(self) -> Optional[QScxmlExecutionEngine]:
+    """
+    Reads Qt's data member 'QScxmlExecutionEngine *
+    QScxmlStateMachinePrivate::m_executionEngine'.
+    """
+    #  reads the data member QScxmlExecutionEngine *
+    #      QScxmlStateMachinePrivate::m_executionEngine
+    address = self.uglySide.call(
+        'ritual_get_25QScxmlStateMachinePrivate17m_executionEngine',
+    )
+    from . import QScxmlExecutionEngine
+    return QScxmlExecutionEngine._cuteAt(address)
+
+  @m_stateTable.GET
+  def _getM_stateTable(self) -> Optional[QScxmlExecutableContent.StateTable]:
+    """
+    Reads Qt's data member 'const QScxmlStateMachinePrivate::StateTable *
+    QScxmlStateMachinePrivate::m_stateTable'.
+    """
+    #  reads the data member const StateTable *
+    #      QScxmlStateMachinePrivate::m_stateTable
+    address = self.uglySide.call(
+        'ritual_get_25QScxmlStateMachinePrivate12m_stateTable',
+    )
+    return QScxmlExecutableContent.StateTable._cuteAt(address)
+
+  @m_parentStateMachine.GET
+  def _getM_parentStateMachine(self) -> Optional[QScxmlStateMachine]:
+    """
+    Reads Qt's data member 'QScxmlStateMachine *
+    QScxmlStateMachinePrivate::m_parentStateMachine'.
+    """
+    #  reads the data member QScxmlStateMachine *
+    #      QScxmlStateMachinePrivate::m_parentStateMachine
+    address = self.uglySide.call(
+        'ritual_get_25QScxmlStateMachinePrivate20m_parentStateMachine',
+    )
+    from . import QScxmlStateMachine
+    return QScxmlStateMachine._cuteAt(address)
+
+  @m_metaObject.GET
+  def _getM_metaObject(self) -> Optional[QMetaObject]:
+    """
+    Reads Qt's data member 'const QMetaObject *
+    QScxmlStateMachinePrivate::m_metaObject'.
+    """
+    #  reads the data member const QMetaObject *
+    #      QScxmlStateMachinePrivate::m_metaObject
+    address = self.uglySide.call(
+        'ritual_get_25QScxmlStateMachinePrivate12m_metaObject',
+    )
+    from ..QtCore import QMetaObject
+    return QMetaObject._cuteAt(address)
+
+  @m_configuration.GET
+  def _getM_configuration(self) -> OrderedSet:
+    """
+    Reads Qt's data member 'QScxmlStateMachinePrivate::OrderedSet
+    QScxmlStateMachinePrivate::m_configuration' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QScxmlStateMachinePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member OrderedSet
+    #      QScxmlStateMachinePrivate::m_configuration
+    address = self.uglySide.call(
+        'ritual_get_25QScxmlStateMachinePrivate15m_configuration',
+    )
+    return QScxmlStateMachinePrivate.OrderedSet._cuteInside(address, self)
+
+  @m_internalQueue.GET
+  def _getM_internalQueue(self) -> Queue:
+    """
+    Reads Qt's data member 'QScxmlStateMachinePrivate::Queue
+    QScxmlStateMachinePrivate::m_internalQueue' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QScxmlStateMachinePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member Queue QScxmlStateMachinePrivate::m_internalQueue
+    address = self.uglySide.call(
+        'ritual_get_25QScxmlStateMachinePrivate15m_internalQueue',
+    )
+    return QScxmlStateMachinePrivate.Queue._cuteInside(address, self)
+
+  @m_externalQueue.GET
+  def _getM_externalQueue(self) -> Queue:
+    """
+    Reads Qt's data member 'QScxmlStateMachinePrivate::Queue
+    QScxmlStateMachinePrivate::m_externalQueue' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QScxmlStateMachinePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member Queue QScxmlStateMachinePrivate::m_externalQueue
+    address = self.uglySide.call(
+        'ritual_get_25QScxmlStateMachinePrivate15m_externalQueue',
+    )
+    return QScxmlStateMachinePrivate.Queue._cuteInside(address, self)
+
+  @m_infoSignalProxy.GET
+  def _getM_infoSignalProxy(
+      self,
+  ) -> Optional[QScxmlInternal.StateMachineInfoProxy]:
+    """
+    Reads Qt's data member 'QScxmlInternal::StateMachineInfoProxy *
+    QScxmlStateMachinePrivate::m_infoSignalProxy'.
+    """
+    #  reads the data member QScxmlInternal::StateMachineInfoProxy *
+    #      QScxmlStateMachinePrivate::m_infoSignalProxy
+    address = self.uglySide.call(
+        'ritual_get_25QScxmlStateMachinePrivate17m_infoSignalProxy',
+    )
+    return QScxmlInternal.StateMachineInfoProxy._cuteAt(address)
 
   def configuration(self) -> OrderedSet:
     """
@@ -1261,6 +1671,192 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sessionId.SET
+  def _setM_sessionId(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QScxmlStateMachinePrivate::m_sessionId'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_sessionId', value, str)
+    #  writes the data member QString QScxmlStateMachinePrivate::m_sessionId
+    self.uglySide.call(
+        'ritual_set_25QScxmlStateMachinePrivate11m_sessionId', value,
+    )
+
+  @m_isInvoked.SET
+  def _setM_isInvoked(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QScxmlStateMachinePrivate::m_isInvoked'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isInvoked', value, bool)
+    #  writes the data member bool QScxmlStateMachinePrivate::m_isInvoked
+    self.uglySide.call(
+        'ritual_set_25QScxmlStateMachinePrivate11m_isInvoked', value,
+    )
+
+  @m_isProcessingEvents.SET
+  def _setM_isProcessingEvents(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QScxmlStateMachinePrivate::m_isProcessingEvents'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isProcessingEvents', value, bool)
+    #  writes the data member bool
+    #      QScxmlStateMachinePrivate::m_isProcessingEvents
+    self.uglySide.call(
+        'ritual_set_25QScxmlStateMachinePrivate20m_isProcessingEvents',
+        value,
+    )
+
+  @m_defaultLoader.SET
+  def _setM_defaultLoader(
+      self,
+      value: QScxmlCompilerPrivate.DefaultLoader,
+  ) -> None:
+    """
+    Writes Qt's data member 'QScxmlCompilerPrivate::DefaultLoader
+    QScxmlStateMachinePrivate::m_defaultLoader'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QScxmlCompilerPrivate.DefaultLoader):
+      raise TypeException(
+          'm_defaultLoader', value, QScxmlCompilerPrivate.DefaultLoader)
+    #  writes the data member QScxmlCompilerPrivate::DefaultLoader
+    #      QScxmlStateMachinePrivate::m_defaultLoader
+    self.uglySide.call(
+        'ritual_set_25QScxmlStateMachinePrivate15m_defaultLoader',
+        self._valueOf(value),
+    )
+
+  @m_executionEngine.SET
+  def _setM_executionEngine(self, value: QScxmlExecutionEngine) -> None:
+    """
+    Writes Qt's data member 'QScxmlExecutionEngine *
+    QScxmlStateMachinePrivate::m_executionEngine'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QScxmlExecutionEngine
+    if not isinstance(value, (QScxmlExecutionEngine, NoneType)):
+      raise TypeException(
+          'm_executionEngine', value, QScxmlExecutionEngine, NoneType)
+    #  writes the data member QScxmlExecutionEngine *
+    #      QScxmlStateMachinePrivate::m_executionEngine
+    self.uglySide.call(
+        'ritual_set_25QScxmlStateMachinePrivate17m_executionEngine',
+        self._addressOf(value),
+    )
+
+  @m_parentStateMachine.SET
+  def _setM_parentStateMachine(self, value: QScxmlStateMachine) -> None:
+    """
+    Writes Qt's data member 'QScxmlStateMachine *
+    QScxmlStateMachinePrivate::m_parentStateMachine'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QScxmlStateMachine
+    if not isinstance(value, (QScxmlStateMachine, NoneType)):
+      raise TypeException(
+          'm_parentStateMachine', value, QScxmlStateMachine, NoneType)
+    #  writes the data member QScxmlStateMachine *
+    #      QScxmlStateMachinePrivate::m_parentStateMachine
+    self.uglySide.call(
+        'ritual_set_25QScxmlStateMachinePrivate20m_parentStateMachine',
+        self._addressOf(value),
+    )
+
+  @m_metaObject.SET
+  def _setM_metaObject(self, value: QMetaObject) -> None:
+    """
+    Writes Qt's data member 'const QMetaObject *
+    QScxmlStateMachinePrivate::m_metaObject'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMetaObject
+    if not isinstance(value, (QMetaObject, NoneType)):
+      raise TypeException('m_metaObject', value, QMetaObject, NoneType)
+    #  writes the data member const QMetaObject *
+    #      QScxmlStateMachinePrivate::m_metaObject
+    self.uglySide.call(
+        'ritual_set_25QScxmlStateMachinePrivate12m_metaObject',
+        self._addressOf(value, 'QMetaObject'),
+    )
+
+  @m_configuration.SET
+  def _setM_configuration(self, value: OrderedSet) -> None:
+    """
+    Writes Qt's data member 'QScxmlStateMachinePrivate::OrderedSet
+    QScxmlStateMachinePrivate::m_configuration'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QScxmlStateMachinePrivate.OrderedSet):
+      raise TypeException(
+          'm_configuration', value, QScxmlStateMachinePrivate.OrderedSet)
+    #  writes the data member OrderedSet
+    #      QScxmlStateMachinePrivate::m_configuration
+    self.uglySide.call(
+        'ritual_set_25QScxmlStateMachinePrivate15m_configuration',
+        self._valueOf(value),
+    )
+
+  @m_internalQueue.SET
+  def _setM_internalQueue(self, value: Queue) -> None:
+    """
+    Writes Qt's data member 'QScxmlStateMachinePrivate::Queue
+    QScxmlStateMachinePrivate::m_internalQueue'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QScxmlStateMachinePrivate.Queue):
+      raise TypeException(
+          'm_internalQueue', value, QScxmlStateMachinePrivate.Queue)
+    #  writes the data member Queue
+    #      QScxmlStateMachinePrivate::m_internalQueue
+    self.uglySide.call(
+        'ritual_set_25QScxmlStateMachinePrivate15m_internalQueue',
+        self._valueOf(value),
+    )
+
+  @m_externalQueue.SET
+  def _setM_externalQueue(self, value: Queue) -> None:
+    """
+    Writes Qt's data member 'QScxmlStateMachinePrivate::Queue
+    QScxmlStateMachinePrivate::m_externalQueue'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QScxmlStateMachinePrivate.Queue):
+      raise TypeException(
+          'm_externalQueue', value, QScxmlStateMachinePrivate.Queue)
+    #  writes the data member Queue
+    #      QScxmlStateMachinePrivate::m_externalQueue
+    self.uglySide.call(
+        'ritual_set_25QScxmlStateMachinePrivate15m_externalQueue',
+        self._valueOf(value),
+    )
+
+  @m_infoSignalProxy.SET
+  def _setM_infoSignalProxy(
+      self,
+      value: QScxmlInternal.StateMachineInfoProxy,
+  ) -> None:
+    """
+    Writes Qt's data member 'QScxmlInternal::StateMachineInfoProxy *
+    QScxmlStateMachinePrivate::m_infoSignalProxy'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QScxmlInternal.StateMachineInfoProxy, NoneType)):
+      raise TypeException(
+          'm_infoSignalProxy', value, QScxmlInternal.StateMachineInfoProxy, NoneType)
+    #  writes the data member QScxmlInternal::StateMachineInfoProxy *
+    #      QScxmlStateMachinePrivate::m_infoSignalProxy
+    self.uglySide.call(
+        'ritual_set_25QScxmlStateMachinePrivate17m_infoSignalProxy',
+        self._addressOf(value),
+    )
 
   @overload(bool)
   def setIsInvoked(self, invoked: bool) -> None:

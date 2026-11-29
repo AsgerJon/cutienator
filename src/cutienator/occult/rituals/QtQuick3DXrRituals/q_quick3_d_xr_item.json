@@ -35,6 +35,11 @@
     "ritual_ZN14QQuick3DXrItem21automaticWidthChangedEv": [
       "nothing", "address"
     ],
-    "ritual_take_QQuick3DXrItem": ["bool", "address", "chars", "address"]
+    "ritual_take_QQuick3DXrItem": ["bool", "address", "chars", "address"],
+    "ritual_list_make_QQuick3DXrItem_ptr": ["address"],
+    "ritual_list_add_QQuick3DXrItem_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QQuick3DXrItem_ptr": ["long long", "address"],
+    "ritual_list_at_QQuick3DXrItem_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QQuick3DXrItem_ptr": ["nothing", "address"]
   }
 }

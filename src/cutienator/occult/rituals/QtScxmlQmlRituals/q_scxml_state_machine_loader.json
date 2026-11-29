@@ -92,6 +92,12 @@
     ],
     "ritual_drop_QScxmlStateMachineLoader__QBindable_QScxmlDataModel": [
       "nothing", "address"
+    ],
+    "ritual_get_24QScxmlStateMachineLoader19m_implicitDataModel": [
+      "address", "address"
+    ],
+    "ritual_set_24QScxmlStateMachineLoader19m_implicitDataModel": [
+      "nothing", "address", "address"
     ]
   }
 }

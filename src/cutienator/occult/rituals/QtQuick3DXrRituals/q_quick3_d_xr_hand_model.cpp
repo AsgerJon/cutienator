@@ -152,3 +152,54 @@ void ritual_ZN19QQuick3DXrHandModel10updatePoseEv(
   static_cast<QObject *>(self)->qt_metacall(
       QMetaObject::InvokeMetaMethod, index, arguments);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuick3DXrHandInput *
+//      QQuick3DXrHandModel::m_handTracker
+extern "C" Q_DECL_EXPORT
+QQuick3DXrHandInput *ritual_get_19QQuick3DXrHandModel13m_handTracker(
+    QQuick3DXrHandModel *self) {
+  return self->m_handTracker;
+}
+
+//  writes the data member QQuick3DXrHandInput *
+//      QQuick3DXrHandModel::m_handTracker
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DXrHandModel13m_handTracker(
+    QQuick3DXrHandModel *self,
+    QQuick3DXrHandInput *value) {
+  self->m_handTracker = value;
+}
+
+//  reads the data member bool QQuick3DXrHandModel::m_initialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuick3DXrHandModel13m_initialized(
+    QQuick3DXrHandModel *self) {
+  return self->m_initialized;
+}
+
+//  writes the data member bool QQuick3DXrHandModel::m_initialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DXrHandModel13m_initialized(
+    QQuick3DXrHandModel *self,
+    bool value) {
+  self->m_initialized = value;
+}
+
+//  reads the data member Hand QQuick3DXrHandModel::m_hand
+extern "C" Q_DECL_EXPORT
+QQuick3DXrHandModel::Hand ritual_get_19QQuick3DXrHandModel6m_hand(
+    QQuick3DXrHandModel *self) {
+  return self->m_hand;
+}
+
+//  writes the data member Hand QQuick3DXrHandModel::m_hand
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DXrHandModel6m_hand(
+    QQuick3DXrHandModel *self,
+    QQuick3DXrHandModel::Hand value) {
+  self->m_hand = value;
+}

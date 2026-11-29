@@ -465,3 +465,47 @@ void ritual_drop_QQmlJSMetaPropertyBinding__QSharedPointer_const_QQmlJSScope(
     QSharedPointer<const QQmlJSScope> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlJSMetaPropertyBinding::QQmlJSMetaPropertyBinding(const
+//      QQmlJSMetaPropertyBinding &other)
+extern "C" Q_DECL_EXPORT
+QQmlJSMetaPropertyBinding *ritual_ZN25QQmlJSMetaPropertyBindingC1ERKS_(
+    const QQmlJSMetaPropertyBinding *other) {
+  return new QQmlJSMetaPropertyBinding(*other);
+}
+
+//  reads the data member QQmlJS::SourceLocation
+//      QQmlJSMetaPropertyBinding::m_sourceLocation
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_25QQmlJSMetaPropertyBinding16m_sourceLocation(
+    QQmlJSMetaPropertyBinding *self) {
+  return &self->m_sourceLocation;
+}
+
+//  writes the data member QQmlJS::SourceLocation
+//      QQmlJSMetaPropertyBinding::m_sourceLocation
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQmlJSMetaPropertyBinding16m_sourceLocation(
+    QQmlJSMetaPropertyBinding *self,
+    const QQmlJS::SourceLocation *value) {
+  self->m_sourceLocation = *value;
+}
+
+//  reads the data member QString QQmlJSMetaPropertyBinding::m_propertyName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_25QQmlJSMetaPropertyBinding14m_propertyName(
+    QQmlJSMetaPropertyBinding *self) {
+  return new QString(self->m_propertyName);
+}
+
+//  writes the data member QString QQmlJSMetaPropertyBinding::m_propertyName
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQmlJSMetaPropertyBinding14m_propertyName(
+    QQmlJSMetaPropertyBinding *self,
+    const QString *value) {
+  self->m_propertyName = *value;
+}

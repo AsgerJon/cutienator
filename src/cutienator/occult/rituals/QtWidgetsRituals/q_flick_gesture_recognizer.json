@@ -20,6 +20,10 @@
     ],
     "ritual_own_ZN23QFlickGestureRecognizer5resetEP8QGesture": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_23QFlickGestureRecognizer6button": ["int", "address"],
+    "ritual_set_23QFlickGestureRecognizer6button": [
+      "nothing", "address", "int"
     ]
   }
 }

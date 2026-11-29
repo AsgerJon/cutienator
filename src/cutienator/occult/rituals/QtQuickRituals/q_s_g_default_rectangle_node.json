@@ -21,6 +21,10 @@
     "ritual_own_ZN23QSGDefaultRectangleNode8setColorERK6QColor": [
       "nothing", "address", "address"
     ],
-    "ritual_own_ZNK23QSGDefaultRectangleNode5colorEv": ["address", "address"]
+    "ritual_own_ZNK23QSGDefaultRectangleNode5colorEv": ["address", "address"],
+    "ritual_get_23QSGDefaultRectangleNode7m_color": ["address", "address"],
+    "ritual_set_23QSGDefaultRectangleNode7m_color": [
+      "nothing", "address", "address"
+    ]
   }
 }

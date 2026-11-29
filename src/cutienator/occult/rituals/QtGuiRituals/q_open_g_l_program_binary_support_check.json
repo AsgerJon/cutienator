@@ -22,6 +22,12 @@
     ],
     "ritual_own_ZN32QOpenGLProgramBinarySupportCheck12freeResourceEP14QOpenGLContext": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLProgramBinarySupportCheck11m_supported": [
+      "bool", "address"
+    ],
+    "ritual_set_32QOpenGLProgramBinarySupportCheck11m_supported": [
+      "nothing", "address", "bool"
     ]
   }
 }

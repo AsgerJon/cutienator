@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -56,7 +58,10 @@ class InputSelectionHandle(QRasterWindow):
   Every function of Qt's QtVirtualKeyboard::InputSelectionHandle that has a
   ritual and that Python can call so far, 5 names in all: 'metaObject', 'tr',
   'applyImage', 'paintEvent', 'event'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's
+  QtVirtualKeyboard::InputSelectionHandle that Python can read are
+  attributes, 2 in all: 'm_control', 'm_eventWindow'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -151,12 +156,49 @@ class InputSelectionHandle(QRasterWindow):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtVirtualKeyboard::InputSelectionHandle, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_control = Field()
+  m_eventWindow = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_control.GET
+  def _getM_control(
+      self,
+  ) -> Optional[QtVirtualKeyboard.DesktopInputSelectionControl]:
+    """
+    Reads Qt's data member 'QtVirtualKeyboard::DesktopInputSelectionControl *
+    QtVirtualKeyboard::InputSelectionHandle::m_control'.
+    """
+    #  reads the data member DesktopInputSelectionControl *
+    #      QtVirtualKeyboard::InputSelectionHandle::m_control
+    address = self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard20InputSelectionHandle9m_control',
+    )
+    return QtVirtualKeyboard.DesktopInputSelectionControl._cuteAt(address)
+
+  @m_eventWindow.GET
+  def _getM_eventWindow(self) -> Optional[QWindow]:
+    """
+    Reads Qt's data member 'QWindow *
+    QtVirtualKeyboard::InputSelectionHandle::m_eventWindow'.
+    """
+    #  reads the data member QWindow *
+    #      QtVirtualKeyboard::InputSelectionHandle::m_eventWindow
+    address = self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard20InputSelectionHandle13m_eventWindo'
+        'w',
+    )
+    return QWindow._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -184,6 +226,43 @@ class InputSelectionHandle(QRasterWindow):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_control.SET
+  def _setM_control(
+      self,
+      value: QtVirtualKeyboard.DesktopInputSelectionControl,
+  ) -> None:
+    """
+    Writes Qt's data member 'QtVirtualKeyboard::DesktopInputSelectionControl
+    * QtVirtualKeyboard::InputSelectionHandle::m_control'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtVirtualKeyboard.DesktopInputSelectionControl, NoneType)):
+      raise TypeException(
+          'm_control', value, QtVirtualKeyboard.DesktopInputSelectionControl, NoneType)
+    #  writes the data member DesktopInputSelectionControl *
+    #      QtVirtualKeyboard::InputSelectionHandle::m_control
+    self.uglySide.call(
+        'ritual_set_17QtVirtualKeyboard20InputSelectionHandle9m_control',
+        self._addressOf(value),
+    )
+
+  @m_eventWindow.SET
+  def _setM_eventWindow(self, value: QWindow) -> None:
+    """
+    Writes Qt's data member 'QWindow *
+    QtVirtualKeyboard::InputSelectionHandle::m_eventWindow'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QWindow, NoneType)):
+      raise TypeException('m_eventWindow', value, QWindow, NoneType)
+    #  writes the data member QWindow *
+    #      QtVirtualKeyboard::InputSelectionHandle::m_eventWindow
+    self.uglySide.call(
+        'ritual_set_17QtVirtualKeyboard20InputSelectionHandle13m_eventWindo'
+        'w',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

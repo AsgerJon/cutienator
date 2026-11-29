@@ -33,6 +33,12 @@
     ],
     "ritual_own_ZN23QDefaultAnimationDriver10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_23QDefaultAnimationDriver15m_unified_timer": [
+      "address", "address"
+    ],
+    "ritual_set_23QDefaultAnimationDriver15m_unified_timer": [
+      "nothing", "address", "address"
     ]
   }
 }

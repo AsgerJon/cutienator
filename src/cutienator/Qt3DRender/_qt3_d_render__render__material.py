@@ -16,14 +16,17 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -43,16 +46,17 @@ class Material(Qt3DRender.Render.BackendNode):
   -----------
 
   Every function of Qt's Qt3DRender::Render::Material that has a ritual and
-  that Python can call so far, 3 names in all: 'cleanup', 'syncFromFrontEnd',
-  'effect'. It can be made from Python, in 1 way; see '__init__'.
+  that Python can call so far, 4 names in all: 'cleanup', 'syncFromFrontEnd',
+  'parameters', 'effect'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's Qt3DRender::Render::Material that
+  Python can read are attributes, 2 in all: 'm_parameterPack',
+  'm_effectUuid'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'Qt3DRender::Render::Material::~Material()': the destructor: Python
     never removes a C++ Qt3DRender::Render::Material.
-  - Qt's 'QList<Qt3DCore::QNodeId> Qt3DRender::Render::Material::parameters()
-    const': gives a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -65,9 +69,6 @@ class Material(Qt3DRender.Render.BackendNode):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DRender::Render::Material.
-  - Each name of Qt's Qt3DRender::Render::Material that has no cute function
-    yet, 'parameters', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -92,12 +93,72 @@ class Material(Qt3DRender.Render.BackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::Material, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_parameterPack = Field()
+  m_effectUuid = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_parameterPack.GET
+  def _getM_parameterPack(self) -> Qt3DRender.Render.ParameterPack:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::ParameterPack
+    Qt3DRender::Render::Material::m_parameterPack' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::Material. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member ParameterPack
+    #      Qt3DRender::Render::Material::m_parameterPack
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render8Material15m_parameterPack',
+    )
+    return Qt3DRender.Render.ParameterPack._cuteInside(address, self)
+
+  @m_effectUuid.GET
+  def _getM_effectUuid(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::Material::m_effectUuid' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::Material. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::Material::m_effectUuid
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render8Material12m_effectUuid',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  def parameters(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Calls Qt's 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::Material::parameters() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-material.html#parameters
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QNodeId]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Qt3DCore::QNodeId> Qt3DRender::Render::Material::parameters()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender6Render8Material10parametersEv',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteOwning(address)
 
   def effect(self) -> Qt3DCore.QNodeId:
     """
@@ -123,6 +184,42 @@ class Material(Qt3DRender.Render.BackendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_parameterPack.SET
+  def _setM_parameterPack(
+      self,
+      value: Qt3DRender.Render.ParameterPack,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::ParameterPack
+    Qt3DRender::Render::Material::m_parameterPack'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.Render.ParameterPack):
+      raise TypeException(
+          'm_parameterPack', value, Qt3DRender.Render.ParameterPack)
+    #  writes the data member ParameterPack
+    #      Qt3DRender::Render::Material::m_parameterPack
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render8Material15m_parameterPack',
+        self._valueOf(value),
+    )
+
+  @m_effectUuid.SET
+  def _setM_effectUuid(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::Material::m_effectUuid'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_effectUuid', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::Material::m_effectUuid
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render8Material12m_effectUuid',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -215,15 +312,3 @@ class Material(Qt3DRender.Render.BackendNode):
           'ritual_own_ZN10Qt3DRender6Render8Material16syncFromFrontEndEPKN8'
           'Qt3DCore5QNodeEb')
     self.uglySide.call(ritual, self._addressOf(frontEnd), firstTime)
-
-  @staticmethod
-  def parameters(*__, **_) -> Never:
-    """
-    Qt's 'QList<Qt3DCore::QNodeId> Qt3DRender::Render::Material::parameters()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.Material.parameters' has no cute function yet. "
-        "Qt's 'QList<Qt3DCore::QNodeId> "
-        "Qt3DRender::Render::Material::parameters() const': gives a type "
-        "Python has no way to take yet.")

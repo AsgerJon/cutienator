@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -65,7 +67,9 @@ class QPlaceManagerEngine(QObject):
   'errorOccurred', 'placeAdded', 'placeUpdated', 'placeRemoved',
   'categoryAdded', 'categoryUpdated', 'categoryRemoved', 'dataChanged',
   'manager', 'setManagerName', 'setManagerVersion'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QPlaceManagerEngine that Python can read are attributes, 1 in all: 'd_ptr';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -293,12 +297,30 @@ class QPlaceManagerEngine(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlaceManagerEngine, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[QPlaceManagerEnginePrivate]:
+    """
+    Reads Qt's data member 'QPlaceManagerEnginePrivate *
+    QPlaceManagerEngine::d_ptr'.
+    """
+    #  reads the data member QPlaceManagerEnginePrivate *
+    #      QPlaceManagerEngine::d_ptr
+    address = self.uglySide.call('ritual_get_19QPlaceManagerEngine5d_ptr')
+    from . import QPlaceManagerEnginePrivate
+    return QPlaceManagerEnginePrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -578,6 +600,23 @@ class QPlaceManagerEngine(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.SET
+  def _setD_ptr(self, value: QPlaceManagerEnginePrivate) -> None:
+    """
+    Writes Qt's data member 'QPlaceManagerEnginePrivate *
+    QPlaceManagerEngine::d_ptr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QPlaceManagerEnginePrivate
+    if not isinstance(value, (QPlaceManagerEnginePrivate, NoneType)):
+      raise TypeException(
+          'd_ptr', value, QPlaceManagerEnginePrivate, NoneType)
+    #  writes the data member QPlaceManagerEnginePrivate *
+    #      QPlaceManagerEngine::d_ptr
+    self.uglySide.call(
+        'ritual_set_19QPlaceManagerEngine5d_ptr', self._addressOf(value),
+    )
 
   @overload(QList[QLocale])
   def setLocales(self, locales: QList[QLocale]) -> None:

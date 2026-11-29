@@ -686,3 +686,41 @@ int ritual_own_ZNK7QPixmap6metricEN12QPaintDevice17PaintDeviceMetricE(
     QPaintDevice::PaintDeviceMetric a0) {
   return static_cast<const OwnQPixmap *>(self)->OwnQPixmap::metric(a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<QPixmap>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QPixmap> *ritual_list_make_QPixmap() {
+  return new QList<QPixmap>();
+}
+
+//  void QList<QPixmap>::append(const QPixmap &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QPixmap(QList<QPixmap> *self, const QPixmap *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QPixmap>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QPixmap(const QList<QPixmap> *self) {
+  return self->size();
+}
+
+//  const QPixmap &QList<QPixmap>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QPixmap *ritual_list_at_QPixmap(
+    const QList<QPixmap> *self,
+    long long index) {
+  return new QPixmap(self->at(index));
+}
+
+//  QList<QPixmap>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QPixmap(QList<QPixmap> *self) {
+  delete self;
+}

@@ -7,6 +7,18 @@
   "sigils": {
     "ritual_ZN3QV44Moth5Instr34instr_LoadQmlContextPropertyLookupD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV44Moth5Instr34instr_LoadQmlContextPropertyLookupC1Ev": [
+      "address"
+    ],
+    "ritual_ZN3QV44Moth5Instr34instr_LoadQmlContextPropertyLookupC1ERKS2_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr34instr_LoadQmlContextPropertyLookup5index": [
+      "int", "address"
+    ],
+    "ritual_set_3QV44Moth5Instr34instr_LoadQmlContextPropertyLookup5index": [
+      "nothing", "address", "int"
     ]
   }
 }

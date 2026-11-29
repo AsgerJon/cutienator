@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -55,7 +57,8 @@ class QQuick3DXrOrigin(QQuick3DNode):
   can call so far, 9 names in all: 'metaObject', 'tr', 'camera', 'setCamera',
   'cameraChanged', 'eyeCamera', 'syncCameraSettings', 'resetCameraSettings',
   'updateTrackedCamera'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuick3DXrOrigin that Python can read
+  are attributes, 1 in all: 'm_camera'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -153,12 +156,28 @@ class QQuick3DXrOrigin(QQuick3DNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DXrOrigin, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_camera = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_camera.GET
+  def _getM_camera(self) -> Optional[QQuick3DXrCamera]:
+    """
+    Reads Qt's data member 'QQuick3DXrCamera * QQuick3DXrOrigin::m_camera'.
+    """
+    #  reads the data member QQuick3DXrCamera * QQuick3DXrOrigin::m_camera
+    address = self.uglySide.call('ritual_get_16QQuick3DXrOrigin8m_camera')
+    from . import QQuick3DXrCamera
+    return QQuick3DXrCamera._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -229,6 +248,20 @@ class QQuick3DXrOrigin(QQuick3DNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_camera.SET
+  def _setM_camera(self, value: QQuick3DXrCamera) -> None:
+    """
+    Writes Qt's data member 'QQuick3DXrCamera * QQuick3DXrOrigin::m_camera'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DXrCamera
+    if not isinstance(value, (QQuick3DXrCamera, NoneType)):
+      raise TypeException('m_camera', value, QQuick3DXrCamera, NoneType)
+    #  writes the data member QQuick3DXrCamera * QQuick3DXrOrigin::m_camera
+    self.uglySide.call(
+        'ritual_set_16QQuick3DXrOrigin8m_camera', self._addressOf(value),
+    )
 
   @overload(QQuick3DXrCamera)
   @overload(NoneType)

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,7 +42,10 @@ class ExportSpecifier(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::ExportSpecifier that has a ritual and
   that Python can call so far, 2 names in all: 'firstSourceLocation',
   'lastSourceLocation'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQmlJS::AST::ExportSpecifier that
+  Python can read are attributes, 4 in all: 'identifierToken',
+  'exportedIdentifierToken', 'identifier', 'exportedIdentifier'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,12 +91,77 @@ class ExportSpecifier(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::ExportSpecifier, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  identifierToken = Field()
+  exportedIdentifierToken = Field()
+  identifier = Field()
+  exportedIdentifier = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @identifierToken.GET
+  def _getIdentifierToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ExportSpecifier::identifierToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::ExportSpecifier. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ExportSpecifier::identifierToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST15ExportSpecifier15identifierToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @exportedIdentifierToken.GET
+  def _getExportedIdentifierToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ExportSpecifier::exportedIdentifierToken' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQmlJS::AST::ExportSpecifier. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ExportSpecifier::exportedIdentifierToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST15ExportSpecifier23exportedIdentifierToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @identifier.GET
+  def _getIdentifier(self) -> str:
+    """
+    Reads Qt's data member 'QStringView
+    QQmlJS::AST::ExportSpecifier::identifier'.
+    """
+    #  reads the data member QStringView
+    #      QQmlJS::AST::ExportSpecifier::identifier
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS3AST15ExportSpecifier10identifier',
+    )
+
+  @exportedIdentifier.GET
+  def _getExportedIdentifier(self) -> str:
+    """
+    Reads Qt's data member 'QStringView
+    QQmlJS::AST::ExportSpecifier::exportedIdentifier'.
+    """
+    #  reads the data member QStringView
+    #      QQmlJS::AST::ExportSpecifier::exportedIdentifier
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS3AST15ExportSpecifier18exportedIdentifier',
+    )
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -145,6 +215,72 @@ class ExportSpecifier(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @identifierToken.SET
+  def _setIdentifierToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ExportSpecifier::identifierToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('identifierToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ExportSpecifier::identifierToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST15ExportSpecifier15identifierToken',
+        self._valueOf(value),
+    )
+
+  @exportedIdentifierToken.SET
+  def _setExportedIdentifierToken(
+      self,
+      value: QQmlJS.SourceLocation,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ExportSpecifier::exportedIdentifierToken'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException(
+          'exportedIdentifierToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ExportSpecifier::exportedIdentifierToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST15ExportSpecifier23exportedIdentifierToken',
+        self._valueOf(value),
+    )
+
+  @identifier.SET
+  def _setIdentifier(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QStringView
+    QQmlJS::AST::ExportSpecifier::identifier'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('identifier', value, str)
+    #  writes the data member QStringView
+    #      QQmlJS::AST::ExportSpecifier::identifier
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST15ExportSpecifier10identifier', value,
+    )
+
+  @exportedIdentifier.SET
+  def _setExportedIdentifier(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QStringView
+    QQmlJS::AST::ExportSpecifier::exportedIdentifier'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('exportedIdentifier', value, str)
+    #  writes the data member QStringView
+    #      QQmlJS::AST::ExportSpecifier::exportedIdentifier
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST15ExportSpecifier18exportedIdentifier', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

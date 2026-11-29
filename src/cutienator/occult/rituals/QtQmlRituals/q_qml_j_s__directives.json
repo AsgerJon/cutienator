@@ -22,6 +22,8 @@
     ],
     "ritual_own_ZN6QQmlJS10Directives12importModuleERK7QStringS3_S3_ii": [
       "nothing", "address", "text", "text", "text", "int", "int"
-    ]
+    ],
+    "ritual_ZN6QQmlJS10DirectivesC1Ev": ["address"],
+    "ritual_ZN6QQmlJS10DirectivesC1ERKS0_": ["address", "address"]
   }
 }

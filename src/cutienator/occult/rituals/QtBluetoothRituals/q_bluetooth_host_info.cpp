@@ -137,3 +137,24 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QBluetoothHostInfo(QList<QBluetoothHostInfo> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QBluetoothHostInfoPrivate *
+//      QBluetoothHostInfo::d_ptr
+extern "C" Q_DECL_EXPORT
+QBluetoothHostInfoPrivate *ritual_get_18QBluetoothHostInfo5d_ptr(
+    QBluetoothHostInfo *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QBluetoothHostInfoPrivate *
+//      QBluetoothHostInfo::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QBluetoothHostInfo5d_ptr(
+    QBluetoothHostInfo *self,
+    QBluetoothHostInfoPrivate *value) {
+  self->d_ptr = value;
+}

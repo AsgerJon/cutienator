@@ -8,6 +8,33 @@
     "ritual_ZN30QPropertyBindingSourceLocationC1ERKNSt12experimental15fundamentals_v215source_locationE": [
       "address", "address"
     ],
-    "ritual_ZN30QPropertyBindingSourceLocationD1Ev": ["nothing", "address"]
+    "ritual_ZN30QPropertyBindingSourceLocationD1Ev": ["nothing", "address"],
+    "ritual_ZN30QPropertyBindingSourceLocationC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_30QPropertyBindingSourceLocation8fileName": [
+      "chars", "address"
+    ],
+    "ritual_set_30QPropertyBindingSourceLocation8fileName": [
+      "nothing", "address", "chars"
+    ],
+    "ritual_get_30QPropertyBindingSourceLocation12functionName": [
+      "chars", "address"
+    ],
+    "ritual_set_30QPropertyBindingSourceLocation12functionName": [
+      "nothing", "address", "chars"
+    ],
+    "ritual_get_30QPropertyBindingSourceLocation4line": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_30QPropertyBindingSourceLocation4line": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_30QPropertyBindingSourceLocation6column": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_30QPropertyBindingSourceLocation6column": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

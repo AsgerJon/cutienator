@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -65,7 +68,12 @@ class QHttp2Stream(QObject):
   'uploadDeviceReadChannelFinished', 'uploadDeviceDestroyed',
   'getConnection', 'setState', 'internalSendDATA', 'finishSendDATA',
   'handleDATA', 'handleRST_STREAM', 'handleWINDOW_UPDATE', 'finishWithError',
-  'streamError'. It can be made from Python, in 1 way; see '__init__'.
+  'streamError'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QHttp2Stream that Python can read are attributes, 11
+  in all: 'm_streamID', 'm_recvWindow', 'm_sendWindow',
+  'm_endStreamAfterDATA', 'm_uploadDevice', 'm_uploadByteDevice',
+  'm_downloadBuffer', 'm_state', 'm_isReserved', 'm_owningByteDevice',
+  'm_configuration'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -149,9 +157,10 @@ class QHttp2Stream(QObject):
     What exists
     -----------
 
-    No function of Qt's QHttp2Stream::Configuration yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QHttp2Stream::Configuration yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QHttp2Stream::Configuration that Python can read are attributes, 2 in
+    all: 'useDownloadBuffer', 'useHeaderBuffer'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -196,6 +205,14 @@ class QHttp2Stream(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QHttp2Stream::Configuration, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    useDownloadBuffer = Field()
+    useHeaderBuffer = Field()
 
     #  Virtual Variables
 
@@ -203,9 +220,64 @@ class QHttp2Stream(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @useDownloadBuffer.GET
+    def _getUseDownloadBuffer(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QHttp2Stream::Configuration::useDownloadBuffer'.
+      """
+      #  reads the data member bool
+      #      QHttp2Stream::Configuration::useDownloadBuffer
+      return self.uglySide.call(
+          'ritual_get_12QHttp2Stream13Configuration17useDownloadBuffer',
+      )
+
+    @useHeaderBuffer.GET
+    def _getUseHeaderBuffer(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QHttp2Stream::Configuration::useHeaderBuffer'.
+      """
+      #  reads the data member bool
+      #      QHttp2Stream::Configuration::useHeaderBuffer
+      return self.uglySide.call(
+          'ritual_get_12QHttp2Stream13Configuration15useHeaderBuffer',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @useDownloadBuffer.SET
+    def _setUseDownloadBuffer(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QHttp2Stream::Configuration::useDownloadBuffer'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('useDownloadBuffer', value, bool)
+      #  writes the data member bool
+      #      QHttp2Stream::Configuration::useDownloadBuffer
+      self.uglySide.call(
+          'ritual_set_12QHttp2Stream13Configuration17useDownloadBuffer',
+          value,
+      )
+
+    @useHeaderBuffer.SET
+    def _setUseHeaderBuffer(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QHttp2Stream::Configuration::useHeaderBuffer'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('useHeaderBuffer', value, bool)
+      #  writes the data member bool
+      #      QHttp2Stream::Configuration::useHeaderBuffer
+      self.uglySide.call(
+          'ritual_set_12QHttp2Stream13Configuration15useHeaderBuffer', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -215,9 +287,60 @@ class QHttp2Stream(QObject):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Configuration:
+      """
+      Gives a new QHttp2Stream::Configuration made by Qt's copy constructor:
+      a C++ QHttp2Stream::Configuration of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QHttp2Stream.Configuration(self)
+
+    def __deepcopy__(self, memo: dict) -> Configuration:
+      """As '__copy__': C++ copies a QHttp2Stream::Configuration whole."""
+      return QHttp2Stream.Configuration(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QHttp2Stream::Configuration::Configuration()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qhttp2stream-configuration.html#Configuration
+      """
+      #  QHttp2Stream::Configuration::Configuration()
+      self._noteCreation(QHttp2Stream.Configuration, lambda: Rituals.call(
+          'ritual_ZN12QHttp2Stream13ConfigurationC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QHttp2Stream.Configuration) -> None:
+      """
+      Notes what was given, for Qt's
+      'QHttp2Stream::Configuration::Configuration(const
+      QHttp2Stream::Configuration &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qhttp2stream-configuration.html#Configuration
+
+      Parameters
+      ----------
+
+      other : QHttp2Stream.Configuration
+        Passed on as a value: Qt reads the C++ QHttp2Stream::Configuration,
+        which stays Python's own.
+      """
+      #  QHttp2Stream::Configuration::Configuration(const
+      #      QHttp2Stream::Configuration &other)
+      self._noteCreation(QHttp2Stream.Configuration, lambda: Rituals.call(
+          'ritual_ZN12QHttp2Stream13ConfigurationC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -304,12 +427,142 @@ class QHttp2Stream(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHttp2Stream, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_streamID = Field()
+  m_recvWindow = Field()
+  m_sendWindow = Field()
+  m_endStreamAfterDATA = Field()
+  m_uploadDevice = Field()
+  m_uploadByteDevice = Field()
+  m_downloadBuffer = Field()
+  m_state = Field()
+  m_isReserved = Field()
+  m_owningByteDevice = Field()
+  m_configuration = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_streamID.GET
+  def _getM_streamID(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QHttp2Stream::m_streamID'.
+    """
+    #  reads the data member const quint32 QHttp2Stream::m_streamID
+    return self.uglySide.call('ritual_get_12QHttp2Stream10m_streamID')
+
+  @m_recvWindow.GET
+  def _getM_recvWindow(self) -> int:
+    """
+    Reads Qt's data member 'qint32 QHttp2Stream::m_recvWindow'.
+    """
+    #  reads the data member qint32 QHttp2Stream::m_recvWindow
+    return self.uglySide.call('ritual_get_12QHttp2Stream12m_recvWindow')
+
+  @m_sendWindow.GET
+  def _getM_sendWindow(self) -> int:
+    """
+    Reads Qt's data member 'qint32 QHttp2Stream::m_sendWindow'.
+    """
+    #  reads the data member qint32 QHttp2Stream::m_sendWindow
+    return self.uglySide.call('ritual_get_12QHttp2Stream12m_sendWindow')
+
+  @m_endStreamAfterDATA.GET
+  def _getM_endStreamAfterDATA(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttp2Stream::m_endStreamAfterDATA'.
+    """
+    #  reads the data member bool QHttp2Stream::m_endStreamAfterDATA
+    return self.uglySide.call(
+        'ritual_get_12QHttp2Stream20m_endStreamAfterDATA',
+    )
+
+  @m_uploadDevice.GET
+  def _getM_uploadDevice(self) -> Optional[QIODevice]:
+    """
+    Reads Qt's data member 'QIODevice * QHttp2Stream::m_uploadDevice'.
+    """
+    #  reads the data member QIODevice * QHttp2Stream::m_uploadDevice
+    address = self.uglySide.call('ritual_get_12QHttp2Stream14m_uploadDevice')
+    from ..QtCore import QIODevice
+    return QIODevice._cuteAt(address)
+
+  @m_uploadByteDevice.GET
+  def _getM_uploadByteDevice(self) -> Optional[QNonContiguousByteDevice]:
+    """
+    Reads Qt's data member 'QNonContiguousByteDevice *
+    QHttp2Stream::m_uploadByteDevice'.
+    """
+    #  reads the data member QNonContiguousByteDevice *
+    #      QHttp2Stream::m_uploadByteDevice
+    address = self.uglySide.call(
+        'ritual_get_12QHttp2Stream18m_uploadByteDevice',
+    )
+    from ..QtCore import QNonContiguousByteDevice
+    return QNonContiguousByteDevice._cuteAt(address)
+
+  @m_downloadBuffer.GET
+  def _getM_downloadBuffer(self) -> QByteDataBuffer:
+    """
+    Reads Qt's data member 'QByteDataBuffer QHttp2Stream::m_downloadBuffer'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QHttp2Stream. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QByteDataBuffer QHttp2Stream::m_downloadBuffer
+    address = self.uglySide.call(
+        'ritual_get_12QHttp2Stream16m_downloadBuffer',
+    )
+    from . import QByteDataBuffer
+    return QByteDataBuffer._cuteInside(address, self)
+
+  @m_state.GET
+  def _getM_state(self) -> State:
+    """
+    Reads Qt's data member 'QHttp2Stream::State QHttp2Stream::m_state'.
+    """
+    #  reads the data member State QHttp2Stream::m_state
+    return QHttp2Stream.State(self.uglySide.call(
+        'ritual_get_12QHttp2Stream7m_state',
+    ))
+
+  @m_isReserved.GET
+  def _getM_isReserved(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttp2Stream::m_isReserved'.
+    """
+    #  reads the data member bool QHttp2Stream::m_isReserved
+    return self.uglySide.call('ritual_get_12QHttp2Stream12m_isReserved')
+
+  @m_owningByteDevice.GET
+  def _getM_owningByteDevice(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttp2Stream::m_owningByteDevice'.
+    """
+    #  reads the data member bool QHttp2Stream::m_owningByteDevice
+    return self.uglySide.call(
+        'ritual_get_12QHttp2Stream18m_owningByteDevice',
+    )
+
+  @m_configuration.GET
+  def _getM_configuration(self) -> Configuration:
+    """
+    Reads Qt's data member 'QHttp2Stream::Configuration
+    QHttp2Stream::m_configuration'.
+    """
+    #  reads the data member const Configuration
+    #      QHttp2Stream::m_configuration
+    address = self.uglySide.call(
+        'ritual_get_12QHttp2Stream15m_configuration',
+    )
+    return QHttp2Stream.Configuration._cuteOwning(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -492,6 +745,122 @@ class QHttp2Stream(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_recvWindow.SET
+  def _setM_recvWindow(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint32 QHttp2Stream::m_recvWindow'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_recvWindow', value, int)
+    #  writes the data member qint32 QHttp2Stream::m_recvWindow
+    self.uglySide.call('ritual_set_12QHttp2Stream12m_recvWindow', value)
+
+  @m_sendWindow.SET
+  def _setM_sendWindow(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint32 QHttp2Stream::m_sendWindow'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_sendWindow', value, int)
+    #  writes the data member qint32 QHttp2Stream::m_sendWindow
+    self.uglySide.call('ritual_set_12QHttp2Stream12m_sendWindow', value)
+
+  @m_endStreamAfterDATA.SET
+  def _setM_endStreamAfterDATA(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHttp2Stream::m_endStreamAfterDATA'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_endStreamAfterDATA', value, bool)
+    #  writes the data member bool QHttp2Stream::m_endStreamAfterDATA
+    self.uglySide.call(
+        'ritual_set_12QHttp2Stream20m_endStreamAfterDATA', value,
+    )
+
+  @m_uploadDevice.SET
+  def _setM_uploadDevice(self, value: QIODevice) -> None:
+    """
+    Writes Qt's data member 'QIODevice * QHttp2Stream::m_uploadDevice'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QIODevice
+    if not isinstance(value, (QIODevice, NoneType)):
+      raise TypeException('m_uploadDevice', value, QIODevice, NoneType)
+    #  writes the data member QIODevice * QHttp2Stream::m_uploadDevice
+    self.uglySide.call(
+        'ritual_set_12QHttp2Stream14m_uploadDevice', self._addressOf(value),
+    )
+
+  @m_uploadByteDevice.SET
+  def _setM_uploadByteDevice(self, value: QNonContiguousByteDevice) -> None:
+    """
+    Writes Qt's data member 'QNonContiguousByteDevice *
+    QHttp2Stream::m_uploadByteDevice'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QNonContiguousByteDevice
+    if not isinstance(value, (QNonContiguousByteDevice, NoneType)):
+      raise TypeException(
+          'm_uploadByteDevice', value, QNonContiguousByteDevice, NoneType)
+    #  writes the data member QNonContiguousByteDevice *
+    #      QHttp2Stream::m_uploadByteDevice
+    self.uglySide.call(
+        'ritual_set_12QHttp2Stream18m_uploadByteDevice',
+        self._addressOf(value),
+    )
+
+  @m_downloadBuffer.SET
+  def _setM_downloadBuffer(self, value: QByteDataBuffer) -> None:
+    """
+    Writes Qt's data member 'QByteDataBuffer QHttp2Stream::m_downloadBuffer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QByteDataBuffer
+    if not isinstance(value, QByteDataBuffer):
+      raise TypeException('m_downloadBuffer', value, QByteDataBuffer)
+    #  writes the data member QByteDataBuffer QHttp2Stream::m_downloadBuffer
+    self.uglySide.call(
+        'ritual_set_12QHttp2Stream16m_downloadBuffer', self._valueOf(value),
+    )
+
+  @m_state.SET
+  def _setM_state(self, value: State) -> None:
+    """
+    Writes Qt's data member 'QHttp2Stream::State QHttp2Stream::m_state'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QHttp2Stream.State):
+      raise TypeException('m_state', value, QHttp2Stream.State)
+    #  writes the data member State QHttp2Stream::m_state
+    self.uglySide.call('ritual_set_12QHttp2Stream7m_state', value.value)
+
+  @m_isReserved.SET
+  def _setM_isReserved(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHttp2Stream::m_isReserved'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isReserved', value, bool)
+    #  writes the data member bool QHttp2Stream::m_isReserved
+    self.uglySide.call('ritual_set_12QHttp2Stream12m_isReserved', value)
+
+  @m_owningByteDevice.SET
+  def _setM_owningByteDevice(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHttp2Stream::m_owningByteDevice'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_owningByteDevice', value, bool)
+    #  writes the data member bool QHttp2Stream::m_owningByteDevice
+    self.uglySide.call(
+        'ritual_set_12QHttp2Stream18m_owningByteDevice', value,
+    )
 
   @overload(State)
   def setState(self, newState: State) -> None:

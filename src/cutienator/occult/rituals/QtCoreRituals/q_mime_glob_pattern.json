@@ -21,6 +21,23 @@
     "ritual_ZNK16QMimeGlobPattern17detectPatternTypeE11QStringView": [
       "int", "address", "text"
     ],
-    "ritual_ZN16QMimeGlobPatternD1Ev": ["nothing", "address"]
+    "ritual_ZN16QMimeGlobPatternD1Ev": ["nothing", "address"],
+    "ritual_ZN16QMimeGlobPatternC1ERKS_": ["address", "address"],
+    "ritual_get_16QMimeGlobPattern9m_pattern": ["text", "address"],
+    "ritual_set_16QMimeGlobPattern9m_pattern": ["nothing", "address", "text"],
+    "ritual_get_16QMimeGlobPattern10m_mimeType": ["text", "address"],
+    "ritual_set_16QMimeGlobPattern10m_mimeType": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_16QMimeGlobPattern8m_weight": ["int", "address"],
+    "ritual_set_16QMimeGlobPattern8m_weight": ["nothing", "address", "int"],
+    "ritual_get_16QMimeGlobPattern17m_caseSensitivity": ["int", "address"],
+    "ritual_set_16QMimeGlobPattern17m_caseSensitivity": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QMimeGlobPattern13m_patternType": ["int", "address"],
+    "ritual_set_16QMimeGlobPattern13m_patternType": [
+      "nothing", "address", "int"
+    ]
   }
 }

@@ -8,6 +8,111 @@
     "ritual_ZN33QOpcUaMonitoringParametersPrivateC1Ev": ["address"],
     "ritual_ZN33QOpcUaMonitoringParametersPrivateD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN33QOpcUaMonitoringParametersPrivateC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_33QOpcUaMonitoringParametersPrivate16samplingInterval": [
+      "double", "address"
+    ],
+    "ritual_set_33QOpcUaMonitoringParametersPrivate16samplingInterval": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_33QOpcUaMonitoringParametersPrivate6filter": [
+      "address", "address"
+    ],
+    "ritual_set_33QOpcUaMonitoringParametersPrivate6filter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QOpcUaMonitoringParametersPrivate12filterResult": [
+      "address", "address"
+    ],
+    "ritual_set_33QOpcUaMonitoringParametersPrivate12filterResult": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QOpcUaMonitoringParametersPrivate9queueSize": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_33QOpcUaMonitoringParametersPrivate9queueSize": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_33QOpcUaMonitoringParametersPrivate13discardOldest": [
+      "bool", "address"
+    ],
+    "ritual_set_33QOpcUaMonitoringParametersPrivate13discardOldest": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_33QOpcUaMonitoringParametersPrivate14monitoringMode": [
+      "int", "address"
+    ],
+    "ritual_set_33QOpcUaMonitoringParametersPrivate14monitoringMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_33QOpcUaMonitoringParametersPrivate10indexRange": [
+      "text", "address"
+    ],
+    "ritual_set_33QOpcUaMonitoringParametersPrivate10indexRange": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_33QOpcUaMonitoringParametersPrivate14subscriptionId": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_33QOpcUaMonitoringParametersPrivate14subscriptionId": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_33QOpcUaMonitoringParametersPrivate15monitoredItemId": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_33QOpcUaMonitoringParametersPrivate15monitoredItemId": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_33QOpcUaMonitoringParametersPrivate18publishingInterval": [
+      "double", "address"
+    ],
+    "ritual_set_33QOpcUaMonitoringParametersPrivate18publishingInterval": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_33QOpcUaMonitoringParametersPrivate13lifetimeCount": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_33QOpcUaMonitoringParametersPrivate13lifetimeCount": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_33QOpcUaMonitoringParametersPrivate17maxKeepAliveCount": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_33QOpcUaMonitoringParametersPrivate17maxKeepAliveCount": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_33QOpcUaMonitoringParametersPrivate26maxNotificationsPerPublish": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_33QOpcUaMonitoringParametersPrivate26maxNotificationsPerPublish": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_33QOpcUaMonitoringParametersPrivate8priority": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_33QOpcUaMonitoringParametersPrivate8priority": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_33QOpcUaMonitoringParametersPrivate17publishingEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_33QOpcUaMonitoringParametersPrivate17publishingEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_33QOpcUaMonitoringParametersPrivate10statusCode": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_33QOpcUaMonitoringParametersPrivate10statusCode": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_33QOpcUaMonitoringParametersPrivate6shared": [
+      "int", "address"
+    ],
+    "ritual_set_33QOpcUaMonitoringParametersPrivate6shared": [
+      "nothing", "address", "int"
     ]
   }
 }

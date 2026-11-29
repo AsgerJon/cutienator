@@ -28,6 +28,16 @@
     ],
     "ritual_ZN19QQuickMnemonicLabel14updateMnemonicEv": [
       "nothing", "address"
+    ],
+    "ritual_get_19QQuickMnemonicLabel17m_mnemonicVisible": [
+      "bool", "address"
+    ],
+    "ritual_set_19QQuickMnemonicLabel17m_mnemonicVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickMnemonicLabel10m_fullText": ["text", "address"],
+    "ritual_set_19QQuickMnemonicLabel10m_fullText": [
+      "nothing", "address", "text"
     ]
   }
 }

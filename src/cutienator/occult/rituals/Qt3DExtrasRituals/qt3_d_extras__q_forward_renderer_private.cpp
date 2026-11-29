@@ -163,3 +163,109 @@ bool ritual_take_Qt3DExtras_QForwardRendererPrivate(
     void *call) {
   return static_cast<CuteQt3DExtras_QForwardRendererPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt3DRender::QRenderSurfaceSelector *
+//      Qt3DExtras::QForwardRendererPrivate::m_surfaceSelector
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderSurfaceSelector *ritual_get_10Qt3DExtras23QForwardRendererPrivate17m_surfaceSelector(
+    Qt3DExtras::QForwardRendererPrivate *self) {
+  return self->m_surfaceSelector;
+}
+
+//  writes the data member Qt3DRender::QRenderSurfaceSelector *
+//      Qt3DExtras::QForwardRendererPrivate::m_surfaceSelector
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras23QForwardRendererPrivate17m_surfaceSelector(
+    Qt3DExtras::QForwardRendererPrivate *self,
+    Qt3DRender::QRenderSurfaceSelector *value) {
+  self->m_surfaceSelector = value;
+}
+
+//  reads the data member Qt3DRender::QViewport *
+//      Qt3DExtras::QForwardRendererPrivate::m_viewport
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QViewport *ritual_get_10Qt3DExtras23QForwardRendererPrivate10m_viewport(
+    Qt3DExtras::QForwardRendererPrivate *self) {
+  return self->m_viewport;
+}
+
+//  writes the data member Qt3DRender::QViewport *
+//      Qt3DExtras::QForwardRendererPrivate::m_viewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras23QForwardRendererPrivate10m_viewport(
+    Qt3DExtras::QForwardRendererPrivate *self,
+    Qt3DRender::QViewport *value) {
+  self->m_viewport = value;
+}
+
+//  reads the data member Qt3DRender::QCameraSelector *
+//      Qt3DExtras::QForwardRendererPrivate::m_cameraSelector
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QCameraSelector *ritual_get_10Qt3DExtras23QForwardRendererPrivate16m_cameraSelector(
+    Qt3DExtras::QForwardRendererPrivate *self) {
+  return self->m_cameraSelector;
+}
+
+//  writes the data member Qt3DRender::QCameraSelector *
+//      Qt3DExtras::QForwardRendererPrivate::m_cameraSelector
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras23QForwardRendererPrivate16m_cameraSelector(
+    Qt3DExtras::QForwardRendererPrivate *self,
+    Qt3DRender::QCameraSelector *value) {
+  self->m_cameraSelector = value;
+}
+
+//  reads the data member Qt3DRender::QClearBuffers *
+//      Qt3DExtras::QForwardRendererPrivate::m_clearBuffer
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QClearBuffers *ritual_get_10Qt3DExtras23QForwardRendererPrivate13m_clearBuffer(
+    Qt3DExtras::QForwardRendererPrivate *self) {
+  return self->m_clearBuffer;
+}
+
+//  writes the data member Qt3DRender::QClearBuffers *
+//      Qt3DExtras::QForwardRendererPrivate::m_clearBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras23QForwardRendererPrivate13m_clearBuffer(
+    Qt3DExtras::QForwardRendererPrivate *self,
+    Qt3DRender::QClearBuffers *value) {
+  self->m_clearBuffer = value;
+}
+
+//  reads the data member Qt3DRender::QFrustumCulling *
+//      Qt3DExtras::QForwardRendererPrivate::m_frustumCulling
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QFrustumCulling *ritual_get_10Qt3DExtras23QForwardRendererPrivate16m_frustumCulling(
+    Qt3DExtras::QForwardRendererPrivate *self) {
+  return self->m_frustumCulling;
+}
+
+//  writes the data member Qt3DRender::QFrustumCulling *
+//      Qt3DExtras::QForwardRendererPrivate::m_frustumCulling
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras23QForwardRendererPrivate16m_frustumCulling(
+    Qt3DExtras::QForwardRendererPrivate *self,
+    Qt3DRender::QFrustumCulling *value) {
+  self->m_frustumCulling = value;
+}
+
+//  reads the data member Qt3DRender::QDebugOverlay *
+//      Qt3DExtras::QForwardRendererPrivate::m_debugOverlay
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QDebugOverlay *ritual_get_10Qt3DExtras23QForwardRendererPrivate14m_debugOverlay(
+    Qt3DExtras::QForwardRendererPrivate *self) {
+  return self->m_debugOverlay;
+}
+
+//  writes the data member Qt3DRender::QDebugOverlay *
+//      Qt3DExtras::QForwardRendererPrivate::m_debugOverlay
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras23QForwardRendererPrivate14m_debugOverlay(
+    Qt3DExtras::QForwardRendererPrivate *self,
+    Qt3DRender::QDebugOverlay *value) {
+  self->m_debugOverlay = value;
+}

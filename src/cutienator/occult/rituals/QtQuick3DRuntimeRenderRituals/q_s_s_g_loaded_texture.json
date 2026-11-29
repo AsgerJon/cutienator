@@ -29,6 +29,40 @@
     ],
     "ritual_ZN17QSSGLoadedTexture17loadLightmapImageERK7QStringRK23QSSGRenderTextureFormatS2_": [
       "address", "text", "address", "text"
-    ]
+    ],
+    "ritual_ZN17QSSGLoadedTextureC1Ev": ["address"],
+    "ritual_ZN17QSSGLoadedTextureC1ERKS_": ["address", "address"],
+    "ritual_get_17QSSGLoadedTexture5width": ["int", "address"],
+    "ritual_set_17QSSGLoadedTexture5width": ["nothing", "address", "int"],
+    "ritual_get_17QSSGLoadedTexture6height": ["int", "address"],
+    "ritual_set_17QSSGLoadedTexture6height": ["nothing", "address", "int"],
+    "ritual_get_17QSSGLoadedTexture5depth": ["int", "address"],
+    "ritual_set_17QSSGLoadedTexture5depth": ["nothing", "address", "int"],
+    "ritual_get_17QSSGLoadedTexture10components": ["int", "address"],
+    "ritual_set_17QSSGLoadedTexture10components": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QSSGLoadedTexture4data": ["address", "address"],
+    "ritual_set_17QSSGLoadedTexture4data": ["nothing", "address", "address"],
+    "ritual_get_17QSSGLoadedTexture8ownsData": ["bool", "address"],
+    "ritual_set_17QSSGLoadedTexture8ownsData": ["nothing", "address", "bool"],
+    "ritual_get_17QSSGLoadedTexture15textureFileData": ["address", "address"],
+    "ritual_set_17QSSGLoadedTexture15textureFileData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSSGLoadedTexture5image": ["address", "address"],
+    "ritual_set_17QSSGLoadedTexture5image": ["nothing", "address", "address"],
+    "ritual_get_17QSSGLoadedTexture15dataSizeInBytes": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17QSSGLoadedTexture15dataSizeInBytes": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17QSSGLoadedTexture6format": ["address", "address"],
+    "ritual_set_17QSSGLoadedTexture6format": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSSGLoadedTexture6isSRGB": ["bool", "address"],
+    "ritual_set_17QSSGLoadedTexture6isSRGB": ["nothing", "address", "bool"]
   }
 }

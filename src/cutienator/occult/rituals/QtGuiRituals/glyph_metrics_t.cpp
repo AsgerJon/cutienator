@@ -62,3 +62,98 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15glyph_metrics_tD1Ev(glyph_metrics_t *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  glyph_metrics_t::glyph_metrics_t(const glyph_metrics_t &other)
+extern "C" Q_DECL_EXPORT
+glyph_metrics_t *ritual_ZN15glyph_metrics_tC1ERKS_(
+    const glyph_metrics_t *other) {
+  return new glyph_metrics_t(*other);
+}
+
+//  reads the data member QFixed glyph_metrics_t::x
+extern "C" Q_DECL_EXPORT
+QFixed *ritual_get_15glyph_metrics_t1x(glyph_metrics_t *self) {
+  return &self->x;
+}
+
+//  writes the data member QFixed glyph_metrics_t::x
+extern "C" Q_DECL_EXPORT
+void ritual_set_15glyph_metrics_t1x(
+    glyph_metrics_t *self,
+    const QFixed *value) {
+  self->x = *value;
+}
+
+//  reads the data member QFixed glyph_metrics_t::y
+extern "C" Q_DECL_EXPORT
+QFixed *ritual_get_15glyph_metrics_t1y(glyph_metrics_t *self) {
+  return &self->y;
+}
+
+//  writes the data member QFixed glyph_metrics_t::y
+extern "C" Q_DECL_EXPORT
+void ritual_set_15glyph_metrics_t1y(
+    glyph_metrics_t *self,
+    const QFixed *value) {
+  self->y = *value;
+}
+
+//  reads the data member QFixed glyph_metrics_t::width
+extern "C" Q_DECL_EXPORT
+QFixed *ritual_get_15glyph_metrics_t5width(glyph_metrics_t *self) {
+  return &self->width;
+}
+
+//  writes the data member QFixed glyph_metrics_t::width
+extern "C" Q_DECL_EXPORT
+void ritual_set_15glyph_metrics_t5width(
+    glyph_metrics_t *self,
+    const QFixed *value) {
+  self->width = *value;
+}
+
+//  reads the data member QFixed glyph_metrics_t::height
+extern "C" Q_DECL_EXPORT
+QFixed *ritual_get_15glyph_metrics_t6height(glyph_metrics_t *self) {
+  return &self->height;
+}
+
+//  writes the data member QFixed glyph_metrics_t::height
+extern "C" Q_DECL_EXPORT
+void ritual_set_15glyph_metrics_t6height(
+    glyph_metrics_t *self,
+    const QFixed *value) {
+  self->height = *value;
+}
+
+//  reads the data member QFixed glyph_metrics_t::xoff
+extern "C" Q_DECL_EXPORT
+QFixed *ritual_get_15glyph_metrics_t4xoff(glyph_metrics_t *self) {
+  return &self->xoff;
+}
+
+//  writes the data member QFixed glyph_metrics_t::xoff
+extern "C" Q_DECL_EXPORT
+void ritual_set_15glyph_metrics_t4xoff(
+    glyph_metrics_t *self,
+    const QFixed *value) {
+  self->xoff = *value;
+}
+
+//  reads the data member QFixed glyph_metrics_t::yoff
+extern "C" Q_DECL_EXPORT
+QFixed *ritual_get_15glyph_metrics_t4yoff(glyph_metrics_t *self) {
+  return &self->yoff;
+}
+
+//  writes the data member QFixed glyph_metrics_t::yoff
+extern "C" Q_DECL_EXPORT
+void ritual_set_15glyph_metrics_t4yoff(
+    glyph_metrics_t *self,
+    const QFixed *value) {
+  self->yoff = *value;
+}

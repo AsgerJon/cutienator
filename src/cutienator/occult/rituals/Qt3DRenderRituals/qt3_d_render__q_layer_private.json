@@ -10,6 +10,12 @@
     "ritual_ZNK10Qt3DRender13QLayerPrivate6q_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QLayerPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DRender13QLayerPrivate11m_recursive": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender13QLayerPrivate11m_recursive": [
+      "nothing", "address", "bool"
     ]
   }
 }

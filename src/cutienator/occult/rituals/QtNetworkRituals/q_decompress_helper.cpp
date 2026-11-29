@@ -256,3 +256,228 @@ qint64 ritual_ZNK17QDecompressHelper21encodedBytesAvailableEv(
 }
 
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http)
+
+//  reads the data member QByteDataBuffer
+//      QDecompressHelper::compressedDataBuffer
+extern "C" Q_DECL_EXPORT
+QByteDataBuffer *ritual_get_17QDecompressHelper20compressedDataBuffer(
+    QDecompressHelper *self) {
+  return &self->compressedDataBuffer;
+}
+
+//  writes the data member QByteDataBuffer
+//      QDecompressHelper::compressedDataBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDecompressHelper20compressedDataBuffer(
+    QDecompressHelper *self,
+    const QByteDataBuffer *value) {
+  self->compressedDataBuffer = *value;
+}
+
+//  reads the data member QByteDataBuffer
+//      QDecompressHelper::decompressedDataBuffer
+extern "C" Q_DECL_EXPORT
+QByteDataBuffer *ritual_get_17QDecompressHelper22decompressedDataBuffer(
+    QDecompressHelper *self) {
+  return &self->decompressedDataBuffer;
+}
+
+//  writes the data member QByteDataBuffer
+//      QDecompressHelper::decompressedDataBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDecompressHelper22decompressedDataBuffer(
+    QDecompressHelper *self,
+    const QByteDataBuffer *value) {
+  self->decompressedDataBuffer = *value;
+}
+
+//  reads the data member const qsizetype
+//      QDecompressHelper::MaxDecompressedDataBufferSize
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_17QDecompressHelper29MaxDecompressedDataBufferSize(
+    QDecompressHelper *self) {
+  return self->MaxDecompressedDataBufferSize;
+}
+
+//  reads the data member bool QDecompressHelper::decoderHasData
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QDecompressHelper14decoderHasData(
+    QDecompressHelper *self) {
+  return self->decoderHasData;
+}
+
+//  writes the data member bool QDecompressHelper::decoderHasData
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDecompressHelper14decoderHasData(
+    QDecompressHelper *self,
+    bool value) {
+  self->decoderHasData = value;
+}
+
+//  reads the data member bool QDecompressHelper::countDecompressed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QDecompressHelper17countDecompressed(
+    QDecompressHelper *self) {
+  return self->countDecompressed;
+}
+
+//  writes the data member bool QDecompressHelper::countDecompressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDecompressHelper17countDecompressed(
+    QDecompressHelper *self,
+    bool value) {
+  self->countDecompressed = value;
+}
+
+//  reads the data member QString QDecompressHelper::errorStr
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QDecompressHelper8errorStr(QDecompressHelper *self) {
+  return new QString(self->errorStr);
+}
+
+//  writes the data member QString QDecompressHelper::errorStr
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDecompressHelper8errorStr(
+    QDecompressHelper *self,
+    const QString *value) {
+  self->errorStr = *value;
+}
+
+//  reads the data member qint64 QDecompressHelper::archiveBombCheckThreshold
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_17QDecompressHelper25archiveBombCheckThreshold(
+    QDecompressHelper *self) {
+  return self->archiveBombCheckThreshold;
+}
+
+//  writes the data member qint64
+//      QDecompressHelper::archiveBombCheckThreshold
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDecompressHelper25archiveBombCheckThreshold(
+    QDecompressHelper *self,
+    qint64 value) {
+  self->archiveBombCheckThreshold = value;
+}
+
+//  reads the data member qint64 QDecompressHelper::totalUncompressedBytes
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_17QDecompressHelper22totalUncompressedBytes(
+    QDecompressHelper *self) {
+  return self->totalUncompressedBytes;
+}
+
+//  writes the data member qint64 QDecompressHelper::totalUncompressedBytes
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDecompressHelper22totalUncompressedBytes(
+    QDecompressHelper *self,
+    qint64 value) {
+  self->totalUncompressedBytes = value;
+}
+
+//  reads the data member qint64 QDecompressHelper::totalCompressedBytes
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_17QDecompressHelper20totalCompressedBytes(
+    QDecompressHelper *self) {
+  return self->totalCompressedBytes;
+}
+
+//  writes the data member qint64 QDecompressHelper::totalCompressedBytes
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDecompressHelper20totalCompressedBytes(
+    QDecompressHelper *self,
+    qint64 value) {
+  self->totalCompressedBytes = value;
+}
+
+//  reads the data member qint64 QDecompressHelper::totalBytesRead
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_17QDecompressHelper14totalBytesRead(
+    QDecompressHelper *self) {
+  return self->totalBytesRead;
+}
+
+//  writes the data member qint64 QDecompressHelper::totalBytesRead
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDecompressHelper14totalBytesRead(
+    QDecompressHelper *self,
+    qint64 value) {
+  self->totalBytesRead = value;
+}
+
+//  reads the data member ContentEncoding QDecompressHelper::contentEncoding
+extern "C" Q_DECL_EXPORT
+QDecompressHelper::ContentEncoding ritual_get_17QDecompressHelper15contentEncoding(
+    QDecompressHelper *self) {
+  return self->contentEncoding;
+}
+
+//  writes the data member ContentEncoding QDecompressHelper::contentEncoding
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDecompressHelper15contentEncoding(
+    QDecompressHelper *self,
+    QDecompressHelper::ContentEncoding value) {
+  self->contentEncoding = value;
+}
+
+//  reads the data member void * QDecompressHelper::decoderPointer
+extern "C" Q_DECL_EXPORT
+void *ritual_get_17QDecompressHelper14decoderPointer(
+    QDecompressHelper *self) {
+  return self->decoderPointer;
+}
+
+//  writes the data member void * QDecompressHelper::decoderPointer
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDecompressHelper14decoderPointer(
+    QDecompressHelper *self,
+    void *value) {
+  self->decoderPointer = value;
+}
+
+#if QT_CONFIG(brotli)
+//  reads the data member const uint8_t *
+//      QDecompressHelper::brotliUnconsumedDataPtr
+extern "C" Q_DECL_EXPORT
+const uint8_t *ritual_get_17QDecompressHelper23brotliUnconsumedDataPtr(
+    QDecompressHelper *self) {
+  return self->brotliUnconsumedDataPtr;
+}
+#endif  // QT_CONFIG(brotli)
+
+#if QT_CONFIG(brotli)
+//  writes the data member const uint8_t *
+//      QDecompressHelper::brotliUnconsumedDataPtr
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDecompressHelper23brotliUnconsumedDataPtr(
+    QDecompressHelper *self,
+    const uint8_t *value) {
+  self->brotliUnconsumedDataPtr = value;
+}
+#endif  // QT_CONFIG(brotli)
+
+#if QT_CONFIG(brotli)
+//  reads the data member size_t QDecompressHelper::brotliUnconsumedAmount
+extern "C" Q_DECL_EXPORT
+size_t ritual_get_17QDecompressHelper22brotliUnconsumedAmount(
+    QDecompressHelper *self) {
+  return self->brotliUnconsumedAmount;
+}
+#endif  // QT_CONFIG(brotli)
+
+#if QT_CONFIG(brotli)
+//  writes the data member size_t QDecompressHelper::brotliUnconsumedAmount
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDecompressHelper22brotliUnconsumedAmount(
+    QDecompressHelper *self,
+    size_t value) {
+  self->brotliUnconsumedAmount = value;
+}
+#endif  // QT_CONFIG(brotli)
+
+#endif  // QT_CONFIG(http)

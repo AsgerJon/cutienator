@@ -232,3 +232,27 @@ bool ritual_own_ZNK13QPlatformDrag14ownsDragObjectEv(
 
 #endif  // QT_CONFIG(draganddrop)
 #endif  // QT_CONFIG(draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(draganddrop)
+#if QT_CONFIG(draganddrop)
+
+//  reads the data member QPlatformDragPrivate * QPlatformDrag::d_ptr
+extern "C" Q_DECL_EXPORT
+QPlatformDragPrivate *ritual_get_13QPlatformDrag5d_ptr(QPlatformDrag *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QPlatformDragPrivate * QPlatformDrag::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPlatformDrag5d_ptr(
+    QPlatformDrag *self,
+    QPlatformDragPrivate *value) {
+  self->d_ptr = value;
+}
+
+#endif  // QT_CONFIG(draganddrop)
+#endif  // QT_CONFIG(draganddrop)

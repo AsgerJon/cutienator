@@ -22,6 +22,58 @@
     "ritual_ZN19BarItemModelHandler12resolveModelEv": ["nothing", "address"],
     "ritual_take_BarItemModelHandler": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_19BarItemModelHandler7m_proxy": ["address", "address"],
+    "ritual_set_19BarItemModelHandler7m_proxy": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19BarItemModelHandler13m_columnCount": [
+      "long long", "address"
+    ],
+    "ritual_set_19BarItemModelHandler13m_columnCount": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_19BarItemModelHandler11m_valueRole": ["int", "address"],
+    "ritual_set_19BarItemModelHandler11m_valueRole": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19BarItemModelHandler14m_rotationRole": ["int", "address"],
+    "ritual_set_19BarItemModelHandler14m_rotationRole": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19BarItemModelHandler14m_valuePattern": [
+      "address", "address"
+    ],
+    "ritual_set_19BarItemModelHandler14m_valuePattern": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19BarItemModelHandler17m_rotationPattern": [
+      "address", "address"
+    ],
+    "ritual_set_19BarItemModelHandler17m_rotationPattern": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19BarItemModelHandler14m_valueReplace": ["text", "address"],
+    "ritual_set_19BarItemModelHandler14m_valueReplace": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19BarItemModelHandler17m_rotationReplace": [
+      "text", "address"
+    ],
+    "ritual_set_19BarItemModelHandler17m_rotationReplace": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19BarItemModelHandler18m_haveValuePattern": [
+      "bool", "address"
+    ],
+    "ritual_set_19BarItemModelHandler18m_haveValuePattern": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19BarItemModelHandler21m_haveRotationPattern": [
+      "bool", "address"
+    ],
+    "ritual_set_19BarItemModelHandler21m_haveRotationPattern": [
+      "nothing", "address", "bool"
     ]
   }
 }

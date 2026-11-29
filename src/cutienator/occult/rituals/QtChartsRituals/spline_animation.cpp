@@ -449,3 +449,39 @@ void ritual_own_ZN15SplineAnimation11updateStateEN18QAbstractAnimation5StateES1_
 }
 
 #endif  // QT_CONFIG(charts_spline_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_spline_chart)
+
+//  reads the data member SplineChartItem * SplineAnimation::m_item
+extern "C" Q_DECL_EXPORT
+SplineChartItem *ritual_get_15SplineAnimation6m_item(SplineAnimation *self) {
+  return self->m_item;
+}
+
+//  writes the data member SplineChartItem * SplineAnimation::m_item
+extern "C" Q_DECL_EXPORT
+void ritual_set_15SplineAnimation6m_item(
+    SplineAnimation *self,
+    SplineChartItem *value) {
+  self->m_item = value;
+}
+
+//  reads the data member bool SplineAnimation::m_valid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15SplineAnimation7m_valid(SplineAnimation *self) {
+  return self->m_valid;
+}
+
+//  writes the data member bool SplineAnimation::m_valid
+extern "C" Q_DECL_EXPORT
+void ritual_set_15SplineAnimation7m_valid(
+    SplineAnimation *self,
+    bool value) {
+  self->m_valid = value;
+}
+
+#endif  // QT_CONFIG(charts_spline_chart)

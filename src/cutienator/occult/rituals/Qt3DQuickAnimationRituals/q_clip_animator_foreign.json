@@ -8,6 +8,8 @@
     "ritual_ZN20QClipAnimatorForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN20QClipAnimatorForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN20QClipAnimatorForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN20QClipAnimatorForeignC1Ev": ["address"],
+    "ritual_ZN20QClipAnimatorForeignC1ERKS_": ["address", "address"]
   }
 }

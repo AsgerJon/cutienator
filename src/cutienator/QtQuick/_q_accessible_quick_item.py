@@ -16,6 +16,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -67,7 +69,7 @@ class QAccessibleQuickItem(QAccessibleObject, QAccessibleActionInterface, QAcces
   -----------
 
   Every function of Qt's QAccessibleQuickItem that has a ritual and that
-  Python can call so far, 42 names in all: 'isValid', 'window', 'rect',
+  Python can call so far, 43 names in all: 'isValid', 'window', 'rect',
   'viewRect', 'clipsChildren', 'childAt', 'parent', 'child', 'childCount',
   'indexOfChild', 'childItems', 'state', 'role', 'text', 'setText',
   'isAccessible', 'actionNames', 'doAction', 'keyBindingsForAction',
@@ -76,8 +78,10 @@ class QAccessibleQuickItem(QAccessibleObject, QAccessibleActionInterface, QAcces
   'removeSelection', 'setSelection', 'cursorPosition', 'setCursorPosition',
   'textBeforeOffset', 'textAfterOffset', 'textAtOffset', 'characterCount',
   'characterRect', 'offsetAtPoint', 'scrollToSubstring', 'attributes',
-  'textDocument', 'attributeValue', 'item'. It can be made from Python, in 1
-  way; see '__init__'.
+  'textDocument', 'attributeKeys', 'attributeValue', 'item'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QAccessibleQuickItem that Python can read are attributes, 1 in all:
+  'm_doc'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,8 +89,6 @@ class QAccessibleQuickItem(QAccessibleObject, QAccessibleActionInterface, QAcces
   - Qt's 'QList<std::pair<QAccessibleInterface *, QAccessible::Relation>>
     QAccessibleQuickItem::relations(QAccessible::Relation match) const':
     gives a type Python has no way to take yet.
-  - Qt's 'QList<QAccessible::Attribute> QAccessibleQuickItem::attributeKeys()
-    const': gives a type Python has no way to take yet.
   - Qt's 'void
     *QAccessibleQuickItem::interface_cast(QAccessible::InterfaceType t)':
     gives 'void', which has no cute class yet.
@@ -142,12 +144,28 @@ class QAccessibleQuickItem(QAccessibleObject, QAccessibleActionInterface, QAcces
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAccessibleQuickItem, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_doc = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_doc.GET
+  def _getM_doc(self) -> Optional[QTextDocument]:
+    """
+    Reads Qt's data member 'QTextDocument * QAccessibleQuickItem::m_doc'.
+    """
+    #  reads the data member QTextDocument * QAccessibleQuickItem::m_doc
+    address = self.uglySide.call('ritual_get_20QAccessibleQuickItem5m_doc')
+    from ..QtGui import QTextDocument
+    return QTextDocument._cuteAt(address)
 
   def isValid(self) -> bool:
     """
@@ -890,6 +908,27 @@ class QAccessibleQuickItem(QAccessibleObject, QAccessibleActionInterface, QAcces
     from ..QtGui import QTextDocument
     return QTextDocument._cuteAt(address)
 
+  def attributeKeys(self) -> QList[QAccessible.Attribute]:
+    """
+    Calls Qt's 'QList<QAccessible::Attribute>
+    QAccessibleQuickItem::attributeKeys() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessiblequickitem.html#attributeKeys
+
+    Returns
+    -------
+
+    QList[QAccessible.Attribute]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QAccessible::Attribute> QAccessibleQuickItem::attributeKeys()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK20QAccessibleQuickItem13attributeKeysEv',
+    )
+    return QList[QAccessible.Attribute]._cuteOwning(address)
+
   @overload(QAccessible.Attribute)
   def attributeValue(self, key: QAccessible.Attribute) -> QVariant:
     """
@@ -945,6 +984,20 @@ class QAccessibleQuickItem(QAccessibleObject, QAccessibleActionInterface, QAcces
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_doc.SET
+  def _setM_doc(self, value: QTextDocument) -> None:
+    """
+    Writes Qt's data member 'QTextDocument * QAccessibleQuickItem::m_doc'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QTextDocument
+    if not isinstance(value, (QTextDocument, NoneType)):
+      raise TypeException('m_doc', value, QTextDocument, NoneType)
+    #  writes the data member QTextDocument * QAccessibleQuickItem::m_doc
+    self.uglySide.call(
+        'ritual_set_20QAccessibleQuickItem5m_doc', self._addressOf(value),
+    )
 
   @overload(QAccessible.Text, str)
   def setText(self, textType: QAccessible.Text, text: str) -> None:

@@ -15,7 +15,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QMap, QObject
+from ..QtCore import Qt, QList, QMap, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -51,18 +51,19 @@ class QVirtualKeyboardInputEngine(QObject):
   -----------
 
   Every function of Qt's QVirtualKeyboardInputEngine that has a ritual and
-  that Python can call so far, 36 names in all: 'metaObject', 'tr', 'init',
+  that Python can call so far, 38 names in all: 'metaObject', 'tr', 'init',
   'virtualKeyPress', 'virtualKeyCancel', 'virtualKeyRelease',
   'virtualKeyClick', 'inputContext', 'activeKey', 'previousKey',
-  'inputMethod', 'setInputMethod', 'inputMode', 'setInputMode',
-  'wordCandidateListModel', 'wordCandidateListVisibleHint', 'traceBegin',
-  'traceEnd', 'clickPreeditText', 'virtualKeyClicked', 'activeKeyChanged',
-  'previousKeyChanged', 'inputMethodChanged', 'inputMethodReset',
-  'inputMethodUpdate', 'inputModesChanged', 'inputModeChanged',
-  'patternRecognitionModesChanged', 'wordCandidateListModelChanged',
-  'wordCandidateListVisibleHintChanged', 'reset', 'update', 'shiftChanged',
-  'updateSelectionListModels', 'updateInputModes', 'timerEvent'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'inputMethod', 'setInputMethod', 'inputModes', 'inputMode', 'setInputMode',
+  'wordCandidateListModel', 'wordCandidateListVisibleHint',
+  'patternRecognitionModes', 'traceBegin', 'traceEnd', 'clickPreeditText',
+  'virtualKeyClicked', 'activeKeyChanged', 'previousKeyChanged',
+  'inputMethodChanged', 'inputMethodReset', 'inputMethodUpdate',
+  'inputModesChanged', 'inputModeChanged', 'patternRecognitionModesChanged',
+  'wordCandidateListModelChanged', 'wordCandidateListVisibleHintChanged',
+  'reset', 'update', 'shiftChanged', 'updateSelectionListModels',
+  'updateInputModes', 'timerEvent'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,10 +82,6 @@ class QVirtualKeyboardInputEngine(QObject):
     of Qt's own inner workings.
   - Qt's 'QVirtualKeyboardInputEngine::~QVirtualKeyboardInputEngine()': the
     destructor: Python never removes a C++ QVirtualKeyboardInputEngine.
-  - Qt's 'QList<int> QVirtualKeyboardInputEngine::inputModes() const': gives
-    a type Python has no way to take yet.
-  - Qt's 'QList<int> QVirtualKeyboardInputEngine::patternRecognitionModes()
-    const': gives a type Python has no way to take yet.
   - Qt's 'bool QVirtualKeyboardInputEngine::reselect(int cursorPosition,
     const ReselectFlags &reselectFlags)': names
     'QVirtualKeyboardInputEngine::ReselectFlags', which has no cute class
@@ -110,8 +107,8 @@ class QVirtualKeyboardInputEngine(QObject):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QVirtualKeyboardInputEngine that has no cute function
-    yet, 'inputModes', 'patternRecognitionModes', 'reselect', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    yet, 'reselect', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QVirtualKeyboardInputEngine, each a class in
@@ -182,6 +179,33 @@ class QVirtualKeyboardInputEngine(QObject):
 
     Lower = Kee[int](0)
     Upper = Kee[int](1)
+
+  #  Qt's 'QList<QVirtualKeyboardInputEngine::InputMode>': the list of
+  #  QVirtualKeyboardInputEngine::InputMode, which 'QList[InputMode]' gives.
+  #  It is made here, so that there is one as soon as there can be a
+  #  QVirtualKeyboardInputEngine::InputMode.
+  QList.createKind(
+      InputMode, 'enum',
+      make='ritual_list_make_QVirtualKeyboardInputEngine__InputMode',
+      add='ritual_list_add_QVirtualKeyboardInputEngine__InputMode',
+      size='ritual_list_size_QVirtualKeyboardInputEngine__InputMode',
+      at='ritual_list_at_QVirtualKeyboardInputEngine__InputMode',
+      drop='ritual_list_drop_QVirtualKeyboardInputEngine__InputMode',
+  )
+
+  #  Qt's 'QList<QVirtualKeyboardInputEngine::PatternRecognitionMode>': the
+  #  list of QVirtualKeyboardInputEngine::PatternRecognitionMode, which
+  #  'QList[PatternRecognitionMode]' gives. It is made here, so that there is
+  #  one as soon as there can be a
+  #  QVirtualKeyboardInputEngine::PatternRecognitionMode.
+  QList.createKind(
+      PatternRecognitionMode, 'enum',
+      make='ritual_list_make_QVirtualKeyboardInputEngine__PatternRecognitionMode',
+      add='ritual_list_add_QVirtualKeyboardInputEngine__PatternRecognitionMode',
+      size='ritual_list_size_QVirtualKeyboardInputEngine__PatternRecognitionMode',
+      at='ritual_list_at_QVirtualKeyboardInputEngine__PatternRecognitionMode',
+      drop='ritual_list_drop_QVirtualKeyboardInputEngine__PatternRecognitionMode',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -363,6 +387,25 @@ class QVirtualKeyboardInputEngine(QObject):
     from . import QVirtualKeyboardAbstractInputMethod
     return QVirtualKeyboardAbstractInputMethod._cuteAt(address)
 
+  def inputModes(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QVirtualKeyboardInputEngine::inputModes() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvirtualkeyboardinputengine.html#inputModes
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QVirtualKeyboardInputEngine::inputModes() const
+    address = self.uglySide.call(
+        'ritual_ZNK27QVirtualKeyboardInputEngine10inputModesEv',
+    )
+    return QList[int]._cuteOwning(address)
+
   def inputMode(self) -> InputMode:
     """
     Calls Qt's 'InputMode QVirtualKeyboardInputEngine::inputMode() const'.
@@ -420,6 +463,27 @@ class QVirtualKeyboardInputEngine(QObject):
         'ritual_ZNK27QVirtualKeyboardInputEngine28wordCandidateListVisibleH'
         'intEv',
     )
+
+  def patternRecognitionModes(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int>
+    QVirtualKeyboardInputEngine::patternRecognitionModes() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvirtualkeyboardinputengine.html
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QVirtualKeyboardInputEngine::patternRecognitionModes()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK27QVirtualKeyboardInputEngine23patternRecognitionModesEv',
+    )
+    return QList[int]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1038,29 +1102,6 @@ class QVirtualKeyboardInputEngine(QObject):
           'ritual_own_ZN27QVirtualKeyboardInputEngine10timerEventEP11QTimer'
           'Event')
     self.uglySide.call(ritual, self._addressOf(timerEvent))
-
-  @staticmethod
-  def inputModes(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QVirtualKeyboardInputEngine::inputModes() const': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QVirtualKeyboardInputEngine.inputModes' has no cute function yet. "
-        "Qt's 'QList<int> QVirtualKeyboardInputEngine::inputModes() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def patternRecognitionModes(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QVirtualKeyboardInputEngine::patternRecognitionModes()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QVirtualKeyboardInputEngine.patternRecognitionModes' has no cute "
-        "function yet. Qt's 'QList<int> "
-        "QVirtualKeyboardInputEngine::patternRecognitionModes() const': "
-        "gives a type Python has no way to take yet.")
 
   @staticmethod
   def reselect(*__, **_) -> Never:

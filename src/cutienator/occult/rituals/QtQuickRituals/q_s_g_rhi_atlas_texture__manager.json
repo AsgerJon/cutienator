@@ -23,6 +23,30 @@
     ],
     "ritual_take_QSGRhiAtlasTexture_Manager": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_18QSGRhiAtlasTexture7Manager4m_rc": ["address", "address"],
+    "ritual_set_18QSGRhiAtlasTexture7Manager4m_rc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSGRhiAtlasTexture7Manager5m_rhi": ["address", "address"],
+    "ritual_set_18QSGRhiAtlasTexture7Manager5m_rhi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSGRhiAtlasTexture7Manager7m_atlas": ["address", "address"],
+    "ritual_set_18QSGRhiAtlasTexture7Manager7m_atlas": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSGRhiAtlasTexture7Manager12m_atlas_size": [
+      "address", "address"
+    ],
+    "ritual_set_18QSGRhiAtlasTexture7Manager12m_atlas_size": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSGRhiAtlasTexture7Manager18m_atlas_size_limit": [
+      "int", "address"
+    ],
+    "ritual_set_18QSGRhiAtlasTexture7Manager18m_atlas_size_limit": [
+      "nothing", "address", "int"
     ]
   }
 }

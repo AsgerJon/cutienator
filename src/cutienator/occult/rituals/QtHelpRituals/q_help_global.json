@@ -8,6 +8,8 @@
       "text", "text", "address"
     ],
     "ritual_ZN11QHelpGlobal13documentTitleERK7QString": ["text", "text"],
-    "ritual_ZN11QHelpGlobalD1Ev": ["nothing", "address"]
+    "ritual_ZN11QHelpGlobalD1Ev": ["nothing", "address"],
+    "ritual_ZN11QHelpGlobalC1Ev": ["address"],
+    "ritual_ZN11QHelpGlobalC1ERKS_": ["address", "address"]
   }
 }

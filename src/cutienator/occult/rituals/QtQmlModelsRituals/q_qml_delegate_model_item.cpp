@@ -859,3 +859,182 @@ void ritual_drop_QQmlDelegateModelItem__QQmlRefPointer_QQmlContextData(
 
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+
+//  reads the data member QQDMIncubationTask *
+//      QQmlDelegateModelItem::m_incubationTask
+extern "C" Q_DECL_EXPORT
+QQDMIncubationTask *ritual_get_21QQmlDelegateModelItem16m_incubationTask(
+    QQmlDelegateModelItem *self) {
+  return self->m_incubationTask;
+}
+
+//  writes the data member QQDMIncubationTask *
+//      QQmlDelegateModelItem::m_incubationTask
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQmlDelegateModelItem16m_incubationTask(
+    QQmlDelegateModelItem *self,
+    QQDMIncubationTask *value) {
+  self->m_incubationTask = value;
+}
+
+//  reads the data member QQmlComponent * QQmlDelegateModelItem::m_delegate
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_21QQmlDelegateModelItem10m_delegate(
+    QQmlDelegateModelItem *self) {
+  return self->m_delegate;
+}
+
+//  writes the data member QQmlComponent * QQmlDelegateModelItem::m_delegate
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQmlDelegateModelItem10m_delegate(
+    QQmlDelegateModelItem *self,
+    QQmlComponent *value) {
+  self->m_delegate = value;
+}
+
+//  reads the data member int QQmlDelegateModelItem::m_groups
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQmlDelegateModelItem8m_groups(
+    QQmlDelegateModelItem *self) {
+  return self->m_groups;
+}
+
+//  writes the data member int QQmlDelegateModelItem::m_groups
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQmlDelegateModelItem8m_groups(
+    QQmlDelegateModelItem *self,
+    int value) {
+  self->m_groups = value;
+}
+
+//  reads the data member int QQmlDelegateModelItem::m_index
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQmlDelegateModelItem7m_index(QQmlDelegateModelItem *self) {
+  return self->m_index;
+}
+
+//  writes the data member int QQmlDelegateModelItem::m_index
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQmlDelegateModelItem7m_index(
+    QQmlDelegateModelItem *self,
+    int value) {
+  self->m_index = value;
+}
+
+//  reads the data member int QQmlDelegateModelItem::m_row
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQmlDelegateModelItem5m_row(QQmlDelegateModelItem *self) {
+  return self->m_row;
+}
+
+//  writes the data member int QQmlDelegateModelItem::m_row
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQmlDelegateModelItem5m_row(
+    QQmlDelegateModelItem *self,
+    int value) {
+  self->m_row = value;
+}
+
+//  reads the data member int QQmlDelegateModelItem::m_column
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQmlDelegateModelItem8m_column(
+    QQmlDelegateModelItem *self) {
+  return self->m_column;
+}
+
+//  writes the data member int QQmlDelegateModelItem::m_column
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQmlDelegateModelItem8m_column(
+    QQmlDelegateModelItem *self,
+    int value) {
+  self->m_column = value;
+}
+
+//  reads the data member quint16 QQmlDelegateModelItem::m_objectStrongRef
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_21QQmlDelegateModelItem17m_objectStrongRef(
+    QQmlDelegateModelItem *self) {
+  return self->m_objectStrongRef;
+}
+
+//  writes the data member quint16 QQmlDelegateModelItem::m_objectStrongRef
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQmlDelegateModelItem17m_objectStrongRef(
+    QQmlDelegateModelItem *self,
+    quint16 value) {
+  self->m_objectStrongRef = value;
+}
+
+//  reads the data member quint16 QQmlDelegateModelItem::m_objectWeakRef
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_21QQmlDelegateModelItem15m_objectWeakRef(
+    QQmlDelegateModelItem *self) {
+  return self->m_objectWeakRef;
+}
+
+//  writes the data member quint16 QQmlDelegateModelItem::m_objectWeakRef
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQmlDelegateModelItem15m_objectWeakRef(
+    QQmlDelegateModelItem *self,
+    quint16 value) {
+  self->m_objectWeakRef = value;
+}
+
+//  reads the data member quint16 QQmlDelegateModelItem::m_scriptRef
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_21QQmlDelegateModelItem11m_scriptRef(
+    QQmlDelegateModelItem *self) {
+  return self->m_scriptRef;
+}
+
+//  writes the data member quint16 QQmlDelegateModelItem::m_scriptRef
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQmlDelegateModelItem11m_scriptRef(
+    QQmlDelegateModelItem *self,
+    quint16 value) {
+  self->m_scriptRef = value;
+}
+
+//  reads the data member bool
+//      QQmlDelegateModelItem::m_useStructuredModelData
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQmlDelegateModelItem24m_useStructuredModelData(
+    QQmlDelegateModelItem *self) {
+  return self->m_useStructuredModelData;
+}
+
+//  writes the data member bool
+//      QQmlDelegateModelItem::m_useStructuredModelData
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQmlDelegateModelItem24m_useStructuredModelData(
+    QQmlDelegateModelItem *self,
+    bool value) {
+  self->m_useStructuredModelData = value;
+}
+
+//  reads the data member QPersistentModelIndex
+//      QQmlDelegateModelItem::m_persistentIndex
+extern "C" Q_DECL_EXPORT
+QPersistentModelIndex *ritual_get_21QQmlDelegateModelItem17m_persistentIndex(
+    QQmlDelegateModelItem *self) {
+  return &self->m_persistentIndex;
+}
+
+//  writes the data member QPersistentModelIndex
+//      QQmlDelegateModelItem::m_persistentIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQmlDelegateModelItem17m_persistentIndex(
+    QQmlDelegateModelItem *self,
+    const QPersistentModelIndex *value) {
+  self->m_persistentIndex = *value;
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_delegate_model)

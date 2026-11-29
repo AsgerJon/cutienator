@@ -1099,3 +1099,883 @@ void ritual_ZN19QSSGLayerRenderData21prepareImageForRenderER15QSSGRenderImageN19
       *ioFirstImage, *ioNextImage, *ioFlags, *ioGeneratedShaderKey,
       inImageIndex, inMaterial);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderpass_p.h>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderimagetexture_p.h>
+#include <QtCore/qbytearray.h>
+
+//  reads the data member ReflectionMapPass
+//      QSSGLayerRenderData::reflectionMapPass
+extern "C" Q_DECL_EXPORT
+ReflectionMapPass *ritual_get_19QSSGLayerRenderData17reflectionMapPass(
+    QSSGLayerRenderData *self) {
+  return &self->reflectionMapPass;
+}
+
+//  writes the data member ReflectionMapPass
+//      QSSGLayerRenderData::reflectionMapPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData17reflectionMapPass(
+    QSSGLayerRenderData *self,
+    const ReflectionMapPass *value) {
+  self->reflectionMapPass = *value;
+}
+
+//  reads the data member ZPrePassPass QSSGLayerRenderData::zPrePassPass
+extern "C" Q_DECL_EXPORT
+ZPrePassPass *ritual_get_19QSSGLayerRenderData12zPrePassPass(
+    QSSGLayerRenderData *self) {
+  return &self->zPrePassPass;
+}
+
+//  writes the data member ZPrePassPass QSSGLayerRenderData::zPrePassPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData12zPrePassPass(
+    QSSGLayerRenderData *self,
+    const ZPrePassPass *value) {
+  self->zPrePassPass = *value;
+}
+
+//  reads the data member SSAOMapPass QSSGLayerRenderData::ssaoMapPass
+extern "C" Q_DECL_EXPORT
+SSAOMapPass *ritual_get_19QSSGLayerRenderData11ssaoMapPass(
+    QSSGLayerRenderData *self) {
+  return &self->ssaoMapPass;
+}
+
+//  writes the data member SSAOMapPass QSSGLayerRenderData::ssaoMapPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData11ssaoMapPass(
+    QSSGLayerRenderData *self,
+    const SSAOMapPass *value) {
+  self->ssaoMapPass = *value;
+}
+
+//  reads the data member DepthMapPass QSSGLayerRenderData::depthMapPass
+extern "C" Q_DECL_EXPORT
+DepthMapPass *ritual_get_19QSSGLayerRenderData12depthMapPass(
+    QSSGLayerRenderData *self) {
+  return &self->depthMapPass;
+}
+
+//  writes the data member DepthMapPass QSSGLayerRenderData::depthMapPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData12depthMapPass(
+    QSSGLayerRenderData *self,
+    const DepthMapPass *value) {
+  self->depthMapPass = *value;
+}
+
+//  reads the data member DepthMapPass QSSGLayerRenderData::depthMapPassMS
+extern "C" Q_DECL_EXPORT
+DepthMapPass *ritual_get_19QSSGLayerRenderData14depthMapPassMS(
+    QSSGLayerRenderData *self) {
+  return &self->depthMapPassMS;
+}
+
+//  writes the data member DepthMapPass QSSGLayerRenderData::depthMapPassMS
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData14depthMapPassMS(
+    QSSGLayerRenderData *self,
+    const DepthMapPass *value) {
+  self->depthMapPassMS = *value;
+}
+
+//  reads the data member SkyMaterialPass
+//      QSSGLayerRenderData::skyMaterialPass
+extern "C" Q_DECL_EXPORT
+SkyMaterialPass *ritual_get_19QSSGLayerRenderData15skyMaterialPass(
+    QSSGLayerRenderData *self) {
+  return &self->skyMaterialPass;
+}
+
+//  writes the data member SkyMaterialPass
+//      QSSGLayerRenderData::skyMaterialPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData15skyMaterialPass(
+    QSSGLayerRenderData *self,
+    const SkyMaterialPass *value) {
+  self->skyMaterialPass = *value;
+}
+
+//  reads the data member ScreenMapPass QSSGLayerRenderData::screenMapPass
+extern "C" Q_DECL_EXPORT
+ScreenMapPass *ritual_get_19QSSGLayerRenderData13screenMapPass(
+    QSSGLayerRenderData *self) {
+  return &self->screenMapPass;
+}
+
+//  reads the data member ScreenReflectionPass
+//      QSSGLayerRenderData::reflectionPass
+extern "C" Q_DECL_EXPORT
+ScreenReflectionPass *ritual_get_19QSSGLayerRenderData14reflectionPass(
+    QSSGLayerRenderData *self) {
+  return &self->reflectionPass;
+}
+
+//  writes the data member ScreenReflectionPass
+//      QSSGLayerRenderData::reflectionPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData14reflectionPass(
+    QSSGLayerRenderData *self,
+    const ScreenReflectionPass *value) {
+  self->reflectionPass = *value;
+}
+
+//  reads the data member Item2DPass QSSGLayerRenderData::item2DPass
+extern "C" Q_DECL_EXPORT
+Item2DPass *ritual_get_19QSSGLayerRenderData10item2DPass(
+    QSSGLayerRenderData *self) {
+  return &self->item2DPass;
+}
+
+//  writes the data member Item2DPass QSSGLayerRenderData::item2DPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData10item2DPass(
+    QSSGLayerRenderData *self,
+    const Item2DPass *value) {
+  self->item2DPass = *value;
+}
+
+//  reads the data member SkyboxPass QSSGLayerRenderData::skyboxPass
+extern "C" Q_DECL_EXPORT
+SkyboxPass *ritual_get_19QSSGLayerRenderData10skyboxPass(
+    QSSGLayerRenderData *self) {
+  return &self->skyboxPass;
+}
+
+//  writes the data member SkyboxPass QSSGLayerRenderData::skyboxPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData10skyboxPass(
+    QSSGLayerRenderData *self,
+    const SkyboxPass *value) {
+  self->skyboxPass = *value;
+}
+
+//  reads the data member SkyMaterialBackgroundPass
+//      QSSGLayerRenderData::skyMaterialBackgroundPass
+extern "C" Q_DECL_EXPORT
+SkyMaterialBackgroundPass *ritual_get_19QSSGLayerRenderData25skyMaterialBackgroundPass(
+    QSSGLayerRenderData *self) {
+  return &self->skyMaterialBackgroundPass;
+}
+
+//  writes the data member SkyMaterialBackgroundPass
+//      QSSGLayerRenderData::skyMaterialBackgroundPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData25skyMaterialBackgroundPass(
+    QSSGLayerRenderData *self,
+    const SkyMaterialBackgroundPass *value) {
+  self->skyMaterialBackgroundPass = *value;
+}
+
+//  reads the data member SkyboxCubeMapPass
+//      QSSGLayerRenderData::skyboxCubeMapPass
+extern "C" Q_DECL_EXPORT
+SkyboxCubeMapPass *ritual_get_19QSSGLayerRenderData17skyboxCubeMapPass(
+    QSSGLayerRenderData *self) {
+  return &self->skyboxCubeMapPass;
+}
+
+//  writes the data member SkyboxCubeMapPass
+//      QSSGLayerRenderData::skyboxCubeMapPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData17skyboxCubeMapPass(
+    QSSGLayerRenderData *self,
+    const SkyboxCubeMapPass *value) {
+  self->skyboxCubeMapPass = *value;
+}
+
+//  reads the data member UserRenderPass
+//      QSSGLayerRenderData::userRenderPasses
+extern "C" Q_DECL_EXPORT
+UserRenderPass *ritual_get_19QSSGLayerRenderData16userRenderPasses(
+    QSSGLayerRenderData *self) {
+  return &self->userRenderPasses;
+}
+
+//  reads the data member OpaquePass QSSGLayerRenderData::opaquePass
+extern "C" Q_DECL_EXPORT
+OpaquePass *ritual_get_19QSSGLayerRenderData10opaquePass(
+    QSSGLayerRenderData *self) {
+  return &self->opaquePass;
+}
+
+//  writes the data member OpaquePass QSSGLayerRenderData::opaquePass
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData10opaquePass(
+    QSSGLayerRenderData *self,
+    const OpaquePass *value) {
+  self->opaquePass = *value;
+}
+
+//  reads the data member TransparentPass
+//      QSSGLayerRenderData::transparentPass
+extern "C" Q_DECL_EXPORT
+TransparentPass *ritual_get_19QSSGLayerRenderData15transparentPass(
+    QSSGLayerRenderData *self) {
+  return &self->transparentPass;
+}
+
+//  writes the data member TransparentPass
+//      QSSGLayerRenderData::transparentPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData15transparentPass(
+    QSSGLayerRenderData *self,
+    const TransparentPass *value) {
+  self->transparentPass = *value;
+}
+
+//  reads the data member OITRenderPass QSSGLayerRenderData::oitRenderPass
+extern "C" Q_DECL_EXPORT
+OITRenderPass *ritual_get_19QSSGLayerRenderData13oitRenderPass(
+    QSSGLayerRenderData *self) {
+  return &self->oitRenderPass;
+}
+
+//  writes the data member OITRenderPass QSSGLayerRenderData::oitRenderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData13oitRenderPass(
+    QSSGLayerRenderData *self,
+    const OITRenderPass *value) {
+  self->oitRenderPass = *value;
+}
+
+//  reads the data member OITCompositePass
+//      QSSGLayerRenderData::oitCompositePass
+extern "C" Q_DECL_EXPORT
+OITCompositePass *ritual_get_19QSSGLayerRenderData16oitCompositePass(
+    QSSGLayerRenderData *self) {
+  return &self->oitCompositePass;
+}
+
+//  writes the data member OITCompositePass
+//      QSSGLayerRenderData::oitCompositePass
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData16oitCompositePass(
+    QSSGLayerRenderData *self,
+    const OITCompositePass *value) {
+  self->oitCompositePass = *value;
+}
+
+//  reads the data member InfiniteGridPass
+//      QSSGLayerRenderData::infiniteGridPass
+extern "C" Q_DECL_EXPORT
+InfiniteGridPass *ritual_get_19QSSGLayerRenderData16infiniteGridPass(
+    QSSGLayerRenderData *self) {
+  return &self->infiniteGridPass;
+}
+
+//  writes the data member InfiniteGridPass
+//      QSSGLayerRenderData::infiniteGridPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData16infiniteGridPass(
+    QSSGLayerRenderData *self,
+    const InfiniteGridPass *value) {
+  self->infiniteGridPass = *value;
+}
+
+//  reads the data member DebugDrawPass QSSGLayerRenderData::debugDrawPass
+extern "C" Q_DECL_EXPORT
+DebugDrawPass *ritual_get_19QSSGLayerRenderData13debugDrawPass(
+    QSSGLayerRenderData *self) {
+  return &self->debugDrawPass;
+}
+
+//  writes the data member DebugDrawPass QSSGLayerRenderData::debugDrawPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData13debugDrawPass(
+    QSSGLayerRenderData *self,
+    const DebugDrawPass *value) {
+  self->debugDrawPass = *value;
+}
+
+//  reads the data member NormalPass QSSGLayerRenderData::normalPass
+extern "C" Q_DECL_EXPORT
+NormalPass *ritual_get_19QSSGLayerRenderData10normalPass(
+    QSSGLayerRenderData *self) {
+  return &self->normalPass;
+}
+
+//  writes the data member NormalPass QSSGLayerRenderData::normalPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData10normalPass(
+    QSSGLayerRenderData *self,
+    const NormalPass *value) {
+  self->normalPass = *value;
+}
+
+//  reads the data member MotionVectorMapPass
+//      QSSGLayerRenderData::motionVectorMapPass
+extern "C" Q_DECL_EXPORT
+MotionVectorMapPass *ritual_get_19QSSGLayerRenderData19motionVectorMapPass(
+    QSSGLayerRenderData *self) {
+  return &self->motionVectorMapPass;
+}
+
+//  writes the data member MotionVectorMapPass
+//      QSSGLayerRenderData::motionVectorMapPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData19motionVectorMapPass(
+    QSSGLayerRenderData *self,
+    const MotionVectorMapPass *value) {
+  self->motionVectorMapPass = *value;
+}
+
+//  reads the data member QSSGRenderLayer & QSSGLayerRenderData::layer
+extern "C" Q_DECL_EXPORT
+QSSGRenderLayer *ritual_get_19QSSGLayerRenderData5layer(
+    QSSGLayerRenderData *self) {
+  return &(self->layer);
+}
+
+//  reads the data member QSSGRenderer * QSSGLayerRenderData::renderer
+extern "C" Q_DECL_EXPORT
+QSSGRenderer *ritual_get_19QSSGLayerRenderData8renderer(
+    QSSGLayerRenderData *self) {
+  return self->renderer;
+}
+
+//  writes the data member QSSGRenderer * QSSGLayerRenderData::renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData8renderer(
+    QSSGLayerRenderData *self,
+    QSSGRenderer *value) {
+  self->renderer = value;
+}
+
+//  reads the data member RenderableNodeEntries
+//      QSSGLayerRenderData::renderableModels
+extern "C" Q_DECL_EXPORT
+QList<QSSGRenderableNodeEntry> *ritual_get_19QSSGLayerRenderData16renderableModels(
+    QSSGLayerRenderData *self) {
+  return &self->renderableModels;
+}
+
+//  writes the data member RenderableNodeEntries
+//      QSSGLayerRenderData::renderableModels
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData16renderableModels(
+    QSSGLayerRenderData *self,
+    const QList<QSSGRenderableNodeEntry> *value) {
+  self->renderableModels = *value;
+}
+
+//  reads the data member RenderableNodeEntries
+//      QSSGLayerRenderData::renderableParticles
+extern "C" Q_DECL_EXPORT
+QList<QSSGRenderableNodeEntry> *ritual_get_19QSSGLayerRenderData19renderableParticles(
+    QSSGLayerRenderData *self) {
+  return &self->renderableParticles;
+}
+
+//  writes the data member RenderableNodeEntries
+//      QSSGLayerRenderData::renderableParticles
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData19renderableParticles(
+    QSSGLayerRenderData *self,
+    const QList<QSSGRenderableNodeEntry> *value) {
+  self->renderableParticles = *value;
+}
+
+//  reads the data member QSSGModelsView & QSSGLayerRenderData::modelsView
+extern "C" Q_DECL_EXPORT
+QSSGLayerRenderData::QSSGModelsView *ritual_get_19QSSGLayerRenderData10modelsView(
+    QSSGLayerRenderData *self) {
+  return &(self->modelsView);
+}
+
+//  reads the data member QSSGParticlesView &
+//      QSSGLayerRenderData::particlesView
+extern "C" Q_DECL_EXPORT
+QSSGLayerRenderData::QSSGParticlesView *ritual_get_19QSSGLayerRenderData13particlesView(
+    QSSGLayerRenderData *self) {
+  return &(self->particlesView);
+}
+
+//  reads the data member QSSGItem2DsView & QSSGLayerRenderData::item2DsView
+extern "C" Q_DECL_EXPORT
+QSSGLayerRenderData::QSSGItem2DsView *ritual_get_19QSSGLayerRenderData11item2DsView(
+    QSSGLayerRenderData *self) {
+  return &(self->item2DsView);
+}
+
+//  reads the data member QSSGCamerasView & QSSGLayerRenderData::camerasView
+extern "C" Q_DECL_EXPORT
+QSSGLayerRenderData::QSSGCamerasView *ritual_get_19QSSGLayerRenderData11camerasView(
+    QSSGLayerRenderData *self) {
+  return &(self->camerasView);
+}
+
+//  reads the data member QSSGLightsView & QSSGLayerRenderData::lightsView
+extern "C" Q_DECL_EXPORT
+QSSGLayerRenderData::QSSGLightsView *ritual_get_19QSSGLayerRenderData10lightsView(
+    QSSGLayerRenderData *self) {
+  return &(self->lightsView);
+}
+
+//  reads the data member QSSGReflectionProbesView &
+//      QSSGLayerRenderData::reflectionProbesView
+extern "C" Q_DECL_EXPORT
+QSSGLayerRenderData::QSSGReflectionProbesView *ritual_get_19QSSGLayerRenderData20reflectionProbesView(
+    QSSGLayerRenderData *self) {
+  return &(self->reflectionProbesView);
+}
+
+//  reads the data member QSSGNonCategorizedView &
+//      QSSGLayerRenderData::nonCategorizedView
+extern "C" Q_DECL_EXPORT
+QSSGLayerRenderData::QSSGNonCategorizedView *ritual_get_19QSSGLayerRenderData18nonCategorizedView(
+    QSSGLayerRenderData *self) {
+  return &(self->nonCategorizedView);
+}
+
+//  reads the data member QVector<QSSGBakedLightingModel>
+//      QSSGLayerRenderData::bakedLightingModels
+extern "C" Q_DECL_EXPORT
+QList<QSSGBakedLightingModel> *ritual_get_19QSSGLayerRenderData19bakedLightingModels(
+    QSSGLayerRenderData *self) {
+  return &self->bakedLightingModels;
+}
+
+//  writes the data member QVector<QSSGBakedLightingModel>
+//      QSSGLayerRenderData::bakedLightingModels
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData19bakedLightingModels(
+    QSSGLayerRenderData *self,
+    const QList<QSSGBakedLightingModel> *value) {
+  self->bakedLightingModels = *value;
+}
+
+//  reads the data member QVector<QSSGBakedLightingModel>
+//      QSSGLayerRenderData::renderedBakedLightingModels
+extern "C" Q_DECL_EXPORT
+QList<QSSGBakedLightingModel> *ritual_get_19QSSGLayerRenderData27renderedBakedLightingModels(
+    QSSGLayerRenderData *self) {
+  return &self->renderedBakedLightingModels;
+}
+
+//  writes the data member QVector<QSSGBakedLightingModel>
+//      QSSGLayerRenderData::renderedBakedLightingModels
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData27renderedBakedLightingModels(
+    QSSGLayerRenderData *self,
+    const QList<QSSGBakedLightingModel> *value) {
+  self->renderedBakedLightingModels = *value;
+}
+
+//  reads the data member RenderableItem2DEntries
+//      QSSGLayerRenderData::renderedItem2Ds
+extern "C" Q_DECL_EXPORT
+QList<QSSGRenderItem2D *> *ritual_get_19QSSGLayerRenderData15renderedItem2Ds(
+    QSSGLayerRenderData *self) {
+  return &self->renderedItem2Ds;
+}
+
+//  writes the data member RenderableItem2DEntries
+//      QSSGLayerRenderData::renderedItem2Ds
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData15renderedItem2Ds(
+    QSSGLayerRenderData *self,
+    const QList<QSSGRenderItem2D *> *value) {
+  self->renderedItem2Ds = *value;
+}
+
+//  reads the data member QSSGLayerRenderPreparationResult
+//      QSSGLayerRenderData::layerPrepResult
+extern "C" Q_DECL_EXPORT
+QSSGLayerRenderPreparationResult *ritual_get_19QSSGLayerRenderData15layerPrepResult(
+    QSSGLayerRenderData *self) {
+  return &self->layerPrepResult;
+}
+
+//  writes the data member QSSGLayerRenderPreparationResult
+//      QSSGLayerRenderData::layerPrepResult
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData15layerPrepResult(
+    QSSGLayerRenderData *self,
+    const QSSGLayerRenderPreparationResult *value) {
+  self->layerPrepResult = *value;
+}
+
+//  reads the data member TModelContextPtrList
+//      QSSGLayerRenderData::modelContexts
+extern "C" Q_DECL_EXPORT
+QList<QSSGModelContext *> *ritual_get_19QSSGLayerRenderData13modelContexts(
+    QSSGLayerRenderData *self) {
+  return &self->modelContexts;
+}
+
+//  writes the data member TModelContextPtrList
+//      QSSGLayerRenderData::modelContexts
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData13modelContexts(
+    QSSGLayerRenderData *self,
+    const QList<QSSGModelContext *> *value) {
+  self->modelContexts = *value;
+}
+
+//  reads the data member bool
+//      QSSGLayerRenderData::nonExplicitCameraWithLayerMaskWarningShown
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QSSGLayerRenderData42nonExplicitCameraWithLayerMaskWarningShown(
+    QSSGLayerRenderData *self) {
+  return self->nonExplicitCameraWithLayerMaskWarningShown;
+}
+
+//  writes the data member bool
+//      QSSGLayerRenderData::nonExplicitCameraWithLayerMaskWarningShown
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData42nonExplicitCameraWithLayerMaskWarningShown(
+    QSSGLayerRenderData *self,
+    bool value) {
+  self->nonExplicitCameraWithLayerMaskWarningShown = value;
+}
+
+//  reads the data member bool QSSGLayerRenderData::tooManyLightsWarningShown
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QSSGLayerRenderData25tooManyLightsWarningShown(
+    QSSGLayerRenderData *self) {
+  return self->tooManyLightsWarningShown;
+}
+
+//  writes the data member bool
+//      QSSGLayerRenderData::tooManyLightsWarningShown
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData25tooManyLightsWarningShown(
+    QSSGLayerRenderData *self,
+    bool value) {
+  self->tooManyLightsWarningShown = value;
+}
+
+//  reads the data member bool
+//      QSSGLayerRenderData::tooManyDirectionalLightsWarningShown
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QSSGLayerRenderData36tooManyDirectionalLightsWarningShown(
+    QSSGLayerRenderData *self) {
+  return self->tooManyDirectionalLightsWarningShown;
+}
+
+//  writes the data member bool
+//      QSSGLayerRenderData::tooManyDirectionalLightsWarningShown
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData36tooManyDirectionalLightsWarningShown(
+    QSSGLayerRenderData *self,
+    bool value) {
+  self->tooManyDirectionalLightsWarningShown = value;
+}
+
+//  reads the data member bool
+//      QSSGLayerRenderData::oitWarningUnsupportedShown
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QSSGLayerRenderData26oitWarningUnsupportedShown(
+    QSSGLayerRenderData *self) {
+  return self->oitWarningUnsupportedShown;
+}
+
+//  writes the data member bool
+//      QSSGLayerRenderData::oitWarningUnsupportedShown
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData26oitWarningUnsupportedShown(
+    QSSGLayerRenderData *self,
+    bool value) {
+  self->oitWarningUnsupportedShown = value;
+}
+
+//  reads the data member bool
+//      QSSGLayerRenderData::oitWarningInvalidBlendModeShown
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QSSGLayerRenderData31oitWarningInvalidBlendModeShown(
+    QSSGLayerRenderData *self) {
+  return self->oitWarningInvalidBlendModeShown;
+}
+
+//  writes the data member bool
+//      QSSGLayerRenderData::oitWarningInvalidBlendModeShown
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData31oitWarningInvalidBlendModeShown(
+    QSSGLayerRenderData *self,
+    bool value) {
+  self->oitWarningInvalidBlendModeShown = value;
+}
+
+//  reads the data member bool
+//      QSSGLayerRenderData::orderIndependentTransparencyEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QSSGLayerRenderData35orderIndependentTransparencyEnabled(
+    QSSGLayerRenderData *self) {
+  return self->orderIndependentTransparencyEnabled;
+}
+
+//  writes the data member bool
+//      QSSGLayerRenderData::orderIndependentTransparencyEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData35orderIndependentTransparencyEnabled(
+    QSSGLayerRenderData *self,
+    bool value) {
+  self->orderIndependentTransparencyEnabled = value;
+}
+
+//  reads the data member bool QSSGLayerRenderData::disableMainPasses
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QSSGLayerRenderData17disableMainPasses(
+    QSSGLayerRenderData *self) {
+  return self->disableMainPasses;
+}
+
+//  writes the data member bool QSSGLayerRenderData::disableMainPasses
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData17disableMainPasses(
+    QSSGLayerRenderData *self,
+    bool value) {
+  self->disableMainPasses = value;
+}
+
+//  reads the data member QSSGRenderImageTexture
+//      QSSGLayerRenderData::skyMaterialTexture
+extern "C" Q_DECL_EXPORT
+QSSGRenderImageTexture *ritual_get_19QSSGLayerRenderData18skyMaterialTexture(
+    QSSGLayerRenderData *self) {
+  return &self->skyMaterialTexture;
+}
+
+//  writes the data member QSSGRenderImageTexture
+//      QSSGLayerRenderData::skyMaterialTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData18skyMaterialTexture(
+    QSSGLayerRenderData *self,
+    const QSSGRenderImageTexture *value) {
+  self->skyMaterialTexture = *value;
+}
+
+//  reads the data member QByteArray
+//      QSSGLayerRenderData::generatedShaderString
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_19QSSGLayerRenderData21generatedShaderString(
+    QSSGLayerRenderData *self) {
+  return &self->generatedShaderString;
+}
+
+//  writes the data member QByteArray
+//      QSSGLayerRenderData::generatedShaderString
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData21generatedShaderString(
+    QSSGLayerRenderData *self,
+    const QByteArray *value) {
+  self->generatedShaderString = *value;
+}
+
+//  reads the data member QSSGShaderDefaultMaterialKeyProperties
+//      QSSGLayerRenderData::defaultMaterialShaderKeyProperties
+extern "C" Q_DECL_EXPORT
+QSSGShaderDefaultMaterialKeyProperties *ritual_get_19QSSGLayerRenderData34defaultMaterialShaderKeyProperties(
+    QSSGLayerRenderData *self) {
+  return &self->defaultMaterialShaderKeyProperties;
+}
+
+//  writes the data member QSSGShaderDefaultMaterialKeyProperties
+//      QSSGLayerRenderData::defaultMaterialShaderKeyProperties
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData34defaultMaterialShaderKeyProperties(
+    QSSGLayerRenderData *self,
+    const QSSGShaderDefaultMaterialKeyProperties *value) {
+  self->defaultMaterialShaderKeyProperties = *value;
+}
+
+//  reads the data member QSSGShaderParticleMaterialKeyProperties
+//      QSSGLayerRenderData::particleMaterialShaderKeyProperties
+extern "C" Q_DECL_EXPORT
+QSSGShaderParticleMaterialKeyProperties *ritual_get_19QSSGLayerRenderData35particleMaterialShaderKeyProperties(
+    QSSGLayerRenderData *self) {
+  return &self->particleMaterialShaderKeyProperties;
+}
+
+//  writes the data member QSSGShaderParticleMaterialKeyProperties
+//      QSSGLayerRenderData::particleMaterialShaderKeyProperties
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData35particleMaterialShaderKeyProperties(
+    QSSGLayerRenderData *self,
+    const QSSGShaderParticleMaterialKeyProperties *value) {
+  self->particleMaterialShaderKeyProperties = *value;
+}
+
+//  reads the data member QSSGFrameData QSSGLayerRenderData::frameData
+extern "C" Q_DECL_EXPORT
+QSSGFrameData *ritual_get_19QSSGLayerRenderData9frameData(
+    QSSGLayerRenderData *self) {
+  return &self->frameData;
+}
+
+//  writes the data member QSSGFrameData QSSGLayerRenderData::frameData
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData9frameData(
+    QSSGLayerRenderData *self,
+    const QSSGFrameData *value) {
+  self->frameData = *value;
+}
+
+//  reads the data member QSSGRhiGraphicsPipelineState
+//      QSSGLayerRenderData::ps
+extern "C" Q_DECL_EXPORT
+QSSGRhiGraphicsPipelineState *ritual_get_19QSSGLayerRenderData2ps(
+    QSSGLayerRenderData *self) {
+  return &self->ps;
+}
+
+//  writes the data member QSSGRhiGraphicsPipelineState
+//      QSSGLayerRenderData::ps
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData2ps(
+    QSSGLayerRenderData *self,
+    const QSSGRhiGraphicsPipelineState *value) {
+  self->ps = *value;
+}
+
+//  reads the data member QSSGShaderFeatures QSSGLayerRenderData::features
+extern "C" Q_DECL_EXPORT
+QSSGShaderFeatures *ritual_get_19QSSGLayerRenderData8features(
+    QSSGLayerRenderData *self) {
+  return &self->features;
+}
+
+//  writes the data member QSSGShaderFeatures QSSGLayerRenderData::features
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData8features(
+    QSSGLayerRenderData *self,
+    const QSSGShaderFeatures *value) {
+  self->features = *value;
+}
+
+//  reads the data member QSSGRenderNodeVersionType
+//      QSSGLayerRenderData::version
+extern "C" Q_DECL_EXPORT
+QSSGRenderNodeVersionType ritual_get_19QSSGLayerRenderData7version(
+    QSSGLayerRenderData *self) {
+  return self->version;
+}
+
+//  writes the data member QSSGRenderNodeVersionType
+//      QSSGLayerRenderData::version
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData7version(
+    QSSGLayerRenderData *self,
+    QSSGRenderNodeVersionType value) {
+  self->version = value;
+}
+
+//  reads the data member QSSGRenderNodeVersionType
+//      QSSGLayerRenderData::stateGeneration
+extern "C" Q_DECL_EXPORT
+QSSGRenderNodeVersionType ritual_get_19QSSGLayerRenderData15stateGeneration(
+    QSSGLayerRenderData *self) {
+  return self->stateGeneration;
+}
+
+//  writes the data member QSSGRenderNodeVersionType
+//      QSSGLayerRenderData::stateGeneration
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData15stateGeneration(
+    QSSGLayerRenderData *self,
+    QSSGRenderNodeVersionType value) {
+  self->stateGeneration = value;
+}
+
+//  reads the data member bool QSSGLayerRenderData::particlesEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QSSGLayerRenderData16particlesEnabled(
+    QSSGLayerRenderData *self) {
+  return self->particlesEnabled;
+}
+
+//  writes the data member bool QSSGLayerRenderData::particlesEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData16particlesEnabled(
+    QSSGLayerRenderData *self,
+    bool value) {
+  self->particlesEnabled = value;
+}
+
+//  reads the data member bool QSSGLayerRenderData::hasDepthWriteObjects
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QSSGLayerRenderData20hasDepthWriteObjects(
+    QSSGLayerRenderData *self) {
+  return self->hasDepthWriteObjects;
+}
+
+//  writes the data member bool QSSGLayerRenderData::hasDepthWriteObjects
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData20hasDepthWriteObjects(
+    QSSGLayerRenderData *self,
+    bool value) {
+  self->hasDepthWriteObjects = value;
+}
+
+//  reads the data member bool QSSGLayerRenderData::zPrePassActive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QSSGLayerRenderData14zPrePassActive(
+    QSSGLayerRenderData *self) {
+  return self->zPrePassActive;
+}
+
+//  writes the data member bool QSSGLayerRenderData::zPrePassActive
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData14zPrePassActive(
+    QSSGLayerRenderData *self,
+    bool value) {
+  self->zPrePassActive = value;
+}
+
+//  reads the data member bool
+//      QSSGLayerRenderData::renderablesModifiedByExtension
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QSSGLayerRenderData30renderablesModifiedByExtension(
+    QSSGLayerRenderData *self) {
+  return self->renderablesModifiedByExtension;
+}
+
+//  writes the data member bool
+//      QSSGLayerRenderData::renderablesModifiedByExtension
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData30renderablesModifiedByExtension(
+    QSSGLayerRenderData *self,
+    bool value) {
+  self->renderablesModifiedByExtension = value;
+}
+
+//  reads the data member DepthPrepassObjectStateT
+//      QSSGLayerRenderData::depthPrepassObjectsState
+extern "C" Q_DECL_EXPORT
+QSSGLayerRenderData::DepthPrepassObjectStateT ritual_get_19QSSGLayerRenderData24depthPrepassObjectsState(
+    QSSGLayerRenderData *self) {
+  return self->depthPrepassObjectsState;
+}
+
+//  writes the data member DepthPrepassObjectStateT
+//      QSSGLayerRenderData::depthPrepassObjectsState
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData24depthPrepassObjectsState(
+    QSSGLayerRenderData *self,
+    QSSGLayerRenderData::DepthPrepassObjectStateT value) {
+  self->depthPrepassObjectsState = value;
+}
+
+//  reads the data member QSSGOITRenderContext
+//      QSSGLayerRenderData::oitRenderContext
+extern "C" Q_DECL_EXPORT
+QSSGOITRenderContext *ritual_get_19QSSGLayerRenderData16oitRenderContext(
+    QSSGLayerRenderData *self) {
+  return &self->oitRenderContext;
+}
+
+//  writes the data member QSSGOITRenderContext
+//      QSSGLayerRenderData::oitRenderContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData16oitRenderContext(
+    QSSGLayerRenderData *self,
+    const QSSGOITRenderContext *value) {
+  self->oitRenderContext = *value;
+}

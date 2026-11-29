@@ -7,6 +7,10 @@
     "ritual_ZNK10QtTaskTree20QTaskTreeTaskAdapterclEPNS_9QTaskTreeEPNS_14QTaskInterfaceE": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_ZN10QtTaskTree20QTaskTreeTaskAdapterD1Ev": ["nothing", "address"]
+    "ritual_ZN10QtTaskTree20QTaskTreeTaskAdapterD1Ev": ["nothing", "address"],
+    "ritual_ZN10QtTaskTree20QTaskTreeTaskAdapterC1Ev": ["address"],
+    "ritual_ZN10QtTaskTree20QTaskTreeTaskAdapterC1ERKS0_": [
+      "address", "address"
+    ]
   }
 }

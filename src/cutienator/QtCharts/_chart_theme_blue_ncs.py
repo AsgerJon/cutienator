@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -35,8 +36,8 @@ class ChartThemeBlueNcs(ChartTheme):
   What exists
   -----------
 
-  No function of Qt's ChartThemeBlueNcs yet. It can be made from Python, in 1
-  way; see '__init__'.
+  No function of Qt's ChartThemeBlueNcs yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,6 +100,18 @@ class ChartThemeBlueNcs(ChartTheme):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ChartThemeBlueNcs:
+    """
+    Gives a new ChartThemeBlueNcs made by Qt's copy constructor: a C++
+    ChartThemeBlueNcs of its own, which Python owns, holding what this one
+    holds.
+    """
+    return ChartThemeBlueNcs(self)
+
+  def __deepcopy__(self, memo: dict) -> ChartThemeBlueNcs:
+    """As '__copy__': C++ copies a ChartThemeBlueNcs whole."""
+    return ChartThemeBlueNcs(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -115,6 +128,28 @@ class ChartThemeBlueNcs(ChartTheme):
     #  ChartThemeBlueNcs::ChartThemeBlueNcs()
     self._noteCreation(ChartThemeBlueNcs, lambda: Rituals.call(
         'ritual_ZN17ChartThemeBlueNcsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ChartThemeBlueNcs) -> None:
+    """
+    Notes what was given, for Qt's
+    'ChartThemeBlueNcs::ChartThemeBlueNcs(const ChartThemeBlueNcs &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/chartthemebluencs.html#ChartThemeBlueNcs
+
+    Parameters
+    ----------
+
+    other : ChartThemeBlueNcs
+      Passed on as a value: Qt reads the C++ ChartThemeBlueNcs, which stays
+      Python's own.
+    """
+    #  ChartThemeBlueNcs::ChartThemeBlueNcs(const ChartThemeBlueNcs &other)
+    self._noteCreation(ChartThemeBlueNcs, lambda: Rituals.call(
+        'ritual_ZN17ChartThemeBlueNcsC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

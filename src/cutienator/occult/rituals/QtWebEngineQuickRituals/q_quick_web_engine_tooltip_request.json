@@ -36,6 +36,26 @@
     ],
     "ritual_take_QQuickWebEngineTooltipRequest": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_29QQuickWebEngineTooltipRequest10m_position": [
+      "address", "address"
+    ],
+    "ritual_set_29QQuickWebEngineTooltipRequest10m_position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QQuickWebEngineTooltipRequest6m_text": ["text", "address"],
+    "ritual_set_29QQuickWebEngineTooltipRequest6m_text": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_29QQuickWebEngineTooltipRequest6m_type": ["int", "address"],
+    "ritual_set_29QQuickWebEngineTooltipRequest6m_type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QQuickWebEngineTooltipRequest10m_accepted": [
+      "bool", "address"
+    ],
+    "ritual_set_29QQuickWebEngineTooltipRequest10m_accepted": [
+      "nothing", "address", "bool"
     ]
   }
 }

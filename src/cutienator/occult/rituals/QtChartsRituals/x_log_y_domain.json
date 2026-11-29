@@ -68,6 +68,12 @@
     ],
     "ritual_own_ZN11XLogYDomain10detachAxisEP13QAbstractAxis": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_get_11XLogYDomain10m_logLeftY": ["double", "address"],
+    "ritual_set_11XLogYDomain10m_logLeftY": ["nothing", "address", "double"],
+    "ritual_get_11XLogYDomain11m_logRightY": ["double", "address"],
+    "ritual_set_11XLogYDomain11m_logRightY": ["nothing", "address", "double"],
+    "ritual_get_11XLogYDomain10m_logBaseY": ["double", "address"],
+    "ritual_set_11XLogYDomain10m_logBaseY": ["nothing", "address", "double"]
   }
 }

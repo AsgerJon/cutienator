@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtQuick3D import QQuick3DNode
 from . import QQuick3DParticleEmitter
 
@@ -55,7 +58,9 @@ class QQuick3DParticleTrailEmitter(QQuick3DParticleEmitter):
   Every function of Qt's QQuick3DParticleTrailEmitter that has a ritual and
   that Python can call so far, 9 names in all: 'metaObject', 'tr', 'follow',
   'burst', 'setFollow', 'followChanged', 'emitTrailParticles', 'hasBursts',
-  'clearBursts'. It can be made from Python, in 1 way; see '__init__'.
+  'clearBursts'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuick3DParticleTrailEmitter that Python can read are
+  attributes, 2 in all: 'm_follow', 'm_bursts'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -155,12 +160,50 @@ class QQuick3DParticleTrailEmitter(QQuick3DParticleEmitter):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DParticleTrailEmitter, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_follow = Field()
+  m_bursts = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_follow.GET
+  def _getM_follow(self) -> Optional[QQuick3DParticle]:
+    """
+    Reads Qt's data member 'QQuick3DParticle *
+    QQuick3DParticleTrailEmitter::m_follow'.
+    """
+    #  reads the data member QQuick3DParticle *
+    #      QQuick3DParticleTrailEmitter::m_follow
+    address = self.uglySide.call(
+        'ritual_get_28QQuick3DParticleTrailEmitter8m_follow',
+    )
+    from . import QQuick3DParticle
+    return QQuick3DParticle._cuteAt(address)
+
+  @m_bursts.GET
+  def _getM_bursts(self) -> QList[QQuick3DParticleEmitBurstData]:
+    """
+    Reads Qt's data member 'QList<QQuick3DParticleEmitBurstData>
+    QQuick3DParticleTrailEmitter::m_bursts' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DParticleTrailEmitter. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QQuick3DParticleEmitBurstData>
+    #      QQuick3DParticleTrailEmitter::m_bursts
+    address = self.uglySide.call(
+        'ritual_get_28QQuick3DParticleTrailEmitter8m_bursts',
+    )
+    from . import QQuick3DParticleEmitBurstData
+    return QList[QQuick3DParticleEmitBurstData]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -221,6 +264,46 @@ class QQuick3DParticleTrailEmitter(QQuick3DParticleEmitter):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_follow.SET
+  def _setM_follow(self, value: QQuick3DParticle) -> None:
+    """
+    Writes Qt's data member 'QQuick3DParticle *
+    QQuick3DParticleTrailEmitter::m_follow'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DParticle
+    if not isinstance(value, (QQuick3DParticle, NoneType)):
+      raise TypeException('m_follow', value, QQuick3DParticle, NoneType)
+    #  writes the data member QQuick3DParticle *
+    #      QQuick3DParticleTrailEmitter::m_follow
+    self.uglySide.call(
+        'ritual_set_28QQuick3DParticleTrailEmitter8m_follow',
+        self._addressOf(value),
+    )
+
+  @m_bursts.SET
+  def _setM_bursts(
+      self,
+      value: QList[QQuick3DParticleEmitBurstData],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QQuick3DParticleEmitBurstData>
+    QQuick3DParticleTrailEmitter::m_bursts'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DParticleEmitBurstData
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DParticleEmitBurstData](value)
+    if not isinstance(value, QList[QQuick3DParticleEmitBurstData]):
+      raise TypeException(
+          'm_bursts', value, QList[QQuick3DParticleEmitBurstData])
+    #  writes the data member QList<QQuick3DParticleEmitBurstData>
+    #      QQuick3DParticleTrailEmitter::m_bursts
+    self.uglySide.call(
+        'ritual_set_28QQuick3DParticleTrailEmitter8m_bursts',
+        self._valueOf(value),
+    )
 
   @overload(QQuick3DParticle)
   @overload(NoneType)
@@ -395,3 +478,17 @@ class QQuick3DParticleTrailEmitter(QQuick3DParticleEmitter):
     self.uglySide.call(
         'ritual_ZN28QQuick3DParticleTrailEmitter11clearBurstsEv',
     )
+
+
+#  Qt's 'QList<QQuick3DParticleTrailEmitter *>': the list of
+#  QQuick3DParticleTrailEmitter, which 'QList[QQuick3DParticleTrailEmitter]'
+#  gives. It is made here, so that there is one as soon as there can be a
+#  QQuick3DParticleTrailEmitter.
+QList.createKind(
+    QQuick3DParticleTrailEmitter, 'address',
+    make='ritual_list_make_QQuick3DParticleTrailEmitter_ptr',
+    add='ritual_list_add_QQuick3DParticleTrailEmitter_ptr',
+    size='ritual_list_size_QQuick3DParticleTrailEmitter_ptr',
+    at='ritual_list_at_QQuick3DParticleTrailEmitter_ptr',
+    drop='ritual_list_drop_QQuick3DParticleTrailEmitter_ptr',
+)

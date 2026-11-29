@@ -992,3 +992,41 @@ void ritual_own_ZN30QQuickMenuItemIconLabelPrivate6layoutEv(
     QQuickMenuItemIconLabelPrivate *self) {
   self->QQuickMenuItemIconLabelPrivate::layout();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickMenuItem *
+//      QQuickMenuItemIconLabelPrivate::menuItem
+extern "C" Q_DECL_EXPORT
+QQuickMenuItem *ritual_get_30QQuickMenuItemIconLabelPrivate8menuItem(
+    QQuickMenuItemIconLabelPrivate *self) {
+  return self->menuItem;
+}
+
+//  writes the data member QQuickMenuItem *
+//      QQuickMenuItemIconLabelPrivate::menuItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickMenuItemIconLabelPrivate8menuItem(
+    QQuickMenuItemIconLabelPrivate *self,
+    QQuickMenuItem *value) {
+  self->menuItem = value;
+}
+
+//  reads the data member QQuickText *
+//      QQuickMenuItemIconLabelPrivate::shortcutLabel
+extern "C" Q_DECL_EXPORT
+QQuickText *ritual_get_30QQuickMenuItemIconLabelPrivate13shortcutLabel(
+    QQuickMenuItemIconLabelPrivate *self) {
+  return self->shortcutLabel;
+}
+
+//  writes the data member QQuickText *
+//      QQuickMenuItemIconLabelPrivate::shortcutLabel
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickMenuItemIconLabelPrivate13shortcutLabel(
+    QQuickMenuItemIconLabelPrivate *self,
+    QQuickText *value) {
+  self->shortcutLabel = value;
+}

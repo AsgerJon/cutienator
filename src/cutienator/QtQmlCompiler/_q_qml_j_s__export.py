@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -39,7 +43,10 @@ class Export(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlJS::Export that has a ritual and that Python can
   call so far, 4 names in all: 'package', 'type', 'version', 'revision'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QQmlJS::Export that Python can read are attributes, 4 in all:
+  'm_package', 'm_type', 'm_version', 'm_revision'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,7 +57,7 @@ class Export(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 8 functions Qt declares: 2 cannot be called and cannot be called
+  2 of the 9 functions Qt declares: 2 cannot be called and cannot be called
   through the meta-object and cannot be copied.
 
   What to expect
@@ -92,12 +99,63 @@ class Export(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::Export, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_package = Field()
+  m_type = Field()
+  m_version = Field()
+  m_revision = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_package.GET
+  def _getM_package(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJS::Export::m_package'.
+    """
+    #  reads the data member QString QQmlJS::Export::m_package
+    return self.uglySide.call('ritual_get_6QQmlJS6Export9m_package')
+
+  @m_type.GET
+  def _getM_type(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJS::Export::m_type'.
+    """
+    #  reads the data member QString QQmlJS::Export::m_type
+    return self.uglySide.call('ritual_get_6QQmlJS6Export6m_type')
+
+  @m_version.GET
+  def _getM_version(self) -> QTypeRevision:
+    """
+    Reads Qt's data member 'QTypeRevision QQmlJS::Export::m_version' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlJS::Export. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QTypeRevision QQmlJS::Export::m_version
+    address = self.uglySide.call('ritual_get_6QQmlJS6Export9m_version')
+    from ..QtCore import QTypeRevision
+    return QTypeRevision._cuteInside(address, self)
+
+  @m_revision.GET
+  def _getM_revision(self) -> QTypeRevision:
+    """
+    Reads Qt's data member 'QTypeRevision QQmlJS::Export::m_revision' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlJS::Export. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QTypeRevision QQmlJS::Export::m_revision
+    address = self.uglySide.call('ritual_get_6QQmlJS6Export10m_revision')
+    from ..QtCore import QTypeRevision
+    return QTypeRevision._cuteInside(address, self)
 
   def package(self) -> str:
     """
@@ -167,6 +225,56 @@ class Export(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_package.SET
+  def _setM_package(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJS::Export::m_package'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_package', value, str)
+    #  writes the data member QString QQmlJS::Export::m_package
+    self.uglySide.call('ritual_set_6QQmlJS6Export9m_package', value)
+
+  @m_type.SET
+  def _setM_type(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJS::Export::m_type'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_type', value, str)
+    #  writes the data member QString QQmlJS::Export::m_type
+    self.uglySide.call('ritual_set_6QQmlJS6Export6m_type', value)
+
+  @m_version.SET
+  def _setM_version(self, value: QTypeRevision) -> None:
+    """
+    Writes Qt's data member 'QTypeRevision QQmlJS::Export::m_version'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QTypeRevision
+    if not isinstance(value, QTypeRevision):
+      raise TypeException('m_version', value, QTypeRevision)
+    #  writes the data member QTypeRevision QQmlJS::Export::m_version
+    self.uglySide.call(
+        'ritual_set_6QQmlJS6Export9m_version', self._valueOf(value),
+    )
+
+  @m_revision.SET
+  def _setM_revision(self, value: QTypeRevision) -> None:
+    """
+    Writes Qt's data member 'QTypeRevision QQmlJS::Export::m_revision'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QTypeRevision
+    if not isinstance(value, QTypeRevision):
+      raise TypeException('m_revision', value, QTypeRevision)
+    #  writes the data member QTypeRevision QQmlJS::Export::m_revision
+    self.uglySide.call(
+        'ritual_set_6QQmlJS6Export10m_revision', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -174,6 +282,18 @@ class Export(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> Export:
+    """
+    Gives a new QQmlJS::Export made by Qt's copy constructor: a C++
+    QQmlJS::Export of its own, which Python owns, holding what this one
+    holds.
+    """
+    return Export(self)
+
+  def __deepcopy__(self, memo: dict) -> Export:
+    """As '__copy__': C++ copies a QQmlJS::Export whole."""
+    return Export(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -190,6 +310,26 @@ class Export(CuteMixin, metaclass=MetaCute):
     #  QQmlJS::Export::Export()
     self._noteCreation(Export, lambda: Rituals.call(
         'ritual_ZN6QQmlJS6ExportC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Export) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlJS::Export::Export(const
+    QQmlJS::Export &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljs-export.html#Export
+
+    Parameters
+    ----------
+
+    other : Export
+      Passed on as a value: Qt reads the C++ QQmlJS::Export, which stays
+      Python's own.
+    """
+    #  QQmlJS::Export::Export(const QQmlJS::Export &other)
+    self._noteCreation(Export, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS6ExportC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -231,3 +371,16 @@ class Export(CuteMixin, metaclass=MetaCute):
         "signal, slot or invokable function giving back nothing, of a class "
         "built on QObject, and Qt's source has no code for it that could be "
         "told from the rest.")
+
+
+#  Qt's 'QList<QQmlJS::Export>': the list of QQmlJS::Export, which
+#  'QList[Export]' gives. It is made here, so that there is one as soon as
+#  there can be a QQmlJS::Export.
+QList.createKind(
+    Export, 'value',
+    make='ritual_list_make_QQmlJS__Export',
+    add='ritual_list_add_QQmlJS__Export',
+    size='ritual_list_size_QQmlJS__Export',
+    at='ritual_list_at_QQmlJS__Export',
+    drop='ritual_list_drop_QQmlJS__Export',
+)

@@ -6,6 +6,10 @@
   ],
   "sigils": {
     "ritual_ZN16QSSGRenderItem2DC1Ev": ["address"],
-    "ritual_ZN16QSSGRenderItem2DD1Ev": ["nothing", "address"]
+    "ritual_ZN16QSSGRenderItem2DD1Ev": ["nothing", "address"],
+    "ritual_get_16QSSGRenderItem2D10m_rootNode": ["address", "address"],
+    "ritual_set_16QSSGRenderItem2D10m_rootNode": [
+      "nothing", "address", "address"
+    ]
   }
 }

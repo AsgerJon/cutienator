@@ -792,3 +792,128 @@ void ritual_own_ZN27QQuickBasePositionerPrivate30effectiveLayoutDirectionChangeE
 
 #endif  // QT_CONFIG(quick_positioners)
 #endif  // QT_CONFIG(quick_positioners)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_positioners)
+#if QT_CONFIG(quick_positioners)
+
+//  reads the data member qreal QQuickBasePositionerPrivate::spacing
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_27QQuickBasePositionerPrivate7spacing(
+    QQuickBasePositionerPrivate *self) {
+  return self->spacing;
+}
+
+//  writes the data member qreal QQuickBasePositionerPrivate::spacing
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickBasePositionerPrivate7spacing(
+    QQuickBasePositionerPrivate *self,
+    qreal value) {
+  self->spacing = value;
+}
+
+//  reads the data member QQuickBasePositioner::PositionerType
+//      QQuickBasePositionerPrivate::type
+extern "C" Q_DECL_EXPORT
+QQuickBasePositioner::PositionerType ritual_get_27QQuickBasePositionerPrivate4type(
+    QQuickBasePositionerPrivate *self) {
+  return self->type;
+}
+
+//  writes the data member QQuickBasePositioner::PositionerType
+//      QQuickBasePositionerPrivate::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickBasePositionerPrivate4type(
+    QQuickBasePositionerPrivate *self,
+    QQuickBasePositioner::PositionerType value) {
+  self->type = value;
+}
+
+#if QT_CONFIG(quick_viewtransitions)
+//  reads the data member QQuickItemViewTransitioner *
+//      QQuickBasePositionerPrivate::transitioner
+extern "C" Q_DECL_EXPORT
+QQuickItemViewTransitioner *ritual_get_27QQuickBasePositionerPrivate12transitioner(
+    QQuickBasePositionerPrivate *self) {
+  return self->transitioner;
+}
+#endif  // QT_CONFIG(quick_viewtransitions)
+
+#if QT_CONFIG(quick_viewtransitions)
+//  writes the data member QQuickItemViewTransitioner *
+//      QQuickBasePositionerPrivate::transitioner
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickBasePositionerPrivate12transitioner(
+    QQuickBasePositionerPrivate *self,
+    QQuickItemViewTransitioner *value) {
+  self->transitioner = value;
+}
+#endif  // QT_CONFIG(quick_viewtransitions)
+
+//  reads the data member bool QQuickBasePositionerPrivate::positioningDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickBasePositionerPrivate16positioningDirty(
+    QQuickBasePositionerPrivate *self) {
+  return self->positioningDirty;
+}
+
+//  writes the data member bool QQuickBasePositionerPrivate::positioningDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickBasePositionerPrivate16positioningDirty(
+    QQuickBasePositionerPrivate *self,
+    bool value) {
+  self->positioningDirty = value;
+}
+
+//  reads the data member bool QQuickBasePositionerPrivate::doingPositioning
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickBasePositionerPrivate16doingPositioning(
+    QQuickBasePositionerPrivate *self) {
+  return self->doingPositioning;
+}
+
+//  writes the data member bool QQuickBasePositionerPrivate::doingPositioning
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickBasePositionerPrivate16doingPositioning(
+    QQuickBasePositionerPrivate *self,
+    bool value) {
+  self->doingPositioning = value;
+}
+
+//  reads the data member bool QQuickBasePositionerPrivate::anchorConflict
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickBasePositionerPrivate14anchorConflict(
+    QQuickBasePositionerPrivate *self) {
+  return self->anchorConflict;
+}
+
+//  writes the data member bool QQuickBasePositionerPrivate::anchorConflict
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickBasePositionerPrivate14anchorConflict(
+    QQuickBasePositionerPrivate *self,
+    bool value) {
+  self->anchorConflict = value;
+}
+
+//  reads the data member Qt::LayoutDirection
+//      QQuickBasePositionerPrivate::layoutDirection
+extern "C" Q_DECL_EXPORT
+Qt::LayoutDirection ritual_get_27QQuickBasePositionerPrivate15layoutDirection(
+    QQuickBasePositionerPrivate *self) {
+  return self->layoutDirection;
+}
+
+//  writes the data member Qt::LayoutDirection
+//      QQuickBasePositionerPrivate::layoutDirection
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickBasePositionerPrivate15layoutDirection(
+    QQuickBasePositionerPrivate *self,
+    Qt::LayoutDirection value) {
+  self->layoutDirection = value;
+}
+
+#endif  // QT_CONFIG(quick_positioners)
+#endif  // QT_CONFIG(quick_positioners)

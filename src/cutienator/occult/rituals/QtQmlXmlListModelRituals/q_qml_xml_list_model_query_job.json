@@ -5,6 +5,36 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN24QQmlXmlListModelQueryJobD1Ev": ["nothing", "address"]
+    "ritual_ZN24QQmlXmlListModelQueryJobD1Ev": ["nothing", "address"],
+    "ritual_ZN24QQmlXmlListModelQueryJobC1Ev": ["address"],
+    "ritual_ZN24QQmlXmlListModelQueryJobC1ERKS_": ["address", "address"],
+    "ritual_get_24QQmlXmlListModelQueryJob7queryId": ["int", "address"],
+    "ritual_set_24QQmlXmlListModelQueryJob7queryId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQmlXmlListModelQueryJob4data": ["address", "address"],
+    "ritual_set_24QQmlXmlListModelQueryJob4data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQmlXmlListModelQueryJob5query": ["text", "address"],
+    "ritual_set_24QQmlXmlListModelQueryJob5query": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QQmlXmlListModelQueryJob9roleNames": ["address", "address"],
+    "ritual_set_24QQmlXmlListModelQueryJob9roleNames": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQmlXmlListModelQueryJob12elementNames": [
+      "address", "address"
+    ],
+    "ritual_set_24QQmlXmlListModelQueryJob12elementNames": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQmlXmlListModelQueryJob17elementAttributes": [
+      "address", "address"
+    ],
+    "ritual_set_24QQmlXmlListModelQueryJob17elementAttributes": [
+      "nothing", "address", "address"
+    ]
   }
 }

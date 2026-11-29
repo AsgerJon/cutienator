@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -35,7 +37,10 @@ class QQuickLayoutPrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQuickLayoutPrivate that has a ritual and that
   Python can call so far, 2 names in all: 'q_func', 'applySizeHints'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickLayoutPrivate that Python can read are attributes, 5 in all:
+  'm_dirty', 'm_dirtyArrangement', 'm_isReady', 'm_disableRearrange',
+  'm_hasItemChangeListeners'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +83,16 @@ class QQuickLayoutPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickLayoutPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_dirty = Field()
+  m_dirtyArrangement = Field()
+  m_isReady = Field()
+  m_disableRearrange = Field()
+  m_hasItemChangeListeners = Field()
 
   #  Virtual Variables
 
@@ -85,9 +100,128 @@ class QQuickLayoutPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_dirty.GET
+  def _getM_dirty(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int QQuickLayoutPrivate::m_dirty'.
+    """
+    #  reads the data member unsigned int QQuickLayoutPrivate::m_dirty
+    return self.uglySide.call('ritual_get_19QQuickLayoutPrivate7m_dirty')
+
+  @m_dirtyArrangement.GET
+  def _getM_dirtyArrangement(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QQuickLayoutPrivate::m_dirtyArrangement'.
+    """
+    #  reads the data member unsigned int
+    #      QQuickLayoutPrivate::m_dirtyArrangement
+    return self.uglySide.call(
+        'ritual_get_19QQuickLayoutPrivate18m_dirtyArrangement',
+    )
+
+  @m_isReady.GET
+  def _getM_isReady(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int QQuickLayoutPrivate::m_isReady'.
+    """
+    #  reads the data member unsigned int QQuickLayoutPrivate::m_isReady
+    return self.uglySide.call('ritual_get_19QQuickLayoutPrivate9m_isReady')
+
+  @m_disableRearrange.GET
+  def _getM_disableRearrange(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QQuickLayoutPrivate::m_disableRearrange'.
+    """
+    #  reads the data member unsigned int
+    #      QQuickLayoutPrivate::m_disableRearrange
+    return self.uglySide.call(
+        'ritual_get_19QQuickLayoutPrivate18m_disableRearrange',
+    )
+
+  @m_hasItemChangeListeners.GET
+  def _getM_hasItemChangeListeners(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QQuickLayoutPrivate::m_hasItemChangeListeners'.
+    """
+    #  reads the data member unsigned int
+    #      QQuickLayoutPrivate::m_hasItemChangeListeners
+    return self.uglySide.call(
+        'ritual_get_19QQuickLayoutPrivate24m_hasItemChangeListeners',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dirty.SET
+  def _setM_dirty(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int QQuickLayoutPrivate::m_dirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dirty', value, int)
+    #  writes the data member unsigned int QQuickLayoutPrivate::m_dirty
+    self.uglySide.call('ritual_set_19QQuickLayoutPrivate7m_dirty', value)
+
+  @m_dirtyArrangement.SET
+  def _setM_dirtyArrangement(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QQuickLayoutPrivate::m_dirtyArrangement'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dirtyArrangement', value, int)
+    #  writes the data member unsigned int
+    #      QQuickLayoutPrivate::m_dirtyArrangement
+    self.uglySide.call(
+        'ritual_set_19QQuickLayoutPrivate18m_dirtyArrangement', value,
+    )
+
+  @m_isReady.SET
+  def _setM_isReady(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int QQuickLayoutPrivate::m_isReady'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_isReady', value, int)
+    #  writes the data member unsigned int QQuickLayoutPrivate::m_isReady
+    self.uglySide.call('ritual_set_19QQuickLayoutPrivate9m_isReady', value)
+
+  @m_disableRearrange.SET
+  def _setM_disableRearrange(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QQuickLayoutPrivate::m_disableRearrange'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_disableRearrange', value, int)
+    #  writes the data member unsigned int
+    #      QQuickLayoutPrivate::m_disableRearrange
+    self.uglySide.call(
+        'ritual_set_19QQuickLayoutPrivate18m_disableRearrange', value,
+    )
+
+  @m_hasItemChangeListeners.SET
+  def _setM_hasItemChangeListeners(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QQuickLayoutPrivate::m_hasItemChangeListeners'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_hasItemChangeListeners', value, int)
+    #  writes the data member unsigned int
+    #      QQuickLayoutPrivate::m_hasItemChangeListeners
+    self.uglySide.call(
+        'ritual_set_19QQuickLayoutPrivate24m_hasItemChangeListeners', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

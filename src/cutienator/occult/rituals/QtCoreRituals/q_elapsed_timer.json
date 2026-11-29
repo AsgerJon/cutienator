@@ -35,6 +35,11 @@
     "ritual_ZgtRK13QElapsedTimerS1_": ["bool", "address", "address"],
     "ritual_ZleRK13QElapsedTimerS1_": ["bool", "address", "address"],
     "ritual_ZgeRK13QElapsedTimerS1_": ["bool", "address", "address"],
-    "ritual_ZN13QElapsedTimerD1Ev": ["nothing", "address"]
+    "ritual_ZN13QElapsedTimerD1Ev": ["nothing", "address"],
+    "ritual_ZN13QElapsedTimerC1ERKS_": ["address", "address"],
+    "ritual_get_13QElapsedTimer2t1": ["long long", "address"],
+    "ritual_set_13QElapsedTimer2t1": ["nothing", "address", "long long"],
+    "ritual_get_13QElapsedTimer2t2": ["long long", "address"],
+    "ritual_set_13QElapsedTimer2t2": ["nothing", "address", "long long"]
   }
 }

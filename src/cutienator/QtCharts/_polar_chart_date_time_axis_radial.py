@@ -19,6 +19,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtWidgets import QGraphicsItem
 from . import PolarChartAxisRadial
 
@@ -51,9 +52,10 @@ class PolarChartDateTimeAxisRadial(PolarChartAxisRadial):
   -----------
 
   Every function of Qt's PolarChartDateTimeAxisRadial that has a ritual and
-  that Python can call so far, 4 names in all: 'metaObject', 'tr',
-  'handleTickCountChanged', 'handleFormatChanged'. It can be made from
-  Python, in 1 way; see '__init__'.
+  that Python can call so far, 6 names in all: 'metaObject', 'tr',
+  'calculateLayout', 'createAxisLabels', 'handleTickCountChanged',
+  'handleFormatChanged'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,11 +66,6 @@ class PolarChartDateTimeAxisRadial(PolarChartAxisRadial):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'PolarChartDateTimeAxisRadial::~PolarChartDateTimeAxisRadial()': the
     destructor: Python never removes a C++ PolarChartDateTimeAxisRadial.
-  - Qt's 'QList<qreal> PolarChartDateTimeAxisRadial::calculateLayout()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'void PolarChartDateTimeAxisRadial::createAxisLabels(const
-    QList<qreal> &layout)': names 'QList<qreal>', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -187,6 +184,26 @@ class PolarChartDateTimeAxisRadial(PolarChartAxisRadial):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  def calculateLayout(self) -> QList[float]:
+    """
+    Calls Qt's 'QList<qreal> PolarChartDateTimeAxisRadial::calculateLayout()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/polarchartdatetimeaxisradial.html#calculateLayout
+
+    Returns
+    -------
+
+    QList[float]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<qreal> PolarChartDateTimeAxisRadial::calculateLayout() const
+    address = self.uglySide.call(
+        'ritual_ZNK28PolarChartDateTimeAxisRadial15calculateLayoutEv',
+    )
+    return QList[float]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,6 +275,31 @@ class PolarChartDateTimeAxisRadial(PolarChartAxisRadial):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QList[float])
+  def createAxisLabels(self, layout: QList[float]) -> None:
+    """
+    Calls Qt's 'void PolarChartDateTimeAxisRadial::createAxisLabels(const
+    QList<qreal> &layout)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/polarchartdatetimeaxisradial.html#createAxisLabels
+
+    Parameters
+    ----------
+
+    layout : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void PolarChartDateTimeAxisRadial::createAxisLabels(const QList<qreal>
+    #      &layout)
+    self.uglySide.call(
+        'ritual_ZN28PolarChartDateTimeAxisRadial16createAxisLabelsERK5QList'
+        'IdE',
+        self._valueOf(layout),
+    )
 
   @overload(int)
   def handleTickCountChanged(self, tick: int) -> None:

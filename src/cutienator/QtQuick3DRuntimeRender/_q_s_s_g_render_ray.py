@@ -16,13 +16,15 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtGui import QMatrix4x4, QVector2D, QVector3D
   from ..QtQuick3DUtils import QSSGBounds3
@@ -33,6 +35,10 @@ else:
   QMatrix4x4 = WAIT['QMatrix4x4']
   QSSGBounds3 = WAIT['QSSGBounds3']
   QVector3D = WAIT['QVector3D']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
@@ -49,8 +55,9 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSSGRenderRay that has a ritual and that Python can
   call so far, 3 names in all: 'createRayData', 'createIntersectionResult',
-  'intersectWithAABBv2'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'intersectWithAABBv2'. It can be made from Python, in 3 ways; see
+  '__init__'. The data members of Qt's QSSGRenderRay that Python can read are
+  attributes, 2 in all: 'origin', 'direction'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -117,9 +124,10 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QSSGRenderRay::HitResult that has a ritual and
-    that Python can call so far, 1 name in all: 'intersects'. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    that Python can call so far, 1 name in all: 'intersects'. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSSGRenderRay::HitResult that Python can read are attributes, 3 in all:
+    'min', 'max', 'bounds'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -164,12 +172,51 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGRenderRay::HitResult, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    min = Field()
+    max = Field()
+    bounds = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @min.GET
+    def _getMin(self) -> float:
+      """
+      Reads Qt's data member 'float QSSGRenderRay::HitResult::min'.
+      """
+      #  reads the data member float QSSGRenderRay::HitResult::min
+      return self.uglySide.call('ritual_get_13QSSGRenderRay9HitResult3min')
+
+    @max.GET
+    def _getMax(self) -> float:
+      """
+      Reads Qt's data member 'float QSSGRenderRay::HitResult::max'.
+      """
+      #  reads the data member float QSSGRenderRay::HitResult::max
+      return self.uglySide.call('ritual_get_13QSSGRenderRay9HitResult3max')
+
+    @bounds.GET
+    def _getBounds(self) -> Optional[QSSGBounds3]:
+      """
+      Reads Qt's data member 'const QSSGBounds3 *
+      QSSGRenderRay::HitResult::bounds'.
+      """
+      #  reads the data member const QSSGBounds3 *
+      #      QSSGRenderRay::HitResult::bounds
+      address = self.uglySide.call(
+          'ritual_get_13QSSGRenderRay9HitResult6bounds',
+      )
+      from ..QtQuick3DUtils import QSSGBounds3
+      return QSSGBounds3._cuteAt(address)
 
     def intersects(self) -> bool:
       """
@@ -187,6 +234,45 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @min.SET
+    def _setMin(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float QSSGRenderRay::HitResult::min'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('min', value, int, float)
+      #  writes the data member float QSSGRenderRay::HitResult::min
+      self.uglySide.call('ritual_set_13QSSGRenderRay9HitResult3min', value)
+
+    @max.SET
+    def _setMax(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float QSSGRenderRay::HitResult::max'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('max', value, int, float)
+      #  writes the data member float QSSGRenderRay::HitResult::max
+      self.uglySide.call('ritual_set_13QSSGRenderRay9HitResult3max', value)
+
+    @bounds.SET
+    def _setBounds(self, value: QSSGBounds3) -> None:
+      """
+      Writes Qt's data member 'const QSSGBounds3 *
+      QSSGRenderRay::HitResult::bounds'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from ..QtQuick3DUtils import QSSGBounds3
+      if not isinstance(value, (QSSGBounds3, NoneType)):
+        raise TypeException('bounds', value, QSSGBounds3, NoneType)
+      #  writes the data member const QSSGBounds3 *
+      #      QSSGRenderRay::HitResult::bounds
+      self.uglySide.call(
+          'ritual_set_13QSSGRenderRay9HitResult6bounds',
+          self._addressOf(value),
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -195,9 +281,58 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> HitResult:
+      """
+      Gives a new QSSGRenderRay::HitResult made by Qt's copy constructor: a
+      C++ QSSGRenderRay::HitResult of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QSSGRenderRay.HitResult(self)
+
+    def __deepcopy__(self, memo: dict) -> HitResult:
+      """As '__copy__': C++ copies a QSSGRenderRay::HitResult whole."""
+      return QSSGRenderRay.HitResult(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QSSGRenderRay::HitResult::HitResult()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgrenderray-hitresult.html#HitResult
+      """
+      #  QSSGRenderRay::HitResult::HitResult()
+      self._noteCreation(QSSGRenderRay.HitResult, lambda: Rituals.call(
+          'ritual_ZN13QSSGRenderRay9HitResultC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QSSGRenderRay.HitResult) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGRenderRay::HitResult::HitResult(const QSSGRenderRay::HitResult
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgrenderray-hitresult.html#HitResult
+
+      Parameters
+      ----------
+
+      other : QSSGRenderRay.HitResult
+        Passed on as a value: Qt reads the C++ QSSGRenderRay::HitResult,
+        which stays Python's own.
+      """
+      #  QSSGRenderRay::HitResult::HitResult(const QSSGRenderRay::HitResult
+      #      &other)
+      self._noteCreation(QSSGRenderRay.HitResult, lambda: Rituals.call(
+          'ritual_ZN13QSSGRenderRay9HitResultC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,7 +368,11 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QSSGRenderRay::IntersectionResult yet. It can be made
-    from Python, in 2 ways; see '__init__'.
+    from Python, in 3 ways; see '__init__'. The data members of Qt's
+    QSSGRenderRay::IntersectionResult that Python can read are attributes, 7
+    in all: 'intersects', 'rayLengthSquared', 'relXY', 'scenePosition',
+    'localPosition', 'faceNormal', 'sceneFaceNormal'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -286,6 +425,19 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGRenderRay::IntersectionResult, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    intersects = Field()
+    rayLengthSquared = Field()
+    relXY = Field()
+    scenePosition = Field()
+    localPosition = Field()
+    faceNormal = Field()
+    sceneFaceNormal = Field()
 
     #  Virtual Variables
 
@@ -293,9 +445,235 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @intersects.GET
+    def _getIntersects(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QSSGRenderRay::IntersectionResult::intersects'.
+      """
+      #  reads the data member bool
+      #      QSSGRenderRay::IntersectionResult::intersects
+      return self.uglySide.call(
+          'ritual_get_13QSSGRenderRay18IntersectionResult10intersects',
+      )
+
+    @rayLengthSquared.GET
+    def _getRayLengthSquared(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QSSGRenderRay::IntersectionResult::rayLengthSquared'.
+      """
+      #  reads the data member float
+      #      QSSGRenderRay::IntersectionResult::rayLengthSquared
+      return self.uglySide.call(
+          'ritual_get_13QSSGRenderRay18IntersectionResult16rayLengthSquared',
+      )
+
+    @relXY.GET
+    def _getRelXY(self) -> QVector2D:
+      """
+      Reads Qt's data member 'QVector2D
+      QSSGRenderRay::IntersectionResult::relXY' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QSSGRenderRay::IntersectionResult. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QVector2D
+      #      QSSGRenderRay::IntersectionResult::relXY
+      address = self.uglySide.call(
+          'ritual_get_13QSSGRenderRay18IntersectionResult5relXY',
+      )
+      from ..QtGui import QVector2D
+      return QVector2D._cuteInside(address, self)
+
+    @scenePosition.GET
+    def _getScenePosition(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      QSSGRenderRay::IntersectionResult::scenePosition' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QSSGRenderRay::IntersectionResult. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QVector3D
+      #      QSSGRenderRay::IntersectionResult::scenePosition
+      address = self.uglySide.call(
+          'ritual_get_13QSSGRenderRay18IntersectionResult13scenePosition',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    @localPosition.GET
+    def _getLocalPosition(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      QSSGRenderRay::IntersectionResult::localPosition' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QSSGRenderRay::IntersectionResult. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QVector3D
+      #      QSSGRenderRay::IntersectionResult::localPosition
+      address = self.uglySide.call(
+          'ritual_get_13QSSGRenderRay18IntersectionResult13localPosition',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    @faceNormal.GET
+    def _getFaceNormal(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      QSSGRenderRay::IntersectionResult::faceNormal' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QSSGRenderRay::IntersectionResult. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QVector3D
+      #      QSSGRenderRay::IntersectionResult::faceNormal
+      address = self.uglySide.call(
+          'ritual_get_13QSSGRenderRay18IntersectionResult10faceNormal',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    @sceneFaceNormal.GET
+    def _getSceneFaceNormal(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      QSSGRenderRay::IntersectionResult::sceneFaceNormal' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QSSGRenderRay::IntersectionResult. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QVector3D
+      #      QSSGRenderRay::IntersectionResult::sceneFaceNormal
+      address = self.uglySide.call(
+          'ritual_get_13QSSGRenderRay18IntersectionResult15sceneFaceNormal',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @intersects.SET
+    def _setIntersects(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QSSGRenderRay::IntersectionResult::intersects'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('intersects', value, bool)
+      #  writes the data member bool
+      #      QSSGRenderRay::IntersectionResult::intersects
+      self.uglySide.call(
+          'ritual_set_13QSSGRenderRay18IntersectionResult10intersects',
+          value,
+      )
+
+    @rayLengthSquared.SET
+    def _setRayLengthSquared(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QSSGRenderRay::IntersectionResult::rayLengthSquared'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('rayLengthSquared', value, int, float)
+      #  writes the data member float
+      #      QSSGRenderRay::IntersectionResult::rayLengthSquared
+      self.uglySide.call(
+          'ritual_set_13QSSGRenderRay18IntersectionResult16rayLengthSquared',
+          value,
+      )
+
+    @relXY.SET
+    def _setRelXY(self, value: QVector2D) -> None:
+      """
+      Writes Qt's data member 'QVector2D
+      QSSGRenderRay::IntersectionResult::relXY'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector2D
+      if not isinstance(value, QVector2D):
+        raise TypeException('relXY', value, QVector2D)
+      #  writes the data member QVector2D
+      #      QSSGRenderRay::IntersectionResult::relXY
+      self.uglySide.call(
+          'ritual_set_13QSSGRenderRay18IntersectionResult5relXY',
+          self._valueOf(value),
+      )
+
+    @scenePosition.SET
+    def _setScenePosition(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      QSSGRenderRay::IntersectionResult::scenePosition'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('scenePosition', value, QVector3D)
+      #  writes the data member QVector3D
+      #      QSSGRenderRay::IntersectionResult::scenePosition
+      self.uglySide.call(
+          'ritual_set_13QSSGRenderRay18IntersectionResult13scenePosition',
+          self._valueOf(value),
+      )
+
+    @localPosition.SET
+    def _setLocalPosition(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      QSSGRenderRay::IntersectionResult::localPosition'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('localPosition', value, QVector3D)
+      #  writes the data member QVector3D
+      #      QSSGRenderRay::IntersectionResult::localPosition
+      self.uglySide.call(
+          'ritual_set_13QSSGRenderRay18IntersectionResult13localPosition',
+          self._valueOf(value),
+      )
+
+    @faceNormal.SET
+    def _setFaceNormal(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      QSSGRenderRay::IntersectionResult::faceNormal'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('faceNormal', value, QVector3D)
+      #  writes the data member QVector3D
+      #      QSSGRenderRay::IntersectionResult::faceNormal
+      self.uglySide.call(
+          'ritual_set_13QSSGRenderRay18IntersectionResult10faceNormal',
+          self._valueOf(value),
+      )
+
+    @sceneFaceNormal.SET
+    def _setSceneFaceNormal(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      QSSGRenderRay::IntersectionResult::sceneFaceNormal'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('sceneFaceNormal', value, QVector3D)
+      #  writes the data member QVector3D
+      #      QSSGRenderRay::IntersectionResult::sceneFaceNormal
+      self.uglySide.call(
+          'ritual_set_13QSSGRenderRay18IntersectionResult15sceneFaceNormal',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -304,6 +682,18 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> IntersectionResult:
+      """
+      Gives a new QSSGRenderRay::IntersectionResult made by Qt's copy
+      constructor: a C++ QSSGRenderRay::IntersectionResult of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QSSGRenderRay.IntersectionResult(self)
+
+    def __deepcopy__(self, memo: dict) -> IntersectionResult:
+      """As '__copy__': C++ copies a QSSGRenderRay::IntersectionResult whole."""
+      return QSSGRenderRay.IntersectionResult(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -384,6 +774,32 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
               self._valueOf(sceneNormal),
           ))
 
+    @overload(THIS)
+    def __init__(self, other: QSSGRenderRay.IntersectionResult) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGRenderRay::IntersectionResult::IntersectionResult(const
+      QSSGRenderRay::IntersectionResult &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgrenderray-intersectionresult.html
+
+      Parameters
+      ----------
+
+      other : QSSGRenderRay.IntersectionResult
+        Passed on as a value: Qt reads the C++
+        QSSGRenderRay::IntersectionResult, which stays Python's own.
+      """
+      #  QSSGRenderRay::IntersectionResult::IntersectionResult(const
+      #      QSSGRenderRay::IntersectionResult &other)
+      self._noteCreation(
+          QSSGRenderRay.IntersectionResult, lambda: Rituals.call(
+              'ritual_ZN13QSSGRenderRay18IntersectionResultC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -416,8 +832,11 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QSSGRenderRay::RayData yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QSSGRenderRay::RayData yet. It can be made from
+    Python, in 1 way; see '__init__'. The data members of Qt's
+    QSSGRenderRay::RayData that Python can read are attributes, 5 in all:
+    'globalTransform', 'ray', 'origin', 'directionInvers', 'direction'; see
+    the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -425,6 +844,12 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     - Qt's 'QSSGRenderRay::RayData::~RayData()': the destructor: Python
       removes its C++ QSSGRenderRay::RayData by it, and has no other use for
       it.
+
+    What has no ritual
+    ------------------
+
+    1 of the 3 functions Qt declares: 1 the compiler refuses its ritual as it
+    would be written here.
 
     What to expect
     --------------
@@ -477,12 +902,86 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGRenderRay::RayData, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    globalTransform = Field()
+    ray = Field()
+    origin = Field()
+    directionInvers = Field()
+    direction = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @globalTransform.GET
+    def _getGlobalTransform(self) -> QMatrix4x4:
+      """
+      Reads Qt's data member 'const QMatrix4x4 &
+      QSSGRenderRay::RayData::globalTransform'.
+      """
+      #  reads the data member const QMatrix4x4 &
+      #      QSSGRenderRay::RayData::globalTransform
+      address = self.uglySide.call(
+          'ritual_get_13QSSGRenderRay7RayData15globalTransform',
+      )
+      from ..QtGui import QMatrix4x4
+      return QMatrix4x4._cuteOwning(address)
+
+    @ray.GET
+    def _getRay(self) -> QSSGRenderRay:
+      """
+      Reads Qt's data member 'const QSSGRenderRay &
+      QSSGRenderRay::RayData::ray'.
+      """
+      #  reads the data member const QSSGRenderRay &
+      #      QSSGRenderRay::RayData::ray
+      address = self.uglySide.call('ritual_get_13QSSGRenderRay7RayData3ray')
+      return QSSGRenderRay._cuteOwning(address)
+
+    @origin.GET
+    def _getOrigin(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D QSSGRenderRay::RayData::origin'.
+      """
+      #  reads the data member const QVector3D QSSGRenderRay::RayData::origin
+      address = self.uglySide.call(
+          'ritual_get_13QSSGRenderRay7RayData6origin',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteOwning(address)
+
+    @directionInvers.GET
+    def _getDirectionInvers(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      QSSGRenderRay::RayData::directionInvers'.
+      """
+      #  reads the data member const QVector3D
+      #      QSSGRenderRay::RayData::directionInvers
+      address = self.uglySide.call(
+          'ritual_get_13QSSGRenderRay7RayData15directionInvers',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteOwning(address)
+
+    @direction.GET
+    def _getDirection(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D QSSGRenderRay::RayData::direction'.
+      """
+      #  reads the data member const QVector3D
+      #      QSSGRenderRay::RayData::direction
+      address = self.uglySide.call(
+          'ritual_get_13QSSGRenderRay7RayData9direction',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteOwning(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -496,9 +995,42 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> RayData:
+      """
+      Gives a new QSSGRenderRay::RayData made by Qt's copy constructor: a C++
+      QSSGRenderRay::RayData of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QSSGRenderRay.RayData(self)
+
+    def __deepcopy__(self, memo: dict) -> RayData:
+      """As '__copy__': C++ copies a QSSGRenderRay::RayData whole."""
+      return QSSGRenderRay.RayData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(THIS)
+    def __init__(self, other: QSSGRenderRay.RayData) -> None:
+      """
+      Notes what was given, for Qt's 'QSSGRenderRay::RayData::RayData(const
+      QSSGRenderRay::RayData &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgrenderray-raydata.html#RayData
+
+      Parameters
+      ----------
+
+      other : QSSGRenderRay.RayData
+        Passed on as a value: Qt reads the C++ QSSGRenderRay::RayData, which
+        stays Python's own.
+      """
+      #  QSSGRenderRay::RayData::RayData(const QSSGRenderRay::RayData &other)
+      self._noteCreation(QSSGRenderRay.RayData, lambda: Rituals.call(
+          'ritual_ZN13QSSGRenderRay7RayDataC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -658,6 +1190,13 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRenderRay, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  origin = Field()
+  direction = Field()
 
   #  Virtual Variables
 
@@ -665,9 +1204,61 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @origin.GET
+  def _getOrigin(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QSSGRenderRay::origin' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QSSGRenderRay. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D QSSGRenderRay::origin
+    address = self.uglySide.call('ritual_get_13QSSGRenderRay6origin')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @direction.GET
+  def _getDirection(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QSSGRenderRay::direction' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSSGRenderRay. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D QSSGRenderRay::direction
+    address = self.uglySide.call('ritual_get_13QSSGRenderRay9direction')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @origin.SET
+  def _setOrigin(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QSSGRenderRay::origin'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('origin', value, QVector3D)
+    #  writes the data member QVector3D QSSGRenderRay::origin
+    self.uglySide.call(
+        'ritual_set_13QSSGRenderRay6origin', self._valueOf(value),
+    )
+
+  @direction.SET
+  def _setDirection(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QSSGRenderRay::direction'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('direction', value, QVector3D)
+    #  writes the data member QVector3D QSSGRenderRay::direction
+    self.uglySide.call(
+        'ritual_set_13QSSGRenderRay9direction', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -676,6 +1267,17 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSSGRenderRay:
+    """
+    Gives a new QSSGRenderRay made by Qt's copy constructor: a C++
+    QSSGRenderRay of its own, which Python owns, holding what this one holds.
+    """
+    return QSSGRenderRay(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGRenderRay:
+    """As '__copy__': C++ copies a QSSGRenderRay whole."""
+    return QSSGRenderRay(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -719,6 +1321,26 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGRenderRay, lambda: Rituals.call(
         'ritual_ZN13QSSGRenderRayC1ERK9QVector3DS2_',
         self._valueOf(inOrigin), self._valueOf(inDirection),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGRenderRay) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGRenderRay::QSSGRenderRay(const
+    QSSGRenderRay &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrenderray.html#QSSGRenderRay
+
+    Parameters
+    ----------
+
+    other : QSSGRenderRay
+      Passed on as a value: Qt reads the C++ QSSGRenderRay, which stays
+      Python's own.
+    """
+    #  QSSGRenderRay::QSSGRenderRay(const QSSGRenderRay &other)
+    self._noteCreation(QSSGRenderRay, lambda: Rituals.call(
+        'ritual_ZN13QSSGRenderRayC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

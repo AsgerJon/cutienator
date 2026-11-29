@@ -78,3 +78,91 @@ void ritual_ZN15QSpanCollection4SpanD1Ev(QSpanCollection::Span *self) {
 
 #endif  // QT_CONFIG(tableview)
 #endif  // QT_CONFIG(tableview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(tableview)
+#if QT_CONFIG(tableview)
+
+//  QSpanCollection::Span::Span(const QSpanCollection::Span &other)
+extern "C" Q_DECL_EXPORT
+QSpanCollection::Span *ritual_ZN15QSpanCollection4SpanC1ERKS0_(
+    const QSpanCollection::Span *other) {
+  return new QSpanCollection::Span(*other);
+}
+
+//  reads the data member int QSpanCollection::Span::m_top
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QSpanCollection4Span5m_top(QSpanCollection::Span *self) {
+  return self->m_top;
+}
+
+//  writes the data member int QSpanCollection::Span::m_top
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSpanCollection4Span5m_top(
+    QSpanCollection::Span *self,
+    int value) {
+  self->m_top = value;
+}
+
+//  reads the data member int QSpanCollection::Span::m_left
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QSpanCollection4Span6m_left(QSpanCollection::Span *self) {
+  return self->m_left;
+}
+
+//  writes the data member int QSpanCollection::Span::m_left
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSpanCollection4Span6m_left(
+    QSpanCollection::Span *self,
+    int value) {
+  self->m_left = value;
+}
+
+//  reads the data member int QSpanCollection::Span::m_bottom
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QSpanCollection4Span8m_bottom(QSpanCollection::Span *self) {
+  return self->m_bottom;
+}
+
+//  writes the data member int QSpanCollection::Span::m_bottom
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSpanCollection4Span8m_bottom(
+    QSpanCollection::Span *self,
+    int value) {
+  self->m_bottom = value;
+}
+
+//  reads the data member int QSpanCollection::Span::m_right
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QSpanCollection4Span7m_right(QSpanCollection::Span *self) {
+  return self->m_right;
+}
+
+//  writes the data member int QSpanCollection::Span::m_right
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSpanCollection4Span7m_right(
+    QSpanCollection::Span *self,
+    int value) {
+  self->m_right = value;
+}
+
+//  reads the data member bool QSpanCollection::Span::will_be_deleted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QSpanCollection4Span15will_be_deleted(
+    QSpanCollection::Span *self) {
+  return self->will_be_deleted;
+}
+
+//  writes the data member bool QSpanCollection::Span::will_be_deleted
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSpanCollection4Span15will_be_deleted(
+    QSpanCollection::Span *self,
+    bool value) {
+  self->will_be_deleted = value;
+}
+
+#endif  // QT_CONFIG(tableview)
+#endif  // QT_CONFIG(tableview)

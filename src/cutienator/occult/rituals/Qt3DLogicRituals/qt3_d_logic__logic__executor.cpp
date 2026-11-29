@@ -243,3 +243,24 @@ void ritual_ZN9Qt3DLogic5Logic8Executor24processLogicFrameUpdatesERK5QListIN8Qt3
   static_cast<QObject *>(self)->qt_metacall(
       QMetaObject::InvokeMetaMethod, index, arguments);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt3DCore::QScene *
+//      Qt3DLogic::Logic::Executor::m_scene
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QScene *ritual_get_9Qt3DLogic5Logic8Executor7m_scene(
+    Qt3DLogic::Logic::Executor *self) {
+  return self->m_scene;
+}
+
+//  writes the data member Qt3DCore::QScene *
+//      Qt3DLogic::Logic::Executor::m_scene
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DLogic5Logic8Executor7m_scene(
+    Qt3DLogic::Logic::Executor *self,
+    Qt3DCore::QScene *value) {
+  self->m_scene = value;
+}

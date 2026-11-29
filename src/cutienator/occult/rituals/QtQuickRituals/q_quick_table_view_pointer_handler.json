@@ -29,6 +29,10 @@
     ],
     "ritual_own_ZN29QQuickTableViewPointerHandler15wantsEventPointEPK13QPointerEventRK11QEventPoint": [
       "bool", "address", "address", "address"
+    ],
+    "ritual_get_29QQuickTableViewPointerHandler7m_state": ["int", "address"],
+    "ritual_set_29QQuickTableViewPointerHandler7m_state": [
+      "nothing", "address", "int"
     ]
   }
 }

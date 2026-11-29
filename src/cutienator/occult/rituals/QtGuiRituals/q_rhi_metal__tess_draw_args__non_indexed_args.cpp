@@ -18,3 +18,93 @@ void ritual_ZN9QRhiMetal12TessDrawArgs14NonIndexedArgsD1Ev(
 }
 
 #endif  // QT_CONFIG(metal)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(metal)
+
+//  QRhiMetal::TessDrawArgs::NonIndexedArgs::NonIndexedArgs()
+extern "C" Q_DECL_EXPORT
+QRhiMetal::TessDrawArgs::NonIndexedArgs *ritual_ZN9QRhiMetal12TessDrawArgs14NonIndexedArgsC1Ev() {
+  return new QRhiMetal::TessDrawArgs::NonIndexedArgs();
+}
+
+//  QRhiMetal::TessDrawArgs::NonIndexedArgs::NonIndexedArgs(const
+//      QRhiMetal::TessDrawArgs::NonIndexedArgs &other)
+extern "C" Q_DECL_EXPORT
+QRhiMetal::TessDrawArgs::NonIndexedArgs *ritual_ZN9QRhiMetal12TessDrawArgs14NonIndexedArgsC1ERKS1_(
+    const QRhiMetal::TessDrawArgs::NonIndexedArgs *other) {
+  return new QRhiMetal::TessDrawArgs::NonIndexedArgs(*other);
+}
+
+//  reads the data member quint32
+//      QRhiMetal::TessDrawArgs::NonIndexedArgs::vertexCount
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_9QRhiMetal12TessDrawArgs14NonIndexedArgs11vertexCount(
+    QRhiMetal::TessDrawArgs::NonIndexedArgs *self) {
+  return self->vertexCount;
+}
+
+//  writes the data member quint32
+//      QRhiMetal::TessDrawArgs::NonIndexedArgs::vertexCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiMetal12TessDrawArgs14NonIndexedArgs11vertexCount(
+    QRhiMetal::TessDrawArgs::NonIndexedArgs *self,
+    quint32 value) {
+  self->vertexCount = value;
+}
+
+//  reads the data member quint32
+//      QRhiMetal::TessDrawArgs::NonIndexedArgs::instanceCount
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_9QRhiMetal12TessDrawArgs14NonIndexedArgs13instanceCount(
+    QRhiMetal::TessDrawArgs::NonIndexedArgs *self) {
+  return self->instanceCount;
+}
+
+//  writes the data member quint32
+//      QRhiMetal::TessDrawArgs::NonIndexedArgs::instanceCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiMetal12TessDrawArgs14NonIndexedArgs13instanceCount(
+    QRhiMetal::TessDrawArgs::NonIndexedArgs *self,
+    quint32 value) {
+  self->instanceCount = value;
+}
+
+//  reads the data member quint32
+//      QRhiMetal::TessDrawArgs::NonIndexedArgs::firstVertex
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_9QRhiMetal12TessDrawArgs14NonIndexedArgs11firstVertex(
+    QRhiMetal::TessDrawArgs::NonIndexedArgs *self) {
+  return self->firstVertex;
+}
+
+//  writes the data member quint32
+//      QRhiMetal::TessDrawArgs::NonIndexedArgs::firstVertex
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiMetal12TessDrawArgs14NonIndexedArgs11firstVertex(
+    QRhiMetal::TessDrawArgs::NonIndexedArgs *self,
+    quint32 value) {
+  self->firstVertex = value;
+}
+
+//  reads the data member quint32
+//      QRhiMetal::TessDrawArgs::NonIndexedArgs::firstInstance
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_9QRhiMetal12TessDrawArgs14NonIndexedArgs13firstInstance(
+    QRhiMetal::TessDrawArgs::NonIndexedArgs *self) {
+  return self->firstInstance;
+}
+
+//  writes the data member quint32
+//      QRhiMetal::TessDrawArgs::NonIndexedArgs::firstInstance
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiMetal12TessDrawArgs14NonIndexedArgs13firstInstance(
+    QRhiMetal::TessDrawArgs::NonIndexedArgs *self,
+    quint32 value) {
+  self->firstInstance = value;
+}
+
+#endif  // QT_CONFIG(metal)

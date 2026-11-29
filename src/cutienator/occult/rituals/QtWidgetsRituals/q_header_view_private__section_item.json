@@ -21,6 +21,46 @@
     "ritual_ZN18QHeaderViewPrivate11SectionItem4readER11QDataStream": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN18QHeaderViewPrivate11SectionItemD1Ev": ["nothing", "address"]
+    "ritual_ZN18QHeaderViewPrivate11SectionItemD1Ev": ["nothing", "address"],
+    "ritual_ZN18QHeaderViewPrivate11SectionItemC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_18QHeaderViewPrivate11SectionItem4size": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QHeaderViewPrivate11SectionItem4size": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QHeaderViewPrivate11SectionItem8isHidden": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QHeaderViewPrivate11SectionItem8isHidden": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QHeaderViewPrivate11SectionItem10resizeMode": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QHeaderViewPrivate11SectionItem10resizeMode": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QHeaderViewPrivate11SectionItem22currentlyUnusedPadding": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QHeaderViewPrivate11SectionItem22currentlyUnusedPadding": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_list_make_QHeaderViewPrivate__SectionItem": ["address"],
+    "ritual_list_add_QHeaderViewPrivate__SectionItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QHeaderViewPrivate__SectionItem": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QHeaderViewPrivate__SectionItem": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QHeaderViewPrivate__SectionItem": [
+      "nothing", "address"
+    ]
   }
 }

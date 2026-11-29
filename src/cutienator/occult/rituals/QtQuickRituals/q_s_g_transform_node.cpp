@@ -101,3 +101,36 @@ bool ritual_take_QSGTransformNode(
     void *call) {
   return static_cast<CuteQSGTransformNode *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QMatrix4x4 QSGTransformNode::m_matrix
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_16QSGTransformNode8m_matrix(QSGTransformNode *self) {
+  return &self->m_matrix;
+}
+
+//  writes the data member QMatrix4x4 QSGTransformNode::m_matrix
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGTransformNode8m_matrix(
+    QSGTransformNode *self,
+    const QMatrix4x4 *value) {
+  self->m_matrix = *value;
+}
+
+//  reads the data member QMatrix4x4 QSGTransformNode::m_combined_matrix
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_16QSGTransformNode17m_combined_matrix(
+    QSGTransformNode *self) {
+  return &self->m_combined_matrix;
+}
+
+//  writes the data member QMatrix4x4 QSGTransformNode::m_combined_matrix
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGTransformNode17m_combined_matrix(
+    QSGTransformNode *self,
+    const QMatrix4x4 *value) {
+  self->m_combined_matrix = *value;
+}

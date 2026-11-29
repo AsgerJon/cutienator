@@ -138,3 +138,62 @@ bool ritual_take_Qt3DRender_QTechniquePrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QTechniquePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DRender/qfilterkey.h>
+#include <Qt3DRender/qrenderpass.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QFilterKey *>
+//      Qt3DRender::QTechniquePrivate::m_filterKeys
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QFilterKey *> *ritual_get_10Qt3DRender17QTechniquePrivate12m_filterKeys(
+    Qt3DRender::QTechniquePrivate *self) {
+  return &self->m_filterKeys;
+}
+
+//  writes the data member QList<QFilterKey *>
+//      Qt3DRender::QTechniquePrivate::m_filterKeys
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17QTechniquePrivate12m_filterKeys(
+    Qt3DRender::QTechniquePrivate *self,
+    const QList<Qt3DRender::QFilterKey *> *value) {
+  self->m_filterKeys = *value;
+}
+
+//  reads the data member QList<QParameter *>
+//      Qt3DRender::QTechniquePrivate::m_parameters
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QParameter *> *ritual_get_10Qt3DRender17QTechniquePrivate12m_parameters(
+    Qt3DRender::QTechniquePrivate *self) {
+  return &self->m_parameters;
+}
+
+//  writes the data member QList<QParameter *>
+//      Qt3DRender::QTechniquePrivate::m_parameters
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17QTechniquePrivate12m_parameters(
+    Qt3DRender::QTechniquePrivate *self,
+    const QList<Qt3DRender::QParameter *> *value) {
+  self->m_parameters = *value;
+}
+
+//  reads the data member QList<QRenderPass *>
+//      Qt3DRender::QTechniquePrivate::m_renderPasses
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QRenderPass *> *ritual_get_10Qt3DRender17QTechniquePrivate14m_renderPasses(
+    Qt3DRender::QTechniquePrivate *self) {
+  return &self->m_renderPasses;
+}
+
+//  writes the data member QList<QRenderPass *>
+//      Qt3DRender::QTechniquePrivate::m_renderPasses
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17QTechniquePrivate14m_renderPasses(
+    Qt3DRender::QTechniquePrivate *self,
+    const QList<Qt3DRender::QRenderPass *> *value) {
+  self->m_renderPasses = *value;
+}

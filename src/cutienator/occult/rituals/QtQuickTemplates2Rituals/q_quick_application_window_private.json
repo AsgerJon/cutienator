@@ -94,6 +94,67 @@
     ],
     "ritual_drop_QQuickApplicationWindowPrivate__QQmlListProperty_QObject": [
       "nothing", "address"
+    ],
+    "ritual_ZN30QQuickApplicationWindowPrivateC1Ev": ["address"],
+    "ritual_get_30QQuickApplicationWindowPrivate7control": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickApplicationWindowPrivate7control": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickApplicationWindowPrivate7menuBar": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickApplicationWindowPrivate7menuBar": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickApplicationWindowPrivate6header": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickApplicationWindowPrivate6header": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickApplicationWindowPrivate6footer": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickApplicationWindowPrivate6footer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickApplicationWindowPrivate4font": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickApplicationWindowPrivate4font": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickApplicationWindowPrivate6locale": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickApplicationWindowPrivate6locale": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickApplicationWindowPrivate18activeFocusControl": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickApplicationWindowPrivate18activeFocusControl": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickApplicationWindowPrivate14insideRelayout": [
+      "bool", "address"
+    ],
+    "ritual_set_30QQuickApplicationWindowPrivate14insideRelayout": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QQuickApplicationWindowPrivate18hasBackgroundWidth": [
+      "bool", "address"
+    ],
+    "ritual_set_30QQuickApplicationWindowPrivate18hasBackgroundWidth": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QQuickApplicationWindowPrivate19hasBackgroundHeight": [
+      "bool", "address"
+    ],
+    "ritual_set_30QQuickApplicationWindowPrivate19hasBackgroundHeight": [
+      "nothing", "address", "bool"
     ]
   }
 }

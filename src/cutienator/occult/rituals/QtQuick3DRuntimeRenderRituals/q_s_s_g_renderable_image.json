@@ -8,6 +8,22 @@
     "ritual_ZN19QSSGRenderableImageC1ENS_4TypeERK15QSSGRenderImageRK22QSSGRenderImageTexture": [
       "address", "unsigned char", "address", "address"
     ],
-    "ritual_ZN19QSSGRenderableImageD1Ev": ["nothing", "address"]
+    "ritual_ZN19QSSGRenderableImageD1Ev": ["nothing", "address"],
+    "ritual_ZN19QSSGRenderableImageC1ERKS_": ["address", "address"],
+    "ritual_get_19QSSGRenderableImage11m_imageNode": ["address", "address"],
+    "ritual_get_19QSSGRenderableImage9m_texture": ["address", "address"],
+    "ritual_set_19QSSGRenderableImage9m_texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRenderableImage11m_nextImage": ["address", "address"],
+    "ritual_set_19QSSGRenderableImage11m_nextImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRenderableImage9m_mapType": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_19QSSGRenderableImage9m_mapType": [
+      "nothing", "address", "unsigned char"
+    ]
   }
 }

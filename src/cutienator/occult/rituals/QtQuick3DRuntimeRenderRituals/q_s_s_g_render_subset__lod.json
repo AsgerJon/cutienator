@@ -5,6 +5,20 @@
     "sh_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN16QSSGRenderSubset3LodD1Ev": ["nothing", "address"]
+    "ritual_ZN16QSSGRenderSubset3LodD1Ev": ["nothing", "address"],
+    "ritual_ZN16QSSGRenderSubset3LodC1Ev": ["address"],
+    "ritual_ZN16QSSGRenderSubset3LodC1ERKS0_": ["address", "address"],
+    "ritual_get_16QSSGRenderSubset3Lod5count": ["unsigned int", "address"],
+    "ritual_set_16QSSGRenderSubset3Lod5count": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QSSGRenderSubset3Lod6offset": ["unsigned int", "address"],
+    "ritual_set_16QSSGRenderSubset3Lod6offset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QSSGRenderSubset3Lod8distance": ["float", "address"],
+    "ritual_set_16QSSGRenderSubset3Lod8distance": [
+      "nothing", "address", "float"
+    ]
   }
 }

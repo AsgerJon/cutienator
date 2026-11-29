@@ -5,6 +5,8 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN3QV47Runtime12StackOffsetsD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV47Runtime12StackOffsetsD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV47Runtime12StackOffsetsC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime12StackOffsetsC1ERKS1_": ["address", "address"]
   }
 }

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -54,7 +56,10 @@ class QPlatformAudioEndpointBase(QObject):
   that Python can call so far, 12 names in all: 'metaObject', 'tr', 'error',
   'state', 'setError', 'isFormatSupported', 'format', 'setVolume', 'volume',
   'stateChanged', 'updateStreamState', 'inferState'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QPlatformAudioEndpointBase that Python can read are attributes, 7 in all:
+  'm_audioDevice', 'm_format', 'm_streamState', 'm_inferredState', 'm_error',
+  'm_streamIsIdle', 'm_volume'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -194,12 +199,108 @@ class QPlatformAudioEndpointBase(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlatformAudioEndpointBase, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_audioDevice = Field()
+  m_format = Field()
+  m_streamState = Field()
+  m_inferredState = Field()
+  m_error = Field()
+  m_streamIsIdle = Field()
+  m_volume = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_audioDevice.GET
+  def _getM_audioDevice(self) -> QAudioDevice:
+    """
+    Reads Qt's data member 'QAudioDevice
+    QPlatformAudioEndpointBase::m_audioDevice'.
+    """
+    #  reads the data member const QAudioDevice
+    #      QPlatformAudioEndpointBase::m_audioDevice
+    address = self.uglySide.call(
+        'ritual_get_26QPlatformAudioEndpointBase13m_audioDevice',
+    )
+    from . import QAudioDevice
+    return QAudioDevice._cuteOwning(address)
+
+  @m_format.GET
+  def _getM_format(self) -> QAudioFormat:
+    """
+    Reads Qt's data member 'QAudioFormat
+    QPlatformAudioEndpointBase::m_format'.
+    """
+    #  reads the data member const QAudioFormat
+    #      QPlatformAudioEndpointBase::m_format
+    address = self.uglySide.call(
+        'ritual_get_26QPlatformAudioEndpointBase8m_format',
+    )
+    from . import QAudioFormat
+    return QAudioFormat._cuteOwning(address)
+
+  @m_streamState.GET
+  def _getM_streamState(self) -> QAudio.State:
+    """
+    Reads Qt's data member 'QAudio::State
+    QPlatformAudioEndpointBase::m_streamState'.
+    """
+    #  reads the data member QAudio::State
+    #      QPlatformAudioEndpointBase::m_streamState
+    return QAudio.State(self.uglySide.call(
+        'ritual_get_26QPlatformAudioEndpointBase13m_streamState',
+    ))
+
+  @m_inferredState.GET
+  def _getM_inferredState(self) -> QAudio.State:
+    """
+    Reads Qt's data member 'QAudio::State
+    QPlatformAudioEndpointBase::m_inferredState'.
+    """
+    #  reads the data member QAudio::State
+    #      QPlatformAudioEndpointBase::m_inferredState
+    return QAudio.State(self.uglySide.call(
+        'ritual_get_26QPlatformAudioEndpointBase15m_inferredState',
+    ))
+
+  @m_error.GET
+  def _getM_error(self) -> QAudio.Error:
+    """
+    Reads Qt's data member 'QAudio::Error
+    QPlatformAudioEndpointBase::m_error'.
+    """
+    #  reads the data member QAudio::Error
+    #      QPlatformAudioEndpointBase::m_error
+    return QAudio.Error(self.uglySide.call(
+        'ritual_get_26QPlatformAudioEndpointBase7m_error',
+    ))
+
+  @m_streamIsIdle.GET
+  def _getM_streamIsIdle(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPlatformAudioEndpointBase::m_streamIsIdle'.
+    """
+    #  reads the data member bool QPlatformAudioEndpointBase::m_streamIsIdle
+    return self.uglySide.call(
+        'ritual_get_26QPlatformAudioEndpointBase14m_streamIsIdle',
+    )
+
+  @m_volume.GET
+  def _getM_volume(self) -> float:
+    """
+    Reads Qt's data member 'float QPlatformAudioEndpointBase::m_volume'.
+    """
+    #  reads the data member float QPlatformAudioEndpointBase::m_volume
+    return self.uglySide.call(
+        'ritual_get_26QPlatformAudioEndpointBase8m_volume',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -326,6 +427,80 @@ class QPlatformAudioEndpointBase(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_streamState.SET
+  def _setM_streamState(self, value: QAudio.State) -> None:
+    """
+    Writes Qt's data member 'QAudio::State
+    QPlatformAudioEndpointBase::m_streamState'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAudio.State):
+      raise TypeException('m_streamState', value, QAudio.State)
+    #  writes the data member QAudio::State
+    #      QPlatformAudioEndpointBase::m_streamState
+    self.uglySide.call(
+        'ritual_set_26QPlatformAudioEndpointBase13m_streamState',
+        value.value,
+    )
+
+  @m_inferredState.SET
+  def _setM_inferredState(self, value: QAudio.State) -> None:
+    """
+    Writes Qt's data member 'QAudio::State
+    QPlatformAudioEndpointBase::m_inferredState'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAudio.State):
+      raise TypeException('m_inferredState', value, QAudio.State)
+    #  writes the data member QAudio::State
+    #      QPlatformAudioEndpointBase::m_inferredState
+    self.uglySide.call(
+        'ritual_set_26QPlatformAudioEndpointBase15m_inferredState',
+        value.value,
+    )
+
+  @m_error.SET
+  def _setM_error(self, value: QAudio.Error) -> None:
+    """
+    Writes Qt's data member 'QAudio::Error
+    QPlatformAudioEndpointBase::m_error'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAudio.Error):
+      raise TypeException('m_error', value, QAudio.Error)
+    #  writes the data member QAudio::Error
+    #      QPlatformAudioEndpointBase::m_error
+    self.uglySide.call(
+        'ritual_set_26QPlatformAudioEndpointBase7m_error', value.value,
+    )
+
+  @m_streamIsIdle.SET
+  def _setM_streamIsIdle(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QPlatformAudioEndpointBase::m_streamIsIdle'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_streamIsIdle', value, bool)
+    #  writes the data member bool QPlatformAudioEndpointBase::m_streamIsIdle
+    self.uglySide.call(
+        'ritual_set_26QPlatformAudioEndpointBase14m_streamIsIdle', value,
+    )
+
+  @m_volume.SET
+  def _setM_volume(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QPlatformAudioEndpointBase::m_volume'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_volume', value, int, float)
+    #  writes the data member float QPlatformAudioEndpointBase::m_volume
+    self.uglySide.call(
+        'ritual_set_26QPlatformAudioEndpointBase8m_volume', value,
+    )
 
   @overload(QAudio.Error)
   def setError(self, err: QAudio.Error) -> None:

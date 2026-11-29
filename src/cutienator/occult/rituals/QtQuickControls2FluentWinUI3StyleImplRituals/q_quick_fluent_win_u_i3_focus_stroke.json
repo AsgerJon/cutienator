@@ -36,6 +36,16 @@
     ],
     "ritual_own_ZN29QQuickFluentWinUI3FocusStroke5paintEP8QPainter": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_29QQuickFluentWinUI3FocusStroke7m_color": [
+      "address", "address"
+    ],
+    "ritual_set_29QQuickFluentWinUI3FocusStroke7m_color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QQuickFluentWinUI3FocusStroke8m_radius": ["int", "address"],
+    "ritual_set_29QQuickFluentWinUI3FocusStroke8m_radius": [
+      "nothing", "address", "int"
     ]
   }
 }

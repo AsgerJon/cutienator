@@ -346,3 +346,21 @@ QmlSensorReading *ritual_own_ZNK15QmlMagnetometer13createReadingEv(
     const QmlMagnetometer *self) {
   return self->QmlMagnetometer::createReading();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QMagnetometer * QmlMagnetometer::m_sensor
+extern "C" Q_DECL_EXPORT
+QMagnetometer *ritual_get_15QmlMagnetometer8m_sensor(QmlMagnetometer *self) {
+  return self->m_sensor;
+}
+
+//  writes the data member QMagnetometer * QmlMagnetometer::m_sensor
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QmlMagnetometer8m_sensor(
+    QmlMagnetometer *self,
+    QMagnetometer *value) {
+  self->m_sensor = value;
+}

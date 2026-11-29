@@ -82,3 +82,22 @@ bool ritual_take_Qt3DRender_QLayerPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QLayerPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool Qt3DRender::QLayerPrivate::m_recursive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender13QLayerPrivate11m_recursive(
+    Qt3DRender::QLayerPrivate *self) {
+  return self->m_recursive;
+}
+
+//  writes the data member bool Qt3DRender::QLayerPrivate::m_recursive
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender13QLayerPrivate11m_recursive(
+    Qt3DRender::QLayerPrivate *self,
+    bool value) {
+  self->m_recursive = value;
+}

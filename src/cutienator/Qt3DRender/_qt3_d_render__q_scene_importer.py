@@ -16,11 +16,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject, QStringList
+from ..QtCore import QList, QObject, QStringList
 from ..Qt3DCore import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -55,7 +57,9 @@ class QSceneImporter(QObject):
   'setSource', 'setData', 'areFileTypesSupported', 'scene', 'node', 'status',
   'errors', 'statusChanged', 'errorsChanged', 'setStatus', 'logError',
   'logInfo'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's
+  Qt3DRender::QSceneImporter that Python can read are attributes, 2 in all:
+  'm_status', 'm_errors'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -223,12 +227,45 @@ class QSceneImporter(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QSceneImporter, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_status = Field()
+  m_errors = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_status.GET
+  def _getM_status(self) -> ParserStatus:
+    """
+    Reads Qt's data member 'Qt3DRender::QSceneImporter::ParserStatus
+    Qt3DRender::QSceneImporter::m_status'.
+    """
+    #  reads the data member ParserStatus
+    #      Qt3DRender::QSceneImporter::m_status
+    return QSceneImporter.ParserStatus(self.uglySide.call(
+        'ritual_get_10Qt3DRender14QSceneImporter8m_status',
+    ))
+
+  @m_errors.GET
+  def _getM_errors(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList Qt3DRender::QSceneImporter::m_errors'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DRender::QSceneImporter. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QStringList Qt3DRender::QSceneImporter::m_errors
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender14QSceneImporter8m_errors',
+    )
+    return QStringList._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -319,6 +356,39 @@ class QSceneImporter(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_status.SET
+  def _setM_status(self, value: ParserStatus) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QSceneImporter::ParserStatus
+    Qt3DRender::QSceneImporter::m_status'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSceneImporter.ParserStatus):
+      raise TypeException('m_status', value, QSceneImporter.ParserStatus)
+    #  writes the data member ParserStatus
+    #      Qt3DRender::QSceneImporter::m_status
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender14QSceneImporter8m_status', value.value,
+    )
+
+  @m_errors.SET
+  def _setM_errors(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    Qt3DRender::QSceneImporter::m_errors'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_errors', value, QStringList)
+    #  writes the data member QStringList
+    #      Qt3DRender::QSceneImporter::m_errors
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender14QSceneImporter8m_errors',
+        self._valueOf(value),
+    )
 
   @overload(QUrl)
   def setSource(self, source: QUrl) -> None:
@@ -580,3 +650,17 @@ class QSceneImporter(QObject):
     self.uglySide.call(
         'ritual_ZN10Qt3DRender14QSceneImporter7logInfoERK7QString', info,
     )
+
+
+#  Qt's 'QList<Qt3DRender::QSceneImporter *>': the list of
+#  Qt3DRender::QSceneImporter, which 'QList[QSceneImporter]' gives. It is
+#  made here, so that there is one as soon as there can be a
+#  Qt3DRender::QSceneImporter.
+QList.createKind(
+    QSceneImporter, 'address',
+    make='ritual_list_make_Qt3DRender__QSceneImporter_ptr',
+    add='ritual_list_add_Qt3DRender__QSceneImporter_ptr',
+    size='ritual_list_size_Qt3DRender__QSceneImporter_ptr',
+    at='ritual_list_at_Qt3DRender__QSceneImporter_ptr',
+    drop='ritual_list_drop_Qt3DRender__QSceneImporter_ptr',
+)

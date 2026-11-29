@@ -38,3 +38,24 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN14QSSGBindTargetD1Ev(QSSGBindTarget *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSSGRenderTextureFormat
+//      QSSGBindTarget::m_outputFormat
+extern "C" Q_DECL_EXPORT
+QSSGRenderTextureFormat *ritual_get_14QSSGBindTarget14m_outputFormat(
+    QSSGBindTarget *self) {
+  return &self->m_outputFormat;
+}
+
+//  writes the data member QSSGRenderTextureFormat
+//      QSSGBindTarget::m_outputFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSSGBindTarget14m_outputFormat(
+    QSSGBindTarget *self,
+    const QSSGRenderTextureFormat *value) {
+  self->m_outputFormat = *value;
+}

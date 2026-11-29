@@ -38,6 +38,24 @@
       "long long", "address"
     ],
     "ritual_own_ZN20QWasmAnimationDriver5startEv": ["nothing", "address"],
-    "ritual_own_ZN20QWasmAnimationDriver4stopEv": ["nothing", "address"]
+    "ritual_own_ZN20QWasmAnimationDriver4stopEv": ["nothing", "address"],
+    "ritual_get_20QWasmAnimationDriver23m_animateCallbackHandle": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QWasmAnimationDriver23m_animateCallbackHandle": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QWasmAnimationDriver16m_startTimestamp": [
+      "double", "address"
+    ],
+    "ritual_set_20QWasmAnimationDriver16m_startTimestamp": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QWasmAnimationDriver18m_currentTimestamp": [
+      "double", "address"
+    ],
+    "ritual_set_20QWasmAnimationDriver18m_currentTimestamp": [
+      "nothing", "address", "double"
+    ]
   }
 }

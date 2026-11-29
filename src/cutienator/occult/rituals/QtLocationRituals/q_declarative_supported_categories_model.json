@@ -139,6 +139,42 @@
     ],
     "ritual_own_ZNK36QDeclarativeSupportedCategoriesModel4dataERK11QModelIndexi": [
       "address", "address", "address", "int"
+    ],
+    "ritual_get_36QDeclarativeSupportedCategoriesModel10m_response": [
+      "address", "address"
+    ],
+    "ritual_set_36QDeclarativeSupportedCategoriesModel10m_response": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_36QDeclarativeSupportedCategoriesModel8m_plugin": [
+      "address", "address"
+    ],
+    "ritual_set_36QDeclarativeSupportedCategoriesModel8m_plugin": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_36QDeclarativeSupportedCategoriesModel14m_hierarchical": [
+      "bool", "address"
+    ],
+    "ritual_set_36QDeclarativeSupportedCategoriesModel14m_hierarchical": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_36QDeclarativeSupportedCategoriesModel10m_complete": [
+      "bool", "address"
+    ],
+    "ritual_set_36QDeclarativeSupportedCategoriesModel10m_complete": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_36QDeclarativeSupportedCategoriesModel8m_status": [
+      "int", "address"
+    ],
+    "ritual_set_36QDeclarativeSupportedCategoriesModel8m_status": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_36QDeclarativeSupportedCategoriesModel13m_errorString": [
+      "text", "address"
+    ],
+    "ritual_set_36QDeclarativeSupportedCategoriesModel13m_errorString": [
+      "nothing", "address", "text"
     ]
   }
 }

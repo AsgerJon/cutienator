@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtCore import QMetaObject
@@ -40,7 +43,9 @@ class QDBusMetaObject(QMetaObject):
 
   Every function of Qt's QDBusMetaObject that has a ritual and that Python
   can call so far, 1 name in all: 'propertyMetaType'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's QDBusMetaObject
+  that Python can read are attributes, 1 in all: 'cached'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,12 +100,26 @@ class QDBusMetaObject(QMetaObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDBusMetaObject, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  cached = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @cached.GET
+  def _getCached(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDBusMetaObject::cached'.
+    """
+    #  reads the data member bool QDBusMetaObject::cached
+    return self.uglySide.call('ritual_get_15QDBusMetaObject6cached')
 
   @overload(int)
   def propertyMetaType(self, id: int) -> int:
@@ -125,6 +144,17 @@ class QDBusMetaObject(QMetaObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @cached.SET
+  def _setCached(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDBusMetaObject::cached'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('cached', value, bool)
+    #  writes the data member bool QDBusMetaObject::cached
+    self.uglySide.call('ritual_set_15QDBusMetaObject6cached', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -132,6 +162,18 @@ class QDBusMetaObject(QMetaObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QDBusMetaObject:
+    """
+    Gives a new QDBusMetaObject made by Qt's copy constructor: a C++
+    QDBusMetaObject of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDBusMetaObject(self)
+
+  def __deepcopy__(self, memo: dict) -> QDBusMetaObject:
+    """As '__copy__': C++ copies a QDBusMetaObject whole."""
+    return QDBusMetaObject(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -149,6 +191,27 @@ class QDBusMetaObject(QMetaObject):
     #  QDBusMetaObject::QDBusMetaObject()
     self._noteCreation(QDBusMetaObject, lambda: Rituals.call(
         'ritual_ZN15QDBusMetaObjectC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDBusMetaObject) -> None:
+    """
+    Notes what was given, for Qt's 'QDBusMetaObject::QDBusMetaObject(const
+    QDBusMetaObject &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdbusmetaobject.html#QDBusMetaObject
+
+    Parameters
+    ----------
+
+    other : QDBusMetaObject
+      Passed on as a value: Qt reads the C++ QDBusMetaObject, which stays
+      Python's own.
+    """
+    #  QDBusMetaObject::QDBusMetaObject(const QDBusMetaObject &other)
+    self._noteCreation(QDBusMetaObject, lambda: Rituals.call(
+        'ritual_ZN15QDBusMetaObjectC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

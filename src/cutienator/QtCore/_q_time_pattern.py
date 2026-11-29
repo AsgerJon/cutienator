@@ -14,11 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import QtTemporalPattern, QLocale
+from . import QtTemporalPattern, QList, QLocale
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -45,8 +48,10 @@ class QTimePattern(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QTimePattern that has a ritual and that Python can
   call so far, 7 names in all: 'timeSupport', 'isValid', 'setLocale',
-  'locale', 'serialize', 'fromQtFormat', 'forLocale'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'locale', 'serialize', 'fromQtFormat', 'forLocale'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's QTimePattern
+  that Python can read are attributes, 2 in all: 'm_fields', 'm_locale'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,9 +76,9 @@ class QTimePattern(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QTimePattern back gives a copy the ritual made for
     Python, in a new cute QTimePattern.
-  - Each name of Qt's QTimePattern that has no cute function yet, '__init__',
-    'parse', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Each name of Qt's QTimePattern that has no cute function yet, 'parse',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -161,12 +166,42 @@ class QTimePattern(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTimePattern, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_fields = Field()
+  m_locale = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fields.GET
+  def _getM_fields(self) -> QList[QtTemporalPattern.TemporalField]:
+    """
+    Reads Qt's data member 'QList<QTimePattern::Field>
+    QTimePattern::m_fields' in place: what it gives stands for the member
+    itself, and a change made through it changes this QTimePattern. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QList<Field> QTimePattern::m_fields
+    address = self.uglySide.call('ritual_get_12QTimePattern8m_fields')
+    return QList[QtTemporalPattern.TemporalField]._cuteInside(address, self)
+
+  @m_locale.GET
+  def _getM_locale(self) -> QLocale:
+    """
+    Reads Qt's data member 'QLocale QTimePattern::m_locale' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QTimePattern. It keeps this object alive while it is held.
+    """
+    #  reads the data member QLocale QTimePattern::m_locale
+    address = self.uglySide.call('ritual_get_12QTimePattern8m_locale')
+    return QLocale._cuteInside(address, self)
 
   def timeSupport(self) -> QtTemporalPattern.SupportType:
     """
@@ -241,6 +276,39 @@ class QTimePattern(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_fields.SET
+  def _setM_fields(
+      self,
+      value: QList[QtTemporalPattern.TemporalField],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QTimePattern::Field>
+    QTimePattern::m_fields'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QtTemporalPattern.TemporalField](value)
+    if not isinstance(value, QList[QtTemporalPattern.TemporalField]):
+      raise TypeException(
+          'm_fields', value, QList[QtTemporalPattern.TemporalField])
+    #  writes the data member QList<Field> QTimePattern::m_fields
+    self.uglySide.call(
+        'ritual_set_12QTimePattern8m_fields', self._valueOf(value),
+    )
+
+  @m_locale.SET
+  def _setM_locale(self, value: QLocale) -> None:
+    """
+    Writes Qt's data member 'QLocale QTimePattern::m_locale'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QLocale):
+      raise TypeException('m_locale', value, QLocale)
+    #  writes the data member QLocale QTimePattern::m_locale
+    self.uglySide.call(
+        'ritual_set_12QTimePattern8m_locale', self._valueOf(value),
+    )
+
   @overload(QLocale)
   def setLocale(self, loc: QLocale) -> None:
     """
@@ -268,20 +336,40 @@ class QTimePattern(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QTimePattern:
+    """
+    Gives a new QTimePattern made by Qt's copy constructor: a C++
+    QTimePattern of its own, which Python owns, holding what this one holds.
+    """
+    return QTimePattern(self)
+
+  def __deepcopy__(self, memo: dict) -> QTimePattern:
+    """As '__copy__': C++ copies a QTimePattern whole."""
+    return QTimePattern(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QTimePattern) -> None:
     """
-    Qt's 'QTimePattern::QTimePattern(const QList<Field> &fs)': names
-    'QList<QTimePattern::Field>', which has no cute class yet.
+    Notes what was given, for Qt's 'QTimePattern::QTimePattern(const
+    QTimePattern &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtimepattern.html#QTimePattern
+
+    Parameters
+    ----------
+
+    other : QTimePattern
+      Passed on as a value: Qt reads the C++ QTimePattern, which stays
+      Python's own.
     """
-    raise NotImplementedError(
-        "'QTimePattern.__init__' has no cute function yet. Qt's "
-        "'QTimePattern::QTimePattern(const QList<Field> &fs)': names "
-        "'QList<QTimePattern::Field>', which has no cute class yet.")
+    #  QTimePattern::QTimePattern(const QTimePattern &other)
+    self._noteCreation(QTimePattern, lambda: Rituals.call(
+        'ritual_ZN12QTimePatternC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

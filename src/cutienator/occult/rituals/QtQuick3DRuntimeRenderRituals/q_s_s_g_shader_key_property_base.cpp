@@ -98,3 +98,45 @@ extern "C" Q_DECL_EXPORT
 unsigned int ritual_ZNK25QSSGShaderKeyPropertyBase15getMaskTemplateILj9EEjv(const QSSGShaderKeyPropertyBase *self) {
   return self->getMaskTemplate<9>();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGShaderKeyPropertyBase::QSSGShaderKeyPropertyBase(const
+//      QSSGShaderKeyPropertyBase &other)
+extern "C" Q_DECL_EXPORT
+QSSGShaderKeyPropertyBase *ritual_ZN25QSSGShaderKeyPropertyBaseC1ERKS_(
+    const QSSGShaderKeyPropertyBase *other) {
+  return new QSSGShaderKeyPropertyBase(*other);
+}
+
+//  reads the data member QByteArrayView QSSGShaderKeyPropertyBase::name
+extern "C" Q_DECL_EXPORT
+QByteArrayView *ritual_get_25QSSGShaderKeyPropertyBase4name(
+    QSSGShaderKeyPropertyBase *self) {
+  return &self->name;
+}
+
+//  writes the data member QByteArrayView QSSGShaderKeyPropertyBase::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSSGShaderKeyPropertyBase4name(
+    QSSGShaderKeyPropertyBase *self,
+    const QByteArrayView *value) {
+  self->name = *value;
+}
+
+//  reads the data member quint32 QSSGShaderKeyPropertyBase::offset
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_25QSSGShaderKeyPropertyBase6offset(
+    QSSGShaderKeyPropertyBase *self) {
+  return self->offset;
+}
+
+//  writes the data member quint32 QSSGShaderKeyPropertyBase::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSSGShaderKeyPropertyBase6offset(
+    QSSGShaderKeyPropertyBase *self,
+    quint32 value) {
+  self->offset = value;
+}

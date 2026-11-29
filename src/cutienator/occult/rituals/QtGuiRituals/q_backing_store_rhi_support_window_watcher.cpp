@@ -84,3 +84,24 @@ bool ritual_own_ZN36QBackingStoreRhiSupportWindowWatcher11eventFilterEP7QObjectP
     QEvent *ev) {
   return self->QBackingStoreRhiSupportWindowWatcher::eventFilter(obj, ev);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QBackingStoreRhiSupport *
+//      QBackingStoreRhiSupportWindowWatcher::m_rhiSupport
+extern "C" Q_DECL_EXPORT
+QBackingStoreRhiSupport *ritual_get_36QBackingStoreRhiSupportWindowWatcher12m_rhiSupport(
+    QBackingStoreRhiSupportWindowWatcher *self) {
+  return self->m_rhiSupport;
+}
+
+//  writes the data member QBackingStoreRhiSupport *
+//      QBackingStoreRhiSupportWindowWatcher::m_rhiSupport
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QBackingStoreRhiSupportWindowWatcher12m_rhiSupport(
+    QBackingStoreRhiSupportWindowWatcher *self,
+    QBackingStoreRhiSupport *value) {
+  self->m_rhiSupport = value;
+}

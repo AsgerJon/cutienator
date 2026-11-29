@@ -15,7 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from ..QtCore import QList
 
 
 class GadgetProperty(CuteMixin, metaclass=MetaCute):
@@ -32,9 +39,10 @@ class GadgetProperty(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QRemoteObjectInternalTypes::GadgetProperty yet. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  No function of Qt's QRemoteObjectInternalTypes::GadgetProperty yet. It can
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QRemoteObjectInternalTypes::GadgetProperty that Python can read are
+  attributes, 2 in all: 'name', 'type'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +91,14 @@ class GadgetProperty(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRemoteObjectInternalTypes::GadgetProperty,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  name = Field()
+  type = Field()
 
   #  Virtual Variables
 
@@ -90,9 +106,77 @@ class GadgetProperty(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @name.GET
+  def _getName(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QRemoteObjectInternalTypes::GadgetProperty::name' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QRemoteObjectInternalTypes::GadgetProperty. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QRemoteObjectInternalTypes::GadgetProperty::name
+    address = self.uglySide.call(
+        'ritual_get_26QRemoteObjectInternalTypes14GadgetProperty4name',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @type.GET
+  def _getType(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QRemoteObjectInternalTypes::GadgetProperty::type' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QRemoteObjectInternalTypes::GadgetProperty. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QRemoteObjectInternalTypes::GadgetProperty::type
+    address = self.uglySide.call(
+        'ritual_get_26QRemoteObjectInternalTypes14GadgetProperty4type',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.SET
+  def _setName(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QRemoteObjectInternalTypes::GadgetProperty::name'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('name', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QRemoteObjectInternalTypes::GadgetProperty::name
+    self.uglySide.call(
+        'ritual_set_26QRemoteObjectInternalTypes14GadgetProperty4name',
+        self._valueOf(value),
+    )
+
+  @type.SET
+  def _setType(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QRemoteObjectInternalTypes::GadgetProperty::type'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('type', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QRemoteObjectInternalTypes::GadgetProperty::type
+    self.uglySide.call(
+        'ritual_set_26QRemoteObjectInternalTypes14GadgetProperty4type',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -102,9 +186,61 @@ class GadgetProperty(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> GadgetProperty:
+    """
+    Gives a new QRemoteObjectInternalTypes::GadgetProperty made by Qt's copy
+    constructor: a C++ QRemoteObjectInternalTypes::GadgetProperty of its own,
+    which Python owns, holding what this one holds.
+    """
+    return GadgetProperty(self)
+
+  def __deepcopy__(self, memo: dict) -> GadgetProperty:
+    """As '__copy__': C++ copies a QRemoteObjectInternalTypes::GadgetProperty whole."""
+    return GadgetProperty(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRemoteObjectInternalTypes::GadgetProperty::GadgetProperty()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectinternaltypes-gadgetproperty.html
+    """
+    #  QRemoteObjectInternalTypes::GadgetProperty::GadgetProperty()
+    self._noteCreation(GadgetProperty, lambda: Rituals.call(
+        'ritual_ZN26QRemoteObjectInternalTypes14GadgetPropertyC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: GadgetProperty) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRemoteObjectInternalTypes::GadgetProperty::GadgetProperty(const
+    QRemoteObjectInternalTypes::GadgetProperty &other)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectinternaltypes-gadgetproperty.html
+
+    Parameters
+    ----------
+
+    other : GadgetProperty
+      Passed on as a value: Qt reads the C++
+      QRemoteObjectInternalTypes::GadgetProperty, which stays Python's own.
+    """
+    #  QRemoteObjectInternalTypes::GadgetProperty::GadgetProperty(const
+    #      QRemoteObjectInternalTypes::GadgetProperty &other)
+    self._noteCreation(GadgetProperty, lambda: Rituals.call(
+        'ritual_ZN26QRemoteObjectInternalTypes14GadgetPropertyC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -125,3 +261,17 @@ class GadgetProperty(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QRemoteObjectInternalTypes::GadgetProperty>': the list of
+#  QRemoteObjectInternalTypes::GadgetProperty, which 'QList[GadgetProperty]'
+#  gives. It is made here, so that there is one as soon as there can be a
+#  QRemoteObjectInternalTypes::GadgetProperty.
+QList.createKind(
+    GadgetProperty, 'value',
+    make='ritual_list_make_QRemoteObjectInternalTypes__GadgetProperty',
+    add='ritual_list_add_QRemoteObjectInternalTypes__GadgetProperty',
+    size='ritual_list_size_QRemoteObjectInternalTypes__GadgetProperty',
+    at='ritual_list_at_QRemoteObjectInternalTypes__GadgetProperty',
+    drop='ritual_list_drop_QRemoteObjectInternalTypes__GadgetProperty',
+)

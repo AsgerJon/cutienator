@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,7 +49,9 @@ class QQmlJSFunctionInitializer(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlJSFunctionInitializer that has a ritual and that
   Python can call so far, 1 name in all: 'populateSignature'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlJSFunctionInitializer that Python can read are attributes, 2 in all:
+  'm_typeResolver', 'm_logger'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,6 +103,13 @@ class QQmlJSFunctionInitializer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJSFunctionInitializer, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_typeResolver = Field()
+  m_logger = Field()
 
   #  Virtual Variables
 
@@ -106,9 +117,72 @@ class QQmlJSFunctionInitializer(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_typeResolver.GET
+  def _getM_typeResolver(self) -> Optional[QQmlJSTypeResolver]:
+    """
+    Reads Qt's data member 'const QQmlJSTypeResolver *
+    QQmlJSFunctionInitializer::m_typeResolver'.
+    """
+    #  reads the data member const QQmlJSTypeResolver *
+    #      QQmlJSFunctionInitializer::m_typeResolver
+    address = self.uglySide.call(
+        'ritual_get_25QQmlJSFunctionInitializer14m_typeResolver',
+    )
+    from . import QQmlJSTypeResolver
+    return QQmlJSTypeResolver._cuteAt(address)
+
+  @m_logger.GET
+  def _getM_logger(self) -> Optional[QQmlJSLogger]:
+    """
+    Reads Qt's data member 'QQmlJSLogger *
+    QQmlJSFunctionInitializer::m_logger'.
+    """
+    #  reads the data member QQmlJSLogger *
+    #      QQmlJSFunctionInitializer::m_logger
+    address = self.uglySide.call(
+        'ritual_get_25QQmlJSFunctionInitializer8m_logger',
+    )
+    from . import QQmlJSLogger
+    return QQmlJSLogger._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_typeResolver.SET
+  def _setM_typeResolver(self, value: QQmlJSTypeResolver) -> None:
+    """
+    Writes Qt's data member 'const QQmlJSTypeResolver *
+    QQmlJSFunctionInitializer::m_typeResolver'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQmlJSTypeResolver
+    if not isinstance(value, (QQmlJSTypeResolver, NoneType)):
+      raise TypeException(
+          'm_typeResolver', value, QQmlJSTypeResolver, NoneType)
+    #  writes the data member const QQmlJSTypeResolver *
+    #      QQmlJSFunctionInitializer::m_typeResolver
+    self.uglySide.call(
+        'ritual_set_25QQmlJSFunctionInitializer14m_typeResolver',
+        self._addressOf(value),
+    )
+
+  @m_logger.SET
+  def _setM_logger(self, value: QQmlJSLogger) -> None:
+    """
+    Writes Qt's data member 'QQmlJSLogger *
+    QQmlJSFunctionInitializer::m_logger'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQmlJSLogger
+    if not isinstance(value, (QQmlJSLogger, NoneType)):
+      raise TypeException('m_logger', value, QQmlJSLogger, NoneType)
+    #  writes the data member QQmlJSLogger *
+    #      QQmlJSFunctionInitializer::m_logger
+    self.uglySide.call(
+        'ritual_set_25QQmlJSFunctionInitializer8m_logger',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

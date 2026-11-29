@@ -15,8 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -53,9 +56,8 @@ class QQStyleKitPropertyResolver(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQStyleKitPropertyResolver that has a ritual and
-  that Python can call so far, 1 name in all: 'addVariationToReader'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  that Python can call so far, 1 name in all: 'addVariationToReader'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,7 +77,7 @@ class QQStyleKitPropertyResolver(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  15 of the 19 functions Qt declares: 5 leans on 'QQStyleKitPropertyResolver;
+  15 of the 21 functions Qt declares: 5 leans on 'QQStyleKitPropertyResolver;
   3 not a gap; 2 a template; 2 leans on 'QQStyleKitDebug; 2 leans on
   'QQStyleKitControl; 1 leans on 'QQStyleKitVariation.
 
@@ -132,9 +134,11 @@ class QQStyleKitPropertyResolver(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QQStyleKitPropertyResolver::PropertyPathIds yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QQStyleKitPropertyResolver::PropertyPathIds yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QQStyleKitPropertyResolver::PropertyPathIds that Python can read are
+    attributes, 4 in all: 'property', 'alternative', 'subTypeProperty',
+    'subTypeAlternative'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -183,6 +187,16 @@ class QQStyleKitPropertyResolver(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQStyleKitPropertyResolver::PropertyPathIds,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    property = Field()
+    alternative = Field()
+    subTypeProperty = Field()
+    subTypeAlternative = Field()
 
     #  Virtual Variables
 
@@ -190,9 +204,153 @@ class QQStyleKitPropertyResolver(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @property.GET
+    def _getProperty(self) -> PropertyPathId:
+      """
+      Reads Qt's data member 'PropertyPathId
+      QQStyleKitPropertyResolver::PropertyPathIds::property' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QQStyleKitPropertyResolver::PropertyPathIds. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member PropertyPathId
+      #      QQStyleKitPropertyResolver::PropertyPathIds::property
+      address = self.uglySide.call(
+          'ritual_get_26QQStyleKitPropertyResolver15PropertyPathIds8propert'
+          'y',
+      )
+      from . import PropertyPathId
+      return PropertyPathId._cuteInside(address, self)
+
+    @alternative.GET
+    def _getAlternative(self) -> PropertyPathId:
+      """
+      Reads Qt's data member 'PropertyPathId
+      QQStyleKitPropertyResolver::PropertyPathIds::alternative' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QQStyleKitPropertyResolver::PropertyPathIds. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member PropertyPathId
+      #      QQStyleKitPropertyResolver::PropertyPathIds::alternative
+      address = self.uglySide.call(
+          'ritual_get_26QQStyleKitPropertyResolver15PropertyPathIds11altern'
+          'ative',
+      )
+      from . import PropertyPathId
+      return PropertyPathId._cuteInside(address, self)
+
+    @subTypeProperty.GET
+    def _getSubTypeProperty(self) -> PropertyPathId:
+      """
+      Reads Qt's data member 'PropertyPathId
+      QQStyleKitPropertyResolver::PropertyPathIds::subTypeProperty' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QQStyleKitPropertyResolver::PropertyPathIds. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member PropertyPathId
+      #      QQStyleKitPropertyResolver::PropertyPathIds::subTypeProperty
+      address = self.uglySide.call(
+          'ritual_get_26QQStyleKitPropertyResolver15PropertyPathIds15subTyp'
+          'eProperty',
+      )
+      from . import PropertyPathId
+      return PropertyPathId._cuteInside(address, self)
+
+    @subTypeAlternative.GET
+    def _getSubTypeAlternative(self) -> PropertyPathId:
+      """
+      Reads Qt's data member 'PropertyPathId
+      QQStyleKitPropertyResolver::PropertyPathIds::subTypeAlternative' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QQStyleKitPropertyResolver::PropertyPathIds. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member PropertyPathId
+      #      QQStyleKitPropertyResolver::PropertyPathIds::subTypeAlternative
+      address = self.uglySide.call(
+          'ritual_get_26QQStyleKitPropertyResolver15PropertyPathIds18subTyp'
+          'eAlternative',
+      )
+      from . import PropertyPathId
+      return PropertyPathId._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @property.SET
+    def _setProperty(self, value: PropertyPathId) -> None:
+      """
+      Writes Qt's data member 'PropertyPathId
+      QQStyleKitPropertyResolver::PropertyPathIds::property'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from . import PropertyPathId
+      if not isinstance(value, PropertyPathId):
+        raise TypeException('property', value, PropertyPathId)
+      #  writes the data member PropertyPathId
+      #      QQStyleKitPropertyResolver::PropertyPathIds::property
+      self.uglySide.call(
+          'ritual_set_26QQStyleKitPropertyResolver15PropertyPathIds8propert'
+          'y',
+          self._valueOf(value),
+      )
+
+    @alternative.SET
+    def _setAlternative(self, value: PropertyPathId) -> None:
+      """
+      Writes Qt's data member 'PropertyPathId
+      QQStyleKitPropertyResolver::PropertyPathIds::alternative'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from . import PropertyPathId
+      if not isinstance(value, PropertyPathId):
+        raise TypeException('alternative', value, PropertyPathId)
+      #  writes the data member PropertyPathId
+      #      QQStyleKitPropertyResolver::PropertyPathIds::alternative
+      self.uglySide.call(
+          'ritual_set_26QQStyleKitPropertyResolver15PropertyPathIds11altern'
+          'ative',
+          self._valueOf(value),
+      )
+
+    @subTypeProperty.SET
+    def _setSubTypeProperty(self, value: PropertyPathId) -> None:
+      """
+      Writes Qt's data member 'PropertyPathId
+      QQStyleKitPropertyResolver::PropertyPathIds::subTypeProperty'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from . import PropertyPathId
+      if not isinstance(value, PropertyPathId):
+        raise TypeException('subTypeProperty', value, PropertyPathId)
+      #  writes the data member PropertyPathId
+      #      QQStyleKitPropertyResolver::PropertyPathIds::subTypeProperty
+      self.uglySide.call(
+          'ritual_set_26QQStyleKitPropertyResolver15PropertyPathIds15subTyp'
+          'eProperty',
+          self._valueOf(value),
+      )
+
+    @subTypeAlternative.SET
+    def _setSubTypeAlternative(self, value: PropertyPathId) -> None:
+      """
+      Writes Qt's data member 'PropertyPathId
+      QQStyleKitPropertyResolver::PropertyPathIds::subTypeAlternative'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import PropertyPathId
+      if not isinstance(value, PropertyPathId):
+        raise TypeException('subTypeAlternative', value, PropertyPathId)
+      #  writes the data member PropertyPathId
+      #      QQStyleKitPropertyResolver::PropertyPathIds::subTypeAlternative
+      self.uglySide.call(
+          'ritual_set_26QQStyleKitPropertyResolver15PropertyPathIds18subTyp'
+          'eAlternative',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -202,9 +360,68 @@ class QQStyleKitPropertyResolver(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> PropertyPathIds:
+      """
+      Gives a new QQStyleKitPropertyResolver::PropertyPathIds made by Qt's
+      copy constructor: a C++ QQStyleKitPropertyResolver::PropertyPathIds of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QQStyleKitPropertyResolver.PropertyPathIds(self)
+
+    def __deepcopy__(self, memo: dict) -> PropertyPathIds:
+      """As '__copy__': C++ copies a QQStyleKitPropertyResolver::PropertyPathIds whole."""
+      return QQStyleKitPropertyResolver.PropertyPathIds(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQStyleKitPropertyResolver::PropertyPathIds::PropertyPathIds()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqstylekitpropertyresolver-propertypathids.html
+      """
+      #  QQStyleKitPropertyResolver::PropertyPathIds::PropertyPathIds()
+      self._noteCreation(
+          QQStyleKitPropertyResolver.PropertyPathIds, lambda: Rituals.call(
+              'ritual_ZN26QQStyleKitPropertyResolver15PropertyPathIdsC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQStyleKitPropertyResolver.PropertyPathIds,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQStyleKitPropertyResolver::PropertyPathIds::PropertyPathIds(const
+      QQStyleKitPropertyResolver::PropertyPathIds &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqstylekitpropertyresolver-propertypathids.html
+
+      Parameters
+      ----------
+
+      other : QQStyleKitPropertyResolver.PropertyPathIds
+        Passed on as a value: Qt reads the C++
+        QQStyleKitPropertyResolver::PropertyPathIds, which stays Python's
+        own.
+      """
+      #  QQStyleKitPropertyResolver::PropertyPathIds::PropertyPathIds(const
+      #      QQStyleKitPropertyResolver::PropertyPathIds &other)
+      self._noteCreation(
+          QQStyleKitPropertyResolver.PropertyPathIds, lambda: Rituals.call(
+              'ritual_ZN26QQStyleKitPropertyResolver15PropertyPathIdsC1ERKS'
+              '0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -317,9 +534,59 @@ class QQStyleKitPropertyResolver(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQStyleKitPropertyResolver:
+    """
+    Gives a new QQStyleKitPropertyResolver made by Qt's copy constructor: a
+    C++ QQStyleKitPropertyResolver of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QQStyleKitPropertyResolver(self)
+
+  def __deepcopy__(self, memo: dict) -> QQStyleKitPropertyResolver:
+    """As '__copy__': C++ copies a QQStyleKitPropertyResolver whole."""
+    return QQStyleKitPropertyResolver(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQStyleKitPropertyResolver::QQStyleKitPropertyResolver()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqstylekitpropertyresolver.html
+    """
+    #  QQStyleKitPropertyResolver::QQStyleKitPropertyResolver()
+    self._noteCreation(QQStyleKitPropertyResolver, lambda: Rituals.call(
+        'ritual_ZN26QQStyleKitPropertyResolverC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQStyleKitPropertyResolver) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQStyleKitPropertyResolver::QQStyleKitPropertyResolver(const
+    QQStyleKitPropertyResolver &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqstylekitpropertyresolver.html
+
+    Parameters
+    ----------
+
+    other : QQStyleKitPropertyResolver
+      Passed on as a value: Qt reads the C++ QQStyleKitPropertyResolver,
+      which stays Python's own.
+    """
+    #  QQStyleKitPropertyResolver::QQStyleKitPropertyResolver(const
+    #      QQStyleKitPropertyResolver &other)
+    self._noteCreation(QQStyleKitPropertyResolver, lambda: Rituals.call(
+        'ritual_ZN26QQStyleKitPropertyResolverC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

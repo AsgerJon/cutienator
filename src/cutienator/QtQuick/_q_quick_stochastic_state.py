@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QQuickStochasticState(QObject):
   'durationChanged', 'nameChanged', 'toChanged', 'durationVariationChanged',
   'entered', 'randomStartChanged', 'setDuration', 'setName', 'setTo',
   'setDurationVariation', 'setRandomStart'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QQuickStochasticState that
+  Python can read are attributes, 5 in all: 'm_name', 'm_to', 'm_duration',
+  'm_durationVariation', 'm_randomStart'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -161,12 +165,73 @@ class QQuickStochasticState(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickStochasticState, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_name = Field()
+  m_to = Field()
+  m_duration = Field()
+  m_durationVariation = Field()
+  m_randomStart = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_name.GET
+  def _getM_name(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickStochasticState::m_name'.
+    """
+    #  reads the data member QString QQuickStochasticState::m_name
+    return self.uglySide.call('ritual_get_21QQuickStochasticState6m_name')
+
+  @m_to.GET
+  def _getM_to(self) -> QMap[str, QVariant]:
+    """
+    Reads Qt's data member 'QVariantMap QQuickStochasticState::m_to' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickStochasticState. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVariantMap QQuickStochasticState::m_to
+    address = self.uglySide.call('ritual_get_21QQuickStochasticState4m_to')
+    from ..QtCore import QVariant
+    return QMap[str, QVariant]._cuteInside(address, self)
+
+  @m_duration.GET
+  def _getM_duration(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickStochasticState::m_duration'.
+    """
+    #  reads the data member int QQuickStochasticState::m_duration
+    return self.uglySide.call(
+        'ritual_get_21QQuickStochasticState10m_duration',
+    )
+
+  @m_durationVariation.GET
+  def _getM_durationVariation(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickStochasticState::m_durationVariation'.
+    """
+    #  reads the data member int QQuickStochasticState::m_durationVariation
+    return self.uglySide.call(
+        'ritual_get_21QQuickStochasticState19m_durationVariation',
+    )
+
+  @m_randomStart.GET
+  def _getM_randomStart(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickStochasticState::m_randomStart'.
+    """
+    #  reads the data member bool QQuickStochasticState::m_randomStart
+    return self.uglySide.call(
+        'ritual_get_21QQuickStochasticState13m_randomStart',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -272,6 +337,72 @@ class QQuickStochasticState(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_name.SET
+  def _setM_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickStochasticState::m_name'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_name', value, str)
+    #  writes the data member QString QQuickStochasticState::m_name
+    self.uglySide.call('ritual_set_21QQuickStochasticState6m_name', value)
+
+  @m_to.SET
+  def _setM_to(self, value: QMap[str, QVariant]) -> None:
+    """
+    Writes Qt's data member 'QVariantMap QQuickStochasticState::m_to'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QMap[str, QVariant](value)
+    if not isinstance(value, QMap[str, QVariant]):
+      raise TypeException('m_to', value, QMap[str, QVariant])
+    #  writes the data member QVariantMap QQuickStochasticState::m_to
+    self.uglySide.call(
+        'ritual_set_21QQuickStochasticState4m_to', self._valueOf(value),
+    )
+
+  @m_duration.SET
+  def _setM_duration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickStochasticState::m_duration'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_duration', value, int)
+    #  writes the data member int QQuickStochasticState::m_duration
+    self.uglySide.call(
+        'ritual_set_21QQuickStochasticState10m_duration', value,
+    )
+
+  @m_durationVariation.SET
+  def _setM_durationVariation(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickStochasticState::m_durationVariation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_durationVariation', value, int)
+    #  writes the data member int QQuickStochasticState::m_durationVariation
+    self.uglySide.call(
+        'ritual_set_21QQuickStochasticState19m_durationVariation', value,
+    )
+
+  @m_randomStart.SET
+  def _setM_randomStart(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickStochasticState::m_randomStart'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_randomStart', value, bool)
+    #  writes the data member bool QQuickStochasticState::m_randomStart
+    self.uglySide.call(
+        'ritual_set_21QQuickStochasticState13m_randomStart', value,
+    )
 
   @overload(int)
   def setDuration(self, arg: int) -> None:

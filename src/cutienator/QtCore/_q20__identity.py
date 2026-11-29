@@ -9,7 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class identity(CuteMixin, metaclass=MetaCute):
@@ -24,8 +28,8 @@ class identity(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's q20::identity yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's q20::identity yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -36,7 +40,7 @@ class identity(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 2 functions Qt declares: 1 a template.
+  1 of the 4 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -68,9 +72,8 @@ class identity(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's q20::identity::is_transparent yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's q20::identity::is_transparent yet. It can be made
+    from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -134,9 +137,61 @@ class identity(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> is_transparent:
+      """
+      Gives a new q20::identity::is_transparent made by Qt's copy
+      constructor: a C++ q20::identity::is_transparent of its own, which
+      Python owns, holding what this one holds.
+      """
+      return identity.is_transparent(self)
+
+    def __deepcopy__(self, memo: dict) -> is_transparent:
+      """As '__copy__': C++ copies a q20::identity::is_transparent whole."""
+      return identity.is_transparent(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'q20::identity::is_transparent::is_transparent()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/q20-identity-is_transparent.html#is_transparent
+      """
+      #  q20::identity::is_transparent::is_transparent()
+      self._noteCreation(identity.is_transparent, lambda: Rituals.call(
+          'ritual_ZN3q208identity14is_transparentC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: identity.is_transparent) -> None:
+      """
+      Notes what was given, for Qt's
+      'q20::identity::is_transparent::is_transparent(const
+      q20::identity::is_transparent &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/q20-identity-is_transparent.html#is_transparent
+
+      Parameters
+      ----------
+
+      other : identity.is_transparent
+        Passed on as a value: Qt reads the C++ q20::identity::is_transparent,
+        which stays Python's own.
+      """
+      #  q20::identity::is_transparent::is_transparent(const
+      #      q20::identity::is_transparent &other)
+      self._noteCreation(identity.is_transparent, lambda: Rituals.call(
+          'ritual_ZN3q208identity14is_transparentC1ERKS1_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -199,9 +254,53 @@ class identity(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> identity:
+    """
+    Gives a new q20::identity made by Qt's copy constructor: a C++
+    q20::identity of its own, which Python owns, holding what this one holds.
+    """
+    return identity(self)
+
+  def __deepcopy__(self, memo: dict) -> identity:
+    """As '__copy__': C++ copies a q20::identity whole."""
+    return identity(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'q20::identity::identity()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/q20-identity.html#identity
+    """
+    #  q20::identity::identity()
+    self._noteCreation(identity, lambda: Rituals.call(
+        'ritual_ZN3q208identityC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: identity) -> None:
+    """
+    Notes what was given, for Qt's 'q20::identity::identity(const
+    q20::identity &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/q20-identity.html#identity
+
+    Parameters
+    ----------
+
+    other : identity
+      Passed on as a value: Qt reads the C++ q20::identity, which stays
+      Python's own.
+    """
+    #  q20::identity::identity(const q20::identity &other)
+    self._noteCreation(identity, lambda: Rituals.call(
+        'ritual_ZN3q208identityC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

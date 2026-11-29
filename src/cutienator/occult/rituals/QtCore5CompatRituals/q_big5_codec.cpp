@@ -12860,3 +12860,19 @@ QByteArray *ritual_own_ZNK10QBig5Codec18convertFromUnicodeEPK5QChariPN20QStringC
 
 #endif  // QT_CONFIG(big_codecs)
 #endif  // QT_CONFIG(big_codecs) && QT_CONFIG(textcodec) && !QT_CONFIG(icu)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(big_codecs) && QT_CONFIG(textcodec) && !QT_CONFIG(icu)
+#if QT_CONFIG(big_codecs)
+
+//  QBig5Codec::QBig5Codec()
+extern "C" Q_DECL_EXPORT
+QBig5Codec *ritual_ZN10QBig5CodecC1Ev() {
+  return new CuteQBig5Codec();
+}
+
+#endif  // QT_CONFIG(big_codecs)
+#endif  // QT_CONFIG(big_codecs) && QT_CONFIG(textcodec) && !QT_CONFIG(icu)

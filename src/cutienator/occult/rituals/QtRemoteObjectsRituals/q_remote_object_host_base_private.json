@@ -17,6 +17,18 @@
     ],
     "ritual_take_QRemoteObjectHostBasePrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_28QRemoteObjectHostBasePrivate14remoteObjectIo": [
+      "address", "address"
+    ],
+    "ritual_set_28QRemoteObjectHostBasePrivate14remoteObjectIo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QRemoteObjectHostBasePrivate9proxyInfo": [
+      "address", "address"
+    ],
+    "ritual_set_28QRemoteObjectHostBasePrivate9proxyInfo": [
+      "nothing", "address", "address"
     ]
   }
 }

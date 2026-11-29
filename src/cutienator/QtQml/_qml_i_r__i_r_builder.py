@@ -15,11 +15,15 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQmlJS, QV4, QmlIR
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -53,7 +57,11 @@ class IRBuilder(QQmlJS.AST.Visitor):
   'extractVersion', 'textRefAt', 'tryGeneratingTranslationBinding',
   'appendBinding', 'appendAlias', 'registerFunctionExpr', 'bindingsTarget',
   'recordError', 'registerString', 'stringAt', 'sanityCheckFunctionNames'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QmlIR::IRBuilder that Python can read are attributes, 10 in all:
+  'errors', '_pragmas', '_objects', '_typeReferences', '_object',
+  '_propertyDeclaration', 'pool', 'sourceCode', 'jsGenerator',
+  'insideInlineComponent'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,7 +102,7 @@ class IRBuilder(QQmlJS.AST.Visitor):
   What has no ritual
   ------------------
 
-  1 of the 43 functions Qt declares: 1 a template.
+  1 of the 44 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -291,12 +299,139 @@ class IRBuilder(QQmlJS.AST.Visitor):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QmlIR::IRBuilder, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  errors = Field()
+  _pragmas = Field()
+  _objects = Field()
+  _typeReferences = Field()
+  _object = Field()
+  _propertyDeclaration = Field()
+  pool = Field()
+  sourceCode = Field()
+  jsGenerator = Field()
+  insideInlineComponent = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @errors.GET
+  def _getErrors(self) -> QList[QQmlJS.DiagnosticMessage]:
+    """
+    Reads Qt's data member 'QList<QQmlJS::DiagnosticMessage>
+    QmlIR::IRBuilder::errors' in place: what it gives stands for the member
+    itself, and a change made through it changes this QmlIR::IRBuilder. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQmlJS::DiagnosticMessage>
+    #      QmlIR::IRBuilder::errors
+    address = self.uglySide.call('ritual_get_5QmlIR9IRBuilder6errors')
+    return QList[QQmlJS.DiagnosticMessage]._cuteInside(address, self)
+
+  @_pragmas.GET
+  def _getPragmas(self) -> QList[QmlIR.Pragma]:
+    """
+    Reads Qt's data member 'QList<QmlIR::Pragma *>
+    QmlIR::IRBuilder::_pragmas' in place: what it gives stands for the member
+    itself, and a change made through it changes this QmlIR::IRBuilder. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QList<Pragma *> QmlIR::IRBuilder::_pragmas
+    address = self.uglySide.call('ritual_get_5QmlIR9IRBuilder8_pragmas')
+    return QList[QmlIR.Pragma]._cuteInside(address, self)
+
+  @_objects.GET
+  def _getObjects(self) -> QList[QmlIR.Object]:
+    """
+    Reads Qt's data member 'QList<QmlIR::Object *>
+    QmlIR::IRBuilder::_objects' in place: what it gives stands for the member
+    itself, and a change made through it changes this QmlIR::IRBuilder. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QList<Object *> QmlIR::IRBuilder::_objects
+    address = self.uglySide.call('ritual_get_5QmlIR9IRBuilder8_objects')
+    return QList[QmlIR.Object]._cuteInside(address, self)
+
+  @_typeReferences.GET
+  def _getTypeReferences(self) -> QV4.CompiledData.TypeReferenceMap:
+    """
+    Reads Qt's data member 'QV4::CompiledData::TypeReferenceMap
+    QmlIR::IRBuilder::_typeReferences' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QmlIR::IRBuilder. It keeps this object alive while it is held.
+    """
+    #  reads the data member QV4::CompiledData::TypeReferenceMap
+    #      QmlIR::IRBuilder::_typeReferences
+    address = self.uglySide.call(
+        'ritual_get_5QmlIR9IRBuilder15_typeReferences',
+    )
+    return QV4.CompiledData.TypeReferenceMap._cuteInside(address, self)
+
+  @_object.GET
+  def _getObject(self) -> Optional[QmlIR.Object]:
+    """
+    Reads Qt's data member 'QmlIR::Object * QmlIR::IRBuilder::_object'.
+    """
+    #  reads the data member Object * QmlIR::IRBuilder::_object
+    address = self.uglySide.call('ritual_get_5QmlIR9IRBuilder7_object')
+    return QmlIR.Object._cuteAt(address)
+
+  @_propertyDeclaration.GET
+  def _getPropertyDeclaration(self) -> Optional[QmlIR.Property]:
+    """
+    Reads Qt's data member 'QmlIR::Property *
+    QmlIR::IRBuilder::_propertyDeclaration'.
+    """
+    #  reads the data member Property *
+    #      QmlIR::IRBuilder::_propertyDeclaration
+    address = self.uglySide.call(
+        'ritual_get_5QmlIR9IRBuilder20_propertyDeclaration',
+    )
+    return QmlIR.Property._cuteAt(address)
+
+  @pool.GET
+  def _getPool(self) -> Optional[QQmlJS.MemoryPool]:
+    """
+    Reads Qt's data member 'QQmlJS::MemoryPool * QmlIR::IRBuilder::pool'.
+    """
+    #  reads the data member QQmlJS::MemoryPool * QmlIR::IRBuilder::pool
+    address = self.uglySide.call('ritual_get_5QmlIR9IRBuilder4pool')
+    return QQmlJS.MemoryPool._cuteAt(address)
+
+  @sourceCode.GET
+  def _getSourceCode(self) -> str:
+    """
+    Reads Qt's data member 'QString QmlIR::IRBuilder::sourceCode'.
+    """
+    #  reads the data member QString QmlIR::IRBuilder::sourceCode
+    return self.uglySide.call('ritual_get_5QmlIR9IRBuilder10sourceCode')
+
+  @jsGenerator.GET
+  def _getJsGenerator(self) -> Optional[QV4.Compiler.JSUnitGenerator]:
+    """
+    Reads Qt's data member 'QV4::Compiler::JSUnitGenerator *
+    QmlIR::IRBuilder::jsGenerator'.
+    """
+    #  reads the data member QV4::Compiler::JSUnitGenerator *
+    #      QmlIR::IRBuilder::jsGenerator
+    address = self.uglySide.call('ritual_get_5QmlIR9IRBuilder11jsGenerator')
+    return QV4.Compiler.JSUnitGenerator._cuteAt(address)
+
+  @insideInlineComponent.GET
+  def _getInsideInlineComponent(self) -> bool:
+    """
+    Reads Qt's data member 'bool QmlIR::IRBuilder::insideInlineComponent'.
+    """
+    #  reads the data member bool QmlIR::IRBuilder::insideInlineComponent
+    return self.uglySide.call(
+        'ritual_get_5QmlIR9IRBuilder21insideInlineComponent',
+    )
 
   @overload(WAIT['QQmlJS.SourceLocation'])
   def textRefAt(self, loc: QQmlJS.SourceLocation) -> str:
@@ -430,6 +565,157 @@ class IRBuilder(QQmlJS.AST.Visitor):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @errors.SET
+  def _setErrors(self, value: QList[QQmlJS.DiagnosticMessage]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlJS::DiagnosticMessage>
+    QmlIR::IRBuilder::errors'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlJS.DiagnosticMessage](value)
+    if not isinstance(value, QList[QQmlJS.DiagnosticMessage]):
+      raise TypeException('errors', value, QList[QQmlJS.DiagnosticMessage])
+    #  writes the data member QList<QQmlJS::DiagnosticMessage>
+    #      QmlIR::IRBuilder::errors
+    self.uglySide.call(
+        'ritual_set_5QmlIR9IRBuilder6errors', self._valueOf(value),
+    )
+
+  @_pragmas.SET
+  def _setPragmas(self, value: QList[QmlIR.Pragma]) -> None:
+    """
+    Writes Qt's data member 'QList<QmlIR::Pragma *>
+    QmlIR::IRBuilder::_pragmas'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QmlIR.Pragma](value)
+    if not isinstance(value, QList[QmlIR.Pragma]):
+      raise TypeException('_pragmas', value, QList[QmlIR.Pragma])
+    #  writes the data member QList<Pragma *> QmlIR::IRBuilder::_pragmas
+    self.uglySide.call(
+        'ritual_set_5QmlIR9IRBuilder8_pragmas', self._valueOf(value),
+    )
+
+  @_objects.SET
+  def _setObjects(self, value: QList[QmlIR.Object]) -> None:
+    """
+    Writes Qt's data member 'QList<QmlIR::Object *>
+    QmlIR::IRBuilder::_objects'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QmlIR.Object](value)
+    if not isinstance(value, QList[QmlIR.Object]):
+      raise TypeException('_objects', value, QList[QmlIR.Object])
+    #  writes the data member QList<Object *> QmlIR::IRBuilder::_objects
+    self.uglySide.call(
+        'ritual_set_5QmlIR9IRBuilder8_objects', self._valueOf(value),
+    )
+
+  @_typeReferences.SET
+  def _setTypeReferences(
+      self,
+      value: QV4.CompiledData.TypeReferenceMap,
+  ) -> None:
+    """
+    Writes Qt's data member 'QV4::CompiledData::TypeReferenceMap
+    QmlIR::IRBuilder::_typeReferences'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.CompiledData.TypeReferenceMap):
+      raise TypeException(
+          '_typeReferences', value, QV4.CompiledData.TypeReferenceMap)
+    #  writes the data member QV4::CompiledData::TypeReferenceMap
+    #      QmlIR::IRBuilder::_typeReferences
+    self.uglySide.call(
+        'ritual_set_5QmlIR9IRBuilder15_typeReferences', self._valueOf(value),
+    )
+
+  @_object.SET
+  def _setObject(self, value: QmlIR.Object) -> None:
+    """
+    Writes Qt's data member 'QmlIR::Object * QmlIR::IRBuilder::_object'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QmlIR.Object, NoneType)):
+      raise TypeException('_object', value, QmlIR.Object, NoneType)
+    #  writes the data member Object * QmlIR::IRBuilder::_object
+    self.uglySide.call(
+        'ritual_set_5QmlIR9IRBuilder7_object', self._addressOf(value),
+    )
+
+  @_propertyDeclaration.SET
+  def _setPropertyDeclaration(self, value: QmlIR.Property) -> None:
+    """
+    Writes Qt's data member 'QmlIR::Property *
+    QmlIR::IRBuilder::_propertyDeclaration'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QmlIR.Property, NoneType)):
+      raise TypeException(
+          '_propertyDeclaration', value, QmlIR.Property, NoneType)
+    #  writes the data member Property *
+    #      QmlIR::IRBuilder::_propertyDeclaration
+    self.uglySide.call(
+        'ritual_set_5QmlIR9IRBuilder20_propertyDeclaration',
+        self._addressOf(value),
+    )
+
+  @pool.SET
+  def _setPool(self, value: QQmlJS.MemoryPool) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::MemoryPool * QmlIR::IRBuilder::pool'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.MemoryPool, NoneType)):
+      raise TypeException('pool', value, QQmlJS.MemoryPool, NoneType)
+    #  writes the data member QQmlJS::MemoryPool * QmlIR::IRBuilder::pool
+    self.uglySide.call(
+        'ritual_set_5QmlIR9IRBuilder4pool', self._addressOf(value),
+    )
+
+  @sourceCode.SET
+  def _setSourceCode(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QmlIR::IRBuilder::sourceCode'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('sourceCode', value, str)
+    #  writes the data member QString QmlIR::IRBuilder::sourceCode
+    self.uglySide.call('ritual_set_5QmlIR9IRBuilder10sourceCode', value)
+
+  @jsGenerator.SET
+  def _setJsGenerator(self, value: QV4.Compiler.JSUnitGenerator) -> None:
+    """
+    Writes Qt's data member 'QV4::Compiler::JSUnitGenerator *
+    QmlIR::IRBuilder::jsGenerator'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Compiler.JSUnitGenerator, NoneType)):
+      raise TypeException(
+          'jsGenerator', value, QV4.Compiler.JSUnitGenerator, NoneType)
+    #  writes the data member QV4::Compiler::JSUnitGenerator *
+    #      QmlIR::IRBuilder::jsGenerator
+    self.uglySide.call(
+        'ritual_set_5QmlIR9IRBuilder11jsGenerator', self._addressOf(value),
+    )
+
+  @insideInlineComponent.SET
+  def _setInsideInlineComponent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QmlIR::IRBuilder::insideInlineComponent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('insideInlineComponent', value, bool)
+    #  writes the data member bool QmlIR::IRBuilder::insideInlineComponent
+    self.uglySide.call(
+        'ritual_set_5QmlIR9IRBuilder21insideInlineComponent', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -437,6 +723,18 @@ class IRBuilder(QQmlJS.AST.Visitor):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> IRBuilder:
+    """
+    Gives a new QmlIR::IRBuilder made by Qt's copy constructor: a C++
+    QmlIR::IRBuilder of its own, which Python owns, holding what this one
+    holds.
+    """
+    return IRBuilder(self)
+
+  def __deepcopy__(self, memo: dict) -> IRBuilder:
+    """As '__copy__': C++ copies a QmlIR::IRBuilder whole."""
+    return IRBuilder(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -453,6 +751,26 @@ class IRBuilder(QQmlJS.AST.Visitor):
     #  QmlIR::IRBuilder::IRBuilder()
     self._noteCreation(IRBuilder, lambda: Rituals.call(
         'ritual_ZN5QmlIR9IRBuilderC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: IRBuilder) -> None:
+    """
+    Notes what was given, for Qt's 'QmlIR::IRBuilder::IRBuilder(const
+    QmlIR::IRBuilder &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmlir-irbuilder.html#IRBuilder
+
+    Parameters
+    ----------
+
+    other : IRBuilder
+      Passed on as a value: Qt reads the C++ QmlIR::IRBuilder, which stays
+      Python's own.
+    """
+    #  QmlIR::IRBuilder::IRBuilder(const QmlIR::IRBuilder &other)
+    self._noteCreation(IRBuilder, lambda: Rituals.call(
+        'ritual_ZN5QmlIR9IRBuilderC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

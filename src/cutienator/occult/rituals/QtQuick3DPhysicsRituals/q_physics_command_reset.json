@@ -8,6 +8,16 @@
     "ritual_ZN20QPhysicsCommandResetD1Ev": ["nothing", "address"],
     "ritual_ZN20QPhysicsCommandReset7executeERK17QDynamicRigidBodyRN5physx11PxRigidBodyE": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_20QPhysicsCommandReset8position": ["address", "address"],
+    "ritual_set_20QPhysicsCommandReset8position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QPhysicsCommandReset13eulerRotation": [
+      "address", "address"
+    ],
+    "ritual_set_20QPhysicsCommandReset13eulerRotation": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -846,3 +846,29 @@ float *ritual_ZN10QMatrix4x44dataEv(
 }
 
 #endif  // !defined(QT_NO_MATRIX4X4)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_MATRIX4X4)
+
+//  QMatrix4x4::QMatrix4x4(const QMatrix4x4 &other)
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_ZN10QMatrix4x4C1ERKS_(const QMatrix4x4 *other) {
+  return new QMatrix4x4(*other);
+}
+
+//  reads the data member Flags QMatrix4x4::flagBits
+extern "C" Q_DECL_EXPORT
+int ritual_get_10QMatrix4x48flagBits(QMatrix4x4 *self) {
+  return static_cast<int>(self->flagBits.toInt());
+}
+
+//  writes the data member Flags QMatrix4x4::flagBits
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QMatrix4x48flagBits(QMatrix4x4 *self, int value) {
+  self->flagBits = QFlags<QMatrix4x4::Flag>::fromInt(value);
+}
+
+#endif  // !defined(QT_NO_MATRIX4X4)

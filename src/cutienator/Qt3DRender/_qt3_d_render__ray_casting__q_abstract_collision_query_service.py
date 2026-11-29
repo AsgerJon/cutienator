@@ -20,6 +20,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
@@ -55,10 +56,10 @@ class QAbstractCollisionQueryService(Qt3DCore.QAbstractServiceProvider):
 
   Every function of Qt's
   Qt3DRender::RayCasting::QAbstractCollisionQueryService that has a ritual
-  and that Python can call so far, 7 names in all: 'metaObject', 'tr',
-  'query', 'fetchResult', 'setResultHandle', 'addEntityHit', 'd_func'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  and that Python can call so far, 8 names in all: 'metaObject', 'tr',
+  'query', 'fetchResult', 'fetchAllResults', 'setResultHandle',
+  'addEntityHit', 'd_func'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,9 +71,6 @@ class QAbstractCollisionQueryService(Qt3DCore.QAbstractServiceProvider):
     Qt3DRender::RayCasting::QAbstractCollisionQueryService::qt_metacall(
     QMetaObject::Call a0, int a1, void **a2)': one of Qt's own inner
     workings.
-  - Qt's 'QList<QCollisionQueryResult>
-    Qt3DRender::RayCasting::QAbstractCollisionQueryService::fetchAllResults()
-    const': gives a type Python has no way to take yet.
   - Qt's 'const QAbstractCollisionQueryServicePrivate
     *Qt3DRender::RayCasting::QAbstractCollisionQueryService::d_func() const':
     takes in Python what 'QAbstractCollisionQueryServicePrivate
@@ -103,8 +101,8 @@ class QAbstractCollisionQueryService(Qt3DCore.QAbstractServiceProvider):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's Qt3DRender::RayCasting::QAbstractCollisionQueryService
-    that has no cute function yet, '__init__', 'fetchAllResults', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    that has no cute function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside
@@ -272,6 +270,32 @@ class QAbstractCollisionQueryService(Qt3DCore.QAbstractServiceProvider):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def fetchAllResults(
+      self,
+  ) -> QList[Qt3DRender.RayCasting.QCollisionQueryResult]:
+    """
+    Calls Qt's 'QList<QCollisionQueryResult>
+    Qt3DRender::RayCasting::QAbstractCollisionQueryService::fetchAllResults()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-raycasting-qabstractcollisionqueryservice.html
+
+    Returns
+    -------
+
+    QList[Qt3DRender.RayCasting.QCollisionQueryResult]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QCollisionQueryResult>
+    #      Qt3DRender::RayCasting::QAbstractCollisionQueryService::
+    #      fetchAllResults() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender10RayCasting30QAbstractCollisionQueryService'
+        '15fetchAllResultsEv',
+    )
+    return QList[Qt3DRender.RayCasting.QCollisionQueryResult]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -570,16 +594,3 @@ class QAbstractCollisionQueryService(Qt3DCore.QAbstractServiceProvider):
         'd_funcEv',
     )
     return Qt3DRender.RayCasting.QAbstractCollisionQueryServicePrivate._cuteAt(address)
-
-  @staticmethod
-  def fetchAllResults(*__, **_) -> Never:
-    """
-    Qt's 'QList<QCollisionQueryResult>
-    Qt3DRender::RayCasting::QAbstractCollisionQueryService::fetchAllResults()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.RayCasting.QAbstractCollisionQueryService.fetchAllResul"
-        "ts' has no cute function yet. Qt's 'QList<QCollisionQueryResult> "
-        "Qt3DRender::RayCasting::QAbstractCollisionQueryService::fetchAllRes"
-        "ults() const': gives a type Python has no way to take yet.")

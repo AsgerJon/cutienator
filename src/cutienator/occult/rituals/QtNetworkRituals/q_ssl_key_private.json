@@ -11,6 +11,8 @@
     ],
     "ritual_ZN14QSslKeyPrivate7encryptEN11QTlsPrivate6CipherERK10QByteArrayS4_S4_": [
       "address", "int", "address", "address", "address"
-    ]
+    ],
+    "ritual_get_14QSslKeyPrivate3ref": ["address", "address"],
+    "ritual_set_14QSslKeyPrivate3ref": ["nothing", "address", "address"]
   }
 }

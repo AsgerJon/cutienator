@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -33,7 +34,7 @@ class QSurfaceDataItemPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QSurfaceDataItemPrivate yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,6 +98,18 @@ class QSurfaceDataItemPrivate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSurfaceDataItemPrivate:
+    """
+    Gives a new QSurfaceDataItemPrivate made by Qt's copy constructor: a C++
+    QSurfaceDataItemPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QSurfaceDataItemPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QSurfaceDataItemPrivate:
+    """As '__copy__': C++ copies a QSurfaceDataItemPrivate whole."""
+    return QSurfaceDataItemPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -114,6 +127,29 @@ class QSurfaceDataItemPrivate(CuteMixin, metaclass=MetaCute):
     #  QSurfaceDataItemPrivate::QSurfaceDataItemPrivate()
     self._noteCreation(QSurfaceDataItemPrivate, lambda: Rituals.call(
         'ritual_ZN23QSurfaceDataItemPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSurfaceDataItemPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSurfaceDataItemPrivate::QSurfaceDataItemPrivate(const
+    QSurfaceDataItemPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsurfacedataitemprivate.html
+
+    Parameters
+    ----------
+
+    other : QSurfaceDataItemPrivate
+      Passed on as a value: Qt reads the C++ QSurfaceDataItemPrivate, which
+      stays Python's own.
+    """
+    #  QSurfaceDataItemPrivate::QSurfaceDataItemPrivate(const
+    #      QSurfaceDataItemPrivate &other)
+    self._noteCreation(QSurfaceDataItemPrivate, lambda: Rituals.call(
+        'ritual_ZN23QSurfaceDataItemPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

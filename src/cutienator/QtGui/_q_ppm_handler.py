@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -53,7 +55,17 @@ class QPpmHandler(QImageIOHandler):
   Every function of Qt's QPpmHandler that has a ritual and that Python can
   call so far, 6 names in all: 'canRead', 'read', 'write', 'option',
   'setOption', 'supportsOption'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  of a function of another class that gives one back. The data members of
+  Qt's QPpmHandler that Python can read are attributes, 4 in all: 'width',
+  'height', 'mcc', 'subType'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'reads the data member State QPpmHandler::state': gives the enum
+    'QPpmHandler::State', whose class cannot be named here.
+  - Qt's 'reads the data member char QPpmHandler::type': gives a single
+    letter as C has it.
 
   What has no ritual
   ------------------
@@ -95,12 +107,57 @@ class QPpmHandler(QImageIOHandler):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPpmHandler, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  width = Field()
+  height = Field()
+  mcc = Field()
+  subType = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @width.GET
+  def _getWidth(self) -> int:
+    """
+    Reads Qt's data member 'int QPpmHandler::width'.
+    """
+    #  reads the data member int QPpmHandler::width
+    return self.uglySide.call('ritual_get_11QPpmHandler5width')
+
+  @height.GET
+  def _getHeight(self) -> int:
+    """
+    Reads Qt's data member 'int QPpmHandler::height'.
+    """
+    #  reads the data member int QPpmHandler::height
+    return self.uglySide.call('ritual_get_11QPpmHandler6height')
+
+  @mcc.GET
+  def _getMcc(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QPpmHandler::mcc'.
+    """
+    #  reads the data member quint16 QPpmHandler::mcc
+    return self.uglySide.call('ritual_get_11QPpmHandler3mcc')
+
+  @subType.GET
+  def _getSubType(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QPpmHandler::subType' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QPpmHandler. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray QPpmHandler::subType
+    address = self.uglySide.call('ritual_get_11QPpmHandler7subType')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
 
   @overload()
   def canRead(self) -> bool:
@@ -202,6 +259,53 @@ class QPpmHandler(QImageIOHandler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @width.SET
+  def _setWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPpmHandler::width'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('width', value, int)
+    #  writes the data member int QPpmHandler::width
+    self.uglySide.call('ritual_set_11QPpmHandler5width', value)
+
+  @height.SET
+  def _setHeight(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPpmHandler::height'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('height', value, int)
+    #  writes the data member int QPpmHandler::height
+    self.uglySide.call('ritual_set_11QPpmHandler6height', value)
+
+  @mcc.SET
+  def _setMcc(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QPpmHandler::mcc'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('mcc', value, int)
+    #  writes the data member quint16 QPpmHandler::mcc
+    self.uglySide.call('ritual_set_11QPpmHandler3mcc', value)
+
+  @subType.SET
+  def _setSubType(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QPpmHandler::subType'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('subType', value, QByteArray)
+    #  writes the data member QByteArray QPpmHandler::subType
+    self.uglySide.call(
+        'ritual_set_11QPpmHandler7subType', self._valueOf(value),
+    )
 
   @overload(QImageIOHandler.ImageOption, QVariant)
   def setOption(

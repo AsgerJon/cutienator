@@ -102,3 +102,19 @@ QNoDebug * ritual_ZN8QNoDebuglsI10QByteArrayEERS_RKT_(
     const QByteArray *value) {
   return &(self->operator<< <QByteArray>(*value));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QNoDebug::QNoDebug()
+extern "C" Q_DECL_EXPORT
+QNoDebug *ritual_ZN8QNoDebugC1Ev() {
+  return new QNoDebug();
+}
+
+//  QNoDebug::QNoDebug(const QNoDebug &other)
+extern "C" Q_DECL_EXPORT
+QNoDebug *ritual_ZN8QNoDebugC1ERKS_(const QNoDebug *other) {
+  return new QNoDebug(*other);
+}

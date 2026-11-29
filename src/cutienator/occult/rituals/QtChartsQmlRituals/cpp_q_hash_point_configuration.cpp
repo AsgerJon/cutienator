@@ -34,3 +34,21 @@ void ritual_ZN26CppQHashPointConfigurationD1Ev(
     CppQHashPointConfiguration *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  CppQHashPointConfiguration::CppQHashPointConfiguration()
+extern "C" Q_DECL_EXPORT
+CppQHashPointConfiguration *ritual_ZN26CppQHashPointConfigurationC1Ev() {
+  return new CppQHashPointConfiguration();
+}
+
+//  CppQHashPointConfiguration::CppQHashPointConfiguration(const
+//      CppQHashPointConfiguration &other)
+extern "C" Q_DECL_EXPORT
+CppQHashPointConfiguration *ritual_ZN26CppQHashPointConfigurationC1ERKS_(
+    const CppQHashPointConfiguration *other) {
+  return new CppQHashPointConfiguration(*other);
+}

@@ -306,3 +306,92 @@ bool ritual_take_QQmlXmlListModelRole(
     void *call) {
   return static_cast<CuteQQmlXmlListModelRole *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QString QQmlXmlListModelRole::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QQmlXmlListModelRole6m_name(
+    QQmlXmlListModelRole *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString QQmlXmlListModelRole::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlXmlListModelRole6m_name(
+    QQmlXmlListModelRole *self,
+    const QString *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member QString QQmlXmlListModelRole::m_elementName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QQmlXmlListModelRole13m_elementName(
+    QQmlXmlListModelRole *self) {
+  return new QString(self->m_elementName);
+}
+
+//  writes the data member QString QQmlXmlListModelRole::m_elementName
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlXmlListModelRole13m_elementName(
+    QQmlXmlListModelRole *self,
+    const QString *value) {
+  self->m_elementName = *value;
+}
+
+//  reads the data member QString QQmlXmlListModelRole::m_attributeName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QQmlXmlListModelRole15m_attributeName(
+    QQmlXmlListModelRole *self) {
+  return new QString(self->m_attributeName);
+}
+
+//  writes the data member QString QQmlXmlListModelRole::m_attributeName
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlXmlListModelRole15m_attributeName(
+    QQmlXmlListModelRole *self,
+    const QString *value) {
+  self->m_attributeName = *value;
+}
+
+//  QList<QQmlXmlListModelRole *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlXmlListModelRole *> *ritual_list_make_QQmlXmlListModelRole_ptr() {
+  return new QList<QQmlXmlListModelRole *>();
+}
+
+//  void QList<QQmlXmlListModelRole *>::append(const QQmlXmlListModelRole *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlXmlListModelRole_ptr(
+    QList<QQmlXmlListModelRole *> *self,
+    QQmlXmlListModelRole *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQmlXmlListModelRole *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlXmlListModelRole_ptr(
+    const QList<QQmlXmlListModelRole *> *self) {
+  return self->size();
+}
+
+//  const QQmlXmlListModelRole * &QList<QQmlXmlListModelRole *>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QQmlXmlListModelRole *ritual_list_at_QQmlXmlListModelRole_ptr(
+    const QList<QQmlXmlListModelRole *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQmlXmlListModelRole *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlXmlListModelRole_ptr(
+    QList<QQmlXmlListModelRole *> *self) {
+  delete self;
+}

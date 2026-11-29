@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -48,9 +50,10 @@ class QGrpcOperationPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QGrpcOperationPrivate that has a ritual and that
-  Python can call so far, 2 names in all: 'q_func', 'get'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  Python can call so far, 2 names in all: 'q_func', 'get'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QGrpcOperationPrivate that Python can read are attributes, 3 in all:
+  'data', 'operationContext', 'state'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -147,6 +150,14 @@ class QGrpcOperationPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGrpcOperationPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  data = Field()
+  operationContext = Field()
+  state = Field()
 
   #  Virtual Variables
 
@@ -154,9 +165,93 @@ class QGrpcOperationPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @data.GET
+  def _getData(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QGrpcOperationPrivate::data' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QGrpcOperationPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QByteArray QGrpcOperationPrivate::data
+    address = self.uglySide.call('ritual_get_21QGrpcOperationPrivate4data')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @operationContext.GET
+  def _getOperationContext(self) -> Optional[QGrpcOperationContext]:
+    """
+    Reads Qt's data member 'QGrpcOperationContext *
+    QGrpcOperationPrivate::operationContext'.
+    """
+    #  reads the data member QGrpcOperationContext *
+    #      QGrpcOperationPrivate::operationContext
+    address = self.uglySide.call(
+        'ritual_get_21QGrpcOperationPrivate16operationContext',
+    )
+    from . import QGrpcOperationContext
+    return QGrpcOperationContext._cuteAt(address)
+
+  @state.GET
+  def _getState(self) -> State:
+    """
+    Reads Qt's data member 'QGrpcOperationPrivate::State
+    QGrpcOperationPrivate::state'.
+    """
+    #  reads the data member State QGrpcOperationPrivate::state
+    return QGrpcOperationPrivate.State(self.uglySide.call(
+        'ritual_get_21QGrpcOperationPrivate5state',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @data.SET
+  def _setData(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QGrpcOperationPrivate::data'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('data', value, QByteArray)
+    #  writes the data member QByteArray QGrpcOperationPrivate::data
+    self.uglySide.call(
+        'ritual_set_21QGrpcOperationPrivate4data', self._valueOf(value),
+    )
+
+  @operationContext.SET
+  def _setOperationContext(self, value: QGrpcOperationContext) -> None:
+    """
+    Writes Qt's data member 'QGrpcOperationContext *
+    QGrpcOperationPrivate::operationContext'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QGrpcOperationContext
+    if not isinstance(value, (QGrpcOperationContext, NoneType)):
+      raise TypeException(
+          'operationContext', value, QGrpcOperationContext, NoneType)
+    #  writes the data member QGrpcOperationContext *
+    #      QGrpcOperationPrivate::operationContext
+    self.uglySide.call(
+        'ritual_set_21QGrpcOperationPrivate16operationContext',
+        self._addressOf(value),
+    )
+
+  @state.SET
+  def _setState(self, value: State) -> None:
+    """
+    Writes Qt's data member 'QGrpcOperationPrivate::State
+    QGrpcOperationPrivate::state'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QGrpcOperationPrivate.State):
+      raise TypeException('state', value, QGrpcOperationPrivate.State)
+    #  writes the data member State QGrpcOperationPrivate::state
+    self.uglySide.call(
+        'ritual_set_21QGrpcOperationPrivate5state', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -169,6 +264,21 @@ class QGrpcOperationPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGrpcOperationPrivate::QGrpcOperationPrivate()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcoperationprivate.html#QGrpcOperationPrivate
+    """
+    #  QGrpcOperationPrivate::QGrpcOperationPrivate()
+    self._noteCreation(QGrpcOperationPrivate, lambda: Rituals.call(
+        'ritual_ZN21QGrpcOperationPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -48,12 +50,14 @@ class DateObject(QV4.Heap.ReferenceObject, QV4.Heap.DateObjectData):
   Python can call so far, 7 names in all: 'markObjects', 'doSetLocation',
   'init', 'date', 'toVariant', 'toQDateTime', 'writeBack'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QV4::Heap::DateObject that Python can read
+  are attributes, 1 in all: 'm_date'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
 
-  9 of the 17 functions Qt declares: 9 leans on 'QV4.
+  10 of the 18 functions Qt declares: 9 leans on 'QV4; 1 the compiler refuses
+  its ritual as it would be written here.
 
   What to expect
   --------------
@@ -67,8 +71,8 @@ class DateObject(QV4.Heap.ReferenceObject, QV4.Heap.DateObjectData):
     is as in C++.
   - Python never removes the C++ QV4::Heap::DateObject.
   - Each name of Qt's QV4::Heap::DateObject that has no cute function yet,
-    'detached', 'readReference', 'setDate', 'setVariant', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'detached', 'readReference', 'setDate', 'setVariant', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -132,12 +136,30 @@ class DateObject(QV4.Heap.ReferenceObject, QV4.Heap.DateObjectData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Heap::DateObject, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_date = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_date.GET
+  def _getM_date(self) -> QV4.Date:
+    """
+    Reads Qt's data member 'QV4::Date QV4::Heap::DateObject::m_date' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QV4::Heap::DateObject. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member Date QV4::Heap::DateObject::m_date
+    address = self.uglySide.call('ritual_get_3QV44Heap10DateObject6m_date')
+    return QV4.Date._cuteInside(address, self)
 
   def date(self) -> float:
     """
@@ -191,6 +213,19 @@ class DateObject(QV4.Heap.ReferenceObject, QV4.Heap.DateObjectData):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_date.SET
+  def _setM_date(self, value: QV4.Date) -> None:
+    """
+    Writes Qt's data member 'QV4::Date QV4::Heap::DateObject::m_date'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Date):
+      raise TypeException('m_date', value, QV4.Date)
+    #  writes the data member Date QV4::Heap::DateObject::m_date
+    self.uglySide.call(
+        'ritual_set_3QV44Heap10DateObject6m_date', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -202,6 +237,19 @@ class DateObject(QV4.Heap.ReferenceObject, QV4.Heap.DateObjectData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::Heap::DateObject::DateObject()': the compiler refuses its
+    ritual as it would be written here: call to deleted function 'operator
+    new'.
+    """
+    raise NotImplementedError(
+        "'QV4.Heap.DateObject.__init__' has no cute function yet. Qt's "
+        "'QV4::Heap::DateObject::DateObject()': the compiler refuses its "
+        "ritual as it would be written here: call to deleted function "
+        "'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

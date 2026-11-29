@@ -14,6 +14,36 @@
     ],
     "ritual_take_Qt3DRender_QRenderTargetOutputPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DRender26QRenderTargetOutputPrivate9m_texture": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderTargetOutputPrivate9m_texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender26QRenderTargetOutputPrivate17m_attachmentPoint": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderTargetOutputPrivate17m_attachmentPoint": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender26QRenderTargetOutputPrivate10m_mipLevel": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderTargetOutputPrivate10m_mipLevel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender26QRenderTargetOutputPrivate7m_layer": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderTargetOutputPrivate7m_layer": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender26QRenderTargetOutputPrivate6m_face": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderTargetOutputPrivate6m_face": [
+      "nothing", "address", "int"
     ]
   }
 }

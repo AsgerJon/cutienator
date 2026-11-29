@@ -13,6 +13,33 @@
     ],
     "ritual_ZN10Qt3DRender6Render16ResourceAccessorD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render16ResourceAccessorC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render16ResourceAccessor10m_renderer": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render16ResourceAccessor10m_renderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render16ResourceAccessor16m_textureManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render16ResourceAccessor16m_textureManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render16ResourceAccessor19m_attachmentManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render16ResourceAccessor19m_attachmentManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render16ResourceAccessor15m_entityManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render16ResourceAccessor15m_entityManager": [
+      "nothing", "address", "address"
     ]
   }
 }

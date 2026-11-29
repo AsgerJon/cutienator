@@ -14,6 +14,40 @@
     "ritual_ZNK9QtPrivate14IndexValuePairneERKS0_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN9QtPrivate14IndexValuePairD1Ev": ["nothing", "address"]
+    "ritual_ZN9QtPrivate14IndexValuePairD1Ev": ["nothing", "address"],
+    "ritual_ZN9QtPrivate14IndexValuePairC1ERKS0_": ["address", "address"],
+    "ritual_get_9QtPrivate14IndexValuePair5index": ["address", "address"],
+    "ritual_set_9QtPrivate14IndexValuePair5index": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QtPrivate14IndexValuePair4data": ["address", "address"],
+    "ritual_set_9QtPrivate14IndexValuePair4data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QtPrivate14IndexValuePair5flags": ["int", "address"],
+    "ritual_set_9QtPrivate14IndexValuePair5flags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9QtPrivate14IndexValuePair11hasChildren": ["bool", "address"],
+    "ritual_set_9QtPrivate14IndexValuePair11hasChildren": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9QtPrivate14IndexValuePair8children": ["address", "address"],
+    "ritual_set_9QtPrivate14IndexValuePair8children": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QtPrivate14IndexValuePair4size": ["address", "address"],
+    "ritual_set_9QtPrivate14IndexValuePair4size": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QtPrivate__IndexValuePair": ["address"],
+    "ritual_list_add_QtPrivate__IndexValuePair": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QtPrivate__IndexValuePair": ["long long", "address"],
+    "ritual_list_at_QtPrivate__IndexValuePair": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QtPrivate__IndexValuePair": ["nothing", "address"]
   }
 }

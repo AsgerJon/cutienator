@@ -30,6 +30,36 @@
     "ritual_take_QNativeGestureEvent": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_own_ZNK19QNativeGestureEvent5cloneEv": ["address", "address"]
+    "ritual_own_ZNK19QNativeGestureEvent5cloneEv": ["address", "address"],
+    "ritual_get_19QNativeGestureEvent12m_sequenceId": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_19QNativeGestureEvent12m_sequenceId": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_19QNativeGestureEvent7m_delta": ["address", "address"],
+    "ritual_set_19QNativeGestureEvent7m_delta": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QNativeGestureEvent11m_realValue": ["double", "address"],
+    "ritual_set_19QNativeGestureEvent11m_realValue": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QNativeGestureEvent13m_gestureType": ["int", "address"],
+    "ritual_set_19QNativeGestureEvent13m_gestureType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QNativeGestureEvent13m_fingerCount": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QNativeGestureEvent13m_fingerCount": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QNativeGestureEvent10m_reserved": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QNativeGestureEvent10m_reserved": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

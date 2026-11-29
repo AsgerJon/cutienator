@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class ProxyObjectData(CuteMixin, metaclass=MetaCute):
@@ -31,8 +35,8 @@ class ProxyObjectData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::Heap::ProxyObjectData yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QV4::Heap::ProxyObjectData yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,9 +100,60 @@ class ProxyObjectData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ProxyObjectData:
+    """
+    Gives a new QV4::Heap::ProxyObjectData made by Qt's copy constructor: a
+    C++ QV4::Heap::ProxyObjectData of its own, which Python owns, holding
+    what this one holds.
+    """
+    return ProxyObjectData(self)
+
+  def __deepcopy__(self, memo: dict) -> ProxyObjectData:
+    """As '__copy__': C++ copies a QV4::Heap::ProxyObjectData whole."""
+    return ProxyObjectData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::ProxyObjectData::ProxyObjectData()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-proxyobjectdata.html#ProxyObjectData
+    """
+    #  QV4::Heap::ProxyObjectData::ProxyObjectData()
+    self._noteCreation(ProxyObjectData, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap15ProxyObjectDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ProxyObjectData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::ProxyObjectData::ProxyObjectData(const
+    QV4::Heap::ProxyObjectData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-proxyobjectdata.html#ProxyObjectData
+
+    Parameters
+    ----------
+
+    other : ProxyObjectData
+      Passed on as a value: Qt reads the C++ QV4::Heap::ProxyObjectData,
+      which stays Python's own.
+    """
+    #  QV4::Heap::ProxyObjectData::ProxyObjectData(const
+    #      QV4::Heap::ProxyObjectData &other)
+    self._noteCreation(ProxyObjectData, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap15ProxyObjectDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::ProxyObjectData'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

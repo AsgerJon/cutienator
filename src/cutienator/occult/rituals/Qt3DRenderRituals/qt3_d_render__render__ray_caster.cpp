@@ -165,3 +165,140 @@ void ritual_drop_Qt3DRender_Render_RayCaster__Qt3DCore_QNodeIdVector(
     Qt3DCore::QNodeIdVector *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qnodeid.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QAbstractRayCasterPrivate::RayCasterType
+//      Qt3DRender::Render::RayCaster::m_type
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QAbstractRayCasterPrivate::RayCasterType ritual_get_10Qt3DRender6Render9RayCaster6m_type(
+    Qt3DRender::Render::RayCaster *self) {
+  return self->m_type;
+}
+
+//  writes the data member QAbstractRayCasterPrivate::RayCasterType
+//      Qt3DRender::Render::RayCaster::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render9RayCaster6m_type(
+    Qt3DRender::Render::RayCaster *self,
+    Qt3DRender::QAbstractRayCasterPrivate::RayCasterType value) {
+  self->m_type = value;
+}
+
+//  reads the data member QAbstractRayCaster::RunMode
+//      Qt3DRender::Render::RayCaster::m_runMode
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QAbstractRayCaster::RunMode ritual_get_10Qt3DRender6Render9RayCaster9m_runMode(
+    Qt3DRender::Render::RayCaster *self) {
+  return self->m_runMode;
+}
+
+//  writes the data member QAbstractRayCaster::RunMode
+//      Qt3DRender::Render::RayCaster::m_runMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render9RayCaster9m_runMode(
+    Qt3DRender::Render::RayCaster *self,
+    Qt3DRender::QAbstractRayCaster::RunMode value) {
+  self->m_runMode = value;
+}
+
+//  reads the data member QVector3D Qt3DRender::Render::RayCaster::m_origin
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_10Qt3DRender6Render9RayCaster8m_origin(
+    Qt3DRender::Render::RayCaster *self) {
+  return &self->m_origin;
+}
+
+//  writes the data member QVector3D Qt3DRender::Render::RayCaster::m_origin
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render9RayCaster8m_origin(
+    Qt3DRender::Render::RayCaster *self,
+    const QVector3D *value) {
+  self->m_origin = *value;
+}
+
+//  reads the data member QVector3D
+//      Qt3DRender::Render::RayCaster::m_direction
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_10Qt3DRender6Render9RayCaster11m_direction(
+    Qt3DRender::Render::RayCaster *self) {
+  return &self->m_direction;
+}
+
+//  writes the data member QVector3D
+//      Qt3DRender::Render::RayCaster::m_direction
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render9RayCaster11m_direction(
+    Qt3DRender::Render::RayCaster *self,
+    const QVector3D *value) {
+  self->m_direction = *value;
+}
+
+//  reads the data member float Qt3DRender::Render::RayCaster::m_length
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DRender6Render9RayCaster8m_length(
+    Qt3DRender::Render::RayCaster *self) {
+  return self->m_length;
+}
+
+//  writes the data member float Qt3DRender::Render::RayCaster::m_length
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render9RayCaster8m_length(
+    Qt3DRender::Render::RayCaster *self,
+    float value) {
+  self->m_length = value;
+}
+
+//  reads the data member QPoint Qt3DRender::Render::RayCaster::m_position
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_10Qt3DRender6Render9RayCaster10m_position(
+    Qt3DRender::Render::RayCaster *self) {
+  return &self->m_position;
+}
+
+//  writes the data member QPoint Qt3DRender::Render::RayCaster::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render9RayCaster10m_position(
+    Qt3DRender::Render::RayCaster *self,
+    const QPoint *value) {
+  self->m_position = *value;
+}
+
+//  reads the data member Qt3DCore::QNodeIdVector
+//      Qt3DRender::Render::RayCaster::m_layerIds
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_10Qt3DRender6Render9RayCaster10m_layerIds(
+    Qt3DRender::Render::RayCaster *self) {
+  return &self->m_layerIds;
+}
+
+//  writes the data member Qt3DCore::QNodeIdVector
+//      Qt3DRender::Render::RayCaster::m_layerIds
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render9RayCaster10m_layerIds(
+    Qt3DRender::Render::RayCaster *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_layerIds = *value;
+}
+
+//  reads the data member QAbstractRayCaster::FilterMode
+//      Qt3DRender::Render::RayCaster::m_filterMode
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QAbstractRayCaster::FilterMode ritual_get_10Qt3DRender6Render9RayCaster12m_filterMode(
+    Qt3DRender::Render::RayCaster *self) {
+  return self->m_filterMode;
+}
+
+//  writes the data member QAbstractRayCaster::FilterMode
+//      Qt3DRender::Render::RayCaster::m_filterMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render9RayCaster12m_filterMode(
+    Qt3DRender::Render::RayCaster *self,
+    Qt3DRender::QAbstractRayCaster::FilterMode value) {
+  self->m_filterMode = value;
+}

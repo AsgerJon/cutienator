@@ -275,3 +275,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13TcpServerImpl5closeEv(TcpServerImpl *self) {
   self->close();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QUrl TcpServerImpl::m_originalUrl
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_13TcpServerImpl13m_originalUrl(TcpServerImpl *self) {
+  return &self->m_originalUrl;
+}
+
+//  writes the data member QUrl TcpServerImpl::m_originalUrl
+extern "C" Q_DECL_EXPORT
+void ritual_set_13TcpServerImpl13m_originalUrl(
+    TcpServerImpl *self,
+    const QUrl *value) {
+  self->m_originalUrl = *value;
+}

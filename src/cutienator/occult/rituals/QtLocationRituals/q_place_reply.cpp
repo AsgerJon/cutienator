@@ -356,3 +356,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN11QPlaceReply5abortEv(QPlaceReply *self) {
   self->QPlaceReply::abort();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPlaceReplyPrivate * QPlaceReply::d_ptr
+extern "C" Q_DECL_EXPORT
+QPlaceReplyPrivate *ritual_get_11QPlaceReply5d_ptr(QPlaceReply *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QPlaceReplyPrivate * QPlaceReply::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QPlaceReply5d_ptr(
+    QPlaceReply *self,
+    QPlaceReplyPrivate *value) {
+  self->d_ptr = value;
+}

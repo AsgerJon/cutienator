@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import Qt, QAbstractListModel, QList, QMap, QStringList
@@ -50,13 +52,15 @@ class QListModel(QAbstractListModel):
   -----------
 
   Every function of Qt's QListModel that has a ritual and that Python can
-  call so far, 26 names in all: 'metaObject', 'view', 'clear', 'at',
+  call so far, 27 names in all: 'metaObject', 'view', 'clear', 'at',
   'insert', 'remove', 'take', 'move', 'rowCount', 'index', 'data', 'setData',
   'clearItemData', 'itemData', 'insertRows', 'removeRows', 'moveRows',
-  'flags', 'sort', 'ensureSorted', 'mimeTypes', 'mimeData', 'dropMimeData',
-  'supportedDropActions', 'supportedDragActions', 'internalMimeData'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  'flags', 'sort', 'ensureSorted', 'itemChanged', 'mimeTypes', 'mimeData',
+  'dropMimeData', 'supportedDropActions', 'supportedDragActions',
+  'internalMimeData'. None can be made from Python: one comes out of a
+  function of another class that gives one back. The data members of Qt's
+  QListModel that Python can read are attributes, 2 in all: 'items',
+  'cachedIndexes'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,8 +82,6 @@ class QListModel(QAbstractListModel):
     *>::iterator &begin, const QList<QListWidgetItem *>::iterator &end,
     Qt::SortOrder order, QListWidgetItem *item)': names
     'QList<QListWidgetItem *>::iterator', which has no cute class yet.
-  - Qt's 'void QListModel::itemChanged(QListWidgetItem *item, const
-    QList<int> &roles)': names 'QList<int>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -100,9 +102,8 @@ class QListModel(QAbstractListModel):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's QListModel that has no cute function yet, '__init__',
-    'itemChanged', 'itemGreaterThan', 'itemLessThan',
-    'sortedInsertionIterator', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'itemGreaterThan', 'itemLessThan', 'sortedInsertionIterator', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -127,12 +128,45 @@ class QListModel(QAbstractListModel):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QListModel, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  items = Field()
+  cachedIndexes = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @items.GET
+  def _getItems(self) -> QList[QListWidgetItem]:
+    """
+    Reads Qt's data member 'QList<QListWidgetItem *> QListModel::items' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QListModel. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<QListWidgetItem *> QListModel::items
+    address = self.uglySide.call('ritual_get_10QListModel5items')
+    from . import QListWidgetItem
+    return QList[QListWidgetItem]._cuteInside(address, self)
+
+  @cachedIndexes.GET
+  def _getCachedIndexes(self) -> QList[QModelIndex]:
+    """
+    Reads Qt's data member 'QModelIndexList QListModel::cachedIndexes' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QListModel. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QModelIndexList QListModel::cachedIndexes
+    address = self.uglySide.call('ritual_get_10QListModel13cachedIndexes')
+    from ..QtCore import QModelIndex
+    return QList[QModelIndex]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -495,6 +529,36 @@ class QListModel(QAbstractListModel):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @items.SET
+  def _setItems(self, value: QList[QListWidgetItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QListWidgetItem *> QListModel::items'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QListWidgetItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QListWidgetItem](value)
+    if not isinstance(value, QList[QListWidgetItem]):
+      raise TypeException('items', value, QList[QListWidgetItem])
+    #  writes the data member QList<QListWidgetItem *> QListModel::items
+    self.uglySide.call('ritual_set_10QListModel5items', self._valueOf(value))
+
+  @cachedIndexes.SET
+  def _setCachedIndexes(self, value: QList[QModelIndex]) -> None:
+    """
+    Writes Qt's data member 'QModelIndexList QListModel::cachedIndexes'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QModelIndex
+    if isinstance(value, (list, tuple)):
+      value = QList[QModelIndex](value)
+    if not isinstance(value, QList[QModelIndex]):
+      raise TypeException('cachedIndexes', value, QList[QModelIndex])
+    #  writes the data member QModelIndexList QListModel::cachedIndexes
+    self.uglySide.call(
+        'ritual_set_10QListModel13cachedIndexes', self._valueOf(value),
+    )
 
   @overload(QModelIndex, QVariant, int)
   def setData(self, index: QModelIndex, value: QVariant, role: int) -> bool:
@@ -901,6 +965,38 @@ class QListModel(QAbstractListModel):
         column, order.value, start, end,
     )
 
+  @overload(QListWidgetItem, QList[int])
+  @overload(NoneType, QList[int])
+  def itemChanged(
+      self,
+      item: Optional[QListWidgetItem],
+      roles: QList[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QListModel::itemChanged(QListWidgetItem *item, const
+    QList<int> &roles)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlistmodel.html#itemChanged
+
+    Parameters
+    ----------
+
+    item : Optional[QListWidgetItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    roles : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QListModel::itemChanged(QListWidgetItem *item, const QList<int>
+    #      &roles)
+    self.uglySide.call(
+        'ritual_ZN10QListModel11itemChangedEP15QListWidgetItemRK5QListIiE',
+        self._addressOf(item), self._valueOf(roles),
+    )
+
   @overload(QMimeData, Qt.DropAction, int, int, QModelIndex)
   @overload(NoneType, Qt.DropAction, int, int, QModelIndex)
   def dropMimeData(
@@ -951,17 +1047,6 @@ class QListModel(QAbstractListModel):
         self._addressOf(data), action.value, row, column,
         self._valueOf(parent),
     )
-
-  @staticmethod
-  def itemChanged(*__, **_) -> Never:
-    """
-    Qt's 'void QListModel::itemChanged(QListWidgetItem *item, const
-    QList<int> &roles)': names 'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QListModel.itemChanged' has no cute function yet. Qt's 'void "
-        "QListModel::itemChanged(QListWidgetItem *item, const QList<int> "
-        "&roles)': names 'QList<int>', which has no cute class yet.")
 
   @staticmethod
   def itemGreaterThan(*__, **_) -> Never:

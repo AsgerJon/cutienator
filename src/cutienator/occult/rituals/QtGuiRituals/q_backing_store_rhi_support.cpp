@@ -97,3 +97,100 @@ QRhi *ritual_ZNK23QBackingStoreRhiSupport3rhiEv(
     const QBackingStoreRhiSupport *self) {
   return self->rhi();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QBackingStoreRhiSupport::QBackingStoreRhiSupport()
+extern "C" Q_DECL_EXPORT
+QBackingStoreRhiSupport *ritual_ZN23QBackingStoreRhiSupportC1Ev() {
+  return new QBackingStoreRhiSupport();
+}
+
+//  QBackingStoreRhiSupport::QBackingStoreRhiSupport(const
+//      QBackingStoreRhiSupport &other)
+extern "C" Q_DECL_EXPORT
+QBackingStoreRhiSupport *ritual_ZN23QBackingStoreRhiSupportC1ERKS_(
+    const QBackingStoreRhiSupport *other) {
+  return new QBackingStoreRhiSupport(*other);
+}
+
+//  reads the data member QSurfaceFormat QBackingStoreRhiSupport::m_format
+extern "C" Q_DECL_EXPORT
+QSurfaceFormat *ritual_get_23QBackingStoreRhiSupport8m_format(
+    QBackingStoreRhiSupport *self) {
+  return &self->m_format;
+}
+
+//  writes the data member QSurfaceFormat QBackingStoreRhiSupport::m_format
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QBackingStoreRhiSupport8m_format(
+    QBackingStoreRhiSupport *self,
+    const QSurfaceFormat *value) {
+  self->m_format = *value;
+}
+
+//  reads the data member QWindow * QBackingStoreRhiSupport::m_window
+extern "C" Q_DECL_EXPORT
+QWindow *ritual_get_23QBackingStoreRhiSupport8m_window(
+    QBackingStoreRhiSupport *self) {
+  return self->m_window;
+}
+
+//  writes the data member QWindow * QBackingStoreRhiSupport::m_window
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QBackingStoreRhiSupport8m_window(
+    QBackingStoreRhiSupport *self,
+    QWindow *value) {
+  self->m_window = value;
+}
+
+//  reads the data member QPlatformBackingStoreRhiConfig
+//      QBackingStoreRhiSupport::m_config
+extern "C" Q_DECL_EXPORT
+QPlatformBackingStoreRhiConfig *ritual_get_23QBackingStoreRhiSupport8m_config(
+    QBackingStoreRhiSupport *self) {
+  return &self->m_config;
+}
+
+//  writes the data member QPlatformBackingStoreRhiConfig
+//      QBackingStoreRhiSupport::m_config
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QBackingStoreRhiSupport8m_config(
+    QBackingStoreRhiSupport *self,
+    const QPlatformBackingStoreRhiConfig *value) {
+  self->m_config = *value;
+}
+
+//  reads the data member QRhi * QBackingStoreRhiSupport::m_rhi
+extern "C" Q_DECL_EXPORT
+QRhi *ritual_get_23QBackingStoreRhiSupport5m_rhi(
+    QBackingStoreRhiSupport *self) {
+  return self->m_rhi;
+}
+
+//  writes the data member QRhi * QBackingStoreRhiSupport::m_rhi
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QBackingStoreRhiSupport5m_rhi(
+    QBackingStoreRhiSupport *self,
+    QRhi *value) {
+  self->m_rhi = value;
+}
+
+//  reads the data member QOffscreenSurface *
+//      QBackingStoreRhiSupport::m_openGLFallbackSurface
+extern "C" Q_DECL_EXPORT
+QOffscreenSurface *ritual_get_23QBackingStoreRhiSupport23m_openGLFallbackSurface(
+    QBackingStoreRhiSupport *self) {
+  return self->m_openGLFallbackSurface;
+}
+
+//  writes the data member QOffscreenSurface *
+//      QBackingStoreRhiSupport::m_openGLFallbackSurface
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QBackingStoreRhiSupport23m_openGLFallbackSurface(
+    QBackingStoreRhiSupport *self,
+    QOffscreenSurface *value) {
+  self->m_openGLFallbackSurface = value;
+}

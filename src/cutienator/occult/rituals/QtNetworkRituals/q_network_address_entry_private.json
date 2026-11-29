@@ -5,6 +5,50 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN27QNetworkAddressEntryPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN27QNetworkAddressEntryPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN27QNetworkAddressEntryPrivateC1Ev": ["address"],
+    "ritual_ZN27QNetworkAddressEntryPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_27QNetworkAddressEntryPrivate7address": [
+      "address", "address"
+    ],
+    "ritual_set_27QNetworkAddressEntryPrivate7address": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QNetworkAddressEntryPrivate9broadcast": [
+      "address", "address"
+    ],
+    "ritual_set_27QNetworkAddressEntryPrivate9broadcast": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QNetworkAddressEntryPrivate17preferredLifetime": [
+      "address", "address"
+    ],
+    "ritual_set_27QNetworkAddressEntryPrivate17preferredLifetime": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QNetworkAddressEntryPrivate16validityLifetime": [
+      "address", "address"
+    ],
+    "ritual_set_27QNetworkAddressEntryPrivate16validityLifetime": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QNetworkAddressEntryPrivate7netmask": [
+      "address", "address"
+    ],
+    "ritual_set_27QNetworkAddressEntryPrivate7netmask": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QNetworkAddressEntryPrivate13lifetimeKnown": [
+      "bool", "address"
+    ],
+    "ritual_set_27QNetworkAddressEntryPrivate13lifetimeKnown": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QNetworkAddressEntryPrivate14dnsEligibility": [
+      "signed char", "address"
+    ],
+    "ritual_set_27QNetworkAddressEntryPrivate14dnsEligibility": [
+      "nothing", "address", "signed char"
+    ]
   }
 }

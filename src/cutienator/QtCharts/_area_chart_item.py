@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -68,7 +70,12 @@ class AreaChartItem(ChartItem):
   'mouseDoubleClickEvent', 'clicked', 'hovered', 'pressed', 'released',
   'doubleClicked', 'handleUpdated', 'handleDomainUpdated',
   'fixEdgeSeriesDomain'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's AreaChartItem that Python can read are
+  attributes, 16 in all: 'm_series', 'm_upper', 'm_lower', 'm_path',
+  'm_rect', 'm_linePen', 'm_pointPen', 'm_brush', 'm_pointsVisible',
+  'm_pointLabelsVisible', 'm_pointLabelsFormat', 'm_pointLabelsFont',
+  'm_pointLabelsColor', 'm_pointLabelsClipping', 'm_lastMousePos',
+  'm_mousePressed'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -172,12 +179,212 @@ class AreaChartItem(ChartItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's AreaChartItem, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_series = Field()
+  m_upper = Field()
+  m_lower = Field()
+  m_path = Field()
+  m_rect = Field()
+  m_linePen = Field()
+  m_pointPen = Field()
+  m_brush = Field()
+  m_pointsVisible = Field()
+  m_pointLabelsVisible = Field()
+  m_pointLabelsFormat = Field()
+  m_pointLabelsFont = Field()
+  m_pointLabelsColor = Field()
+  m_pointLabelsClipping = Field()
+  m_lastMousePos = Field()
+  m_mousePressed = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_series.GET
+  def _getM_series(self) -> Optional[QAreaSeries]:
+    """
+    Reads Qt's data member 'QAreaSeries * AreaChartItem::m_series'.
+    """
+    #  reads the data member QAreaSeries * AreaChartItem::m_series
+    address = self.uglySide.call('ritual_get_13AreaChartItem8m_series')
+    from . import QAreaSeries
+    return QAreaSeries._cuteAt(address)
+
+  @m_upper.GET
+  def _getM_upper(self) -> Optional[LineChartItem]:
+    """
+    Reads Qt's data member 'LineChartItem * AreaChartItem::m_upper'.
+    """
+    #  reads the data member LineChartItem * AreaChartItem::m_upper
+    address = self.uglySide.call('ritual_get_13AreaChartItem7m_upper')
+    from . import LineChartItem
+    return LineChartItem._cuteAt(address)
+
+  @m_lower.GET
+  def _getM_lower(self) -> Optional[LineChartItem]:
+    """
+    Reads Qt's data member 'LineChartItem * AreaChartItem::m_lower'.
+    """
+    #  reads the data member LineChartItem * AreaChartItem::m_lower
+    address = self.uglySide.call('ritual_get_13AreaChartItem7m_lower')
+    from . import LineChartItem
+    return LineChartItem._cuteAt(address)
+
+  @m_path.GET
+  def _getM_path(self) -> QPainterPath:
+    """
+    Reads Qt's data member 'QPainterPath AreaChartItem::m_path' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this AreaChartItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPainterPath AreaChartItem::m_path
+    address = self.uglySide.call('ritual_get_13AreaChartItem6m_path')
+    from ..QtGui import QPainterPath
+    return QPainterPath._cuteInside(address, self)
+
+  @m_rect.GET
+  def _getM_rect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF AreaChartItem::m_rect' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this AreaChartItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF AreaChartItem::m_rect
+    address = self.uglySide.call('ritual_get_13AreaChartItem6m_rect')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_linePen.GET
+  def _getM_linePen(self) -> QPen:
+    """
+    Reads Qt's data member 'QPen AreaChartItem::m_linePen' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this AreaChartItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPen AreaChartItem::m_linePen
+    address = self.uglySide.call('ritual_get_13AreaChartItem9m_linePen')
+    from ..QtGui import QPen
+    return QPen._cuteInside(address, self)
+
+  @m_pointPen.GET
+  def _getM_pointPen(self) -> QPen:
+    """
+    Reads Qt's data member 'QPen AreaChartItem::m_pointPen' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this AreaChartItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPen AreaChartItem::m_pointPen
+    address = self.uglySide.call('ritual_get_13AreaChartItem10m_pointPen')
+    from ..QtGui import QPen
+    return QPen._cuteInside(address, self)
+
+  @m_brush.GET
+  def _getM_brush(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush AreaChartItem::m_brush' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this AreaChartItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QBrush AreaChartItem::m_brush
+    address = self.uglySide.call('ritual_get_13AreaChartItem7m_brush')
+    from ..QtGui import QBrush
+    return QBrush._cuteInside(address, self)
+
+  @m_pointsVisible.GET
+  def _getM_pointsVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool AreaChartItem::m_pointsVisible'.
+    """
+    #  reads the data member bool AreaChartItem::m_pointsVisible
+    return self.uglySide.call('ritual_get_13AreaChartItem15m_pointsVisible')
+
+  @m_pointLabelsVisible.GET
+  def _getM_pointLabelsVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool AreaChartItem::m_pointLabelsVisible'.
+    """
+    #  reads the data member bool AreaChartItem::m_pointLabelsVisible
+    return self.uglySide.call(
+        'ritual_get_13AreaChartItem20m_pointLabelsVisible',
+    )
+
+  @m_pointLabelsFormat.GET
+  def _getM_pointLabelsFormat(self) -> str:
+    """
+    Reads Qt's data member 'QString AreaChartItem::m_pointLabelsFormat'.
+    """
+    #  reads the data member QString AreaChartItem::m_pointLabelsFormat
+    return self.uglySide.call(
+        'ritual_get_13AreaChartItem19m_pointLabelsFormat',
+    )
+
+  @m_pointLabelsFont.GET
+  def _getM_pointLabelsFont(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont AreaChartItem::m_pointLabelsFont' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this AreaChartItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QFont AreaChartItem::m_pointLabelsFont
+    address = self.uglySide.call(
+        'ritual_get_13AreaChartItem17m_pointLabelsFont',
+    )
+    from ..QtGui import QFont
+    return QFont._cuteInside(address, self)
+
+  @m_pointLabelsColor.GET
+  def _getM_pointLabelsColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor AreaChartItem::m_pointLabelsColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this AreaChartItem. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QColor AreaChartItem::m_pointLabelsColor
+    address = self.uglySide.call(
+        'ritual_get_13AreaChartItem18m_pointLabelsColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_pointLabelsClipping.GET
+  def _getM_pointLabelsClipping(self) -> bool:
+    """
+    Reads Qt's data member 'bool AreaChartItem::m_pointLabelsClipping'.
+    """
+    #  reads the data member bool AreaChartItem::m_pointLabelsClipping
+    return self.uglySide.call(
+        'ritual_get_13AreaChartItem21m_pointLabelsClipping',
+    )
+
+  @m_lastMousePos.GET
+  def _getM_lastMousePos(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF AreaChartItem::m_lastMousePos' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this AreaChartItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPointF AreaChartItem::m_lastMousePos
+    address = self.uglySide.call(
+        'ritual_get_13AreaChartItem14m_lastMousePos',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_mousePressed.GET
+  def _getM_mousePressed(self) -> bool:
+    """
+    Reads Qt's data member 'bool AreaChartItem::m_mousePressed'.
+    """
+    #  reads the data member bool AreaChartItem::m_mousePressed
+    return self.uglySide.call('ritual_get_13AreaChartItem14m_mousePressed')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -298,6 +505,224 @@ class AreaChartItem(ChartItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_series.SET
+  def _setM_series(self, value: QAreaSeries) -> None:
+    """
+    Writes Qt's data member 'QAreaSeries * AreaChartItem::m_series'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAreaSeries
+    if not isinstance(value, (QAreaSeries, NoneType)):
+      raise TypeException('m_series', value, QAreaSeries, NoneType)
+    #  writes the data member QAreaSeries * AreaChartItem::m_series
+    self.uglySide.call(
+        'ritual_set_13AreaChartItem8m_series', self._addressOf(value),
+    )
+
+  @m_upper.SET
+  def _setM_upper(self, value: LineChartItem) -> None:
+    """
+    Writes Qt's data member 'LineChartItem * AreaChartItem::m_upper'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import LineChartItem
+    if not isinstance(value, (LineChartItem, NoneType)):
+      raise TypeException('m_upper', value, LineChartItem, NoneType)
+    #  writes the data member LineChartItem * AreaChartItem::m_upper
+    self.uglySide.call(
+        'ritual_set_13AreaChartItem7m_upper', self._addressOf(value),
+    )
+
+  @m_lower.SET
+  def _setM_lower(self, value: LineChartItem) -> None:
+    """
+    Writes Qt's data member 'LineChartItem * AreaChartItem::m_lower'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import LineChartItem
+    if not isinstance(value, (LineChartItem, NoneType)):
+      raise TypeException('m_lower', value, LineChartItem, NoneType)
+    #  writes the data member LineChartItem * AreaChartItem::m_lower
+    self.uglySide.call(
+        'ritual_set_13AreaChartItem7m_lower', self._addressOf(value),
+    )
+
+  @m_path.SET
+  def _setM_path(self, value: QPainterPath) -> None:
+    """
+    Writes Qt's data member 'QPainterPath AreaChartItem::m_path'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPainterPath
+    if not isinstance(value, QPainterPath):
+      raise TypeException('m_path', value, QPainterPath)
+    #  writes the data member QPainterPath AreaChartItem::m_path
+    self.uglySide.call(
+        'ritual_set_13AreaChartItem6m_path', self._valueOf(value),
+    )
+
+  @m_rect.SET
+  def _setM_rect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF AreaChartItem::m_rect'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_rect', value, QRectF)
+    #  writes the data member QRectF AreaChartItem::m_rect
+    self.uglySide.call(
+        'ritual_set_13AreaChartItem6m_rect', self._valueOf(value),
+    )
+
+  @m_linePen.SET
+  def _setM_linePen(self, value: QPen) -> None:
+    """
+    Writes Qt's data member 'QPen AreaChartItem::m_linePen'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPen
+    if not isinstance(value, QPen):
+      raise TypeException('m_linePen', value, QPen)
+    #  writes the data member QPen AreaChartItem::m_linePen
+    self.uglySide.call(
+        'ritual_set_13AreaChartItem9m_linePen', self._valueOf(value),
+    )
+
+  @m_pointPen.SET
+  def _setM_pointPen(self, value: QPen) -> None:
+    """
+    Writes Qt's data member 'QPen AreaChartItem::m_pointPen'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPen
+    if not isinstance(value, QPen):
+      raise TypeException('m_pointPen', value, QPen)
+    #  writes the data member QPen AreaChartItem::m_pointPen
+    self.uglySide.call(
+        'ritual_set_13AreaChartItem10m_pointPen', self._valueOf(value),
+    )
+
+  @m_brush.SET
+  def _setM_brush(self, value: QBrush) -> None:
+    """
+    Writes Qt's data member 'QBrush AreaChartItem::m_brush'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QBrush
+    if not isinstance(value, QBrush):
+      raise TypeException('m_brush', value, QBrush)
+    #  writes the data member QBrush AreaChartItem::m_brush
+    self.uglySide.call(
+        'ritual_set_13AreaChartItem7m_brush', self._valueOf(value),
+    )
+
+  @m_pointsVisible.SET
+  def _setM_pointsVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool AreaChartItem::m_pointsVisible'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pointsVisible', value, bool)
+    #  writes the data member bool AreaChartItem::m_pointsVisible
+    self.uglySide.call('ritual_set_13AreaChartItem15m_pointsVisible', value)
+
+  @m_pointLabelsVisible.SET
+  def _setM_pointLabelsVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool AreaChartItem::m_pointLabelsVisible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pointLabelsVisible', value, bool)
+    #  writes the data member bool AreaChartItem::m_pointLabelsVisible
+    self.uglySide.call(
+        'ritual_set_13AreaChartItem20m_pointLabelsVisible', value,
+    )
+
+  @m_pointLabelsFormat.SET
+  def _setM_pointLabelsFormat(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString AreaChartItem::m_pointLabelsFormat'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_pointLabelsFormat', value, str)
+    #  writes the data member QString AreaChartItem::m_pointLabelsFormat
+    self.uglySide.call(
+        'ritual_set_13AreaChartItem19m_pointLabelsFormat', value,
+    )
+
+  @m_pointLabelsFont.SET
+  def _setM_pointLabelsFont(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont AreaChartItem::m_pointLabelsFont'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('m_pointLabelsFont', value, QFont)
+    #  writes the data member QFont AreaChartItem::m_pointLabelsFont
+    self.uglySide.call(
+        'ritual_set_13AreaChartItem17m_pointLabelsFont',
+        self._valueOf(value),
+    )
+
+  @m_pointLabelsColor.SET
+  def _setM_pointLabelsColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor AreaChartItem::m_pointLabelsColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_pointLabelsColor', value, QColor)
+    #  writes the data member QColor AreaChartItem::m_pointLabelsColor
+    self.uglySide.call(
+        'ritual_set_13AreaChartItem18m_pointLabelsColor',
+        self._valueOf(value),
+    )
+
+  @m_pointLabelsClipping.SET
+  def _setM_pointLabelsClipping(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool AreaChartItem::m_pointLabelsClipping'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pointLabelsClipping', value, bool)
+    #  writes the data member bool AreaChartItem::m_pointLabelsClipping
+    self.uglySide.call(
+        'ritual_set_13AreaChartItem21m_pointLabelsClipping', value,
+    )
+
+  @m_lastMousePos.SET
+  def _setM_lastMousePos(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF AreaChartItem::m_lastMousePos'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_lastMousePos', value, QPointF)
+    #  writes the data member QPointF AreaChartItem::m_lastMousePos
+    self.uglySide.call(
+        'ritual_set_13AreaChartItem14m_lastMousePos',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_mousePressed.SET
+  def _setM_mousePressed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool AreaChartItem::m_mousePressed'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_mousePressed', value, bool)
+    #  writes the data member bool AreaChartItem::m_mousePressed
+    self.uglySide.call('ritual_set_13AreaChartItem14m_mousePressed', value)
 
   @overload(ChartPresenter)
   @overload(NoneType)

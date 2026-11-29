@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtQuick import QQuickShaderEffect
@@ -58,7 +60,14 @@ class AxisGrid(QQuickShaderEffect):
   'horizontalSubGridScaleChanged', 'verticalLogarithmicChanged',
   'horizontalLogarithmicChanged', 'verticalBaseChanged',
   'horizontalBaseChanged'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  AxisGrid that Python can read are attributes, 18 in all: 'm_smoothing',
+  'm_iResolution', 'm_origo', 'm_gridVisibility', 'm_gridWidth',
+  'm_gridHeight', 'm_gridMovement', 'm_subGridColor', 'm_gridColor',
+  'm_plotAreaBackgroundColor', 'm_subGridLineWidth', 'm_gridLineWidth',
+  'm_verticalSubGridScale', 'm_horizontalSubGridScale',
+  'm_isVerticalLogarithmic', 'm_isHorizontalLogarithmic', 'm_verticalBase',
+  'm_horizontalBase'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -120,12 +129,212 @@ class AxisGrid(QQuickShaderEffect):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's AxisGrid, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_smoothing = Field()
+  m_iResolution = Field()
+  m_origo = Field()
+  m_gridVisibility = Field()
+  m_gridWidth = Field()
+  m_gridHeight = Field()
+  m_gridMovement = Field()
+  m_subGridColor = Field()
+  m_gridColor = Field()
+  m_plotAreaBackgroundColor = Field()
+  m_subGridLineWidth = Field()
+  m_gridLineWidth = Field()
+  m_verticalSubGridScale = Field()
+  m_horizontalSubGridScale = Field()
+  m_isVerticalLogarithmic = Field()
+  m_isHorizontalLogarithmic = Field()
+  m_verticalBase = Field()
+  m_horizontalBase = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_smoothing.GET
+  def _getM_smoothing(self) -> float:
+    """
+    Reads Qt's data member 'qreal AxisGrid::m_smoothing'.
+    """
+    #  reads the data member qreal AxisGrid::m_smoothing
+    return self.uglySide.call('ritual_get_8AxisGrid11m_smoothing')
+
+  @m_iResolution.GET
+  def _getM_iResolution(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D AxisGrid::m_iResolution' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this AxisGrid. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D AxisGrid::m_iResolution
+    address = self.uglySide.call('ritual_get_8AxisGrid13m_iResolution')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_origo.GET
+  def _getM_origo(self) -> int:
+    """
+    Reads Qt's data member 'int AxisGrid::m_origo'.
+    """
+    #  reads the data member int AxisGrid::m_origo
+    return self.uglySide.call('ritual_get_8AxisGrid7m_origo')
+
+  @m_gridVisibility.GET
+  def _getM_gridVisibility(self) -> QVector4D:
+    """
+    Reads Qt's data member 'QVector4D AxisGrid::m_gridVisibility' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this AxisGrid. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector4D AxisGrid::m_gridVisibility
+    address = self.uglySide.call('ritual_get_8AxisGrid16m_gridVisibility')
+    from ..QtGui import QVector4D
+    return QVector4D._cuteInside(address, self)
+
+  @m_gridWidth.GET
+  def _getM_gridWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal AxisGrid::m_gridWidth'.
+    """
+    #  reads the data member qreal AxisGrid::m_gridWidth
+    return self.uglySide.call('ritual_get_8AxisGrid11m_gridWidth')
+
+  @m_gridHeight.GET
+  def _getM_gridHeight(self) -> float:
+    """
+    Reads Qt's data member 'qreal AxisGrid::m_gridHeight'.
+    """
+    #  reads the data member qreal AxisGrid::m_gridHeight
+    return self.uglySide.call('ritual_get_8AxisGrid12m_gridHeight')
+
+  @m_gridMovement.GET
+  def _getM_gridMovement(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF AxisGrid::m_gridMovement' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this AxisGrid. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPointF AxisGrid::m_gridMovement
+    address = self.uglySide.call('ritual_get_8AxisGrid14m_gridMovement')
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_subGridColor.GET
+  def _getM_subGridColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor AxisGrid::m_subGridColor' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this AxisGrid. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor AxisGrid::m_subGridColor
+    address = self.uglySide.call('ritual_get_8AxisGrid14m_subGridColor')
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_gridColor.GET
+  def _getM_gridColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor AxisGrid::m_gridColor' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this AxisGrid. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor AxisGrid::m_gridColor
+    address = self.uglySide.call('ritual_get_8AxisGrid11m_gridColor')
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_plotAreaBackgroundColor.GET
+  def _getM_plotAreaBackgroundColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor AxisGrid::m_plotAreaBackgroundColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this AxisGrid. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColor AxisGrid::m_plotAreaBackgroundColor
+    address = self.uglySide.call(
+        'ritual_get_8AxisGrid25m_plotAreaBackgroundColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_subGridLineWidth.GET
+  def _getM_subGridLineWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal AxisGrid::m_subGridLineWidth'.
+    """
+    #  reads the data member qreal AxisGrid::m_subGridLineWidth
+    return self.uglySide.call('ritual_get_8AxisGrid18m_subGridLineWidth')
+
+  @m_gridLineWidth.GET
+  def _getM_gridLineWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal AxisGrid::m_gridLineWidth'.
+    """
+    #  reads the data member qreal AxisGrid::m_gridLineWidth
+    return self.uglySide.call('ritual_get_8AxisGrid15m_gridLineWidth')
+
+  @m_verticalSubGridScale.GET
+  def _getM_verticalSubGridScale(self) -> float:
+    """
+    Reads Qt's data member 'qreal AxisGrid::m_verticalSubGridScale'.
+    """
+    #  reads the data member qreal AxisGrid::m_verticalSubGridScale
+    return self.uglySide.call('ritual_get_8AxisGrid22m_verticalSubGridScale')
+
+  @m_horizontalSubGridScale.GET
+  def _getM_horizontalSubGridScale(self) -> float:
+    """
+    Reads Qt's data member 'qreal AxisGrid::m_horizontalSubGridScale'.
+    """
+    #  reads the data member qreal AxisGrid::m_horizontalSubGridScale
+    return self.uglySide.call(
+        'ritual_get_8AxisGrid24m_horizontalSubGridScale',
+    )
+
+  @m_isVerticalLogarithmic.GET
+  def _getM_isVerticalLogarithmic(self) -> bool:
+    """
+    Reads Qt's data member 'bool AxisGrid::m_isVerticalLogarithmic'.
+    """
+    #  reads the data member bool AxisGrid::m_isVerticalLogarithmic
+    return self.uglySide.call(
+        'ritual_get_8AxisGrid23m_isVerticalLogarithmic',
+    )
+
+  @m_isHorizontalLogarithmic.GET
+  def _getM_isHorizontalLogarithmic(self) -> bool:
+    """
+    Reads Qt's data member 'bool AxisGrid::m_isHorizontalLogarithmic'.
+    """
+    #  reads the data member bool AxisGrid::m_isHorizontalLogarithmic
+    return self.uglySide.call(
+        'ritual_get_8AxisGrid25m_isHorizontalLogarithmic',
+    )
+
+  @m_verticalBase.GET
+  def _getM_verticalBase(self) -> float:
+    """
+    Reads Qt's data member 'qreal AxisGrid::m_verticalBase'.
+    """
+    #  reads the data member qreal AxisGrid::m_verticalBase
+    return self.uglySide.call('ritual_get_8AxisGrid14m_verticalBase')
+
+  @m_horizontalBase.GET
+  def _getM_horizontalBase(self) -> float:
+    """
+    Reads Qt's data member 'qreal AxisGrid::m_horizontalBase'.
+    """
+    #  reads the data member qreal AxisGrid::m_horizontalBase
+    return self.uglySide.call('ritual_get_8AxisGrid16m_horizontalBase')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -368,6 +577,230 @@ class AxisGrid(QQuickShaderEffect):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_smoothing.SET
+  def _setM_smoothing(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AxisGrid::m_smoothing'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_smoothing', value, int, float)
+    #  writes the data member qreal AxisGrid::m_smoothing
+    self.uglySide.call('ritual_set_8AxisGrid11m_smoothing', value)
+
+  @m_iResolution.SET
+  def _setM_iResolution(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D AxisGrid::m_iResolution'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_iResolution', value, QVector3D)
+    #  writes the data member QVector3D AxisGrid::m_iResolution
+    self.uglySide.call(
+        'ritual_set_8AxisGrid13m_iResolution', self._valueOf(value),
+    )
+
+  @m_origo.SET
+  def _setM_origo(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int AxisGrid::m_origo'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_origo', value, int)
+    #  writes the data member int AxisGrid::m_origo
+    self.uglySide.call('ritual_set_8AxisGrid7m_origo', value)
+
+  @m_gridVisibility.SET
+  def _setM_gridVisibility(self, value: QVector4D) -> None:
+    """
+    Writes Qt's data member 'QVector4D AxisGrid::m_gridVisibility'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector4D
+    if not isinstance(value, QVector4D):
+      raise TypeException('m_gridVisibility', value, QVector4D)
+    #  writes the data member QVector4D AxisGrid::m_gridVisibility
+    self.uglySide.call(
+        'ritual_set_8AxisGrid16m_gridVisibility', self._valueOf(value),
+    )
+
+  @m_gridWidth.SET
+  def _setM_gridWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AxisGrid::m_gridWidth'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_gridWidth', value, int, float)
+    #  writes the data member qreal AxisGrid::m_gridWidth
+    self.uglySide.call('ritual_set_8AxisGrid11m_gridWidth', value)
+
+  @m_gridHeight.SET
+  def _setM_gridHeight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AxisGrid::m_gridHeight'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_gridHeight', value, int, float)
+    #  writes the data member qreal AxisGrid::m_gridHeight
+    self.uglySide.call('ritual_set_8AxisGrid12m_gridHeight', value)
+
+  @m_gridMovement.SET
+  def _setM_gridMovement(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF AxisGrid::m_gridMovement'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_gridMovement', value, QPointF)
+    #  writes the data member QPointF AxisGrid::m_gridMovement
+    self.uglySide.call(
+        'ritual_set_8AxisGrid14m_gridMovement',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_subGridColor.SET
+  def _setM_subGridColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor AxisGrid::m_subGridColor'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_subGridColor', value, QColor)
+    #  writes the data member QColor AxisGrid::m_subGridColor
+    self.uglySide.call(
+        'ritual_set_8AxisGrid14m_subGridColor', self._valueOf(value),
+    )
+
+  @m_gridColor.SET
+  def _setM_gridColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor AxisGrid::m_gridColor'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_gridColor', value, QColor)
+    #  writes the data member QColor AxisGrid::m_gridColor
+    self.uglySide.call(
+        'ritual_set_8AxisGrid11m_gridColor', self._valueOf(value),
+    )
+
+  @m_plotAreaBackgroundColor.SET
+  def _setM_plotAreaBackgroundColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor AxisGrid::m_plotAreaBackgroundColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_plotAreaBackgroundColor', value, QColor)
+    #  writes the data member QColor AxisGrid::m_plotAreaBackgroundColor
+    self.uglySide.call(
+        'ritual_set_8AxisGrid25m_plotAreaBackgroundColor',
+        self._valueOf(value),
+    )
+
+  @m_subGridLineWidth.SET
+  def _setM_subGridLineWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AxisGrid::m_subGridLineWidth'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_subGridLineWidth', value, int, float)
+    #  writes the data member qreal AxisGrid::m_subGridLineWidth
+    self.uglySide.call('ritual_set_8AxisGrid18m_subGridLineWidth', value)
+
+  @m_gridLineWidth.SET
+  def _setM_gridLineWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AxisGrid::m_gridLineWidth'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_gridLineWidth', value, int, float)
+    #  writes the data member qreal AxisGrid::m_gridLineWidth
+    self.uglySide.call('ritual_set_8AxisGrid15m_gridLineWidth', value)
+
+  @m_verticalSubGridScale.SET
+  def _setM_verticalSubGridScale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AxisGrid::m_verticalSubGridScale'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_verticalSubGridScale', value, int, float)
+    #  writes the data member qreal AxisGrid::m_verticalSubGridScale
+    self.uglySide.call('ritual_set_8AxisGrid22m_verticalSubGridScale', value)
+
+  @m_horizontalSubGridScale.SET
+  def _setM_horizontalSubGridScale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AxisGrid::m_horizontalSubGridScale'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_horizontalSubGridScale', value, int, float)
+    #  writes the data member qreal AxisGrid::m_horizontalSubGridScale
+    self.uglySide.call(
+        'ritual_set_8AxisGrid24m_horizontalSubGridScale', value,
+    )
+
+  @m_isVerticalLogarithmic.SET
+  def _setM_isVerticalLogarithmic(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool AxisGrid::m_isVerticalLogarithmic'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isVerticalLogarithmic', value, bool)
+    #  writes the data member bool AxisGrid::m_isVerticalLogarithmic
+    self.uglySide.call(
+        'ritual_set_8AxisGrid23m_isVerticalLogarithmic', value,
+    )
+
+  @m_isHorizontalLogarithmic.SET
+  def _setM_isHorizontalLogarithmic(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool AxisGrid::m_isHorizontalLogarithmic'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isHorizontalLogarithmic', value, bool)
+    #  writes the data member bool AxisGrid::m_isHorizontalLogarithmic
+    self.uglySide.call(
+        'ritual_set_8AxisGrid25m_isHorizontalLogarithmic', value,
+    )
+
+  @m_verticalBase.SET
+  def _setM_verticalBase(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AxisGrid::m_verticalBase'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_verticalBase', value, int, float)
+    #  writes the data member qreal AxisGrid::m_verticalBase
+    self.uglySide.call('ritual_set_8AxisGrid14m_verticalBase', value)
+
+  @m_horizontalBase.SET
+  def _setM_horizontalBase(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AxisGrid::m_horizontalBase'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_horizontalBase', value, int, float)
+    #  writes the data member qreal AxisGrid::m_horizontalBase
+    self.uglySide.call('ritual_set_8AxisGrid16m_horizontalBase', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

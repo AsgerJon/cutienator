@@ -52,6 +52,7 @@
     "ritual_ZNK19QBoxPlotModelMapper6d_funcEv": ["address", "address"],
     "ritual_take_QBoxPlotModelMapper": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_get_19QBoxPlotModelMapper5d_ptr": ["address", "address"]
   }
 }

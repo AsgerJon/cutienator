@@ -20,3 +20,78 @@ void ritual_ZN23QXmlStreamReaderPrivate19NotationDeclarationD1Ev(
 
 #endif  // QT_CONFIG(xmlstreamreader)
 #endif  // QT_CONFIG(xmlstream)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+
+//  QXmlStreamReaderPrivate::NotationDeclaration::NotationDeclaration()
+extern "C" Q_DECL_EXPORT
+QXmlStreamReaderPrivate::NotationDeclaration *ritual_ZN23QXmlStreamReaderPrivate19NotationDeclarationC1Ev() {
+  return new QXmlStreamReaderPrivate::NotationDeclaration();
+}
+
+//  QXmlStreamReaderPrivate::NotationDeclaration::NotationDeclaration(const
+//      QXmlStreamReaderPrivate::NotationDeclaration &other)
+extern "C" Q_DECL_EXPORT
+QXmlStreamReaderPrivate::NotationDeclaration *ritual_ZN23QXmlStreamReaderPrivate19NotationDeclarationC1ERKS0_(
+    const QXmlStreamReaderPrivate::NotationDeclaration *other) {
+  return new QXmlStreamReaderPrivate::NotationDeclaration(*other);
+}
+
+//  reads the data member XmlStringRef
+//      QXmlStreamReaderPrivate::NotationDeclaration::name
+extern "C" Q_DECL_EXPORT
+QtPrivate::XmlStringRef *ritual_get_23QXmlStreamReaderPrivate19NotationDeclaration4name(
+    QXmlStreamReaderPrivate::NotationDeclaration *self) {
+  return &self->name;
+}
+
+//  writes the data member XmlStringRef
+//      QXmlStreamReaderPrivate::NotationDeclaration::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlStreamReaderPrivate19NotationDeclaration4name(
+    QXmlStreamReaderPrivate::NotationDeclaration *self,
+    const QtPrivate::XmlStringRef *value) {
+  self->name = *value;
+}
+
+//  reads the data member XmlStringRef
+//      QXmlStreamReaderPrivate::NotationDeclaration::publicId
+extern "C" Q_DECL_EXPORT
+QtPrivate::XmlStringRef *ritual_get_23QXmlStreamReaderPrivate19NotationDeclaration8publicId(
+    QXmlStreamReaderPrivate::NotationDeclaration *self) {
+  return &self->publicId;
+}
+
+//  writes the data member XmlStringRef
+//      QXmlStreamReaderPrivate::NotationDeclaration::publicId
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlStreamReaderPrivate19NotationDeclaration8publicId(
+    QXmlStreamReaderPrivate::NotationDeclaration *self,
+    const QtPrivate::XmlStringRef *value) {
+  self->publicId = *value;
+}
+
+//  reads the data member XmlStringRef
+//      QXmlStreamReaderPrivate::NotationDeclaration::systemId
+extern "C" Q_DECL_EXPORT
+QtPrivate::XmlStringRef *ritual_get_23QXmlStreamReaderPrivate19NotationDeclaration8systemId(
+    QXmlStreamReaderPrivate::NotationDeclaration *self) {
+  return &self->systemId;
+}
+
+//  writes the data member XmlStringRef
+//      QXmlStreamReaderPrivate::NotationDeclaration::systemId
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlStreamReaderPrivate19NotationDeclaration8systemId(
+    QXmlStreamReaderPrivate::NotationDeclaration *self,
+    const QtPrivate::XmlStringRef *value) {
+  self->systemId = *value;
+}
+
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)

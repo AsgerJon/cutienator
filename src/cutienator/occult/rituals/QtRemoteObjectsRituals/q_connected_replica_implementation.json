@@ -43,6 +43,36 @@
     ],
     "ritual_drop_QConnectedReplicaImplementation__QList_int": [
       "nothing", "address"
+    ],
+    "ritual_get_31QConnectedReplicaImplementation23m_parentsNeedingConnect": [
+      "address", "address"
+    ],
+    "ritual_set_31QConnectedReplicaImplementation23m_parentsNeedingConnect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QConnectedReplicaImplementation17m_propertyStorage": [
+      "address", "address"
+    ],
+    "ritual_set_31QConnectedReplicaImplementation17m_propertyStorage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QConnectedReplicaImplementation14m_childIndices": [
+      "address", "address"
+    ],
+    "ritual_set_31QConnectedReplicaImplementation14m_childIndices": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QConnectedReplicaImplementation13m_curSerialId": [
+      "int", "address"
+    ],
+    "ritual_set_31QConnectedReplicaImplementation13m_curSerialId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_31QConnectedReplicaImplementation14m_pendingCalls": [
+      "address", "address"
+    ],
+    "ritual_set_31QConnectedReplicaImplementation14m_pendingCalls": [
+      "nothing", "address", "address"
     ]
   }
 }

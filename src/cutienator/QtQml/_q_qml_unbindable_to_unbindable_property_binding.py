@@ -74,7 +74,7 @@ class QQmlUnbindableToUnbindablePropertyBinding(QQmlNotifierEndpoint, QQmlProper
   What has no ritual
   ------------------
 
-  1 of the 3 functions Qt declares: 1 leans on 'typeinfo for
+  2 of the 4 functions Qt declares: 2 leans on 'typeinfo for
   QQmlPropertyToUnbindablePropertyBinding', which Qt's source does not mark
   for use from outside Qt and has no code for that could be taken.
 
@@ -161,11 +161,18 @@ class QQmlUnbindableToUnbindablePropertyBinding(QQmlNotifierEndpoint, QQmlProper
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QQmlUnbindableToUnbindablePropertyBinding::
-    QQmlUnbindableToUnbindablePropertyBinding(QQmlEngine *engine, const
-    QQmlProperty &source, const QQmlProperty &target)': leans on 'typeinfo
-    for QQmlPropertyToUnbindablePropertyBinding', which Qt's source does not
-    mark for use from outside Qt and has no code for that could be taken.
+    - Qt's 'QQmlUnbindableToUnbindablePropertyBinding::
+      QQmlUnbindableToUnbindablePropertyBinding(QQmlEngine *engine, const
+      QQmlProperty &source, const QQmlProperty &target)': leans on 'typeinfo
+      for QQmlPropertyToUnbindablePropertyBinding', which Qt's source does
+      not mark for use from outside Qt and has no code for that could be
+      taken.
+    - Qt's 'QQmlUnbindableToUnbindablePropertyBinding::
+      QQmlUnbindableToUnbindablePropertyBinding(const
+      QQmlUnbindableToUnbindablePropertyBinding &other)': leans on 'typeinfo
+      for QQmlPropertyToUnbindablePropertyBinding', which Qt's source does
+      not mark for use from outside Qt and has no code for that could be
+      taken.
     """
     raise NotImplementedError(
         "'QQmlUnbindableToUnbindablePropertyBinding.__init__' has no cute "
@@ -173,6 +180,12 @@ class QQmlUnbindableToUnbindablePropertyBinding(QQmlNotifierEndpoint, QQmlProper
         "'QQmlUnbindableToUnbindablePropertyBinding::QQmlUnbindableToUnbinda"
         "blePropertyBinding(QQmlEngine *engine, const QQmlProperty &source, "
         "const QQmlProperty &target)': leans on 'typeinfo for "
+        "QQmlPropertyToUnbindablePropertyBinding', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken. Qt's "
+        "'QQmlUnbindableToUnbindablePropertyBinding::QQmlUnbindableToUnbinda"
+        "blePropertyBinding(const QQmlUnbindableToUnbindablePropertyBinding "
+        "&other)': leans on 'typeinfo for "
         "QQmlPropertyToUnbindablePropertyBinding', which Qt's source does "
         "not mark for use from outside Qt and has no code for that could be "
         "taken.")

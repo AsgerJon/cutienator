@@ -266,3 +266,61 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN10QV4IncludeD1Ev(QV4Include *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qv4persistent_p.h>
+
+//  QV4Include::QV4Include(const QV4Include &other)
+extern "C" Q_DECL_EXPORT
+QV4Include *ritual_ZN10QV4IncludeC1ERKS_(const QV4Include *other) {
+  return new QV4Include(*other);
+}
+
+//  reads the data member QV4::PersistentValue QV4Include::m_callbackFunction
+extern "C" Q_DECL_EXPORT
+QV4::PersistentValue *ritual_get_10QV4Include18m_callbackFunction(
+    QV4Include *self) {
+  return &self->m_callbackFunction;
+}
+
+//  writes the data member QV4::PersistentValue
+//      QV4Include::m_callbackFunction
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QV4Include18m_callbackFunction(
+    QV4Include *self,
+    const QV4::PersistentValue *value) {
+  self->m_callbackFunction = *value;
+}
+
+//  reads the data member QV4::PersistentValue QV4Include::m_resultObject
+extern "C" Q_DECL_EXPORT
+QV4::PersistentValue *ritual_get_10QV4Include14m_resultObject(
+    QV4Include *self) {
+  return &self->m_resultObject;
+}
+
+//  writes the data member QV4::PersistentValue QV4Include::m_resultObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QV4Include14m_resultObject(
+    QV4Include *self,
+    const QV4::PersistentValue *value) {
+  self->m_resultObject = *value;
+}
+
+//  reads the data member QV4::PersistentValue QV4Include::m_qmlContext
+extern "C" Q_DECL_EXPORT
+QV4::PersistentValue *ritual_get_10QV4Include12m_qmlContext(
+    QV4Include *self) {
+  return &self->m_qmlContext;
+}
+
+//  writes the data member QV4::PersistentValue QV4Include::m_qmlContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QV4Include12m_qmlContext(
+    QV4Include *self,
+    const QV4::PersistentValue *value) {
+  self->m_qmlContext = *value;
+}

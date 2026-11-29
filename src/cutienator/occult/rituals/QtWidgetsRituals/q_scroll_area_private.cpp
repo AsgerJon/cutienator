@@ -629,3 +629,57 @@ bool ritual_take_QScrollAreaPrivate(
 
 #endif  // QT_CONFIG(scrollarea)
 #endif  // QT_CONFIG(scrollarea)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(scrollarea)
+#if QT_CONFIG(scrollarea)
+#include <QtCore/qsize.h>
+
+//  reads the data member QSize QScrollAreaPrivate::widgetSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_18QScrollAreaPrivate10widgetSize(
+    QScrollAreaPrivate *self) {
+  return &self->widgetSize;
+}
+
+//  writes the data member QSize QScrollAreaPrivate::widgetSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QScrollAreaPrivate10widgetSize(
+    QScrollAreaPrivate *self,
+    const QSize *value) {
+  self->widgetSize = *value;
+}
+
+//  reads the data member bool QScrollAreaPrivate::resizable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QScrollAreaPrivate9resizable(QScrollAreaPrivate *self) {
+  return self->resizable;
+}
+
+//  writes the data member bool QScrollAreaPrivate::resizable
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QScrollAreaPrivate9resizable(
+    QScrollAreaPrivate *self,
+    bool value) {
+  self->resizable = value;
+}
+
+//  reads the data member Qt::Alignment QScrollAreaPrivate::alignment
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QScrollAreaPrivate9alignment(QScrollAreaPrivate *self) {
+  return static_cast<int>(self->alignment.toInt());
+}
+
+//  writes the data member Qt::Alignment QScrollAreaPrivate::alignment
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QScrollAreaPrivate9alignment(
+    QScrollAreaPrivate *self,
+    int value) {
+  self->alignment = QFlags<Qt::AlignmentFlag>::fromInt(value);
+}
+
+#endif  // QT_CONFIG(scrollarea)
+#endif  // QT_CONFIG(scrollarea)

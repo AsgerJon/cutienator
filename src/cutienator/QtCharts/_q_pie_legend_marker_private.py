@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -55,7 +57,9 @@ class QPieLegendMarkerPrivate(QLegendMarkerPrivate):
   Every function of Qt's QPieLegendMarkerPrivate that has a ritual and that
   Python can call so far, 6 names in all: 'metaObject', 'tr', 'series',
   'relatedObject', 'updated', 'q_func'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QPieLegendMarkerPrivate that
+  Python can read are attributes, 3 in all: 'q_ptr', 'm_series', 'm_slice';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -157,12 +161,58 @@ class QPieLegendMarkerPrivate(QLegendMarkerPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPieLegendMarkerPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
+  m_series = Field()
+  m_slice = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QPieLegendMarker]:
+    """
+    Reads Qt's data member 'QPieLegendMarker *
+    QPieLegendMarkerPrivate::q_ptr'.
+    """
+    #  reads the data member QPieLegendMarker *
+    #      QPieLegendMarkerPrivate::q_ptr
+    address = self.uglySide.call(
+        'ritual_get_23QPieLegendMarkerPrivate5q_ptr',
+    )
+    from . import QPieLegendMarker
+    return QPieLegendMarker._cuteAt(address)
+
+  @m_series.GET
+  def _getM_series(self) -> Optional[QPieSeries]:
+    """
+    Reads Qt's data member 'QPieSeries * QPieLegendMarkerPrivate::m_series'.
+    """
+    #  reads the data member QPieSeries * QPieLegendMarkerPrivate::m_series
+    address = self.uglySide.call(
+        'ritual_get_23QPieLegendMarkerPrivate8m_series',
+    )
+    from . import QPieSeries
+    return QPieSeries._cuteAt(address)
+
+  @m_slice.GET
+  def _getM_slice(self) -> Optional[QPieSlice]:
+    """
+    Reads Qt's data member 'QPieSlice * QPieLegendMarkerPrivate::m_slice'.
+    """
+    #  reads the data member QPieSlice * QPieLegendMarkerPrivate::m_slice
+    address = self.uglySide.call(
+        'ritual_get_23QPieLegendMarkerPrivate7m_slice',
+    )
+    from . import QPieSlice
+    return QPieSlice._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -189,6 +239,52 @@ class QPieLegendMarkerPrivate(QLegendMarkerPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QPieLegendMarker) -> None:
+    """
+    Writes Qt's data member 'QPieLegendMarker *
+    QPieLegendMarkerPrivate::q_ptr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QPieLegendMarker
+    if not isinstance(value, (QPieLegendMarker, NoneType)):
+      raise TypeException('q_ptr', value, QPieLegendMarker, NoneType)
+    #  writes the data member QPieLegendMarker *
+    #      QPieLegendMarkerPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_23QPieLegendMarkerPrivate5q_ptr', self._addressOf(value),
+    )
+
+  @m_series.SET
+  def _setM_series(self, value: QPieSeries) -> None:
+    """
+    Writes Qt's data member 'QPieSeries * QPieLegendMarkerPrivate::m_series'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPieSeries
+    if not isinstance(value, (QPieSeries, NoneType)):
+      raise TypeException('m_series', value, QPieSeries, NoneType)
+    #  writes the data member QPieSeries * QPieLegendMarkerPrivate::m_series
+    self.uglySide.call(
+        'ritual_set_23QPieLegendMarkerPrivate8m_series',
+        self._addressOf(value),
+    )
+
+  @m_slice.SET
+  def _setM_slice(self, value: QPieSlice) -> None:
+    """
+    Writes Qt's data member 'QPieSlice * QPieLegendMarkerPrivate::m_slice'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPieSlice
+    if not isinstance(value, (QPieSlice, NoneType)):
+      raise TypeException('m_slice', value, QPieSlice, NoneType)
+    #  writes the data member QPieSlice * QPieLegendMarkerPrivate::m_slice
+    self.uglySide.call(
+        'ritual_set_23QPieLegendMarkerPrivate7m_slice',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

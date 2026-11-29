@@ -155,3 +155,137 @@ bool ritual_take_QQuickPathAnimationPrivate(
 }
 
 #endif  // QT_CONFIG(quick_path)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_path)
+#include <QtCore/qpoint.h>
+#include <QtCore/qeasingcurve.h>
+
+//  reads the data member QQuickPath * QQuickPathAnimationPrivate::path
+extern "C" Q_DECL_EXPORT
+QQuickPath *ritual_get_26QQuickPathAnimationPrivate4path(
+    QQuickPathAnimationPrivate *self) {
+  return self->path;
+}
+
+//  writes the data member QQuickPath * QQuickPathAnimationPrivate::path
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickPathAnimationPrivate4path(
+    QQuickPathAnimationPrivate *self,
+    QQuickPath *value) {
+  self->path = value;
+}
+
+//  reads the data member QQuickItem * QQuickPathAnimationPrivate::target
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_26QQuickPathAnimationPrivate6target(
+    QQuickPathAnimationPrivate *self) {
+  return self->target;
+}
+
+//  writes the data member QQuickItem * QQuickPathAnimationPrivate::target
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickPathAnimationPrivate6target(
+    QQuickPathAnimationPrivate *self,
+    QQuickItem *value) {
+  self->target = value;
+}
+
+//  reads the data member QQuickPathAnimation::Orientation
+//      QQuickPathAnimationPrivate::orientation
+extern "C" Q_DECL_EXPORT
+QQuickPathAnimation::Orientation ritual_get_26QQuickPathAnimationPrivate11orientation(
+    QQuickPathAnimationPrivate *self) {
+  return self->orientation;
+}
+
+//  writes the data member QQuickPathAnimation::Orientation
+//      QQuickPathAnimationPrivate::orientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickPathAnimationPrivate11orientation(
+    QQuickPathAnimationPrivate *self,
+    QQuickPathAnimation::Orientation value) {
+  self->orientation = value;
+}
+
+//  reads the data member QPointF QQuickPathAnimationPrivate::anchorPoint
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_26QQuickPathAnimationPrivate11anchorPoint(
+    QQuickPathAnimationPrivate *self) {
+  return &self->anchorPoint;
+}
+
+//  writes the data member QPointF QQuickPathAnimationPrivate::anchorPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickPathAnimationPrivate11anchorPoint(
+    QQuickPathAnimationPrivate *self,
+    const QPointF *value) {
+  self->anchorPoint = *value;
+}
+
+//  reads the data member qreal QQuickPathAnimationPrivate::entryDuration
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QQuickPathAnimationPrivate13entryDuration(
+    QQuickPathAnimationPrivate *self) {
+  return self->entryDuration;
+}
+
+//  writes the data member qreal QQuickPathAnimationPrivate::entryDuration
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickPathAnimationPrivate13entryDuration(
+    QQuickPathAnimationPrivate *self,
+    qreal value) {
+  self->entryDuration = value;
+}
+
+//  reads the data member qreal QQuickPathAnimationPrivate::exitDuration
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QQuickPathAnimationPrivate12exitDuration(
+    QQuickPathAnimationPrivate *self) {
+  return self->exitDuration;
+}
+
+//  writes the data member qreal QQuickPathAnimationPrivate::exitDuration
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickPathAnimationPrivate12exitDuration(
+    QQuickPathAnimationPrivate *self,
+    qreal value) {
+  self->exitDuration = value;
+}
+
+//  reads the data member int QQuickPathAnimationPrivate::duration
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QQuickPathAnimationPrivate8duration(
+    QQuickPathAnimationPrivate *self) {
+  return self->duration;
+}
+
+//  writes the data member int QQuickPathAnimationPrivate::duration
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickPathAnimationPrivate8duration(
+    QQuickPathAnimationPrivate *self,
+    int value) {
+  self->duration = value;
+}
+
+//  reads the data member QEasingCurve
+//      QQuickPathAnimationPrivate::easingCurve
+extern "C" Q_DECL_EXPORT
+QEasingCurve *ritual_get_26QQuickPathAnimationPrivate11easingCurve(
+    QQuickPathAnimationPrivate *self) {
+  return &self->easingCurve;
+}
+
+//  writes the data member QEasingCurve
+//      QQuickPathAnimationPrivate::easingCurve
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickPathAnimationPrivate11easingCurve(
+    QQuickPathAnimationPrivate *self,
+    const QEasingCurve *value) {
+  self->easingCurve = *value;
+}
+
+#endif  // QT_CONFIG(quick_path)

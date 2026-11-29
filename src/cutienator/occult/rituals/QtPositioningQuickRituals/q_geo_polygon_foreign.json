@@ -8,6 +8,8 @@
     "ritual_ZN18QGeoPolygonForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN18QGeoPolygonForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN18QGeoPolygonForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN18QGeoPolygonForeignC1Ev": ["address"],
+    "ritual_ZN18QGeoPolygonForeignC1ERKS_": ["address", "address"]
   }
 }

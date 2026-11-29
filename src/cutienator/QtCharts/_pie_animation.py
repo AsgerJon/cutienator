@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class PieAnimation(ChartAnimation):
   Every function of Qt's PieAnimation that has a ritual and that Python can
   call so far, 6 names in all: 'metaObject', 'tr', 'updateValue', 'addSlice',
   'removeSlice', 'updateCurrentValue'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's PieAnimation that Python can read
+  are attributes, 3 in all: 'm_item', 'm_animationDuration',
+  'm_animationCurve'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -152,12 +156,55 @@ class PieAnimation(ChartAnimation):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's PieAnimation, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_item = Field()
+  m_animationDuration = Field()
+  m_animationCurve = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_item.GET
+  def _getM_item(self) -> Optional[PieChartItem]:
+    """
+    Reads Qt's data member 'PieChartItem * PieAnimation::m_item'.
+    """
+    #  reads the data member PieChartItem * PieAnimation::m_item
+    address = self.uglySide.call('ritual_get_12PieAnimation6m_item')
+    from . import PieChartItem
+    return PieChartItem._cuteAt(address)
+
+  @m_animationDuration.GET
+  def _getM_animationDuration(self) -> int:
+    """
+    Reads Qt's data member 'int PieAnimation::m_animationDuration'.
+    """
+    #  reads the data member int PieAnimation::m_animationDuration
+    return self.uglySide.call(
+        'ritual_get_12PieAnimation19m_animationDuration',
+    )
+
+  @m_animationCurve.GET
+  def _getM_animationCurve(self) -> QEasingCurve:
+    """
+    Reads Qt's data member 'QEasingCurve PieAnimation::m_animationCurve' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this PieAnimation. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QEasingCurve PieAnimation::m_animationCurve
+    address = self.uglySide.call(
+        'ritual_get_12PieAnimation16m_animationCurve',
+    )
+    from ..QtCore import QEasingCurve
+    return QEasingCurve._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -180,6 +227,47 @@ class PieAnimation(ChartAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_item.SET
+  def _setM_item(self, value: PieChartItem) -> None:
+    """
+    Writes Qt's data member 'PieChartItem * PieAnimation::m_item'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import PieChartItem
+    if not isinstance(value, (PieChartItem, NoneType)):
+      raise TypeException('m_item', value, PieChartItem, NoneType)
+    #  writes the data member PieChartItem * PieAnimation::m_item
+    self.uglySide.call(
+        'ritual_set_12PieAnimation6m_item', self._addressOf(value),
+    )
+
+  @m_animationDuration.SET
+  def _setM_animationDuration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int PieAnimation::m_animationDuration'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_animationDuration', value, int)
+    #  writes the data member int PieAnimation::m_animationDuration
+    self.uglySide.call(
+        'ritual_set_12PieAnimation19m_animationDuration', value,
+    )
+
+  @m_animationCurve.SET
+  def _setM_animationCurve(self, value: QEasingCurve) -> None:
+    """
+    Writes Qt's data member 'QEasingCurve PieAnimation::m_animationCurve'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QEasingCurve
+    if not isinstance(value, QEasingCurve):
+      raise TypeException('m_animationCurve', value, QEasingCurve)
+    #  writes the data member QEasingCurve PieAnimation::m_animationCurve
+    self.uglySide.call(
+        'ritual_set_12PieAnimation16m_animationCurve', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

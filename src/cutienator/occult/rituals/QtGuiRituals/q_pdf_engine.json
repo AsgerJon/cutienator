@@ -123,6 +123,18 @@
     "ritual_own_ZN10QPdfEngine11updateStateERK17QPaintEngineState": [
       "nothing", "address", "address"
     ],
-    "ritual_own_ZNK10QPdfEngine4typeEv": ["int", "address"]
+    "ritual_own_ZNK10QPdfEngine4typeEv": ["int", "address"],
+    "ritual_listed_ZN10QPdfEngine10drawPointsEPK7QPointFi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_listed_ZN10QPdfEngine9drawLinesEPK6QLineFi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_listed_ZN10QPdfEngine9drawRectsEPK6QRectFi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_listed_ZN10QPdfEngine11drawPolygonEPK7QPointFiN12QPaintEngine15PolygonDrawModeE": [
+      "nothing", "address", "address", "int"
+    ]
   }
 }

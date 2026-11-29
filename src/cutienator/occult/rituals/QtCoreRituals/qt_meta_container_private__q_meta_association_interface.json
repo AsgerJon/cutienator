@@ -9,6 +9,99 @@
     ],
     "ritual_ZN22QtMetaContainerPrivate25QMetaAssociationInterfaceD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN22QtMetaContainerPrivate25QMetaAssociationInterfaceC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_22QtMetaContainerPrivate25QMetaAssociationInterface11keyMetaType": [
+      "address", "address"
+    ],
+    "ritual_set_22QtMetaContainerPrivate25QMetaAssociationInterface11keyMetaType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtMetaContainerPrivate25QMetaAssociationInterface14mappedMetaType": [
+      "address", "address"
+    ],
+    "ritual_set_22QtMetaContainerPrivate25QMetaAssociationInterface14mappedMetaType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtMetaContainerPrivate25QMetaAssociationInterface11insertKeyFn": [
+      "address", "address"
+    ],
+    "ritual_set_22QtMetaContainerPrivate25QMetaAssociationInterface11insertKeyFn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtMetaContainerPrivate25QMetaAssociationInterface11removeKeyFn": [
+      "address", "address"
+    ],
+    "ritual_set_22QtMetaContainerPrivate25QMetaAssociationInterface11removeKeyFn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtMetaContainerPrivate25QMetaAssociationInterface13containsKeyFn": [
+      "address", "address"
+    ],
+    "ritual_set_22QtMetaContainerPrivate25QMetaAssociationInterface13containsKeyFn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtMetaContainerPrivate25QMetaAssociationInterface13mappedAtKeyFn": [
+      "address", "address"
+    ],
+    "ritual_set_22QtMetaContainerPrivate25QMetaAssociationInterface13mappedAtKeyFn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtMetaContainerPrivate25QMetaAssociationInterface16setMappedAtKeyFn": [
+      "address", "address"
+    ],
+    "ritual_set_22QtMetaContainerPrivate25QMetaAssociationInterface16setMappedAtKeyFn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtMetaContainerPrivate25QMetaAssociationInterface21createIteratorAtKeyFn": [
+      "address", "address"
+    ],
+    "ritual_set_22QtMetaContainerPrivate25QMetaAssociationInterface21createIteratorAtKeyFn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtMetaContainerPrivate25QMetaAssociationInterface26createConstIteratorAtKeyFn": [
+      "address", "address"
+    ],
+    "ritual_set_22QtMetaContainerPrivate25QMetaAssociationInterface26createConstIteratorAtKeyFn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtMetaContainerPrivate25QMetaAssociationInterface15keyAtIteratorFn": [
+      "address", "address"
+    ],
+    "ritual_set_22QtMetaContainerPrivate25QMetaAssociationInterface15keyAtIteratorFn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtMetaContainerPrivate25QMetaAssociationInterface20keyAtConstIteratorFn": [
+      "address", "address"
+    ],
+    "ritual_set_22QtMetaContainerPrivate25QMetaAssociationInterface20keyAtConstIteratorFn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtMetaContainerPrivate25QMetaAssociationInterface18mappedAtIteratorFn": [
+      "address", "address"
+    ],
+    "ritual_set_22QtMetaContainerPrivate25QMetaAssociationInterface18mappedAtIteratorFn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtMetaContainerPrivate25QMetaAssociationInterface23mappedAtConstIteratorFn": [
+      "address", "address"
+    ],
+    "ritual_set_22QtMetaContainerPrivate25QMetaAssociationInterface23mappedAtConstIteratorFn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtMetaContainerPrivate25QMetaAssociationInterface21setMappedAtIteratorFn": [
+      "address", "address"
+    ],
+    "ritual_set_22QtMetaContainerPrivate25QMetaAssociationInterface21setMappedAtIteratorFn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtMetaContainerPrivate25QMetaAssociationInterface20eraseKeyAtIteratorFn": [
+      "address", "address"
+    ],
+    "ritual_set_22QtMetaContainerPrivate25QMetaAssociationInterface20eraseKeyAtIteratorFn": [
+      "nothing", "address", "address"
     ]
   }
 }

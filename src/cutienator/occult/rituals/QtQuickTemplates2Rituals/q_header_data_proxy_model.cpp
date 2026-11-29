@@ -1319,3 +1319,45 @@ void ritual_drop_QHeaderDataProxyModel__QPointer_QAbstractItemModel(
 }
 
 #endif  // QT_CONFIG(quick_tableview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_tableview)
+
+//  reads the data member QQuickHeaderViewBase *
+//      QHeaderDataProxyModel::m_headerView
+extern "C" Q_DECL_EXPORT
+QQuickHeaderViewBase *ritual_get_21QHeaderDataProxyModel12m_headerView(
+    QHeaderDataProxyModel *self) {
+  return self->m_headerView;
+}
+
+//  writes the data member QQuickHeaderViewBase *
+//      QHeaderDataProxyModel::m_headerView
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QHeaderDataProxyModel12m_headerView(
+    QHeaderDataProxyModel *self,
+    QQuickHeaderViewBase *value) {
+  self->m_headerView = value;
+}
+
+//  reads the data member Qt::Orientation
+//      QHeaderDataProxyModel::m_orientation
+extern "C" Q_DECL_EXPORT
+Qt::Orientation ritual_get_21QHeaderDataProxyModel13m_orientation(
+    QHeaderDataProxyModel *self) {
+  return self->m_orientation;
+}
+
+//  writes the data member Qt::Orientation
+//      QHeaderDataProxyModel::m_orientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QHeaderDataProxyModel13m_orientation(
+    QHeaderDataProxyModel *self,
+    Qt::Orientation value) {
+  self->m_orientation = value;
+}
+
+#endif  // QT_CONFIG(quick_tableview)

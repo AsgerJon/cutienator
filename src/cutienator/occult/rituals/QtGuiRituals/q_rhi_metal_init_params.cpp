@@ -17,3 +17,25 @@ void ritual_ZN19QRhiMetalInitParamsD1Ev(QRhiMetalInitParams *self) {
 }
 
 #endif  // QT_CONFIG(metal) || defined(Q_QDOC)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(metal) || defined(Q_QDOC)
+
+//  QRhiMetalInitParams::QRhiMetalInitParams()
+extern "C" Q_DECL_EXPORT
+QRhiMetalInitParams *ritual_ZN19QRhiMetalInitParamsC1Ev() {
+  return new QRhiMetalInitParams();
+}
+
+//  QRhiMetalInitParams::QRhiMetalInitParams(const QRhiMetalInitParams
+//      &other)
+extern "C" Q_DECL_EXPORT
+QRhiMetalInitParams *ritual_ZN19QRhiMetalInitParamsC1ERKS_(
+    const QRhiMetalInitParams *other) {
+  return new QRhiMetalInitParams(*other);
+}
+
+#endif  // QT_CONFIG(metal) || defined(Q_QDOC)

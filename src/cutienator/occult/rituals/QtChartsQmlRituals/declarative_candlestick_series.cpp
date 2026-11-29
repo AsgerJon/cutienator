@@ -319,3 +319,70 @@ void ritual_own_ZN28DeclarativeCandlestickSeries17componentCompleteEv(
 }
 
 #endif  // QT_CONFIG(charts_candlestick_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_candlestick_chart)
+#include <QtGui/qimage.h>
+#include <QtQml/QQmlListProperty>
+#include <QtCore/QObject>
+
+//  reads the data member DeclarativeAxes *
+//      DeclarativeCandlestickSeries::m_axes
+extern "C" Q_DECL_EXPORT
+DeclarativeAxes *ritual_get_28DeclarativeCandlestickSeries6m_axes(
+    DeclarativeCandlestickSeries *self) {
+  return self->m_axes;
+}
+
+//  writes the data member DeclarativeAxes *
+//      DeclarativeCandlestickSeries::m_axes
+extern "C" Q_DECL_EXPORT
+void ritual_set_28DeclarativeCandlestickSeries6m_axes(
+    DeclarativeCandlestickSeries *self,
+    DeclarativeAxes *value) {
+  self->m_axes = value;
+}
+
+//  reads the data member QString
+//      DeclarativeCandlestickSeries::m_brushFilename
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_28DeclarativeCandlestickSeries15m_brushFilename(
+    DeclarativeCandlestickSeries *self) {
+  return new QString(self->m_brushFilename);
+}
+
+//  writes the data member QString
+//      DeclarativeCandlestickSeries::m_brushFilename
+extern "C" Q_DECL_EXPORT
+void ritual_set_28DeclarativeCandlestickSeries15m_brushFilename(
+    DeclarativeCandlestickSeries *self,
+    const QString *value) {
+  self->m_brushFilename = *value;
+}
+
+//  reads the data member QImage DeclarativeCandlestickSeries::m_brushImage
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_28DeclarativeCandlestickSeries12m_brushImage(
+    DeclarativeCandlestickSeries *self) {
+  return &self->m_brushImage;
+}
+
+//  writes the data member QImage DeclarativeCandlestickSeries::m_brushImage
+extern "C" Q_DECL_EXPORT
+void ritual_set_28DeclarativeCandlestickSeries12m_brushImage(
+    DeclarativeCandlestickSeries *self,
+    const QImage *value) {
+  self->m_brushImage = *value;
+}
+
+//  a QQmlListProperty<QObject> a ritual of DeclarativeCandlestickSeries gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_DeclarativeCandlestickSeries__QQmlListProperty_QObject(
+    QQmlListProperty<QObject> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(charts_candlestick_chart)

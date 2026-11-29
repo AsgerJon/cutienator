@@ -47,6 +47,12 @@
     ],
     "ritual_own_ZN25QPaintDeviceWindowPrivate5flushERK7QRegion": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_25QPaintDeviceWindowPrivate11dirtyRegion": [
+      "address", "address"
+    ],
+    "ritual_set_25QPaintDeviceWindowPrivate11dirtyRegion": [
+      "nothing", "address", "address"
     ]
   }
 }

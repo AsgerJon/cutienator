@@ -86,3 +86,46 @@ void ritual_ZN14QModelRoleData7setDataI8QVariantEEvOT_(
 
 #endif  // QT_CONFIG(itemmodel)
 #endif  // QT_CONFIG(itemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+
+//  QModelRoleData::QModelRoleData(const QModelRoleData &other)
+extern "C" Q_DECL_EXPORT
+QModelRoleData *ritual_ZN14QModelRoleDataC1ERKS_(
+    const QModelRoleData *other) {
+  return new QModelRoleData(*other);
+}
+
+//  reads the data member int QModelRoleData::m_role
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QModelRoleData6m_role(QModelRoleData *self) {
+  return self->m_role;
+}
+
+//  writes the data member int QModelRoleData::m_role
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QModelRoleData6m_role(QModelRoleData *self, int value) {
+  self->m_role = value;
+}
+
+//  reads the data member QVariant QModelRoleData::m_data
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_14QModelRoleData6m_data(QModelRoleData *self) {
+  return &self->m_data;
+}
+
+//  writes the data member QVariant QModelRoleData::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QModelRoleData6m_data(
+    QModelRoleData *self,
+    const QVariant *value) {
+  self->m_data = *value;
+}
+
+#endif  // QT_CONFIG(itemmodel)
+#endif  // QT_CONFIG(itemmodel)

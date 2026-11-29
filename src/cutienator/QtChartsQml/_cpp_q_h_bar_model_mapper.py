@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class CppQHBarModelMapper(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class CppQHBarModelMapper(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's CppQHBarModelMapper yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's CppQHBarModelMapper yet. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,7 +48,7 @@ class CppQHBarModelMapper(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -101,9 +105,59 @@ class CppQHBarModelMapper(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> CppQHBarModelMapper:
+    """
+    Gives a new CppQHBarModelMapper made by Qt's copy constructor: a C++
+    CppQHBarModelMapper of its own, which Python owns, holding what this one
+    holds.
+    """
+    return CppQHBarModelMapper(self)
+
+  def __deepcopy__(self, memo: dict) -> CppQHBarModelMapper:
+    """As '__copy__': C++ copies a CppQHBarModelMapper whole."""
+    return CppQHBarModelMapper(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'CppQHBarModelMapper::CppQHBarModelMapper()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/cppqhbarmodelmapper.html#CppQHBarModelMapper
+    """
+    #  CppQHBarModelMapper::CppQHBarModelMapper()
+    self._noteCreation(CppQHBarModelMapper, lambda: Rituals.call(
+        'ritual_ZN19CppQHBarModelMapperC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: CppQHBarModelMapper) -> None:
+    """
+    Notes what was given, for Qt's
+    'CppQHBarModelMapper::CppQHBarModelMapper(const CppQHBarModelMapper
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/cppqhbarmodelmapper.html#CppQHBarModelMapper
+
+    Parameters
+    ----------
+
+    other : CppQHBarModelMapper
+      Passed on as a value: Qt reads the C++ CppQHBarModelMapper, which stays
+      Python's own.
+    """
+    #  CppQHBarModelMapper::CppQHBarModelMapper(const CppQHBarModelMapper
+    #      &other)
+    self._noteCreation(CppQHBarModelMapper, lambda: Rituals.call(
+        'ritual_ZN19CppQHBarModelMapperC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,10 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QtGraphicsAnchorLayout
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -49,7 +53,10 @@ class AnchorVertexPair(QtGraphicsAnchorLayout.AnchorVertex):
 
   Every function of Qt's QtGraphicsAnchorLayout::AnchorVertexPair that has a
   ritual and that Python can call so far, 1 name in all: 'toString'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QtGraphicsAnchorLayout::AnchorVertexPair that Python can read are
+  attributes, 5 in all: 'm_first', 'm_second', 'm_removedAnchor',
+  'm_firstAnchors', 'm_secondAnchors'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,12 +110,99 @@ class AnchorVertexPair(QtGraphicsAnchorLayout.AnchorVertex):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtGraphicsAnchorLayout::AnchorVertexPair, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_first = Field()
+  m_second = Field()
+  m_removedAnchor = Field()
+  m_firstAnchors = Field()
+  m_secondAnchors = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_first.GET
+  def _getM_first(self) -> Optional[QtGraphicsAnchorLayout.AnchorVertex]:
+    """
+    Reads Qt's data member 'QtGraphicsAnchorLayout::AnchorVertex *
+    QtGraphicsAnchorLayout::AnchorVertexPair::m_first'.
+    """
+    #  reads the data member AnchorVertex *
+    #      QtGraphicsAnchorLayout::AnchorVertexPair::m_first
+    address = self.uglySide.call(
+        'ritual_get_22QtGraphicsAnchorLayout16AnchorVertexPair7m_first',
+    )
+    return QtGraphicsAnchorLayout.AnchorVertex._cuteAt(address)
+
+  @m_second.GET
+  def _getM_second(self) -> Optional[QtGraphicsAnchorLayout.AnchorVertex]:
+    """
+    Reads Qt's data member 'QtGraphicsAnchorLayout::AnchorVertex *
+    QtGraphicsAnchorLayout::AnchorVertexPair::m_second'.
+    """
+    #  reads the data member AnchorVertex *
+    #      QtGraphicsAnchorLayout::AnchorVertexPair::m_second
+    address = self.uglySide.call(
+        'ritual_get_22QtGraphicsAnchorLayout16AnchorVertexPair8m_second',
+    )
+    return QtGraphicsAnchorLayout.AnchorVertex._cuteAt(address)
+
+  @m_removedAnchor.GET
+  def _getM_removedAnchor(
+      self,
+  ) -> Optional[QtGraphicsAnchorLayout.AnchorData]:
+    """
+    Reads Qt's data member 'QtGraphicsAnchorLayout::AnchorData *
+    QtGraphicsAnchorLayout::AnchorVertexPair::m_removedAnchor'.
+    """
+    #  reads the data member AnchorData *
+    #      QtGraphicsAnchorLayout::AnchorVertexPair::m_removedAnchor
+    address = self.uglySide.call(
+        'ritual_get_22QtGraphicsAnchorLayout16AnchorVertexPair15m_removedAn'
+        'chor',
+    )
+    return QtGraphicsAnchorLayout.AnchorData._cuteAt(address)
+
+  @m_firstAnchors.GET
+  def _getM_firstAnchors(self) -> QList[QtGraphicsAnchorLayout.AnchorData]:
+    """
+    Reads Qt's data member 'QList<QtGraphicsAnchorLayout::AnchorData *>
+    QtGraphicsAnchorLayout::AnchorVertexPair::m_firstAnchors' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QtGraphicsAnchorLayout::AnchorVertexPair. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QList<AnchorData *>
+    #      QtGraphicsAnchorLayout::AnchorVertexPair::m_firstAnchors
+    address = self.uglySide.call(
+        'ritual_get_22QtGraphicsAnchorLayout16AnchorVertexPair14m_firstAnch'
+        'ors',
+    )
+    return QList[QtGraphicsAnchorLayout.AnchorData]._cuteInside(address, self)
+
+  @m_secondAnchors.GET
+  def _getM_secondAnchors(self) -> QList[QtGraphicsAnchorLayout.AnchorData]:
+    """
+    Reads Qt's data member 'QList<QtGraphicsAnchorLayout::AnchorData *>
+    QtGraphicsAnchorLayout::AnchorVertexPair::m_secondAnchors' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QtGraphicsAnchorLayout::AnchorVertexPair. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QList<AnchorData *>
+    #      QtGraphicsAnchorLayout::AnchorVertexPair::m_secondAnchors
+    address = self.uglySide.call(
+        'ritual_get_22QtGraphicsAnchorLayout16AnchorVertexPair15m_secondAnc'
+        'hors',
+    )
+    return QList[QtGraphicsAnchorLayout.AnchorData]._cuteInside(address, self)
 
   def toString(self) -> str:
     """
@@ -137,6 +231,107 @@ class AnchorVertexPair(QtGraphicsAnchorLayout.AnchorVertex):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_first.SET
+  def _setM_first(self, value: QtGraphicsAnchorLayout.AnchorVertex) -> None:
+    """
+    Writes Qt's data member 'QtGraphicsAnchorLayout::AnchorVertex *
+    QtGraphicsAnchorLayout::AnchorVertexPair::m_first'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtGraphicsAnchorLayout.AnchorVertex, NoneType)):
+      raise TypeException(
+          'm_first', value, QtGraphicsAnchorLayout.AnchorVertex, NoneType)
+    #  writes the data member AnchorVertex *
+    #      QtGraphicsAnchorLayout::AnchorVertexPair::m_first
+    self.uglySide.call(
+        'ritual_set_22QtGraphicsAnchorLayout16AnchorVertexPair7m_first',
+        self._addressOf(value),
+    )
+
+  @m_second.SET
+  def _setM_second(self, value: QtGraphicsAnchorLayout.AnchorVertex) -> None:
+    """
+    Writes Qt's data member 'QtGraphicsAnchorLayout::AnchorVertex *
+    QtGraphicsAnchorLayout::AnchorVertexPair::m_second'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtGraphicsAnchorLayout.AnchorVertex, NoneType)):
+      raise TypeException(
+          'm_second', value, QtGraphicsAnchorLayout.AnchorVertex, NoneType)
+    #  writes the data member AnchorVertex *
+    #      QtGraphicsAnchorLayout::AnchorVertexPair::m_second
+    self.uglySide.call(
+        'ritual_set_22QtGraphicsAnchorLayout16AnchorVertexPair8m_second',
+        self._addressOf(value),
+    )
+
+  @m_removedAnchor.SET
+  def _setM_removedAnchor(
+      self,
+      value: QtGraphicsAnchorLayout.AnchorData,
+  ) -> None:
+    """
+    Writes Qt's data member 'QtGraphicsAnchorLayout::AnchorData *
+    QtGraphicsAnchorLayout::AnchorVertexPair::m_removedAnchor'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtGraphicsAnchorLayout.AnchorData, NoneType)):
+      raise TypeException(
+          'm_removedAnchor', value, QtGraphicsAnchorLayout.AnchorData, NoneType)
+    #  writes the data member AnchorData *
+    #      QtGraphicsAnchorLayout::AnchorVertexPair::m_removedAnchor
+    self.uglySide.call(
+        'ritual_set_22QtGraphicsAnchorLayout16AnchorVertexPair15m_removedAn'
+        'chor',
+        self._addressOf(value),
+    )
+
+  @m_firstAnchors.SET
+  def _setM_firstAnchors(
+      self,
+      value: QList[QtGraphicsAnchorLayout.AnchorData],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QtGraphicsAnchorLayout::AnchorData *>
+    QtGraphicsAnchorLayout::AnchorVertexPair::m_firstAnchors'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QtGraphicsAnchorLayout.AnchorData](value)
+    if not isinstance(value, QList[QtGraphicsAnchorLayout.AnchorData]):
+      raise TypeException(
+          'm_firstAnchors', value, QList[QtGraphicsAnchorLayout.AnchorData])
+    #  writes the data member QList<AnchorData *>
+    #      QtGraphicsAnchorLayout::AnchorVertexPair::m_firstAnchors
+    self.uglySide.call(
+        'ritual_set_22QtGraphicsAnchorLayout16AnchorVertexPair14m_firstAnch'
+        'ors',
+        self._valueOf(value),
+    )
+
+  @m_secondAnchors.SET
+  def _setM_secondAnchors(
+      self,
+      value: QList[QtGraphicsAnchorLayout.AnchorData],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QtGraphicsAnchorLayout::AnchorData *>
+    QtGraphicsAnchorLayout::AnchorVertexPair::m_secondAnchors'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QtGraphicsAnchorLayout.AnchorData](value)
+    if not isinstance(value, QList[QtGraphicsAnchorLayout.AnchorData]):
+      raise TypeException(
+          'm_secondAnchors', value, QList[QtGraphicsAnchorLayout.AnchorData])
+    #  writes the data member QList<AnchorData *>
+    #      QtGraphicsAnchorLayout::AnchorVertexPair::m_secondAnchors
+    self.uglySide.call(
+        'ritual_set_22QtGraphicsAnchorLayout16AnchorVertexPair15m_secondAnc'
+        'hors',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -144,6 +339,18 @@ class AnchorVertexPair(QtGraphicsAnchorLayout.AnchorVertex):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> AnchorVertexPair:
+    """
+    Gives a new QtGraphicsAnchorLayout::AnchorVertexPair made by Qt's copy
+    constructor: a C++ QtGraphicsAnchorLayout::AnchorVertexPair of its own,
+    which Python owns, holding what this one holds.
+    """
+    return AnchorVertexPair(self)
+
+  def __deepcopy__(self, memo: dict) -> AnchorVertexPair:
+    """As '__copy__': C++ copies a QtGraphicsAnchorLayout::AnchorVertexPair whole."""
+    return AnchorVertexPair(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -206,6 +413,31 @@ class AnchorVertexPair(QtGraphicsAnchorLayout.AnchorVertex):
         'ritual_ZN22QtGraphicsAnchorLayout16AnchorVertexPairC1EPNS_12Anchor'
         'VertexES2_PNS_10AnchorDataE',
         self._addressOf(v1), self._addressOf(v2), self._addressOf(data),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: AnchorVertexPair) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtGraphicsAnchorLayout::AnchorVertexPair::AnchorVertexPair(const
+    QtGraphicsAnchorLayout::AnchorVertexPair &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtgraphicsanchorlayout-anchorvertexpair.html
+
+    Parameters
+    ----------
+
+    other : AnchorVertexPair
+      Passed on as a value: Qt reads the C++
+      QtGraphicsAnchorLayout::AnchorVertexPair, which stays Python's own.
+    """
+    #  QtGraphicsAnchorLayout::AnchorVertexPair::AnchorVertexPair(const
+    #      QtGraphicsAnchorLayout::AnchorVertexPair &other)
+    self._noteCreation(AnchorVertexPair, lambda: Rituals.call(
+        'ritual_ZN22QtGraphicsAnchorLayout16AnchorVertexPairC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

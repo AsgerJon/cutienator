@@ -583,3 +583,66 @@ void ritual_ZN18qdesigner_internal14SignaturePanel11closeEditorEv(
     qdesigner_internal::SignaturePanel *self) {
   self->closeEditor();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const QString
+//      qdesigner_internal::SignaturePanel::m_newPrefix
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal14SignaturePanel11m_newPrefix(
+    qdesigner_internal::SignaturePanel *self) {
+  return new QString(self->m_newPrefix);
+}
+
+//  reads the data member SignatureModel *
+//      qdesigner_internal::SignaturePanel::m_model
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::SignatureModel *ritual_get_18qdesigner_internal14SignaturePanel7m_model(
+    qdesigner_internal::SignaturePanel *self) {
+  return self->m_model;
+}
+
+//  writes the data member SignatureModel *
+//      qdesigner_internal::SignaturePanel::m_model
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14SignaturePanel7m_model(
+    qdesigner_internal::SignaturePanel *self,
+    qdesigner_internal::SignatureModel *value) {
+  self->m_model = value;
+}
+
+//  reads the data member QListView *
+//      qdesigner_internal::SignaturePanel::m_listView
+extern "C" Q_DECL_EXPORT
+QListView *ritual_get_18qdesigner_internal14SignaturePanel10m_listView(
+    qdesigner_internal::SignaturePanel *self) {
+  return self->m_listView;
+}
+
+//  writes the data member QListView *
+//      qdesigner_internal::SignaturePanel::m_listView
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14SignaturePanel10m_listView(
+    qdesigner_internal::SignaturePanel *self,
+    QListView *value) {
+  self->m_listView = value;
+}
+
+//  reads the data member QToolButton *
+//      qdesigner_internal::SignaturePanel::m_removeButton
+extern "C" Q_DECL_EXPORT
+QToolButton *ritual_get_18qdesigner_internal14SignaturePanel14m_removeButton(
+    qdesigner_internal::SignaturePanel *self) {
+  return self->m_removeButton;
+}
+
+//  writes the data member QToolButton *
+//      qdesigner_internal::SignaturePanel::m_removeButton
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14SignaturePanel14m_removeButton(
+    qdesigner_internal::SignaturePanel *self,
+    QToolButton *value) {
+  self->m_removeButton = value;
+}

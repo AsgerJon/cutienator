@@ -14,6 +14,10 @@
     ],
     "ritual_own_ZN10Qt3DRender6Render10DepthRange16updatePropertiesEPKNS_12QRenderStateE": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render10DepthRangeC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender6Render10DepthRangeC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

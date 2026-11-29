@@ -11,6 +11,21 @@
     ],
     "ritual_ZN13QSystemLocale24CurrencyToStringArgumentD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN13QSystemLocale24CurrencyToStringArgumentC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_13QSystemLocale24CurrencyToStringArgument5value": [
+      "address", "address"
+    ],
+    "ritual_set_13QSystemLocale24CurrencyToStringArgument5value": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QSystemLocale24CurrencyToStringArgument6symbol": [
+      "text", "address"
+    ],
+    "ritual_set_13QSystemLocale24CurrencyToStringArgument6symbol": [
+      "nothing", "address", "text"
     ]
   }
 }

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QList
@@ -53,7 +55,9 @@ class ChangeZOrderCommand(qdesigner_internal.QDesignerFormWindowCommand):
   Every function of Qt's qdesigner_internal::ChangeZOrderCommand that has a
   ritual and that Python can call so far, 5 names in all: 'init', 'redo',
   'undo', 'reorderWidget', 'reorder'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's qdesigner_internal::ChangeZOrderCommand that Python can read are
+  attributes, 1 in all: 'm_oldParentZOrder'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -123,12 +127,37 @@ class ChangeZOrderCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::ChangeZOrderCommand, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_oldParentZOrder = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_oldParentZOrder.GET
+  def _getM_oldParentZOrder(self) -> QList[QWidget]:
+    """
+    Reads Qt's data member 'QWidgetList
+    qdesigner_internal::ChangeZOrderCommand::m_oldParentZOrder' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this qdesigner_internal::ChangeZOrderCommand. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QWidgetList
+    #      qdesigner_internal::ChangeZOrderCommand::m_oldParentZOrder
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal19ChangeZOrderCommand17m_oldParentZ'
+        'Order',
+    )
+    from ..QtWidgets import QWidget
+    return QList[QWidget]._cuteInside(address, self)
 
   @overload(QList[QWidget], QWidget)
   @overload(QList[QWidget], NoneType)
@@ -177,6 +206,26 @@ class ChangeZOrderCommand(qdesigner_internal.QDesignerFormWindowCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_oldParentZOrder.SET
+  def _setM_oldParentZOrder(self, value: QList[QWidget]) -> None:
+    """
+    Writes Qt's data member 'QWidgetList
+    qdesigner_internal::ChangeZOrderCommand::m_oldParentZOrder'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QWidget
+    if isinstance(value, (list, tuple)):
+      value = QList[QWidget](value)
+    if not isinstance(value, QList[QWidget]):
+      raise TypeException('m_oldParentZOrder', value, QList[QWidget])
+    #  writes the data member QWidgetList
+    #      qdesigner_internal::ChangeZOrderCommand::m_oldParentZOrder
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal19ChangeZOrderCommand17m_oldParentZ'
+        'Order',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

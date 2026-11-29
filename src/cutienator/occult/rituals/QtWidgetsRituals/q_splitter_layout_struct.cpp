@@ -111,3 +111,148 @@ int ritual_ZN21QSplitterLayoutStruct4pickERK5QSizeN2Qt11OrientationE(
 
 #endif  // QT_CONFIG(splitter)
 #endif  // QT_CONFIG(splitter)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(splitter)
+#if QT_CONFIG(splitter)
+#include <QtCore/qrect.h>
+
+//  QSplitterLayoutStruct::QSplitterLayoutStruct(const QSplitterLayoutStruct
+//      &other)
+extern "C" Q_DECL_EXPORT
+QSplitterLayoutStruct *ritual_ZN21QSplitterLayoutStructC1ERKS_(
+    const QSplitterLayoutStruct *other) {
+  return new QSplitterLayoutStruct(*other);
+}
+
+//  reads the data member QRect QSplitterLayoutStruct::rect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_21QSplitterLayoutStruct4rect(QSplitterLayoutStruct *self) {
+  return &self->rect;
+}
+
+//  writes the data member QRect QSplitterLayoutStruct::rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSplitterLayoutStruct4rect(
+    QSplitterLayoutStruct *self,
+    const QRect *value) {
+  self->rect = *value;
+}
+
+//  reads the data member int QSplitterLayoutStruct::sizer
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QSplitterLayoutStruct5sizer(QSplitterLayoutStruct *self) {
+  return self->sizer;
+}
+
+//  writes the data member int QSplitterLayoutStruct::sizer
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSplitterLayoutStruct5sizer(
+    QSplitterLayoutStruct *self,
+    int value) {
+  self->sizer = value;
+}
+
+//  reads the data member uint QSplitterLayoutStruct::collapsed
+extern "C" Q_DECL_EXPORT
+uint ritual_get_21QSplitterLayoutStruct9collapsed(
+    QSplitterLayoutStruct *self) {
+  return self->collapsed;
+}
+
+//  writes the data member uint QSplitterLayoutStruct::collapsed
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSplitterLayoutStruct9collapsed(
+    QSplitterLayoutStruct *self,
+    uint value) {
+  self->collapsed = value;
+}
+
+//  reads the data member uint QSplitterLayoutStruct::collapsible
+extern "C" Q_DECL_EXPORT
+uint ritual_get_21QSplitterLayoutStruct11collapsible(
+    QSplitterLayoutStruct *self) {
+  return self->collapsible;
+}
+
+//  writes the data member uint QSplitterLayoutStruct::collapsible
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSplitterLayoutStruct11collapsible(
+    QSplitterLayoutStruct *self,
+    uint value) {
+  self->collapsible = value;
+}
+
+//  reads the data member QWidget * QSplitterLayoutStruct::widget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_21QSplitterLayoutStruct6widget(
+    QSplitterLayoutStruct *self) {
+  return self->widget;
+}
+
+//  writes the data member QWidget * QSplitterLayoutStruct::widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSplitterLayoutStruct6widget(
+    QSplitterLayoutStruct *self,
+    QWidget *value) {
+  self->widget = value;
+}
+
+//  reads the data member QSplitterHandle * QSplitterLayoutStruct::handle
+extern "C" Q_DECL_EXPORT
+QSplitterHandle *ritual_get_21QSplitterLayoutStruct6handle(
+    QSplitterLayoutStruct *self) {
+  return self->handle;
+}
+
+//  writes the data member QSplitterHandle * QSplitterLayoutStruct::handle
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSplitterLayoutStruct6handle(
+    QSplitterLayoutStruct *self,
+    QSplitterHandle *value) {
+  self->handle = value;
+}
+
+//  QList<QSplitterLayoutStruct *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSplitterLayoutStruct *> *ritual_list_make_QSplitterLayoutStruct_ptr() {
+  return new QList<QSplitterLayoutStruct *>();
+}
+
+//  void QList<QSplitterLayoutStruct *>::append(const QSplitterLayoutStruct *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSplitterLayoutStruct_ptr(
+    QList<QSplitterLayoutStruct *> *self,
+    QSplitterLayoutStruct *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QSplitterLayoutStruct *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSplitterLayoutStruct_ptr(
+    const QList<QSplitterLayoutStruct *> *self) {
+  return self->size();
+}
+
+//  const QSplitterLayoutStruct * &QList<QSplitterLayoutStruct
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QSplitterLayoutStruct *ritual_list_at_QSplitterLayoutStruct_ptr(
+    const QList<QSplitterLayoutStruct *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QSplitterLayoutStruct *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSplitterLayoutStruct_ptr(
+    QList<QSplitterLayoutStruct *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(splitter)
+#endif  // QT_CONFIG(splitter)

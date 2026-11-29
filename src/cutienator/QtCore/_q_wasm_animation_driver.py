@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -50,7 +52,9 @@ class QWasmAnimationDriver(QAnimationDriver):
   Python can call so far, 8 names in all: 'metaObject', 'tr', 'elapsed',
   'start', 'stop', 'handleAnimationFrame', 'handleFallbackTimeout',
   'getCurrentTimeFromTimeline'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QWasmAnimationDriver that Python can
+  read are attributes, 3 in all: 'm_animateCallbackHandle',
+  'm_startTimestamp', 'm_currentTimestamp'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -154,12 +158,52 @@ class QWasmAnimationDriver(QAnimationDriver):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWasmAnimationDriver, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_animateCallbackHandle = Field()
+  m_startTimestamp = Field()
+  m_currentTimestamp = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_animateCallbackHandle.GET
+  def _getM_animateCallbackHandle(self) -> int:
+    """
+    Reads Qt's data member 'uint32_t
+    QWasmAnimationDriver::m_animateCallbackHandle'.
+    """
+    #  reads the data member uint32_t
+    #      QWasmAnimationDriver::m_animateCallbackHandle
+    return self.uglySide.call(
+        'ritual_get_20QWasmAnimationDriver23m_animateCallbackHandle',
+    )
+
+  @m_startTimestamp.GET
+  def _getM_startTimestamp(self) -> float:
+    """
+    Reads Qt's data member 'double QWasmAnimationDriver::m_startTimestamp'.
+    """
+    #  reads the data member double QWasmAnimationDriver::m_startTimestamp
+    return self.uglySide.call(
+        'ritual_get_20QWasmAnimationDriver16m_startTimestamp',
+    )
+
+  @m_currentTimestamp.GET
+  def _getM_currentTimestamp(self) -> float:
+    """
+    Reads Qt's data member 'double QWasmAnimationDriver::m_currentTimestamp'.
+    """
+    #  reads the data member double QWasmAnimationDriver::m_currentTimestamp
+    return self.uglySide.call(
+        'ritual_get_20QWasmAnimationDriver18m_currentTimestamp',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -210,6 +254,48 @@ class QWasmAnimationDriver(QAnimationDriver):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_animateCallbackHandle.SET
+  def _setM_animateCallbackHandle(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint32_t
+    QWasmAnimationDriver::m_animateCallbackHandle'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_animateCallbackHandle', value, int)
+    #  writes the data member uint32_t
+    #      QWasmAnimationDriver::m_animateCallbackHandle
+    self.uglySide.call(
+        'ritual_set_20QWasmAnimationDriver23m_animateCallbackHandle', value,
+    )
+
+  @m_startTimestamp.SET
+  def _setM_startTimestamp(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double QWasmAnimationDriver::m_startTimestamp'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_startTimestamp', value, int, float)
+    #  writes the data member double QWasmAnimationDriver::m_startTimestamp
+    self.uglySide.call(
+        'ritual_set_20QWasmAnimationDriver16m_startTimestamp', value,
+    )
+
+  @m_currentTimestamp.SET
+  def _setM_currentTimestamp(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double
+    QWasmAnimationDriver::m_currentTimestamp'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_currentTimestamp', value, int, float)
+    #  writes the data member double QWasmAnimationDriver::m_currentTimestamp
+    self.uglySide.call(
+        'ritual_set_20QWasmAnimationDriver18m_currentTimestamp', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

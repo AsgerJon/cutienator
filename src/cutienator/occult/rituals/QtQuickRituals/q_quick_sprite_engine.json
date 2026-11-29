@@ -71,6 +71,24 @@
     ],
     "ritual_drop_QQuickSpriteEngine__QQmlListProperty_QQuickSprite": [
       "nothing", "address"
+    ],
+    "ritual_get_18QQuickSpriteEngine9m_sprites": ["address", "address"],
+    "ritual_set_18QQuickSpriteEngine9m_sprites": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickSpriteEngine22m_startedImageAssembly": [
+      "bool", "address"
+    ],
+    "ritual_set_18QQuickSpriteEngine22m_startedImageAssembly": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQuickSpriteEngine8m_loaded": ["bool", "address"],
+    "ritual_set_18QQuickSpriteEngine8m_loaded": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQuickSpriteEngine15m_errorsPrinted": ["bool", "address"],
+    "ritual_set_18QQuickSpriteEngine15m_errorsPrinted": [
+      "nothing", "address", "bool"
     ]
   }
 }

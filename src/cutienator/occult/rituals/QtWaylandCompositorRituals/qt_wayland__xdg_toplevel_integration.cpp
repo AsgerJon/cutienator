@@ -939,3 +939,79 @@ bool ritual_own_ZN9QtWayland22XdgToplevelIntegration11eventFilterEP7QObjectP6QEv
 }
 
 #endif  // QT_CONFIG(wayland_compositor_quick)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(wayland_compositor_quick)
+
+//  reads the data member QWaylandQuickShellSurfaceItem *
+//      QtWayland::XdgToplevelIntegration::m_item
+extern "C" Q_DECL_EXPORT
+QWaylandQuickShellSurfaceItem *ritual_get_9QtWayland22XdgToplevelIntegration6m_item(
+    QtWayland::XdgToplevelIntegration *self) {
+  return self->m_item;
+}
+
+//  writes the data member QWaylandQuickShellSurfaceItem *
+//      QtWayland::XdgToplevelIntegration::m_item
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtWayland22XdgToplevelIntegration6m_item(
+    QtWayland::XdgToplevelIntegration *self,
+    QWaylandQuickShellSurfaceItem *value) {
+  self->m_item = value;
+}
+
+//  reads the data member QWaylandXdgSurface *
+//      QtWayland::XdgToplevelIntegration::m_xdgSurface
+extern "C" Q_DECL_EXPORT
+QWaylandXdgSurface *ritual_get_9QtWayland22XdgToplevelIntegration12m_xdgSurface(
+    QtWayland::XdgToplevelIntegration *self) {
+  return self->m_xdgSurface;
+}
+
+//  writes the data member QWaylandXdgSurface *
+//      QtWayland::XdgToplevelIntegration::m_xdgSurface
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtWayland22XdgToplevelIntegration12m_xdgSurface(
+    QtWayland::XdgToplevelIntegration *self,
+    QWaylandXdgSurface *value) {
+  self->m_xdgSurface = value;
+}
+
+//  reads the data member QWaylandXdgToplevel *
+//      QtWayland::XdgToplevelIntegration::m_toplevel
+extern "C" Q_DECL_EXPORT
+QWaylandXdgToplevel *ritual_get_9QtWayland22XdgToplevelIntegration10m_toplevel(
+    QtWayland::XdgToplevelIntegration *self) {
+  return self->m_toplevel;
+}
+
+//  writes the data member QWaylandXdgToplevel *
+//      QtWayland::XdgToplevelIntegration::m_toplevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtWayland22XdgToplevelIntegration10m_toplevel(
+    QtWayland::XdgToplevelIntegration *self,
+    QWaylandXdgToplevel *value) {
+  self->m_toplevel = value;
+}
+
+//  reads the data member GrabberState
+//      QtWayland::XdgToplevelIntegration::grabberState
+extern "C" Q_DECL_EXPORT
+QtWayland::XdgToplevelIntegration::GrabberState ritual_get_9QtWayland22XdgToplevelIntegration12grabberState(
+    QtWayland::XdgToplevelIntegration *self) {
+  return self->grabberState;
+}
+
+//  writes the data member GrabberState
+//      QtWayland::XdgToplevelIntegration::grabberState
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtWayland22XdgToplevelIntegration12grabberState(
+    QtWayland::XdgToplevelIntegration *self,
+    QtWayland::XdgToplevelIntegration::GrabberState value) {
+  self->grabberState = value;
+}
+
+#endif  // QT_CONFIG(wayland_compositor_quick)

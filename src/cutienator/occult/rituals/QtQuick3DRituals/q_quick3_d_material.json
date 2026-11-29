@@ -58,6 +58,18 @@
     ],
     "ritual_own_ZN16QQuick3DMaterial10itemChangeEN14QQuick3DObject10ItemChangeERKNS0_14ItemChangeDataE": [
       "nothing", "address", "int", "address"
+    ],
+    "ritual_get_16QQuick3DMaterial10m_iblProbe": ["address", "address"],
+    "ritual_set_16QQuick3DMaterial10m_iblProbe": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuick3DMaterial10m_cullMode": ["int", "address"],
+    "ritual_set_16QQuick3DMaterial10m_cullMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQuick3DMaterial15m_depthDrawMode": ["int", "address"],
+    "ritual_set_16QQuick3DMaterial15m_depthDrawMode": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -9,6 +9,9 @@
     "ritual_ZN9QHashSeed10globalSeedEv": ["address"],
     "ritual_ZN9QHashSeed26setDeterministicGlobalSeedEv": ["nothing"],
     "ritual_ZN9QHashSeed21resetRandomGlobalSeedEv": ["nothing"],
-    "ritual_ZN9QHashSeedD1Ev": ["nothing", "address"]
+    "ritual_ZN9QHashSeedD1Ev": ["nothing", "address"],
+    "ritual_ZN9QHashSeedC1ERKS_": ["address", "address"],
+    "ritual_get_9QHashSeed4data": ["size_t", "address"],
+    "ritual_set_9QHashSeed4data": ["nothing", "address", "size_t"]
   }
 }

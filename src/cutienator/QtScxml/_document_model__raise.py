@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -42,7 +44,9 @@ class Raise(DocumentModel.Instruction):
 
   Every function of Qt's DocumentModel::Raise that has a ritual and that
   Python can call so far, 1 name in all: 'accept'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  DocumentModel::Raise that Python can read are attributes, 1 in all:
+  'event'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -85,6 +89,12 @@ class Raise(DocumentModel.Instruction):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DocumentModel::Raise, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  event = Field()
 
   #  Virtual Variables
 
@@ -92,9 +102,28 @@ class Raise(DocumentModel.Instruction):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @event.GET
+  def _getEvent(self) -> str:
+    """
+    Reads Qt's data member 'QString DocumentModel::Raise::event'.
+    """
+    #  reads the data member QString DocumentModel::Raise::event
+    return self.uglySide.call('ritual_get_13DocumentModel5Raise5event')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @event.SET
+  def _setEvent(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DocumentModel::Raise::event'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('event', value, str)
+    #  writes the data member QString DocumentModel::Raise::event
+    self.uglySide.call('ritual_set_13DocumentModel5Raise5event', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

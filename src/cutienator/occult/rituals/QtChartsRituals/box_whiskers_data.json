@@ -6,6 +6,45 @@
   ],
   "sigils": {
     "ritual_ZN15BoxWhiskersDataC1Ev": ["address"],
-    "ritual_ZN15BoxWhiskersDataD1Ev": ["nothing", "address"]
+    "ritual_ZN15BoxWhiskersDataD1Ev": ["nothing", "address"],
+    "ritual_ZN15BoxWhiskersDataC1ERKS_": ["address", "address"],
+    "ritual_get_15BoxWhiskersData14m_lowerExtreme": ["double", "address"],
+    "ritual_set_15BoxWhiskersData14m_lowerExtreme": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_15BoxWhiskersData15m_lowerQuartile": ["double", "address"],
+    "ritual_set_15BoxWhiskersData15m_lowerQuartile": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_15BoxWhiskersData8m_median": ["double", "address"],
+    "ritual_set_15BoxWhiskersData8m_median": ["nothing", "address", "double"],
+    "ritual_get_15BoxWhiskersData15m_upperQuartile": ["double", "address"],
+    "ritual_set_15BoxWhiskersData15m_upperQuartile": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_15BoxWhiskersData14m_upperExtreme": ["double", "address"],
+    "ritual_set_15BoxWhiskersData14m_upperExtreme": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_15BoxWhiskersData7m_index": ["int", "address"],
+    "ritual_set_15BoxWhiskersData7m_index": ["nothing", "address", "int"],
+    "ritual_get_15BoxWhiskersData10m_boxItems": ["int", "address"],
+    "ritual_set_15BoxWhiskersData10m_boxItems": ["nothing", "address", "int"],
+    "ritual_get_15BoxWhiskersData6m_maxX": ["double", "address"],
+    "ritual_set_15BoxWhiskersData6m_maxX": ["nothing", "address", "double"],
+    "ritual_get_15BoxWhiskersData6m_minX": ["double", "address"],
+    "ritual_set_15BoxWhiskersData6m_minX": ["nothing", "address", "double"],
+    "ritual_get_15BoxWhiskersData6m_maxY": ["double", "address"],
+    "ritual_set_15BoxWhiskersData6m_maxY": ["nothing", "address", "double"],
+    "ritual_get_15BoxWhiskersData6m_minY": ["double", "address"],
+    "ritual_set_15BoxWhiskersData6m_minY": ["nothing", "address", "double"],
+    "ritual_get_15BoxWhiskersData13m_seriesIndex": ["int", "address"],
+    "ritual_set_15BoxWhiskersData13m_seriesIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15BoxWhiskersData13m_seriesCount": ["int", "address"],
+    "ritual_set_15BoxWhiskersData13m_seriesCount": [
+      "nothing", "address", "int"
+    ]
   }
 }

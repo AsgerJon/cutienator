@@ -8,6 +8,8 @@
     "ritual_ZN15QGeoPathForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN15QGeoPathForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN15QGeoPathForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN15QGeoPathForeignC1Ev": ["address"],
+    "ritual_ZN15QGeoPathForeignC1ERKS_": ["address", "address"]
   }
 }

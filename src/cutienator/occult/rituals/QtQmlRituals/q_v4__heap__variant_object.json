@@ -13,6 +13,16 @@
     ],
     "ritual_ZN3QV44Heap13VariantObject26removeVmePropertyReferenceEv": [
       "nothing", "address"
+    ],
+    "ritual_get_3QV44Heap13VariantObject25vmePropertyReferenceCount": [
+      "int", "address"
+    ],
+    "ritual_set_3QV44Heap13VariantObject25vmePropertyReferenceCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV44Heap13VariantObject10scarceData": ["address", "address"],
+    "ritual_set_3QV44Heap13VariantObject10scarceData": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -155,3 +155,219 @@ QString *ritual_own_ZNK17QSqlResultPrivate11fieldSerialEx(
     qsizetype a0) {
   return new QString(self->QSqlResultPrivate::fieldSerial(a0));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtSql/qsqlerror.h>
+#include <QtCore/qlist.h>
+
+//  QSqlResultPrivate::QSqlResultPrivate(const QSqlResultPrivate &other)
+extern "C" Q_DECL_EXPORT
+QSqlResultPrivate *ritual_ZN17QSqlResultPrivateC1ERKS_(
+    const QSqlResultPrivate *other) {
+  return new CuteQSqlResultPrivate(*other);
+}
+
+//  reads the data member QSqlResult * QSqlResultPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QSqlResult *ritual_get_17QSqlResultPrivate5q_ptr(QSqlResultPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QSqlResult * QSqlResultPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSqlResultPrivate5q_ptr(
+    QSqlResultPrivate *self,
+    QSqlResult *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member QString QSqlResultPrivate::sql
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QSqlResultPrivate3sql(QSqlResultPrivate *self) {
+  return new QString(self->sql);
+}
+
+//  writes the data member QString QSqlResultPrivate::sql
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSqlResultPrivate3sql(
+    QSqlResultPrivate *self,
+    const QString *value) {
+  self->sql = *value;
+}
+
+//  reads the data member QSqlError QSqlResultPrivate::error
+extern "C" Q_DECL_EXPORT
+QSqlError *ritual_get_17QSqlResultPrivate5error(QSqlResultPrivate *self) {
+  return &self->error;
+}
+
+//  writes the data member QSqlError QSqlResultPrivate::error
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSqlResultPrivate5error(
+    QSqlResultPrivate *self,
+    const QSqlError *value) {
+  self->error = *value;
+}
+
+//  reads the data member QString QSqlResultPrivate::executedQuery
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QSqlResultPrivate13executedQuery(
+    QSqlResultPrivate *self) {
+  return new QString(self->executedQuery);
+}
+
+//  writes the data member QString QSqlResultPrivate::executedQuery
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSqlResultPrivate13executedQuery(
+    QSqlResultPrivate *self,
+    const QString *value) {
+  self->executedQuery = *value;
+}
+
+//  reads the data member QList<QVariant> QSqlResultPrivate::values
+extern "C" Q_DECL_EXPORT
+QList<QVariant> *ritual_get_17QSqlResultPrivate6values(
+    QSqlResultPrivate *self) {
+  return &self->values;
+}
+
+//  writes the data member QList<QVariant> QSqlResultPrivate::values
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSqlResultPrivate6values(
+    QSqlResultPrivate *self,
+    const QList<QVariant> *value) {
+  self->values = *value;
+}
+
+//  reads the data member QHolderVector QSqlResultPrivate::holders
+extern "C" Q_DECL_EXPORT
+QList<QHolder> *ritual_get_17QSqlResultPrivate7holders(
+    QSqlResultPrivate *self) {
+  return &self->holders;
+}
+
+//  writes the data member QHolderVector QSqlResultPrivate::holders
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSqlResultPrivate7holders(
+    QSqlResultPrivate *self,
+    const QList<QHolder> *value) {
+  self->holders = *value;
+}
+
+//  reads the data member QSqlResult::BindingSyntax QSqlResultPrivate::binds
+extern "C" Q_DECL_EXPORT
+QSqlResult::BindingSyntax ritual_get_17QSqlResultPrivate5binds(
+    QSqlResultPrivate *self) {
+  return self->binds;
+}
+
+//  writes the data member QSqlResult::BindingSyntax QSqlResultPrivate::binds
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSqlResultPrivate5binds(
+    QSqlResultPrivate *self,
+    QSqlResult::BindingSyntax value) {
+  self->binds = value;
+}
+
+//  reads the data member QSql::NumericalPrecisionPolicy
+//      QSqlResultPrivate::precisionPolicy
+extern "C" Q_DECL_EXPORT
+QSql::NumericalPrecisionPolicy ritual_get_17QSqlResultPrivate15precisionPolicy(
+    QSqlResultPrivate *self) {
+  return self->precisionPolicy;
+}
+
+//  writes the data member QSql::NumericalPrecisionPolicy
+//      QSqlResultPrivate::precisionPolicy
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSqlResultPrivate15precisionPolicy(
+    QSqlResultPrivate *self,
+    QSql::NumericalPrecisionPolicy value) {
+  self->precisionPolicy = value;
+}
+
+//  reads the data member int QSqlResultPrivate::idx
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QSqlResultPrivate3idx(QSqlResultPrivate *self) {
+  return self->idx;
+}
+
+//  writes the data member int QSqlResultPrivate::idx
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSqlResultPrivate3idx(QSqlResultPrivate *self, int value) {
+  self->idx = value;
+}
+
+//  reads the data member int QSqlResultPrivate::bindCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QSqlResultPrivate9bindCount(QSqlResultPrivate *self) {
+  return self->bindCount;
+}
+
+//  writes the data member int QSqlResultPrivate::bindCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSqlResultPrivate9bindCount(
+    QSqlResultPrivate *self,
+    int value) {
+  self->bindCount = value;
+}
+
+//  reads the data member bool QSqlResultPrivate::active
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QSqlResultPrivate6active(QSqlResultPrivate *self) {
+  return self->active;
+}
+
+//  writes the data member bool QSqlResultPrivate::active
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSqlResultPrivate6active(
+    QSqlResultPrivate *self,
+    bool value) {
+  self->active = value;
+}
+
+//  reads the data member bool QSqlResultPrivate::isSel
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QSqlResultPrivate5isSel(QSqlResultPrivate *self) {
+  return self->isSel;
+}
+
+//  writes the data member bool QSqlResultPrivate::isSel
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSqlResultPrivate5isSel(
+    QSqlResultPrivate *self,
+    bool value) {
+  self->isSel = value;
+}
+
+//  reads the data member bool QSqlResultPrivate::forwardOnly
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QSqlResultPrivate11forwardOnly(QSqlResultPrivate *self) {
+  return self->forwardOnly;
+}
+
+//  writes the data member bool QSqlResultPrivate::forwardOnly
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSqlResultPrivate11forwardOnly(
+    QSqlResultPrivate *self,
+    bool value) {
+  self->forwardOnly = value;
+}
+
+//  reads the data member bool QSqlResultPrivate::positionalBindingEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QSqlResultPrivate24positionalBindingEnabled(
+    QSqlResultPrivate *self) {
+  return self->positionalBindingEnabled;
+}
+
+//  writes the data member bool QSqlResultPrivate::positionalBindingEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSqlResultPrivate24positionalBindingEnabled(
+    QSqlResultPrivate *self,
+    bool value) {
+  self->positionalBindingEnabled = value;
+}

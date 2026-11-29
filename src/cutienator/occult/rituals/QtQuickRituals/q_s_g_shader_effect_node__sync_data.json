@@ -5,6 +5,44 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN19QSGShaderEffectNode8SyncDataD1Ev": ["nothing", "address"]
+    "ritual_ZN19QSGShaderEffectNode8SyncDataD1Ev": ["nothing", "address"],
+    "ritual_ZN19QSGShaderEffectNode8SyncDataC1Ev": ["address"],
+    "ritual_ZN19QSGShaderEffectNode8SyncDataC1ERKS0_": ["address", "address"],
+    "ritual_get_19QSGShaderEffectNode8SyncData5dirty": ["int", "address"],
+    "ritual_set_19QSGShaderEffectNode8SyncData5dirty": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QSGShaderEffectNode8SyncData8cullMode": ["int", "address"],
+    "ritual_set_19QSGShaderEffectNode8SyncData8cullMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QSGShaderEffectNode8SyncData8blending": ["bool", "address"],
+    "ritual_set_19QSGShaderEffectNode8SyncData8blending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QSGShaderEffectNode8SyncData6vertex": [
+      "address", "address"
+    ],
+    "ritual_set_19QSGShaderEffectNode8SyncData6vertex": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSGShaderEffectNode8SyncData8fragment": [
+      "address", "address"
+    ],
+    "ritual_set_19QSGShaderEffectNode8SyncData8fragment": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSGShaderEffectNode8SyncData20materialTypeCacheKey": [
+      "address", "address"
+    ],
+    "ritual_set_19QSGShaderEffectNode8SyncData20materialTypeCacheKey": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSGShaderEffectNode8SyncData9viewCount": [
+      "signed char", "address"
+    ],
+    "ritual_set_19QSGShaderEffectNode8SyncData9viewCount": [
+      "nothing", "address", "signed char"
+    ]
   }
 }

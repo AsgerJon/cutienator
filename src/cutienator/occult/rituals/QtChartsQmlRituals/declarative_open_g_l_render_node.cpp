@@ -922,3 +922,432 @@ void ritual_own_ZN27DeclarativeOpenGLRenderNode15setAntialiasingEb(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+#include <QtChartsQml/6.12.0/QtChartsQml/private/declarativeabstractrendernode_p.h>
+#include <QtCore/qpoint.h>
+
+//  reads the data member QSGTexture * DeclarativeOpenGLRenderNode::m_texture
+extern "C" Q_DECL_EXPORT
+QSGTexture *ritual_get_27DeclarativeOpenGLRenderNode9m_texture(
+    DeclarativeOpenGLRenderNode *self) {
+  return self->m_texture;
+}
+
+//  writes the data member QSGTexture *
+//      DeclarativeOpenGLRenderNode::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_27DeclarativeOpenGLRenderNode9m_texture(
+    DeclarativeOpenGLRenderNode *self,
+    QSGTexture *value) {
+  self->m_texture = value;
+}
+
+//  reads the data member QSGImageNode *
+//      DeclarativeOpenGLRenderNode::m_imageNode
+extern "C" Q_DECL_EXPORT
+QSGImageNode *ritual_get_27DeclarativeOpenGLRenderNode11m_imageNode(
+    DeclarativeOpenGLRenderNode *self) {
+  return self->m_imageNode;
+}
+
+//  writes the data member QSGImageNode *
+//      DeclarativeOpenGLRenderNode::m_imageNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_27DeclarativeOpenGLRenderNode11m_imageNode(
+    DeclarativeOpenGLRenderNode *self,
+    QSGImageNode *value) {
+  self->m_imageNode = value;
+}
+
+//  reads the data member QQuickWindow *
+//      DeclarativeOpenGLRenderNode::m_window
+extern "C" Q_DECL_EXPORT
+QQuickWindow *ritual_get_27DeclarativeOpenGLRenderNode8m_window(
+    DeclarativeOpenGLRenderNode *self) {
+  return self->m_window;
+}
+
+//  writes the data member QQuickWindow *
+//      DeclarativeOpenGLRenderNode::m_window
+extern "C" Q_DECL_EXPORT
+void ritual_set_27DeclarativeOpenGLRenderNode8m_window(
+    DeclarativeOpenGLRenderNode *self,
+    QQuickWindow *value) {
+  self->m_window = value;
+}
+
+//  reads the data member QQuickWindow::CreateTextureOptions
+//      DeclarativeOpenGLRenderNode::m_textureOptions
+extern "C" Q_DECL_EXPORT
+int ritual_get_27DeclarativeOpenGLRenderNode16m_textureOptions(
+    DeclarativeOpenGLRenderNode *self) {
+  return static_cast<int>(self->m_textureOptions.toInt());
+}
+
+//  writes the data member QQuickWindow::CreateTextureOptions
+//      DeclarativeOpenGLRenderNode::m_textureOptions
+extern "C" Q_DECL_EXPORT
+void ritual_set_27DeclarativeOpenGLRenderNode16m_textureOptions(
+    DeclarativeOpenGLRenderNode *self,
+    int value) {
+  self->m_textureOptions = QFlags<QQuickWindow::CreateTextureOption>::fromInt(value);
+}
+
+//  reads the data member QSize DeclarativeOpenGLRenderNode::m_textureSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_27DeclarativeOpenGLRenderNode13m_textureSize(
+    DeclarativeOpenGLRenderNode *self) {
+  return &self->m_textureSize;
+}
+
+//  writes the data member QSize DeclarativeOpenGLRenderNode::m_textureSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_27DeclarativeOpenGLRenderNode13m_textureSize(
+    DeclarativeOpenGLRenderNode *self,
+    const QSize *value) {
+  self->m_textureSize = *value;
+}
+
+//  reads the data member bool DeclarativeOpenGLRenderNode::m_recreateFbo
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27DeclarativeOpenGLRenderNode13m_recreateFbo(
+    DeclarativeOpenGLRenderNode *self) {
+  return self->m_recreateFbo;
+}
+
+//  writes the data member bool DeclarativeOpenGLRenderNode::m_recreateFbo
+extern "C" Q_DECL_EXPORT
+void ritual_set_27DeclarativeOpenGLRenderNode13m_recreateFbo(
+    DeclarativeOpenGLRenderNode *self,
+    bool value) {
+  self->m_recreateFbo = value;
+}
+
+//  reads the data member QOpenGLFramebufferObject *
+//      DeclarativeOpenGLRenderNode::m_fbo
+extern "C" Q_DECL_EXPORT
+QOpenGLFramebufferObject *ritual_get_27DeclarativeOpenGLRenderNode5m_fbo(
+    DeclarativeOpenGLRenderNode *self) {
+  return self->m_fbo;
+}
+
+//  writes the data member QOpenGLFramebufferObject *
+//      DeclarativeOpenGLRenderNode::m_fbo
+extern "C" Q_DECL_EXPORT
+void ritual_set_27DeclarativeOpenGLRenderNode5m_fbo(
+    DeclarativeOpenGLRenderNode *self,
+    QOpenGLFramebufferObject *value) {
+  self->m_fbo = value;
+}
+
+//  reads the data member QOpenGLFramebufferObject *
+//      DeclarativeOpenGLRenderNode::m_resolvedFbo
+extern "C" Q_DECL_EXPORT
+QOpenGLFramebufferObject *ritual_get_27DeclarativeOpenGLRenderNode13m_resolvedFbo(
+    DeclarativeOpenGLRenderNode *self) {
+  return self->m_resolvedFbo;
+}
+
+//  writes the data member QOpenGLFramebufferObject *
+//      DeclarativeOpenGLRenderNode::m_resolvedFbo
+extern "C" Q_DECL_EXPORT
+void ritual_set_27DeclarativeOpenGLRenderNode13m_resolvedFbo(
+    DeclarativeOpenGLRenderNode *self,
+    QOpenGLFramebufferObject *value) {
+  self->m_resolvedFbo = value;
+}
+
+//  reads the data member QOpenGLFramebufferObject *
+//      DeclarativeOpenGLRenderNode::m_selectionFbo
+extern "C" Q_DECL_EXPORT
+QOpenGLFramebufferObject *ritual_get_27DeclarativeOpenGLRenderNode14m_selectionFbo(
+    DeclarativeOpenGLRenderNode *self) {
+  return self->m_selectionFbo;
+}
+
+//  writes the data member QOpenGLFramebufferObject *
+//      DeclarativeOpenGLRenderNode::m_selectionFbo
+extern "C" Q_DECL_EXPORT
+void ritual_set_27DeclarativeOpenGLRenderNode14m_selectionFbo(
+    DeclarativeOpenGLRenderNode *self,
+    QOpenGLFramebufferObject *value) {
+  self->m_selectionFbo = value;
+}
+
+//  reads the data member QOpenGLShaderProgram *
+//      DeclarativeOpenGLRenderNode::m_program
+extern "C" Q_DECL_EXPORT
+QOpenGLShaderProgram *ritual_get_27DeclarativeOpenGLRenderNode9m_program(
+    DeclarativeOpenGLRenderNode *self) {
+  return self->m_program;
+}
+
+//  writes the data member QOpenGLShaderProgram *
+//      DeclarativeOpenGLRenderNode::m_program
+extern "C" Q_DECL_EXPORT
+void ritual_set_27DeclarativeOpenGLRenderNode9m_program(
+    DeclarativeOpenGLRenderNode *self,
+    QOpenGLShaderProgram *value) {
+  self->m_program = value;
+}
+
+//  reads the data member int DeclarativeOpenGLRenderNode::m_shaderAttribLoc
+extern "C" Q_DECL_EXPORT
+int ritual_get_27DeclarativeOpenGLRenderNode17m_shaderAttribLoc(
+    DeclarativeOpenGLRenderNode *self) {
+  return self->m_shaderAttribLoc;
+}
+
+//  writes the data member int DeclarativeOpenGLRenderNode::m_shaderAttribLoc
+extern "C" Q_DECL_EXPORT
+void ritual_set_27DeclarativeOpenGLRenderNode17m_shaderAttribLoc(
+    DeclarativeOpenGLRenderNode *self,
+    int value) {
+  self->m_shaderAttribLoc = value;
+}
+
+//  reads the data member int DeclarativeOpenGLRenderNode::m_colorUniformLoc
+extern "C" Q_DECL_EXPORT
+int ritual_get_27DeclarativeOpenGLRenderNode17m_colorUniformLoc(
+    DeclarativeOpenGLRenderNode *self) {
+  return self->m_colorUniformLoc;
+}
+
+//  writes the data member int DeclarativeOpenGLRenderNode::m_colorUniformLoc
+extern "C" Q_DECL_EXPORT
+void ritual_set_27DeclarativeOpenGLRenderNode17m_colorUniformLoc(
+    DeclarativeOpenGLRenderNode *self,
+    int value) {
+  self->m_colorUniformLoc = value;
+}
+
+//  reads the data member int DeclarativeOpenGLRenderNode::m_minUniformLoc
+extern "C" Q_DECL_EXPORT
+int ritual_get_27DeclarativeOpenGLRenderNode15m_minUniformLoc(
+    DeclarativeOpenGLRenderNode *self) {
+  return self->m_minUniformLoc;
+}
+
+//  writes the data member int DeclarativeOpenGLRenderNode::m_minUniformLoc
+extern "C" Q_DECL_EXPORT
+void ritual_set_27DeclarativeOpenGLRenderNode15m_minUniformLoc(
+    DeclarativeOpenGLRenderNode *self,
+    int value) {
+  self->m_minUniformLoc = value;
+}
+
+//  reads the data member int DeclarativeOpenGLRenderNode::m_deltaUniformLoc
+extern "C" Q_DECL_EXPORT
+int ritual_get_27DeclarativeOpenGLRenderNode17m_deltaUniformLoc(
+    DeclarativeOpenGLRenderNode *self) {
+  return self->m_deltaUniformLoc;
+}
+
+//  writes the data member int DeclarativeOpenGLRenderNode::m_deltaUniformLoc
+extern "C" Q_DECL_EXPORT
+void ritual_set_27DeclarativeOpenGLRenderNode17m_deltaUniformLoc(
+    DeclarativeOpenGLRenderNode *self,
+    int value) {
+  self->m_deltaUniformLoc = value;
+}
+
+//  reads the data member int
+//      DeclarativeOpenGLRenderNode::m_pointSizeUniformLoc
+extern "C" Q_DECL_EXPORT
+int ritual_get_27DeclarativeOpenGLRenderNode21m_pointSizeUniformLoc(
+    DeclarativeOpenGLRenderNode *self) {
+  return self->m_pointSizeUniformLoc;
+}
+
+//  writes the data member int
+//      DeclarativeOpenGLRenderNode::m_pointSizeUniformLoc
+extern "C" Q_DECL_EXPORT
+void ritual_set_27DeclarativeOpenGLRenderNode21m_pointSizeUniformLoc(
+    DeclarativeOpenGLRenderNode *self,
+    int value) {
+  self->m_pointSizeUniformLoc = value;
+}
+
+//  reads the data member int DeclarativeOpenGLRenderNode::m_matrixUniformLoc
+extern "C" Q_DECL_EXPORT
+int ritual_get_27DeclarativeOpenGLRenderNode18m_matrixUniformLoc(
+    DeclarativeOpenGLRenderNode *self) {
+  return self->m_matrixUniformLoc;
+}
+
+//  writes the data member int
+//      DeclarativeOpenGLRenderNode::m_matrixUniformLoc
+extern "C" Q_DECL_EXPORT
+void ritual_set_27DeclarativeOpenGLRenderNode18m_matrixUniformLoc(
+    DeclarativeOpenGLRenderNode *self,
+    int value) {
+  self->m_matrixUniformLoc = value;
+}
+
+//  reads the data member bool DeclarativeOpenGLRenderNode::m_renderNeeded
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27DeclarativeOpenGLRenderNode14m_renderNeeded(
+    DeclarativeOpenGLRenderNode *self) {
+  return self->m_renderNeeded;
+}
+
+//  writes the data member bool DeclarativeOpenGLRenderNode::m_renderNeeded
+extern "C" Q_DECL_EXPORT
+void ritual_set_27DeclarativeOpenGLRenderNode14m_renderNeeded(
+    DeclarativeOpenGLRenderNode *self,
+    bool value) {
+  self->m_renderNeeded = value;
+}
+
+//  reads the data member QRectF DeclarativeOpenGLRenderNode::m_rect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_27DeclarativeOpenGLRenderNode6m_rect(
+    DeclarativeOpenGLRenderNode *self) {
+  return &self->m_rect;
+}
+
+//  writes the data member QRectF DeclarativeOpenGLRenderNode::m_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_27DeclarativeOpenGLRenderNode6m_rect(
+    DeclarativeOpenGLRenderNode *self,
+    const QRectF *value) {
+  self->m_rect = *value;
+}
+
+//  reads the data member bool DeclarativeOpenGLRenderNode::m_antialiasing
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27DeclarativeOpenGLRenderNode14m_antialiasing(
+    DeclarativeOpenGLRenderNode *self) {
+  return self->m_antialiasing;
+}
+
+//  writes the data member bool DeclarativeOpenGLRenderNode::m_antialiasing
+extern "C" Q_DECL_EXPORT
+void ritual_set_27DeclarativeOpenGLRenderNode14m_antialiasing(
+    DeclarativeOpenGLRenderNode *self,
+    bool value) {
+  self->m_antialiasing = value;
+}
+
+//  reads the data member QList<QMouseEvent *>
+//      DeclarativeOpenGLRenderNode::m_mouseEvents
+extern "C" Q_DECL_EXPORT
+QList<QMouseEvent *> *ritual_get_27DeclarativeOpenGLRenderNode13m_mouseEvents(
+    DeclarativeOpenGLRenderNode *self) {
+  return &self->m_mouseEvents;
+}
+
+//  writes the data member QList<QMouseEvent *>
+//      DeclarativeOpenGLRenderNode::m_mouseEvents
+extern "C" Q_DECL_EXPORT
+void ritual_set_27DeclarativeOpenGLRenderNode13m_mouseEvents(
+    DeclarativeOpenGLRenderNode *self,
+    const QList<QMouseEvent *> *value) {
+  self->m_mouseEvents = *value;
+}
+
+//  reads the data member QList<MouseEventResponse>
+//      DeclarativeOpenGLRenderNode::m_mouseEventResponses
+extern "C" Q_DECL_EXPORT
+QList<MouseEventResponse> *ritual_get_27DeclarativeOpenGLRenderNode21m_mouseEventResponses(
+    DeclarativeOpenGLRenderNode *self) {
+  return &self->m_mouseEventResponses;
+}
+
+//  writes the data member QList<MouseEventResponse>
+//      DeclarativeOpenGLRenderNode::m_mouseEventResponses
+extern "C" Q_DECL_EXPORT
+void ritual_set_27DeclarativeOpenGLRenderNode21m_mouseEventResponses(
+    DeclarativeOpenGLRenderNode *self,
+    const QList<MouseEventResponse> *value) {
+  self->m_mouseEventResponses = *value;
+}
+
+//  reads the data member bool
+//      DeclarativeOpenGLRenderNode::m_selectionRenderNeeded
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27DeclarativeOpenGLRenderNode23m_selectionRenderNeeded(
+    DeclarativeOpenGLRenderNode *self) {
+  return self->m_selectionRenderNeeded;
+}
+
+//  writes the data member bool
+//      DeclarativeOpenGLRenderNode::m_selectionRenderNeeded
+extern "C" Q_DECL_EXPORT
+void ritual_set_27DeclarativeOpenGLRenderNode23m_selectionRenderNeeded(
+    DeclarativeOpenGLRenderNode *self,
+    bool value) {
+  self->m_selectionRenderNeeded = value;
+}
+
+//  reads the data member QPoint DeclarativeOpenGLRenderNode::m_mousePressPos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_27DeclarativeOpenGLRenderNode15m_mousePressPos(
+    DeclarativeOpenGLRenderNode *self) {
+  return &self->m_mousePressPos;
+}
+
+//  writes the data member QPoint
+//      DeclarativeOpenGLRenderNode::m_mousePressPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_27DeclarativeOpenGLRenderNode15m_mousePressPos(
+    DeclarativeOpenGLRenderNode *self,
+    const QPoint *value) {
+  self->m_mousePressPos = *value;
+}
+
+//  reads the data member bool DeclarativeOpenGLRenderNode::m_mousePressed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27DeclarativeOpenGLRenderNode14m_mousePressed(
+    DeclarativeOpenGLRenderNode *self) {
+  return self->m_mousePressed;
+}
+
+//  writes the data member bool DeclarativeOpenGLRenderNode::m_mousePressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_27DeclarativeOpenGLRenderNode14m_mousePressed(
+    DeclarativeOpenGLRenderNode *self,
+    bool value) {
+  self->m_mousePressed = value;
+}
+
+//  reads the data member const QXYSeries *
+//      DeclarativeOpenGLRenderNode::m_lastPressSeries
+extern "C" Q_DECL_EXPORT
+const QXYSeries *ritual_get_27DeclarativeOpenGLRenderNode17m_lastPressSeries(
+    DeclarativeOpenGLRenderNode *self) {
+  return self->m_lastPressSeries;
+}
+
+//  writes the data member const QXYSeries *
+//      DeclarativeOpenGLRenderNode::m_lastPressSeries
+extern "C" Q_DECL_EXPORT
+void ritual_set_27DeclarativeOpenGLRenderNode17m_lastPressSeries(
+    DeclarativeOpenGLRenderNode *self,
+    const QXYSeries *value) {
+  self->m_lastPressSeries = value;
+}
+
+//  reads the data member const QXYSeries *
+//      DeclarativeOpenGLRenderNode::m_lastHoverSeries
+extern "C" Q_DECL_EXPORT
+const QXYSeries *ritual_get_27DeclarativeOpenGLRenderNode17m_lastHoverSeries(
+    DeclarativeOpenGLRenderNode *self) {
+  return self->m_lastHoverSeries;
+}
+
+//  writes the data member const QXYSeries *
+//      DeclarativeOpenGLRenderNode::m_lastHoverSeries
+extern "C" Q_DECL_EXPORT
+void ritual_set_27DeclarativeOpenGLRenderNode17m_lastHoverSeries(
+    DeclarativeOpenGLRenderNode *self,
+    const QXYSeries *value) {
+  self->m_lastHoverSeries = value;
+}
+
+#endif  // QT_CONFIG(opengl)

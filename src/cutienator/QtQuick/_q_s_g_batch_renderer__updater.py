@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -50,7 +52,10 @@ class Updater(QSGNodeUpdater):
 
   Every function of Qt's QSGBatchRenderer::Updater that has a ritual and that
   Python can call so far, 2 names in all: 'updateRootTransforms',
-  'updateStates'. It can be made from Python, in 1 way; see '__init__'.
+  'updateStates'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QSGBatchRenderer::Updater that Python can read are
+  attributes, 5 in all: 'renderer', 'm_added', 'm_transformChange',
+  'm_opacityChange', 'm_identityMatrix'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -99,6 +104,16 @@ class Updater(QSGNodeUpdater):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGBatchRenderer::Updater, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  renderer = Field()
+  m_added = Field()
+  m_transformChange = Field()
+  m_opacityChange = Field()
+  m_identityMatrix = Field()
 
   #  Virtual Variables
 
@@ -106,9 +121,142 @@ class Updater(QSGNodeUpdater):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @renderer.GET
+  def _getRenderer(self) -> Optional[QSGBatchRenderer.Renderer]:
+    """
+    Reads Qt's data member 'QSGBatchRenderer::Renderer *
+    QSGBatchRenderer::Updater::renderer'.
+    """
+    #  reads the data member Renderer * QSGBatchRenderer::Updater::renderer
+    address = self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer7Updater8renderer',
+    )
+    return QSGBatchRenderer.Renderer._cuteAt(address)
+
+  @m_added.GET
+  def _getM_added(self) -> int:
+    """
+    Reads Qt's data member 'int QSGBatchRenderer::Updater::m_added'.
+    """
+    #  reads the data member int QSGBatchRenderer::Updater::m_added
+    return self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer7Updater7m_added',
+    )
+
+  @m_transformChange.GET
+  def _getM_transformChange(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QSGBatchRenderer::Updater::m_transformChange'.
+    """
+    #  reads the data member int QSGBatchRenderer::Updater::m_transformChange
+    return self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer7Updater17m_transformChange',
+    )
+
+  @m_opacityChange.GET
+  def _getM_opacityChange(self) -> int:
+    """
+    Reads Qt's data member 'int QSGBatchRenderer::Updater::m_opacityChange'.
+    """
+    #  reads the data member int QSGBatchRenderer::Updater::m_opacityChange
+    return self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer7Updater15m_opacityChange',
+    )
+
+  @m_identityMatrix.GET
+  def _getM_identityMatrix(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'QMatrix4x4
+    QSGBatchRenderer::Updater::m_identityMatrix' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSGBatchRenderer::Updater. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMatrix4x4
+    #      QSGBatchRenderer::Updater::m_identityMatrix
+    address = self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer7Updater16m_identityMatrix',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @renderer.SET
+  def _setRenderer(self, value: QSGBatchRenderer.Renderer) -> None:
+    """
+    Writes Qt's data member 'QSGBatchRenderer::Renderer *
+    QSGBatchRenderer::Updater::renderer'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSGBatchRenderer.Renderer, NoneType)):
+      raise TypeException(
+          'renderer', value, QSGBatchRenderer.Renderer, NoneType)
+    #  writes the data member Renderer * QSGBatchRenderer::Updater::renderer
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer7Updater8renderer',
+        self._addressOf(value),
+    )
+
+  @m_added.SET
+  def _setM_added(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSGBatchRenderer::Updater::m_added'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_added', value, int)
+    #  writes the data member int QSGBatchRenderer::Updater::m_added
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer7Updater7m_added', value,
+    )
+
+  @m_transformChange.SET
+  def _setM_transformChange(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QSGBatchRenderer::Updater::m_transformChange'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_transformChange', value, int)
+    #  writes the data member int
+    #      QSGBatchRenderer::Updater::m_transformChange
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer7Updater17m_transformChange', value,
+    )
+
+  @m_opacityChange.SET
+  def _setM_opacityChange(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSGBatchRenderer::Updater::m_opacityChange'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_opacityChange', value, int)
+    #  writes the data member int QSGBatchRenderer::Updater::m_opacityChange
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer7Updater15m_opacityChange', value,
+    )
+
+  @m_identityMatrix.SET
+  def _setM_identityMatrix(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'QMatrix4x4
+    QSGBatchRenderer::Updater::m_identityMatrix'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if not isinstance(value, QMatrix4x4):
+      raise TypeException('m_identityMatrix', value, QMatrix4x4)
+    #  writes the data member QMatrix4x4
+    #      QSGBatchRenderer::Updater::m_identityMatrix
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer7Updater16m_identityMatrix',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

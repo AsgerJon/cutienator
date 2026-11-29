@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -56,7 +58,9 @@ class QBoxPlotLegendMarkerPrivate(QLegendMarkerPrivate):
   Every function of Qt's QBoxPlotLegendMarkerPrivate that has a ritual and
   that Python can call so far, 6 names in all: 'metaObject', 'tr', 'series',
   'relatedObject', 'updated', 'q_func'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QBoxPlotLegendMarkerPrivate that
+  Python can read are attributes, 2 in all: 'q_ptr', 'm_series'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -159,12 +163,47 @@ class QBoxPlotLegendMarkerPrivate(QLegendMarkerPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBoxPlotLegendMarkerPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
+  m_series = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QBoxPlotLegendMarker]:
+    """
+    Reads Qt's data member 'QBoxPlotLegendMarker *
+    QBoxPlotLegendMarkerPrivate::q_ptr'.
+    """
+    #  reads the data member QBoxPlotLegendMarker *
+    #      QBoxPlotLegendMarkerPrivate::q_ptr
+    address = self.uglySide.call(
+        'ritual_get_27QBoxPlotLegendMarkerPrivate5q_ptr',
+    )
+    from . import QBoxPlotLegendMarker
+    return QBoxPlotLegendMarker._cuteAt(address)
+
+  @m_series.GET
+  def _getM_series(self) -> Optional[QBoxPlotSeries]:
+    """
+    Reads Qt's data member 'QBoxPlotSeries *
+    QBoxPlotLegendMarkerPrivate::m_series'.
+    """
+    #  reads the data member QBoxPlotSeries *
+    #      QBoxPlotLegendMarkerPrivate::m_series
+    address = self.uglySide.call(
+        'ritual_get_27QBoxPlotLegendMarkerPrivate8m_series',
+    )
+    from . import QBoxPlotSeries
+    return QBoxPlotSeries._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -191,6 +230,40 @@ class QBoxPlotLegendMarkerPrivate(QLegendMarkerPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QBoxPlotLegendMarker) -> None:
+    """
+    Writes Qt's data member 'QBoxPlotLegendMarker *
+    QBoxPlotLegendMarkerPrivate::q_ptr'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QBoxPlotLegendMarker
+    if not isinstance(value, (QBoxPlotLegendMarker, NoneType)):
+      raise TypeException('q_ptr', value, QBoxPlotLegendMarker, NoneType)
+    #  writes the data member QBoxPlotLegendMarker *
+    #      QBoxPlotLegendMarkerPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_27QBoxPlotLegendMarkerPrivate5q_ptr',
+        self._addressOf(value),
+    )
+
+  @m_series.SET
+  def _setM_series(self, value: QBoxPlotSeries) -> None:
+    """
+    Writes Qt's data member 'QBoxPlotSeries *
+    QBoxPlotLegendMarkerPrivate::m_series'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QBoxPlotSeries
+    if not isinstance(value, (QBoxPlotSeries, NoneType)):
+      raise TypeException('m_series', value, QBoxPlotSeries, NoneType)
+    #  writes the data member QBoxPlotSeries *
+    #      QBoxPlotLegendMarkerPrivate::m_series
+    self.uglySide.call(
+        'ritual_set_27QBoxPlotLegendMarkerPrivate8m_series',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

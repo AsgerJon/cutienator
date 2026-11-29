@@ -13,6 +13,8 @@
     "ritual_ZN9QInternal17activateCallbacksENS_8CallbackEPPv": [
       "bool", "int", "address"
     ],
-    "ritual_ZN9QInternalD1Ev": ["nothing", "address"]
+    "ritual_ZN9QInternalD1Ev": ["nothing", "address"],
+    "ritual_ZN9QInternalC1Ev": ["address"],
+    "ritual_ZN9QInternalC1ERKS_": ["address", "address"]
   }
 }

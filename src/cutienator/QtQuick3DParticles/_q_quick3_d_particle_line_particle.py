@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -72,7 +74,11 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
   'updateLineSegment', 'clearSegment', 'handleMaxAmountChanged',
   'handleSystemChanged', 'reset', 'commitParticles', 'nextCurrentIndex',
   'saveLineSegment', 'setParticleData', 'resetParticleData'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DParticleLineParticle that Python can read are attributes, 9 in all:
+  'm_alphaFade', 'm_scaleMultiplier', 'm_texcoordMultiplier',
+  'm_lengthDeltaMin', 'm_length', 'm_lengthVariation', 'm_segmentCount',
+  'm_eolFadeOutDuration', 'm_texcoordMode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -201,12 +207,129 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DParticleLineParticle, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_alphaFade = Field()
+  m_scaleMultiplier = Field()
+  m_texcoordMultiplier = Field()
+  m_lengthDeltaMin = Field()
+  m_length = Field()
+  m_lengthVariation = Field()
+  m_segmentCount = Field()
+  m_eolFadeOutDuration = Field()
+  m_texcoordMode = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_alphaFade.GET
+  def _getM_alphaFade(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DParticleLineParticle::m_alphaFade'.
+    """
+    #  reads the data member float QQuick3DParticleLineParticle::m_alphaFade
+    return self.uglySide.call(
+        'ritual_get_28QQuick3DParticleLineParticle11m_alphaFade',
+    )
+
+  @m_scaleMultiplier.GET
+  def _getM_scaleMultiplier(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuick3DParticleLineParticle::m_scaleMultiplier'.
+    """
+    #  reads the data member float
+    #      QQuick3DParticleLineParticle::m_scaleMultiplier
+    return self.uglySide.call(
+        'ritual_get_28QQuick3DParticleLineParticle17m_scaleMultiplier',
+    )
+
+  @m_texcoordMultiplier.GET
+  def _getM_texcoordMultiplier(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuick3DParticleLineParticle::m_texcoordMultiplier'.
+    """
+    #  reads the data member float
+    #      QQuick3DParticleLineParticle::m_texcoordMultiplier
+    return self.uglySide.call(
+        'ritual_get_28QQuick3DParticleLineParticle20m_texcoordMultiplier',
+    )
+
+  @m_lengthDeltaMin.GET
+  def _getM_lengthDeltaMin(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuick3DParticleLineParticle::m_lengthDeltaMin'.
+    """
+    #  reads the data member float
+    #      QQuick3DParticleLineParticle::m_lengthDeltaMin
+    return self.uglySide.call(
+        'ritual_get_28QQuick3DParticleLineParticle16m_lengthDeltaMin',
+    )
+
+  @m_length.GET
+  def _getM_length(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DParticleLineParticle::m_length'.
+    """
+    #  reads the data member float QQuick3DParticleLineParticle::m_length
+    return self.uglySide.call(
+        'ritual_get_28QQuick3DParticleLineParticle8m_length',
+    )
+
+  @m_lengthVariation.GET
+  def _getM_lengthVariation(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuick3DParticleLineParticle::m_lengthVariation'.
+    """
+    #  reads the data member float
+    #      QQuick3DParticleLineParticle::m_lengthVariation
+    return self.uglySide.call(
+        'ritual_get_28QQuick3DParticleLineParticle17m_lengthVariation',
+    )
+
+  @m_segmentCount.GET
+  def _getM_segmentCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuick3DParticleLineParticle::m_segmentCount'.
+    """
+    #  reads the data member int QQuick3DParticleLineParticle::m_segmentCount
+    return self.uglySide.call(
+        'ritual_get_28QQuick3DParticleLineParticle14m_segmentCount',
+    )
+
+  @m_eolFadeOutDuration.GET
+  def _getM_eolFadeOutDuration(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuick3DParticleLineParticle::m_eolFadeOutDuration'.
+    """
+    #  reads the data member int
+    #      QQuick3DParticleLineParticle::m_eolFadeOutDuration
+    return self.uglySide.call(
+        'ritual_get_28QQuick3DParticleLineParticle20m_eolFadeOutDuration',
+    )
+
+  @m_texcoordMode.GET
+  def _getM_texcoordMode(self) -> TexcoordMode:
+    """
+    Reads Qt's data member 'QQuick3DParticleLineParticle::TexcoordMode
+    QQuick3DParticleLineParticle::m_texcoordMode'.
+    """
+    #  reads the data member TexcoordMode
+    #      QQuick3DParticleLineParticle::m_texcoordMode
+    return QQuick3DParticleLineParticle.TexcoordMode(self.uglySide.call(
+        'ritual_get_28QQuick3DParticleLineParticle14m_texcoordMode',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -352,6 +475,144 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_alphaFade.SET
+  def _setM_alphaFade(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DParticleLineParticle::m_alphaFade'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_alphaFade', value, int, float)
+    #  writes the data member float QQuick3DParticleLineParticle::m_alphaFade
+    self.uglySide.call(
+        'ritual_set_28QQuick3DParticleLineParticle11m_alphaFade', value,
+    )
+
+  @m_scaleMultiplier.SET
+  def _setM_scaleMultiplier(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DParticleLineParticle::m_scaleMultiplier'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_scaleMultiplier', value, int, float)
+    #  writes the data member float
+    #      QQuick3DParticleLineParticle::m_scaleMultiplier
+    self.uglySide.call(
+        'ritual_set_28QQuick3DParticleLineParticle17m_scaleMultiplier',
+        value,
+    )
+
+  @m_texcoordMultiplier.SET
+  def _setM_texcoordMultiplier(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DParticleLineParticle::m_texcoordMultiplier'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_texcoordMultiplier', value, int, float)
+    #  writes the data member float
+    #      QQuick3DParticleLineParticle::m_texcoordMultiplier
+    self.uglySide.call(
+        'ritual_set_28QQuick3DParticleLineParticle20m_texcoordMultiplier',
+        value,
+    )
+
+  @m_lengthDeltaMin.SET
+  def _setM_lengthDeltaMin(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DParticleLineParticle::m_lengthDeltaMin'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_lengthDeltaMin', value, int, float)
+    #  writes the data member float
+    #      QQuick3DParticleLineParticle::m_lengthDeltaMin
+    self.uglySide.call(
+        'ritual_set_28QQuick3DParticleLineParticle16m_lengthDeltaMin', value,
+    )
+
+  @m_length.SET
+  def _setM_length(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DParticleLineParticle::m_length'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_length', value, int, float)
+    #  writes the data member float QQuick3DParticleLineParticle::m_length
+    self.uglySide.call(
+        'ritual_set_28QQuick3DParticleLineParticle8m_length', value,
+    )
+
+  @m_lengthVariation.SET
+  def _setM_lengthVariation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DParticleLineParticle::m_lengthVariation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_lengthVariation', value, int, float)
+    #  writes the data member float
+    #      QQuick3DParticleLineParticle::m_lengthVariation
+    self.uglySide.call(
+        'ritual_set_28QQuick3DParticleLineParticle17m_lengthVariation',
+        value,
+    )
+
+  @m_segmentCount.SET
+  def _setM_segmentCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuick3DParticleLineParticle::m_segmentCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_segmentCount', value, int)
+    #  writes the data member int
+    #      QQuick3DParticleLineParticle::m_segmentCount
+    self.uglySide.call(
+        'ritual_set_28QQuick3DParticleLineParticle14m_segmentCount', value,
+    )
+
+  @m_eolFadeOutDuration.SET
+  def _setM_eolFadeOutDuration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuick3DParticleLineParticle::m_eolFadeOutDuration'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_eolFadeOutDuration', value, int)
+    #  writes the data member int
+    #      QQuick3DParticleLineParticle::m_eolFadeOutDuration
+    self.uglySide.call(
+        'ritual_set_28QQuick3DParticleLineParticle20m_eolFadeOutDuration',
+        value,
+    )
+
+  @m_texcoordMode.SET
+  def _setM_texcoordMode(self, value: TexcoordMode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DParticleLineParticle::TexcoordMode
+    QQuick3DParticleLineParticle::m_texcoordMode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DParticleLineParticle.TexcoordMode):
+      raise TypeException(
+          'm_texcoordMode', value, QQuick3DParticleLineParticle.TexcoordMode)
+    #  writes the data member TexcoordMode
+    #      QQuick3DParticleLineParticle::m_texcoordMode
+    self.uglySide.call(
+        'ritual_set_28QQuick3DParticleLineParticle14m_texcoordMode',
+        value.value,
+    )
 
   @overload(int)
   def setSegmentCount(self, count: int) -> None:

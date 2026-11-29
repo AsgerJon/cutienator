@@ -18,3 +18,112 @@ void ritual_ZN30QWebEngineExtensionInfoPrivate13ExtensionDataD1Ev(
 }
 
 #endif  // QT_CONFIG(webengine_extensions)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(webengine_extensions)
+#include <QtCore/qstring.h>
+#include <QtCore/qurl.h>
+
+//  QWebEngineExtensionInfoPrivate::ExtensionData::ExtensionData()
+extern "C" Q_DECL_EXPORT
+QWebEngineExtensionInfoPrivate::ExtensionData *ritual_ZN30QWebEngineExtensionInfoPrivate13ExtensionDataC1Ev() {
+  return new QWebEngineExtensionInfoPrivate::ExtensionData();
+}
+
+//  QWebEngineExtensionInfoPrivate::ExtensionData::ExtensionData(const
+//      QWebEngineExtensionInfoPrivate::ExtensionData &other)
+extern "C" Q_DECL_EXPORT
+QWebEngineExtensionInfoPrivate::ExtensionData *ritual_ZN30QWebEngineExtensionInfoPrivate13ExtensionDataC1ERKS0_(
+    const QWebEngineExtensionInfoPrivate::ExtensionData *other) {
+  return new QWebEngineExtensionInfoPrivate::ExtensionData(*other);
+}
+
+//  reads the data member QString
+//      QWebEngineExtensionInfoPrivate::ExtensionData::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_30QWebEngineExtensionInfoPrivate13ExtensionData4name(
+    QWebEngineExtensionInfoPrivate::ExtensionData *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString
+//      QWebEngineExtensionInfoPrivate::ExtensionData::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QWebEngineExtensionInfoPrivate13ExtensionData4name(
+    QWebEngineExtensionInfoPrivate::ExtensionData *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member QString
+//      QWebEngineExtensionInfoPrivate::ExtensionData::description
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_30QWebEngineExtensionInfoPrivate13ExtensionData11description(
+    QWebEngineExtensionInfoPrivate::ExtensionData *self) {
+  return new QString(self->description);
+}
+
+//  writes the data member QString
+//      QWebEngineExtensionInfoPrivate::ExtensionData::description
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QWebEngineExtensionInfoPrivate13ExtensionData11description(
+    QWebEngineExtensionInfoPrivate::ExtensionData *self,
+    const QString *value) {
+  self->description = *value;
+}
+
+//  reads the data member QString
+//      QWebEngineExtensionInfoPrivate::ExtensionData::path
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_30QWebEngineExtensionInfoPrivate13ExtensionData4path(
+    QWebEngineExtensionInfoPrivate::ExtensionData *self) {
+  return new QString(self->path);
+}
+
+//  writes the data member QString
+//      QWebEngineExtensionInfoPrivate::ExtensionData::path
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QWebEngineExtensionInfoPrivate13ExtensionData4path(
+    QWebEngineExtensionInfoPrivate::ExtensionData *self,
+    const QString *value) {
+  self->path = *value;
+}
+
+//  reads the data member QString
+//      QWebEngineExtensionInfoPrivate::ExtensionData::error
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_30QWebEngineExtensionInfoPrivate13ExtensionData5error(
+    QWebEngineExtensionInfoPrivate::ExtensionData *self) {
+  return new QString(self->error);
+}
+
+//  writes the data member QString
+//      QWebEngineExtensionInfoPrivate::ExtensionData::error
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QWebEngineExtensionInfoPrivate13ExtensionData5error(
+    QWebEngineExtensionInfoPrivate::ExtensionData *self,
+    const QString *value) {
+  self->error = *value;
+}
+
+//  reads the data member QUrl
+//      QWebEngineExtensionInfoPrivate::ExtensionData::actionPopupUrl
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_30QWebEngineExtensionInfoPrivate13ExtensionData14actionPopupUrl(
+    QWebEngineExtensionInfoPrivate::ExtensionData *self) {
+  return &self->actionPopupUrl;
+}
+
+//  writes the data member QUrl
+//      QWebEngineExtensionInfoPrivate::ExtensionData::actionPopupUrl
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QWebEngineExtensionInfoPrivate13ExtensionData14actionPopupUrl(
+    QWebEngineExtensionInfoPrivate::ExtensionData *self,
+    const QUrl *value) {
+  self->actionPopupUrl = *value;
+}
+
+#endif  // QT_CONFIG(webengine_extensions)

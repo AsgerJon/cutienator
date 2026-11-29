@@ -7,6 +7,57 @@
   "sigils": {
     "ritual_ZN31QSGGuiThreadShaderEffectManager10ShaderInfo8VariableD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN31QSGGuiThreadShaderEffectManager10ShaderInfo8VariableC1Ev": [
+      "address"
+    ],
+    "ritual_ZN31QSGGuiThreadShaderEffectManager10ShaderInfo8VariableC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_31QSGGuiThreadShaderEffectManager10ShaderInfo8Variable4type": [
+      "int", "address"
+    ],
+    "ritual_set_31QSGGuiThreadShaderEffectManager10ShaderInfo8Variable4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_31QSGGuiThreadShaderEffectManager10ShaderInfo8Variable4name": [
+      "address", "address"
+    ],
+    "ritual_set_31QSGGuiThreadShaderEffectManager10ShaderInfo8Variable4name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QSGGuiThreadShaderEffectManager10ShaderInfo8Variable6offset": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_31QSGGuiThreadShaderEffectManager10ShaderInfo8Variable6offset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_31QSGGuiThreadShaderEffectManager10ShaderInfo8Variable4size": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_31QSGGuiThreadShaderEffectManager10ShaderInfo8Variable4size": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_31QSGGuiThreadShaderEffectManager10ShaderInfo8Variable9bindPoint": [
+      "int", "address"
+    ],
+    "ritual_set_31QSGGuiThreadShaderEffectManager10ShaderInfo8Variable9bindPoint": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QSGGuiThreadShaderEffectManager__ShaderInfo__Variable": [
+      "address"
+    ],
+    "ritual_list_add_QSGGuiThreadShaderEffectManager__ShaderInfo__Variable": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QSGGuiThreadShaderEffectManager__ShaderInfo__Variable": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QSGGuiThreadShaderEffectManager__ShaderInfo__Variable": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QSGGuiThreadShaderEffectManager__ShaderInfo__Variable": [
+      "nothing", "address"
     ]
   }
 }

@@ -625,3 +625,59 @@ int ritual_own_ZNK25QGles2TextureRenderTarget11sampleCountEv(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+
+//  reads the data member QGles2RenderTargetData QGles2TextureRenderTarget::d
+extern "C" Q_DECL_EXPORT
+QGles2RenderTargetData *ritual_get_25QGles2TextureRenderTarget1d(
+    QGles2TextureRenderTarget *self) {
+  return &self->d;
+}
+
+//  writes the data member QGles2RenderTargetData
+//      QGles2TextureRenderTarget::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGles2TextureRenderTarget1d(
+    QGles2TextureRenderTarget *self,
+    const QGles2RenderTargetData *value) {
+  self->d = *value;
+}
+
+//  reads the data member GLuint QGles2TextureRenderTarget::framebuffer
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_25QGles2TextureRenderTarget11framebuffer(
+    QGles2TextureRenderTarget *self) {
+  return self->framebuffer;
+}
+
+//  writes the data member GLuint QGles2TextureRenderTarget::framebuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGles2TextureRenderTarget11framebuffer(
+    QGles2TextureRenderTarget *self,
+    GLuint value) {
+  self->framebuffer = value;
+}
+
+//  reads the data member GLuint
+//      QGles2TextureRenderTarget::nonMsaaThrowawayDepthTexture
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_25QGles2TextureRenderTarget28nonMsaaThrowawayDepthTexture(
+    QGles2TextureRenderTarget *self) {
+  return self->nonMsaaThrowawayDepthTexture;
+}
+
+//  writes the data member GLuint
+//      QGles2TextureRenderTarget::nonMsaaThrowawayDepthTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGles2TextureRenderTarget28nonMsaaThrowawayDepthTexture(
+    QGles2TextureRenderTarget *self,
+    GLuint value) {
+  self->nonMsaaThrowawayDepthTexture = value;
+}
+
+#endif  // QT_CONFIG(opengl)

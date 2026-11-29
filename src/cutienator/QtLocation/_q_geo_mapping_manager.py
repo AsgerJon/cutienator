@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QGeoMappingManager(QObject):
   can call so far, 11 names in all: 'metaObject', 'tr', 'managerName',
   'managerVersion', 'createMap', 'supportedMapTypes', 'isInitialized',
   'setLocale', 'locale', 'initialized', 'supportedMapTypesChanged'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QGeoMappingManager that Python can read are attributes, 1 in all: 'd_ptr';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -156,12 +160,30 @@ class QGeoMappingManager(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoMappingManager, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[QGeoMappingManagerPrivate]:
+    """
+    Reads Qt's data member 'QGeoMappingManagerPrivate *
+    QGeoMappingManager::d_ptr'.
+    """
+    #  reads the data member QGeoMappingManagerPrivate *
+    #      QGeoMappingManager::d_ptr
+    address = self.uglySide.call('ritual_get_18QGeoMappingManager5d_ptr')
+    from . import QGeoMappingManagerPrivate
+    return QGeoMappingManagerPrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -266,6 +288,23 @@ class QGeoMappingManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.SET
+  def _setD_ptr(self, value: QGeoMappingManagerPrivate) -> None:
+    """
+    Writes Qt's data member 'QGeoMappingManagerPrivate *
+    QGeoMappingManager::d_ptr'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QGeoMappingManagerPrivate
+    if not isinstance(value, (QGeoMappingManagerPrivate, NoneType)):
+      raise TypeException(
+          'd_ptr', value, QGeoMappingManagerPrivate, NoneType)
+    #  writes the data member QGeoMappingManagerPrivate *
+    #      QGeoMappingManager::d_ptr
+    self.uglySide.call(
+        'ritual_set_18QGeoMappingManager5d_ptr', self._addressOf(value),
+    )
 
   @overload(QLocale)
   def setLocale(self, locale: QLocale) -> None:

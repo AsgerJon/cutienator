@@ -13,6 +13,27 @@
     ],
     "ritual_ZN28QGrpcOperationContextPrivateC1EON6QtGrpc13RpcDescriptorE16QGrpcCallOptionsOSt10shared_ptrI27QAbstractProtobufSerializerEy": [
       "address", "address", "address", "address", "unsigned long long"
+    ],
+    "ritual_get_28QGrpcOperationContextPrivate10descriptor": [
+      "address", "address"
+    ],
+    "ritual_set_28QGrpcOperationContextPrivate10descriptor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QGrpcOperationContextPrivate7options": [
+      "address", "address"
+    ],
+    "ritual_set_28QGrpcOperationContextPrivate7options": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QGrpcOperationContextPrivate16responseMetaType": [
+      "address", "address"
+    ],
+    "ritual_set_28QGrpcOperationContextPrivate16responseMetaType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QGrpcOperationContextPrivate11operationId": [
+      "unsigned long long", "address"
     ]
   }
 }

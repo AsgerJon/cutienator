@@ -8,6 +8,50 @@
     "ritual_ZNK23QGeoRouteRequestPrivateeqERKS_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN23QGeoRouteRequestPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN23QGeoRouteRequestPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN23QGeoRouteRequestPrivateC1Ev": ["address"],
+    "ritual_ZN23QGeoRouteRequestPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_23QGeoRouteRequestPrivate9waypoints": ["address", "address"],
+    "ritual_set_23QGeoRouteRequestPrivate9waypoints": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QGeoRouteRequestPrivate12excludeAreas": [
+      "address", "address"
+    ],
+    "ritual_set_23QGeoRouteRequestPrivate12excludeAreas": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QGeoRouteRequestPrivate23numberAlternativeRoutes": [
+      "int", "address"
+    ],
+    "ritual_set_23QGeoRouteRequestPrivate23numberAlternativeRoutes": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QGeoRouteRequestPrivate11travelModes": ["int", "address"],
+    "ritual_set_23QGeoRouteRequestPrivate11travelModes": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QGeoRouteRequestPrivate17routeOptimization": [
+      "int", "address"
+    ],
+    "ritual_set_23QGeoRouteRequestPrivate17routeOptimization": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QGeoRouteRequestPrivate13segmentDetail": ["int", "address"],
+    "ritual_set_23QGeoRouteRequestPrivate13segmentDetail": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QGeoRouteRequestPrivate14maneuverDetail": [
+      "int", "address"
+    ],
+    "ritual_set_23QGeoRouteRequestPrivate14maneuverDetail": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QGeoRouteRequestPrivate13departureTime": [
+      "address", "address"
+    ],
+    "ritual_set_23QGeoRouteRequestPrivate13departureTime": [
+      "nothing", "address", "address"
+    ]
   }
 }

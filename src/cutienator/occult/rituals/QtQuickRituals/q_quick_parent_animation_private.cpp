@@ -239,3 +239,54 @@ bool ritual_take_QQuickParentAnimationPrivate(
     void *call) {
   return static_cast<CuteQQuickParentAnimationPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickItem * QQuickParentAnimationPrivate::target
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_28QQuickParentAnimationPrivate6target(
+    QQuickParentAnimationPrivate *self) {
+  return self->target;
+}
+
+//  writes the data member QQuickItem * QQuickParentAnimationPrivate::target
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickParentAnimationPrivate6target(
+    QQuickParentAnimationPrivate *self,
+    QQuickItem *value) {
+  self->target = value;
+}
+
+//  reads the data member QQuickItem *
+//      QQuickParentAnimationPrivate::newParent
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_28QQuickParentAnimationPrivate9newParent(
+    QQuickParentAnimationPrivate *self) {
+  return self->newParent;
+}
+
+//  writes the data member QQuickItem *
+//      QQuickParentAnimationPrivate::newParent
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickParentAnimationPrivate9newParent(
+    QQuickParentAnimationPrivate *self,
+    QQuickItem *value) {
+  self->newParent = value;
+}
+
+//  reads the data member QQuickItem * QQuickParentAnimationPrivate::via
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_28QQuickParentAnimationPrivate3via(
+    QQuickParentAnimationPrivate *self) {
+  return self->via;
+}
+
+//  writes the data member QQuickItem * QQuickParentAnimationPrivate::via
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickParentAnimationPrivate3via(
+    QQuickParentAnimationPrivate *self,
+    QQuickItem *value) {
+  self->via = value;
+}

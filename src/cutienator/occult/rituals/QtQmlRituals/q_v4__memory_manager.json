@@ -97,6 +97,99 @@
     ],
     "ritual_ZN3QV413MemoryManager19allocWithStringDataINS_6StringERK7QStringEEPNT_4DataEmOT0_": [
       "address", "address", "unsigned long long", "text"
+    ],
+    "ritual_listed_ZN3QV413MemoryManager25allocObjectWithMemberDataEPKNS_6VTableEj": [
+      "address", "address", "address"
+    ],
+    "ritual_get_3QV413MemoryManager6engine": ["address", "address"],
+    "ritual_set_3QV413MemoryManager6engine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV413MemoryManager14blockAllocator": ["address", "address"],
+    "ritual_set_3QV413MemoryManager14blockAllocator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV413MemoryManager11icAllocator": ["address", "address"],
+    "ritual_set_3QV413MemoryManager11icAllocator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV413MemoryManager17hugeItemAllocator": [
+      "address", "address"
+    ],
+    "ritual_set_3QV413MemoryManager17hugeItemAllocator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV413MemoryManager18m_persistentValues": [
+      "address", "address"
+    ],
+    "ritual_set_3QV413MemoryManager18m_persistentValues": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV413MemoryManager12m_weakValues": ["address", "address"],
+    "ritual_set_3QV413MemoryManager12m_weakValues": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV413MemoryManager32m_pendingFreedObjectWrapperValue": [
+      "address", "address"
+    ],
+    "ritual_set_3QV413MemoryManager32m_pendingFreedObjectWrapperValue": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV413MemoryManager8weakMaps": ["address", "address"],
+    "ritual_set_3QV413MemoryManager8weakMaps": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV413MemoryManager8weakSets": ["address", "address"],
+    "ritual_set_3QV413MemoryManager8weakSets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV413MemoryManager17m_recordedObjects": [
+      "address", "address"
+    ],
+    "ritual_set_3QV413MemoryManager17m_recordedObjects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV413MemoryManager17unmanagedHeapSize": [
+      "size_t", "address"
+    ],
+    "ritual_set_3QV413MemoryManager17unmanagedHeapSize": [
+      "nothing", "address", "size_t"
+    ],
+    "ritual_get_3QV413MemoryManager24unmanagedHeapSizeGCLimit": [
+      "size_t", "address"
+    ],
+    "ritual_set_3QV413MemoryManager24unmanagedHeapSizeGCLimit": [
+      "nothing", "address", "size_t"
+    ],
+    "ritual_get_3QV413MemoryManager27usedSlotsAfterLastFullSweep": [
+      "size_t", "address"
+    ],
+    "ritual_set_3QV413MemoryManager27usedSlotsAfterLastFullSweep": [
+      "nothing", "address", "size_t"
+    ],
+    "ritual_get_3QV413MemoryManager9gcBlocked": ["unsigned char", "address"],
+    "ritual_set_3QV413MemoryManager9gcBlocked": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_3QV413MemoryManager12aggressiveGC": ["bool", "address"],
+    "ritual_set_3QV413MemoryManager12aggressiveGC": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV413MemoryManager26crossValidateIncrementalGC": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV413MemoryManager26crossValidateIncrementalGC": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV413MemoryManager15allocationCount": ["int", "address"],
+    "ritual_set_3QV413MemoryManager15allocationCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV413MemoryManager23lastAllocRequestedSlots": [
+      "size_t", "address"
+    ],
+    "ritual_set_3QV413MemoryManager23lastAllocRequestedSlots": [
+      "nothing", "address", "size_t"
     ]
   }
 }

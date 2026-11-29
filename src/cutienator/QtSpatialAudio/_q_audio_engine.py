@@ -65,6 +65,8 @@ class QAudioEngine(QObject):
     removes a C++ QAudioEngine.
   - Qt's 'const QAudioEnginePrivate *QAudioEngine::d_func() const': takes in
     Python what 'QAudioEnginePrivate *QAudioEngine::d_func()' takes.
+  - Qt's 'reads the data member void * QAudioEngine::unused': gives 'void',
+    which has no cute class yet.
 
   What has no ritual
   ------------------

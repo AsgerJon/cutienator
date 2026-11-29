@@ -14,3 +14,22 @@ void ritual_ZN3QV44Heap33PromiseExecutionStateOffsetStructD1Ev(
     QV4::Heap::PromiseExecutionStateOffsetStruct *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Heap::PromiseExecutionStateOffsetStruct::PromiseExecutionStateOffset
+//      Struct()
+extern "C" Q_DECL_EXPORT
+QV4::Heap::PromiseExecutionStateOffsetStruct *ritual_ZN3QV44Heap33PromiseExecutionStateOffsetStructC1Ev() {
+  return new QV4::Heap::PromiseExecutionStateOffsetStruct();
+}
+
+//  QV4::Heap::PromiseExecutionStateOffsetStruct::PromiseExecutionStateOffset
+//      Struct(const QV4::Heap::PromiseExecutionStateOffsetStruct &other)
+extern "C" Q_DECL_EXPORT
+QV4::Heap::PromiseExecutionStateOffsetStruct *ritual_ZN3QV44Heap33PromiseExecutionStateOffsetStructC1ERKS1_(
+    const QV4::Heap::PromiseExecutionStateOffsetStruct *other) {
+  return new QV4::Heap::PromiseExecutionStateOffsetStruct(*other);
+}

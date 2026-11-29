@@ -8,6 +8,8 @@
     "ritual_ZN15QWebViewFactory11LoadingInfo6createERK4QUrlN19QWebViewLoadingInfo10LoadStatusERK7QString": [
       "address", "address", "int", "text"
     ],
-    "ritual_ZN15QWebViewFactory11LoadingInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN15QWebViewFactory11LoadingInfoD1Ev": ["nothing", "address"],
+    "ritual_ZN15QWebViewFactory11LoadingInfoC1Ev": ["address"],
+    "ritual_ZN15QWebViewFactory11LoadingInfoC1ERKS0_": ["address", "address"]
   }
 }

@@ -134,3 +134,19 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QZipWriter__QFile_Permissions(QFile::Permissions *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QZipWriterPrivate * QZipWriter::d
+extern "C" Q_DECL_EXPORT
+QZipWriterPrivate *ritual_get_10QZipWriter1d(QZipWriter *self) {
+  return self->d;
+}
+
+//  writes the data member QZipWriterPrivate * QZipWriter::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QZipWriter1d(QZipWriter *self, QZipWriterPrivate *value) {
+  self->d = value;
+}

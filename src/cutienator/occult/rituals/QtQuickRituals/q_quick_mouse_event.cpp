@@ -181,3 +181,145 @@ extern "C" Q_DECL_EXPORT
 int ritual_ZNK16QQuickMouseEvent5flagsEv(const QQuickMouseEvent *self) {
   return self->flags();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal QQuickMouseEvent::_x
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QQuickMouseEvent2_x(QQuickMouseEvent *self) {
+  return self->_x;
+}
+
+//  writes the data member qreal QQuickMouseEvent::_x
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickMouseEvent2_x(QQuickMouseEvent *self, qreal value) {
+  self->_x = value;
+}
+
+//  reads the data member qreal QQuickMouseEvent::_y
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QQuickMouseEvent2_y(QQuickMouseEvent *self) {
+  return self->_y;
+}
+
+//  writes the data member qreal QQuickMouseEvent::_y
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickMouseEvent2_y(QQuickMouseEvent *self, qreal value) {
+  self->_y = value;
+}
+
+//  reads the data member Qt::MouseButton QQuickMouseEvent::_button
+extern "C" Q_DECL_EXPORT
+Qt::MouseButton ritual_get_16QQuickMouseEvent7_button(
+    QQuickMouseEvent *self) {
+  return self->_button;
+}
+
+//  writes the data member Qt::MouseButton QQuickMouseEvent::_button
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickMouseEvent7_button(
+    QQuickMouseEvent *self,
+    Qt::MouseButton value) {
+  self->_button = value;
+}
+
+//  reads the data member Qt::MouseButtons QQuickMouseEvent::_buttons
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQuickMouseEvent8_buttons(QQuickMouseEvent *self) {
+  return static_cast<int>(self->_buttons.toInt());
+}
+
+//  writes the data member Qt::MouseButtons QQuickMouseEvent::_buttons
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickMouseEvent8_buttons(
+    QQuickMouseEvent *self,
+    int value) {
+  self->_buttons = QFlags<Qt::MouseButton>::fromInt(value);
+}
+
+//  reads the data member Qt::KeyboardModifiers QQuickMouseEvent::_modifiers
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQuickMouseEvent10_modifiers(QQuickMouseEvent *self) {
+  return static_cast<int>(self->_modifiers.toInt());
+}
+
+//  writes the data member Qt::KeyboardModifiers QQuickMouseEvent::_modifiers
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickMouseEvent10_modifiers(
+    QQuickMouseEvent *self,
+    int value) {
+  self->_modifiers = QFlags<Qt::KeyboardModifier>::fromInt(value);
+}
+
+//  reads the data member Qt::MouseEventSource QQuickMouseEvent::_source
+extern "C" Q_DECL_EXPORT
+Qt::MouseEventSource ritual_get_16QQuickMouseEvent7_source(
+    QQuickMouseEvent *self) {
+  return self->_source;
+}
+
+//  writes the data member Qt::MouseEventSource QQuickMouseEvent::_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickMouseEvent7_source(
+    QQuickMouseEvent *self,
+    Qt::MouseEventSource value) {
+  self->_source = value;
+}
+
+//  reads the data member bool QQuickMouseEvent::_wasHeld
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickMouseEvent8_wasHeld(QQuickMouseEvent *self) {
+  return self->_wasHeld;
+}
+
+//  writes the data member bool QQuickMouseEvent::_wasHeld
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickMouseEvent8_wasHeld(
+    QQuickMouseEvent *self,
+    bool value) {
+  self->_wasHeld = value;
+}
+
+//  reads the data member bool QQuickMouseEvent::_isClick
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickMouseEvent8_isClick(QQuickMouseEvent *self) {
+  return self->_isClick;
+}
+
+//  writes the data member bool QQuickMouseEvent::_isClick
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickMouseEvent8_isClick(
+    QQuickMouseEvent *self,
+    bool value) {
+  self->_isClick = value;
+}
+
+//  reads the data member bool QQuickMouseEvent::_accepted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickMouseEvent9_accepted(QQuickMouseEvent *self) {
+  return self->_accepted;
+}
+
+//  writes the data member bool QQuickMouseEvent::_accepted
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickMouseEvent9_accepted(
+    QQuickMouseEvent *self,
+    bool value) {
+  self->_accepted = value;
+}
+
+//  reads the data member Qt::MouseEventFlags QQuickMouseEvent::_flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQuickMouseEvent6_flags(QQuickMouseEvent *self) {
+  return static_cast<int>(self->_flags.toInt());
+}
+
+//  writes the data member Qt::MouseEventFlags QQuickMouseEvent::_flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickMouseEvent6_flags(
+    QQuickMouseEvent *self,
+    int value) {
+  self->_flags = QFlags<Qt::MouseEventFlag>::fromInt(value);
+}

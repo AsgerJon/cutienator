@@ -63,3 +63,15 @@ void ritual_ZN27QSSGShaderKeyShadowSoftnessD1Ev(
     QSSGShaderKeyShadowSoftness *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGShaderKeyShadowSoftness::QSSGShaderKeyShadowSoftness(const
+//      QSSGShaderKeyShadowSoftness &other)
+extern "C" Q_DECL_EXPORT
+QSSGShaderKeyShadowSoftness *ritual_ZN27QSSGShaderKeyShadowSoftnessC1ERKS_(
+    const QSSGShaderKeyShadowSoftness *other) {
+  return new QSSGShaderKeyShadowSoftness(*other);
+}

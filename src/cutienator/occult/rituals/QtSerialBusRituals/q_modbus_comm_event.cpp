@@ -60,3 +60,28 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN16QModbusCommEventD1Ev(QModbusCommEvent *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QModbusCommEvent::QModbusCommEvent(const QModbusCommEvent &other)
+extern "C" Q_DECL_EXPORT
+QModbusCommEvent *ritual_ZN16QModbusCommEventC1ERKS_(
+    const QModbusCommEvent *other) {
+  return new QModbusCommEvent(*other);
+}
+
+//  reads the data member quint8 QModbusCommEvent::m_eventByte
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_16QModbusCommEvent11m_eventByte(QModbusCommEvent *self) {
+  return self->m_eventByte;
+}
+
+//  writes the data member quint8 QModbusCommEvent::m_eventByte
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QModbusCommEvent11m_eventByte(
+    QModbusCommEvent *self,
+    quint8 value) {
+  self->m_eventByte = value;
+}

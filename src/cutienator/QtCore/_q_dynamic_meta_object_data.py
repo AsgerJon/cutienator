@@ -56,6 +56,13 @@ class QDynamicMetaObjectData(CuteMixin, metaclass=MetaCute):
     a1, int _id, void **a3)': takes a type Python has no way to hand over
     yet.
 
+  What has no ritual
+  ------------------
+
+  1 of the 5 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -68,8 +75,8 @@ class QDynamicMetaObjectData(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QDynamicMetaObjectData.
   - Each name of Qt's QDynamicMetaObjectData that has no cute function yet,
-    'metaCall', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    '__init__', 'metaCall', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -148,6 +155,19 @@ class QDynamicMetaObjectData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QDynamicMetaObjectData::QDynamicMetaObjectData()': the class is
+    abstract, so C++ cannot make one, and the C++ class of ours does not fill
+    in every function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QDynamicMetaObjectData.__init__' has no cute function yet. Qt's "
+        "'QDynamicMetaObjectData::QDynamicMetaObjectData()': the class is "
+        "abstract, so C++ cannot make one, and the C++ class of ours does "
+        "not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

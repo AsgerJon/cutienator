@@ -10,6 +10,16 @@
     ],
     "ritual_ZN3QV412WriteBarrier21HeapObjectWrapperBaseD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV412WriteBarrier21HeapObjectWrapperBaseC1Ev": ["address"],
+    "ritual_ZN3QV412WriteBarrier21HeapObjectWrapperBaseC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV412WriteBarrier21HeapObjectWrapperBase7wrapped": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_3QV412WriteBarrier21HeapObjectWrapperBase7wrapped": [
+      "nothing", "address", "unsigned long long"
     ]
   }
 }

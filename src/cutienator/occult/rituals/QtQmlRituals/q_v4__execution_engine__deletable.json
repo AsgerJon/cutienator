@@ -5,6 +5,23 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN3QV415ExecutionEngine9DeletableD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV415ExecutionEngine9DeletableD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV415ExecutionEngine9DeletableC1Ev": ["address"],
+    "ritual_ZN3QV415ExecutionEngine9DeletableC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_list_make_QV4__ExecutionEngine__Deletable_ptr": ["address"],
+    "ritual_list_add_QV4__ExecutionEngine__Deletable_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QV4__ExecutionEngine__Deletable_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QV4__ExecutionEngine__Deletable_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QV4__ExecutionEngine__Deletable_ptr": [
+      "nothing", "address"
+    ]
   }
 }

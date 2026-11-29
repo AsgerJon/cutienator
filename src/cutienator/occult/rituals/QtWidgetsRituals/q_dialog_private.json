@@ -62,6 +62,56 @@
     ],
     "ritual_own_ZN14QDialogPrivate10helperDoneEN7QDialog10DialogCodeEP21QPlatformDialogHelper": [
       "nothing", "address", "int", "address"
+    ],
+    "ritual_get_14QDialogPrivate11orientation": ["int", "address"],
+    "ritual_set_14QDialogPrivate11orientation": ["nothing", "address", "int"],
+    "ritual_get_14QDialogPrivate9extension": ["address", "address"],
+    "ritual_set_14QDialogPrivate9extension": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QDialogPrivate15doShowExtension": ["bool", "address"],
+    "ritual_set_14QDialogPrivate15doShowExtension": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14QDialogPrivate4size": ["address", "address"],
+    "ritual_set_14QDialogPrivate4size": ["nothing", "address", "address"],
+    "ritual_get_14QDialogPrivate3min": ["address", "address"],
+    "ritual_set_14QDialogPrivate3min": ["nothing", "address", "address"],
+    "ritual_get_14QDialogPrivate3max": ["address", "address"],
+    "ritual_set_14QDialogPrivate3max": ["nothing", "address", "address"],
+    "ritual_get_14QDialogPrivate7resizer": ["address", "address"],
+    "ritual_set_14QDialogPrivate7resizer": ["nothing", "address", "address"],
+    "ritual_get_14QDialogPrivate15sizeGripEnabled": ["bool", "address"],
+    "ritual_set_14QDialogPrivate15sizeGripEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14QDialogPrivate12lastRMBPress": ["address", "address"],
+    "ritual_set_14QDialogPrivate12lastRMBPress": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QDialogPrivate7rescode": ["int", "address"],
+    "ritual_set_14QDialogPrivate7rescode": ["nothing", "address", "int"],
+    "ritual_get_14QDialogPrivate15resetModalityTo": ["int", "address"],
+    "ritual_set_14QDialogPrivate15resetModalityTo": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QDialogPrivate14wasModalitySet": ["bool", "address"],
+    "ritual_set_14QDialogPrivate14wasModalitySet": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14QDialogPrivate17nativeDialogInUse": ["bool", "address"],
+    "ritual_set_14QDialogPrivate17nativeDialogInUse": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14QDialogPrivate16m_platformHelper": ["address", "address"],
+    "ritual_set_14QDialogPrivate16m_platformHelper": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QDialogPrivate23m_platformHelperCreated": [
+      "bool", "address"
+    ],
+    "ritual_set_14QDialogPrivate23m_platformHelperCreated": [
+      "nothing", "address", "bool"
     ]
   }
 }

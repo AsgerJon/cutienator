@@ -460,3 +460,88 @@ bool ritual_own_ZNK11QPpmHandler14supportsOptionEN15QImageIOHandler11ImageOption
 #endif  // !defined(QT_NO_IMAGEFORMAT_PPM)
 
 #endif  // !defined(QT_NO_IMAGEFORMAT_PPM)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_IMAGEFORMAT_PPM)
+#include <QtCore/qbytearray.h>
+
+//  reads the data member State QPpmHandler::state
+extern "C" Q_DECL_EXPORT
+QPpmHandler::State ritual_get_11QPpmHandler5state(QPpmHandler *self) {
+  return self->state;
+}
+
+//  writes the data member State QPpmHandler::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QPpmHandler5state(
+    QPpmHandler *self,
+    QPpmHandler::State value) {
+  self->state = value;
+}
+
+//  reads the data member char QPpmHandler::type
+extern "C" Q_DECL_EXPORT
+char ritual_get_11QPpmHandler4type(QPpmHandler *self) {
+  return self->type;
+}
+
+//  writes the data member char QPpmHandler::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QPpmHandler4type(QPpmHandler *self, char value) {
+  self->type = value;
+}
+
+//  reads the data member int QPpmHandler::width
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QPpmHandler5width(QPpmHandler *self) {
+  return self->width;
+}
+
+//  writes the data member int QPpmHandler::width
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QPpmHandler5width(QPpmHandler *self, int value) {
+  self->width = value;
+}
+
+//  reads the data member int QPpmHandler::height
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QPpmHandler6height(QPpmHandler *self) {
+  return self->height;
+}
+
+//  writes the data member int QPpmHandler::height
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QPpmHandler6height(QPpmHandler *self, int value) {
+  self->height = value;
+}
+
+//  reads the data member quint16 QPpmHandler::mcc
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_11QPpmHandler3mcc(QPpmHandler *self) {
+  return self->mcc;
+}
+
+//  writes the data member quint16 QPpmHandler::mcc
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QPpmHandler3mcc(QPpmHandler *self, quint16 value) {
+  self->mcc = value;
+}
+
+//  reads the data member QByteArray QPpmHandler::subType
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_11QPpmHandler7subType(QPpmHandler *self) {
+  return &self->subType;
+}
+
+//  writes the data member QByteArray QPpmHandler::subType
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QPpmHandler7subType(
+    QPpmHandler *self,
+    const QByteArray *value) {
+  self->subType = *value;
+}
+
+#endif  // !defined(QT_NO_IMAGEFORMAT_PPM)

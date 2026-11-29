@@ -226,3 +226,27 @@ void ritual_own_ZN27QAnimationJobChangeListener27animationCurrentTimeChangedEP21
 
 #endif  // QT_CONFIG(qml_animation)
 #endif  // QT_CONFIG(qml_animation)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_animation)
+#if QT_CONFIG(qml_animation)
+
+//  QAnimationJobChangeListener::QAnimationJobChangeListener()
+extern "C" Q_DECL_EXPORT
+QAnimationJobChangeListener *ritual_ZN27QAnimationJobChangeListenerC1Ev() {
+  return new CuteQAnimationJobChangeListener();
+}
+
+//  QAnimationJobChangeListener::QAnimationJobChangeListener(const
+//      QAnimationJobChangeListener &other)
+extern "C" Q_DECL_EXPORT
+QAnimationJobChangeListener *ritual_ZN27QAnimationJobChangeListenerC1ERKS_(
+    const QAnimationJobChangeListener *other) {
+  return new CuteQAnimationJobChangeListener(*other);
+}
+
+#endif  // QT_CONFIG(qml_animation)
+#endif  // QT_CONFIG(qml_animation)

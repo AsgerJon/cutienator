@@ -42,6 +42,22 @@
     ],
     "ritual_own_ZN20BoxWhiskersAnimation18updateCurrentValueERK8QVariant": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_20BoxWhiskersAnimation5m_box": ["address", "address"],
+    "ritual_set_20BoxWhiskersAnimation5m_box": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20BoxWhiskersAnimation17m_changeAnimation": [
+      "bool", "address"
+    ],
+    "ritual_set_20BoxWhiskersAnimation17m_changeAnimation": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20BoxWhiskersAnimation18m_boxPlotAnimation": [
+      "address", "address"
+    ],
+    "ritual_set_20BoxWhiskersAnimation18m_boxPlotAnimation": [
+      "nothing", "address", "address"
     ]
   }
 }

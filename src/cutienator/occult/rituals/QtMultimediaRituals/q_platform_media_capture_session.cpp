@@ -818,3 +818,24 @@ void ritual_drop_QPlatformMediaCaptureSession__std_vector_QPlatformVideoSource(
     std::vector<QPlatformVideoSource *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QMediaCaptureSession *
+//      QPlatformMediaCaptureSession::m_session
+extern "C" Q_DECL_EXPORT
+QMediaCaptureSession *ritual_get_28QPlatformMediaCaptureSession9m_session(
+    QPlatformMediaCaptureSession *self) {
+  return self->m_session;
+}
+
+//  writes the data member QMediaCaptureSession *
+//      QPlatformMediaCaptureSession::m_session
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QPlatformMediaCaptureSession9m_session(
+    QPlatformMediaCaptureSession *self,
+    QMediaCaptureSession *value) {
+  self->m_session = value;
+}

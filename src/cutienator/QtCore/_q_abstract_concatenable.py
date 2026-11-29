@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -43,9 +44,8 @@ class QAbstractConcatenable(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAbstractConcatenable that has a ritual and that
-  Python can call so far, 1 name in all: 'appendLatin1To'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  Python can call so far, 1 name in all: 'appendLatin1To'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,7 +57,7 @@ class QAbstractConcatenable(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 4 functions Qt declares: 2 takes or gives a type that cannot be
+  2 of the 6 functions Qt declares: 2 takes or gives a type that cannot be
   passed yet.
 
   What to expect
@@ -148,9 +148,59 @@ class QAbstractConcatenable(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QAbstractConcatenable:
+    """
+    Gives a new QAbstractConcatenable made by Qt's copy constructor: a C++
+    QAbstractConcatenable of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QAbstractConcatenable(self)
+
+  def __deepcopy__(self, memo: dict) -> QAbstractConcatenable:
+    """As '__copy__': C++ copies a QAbstractConcatenable whole."""
+    return QAbstractConcatenable(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAbstractConcatenable::QAbstractConcatenable()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractconcatenable.html#QAbstractConcatenable
+    """
+    #  QAbstractConcatenable::QAbstractConcatenable()
+    self._noteCreation(QAbstractConcatenable, lambda: Rituals.call(
+        'ritual_ZN21QAbstractConcatenableC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QAbstractConcatenable) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAbstractConcatenable::QAbstractConcatenable(const QAbstractConcatenable
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractconcatenable.html#QAbstractConcatenable
+
+    Parameters
+    ----------
+
+    other : QAbstractConcatenable
+      Passed on as a value: Qt reads the C++ QAbstractConcatenable, which
+      stays Python's own.
+    """
+    #  QAbstractConcatenable::QAbstractConcatenable(const
+    #      QAbstractConcatenable &other)
+    self._noteCreation(QAbstractConcatenable, lambda: Rituals.call(
+        'ritual_ZN21QAbstractConcatenableC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

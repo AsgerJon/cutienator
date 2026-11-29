@@ -33,6 +33,26 @@
     "ritual_ZN25VDMObjectDelegateDataTypeD1Ev": ["nothing", "address"],
     "ritual_cast_VDMObjectDelegateDataType_QQmlAdaptorModel_Accessors": [
       "address", "address"
+    ],
+    "ritual_get_25VDMObjectDelegateDataType5model": ["address", "address"],
+    "ritual_set_25VDMObjectDelegateDataType5model": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25VDMObjectDelegateDataType14propertyOffset": [
+      "int", "address"
+    ],
+    "ritual_set_25VDMObjectDelegateDataType14propertyOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25VDMObjectDelegateDataType12signalOffset": [
+      "int", "address"
+    ],
+    "ritual_set_25VDMObjectDelegateDataType12signalOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25VDMObjectDelegateDataType6shared": ["bool", "address"],
+    "ritual_set_25VDMObjectDelegateDataType6shared": [
+      "nothing", "address", "bool"
     ]
   }
 }

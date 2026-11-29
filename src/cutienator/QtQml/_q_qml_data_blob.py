@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -57,7 +60,11 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
   'dataReceived', 'initializeFromCachedUnit', 'done', 'networkError',
   'allDependenciesDone', 'downloadProgressChanged', 'completed', 'tryDone',
   'cancelAllWaitingFor', 'notifyAllWaitingOnMe', 'setStatus', 'setIsAsync',
-  'setProgress'. It can be made from Python, in 1 way; see '__init__'.
+  'setProgress'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQmlDataBlob that Python can read are attributes, 11
+  in all: 'm_typeLoader', 'm_errors', 'm_type', 'm_url', 'm_finalUrl',
+  'm_urlString', 'm_finalUrlString', 'm_waitingOnMe', 'm_redirectCount',
+  'm_inCallback', 'm_isDone'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -138,9 +145,11 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QQmlDataBlob::SourceCodeData that has a ritual and
     that Python can call so far, 6 names in all: 'readAll',
-    'sourceTimeStamp', 'checksum', 'exists', 'isCacheable', 'isValid'. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    'sourceTimeStamp', 'checksum', 'exists', 'isCacheable', 'isValid'. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlDataBlob::SourceCodeData that Python can read are attributes, 5 in
+    all: 'inlineSourceCode', 'fileInfo', 'hasInlineSourceCode',
+    'hasStaticData', 'fileExists'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -191,12 +200,86 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlDataBlob::SourceCodeData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    inlineSourceCode = Field()
+    fileInfo = Field()
+    hasInlineSourceCode = Field()
+    hasStaticData = Field()
+    fileExists = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @inlineSourceCode.GET
+    def _getInlineSourceCode(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QQmlDataBlob::SourceCodeData::inlineSourceCode'.
+      """
+      #  reads the data member QString
+      #      QQmlDataBlob::SourceCodeData::inlineSourceCode
+      return self.uglySide.call(
+          'ritual_get_12QQmlDataBlob14SourceCodeData16inlineSourceCode',
+      )
+
+    @fileInfo.GET
+    def _getFileInfo(self) -> QFileInfo:
+      """
+      Reads Qt's data member 'QFileInfo
+      QQmlDataBlob::SourceCodeData::fileInfo' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QQmlDataBlob::SourceCodeData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QFileInfo
+      #      QQmlDataBlob::SourceCodeData::fileInfo
+      address = self.uglySide.call(
+          'ritual_get_12QQmlDataBlob14SourceCodeData8fileInfo',
+      )
+      from ..QtCore import QFileInfo
+      return QFileInfo._cuteInside(address, self)
+
+    @hasInlineSourceCode.GET
+    def _getHasInlineSourceCode(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlDataBlob::SourceCodeData::hasInlineSourceCode'.
+      """
+      #  reads the data member bool
+      #      QQmlDataBlob::SourceCodeData::hasInlineSourceCode
+      return self.uglySide.call(
+          'ritual_get_12QQmlDataBlob14SourceCodeData19hasInlineSourceCode',
+      )
+
+    @hasStaticData.GET
+    def _getHasStaticData(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlDataBlob::SourceCodeData::hasStaticData'.
+      """
+      #  reads the data member bool
+      #      QQmlDataBlob::SourceCodeData::hasStaticData
+      return self.uglySide.call(
+          'ritual_get_12QQmlDataBlob14SourceCodeData13hasStaticData',
+      )
+
+    @fileExists.GET
+    def _getFileExists(self) -> bool:
+      """
+      Reads Qt's data member 'bool QQmlDataBlob::SourceCodeData::fileExists'.
+      """
+      #  reads the data member bool QQmlDataBlob::SourceCodeData::fileExists
+      return self.uglySide.call(
+          'ritual_get_12QQmlDataBlob14SourceCodeData10fileExists',
+      )
 
     @overload(QString)
     @overload(NoneType)
@@ -308,6 +391,84 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @inlineSourceCode.SET
+    def _setInlineSourceCode(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QQmlDataBlob::SourceCodeData::inlineSourceCode'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('inlineSourceCode', value, str)
+      #  writes the data member QString
+      #      QQmlDataBlob::SourceCodeData::inlineSourceCode
+      self.uglySide.call(
+          'ritual_set_12QQmlDataBlob14SourceCodeData16inlineSourceCode',
+          value,
+      )
+
+    @fileInfo.SET
+    def _setFileInfo(self, value: QFileInfo) -> None:
+      """
+      Writes Qt's data member 'QFileInfo
+      QQmlDataBlob::SourceCodeData::fileInfo'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QFileInfo
+      if not isinstance(value, QFileInfo):
+        raise TypeException('fileInfo', value, QFileInfo)
+      #  writes the data member QFileInfo
+      #      QQmlDataBlob::SourceCodeData::fileInfo
+      self.uglySide.call(
+          'ritual_set_12QQmlDataBlob14SourceCodeData8fileInfo',
+          self._valueOf(value),
+      )
+
+    @hasInlineSourceCode.SET
+    def _setHasInlineSourceCode(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlDataBlob::SourceCodeData::hasInlineSourceCode'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hasInlineSourceCode', value, bool)
+      #  writes the data member bool
+      #      QQmlDataBlob::SourceCodeData::hasInlineSourceCode
+      self.uglySide.call(
+          'ritual_set_12QQmlDataBlob14SourceCodeData19hasInlineSourceCode',
+          value,
+      )
+
+    @hasStaticData.SET
+    def _setHasStaticData(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlDataBlob::SourceCodeData::hasStaticData'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hasStaticData', value, bool)
+      #  writes the data member bool
+      #      QQmlDataBlob::SourceCodeData::hasStaticData
+      self.uglySide.call(
+          'ritual_set_12QQmlDataBlob14SourceCodeData13hasStaticData', value,
+      )
+
+    @fileExists.SET
+    def _setFileExists(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlDataBlob::SourceCodeData::fileExists'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('fileExists', value, bool)
+      #  writes the data member bool QQmlDataBlob::SourceCodeData::fileExists
+      self.uglySide.call(
+          'ritual_set_12QQmlDataBlob14SourceCodeData10fileExists', value,
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,9 +477,61 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> SourceCodeData:
+      """
+      Gives a new QQmlDataBlob::SourceCodeData made by Qt's copy constructor:
+      a C++ QQmlDataBlob::SourceCodeData of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QQmlDataBlob.SourceCodeData(self)
+
+    def __deepcopy__(self, memo: dict) -> SourceCodeData:
+      """As '__copy__': C++ copies a QQmlDataBlob::SourceCodeData whole."""
+      return QQmlDataBlob.SourceCodeData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlDataBlob::SourceCodeData::SourceCodeData()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmldatablob-sourcecodedata.html#SourceCodeData
+      """
+      #  QQmlDataBlob::SourceCodeData::SourceCodeData()
+      self._noteCreation(QQmlDataBlob.SourceCodeData, lambda: Rituals.call(
+          'ritual_ZN12QQmlDataBlob14SourceCodeDataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlDataBlob.SourceCodeData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlDataBlob::SourceCodeData::SourceCodeData(const
+      QQmlDataBlob::SourceCodeData &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmldatablob-sourcecodedata.html#SourceCodeData
+
+      Parameters
+      ----------
+
+      other : QQmlDataBlob.SourceCodeData
+        Passed on as a value: Qt reads the C++ QQmlDataBlob::SourceCodeData,
+        which stays Python's own.
+      """
+      #  QQmlDataBlob::SourceCodeData::SourceCodeData(const
+      #      QQmlDataBlob::SourceCodeData &other)
+      self._noteCreation(QQmlDataBlob.SourceCodeData, lambda: Rituals.call(
+          'ritual_ZN12QQmlDataBlob14SourceCodeDataC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -426,12 +639,138 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlDataBlob, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_typeLoader = Field()
+  m_errors = Field()
+  m_type = Field()
+  m_url = Field()
+  m_finalUrl = Field()
+  m_urlString = Field()
+  m_finalUrlString = Field()
+  m_waitingOnMe = Field()
+  m_redirectCount = Field()
+  m_inCallback = Field()
+  m_isDone = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_typeLoader.GET
+  def _getM_typeLoader(self) -> Optional[QQmlTypeLoader]:
+    """
+    Reads Qt's data member 'QQmlTypeLoader * QQmlDataBlob::m_typeLoader'.
+    """
+    #  reads the data member QQmlTypeLoader * QQmlDataBlob::m_typeLoader
+    address = self.uglySide.call('ritual_get_12QQmlDataBlob12m_typeLoader')
+    from . import QQmlTypeLoader
+    return QQmlTypeLoader._cuteAt(address)
+
+  @m_errors.GET
+  def _getM_errors(self) -> QList[QQmlError]:
+    """
+    Reads Qt's data member 'QList<QQmlError> QQmlDataBlob::m_errors' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlDataBlob. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<QQmlError> QQmlDataBlob::m_errors
+    address = self.uglySide.call('ritual_get_12QQmlDataBlob8m_errors')
+    from . import QQmlError
+    return QList[QQmlError]._cuteInside(address, self)
+
+  @m_type.GET
+  def _getM_type(self) -> Type:
+    """
+    Reads Qt's data member 'QQmlDataBlob::Type QQmlDataBlob::m_type'.
+    """
+    #  reads the data member Type QQmlDataBlob::m_type
+    return QQmlDataBlob.Type(self.uglySide.call(
+        'ritual_get_12QQmlDataBlob6m_type',
+    ))
+
+  @m_url.GET
+  def _getM_url(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQmlDataBlob::m_url' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlDataBlob. It keeps this object alive while it is held.
+    """
+    #  reads the data member QUrl QQmlDataBlob::m_url
+    address = self.uglySide.call('ritual_get_12QQmlDataBlob5m_url')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_finalUrl.GET
+  def _getM_finalUrl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQmlDataBlob::m_finalUrl' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQmlDataBlob. It keeps this object alive while it is held.
+    """
+    #  reads the data member QUrl QQmlDataBlob::m_finalUrl
+    address = self.uglySide.call('ritual_get_12QQmlDataBlob10m_finalUrl')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_urlString.GET
+  def _getM_urlString(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlDataBlob::m_urlString'.
+    """
+    #  reads the data member QString QQmlDataBlob::m_urlString
+    return self.uglySide.call('ritual_get_12QQmlDataBlob11m_urlString')
+
+  @m_finalUrlString.GET
+  def _getM_finalUrlString(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlDataBlob::m_finalUrlString'.
+    """
+    #  reads the data member QString QQmlDataBlob::m_finalUrlString
+    return self.uglySide.call('ritual_get_12QQmlDataBlob16m_finalUrlString')
+
+  @m_waitingOnMe.GET
+  def _getM_waitingOnMe(self) -> QList[QQmlDataBlob]:
+    """
+    Reads Qt's data member 'QList<QQmlDataBlob *>
+    QQmlDataBlob::m_waitingOnMe' in place: what it gives stands for the
+    member itself, and a change made through it changes this QQmlDataBlob. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQmlDataBlob *>
+    #      QQmlDataBlob::m_waitingOnMe
+    address = self.uglySide.call('ritual_get_12QQmlDataBlob13m_waitingOnMe')
+    return QList[QQmlDataBlob]._cuteInside(address, self)
+
+  @m_redirectCount.GET
+  def _getM_redirectCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlDataBlob::m_redirectCount'.
+    """
+    #  reads the data member int QQmlDataBlob::m_redirectCount
+    return self.uglySide.call('ritual_get_12QQmlDataBlob15m_redirectCount')
+
+  @m_inCallback.GET
+  def _getM_inCallback(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlDataBlob::m_inCallback'.
+    """
+    #  reads the data member bool QQmlDataBlob::m_inCallback
+    return self.uglySide.call('ritual_get_12QQmlDataBlob12m_inCallback')
+
+  @m_isDone.GET
+  def _getM_isDone(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlDataBlob::m_isDone'.
+    """
+    #  reads the data member bool QQmlDataBlob::m_isDone
+    return self.uglySide.call('ritual_get_12QQmlDataBlob8m_isDone')
 
   def typeLoader(self) -> Optional[QQmlTypeLoader]:
     """
@@ -646,6 +985,147 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_typeLoader.SET
+  def _setM_typeLoader(self, value: QQmlTypeLoader) -> None:
+    """
+    Writes Qt's data member 'QQmlTypeLoader * QQmlDataBlob::m_typeLoader'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlTypeLoader
+    if not isinstance(value, (QQmlTypeLoader, NoneType)):
+      raise TypeException('m_typeLoader', value, QQmlTypeLoader, NoneType)
+    #  writes the data member QQmlTypeLoader * QQmlDataBlob::m_typeLoader
+    self.uglySide.call(
+        'ritual_set_12QQmlDataBlob12m_typeLoader', self._addressOf(value),
+    )
+
+  @m_errors.SET
+  def _setM_errors(self, value: QList[QQmlError]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlError> QQmlDataBlob::m_errors'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlError
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlError](value)
+    if not isinstance(value, QList[QQmlError]):
+      raise TypeException('m_errors', value, QList[QQmlError])
+    #  writes the data member QList<QQmlError> QQmlDataBlob::m_errors
+    self.uglySide.call(
+        'ritual_set_12QQmlDataBlob8m_errors', self._valueOf(value),
+    )
+
+  @m_type.SET
+  def _setM_type(self, value: Type) -> None:
+    """
+    Writes Qt's data member 'QQmlDataBlob::Type QQmlDataBlob::m_type'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlDataBlob.Type):
+      raise TypeException('m_type', value, QQmlDataBlob.Type)
+    #  writes the data member Type QQmlDataBlob::m_type
+    self.uglySide.call('ritual_set_12QQmlDataBlob6m_type', value.value)
+
+  @m_url.SET
+  def _setM_url(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQmlDataBlob::m_url'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_url', value, QUrl)
+    #  writes the data member QUrl QQmlDataBlob::m_url
+    self.uglySide.call(
+        'ritual_set_12QQmlDataBlob5m_url', self._valueOf(value),
+    )
+
+  @m_finalUrl.SET
+  def _setM_finalUrl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQmlDataBlob::m_finalUrl'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_finalUrl', value, QUrl)
+    #  writes the data member QUrl QQmlDataBlob::m_finalUrl
+    self.uglySide.call(
+        'ritual_set_12QQmlDataBlob10m_finalUrl', self._valueOf(value),
+    )
+
+  @m_urlString.SET
+  def _setM_urlString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlDataBlob::m_urlString'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_urlString', value, str)
+    #  writes the data member QString QQmlDataBlob::m_urlString
+    self.uglySide.call('ritual_set_12QQmlDataBlob11m_urlString', value)
+
+  @m_finalUrlString.SET
+  def _setM_finalUrlString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlDataBlob::m_finalUrlString'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_finalUrlString', value, str)
+    #  writes the data member QString QQmlDataBlob::m_finalUrlString
+    self.uglySide.call('ritual_set_12QQmlDataBlob16m_finalUrlString', value)
+
+  @m_waitingOnMe.SET
+  def _setM_waitingOnMe(self, value: QList[QQmlDataBlob]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlDataBlob *>
+    QQmlDataBlob::m_waitingOnMe'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlDataBlob](value)
+    if not isinstance(value, QList[QQmlDataBlob]):
+      raise TypeException('m_waitingOnMe', value, QList[QQmlDataBlob])
+    #  writes the data member QList<QQmlDataBlob *>
+    #      QQmlDataBlob::m_waitingOnMe
+    self.uglySide.call(
+        'ritual_set_12QQmlDataBlob13m_waitingOnMe', self._valueOf(value),
+    )
+
+  @m_redirectCount.SET
+  def _setM_redirectCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlDataBlob::m_redirectCount'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_redirectCount', value, int)
+    #  writes the data member int QQmlDataBlob::m_redirectCount
+    self.uglySide.call('ritual_set_12QQmlDataBlob15m_redirectCount', value)
+
+  @m_inCallback.SET
+  def _setM_inCallback(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlDataBlob::m_inCallback'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_inCallback', value, bool)
+    #  writes the data member bool QQmlDataBlob::m_inCallback
+    self.uglySide.call('ritual_set_12QQmlDataBlob12m_inCallback', value)
+
+  @m_isDone.SET
+  def _setM_isDone(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlDataBlob::m_isDone'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isDone', value, bool)
+    #  writes the data member bool QQmlDataBlob::m_isDone
+    self.uglySide.call('ritual_set_12QQmlDataBlob8m_isDone', value)
 
   @overload(QQmlError)
   def setError(self, a0: QQmlError) -> None:
@@ -1111,3 +1591,16 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
         "'QQmlDataBlob.notifyComplete' has no cute function yet. Qt's 'void "
         "QQmlDataBlob::notifyComplete(const QQmlDataBlob::Ptr &a0)': names "
         "'QQmlDataBlob::Ptr', which has no cute class yet.")
+
+
+#  Qt's 'QList<QQmlDataBlob *>': the list of QQmlDataBlob, which
+#  'QList[QQmlDataBlob]' gives. It is made here, so that there is one as soon
+#  as there can be a QQmlDataBlob.
+QList.createKind(
+    QQmlDataBlob, 'address',
+    make='ritual_list_make_QQmlDataBlob_ptr',
+    add='ritual_list_add_QQmlDataBlob_ptr',
+    size='ritual_list_size_QQmlDataBlob_ptr',
+    at='ritual_list_at_QQmlDataBlob_ptr',
+    drop='ritual_list_drop_QQmlDataBlob_ptr',
+)

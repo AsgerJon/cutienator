@@ -865,3 +865,93 @@ bool ritual_take_QRemoteObjectSourceIo(
     void *call) {
   return static_cast<CuteQRemoteObjectSourceIo *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtRemoteObjects/6.12.0/QtRemoteObjects/private/qremoteobjectsource_p.h>
+#include <QtCore/qstring.h>
+#include <QtCore/qvariant.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+
+//  reads the data member QMap<QString, QRemoteObjectSourceBase *>
+//      QRemoteObjectSourceIo::m_sourceObjects
+extern "C" Q_DECL_EXPORT
+QMap<QString, QRemoteObjectSourceBase *> *ritual_get_21QRemoteObjectSourceIo15m_sourceObjects(
+    QRemoteObjectSourceIo *self) {
+  return &self->m_sourceObjects;
+}
+
+//  writes the data member QMap<QString, QRemoteObjectSourceBase *>
+//      QRemoteObjectSourceIo::m_sourceObjects
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QRemoteObjectSourceIo15m_sourceObjects(
+    QRemoteObjectSourceIo *self,
+    const QMap<QString, QRemoteObjectSourceBase *> *value) {
+  self->m_sourceObjects = *value;
+}
+
+//  reads the data member QMap<QString, QRemoteObjectRootSource *>
+//      QRemoteObjectSourceIo::m_sourceRoots
+extern "C" Q_DECL_EXPORT
+QMap<QString, QRemoteObjectRootSource *> *ritual_get_21QRemoteObjectSourceIo13m_sourceRoots(
+    QRemoteObjectSourceIo *self) {
+  return &self->m_sourceRoots;
+}
+
+//  writes the data member QMap<QString, QRemoteObjectRootSource *>
+//      QRemoteObjectSourceIo::m_sourceRoots
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QRemoteObjectSourceIo13m_sourceRoots(
+    QRemoteObjectSourceIo *self,
+    const QMap<QString, QRemoteObjectRootSource *> *value) {
+  self->m_sourceRoots = *value;
+}
+
+//  reads the data member QString QRemoteObjectSourceIo::m_rxName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QRemoteObjectSourceIo8m_rxName(
+    QRemoteObjectSourceIo *self) {
+  return new QString(self->m_rxName);
+}
+
+//  writes the data member QString QRemoteObjectSourceIo::m_rxName
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QRemoteObjectSourceIo8m_rxName(
+    QRemoteObjectSourceIo *self,
+    const QString *value) {
+  self->m_rxName = *value;
+}
+
+//  reads the data member QVariantList QRemoteObjectSourceIo::m_rxArgs
+extern "C" Q_DECL_EXPORT
+QList<QVariant> *ritual_get_21QRemoteObjectSourceIo8m_rxArgs(
+    QRemoteObjectSourceIo *self) {
+  return &self->m_rxArgs;
+}
+
+//  writes the data member QVariantList QRemoteObjectSourceIo::m_rxArgs
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QRemoteObjectSourceIo8m_rxArgs(
+    QRemoteObjectSourceIo *self,
+    const QList<QVariant> *value) {
+  self->m_rxArgs = *value;
+}
+
+//  reads the data member QUrl QRemoteObjectSourceIo::m_address
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_21QRemoteObjectSourceIo9m_address(
+    QRemoteObjectSourceIo *self) {
+  return &self->m_address;
+}
+
+//  writes the data member QUrl QRemoteObjectSourceIo::m_address
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QRemoteObjectSourceIo9m_address(
+    QRemoteObjectSourceIo *self,
+    const QUrl *value) {
+  self->m_address = *value;
+}

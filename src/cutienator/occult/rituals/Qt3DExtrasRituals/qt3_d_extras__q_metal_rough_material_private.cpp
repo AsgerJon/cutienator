@@ -328,3 +328,400 @@ bool ritual_take_Qt3DExtras_QMetalRoughMaterialPrivate(
     void *call) {
   return static_cast<CuteQt3DExtras_QMetalRoughMaterialPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_baseColorParameter
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QParameter *ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate20m_baseColorParameter(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self) {
+  return self->m_baseColorParameter;
+}
+
+//  writes the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_baseColorParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate20m_baseColorParameter(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self,
+    Qt3DRender::QParameter *value) {
+  self->m_baseColorParameter = value;
+}
+
+//  reads the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_metalnessParameter
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QParameter *ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate20m_metalnessParameter(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self) {
+  return self->m_metalnessParameter;
+}
+
+//  writes the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_metalnessParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate20m_metalnessParameter(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self,
+    Qt3DRender::QParameter *value) {
+  self->m_metalnessParameter = value;
+}
+
+//  reads the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_roughnessParameter
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QParameter *ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate20m_roughnessParameter(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self) {
+  return self->m_roughnessParameter;
+}
+
+//  writes the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_roughnessParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate20m_roughnessParameter(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self,
+    Qt3DRender::QParameter *value) {
+  self->m_roughnessParameter = value;
+}
+
+//  reads the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_baseColorMapParameter
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QParameter *ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate23m_baseColorMapParameter(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self) {
+  return self->m_baseColorMapParameter;
+}
+
+//  writes the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_baseColorMapParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate23m_baseColorMapParameter(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self,
+    Qt3DRender::QParameter *value) {
+  self->m_baseColorMapParameter = value;
+}
+
+//  reads the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_metalnessMapParameter
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QParameter *ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate23m_metalnessMapParameter(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self) {
+  return self->m_metalnessMapParameter;
+}
+
+//  writes the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_metalnessMapParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate23m_metalnessMapParameter(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self,
+    Qt3DRender::QParameter *value) {
+  self->m_metalnessMapParameter = value;
+}
+
+//  reads the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_roughnessMapParameter
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QParameter *ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate23m_roughnessMapParameter(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self) {
+  return self->m_roughnessMapParameter;
+}
+
+//  writes the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_roughnessMapParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate23m_roughnessMapParameter(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self,
+    Qt3DRender::QParameter *value) {
+  self->m_roughnessMapParameter = value;
+}
+
+//  reads the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_ambientOcclusionMapParamete
+//      r
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QParameter *ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate30m_ambientOcclusionMapParameter(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self) {
+  return self->m_ambientOcclusionMapParameter;
+}
+
+//  writes the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_ambientOcclusionMapParamete
+//      r
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate30m_ambientOcclusionMapParameter(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self,
+    Qt3DRender::QParameter *value) {
+  self->m_ambientOcclusionMapParameter = value;
+}
+
+//  reads the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_normalMapParameter
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QParameter *ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate20m_normalMapParameter(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self) {
+  return self->m_normalMapParameter;
+}
+
+//  writes the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_normalMapParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate20m_normalMapParameter(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self,
+    Qt3DRender::QParameter *value) {
+  self->m_normalMapParameter = value;
+}
+
+//  reads the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_textureScaleParameter
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QParameter *ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate23m_textureScaleParameter(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self) {
+  return self->m_textureScaleParameter;
+}
+
+//  writes the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_textureScaleParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate23m_textureScaleParameter(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self,
+    Qt3DRender::QParameter *value) {
+  self->m_textureScaleParameter = value;
+}
+
+//  reads the data member Qt3DRender::QEffect *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_metalRoughEffect
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QEffect *ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate18m_metalRoughEffect(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self) {
+  return self->m_metalRoughEffect;
+}
+
+//  writes the data member Qt3DRender::QEffect *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_metalRoughEffect
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate18m_metalRoughEffect(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self,
+    Qt3DRender::QEffect *value) {
+  self->m_metalRoughEffect = value;
+}
+
+//  reads the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_metalRoughGL3Technique
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTechnique *ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate24m_metalRoughGL3Technique(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self) {
+  return self->m_metalRoughGL3Technique;
+}
+
+//  writes the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_metalRoughGL3Technique
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate24m_metalRoughGL3Technique(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self,
+    Qt3DRender::QTechnique *value) {
+  self->m_metalRoughGL3Technique = value;
+}
+
+//  reads the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_metalRoughGL3RenderPass
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderPass *ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate25m_metalRoughGL3RenderPass(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self) {
+  return self->m_metalRoughGL3RenderPass;
+}
+
+//  writes the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_metalRoughGL3RenderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate25m_metalRoughGL3RenderPass(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self,
+    Qt3DRender::QRenderPass *value) {
+  self->m_metalRoughGL3RenderPass = value;
+}
+
+//  reads the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_metalRoughGL3Shader
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgram *ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate21m_metalRoughGL3Shader(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self) {
+  return self->m_metalRoughGL3Shader;
+}
+
+//  writes the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_metalRoughGL3Shader
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate21m_metalRoughGL3Shader(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self,
+    Qt3DRender::QShaderProgram *value) {
+  self->m_metalRoughGL3Shader = value;
+}
+
+//  reads the data member Qt3DRender::QShaderProgramBuilder *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_metalRoughGL3ShaderBuilder
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgramBuilder *ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate28m_metalRoughGL3ShaderBuilder(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self) {
+  return self->m_metalRoughGL3ShaderBuilder;
+}
+
+//  writes the data member Qt3DRender::QShaderProgramBuilder *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_metalRoughGL3ShaderBuilder
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate28m_metalRoughGL3ShaderBuilder(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self,
+    Qt3DRender::QShaderProgramBuilder *value) {
+  self->m_metalRoughGL3ShaderBuilder = value;
+}
+
+//  reads the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_metalRoughES3Technique
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTechnique *ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate24m_metalRoughES3Technique(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self) {
+  return self->m_metalRoughES3Technique;
+}
+
+//  writes the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_metalRoughES3Technique
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate24m_metalRoughES3Technique(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self,
+    Qt3DRender::QTechnique *value) {
+  self->m_metalRoughES3Technique = value;
+}
+
+//  reads the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_metalRoughES3RenderPass
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderPass *ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate25m_metalRoughES3RenderPass(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self) {
+  return self->m_metalRoughES3RenderPass;
+}
+
+//  writes the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_metalRoughES3RenderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate25m_metalRoughES3RenderPass(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self,
+    Qt3DRender::QRenderPass *value) {
+  self->m_metalRoughES3RenderPass = value;
+}
+
+//  reads the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_metalRoughES3Shader
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgram *ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate21m_metalRoughES3Shader(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self) {
+  return self->m_metalRoughES3Shader;
+}
+
+//  writes the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_metalRoughES3Shader
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate21m_metalRoughES3Shader(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self,
+    Qt3DRender::QShaderProgram *value) {
+  self->m_metalRoughES3Shader = value;
+}
+
+//  reads the data member Qt3DRender::QShaderProgramBuilder *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_metalRoughES3ShaderBuilder
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgramBuilder *ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate28m_metalRoughES3ShaderBuilder(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self) {
+  return self->m_metalRoughES3ShaderBuilder;
+}
+
+//  writes the data member Qt3DRender::QShaderProgramBuilder *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_metalRoughES3ShaderBuilder
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate28m_metalRoughES3ShaderBuilder(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self,
+    Qt3DRender::QShaderProgramBuilder *value) {
+  self->m_metalRoughES3ShaderBuilder = value;
+}
+
+//  reads the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_metalRoughRHITechnique
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTechnique *ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate24m_metalRoughRHITechnique(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self) {
+  return self->m_metalRoughRHITechnique;
+}
+
+//  writes the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_metalRoughRHITechnique
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate24m_metalRoughRHITechnique(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self,
+    Qt3DRender::QTechnique *value) {
+  self->m_metalRoughRHITechnique = value;
+}
+
+//  reads the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_metalRoughRHIRenderPass
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderPass *ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate25m_metalRoughRHIRenderPass(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self) {
+  return self->m_metalRoughRHIRenderPass;
+}
+
+//  writes the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_metalRoughRHIRenderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate25m_metalRoughRHIRenderPass(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self,
+    Qt3DRender::QRenderPass *value) {
+  self->m_metalRoughRHIRenderPass = value;
+}
+
+//  reads the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_metalRoughRHIShader
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgram *ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate21m_metalRoughRHIShader(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self) {
+  return self->m_metalRoughRHIShader;
+}
+
+//  writes the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_metalRoughRHIShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate21m_metalRoughRHIShader(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self,
+    Qt3DRender::QShaderProgram *value) {
+  self->m_metalRoughRHIShader = value;
+}
+
+//  reads the data member Qt3DRender::QShaderProgramBuilder *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_metalRoughRHIShaderBuilder
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgramBuilder *ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate28m_metalRoughRHIShaderBuilder(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self) {
+  return self->m_metalRoughRHIShaderBuilder;
+}
+
+//  writes the data member Qt3DRender::QShaderProgramBuilder *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_metalRoughRHIShaderBuilder
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate28m_metalRoughRHIShaderBuilder(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self,
+    Qt3DRender::QShaderProgramBuilder *value) {
+  self->m_metalRoughRHIShaderBuilder = value;
+}
+
+//  reads the data member Qt3DRender::QFilterKey *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_filterKey
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QFilterKey *ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate11m_filterKey(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self) {
+  return self->m_filterKey;
+}
+
+//  writes the data member Qt3DRender::QFilterKey *
+//      Qt3DExtras::QMetalRoughMaterialPrivate::m_filterKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate11m_filterKey(
+    Qt3DExtras::QMetalRoughMaterialPrivate *self,
+    Qt3DRender::QFilterKey *value) {
+  self->m_filterKey = value;
+}

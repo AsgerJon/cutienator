@@ -24,6 +24,18 @@
     ],
     "ritual_ZN5HPack7Decoder17handleStreamErrorERNS_10BitIStreamE": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_5HPack7Decoder14headerListSize": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_5HPack7Decoder14headerListSize": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_5HPack7Decoder17maxHeaderListSize": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_5HPack7Decoder17maxHeaderListSize": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

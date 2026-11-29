@@ -977,3 +977,24 @@ void ritual_own_ZN27QQStyleKitDelegateContainer14geometryChangeERK6QRectFS2_(
       *newGeometry,
       *oldGeometry);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool
+//      QQStyleKitDelegateContainer::m_inGeometryChange
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQStyleKitDelegateContainer18m_inGeometryChange(
+    QQStyleKitDelegateContainer *self) {
+  return self->m_inGeometryChange;
+}
+
+//  writes the data member bool
+//      QQStyleKitDelegateContainer::m_inGeometryChange
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQStyleKitDelegateContainer18m_inGeometryChange(
+    QQStyleKitDelegateContainer *self,
+    bool value) {
+  self->m_inGeometryChange = value;
+}

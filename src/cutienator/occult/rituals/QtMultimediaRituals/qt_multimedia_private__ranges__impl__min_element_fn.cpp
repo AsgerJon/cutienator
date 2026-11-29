@@ -18,3 +18,25 @@ void ritual_ZN19QtMultimediaPrivate6ranges4impl14min_element_fnD1Ev(
 }
 
 #endif  // !(defined(__cpp_lib_ranges))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !(defined(__cpp_lib_ranges))
+
+//  QtMultimediaPrivate::ranges::impl::min_element_fn::min_element_fn()
+extern "C" Q_DECL_EXPORT
+QtMultimediaPrivate::ranges::impl::min_element_fn *ritual_ZN19QtMultimediaPrivate6ranges4impl14min_element_fnC1Ev() {
+  return new QtMultimediaPrivate::ranges::impl::min_element_fn();
+}
+
+//  QtMultimediaPrivate::ranges::impl::min_element_fn::min_element_fn(const
+//      QtMultimediaPrivate::ranges::impl::min_element_fn &other)
+extern "C" Q_DECL_EXPORT
+QtMultimediaPrivate::ranges::impl::min_element_fn *ritual_ZN19QtMultimediaPrivate6ranges4impl14min_element_fnC1ERKS2_(
+    const QtMultimediaPrivate::ranges::impl::min_element_fn *other) {
+  return new QtMultimediaPrivate::ranges::impl::min_element_fn(*other);
+}
+
+#endif  // !(defined(__cpp_lib_ranges))

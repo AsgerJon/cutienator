@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -43,7 +45,10 @@ class DomInclude(CuteMixin, metaclass=MetaCute):
   'hasAttributeLocation', 'attributeLocation', 'setAttributeLocation',
   'clearAttributeLocation', 'hasAttributeImpldecl', 'attributeImpldecl',
   'setAttributeImpldecl', 'clearAttributeImpldecl'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's DomInclude that
+  Python can read are attributes, 5 in all: 'm_text', 'm_attr_location',
+  'm_has_attr_location', 'm_attr_impldecl', 'm_has_attr_impldecl'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,12 +90,62 @@ class DomInclude(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomInclude, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_text = Field()
+  m_attr_location = Field()
+  m_has_attr_location = Field()
+  m_attr_impldecl = Field()
+  m_has_attr_impldecl = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_text.GET
+  def _getM_text(self) -> str:
+    """
+    Reads Qt's data member 'QString DomInclude::m_text'.
+    """
+    #  reads the data member QString DomInclude::m_text
+    return self.uglySide.call('ritual_get_10DomInclude6m_text')
+
+  @m_attr_location.GET
+  def _getM_attr_location(self) -> str:
+    """
+    Reads Qt's data member 'QString DomInclude::m_attr_location'.
+    """
+    #  reads the data member QString DomInclude::m_attr_location
+    return self.uglySide.call('ritual_get_10DomInclude15m_attr_location')
+
+  @m_has_attr_location.GET
+  def _getM_has_attr_location(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomInclude::m_has_attr_location'.
+    """
+    #  reads the data member bool DomInclude::m_has_attr_location
+    return self.uglySide.call('ritual_get_10DomInclude19m_has_attr_location')
+
+  @m_attr_impldecl.GET
+  def _getM_attr_impldecl(self) -> str:
+    """
+    Reads Qt's data member 'QString DomInclude::m_attr_impldecl'.
+    """
+    #  reads the data member QString DomInclude::m_attr_impldecl
+    return self.uglySide.call('ritual_get_10DomInclude15m_attr_impldecl')
+
+  @m_has_attr_impldecl.GET
+  def _getM_has_attr_impldecl(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomInclude::m_has_attr_impldecl'.
+    """
+    #  reads the data member bool DomInclude::m_has_attr_impldecl
+    return self.uglySide.call('ritual_get_10DomInclude19m_has_attr_impldecl')
 
   def text(self) -> str:
     """
@@ -164,6 +219,61 @@ class DomInclude(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_text.SET
+  def _setM_text(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomInclude::m_text'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_text', value, str)
+    #  writes the data member QString DomInclude::m_text
+    self.uglySide.call('ritual_set_10DomInclude6m_text', value)
+
+  @m_attr_location.SET
+  def _setM_attr_location(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomInclude::m_attr_location'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_location', value, str)
+    #  writes the data member QString DomInclude::m_attr_location
+    self.uglySide.call('ritual_set_10DomInclude15m_attr_location', value)
+
+  @m_has_attr_location.SET
+  def _setM_has_attr_location(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomInclude::m_has_attr_location'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_location', value, bool)
+    #  writes the data member bool DomInclude::m_has_attr_location
+    self.uglySide.call('ritual_set_10DomInclude19m_has_attr_location', value)
+
+  @m_attr_impldecl.SET
+  def _setM_attr_impldecl(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomInclude::m_attr_impldecl'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_impldecl', value, str)
+    #  writes the data member QString DomInclude::m_attr_impldecl
+    self.uglySide.call('ritual_set_10DomInclude15m_attr_impldecl', value)
+
+  @m_has_attr_impldecl.SET
+  def _setM_has_attr_impldecl(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomInclude::m_has_attr_impldecl'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_impldecl', value, bool)
+    #  writes the data member bool DomInclude::m_has_attr_impldecl
+    self.uglySide.call('ritual_set_10DomInclude19m_has_attr_impldecl', value)
 
   @overload(str)
   def setText(self, s: str) -> None:

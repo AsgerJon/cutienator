@@ -275,3 +275,105 @@ void ritual_own_ZN6QQmlJS3AST15TemplateLiteral7accept0EPNS0_11BaseVisitorE(
     QQmlJS::AST::BaseVisitor *visitor) {
   self->QQmlJS::AST::TemplateLiteral::accept0(visitor);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool
+//      QQmlJS::AST::TemplateLiteral::hasNoSubstitution
+extern "C" Q_DECL_EXPORT
+bool ritual_get_6QQmlJS3AST15TemplateLiteral17hasNoSubstitution(
+    QQmlJS::AST::TemplateLiteral *self) {
+  return self->hasNoSubstitution;
+}
+
+//  writes the data member bool
+//      QQmlJS::AST::TemplateLiteral::hasNoSubstitution
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15TemplateLiteral17hasNoSubstitution(
+    QQmlJS::AST::TemplateLiteral *self,
+    bool value) {
+  self->hasNoSubstitution = value;
+}
+
+//  reads the data member QStringView QQmlJS::AST::TemplateLiteral::value
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS3AST15TemplateLiteral5value(
+    QQmlJS::AST::TemplateLiteral *self) {
+  return new QString(self->value.toString());
+}
+
+//  writes the data member QStringView QQmlJS::AST::TemplateLiteral::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15TemplateLiteral5value(
+    QQmlJS::AST::TemplateLiteral *self,
+    const QString *value) {
+  self->value = QStringView(*value);
+}
+
+//  reads the data member QStringView QQmlJS::AST::TemplateLiteral::rawValue
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS3AST15TemplateLiteral8rawValue(
+    QQmlJS::AST::TemplateLiteral *self) {
+  return new QString(self->rawValue.toString());
+}
+
+//  writes the data member QStringView QQmlJS::AST::TemplateLiteral::rawValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15TemplateLiteral8rawValue(
+    QQmlJS::AST::TemplateLiteral *self,
+    const QString *value) {
+  self->rawValue = QStringView(*value);
+}
+
+//  reads the data member ExpressionNode *
+//      QQmlJS::AST::TemplateLiteral::expression
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ExpressionNode *ritual_get_6QQmlJS3AST15TemplateLiteral10expression(
+    QQmlJS::AST::TemplateLiteral *self) {
+  return self->expression;
+}
+
+//  writes the data member ExpressionNode *
+//      QQmlJS::AST::TemplateLiteral::expression
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15TemplateLiteral10expression(
+    QQmlJS::AST::TemplateLiteral *self,
+    QQmlJS::AST::ExpressionNode *value) {
+  self->expression = value;
+}
+
+//  reads the data member TemplateLiteral *
+//      QQmlJS::AST::TemplateLiteral::next
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::TemplateLiteral *ritual_get_6QQmlJS3AST15TemplateLiteral4next(
+    QQmlJS::AST::TemplateLiteral *self) {
+  return self->next;
+}
+
+//  writes the data member TemplateLiteral *
+//      QQmlJS::AST::TemplateLiteral::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15TemplateLiteral4next(
+    QQmlJS::AST::TemplateLiteral *self,
+    QQmlJS::AST::TemplateLiteral *value) {
+  self->next = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::TemplateLiteral::literalToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST15TemplateLiteral12literalToken(
+    QQmlJS::AST::TemplateLiteral *self) {
+  return &self->literalToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::TemplateLiteral::literalToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15TemplateLiteral12literalToken(
+    QQmlJS::AST::TemplateLiteral *self,
+    const QQmlJS::SourceLocation *value) {
+  self->literalToken = *value;
+}

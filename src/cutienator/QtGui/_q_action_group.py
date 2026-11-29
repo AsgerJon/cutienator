@@ -14,7 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QHash, QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -640,3 +640,19 @@ class QActionGroup(QObject):
     """
     #  void QActionGroup::_q_actionChanged()
     self.uglySide.call('ritual_ZN12QActionGroup16_q_actionChangedEv')
+
+
+#  Qt's 'QHash<QString, QActionGroup *>': the QHash from text to
+#  QActionGroup, which 'QHash[str, QActionGroup]' gives. It is completed
+#  here, in the file of the class of its values.
+QHash.createKind(
+    str, QActionGroup, 'address',
+    make='ritual_map_make_QHash_QString_QActionGroup_ptr',
+    put='ritual_map_put_QHash_QString_QActionGroup_ptr',
+    size='ritual_map_size_QHash_QString_QActionGroup_ptr',
+    key='ritual_map_key_QHash_QString_QActionGroup_ptr',
+    value='ritual_map_value_QHash_QString_QActionGroup_ptr',
+    has='ritual_map_has_QHash_QString_QActionGroup_ptr',
+    get='ritual_map_get_QHash_QString_QActionGroup_ptr',
+    drop='ritual_map_drop_QHash_QString_QActionGroup_ptr',
+)

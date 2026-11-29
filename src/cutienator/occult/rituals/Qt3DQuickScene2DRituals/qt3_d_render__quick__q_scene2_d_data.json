@@ -10,6 +10,34 @@
     "QtQmlIntegration"
   ],
   "sigils": {
-    "ritual_ZN10Qt3DRender5Quick12QScene2DDataD1Ev": ["nothing", "address"]
+    "ritual_ZN10Qt3DRender5Quick12QScene2DDataD1Ev": ["nothing", "address"],
+    "ritual_ZN10Qt3DRender5Quick12QScene2DDataC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender5Quick12QScene2DDataC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender5Quick12QScene2DData12renderPolicy": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender5Quick12QScene2DData12renderPolicy": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender5Quick12QScene2DData6output": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender5Quick12QScene2DData6output": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender5Quick12QScene2DData9entityIds": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender5Quick12QScene2DData9entityIds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender5Quick12QScene2DData12mouseEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender5Quick12QScene2DData12mouseEnabled": [
+      "nothing", "address", "bool"
+    ]
   }
 }

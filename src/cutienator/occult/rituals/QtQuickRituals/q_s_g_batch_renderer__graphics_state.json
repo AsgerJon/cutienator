@@ -5,6 +5,124 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN16QSGBatchRenderer13GraphicsStateD1Ev": ["nothing", "address"]
+    "ritual_ZN16QSGBatchRenderer13GraphicsStateD1Ev": ["nothing", "address"],
+    "ritual_ZN16QSGBatchRenderer13GraphicsStateC1Ev": ["address"],
+    "ritual_ZN16QSGBatchRenderer13GraphicsStateC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer13GraphicsState9depthTest": [
+      "bool", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13GraphicsState9depthTest": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QSGBatchRenderer13GraphicsState10depthWrite": [
+      "bool", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13GraphicsState10depthWrite": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QSGBatchRenderer13GraphicsState9depthFunc": [
+      "int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13GraphicsState9depthFunc": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGBatchRenderer13GraphicsState8blending": [
+      "bool", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13GraphicsState8blending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QSGBatchRenderer13GraphicsState8srcColor": [
+      "int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13GraphicsState8srcColor": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGBatchRenderer13GraphicsState8dstColor": [
+      "int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13GraphicsState8dstColor": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGBatchRenderer13GraphicsState8srcAlpha": [
+      "int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13GraphicsState8srcAlpha": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGBatchRenderer13GraphicsState8dstAlpha": [
+      "int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13GraphicsState8dstAlpha": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGBatchRenderer13GraphicsState7opColor": [
+      "int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13GraphicsState7opColor": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGBatchRenderer13GraphicsState7opAlpha": [
+      "int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13GraphicsState7opAlpha": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGBatchRenderer13GraphicsState10colorWrite": [
+      "int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13GraphicsState10colorWrite": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGBatchRenderer13GraphicsState8cullMode": [
+      "int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13GraphicsState8cullMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGBatchRenderer13GraphicsState11usesScissor": [
+      "bool", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13GraphicsState11usesScissor": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QSGBatchRenderer13GraphicsState11stencilTest": [
+      "bool", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13GraphicsState11stencilTest": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QSGBatchRenderer13GraphicsState11sampleCount": [
+      "int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13GraphicsState11sampleCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGBatchRenderer13GraphicsState8drawMode": [
+      "int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13GraphicsState8drawMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGBatchRenderer13GraphicsState9lineWidth": [
+      "float", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13GraphicsState9lineWidth": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QSGBatchRenderer13GraphicsState11polygonMode": [
+      "int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13GraphicsState11polygonMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGBatchRenderer13GraphicsState14multiViewCount": [
+      "int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13GraphicsState14multiViewCount": [
+      "nothing", "address", "int"
+    ]
   }
 }

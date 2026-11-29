@@ -8,6 +8,8 @@
     "ritual_ZN8Qt3DCore10QUrlHelper19urlToLocalFileOrQrcERK4QUrl": [
       "text", "address"
     ],
-    "ritual_ZN8Qt3DCore10QUrlHelperD1Ev": ["nothing", "address"]
+    "ritual_ZN8Qt3DCore10QUrlHelperD1Ev": ["nothing", "address"],
+    "ritual_ZN8Qt3DCore10QUrlHelperC1Ev": ["address"],
+    "ritual_ZN8Qt3DCore10QUrlHelperC1ERKS0_": ["address", "address"]
   }
 }

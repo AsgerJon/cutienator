@@ -206,6 +206,22 @@
     ],
     "ritual_drop_QTableModel__QList_QTableWidgetItem_iterator": [
       "nothing", "address"
+    ],
+    "ritual_get_11QTableModel9prototype": ["address", "address"],
+    "ritual_set_11QTableModel9prototype": ["nothing", "address", "address"],
+    "ritual_get_11QTableModel10tableItems": ["address", "address"],
+    "ritual_set_11QTableModel10tableItems": ["nothing", "address", "address"],
+    "ritual_get_11QTableModel19verticalHeaderItems": ["address", "address"],
+    "ritual_set_11QTableModel19verticalHeaderItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QTableModel21horizontalHeaderItems": ["address", "address"],
+    "ritual_set_11QTableModel21horizontalHeaderItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QTableModel13cachedIndexes": ["address", "address"],
+    "ritual_set_11QTableModel13cachedIndexes": [
+      "nothing", "address", "address"
     ]
   }
 }

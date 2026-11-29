@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -33,7 +36,10 @@ class DrawSet(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QSGBatchRenderer::DrawSet yet. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QSGBatchRenderer::DrawSet that Python can read are attributes, 4 in all:
+  'vertices', 'zorders', 'indices', 'indexCount'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +84,15 @@ class DrawSet(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGBatchRenderer::DrawSet, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  vertices = Field()
+  zorders = Field()
+  indices = Field()
+  indexCount = Field()
 
   #  Virtual Variables
 
@@ -85,9 +100,101 @@ class DrawSet(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @vertices.GET
+  def _getVertices(self) -> int:
+    """
+    Reads Qt's data member 'int QSGBatchRenderer::DrawSet::vertices'.
+    """
+    #  reads the data member int QSGBatchRenderer::DrawSet::vertices
+    return self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer7DrawSet8vertices',
+    )
+
+  @zorders.GET
+  def _getZorders(self) -> int:
+    """
+    Reads Qt's data member 'int QSGBatchRenderer::DrawSet::zorders'.
+    """
+    #  reads the data member int QSGBatchRenderer::DrawSet::zorders
+    return self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer7DrawSet7zorders',
+    )
+
+  @indices.GET
+  def _getIndices(self) -> int:
+    """
+    Reads Qt's data member 'int QSGBatchRenderer::DrawSet::indices'.
+    """
+    #  reads the data member int QSGBatchRenderer::DrawSet::indices
+    return self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer7DrawSet7indices',
+    )
+
+  @indexCount.GET
+  def _getIndexCount(self) -> int:
+    """
+    Reads Qt's data member 'int QSGBatchRenderer::DrawSet::indexCount'.
+    """
+    #  reads the data member int QSGBatchRenderer::DrawSet::indexCount
+    return self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer7DrawSet10indexCount',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @vertices.SET
+  def _setVertices(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSGBatchRenderer::DrawSet::vertices'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('vertices', value, int)
+    #  writes the data member int QSGBatchRenderer::DrawSet::vertices
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer7DrawSet8vertices', value,
+    )
+
+  @zorders.SET
+  def _setZorders(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSGBatchRenderer::DrawSet::zorders'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('zorders', value, int)
+    #  writes the data member int QSGBatchRenderer::DrawSet::zorders
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer7DrawSet7zorders', value,
+    )
+
+  @indices.SET
+  def _setIndices(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSGBatchRenderer::DrawSet::indices'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('indices', value, int)
+    #  writes the data member int QSGBatchRenderer::DrawSet::indices
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer7DrawSet7indices', value,
+    )
+
+  @indexCount.SET
+  def _setIndexCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSGBatchRenderer::DrawSet::indexCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('indexCount', value, int)
+    #  writes the data member int QSGBatchRenderer::DrawSet::indexCount
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer7DrawSet10indexCount', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,6 +203,18 @@ class DrawSet(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> DrawSet:
+    """
+    Gives a new QSGBatchRenderer::DrawSet made by Qt's copy constructor: a
+    C++ QSGBatchRenderer::DrawSet of its own, which Python owns, holding what
+    this one holds.
+    """
+    return DrawSet(self)
+
+  def __deepcopy__(self, memo: dict) -> DrawSet:
+    """As '__copy__': C++ copies a QSGBatchRenderer::DrawSet whole."""
+    return DrawSet(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -139,6 +258,28 @@ class DrawSet(CuteMixin, metaclass=MetaCute):
     #  QSGBatchRenderer::DrawSet::DrawSet()
     self._noteCreation(DrawSet, lambda: Rituals.call(
         'ritual_ZN16QSGBatchRenderer7DrawSetC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: DrawSet) -> None:
+    """
+    Notes what was given, for Qt's 'QSGBatchRenderer::DrawSet::DrawSet(const
+    QSGBatchRenderer::DrawSet &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgbatchrenderer-drawset.html#DrawSet
+
+    Parameters
+    ----------
+
+    other : DrawSet
+      Passed on as a value: Qt reads the C++ QSGBatchRenderer::DrawSet, which
+      stays Python's own.
+    """
+    #  QSGBatchRenderer::DrawSet::DrawSet(const QSGBatchRenderer::DrawSet
+    #      &other)
+    self._noteCreation(DrawSet, lambda: Rituals.call(
+        'ritual_ZN16QSGBatchRenderer7DrawSetC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

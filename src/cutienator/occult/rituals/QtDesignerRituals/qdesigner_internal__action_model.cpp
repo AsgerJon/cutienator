@@ -235,3 +235,32 @@ bool ritual_own_ZN18qdesigner_internal11ActionModel12dropMimeDataEPK9QMimeDataN2
       column,
       *parent);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const QIcon
+//      qdesigner_internal::ActionModel::m_emptyIcon
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_18qdesigner_internal11ActionModel11m_emptyIcon(
+    qdesigner_internal::ActionModel *self) {
+  return new QIcon(self->m_emptyIcon);
+}
+
+//  reads the data member QDesignerFormEditorInterface *
+//      qdesigner_internal::ActionModel::m_core
+extern "C" Q_DECL_EXPORT
+QDesignerFormEditorInterface *ritual_get_18qdesigner_internal11ActionModel6m_core(
+    qdesigner_internal::ActionModel *self) {
+  return self->m_core;
+}
+
+//  writes the data member QDesignerFormEditorInterface *
+//      qdesigner_internal::ActionModel::m_core
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal11ActionModel6m_core(
+    qdesigner_internal::ActionModel *self,
+    QDesignerFormEditorInterface *value) {
+  self->m_core = value;
+}

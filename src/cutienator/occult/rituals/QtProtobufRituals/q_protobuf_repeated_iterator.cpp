@@ -76,3 +76,22 @@ void ritual_ZN25QProtobufRepeatedIterator4pushEv(
     QProtobufRepeatedIterator *self) {
   self->push();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ImplFn QProtobufRepeatedIterator::m_impl
+extern "C" Q_DECL_EXPORT
+void *ritual_get_25QProtobufRepeatedIterator6m_impl(
+    QProtobufRepeatedIterator *self) {
+  return reinterpret_cast<void *>(self->m_impl);
+}
+
+//  writes the data member ImplFn QProtobufRepeatedIterator::m_impl
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QProtobufRepeatedIterator6m_impl(
+    QProtobufRepeatedIterator *self,
+    void *value) {
+  self->m_impl = reinterpret_cast<QProtobufRepeatedIterator::ImplFn>(value);
+}

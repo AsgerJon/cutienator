@@ -20,7 +20,8 @@ its work to, one kind of work each.
 - The rest, one job each: 'ConditionExpert' finds the '#if' lines,
   'SpellingExpert' writes names in full, 'ProbeExpert' asks the
   compiler, 'CuteClassExpert' writes the C++ class of ours through which
-  Python takes functions over, and 'RitualFileExpert' writes the text
+  Python takes functions over, 'FieldExpert' writes the rituals that
+  read and write the data members, and 'RitualFileExpert' writes the text
   of the ritual file and of the sigil file.
 
 Every expert is built on 'RitualExpert', which knows the generator it
@@ -61,6 +62,7 @@ from ._reference_expert import ReferenceExpert
 from ._held_value_expert import HeldValueExpert
 from ._cute_class_expert import CuteClassExpert
 from ._ritual_file_expert import RitualFileExpert
+from ._field_expert import FieldExpert
 
 __all__ = (
     'RitualExpert', 'CppText',
@@ -72,5 +74,5 @@ __all__ = (
     'MapExpert', 'ValueExpert', 'MovedExpert', 'ReferenceExpert',
     'HeldValueExpert',
     'ConditionExpert', 'SpellingExpert', 'ProbeExpert',
-    'CuteClassExpert', 'RitualFileExpert',
+    'CuteClassExpert', 'RitualFileExpert', 'FieldExpert',
 )

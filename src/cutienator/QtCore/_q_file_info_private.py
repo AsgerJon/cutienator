@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -53,7 +55,10 @@ class QFileInfoPrivate(QSharedData):
   Every function of Qt's QFileInfoPrivate that has a ritual and that Python
   can call so far, 6 names in all: 'get', 'clearFlags', 'clear',
   'getFileFlags', 'getCachedFlag', 'setCachedFlag'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's QFileInfoPrivate
+  that Python can read are attributes, 7 in all: 'fileEntry', 'metaData',
+  'cachedFlags', 'isDefaultConstructed', 'cache_enabled', 'fileFlags',
+  'fileSize'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -139,12 +144,93 @@ class QFileInfoPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFileInfoPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  fileEntry = Field()
+  metaData = Field()
+  cachedFlags = Field()
+  isDefaultConstructed = Field()
+  cache_enabled = Field()
+  fileFlags = Field()
+  fileSize = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @fileEntry.GET
+  def _getFileEntry(self) -> QFileSystemEntry:
+    """
+    Reads Qt's data member 'QFileSystemEntry QFileInfoPrivate::fileEntry' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QFileInfoPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QFileSystemEntry QFileInfoPrivate::fileEntry
+    address = self.uglySide.call('ritual_get_16QFileInfoPrivate9fileEntry')
+    from . import QFileSystemEntry
+    return QFileSystemEntry._cuteInside(address, self)
+
+  @metaData.GET
+  def _getMetaData(self) -> QFileSystemMetaData:
+    """
+    Reads Qt's data member 'QFileSystemMetaData QFileInfoPrivate::metaData'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QFileInfoPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QFileSystemMetaData QFileInfoPrivate::metaData
+    address = self.uglySide.call('ritual_get_16QFileInfoPrivate8metaData')
+    from . import QFileSystemMetaData
+    return QFileSystemMetaData._cuteInside(address, self)
+
+  @cachedFlags.GET
+  def _getCachedFlags(self) -> int:
+    """
+    Reads Qt's data member 'uint QFileInfoPrivate::cachedFlags'.
+    """
+    #  reads the data member uint QFileInfoPrivate::cachedFlags
+    return self.uglySide.call('ritual_get_16QFileInfoPrivate11cachedFlags')
+
+  @isDefaultConstructed.GET
+  def _getIsDefaultConstructed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QFileInfoPrivate::isDefaultConstructed'.
+    """
+    #  reads the data member const bool
+    #      QFileInfoPrivate::isDefaultConstructed
+    return self.uglySide.call(
+        'ritual_get_16QFileInfoPrivate20isDefaultConstructed',
+    )
+
+  @cache_enabled.GET
+  def _getCache_enabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QFileInfoPrivate::cache_enabled'.
+    """
+    #  reads the data member bool QFileInfoPrivate::cache_enabled
+    return self.uglySide.call('ritual_get_16QFileInfoPrivate13cache_enabled')
+
+  @fileFlags.GET
+  def _getFileFlags(self) -> int:
+    """
+    Reads Qt's data member 'uint QFileInfoPrivate::fileFlags'.
+    """
+    #  reads the data member uint QFileInfoPrivate::fileFlags
+    return self.uglySide.call('ritual_get_16QFileInfoPrivate9fileFlags')
+
+  @fileSize.GET
+  def _getFileSize(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QFileInfoPrivate::fileSize'.
+    """
+    #  reads the data member qint64 QFileInfoPrivate::fileSize
+    return self.uglySide.call('ritual_get_16QFileInfoPrivate8fileSize')
 
   @overload(QAbstractFileEngine.FileFlags)
   def getFileFlags(self, request: QAbstractFileEngine.FileFlags) -> int:
@@ -190,6 +276,78 @@ class QFileInfoPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @fileEntry.SET
+  def _setFileEntry(self, value: QFileSystemEntry) -> None:
+    """
+    Writes Qt's data member 'QFileSystemEntry QFileInfoPrivate::fileEntry'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QFileSystemEntry
+    if not isinstance(value, QFileSystemEntry):
+      raise TypeException('fileEntry', value, QFileSystemEntry)
+    #  writes the data member QFileSystemEntry QFileInfoPrivate::fileEntry
+    self.uglySide.call(
+        'ritual_set_16QFileInfoPrivate9fileEntry', self._valueOf(value),
+    )
+
+  @metaData.SET
+  def _setMetaData(self, value: QFileSystemMetaData) -> None:
+    """
+    Writes Qt's data member 'QFileSystemMetaData QFileInfoPrivate::metaData'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QFileSystemMetaData
+    if not isinstance(value, QFileSystemMetaData):
+      raise TypeException('metaData', value, QFileSystemMetaData)
+    #  writes the data member QFileSystemMetaData QFileInfoPrivate::metaData
+    self.uglySide.call(
+        'ritual_set_16QFileInfoPrivate8metaData', self._valueOf(value),
+    )
+
+  @cachedFlags.SET
+  def _setCachedFlags(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QFileInfoPrivate::cachedFlags'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('cachedFlags', value, int)
+    #  writes the data member uint QFileInfoPrivate::cachedFlags
+    self.uglySide.call('ritual_set_16QFileInfoPrivate11cachedFlags', value)
+
+  @cache_enabled.SET
+  def _setCache_enabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QFileInfoPrivate::cache_enabled'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('cache_enabled', value, bool)
+    #  writes the data member bool QFileInfoPrivate::cache_enabled
+    self.uglySide.call('ritual_set_16QFileInfoPrivate13cache_enabled', value)
+
+  @fileFlags.SET
+  def _setFileFlags(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QFileInfoPrivate::fileFlags'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('fileFlags', value, int)
+    #  writes the data member uint QFileInfoPrivate::fileFlags
+    self.uglySide.call('ritual_set_16QFileInfoPrivate9fileFlags', value)
+
+  @fileSize.SET
+  def _setFileSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QFileInfoPrivate::fileSize'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('fileSize', value, int)
+    #  writes the data member qint64 QFileInfoPrivate::fileSize
+    self.uglySide.call('ritual_set_16QFileInfoPrivate8fileSize', value)
 
   @overload(int)
   def setCachedFlag(self, c: int) -> None:

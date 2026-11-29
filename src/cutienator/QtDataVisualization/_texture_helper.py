@@ -15,13 +15,17 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from ..QtGui import QOpenGLFunctions
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Tuple
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QSize
   from ..QtGui import QImage
@@ -31,6 +35,10 @@ else:
   #  see 'WAIT'.
   QImage = WAIT['QImage']
   QSize = WAIT['QSize']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class TextureHelper(QOpenGLFunctions):
@@ -51,8 +59,9 @@ class TextureHelper(QOpenGLFunctions):
   Every function of Qt's TextureHelper that has a ritual and that Python can
   call so far, 5 names in all: 'createCubeMapTexture',
   'createCursorPositionTexture', 'deleteTexture', 'convertToGLFormat',
-  'convertToGLFormatHelper'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'convertToGLFormatHelper'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's TextureHelper that Python can read are
+  attributes, 1 in all: 'm_openGlFunctions_2_1'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,7 +74,7 @@ class TextureHelper(QOpenGLFunctions):
   What has no ritual
   ------------------
 
-  8 of the 15 functions Qt declares: 7 leans on 'Utils; 1 Qt's library has no
+  8 of the 16 functions Qt declares: 7 leans on 'Utils; 1 Qt's library has no
   name for it, and its code in Qt's source does not compile apart from its
   file.
 
@@ -82,7 +91,7 @@ class TextureHelper(QOpenGLFunctions):
   - A function giving a TextureHelper back gives a copy the ritual made for
     Python, in a new cute TextureHelper.
   - Each name of Qt's TextureHelper that has no cute function yet,
-    '__init__', 'create2DTexture', 'create3DTexture', 'createDepthTexture',
+    'create2DTexture', 'create3DTexture', 'createDepthTexture',
     'createDepthTextureFrameBuffer', 'createGradientTexture',
     'createSelectionTexture', 'createUniformTexture', holds a function that
     raises 'NotImplementedError', and its docstring says why.
@@ -110,6 +119,12 @@ class TextureHelper(QOpenGLFunctions):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's TextureHelper, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_openGlFunctions_2_1 = Field()
 
   #  Virtual Variables
 
@@ -117,9 +132,41 @@ class TextureHelper(QOpenGLFunctions):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_openGlFunctions_2_1.GET
+  def _getM_openGlFunctions_2_1(self) -> Optional[QOpenGLFunctions_2_1]:
+    """
+    Reads Qt's data member 'QOpenGLFunctions_2_1 *
+    TextureHelper::m_openGlFunctions_2_1'.
+    """
+    #  reads the data member QOpenGLFunctions_2_1 *
+    #      TextureHelper::m_openGlFunctions_2_1
+    address = self.uglySide.call(
+        'ritual_get_13TextureHelper21m_openGlFunctions_2_1',
+    )
+    from ..QtOpenGL import QOpenGLFunctions_2_1
+    return QOpenGLFunctions_2_1._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_openGlFunctions_2_1.SET
+  def _setM_openGlFunctions_2_1(self, value: QOpenGLFunctions_2_1) -> None:
+    """
+    Writes Qt's data member 'QOpenGLFunctions_2_1 *
+    TextureHelper::m_openGlFunctions_2_1'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtOpenGL import QOpenGLFunctions_2_1
+    if not isinstance(value, (QOpenGLFunctions_2_1, NoneType)):
+      raise TypeException(
+          'm_openGlFunctions_2_1', value, QOpenGLFunctions_2_1, NoneType)
+    #  writes the data member QOpenGLFunctions_2_1 *
+    #      TextureHelper::m_openGlFunctions_2_1
+    self.uglySide.call(
+        'ritual_set_13TextureHelper21m_openGlFunctions_2_1',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -129,22 +176,40 @@ class TextureHelper(QOpenGLFunctions):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> TextureHelper:
+    """
+    Gives a new TextureHelper made by Qt's copy constructor: a C++
+    TextureHelper of its own, which Python owns, holding what this one holds.
+    """
+    return TextureHelper(self)
+
+  def __deepcopy__(self, memo: dict) -> TextureHelper:
+    """As '__copy__': C++ copies a TextureHelper whole."""
+    return TextureHelper(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: TextureHelper) -> None:
     """
-    Qt's 'TextureHelper::TextureHelper()': Qt's library has no name for it,
-    and its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'discardDebugMsgs'.
+    Notes what was given, for Qt's 'TextureHelper::TextureHelper(const
+    TextureHelper &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/texturehelper.html#TextureHelper
+
+    Parameters
+    ----------
+
+    other : TextureHelper
+      Passed on as a value: Qt reads the C++ TextureHelper, which stays
+      Python's own.
     """
-    raise NotImplementedError(
-        "'TextureHelper.__init__' has no cute function yet. Qt's "
-        "'TextureHelper::TextureHelper()': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "use of undeclared identifier 'discardDebugMsgs'.")
+    #  TextureHelper::TextureHelper(const TextureHelper &other)
+    self._noteCreation(TextureHelper, lambda: Rituals.call(
+        'ritual_ZN13TextureHelperC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

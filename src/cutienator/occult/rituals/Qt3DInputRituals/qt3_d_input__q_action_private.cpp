@@ -91,3 +91,42 @@ bool ritual_take_Qt3DInput_QActionPrivate(
     void *call) {
   return static_cast<CuteQt3DInput_QActionPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DInput/qabstractactioninput.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QAbstractActionInput *>
+//      Qt3DInput::QActionPrivate::m_inputs
+extern "C" Q_DECL_EXPORT
+QList<Qt3DInput::QAbstractActionInput *> *ritual_get_9Qt3DInput14QActionPrivate8m_inputs(
+    Qt3DInput::QActionPrivate *self) {
+  return &self->m_inputs;
+}
+
+//  writes the data member QList<QAbstractActionInput *>
+//      Qt3DInput::QActionPrivate::m_inputs
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput14QActionPrivate8m_inputs(
+    Qt3DInput::QActionPrivate *self,
+    const QList<Qt3DInput::QAbstractActionInput *> *value) {
+  self->m_inputs = *value;
+}
+
+//  reads the data member bool Qt3DInput::QActionPrivate::m_active
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9Qt3DInput14QActionPrivate8m_active(
+    Qt3DInput::QActionPrivate *self) {
+  return self->m_active;
+}
+
+//  writes the data member bool Qt3DInput::QActionPrivate::m_active
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput14QActionPrivate8m_active(
+    Qt3DInput::QActionPrivate *self,
+    bool value) {
+  self->m_active = value;
+}

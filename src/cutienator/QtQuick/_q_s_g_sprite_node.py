@@ -17,6 +17,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QSGTexture, QSGVisitableNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -52,8 +53,7 @@ class QSGSpriteNode(QSGVisitableNode):
   Every function of Qt's QSGSpriteNode that has a ritual and that Python can
   call so far, 10 names in all: 'setTexture', 'setTime', 'setSourceA',
   'setSourceB', 'setSpriteSize', 'setSheetSize', 'setSize', 'setFiltering',
-  'update', 'accept'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'update', 'accept'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -340,6 +340,19 @@ class QSGSpriteNode(QSGVisitableNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSGSpriteNode::QSGSpriteNode()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgspritenode.html#QSGSpriteNode
+    """
+    #  QSGSpriteNode::QSGSpriteNode()
+    self._noteCreation(QSGSpriteNode, lambda: Rituals.call(
+        'ritual_ZN13QSGSpriteNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

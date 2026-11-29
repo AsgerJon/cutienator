@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -50,7 +53,10 @@ class QQmlJSLookupSignaturesRecorder(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlJSLookupSignaturesRecorder that has a ritual and
   that Python can call so far, 1 name in all: 'rejectMessage'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlJSLookupSignaturesRecorder that Python can read are attributes, 3 in
+  all: 'm_currentFilePath', 'm_typeResolver', 'm_rejectMessage'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -125,6 +131,14 @@ class QQmlJSLookupSignaturesRecorder(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJSLookupSignaturesRecorder, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_currentFilePath = Field()
+  m_typeResolver = Field()
+  m_rejectMessage = Field()
 
   #  Virtual Variables
 
@@ -132,9 +146,81 @@ class QQmlJSLookupSignaturesRecorder(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_currentFilePath.GET
+  def _getM_currentFilePath(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQmlJSLookupSignaturesRecorder::m_currentFilePath'.
+    """
+    #  reads the data member const QString
+    #      QQmlJSLookupSignaturesRecorder::m_currentFilePath
+    return self.uglySide.call(
+        'ritual_get_30QQmlJSLookupSignaturesRecorder17m_currentFilePath',
+    )
+
+  @m_typeResolver.GET
+  def _getM_typeResolver(self) -> Optional[QQmlJSTypeResolver]:
+    """
+    Reads Qt's data member 'const QQmlJSTypeResolver *
+    QQmlJSLookupSignaturesRecorder::m_typeResolver'.
+    """
+    #  reads the data member const QQmlJSTypeResolver *
+    #      QQmlJSLookupSignaturesRecorder::m_typeResolver
+    address = self.uglySide.call(
+        'ritual_get_30QQmlJSLookupSignaturesRecorder14m_typeResolver',
+    )
+    from . import QQmlJSTypeResolver
+    return QQmlJSTypeResolver._cuteAt(address)
+
+  @m_rejectMessage.GET
+  def _getM_rejectMessage(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQmlJSLookupSignaturesRecorder::m_rejectMessage'.
+    """
+    #  reads the data member QString
+    #      QQmlJSLookupSignaturesRecorder::m_rejectMessage
+    return self.uglySide.call(
+        'ritual_get_30QQmlJSLookupSignaturesRecorder15m_rejectMessage',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_typeResolver.SET
+  def _setM_typeResolver(self, value: QQmlJSTypeResolver) -> None:
+    """
+    Writes Qt's data member 'const QQmlJSTypeResolver *
+    QQmlJSLookupSignaturesRecorder::m_typeResolver'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQmlJSTypeResolver
+    if not isinstance(value, (QQmlJSTypeResolver, NoneType)):
+      raise TypeException(
+          'm_typeResolver', value, QQmlJSTypeResolver, NoneType)
+    #  writes the data member const QQmlJSTypeResolver *
+    #      QQmlJSLookupSignaturesRecorder::m_typeResolver
+    self.uglySide.call(
+        'ritual_set_30QQmlJSLookupSignaturesRecorder14m_typeResolver',
+        self._addressOf(value),
+    )
+
+  @m_rejectMessage.SET
+  def _setM_rejectMessage(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQmlJSLookupSignaturesRecorder::m_rejectMessage'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_rejectMessage', value, str)
+    #  writes the data member QString
+    #      QQmlJSLookupSignaturesRecorder::m_rejectMessage
+    self.uglySide.call(
+        'ritual_set_30QQmlJSLookupSignaturesRecorder15m_rejectMessage',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,6 +229,18 @@ class QQmlJSLookupSignaturesRecorder(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlJSLookupSignaturesRecorder:
+    """
+    Gives a new QQmlJSLookupSignaturesRecorder made by Qt's copy constructor:
+    a C++ QQmlJSLookupSignaturesRecorder of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QQmlJSLookupSignaturesRecorder(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlJSLookupSignaturesRecorder:
+    """As '__copy__': C++ copies a QQmlJSLookupSignaturesRecorder whole."""
+    return QQmlJSLookupSignaturesRecorder(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -180,6 +278,31 @@ class QQmlJSLookupSignaturesRecorder(CuteMixin, metaclass=MetaCute):
         'ritual_ZN30QQmlJSLookupSignaturesRecorderC1ERK7QStringPK18QQmlJSTy'
         'peResolver',
         currentFilePath, self._addressOf(typeResolver),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlJSLookupSignaturesRecorder) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJSLookupSignaturesRecorder::QQmlJSLookupSignaturesRecorder(const
+    QQmlJSLookupSignaturesRecorder &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljslookupsignaturesrecorder.html
+
+    Parameters
+    ----------
+
+    other : QQmlJSLookupSignaturesRecorder
+      Passed on as a value: Qt reads the C++ QQmlJSLookupSignaturesRecorder,
+      which stays Python's own.
+    """
+    #  QQmlJSLookupSignaturesRecorder::QQmlJSLookupSignaturesRecorder(const
+    #      QQmlJSLookupSignaturesRecorder &other)
+    self._noteCreation(QQmlJSLookupSignaturesRecorder, lambda: Rituals.call(
+        'ritual_ZN30QQmlJSLookupSignaturesRecorderC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

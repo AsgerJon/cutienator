@@ -13,11 +13,17 @@ QScxmlInternal::GeneratedTableData binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList, QStringList
 from . import QScxmlExecutableContent, QScxmlTableData
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -44,10 +50,14 @@ class GeneratedTableData(QScxmlTableData):
   -----------
 
   Every function of Qt's QScxmlInternal::GeneratedTableData that has a ritual
-  and that Python can call so far, 7 names in all: 'string', 'evaluatorInfo',
-  'assignmentInfo', 'foreachInfo', 'initialSetup', 'name', 'serviceFactory'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  and that Python can call so far, 8 names in all: 'toString', 'string',
+  'evaluatorInfo', 'assignmentInfo', 'foreachInfo', 'initialSetup', 'name',
+  'serviceFactory'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QScxmlInternal::GeneratedTableData that Python can
+  read are attributes, 9 in all: 'theStateMachineTable', 'theStrings',
+  'theInstructions', 'theEvaluators', 'theAssignments', 'theForeaches',
+  'theDataNameIds', 'theInitialSetup', 'theName'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,8 +67,6 @@ class GeneratedTableData(QScxmlTableData):
     *doc, GeneratedTableData *table, MetaDataInfo *metaDataInfo,
     DataModelInfo *dataModelInfo, CreateFactoryId func)': takes a type Python
     has no way to hand over yet.
-  - Qt's 'QString QScxmlInternal::GeneratedTableData::toString(const int
-    *stateMachineTable)': names 'int', which has no cute class yet.
   - Qt's 'const qint32
     *QScxmlInternal::GeneratedTableData::stateMachineTable() const': gives
     'int', which has no cute class yet.
@@ -69,7 +77,7 @@ class GeneratedTableData(QScxmlTableData):
   What has no ritual
   ------------------
 
-  2 of the 13 functions Qt declares: 2 takes or gives a type that cannot be
+  2 of the 15 functions Qt declares: 2 takes or gives a type that cannot be
   passed yet.
 
   What to expect
@@ -86,7 +94,7 @@ class GeneratedTableData(QScxmlTableData):
     the ritual made for Python, in a new cute
     QScxmlInternal::GeneratedTableData.
   - Each name of Qt's QScxmlInternal::GeneratedTableData that has no cute
-    function yet, 'build', 'toString', holds a function that raises
+    function yet, 'build', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -108,8 +116,7 @@ class GeneratedTableData(QScxmlTableData):
     -----------
 
     No function of Qt's QScxmlInternal::GeneratedTableData::DataModelInfo
-    yet. None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    yet. It can be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -179,9 +186,68 @@ class GeneratedTableData(QScxmlTableData):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> DataModelInfo:
+      """
+      Gives a new QScxmlInternal::GeneratedTableData::DataModelInfo made by
+      Qt's copy constructor: a C++
+      QScxmlInternal::GeneratedTableData::DataModelInfo of its own, which
+      Python owns, holding what this one holds.
+      """
+      return GeneratedTableData.DataModelInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> DataModelInfo:
+      """As '__copy__': C++ copies a QScxmlInternal::GeneratedTableData::DataModelInfo whole."""
+      return GeneratedTableData.DataModelInfo(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QScxmlInternal::GeneratedTableData::DataModelInfo::DataModelInfo()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qscxmlinternal-generatedtabledata-datamodelinfo.html
+      """
+      #  QScxmlInternal::GeneratedTableData::DataModelInfo::DataModelInfo()
+      self._noteCreation(
+          GeneratedTableData.DataModelInfo, lambda: Rituals.call(
+              'ritual_ZN14QScxmlInternal18GeneratedTableData13DataModelInfo'
+              'C1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: GeneratedTableData.DataModelInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QScxmlInternal::GeneratedTableData::DataModelInfo::DataModelInfo(const
+      QScxmlInternal::GeneratedTableData::DataModelInfo &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qscxmlinternal-generatedtabledata-datamodelinfo.html
+
+      Parameters
+      ----------
+
+      other : GeneratedTableData.DataModelInfo
+        Passed on as a value: Qt reads the C++
+        QScxmlInternal::GeneratedTableData::DataModelInfo, which stays
+        Python's own.
+      """
+      #  QScxmlInternal::GeneratedTableData::DataModelInfo::
+      #      DataModelInfo(const
+      #      QScxmlInternal::GeneratedTableData::DataModelInfo &other)
+      self._noteCreation(
+          GeneratedTableData.DataModelInfo, lambda: Rituals.call(
+              'ritual_ZN14QScxmlInternal18GeneratedTableData13DataModelInfo'
+              'C1ERKS1_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -218,8 +284,9 @@ class GeneratedTableData(QScxmlTableData):
     -----------
 
     No function of Qt's QScxmlInternal::GeneratedTableData::MetaDataInfo yet.
-    None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    It can be made from Python, in 2 ways; see '__init__'. The data members
+    of Qt's QScxmlInternal::GeneratedTableData::MetaDataInfo that Python can
+    read are attributes, 1 in all: 'stateNames'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -270,6 +337,14 @@ class GeneratedTableData(QScxmlTableData):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QScxmlInternal::GeneratedTableData::MetaDataInfo, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    stateNames = Field()
 
     #  Virtual Variables
 
@@ -277,9 +352,45 @@ class GeneratedTableData(QScxmlTableData):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @stateNames.GET
+    def _getStateNames(self) -> QStringList:
+      """
+      Reads Qt's data member 'QStringList
+      QScxmlInternal::GeneratedTableData::MetaDataInfo::stateNames' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QScxmlInternal::GeneratedTableData::MetaDataInfo. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member QStringList
+      #      QScxmlInternal::GeneratedTableData::MetaDataInfo::stateNames
+      address = self.uglySide.call(
+          'ritual_get_14QScxmlInternal18GeneratedTableData12MetaDataInfo10s'
+          'tateNames',
+      )
+      return QStringList._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @stateNames.SET
+    def _setStateNames(self, value: QStringList) -> None:
+      """
+      Writes Qt's data member 'QStringList
+      QScxmlInternal::GeneratedTableData::MetaDataInfo::stateNames'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QStringList(value)
+      if not isinstance(value, QStringList):
+        raise TypeException('stateNames', value, QStringList)
+      #  writes the data member QStringList
+      #      QScxmlInternal::GeneratedTableData::MetaDataInfo::stateNames
+      self.uglySide.call(
+          'ritual_set_14QScxmlInternal18GeneratedTableData12MetaDataInfo10s'
+          'tateNames',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -289,9 +400,67 @@ class GeneratedTableData(QScxmlTableData):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> MetaDataInfo:
+      """
+      Gives a new QScxmlInternal::GeneratedTableData::MetaDataInfo made by
+      Qt's copy constructor: a C++
+      QScxmlInternal::GeneratedTableData::MetaDataInfo of its own, which
+      Python owns, holding what this one holds.
+      """
+      return GeneratedTableData.MetaDataInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> MetaDataInfo:
+      """As '__copy__': C++ copies a QScxmlInternal::GeneratedTableData::MetaDataInfo whole."""
+      return GeneratedTableData.MetaDataInfo(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QScxmlInternal::GeneratedTableData::MetaDataInfo::MetaDataInfo()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qscxmlinternal-generatedtabledata-metadatainfo.html
+      """
+      #  QScxmlInternal::GeneratedTableData::MetaDataInfo::MetaDataInfo()
+      self._noteCreation(
+          GeneratedTableData.MetaDataInfo, lambda: Rituals.call(
+              'ritual_ZN14QScxmlInternal18GeneratedTableData12MetaDataInfoC'
+              '1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: GeneratedTableData.MetaDataInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QScxmlInternal::GeneratedTableData::MetaDataInfo::MetaDataInfo(const
+      QScxmlInternal::GeneratedTableData::MetaDataInfo &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qscxmlinternal-generatedtabledata-metadatainfo.html
+
+      Parameters
+      ----------
+
+      other : GeneratedTableData.MetaDataInfo
+        Passed on as a value: Qt reads the C++
+        QScxmlInternal::GeneratedTableData::MetaDataInfo, which stays
+        Python's own.
+      """
+      #  QScxmlInternal::GeneratedTableData::MetaDataInfo::MetaDataInfo(const
+      #      QScxmlInternal::GeneratedTableData::MetaDataInfo &other)
+      self._noteCreation(
+          GeneratedTableData.MetaDataInfo, lambda: Rituals.call(
+              'ritual_ZN14QScxmlInternal18GeneratedTableData12MetaDataInfoC'
+              '1ERKS1_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -317,6 +486,37 @@ class GeneratedTableData(QScxmlTableData):
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  @overload(list)
+  def toString(stateMachineTable: list) -> str:
+    """
+    Calls Qt's 'QString QScxmlInternal::GeneratedTableData::toString(const
+    int *stateMachineTable)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlinternal-generatedtabledata.html#toString
+
+    Parameters
+    ----------
+
+    stateMachineTable : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QScxmlInternal::GeneratedTableData::toString(const int
+    #      *stateMachineTable)
+    stateMachineTable = (ctypes.c_int * len(stateMachineTable))(*stateMachineTable)
+    return Rituals.call(
+        'ritual_ZN14QScxmlInternal18GeneratedTableData8toStringEPKi',
+        ctypes.addressof(stateMachineTable),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -340,12 +540,165 @@ class GeneratedTableData(QScxmlTableData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QScxmlInternal::GeneratedTableData, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  theStateMachineTable = Field()
+  theStrings = Field()
+  theInstructions = Field()
+  theEvaluators = Field()
+  theAssignments = Field()
+  theForeaches = Field()
+  theDataNameIds = Field()
+  theInitialSetup = Field()
+  theName = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @theStateMachineTable.GET
+  def _getTheStateMachineTable(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<qint32>
+    QScxmlInternal::GeneratedTableData::theStateMachineTable' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QScxmlInternal::GeneratedTableData. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QList<qint32>
+    #      QScxmlInternal::GeneratedTableData::theStateMachineTable
+    address = self.uglySide.call(
+        'ritual_get_14QScxmlInternal18GeneratedTableData20theStateMachineTa'
+        'ble',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @theStrings.GET
+  def _getTheStrings(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QScxmlInternal::GeneratedTableData::theStrings' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QScxmlInternal::GeneratedTableData. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QStringList
+    #      QScxmlInternal::GeneratedTableData::theStrings
+    address = self.uglySide.call(
+        'ritual_get_14QScxmlInternal18GeneratedTableData10theStrings',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @theInstructions.GET
+  def _getTheInstructions(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<qint32>
+    QScxmlInternal::GeneratedTableData::theInstructions' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QScxmlInternal::GeneratedTableData. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<qint32>
+    #      QScxmlInternal::GeneratedTableData::theInstructions
+    address = self.uglySide.call(
+        'ritual_get_14QScxmlInternal18GeneratedTableData15theInstructions',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @theEvaluators.GET
+  def _getTheEvaluators(
+      self,
+  ) -> QList[QScxmlExecutableContent.EvaluatorInfo]:
+    """
+    Reads Qt's data member 'QList<QScxmlExecutableContent::EvaluatorInfo>
+    QScxmlInternal::GeneratedTableData::theEvaluators' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QScxmlInternal::GeneratedTableData. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QScxmlExecutableContent::EvaluatorInfo>
+    #      QScxmlInternal::GeneratedTableData::theEvaluators
+    address = self.uglySide.call(
+        'ritual_get_14QScxmlInternal18GeneratedTableData13theEvaluators',
+    )
+    return QList[QScxmlExecutableContent.EvaluatorInfo]._cuteInside(address, self)
+
+  @theAssignments.GET
+  def _getTheAssignments(
+      self,
+  ) -> QList[QScxmlExecutableContent.AssignmentInfo]:
+    """
+    Reads Qt's data member 'QList<QScxmlExecutableContent::AssignmentInfo>
+    QScxmlInternal::GeneratedTableData::theAssignments' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QScxmlInternal::GeneratedTableData. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QScxmlExecutableContent::AssignmentInfo>
+    #      QScxmlInternal::GeneratedTableData::theAssignments
+    address = self.uglySide.call(
+        'ritual_get_14QScxmlInternal18GeneratedTableData14theAssignments',
+    )
+    return QList[QScxmlExecutableContent.AssignmentInfo]._cuteInside(address, self)
+
+  @theForeaches.GET
+  def _getTheForeaches(self) -> QList[QScxmlExecutableContent.ForeachInfo]:
+    """
+    Reads Qt's data member 'QList<QScxmlExecutableContent::ForeachInfo>
+    QScxmlInternal::GeneratedTableData::theForeaches' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QScxmlInternal::GeneratedTableData. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<QScxmlExecutableContent::ForeachInfo>
+    #      QScxmlInternal::GeneratedTableData::theForeaches
+    address = self.uglySide.call(
+        'ritual_get_14QScxmlInternal18GeneratedTableData12theForeaches',
+    )
+    return QList[QScxmlExecutableContent.ForeachInfo]._cuteInside(address, self)
+
+  @theDataNameIds.GET
+  def _getTheDataNameIds(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<QScxmlExecutableContent::StringId>
+    QScxmlInternal::GeneratedTableData::theDataNameIds' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QScxmlInternal::GeneratedTableData. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QScxmlExecutableContent::StringId>
+    #      QScxmlInternal::GeneratedTableData::theDataNameIds
+    address = self.uglySide.call(
+        'ritual_get_14QScxmlInternal18GeneratedTableData14theDataNameIds',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @theInitialSetup.GET
+  def _getTheInitialSetup(self) -> int:
+    """
+    Reads Qt's data member 'QScxmlExecutableContent::ContainerId
+    QScxmlInternal::GeneratedTableData::theInitialSetup'.
+    """
+    #  reads the data member QScxmlExecutableContent::ContainerId
+    #      QScxmlInternal::GeneratedTableData::theInitialSetup
+    return self.uglySide.call(
+        'ritual_get_14QScxmlInternal18GeneratedTableData15theInitialSetup',
+    )
+
+  @theName.GET
+  def _getTheName(self) -> int:
+    """
+    Reads Qt's data member 'int QScxmlInternal::GeneratedTableData::theName'.
+    """
+    #  reads the data member int QScxmlInternal::GeneratedTableData::theName
+    return self.uglySide.call(
+        'ritual_get_14QScxmlInternal18GeneratedTableData7theName',
+    )
 
   @overload(int)
   def string(self, id: int) -> str:
@@ -553,6 +906,175 @@ class GeneratedTableData(QScxmlTableData):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @theStateMachineTable.SET
+  def _setTheStateMachineTable(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<qint32>
+    QScxmlInternal::GeneratedTableData::theStateMachineTable'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('theStateMachineTable', value, QList[int])
+    #  writes the data member QList<qint32>
+    #      QScxmlInternal::GeneratedTableData::theStateMachineTable
+    self.uglySide.call(
+        'ritual_set_14QScxmlInternal18GeneratedTableData20theStateMachineTa'
+        'ble',
+        self._valueOf(value),
+    )
+
+  @theStrings.SET
+  def _setTheStrings(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QScxmlInternal::GeneratedTableData::theStrings'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('theStrings', value, QStringList)
+    #  writes the data member QStringList
+    #      QScxmlInternal::GeneratedTableData::theStrings
+    self.uglySide.call(
+        'ritual_set_14QScxmlInternal18GeneratedTableData10theStrings',
+        self._valueOf(value),
+    )
+
+  @theInstructions.SET
+  def _setTheInstructions(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<qint32>
+    QScxmlInternal::GeneratedTableData::theInstructions'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('theInstructions', value, QList[int])
+    #  writes the data member QList<qint32>
+    #      QScxmlInternal::GeneratedTableData::theInstructions
+    self.uglySide.call(
+        'ritual_set_14QScxmlInternal18GeneratedTableData15theInstructions',
+        self._valueOf(value),
+    )
+
+  @theEvaluators.SET
+  def _setTheEvaluators(
+      self,
+      value: QList[QScxmlExecutableContent.EvaluatorInfo],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QScxmlExecutableContent::EvaluatorInfo>
+    QScxmlInternal::GeneratedTableData::theEvaluators'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QScxmlExecutableContent.EvaluatorInfo](value)
+    if not isinstance(value, QList[QScxmlExecutableContent.EvaluatorInfo]):
+      raise TypeException(
+          'theEvaluators', value, QList[QScxmlExecutableContent.EvaluatorInfo])
+    #  writes the data member QList<QScxmlExecutableContent::EvaluatorInfo>
+    #      QScxmlInternal::GeneratedTableData::theEvaluators
+    self.uglySide.call(
+        'ritual_set_14QScxmlInternal18GeneratedTableData13theEvaluators',
+        self._valueOf(value),
+    )
+
+  @theAssignments.SET
+  def _setTheAssignments(
+      self,
+      value: QList[QScxmlExecutableContent.AssignmentInfo],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QScxmlExecutableContent::AssignmentInfo>
+    QScxmlInternal::GeneratedTableData::theAssignments'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QScxmlExecutableContent.AssignmentInfo](value)
+    if not isinstance(value, QList[QScxmlExecutableContent.AssignmentInfo]):
+      raise TypeException(
+          'theAssignments', value, QList[QScxmlExecutableContent.AssignmentInfo])
+    #  writes the data member QList<QScxmlExecutableContent::AssignmentInfo>
+    #      QScxmlInternal::GeneratedTableData::theAssignments
+    self.uglySide.call(
+        'ritual_set_14QScxmlInternal18GeneratedTableData14theAssignments',
+        self._valueOf(value),
+    )
+
+  @theForeaches.SET
+  def _setTheForeaches(
+      self,
+      value: QList[QScxmlExecutableContent.ForeachInfo],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QScxmlExecutableContent::ForeachInfo>
+    QScxmlInternal::GeneratedTableData::theForeaches'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QScxmlExecutableContent.ForeachInfo](value)
+    if not isinstance(value, QList[QScxmlExecutableContent.ForeachInfo]):
+      raise TypeException(
+          'theForeaches', value, QList[QScxmlExecutableContent.ForeachInfo])
+    #  writes the data member QList<QScxmlExecutableContent::ForeachInfo>
+    #      QScxmlInternal::GeneratedTableData::theForeaches
+    self.uglySide.call(
+        'ritual_set_14QScxmlInternal18GeneratedTableData12theForeaches',
+        self._valueOf(value),
+    )
+
+  @theDataNameIds.SET
+  def _setTheDataNameIds(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<QScxmlExecutableContent::StringId>
+    QScxmlInternal::GeneratedTableData::theDataNameIds'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('theDataNameIds', value, QList[int])
+    #  writes the data member QList<QScxmlExecutableContent::StringId>
+    #      QScxmlInternal::GeneratedTableData::theDataNameIds
+    self.uglySide.call(
+        'ritual_set_14QScxmlInternal18GeneratedTableData14theDataNameIds',
+        self._valueOf(value),
+    )
+
+  @theInitialSetup.SET
+  def _setTheInitialSetup(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QScxmlExecutableContent::ContainerId
+    QScxmlInternal::GeneratedTableData::theInitialSetup'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('theInitialSetup', value, int)
+    #  writes the data member QScxmlExecutableContent::ContainerId
+    #      QScxmlInternal::GeneratedTableData::theInitialSetup
+    self.uglySide.call(
+        'ritual_set_14QScxmlInternal18GeneratedTableData15theInitialSetup',
+        value,
+    )
+
+  @theName.SET
+  def _setTheName(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QScxmlInternal::GeneratedTableData::theName'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('theName', value, int)
+    #  writes the data member int QScxmlInternal::GeneratedTableData::theName
+    self.uglySide.call(
+        'ritual_set_14QScxmlInternal18GeneratedTableData7theName', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -561,9 +1083,61 @@ class GeneratedTableData(QScxmlTableData):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> GeneratedTableData:
+    """
+    Gives a new QScxmlInternal::GeneratedTableData made by Qt's copy
+    constructor: a C++ QScxmlInternal::GeneratedTableData of its own, which
+    Python owns, holding what this one holds.
+    """
+    return GeneratedTableData(self)
+
+  def __deepcopy__(self, memo: dict) -> GeneratedTableData:
+    """As '__copy__': C++ copies a QScxmlInternal::GeneratedTableData whole."""
+    return GeneratedTableData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QScxmlInternal::GeneratedTableData::GeneratedTableData()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlinternal-generatedtabledata.html
+    """
+    #  QScxmlInternal::GeneratedTableData::GeneratedTableData()
+    self._noteCreation(GeneratedTableData, lambda: Rituals.call(
+        'ritual_ZN14QScxmlInternal18GeneratedTableDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: GeneratedTableData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QScxmlInternal::GeneratedTableData::GeneratedTableData(const
+    QScxmlInternal::GeneratedTableData &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlinternal-generatedtabledata.html
+
+    Parameters
+    ----------
+
+    other : GeneratedTableData
+      Passed on as a value: Qt reads the C++
+      QScxmlInternal::GeneratedTableData, which stays Python's own.
+    """
+    #  QScxmlInternal::GeneratedTableData::GeneratedTableData(const
+    #      QScxmlInternal::GeneratedTableData &other)
+    self._noteCreation(GeneratedTableData, lambda: Rituals.call(
+        'ritual_ZN14QScxmlInternal18GeneratedTableDataC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -601,15 +1175,3 @@ class GeneratedTableData(QScxmlTableData):
         "ent *doc, GeneratedTableData *table, MetaDataInfo *metaDataInfo, "
         "DataModelInfo *dataModelInfo, CreateFactoryId func)': takes a type "
         "Python has no way to hand over yet.")
-
-  @staticmethod
-  def toString(*__, **_) -> Never:
-    """
-    Qt's 'QString QScxmlInternal::GeneratedTableData::toString(const int
-    *stateMachineTable)': names 'int', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QScxmlInternal.GeneratedTableData.toString' has no cute function "
-        "yet. Qt's 'QString "
-        "QScxmlInternal::GeneratedTableData::toString(const int "
-        "*stateMachineTable)': names 'int', which has no cute class yet.")

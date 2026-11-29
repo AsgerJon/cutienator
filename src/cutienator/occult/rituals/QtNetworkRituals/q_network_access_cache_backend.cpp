@@ -589,3 +589,22 @@ qint64 ritual_own_ZN26QNetworkAccessCacheBackend4readEPcx(
     qint64 maxlen) {
   return self->QNetworkAccessCacheBackend::read(data, maxlen);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QIODevice * QNetworkAccessCacheBackend::device
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_get_26QNetworkAccessCacheBackend6device(
+    QNetworkAccessCacheBackend *self) {
+  return self->device;
+}
+
+//  writes the data member QIODevice * QNetworkAccessCacheBackend::device
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QNetworkAccessCacheBackend6device(
+    QNetworkAccessCacheBackend *self,
+    QIODevice *value) {
+  self->device = value;
+}

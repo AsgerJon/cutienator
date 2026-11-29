@@ -114,3 +114,56 @@ bool ritual_take_QMetalShadingRateMap(
 }
 
 #endif  // QT_CONFIG(metal)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(metal)
+
+//  reads the data member QMetalShadingRateMapData * QMetalShadingRateMap::d
+extern "C" Q_DECL_EXPORT
+QMetalShadingRateMapData *ritual_get_20QMetalShadingRateMap1d(
+    QMetalShadingRateMap *self) {
+  return self->d;
+}
+
+//  writes the data member QMetalShadingRateMapData * QMetalShadingRateMap::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMetalShadingRateMap1d(
+    QMetalShadingRateMap *self,
+    QMetalShadingRateMapData *value) {
+  self->d = value;
+}
+
+//  reads the data member uint QMetalShadingRateMap::generation
+extern "C" Q_DECL_EXPORT
+uint ritual_get_20QMetalShadingRateMap10generation(
+    QMetalShadingRateMap *self) {
+  return self->generation;
+}
+
+//  writes the data member uint QMetalShadingRateMap::generation
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMetalShadingRateMap10generation(
+    QMetalShadingRateMap *self,
+    uint value) {
+  self->generation = value;
+}
+
+//  reads the data member int QMetalShadingRateMap::lastActiveFrameSlot
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QMetalShadingRateMap19lastActiveFrameSlot(
+    QMetalShadingRateMap *self) {
+  return self->lastActiveFrameSlot;
+}
+
+//  writes the data member int QMetalShadingRateMap::lastActiveFrameSlot
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMetalShadingRateMap19lastActiveFrameSlot(
+    QMetalShadingRateMap *self,
+    int value) {
+  self->lastActiveFrameSlot = value;
+}
+
+#endif  // QT_CONFIG(metal)

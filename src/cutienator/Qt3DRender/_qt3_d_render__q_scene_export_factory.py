@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -40,9 +41,8 @@ class QSceneExportFactory(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DRender::QSceneExportFactory that has a ritual
-  and that Python can call so far, 2 names in all: 'keys', 'create'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  and that Python can call so far, 2 names in all: 'keys', 'create'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -166,9 +166,61 @@ class QSceneExportFactory(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSceneExportFactory:
+    """
+    Gives a new Qt3DRender::QSceneExportFactory made by Qt's copy
+    constructor: a C++ Qt3DRender::QSceneExportFactory of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QSceneExportFactory(self)
+
+  def __deepcopy__(self, memo: dict) -> QSceneExportFactory:
+    """As '__copy__': C++ copies a Qt3DRender::QSceneExportFactory whole."""
+    return QSceneExportFactory(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QSceneExportFactory::QSceneExportFactory()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qsceneexportfactory.html
+    """
+    #  Qt3DRender::QSceneExportFactory::QSceneExportFactory()
+    self._noteCreation(QSceneExportFactory, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender19QSceneExportFactoryC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSceneExportFactory) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QSceneExportFactory::QSceneExportFactory(const
+    Qt3DRender::QSceneExportFactory &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qsceneexportfactory.html
+
+    Parameters
+    ----------
+
+    other : QSceneExportFactory
+      Passed on as a value: Qt reads the C++ Qt3DRender::QSceneExportFactory,
+      which stays Python's own.
+    """
+    #  Qt3DRender::QSceneExportFactory::QSceneExportFactory(const
+    #      Qt3DRender::QSceneExportFactory &other)
+    self._noteCreation(QSceneExportFactory, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender19QSceneExportFactoryC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

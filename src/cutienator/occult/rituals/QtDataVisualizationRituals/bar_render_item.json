@@ -16,6 +16,14 @@
     "ritual_ZN13BarRenderItem8setValueEf": ["nothing", "address", "float"],
     "ritual_ZNK13BarRenderItem5valueEv": ["float", "address"],
     "ritual_ZN13BarRenderItem9setHeightEf": ["nothing", "address", "float"],
-    "ritual_ZNK13BarRenderItem6heightEv": ["float", "address"]
+    "ritual_ZNK13BarRenderItem6heightEv": ["float", "address"],
+    "ritual_get_13BarRenderItem7m_value": ["float", "address"],
+    "ritual_set_13BarRenderItem7m_value": ["nothing", "address", "float"],
+    "ritual_get_13BarRenderItem10m_position": ["address", "address"],
+    "ritual_set_13BarRenderItem10m_position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13BarRenderItem8m_height": ["float", "address"],
+    "ritual_set_13BarRenderItem8m_height": ["nothing", "address", "float"]
   }
 }

@@ -73,3 +73,54 @@ QQmlType *ritual_ZNK3QV44Heap15QQmlEnumWrapper4typeEv(
     const QV4::Heap::QQmlEnumWrapper *self) {
   return new QQmlType(self->type());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const QQmlTypePrivate *
+//      QV4::Heap::QQmlEnumWrapper::typePrivate
+extern "C" Q_DECL_EXPORT
+const QQmlTypePrivate *ritual_get_3QV44Heap15QQmlEnumWrapper11typePrivate(
+    QV4::Heap::QQmlEnumWrapper *self) {
+  return self->typePrivate;
+}
+
+//  writes the data member const QQmlTypePrivate *
+//      QV4::Heap::QQmlEnumWrapper::typePrivate
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap15QQmlEnumWrapper11typePrivate(
+    QV4::Heap::QQmlEnumWrapper *self,
+    const QQmlTypePrivate *value) {
+  self->typePrivate = value;
+}
+
+//  reads the data member int QV4::Heap::QQmlEnumWrapper::enumIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Heap15QQmlEnumWrapper9enumIndex(
+    QV4::Heap::QQmlEnumWrapper *self) {
+  return self->enumIndex;
+}
+
+//  writes the data member int QV4::Heap::QQmlEnumWrapper::enumIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap15QQmlEnumWrapper9enumIndex(
+    QV4::Heap::QQmlEnumWrapper *self,
+    int value) {
+  self->enumIndex = value;
+}
+
+//  reads the data member bool QV4::Heap::QQmlEnumWrapper::scoped
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV44Heap15QQmlEnumWrapper6scoped(
+    QV4::Heap::QQmlEnumWrapper *self) {
+  return self->scoped;
+}
+
+//  writes the data member bool QV4::Heap::QQmlEnumWrapper::scoped
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap15QQmlEnumWrapper6scoped(
+    QV4::Heap::QQmlEnumWrapper *self,
+    bool value) {
+  self->scoped = value;
+}

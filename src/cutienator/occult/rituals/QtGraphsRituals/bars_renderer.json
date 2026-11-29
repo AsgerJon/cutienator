@@ -68,6 +68,22 @@
     "ritual_take_BarsRenderer": ["bool", "address", "chars", "address"],
     "ritual_drop_BarsRenderer__BarsRenderer_PaintSnapshot": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_12BarsRenderer7m_graph": ["address", "address"],
+    "ritual_set_12BarsRenderer7m_graph": ["nothing", "address", "address"],
+    "ritual_get_12BarsRenderer12m_tapHandler": ["address", "address"],
+    "ritual_set_12BarsRenderer12m_tapHandler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12BarsRenderer20m_currentHoverSeries": ["address", "address"],
+    "ritual_set_12BarsRenderer20m_currentHoverSeries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12BarsRenderer12m_colorIndex": ["long long", "address"],
+    "ritual_set_12BarsRenderer12m_colorIndex": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_12BarsRenderer11m_barMargin": ["float", "address"],
+    "ritual_set_12BarsRenderer11m_barMargin": ["nothing", "address", "float"]
   }
 }

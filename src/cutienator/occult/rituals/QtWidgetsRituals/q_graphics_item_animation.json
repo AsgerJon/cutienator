@@ -102,6 +102,10 @@
     ],
     "ritual_drop_QGraphicsItemAnimation__QList_std_pair_qreal_qreal": [
       "nothing", "address"
+    ],
+    "ritual_get_22QGraphicsItemAnimation1d": ["address", "address"],
+    "ritual_set_22QGraphicsItemAnimation1d": [
+      "nothing", "address", "address"
     ]
   }
 }

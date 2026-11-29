@@ -15,18 +15,20 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList
-from . import QAbstractAxis, QAbstractSeriesPrivate, QChart
+from . import QAbstractAxis, QAbstractBarSeries, QAbstractSeriesPrivate
+from . import QChart
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QEasingCurve, QMetaObject
-  from . import ChartTheme, QAbstractBarSeries, QBarCategoryAxis, QBarSet
-  from . import QLegend, QLegendMarker
+  from . import ChartTheme, QBarCategoryAxis, QBarSet, QLegend, QLegendMarker
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -69,7 +71,12 @@ class QAbstractBarSeriesPrivate(QAbstractSeriesPrivate):
   'visibleChanged', 'setValueChanged', 'setValueAdded', 'setValueRemoved',
   'handleSetValueChange', 'handleSetValueAdd', 'handleSetValueRemove',
   'populateCategories', 'q_func'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  of a function of another class that gives one back. The data members of
+  Qt's QAbstractBarSeriesPrivate that Python can read are attributes, 11 in
+  all: 'm_barSets', 'm_barWidth', 'm_labelsVisible', 'm_visible',
+  'm_blockBarUpdate', 'm_labelsFormat', 'm_labelsPosition', 'm_labelsAngle',
+  'm_labelsPrecision', 'm_visualsDirty', 'm_labelsDirty'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -169,12 +176,150 @@ class QAbstractBarSeriesPrivate(QAbstractSeriesPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractBarSeriesPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_barSets = Field()
+  m_barWidth = Field()
+  m_labelsVisible = Field()
+  m_visible = Field()
+  m_blockBarUpdate = Field()
+  m_labelsFormat = Field()
+  m_labelsPosition = Field()
+  m_labelsAngle = Field()
+  m_labelsPrecision = Field()
+  m_visualsDirty = Field()
+  m_labelsDirty = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_barSets.GET
+  def _getM_barSets(self) -> QList[QBarSet]:
+    """
+    Reads Qt's data member 'QList<QBarSet *>
+    QAbstractBarSeriesPrivate::m_barSets' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QAbstractBarSeriesPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QBarSet *>
+    #      QAbstractBarSeriesPrivate::m_barSets
+    address = self.uglySide.call(
+        'ritual_get_25QAbstractBarSeriesPrivate9m_barSets',
+    )
+    from . import QBarSet
+    return QList[QBarSet]._cuteInside(address, self)
+
+  @m_barWidth.GET
+  def _getM_barWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal QAbstractBarSeriesPrivate::m_barWidth'.
+    """
+    #  reads the data member qreal QAbstractBarSeriesPrivate::m_barWidth
+    return self.uglySide.call(
+        'ritual_get_25QAbstractBarSeriesPrivate10m_barWidth',
+    )
+
+  @m_labelsVisible.GET
+  def _getM_labelsVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractBarSeriesPrivate::m_labelsVisible'.
+    """
+    #  reads the data member bool QAbstractBarSeriesPrivate::m_labelsVisible
+    return self.uglySide.call(
+        'ritual_get_25QAbstractBarSeriesPrivate15m_labelsVisible',
+    )
+
+  @m_visible.GET
+  def _getM_visible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractBarSeriesPrivate::m_visible'.
+    """
+    #  reads the data member bool QAbstractBarSeriesPrivate::m_visible
+    return self.uglySide.call(
+        'ritual_get_25QAbstractBarSeriesPrivate9m_visible',
+    )
+
+  @m_blockBarUpdate.GET
+  def _getM_blockBarUpdate(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstractBarSeriesPrivate::m_blockBarUpdate'.
+    """
+    #  reads the data member bool QAbstractBarSeriesPrivate::m_blockBarUpdate
+    return self.uglySide.call(
+        'ritual_get_25QAbstractBarSeriesPrivate16m_blockBarUpdate',
+    )
+
+  @m_labelsFormat.GET
+  def _getM_labelsFormat(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QAbstractBarSeriesPrivate::m_labelsFormat'.
+    """
+    #  reads the data member QString
+    #      QAbstractBarSeriesPrivate::m_labelsFormat
+    return self.uglySide.call(
+        'ritual_get_25QAbstractBarSeriesPrivate14m_labelsFormat',
+    )
+
+  @m_labelsPosition.GET
+  def _getM_labelsPosition(self) -> QAbstractBarSeries.LabelsPosition:
+    """
+    Reads Qt's data member 'QAbstractBarSeries::LabelsPosition
+    QAbstractBarSeriesPrivate::m_labelsPosition'.
+    """
+    #  reads the data member QAbstractBarSeries::LabelsPosition
+    #      QAbstractBarSeriesPrivate::m_labelsPosition
+    return QAbstractBarSeries.LabelsPosition(self.uglySide.call(
+        'ritual_get_25QAbstractBarSeriesPrivate16m_labelsPosition',
+    ))
+
+  @m_labelsAngle.GET
+  def _getM_labelsAngle(self) -> float:
+    """
+    Reads Qt's data member 'qreal QAbstractBarSeriesPrivate::m_labelsAngle'.
+    """
+    #  reads the data member qreal QAbstractBarSeriesPrivate::m_labelsAngle
+    return self.uglySide.call(
+        'ritual_get_25QAbstractBarSeriesPrivate13m_labelsAngle',
+    )
+
+  @m_labelsPrecision.GET
+  def _getM_labelsPrecision(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QAbstractBarSeriesPrivate::m_labelsPrecision'.
+    """
+    #  reads the data member int QAbstractBarSeriesPrivate::m_labelsPrecision
+    return self.uglySide.call(
+        'ritual_get_25QAbstractBarSeriesPrivate17m_labelsPrecision',
+    )
+
+  @m_visualsDirty.GET
+  def _getM_visualsDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractBarSeriesPrivate::m_visualsDirty'.
+    """
+    #  reads the data member bool QAbstractBarSeriesPrivate::m_visualsDirty
+    return self.uglySide.call(
+        'ritual_get_25QAbstractBarSeriesPrivate14m_visualsDirty',
+    )
+
+  @m_labelsDirty.GET
+  def _getM_labelsDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractBarSeriesPrivate::m_labelsDirty'.
+    """
+    #  reads the data member bool QAbstractBarSeriesPrivate::m_labelsDirty
+    return self.uglySide.call(
+        'ritual_get_25QAbstractBarSeriesPrivate13m_labelsDirty',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -341,6 +486,169 @@ class QAbstractBarSeriesPrivate(QAbstractSeriesPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_barSets.SET
+  def _setM_barSets(self, value: QList[QBarSet]) -> None:
+    """
+    Writes Qt's data member 'QList<QBarSet *>
+    QAbstractBarSeriesPrivate::m_barSets'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QBarSet
+    if isinstance(value, (list, tuple)):
+      value = QList[QBarSet](value)
+    if not isinstance(value, QList[QBarSet]):
+      raise TypeException('m_barSets', value, QList[QBarSet])
+    #  writes the data member QList<QBarSet *>
+    #      QAbstractBarSeriesPrivate::m_barSets
+    self.uglySide.call(
+        'ritual_set_25QAbstractBarSeriesPrivate9m_barSets',
+        self._valueOf(value),
+    )
+
+  @m_barWidth.SET
+  def _setM_barWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QAbstractBarSeriesPrivate::m_barWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_barWidth', value, int, float)
+    #  writes the data member qreal QAbstractBarSeriesPrivate::m_barWidth
+    self.uglySide.call(
+        'ritual_set_25QAbstractBarSeriesPrivate10m_barWidth', value,
+    )
+
+  @m_labelsVisible.SET
+  def _setM_labelsVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractBarSeriesPrivate::m_labelsVisible'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_labelsVisible', value, bool)
+    #  writes the data member bool QAbstractBarSeriesPrivate::m_labelsVisible
+    self.uglySide.call(
+        'ritual_set_25QAbstractBarSeriesPrivate15m_labelsVisible', value,
+    )
+
+  @m_visible.SET
+  def _setM_visible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractBarSeriesPrivate::m_visible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_visible', value, bool)
+    #  writes the data member bool QAbstractBarSeriesPrivate::m_visible
+    self.uglySide.call(
+        'ritual_set_25QAbstractBarSeriesPrivate9m_visible', value,
+    )
+
+  @m_blockBarUpdate.SET
+  def _setM_blockBarUpdate(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractBarSeriesPrivate::m_blockBarUpdate'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_blockBarUpdate', value, bool)
+    #  writes the data member bool
+    #      QAbstractBarSeriesPrivate::m_blockBarUpdate
+    self.uglySide.call(
+        'ritual_set_25QAbstractBarSeriesPrivate16m_blockBarUpdate', value,
+    )
+
+  @m_labelsFormat.SET
+  def _setM_labelsFormat(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QAbstractBarSeriesPrivate::m_labelsFormat'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_labelsFormat', value, str)
+    #  writes the data member QString
+    #      QAbstractBarSeriesPrivate::m_labelsFormat
+    self.uglySide.call(
+        'ritual_set_25QAbstractBarSeriesPrivate14m_labelsFormat', value,
+    )
+
+  @m_labelsPosition.SET
+  def _setM_labelsPosition(
+      self,
+      value: QAbstractBarSeries.LabelsPosition,
+  ) -> None:
+    """
+    Writes Qt's data member 'QAbstractBarSeries::LabelsPosition
+    QAbstractBarSeriesPrivate::m_labelsPosition'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractBarSeries.LabelsPosition):
+      raise TypeException(
+          'm_labelsPosition', value, QAbstractBarSeries.LabelsPosition)
+    #  writes the data member QAbstractBarSeries::LabelsPosition
+    #      QAbstractBarSeriesPrivate::m_labelsPosition
+    self.uglySide.call(
+        'ritual_set_25QAbstractBarSeriesPrivate16m_labelsPosition',
+        value.value,
+    )
+
+  @m_labelsAngle.SET
+  def _setM_labelsAngle(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QAbstractBarSeriesPrivate::m_labelsAngle'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_labelsAngle', value, int, float)
+    #  writes the data member qreal QAbstractBarSeriesPrivate::m_labelsAngle
+    self.uglySide.call(
+        'ritual_set_25QAbstractBarSeriesPrivate13m_labelsAngle', value,
+    )
+
+  @m_labelsPrecision.SET
+  def _setM_labelsPrecision(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QAbstractBarSeriesPrivate::m_labelsPrecision'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_labelsPrecision', value, int)
+    #  writes the data member int
+    #      QAbstractBarSeriesPrivate::m_labelsPrecision
+    self.uglySide.call(
+        'ritual_set_25QAbstractBarSeriesPrivate17m_labelsPrecision', value,
+    )
+
+  @m_visualsDirty.SET
+  def _setM_visualsDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractBarSeriesPrivate::m_visualsDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_visualsDirty', value, bool)
+    #  writes the data member bool QAbstractBarSeriesPrivate::m_visualsDirty
+    self.uglySide.call(
+        'ritual_set_25QAbstractBarSeriesPrivate14m_visualsDirty', value,
+    )
+
+  @m_labelsDirty.SET
+  def _setM_labelsDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractBarSeriesPrivate::m_labelsDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_labelsDirty', value, bool)
+    #  writes the data member bool QAbstractBarSeriesPrivate::m_labelsDirty
+    self.uglySide.call(
+        'ritual_set_25QAbstractBarSeriesPrivate13m_labelsDirty', value,
+    )
 
   @overload(float)
   def setBarWidth(self, width: float) -> None:
@@ -1361,5 +1669,4 @@ class QAbstractBarSeriesPrivate(QAbstractSeriesPrivate):
     address = self.uglySide.call(
         'ritual_ZN25QAbstractBarSeriesPrivate6q_funcEv',
     )
-    from . import QAbstractBarSeries
     return QAbstractBarSeries._cuteAt(address)

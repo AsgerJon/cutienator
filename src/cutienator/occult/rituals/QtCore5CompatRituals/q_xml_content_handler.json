@@ -35,6 +35,7 @@
       "bool", "address", "text"
     ],
     "ritual_ZNK18QXmlContentHandler11errorStringEv": ["text", "address"],
-    "ritual_take_QXmlContentHandler": ["bool", "address", "chars", "address"]
+    "ritual_take_QXmlContentHandler": ["bool", "address", "chars", "address"],
+    "ritual_ZN18QXmlContentHandlerC1Ev": ["address"]
   }
 }

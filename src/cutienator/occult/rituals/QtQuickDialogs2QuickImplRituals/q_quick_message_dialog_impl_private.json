@@ -26,6 +26,12 @@
     ],
     "ritual_own_ZN30QQuickMessageDialogImplPrivate11handleClickEP20QQuickAbstractButton": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickMessageDialogImplPrivate18m_showDetailedText": [
+      "bool", "address"
+    ],
+    "ritual_set_30QQuickMessageDialogImplPrivate18m_showDetailedText": [
+      "nothing", "address", "bool"
     ]
   }
 }

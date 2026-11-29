@@ -10,7 +10,10 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,7 +49,9 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
   so far, 16 names in all: 'name', 'enumName', 'metaType', 'isFlag',
   'isScoped', 'is64Bit', 'keyCount', 'key', 'value', 'scope', 'keyToValue',
   'keysToValue', 'valueToKey', 'valueToKeys', 'enclosingMetaObject',
-  'isValid'. It can be made from Python, in 2 ways; see '__init__'.
+  'isValid'. It can be made from Python, in 3 ways; see '__init__'. The data
+  members of Qt's QMetaEnum that Python can read are attributes, 1 in all:
+  'mobj'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,7 +68,7 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 24 functions Qt declares: 2 a template.
+  2 of the 25 functions Qt declares: 2 a template.
 
   What to expect
   --------------
@@ -102,12 +107,28 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMetaEnum, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  mobj = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mobj.GET
+  def _getMobj(self) -> Optional[QMetaObject]:
+    """
+    Reads Qt's data member 'const QMetaObject * QMetaEnum::mobj'.
+    """
+    #  reads the data member const QMetaObject * QMetaEnum::mobj
+    address = self.uglySide.call('ritual_get_9QMetaEnum4mobj')
+    from . import QMetaObject
+    return QMetaObject._cuteAt(address)
 
   def name(self) -> Optional[str]:
     """
@@ -388,6 +409,20 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @mobj.SET
+  def _setMobj(self, value: QMetaObject) -> None:
+    """
+    Writes Qt's data member 'const QMetaObject * QMetaEnum::mobj'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QMetaObject
+    if not isinstance(value, (QMetaObject, NoneType)):
+      raise TypeException('mobj', value, QMetaObject, NoneType)
+    #  writes the data member const QMetaObject * QMetaEnum::mobj
+    self.uglySide.call(
+        'ritual_set_9QMetaEnum4mobj', self._addressOf(value, 'QMetaObject'),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -395,6 +430,17 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QMetaEnum:
+    """
+    Gives a new QMetaEnum made by Qt's copy constructor: a C++ QMetaEnum of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QMetaEnum(self)
+
+  def __deepcopy__(self, memo: dict) -> QMetaEnum:
+    """As '__copy__': C++ copies a QMetaEnum whole."""
+    return QMetaEnum(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -436,6 +482,26 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QMetaEnum, lambda: Rituals.call(
         'ritual_ZN9QMetaEnumC1EPK11QMetaObjecti',
         self._addressOf(mobj, 'QMetaObject'), index,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMetaEnum) -> None:
+    """
+    Notes what was given, for Qt's 'QMetaEnum::QMetaEnum(const QMetaEnum
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaenum.html#QMetaEnum
+
+    Parameters
+    ----------
+
+    other : QMetaEnum
+      Passed on as a value: Qt reads the C++ QMetaEnum, which stays Python's
+      own.
+    """
+    #  QMetaEnum::QMetaEnum(const QMetaEnum &other)
+    self._noteCreation(QMetaEnum, lambda: Rituals.call(
+        'ritual_ZN9QMetaEnumC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

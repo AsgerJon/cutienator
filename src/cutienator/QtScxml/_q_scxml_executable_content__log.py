@@ -15,6 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..occult import Rituals
 from . import QScxmlExecutableContent
 
@@ -37,9 +42,10 @@ class Log(QScxmlExecutableContent.Instruction):
   -----------
 
   Every function of Qt's QScxmlExecutableContent::Log that has a ritual and
-  that Python can call so far, 2 names in all: 'kind', 'size'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  that Python can call so far, 2 names in all: 'kind', 'size'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QScxmlExecutableContent::Log that Python can read are attributes, 2 in all:
+  'label', 'expr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,12 +111,41 @@ class Log(QScxmlExecutableContent.Instruction):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QScxmlExecutableContent::Log, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  label = Field()
+  expr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @label.GET
+  def _getLabel(self) -> int:
+    """
+    Reads Qt's data member 'QScxmlExecutableContent::StringId
+    QScxmlExecutableContent::Log::label'.
+    """
+    #  reads the data member StringId QScxmlExecutableContent::Log::label
+    return self.uglySide.call(
+        'ritual_get_23QScxmlExecutableContent3Log5label',
+    )
+
+  @expr.GET
+  def _getExpr(self) -> int:
+    """
+    Reads Qt's data member 'QScxmlExecutableContent::EvaluatorId
+    QScxmlExecutableContent::Log::expr'.
+    """
+    #  reads the data member EvaluatorId QScxmlExecutableContent::Log::expr
+    return self.uglySide.call(
+        'ritual_get_23QScxmlExecutableContent3Log4expr',
+    )
 
   def size(self) -> int:
     """
@@ -128,6 +163,34 @@ class Log(QScxmlExecutableContent.Instruction):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @label.SET
+  def _setLabel(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QScxmlExecutableContent::StringId
+    QScxmlExecutableContent::Log::label'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('label', value, int)
+    #  writes the data member StringId QScxmlExecutableContent::Log::label
+    self.uglySide.call(
+        'ritual_set_23QScxmlExecutableContent3Log5label', value,
+    )
+
+  @expr.SET
+  def _setExpr(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QScxmlExecutableContent::EvaluatorId
+    QScxmlExecutableContent::Log::expr'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('expr', value, int)
+    #  writes the data member EvaluatorId QScxmlExecutableContent::Log::expr
+    self.uglySide.call(
+        'ritual_set_23QScxmlExecutableContent3Log4expr', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -136,9 +199,58 @@ class Log(QScxmlExecutableContent.Instruction):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Log:
+    """
+    Gives a new QScxmlExecutableContent::Log made by Qt's copy constructor: a
+    C++ QScxmlExecutableContent::Log of its own, which Python owns, holding
+    what this one holds.
+    """
+    return Log(self)
+
+  def __deepcopy__(self, memo: dict) -> Log:
+    """As '__copy__': C++ copies a QScxmlExecutableContent::Log whole."""
+    return Log(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QScxmlExecutableContent::Log::Log()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlexecutablecontent-log.html#Log
+    """
+    #  QScxmlExecutableContent::Log::Log()
+    self._noteCreation(Log, lambda: Rituals.call(
+        'ritual_ZN23QScxmlExecutableContent3LogC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Log) -> None:
+    """
+    Notes what was given, for Qt's 'QScxmlExecutableContent::Log::Log(const
+    QScxmlExecutableContent::Log &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlexecutablecontent-log.html#Log
+
+    Parameters
+    ----------
+
+    other : Log
+      Passed on as a value: Qt reads the C++ QScxmlExecutableContent::Log,
+      which stays Python's own.
+    """
+    #  QScxmlExecutableContent::Log::Log(const QScxmlExecutableContent::Log
+    #      &other)
+    self._noteCreation(Log, lambda: Rituals.call(
+        'ritual_ZN23QScxmlExecutableContent3LogC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

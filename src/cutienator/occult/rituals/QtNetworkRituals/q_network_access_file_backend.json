@@ -47,6 +47,18 @@
     ],
     "ritual_own_ZN25QNetworkAccessFileBackend4readEPcx": [
       "long long", "address", "address", "long long"
+    ],
+    "ritual_get_25QNetworkAccessFileBackend10totalBytes": [
+      "long long", "address"
+    ],
+    "ritual_set_25QNetworkAccessFileBackend10totalBytes": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_25QNetworkAccessFileBackend17hasUploadFinished": [
+      "bool", "address"
+    ],
+    "ritual_set_25QNetworkAccessFileBackend17hasUploadFinished": [
+      "nothing", "address", "bool"
     ]
   }
 }

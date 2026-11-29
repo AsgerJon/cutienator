@@ -4,6 +4,24 @@
     "QtQml/qqmlprivate.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN11QQmlPrivate13CachedQmlUnitD1Ev": ["nothing", "address"]
+    "ritual_ZN11QQmlPrivate13CachedQmlUnitD1Ev": ["nothing", "address"],
+    "ritual_ZN11QQmlPrivate13CachedQmlUnitC1Ev": ["address"],
+    "ritual_ZN11QQmlPrivate13CachedQmlUnitC1ERKS0_": ["address", "address"],
+    "ritual_get_11QQmlPrivate13CachedQmlUnit7qmlData": ["address", "address"],
+    "ritual_set_11QQmlPrivate13CachedQmlUnit7qmlData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate13CachedQmlUnit20aotCompiledFunctions": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate13CachedQmlUnit20aotCompiledFunctions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate13CachedQmlUnit24validateLookupSignatures": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate13CachedQmlUnit24validateLookupSignatures": [
+      "nothing", "address", "address"
+    ]
   }
 }

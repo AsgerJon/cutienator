@@ -545,3 +545,136 @@ void ritual_own_ZN17QValueAxisPrivate8setRangeERK8QVariantS2_(
       *min,
       *max);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal QValueAxisPrivate::m_min
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QValueAxisPrivate5m_min(QValueAxisPrivate *self) {
+  return self->m_min;
+}
+
+//  writes the data member qreal QValueAxisPrivate::m_min
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QValueAxisPrivate5m_min(
+    QValueAxisPrivate *self,
+    qreal value) {
+  self->m_min = value;
+}
+
+//  reads the data member qreal QValueAxisPrivate::m_max
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QValueAxisPrivate5m_max(QValueAxisPrivate *self) {
+  return self->m_max;
+}
+
+//  writes the data member qreal QValueAxisPrivate::m_max
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QValueAxisPrivate5m_max(
+    QValueAxisPrivate *self,
+    qreal value) {
+  self->m_max = value;
+}
+
+//  reads the data member int QValueAxisPrivate::m_tickCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QValueAxisPrivate11m_tickCount(QValueAxisPrivate *self) {
+  return self->m_tickCount;
+}
+
+//  writes the data member int QValueAxisPrivate::m_tickCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QValueAxisPrivate11m_tickCount(
+    QValueAxisPrivate *self,
+    int value) {
+  self->m_tickCount = value;
+}
+
+//  reads the data member int QValueAxisPrivate::m_minorTickCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QValueAxisPrivate16m_minorTickCount(
+    QValueAxisPrivate *self) {
+  return self->m_minorTickCount;
+}
+
+//  writes the data member int QValueAxisPrivate::m_minorTickCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QValueAxisPrivate16m_minorTickCount(
+    QValueAxisPrivate *self,
+    int value) {
+  self->m_minorTickCount = value;
+}
+
+//  reads the data member QString QValueAxisPrivate::m_format
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QValueAxisPrivate8m_format(QValueAxisPrivate *self) {
+  return new QString(self->m_format);
+}
+
+//  writes the data member QString QValueAxisPrivate::m_format
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QValueAxisPrivate8m_format(
+    QValueAxisPrivate *self,
+    const QString *value) {
+  self->m_format = *value;
+}
+
+//  reads the data member bool QValueAxisPrivate::m_applying
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QValueAxisPrivate10m_applying(QValueAxisPrivate *self) {
+  return self->m_applying;
+}
+
+//  writes the data member bool QValueAxisPrivate::m_applying
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QValueAxisPrivate10m_applying(
+    QValueAxisPrivate *self,
+    bool value) {
+  self->m_applying = value;
+}
+
+//  reads the data member qreal QValueAxisPrivate::m_tickInterval
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QValueAxisPrivate14m_tickInterval(
+    QValueAxisPrivate *self) {
+  return self->m_tickInterval;
+}
+
+//  writes the data member qreal QValueAxisPrivate::m_tickInterval
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QValueAxisPrivate14m_tickInterval(
+    QValueAxisPrivate *self,
+    qreal value) {
+  self->m_tickInterval = value;
+}
+
+//  reads the data member qreal QValueAxisPrivate::m_tickAnchor
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QValueAxisPrivate12m_tickAnchor(QValueAxisPrivate *self) {
+  return self->m_tickAnchor;
+}
+
+//  writes the data member qreal QValueAxisPrivate::m_tickAnchor
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QValueAxisPrivate12m_tickAnchor(
+    QValueAxisPrivate *self,
+    qreal value) {
+  self->m_tickAnchor = value;
+}
+
+//  reads the data member QValueAxis::TickType QValueAxisPrivate::m_tickType
+extern "C" Q_DECL_EXPORT
+QValueAxis::TickType ritual_get_17QValueAxisPrivate10m_tickType(
+    QValueAxisPrivate *self) {
+  return self->m_tickType;
+}
+
+//  writes the data member QValueAxis::TickType QValueAxisPrivate::m_tickType
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QValueAxisPrivate10m_tickType(
+    QValueAxisPrivate *self,
+    QValueAxis::TickType value) {
+  self->m_tickType = value;
+}

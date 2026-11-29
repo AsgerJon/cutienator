@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -50,7 +52,9 @@ class QQuickMessageDialog(QQuickAbstractDialog):
   'setButtons', 'textChanged', 'informativeTextChanged',
   'detailedTextChanged', 'buttonsChanged', 'buttonClicked', 'handleClick',
   'onCreate', 'onShow', 'dialogCode'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QQuickMessageDialog that Python
+  can read are attributes, 1 in all: 'm_roleOfLastButtonPressed'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -166,12 +170,32 @@ class QQuickMessageDialog(QQuickAbstractDialog):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickMessageDialog, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_roleOfLastButtonPressed = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_roleOfLastButtonPressed.GET
+  def _getM_roleOfLastButtonPressed(
+      self,
+  ) -> QPlatformDialogHelper.ButtonRole:
+    """
+    Reads Qt's data member 'QPlatformDialogHelper::ButtonRole
+    QQuickMessageDialog::m_roleOfLastButtonPressed'.
+    """
+    #  reads the data member QPlatformDialogHelper::ButtonRole
+    #      QQuickMessageDialog::m_roleOfLastButtonPressed
+    return QPlatformDialogHelper.ButtonRole(self.uglySide.call(
+        'ritual_get_19QQuickMessageDialog25m_roleOfLastButtonPressed',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -280,6 +304,26 @@ class QQuickMessageDialog(QQuickAbstractDialog):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_roleOfLastButtonPressed.SET
+  def _setM_roleOfLastButtonPressed(
+      self,
+      value: QPlatformDialogHelper.ButtonRole,
+  ) -> None:
+    """
+    Writes Qt's data member 'QPlatformDialogHelper::ButtonRole
+    QQuickMessageDialog::m_roleOfLastButtonPressed'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QPlatformDialogHelper.ButtonRole):
+      raise TypeException(
+          'm_roleOfLastButtonPressed', value, QPlatformDialogHelper.ButtonRole)
+    #  writes the data member QPlatformDialogHelper::ButtonRole
+    #      QQuickMessageDialog::m_roleOfLastButtonPressed
+    self.uglySide.call(
+        'ritual_set_19QQuickMessageDialog25m_roleOfLastButtonPressed',
+        value.value,
+    )
 
   @overload(str)
   def setText(self, text: str) -> None:

@@ -72,3 +72,74 @@ void ritual_ZN28QLottieGradientHolderContentD1Ev(
     QLottieGradientHolderContent *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtLottie/6.12.0/QtLottie/private/qlottiespatialproperty_p.h>
+
+//  QLottieGradientHolderContent::QLottieGradientHolderContent()
+extern "C" Q_DECL_EXPORT
+QLottieGradientHolderContent *ritual_ZN28QLottieGradientHolderContentC1Ev() {
+  return new QLottieGradientHolderContent();
+}
+
+//  QLottieGradientHolderContent::QLottieGradientHolderContent(const
+//      QLottieGradientHolderContent &other)
+extern "C" Q_DECL_EXPORT
+QLottieGradientHolderContent *ritual_ZN28QLottieGradientHolderContentC1ERKS_(
+    const QLottieGradientHolderContent *other) {
+  return new QLottieGradientHolderContent(*other);
+}
+
+//  reads the data member QGradient *
+//      QLottieGradientHolderContent::m_gradient
+extern "C" Q_DECL_EXPORT
+QGradient *ritual_get_28QLottieGradientHolderContent10m_gradient(
+    QLottieGradientHolderContent *self) {
+  return self->m_gradient;
+}
+
+//  writes the data member QGradient *
+//      QLottieGradientHolderContent::m_gradient
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QLottieGradientHolderContent10m_gradient(
+    QLottieGradientHolderContent *self,
+    QGradient *value) {
+  self->m_gradient = value;
+}
+
+//  reads the data member QLottieSpatialProperty
+//      QLottieGradientHolderContent::m_startPoint
+extern "C" Q_DECL_EXPORT
+QLottieSpatialProperty *ritual_get_28QLottieGradientHolderContent12m_startPoint(
+    QLottieGradientHolderContent *self) {
+  return &self->m_startPoint;
+}
+
+//  writes the data member QLottieSpatialProperty
+//      QLottieGradientHolderContent::m_startPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QLottieGradientHolderContent12m_startPoint(
+    QLottieGradientHolderContent *self,
+    const QLottieSpatialProperty *value) {
+  self->m_startPoint = *value;
+}
+
+//  reads the data member QLottieSpatialProperty
+//      QLottieGradientHolderContent::m_endPoint
+extern "C" Q_DECL_EXPORT
+QLottieSpatialProperty *ritual_get_28QLottieGradientHolderContent10m_endPoint(
+    QLottieGradientHolderContent *self) {
+  return &self->m_endPoint;
+}
+
+//  writes the data member QLottieSpatialProperty
+//      QLottieGradientHolderContent::m_endPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QLottieGradientHolderContent10m_endPoint(
+    QLottieGradientHolderContent *self,
+    const QLottieSpatialProperty *value) {
+  self->m_endPoint = *value;
+}

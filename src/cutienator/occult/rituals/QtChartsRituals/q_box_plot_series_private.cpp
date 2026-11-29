@@ -672,3 +672,118 @@ QAbstractAxis *ritual_own_ZNK21QBoxPlotSeriesPrivate17createDefaultAxisEN2Qt11Or
 }
 
 #endif  // QT_CONFIG(charts_boxplot_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_boxplot_chart)
+#include <QtGui/qpen.h>
+#include <QtGui/qbrush.h>
+
+//  reads the data member QList<QBoxSet *> QBoxPlotSeriesPrivate::m_boxSets
+extern "C" Q_DECL_EXPORT
+QList<QBoxSet *> *ritual_get_21QBoxPlotSeriesPrivate9m_boxSets(
+    QBoxPlotSeriesPrivate *self) {
+  return &self->m_boxSets;
+}
+
+//  writes the data member QList<QBoxSet *> QBoxPlotSeriesPrivate::m_boxSets
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QBoxPlotSeriesPrivate9m_boxSets(
+    QBoxPlotSeriesPrivate *self,
+    const QList<QBoxSet *> *value) {
+  self->m_boxSets = *value;
+}
+
+//  reads the data member QPen QBoxPlotSeriesPrivate::m_pen
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_21QBoxPlotSeriesPrivate5m_pen(QBoxPlotSeriesPrivate *self) {
+  return &self->m_pen;
+}
+
+//  writes the data member QPen QBoxPlotSeriesPrivate::m_pen
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QBoxPlotSeriesPrivate5m_pen(
+    QBoxPlotSeriesPrivate *self,
+    const QPen *value) {
+  self->m_pen = *value;
+}
+
+//  reads the data member QBrush QBoxPlotSeriesPrivate::m_brush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_21QBoxPlotSeriesPrivate7m_brush(
+    QBoxPlotSeriesPrivate *self) {
+  return &self->m_brush;
+}
+
+//  writes the data member QBrush QBoxPlotSeriesPrivate::m_brush
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QBoxPlotSeriesPrivate7m_brush(
+    QBoxPlotSeriesPrivate *self,
+    const QBrush *value) {
+  self->m_brush = *value;
+}
+
+//  reads the data member bool QBoxPlotSeriesPrivate::m_boxOutlineVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QBoxPlotSeriesPrivate19m_boxOutlineVisible(
+    QBoxPlotSeriesPrivate *self) {
+  return self->m_boxOutlineVisible;
+}
+
+//  writes the data member bool QBoxPlotSeriesPrivate::m_boxOutlineVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QBoxPlotSeriesPrivate19m_boxOutlineVisible(
+    QBoxPlotSeriesPrivate *self,
+    bool value) {
+  self->m_boxOutlineVisible = value;
+}
+
+//  reads the data member int QBoxPlotSeriesPrivate::m_index
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QBoxPlotSeriesPrivate7m_index(QBoxPlotSeriesPrivate *self) {
+  return self->m_index;
+}
+
+//  writes the data member int QBoxPlotSeriesPrivate::m_index
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QBoxPlotSeriesPrivate7m_index(
+    QBoxPlotSeriesPrivate *self,
+    int value) {
+  self->m_index = value;
+}
+
+//  reads the data member BoxPlotAnimation *
+//      QBoxPlotSeriesPrivate::m_animation
+extern "C" Q_DECL_EXPORT
+BoxPlotAnimation *ritual_get_21QBoxPlotSeriesPrivate11m_animation(
+    QBoxPlotSeriesPrivate *self) {
+  return self->m_animation;
+}
+
+//  writes the data member BoxPlotAnimation *
+//      QBoxPlotSeriesPrivate::m_animation
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QBoxPlotSeriesPrivate11m_animation(
+    QBoxPlotSeriesPrivate *self,
+    BoxPlotAnimation *value) {
+  self->m_animation = value;
+}
+
+//  reads the data member qreal QBoxPlotSeriesPrivate::m_boxWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QBoxPlotSeriesPrivate10m_boxWidth(
+    QBoxPlotSeriesPrivate *self) {
+  return self->m_boxWidth;
+}
+
+//  writes the data member qreal QBoxPlotSeriesPrivate::m_boxWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QBoxPlotSeriesPrivate10m_boxWidth(
+    QBoxPlotSeriesPrivate *self,
+    qreal value) {
+  self->m_boxWidth = value;
+}
+
+#endif  // QT_CONFIG(charts_boxplot_chart)

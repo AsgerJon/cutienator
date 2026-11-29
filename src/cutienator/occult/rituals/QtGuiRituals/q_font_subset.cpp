@@ -248,3 +248,116 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QFontSubset__QList_int(QList<int> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/6.12.0/QtGui/private/qfixed_p.h>
+
+//  QFontSubset::QFontSubset(const QFontSubset &other)
+extern "C" Q_DECL_EXPORT
+QFontSubset *ritual_ZN11QFontSubsetC1ERKS_(const QFontSubset *other) {
+  return new QFontSubset(*other);
+}
+
+//  reads the data member const uint QFontSubset::object_id
+extern "C" Q_DECL_EXPORT
+uint ritual_get_11QFontSubset9object_id(QFontSubset *self) {
+  return self->object_id;
+}
+
+//  reads the data member bool QFontSubset::noEmbed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11QFontSubset7noEmbed(QFontSubset *self) {
+  return self->noEmbed;
+}
+
+//  writes the data member bool QFontSubset::noEmbed
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QFontSubset7noEmbed(QFontSubset *self, bool value) {
+  self->noEmbed = value;
+}
+
+//  reads the data member QFontEngine * QFontSubset::fontEngine
+extern "C" Q_DECL_EXPORT
+QFontEngine *ritual_get_11QFontSubset10fontEngine(QFontSubset *self) {
+  return self->fontEngine;
+}
+
+//  writes the data member QFontEngine * QFontSubset::fontEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QFontSubset10fontEngine(
+    QFontSubset *self,
+    QFontEngine *value) {
+  self->fontEngine = value;
+}
+
+//  reads the data member QList<uint> QFontSubset::glyph_indices
+extern "C" Q_DECL_EXPORT
+QList<unsigned int> *ritual_get_11QFontSubset13glyph_indices(
+    QFontSubset *self) {
+  return &self->glyph_indices;
+}
+
+//  writes the data member QList<uint> QFontSubset::glyph_indices
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QFontSubset13glyph_indices(
+    QFontSubset *self,
+    const QList<unsigned int> *value) {
+  self->glyph_indices = *value;
+}
+
+//  reads the data member int QFontSubset::downloaded_glyphs
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QFontSubset17downloaded_glyphs(QFontSubset *self) {
+  return self->downloaded_glyphs;
+}
+
+//  writes the data member int QFontSubset::downloaded_glyphs
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QFontSubset17downloaded_glyphs(
+    QFontSubset *self,
+    int value) {
+  self->downloaded_glyphs = value;
+}
+
+//  reads the data member bool QFontSubset::standard_font
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11QFontSubset13standard_font(QFontSubset *self) {
+  return self->standard_font;
+}
+
+//  writes the data member bool QFontSubset::standard_font
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QFontSubset13standard_font(QFontSubset *self, bool value) {
+  self->standard_font = value;
+}
+
+//  reads the data member QFixed QFontSubset::emSquare
+extern "C" Q_DECL_EXPORT
+QFixed *ritual_get_11QFontSubset8emSquare(QFontSubset *self) {
+  return &self->emSquare;
+}
+
+//  writes the data member QFixed QFontSubset::emSquare
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QFontSubset8emSquare(
+    QFontSubset *self,
+    const QFixed *value) {
+  self->emSquare = *value;
+}
+
+//  reads the data member QList<QFixed> QFontSubset::widths
+extern "C" Q_DECL_EXPORT
+QList<QFixed> *ritual_get_11QFontSubset6widths(QFontSubset *self) {
+  return &self->widths;
+}
+
+//  writes the data member QList<QFixed> QFontSubset::widths
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QFontSubset6widths(
+    QFontSubset *self,
+    const QList<QFixed> *value) {
+  self->widths = *value;
+}

@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -100,7 +102,15 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
   'setElementUrl', 'elementUInt', 'setElementUInt', 'elementULongLong',
   'setElementULongLong', 'elementBrush', 'takeElementBrush',
   'setElementBrush', 'clear'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's DomProperty that Python can read are
+  attributes, 38 in all: 'm_attr_name', 'm_has_attr_name', 'm_attr_stdset',
+  'm_has_attr_stdset', 'm_kind', 'm_bool', 'm_color', 'm_cstring',
+  'm_cursor', 'm_cursorShape', 'm_enum', 'm_font', 'm_iconSet', 'm_pixmap',
+  'm_palette', 'm_point', 'm_rect', 'm_set', 'm_locale', 'm_sizePolicy',
+  'm_size', 'm_string', 'm_stringList', 'm_number', 'm_float', 'm_double',
+  'm_date', 'm_time', 'm_dateTime', 'm_pointF', 'm_rectF', 'm_sizeF',
+  'm_longLong', 'm_char', 'm_url', 'm_UInt', 'm_uLongLong', 'm_brush'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -186,12 +196,403 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomProperty, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_attr_name = Field()
+  m_has_attr_name = Field()
+  m_attr_stdset = Field()
+  m_has_attr_stdset = Field()
+  m_kind = Field()
+  m_bool = Field()
+  m_color = Field()
+  m_cstring = Field()
+  m_cursor = Field()
+  m_cursorShape = Field()
+  m_enum = Field()
+  m_font = Field()
+  m_iconSet = Field()
+  m_pixmap = Field()
+  m_palette = Field()
+  m_point = Field()
+  m_rect = Field()
+  m_set = Field()
+  m_locale = Field()
+  m_sizePolicy = Field()
+  m_size = Field()
+  m_string = Field()
+  m_stringList = Field()
+  m_number = Field()
+  m_float = Field()
+  m_double = Field()
+  m_date = Field()
+  m_time = Field()
+  m_dateTime = Field()
+  m_pointF = Field()
+  m_rectF = Field()
+  m_sizeF = Field()
+  m_longLong = Field()
+  m_char = Field()
+  m_url = Field()
+  m_UInt = Field()
+  m_uLongLong = Field()
+  m_brush = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_name.GET
+  def _getM_attr_name(self) -> str:
+    """
+    Reads Qt's data member 'QString DomProperty::m_attr_name'.
+    """
+    #  reads the data member QString DomProperty::m_attr_name
+    return self.uglySide.call('ritual_get_11DomProperty11m_attr_name')
+
+  @m_has_attr_name.GET
+  def _getM_has_attr_name(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomProperty::m_has_attr_name'.
+    """
+    #  reads the data member bool DomProperty::m_has_attr_name
+    return self.uglySide.call('ritual_get_11DomProperty15m_has_attr_name')
+
+  @m_attr_stdset.GET
+  def _getM_attr_stdset(self) -> int:
+    """
+    Reads Qt's data member 'int DomProperty::m_attr_stdset'.
+    """
+    #  reads the data member int DomProperty::m_attr_stdset
+    return self.uglySide.call('ritual_get_11DomProperty13m_attr_stdset')
+
+  @m_has_attr_stdset.GET
+  def _getM_has_attr_stdset(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomProperty::m_has_attr_stdset'.
+    """
+    #  reads the data member bool DomProperty::m_has_attr_stdset
+    return self.uglySide.call('ritual_get_11DomProperty17m_has_attr_stdset')
+
+  @m_kind.GET
+  def _getM_kind(self) -> Kind:
+    """
+    Reads Qt's data member 'DomProperty::Kind DomProperty::m_kind'.
+    """
+    #  reads the data member Kind DomProperty::m_kind
+    return DomProperty.Kind(self.uglySide.call(
+        'ritual_get_11DomProperty6m_kind',
+    ))
+
+  @m_bool.GET
+  def _getM_bool(self) -> str:
+    """
+    Reads Qt's data member 'QString DomProperty::m_bool'.
+    """
+    #  reads the data member QString DomProperty::m_bool
+    return self.uglySide.call('ritual_get_11DomProperty6m_bool')
+
+  @m_color.GET
+  def _getM_color(self) -> Optional[DomColor]:
+    """
+    Reads Qt's data member 'DomColor * DomProperty::m_color'.
+    """
+    #  reads the data member DomColor * DomProperty::m_color
+    address = self.uglySide.call('ritual_get_11DomProperty7m_color')
+    from . import DomColor
+    return DomColor._cuteAt(address)
+
+  @m_cstring.GET
+  def _getM_cstring(self) -> str:
+    """
+    Reads Qt's data member 'QString DomProperty::m_cstring'.
+    """
+    #  reads the data member QString DomProperty::m_cstring
+    return self.uglySide.call('ritual_get_11DomProperty9m_cstring')
+
+  @m_cursor.GET
+  def _getM_cursor(self) -> int:
+    """
+    Reads Qt's data member 'int DomProperty::m_cursor'.
+    """
+    #  reads the data member int DomProperty::m_cursor
+    return self.uglySide.call('ritual_get_11DomProperty8m_cursor')
+
+  @m_cursorShape.GET
+  def _getM_cursorShape(self) -> str:
+    """
+    Reads Qt's data member 'QString DomProperty::m_cursorShape'.
+    """
+    #  reads the data member QString DomProperty::m_cursorShape
+    return self.uglySide.call('ritual_get_11DomProperty13m_cursorShape')
+
+  @m_enum.GET
+  def _getM_enum(self) -> str:
+    """
+    Reads Qt's data member 'QString DomProperty::m_enum'.
+    """
+    #  reads the data member QString DomProperty::m_enum
+    return self.uglySide.call('ritual_get_11DomProperty6m_enum')
+
+  @m_font.GET
+  def _getM_font(self) -> Optional[DomFont]:
+    """
+    Reads Qt's data member 'DomFont * DomProperty::m_font'.
+    """
+    #  reads the data member DomFont * DomProperty::m_font
+    address = self.uglySide.call('ritual_get_11DomProperty6m_font')
+    from . import DomFont
+    return DomFont._cuteAt(address)
+
+  @m_iconSet.GET
+  def _getM_iconSet(self) -> Optional[DomResourceIcon]:
+    """
+    Reads Qt's data member 'DomResourceIcon * DomProperty::m_iconSet'.
+    """
+    #  reads the data member DomResourceIcon * DomProperty::m_iconSet
+    address = self.uglySide.call('ritual_get_11DomProperty9m_iconSet')
+    from . import DomResourceIcon
+    return DomResourceIcon._cuteAt(address)
+
+  @m_pixmap.GET
+  def _getM_pixmap(self) -> Optional[DomResourcePixmap]:
+    """
+    Reads Qt's data member 'DomResourcePixmap * DomProperty::m_pixmap'.
+    """
+    #  reads the data member DomResourcePixmap * DomProperty::m_pixmap
+    address = self.uglySide.call('ritual_get_11DomProperty8m_pixmap')
+    from . import DomResourcePixmap
+    return DomResourcePixmap._cuteAt(address)
+
+  @m_palette.GET
+  def _getM_palette(self) -> Optional[DomPalette]:
+    """
+    Reads Qt's data member 'DomPalette * DomProperty::m_palette'.
+    """
+    #  reads the data member DomPalette * DomProperty::m_palette
+    address = self.uglySide.call('ritual_get_11DomProperty9m_palette')
+    from . import DomPalette
+    return DomPalette._cuteAt(address)
+
+  @m_point.GET
+  def _getM_point(self) -> Optional[DomPoint]:
+    """
+    Reads Qt's data member 'DomPoint * DomProperty::m_point'.
+    """
+    #  reads the data member DomPoint * DomProperty::m_point
+    address = self.uglySide.call('ritual_get_11DomProperty7m_point')
+    from . import DomPoint
+    return DomPoint._cuteAt(address)
+
+  @m_rect.GET
+  def _getM_rect(self) -> Optional[DomRect]:
+    """
+    Reads Qt's data member 'DomRect * DomProperty::m_rect'.
+    """
+    #  reads the data member DomRect * DomProperty::m_rect
+    address = self.uglySide.call('ritual_get_11DomProperty6m_rect')
+    from . import DomRect
+    return DomRect._cuteAt(address)
+
+  @m_set.GET
+  def _getM_set(self) -> str:
+    """
+    Reads Qt's data member 'QString DomProperty::m_set'.
+    """
+    #  reads the data member QString DomProperty::m_set
+    return self.uglySide.call('ritual_get_11DomProperty5m_set')
+
+  @m_locale.GET
+  def _getM_locale(self) -> Optional[DomLocale]:
+    """
+    Reads Qt's data member 'DomLocale * DomProperty::m_locale'.
+    """
+    #  reads the data member DomLocale * DomProperty::m_locale
+    address = self.uglySide.call('ritual_get_11DomProperty8m_locale')
+    from . import DomLocale
+    return DomLocale._cuteAt(address)
+
+  @m_sizePolicy.GET
+  def _getM_sizePolicy(self) -> Optional[DomSizePolicy]:
+    """
+    Reads Qt's data member 'DomSizePolicy * DomProperty::m_sizePolicy'.
+    """
+    #  reads the data member DomSizePolicy * DomProperty::m_sizePolicy
+    address = self.uglySide.call('ritual_get_11DomProperty12m_sizePolicy')
+    from . import DomSizePolicy
+    return DomSizePolicy._cuteAt(address)
+
+  @m_size.GET
+  def _getM_size(self) -> Optional[DomSize]:
+    """
+    Reads Qt's data member 'DomSize * DomProperty::m_size'.
+    """
+    #  reads the data member DomSize * DomProperty::m_size
+    address = self.uglySide.call('ritual_get_11DomProperty6m_size')
+    from . import DomSize
+    return DomSize._cuteAt(address)
+
+  @m_string.GET
+  def _getM_string(self) -> Optional[DomString]:
+    """
+    Reads Qt's data member 'DomString * DomProperty::m_string'.
+    """
+    #  reads the data member DomString * DomProperty::m_string
+    address = self.uglySide.call('ritual_get_11DomProperty8m_string')
+    from . import DomString
+    return DomString._cuteAt(address)
+
+  @m_stringList.GET
+  def _getM_stringList(self) -> Optional[DomStringList]:
+    """
+    Reads Qt's data member 'DomStringList * DomProperty::m_stringList'.
+    """
+    #  reads the data member DomStringList * DomProperty::m_stringList
+    address = self.uglySide.call('ritual_get_11DomProperty12m_stringList')
+    from . import DomStringList
+    return DomStringList._cuteAt(address)
+
+  @m_number.GET
+  def _getM_number(self) -> int:
+    """
+    Reads Qt's data member 'int DomProperty::m_number'.
+    """
+    #  reads the data member int DomProperty::m_number
+    return self.uglySide.call('ritual_get_11DomProperty8m_number')
+
+  @m_float.GET
+  def _getM_float(self) -> float:
+    """
+    Reads Qt's data member 'float DomProperty::m_float'.
+    """
+    #  reads the data member float DomProperty::m_float
+    return self.uglySide.call('ritual_get_11DomProperty7m_float')
+
+  @m_double.GET
+  def _getM_double(self) -> float:
+    """
+    Reads Qt's data member 'double DomProperty::m_double'.
+    """
+    #  reads the data member double DomProperty::m_double
+    return self.uglySide.call('ritual_get_11DomProperty8m_double')
+
+  @m_date.GET
+  def _getM_date(self) -> Optional[DomDate]:
+    """
+    Reads Qt's data member 'DomDate * DomProperty::m_date'.
+    """
+    #  reads the data member DomDate * DomProperty::m_date
+    address = self.uglySide.call('ritual_get_11DomProperty6m_date')
+    from . import DomDate
+    return DomDate._cuteAt(address)
+
+  @m_time.GET
+  def _getM_time(self) -> Optional[DomTime]:
+    """
+    Reads Qt's data member 'DomTime * DomProperty::m_time'.
+    """
+    #  reads the data member DomTime * DomProperty::m_time
+    address = self.uglySide.call('ritual_get_11DomProperty6m_time')
+    from . import DomTime
+    return DomTime._cuteAt(address)
+
+  @m_dateTime.GET
+  def _getM_dateTime(self) -> Optional[DomDateTime]:
+    """
+    Reads Qt's data member 'DomDateTime * DomProperty::m_dateTime'.
+    """
+    #  reads the data member DomDateTime * DomProperty::m_dateTime
+    address = self.uglySide.call('ritual_get_11DomProperty10m_dateTime')
+    from . import DomDateTime
+    return DomDateTime._cuteAt(address)
+
+  @m_pointF.GET
+  def _getM_pointF(self) -> Optional[DomPointF]:
+    """
+    Reads Qt's data member 'DomPointF * DomProperty::m_pointF'.
+    """
+    #  reads the data member DomPointF * DomProperty::m_pointF
+    address = self.uglySide.call('ritual_get_11DomProperty8m_pointF')
+    from . import DomPointF
+    return DomPointF._cuteAt(address)
+
+  @m_rectF.GET
+  def _getM_rectF(self) -> Optional[DomRectF]:
+    """
+    Reads Qt's data member 'DomRectF * DomProperty::m_rectF'.
+    """
+    #  reads the data member DomRectF * DomProperty::m_rectF
+    address = self.uglySide.call('ritual_get_11DomProperty7m_rectF')
+    from . import DomRectF
+    return DomRectF._cuteAt(address)
+
+  @m_sizeF.GET
+  def _getM_sizeF(self) -> Optional[DomSizeF]:
+    """
+    Reads Qt's data member 'DomSizeF * DomProperty::m_sizeF'.
+    """
+    #  reads the data member DomSizeF * DomProperty::m_sizeF
+    address = self.uglySide.call('ritual_get_11DomProperty7m_sizeF')
+    from . import DomSizeF
+    return DomSizeF._cuteAt(address)
+
+  @m_longLong.GET
+  def _getM_longLong(self) -> int:
+    """
+    Reads Qt's data member 'qlonglong DomProperty::m_longLong'.
+    """
+    #  reads the data member qlonglong DomProperty::m_longLong
+    return self.uglySide.call('ritual_get_11DomProperty10m_longLong')
+
+  @m_char.GET
+  def _getM_char(self) -> Optional[DomChar]:
+    """
+    Reads Qt's data member 'DomChar * DomProperty::m_char'.
+    """
+    #  reads the data member DomChar * DomProperty::m_char
+    address = self.uglySide.call('ritual_get_11DomProperty6m_char')
+    from . import DomChar
+    return DomChar._cuteAt(address)
+
+  @m_url.GET
+  def _getM_url(self) -> Optional[DomUrl]:
+    """
+    Reads Qt's data member 'DomUrl * DomProperty::m_url'.
+    """
+    #  reads the data member DomUrl * DomProperty::m_url
+    address = self.uglySide.call('ritual_get_11DomProperty5m_url')
+    from . import DomUrl
+    return DomUrl._cuteAt(address)
+
+  @m_UInt.GET
+  def _getM_UInt(self) -> int:
+    """
+    Reads Qt's data member 'uint DomProperty::m_UInt'.
+    """
+    #  reads the data member uint DomProperty::m_UInt
+    return self.uglySide.call('ritual_get_11DomProperty6m_UInt')
+
+  @m_uLongLong.GET
+  def _getM_uLongLong(self) -> int:
+    """
+    Reads Qt's data member 'qulonglong DomProperty::m_uLongLong'.
+    """
+    #  reads the data member qulonglong DomProperty::m_uLongLong
+    return self.uglySide.call('ritual_get_11DomProperty11m_uLongLong')
+
+  @m_brush.GET
+  def _getM_brush(self) -> Optional[DomBrush]:
+    """
+    Reads Qt's data member 'DomBrush * DomProperty::m_brush'.
+    """
+    #  reads the data member DomBrush * DomProperty::m_brush
+    address = self.uglySide.call('ritual_get_11DomProperty7m_brush')
+    from . import DomBrush
+    return DomBrush._cuteAt(address)
 
   def hasAttributeName(self) -> bool:
     """
@@ -784,6 +1185,487 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_name.SET
+  def _setM_attr_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomProperty::m_attr_name'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_name', value, str)
+    #  writes the data member QString DomProperty::m_attr_name
+    self.uglySide.call('ritual_set_11DomProperty11m_attr_name', value)
+
+  @m_has_attr_name.SET
+  def _setM_has_attr_name(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomProperty::m_has_attr_name'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_name', value, bool)
+    #  writes the data member bool DomProperty::m_has_attr_name
+    self.uglySide.call('ritual_set_11DomProperty15m_has_attr_name', value)
+
+  @m_attr_stdset.SET
+  def _setM_attr_stdset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomProperty::m_attr_stdset'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_attr_stdset', value, int)
+    #  writes the data member int DomProperty::m_attr_stdset
+    self.uglySide.call('ritual_set_11DomProperty13m_attr_stdset', value)
+
+  @m_has_attr_stdset.SET
+  def _setM_has_attr_stdset(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomProperty::m_has_attr_stdset'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_stdset', value, bool)
+    #  writes the data member bool DomProperty::m_has_attr_stdset
+    self.uglySide.call('ritual_set_11DomProperty17m_has_attr_stdset', value)
+
+  @m_kind.SET
+  def _setM_kind(self, value: Kind) -> None:
+    """
+    Writes Qt's data member 'DomProperty::Kind DomProperty::m_kind'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, DomProperty.Kind):
+      raise TypeException('m_kind', value, DomProperty.Kind)
+    #  writes the data member Kind DomProperty::m_kind
+    self.uglySide.call('ritual_set_11DomProperty6m_kind', value.value)
+
+  @m_bool.SET
+  def _setM_bool(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomProperty::m_bool'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_bool', value, str)
+    #  writes the data member QString DomProperty::m_bool
+    self.uglySide.call('ritual_set_11DomProperty6m_bool', value)
+
+  @m_color.SET
+  def _setM_color(self, value: DomColor) -> None:
+    """
+    Writes Qt's data member 'DomColor * DomProperty::m_color'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import DomColor
+    if not isinstance(value, (DomColor, NoneType)):
+      raise TypeException('m_color', value, DomColor, NoneType)
+    #  writes the data member DomColor * DomProperty::m_color
+    self.uglySide.call(
+        'ritual_set_11DomProperty7m_color', self._addressOf(value),
+    )
+
+  @m_cstring.SET
+  def _setM_cstring(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomProperty::m_cstring'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_cstring', value, str)
+    #  writes the data member QString DomProperty::m_cstring
+    self.uglySide.call('ritual_set_11DomProperty9m_cstring', value)
+
+  @m_cursor.SET
+  def _setM_cursor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomProperty::m_cursor'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_cursor', value, int)
+    #  writes the data member int DomProperty::m_cursor
+    self.uglySide.call('ritual_set_11DomProperty8m_cursor', value)
+
+  @m_cursorShape.SET
+  def _setM_cursorShape(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomProperty::m_cursorShape'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_cursorShape', value, str)
+    #  writes the data member QString DomProperty::m_cursorShape
+    self.uglySide.call('ritual_set_11DomProperty13m_cursorShape', value)
+
+  @m_enum.SET
+  def _setM_enum(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomProperty::m_enum'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_enum', value, str)
+    #  writes the data member QString DomProperty::m_enum
+    self.uglySide.call('ritual_set_11DomProperty6m_enum', value)
+
+  @m_font.SET
+  def _setM_font(self, value: DomFont) -> None:
+    """
+    Writes Qt's data member 'DomFont * DomProperty::m_font'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import DomFont
+    if not isinstance(value, (DomFont, NoneType)):
+      raise TypeException('m_font', value, DomFont, NoneType)
+    #  writes the data member DomFont * DomProperty::m_font
+    self.uglySide.call(
+        'ritual_set_11DomProperty6m_font', self._addressOf(value),
+    )
+
+  @m_iconSet.SET
+  def _setM_iconSet(self, value: DomResourceIcon) -> None:
+    """
+    Writes Qt's data member 'DomResourceIcon * DomProperty::m_iconSet'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomResourceIcon
+    if not isinstance(value, (DomResourceIcon, NoneType)):
+      raise TypeException('m_iconSet', value, DomResourceIcon, NoneType)
+    #  writes the data member DomResourceIcon * DomProperty::m_iconSet
+    self.uglySide.call(
+        'ritual_set_11DomProperty9m_iconSet', self._addressOf(value),
+    )
+
+  @m_pixmap.SET
+  def _setM_pixmap(self, value: DomResourcePixmap) -> None:
+    """
+    Writes Qt's data member 'DomResourcePixmap * DomProperty::m_pixmap'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomResourcePixmap
+    if not isinstance(value, (DomResourcePixmap, NoneType)):
+      raise TypeException('m_pixmap', value, DomResourcePixmap, NoneType)
+    #  writes the data member DomResourcePixmap * DomProperty::m_pixmap
+    self.uglySide.call(
+        'ritual_set_11DomProperty8m_pixmap', self._addressOf(value),
+    )
+
+  @m_palette.SET
+  def _setM_palette(self, value: DomPalette) -> None:
+    """
+    Writes Qt's data member 'DomPalette * DomProperty::m_palette'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomPalette
+    if not isinstance(value, (DomPalette, NoneType)):
+      raise TypeException('m_palette', value, DomPalette, NoneType)
+    #  writes the data member DomPalette * DomProperty::m_palette
+    self.uglySide.call(
+        'ritual_set_11DomProperty9m_palette', self._addressOf(value),
+    )
+
+  @m_point.SET
+  def _setM_point(self, value: DomPoint) -> None:
+    """
+    Writes Qt's data member 'DomPoint * DomProperty::m_point'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import DomPoint
+    if not isinstance(value, (DomPoint, NoneType)):
+      raise TypeException('m_point', value, DomPoint, NoneType)
+    #  writes the data member DomPoint * DomProperty::m_point
+    self.uglySide.call(
+        'ritual_set_11DomProperty7m_point', self._addressOf(value),
+    )
+
+  @m_rect.SET
+  def _setM_rect(self, value: DomRect) -> None:
+    """
+    Writes Qt's data member 'DomRect * DomProperty::m_rect'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import DomRect
+    if not isinstance(value, (DomRect, NoneType)):
+      raise TypeException('m_rect', value, DomRect, NoneType)
+    #  writes the data member DomRect * DomProperty::m_rect
+    self.uglySide.call(
+        'ritual_set_11DomProperty6m_rect', self._addressOf(value),
+    )
+
+  @m_set.SET
+  def _setM_set(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomProperty::m_set'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_set', value, str)
+    #  writes the data member QString DomProperty::m_set
+    self.uglySide.call('ritual_set_11DomProperty5m_set', value)
+
+  @m_locale.SET
+  def _setM_locale(self, value: DomLocale) -> None:
+    """
+    Writes Qt's data member 'DomLocale * DomProperty::m_locale'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import DomLocale
+    if not isinstance(value, (DomLocale, NoneType)):
+      raise TypeException('m_locale', value, DomLocale, NoneType)
+    #  writes the data member DomLocale * DomProperty::m_locale
+    self.uglySide.call(
+        'ritual_set_11DomProperty8m_locale', self._addressOf(value),
+    )
+
+  @m_sizePolicy.SET
+  def _setM_sizePolicy(self, value: DomSizePolicy) -> None:
+    """
+    Writes Qt's data member 'DomSizePolicy * DomProperty::m_sizePolicy'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomSizePolicy
+    if not isinstance(value, (DomSizePolicy, NoneType)):
+      raise TypeException('m_sizePolicy', value, DomSizePolicy, NoneType)
+    #  writes the data member DomSizePolicy * DomProperty::m_sizePolicy
+    self.uglySide.call(
+        'ritual_set_11DomProperty12m_sizePolicy', self._addressOf(value),
+    )
+
+  @m_size.SET
+  def _setM_size(self, value: DomSize) -> None:
+    """
+    Writes Qt's data member 'DomSize * DomProperty::m_size'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import DomSize
+    if not isinstance(value, (DomSize, NoneType)):
+      raise TypeException('m_size', value, DomSize, NoneType)
+    #  writes the data member DomSize * DomProperty::m_size
+    self.uglySide.call(
+        'ritual_set_11DomProperty6m_size', self._addressOf(value),
+    )
+
+  @m_string.SET
+  def _setM_string(self, value: DomString) -> None:
+    """
+    Writes Qt's data member 'DomString * DomProperty::m_string'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import DomString
+    if not isinstance(value, (DomString, NoneType)):
+      raise TypeException('m_string', value, DomString, NoneType)
+    #  writes the data member DomString * DomProperty::m_string
+    self.uglySide.call(
+        'ritual_set_11DomProperty8m_string', self._addressOf(value),
+    )
+
+  @m_stringList.SET
+  def _setM_stringList(self, value: DomStringList) -> None:
+    """
+    Writes Qt's data member 'DomStringList * DomProperty::m_stringList'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomStringList
+    if not isinstance(value, (DomStringList, NoneType)):
+      raise TypeException('m_stringList', value, DomStringList, NoneType)
+    #  writes the data member DomStringList * DomProperty::m_stringList
+    self.uglySide.call(
+        'ritual_set_11DomProperty12m_stringList', self._addressOf(value),
+    )
+
+  @m_number.SET
+  def _setM_number(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomProperty::m_number'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_number', value, int)
+    #  writes the data member int DomProperty::m_number
+    self.uglySide.call('ritual_set_11DomProperty8m_number', value)
+
+  @m_float.SET
+  def _setM_float(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float DomProperty::m_float'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_float', value, int, float)
+    #  writes the data member float DomProperty::m_float
+    self.uglySide.call('ritual_set_11DomProperty7m_float', value)
+
+  @m_double.SET
+  def _setM_double(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double DomProperty::m_double'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_double', value, int, float)
+    #  writes the data member double DomProperty::m_double
+    self.uglySide.call('ritual_set_11DomProperty8m_double', value)
+
+  @m_date.SET
+  def _setM_date(self, value: DomDate) -> None:
+    """
+    Writes Qt's data member 'DomDate * DomProperty::m_date'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import DomDate
+    if not isinstance(value, (DomDate, NoneType)):
+      raise TypeException('m_date', value, DomDate, NoneType)
+    #  writes the data member DomDate * DomProperty::m_date
+    self.uglySide.call(
+        'ritual_set_11DomProperty6m_date', self._addressOf(value),
+    )
+
+  @m_time.SET
+  def _setM_time(self, value: DomTime) -> None:
+    """
+    Writes Qt's data member 'DomTime * DomProperty::m_time'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import DomTime
+    if not isinstance(value, (DomTime, NoneType)):
+      raise TypeException('m_time', value, DomTime, NoneType)
+    #  writes the data member DomTime * DomProperty::m_time
+    self.uglySide.call(
+        'ritual_set_11DomProperty6m_time', self._addressOf(value),
+    )
+
+  @m_dateTime.SET
+  def _setM_dateTime(self, value: DomDateTime) -> None:
+    """
+    Writes Qt's data member 'DomDateTime * DomProperty::m_dateTime'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomDateTime
+    if not isinstance(value, (DomDateTime, NoneType)):
+      raise TypeException('m_dateTime', value, DomDateTime, NoneType)
+    #  writes the data member DomDateTime * DomProperty::m_dateTime
+    self.uglySide.call(
+        'ritual_set_11DomProperty10m_dateTime', self._addressOf(value),
+    )
+
+  @m_pointF.SET
+  def _setM_pointF(self, value: DomPointF) -> None:
+    """
+    Writes Qt's data member 'DomPointF * DomProperty::m_pointF'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import DomPointF
+    if not isinstance(value, (DomPointF, NoneType)):
+      raise TypeException('m_pointF', value, DomPointF, NoneType)
+    #  writes the data member DomPointF * DomProperty::m_pointF
+    self.uglySide.call(
+        'ritual_set_11DomProperty8m_pointF', self._addressOf(value),
+    )
+
+  @m_rectF.SET
+  def _setM_rectF(self, value: DomRectF) -> None:
+    """
+    Writes Qt's data member 'DomRectF * DomProperty::m_rectF'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import DomRectF
+    if not isinstance(value, (DomRectF, NoneType)):
+      raise TypeException('m_rectF', value, DomRectF, NoneType)
+    #  writes the data member DomRectF * DomProperty::m_rectF
+    self.uglySide.call(
+        'ritual_set_11DomProperty7m_rectF', self._addressOf(value),
+    )
+
+  @m_sizeF.SET
+  def _setM_sizeF(self, value: DomSizeF) -> None:
+    """
+    Writes Qt's data member 'DomSizeF * DomProperty::m_sizeF'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import DomSizeF
+    if not isinstance(value, (DomSizeF, NoneType)):
+      raise TypeException('m_sizeF', value, DomSizeF, NoneType)
+    #  writes the data member DomSizeF * DomProperty::m_sizeF
+    self.uglySide.call(
+        'ritual_set_11DomProperty7m_sizeF', self._addressOf(value),
+    )
+
+  @m_longLong.SET
+  def _setM_longLong(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qlonglong DomProperty::m_longLong'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_longLong', value, int)
+    #  writes the data member qlonglong DomProperty::m_longLong
+    self.uglySide.call('ritual_set_11DomProperty10m_longLong', value)
+
+  @m_char.SET
+  def _setM_char(self, value: DomChar) -> None:
+    """
+    Writes Qt's data member 'DomChar * DomProperty::m_char'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import DomChar
+    if not isinstance(value, (DomChar, NoneType)):
+      raise TypeException('m_char', value, DomChar, NoneType)
+    #  writes the data member DomChar * DomProperty::m_char
+    self.uglySide.call(
+        'ritual_set_11DomProperty6m_char', self._addressOf(value),
+    )
+
+  @m_url.SET
+  def _setM_url(self, value: DomUrl) -> None:
+    """
+    Writes Qt's data member 'DomUrl * DomProperty::m_url'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import DomUrl
+    if not isinstance(value, (DomUrl, NoneType)):
+      raise TypeException('m_url', value, DomUrl, NoneType)
+    #  writes the data member DomUrl * DomProperty::m_url
+    self.uglySide.call(
+        'ritual_set_11DomProperty5m_url', self._addressOf(value),
+    )
+
+  @m_UInt.SET
+  def _setM_UInt(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint DomProperty::m_UInt'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_UInt', value, int)
+    #  writes the data member uint DomProperty::m_UInt
+    self.uglySide.call('ritual_set_11DomProperty6m_UInt', value)
+
+  @m_uLongLong.SET
+  def _setM_uLongLong(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qulonglong DomProperty::m_uLongLong'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_uLongLong', value, int)
+    #  writes the data member qulonglong DomProperty::m_uLongLong
+    self.uglySide.call('ritual_set_11DomProperty11m_uLongLong', value)
+
+  @m_brush.SET
+  def _setM_brush(self, value: DomBrush) -> None:
+    """
+    Writes Qt's data member 'DomBrush * DomProperty::m_brush'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import DomBrush
+    if not isinstance(value, (DomBrush, NoneType)):
+      raise TypeException('m_brush', value, DomBrush, NoneType)
+    #  writes the data member DomBrush * DomProperty::m_brush
+    self.uglySide.call(
+        'ritual_set_11DomProperty7m_brush', self._addressOf(value),
+    )
 
   @overload(str)
   def setAttributeName(self, a: str) -> None:

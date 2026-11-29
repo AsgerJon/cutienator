@@ -100,6 +100,18 @@ class QCameraPermission(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCameraPermission:
+    """
+    Gives a new QCameraPermission made by Qt's copy constructor: a C++
+    QCameraPermission of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QCameraPermission(self)
+
+  def __deepcopy__(self, memo: dict) -> QCameraPermission:
+    """As '__copy__': C++ copies a QCameraPermission whole."""
+    return QCameraPermission(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

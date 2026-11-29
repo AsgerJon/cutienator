@@ -887,3 +887,36 @@ void ritual_own_ZN15QQuickLayerItem10itemChangeEN10QQuickItem10ItemChangeERKNS0_
       change,
       *a1);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQuickLayerItem::m_transformDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QQuickLayerItem16m_transformDirty(QQuickLayerItem *self) {
+  return self->m_transformDirty;
+}
+
+//  writes the data member bool QQuickLayerItem::m_transformDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickLayerItem16m_transformDirty(
+    QQuickLayerItem *self,
+    bool value) {
+  self->m_transformDirty = value;
+}
+
+//  reads the data member QMatrix4x4 QQuickLayerItem::m_transform
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_15QQuickLayerItem11m_transform(
+    QQuickLayerItem *self) {
+  return &self->m_transform;
+}
+
+//  writes the data member QMatrix4x4 QQuickLayerItem::m_transform
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickLayerItem11m_transform(
+    QQuickLayerItem *self,
+    const QMatrix4x4 *value) {
+  self->m_transform = *value;
+}

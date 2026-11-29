@@ -29,6 +29,55 @@
     ],
     "ritual_ZN13DocumentModel13ScxmlDocument7newNodeINS_10TransitionEEEPT_RKNS_11XmlLocationE": [
       "address", "address", "address"
+    ],
+    "ritual_ZN13DocumentModel13ScxmlDocumentC1ERKS0_": ["address", "address"],
+    "ritual_get_13DocumentModel13ScxmlDocument8fileName": ["text", "address"],
+    "ritual_get_13DocumentModel13ScxmlDocument4root": ["address", "address"],
+    "ritual_set_13DocumentModel13ScxmlDocument4root": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13DocumentModel13ScxmlDocument9allStates": [
+      "address", "address"
+    ],
+    "ritual_set_13DocumentModel13ScxmlDocument9allStates": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13DocumentModel13ScxmlDocument14allTransitions": [
+      "address", "address"
+    ],
+    "ritual_set_13DocumentModel13ScxmlDocument14allTransitions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13DocumentModel13ScxmlDocument8allNodes": [
+      "address", "address"
+    ],
+    "ritual_set_13DocumentModel13ScxmlDocument8allNodes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13DocumentModel13ScxmlDocument15allSubDocuments": [
+      "address", "address"
+    ],
+    "ritual_set_13DocumentModel13ScxmlDocument15allSubDocuments": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13DocumentModel13ScxmlDocument10isVerified": [
+      "bool", "address"
+    ],
+    "ritual_set_13DocumentModel13ScxmlDocument10isVerified": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_list_make_DocumentModel__ScxmlDocument_ptr": ["address"],
+    "ritual_list_add_DocumentModel__ScxmlDocument_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_DocumentModel__ScxmlDocument_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_DocumentModel__ScxmlDocument_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_DocumentModel__ScxmlDocument_ptr": [
+      "nothing", "address"
     ]
   }
 }

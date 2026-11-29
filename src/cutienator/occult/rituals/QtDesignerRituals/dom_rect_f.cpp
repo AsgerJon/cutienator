@@ -133,3 +133,67 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN8DomRectF18clearElementHeightEv(DomRectF *self) {
   self->clearElementHeight();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member uint DomRectF::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_8DomRectF10m_children(DomRectF *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomRectF::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_8DomRectF10m_children(DomRectF *self, uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member double DomRectF::m_x
+extern "C" Q_DECL_EXPORT
+double ritual_get_8DomRectF3m_x(DomRectF *self) {
+  return self->m_x;
+}
+
+//  writes the data member double DomRectF::m_x
+extern "C" Q_DECL_EXPORT
+void ritual_set_8DomRectF3m_x(DomRectF *self, double value) {
+  self->m_x = value;
+}
+
+//  reads the data member double DomRectF::m_y
+extern "C" Q_DECL_EXPORT
+double ritual_get_8DomRectF3m_y(DomRectF *self) {
+  return self->m_y;
+}
+
+//  writes the data member double DomRectF::m_y
+extern "C" Q_DECL_EXPORT
+void ritual_set_8DomRectF3m_y(DomRectF *self, double value) {
+  self->m_y = value;
+}
+
+//  reads the data member double DomRectF::m_width
+extern "C" Q_DECL_EXPORT
+double ritual_get_8DomRectF7m_width(DomRectF *self) {
+  return self->m_width;
+}
+
+//  writes the data member double DomRectF::m_width
+extern "C" Q_DECL_EXPORT
+void ritual_set_8DomRectF7m_width(DomRectF *self, double value) {
+  self->m_width = value;
+}
+
+//  reads the data member double DomRectF::m_height
+extern "C" Q_DECL_EXPORT
+double ritual_get_8DomRectF8m_height(DomRectF *self) {
+  return self->m_height;
+}
+
+//  writes the data member double DomRectF::m_height
+extern "C" Q_DECL_EXPORT
+void ritual_set_8DomRectF8m_height(DomRectF *self, double value) {
+  self->m_height = value;
+}

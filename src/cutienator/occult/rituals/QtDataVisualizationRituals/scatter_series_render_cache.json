@@ -67,6 +67,70 @@
     ],
     "ritual_take_ScatterSeriesRenderCache": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_24ScatterSeriesRenderCache13m_renderArray": [
+      "address", "address"
+    ],
+    "ritual_set_24ScatterSeriesRenderCache13m_renderArray": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24ScatterSeriesRenderCache10m_itemSize": ["float", "address"],
+    "ritual_set_24ScatterSeriesRenderCache10m_itemSize": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_24ScatterSeriesRenderCache22m_selectionIndexOffset": [
+      "int", "address"
+    ],
+    "ritual_set_24ScatterSeriesRenderCache22m_selectionIndexOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24ScatterSeriesRenderCache19m_staticBufferDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_24ScatterSeriesRenderCache19m_staticBufferDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24ScatterSeriesRenderCache20m_oldRenderArraySize": [
+      "int", "address"
+    ],
+    "ritual_set_24ScatterSeriesRenderCache20m_oldRenderArraySize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24ScatterSeriesRenderCache17m_oldMeshFileName": [
+      "text", "address"
+    ],
+    "ritual_set_24ScatterSeriesRenderCache17m_oldMeshFileName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24ScatterSeriesRenderCache18m_scatterBufferObj": [
+      "address", "address"
+    ],
+    "ritual_set_24ScatterSeriesRenderCache18m_scatterBufferObj": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24ScatterSeriesRenderCache21m_scatterBufferPoints": [
+      "address", "address"
+    ],
+    "ritual_set_24ScatterSeriesRenderCache21m_scatterBufferPoints": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24ScatterSeriesRenderCache15m_updateIndices": [
+      "address", "address"
+    ],
+    "ritual_set_24ScatterSeriesRenderCache15m_updateIndices": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24ScatterSeriesRenderCache15m_bufferIndices": [
+      "address", "address"
+    ],
+    "ritual_set_24ScatterSeriesRenderCache15m_bufferIndices": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24ScatterSeriesRenderCache19m_visibilityChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24ScatterSeriesRenderCache19m_visibilityChanged": [
+      "nothing", "address", "bool"
     ]
   }
 }

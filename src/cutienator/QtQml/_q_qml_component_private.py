@@ -17,7 +17,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -75,8 +77,10 @@ class QQmlComponentPrivate(QObjectPrivate):
   'setInitialProperty', 'createWithProperties', 'isBound',
   'prepareLoadFromModule', 'completeLoadFromModule', 'setProgress',
   'loadHelperType', 'hasUnsetRequiredProperties', 'requiredProperties',
-  'creator', 'engine', 'setData'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  'creator', 'engine', 'setData'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QQmlComponentPrivate that Python can
+  read are attributes, 4 in all: 'm_engine', 'm_url', 'm_progress',
+  'm_start'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -160,7 +164,10 @@ class QQmlComponentPrivate(QObjectPrivate):
     -----------
 
     No function of Qt's QQmlComponentPrivate::AnnotatedQmlError yet. It can
-    be made from Python, in 3 ways; see '__init__'.
+    be made from Python, in 4 ways; see '__init__'. The data members of Qt's
+    QQmlComponentPrivate::AnnotatedQmlError that Python can read are
+    attributes, 2 in all: 'error', 'isTransient'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -222,6 +229,14 @@ class QQmlComponentPrivate(QObjectPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlComponentPrivate::AnnotatedQmlError, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    error = Field()
+    isTransient = Field()
 
     #  Virtual Variables
 
@@ -229,9 +244,73 @@ class QQmlComponentPrivate(QObjectPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @error.GET
+    def _getError(self) -> QQmlError:
+      """
+      Reads Qt's data member 'QQmlError
+      QQmlComponentPrivate::AnnotatedQmlError::error' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQmlComponentPrivate::AnnotatedQmlError. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QQmlError
+      #      QQmlComponentPrivate::AnnotatedQmlError::error
+      address = self.uglySide.call(
+          'ritual_get_20QQmlComponentPrivate17AnnotatedQmlError5error',
+      )
+      from . import QQmlError
+      return QQmlError._cuteInside(address, self)
+
+    @isTransient.GET
+    def _getIsTransient(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlComponentPrivate::AnnotatedQmlError::isTransient'.
+      """
+      #  reads the data member bool
+      #      QQmlComponentPrivate::AnnotatedQmlError::isTransient
+      return self.uglySide.call(
+          'ritual_get_20QQmlComponentPrivate17AnnotatedQmlError11isTransien'
+          't',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @error.SET
+    def _setError(self, value: QQmlError) -> None:
+      """
+      Writes Qt's data member 'QQmlError
+      QQmlComponentPrivate::AnnotatedQmlError::error'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QQmlError
+      if not isinstance(value, QQmlError):
+        raise TypeException('error', value, QQmlError)
+      #  writes the data member QQmlError
+      #      QQmlComponentPrivate::AnnotatedQmlError::error
+      self.uglySide.call(
+          'ritual_set_20QQmlComponentPrivate17AnnotatedQmlError5error',
+          self._valueOf(value),
+      )
+
+    @isTransient.SET
+    def _setIsTransient(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlComponentPrivate::AnnotatedQmlError::isTransient'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('isTransient', value, bool)
+      #  writes the data member bool
+      #      QQmlComponentPrivate::AnnotatedQmlError::isTransient
+      self.uglySide.call(
+          'ritual_set_20QQmlComponentPrivate17AnnotatedQmlError11isTransien'
+          't',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -240,6 +319,18 @@ class QQmlComponentPrivate(QObjectPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> AnnotatedQmlError:
+      """
+      Gives a new QQmlComponentPrivate::AnnotatedQmlError made by Qt's copy
+      constructor: a C++ QQmlComponentPrivate::AnnotatedQmlError of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQmlComponentPrivate.AnnotatedQmlError(self)
+
+    def __deepcopy__(self, memo: dict) -> AnnotatedQmlError:
+      """As '__copy__': C++ copies a QQmlComponentPrivate::AnnotatedQmlError whole."""
+      return QQmlComponentPrivate.AnnotatedQmlError(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,6 +407,35 @@ class QQmlComponentPrivate(QObjectPrivate):
               self._valueOf(error), transient,
           ))
 
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQmlComponentPrivate.AnnotatedQmlError,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlComponentPrivate::AnnotatedQmlError::AnnotatedQmlError(const
+      QQmlComponentPrivate::AnnotatedQmlError &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlcomponentprivate-annotatedqmlerror.html
+
+      Parameters
+      ----------
+
+      other : QQmlComponentPrivate.AnnotatedQmlError
+        Passed on as a value: Qt reads the C++
+        QQmlComponentPrivate::AnnotatedQmlError, which stays Python's own.
+      """
+      #  QQmlComponentPrivate::AnnotatedQmlError::AnnotatedQmlError(const
+      #      QQmlComponentPrivate::AnnotatedQmlError &other)
+      self._noteCreation(
+          QQmlComponentPrivate.AnnotatedQmlError, lambda: Rituals.call(
+              'ritual_ZN20QQmlComponentPrivate17AnnotatedQmlErrorC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -335,6 +455,19 @@ class QQmlComponentPrivate(QObjectPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQmlComponentPrivate::AnnotatedQmlError>': the list of
+  #  QQmlComponentPrivate::AnnotatedQmlError, which
+  #  'QList[AnnotatedQmlError]' gives. It is made here, so that there is one
+  #  as soon as there can be a QQmlComponentPrivate::AnnotatedQmlError.
+  QList.createKind(
+      AnnotatedQmlError, 'value',
+      make='ritual_list_make_QQmlComponentPrivate__AnnotatedQmlError',
+      add='ritual_list_add_QQmlComponentPrivate__AnnotatedQmlError',
+      size='ritual_list_size_QQmlComponentPrivate__AnnotatedQmlError',
+      at='ritual_list_at_QQmlComponentPrivate__AnnotatedQmlError',
+      drop='ritual_list_drop_QQmlComponentPrivate__AnnotatedQmlError',
+  )
 
   class ConstructionState(CuteMixin, metaclass=MetaCute):
     """
@@ -378,6 +511,11 @@ class QQmlComponentPrivate(QObjectPrivate):
       QQmlRefPointer<QQmlContextData> &creationContext, const QString
       &inlineComponentName)': names 'QQmlRefPointer<QQmlContextData>', which
       has no cute class yet.
+    - Qt's 'reads the data member QList<AnnotatedQmlError>
+      QQmlComponentPrivate::ConstructionState::errors': a list of
+      'QQmlComponentPrivate::AnnotatedQmlError': names
+      'QQmlComponentPrivate::AnnotatedQmlError', which stands beside this
+      class inside 'QQmlComponentPrivate' and cannot be named from here.
 
     What has no ritual
     ------------------
@@ -1236,12 +1374,64 @@ class QQmlComponentPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlComponentPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_engine = Field()
+  m_url = Field()
+  m_progress = Field()
+  m_start = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_engine.GET
+  def _getM_engine(self) -> Optional[QQmlEngine]:
+    """
+    Reads Qt's data member 'QQmlEngine * QQmlComponentPrivate::m_engine'.
+    """
+    #  reads the data member QQmlEngine * QQmlComponentPrivate::m_engine
+    address = self.uglySide.call(
+        'ritual_get_20QQmlComponentPrivate8m_engine',
+    )
+    from . import QQmlEngine
+    return QQmlEngine._cuteAt(address)
+
+  @m_url.GET
+  def _getM_url(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQmlComponentPrivate::m_url' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QQmlComponentPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QUrl QQmlComponentPrivate::m_url
+    address = self.uglySide.call('ritual_get_20QQmlComponentPrivate5m_url')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_progress.GET
+  def _getM_progress(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQmlComponentPrivate::m_progress'.
+    """
+    #  reads the data member qreal QQmlComponentPrivate::m_progress
+    return self.uglySide.call(
+        'ritual_get_20QQmlComponentPrivate10m_progress',
+    )
+
+  @m_start.GET
+  def _getM_start(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlComponentPrivate::m_start'.
+    """
+    #  reads the data member int QQmlComponentPrivate::m_start
+    return self.uglySide.call('ritual_get_20QQmlComponentPrivate7m_start')
 
   def loadedType(self) -> QQmlType:
     """
@@ -1383,6 +1573,58 @@ class QQmlComponentPrivate(QObjectPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_engine.SET
+  def _setM_engine(self, value: QQmlEngine) -> None:
+    """
+    Writes Qt's data member 'QQmlEngine * QQmlComponentPrivate::m_engine'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlEngine
+    if not isinstance(value, (QQmlEngine, NoneType)):
+      raise TypeException('m_engine', value, QQmlEngine, NoneType)
+    #  writes the data member QQmlEngine * QQmlComponentPrivate::m_engine
+    self.uglySide.call(
+        'ritual_set_20QQmlComponentPrivate8m_engine', self._addressOf(value),
+    )
+
+  @m_url.SET
+  def _setM_url(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQmlComponentPrivate::m_url'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_url', value, QUrl)
+    #  writes the data member QUrl QQmlComponentPrivate::m_url
+    self.uglySide.call(
+        'ritual_set_20QQmlComponentPrivate5m_url', self._valueOf(value),
+    )
+
+  @m_progress.SET
+  def _setM_progress(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQmlComponentPrivate::m_progress'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_progress', value, int, float)
+    #  writes the data member qreal QQmlComponentPrivate::m_progress
+    self.uglySide.call(
+        'ritual_set_20QQmlComponentPrivate10m_progress', value,
+    )
+
+  @m_start.SET
+  def _setM_start(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlComponentPrivate::m_start'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_start', value, int)
+    #  writes the data member int QQmlComponentPrivate::m_start
+    self.uglySide.call('ritual_set_20QQmlComponentPrivate7m_start', value)
+
   @overload(QObject, str, QVariant)
   @overload(NoneType, str, QVariant)
   def setInitialProperty(
@@ -1484,6 +1726,21 @@ class QQmlComponentPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlComponentPrivate::QQmlComponentPrivate()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlcomponentprivate.html#QQmlComponentPrivate
+    """
+    #  QQmlComponentPrivate::QQmlComponentPrivate()
+    self._noteCreation(QQmlComponentPrivate, lambda: Rituals.call(
+        'ritual_ZN20QQmlComponentPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

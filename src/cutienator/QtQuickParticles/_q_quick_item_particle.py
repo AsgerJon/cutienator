@@ -15,17 +15,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QMetaObject, QObject
 from ..QtQuick import QQuickItem
 from . import QQuickParticlePainter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QMetaObject
   from ..QtQml import QQmlComponent
   from ..QtQuick import QSGNode
   from . import QQuickItemParticleAttached, QQuickParticleSystem
@@ -60,7 +61,11 @@ class QQuickItemParticle(QQuickParticlePainter):
   'setDelegate', 'reset', 'commit', 'initialize', 'prepareNextFrame',
   'clockShouldUpdate', 'updateClock', 'reconnectSystem', 'reconnectParent',
   'processDeletables', 'tick'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickItemParticle that Python can
+  read are attributes, 10 in all: 'm_managed', 'm_fade', 'm_pendingItems',
+  'm_lastT', 'm_activeCount', 'm_delegate', 'm_systemRunStateConnection',
+  'm_systemPauseStateConnection', 'm_systemEnabledStateConnection',
+  'm_parentEnabledStateConnection'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,6 +78,9 @@ class QQuickItemParticle(QQuickParticlePainter):
     inner workings.
   - Qt's 'QQuickItemParticle::~QQuickItemParticle()': the destructor: Python
     never removes a C++ QQuickItemParticle.
+  - Qt's 'reads the data member Clock * QQuickItemParticle::clock': gives
+    'QTickAnimationProxy<QQuickItemParticle, &QQuickItemParticle::tick>',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -196,12 +204,153 @@ class QQuickItemParticle(QQuickParticlePainter):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickItemParticle, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_managed = Field()
+  m_fade = Field()
+  m_pendingItems = Field()
+  m_lastT = Field()
+  m_activeCount = Field()
+  m_delegate = Field()
+  m_systemRunStateConnection = Field()
+  m_systemPauseStateConnection = Field()
+  m_systemEnabledStateConnection = Field()
+  m_parentEnabledStateConnection = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_managed.GET
+  def _getM_managed(self) -> QList[QQuickItem]:
+    """
+    Reads Qt's data member 'QList<QQuickItem *>
+    QQuickItemParticle::m_managed' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickItemParticle. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickItem *>
+    #      QQuickItemParticle::m_managed
+    address = self.uglySide.call('ritual_get_18QQuickItemParticle9m_managed')
+    return QList[QQuickItem]._cuteInside(address, self)
+
+  @m_fade.GET
+  def _getM_fade(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickItemParticle::m_fade'.
+    """
+    #  reads the data member bool QQuickItemParticle::m_fade
+    return self.uglySide.call('ritual_get_18QQuickItemParticle6m_fade')
+
+  @m_pendingItems.GET
+  def _getM_pendingItems(self) -> QList[QQuickItem]:
+    """
+    Reads Qt's data member 'QList<QQuickItem *>
+    QQuickItemParticle::m_pendingItems' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickItemParticle. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickItem *>
+    #      QQuickItemParticle::m_pendingItems
+    address = self.uglySide.call(
+        'ritual_get_18QQuickItemParticle14m_pendingItems',
+    )
+    return QList[QQuickItem]._cuteInside(address, self)
+
+  @m_lastT.GET
+  def _getM_lastT(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickItemParticle::m_lastT'.
+    """
+    #  reads the data member qreal QQuickItemParticle::m_lastT
+    return self.uglySide.call('ritual_get_18QQuickItemParticle7m_lastT')
+
+  @m_activeCount.GET
+  def _getM_activeCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickItemParticle::m_activeCount'.
+    """
+    #  reads the data member int QQuickItemParticle::m_activeCount
+    return self.uglySide.call(
+        'ritual_get_18QQuickItemParticle13m_activeCount',
+    )
+
+  @m_delegate.GET
+  def _getM_delegate(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent * QQuickItemParticle::m_delegate'.
+    """
+    #  reads the data member QQmlComponent * QQuickItemParticle::m_delegate
+    address = self.uglySide.call(
+        'ritual_get_18QQuickItemParticle10m_delegate',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @m_systemRunStateConnection.GET
+  def _getM_systemRunStateConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QQuickItemParticle::m_systemRunStateConnection' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickItemParticle. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QQuickItemParticle::m_systemRunStateConnection
+    address = self.uglySide.call(
+        'ritual_get_18QQuickItemParticle26m_systemRunStateConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @m_systemPauseStateConnection.GET
+  def _getM_systemPauseStateConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QQuickItemParticle::m_systemPauseStateConnection' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickItemParticle. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QQuickItemParticle::m_systemPauseStateConnection
+    address = self.uglySide.call(
+        'ritual_get_18QQuickItemParticle28m_systemPauseStateConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @m_systemEnabledStateConnection.GET
+  def _getM_systemEnabledStateConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QQuickItemParticle::m_systemEnabledStateConnection' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuickItemParticle. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QQuickItemParticle::m_systemEnabledStateConnection
+    address = self.uglySide.call(
+        'ritual_get_18QQuickItemParticle30m_systemEnabledStateConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @m_parentEnabledStateConnection.GET
+  def _getM_parentEnabledStateConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QQuickItemParticle::m_parentEnabledStateConnection' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuickItemParticle. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QQuickItemParticle::m_parentEnabledStateConnection
+    address = self.uglySide.call(
+        'ritual_get_18QQuickItemParticle30m_parentEnabledStateConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -220,7 +369,6 @@ class QQuickItemParticle(QQuickParticlePainter):
     address = self.uglySide.call(
         'ritual_ZNK18QQuickItemParticle10metaObjectEv',
     )
-    from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
   def fade(self) -> bool:
@@ -265,6 +413,171 @@ class QQuickItemParticle(QQuickParticlePainter):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_managed.SET
+  def _setM_managed(self, value: QList[QQuickItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickItem *>
+    QQuickItemParticle::m_managed'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickItem](value)
+    if not isinstance(value, QList[QQuickItem]):
+      raise TypeException('m_managed', value, QList[QQuickItem])
+    #  writes the data member QList<QQuickItem *>
+    #      QQuickItemParticle::m_managed
+    self.uglySide.call(
+        'ritual_set_18QQuickItemParticle9m_managed', self._valueOf(value),
+    )
+
+  @m_fade.SET
+  def _setM_fade(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickItemParticle::m_fade'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_fade', value, bool)
+    #  writes the data member bool QQuickItemParticle::m_fade
+    self.uglySide.call('ritual_set_18QQuickItemParticle6m_fade', value)
+
+  @m_pendingItems.SET
+  def _setM_pendingItems(self, value: QList[QQuickItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickItem *>
+    QQuickItemParticle::m_pendingItems'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickItem](value)
+    if not isinstance(value, QList[QQuickItem]):
+      raise TypeException('m_pendingItems', value, QList[QQuickItem])
+    #  writes the data member QList<QQuickItem *>
+    #      QQuickItemParticle::m_pendingItems
+    self.uglySide.call(
+        'ritual_set_18QQuickItemParticle14m_pendingItems',
+        self._valueOf(value),
+    )
+
+  @m_lastT.SET
+  def _setM_lastT(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickItemParticle::m_lastT'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_lastT', value, int, float)
+    #  writes the data member qreal QQuickItemParticle::m_lastT
+    self.uglySide.call('ritual_set_18QQuickItemParticle7m_lastT', value)
+
+  @m_activeCount.SET
+  def _setM_activeCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickItemParticle::m_activeCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_activeCount', value, int)
+    #  writes the data member int QQuickItemParticle::m_activeCount
+    self.uglySide.call(
+        'ritual_set_18QQuickItemParticle13m_activeCount', value,
+    )
+
+  @m_delegate.SET
+  def _setM_delegate(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent * QQuickItemParticle::m_delegate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException('m_delegate', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent * QQuickItemParticle::m_delegate
+    self.uglySide.call(
+        'ritual_set_18QQuickItemParticle10m_delegate',
+        self._addressOf(value),
+    )
+
+  @m_systemRunStateConnection.SET
+  def _setM_systemRunStateConnection(
+      self,
+      value: QMetaObject.Connection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QQuickItemParticle::m_systemRunStateConnection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_systemRunStateConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QQuickItemParticle::m_systemRunStateConnection
+    self.uglySide.call(
+        'ritual_set_18QQuickItemParticle26m_systemRunStateConnection',
+        self._valueOf(value),
+    )
+
+  @m_systemPauseStateConnection.SET
+  def _setM_systemPauseStateConnection(
+      self,
+      value: QMetaObject.Connection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QQuickItemParticle::m_systemPauseStateConnection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_systemPauseStateConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QQuickItemParticle::m_systemPauseStateConnection
+    self.uglySide.call(
+        'ritual_set_18QQuickItemParticle28m_systemPauseStateConnection',
+        self._valueOf(value),
+    )
+
+  @m_systemEnabledStateConnection.SET
+  def _setM_systemEnabledStateConnection(
+      self,
+      value: QMetaObject.Connection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QQuickItemParticle::m_systemEnabledStateConnection'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_systemEnabledStateConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QQuickItemParticle::m_systemEnabledStateConnection
+    self.uglySide.call(
+        'ritual_set_18QQuickItemParticle30m_systemEnabledStateConnection',
+        self._valueOf(value),
+    )
+
+  @m_parentEnabledStateConnection.SET
+  def _setM_parentEnabledStateConnection(
+      self,
+      value: QMetaObject.Connection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QQuickItemParticle::m_parentEnabledStateConnection'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_parentEnabledStateConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QQuickItemParticle::m_parentEnabledStateConnection
+    self.uglySide.call(
+        'ritual_set_18QQuickItemParticle30m_parentEnabledStateConnection',
+        self._valueOf(value),
+    )
 
   @overload(bool)
   def setFade(self, arg: bool) -> None:

@@ -719,3 +719,61 @@ bool ritual_take_QHttpServerStream(
     void *call) {
   return static_cast<CuteQHttpServerStream *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtHttpServer/6.12.0/QtHttpServer/private/qhttpserverparser_p.h>
+#include <QtNetwork/qsslconfiguration.h>
+
+//  reads the data member QHttpServerParser QHttpServerStream::parser
+extern "C" Q_DECL_EXPORT
+QHttpServerParser *ritual_get_17QHttpServerStream6parser(
+    QHttpServerStream *self) {
+  return &self->parser;
+}
+
+//  writes the data member QHttpServerParser QHttpServerStream::parser
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpServerStream6parser(
+    QHttpServerStream *self,
+    const QHttpServerParser *value) {
+  self->parser = *value;
+}
+
+#if QT_CONFIG(ssl)
+//  reads the data member QSslConfiguration
+//      QHttpServerStream::sslConfiguration
+extern "C" Q_DECL_EXPORT
+QSslConfiguration *ritual_get_17QHttpServerStream16sslConfiguration(
+    QHttpServerStream *self) {
+  return &self->sslConfiguration;
+}
+#endif  // QT_CONFIG(ssl)
+
+#if QT_CONFIG(ssl)
+//  writes the data member QSslConfiguration
+//      QHttpServerStream::sslConfiguration
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpServerStream16sslConfiguration(
+    QHttpServerStream *self,
+    const QSslConfiguration *value) {
+  self->sslConfiguration = *value;
+}
+#endif  // QT_CONFIG(ssl)
+
+//  reads the data member QIODevice * QHttpServerStream::clientSocket
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_get_17QHttpServerStream12clientSocket(
+    QHttpServerStream *self) {
+  return self->clientSocket;
+}
+
+//  writes the data member QIODevice * QHttpServerStream::clientSocket
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpServerStream12clientSocket(
+    QHttpServerStream *self,
+    QIODevice *value) {
+  self->clientSocket = value;
+}

@@ -169,6 +169,88 @@
     ],
     "ritual_ZN19QQuick3DRenderStats21notifyRhiContextStatsEv": [
       "nothing", "address"
+    ],
+    "ritual_get_19QQuick3DRenderStats12m_frameTimer": ["address", "address"],
+    "ritual_set_19QQuick3DRenderStats12m_frameTimer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuick3DRenderStats12m_frameCount": ["int", "address"],
+    "ritual_set_19QQuick3DRenderStats12m_frameCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QQuick3DRenderStats10m_secTimer": ["float", "address"],
+    "ritual_set_19QQuick3DRenderStats10m_secTimer": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QQuick3DRenderStats13m_notifyTimer": ["float", "address"],
+    "ritual_set_19QQuick3DRenderStats13m_notifyTimer": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QQuick3DRenderStats17m_renderStartTime": [
+      "float", "address"
+    ],
+    "ritual_set_19QQuick3DRenderStats17m_renderStartTime": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QQuick3DRenderStats24m_renderPrepareStartTime": [
+      "float", "address"
+    ],
+    "ritual_set_19QQuick3DRenderStats24m_renderPrepareStartTime": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QQuick3DRenderStats15m_syncStartTime": ["float", "address"],
+    "ritual_set_19QQuick3DRenderStats15m_syncStartTime": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QQuick3DRenderStats22m_internalMaxFrameTime": [
+      "float", "address"
+    ],
+    "ritual_set_19QQuick3DRenderStats22m_internalMaxFrameTime": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QQuick3DRenderStats14m_maxFrameTime": ["float", "address"],
+    "ritual_set_19QQuick3DRenderStats14m_maxFrameTime": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QQuick3DRenderStats5m_fps": ["int", "address"],
+    "ritual_set_19QQuick3DRenderStats5m_fps": ["nothing", "address", "int"],
+    "ritual_get_19QQuick3DRenderStats14m_contextStats": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuick3DRenderStats14m_contextStats": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuick3DRenderStats31m_extendedDataCollectionEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_19QQuick3DRenderStats31m_extendedDataCollectionEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuick3DRenderStats7m_layer": ["address", "address"],
+    "ritual_set_19QQuick3DRenderStats7m_layer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuick3DRenderStats24m_frameSwappedConnection": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuick3DRenderStats24m_frameSwappedConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuick3DRenderStats8m_window": ["address", "address"],
+    "ritual_set_19QQuick3DRenderStats8m_window": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuick3DRenderStats20m_renderingThisFrame": [
+      "bool", "address"
+    ],
+    "ritual_set_19QQuick3DRenderStats20m_renderingThisFrame": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuick3DRenderStats17m_graphicsApiName": [
+      "text", "address"
+    ],
+    "ritual_set_19QQuick3DRenderStats17m_graphicsApiName": [
+      "nothing", "address", "text"
     ]
   }
 }

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -78,7 +80,12 @@ class QSslSocketPrivate(QTcpSocketPrivate):
   'isAutoStartingHandshake', 'isPendingClose', 'setPendingClose',
   'maxReadBufferSize', 'setMaxReadBufferSize', 'setEncrypted',
   'tlsWriteBuffer', 'tlsBuffer', 'hasUndecryptedData'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QSslSocketPrivate that Python can read are attributes, 12 in all:
+  'initialized', 'mode', 'autoStartHandshake', 'connectionEncrypted',
+  'ignoreAllSslErrors', 'ignoreErrorsList', 'configuration',
+  'verificationPeerName', 'allowRootCertOnDemandLoading', 'plainSocket',
+  'paused', 'flushTriggered'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,8 +100,9 @@ class QSslSocketPrivate(QTcpSocketPrivate):
   - Qt's 'std::shared_ptr<QSslContext>
     QSslSocketPrivate::sslContext(QSslSocket *socket)': gives a type Python
     has no way to take yet.
-  - Qt's 'qint64 QSslSocketPrivate::peek(char *data, qint64 maxSize)': names
-    'char', which has no cute class yet.
+  - Qt's 'qint64 QSslSocketPrivate::peek(char *data, qint64 maxSize)': takes
+    the address of numbers Qt writes, 'char', and Python cannot know how many
+    Qt writes there.
 
   What has no ritual
   ------------------
@@ -667,12 +675,161 @@ class QSslSocketPrivate(QTcpSocketPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSslSocketPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  initialized = Field()
+  mode = Field()
+  autoStartHandshake = Field()
+  connectionEncrypted = Field()
+  ignoreAllSslErrors = Field()
+  ignoreErrorsList = Field()
+  configuration = Field()
+  verificationPeerName = Field()
+  allowRootCertOnDemandLoading = Field()
+  plainSocket = Field()
+  paused = Field()
+  flushTriggered = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @initialized.GET
+  def _getInitialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSslSocketPrivate::initialized'.
+    """
+    #  reads the data member bool QSslSocketPrivate::initialized
+    return self.uglySide.call('ritual_get_17QSslSocketPrivate11initialized')
+
+  @mode.GET
+  def _getMode(self) -> QSslSocket.SslMode:
+    """
+    Reads Qt's data member 'QSslSocket::SslMode QSslSocketPrivate::mode'.
+    """
+    #  reads the data member QSslSocket::SslMode QSslSocketPrivate::mode
+    return QSslSocket.SslMode(self.uglySide.call(
+        'ritual_get_17QSslSocketPrivate4mode',
+    ))
+
+  @autoStartHandshake.GET
+  def _getAutoStartHandshake(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSslSocketPrivate::autoStartHandshake'.
+    """
+    #  reads the data member bool QSslSocketPrivate::autoStartHandshake
+    return self.uglySide.call(
+        'ritual_get_17QSslSocketPrivate18autoStartHandshake',
+    )
+
+  @connectionEncrypted.GET
+  def _getConnectionEncrypted(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSslSocketPrivate::connectionEncrypted'.
+    """
+    #  reads the data member bool QSslSocketPrivate::connectionEncrypted
+    return self.uglySide.call(
+        'ritual_get_17QSslSocketPrivate19connectionEncrypted',
+    )
+
+  @ignoreAllSslErrors.GET
+  def _getIgnoreAllSslErrors(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSslSocketPrivate::ignoreAllSslErrors'.
+    """
+    #  reads the data member bool QSslSocketPrivate::ignoreAllSslErrors
+    return self.uglySide.call(
+        'ritual_get_17QSslSocketPrivate18ignoreAllSslErrors',
+    )
+
+  @ignoreErrorsList.GET
+  def _getIgnoreErrorsList(self) -> QList[QSslError]:
+    """
+    Reads Qt's data member 'QList<QSslError>
+    QSslSocketPrivate::ignoreErrorsList' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSslSocketPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QSslError>
+    #      QSslSocketPrivate::ignoreErrorsList
+    address = self.uglySide.call(
+        'ritual_get_17QSslSocketPrivate16ignoreErrorsList',
+    )
+    from . import QSslError
+    return QList[QSslError]._cuteInside(address, self)
+
+  @configuration.GET
+  def _getConfiguration(self) -> QSslConfigurationPrivate:
+    """
+    Reads Qt's data member 'QSslConfigurationPrivate
+    QSslSocketPrivate::configuration' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSslSocketPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSslConfigurationPrivate
+    #      QSslSocketPrivate::configuration
+    address = self.uglySide.call(
+        'ritual_get_17QSslSocketPrivate13configuration',
+    )
+    from . import QSslConfigurationPrivate
+    return QSslConfigurationPrivate._cuteInside(address, self)
+
+  @verificationPeerName.GET
+  def _getVerificationPeerName(self) -> str:
+    """
+    Reads Qt's data member 'QString QSslSocketPrivate::verificationPeerName'.
+    """
+    #  reads the data member QString QSslSocketPrivate::verificationPeerName
+    return self.uglySide.call(
+        'ritual_get_17QSslSocketPrivate20verificationPeerName',
+    )
+
+  @allowRootCertOnDemandLoading.GET
+  def _getAllowRootCertOnDemandLoading(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSslSocketPrivate::allowRootCertOnDemandLoading'.
+    """
+    #  reads the data member bool
+    #      QSslSocketPrivate::allowRootCertOnDemandLoading
+    return self.uglySide.call(
+        'ritual_get_17QSslSocketPrivate28allowRootCertOnDemandLoading',
+    )
+
+  @plainSocket.GET
+  def _getPlainSocket(self) -> Optional[QTcpSocket]:
+    """
+    Reads Qt's data member 'QTcpSocket * QSslSocketPrivate::plainSocket'.
+    """
+    #  reads the data member QTcpSocket * QSslSocketPrivate::plainSocket
+    address = self.uglySide.call(
+        'ritual_get_17QSslSocketPrivate11plainSocket',
+    )
+    from . import QTcpSocket
+    return QTcpSocket._cuteAt(address)
+
+  @paused.GET
+  def _getPaused(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSslSocketPrivate::paused'.
+    """
+    #  reads the data member bool QSslSocketPrivate::paused
+    return self.uglySide.call('ritual_get_17QSslSocketPrivate6paused')
+
+  @flushTriggered.GET
+  def _getFlushTriggered(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSslSocketPrivate::flushTriggered'.
+    """
+    #  reads the data member bool QSslSocketPrivate::flushTriggered
+    return self.uglySide.call(
+        'ritual_get_17QSslSocketPrivate14flushTriggered',
+    )
 
   def isPaused(self) -> bool:
     """
@@ -860,6 +1017,155 @@ class QSslSocketPrivate(QTcpSocketPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @initialized.SET
+  def _setInitialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSslSocketPrivate::initialized'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('initialized', value, bool)
+    #  writes the data member bool QSslSocketPrivate::initialized
+    self.uglySide.call('ritual_set_17QSslSocketPrivate11initialized', value)
+
+  @mode.SET
+  def _setMode(self, value: QSslSocket.SslMode) -> None:
+    """
+    Writes Qt's data member 'QSslSocket::SslMode QSslSocketPrivate::mode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSslSocket.SslMode):
+      raise TypeException('mode', value, QSslSocket.SslMode)
+    #  writes the data member QSslSocket::SslMode QSslSocketPrivate::mode
+    self.uglySide.call('ritual_set_17QSslSocketPrivate4mode', value.value)
+
+  @autoStartHandshake.SET
+  def _setAutoStartHandshake(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSslSocketPrivate::autoStartHandshake'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('autoStartHandshake', value, bool)
+    #  writes the data member bool QSslSocketPrivate::autoStartHandshake
+    self.uglySide.call(
+        'ritual_set_17QSslSocketPrivate18autoStartHandshake', value,
+    )
+
+  @connectionEncrypted.SET
+  def _setConnectionEncrypted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSslSocketPrivate::connectionEncrypted'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('connectionEncrypted', value, bool)
+    #  writes the data member bool QSslSocketPrivate::connectionEncrypted
+    self.uglySide.call(
+        'ritual_set_17QSslSocketPrivate19connectionEncrypted', value,
+    )
+
+  @ignoreAllSslErrors.SET
+  def _setIgnoreAllSslErrors(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSslSocketPrivate::ignoreAllSslErrors'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('ignoreAllSslErrors', value, bool)
+    #  writes the data member bool QSslSocketPrivate::ignoreAllSslErrors
+    self.uglySide.call(
+        'ritual_set_17QSslSocketPrivate18ignoreAllSslErrors', value,
+    )
+
+  @ignoreErrorsList.SET
+  def _setIgnoreErrorsList(self, value: QList[QSslError]) -> None:
+    """
+    Writes Qt's data member 'QList<QSslError>
+    QSslSocketPrivate::ignoreErrorsList'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSslError
+    if isinstance(value, (list, tuple)):
+      value = QList[QSslError](value)
+    if not isinstance(value, QList[QSslError]):
+      raise TypeException('ignoreErrorsList', value, QList[QSslError])
+    #  writes the data member QList<QSslError>
+    #      QSslSocketPrivate::ignoreErrorsList
+    self.uglySide.call(
+        'ritual_set_17QSslSocketPrivate16ignoreErrorsList',
+        self._valueOf(value),
+    )
+
+  @verificationPeerName.SET
+  def _setVerificationPeerName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QSslSocketPrivate::verificationPeerName'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('verificationPeerName', value, str)
+    #  writes the data member QString QSslSocketPrivate::verificationPeerName
+    self.uglySide.call(
+        'ritual_set_17QSslSocketPrivate20verificationPeerName', value,
+    )
+
+  @allowRootCertOnDemandLoading.SET
+  def _setAllowRootCertOnDemandLoading(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSslSocketPrivate::allowRootCertOnDemandLoading'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('allowRootCertOnDemandLoading', value, bool)
+    #  writes the data member bool
+    #      QSslSocketPrivate::allowRootCertOnDemandLoading
+    self.uglySide.call(
+        'ritual_set_17QSslSocketPrivate28allowRootCertOnDemandLoading',
+        value,
+    )
+
+  @plainSocket.SET
+  def _setPlainSocket(self, value: QTcpSocket) -> None:
+    """
+    Writes Qt's data member 'QTcpSocket * QSslSocketPrivate::plainSocket'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QTcpSocket
+    if not isinstance(value, (QTcpSocket, NoneType)):
+      raise TypeException('plainSocket', value, QTcpSocket, NoneType)
+    #  writes the data member QTcpSocket * QSslSocketPrivate::plainSocket
+    self.uglySide.call(
+        'ritual_set_17QSslSocketPrivate11plainSocket',
+        self._addressOf(value),
+    )
+
+  @paused.SET
+  def _setPaused(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSslSocketPrivate::paused'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('paused', value, bool)
+    #  writes the data member bool QSslSocketPrivate::paused
+    self.uglySide.call('ritual_set_17QSslSocketPrivate6paused', value)
+
+  @flushTriggered.SET
+  def _setFlushTriggered(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSslSocketPrivate::flushTriggered'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('flushTriggered', value, bool)
+    #  writes the data member bool QSslSocketPrivate::flushTriggered
+    self.uglySide.call(
+        'ritual_set_17QSslSocketPrivate14flushTriggered', value,
+    )
 
   @overload(bool)
   def setPaused(self, p: bool) -> None:

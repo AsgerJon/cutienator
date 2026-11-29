@@ -112,3 +112,40 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QTextInlineObjectD1Ev(QTextInlineObject *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTextInlineObject::QTextInlineObject(const QTextInlineObject &other)
+extern "C" Q_DECL_EXPORT
+QTextInlineObject *ritual_ZN17QTextInlineObjectC1ERKS_(
+    const QTextInlineObject *other) {
+  return new QTextInlineObject(*other);
+}
+
+//  reads the data member int QTextInlineObject::itm
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QTextInlineObject3itm(QTextInlineObject *self) {
+  return self->itm;
+}
+
+//  writes the data member int QTextInlineObject::itm
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextInlineObject3itm(QTextInlineObject *self, int value) {
+  self->itm = value;
+}
+
+//  reads the data member QTextEngine * QTextInlineObject::eng
+extern "C" Q_DECL_EXPORT
+QTextEngine *ritual_get_17QTextInlineObject3eng(QTextInlineObject *self) {
+  return self->eng;
+}
+
+//  writes the data member QTextEngine * QTextInlineObject::eng
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextInlineObject3eng(
+    QTextInlineObject *self,
+    QTextEngine *value) {
+  self->eng = value;
+}

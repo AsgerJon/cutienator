@@ -16,7 +16,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -35,7 +37,10 @@ class QStyleOptionToolBox(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QQC2::QStyleOptionToolBox yet. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QQC2::QStyleOptionToolBox that Python can read are attributes, 4 in all:
+  'text', 'icon', 'position', 'selectedPosition'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -130,6 +135,15 @@ class QStyleOptionToolBox(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQC2::QStyleOptionToolBox, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  text = Field()
+  icon = Field()
+  position = Field()
+  selectedPosition = Field()
 
   #  Virtual Variables
 
@@ -137,9 +151,111 @@ class QStyleOptionToolBox(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @text.GET
+  def _getText(self) -> str:
+    """
+    Reads Qt's data member 'QString QQC2::QStyleOptionToolBox::text'.
+    """
+    #  reads the data member QString QQC2::QStyleOptionToolBox::text
+    return self.uglySide.call('ritual_get_4QQC219QStyleOptionToolBox4text')
+
+  @icon.GET
+  def _getIcon(self) -> QIcon:
+    """
+    Reads Qt's data member 'QIcon QQC2::QStyleOptionToolBox::icon' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQC2::QStyleOptionToolBox. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QIcon QQC2::QStyleOptionToolBox::icon
+    address = self.uglySide.call(
+        'ritual_get_4QQC219QStyleOptionToolBox4icon',
+    )
+    from ..QtGui import QIcon
+    return QIcon._cuteInside(address, self)
+
+  @position.GET
+  def _getPosition(self) -> TabPosition:
+    """
+    Reads Qt's data member 'QQC2::QStyleOptionToolBox::TabPosition
+    QQC2::QStyleOptionToolBox::position'.
+    """
+    #  reads the data member TabPosition QQC2::QStyleOptionToolBox::position
+    return QStyleOptionToolBox.TabPosition(self.uglySide.call(
+        'ritual_get_4QQC219QStyleOptionToolBox8position',
+    ))
+
+  @selectedPosition.GET
+  def _getSelectedPosition(self) -> SelectedPosition:
+    """
+    Reads Qt's data member 'QQC2::QStyleOptionToolBox::SelectedPosition
+    QQC2::QStyleOptionToolBox::selectedPosition'.
+    """
+    #  reads the data member SelectedPosition
+    #      QQC2::QStyleOptionToolBox::selectedPosition
+    return QStyleOptionToolBox.SelectedPosition(self.uglySide.call(
+        'ritual_get_4QQC219QStyleOptionToolBox16selectedPosition',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @text.SET
+  def _setText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQC2::QStyleOptionToolBox::text'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('text', value, str)
+    #  writes the data member QString QQC2::QStyleOptionToolBox::text
+    self.uglySide.call('ritual_set_4QQC219QStyleOptionToolBox4text', value)
+
+  @icon.SET
+  def _setIcon(self, value: QIcon) -> None:
+    """
+    Writes Qt's data member 'QIcon QQC2::QStyleOptionToolBox::icon'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QIcon
+    if not isinstance(value, QIcon):
+      raise TypeException('icon', value, QIcon)
+    #  writes the data member QIcon QQC2::QStyleOptionToolBox::icon
+    self.uglySide.call(
+        'ritual_set_4QQC219QStyleOptionToolBox4icon', self._valueOf(value),
+    )
+
+  @position.SET
+  def _setPosition(self, value: TabPosition) -> None:
+    """
+    Writes Qt's data member 'QQC2::QStyleOptionToolBox::TabPosition
+    QQC2::QStyleOptionToolBox::position'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyleOptionToolBox.TabPosition):
+      raise TypeException('position', value, QStyleOptionToolBox.TabPosition)
+    #  writes the data member TabPosition QQC2::QStyleOptionToolBox::position
+    self.uglySide.call(
+        'ritual_set_4QQC219QStyleOptionToolBox8position', value.value,
+    )
+
+  @selectedPosition.SET
+  def _setSelectedPosition(self, value: SelectedPosition) -> None:
+    """
+    Writes Qt's data member 'QQC2::QStyleOptionToolBox::SelectedPosition
+    QQC2::QStyleOptionToolBox::selectedPosition'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyleOptionToolBox.SelectedPosition):
+      raise TypeException(
+          'selectedPosition', value, QStyleOptionToolBox.SelectedPosition)
+    #  writes the data member SelectedPosition
+    #      QQC2::QStyleOptionToolBox::selectedPosition
+    self.uglySide.call(
+        'ritual_set_4QQC219QStyleOptionToolBox16selectedPosition',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -148,6 +264,18 @@ class QStyleOptionToolBox(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStyleOptionToolBox:
+    """
+    Gives a new QQC2::QStyleOptionToolBox made by Qt's copy constructor: a
+    C++ QQC2::QStyleOptionToolBox of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QStyleOptionToolBox(self)
+
+  def __deepcopy__(self, memo: dict) -> QStyleOptionToolBox:
+    """As '__copy__': C++ copies a QQC2::QStyleOptionToolBox whole."""
+    return QStyleOptionToolBox(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

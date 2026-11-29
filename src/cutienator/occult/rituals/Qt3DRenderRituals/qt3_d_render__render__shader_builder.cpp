@@ -236,3 +236,58 @@ void ritual_drop_Qt3DRender_Render_ShaderBuilder__std_vector_Qt3DRender_Render_S
     std::vector<Qt3DRender::Render::ShaderBuilderUpdate> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member GraphicsApiFilterData
+//      Qt3DRender::Render::ShaderBuilder::m_graphicsApi
+extern "C" Q_DECL_EXPORT
+Qt3DRender::GraphicsApiFilterData *ritual_get_10Qt3DRender6Render13ShaderBuilder13m_graphicsApi(
+    Qt3DRender::Render::ShaderBuilder *self) {
+  return &self->m_graphicsApi;
+}
+
+//  writes the data member GraphicsApiFilterData
+//      Qt3DRender::Render::ShaderBuilder::m_graphicsApi
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render13ShaderBuilder13m_graphicsApi(
+    Qt3DRender::Render::ShaderBuilder *self,
+    const Qt3DRender::GraphicsApiFilterData *value) {
+  self->m_graphicsApi = *value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::ShaderBuilder::m_shaderProgramId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render13ShaderBuilder17m_shaderProgramId(
+    Qt3DRender::Render::ShaderBuilder *self) {
+  return &self->m_shaderProgramId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::ShaderBuilder::m_shaderProgramId
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render13ShaderBuilder17m_shaderProgramId(
+    Qt3DRender::Render::ShaderBuilder *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_shaderProgramId = *value;
+}
+
+//  reads the data member QStringList
+//      Qt3DRender::Render::ShaderBuilder::m_enabledLayers
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_10Qt3DRender6Render13ShaderBuilder15m_enabledLayers(
+    Qt3DRender::Render::ShaderBuilder *self) {
+  return &self->m_enabledLayers;
+}
+
+//  writes the data member QStringList
+//      Qt3DRender::Render::ShaderBuilder::m_enabledLayers
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render13ShaderBuilder15m_enabledLayers(
+    Qt3DRender::Render::ShaderBuilder *self,
+    const QList<QString> *value) {
+  self->m_enabledLayers = *value;
+}

@@ -343,3 +343,38 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QQuickGradient__QGradientStops(QGradientStops *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QList<QQuickGradientStop *> QQuickGradient::m_stops
+extern "C" Q_DECL_EXPORT
+QList<QQuickGradientStop *> *ritual_get_14QQuickGradient7m_stops(
+    QQuickGradient *self) {
+  return &self->m_stops;
+}
+
+//  writes the data member QList<QQuickGradientStop *>
+//      QQuickGradient::m_stops
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickGradient7m_stops(
+    QQuickGradient *self,
+    const QList<QQuickGradientStop *> *value) {
+  self->m_stops = *value;
+}
+
+//  reads the data member Orientation QQuickGradient::m_orientation
+extern "C" Q_DECL_EXPORT
+QQuickGradient::Orientation ritual_get_14QQuickGradient13m_orientation(
+    QQuickGradient *self) {
+  return self->m_orientation;
+}
+
+//  writes the data member Orientation QQuickGradient::m_orientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickGradient13m_orientation(
+    QQuickGradient *self,
+    QQuickGradient::Orientation value) {
+  self->m_orientation = value;
+}

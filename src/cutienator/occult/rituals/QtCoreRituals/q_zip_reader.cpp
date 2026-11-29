@@ -105,3 +105,19 @@ void ritual_drop_QZipReader__QList_QZipReader_FileInfo(
     QList<QZipReader::FileInfo> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QZipReaderPrivate * QZipReader::d
+extern "C" Q_DECL_EXPORT
+QZipReaderPrivate *ritual_get_10QZipReader1d(QZipReader *self) {
+  return self->d;
+}
+
+//  writes the data member QZipReaderPrivate * QZipReader::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QZipReader1d(QZipReader *self, QZipReaderPrivate *value) {
+  self->d = value;
+}

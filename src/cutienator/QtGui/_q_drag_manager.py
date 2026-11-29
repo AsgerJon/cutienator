@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -50,7 +52,9 @@ class QDragManager(QObject):
   Every function of Qt's QDragManager that has a ritual and that Python can
   call so far, 7 names in all: 'metaObject', 'tr', 'self', 'drag',
   'setCurrentTarget', 'currentTarget', 'source'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QDragManager that Python
+  can read are attributes, 2 in all: 'm_currentDropTarget', 'm_platformDrag';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -171,12 +175,40 @@ class QDragManager(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDragManager, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_currentDropTarget = Field()
+  m_platformDrag = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_currentDropTarget.GET
+  def _getM_currentDropTarget(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject * QDragManager::m_currentDropTarget'.
+    """
+    #  reads the data member QObject * QDragManager::m_currentDropTarget
+    address = self.uglySide.call(
+        'ritual_get_12QDragManager19m_currentDropTarget',
+    )
+    return QObject._cuteAt(address)
+
+  @m_platformDrag.GET
+  def _getM_platformDrag(self) -> Optional[QPlatformDrag]:
+    """
+    Reads Qt's data member 'QPlatformDrag * QDragManager::m_platformDrag'.
+    """
+    #  reads the data member QPlatformDrag * QDragManager::m_platformDrag
+    address = self.uglySide.call('ritual_get_12QDragManager14m_platformDrag')
+    from . import QPlatformDrag
+    return QPlatformDrag._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -233,6 +265,34 @@ class QDragManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_currentDropTarget.SET
+  def _setM_currentDropTarget(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject * QDragManager::m_currentDropTarget'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('m_currentDropTarget', value, QObject, NoneType)
+    #  writes the data member QObject * QDragManager::m_currentDropTarget
+    self.uglySide.call(
+        'ritual_set_12QDragManager19m_currentDropTarget',
+        self._addressOf(value, 'QObject'),
+    )
+
+  @m_platformDrag.SET
+  def _setM_platformDrag(self, value: QPlatformDrag) -> None:
+    """
+    Writes Qt's data member 'QPlatformDrag * QDragManager::m_platformDrag'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPlatformDrag
+    if not isinstance(value, (QPlatformDrag, NoneType)):
+      raise TypeException('m_platformDrag', value, QPlatformDrag, NoneType)
+    #  writes the data member QPlatformDrag * QDragManager::m_platformDrag
+    self.uglySide.call(
+        'ritual_set_12QDragManager14m_platformDrag', self._addressOf(value),
+    )
 
   @overload(QObject)
   @overload(NoneType)

@@ -237,3 +237,62 @@ void ritual_ZN9QtWayland19XdgPopupIntegration21handleGeometryChangedEv(
 }
 
 #endif  // QT_CONFIG(wayland_compositor_quick)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(wayland_compositor_quick)
+
+//  reads the data member QWaylandQuickShellSurfaceItem *
+//      QtWayland::XdgPopupIntegration::m_item
+extern "C" Q_DECL_EXPORT
+QWaylandQuickShellSurfaceItem *ritual_get_9QtWayland19XdgPopupIntegration6m_item(
+    QtWayland::XdgPopupIntegration *self) {
+  return self->m_item;
+}
+
+//  writes the data member QWaylandQuickShellSurfaceItem *
+//      QtWayland::XdgPopupIntegration::m_item
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtWayland19XdgPopupIntegration6m_item(
+    QtWayland::XdgPopupIntegration *self,
+    QWaylandQuickShellSurfaceItem *value) {
+  self->m_item = value;
+}
+
+//  reads the data member QWaylandXdgSurface *
+//      QtWayland::XdgPopupIntegration::m_xdgSurface
+extern "C" Q_DECL_EXPORT
+QWaylandXdgSurface *ritual_get_9QtWayland19XdgPopupIntegration12m_xdgSurface(
+    QtWayland::XdgPopupIntegration *self) {
+  return self->m_xdgSurface;
+}
+
+//  writes the data member QWaylandXdgSurface *
+//      QtWayland::XdgPopupIntegration::m_xdgSurface
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtWayland19XdgPopupIntegration12m_xdgSurface(
+    QtWayland::XdgPopupIntegration *self,
+    QWaylandXdgSurface *value) {
+  self->m_xdgSurface = value;
+}
+
+//  reads the data member QWaylandXdgPopup *
+//      QtWayland::XdgPopupIntegration::m_popup
+extern "C" Q_DECL_EXPORT
+QWaylandXdgPopup *ritual_get_9QtWayland19XdgPopupIntegration7m_popup(
+    QtWayland::XdgPopupIntegration *self) {
+  return self->m_popup;
+}
+
+//  writes the data member QWaylandXdgPopup *
+//      QtWayland::XdgPopupIntegration::m_popup
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtWayland19XdgPopupIntegration7m_popup(
+    QtWayland::XdgPopupIntegration *self,
+    QWaylandXdgPopup *value) {
+  self->m_popup = value;
+}
+
+#endif  // QT_CONFIG(wayland_compositor_quick)

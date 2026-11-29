@@ -45,3 +45,21 @@ void ritual_drop_QJSManagedValuePrivate__QJSManagedValue(
     QJSManagedValue *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QJSManagedValuePrivate::QJSManagedValuePrivate()
+extern "C" Q_DECL_EXPORT
+QJSManagedValuePrivate *ritual_ZN22QJSManagedValuePrivateC1Ev() {
+  return new QJSManagedValuePrivate();
+}
+
+//  QJSManagedValuePrivate::QJSManagedValuePrivate(const
+//      QJSManagedValuePrivate &other)
+extern "C" Q_DECL_EXPORT
+QJSManagedValuePrivate *ritual_ZN22QJSManagedValuePrivateC1ERKS_(
+    const QJSManagedValuePrivate *other) {
+  return new QJSManagedValuePrivate(*other);
+}

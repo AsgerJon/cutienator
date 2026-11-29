@@ -46,6 +46,8 @@
     "ritual_ZN17QNearFieldManager10targetLostEP16QNearFieldTarget": [
       "nothing", "address", "address"
     ],
-    "ritual_take_QNearFieldManager": ["bool", "address", "chars", "address"]
+    "ritual_take_QNearFieldManager": ["bool", "address", "chars", "address"],
+    "ritual_get_17QNearFieldManager5d_ptr": ["address", "address"],
+    "ritual_set_17QNearFieldManager5d_ptr": ["nothing", "address", "address"]
   }
 }

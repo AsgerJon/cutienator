@@ -12,6 +12,14 @@
       "address", "address", "int"
     ],
     "ritual_ZNK14QObjectPrivate12SignalVector5countEv": ["int", "address"],
-    "ritual_ZN14QObjectPrivate12SignalVectorD1Ev": ["nothing", "address"]
+    "ritual_ZN14QObjectPrivate12SignalVectorD1Ev": ["nothing", "address"],
+    "ritual_ZN14QObjectPrivate12SignalVectorC1Ev": ["address"],
+    "ritual_ZN14QObjectPrivate12SignalVectorC1ERKS0_": ["address", "address"],
+    "ritual_get_14QObjectPrivate12SignalVector9allocated": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_14QObjectPrivate12SignalVector9allocated": [
+      "nothing", "address", "unsigned long long"
+    ]
   }
 }

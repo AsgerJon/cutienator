@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -42,7 +45,9 @@ class ArrayElementLessThan(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QV4::ArrayElementLessThan that has a ritual and that
   Python can call so far, 1 name in all: '__call__'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QV4::ArrayElementLessThan that Python can read are attributes, 2 in all:
+  'm_engine', 'm_comparefn'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,6 +92,13 @@ class ArrayElementLessThan(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::ArrayElementLessThan, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_engine = Field()
+  m_comparefn = Field()
 
   #  Virtual Variables
 
@@ -94,9 +106,51 @@ class ArrayElementLessThan(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_engine.GET
+  def _getM_engine(self) -> Optional[QV4.ExecutionEngine]:
+    """
+    Reads Qt's data member 'QV4::ExecutionEngine *
+    QV4::ArrayElementLessThan::m_engine'.
+    """
+    #  reads the data member ExecutionEngine *
+    #      QV4::ArrayElementLessThan::m_engine
+    address = self.uglySide.call(
+        'ritual_get_3QV420ArrayElementLessThan8m_engine',
+    )
+    return QV4.ExecutionEngine._cuteAt(address)
+
+  @m_comparefn.GET
+  def _getM_comparefn(self) -> QV4.Value:
+    """
+    Reads Qt's data member 'const QV4::Value &
+    QV4::ArrayElementLessThan::m_comparefn'.
+    """
+    #  reads the data member const Value &
+    #      QV4::ArrayElementLessThan::m_comparefn
+    address = self.uglySide.call(
+        'ritual_get_3QV420ArrayElementLessThan11m_comparefn',
+    )
+    return QV4.Value._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_engine.SET
+  def _setM_engine(self, value: QV4.ExecutionEngine) -> None:
+    """
+    Writes Qt's data member 'QV4::ExecutionEngine *
+    QV4::ArrayElementLessThan::m_engine'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.ExecutionEngine, NoneType)):
+      raise TypeException('m_engine', value, QV4.ExecutionEngine, NoneType)
+    #  writes the data member ExecutionEngine *
+    #      QV4::ArrayElementLessThan::m_engine
+    self.uglySide.call(
+        'ritual_set_3QV420ArrayElementLessThan8m_engine',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -105,6 +159,18 @@ class ArrayElementLessThan(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> ArrayElementLessThan:
+    """
+    Gives a new QV4::ArrayElementLessThan made by Qt's copy constructor: a
+    C++ QV4::ArrayElementLessThan of its own, which Python owns, holding what
+    this one holds.
+    """
+    return ArrayElementLessThan(self)
+
+  def __deepcopy__(self, memo: dict) -> ArrayElementLessThan:
+    """As '__copy__': C++ copies a QV4::ArrayElementLessThan whole."""
+    return ArrayElementLessThan(self)
 
   @overload(WAIT['QV4.Value'], WAIT['QV4.Value'])
   def __call__(self, v1: QV4.Value, v2: QV4.Value) -> bool:
@@ -168,6 +234,29 @@ class ArrayElementLessThan(CuteMixin, metaclass=MetaCute):
         'ritual_ZN3QV420ArrayElementLessThanC1EPNS_15ExecutionEngineERKNS_5'
         'ValueE',
         self._addressOf(engine), self._valueOf(comparefn),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ArrayElementLessThan) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::ArrayElementLessThan::ArrayElementLessThan(const
+    QV4::ArrayElementLessThan &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-arrayelementlessthan.html#ArrayElementLessThan
+
+    Parameters
+    ----------
+
+    other : ArrayElementLessThan
+      Passed on as a value: Qt reads the C++ QV4::ArrayElementLessThan, which
+      stays Python's own.
+    """
+    #  QV4::ArrayElementLessThan::ArrayElementLessThan(const
+    #      QV4::ArrayElementLessThan &other)
+    self._noteCreation(ArrayElementLessThan, lambda: Rituals.call(
+        'ritual_ZN3QV420ArrayElementLessThanC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

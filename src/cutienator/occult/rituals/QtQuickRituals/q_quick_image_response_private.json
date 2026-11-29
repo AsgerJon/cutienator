@@ -11,6 +11,7 @@
     ],
     "ritual_ZN26QQuickImageResponsePrivate11_q_finishedEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN26QQuickImageResponsePrivateC1Ev": ["address"]
   }
 }

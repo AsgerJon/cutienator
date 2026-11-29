@@ -116,3 +116,54 @@ void ritual_ZN25QQuickStackLayoutAttached13layoutChangedEv(
     QQuickStackLayoutAttached *self) {
   self->layoutChanged();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QQuickStackLayoutAttached::m_index
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QQuickStackLayoutAttached7m_index(
+    QQuickStackLayoutAttached *self) {
+  return self->m_index;
+}
+
+//  writes the data member int QQuickStackLayoutAttached::m_index
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickStackLayoutAttached7m_index(
+    QQuickStackLayoutAttached *self,
+    int value) {
+  self->m_index = value;
+}
+
+//  reads the data member bool QQuickStackLayoutAttached::m_isCurrentItem
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuickStackLayoutAttached15m_isCurrentItem(
+    QQuickStackLayoutAttached *self) {
+  return self->m_isCurrentItem;
+}
+
+//  writes the data member bool QQuickStackLayoutAttached::m_isCurrentItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickStackLayoutAttached15m_isCurrentItem(
+    QQuickStackLayoutAttached *self,
+    bool value) {
+  self->m_isCurrentItem = value;
+}
+
+//  reads the data member QQuickStackLayout *
+//      QQuickStackLayoutAttached::m_layout
+extern "C" Q_DECL_EXPORT
+QQuickStackLayout *ritual_get_25QQuickStackLayoutAttached8m_layout(
+    QQuickStackLayoutAttached *self) {
+  return self->m_layout;
+}
+
+//  writes the data member QQuickStackLayout *
+//      QQuickStackLayoutAttached::m_layout
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickStackLayoutAttached8m_layout(
+    QQuickStackLayoutAttached *self,
+    QQuickStackLayout *value) {
+  self->m_layout = value;
+}

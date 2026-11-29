@@ -5,6 +5,52 @@
     ".h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN31QWebEngineProfileBuilderPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN31QWebEngineProfileBuilderPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN31QWebEngineProfileBuilderPrivateC1Ev": ["address"],
+    "ritual_ZN31QWebEngineProfileBuilderPrivateC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_31QWebEngineProfileBuilderPrivate10m_dataPath": [
+      "text", "address"
+    ],
+    "ritual_set_31QWebEngineProfileBuilderPrivate10m_dataPath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_31QWebEngineProfileBuilderPrivate11m_cachePath": [
+      "text", "address"
+    ],
+    "ritual_set_31QWebEngineProfileBuilderPrivate11m_cachePath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_31QWebEngineProfileBuilderPrivate15m_httpCacheType": [
+      "int", "address"
+    ],
+    "ritual_set_31QWebEngineProfileBuilderPrivate15m_httpCacheType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_31QWebEngineProfileBuilderPrivate25m_persistentCookiesPolicy": [
+      "int", "address"
+    ],
+    "ritual_set_31QWebEngineProfileBuilderPrivate25m_persistentCookiesPolicy": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_31QWebEngineProfileBuilderPrivate18m_httpCacheMaxSize": [
+      "int", "address"
+    ],
+    "ritual_set_31QWebEngineProfileBuilderPrivate18m_httpCacheMaxSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_31QWebEngineProfileBuilderPrivate28m_persistentPermissionPolicy": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_31QWebEngineProfileBuilderPrivate28m_persistentPermissionPolicy": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_31QWebEngineProfileBuilderPrivate31m_additionalTrustedCertificates": [
+      "address", "address"
+    ],
+    "ritual_set_31QWebEngineProfileBuilderPrivate31m_additionalTrustedCertificates": [
+      "nothing", "address", "address"
+    ]
   }
 }

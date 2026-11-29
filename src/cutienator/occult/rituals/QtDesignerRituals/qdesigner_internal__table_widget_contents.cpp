@@ -102,3 +102,83 @@ void ritual_ZN18qdesigner_internal19TableWidgetContentsD1Ev(
     qdesigner_internal::TableWidgetContents *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  qdesigner_internal::TableWidgetContents::TableWidgetContents(const
+//      qdesigner_internal::TableWidgetContents &other)
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::TableWidgetContents *ritual_ZN18qdesigner_internal19TableWidgetContentsC1ERKS0_(
+    const qdesigner_internal::TableWidgetContents *other) {
+  return new qdesigner_internal::TableWidgetContents(*other);
+}
+
+//  reads the data member int
+//      qdesigner_internal::TableWidgetContents::m_columnCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_18qdesigner_internal19TableWidgetContents13m_columnCount(
+    qdesigner_internal::TableWidgetContents *self) {
+  return self->m_columnCount;
+}
+
+//  writes the data member int
+//      qdesigner_internal::TableWidgetContents::m_columnCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal19TableWidgetContents13m_columnCount(
+    qdesigner_internal::TableWidgetContents *self,
+    int value) {
+  self->m_columnCount = value;
+}
+
+//  reads the data member int
+//      qdesigner_internal::TableWidgetContents::m_rowCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_18qdesigner_internal19TableWidgetContents10m_rowCount(
+    qdesigner_internal::TableWidgetContents *self) {
+  return self->m_rowCount;
+}
+
+//  writes the data member int
+//      qdesigner_internal::TableWidgetContents::m_rowCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal19TableWidgetContents10m_rowCount(
+    qdesigner_internal::TableWidgetContents *self,
+    int value) {
+  self->m_rowCount = value;
+}
+
+//  reads the data member ListContents
+//      qdesigner_internal::TableWidgetContents::m_horizontalHeader
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::ListContents *ritual_get_18qdesigner_internal19TableWidgetContents18m_horizontalHeader(
+    qdesigner_internal::TableWidgetContents *self) {
+  return &self->m_horizontalHeader;
+}
+
+//  writes the data member ListContents
+//      qdesigner_internal::TableWidgetContents::m_horizontalHeader
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal19TableWidgetContents18m_horizontalHeader(
+    qdesigner_internal::TableWidgetContents *self,
+    const qdesigner_internal::ListContents *value) {
+  self->m_horizontalHeader = *value;
+}
+
+//  reads the data member ListContents
+//      qdesigner_internal::TableWidgetContents::m_verticalHeader
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::ListContents *ritual_get_18qdesigner_internal19TableWidgetContents16m_verticalHeader(
+    qdesigner_internal::TableWidgetContents *self) {
+  return &self->m_verticalHeader;
+}
+
+//  writes the data member ListContents
+//      qdesigner_internal::TableWidgetContents::m_verticalHeader
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal19TableWidgetContents16m_verticalHeader(
+    qdesigner_internal::TableWidgetContents *self,
+    const qdesigner_internal::ListContents *value) {
+  self->m_verticalHeader = *value;
+}

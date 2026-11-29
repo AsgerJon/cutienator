@@ -38,3 +38,106 @@ void ritual_ZN8Qt3DCore25BoundingVolumeComputeDataD1Ev(
     Qt3DCore::BoundingVolumeComputeData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DCore::BoundingVolumeComputeData::BoundingVolumeComputeData()
+extern "C" Q_DECL_EXPORT
+Qt3DCore::BoundingVolumeComputeData *ritual_ZN8Qt3DCore25BoundingVolumeComputeDataC1Ev() {
+  return new Qt3DCore::BoundingVolumeComputeData();
+}
+
+//  Qt3DCore::BoundingVolumeComputeData::BoundingVolumeComputeData(const
+//      Qt3DCore::BoundingVolumeComputeData &other)
+extern "C" Q_DECL_EXPORT
+Qt3DCore::BoundingVolumeComputeData *ritual_ZN8Qt3DCore25BoundingVolumeComputeDataC1ERKS0_(
+    const Qt3DCore::BoundingVolumeComputeData *other) {
+  return new Qt3DCore::BoundingVolumeComputeData(*other);
+}
+
+//  reads the data member QEntity *
+//      Qt3DCore::BoundingVolumeComputeData::entity
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QEntity *ritual_get_8Qt3DCore25BoundingVolumeComputeData6entity(
+    Qt3DCore::BoundingVolumeComputeData *self) {
+  return self->entity;
+}
+
+//  writes the data member QEntity *
+//      Qt3DCore::BoundingVolumeComputeData::entity
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore25BoundingVolumeComputeData6entity(
+    Qt3DCore::BoundingVolumeComputeData *self,
+    Qt3DCore::QEntity *value) {
+  self->entity = value;
+}
+
+//  reads the data member QBoundingVolume *
+//      Qt3DCore::BoundingVolumeComputeData::provider
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QBoundingVolume *ritual_get_8Qt3DCore25BoundingVolumeComputeData8provider(
+    Qt3DCore::BoundingVolumeComputeData *self) {
+  return self->provider;
+}
+
+//  writes the data member QBoundingVolume *
+//      Qt3DCore::BoundingVolumeComputeData::provider
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore25BoundingVolumeComputeData8provider(
+    Qt3DCore::BoundingVolumeComputeData *self,
+    Qt3DCore::QBoundingVolume *value) {
+  self->provider = value;
+}
+
+//  reads the data member QAttribute *
+//      Qt3DCore::BoundingVolumeComputeData::positionAttribute
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAttribute *ritual_get_8Qt3DCore25BoundingVolumeComputeData17positionAttribute(
+    Qt3DCore::BoundingVolumeComputeData *self) {
+  return self->positionAttribute;
+}
+
+//  writes the data member QAttribute *
+//      Qt3DCore::BoundingVolumeComputeData::positionAttribute
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore25BoundingVolumeComputeData17positionAttribute(
+    Qt3DCore::BoundingVolumeComputeData *self,
+    Qt3DCore::QAttribute *value) {
+  self->positionAttribute = value;
+}
+
+//  reads the data member QAttribute *
+//      Qt3DCore::BoundingVolumeComputeData::indexAttribute
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAttribute *ritual_get_8Qt3DCore25BoundingVolumeComputeData14indexAttribute(
+    Qt3DCore::BoundingVolumeComputeData *self) {
+  return self->indexAttribute;
+}
+
+//  writes the data member QAttribute *
+//      Qt3DCore::BoundingVolumeComputeData::indexAttribute
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore25BoundingVolumeComputeData14indexAttribute(
+    Qt3DCore::BoundingVolumeComputeData *self,
+    Qt3DCore::QAttribute *value) {
+  self->indexAttribute = value;
+}
+
+//  reads the data member int
+//      Qt3DCore::BoundingVolumeComputeData::vertexCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_8Qt3DCore25BoundingVolumeComputeData11vertexCount(
+    Qt3DCore::BoundingVolumeComputeData *self) {
+  return self->vertexCount;
+}
+
+//  writes the data member int
+//      Qt3DCore::BoundingVolumeComputeData::vertexCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore25BoundingVolumeComputeData11vertexCount(
+    Qt3DCore::BoundingVolumeComputeData *self,
+    int value) {
+  self->vertexCount = value;
+}

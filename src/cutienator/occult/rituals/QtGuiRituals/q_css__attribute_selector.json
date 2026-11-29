@@ -5,6 +5,31 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN4QCss17AttributeSelectorD1Ev": ["nothing", "address"]
+    "ritual_ZN4QCss17AttributeSelectorD1Ev": ["nothing", "address"],
+    "ritual_ZN4QCss17AttributeSelectorC1Ev": ["address"],
+    "ritual_ZN4QCss17AttributeSelectorC1ERKS0_": ["address", "address"],
+    "ritual_get_4QCss17AttributeSelector4name": ["text", "address"],
+    "ritual_set_4QCss17AttributeSelector4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_4QCss17AttributeSelector5value": ["text", "address"],
+    "ritual_set_4QCss17AttributeSelector5value": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_4QCss17AttributeSelector19valueMatchCriterium": [
+      "int", "address"
+    ],
+    "ritual_set_4QCss17AttributeSelector19valueMatchCriterium": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QCss__AttributeSelector": ["address"],
+    "ritual_list_add_QCss__AttributeSelector": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QCss__AttributeSelector": ["long long", "address"],
+    "ritual_list_at_QCss__AttributeSelector": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QCss__AttributeSelector": ["nothing", "address"]
   }
 }

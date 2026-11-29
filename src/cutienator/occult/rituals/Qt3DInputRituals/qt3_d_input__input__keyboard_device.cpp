@@ -528,3 +528,77 @@ bool ritual_own_ZNK9Qt3DInput5Input14KeyboardDevice15isButtonPressedEi(
   return self->Qt3DInput::Input::KeyboardDevice::isButtonPressed(
       buttonIdentifier);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member InputHandler *
+//      Qt3DInput::Input::KeyboardDevice::m_inputHandler
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::InputHandler *ritual_get_9Qt3DInput5Input14KeyboardDevice14m_inputHandler(
+    Qt3DInput::Input::KeyboardDevice *self) {
+  return self->m_inputHandler;
+}
+
+//  writes the data member InputHandler *
+//      Qt3DInput::Input::KeyboardDevice::m_inputHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input14KeyboardDevice14m_inputHandler(
+    Qt3DInput::Input::KeyboardDevice *self,
+    Qt3DInput::Input::InputHandler *value) {
+  self->m_inputHandler = value;
+}
+
+//  reads the data member QList<Qt3DCore::QNodeId>
+//      Qt3DInput::Input::KeyboardDevice::m_keyboardInputs
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_9Qt3DInput5Input14KeyboardDevice16m_keyboardInputs(
+    Qt3DInput::Input::KeyboardDevice *self) {
+  return &self->m_keyboardInputs;
+}
+
+//  writes the data member QList<Qt3DCore::QNodeId>
+//      Qt3DInput::Input::KeyboardDevice::m_keyboardInputs
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input14KeyboardDevice16m_keyboardInputs(
+    Qt3DInput::Input::KeyboardDevice *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_keyboardInputs = *value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DInput::Input::KeyboardDevice::m_lastRequester
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_9Qt3DInput5Input14KeyboardDevice15m_lastRequester(
+    Qt3DInput::Input::KeyboardDevice *self) {
+  return &self->m_lastRequester;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DInput::Input::KeyboardDevice::m_lastRequester
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input14KeyboardDevice15m_lastRequester(
+    Qt3DInput::Input::KeyboardDevice *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_lastRequester = *value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DInput::Input::KeyboardDevice::m_currentFocusItem
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_9Qt3DInput5Input14KeyboardDevice18m_currentFocusItem(
+    Qt3DInput::Input::KeyboardDevice *self) {
+  return &self->m_currentFocusItem;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DInput::Input::KeyboardDevice::m_currentFocusItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input14KeyboardDevice18m_currentFocusItem(
+    Qt3DInput::Input::KeyboardDevice *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_currentFocusItem = *value;
+}

@@ -168,3 +168,122 @@ qintptr ritual_own_ZNK10Qt3DRender17MeshLoaderFunctor2idEv(
     const Qt3DRender::MeshLoaderFunctor *self) {
   return self->Qt3DRender::MeshLoaderFunctor::id();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::MeshLoaderFunctor::m_mesh
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender17MeshLoaderFunctor6m_mesh(
+    Qt3DRender::MeshLoaderFunctor *self) {
+  return &self->m_mesh;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::MeshLoaderFunctor::m_mesh
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17MeshLoaderFunctor6m_mesh(
+    Qt3DRender::MeshLoaderFunctor *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_mesh = *value;
+}
+
+//  reads the data member QUrl Qt3DRender::MeshLoaderFunctor::m_sourcePath
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_10Qt3DRender17MeshLoaderFunctor12m_sourcePath(
+    Qt3DRender::MeshLoaderFunctor *self) {
+  return &self->m_sourcePath;
+}
+
+//  writes the data member QUrl Qt3DRender::MeshLoaderFunctor::m_sourcePath
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17MeshLoaderFunctor12m_sourcePath(
+    Qt3DRender::MeshLoaderFunctor *self,
+    const QUrl *value) {
+  self->m_sourcePath = *value;
+}
+
+//  reads the data member QString Qt3DRender::MeshLoaderFunctor::m_meshName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_10Qt3DRender17MeshLoaderFunctor10m_meshName(
+    Qt3DRender::MeshLoaderFunctor *self) {
+  return new QString(self->m_meshName);
+}
+
+//  writes the data member QString Qt3DRender::MeshLoaderFunctor::m_meshName
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17MeshLoaderFunctor10m_meshName(
+    Qt3DRender::MeshLoaderFunctor *self,
+    const QString *value) {
+  self->m_meshName = *value;
+}
+
+//  reads the data member QByteArray
+//      Qt3DRender::MeshLoaderFunctor::m_sourceData
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_10Qt3DRender17MeshLoaderFunctor12m_sourceData(
+    Qt3DRender::MeshLoaderFunctor *self) {
+  return &self->m_sourceData;
+}
+
+//  writes the data member QByteArray
+//      Qt3DRender::MeshLoaderFunctor::m_sourceData
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17MeshLoaderFunctor12m_sourceData(
+    Qt3DRender::MeshLoaderFunctor *self,
+    const QByteArray *value) {
+  self->m_sourceData = *value;
+}
+
+//  reads the data member Render::NodeManagers *
+//      Qt3DRender::MeshLoaderFunctor::m_nodeManagers
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::NodeManagers *ritual_get_10Qt3DRender17MeshLoaderFunctor14m_nodeManagers(
+    Qt3DRender::MeshLoaderFunctor *self) {
+  return self->m_nodeManagers;
+}
+
+//  writes the data member Render::NodeManagers *
+//      Qt3DRender::MeshLoaderFunctor::m_nodeManagers
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17MeshLoaderFunctor14m_nodeManagers(
+    Qt3DRender::MeshLoaderFunctor *self,
+    Qt3DRender::Render::NodeManagers *value) {
+  self->m_nodeManagers = value;
+}
+
+//  reads the data member Qt3DCore::QDownloadHelperService *
+//      Qt3DRender::MeshLoaderFunctor::m_downloaderService
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QDownloadHelperService *ritual_get_10Qt3DRender17MeshLoaderFunctor19m_downloaderService(
+    Qt3DRender::MeshLoaderFunctor *self) {
+  return self->m_downloaderService;
+}
+
+//  writes the data member Qt3DCore::QDownloadHelperService *
+//      Qt3DRender::MeshLoaderFunctor::m_downloaderService
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17MeshLoaderFunctor19m_downloaderService(
+    Qt3DRender::MeshLoaderFunctor *self,
+    Qt3DCore::QDownloadHelperService *value) {
+  self->m_downloaderService = value;
+}
+
+//  reads the data member QMesh::Status
+//      Qt3DRender::MeshLoaderFunctor::m_status
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QMesh::Status ritual_get_10Qt3DRender17MeshLoaderFunctor8m_status(
+    Qt3DRender::MeshLoaderFunctor *self) {
+  return self->m_status;
+}
+
+//  writes the data member QMesh::Status
+//      Qt3DRender::MeshLoaderFunctor::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17MeshLoaderFunctor8m_status(
+    Qt3DRender::MeshLoaderFunctor *self,
+    Qt3DRender::QMesh::Status value) {
+  self->m_status = value;
+}

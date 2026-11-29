@@ -41,6 +41,12 @@
     ],
     "ritual_own_ZN27QQStyleKitDelegateContainer14geometryChangeERK6QRectFS2_": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_27QQStyleKitDelegateContainer18m_inGeometryChange": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQStyleKitDelegateContainer18m_inGeometryChange": [
+      "nothing", "address", "bool"
     ]
   }
 }

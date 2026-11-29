@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -41,7 +42,7 @@ class QConicalGradient(QGradient):
 
   Every function of Qt's QConicalGradient that has a ritual and that Python
   can call so far, 4 names in all: 'center', 'setCenter', 'angle',
-  'setAngle'. It can be made from Python, in 3 ways; see '__init__'.
+  'setAngle'. It can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -185,6 +186,18 @@ class QConicalGradient(QGradient):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QConicalGradient:
+    """
+    Gives a new QConicalGradient made by Qt's copy constructor: a C++
+    QConicalGradient of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QConicalGradient(self)
+
+  def __deepcopy__(self, memo: dict) -> QConicalGradient:
+    """As '__copy__': C++ copies a QConicalGradient whole."""
+    return QConicalGradient(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,6 +267,27 @@ class QConicalGradient(QGradient):
     #      startAngle)
     self._noteCreation(QConicalGradient, lambda: Rituals.call(
         'ritual_ZN16QConicalGradientC1Eddd', cx, cy, startAngle,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QConicalGradient) -> None:
+    """
+    Notes what was given, for Qt's 'QConicalGradient::QConicalGradient(const
+    QConicalGradient &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qconicalgradient.html#QConicalGradient
+
+    Parameters
+    ----------
+
+    other : QConicalGradient
+      Passed on as a value: Qt reads the C++ QConicalGradient, which stays
+      Python's own.
+    """
+    #  QConicalGradient::QConicalGradient(const QConicalGradient &other)
+    self._noteCreation(QConicalGradient, lambda: Rituals.call(
+        'ritual_ZN16QConicalGradientC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

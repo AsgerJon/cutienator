@@ -599,3 +599,67 @@ void ritual_own_ZN19QLineEditIconButton10paintEventEP11QPaintEvent(
 #endif  // QT_CONFIG(toolbutton)
 #endif  // QT_CONFIG(lineedit)
 #endif  // QT_CONFIG(lineedit)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(lineedit)
+#if QT_CONFIG(lineedit)
+#if QT_CONFIG(toolbutton)
+
+//  reads the data member qreal QLineEditIconButton::m_opacity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QLineEditIconButton9m_opacity(QLineEditIconButton *self) {
+  return self->m_opacity;
+}
+
+//  writes the data member qreal QLineEditIconButton::m_opacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QLineEditIconButton9m_opacity(
+    QLineEditIconButton *self,
+    qreal value) {
+  self->m_opacity = value;
+}
+
+#if QT_CONFIG(animation)
+//  reads the data member bool QLineEditIconButton::m_hideWithText
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QLineEditIconButton14m_hideWithText(
+    QLineEditIconButton *self) {
+  return self->m_hideWithText;
+}
+#endif  // QT_CONFIG(animation)
+
+#if QT_CONFIG(animation)
+//  writes the data member bool QLineEditIconButton::m_hideWithText
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QLineEditIconButton14m_hideWithText(
+    QLineEditIconButton *self,
+    bool value) {
+  self->m_hideWithText = value;
+}
+#endif  // QT_CONFIG(animation)
+
+#if QT_CONFIG(animation)
+//  reads the data member bool QLineEditIconButton::m_fadingOut
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QLineEditIconButton11m_fadingOut(
+    QLineEditIconButton *self) {
+  return self->m_fadingOut;
+}
+#endif  // QT_CONFIG(animation)
+
+#if QT_CONFIG(animation)
+//  writes the data member bool QLineEditIconButton::m_fadingOut
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QLineEditIconButton11m_fadingOut(
+    QLineEditIconButton *self,
+    bool value) {
+  self->m_fadingOut = value;
+}
+#endif  // QT_CONFIG(animation)
+
+#endif  // QT_CONFIG(toolbutton)
+#endif  // QT_CONFIG(lineedit)
+#endif  // QT_CONFIG(lineedit)

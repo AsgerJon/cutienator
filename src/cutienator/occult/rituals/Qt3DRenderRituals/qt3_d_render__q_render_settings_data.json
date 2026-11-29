@@ -5,6 +5,46 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN10Qt3DRender19QRenderSettingsDataD1Ev": ["nothing", "address"]
+    "ritual_ZN10Qt3DRender19QRenderSettingsDataD1Ev": ["nothing", "address"],
+    "ritual_ZN10Qt3DRender19QRenderSettingsDataC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender19QRenderSettingsDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender19QRenderSettingsData18activeFrameGraphId": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender19QRenderSettingsData18activeFrameGraphId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender19QRenderSettingsData12renderPolicy": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender19QRenderSettingsData12renderPolicy": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender19QRenderSettingsData10pickMethod": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender19QRenderSettingsData10pickMethod": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender19QRenderSettingsData14pickResultMode": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender19QRenderSettingsData14pickResultMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender19QRenderSettingsData26faceOrientationPickingMode": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender19QRenderSettingsData26faceOrientationPickingMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender19QRenderSettingsData23pickWorldSpaceTolerance": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DRender19QRenderSettingsData23pickWorldSpaceTolerance": [
+      "nothing", "address", "float"
+    ]
   }
 }

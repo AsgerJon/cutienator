@@ -30,6 +30,11 @@
     "ritual_ZNK3QV417ScopedPropertyKeyneERKS0_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN3QV417ScopedPropertyKeyD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV417ScopedPropertyKeyD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV417ScopedPropertyKeyC1ERKS0_": ["address", "address"],
+    "ritual_get_3QV417ScopedPropertyKey3ptr": ["address", "address"],
+    "ritual_set_3QV417ScopedPropertyKey3ptr": [
+      "nothing", "address", "address"
+    ]
   }
 }

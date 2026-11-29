@@ -267,3 +267,43 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QMqttControlPacketD1Ev(QMqttControlPacket *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QMqttControlPacket::QMqttControlPacket(const QMqttControlPacket &other)
+extern "C" Q_DECL_EXPORT
+QMqttControlPacket *ritual_ZN18QMqttControlPacketC1ERKS_(
+    const QMqttControlPacket *other) {
+  return new QMqttControlPacket(*other);
+}
+
+//  reads the data member quint8 QMqttControlPacket::m_header
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_18QMqttControlPacket8m_header(QMqttControlPacket *self) {
+  return self->m_header;
+}
+
+//  writes the data member quint8 QMqttControlPacket::m_header
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QMqttControlPacket8m_header(
+    QMqttControlPacket *self,
+    quint8 value) {
+  self->m_header = value;
+}
+
+//  reads the data member QByteArray QMqttControlPacket::m_payload
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_18QMqttControlPacket9m_payload(
+    QMqttControlPacket *self) {
+  return &self->m_payload;
+}
+
+//  writes the data member QByteArray QMqttControlPacket::m_payload
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QMqttControlPacket9m_payload(
+    QMqttControlPacket *self,
+    const QByteArray *value) {
+  self->m_payload = *value;
+}

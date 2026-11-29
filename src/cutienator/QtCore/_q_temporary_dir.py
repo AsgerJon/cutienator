@@ -38,6 +38,8 @@ class QTemporaryDir(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QTemporaryDir::~QTemporaryDir()': the destructor: Python never
     removes a C++ QTemporaryDir.
+  - Qt's 'reads the data member QTemporaryDirPrivate * QTemporaryDir::d_ptr':
+    gives 'QTemporaryDirPrivate', which has no cute class yet.
 
   What has no ritual
   ------------------

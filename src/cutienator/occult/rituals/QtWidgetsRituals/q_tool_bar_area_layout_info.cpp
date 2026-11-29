@@ -613,3 +613,100 @@ void ritual_drop_QToolBarAreaLayoutInfo__QList_int(QList<int> *self) {
 
 #endif  // QT_CONFIG(toolbar)
 #endif  // QT_CONFIG(toolbar)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(toolbar)
+#if QT_CONFIG(toolbar)
+
+//  QToolBarAreaLayoutInfo::QToolBarAreaLayoutInfo(const
+//      QToolBarAreaLayoutInfo &other)
+extern "C" Q_DECL_EXPORT
+QToolBarAreaLayoutInfo *ritual_ZN22QToolBarAreaLayoutInfoC1ERKS_(
+    const QToolBarAreaLayoutInfo *other) {
+  return new QToolBarAreaLayoutInfo(*other);
+}
+
+//  reads the data member QList<QToolBarAreaLayoutLine>
+//      QToolBarAreaLayoutInfo::lines
+extern "C" Q_DECL_EXPORT
+QList<QToolBarAreaLayoutLine> *ritual_get_22QToolBarAreaLayoutInfo5lines(
+    QToolBarAreaLayoutInfo *self) {
+  return &self->lines;
+}
+
+//  writes the data member QList<QToolBarAreaLayoutLine>
+//      QToolBarAreaLayoutInfo::lines
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QToolBarAreaLayoutInfo5lines(
+    QToolBarAreaLayoutInfo *self,
+    const QList<QToolBarAreaLayoutLine> *value) {
+  self->lines = *value;
+}
+
+//  reads the data member QRect QToolBarAreaLayoutInfo::rect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_22QToolBarAreaLayoutInfo4rect(
+    QToolBarAreaLayoutInfo *self) {
+  return &self->rect;
+}
+
+//  writes the data member QRect QToolBarAreaLayoutInfo::rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QToolBarAreaLayoutInfo4rect(
+    QToolBarAreaLayoutInfo *self,
+    const QRect *value) {
+  self->rect = *value;
+}
+
+//  reads the data member Qt::Orientation QToolBarAreaLayoutInfo::o
+extern "C" Q_DECL_EXPORT
+Qt::Orientation ritual_get_22QToolBarAreaLayoutInfo1o(
+    QToolBarAreaLayoutInfo *self) {
+  return self->o;
+}
+
+//  writes the data member Qt::Orientation QToolBarAreaLayoutInfo::o
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QToolBarAreaLayoutInfo1o(
+    QToolBarAreaLayoutInfo *self,
+    Qt::Orientation value) {
+  self->o = value;
+}
+
+//  reads the data member QInternal::DockPosition
+//      QToolBarAreaLayoutInfo::dockPos
+extern "C" Q_DECL_EXPORT
+QInternal::DockPosition ritual_get_22QToolBarAreaLayoutInfo7dockPos(
+    QToolBarAreaLayoutInfo *self) {
+  return self->dockPos;
+}
+
+//  writes the data member QInternal::DockPosition
+//      QToolBarAreaLayoutInfo::dockPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QToolBarAreaLayoutInfo7dockPos(
+    QToolBarAreaLayoutInfo *self,
+    QInternal::DockPosition value) {
+  self->dockPos = value;
+}
+
+//  reads the data member bool QToolBarAreaLayoutInfo::dirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QToolBarAreaLayoutInfo5dirty(
+    QToolBarAreaLayoutInfo *self) {
+  return self->dirty;
+}
+
+//  writes the data member bool QToolBarAreaLayoutInfo::dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QToolBarAreaLayoutInfo5dirty(
+    QToolBarAreaLayoutInfo *self,
+    bool value) {
+  self->dirty = value;
+}
+
+#endif  // QT_CONFIG(toolbar)
+#endif  // QT_CONFIG(toolbar)

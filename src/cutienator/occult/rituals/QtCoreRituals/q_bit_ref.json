@@ -9,6 +9,10 @@
     "ritual_ZNK7QBitRefntEv": ["bool", "address"],
     "ritual_ZN7QBitRefaSERKS_": ["address", "address", "address"],
     "ritual_ZN7QBitRefaSEb": ["address", "address", "bool"],
-    "ritual_ZN7QBitRefD1Ev": ["nothing", "address"]
+    "ritual_ZN7QBitRefD1Ev": ["nothing", "address"],
+    "ritual_ZN7QBitRefC1ERKS_": ["address", "address"],
+    "ritual_get_7QBitRef1a": ["address", "address"],
+    "ritual_get_7QBitRef1i": ["long long", "address"],
+    "ritual_set_7QBitRef1i": ["nothing", "address", "long long"]
   }
 }

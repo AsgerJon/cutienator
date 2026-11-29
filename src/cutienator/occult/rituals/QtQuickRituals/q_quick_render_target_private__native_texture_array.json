@@ -7,6 +7,54 @@
   "sigils": {
     "ritual_ZN25QQuickRenderTargetPrivate18NativeTextureArrayD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN25QQuickRenderTargetPrivate18NativeTextureArrayC1Ev": [
+      "address"
+    ],
+    "ritual_ZN25QQuickRenderTargetPrivate18NativeTextureArrayC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_25QQuickRenderTargetPrivate18NativeTextureArray6object": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_25QQuickRenderTargetPrivate18NativeTextureArray6object": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_25QQuickRenderTargetPrivate18NativeTextureArray13layoutOrState": [
+      "int", "address"
+    ],
+    "ritual_set_25QQuickRenderTargetPrivate18NativeTextureArray13layoutOrState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QQuickRenderTargetPrivate18NativeTextureArray9arraySize": [
+      "int", "address"
+    ],
+    "ritual_set_25QQuickRenderTargetPrivate18NativeTextureArray9arraySize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QQuickRenderTargetPrivate18NativeTextureArray9rhiFormat": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_25QQuickRenderTargetPrivate18NativeTextureArray9rhiFormat": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_25QQuickRenderTargetPrivate18NativeTextureArray14rhiFormatFlags": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_25QQuickRenderTargetPrivate18NativeTextureArray14rhiFormatFlags": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_25QQuickRenderTargetPrivate18NativeTextureArray13rhiViewFormat": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_25QQuickRenderTargetPrivate18NativeTextureArray13rhiViewFormat": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_25QQuickRenderTargetPrivate18NativeTextureArray18rhiViewFormatFlags": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_25QQuickRenderTargetPrivate18NativeTextureArray18rhiViewFormatFlags": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

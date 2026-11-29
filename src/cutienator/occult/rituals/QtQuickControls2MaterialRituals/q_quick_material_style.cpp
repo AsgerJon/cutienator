@@ -1024,3 +1024,307 @@ void ritual_own_ZN19QQuickMaterialStyle20attachedParentChangeEP32QQuickAttachedP
       newParent,
       oldParent);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQuickMaterialStyle::m_explicitTheme
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickMaterialStyle15m_explicitTheme(
+    QQuickMaterialStyle *self) {
+  return self->m_explicitTheme;
+}
+
+//  writes the data member bool QQuickMaterialStyle::m_explicitTheme
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickMaterialStyle15m_explicitTheme(
+    QQuickMaterialStyle *self,
+    bool value) {
+  self->m_explicitTheme = value;
+}
+
+//  reads the data member bool QQuickMaterialStyle::m_explicitPrimary
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickMaterialStyle17m_explicitPrimary(
+    QQuickMaterialStyle *self) {
+  return self->m_explicitPrimary;
+}
+
+//  writes the data member bool QQuickMaterialStyle::m_explicitPrimary
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickMaterialStyle17m_explicitPrimary(
+    QQuickMaterialStyle *self,
+    bool value) {
+  self->m_explicitPrimary = value;
+}
+
+//  reads the data member bool QQuickMaterialStyle::m_explicitAccent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickMaterialStyle16m_explicitAccent(
+    QQuickMaterialStyle *self) {
+  return self->m_explicitAccent;
+}
+
+//  writes the data member bool QQuickMaterialStyle::m_explicitAccent
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickMaterialStyle16m_explicitAccent(
+    QQuickMaterialStyle *self,
+    bool value) {
+  self->m_explicitAccent = value;
+}
+
+//  reads the data member bool QQuickMaterialStyle::m_explicitForeground
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickMaterialStyle20m_explicitForeground(
+    QQuickMaterialStyle *self) {
+  return self->m_explicitForeground;
+}
+
+//  writes the data member bool QQuickMaterialStyle::m_explicitForeground
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickMaterialStyle20m_explicitForeground(
+    QQuickMaterialStyle *self,
+    bool value) {
+  self->m_explicitForeground = value;
+}
+
+//  reads the data member bool QQuickMaterialStyle::m_explicitBackground
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickMaterialStyle20m_explicitBackground(
+    QQuickMaterialStyle *self) {
+  return self->m_explicitBackground;
+}
+
+//  writes the data member bool QQuickMaterialStyle::m_explicitBackground
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickMaterialStyle20m_explicitBackground(
+    QQuickMaterialStyle *self,
+    bool value) {
+  self->m_explicitBackground = value;
+}
+
+//  reads the data member bool QQuickMaterialStyle::m_customPrimary
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickMaterialStyle15m_customPrimary(
+    QQuickMaterialStyle *self) {
+  return self->m_customPrimary;
+}
+
+//  writes the data member bool QQuickMaterialStyle::m_customPrimary
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickMaterialStyle15m_customPrimary(
+    QQuickMaterialStyle *self,
+    bool value) {
+  self->m_customPrimary = value;
+}
+
+//  reads the data member bool QQuickMaterialStyle::m_customAccent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickMaterialStyle14m_customAccent(
+    QQuickMaterialStyle *self) {
+  return self->m_customAccent;
+}
+
+//  writes the data member bool QQuickMaterialStyle::m_customAccent
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickMaterialStyle14m_customAccent(
+    QQuickMaterialStyle *self,
+    bool value) {
+  self->m_customAccent = value;
+}
+
+//  reads the data member bool QQuickMaterialStyle::m_customForeground
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickMaterialStyle18m_customForeground(
+    QQuickMaterialStyle *self) {
+  return self->m_customForeground;
+}
+
+//  writes the data member bool QQuickMaterialStyle::m_customForeground
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickMaterialStyle18m_customForeground(
+    QQuickMaterialStyle *self,
+    bool value) {
+  self->m_customForeground = value;
+}
+
+//  reads the data member bool QQuickMaterialStyle::m_customBackground
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickMaterialStyle18m_customBackground(
+    QQuickMaterialStyle *self) {
+  return self->m_customBackground;
+}
+
+//  writes the data member bool QQuickMaterialStyle::m_customBackground
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickMaterialStyle18m_customBackground(
+    QQuickMaterialStyle *self,
+    bool value) {
+  self->m_customBackground = value;
+}
+
+//  reads the data member bool QQuickMaterialStyle::m_hasForeground
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickMaterialStyle15m_hasForeground(
+    QQuickMaterialStyle *self) {
+  return self->m_hasForeground;
+}
+
+//  writes the data member bool QQuickMaterialStyle::m_hasForeground
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickMaterialStyle15m_hasForeground(
+    QQuickMaterialStyle *self,
+    bool value) {
+  self->m_hasForeground = value;
+}
+
+//  reads the data member bool QQuickMaterialStyle::m_hasBackground
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickMaterialStyle15m_hasBackground(
+    QQuickMaterialStyle *self) {
+  return self->m_hasBackground;
+}
+
+//  writes the data member bool QQuickMaterialStyle::m_hasBackground
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickMaterialStyle15m_hasBackground(
+    QQuickMaterialStyle *self,
+    bool value) {
+  self->m_hasBackground = value;
+}
+
+//  reads the data member bool QQuickMaterialStyle::m_systemTheme
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickMaterialStyle13m_systemTheme(
+    QQuickMaterialStyle *self) {
+  return self->m_systemTheme;
+}
+
+//  writes the data member bool QQuickMaterialStyle::m_systemTheme
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickMaterialStyle13m_systemTheme(
+    QQuickMaterialStyle *self,
+    bool value) {
+  self->m_systemTheme = value;
+}
+
+//  reads the data member Theme QQuickMaterialStyle::m_theme
+extern "C" Q_DECL_EXPORT
+QQuickMaterialStyle::Theme ritual_get_19QQuickMaterialStyle7m_theme(
+    QQuickMaterialStyle *self) {
+  return self->m_theme;
+}
+
+//  writes the data member Theme QQuickMaterialStyle::m_theme
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickMaterialStyle7m_theme(
+    QQuickMaterialStyle *self,
+    QQuickMaterialStyle::Theme value) {
+  self->m_theme = value;
+}
+
+//  reads the data member uint QQuickMaterialStyle::m_primary
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QQuickMaterialStyle9m_primary(QQuickMaterialStyle *self) {
+  return self->m_primary;
+}
+
+//  writes the data member uint QQuickMaterialStyle::m_primary
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickMaterialStyle9m_primary(
+    QQuickMaterialStyle *self,
+    uint value) {
+  self->m_primary = value;
+}
+
+//  reads the data member uint QQuickMaterialStyle::m_accent
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QQuickMaterialStyle8m_accent(QQuickMaterialStyle *self) {
+  return self->m_accent;
+}
+
+//  writes the data member uint QQuickMaterialStyle::m_accent
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickMaterialStyle8m_accent(
+    QQuickMaterialStyle *self,
+    uint value) {
+  self->m_accent = value;
+}
+
+//  reads the data member uint QQuickMaterialStyle::m_foreground
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QQuickMaterialStyle12m_foreground(
+    QQuickMaterialStyle *self) {
+  return self->m_foreground;
+}
+
+//  writes the data member uint QQuickMaterialStyle::m_foreground
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickMaterialStyle12m_foreground(
+    QQuickMaterialStyle *self,
+    uint value) {
+  self->m_foreground = value;
+}
+
+//  reads the data member uint QQuickMaterialStyle::m_background
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QQuickMaterialStyle12m_background(
+    QQuickMaterialStyle *self) {
+  return self->m_background;
+}
+
+//  writes the data member uint QQuickMaterialStyle::m_background
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickMaterialStyle12m_background(
+    QQuickMaterialStyle *self,
+    uint value) {
+  self->m_background = value;
+}
+
+//  reads the data member int QQuickMaterialStyle::m_elevation
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QQuickMaterialStyle11m_elevation(
+    QQuickMaterialStyle *self) {
+  return self->m_elevation;
+}
+
+//  writes the data member int QQuickMaterialStyle::m_elevation
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickMaterialStyle11m_elevation(
+    QQuickMaterialStyle *self,
+    int value) {
+  self->m_elevation = value;
+}
+
+//  reads the data member RoundedScale QQuickMaterialStyle::m_roundedScale
+extern "C" Q_DECL_EXPORT
+QQuickMaterialStyle::RoundedScale ritual_get_19QQuickMaterialStyle14m_roundedScale(
+    QQuickMaterialStyle *self) {
+  return self->m_roundedScale;
+}
+
+//  writes the data member RoundedScale QQuickMaterialStyle::m_roundedScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickMaterialStyle14m_roundedScale(
+    QQuickMaterialStyle *self,
+    QQuickMaterialStyle::RoundedScale value) {
+  self->m_roundedScale = value;
+}
+
+//  reads the data member ContainerStyle
+//      QQuickMaterialStyle::m_containerStyle
+extern "C" Q_DECL_EXPORT
+QQuickMaterialStyle::ContainerStyle ritual_get_19QQuickMaterialStyle16m_containerStyle(
+    QQuickMaterialStyle *self) {
+  return self->m_containerStyle;
+}
+
+//  writes the data member ContainerStyle
+//      QQuickMaterialStyle::m_containerStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickMaterialStyle16m_containerStyle(
+    QQuickMaterialStyle *self,
+    QQuickMaterialStyle::ContainerStyle value) {
+  self->m_containerStyle = value;
+}

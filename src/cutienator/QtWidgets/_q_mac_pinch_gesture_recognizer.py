@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -58,7 +59,7 @@ class QMacPinchGestureRecognizer(QGestureRecognizer):
 
   Every function of Qt's QMacPinchGestureRecognizer that has a ritual and
   that Python can call so far, 3 names in all: 'create', 'recognize',
-  'reset'. It can be made from Python, in 1 way; see '__init__'.
+  'reset'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -127,6 +128,18 @@ class QMacPinchGestureRecognizer(QGestureRecognizer):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMacPinchGestureRecognizer:
+    """
+    Gives a new QMacPinchGestureRecognizer made by Qt's copy constructor: a
+    C++ QMacPinchGestureRecognizer of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QMacPinchGestureRecognizer(self)
+
+  def __deepcopy__(self, memo: dict) -> QMacPinchGestureRecognizer:
+    """As '__copy__': C++ copies a QMacPinchGestureRecognizer whole."""
+    return QMacPinchGestureRecognizer(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -144,6 +157,29 @@ class QMacPinchGestureRecognizer(QGestureRecognizer):
     #  QMacPinchGestureRecognizer::QMacPinchGestureRecognizer()
     self._noteCreation(QMacPinchGestureRecognizer, lambda: Rituals.call(
         'ritual_ZN26QMacPinchGestureRecognizerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMacPinchGestureRecognizer) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMacPinchGestureRecognizer::QMacPinchGestureRecognizer(const
+    QMacPinchGestureRecognizer &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmacpinchgesturerecognizer.html
+
+    Parameters
+    ----------
+
+    other : QMacPinchGestureRecognizer
+      Passed on as a value: Qt reads the C++ QMacPinchGestureRecognizer,
+      which stays Python's own.
+    """
+    #  QMacPinchGestureRecognizer::QMacPinchGestureRecognizer(const
+    #      QMacPinchGestureRecognizer &other)
+    self._noteCreation(QMacPinchGestureRecognizer, lambda: Rituals.call(
+        'ritual_ZN26QMacPinchGestureRecognizerC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -11,6 +11,8 @@
     "ritual_ZN21QChannelMapperForeign21qt_qmlMarker_extendedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN21QChannelMapperForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN21QChannelMapperForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN21QChannelMapperForeignC1Ev": ["address"],
+    "ritual_ZN21QChannelMapperForeignC1ERKS_": ["address", "address"]
   }
 }

@@ -16,21 +16,27 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
 from . import QAbstractSocketEnginePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
-  from . import QHostAddress
+  from . import QHostAddress, QNativeSocketEngine
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QHostAddress = WAIT['QHostAddress']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QNativeSocketEnginePrivate(QAbstractSocketEnginePrivate):
@@ -46,16 +52,18 @@ class QNativeSocketEnginePrivate(QAbstractSocketEnginePrivate):
   -----------
 
   Every function of Qt's QNativeSocketEnginePrivate that has a ritual and
-  that Python can call so far, 1 name in all: 'adjustAddressProtocol'. It can
-  be made from Python, in 1 way; see '__init__'.
+  that Python can call so far, 2 names in all: 'q_func',
+  'adjustAddressProtocol'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QNativeSocketEnginePrivate that Python
+  can read are attributes, 4 in all: 'socketDescriptor', 'readNotifier',
+  'writeNotifier', 'exceptNotifier'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QNativeSocketEngine *QNativeSocketEnginePrivate::q_func()': gives
-    'QNativeSocketEngine', which has no cute class yet.
   - Qt's 'const QNativeSocketEngine *QNativeSocketEnginePrivate::q_func()
-    const': gives 'QNativeSocketEngine', which has no cute class yet.
+    const': takes in Python what 'QNativeSocketEngine
+    *QNativeSocketEnginePrivate::q_func()' takes.
   - Qt's 'QNativeSocketEnginePrivate::~QNativeSocketEnginePrivate()': the
     destructor: Python never removes a C++ QNativeSocketEnginePrivate.
   - Qt's 'void QNativeSocketEnginePrivate::setPortAndAddress(quint16 port,
@@ -150,12 +158,75 @@ class QNativeSocketEnginePrivate(QAbstractSocketEnginePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNativeSocketEnginePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  socketDescriptor = Field()
+  readNotifier = Field()
+  writeNotifier = Field()
+  exceptNotifier = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @socketDescriptor.GET
+  def _getSocketDescriptor(self) -> int:
+    """
+    Reads Qt's data member 'qintptr
+    QNativeSocketEnginePrivate::socketDescriptor'.
+    """
+    #  reads the data member qintptr
+    #      QNativeSocketEnginePrivate::socketDescriptor
+    return self.uglySide.call(
+        'ritual_get_26QNativeSocketEnginePrivate16socketDescriptor',
+    )
+
+  @readNotifier.GET
+  def _getReadNotifier(self) -> Optional[QSocketNotifier]:
+    """
+    Reads Qt's data member 'QSocketNotifier *
+    QNativeSocketEnginePrivate::readNotifier'.
+    """
+    #  reads the data member QSocketNotifier *
+    #      QNativeSocketEnginePrivate::readNotifier
+    address = self.uglySide.call(
+        'ritual_get_26QNativeSocketEnginePrivate12readNotifier',
+    )
+    from ..QtCore import QSocketNotifier
+    return QSocketNotifier._cuteAt(address)
+
+  @writeNotifier.GET
+  def _getWriteNotifier(self) -> Optional[QSocketNotifier]:
+    """
+    Reads Qt's data member 'QSocketNotifier *
+    QNativeSocketEnginePrivate::writeNotifier'.
+    """
+    #  reads the data member QSocketNotifier *
+    #      QNativeSocketEnginePrivate::writeNotifier
+    address = self.uglySide.call(
+        'ritual_get_26QNativeSocketEnginePrivate13writeNotifier',
+    )
+    from ..QtCore import QSocketNotifier
+    return QSocketNotifier._cuteAt(address)
+
+  @exceptNotifier.GET
+  def _getExceptNotifier(self) -> Optional[QSocketNotifier]:
+    """
+    Reads Qt's data member 'QSocketNotifier *
+    QNativeSocketEnginePrivate::exceptNotifier'.
+    """
+    #  reads the data member QSocketNotifier *
+    #      QNativeSocketEnginePrivate::exceptNotifier
+    address = self.uglySide.call(
+        'ritual_get_26QNativeSocketEnginePrivate14exceptNotifier',
+    )
+    from ..QtCore import QSocketNotifier
+    return QSocketNotifier._cuteAt(address)
 
   @overload(QHostAddress)
   def adjustAddressProtocol(self, address: QHostAddress) -> QHostAddress:
@@ -193,6 +264,72 @@ class QNativeSocketEnginePrivate(QAbstractSocketEnginePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @socketDescriptor.SET
+  def _setSocketDescriptor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qintptr
+    QNativeSocketEnginePrivate::socketDescriptor'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('socketDescriptor', value, int)
+    #  writes the data member qintptr
+    #      QNativeSocketEnginePrivate::socketDescriptor
+    self.uglySide.call(
+        'ritual_set_26QNativeSocketEnginePrivate16socketDescriptor', value,
+    )
+
+  @readNotifier.SET
+  def _setReadNotifier(self, value: QSocketNotifier) -> None:
+    """
+    Writes Qt's data member 'QSocketNotifier *
+    QNativeSocketEnginePrivate::readNotifier'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSocketNotifier
+    if not isinstance(value, (QSocketNotifier, NoneType)):
+      raise TypeException('readNotifier', value, QSocketNotifier, NoneType)
+    #  writes the data member QSocketNotifier *
+    #      QNativeSocketEnginePrivate::readNotifier
+    self.uglySide.call(
+        'ritual_set_26QNativeSocketEnginePrivate12readNotifier',
+        self._addressOf(value),
+    )
+
+  @writeNotifier.SET
+  def _setWriteNotifier(self, value: QSocketNotifier) -> None:
+    """
+    Writes Qt's data member 'QSocketNotifier *
+    QNativeSocketEnginePrivate::writeNotifier'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSocketNotifier
+    if not isinstance(value, (QSocketNotifier, NoneType)):
+      raise TypeException('writeNotifier', value, QSocketNotifier, NoneType)
+    #  writes the data member QSocketNotifier *
+    #      QNativeSocketEnginePrivate::writeNotifier
+    self.uglySide.call(
+        'ritual_set_26QNativeSocketEnginePrivate13writeNotifier',
+        self._addressOf(value),
+    )
+
+  @exceptNotifier.SET
+  def _setExceptNotifier(self, value: QSocketNotifier) -> None:
+    """
+    Writes Qt's data member 'QSocketNotifier *
+    QNativeSocketEnginePrivate::exceptNotifier'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSocketNotifier
+    if not isinstance(value, (QSocketNotifier, NoneType)):
+      raise TypeException('exceptNotifier', value, QSocketNotifier, NoneType)
+    #  writes the data member QSocketNotifier *
+    #      QNativeSocketEnginePrivate::exceptNotifier
+    self.uglySide.call(
+        'ritual_set_26QNativeSocketEnginePrivate14exceptNotifier',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -240,6 +377,27 @@ class QNativeSocketEnginePrivate(QAbstractSocketEnginePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def q_func(self) -> Optional[QNativeSocketEngine]:
+    """
+    Calls Qt's 'QNativeSocketEngine *QNativeSocketEnginePrivate::q_func()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnativesocketengineprivate.html#q_func
+
+    Returns
+    -------
+
+    Optional[QNativeSocketEngine]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QNativeSocketEngine *QNativeSocketEnginePrivate::q_func()
+    address = self.uglySide.call(
+        'ritual_ZN26QNativeSocketEnginePrivate6q_funcEv',
+    )
+    from . import QNativeSocketEngine
+    return QNativeSocketEngine._cuteAt(address)
 
   @staticmethod
   def checkProxy(*__, **_) -> Never:

@@ -53,6 +53,8 @@
       "nothing", "address", "int"
     ],
     "ritual_ZN12QShaderBaker4bakeEv": ["address", "address"],
-    "ritual_ZNK12QShaderBaker12errorMessageEv": ["text", "address"]
+    "ritual_ZNK12QShaderBaker12errorMessageEv": ["text", "address"],
+    "ritual_get_12QShaderBaker1d": ["address", "address"],
+    "ritual_set_12QShaderBaker1d": ["nothing", "address", "address"]
   }
 }

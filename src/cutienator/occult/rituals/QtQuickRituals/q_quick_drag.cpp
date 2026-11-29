@@ -451,3 +451,135 @@ bool ritual_take_QQuickDrag(QQuickDrag *self, const char *key, void *call) {
 
 #endif  // QT_CONFIG(quick_draganddrop)
 #endif  // QT_CONFIG(quick_draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_draganddrop)
+#if QT_CONFIG(quick_draganddrop)
+
+//  reads the data member QQuickItem * QQuickDrag::_target
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_10QQuickDrag7_target(QQuickDrag *self) {
+  return self->_target;
+}
+
+//  writes the data member QQuickItem * QQuickDrag::_target
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QQuickDrag7_target(QQuickDrag *self, QQuickItem *value) {
+  self->_target = value;
+}
+
+//  reads the data member Axis QQuickDrag::_axis
+extern "C" Q_DECL_EXPORT
+QQuickDrag::Axis ritual_get_10QQuickDrag5_axis(QQuickDrag *self) {
+  return self->_axis;
+}
+
+//  writes the data member Axis QQuickDrag::_axis
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QQuickDrag5_axis(
+    QQuickDrag *self,
+    QQuickDrag::Axis value) {
+  self->_axis = value;
+}
+
+//  reads the data member qreal QQuickDrag::_xmin
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_10QQuickDrag5_xmin(QQuickDrag *self) {
+  return self->_xmin;
+}
+
+//  writes the data member qreal QQuickDrag::_xmin
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QQuickDrag5_xmin(QQuickDrag *self, qreal value) {
+  self->_xmin = value;
+}
+
+//  reads the data member qreal QQuickDrag::_xmax
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_10QQuickDrag5_xmax(QQuickDrag *self) {
+  return self->_xmax;
+}
+
+//  writes the data member qreal QQuickDrag::_xmax
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QQuickDrag5_xmax(QQuickDrag *self, qreal value) {
+  self->_xmax = value;
+}
+
+//  reads the data member qreal QQuickDrag::_ymin
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_10QQuickDrag5_ymin(QQuickDrag *self) {
+  return self->_ymin;
+}
+
+//  writes the data member qreal QQuickDrag::_ymin
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QQuickDrag5_ymin(QQuickDrag *self, qreal value) {
+  self->_ymin = value;
+}
+
+//  reads the data member qreal QQuickDrag::_ymax
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_10QQuickDrag5_ymax(QQuickDrag *self) {
+  return self->_ymax;
+}
+
+//  writes the data member qreal QQuickDrag::_ymax
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QQuickDrag5_ymax(QQuickDrag *self, qreal value) {
+  self->_ymax = value;
+}
+
+//  reads the data member bool QQuickDrag::_active
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10QQuickDrag7_active(QQuickDrag *self) {
+  return self->_active;
+}
+
+//  writes the data member bool QQuickDrag::_active
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QQuickDrag7_active(QQuickDrag *self, bool value) {
+  self->_active = value;
+}
+
+//  reads the data member bool QQuickDrag::_filterChildren
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10QQuickDrag15_filterChildren(QQuickDrag *self) {
+  return self->_filterChildren;
+}
+
+//  writes the data member bool QQuickDrag::_filterChildren
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QQuickDrag15_filterChildren(QQuickDrag *self, bool value) {
+  self->_filterChildren = value;
+}
+
+//  reads the data member bool QQuickDrag::_smoothed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10QQuickDrag9_smoothed(QQuickDrag *self) {
+  return self->_smoothed;
+}
+
+//  writes the data member bool QQuickDrag::_smoothed
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QQuickDrag9_smoothed(QQuickDrag *self, bool value) {
+  self->_smoothed = value;
+}
+
+//  reads the data member qreal QQuickDrag::_threshold
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_10QQuickDrag10_threshold(QQuickDrag *self) {
+  return self->_threshold;
+}
+
+//  writes the data member qreal QQuickDrag::_threshold
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QQuickDrag10_threshold(QQuickDrag *self, qreal value) {
+  self->_threshold = value;
+}
+
+#endif  // QT_CONFIG(quick_draganddrop)
+#endif  // QT_CONFIG(quick_draganddrop)

@@ -19,3 +19,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QFrontFaceForeignD1Ev(QFrontFaceForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QFrontFaceForeign::QFrontFaceForeign()
+extern "C" Q_DECL_EXPORT
+QFrontFaceForeign *ritual_ZN17QFrontFaceForeignC1Ev() {
+  return new QFrontFaceForeign();
+}
+
+//  QFrontFaceForeign::QFrontFaceForeign(const QFrontFaceForeign &other)
+extern "C" Q_DECL_EXPORT
+QFrontFaceForeign *ritual_ZN17QFrontFaceForeignC1ERKS_(
+    const QFrontFaceForeign *other) {
+  return new QFrontFaceForeign(*other);
+}

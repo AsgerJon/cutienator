@@ -566,3 +566,198 @@ bool ritual_take_QQuick3DRandomInstancing(
     void *call) {
   return static_cast<CuteQQuick3DRandomInstancing *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QQuick3DRandomInstancing::m_randomCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QQuick3DRandomInstancing13m_randomCount(
+    QQuick3DRandomInstancing *self) {
+  return self->m_randomCount;
+}
+
+//  writes the data member int QQuick3DRandomInstancing::m_randomCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DRandomInstancing13m_randomCount(
+    QQuick3DRandomInstancing *self,
+    int value) {
+  self->m_randomCount = value;
+}
+
+//  reads the data member int QQuick3DRandomInstancing::m_randomSeed
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QQuick3DRandomInstancing12m_randomSeed(
+    QQuick3DRandomInstancing *self) {
+  return self->m_randomSeed;
+}
+
+//  writes the data member int QQuick3DRandomInstancing::m_randomSeed
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DRandomInstancing12m_randomSeed(
+    QQuick3DRandomInstancing *self,
+    int value) {
+  self->m_randomSeed = value;
+}
+
+//  reads the data member bool QQuick3DRandomInstancing::m_dirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuick3DRandomInstancing7m_dirty(
+    QQuick3DRandomInstancing *self) {
+  return self->m_dirty;
+}
+
+//  writes the data member bool QQuick3DRandomInstancing::m_dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DRandomInstancing7m_dirty(
+    QQuick3DRandomInstancing *self,
+    bool value) {
+  self->m_dirty = value;
+}
+
+//  reads the data member bool QQuick3DRandomInstancing::m_gridMode
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuick3DRandomInstancing10m_gridMode(
+    QQuick3DRandomInstancing *self) {
+  return self->m_gridMode;
+}
+
+//  writes the data member bool QQuick3DRandomInstancing::m_gridMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DRandomInstancing10m_gridMode(
+    QQuick3DRandomInstancing *self,
+    bool value) {
+  self->m_gridMode = value;
+}
+
+//  reads the data member QByteArray QQuick3DRandomInstancing::m_instanceData
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_24QQuick3DRandomInstancing14m_instanceData(
+    QQuick3DRandomInstancing *self) {
+  return &self->m_instanceData;
+}
+
+//  writes the data member QByteArray
+//      QQuick3DRandomInstancing::m_instanceData
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DRandomInstancing14m_instanceData(
+    QQuick3DRandomInstancing *self,
+    const QByteArray *value) {
+  self->m_instanceData = *value;
+}
+
+//  reads the data member QQuick3DInstanceRange *
+//      QQuick3DRandomInstancing::m_position
+extern "C" Q_DECL_EXPORT
+QQuick3DInstanceRange *ritual_get_24QQuick3DRandomInstancing10m_position(
+    QQuick3DRandomInstancing *self) {
+  return self->m_position;
+}
+
+//  writes the data member QQuick3DInstanceRange *
+//      QQuick3DRandomInstancing::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DRandomInstancing10m_position(
+    QQuick3DRandomInstancing *self,
+    QQuick3DInstanceRange *value) {
+  self->m_position = value;
+}
+
+//  reads the data member QQuick3DInstanceRange *
+//      QQuick3DRandomInstancing::m_scale
+extern "C" Q_DECL_EXPORT
+QQuick3DInstanceRange *ritual_get_24QQuick3DRandomInstancing7m_scale(
+    QQuick3DRandomInstancing *self) {
+  return self->m_scale;
+}
+
+//  writes the data member QQuick3DInstanceRange *
+//      QQuick3DRandomInstancing::m_scale
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DRandomInstancing7m_scale(
+    QQuick3DRandomInstancing *self,
+    QQuick3DInstanceRange *value) {
+  self->m_scale = value;
+}
+
+//  reads the data member QQuick3DInstanceRange *
+//      QQuick3DRandomInstancing::m_rotation
+extern "C" Q_DECL_EXPORT
+QQuick3DInstanceRange *ritual_get_24QQuick3DRandomInstancing10m_rotation(
+    QQuick3DRandomInstancing *self) {
+  return self->m_rotation;
+}
+
+//  writes the data member QQuick3DInstanceRange *
+//      QQuick3DRandomInstancing::m_rotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DRandomInstancing10m_rotation(
+    QQuick3DRandomInstancing *self,
+    QQuick3DInstanceRange *value) {
+  self->m_rotation = value;
+}
+
+//  reads the data member QQuick3DInstanceRange *
+//      QQuick3DRandomInstancing::m_color
+extern "C" Q_DECL_EXPORT
+QQuick3DInstanceRange *ritual_get_24QQuick3DRandomInstancing7m_color(
+    QQuick3DRandomInstancing *self) {
+  return self->m_color;
+}
+
+//  writes the data member QQuick3DInstanceRange *
+//      QQuick3DRandomInstancing::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DRandomInstancing7m_color(
+    QQuick3DRandomInstancing *self,
+    QQuick3DInstanceRange *value) {
+  self->m_color = value;
+}
+
+//  reads the data member QQuick3DInstanceRange *
+//      QQuick3DRandomInstancing::m_customData
+extern "C" Q_DECL_EXPORT
+QQuick3DInstanceRange *ritual_get_24QQuick3DRandomInstancing12m_customData(
+    QQuick3DRandomInstancing *self) {
+  return self->m_customData;
+}
+
+//  writes the data member QQuick3DInstanceRange *
+//      QQuick3DRandomInstancing::m_customData
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DRandomInstancing12m_customData(
+    QQuick3DRandomInstancing *self,
+    QQuick3DInstanceRange *value) {
+  self->m_customData = value;
+}
+
+//  reads the data member ColorModel QQuick3DRandomInstancing::m_colorModel
+extern "C" Q_DECL_EXPORT
+QQuick3DRandomInstancing::ColorModel ritual_get_24QQuick3DRandomInstancing12m_colorModel(
+    QQuick3DRandomInstancing *self) {
+  return self->m_colorModel;
+}
+
+//  writes the data member ColorModel QQuick3DRandomInstancing::m_colorModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DRandomInstancing12m_colorModel(
+    QQuick3DRandomInstancing *self,
+    QQuick3DRandomInstancing::ColorModel value) {
+  self->m_colorModel = value;
+}
+
+//  reads the data member QVector3D QQuick3DRandomInstancing::m_gridSpacing
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_24QQuick3DRandomInstancing13m_gridSpacing(
+    QQuick3DRandomInstancing *self) {
+  return &self->m_gridSpacing;
+}
+
+//  writes the data member QVector3D QQuick3DRandomInstancing::m_gridSpacing
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DRandomInstancing13m_gridSpacing(
+    QQuick3DRandomInstancing *self,
+    const QVector3D *value) {
+  self->m_gridSpacing = *value;
+}

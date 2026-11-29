@@ -16,6 +16,12 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import WAIT
+from ..occult import Rituals
 from . import QQmlPropertyBindingJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -35,9 +41,10 @@ class QQmlPropertyBindingJSForBoundFunction(QQmlPropertyBindingJS):
   -----------
 
   Every function of Qt's QQmlPropertyBindingJSForBoundFunction that has a
-  ritual and that Python can call so far, 1 name in all: 'evaluate'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  ritual and that Python can call so far, 1 name in all: 'evaluate'. It can
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlPropertyBindingJSForBoundFunction that Python can read are attributes,
+  1 in all: 'm_boundFunction'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -74,6 +81,13 @@ class QQmlPropertyBindingJSForBoundFunction(QQmlPropertyBindingJS):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlPropertyBindingJSForBoundFunction, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_boundFunction = Field()
 
   #  Virtual Variables
 
@@ -81,9 +95,43 @@ class QQmlPropertyBindingJSForBoundFunction(QQmlPropertyBindingJS):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_boundFunction.GET
+  def _getM_boundFunction(self) -> QV4.PersistentValue:
+    """
+    Reads Qt's data member 'QV4::PersistentValue
+    QQmlPropertyBindingJSForBoundFunction::m_boundFunction' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQmlPropertyBindingJSForBoundFunction. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QV4::PersistentValue
+    #      QQmlPropertyBindingJSForBoundFunction::m_boundFunction
+    address = self.uglySide.call(
+        'ritual_get_37QQmlPropertyBindingJSForBoundFunction15m_boundFunctio'
+        'n',
+    )
+    return QV4.PersistentValue._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_boundFunction.SET
+  def _setM_boundFunction(self, value: QV4.PersistentValue) -> None:
+    """
+    Writes Qt's data member 'QV4::PersistentValue
+    QQmlPropertyBindingJSForBoundFunction::m_boundFunction'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.PersistentValue):
+      raise TypeException('m_boundFunction', value, QV4.PersistentValue)
+    #  writes the data member QV4::PersistentValue
+    #      QQmlPropertyBindingJSForBoundFunction::m_boundFunction
+    self.uglySide.call(
+        'ritual_set_37QQmlPropertyBindingJSForBoundFunction15m_boundFunctio'
+        'n',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,6 +144,23 @@ class QQmlPropertyBindingJSForBoundFunction(QQmlPropertyBindingJS):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlPropertyBindingJSForBoundFunction::
+    QQmlPropertyBindingJSForBoundFunction()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpropertybindingjsforboundfunction.html
+    """
+    #  QQmlPropertyBindingJSForBoundFunction::
+    #      QQmlPropertyBindingJSForBoundFunction()
+    self._noteCreation(
+        QQmlPropertyBindingJSForBoundFunction, lambda: Rituals.call(
+            'ritual_ZN37QQmlPropertyBindingJSForBoundFunctionC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -51,7 +54,9 @@ class QQuickTransformAnimatorJob(QQuickAnimatorJob):
   Every function of Qt's QQuickTransformAnimatorJob that has a ritual and
   that Python can call so far, 4 names in all: 'commit', 'preSync',
   'setTarget', 'invalidate'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQuickTransformAnimatorJob that Python can read are attributes, 1 in all:
+  'm_helper'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -94,7 +99,11 @@ class QQuickTransformAnimatorJob(QQuickAnimatorJob):
 
     Every function of Qt's QQuickTransformAnimatorJob::Helper that has a
     ritual and that Python can call so far, 2 names in all: 'sync', 'commit'.
-    It can be made from Python, in 1 way; see '__init__'.
+    It can be made from Python, in 2 ways; see '__init__'. The data members
+    of Qt's QQuickTransformAnimatorJob::Helper that Python can read are
+    attributes, 11 in all: 'ref', 'item', 'node', 'ox', 'oy', 'dx', 'dy',
+    'scale', 'rotation', 'wasSynced', 'wasChanged'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -140,6 +149,23 @@ class QQuickTransformAnimatorJob(QQuickAnimatorJob):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickTransformAnimatorJob::Helper, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    ref = Field()
+    item = Field()
+    node = Field()
+    ox = Field()
+    oy = Field()
+    dx = Field()
+    dy = Field()
+    scale = Field()
+    rotation = Field()
+    wasSynced = Field()
+    wasChanged = Field()
 
     #  Virtual Variables
 
@@ -147,9 +173,295 @@ class QQuickTransformAnimatorJob(QQuickAnimatorJob):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @ref.GET
+    def _getRef(self) -> int:
+      """
+      Reads Qt's data member 'int QQuickTransformAnimatorJob::Helper::ref'.
+      """
+      #  reads the data member int QQuickTransformAnimatorJob::Helper::ref
+      return self.uglySide.call(
+          'ritual_get_26QQuickTransformAnimatorJob6Helper3ref',
+      )
+
+    @item.GET
+    def _getItem(self) -> Optional[QQuickItem]:
+      """
+      Reads Qt's data member 'QQuickItem *
+      QQuickTransformAnimatorJob::Helper::item'.
+      """
+      #  reads the data member QQuickItem *
+      #      QQuickTransformAnimatorJob::Helper::item
+      address = self.uglySide.call(
+          'ritual_get_26QQuickTransformAnimatorJob6Helper4item',
+      )
+      from . import QQuickItem
+      return QQuickItem._cuteAt(address)
+
+    @node.GET
+    def _getNode(self) -> Optional[QSGTransformNode]:
+      """
+      Reads Qt's data member 'QSGTransformNode *
+      QQuickTransformAnimatorJob::Helper::node'.
+      """
+      #  reads the data member QSGTransformNode *
+      #      QQuickTransformAnimatorJob::Helper::node
+      address = self.uglySide.call(
+          'ritual_get_26QQuickTransformAnimatorJob6Helper4node',
+      )
+      from . import QSGTransformNode
+      return QSGTransformNode._cuteAt(address)
+
+    @ox.GET
+    def _getOx(self) -> float:
+      """
+      Reads Qt's data member 'float QQuickTransformAnimatorJob::Helper::ox'.
+      """
+      #  reads the data member float QQuickTransformAnimatorJob::Helper::ox
+      return self.uglySide.call(
+          'ritual_get_26QQuickTransformAnimatorJob6Helper2ox',
+      )
+
+    @oy.GET
+    def _getOy(self) -> float:
+      """
+      Reads Qt's data member 'float QQuickTransformAnimatorJob::Helper::oy'.
+      """
+      #  reads the data member float QQuickTransformAnimatorJob::Helper::oy
+      return self.uglySide.call(
+          'ritual_get_26QQuickTransformAnimatorJob6Helper2oy',
+      )
+
+    @dx.GET
+    def _getDx(self) -> float:
+      """
+      Reads Qt's data member 'float QQuickTransformAnimatorJob::Helper::dx'.
+      """
+      #  reads the data member float QQuickTransformAnimatorJob::Helper::dx
+      return self.uglySide.call(
+          'ritual_get_26QQuickTransformAnimatorJob6Helper2dx',
+      )
+
+    @dy.GET
+    def _getDy(self) -> float:
+      """
+      Reads Qt's data member 'float QQuickTransformAnimatorJob::Helper::dy'.
+      """
+      #  reads the data member float QQuickTransformAnimatorJob::Helper::dy
+      return self.uglySide.call(
+          'ritual_get_26QQuickTransformAnimatorJob6Helper2dy',
+      )
+
+    @scale.GET
+    def _getScale(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QQuickTransformAnimatorJob::Helper::scale'.
+      """
+      #  reads the data member float
+      #      QQuickTransformAnimatorJob::Helper::scale
+      return self.uglySide.call(
+          'ritual_get_26QQuickTransformAnimatorJob6Helper5scale',
+      )
+
+    @rotation.GET
+    def _getRotation(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QQuickTransformAnimatorJob::Helper::rotation'.
+      """
+      #  reads the data member float
+      #      QQuickTransformAnimatorJob::Helper::rotation
+      return self.uglySide.call(
+          'ritual_get_26QQuickTransformAnimatorJob6Helper8rotation',
+      )
+
+    @wasSynced.GET
+    def _getWasSynced(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QQuickTransformAnimatorJob::Helper::wasSynced'.
+      """
+      #  reads the data member uint
+      #      QQuickTransformAnimatorJob::Helper::wasSynced
+      return self.uglySide.call(
+          'ritual_get_26QQuickTransformAnimatorJob6Helper9wasSynced',
+      )
+
+    @wasChanged.GET
+    def _getWasChanged(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QQuickTransformAnimatorJob::Helper::wasChanged'.
+      """
+      #  reads the data member uint
+      #      QQuickTransformAnimatorJob::Helper::wasChanged
+      return self.uglySide.call(
+          'ritual_get_26QQuickTransformAnimatorJob6Helper10wasChanged',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @ref.SET
+    def _setRef(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QQuickTransformAnimatorJob::Helper::ref'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('ref', value, int)
+      #  writes the data member int QQuickTransformAnimatorJob::Helper::ref
+      self.uglySide.call(
+          'ritual_set_26QQuickTransformAnimatorJob6Helper3ref', value,
+      )
+
+    @item.SET
+    def _setItem(self, value: QQuickItem) -> None:
+      """
+      Writes Qt's data member 'QQuickItem *
+      QQuickTransformAnimatorJob::Helper::item'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QQuickItem
+      if not isinstance(value, (QQuickItem, NoneType)):
+        raise TypeException('item', value, QQuickItem, NoneType)
+      #  writes the data member QQuickItem *
+      #      QQuickTransformAnimatorJob::Helper::item
+      self.uglySide.call(
+          'ritual_set_26QQuickTransformAnimatorJob6Helper4item',
+          self._addressOf(value),
+      )
+
+    @node.SET
+    def _setNode(self, value: QSGTransformNode) -> None:
+      """
+      Writes Qt's data member 'QSGTransformNode *
+      QQuickTransformAnimatorJob::Helper::node'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QSGTransformNode
+      if not isinstance(value, (QSGTransformNode, NoneType)):
+        raise TypeException('node', value, QSGTransformNode, NoneType)
+      #  writes the data member QSGTransformNode *
+      #      QQuickTransformAnimatorJob::Helper::node
+      self.uglySide.call(
+          'ritual_set_26QQuickTransformAnimatorJob6Helper4node',
+          self._addressOf(value, 'QSGTransformNode'),
+      )
+
+    @ox.SET
+    def _setOx(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float QQuickTransformAnimatorJob::Helper::ox'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('ox', value, int, float)
+      #  writes the data member float QQuickTransformAnimatorJob::Helper::ox
+      self.uglySide.call(
+          'ritual_set_26QQuickTransformAnimatorJob6Helper2ox', value,
+      )
+
+    @oy.SET
+    def _setOy(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float QQuickTransformAnimatorJob::Helper::oy'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('oy', value, int, float)
+      #  writes the data member float QQuickTransformAnimatorJob::Helper::oy
+      self.uglySide.call(
+          'ritual_set_26QQuickTransformAnimatorJob6Helper2oy', value,
+      )
+
+    @dx.SET
+    def _setDx(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float QQuickTransformAnimatorJob::Helper::dx'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('dx', value, int, float)
+      #  writes the data member float QQuickTransformAnimatorJob::Helper::dx
+      self.uglySide.call(
+          'ritual_set_26QQuickTransformAnimatorJob6Helper2dx', value,
+      )
+
+    @dy.SET
+    def _setDy(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float QQuickTransformAnimatorJob::Helper::dy'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('dy', value, int, float)
+      #  writes the data member float QQuickTransformAnimatorJob::Helper::dy
+      self.uglySide.call(
+          'ritual_set_26QQuickTransformAnimatorJob6Helper2dy', value,
+      )
+
+    @scale.SET
+    def _setScale(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QQuickTransformAnimatorJob::Helper::scale'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('scale', value, int, float)
+      #  writes the data member float
+      #      QQuickTransformAnimatorJob::Helper::scale
+      self.uglySide.call(
+          'ritual_set_26QQuickTransformAnimatorJob6Helper5scale', value,
+      )
+
+    @rotation.SET
+    def _setRotation(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QQuickTransformAnimatorJob::Helper::rotation'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('rotation', value, int, float)
+      #  writes the data member float
+      #      QQuickTransformAnimatorJob::Helper::rotation
+      self.uglySide.call(
+          'ritual_set_26QQuickTransformAnimatorJob6Helper8rotation', value,
+      )
+
+    @wasSynced.SET
+    def _setWasSynced(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QQuickTransformAnimatorJob::Helper::wasSynced'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('wasSynced', value, int)
+      #  writes the data member uint
+      #      QQuickTransformAnimatorJob::Helper::wasSynced
+      self.uglySide.call(
+          'ritual_set_26QQuickTransformAnimatorJob6Helper9wasSynced', value,
+      )
+
+    @wasChanged.SET
+    def _setWasChanged(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QQuickTransformAnimatorJob::Helper::wasChanged'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('wasChanged', value, int)
+      #  writes the data member uint
+      #      QQuickTransformAnimatorJob::Helper::wasChanged
+      self.uglySide.call(
+          'ritual_set_26QQuickTransformAnimatorJob6Helper10wasChanged',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -158,6 +470,18 @@ class QQuickTransformAnimatorJob(QQuickAnimatorJob):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Helper:
+      """
+      Gives a new QQuickTransformAnimatorJob::Helper made by Qt's copy
+      constructor: a C++ QQuickTransformAnimatorJob::Helper of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuickTransformAnimatorJob.Helper(self)
+
+    def __deepcopy__(self, memo: dict) -> Helper:
+      """As '__copy__': C++ copies a QQuickTransformAnimatorJob::Helper whole."""
+      return QQuickTransformAnimatorJob.Helper(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -177,6 +501,32 @@ class QQuickTransformAnimatorJob(QQuickAnimatorJob):
       self._noteCreation(
           QQuickTransformAnimatorJob.Helper, lambda: Rituals.call(
               'ritual_ZN26QQuickTransformAnimatorJob6HelperC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickTransformAnimatorJob.Helper) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickTransformAnimatorJob::Helper::Helper(const
+      QQuickTransformAnimatorJob::Helper &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquicktransformanimatorjob-helper.html#Helper
+
+      Parameters
+      ----------
+
+      other : QQuickTransformAnimatorJob.Helper
+        Passed on as a value: Qt reads the C++
+        QQuickTransformAnimatorJob::Helper, which stays Python's own.
+      """
+      #  QQuickTransformAnimatorJob::Helper::Helper(const
+      #      QQuickTransformAnimatorJob::Helper &other)
+      self._noteCreation(
+          QQuickTransformAnimatorJob.Helper, lambda: Rituals.call(
+              'ritual_ZN26QQuickTransformAnimatorJob6HelperC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,6 +595,12 @@ class QQuickTransformAnimatorJob(QQuickAnimatorJob):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTransformAnimatorJob, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_helper = Field()
 
   #  Virtual Variables
 
@@ -252,9 +608,37 @@ class QQuickTransformAnimatorJob(QQuickAnimatorJob):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_helper.GET
+  def _getM_helper(self) -> Optional[Helper]:
+    """
+    Reads Qt's data member 'QQuickTransformAnimatorJob::Helper *
+    QQuickTransformAnimatorJob::m_helper'.
+    """
+    #  reads the data member Helper * QQuickTransformAnimatorJob::m_helper
+    address = self.uglySide.call(
+        'ritual_get_26QQuickTransformAnimatorJob8m_helper',
+    )
+    return QQuickTransformAnimatorJob.Helper._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_helper.SET
+  def _setM_helper(self, value: Helper) -> None:
+    """
+    Writes Qt's data member 'QQuickTransformAnimatorJob::Helper *
+    QQuickTransformAnimatorJob::m_helper'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuickTransformAnimatorJob.Helper, NoneType)):
+      raise TypeException(
+          'm_helper', value, QQuickTransformAnimatorJob.Helper, NoneType)
+    #  writes the data member Helper * QQuickTransformAnimatorJob::m_helper
+    self.uglySide.call(
+        'ritual_set_26QQuickTransformAnimatorJob8m_helper',
+        self._addressOf(value),
+    )
 
   @overload(QQuickItem)
   @overload(NoneType)

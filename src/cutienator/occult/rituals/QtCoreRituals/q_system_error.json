@@ -16,6 +16,11 @@
       "text", "int", "int"
     ],
     "ritual_ZN12QSystemError9stdStringEi": ["text", "int"],
-    "ritual_ZN12QSystemErrorD1Ev": ["nothing", "address"]
+    "ritual_ZN12QSystemErrorD1Ev": ["nothing", "address"],
+    "ritual_ZN12QSystemErrorC1ERKS_": ["address", "address"],
+    "ritual_get_12QSystemError9errorCode": ["int", "address"],
+    "ritual_set_12QSystemError9errorCode": ["nothing", "address", "int"],
+    "ritual_get_12QSystemError10errorScope": ["int", "address"],
+    "ritual_set_12QSystemError10errorScope": ["nothing", "address", "int"]
   }
 }

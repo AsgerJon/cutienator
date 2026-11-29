@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QV4
@@ -30,6 +32,10 @@ else:
   QMetaSequence = WAIT['QMetaSequence']
   QMetaType = WAIT['QMetaType']
   QVariant = WAIT['QVariant']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class Sequence(QV4.Heap.ReferenceObject):
@@ -49,7 +55,9 @@ class Sequence(QV4.Heap.ReferenceObject):
   'isStoredInline', 'isReadOnly', 'setVariant', 'toVariant', 'listType',
   'valueMetaType', 'metaSequence', 'initTypes', 'loadReference',
   'storeReference'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  of another class that gives one back. The data members of Qt's
+  QV4::Heap::Sequence that Python can read are attributes, 2 in all:
+  'm_listType', 'm_metaSequence'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,8 +79,9 @@ class Sequence(QV4.Heap.ReferenceObject):
   What has no ritual
   ------------------
 
-  1 of the 18 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
+  2 of the 19 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here; 1 Qt's library has no name for it, and its code in
+  Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -86,8 +95,9 @@ class Sequence(QV4.Heap.ReferenceObject):
     is as in C++.
   - Python never removes the C++ QV4::Heap::Sequence.
   - Each name of Qt's QV4::Heap::Sequence that has no cute function yet,
-    'createElementWrappers', 'createInlineStorage', 'storagePointer', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'createElementWrappers', 'createInlineStorage',
+    'storagePointer', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -107,12 +117,47 @@ class Sequence(QV4.Heap.ReferenceObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Heap::Sequence, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_listType = Field()
+  m_metaSequence = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_listType.GET
+  def _getM_listType(self) -> Optional[QtPrivate.QMetaTypeInterface]:
+    """
+    Reads Qt's data member 'const QtPrivate::QMetaTypeInterface *
+    QV4::Heap::Sequence::m_listType'.
+    """
+    #  reads the data member const QtPrivate::QMetaTypeInterface *
+    #      QV4::Heap::Sequence::m_listType
+    address = self.uglySide.call('ritual_get_3QV44Heap8Sequence10m_listType')
+    return QtPrivate.QMetaTypeInterface._cuteAt(address)
+
+  @m_metaSequence.GET
+  def _getM_metaSequence(
+      self,
+  ) -> Optional[QtMetaContainerPrivate.QMetaSequenceInterface]:
+    """
+    Reads Qt's data member 'const
+    QtMetaContainerPrivate::QMetaSequenceInterface *
+    QV4::Heap::Sequence::m_metaSequence'.
+    """
+    #  reads the data member const
+    #      QtMetaContainerPrivate::QMetaSequenceInterface *
+    #      QV4::Heap::Sequence::m_metaSequence
+    address = self.uglySide.call(
+        'ritual_get_3QV44Heap8Sequence14m_metaSequence',
+    )
+    return QtMetaContainerPrivate.QMetaSequenceInterface._cuteAt(address)
 
   def isStoredInline(self) -> bool:
     """
@@ -213,6 +258,44 @@ class Sequence(QV4.Heap.ReferenceObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_listType.SET
+  def _setM_listType(self, value: QtPrivate.QMetaTypeInterface) -> None:
+    """
+    Writes Qt's data member 'const QtPrivate::QMetaTypeInterface *
+    QV4::Heap::Sequence::m_listType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtPrivate.QMetaTypeInterface, NoneType)):
+      raise TypeException(
+          'm_listType', value, QtPrivate.QMetaTypeInterface, NoneType)
+    #  writes the data member const QtPrivate::QMetaTypeInterface *
+    #      QV4::Heap::Sequence::m_listType
+    self.uglySide.call(
+        'ritual_set_3QV44Heap8Sequence10m_listType', self._addressOf(value),
+    )
+
+  @m_metaSequence.SET
+  def _setM_metaSequence(
+      self,
+      value: QtMetaContainerPrivate.QMetaSequenceInterface,
+  ) -> None:
+    """
+    Writes Qt's data member 'const
+    QtMetaContainerPrivate::QMetaSequenceInterface *
+    QV4::Heap::Sequence::m_metaSequence'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtMetaContainerPrivate.QMetaSequenceInterface, NoneType)):
+      raise TypeException(
+          'm_metaSequence', value, QtMetaContainerPrivate.QMetaSequenceInterface, NoneType)
+    #  writes the data member const
+    #      QtMetaContainerPrivate::QMetaSequenceInterface *
+    #      QV4::Heap::Sequence::m_metaSequence
+    self.uglySide.call(
+        'ritual_set_3QV44Heap8Sequence14m_metaSequence',
+        self._addressOf(value),
+    )
+
   @overload(QVariant)
   def setVariant(self, variant: QVariant) -> bool:
     """
@@ -245,6 +328,18 @@ class Sequence(QV4.Heap.ReferenceObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::Heap::Sequence::Sequence()': the compiler refuses its ritual
+    as it would be written here: call to deleted function 'operator new'.
+    """
+    raise NotImplementedError(
+        "'QV4.Heap.Sequence.__init__' has no cute function yet. Qt's "
+        "'QV4::Heap::Sequence::Sequence()': the compiler refuses its ritual "
+        "as it would be written here: call to deleted function 'operator "
+        "new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

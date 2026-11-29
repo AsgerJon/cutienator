@@ -29,6 +29,60 @@
     ],
     "ritual_take_Q3DInputHandlerPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_22Q3DInputHandlerPrivate5q_ptr": ["address", "address"],
+    "ritual_set_22Q3DInputHandlerPrivate5q_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22Q3DInputHandlerPrivate12m_inputState": ["int", "address"],
+    "ritual_set_22Q3DInputHandlerPrivate12m_inputState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22Q3DInputHandlerPrivate17m_rotationEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_22Q3DInputHandlerPrivate17m_rotationEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22Q3DInputHandlerPrivate13m_zoomEnabled": ["bool", "address"],
+    "ritual_set_22Q3DInputHandlerPrivate13m_zoomEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22Q3DInputHandlerPrivate18m_selectionEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_22Q3DInputHandlerPrivate18m_selectionEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22Q3DInputHandlerPrivate21m_zoomAtTargetEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_22Q3DInputHandlerPrivate21m_zoomAtTargetEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22Q3DInputHandlerPrivate21m_zoomAtTargetPending": [
+      "bool", "address"
+    ],
+    "ritual_set_22Q3DInputHandlerPrivate21m_zoomAtTargetPending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22Q3DInputHandlerPrivate12m_controller": [
+      "address", "address"
+    ],
+    "ritual_set_22Q3DInputHandlerPrivate12m_controller": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22Q3DInputHandlerPrivate20m_requestedZoomLevel": [
+      "float", "address"
+    ],
+    "ritual_set_22Q3DInputHandlerPrivate20m_requestedZoomLevel": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_22Q3DInputHandlerPrivate17m_driftMultiplier": [
+      "float", "address"
+    ],
+    "ritual_set_22Q3DInputHandlerPrivate17m_driftMultiplier": [
+      "nothing", "address", "float"
     ]
   }
 }

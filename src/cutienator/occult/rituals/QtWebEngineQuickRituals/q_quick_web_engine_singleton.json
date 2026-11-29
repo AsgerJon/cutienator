@@ -29,6 +29,7 @@
     "ritual_ZNK24QQuickWebEngineSingleton6scriptEv": ["address", "address"],
     "ritual_take_QQuickWebEngineSingleton": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_ZN24QQuickWebEngineSingletonC1Ev": ["address"]
   }
 }

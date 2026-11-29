@@ -216,3 +216,44 @@ void ritual_drop_Qt3DAnimation_Animation_Skeleton__QVector_Qt3DCore_Sqt(
     QVector<Qt3DCore::Sqt> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/6.12.0/Qt3DCore/private/sqt_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QVector<QString>
+//      Qt3DAnimation::Animation::Skeleton::m_jointNames
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_13Qt3DAnimation9Animation8Skeleton12m_jointNames(
+    Qt3DAnimation::Animation::Skeleton *self) {
+  return &self->m_jointNames;
+}
+
+//  writes the data member QVector<QString>
+//      Qt3DAnimation::Animation::Skeleton::m_jointNames
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation8Skeleton12m_jointNames(
+    Qt3DAnimation::Animation::Skeleton *self,
+    const QList<QString> *value) {
+  self->m_jointNames = *value;
+}
+
+//  reads the data member QVector<Qt3DCore::Sqt>
+//      Qt3DAnimation::Animation::Skeleton::m_jointLocalPoses
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::Sqt> *ritual_get_13Qt3DAnimation9Animation8Skeleton17m_jointLocalPoses(
+    Qt3DAnimation::Animation::Skeleton *self) {
+  return &self->m_jointLocalPoses;
+}
+
+//  writes the data member QVector<Qt3DCore::Sqt>
+//      Qt3DAnimation::Animation::Skeleton::m_jointLocalPoses
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation8Skeleton17m_jointLocalPoses(
+    Qt3DAnimation::Animation::Skeleton *self,
+    const QList<Qt3DCore::Sqt> *value) {
+  self->m_jointLocalPoses = *value;
+}

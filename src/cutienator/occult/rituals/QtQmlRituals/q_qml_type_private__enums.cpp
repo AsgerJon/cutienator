@@ -12,3 +12,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15QQmlTypePrivate5EnumsD1Ev(QQmlTypePrivate::Enums *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlTypePrivate::Enums::Enums()
+extern "C" Q_DECL_EXPORT
+QQmlTypePrivate::Enums *ritual_ZN15QQmlTypePrivate5EnumsC1Ev() {
+  return new QQmlTypePrivate::Enums();
+}
+
+//  QQmlTypePrivate::Enums::Enums(const QQmlTypePrivate::Enums &other)
+extern "C" Q_DECL_EXPORT
+QQmlTypePrivate::Enums *ritual_ZN15QQmlTypePrivate5EnumsC1ERKS0_(
+    const QQmlTypePrivate::Enums *other) {
+  return new QQmlTypePrivate::Enums(*other);
+}

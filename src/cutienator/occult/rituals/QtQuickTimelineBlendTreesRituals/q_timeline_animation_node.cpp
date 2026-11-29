@@ -130,3 +130,91 @@ void ritual_ZN22QTimelineAnimationNode21updateAnimationTargetEv(
     QTimelineAnimationNode *self) {
   self->updateAnimationTarget();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobjectdefs.h>
+
+//  reads the data member QQuickTimelineAnimation *
+//      QTimelineAnimationNode::m_animation
+extern "C" Q_DECL_EXPORT
+QQuickTimelineAnimation *ritual_get_22QTimelineAnimationNode11m_animation(
+    QTimelineAnimationNode *self) {
+  return self->m_animation;
+}
+
+//  writes the data member QQuickTimelineAnimation *
+//      QTimelineAnimationNode::m_animation
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QTimelineAnimationNode11m_animation(
+    QTimelineAnimationNode *self,
+    QQuickTimelineAnimation *value) {
+  self->m_animation = value;
+}
+
+//  reads the data member QQuickTimeline * QTimelineAnimationNode::m_timeline
+extern "C" Q_DECL_EXPORT
+QQuickTimeline *ritual_get_22QTimelineAnimationNode10m_timeline(
+    QTimelineAnimationNode *self) {
+  return self->m_timeline;
+}
+
+//  writes the data member QQuickTimeline *
+//      QTimelineAnimationNode::m_timeline
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QTimelineAnimationNode10m_timeline(
+    QTimelineAnimationNode *self,
+    QQuickTimeline *value) {
+  self->m_timeline = value;
+}
+
+//  reads the data member qreal QTimelineAnimationNode::m_currentFrame
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QTimelineAnimationNode14m_currentFrame(
+    QTimelineAnimationNode *self) {
+  return self->m_currentFrame;
+}
+
+//  writes the data member qreal QTimelineAnimationNode::m_currentFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QTimelineAnimationNode14m_currentFrame(
+    QTimelineAnimationNode *self,
+    qreal value) {
+  self->m_currentFrame = value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QTimelineAnimationNode::m_animationDestroyedConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_22QTimelineAnimationNode30m_animationDestroyedConnection(
+    QTimelineAnimationNode *self) {
+  return &self->m_animationDestroyedConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QTimelineAnimationNode::m_animationDestroyedConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QTimelineAnimationNode30m_animationDestroyedConnection(
+    QTimelineAnimationNode *self,
+    const QMetaObject::Connection *value) {
+  self->m_animationDestroyedConnection = *value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QTimelineAnimationNode::m_timelineDestroyedConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_22QTimelineAnimationNode29m_timelineDestroyedConnection(
+    QTimelineAnimationNode *self) {
+  return &self->m_timelineDestroyedConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QTimelineAnimationNode::m_timelineDestroyedConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QTimelineAnimationNode29m_timelineDestroyedConnection(
+    QTimelineAnimationNode *self,
+    const QMetaObject::Connection *value) {
+  self->m_timelineDestroyedConnection = *value;
+}

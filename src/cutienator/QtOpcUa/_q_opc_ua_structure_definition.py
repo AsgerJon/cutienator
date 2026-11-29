@@ -291,6 +291,18 @@ class QOpcUaStructureDefinition(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaStructureDefinition:
+    """
+    Gives a new QOpcUaStructureDefinition made by Qt's copy constructor: a
+    C++ QOpcUaStructureDefinition of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QOpcUaStructureDefinition(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaStructureDefinition:
+    """As '__copy__': C++ copies a QOpcUaStructureDefinition whole."""
+    return QOpcUaStructureDefinition(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaStructureDefinition) -> bool:
     """

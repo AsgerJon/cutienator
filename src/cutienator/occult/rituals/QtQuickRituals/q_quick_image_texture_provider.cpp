@@ -266,3 +266,52 @@ QSGTexture *ritual_own_ZNK26QQuickImageTextureProvider7textureEv(
     const QQuickImageTextureProvider *self) {
   return self->QQuickImageTextureProvider::texture();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSGTexture * QQuickImageTextureProvider::m_texture
+extern "C" Q_DECL_EXPORT
+QSGTexture *ritual_get_26QQuickImageTextureProvider9m_texture(
+    QQuickImageTextureProvider *self) {
+  return self->m_texture;
+}
+
+//  writes the data member QSGTexture * QQuickImageTextureProvider::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickImageTextureProvider9m_texture(
+    QQuickImageTextureProvider *self,
+    QSGTexture *value) {
+  self->m_texture = value;
+}
+
+//  reads the data member bool QQuickImageTextureProvider::m_smooth
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuickImageTextureProvider8m_smooth(
+    QQuickImageTextureProvider *self) {
+  return self->m_smooth;
+}
+
+//  writes the data member bool QQuickImageTextureProvider::m_smooth
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickImageTextureProvider8m_smooth(
+    QQuickImageTextureProvider *self,
+    bool value) {
+  self->m_smooth = value;
+}
+
+//  reads the data member bool QQuickImageTextureProvider::m_mipmap
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuickImageTextureProvider8m_mipmap(
+    QQuickImageTextureProvider *self) {
+  return self->m_mipmap;
+}
+
+//  writes the data member bool QQuickImageTextureProvider::m_mipmap
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickImageTextureProvider8m_mipmap(
+    QQuickImageTextureProvider *self,
+    bool value) {
+  self->m_mipmap = value;
+}

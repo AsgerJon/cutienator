@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -47,7 +50,9 @@ class ReferenceObjectEndpoint(QQmlNotifierEndpoint):
   -----------
 
   No function of Qt's QV4::Heap::ReferenceObjectEndpoint yet. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QV4::Heap::ReferenceObjectEndpoint that Python can read are attributes, 1
+  in all: 'reference'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,6 +105,12 @@ class ReferenceObjectEndpoint(QQmlNotifierEndpoint):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Heap::ReferenceObjectEndpoint, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  reference = Field()
 
   #  Virtual Variables
 
@@ -107,9 +118,39 @@ class ReferenceObjectEndpoint(QQmlNotifierEndpoint):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @reference.GET
+  def _getReference(self) -> Optional[QV4.Heap.ReferenceObject]:
+    """
+    Reads Qt's data member 'QV4::Heap::ReferenceObject *
+    QV4::Heap::ReferenceObjectEndpoint::reference'.
+    """
+    #  reads the data member ReferenceObject *
+    #      QV4::Heap::ReferenceObjectEndpoint::reference
+    address = self.uglySide.call(
+        'ritual_get_3QV44Heap23ReferenceObjectEndpoint9reference',
+    )
+    return QV4.Heap.ReferenceObject._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @reference.SET
+  def _setReference(self, value: QV4.Heap.ReferenceObject) -> None:
+    """
+    Writes Qt's data member 'QV4::Heap::ReferenceObject *
+    QV4::Heap::ReferenceObjectEndpoint::reference'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Heap.ReferenceObject, NoneType)):
+      raise TypeException(
+          'reference', value, QV4.Heap.ReferenceObject, NoneType)
+    #  writes the data member ReferenceObject *
+    #      QV4::Heap::ReferenceObjectEndpoint::reference
+    self.uglySide.call(
+        'ritual_set_3QV44Heap23ReferenceObjectEndpoint9reference',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -118,6 +159,18 @@ class ReferenceObjectEndpoint(QQmlNotifierEndpoint):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> ReferenceObjectEndpoint:
+    """
+    Gives a new QV4::Heap::ReferenceObjectEndpoint made by Qt's copy
+    constructor: a C++ QV4::Heap::ReferenceObjectEndpoint of its own, which
+    Python owns, holding what this one holds.
+    """
+    return ReferenceObjectEndpoint(self)
+
+  def __deepcopy__(self, memo: dict) -> ReferenceObjectEndpoint:
+    """As '__copy__': C++ copies a QV4::Heap::ReferenceObjectEndpoint whole."""
+    return ReferenceObjectEndpoint(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -147,6 +200,31 @@ class ReferenceObjectEndpoint(QQmlNotifierEndpoint):
         'ritual_ZN3QV44Heap23ReferenceObjectEndpointC1EPNS0_15ReferenceObje'
         'ctE',
         self._addressOf(reference),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ReferenceObjectEndpoint) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::ReferenceObjectEndpoint::ReferenceObjectEndpoint(const
+    QV4::Heap::ReferenceObjectEndpoint &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-referenceobjectendpoint.html
+
+    Parameters
+    ----------
+
+    other : ReferenceObjectEndpoint
+      Passed on as a value: Qt reads the C++
+      QV4::Heap::ReferenceObjectEndpoint, which stays Python's own.
+    """
+    #  QV4::Heap::ReferenceObjectEndpoint::ReferenceObjectEndpoint(const
+    #      QV4::Heap::ReferenceObjectEndpoint &other)
+    self._noteCreation(ReferenceObjectEndpoint, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap23ReferenceObjectEndpointC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

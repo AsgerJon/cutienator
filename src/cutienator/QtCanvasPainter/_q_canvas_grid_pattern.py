@@ -421,6 +421,18 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCanvasGridPattern:
+    """
+    Gives a new QCanvasGridPattern made by Qt's copy constructor: a C++
+    QCanvasGridPattern of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QCanvasGridPattern(self)
+
+  def __deepcopy__(self, memo: dict) -> QCanvasGridPattern:
+    """As '__copy__': C++ copies a QCanvasGridPattern whole."""
+    return QCanvasGridPattern(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QCanvasGridPattern) -> bool:
     """

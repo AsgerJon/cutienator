@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -44,7 +46,9 @@ class NumericLiteralPropertyName(QQmlJS.AST.PropertyName):
 
   Every function of Qt's QQmlJS::AST::NumericLiteralPropertyName that has a
   ritual and that Python can call so far, 1 name in all: 'asString'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlJS::AST::NumericLiteralPropertyName that Python can read are
+  attributes, 1 in all: 'id'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,12 +95,31 @@ class NumericLiteralPropertyName(QQmlJS.AST.PropertyName):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::NumericLiteralPropertyName, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  id = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @id.GET
+  def _getId(self) -> float:
+    """
+    Reads Qt's data member 'double
+    QQmlJS::AST::NumericLiteralPropertyName::id'.
+    """
+    #  reads the data member double
+    #      QQmlJS::AST::NumericLiteralPropertyName::id
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS3AST26NumericLiteralPropertyName2id',
+    )
 
   def asString(self) -> str:
     """
@@ -122,6 +145,21 @@ class NumericLiteralPropertyName(QQmlJS.AST.PropertyName):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @id.SET
+  def _setId(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double
+    QQmlJS::AST::NumericLiteralPropertyName::id'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('id', value, int, float)
+    #  writes the data member double
+    #      QQmlJS::AST::NumericLiteralPropertyName::id
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST26NumericLiteralPropertyName2id', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

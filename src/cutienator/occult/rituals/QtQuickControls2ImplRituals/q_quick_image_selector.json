@@ -55,6 +55,40 @@
     ],
     "ritual_own_ZN19QQuickImageSelector10classBeginEv": [
       "nothing", "address"
+    ],
+    "ritual_get_19QQuickImageSelector7m_cache": ["bool", "address"],
+    "ritual_set_19QQuickImageSelector7m_cache": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickImageSelector10m_complete": ["bool", "address"],
+    "ritual_set_19QQuickImageSelector10m_complete": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickImageSelector8m_source": ["address", "address"],
+    "ritual_set_19QQuickImageSelector8m_source": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickImageSelector6m_path": ["text", "address"],
+    "ritual_set_19QQuickImageSelector6m_path": ["nothing", "address", "text"],
+    "ritual_get_19QQuickImageSelector6m_name": ["text", "address"],
+    "ritual_set_19QQuickImageSelector6m_name": ["nothing", "address", "text"],
+    "ritual_get_19QQuickImageSelector11m_separator": ["text", "address"],
+    "ritual_set_19QQuickImageSelector11m_separator": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QQuickImageSelector11m_allStates": ["address", "address"],
+    "ritual_set_19QQuickImageSelector11m_allStates": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickImageSelector14m_activeStates": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickImageSelector14m_activeStates": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickImageSelector10m_property": ["address", "address"],
+    "ritual_set_19QQuickImageSelector10m_property": [
+      "nothing", "address", "address"
     ]
   }
 }

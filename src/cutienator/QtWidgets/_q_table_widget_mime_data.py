@@ -14,10 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..QtCore import QMimeData
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..QtCore import QList, QMimeData
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QMetaObject
 
@@ -36,6 +39,8 @@ class QTableWidgetMimeData(QMimeData):
   Every function of Qt's QTableWidgetMimeData that has a ritual and that
   Python can call so far, 1 name in all: 'metaObject'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QTableWidgetMimeData that Python can read are
+  attributes, 1 in all: 'items'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,7 +53,7 @@ class QTableWidgetMimeData(QMimeData):
   What has no ritual
   ------------------
 
-  3 of the 6 functions Qt declares: 2 not a gap; 1 leans on
+  4 of the 7 functions Qt declares: 2 not a gap; 2 leans on
   'QTableWidgetMimeData.
 
   What to expect
@@ -65,6 +70,9 @@ class QTableWidgetMimeData(QMimeData):
   - Qt tells when it has removed the C++ QTableWidgetMimeData. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
+  - Each name of Qt's QTableWidgetMimeData that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -89,12 +97,32 @@ class QTableWidgetMimeData(QMimeData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTableWidgetMimeData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  items = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @items.GET
+  def _getItems(self) -> QList[QTableWidgetItem]:
+    """
+    Reads Qt's data member 'QList<QTableWidgetItem *>
+    QTableWidgetMimeData::items' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QTableWidgetMimeData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QTableWidgetItem *>
+    #      QTableWidgetMimeData::items
+    address = self.uglySide.call('ritual_get_20QTableWidgetMimeData5items')
+    from . import QTableWidgetItem
+    return QList[QTableWidgetItem]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -121,6 +149,24 @@ class QTableWidgetMimeData(QMimeData):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @items.SET
+  def _setItems(self, value: QList[QTableWidgetItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QTableWidgetItem *>
+    QTableWidgetMimeData::items'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QTableWidgetItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QTableWidgetItem](value)
+    if not isinstance(value, QList[QTableWidgetItem]):
+      raise TypeException('items', value, QList[QTableWidgetItem])
+    #  writes the data member QList<QTableWidgetItem *>
+    #      QTableWidgetMimeData::items
+    self.uglySide.call(
+        'ritual_set_20QTableWidgetMimeData5items', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -132,6 +178,21 @@ class QTableWidgetMimeData(QMimeData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QTableWidgetMimeData::QTableWidgetMimeData()': leans on
+    'QTableWidgetMimeData::qt_metacall(QMetaObject::Call, int, void**)',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
+    """
+    raise NotImplementedError(
+        "'QTableWidgetMimeData.__init__' has no cute function yet. Qt's "
+        "'QTableWidgetMimeData::QTableWidgetMimeData()': leans on "
+        "'QTableWidgetMimeData::qt_metacall(QMetaObject::Call, int, "
+        "void**)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -14,9 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -48,8 +52,9 @@ class QHttpServerRequestFilter(CuteMixin, metaclass=MetaCute):
   'isRequestAllowed', 'isRequestWithinRate', 'isUrlSizeAllowed',
   'isTotalHeaderSizeAllowed', 'isHeaderFieldSizeAllowed',
   'isNumberOfHeaderFieldsAllowed', 'isBodySizeAllowed',
-  'maxRequestPerPeriod'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'maxRequestPerPeriod'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QHttpServerRequestFilter that Python
+  can read are attributes, 1 in all: 'm_config'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,12 +106,34 @@ class QHttpServerRequestFilter(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHttpServerRequestFilter, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_config = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_config.GET
+  def _getM_config(self) -> QHttpServerConfiguration:
+    """
+    Reads Qt's data member 'QHttpServerConfiguration
+    QHttpServerRequestFilter::m_config' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QHttpServerRequestFilter. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHttpServerConfiguration
+    #      QHttpServerRequestFilter::m_config
+    address = self.uglySide.call(
+        'ritual_get_24QHttpServerRequestFilter8m_config',
+    )
+    from . import QHttpServerConfiguration
+    return QHttpServerConfiguration._cuteInside(address, self)
 
   @overload(QHostAddress)
   def isRequestAllowed(self, peerAddress: QHostAddress) -> bool:
@@ -262,6 +289,23 @@ class QHttpServerRequestFilter(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_config.SET
+  def _setM_config(self, value: QHttpServerConfiguration) -> None:
+    """
+    Writes Qt's data member 'QHttpServerConfiguration
+    QHttpServerRequestFilter::m_config'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QHttpServerConfiguration
+    if not isinstance(value, QHttpServerConfiguration):
+      raise TypeException('m_config', value, QHttpServerConfiguration)
+    #  writes the data member QHttpServerConfiguration
+    #      QHttpServerRequestFilter::m_config
+    self.uglySide.call(
+        'ritual_set_24QHttpServerRequestFilter8m_config',
+        self._valueOf(value),
+    )
+
   @overload(QHttpServerConfiguration)
   def setConfiguration(self, config: QHttpServerConfiguration) -> None:
     """
@@ -294,9 +338,59 @@ class QHttpServerRequestFilter(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QHttpServerRequestFilter:
+    """
+    Gives a new QHttpServerRequestFilter made by Qt's copy constructor: a C++
+    QHttpServerRequestFilter of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QHttpServerRequestFilter(self)
+
+  def __deepcopy__(self, memo: dict) -> QHttpServerRequestFilter:
+    """As '__copy__': C++ copies a QHttpServerRequestFilter whole."""
+    return QHttpServerRequestFilter(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QHttpServerRequestFilter::QHttpServerRequestFilter()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverrequestfilter.html
+    """
+    #  QHttpServerRequestFilter::QHttpServerRequestFilter()
+    self._noteCreation(QHttpServerRequestFilter, lambda: Rituals.call(
+        'ritual_ZN24QHttpServerRequestFilterC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QHttpServerRequestFilter) -> None:
+    """
+    Notes what was given, for Qt's
+    'QHttpServerRequestFilter::QHttpServerRequestFilter(const
+    QHttpServerRequestFilter &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverrequestfilter.html
+
+    Parameters
+    ----------
+
+    other : QHttpServerRequestFilter
+      Passed on as a value: Qt reads the C++ QHttpServerRequestFilter, which
+      stays Python's own.
+    """
+    #  QHttpServerRequestFilter::QHttpServerRequestFilter(const
+    #      QHttpServerRequestFilter &other)
+    self._noteCreation(QHttpServerRequestFilter, lambda: Rituals.call(
+        'ritual_ZN24QHttpServerRequestFilterC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

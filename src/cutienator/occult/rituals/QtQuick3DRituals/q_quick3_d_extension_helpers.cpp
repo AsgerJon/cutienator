@@ -92,3 +92,15 @@ bool ritual_ZN24QQuick3DExtensionHelpers6isNullI15QSSGExtensionIdEEbT_(long long
   return QQuick3DExtensionHelpers::isNull<QSSGExtensionId>(
       static_cast<QSSGExtensionId>(id));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuick3DExtensionHelpers::QQuick3DExtensionHelpers(const
+//      QQuick3DExtensionHelpers &other)
+extern "C" Q_DECL_EXPORT
+QQuick3DExtensionHelpers *ritual_ZN24QQuick3DExtensionHelpersC1ERKS_(
+    const QQuick3DExtensionHelpers *other) {
+  return new QQuick3DExtensionHelpers(*other);
+}

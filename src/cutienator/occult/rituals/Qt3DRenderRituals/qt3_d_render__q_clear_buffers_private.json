@@ -14,6 +14,36 @@
     ],
     "ritual_take_Qt3DRender_QClearBuffersPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DRender20QClearBuffersPrivate13m_buffersType": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender20QClearBuffersPrivate13m_buffersType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender20QClearBuffersPrivate12m_clearColor": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender20QClearBuffersPrivate12m_clearColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender20QClearBuffersPrivate17m_clearDepthValue": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DRender20QClearBuffersPrivate17m_clearDepthValue": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DRender20QClearBuffersPrivate19m_clearStencilValue": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender20QClearBuffersPrivate19m_clearStencilValue": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender20QClearBuffersPrivate8m_buffer": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender20QClearBuffersPrivate8m_buffer": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -35,6 +35,10 @@
     ],
     "ritual_own_ZNK14QLottieEllipse11acceptsTrimEv": ["bool", "address"],
     "ritual_own_ZNK14QLottieEllipse10isAnimatedEv": ["bool", "address"],
-    "ritual_own_ZNK14QLottieEllipse12fallbackPathEv": ["address", "address"]
+    "ritual_own_ZNK14QLottieEllipse12fallbackPathEv": ["address", "address"],
+    "ritual_get_14QLottieEllipse10m_position": ["address", "address"],
+    "ritual_set_14QLottieEllipse10m_position": [
+      "nothing", "address", "address"
+    ]
   }
 }

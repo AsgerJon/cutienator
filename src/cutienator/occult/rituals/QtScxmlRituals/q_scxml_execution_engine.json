@@ -7,6 +7,16 @@
   "sigils": {
     "ritual_ZN21QScxmlExecutionEngineC1EP18QScxmlStateMachine": [
       "address", "address"
+    ],
+    "ritual_get_21QScxmlExecutionEngine12stateMachine": [
+      "address", "address"
+    ],
+    "ritual_set_21QScxmlExecutionEngine12stateMachine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QScxmlExecutionEngine9extraData": ["address", "address"],
+    "ritual_set_21QScxmlExecutionEngine9extraData": [
+      "nothing", "address", "address"
     ]
   }
 }

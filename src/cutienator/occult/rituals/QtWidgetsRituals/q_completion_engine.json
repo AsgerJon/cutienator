@@ -32,6 +32,28 @@
     "ritual_take_QCompletionEngine": ["bool", "address", "chars", "address"],
     "ritual_own_ZN17QCompletionEngine14filterOnDemandEi": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_get_17QCompletionEngine8curMatch": ["address", "address"],
+    "ritual_set_17QCompletionEngine8curMatch": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QCompletionEngine12historyMatch": ["address", "address"],
+    "ritual_set_17QCompletionEngine12historyMatch": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QCompletionEngine1c": ["address", "address"],
+    "ritual_set_17QCompletionEngine1c": ["nothing", "address", "address"],
+    "ritual_get_17QCompletionEngine8curParts": ["address", "address"],
+    "ritual_set_17QCompletionEngine8curParts": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QCompletionEngine9curParent": ["address", "address"],
+    "ritual_set_17QCompletionEngine9curParent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QCompletionEngine6curRow": ["int", "address"],
+    "ritual_set_17QCompletionEngine6curRow": ["nothing", "address", "int"],
+    "ritual_get_17QCompletionEngine4cost": ["int", "address"],
+    "ritual_set_17QCompletionEngine4cost": ["nothing", "address", "int"]
   }
 }

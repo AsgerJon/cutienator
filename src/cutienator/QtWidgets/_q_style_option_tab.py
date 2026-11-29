@@ -11,11 +11,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteFlags, CuteNum
 from ..occult import Rituals
-from . import QStyleOption
+from . import QStyleOption, QTabBar
 
 
 class QStyleOptionTab(QStyleOption):
@@ -34,7 +36,11 @@ class QStyleOptionTab(QStyleOption):
   -----------
 
   No function of Qt's QStyleOptionTab yet. It can be made from Python, in 3
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QStyleOptionTab that Python
+  can read are attributes, 13 in all: 'shape', 'text', 'icon', 'row',
+  'position', 'selectedPosition', 'cornerWidgets', 'iconSize',
+  'documentMode', 'leftButtonSize', 'rightButtonSize', 'features',
+  'tabIndex'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -153,6 +159,24 @@ class QStyleOptionTab(QStyleOption):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStyleOptionTab, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  shape = Field()
+  text = Field()
+  icon = Field()
+  row = Field()
+  position = Field()
+  selectedPosition = Field()
+  cornerWidgets = Field()
+  iconSize = Field()
+  documentMode = Field()
+  leftButtonSize = Field()
+  rightButtonSize = Field()
+  features = Field()
+  tabIndex = Field()
 
   #  Virtual Variables
 
@@ -160,9 +184,318 @@ class QStyleOptionTab(QStyleOption):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @shape.GET
+  def _getShape(self) -> QTabBar.Shape:
+    """
+    Reads Qt's data member 'QTabBar::Shape QStyleOptionTab::shape'.
+    """
+    #  reads the data member QTabBar::Shape QStyleOptionTab::shape
+    return QTabBar.Shape(self.uglySide.call(
+        'ritual_get_15QStyleOptionTab5shape',
+    ))
+
+  @text.GET
+  def _getText(self) -> str:
+    """
+    Reads Qt's data member 'QString QStyleOptionTab::text'.
+    """
+    #  reads the data member QString QStyleOptionTab::text
+    return self.uglySide.call('ritual_get_15QStyleOptionTab4text')
+
+  @icon.GET
+  def _getIcon(self) -> QIcon:
+    """
+    Reads Qt's data member 'QIcon QStyleOptionTab::icon' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QStyleOptionTab. It keeps this object alive while it is held.
+    """
+    #  reads the data member QIcon QStyleOptionTab::icon
+    address = self.uglySide.call('ritual_get_15QStyleOptionTab4icon')
+    from ..QtGui import QIcon
+    return QIcon._cuteInside(address, self)
+
+  @row.GET
+  def _getRow(self) -> int:
+    """
+    Reads Qt's data member 'int QStyleOptionTab::row'.
+    """
+    #  reads the data member int QStyleOptionTab::row
+    return self.uglySide.call('ritual_get_15QStyleOptionTab3row')
+
+  @position.GET
+  def _getPosition(self) -> TabPosition:
+    """
+    Reads Qt's data member 'QStyleOptionTab::TabPosition
+    QStyleOptionTab::position'.
+    """
+    #  reads the data member TabPosition QStyleOptionTab::position
+    return QStyleOptionTab.TabPosition(self.uglySide.call(
+        'ritual_get_15QStyleOptionTab8position',
+    ))
+
+  @selectedPosition.GET
+  def _getSelectedPosition(self) -> SelectedPosition:
+    """
+    Reads Qt's data member 'QStyleOptionTab::SelectedPosition
+    QStyleOptionTab::selectedPosition'.
+    """
+    #  reads the data member SelectedPosition
+    #      QStyleOptionTab::selectedPosition
+    return QStyleOptionTab.SelectedPosition(self.uglySide.call(
+        'ritual_get_15QStyleOptionTab16selectedPosition',
+    ))
+
+  @cornerWidgets.GET
+  def _getCornerWidgets(self) -> CornerWidgets:
+    """
+    Reads Qt's data member 'QStyleOptionTab::CornerWidgets
+    QStyleOptionTab::cornerWidgets'.
+    """
+    #  reads the data member CornerWidgets QStyleOptionTab::cornerWidgets
+    return QStyleOptionTab.CornerWidgets(self.uglySide.call(
+        'ritual_get_15QStyleOptionTab13cornerWidgets',
+    ))
+
+  @iconSize.GET
+  def _getIconSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QStyleOptionTab::iconSize' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QStyleOptionTab. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSize QStyleOptionTab::iconSize
+    address = self.uglySide.call('ritual_get_15QStyleOptionTab8iconSize')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @documentMode.GET
+  def _getDocumentMode(self) -> bool:
+    """
+    Reads Qt's data member 'bool QStyleOptionTab::documentMode'.
+    """
+    #  reads the data member bool QStyleOptionTab::documentMode
+    return self.uglySide.call('ritual_get_15QStyleOptionTab12documentMode')
+
+  @leftButtonSize.GET
+  def _getLeftButtonSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QStyleOptionTab::leftButtonSize' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QStyleOptionTab. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSize QStyleOptionTab::leftButtonSize
+    address = self.uglySide.call(
+        'ritual_get_15QStyleOptionTab14leftButtonSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @rightButtonSize.GET
+  def _getRightButtonSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QStyleOptionTab::rightButtonSize' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QStyleOptionTab. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSize QStyleOptionTab::rightButtonSize
+    address = self.uglySide.call(
+        'ritual_get_15QStyleOptionTab15rightButtonSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @features.GET
+  def _getFeatures(self) -> TabFeatures:
+    """
+    Reads Qt's data member 'QStyleOptionTab::TabFeatures
+    QStyleOptionTab::features'.
+    """
+    #  reads the data member TabFeatures QStyleOptionTab::features
+    return QStyleOptionTab.TabFeatures(self.uglySide.call(
+        'ritual_get_15QStyleOptionTab8features',
+    ))
+
+  @tabIndex.GET
+  def _getTabIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QStyleOptionTab::tabIndex'.
+    """
+    #  reads the data member int QStyleOptionTab::tabIndex
+    return self.uglySide.call('ritual_get_15QStyleOptionTab8tabIndex')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @shape.SET
+  def _setShape(self, value: QTabBar.Shape) -> None:
+    """
+    Writes Qt's data member 'QTabBar::Shape QStyleOptionTab::shape'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QTabBar.Shape):
+      raise TypeException('shape', value, QTabBar.Shape)
+    #  writes the data member QTabBar::Shape QStyleOptionTab::shape
+    self.uglySide.call('ritual_set_15QStyleOptionTab5shape', value.value)
+
+  @text.SET
+  def _setText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QStyleOptionTab::text'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('text', value, str)
+    #  writes the data member QString QStyleOptionTab::text
+    self.uglySide.call('ritual_set_15QStyleOptionTab4text', value)
+
+  @icon.SET
+  def _setIcon(self, value: QIcon) -> None:
+    """
+    Writes Qt's data member 'QIcon QStyleOptionTab::icon'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QIcon
+    if not isinstance(value, QIcon):
+      raise TypeException('icon', value, QIcon)
+    #  writes the data member QIcon QStyleOptionTab::icon
+    self.uglySide.call(
+        'ritual_set_15QStyleOptionTab4icon', self._valueOf(value),
+    )
+
+  @row.SET
+  def _setRow(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStyleOptionTab::row'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('row', value, int)
+    #  writes the data member int QStyleOptionTab::row
+    self.uglySide.call('ritual_set_15QStyleOptionTab3row', value)
+
+  @position.SET
+  def _setPosition(self, value: TabPosition) -> None:
+    """
+    Writes Qt's data member 'QStyleOptionTab::TabPosition
+    QStyleOptionTab::position'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QStyleOptionTab.TabPosition):
+      raise TypeException('position', value, QStyleOptionTab.TabPosition)
+    #  writes the data member TabPosition QStyleOptionTab::position
+    self.uglySide.call('ritual_set_15QStyleOptionTab8position', value.value)
+
+  @selectedPosition.SET
+  def _setSelectedPosition(self, value: SelectedPosition) -> None:
+    """
+    Writes Qt's data member 'QStyleOptionTab::SelectedPosition
+    QStyleOptionTab::selectedPosition'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyleOptionTab.SelectedPosition):
+      raise TypeException(
+          'selectedPosition', value, QStyleOptionTab.SelectedPosition)
+    #  writes the data member SelectedPosition
+    #      QStyleOptionTab::selectedPosition
+    self.uglySide.call(
+        'ritual_set_15QStyleOptionTab16selectedPosition', value.value,
+    )
+
+  @cornerWidgets.SET
+  def _setCornerWidgets(self, value: CornerWidgets) -> None:
+    """
+    Writes Qt's data member 'QStyleOptionTab::CornerWidgets
+    QStyleOptionTab::cornerWidgets'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyleOptionTab.CornerWidgets):
+      raise TypeException(
+          'cornerWidgets', value, QStyleOptionTab.CornerWidgets)
+    #  writes the data member CornerWidgets QStyleOptionTab::cornerWidgets
+    self.uglySide.call(
+        'ritual_set_15QStyleOptionTab13cornerWidgets', value.value,
+    )
+
+  @iconSize.SET
+  def _setIconSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QStyleOptionTab::iconSize'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('iconSize', value, QSize)
+    #  writes the data member QSize QStyleOptionTab::iconSize
+    self.uglySide.call(
+        'ritual_set_15QStyleOptionTab8iconSize', self._valueOf(value),
+    )
+
+  @documentMode.SET
+  def _setDocumentMode(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QStyleOptionTab::documentMode'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('documentMode', value, bool)
+    #  writes the data member bool QStyleOptionTab::documentMode
+    self.uglySide.call('ritual_set_15QStyleOptionTab12documentMode', value)
+
+  @leftButtonSize.SET
+  def _setLeftButtonSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QStyleOptionTab::leftButtonSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('leftButtonSize', value, QSize)
+    #  writes the data member QSize QStyleOptionTab::leftButtonSize
+    self.uglySide.call(
+        'ritual_set_15QStyleOptionTab14leftButtonSize', self._valueOf(value),
+    )
+
+  @rightButtonSize.SET
+  def _setRightButtonSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QStyleOptionTab::rightButtonSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('rightButtonSize', value, QSize)
+    #  writes the data member QSize QStyleOptionTab::rightButtonSize
+    self.uglySide.call(
+        'ritual_set_15QStyleOptionTab15rightButtonSize',
+        self._valueOf(value),
+    )
+
+  @features.SET
+  def _setFeatures(self, value: TabFeatures) -> None:
+    """
+    Writes Qt's data member 'QStyleOptionTab::TabFeatures
+    QStyleOptionTab::features'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QStyleOptionTab.TabFeatures):
+      raise TypeException('features', value, QStyleOptionTab.TabFeatures)
+    #  writes the data member TabFeatures QStyleOptionTab::features
+    self.uglySide.call('ritual_set_15QStyleOptionTab8features', value.value)
+
+  @tabIndex.SET
+  def _setTabIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStyleOptionTab::tabIndex'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('tabIndex', value, int)
+    #  writes the data member int QStyleOptionTab::tabIndex
+    self.uglySide.call('ritual_set_15QStyleOptionTab8tabIndex', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -171,6 +504,18 @@ class QStyleOptionTab(QStyleOption):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStyleOptionTab:
+    """
+    Gives a new QStyleOptionTab made by Qt's copy constructor: a C++
+    QStyleOptionTab of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QStyleOptionTab(self)
+
+  def __deepcopy__(self, memo: dict) -> QStyleOptionTab:
+    """As '__copy__': C++ copies a QStyleOptionTab whole."""
+    return QStyleOptionTab(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

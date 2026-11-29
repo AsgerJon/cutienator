@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -70,7 +72,9 @@ class QQuickPathRectangle(QQuickCurve):
   'topLeftBevelChanged', 'topRightBevelChanged', 'bottomLeftBevelChanged',
   'bottomRightBevelChanged', 'emitCornerRadiusChanged',
   'emitCornerBevelChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickPathRectangle that Python can
+  read are attributes, 3 in all: '_width', '_height', '_strokeAdjustment';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -167,12 +171,46 @@ class QQuickPathRectangle(QQuickCurve):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPathRectangle, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _width = Field()
+  _height = Field()
+  _strokeAdjustment = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_width.GET
+  def _getWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathRectangle::_width'.
+    """
+    #  reads the data member qreal QQuickPathRectangle::_width
+    return self.uglySide.call('ritual_get_19QQuickPathRectangle6_width')
+
+  @_height.GET
+  def _getHeight(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathRectangle::_height'.
+    """
+    #  reads the data member qreal QQuickPathRectangle::_height
+    return self.uglySide.call('ritual_get_19QQuickPathRectangle7_height')
+
+  @_strokeAdjustment.GET
+  def _getStrokeAdjustment(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathRectangle::_strokeAdjustment'.
+    """
+    #  reads the data member qreal QQuickPathRectangle::_strokeAdjustment
+    return self.uglySide.call(
+        'ritual_get_19QQuickPathRectangle17_strokeAdjustment',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -384,6 +422,41 @@ class QQuickPathRectangle(QQuickCurve):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_width.SET
+  def _setWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathRectangle::_width'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_width', value, int, float)
+    #  writes the data member qreal QQuickPathRectangle::_width
+    self.uglySide.call('ritual_set_19QQuickPathRectangle6_width', value)
+
+  @_height.SET
+  def _setHeight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathRectangle::_height'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_height', value, int, float)
+    #  writes the data member qreal QQuickPathRectangle::_height
+    self.uglySide.call('ritual_set_19QQuickPathRectangle7_height', value)
+
+  @_strokeAdjustment.SET
+  def _setStrokeAdjustment(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathRectangle::_strokeAdjustment'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_strokeAdjustment', value, int, float)
+    #  writes the data member qreal QQuickPathRectangle::_strokeAdjustment
+    self.uglySide.call(
+        'ritual_set_19QQuickPathRectangle17_strokeAdjustment', value,
+    )
 
   @overload(float)
   def setWidth(self, width: float) -> None:

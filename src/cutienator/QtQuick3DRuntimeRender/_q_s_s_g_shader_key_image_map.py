@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -41,7 +42,7 @@ class QSSGShaderKeyImageMap(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QSSGShaderKeyImageMap yet. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -170,6 +171,18 @@ class QSSGShaderKeyImageMap(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGShaderKeyImageMap:
+    """
+    Gives a new QSSGShaderKeyImageMap made by Qt's copy constructor: a C++
+    QSSGShaderKeyImageMap of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QSSGShaderKeyImageMap(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGShaderKeyImageMap:
+    """As '__copy__': C++ copies a QSSGShaderKeyImageMap whole."""
+    return QSSGShaderKeyImageMap(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -194,6 +207,29 @@ class QSSGShaderKeyImageMap(CuteMixin, metaclass=MetaCute):
     #  QSSGShaderKeyImageMap::QSSGShaderKeyImageMap(const char *inName)
     self._noteCreation(QSSGShaderKeyImageMap, lambda: Rituals.call(
         'ritual_ZN21QSSGShaderKeyImageMapC1EPKc', self._bytesOf(inName),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGShaderKeyImageMap) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGShaderKeyImageMap::QSSGShaderKeyImageMap(const QSSGShaderKeyImageMap
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshaderkeyimagemap.html#QSSGShaderKeyImageMap
+
+    Parameters
+    ----------
+
+    other : QSSGShaderKeyImageMap
+      Passed on as a value: Qt reads the C++ QSSGShaderKeyImageMap, which
+      stays Python's own.
+    """
+    #  QSSGShaderKeyImageMap::QSSGShaderKeyImageMap(const
+    #      QSSGShaderKeyImageMap &other)
+    self._noteCreation(QSSGShaderKeyImageMap, lambda: Rituals.call(
+        'ritual_ZN21QSSGShaderKeyImageMapC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

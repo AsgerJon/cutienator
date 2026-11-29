@@ -267,3 +267,66 @@ QRectF *ritual_ZNK21QGraphicsSceneBspTree12rectForIndexEi(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+#include <QtCore/qlist.h>
+
+//  QGraphicsSceneBspTree::QGraphicsSceneBspTree(const QGraphicsSceneBspTree
+//      &other)
+extern "C" Q_DECL_EXPORT
+QGraphicsSceneBspTree *ritual_ZN21QGraphicsSceneBspTreeC1ERKS_(
+    const QGraphicsSceneBspTree *other) {
+  return new QGraphicsSceneBspTree(*other);
+}
+
+//  reads the data member QList<Node> QGraphicsSceneBspTree::nodes
+extern "C" Q_DECL_EXPORT
+QList<QGraphicsSceneBspTree::Node> *ritual_get_21QGraphicsSceneBspTree5nodes(
+    QGraphicsSceneBspTree *self) {
+  return &self->nodes;
+}
+
+//  writes the data member QList<Node> QGraphicsSceneBspTree::nodes
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsSceneBspTree5nodes(
+    QGraphicsSceneBspTree *self,
+    const QList<QGraphicsSceneBspTree::Node> *value) {
+  self->nodes = *value;
+}
+
+//  reads the data member int QGraphicsSceneBspTree::leafCnt
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QGraphicsSceneBspTree7leafCnt(QGraphicsSceneBspTree *self) {
+  return self->leafCnt;
+}
+
+//  writes the data member int QGraphicsSceneBspTree::leafCnt
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsSceneBspTree7leafCnt(
+    QGraphicsSceneBspTree *self,
+    int value) {
+  self->leafCnt = value;
+}
+
+//  reads the data member QRectF QGraphicsSceneBspTree::rect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_21QGraphicsSceneBspTree4rect(
+    QGraphicsSceneBspTree *self) {
+  return &self->rect;
+}
+
+//  writes the data member QRectF QGraphicsSceneBspTree::rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsSceneBspTree4rect(
+    QGraphicsSceneBspTree *self,
+    const QRectF *value) {
+  self->rect = *value;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

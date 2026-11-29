@@ -31,6 +31,35 @@
     "ritual_list_at_QXmlStreamEntityDeclaration": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QXmlStreamEntityDeclaration": ["nothing", "address"]
+    "ritual_list_drop_QXmlStreamEntityDeclaration": ["nothing", "address"],
+    "ritual_ZN27QXmlStreamEntityDeclarationC1ERKS_": ["address", "address"],
+    "ritual_get_27QXmlStreamEntityDeclaration6m_name": ["address", "address"],
+    "ritual_set_27QXmlStreamEntityDeclaration6m_name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QXmlStreamEntityDeclaration14m_notationName": [
+      "address", "address"
+    ],
+    "ritual_set_27QXmlStreamEntityDeclaration14m_notationName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QXmlStreamEntityDeclaration10m_systemId": [
+      "address", "address"
+    ],
+    "ritual_set_27QXmlStreamEntityDeclaration10m_systemId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QXmlStreamEntityDeclaration10m_publicId": [
+      "address", "address"
+    ],
+    "ritual_set_27QXmlStreamEntityDeclaration10m_publicId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QXmlStreamEntityDeclaration7m_value": [
+      "address", "address"
+    ],
+    "ritual_set_27QXmlStreamEntityDeclaration7m_value": [
+      "nothing", "address", "address"
+    ]
   }
 }

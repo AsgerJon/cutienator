@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class QGeoCoordinatePrivate(QSharedData):
 
   Every function of Qt's QGeoCoordinatePrivate that has a ritual and that
   Python can call so far, 2 names in all: 'atDistanceAndAzimuth', 'get'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QGeoCoordinatePrivate that Python can read are attributes, 3 in all:
+  'lat', 'lng', 'alt'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -177,6 +181,14 @@ class QGeoCoordinatePrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoCoordinatePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  lat = Field()
+  lng = Field()
+  alt = Field()
 
   #  Virtual Variables
 
@@ -184,9 +196,66 @@ class QGeoCoordinatePrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @lat.GET
+  def _getLat(self) -> float:
+    """
+    Reads Qt's data member 'double QGeoCoordinatePrivate::lat'.
+    """
+    #  reads the data member double QGeoCoordinatePrivate::lat
+    return self.uglySide.call('ritual_get_21QGeoCoordinatePrivate3lat')
+
+  @lng.GET
+  def _getLng(self) -> float:
+    """
+    Reads Qt's data member 'double QGeoCoordinatePrivate::lng'.
+    """
+    #  reads the data member double QGeoCoordinatePrivate::lng
+    return self.uglySide.call('ritual_get_21QGeoCoordinatePrivate3lng')
+
+  @alt.GET
+  def _getAlt(self) -> float:
+    """
+    Reads Qt's data member 'double QGeoCoordinatePrivate::alt'.
+    """
+    #  reads the data member double QGeoCoordinatePrivate::alt
+    return self.uglySide.call('ritual_get_21QGeoCoordinatePrivate3alt')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @lat.SET
+  def _setLat(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double QGeoCoordinatePrivate::lat'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('lat', value, int, float)
+    #  writes the data member double QGeoCoordinatePrivate::lat
+    self.uglySide.call('ritual_set_21QGeoCoordinatePrivate3lat', value)
+
+  @lng.SET
+  def _setLng(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double QGeoCoordinatePrivate::lng'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('lng', value, int, float)
+    #  writes the data member double QGeoCoordinatePrivate::lng
+    self.uglySide.call('ritual_set_21QGeoCoordinatePrivate3lng', value)
+
+  @alt.SET
+  def _setAlt(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double QGeoCoordinatePrivate::alt'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('alt', value, int, float)
+    #  writes the data member double QGeoCoordinatePrivate::alt
+    self.uglySide.call('ritual_set_21QGeoCoordinatePrivate3alt', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -195,6 +264,18 @@ class QGeoCoordinatePrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QGeoCoordinatePrivate:
+    """
+    Gives a new QGeoCoordinatePrivate made by Qt's copy constructor: a C++
+    QGeoCoordinatePrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QGeoCoordinatePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoCoordinatePrivate:
+    """As '__copy__': C++ copies a QGeoCoordinatePrivate whole."""
+    return QGeoCoordinatePrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

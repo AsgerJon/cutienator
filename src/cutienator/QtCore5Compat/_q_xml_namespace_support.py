@@ -37,6 +37,9 @@ class QXmlNamespaceSupport(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QXmlNamespaceSupport::~QXmlNamespaceSupport()': the destructor:
     Python never removes a C++ QXmlNamespaceSupport.
+  - Qt's 'reads the data member QXmlNamespaceSupportPrivate *
+    QXmlNamespaceSupport::d': gives 'QXmlNamespaceSupportPrivate', which has
+    no cute class yet.
 
   What has no ritual
   ------------------

@@ -18,6 +18,19 @@
     "ritual_ZltRKN16QQmlMetaTypeData12VersionedUriES2_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN16QQmlMetaTypeData12VersionedUriD1Ev": ["nothing", "address"]
+    "ritual_ZN16QQmlMetaTypeData12VersionedUriD1Ev": ["nothing", "address"],
+    "ritual_ZN16QQmlMetaTypeData12VersionedUriC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_16QQmlMetaTypeData12VersionedUri3uri": ["text", "address"],
+    "ritual_set_16QQmlMetaTypeData12VersionedUri3uri": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_16QQmlMetaTypeData12VersionedUri12majorVersion": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_16QQmlMetaTypeData12VersionedUri12majorVersion": [
+      "nothing", "address", "unsigned char"
+    ]
   }
 }

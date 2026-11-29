@@ -52,6 +52,21 @@
     ],
     "ritual_take_qdesigner_internal_QDesignerMimeData": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_18qdesigner_internal17QDesignerMimeData7m_items": [
+      "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal17QDesignerMimeData16m_globalStartPos": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal17QDesignerMimeData16m_globalStartPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal17QDesignerMimeData9m_hotSpot": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal17QDesignerMimeData9m_hotSpot": [
+      "nothing", "address", "address"
     ]
   }
 }

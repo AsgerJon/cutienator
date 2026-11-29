@@ -408,3 +408,20 @@ void ritual_own_ZN15QMimeTypeParser19processMagicMatcherERK21QMimeMagicRuleMatch
 
 #endif  // QT_CONFIG(mimetype)
 #endif  // QT_CONFIG(mimetype)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(mimetype)
+#if QT_CONFIG(mimetype)
+
+//  reads the data member QMimeXMLProvider & QMimeTypeParser::m_provider
+extern "C" Q_DECL_EXPORT
+QMimeXMLProvider *ritual_get_15QMimeTypeParser10m_provider(
+    QMimeTypeParser *self) {
+  return &(self->m_provider);
+}
+
+#endif  // QT_CONFIG(mimetype)
+#endif  // QT_CONFIG(mimetype)

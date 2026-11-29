@@ -5,6 +5,28 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN22QHelpCollectionHandler8FileInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN22QHelpCollectionHandler8FileInfoD1Ev": ["nothing", "address"],
+    "ritual_ZN22QHelpCollectionHandler8FileInfoC1Ev": ["address"],
+    "ritual_ZN22QHelpCollectionHandler8FileInfoC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_22QHelpCollectionHandler8FileInfo8fileName": [
+      "text", "address"
+    ],
+    "ritual_set_22QHelpCollectionHandler8FileInfo8fileName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QHelpCollectionHandler8FileInfo10folderName": [
+      "text", "address"
+    ],
+    "ritual_set_22QHelpCollectionHandler8FileInfo10folderName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QHelpCollectionHandler8FileInfo13namespaceName": [
+      "text", "address"
+    ],
+    "ritual_set_22QHelpCollectionHandler8FileInfo13namespaceName": [
+      "nothing", "address", "text"
+    ]
   }
 }

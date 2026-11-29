@@ -158,3 +158,59 @@ QObject *ritual_ZNK18QQuickDragMimeData6sourceEv(
 
 #endif  // QT_CONFIG(quick_draganddrop)
 #endif  // QT_CONFIG(quick_draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_draganddrop)
+#if QT_CONFIG(quick_draganddrop)
+
+//  reads the data member QObject * QQuickDragMimeData::m_source
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_18QQuickDragMimeData8m_source(QQuickDragMimeData *self) {
+  return self->m_source;
+}
+
+//  writes the data member QObject * QQuickDragMimeData::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickDragMimeData8m_source(
+    QQuickDragMimeData *self,
+    QObject *value) {
+  self->m_source = value;
+}
+
+//  reads the data member Qt::DropActions
+//      QQuickDragMimeData::m_supportedActions
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQuickDragMimeData18m_supportedActions(
+    QQuickDragMimeData *self) {
+  return static_cast<int>(self->m_supportedActions.toInt());
+}
+
+//  writes the data member Qt::DropActions
+//      QQuickDragMimeData::m_supportedActions
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickDragMimeData18m_supportedActions(
+    QQuickDragMimeData *self,
+    int value) {
+  self->m_supportedActions = QFlags<Qt::DropAction>::fromInt(value);
+}
+
+//  reads the data member QStringList QQuickDragMimeData::m_keys
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_18QQuickDragMimeData6m_keys(
+    QQuickDragMimeData *self) {
+  return &self->m_keys;
+}
+
+//  writes the data member QStringList QQuickDragMimeData::m_keys
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickDragMimeData6m_keys(
+    QQuickDragMimeData *self,
+    const QList<QString> *value) {
+  self->m_keys = *value;
+}
+
+#endif  // QT_CONFIG(quick_draganddrop)
+#endif  // QT_CONFIG(quick_draganddrop)

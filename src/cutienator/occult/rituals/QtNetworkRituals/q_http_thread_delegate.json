@@ -105,6 +105,144 @@
     ],
     "ritual_take_QHttpThreadDelegate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_19QHttpThreadDelegate3ssl": ["bool", "address"],
+    "ritual_set_19QHttpThreadDelegate3ssl": ["nothing", "address", "bool"],
+    "ritual_get_19QHttpThreadDelegate11httpRequest": ["address", "address"],
+    "ritual_set_19QHttpThreadDelegate11httpRequest": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QHttpThreadDelegate25downloadBufferMaximumSize": [
+      "long long", "address"
+    ],
+    "ritual_set_19QHttpThreadDelegate25downloadBufferMaximumSize": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_19QHttpThreadDelegate17readBufferMaxSize": [
+      "long long", "address"
+    ],
+    "ritual_set_19QHttpThreadDelegate17readBufferMaxSize": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_19QHttpThreadDelegate12bytesEmitted": [
+      "long long", "address"
+    ],
+    "ritual_set_19QHttpThreadDelegate12bytesEmitted": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_19QHttpThreadDelegate10cacheProxy": ["address", "address"],
+    "ritual_set_19QHttpThreadDelegate10cacheProxy": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QHttpThreadDelegate16transparentProxy": [
+      "address", "address"
+    ],
+    "ritual_set_19QHttpThreadDelegate16transparentProxy": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QHttpThreadDelegate11synchronous": ["bool", "address"],
+    "ritual_set_19QHttpThreadDelegate11synchronous": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QHttpThreadDelegate23synchronousDownloadData": [
+      "address", "address"
+    ],
+    "ritual_set_19QHttpThreadDelegate23synchronousDownloadData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QHttpThreadDelegate15incomingHeaders": [
+      "address", "address"
+    ],
+    "ritual_set_19QHttpThreadDelegate15incomingHeaders": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QHttpThreadDelegate18incomingStatusCode": [
+      "int", "address"
+    ],
+    "ritual_set_19QHttpThreadDelegate18incomingStatusCode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QHttpThreadDelegate20incomingReasonPhrase": [
+      "text", "address"
+    ],
+    "ritual_set_19QHttpThreadDelegate20incomingReasonPhrase": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QHttpThreadDelegate16isPipeliningUsed": ["bool", "address"],
+    "ritual_set_19QHttpThreadDelegate16isPipeliningUsed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QHttpThreadDelegate11isHttp2Used": ["bool", "address"],
+    "ritual_set_19QHttpThreadDelegate11isHttp2Used": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QHttpThreadDelegate12isCompressed": ["bool", "address"],
+    "ritual_set_19QHttpThreadDelegate12isCompressed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QHttpThreadDelegate21incomingContentLength": [
+      "long long", "address"
+    ],
+    "ritual_set_19QHttpThreadDelegate21incomingContentLength": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_19QHttpThreadDelegate20removedContentLength": [
+      "long long", "address"
+    ],
+    "ritual_set_19QHttpThreadDelegate20removedContentLength": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_19QHttpThreadDelegate17incomingErrorCode": ["int", "address"],
+    "ritual_set_19QHttpThreadDelegate17incomingErrorCode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QHttpThreadDelegate19incomingErrorDetail": [
+      "text", "address"
+    ],
+    "ritual_set_19QHttpThreadDelegate19incomingErrorDetail": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QHttpThreadDelegate15http1Parameters": [
+      "address", "address"
+    ],
+    "ritual_set_19QHttpThreadDelegate15http1Parameters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QHttpThreadDelegate15http2Parameters": [
+      "address", "address"
+    ],
+    "ritual_set_19QHttpThreadDelegate15http2Parameters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QHttpThreadDelegate22tcpKeepAliveParameters": [
+      "address", "address"
+    ],
+    "ritual_set_19QHttpThreadDelegate22tcpKeepAliveParameters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QHttpThreadDelegate14httpConnection": [
+      "address", "address"
+    ],
+    "ritual_set_19QHttpThreadDelegate14httpConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QHttpThreadDelegate8cacheKey": ["address", "address"],
+    "ritual_set_19QHttpThreadDelegate8cacheKey": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QHttpThreadDelegate9httpReply": ["address", "address"],
+    "ritual_set_19QHttpThreadDelegate9httpReply": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QHttpThreadDelegate16notifiedFinished": ["bool", "address"],
+    "ritual_set_19QHttpThreadDelegate16notifiedFinished": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QHttpThreadDelegate22synchronousRequestLoop": [
+      "address", "address"
+    ],
+    "ritual_set_19QHttpThreadDelegate22synchronousRequestLoop": [
+      "nothing", "address", "address"
     ]
   }
 }

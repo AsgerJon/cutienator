@@ -159,3 +159,92 @@ void ritual_ZN18qdesigner_internal17MenuActionCommand10removeMenuEv(
     qdesigner_internal::MenuActionCommand *self) {
   self->removeMenu();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QAction *
+//      qdesigner_internal::MenuActionCommand::m_action
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18qdesigner_internal17MenuActionCommand8m_action(
+    qdesigner_internal::MenuActionCommand *self) {
+  return self->m_action;
+}
+
+//  writes the data member QAction *
+//      qdesigner_internal::MenuActionCommand::m_action
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal17MenuActionCommand8m_action(
+    qdesigner_internal::MenuActionCommand *self,
+    QAction *value) {
+  self->m_action = value;
+}
+
+//  reads the data member QAction *
+//      qdesigner_internal::MenuActionCommand::m_actionBefore
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18qdesigner_internal17MenuActionCommand14m_actionBefore(
+    qdesigner_internal::MenuActionCommand *self) {
+  return self->m_actionBefore;
+}
+
+//  writes the data member QAction *
+//      qdesigner_internal::MenuActionCommand::m_actionBefore
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal17MenuActionCommand14m_actionBefore(
+    qdesigner_internal::MenuActionCommand *self,
+    QAction *value) {
+  self->m_actionBefore = value;
+}
+
+//  reads the data member QWidget *
+//      qdesigner_internal::MenuActionCommand::m_menuParent
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18qdesigner_internal17MenuActionCommand12m_menuParent(
+    qdesigner_internal::MenuActionCommand *self) {
+  return self->m_menuParent;
+}
+
+//  writes the data member QWidget *
+//      qdesigner_internal::MenuActionCommand::m_menuParent
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal17MenuActionCommand12m_menuParent(
+    qdesigner_internal::MenuActionCommand *self,
+    QWidget *value) {
+  self->m_menuParent = value;
+}
+
+//  reads the data member QWidget *
+//      qdesigner_internal::MenuActionCommand::m_associatedWidget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18qdesigner_internal17MenuActionCommand18m_associatedWidget(
+    qdesigner_internal::MenuActionCommand *self) {
+  return self->m_associatedWidget;
+}
+
+//  writes the data member QWidget *
+//      qdesigner_internal::MenuActionCommand::m_associatedWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal17MenuActionCommand18m_associatedWidget(
+    qdesigner_internal::MenuActionCommand *self,
+    QWidget *value) {
+  self->m_associatedWidget = value;
+}
+
+//  reads the data member QWidget *
+//      qdesigner_internal::MenuActionCommand::m_objectToSelect
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18qdesigner_internal17MenuActionCommand16m_objectToSelect(
+    qdesigner_internal::MenuActionCommand *self) {
+  return self->m_objectToSelect;
+}
+
+//  writes the data member QWidget *
+//      qdesigner_internal::MenuActionCommand::m_objectToSelect
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal17MenuActionCommand16m_objectToSelect(
+    qdesigner_internal::MenuActionCommand *self,
+    QWidget *value) {
+  self->m_objectToSelect = value;
+}

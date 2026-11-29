@@ -11,10 +11,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
 from ..occult import Rituals
+from ..QtCore import Qt
 from . import QStyleOptionHeader
 
 
@@ -34,7 +37,9 @@ class QStyleOptionHeaderV2(QStyleOptionHeader):
   -----------
 
   No function of Qt's QStyleOptionHeaderV2 yet. It can be made from Python,
-  in 3 ways; see '__init__'.
+  in 3 ways; see '__init__'. The data members of Qt's QStyleOptionHeaderV2
+  that Python can read are attributes, 3 in all: 'textElideMode',
+  'isSectionDragTarget', 'unused'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,6 +112,14 @@ class QStyleOptionHeaderV2(QStyleOptionHeader):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStyleOptionHeaderV2, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  textElideMode = Field()
+  isSectionDragTarget = Field()
+  unused = Field()
 
   #  Virtual Variables
 
@@ -114,9 +127,78 @@ class QStyleOptionHeaderV2(QStyleOptionHeader):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @textElideMode.GET
+  def _getTextElideMode(self) -> Qt.TextElideMode:
+    """
+    Reads Qt's data member 'Qt::TextElideMode
+    QStyleOptionHeaderV2::textElideMode'.
+    """
+    #  reads the data member Qt::TextElideMode
+    #      QStyleOptionHeaderV2::textElideMode
+    return Qt.TextElideMode(self.uglySide.call(
+        'ritual_get_20QStyleOptionHeaderV213textElideMode',
+    ))
+
+  @isSectionDragTarget.GET
+  def _getIsSectionDragTarget(self) -> bool:
+    """
+    Reads Qt's data member 'bool QStyleOptionHeaderV2::isSectionDragTarget'.
+    """
+    #  reads the data member bool QStyleOptionHeaderV2::isSectionDragTarget
+    return self.uglySide.call(
+        'ritual_get_20QStyleOptionHeaderV219isSectionDragTarget',
+    )
+
+  @unused.GET
+  def _getUnused(self) -> int:
+    """
+    Reads Qt's data member 'int QStyleOptionHeaderV2::unused'.
+    """
+    #  reads the data member int QStyleOptionHeaderV2::unused
+    return self.uglySide.call('ritual_get_20QStyleOptionHeaderV26unused')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @textElideMode.SET
+  def _setTextElideMode(self, value: Qt.TextElideMode) -> None:
+    """
+    Writes Qt's data member 'Qt::TextElideMode
+    QStyleOptionHeaderV2::textElideMode'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.TextElideMode):
+      raise TypeException('textElideMode', value, Qt.TextElideMode)
+    #  writes the data member Qt::TextElideMode
+    #      QStyleOptionHeaderV2::textElideMode
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionHeaderV213textElideMode', value.value,
+    )
+
+  @isSectionDragTarget.SET
+  def _setIsSectionDragTarget(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QStyleOptionHeaderV2::isSectionDragTarget'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isSectionDragTarget', value, bool)
+    #  writes the data member bool QStyleOptionHeaderV2::isSectionDragTarget
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionHeaderV219isSectionDragTarget', value,
+    )
+
+  @unused.SET
+  def _setUnused(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStyleOptionHeaderV2::unused'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('unused', value, int)
+    #  writes the data member int QStyleOptionHeaderV2::unused
+    self.uglySide.call('ritual_set_20QStyleOptionHeaderV26unused', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -125,6 +207,18 @@ class QStyleOptionHeaderV2(QStyleOptionHeader):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStyleOptionHeaderV2:
+    """
+    Gives a new QStyleOptionHeaderV2 made by Qt's copy constructor: a C++
+    QStyleOptionHeaderV2 of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QStyleOptionHeaderV2(self)
+
+  def __deepcopy__(self, memo: dict) -> QStyleOptionHeaderV2:
+    """As '__copy__': C++ copies a QStyleOptionHeaderV2 whole."""
+    return QStyleOptionHeaderV2(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

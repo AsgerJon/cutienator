@@ -5,6 +5,8 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN19QRadialGradientDataD1Ev": ["nothing", "address"]
+    "ritual_ZN19QRadialGradientDataD1Ev": ["nothing", "address"],
+    "ritual_ZN19QRadialGradientDataC1Ev": ["address"],
+    "ritual_ZN19QRadialGradientDataC1ERKS_": ["address", "address"]
   }
 }

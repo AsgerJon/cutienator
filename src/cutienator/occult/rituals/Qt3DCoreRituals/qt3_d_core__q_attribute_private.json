@@ -19,6 +19,62 @@
     ],
     "ritual_own_ZN8Qt3DCore17QAttributePrivate6updateEv": [
       "nothing", "address"
+    ],
+    "ritual_get_8Qt3DCore17QAttributePrivate8m_buffer": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore17QAttributePrivate8m_buffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore17QAttributePrivate6m_name": ["text", "address"],
+    "ritual_set_8Qt3DCore17QAttributePrivate6m_name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_8Qt3DCore17QAttributePrivate16m_vertexBaseType": [
+      "int", "address"
+    ],
+    "ritual_set_8Qt3DCore17QAttributePrivate16m_vertexBaseType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_8Qt3DCore17QAttributePrivate12m_vertexSize": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_8Qt3DCore17QAttributePrivate12m_vertexSize": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_8Qt3DCore17QAttributePrivate7m_count": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_8Qt3DCore17QAttributePrivate7m_count": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_8Qt3DCore17QAttributePrivate12m_byteStride": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_8Qt3DCore17QAttributePrivate12m_byteStride": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_8Qt3DCore17QAttributePrivate12m_byteOffset": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_8Qt3DCore17QAttributePrivate12m_byteOffset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_8Qt3DCore17QAttributePrivate9m_divisor": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_8Qt3DCore17QAttributePrivate9m_divisor": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_8Qt3DCore17QAttributePrivate15m_attributeType": [
+      "int", "address"
+    ],
+    "ritual_set_8Qt3DCore17QAttributePrivate15m_attributeType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_8Qt3DCore17QAttributePrivate7m_dirty": ["bool", "address"],
+    "ritual_set_8Qt3DCore17QAttributePrivate7m_dirty": [
+      "nothing", "address", "bool"
     ]
   }
 }

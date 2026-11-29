@@ -27,3 +27,21 @@ void ritual_ZN26QRenderCaptureReplyForeignD1Ev(
     QRenderCaptureReplyForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRenderCaptureReplyForeign::QRenderCaptureReplyForeign()
+extern "C" Q_DECL_EXPORT
+QRenderCaptureReplyForeign *ritual_ZN26QRenderCaptureReplyForeignC1Ev() {
+  return new QRenderCaptureReplyForeign();
+}
+
+//  QRenderCaptureReplyForeign::QRenderCaptureReplyForeign(const
+//      QRenderCaptureReplyForeign &other)
+extern "C" Q_DECL_EXPORT
+QRenderCaptureReplyForeign *ritual_ZN26QRenderCaptureReplyForeignC1ERKS_(
+    const QRenderCaptureReplyForeign *other) {
+  return new QRenderCaptureReplyForeign(*other);
+}

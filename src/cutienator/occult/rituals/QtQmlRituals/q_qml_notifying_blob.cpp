@@ -58,3 +58,24 @@ void ritual_own_ZN17QQmlNotifyingBlob23downloadProgressChangedEd(
   static_cast<OwnQQmlNotifyingBlob *>(self)->OwnQQmlNotifyingBlob::downloadProgressChanged(
       a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<Callback *> QQmlNotifyingBlob::m_callbacks
+extern "C" Q_DECL_EXPORT
+QList<QQmlNotifyingBlob::Callback *> *ritual_get_17QQmlNotifyingBlob11m_callbacks(
+    QQmlNotifyingBlob *self) {
+  return &self->m_callbacks;
+}
+
+//  writes the data member QList<Callback *> QQmlNotifyingBlob::m_callbacks
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlNotifyingBlob11m_callbacks(
+    QQmlNotifyingBlob *self,
+    const QList<QQmlNotifyingBlob::Callback *> *value) {
+  self->m_callbacks = *value;
+}

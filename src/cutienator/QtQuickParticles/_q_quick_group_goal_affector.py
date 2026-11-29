@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -53,7 +55,9 @@ class QQuickGroupGoalAffector(QQuickParticleAffector):
   Python can call so far, 9 names in all: 'metaObject', 'tr', 'goalState',
   'jump', 'affectParticle', 'goalStateChanged', 'jumpChanged',
   'setGoalState', 'setJump'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickGroupGoalAffector that Python
+  can read are attributes, 2 in all: 'm_goalState', 'm_jump'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -145,12 +149,37 @@ class QQuickGroupGoalAffector(QQuickParticleAffector):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickGroupGoalAffector, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_goalState = Field()
+  m_jump = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_goalState.GET
+  def _getM_goalState(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickGroupGoalAffector::m_goalState'.
+    """
+    #  reads the data member QString QQuickGroupGoalAffector::m_goalState
+    return self.uglySide.call(
+        'ritual_get_23QQuickGroupGoalAffector11m_goalState',
+    )
+
+  @m_jump.GET
+  def _getM_jump(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGroupGoalAffector::m_jump'.
+    """
+    #  reads the data member bool QQuickGroupGoalAffector::m_jump
+    return self.uglySide.call('ritual_get_23QQuickGroupGoalAffector6m_jump')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -204,6 +233,30 @@ class QQuickGroupGoalAffector(QQuickParticleAffector):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_goalState.SET
+  def _setM_goalState(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickGroupGoalAffector::m_goalState'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_goalState', value, str)
+    #  writes the data member QString QQuickGroupGoalAffector::m_goalState
+    self.uglySide.call(
+        'ritual_set_23QQuickGroupGoalAffector11m_goalState', value,
+    )
+
+  @m_jump.SET
+  def _setM_jump(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGroupGoalAffector::m_jump'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_jump', value, bool)
+    #  writes the data member bool QQuickGroupGoalAffector::m_jump
+    self.uglySide.call('ritual_set_23QQuickGroupGoalAffector6m_jump', value)
 
   @overload(str)
   def setGoalState(self, arg: str) -> None:

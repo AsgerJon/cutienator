@@ -23,6 +23,27 @@
     "ritual_ZN22QGraphicsLayoutPrivate17activateRecursiveEP19QGraphicsLayoutItem": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN22QGraphicsLayoutPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN22QGraphicsLayoutPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN22QGraphicsLayoutPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_22QGraphicsLayoutPrivate4left": ["double", "address"],
+    "ritual_set_22QGraphicsLayoutPrivate4left": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QGraphicsLayoutPrivate3top": ["double", "address"],
+    "ritual_set_22QGraphicsLayoutPrivate3top": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QGraphicsLayoutPrivate5right": ["double", "address"],
+    "ritual_set_22QGraphicsLayoutPrivate5right": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QGraphicsLayoutPrivate6bottom": ["double", "address"],
+    "ritual_set_22QGraphicsLayoutPrivate6bottom": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QGraphicsLayoutPrivate9activated": ["bool", "address"],
+    "ritual_set_22QGraphicsLayoutPrivate9activated": [
+      "nothing", "address", "bool"
+    ]
   }
 }

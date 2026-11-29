@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -57,7 +59,9 @@ class QQuickPlatformFolderDialog(QPlatformFileDialogHelper):
   'isValid', 'defaultNameFilterDisables', 'setDirectory', 'directory',
   'selectFile', 'selectedFiles', 'setFilter', 'selectNameFilter',
   'selectedNameFilter', 'exec', 'show', 'hide', 'dialog'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickPlatformFolderDialog that Python can read are attributes, 1 in all:
+  'm_dialog'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -156,12 +160,32 @@ class QQuickPlatformFolderDialog(QPlatformFileDialogHelper):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPlatformFolderDialog, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_dialog = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dialog.GET
+  def _getM_dialog(self) -> Optional[QQuickFolderDialogImpl]:
+    """
+    Reads Qt's data member 'QQuickFolderDialogImpl *
+    QQuickPlatformFolderDialog::m_dialog'.
+    """
+    #  reads the data member QQuickFolderDialogImpl *
+    #      QQuickPlatformFolderDialog::m_dialog
+    address = self.uglySide.call(
+        'ritual_get_26QQuickPlatformFolderDialog8m_dialog',
+    )
+    from . import QQuickFolderDialogImpl
+    return QQuickFolderDialogImpl._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -303,6 +327,24 @@ class QQuickPlatformFolderDialog(QPlatformFileDialogHelper):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dialog.SET
+  def _setM_dialog(self, value: QQuickFolderDialogImpl) -> None:
+    """
+    Writes Qt's data member 'QQuickFolderDialogImpl *
+    QQuickPlatformFolderDialog::m_dialog'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickFolderDialogImpl
+    if not isinstance(value, (QQuickFolderDialogImpl, NoneType)):
+      raise TypeException(
+          'm_dialog', value, QQuickFolderDialogImpl, NoneType)
+    #  writes the data member QQuickFolderDialogImpl *
+    #      QQuickPlatformFolderDialog::m_dialog
+    self.uglySide.call(
+        'ritual_set_26QQuickPlatformFolderDialog8m_dialog',
+        self._addressOf(value),
+    )
 
   @overload(QUrl)
   def setDirectory(self, directory: QUrl) -> None:

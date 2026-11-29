@@ -16,6 +16,16 @@
     ],
     "ritual_ZN25QQmlJSFunctionInitializer17populateSignatureEPKN3QV48Compiler7ContextEPN6QQmlJS3AST18FunctionExpressionEPN17QQmlJSCompilePass8FunctionE": [
       "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_get_25QQmlJSFunctionInitializer14m_typeResolver": [
+      "address", "address"
+    ],
+    "ritual_set_25QQmlJSFunctionInitializer14m_typeResolver": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQmlJSFunctionInitializer8m_logger": ["address", "address"],
+    "ritual_set_25QQmlJSFunctionInitializer8m_logger": [
+      "nothing", "address", "address"
     ]
   }
 }

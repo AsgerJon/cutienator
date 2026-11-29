@@ -7,6 +7,46 @@
   "sigils": {
     "ritual_ZN19QSSGRhiContextStats14RenderPassInfoD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QSSGRhiContextStats14RenderPassInfoC1Ev": ["address"],
+    "ritual_ZN19QSSGRhiContextStats14RenderPassInfoC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_19QSSGRhiContextStats14RenderPassInfo6rtName": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGRhiContextStats14RenderPassInfo6rtName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRhiContextStats14RenderPassInfo9pixelSize": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGRhiContextStats14RenderPassInfo9pixelSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRhiContextStats14RenderPassInfo12indexedDraws": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGRhiContextStats14RenderPassInfo12indexedDraws": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRhiContextStats14RenderPassInfo5draws": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGRhiContextStats14RenderPassInfo5draws": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRhiContextStats14RenderPassInfo21instancedIndexedDraws": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGRhiContextStats14RenderPassInfo21instancedIndexedDraws": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRhiContextStats14RenderPassInfo14instancedDraws": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGRhiContextStats14RenderPassInfo14instancedDraws": [
+      "nothing", "address", "address"
     ]
   }
 }

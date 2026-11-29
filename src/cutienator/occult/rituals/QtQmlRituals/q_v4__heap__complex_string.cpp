@@ -84,3 +84,51 @@ void ritual_ZN3QV44Heap13ComplexString4initEPNS0_6StringEii(
     int len) {
   self->init(ref, from, len);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member String * QV4::Heap::ComplexString::left
+extern "C" Q_DECL_EXPORT
+QV4::Heap::String *ritual_get_3QV44Heap13ComplexString4left(
+    QV4::Heap::ComplexString *self) {
+  return self->left;
+}
+
+//  writes the data member String * QV4::Heap::ComplexString::left
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap13ComplexString4left(
+    QV4::Heap::ComplexString *self,
+    QV4::Heap::String *value) {
+  self->left = value;
+}
+
+//  reads the data member String * QV4::Heap::ComplexString::right
+extern "C" Q_DECL_EXPORT
+QV4::Heap::String *ritual_get_3QV44Heap13ComplexString5right(
+    QV4::Heap::ComplexString *self) {
+  return self->right;
+}
+
+//  writes the data member String * QV4::Heap::ComplexString::right
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap13ComplexString5right(
+    QV4::Heap::ComplexString *self,
+    QV4::Heap::String *value) {
+  self->right = value;
+}
+
+//  reads the data member int QV4::Heap::ComplexString::len
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Heap13ComplexString3len(QV4::Heap::ComplexString *self) {
+  return self->len;
+}
+
+//  writes the data member int QV4::Heap::ComplexString::len
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap13ComplexString3len(
+    QV4::Heap::ComplexString *self,
+    int value) {
+  self->len = value;
+}

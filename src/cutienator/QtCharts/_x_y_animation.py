@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class XYAnimation(ChartAnimation):
   Every function of Qt's XYAnimation that has a ritual and that Python can
   call so far, 5 names in all: 'setup', 'interpolated', 'updateCurrentValue',
   'updateState', 'chartItem'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's XYAnimation that Python can read are
+  attributes, 5 in all: 'm_dirty', 'm_index', 'm_item', 'm_oldPoints',
+  'm_newPoints'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,6 +67,8 @@ class XYAnimation(ChartAnimation):
     a C++ XYAnimation.
   - Qt's 'Animation XYAnimation::animationType() const': gives the enum
     'XYAnimation::Animation', whose class cannot be named here.
+  - Qt's 'reads the data member Animation XYAnimation::m_type': gives the
+    enum 'XYAnimation::Animation', whose class cannot be named here.
 
   What to expect
   --------------
@@ -105,12 +111,74 @@ class XYAnimation(ChartAnimation):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's XYAnimation, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_dirty = Field()
+  m_index = Field()
+  m_item = Field()
+  m_oldPoints = Field()
+  m_newPoints = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dirty.GET
+  def _getM_dirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool XYAnimation::m_dirty'.
+    """
+    #  reads the data member bool XYAnimation::m_dirty
+    return self.uglySide.call('ritual_get_11XYAnimation7m_dirty')
+
+  @m_index.GET
+  def _getM_index(self) -> int:
+    """
+    Reads Qt's data member 'int XYAnimation::m_index'.
+    """
+    #  reads the data member int XYAnimation::m_index
+    return self.uglySide.call('ritual_get_11XYAnimation7m_index')
+
+  @m_item.GET
+  def _getM_item(self) -> Optional[XYChart]:
+    """
+    Reads Qt's data member 'XYChart * XYAnimation::m_item'.
+    """
+    #  reads the data member XYChart * XYAnimation::m_item
+    address = self.uglySide.call('ritual_get_11XYAnimation6m_item')
+    from . import XYChart
+    return XYChart._cuteAt(address)
+
+  @m_oldPoints.GET
+  def _getM_oldPoints(self) -> QList[QPointF]:
+    """
+    Reads Qt's data member 'QList<QPointF> XYAnimation::m_oldPoints' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this XYAnimation. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<QPointF> XYAnimation::m_oldPoints
+    address = self.uglySide.call('ritual_get_11XYAnimation11m_oldPoints')
+    from ..QtCore import QPointF
+    return QList[QPointF]._cuteInside(address, self)
+
+  @m_newPoints.GET
+  def _getM_newPoints(self) -> QList[QPointF]:
+    """
+    Reads Qt's data member 'QList<QPointF> XYAnimation::m_newPoints' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this XYAnimation. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<QPointF> XYAnimation::m_newPoints
+    address = self.uglySide.call('ritual_get_11XYAnimation11m_newPoints')
+    from ..QtCore import QPointF
+    return QList[QPointF]._cuteInside(address, self)
 
   @overload(QVariant, QVariant, float)
   def interpolated(
@@ -159,6 +227,74 @@ class XYAnimation(ChartAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dirty.SET
+  def _setM_dirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool XYAnimation::m_dirty'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dirty', value, bool)
+    #  writes the data member bool XYAnimation::m_dirty
+    self.uglySide.call('ritual_set_11XYAnimation7m_dirty', value)
+
+  @m_index.SET
+  def _setM_index(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int XYAnimation::m_index'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_index', value, int)
+    #  writes the data member int XYAnimation::m_index
+    self.uglySide.call('ritual_set_11XYAnimation7m_index', value)
+
+  @m_item.SET
+  def _setM_item(self, value: XYChart) -> None:
+    """
+    Writes Qt's data member 'XYChart * XYAnimation::m_item'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import XYChart
+    if not isinstance(value, (XYChart, NoneType)):
+      raise TypeException('m_item', value, XYChart, NoneType)
+    #  writes the data member XYChart * XYAnimation::m_item
+    self.uglySide.call(
+        'ritual_set_11XYAnimation6m_item', self._addressOf(value),
+    )
+
+  @m_oldPoints.SET
+  def _setM_oldPoints(self, value: QList[QPointF]) -> None:
+    """
+    Writes Qt's data member 'QList<QPointF> XYAnimation::m_oldPoints'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if isinstance(value, (list, tuple)):
+      value = QList[QPointF](value)
+    if not isinstance(value, QList[QPointF]):
+      raise TypeException('m_oldPoints', value, QList[QPointF])
+    #  writes the data member QList<QPointF> XYAnimation::m_oldPoints
+    self.uglySide.call(
+        'ritual_set_11XYAnimation11m_oldPoints', self._valueOf(value),
+    )
+
+  @m_newPoints.SET
+  def _setM_newPoints(self, value: QList[QPointF]) -> None:
+    """
+    Writes Qt's data member 'QList<QPointF> XYAnimation::m_newPoints'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if isinstance(value, (list, tuple)):
+      value = QList[QPointF](value)
+    if not isinstance(value, QList[QPointF]):
+      raise TypeException('m_newPoints', value, QList[QPointF])
+    #  writes the data member QList<QPointF> XYAnimation::m_newPoints
+    self.uglySide.call(
+        'ritual_set_11XYAnimation11m_newPoints', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

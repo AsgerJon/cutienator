@@ -62,6 +62,12 @@
     ],
     "ritual_ZNK20QQmlComponentPrivate17ConstructionState6targetEv": [
       "address", "address"
+    ],
+    "ritual_get_20QQmlComponentPrivate17ConstructionState6errors": [
+      "address", "address"
+    ],
+    "ritual_set_20QQmlComponentPrivate17ConstructionState6errors": [
+      "nothing", "address", "address"
     ]
   }
 }

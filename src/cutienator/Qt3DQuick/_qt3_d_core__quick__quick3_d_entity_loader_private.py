@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -46,6 +48,10 @@ class Quick3DEntityLoaderPrivate(Qt3DCore.QEntityPrivate):
   Every function of Qt's Qt3DCore::Quick::Quick3DEntityLoaderPrivate that has
   a ritual and that Python can call so far, 3 names in all: 'q_func',
   'setStatus', 'get'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's Qt3DCore::Quick::Quick3DEntityLoaderPrivate that
+  Python can read are attributes, 6 in all: 'm_source', 'm_context',
+  'm_component', 'm_sourceComponent', 'm_entity', 'm_status'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -139,6 +145,18 @@ class Quick3DEntityLoaderPrivate(Qt3DCore.QEntityPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::Quick::Quick3DEntityLoaderPrivate,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_source = Field()
+  m_context = Field()
+  m_component = Field()
+  m_sourceComponent = Field()
+  m_entity = Field()
+  m_status = Field()
 
   #  Virtual Variables
 
@@ -146,9 +164,202 @@ class Quick3DEntityLoaderPrivate(Qt3DCore.QEntityPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_source.GET
+  def _getM_source(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_source' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DCore::Quick::Quick3DEntityLoaderPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QUrl
+    #      Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_source
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate8m_source',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_context.GET
+  def _getM_context(self) -> Optional[QQmlContext]:
+    """
+    Reads Qt's data member 'QQmlContext *
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_context'.
+    """
+    #  reads the data member QQmlContext *
+    #      Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_context
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate9m_context',
+    )
+    from ..QtQml import QQmlContext
+    return QQmlContext._cuteAt(address)
+
+  @m_component.GET
+  def _getM_component(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_component'.
+    """
+    #  reads the data member QQmlComponent *
+    #      Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_component
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate11m_componen'
+        't',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @m_sourceComponent.GET
+  def _getM_sourceComponent(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_sourceComponent'.
+    """
+    #  reads the data member QQmlComponent *
+    #      Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_sourceComponent
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate17m_sourceCo'
+        'mponent',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @m_entity.GET
+  def _getM_entity(self) -> Optional[Qt3DCore.QEntity]:
+    """
+    Reads Qt's data member 'Qt3DCore::QEntity *
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_entity'.
+    """
+    #  reads the data member QEntity *
+    #      Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_entity
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate8m_entity',
+    )
+    return Qt3DCore.QEntity._cuteAt(address)
+
+  @m_status.GET
+  def _getM_status(self) -> Qt3DCore.Quick.Quick3DEntityLoader.Status:
+    """
+    Reads Qt's data member 'Qt3DCore::Quick::Quick3DEntityLoader::Status
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_status'.
+    """
+    #  reads the data member Quick3DEntityLoader::Status
+    #      Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_status
+    return Qt3DCore.Quick.Quick3DEntityLoader.Status(self.uglySide.call(
+        'ritual_get_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate8m_status',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.SET
+  def _setM_source(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_source'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_source', value, QUrl)
+    #  writes the data member QUrl
+    #      Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_source
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate8m_source',
+        self._valueOf(value),
+    )
+
+  @m_context.SET
+  def _setM_context(self, value: QQmlContext) -> None:
+    """
+    Writes Qt's data member 'QQmlContext *
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_context'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlContext
+    if not isinstance(value, (QQmlContext, NoneType)):
+      raise TypeException('m_context', value, QQmlContext, NoneType)
+    #  writes the data member QQmlContext *
+    #      Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_context
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate9m_context',
+        self._addressOf(value),
+    )
+
+  @m_component.SET
+  def _setM_component(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_component'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException('m_component', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_component
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate11m_componen'
+        't',
+        self._addressOf(value),
+    )
+
+  @m_sourceComponent.SET
+  def _setM_sourceComponent(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_sourceComponent'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException(
+          'm_sourceComponent', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_sourceComponent
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate17m_sourceCo'
+        'mponent',
+        self._addressOf(value),
+    )
+
+  @m_entity.SET
+  def _setM_entity(self, value: Qt3DCore.QEntity) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QEntity *
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_entity'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QEntity, NoneType)):
+      raise TypeException('m_entity', value, Qt3DCore.QEntity, NoneType)
+    #  writes the data member QEntity *
+    #      Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_entity
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate8m_entity',
+        self._addressOf(value),
+    )
+
+  @m_status.SET
+  def _setM_status(
+      self,
+      value: Qt3DCore.Quick.Quick3DEntityLoader.Status,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::Quick::Quick3DEntityLoader::Status
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_status'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.Quick.Quick3DEntityLoader.Status):
+      raise TypeException(
+          'm_status', value, Qt3DCore.Quick.Quick3DEntityLoader.Status)
+    #  writes the data member Quick3DEntityLoader::Status
+    #      Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_status
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate8m_status',
+        value.value,
+    )
 
   @overload(Qt3DCore.Quick.Quick3DEntityLoader.Status)
   def setStatus(

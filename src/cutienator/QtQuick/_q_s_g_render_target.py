@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -50,8 +53,10 @@ class QSGRenderTarget(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSGRenderTarget yet. It can be made from Python, in 3
-  ways; see '__init__'.
+  No function of Qt's QSGRenderTarget yet. It can be made from Python, in 4
+  ways; see '__init__'. The data members of Qt's QSGRenderTarget that Python
+  can read are attributes, 5 in all: 'rt', 'rpDesc', 'cb', 'paintDevice',
+  'multiViewCount'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,6 +100,16 @@ class QSGRenderTarget(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGRenderTarget, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  rt = Field()
+  rpDesc = Field()
+  cb = Field()
+  paintDevice = Field()
+  multiViewCount = Field()
 
   #  Virtual Variables
 
@@ -102,9 +117,130 @@ class QSGRenderTarget(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @rt.GET
+  def _getRt(self) -> Optional[QRhiRenderTarget]:
+    """
+    Reads Qt's data member 'QRhiRenderTarget * QSGRenderTarget::rt'.
+    """
+    #  reads the data member QRhiRenderTarget * QSGRenderTarget::rt
+    address = self.uglySide.call('ritual_get_15QSGRenderTarget2rt')
+    from ..QtGui import QRhiRenderTarget
+    return QRhiRenderTarget._cuteAt(address)
+
+  @rpDesc.GET
+  def _getRpDesc(self) -> Optional[QRhiRenderPassDescriptor]:
+    """
+    Reads Qt's data member 'QRhiRenderPassDescriptor *
+    QSGRenderTarget::rpDesc'.
+    """
+    #  reads the data member QRhiRenderPassDescriptor *
+    #      QSGRenderTarget::rpDesc
+    address = self.uglySide.call('ritual_get_15QSGRenderTarget6rpDesc')
+    from ..QtGui import QRhiRenderPassDescriptor
+    return QRhiRenderPassDescriptor._cuteAt(address)
+
+  @cb.GET
+  def _getCb(self) -> Optional[QRhiCommandBuffer]:
+    """
+    Reads Qt's data member 'QRhiCommandBuffer * QSGRenderTarget::cb'.
+    """
+    #  reads the data member QRhiCommandBuffer * QSGRenderTarget::cb
+    address = self.uglySide.call('ritual_get_15QSGRenderTarget2cb')
+    from ..QtGui import QRhiCommandBuffer
+    return QRhiCommandBuffer._cuteAt(address)
+
+  @paintDevice.GET
+  def _getPaintDevice(self) -> Optional[QPaintDevice]:
+    """
+    Reads Qt's data member 'QPaintDevice * QSGRenderTarget::paintDevice'.
+    """
+    #  reads the data member QPaintDevice * QSGRenderTarget::paintDevice
+    address = self.uglySide.call('ritual_get_15QSGRenderTarget11paintDevice')
+    from ..QtGui import QPaintDevice
+    return QPaintDevice._cuteAt(address)
+
+  @multiViewCount.GET
+  def _getMultiViewCount(self) -> int:
+    """
+    Reads Qt's data member 'int QSGRenderTarget::multiViewCount'.
+    """
+    #  reads the data member int QSGRenderTarget::multiViewCount
+    return self.uglySide.call('ritual_get_15QSGRenderTarget14multiViewCount')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @rt.SET
+  def _setRt(self, value: QRhiRenderTarget) -> None:
+    """
+    Writes Qt's data member 'QRhiRenderTarget * QSGRenderTarget::rt'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiRenderTarget
+    if not isinstance(value, (QRhiRenderTarget, NoneType)):
+      raise TypeException('rt', value, QRhiRenderTarget, NoneType)
+    #  writes the data member QRhiRenderTarget * QSGRenderTarget::rt
+    self.uglySide.call(
+        'ritual_set_15QSGRenderTarget2rt', self._addressOf(value),
+    )
+
+  @rpDesc.SET
+  def _setRpDesc(self, value: QRhiRenderPassDescriptor) -> None:
+    """
+    Writes Qt's data member 'QRhiRenderPassDescriptor *
+    QSGRenderTarget::rpDesc'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from ..QtGui import QRhiRenderPassDescriptor
+    if not isinstance(value, (QRhiRenderPassDescriptor, NoneType)):
+      raise TypeException(
+          'rpDesc', value, QRhiRenderPassDescriptor, NoneType)
+    #  writes the data member QRhiRenderPassDescriptor *
+    #      QSGRenderTarget::rpDesc
+    self.uglySide.call(
+        'ritual_set_15QSGRenderTarget6rpDesc', self._addressOf(value),
+    )
+
+  @cb.SET
+  def _setCb(self, value: QRhiCommandBuffer) -> None:
+    """
+    Writes Qt's data member 'QRhiCommandBuffer * QSGRenderTarget::cb'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiCommandBuffer
+    if not isinstance(value, (QRhiCommandBuffer, NoneType)):
+      raise TypeException('cb', value, QRhiCommandBuffer, NoneType)
+    #  writes the data member QRhiCommandBuffer * QSGRenderTarget::cb
+    self.uglySide.call(
+        'ritual_set_15QSGRenderTarget2cb', self._addressOf(value),
+    )
+
+  @paintDevice.SET
+  def _setPaintDevice(self, value: QPaintDevice) -> None:
+    """
+    Writes Qt's data member 'QPaintDevice * QSGRenderTarget::paintDevice'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPaintDevice
+    if not isinstance(value, (QPaintDevice, NoneType)):
+      raise TypeException('paintDevice', value, QPaintDevice, NoneType)
+    #  writes the data member QPaintDevice * QSGRenderTarget::paintDevice
+    self.uglySide.call(
+        'ritual_set_15QSGRenderTarget11paintDevice',
+        self._addressOf(value, 'QPaintDevice'),
+    )
+
+  @multiViewCount.SET
+  def _setMultiViewCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSGRenderTarget::multiViewCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('multiViewCount', value, int)
+    #  writes the data member int QSGRenderTarget::multiViewCount
+    self.uglySide.call('ritual_set_15QSGRenderTarget14multiViewCount', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -113,6 +249,18 @@ class QSGRenderTarget(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSGRenderTarget:
+    """
+    Gives a new QSGRenderTarget made by Qt's copy constructor: a C++
+    QSGRenderTarget of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSGRenderTarget(self)
+
+  def __deepcopy__(self, memo: dict) -> QSGRenderTarget:
+    """As '__copy__': C++ copies a QSGRenderTarget whole."""
+    return QSGRenderTarget(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -200,6 +348,27 @@ class QSGRenderTarget(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSGRenderTarget, lambda: Rituals.call(
         'ritual_ZN15QSGRenderTargetC1EP12QPaintDevice',
         self._addressOf(paintDevice, 'QPaintDevice'),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSGRenderTarget) -> None:
+    """
+    Notes what was given, for Qt's 'QSGRenderTarget::QSGRenderTarget(const
+    QSGRenderTarget &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgrendertarget.html#QSGRenderTarget
+
+    Parameters
+    ----------
+
+    other : QSGRenderTarget
+      Passed on as a value: Qt reads the C++ QSGRenderTarget, which stays
+      Python's own.
+    """
+    #  QSGRenderTarget::QSGRenderTarget(const QSGRenderTarget &other)
+    self._noteCreation(QSGRenderTarget, lambda: Rituals.call(
+        'ritual_ZN15QSGRenderTargetC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

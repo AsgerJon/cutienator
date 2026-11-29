@@ -9,7 +9,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from ..QtCore import QList
 
 
 class ForeachInfo(CuteMixin, metaclass=MetaCute):
@@ -25,9 +32,10 @@ class ForeachInfo(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QScxmlExecutableContent::ForeachInfo yet. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  No function of Qt's QScxmlExecutableContent::ForeachInfo yet. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QScxmlExecutableContent::ForeachInfo that Python can read are attributes, 4
+  in all: 'array', 'item', 'index', 'context'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,6 +81,15 @@ class ForeachInfo(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QScxmlExecutableContent::ForeachInfo, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  array = Field()
+  item = Field()
+  index = Field()
+  context = Field()
 
   #  Virtual Variables
 
@@ -80,9 +97,117 @@ class ForeachInfo(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @array.GET
+  def _getArray(self) -> int:
+    """
+    Reads Qt's data member 'QScxmlExecutableContent::StringId
+    QScxmlExecutableContent::ForeachInfo::array'.
+    """
+    #  reads the data member StringId
+    #      QScxmlExecutableContent::ForeachInfo::array
+    return self.uglySide.call(
+        'ritual_get_23QScxmlExecutableContent11ForeachInfo5array',
+    )
+
+  @item.GET
+  def _getItem(self) -> int:
+    """
+    Reads Qt's data member 'QScxmlExecutableContent::StringId
+    QScxmlExecutableContent::ForeachInfo::item'.
+    """
+    #  reads the data member StringId
+    #      QScxmlExecutableContent::ForeachInfo::item
+    return self.uglySide.call(
+        'ritual_get_23QScxmlExecutableContent11ForeachInfo4item',
+    )
+
+  @index.GET
+  def _getIndex(self) -> int:
+    """
+    Reads Qt's data member 'QScxmlExecutableContent::StringId
+    QScxmlExecutableContent::ForeachInfo::index'.
+    """
+    #  reads the data member StringId
+    #      QScxmlExecutableContent::ForeachInfo::index
+    return self.uglySide.call(
+        'ritual_get_23QScxmlExecutableContent11ForeachInfo5index',
+    )
+
+  @context.GET
+  def _getContext(self) -> int:
+    """
+    Reads Qt's data member 'QScxmlExecutableContent::StringId
+    QScxmlExecutableContent::ForeachInfo::context'.
+    """
+    #  reads the data member StringId
+    #      QScxmlExecutableContent::ForeachInfo::context
+    return self.uglySide.call(
+        'ritual_get_23QScxmlExecutableContent11ForeachInfo7context',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @array.SET
+  def _setArray(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QScxmlExecutableContent::StringId
+    QScxmlExecutableContent::ForeachInfo::array'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('array', value, int)
+    #  writes the data member StringId
+    #      QScxmlExecutableContent::ForeachInfo::array
+    self.uglySide.call(
+        'ritual_set_23QScxmlExecutableContent11ForeachInfo5array', value,
+    )
+
+  @item.SET
+  def _setItem(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QScxmlExecutableContent::StringId
+    QScxmlExecutableContent::ForeachInfo::item'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('item', value, int)
+    #  writes the data member StringId
+    #      QScxmlExecutableContent::ForeachInfo::item
+    self.uglySide.call(
+        'ritual_set_23QScxmlExecutableContent11ForeachInfo4item', value,
+    )
+
+  @index.SET
+  def _setIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QScxmlExecutableContent::StringId
+    QScxmlExecutableContent::ForeachInfo::index'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('index', value, int)
+    #  writes the data member StringId
+    #      QScxmlExecutableContent::ForeachInfo::index
+    self.uglySide.call(
+        'ritual_set_23QScxmlExecutableContent11ForeachInfo5index', value,
+    )
+
+  @context.SET
+  def _setContext(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QScxmlExecutableContent::StringId
+    QScxmlExecutableContent::ForeachInfo::context'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('context', value, int)
+    #  writes the data member StringId
+    #      QScxmlExecutableContent::ForeachInfo::context
+    self.uglySide.call(
+        'ritual_set_23QScxmlExecutableContent11ForeachInfo7context', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -92,9 +217,61 @@ class ForeachInfo(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ForeachInfo:
+    """
+    Gives a new QScxmlExecutableContent::ForeachInfo made by Qt's copy
+    constructor: a C++ QScxmlExecutableContent::ForeachInfo of its own, which
+    Python owns, holding what this one holds.
+    """
+    return ForeachInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> ForeachInfo:
+    """As '__copy__': C++ copies a QScxmlExecutableContent::ForeachInfo whole."""
+    return ForeachInfo(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QScxmlExecutableContent::ForeachInfo::ForeachInfo()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlexecutablecontent-foreachinfo.html
+    """
+    #  QScxmlExecutableContent::ForeachInfo::ForeachInfo()
+    self._noteCreation(ForeachInfo, lambda: Rituals.call(
+        'ritual_ZN23QScxmlExecutableContent11ForeachInfoC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ForeachInfo) -> None:
+    """
+    Notes what was given, for Qt's
+    'QScxmlExecutableContent::ForeachInfo::ForeachInfo(const
+    QScxmlExecutableContent::ForeachInfo &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlexecutablecontent-foreachinfo.html
+
+    Parameters
+    ----------
+
+    other : ForeachInfo
+      Passed on as a value: Qt reads the C++
+      QScxmlExecutableContent::ForeachInfo, which stays Python's own.
+    """
+    #  QScxmlExecutableContent::ForeachInfo::ForeachInfo(const
+    #      QScxmlExecutableContent::ForeachInfo &other)
+    self._noteCreation(ForeachInfo, lambda: Rituals.call(
+        'ritual_ZN23QScxmlExecutableContent11ForeachInfoC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -115,3 +292,17 @@ class ForeachInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QScxmlExecutableContent::ForeachInfo>': the list of
+#  QScxmlExecutableContent::ForeachInfo, which 'QList[ForeachInfo]' gives. It
+#  is made here, so that there is one as soon as there can be a
+#  QScxmlExecutableContent::ForeachInfo.
+QList.createKind(
+    ForeachInfo, 'value',
+    make='ritual_list_make_QScxmlExecutableContent__ForeachInfo',
+    add='ritual_list_add_QScxmlExecutableContent__ForeachInfo',
+    size='ritual_list_size_QScxmlExecutableContent__ForeachInfo',
+    at='ritual_list_at_QScxmlExecutableContent__ForeachInfo',
+    drop='ritual_list_drop_QScxmlExecutableContent__ForeachInfo',
+)

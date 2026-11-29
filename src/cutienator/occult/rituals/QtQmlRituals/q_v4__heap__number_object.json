@@ -8,6 +8,10 @@
     "ritual_ZN3QV44Heap12NumberObject4initEv": ["nothing", "address"],
     "ritual_ZN3QV44Heap12NumberObject4initEd": [
       "nothing", "address", "double"
+    ],
+    "ritual_get_3QV44Heap12NumberObject5value": ["double", "address"],
+    "ritual_set_3QV44Heap12NumberObject5value": [
+      "nothing", "address", "double"
     ]
   }
 }

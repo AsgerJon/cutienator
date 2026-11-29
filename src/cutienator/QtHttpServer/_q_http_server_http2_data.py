@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QHttpServerHttp2Data(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,10 @@ class QHttpServerHttp2Data(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QHttpServerHttp2Data yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QHttpServerHttp2Data yet. It can be made from Python,
+  in 2 ways; see '__init__'. The data members of Qt's QHttpServerHttp2Data
+  that Python can read are attributes, 4 in all: 'numberOfHeaders',
+  'headersSize', 'dataSize', 'done'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +83,15 @@ class QHttpServerHttp2Data(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHttpServerHttp2Data, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  numberOfHeaders = Field()
+  headersSize = Field()
+  dataSize = Field()
+  done = Field()
 
   #  Virtual Variables
 
@@ -82,9 +99,94 @@ class QHttpServerHttp2Data(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @numberOfHeaders.GET
+  def _getNumberOfHeaders(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QHttpServerHttp2Data::numberOfHeaders'.
+    """
+    #  reads the data member qsizetype QHttpServerHttp2Data::numberOfHeaders
+    return self.uglySide.call(
+        'ritual_get_20QHttpServerHttp2Data15numberOfHeaders',
+    )
+
+  @headersSize.GET
+  def _getHeadersSize(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QHttpServerHttp2Data::headersSize'.
+    """
+    #  reads the data member qsizetype QHttpServerHttp2Data::headersSize
+    return self.uglySide.call(
+        'ritual_get_20QHttpServerHttp2Data11headersSize',
+    )
+
+  @dataSize.GET
+  def _getDataSize(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QHttpServerHttp2Data::dataSize'.
+    """
+    #  reads the data member qsizetype QHttpServerHttp2Data::dataSize
+    return self.uglySide.call('ritual_get_20QHttpServerHttp2Data8dataSize')
+
+  @done.GET
+  def _getDone(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttpServerHttp2Data::done'.
+    """
+    #  reads the data member bool QHttpServerHttp2Data::done
+    return self.uglySide.call('ritual_get_20QHttpServerHttp2Data4done')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @numberOfHeaders.SET
+  def _setNumberOfHeaders(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype
+    QHttpServerHttp2Data::numberOfHeaders'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('numberOfHeaders', value, int)
+    #  writes the data member qsizetype QHttpServerHttp2Data::numberOfHeaders
+    self.uglySide.call(
+        'ritual_set_20QHttpServerHttp2Data15numberOfHeaders', value,
+    )
+
+  @headersSize.SET
+  def _setHeadersSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QHttpServerHttp2Data::headersSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('headersSize', value, int)
+    #  writes the data member qsizetype QHttpServerHttp2Data::headersSize
+    self.uglySide.call(
+        'ritual_set_20QHttpServerHttp2Data11headersSize', value,
+    )
+
+  @dataSize.SET
+  def _setDataSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QHttpServerHttp2Data::dataSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('dataSize', value, int)
+    #  writes the data member qsizetype QHttpServerHttp2Data::dataSize
+    self.uglySide.call('ritual_set_20QHttpServerHttp2Data8dataSize', value)
+
+  @done.SET
+  def _setDone(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHttpServerHttp2Data::done'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('done', value, bool)
+    #  writes the data member bool QHttpServerHttp2Data::done
+    self.uglySide.call('ritual_set_20QHttpServerHttp2Data4done', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,9 +196,59 @@ class QHttpServerHttp2Data(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QHttpServerHttp2Data:
+    """
+    Gives a new QHttpServerHttp2Data made by Qt's copy constructor: a C++
+    QHttpServerHttp2Data of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QHttpServerHttp2Data(self)
+
+  def __deepcopy__(self, memo: dict) -> QHttpServerHttp2Data:
+    """As '__copy__': C++ copies a QHttpServerHttp2Data whole."""
+    return QHttpServerHttp2Data(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QHttpServerHttp2Data::QHttpServerHttp2Data()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverhttp2data.html#QHttpServerHttp2Data
+    """
+    #  QHttpServerHttp2Data::QHttpServerHttp2Data()
+    self._noteCreation(QHttpServerHttp2Data, lambda: Rituals.call(
+        'ritual_ZN20QHttpServerHttp2DataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QHttpServerHttp2Data) -> None:
+    """
+    Notes what was given, for Qt's
+    'QHttpServerHttp2Data::QHttpServerHttp2Data(const QHttpServerHttp2Data
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverhttp2data.html#QHttpServerHttp2Data
+
+    Parameters
+    ----------
+
+    other : QHttpServerHttp2Data
+      Passed on as a value: Qt reads the C++ QHttpServerHttp2Data, which
+      stays Python's own.
+    """
+    #  QHttpServerHttp2Data::QHttpServerHttp2Data(const QHttpServerHttp2Data
+    #      &other)
+    self._noteCreation(QHttpServerHttp2Data, lambda: Rituals.call(
+        'ritual_ZN20QHttpServerHttp2DataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

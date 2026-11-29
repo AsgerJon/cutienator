@@ -15,11 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -55,7 +57,9 @@ class QQuick3DProfiler(QObject):
   can call so far, 11 names in all: 'metaObject', 'tr', 'timestamp',
   'initialize', 'registerObject', 'registerString', 'processMessage',
   'startProfilingImpl', 'stopProfilingImpl', 'reportDataImpl', 'setTimer'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DProfiler that Python can read are attributes, 3 in all: 'm_timer',
+  'm_data', 'm_sceneGraphData'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -246,12 +250,63 @@ class QQuick3DProfiler(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DProfiler, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_timer = Field()
+  m_data = Field()
+  m_sceneGraphData = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_timer.GET
+  def _getM_timer(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer QQuick3DProfiler::m_timer' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DProfiler. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QElapsedTimer QQuick3DProfiler::m_timer
+    address = self.uglySide.call('ritual_get_16QQuick3DProfiler7m_timer')
+    from ..QtCore import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
+
+  @m_data.GET
+  def _getM_data(self) -> QList[QQuick3DProfilerData]:
+    """
+    Reads Qt's data member 'QVector<QQuick3DProfilerData>
+    QQuick3DProfiler::m_data' in place: what it gives stands for the member
+    itself, and a change made through it changes this QQuick3DProfiler. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QQuick3DProfilerData>
+    #      QQuick3DProfiler::m_data
+    address = self.uglySide.call('ritual_get_16QQuick3DProfiler6m_data')
+    from . import QQuick3DProfilerData
+    return QList[QQuick3DProfilerData]._cuteInside(address, self)
+
+  @m_sceneGraphData.GET
+  def _getM_sceneGraphData(self) -> QQuick3DProfilerSceneGraphData:
+    """
+    Reads Qt's data member 'QQuick3DProfilerSceneGraphData
+    QQuick3DProfiler::m_sceneGraphData' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuick3DProfiler. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQuick3DProfilerSceneGraphData
+    #      QQuick3DProfiler::m_sceneGraphData
+    address = self.uglySide.call(
+        'ritual_get_16QQuick3DProfiler16m_sceneGraphData',
+    )
+    from . import QQuick3DProfilerSceneGraphData
+    return QQuick3DProfilerSceneGraphData._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -276,6 +331,59 @@ class QQuick3DProfiler(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_timer.SET
+  def _setM_timer(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer QQuick3DProfiler::m_timer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException('m_timer', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer QQuick3DProfiler::m_timer
+    self.uglySide.call(
+        'ritual_set_16QQuick3DProfiler7m_timer', self._valueOf(value),
+    )
+
+  @m_data.SET
+  def _setM_data(self, value: QList[QQuick3DProfilerData]) -> None:
+    """
+    Writes Qt's data member 'QVector<QQuick3DProfilerData>
+    QQuick3DProfiler::m_data'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QQuick3DProfilerData
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DProfilerData](value)
+    if not isinstance(value, QList[QQuick3DProfilerData]):
+      raise TypeException('m_data', value, QList[QQuick3DProfilerData])
+    #  writes the data member QVector<QQuick3DProfilerData>
+    #      QQuick3DProfiler::m_data
+    self.uglySide.call(
+        'ritual_set_16QQuick3DProfiler6m_data', self._valueOf(value),
+    )
+
+  @m_sceneGraphData.SET
+  def _setM_sceneGraphData(
+      self,
+      value: QQuick3DProfilerSceneGraphData,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuick3DProfilerSceneGraphData
+    QQuick3DProfiler::m_sceneGraphData'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuick3DProfilerSceneGraphData
+    if not isinstance(value, QQuick3DProfilerSceneGraphData):
+      raise TypeException(
+          'm_sceneGraphData', value, QQuick3DProfilerSceneGraphData)
+    #  writes the data member QQuick3DProfilerSceneGraphData
+    #      QQuick3DProfiler::m_sceneGraphData
+    self.uglySide.call(
+        'ritual_set_16QQuick3DProfiler16m_sceneGraphData',
+        self._valueOf(value),
+    )
 
   @overload(QElapsedTimer)
   def setTimer(self, t: QElapsedTimer) -> None:

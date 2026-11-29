@@ -684,3 +684,189 @@ void ritual_own_ZN22QQuick3DCustomMaterial12markAllDirtyEv(
     QQuick3DCustomMaterial *self) {
   static_cast<OwnQQuick3DCustomMaterial *>(self)->OwnQQuick3DCustomMaterial::markAllDirty();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member quint32 QQuick3DCustomMaterial::m_dirtyAttributes
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_22QQuick3DCustomMaterial17m_dirtyAttributes(
+    QQuick3DCustomMaterial *self) {
+  return self->m_dirtyAttributes;
+}
+
+//  writes the data member quint32 QQuick3DCustomMaterial::m_dirtyAttributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DCustomMaterial17m_dirtyAttributes(
+    QQuick3DCustomMaterial *self,
+    quint32 value) {
+  self->m_dirtyAttributes = value;
+}
+
+//  reads the data member BlendMode QQuick3DCustomMaterial::m_srcBlend
+extern "C" Q_DECL_EXPORT
+QQuick3DCustomMaterial::BlendMode ritual_get_22QQuick3DCustomMaterial10m_srcBlend(
+    QQuick3DCustomMaterial *self) {
+  return self->m_srcBlend;
+}
+
+//  writes the data member BlendMode QQuick3DCustomMaterial::m_srcBlend
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DCustomMaterial10m_srcBlend(
+    QQuick3DCustomMaterial *self,
+    QQuick3DCustomMaterial::BlendMode value) {
+  self->m_srcBlend = value;
+}
+
+//  reads the data member BlendMode QQuick3DCustomMaterial::m_dstBlend
+extern "C" Q_DECL_EXPORT
+QQuick3DCustomMaterial::BlendMode ritual_get_22QQuick3DCustomMaterial10m_dstBlend(
+    QQuick3DCustomMaterial *self) {
+  return self->m_dstBlend;
+}
+
+//  writes the data member BlendMode QQuick3DCustomMaterial::m_dstBlend
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DCustomMaterial10m_dstBlend(
+    QQuick3DCustomMaterial *self,
+    QQuick3DCustomMaterial::BlendMode value) {
+  self->m_dstBlend = value;
+}
+
+//  reads the data member BlendMode QQuick3DCustomMaterial::m_srcAlphaBlend
+extern "C" Q_DECL_EXPORT
+QQuick3DCustomMaterial::BlendMode ritual_get_22QQuick3DCustomMaterial15m_srcAlphaBlend(
+    QQuick3DCustomMaterial *self) {
+  return self->m_srcAlphaBlend;
+}
+
+//  writes the data member BlendMode QQuick3DCustomMaterial::m_srcAlphaBlend
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DCustomMaterial15m_srcAlphaBlend(
+    QQuick3DCustomMaterial *self,
+    QQuick3DCustomMaterial::BlendMode value) {
+  self->m_srcAlphaBlend = value;
+}
+
+//  reads the data member BlendMode QQuick3DCustomMaterial::m_dstAlphaBlend
+extern "C" Q_DECL_EXPORT
+QQuick3DCustomMaterial::BlendMode ritual_get_22QQuick3DCustomMaterial15m_dstAlphaBlend(
+    QQuick3DCustomMaterial *self) {
+  return self->m_dstAlphaBlend;
+}
+
+//  writes the data member BlendMode QQuick3DCustomMaterial::m_dstAlphaBlend
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DCustomMaterial15m_dstAlphaBlend(
+    QQuick3DCustomMaterial *self,
+    QQuick3DCustomMaterial::BlendMode value) {
+  self->m_dstAlphaBlend = value;
+}
+
+//  reads the data member ShadingMode QQuick3DCustomMaterial::m_shadingMode
+extern "C" Q_DECL_EXPORT
+QQuick3DCustomMaterial::ShadingMode ritual_get_22QQuick3DCustomMaterial13m_shadingMode(
+    QQuick3DCustomMaterial *self) {
+  return self->m_shadingMode;
+}
+
+//  writes the data member ShadingMode QQuick3DCustomMaterial::m_shadingMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DCustomMaterial13m_shadingMode(
+    QQuick3DCustomMaterial *self,
+    QQuick3DCustomMaterial::ShadingMode value) {
+  self->m_shadingMode = value;
+}
+
+//  reads the data member QUrl QQuick3DCustomMaterial::m_vertexShader
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_22QQuick3DCustomMaterial14m_vertexShader(
+    QQuick3DCustomMaterial *self) {
+  return &self->m_vertexShader;
+}
+
+//  writes the data member QUrl QQuick3DCustomMaterial::m_vertexShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DCustomMaterial14m_vertexShader(
+    QQuick3DCustomMaterial *self,
+    const QUrl *value) {
+  self->m_vertexShader = *value;
+}
+
+//  reads the data member QUrl QQuick3DCustomMaterial::m_fragmentShader
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_22QQuick3DCustomMaterial16m_fragmentShader(
+    QQuick3DCustomMaterial *self) {
+  return &self->m_fragmentShader;
+}
+
+//  writes the data member QUrl QQuick3DCustomMaterial::m_fragmentShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DCustomMaterial16m_fragmentShader(
+    QQuick3DCustomMaterial *self,
+    const QUrl *value) {
+  self->m_fragmentShader = *value;
+}
+
+//  reads the data member QString QQuick3DCustomMaterial::m_vertexShaderCode
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QQuick3DCustomMaterial18m_vertexShaderCode(
+    QQuick3DCustomMaterial *self) {
+  return new QString(self->m_vertexShaderCode);
+}
+
+//  writes the data member QString QQuick3DCustomMaterial::m_vertexShaderCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DCustomMaterial18m_vertexShaderCode(
+    QQuick3DCustomMaterial *self,
+    const QString *value) {
+  self->m_vertexShaderCode = *value;
+}
+
+//  reads the data member QString
+//      QQuick3DCustomMaterial::m_fragmentShaderCode
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QQuick3DCustomMaterial20m_fragmentShaderCode(
+    QQuick3DCustomMaterial *self) {
+  return new QString(self->m_fragmentShaderCode);
+}
+
+//  writes the data member QString
+//      QQuick3DCustomMaterial::m_fragmentShaderCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DCustomMaterial20m_fragmentShaderCode(
+    QQuick3DCustomMaterial *self,
+    const QString *value) {
+  self->m_fragmentShaderCode = *value;
+}
+
+//  reads the data member bool QQuick3DCustomMaterial::m_alwaysDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuick3DCustomMaterial13m_alwaysDirty(
+    QQuick3DCustomMaterial *self) {
+  return self->m_alwaysDirty;
+}
+
+//  writes the data member bool QQuick3DCustomMaterial::m_alwaysDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DCustomMaterial13m_alwaysDirty(
+    QQuick3DCustomMaterial *self,
+    bool value) {
+  self->m_alwaysDirty = value;
+}
+
+//  reads the data member float QQuick3DCustomMaterial::m_lineWidth
+extern "C" Q_DECL_EXPORT
+float ritual_get_22QQuick3DCustomMaterial11m_lineWidth(
+    QQuick3DCustomMaterial *self) {
+  return self->m_lineWidth;
+}
+
+//  writes the data member float QQuick3DCustomMaterial::m_lineWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DCustomMaterial11m_lineWidth(
+    QQuick3DCustomMaterial *self,
+    float value) {
+  self->m_lineWidth = value;
+}

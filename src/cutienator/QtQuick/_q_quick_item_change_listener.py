@@ -14,9 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -58,8 +60,7 @@ class QQuickItemChangeListener(CuteMixin, metaclass=MetaCute):
   'itemImplicitWidthChanged', 'itemImplicitHeightChanged',
   'itemFocusChanged', 'itemScaleChanged', 'itemTransformChanged',
   'anchorPrivate', 'baseDeleted', 'debugName', 'addSourceItem',
-  'removeSourceItem'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'removeSourceItem'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -335,9 +336,60 @@ class QQuickItemChangeListener(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickItemChangeListener:
+    """
+    Gives a new QQuickItemChangeListener made by Qt's copy constructor: a C++
+    QQuickItemChangeListener of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQuickItemChangeListener(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickItemChangeListener:
+    """As '__copy__': C++ copies a QQuickItemChangeListener whole."""
+    return QQuickItemChangeListener(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickItemChangeListener::QQuickItemChangeListener()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickitemchangelistener.html
+    """
+    #  QQuickItemChangeListener::QQuickItemChangeListener()
+    self._noteCreation(QQuickItemChangeListener, lambda: Rituals.call(
+        'ritual_ZN24QQuickItemChangeListenerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickItemChangeListener) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickItemChangeListener::QQuickItemChangeListener(const
+    QQuickItemChangeListener &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickitemchangelistener.html
+
+    Parameters
+    ----------
+
+    other : QQuickItemChangeListener
+      Passed on as a value: Qt reads the C++ QQuickItemChangeListener, which
+      stays Python's own.
+    """
+    #  QQuickItemChangeListener::QQuickItemChangeListener(const
+    #      QQuickItemChangeListener &other)
+    self._noteCreation(QQuickItemChangeListener, lambda: Rituals.call(
+        'ritual_ZN24QQuickItemChangeListenerC1ERKS_',
+        self._valueOf(other, 'QQuickItemChangeListener'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

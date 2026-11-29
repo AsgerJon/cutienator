@@ -14,7 +14,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QVkRenderTargetData(CuteMixin, metaclass=MetaCute):
@@ -29,8 +42,12 @@ class QVkRenderTargetData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QVkRenderTargetData yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QVkRenderTargetData yet. It can be made from Python, in
+  2 ways; see '__init__'. The data members of Qt's QVkRenderTargetData that
+  Python can read are attributes, 10 in all: 'rp', 'pixelSize', 'dpr',
+  'sampleCount', 'colorAttCount', 'dsAttCount', 'resolveAttCount',
+  'dsResolveAttCount', 'shadingRateAttCount', 'multiViewCount'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -38,6 +55,8 @@ class QVkRenderTargetData(CuteMixin, metaclass=MetaCute):
   - Qt's 'QVkRenderTargetData::~QVkRenderTargetData()': the destructor:
     Python removes its C++ QVkRenderTargetData by it, and has no other use
     for it.
+  - Qt's 'reads the data member VkFramebuffer QVkRenderTargetData::fb': gives
+    'VkFramebuffer', which has no cute class yet.
 
   What to expect
   --------------
@@ -75,6 +94,21 @@ class QVkRenderTargetData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QVkRenderTargetData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  rp = Field()
+  pixelSize = Field()
+  dpr = Field()
+  sampleCount = Field()
+  colorAttCount = Field()
+  dsAttCount = Field()
+  resolveAttCount = Field()
+  dsResolveAttCount = Field()
+  shadingRateAttCount = Field()
+  multiViewCount = Field()
 
   #  Virtual Variables
 
@@ -82,9 +116,242 @@ class QVkRenderTargetData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @rp.GET
+  def _getRp(self) -> Optional[QVkRenderPassDescriptor]:
+    """
+    Reads Qt's data member 'QVkRenderPassDescriptor *
+    QVkRenderTargetData::rp'.
+    """
+    #  reads the data member QVkRenderPassDescriptor *
+    #      QVkRenderTargetData::rp
+    address = self.uglySide.call('ritual_get_19QVkRenderTargetData2rp')
+    from . import QVkRenderPassDescriptor
+    return QVkRenderPassDescriptor._cuteAt(address)
+
+  @pixelSize.GET
+  def _getPixelSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QVkRenderTargetData::pixelSize' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QVkRenderTargetData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSize QVkRenderTargetData::pixelSize
+    address = self.uglySide.call(
+        'ritual_get_19QVkRenderTargetData9pixelSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @dpr.GET
+  def _getDpr(self) -> float:
+    """
+    Reads Qt's data member 'float QVkRenderTargetData::dpr'.
+    """
+    #  reads the data member float QVkRenderTargetData::dpr
+    return self.uglySide.call('ritual_get_19QVkRenderTargetData3dpr')
+
+  @sampleCount.GET
+  def _getSampleCount(self) -> int:
+    """
+    Reads Qt's data member 'int QVkRenderTargetData::sampleCount'.
+    """
+    #  reads the data member int QVkRenderTargetData::sampleCount
+    return self.uglySide.call(
+        'ritual_get_19QVkRenderTargetData11sampleCount',
+    )
+
+  @colorAttCount.GET
+  def _getColorAttCount(self) -> int:
+    """
+    Reads Qt's data member 'int QVkRenderTargetData::colorAttCount'.
+    """
+    #  reads the data member int QVkRenderTargetData::colorAttCount
+    return self.uglySide.call(
+        'ritual_get_19QVkRenderTargetData13colorAttCount',
+    )
+
+  @dsAttCount.GET
+  def _getDsAttCount(self) -> int:
+    """
+    Reads Qt's data member 'int QVkRenderTargetData::dsAttCount'.
+    """
+    #  reads the data member int QVkRenderTargetData::dsAttCount
+    return self.uglySide.call('ritual_get_19QVkRenderTargetData10dsAttCount')
+
+  @resolveAttCount.GET
+  def _getResolveAttCount(self) -> int:
+    """
+    Reads Qt's data member 'int QVkRenderTargetData::resolveAttCount'.
+    """
+    #  reads the data member int QVkRenderTargetData::resolveAttCount
+    return self.uglySide.call(
+        'ritual_get_19QVkRenderTargetData15resolveAttCount',
+    )
+
+  @dsResolveAttCount.GET
+  def _getDsResolveAttCount(self) -> int:
+    """
+    Reads Qt's data member 'int QVkRenderTargetData::dsResolveAttCount'.
+    """
+    #  reads the data member int QVkRenderTargetData::dsResolveAttCount
+    return self.uglySide.call(
+        'ritual_get_19QVkRenderTargetData17dsResolveAttCount',
+    )
+
+  @shadingRateAttCount.GET
+  def _getShadingRateAttCount(self) -> int:
+    """
+    Reads Qt's data member 'int QVkRenderTargetData::shadingRateAttCount'.
+    """
+    #  reads the data member int QVkRenderTargetData::shadingRateAttCount
+    return self.uglySide.call(
+        'ritual_get_19QVkRenderTargetData19shadingRateAttCount',
+    )
+
+  @multiViewCount.GET
+  def _getMultiViewCount(self) -> int:
+    """
+    Reads Qt's data member 'int QVkRenderTargetData::multiViewCount'.
+    """
+    #  reads the data member int QVkRenderTargetData::multiViewCount
+    return self.uglySide.call(
+        'ritual_get_19QVkRenderTargetData14multiViewCount',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @rp.SET
+  def _setRp(self, value: QVkRenderPassDescriptor) -> None:
+    """
+    Writes Qt's data member 'QVkRenderPassDescriptor *
+    QVkRenderTargetData::rp'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QVkRenderPassDescriptor
+    if not isinstance(value, (QVkRenderPassDescriptor, NoneType)):
+      raise TypeException('rp', value, QVkRenderPassDescriptor, NoneType)
+    #  writes the data member QVkRenderPassDescriptor *
+    #      QVkRenderTargetData::rp
+    self.uglySide.call(
+        'ritual_set_19QVkRenderTargetData2rp', self._addressOf(value),
+    )
+
+  @pixelSize.SET
+  def _setPixelSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QVkRenderTargetData::pixelSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('pixelSize', value, QSize)
+    #  writes the data member QSize QVkRenderTargetData::pixelSize
+    self.uglySide.call(
+        'ritual_set_19QVkRenderTargetData9pixelSize', self._valueOf(value),
+    )
+
+  @dpr.SET
+  def _setDpr(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QVkRenderTargetData::dpr'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('dpr', value, int, float)
+    #  writes the data member float QVkRenderTargetData::dpr
+    self.uglySide.call('ritual_set_19QVkRenderTargetData3dpr', value)
+
+  @sampleCount.SET
+  def _setSampleCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QVkRenderTargetData::sampleCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('sampleCount', value, int)
+    #  writes the data member int QVkRenderTargetData::sampleCount
+    self.uglySide.call(
+        'ritual_set_19QVkRenderTargetData11sampleCount', value,
+    )
+
+  @colorAttCount.SET
+  def _setColorAttCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QVkRenderTargetData::colorAttCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('colorAttCount', value, int)
+    #  writes the data member int QVkRenderTargetData::colorAttCount
+    self.uglySide.call(
+        'ritual_set_19QVkRenderTargetData13colorAttCount', value,
+    )
+
+  @dsAttCount.SET
+  def _setDsAttCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QVkRenderTargetData::dsAttCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('dsAttCount', value, int)
+    #  writes the data member int QVkRenderTargetData::dsAttCount
+    self.uglySide.call('ritual_set_19QVkRenderTargetData10dsAttCount', value)
+
+  @resolveAttCount.SET
+  def _setResolveAttCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QVkRenderTargetData::resolveAttCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('resolveAttCount', value, int)
+    #  writes the data member int QVkRenderTargetData::resolveAttCount
+    self.uglySide.call(
+        'ritual_set_19QVkRenderTargetData15resolveAttCount', value,
+    )
+
+  @dsResolveAttCount.SET
+  def _setDsResolveAttCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QVkRenderTargetData::dsResolveAttCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('dsResolveAttCount', value, int)
+    #  writes the data member int QVkRenderTargetData::dsResolveAttCount
+    self.uglySide.call(
+        'ritual_set_19QVkRenderTargetData17dsResolveAttCount', value,
+    )
+
+  @shadingRateAttCount.SET
+  def _setShadingRateAttCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QVkRenderTargetData::shadingRateAttCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('shadingRateAttCount', value, int)
+    #  writes the data member int QVkRenderTargetData::shadingRateAttCount
+    self.uglySide.call(
+        'ritual_set_19QVkRenderTargetData19shadingRateAttCount', value,
+    )
+
+  @multiViewCount.SET
+  def _setMultiViewCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QVkRenderTargetData::multiViewCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('multiViewCount', value, int)
+    #  writes the data member int QVkRenderTargetData::multiViewCount
+    self.uglySide.call(
+        'ritual_set_19QVkRenderTargetData14multiViewCount', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,9 +361,59 @@ class QVkRenderTargetData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QVkRenderTargetData:
+    """
+    Gives a new QVkRenderTargetData made by Qt's copy constructor: a C++
+    QVkRenderTargetData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QVkRenderTargetData(self)
+
+  def __deepcopy__(self, memo: dict) -> QVkRenderTargetData:
+    """As '__copy__': C++ copies a QVkRenderTargetData whole."""
+    return QVkRenderTargetData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QVkRenderTargetData::QVkRenderTargetData()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvkrendertargetdata.html#QVkRenderTargetData
+    """
+    #  QVkRenderTargetData::QVkRenderTargetData()
+    self._noteCreation(QVkRenderTargetData, lambda: Rituals.call(
+        'ritual_ZN19QVkRenderTargetDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QVkRenderTargetData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QVkRenderTargetData::QVkRenderTargetData(const QVkRenderTargetData
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvkrendertargetdata.html#QVkRenderTargetData
+
+    Parameters
+    ----------
+
+    other : QVkRenderTargetData
+      Passed on as a value: Qt reads the C++ QVkRenderTargetData, which stays
+      Python's own.
+    """
+    #  QVkRenderTargetData::QVkRenderTargetData(const QVkRenderTargetData
+    #      &other)
+    self._noteCreation(QVkRenderTargetData, lambda: Rituals.call(
+        'ritual_ZN19QVkRenderTargetDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

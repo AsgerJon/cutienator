@@ -34,6 +34,10 @@
     ],
     "ritual_own_ZN26QNetworkAccessCacheBackend4readEPcx": [
       "long long", "address", "address", "long long"
+    ],
+    "ritual_get_26QNetworkAccessCacheBackend6device": ["address", "address"],
+    "ritual_set_26QNetworkAccessCacheBackend6device": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -152,3 +152,89 @@ bool ritual_take_QAccessibleTableModelChangeEvent(
 }
 
 #endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(accessibility)
+
+//  reads the data member ModelChangeType
+//      QAccessibleTableModelChangeEvent::m_modelChangeType
+extern "C" Q_DECL_EXPORT
+QAccessibleTableModelChangeEvent::ModelChangeType ritual_get_32QAccessibleTableModelChangeEvent17m_modelChangeType(
+    QAccessibleTableModelChangeEvent *self) {
+  return self->m_modelChangeType;
+}
+
+//  writes the data member ModelChangeType
+//      QAccessibleTableModelChangeEvent::m_modelChangeType
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QAccessibleTableModelChangeEvent17m_modelChangeType(
+    QAccessibleTableModelChangeEvent *self,
+    QAccessibleTableModelChangeEvent::ModelChangeType value) {
+  self->m_modelChangeType = value;
+}
+
+//  reads the data member int QAccessibleTableModelChangeEvent::m_firstRow
+extern "C" Q_DECL_EXPORT
+int ritual_get_32QAccessibleTableModelChangeEvent10m_firstRow(
+    QAccessibleTableModelChangeEvent *self) {
+  return self->m_firstRow;
+}
+
+//  writes the data member int QAccessibleTableModelChangeEvent::m_firstRow
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QAccessibleTableModelChangeEvent10m_firstRow(
+    QAccessibleTableModelChangeEvent *self,
+    int value) {
+  self->m_firstRow = value;
+}
+
+//  reads the data member int QAccessibleTableModelChangeEvent::m_firstColumn
+extern "C" Q_DECL_EXPORT
+int ritual_get_32QAccessibleTableModelChangeEvent13m_firstColumn(
+    QAccessibleTableModelChangeEvent *self) {
+  return self->m_firstColumn;
+}
+
+//  writes the data member int
+//      QAccessibleTableModelChangeEvent::m_firstColumn
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QAccessibleTableModelChangeEvent13m_firstColumn(
+    QAccessibleTableModelChangeEvent *self,
+    int value) {
+  self->m_firstColumn = value;
+}
+
+//  reads the data member int QAccessibleTableModelChangeEvent::m_lastRow
+extern "C" Q_DECL_EXPORT
+int ritual_get_32QAccessibleTableModelChangeEvent9m_lastRow(
+    QAccessibleTableModelChangeEvent *self) {
+  return self->m_lastRow;
+}
+
+//  writes the data member int QAccessibleTableModelChangeEvent::m_lastRow
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QAccessibleTableModelChangeEvent9m_lastRow(
+    QAccessibleTableModelChangeEvent *self,
+    int value) {
+  self->m_lastRow = value;
+}
+
+//  reads the data member int QAccessibleTableModelChangeEvent::m_lastColumn
+extern "C" Q_DECL_EXPORT
+int ritual_get_32QAccessibleTableModelChangeEvent12m_lastColumn(
+    QAccessibleTableModelChangeEvent *self) {
+  return self->m_lastColumn;
+}
+
+//  writes the data member int QAccessibleTableModelChangeEvent::m_lastColumn
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QAccessibleTableModelChangeEvent12m_lastColumn(
+    QAccessibleTableModelChangeEvent *self,
+    int value) {
+  self->m_lastColumn = value;
+}
+
+#endif  // QT_CONFIG(accessibility)

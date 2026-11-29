@@ -20,6 +20,21 @@
     ],
     "ritual_own_ZN17QQmlNotifyingBlob8Callback8progressEPS_d": [
       "nothing", "address", "address", "double"
+    ],
+    "ritual_ZN17QQmlNotifyingBlob8CallbackC1Ev": ["address"],
+    "ritual_ZN17QQmlNotifyingBlob8CallbackC1ERKS0_": ["address", "address"],
+    "ritual_list_make_QQmlNotifyingBlob__Callback_ptr": ["address"],
+    "ritual_list_add_QQmlNotifyingBlob__Callback_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQmlNotifyingBlob__Callback_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQmlNotifyingBlob__Callback_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQmlNotifyingBlob__Callback_ptr": [
+      "nothing", "address"
     ]
   }
 }

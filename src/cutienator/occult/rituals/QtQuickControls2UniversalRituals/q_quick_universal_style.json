@@ -175,6 +175,62 @@
     ],
     "ritual_own_ZN20QQuickUniversalStyle20attachedParentChangeEP32QQuickAttachedPropertyPropagatorS1_": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_20QQuickUniversalStyle15m_explicitTheme": ["bool", "address"],
+    "ritual_set_20QQuickUniversalStyle15m_explicitTheme": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickUniversalStyle16m_explicitAccent": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQuickUniversalStyle16m_explicitAccent": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickUniversalStyle20m_explicitForeground": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQuickUniversalStyle20m_explicitForeground": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickUniversalStyle20m_explicitBackground": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQuickUniversalStyle20m_explicitBackground": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickUniversalStyle15m_hasForeground": ["bool", "address"],
+    "ritual_set_20QQuickUniversalStyle15m_hasForeground": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickUniversalStyle15m_hasBackground": ["bool", "address"],
+    "ritual_set_20QQuickUniversalStyle15m_hasBackground": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickUniversalStyle18m_usingSystemTheme": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQuickUniversalStyle18m_usingSystemTheme": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickUniversalStyle7m_theme": ["int", "address"],
+    "ritual_set_20QQuickUniversalStyle7m_theme": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuickUniversalStyle8m_accent": ["unsigned int", "address"],
+    "ritual_set_20QQuickUniversalStyle8m_accent": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QQuickUniversalStyle12m_foreground": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QQuickUniversalStyle12m_foreground": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QQuickUniversalStyle12m_background": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QQuickUniversalStyle12m_background": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

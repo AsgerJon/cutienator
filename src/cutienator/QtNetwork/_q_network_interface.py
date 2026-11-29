@@ -436,6 +436,18 @@ class QNetworkInterface(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QNetworkInterface:
+    """
+    Gives a new QNetworkInterface made by Qt's copy constructor: a C++
+    QNetworkInterface of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QNetworkInterface(self)
+
+  def __deepcopy__(self, memo: dict) -> QNetworkInterface:
+    """As '__copy__': C++ copies a QNetworkInterface whole."""
+    return QNetworkInterface(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

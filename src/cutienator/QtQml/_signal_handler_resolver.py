@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash, QList
 from . import QQmlCompilePass
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -52,8 +56,10 @@ class SignalHandlerResolver(QQmlCompilePass):
 
   Every function of Qt's SignalHandlerResolver that has a ritual and that
   Python can call so far, 2 names in all: 'tr',
-  'resolveSignalHandlerExpressions'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'resolveSignalHandlerExpressions'. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's SignalHandlerResolver that Python
+  can read are attributes, 5 in all: 'typeLoader', 'qmlObjects', 'imports',
+  'customParsers', 'propertyCaches'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,7 +71,7 @@ class SignalHandlerResolver(QQmlCompilePass):
   What has no ritual
   ------------------
 
-  1 of the 5 functions Qt declares: 1 Qt's library has no name for it, and
+  1 of the 6 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -159,6 +165,16 @@ class SignalHandlerResolver(QQmlCompilePass):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's SignalHandlerResolver, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  typeLoader = Field()
+  qmlObjects = Field()
+  imports = Field()
+  customParsers = Field()
+  propertyCaches = Field()
 
   #  Virtual Variables
 
@@ -166,9 +182,111 @@ class SignalHandlerResolver(QQmlCompilePass):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @typeLoader.GET
+  def _getTypeLoader(self) -> Optional[QQmlTypeLoader]:
+    """
+    Reads Qt's data member 'QQmlTypeLoader *
+    SignalHandlerResolver::typeLoader'.
+    """
+    #  reads the data member QQmlTypeLoader *
+    #      SignalHandlerResolver::typeLoader
+    address = self.uglySide.call(
+        'ritual_get_21SignalHandlerResolver10typeLoader',
+    )
+    from . import QQmlTypeLoader
+    return QQmlTypeLoader._cuteAt(address)
+
+  @qmlObjects.GET
+  def _getQmlObjects(self) -> QList[QmlIR.Object]:
+    """
+    Reads Qt's data member 'const QList<QmlIR::Object *> &
+    SignalHandlerResolver::qmlObjects'.
+    """
+    #  reads the data member const QList<QmlIR::Object *> &
+    #      SignalHandlerResolver::qmlObjects
+    address = self.uglySide.call(
+        'ritual_get_21SignalHandlerResolver10qmlObjects',
+    )
+    return QList[QmlIR.Object]._cuteOwning(address)
+
+  @imports.GET
+  def _getImports(self) -> Optional[QQmlImports]:
+    """
+    Reads Qt's data member 'const QQmlImports *
+    SignalHandlerResolver::imports'.
+    """
+    #  reads the data member const QQmlImports *
+    #      SignalHandlerResolver::imports
+    address = self.uglySide.call(
+        'ritual_get_21SignalHandlerResolver7imports',
+    )
+    from . import QQmlImports
+    return QQmlImports._cuteAt(address)
+
+  @customParsers.GET
+  def _getCustomParsers(self) -> QHash[int, QQmlCustomParser]:
+    """
+    Reads Qt's data member 'const QHash<int, QQmlCustomParser *> &
+    SignalHandlerResolver::customParsers'.
+    """
+    #  reads the data member const QHash<int, QQmlCustomParser *> &
+    #      SignalHandlerResolver::customParsers
+    address = self.uglySide.call(
+        'ritual_get_21SignalHandlerResolver13customParsers',
+    )
+    from . import QQmlCustomParser
+    return QHash[int, QQmlCustomParser]._cuteOwning(address)
+
+  @propertyCaches.GET
+  def _getPropertyCaches(self) -> Optional[QQmlPropertyCacheVector]:
+    """
+    Reads Qt's data member 'const QQmlPropertyCacheVector *
+    SignalHandlerResolver::propertyCaches'.
+    """
+    #  reads the data member const QQmlPropertyCacheVector *const
+    #      SignalHandlerResolver::propertyCaches
+    address = self.uglySide.call(
+        'ritual_get_21SignalHandlerResolver14propertyCaches',
+    )
+    from . import QQmlPropertyCacheVector
+    return QQmlPropertyCacheVector._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @typeLoader.SET
+  def _setTypeLoader(self, value: QQmlTypeLoader) -> None:
+    """
+    Writes Qt's data member 'QQmlTypeLoader *
+    SignalHandlerResolver::typeLoader'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlTypeLoader
+    if not isinstance(value, (QQmlTypeLoader, NoneType)):
+      raise TypeException('typeLoader', value, QQmlTypeLoader, NoneType)
+    #  writes the data member QQmlTypeLoader *
+    #      SignalHandlerResolver::typeLoader
+    self.uglySide.call(
+        'ritual_set_21SignalHandlerResolver10typeLoader',
+        self._addressOf(value),
+    )
+
+  @imports.SET
+  def _setImports(self, value: QQmlImports) -> None:
+    """
+    Writes Qt's data member 'const QQmlImports *
+    SignalHandlerResolver::imports'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlImports
+    if not isinstance(value, (QQmlImports, NoneType)):
+      raise TypeException('imports', value, QQmlImports, NoneType)
+    #  writes the data member const QQmlImports *
+    #      SignalHandlerResolver::imports
+    self.uglySide.call(
+        'ritual_set_21SignalHandlerResolver7imports', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -177,6 +295,18 @@ class SignalHandlerResolver(QQmlCompilePass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> SignalHandlerResolver:
+    """
+    Gives a new SignalHandlerResolver made by Qt's copy constructor: a C++
+    SignalHandlerResolver of its own, which Python owns, holding what this
+    one holds.
+    """
+    return SignalHandlerResolver(self)
+
+  def __deepcopy__(self, memo: dict) -> SignalHandlerResolver:
+    """As '__copy__': C++ copies a SignalHandlerResolver whole."""
+    return SignalHandlerResolver(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -205,6 +335,29 @@ class SignalHandlerResolver(QQmlCompilePass):
     self._noteCreation(SignalHandlerResolver, lambda: Rituals.call(
         'ritual_ZN21SignalHandlerResolverC1EP16QQmlTypeCompiler',
         self._addressOf(typeCompiler),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: SignalHandlerResolver) -> None:
+    """
+    Notes what was given, for Qt's
+    'SignalHandlerResolver::SignalHandlerResolver(const SignalHandlerResolver
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/signalhandlerresolver.html#SignalHandlerResolver
+
+    Parameters
+    ----------
+
+    other : SignalHandlerResolver
+      Passed on as a value: Qt reads the C++ SignalHandlerResolver, which
+      stays Python's own.
+    """
+    #  SignalHandlerResolver::SignalHandlerResolver(const
+    #      SignalHandlerResolver &other)
+    self._noteCreation(SignalHandlerResolver, lambda: Rituals.call(
+        'ritual_ZN21SignalHandlerResolverC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

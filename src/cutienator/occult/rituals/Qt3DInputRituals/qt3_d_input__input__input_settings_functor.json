@@ -19,6 +19,12 @@
     ],
     "ritual_own_ZNK9Qt3DInput5Input20InputSettingsFunctor3getEN8Qt3DCore7QNodeIdE": [
       "address", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input20InputSettingsFunctor9m_handler": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input20InputSettingsFunctor9m_handler": [
+      "nothing", "address", "address"
     ]
   }
 }

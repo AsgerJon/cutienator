@@ -111,6 +111,8 @@
     "ritual_own_ZNK16QBluetoothSocket11canReadLineEv": ["bool", "address"],
     "ritual_own_ZN16QBluetoothSocket8readDataEPcx": [
       "long long", "address", "address", "long long"
-    ]
+    ],
+    "ritual_get_16QBluetoothSocket5d_ptr": ["address", "address"],
+    "ritual_set_16QBluetoothSocket5d_ptr": ["nothing", "address", "address"]
   }
 }

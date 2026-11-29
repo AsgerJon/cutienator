@@ -16,10 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
-from . import QThread
+from . import QList, QThread
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -46,7 +48,9 @@ class QWindowsFileSystemWatcherEngineThread(QThread):
   Every function of Qt's QWindowsFileSystemWatcherEngineThread that has a
   ritual and that Python can call so far, 7 names in all: 'metaObject', 'tr',
   'run', 'stop', 'wakeup', 'fileChanged', 'directoryChanged'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QWindowsFileSystemWatcherEngineThread that Python can read are attributes,
+  1 in all: 'msg'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -149,12 +153,29 @@ class QWindowsFileSystemWatcherEngineThread(QThread):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWindowsFileSystemWatcherEngineThread, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  msg = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @msg.GET
+  def _getMsg(self) -> int:
+    """
+    Reads Qt's data member 'int QWindowsFileSystemWatcherEngineThread::msg'.
+    """
+    #  reads the data member int QWindowsFileSystemWatcherEngineThread::msg
+    return self.uglySide.call(
+        'ritual_get_37QWindowsFileSystemWatcherEngineThread3msg',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -182,6 +203,19 @@ class QWindowsFileSystemWatcherEngineThread(QThread):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @msg.SET
+  def _setMsg(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QWindowsFileSystemWatcherEngineThread::msg'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('msg', value, int)
+    #  writes the data member int QWindowsFileSystemWatcherEngineThread::msg
+    self.uglySide.call(
+        'ritual_set_37QWindowsFileSystemWatcherEngineThread3msg', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -321,3 +355,18 @@ class QWindowsFileSystemWatcherEngineThread(QThread):
         'ERK7QStringb',
         path, removed,
     )
+
+
+#  Qt's 'QList<QWindowsFileSystemWatcherEngineThread *>': the list of
+#  QWindowsFileSystemWatcherEngineThread, which
+#  'QList[QWindowsFileSystemWatcherEngineThread]' gives. It is made here, so
+#  that there is one as soon as there can be a
+#  QWindowsFileSystemWatcherEngineThread.
+QList.createKind(
+    QWindowsFileSystemWatcherEngineThread, 'address',
+    make='ritual_list_make_QWindowsFileSystemWatcherEngineThread_ptr',
+    add='ritual_list_add_QWindowsFileSystemWatcherEngineThread_ptr',
+    size='ritual_list_size_QWindowsFileSystemWatcherEngineThread_ptr',
+    at='ritual_list_at_QWindowsFileSystemWatcherEngineThread_ptr',
+    drop='ritual_list_drop_QWindowsFileSystemWatcherEngineThread_ptr',
+)

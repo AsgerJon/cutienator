@@ -5,6 +5,18 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN23QQmlJSMetaSignalHandlerD1Ev": ["nothing", "address"]
+    "ritual_ZN23QQmlJSMetaSignalHandlerD1Ev": ["nothing", "address"],
+    "ritual_ZN23QQmlJSMetaSignalHandlerC1Ev": ["address"],
+    "ritual_ZN23QQmlJSMetaSignalHandlerC1ERKS_": ["address", "address"],
+    "ritual_get_23QQmlJSMetaSignalHandler16signalParameters": [
+      "address", "address"
+    ],
+    "ritual_set_23QQmlJSMetaSignalHandler16signalParameters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQmlJSMetaSignalHandler11isMultiline": ["bool", "address"],
+    "ritual_set_23QQmlJSMetaSignalHandler11isMultiline": [
+      "nothing", "address", "bool"
+    ]
   }
 }

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QPlatformSystemTrayIcon
@@ -57,7 +59,13 @@ class QDBusTrayIcon(QPlatformSystemTrayIcon):
   'iconChanged', 'attention', 'menuChanged', 'attentionTimerExpired',
   'actionInvoked', 'notificationClosed', 'watcherServiceRegistered',
   'tempIcon'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's QDBusTrayIcon
+  that Python can read are attributes, 19 in all: 'm_dbusConnection',
+  'm_adaptor', 'm_menuAdaptor', 'm_menu', 'm_notifier', 'm_instanceId',
+  'm_category', 'm_defaultStatus', 'm_status', 'm_tooltip', 'm_messageTitle',
+  'm_message', 'm_icon', 'm_tempIcon', 'm_iconName', 'm_attentionIcon',
+  'm_tempAttentionIcon', 'm_attentionIconName', 'm_registered'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -117,12 +125,226 @@ class QDBusTrayIcon(QPlatformSystemTrayIcon):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDBusTrayIcon, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_dbusConnection = Field()
+  m_adaptor = Field()
+  m_menuAdaptor = Field()
+  m_menu = Field()
+  m_notifier = Field()
+  m_instanceId = Field()
+  m_category = Field()
+  m_defaultStatus = Field()
+  m_status = Field()
+  m_tooltip = Field()
+  m_messageTitle = Field()
+  m_message = Field()
+  m_icon = Field()
+  m_tempIcon = Field()
+  m_iconName = Field()
+  m_attentionIcon = Field()
+  m_tempAttentionIcon = Field()
+  m_attentionIconName = Field()
+  m_registered = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dbusConnection.GET
+  def _getM_dbusConnection(self) -> Optional[QDBusMenuConnection]:
+    """
+    Reads Qt's data member 'QDBusMenuConnection *
+    QDBusTrayIcon::m_dbusConnection'.
+    """
+    #  reads the data member QDBusMenuConnection *
+    #      QDBusTrayIcon::m_dbusConnection
+    address = self.uglySide.call(
+        'ritual_get_13QDBusTrayIcon16m_dbusConnection',
+    )
+    from . import QDBusMenuConnection
+    return QDBusMenuConnection._cuteAt(address)
+
+  @m_adaptor.GET
+  def _getM_adaptor(self) -> Optional[QStatusNotifierItemAdaptor]:
+    """
+    Reads Qt's data member 'QStatusNotifierItemAdaptor *
+    QDBusTrayIcon::m_adaptor'.
+    """
+    #  reads the data member QStatusNotifierItemAdaptor *
+    #      QDBusTrayIcon::m_adaptor
+    address = self.uglySide.call('ritual_get_13QDBusTrayIcon9m_adaptor')
+    from . import QStatusNotifierItemAdaptor
+    return QStatusNotifierItemAdaptor._cuteAt(address)
+
+  @m_menuAdaptor.GET
+  def _getM_menuAdaptor(self) -> Optional[QDBusMenuAdaptor]:
+    """
+    Reads Qt's data member 'QDBusMenuAdaptor * QDBusTrayIcon::m_menuAdaptor'.
+    """
+    #  reads the data member QDBusMenuAdaptor * QDBusTrayIcon::m_menuAdaptor
+    address = self.uglySide.call('ritual_get_13QDBusTrayIcon13m_menuAdaptor')
+    from . import QDBusMenuAdaptor
+    return QDBusMenuAdaptor._cuteAt(address)
+
+  @m_menu.GET
+  def _getM_menu(self) -> Optional[QDBusPlatformMenu]:
+    """
+    Reads Qt's data member 'QDBusPlatformMenu * QDBusTrayIcon::m_menu'.
+    """
+    #  reads the data member QDBusPlatformMenu * QDBusTrayIcon::m_menu
+    address = self.uglySide.call('ritual_get_13QDBusTrayIcon6m_menu')
+    from . import QDBusPlatformMenu
+    return QDBusPlatformMenu._cuteAt(address)
+
+  @m_notifier.GET
+  def _getM_notifier(self) -> Optional[QXdgNotificationInterface]:
+    """
+    Reads Qt's data member 'QXdgNotificationInterface *
+    QDBusTrayIcon::m_notifier'.
+    """
+    #  reads the data member QXdgNotificationInterface *
+    #      QDBusTrayIcon::m_notifier
+    address = self.uglySide.call('ritual_get_13QDBusTrayIcon10m_notifier')
+    from . import QXdgNotificationInterface
+    return QXdgNotificationInterface._cuteAt(address)
+
+  @m_instanceId.GET
+  def _getM_instanceId(self) -> str:
+    """
+    Reads Qt's data member 'QString QDBusTrayIcon::m_instanceId'.
+    """
+    #  reads the data member QString QDBusTrayIcon::m_instanceId
+    return self.uglySide.call('ritual_get_13QDBusTrayIcon12m_instanceId')
+
+  @m_category.GET
+  def _getM_category(self) -> str:
+    """
+    Reads Qt's data member 'QString QDBusTrayIcon::m_category'.
+    """
+    #  reads the data member QString QDBusTrayIcon::m_category
+    return self.uglySide.call('ritual_get_13QDBusTrayIcon10m_category')
+
+  @m_defaultStatus.GET
+  def _getM_defaultStatus(self) -> str:
+    """
+    Reads Qt's data member 'QString QDBusTrayIcon::m_defaultStatus'.
+    """
+    #  reads the data member QString QDBusTrayIcon::m_defaultStatus
+    return self.uglySide.call('ritual_get_13QDBusTrayIcon15m_defaultStatus')
+
+  @m_status.GET
+  def _getM_status(self) -> str:
+    """
+    Reads Qt's data member 'QString QDBusTrayIcon::m_status'.
+    """
+    #  reads the data member QString QDBusTrayIcon::m_status
+    return self.uglySide.call('ritual_get_13QDBusTrayIcon8m_status')
+
+  @m_tooltip.GET
+  def _getM_tooltip(self) -> str:
+    """
+    Reads Qt's data member 'QString QDBusTrayIcon::m_tooltip'.
+    """
+    #  reads the data member QString QDBusTrayIcon::m_tooltip
+    return self.uglySide.call('ritual_get_13QDBusTrayIcon9m_tooltip')
+
+  @m_messageTitle.GET
+  def _getM_messageTitle(self) -> str:
+    """
+    Reads Qt's data member 'QString QDBusTrayIcon::m_messageTitle'.
+    """
+    #  reads the data member QString QDBusTrayIcon::m_messageTitle
+    return self.uglySide.call('ritual_get_13QDBusTrayIcon14m_messageTitle')
+
+  @m_message.GET
+  def _getM_message(self) -> str:
+    """
+    Reads Qt's data member 'QString QDBusTrayIcon::m_message'.
+    """
+    #  reads the data member QString QDBusTrayIcon::m_message
+    return self.uglySide.call('ritual_get_13QDBusTrayIcon9m_message')
+
+  @m_icon.GET
+  def _getM_icon(self) -> QIcon:
+    """
+    Reads Qt's data member 'QIcon QDBusTrayIcon::m_icon' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QDBusTrayIcon. It keeps this object alive while it is held.
+    """
+    #  reads the data member QIcon QDBusTrayIcon::m_icon
+    address = self.uglySide.call('ritual_get_13QDBusTrayIcon6m_icon')
+    from . import QIcon
+    return QIcon._cuteInside(address, self)
+
+  @m_tempIcon.GET
+  def _getM_tempIcon(self) -> Optional[QTemporaryFile]:
+    """
+    Reads Qt's data member 'QTemporaryFile * QDBusTrayIcon::m_tempIcon'.
+    """
+    #  reads the data member QTemporaryFile * QDBusTrayIcon::m_tempIcon
+    address = self.uglySide.call('ritual_get_13QDBusTrayIcon10m_tempIcon')
+    from ..QtCore import QTemporaryFile
+    return QTemporaryFile._cuteAt(address)
+
+  @m_iconName.GET
+  def _getM_iconName(self) -> str:
+    """
+    Reads Qt's data member 'QString QDBusTrayIcon::m_iconName'.
+    """
+    #  reads the data member QString QDBusTrayIcon::m_iconName
+    return self.uglySide.call('ritual_get_13QDBusTrayIcon10m_iconName')
+
+  @m_attentionIcon.GET
+  def _getM_attentionIcon(self) -> QIcon:
+    """
+    Reads Qt's data member 'QIcon QDBusTrayIcon::m_attentionIcon' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QDBusTrayIcon. It keeps this object alive while it is held.
+    """
+    #  reads the data member QIcon QDBusTrayIcon::m_attentionIcon
+    address = self.uglySide.call(
+        'ritual_get_13QDBusTrayIcon15m_attentionIcon',
+    )
+    from . import QIcon
+    return QIcon._cuteInside(address, self)
+
+  @m_tempAttentionIcon.GET
+  def _getM_tempAttentionIcon(self) -> Optional[QTemporaryFile]:
+    """
+    Reads Qt's data member 'QTemporaryFile *
+    QDBusTrayIcon::m_tempAttentionIcon'.
+    """
+    #  reads the data member QTemporaryFile *
+    #      QDBusTrayIcon::m_tempAttentionIcon
+    address = self.uglySide.call(
+        'ritual_get_13QDBusTrayIcon19m_tempAttentionIcon',
+    )
+    from ..QtCore import QTemporaryFile
+    return QTemporaryFile._cuteAt(address)
+
+  @m_attentionIconName.GET
+  def _getM_attentionIconName(self) -> str:
+    """
+    Reads Qt's data member 'QString QDBusTrayIcon::m_attentionIconName'.
+    """
+    #  reads the data member QString QDBusTrayIcon::m_attentionIconName
+    return self.uglySide.call(
+        'ritual_get_13QDBusTrayIcon19m_attentionIconName',
+    )
+
+  @m_registered.GET
+  def _getM_registered(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDBusTrayIcon::m_registered'.
+    """
+    #  reads the data member bool QDBusTrayIcon::m_registered
+    return self.uglySide.call('ritual_get_13QDBusTrayIcon12m_registered')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -382,6 +604,259 @@ class QDBusTrayIcon(QPlatformSystemTrayIcon):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dbusConnection.SET
+  def _setM_dbusConnection(self, value: QDBusMenuConnection) -> None:
+    """
+    Writes Qt's data member 'QDBusMenuConnection *
+    QDBusTrayIcon::m_dbusConnection'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QDBusMenuConnection
+    if not isinstance(value, (QDBusMenuConnection, NoneType)):
+      raise TypeException(
+          'm_dbusConnection', value, QDBusMenuConnection, NoneType)
+    #  writes the data member QDBusMenuConnection *
+    #      QDBusTrayIcon::m_dbusConnection
+    self.uglySide.call(
+        'ritual_set_13QDBusTrayIcon16m_dbusConnection',
+        self._addressOf(value),
+    )
+
+  @m_adaptor.SET
+  def _setM_adaptor(self, value: QStatusNotifierItemAdaptor) -> None:
+    """
+    Writes Qt's data member 'QStatusNotifierItemAdaptor *
+    QDBusTrayIcon::m_adaptor'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QStatusNotifierItemAdaptor
+    if not isinstance(value, (QStatusNotifierItemAdaptor, NoneType)):
+      raise TypeException(
+          'm_adaptor', value, QStatusNotifierItemAdaptor, NoneType)
+    #  writes the data member QStatusNotifierItemAdaptor *
+    #      QDBusTrayIcon::m_adaptor
+    self.uglySide.call(
+        'ritual_set_13QDBusTrayIcon9m_adaptor', self._addressOf(value),
+    )
+
+  @m_menuAdaptor.SET
+  def _setM_menuAdaptor(self, value: QDBusMenuAdaptor) -> None:
+    """
+    Writes Qt's data member 'QDBusMenuAdaptor *
+    QDBusTrayIcon::m_menuAdaptor'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QDBusMenuAdaptor
+    if not isinstance(value, (QDBusMenuAdaptor, NoneType)):
+      raise TypeException('m_menuAdaptor', value, QDBusMenuAdaptor, NoneType)
+    #  writes the data member QDBusMenuAdaptor * QDBusTrayIcon::m_menuAdaptor
+    self.uglySide.call(
+        'ritual_set_13QDBusTrayIcon13m_menuAdaptor', self._addressOf(value),
+    )
+
+  @m_menu.SET
+  def _setM_menu(self, value: QDBusPlatformMenu) -> None:
+    """
+    Writes Qt's data member 'QDBusPlatformMenu * QDBusTrayIcon::m_menu'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QDBusPlatformMenu
+    if not isinstance(value, (QDBusPlatformMenu, NoneType)):
+      raise TypeException('m_menu', value, QDBusPlatformMenu, NoneType)
+    #  writes the data member QDBusPlatformMenu * QDBusTrayIcon::m_menu
+    self.uglySide.call(
+        'ritual_set_13QDBusTrayIcon6m_menu', self._addressOf(value),
+    )
+
+  @m_notifier.SET
+  def _setM_notifier(self, value: QXdgNotificationInterface) -> None:
+    """
+    Writes Qt's data member 'QXdgNotificationInterface *
+    QDBusTrayIcon::m_notifier'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QXdgNotificationInterface
+    if not isinstance(value, (QXdgNotificationInterface, NoneType)):
+      raise TypeException(
+          'm_notifier', value, QXdgNotificationInterface, NoneType)
+    #  writes the data member QXdgNotificationInterface *
+    #      QDBusTrayIcon::m_notifier
+    self.uglySide.call(
+        'ritual_set_13QDBusTrayIcon10m_notifier', self._addressOf(value),
+    )
+
+  @m_instanceId.SET
+  def _setM_instanceId(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDBusTrayIcon::m_instanceId'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_instanceId', value, str)
+    #  writes the data member QString QDBusTrayIcon::m_instanceId
+    self.uglySide.call('ritual_set_13QDBusTrayIcon12m_instanceId', value)
+
+  @m_category.SET
+  def _setM_category(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDBusTrayIcon::m_category'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_category', value, str)
+    #  writes the data member QString QDBusTrayIcon::m_category
+    self.uglySide.call('ritual_set_13QDBusTrayIcon10m_category', value)
+
+  @m_defaultStatus.SET
+  def _setM_defaultStatus(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDBusTrayIcon::m_defaultStatus'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_defaultStatus', value, str)
+    #  writes the data member QString QDBusTrayIcon::m_defaultStatus
+    self.uglySide.call('ritual_set_13QDBusTrayIcon15m_defaultStatus', value)
+
+  @m_status.SET
+  def _setM_status(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDBusTrayIcon::m_status'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_status', value, str)
+    #  writes the data member QString QDBusTrayIcon::m_status
+    self.uglySide.call('ritual_set_13QDBusTrayIcon8m_status', value)
+
+  @m_tooltip.SET
+  def _setM_tooltip(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDBusTrayIcon::m_tooltip'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_tooltip', value, str)
+    #  writes the data member QString QDBusTrayIcon::m_tooltip
+    self.uglySide.call('ritual_set_13QDBusTrayIcon9m_tooltip', value)
+
+  @m_messageTitle.SET
+  def _setM_messageTitle(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDBusTrayIcon::m_messageTitle'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_messageTitle', value, str)
+    #  writes the data member QString QDBusTrayIcon::m_messageTitle
+    self.uglySide.call('ritual_set_13QDBusTrayIcon14m_messageTitle', value)
+
+  @m_message.SET
+  def _setM_message(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDBusTrayIcon::m_message'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_message', value, str)
+    #  writes the data member QString QDBusTrayIcon::m_message
+    self.uglySide.call('ritual_set_13QDBusTrayIcon9m_message', value)
+
+  @m_icon.SET
+  def _setM_icon(self, value: QIcon) -> None:
+    """
+    Writes Qt's data member 'QIcon QDBusTrayIcon::m_icon'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QIcon
+    if not isinstance(value, QIcon):
+      raise TypeException('m_icon', value, QIcon)
+    #  writes the data member QIcon QDBusTrayIcon::m_icon
+    self.uglySide.call(
+        'ritual_set_13QDBusTrayIcon6m_icon', self._valueOf(value),
+    )
+
+  @m_tempIcon.SET
+  def _setM_tempIcon(self, value: QTemporaryFile) -> None:
+    """
+    Writes Qt's data member 'QTemporaryFile * QDBusTrayIcon::m_tempIcon'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QTemporaryFile
+    if not isinstance(value, (QTemporaryFile, NoneType)):
+      raise TypeException('m_tempIcon', value, QTemporaryFile, NoneType)
+    #  writes the data member QTemporaryFile * QDBusTrayIcon::m_tempIcon
+    self.uglySide.call(
+        'ritual_set_13QDBusTrayIcon10m_tempIcon', self._addressOf(value),
+    )
+
+  @m_iconName.SET
+  def _setM_iconName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDBusTrayIcon::m_iconName'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_iconName', value, str)
+    #  writes the data member QString QDBusTrayIcon::m_iconName
+    self.uglySide.call('ritual_set_13QDBusTrayIcon10m_iconName', value)
+
+  @m_attentionIcon.SET
+  def _setM_attentionIcon(self, value: QIcon) -> None:
+    """
+    Writes Qt's data member 'QIcon QDBusTrayIcon::m_attentionIcon'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QIcon
+    if not isinstance(value, QIcon):
+      raise TypeException('m_attentionIcon', value, QIcon)
+    #  writes the data member QIcon QDBusTrayIcon::m_attentionIcon
+    self.uglySide.call(
+        'ritual_set_13QDBusTrayIcon15m_attentionIcon', self._valueOf(value),
+    )
+
+  @m_tempAttentionIcon.SET
+  def _setM_tempAttentionIcon(self, value: QTemporaryFile) -> None:
+    """
+    Writes Qt's data member 'QTemporaryFile *
+    QDBusTrayIcon::m_tempAttentionIcon'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QTemporaryFile
+    if not isinstance(value, (QTemporaryFile, NoneType)):
+      raise TypeException(
+          'm_tempAttentionIcon', value, QTemporaryFile, NoneType)
+    #  writes the data member QTemporaryFile *
+    #      QDBusTrayIcon::m_tempAttentionIcon
+    self.uglySide.call(
+        'ritual_set_13QDBusTrayIcon19m_tempAttentionIcon',
+        self._addressOf(value),
+    )
+
+  @m_attentionIconName.SET
+  def _setM_attentionIconName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDBusTrayIcon::m_attentionIconName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attentionIconName', value, str)
+    #  writes the data member QString QDBusTrayIcon::m_attentionIconName
+    self.uglySide.call(
+        'ritual_set_13QDBusTrayIcon19m_attentionIconName', value,
+    )
+
+  @m_registered.SET
+  def _setM_registered(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDBusTrayIcon::m_registered'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_registered', value, bool)
+    #  writes the data member bool QDBusTrayIcon::m_registered
+    self.uglySide.call('ritual_set_13QDBusTrayIcon12m_registered', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

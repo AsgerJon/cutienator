@@ -47,6 +47,10 @@
     "ritual_own_ZN24QQuickPlatformFontDialog4showE6QFlagsIN2Qt10WindowTypeEENS1_14WindowModalityEP7QWindow": [
       "bool", "address", "int", "int", "address"
     ],
-    "ritual_own_ZN24QQuickPlatformFontDialog4hideEv": ["nothing", "address"]
+    "ritual_own_ZN24QQuickPlatformFontDialog4hideEv": ["nothing", "address"],
+    "ritual_get_24QQuickPlatformFontDialog8m_dialog": ["address", "address"],
+    "ritual_set_24QQuickPlatformFontDialog8m_dialog": [
+      "nothing", "address", "address"
+    ]
   }
 }

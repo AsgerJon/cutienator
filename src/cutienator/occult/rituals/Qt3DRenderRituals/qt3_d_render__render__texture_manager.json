@@ -17,6 +17,12 @@
     ],
     "ritual_drop_Qt3DRender_Render_TextureManager__QList_Qt3DCore_QNodeId": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render14TextureManager21m_textureIdsToCleanup": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render14TextureManager21m_textureIdsToCleanup": [
+      "nothing", "address", "address"
     ]
   }
 }

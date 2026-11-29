@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -52,7 +55,9 @@ class QIconPrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QIconPrivate that has a ritual and that Python can
   call so far, 2 names in all: 'get', 'pixmapDevicePixelRatio'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QIconPrivate that Python can read are attributes, 5 in all: 'engine',
+  'ref', 'serialNum', 'detach_no', 'is_mask'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,7 +70,7 @@ class QIconPrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 6 functions Qt declares: 1 Qt's library has no name for it, and
+  1 of the 7 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -182,6 +187,16 @@ class QIconPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QIconPrivate, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  engine = Field()
+  ref = Field()
+  serialNum = Field()
+  detach_no = Field()
+  is_mask = Field()
 
   #  Virtual Variables
 
@@ -189,9 +204,114 @@ class QIconPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @engine.GET
+  def _getEngine(self) -> Optional[QIconEngine]:
+    """
+    Reads Qt's data member 'QIconEngine * QIconPrivate::engine'.
+    """
+    #  reads the data member QIconEngine * QIconPrivate::engine
+    address = self.uglySide.call('ritual_get_12QIconPrivate6engine')
+    from . import QIconEngine
+    return QIconEngine._cuteAt(address)
+
+  @ref.GET
+  def _getRef(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QIconPrivate::ref' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QIconPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QAtomicInt QIconPrivate::ref
+    address = self.uglySide.call('ritual_get_12QIconPrivate3ref')
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @serialNum.GET
+  def _getSerialNum(self) -> int:
+    """
+    Reads Qt's data member 'int QIconPrivate::serialNum'.
+    """
+    #  reads the data member int QIconPrivate::serialNum
+    return self.uglySide.call('ritual_get_12QIconPrivate9serialNum')
+
+  @detach_no.GET
+  def _getDetach_no(self) -> int:
+    """
+    Reads Qt's data member 'int QIconPrivate::detach_no'.
+    """
+    #  reads the data member int QIconPrivate::detach_no
+    return self.uglySide.call('ritual_get_12QIconPrivate9detach_no')
+
+  @is_mask.GET
+  def _getIs_mask(self) -> bool:
+    """
+    Reads Qt's data member 'bool QIconPrivate::is_mask'.
+    """
+    #  reads the data member bool QIconPrivate::is_mask
+    return self.uglySide.call('ritual_get_12QIconPrivate7is_mask')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @engine.SET
+  def _setEngine(self, value: QIconEngine) -> None:
+    """
+    Writes Qt's data member 'QIconEngine * QIconPrivate::engine'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QIconEngine
+    if not isinstance(value, (QIconEngine, NoneType)):
+      raise TypeException('engine', value, QIconEngine, NoneType)
+    #  writes the data member QIconEngine * QIconPrivate::engine
+    self.uglySide.call(
+        'ritual_set_12QIconPrivate6engine', self._addressOf(value),
+    )
+
+  @ref.SET
+  def _setRef(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QIconPrivate::ref'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('ref', value, QAtomicInt)
+    #  writes the data member QAtomicInt QIconPrivate::ref
+    self.uglySide.call('ritual_set_12QIconPrivate3ref', self._valueOf(value))
+
+  @serialNum.SET
+  def _setSerialNum(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QIconPrivate::serialNum'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('serialNum', value, int)
+    #  writes the data member int QIconPrivate::serialNum
+    self.uglySide.call('ritual_set_12QIconPrivate9serialNum', value)
+
+  @detach_no.SET
+  def _setDetach_no(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QIconPrivate::detach_no'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('detach_no', value, int)
+    #  writes the data member int QIconPrivate::detach_no
+    self.uglySide.call('ritual_set_12QIconPrivate9detach_no', value)
+
+  @is_mask.SET
+  def _setIs_mask(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QIconPrivate::is_mask'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('is_mask', value, bool)
+    #  writes the data member bool QIconPrivate::is_mask
+    self.uglySide.call('ritual_set_12QIconPrivate7is_mask', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -200,6 +320,17 @@ class QIconPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QIconPrivate:
+    """
+    Gives a new QIconPrivate made by Qt's copy constructor: a C++
+    QIconPrivate of its own, which Python owns, holding what this one holds.
+    """
+    return QIconPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QIconPrivate:
+    """As '__copy__': C++ copies a QIconPrivate whole."""
+    return QIconPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -224,6 +355,26 @@ class QIconPrivate(CuteMixin, metaclass=MetaCute):
     #  QIconPrivate::QIconPrivate(QIconEngine *e)
     self._noteCreation(QIconPrivate, lambda: Rituals.call(
         'ritual_ZN12QIconPrivateC1EP11QIconEngine', self._addressOf(e),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QIconPrivate) -> None:
+    """
+    Notes what was given, for Qt's 'QIconPrivate::QIconPrivate(const
+    QIconPrivate &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qiconprivate.html#QIconPrivate
+
+    Parameters
+    ----------
+
+    other : QIconPrivate
+      Passed on as a value: Qt reads the C++ QIconPrivate, which stays
+      Python's own.
+    """
+    #  QIconPrivate::QIconPrivate(const QIconPrivate &other)
+    self._noteCreation(QIconPrivate, lambda: Rituals.call(
+        'ritual_ZN12QIconPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

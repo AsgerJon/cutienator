@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -62,7 +64,10 @@ class QQuick3DRepeater(QQuick3DNode):
   'itemChange', 'initDelegate', 'createdObject', 'initObject',
   'modelUpdated', 'requestItems', 'applyDelegateChange',
   'createDelegateModel', 'connectModel', 'disconnectModel'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DRepeater that Python can read are attributes, 5 in all:
+  'm_itemCount', 'm_ownModel', 'm_delegateValidated', 'm_explicitDelegate',
+  'm_explicitDelegateModelAccess'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -181,12 +186,70 @@ class QQuick3DRepeater(QQuick3DNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DRepeater, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_itemCount = Field()
+  m_ownModel = Field()
+  m_delegateValidated = Field()
+  m_explicitDelegate = Field()
+  m_explicitDelegateModelAccess = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_itemCount.GET
+  def _getM_itemCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DRepeater::m_itemCount'.
+    """
+    #  reads the data member int QQuick3DRepeater::m_itemCount
+    return self.uglySide.call('ritual_get_16QQuick3DRepeater11m_itemCount')
+
+  @m_ownModel.GET
+  def _getM_ownModel(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DRepeater::m_ownModel'.
+    """
+    #  reads the data member bool QQuick3DRepeater::m_ownModel
+    return self.uglySide.call('ritual_get_16QQuick3DRepeater10m_ownModel')
+
+  @m_delegateValidated.GET
+  def _getM_delegateValidated(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DRepeater::m_delegateValidated'.
+    """
+    #  reads the data member bool QQuick3DRepeater::m_delegateValidated
+    return self.uglySide.call(
+        'ritual_get_16QQuick3DRepeater19m_delegateValidated',
+    )
+
+  @m_explicitDelegate.GET
+  def _getM_explicitDelegate(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DRepeater::m_explicitDelegate'.
+    """
+    #  reads the data member bool QQuick3DRepeater::m_explicitDelegate
+    return self.uglySide.call(
+        'ritual_get_16QQuick3DRepeater18m_explicitDelegate',
+    )
+
+  @m_explicitDelegateModelAccess.GET
+  def _getM_explicitDelegateModelAccess(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DRepeater::m_explicitDelegateModelAccess'.
+    """
+    #  reads the data member bool
+    #      QQuick3DRepeater::m_explicitDelegateModelAccess
+    return self.uglySide.call(
+        'ritual_get_16QQuick3DRepeater29m_explicitDelegateModelAccess',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -303,6 +366,70 @@ class QQuick3DRepeater(QQuick3DNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_itemCount.SET
+  def _setM_itemCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DRepeater::m_itemCount'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_itemCount', value, int)
+    #  writes the data member int QQuick3DRepeater::m_itemCount
+    self.uglySide.call('ritual_set_16QQuick3DRepeater11m_itemCount', value)
+
+  @m_ownModel.SET
+  def _setM_ownModel(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DRepeater::m_ownModel'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_ownModel', value, bool)
+    #  writes the data member bool QQuick3DRepeater::m_ownModel
+    self.uglySide.call('ritual_set_16QQuick3DRepeater10m_ownModel', value)
+
+  @m_delegateValidated.SET
+  def _setM_delegateValidated(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DRepeater::m_delegateValidated'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_delegateValidated', value, bool)
+    #  writes the data member bool QQuick3DRepeater::m_delegateValidated
+    self.uglySide.call(
+        'ritual_set_16QQuick3DRepeater19m_delegateValidated', value,
+    )
+
+  @m_explicitDelegate.SET
+  def _setM_explicitDelegate(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DRepeater::m_explicitDelegate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_explicitDelegate', value, bool)
+    #  writes the data member bool QQuick3DRepeater::m_explicitDelegate
+    self.uglySide.call(
+        'ritual_set_16QQuick3DRepeater18m_explicitDelegate', value,
+    )
+
+  @m_explicitDelegateModelAccess.SET
+  def _setM_explicitDelegateModelAccess(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DRepeater::m_explicitDelegateModelAccess'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_explicitDelegateModelAccess', value, bool)
+    #  writes the data member bool
+    #      QQuick3DRepeater::m_explicitDelegateModelAccess
+    self.uglySide.call(
+        'ritual_set_16QQuick3DRepeater29m_explicitDelegateModelAccess',
+        value,
+    )
 
   @overload(QVariant)
   def setModel(self, m: QVariant) -> None:

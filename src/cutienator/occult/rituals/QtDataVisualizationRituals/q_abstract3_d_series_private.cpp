@@ -880,3 +880,381 @@ void ritual_own_ZN24QAbstract3DSeriesPrivate13setControllerEP20Abstract3DControl
     Abstract3DController *controller) {
   self->QAbstract3DSeriesPrivate::setController(controller);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QAbstract3DSeriesChangeBitField
+//      QAbstract3DSeriesPrivate::m_changeTracker
+extern "C" Q_DECL_EXPORT
+QAbstract3DSeriesChangeBitField *ritual_get_24QAbstract3DSeriesPrivate15m_changeTracker(
+    QAbstract3DSeriesPrivate *self) {
+  return &self->m_changeTracker;
+}
+
+//  writes the data member QAbstract3DSeriesChangeBitField
+//      QAbstract3DSeriesPrivate::m_changeTracker
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstract3DSeriesPrivate15m_changeTracker(
+    QAbstract3DSeriesPrivate *self,
+    const QAbstract3DSeriesChangeBitField *value) {
+  self->m_changeTracker = *value;
+}
+
+//  reads the data member QAbstract3DSeriesThemeOverrideBitField
+//      QAbstract3DSeriesPrivate::m_themeTracker
+extern "C" Q_DECL_EXPORT
+QAbstract3DSeriesThemeOverrideBitField *ritual_get_24QAbstract3DSeriesPrivate14m_themeTracker(
+    QAbstract3DSeriesPrivate *self) {
+  return &self->m_themeTracker;
+}
+
+//  writes the data member QAbstract3DSeriesThemeOverrideBitField
+//      QAbstract3DSeriesPrivate::m_themeTracker
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstract3DSeriesPrivate14m_themeTracker(
+    QAbstract3DSeriesPrivate *self,
+    const QAbstract3DSeriesThemeOverrideBitField *value) {
+  self->m_themeTracker = *value;
+}
+
+//  reads the data member QAbstract3DSeries * QAbstract3DSeriesPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QAbstract3DSeries *ritual_get_24QAbstract3DSeriesPrivate5q_ptr(
+    QAbstract3DSeriesPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QAbstract3DSeries *
+//      QAbstract3DSeriesPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstract3DSeriesPrivate5q_ptr(
+    QAbstract3DSeriesPrivate *self,
+    QAbstract3DSeries *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member QAbstract3DSeries::SeriesType
+//      QAbstract3DSeriesPrivate::m_type
+extern "C" Q_DECL_EXPORT
+QAbstract3DSeries::SeriesType ritual_get_24QAbstract3DSeriesPrivate6m_type(
+    QAbstract3DSeriesPrivate *self) {
+  return self->m_type;
+}
+
+//  writes the data member QAbstract3DSeries::SeriesType
+//      QAbstract3DSeriesPrivate::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstract3DSeriesPrivate6m_type(
+    QAbstract3DSeriesPrivate *self,
+    QAbstract3DSeries::SeriesType value) {
+  self->m_type = value;
+}
+
+//  reads the data member QString QAbstract3DSeriesPrivate::m_itemLabelFormat
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QAbstract3DSeriesPrivate17m_itemLabelFormat(
+    QAbstract3DSeriesPrivate *self) {
+  return new QString(self->m_itemLabelFormat);
+}
+
+//  writes the data member QString
+//      QAbstract3DSeriesPrivate::m_itemLabelFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstract3DSeriesPrivate17m_itemLabelFormat(
+    QAbstract3DSeriesPrivate *self,
+    const QString *value) {
+  self->m_itemLabelFormat = *value;
+}
+
+//  reads the data member QAbstractDataProxy *
+//      QAbstract3DSeriesPrivate::m_dataProxy
+extern "C" Q_DECL_EXPORT
+QAbstractDataProxy *ritual_get_24QAbstract3DSeriesPrivate11m_dataProxy(
+    QAbstract3DSeriesPrivate *self) {
+  return self->m_dataProxy;
+}
+
+//  writes the data member QAbstractDataProxy *
+//      QAbstract3DSeriesPrivate::m_dataProxy
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstract3DSeriesPrivate11m_dataProxy(
+    QAbstract3DSeriesPrivate *self,
+    QAbstractDataProxy *value) {
+  self->m_dataProxy = value;
+}
+
+//  reads the data member bool QAbstract3DSeriesPrivate::m_visible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAbstract3DSeriesPrivate9m_visible(
+    QAbstract3DSeriesPrivate *self) {
+  return self->m_visible;
+}
+
+//  writes the data member bool QAbstract3DSeriesPrivate::m_visible
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstract3DSeriesPrivate9m_visible(
+    QAbstract3DSeriesPrivate *self,
+    bool value) {
+  self->m_visible = value;
+}
+
+//  reads the data member Abstract3DController *
+//      QAbstract3DSeriesPrivate::m_controller
+extern "C" Q_DECL_EXPORT
+Abstract3DController *ritual_get_24QAbstract3DSeriesPrivate12m_controller(
+    QAbstract3DSeriesPrivate *self) {
+  return self->m_controller;
+}
+
+//  writes the data member Abstract3DController *
+//      QAbstract3DSeriesPrivate::m_controller
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstract3DSeriesPrivate12m_controller(
+    QAbstract3DSeriesPrivate *self,
+    Abstract3DController *value) {
+  self->m_controller = value;
+}
+
+//  reads the data member QAbstract3DSeries::Mesh
+//      QAbstract3DSeriesPrivate::m_mesh
+extern "C" Q_DECL_EXPORT
+QAbstract3DSeries::Mesh ritual_get_24QAbstract3DSeriesPrivate6m_mesh(
+    QAbstract3DSeriesPrivate *self) {
+  return self->m_mesh;
+}
+
+//  writes the data member QAbstract3DSeries::Mesh
+//      QAbstract3DSeriesPrivate::m_mesh
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstract3DSeriesPrivate6m_mesh(
+    QAbstract3DSeriesPrivate *self,
+    QAbstract3DSeries::Mesh value) {
+  self->m_mesh = value;
+}
+
+//  reads the data member bool QAbstract3DSeriesPrivate::m_meshSmooth
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAbstract3DSeriesPrivate12m_meshSmooth(
+    QAbstract3DSeriesPrivate *self) {
+  return self->m_meshSmooth;
+}
+
+//  writes the data member bool QAbstract3DSeriesPrivate::m_meshSmooth
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstract3DSeriesPrivate12m_meshSmooth(
+    QAbstract3DSeriesPrivate *self,
+    bool value) {
+  self->m_meshSmooth = value;
+}
+
+//  reads the data member QQuaternion
+//      QAbstract3DSeriesPrivate::m_meshRotation
+extern "C" Q_DECL_EXPORT
+QQuaternion *ritual_get_24QAbstract3DSeriesPrivate14m_meshRotation(
+    QAbstract3DSeriesPrivate *self) {
+  return &self->m_meshRotation;
+}
+
+//  writes the data member QQuaternion
+//      QAbstract3DSeriesPrivate::m_meshRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstract3DSeriesPrivate14m_meshRotation(
+    QAbstract3DSeriesPrivate *self,
+    const QQuaternion *value) {
+  self->m_meshRotation = *value;
+}
+
+//  reads the data member QString QAbstract3DSeriesPrivate::m_userDefinedMesh
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QAbstract3DSeriesPrivate17m_userDefinedMesh(
+    QAbstract3DSeriesPrivate *self) {
+  return new QString(self->m_userDefinedMesh);
+}
+
+//  writes the data member QString
+//      QAbstract3DSeriesPrivate::m_userDefinedMesh
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstract3DSeriesPrivate17m_userDefinedMesh(
+    QAbstract3DSeriesPrivate *self,
+    const QString *value) {
+  self->m_userDefinedMesh = *value;
+}
+
+//  reads the data member Q3DTheme::ColorStyle
+//      QAbstract3DSeriesPrivate::m_colorStyle
+extern "C" Q_DECL_EXPORT
+Q3DTheme::ColorStyle ritual_get_24QAbstract3DSeriesPrivate12m_colorStyle(
+    QAbstract3DSeriesPrivate *self) {
+  return self->m_colorStyle;
+}
+
+//  writes the data member Q3DTheme::ColorStyle
+//      QAbstract3DSeriesPrivate::m_colorStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstract3DSeriesPrivate12m_colorStyle(
+    QAbstract3DSeriesPrivate *self,
+    Q3DTheme::ColorStyle value) {
+  self->m_colorStyle = value;
+}
+
+//  reads the data member QColor QAbstract3DSeriesPrivate::m_baseColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_24QAbstract3DSeriesPrivate11m_baseColor(
+    QAbstract3DSeriesPrivate *self) {
+  return &self->m_baseColor;
+}
+
+//  writes the data member QColor QAbstract3DSeriesPrivate::m_baseColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstract3DSeriesPrivate11m_baseColor(
+    QAbstract3DSeriesPrivate *self,
+    const QColor *value) {
+  self->m_baseColor = *value;
+}
+
+//  reads the data member QLinearGradient
+//      QAbstract3DSeriesPrivate::m_baseGradient
+extern "C" Q_DECL_EXPORT
+QLinearGradient *ritual_get_24QAbstract3DSeriesPrivate14m_baseGradient(
+    QAbstract3DSeriesPrivate *self) {
+  return &self->m_baseGradient;
+}
+
+//  writes the data member QLinearGradient
+//      QAbstract3DSeriesPrivate::m_baseGradient
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstract3DSeriesPrivate14m_baseGradient(
+    QAbstract3DSeriesPrivate *self,
+    const QLinearGradient *value) {
+  self->m_baseGradient = *value;
+}
+
+//  reads the data member QColor
+//      QAbstract3DSeriesPrivate::m_singleHighlightColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_24QAbstract3DSeriesPrivate22m_singleHighlightColor(
+    QAbstract3DSeriesPrivate *self) {
+  return &self->m_singleHighlightColor;
+}
+
+//  writes the data member QColor
+//      QAbstract3DSeriesPrivate::m_singleHighlightColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstract3DSeriesPrivate22m_singleHighlightColor(
+    QAbstract3DSeriesPrivate *self,
+    const QColor *value) {
+  self->m_singleHighlightColor = *value;
+}
+
+//  reads the data member QLinearGradient
+//      QAbstract3DSeriesPrivate::m_singleHighlightGradient
+extern "C" Q_DECL_EXPORT
+QLinearGradient *ritual_get_24QAbstract3DSeriesPrivate25m_singleHighlightGradient(
+    QAbstract3DSeriesPrivate *self) {
+  return &self->m_singleHighlightGradient;
+}
+
+//  writes the data member QLinearGradient
+//      QAbstract3DSeriesPrivate::m_singleHighlightGradient
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstract3DSeriesPrivate25m_singleHighlightGradient(
+    QAbstract3DSeriesPrivate *self,
+    const QLinearGradient *value) {
+  self->m_singleHighlightGradient = *value;
+}
+
+//  reads the data member QColor
+//      QAbstract3DSeriesPrivate::m_multiHighlightColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_24QAbstract3DSeriesPrivate21m_multiHighlightColor(
+    QAbstract3DSeriesPrivate *self) {
+  return &self->m_multiHighlightColor;
+}
+
+//  writes the data member QColor
+//      QAbstract3DSeriesPrivate::m_multiHighlightColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstract3DSeriesPrivate21m_multiHighlightColor(
+    QAbstract3DSeriesPrivate *self,
+    const QColor *value) {
+  self->m_multiHighlightColor = *value;
+}
+
+//  reads the data member QLinearGradient
+//      QAbstract3DSeriesPrivate::m_multiHighlightGradient
+extern "C" Q_DECL_EXPORT
+QLinearGradient *ritual_get_24QAbstract3DSeriesPrivate24m_multiHighlightGradient(
+    QAbstract3DSeriesPrivate *self) {
+  return &self->m_multiHighlightGradient;
+}
+
+//  writes the data member QLinearGradient
+//      QAbstract3DSeriesPrivate::m_multiHighlightGradient
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstract3DSeriesPrivate24m_multiHighlightGradient(
+    QAbstract3DSeriesPrivate *self,
+    const QLinearGradient *value) {
+  self->m_multiHighlightGradient = *value;
+}
+
+//  reads the data member QString QAbstract3DSeriesPrivate::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QAbstract3DSeriesPrivate6m_name(
+    QAbstract3DSeriesPrivate *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString QAbstract3DSeriesPrivate::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstract3DSeriesPrivate6m_name(
+    QAbstract3DSeriesPrivate *self,
+    const QString *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member QString QAbstract3DSeriesPrivate::m_itemLabel
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QAbstract3DSeriesPrivate11m_itemLabel(
+    QAbstract3DSeriesPrivate *self) {
+  return new QString(self->m_itemLabel);
+}
+
+//  writes the data member QString QAbstract3DSeriesPrivate::m_itemLabel
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstract3DSeriesPrivate11m_itemLabel(
+    QAbstract3DSeriesPrivate *self,
+    const QString *value) {
+  self->m_itemLabel = *value;
+}
+
+//  reads the data member bool QAbstract3DSeriesPrivate::m_itemLabelDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAbstract3DSeriesPrivate16m_itemLabelDirty(
+    QAbstract3DSeriesPrivate *self) {
+  return self->m_itemLabelDirty;
+}
+
+//  writes the data member bool QAbstract3DSeriesPrivate::m_itemLabelDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstract3DSeriesPrivate16m_itemLabelDirty(
+    QAbstract3DSeriesPrivate *self,
+    bool value) {
+  self->m_itemLabelDirty = value;
+}
+
+//  reads the data member bool QAbstract3DSeriesPrivate::m_itemLabelVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAbstract3DSeriesPrivate18m_itemLabelVisible(
+    QAbstract3DSeriesPrivate *self) {
+  return self->m_itemLabelVisible;
+}
+
+//  writes the data member bool QAbstract3DSeriesPrivate::m_itemLabelVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstract3DSeriesPrivate18m_itemLabelVisible(
+    QAbstract3DSeriesPrivate *self,
+    bool value) {
+  self->m_itemLabelVisible = value;
+}

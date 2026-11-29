@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -61,7 +63,11 @@ class QSoundEffectPrivateSynchronous(QIODevice, QSoundEffectPrivate):
   'loopCount', 'setLoopCount', 'loopsRemaining', 'volume', 'setVolume',
   'muted', 'setMuted', 'play', 'stop', 'playing', 'setAudioDevice',
   'setSource', 'status', 'audioDevice', 'stateChanged'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QSoundEffectPrivateSynchronous that Python can read are attributes, 12 in
+  all: 'q_ptr', 'm_audioDevice', 'm_loopCount', 'm_runningCount',
+  'm_playing', 'm_audioBuffer', 'm_muted', 'm_volume', 'm_offset', 'm_url',
+  'm_status', 'm_sampleReady'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,7 +76,8 @@ class QSoundEffectPrivateSynchronous(QIODevice, QSoundEffectPrivate):
     the destructor: Python never removes a C++
     QSoundEffectPrivateSynchronous.
   - Qt's 'qint64 QSoundEffectPrivateSynchronous::readData(char *data, qint64
-    len)': names 'char', which has no cute class yet.
+    len)': takes the address of numbers Qt writes, 'char', and Python cannot
+    know how many Qt writes there.
   - Qt's 'void QSoundEffectPrivateSynchronous::sampleReady(SharedSamplePtr
     a0)': takes a type Python has no way to hand over yet.
 
@@ -124,12 +131,177 @@ class QSoundEffectPrivateSynchronous(QIODevice, QSoundEffectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSoundEffectPrivateSynchronous, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
+  m_audioDevice = Field()
+  m_loopCount = Field()
+  m_runningCount = Field()
+  m_playing = Field()
+  m_audioBuffer = Field()
+  m_muted = Field()
+  m_volume = Field()
+  m_offset = Field()
+  m_url = Field()
+  m_status = Field()
+  m_sampleReady = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QSoundEffect]:
+    """
+    Reads Qt's data member 'QSoundEffect *
+    QSoundEffectPrivateSynchronous::q_ptr'.
+    """
+    #  reads the data member QSoundEffect *
+    #      QSoundEffectPrivateSynchronous::q_ptr
+    address = self.uglySide.call(
+        'ritual_get_30QSoundEffectPrivateSynchronous5q_ptr',
+    )
+    return QSoundEffect._cuteAt(address)
+
+  @m_audioDevice.GET
+  def _getM_audioDevice(self) -> QAudioDevice:
+    """
+    Reads Qt's data member 'QAudioDevice
+    QSoundEffectPrivateSynchronous::m_audioDevice' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSoundEffectPrivateSynchronous. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QAudioDevice
+    #      QSoundEffectPrivateSynchronous::m_audioDevice
+    address = self.uglySide.call(
+        'ritual_get_30QSoundEffectPrivateSynchronous13m_audioDevice',
+    )
+    from . import QAudioDevice
+    return QAudioDevice._cuteInside(address, self)
+
+  @m_loopCount.GET
+  def _getM_loopCount(self) -> int:
+    """
+    Reads Qt's data member 'int QSoundEffectPrivateSynchronous::m_loopCount'.
+    """
+    #  reads the data member int QSoundEffectPrivateSynchronous::m_loopCount
+    return self.uglySide.call(
+        'ritual_get_30QSoundEffectPrivateSynchronous11m_loopCount',
+    )
+
+  @m_runningCount.GET
+  def _getM_runningCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QSoundEffectPrivateSynchronous::m_runningCount'.
+    """
+    #  reads the data member int
+    #      QSoundEffectPrivateSynchronous::m_runningCount
+    return self.uglySide.call(
+        'ritual_get_30QSoundEffectPrivateSynchronous14m_runningCount',
+    )
+
+  @m_playing.GET
+  def _getM_playing(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSoundEffectPrivateSynchronous::m_playing'.
+    """
+    #  reads the data member bool QSoundEffectPrivateSynchronous::m_playing
+    return self.uglySide.call(
+        'ritual_get_30QSoundEffectPrivateSynchronous9m_playing',
+    )
+
+  @m_audioBuffer.GET
+  def _getM_audioBuffer(self) -> QAudioBuffer:
+    """
+    Reads Qt's data member 'QAudioBuffer
+    QSoundEffectPrivateSynchronous::m_audioBuffer' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSoundEffectPrivateSynchronous. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QAudioBuffer
+    #      QSoundEffectPrivateSynchronous::m_audioBuffer
+    address = self.uglySide.call(
+        'ritual_get_30QSoundEffectPrivateSynchronous13m_audioBuffer',
+    )
+    from . import QAudioBuffer
+    return QAudioBuffer._cuteInside(address, self)
+
+  @m_muted.GET
+  def _getM_muted(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSoundEffectPrivateSynchronous::m_muted'.
+    """
+    #  reads the data member bool QSoundEffectPrivateSynchronous::m_muted
+    return self.uglySide.call(
+        'ritual_get_30QSoundEffectPrivateSynchronous7m_muted',
+    )
+
+  @m_volume.GET
+  def _getM_volume(self) -> float:
+    """
+    Reads Qt's data member 'float QSoundEffectPrivateSynchronous::m_volume'.
+    """
+    #  reads the data member float QSoundEffectPrivateSynchronous::m_volume
+    return self.uglySide.call(
+        'ritual_get_30QSoundEffectPrivateSynchronous8m_volume',
+    )
+
+  @m_offset.GET
+  def _getM_offset(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QSoundEffectPrivateSynchronous::m_offset'.
+    """
+    #  reads the data member qint64 QSoundEffectPrivateSynchronous::m_offset
+    return self.uglySide.call(
+        'ritual_get_30QSoundEffectPrivateSynchronous8m_offset',
+    )
+
+  @m_url.GET
+  def _getM_url(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QSoundEffectPrivateSynchronous::m_url' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSoundEffectPrivateSynchronous. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QUrl QSoundEffectPrivateSynchronous::m_url
+    address = self.uglySide.call(
+        'ritual_get_30QSoundEffectPrivateSynchronous5m_url',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_status.GET
+  def _getM_status(self) -> QSoundEffect.Status:
+    """
+    Reads Qt's data member 'QSoundEffect::Status
+    QSoundEffectPrivateSynchronous::m_status'.
+    """
+    #  reads the data member QSoundEffect::Status
+    #      QSoundEffectPrivateSynchronous::m_status
+    return QSoundEffect.Status(self.uglySide.call(
+        'ritual_get_30QSoundEffectPrivateSynchronous8m_status',
+    ))
+
+  @m_sampleReady.GET
+  def _getM_sampleReady(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSoundEffectPrivateSynchronous::m_sampleReady'.
+    """
+    #  reads the data member bool
+    #      QSoundEffectPrivateSynchronous::m_sampleReady
+    return self.uglySide.call(
+        'ritual_get_30QSoundEffectPrivateSynchronous13m_sampleReady',
+    )
 
   def size(self) -> int:
     """
@@ -300,6 +472,183 @@ class QSoundEffectPrivateSynchronous(QIODevice, QSoundEffectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QSoundEffect) -> None:
+    """
+    Writes Qt's data member 'QSoundEffect *
+    QSoundEffectPrivateSynchronous::q_ptr'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSoundEffect, NoneType)):
+      raise TypeException('q_ptr', value, QSoundEffect, NoneType)
+    #  writes the data member QSoundEffect *
+    #      QSoundEffectPrivateSynchronous::q_ptr
+    self.uglySide.call(
+        'ritual_set_30QSoundEffectPrivateSynchronous5q_ptr',
+        self._addressOf(value),
+    )
+
+  @m_audioDevice.SET
+  def _setM_audioDevice(self, value: QAudioDevice) -> None:
+    """
+    Writes Qt's data member 'QAudioDevice
+    QSoundEffectPrivateSynchronous::m_audioDevice'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QAudioDevice
+    if not isinstance(value, QAudioDevice):
+      raise TypeException('m_audioDevice', value, QAudioDevice)
+    #  writes the data member QAudioDevice
+    #      QSoundEffectPrivateSynchronous::m_audioDevice
+    self.uglySide.call(
+        'ritual_set_30QSoundEffectPrivateSynchronous13m_audioDevice',
+        self._valueOf(value),
+    )
+
+  @m_loopCount.SET
+  def _setM_loopCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QSoundEffectPrivateSynchronous::m_loopCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_loopCount', value, int)
+    #  writes the data member int QSoundEffectPrivateSynchronous::m_loopCount
+    self.uglySide.call(
+        'ritual_set_30QSoundEffectPrivateSynchronous11m_loopCount', value,
+    )
+
+  @m_runningCount.SET
+  def _setM_runningCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QSoundEffectPrivateSynchronous::m_runningCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_runningCount', value, int)
+    #  writes the data member int
+    #      QSoundEffectPrivateSynchronous::m_runningCount
+    self.uglySide.call(
+        'ritual_set_30QSoundEffectPrivateSynchronous14m_runningCount', value,
+    )
+
+  @m_playing.SET
+  def _setM_playing(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSoundEffectPrivateSynchronous::m_playing'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_playing', value, bool)
+    #  writes the data member bool QSoundEffectPrivateSynchronous::m_playing
+    self.uglySide.call(
+        'ritual_set_30QSoundEffectPrivateSynchronous9m_playing', value,
+    )
+
+  @m_audioBuffer.SET
+  def _setM_audioBuffer(self, value: QAudioBuffer) -> None:
+    """
+    Writes Qt's data member 'QAudioBuffer
+    QSoundEffectPrivateSynchronous::m_audioBuffer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QAudioBuffer
+    if not isinstance(value, QAudioBuffer):
+      raise TypeException('m_audioBuffer', value, QAudioBuffer)
+    #  writes the data member QAudioBuffer
+    #      QSoundEffectPrivateSynchronous::m_audioBuffer
+    self.uglySide.call(
+        'ritual_set_30QSoundEffectPrivateSynchronous13m_audioBuffer',
+        self._valueOf(value),
+    )
+
+  @m_muted.SET
+  def _setM_muted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSoundEffectPrivateSynchronous::m_muted'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_muted', value, bool)
+    #  writes the data member bool QSoundEffectPrivateSynchronous::m_muted
+    self.uglySide.call(
+        'ritual_set_30QSoundEffectPrivateSynchronous7m_muted', value,
+    )
+
+  @m_volume.SET
+  def _setM_volume(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QSoundEffectPrivateSynchronous::m_volume'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_volume', value, int, float)
+    #  writes the data member float QSoundEffectPrivateSynchronous::m_volume
+    self.uglySide.call(
+        'ritual_set_30QSoundEffectPrivateSynchronous8m_volume', value,
+    )
+
+  @m_offset.SET
+  def _setM_offset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QSoundEffectPrivateSynchronous::m_offset'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_offset', value, int)
+    #  writes the data member qint64 QSoundEffectPrivateSynchronous::m_offset
+    self.uglySide.call(
+        'ritual_set_30QSoundEffectPrivateSynchronous8m_offset', value,
+    )
+
+  @m_url.SET
+  def _setM_url(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QSoundEffectPrivateSynchronous::m_url'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_url', value, QUrl)
+    #  writes the data member QUrl QSoundEffectPrivateSynchronous::m_url
+    self.uglySide.call(
+        'ritual_set_30QSoundEffectPrivateSynchronous5m_url',
+        self._valueOf(value),
+    )
+
+  @m_status.SET
+  def _setM_status(self, value: QSoundEffect.Status) -> None:
+    """
+    Writes Qt's data member 'QSoundEffect::Status
+    QSoundEffectPrivateSynchronous::m_status'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSoundEffect.Status):
+      raise TypeException('m_status', value, QSoundEffect.Status)
+    #  writes the data member QSoundEffect::Status
+    #      QSoundEffectPrivateSynchronous::m_status
+    self.uglySide.call(
+        'ritual_set_30QSoundEffectPrivateSynchronous8m_status', value.value,
+    )
+
+  @m_sampleReady.SET
+  def _setM_sampleReady(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSoundEffectPrivateSynchronous::m_sampleReady'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_sampleReady', value, bool)
+    #  writes the data member bool
+    #      QSoundEffectPrivateSynchronous::m_sampleReady
+    self.uglySide.call(
+        'ritual_set_30QSoundEffectPrivateSynchronous13m_sampleReady', value,
+    )
 
   @overload(int)
   def setLoopsRemaining(self, loopsRemaining: int) -> None:
@@ -550,9 +899,8 @@ class QSoundEffectPrivateSynchronous(QIODevice, QSoundEffectPrivate):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def writeData(self, data: Optional[str], len: int) -> int:
+  @overload(bytes)
+  def writeData(self, data: bytes) -> int:
     """
     Calls Qt's 'qint64 QSoundEffectPrivateSynchronous::writeData(const char
     *data, qint64 len)'.
@@ -563,17 +911,15 @@ class QSoundEffectPrivateSynchronous(QIODevice, QSoundEffectPrivate):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  qint64 QSoundEffectPrivateSynchronous::writeData(const char *data,
     #      qint64 len)
     return self.uglySide.call(
         'ritual_ZN30QSoundEffectPrivateSynchronous9writeDataEPKcx',
-        self._bytesOf(data), len,
+        data, len(data),
     )
 
   def updateAudioOutput(self) -> bool:

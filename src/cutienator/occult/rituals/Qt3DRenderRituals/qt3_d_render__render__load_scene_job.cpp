@@ -127,3 +127,91 @@ void ritual_drop_Qt3DRender_Render_LoadSceneJob__QList_Qt3DRender_QSceneImporter
     QList<Qt3DRender::QSceneImporter *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DRender/6.12.0/Qt3DRender/private/qsceneimporter_p.h>
+
+//  reads the data member QUrl Qt3DRender::Render::LoadSceneJob::m_source
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_10Qt3DRender6Render12LoadSceneJob8m_source(
+    Qt3DRender::Render::LoadSceneJob *self) {
+  return &self->m_source;
+}
+
+//  writes the data member QUrl Qt3DRender::Render::LoadSceneJob::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12LoadSceneJob8m_source(
+    Qt3DRender::Render::LoadSceneJob *self,
+    const QUrl *value) {
+  self->m_source = *value;
+}
+
+//  reads the data member QByteArray Qt3DRender::Render::LoadSceneJob::m_data
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_10Qt3DRender6Render12LoadSceneJob6m_data(
+    Qt3DRender::Render::LoadSceneJob *self) {
+  return &self->m_data;
+}
+
+//  writes the data member QByteArray
+//      Qt3DRender::Render::LoadSceneJob::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12LoadSceneJob6m_data(
+    Qt3DRender::Render::LoadSceneJob *self,
+    const QByteArray *value) {
+  self->m_data = *value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::LoadSceneJob::m_sceneComponent
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render12LoadSceneJob16m_sceneComponent(
+    Qt3DRender::Render::LoadSceneJob *self) {
+  return &self->m_sceneComponent;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::LoadSceneJob::m_sceneComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12LoadSceneJob16m_sceneComponent(
+    Qt3DRender::Render::LoadSceneJob *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_sceneComponent = *value;
+}
+
+//  reads the data member NodeManagers *
+//      Qt3DRender::Render::LoadSceneJob::m_managers
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::NodeManagers *ritual_get_10Qt3DRender6Render12LoadSceneJob10m_managers(
+    Qt3DRender::Render::LoadSceneJob *self) {
+  return self->m_managers;
+}
+
+//  writes the data member NodeManagers *
+//      Qt3DRender::Render::LoadSceneJob::m_managers
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12LoadSceneJob10m_managers(
+    Qt3DRender::Render::LoadSceneJob *self,
+    Qt3DRender::Render::NodeManagers *value) {
+  self->m_managers = value;
+}
+
+//  reads the data member QList<QSceneImporter *>
+//      Qt3DRender::Render::LoadSceneJob::m_sceneImporters
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QSceneImporter *> *ritual_get_10Qt3DRender6Render12LoadSceneJob16m_sceneImporters(
+    Qt3DRender::Render::LoadSceneJob *self) {
+  return &self->m_sceneImporters;
+}
+
+//  writes the data member QList<QSceneImporter *>
+//      Qt3DRender::Render::LoadSceneJob::m_sceneImporters
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12LoadSceneJob16m_sceneImporters(
+    Qt3DRender::Render::LoadSceneJob *self,
+    const QList<Qt3DRender::QSceneImporter *> *value) {
+  self->m_sceneImporters = *value;
+}

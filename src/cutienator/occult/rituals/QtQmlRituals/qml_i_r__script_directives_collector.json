@@ -29,6 +29,27 @@
     ],
     "ritual_own_ZN5QmlIR25ScriptDirectivesCollector12importModuleERK7QStringS3_S3_ii": [
       "nothing", "address", "text", "text", "text", "int", "int"
+    ],
+    "ritual_ZN5QmlIR25ScriptDirectivesCollectorC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_5QmlIR25ScriptDirectivesCollector8document": [
+      "address", "address"
+    ],
+    "ritual_set_5QmlIR25ScriptDirectivesCollector8document": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_5QmlIR25ScriptDirectivesCollector6engine": [
+      "address", "address"
+    ],
+    "ritual_set_5QmlIR25ScriptDirectivesCollector6engine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_5QmlIR25ScriptDirectivesCollector11jsGenerator": [
+      "address", "address"
+    ],
+    "ritual_set_5QmlIR25ScriptDirectivesCollector11jsGenerator": [
+      "nothing", "address", "address"
     ]
   }
 }

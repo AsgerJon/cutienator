@@ -589,3 +589,114 @@ void ritual_drop_QQuick3DParticleAffector__QQmlListProperty_QQuick3DParticle(
     QQmlListProperty<QQuick3DParticle> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DParticles/6.12.0/QtQuick3DParticles/private/qquick3dparticle_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QQuick3DParticle *>
+//      QQuick3DParticleAffector::m_particles
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DParticle *> *ritual_get_24QQuick3DParticleAffector11m_particles(
+    QQuick3DParticleAffector *self) {
+  return &self->m_particles;
+}
+
+//  writes the data member QList<QQuick3DParticle *>
+//      QQuick3DParticleAffector::m_particles
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DParticleAffector11m_particles(
+    QQuick3DParticleAffector *self,
+    const QList<QQuick3DParticle *> *value) {
+  self->m_particles = *value;
+}
+
+//  reads the data member QQuick3DNode *
+//      QQuick3DParticleAffector::m_systemSharedParent
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_24QQuick3DParticleAffector20m_systemSharedParent(
+    QQuick3DParticleAffector *self) {
+  return self->m_systemSharedParent;
+}
+
+//  writes the data member QQuick3DNode *
+//      QQuick3DParticleAffector::m_systemSharedParent
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DParticleAffector20m_systemSharedParent(
+    QQuick3DParticleAffector *self,
+    QQuick3DNode *value) {
+  self->m_systemSharedParent = value;
+}
+
+//  reads the data member QQuick3DParticleSystem *
+//      QQuick3DParticleAffector::m_system
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleSystem *ritual_get_24QQuick3DParticleAffector8m_system(
+    QQuick3DParticleAffector *self) {
+  return self->m_system;
+}
+
+//  writes the data member QQuick3DParticleSystem *
+//      QQuick3DParticleAffector::m_system
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DParticleAffector8m_system(
+    QQuick3DParticleAffector *self,
+    QQuick3DParticleSystem *value) {
+  self->m_system = value;
+}
+
+//  reads the data member bool QQuick3DParticleAffector::m_enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuick3DParticleAffector9m_enabled(
+    QQuick3DParticleAffector *self) {
+  return self->m_enabled;
+}
+
+//  writes the data member bool QQuick3DParticleAffector::m_enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DParticleAffector9m_enabled(
+    QQuick3DParticleAffector *self,
+    bool value) {
+  self->m_enabled = value;
+}
+
+//  QList<QQuick3DParticleAffector *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DParticleAffector *> *ritual_list_make_QQuick3DParticleAffector_ptr() {
+  return new QList<QQuick3DParticleAffector *>();
+}
+
+//  void QList<QQuick3DParticleAffector *>::append(const
+//      QQuick3DParticleAffector * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuick3DParticleAffector_ptr(
+    QList<QQuick3DParticleAffector *> *self,
+    QQuick3DParticleAffector *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuick3DParticleAffector *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuick3DParticleAffector_ptr(
+    const QList<QQuick3DParticleAffector *> *self) {
+  return self->size();
+}
+
+//  const QQuick3DParticleAffector * &QList<QQuick3DParticleAffector
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleAffector *ritual_list_at_QQuick3DParticleAffector_ptr(
+    const QList<QQuick3DParticleAffector *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuick3DParticleAffector *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuick3DParticleAffector_ptr(
+    QList<QQuick3DParticleAffector *> *self) {
+  delete self;
+}

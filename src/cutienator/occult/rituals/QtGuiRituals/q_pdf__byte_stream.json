@@ -20,6 +20,23 @@
     "ritual_ZN4QPdf10ByteStream5clearEv": ["nothing", "address"],
     "ritual_ZN4QPdf10ByteStream13maxMemorySizeEv": ["int"],
     "ritual_ZN4QPdf10ByteStream9chunkSizeEv": ["int"],
-    "ritual_ZN4QPdf10ByteStream13prepareBufferEv": ["nothing", "address"]
+    "ritual_ZN4QPdf10ByteStream13prepareBufferEv": ["nothing", "address"],
+    "ritual_ZN4QPdf10ByteStreamC1ERKS0_": ["address", "address"],
+    "ritual_get_4QPdf10ByteStream3dev": ["address", "address"],
+    "ritual_set_4QPdf10ByteStream3dev": ["nothing", "address", "address"],
+    "ritual_get_4QPdf10ByteStream2ba": ["address", "address"],
+    "ritual_set_4QPdf10ByteStream2ba": ["nothing", "address", "address"],
+    "ritual_get_4QPdf10ByteStream18fileBackingEnabled": ["bool", "address"],
+    "ritual_set_4QPdf10ByteStream18fileBackingEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_4QPdf10ByteStream17fileBackingActive": ["bool", "address"],
+    "ritual_set_4QPdf10ByteStream17fileBackingActive": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_4QPdf10ByteStream11handleDirty": ["bool", "address"],
+    "ritual_set_4QPdf10ByteStream11handleDirty": [
+      "nothing", "address", "bool"
+    ]
   }
 }

@@ -286,3 +286,45 @@ bool ritual_take_QQuickContext2DRenderThread(
 
 #endif  // QT_CONFIG(quick_canvas)
 #endif  // QT_CONFIG(quick_canvas)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_canvas)
+#if QT_CONFIG(quick_canvas)
+
+//  reads the data member QQmlEngine * QQuickContext2DRenderThread::m_engine
+extern "C" Q_DECL_EXPORT
+QQmlEngine *ritual_get_27QQuickContext2DRenderThread8m_engine(
+    QQuickContext2DRenderThread *self) {
+  return self->m_engine;
+}
+
+//  writes the data member QQmlEngine * QQuickContext2DRenderThread::m_engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickContext2DRenderThread8m_engine(
+    QQuickContext2DRenderThread *self,
+    QQmlEngine *value) {
+  self->m_engine = value;
+}
+
+//  reads the data member QObject *
+//      QQuickContext2DRenderThread::m_eventLoopQuitHack
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_27QQuickContext2DRenderThread19m_eventLoopQuitHack(
+    QQuickContext2DRenderThread *self) {
+  return self->m_eventLoopQuitHack;
+}
+
+//  writes the data member QObject *
+//      QQuickContext2DRenderThread::m_eventLoopQuitHack
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickContext2DRenderThread19m_eventLoopQuitHack(
+    QQuickContext2DRenderThread *self,
+    QObject *value) {
+  self->m_eventLoopQuitHack = value;
+}
+
+#endif  // QT_CONFIG(quick_canvas)
+#endif  // QT_CONFIG(quick_canvas)

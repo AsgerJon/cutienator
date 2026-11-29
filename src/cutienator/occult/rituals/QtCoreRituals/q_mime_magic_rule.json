@@ -38,6 +38,33 @@
     ],
     "ritual_ZNK14QMimeMagicRule11matchNumberIjEEbRK10QByteArray": [
       "bool", "address", "address"
+    ],
+    "ritual_ZN14QMimeMagicRuleC1ERKS_": ["address", "address"],
+    "ritual_get_14QMimeMagicRule12m_subMatches": ["address", "address"],
+    "ritual_set_14QMimeMagicRule12m_subMatches": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QMimeMagicRule6m_type": ["int", "address"],
+    "ritual_set_14QMimeMagicRule6m_type": ["nothing", "address", "int"],
+    "ritual_get_14QMimeMagicRule7m_value": ["address", "address"],
+    "ritual_set_14QMimeMagicRule7m_value": ["nothing", "address", "address"],
+    "ritual_get_14QMimeMagicRule10m_startPos": ["int", "address"],
+    "ritual_set_14QMimeMagicRule10m_startPos": ["nothing", "address", "int"],
+    "ritual_get_14QMimeMagicRule8m_endPos": ["int", "address"],
+    "ritual_set_14QMimeMagicRule8m_endPos": ["nothing", "address", "int"],
+    "ritual_get_14QMimeMagicRule6m_mask": ["address", "address"],
+    "ritual_set_14QMimeMagicRule6m_mask": ["nothing", "address", "address"],
+    "ritual_get_14QMimeMagicRule9m_pattern": ["address", "address"],
+    "ritual_set_14QMimeMagicRule9m_pattern": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QMimeMagicRule8m_number": ["unsigned int", "address"],
+    "ritual_set_14QMimeMagicRule8m_number": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QMimeMagicRule12m_numberMask": ["unsigned int", "address"],
+    "ritual_set_14QMimeMagicRule12m_numberMask": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

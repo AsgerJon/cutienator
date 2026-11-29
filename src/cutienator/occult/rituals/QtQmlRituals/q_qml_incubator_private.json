@@ -34,6 +34,54 @@
     "ritual_ZNK20QQmlIncubatorPrivate29hadTopLevelRequiredPropertiesEv": [
       "bool", "address"
     ],
-    "ritual_cast_QQmlIncubatorPrivate_QSharedData": ["address", "address"]
+    "ritual_cast_QQmlIncubatorPrivate_QSharedData": ["address", "address"],
+    "ritual_get_20QQmlIncubatorPrivate20subComponentToCreate": [
+      "int", "address"
+    ],
+    "ritual_set_20QQmlIncubatorPrivate20subComponentToCreate": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQmlIncubatorPrivate1q": ["address", "address"],
+    "ritual_set_20QQmlIncubatorPrivate1q": ["nothing", "address", "address"],
+    "ritual_get_20QQmlIncubatorPrivate6status": ["int", "address"],
+    "ritual_set_20QQmlIncubatorPrivate6status": ["nothing", "address", "int"],
+    "ritual_get_20QQmlIncubatorPrivate4mode": ["int", "address"],
+    "ritual_set_20QQmlIncubatorPrivate4mode": ["nothing", "address", "int"],
+    "ritual_get_20QQmlIncubatorPrivate14isAsynchronous": ["bool", "address"],
+    "ritual_set_20QQmlIncubatorPrivate14isAsynchronous": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQmlIncubatorPrivate8progress": ["char", "address"],
+    "ritual_set_20QQmlIncubatorPrivate8progress": [
+      "nothing", "address", "char"
+    ],
+    "ritual_get_20QQmlIncubatorPrivate6errors": ["address", "address"],
+    "ritual_set_20QQmlIncubatorPrivate6errors": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQmlIncubatorPrivate10enginePriv": ["address", "address"],
+    "ritual_set_20QQmlIncubatorPrivate10enginePriv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQmlIncubatorPrivate8vmeGuard": ["address", "address"],
+    "ritual_set_20QQmlIncubatorPrivate8vmeGuard": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQmlIncubatorPrivate14nextWaitingFor": [
+      "address", "address"
+    ],
+    "ritual_set_20QQmlIncubatorPrivate14nextWaitingFor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQmlIncubatorPrivate9recursion": ["address", "address"],
+    "ritual_set_20QQmlIncubatorPrivate9recursion": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQmlIncubatorPrivate17initialProperties": [
+      "address", "address"
+    ],
+    "ritual_set_20QQmlIncubatorPrivate17initialProperties": [
+      "nothing", "address", "address"
+    ]
   }
 }

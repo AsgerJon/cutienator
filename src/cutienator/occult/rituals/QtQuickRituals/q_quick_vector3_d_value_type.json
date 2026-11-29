@@ -68,6 +68,7 @@
     "ritual_ZNK23QQuickVector3DValueType11fuzzyEqualsERK9QVector3D": [
       "bool", "address", "address"
     ],
-    "ritual_ZN23QQuickVector3DValueTypeD1Ev": ["nothing", "address"]
+    "ritual_ZN23QQuickVector3DValueTypeD1Ev": ["nothing", "address"],
+    "ritual_ZN23QQuickVector3DValueTypeC1ERKS_": ["address", "address"]
   }
 }

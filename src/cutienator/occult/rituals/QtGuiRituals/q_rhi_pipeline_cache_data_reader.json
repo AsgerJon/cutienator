@@ -14,6 +14,15 @@
     "ritual_ZN27QRhiPipelineCacheDataReader13readByteArrayEP10QByteArray": [
       "bool", "address", "address"
     ],
-    "ritual_ZN27QRhiPipelineCacheDataReaderD1Ev": ["nothing", "address"]
+    "ritual_ZN27QRhiPipelineCacheDataReaderD1Ev": ["nothing", "address"],
+    "ritual_ZN27QRhiPipelineCacheDataReaderC1ERKS_": ["address", "address"],
+    "ritual_get_27QRhiPipelineCacheDataReader3m_p": ["chars", "address"],
+    "ritual_set_27QRhiPipelineCacheDataReader3m_p": [
+      "nothing", "address", "chars"
+    ],
+    "ritual_get_27QRhiPipelineCacheDataReader5m_end": ["chars", "address"],
+    "ritual_set_27QRhiPipelineCacheDataReader5m_end": [
+      "nothing", "address", "chars"
+    ]
   }
 }

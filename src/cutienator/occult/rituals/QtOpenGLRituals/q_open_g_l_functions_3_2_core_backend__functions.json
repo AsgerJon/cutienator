@@ -7,6 +7,124 @@
   "sigils": {
     "ritual_ZN32QOpenGLFunctions_3_2_CoreBackend9FunctionsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN32QOpenGLFunctions_3_2_CoreBackend9FunctionsC1Ev": ["address"],
+    "ritual_ZN32QOpenGLFunctions_3_2_CoreBackend9FunctionsC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_3_2_CoreBackend9Functions11SampleMaski": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_3_2_CoreBackend9Functions11SampleMaski": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_3_2_CoreBackend9Functions16GetMultisamplefv": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_3_2_CoreBackend9Functions16GetMultisamplefv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_3_2_CoreBackend9Functions21TexImage3DMultisample": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_3_2_CoreBackend9Functions21TexImage3DMultisample": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_3_2_CoreBackend9Functions21TexImage2DMultisample": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_3_2_CoreBackend9Functions21TexImage2DMultisample": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_3_2_CoreBackend9Functions9GetSynciv": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_3_2_CoreBackend9Functions9GetSynciv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_3_2_CoreBackend9Functions13GetInteger64v": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_3_2_CoreBackend9Functions13GetInteger64v": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_3_2_CoreBackend9Functions8WaitSync": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_3_2_CoreBackend9Functions8WaitSync": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_3_2_CoreBackend9Functions14ClientWaitSync": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_3_2_CoreBackend9Functions14ClientWaitSync": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_3_2_CoreBackend9Functions10DeleteSync": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_3_2_CoreBackend9Functions10DeleteSync": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_3_2_CoreBackend9Functions6IsSync": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_3_2_CoreBackend9Functions6IsSync": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_3_2_CoreBackend9Functions9FenceSync": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_3_2_CoreBackend9Functions9FenceSync": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_3_2_CoreBackend9Functions15ProvokingVertex": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_3_2_CoreBackend9Functions15ProvokingVertex": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_3_2_CoreBackend9Functions27MultiDrawElementsBaseVertex": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_3_2_CoreBackend9Functions27MultiDrawElementsBaseVertex": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_3_2_CoreBackend9Functions31DrawElementsInstancedBaseVertex": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_3_2_CoreBackend9Functions31DrawElementsInstancedBaseVertex": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_3_2_CoreBackend9Functions27DrawRangeElementsBaseVertex": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_3_2_CoreBackend9Functions27DrawRangeElementsBaseVertex": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_3_2_CoreBackend9Functions22DrawElementsBaseVertex": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_3_2_CoreBackend9Functions22DrawElementsBaseVertex": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_3_2_CoreBackend9Functions18FramebufferTexture": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_3_2_CoreBackend9Functions18FramebufferTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_3_2_CoreBackend9Functions22GetBufferParameteri64v": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_3_2_CoreBackend9Functions22GetBufferParameteri64v": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_3_2_CoreBackend9Functions15GetInteger64i_v": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_3_2_CoreBackend9Functions15GetInteger64i_v": [
+      "nothing", "address", "address"
     ]
   }
 }

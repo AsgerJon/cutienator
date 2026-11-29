@@ -764,3 +764,64 @@ bool ritual_ZN33QOpcUaGenericStructHandlerPrivate19encodeArrayOrScalarI10QByteAr
   return self->encodeArrayOrScalar<QByteArray>(
       *encoder, valueRank, *value);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int
+//      QOpcUaGenericStructHandlerPrivate::m_finishedCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_33QOpcUaGenericStructHandlerPrivate15m_finishedCount(
+    QOpcUaGenericStructHandlerPrivate *self) {
+  return self->m_finishedCount;
+}
+
+//  writes the data member int
+//      QOpcUaGenericStructHandlerPrivate::m_finishedCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QOpcUaGenericStructHandlerPrivate15m_finishedCount(
+    QOpcUaGenericStructHandlerPrivate *self,
+    int value) {
+  self->m_finishedCount = value;
+}
+
+//  reads the data member bool QOpcUaGenericStructHandlerPrivate::m_hasError
+extern "C" Q_DECL_EXPORT
+bool ritual_get_33QOpcUaGenericStructHandlerPrivate10m_hasError(
+    QOpcUaGenericStructHandlerPrivate *self) {
+  return self->m_hasError;
+}
+
+//  writes the data member bool QOpcUaGenericStructHandlerPrivate::m_hasError
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QOpcUaGenericStructHandlerPrivate10m_hasError(
+    QOpcUaGenericStructHandlerPrivate *self,
+    bool value) {
+  self->m_hasError = value;
+}
+
+//  reads the data member const int
+//      QOpcUaGenericStructHandlerPrivate::m_maxNestingLevel
+extern "C" Q_DECL_EXPORT
+int ritual_get_33QOpcUaGenericStructHandlerPrivate17m_maxNestingLevel(
+    QOpcUaGenericStructHandlerPrivate *self) {
+  return self->m_maxNestingLevel;
+}
+
+//  reads the data member bool
+//      QOpcUaGenericStructHandlerPrivate::m_initialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_33QOpcUaGenericStructHandlerPrivate13m_initialized(
+    QOpcUaGenericStructHandlerPrivate *self) {
+  return self->m_initialized;
+}
+
+//  writes the data member bool
+//      QOpcUaGenericStructHandlerPrivate::m_initialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QOpcUaGenericStructHandlerPrivate13m_initialized(
+    QOpcUaGenericStructHandlerPrivate *self,
+    bool value) {
+  self->m_initialized = value;
+}

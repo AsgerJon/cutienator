@@ -17,6 +17,84 @@
     ],
     "ritual_take_Qt3DExtras_QPerVertexColorMaterialPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DExtras30QPerVertexColorMaterialPrivate14m_vertexEffect": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras30QPerVertexColorMaterialPrivate14m_vertexEffect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras30QPerVertexColorMaterialPrivate20m_vertexGL3Technique": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras30QPerVertexColorMaterialPrivate20m_vertexGL3Technique": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras30QPerVertexColorMaterialPrivate20m_vertexGL2Technique": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras30QPerVertexColorMaterialPrivate20m_vertexGL2Technique": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras30QPerVertexColorMaterialPrivate20m_vertexES2Technique": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras30QPerVertexColorMaterialPrivate20m_vertexES2Technique": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras30QPerVertexColorMaterialPrivate20m_vertexRHITechnique": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras30QPerVertexColorMaterialPrivate20m_vertexRHITechnique": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras30QPerVertexColorMaterialPrivate21m_vertexGL3RenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras30QPerVertexColorMaterialPrivate21m_vertexGL3RenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras30QPerVertexColorMaterialPrivate21m_vertexGL2RenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras30QPerVertexColorMaterialPrivate21m_vertexGL2RenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras30QPerVertexColorMaterialPrivate21m_vertexES2RenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras30QPerVertexColorMaterialPrivate21m_vertexES2RenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras30QPerVertexColorMaterialPrivate21m_vertexRHIRenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras30QPerVertexColorMaterialPrivate21m_vertexRHIRenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras30QPerVertexColorMaterialPrivate17m_vertexGL3Shader": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras30QPerVertexColorMaterialPrivate17m_vertexGL3Shader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras30QPerVertexColorMaterialPrivate20m_vertexGL2ES2Shader": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras30QPerVertexColorMaterialPrivate20m_vertexGL2ES2Shader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras30QPerVertexColorMaterialPrivate17m_vertexRHIShader": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras30QPerVertexColorMaterialPrivate17m_vertexRHIShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras30QPerVertexColorMaterialPrivate11m_filterKey": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras30QPerVertexColorMaterialPrivate11m_filterKey": [
+      "nothing", "address", "address"
     ]
   }
 }

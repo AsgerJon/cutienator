@@ -14,6 +14,30 @@
     "ritual_ZNK10Qt3DRender6Render22UpdateLevelOfDetailJob8managersEv": ["address", "address"],
     "ritual_ZNK10Qt3DRender6Render22UpdateLevelOfDetailJob4rootEv": ["address", "address"],
     "ritual_ZN10Qt3DRender6Render22UpdateLevelOfDetailJob3runEv": ["nothing", "address"],
-    "ritual_take_Qt3DRender_Render_UpdateLevelOfDetailJob": ["bool", "address", "chars", "address"]
+    "ritual_take_Qt3DRender_Render_UpdateLevelOfDetailJob": ["bool", "address", "chars", "address"],
+    "ritual_get_10Qt3DRender6Render22UpdateLevelOfDetailJob9m_manager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render22UpdateLevelOfDetailJob9m_manager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render22UpdateLevelOfDetailJob16m_frameGraphRoot": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render22UpdateLevelOfDetailJob16m_frameGraphRoot": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render22UpdateLevelOfDetailJob6m_root": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render22UpdateLevelOfDetailJob6m_root": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render22UpdateLevelOfDetailJob13m_filterValue": [
+      "double", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render22UpdateLevelOfDetailJob13m_filterValue": [
+      "nothing", "address", "double"
+    ]
   }
 }

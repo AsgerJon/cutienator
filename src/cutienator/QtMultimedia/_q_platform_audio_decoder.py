@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -57,7 +59,9 @@ class QPlatformAudioDecoder(QObject):
   'formatChanged', 'sourceChanged', 'error', 'clearError', 'bufferReady',
   'bufferAvailableChanged', 'setIsDecoding', 'finished', 'isDecoding',
   'errorString', 'canReadQrc'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QPlatformAudioDecoder that Python can
+  read are attributes, 5 in all: 'q', 'm_error', 'm_errorString',
+  'm_isDecoding', 'm_bufferAvailable'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +82,12 @@ class QPlatformAudioDecoder(QObject):
     takes a type Python has no way to hand over yet.
   - Qt's 'QPlatformAudioDecoder::~QPlatformAudioDecoder()': the destructor:
     Python never removes a C++ QPlatformAudioDecoder.
+  - Qt's 'reads the data member std::chrono::milliseconds
+    QPlatformAudioDecoder::m_duration': gives a type Python has no way to
+    take yet.
+  - Qt's 'reads the data member std::chrono::milliseconds
+    QPlatformAudioDecoder::m_position': gives a type Python has no way to
+    take yet.
 
   What has no ritual
   ------------------
@@ -236,12 +246,73 @@ class QPlatformAudioDecoder(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlatformAudioDecoder, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q = Field()
+  m_error = Field()
+  m_errorString = Field()
+  m_isDecoding = Field()
+  m_bufferAvailable = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q.GET
+  def _getQ(self) -> Optional[QAudioDecoder]:
+    """
+    Reads Qt's data member 'QAudioDecoder * QPlatformAudioDecoder::q'.
+    """
+    #  reads the data member QAudioDecoder * QPlatformAudioDecoder::q
+    address = self.uglySide.call('ritual_get_21QPlatformAudioDecoder1q')
+    return QAudioDecoder._cuteAt(address)
+
+  @m_error.GET
+  def _getM_error(self) -> QAudioDecoder.Error:
+    """
+    Reads Qt's data member 'QAudioDecoder::Error
+    QPlatformAudioDecoder::m_error'.
+    """
+    #  reads the data member QAudioDecoder::Error
+    #      QPlatformAudioDecoder::m_error
+    return QAudioDecoder.Error(self.uglySide.call(
+        'ritual_get_21QPlatformAudioDecoder7m_error',
+    ))
+
+  @m_errorString.GET
+  def _getM_errorString(self) -> str:
+    """
+    Reads Qt's data member 'QString QPlatformAudioDecoder::m_errorString'.
+    """
+    #  reads the data member QString QPlatformAudioDecoder::m_errorString
+    return self.uglySide.call(
+        'ritual_get_21QPlatformAudioDecoder13m_errorString',
+    )
+
+  @m_isDecoding.GET
+  def _getM_isDecoding(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPlatformAudioDecoder::m_isDecoding'.
+    """
+    #  reads the data member bool QPlatformAudioDecoder::m_isDecoding
+    return self.uglySide.call(
+        'ritual_get_21QPlatformAudioDecoder12m_isDecoding',
+    )
+
+  @m_bufferAvailable.GET
+  def _getM_bufferAvailable(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPlatformAudioDecoder::m_bufferAvailable'.
+    """
+    #  reads the data member bool QPlatformAudioDecoder::m_bufferAvailable
+    return self.uglySide.call(
+        'ritual_get_21QPlatformAudioDecoder17m_bufferAvailable',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -384,6 +455,73 @@ class QPlatformAudioDecoder(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q.SET
+  def _setQ(self, value: QAudioDecoder) -> None:
+    """
+    Writes Qt's data member 'QAudioDecoder * QPlatformAudioDecoder::q'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QAudioDecoder, NoneType)):
+      raise TypeException('q', value, QAudioDecoder, NoneType)
+    #  writes the data member QAudioDecoder * QPlatformAudioDecoder::q
+    self.uglySide.call(
+        'ritual_set_21QPlatformAudioDecoder1q', self._addressOf(value),
+    )
+
+  @m_error.SET
+  def _setM_error(self, value: QAudioDecoder.Error) -> None:
+    """
+    Writes Qt's data member 'QAudioDecoder::Error
+    QPlatformAudioDecoder::m_error'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QAudioDecoder.Error):
+      raise TypeException('m_error', value, QAudioDecoder.Error)
+    #  writes the data member QAudioDecoder::Error
+    #      QPlatformAudioDecoder::m_error
+    self.uglySide.call(
+        'ritual_set_21QPlatformAudioDecoder7m_error', value.value,
+    )
+
+  @m_errorString.SET
+  def _setM_errorString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QPlatformAudioDecoder::m_errorString'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_errorString', value, str)
+    #  writes the data member QString QPlatformAudioDecoder::m_errorString
+    self.uglySide.call(
+        'ritual_set_21QPlatformAudioDecoder13m_errorString', value,
+    )
+
+  @m_isDecoding.SET
+  def _setM_isDecoding(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPlatformAudioDecoder::m_isDecoding'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isDecoding', value, bool)
+    #  writes the data member bool QPlatformAudioDecoder::m_isDecoding
+    self.uglySide.call(
+        'ritual_set_21QPlatformAudioDecoder12m_isDecoding', value,
+    )
+
+  @m_bufferAvailable.SET
+  def _setM_bufferAvailable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPlatformAudioDecoder::m_bufferAvailable'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_bufferAvailable', value, bool)
+    #  writes the data member bool QPlatformAudioDecoder::m_bufferAvailable
+    self.uglySide.call(
+        'ritual_set_21QPlatformAudioDecoder17m_bufferAvailable', value,
+    )
 
   @overload(QUrl)
   def setSource(self, fileName: QUrl) -> None:

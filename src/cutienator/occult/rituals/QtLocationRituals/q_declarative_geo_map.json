@@ -321,6 +321,184 @@
     ],
     "ritual_own_ZN18QDeclarativeGeoMap14geometryChangeERK6QRectFS2_": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_18QDeclarativeGeoMap8m_window": ["address", "address"],
+    "ritual_set_18QDeclarativeGeoMap8m_window": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QDeclarativeGeoMap8m_plugin": ["address", "address"],
+    "ritual_set_18QDeclarativeGeoMap8m_plugin": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QDeclarativeGeoMap16m_mappingManager": [
+      "address", "address"
+    ],
+    "ritual_set_18QDeclarativeGeoMap16m_mappingManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QDeclarativeGeoMap15m_activeMapType": [
+      "address", "address"
+    ],
+    "ritual_set_18QDeclarativeGeoMap15m_activeMapType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QDeclarativeGeoMap19m_supportedMapTypes": [
+      "address", "address"
+    ],
+    "ritual_set_18QDeclarativeGeoMap19m_supportedMapTypes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QDeclarativeGeoMap10m_mapViews": ["address", "address"],
+    "ritual_set_18QDeclarativeGeoMap10m_mapViews": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QDeclarativeGeoMap13m_errorString": ["text", "address"],
+    "ritual_set_18QDeclarativeGeoMap13m_errorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QDeclarativeGeoMap7m_error": ["int", "address"],
+    "ritual_set_18QDeclarativeGeoMap7m_error": ["nothing", "address", "int"],
+    "ritual_get_18QDeclarativeGeoMap15m_visibleRegion": [
+      "address", "address"
+    ],
+    "ritual_set_18QDeclarativeGeoMap15m_visibleRegion": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QDeclarativeGeoMap7m_color": ["address", "address"],
+    "ritual_set_18QDeclarativeGeoMap7m_color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QDeclarativeGeoMap12m_cameraData": ["address", "address"],
+    "ritual_set_18QDeclarativeGeoMap12m_cameraData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QDeclarativeGeoMap20m_componentCompleted": [
+      "bool", "address"
+    ],
+    "ritual_set_18QDeclarativeGeoMap20m_componentCompleted": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QDeclarativeGeoMap20m_pendingFitViewport": [
+      "bool", "address"
+    ],
+    "ritual_set_18QDeclarativeGeoMap20m_pendingFitViewport": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QDeclarativeGeoMap19m_copyrightsVisible": [
+      "bool", "address"
+    ],
+    "ritual_set_18QDeclarativeGeoMap19m_copyrightsVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QDeclarativeGeoMap25m_maximumViewportLatitude": [
+      "double", "address"
+    ],
+    "ritual_set_18QDeclarativeGeoMap25m_maximumViewportLatitude": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QDeclarativeGeoMap25m_minimumViewportLatitude": [
+      "double", "address"
+    ],
+    "ritual_set_18QDeclarativeGeoMap25m_minimumViewportLatitude": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QDeclarativeGeoMap13m_initialized": ["bool", "address"],
+    "ritual_set_18QDeclarativeGeoMap13m_initialized": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QDeclarativeGeoMap18m_sgNodeHasChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_18QDeclarativeGeoMap18m_sgNodeHasChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QDeclarativeGeoMap20m_cameraCapabilities": [
+      "address", "address"
+    ],
+    "ritual_set_18QDeclarativeGeoMap20m_cameraCapabilities": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QDeclarativeGeoMap18m_minimumZoomLevel": [
+      "double", "address"
+    ],
+    "ritual_set_18QDeclarativeGeoMap18m_minimumZoomLevel": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QDeclarativeGeoMap18m_maximumZoomLevel": [
+      "double", "address"
+    ],
+    "ritual_set_18QDeclarativeGeoMap18m_maximumZoomLevel": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QDeclarativeGeoMap22m_userMinimumZoomLevel": [
+      "double", "address"
+    ],
+    "ritual_set_18QDeclarativeGeoMap22m_userMinimumZoomLevel": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QDeclarativeGeoMap22m_userMaximumZoomLevel": [
+      "double", "address"
+    ],
+    "ritual_set_18QDeclarativeGeoMap22m_userMaximumZoomLevel": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QDeclarativeGeoMap13m_minimumTilt": ["double", "address"],
+    "ritual_set_18QDeclarativeGeoMap13m_minimumTilt": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QDeclarativeGeoMap13m_maximumTilt": ["double", "address"],
+    "ritual_set_18QDeclarativeGeoMap13m_maximumTilt": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QDeclarativeGeoMap17m_userMinimumTilt": [
+      "double", "address"
+    ],
+    "ritual_set_18QDeclarativeGeoMap17m_userMinimumTilt": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QDeclarativeGeoMap17m_userMaximumTilt": [
+      "double", "address"
+    ],
+    "ritual_set_18QDeclarativeGeoMap17m_userMaximumTilt": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QDeclarativeGeoMap20m_minimumFieldOfView": [
+      "double", "address"
+    ],
+    "ritual_set_18QDeclarativeGeoMap20m_minimumFieldOfView": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QDeclarativeGeoMap20m_maximumFieldOfView": [
+      "double", "address"
+    ],
+    "ritual_set_18QDeclarativeGeoMap20m_maximumFieldOfView": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QDeclarativeGeoMap24m_userMinimumFieldOfView": [
+      "double", "address"
+    ],
+    "ritual_set_18QDeclarativeGeoMap24m_userMinimumFieldOfView": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QDeclarativeGeoMap24m_userMaximumFieldOfView": [
+      "double", "address"
+    ],
+    "ritual_set_18QDeclarativeGeoMap24m_userMaximumFieldOfView": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QDeclarativeGeoMap20m_copyNoticesVisible": [
+      "int", "address"
+    ],
+    "ritual_set_18QDeclarativeGeoMap20m_copyNoticesVisible": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QDeclarativeGeoMap11m_maxChildZ": ["double", "address"],
+    "ritual_set_18QDeclarativeGeoMap11m_maxChildZ": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QDeclarativeGeoMap13m_visibleArea": ["address", "address"],
+    "ritual_set_18QDeclarativeGeoMap13m_visibleArea": [
+      "nothing", "address", "address"
     ]
   }
 }

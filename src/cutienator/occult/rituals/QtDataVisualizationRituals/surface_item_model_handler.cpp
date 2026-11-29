@@ -1147,3 +1147,229 @@ void ritual_own_ZN23SurfaceItemModelHandler12resolveModelEv(
     SurfaceItemModelHandler *self) {
   static_cast<OwnSurfaceItemModelHandler *>(self)->OwnSurfaceItemModelHandler::resolveModel();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qregularexpression.h>
+
+//  reads the data member QItemModelSurfaceDataProxy *
+//      SurfaceItemModelHandler::m_proxy
+extern "C" Q_DECL_EXPORT
+QItemModelSurfaceDataProxy *ritual_get_23SurfaceItemModelHandler7m_proxy(
+    SurfaceItemModelHandler *self) {
+  return self->m_proxy;
+}
+
+//  writes the data member QItemModelSurfaceDataProxy *
+//      SurfaceItemModelHandler::m_proxy
+extern "C" Q_DECL_EXPORT
+void ritual_set_23SurfaceItemModelHandler7m_proxy(
+    SurfaceItemModelHandler *self,
+    QItemModelSurfaceDataProxy *value) {
+  self->m_proxy = value;
+}
+
+//  reads the data member QSurfaceDataArray *
+//      SurfaceItemModelHandler::m_proxyArray
+extern "C" Q_DECL_EXPORT
+QSurfaceDataArray *ritual_get_23SurfaceItemModelHandler12m_proxyArray(
+    SurfaceItemModelHandler *self) {
+  return self->m_proxyArray;
+}
+
+//  writes the data member QSurfaceDataArray *
+//      SurfaceItemModelHandler::m_proxyArray
+extern "C" Q_DECL_EXPORT
+void ritual_set_23SurfaceItemModelHandler12m_proxyArray(
+    SurfaceItemModelHandler *self,
+    QSurfaceDataArray *value) {
+  self->m_proxyArray = value;
+}
+
+//  reads the data member int SurfaceItemModelHandler::m_xPosRole
+extern "C" Q_DECL_EXPORT
+int ritual_get_23SurfaceItemModelHandler10m_xPosRole(
+    SurfaceItemModelHandler *self) {
+  return self->m_xPosRole;
+}
+
+//  writes the data member int SurfaceItemModelHandler::m_xPosRole
+extern "C" Q_DECL_EXPORT
+void ritual_set_23SurfaceItemModelHandler10m_xPosRole(
+    SurfaceItemModelHandler *self,
+    int value) {
+  self->m_xPosRole = value;
+}
+
+//  reads the data member int SurfaceItemModelHandler::m_yPosRole
+extern "C" Q_DECL_EXPORT
+int ritual_get_23SurfaceItemModelHandler10m_yPosRole(
+    SurfaceItemModelHandler *self) {
+  return self->m_yPosRole;
+}
+
+//  writes the data member int SurfaceItemModelHandler::m_yPosRole
+extern "C" Q_DECL_EXPORT
+void ritual_set_23SurfaceItemModelHandler10m_yPosRole(
+    SurfaceItemModelHandler *self,
+    int value) {
+  self->m_yPosRole = value;
+}
+
+//  reads the data member int SurfaceItemModelHandler::m_zPosRole
+extern "C" Q_DECL_EXPORT
+int ritual_get_23SurfaceItemModelHandler10m_zPosRole(
+    SurfaceItemModelHandler *self) {
+  return self->m_zPosRole;
+}
+
+//  writes the data member int SurfaceItemModelHandler::m_zPosRole
+extern "C" Q_DECL_EXPORT
+void ritual_set_23SurfaceItemModelHandler10m_zPosRole(
+    SurfaceItemModelHandler *self,
+    int value) {
+  self->m_zPosRole = value;
+}
+
+//  reads the data member QRegularExpression
+//      SurfaceItemModelHandler::m_xPosPattern
+extern "C" Q_DECL_EXPORT
+QRegularExpression *ritual_get_23SurfaceItemModelHandler13m_xPosPattern(
+    SurfaceItemModelHandler *self) {
+  return &self->m_xPosPattern;
+}
+
+//  writes the data member QRegularExpression
+//      SurfaceItemModelHandler::m_xPosPattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_23SurfaceItemModelHandler13m_xPosPattern(
+    SurfaceItemModelHandler *self,
+    const QRegularExpression *value) {
+  self->m_xPosPattern = *value;
+}
+
+//  reads the data member QRegularExpression
+//      SurfaceItemModelHandler::m_yPosPattern
+extern "C" Q_DECL_EXPORT
+QRegularExpression *ritual_get_23SurfaceItemModelHandler13m_yPosPattern(
+    SurfaceItemModelHandler *self) {
+  return &self->m_yPosPattern;
+}
+
+//  writes the data member QRegularExpression
+//      SurfaceItemModelHandler::m_yPosPattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_23SurfaceItemModelHandler13m_yPosPattern(
+    SurfaceItemModelHandler *self,
+    const QRegularExpression *value) {
+  self->m_yPosPattern = *value;
+}
+
+//  reads the data member QRegularExpression
+//      SurfaceItemModelHandler::m_zPosPattern
+extern "C" Q_DECL_EXPORT
+QRegularExpression *ritual_get_23SurfaceItemModelHandler13m_zPosPattern(
+    SurfaceItemModelHandler *self) {
+  return &self->m_zPosPattern;
+}
+
+//  writes the data member QRegularExpression
+//      SurfaceItemModelHandler::m_zPosPattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_23SurfaceItemModelHandler13m_zPosPattern(
+    SurfaceItemModelHandler *self,
+    const QRegularExpression *value) {
+  self->m_zPosPattern = *value;
+}
+
+//  reads the data member QString SurfaceItemModelHandler::m_xPosReplace
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23SurfaceItemModelHandler13m_xPosReplace(
+    SurfaceItemModelHandler *self) {
+  return new QString(self->m_xPosReplace);
+}
+
+//  writes the data member QString SurfaceItemModelHandler::m_xPosReplace
+extern "C" Q_DECL_EXPORT
+void ritual_set_23SurfaceItemModelHandler13m_xPosReplace(
+    SurfaceItemModelHandler *self,
+    const QString *value) {
+  self->m_xPosReplace = *value;
+}
+
+//  reads the data member QString SurfaceItemModelHandler::m_yPosReplace
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23SurfaceItemModelHandler13m_yPosReplace(
+    SurfaceItemModelHandler *self) {
+  return new QString(self->m_yPosReplace);
+}
+
+//  writes the data member QString SurfaceItemModelHandler::m_yPosReplace
+extern "C" Q_DECL_EXPORT
+void ritual_set_23SurfaceItemModelHandler13m_yPosReplace(
+    SurfaceItemModelHandler *self,
+    const QString *value) {
+  self->m_yPosReplace = *value;
+}
+
+//  reads the data member QString SurfaceItemModelHandler::m_zPosReplace
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23SurfaceItemModelHandler13m_zPosReplace(
+    SurfaceItemModelHandler *self) {
+  return new QString(self->m_zPosReplace);
+}
+
+//  writes the data member QString SurfaceItemModelHandler::m_zPosReplace
+extern "C" Q_DECL_EXPORT
+void ritual_set_23SurfaceItemModelHandler13m_zPosReplace(
+    SurfaceItemModelHandler *self,
+    const QString *value) {
+  self->m_zPosReplace = *value;
+}
+
+//  reads the data member bool SurfaceItemModelHandler::m_haveXPosPattern
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23SurfaceItemModelHandler17m_haveXPosPattern(
+    SurfaceItemModelHandler *self) {
+  return self->m_haveXPosPattern;
+}
+
+//  writes the data member bool SurfaceItemModelHandler::m_haveXPosPattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_23SurfaceItemModelHandler17m_haveXPosPattern(
+    SurfaceItemModelHandler *self,
+    bool value) {
+  self->m_haveXPosPattern = value;
+}
+
+//  reads the data member bool SurfaceItemModelHandler::m_haveYPosPattern
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23SurfaceItemModelHandler17m_haveYPosPattern(
+    SurfaceItemModelHandler *self) {
+  return self->m_haveYPosPattern;
+}
+
+//  writes the data member bool SurfaceItemModelHandler::m_haveYPosPattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_23SurfaceItemModelHandler17m_haveYPosPattern(
+    SurfaceItemModelHandler *self,
+    bool value) {
+  self->m_haveYPosPattern = value;
+}
+
+//  reads the data member bool SurfaceItemModelHandler::m_haveZPosPattern
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23SurfaceItemModelHandler17m_haveZPosPattern(
+    SurfaceItemModelHandler *self) {
+  return self->m_haveZPosPattern;
+}
+
+//  writes the data member bool SurfaceItemModelHandler::m_haveZPosPattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_23SurfaceItemModelHandler17m_haveZPosPattern(
+    SurfaceItemModelHandler *self,
+    bool value) {
+  self->m_haveZPosPattern = value;
+}

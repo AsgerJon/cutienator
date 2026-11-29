@@ -8,6 +8,8 @@
     "ritual_ZN20QPickingProxyForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN20QPickingProxyForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN20QPickingProxyForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN20QPickingProxyForeignC1Ev": ["address"],
+    "ritual_ZN20QPickingProxyForeignC1ERKS_": ["address", "address"]
   }
 }

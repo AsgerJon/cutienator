@@ -5,6 +5,20 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN18QPainterDummyStateD1Ev": ["nothing", "address"]
+    "ritual_ZN18QPainterDummyStateD1Ev": ["nothing", "address"],
+    "ritual_ZN18QPainterDummyStateC1Ev": ["address"],
+    "ritual_ZN18QPainterDummyStateC1ERKS_": ["address", "address"],
+    "ritual_get_18QPainterDummyState4font": ["address", "address"],
+    "ritual_set_18QPainterDummyState4font": ["nothing", "address", "address"],
+    "ritual_get_18QPainterDummyState3pen": ["address", "address"],
+    "ritual_set_18QPainterDummyState3pen": ["nothing", "address", "address"],
+    "ritual_get_18QPainterDummyState5brush": ["address", "address"],
+    "ritual_set_18QPainterDummyState5brush": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QPainterDummyState9transform": ["address", "address"],
+    "ritual_set_18QPainterDummyState9transform": [
+      "nothing", "address", "address"
+    ]
   }
 }

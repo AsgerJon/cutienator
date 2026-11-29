@@ -129,3 +129,45 @@ void ritual_ZN20QLatin1StringMatcher12freeSearcherEv(
     QLatin1StringMatcher *self) {
   self->freeSearcher();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QLatin1StringMatcher::QLatin1StringMatcher(const QLatin1StringMatcher
+//      &other)
+extern "C" Q_DECL_EXPORT
+QLatin1StringMatcher *ritual_ZN20QLatin1StringMatcherC1ERKS_(
+    const QLatin1StringMatcher *other) {
+  return new QLatin1StringMatcher(*other);
+}
+
+//  reads the data member QLatin1StringView QLatin1StringMatcher::m_pattern
+extern "C" Q_DECL_EXPORT
+QLatin1String *ritual_get_20QLatin1StringMatcher9m_pattern(
+    QLatin1StringMatcher *self) {
+  return &self->m_pattern;
+}
+
+//  writes the data member QLatin1StringView QLatin1StringMatcher::m_pattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLatin1StringMatcher9m_pattern(
+    QLatin1StringMatcher *self,
+    const QLatin1String *value) {
+  self->m_pattern = *value;
+}
+
+//  reads the data member Qt::CaseSensitivity QLatin1StringMatcher::m_cs
+extern "C" Q_DECL_EXPORT
+Qt::CaseSensitivity ritual_get_20QLatin1StringMatcher4m_cs(
+    QLatin1StringMatcher *self) {
+  return self->m_cs;
+}
+
+//  writes the data member Qt::CaseSensitivity QLatin1StringMatcher::m_cs
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLatin1StringMatcher4m_cs(
+    QLatin1StringMatcher *self,
+    Qt::CaseSensitivity value) {
+  self->m_cs = value;
+}

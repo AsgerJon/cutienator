@@ -183,3 +183,66 @@ int ritual_ZNK17QAmbisonicDecoder13outputSamplesEi(
     int nFrames) {
   return self->outputSamples(nFrames);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const QAudioFormat::ChannelConfig
+//      QAmbisonicDecoder::channelConfig
+extern "C" Q_DECL_EXPORT
+QAudioFormat::ChannelConfig ritual_get_17QAmbisonicDecoder13channelConfig(
+    QAmbisonicDecoder *self) {
+  return self->channelConfig;
+}
+
+//  reads the data member const AmbisonicOrder QAmbisonicDecoder::order
+extern "C" Q_DECL_EXPORT
+QAmbisonicDecoder::AmbisonicOrder ritual_get_17QAmbisonicDecoder5order(
+    QAmbisonicDecoder *self) {
+  return self->order;
+}
+
+//  reads the data member const int QAmbisonicDecoder::inputChannels
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QAmbisonicDecoder13inputChannels(QAmbisonicDecoder *self) {
+  return self->inputChannels;
+}
+
+//  reads the data member const int QAmbisonicDecoder::outputChannels
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QAmbisonicDecoder14outputChannels(QAmbisonicDecoder *self) {
+  return self->outputChannels;
+}
+
+//  reads the data member const QAmbisonicDecoderData *
+//      QAmbisonicDecoder::decoderData
+extern "C" Q_DECL_EXPORT
+const QAmbisonicDecoderData *ritual_get_17QAmbisonicDecoder11decoderData(
+    QAmbisonicDecoder *self) {
+  return self->decoderData;
+}
+
+//  writes the data member const QAmbisonicDecoderData *
+//      QAmbisonicDecoder::decoderData
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QAmbisonicDecoder11decoderData(
+    QAmbisonicDecoder *self,
+    const QAmbisonicDecoderData *value) {
+  self->decoderData = value;
+}
+
+//  reads the data member const float * QAmbisonicDecoder::reverbFactors
+extern "C" Q_DECL_EXPORT
+const float *ritual_get_17QAmbisonicDecoder13reverbFactors(
+    QAmbisonicDecoder *self) {
+  return self->reverbFactors;
+}
+
+//  writes the data member const float * QAmbisonicDecoder::reverbFactors
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QAmbisonicDecoder13reverbFactors(
+    QAmbisonicDecoder *self,
+    const float *value) {
+  self->reverbFactors = value;
+}

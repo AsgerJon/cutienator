@@ -219,3 +219,91 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_DomConnection_ptr(QList<DomConnection *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member uint DomConnection::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_13DomConnection10m_children(DomConnection *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomConnection::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomConnection10m_children(
+    DomConnection *self,
+    uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member QString DomConnection::m_sender
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DomConnection8m_sender(DomConnection *self) {
+  return new QString(self->m_sender);
+}
+
+//  writes the data member QString DomConnection::m_sender
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomConnection8m_sender(
+    DomConnection *self,
+    const QString *value) {
+  self->m_sender = *value;
+}
+
+//  reads the data member QString DomConnection::m_signal
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DomConnection8m_signal(DomConnection *self) {
+  return new QString(self->m_signal);
+}
+
+//  writes the data member QString DomConnection::m_signal
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomConnection8m_signal(
+    DomConnection *self,
+    const QString *value) {
+  self->m_signal = *value;
+}
+
+//  reads the data member QString DomConnection::m_receiver
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DomConnection10m_receiver(DomConnection *self) {
+  return new QString(self->m_receiver);
+}
+
+//  writes the data member QString DomConnection::m_receiver
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomConnection10m_receiver(
+    DomConnection *self,
+    const QString *value) {
+  self->m_receiver = *value;
+}
+
+//  reads the data member QString DomConnection::m_slot
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DomConnection6m_slot(DomConnection *self) {
+  return new QString(self->m_slot);
+}
+
+//  writes the data member QString DomConnection::m_slot
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomConnection6m_slot(
+    DomConnection *self,
+    const QString *value) {
+  self->m_slot = *value;
+}
+
+//  reads the data member DomConnectionHints * DomConnection::m_hints
+extern "C" Q_DECL_EXPORT
+DomConnectionHints *ritual_get_13DomConnection7m_hints(DomConnection *self) {
+  return self->m_hints;
+}
+
+//  writes the data member DomConnectionHints * DomConnection::m_hints
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomConnection7m_hints(
+    DomConnection *self,
+    DomConnectionHints *value) {
+  self->m_hints = value;
+}

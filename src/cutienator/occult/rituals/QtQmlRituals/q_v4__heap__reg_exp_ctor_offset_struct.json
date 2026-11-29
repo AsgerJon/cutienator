@@ -5,6 +5,22 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN3QV44Heap22RegExpCtorOffsetStructD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV44Heap22RegExpCtorOffsetStructD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV44Heap22RegExpCtorOffsetStructC1Ev": ["address"],
+    "ritual_ZN3QV44Heap22RegExpCtorOffsetStructC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV44Heap22RegExpCtorOffsetStruct14lastMatchStart": [
+      "int", "address"
+    ],
+    "ritual_set_3QV44Heap22RegExpCtorOffsetStruct14lastMatchStart": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV44Heap22RegExpCtorOffsetStruct12lastMatchEnd": [
+      "int", "address"
+    ],
+    "ritual_set_3QV44Heap22RegExpCtorOffsetStruct12lastMatchEnd": [
+      "nothing", "address", "int"
+    ]
   }
 }

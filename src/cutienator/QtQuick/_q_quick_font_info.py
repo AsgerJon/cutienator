@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QQuickFontInfo(QObject):
   call so far, 15 names in all: 'metaObject', 'tr', 'font', 'setFont',
   'family', 'styleName', 'pixelSize', 'pointSize', 'italic', 'weight',
   'bold', 'fixedPitch', 'style', 'variableAxes', 'fontChanged'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickFontInfo that Python can read are attributes, 2 in all: 'm_font',
+  'm_info'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -150,12 +154,43 @@ class QQuickFontInfo(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickFontInfo, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_font = Field()
+  m_info = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_font.GET
+  def _getM_font(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont QQuickFontInfo::m_font' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuickFontInfo. It keeps this object alive while it is held.
+    """
+    #  reads the data member QFont QQuickFontInfo::m_font
+    address = self.uglySide.call('ritual_get_14QQuickFontInfo6m_font')
+    from ..QtGui import QFont
+    return QFont._cuteInside(address, self)
+
+  @m_info.GET
+  def _getM_info(self) -> QFontInfo:
+    """
+    Reads Qt's data member 'QFontInfo QQuickFontInfo::m_info' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QQuickFontInfo. It keeps this object alive while it is held.
+    """
+    #  reads the data member QFontInfo QQuickFontInfo::m_info
+    address = self.uglySide.call('ritual_get_14QQuickFontInfo6m_info')
+    from ..QtGui import QFontInfo
+    return QFontInfo._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -318,6 +353,34 @@ class QQuickFontInfo(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_font.SET
+  def _setM_font(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont QQuickFontInfo::m_font'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('m_font', value, QFont)
+    #  writes the data member QFont QQuickFontInfo::m_font
+    self.uglySide.call(
+        'ritual_set_14QQuickFontInfo6m_font', self._valueOf(value),
+    )
+
+  @m_info.SET
+  def _setM_info(self, value: QFontInfo) -> None:
+    """
+    Writes Qt's data member 'QFontInfo QQuickFontInfo::m_info'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFontInfo
+    if not isinstance(value, QFontInfo):
+      raise TypeException('m_info', value, QFontInfo)
+    #  writes the data member QFontInfo QQuickFontInfo::m_info
+    self.uglySide.call(
+        'ritual_set_14QQuickFontInfo6m_info', self._valueOf(value),
+    )
 
   @overload(QFont)
   def setFont(self, font: QFont) -> None:

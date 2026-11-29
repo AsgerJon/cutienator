@@ -247,3 +247,108 @@ QDesignerDnDItemInterface::DropType ritual_own_ZNK18qdesigner_internal16QDesigne
     const qdesigner_internal::QDesignerDnDItem *self) {
   return self->qdesigner_internal::QDesignerDnDItem::type();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QWidget *
+//      qdesigner_internal::QDesignerDnDItem::m_source
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18qdesigner_internal16QDesignerDnDItem8m_source(
+    qdesigner_internal::QDesignerDnDItem *self) {
+  return self->m_source;
+}
+
+//  writes the data member QWidget *
+//      qdesigner_internal::QDesignerDnDItem::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal16QDesignerDnDItem8m_source(
+    qdesigner_internal::QDesignerDnDItem *self,
+    QWidget *value) {
+  self->m_source = value;
+}
+
+//  reads the data member const DropType
+//      qdesigner_internal::QDesignerDnDItem::m_type
+extern "C" Q_DECL_EXPORT
+QDesignerDnDItemInterface::DropType ritual_get_18qdesigner_internal16QDesignerDnDItem6m_type(
+    qdesigner_internal::QDesignerDnDItem *self) {
+  return self->m_type;
+}
+
+//  reads the data member const QPoint
+//      qdesigner_internal::QDesignerDnDItem::m_globalStartPos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_18qdesigner_internal16QDesignerDnDItem16m_globalStartPos(
+    qdesigner_internal::QDesignerDnDItem *self) {
+  return new QPoint(self->m_globalStartPos);
+}
+
+//  reads the data member DomUI *
+//      qdesigner_internal::QDesignerDnDItem::m_dom_ui
+extern "C" Q_DECL_EXPORT
+DomUI *ritual_get_18qdesigner_internal16QDesignerDnDItem8m_dom_ui(
+    qdesigner_internal::QDesignerDnDItem *self) {
+  return self->m_dom_ui;
+}
+
+//  writes the data member DomUI *
+//      qdesigner_internal::QDesignerDnDItem::m_dom_ui
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal16QDesignerDnDItem8m_dom_ui(
+    qdesigner_internal::QDesignerDnDItem *self,
+    DomUI *value) {
+  self->m_dom_ui = value;
+}
+
+//  reads the data member QWidget *
+//      qdesigner_internal::QDesignerDnDItem::m_widget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18qdesigner_internal16QDesignerDnDItem8m_widget(
+    qdesigner_internal::QDesignerDnDItem *self) {
+  return self->m_widget;
+}
+
+//  writes the data member QWidget *
+//      qdesigner_internal::QDesignerDnDItem::m_widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal16QDesignerDnDItem8m_widget(
+    qdesigner_internal::QDesignerDnDItem *self,
+    QWidget *value) {
+  self->m_widget = value;
+}
+
+//  reads the data member QWidget *
+//      qdesigner_internal::QDesignerDnDItem::m_decoration
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18qdesigner_internal16QDesignerDnDItem12m_decoration(
+    qdesigner_internal::QDesignerDnDItem *self) {
+  return self->m_decoration;
+}
+
+//  writes the data member QWidget *
+//      qdesigner_internal::QDesignerDnDItem::m_decoration
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal16QDesignerDnDItem12m_decoration(
+    qdesigner_internal::QDesignerDnDItem *self,
+    QWidget *value) {
+  self->m_decoration = value;
+}
+
+//  reads the data member QPoint
+//      qdesigner_internal::QDesignerDnDItem::m_hot_spot
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_18qdesigner_internal16QDesignerDnDItem10m_hot_spot(
+    qdesigner_internal::QDesignerDnDItem *self) {
+  return &self->m_hot_spot;
+}
+
+//  writes the data member QPoint
+//      qdesigner_internal::QDesignerDnDItem::m_hot_spot
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal16QDesignerDnDItem10m_hot_spot(
+    qdesigner_internal::QDesignerDnDItem *self,
+    const QPoint *value) {
+  self->m_hot_spot = *value;
+}

@@ -14,10 +14,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQmlTypeLoaderThreadData(CuteMixin, metaclass=MetaCute):
@@ -66,9 +76,11 @@ class QQmlTypeLoaderThreadData(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QQmlTypeLoaderThreadData::QmldirInfo yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QQmlTypeLoaderThreadData::QmldirInfo yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlTypeLoaderThreadData::QmldirInfo that Python can read are attributes,
+    4 in all: 'version', 'qmldirFilePath', 'qmldirPathUrl', 'next'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -115,6 +127,16 @@ class QQmlTypeLoaderThreadData(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlTypeLoaderThreadData::QmldirInfo, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    version = Field()
+    qmldirFilePath = Field()
+    qmldirPathUrl = Field()
+    next = Field()
 
     #  Virtual Variables
 
@@ -122,9 +144,131 @@ class QQmlTypeLoaderThreadData(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @version.GET
+    def _getVersion(self) -> QTypeRevision:
+      """
+      Reads Qt's data member 'QTypeRevision
+      QQmlTypeLoaderThreadData::QmldirInfo::version' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQmlTypeLoaderThreadData::QmldirInfo. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QTypeRevision
+      #      QQmlTypeLoaderThreadData::QmldirInfo::version
+      address = self.uglySide.call(
+          'ritual_get_24QQmlTypeLoaderThreadData10QmldirInfo7version',
+      )
+      from ..QtCore import QTypeRevision
+      return QTypeRevision._cuteInside(address, self)
+
+    @qmldirFilePath.GET
+    def _getQmldirFilePath(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QQmlTypeLoaderThreadData::QmldirInfo::qmldirFilePath'.
+      """
+      #  reads the data member QString
+      #      QQmlTypeLoaderThreadData::QmldirInfo::qmldirFilePath
+      return self.uglySide.call(
+          'ritual_get_24QQmlTypeLoaderThreadData10QmldirInfo14qmldirFilePat'
+          'h',
+      )
+
+    @qmldirPathUrl.GET
+    def _getQmldirPathUrl(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QQmlTypeLoaderThreadData::QmldirInfo::qmldirPathUrl'.
+      """
+      #  reads the data member QString
+      #      QQmlTypeLoaderThreadData::QmldirInfo::qmldirPathUrl
+      return self.uglySide.call(
+          'ritual_get_24QQmlTypeLoaderThreadData10QmldirInfo13qmldirPathUrl',
+      )
+
+    @next.GET
+    def _getNext(self) -> Optional[QQmlTypeLoaderThreadData.QmldirInfo]:
+      """
+      Reads Qt's data member 'QQmlTypeLoaderThreadData::QmldirInfo *
+      QQmlTypeLoaderThreadData::QmldirInfo::next'.
+      """
+      #  reads the data member QmldirInfo *
+      #      QQmlTypeLoaderThreadData::QmldirInfo::next
+      address = self.uglySide.call(
+          'ritual_get_24QQmlTypeLoaderThreadData10QmldirInfo4next',
+      )
+      return QQmlTypeLoaderThreadData.QmldirInfo._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @version.SET
+    def _setVersion(self, value: QTypeRevision) -> None:
+      """
+      Writes Qt's data member 'QTypeRevision
+      QQmlTypeLoaderThreadData::QmldirInfo::version'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QTypeRevision
+      if not isinstance(value, QTypeRevision):
+        raise TypeException('version', value, QTypeRevision)
+      #  writes the data member QTypeRevision
+      #      QQmlTypeLoaderThreadData::QmldirInfo::version
+      self.uglySide.call(
+          'ritual_set_24QQmlTypeLoaderThreadData10QmldirInfo7version',
+          self._valueOf(value),
+      )
+
+    @qmldirFilePath.SET
+    def _setQmldirFilePath(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QQmlTypeLoaderThreadData::QmldirInfo::qmldirFilePath'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('qmldirFilePath', value, str)
+      #  writes the data member QString
+      #      QQmlTypeLoaderThreadData::QmldirInfo::qmldirFilePath
+      self.uglySide.call(
+          'ritual_set_24QQmlTypeLoaderThreadData10QmldirInfo14qmldirFilePat'
+          'h',
+          value,
+      )
+
+    @qmldirPathUrl.SET
+    def _setQmldirPathUrl(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QQmlTypeLoaderThreadData::QmldirInfo::qmldirPathUrl'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('qmldirPathUrl', value, str)
+      #  writes the data member QString
+      #      QQmlTypeLoaderThreadData::QmldirInfo::qmldirPathUrl
+      self.uglySide.call(
+          'ritual_set_24QQmlTypeLoaderThreadData10QmldirInfo13qmldirPathUrl',
+          value,
+      )
+
+    @next.SET
+    def _setNext(self, value: QQmlTypeLoaderThreadData.QmldirInfo) -> None:
+      """
+      Writes Qt's data member 'QQmlTypeLoaderThreadData::QmldirInfo *
+      QQmlTypeLoaderThreadData::QmldirInfo::next'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (QQmlTypeLoaderThreadData.QmldirInfo, NoneType)):
+        raise TypeException(
+            'next', value, QQmlTypeLoaderThreadData.QmldirInfo, NoneType)
+      #  writes the data member QmldirInfo *
+      #      QQmlTypeLoaderThreadData::QmldirInfo::next
+      self.uglySide.call(
+          'ritual_set_24QQmlTypeLoaderThreadData10QmldirInfo4next',
+          self._addressOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -134,9 +278,63 @@ class QQmlTypeLoaderThreadData(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> QmldirInfo:
+      """
+      Gives a new QQmlTypeLoaderThreadData::QmldirInfo made by Qt's copy
+      constructor: a C++ QQmlTypeLoaderThreadData::QmldirInfo of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQmlTypeLoaderThreadData.QmldirInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> QmldirInfo:
+      """As '__copy__': C++ copies a QQmlTypeLoaderThreadData::QmldirInfo whole."""
+      return QQmlTypeLoaderThreadData.QmldirInfo(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlTypeLoaderThreadData::QmldirInfo::QmldirInfo()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmltypeloaderthreaddata-qmldirinfo.html
+      """
+      #  QQmlTypeLoaderThreadData::QmldirInfo::QmldirInfo()
+      self._noteCreation(
+          QQmlTypeLoaderThreadData.QmldirInfo, lambda: Rituals.call(
+              'ritual_ZN24QQmlTypeLoaderThreadData10QmldirInfoC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlTypeLoaderThreadData.QmldirInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlTypeLoaderThreadData::QmldirInfo::QmldirInfo(const
+      QQmlTypeLoaderThreadData::QmldirInfo &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmltypeloaderthreaddata-qmldirinfo.html
+
+      Parameters
+      ----------
+
+      other : QQmlTypeLoaderThreadData.QmldirInfo
+        Passed on as a value: Qt reads the C++
+        QQmlTypeLoaderThreadData::QmldirInfo, which stays Python's own.
+      """
+      #  QQmlTypeLoaderThreadData::QmldirInfo::QmldirInfo(const
+      #      QQmlTypeLoaderThreadData::QmldirInfo &other)
+      self._noteCreation(
+          QQmlTypeLoaderThreadData.QmldirInfo, lambda: Rituals.call(
+              'ritual_ZN24QQmlTypeLoaderThreadData10QmldirInfoC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

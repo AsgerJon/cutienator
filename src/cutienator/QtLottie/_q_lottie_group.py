@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -55,7 +56,7 @@ class QLottieGroup(QLottieShape):
 
   Every function of Qt's QLottieGroup that has a ritual and that Python can
   call so far, 6 names in all: 'clone', 'updateProperties', 'render',
-  'parse', 'acceptsTrim', 'applyTrim'. It can be made from Python, in 1 way;
+  'parse', 'acceptsTrim', 'applyTrim'. It can be made from Python, in 2 ways;
   see '__init__'.
 
   What has a ritual and is left out, and why
@@ -161,9 +162,40 @@ class QLottieGroup(QLottieShape):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QLottieGroup:
+    """
+    Gives a new QLottieGroup made by Qt's copy constructor: a C++
+    QLottieGroup of its own, which Python owns, holding what this one holds.
+    """
+    return QLottieGroup(self)
+
+  def __deepcopy__(self, memo: dict) -> QLottieGroup:
+    """As '__copy__': C++ copies a QLottieGroup whole."""
+    return QLottieGroup(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, other: QLottieGroup) -> None:
+    """
+    Notes what was given, for Qt's 'QLottieGroup::QLottieGroup(const
+    QLottieGroup &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlottiegroup.html#QLottieGroup
+
+    Parameters
+    ----------
+
+    other : QLottieGroup
+      Passed on as a value: Qt reads the C++ QLottieGroup, which stays
+      Python's own.
+    """
+    #  QLottieGroup::QLottieGroup(const QLottieGroup &other)
+    self._noteCreation(QLottieGroup, lambda: Rituals.call(
+        'ritual_ZN12QLottieGroupC1ERKS_', self._valueOf(other),
+    ))
 
   @overload()
   @overload(QLottieBase)

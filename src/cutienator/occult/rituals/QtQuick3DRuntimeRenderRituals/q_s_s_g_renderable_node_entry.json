@@ -13,6 +13,17 @@
     "ritual_ZN23QSSGRenderableNodeEntryC1EP14QSSGRenderNode": [
       "address", "address"
     ],
-    "ritual_ZN23QSSGRenderableNodeEntryD1Ev": ["nothing", "address"]
+    "ritual_ZN23QSSGRenderableNodeEntryD1Ev": ["nothing", "address"],
+    "ritual_ZN23QSSGRenderableNodeEntryC1ERKS_": ["address", "address"],
+    "ritual_get_23QSSGRenderableNodeEntry4node": ["address", "address"],
+    "ritual_set_23QSSGRenderableNodeEntry4node": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSSGRenderableNodeEntry10overridden": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_23QSSGRenderableNodeEntry10overridden": [
+      "nothing", "address", "unsigned short"
+    ]
   }
 }

@@ -344,3 +344,64 @@ void ritual_drop_QtPrivate_XmlStringRef__QtPrivate_XmlStringRef_const_reverse_it
 }
 
 #endif  // QT_CONFIG(xmlstream)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(xmlstream)
+
+//  QtPrivate::XmlStringRef::XmlStringRef(const QtPrivate::XmlStringRef
+//      &other)
+extern "C" Q_DECL_EXPORT
+QtPrivate::XmlStringRef *ritual_ZN9QtPrivate12XmlStringRefC1ERKS0_(
+    const QtPrivate::XmlStringRef *other) {
+  return new QtPrivate::XmlStringRef(*other);
+}
+
+//  reads the data member const QString * QtPrivate::XmlStringRef::m_string
+extern "C" Q_DECL_EXPORT
+const QString *ritual_get_9QtPrivate12XmlStringRef8m_string(
+    QtPrivate::XmlStringRef *self) {
+  return self->m_string;
+}
+
+//  writes the data member const QString * QtPrivate::XmlStringRef::m_string
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtPrivate12XmlStringRef8m_string(
+    QtPrivate::XmlStringRef *self,
+    const QString *value) {
+  self->m_string = value;
+}
+
+//  reads the data member qsizetype QtPrivate::XmlStringRef::m_pos
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_9QtPrivate12XmlStringRef5m_pos(
+    QtPrivate::XmlStringRef *self) {
+  return self->m_pos;
+}
+
+//  writes the data member qsizetype QtPrivate::XmlStringRef::m_pos
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtPrivate12XmlStringRef5m_pos(
+    QtPrivate::XmlStringRef *self,
+    qsizetype value) {
+  self->m_pos = value;
+}
+
+//  reads the data member qsizetype QtPrivate::XmlStringRef::m_size
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_9QtPrivate12XmlStringRef6m_size(
+    QtPrivate::XmlStringRef *self) {
+  return self->m_size;
+}
+
+//  writes the data member qsizetype QtPrivate::XmlStringRef::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtPrivate12XmlStringRef6m_size(
+    QtPrivate::XmlStringRef *self,
+    qsizetype value) {
+  self->m_size = value;
+}
+
+#endif  // QT_CONFIG(xmlstream)

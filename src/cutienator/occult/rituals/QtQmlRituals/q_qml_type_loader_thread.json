@@ -29,6 +29,22 @@
     ],
     "ritual_ZN20QQmlTypeLoaderThread10dropThreadERK14QQmlRefPointerI12QQmlDataBlobE": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_20QQmlTypeLoaderThread8m_loader": ["address", "address"],
+    "ritual_set_20QQmlTypeLoaderThread8m_loader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQmlTypeLoaderThread22m_networkAccessManager": [
+      "address", "address"
+    ],
+    "ritual_set_20QQmlTypeLoaderThread22m_networkAccessManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQmlTypeLoaderThread19m_networkReplyProxy": [
+      "address", "address"
+    ],
+    "ritual_set_20QQmlTypeLoaderThread19m_networkReplyProxy": [
+      "nothing", "address", "address"
     ]
   }
 }

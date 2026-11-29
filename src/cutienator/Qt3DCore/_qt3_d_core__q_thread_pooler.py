@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -43,10 +45,13 @@ class QThreadPooler(QObject):
   -----------
 
   Every function of Qt's Qt3DCore::QThreadPooler that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr',
-  'waitForAllJobs', 'taskFinished', 'skipTask', 'enqueueDepencies',
-  'acquire', 'release', 'currentCount'. It can be made from Python, in 1 way;
-  see '__init__'.
+  Python can call so far, 10 names in all: 'metaObject', 'tr',
+  'waitForAllJobs', 'taskFinished', 'enqueueTasks', 'skipTask',
+  'enqueueDepencies', 'acquire', 'release', 'currentCount'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DCore::QThreadPooler that Python can read are attributes, 3 in all:
+  'm_taskCount', 'm_threadPool', 'm_totalRunJobs'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,9 +68,9 @@ class QThreadPooler(QObject):
     cute class yet.
   - Qt's 'QFuture<void> Qt3DCore::QThreadPooler::future()': gives a type
     Python has no way to take yet.
-  - Qt's 'void Qt3DCore::QThreadPooler::enqueueTasks(const
-    QList<RunnableInterface *> &tasks)': names
-    'QList<Qt3DCore::RunnableInterface *>', which has no cute class yet.
+  - Qt's 'reads the data member QFutureInterface<void> *
+    Qt3DCore::QThreadPooler::m_futureInterface': gives
+    'QFutureInterface<void>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -87,7 +92,7 @@ class QThreadPooler(QObject):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's Qt3DCore::QThreadPooler that has no cute function yet,
-    'enqueueTasks', 'future', 'mapDependables', holds a function that raises
+    'future', 'mapDependables', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -157,12 +162,59 @@ class QThreadPooler(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::QThreadPooler, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_taskCount = Field()
+  m_threadPool = Field()
+  m_totalRunJobs = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_taskCount.GET
+  def _getM_taskCount(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt Qt3DCore::QThreadPooler::m_taskCount'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DCore::QThreadPooler. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QAtomicInt Qt3DCore::QThreadPooler::m_taskCount
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore13QThreadPooler11m_taskCount',
+    )
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @m_threadPool.GET
+  def _getM_threadPool(self) -> Optional[QThreadPool]:
+    """
+    Reads Qt's data member 'QThreadPool *
+    Qt3DCore::QThreadPooler::m_threadPool'.
+    """
+    #  reads the data member QThreadPool *
+    #      Qt3DCore::QThreadPooler::m_threadPool
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore13QThreadPooler12m_threadPool',
+    )
+    from ..QtCore import QThreadPool
+    return QThreadPool._cuteAt(address)
+
+  @m_totalRunJobs.GET
+  def _getM_totalRunJobs(self) -> int:
+    """
+    Reads Qt's data member 'int Qt3DCore::QThreadPooler::m_totalRunJobs'.
+    """
+    #  reads the data member int Qt3DCore::QThreadPooler::m_totalRunJobs
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore13QThreadPooler14m_totalRunJobs',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -201,6 +253,52 @@ class QThreadPooler(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_taskCount.SET
+  def _setM_taskCount(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt
+    Qt3DCore::QThreadPooler::m_taskCount'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('m_taskCount', value, QAtomicInt)
+    #  writes the data member QAtomicInt Qt3DCore::QThreadPooler::m_taskCount
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore13QThreadPooler11m_taskCount',
+        self._valueOf(value),
+    )
+
+  @m_threadPool.SET
+  def _setM_threadPool(self, value: QThreadPool) -> None:
+    """
+    Writes Qt's data member 'QThreadPool *
+    Qt3DCore::QThreadPooler::m_threadPool'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QThreadPool
+    if not isinstance(value, (QThreadPool, NoneType)):
+      raise TypeException('m_threadPool', value, QThreadPool, NoneType)
+    #  writes the data member QThreadPool *
+    #      Qt3DCore::QThreadPooler::m_threadPool
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore13QThreadPooler12m_threadPool',
+        self._addressOf(value),
+    )
+
+  @m_totalRunJobs.SET
+  def _setM_totalRunJobs(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int Qt3DCore::QThreadPooler::m_totalRunJobs'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_totalRunJobs', value, int)
+    #  writes the data member int Qt3DCore::QThreadPooler::m_totalRunJobs
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore13QThreadPooler14m_totalRunJobs', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -295,6 +393,31 @@ class QThreadPooler(QObject):
         self._addressOf(task),
     )
 
+  @overload(QList[WAIT['Qt3DCore.RunnableInterface']])
+  def enqueueTasks(self, tasks: QList[Qt3DCore.RunnableInterface]) -> None:
+    """
+    Calls Qt's 'void Qt3DCore::QThreadPooler::enqueueTasks(const
+    QList<RunnableInterface *> &tasks)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qthreadpooler.html#enqueueTasks
+
+    Parameters
+    ----------
+
+    tasks : QList[Qt3DCore.RunnableInterface]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DCore::QThreadPooler::enqueueTasks(const
+    #      QList<RunnableInterface *> &tasks)
+    self.uglySide.call(
+        'ritual_ZN8Qt3DCore13QThreadPooler12enqueueTasksERK5QListIPNS_17Run'
+        'nableInterfaceEE',
+        self._valueOf(tasks),
+    )
+
   @overload(WAIT['Qt3DCore.RunnableInterface'])
   @overload(NoneType)
   def skipTask(self, task: Optional[Qt3DCore.RunnableInterface]) -> None:
@@ -373,20 +496,6 @@ class QThreadPooler(QObject):
     """
     #  void Qt3DCore::QThreadPooler::release()
     self.uglySide.call('ritual_ZN8Qt3DCore13QThreadPooler7releaseEv')
-
-  @staticmethod
-  def enqueueTasks(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DCore::QThreadPooler::enqueueTasks(const
-    QList<RunnableInterface *> &tasks)': names
-    'QList<Qt3DCore::RunnableInterface *>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.QThreadPooler.enqueueTasks' has no cute function yet. "
-        "Qt's 'void Qt3DCore::QThreadPooler::enqueueTasks(const "
-        "QList<RunnableInterface *> &tasks)': names "
-        "'QList<Qt3DCore::RunnableInterface *>', which has no cute class "
-        "yet.")
 
   @staticmethod
   def future(*__, **_) -> Never:

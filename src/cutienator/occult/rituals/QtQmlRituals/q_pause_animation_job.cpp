@@ -271,3 +271,27 @@ void ritual_own_ZNK18QPauseAnimationJob14debugAnimationE6QDebug(
 
 #endif  // QT_CONFIG(qml_animation)
 #endif  // QT_CONFIG(qml_animation)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_animation)
+#if QT_CONFIG(qml_animation)
+
+//  reads the data member int QPauseAnimationJob::m_duration
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QPauseAnimationJob10m_duration(QPauseAnimationJob *self) {
+  return self->m_duration;
+}
+
+//  writes the data member int QPauseAnimationJob::m_duration
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QPauseAnimationJob10m_duration(
+    QPauseAnimationJob *self,
+    int value) {
+  self->m_duration = value;
+}
+
+#endif  // QT_CONFIG(qml_animation)
+#endif  // QT_CONFIG(qml_animation)

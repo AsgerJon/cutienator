@@ -17,6 +17,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from . import QNonContiguousByteDevice
 
@@ -24,6 +26,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
 
   from . import QMetaObject
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QNonContiguousByteDeviceIoDeviceImpl(QNonContiguousByteDevice):
@@ -42,7 +48,11 @@ class QNonContiguousByteDeviceIoDeviceImpl(QNonContiguousByteDevice):
   ritual and that Python can call so far, 7 names in all: 'metaObject',
   'readPointer', 'advanceReadPointer', 'atEnd', 'reset', 'size', 'pos'. None
   can be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's
+  QNonContiguousByteDeviceIoDeviceImpl that Python can read are attributes, 8
+  in all: 'device', 'currentReadBuffer', 'currentReadBufferSize',
+  'currentReadBufferAmount', 'currentReadBufferPosition',
+  'totalAdvancements', 'eof', 'initialPosition'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,12 +114,128 @@ class QNonContiguousByteDeviceIoDeviceImpl(QNonContiguousByteDevice):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNonContiguousByteDeviceIoDeviceImpl, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  device = Field()
+  currentReadBuffer = Field()
+  currentReadBufferSize = Field()
+  currentReadBufferAmount = Field()
+  currentReadBufferPosition = Field()
+  totalAdvancements = Field()
+  eof = Field()
+  initialPosition = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @device.GET
+  def _getDevice(self) -> Optional[QIODevice]:
+    """
+    Reads Qt's data member 'QIODevice *
+    QNonContiguousByteDeviceIoDeviceImpl::device'.
+    """
+    #  reads the data member QIODevice *
+    #      QNonContiguousByteDeviceIoDeviceImpl::device
+    address = self.uglySide.call(
+        'ritual_get_36QNonContiguousByteDeviceIoDeviceImpl6device',
+    )
+    from . import QIODevice
+    return QIODevice._cuteAt(address)
+
+  @currentReadBuffer.GET
+  def _getCurrentReadBuffer(self) -> Optional[QByteArray]:
+    """
+    Reads Qt's data member 'QByteArray *
+    QNonContiguousByteDeviceIoDeviceImpl::currentReadBuffer'.
+    """
+    #  reads the data member QByteArray *
+    #      QNonContiguousByteDeviceIoDeviceImpl::currentReadBuffer
+    address = self.uglySide.call(
+        'ritual_get_36QNonContiguousByteDeviceIoDeviceImpl17currentReadBuff'
+        'er',
+    )
+    from . import QByteArray
+    return QByteArray._cuteAt(address)
+
+  @currentReadBufferSize.GET
+  def _getCurrentReadBufferSize(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QNonContiguousByteDeviceIoDeviceImpl::currentReadBufferSize'.
+    """
+    #  reads the data member qint64
+    #      QNonContiguousByteDeviceIoDeviceImpl::currentReadBufferSize
+    return self.uglySide.call(
+        'ritual_get_36QNonContiguousByteDeviceIoDeviceImpl21currentReadBuff'
+        'erSize',
+    )
+
+  @currentReadBufferAmount.GET
+  def _getCurrentReadBufferAmount(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QNonContiguousByteDeviceIoDeviceImpl::currentReadBufferAmount'.
+    """
+    #  reads the data member qint64
+    #      QNonContiguousByteDeviceIoDeviceImpl::currentReadBufferAmount
+    return self.uglySide.call(
+        'ritual_get_36QNonContiguousByteDeviceIoDeviceImpl23currentReadBuff'
+        'erAmount',
+    )
+
+  @currentReadBufferPosition.GET
+  def _getCurrentReadBufferPosition(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QNonContiguousByteDeviceIoDeviceImpl::currentReadBufferPosition'.
+    """
+    #  reads the data member qint64
+    #      QNonContiguousByteDeviceIoDeviceImpl::currentReadBufferPosition
+    return self.uglySide.call(
+        'ritual_get_36QNonContiguousByteDeviceIoDeviceImpl25currentReadBuff'
+        'erPosition',
+    )
+
+  @totalAdvancements.GET
+  def _getTotalAdvancements(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QNonContiguousByteDeviceIoDeviceImpl::totalAdvancements'.
+    """
+    #  reads the data member qint64
+    #      QNonContiguousByteDeviceIoDeviceImpl::totalAdvancements
+    return self.uglySide.call(
+        'ritual_get_36QNonContiguousByteDeviceIoDeviceImpl17totalAdvancemen'
+        'ts',
+    )
+
+  @eof.GET
+  def _getEof(self) -> bool:
+    """
+    Reads Qt's data member 'bool QNonContiguousByteDeviceIoDeviceImpl::eof'.
+    """
+    #  reads the data member bool QNonContiguousByteDeviceIoDeviceImpl::eof
+    return self.uglySide.call(
+        'ritual_get_36QNonContiguousByteDeviceIoDeviceImpl3eof',
+    )
+
+  @initialPosition.GET
+  def _getInitialPosition(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QNonContiguousByteDeviceIoDeviceImpl::initialPosition'.
+    """
+    #  reads the data member qint64
+    #      QNonContiguousByteDeviceIoDeviceImpl::initialPosition
+    return self.uglySide.call(
+        'ritual_get_36QNonContiguousByteDeviceIoDeviceImpl15initialPosition',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -176,6 +302,138 @@ class QNonContiguousByteDeviceIoDeviceImpl(QNonContiguousByteDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @device.SET
+  def _setDevice(self, value: QIODevice) -> None:
+    """
+    Writes Qt's data member 'QIODevice *
+    QNonContiguousByteDeviceIoDeviceImpl::device'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QIODevice
+    if not isinstance(value, (QIODevice, NoneType)):
+      raise TypeException('device', value, QIODevice, NoneType)
+    #  writes the data member QIODevice *
+    #      QNonContiguousByteDeviceIoDeviceImpl::device
+    self.uglySide.call(
+        'ritual_set_36QNonContiguousByteDeviceIoDeviceImpl6device',
+        self._addressOf(value),
+    )
+
+  @currentReadBuffer.SET
+  def _setCurrentReadBuffer(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray *
+    QNonContiguousByteDeviceIoDeviceImpl::currentReadBuffer'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QByteArray
+    if not isinstance(value, (QByteArray, NoneType)):
+      raise TypeException('currentReadBuffer', value, QByteArray, NoneType)
+    #  writes the data member QByteArray *
+    #      QNonContiguousByteDeviceIoDeviceImpl::currentReadBuffer
+    self.uglySide.call(
+        'ritual_set_36QNonContiguousByteDeviceIoDeviceImpl17currentReadBuff'
+        'er',
+        self._addressOf(value),
+    )
+
+  @currentReadBufferSize.SET
+  def _setCurrentReadBufferSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QNonContiguousByteDeviceIoDeviceImpl::currentReadBufferSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentReadBufferSize', value, int)
+    #  writes the data member qint64
+    #      QNonContiguousByteDeviceIoDeviceImpl::currentReadBufferSize
+    self.uglySide.call(
+        'ritual_set_36QNonContiguousByteDeviceIoDeviceImpl21currentReadBuff'
+        'erSize',
+        value,
+    )
+
+  @currentReadBufferAmount.SET
+  def _setCurrentReadBufferAmount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QNonContiguousByteDeviceIoDeviceImpl::currentReadBufferAmount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentReadBufferAmount', value, int)
+    #  writes the data member qint64
+    #      QNonContiguousByteDeviceIoDeviceImpl::currentReadBufferAmount
+    self.uglySide.call(
+        'ritual_set_36QNonContiguousByteDeviceIoDeviceImpl23currentReadBuff'
+        'erAmount',
+        value,
+    )
+
+  @currentReadBufferPosition.SET
+  def _setCurrentReadBufferPosition(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QNonContiguousByteDeviceIoDeviceImpl::currentReadBufferPosition'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentReadBufferPosition', value, int)
+    #  writes the data member qint64
+    #      QNonContiguousByteDeviceIoDeviceImpl::currentReadBufferPosition
+    self.uglySide.call(
+        'ritual_set_36QNonContiguousByteDeviceIoDeviceImpl25currentReadBuff'
+        'erPosition',
+        value,
+    )
+
+  @totalAdvancements.SET
+  def _setTotalAdvancements(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QNonContiguousByteDeviceIoDeviceImpl::totalAdvancements'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('totalAdvancements', value, int)
+    #  writes the data member qint64
+    #      QNonContiguousByteDeviceIoDeviceImpl::totalAdvancements
+    self.uglySide.call(
+        'ritual_set_36QNonContiguousByteDeviceIoDeviceImpl17totalAdvancemen'
+        'ts',
+        value,
+    )
+
+  @eof.SET
+  def _setEof(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QNonContiguousByteDeviceIoDeviceImpl::eof'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('eof', value, bool)
+    #  writes the data member bool QNonContiguousByteDeviceIoDeviceImpl::eof
+    self.uglySide.call(
+        'ritual_set_36QNonContiguousByteDeviceIoDeviceImpl3eof', value,
+    )
+
+  @initialPosition.SET
+  def _setInitialPosition(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QNonContiguousByteDeviceIoDeviceImpl::initialPosition'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('initialPosition', value, int)
+    #  writes the data member qint64
+    #      QNonContiguousByteDeviceIoDeviceImpl::initialPosition
+    self.uglySide.call(
+        'ritual_set_36QNonContiguousByteDeviceIoDeviceImpl15initialPosition',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

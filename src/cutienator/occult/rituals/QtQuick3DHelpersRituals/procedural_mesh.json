@@ -97,6 +97,50 @@
     "ritual_drop_ProceduralMesh__QList_unsigned_int": ["nothing", "address"],
     "ritual_drop_ProceduralMesh__QQmlListProperty_ProceduralMeshSubset": [
       "nothing", "address"
+    ],
+    "ritual_get_14ProceduralMesh17m_updateRequested": ["bool", "address"],
+    "ritual_set_14ProceduralMesh17m_updateRequested": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14ProceduralMesh15m_primitiveMode": ["int", "address"],
+    "ritual_set_14ProceduralMesh15m_primitiveMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14ProceduralMesh11m_positions": ["address", "address"],
+    "ritual_set_14ProceduralMesh11m_positions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14ProceduralMesh9m_indexes": ["address", "address"],
+    "ritual_set_14ProceduralMesh9m_indexes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14ProceduralMesh9m_normals": ["address", "address"],
+    "ritual_set_14ProceduralMesh9m_normals": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14ProceduralMesh10m_tangents": ["address", "address"],
+    "ritual_set_14ProceduralMesh10m_tangents": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14ProceduralMesh11m_binormals": ["address", "address"],
+    "ritual_set_14ProceduralMesh11m_binormals": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14ProceduralMesh6m_uv0s": ["address", "address"],
+    "ritual_set_14ProceduralMesh6m_uv0s": ["nothing", "address", "address"],
+    "ritual_get_14ProceduralMesh6m_uv1s": ["address", "address"],
+    "ritual_set_14ProceduralMesh6m_uv1s": ["nothing", "address", "address"],
+    "ritual_get_14ProceduralMesh8m_colors": ["address", "address"],
+    "ritual_set_14ProceduralMesh8m_colors": ["nothing", "address", "address"],
+    "ritual_get_14ProceduralMesh8m_joints": ["address", "address"],
+    "ritual_set_14ProceduralMesh8m_joints": ["nothing", "address", "address"],
+    "ritual_get_14ProceduralMesh9m_weights": ["address", "address"],
+    "ritual_set_14ProceduralMesh9m_weights": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14ProceduralMesh9m_subsets": ["address", "address"],
+    "ritual_set_14ProceduralMesh9m_subsets": [
+      "nothing", "address", "address"
     ]
   }
 }

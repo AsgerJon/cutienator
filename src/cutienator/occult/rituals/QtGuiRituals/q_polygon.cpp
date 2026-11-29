@@ -227,3 +227,13 @@ void ritual_ZN8QPolygon9putPointsEiiiiz(
     const int *points) {
   self->putPoints(index, nPoints, points);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPolygon::QPolygon(const QPolygon &other)
+extern "C" Q_DECL_EXPORT
+QPolygon *ritual_ZN8QPolygonC1ERKS_(const QPolygon *other) {
+  return new QPolygon(*other);
+}

@@ -15,17 +15,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtGui import QTextCursor
-from . import QAbstractScrollAreaPrivate
+from ..QtGui import QTextCursor, QTextOption
+from . import QAbstractScrollAreaPrivate, QPlainTextEdit
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QEvent, QPoint, QRectF
-  from . import QPlainTextEdit
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -59,7 +60,13 @@ class QPlainTextEditPrivate(QAbstractScrollAreaPrivate):
   'updateDefaultTextOption', 'setTopLine', 'setTopBlock', 'ensureVisible',
   'ensureCursorVisible', 'updateViewport', 'cursorPositionChanged',
   'placeHolderTextToBeShown'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QPlainTextEditPrivate that Python can
+  read are attributes, 17 in all: 'autoScrollDragPos', 'placeholderText',
+  'control', 'topLineFracture', 'pageUpDownLastCursorY', 'lineWrap',
+  'wordWrap', 'originalOffsetY', 'topLine', 'tabChangesFocus',
+  'showCursorOnInitialShow', 'backgroundVisible', 'centerOnScroll', 'inDrag',
+  'clickCausedFocus', 'pageUpDownLastCursorYIsValid', 'placeholderTextShown';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -115,12 +122,220 @@ class QPlainTextEditPrivate(QAbstractScrollAreaPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlainTextEditPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  autoScrollDragPos = Field()
+  placeholderText = Field()
+  control = Field()
+  topLineFracture = Field()
+  pageUpDownLastCursorY = Field()
+  lineWrap = Field()
+  wordWrap = Field()
+  originalOffsetY = Field()
+  topLine = Field()
+  tabChangesFocus = Field()
+  showCursorOnInitialShow = Field()
+  backgroundVisible = Field()
+  centerOnScroll = Field()
+  inDrag = Field()
+  clickCausedFocus = Field()
+  pageUpDownLastCursorYIsValid = Field()
+  placeholderTextShown = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @autoScrollDragPos.GET
+  def _getAutoScrollDragPos(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QPlainTextEditPrivate::autoScrollDragPos'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QPlainTextEditPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPoint QPlainTextEditPrivate::autoScrollDragPos
+    address = self.uglySide.call(
+        'ritual_get_21QPlainTextEditPrivate17autoScrollDragPos',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @placeholderText.GET
+  def _getPlaceholderText(self) -> str:
+    """
+    Reads Qt's data member 'QString QPlainTextEditPrivate::placeholderText'.
+    """
+    #  reads the data member QString QPlainTextEditPrivate::placeholderText
+    return self.uglySide.call(
+        'ritual_get_21QPlainTextEditPrivate15placeholderText',
+    )
+
+  @control.GET
+  def _getControl(self) -> Optional[QPlainTextEditControl]:
+    """
+    Reads Qt's data member 'QPlainTextEditControl *
+    QPlainTextEditPrivate::control'.
+    """
+    #  reads the data member QPlainTextEditControl *
+    #      QPlainTextEditPrivate::control
+    address = self.uglySide.call(
+        'ritual_get_21QPlainTextEditPrivate7control',
+    )
+    from . import QPlainTextEditControl
+    return QPlainTextEditControl._cuteAt(address)
+
+  @topLineFracture.GET
+  def _getTopLineFracture(self) -> float:
+    """
+    Reads Qt's data member 'qreal QPlainTextEditPrivate::topLineFracture'.
+    """
+    #  reads the data member qreal QPlainTextEditPrivate::topLineFracture
+    return self.uglySide.call(
+        'ritual_get_21QPlainTextEditPrivate15topLineFracture',
+    )
+
+  @pageUpDownLastCursorY.GET
+  def _getPageUpDownLastCursorY(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QPlainTextEditPrivate::pageUpDownLastCursorY'.
+    """
+    #  reads the data member qreal
+    #      QPlainTextEditPrivate::pageUpDownLastCursorY
+    return self.uglySide.call(
+        'ritual_get_21QPlainTextEditPrivate21pageUpDownLastCursorY',
+    )
+
+  @lineWrap.GET
+  def _getLineWrap(self) -> QPlainTextEdit.LineWrapMode:
+    """
+    Reads Qt's data member 'QPlainTextEdit::LineWrapMode
+    QPlainTextEditPrivate::lineWrap'.
+    """
+    #  reads the data member QPlainTextEdit::LineWrapMode
+    #      QPlainTextEditPrivate::lineWrap
+    return QPlainTextEdit.LineWrapMode(self.uglySide.call(
+        'ritual_get_21QPlainTextEditPrivate8lineWrap',
+    ))
+
+  @wordWrap.GET
+  def _getWordWrap(self) -> QTextOption.WrapMode:
+    """
+    Reads Qt's data member 'QTextOption::WrapMode
+    QPlainTextEditPrivate::wordWrap'.
+    """
+    #  reads the data member QTextOption::WrapMode
+    #      QPlainTextEditPrivate::wordWrap
+    return QTextOption.WrapMode(self.uglySide.call(
+        'ritual_get_21QPlainTextEditPrivate8wordWrap',
+    ))
+
+  @originalOffsetY.GET
+  def _getOriginalOffsetY(self) -> int:
+    """
+    Reads Qt's data member 'int QPlainTextEditPrivate::originalOffsetY'.
+    """
+    #  reads the data member int QPlainTextEditPrivate::originalOffsetY
+    return self.uglySide.call(
+        'ritual_get_21QPlainTextEditPrivate15originalOffsetY',
+    )
+
+  @topLine.GET
+  def _getTopLine(self) -> int:
+    """
+    Reads Qt's data member 'int QPlainTextEditPrivate::topLine'.
+    """
+    #  reads the data member int QPlainTextEditPrivate::topLine
+    return self.uglySide.call('ritual_get_21QPlainTextEditPrivate7topLine')
+
+  @tabChangesFocus.GET
+  def _getTabChangesFocus(self) -> int:
+    """
+    Reads Qt's data member 'uint QPlainTextEditPrivate::tabChangesFocus'.
+    """
+    #  reads the data member uint QPlainTextEditPrivate::tabChangesFocus
+    return self.uglySide.call(
+        'ritual_get_21QPlainTextEditPrivate15tabChangesFocus',
+    )
+
+  @showCursorOnInitialShow.GET
+  def _getShowCursorOnInitialShow(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QPlainTextEditPrivate::showCursorOnInitialShow'.
+    """
+    #  reads the data member uint
+    #      QPlainTextEditPrivate::showCursorOnInitialShow
+    return self.uglySide.call(
+        'ritual_get_21QPlainTextEditPrivate23showCursorOnInitialShow',
+    )
+
+  @backgroundVisible.GET
+  def _getBackgroundVisible(self) -> int:
+    """
+    Reads Qt's data member 'uint QPlainTextEditPrivate::backgroundVisible'.
+    """
+    #  reads the data member uint QPlainTextEditPrivate::backgroundVisible
+    return self.uglySide.call(
+        'ritual_get_21QPlainTextEditPrivate17backgroundVisible',
+    )
+
+  @centerOnScroll.GET
+  def _getCenterOnScroll(self) -> int:
+    """
+    Reads Qt's data member 'uint QPlainTextEditPrivate::centerOnScroll'.
+    """
+    #  reads the data member uint QPlainTextEditPrivate::centerOnScroll
+    return self.uglySide.call(
+        'ritual_get_21QPlainTextEditPrivate14centerOnScroll',
+    )
+
+  @inDrag.GET
+  def _getInDrag(self) -> int:
+    """
+    Reads Qt's data member 'uint QPlainTextEditPrivate::inDrag'.
+    """
+    #  reads the data member uint QPlainTextEditPrivate::inDrag
+    return self.uglySide.call('ritual_get_21QPlainTextEditPrivate6inDrag')
+
+  @clickCausedFocus.GET
+  def _getClickCausedFocus(self) -> int:
+    """
+    Reads Qt's data member 'uint QPlainTextEditPrivate::clickCausedFocus'.
+    """
+    #  reads the data member uint QPlainTextEditPrivate::clickCausedFocus
+    return self.uglySide.call(
+        'ritual_get_21QPlainTextEditPrivate16clickCausedFocus',
+    )
+
+  @pageUpDownLastCursorYIsValid.GET
+  def _getPageUpDownLastCursorYIsValid(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QPlainTextEditPrivate::pageUpDownLastCursorYIsValid'.
+    """
+    #  reads the data member uint
+    #      QPlainTextEditPrivate::pageUpDownLastCursorYIsValid
+    return self.uglySide.call(
+        'ritual_get_21QPlainTextEditPrivate28pageUpDownLastCursorYIsValid',
+    )
+
+  @placeholderTextShown.GET
+  def _getPlaceholderTextShown(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QPlainTextEditPrivate::placeholderTextShown'.
+    """
+    #  reads the data member uint QPlainTextEditPrivate::placeholderTextShown
+    return self.uglySide.call(
+        'ritual_get_21QPlainTextEditPrivate20placeholderTextShown',
+    )
 
   @overload(QPoint)
   def mapToContents(self, point: QPoint) -> QPoint:
@@ -218,6 +433,242 @@ class QPlainTextEditPrivate(QAbstractScrollAreaPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @autoScrollDragPos.SET
+  def _setAutoScrollDragPos(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    QPlainTextEditPrivate::autoScrollDragPos'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('autoScrollDragPos', value, QPoint)
+    #  writes the data member QPoint QPlainTextEditPrivate::autoScrollDragPos
+    self.uglySide.call(
+        'ritual_set_21QPlainTextEditPrivate17autoScrollDragPos',
+        self._valueOf(value),
+    )
+
+  @placeholderText.SET
+  def _setPlaceholderText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QPlainTextEditPrivate::placeholderText'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('placeholderText', value, str)
+    #  writes the data member QString QPlainTextEditPrivate::placeholderText
+    self.uglySide.call(
+        'ritual_set_21QPlainTextEditPrivate15placeholderText', value,
+    )
+
+  @control.SET
+  def _setControl(self, value: QPlainTextEditControl) -> None:
+    """
+    Writes Qt's data member 'QPlainTextEditControl *
+    QPlainTextEditPrivate::control'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QPlainTextEditControl
+    if not isinstance(value, (QPlainTextEditControl, NoneType)):
+      raise TypeException('control', value, QPlainTextEditControl, NoneType)
+    #  writes the data member QPlainTextEditControl *
+    #      QPlainTextEditPrivate::control
+    self.uglySide.call(
+        'ritual_set_21QPlainTextEditPrivate7control', self._addressOf(value),
+    )
+
+  @topLineFracture.SET
+  def _setTopLineFracture(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QPlainTextEditPrivate::topLineFracture'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('topLineFracture', value, int, float)
+    #  writes the data member qreal QPlainTextEditPrivate::topLineFracture
+    self.uglySide.call(
+        'ritual_set_21QPlainTextEditPrivate15topLineFracture', value,
+    )
+
+  @pageUpDownLastCursorY.SET
+  def _setPageUpDownLastCursorY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QPlainTextEditPrivate::pageUpDownLastCursorY'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('pageUpDownLastCursorY', value, int, float)
+    #  writes the data member qreal
+    #      QPlainTextEditPrivate::pageUpDownLastCursorY
+    self.uglySide.call(
+        'ritual_set_21QPlainTextEditPrivate21pageUpDownLastCursorY', value,
+    )
+
+  @lineWrap.SET
+  def _setLineWrap(self, value: QPlainTextEdit.LineWrapMode) -> None:
+    """
+    Writes Qt's data member 'QPlainTextEdit::LineWrapMode
+    QPlainTextEditPrivate::lineWrap'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QPlainTextEdit.LineWrapMode):
+      raise TypeException('lineWrap', value, QPlainTextEdit.LineWrapMode)
+    #  writes the data member QPlainTextEdit::LineWrapMode
+    #      QPlainTextEditPrivate::lineWrap
+    self.uglySide.call(
+        'ritual_set_21QPlainTextEditPrivate8lineWrap', value.value,
+    )
+
+  @wordWrap.SET
+  def _setWordWrap(self, value: QTextOption.WrapMode) -> None:
+    """
+    Writes Qt's data member 'QTextOption::WrapMode
+    QPlainTextEditPrivate::wordWrap'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QTextOption.WrapMode):
+      raise TypeException('wordWrap', value, QTextOption.WrapMode)
+    #  writes the data member QTextOption::WrapMode
+    #      QPlainTextEditPrivate::wordWrap
+    self.uglySide.call(
+        'ritual_set_21QPlainTextEditPrivate8wordWrap', value.value,
+    )
+
+  @originalOffsetY.SET
+  def _setOriginalOffsetY(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPlainTextEditPrivate::originalOffsetY'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('originalOffsetY', value, int)
+    #  writes the data member int QPlainTextEditPrivate::originalOffsetY
+    self.uglySide.call(
+        'ritual_set_21QPlainTextEditPrivate15originalOffsetY', value,
+    )
+
+  @topLine.SET
+  def _setTopLine(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPlainTextEditPrivate::topLine'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('topLine', value, int)
+    #  writes the data member int QPlainTextEditPrivate::topLine
+    self.uglySide.call('ritual_set_21QPlainTextEditPrivate7topLine', value)
+
+  @tabChangesFocus.SET
+  def _setTabChangesFocus(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QPlainTextEditPrivate::tabChangesFocus'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('tabChangesFocus', value, int)
+    #  writes the data member uint QPlainTextEditPrivate::tabChangesFocus
+    self.uglySide.call(
+        'ritual_set_21QPlainTextEditPrivate15tabChangesFocus', value,
+    )
+
+  @showCursorOnInitialShow.SET
+  def _setShowCursorOnInitialShow(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QPlainTextEditPrivate::showCursorOnInitialShow'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('showCursorOnInitialShow', value, int)
+    #  writes the data member uint
+    #      QPlainTextEditPrivate::showCursorOnInitialShow
+    self.uglySide.call(
+        'ritual_set_21QPlainTextEditPrivate23showCursorOnInitialShow', value,
+    )
+
+  @backgroundVisible.SET
+  def _setBackgroundVisible(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QPlainTextEditPrivate::backgroundVisible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('backgroundVisible', value, int)
+    #  writes the data member uint QPlainTextEditPrivate::backgroundVisible
+    self.uglySide.call(
+        'ritual_set_21QPlainTextEditPrivate17backgroundVisible', value,
+    )
+
+  @centerOnScroll.SET
+  def _setCenterOnScroll(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QPlainTextEditPrivate::centerOnScroll'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('centerOnScroll', value, int)
+    #  writes the data member uint QPlainTextEditPrivate::centerOnScroll
+    self.uglySide.call(
+        'ritual_set_21QPlainTextEditPrivate14centerOnScroll', value,
+    )
+
+  @inDrag.SET
+  def _setInDrag(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QPlainTextEditPrivate::inDrag'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('inDrag', value, int)
+    #  writes the data member uint QPlainTextEditPrivate::inDrag
+    self.uglySide.call('ritual_set_21QPlainTextEditPrivate6inDrag', value)
+
+  @clickCausedFocus.SET
+  def _setClickCausedFocus(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QPlainTextEditPrivate::clickCausedFocus'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('clickCausedFocus', value, int)
+    #  writes the data member uint QPlainTextEditPrivate::clickCausedFocus
+    self.uglySide.call(
+        'ritual_set_21QPlainTextEditPrivate16clickCausedFocus', value,
+    )
+
+  @pageUpDownLastCursorYIsValid.SET
+  def _setPageUpDownLastCursorYIsValid(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QPlainTextEditPrivate::pageUpDownLastCursorYIsValid'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pageUpDownLastCursorYIsValid', value, int)
+    #  writes the data member uint
+    #      QPlainTextEditPrivate::pageUpDownLastCursorYIsValid
+    self.uglySide.call(
+        'ritual_set_21QPlainTextEditPrivate28pageUpDownLastCursorYIsValid',
+        value,
+    )
+
+  @placeholderTextShown.SET
+  def _setPlaceholderTextShown(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QPlainTextEditPrivate::placeholderTextShown'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('placeholderTextShown', value, int)
+    #  writes the data member uint
+    #      QPlainTextEditPrivate::placeholderTextShown
+    self.uglySide.call(
+        'ritual_set_21QPlainTextEditPrivate20placeholderTextShown', value,
+    )
 
   @overload(int)
   @overload(int, int)
@@ -339,7 +790,6 @@ class QPlainTextEditPrivate(QAbstractScrollAreaPrivate):
     """
     #  QPlainTextEdit *QPlainTextEditPrivate::q_func()
     address = self.uglySide.call('ritual_ZN21QPlainTextEditPrivate6q_funcEv')
-    from . import QPlainTextEdit
     return QPlainTextEdit._cuteAt(address)
 
   @overload(QRectF)

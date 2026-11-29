@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QHash
+from ..QtCore import Qt, QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -54,7 +56,10 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
   'setData', 'roleNames', 'flags', 'columnCountChanged', 'rowsChanged',
   'classBegin', 'componentComplete', 'firstRow', 'setInitialRows',
   'dataPrivate', 'setDataPrivate', 'fetchColumnMetadata', 'validateRowType',
-  'jsTypeName'. It can be made from Python, in 1 way; see '__init__'.
+  'jsTypeName'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQmlAbstractColumnModel that Python can read are
+  attributes, 4 in all: 'mColumns', 'mComponentCompleted', 'mColumnCount',
+  'mRoleNames'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -274,12 +279,75 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlAbstractColumnModel, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  mColumns = Field()
+  mComponentCompleted = Field()
+  mColumnCount = Field()
+  mRoleNames = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mColumns.GET
+  def _getMColumns(self) -> QList[QQmlTableModelColumn]:
+    """
+    Reads Qt's data member 'QList<QQmlTableModelColumn *>
+    QQmlAbstractColumnModel::mColumns' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlAbstractColumnModel. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQmlTableModelColumn *>
+    #      QQmlAbstractColumnModel::mColumns
+    address = self.uglySide.call(
+        'ritual_get_23QQmlAbstractColumnModel8mColumns',
+    )
+    from . import QQmlTableModelColumn
+    return QList[QQmlTableModelColumn]._cuteInside(address, self)
+
+  @mComponentCompleted.GET
+  def _getMComponentCompleted(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQmlAbstractColumnModel::mComponentCompleted'.
+    """
+    #  reads the data member bool
+    #      QQmlAbstractColumnModel::mComponentCompleted
+    return self.uglySide.call(
+        'ritual_get_23QQmlAbstractColumnModel19mComponentCompleted',
+    )
+
+  @mColumnCount.GET
+  def _getMColumnCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlAbstractColumnModel::mColumnCount'.
+    """
+    #  reads the data member int QQmlAbstractColumnModel::mColumnCount
+    return self.uglySide.call(
+        'ritual_get_23QQmlAbstractColumnModel12mColumnCount',
+    )
+
+  @mRoleNames.GET
+  def _getMRoleNames(self) -> QHash[int, QByteArray]:
+    """
+    Reads Qt's data member 'QHash<int, QByteArray>
+    QQmlAbstractColumnModel::mRoleNames' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlAbstractColumnModel. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<int, QByteArray>
+    #      QQmlAbstractColumnModel::mRoleNames
+    address = self.uglySide.call(
+        'ritual_get_23QQmlAbstractColumnModel10mRoleNames',
+    )
+    from ..QtCore import QByteArray
+    return QHash[int, QByteArray]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -512,6 +580,72 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mColumns.SET
+  def _setMColumns(self, value: QList[QQmlTableModelColumn]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlTableModelColumn *>
+    QQmlAbstractColumnModel::mColumns'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlTableModelColumn
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlTableModelColumn](value)
+    if not isinstance(value, QList[QQmlTableModelColumn]):
+      raise TypeException('mColumns', value, QList[QQmlTableModelColumn])
+    #  writes the data member QList<QQmlTableModelColumn *>
+    #      QQmlAbstractColumnModel::mColumns
+    self.uglySide.call(
+        'ritual_set_23QQmlAbstractColumnModel8mColumns',
+        self._valueOf(value),
+    )
+
+  @mComponentCompleted.SET
+  def _setMComponentCompleted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlAbstractColumnModel::mComponentCompleted'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('mComponentCompleted', value, bool)
+    #  writes the data member bool
+    #      QQmlAbstractColumnModel::mComponentCompleted
+    self.uglySide.call(
+        'ritual_set_23QQmlAbstractColumnModel19mComponentCompleted', value,
+    )
+
+  @mColumnCount.SET
+  def _setMColumnCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlAbstractColumnModel::mColumnCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('mColumnCount', value, int)
+    #  writes the data member int QQmlAbstractColumnModel::mColumnCount
+    self.uglySide.call(
+        'ritual_set_23QQmlAbstractColumnModel12mColumnCount', value,
+    )
+
+  @mRoleNames.SET
+  def _setMRoleNames(self, value: QHash[int, QByteArray]) -> None:
+    """
+    Writes Qt's data member 'QHash<int, QByteArray>
+    QQmlAbstractColumnModel::mRoleNames'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QHash[int, QByteArray](value)
+    if not isinstance(value, QHash[int, QByteArray]):
+      raise TypeException('mRoleNames', value, QHash[int, QByteArray])
+    #  writes the data member QHash<int, QByteArray>
+    #      QQmlAbstractColumnModel::mRoleNames
+    self.uglySide.call(
+        'ritual_set_23QQmlAbstractColumnModel10mRoleNames',
+        self._valueOf(value),
+    )
 
   @overload(QModelIndex, QVariant, str)
   def setData(self, index: QModelIndex, value: QVariant, role: str) -> bool:

@@ -220,3 +220,24 @@ QByteArrayView *ritual_ZN26QMessageAuthenticationCode8hashIntoE5QSpanISt4byteLm1
           *key,
           method));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QMessageAuthenticationCodePrivate *
+//      QMessageAuthenticationCode::d
+extern "C" Q_DECL_EXPORT
+QMessageAuthenticationCodePrivate *ritual_get_26QMessageAuthenticationCode1d(
+    QMessageAuthenticationCode *self) {
+  return self->d;
+}
+
+//  writes the data member QMessageAuthenticationCodePrivate *
+//      QMessageAuthenticationCode::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QMessageAuthenticationCode1d(
+    QMessageAuthenticationCode *self,
+    QMessageAuthenticationCodePrivate *value) {
+  self->d = value;
+}

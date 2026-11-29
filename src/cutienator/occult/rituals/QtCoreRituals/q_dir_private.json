@@ -21,6 +21,16 @@
     "ritual_ZN11QDirPrivate12splitFiltersERK7QString5QChar": [
       "address", "text", "address"
     ],
-    "ritual_ZN11QDirPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN11QDirPrivateD1Ev": ["nothing", "address"],
+    "ritual_get_11QDirPrivate11nameFilters": ["address", "address"],
+    "ritual_set_11QDirPrivate11nameFilters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QDirPrivate4sort": ["int", "address"],
+    "ritual_set_11QDirPrivate4sort": ["nothing", "address", "int"],
+    "ritual_get_11QDirPrivate7filters": ["int", "address"],
+    "ritual_set_11QDirPrivate7filters": ["nothing", "address", "int"],
+    "ritual_get_11QDirPrivate8dirEntry": ["address", "address"],
+    "ritual_set_11QDirPrivate8dirEntry": ["nothing", "address", "address"]
   }
 }

@@ -15,10 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QCanvasBrush, QCanvasBrushPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -47,7 +51,10 @@ class QCanvasGradientBrushPrivate(QCanvasBrushPrivate):
   Every function of Qt's QCanvasGradientBrushPrivate that has a ritual and
   that Python can call so far, 3 names in all: 'equals',
   'generateGradientKey', 'get'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QCanvasGradientBrushPrivate that
+  Python can read are attributes, 7 in all: 'gradientStops', 'data',
+  'imageId', 'imageY', 'paint', 'dirty', 'textureId'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -116,7 +123,7 @@ class QCanvasGradientBrushPrivate(QCanvasBrushPrivate):
     -----------
 
     No function of Qt's QCanvasGradientBrushPrivate::QCanvasGradientData yet.
-    It can be made from Python, in 1 way; see '__init__'.
+    It can be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -185,6 +192,19 @@ class QCanvasGradientBrushPrivate(QCanvasBrushPrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> QCanvasGradientData:
+      """
+      Gives a new QCanvasGradientBrushPrivate::QCanvasGradientData made by
+      Qt's copy constructor: a C++
+      QCanvasGradientBrushPrivate::QCanvasGradientData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QCanvasGradientBrushPrivate.QCanvasGradientData(self)
+
+    def __deepcopy__(self, memo: dict) -> QCanvasGradientData:
+      """As '__copy__': C++ copies a QCanvasGradientBrushPrivate::QCanvasGradientData whole."""
+      return QCanvasGradientBrushPrivate.QCanvasGradientData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -205,6 +225,38 @@ class QCanvasGradientBrushPrivate(QCanvasBrushPrivate):
           QCanvasGradientBrushPrivate.QCanvasGradientData, lambda: Rituals.call(
               'ritual_ZN27QCanvasGradientBrushPrivate19QCanvasGradientDataC'
               '1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QCanvasGradientBrushPrivate.QCanvasGradientData,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QCanvasGradientBrushPrivate::QCanvasGradientData::QCanvasGradientData(
+      const QCanvasGradientBrushPrivate::QCanvasGradientData &other)', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qcanvasgradientbrushprivate-qcanvasgradientdata.html
+
+      Parameters
+      ----------
+
+      other : QCanvasGradientBrushPrivate.QCanvasGradientData
+        Passed on as a value: Qt reads the C++
+        QCanvasGradientBrushPrivate::QCanvasGradientData, which stays
+        Python's own.
+      """
+      #  QCanvasGradientBrushPrivate::QCanvasGradientData::
+      #      QCanvasGradientData(const
+      #      QCanvasGradientBrushPrivate::QCanvasGradientData &other)
+      self._noteCreation(
+          QCanvasGradientBrushPrivate.QCanvasGradientData, lambda: Rituals.call(
+              'ritual_ZN27QCanvasGradientBrushPrivate19QCanvasGradientDataC'
+              '1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -290,12 +342,111 @@ class QCanvasGradientBrushPrivate(QCanvasBrushPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCanvasGradientBrushPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  gradientStops = Field()
+  data = Field()
+  imageId = Field()
+  imageY = Field()
+  paint = Field()
+  dirty = Field()
+  textureId = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @gradientStops.GET
+  def _getGradientStops(self) -> QList[QCanvasGradientStop]:
+    """
+    Reads Qt's data member 'QCanvasGradientStops
+    QCanvasGradientBrushPrivate::gradientStops' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QCanvasGradientBrushPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QCanvasGradientStops
+    #      QCanvasGradientBrushPrivate::gradientStops
+    address = self.uglySide.call(
+        'ritual_get_27QCanvasGradientBrushPrivate13gradientStops',
+    )
+    from . import QCanvasGradientStop
+    return QList[QCanvasGradientStop]._cuteInside(address, self)
+
+  @data.GET
+  def _getData(self) -> QCanvasGradientData:
+    """
+    Reads Qt's data member 'QCanvasGradientBrushPrivate::QCanvasGradientData
+    QCanvasGradientBrushPrivate::data' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QCanvasGradientBrushPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QCanvasGradientData
+    #      QCanvasGradientBrushPrivate::data
+    address = self.uglySide.call(
+        'ritual_get_27QCanvasGradientBrushPrivate4data',
+    )
+    return QCanvasGradientBrushPrivate.QCanvasGradientData._cuteInside(address, self)
+
+  @imageId.GET
+  def _getImageId(self) -> int:
+    """
+    Reads Qt's data member 'int QCanvasGradientBrushPrivate::imageId'.
+    """
+    #  reads the data member int QCanvasGradientBrushPrivate::imageId
+    return self.uglySide.call(
+        'ritual_get_27QCanvasGradientBrushPrivate7imageId',
+    )
+
+  @imageY.GET
+  def _getImageY(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCanvasGradientBrushPrivate::imageY'.
+    """
+    #  reads the data member qreal QCanvasGradientBrushPrivate::imageY
+    return self.uglySide.call(
+        'ritual_get_27QCanvasGradientBrushPrivate6imageY',
+    )
+
+  @paint.GET
+  def _getPaint(self) -> QCPaint:
+    """
+    Reads Qt's data member 'QCPaint QCanvasGradientBrushPrivate::paint' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QCanvasGradientBrushPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QCPaint QCanvasGradientBrushPrivate::paint
+    address = self.uglySide.call(
+        'ritual_get_27QCanvasGradientBrushPrivate5paint',
+    )
+    from . import QCPaint
+    return QCPaint._cuteInside(address, self)
+
+  @dirty.GET
+  def _getDirty(self) -> DirtyFlags:
+    """
+    Reads Qt's data member 'QCanvasGradientBrushPrivate::DirtyFlags
+    QCanvasGradientBrushPrivate::dirty'.
+    """
+    #  reads the data member DirtyFlags QCanvasGradientBrushPrivate::dirty
+    return QCanvasGradientBrushPrivate.DirtyFlags(self.uglySide.call(
+        'ritual_get_27QCanvasGradientBrushPrivate5dirty',
+    ))
+
+  @textureId.GET
+  def _getTextureId(self) -> int:
+    """
+    Reads Qt's data member 'int QCanvasGradientBrushPrivate::textureId'.
+    """
+    #  reads the data member int QCanvasGradientBrushPrivate::textureId
+    return self.uglySide.call(
+        'ritual_get_27QCanvasGradientBrushPrivate9textureId',
+    )
 
   @overload(QCanvasBrushPrivate)
   def equals(self, other: QCanvasBrushPrivate) -> bool:
@@ -337,6 +488,111 @@ class QCanvasGradientBrushPrivate(QCanvasBrushPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @gradientStops.SET
+  def _setGradientStops(self, value: QList[QCanvasGradientStop]) -> None:
+    """
+    Writes Qt's data member 'QCanvasGradientStops
+    QCanvasGradientBrushPrivate::gradientStops'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QCanvasGradientStop
+    if isinstance(value, (list, tuple)):
+      value = QList[QCanvasGradientStop](value)
+    if not isinstance(value, QList[QCanvasGradientStop]):
+      raise TypeException('gradientStops', value, QList[QCanvasGradientStop])
+    #  writes the data member QCanvasGradientStops
+    #      QCanvasGradientBrushPrivate::gradientStops
+    self.uglySide.call(
+        'ritual_set_27QCanvasGradientBrushPrivate13gradientStops',
+        self._valueOf(value),
+    )
+
+  @data.SET
+  def _setData(self, value: QCanvasGradientData) -> None:
+    """
+    Writes Qt's data member 'QCanvasGradientBrushPrivate::QCanvasGradientData
+    QCanvasGradientBrushPrivate::data'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QCanvasGradientBrushPrivate.QCanvasGradientData):
+      raise TypeException(
+          'data', value, QCanvasGradientBrushPrivate.QCanvasGradientData)
+    #  writes the data member QCanvasGradientData
+    #      QCanvasGradientBrushPrivate::data
+    self.uglySide.call(
+        'ritual_set_27QCanvasGradientBrushPrivate4data',
+        self._valueOf(value),
+    )
+
+  @imageId.SET
+  def _setImageId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCanvasGradientBrushPrivate::imageId'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('imageId', value, int)
+    #  writes the data member int QCanvasGradientBrushPrivate::imageId
+    self.uglySide.call(
+        'ritual_set_27QCanvasGradientBrushPrivate7imageId', value,
+    )
+
+  @imageY.SET
+  def _setImageY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCanvasGradientBrushPrivate::imageY'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('imageY', value, int, float)
+    #  writes the data member qreal QCanvasGradientBrushPrivate::imageY
+    self.uglySide.call(
+        'ritual_set_27QCanvasGradientBrushPrivate6imageY', value,
+    )
+
+  @paint.SET
+  def _setPaint(self, value: QCPaint) -> None:
+    """
+    Writes Qt's data member 'QCPaint QCanvasGradientBrushPrivate::paint'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QCPaint
+    if not isinstance(value, QCPaint):
+      raise TypeException('paint', value, QCPaint)
+    #  writes the data member QCPaint QCanvasGradientBrushPrivate::paint
+    self.uglySide.call(
+        'ritual_set_27QCanvasGradientBrushPrivate5paint',
+        self._valueOf(value),
+    )
+
+  @dirty.SET
+  def _setDirty(self, value: DirtyFlags) -> None:
+    """
+    Writes Qt's data member 'QCanvasGradientBrushPrivate::DirtyFlags
+    QCanvasGradientBrushPrivate::dirty'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QCanvasGradientBrushPrivate.DirtyFlags):
+      raise TypeException(
+          'dirty', value, QCanvasGradientBrushPrivate.DirtyFlags)
+    #  writes the data member DirtyFlags QCanvasGradientBrushPrivate::dirty
+    self.uglySide.call(
+        'ritual_set_27QCanvasGradientBrushPrivate5dirty', value.value,
+    )
+
+  @textureId.SET
+  def _setTextureId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCanvasGradientBrushPrivate::textureId'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('textureId', value, int)
+    #  writes the data member int QCanvasGradientBrushPrivate::textureId
+    self.uglySide.call(
+        'ritual_set_27QCanvasGradientBrushPrivate9textureId', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

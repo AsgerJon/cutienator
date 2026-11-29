@@ -472,3 +472,38 @@ bool ritual_own_ZNK29QGraphicsGridLayoutEngineItem7isEmptyEv(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  QGraphicsGridLayoutEngineItem::QGraphicsGridLayoutEngineItem(const
+//      QGraphicsGridLayoutEngineItem &other)
+extern "C" Q_DECL_EXPORT
+QGraphicsGridLayoutEngineItem *ritual_ZN29QGraphicsGridLayoutEngineItemC1ERKS_(
+    const QGraphicsGridLayoutEngineItem *other) {
+  return new CuteQGraphicsGridLayoutEngineItem(*other);
+}
+
+//  reads the data member QGraphicsLayoutItem *
+//      QGraphicsGridLayoutEngineItem::q_layoutItem
+extern "C" Q_DECL_EXPORT
+QGraphicsLayoutItem *ritual_get_29QGraphicsGridLayoutEngineItem12q_layoutItem(
+    QGraphicsGridLayoutEngineItem *self) {
+  return self->q_layoutItem;
+}
+
+//  writes the data member QGraphicsLayoutItem *
+//      QGraphicsGridLayoutEngineItem::q_layoutItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QGraphicsGridLayoutEngineItem12q_layoutItem(
+    QGraphicsGridLayoutEngineItem *self,
+    QGraphicsLayoutItem *value) {
+  self->q_layoutItem = value;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

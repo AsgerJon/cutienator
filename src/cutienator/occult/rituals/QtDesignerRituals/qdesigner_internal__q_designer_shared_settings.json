@@ -109,6 +109,15 @@
     ],
     "ritual_drop_qdesigner_internal_QDesignerSharedSettings__qdesigner_internal_QDesignerSharedSettings_DeviceProfileList": [
       "nothing", "address"
+    ],
+    "ritual_ZN18qdesigner_internal23QDesignerSharedSettingsC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal23QDesignerSharedSettings10m_settings": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal23QDesignerSharedSettings10m_settings": [
+      "nothing", "address", "address"
     ]
   }
 }

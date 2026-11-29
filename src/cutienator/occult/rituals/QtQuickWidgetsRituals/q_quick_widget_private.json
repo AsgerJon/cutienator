@@ -62,6 +62,106 @@
     "ritual_own_ZNK19QQuickWidgetPrivate7textureEv": ["address", "address"],
     "ritual_own_ZN19QQuickWidgetPrivate16textureListFlagsEv": [
       "int", "address"
+    ],
+    "ritual_get_19QQuickWidgetPrivate6source": ["address", "address"],
+    "ritual_set_19QQuickWidgetPrivate6source": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWidgetPrivate9component": ["address", "address"],
+    "ritual_set_19QQuickWidgetPrivate9component": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWidgetPrivate15offscreenWindow": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickWidgetPrivate15offscreenWindow": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWidgetPrivate13renderControl": ["address", "address"],
+    "ritual_set_19QQuickWidgetPrivate13renderControl": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWidgetPrivate3rhi": ["address", "address"],
+    "ritual_set_19QQuickWidgetPrivate3rhi": ["nothing", "address", "address"],
+    "ritual_get_19QQuickWidgetPrivate13outputTexture": ["address", "address"],
+    "ritual_set_19QQuickWidgetPrivate13outputTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWidgetPrivate12depthStencil": ["address", "address"],
+    "ritual_set_19QQuickWidgetPrivate12depthStencil": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWidgetPrivate10msaaBuffer": ["address", "address"],
+    "ritual_set_19QQuickWidgetPrivate10msaaBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWidgetPrivate2rt": ["address", "address"],
+    "ritual_set_19QQuickWidgetPrivate2rt": ["nothing", "address", "address"],
+    "ritual_get_19QQuickWidgetPrivate4rtRp": ["address", "address"],
+    "ritual_set_19QQuickWidgetPrivate4rtRp": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWidgetPrivate10resizeMode": ["int", "address"],
+    "ritual_set_19QQuickWidgetPrivate10resizeMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QQuickWidgetPrivate11initialSize": ["address", "address"],
+    "ritual_set_19QQuickWidgetPrivate11initialSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWidgetPrivate10frameTimer": ["address", "address"],
+    "ritual_set_19QQuickWidgetPrivate10frameTimer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWidgetPrivate12eventPending": ["bool", "address"],
+    "ritual_set_19QQuickWidgetPrivate12eventPending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickWidgetPrivate13updatePending": ["bool", "address"],
+    "ritual_set_19QQuickWidgetPrivate13updatePending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickWidgetPrivate10fakeHidden": ["bool", "address"],
+    "ritual_set_19QQuickWidgetPrivate10fakeHidden": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickWidgetPrivate16requestedSamples": ["int", "address"],
+    "ritual_set_19QQuickWidgetPrivate16requestedSamples": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QQuickWidgetPrivate19useSoftwareRenderer": [
+      "bool", "address"
+    ],
+    "ritual_set_19QQuickWidgetPrivate19useSoftwareRenderer": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickWidgetPrivate13softwareImage": ["address", "address"],
+    "ritual_set_19QQuickWidgetPrivate13softwareImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWidgetPrivate12updateRegion": ["address", "address"],
+    "ritual_set_19QQuickWidgetPrivate12updateRegion": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWidgetPrivate15forceFullUpdate": ["bool", "address"],
+    "ritual_set_19QQuickWidgetPrivate15forceFullUpdate": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickWidgetPrivate10deviceLost": ["bool", "address"],
+    "ritual_set_19QQuickWidgetPrivate10deviceLost": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickWidgetPrivate17offscreenRenderer": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickWidgetPrivate17offscreenRenderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWidgetPrivate17initialProperties": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickWidgetPrivate17initialProperties": [
+      "nothing", "address", "address"
     ]
   }
 }

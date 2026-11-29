@@ -35,6 +35,12 @@
     ],
     "ritual_own_ZN36QQuick3DShaderUtilsRenderablesFilter12cloneCommandEv": [
       "address", "address"
+    ],
+    "ritual_get_36QQuick3DShaderUtilsRenderablesFilter7command": [
+      "address", "address"
+    ],
+    "ritual_set_36QQuick3DShaderUtilsRenderablesFilter7command": [
+      "nothing", "address", "address"
     ]
   }
 }

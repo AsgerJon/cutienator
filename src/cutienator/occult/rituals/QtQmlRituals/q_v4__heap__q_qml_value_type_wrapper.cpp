@@ -413,3 +413,57 @@ QV4::Heap::QQmlValueTypeWrapperData *ritual_cast_QV4_Heap_QQmlValueTypeWrapper_Q
     QV4::Heap::QQmlValueTypeWrapper *self) {
   return static_cast<QV4::Heap::QQmlValueTypeWrapperData *>(self);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member void * QV4::Heap::QQmlValueTypeWrapper::m_gadgetPtr
+extern "C" Q_DECL_EXPORT
+void *ritual_get_3QV44Heap20QQmlValueTypeWrapper11m_gadgetPtr(
+    QV4::Heap::QQmlValueTypeWrapper *self) {
+  return self->m_gadgetPtr;
+}
+
+//  writes the data member void *
+//      QV4::Heap::QQmlValueTypeWrapper::m_gadgetPtr
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap20QQmlValueTypeWrapper11m_gadgetPtr(
+    QV4::Heap::QQmlValueTypeWrapper *self,
+    void *value) {
+  self->m_gadgetPtr = value;
+}
+
+//  reads the data member const QtPrivate::QMetaTypeInterface *
+//      QV4::Heap::QQmlValueTypeWrapper::m_metaType
+extern "C" Q_DECL_EXPORT
+const QtPrivate::QMetaTypeInterface *ritual_get_3QV44Heap20QQmlValueTypeWrapper10m_metaType(
+    QV4::Heap::QQmlValueTypeWrapper *self) {
+  return self->m_metaType;
+}
+
+//  writes the data member const QtPrivate::QMetaTypeInterface *
+//      QV4::Heap::QQmlValueTypeWrapper::m_metaType
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap20QQmlValueTypeWrapper10m_metaType(
+    QV4::Heap::QQmlValueTypeWrapper *self,
+    const QtPrivate::QMetaTypeInterface *value) {
+  self->m_metaType = value;
+}
+
+//  reads the data member const QMetaObject *
+//      QV4::Heap::QQmlValueTypeWrapper::m_metaObject
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_get_3QV44Heap20QQmlValueTypeWrapper12m_metaObject(
+    QV4::Heap::QQmlValueTypeWrapper *self) {
+  return self->m_metaObject;
+}
+
+//  writes the data member const QMetaObject *
+//      QV4::Heap::QQmlValueTypeWrapper::m_metaObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap20QQmlValueTypeWrapper12m_metaObject(
+    QV4::Heap::QQmlValueTypeWrapper *self,
+    const QMetaObject *value) {
+  self->m_metaObject = value;
+}

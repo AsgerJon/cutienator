@@ -6,6 +6,17 @@
   ],
   "sigils": {
     "ritual_ZN23QPressureReadingPrivateC1Ev": ["address"],
-    "ritual_ZN23QPressureReadingPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN23QPressureReadingPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN23QPressureReadingPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_23QPressureReadingPrivate8pressure": ["double", "address"],
+    "ritual_set_23QPressureReadingPrivate8pressure": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_23QPressureReadingPrivate11temperature": [
+      "double", "address"
+    ],
+    "ritual_set_23QPressureReadingPrivate11temperature": [
+      "nothing", "address", "double"
+    ]
   }
 }

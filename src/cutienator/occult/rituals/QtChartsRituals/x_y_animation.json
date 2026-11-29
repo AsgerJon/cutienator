@@ -32,6 +32,22 @@
     ],
     "ritual_own_ZN11XYAnimation11updateStateEN18QAbstractAnimation5StateES1_": [
       "nothing", "address", "int", "int"
+    ],
+    "ritual_get_11XYAnimation6m_type": ["int", "address"],
+    "ritual_set_11XYAnimation6m_type": ["nothing", "address", "int"],
+    "ritual_get_11XYAnimation7m_dirty": ["bool", "address"],
+    "ritual_set_11XYAnimation7m_dirty": ["nothing", "address", "bool"],
+    "ritual_get_11XYAnimation7m_index": ["int", "address"],
+    "ritual_set_11XYAnimation7m_index": ["nothing", "address", "int"],
+    "ritual_get_11XYAnimation6m_item": ["address", "address"],
+    "ritual_set_11XYAnimation6m_item": ["nothing", "address", "address"],
+    "ritual_get_11XYAnimation11m_oldPoints": ["address", "address"],
+    "ritual_set_11XYAnimation11m_oldPoints": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11XYAnimation11m_newPoints": ["address", "address"],
+    "ritual_set_11XYAnimation11m_newPoints": [
+      "nothing", "address", "address"
     ]
   }
 }

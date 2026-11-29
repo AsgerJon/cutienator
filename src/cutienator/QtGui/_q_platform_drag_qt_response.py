@@ -10,7 +10,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -44,7 +47,9 @@ class QPlatformDragQtResponse(QPlatformDropQtResponse):
 
   Every function of Qt's QPlatformDragQtResponse that has a ritual and that
   Python can call so far, 1 name in all: 'answerRect'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QPlatformDragQtResponse that Python can read are attributes, 1 in all:
+  'm_answer_rect'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,12 +94,33 @@ class QPlatformDragQtResponse(QPlatformDropQtResponse):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlatformDragQtResponse, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_answer_rect = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_answer_rect.GET
+  def _getM_answer_rect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QPlatformDragQtResponse::m_answer_rect' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPlatformDragQtResponse. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRect QPlatformDragQtResponse::m_answer_rect
+    address = self.uglySide.call(
+        'ritual_get_23QPlatformDragQtResponse13m_answer_rect',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
 
   def answerRect(self) -> QRect:
     """
@@ -120,6 +146,21 @@ class QPlatformDragQtResponse(QPlatformDropQtResponse):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_answer_rect.SET
+  def _setM_answer_rect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QPlatformDragQtResponse::m_answer_rect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_answer_rect', value, QRect)
+    #  writes the data member QRect QPlatformDragQtResponse::m_answer_rect
+    self.uglySide.call(
+        'ritual_set_23QPlatformDragQtResponse13m_answer_rect',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -127,6 +168,18 @@ class QPlatformDragQtResponse(QPlatformDropQtResponse):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPlatformDragQtResponse:
+    """
+    Gives a new QPlatformDragQtResponse made by Qt's copy constructor: a C++
+    QPlatformDragQtResponse of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QPlatformDragQtResponse(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlatformDragQtResponse:
+    """As '__copy__': C++ copies a QPlatformDragQtResponse whole."""
+    return QPlatformDragQtResponse(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -165,6 +218,29 @@ class QPlatformDragQtResponse(QPlatformDropQtResponse):
     self._noteCreation(QPlatformDragQtResponse, lambda: Rituals.call(
         'ritual_ZN23QPlatformDragQtResponseC1EbN2Qt10DropActionE5QRect',
         accepted, acceptedAction.value, self._valueOf(answerRect),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPlatformDragQtResponse) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlatformDragQtResponse::QPlatformDragQtResponse(const
+    QPlatformDragQtResponse &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformdragqtresponse.html
+
+    Parameters
+    ----------
+
+    other : QPlatformDragQtResponse
+      Passed on as a value: Qt reads the C++ QPlatformDragQtResponse, which
+      stays Python's own.
+    """
+    #  QPlatformDragQtResponse::QPlatformDragQtResponse(const
+    #      QPlatformDragQtResponse &other)
+    self._noteCreation(QPlatformDragQtResponse, lambda: Rituals.call(
+        'ritual_ZN23QPlatformDragQtResponseC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

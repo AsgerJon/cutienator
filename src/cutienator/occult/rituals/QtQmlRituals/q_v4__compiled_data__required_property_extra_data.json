@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN3QV412CompiledData25RequiredPropertyExtraDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV412CompiledData25RequiredPropertyExtraDataC1Ev": ["address"],
+    "ritual_ZN3QV412CompiledData25RequiredPropertyExtraDataC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

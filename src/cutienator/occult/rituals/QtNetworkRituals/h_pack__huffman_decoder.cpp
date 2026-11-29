@@ -382,3 +382,33 @@ void ritual_ZN5HPack14HuffmanDecoderD1Ev(HPack::HuffmanDecoder *self) {
 }
 
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http)
+
+//  HPack::HuffmanDecoder::HuffmanDecoder(const HPack::HuffmanDecoder &other)
+extern "C" Q_DECL_EXPORT
+HPack::HuffmanDecoder *ritual_ZN5HPack14HuffmanDecoderC1ERKS0_(
+    const HPack::HuffmanDecoder *other) {
+  return new HPack::HuffmanDecoder(*other);
+}
+
+//  reads the data member quint32 HPack::HuffmanDecoder::minCodeLength
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_5HPack14HuffmanDecoder13minCodeLength(
+    HPack::HuffmanDecoder *self) {
+  return self->minCodeLength;
+}
+
+//  writes the data member quint32 HPack::HuffmanDecoder::minCodeLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_5HPack14HuffmanDecoder13minCodeLength(
+    HPack::HuffmanDecoder *self,
+    quint32 value) {
+  self->minCodeLength = value;
+}
+
+#endif  // QT_CONFIG(http)

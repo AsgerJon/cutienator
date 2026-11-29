@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -46,7 +48,9 @@ class QmlOrientationSensor(QmlSensor):
 
   Every function of Qt's QmlOrientationSensor that has a ritual and that
   Python can call so far, 4 names in all: 'metaObject', 'tr', 'sensor',
-  'createReading'. It can be made from Python, in 1 way; see '__init__'.
+  'createReading'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QmlOrientationSensor that Python can read are
+  attributes, 1 in all: 'm_sensor'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -144,12 +148,32 @@ class QmlOrientationSensor(QmlSensor):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QmlOrientationSensor, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_sensor = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sensor.GET
+  def _getM_sensor(self) -> Optional[QOrientationSensor]:
+    """
+    Reads Qt's data member 'QOrientationSensor *
+    QmlOrientationSensor::m_sensor'.
+    """
+    #  reads the data member QOrientationSensor *
+    #      QmlOrientationSensor::m_sensor
+    address = self.uglySide.call(
+        'ritual_get_20QmlOrientationSensor8m_sensor',
+    )
+    from ..QtSensors import QOrientationSensor
+    return QOrientationSensor._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -219,6 +243,22 @@ class QmlOrientationSensor(QmlSensor):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sensor.SET
+  def _setM_sensor(self, value: QOrientationSensor) -> None:
+    """
+    Writes Qt's data member 'QOrientationSensor *
+    QmlOrientationSensor::m_sensor'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtSensors import QOrientationSensor
+    if not isinstance(value, (QOrientationSensor, NoneType)):
+      raise TypeException('m_sensor', value, QOrientationSensor, NoneType)
+    #  writes the data member QOrientationSensor *
+    #      QmlOrientationSensor::m_sensor
+    self.uglySide.call(
+        'ritual_set_20QmlOrientationSensor8m_sensor', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

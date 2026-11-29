@@ -5585,3 +5585,91 @@ QString * ritual_ZN19QQmlJSCodeGenerator6rejectI7QStringEET_RKS1_(
     const QString *thing) {
   return new QString(self->reject<QString>(*thing));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString QQmlJSCodeGenerator::m_body
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QQmlJSCodeGenerator6m_body(QQmlJSCodeGenerator *self) {
+  return new QString(self->m_body);
+}
+
+//  writes the data member QString QQmlJSCodeGenerator::m_body
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSCodeGenerator6m_body(
+    QQmlJSCodeGenerator *self,
+    const QString *value) {
+  self->m_body = *value;
+}
+
+//  reads the data member const QV4::Compiler::Context *
+//      QQmlJSCodeGenerator::m_context
+extern "C" Q_DECL_EXPORT
+const QV4::Compiler::Context *ritual_get_19QQmlJSCodeGenerator9m_context(
+    QQmlJSCodeGenerator *self) {
+  return self->m_context;
+}
+
+//  writes the data member const QV4::Compiler::Context *
+//      QQmlJSCodeGenerator::m_context
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSCodeGenerator9m_context(
+    QQmlJSCodeGenerator *self,
+    const QV4::Compiler::Context *value) {
+  self->m_context = value;
+}
+
+//  reads the data member bool QQmlJSCodeGenerator::m_skipUntilNextLabel
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQmlJSCodeGenerator20m_skipUntilNextLabel(
+    QQmlJSCodeGenerator *self) {
+  return self->m_skipUntilNextLabel;
+}
+
+//  writes the data member bool QQmlJSCodeGenerator::m_skipUntilNextLabel
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSCodeGenerator20m_skipUntilNextLabel(
+    QQmlJSCodeGenerator *self,
+    bool value) {
+  self->m_skipUntilNextLabel = value;
+}
+
+//  reads the data member QStringList QQmlJSCodeGenerator::m_includes
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_19QQmlJSCodeGenerator10m_includes(
+    QQmlJSCodeGenerator *self) {
+  return &self->m_includes;
+}
+
+//  writes the data member QStringList QQmlJSCodeGenerator::m_includes
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSCodeGenerator10m_includes(
+    QQmlJSCodeGenerator *self,
+    const QList<QString> *value) {
+  self->m_includes = *value;
+}
+
+//  reads the data member QQmlJSLookupSignaturesRecorder
+//      QQmlJSCodeGenerator::m_lookupSignaturesRecorder
+extern "C" Q_DECL_EXPORT
+QQmlJSLookupSignaturesRecorder *ritual_get_19QQmlJSCodeGenerator26m_lookupSignaturesRecorder(
+    QQmlJSCodeGenerator *self) {
+  return &self->m_lookupSignaturesRecorder;
+}
+
+//  reads the data member bool QQmlJSCodeGenerator::m_noAotValidation
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQmlJSCodeGenerator17m_noAotValidation(
+    QQmlJSCodeGenerator *self) {
+  return self->m_noAotValidation;
+}
+
+//  writes the data member bool QQmlJSCodeGenerator::m_noAotValidation
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSCodeGenerator17m_noAotValidation(
+    QQmlJSCodeGenerator *self,
+    bool value) {
+  self->m_noAotValidation = value;
+}

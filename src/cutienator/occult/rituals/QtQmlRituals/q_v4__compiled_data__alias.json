@@ -37,6 +37,18 @@
     "ritual_ZN3QV412CompiledData5Alias20setReferenceLocationENS0_8LocationE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN3QV412CompiledData5AliasD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV412CompiledData5AliasD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV412CompiledData5AliasC1Ev": ["address"],
+    "ritual_ZN3QV412CompiledData5AliasC1ERKS1_": ["address", "address"],
+    "ritual_get_3QV412CompiledData5Alias10m_location": ["address", "address"],
+    "ritual_set_3QV412CompiledData5Alias10m_location": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV412CompiledData5Alias19m_referenceLocation": [
+      "address", "address"
+    ],
+    "ritual_set_3QV412CompiledData5Alias19m_referenceLocation": [
+      "nothing", "address", "address"
+    ]
   }
 }

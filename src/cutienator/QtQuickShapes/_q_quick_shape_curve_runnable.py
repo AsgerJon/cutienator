@@ -16,11 +16,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..QtCore import QObject, QRunnable
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QMetaObject
 
@@ -45,7 +47,9 @@ class QQuickShapeCurveRunnable(QObject, QRunnable):
   Every function of Qt's QQuickShapeCurveRunnable that has a ritual and that
   Python can call so far, 3 names in all: 'metaObject', 'run', 'done'. None
   can be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QQuickShapeCurveRunnable that
+  Python can read are attributes, 4 in all: 'isInitialized', 'isAsync',
+  'isDone', 'orphaned'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,7 +64,7 @@ class QQuickShapeCurveRunnable(QObject, QRunnable):
   What has no ritual
   ------------------
 
-  3 of the 9 functions Qt declares: 2 not a gap; 1 leans on
+  4 of the 10 functions Qt declares: 2 not a gap; 2 leans on
   'QQuickShapeCurveRunnable.
 
   What to expect
@@ -77,6 +81,9 @@ class QQuickShapeCurveRunnable(QObject, QRunnable):
   - Qt tells when it has removed the C++ QQuickShapeCurveRunnable. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
+  - Each name of Qt's QQuickShapeCurveRunnable that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -109,12 +116,59 @@ class QQuickShapeCurveRunnable(QObject, QRunnable):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickShapeCurveRunnable, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  isInitialized = Field()
+  isAsync = Field()
+  isDone = Field()
+  orphaned = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @isInitialized.GET
+  def _getIsInitialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickShapeCurveRunnable::isInitialized'.
+    """
+    #  reads the data member bool QQuickShapeCurveRunnable::isInitialized
+    return self.uglySide.call(
+        'ritual_get_24QQuickShapeCurveRunnable13isInitialized',
+    )
+
+  @isAsync.GET
+  def _getIsAsync(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickShapeCurveRunnable::isAsync'.
+    """
+    #  reads the data member bool QQuickShapeCurveRunnable::isAsync
+    return self.uglySide.call(
+        'ritual_get_24QQuickShapeCurveRunnable7isAsync',
+    )
+
+  @isDone.GET
+  def _getIsDone(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickShapeCurveRunnable::isDone'.
+    """
+    #  reads the data member bool QQuickShapeCurveRunnable::isDone
+    return self.uglySide.call('ritual_get_24QQuickShapeCurveRunnable6isDone')
+
+  @orphaned.GET
+  def _getOrphaned(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickShapeCurveRunnable::orphaned'.
+    """
+    #  reads the data member bool QQuickShapeCurveRunnable::orphaned
+    return self.uglySide.call(
+        'ritual_get_24QQuickShapeCurveRunnable8orphaned',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -142,6 +196,56 @@ class QQuickShapeCurveRunnable(QObject, QRunnable):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @isInitialized.SET
+  def _setIsInitialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickShapeCurveRunnable::isInitialized'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isInitialized', value, bool)
+    #  writes the data member bool QQuickShapeCurveRunnable::isInitialized
+    self.uglySide.call(
+        'ritual_set_24QQuickShapeCurveRunnable13isInitialized', value,
+    )
+
+  @isAsync.SET
+  def _setIsAsync(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickShapeCurveRunnable::isAsync'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isAsync', value, bool)
+    #  writes the data member bool QQuickShapeCurveRunnable::isAsync
+    self.uglySide.call(
+        'ritual_set_24QQuickShapeCurveRunnable7isAsync', value,
+    )
+
+  @isDone.SET
+  def _setIsDone(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickShapeCurveRunnable::isDone'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isDone', value, bool)
+    #  writes the data member bool QQuickShapeCurveRunnable::isDone
+    self.uglySide.call('ritual_set_24QQuickShapeCurveRunnable6isDone', value)
+
+  @orphaned.SET
+  def _setOrphaned(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickShapeCurveRunnable::orphaned'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('orphaned', value, bool)
+    #  writes the data member bool QQuickShapeCurveRunnable::orphaned
+    self.uglySide.call(
+        'ritual_set_24QQuickShapeCurveRunnable8orphaned', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -153,6 +257,21 @@ class QQuickShapeCurveRunnable(QObject, QRunnable):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QQuickShapeCurveRunnable::QQuickShapeCurveRunnable()': leans on
+    'QQuickShapeCurveRunnable::qt_metacall(QMetaObject::Call, int, void**)',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
+    """
+    raise NotImplementedError(
+        "'QQuickShapeCurveRunnable.__init__' has no cute function yet. Qt's "
+        "'QQuickShapeCurveRunnable::QQuickShapeCurveRunnable()': leans on "
+        "'QQuickShapeCurveRunnable::qt_metacall(QMetaObject::Call, int, "
+        "void**)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

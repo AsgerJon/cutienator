@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -48,7 +50,9 @@ class QAbstractFileIconProviderPrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QAbstractFileIconProviderPrivate that has a ritual
   and that Python can call so far, 5 names in all: 'q_func',
   'getPlatformThemeIcon', 'getIconThemeIcon', 'clearIconTypeCache',
-  'getFileType'. It can be made from Python, in 1 way; see '__init__'.
+  'getFileType'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QAbstractFileIconProviderPrivate that Python can read
+  are attributes, 2 in all: 'q_ptr', 'options'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -143,12 +147,44 @@ class QAbstractFileIconProviderPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractFileIconProviderPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
+  options = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QAbstractFileIconProvider]:
+    """
+    Reads Qt's data member 'QAbstractFileIconProvider *
+    QAbstractFileIconProviderPrivate::q_ptr'.
+    """
+    #  reads the data member QAbstractFileIconProvider *
+    #      QAbstractFileIconProviderPrivate::q_ptr
+    address = self.uglySide.call(
+        'ritual_get_32QAbstractFileIconProviderPrivate5q_ptr',
+    )
+    return QAbstractFileIconProvider._cuteAt(address)
+
+  @options.GET
+  def _getOptions(self) -> QAbstractFileIconProvider.Options:
+    """
+    Reads Qt's data member 'QAbstractFileIconProvider::Options
+    QAbstractFileIconProviderPrivate::options'.
+    """
+    #  reads the data member QAbstractFileIconProvider::Options
+    #      QAbstractFileIconProviderPrivate::options
+    return QAbstractFileIconProvider.Options(self.uglySide.call(
+        'ritual_get_32QAbstractFileIconProviderPrivate7options',
+    ))
 
   @overload(QAbstractFileIconProvider.IconType)
   def getPlatformThemeIcon(
@@ -287,6 +323,39 @@ class QAbstractFileIconProviderPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QAbstractFileIconProvider) -> None:
+    """
+    Writes Qt's data member 'QAbstractFileIconProvider *
+    QAbstractFileIconProviderPrivate::q_ptr'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QAbstractFileIconProvider, NoneType)):
+      raise TypeException(
+          'q_ptr', value, QAbstractFileIconProvider, NoneType)
+    #  writes the data member QAbstractFileIconProvider *
+    #      QAbstractFileIconProviderPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_32QAbstractFileIconProviderPrivate5q_ptr',
+        self._addressOf(value),
+    )
+
+  @options.SET
+  def _setOptions(self, value: QAbstractFileIconProvider.Options) -> None:
+    """
+    Writes Qt's data member 'QAbstractFileIconProvider::Options
+    QAbstractFileIconProviderPrivate::options'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractFileIconProvider.Options):
+      raise TypeException(
+          'options', value, QAbstractFileIconProvider.Options)
+    #  writes the data member QAbstractFileIconProvider::Options
+    #      QAbstractFileIconProviderPrivate::options
+    self.uglySide.call(
+        'ritual_set_32QAbstractFileIconProviderPrivate7options', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

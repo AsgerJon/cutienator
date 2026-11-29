@@ -55,6 +55,21 @@
     ],
     "ritual_drop_QtPrivate_QQuickAttachedPropertyPropagatorPrivate__QList_QtPrivate_QQuickAttachedPropertyPropagator": [
       "nothing", "address"
+    ],
+    "ritual_ZN9QtPrivate39QQuickAttachedPropertyPropagatorPrivateC1Ev": [
+      "address"
+    ],
+    "ritual_get_9QtPrivate39QQuickAttachedPropertyPropagatorPrivate16attachedChildren": [
+      "address", "address"
+    ],
+    "ritual_set_9QtPrivate39QQuickAttachedPropertyPropagatorPrivate16attachedChildren": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QtPrivate39QQuickAttachedPropertyPropagatorPrivate18attacherMetaObject": [
+      "address", "address"
+    ],
+    "ritual_set_9QtPrivate39QQuickAttachedPropertyPropagatorPrivate18attacherMetaObject": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -15,6 +15,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
@@ -51,8 +52,8 @@ class JSTypesStackFrame(QV4.CppStackFrame):
   'callContext', 'isTailCalling', 'setTailCalling', 'pendingTailCall',
   'setPendingTailCall', 'yield_', 'setYield', 'yieldIsIterator',
   'setYieldIsIterator', 'callerCanHandleTailCall', 'thisObject',
-  'framePointer', 'push', 'pop'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  'framePointer', 'push', 'pop'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -437,9 +438,59 @@ class JSTypesStackFrame(QV4.CppStackFrame):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> JSTypesStackFrame:
+    """
+    Gives a new QV4::JSTypesStackFrame made by Qt's copy constructor: a C++
+    QV4::JSTypesStackFrame of its own, which Python owns, holding what this
+    one holds.
+    """
+    return JSTypesStackFrame(self)
+
+  def __deepcopy__(self, memo: dict) -> JSTypesStackFrame:
+    """As '__copy__': C++ copies a QV4::JSTypesStackFrame whole."""
+    return JSTypesStackFrame(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::JSTypesStackFrame::JSTypesStackFrame()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-jstypesstackframe.html#JSTypesStackFrame
+    """
+    #  QV4::JSTypesStackFrame::JSTypesStackFrame()
+    self._noteCreation(JSTypesStackFrame, lambda: Rituals.call(
+        'ritual_ZN3QV417JSTypesStackFrameC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: JSTypesStackFrame) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::JSTypesStackFrame::JSTypesStackFrame(const QV4::JSTypesStackFrame
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-jstypesstackframe.html#JSTypesStackFrame
+
+    Parameters
+    ----------
+
+    other : JSTypesStackFrame
+      Passed on as a value: Qt reads the C++ QV4::JSTypesStackFrame, which
+      stays Python's own.
+    """
+    #  QV4::JSTypesStackFrame::JSTypesStackFrame(const QV4::JSTypesStackFrame
+    #      &other)
+    self._noteCreation(JSTypesStackFrame, lambda: Rituals.call(
+        'ritual_ZN3QV417JSTypesStackFrameC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

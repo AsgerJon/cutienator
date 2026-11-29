@@ -348,3 +348,64 @@ void ritual_drop_QSharedMemorySystemV__key_t(key_t *self) {
 #endif  // QT_CONFIG(sysv_shm)
 
 #endif  // QT_CONFIG(sharedmemory)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(sharedmemory)
+#include <QtCore/qbytearray.h>
+
+//  QSharedMemorySystemV::QSharedMemorySystemV()
+extern "C" Q_DECL_EXPORT
+QSharedMemorySystemV *ritual_ZN20QSharedMemorySystemVC1Ev() {
+  return new QSharedMemorySystemV();
+}
+
+//  QSharedMemorySystemV::QSharedMemorySystemV(const QSharedMemorySystemV
+//      &other)
+extern "C" Q_DECL_EXPORT
+QSharedMemorySystemV *ritual_ZN20QSharedMemorySystemVC1ERKS_(
+    const QSharedMemorySystemV *other) {
+  return new QSharedMemorySystemV(*other);
+}
+
+#if QT_CONFIG(sysv_shm)
+//  reads the data member QByteArray QSharedMemorySystemV::nativeKeyFile
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_20QSharedMemorySystemV13nativeKeyFile(
+    QSharedMemorySystemV *self) {
+  return &self->nativeKeyFile;
+}
+#endif  // QT_CONFIG(sysv_shm)
+
+#if QT_CONFIG(sysv_shm)
+//  writes the data member QByteArray QSharedMemorySystemV::nativeKeyFile
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSharedMemorySystemV13nativeKeyFile(
+    QSharedMemorySystemV *self,
+    const QByteArray *value) {
+  self->nativeKeyFile = *value;
+}
+#endif  // QT_CONFIG(sysv_shm)
+
+#if QT_CONFIG(sysv_shm)
+//  reads the data member key_t QSharedMemorySystemV::unix_key
+extern "C" Q_DECL_EXPORT
+key_t ritual_get_20QSharedMemorySystemV8unix_key(
+    QSharedMemorySystemV *self) {
+  return self->unix_key;
+}
+#endif  // QT_CONFIG(sysv_shm)
+
+#if QT_CONFIG(sysv_shm)
+//  writes the data member key_t QSharedMemorySystemV::unix_key
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSharedMemorySystemV8unix_key(
+    QSharedMemorySystemV *self,
+    key_t value) {
+  self->unix_key = value;
+}
+#endif  // QT_CONFIG(sysv_shm)
+
+#endif  // QT_CONFIG(sharedmemory)

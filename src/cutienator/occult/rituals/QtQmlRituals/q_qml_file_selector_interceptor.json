@@ -17,6 +17,11 @@
     ],
     "ritual_own_ZN27QQmlFileSelectorInterceptor9interceptERK4QUrlN26QQmlAbstractUrlInterceptor8DataTypeE": [
       "address", "address", "address", "int"
+    ],
+    "ritual_ZN27QQmlFileSelectorInterceptorC1ERKS_": ["address", "address"],
+    "ritual_get_27QQmlFileSelectorInterceptor1d": ["address", "address"],
+    "ritual_set_27QQmlFileSelectorInterceptor1d": [
+      "nothing", "address", "address"
     ]
   }
 }

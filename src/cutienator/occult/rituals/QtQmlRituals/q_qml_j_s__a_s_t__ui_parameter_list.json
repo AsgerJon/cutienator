@@ -35,6 +35,42 @@
     ],
     "ritual_own_ZNK6QQmlJS3AST15UiParameterList18lastSourceLocationEv": [
       "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST15UiParameterList4type": ["address", "address"],
+    "ritual_set_6QQmlJS3AST15UiParameterList4type": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST15UiParameterList4name": ["text", "address"],
+    "ritual_set_6QQmlJS3AST15UiParameterList4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_6QQmlJS3AST15UiParameterList4next": ["address", "address"],
+    "ritual_set_6QQmlJS3AST15UiParameterList4next": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST15UiParameterList10commaToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST15UiParameterList10commaToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST15UiParameterList17propertyTypeToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST15UiParameterList17propertyTypeToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST15UiParameterList15identifierToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST15UiParameterList15identifierToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST15UiParameterList10colonToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST15UiParameterList10colonToken": [
+      "nothing", "address", "address"
     ]
   }
 }

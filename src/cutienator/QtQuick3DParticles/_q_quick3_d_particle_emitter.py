@@ -15,10 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtQuick3D import QQuick3DNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -88,7 +91,16 @@ class QQuick3DParticleEmitter(QQuick3DNode):
   'getEmitAmountFromDynamicBursts', 'reset', 'appendEmitBurst',
   'emitBurstCount', 'emitBurst', 'clearEmitBursts', 'replaceEmitBurst',
   'removeLastEmitBurst'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuick3DParticleEmitter that Python
+  can read are attributes, 26 in all: 'm_velocity', 'm_system', 'm_emitRate',
+  'm_prevEmitTime', 'm_prevBurstTime', 'm_particleScale',
+  'm_particleEndScale', 'm_particleScaleVariation',
+  'm_particleEndScaleVariation', 'm_lifeSpan', 'm_lifeSpanVariation',
+  'm_unemittedF', 'm_depthBias', 'm_particle', 'm_shape',
+  'm_particleRotation', 'm_particleRotationVariation',
+  'm_particleRotationVelocity', 'm_particleRotationVelocityVariation',
+  'm_enabled', 'm_clearData', 'm_burstGenerated', 'm_systemSharedParent',
+  'm_emitBursts', 'm_reversed', 'm_emitMode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -265,12 +277,368 @@ class QQuick3DParticleEmitter(QQuick3DNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DParticleEmitter, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_velocity = Field()
+  m_system = Field()
+  m_emitRate = Field()
+  m_prevEmitTime = Field()
+  m_prevBurstTime = Field()
+  m_particleScale = Field()
+  m_particleEndScale = Field()
+  m_particleScaleVariation = Field()
+  m_particleEndScaleVariation = Field()
+  m_lifeSpan = Field()
+  m_lifeSpanVariation = Field()
+  m_unemittedF = Field()
+  m_depthBias = Field()
+  m_particle = Field()
+  m_shape = Field()
+  m_particleRotation = Field()
+  m_particleRotationVariation = Field()
+  m_particleRotationVelocity = Field()
+  m_particleRotationVelocityVariation = Field()
+  m_enabled = Field()
+  m_clearData = Field()
+  m_burstGenerated = Field()
+  m_systemSharedParent = Field()
+  m_emitBursts = Field()
+  m_reversed = Field()
+  m_emitMode = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_velocity.GET
+  def _getM_velocity(self) -> Optional[QQuick3DParticleDirection]:
+    """
+    Reads Qt's data member 'QQuick3DParticleDirection *
+    QQuick3DParticleEmitter::m_velocity'.
+    """
+    #  reads the data member QQuick3DParticleDirection *
+    #      QQuick3DParticleEmitter::m_velocity
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DParticleEmitter10m_velocity',
+    )
+    from . import QQuick3DParticleDirection
+    return QQuick3DParticleDirection._cuteAt(address)
+
+  @m_system.GET
+  def _getM_system(self) -> Optional[QQuick3DParticleSystem]:
+    """
+    Reads Qt's data member 'QQuick3DParticleSystem *
+    QQuick3DParticleEmitter::m_system'.
+    """
+    #  reads the data member QQuick3DParticleSystem *
+    #      QQuick3DParticleEmitter::m_system
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DParticleEmitter8m_system',
+    )
+    from . import QQuick3DParticleSystem
+    return QQuick3DParticleSystem._cuteAt(address)
+
+  @m_emitRate.GET
+  def _getM_emitRate(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DParticleEmitter::m_emitRate'.
+    """
+    #  reads the data member float QQuick3DParticleEmitter::m_emitRate
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DParticleEmitter10m_emitRate',
+    )
+
+  @m_prevEmitTime.GET
+  def _getM_prevEmitTime(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DParticleEmitter::m_prevEmitTime'.
+    """
+    #  reads the data member int QQuick3DParticleEmitter::m_prevEmitTime
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DParticleEmitter14m_prevEmitTime',
+    )
+
+  @m_prevBurstTime.GET
+  def _getM_prevBurstTime(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DParticleEmitter::m_prevBurstTime'.
+    """
+    #  reads the data member int QQuick3DParticleEmitter::m_prevBurstTime
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DParticleEmitter15m_prevBurstTime',
+    )
+
+  @m_particleScale.GET
+  def _getM_particleScale(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DParticleEmitter::m_particleScale'.
+    """
+    #  reads the data member float QQuick3DParticleEmitter::m_particleScale
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DParticleEmitter15m_particleScale',
+    )
+
+  @m_particleEndScale.GET
+  def _getM_particleEndScale(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuick3DParticleEmitter::m_particleEndScale'.
+    """
+    #  reads the data member float
+    #      QQuick3DParticleEmitter::m_particleEndScale
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DParticleEmitter18m_particleEndScale',
+    )
+
+  @m_particleScaleVariation.GET
+  def _getM_particleScaleVariation(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuick3DParticleEmitter::m_particleScaleVariation'.
+    """
+    #  reads the data member float
+    #      QQuick3DParticleEmitter::m_particleScaleVariation
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DParticleEmitter24m_particleScaleVariation',
+    )
+
+  @m_particleEndScaleVariation.GET
+  def _getM_particleEndScaleVariation(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuick3DParticleEmitter::m_particleEndScaleVariation'.
+    """
+    #  reads the data member float
+    #      QQuick3DParticleEmitter::m_particleEndScaleVariation
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DParticleEmitter27m_particleEndScaleVariation',
+    )
+
+  @m_lifeSpan.GET
+  def _getM_lifeSpan(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DParticleEmitter::m_lifeSpan'.
+    """
+    #  reads the data member int QQuick3DParticleEmitter::m_lifeSpan
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DParticleEmitter10m_lifeSpan',
+    )
+
+  @m_lifeSpanVariation.GET
+  def _getM_lifeSpanVariation(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuick3DParticleEmitter::m_lifeSpanVariation'.
+    """
+    #  reads the data member int QQuick3DParticleEmitter::m_lifeSpanVariation
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DParticleEmitter19m_lifeSpanVariation',
+    )
+
+  @m_unemittedF.GET
+  def _getM_unemittedF(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DParticleEmitter::m_unemittedF'.
+    """
+    #  reads the data member float QQuick3DParticleEmitter::m_unemittedF
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DParticleEmitter12m_unemittedF',
+    )
+
+  @m_depthBias.GET
+  def _getM_depthBias(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DParticleEmitter::m_depthBias'.
+    """
+    #  reads the data member float QQuick3DParticleEmitter::m_depthBias
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DParticleEmitter11m_depthBias',
+    )
+
+  @m_particle.GET
+  def _getM_particle(self) -> Optional[QQuick3DParticle]:
+    """
+    Reads Qt's data member 'QQuick3DParticle *
+    QQuick3DParticleEmitter::m_particle'.
+    """
+    #  reads the data member QQuick3DParticle *
+    #      QQuick3DParticleEmitter::m_particle
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DParticleEmitter10m_particle',
+    )
+    from . import QQuick3DParticle
+    return QQuick3DParticle._cuteAt(address)
+
+  @m_shape.GET
+  def _getM_shape(self) -> Optional[QQuick3DParticleAbstractShape]:
+    """
+    Reads Qt's data member 'QQuick3DParticleAbstractShape *
+    QQuick3DParticleEmitter::m_shape'.
+    """
+    #  reads the data member QQuick3DParticleAbstractShape *
+    #      QQuick3DParticleEmitter::m_shape
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DParticleEmitter7m_shape',
+    )
+    from . import QQuick3DParticleAbstractShape
+    return QQuick3DParticleAbstractShape._cuteAt(address)
+
+  @m_particleRotation.GET
+  def _getM_particleRotation(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuick3DParticleEmitter::m_particleRotation' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DParticleEmitter. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D
+    #      QQuick3DParticleEmitter::m_particleRotation
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DParticleEmitter18m_particleRotation',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_particleRotationVariation.GET
+  def _getM_particleRotationVariation(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuick3DParticleEmitter::m_particleRotationVariation' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuick3DParticleEmitter. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector3D
+    #      QQuick3DParticleEmitter::m_particleRotationVariation
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DParticleEmitter27m_particleRotationVariation',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_particleRotationVelocity.GET
+  def _getM_particleRotationVelocity(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuick3DParticleEmitter::m_particleRotationVelocity' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuick3DParticleEmitter. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector3D
+    #      QQuick3DParticleEmitter::m_particleRotationVelocity
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DParticleEmitter26m_particleRotationVelocity',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_particleRotationVelocityVariation.GET
+  def _getM_particleRotationVelocityVariation(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuick3DParticleEmitter::m_particleRotationVelocityVariation' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuick3DParticleEmitter. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QVector3D
+    #      QQuick3DParticleEmitter::m_particleRotationVelocityVariation
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DParticleEmitter35m_particleRotationVelocityVa'
+        'riation',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_enabled.GET
+  def _getM_enabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DParticleEmitter::m_enabled'.
+    """
+    #  reads the data member bool QQuick3DParticleEmitter::m_enabled
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DParticleEmitter9m_enabled',
+    )
+
+  @m_clearData.GET
+  def _getM_clearData(self) -> QQuick3DParticleData:
+    """
+    Reads Qt's data member 'QQuick3DParticleData
+    QQuick3DParticleEmitter::m_clearData'.
+    """
+    #  reads the data member const QQuick3DParticleData
+    #      QQuick3DParticleEmitter::m_clearData
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DParticleEmitter11m_clearData',
+    )
+    from . import QQuick3DParticleData
+    return QQuick3DParticleData._cuteOwning(address)
+
+  @m_burstGenerated.GET
+  def _getM_burstGenerated(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DParticleEmitter::m_burstGenerated'.
+    """
+    #  reads the data member bool QQuick3DParticleEmitter::m_burstGenerated
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DParticleEmitter16m_burstGenerated',
+    )
+
+  @m_systemSharedParent.GET
+  def _getM_systemSharedParent(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QQuick3DNode *
+    QQuick3DParticleEmitter::m_systemSharedParent'.
+    """
+    #  reads the data member QQuick3DNode *
+    #      QQuick3DParticleEmitter::m_systemSharedParent
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DParticleEmitter20m_systemSharedParent',
+    )
+    return QQuick3DNode._cuteAt(address)
+
+  @m_emitBursts.GET
+  def _getM_emitBursts(self) -> QList[QQuick3DParticleEmitBurst]:
+    """
+    Reads Qt's data member 'QList<QQuick3DParticleEmitBurst *>
+    QQuick3DParticleEmitter::m_emitBursts' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuick3DParticleEmitter. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuick3DParticleEmitBurst *>
+    #      QQuick3DParticleEmitter::m_emitBursts
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DParticleEmitter12m_emitBursts',
+    )
+    from . import QQuick3DParticleEmitBurst
+    return QList[QQuick3DParticleEmitBurst]._cuteInside(address, self)
+
+  @m_reversed.GET
+  def _getM_reversed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DParticleEmitter::m_reversed'.
+    """
+    #  reads the data member bool QQuick3DParticleEmitter::m_reversed
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DParticleEmitter10m_reversed',
+    )
+
+  @m_emitMode.GET
+  def _getM_emitMode(self) -> EmitMode:
+    """
+    Reads Qt's data member 'QQuick3DParticleEmitter::EmitMode
+    QQuick3DParticleEmitter::m_emitMode'.
+    """
+    #  reads the data member EmitMode QQuick3DParticleEmitter::m_emitMode
+    return QQuick3DParticleEmitter.EmitMode(self.uglySide.call(
+        'ritual_get_23QQuick3DParticleEmitter10m_emitMode',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -651,6 +1019,397 @@ class QQuick3DParticleEmitter(QQuick3DNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_velocity.SET
+  def _setM_velocity(self, value: QQuick3DParticleDirection) -> None:
+    """
+    Writes Qt's data member 'QQuick3DParticleDirection *
+    QQuick3DParticleEmitter::m_velocity'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuick3DParticleDirection
+    if not isinstance(value, (QQuick3DParticleDirection, NoneType)):
+      raise TypeException(
+          'm_velocity', value, QQuick3DParticleDirection, NoneType)
+    #  writes the data member QQuick3DParticleDirection *
+    #      QQuick3DParticleEmitter::m_velocity
+    self.uglySide.call(
+        'ritual_set_23QQuick3DParticleEmitter10m_velocity',
+        self._addressOf(value),
+    )
+
+  @m_system.SET
+  def _setM_system(self, value: QQuick3DParticleSystem) -> None:
+    """
+    Writes Qt's data member 'QQuick3DParticleSystem *
+    QQuick3DParticleEmitter::m_system'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DParticleSystem
+    if not isinstance(value, (QQuick3DParticleSystem, NoneType)):
+      raise TypeException(
+          'm_system', value, QQuick3DParticleSystem, NoneType)
+    #  writes the data member QQuick3DParticleSystem *
+    #      QQuick3DParticleEmitter::m_system
+    self.uglySide.call(
+        'ritual_set_23QQuick3DParticleEmitter8m_system',
+        self._addressOf(value),
+    )
+
+  @m_emitRate.SET
+  def _setM_emitRate(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DParticleEmitter::m_emitRate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_emitRate', value, int, float)
+    #  writes the data member float QQuick3DParticleEmitter::m_emitRate
+    self.uglySide.call(
+        'ritual_set_23QQuick3DParticleEmitter10m_emitRate', value,
+    )
+
+  @m_prevEmitTime.SET
+  def _setM_prevEmitTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DParticleEmitter::m_prevEmitTime'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_prevEmitTime', value, int)
+    #  writes the data member int QQuick3DParticleEmitter::m_prevEmitTime
+    self.uglySide.call(
+        'ritual_set_23QQuick3DParticleEmitter14m_prevEmitTime', value,
+    )
+
+  @m_prevBurstTime.SET
+  def _setM_prevBurstTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DParticleEmitter::m_prevBurstTime'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_prevBurstTime', value, int)
+    #  writes the data member int QQuick3DParticleEmitter::m_prevBurstTime
+    self.uglySide.call(
+        'ritual_set_23QQuick3DParticleEmitter15m_prevBurstTime', value,
+    )
+
+  @m_particleScale.SET
+  def _setM_particleScale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DParticleEmitter::m_particleScale'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_particleScale', value, int, float)
+    #  writes the data member float QQuick3DParticleEmitter::m_particleScale
+    self.uglySide.call(
+        'ritual_set_23QQuick3DParticleEmitter15m_particleScale', value,
+    )
+
+  @m_particleEndScale.SET
+  def _setM_particleEndScale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DParticleEmitter::m_particleEndScale'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_particleEndScale', value, int, float)
+    #  writes the data member float
+    #      QQuick3DParticleEmitter::m_particleEndScale
+    self.uglySide.call(
+        'ritual_set_23QQuick3DParticleEmitter18m_particleEndScale', value,
+    )
+
+  @m_particleScaleVariation.SET
+  def _setM_particleScaleVariation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DParticleEmitter::m_particleScaleVariation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_particleScaleVariation', value, int, float)
+    #  writes the data member float
+    #      QQuick3DParticleEmitter::m_particleScaleVariation
+    self.uglySide.call(
+        'ritual_set_23QQuick3DParticleEmitter24m_particleScaleVariation',
+        value,
+    )
+
+  @m_particleEndScaleVariation.SET
+  def _setM_particleEndScaleVariation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DParticleEmitter::m_particleEndScaleVariation'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_particleEndScaleVariation', value, int, float)
+    #  writes the data member float
+    #      QQuick3DParticleEmitter::m_particleEndScaleVariation
+    self.uglySide.call(
+        'ritual_set_23QQuick3DParticleEmitter27m_particleEndScaleVariation',
+        value,
+    )
+
+  @m_lifeSpan.SET
+  def _setM_lifeSpan(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DParticleEmitter::m_lifeSpan'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lifeSpan', value, int)
+    #  writes the data member int QQuick3DParticleEmitter::m_lifeSpan
+    self.uglySide.call(
+        'ritual_set_23QQuick3DParticleEmitter10m_lifeSpan', value,
+    )
+
+  @m_lifeSpanVariation.SET
+  def _setM_lifeSpanVariation(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuick3DParticleEmitter::m_lifeSpanVariation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lifeSpanVariation', value, int)
+    #  writes the data member int
+    #      QQuick3DParticleEmitter::m_lifeSpanVariation
+    self.uglySide.call(
+        'ritual_set_23QQuick3DParticleEmitter19m_lifeSpanVariation', value,
+    )
+
+  @m_unemittedF.SET
+  def _setM_unemittedF(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DParticleEmitter::m_unemittedF'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_unemittedF', value, int, float)
+    #  writes the data member float QQuick3DParticleEmitter::m_unemittedF
+    self.uglySide.call(
+        'ritual_set_23QQuick3DParticleEmitter12m_unemittedF', value,
+    )
+
+  @m_depthBias.SET
+  def _setM_depthBias(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DParticleEmitter::m_depthBias'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_depthBias', value, int, float)
+    #  writes the data member float QQuick3DParticleEmitter::m_depthBias
+    self.uglySide.call(
+        'ritual_set_23QQuick3DParticleEmitter11m_depthBias', value,
+    )
+
+  @m_particle.SET
+  def _setM_particle(self, value: QQuick3DParticle) -> None:
+    """
+    Writes Qt's data member 'QQuick3DParticle *
+    QQuick3DParticleEmitter::m_particle'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuick3DParticle
+    if not isinstance(value, (QQuick3DParticle, NoneType)):
+      raise TypeException('m_particle', value, QQuick3DParticle, NoneType)
+    #  writes the data member QQuick3DParticle *
+    #      QQuick3DParticleEmitter::m_particle
+    self.uglySide.call(
+        'ritual_set_23QQuick3DParticleEmitter10m_particle',
+        self._addressOf(value),
+    )
+
+  @m_shape.SET
+  def _setM_shape(self, value: QQuick3DParticleAbstractShape) -> None:
+    """
+    Writes Qt's data member 'QQuick3DParticleAbstractShape *
+    QQuick3DParticleEmitter::m_shape'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DParticleAbstractShape
+    if not isinstance(value, (QQuick3DParticleAbstractShape, NoneType)):
+      raise TypeException(
+          'm_shape', value, QQuick3DParticleAbstractShape, NoneType)
+    #  writes the data member QQuick3DParticleAbstractShape *
+    #      QQuick3DParticleEmitter::m_shape
+    self.uglySide.call(
+        'ritual_set_23QQuick3DParticleEmitter7m_shape',
+        self._addressOf(value),
+    )
+
+  @m_particleRotation.SET
+  def _setM_particleRotation(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DParticleEmitter::m_particleRotation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_particleRotation', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DParticleEmitter::m_particleRotation
+    self.uglySide.call(
+        'ritual_set_23QQuick3DParticleEmitter18m_particleRotation',
+        self._valueOf(value),
+    )
+
+  @m_particleRotationVariation.SET
+  def _setM_particleRotationVariation(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DParticleEmitter::m_particleRotationVariation'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_particleRotationVariation', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DParticleEmitter::m_particleRotationVariation
+    self.uglySide.call(
+        'ritual_set_23QQuick3DParticleEmitter27m_particleRotationVariation',
+        self._valueOf(value),
+    )
+
+  @m_particleRotationVelocity.SET
+  def _setM_particleRotationVelocity(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DParticleEmitter::m_particleRotationVelocity'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_particleRotationVelocity', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DParticleEmitter::m_particleRotationVelocity
+    self.uglySide.call(
+        'ritual_set_23QQuick3DParticleEmitter26m_particleRotationVelocity',
+        self._valueOf(value),
+    )
+
+  @m_particleRotationVelocityVariation.SET
+  def _setM_particleRotationVelocityVariation(
+      self,
+      value: QVector3D,
+  ) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DParticleEmitter::m_particleRotationVelocityVariation'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException(
+          'm_particleRotationVelocityVariation', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DParticleEmitter::m_particleRotationVelocityVariation
+    self.uglySide.call(
+        'ritual_set_23QQuick3DParticleEmitter35m_particleRotationVelocityVa'
+        'riation',
+        self._valueOf(value),
+    )
+
+  @m_enabled.SET
+  def _setM_enabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DParticleEmitter::m_enabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enabled', value, bool)
+    #  writes the data member bool QQuick3DParticleEmitter::m_enabled
+    self.uglySide.call(
+        'ritual_set_23QQuick3DParticleEmitter9m_enabled', value,
+    )
+
+  @m_burstGenerated.SET
+  def _setM_burstGenerated(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DParticleEmitter::m_burstGenerated'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_burstGenerated', value, bool)
+    #  writes the data member bool QQuick3DParticleEmitter::m_burstGenerated
+    self.uglySide.call(
+        'ritual_set_23QQuick3DParticleEmitter16m_burstGenerated', value,
+    )
+
+  @m_systemSharedParent.SET
+  def _setM_systemSharedParent(self, value: QQuick3DNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DNode *
+    QQuick3DParticleEmitter::m_systemSharedParent'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuick3DNode, NoneType)):
+      raise TypeException(
+          'm_systemSharedParent', value, QQuick3DNode, NoneType)
+    #  writes the data member QQuick3DNode *
+    #      QQuick3DParticleEmitter::m_systemSharedParent
+    self.uglySide.call(
+        'ritual_set_23QQuick3DParticleEmitter20m_systemSharedParent',
+        self._addressOf(value),
+    )
+
+  @m_emitBursts.SET
+  def _setM_emitBursts(
+      self,
+      value: QList[QQuick3DParticleEmitBurst],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QQuick3DParticleEmitBurst *>
+    QQuick3DParticleEmitter::m_emitBursts'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DParticleEmitBurst
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DParticleEmitBurst](value)
+    if not isinstance(value, QList[QQuick3DParticleEmitBurst]):
+      raise TypeException(
+          'm_emitBursts', value, QList[QQuick3DParticleEmitBurst])
+    #  writes the data member QList<QQuick3DParticleEmitBurst *>
+    #      QQuick3DParticleEmitter::m_emitBursts
+    self.uglySide.call(
+        'ritual_set_23QQuick3DParticleEmitter12m_emitBursts',
+        self._valueOf(value),
+    )
+
+  @m_reversed.SET
+  def _setM_reversed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DParticleEmitter::m_reversed'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_reversed', value, bool)
+    #  writes the data member bool QQuick3DParticleEmitter::m_reversed
+    self.uglySide.call(
+        'ritual_set_23QQuick3DParticleEmitter10m_reversed', value,
+    )
+
+  @m_emitMode.SET
+  def _setM_emitMode(self, value: EmitMode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DParticleEmitter::EmitMode
+    QQuick3DParticleEmitter::m_emitMode'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DParticleEmitter.EmitMode):
+      raise TypeException(
+          'm_emitMode', value, QQuick3DParticleEmitter.EmitMode)
+    #  writes the data member EmitMode QQuick3DParticleEmitter::m_emitMode
+    self.uglySide.call(
+        'ritual_set_23QQuick3DParticleEmitter10m_emitMode', value.value,
+    )
 
   @overload(bool)
   def setEnabled(self, enabled: bool) -> None:
@@ -1829,3 +2588,17 @@ class QQuick3DParticleEmitter(QQuick3DNode):
         "Qt's 'QQmlListProperty<QQuick3DParticleEmitBurst> "
         "QQuick3DParticleEmitter::emitBursts()': gives a type Python has no "
         "way to take yet.")
+
+
+#  Qt's 'QList<QQuick3DParticleEmitter *>': the list of
+#  QQuick3DParticleEmitter, which 'QList[QQuick3DParticleEmitter]' gives. It
+#  is made here, so that there is one as soon as there can be a
+#  QQuick3DParticleEmitter.
+QList.createKind(
+    QQuick3DParticleEmitter, 'address',
+    make='ritual_list_make_QQuick3DParticleEmitter_ptr',
+    add='ritual_list_add_QQuick3DParticleEmitter_ptr',
+    size='ritual_list_size_QQuick3DParticleEmitter_ptr',
+    at='ritual_list_at_QQuick3DParticleEmitter_ptr',
+    drop='ritual_list_drop_QQuick3DParticleEmitter_ptr',
+)

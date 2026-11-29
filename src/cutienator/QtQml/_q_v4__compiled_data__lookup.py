@@ -14,11 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 
 
 class Lookup(CuteMixin, metaclass=MetaCute):
@@ -35,7 +37,7 @@ class Lookup(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QV4::CompiledData::Lookup that has a ritual and that
   Python can call so far, 3 names in all: 'type', 'nameIndex', 'mode'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -153,6 +155,18 @@ class Lookup(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Lookup:
+    """
+    Gives a new QV4::CompiledData::Lookup made by Qt's copy constructor: a
+    C++ QV4::CompiledData::Lookup of its own, which Python owns, holding what
+    this one holds.
+    """
+    return Lookup(self)
+
+  def __deepcopy__(self, memo: dict) -> Lookup:
+    """As '__copy__': C++ copies a QV4::CompiledData::Lookup whole."""
+    return Lookup(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -199,6 +213,28 @@ class Lookup(CuteMixin, metaclass=MetaCute):
         type.value, mode.value, nameIndex,
     ))
 
+  @overload(THIS)
+  def __init__(self, other: Lookup) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::CompiledData::Lookup::Lookup(const
+    QV4::CompiledData::Lookup &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-lookup.html#Lookup
+
+    Parameters
+    ----------
+
+    other : Lookup
+      Passed on as a value: Qt reads the C++ QV4::CompiledData::Lookup, which
+      stays Python's own.
+    """
+    #  QV4::CompiledData::Lookup::Lookup(const QV4::CompiledData::Lookup
+    #      &other)
+    self._noteCreation(Lookup, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData6LookupC1ERKS1_', self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -218,3 +254,16 @@ class Lookup(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QV4::CompiledData::Lookup>': the list of
+#  QV4::CompiledData::Lookup, which 'QList[Lookup]' gives. It is made here,
+#  so that there is one as soon as there can be a QV4::CompiledData::Lookup.
+QList.createKind(
+    Lookup, 'value',
+    make='ritual_list_make_QV4__CompiledData__Lookup',
+    add='ritual_list_add_QV4__CompiledData__Lookup',
+    size='ritual_list_size_QV4__CompiledData__Lookup',
+    at='ritual_list_at_QV4__CompiledData__Lookup',
+    drop='ritual_list_drop_QV4__CompiledData__Lookup',
+)

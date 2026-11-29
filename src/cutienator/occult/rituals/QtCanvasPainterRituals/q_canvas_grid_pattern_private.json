@@ -38,6 +38,54 @@
     ],
     "ritual_own_ZNK25QCanvasGridPatternPrivate11createPaintEP14QCanvasPainter": [
       "address", "address", "address"
+    ],
+    "ritual_get_25QCanvasGridPatternPrivate5paint": ["address", "address"],
+    "ritual_set_25QCanvasGridPatternPrivate5paint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QCanvasGridPatternPrivate9lineColor": [
+      "address", "address"
+    ],
+    "ritual_set_25QCanvasGridPatternPrivate9lineColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QCanvasGridPatternPrivate15backgroundColor": [
+      "address", "address"
+    ],
+    "ritual_set_25QCanvasGridPatternPrivate15backgroundColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QCanvasGridPatternPrivate1x": ["double", "address"],
+    "ritual_set_25QCanvasGridPatternPrivate1x": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QCanvasGridPatternPrivate1y": ["double", "address"],
+    "ritual_set_25QCanvasGridPatternPrivate1y": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QCanvasGridPatternPrivate5width": ["double", "address"],
+    "ritual_set_25QCanvasGridPatternPrivate5width": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QCanvasGridPatternPrivate6height": ["double", "address"],
+    "ritual_set_25QCanvasGridPatternPrivate6height": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QCanvasGridPatternPrivate7feather": ["double", "address"],
+    "ritual_set_25QCanvasGridPatternPrivate7feather": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QCanvasGridPatternPrivate5angle": ["double", "address"],
+    "ritual_set_25QCanvasGridPatternPrivate5angle": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QCanvasGridPatternPrivate9lineWidth": ["double", "address"],
+    "ritual_set_25QCanvasGridPatternPrivate9lineWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QCanvasGridPatternPrivate7changed": ["bool", "address"],
+    "ritual_set_25QCanvasGridPatternPrivate7changed": [
+      "nothing", "address", "bool"
     ]
   }
 }

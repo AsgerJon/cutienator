@@ -63,6 +63,90 @@
     ],
     "ritual_own_ZN10Qt3DRender6Render12PickingProxy16syncFromFrontEndEPKN8Qt3DCore5QNodeEb": [
       "nothing", "address", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingProxy12m_geometryId": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingProxy12m_geometryId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingProxy15m_instanceCount": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingProxy15m_instanceCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingProxy13m_vertexCount": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingProxy13m_vertexCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingProxy13m_indexOffset": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingProxy13m_indexOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingProxy15m_firstInstance": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingProxy15m_firstInstance": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingProxy13m_firstVertex": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingProxy13m_firstVertex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingProxy23m_indexBufferByteOffset": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingProxy23m_indexBufferByteOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingProxy19m_restartIndexValue": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingProxy19m_restartIndexValue": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingProxy18m_verticesPerPatch": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingProxy18m_verticesPerPatch": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingProxy25m_primitiveRestartEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingProxy25m_primitiveRestartEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingProxy7m_dirty": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingProxy7m_dirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingProxy7m_valid": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingProxy7m_valid": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingProxy15m_primitiveType": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingProxy15m_primitiveType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingProxy9m_manager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingProxy9m_manager": [
+      "nothing", "address", "address"
     ]
   }
 }

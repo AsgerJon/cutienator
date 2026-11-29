@@ -14,11 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
-from . import QCborValue
+from . import QCborValue, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -48,8 +51,10 @@ class Element(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtCbor::Element that has a ritual and that Python
-  can call so far, 1 name in all: 'fpvalue'. It can be made from Python, in 2
-  ways; see '__init__'.
+  can call so far, 1 name in all: 'fpvalue'. It can be made from Python, in 3
+  ways; see '__init__'. The data members of Qt's QtCbor::Element that Python
+  can read are attributes, 2 in all: 'type', 'flags'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -116,12 +121,40 @@ class Element(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtCbor::Element, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  type = Field()
+  flags = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @type.GET
+  def _getType(self) -> QCborValue.Type:
+    """
+    Reads Qt's data member 'QCborValue::Type QtCbor::Element::type'.
+    """
+    #  reads the data member QCborValue::Type QtCbor::Element::type
+    return QCborValue.Type(self.uglySide.call(
+        'ritual_get_6QtCbor7Element4type',
+    ))
+
+  @flags.GET
+  def _getFlags(self) -> ValueFlags:
+    """
+    Reads Qt's data member 'QtCbor::Element::ValueFlags
+    QtCbor::Element::flags'.
+    """
+    #  reads the data member ValueFlags QtCbor::Element::flags
+    return Element.ValueFlags(self.uglySide.call(
+        'ritual_get_6QtCbor7Element5flags',
+    ))
 
   def fpvalue(self) -> float:
     """
@@ -136,6 +169,29 @@ class Element(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @type.SET
+  def _setType(self, value: QCborValue.Type) -> None:
+    """
+    Writes Qt's data member 'QCborValue::Type QtCbor::Element::type'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QCborValue.Type):
+      raise TypeException('type', value, QCborValue.Type)
+    #  writes the data member QCborValue::Type QtCbor::Element::type
+    self.uglySide.call('ritual_set_6QtCbor7Element4type', value.value)
+
+  @flags.SET
+  def _setFlags(self, value: ValueFlags) -> None:
+    """
+    Writes Qt's data member 'QtCbor::Element::ValueFlags
+    QtCbor::Element::flags'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, Element.ValueFlags):
+      raise TypeException('flags', value, Element.ValueFlags)
+    #  writes the data member ValueFlags QtCbor::Element::flags
+    self.uglySide.call('ritual_set_6QtCbor7Element5flags', value.value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,6 +199,18 @@ class Element(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> Element:
+    """
+    Gives a new QtCbor::Element made by Qt's copy constructor: a C++
+    QtCbor::Element of its own, which Python owns, holding what this one
+    holds.
+    """
+    return Element(self)
+
+  def __deepcopy__(self, memo: dict) -> Element:
+    """As '__copy__': C++ copies a QtCbor::Element whole."""
+    return Element(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -224,6 +292,26 @@ class Element(CuteMixin, metaclass=MetaCute):
         self._addressOf(d), t.value, f.value,
     ))
 
+  @overload(THIS)
+  def __init__(self, other: Element) -> None:
+    """
+    Notes what was given, for Qt's 'QtCbor::Element::Element(const
+    QtCbor::Element &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtcbor-element.html#Element
+
+    Parameters
+    ----------
+
+    other : Element
+      Passed on as a value: Qt reads the C++ QtCbor::Element, which stays
+      Python's own.
+    """
+    #  QtCbor::Element::Element(const QtCbor::Element &other)
+    self._noteCreation(Element, lambda: Rituals.call(
+        'ritual_ZN6QtCbor7ElementC1ERKS0_', self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -243,3 +331,16 @@ class Element(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QtCbor::Element>': the list of QtCbor::Element, which
+#  'QList[Element]' gives. It is made here, so that there is one as soon as
+#  there can be a QtCbor::Element.
+QList.createKind(
+    Element, 'value',
+    make='ritual_list_make_QtCbor__Element',
+    add='ritual_list_add_QtCbor__Element',
+    size='ritual_list_size_QtCbor__Element',
+    at='ritual_list_at_QtCbor__Element',
+    drop='ritual_list_drop_QtCbor__Element',
+)

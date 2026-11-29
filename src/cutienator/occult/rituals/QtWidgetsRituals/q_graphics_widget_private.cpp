@@ -1650,3 +1650,267 @@ void ritual_own_ZN22QGraphicsWidgetPrivate11resetHeightEv(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+#include <QtGui/qaction.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QGraphicsLayout * QGraphicsWidgetPrivate::layout
+extern "C" Q_DECL_EXPORT
+QGraphicsLayout *ritual_get_22QGraphicsWidgetPrivate6layout(
+    QGraphicsWidgetPrivate *self) {
+  return self->layout;
+}
+
+//  writes the data member QGraphicsLayout * QGraphicsWidgetPrivate::layout
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsWidgetPrivate6layout(
+    QGraphicsWidgetPrivate *self,
+    QGraphicsLayout *value) {
+  self->layout = value;
+}
+
+//  reads the data member QPalette QGraphicsWidgetPrivate::palette
+extern "C" Q_DECL_EXPORT
+QPalette *ritual_get_22QGraphicsWidgetPrivate7palette(
+    QGraphicsWidgetPrivate *self) {
+  return &self->palette;
+}
+
+//  writes the data member QPalette QGraphicsWidgetPrivate::palette
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsWidgetPrivate7palette(
+    QGraphicsWidgetPrivate *self,
+    const QPalette *value) {
+  self->palette = *value;
+}
+
+//  reads the data member uint
+//      QGraphicsWidgetPrivate::inheritedPaletteResolveMask
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QGraphicsWidgetPrivate27inheritedPaletteResolveMask(
+    QGraphicsWidgetPrivate *self) {
+  return self->inheritedPaletteResolveMask;
+}
+
+//  writes the data member uint
+//      QGraphicsWidgetPrivate::inheritedPaletteResolveMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsWidgetPrivate27inheritedPaletteResolveMask(
+    QGraphicsWidgetPrivate *self,
+    uint value) {
+  self->inheritedPaletteResolveMask = value;
+}
+
+//  reads the data member QFont QGraphicsWidgetPrivate::font
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_22QGraphicsWidgetPrivate4font(
+    QGraphicsWidgetPrivate *self) {
+  return &self->font;
+}
+
+//  writes the data member QFont QGraphicsWidgetPrivate::font
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsWidgetPrivate4font(
+    QGraphicsWidgetPrivate *self,
+    const QFont *value) {
+  self->font = *value;
+}
+
+//  reads the data member uint
+//      QGraphicsWidgetPrivate::inheritedFontResolveMask
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QGraphicsWidgetPrivate24inheritedFontResolveMask(
+    QGraphicsWidgetPrivate *self) {
+  return self->inheritedFontResolveMask;
+}
+
+//  writes the data member uint
+//      QGraphicsWidgetPrivate::inheritedFontResolveMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsWidgetPrivate24inheritedFontResolveMask(
+    QGraphicsWidgetPrivate *self,
+    uint value) {
+  self->inheritedFontResolveMask = value;
+}
+
+//  reads the data member quint32 QGraphicsWidgetPrivate::attributes
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_22QGraphicsWidgetPrivate10attributes(
+    QGraphicsWidgetPrivate *self) {
+  return self->attributes;
+}
+
+//  writes the data member quint32 QGraphicsWidgetPrivate::attributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsWidgetPrivate10attributes(
+    QGraphicsWidgetPrivate *self,
+    quint32 value) {
+  self->attributes = value;
+}
+
+//  reads the data member quint32 QGraphicsWidgetPrivate::inSetGeometry
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_22QGraphicsWidgetPrivate13inSetGeometry(
+    QGraphicsWidgetPrivate *self) {
+  return self->inSetGeometry;
+}
+
+//  writes the data member quint32 QGraphicsWidgetPrivate::inSetGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsWidgetPrivate13inSetGeometry(
+    QGraphicsWidgetPrivate *self,
+    quint32 value) {
+  self->inSetGeometry = value;
+}
+
+//  reads the data member quint32 QGraphicsWidgetPrivate::polished
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_22QGraphicsWidgetPrivate8polished(
+    QGraphicsWidgetPrivate *self) {
+  return self->polished;
+}
+
+//  writes the data member quint32 QGraphicsWidgetPrivate::polished
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsWidgetPrivate8polished(
+    QGraphicsWidgetPrivate *self,
+    quint32 value) {
+  self->polished = value;
+}
+
+//  reads the data member quint32 QGraphicsWidgetPrivate::inSetPos
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_22QGraphicsWidgetPrivate8inSetPos(
+    QGraphicsWidgetPrivate *self) {
+  return self->inSetPos;
+}
+
+//  writes the data member quint32 QGraphicsWidgetPrivate::inSetPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsWidgetPrivate8inSetPos(
+    QGraphicsWidgetPrivate *self,
+    quint32 value) {
+  self->inSetPos = value;
+}
+
+//  reads the data member quint32 QGraphicsWidgetPrivate::autoFillBackground
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_22QGraphicsWidgetPrivate18autoFillBackground(
+    QGraphicsWidgetPrivate *self) {
+  return self->autoFillBackground;
+}
+
+//  writes the data member quint32 QGraphicsWidgetPrivate::autoFillBackground
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsWidgetPrivate18autoFillBackground(
+    QGraphicsWidgetPrivate *self,
+    quint32 value) {
+  self->autoFillBackground = value;
+}
+
+//  reads the data member Qt::FocusPolicy QGraphicsWidgetPrivate::focusPolicy
+extern "C" Q_DECL_EXPORT
+Qt::FocusPolicy ritual_get_22QGraphicsWidgetPrivate11focusPolicy(
+    QGraphicsWidgetPrivate *self) {
+  return self->focusPolicy;
+}
+
+//  writes the data member Qt::FocusPolicy
+//      QGraphicsWidgetPrivate::focusPolicy
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsWidgetPrivate11focusPolicy(
+    QGraphicsWidgetPrivate *self,
+    Qt::FocusPolicy value) {
+  self->focusPolicy = value;
+}
+
+//  reads the data member QGraphicsWidget * QGraphicsWidgetPrivate::focusNext
+extern "C" Q_DECL_EXPORT
+QGraphicsWidget *ritual_get_22QGraphicsWidgetPrivate9focusNext(
+    QGraphicsWidgetPrivate *self) {
+  return self->focusNext;
+}
+
+//  writes the data member QGraphicsWidget *
+//      QGraphicsWidgetPrivate::focusNext
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsWidgetPrivate9focusNext(
+    QGraphicsWidgetPrivate *self,
+    QGraphicsWidget *value) {
+  self->focusNext = value;
+}
+
+//  reads the data member QGraphicsWidget * QGraphicsWidgetPrivate::focusPrev
+extern "C" Q_DECL_EXPORT
+QGraphicsWidget *ritual_get_22QGraphicsWidgetPrivate9focusPrev(
+    QGraphicsWidgetPrivate *self) {
+  return self->focusPrev;
+}
+
+//  writes the data member QGraphicsWidget *
+//      QGraphicsWidgetPrivate::focusPrev
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsWidgetPrivate9focusPrev(
+    QGraphicsWidgetPrivate *self,
+    QGraphicsWidget *value) {
+  self->focusPrev = value;
+}
+
+//  reads the data member Qt::WindowFlags QGraphicsWidgetPrivate::windowFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QGraphicsWidgetPrivate11windowFlags(
+    QGraphicsWidgetPrivate *self) {
+  return static_cast<int>(self->windowFlags.toInt());
+}
+
+//  writes the data member Qt::WindowFlags
+//      QGraphicsWidgetPrivate::windowFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsWidgetPrivate11windowFlags(
+    QGraphicsWidgetPrivate *self,
+    int value) {
+  self->windowFlags = QFlags<Qt::WindowType>::fromInt(value);
+}
+
+//  reads the data member bool QGraphicsWidgetPrivate::setWindowFrameMargins
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QGraphicsWidgetPrivate21setWindowFrameMargins(
+    QGraphicsWidgetPrivate *self) {
+  return self->setWindowFrameMargins;
+}
+
+//  writes the data member bool QGraphicsWidgetPrivate::setWindowFrameMargins
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsWidgetPrivate21setWindowFrameMargins(
+    QGraphicsWidgetPrivate *self,
+    bool value) {
+  self->setWindowFrameMargins = value;
+}
+
+#if !defined(QT_NO_ACTION)
+//  reads the data member QList<QAction *> QGraphicsWidgetPrivate::actions
+extern "C" Q_DECL_EXPORT
+QList<QAction *> *ritual_get_22QGraphicsWidgetPrivate7actions(
+    QGraphicsWidgetPrivate *self) {
+  return &self->actions;
+}
+#endif  // !defined(QT_NO_ACTION)
+
+#if !defined(QT_NO_ACTION)
+//  writes the data member QList<QAction *> QGraphicsWidgetPrivate::actions
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsWidgetPrivate7actions(
+    QGraphicsWidgetPrivate *self,
+    const QList<QAction *> *value) {
+  self->actions = *value;
+}
+#endif  // !defined(QT_NO_ACTION)
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

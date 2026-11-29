@@ -96,3 +96,26 @@ void ritual_ZN29QWindowSystemInterfacePrivate21WindowSystemEventList6removeEPKNS
     const QWindowSystemInterfacePrivate::WindowSystemEvent *e) {
   self->remove(e);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<WindowSystemEvent *>
+//      QWindowSystemInterfacePrivate::WindowSystemEventList::impl
+extern "C" Q_DECL_EXPORT
+QList<QWindowSystemInterfacePrivate::WindowSystemEvent *> *ritual_get_29QWindowSystemInterfacePrivate21WindowSystemEventList4impl(
+    QWindowSystemInterfacePrivate::WindowSystemEventList *self) {
+  return &self->impl;
+}
+
+//  writes the data member QList<WindowSystemEvent *>
+//      QWindowSystemInterfacePrivate::WindowSystemEventList::impl
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate21WindowSystemEventList4impl(
+    QWindowSystemInterfacePrivate::WindowSystemEventList *self,
+    const QList<QWindowSystemInterfacePrivate::WindowSystemEvent *> *value) {
+  self->impl = *value;
+}

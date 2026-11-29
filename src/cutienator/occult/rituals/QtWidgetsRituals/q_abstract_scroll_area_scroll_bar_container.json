@@ -16,6 +16,24 @@
     ],
     "ritual_ZNK37QAbstractScrollAreaScrollBarContainer20scrollBarLayoutIndexEv": [
       "int", "address"
+    ],
+    "ritual_get_37QAbstractScrollAreaScrollBarContainer9scrollBar": [
+      "address", "address"
+    ],
+    "ritual_set_37QAbstractScrollAreaScrollBarContainer9scrollBar": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_37QAbstractScrollAreaScrollBarContainer6layout": [
+      "address", "address"
+    ],
+    "ritual_set_37QAbstractScrollAreaScrollBarContainer6layout": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_37QAbstractScrollAreaScrollBarContainer11orientation": [
+      "int", "address"
+    ],
+    "ritual_set_37QAbstractScrollAreaScrollBarContainer11orientation": [
+      "nothing", "address", "int"
     ]
   }
 }

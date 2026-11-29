@@ -23,6 +23,16 @@
     "ritual_ZNK16QSGBatchRenderer4Rect19isOutsideFloatRangeEv": [
       "bool", "address"
     ],
-    "ritual_ZN16QSGBatchRenderer4RectD1Ev": ["nothing", "address"]
+    "ritual_ZN16QSGBatchRenderer4RectD1Ev": ["nothing", "address"],
+    "ritual_ZN16QSGBatchRenderer4RectC1Ev": ["address"],
+    "ritual_ZN16QSGBatchRenderer4RectC1ERKS0_": ["address", "address"],
+    "ritual_get_16QSGBatchRenderer4Rect2tl": ["address", "address"],
+    "ritual_set_16QSGBatchRenderer4Rect2tl": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer4Rect2br": ["address", "address"],
+    "ritual_set_16QSGBatchRenderer4Rect2br": [
+      "nothing", "address", "address"
+    ]
   }
 }

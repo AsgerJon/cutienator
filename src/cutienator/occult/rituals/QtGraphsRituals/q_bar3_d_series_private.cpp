@@ -737,3 +737,164 @@ void ritual_own_ZN19QBar3DSeriesPrivate15createItemLabelEv(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))
+
+//  reads the data member QStringList QBar3DSeriesPrivate::m_rowLabels
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_19QBar3DSeriesPrivate11m_rowLabels(
+    QBar3DSeriesPrivate *self) {
+  return &self->m_rowLabels;
+}
+
+//  writes the data member QStringList QBar3DSeriesPrivate::m_rowLabels
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QBar3DSeriesPrivate11m_rowLabels(
+    QBar3DSeriesPrivate *self,
+    const QList<QString> *value) {
+  self->m_rowLabels = *value;
+}
+
+//  reads the data member QStringList QBar3DSeriesPrivate::m_columnLabels
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_19QBar3DSeriesPrivate14m_columnLabels(
+    QBar3DSeriesPrivate *self) {
+  return &self->m_columnLabels;
+}
+
+//  writes the data member QStringList QBar3DSeriesPrivate::m_columnLabels
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QBar3DSeriesPrivate14m_columnLabels(
+    QBar3DSeriesPrivate *self,
+    const QList<QString> *value) {
+  self->m_columnLabels = *value;
+}
+
+//  reads the data member QStringList QBar3DSeriesPrivate::m_customRowLabels
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_19QBar3DSeriesPrivate17m_customRowLabels(
+    QBar3DSeriesPrivate *self) {
+  return &self->m_customRowLabels;
+}
+
+//  writes the data member QStringList QBar3DSeriesPrivate::m_customRowLabels
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QBar3DSeriesPrivate17m_customRowLabels(
+    QBar3DSeriesPrivate *self,
+    const QList<QString> *value) {
+  self->m_customRowLabels = *value;
+}
+
+//  reads the data member QStringList
+//      QBar3DSeriesPrivate::m_customColumnLabels
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_19QBar3DSeriesPrivate20m_customColumnLabels(
+    QBar3DSeriesPrivate *self) {
+  return &self->m_customColumnLabels;
+}
+
+//  writes the data member QStringList
+//      QBar3DSeriesPrivate::m_customColumnLabels
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QBar3DSeriesPrivate20m_customColumnLabels(
+    QBar3DSeriesPrivate *self,
+    const QList<QString> *value) {
+  self->m_customColumnLabels = *value;
+}
+
+//  reads the data member QPoint QBar3DSeriesPrivate::m_selectedBar
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_19QBar3DSeriesPrivate13m_selectedBar(
+    QBar3DSeriesPrivate *self) {
+  return &self->m_selectedBar;
+}
+
+//  writes the data member QPoint QBar3DSeriesPrivate::m_selectedBar
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QBar3DSeriesPrivate13m_selectedBar(
+    QBar3DSeriesPrivate *self,
+    const QPoint *value) {
+  self->m_selectedBar = *value;
+}
+
+//  reads the data member QList<QColor> QBar3DSeriesPrivate::m_rowColors
+extern "C" Q_DECL_EXPORT
+QList<QColor> *ritual_get_19QBar3DSeriesPrivate11m_rowColors(
+    QBar3DSeriesPrivate *self) {
+  return &self->m_rowColors;
+}
+
+//  writes the data member QList<QColor> QBar3DSeriesPrivate::m_rowColors
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QBar3DSeriesPrivate11m_rowColors(
+    QBar3DSeriesPrivate *self,
+    const QList<QColor> *value) {
+  self->m_rowColors = *value;
+}
+
+//  reads the data member bool QBar3DSeriesPrivate::m_valueColoring
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QBar3DSeriesPrivate15m_valueColoring(
+    QBar3DSeriesPrivate *self) {
+  return self->m_valueColoring;
+}
+
+//  writes the data member bool QBar3DSeriesPrivate::m_valueColoring
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QBar3DSeriesPrivate15m_valueColoring(
+    QBar3DSeriesPrivate *self,
+    bool value) {
+  self->m_valueColoring = value;
+}
+
+//  reads the data member QCategory3DAxis * QBar3DSeriesPrivate::m_rowAxis
+extern "C" Q_DECL_EXPORT
+QCategory3DAxis *ritual_get_19QBar3DSeriesPrivate9m_rowAxis(
+    QBar3DSeriesPrivate *self) {
+  return self->m_rowAxis;
+}
+
+//  writes the data member QCategory3DAxis * QBar3DSeriesPrivate::m_rowAxis
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QBar3DSeriesPrivate9m_rowAxis(
+    QBar3DSeriesPrivate *self,
+    QCategory3DAxis *value) {
+  self->m_rowAxis = value;
+}
+
+//  reads the data member QValue3DAxis * QBar3DSeriesPrivate::m_valueAxis
+extern "C" Q_DECL_EXPORT
+QValue3DAxis *ritual_get_19QBar3DSeriesPrivate11m_valueAxis(
+    QBar3DSeriesPrivate *self) {
+  return self->m_valueAxis;
+}
+
+//  writes the data member QValue3DAxis * QBar3DSeriesPrivate::m_valueAxis
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QBar3DSeriesPrivate11m_valueAxis(
+    QBar3DSeriesPrivate *self,
+    QValue3DAxis *value) {
+  self->m_valueAxis = value;
+}
+
+//  reads the data member QCategory3DAxis * QBar3DSeriesPrivate::m_columnAxis
+extern "C" Q_DECL_EXPORT
+QCategory3DAxis *ritual_get_19QBar3DSeriesPrivate12m_columnAxis(
+    QBar3DSeriesPrivate *self) {
+  return self->m_columnAxis;
+}
+
+//  writes the data member QCategory3DAxis *
+//      QBar3DSeriesPrivate::m_columnAxis
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QBar3DSeriesPrivate12m_columnAxis(
+    QBar3DSeriesPrivate *self,
+    QCategory3DAxis *value) {
+  self->m_columnAxis = value;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))

@@ -27,6 +27,26 @@
     ],
     "ritual_own_ZNK20FaviconImageResponse14textureFactoryEv": [
       "address", "address"
+    ],
+    "ritual_get_20FaviconImageResponse7m_image": ["address", "address"],
+    "ritual_set_20FaviconImageResponse7m_image": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20FaviconImageResponse13m_imageSource": [
+      "address", "address"
+    ],
+    "ritual_set_20FaviconImageResponse13m_imageSource": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20FaviconImageResponse15m_requestedSize": [
+      "address", "address"
+    ],
+    "ritual_set_20FaviconImageResponse15m_requestedSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20FaviconImageResponse11m_isIconUrl": ["bool", "address"],
+    "ritual_set_20FaviconImageResponse11m_isIconUrl": [
+      "nothing", "address", "bool"
     ]
   }
 }

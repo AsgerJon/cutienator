@@ -15,9 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QDynamicMetaObjectData, QMetaObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -56,8 +58,7 @@ class QAbstractDynamicMetaObject(QDynamicMetaObjectData, QMetaObject):
 
   Every function of Qt's QAbstractDynamicMetaObject that has a ritual and
   that Python can call so far, 2 names in all: 'toDynamicMetaObject',
-  'createProperty'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  'createProperty'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -155,9 +156,60 @@ class QAbstractDynamicMetaObject(QDynamicMetaObjectData, QMetaObject):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QAbstractDynamicMetaObject:
+    """
+    Gives a new QAbstractDynamicMetaObject made by Qt's copy constructor: a
+    C++ QAbstractDynamicMetaObject of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QAbstractDynamicMetaObject(self)
+
+  def __deepcopy__(self, memo: dict) -> QAbstractDynamicMetaObject:
+    """As '__copy__': C++ copies a QAbstractDynamicMetaObject whole."""
+    return QAbstractDynamicMetaObject(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAbstractDynamicMetaObject::QAbstractDynamicMetaObject()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractdynamicmetaobject.html
+    """
+    #  QAbstractDynamicMetaObject::QAbstractDynamicMetaObject()
+    self._noteCreation(QAbstractDynamicMetaObject, lambda: Rituals.call(
+        'ritual_ZN26QAbstractDynamicMetaObjectC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QAbstractDynamicMetaObject) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAbstractDynamicMetaObject::QAbstractDynamicMetaObject(const
+    QAbstractDynamicMetaObject &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractdynamicmetaobject.html
+
+    Parameters
+    ----------
+
+    other : QAbstractDynamicMetaObject
+      Passed on as a value: Qt reads the C++ QAbstractDynamicMetaObject,
+      which stays Python's own.
+    """
+    #  QAbstractDynamicMetaObject::QAbstractDynamicMetaObject(const
+    #      QAbstractDynamicMetaObject &other)
+    self._noteCreation(QAbstractDynamicMetaObject, lambda: Rituals.call(
+        'ritual_ZN26QAbstractDynamicMetaObjectC1ERKS_',
+        self._valueOf(other, 'QAbstractDynamicMetaObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

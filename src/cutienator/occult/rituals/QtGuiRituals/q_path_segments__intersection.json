@@ -8,6 +8,20 @@
     "ritual_ZNK13QPathSegments12IntersectionltERKS0_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN13QPathSegments12IntersectionD1Ev": ["nothing", "address"]
+    "ritual_ZN13QPathSegments12IntersectionD1Ev": ["nothing", "address"],
+    "ritual_ZN13QPathSegments12IntersectionC1Ev": ["address"],
+    "ritual_ZN13QPathSegments12IntersectionC1ERKS0_": ["address", "address"],
+    "ritual_get_13QPathSegments12Intersection1t": ["double", "address"],
+    "ritual_set_13QPathSegments12Intersection1t": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_13QPathSegments12Intersection6vertex": ["int", "address"],
+    "ritual_set_13QPathSegments12Intersection6vertex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13QPathSegments12Intersection4next": ["int", "address"],
+    "ritual_set_13QPathSegments12Intersection4next": [
+      "nothing", "address", "int"
+    ]
   }
 }

@@ -542,3 +542,79 @@ void ritual_drop_QtBluezPeripheralApplication__ManagedObjectList(
 }
 
 #endif  // QT_CONFIG(bluez)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(bluez)
+
+//  reads the data member QString QtBluezPeripheralApplication::m_objectPath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_28QtBluezPeripheralApplication12m_objectPath(
+    QtBluezPeripheralApplication *self) {
+  return new QString(self->m_objectPath);
+}
+
+//  writes the data member QString QtBluezPeripheralApplication::m_objectPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QtBluezPeripheralApplication12m_objectPath(
+    QtBluezPeripheralApplication *self,
+    const QString *value) {
+  self->m_objectPath = *value;
+}
+
+//  reads the data member
+//      QtBluetoothPrivate::OrgFreedesktopDBusObjectManagerAdaptor *
+//      QtBluezPeripheralApplication::m_objectManager
+extern "C" Q_DECL_EXPORT
+QtBluetoothPrivate::OrgFreedesktopDBusObjectManagerAdaptor *ritual_get_28QtBluezPeripheralApplication15m_objectManager(
+    QtBluezPeripheralApplication *self) {
+  return self->m_objectManager;
+}
+
+//  writes the data member
+//      QtBluetoothPrivate::OrgFreedesktopDBusObjectManagerAdaptor *
+//      QtBluezPeripheralApplication::m_objectManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QtBluezPeripheralApplication15m_objectManager(
+    QtBluezPeripheralApplication *self,
+    QtBluetoothPrivate::OrgFreedesktopDBusObjectManagerAdaptor *value) {
+  self->m_objectManager = value;
+}
+
+//  reads the data member QtBluetoothPrivate::OrgBluezGattManager1Interface *
+//      QtBluezPeripheralApplication::m_gattManager
+extern "C" Q_DECL_EXPORT
+QtBluetoothPrivate::OrgBluezGattManager1Interface *ritual_get_28QtBluezPeripheralApplication13m_gattManager(
+    QtBluezPeripheralApplication *self) {
+  return self->m_gattManager;
+}
+
+//  writes the data member QtBluetoothPrivate::OrgBluezGattManager1Interface
+//      * QtBluezPeripheralApplication::m_gattManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QtBluezPeripheralApplication13m_gattManager(
+    QtBluezPeripheralApplication *self,
+    QtBluetoothPrivate::OrgBluezGattManager1Interface *value) {
+  self->m_gattManager = value;
+}
+
+//  reads the data member bool
+//      QtBluezPeripheralApplication::m_applicationRegistered
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QtBluezPeripheralApplication23m_applicationRegistered(
+    QtBluezPeripheralApplication *self) {
+  return self->m_applicationRegistered;
+}
+
+//  writes the data member bool
+//      QtBluezPeripheralApplication::m_applicationRegistered
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QtBluezPeripheralApplication23m_applicationRegistered(
+    QtBluezPeripheralApplication *self,
+    bool value) {
+  self->m_applicationRegistered = value;
+}
+
+#endif  // QT_CONFIG(bluez)

@@ -45,3 +45,41 @@ bool ritual_ZN15QtWebEngineCore24AutofillPopupEventFilter11eventFilterEP7QObject
     QEvent *event) {
   return self->eventFilter(object, event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QtWebEngineCore::AutofillPopupController *
+//      QtWebEngineCore::AutofillPopupEventFilter::m_controller
+extern "C" Q_DECL_EXPORT
+QtWebEngineCore::AutofillPopupController *ritual_get_15QtWebEngineCore24AutofillPopupEventFilter12m_controller(
+    QtWebEngineCore::AutofillPopupEventFilter *self) {
+  return self->m_controller;
+}
+
+//  writes the data member QtWebEngineCore::AutofillPopupController *
+//      QtWebEngineCore::AutofillPopupEventFilter::m_controller
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QtWebEngineCore24AutofillPopupEventFilter12m_controller(
+    QtWebEngineCore::AutofillPopupEventFilter *self,
+    QtWebEngineCore::AutofillPopupController *value) {
+  self->m_controller = value;
+}
+
+//  reads the data member UIDelegatesManager *
+//      QtWebEngineCore::AutofillPopupEventFilter::m_manager
+extern "C" Q_DECL_EXPORT
+QtWebEngineCore::UIDelegatesManager *ritual_get_15QtWebEngineCore24AutofillPopupEventFilter9m_manager(
+    QtWebEngineCore::AutofillPopupEventFilter *self) {
+  return self->m_manager;
+}
+
+//  writes the data member UIDelegatesManager *
+//      QtWebEngineCore::AutofillPopupEventFilter::m_manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QtWebEngineCore24AutofillPopupEventFilter9m_manager(
+    QtWebEngineCore::AutofillPopupEventFilter *self,
+    QtWebEngineCore::UIDelegatesManager *value) {
+  self->m_manager = value;
+}

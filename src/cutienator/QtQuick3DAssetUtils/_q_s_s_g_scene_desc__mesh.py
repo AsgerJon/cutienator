@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -45,7 +48,9 @@ class Mesh(QSSGSceneDesc.Node):
   -----------
 
   No function of Qt's QSSGSceneDesc::Mesh yet. It can be made from Python, in
-  1 way; see '__init__'.
+  2 ways; see '__init__'. The data members of Qt's QSSGSceneDesc::Mesh that
+  Python can read are attributes, 1 in all: 'idx'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,6 +94,12 @@ class Mesh(QSSGSceneDesc.Node):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGSceneDesc::Mesh, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  idx = Field()
 
   #  Virtual Variables
 
@@ -96,9 +107,28 @@ class Mesh(QSSGSceneDesc.Node):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @idx.GET
+  def _getIdx(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QSSGSceneDesc::Mesh::idx'.
+    """
+    #  reads the data member qsizetype QSSGSceneDesc::Mesh::idx
+    return self.uglySide.call('ritual_get_13QSSGSceneDesc4Mesh3idx')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @idx.SET
+  def _setIdx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QSSGSceneDesc::Mesh::idx'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('idx', value, int)
+    #  writes the data member qsizetype QSSGSceneDesc::Mesh::idx
+    self.uglySide.call('ritual_set_13QSSGSceneDesc4Mesh3idx', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -107,6 +137,18 @@ class Mesh(QSSGSceneDesc.Node):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> Mesh:
+    """
+    Gives a new QSSGSceneDesc::Mesh made by Qt's copy constructor: a C++
+    QSSGSceneDesc::Mesh of its own, which Python owns, holding what this one
+    holds.
+    """
+    return Mesh(self)
+
+  def __deepcopy__(self, memo: dict) -> Mesh:
+    """As '__copy__': C++ copies a QSSGSceneDesc::Mesh whole."""
+    return Mesh(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -134,6 +176,26 @@ class Mesh(QSSGSceneDesc.Node):
     self._noteCreation(Mesh, lambda: Rituals.call(
         'ritual_ZN13QSSGSceneDesc4MeshC1E10QByteArrayx',
         self._valueOf(name), index,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Mesh) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGSceneDesc::Mesh::Mesh(const
+    QSSGSceneDesc::Mesh &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgscenedesc-mesh.html#Mesh
+
+    Parameters
+    ----------
+
+    other : Mesh
+      Passed on as a value: Qt reads the C++ QSSGSceneDesc::Mesh, which stays
+      Python's own.
+    """
+    #  QSSGSceneDesc::Mesh::Mesh(const QSSGSceneDesc::Mesh &other)
+    self._noteCreation(Mesh, lambda: Rituals.call(
+        'ritual_ZN13QSSGSceneDesc4MeshC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

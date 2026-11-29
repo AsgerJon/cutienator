@@ -15,6 +15,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..occult import Rituals
 from . import QSGBatchRenderer
 
 
@@ -35,9 +41,10 @@ class ClipBatchRootInfo(QSGBatchRenderer.BatchRootInfo):
   What exists
   -----------
 
-  No function of Qt's QSGBatchRenderer::ClipBatchRootInfo yet. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  No function of Qt's QSGBatchRenderer::ClipBatchRootInfo yet. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSGBatchRenderer::ClipBatchRootInfo that Python can read are attributes, 1
+  in all: 'matrix'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +90,12 @@ class ClipBatchRootInfo(QSGBatchRenderer.BatchRootInfo):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGBatchRenderer::ClipBatchRootInfo, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  matrix = Field()
 
   #  Virtual Variables
 
@@ -90,9 +103,43 @@ class ClipBatchRootInfo(QSGBatchRenderer.BatchRootInfo):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @matrix.GET
+  def _getMatrix(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'QMatrix4x4
+    QSGBatchRenderer::ClipBatchRootInfo::matrix' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSGBatchRenderer::ClipBatchRootInfo. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QMatrix4x4
+    #      QSGBatchRenderer::ClipBatchRootInfo::matrix
+    address = self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer17ClipBatchRootInfo6matrix',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @matrix.SET
+  def _setMatrix(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'QMatrix4x4
+    QSGBatchRenderer::ClipBatchRootInfo::matrix'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if not isinstance(value, QMatrix4x4):
+      raise TypeException('matrix', value, QMatrix4x4)
+    #  writes the data member QMatrix4x4
+    #      QSGBatchRenderer::ClipBatchRootInfo::matrix
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer17ClipBatchRootInfo6matrix',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -102,9 +149,61 @@ class ClipBatchRootInfo(QSGBatchRenderer.BatchRootInfo):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ClipBatchRootInfo:
+    """
+    Gives a new QSGBatchRenderer::ClipBatchRootInfo made by Qt's copy
+    constructor: a C++ QSGBatchRenderer::ClipBatchRootInfo of its own, which
+    Python owns, holding what this one holds.
+    """
+    return ClipBatchRootInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> ClipBatchRootInfo:
+    """As '__copy__': C++ copies a QSGBatchRenderer::ClipBatchRootInfo whole."""
+    return ClipBatchRootInfo(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSGBatchRenderer::ClipBatchRootInfo::ClipBatchRootInfo()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgbatchrenderer-clipbatchrootinfo.html
+    """
+    #  QSGBatchRenderer::ClipBatchRootInfo::ClipBatchRootInfo()
+    self._noteCreation(ClipBatchRootInfo, lambda: Rituals.call(
+        'ritual_ZN16QSGBatchRenderer17ClipBatchRootInfoC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ClipBatchRootInfo) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSGBatchRenderer::ClipBatchRootInfo::ClipBatchRootInfo(const
+    QSGBatchRenderer::ClipBatchRootInfo &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgbatchrenderer-clipbatchrootinfo.html
+
+    Parameters
+    ----------
+
+    other : ClipBatchRootInfo
+      Passed on as a value: Qt reads the C++
+      QSGBatchRenderer::ClipBatchRootInfo, which stays Python's own.
+    """
+    #  QSGBatchRenderer::ClipBatchRootInfo::ClipBatchRootInfo(const
+    #      QSGBatchRenderer::ClipBatchRootInfo &other)
+    self._noteCreation(ClipBatchRootInfo, lambda: Rituals.call(
+        'ritual_ZN16QSGBatchRenderer17ClipBatchRootInfoC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

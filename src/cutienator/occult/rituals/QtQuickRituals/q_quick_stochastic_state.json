@@ -70,6 +70,28 @@
     "ritual_list_at_QQuickStochasticState_ptr": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QQuickStochasticState_ptr": ["nothing", "address"]
+    "ritual_list_drop_QQuickStochasticState_ptr": ["nothing", "address"],
+    "ritual_get_21QQuickStochasticState6m_name": ["text", "address"],
+    "ritual_set_21QQuickStochasticState6m_name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_21QQuickStochasticState4m_to": ["address", "address"],
+    "ritual_set_21QQuickStochasticState4m_to": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuickStochasticState10m_duration": ["int", "address"],
+    "ritual_set_21QQuickStochasticState10m_duration": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QQuickStochasticState19m_durationVariation": [
+      "int", "address"
+    ],
+    "ritual_set_21QQuickStochasticState19m_durationVariation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QQuickStochasticState13m_randomStart": ["bool", "address"],
+    "ritual_set_21QQuickStochasticState13m_randomStart": [
+      "nothing", "address", "bool"
+    ]
   }
 }

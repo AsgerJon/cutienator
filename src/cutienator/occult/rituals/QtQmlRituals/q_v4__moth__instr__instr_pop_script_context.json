@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN3QV44Moth5Instr22instr_PopScriptContextD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV44Moth5Instr22instr_PopScriptContextC1Ev": ["address"],
+    "ritual_ZN3QV44Moth5Instr22instr_PopScriptContextC1ERKS2_": [
+      "address", "address"
     ]
   }
 }

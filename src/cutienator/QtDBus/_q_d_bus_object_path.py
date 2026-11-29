@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,7 +48,9 @@ class QDBusObjectPath(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QDBusObjectPath that has a ritual and that Python
   can call so far, 5 names in all: 'swap', 'setPath', 'path', '__rlshift__',
-  'doCheck'. It can be made from Python, in 3 ways; see '__init__'.
+  'doCheck'. It can be made from Python, in 4 ways; see '__init__'. The data
+  members of Qt's QDBusObjectPath that Python can read are attributes, 1 in
+  all: 'm_path'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,12 +100,26 @@ class QDBusObjectPath(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDBusObjectPath, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_path = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_path.GET
+  def _getM_path(self) -> str:
+    """
+    Reads Qt's data member 'QString QDBusObjectPath::m_path'.
+    """
+    #  reads the data member QString QDBusObjectPath::m_path
+    return self.uglySide.call('ritual_get_15QDBusObjectPath6m_path')
 
   def path(self) -> str:
     """
@@ -121,6 +139,17 @@ class QDBusObjectPath(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_path.SET
+  def _setM_path(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDBusObjectPath::m_path'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_path', value, str)
+    #  writes the data member QString QDBusObjectPath::m_path
+    self.uglySide.call('ritual_set_15QDBusObjectPath6m_path', value)
 
   @overload(str)
   def setPath(self, path: str) -> None:
@@ -145,6 +174,18 @@ class QDBusObjectPath(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QDBusObjectPath:
+    """
+    Gives a new QDBusObjectPath made by Qt's copy constructor: a C++
+    QDBusObjectPath of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDBusObjectPath(self)
+
+  def __deepcopy__(self, memo: dict) -> QDBusObjectPath:
+    """As '__copy__': C++ copies a QDBusObjectPath whole."""
+    return QDBusObjectPath(self)
 
   @overload(QDebug)
   def __rlshift__(self, a0: QDebug) -> QDebug:
@@ -242,6 +283,27 @@ class QDBusObjectPath(CuteMixin, metaclass=MetaCute):
     #  QDBusObjectPath::QDBusObjectPath(QLatin1StringView path)
     self._noteCreation(QDBusObjectPath, lambda: Rituals.call(
         'ritual_ZN15QDBusObjectPathC1E13QLatin1String', self._valueOf(path),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDBusObjectPath) -> None:
+    """
+    Notes what was given, for Qt's 'QDBusObjectPath::QDBusObjectPath(const
+    QDBusObjectPath &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdbusobjectpath.html#QDBusObjectPath
+
+    Parameters
+    ----------
+
+    other : QDBusObjectPath
+      Passed on as a value: Qt reads the C++ QDBusObjectPath, which stays
+      Python's own.
+    """
+    #  QDBusObjectPath::QDBusObjectPath(const QDBusObjectPath &other)
+    self._noteCreation(QDBusObjectPath, lambda: Rituals.call(
+        'ritual_ZN15QDBusObjectPathC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

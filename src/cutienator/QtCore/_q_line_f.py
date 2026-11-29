@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -50,7 +52,9 @@ class QLineF(CuteMixin, metaclass=MetaCute):
   'y2', 'dx', 'dy', 'length', 'setLength', 'angle', 'setAngle', 'angleTo',
   'unitVector', 'normalVector', 'intersects', 'pointAt', 'translate',
   'translated', 'center', 'setP1', 'setP2', 'setPoints', 'setLine', 'toLine',
-  '__eq__', '__ne__'. It can be made from Python, in 4 ways; see '__init__'.
+  '__eq__', '__ne__'. It can be made from Python, in 5 ways; see '__init__'.
+  The data members of Qt's QLineF that Python can read are attributes, 2 in
+  all: 'pt1', 'pt2'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -142,12 +146,43 @@ class QLineF(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLineF, each read and written by rituals of its
+  #  own. A member that is a value of a class is read in place: what reading
+  #  it gives stands for the member itself, so a change made through it
+  #  changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  pt1 = Field()
+  pt2 = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @pt1.GET
+  def _getPt1(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QLineF::pt1' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QLineF. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPointF QLineF::pt1
+    address = self.uglySide.call('ritual_get_6QLineF3pt1')
+    from . import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @pt2.GET
+  def _getPt2(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QLineF::pt2' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QLineF. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPointF QLineF::pt2
+    address = self.uglySide.call('ritual_get_6QLineF3pt2')
+    from . import QPointF
+    return QPointF._cuteInside(address, self)
 
   def isNull(self) -> bool:
     """
@@ -470,6 +505,34 @@ class QLineF(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @pt1.SET
+  def _setPt1(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QLineF::pt1'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('pt1', value, QPointF)
+    #  writes the data member QPointF QLineF::pt1
+    self.uglySide.call(
+        'ritual_set_6QLineF3pt1', self._valueOf(value, 'QPointF'),
+    )
+
+  @pt2.SET
+  def _setPt2(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QLineF::pt2'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('pt2', value, QPointF)
+    #  writes the data member QPointF QLineF::pt2
+    self.uglySide.call(
+        'ritual_set_6QLineF3pt2', self._valueOf(value, 'QPointF'),
+    )
+
   @overload(float)
   def setLength(self, len: float) -> None:
     """
@@ -598,6 +661,17 @@ class QLineF(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QLineF:
+    """
+    Gives a new QLineF made by Qt's copy constructor: a C++ QLineF of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QLineF(self)
+
+  def __deepcopy__(self, memo: dict) -> QLineF:
+    """As '__copy__': C++ copies a QLineF whole."""
+    return QLineF(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QLineF) -> bool:
@@ -780,6 +854,26 @@ class QLineF(CuteMixin, metaclass=MetaCute):
     #  QLineF::QLineF(const QLine &line)
     self._noteCreation(QLineF, lambda: Rituals.call(
         'ritual_ZN6QLineFC1ERK5QLine', self._valueOf(line),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QLineF) -> None:
+    """
+    Notes what was given, for Qt's 'QLineF::QLineF(const QLineF &other)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlinef.html#QLineF
+
+    Parameters
+    ----------
+
+    other : QLineF
+      Passed on as a value: Qt reads the C++ QLineF, which stays Python's
+      own.
+    """
+    #  QLineF::QLineF(const QLineF &other)
+    self._noteCreation(QLineF, lambda: Rituals.call(
+        'ritual_ZN6QLineFC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

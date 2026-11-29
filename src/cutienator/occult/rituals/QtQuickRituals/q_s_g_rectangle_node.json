@@ -16,6 +16,7 @@
       "nothing", "address", "address"
     ],
     "ritual_ZNK16QSGRectangleNode5colorEv": ["address", "address"],
-    "ritual_take_QSGRectangleNode": ["bool", "address", "chars", "address"]
+    "ritual_take_QSGRectangleNode": ["bool", "address", "chars", "address"],
+    "ritual_ZN16QSGRectangleNodeC1Ev": ["address"]
   }
 }

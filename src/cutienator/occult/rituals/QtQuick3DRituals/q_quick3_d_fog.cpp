@@ -308,3 +308,185 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QQuick3DFog20transmitCurveChangedEv(QQuick3DFog *self) {
   self->transmitCurveChanged();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuick3DFog::QQuick3DFog()
+extern "C" Q_DECL_EXPORT
+QQuick3DFog *ritual_ZN11QQuick3DFogC1Ev() {
+  return new QQuick3DFog();
+}
+
+//  reads the data member bool QQuick3DFog::m_enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11QQuick3DFog9m_enabled(QQuick3DFog *self) {
+  return self->m_enabled;
+}
+
+//  writes the data member bool QQuick3DFog::m_enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuick3DFog9m_enabled(QQuick3DFog *self, bool value) {
+  self->m_enabled = value;
+}
+
+//  reads the data member QColor QQuick3DFog::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_11QQuick3DFog7m_color(QQuick3DFog *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QQuick3DFog::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuick3DFog7m_color(
+    QQuick3DFog *self,
+    const QColor *value) {
+  self->m_color = *value;
+}
+
+//  reads the data member float QQuick3DFog::m_density
+extern "C" Q_DECL_EXPORT
+float ritual_get_11QQuick3DFog9m_density(QQuick3DFog *self) {
+  return self->m_density;
+}
+
+//  writes the data member float QQuick3DFog::m_density
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuick3DFog9m_density(QQuick3DFog *self, float value) {
+  self->m_density = value;
+}
+
+//  reads the data member bool QQuick3DFog::m_depthEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11QQuick3DFog14m_depthEnabled(QQuick3DFog *self) {
+  return self->m_depthEnabled;
+}
+
+//  writes the data member bool QQuick3DFog::m_depthEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuick3DFog14m_depthEnabled(
+    QQuick3DFog *self,
+    bool value) {
+  self->m_depthEnabled = value;
+}
+
+//  reads the data member float QQuick3DFog::m_depthNear
+extern "C" Q_DECL_EXPORT
+float ritual_get_11QQuick3DFog11m_depthNear(QQuick3DFog *self) {
+  return self->m_depthNear;
+}
+
+//  writes the data member float QQuick3DFog::m_depthNear
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuick3DFog11m_depthNear(QQuick3DFog *self, float value) {
+  self->m_depthNear = value;
+}
+
+//  reads the data member float QQuick3DFog::m_depthFar
+extern "C" Q_DECL_EXPORT
+float ritual_get_11QQuick3DFog10m_depthFar(QQuick3DFog *self) {
+  return self->m_depthFar;
+}
+
+//  writes the data member float QQuick3DFog::m_depthFar
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuick3DFog10m_depthFar(QQuick3DFog *self, float value) {
+  self->m_depthFar = value;
+}
+
+//  reads the data member float QQuick3DFog::m_depthCurve
+extern "C" Q_DECL_EXPORT
+float ritual_get_11QQuick3DFog12m_depthCurve(QQuick3DFog *self) {
+  return self->m_depthCurve;
+}
+
+//  writes the data member float QQuick3DFog::m_depthCurve
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuick3DFog12m_depthCurve(QQuick3DFog *self, float value) {
+  self->m_depthCurve = value;
+}
+
+//  reads the data member bool QQuick3DFog::m_heightEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11QQuick3DFog15m_heightEnabled(QQuick3DFog *self) {
+  return self->m_heightEnabled;
+}
+
+//  writes the data member bool QQuick3DFog::m_heightEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuick3DFog15m_heightEnabled(
+    QQuick3DFog *self,
+    bool value) {
+  self->m_heightEnabled = value;
+}
+
+//  reads the data member float QQuick3DFog::m_leastIntenseY
+extern "C" Q_DECL_EXPORT
+float ritual_get_11QQuick3DFog15m_leastIntenseY(QQuick3DFog *self) {
+  return self->m_leastIntenseY;
+}
+
+//  writes the data member float QQuick3DFog::m_leastIntenseY
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuick3DFog15m_leastIntenseY(
+    QQuick3DFog *self,
+    float value) {
+  self->m_leastIntenseY = value;
+}
+
+//  reads the data member float QQuick3DFog::m_mostIntenseY
+extern "C" Q_DECL_EXPORT
+float ritual_get_11QQuick3DFog14m_mostIntenseY(QQuick3DFog *self) {
+  return self->m_mostIntenseY;
+}
+
+//  writes the data member float QQuick3DFog::m_mostIntenseY
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuick3DFog14m_mostIntenseY(
+    QQuick3DFog *self,
+    float value) {
+  self->m_mostIntenseY = value;
+}
+
+//  reads the data member float QQuick3DFog::m_heightCurve
+extern "C" Q_DECL_EXPORT
+float ritual_get_11QQuick3DFog13m_heightCurve(QQuick3DFog *self) {
+  return self->m_heightCurve;
+}
+
+//  writes the data member float QQuick3DFog::m_heightCurve
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuick3DFog13m_heightCurve(
+    QQuick3DFog *self,
+    float value) {
+  self->m_heightCurve = value;
+}
+
+//  reads the data member bool QQuick3DFog::m_transmitEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11QQuick3DFog17m_transmitEnabled(QQuick3DFog *self) {
+  return self->m_transmitEnabled;
+}
+
+//  writes the data member bool QQuick3DFog::m_transmitEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuick3DFog17m_transmitEnabled(
+    QQuick3DFog *self,
+    bool value) {
+  self->m_transmitEnabled = value;
+}
+
+//  reads the data member float QQuick3DFog::m_transmitCurve
+extern "C" Q_DECL_EXPORT
+float ritual_get_11QQuick3DFog15m_transmitCurve(QQuick3DFog *self) {
+  return self->m_transmitCurve;
+}
+
+//  writes the data member float QQuick3DFog::m_transmitCurve
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuick3DFog15m_transmitCurve(
+    QQuick3DFog *self,
+    float value) {
+  self->m_transmitCurve = value;
+}

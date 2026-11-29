@@ -49,3 +49,30 @@ void ritual_ZN26QInputDeviceManagerPrivate14setDeviceCountEN19QInputDeviceManage
     int count) {
   self->setDeviceCount(type, count);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QInputDeviceManagerPrivate::QInputDeviceManagerPrivate()
+extern "C" Q_DECL_EXPORT
+QInputDeviceManagerPrivate *ritual_ZN26QInputDeviceManagerPrivateC1Ev() {
+  return new QInputDeviceManagerPrivate();
+}
+
+//  reads the data member Qt::KeyboardModifiers
+//      QInputDeviceManagerPrivate::keyboardModifiers
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QInputDeviceManagerPrivate17keyboardModifiers(
+    QInputDeviceManagerPrivate *self) {
+  return static_cast<int>(self->keyboardModifiers.toInt());
+}
+
+//  writes the data member Qt::KeyboardModifiers
+//      QInputDeviceManagerPrivate::keyboardModifiers
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QInputDeviceManagerPrivate17keyboardModifiers(
+    QInputDeviceManagerPrivate *self,
+    int value) {
+  self->keyboardModifiers = QFlags<Qt::KeyboardModifier>::fromInt(value);
+}

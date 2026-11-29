@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from ..QtCore import QObjectPrivate
+from ..occult import Rituals
+from ..QtCore import QList, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -48,8 +51,9 @@ class QWebChannelPrivate(QObjectPrivate):
 
   Every function of Qt's QWebChannelPrivate that has a ritual and that Python
   can call so far, 3 names in all: 'q_func', 'init', '_q_transportDestroyed'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QWebChannelPrivate that Python can read are attributes, 2 in all:
+  'transports', 'publisher'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,6 +91,13 @@ class QWebChannelPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWebChannelPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  transports = Field()
+  publisher = Field()
 
   #  Virtual Variables
 
@@ -94,9 +105,75 @@ class QWebChannelPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @transports.GET
+  def _getTransports(self) -> QList[QWebChannelAbstractTransport]:
+    """
+    Reads Qt's data member 'QList<QWebChannelAbstractTransport *>
+    QWebChannelPrivate::transports' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QWebChannelPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QWebChannelAbstractTransport *>
+    #      QWebChannelPrivate::transports
+    address = self.uglySide.call(
+        'ritual_get_18QWebChannelPrivate10transports',
+    )
+    from . import QWebChannelAbstractTransport
+    return QList[QWebChannelAbstractTransport]._cuteInside(address, self)
+
+  @publisher.GET
+  def _getPublisher(self) -> Optional[QMetaObjectPublisher]:
+    """
+    Reads Qt's data member 'QMetaObjectPublisher *
+    QWebChannelPrivate::publisher'.
+    """
+    #  reads the data member QMetaObjectPublisher *
+    #      QWebChannelPrivate::publisher
+    address = self.uglySide.call('ritual_get_18QWebChannelPrivate9publisher')
+    from . import QMetaObjectPublisher
+    return QMetaObjectPublisher._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @transports.SET
+  def _setTransports(
+      self,
+      value: QList[QWebChannelAbstractTransport],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QWebChannelAbstractTransport *>
+    QWebChannelPrivate::transports'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QWebChannelAbstractTransport
+    if isinstance(value, (list, tuple)):
+      value = QList[QWebChannelAbstractTransport](value)
+    if not isinstance(value, QList[QWebChannelAbstractTransport]):
+      raise TypeException(
+          'transports', value, QList[QWebChannelAbstractTransport])
+    #  writes the data member QList<QWebChannelAbstractTransport *>
+    #      QWebChannelPrivate::transports
+    self.uglySide.call(
+        'ritual_set_18QWebChannelPrivate10transports', self._valueOf(value),
+    )
+
+  @publisher.SET
+  def _setPublisher(self, value: QMetaObjectPublisher) -> None:
+    """
+    Writes Qt's data member 'QMetaObjectPublisher *
+    QWebChannelPrivate::publisher'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QMetaObjectPublisher
+    if not isinstance(value, (QMetaObjectPublisher, NoneType)):
+      raise TypeException('publisher', value, QMetaObjectPublisher, NoneType)
+    #  writes the data member QMetaObjectPublisher *
+    #      QWebChannelPrivate::publisher
+    self.uglySide.call(
+        'ritual_set_18QWebChannelPrivate9publisher', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -109,6 +186,21 @@ class QWebChannelPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWebChannelPrivate::QWebChannelPrivate()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebchannelprivate.html#QWebChannelPrivate
+    """
+    #  QWebChannelPrivate::QWebChannelPrivate()
+    self._noteCreation(QWebChannelPrivate, lambda: Rituals.call(
+        'ritual_ZN18QWebChannelPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

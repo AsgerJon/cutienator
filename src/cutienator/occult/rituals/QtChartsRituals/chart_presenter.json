@@ -166,6 +166,66 @@
     "ritual_ZN14ChartPresenter15plotAreaChangedERK6QRectF": [
       "nothing", "address", "address"
     ],
-    "ritual_take_ChartPresenter": ["bool", "address", "chars", "address"]
+    "ritual_take_ChartPresenter": ["bool", "address", "chars", "address"],
+    "ritual_get_14ChartPresenter7m_chart": ["address", "address"],
+    "ritual_set_14ChartPresenter7m_chart": ["nothing", "address", "address"],
+    "ritual_get_14ChartPresenter12m_chartItems": ["address", "address"],
+    "ritual_set_14ChartPresenter12m_chartItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14ChartPresenter11m_axisItems": ["address", "address"],
+    "ritual_set_14ChartPresenter11m_axisItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14ChartPresenter8m_series": ["address", "address"],
+    "ritual_set_14ChartPresenter8m_series": ["nothing", "address", "address"],
+    "ritual_get_14ChartPresenter6m_axes": ["address", "address"],
+    "ritual_set_14ChartPresenter6m_axes": ["nothing", "address", "address"],
+    "ritual_get_14ChartPresenter9m_options": ["int", "address"],
+    "ritual_set_14ChartPresenter9m_options": ["nothing", "address", "int"],
+    "ritual_get_14ChartPresenter19m_animationDuration": ["int", "address"],
+    "ritual_set_14ChartPresenter19m_animationDuration": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14ChartPresenter16m_animationCurve": ["address", "address"],
+    "ritual_set_14ChartPresenter16m_animationCurve": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14ChartPresenter7m_state": ["int", "address"],
+    "ritual_set_14ChartPresenter7m_state": ["nothing", "address", "int"],
+    "ritual_get_14ChartPresenter12m_statePoint": ["address", "address"],
+    "ritual_set_14ChartPresenter12m_statePoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14ChartPresenter8m_layout": ["address", "address"],
+    "ritual_set_14ChartPresenter8m_layout": ["nothing", "address", "address"],
+    "ritual_get_14ChartPresenter12m_background": ["address", "address"],
+    "ritual_set_14ChartPresenter12m_background": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14ChartPresenter20m_plotAreaBackground": [
+      "address", "address"
+    ],
+    "ritual_set_14ChartPresenter20m_plotAreaBackground": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14ChartPresenter7m_title": ["address", "address"],
+    "ritual_set_14ChartPresenter7m_title": ["nothing", "address", "address"],
+    "ritual_get_14ChartPresenter6m_rect": ["address", "address"],
+    "ritual_set_14ChartPresenter6m_rect": ["nothing", "address", "address"],
+    "ritual_get_14ChartPresenter17m_localizeNumbers": ["bool", "address"],
+    "ritual_set_14ChartPresenter17m_localizeNumbers": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14ChartPresenter8m_locale": ["address", "address"],
+    "ritual_set_14ChartPresenter8m_locale": ["nothing", "address", "address"],
+    "ritual_get_14ChartPresenter13m_glUseWidget": ["bool", "address"],
+    "ritual_set_14ChartPresenter13m_glUseWidget": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14ChartPresenter11m_fixedRect": ["address", "address"],
+    "ritual_set_14ChartPresenter11m_fixedRect": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -34,6 +34,18 @@
     "ritual_own_ZNK21QSGStyledTextMaterial4typeEv": ["address", "address"],
     "ritual_own_ZNK21QSGStyledTextMaterial7compareEPK11QSGMaterial": [
       "int", "address", "address"
+    ],
+    "ritual_get_21QSGStyledTextMaterial12m_styleShift": [
+      "address", "address"
+    ],
+    "ritual_set_21QSGStyledTextMaterial12m_styleShift": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSGStyledTextMaterial12m_styleColor": [
+      "address", "address"
+    ],
+    "ritual_set_21QSGStyledTextMaterial12m_styleColor": [
+      "nothing", "address", "address"
     ]
   }
 }

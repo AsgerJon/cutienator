@@ -41,6 +41,19 @@
     ],
     "ritual_take_QRemoteObjectPendingCallWatcher": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_list_make_QRemoteObjectPendingCallWatcher_ptr": ["address"],
+    "ritual_list_add_QRemoteObjectPendingCallWatcher_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QRemoteObjectPendingCallWatcher_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QRemoteObjectPendingCallWatcher_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QRemoteObjectPendingCallWatcher_ptr": [
+      "nothing", "address"
     ]
   }
 }

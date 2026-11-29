@@ -8,6 +8,24 @@
     "ritual_ZN24QQmlVMEVariantQObjectPtr15setGuardedValueEP7QObjectP17QQmlVMEMetaObjecti": [
       "nothing", "address", "address", "address", "int"
     ],
-    "ritual_ZN24QQmlVMEVariantQObjectPtrD1Ev": ["nothing", "address"]
+    "ritual_ZN24QQmlVMEVariantQObjectPtrD1Ev": ["nothing", "address"],
+    "ritual_ZN24QQmlVMEVariantQObjectPtrC1ERKS_": ["address", "address"],
+    "ritual_get_24QQmlVMEVariantQObjectPtr8m_target": ["address", "address"],
+    "ritual_set_24QQmlVMEVariantQObjectPtr8m_target": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQmlVMEVariantQObjectPtr7m_index": ["int", "address"],
+    "ritual_set_24QQmlVMEVariantQObjectPtr7m_index": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QQmlVMEVariantQObjectPtr_ptr": ["address"],
+    "ritual_list_add_QQmlVMEVariantQObjectPtr_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQmlVMEVariantQObjectPtr_ptr": ["long long", "address"],
+    "ritual_list_at_QQmlVMEVariantQObjectPtr_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQmlVMEVariantQObjectPtr_ptr": ["nothing", "address"]
   }
 }

@@ -91,3 +91,64 @@ void ritual_ZN22QQuickTableViewPrivate9EdgeRangeD1Ev(
 }
 
 #endif  // QT_CONFIG(quick_tableview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_tableview)
+
+//  QQuickTableViewPrivate::EdgeRange::EdgeRange(const
+//      QQuickTableViewPrivate::EdgeRange &other)
+extern "C" Q_DECL_EXPORT
+QQuickTableViewPrivate::EdgeRange *ritual_ZN22QQuickTableViewPrivate9EdgeRangeC1ERKS0_(
+    const QQuickTableViewPrivate::EdgeRange *other) {
+  return new QQuickTableViewPrivate::EdgeRange(*other);
+}
+
+//  reads the data member int QQuickTableViewPrivate::EdgeRange::startIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTableViewPrivate9EdgeRange10startIndex(
+    QQuickTableViewPrivate::EdgeRange *self) {
+  return self->startIndex;
+}
+
+//  writes the data member int QQuickTableViewPrivate::EdgeRange::startIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate9EdgeRange10startIndex(
+    QQuickTableViewPrivate::EdgeRange *self,
+    int value) {
+  self->startIndex = value;
+}
+
+//  reads the data member int QQuickTableViewPrivate::EdgeRange::endIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTableViewPrivate9EdgeRange8endIndex(
+    QQuickTableViewPrivate::EdgeRange *self) {
+  return self->endIndex;
+}
+
+//  writes the data member int QQuickTableViewPrivate::EdgeRange::endIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate9EdgeRange8endIndex(
+    QQuickTableViewPrivate::EdgeRange *self,
+    int value) {
+  self->endIndex = value;
+}
+
+//  reads the data member qreal QQuickTableViewPrivate::EdgeRange::size
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickTableViewPrivate9EdgeRange4size(
+    QQuickTableViewPrivate::EdgeRange *self) {
+  return self->size;
+}
+
+//  writes the data member qreal QQuickTableViewPrivate::EdgeRange::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate9EdgeRange4size(
+    QQuickTableViewPrivate::EdgeRange *self,
+    qreal value) {
+  self->size = value;
+}
+
+#endif  // QT_CONFIG(quick_tableview)

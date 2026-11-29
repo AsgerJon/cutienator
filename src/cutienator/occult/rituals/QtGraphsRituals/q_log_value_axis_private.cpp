@@ -428,3 +428,187 @@ void ritual_own_ZN20QLogValueAxisPrivate8setRangeERK8QVariantS2_(
 }
 
 #endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))
+#include <QtCore/qstring.h>
+
+//  reads the data member qreal QLogValueAxisPrivate::m_min
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QLogValueAxisPrivate5m_min(QLogValueAxisPrivate *self) {
+  return self->m_min;
+}
+
+//  writes the data member qreal QLogValueAxisPrivate::m_min
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLogValueAxisPrivate5m_min(
+    QLogValueAxisPrivate *self,
+    qreal value) {
+  self->m_min = value;
+}
+
+//  reads the data member qreal QLogValueAxisPrivate::m_max
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QLogValueAxisPrivate5m_max(QLogValueAxisPrivate *self) {
+  return self->m_max;
+}
+
+//  writes the data member qreal QLogValueAxisPrivate::m_max
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLogValueAxisPrivate5m_max(
+    QLogValueAxisPrivate *self,
+    qreal value) {
+  self->m_max = value;
+}
+
+//  reads the data member qreal QLogValueAxisPrivate::m_base
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QLogValueAxisPrivate6m_base(QLogValueAxisPrivate *self) {
+  return self->m_base;
+}
+
+//  writes the data member qreal QLogValueAxisPrivate::m_base
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLogValueAxisPrivate6m_base(
+    QLogValueAxisPrivate *self,
+    qreal value) {
+  self->m_base = value;
+}
+
+//  reads the data member qsizetype QLogValueAxisPrivate::m_subTickCount
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_20QLogValueAxisPrivate14m_subTickCount(
+    QLogValueAxisPrivate *self) {
+  return self->m_subTickCount;
+}
+
+//  writes the data member qsizetype QLogValueAxisPrivate::m_subTickCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLogValueAxisPrivate14m_subTickCount(
+    QLogValueAxisPrivate *self,
+    qsizetype value) {
+  self->m_subTickCount = value;
+}
+
+//  reads the data member QString QLogValueAxisPrivate::m_format
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QLogValueAxisPrivate8m_format(
+    QLogValueAxisPrivate *self) {
+  return new QString(self->m_format);
+}
+
+//  writes the data member QString QLogValueAxisPrivate::m_format
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLogValueAxisPrivate8m_format(
+    QLogValueAxisPrivate *self,
+    const QString *value) {
+  self->m_format = *value;
+}
+
+//  reads the data member QString QLogValueAxisPrivate::m_postFormat
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QLogValueAxisPrivate12m_postFormat(
+    QLogValueAxisPrivate *self) {
+  return new QString(self->m_postFormat);
+}
+
+//  writes the data member QString QLogValueAxisPrivate::m_postFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLogValueAxisPrivate12m_postFormat(
+    QLogValueAxisPrivate *self,
+    const QString *value) {
+  self->m_postFormat = *value;
+}
+
+//  reads the data member int QLogValueAxisPrivate::m_precision
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QLogValueAxisPrivate11m_precision(
+    QLogValueAxisPrivate *self) {
+  return self->m_precision;
+}
+
+//  writes the data member int QLogValueAxisPrivate::m_precision
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLogValueAxisPrivate11m_precision(
+    QLogValueAxisPrivate *self,
+    int value) {
+  self->m_precision = value;
+}
+
+//  reads the data member qsizetype QLogValueAxisPrivate::m_tickCount
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_20QLogValueAxisPrivate11m_tickCount(
+    QLogValueAxisPrivate *self) {
+  return self->m_tickCount;
+}
+
+//  writes the data member qsizetype QLogValueAxisPrivate::m_tickCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLogValueAxisPrivate11m_tickCount(
+    QLogValueAxisPrivate *self,
+    qsizetype value) {
+  self->m_tickCount = value;
+}
+
+//  reads the data member qreal QLogValueAxisPrivate::m_zoom
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QLogValueAxisPrivate6m_zoom(QLogValueAxisPrivate *self) {
+  return self->m_zoom;
+}
+
+//  writes the data member qreal QLogValueAxisPrivate::m_zoom
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLogValueAxisPrivate6m_zoom(
+    QLogValueAxisPrivate *self,
+    qreal value) {
+  self->m_zoom = value;
+}
+
+//  reads the data member qreal QLogValueAxisPrivate::m_pan
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QLogValueAxisPrivate5m_pan(QLogValueAxisPrivate *self) {
+  return self->m_pan;
+}
+
+//  writes the data member qreal QLogValueAxisPrivate::m_pan
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLogValueAxisPrivate5m_pan(
+    QLogValueAxisPrivate *self,
+    qreal value) {
+  self->m_pan = value;
+}
+
+//  reads the data member qreal QLogValueAxisPrivate::m_visualMin
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QLogValueAxisPrivate11m_visualMin(
+    QLogValueAxisPrivate *self) {
+  return self->m_visualMin;
+}
+
+//  writes the data member qreal QLogValueAxisPrivate::m_visualMin
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLogValueAxisPrivate11m_visualMin(
+    QLogValueAxisPrivate *self,
+    qreal value) {
+  self->m_visualMin = value;
+}
+
+//  reads the data member qreal QLogValueAxisPrivate::m_visualMax
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QLogValueAxisPrivate11m_visualMax(
+    QLogValueAxisPrivate *self) {
+  return self->m_visualMax;
+}
+
+//  writes the data member qreal QLogValueAxisPrivate::m_visualMax
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLogValueAxisPrivate11m_visualMax(
+    QLogValueAxisPrivate *self,
+    qreal value) {
+  self->m_visualMax = value;
+}
+
+#endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))

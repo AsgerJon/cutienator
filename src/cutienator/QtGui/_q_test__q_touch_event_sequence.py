@@ -9,10 +9,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -48,8 +52,11 @@ class QTouchEventSequence(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QTest::QTouchEventSequence that has a ritual and
   that Python can call so far, 9 names in all: 'press', 'move', 'release',
   'stationary', 'commit', 'cancel', 'mapToScreen', 'point',
-  'pointOrPreviousPoint'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'pointOrPreviousPoint'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QTest::QTouchEventSequence that Python
+  can read are attributes, 5 in all: 'previousPoints', 'points',
+  'targetWindow', 'device', 'commitWhenDestroyed'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -124,6 +131,16 @@ class QTouchEventSequence(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTest::QTouchEventSequence, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  previousPoints = Field()
+  points = Field()
+  targetWindow = Field()
+  device = Field()
+  commitWhenDestroyed = Field()
 
   #  Virtual Variables
 
@@ -131,9 +148,168 @@ class QTouchEventSequence(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @previousPoints.GET
+  def _getPreviousPoints(self) -> QMap[int, QEventPoint]:
+    """
+    Reads Qt's data member 'QMap<int, QEventPoint>
+    QTest::QTouchEventSequence::previousPoints' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QTest::QTouchEventSequence. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMap<int, QEventPoint>
+    #      QTest::QTouchEventSequence::previousPoints
+    address = self.uglySide.call(
+        'ritual_get_5QTest19QTouchEventSequence14previousPoints',
+    )
+    from . import QEventPoint
+    return QMap[int, QEventPoint]._cuteInside(address, self)
+
+  @points.GET
+  def _getPoints(self) -> QMap[int, QEventPoint]:
+    """
+    Reads Qt's data member 'QMap<int, QEventPoint>
+    QTest::QTouchEventSequence::points' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QTest::QTouchEventSequence. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMap<int, QEventPoint>
+    #      QTest::QTouchEventSequence::points
+    address = self.uglySide.call(
+        'ritual_get_5QTest19QTouchEventSequence6points',
+    )
+    from . import QEventPoint
+    return QMap[int, QEventPoint]._cuteInside(address, self)
+
+  @targetWindow.GET
+  def _getTargetWindow(self) -> Optional[QWindow]:
+    """
+    Reads Qt's data member 'QWindow *
+    QTest::QTouchEventSequence::targetWindow'.
+    """
+    #  reads the data member QWindow *
+    #      QTest::QTouchEventSequence::targetWindow
+    address = self.uglySide.call(
+        'ritual_get_5QTest19QTouchEventSequence12targetWindow',
+    )
+    from . import QWindow
+    return QWindow._cuteAt(address)
+
+  @device.GET
+  def _getDevice(self) -> Optional[QPointingDevice]:
+    """
+    Reads Qt's data member 'QPointingDevice *
+    QTest::QTouchEventSequence::device'.
+    """
+    #  reads the data member QPointingDevice *
+    #      QTest::QTouchEventSequence::device
+    address = self.uglySide.call(
+        'ritual_get_5QTest19QTouchEventSequence6device',
+    )
+    from . import QPointingDevice
+    return QPointingDevice._cuteAt(address)
+
+  @commitWhenDestroyed.GET
+  def _getCommitWhenDestroyed(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QTest::QTouchEventSequence::commitWhenDestroyed'.
+    """
+    #  reads the data member bool
+    #      QTest::QTouchEventSequence::commitWhenDestroyed
+    return self.uglySide.call(
+        'ritual_get_5QTest19QTouchEventSequence19commitWhenDestroyed',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @previousPoints.SET
+  def _setPreviousPoints(self, value: QMap[int, QEventPoint]) -> None:
+    """
+    Writes Qt's data member 'QMap<int, QEventPoint>
+    QTest::QTouchEventSequence::previousPoints'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QEventPoint
+    if isinstance(value, (list, tuple)):
+      value = QMap[int, QEventPoint](value)
+    if not isinstance(value, QMap[int, QEventPoint]):
+      raise TypeException('previousPoints', value, QMap[int, QEventPoint])
+    #  writes the data member QMap<int, QEventPoint>
+    #      QTest::QTouchEventSequence::previousPoints
+    self.uglySide.call(
+        'ritual_set_5QTest19QTouchEventSequence14previousPoints',
+        self._valueOf(value),
+    )
+
+  @points.SET
+  def _setPoints(self, value: QMap[int, QEventPoint]) -> None:
+    """
+    Writes Qt's data member 'QMap<int, QEventPoint>
+    QTest::QTouchEventSequence::points'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QEventPoint
+    if isinstance(value, (list, tuple)):
+      value = QMap[int, QEventPoint](value)
+    if not isinstance(value, QMap[int, QEventPoint]):
+      raise TypeException('points', value, QMap[int, QEventPoint])
+    #  writes the data member QMap<int, QEventPoint>
+    #      QTest::QTouchEventSequence::points
+    self.uglySide.call(
+        'ritual_set_5QTest19QTouchEventSequence6points',
+        self._valueOf(value),
+    )
+
+  @targetWindow.SET
+  def _setTargetWindow(self, value: QWindow) -> None:
+    """
+    Writes Qt's data member 'QWindow *
+    QTest::QTouchEventSequence::targetWindow'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QWindow
+    if not isinstance(value, (QWindow, NoneType)):
+      raise TypeException('targetWindow', value, QWindow, NoneType)
+    #  writes the data member QWindow *
+    #      QTest::QTouchEventSequence::targetWindow
+    self.uglySide.call(
+        'ritual_set_5QTest19QTouchEventSequence12targetWindow',
+        self._addressOf(value),
+    )
+
+  @device.SET
+  def _setDevice(self, value: QPointingDevice) -> None:
+    """
+    Writes Qt's data member 'QPointingDevice *
+    QTest::QTouchEventSequence::device'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QPointingDevice
+    if not isinstance(value, (QPointingDevice, NoneType)):
+      raise TypeException('device', value, QPointingDevice, NoneType)
+    #  writes the data member QPointingDevice *
+    #      QTest::QTouchEventSequence::device
+    self.uglySide.call(
+        'ritual_set_5QTest19QTouchEventSequence6device',
+        self._addressOf(value),
+    )
+
+  @commitWhenDestroyed.SET
+  def _setCommitWhenDestroyed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QTest::QTouchEventSequence::commitWhenDestroyed'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('commitWhenDestroyed', value, bool)
+    #  writes the data member bool
+    #      QTest::QTouchEventSequence::commitWhenDestroyed
+    self.uglySide.call(
+        'ritual_set_5QTest19QTouchEventSequence19commitWhenDestroyed', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -142,6 +318,18 @@ class QTouchEventSequence(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QTouchEventSequence:
+    """
+    Gives a new QTest::QTouchEventSequence made by Qt's copy constructor: a
+    C++ QTest::QTouchEventSequence of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QTouchEventSequence(self)
+
+  def __deepcopy__(self, memo: dict) -> QTouchEventSequence:
+    """As '__copy__': C++ copies a QTest::QTouchEventSequence whole."""
+    return QTouchEventSequence(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,6 +374,29 @@ class QTouchEventSequence(CuteMixin, metaclass=MetaCute):
         'ritual_ZN5QTest19QTouchEventSequenceC1EP7QWindowP15QPointingDevice'
         'b',
         self._addressOf(window), self._addressOf(aDevice), autoCommit,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTouchEventSequence) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTest::QTouchEventSequence::QTouchEventSequence(const
+    QTest::QTouchEventSequence &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtest-qtoucheventsequence.html#QTouchEventSequence
+
+    Parameters
+    ----------
+
+    other : QTouchEventSequence
+      Passed on as a value: Qt reads the C++ QTest::QTouchEventSequence,
+      which stays Python's own.
+    """
+    #  QTest::QTouchEventSequence::QTouchEventSequence(const
+    #      QTest::QTouchEventSequence &other)
+    self._noteCreation(QTouchEventSequence, lambda: Rituals.call(
+        'ritual_ZN5QTest19QTouchEventSequenceC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

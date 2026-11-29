@@ -307,6 +307,18 @@ class QCommandLineOption(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCommandLineOption:
+    """
+    Gives a new QCommandLineOption made by Qt's copy constructor: a C++
+    QCommandLineOption of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QCommandLineOption(self)
+
+  def __deepcopy__(self, memo: dict) -> QCommandLineOption:
+    """As '__copy__': C++ copies a QCommandLineOption whole."""
+    return QCommandLineOption(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -241,3 +241,72 @@ QQmlAdaptorModel::Accessors *ritual_cast_VDMObjectDelegateDataType_QQmlAdaptorMo
 }
 
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_delegate_model)
+
+//  reads the data member QQmlAdaptorModel * VDMObjectDelegateDataType::model
+extern "C" Q_DECL_EXPORT
+QQmlAdaptorModel *ritual_get_25VDMObjectDelegateDataType5model(
+    VDMObjectDelegateDataType *self) {
+  return self->model;
+}
+
+//  writes the data member QQmlAdaptorModel *
+//      VDMObjectDelegateDataType::model
+extern "C" Q_DECL_EXPORT
+void ritual_set_25VDMObjectDelegateDataType5model(
+    VDMObjectDelegateDataType *self,
+    QQmlAdaptorModel *value) {
+  self->model = value;
+}
+
+//  reads the data member int VDMObjectDelegateDataType::propertyOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_25VDMObjectDelegateDataType14propertyOffset(
+    VDMObjectDelegateDataType *self) {
+  return self->propertyOffset;
+}
+
+//  writes the data member int VDMObjectDelegateDataType::propertyOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_25VDMObjectDelegateDataType14propertyOffset(
+    VDMObjectDelegateDataType *self,
+    int value) {
+  self->propertyOffset = value;
+}
+
+//  reads the data member int VDMObjectDelegateDataType::signalOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_25VDMObjectDelegateDataType12signalOffset(
+    VDMObjectDelegateDataType *self) {
+  return self->signalOffset;
+}
+
+//  writes the data member int VDMObjectDelegateDataType::signalOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_25VDMObjectDelegateDataType12signalOffset(
+    VDMObjectDelegateDataType *self,
+    int value) {
+  self->signalOffset = value;
+}
+
+//  reads the data member bool VDMObjectDelegateDataType::shared
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25VDMObjectDelegateDataType6shared(
+    VDMObjectDelegateDataType *self) {
+  return self->shared;
+}
+
+//  writes the data member bool VDMObjectDelegateDataType::shared
+extern "C" Q_DECL_EXPORT
+void ritual_set_25VDMObjectDelegateDataType6shared(
+    VDMObjectDelegateDataType *self,
+    bool value) {
+  self->shared = value;
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)

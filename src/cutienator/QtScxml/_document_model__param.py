@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import DocumentModel
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -41,7 +44,9 @@ class Param(DocumentModel.Node):
 
   Every function of Qt's DocumentModel::Param that has a ritual and that
   Python can call so far, 1 name in all: 'accept'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  DocumentModel::Param that Python can read are attributes, 3 in all: 'name',
+  'expr', 'location'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -84,6 +89,14 @@ class Param(DocumentModel.Node):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DocumentModel::Param, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  name = Field()
+  expr = Field()
+  location = Field()
 
   #  Virtual Variables
 
@@ -91,9 +104,66 @@ class Param(DocumentModel.Node):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString DocumentModel::Param::name'.
+    """
+    #  reads the data member QString DocumentModel::Param::name
+    return self.uglySide.call('ritual_get_13DocumentModel5Param4name')
+
+  @expr.GET
+  def _getExpr(self) -> str:
+    """
+    Reads Qt's data member 'QString DocumentModel::Param::expr'.
+    """
+    #  reads the data member QString DocumentModel::Param::expr
+    return self.uglySide.call('ritual_get_13DocumentModel5Param4expr')
+
+  @location.GET
+  def _getLocation(self) -> str:
+    """
+    Reads Qt's data member 'QString DocumentModel::Param::location'.
+    """
+    #  reads the data member QString DocumentModel::Param::location
+    return self.uglySide.call('ritual_get_13DocumentModel5Param8location')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DocumentModel::Param::name'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QString DocumentModel::Param::name
+    self.uglySide.call('ritual_set_13DocumentModel5Param4name', value)
+
+  @expr.SET
+  def _setExpr(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DocumentModel::Param::expr'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('expr', value, str)
+    #  writes the data member QString DocumentModel::Param::expr
+    self.uglySide.call('ritual_set_13DocumentModel5Param4expr', value)
+
+  @location.SET
+  def _setLocation(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DocumentModel::Param::location'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('location', value, str)
+    #  writes the data member QString DocumentModel::Param::location
+    self.uglySide.call('ritual_set_13DocumentModel5Param8location', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -168,3 +238,16 @@ class Param(DocumentModel.Node):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13DocumentModel5Param6acceptEPNS_11NodeVisitorE'
     self.uglySide.call(ritual, self._addressOf(visitor))
+
+
+#  Qt's 'QList<DocumentModel::Param *>': the list of DocumentModel::Param,
+#  which 'QList[Param]' gives. It is made here, so that there is one as soon
+#  as there can be a DocumentModel::Param.
+QList.createKind(
+    Param, 'address',
+    make='ritual_list_make_DocumentModel__Param_ptr',
+    add='ritual_list_add_DocumentModel__Param_ptr',
+    size='ritual_list_size_DocumentModel__Param_ptr',
+    at='ritual_list_at_DocumentModel__Param_ptr',
+    drop='ritual_list_drop_DocumentModel__Param_ptr',
+)

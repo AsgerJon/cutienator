@@ -15,6 +15,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute, WAIT
 from . import QQmlJS
 
@@ -33,7 +36,10 @@ class DoWhileStatement(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::DoWhileStatement that has a ritual and
   that Python can call so far, 2 names in all: 'firstSourceLocation',
   'lastSourceLocation'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQmlJS::AST::DoWhileStatement that Python can read are attributes, 5 in
+  all: 'doToken', 'whileToken', 'lparenToken', 'rparenToken',
+  'semicolonToken'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -43,6 +49,12 @@ class DoWhileStatement(CuteMixin, metaclass=MetaCute):
     class yet.
   - Qt's 'void QQmlJS::AST::DoWhileStatement::accept0(BaseVisitor *visitor)':
     names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
+  - Qt's 'reads the data member Statement *
+    QQmlJS::AST::DoWhileStatement::statement': gives
+    'QQmlJS::AST::Statement', which has no cute class yet.
+  - Qt's 'reads the data member ExpressionNode *
+    QQmlJS::AST::DoWhileStatement::expression': gives
+    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
 
   What to expect
   --------------
@@ -82,12 +94,102 @@ class DoWhileStatement(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::DoWhileStatement, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  doToken = Field()
+  whileToken = Field()
+  lparenToken = Field()
+  rparenToken = Field()
+  semicolonToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @doToken.GET
+  def _getDoToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::DoWhileStatement::doToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::DoWhileStatement. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::DoWhileStatement::doToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST16DoWhileStatement7doToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @whileToken.GET
+  def _getWhileToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::DoWhileStatement::whileToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::DoWhileStatement. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::DoWhileStatement::whileToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST16DoWhileStatement10whileToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @lparenToken.GET
+  def _getLparenToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::DoWhileStatement::lparenToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::DoWhileStatement. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::DoWhileStatement::lparenToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST16DoWhileStatement11lparenToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @rparenToken.GET
+  def _getRparenToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::DoWhileStatement::rparenToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::DoWhileStatement. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::DoWhileStatement::rparenToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST16DoWhileStatement11rparenToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @semicolonToken.GET
+  def _getSemicolonToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::DoWhileStatement::semicolonToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::DoWhileStatement. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::DoWhileStatement::semicolonToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST16DoWhileStatement14semicolonToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -142,6 +244,86 @@ class DoWhileStatement(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @doToken.SET
+  def _setDoToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::DoWhileStatement::doToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('doToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::DoWhileStatement::doToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST16DoWhileStatement7doToken',
+        self._valueOf(value),
+    )
+
+  @whileToken.SET
+  def _setWhileToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::DoWhileStatement::whileToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('whileToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::DoWhileStatement::whileToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST16DoWhileStatement10whileToken',
+        self._valueOf(value),
+    )
+
+  @lparenToken.SET
+  def _setLparenToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::DoWhileStatement::lparenToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('lparenToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::DoWhileStatement::lparenToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST16DoWhileStatement11lparenToken',
+        self._valueOf(value),
+    )
+
+  @rparenToken.SET
+  def _setRparenToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::DoWhileStatement::rparenToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('rparenToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::DoWhileStatement::rparenToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST16DoWhileStatement11rparenToken',
+        self._valueOf(value),
+    )
+
+  @semicolonToken.SET
+  def _setSemicolonToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::DoWhileStatement::semicolonToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('semicolonToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::DoWhileStatement::semicolonToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST16DoWhileStatement14semicolonToken',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

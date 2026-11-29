@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -56,7 +58,9 @@ class QQuick3DParticleGravity(QQuick3DParticleAffector):
   Python can call so far, 9 names in all: 'metaObject', 'tr', 'magnitude',
   'direction', 'setDirection', 'setMagnitude', 'magnitudeChanged',
   'directionChanged', 'affectParticle'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QQuick3DParticleGravity that
+  Python can read are attributes, 3 in all: 'm_magnitude', 'm_direction',
+  'm_directionNormalized'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -154,12 +158,61 @@ class QQuick3DParticleGravity(QQuick3DParticleAffector):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DParticleGravity, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_magnitude = Field()
+  m_direction = Field()
+  m_directionNormalized = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_magnitude.GET
+  def _getM_magnitude(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DParticleGravity::m_magnitude'.
+    """
+    #  reads the data member float QQuick3DParticleGravity::m_magnitude
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DParticleGravity11m_magnitude',
+    )
+
+  @m_direction.GET
+  def _getM_direction(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuick3DParticleGravity::m_direction'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DParticleGravity. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVector3D QQuick3DParticleGravity::m_direction
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DParticleGravity11m_direction',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_directionNormalized.GET
+  def _getM_directionNormalized(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuick3DParticleGravity::m_directionNormalized' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DParticleGravity. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D
+    #      QQuick3DParticleGravity::m_directionNormalized
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DParticleGravity21m_directionNormalized',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -218,6 +271,51 @@ class QQuick3DParticleGravity(QQuick3DParticleAffector):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_magnitude.SET
+  def _setM_magnitude(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DParticleGravity::m_magnitude'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_magnitude', value, int, float)
+    #  writes the data member float QQuick3DParticleGravity::m_magnitude
+    self.uglySide.call(
+        'ritual_set_23QQuick3DParticleGravity11m_magnitude', value,
+    )
+
+  @m_direction.SET
+  def _setM_direction(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QQuick3DParticleGravity::m_direction'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_direction', value, QVector3D)
+    #  writes the data member QVector3D QQuick3DParticleGravity::m_direction
+    self.uglySide.call(
+        'ritual_set_23QQuick3DParticleGravity11m_direction',
+        self._valueOf(value),
+    )
+
+  @m_directionNormalized.SET
+  def _setM_directionNormalized(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DParticleGravity::m_directionNormalized'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_directionNormalized', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DParticleGravity::m_directionNormalized
+    self.uglySide.call(
+        'ritual_set_23QQuick3DParticleGravity21m_directionNormalized',
+        self._valueOf(value),
+    )
 
   @overload(QVector3D)
   def setDirection(self, direction: QVector3D) -> None:

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags
 from ..occult import Rituals
@@ -47,7 +49,9 @@ class QQuick3DShaderUtilsRenderablesFilter(QQuick3DShaderUtilsRenderCommand):
   Every function of Qt's QQuick3DShaderUtilsRenderablesFilter that has a
   ritual and that Python can call so far, 5 names in all: 'metaObject', 'tr',
   'renderableTypes', 'setRenderableTypes', 'cloneCommand'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DShaderUtilsRenderablesFilter that Python can read are attributes, 1
+  in all: 'command'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -169,12 +173,35 @@ class QQuick3DShaderUtilsRenderablesFilter(QQuick3DShaderUtilsRenderCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DShaderUtilsRenderablesFilter, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  command = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @command.GET
+  def _getCommand(self) -> QSSGRenderablesFilterCommand:
+    """
+    Reads Qt's data member 'QSSGRenderablesFilterCommand
+    QQuick3DShaderUtilsRenderablesFilter::command' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DShaderUtilsRenderablesFilter. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QSSGRenderablesFilterCommand
+    #      QQuick3DShaderUtilsRenderablesFilter::command
+    address = self.uglySide.call(
+        'ritual_get_36QQuick3DShaderUtilsRenderablesFilter7command',
+    )
+    from ..QtQuick3DRuntimeRender import QSSGRenderablesFilterCommand
+    return QSSGRenderablesFilterCommand._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -224,6 +251,23 @@ class QQuick3DShaderUtilsRenderablesFilter(QQuick3DShaderUtilsRenderCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @command.SET
+  def _setCommand(self, value: QSSGRenderablesFilterCommand) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderablesFilterCommand
+    QQuick3DShaderUtilsRenderablesFilter::command'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3DRuntimeRender import QSSGRenderablesFilterCommand
+    if not isinstance(value, QSSGRenderablesFilterCommand):
+      raise TypeException('command', value, QSSGRenderablesFilterCommand)
+    #  writes the data member QSSGRenderablesFilterCommand
+    #      QQuick3DShaderUtilsRenderablesFilter::command
+    self.uglySide.call(
+        'ritual_set_36QQuick3DShaderUtilsRenderablesFilter7command',
+        self._valueOf(value),
+    )
 
   @overload(RenderableTypes)
   def setRenderableTypes(self, types: RenderableTypes) -> None:

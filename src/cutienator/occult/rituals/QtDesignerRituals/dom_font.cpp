@@ -334,3 +334,167 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN7DomFont22clearElementFontWeightEv(DomFont *self) {
   self->clearElementFontWeight();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member uint DomFont::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_7DomFont10m_children(DomFont *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomFont::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_7DomFont10m_children(DomFont *self, uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member QString DomFont::m_family
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_7DomFont8m_family(DomFont *self) {
+  return new QString(self->m_family);
+}
+
+//  writes the data member QString DomFont::m_family
+extern "C" Q_DECL_EXPORT
+void ritual_set_7DomFont8m_family(DomFont *self, const QString *value) {
+  self->m_family = *value;
+}
+
+//  reads the data member int DomFont::m_pointSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_7DomFont11m_pointSize(DomFont *self) {
+  return self->m_pointSize;
+}
+
+//  writes the data member int DomFont::m_pointSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_7DomFont11m_pointSize(DomFont *self, int value) {
+  self->m_pointSize = value;
+}
+
+//  reads the data member int DomFont::m_weight
+extern "C" Q_DECL_EXPORT
+int ritual_get_7DomFont8m_weight(DomFont *self) {
+  return self->m_weight;
+}
+
+//  writes the data member int DomFont::m_weight
+extern "C" Q_DECL_EXPORT
+void ritual_set_7DomFont8m_weight(DomFont *self, int value) {
+  self->m_weight = value;
+}
+
+//  reads the data member bool DomFont::m_italic
+extern "C" Q_DECL_EXPORT
+bool ritual_get_7DomFont8m_italic(DomFont *self) {
+  return self->m_italic;
+}
+
+//  writes the data member bool DomFont::m_italic
+extern "C" Q_DECL_EXPORT
+void ritual_set_7DomFont8m_italic(DomFont *self, bool value) {
+  self->m_italic = value;
+}
+
+//  reads the data member bool DomFont::m_bold
+extern "C" Q_DECL_EXPORT
+bool ritual_get_7DomFont6m_bold(DomFont *self) {
+  return self->m_bold;
+}
+
+//  writes the data member bool DomFont::m_bold
+extern "C" Q_DECL_EXPORT
+void ritual_set_7DomFont6m_bold(DomFont *self, bool value) {
+  self->m_bold = value;
+}
+
+//  reads the data member bool DomFont::m_underline
+extern "C" Q_DECL_EXPORT
+bool ritual_get_7DomFont11m_underline(DomFont *self) {
+  return self->m_underline;
+}
+
+//  writes the data member bool DomFont::m_underline
+extern "C" Q_DECL_EXPORT
+void ritual_set_7DomFont11m_underline(DomFont *self, bool value) {
+  self->m_underline = value;
+}
+
+//  reads the data member bool DomFont::m_strikeOut
+extern "C" Q_DECL_EXPORT
+bool ritual_get_7DomFont11m_strikeOut(DomFont *self) {
+  return self->m_strikeOut;
+}
+
+//  writes the data member bool DomFont::m_strikeOut
+extern "C" Q_DECL_EXPORT
+void ritual_set_7DomFont11m_strikeOut(DomFont *self, bool value) {
+  self->m_strikeOut = value;
+}
+
+//  reads the data member bool DomFont::m_antialiasing
+extern "C" Q_DECL_EXPORT
+bool ritual_get_7DomFont14m_antialiasing(DomFont *self) {
+  return self->m_antialiasing;
+}
+
+//  writes the data member bool DomFont::m_antialiasing
+extern "C" Q_DECL_EXPORT
+void ritual_set_7DomFont14m_antialiasing(DomFont *self, bool value) {
+  self->m_antialiasing = value;
+}
+
+//  reads the data member QString DomFont::m_styleStrategy
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_7DomFont15m_styleStrategy(DomFont *self) {
+  return new QString(self->m_styleStrategy);
+}
+
+//  writes the data member QString DomFont::m_styleStrategy
+extern "C" Q_DECL_EXPORT
+void ritual_set_7DomFont15m_styleStrategy(
+    DomFont *self,
+    const QString *value) {
+  self->m_styleStrategy = *value;
+}
+
+//  reads the data member bool DomFont::m_kerning
+extern "C" Q_DECL_EXPORT
+bool ritual_get_7DomFont9m_kerning(DomFont *self) {
+  return self->m_kerning;
+}
+
+//  writes the data member bool DomFont::m_kerning
+extern "C" Q_DECL_EXPORT
+void ritual_set_7DomFont9m_kerning(DomFont *self, bool value) {
+  self->m_kerning = value;
+}
+
+//  reads the data member QString DomFont::m_hintingPreference
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_7DomFont19m_hintingPreference(DomFont *self) {
+  return new QString(self->m_hintingPreference);
+}
+
+//  writes the data member QString DomFont::m_hintingPreference
+extern "C" Q_DECL_EXPORT
+void ritual_set_7DomFont19m_hintingPreference(
+    DomFont *self,
+    const QString *value) {
+  self->m_hintingPreference = *value;
+}
+
+//  reads the data member QString DomFont::m_fontWeight
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_7DomFont12m_fontWeight(DomFont *self) {
+  return new QString(self->m_fontWeight);
+}
+
+//  writes the data member QString DomFont::m_fontWeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_7DomFont12m_fontWeight(DomFont *self, const QString *value) {
+  self->m_fontWeight = *value;
+}

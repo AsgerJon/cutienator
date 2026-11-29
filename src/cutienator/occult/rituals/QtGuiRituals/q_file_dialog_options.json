@@ -111,6 +111,8 @@
     "ritual_ZN18QFileDialogOptions23defaultNameFilterStringEv": ["text"],
     "ritual_drop_QFileDialogOptions__QSharedPointer_QFileDialogOptions": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_18QFileDialogOptions1d": ["address", "address"],
+    "ritual_set_18QFileDialogOptions1d": ["nothing", "address", "address"]
   }
 }

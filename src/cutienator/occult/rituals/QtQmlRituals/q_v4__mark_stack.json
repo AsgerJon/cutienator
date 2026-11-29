@@ -24,6 +24,27 @@
     "ritual_ZN3QV49MarkStack12setSoftLimitEm": [
       "nothing", "address", "size_t"
     ],
-    "ritual_ZN3QV49MarkStack3popEv": ["address", "address"]
+    "ritual_ZN3QV49MarkStack3popEv": ["address", "address"],
+    "ritual_ZN3QV49MarkStackC1ERKS0_": ["address", "address"],
+    "ritual_get_3QV49MarkStack5m_top": ["address", "address"],
+    "ritual_set_3QV49MarkStack5m_top": ["nothing", "address", "address"],
+    "ritual_get_3QV49MarkStack6m_base": ["address", "address"],
+    "ritual_set_3QV49MarkStack6m_base": ["nothing", "address", "address"],
+    "ritual_get_3QV49MarkStack11m_softLimit": ["address", "address"],
+    "ritual_set_3QV49MarkStack11m_softLimit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV49MarkStack11m_hardLimit": ["address", "address"],
+    "ritual_set_3QV49MarkStack11m_hardLimit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV49MarkStack8m_engine": ["address", "address"],
+    "ritual_set_3QV49MarkStack8m_engine": ["nothing", "address", "address"],
+    "ritual_get_3QV49MarkStack16m_drainRecursion": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_3QV49MarkStack16m_drainRecursion": [
+      "nothing", "address", "unsigned long long"
+    ]
   }
 }

@@ -48,6 +48,18 @@
     ],
     "ritual_drop_QSSGAssetImportManager__QHash_QString_QStringList": [
       "nothing", "address"
+    ],
+    "ritual_get_22QSSGAssetImportManager16m_assetImporters": [
+      "address", "address"
+    ],
+    "ritual_set_22QSSGAssetImportManager16m_assetImporters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGAssetImportManager15m_extensionsMap": [
+      "address", "address"
+    ],
+    "ritual_set_22QSSGAssetImportManager15m_extensionsMap": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -86,6 +86,30 @@
     ],
     "ritual_own_ZN23QPlatformSessionManager13requestPhase2Ev": [
       "nothing", "address"
+    ],
+    "ritual_get_23QPlatformSessionManager11m_sessionId": ["text", "address"],
+    "ritual_set_23QPlatformSessionManager11m_sessionId": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QPlatformSessionManager12m_sessionKey": ["text", "address"],
+    "ritual_set_23QPlatformSessionManager12m_sessionKey": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QPlatformSessionManager16m_restartCommand": [
+      "address", "address"
+    ],
+    "ritual_set_23QPlatformSessionManager16m_restartCommand": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QPlatformSessionManager16m_discardCommand": [
+      "address", "address"
+    ],
+    "ritual_set_23QPlatformSessionManager16m_discardCommand": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QPlatformSessionManager13m_restartHint": ["int", "address"],
+    "ritual_set_23QPlatformSessionManager13m_restartHint": [
+      "nothing", "address", "int"
     ]
   }
 }

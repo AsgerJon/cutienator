@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -53,6 +55,9 @@ class QQuickFlickableVisibleArea(QObject):
   'xPosition', 'widthRatio', 'yPosition', 'heightRatio', 'updateVisible',
   'xPositionChanged', 'yPositionChanged', 'widthRatioChanged',
   'heightRatioChanged'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQuickFlickableVisibleArea that Python can read
+  are attributes, 5 in all: 'flickable', 'm_xPosition', 'm_widthRatio',
+  'm_yPosition', 'm_heightRatio'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -153,12 +158,76 @@ class QQuickFlickableVisibleArea(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickFlickableVisibleArea, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  flickable = Field()
+  m_xPosition = Field()
+  m_widthRatio = Field()
+  m_yPosition = Field()
+  m_heightRatio = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @flickable.GET
+  def _getFlickable(self) -> Optional[QQuickFlickable]:
+    """
+    Reads Qt's data member 'QQuickFlickable *
+    QQuickFlickableVisibleArea::flickable'.
+    """
+    #  reads the data member QQuickFlickable *
+    #      QQuickFlickableVisibleArea::flickable
+    address = self.uglySide.call(
+        'ritual_get_26QQuickFlickableVisibleArea9flickable',
+    )
+    from . import QQuickFlickable
+    return QQuickFlickable._cuteAt(address)
+
+  @m_xPosition.GET
+  def _getM_xPosition(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickFlickableVisibleArea::m_xPosition'.
+    """
+    #  reads the data member qreal QQuickFlickableVisibleArea::m_xPosition
+    return self.uglySide.call(
+        'ritual_get_26QQuickFlickableVisibleArea11m_xPosition',
+    )
+
+  @m_widthRatio.GET
+  def _getM_widthRatio(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickFlickableVisibleArea::m_widthRatio'.
+    """
+    #  reads the data member qreal QQuickFlickableVisibleArea::m_widthRatio
+    return self.uglySide.call(
+        'ritual_get_26QQuickFlickableVisibleArea12m_widthRatio',
+    )
+
+  @m_yPosition.GET
+  def _getM_yPosition(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickFlickableVisibleArea::m_yPosition'.
+    """
+    #  reads the data member qreal QQuickFlickableVisibleArea::m_yPosition
+    return self.uglySide.call(
+        'ritual_get_26QQuickFlickableVisibleArea11m_yPosition',
+    )
+
+  @m_heightRatio.GET
+  def _getM_heightRatio(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickFlickableVisibleArea::m_heightRatio'.
+    """
+    #  reads the data member qreal QQuickFlickableVisibleArea::m_heightRatio
+    return self.uglySide.call(
+        'ritual_get_26QQuickFlickableVisibleArea13m_heightRatio',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -233,6 +302,76 @@ class QQuickFlickableVisibleArea(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @flickable.SET
+  def _setFlickable(self, value: QQuickFlickable) -> None:
+    """
+    Writes Qt's data member 'QQuickFlickable *
+    QQuickFlickableVisibleArea::flickable'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickFlickable
+    if not isinstance(value, (QQuickFlickable, NoneType)):
+      raise TypeException('flickable', value, QQuickFlickable, NoneType)
+    #  writes the data member QQuickFlickable *
+    #      QQuickFlickableVisibleArea::flickable
+    self.uglySide.call(
+        'ritual_set_26QQuickFlickableVisibleArea9flickable',
+        self._addressOf(value),
+    )
+
+  @m_xPosition.SET
+  def _setM_xPosition(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickFlickableVisibleArea::m_xPosition'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_xPosition', value, int, float)
+    #  writes the data member qreal QQuickFlickableVisibleArea::m_xPosition
+    self.uglySide.call(
+        'ritual_set_26QQuickFlickableVisibleArea11m_xPosition', value,
+    )
+
+  @m_widthRatio.SET
+  def _setM_widthRatio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickFlickableVisibleArea::m_widthRatio'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_widthRatio', value, int, float)
+    #  writes the data member qreal QQuickFlickableVisibleArea::m_widthRatio
+    self.uglySide.call(
+        'ritual_set_26QQuickFlickableVisibleArea12m_widthRatio', value,
+    )
+
+  @m_yPosition.SET
+  def _setM_yPosition(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickFlickableVisibleArea::m_yPosition'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_yPosition', value, int, float)
+    #  writes the data member qreal QQuickFlickableVisibleArea::m_yPosition
+    self.uglySide.call(
+        'ritual_set_26QQuickFlickableVisibleArea11m_yPosition', value,
+    )
+
+  @m_heightRatio.SET
+  def _setM_heightRatio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickFlickableVisibleArea::m_heightRatio'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_heightRatio', value, int, float)
+    #  writes the data member qreal QQuickFlickableVisibleArea::m_heightRatio
+    self.uglySide.call(
+        'ritual_set_26QQuickFlickableVisibleArea13m_heightRatio', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -14,12 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 from ..QtGui import QAccessible, QClipboard, QTextLine
 from . import QQuickImplicitSizeItemPrivate, QQuickTextInput
 
@@ -90,7 +93,26 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
   'separateSelection', 'deleteStartOfWord', 'deleteEndOfWord',
   'deleteEndOfLine', 'parseInputMask', 'isValidInput', 'checkIsValid',
   'maskString', 'clearString', 'stripString', 'findInMask'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickTextInputPrivate that Python can read are attributes, 72 in all:
+  'tripleClickTimer', 'contentSize', 'pressPos', 'tripleClickStartPoint',
+  'hscroll', 'vscroll', 'm_text', 'm_inputMask', 'm_cancelText', 'font',
+  'sourceFont', 'cursorItem', 'textNode', 'm_inputControl', 'm_transactions',
+  'm_history', 'color', 'selectionColor', 'selectedTextColor',
+  'lastSelectionStart', 'lastSelectionEnd', 'm_cursor', 'm_preeditCursor',
+  'm_undoPreeditState', 'm_blinkEnabled', 'm_blinkTimer', 'm_maxLength',
+  'm_lastCursorPos', 'm_undoState', 'm_selstart', 'm_selend',
+  'inputMethodHints', 'hAlign', 'vAlign', 'wrapMode', 'm_echoMode',
+  'renderType', 'updateType', 'mouseSelectionMode', 'm_layoutDirection',
+  'm_blank', 'm_passwordCharacter', 'm_passwordMaskDelay', 'focusOnPress',
+  'cursorVisible', 'cursorPending', 'autoScroll', 'selectByMouse',
+  'canPaste', 'canPasteValid', 'canUndo', 'canRedo', 'hAlignImplicit',
+  'selectPressed', 'hadSelectionOnMousePress', 'textLayoutDirty',
+  'persistentSelection', 'hasImState', 'm_separator', 'm_readOnly',
+  'm_textDirty', 'm_preeditDirty', 'm_selDirty', 'm_validInput',
+  'm_acceptableInput', 'm_blinkStatus', 'm_passwordEchoEditing', 'inLayout',
+  'requireImplicitWidth', 'overwriteMode', 'containsUnscalableGlyphs',
+  'selectByTouchDrag'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -182,7 +204,10 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
     -----------
 
     No function of Qt's QQuickTextInputPrivate::Command yet. It can be made
-    from Python, in 1 way; see '__init__'.
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickTextInputPrivate::Command that Python can read are attributes, 5 in
+    all: 'type', 'uc', 'pos', 'selStart', 'selEnd'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -232,6 +257,17 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickTextInputPrivate::Command, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    type = Field()
+    uc = Field()
+    pos = Field()
+    selStart = Field()
+    selEnd = Field()
 
     #  Virtual Variables
 
@@ -239,9 +275,132 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @type.GET
+    def _getType(self) -> int:
+      """
+      Reads Qt's data member 'uint QQuickTextInputPrivate::Command::type'.
+      """
+      #  reads the data member uint QQuickTextInputPrivate::Command::type
+      return self.uglySide.call(
+          'ritual_get_22QQuickTextInputPrivate7Command4type',
+      )
+
+    @uc.GET
+    def _getUc(self) -> QChar:
+      """
+      Reads Qt's data member 'QChar QQuickTextInputPrivate::Command::uc' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QQuickTextInputPrivate::Command. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QChar QQuickTextInputPrivate::Command::uc
+      address = self.uglySide.call(
+          'ritual_get_22QQuickTextInputPrivate7Command2uc',
+      )
+      from ..QtCore import QChar
+      return QChar._cuteInside(address, self)
+
+    @pos.GET
+    def _getPos(self) -> int:
+      """
+      Reads Qt's data member 'int QQuickTextInputPrivate::Command::pos'.
+      """
+      #  reads the data member int QQuickTextInputPrivate::Command::pos
+      return self.uglySide.call(
+          'ritual_get_22QQuickTextInputPrivate7Command3pos',
+      )
+
+    @selStart.GET
+    def _getSelStart(self) -> int:
+      """
+      Reads Qt's data member 'int QQuickTextInputPrivate::Command::selStart'.
+      """
+      #  reads the data member int QQuickTextInputPrivate::Command::selStart
+      return self.uglySide.call(
+          'ritual_get_22QQuickTextInputPrivate7Command8selStart',
+      )
+
+    @selEnd.GET
+    def _getSelEnd(self) -> int:
+      """
+      Reads Qt's data member 'int QQuickTextInputPrivate::Command::selEnd'.
+      """
+      #  reads the data member int QQuickTextInputPrivate::Command::selEnd
+      return self.uglySide.call(
+          'ritual_get_22QQuickTextInputPrivate7Command6selEnd',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @type.SET
+    def _setType(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QQuickTextInputPrivate::Command::type'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('type', value, int)
+      #  writes the data member uint QQuickTextInputPrivate::Command::type
+      self.uglySide.call(
+          'ritual_set_22QQuickTextInputPrivate7Command4type', value,
+      )
+
+    @uc.SET
+    def _setUc(self, value: QChar) -> None:
+      """
+      Writes Qt's data member 'QChar QQuickTextInputPrivate::Command::uc'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QChar
+      if not isinstance(value, QChar):
+        raise TypeException('uc', value, QChar)
+      #  writes the data member QChar QQuickTextInputPrivate::Command::uc
+      self.uglySide.call(
+          'ritual_set_22QQuickTextInputPrivate7Command2uc',
+          self._valueOf(value),
+      )
+
+    @pos.SET
+    def _setPos(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QQuickTextInputPrivate::Command::pos'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('pos', value, int)
+      #  writes the data member int QQuickTextInputPrivate::Command::pos
+      self.uglySide.call(
+          'ritual_set_22QQuickTextInputPrivate7Command3pos', value,
+      )
+
+    @selStart.SET
+    def _setSelStart(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuickTextInputPrivate::Command::selStart'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('selStart', value, int)
+      #  writes the data member int QQuickTextInputPrivate::Command::selStart
+      self.uglySide.call(
+          'ritual_set_22QQuickTextInputPrivate7Command8selStart', value,
+      )
+
+    @selEnd.SET
+    def _setSelEnd(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QQuickTextInputPrivate::Command::selEnd'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('selEnd', value, int)
+      #  writes the data member int QQuickTextInputPrivate::Command::selEnd
+      self.uglySide.call(
+          'ritual_set_22QQuickTextInputPrivate7Command6selEnd', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -250,6 +409,18 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Command:
+      """
+      Gives a new QQuickTextInputPrivate::Command made by Qt's copy
+      constructor: a C++ QQuickTextInputPrivate::Command of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuickTextInputPrivate.Command(self)
+
+    def __deepcopy__(self, memo: dict) -> Command:
+      """As '__copy__': C++ copies a QQuickTextInputPrivate::Command whole."""
+      return QQuickTextInputPrivate.Command(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -269,6 +440,32 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
       self._noteCreation(
           QQuickTextInputPrivate.Command, lambda: Rituals.call(
               'ritual_ZN22QQuickTextInputPrivate7CommandC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickTextInputPrivate.Command) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickTextInputPrivate::Command::Command(const
+      QQuickTextInputPrivate::Command &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquicktextinputprivate-command.html#Command
+
+      Parameters
+      ----------
+
+      other : QQuickTextInputPrivate.Command
+        Passed on as a value: Qt reads the C++
+        QQuickTextInputPrivate::Command, which stays Python's own.
+      """
+      #  QQuickTextInputPrivate::Command::Command(const
+      #      QQuickTextInputPrivate::Command &other)
+      self._noteCreation(
+          QQuickTextInputPrivate.Command, lambda: Rituals.call(
+              'ritual_ZN22QQuickTextInputPrivate7CommandC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -291,6 +488,19 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<QQuickTextInputPrivate::Command>': the list of
+  #  QQuickTextInputPrivate::Command, which 'QList[Command]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  QQuickTextInputPrivate::Command.
+  QList.createKind(
+      Command, 'value',
+      make='ritual_list_make_QQuickTextInputPrivate__Command',
+      add='ritual_list_add_QQuickTextInputPrivate__Command',
+      size='ritual_list_size_QQuickTextInputPrivate__Command',
+      at='ritual_list_at_QQuickTextInputPrivate__Command',
+      drop='ritual_list_drop_QQuickTextInputPrivate__Command',
+  )
+
   class ExtraData(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QQuickTextInputPrivate::ExtraData: a plain Python
@@ -305,7 +515,12 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
     -----------
 
     No function of Qt's QQuickTextInputPrivate::ExtraData yet. It can be made
-    from Python, in 1 way; see '__init__'.
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickTextInputPrivate::ExtraData that Python can read are attributes, 10
+    in all: 'padding', 'topPadding', 'leftPadding', 'rightPadding',
+    'bottomPadding', 'explicitTopPadding', 'explicitLeftPadding',
+    'explicitRightPadding', 'explicitBottomPadding', 'implicitResize'; see
+    the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -351,6 +566,22 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickTextInputPrivate::ExtraData, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    padding = Field()
+    topPadding = Field()
+    leftPadding = Field()
+    rightPadding = Field()
+    bottomPadding = Field()
+    explicitTopPadding = Field()
+    explicitLeftPadding = Field()
+    explicitRightPadding = Field()
+    explicitBottomPadding = Field()
+    implicitResize = Field()
 
     #  Virtual Variables
 
@@ -358,9 +589,295 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @padding.GET
+    def _getPadding(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickTextInputPrivate::ExtraData::padding'.
+      """
+      #  reads the data member qreal
+      #      QQuickTextInputPrivate::ExtraData::padding
+      return self.uglySide.call(
+          'ritual_get_22QQuickTextInputPrivate9ExtraData7padding',
+      )
+
+    @topPadding.GET
+    def _getTopPadding(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickTextInputPrivate::ExtraData::topPadding'.
+      """
+      #  reads the data member qreal
+      #      QQuickTextInputPrivate::ExtraData::topPadding
+      return self.uglySide.call(
+          'ritual_get_22QQuickTextInputPrivate9ExtraData10topPadding',
+      )
+
+    @leftPadding.GET
+    def _getLeftPadding(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickTextInputPrivate::ExtraData::leftPadding'.
+      """
+      #  reads the data member qreal
+      #      QQuickTextInputPrivate::ExtraData::leftPadding
+      return self.uglySide.call(
+          'ritual_get_22QQuickTextInputPrivate9ExtraData11leftPadding',
+      )
+
+    @rightPadding.GET
+    def _getRightPadding(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickTextInputPrivate::ExtraData::rightPadding'.
+      """
+      #  reads the data member qreal
+      #      QQuickTextInputPrivate::ExtraData::rightPadding
+      return self.uglySide.call(
+          'ritual_get_22QQuickTextInputPrivate9ExtraData12rightPadding',
+      )
+
+    @bottomPadding.GET
+    def _getBottomPadding(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickTextInputPrivate::ExtraData::bottomPadding'.
+      """
+      #  reads the data member qreal
+      #      QQuickTextInputPrivate::ExtraData::bottomPadding
+      return self.uglySide.call(
+          'ritual_get_22QQuickTextInputPrivate9ExtraData13bottomPadding',
+      )
+
+    @explicitTopPadding.GET
+    def _getExplicitTopPadding(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickTextInputPrivate::ExtraData::explicitTopPadding'.
+      """
+      #  reads the data member bool
+      #      QQuickTextInputPrivate::ExtraData::explicitTopPadding
+      return self.uglySide.call(
+          'ritual_get_22QQuickTextInputPrivate9ExtraData18explicitTopPaddin'
+          'g',
+      )
+
+    @explicitLeftPadding.GET
+    def _getExplicitLeftPadding(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickTextInputPrivate::ExtraData::explicitLeftPadding'.
+      """
+      #  reads the data member bool
+      #      QQuickTextInputPrivate::ExtraData::explicitLeftPadding
+      return self.uglySide.call(
+          'ritual_get_22QQuickTextInputPrivate9ExtraData19explicitLeftPaddi'
+          'ng',
+      )
+
+    @explicitRightPadding.GET
+    def _getExplicitRightPadding(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickTextInputPrivate::ExtraData::explicitRightPadding'.
+      """
+      #  reads the data member bool
+      #      QQuickTextInputPrivate::ExtraData::explicitRightPadding
+      return self.uglySide.call(
+          'ritual_get_22QQuickTextInputPrivate9ExtraData20explicitRightPadd'
+          'ing',
+      )
+
+    @explicitBottomPadding.GET
+    def _getExplicitBottomPadding(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickTextInputPrivate::ExtraData::explicitBottomPadding'.
+      """
+      #  reads the data member bool
+      #      QQuickTextInputPrivate::ExtraData::explicitBottomPadding
+      return self.uglySide.call(
+          'ritual_get_22QQuickTextInputPrivate9ExtraData21explicitBottomPad'
+          'ding',
+      )
+
+    @implicitResize.GET
+    def _getImplicitResize(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickTextInputPrivate::ExtraData::implicitResize'.
+      """
+      #  reads the data member bool
+      #      QQuickTextInputPrivate::ExtraData::implicitResize
+      return self.uglySide.call(
+          'ritual_get_22QQuickTextInputPrivate9ExtraData14implicitResize',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @padding.SET
+    def _setPadding(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickTextInputPrivate::ExtraData::padding'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('padding', value, int, float)
+      #  writes the data member qreal
+      #      QQuickTextInputPrivate::ExtraData::padding
+      self.uglySide.call(
+          'ritual_set_22QQuickTextInputPrivate9ExtraData7padding', value,
+      )
+
+    @topPadding.SET
+    def _setTopPadding(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickTextInputPrivate::ExtraData::topPadding'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('topPadding', value, int, float)
+      #  writes the data member qreal
+      #      QQuickTextInputPrivate::ExtraData::topPadding
+      self.uglySide.call(
+          'ritual_set_22QQuickTextInputPrivate9ExtraData10topPadding', value,
+      )
+
+    @leftPadding.SET
+    def _setLeftPadding(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickTextInputPrivate::ExtraData::leftPadding'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('leftPadding', value, int, float)
+      #  writes the data member qreal
+      #      QQuickTextInputPrivate::ExtraData::leftPadding
+      self.uglySide.call(
+          'ritual_set_22QQuickTextInputPrivate9ExtraData11leftPadding',
+          value,
+      )
+
+    @rightPadding.SET
+    def _setRightPadding(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickTextInputPrivate::ExtraData::rightPadding'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('rightPadding', value, int, float)
+      #  writes the data member qreal
+      #      QQuickTextInputPrivate::ExtraData::rightPadding
+      self.uglySide.call(
+          'ritual_set_22QQuickTextInputPrivate9ExtraData12rightPadding',
+          value,
+      )
+
+    @bottomPadding.SET
+    def _setBottomPadding(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickTextInputPrivate::ExtraData::bottomPadding'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('bottomPadding', value, int, float)
+      #  writes the data member qreal
+      #      QQuickTextInputPrivate::ExtraData::bottomPadding
+      self.uglySide.call(
+          'ritual_set_22QQuickTextInputPrivate9ExtraData13bottomPadding',
+          value,
+      )
+
+    @explicitTopPadding.SET
+    def _setExplicitTopPadding(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickTextInputPrivate::ExtraData::explicitTopPadding'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('explicitTopPadding', value, bool)
+      #  writes the data member bool
+      #      QQuickTextInputPrivate::ExtraData::explicitTopPadding
+      self.uglySide.call(
+          'ritual_set_22QQuickTextInputPrivate9ExtraData18explicitTopPaddin'
+          'g',
+          value,
+      )
+
+    @explicitLeftPadding.SET
+    def _setExplicitLeftPadding(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickTextInputPrivate::ExtraData::explicitLeftPadding'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('explicitLeftPadding', value, bool)
+      #  writes the data member bool
+      #      QQuickTextInputPrivate::ExtraData::explicitLeftPadding
+      self.uglySide.call(
+          'ritual_set_22QQuickTextInputPrivate9ExtraData19explicitLeftPaddi'
+          'ng',
+          value,
+      )
+
+    @explicitRightPadding.SET
+    def _setExplicitRightPadding(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickTextInputPrivate::ExtraData::explicitRightPadding'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('explicitRightPadding', value, bool)
+      #  writes the data member bool
+      #      QQuickTextInputPrivate::ExtraData::explicitRightPadding
+      self.uglySide.call(
+          'ritual_set_22QQuickTextInputPrivate9ExtraData20explicitRightPadd'
+          'ing',
+          value,
+      )
+
+    @explicitBottomPadding.SET
+    def _setExplicitBottomPadding(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickTextInputPrivate::ExtraData::explicitBottomPadding'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('explicitBottomPadding', value, bool)
+      #  writes the data member bool
+      #      QQuickTextInputPrivate::ExtraData::explicitBottomPadding
+      self.uglySide.call(
+          'ritual_set_22QQuickTextInputPrivate9ExtraData21explicitBottomPad'
+          'ding',
+          value,
+      )
+
+    @implicitResize.SET
+    def _setImplicitResize(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickTextInputPrivate::ExtraData::implicitResize'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('implicitResize', value, bool)
+      #  writes the data member bool
+      #      QQuickTextInputPrivate::ExtraData::implicitResize
+      self.uglySide.call(
+          'ritual_set_22QQuickTextInputPrivate9ExtraData14implicitResize',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -369,6 +886,18 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ExtraData:
+      """
+      Gives a new QQuickTextInputPrivate::ExtraData made by Qt's copy
+      constructor: a C++ QQuickTextInputPrivate::ExtraData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuickTextInputPrivate.ExtraData(self)
+
+    def __deepcopy__(self, memo: dict) -> ExtraData:
+      """As '__copy__': C++ copies a QQuickTextInputPrivate::ExtraData whole."""
+      return QQuickTextInputPrivate.ExtraData(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -388,6 +917,32 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
       self._noteCreation(
           QQuickTextInputPrivate.ExtraData, lambda: Rituals.call(
               'ritual_ZN22QQuickTextInputPrivate9ExtraDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickTextInputPrivate.ExtraData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickTextInputPrivate::ExtraData::ExtraData(const
+      QQuickTextInputPrivate::ExtraData &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquicktextinputprivate-extradata.html#ExtraData
+
+      Parameters
+      ----------
+
+      other : QQuickTextInputPrivate.ExtraData
+        Passed on as a value: Qt reads the C++
+        QQuickTextInputPrivate::ExtraData, which stays Python's own.
+      """
+      #  QQuickTextInputPrivate::ExtraData::ExtraData(const
+      #      QQuickTextInputPrivate::ExtraData &other)
+      self._noteCreation(
+          QQuickTextInputPrivate.ExtraData, lambda: Rituals.call(
+              'ritual_ZN22QQuickTextInputPrivate9ExtraDataC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -424,9 +979,11 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
     What exists
     -----------
 
-    No function of Qt's QQuickTextInputPrivate::MaskInputData yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QQuickTextInputPrivate::MaskInputData yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickTextInputPrivate::MaskInputData that Python can read are
+    attributes, 3 in all: 'maskChar', 'separator', 'caseMode'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -489,6 +1046,15 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickTextInputPrivate::MaskInputData, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    maskChar = Field()
+    separator = Field()
+    caseMode = Field()
 
     #  Virtual Variables
 
@@ -496,9 +1062,102 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @maskChar.GET
+    def _getMaskChar(self) -> QChar:
+      """
+      Reads Qt's data member 'QChar
+      QQuickTextInputPrivate::MaskInputData::maskChar' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QQuickTextInputPrivate::MaskInputData. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QChar
+      #      QQuickTextInputPrivate::MaskInputData::maskChar
+      address = self.uglySide.call(
+          'ritual_get_22QQuickTextInputPrivate13MaskInputData8maskChar',
+      )
+      from ..QtCore import QChar
+      return QChar._cuteInside(address, self)
+
+    @separator.GET
+    def _getSeparator(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickTextInputPrivate::MaskInputData::separator'.
+      """
+      #  reads the data member bool
+      #      QQuickTextInputPrivate::MaskInputData::separator
+      return self.uglySide.call(
+          'ritual_get_22QQuickTextInputPrivate13MaskInputData9separator',
+      )
+
+    @caseMode.GET
+    def _getCaseMode(self) -> Casemode:
+      """
+      Reads Qt's data member 'QQuickTextInputPrivate::MaskInputData::Casemode
+      QQuickTextInputPrivate::MaskInputData::caseMode'.
+      """
+      #  reads the data member Casemode
+      #      QQuickTextInputPrivate::MaskInputData::caseMode
+      return QQuickTextInputPrivate.MaskInputData.Casemode(
+          self.uglySide.call(
+              'ritual_get_22QQuickTextInputPrivate13MaskInputData8caseMode',
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @maskChar.SET
+    def _setMaskChar(self, value: QChar) -> None:
+      """
+      Writes Qt's data member 'QChar
+      QQuickTextInputPrivate::MaskInputData::maskChar'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QChar
+      if not isinstance(value, QChar):
+        raise TypeException('maskChar', value, QChar)
+      #  writes the data member QChar
+      #      QQuickTextInputPrivate::MaskInputData::maskChar
+      self.uglySide.call(
+          'ritual_set_22QQuickTextInputPrivate13MaskInputData8maskChar',
+          self._valueOf(value),
+      )
+
+    @separator.SET
+    def _setSeparator(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickTextInputPrivate::MaskInputData::separator'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('separator', value, bool)
+      #  writes the data member bool
+      #      QQuickTextInputPrivate::MaskInputData::separator
+      self.uglySide.call(
+          'ritual_set_22QQuickTextInputPrivate13MaskInputData9separator',
+          value,
+      )
+
+    @caseMode.SET
+    def _setCaseMode(self, value: Casemode) -> None:
+      """
+      Writes Qt's data member
+      'QQuickTextInputPrivate::MaskInputData::Casemode
+      QQuickTextInputPrivate::MaskInputData::caseMode'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QQuickTextInputPrivate.MaskInputData.Casemode):
+        raise TypeException(
+            'caseMode', value, QQuickTextInputPrivate.MaskInputData.Casemode)
+      #  writes the data member Casemode
+      #      QQuickTextInputPrivate::MaskInputData::caseMode
+      self.uglySide.call(
+          'ritual_set_22QQuickTextInputPrivate13MaskInputData8caseMode',
+          value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -508,9 +1167,63 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> MaskInputData:
+      """
+      Gives a new QQuickTextInputPrivate::MaskInputData made by Qt's copy
+      constructor: a C++ QQuickTextInputPrivate::MaskInputData of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQuickTextInputPrivate.MaskInputData(self)
+
+    def __deepcopy__(self, memo: dict) -> MaskInputData:
+      """As '__copy__': C++ copies a QQuickTextInputPrivate::MaskInputData whole."""
+      return QQuickTextInputPrivate.MaskInputData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickTextInputPrivate::MaskInputData::MaskInputData()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquicktextinputprivate-maskinputdata.html
+      """
+      #  QQuickTextInputPrivate::MaskInputData::MaskInputData()
+      self._noteCreation(
+          QQuickTextInputPrivate.MaskInputData, lambda: Rituals.call(
+              'ritual_ZN22QQuickTextInputPrivate13MaskInputDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickTextInputPrivate.MaskInputData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickTextInputPrivate::MaskInputData::MaskInputData(const
+      QQuickTextInputPrivate::MaskInputData &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquicktextinputprivate-maskinputdata.html
+
+      Parameters
+      ----------
+
+      other : QQuickTextInputPrivate.MaskInputData
+        Passed on as a value: Qt reads the C++
+        QQuickTextInputPrivate::MaskInputData, which stays Python's own.
+      """
+      #  QQuickTextInputPrivate::MaskInputData::MaskInputData(const
+      #      QQuickTextInputPrivate::MaskInputData &other)
+      self._noteCreation(
+          QQuickTextInputPrivate.MaskInputData, lambda: Rituals.call(
+              'ritual_ZN22QQuickTextInputPrivate13MaskInputDataC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -600,12 +1313,890 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTextInputPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  tripleClickTimer = Field()
+  contentSize = Field()
+  pressPos = Field()
+  tripleClickStartPoint = Field()
+  hscroll = Field()
+  vscroll = Field()
+  m_text = Field()
+  m_inputMask = Field()
+  m_cancelText = Field()
+  font = Field()
+  sourceFont = Field()
+  cursorItem = Field()
+  textNode = Field()
+  m_inputControl = Field()
+  m_transactions = Field()
+  m_history = Field()
+  color = Field()
+  selectionColor = Field()
+  selectedTextColor = Field()
+  lastSelectionStart = Field()
+  lastSelectionEnd = Field()
+  m_cursor = Field()
+  m_preeditCursor = Field()
+  m_undoPreeditState = Field()
+  m_blinkEnabled = Field()
+  m_blinkTimer = Field()
+  m_maxLength = Field()
+  m_lastCursorPos = Field()
+  m_undoState = Field()
+  m_selstart = Field()
+  m_selend = Field()
+  inputMethodHints = Field()
+  hAlign = Field()
+  vAlign = Field()
+  wrapMode = Field()
+  m_echoMode = Field()
+  renderType = Field()
+  updateType = Field()
+  mouseSelectionMode = Field()
+  m_layoutDirection = Field()
+  m_blank = Field()
+  m_passwordCharacter = Field()
+  m_passwordMaskDelay = Field()
+  focusOnPress = Field()
+  cursorVisible = Field()
+  cursorPending = Field()
+  autoScroll = Field()
+  selectByMouse = Field()
+  canPaste = Field()
+  canPasteValid = Field()
+  canUndo = Field()
+  canRedo = Field()
+  hAlignImplicit = Field()
+  selectPressed = Field()
+  hadSelectionOnMousePress = Field()
+  textLayoutDirty = Field()
+  persistentSelection = Field()
+  hasImState = Field()
+  m_separator = Field()
+  m_readOnly = Field()
+  m_textDirty = Field()
+  m_preeditDirty = Field()
+  m_selDirty = Field()
+  m_validInput = Field()
+  m_acceptableInput = Field()
+  m_blinkStatus = Field()
+  m_passwordEchoEditing = Field()
+  inLayout = Field()
+  requireImplicitWidth = Field()
+  overwriteMode = Field()
+  containsUnscalableGlyphs = Field()
+  selectByTouchDrag = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @tripleClickTimer.GET
+  def _getTripleClickTimer(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer
+    QQuickTextInputPrivate::tripleClickTimer' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickTextInputPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QElapsedTimer
+    #      QQuickTextInputPrivate::tripleClickTimer
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate16tripleClickTimer',
+    )
+    from ..QtCore import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
+
+  @contentSize.GET
+  def _getContentSize(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF QQuickTextInputPrivate::contentSize' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickTextInputPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QSizeF QQuickTextInputPrivate::contentSize
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate11contentSize',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
+
+  @pressPos.GET
+  def _getPressPos(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickTextInputPrivate::pressPos' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickTextInputPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPointF QQuickTextInputPrivate::pressPos
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate8pressPos',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @tripleClickStartPoint.GET
+  def _getTripleClickStartPoint(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF
+    QQuickTextInputPrivate::tripleClickStartPoint' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickTextInputPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPointF
+    #      QQuickTextInputPrivate::tripleClickStartPoint
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate21tripleClickStartPoint',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @hscroll.GET
+  def _getHscroll(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickTextInputPrivate::hscroll'.
+    """
+    #  reads the data member qreal QQuickTextInputPrivate::hscroll
+    return self.uglySide.call('ritual_get_22QQuickTextInputPrivate7hscroll')
+
+  @vscroll.GET
+  def _getVscroll(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickTextInputPrivate::vscroll'.
+    """
+    #  reads the data member qreal QQuickTextInputPrivate::vscroll
+    return self.uglySide.call('ritual_get_22QQuickTextInputPrivate7vscroll')
+
+  @m_text.GET
+  def _getM_text(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickTextInputPrivate::m_text'.
+    """
+    #  reads the data member QString QQuickTextInputPrivate::m_text
+    return self.uglySide.call('ritual_get_22QQuickTextInputPrivate6m_text')
+
+  @m_inputMask.GET
+  def _getM_inputMask(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickTextInputPrivate::m_inputMask'.
+    """
+    #  reads the data member QString QQuickTextInputPrivate::m_inputMask
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate11m_inputMask',
+    )
+
+  @m_cancelText.GET
+  def _getM_cancelText(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickTextInputPrivate::m_cancelText'.
+    """
+    #  reads the data member QString QQuickTextInputPrivate::m_cancelText
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate12m_cancelText',
+    )
+
+  @font.GET
+  def _getFont(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont QQuickTextInputPrivate::font' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickTextInputPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QFont QQuickTextInputPrivate::font
+    address = self.uglySide.call('ritual_get_22QQuickTextInputPrivate4font')
+    from ..QtGui import QFont
+    return QFont._cuteInside(address, self)
+
+  @sourceFont.GET
+  def _getSourceFont(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont QQuickTextInputPrivate::sourceFont' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickTextInputPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QFont QQuickTextInputPrivate::sourceFont
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate10sourceFont',
+    )
+    from ..QtGui import QFont
+    return QFont._cuteInside(address, self)
+
+  @cursorItem.GET
+  def _getCursorItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem * QQuickTextInputPrivate::cursorItem'.
+    """
+    #  reads the data member QQuickItem * QQuickTextInputPrivate::cursorItem
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate10cursorItem',
+    )
+    from . import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @textNode.GET
+  def _getTextNode(self) -> Optional[QSGInternalTextNode]:
+    """
+    Reads Qt's data member 'QSGInternalTextNode *
+    QQuickTextInputPrivate::textNode'.
+    """
+    #  reads the data member QSGInternalTextNode *
+    #      QQuickTextInputPrivate::textNode
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate8textNode',
+    )
+    from . import QSGInternalTextNode
+    return QSGInternalTextNode._cuteAt(address)
+
+  @m_inputControl.GET
+  def _getM_inputControl(self) -> Optional[QInputControl]:
+    """
+    Reads Qt's data member 'QInputControl *
+    QQuickTextInputPrivate::m_inputControl'.
+    """
+    #  reads the data member QInputControl *
+    #      QQuickTextInputPrivate::m_inputControl
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate14m_inputControl',
+    )
+    from ..QtGui import QInputControl
+    return QInputControl._cuteAt(address)
+
+  @m_transactions.GET
+  def _getM_transactions(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int>
+    QQuickTextInputPrivate::m_transactions' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickTextInputPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<int>
+    #      QQuickTextInputPrivate::m_transactions
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate14m_transactions',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @m_history.GET
+  def _getM_history(self) -> QList[Command]:
+    """
+    Reads Qt's data member 'QList<QQuickTextInputPrivate::Command>
+    QQuickTextInputPrivate::m_history' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickTextInputPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<Command> QQuickTextInputPrivate::m_history
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate9m_history',
+    )
+    return QList[QQuickTextInputPrivate.Command]._cuteInside(address, self)
+
+  @color.GET
+  def _getColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuickTextInputPrivate::color' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickTextInputPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QColor QQuickTextInputPrivate::color
+    address = self.uglySide.call('ritual_get_22QQuickTextInputPrivate5color')
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @selectionColor.GET
+  def _getSelectionColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuickTextInputPrivate::selectionColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickTextInputPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QColor QQuickTextInputPrivate::selectionColor
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate14selectionColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @selectedTextColor.GET
+  def _getSelectedTextColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuickTextInputPrivate::selectedTextColor'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickTextInputPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QColor QQuickTextInputPrivate::selectedTextColor
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate17selectedTextColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @lastSelectionStart.GET
+  def _getLastSelectionStart(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTextInputPrivate::lastSelectionStart'.
+    """
+    #  reads the data member int QQuickTextInputPrivate::lastSelectionStart
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate18lastSelectionStart',
+    )
+
+  @lastSelectionEnd.GET
+  def _getLastSelectionEnd(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTextInputPrivate::lastSelectionEnd'.
+    """
+    #  reads the data member int QQuickTextInputPrivate::lastSelectionEnd
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate16lastSelectionEnd',
+    )
+
+  @m_cursor.GET
+  def _getM_cursor(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTextInputPrivate::m_cursor'.
+    """
+    #  reads the data member int QQuickTextInputPrivate::m_cursor
+    return self.uglySide.call('ritual_get_22QQuickTextInputPrivate8m_cursor')
+
+  @m_preeditCursor.GET
+  def _getM_preeditCursor(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTextInputPrivate::m_preeditCursor'.
+    """
+    #  reads the data member int QQuickTextInputPrivate::m_preeditCursor
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate15m_preeditCursor',
+    )
+
+  @m_undoPreeditState.GET
+  def _getM_undoPreeditState(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTextInputPrivate::m_undoPreeditState'.
+    """
+    #  reads the data member int QQuickTextInputPrivate::m_undoPreeditState
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate18m_undoPreeditState',
+    )
+
+  @m_blinkEnabled.GET
+  def _getM_blinkEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTextInputPrivate::m_blinkEnabled'.
+    """
+    #  reads the data member bool QQuickTextInputPrivate::m_blinkEnabled
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate14m_blinkEnabled',
+    )
+
+  @m_blinkTimer.GET
+  def _getM_blinkTimer(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTextInputPrivate::m_blinkTimer'.
+    """
+    #  reads the data member int QQuickTextInputPrivate::m_blinkTimer
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate12m_blinkTimer',
+    )
+
+  @m_maxLength.GET
+  def _getM_maxLength(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTextInputPrivate::m_maxLength'.
+    """
+    #  reads the data member int QQuickTextInputPrivate::m_maxLength
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate11m_maxLength',
+    )
+
+  @m_lastCursorPos.GET
+  def _getM_lastCursorPos(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTextInputPrivate::m_lastCursorPos'.
+    """
+    #  reads the data member int QQuickTextInputPrivate::m_lastCursorPos
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate15m_lastCursorPos',
+    )
+
+  @m_undoState.GET
+  def _getM_undoState(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTextInputPrivate::m_undoState'.
+    """
+    #  reads the data member int QQuickTextInputPrivate::m_undoState
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate11m_undoState',
+    )
+
+  @m_selstart.GET
+  def _getM_selstart(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTextInputPrivate::m_selstart'.
+    """
+    #  reads the data member int QQuickTextInputPrivate::m_selstart
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate10m_selstart',
+    )
+
+  @m_selend.GET
+  def _getM_selend(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTextInputPrivate::m_selend'.
+    """
+    #  reads the data member int QQuickTextInputPrivate::m_selend
+    return self.uglySide.call('ritual_get_22QQuickTextInputPrivate8m_selend')
+
+  @inputMethodHints.GET
+  def _getInputMethodHints(self) -> Qt.InputMethodHints:
+    """
+    Reads Qt's data member 'Qt::InputMethodHints
+    QQuickTextInputPrivate::inputMethodHints'.
+    """
+    #  reads the data member Qt::InputMethodHints
+    #      QQuickTextInputPrivate::inputMethodHints
+    return Qt.InputMethodHints(self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate16inputMethodHints',
+    ))
+
+  @hAlign.GET
+  def _getHAlign(self) -> QQuickTextInput.HAlignment:
+    """
+    Reads Qt's data member 'QQuickTextInput::HAlignment
+    QQuickTextInputPrivate::hAlign'.
+    """
+    #  reads the data member QQuickTextInput::HAlignment
+    #      QQuickTextInputPrivate::hAlign
+    return QQuickTextInput.HAlignment(self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate6hAlign',
+    ))
+
+  @vAlign.GET
+  def _getVAlign(self) -> QQuickTextInput.VAlignment:
+    """
+    Reads Qt's data member 'QQuickTextInput::VAlignment
+    QQuickTextInputPrivate::vAlign'.
+    """
+    #  reads the data member QQuickTextInput::VAlignment
+    #      QQuickTextInputPrivate::vAlign
+    return QQuickTextInput.VAlignment(self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate6vAlign',
+    ))
+
+  @wrapMode.GET
+  def _getWrapMode(self) -> QQuickTextInput.WrapMode:
+    """
+    Reads Qt's data member 'QQuickTextInput::WrapMode
+    QQuickTextInputPrivate::wrapMode'.
+    """
+    #  reads the data member QQuickTextInput::WrapMode
+    #      QQuickTextInputPrivate::wrapMode
+    return QQuickTextInput.WrapMode(self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate8wrapMode',
+    ))
+
+  @m_echoMode.GET
+  def _getM_echoMode(self) -> QQuickTextInput.EchoMode:
+    """
+    Reads Qt's data member 'QQuickTextInput::EchoMode
+    QQuickTextInputPrivate::m_echoMode'.
+    """
+    #  reads the data member QQuickTextInput::EchoMode
+    #      QQuickTextInputPrivate::m_echoMode
+    return QQuickTextInput.EchoMode(self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate10m_echoMode',
+    ))
+
+  @renderType.GET
+  def _getRenderType(self) -> QQuickTextInput.RenderType:
+    """
+    Reads Qt's data member 'QQuickTextInput::RenderType
+    QQuickTextInputPrivate::renderType'.
+    """
+    #  reads the data member QQuickTextInput::RenderType
+    #      QQuickTextInputPrivate::renderType
+    return QQuickTextInput.RenderType(self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate10renderType',
+    ))
+
+  @updateType.GET
+  def _getUpdateType(self) -> UpdateType:
+    """
+    Reads Qt's data member 'QQuickTextInputPrivate::UpdateType
+    QQuickTextInputPrivate::updateType'.
+    """
+    #  reads the data member UpdateType QQuickTextInputPrivate::updateType
+    return QQuickTextInputPrivate.UpdateType(self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate10updateType',
+    ))
+
+  @mouseSelectionMode.GET
+  def _getMouseSelectionMode(self) -> QQuickTextInput.SelectionMode:
+    """
+    Reads Qt's data member 'QQuickTextInput::SelectionMode
+    QQuickTextInputPrivate::mouseSelectionMode'.
+    """
+    #  reads the data member QQuickTextInput::SelectionMode
+    #      QQuickTextInputPrivate::mouseSelectionMode
+    return QQuickTextInput.SelectionMode(self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate18mouseSelectionMode',
+    ))
+
+  @m_layoutDirection.GET
+  def _getM_layoutDirection(self) -> Qt.LayoutDirection:
+    """
+    Reads Qt's data member 'Qt::LayoutDirection
+    QQuickTextInputPrivate::m_layoutDirection'.
+    """
+    #  reads the data member Qt::LayoutDirection
+    #      QQuickTextInputPrivate::m_layoutDirection
+    return Qt.LayoutDirection(self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate17m_layoutDirection',
+    ))
+
+  @m_blank.GET
+  def _getM_blank(self) -> QChar:
+    """
+    Reads Qt's data member 'QChar QQuickTextInputPrivate::m_blank' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickTextInputPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QChar QQuickTextInputPrivate::m_blank
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate7m_blank',
+    )
+    from ..QtCore import QChar
+    return QChar._cuteInside(address, self)
+
+  @m_passwordCharacter.GET
+  def _getM_passwordCharacter(self) -> QChar:
+    """
+    Reads Qt's data member 'QChar
+    QQuickTextInputPrivate::m_passwordCharacter' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickTextInputPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QChar
+    #      QQuickTextInputPrivate::m_passwordCharacter
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate19m_passwordCharacter',
+    )
+    from ..QtCore import QChar
+    return QChar._cuteInside(address, self)
+
+  @m_passwordMaskDelay.GET
+  def _getM_passwordMaskDelay(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTextInputPrivate::m_passwordMaskDelay'.
+    """
+    #  reads the data member int QQuickTextInputPrivate::m_passwordMaskDelay
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate19m_passwordMaskDelay',
+    )
+
+  @focusOnPress.GET
+  def _getFocusOnPress(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTextInputPrivate::focusOnPress'.
+    """
+    #  reads the data member bool QQuickTextInputPrivate::focusOnPress
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate12focusOnPress',
+    )
+
+  @cursorVisible.GET
+  def _getCursorVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTextInputPrivate::cursorVisible'.
+    """
+    #  reads the data member bool QQuickTextInputPrivate::cursorVisible
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate13cursorVisible',
+    )
+
+  @cursorPending.GET
+  def _getCursorPending(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTextInputPrivate::cursorPending'.
+    """
+    #  reads the data member bool QQuickTextInputPrivate::cursorPending
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate13cursorPending',
+    )
+
+  @autoScroll.GET
+  def _getAutoScroll(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTextInputPrivate::autoScroll'.
+    """
+    #  reads the data member bool QQuickTextInputPrivate::autoScroll
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate10autoScroll',
+    )
+
+  @selectByMouse.GET
+  def _getSelectByMouse(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTextInputPrivate::selectByMouse'.
+    """
+    #  reads the data member bool QQuickTextInputPrivate::selectByMouse
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate13selectByMouse',
+    )
+
+  @canPaste.GET
+  def _getCanPaste(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTextInputPrivate::canPaste'.
+    """
+    #  reads the data member bool QQuickTextInputPrivate::canPaste
+    return self.uglySide.call('ritual_get_22QQuickTextInputPrivate8canPaste')
+
+  @canPasteValid.GET
+  def _getCanPasteValid(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTextInputPrivate::canPasteValid'.
+    """
+    #  reads the data member bool QQuickTextInputPrivate::canPasteValid
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate13canPasteValid',
+    )
+
+  @canUndo.GET
+  def _getCanUndo(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTextInputPrivate::canUndo'.
+    """
+    #  reads the data member bool QQuickTextInputPrivate::canUndo
+    return self.uglySide.call('ritual_get_22QQuickTextInputPrivate7canUndo')
+
+  @canRedo.GET
+  def _getCanRedo(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTextInputPrivate::canRedo'.
+    """
+    #  reads the data member bool QQuickTextInputPrivate::canRedo
+    return self.uglySide.call('ritual_get_22QQuickTextInputPrivate7canRedo')
+
+  @hAlignImplicit.GET
+  def _getHAlignImplicit(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTextInputPrivate::hAlignImplicit'.
+    """
+    #  reads the data member bool QQuickTextInputPrivate::hAlignImplicit
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate14hAlignImplicit',
+    )
+
+  @selectPressed.GET
+  def _getSelectPressed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTextInputPrivate::selectPressed'.
+    """
+    #  reads the data member bool QQuickTextInputPrivate::selectPressed
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate13selectPressed',
+    )
+
+  @hadSelectionOnMousePress.GET
+  def _getHadSelectionOnMousePress(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickTextInputPrivate::hadSelectionOnMousePress'.
+    """
+    #  reads the data member bool
+    #      QQuickTextInputPrivate::hadSelectionOnMousePress
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate24hadSelectionOnMousePress',
+    )
+
+  @textLayoutDirty.GET
+  def _getTextLayoutDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTextInputPrivate::textLayoutDirty'.
+    """
+    #  reads the data member bool QQuickTextInputPrivate::textLayoutDirty
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate15textLayoutDirty',
+    )
+
+  @persistentSelection.GET
+  def _getPersistentSelection(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickTextInputPrivate::persistentSelection'.
+    """
+    #  reads the data member bool QQuickTextInputPrivate::persistentSelection
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate19persistentSelection',
+    )
+
+  @hasImState.GET
+  def _getHasImState(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTextInputPrivate::hasImState'.
+    """
+    #  reads the data member bool QQuickTextInputPrivate::hasImState
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate10hasImState',
+    )
+
+  @m_separator.GET
+  def _getM_separator(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTextInputPrivate::m_separator'.
+    """
+    #  reads the data member bool QQuickTextInputPrivate::m_separator
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate11m_separator',
+    )
+
+  @m_readOnly.GET
+  def _getM_readOnly(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTextInputPrivate::m_readOnly'.
+    """
+    #  reads the data member bool QQuickTextInputPrivate::m_readOnly
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate10m_readOnly',
+    )
+
+  @m_textDirty.GET
+  def _getM_textDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTextInputPrivate::m_textDirty'.
+    """
+    #  reads the data member bool QQuickTextInputPrivate::m_textDirty
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate11m_textDirty',
+    )
+
+  @m_preeditDirty.GET
+  def _getM_preeditDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTextInputPrivate::m_preeditDirty'.
+    """
+    #  reads the data member bool QQuickTextInputPrivate::m_preeditDirty
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate14m_preeditDirty',
+    )
+
+  @m_selDirty.GET
+  def _getM_selDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTextInputPrivate::m_selDirty'.
+    """
+    #  reads the data member bool QQuickTextInputPrivate::m_selDirty
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate10m_selDirty',
+    )
+
+  @m_validInput.GET
+  def _getM_validInput(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTextInputPrivate::m_validInput'.
+    """
+    #  reads the data member bool QQuickTextInputPrivate::m_validInput
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate12m_validInput',
+    )
+
+  @m_acceptableInput.GET
+  def _getM_acceptableInput(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTextInputPrivate::m_acceptableInput'.
+    """
+    #  reads the data member bool QQuickTextInputPrivate::m_acceptableInput
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate17m_acceptableInput',
+    )
+
+  @m_blinkStatus.GET
+  def _getM_blinkStatus(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTextInputPrivate::m_blinkStatus'.
+    """
+    #  reads the data member bool QQuickTextInputPrivate::m_blinkStatus
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate13m_blinkStatus',
+    )
+
+  @m_passwordEchoEditing.GET
+  def _getM_passwordEchoEditing(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickTextInputPrivate::m_passwordEchoEditing'.
+    """
+    #  reads the data member bool
+    #      QQuickTextInputPrivate::m_passwordEchoEditing
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate21m_passwordEchoEditing',
+    )
+
+  @inLayout.GET
+  def _getInLayout(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTextInputPrivate::inLayout'.
+    """
+    #  reads the data member bool QQuickTextInputPrivate::inLayout
+    return self.uglySide.call('ritual_get_22QQuickTextInputPrivate8inLayout')
+
+  @requireImplicitWidth.GET
+  def _getRequireImplicitWidth(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickTextInputPrivate::requireImplicitWidth'.
+    """
+    #  reads the data member bool
+    #      QQuickTextInputPrivate::requireImplicitWidth
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate20requireImplicitWidth',
+    )
+
+  @overwriteMode.GET
+  def _getOverwriteMode(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTextInputPrivate::overwriteMode'.
+    """
+    #  reads the data member bool QQuickTextInputPrivate::overwriteMode
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate13overwriteMode',
+    )
+
+  @containsUnscalableGlyphs.GET
+  def _getContainsUnscalableGlyphs(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickTextInputPrivate::containsUnscalableGlyphs'.
+    """
+    #  reads the data member bool
+    #      QQuickTextInputPrivate::containsUnscalableGlyphs
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate24containsUnscalableGlyphs',
+    )
+
+  @selectByTouchDrag.GET
+  def _getSelectByTouchDrag(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTextInputPrivate::selectByTouchDrag'.
+    """
+    #  reads the data member bool QQuickTextInputPrivate::selectByTouchDrag
+    return self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate17selectByTouchDrag',
+    )
 
   def effectiveInputMethodHints(self) -> Qt.InputMethodHints:
     """
@@ -1258,6 +2849,1010 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @tripleClickTimer.SET
+  def _setTripleClickTimer(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer
+    QQuickTextInputPrivate::tripleClickTimer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException('tripleClickTimer', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer
+    #      QQuickTextInputPrivate::tripleClickTimer
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate16tripleClickTimer',
+        self._valueOf(value),
+    )
+
+  @contentSize.SET
+  def _setContentSize(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF QQuickTextInputPrivate::contentSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('contentSize', value, QSizeF)
+    #  writes the data member QSizeF QQuickTextInputPrivate::contentSize
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate11contentSize',
+        self._valueOf(value),
+    )
+
+  @pressPos.SET
+  def _setPressPos(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QQuickTextInputPrivate::pressPos'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('pressPos', value, QPointF)
+    #  writes the data member QPointF QQuickTextInputPrivate::pressPos
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate8pressPos',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @tripleClickStartPoint.SET
+  def _setTripleClickStartPoint(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF
+    QQuickTextInputPrivate::tripleClickStartPoint'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('tripleClickStartPoint', value, QPointF)
+    #  writes the data member QPointF
+    #      QQuickTextInputPrivate::tripleClickStartPoint
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate21tripleClickStartPoint',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @hscroll.SET
+  def _setHscroll(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickTextInputPrivate::hscroll'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('hscroll', value, int, float)
+    #  writes the data member qreal QQuickTextInputPrivate::hscroll
+    self.uglySide.call('ritual_set_22QQuickTextInputPrivate7hscroll', value)
+
+  @vscroll.SET
+  def _setVscroll(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickTextInputPrivate::vscroll'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('vscroll', value, int, float)
+    #  writes the data member qreal QQuickTextInputPrivate::vscroll
+    self.uglySide.call('ritual_set_22QQuickTextInputPrivate7vscroll', value)
+
+  @m_text.SET
+  def _setM_text(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickTextInputPrivate::m_text'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_text', value, str)
+    #  writes the data member QString QQuickTextInputPrivate::m_text
+    self.uglySide.call('ritual_set_22QQuickTextInputPrivate6m_text', value)
+
+  @m_inputMask.SET
+  def _setM_inputMask(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickTextInputPrivate::m_inputMask'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_inputMask', value, str)
+    #  writes the data member QString QQuickTextInputPrivate::m_inputMask
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate11m_inputMask', value,
+    )
+
+  @m_cancelText.SET
+  def _setM_cancelText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickTextInputPrivate::m_cancelText'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_cancelText', value, str)
+    #  writes the data member QString QQuickTextInputPrivate::m_cancelText
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate12m_cancelText', value,
+    )
+
+  @font.SET
+  def _setFont(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont QQuickTextInputPrivate::font'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('font', value, QFont)
+    #  writes the data member QFont QQuickTextInputPrivate::font
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate4font', self._valueOf(value),
+    )
+
+  @sourceFont.SET
+  def _setSourceFont(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont QQuickTextInputPrivate::sourceFont'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('sourceFont', value, QFont)
+    #  writes the data member QFont QQuickTextInputPrivate::sourceFont
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate10sourceFont',
+        self._valueOf(value),
+    )
+
+  @cursorItem.SET
+  def _setCursorItem(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem *
+    QQuickTextInputPrivate::cursorItem'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('cursorItem', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem * QQuickTextInputPrivate::cursorItem
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate10cursorItem',
+        self._addressOf(value),
+    )
+
+  @textNode.SET
+  def _setTextNode(self, value: QSGInternalTextNode) -> None:
+    """
+    Writes Qt's data member 'QSGInternalTextNode *
+    QQuickTextInputPrivate::textNode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSGInternalTextNode
+    if not isinstance(value, (QSGInternalTextNode, NoneType)):
+      raise TypeException('textNode', value, QSGInternalTextNode, NoneType)
+    #  writes the data member QSGInternalTextNode *
+    #      QQuickTextInputPrivate::textNode
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate8textNode',
+        self._addressOf(value),
+    )
+
+  @m_inputControl.SET
+  def _setM_inputControl(self, value: QInputControl) -> None:
+    """
+    Writes Qt's data member 'QInputControl *
+    QQuickTextInputPrivate::m_inputControl'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QInputControl
+    if not isinstance(value, (QInputControl, NoneType)):
+      raise TypeException('m_inputControl', value, QInputControl, NoneType)
+    #  writes the data member QInputControl *
+    #      QQuickTextInputPrivate::m_inputControl
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate14m_inputControl',
+        self._addressOf(value),
+    )
+
+  @m_transactions.SET
+  def _setM_transactions(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int>
+    QQuickTextInputPrivate::m_transactions'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('m_transactions', value, QList[int])
+    #  writes the data member QList<int>
+    #      QQuickTextInputPrivate::m_transactions
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate14m_transactions',
+        self._valueOf(value),
+    )
+
+  @m_history.SET
+  def _setM_history(self, value: QList[Command]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickTextInputPrivate::Command>
+    QQuickTextInputPrivate::m_history'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickTextInputPrivate.Command](value)
+    if not isinstance(value, QList[QQuickTextInputPrivate.Command]):
+      raise TypeException(
+          'm_history', value, QList[QQuickTextInputPrivate.Command])
+    #  writes the data member QList<Command>
+    #      QQuickTextInputPrivate::m_history
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate9m_history',
+        self._valueOf(value),
+    )
+
+  @color.SET
+  def _setColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuickTextInputPrivate::color'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('color', value, QColor)
+    #  writes the data member QColor QQuickTextInputPrivate::color
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate5color', self._valueOf(value),
+    )
+
+  @selectionColor.SET
+  def _setSelectionColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuickTextInputPrivate::selectionColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('selectionColor', value, QColor)
+    #  writes the data member QColor QQuickTextInputPrivate::selectionColor
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate14selectionColor',
+        self._valueOf(value),
+    )
+
+  @selectedTextColor.SET
+  def _setSelectedTextColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QQuickTextInputPrivate::selectedTextColor'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('selectedTextColor', value, QColor)
+    #  writes the data member QColor
+    #      QQuickTextInputPrivate::selectedTextColor
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate17selectedTextColor',
+        self._valueOf(value),
+    )
+
+  @lastSelectionStart.SET
+  def _setLastSelectionStart(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickTextInputPrivate::lastSelectionStart'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastSelectionStart', value, int)
+    #  writes the data member int QQuickTextInputPrivate::lastSelectionStart
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate18lastSelectionStart', value,
+    )
+
+  @lastSelectionEnd.SET
+  def _setLastSelectionEnd(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickTextInputPrivate::lastSelectionEnd'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastSelectionEnd', value, int)
+    #  writes the data member int QQuickTextInputPrivate::lastSelectionEnd
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate16lastSelectionEnd', value,
+    )
+
+  @m_cursor.SET
+  def _setM_cursor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickTextInputPrivate::m_cursor'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_cursor', value, int)
+    #  writes the data member int QQuickTextInputPrivate::m_cursor
+    self.uglySide.call('ritual_set_22QQuickTextInputPrivate8m_cursor', value)
+
+  @m_preeditCursor.SET
+  def _setM_preeditCursor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickTextInputPrivate::m_preeditCursor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_preeditCursor', value, int)
+    #  writes the data member int QQuickTextInputPrivate::m_preeditCursor
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate15m_preeditCursor', value,
+    )
+
+  @m_undoPreeditState.SET
+  def _setM_undoPreeditState(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickTextInputPrivate::m_undoPreeditState'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_undoPreeditState', value, int)
+    #  writes the data member int QQuickTextInputPrivate::m_undoPreeditState
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate18m_undoPreeditState', value,
+    )
+
+  @m_blinkEnabled.SET
+  def _setM_blinkEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTextInputPrivate::m_blinkEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_blinkEnabled', value, bool)
+    #  writes the data member bool QQuickTextInputPrivate::m_blinkEnabled
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate14m_blinkEnabled', value,
+    )
+
+  @m_blinkTimer.SET
+  def _setM_blinkTimer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickTextInputPrivate::m_blinkTimer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_blinkTimer', value, int)
+    #  writes the data member int QQuickTextInputPrivate::m_blinkTimer
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate12m_blinkTimer', value,
+    )
+
+  @m_maxLength.SET
+  def _setM_maxLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickTextInputPrivate::m_maxLength'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_maxLength', value, int)
+    #  writes the data member int QQuickTextInputPrivate::m_maxLength
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate11m_maxLength', value,
+    )
+
+  @m_lastCursorPos.SET
+  def _setM_lastCursorPos(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickTextInputPrivate::m_lastCursorPos'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lastCursorPos', value, int)
+    #  writes the data member int QQuickTextInputPrivate::m_lastCursorPos
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate15m_lastCursorPos', value,
+    )
+
+  @m_undoState.SET
+  def _setM_undoState(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickTextInputPrivate::m_undoState'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_undoState', value, int)
+    #  writes the data member int QQuickTextInputPrivate::m_undoState
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate11m_undoState', value,
+    )
+
+  @m_selstart.SET
+  def _setM_selstart(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickTextInputPrivate::m_selstart'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_selstart', value, int)
+    #  writes the data member int QQuickTextInputPrivate::m_selstart
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate10m_selstart', value,
+    )
+
+  @m_selend.SET
+  def _setM_selend(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickTextInputPrivate::m_selend'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_selend', value, int)
+    #  writes the data member int QQuickTextInputPrivate::m_selend
+    self.uglySide.call('ritual_set_22QQuickTextInputPrivate8m_selend', value)
+
+  @inputMethodHints.SET
+  def _setInputMethodHints(self, value: Qt.InputMethodHints) -> None:
+    """
+    Writes Qt's data member 'Qt::InputMethodHints
+    QQuickTextInputPrivate::inputMethodHints'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.InputMethodHints):
+      raise TypeException('inputMethodHints', value, Qt.InputMethodHints)
+    #  writes the data member Qt::InputMethodHints
+    #      QQuickTextInputPrivate::inputMethodHints
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate16inputMethodHints', value.value,
+    )
+
+  @hAlign.SET
+  def _setHAlign(self, value: QQuickTextInput.HAlignment) -> None:
+    """
+    Writes Qt's data member 'QQuickTextInput::HAlignment
+    QQuickTextInputPrivate::hAlign'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickTextInput.HAlignment):
+      raise TypeException('hAlign', value, QQuickTextInput.HAlignment)
+    #  writes the data member QQuickTextInput::HAlignment
+    #      QQuickTextInputPrivate::hAlign
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate6hAlign', value.value,
+    )
+
+  @vAlign.SET
+  def _setVAlign(self, value: QQuickTextInput.VAlignment) -> None:
+    """
+    Writes Qt's data member 'QQuickTextInput::VAlignment
+    QQuickTextInputPrivate::vAlign'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickTextInput.VAlignment):
+      raise TypeException('vAlign', value, QQuickTextInput.VAlignment)
+    #  writes the data member QQuickTextInput::VAlignment
+    #      QQuickTextInputPrivate::vAlign
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate6vAlign', value.value,
+    )
+
+  @wrapMode.SET
+  def _setWrapMode(self, value: QQuickTextInput.WrapMode) -> None:
+    """
+    Writes Qt's data member 'QQuickTextInput::WrapMode
+    QQuickTextInputPrivate::wrapMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickTextInput.WrapMode):
+      raise TypeException('wrapMode', value, QQuickTextInput.WrapMode)
+    #  writes the data member QQuickTextInput::WrapMode
+    #      QQuickTextInputPrivate::wrapMode
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate8wrapMode', value.value,
+    )
+
+  @m_echoMode.SET
+  def _setM_echoMode(self, value: QQuickTextInput.EchoMode) -> None:
+    """
+    Writes Qt's data member 'QQuickTextInput::EchoMode
+    QQuickTextInputPrivate::m_echoMode'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickTextInput.EchoMode):
+      raise TypeException('m_echoMode', value, QQuickTextInput.EchoMode)
+    #  writes the data member QQuickTextInput::EchoMode
+    #      QQuickTextInputPrivate::m_echoMode
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate10m_echoMode', value.value,
+    )
+
+  @renderType.SET
+  def _setRenderType(self, value: QQuickTextInput.RenderType) -> None:
+    """
+    Writes Qt's data member 'QQuickTextInput::RenderType
+    QQuickTextInputPrivate::renderType'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickTextInput.RenderType):
+      raise TypeException('renderType', value, QQuickTextInput.RenderType)
+    #  writes the data member QQuickTextInput::RenderType
+    #      QQuickTextInputPrivate::renderType
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate10renderType', value.value,
+    )
+
+  @updateType.SET
+  def _setUpdateType(self, value: UpdateType) -> None:
+    """
+    Writes Qt's data member 'QQuickTextInputPrivate::UpdateType
+    QQuickTextInputPrivate::updateType'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickTextInputPrivate.UpdateType):
+      raise TypeException(
+          'updateType', value, QQuickTextInputPrivate.UpdateType)
+    #  writes the data member UpdateType QQuickTextInputPrivate::updateType
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate10updateType', value.value,
+    )
+
+  @mouseSelectionMode.SET
+  def _setMouseSelectionMode(
+      self,
+      value: QQuickTextInput.SelectionMode,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuickTextInput::SelectionMode
+    QQuickTextInputPrivate::mouseSelectionMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickTextInput.SelectionMode):
+      raise TypeException(
+          'mouseSelectionMode', value, QQuickTextInput.SelectionMode)
+    #  writes the data member QQuickTextInput::SelectionMode
+    #      QQuickTextInputPrivate::mouseSelectionMode
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate18mouseSelectionMode',
+        value.value,
+    )
+
+  @m_layoutDirection.SET
+  def _setM_layoutDirection(self, value: Qt.LayoutDirection) -> None:
+    """
+    Writes Qt's data member 'Qt::LayoutDirection
+    QQuickTextInputPrivate::m_layoutDirection'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.LayoutDirection):
+      raise TypeException('m_layoutDirection', value, Qt.LayoutDirection)
+    #  writes the data member Qt::LayoutDirection
+    #      QQuickTextInputPrivate::m_layoutDirection
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate17m_layoutDirection',
+        value.value,
+    )
+
+  @m_blank.SET
+  def _setM_blank(self, value: QChar) -> None:
+    """
+    Writes Qt's data member 'QChar QQuickTextInputPrivate::m_blank'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QChar
+    if not isinstance(value, QChar):
+      raise TypeException('m_blank', value, QChar)
+    #  writes the data member QChar QQuickTextInputPrivate::m_blank
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate7m_blank', self._valueOf(value),
+    )
+
+  @m_passwordCharacter.SET
+  def _setM_passwordCharacter(self, value: QChar) -> None:
+    """
+    Writes Qt's data member 'QChar
+    QQuickTextInputPrivate::m_passwordCharacter'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QChar
+    if not isinstance(value, QChar):
+      raise TypeException('m_passwordCharacter', value, QChar)
+    #  writes the data member QChar
+    #      QQuickTextInputPrivate::m_passwordCharacter
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate19m_passwordCharacter',
+        self._valueOf(value),
+    )
+
+  @m_passwordMaskDelay.SET
+  def _setM_passwordMaskDelay(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickTextInputPrivate::m_passwordMaskDelay'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_passwordMaskDelay', value, int)
+    #  writes the data member int QQuickTextInputPrivate::m_passwordMaskDelay
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate19m_passwordMaskDelay', value,
+    )
+
+  @focusOnPress.SET
+  def _setFocusOnPress(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTextInputPrivate::focusOnPress'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('focusOnPress', value, bool)
+    #  writes the data member bool QQuickTextInputPrivate::focusOnPress
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate12focusOnPress', value,
+    )
+
+  @cursorVisible.SET
+  def _setCursorVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTextInputPrivate::cursorVisible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('cursorVisible', value, bool)
+    #  writes the data member bool QQuickTextInputPrivate::cursorVisible
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate13cursorVisible', value,
+    )
+
+  @cursorPending.SET
+  def _setCursorPending(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTextInputPrivate::cursorPending'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('cursorPending', value, bool)
+    #  writes the data member bool QQuickTextInputPrivate::cursorPending
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate13cursorPending', value,
+    )
+
+  @autoScroll.SET
+  def _setAutoScroll(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTextInputPrivate::autoScroll'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('autoScroll', value, bool)
+    #  writes the data member bool QQuickTextInputPrivate::autoScroll
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate10autoScroll', value,
+    )
+
+  @selectByMouse.SET
+  def _setSelectByMouse(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTextInputPrivate::selectByMouse'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('selectByMouse', value, bool)
+    #  writes the data member bool QQuickTextInputPrivate::selectByMouse
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate13selectByMouse', value,
+    )
+
+  @canPaste.SET
+  def _setCanPaste(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTextInputPrivate::canPaste'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('canPaste', value, bool)
+    #  writes the data member bool QQuickTextInputPrivate::canPaste
+    self.uglySide.call('ritual_set_22QQuickTextInputPrivate8canPaste', value)
+
+  @canPasteValid.SET
+  def _setCanPasteValid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTextInputPrivate::canPasteValid'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('canPasteValid', value, bool)
+    #  writes the data member bool QQuickTextInputPrivate::canPasteValid
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate13canPasteValid', value,
+    )
+
+  @canUndo.SET
+  def _setCanUndo(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTextInputPrivate::canUndo'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('canUndo', value, bool)
+    #  writes the data member bool QQuickTextInputPrivate::canUndo
+    self.uglySide.call('ritual_set_22QQuickTextInputPrivate7canUndo', value)
+
+  @canRedo.SET
+  def _setCanRedo(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTextInputPrivate::canRedo'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('canRedo', value, bool)
+    #  writes the data member bool QQuickTextInputPrivate::canRedo
+    self.uglySide.call('ritual_set_22QQuickTextInputPrivate7canRedo', value)
+
+  @hAlignImplicit.SET
+  def _setHAlignImplicit(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTextInputPrivate::hAlignImplicit'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hAlignImplicit', value, bool)
+    #  writes the data member bool QQuickTextInputPrivate::hAlignImplicit
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate14hAlignImplicit', value,
+    )
+
+  @selectPressed.SET
+  def _setSelectPressed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTextInputPrivate::selectPressed'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('selectPressed', value, bool)
+    #  writes the data member bool QQuickTextInputPrivate::selectPressed
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate13selectPressed', value,
+    )
+
+  @hadSelectionOnMousePress.SET
+  def _setHadSelectionOnMousePress(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickTextInputPrivate::hadSelectionOnMousePress'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hadSelectionOnMousePress', value, bool)
+    #  writes the data member bool
+    #      QQuickTextInputPrivate::hadSelectionOnMousePress
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate24hadSelectionOnMousePress',
+        value,
+    )
+
+  @textLayoutDirty.SET
+  def _setTextLayoutDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTextInputPrivate::textLayoutDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('textLayoutDirty', value, bool)
+    #  writes the data member bool QQuickTextInputPrivate::textLayoutDirty
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate15textLayoutDirty', value,
+    )
+
+  @persistentSelection.SET
+  def _setPersistentSelection(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickTextInputPrivate::persistentSelection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('persistentSelection', value, bool)
+    #  writes the data member bool
+    #      QQuickTextInputPrivate::persistentSelection
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate19persistentSelection', value,
+    )
+
+  @hasImState.SET
+  def _setHasImState(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTextInputPrivate::hasImState'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasImState', value, bool)
+    #  writes the data member bool QQuickTextInputPrivate::hasImState
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate10hasImState', value,
+    )
+
+  @m_separator.SET
+  def _setM_separator(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTextInputPrivate::m_separator'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_separator', value, bool)
+    #  writes the data member bool QQuickTextInputPrivate::m_separator
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate11m_separator', value,
+    )
+
+  @m_readOnly.SET
+  def _setM_readOnly(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTextInputPrivate::m_readOnly'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_readOnly', value, bool)
+    #  writes the data member bool QQuickTextInputPrivate::m_readOnly
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate10m_readOnly', value,
+    )
+
+  @m_textDirty.SET
+  def _setM_textDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTextInputPrivate::m_textDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_textDirty', value, bool)
+    #  writes the data member bool QQuickTextInputPrivate::m_textDirty
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate11m_textDirty', value,
+    )
+
+  @m_preeditDirty.SET
+  def _setM_preeditDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTextInputPrivate::m_preeditDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_preeditDirty', value, bool)
+    #  writes the data member bool QQuickTextInputPrivate::m_preeditDirty
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate14m_preeditDirty', value,
+    )
+
+  @m_selDirty.SET
+  def _setM_selDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTextInputPrivate::m_selDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_selDirty', value, bool)
+    #  writes the data member bool QQuickTextInputPrivate::m_selDirty
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate10m_selDirty', value,
+    )
+
+  @m_validInput.SET
+  def _setM_validInput(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTextInputPrivate::m_validInput'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_validInput', value, bool)
+    #  writes the data member bool QQuickTextInputPrivate::m_validInput
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate12m_validInput', value,
+    )
+
+  @m_acceptableInput.SET
+  def _setM_acceptableInput(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTextInputPrivate::m_acceptableInput'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_acceptableInput', value, bool)
+    #  writes the data member bool QQuickTextInputPrivate::m_acceptableInput
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate17m_acceptableInput', value,
+    )
+
+  @m_blinkStatus.SET
+  def _setM_blinkStatus(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTextInputPrivate::m_blinkStatus'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_blinkStatus', value, bool)
+    #  writes the data member bool QQuickTextInputPrivate::m_blinkStatus
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate13m_blinkStatus', value,
+    )
+
+  @m_passwordEchoEditing.SET
+  def _setM_passwordEchoEditing(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickTextInputPrivate::m_passwordEchoEditing'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_passwordEchoEditing', value, bool)
+    #  writes the data member bool
+    #      QQuickTextInputPrivate::m_passwordEchoEditing
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate21m_passwordEchoEditing', value,
+    )
+
+  @inLayout.SET
+  def _setInLayout(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTextInputPrivate::inLayout'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('inLayout', value, bool)
+    #  writes the data member bool QQuickTextInputPrivate::inLayout
+    self.uglySide.call('ritual_set_22QQuickTextInputPrivate8inLayout', value)
+
+  @requireImplicitWidth.SET
+  def _setRequireImplicitWidth(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickTextInputPrivate::requireImplicitWidth'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('requireImplicitWidth', value, bool)
+    #  writes the data member bool
+    #      QQuickTextInputPrivate::requireImplicitWidth
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate20requireImplicitWidth', value,
+    )
+
+  @overwriteMode.SET
+  def _setOverwriteMode(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTextInputPrivate::overwriteMode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('overwriteMode', value, bool)
+    #  writes the data member bool QQuickTextInputPrivate::overwriteMode
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate13overwriteMode', value,
+    )
+
+  @containsUnscalableGlyphs.SET
+  def _setContainsUnscalableGlyphs(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickTextInputPrivate::containsUnscalableGlyphs'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('containsUnscalableGlyphs', value, bool)
+    #  writes the data member bool
+    #      QQuickTextInputPrivate::containsUnscalableGlyphs
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate24containsUnscalableGlyphs',
+        value,
+    )
+
+  @selectByTouchDrag.SET
+  def _setSelectByTouchDrag(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTextInputPrivate::selectByTouchDrag'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('selectByTouchDrag', value, bool)
+    #  writes the data member bool QQuickTextInputPrivate::selectByTouchDrag
+    self.uglySide.call(
+        'ritual_set_22QQuickTextInputPrivate17selectByTouchDrag', value,
+    )
 
   @overload(QQuickTextInput.HAlignment)
   @overload(QQuickTextInput.HAlignment, bool)

@@ -19,3 +19,53 @@ void ritual_ZN14QDBusTrayImageD1Ev(QDBusTrayImage *self) {
 
 #endif  // QT_CONFIG(systemtrayicon)
 #endif  // QT_CONFIG(systemtrayicon) && 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(systemtrayicon) && 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+#if QT_CONFIG(systemtrayicon)
+#include <QtGui/qicon.h>
+
+//  QDBusTrayImage::QDBusTrayImage()
+extern "C" Q_DECL_EXPORT
+QDBusTrayImage *ritual_ZN14QDBusTrayImageC1Ev() {
+  return new QDBusTrayImage();
+}
+
+//  QDBusTrayImage::QDBusTrayImage(const QDBusTrayImage &other)
+extern "C" Q_DECL_EXPORT
+QDBusTrayImage *ritual_ZN14QDBusTrayImageC1ERKS_(
+    const QDBusTrayImage *other) {
+  return new QDBusTrayImage(*other);
+}
+
+//  reads the data member QIcon QDBusTrayImage::ico
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_14QDBusTrayImage3ico(QDBusTrayImage *self) {
+  return &self->ico;
+}
+
+//  writes the data member QIcon QDBusTrayImage::ico
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QDBusTrayImage3ico(
+    QDBusTrayImage *self,
+    const QIcon *value) {
+  self->ico = *value;
+}
+
+//  reads the data member qreal QDBusTrayImage::dpr
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14QDBusTrayImage3dpr(QDBusTrayImage *self) {
+  return self->dpr;
+}
+
+//  writes the data member qreal QDBusTrayImage::dpr
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QDBusTrayImage3dpr(QDBusTrayImage *self, qreal value) {
+  self->dpr = value;
+}
+
+#endif  // QT_CONFIG(systemtrayicon)
+#endif  // QT_CONFIG(systemtrayicon) && 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))

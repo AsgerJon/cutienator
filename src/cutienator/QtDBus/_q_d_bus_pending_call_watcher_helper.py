@@ -60,7 +60,7 @@ class QDBusPendingCallWatcherHelper(QObject):
   What has no ritual
   ------------------
 
-  5 of the 11 functions Qt declares: 3 leans on
+  6 of the 12 functions Qt declares: 4 leans on
   'QDBusPendingCallWatcherHelper; 2 not a gap.
 
   What to expect
@@ -78,7 +78,7 @@ class QDBusPendingCallWatcherHelper(QObject):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QDBusPendingCallWatcherHelper that has no cute function
-    yet, 'add', 'emitSignals', holds a function that raises
+    yet, '__init__', 'add', 'emitSignals', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -148,6 +148,23 @@ class QDBusPendingCallWatcherHelper(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QDBusPendingCallWatcherHelper::QDBusPendingCallWatcherHelper()':
+    leans on 'QDBusPendingCallWatcherHelper::qt_metacall(QMetaObject::Call,
+    int, void**)', which Qt's source does not mark for use from outside Qt
+    and has no code for that could be taken.
+    """
+    raise NotImplementedError(
+        "'QDBusPendingCallWatcherHelper.__init__' has no cute function yet. "
+        "Qt's "
+        "'QDBusPendingCallWatcherHelper::QDBusPendingCallWatcherHelper()': "
+        "leans on "
+        "'QDBusPendingCallWatcherHelper::qt_metacall(QMetaObject::Call, "
+        "int, void**)', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

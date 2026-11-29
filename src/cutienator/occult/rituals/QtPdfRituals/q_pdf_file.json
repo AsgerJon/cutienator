@@ -12,6 +12,8 @@
     ],
     "ritual_ZN8QPdfFile2trEPKcS1_i": ["text", "chars", "chars", "int"],
     "ritual_ZN8QPdfFileC1EP12QPdfDocument": ["address", "address"],
-    "ritual_ZN8QPdfFile8documentEv": ["address", "address"]
+    "ritual_ZN8QPdfFile8documentEv": ["address", "address"],
+    "ritual_get_8QPdfFile10m_document": ["address", "address"],
+    "ritual_set_8QPdfFile10m_document": ["nothing", "address", "address"]
   }
 }

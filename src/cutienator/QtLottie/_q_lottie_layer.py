@@ -16,7 +16,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -64,7 +66,13 @@ class QLottieLayer(QLottieBase):
   'linkedLayerId', 'applyLayerTransform', 'layerSize', 'startFrame',
   'endFrame', 'frameOffset', 'timeStretch', 'checkedCast', 'renderEffects',
   'resolveLinkedLayer', 'linkedLayer', 'parseEffects'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's QLottieLayer
+  that Python can read are attributes, 18 in all: 'm_layerIndex',
+  'm_startFrame', 'm_endFrame', 'm_startTime', 'm_blendMode', 'm_autoOrient',
+  'm_3dLayer', 'm_effects', 'm_stretch', 'm_layerTransform',
+  'm_hasLinkedLayer', 'm_linkedLayerId', 'm_isMatte', 'm_matteMode',
+  'm_isActive', 'm_size', 'm_applyingLayerTransform', 'm_linkedLayer'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -278,12 +286,196 @@ class QLottieLayer(QLottieBase):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLottieLayer, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_layerIndex = Field()
+  m_startFrame = Field()
+  m_endFrame = Field()
+  m_startTime = Field()
+  m_blendMode = Field()
+  m_autoOrient = Field()
+  m_3dLayer = Field()
+  m_effects = Field()
+  m_stretch = Field()
+  m_layerTransform = Field()
+  m_hasLinkedLayer = Field()
+  m_linkedLayerId = Field()
+  m_isMatte = Field()
+  m_matteMode = Field()
+  m_isActive = Field()
+  m_size = Field()
+  m_applyingLayerTransform = Field()
+  m_linkedLayer = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_layerIndex.GET
+  def _getM_layerIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QLottieLayer::m_layerIndex'.
+    """
+    #  reads the data member int QLottieLayer::m_layerIndex
+    return self.uglySide.call('ritual_get_12QLottieLayer12m_layerIndex')
+
+  @m_startFrame.GET
+  def _getM_startFrame(self) -> int:
+    """
+    Reads Qt's data member 'int QLottieLayer::m_startFrame'.
+    """
+    #  reads the data member int QLottieLayer::m_startFrame
+    return self.uglySide.call('ritual_get_12QLottieLayer12m_startFrame')
+
+  @m_endFrame.GET
+  def _getM_endFrame(self) -> int:
+    """
+    Reads Qt's data member 'int QLottieLayer::m_endFrame'.
+    """
+    #  reads the data member int QLottieLayer::m_endFrame
+    return self.uglySide.call('ritual_get_12QLottieLayer10m_endFrame')
+
+  @m_startTime.GET
+  def _getM_startTime(self) -> float:
+    """
+    Reads Qt's data member 'qreal QLottieLayer::m_startTime'.
+    """
+    #  reads the data member qreal QLottieLayer::m_startTime
+    return self.uglySide.call('ritual_get_12QLottieLayer11m_startTime')
+
+  @m_blendMode.GET
+  def _getM_blendMode(self) -> int:
+    """
+    Reads Qt's data member 'int QLottieLayer::m_blendMode'.
+    """
+    #  reads the data member int QLottieLayer::m_blendMode
+    return self.uglySide.call('ritual_get_12QLottieLayer11m_blendMode')
+
+  @m_autoOrient.GET
+  def _getM_autoOrient(self) -> bool:
+    """
+    Reads Qt's data member 'bool QLottieLayer::m_autoOrient'.
+    """
+    #  reads the data member bool QLottieLayer::m_autoOrient
+    return self.uglySide.call('ritual_get_12QLottieLayer12m_autoOrient')
+
+  @m_3dLayer.GET
+  def _getM_3dLayer(self) -> bool:
+    """
+    Reads Qt's data member 'bool QLottieLayer::m_3dLayer'.
+    """
+    #  reads the data member bool QLottieLayer::m_3dLayer
+    return self.uglySide.call('ritual_get_12QLottieLayer9m_3dLayer')
+
+  @m_effects.GET
+  def _getM_effects(self) -> Optional[QLottieBase]:
+    """
+    Reads Qt's data member 'QLottieBase * QLottieLayer::m_effects'.
+    """
+    #  reads the data member QLottieBase * QLottieLayer::m_effects
+    address = self.uglySide.call('ritual_get_12QLottieLayer9m_effects')
+    return QLottieBase._cuteAt(address)
+
+  @m_stretch.GET
+  def _getM_stretch(self) -> float:
+    """
+    Reads Qt's data member 'qreal QLottieLayer::m_stretch'.
+    """
+    #  reads the data member qreal QLottieLayer::m_stretch
+    return self.uglySide.call('ritual_get_12QLottieLayer9m_stretch')
+
+  @m_layerTransform.GET
+  def _getM_layerTransform(self) -> Optional[QLottieBasicTransform]:
+    """
+    Reads Qt's data member 'QLottieBasicTransform *
+    QLottieLayer::m_layerTransform'.
+    """
+    #  reads the data member QLottieBasicTransform *
+    #      QLottieLayer::m_layerTransform
+    address = self.uglySide.call(
+        'ritual_get_12QLottieLayer16m_layerTransform',
+    )
+    from . import QLottieBasicTransform
+    return QLottieBasicTransform._cuteAt(address)
+
+  @m_hasLinkedLayer.GET
+  def _getM_hasLinkedLayer(self) -> bool:
+    """
+    Reads Qt's data member 'bool QLottieLayer::m_hasLinkedLayer'.
+    """
+    #  reads the data member bool QLottieLayer::m_hasLinkedLayer
+    return self.uglySide.call('ritual_get_12QLottieLayer16m_hasLinkedLayer')
+
+  @m_linkedLayerId.GET
+  def _getM_linkedLayerId(self) -> int:
+    """
+    Reads Qt's data member 'int QLottieLayer::m_linkedLayerId'.
+    """
+    #  reads the data member int QLottieLayer::m_linkedLayerId
+    return self.uglySide.call('ritual_get_12QLottieLayer15m_linkedLayerId')
+
+  @m_isMatte.GET
+  def _getM_isMatte(self) -> bool:
+    """
+    Reads Qt's data member 'bool QLottieLayer::m_isMatte'.
+    """
+    #  reads the data member bool QLottieLayer::m_isMatte
+    return self.uglySide.call('ritual_get_12QLottieLayer9m_isMatte')
+
+  @m_matteMode.GET
+  def _getM_matteMode(self) -> MatteClipMode:
+    """
+    Reads Qt's data member 'QLottieLayer::MatteClipMode
+    QLottieLayer::m_matteMode'.
+    """
+    #  reads the data member MatteClipMode QLottieLayer::m_matteMode
+    return QLottieLayer.MatteClipMode(self.uglySide.call(
+        'ritual_get_12QLottieLayer11m_matteMode',
+    ))
+
+  @m_isActive.GET
+  def _getM_isActive(self) -> bool:
+    """
+    Reads Qt's data member 'bool QLottieLayer::m_isActive'.
+    """
+    #  reads the data member bool QLottieLayer::m_isActive
+    return self.uglySide.call('ritual_get_12QLottieLayer10m_isActive')
+
+  @m_size.GET
+  def _getM_size(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QLottieLayer::m_size' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QLottieLayer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize QLottieLayer::m_size
+    address = self.uglySide.call('ritual_get_12QLottieLayer6m_size')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_applyingLayerTransform.GET
+  def _getM_applyingLayerTransform(self) -> bool:
+    """
+    Reads Qt's data member 'bool QLottieLayer::m_applyingLayerTransform'.
+    """
+    #  reads the data member bool QLottieLayer::m_applyingLayerTransform
+    return self.uglySide.call(
+        'ritual_get_12QLottieLayer24m_applyingLayerTransform',
+    )
+
+  @m_linkedLayer.GET
+  def _getM_linkedLayer(self) -> Optional[QLottieLayer]:
+    """
+    Reads Qt's data member 'QLottieLayer * QLottieLayer::m_linkedLayer'.
+    """
+    #  reads the data member QLottieLayer * QLottieLayer::m_linkedLayer
+    address = self.uglySide.call('ritual_get_12QLottieLayer13m_linkedLayer')
+    return QLottieLayer._cuteAt(address)
 
   def clone(self) -> Optional[QLottieBase]:
     """
@@ -498,6 +690,221 @@ class QLottieLayer(QLottieBase):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_layerIndex.SET
+  def _setM_layerIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLottieLayer::m_layerIndex'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_layerIndex', value, int)
+    #  writes the data member int QLottieLayer::m_layerIndex
+    self.uglySide.call('ritual_set_12QLottieLayer12m_layerIndex', value)
+
+  @m_startFrame.SET
+  def _setM_startFrame(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLottieLayer::m_startFrame'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_startFrame', value, int)
+    #  writes the data member int QLottieLayer::m_startFrame
+    self.uglySide.call('ritual_set_12QLottieLayer12m_startFrame', value)
+
+  @m_endFrame.SET
+  def _setM_endFrame(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLottieLayer::m_endFrame'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_endFrame', value, int)
+    #  writes the data member int QLottieLayer::m_endFrame
+    self.uglySide.call('ritual_set_12QLottieLayer10m_endFrame', value)
+
+  @m_startTime.SET
+  def _setM_startTime(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QLottieLayer::m_startTime'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_startTime', value, int, float)
+    #  writes the data member qreal QLottieLayer::m_startTime
+    self.uglySide.call('ritual_set_12QLottieLayer11m_startTime', value)
+
+  @m_blendMode.SET
+  def _setM_blendMode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLottieLayer::m_blendMode'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_blendMode', value, int)
+    #  writes the data member int QLottieLayer::m_blendMode
+    self.uglySide.call('ritual_set_12QLottieLayer11m_blendMode', value)
+
+  @m_autoOrient.SET
+  def _setM_autoOrient(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QLottieLayer::m_autoOrient'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_autoOrient', value, bool)
+    #  writes the data member bool QLottieLayer::m_autoOrient
+    self.uglySide.call('ritual_set_12QLottieLayer12m_autoOrient', value)
+
+  @m_3dLayer.SET
+  def _setM_3dLayer(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QLottieLayer::m_3dLayer'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_3dLayer', value, bool)
+    #  writes the data member bool QLottieLayer::m_3dLayer
+    self.uglySide.call('ritual_set_12QLottieLayer9m_3dLayer', value)
+
+  @m_effects.SET
+  def _setM_effects(self, value: QLottieBase) -> None:
+    """
+    Writes Qt's data member 'QLottieBase * QLottieLayer::m_effects'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QLottieBase, NoneType)):
+      raise TypeException('m_effects', value, QLottieBase, NoneType)
+    #  writes the data member QLottieBase * QLottieLayer::m_effects
+    self.uglySide.call(
+        'ritual_set_12QLottieLayer9m_effects', self._addressOf(value),
+    )
+
+  @m_stretch.SET
+  def _setM_stretch(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QLottieLayer::m_stretch'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_stretch', value, int, float)
+    #  writes the data member qreal QLottieLayer::m_stretch
+    self.uglySide.call('ritual_set_12QLottieLayer9m_stretch', value)
+
+  @m_layerTransform.SET
+  def _setM_layerTransform(self, value: QLottieBasicTransform) -> None:
+    """
+    Writes Qt's data member 'QLottieBasicTransform *
+    QLottieLayer::m_layerTransform'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QLottieBasicTransform
+    if not isinstance(value, (QLottieBasicTransform, NoneType)):
+      raise TypeException(
+          'm_layerTransform', value, QLottieBasicTransform, NoneType)
+    #  writes the data member QLottieBasicTransform *
+    #      QLottieLayer::m_layerTransform
+    self.uglySide.call(
+        'ritual_set_12QLottieLayer16m_layerTransform',
+        self._addressOf(value),
+    )
+
+  @m_hasLinkedLayer.SET
+  def _setM_hasLinkedLayer(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QLottieLayer::m_hasLinkedLayer'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasLinkedLayer', value, bool)
+    #  writes the data member bool QLottieLayer::m_hasLinkedLayer
+    self.uglySide.call('ritual_set_12QLottieLayer16m_hasLinkedLayer', value)
+
+  @m_linkedLayerId.SET
+  def _setM_linkedLayerId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLottieLayer::m_linkedLayerId'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_linkedLayerId', value, int)
+    #  writes the data member int QLottieLayer::m_linkedLayerId
+    self.uglySide.call('ritual_set_12QLottieLayer15m_linkedLayerId', value)
+
+  @m_isMatte.SET
+  def _setM_isMatte(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QLottieLayer::m_isMatte'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isMatte', value, bool)
+    #  writes the data member bool QLottieLayer::m_isMatte
+    self.uglySide.call('ritual_set_12QLottieLayer9m_isMatte', value)
+
+  @m_matteMode.SET
+  def _setM_matteMode(self, value: MatteClipMode) -> None:
+    """
+    Writes Qt's data member 'QLottieLayer::MatteClipMode
+    QLottieLayer::m_matteMode'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QLottieLayer.MatteClipMode):
+      raise TypeException('m_matteMode', value, QLottieLayer.MatteClipMode)
+    #  writes the data member MatteClipMode QLottieLayer::m_matteMode
+    self.uglySide.call('ritual_set_12QLottieLayer11m_matteMode', value.value)
+
+  @m_isActive.SET
+  def _setM_isActive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QLottieLayer::m_isActive'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isActive', value, bool)
+    #  writes the data member bool QLottieLayer::m_isActive
+    self.uglySide.call('ritual_set_12QLottieLayer10m_isActive', value)
+
+  @m_size.SET
+  def _setM_size(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QLottieLayer::m_size'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_size', value, QSize)
+    #  writes the data member QSize QLottieLayer::m_size
+    self.uglySide.call(
+        'ritual_set_12QLottieLayer6m_size', self._valueOf(value),
+    )
+
+  @m_applyingLayerTransform.SET
+  def _setM_applyingLayerTransform(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QLottieLayer::m_applyingLayerTransform'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_applyingLayerTransform', value, bool)
+    #  writes the data member bool QLottieLayer::m_applyingLayerTransform
+    self.uglySide.call(
+        'ritual_set_12QLottieLayer24m_applyingLayerTransform', value,
+    )
+
+  @m_linkedLayer.SET
+  def _setM_linkedLayer(self, value: QLottieLayer) -> None:
+    """
+    Writes Qt's data member 'QLottieLayer * QLottieLayer::m_linkedLayer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QLottieLayer, NoneType)):
+      raise TypeException('m_linkedLayer', value, QLottieLayer, NoneType)
+    #  writes the data member QLottieLayer * QLottieLayer::m_linkedLayer
+    self.uglySide.call(
+        'ritual_set_12QLottieLayer13m_linkedLayer', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -505,6 +912,17 @@ class QLottieLayer(QLottieBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QLottieLayer:
+    """
+    Gives a new QLottieLayer made by Qt's copy constructor: a C++
+    QLottieLayer of its own, which Python owns, holding what this one holds.
+    """
+    return QLottieLayer(self)
+
+  def __deepcopy__(self, memo: dict) -> QLottieLayer:
+    """As '__copy__': C++ copies a QLottieLayer whole."""
+    return QLottieLayer(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

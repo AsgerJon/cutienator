@@ -26,6 +26,10 @@
       "bool", "address", "address"
     ],
     "ritual_ZNK13TcpServerImpl11serverErrorEv": ["int", "address"],
-    "ritual_ZN13TcpServerImpl5closeEv": ["nothing", "address"]
+    "ritual_ZN13TcpServerImpl5closeEv": ["nothing", "address"],
+    "ritual_get_13TcpServerImpl13m_originalUrl": ["address", "address"],
+    "ritual_set_13TcpServerImpl13m_originalUrl": [
+      "nothing", "address", "address"
+    ]
   }
 }

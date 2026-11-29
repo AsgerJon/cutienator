@@ -249,3 +249,24 @@ bool ritual_take_QCoapResourceDiscoveryReplyPrivate(
     void *call) {
   return static_cast<CuteQCoapResourceDiscoveryReplyPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QList<QCoapResource>
+//      QCoapResourceDiscoveryReplyPrivate::resources
+extern "C" Q_DECL_EXPORT
+QList<QCoapResource> *ritual_get_34QCoapResourceDiscoveryReplyPrivate9resources(
+    QCoapResourceDiscoveryReplyPrivate *self) {
+  return &self->resources;
+}
+
+//  writes the data member QList<QCoapResource>
+//      QCoapResourceDiscoveryReplyPrivate::resources
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QCoapResourceDiscoveryReplyPrivate9resources(
+    QCoapResourceDiscoveryReplyPrivate *self,
+    const QList<QCoapResource> *value) {
+  self->resources = *value;
+}

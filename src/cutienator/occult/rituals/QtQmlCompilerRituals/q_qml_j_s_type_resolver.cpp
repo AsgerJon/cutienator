@@ -1123,3 +1123,120 @@ void ritual_drop_QQmlJSTypeResolver__QQmlJSScope_ConstPtr(
     QQmlJSScope::ConstPtr *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQmlCompiler/6.12.0/QtQmlCompiler/private/qqmljsimporter_p.h>
+
+//  reads the data member QQmlJSRegisterContent
+//      QQmlJSTypeResolver::m_jsGlobalObjectContent
+extern "C" Q_DECL_EXPORT
+QQmlJSRegisterContent *ritual_get_18QQmlJSTypeResolver23m_jsGlobalObjectContent(
+    QQmlJSTypeResolver *self) {
+  return &self->m_jsGlobalObjectContent;
+}
+
+//  writes the data member QQmlJSRegisterContent
+//      QQmlJSTypeResolver::m_jsGlobalObjectContent
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSTypeResolver23m_jsGlobalObjectContent(
+    QQmlJSTypeResolver *self,
+    const QQmlJSRegisterContent *value) {
+  self->m_jsGlobalObjectContent = *value;
+}
+
+//  reads the data member QQmlJSScopesById QQmlJSTypeResolver::m_objectsById
+extern "C" Q_DECL_EXPORT
+QQmlJSScopesById *ritual_get_18QQmlJSTypeResolver13m_objectsById(
+    QQmlJSTypeResolver *self) {
+  return &self->m_objectsById;
+}
+
+//  writes the data member QQmlJSScopesById QQmlJSTypeResolver::m_objectsById
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSTypeResolver13m_objectsById(
+    QQmlJSTypeResolver *self,
+    const QQmlJSScopesById *value) {
+  self->m_objectsById = *value;
+}
+
+//  reads the data member QQmlJSImporter::ImportedTypes
+//      QQmlJSTypeResolver::m_imports
+extern "C" Q_DECL_EXPORT
+QQmlJSImporter::ImportedTypes *ritual_get_18QQmlJSTypeResolver9m_imports(
+    QQmlJSTypeResolver *self) {
+  return &self->m_imports;
+}
+
+//  writes the data member QQmlJSImporter::ImportedTypes
+//      QQmlJSTypeResolver::m_imports
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSTypeResolver9m_imports(
+    QQmlJSTypeResolver *self,
+    const QQmlJSImporter::ImportedTypes *value) {
+  self->m_imports = *value;
+}
+
+//  reads the data member QStringList
+//      QQmlJSTypeResolver::m_seenModuleQualifiers
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_18QQmlJSTypeResolver22m_seenModuleQualifiers(
+    QQmlJSTypeResolver *self) {
+  return &self->m_seenModuleQualifiers;
+}
+
+//  writes the data member QStringList
+//      QQmlJSTypeResolver::m_seenModuleQualifiers
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSTypeResolver22m_seenModuleQualifiers(
+    QQmlJSTypeResolver *self,
+    const QList<QString> *value) {
+  self->m_seenModuleQualifiers = *value;
+}
+
+//  reads the data member ParentMode QQmlJSTypeResolver::m_parentMode
+extern "C" Q_DECL_EXPORT
+QQmlJSTypeResolver::ParentMode ritual_get_18QQmlJSTypeResolver12m_parentMode(
+    QQmlJSTypeResolver *self) {
+  return self->m_parentMode;
+}
+
+//  writes the data member ParentMode QQmlJSTypeResolver::m_parentMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSTypeResolver12m_parentMode(
+    QQmlJSTypeResolver *self,
+    QQmlJSTypeResolver::ParentMode value) {
+  self->m_parentMode = value;
+}
+
+//  reads the data member CloneMode QQmlJSTypeResolver::m_cloneMode
+extern "C" Q_DECL_EXPORT
+QQmlJSTypeResolver::CloneMode ritual_get_18QQmlJSTypeResolver11m_cloneMode(
+    QQmlJSTypeResolver *self) {
+  return self->m_cloneMode;
+}
+
+//  writes the data member CloneMode QQmlJSTypeResolver::m_cloneMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSTypeResolver11m_cloneMode(
+    QQmlJSTypeResolver *self,
+    QQmlJSTypeResolver::CloneMode value) {
+  self->m_cloneMode = value;
+}
+
+//  reads the data member QQmlJSLogger * QQmlJSTypeResolver::m_logger
+extern "C" Q_DECL_EXPORT
+QQmlJSLogger *ritual_get_18QQmlJSTypeResolver8m_logger(
+    QQmlJSTypeResolver *self) {
+  return self->m_logger;
+}
+
+//  writes the data member QQmlJSLogger * QQmlJSTypeResolver::m_logger
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSTypeResolver8m_logger(
+    QQmlJSTypeResolver *self,
+    QQmlJSLogger *value) {
+  self->m_logger = value;
+}

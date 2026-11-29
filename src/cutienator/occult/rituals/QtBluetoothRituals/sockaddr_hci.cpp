@@ -17,3 +17,65 @@ void ritual_ZN12sockaddr_hciD1Ev(sockaddr_hci *self) {
 }
 
 #endif  // QT_CONFIG(bluez)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(bluez)
+
+//  sockaddr_hci::sockaddr_hci()
+extern "C" Q_DECL_EXPORT
+sockaddr_hci *ritual_ZN12sockaddr_hciC1Ev() {
+  return new sockaddr_hci();
+}
+
+//  sockaddr_hci::sockaddr_hci(const sockaddr_hci &other)
+extern "C" Q_DECL_EXPORT
+sockaddr_hci *ritual_ZN12sockaddr_hciC1ERKS_(const sockaddr_hci *other) {
+  return new sockaddr_hci(*other);
+}
+
+//  reads the data member sa_family_t sockaddr_hci::hci_family
+extern "C" Q_DECL_EXPORT
+sa_family_t ritual_get_12sockaddr_hci10hci_family(sockaddr_hci *self) {
+  return self->hci_family;
+}
+
+//  writes the data member sa_family_t sockaddr_hci::hci_family
+extern "C" Q_DECL_EXPORT
+void ritual_set_12sockaddr_hci10hci_family(
+    sockaddr_hci *self,
+    sa_family_t value) {
+  self->hci_family = value;
+}
+
+//  reads the data member unsigned short sockaddr_hci::hci_dev
+extern "C" Q_DECL_EXPORT
+unsigned short ritual_get_12sockaddr_hci7hci_dev(sockaddr_hci *self) {
+  return self->hci_dev;
+}
+
+//  writes the data member unsigned short sockaddr_hci::hci_dev
+extern "C" Q_DECL_EXPORT
+void ritual_set_12sockaddr_hci7hci_dev(
+    sockaddr_hci *self,
+    unsigned short value) {
+  self->hci_dev = value;
+}
+
+//  reads the data member unsigned short sockaddr_hci::hci_channel
+extern "C" Q_DECL_EXPORT
+unsigned short ritual_get_12sockaddr_hci11hci_channel(sockaddr_hci *self) {
+  return self->hci_channel;
+}
+
+//  writes the data member unsigned short sockaddr_hci::hci_channel
+extern "C" Q_DECL_EXPORT
+void ritual_set_12sockaddr_hci11hci_channel(
+    sockaddr_hci *self,
+    unsigned short value) {
+  self->hci_channel = value;
+}
+
+#endif  // QT_CONFIG(bluez)

@@ -372,3 +372,35 @@ bool ritual_take_QQStyleKitAttached(
     void *call) {
   return static_cast<CuteQQStyleKitAttached *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQStyleKitAttached::m_ownsStyle
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQStyleKitAttached11m_ownsStyle(QQStyleKitAttached *self) {
+  return self->m_ownsStyle;
+}
+
+//  writes the data member bool QQStyleKitAttached::m_ownsStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQStyleKitAttached11m_ownsStyle(
+    QQStyleKitAttached *self,
+    bool value) {
+  self->m_ownsStyle = value;
+}
+
+//  reads the data member QUrl QQStyleKitAttached::m_styleUrl
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_18QQStyleKitAttached10m_styleUrl(QQStyleKitAttached *self) {
+  return &self->m_styleUrl;
+}
+
+//  writes the data member QUrl QQStyleKitAttached::m_styleUrl
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQStyleKitAttached10m_styleUrl(
+    QQStyleKitAttached *self,
+    const QUrl *value) {
+  self->m_styleUrl = *value;
+}

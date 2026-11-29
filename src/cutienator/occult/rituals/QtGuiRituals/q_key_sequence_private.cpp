@@ -43,3 +43,28 @@ void ritual_ZN19QKeySequencePrivateD1Ev(QKeySequencePrivate *self) {
 
 #endif  // QT_CONFIG(shortcut)
 #endif  // QT_CONFIG(shortcut)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(shortcut)
+#if QT_CONFIG(shortcut)
+#include <QtCore/qatomic.h>
+
+//  reads the data member QAtomicInt QKeySequencePrivate::ref
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_19QKeySequencePrivate3ref(QKeySequencePrivate *self) {
+  return &self->ref;
+}
+
+//  writes the data member QAtomicInt QKeySequencePrivate::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QKeySequencePrivate3ref(
+    QKeySequencePrivate *self,
+    const QAtomicInt *value) {
+  self->ref = *value;
+}
+
+#endif  // QT_CONFIG(shortcut)
+#endif  // QT_CONFIG(shortcut)

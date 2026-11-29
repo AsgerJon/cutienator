@@ -11,6 +11,15 @@
     ],
     "ritual_take_QIconLoaderEngineEntry": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN22QIconLoaderEngineEntryC1Ev": ["address"],
+    "ritual_get_22QIconLoaderEngineEntry8filename": ["text", "address"],
+    "ritual_set_22QIconLoaderEngineEntry8filename": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QIconLoaderEngineEntry3dir": ["address", "address"],
+    "ritual_set_22QIconLoaderEngineEntry3dir": [
+      "nothing", "address", "address"
     ]
   }
 }

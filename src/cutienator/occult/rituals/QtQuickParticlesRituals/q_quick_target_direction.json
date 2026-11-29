@@ -80,6 +80,42 @@
     ],
     "ritual_own_ZN21QQuickTargetDirection6sampleERK7QPointF": [
       "address", "address", "address"
+    ],
+    "ritual_get_21QQuickTargetDirection9m_targetX": ["double", "address"],
+    "ritual_set_21QQuickTargetDirection9m_targetX": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QQuickTargetDirection9m_targetY": ["double", "address"],
+    "ritual_set_21QQuickTargetDirection9m_targetY": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QQuickTargetDirection17m_targetVariation": [
+      "double", "address"
+    ],
+    "ritual_set_21QQuickTargetDirection17m_targetVariation": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QQuickTargetDirection23m_proportionalMagnitude": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuickTargetDirection23m_proportionalMagnitude": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickTargetDirection11m_magnitude": ["double", "address"],
+    "ritual_set_21QQuickTargetDirection11m_magnitude": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QQuickTargetDirection20m_magnitudeVariation": [
+      "double", "address"
+    ],
+    "ritual_set_21QQuickTargetDirection20m_magnitudeVariation": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QQuickTargetDirection12m_targetItem": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuickTargetDirection12m_targetItem": [
+      "nothing", "address", "address"
     ]
   }
 }

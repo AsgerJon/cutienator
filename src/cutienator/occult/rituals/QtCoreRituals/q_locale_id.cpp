@@ -56,3 +56,55 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9QLocaleIdD1Ev(QLocaleId *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QLocaleId::QLocaleId()
+extern "C" Q_DECL_EXPORT
+QLocaleId *ritual_ZN9QLocaleIdC1Ev() {
+  return new QLocaleId();
+}
+
+//  QLocaleId::QLocaleId(const QLocaleId &other)
+extern "C" Q_DECL_EXPORT
+QLocaleId *ritual_ZN9QLocaleIdC1ERKS_(const QLocaleId *other) {
+  return new QLocaleId(*other);
+}
+
+//  reads the data member ushort QLocaleId::language_id
+extern "C" Q_DECL_EXPORT
+ushort ritual_get_9QLocaleId11language_id(QLocaleId *self) {
+  return self->language_id;
+}
+
+//  writes the data member ushort QLocaleId::language_id
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QLocaleId11language_id(QLocaleId *self, ushort value) {
+  self->language_id = value;
+}
+
+//  reads the data member ushort QLocaleId::script_id
+extern "C" Q_DECL_EXPORT
+ushort ritual_get_9QLocaleId9script_id(QLocaleId *self) {
+  return self->script_id;
+}
+
+//  writes the data member ushort QLocaleId::script_id
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QLocaleId9script_id(QLocaleId *self, ushort value) {
+  self->script_id = value;
+}
+
+//  reads the data member ushort QLocaleId::territory_id
+extern "C" Q_DECL_EXPORT
+ushort ritual_get_9QLocaleId12territory_id(QLocaleId *self) {
+  return self->territory_id;
+}
+
+//  writes the data member ushort QLocaleId::territory_id
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QLocaleId12territory_id(QLocaleId *self, ushort value) {
+  self->territory_id = value;
+}

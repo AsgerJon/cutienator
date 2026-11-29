@@ -8,3 +8,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN21QJSPrimitiveUndefinedD1Ev(QJSPrimitiveUndefined *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QJSPrimitiveUndefined::QJSPrimitiveUndefined()
+extern "C" Q_DECL_EXPORT
+QJSPrimitiveUndefined *ritual_ZN21QJSPrimitiveUndefinedC1Ev() {
+  return new QJSPrimitiveUndefined();
+}
+
+//  QJSPrimitiveUndefined::QJSPrimitiveUndefined(const QJSPrimitiveUndefined
+//      &other)
+extern "C" Q_DECL_EXPORT
+QJSPrimitiveUndefined *ritual_ZN21QJSPrimitiveUndefinedC1ERKS_(
+    const QJSPrimitiveUndefined *other) {
+  return new QJSPrimitiveUndefined(*other);
+}

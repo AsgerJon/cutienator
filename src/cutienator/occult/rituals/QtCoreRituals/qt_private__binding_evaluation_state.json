@@ -8,6 +8,27 @@
     "ritual_ZN9QtPrivate22BindingEvaluationStateC1EP23QPropertyBindingPrivateP14QBindingStatus": [
       "address", "address", "address"
     ],
-    "ritual_ZN9QtPrivate22BindingEvaluationStateD1Ev": ["nothing", "address"]
+    "ritual_ZN9QtPrivate22BindingEvaluationStateD1Ev": ["nothing", "address"],
+    "ritual_ZN9QtPrivate22BindingEvaluationStateC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_9QtPrivate22BindingEvaluationState7binding": [
+      "address", "address"
+    ],
+    "ritual_set_9QtPrivate22BindingEvaluationState7binding": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QtPrivate22BindingEvaluationState13previousState": [
+      "address", "address"
+    ],
+    "ritual_set_9QtPrivate22BindingEvaluationState13previousState": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QtPrivate22BindingEvaluationState12currentState": [
+      "address", "address"
+    ],
+    "ritual_set_9QtPrivate22BindingEvaluationState12currentState": [
+      "nothing", "address", "address"
+    ]
   }
 }

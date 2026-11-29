@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQuickItemViewFxItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -49,7 +52,8 @@ class FxViewItem(QQuickItemViewFxItem):
   -----------
 
   No function of Qt's FxViewItem yet. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's FxViewItem that Python can read
+  are attributes, 2 in all: 'view', 'attached'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -85,6 +89,13 @@ class FxViewItem(QQuickItemViewFxItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's FxViewItem, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  view = Field()
+  attached = Field()
 
   #  Virtual Variables
 
@@ -92,9 +103,58 @@ class FxViewItem(QQuickItemViewFxItem):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @view.GET
+  def _getView(self) -> Optional[QQuickItemView]:
+    """
+    Reads Qt's data member 'QQuickItemView * FxViewItem::view'.
+    """
+    #  reads the data member QQuickItemView * FxViewItem::view
+    address = self.uglySide.call('ritual_get_10FxViewItem4view')
+    from . import QQuickItemView
+    return QQuickItemView._cuteAt(address)
+
+  @attached.GET
+  def _getAttached(self) -> Optional[QQuickItemViewAttached]:
+    """
+    Reads Qt's data member 'QQuickItemViewAttached * FxViewItem::attached'.
+    """
+    #  reads the data member QQuickItemViewAttached * FxViewItem::attached
+    address = self.uglySide.call('ritual_get_10FxViewItem8attached')
+    from . import QQuickItemViewAttached
+    return QQuickItemViewAttached._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @view.SET
+  def _setView(self, value: QQuickItemView) -> None:
+    """
+    Writes Qt's data member 'QQuickItemView * FxViewItem::view'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickItemView
+    if not isinstance(value, (QQuickItemView, NoneType)):
+      raise TypeException('view', value, QQuickItemView, NoneType)
+    #  writes the data member QQuickItemView * FxViewItem::view
+    self.uglySide.call(
+        'ritual_set_10FxViewItem4view', self._addressOf(value),
+    )
+
+  @attached.SET
+  def _setAttached(self, value: QQuickItemViewAttached) -> None:
+    """
+    Writes Qt's data member 'QQuickItemViewAttached * FxViewItem::attached'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickItemViewAttached
+    if not isinstance(value, (QQuickItemViewAttached, NoneType)):
+      raise TypeException(
+          'attached', value, QQuickItemViewAttached, NoneType)
+    #  writes the data member QQuickItemViewAttached * FxViewItem::attached
+    self.uglySide.call(
+        'ritual_set_10FxViewItem8attached', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -176,3 +236,16 @@ class FxViewItem(QQuickItemViewFxItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<FxViewItem *>': the list of FxViewItem, which
+#  'QList[FxViewItem]' gives. It is made here, so that there is one as soon
+#  as there can be a FxViewItem.
+QList.createKind(
+    FxViewItem, 'address',
+    make='ritual_list_make_FxViewItem_ptr',
+    add='ritual_list_add_FxViewItem_ptr',
+    size='ritual_list_size_FxViewItem_ptr',
+    at='ritual_list_at_FxViewItem_ptr',
+    drop='ritual_list_drop_FxViewItem_ptr',
+)

@@ -6,6 +6,38 @@
   "sigils": {
     "ritual_ZN11QIconEngine20ScaledPixmapArgumentD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN11QIconEngine20ScaledPixmapArgumentC1Ev": ["address"],
+    "ritual_ZN11QIconEngine20ScaledPixmapArgumentC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_11QIconEngine20ScaledPixmapArgument4size": [
+      "address", "address"
+    ],
+    "ritual_set_11QIconEngine20ScaledPixmapArgument4size": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QIconEngine20ScaledPixmapArgument4mode": ["int", "address"],
+    "ritual_set_11QIconEngine20ScaledPixmapArgument4mode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QIconEngine20ScaledPixmapArgument5state": [
+      "int", "address"
+    ],
+    "ritual_set_11QIconEngine20ScaledPixmapArgument5state": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QIconEngine20ScaledPixmapArgument5scale": [
+      "double", "address"
+    ],
+    "ritual_set_11QIconEngine20ScaledPixmapArgument5scale": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11QIconEngine20ScaledPixmapArgument6pixmap": [
+      "address", "address"
+    ],
+    "ritual_set_11QIconEngine20ScaledPixmapArgument6pixmap": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -203,3 +203,91 @@ void ritual_drop_Qt3DRender_Render_Texture__Qt3DCore_QNodeIdVector(
     Qt3DCore::QNodeIdVector *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qnodeid.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member DirtyFlags Qt3DRender::Render::Texture::m_dirty
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender6Render7Texture7m_dirty(
+    Qt3DRender::Render::Texture *self) {
+  return static_cast<int>(self->m_dirty.toInt());
+}
+
+//  writes the data member DirtyFlags Qt3DRender::Render::Texture::m_dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render7Texture7m_dirty(
+    Qt3DRender::Render::Texture *self,
+    int value) {
+  self->m_dirty = QFlags<Qt3DRender::Render::Texture::DirtyFlag>::fromInt(value);
+}
+
+//  reads the data member TextureProperties
+//      Qt3DRender::Render::Texture::m_properties
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::TextureProperties *ritual_get_10Qt3DRender6Render7Texture12m_properties(
+    Qt3DRender::Render::Texture *self) {
+  return &self->m_properties;
+}
+
+//  writes the data member TextureProperties
+//      Qt3DRender::Render::Texture::m_properties
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render7Texture12m_properties(
+    Qt3DRender::Render::Texture *self,
+    const Qt3DRender::Render::TextureProperties *value) {
+  self->m_properties = *value;
+}
+
+//  reads the data member TextureParameters
+//      Qt3DRender::Render::Texture::m_parameters
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::TextureParameters *ritual_get_10Qt3DRender6Render7Texture12m_parameters(
+    Qt3DRender::Render::Texture *self) {
+  return &self->m_parameters;
+}
+
+//  writes the data member TextureParameters
+//      Qt3DRender::Render::Texture::m_parameters
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render7Texture12m_parameters(
+    Qt3DRender::Render::Texture *self,
+    const Qt3DRender::Render::TextureParameters *value) {
+  self->m_parameters = *value;
+}
+
+//  reads the data member int Qt3DRender::Render::Texture::m_sharedTextureId
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender6Render7Texture17m_sharedTextureId(
+    Qt3DRender::Render::Texture *self) {
+  return self->m_sharedTextureId;
+}
+
+//  writes the data member int Qt3DRender::Render::Texture::m_sharedTextureId
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render7Texture17m_sharedTextureId(
+    Qt3DRender::Render::Texture *self,
+    int value) {
+  self->m_sharedTextureId = value;
+}
+
+//  reads the data member Qt3DCore::QNodeIdVector
+//      Qt3DRender::Render::Texture::m_textureImageIds
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_10Qt3DRender6Render7Texture17m_textureImageIds(
+    Qt3DRender::Render::Texture *self) {
+  return &self->m_textureImageIds;
+}
+
+//  writes the data member Qt3DCore::QNodeIdVector
+//      Qt3DRender::Render::Texture::m_textureImageIds
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render7Texture17m_textureImageIds(
+    Qt3DRender::Render::Texture *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_textureImageIds = *value;
+}

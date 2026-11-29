@@ -1274,3 +1274,256 @@ QDomNode::NodeType ritual_own_ZNK15QDomNodePrivate8nodeTypeEv(
 
 #endif  // QT_CONFIG(dom)
 #endif  // QT_CONFIG(dom)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(dom)
+#if QT_CONFIG(dom)
+#include <QtCore/qlist.h>
+
+#if QT_CONFIG(dom)
+//  QDomNodePrivate::QDomNodePrivate(const QDomNodePrivate &other)
+extern "C" Q_DECL_EXPORT
+QDomNodePrivate *ritual_ZN15QDomNodePrivateC1ERKS_(
+    const QDomNodePrivate *other) {
+  return new CuteQDomNodePrivate(*other);
+}
+#endif  // QT_CONFIG(dom)
+
+//  reads the data member QAtomicInt QDomNodePrivate::ref
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_15QDomNodePrivate3ref(QDomNodePrivate *self) {
+  return &self->ref;
+}
+
+//  writes the data member QAtomicInt QDomNodePrivate::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDomNodePrivate3ref(
+    QDomNodePrivate *self,
+    const QAtomicInt *value) {
+  self->ref = *value;
+}
+
+//  reads the data member QDomNodePrivate * QDomNodePrivate::prev
+extern "C" Q_DECL_EXPORT
+QDomNodePrivate *ritual_get_15QDomNodePrivate4prev(QDomNodePrivate *self) {
+  return self->prev;
+}
+
+//  writes the data member QDomNodePrivate * QDomNodePrivate::prev
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDomNodePrivate4prev(
+    QDomNodePrivate *self,
+    QDomNodePrivate *value) {
+  self->prev = value;
+}
+
+//  reads the data member QDomNodePrivate * QDomNodePrivate::next
+extern "C" Q_DECL_EXPORT
+QDomNodePrivate *ritual_get_15QDomNodePrivate4next(QDomNodePrivate *self) {
+  return self->next;
+}
+
+//  writes the data member QDomNodePrivate * QDomNodePrivate::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDomNodePrivate4next(
+    QDomNodePrivate *self,
+    QDomNodePrivate *value) {
+  self->next = value;
+}
+
+//  reads the data member QDomNodePrivate * QDomNodePrivate::ownerNode
+extern "C" Q_DECL_EXPORT
+QDomNodePrivate *ritual_get_15QDomNodePrivate9ownerNode(
+    QDomNodePrivate *self) {
+  return self->ownerNode;
+}
+
+//  writes the data member QDomNodePrivate * QDomNodePrivate::ownerNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDomNodePrivate9ownerNode(
+    QDomNodePrivate *self,
+    QDomNodePrivate *value) {
+  self->ownerNode = value;
+}
+
+//  reads the data member QDomNodePrivate * QDomNodePrivate::first
+extern "C" Q_DECL_EXPORT
+QDomNodePrivate *ritual_get_15QDomNodePrivate5first(QDomNodePrivate *self) {
+  return self->first;
+}
+
+//  writes the data member QDomNodePrivate * QDomNodePrivate::first
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDomNodePrivate5first(
+    QDomNodePrivate *self,
+    QDomNodePrivate *value) {
+  self->first = value;
+}
+
+//  reads the data member QDomNodePrivate * QDomNodePrivate::last
+extern "C" Q_DECL_EXPORT
+QDomNodePrivate *ritual_get_15QDomNodePrivate4last(QDomNodePrivate *self) {
+  return self->last;
+}
+
+//  writes the data member QDomNodePrivate * QDomNodePrivate::last
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDomNodePrivate4last(
+    QDomNodePrivate *self,
+    QDomNodePrivate *value) {
+  self->last = value;
+}
+
+//  reads the data member QString QDomNodePrivate::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15QDomNodePrivate4name(QDomNodePrivate *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString QDomNodePrivate::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDomNodePrivate4name(
+    QDomNodePrivate *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member QString QDomNodePrivate::value
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15QDomNodePrivate5value(QDomNodePrivate *self) {
+  return new QString(self->value);
+}
+
+//  writes the data member QString QDomNodePrivate::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDomNodePrivate5value(
+    QDomNodePrivate *self,
+    const QString *value) {
+  self->value = *value;
+}
+
+//  reads the data member QString QDomNodePrivate::prefix
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15QDomNodePrivate6prefix(QDomNodePrivate *self) {
+  return new QString(self->prefix);
+}
+
+//  writes the data member QString QDomNodePrivate::prefix
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDomNodePrivate6prefix(
+    QDomNodePrivate *self,
+    const QString *value) {
+  self->prefix = *value;
+}
+
+//  reads the data member QString QDomNodePrivate::namespaceURI
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15QDomNodePrivate12namespaceURI(QDomNodePrivate *self) {
+  return new QString(self->namespaceURI);
+}
+
+//  writes the data member QString QDomNodePrivate::namespaceURI
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDomNodePrivate12namespaceURI(
+    QDomNodePrivate *self,
+    const QString *value) {
+  self->namespaceURI = *value;
+}
+
+//  reads the data member bool QDomNodePrivate::createdWithDom1Interface
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QDomNodePrivate24createdWithDom1Interface(
+    QDomNodePrivate *self) {
+  return self->createdWithDom1Interface;
+}
+
+//  writes the data member bool QDomNodePrivate::createdWithDom1Interface
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDomNodePrivate24createdWithDom1Interface(
+    QDomNodePrivate *self,
+    bool value) {
+  self->createdWithDom1Interface = value;
+}
+
+//  reads the data member bool QDomNodePrivate::hasParent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QDomNodePrivate9hasParent(QDomNodePrivate *self) {
+  return self->hasParent;
+}
+
+//  writes the data member bool QDomNodePrivate::hasParent
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDomNodePrivate9hasParent(
+    QDomNodePrivate *self,
+    bool value) {
+  self->hasParent = value;
+}
+
+//  reads the data member int QDomNodePrivate::lineNumber
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QDomNodePrivate10lineNumber(QDomNodePrivate *self) {
+  return self->lineNumber;
+}
+
+//  writes the data member int QDomNodePrivate::lineNumber
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDomNodePrivate10lineNumber(
+    QDomNodePrivate *self,
+    int value) {
+  self->lineNumber = value;
+}
+
+//  reads the data member int QDomNodePrivate::columnNumber
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QDomNodePrivate12columnNumber(QDomNodePrivate *self) {
+  return self->columnNumber;
+}
+
+//  writes the data member int QDomNodePrivate::columnNumber
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDomNodePrivate12columnNumber(
+    QDomNodePrivate *self,
+    int value) {
+  self->columnNumber = value;
+}
+
+//  QList<QDomNodePrivate *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QDomNodePrivate *> *ritual_list_make_QDomNodePrivate_ptr() {
+  return new QList<QDomNodePrivate *>();
+}
+
+//  void QList<QDomNodePrivate *>::append(const QDomNodePrivate * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QDomNodePrivate_ptr(
+    QList<QDomNodePrivate *> *self,
+    QDomNodePrivate *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QDomNodePrivate *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QDomNodePrivate_ptr(
+    const QList<QDomNodePrivate *> *self) {
+  return self->size();
+}
+
+//  const QDomNodePrivate * &QList<QDomNodePrivate *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QDomNodePrivate *ritual_list_at_QDomNodePrivate_ptr(
+    const QList<QDomNodePrivate *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QDomNodePrivate *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QDomNodePrivate_ptr(QList<QDomNodePrivate *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(dom)
+#endif  // QT_CONFIG(dom)

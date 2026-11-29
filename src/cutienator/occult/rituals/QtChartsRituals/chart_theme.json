@@ -27,6 +27,69 @@
     ],
     "ritual_ZNK10ChartTheme11gridLinePenEv": ["address", "address"],
     "ritual_ZNK10ChartTheme16minorGridLinePenEv": ["address", "address"],
-    "ritual_ZN10ChartThemeD1Ev": ["nothing", "address"]
+    "ritual_ZN10ChartThemeD1Ev": ["nothing", "address"],
+    "ritual_ZN10ChartThemeC1ERKS_": ["address", "address"],
+    "ritual_get_10ChartTheme4m_id": ["int", "address"],
+    "ritual_set_10ChartTheme4m_id": ["nothing", "address", "int"],
+    "ritual_get_10ChartTheme14m_seriesColors": ["address", "address"],
+    "ritual_set_10ChartTheme14m_seriesColors": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10ChartTheme17m_seriesGradients": ["address", "address"],
+    "ritual_set_10ChartTheme17m_seriesGradients": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10ChartTheme25m_chartBackgroundGradient": [
+      "address", "address"
+    ],
+    "ritual_set_10ChartTheme25m_chartBackgroundGradient": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10ChartTheme12m_masterFont": ["address", "address"],
+    "ritual_set_10ChartTheme12m_masterFont": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10ChartTheme11m_labelFont": ["address", "address"],
+    "ritual_set_10ChartTheme11m_labelFont": ["nothing", "address", "address"],
+    "ritual_get_10ChartTheme12m_labelBrush": ["address", "address"],
+    "ritual_set_10ChartTheme12m_labelBrush": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10ChartTheme13m_axisLinePen": ["address", "address"],
+    "ritual_set_10ChartTheme13m_axisLinePen": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10ChartTheme21m_backgroundShadesPen": ["address", "address"],
+    "ritual_set_10ChartTheme21m_backgroundShadesPen": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10ChartTheme12m_outlinePen": ["address", "address"],
+    "ritual_set_10ChartTheme12m_outlinePen": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10ChartTheme23m_backgroundShadesBrush": [
+      "address", "address"
+    ],
+    "ritual_set_10ChartTheme23m_backgroundShadesBrush": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10ChartTheme18m_backgroundShades": ["int", "address"],
+    "ritual_set_10ChartTheme18m_backgroundShades": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10ChartTheme29m_backgroundDropShadowEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_10ChartTheme29m_backgroundDropShadowEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10ChartTheme13m_gridLinePen": ["address", "address"],
+    "ritual_set_10ChartTheme13m_gridLinePen": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10ChartTheme18m_minorGridLinePen": ["address", "address"],
+    "ritual_set_10ChartTheme18m_minorGridLinePen": [
+      "nothing", "address", "address"
+    ]
   }
 }

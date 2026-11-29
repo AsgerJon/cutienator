@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -47,7 +49,9 @@ class CECommand(QUndoCommand, qdesigner_internal.CETypes):
 
   Every function of Qt's qdesigner_internal::CECommand that has a ritual and
   that Python can call so far, 2 names in all: 'mergeWith', 'edit'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  qdesigner_internal::CECommand that Python can read are attributes, 1 in
+  all: 'm_edit'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -88,12 +92,31 @@ class CECommand(QUndoCommand, qdesigner_internal.CETypes):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::CECommand, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_edit = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_edit.GET
+  def _getM_edit(self) -> Optional[qdesigner_internal.ConnectionEdit]:
+    """
+    Reads Qt's data member 'qdesigner_internal::ConnectionEdit *
+    qdesigner_internal::CECommand::m_edit'.
+    """
+    #  reads the data member ConnectionEdit *
+    #      qdesigner_internal::CECommand::m_edit
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal9CECommand6m_edit',
+    )
+    return qdesigner_internal.ConnectionEdit._cuteAt(address)
 
   def edit(self) -> Optional[qdesigner_internal.ConnectionEdit]:
     """
@@ -118,6 +141,23 @@ class CECommand(QUndoCommand, qdesigner_internal.CETypes):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_edit.SET
+  def _setM_edit(self, value: qdesigner_internal.ConnectionEdit) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::ConnectionEdit *
+    qdesigner_internal::CECommand::m_edit'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (qdesigner_internal.ConnectionEdit, NoneType)):
+      raise TypeException(
+          'm_edit', value, qdesigner_internal.ConnectionEdit, NoneType)
+    #  writes the data member ConnectionEdit *
+    #      qdesigner_internal::CECommand::m_edit
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal9CECommand6m_edit',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

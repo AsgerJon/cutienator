@@ -94,3 +94,24 @@ void ritual_ZN6QQmlSA19PropertyPassBuilder17registerOnBuiltinE14QAnyStringViewS1
     const QString *property) {
   self->registerOnBuiltin(QAnyStringView(*type), QAnyStringView(*property));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member PassManager *
+//      QQmlSA::PropertyPassBuilder::m_passManager
+extern "C" Q_DECL_EXPORT
+QQmlSA::PassManager *ritual_get_6QQmlSA19PropertyPassBuilder13m_passManager(
+    QQmlSA::PropertyPassBuilder *self) {
+  return self->m_passManager;
+}
+
+//  writes the data member PassManager *
+//      QQmlSA::PropertyPassBuilder::m_passManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlSA19PropertyPassBuilder13m_passManager(
+    QQmlSA::PropertyPassBuilder *self,
+    QQmlSA::PassManager *value) {
+  self->m_passManager = value;
+}

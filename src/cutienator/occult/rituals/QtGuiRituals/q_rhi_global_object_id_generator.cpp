@@ -13,3 +13,21 @@ void ritual_ZN27QRhiGlobalObjectIdGeneratorD1Ev(
     QRhiGlobalObjectIdGenerator *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRhiGlobalObjectIdGenerator::QRhiGlobalObjectIdGenerator()
+extern "C" Q_DECL_EXPORT
+QRhiGlobalObjectIdGenerator *ritual_ZN27QRhiGlobalObjectIdGeneratorC1Ev() {
+  return new QRhiGlobalObjectIdGenerator();
+}
+
+//  QRhiGlobalObjectIdGenerator::QRhiGlobalObjectIdGenerator(const
+//      QRhiGlobalObjectIdGenerator &other)
+extern "C" Q_DECL_EXPORT
+QRhiGlobalObjectIdGenerator *ritual_ZN27QRhiGlobalObjectIdGeneratorC1ERKS_(
+    const QRhiGlobalObjectIdGenerator *other) {
+  return new QRhiGlobalObjectIdGenerator(*other);
+}

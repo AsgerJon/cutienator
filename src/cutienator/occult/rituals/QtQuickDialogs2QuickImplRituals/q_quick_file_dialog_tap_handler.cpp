@@ -522,3 +522,56 @@ bool ritual_own_ZN26QQuickFileDialogTapHandler15wantsEventPointEPK13QPointerEven
 }
 
 #endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+
+//  reads the data member State QQuickFileDialogTapHandler::m_state
+extern "C" Q_DECL_EXPORT
+QQuickFileDialogTapHandler::State ritual_get_26QQuickFileDialogTapHandler7m_state(
+    QQuickFileDialogTapHandler *self) {
+  return self->m_state;
+}
+
+//  writes the data member State QQuickFileDialogTapHandler::m_state
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickFileDialogTapHandler7m_state(
+    QQuickFileDialogTapHandler *self,
+    QQuickFileDialogTapHandler::State value) {
+  self->m_state = value;
+}
+
+//  reads the data member QUrl QQuickFileDialogTapHandler::m_sourceUrl
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_26QQuickFileDialogTapHandler11m_sourceUrl(
+    QQuickFileDialogTapHandler *self) {
+  return &self->m_sourceUrl;
+}
+
+//  writes the data member QUrl QQuickFileDialogTapHandler::m_sourceUrl
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickFileDialogTapHandler11m_sourceUrl(
+    QQuickFileDialogTapHandler *self,
+    const QUrl *value) {
+  self->m_sourceUrl = *value;
+}
+
+//  reads the data member bool QQuickFileDialogTapHandler::m_longPressed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuickFileDialogTapHandler13m_longPressed(
+    QQuickFileDialogTapHandler *self) {
+  return self->m_longPressed;
+}
+
+//  writes the data member bool QQuickFileDialogTapHandler::m_longPressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickFileDialogTapHandler13m_longPressed(
+    QQuickFileDialogTapHandler *self,
+    bool value) {
+  self->m_longPressed = value;
+}
+
+#endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)

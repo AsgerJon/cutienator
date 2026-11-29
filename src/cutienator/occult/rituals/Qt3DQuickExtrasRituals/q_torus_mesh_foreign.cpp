@@ -19,3 +19,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QTorusMeshForeignD1Ev(QTorusMeshForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTorusMeshForeign::QTorusMeshForeign()
+extern "C" Q_DECL_EXPORT
+QTorusMeshForeign *ritual_ZN17QTorusMeshForeignC1Ev() {
+  return new QTorusMeshForeign();
+}
+
+//  QTorusMeshForeign::QTorusMeshForeign(const QTorusMeshForeign &other)
+extern "C" Q_DECL_EXPORT
+QTorusMeshForeign *ritual_ZN17QTorusMeshForeignC1ERKS_(
+    const QTorusMeshForeign *other) {
+  return new QTorusMeshForeign(*other);
+}

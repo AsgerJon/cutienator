@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -57,7 +59,10 @@ class ChangeLayoutItemGeometry(qdesigner_internal.QDesignerFormWindowCommand):
   Every function of Qt's qdesigner_internal::ChangeLayoutItemGeometry that
   has a ritual and that Python can call so far, 4 names in all: 'init',
   'redo', 'undo', 'changeItemPosition'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's
+  qdesigner_internal::ChangeLayoutItemGeometry that Python can read are
+  attributes, 2 in all: 'm_oldInfo', 'm_newInfo'; see the section
+  'NAMESPACE'.
 
   What to expect
   --------------
@@ -90,6 +95,14 @@ class ChangeLayoutItemGeometry(qdesigner_internal.QDesignerFormWindowCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::ChangeLayoutItemGeometry,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_oldInfo = Field()
+  m_newInfo = Field()
 
   #  Virtual Variables
 
@@ -97,9 +110,81 @@ class ChangeLayoutItemGeometry(qdesigner_internal.QDesignerFormWindowCommand):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_oldInfo.GET
+  def _getM_oldInfo(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect
+    qdesigner_internal::ChangeLayoutItemGeometry::m_oldInfo' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this qdesigner_internal::ChangeLayoutItemGeometry. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QRect
+    #      qdesigner_internal::ChangeLayoutItemGeometry::m_oldInfo
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal24ChangeLayoutItemGeometry9m_oldInf'
+        'o',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @m_newInfo.GET
+  def _getM_newInfo(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect
+    qdesigner_internal::ChangeLayoutItemGeometry::m_newInfo' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this qdesigner_internal::ChangeLayoutItemGeometry. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QRect
+    #      qdesigner_internal::ChangeLayoutItemGeometry::m_newInfo
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal24ChangeLayoutItemGeometry9m_newInf'
+        'o',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_oldInfo.SET
+  def _setM_oldInfo(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect
+    qdesigner_internal::ChangeLayoutItemGeometry::m_oldInfo'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_oldInfo', value, QRect)
+    #  writes the data member QRect
+    #      qdesigner_internal::ChangeLayoutItemGeometry::m_oldInfo
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal24ChangeLayoutItemGeometry9m_oldInf'
+        'o',
+        self._valueOf(value),
+    )
+
+  @m_newInfo.SET
+  def _setM_newInfo(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect
+    qdesigner_internal::ChangeLayoutItemGeometry::m_newInfo'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_newInfo', value, QRect)
+    #  writes the data member QRect
+    #      qdesigner_internal::ChangeLayoutItemGeometry::m_newInfo
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal24ChangeLayoutItemGeometry9m_newInf'
+        'o',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

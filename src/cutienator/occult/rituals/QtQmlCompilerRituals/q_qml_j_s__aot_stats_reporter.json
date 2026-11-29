@@ -18,6 +18,16 @@
     "ritual_ZNK6QQmlJS16AotStatsReporter17formatSuccessRateEiii": [
       "text", "address", "int", "int", "int"
     ],
-    "ritual_ZN6QQmlJS16AotStatsReporterD1Ev": ["nothing", "address"]
+    "ritual_ZN6QQmlJS16AotStatsReporterD1Ev": ["nothing", "address"],
+    "ritual_ZN6QQmlJS16AotStatsReporterC1ERKS0_": ["address", "address"],
+    "ritual_get_6QQmlJS16AotStatsReporter10m_aotstats": [
+      "address", "address"
+    ],
+    "ritual_get_6QQmlJS16AotStatsReporter14m_emptyModules": [
+      "address", "address"
+    ],
+    "ritual_get_6QQmlJS16AotStatsReporter21m_onlyBytecodeModules": [
+      "address", "address"
+    ]
   }
 }

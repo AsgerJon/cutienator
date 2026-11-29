@@ -465,3 +465,277 @@ void ritual_drop_QSSGRhiShaderPipeline__QPair_QSSGRenderTextureCoordOp_QSSGRende
     QPair<QSSGRenderTextureCoordOp, QSSGRenderTextureCoordOp> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSSGRhiContext & QSSGRhiShaderPipeline::m_context
+extern "C" Q_DECL_EXPORT
+QSSGRhiContext *ritual_get_21QSSGRhiShaderPipeline9m_context(
+    QSSGRhiShaderPipeline *self) {
+  return &(self->m_context);
+}
+
+//  reads the data member int QSSGRhiShaderPipeline::m_ub0Size
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QSSGRhiShaderPipeline9m_ub0Size(
+    QSSGRhiShaderPipeline *self) {
+  return self->m_ub0Size;
+}
+
+//  writes the data member int QSSGRhiShaderPipeline::m_ub0Size
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiShaderPipeline9m_ub0Size(
+    QSSGRhiShaderPipeline *self,
+    int value) {
+  self->m_ub0Size = value;
+}
+
+//  reads the data member int QSSGRhiShaderPipeline::m_ub0NextUBufOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QSSGRhiShaderPipeline19m_ub0NextUBufOffset(
+    QSSGRhiShaderPipeline *self) {
+  return self->m_ub0NextUBufOffset;
+}
+
+//  writes the data member int QSSGRhiShaderPipeline::m_ub0NextUBufOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiShaderPipeline19m_ub0NextUBufOffset(
+    QSSGRhiShaderPipeline *self,
+    int value) {
+  self->m_ub0NextUBufOffset = value;
+}
+
+//  reads the data member bool QSSGRhiShaderPipeline::m_lightsEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QSSGRhiShaderPipeline15m_lightsEnabled(
+    QSSGRhiShaderPipeline *self) {
+  return self->m_lightsEnabled;
+}
+
+//  writes the data member bool QSSGRhiShaderPipeline::m_lightsEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiShaderPipeline15m_lightsEnabled(
+    QSSGRhiShaderPipeline *self,
+    bool value) {
+  self->m_lightsEnabled = value;
+}
+
+//  reads the data member QSSGShaderLightsUniformData
+//      QSSGRhiShaderPipeline::m_lightsUniformData
+extern "C" Q_DECL_EXPORT
+QSSGShaderLightsUniformData *ritual_get_21QSSGRhiShaderPipeline19m_lightsUniformData(
+    QSSGRhiShaderPipeline *self) {
+  return &self->m_lightsUniformData;
+}
+
+//  writes the data member QSSGShaderLightsUniformData
+//      QSSGRhiShaderPipeline::m_lightsUniformData
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiShaderPipeline19m_lightsUniformData(
+    QSSGRhiShaderPipeline *self,
+    const QSSGShaderLightsUniformData *value) {
+  self->m_lightsUniformData = *value;
+}
+
+//  reads the data member QSSGShaderDirectionalLightsUniformData
+//      QSSGRhiShaderPipeline::m_directionalLightsUniformData
+extern "C" Q_DECL_EXPORT
+QSSGShaderDirectionalLightsUniformData *ritual_get_21QSSGRhiShaderPipeline30m_directionalLightsUniformData(
+    QSSGRhiShaderPipeline *self) {
+  return &self->m_directionalLightsUniformData;
+}
+
+//  writes the data member QSSGShaderDirectionalLightsUniformData
+//      QSSGRhiShaderPipeline::m_directionalLightsUniformData
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiShaderPipeline30m_directionalLightsUniformData(
+    QSSGRhiShaderPipeline *self,
+    const QSSGShaderDirectionalLightsUniformData *value) {
+  self->m_directionalLightsUniformData = *value;
+}
+
+//  reads the data member QRhiTexture *
+//      QSSGRhiShaderPipeline::m_shadowMapAtlasTexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_21QSSGRhiShaderPipeline23m_shadowMapAtlasTexture(
+    QSSGRhiShaderPipeline *self) {
+  return self->m_shadowMapAtlasTexture;
+}
+
+//  writes the data member QRhiTexture *
+//      QSSGRhiShaderPipeline::m_shadowMapAtlasTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiShaderPipeline23m_shadowMapAtlasTexture(
+    QSSGRhiShaderPipeline *self,
+    QRhiTexture *value) {
+  self->m_shadowMapAtlasTexture = value;
+}
+
+//  reads the data member QRhiTexture *
+//      QSSGRhiShaderPipeline::m_shadowMapBlueNoiseTexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_21QSSGRhiShaderPipeline27m_shadowMapBlueNoiseTexture(
+    QSSGRhiShaderPipeline *self) {
+  return self->m_shadowMapBlueNoiseTexture;
+}
+
+//  writes the data member QRhiTexture *
+//      QSSGRhiShaderPipeline::m_shadowMapBlueNoiseTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiShaderPipeline27m_shadowMapBlueNoiseTexture(
+    QSSGRhiShaderPipeline *self,
+    QRhiTexture *value) {
+  self->m_shadowMapBlueNoiseTexture = value;
+}
+
+//  reads the data member QRhiTexture *
+//      QSSGRhiShaderPipeline::m_lightProbeTexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_21QSSGRhiShaderPipeline19m_lightProbeTexture(
+    QSSGRhiShaderPipeline *self) {
+  return self->m_lightProbeTexture;
+}
+
+//  writes the data member QRhiTexture *
+//      QSSGRhiShaderPipeline::m_lightProbeTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiShaderPipeline19m_lightProbeTexture(
+    QSSGRhiShaderPipeline *self,
+    QRhiTexture *value) {
+  self->m_lightProbeTexture = value;
+}
+
+//  reads the data member QSSGRenderTextureCoordOp
+//      QSSGRhiShaderPipeline::m_lightProbeHorzTile
+extern "C" Q_DECL_EXPORT
+QSSGRenderTextureCoordOp ritual_get_21QSSGRhiShaderPipeline20m_lightProbeHorzTile(
+    QSSGRhiShaderPipeline *self) {
+  return self->m_lightProbeHorzTile;
+}
+
+//  writes the data member QSSGRenderTextureCoordOp
+//      QSSGRhiShaderPipeline::m_lightProbeHorzTile
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiShaderPipeline20m_lightProbeHorzTile(
+    QSSGRhiShaderPipeline *self,
+    QSSGRenderTextureCoordOp value) {
+  self->m_lightProbeHorzTile = value;
+}
+
+//  reads the data member QSSGRenderTextureCoordOp
+//      QSSGRhiShaderPipeline::m_lightProbeVertTile
+extern "C" Q_DECL_EXPORT
+QSSGRenderTextureCoordOp ritual_get_21QSSGRhiShaderPipeline20m_lightProbeVertTile(
+    QSSGRhiShaderPipeline *self) {
+  return self->m_lightProbeVertTile;
+}
+
+//  writes the data member QSSGRenderTextureCoordOp
+//      QSSGRhiShaderPipeline::m_lightProbeVertTile
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiShaderPipeline20m_lightProbeVertTile(
+    QSSGRhiShaderPipeline *self,
+    QSSGRenderTextureCoordOp value) {
+  self->m_lightProbeVertTile = value;
+}
+
+//  reads the data member QRhiTexture *
+//      QSSGRhiShaderPipeline::m_screenTexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_21QSSGRhiShaderPipeline15m_screenTexture(
+    QSSGRhiShaderPipeline *self) {
+  return self->m_screenTexture;
+}
+
+//  writes the data member QRhiTexture *
+//      QSSGRhiShaderPipeline::m_screenTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiShaderPipeline15m_screenTexture(
+    QSSGRhiShaderPipeline *self,
+    QRhiTexture *value) {
+  self->m_screenTexture = value;
+}
+
+//  reads the data member QRhiTexture * QSSGRhiShaderPipeline::m_depthTexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_21QSSGRhiShaderPipeline14m_depthTexture(
+    QSSGRhiShaderPipeline *self) {
+  return self->m_depthTexture;
+}
+
+//  writes the data member QRhiTexture *
+//      QSSGRhiShaderPipeline::m_depthTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiShaderPipeline14m_depthTexture(
+    QSSGRhiShaderPipeline *self,
+    QRhiTexture *value) {
+  self->m_depthTexture = value;
+}
+
+//  reads the data member QRhiTexture *
+//      QSSGRhiShaderPipeline::m_normalTexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_21QSSGRhiShaderPipeline15m_normalTexture(
+    QSSGRhiShaderPipeline *self) {
+  return self->m_normalTexture;
+}
+
+//  writes the data member QRhiTexture *
+//      QSSGRhiShaderPipeline::m_normalTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiShaderPipeline15m_normalTexture(
+    QSSGRhiShaderPipeline *self,
+    QRhiTexture *value) {
+  self->m_normalTexture = value;
+}
+
+//  reads the data member QRhiTexture * QSSGRhiShaderPipeline::m_ssaoTexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_21QSSGRhiShaderPipeline13m_ssaoTexture(
+    QSSGRhiShaderPipeline *self) {
+  return self->m_ssaoTexture;
+}
+
+//  writes the data member QRhiTexture * QSSGRhiShaderPipeline::m_ssaoTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiShaderPipeline13m_ssaoTexture(
+    QSSGRhiShaderPipeline *self,
+    QRhiTexture *value) {
+  self->m_ssaoTexture = value;
+}
+
+//  reads the data member QRhiTexture *
+//      QSSGRhiShaderPipeline::m_lightmapTexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_21QSSGRhiShaderPipeline17m_lightmapTexture(
+    QSSGRhiShaderPipeline *self) {
+  return self->m_lightmapTexture;
+}
+
+//  writes the data member QRhiTexture *
+//      QSSGRhiShaderPipeline::m_lightmapTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiShaderPipeline17m_lightmapTexture(
+    QSSGRhiShaderPipeline *self,
+    QRhiTexture *value) {
+  self->m_lightmapTexture = value;
+}
+
+//  reads the data member QRhiTexture *
+//      QSSGRhiShaderPipeline::m_motionVectorTexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_21QSSGRhiShaderPipeline21m_motionVectorTexture(
+    QSSGRhiShaderPipeline *self) {
+  return self->m_motionVectorTexture;
+}
+
+//  writes the data member QRhiTexture *
+//      QSSGRhiShaderPipeline::m_motionVectorTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiShaderPipeline21m_motionVectorTexture(
+    QSSGRhiShaderPipeline *self,
+    QRhiTexture *value) {
+  self->m_motionVectorTexture = value;
+}

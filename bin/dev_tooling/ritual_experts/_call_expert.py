@@ -345,9 +345,11 @@ class CallExpert(ReachExpert):
     Says whether a ritual can call this function of Qt, going by Qt's
     source alone. No Qt that is compiled or installed is looked at.
 
-    A function can be called in three cases. Its code is written in a
+    A function can be called in four cases. Its code is written in a
     header file, so the compiler of each machine makes it where the
-    ritual is compiled. Or it is virtual, so it is found through the
+    ritual is compiled. Or the compiler writes it itself, as it does a
+    constructor no header declares, or one the header asks for with
+    '= default'. Or it is virtual, so it is found through the
     object it is called on. Or Qt's source marks it, or the class it
     belongs to, for use from outside, and writes its code so that it
     can be called from there; see 'isMarked' and
@@ -373,6 +375,11 @@ class CallExpert(ReachExpert):
       return False
     name = member['mangledName']
     if member.get('virtual') or self._isOverride(member):
+      return True
+    if member.get('isImplicit') or member.get('explicitlyDefaulted') == (
+        'default'):
+      #  The compiler writes it itself, wherever it is used: one it
+      #  makes unasked, or one the header asks for with '= default'.
       return True
     if tree.hasBody(member):
       return True

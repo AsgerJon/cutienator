@@ -15,9 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from ..QtCore import QObject, QStringList
+from ..QtCore import QList, QObject, QStringList
 from . import QAbstract3DAxis
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -59,7 +61,13 @@ class AxisRenderCache(QObject):
   'setLabelAutoRotation', 'isTitleVisible', 'setTitleVisible',
   'isTitleFixed', 'setTitleFixed', 'clearLabels', 'maxLabelWidth'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's AxisRenderCache that Python can
+  read are attributes, 21 in all: 'm_type', 'm_title', 'm_labels', 'm_min',
+  'm_max', 'm_segmentCount', 'm_subSegmentCount', 'm_labelFormat',
+  'm_reversed', 'm_font', 'm_formatter', 'm_drawer', 'm_labelItems',
+  'm_adjustedGridLinePositions', 'm_adjustedLabelPositions',
+  'm_positionsDirty', 'm_translate', 'm_scale', 'm_labelAutoRotation',
+  'm_titleVisible', 'm_titleFixed'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -121,12 +129,251 @@ class AxisRenderCache(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's AxisRenderCache, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_type = Field()
+  m_title = Field()
+  m_labels = Field()
+  m_min = Field()
+  m_max = Field()
+  m_segmentCount = Field()
+  m_subSegmentCount = Field()
+  m_labelFormat = Field()
+  m_reversed = Field()
+  m_font = Field()
+  m_formatter = Field()
+  m_drawer = Field()
+  m_labelItems = Field()
+  m_adjustedGridLinePositions = Field()
+  m_adjustedLabelPositions = Field()
+  m_positionsDirty = Field()
+  m_translate = Field()
+  m_scale = Field()
+  m_labelAutoRotation = Field()
+  m_titleVisible = Field()
+  m_titleFixed = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.GET
+  def _getM_type(self) -> QAbstract3DAxis.AxisType:
+    """
+    Reads Qt's data member 'QAbstract3DAxis::AxisType
+    AxisRenderCache::m_type'.
+    """
+    #  reads the data member QAbstract3DAxis::AxisType
+    #      AxisRenderCache::m_type
+    return QAbstract3DAxis.AxisType(self.uglySide.call(
+        'ritual_get_15AxisRenderCache6m_type',
+    ))
+
+  @m_title.GET
+  def _getM_title(self) -> str:
+    """
+    Reads Qt's data member 'QString AxisRenderCache::m_title'.
+    """
+    #  reads the data member QString AxisRenderCache::m_title
+    return self.uglySide.call('ritual_get_15AxisRenderCache7m_title')
+
+  @m_labels.GET
+  def _getM_labels(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList AxisRenderCache::m_labels' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this AxisRenderCache. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QStringList AxisRenderCache::m_labels
+    address = self.uglySide.call('ritual_get_15AxisRenderCache8m_labels')
+    return QStringList._cuteInside(address, self)
+
+  @m_min.GET
+  def _getM_min(self) -> float:
+    """
+    Reads Qt's data member 'float AxisRenderCache::m_min'.
+    """
+    #  reads the data member float AxisRenderCache::m_min
+    return self.uglySide.call('ritual_get_15AxisRenderCache5m_min')
+
+  @m_max.GET
+  def _getM_max(self) -> float:
+    """
+    Reads Qt's data member 'float AxisRenderCache::m_max'.
+    """
+    #  reads the data member float AxisRenderCache::m_max
+    return self.uglySide.call('ritual_get_15AxisRenderCache5m_max')
+
+  @m_segmentCount.GET
+  def _getM_segmentCount(self) -> int:
+    """
+    Reads Qt's data member 'int AxisRenderCache::m_segmentCount'.
+    """
+    #  reads the data member int AxisRenderCache::m_segmentCount
+    return self.uglySide.call('ritual_get_15AxisRenderCache14m_segmentCount')
+
+  @m_subSegmentCount.GET
+  def _getM_subSegmentCount(self) -> int:
+    """
+    Reads Qt's data member 'int AxisRenderCache::m_subSegmentCount'.
+    """
+    #  reads the data member int AxisRenderCache::m_subSegmentCount
+    return self.uglySide.call(
+        'ritual_get_15AxisRenderCache17m_subSegmentCount',
+    )
+
+  @m_labelFormat.GET
+  def _getM_labelFormat(self) -> str:
+    """
+    Reads Qt's data member 'QString AxisRenderCache::m_labelFormat'.
+    """
+    #  reads the data member QString AxisRenderCache::m_labelFormat
+    return self.uglySide.call('ritual_get_15AxisRenderCache13m_labelFormat')
+
+  @m_reversed.GET
+  def _getM_reversed(self) -> bool:
+    """
+    Reads Qt's data member 'bool AxisRenderCache::m_reversed'.
+    """
+    #  reads the data member bool AxisRenderCache::m_reversed
+    return self.uglySide.call('ritual_get_15AxisRenderCache10m_reversed')
+
+  @m_font.GET
+  def _getM_font(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont AxisRenderCache::m_font' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this AxisRenderCache. It keeps this object alive while it is held.
+    """
+    #  reads the data member QFont AxisRenderCache::m_font
+    address = self.uglySide.call('ritual_get_15AxisRenderCache6m_font')
+    from ..QtGui import QFont
+    return QFont._cuteInside(address, self)
+
+  @m_formatter.GET
+  def _getM_formatter(self) -> Optional[QValue3DAxisFormatter]:
+    """
+    Reads Qt's data member 'QValue3DAxisFormatter *
+    AxisRenderCache::m_formatter'.
+    """
+    #  reads the data member QValue3DAxisFormatter *
+    #      AxisRenderCache::m_formatter
+    address = self.uglySide.call('ritual_get_15AxisRenderCache11m_formatter')
+    from . import QValue3DAxisFormatter
+    return QValue3DAxisFormatter._cuteAt(address)
+
+  @m_drawer.GET
+  def _getM_drawer(self) -> Optional[Drawer]:
+    """
+    Reads Qt's data member 'Drawer * AxisRenderCache::m_drawer'.
+    """
+    #  reads the data member Drawer * AxisRenderCache::m_drawer
+    address = self.uglySide.call('ritual_get_15AxisRenderCache8m_drawer')
+    from . import Drawer
+    return Drawer._cuteAt(address)
+
+  @m_labelItems.GET
+  def _getM_labelItems(self) -> QList[LabelItem]:
+    """
+    Reads Qt's data member 'QList<LabelItem *> AxisRenderCache::m_labelItems'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this AxisRenderCache. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<LabelItem *> AxisRenderCache::m_labelItems
+    address = self.uglySide.call(
+        'ritual_get_15AxisRenderCache12m_labelItems',
+    )
+    from . import LabelItem
+    return QList[LabelItem]._cuteInside(address, self)
+
+  @m_adjustedGridLinePositions.GET
+  def _getM_adjustedGridLinePositions(self) -> QList['float']:
+    """
+    Reads Qt's data member 'QList<float>
+    AxisRenderCache::m_adjustedGridLinePositions' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    AxisRenderCache. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<float>
+    #      AxisRenderCache::m_adjustedGridLinePositions
+    address = self.uglySide.call(
+        'ritual_get_15AxisRenderCache27m_adjustedGridLinePositions',
+    )
+    return QList['float']._cuteInside(address, self)
+
+  @m_adjustedLabelPositions.GET
+  def _getM_adjustedLabelPositions(self) -> QList['float']:
+    """
+    Reads Qt's data member 'QList<float>
+    AxisRenderCache::m_adjustedLabelPositions' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    AxisRenderCache. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<float>
+    #      AxisRenderCache::m_adjustedLabelPositions
+    address = self.uglySide.call(
+        'ritual_get_15AxisRenderCache24m_adjustedLabelPositions',
+    )
+    return QList['float']._cuteInside(address, self)
+
+  @m_positionsDirty.GET
+  def _getM_positionsDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool AxisRenderCache::m_positionsDirty'.
+    """
+    #  reads the data member bool AxisRenderCache::m_positionsDirty
+    return self.uglySide.call(
+        'ritual_get_15AxisRenderCache16m_positionsDirty',
+    )
+
+  @m_translate.GET
+  def _getM_translate(self) -> float:
+    """
+    Reads Qt's data member 'float AxisRenderCache::m_translate'.
+    """
+    #  reads the data member float AxisRenderCache::m_translate
+    return self.uglySide.call('ritual_get_15AxisRenderCache11m_translate')
+
+  @m_scale.GET
+  def _getM_scale(self) -> float:
+    """
+    Reads Qt's data member 'float AxisRenderCache::m_scale'.
+    """
+    #  reads the data member float AxisRenderCache::m_scale
+    return self.uglySide.call('ritual_get_15AxisRenderCache7m_scale')
+
+  @m_labelAutoRotation.GET
+  def _getM_labelAutoRotation(self) -> float:
+    """
+    Reads Qt's data member 'float AxisRenderCache::m_labelAutoRotation'.
+    """
+    #  reads the data member float AxisRenderCache::m_labelAutoRotation
+    return self.uglySide.call(
+        'ritual_get_15AxisRenderCache19m_labelAutoRotation',
+    )
+
+  @m_titleVisible.GET
+  def _getM_titleVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool AxisRenderCache::m_titleVisible'.
+    """
+    #  reads the data member bool AxisRenderCache::m_titleVisible
+    return self.uglySide.call('ritual_get_15AxisRenderCache14m_titleVisible')
+
+  @m_titleFixed.GET
+  def _getM_titleFixed(self) -> bool:
+    """
+    Reads Qt's data member 'bool AxisRenderCache::m_titleFixed'.
+    """
+    #  reads the data member bool AxisRenderCache::m_titleFixed
+    return self.uglySide.call('ritual_get_15AxisRenderCache12m_titleFixed')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -368,6 +615,283 @@ class AxisRenderCache(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.SET
+  def _setM_type(self, value: QAbstract3DAxis.AxisType) -> None:
+    """
+    Writes Qt's data member 'QAbstract3DAxis::AxisType
+    AxisRenderCache::m_type'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QAbstract3DAxis.AxisType):
+      raise TypeException('m_type', value, QAbstract3DAxis.AxisType)
+    #  writes the data member QAbstract3DAxis::AxisType
+    #      AxisRenderCache::m_type
+    self.uglySide.call('ritual_set_15AxisRenderCache6m_type', value.value)
+
+  @m_title.SET
+  def _setM_title(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString AxisRenderCache::m_title'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_title', value, str)
+    #  writes the data member QString AxisRenderCache::m_title
+    self.uglySide.call('ritual_set_15AxisRenderCache7m_title', value)
+
+  @m_labels.SET
+  def _setM_labels(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList AxisRenderCache::m_labels'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_labels', value, QStringList)
+    #  writes the data member QStringList AxisRenderCache::m_labels
+    self.uglySide.call(
+        'ritual_set_15AxisRenderCache8m_labels', self._valueOf(value),
+    )
+
+  @m_min.SET
+  def _setM_min(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float AxisRenderCache::m_min'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_min', value, int, float)
+    #  writes the data member float AxisRenderCache::m_min
+    self.uglySide.call('ritual_set_15AxisRenderCache5m_min', value)
+
+  @m_max.SET
+  def _setM_max(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float AxisRenderCache::m_max'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_max', value, int, float)
+    #  writes the data member float AxisRenderCache::m_max
+    self.uglySide.call('ritual_set_15AxisRenderCache5m_max', value)
+
+  @m_segmentCount.SET
+  def _setM_segmentCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int AxisRenderCache::m_segmentCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_segmentCount', value, int)
+    #  writes the data member int AxisRenderCache::m_segmentCount
+    self.uglySide.call('ritual_set_15AxisRenderCache14m_segmentCount', value)
+
+  @m_subSegmentCount.SET
+  def _setM_subSegmentCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int AxisRenderCache::m_subSegmentCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_subSegmentCount', value, int)
+    #  writes the data member int AxisRenderCache::m_subSegmentCount
+    self.uglySide.call(
+        'ritual_set_15AxisRenderCache17m_subSegmentCount', value,
+    )
+
+  @m_labelFormat.SET
+  def _setM_labelFormat(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString AxisRenderCache::m_labelFormat'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_labelFormat', value, str)
+    #  writes the data member QString AxisRenderCache::m_labelFormat
+    self.uglySide.call('ritual_set_15AxisRenderCache13m_labelFormat', value)
+
+  @m_reversed.SET
+  def _setM_reversed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool AxisRenderCache::m_reversed'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_reversed', value, bool)
+    #  writes the data member bool AxisRenderCache::m_reversed
+    self.uglySide.call('ritual_set_15AxisRenderCache10m_reversed', value)
+
+  @m_font.SET
+  def _setM_font(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont AxisRenderCache::m_font'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('m_font', value, QFont)
+    #  writes the data member QFont AxisRenderCache::m_font
+    self.uglySide.call(
+        'ritual_set_15AxisRenderCache6m_font', self._valueOf(value),
+    )
+
+  @m_formatter.SET
+  def _setM_formatter(self, value: QValue3DAxisFormatter) -> None:
+    """
+    Writes Qt's data member 'QValue3DAxisFormatter *
+    AxisRenderCache::m_formatter'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QValue3DAxisFormatter
+    if not isinstance(value, (QValue3DAxisFormatter, NoneType)):
+      raise TypeException(
+          'm_formatter', value, QValue3DAxisFormatter, NoneType)
+    #  writes the data member QValue3DAxisFormatter *
+    #      AxisRenderCache::m_formatter
+    self.uglySide.call(
+        'ritual_set_15AxisRenderCache11m_formatter', self._addressOf(value),
+    )
+
+  @m_drawer.SET
+  def _setM_drawer(self, value: Drawer) -> None:
+    """
+    Writes Qt's data member 'Drawer * AxisRenderCache::m_drawer'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import Drawer
+    if not isinstance(value, (Drawer, NoneType)):
+      raise TypeException('m_drawer', value, Drawer, NoneType)
+    #  writes the data member Drawer * AxisRenderCache::m_drawer
+    self.uglySide.call(
+        'ritual_set_15AxisRenderCache8m_drawer', self._addressOf(value),
+    )
+
+  @m_labelItems.SET
+  def _setM_labelItems(self, value: QList[LabelItem]) -> None:
+    """
+    Writes Qt's data member 'QList<LabelItem *>
+    AxisRenderCache::m_labelItems'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import LabelItem
+    if isinstance(value, (list, tuple)):
+      value = QList[LabelItem](value)
+    if not isinstance(value, QList[LabelItem]):
+      raise TypeException('m_labelItems', value, QList[LabelItem])
+    #  writes the data member QList<LabelItem *>
+    #      AxisRenderCache::m_labelItems
+    self.uglySide.call(
+        'ritual_set_15AxisRenderCache12m_labelItems', self._valueOf(value),
+    )
+
+  @m_adjustedGridLinePositions.SET
+  def _setM_adjustedGridLinePositions(self, value: QList['float']) -> None:
+    """
+    Writes Qt's data member 'QList<float>
+    AxisRenderCache::m_adjustedGridLinePositions'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['float'](value)
+    if not isinstance(value, QList['float']):
+      raise TypeException(
+          'm_adjustedGridLinePositions', value, QList['float'])
+    #  writes the data member QList<float>
+    #      AxisRenderCache::m_adjustedGridLinePositions
+    self.uglySide.call(
+        'ritual_set_15AxisRenderCache27m_adjustedGridLinePositions',
+        self._valueOf(value),
+    )
+
+  @m_adjustedLabelPositions.SET
+  def _setM_adjustedLabelPositions(self, value: QList['float']) -> None:
+    """
+    Writes Qt's data member 'QList<float>
+    AxisRenderCache::m_adjustedLabelPositions'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['float'](value)
+    if not isinstance(value, QList['float']):
+      raise TypeException('m_adjustedLabelPositions', value, QList['float'])
+    #  writes the data member QList<float>
+    #      AxisRenderCache::m_adjustedLabelPositions
+    self.uglySide.call(
+        'ritual_set_15AxisRenderCache24m_adjustedLabelPositions',
+        self._valueOf(value),
+    )
+
+  @m_positionsDirty.SET
+  def _setM_positionsDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool AxisRenderCache::m_positionsDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_positionsDirty', value, bool)
+    #  writes the data member bool AxisRenderCache::m_positionsDirty
+    self.uglySide.call(
+        'ritual_set_15AxisRenderCache16m_positionsDirty', value,
+    )
+
+  @m_translate.SET
+  def _setM_translate(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float AxisRenderCache::m_translate'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_translate', value, int, float)
+    #  writes the data member float AxisRenderCache::m_translate
+    self.uglySide.call('ritual_set_15AxisRenderCache11m_translate', value)
+
+  @m_scale.SET
+  def _setM_scale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float AxisRenderCache::m_scale'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_scale', value, int, float)
+    #  writes the data member float AxisRenderCache::m_scale
+    self.uglySide.call('ritual_set_15AxisRenderCache7m_scale', value)
+
+  @m_labelAutoRotation.SET
+  def _setM_labelAutoRotation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float AxisRenderCache::m_labelAutoRotation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_labelAutoRotation', value, int, float)
+    #  writes the data member float AxisRenderCache::m_labelAutoRotation
+    self.uglySide.call(
+        'ritual_set_15AxisRenderCache19m_labelAutoRotation', value,
+    )
+
+  @m_titleVisible.SET
+  def _setM_titleVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool AxisRenderCache::m_titleVisible'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_titleVisible', value, bool)
+    #  writes the data member bool AxisRenderCache::m_titleVisible
+    self.uglySide.call('ritual_set_15AxisRenderCache14m_titleVisible', value)
+
+  @m_titleFixed.SET
+  def _setM_titleFixed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool AxisRenderCache::m_titleFixed'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_titleFixed', value, bool)
+    #  writes the data member bool AxisRenderCache::m_titleFixed
+    self.uglySide.call('ritual_set_15AxisRenderCache12m_titleFixed', value)
 
   @overload(QAbstract3DAxis.AxisType)
   def setType(self, type: QAbstract3DAxis.AxisType) -> None:

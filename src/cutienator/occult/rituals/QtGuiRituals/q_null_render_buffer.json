@@ -15,6 +15,12 @@
     "ritual_take_QNullRenderBuffer": ["bool", "address", "chars", "address"],
     "ritual_own_ZN17QNullRenderBuffer7destroyEv": ["nothing", "address"],
     "ritual_own_ZN17QNullRenderBuffer6createEv": ["bool", "address"],
-    "ritual_own_ZNK17QNullRenderBuffer13backingFormatEv": ["int", "address"]
+    "ritual_own_ZNK17QNullRenderBuffer13backingFormatEv": ["int", "address"],
+    "ritual_get_17QNullRenderBuffer5valid": ["bool", "address"],
+    "ritual_set_17QNullRenderBuffer5valid": ["nothing", "address", "bool"],
+    "ritual_get_17QNullRenderBuffer10generation": ["unsigned int", "address"],
+    "ritual_set_17QNullRenderBuffer10generation": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

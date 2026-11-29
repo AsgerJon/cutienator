@@ -100,6 +100,78 @@
     ],
     "ritual_own_ZN10Qt3DRender11Scene3DItem15mousePressEventEP11QMouseEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender11Scene3DItem9m_aspects": ["address", "address"],
+    "ritual_set_10Qt3DRender11Scene3DItem9m_aspects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender11Scene3DItem8m_entity": ["address", "address"],
+    "ritual_set_10Qt3DRender11Scene3DItem8m_entity": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender11Scene3DItem14m_aspectEngine": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender11Scene3DItem14m_aspectEngine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender11Scene3DItem16m_aspectToDelete": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender11Scene3DItem16m_aspectToDelete": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender11Scene3DItem17m_lastManagerNode": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender11Scene3DItem17m_lastManagerNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender11Scene3DItem13m_multisample": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender11Scene3DItem13m_multisample": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender11Scene3DItem7m_dirty": ["bool", "address"],
+    "ritual_set_10Qt3DRender11Scene3DItem7m_dirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender11Scene3DItem19m_wasFrameProcessed": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender11Scene3DItem19m_wasFrameProcessed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender11Scene3DItem14m_wasSGUpdated": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender11Scene3DItem14m_wasSGUpdated": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender11Scene3DItem23m_cameraAspectRatioMode": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender11Scene3DItem23m_cameraAspectRatioMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender11Scene3DItem17m_compositingMode": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender11Scene3DItem17m_compositingMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender11Scene3DItem18m_windowConnection": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender11Scene3DItem18m_windowConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender11Scene3DItem16m_framesToRender": [
+      "signed char", "address"
+    ],
+    "ritual_set_10Qt3DRender11Scene3DItem16m_framesToRender": [
+      "nothing", "address", "signed char"
     ]
   }
 }

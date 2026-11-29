@@ -13,3 +13,72 @@ void ritual_ZN3QV44Heap27ArgumentsObjectOffsetStructD1Ev(
     QV4::Heap::ArgumentsObjectOffsetStruct *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Heap::ArgumentsObjectOffsetStruct::ArgumentsObjectOffsetStruct()
+extern "C" Q_DECL_EXPORT
+QV4::Heap::ArgumentsObjectOffsetStruct *ritual_ZN3QV44Heap27ArgumentsObjectOffsetStructC1Ev() {
+  return new QV4::Heap::ArgumentsObjectOffsetStruct();
+}
+
+//  QV4::Heap::ArgumentsObjectOffsetStruct::ArgumentsObjectOffsetStruct(const
+//      QV4::Heap::ArgumentsObjectOffsetStruct &other)
+extern "C" Q_DECL_EXPORT
+QV4::Heap::ArgumentsObjectOffsetStruct *ritual_ZN3QV44Heap27ArgumentsObjectOffsetStructC1ERKS1_(
+    const QV4::Heap::ArgumentsObjectOffsetStruct *other) {
+  return new QV4::Heap::ArgumentsObjectOffsetStruct(*other);
+}
+
+//  reads the data member bool
+//      QV4::Heap::ArgumentsObjectOffsetStruct::fullyCreated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV44Heap27ArgumentsObjectOffsetStruct12fullyCreated(
+    QV4::Heap::ArgumentsObjectOffsetStruct *self) {
+  return self->fullyCreated;
+}
+
+//  writes the data member bool
+//      QV4::Heap::ArgumentsObjectOffsetStruct::fullyCreated
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap27ArgumentsObjectOffsetStruct12fullyCreated(
+    QV4::Heap::ArgumentsObjectOffsetStruct *self,
+    bool value) {
+  self->fullyCreated = value;
+}
+
+//  reads the data member uint
+//      QV4::Heap::ArgumentsObjectOffsetStruct::argCount
+extern "C" Q_DECL_EXPORT
+uint ritual_get_3QV44Heap27ArgumentsObjectOffsetStruct8argCount(
+    QV4::Heap::ArgumentsObjectOffsetStruct *self) {
+  return self->argCount;
+}
+
+//  writes the data member uint
+//      QV4::Heap::ArgumentsObjectOffsetStruct::argCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap27ArgumentsObjectOffsetStruct8argCount(
+    QV4::Heap::ArgumentsObjectOffsetStruct *self,
+    uint value) {
+  self->argCount = value;
+}
+
+//  reads the data member quint64
+//      QV4::Heap::ArgumentsObjectOffsetStruct::mapped
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_3QV44Heap27ArgumentsObjectOffsetStruct6mapped(
+    QV4::Heap::ArgumentsObjectOffsetStruct *self) {
+  return self->mapped;
+}
+
+//  writes the data member quint64
+//      QV4::Heap::ArgumentsObjectOffsetStruct::mapped
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap27ArgumentsObjectOffsetStruct6mapped(
+    QV4::Heap::ArgumentsObjectOffsetStruct *self,
+    quint64 value) {
+  self->mapped = value;
+}

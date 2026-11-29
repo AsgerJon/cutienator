@@ -8,6 +8,8 @@
     "ritual_ZN26QVideoFrameTexturesHandlesD1Ev": ["nothing", "address"],
     "ritual_ZN26QVideoFrameTexturesHandles13textureHandleER4QRhii": [
       "unsigned long long", "address", "address", "int"
-    ]
+    ],
+    "ritual_ZN26QVideoFrameTexturesHandlesC1Ev": ["address"],
+    "ritual_ZN26QVideoFrameTexturesHandlesC1ERKS_": ["address", "address"]
   }
 }

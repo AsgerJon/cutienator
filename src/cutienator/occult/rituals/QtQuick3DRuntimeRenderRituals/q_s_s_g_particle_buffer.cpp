@@ -126,3 +126,137 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QSSGParticleBufferD1Ev(QSSGParticleBuffer *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGParticleBuffer::QSSGParticleBuffer()
+extern "C" Q_DECL_EXPORT
+QSSGParticleBuffer *ritual_ZN18QSSGParticleBufferC1Ev() {
+  return new QSSGParticleBuffer();
+}
+
+//  QSSGParticleBuffer::QSSGParticleBuffer(const QSSGParticleBuffer &other)
+extern "C" Q_DECL_EXPORT
+QSSGParticleBuffer *ritual_ZN18QSSGParticleBufferC1ERKS_(
+    const QSSGParticleBuffer *other) {
+  return new QSSGParticleBuffer(*other);
+}
+
+//  reads the data member int QSSGParticleBuffer::m_particlesPerSlice
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QSSGParticleBuffer19m_particlesPerSlice(
+    QSSGParticleBuffer *self) {
+  return self->m_particlesPerSlice;
+}
+
+//  writes the data member int QSSGParticleBuffer::m_particlesPerSlice
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGParticleBuffer19m_particlesPerSlice(
+    QSSGParticleBuffer *self,
+    int value) {
+  self->m_particlesPerSlice = value;
+}
+
+//  reads the data member int QSSGParticleBuffer::m_sliceStride
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QSSGParticleBuffer13m_sliceStride(
+    QSSGParticleBuffer *self) {
+  return self->m_sliceStride;
+}
+
+//  writes the data member int QSSGParticleBuffer::m_sliceStride
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGParticleBuffer13m_sliceStride(
+    QSSGParticleBuffer *self,
+    int value) {
+  self->m_sliceStride = value;
+}
+
+//  reads the data member int QSSGParticleBuffer::m_particleCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QSSGParticleBuffer15m_particleCount(
+    QSSGParticleBuffer *self) {
+  return self->m_particleCount;
+}
+
+//  writes the data member int QSSGParticleBuffer::m_particleCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGParticleBuffer15m_particleCount(
+    QSSGParticleBuffer *self,
+    int value) {
+  self->m_particleCount = value;
+}
+
+//  reads the data member int QSSGParticleBuffer::m_serial
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QSSGParticleBuffer8m_serial(QSSGParticleBuffer *self) {
+  return self->m_serial;
+}
+
+//  writes the data member int QSSGParticleBuffer::m_serial
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGParticleBuffer8m_serial(
+    QSSGParticleBuffer *self,
+    int value) {
+  self->m_serial = value;
+}
+
+//  reads the data member int QSSGParticleBuffer::m_segments
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QSSGParticleBuffer10m_segments(QSSGParticleBuffer *self) {
+  return self->m_segments;
+}
+
+//  writes the data member int QSSGParticleBuffer::m_segments
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGParticleBuffer10m_segments(
+    QSSGParticleBuffer *self,
+    int value) {
+  self->m_segments = value;
+}
+
+//  reads the data member QSize QSSGParticleBuffer::m_size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_18QSSGParticleBuffer6m_size(QSSGParticleBuffer *self) {
+  return &self->m_size;
+}
+
+//  writes the data member QSize QSSGParticleBuffer::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGParticleBuffer6m_size(
+    QSSGParticleBuffer *self,
+    const QSize *value) {
+  self->m_size = *value;
+}
+
+//  reads the data member QByteArray QSSGParticleBuffer::m_particleBuffer
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_18QSSGParticleBuffer16m_particleBuffer(
+    QSSGParticleBuffer *self) {
+  return &self->m_particleBuffer;
+}
+
+//  writes the data member QByteArray QSSGParticleBuffer::m_particleBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGParticleBuffer16m_particleBuffer(
+    QSSGParticleBuffer *self,
+    const QByteArray *value) {
+  self->m_particleBuffer = *value;
+}
+
+//  reads the data member QSSGBounds3 QSSGParticleBuffer::m_bounds
+extern "C" Q_DECL_EXPORT
+QSSGBounds3 *ritual_get_18QSSGParticleBuffer8m_bounds(
+    QSSGParticleBuffer *self) {
+  return &self->m_bounds;
+}
+
+//  writes the data member QSSGBounds3 QSSGParticleBuffer::m_bounds
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGParticleBuffer8m_bounds(
+    QSSGParticleBuffer *self,
+    const QSSGBounds3 *value) {
+  self->m_bounds = *value;
+}

@@ -103,6 +103,58 @@
     ],
     "ritual_drop_QQmlXmlListModel__QQmlListProperty_QQmlXmlListModelRole": [
       "nothing", "address"
+    ],
+    "ritual_get_16QQmlXmlListModel7m_reply": ["address", "address"],
+    "ritual_set_16QQmlXmlListModel7m_reply": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQmlXmlListModel6m_size": ["int", "address"],
+    "ritual_set_16QQmlXmlListModel6m_size": ["nothing", "address", "int"],
+    "ritual_get_16QQmlXmlListModel8m_source": ["address", "address"],
+    "ritual_set_16QQmlXmlListModel8m_source": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQmlXmlListModel7m_query": ["text", "address"],
+    "ritual_set_16QQmlXmlListModel7m_query": ["nothing", "address", "text"],
+    "ritual_get_16QQmlXmlListModel11m_roleNames": ["address", "address"],
+    "ritual_set_16QQmlXmlListModel11m_roleNames": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQmlXmlListModel7m_roles": ["address", "address"],
+    "ritual_set_16QQmlXmlListModel7m_roles": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQmlXmlListModel13m_roleObjects": ["address", "address"],
+    "ritual_set_16QQmlXmlListModel13m_roleObjects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQmlXmlListModel21m_isComponentComplete": [
+      "bool", "address"
+    ],
+    "ritual_set_16QQmlXmlListModel21m_isComponentComplete": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQmlXmlListModel8m_status": ["int", "address"],
+    "ritual_set_16QQmlXmlListModel8m_status": ["nothing", "address", "int"],
+    "ritual_get_16QQmlXmlListModel13m_errorString": ["text", "address"],
+    "ritual_set_16QQmlXmlListModel13m_errorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_16QQmlXmlListModel10m_progress": ["double", "address"],
+    "ritual_set_16QQmlXmlListModel10m_progress": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_16QQmlXmlListModel9m_queryId": ["int", "address"],
+    "ritual_set_16QQmlXmlListModel9m_queryId": ["nothing", "address", "int"],
+    "ritual_get_16QQmlXmlListModel22m_nextQueryIdGenerator": [
+      "int", "address"
+    ],
+    "ritual_set_16QQmlXmlListModel22m_nextQueryIdGenerator": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQmlXmlListModel13m_highestRole": ["int", "address"],
+    "ritual_set_16QQmlXmlListModel13m_highestRole": [
+      "nothing", "address", "int"
     ]
   }
 }

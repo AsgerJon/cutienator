@@ -83,6 +83,10 @@
     ],
     "ritual_ZN17QQuick3DAudioRoom14updatePositionEv": ["nothing", "address"],
     "ritual_ZN17QQuick3DAudioRoom14updateRotationEv": ["nothing", "address"],
-    "ritual_take_QQuick3DAudioRoom": ["bool", "address", "chars", "address"]
+    "ritual_take_QQuick3DAudioRoom": ["bool", "address", "chars", "address"],
+    "ritual_get_17QQuick3DAudioRoom6m_room": ["address", "address"],
+    "ritual_set_17QQuick3DAudioRoom6m_room": [
+      "nothing", "address", "address"
+    ]
   }
 }

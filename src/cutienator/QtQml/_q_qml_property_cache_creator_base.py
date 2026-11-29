@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -52,9 +55,8 @@ class QQmlPropertyCacheCreatorBase(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlPropertyCacheCreatorBase that has a ritual and
   that Python can call so far, 4 names in all: 'tr',
-  'propertyTypeForMetaType', 'canCreateClassNameTypeByUrl', 'explain'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  'propertyTypeForMetaType', 'canCreateClassNameTypeByUrl', 'explain'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,7 +76,7 @@ class QQmlPropertyCacheCreatorBase(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 9 functions Qt declares: 2 Qt's library has no name for it, and
+  2 of the 11 functions Qt declares: 2 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -113,8 +115,10 @@ class QQmlPropertyCacheCreatorBase(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QQmlPropertyCacheCreatorBase::IncrementalResult yet.
-    None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    It can be made from Python, in 2 ways; see '__init__'. The data members
+    of Qt's QQmlPropertyCacheCreatorBase::IncrementalResult that Python can
+    read are attributes, 3 in all: 'error', 'canResume', 'processedRoot'; see
+    the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -165,6 +169,15 @@ class QQmlPropertyCacheCreatorBase(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QQmlPropertyCacheCreatorBase::IncrementalResult, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    error = Field()
+    canResume = Field()
+    processedRoot = Field()
 
     #  Virtual Variables
 
@@ -172,9 +185,105 @@ class QQmlPropertyCacheCreatorBase(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @error.GET
+    def _getError(self) -> QQmlError:
+      """
+      Reads Qt's data member 'QQmlError
+      QQmlPropertyCacheCreatorBase::IncrementalResult::error' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QQmlPropertyCacheCreatorBase::IncrementalResult. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member QQmlError
+      #      QQmlPropertyCacheCreatorBase::IncrementalResult::error
+      address = self.uglySide.call(
+          'ritual_get_28QQmlPropertyCacheCreatorBase17IncrementalResult5err'
+          'or',
+      )
+      from . import QQmlError
+      return QQmlError._cuteInside(address, self)
+
+    @canResume.GET
+    def _getCanResume(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlPropertyCacheCreatorBase::IncrementalResult::canResume'.
+      """
+      #  reads the data member bool
+      #      QQmlPropertyCacheCreatorBase::IncrementalResult::canResume
+      return self.uglySide.call(
+          'ritual_get_28QQmlPropertyCacheCreatorBase17IncrementalResult9can'
+          'Resume',
+      )
+
+    @processedRoot.GET
+    def _getProcessedRoot(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQmlPropertyCacheCreatorBase::IncrementalResult::processedRoot'.
+      """
+      #  reads the data member int
+      #      QQmlPropertyCacheCreatorBase::IncrementalResult::processedRoot
+      return self.uglySide.call(
+          'ritual_get_28QQmlPropertyCacheCreatorBase17IncrementalResult13pr'
+          'ocessedRoot',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @error.SET
+    def _setError(self, value: QQmlError) -> None:
+      """
+      Writes Qt's data member 'QQmlError
+      QQmlPropertyCacheCreatorBase::IncrementalResult::error'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from . import QQmlError
+      if not isinstance(value, QQmlError):
+        raise TypeException('error', value, QQmlError)
+      #  writes the data member QQmlError
+      #      QQmlPropertyCacheCreatorBase::IncrementalResult::error
+      self.uglySide.call(
+          'ritual_set_28QQmlPropertyCacheCreatorBase17IncrementalResult5err'
+          'or',
+          self._valueOf(value),
+      )
+
+    @canResume.SET
+    def _setCanResume(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlPropertyCacheCreatorBase::IncrementalResult::canResume'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('canResume', value, bool)
+      #  writes the data member bool
+      #      QQmlPropertyCacheCreatorBase::IncrementalResult::canResume
+      self.uglySide.call(
+          'ritual_set_28QQmlPropertyCacheCreatorBase17IncrementalResult9can'
+          'Resume',
+          value,
+      )
+
+    @processedRoot.SET
+    def _setProcessedRoot(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQmlPropertyCacheCreatorBase::IncrementalResult::processedRoot'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('processedRoot', value, int)
+      #  writes the data member int
+      #      QQmlPropertyCacheCreatorBase::IncrementalResult::processedRoot
+      self.uglySide.call(
+          'ritual_set_28QQmlPropertyCacheCreatorBase17IncrementalResult13pr'
+          'ocessedRoot',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -184,9 +293,71 @@ class QQmlPropertyCacheCreatorBase(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> IncrementalResult:
+      """
+      Gives a new QQmlPropertyCacheCreatorBase::IncrementalResult made by
+      Qt's copy constructor: a C++
+      QQmlPropertyCacheCreatorBase::IncrementalResult of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQmlPropertyCacheCreatorBase.IncrementalResult(self)
+
+    def __deepcopy__(self, memo: dict) -> IncrementalResult:
+      """As '__copy__': C++ copies a QQmlPropertyCacheCreatorBase::IncrementalResult whole."""
+      return QQmlPropertyCacheCreatorBase.IncrementalResult(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlPropertyCacheCreatorBase::IncrementalResult::IncrementalResult()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlpropertycachecreatorbase-incrementalresult.html
+      """
+      #  QQmlPropertyCacheCreatorBase::IncrementalResult::IncrementalResult()
+      self._noteCreation(
+          QQmlPropertyCacheCreatorBase.IncrementalResult, lambda: Rituals.call(
+              'ritual_ZN28QQmlPropertyCacheCreatorBase17IncrementalResultC1'
+              'Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQmlPropertyCacheCreatorBase.IncrementalResult,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlPropertyCacheCreatorBase::IncrementalResult::IncrementalResult(
+      const QQmlPropertyCacheCreatorBase::IncrementalResult &other)', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlpropertycachecreatorbase-incrementalresult.html
+
+      Parameters
+      ----------
+
+      other : QQmlPropertyCacheCreatorBase.IncrementalResult
+        Passed on as a value: Qt reads the C++
+        QQmlPropertyCacheCreatorBase::IncrementalResult, which stays Python's
+        own.
+      """
+      #  QQmlPropertyCacheCreatorBase::IncrementalResult::
+      #      IncrementalResult(const
+      #      QQmlPropertyCacheCreatorBase::IncrementalResult &other)
+      self._noteCreation(
+          QQmlPropertyCacheCreatorBase.IncrementalResult, lambda: Rituals.call(
+              'ritual_ZN28QQmlPropertyCacheCreatorBase17IncrementalResultC1'
+              'ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -392,9 +563,60 @@ class QQmlPropertyCacheCreatorBase(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlPropertyCacheCreatorBase:
+    """
+    Gives a new QQmlPropertyCacheCreatorBase made by Qt's copy constructor: a
+    C++ QQmlPropertyCacheCreatorBase of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QQmlPropertyCacheCreatorBase(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlPropertyCacheCreatorBase:
+    """As '__copy__': C++ copies a QQmlPropertyCacheCreatorBase whole."""
+    return QQmlPropertyCacheCreatorBase(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlPropertyCacheCreatorBase::QQmlPropertyCacheCreatorBase()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpropertycachecreatorbase.html
+    """
+    #  QQmlPropertyCacheCreatorBase::QQmlPropertyCacheCreatorBase()
+    self._noteCreation(QQmlPropertyCacheCreatorBase, lambda: Rituals.call(
+        'ritual_ZN28QQmlPropertyCacheCreatorBaseC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlPropertyCacheCreatorBase) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlPropertyCacheCreatorBase::QQmlPropertyCacheCreatorBase(const
+    QQmlPropertyCacheCreatorBase &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpropertycachecreatorbase.html
+
+    Parameters
+    ----------
+
+    other : QQmlPropertyCacheCreatorBase
+      Passed on as a value: Qt reads the C++ QQmlPropertyCacheCreatorBase,
+      which stays Python's own.
+    """
+    #  QQmlPropertyCacheCreatorBase::QQmlPropertyCacheCreatorBase(const
+    #      QQmlPropertyCacheCreatorBase &other)
+    self._noteCreation(QQmlPropertyCacheCreatorBase, lambda: Rituals.call(
+        'ritual_ZN28QQmlPropertyCacheCreatorBaseC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -10,7 +10,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -33,13 +35,16 @@ class QSurface(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QSurface that has a ritual and that Python can call
   so far, 6 names in all: 'surfaceClass', 'format', 'surfaceHandle',
   'surfaceType', 'supportsOpenGL', 'size'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QSurface that Python can read
+  are attributes, 1 in all: 'm_type'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSurface::~QSurface()': the destructor: Python never removes a C++
     QSurface.
+  - Qt's 'reads the data member QSurfacePrivate * QSurface::m_reserved':
+    gives 'QSurfacePrivate', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -131,12 +136,28 @@ class QSurface(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSurface, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_type = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.GET
+  def _getM_type(self) -> SurfaceClass:
+    """
+    Reads Qt's data member 'QSurface::SurfaceClass QSurface::m_type'.
+    """
+    #  reads the data member SurfaceClass QSurface::m_type
+    return QSurface.SurfaceClass(self._callAs(
+        'QSurface', 'ritual_get_8QSurface6m_type',
+    ))
 
   def surfaceClass(self) -> SurfaceClass:
     """
@@ -242,6 +263,17 @@ class QSurface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.SET
+  def _setM_type(self, value: SurfaceClass) -> None:
+    """
+    Writes Qt's data member 'QSurface::SurfaceClass QSurface::m_type'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSurface.SurfaceClass):
+      raise TypeException('m_type', value, QSurface.SurfaceClass)
+    #  writes the data member SurfaceClass QSurface::m_type
+    self._callAs('QSurface', 'ritual_set_8QSurface6m_type', value.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

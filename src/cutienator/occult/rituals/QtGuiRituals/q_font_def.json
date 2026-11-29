@@ -10,6 +10,49 @@
     "ritual_ZNK8QFontDef10exactMatchERKS_": ["bool", "address", "address"],
     "ritual_ZNK8QFontDefeqERKS_": ["bool", "address", "address"],
     "ritual_ZNK8QFontDefltERKS_": ["bool", "address", "address"],
-    "ritual_ZN8QFontDefD1Ev": ["nothing", "address"]
+    "ritual_ZN8QFontDefD1Ev": ["nothing", "address"],
+    "ritual_ZN8QFontDefC1ERKS_": ["address", "address"],
+    "ritual_get_8QFontDef8families": ["address", "address"],
+    "ritual_set_8QFontDef8families": ["nothing", "address", "address"],
+    "ritual_get_8QFontDef9styleName": ["text", "address"],
+    "ritual_set_8QFontDef9styleName": ["nothing", "address", "text"],
+    "ritual_get_8QFontDef16fallBackFamilies": ["address", "address"],
+    "ritual_set_8QFontDef16fallBackFamilies": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8QFontDef9pointSize": ["double", "address"],
+    "ritual_set_8QFontDef9pointSize": ["nothing", "address", "double"],
+    "ritual_get_8QFontDef9pixelSize": ["double", "address"],
+    "ritual_set_8QFontDef9pixelSize": ["nothing", "address", "double"],
+    "ritual_get_8QFontDef13styleStrategy": ["unsigned int", "address"],
+    "ritual_set_8QFontDef13styleStrategy": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_8QFontDef7stretch": ["unsigned int", "address"],
+    "ritual_set_8QFontDef7stretch": ["nothing", "address", "unsigned int"],
+    "ritual_get_8QFontDef5style": ["unsigned int", "address"],
+    "ritual_set_8QFontDef5style": ["nothing", "address", "unsigned int"],
+    "ritual_get_8QFontDef17hintingPreference": ["unsigned int", "address"],
+    "ritual_set_8QFontDef17hintingPreference": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_8QFontDef9styleHint": ["unsigned int", "address"],
+    "ritual_set_8QFontDef9styleHint": ["nothing", "address", "unsigned int"],
+    "ritual_get_8QFontDef6weight": ["unsigned int", "address"],
+    "ritual_set_8QFontDef6weight": ["nothing", "address", "unsigned int"],
+    "ritual_get_8QFontDef10fixedPitch": ["unsigned int", "address"],
+    "ritual_set_8QFontDef10fixedPitch": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_8QFontDef11ignorePitch": ["unsigned int", "address"],
+    "ritual_set_8QFontDef11ignorePitch": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_8QFontDef18fixedPitchComputed": ["unsigned int", "address"],
+    "ritual_set_8QFontDef18fixedPitchComputed": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_8QFontDef8reserved": ["unsigned int", "address"],
+    "ritual_set_8QFontDef8reserved": ["nothing", "address", "unsigned int"]
   }
 }

@@ -88,3 +88,50 @@ void ritual_own_ZN12ChartElement10setDataSetEP12ChartDataSet(
     ChartDataSet *dataSet) {
   self->ChartElement::setDataSet(dataSet);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ChartPresenter * ChartElement::m_presenter
+extern "C" Q_DECL_EXPORT
+ChartPresenter *ritual_get_12ChartElement11m_presenter(ChartElement *self) {
+  return self->m_presenter;
+}
+
+//  writes the data member ChartPresenter * ChartElement::m_presenter
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ChartElement11m_presenter(
+    ChartElement *self,
+    ChartPresenter *value) {
+  self->m_presenter = value;
+}
+
+//  reads the data member ChartThemeManager * ChartElement::m_themeManager
+extern "C" Q_DECL_EXPORT
+ChartThemeManager *ritual_get_12ChartElement14m_themeManager(
+    ChartElement *self) {
+  return self->m_themeManager;
+}
+
+//  writes the data member ChartThemeManager * ChartElement::m_themeManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ChartElement14m_themeManager(
+    ChartElement *self,
+    ChartThemeManager *value) {
+  self->m_themeManager = value;
+}
+
+//  reads the data member ChartDataSet * ChartElement::m_dataSet
+extern "C" Q_DECL_EXPORT
+ChartDataSet *ritual_get_12ChartElement9m_dataSet(ChartElement *self) {
+  return self->m_dataSet;
+}
+
+//  writes the data member ChartDataSet * ChartElement::m_dataSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ChartElement9m_dataSet(
+    ChartElement *self,
+    ChartDataSet *value) {
+  self->m_dataSet = value;
+}

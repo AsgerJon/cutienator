@@ -17,11 +17,11 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+from ..occult import Rituals
 
 
 class ParameterInfo(CuteMixin, metaclass=MetaCute):
@@ -38,9 +38,10 @@ class ParameterInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DRender::Render::ParameterInfo that has a ritual
-  and that Python can call so far, 1 name in all: '__lt__'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  and that Python can call so far, 1 name in all: '__lt__'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::ParameterInfo that Python can read are attributes, 1 in
+  all: 'nameId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,9 +66,6 @@ class ParameterInfo(CuteMixin, metaclass=MetaCute):
   - A function giving a Qt3DRender::Render::ParameterInfo back gives a copy
     the ritual made for Python, in a new cute
     Qt3DRender::Render::ParameterInfo.
-  - Each name of Qt's Qt3DRender::Render::ParameterInfo that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -92,6 +90,12 @@ class ParameterInfo(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::ParameterInfo, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  nameId = Field()
 
   #  Virtual Variables
 
@@ -99,9 +103,32 @@ class ParameterInfo(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @nameId.GET
+  def _getNameId(self) -> int:
+    """
+    Reads Qt's data member 'int Qt3DRender::Render::ParameterInfo::nameId'.
+    """
+    #  reads the data member int Qt3DRender::Render::ParameterInfo::nameId
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render13ParameterInfo6nameId',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @nameId.SET
+  def _setNameId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int Qt3DRender::Render::ParameterInfo::nameId'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('nameId', value, int)
+    #  writes the data member int Qt3DRender::Render::ParameterInfo::nameId
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render13ParameterInfo6nameId', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -110,6 +137,18 @@ class ParameterInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> ParameterInfo:
+    """
+    Gives a new Qt3DRender::Render::ParameterInfo made by Qt's copy
+    constructor: a C++ Qt3DRender::Render::ParameterInfo of its own, which
+    Python owns, holding what this one holds.
+    """
+    return ParameterInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> ParameterInfo:
+    """As '__copy__': C++ copies a Qt3DRender::Render::ParameterInfo whole."""
+    return ParameterInfo(self)
 
   @overload(int)
   def __lt__(self, otherNameId: int) -> bool:
@@ -168,18 +207,30 @@ class ParameterInfo(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: ParameterInfo) -> None:
     """
-    Qt's 'Qt3DRender::Render::ParameterInfo::ParameterInfo(const int nameId,
-    const HParameter &handle)': names 'Qt3DRender::Render::HParameter', which
-    has no cute class yet.
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::ParameterInfo::ParameterInfo(const
+    Qt3DRender::Render::ParameterInfo &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-parameterinfo.html#ParameterInfo
+
+    Parameters
+    ----------
+
+    other : ParameterInfo
+      Passed on as a value: Qt reads the C++
+      Qt3DRender::Render::ParameterInfo, which stays Python's own.
     """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.ParameterInfo.__init__' has no cute function "
-        "yet. Qt's 'Qt3DRender::Render::ParameterInfo::ParameterInfo(const "
-        "int nameId, const HParameter &handle)': names "
-        "'Qt3DRender::Render::HParameter', which has no cute class yet.")
+    #  Qt3DRender::Render::ParameterInfo::ParameterInfo(const
+    #      Qt3DRender::Render::ParameterInfo &other)
+    self._noteCreation(ParameterInfo, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render13ParameterInfoC1ERKS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

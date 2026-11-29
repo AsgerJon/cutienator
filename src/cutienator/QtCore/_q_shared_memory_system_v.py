@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,9 +52,10 @@ class QSharedMemorySystemV(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSharedMemorySystemV that has a ritual and that
   Python can call so far, 6 names in all: 'supports', 'runtimeSupportCheck',
-  'cleanHandle', 'attach', 'detach', 'updateNativeKeyFile'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  'cleanHandle', 'attach', 'detach', 'updateNativeKeyFile'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSharedMemorySystemV that Python can read are attributes, 2 in all:
+  'nativeKeyFile', 'unix_key'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,7 +69,7 @@ class QSharedMemorySystemV(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 9 functions Qt declares: 1 Qt's library has no name for it, and
+  1 of the 11 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -141,6 +145,13 @@ class QSharedMemorySystemV(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSharedMemorySystemV, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  nativeKeyFile = Field()
+  unix_key = Field()
 
   #  Virtual Variables
 
@@ -148,9 +159,58 @@ class QSharedMemorySystemV(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @nativeKeyFile.GET
+  def _getNativeKeyFile(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QSharedMemorySystemV::nativeKeyFile'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSharedMemorySystemV. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArray QSharedMemorySystemV::nativeKeyFile
+    address = self.uglySide.call(
+        'ritual_get_20QSharedMemorySystemV13nativeKeyFile',
+    )
+    from . import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @unix_key.GET
+  def _getUnix_key(self) -> int:
+    """
+    Reads Qt's data member 'key_t QSharedMemorySystemV::unix_key'.
+    """
+    #  reads the data member key_t QSharedMemorySystemV::unix_key
+    return self.uglySide.call('ritual_get_20QSharedMemorySystemV8unix_key')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @nativeKeyFile.SET
+  def _setNativeKeyFile(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QSharedMemorySystemV::nativeKeyFile'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('nativeKeyFile', value, QByteArray)
+    #  writes the data member QByteArray QSharedMemorySystemV::nativeKeyFile
+    self.uglySide.call(
+        'ritual_set_20QSharedMemorySystemV13nativeKeyFile',
+        self._valueOf(value),
+    )
+
+  @unix_key.SET
+  def _setUnix_key(self, value: int) -> None:
+    """
+    Writes Qt's data member 'key_t QSharedMemorySystemV::unix_key'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('unix_key', value, int)
+    #  writes the data member key_t QSharedMemorySystemV::unix_key
+    self.uglySide.call('ritual_set_20QSharedMemorySystemV8unix_key', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -160,9 +220,59 @@ class QSharedMemorySystemV(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSharedMemorySystemV:
+    """
+    Gives a new QSharedMemorySystemV made by Qt's copy constructor: a C++
+    QSharedMemorySystemV of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSharedMemorySystemV(self)
+
+  def __deepcopy__(self, memo: dict) -> QSharedMemorySystemV:
+    """As '__copy__': C++ copies a QSharedMemorySystemV whole."""
+    return QSharedMemorySystemV(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSharedMemorySystemV::QSharedMemorySystemV()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsharedmemorysystemv.html#QSharedMemorySystemV
+    """
+    #  QSharedMemorySystemV::QSharedMemorySystemV()
+    self._noteCreation(QSharedMemorySystemV, lambda: Rituals.call(
+        'ritual_ZN20QSharedMemorySystemVC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSharedMemorySystemV) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSharedMemorySystemV::QSharedMemorySystemV(const QSharedMemorySystemV
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsharedmemorysystemv.html#QSharedMemorySystemV
+
+    Parameters
+    ----------
+
+    other : QSharedMemorySystemV
+      Passed on as a value: Qt reads the C++ QSharedMemorySystemV, which
+      stays Python's own.
+    """
+    #  QSharedMemorySystemV::QSharedMemorySystemV(const QSharedMemorySystemV
+    #      &other)
+    self._noteCreation(QSharedMemorySystemV, lambda: Rituals.call(
+        'ritual_ZN20QSharedMemorySystemVC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

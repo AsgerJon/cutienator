@@ -13,3 +13,74 @@ void ritual_ZN28QQmlPropertyCacheCreatorBase17IncrementalResultD1Ev(
     QQmlPropertyCacheCreatorBase::IncrementalResult *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/qqmlerror.h>
+
+//  QQmlPropertyCacheCreatorBase::IncrementalResult::IncrementalResult()
+extern "C" Q_DECL_EXPORT
+QQmlPropertyCacheCreatorBase::IncrementalResult *ritual_ZN28QQmlPropertyCacheCreatorBase17IncrementalResultC1Ev() {
+  return new QQmlPropertyCacheCreatorBase::IncrementalResult();
+}
+
+//  QQmlPropertyCacheCreatorBase::IncrementalResult::IncrementalResult(const
+//      QQmlPropertyCacheCreatorBase::IncrementalResult &other)
+extern "C" Q_DECL_EXPORT
+QQmlPropertyCacheCreatorBase::IncrementalResult *ritual_ZN28QQmlPropertyCacheCreatorBase17IncrementalResultC1ERKS0_(
+    const QQmlPropertyCacheCreatorBase::IncrementalResult *other) {
+  return new QQmlPropertyCacheCreatorBase::IncrementalResult(*other);
+}
+
+//  reads the data member QQmlError
+//      QQmlPropertyCacheCreatorBase::IncrementalResult::error
+extern "C" Q_DECL_EXPORT
+QQmlError *ritual_get_28QQmlPropertyCacheCreatorBase17IncrementalResult5error(
+    QQmlPropertyCacheCreatorBase::IncrementalResult *self) {
+  return &self->error;
+}
+
+//  writes the data member QQmlError
+//      QQmlPropertyCacheCreatorBase::IncrementalResult::error
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQmlPropertyCacheCreatorBase17IncrementalResult5error(
+    QQmlPropertyCacheCreatorBase::IncrementalResult *self,
+    const QQmlError *value) {
+  self->error = *value;
+}
+
+//  reads the data member bool
+//      QQmlPropertyCacheCreatorBase::IncrementalResult::canResume
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QQmlPropertyCacheCreatorBase17IncrementalResult9canResume(
+    QQmlPropertyCacheCreatorBase::IncrementalResult *self) {
+  return self->canResume;
+}
+
+//  writes the data member bool
+//      QQmlPropertyCacheCreatorBase::IncrementalResult::canResume
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQmlPropertyCacheCreatorBase17IncrementalResult9canResume(
+    QQmlPropertyCacheCreatorBase::IncrementalResult *self,
+    bool value) {
+  self->canResume = value;
+}
+
+//  reads the data member int
+//      QQmlPropertyCacheCreatorBase::IncrementalResult::processedRoot
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QQmlPropertyCacheCreatorBase17IncrementalResult13processedRoot(
+    QQmlPropertyCacheCreatorBase::IncrementalResult *self) {
+  return self->processedRoot;
+}
+
+//  writes the data member int
+//      QQmlPropertyCacheCreatorBase::IncrementalResult::processedRoot
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQmlPropertyCacheCreatorBase17IncrementalResult13processedRoot(
+    QQmlPropertyCacheCreatorBase::IncrementalResult *self,
+    int value) {
+  self->processedRoot = value;
+}

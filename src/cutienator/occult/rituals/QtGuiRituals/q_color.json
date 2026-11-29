@@ -180,6 +180,9 @@
     "ritual_list_add_QColor": ["nothing", "address", "address"],
     "ritual_list_size_QColor": ["long long", "address"],
     "ritual_list_at_QColor": ["address", "address", "long long"],
-    "ritual_list_drop_QColor": ["nothing", "address"]
+    "ritual_list_drop_QColor": ["nothing", "address"],
+    "ritual_ZN6QColorC1ERKS_": ["address", "address"],
+    "ritual_get_6QColor5cspec": ["int", "address"],
+    "ritual_set_6QColor5cspec": ["nothing", "address", "int"]
   }
 }

@@ -19,3 +19,30 @@ void ritual_ZN26QOrientationReadingPrivateD1Ev(
     QOrientationReadingPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QOrientationReadingPrivate::QOrientationReadingPrivate(const
+//      QOrientationReadingPrivate &other)
+extern "C" Q_DECL_EXPORT
+QOrientationReadingPrivate *ritual_ZN26QOrientationReadingPrivateC1ERKS_(
+    const QOrientationReadingPrivate *other) {
+  return new QOrientationReadingPrivate(*other);
+}
+
+//  reads the data member int QOrientationReadingPrivate::orientation
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QOrientationReadingPrivate11orientation(
+    QOrientationReadingPrivate *self) {
+  return self->orientation;
+}
+
+//  writes the data member int QOrientationReadingPrivate::orientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QOrientationReadingPrivate11orientation(
+    QOrientationReadingPrivate *self,
+    int value) {
+  self->orientation = value;
+}

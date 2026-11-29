@@ -14,10 +14,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QCtfTracePointProvider(CuteMixin, metaclass=MetaCute):
@@ -33,7 +43,9 @@ class QCtfTracePointProvider(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QCtfTracePointProvider yet. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'. The data members of Qt's QCtfTracePointProvider
+  that Python can read are attributes, 2 in all: 'provider', 'metadata'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,6 +96,13 @@ class QCtfTracePointProvider(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCtfTracePointProvider, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  provider = Field()
+  metadata = Field()
 
   #  Virtual Variables
 
@@ -91,9 +110,48 @@ class QCtfTracePointProvider(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @provider.GET
+  def _getProvider(self) -> str:
+    """
+    Reads Qt's data member 'QString QCtfTracePointProvider::provider'.
+    """
+    #  reads the data member const QString QCtfTracePointProvider::provider
+    return self.uglySide.call('ritual_get_22QCtfTracePointProvider8provider')
+
+  @metadata.GET
+  def _getMetadata(self) -> Optional[QCtfTraceMetadata]:
+    """
+    Reads Qt's data member 'QCtfTraceMetadata *
+    QCtfTracePointProvider::metadata'.
+    """
+    #  reads the data member QCtfTraceMetadata *
+    #      QCtfTracePointProvider::metadata
+    address = self.uglySide.call(
+        'ritual_get_22QCtfTracePointProvider8metadata',
+    )
+    from . import QCtfTraceMetadata
+    return QCtfTraceMetadata._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @metadata.SET
+  def _setMetadata(self, value: QCtfTraceMetadata) -> None:
+    """
+    Writes Qt's data member 'QCtfTraceMetadata *
+    QCtfTracePointProvider::metadata'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QCtfTraceMetadata
+    if not isinstance(value, (QCtfTraceMetadata, NoneType)):
+      raise TypeException('metadata', value, QCtfTraceMetadata, NoneType)
+    #  writes the data member QCtfTraceMetadata *
+    #      QCtfTracePointProvider::metadata
+    self.uglySide.call(
+        'ritual_set_22QCtfTracePointProvider8metadata',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -102,6 +160,18 @@ class QCtfTracePointProvider(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QCtfTracePointProvider:
+    """
+    Gives a new QCtfTracePointProvider made by Qt's copy constructor: a C++
+    QCtfTracePointProvider of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QCtfTracePointProvider(self)
+
+  def __deepcopy__(self, memo: dict) -> QCtfTracePointProvider:
+    """As '__copy__': C++ copies a QCtfTracePointProvider whole."""
+    return QCtfTracePointProvider(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -127,6 +197,29 @@ class QCtfTracePointProvider(CuteMixin, metaclass=MetaCute):
     #      &provider)
     self._noteCreation(QCtfTracePointProvider, lambda: Rituals.call(
         'ritual_ZN22QCtfTracePointProviderC1ERK7QString', provider,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QCtfTracePointProvider) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCtfTracePointProvider::QCtfTracePointProvider(const
+    QCtfTracePointProvider &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qctftracepointprovider.html#QCtfTracePointProvider
+
+    Parameters
+    ----------
+
+    other : QCtfTracePointProvider
+      Passed on as a value: Qt reads the C++ QCtfTracePointProvider, which
+      stays Python's own.
+    """
+    #  QCtfTracePointProvider::QCtfTracePointProvider(const
+    #      QCtfTracePointProvider &other)
+    self._noteCreation(QCtfTracePointProvider, lambda: Rituals.call(
+        'ritual_ZN22QCtfTracePointProviderC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

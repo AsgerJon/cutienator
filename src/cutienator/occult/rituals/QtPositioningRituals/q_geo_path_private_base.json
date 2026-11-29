@@ -101,6 +101,14 @@
     "ritual_own_ZN19QGeoPathPrivateBase16removeCoordinateEx": [
       "nothing", "address", "long long"
     ],
-    "ritual_own_ZN19QGeoPathPrivateBase9markDirtyEv": ["nothing", "address"]
+    "ritual_own_ZN19QGeoPathPrivateBase9markDirtyEv": ["nothing", "address"],
+    "ritual_get_19QGeoPathPrivateBase6m_path": ["address", "address"],
+    "ritual_set_19QGeoPathPrivateBase6m_path": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGeoPathPrivateBase6m_bbox": ["address", "address"],
+    "ritual_set_19QGeoPathPrivateBase6m_bbox": [
+      "nothing", "address", "address"
+    ]
   }
 }

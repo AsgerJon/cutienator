@@ -24,6 +24,54 @@
     "ritual_ZNK24QCanDbcFileParserPrivate11getMessagesEv": [
       "address", "address"
     ],
-    "ritual_ZN24QCanDbcFileParserPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN24QCanDbcFileParserPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN24QCanDbcFileParserPrivateC1Ev": ["address"],
+    "ritual_ZN24QCanDbcFileParserPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_24QCanDbcFileParserPrivate10m_fileName": ["text", "address"],
+    "ritual_set_24QCanDbcFileParserPrivate10m_fileName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QCanDbcFileParserPrivate7m_error": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_24QCanDbcFileParserPrivate7m_error": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_24QCanDbcFileParserPrivate13m_errorString": [
+      "text", "address"
+    ],
+    "ritual_set_24QCanDbcFileParserPrivate13m_errorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QCanDbcFileParserPrivate10m_warnings": [
+      "address", "address"
+    ],
+    "ritual_set_24QCanDbcFileParserPrivate10m_warnings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QCanDbcFileParserPrivate12m_lineOffset": [
+      "long long", "address"
+    ],
+    "ritual_set_24QCanDbcFileParserPrivate12m_lineOffset": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_24QCanDbcFileParserPrivate21m_isProcessingMessage": [
+      "bool", "address"
+    ],
+    "ritual_set_24QCanDbcFileParserPrivate21m_isProcessingMessage": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QCanDbcFileParserPrivate15m_seenExtraData": [
+      "bool", "address"
+    ],
+    "ritual_set_24QCanDbcFileParserPrivate15m_seenExtraData": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QCanDbcFileParserPrivate16m_currentMessage": [
+      "address", "address"
+    ],
+    "ritual_set_24QCanDbcFileParserPrivate16m_currentMessage": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -125,6 +125,76 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QQuick3DXrSpatialAnchor_ptr": ["nothing", "address"],
-    "ritual_drop_QQuick3DXrSpatialAnchor__QSet_QUuid": ["nothing", "address"]
+    "ritual_drop_QQuick3DXrSpatialAnchor__QSet_QUuid": ["nothing", "address"],
+    "ritual_get_23QQuick3DXrSpatialAnchor7m_space": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_23QQuick3DXrSpatialAnchor7m_space": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_23QQuick3DXrSpatialAnchor6m_uuid": ["address", "address"],
+    "ritual_set_23QQuick3DXrSpatialAnchor6m_uuid": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DXrSpatialAnchor10m_offset3D": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DXrSpatialAnchor10m_offset3D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DXrSpatialAnchor10m_extent3D": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DXrSpatialAnchor10m_extent3D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DXrSpatialAnchor10m_position": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DXrSpatialAnchor10m_position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DXrSpatialAnchor10m_rotation": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DXrSpatialAnchor10m_rotation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DXrSpatialAnchor16m_classification": [
+      "int", "address"
+    ],
+    "ritual_set_23QQuick3DXrSpatialAnchor16m_classification": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQuick3DXrSpatialAnchor22m_classificationString": [
+      "text", "address"
+    ],
+    "ritual_set_23QQuick3DXrSpatialAnchor22m_classificationString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QQuick3DXrSpatialAnchor13m_has2DBounds": [
+      "bool", "address"
+    ],
+    "ritual_set_23QQuick3DXrSpatialAnchor13m_has2DBounds": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QQuick3DXrSpatialAnchor13m_has3DBounds": [
+      "bool", "address"
+    ],
+    "ritual_set_23QQuick3DXrSpatialAnchor13m_has3DBounds": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QQuick3DXrSpatialAnchor10m_offset2D": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DXrSpatialAnchor10m_offset2D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DXrSpatialAnchor10m_extent2D": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DXrSpatialAnchor10m_extent2D": [
+      "nothing", "address", "address"
+    ]
   }
 }

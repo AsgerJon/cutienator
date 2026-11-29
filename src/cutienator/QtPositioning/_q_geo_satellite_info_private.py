@@ -16,20 +16,16 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from ..QtCore import QSharedData
+from . import QGeoSatelliteInfo
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
-
-  from . import QGeoSatelliteInfo
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QGeoSatelliteInfo = WAIT['QGeoSatelliteInfo']
 
 
 class QGeoSatelliteInfoPrivate(QSharedData):
@@ -49,7 +45,9 @@ class QGeoSatelliteInfoPrivate(QSharedData):
 
   Every function of Qt's QGeoSatelliteInfoPrivate that has a ritual and that
   Python can call so far, 2 names in all: '__eq__', 'get'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QGeoSatelliteInfoPrivate that Python can read are attributes, 3 in all:
+  'signal', 'satId', 'system'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -125,6 +123,14 @@ class QGeoSatelliteInfoPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoSatelliteInfoPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  signal = Field()
+  satId = Field()
+  system = Field()
 
   #  Virtual Variables
 
@@ -132,9 +138,74 @@ class QGeoSatelliteInfoPrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @signal.GET
+  def _getSignal(self) -> int:
+    """
+    Reads Qt's data member 'int QGeoSatelliteInfoPrivate::signal'.
+    """
+    #  reads the data member int QGeoSatelliteInfoPrivate::signal
+    return self.uglySide.call('ritual_get_24QGeoSatelliteInfoPrivate6signal')
+
+  @satId.GET
+  def _getSatId(self) -> int:
+    """
+    Reads Qt's data member 'int QGeoSatelliteInfoPrivate::satId'.
+    """
+    #  reads the data member int QGeoSatelliteInfoPrivate::satId
+    return self.uglySide.call('ritual_get_24QGeoSatelliteInfoPrivate5satId')
+
+  @system.GET
+  def _getSystem(self) -> QGeoSatelliteInfo.SatelliteSystem:
+    """
+    Reads Qt's data member 'QGeoSatelliteInfo::SatelliteSystem
+    QGeoSatelliteInfoPrivate::system'.
+    """
+    #  reads the data member QGeoSatelliteInfo::SatelliteSystem
+    #      QGeoSatelliteInfoPrivate::system
+    return QGeoSatelliteInfo.SatelliteSystem(self.uglySide.call(
+        'ritual_get_24QGeoSatelliteInfoPrivate6system',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @signal.SET
+  def _setSignal(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGeoSatelliteInfoPrivate::signal'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('signal', value, int)
+    #  writes the data member int QGeoSatelliteInfoPrivate::signal
+    self.uglySide.call('ritual_set_24QGeoSatelliteInfoPrivate6signal', value)
+
+  @satId.SET
+  def _setSatId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGeoSatelliteInfoPrivate::satId'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('satId', value, int)
+    #  writes the data member int QGeoSatelliteInfoPrivate::satId
+    self.uglySide.call('ritual_set_24QGeoSatelliteInfoPrivate5satId', value)
+
+  @system.SET
+  def _setSystem(self, value: QGeoSatelliteInfo.SatelliteSystem) -> None:
+    """
+    Writes Qt's data member 'QGeoSatelliteInfo::SatelliteSystem
+    QGeoSatelliteInfoPrivate::system'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QGeoSatelliteInfo.SatelliteSystem):
+      raise TypeException('system', value, QGeoSatelliteInfo.SatelliteSystem)
+    #  writes the data member QGeoSatelliteInfo::SatelliteSystem
+    #      QGeoSatelliteInfoPrivate::system
+    self.uglySide.call(
+        'ritual_set_24QGeoSatelliteInfoPrivate6system', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,6 +214,18 @@ class QGeoSatelliteInfoPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QGeoSatelliteInfoPrivate:
+    """
+    Gives a new QGeoSatelliteInfoPrivate made by Qt's copy constructor: a C++
+    QGeoSatelliteInfoPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QGeoSatelliteInfoPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoSatelliteInfoPrivate:
+    """As '__copy__': C++ copies a QGeoSatelliteInfoPrivate whole."""
+    return QGeoSatelliteInfoPrivate(self)
 
   @overload(THIS)
   def __eq__(self, other: QGeoSatelliteInfoPrivate) -> bool:

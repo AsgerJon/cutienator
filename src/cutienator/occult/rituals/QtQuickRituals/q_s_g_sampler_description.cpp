@@ -56,3 +56,106 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN21QSGSamplerDescriptionD1Ev(QSGSamplerDescription *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGSamplerDescription::QSGSamplerDescription()
+extern "C" Q_DECL_EXPORT
+QSGSamplerDescription *ritual_ZN21QSGSamplerDescriptionC1Ev() {
+  return new QSGSamplerDescription();
+}
+
+//  QSGSamplerDescription::QSGSamplerDescription(const QSGSamplerDescription
+//      &other)
+extern "C" Q_DECL_EXPORT
+QSGSamplerDescription *ritual_ZN21QSGSamplerDescriptionC1ERKS_(
+    const QSGSamplerDescription *other) {
+  return new QSGSamplerDescription(*other);
+}
+
+//  reads the data member QSGTexture::Filtering
+//      QSGSamplerDescription::filtering
+extern "C" Q_DECL_EXPORT
+QSGTexture::Filtering ritual_get_21QSGSamplerDescription9filtering(
+    QSGSamplerDescription *self) {
+  return self->filtering;
+}
+
+//  writes the data member QSGTexture::Filtering
+//      QSGSamplerDescription::filtering
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGSamplerDescription9filtering(
+    QSGSamplerDescription *self,
+    QSGTexture::Filtering value) {
+  self->filtering = value;
+}
+
+//  reads the data member QSGTexture::Filtering
+//      QSGSamplerDescription::mipmapFiltering
+extern "C" Q_DECL_EXPORT
+QSGTexture::Filtering ritual_get_21QSGSamplerDescription15mipmapFiltering(
+    QSGSamplerDescription *self) {
+  return self->mipmapFiltering;
+}
+
+//  writes the data member QSGTexture::Filtering
+//      QSGSamplerDescription::mipmapFiltering
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGSamplerDescription15mipmapFiltering(
+    QSGSamplerDescription *self,
+    QSGTexture::Filtering value) {
+  self->mipmapFiltering = value;
+}
+
+//  reads the data member QSGTexture::WrapMode
+//      QSGSamplerDescription::horizontalWrap
+extern "C" Q_DECL_EXPORT
+QSGTexture::WrapMode ritual_get_21QSGSamplerDescription14horizontalWrap(
+    QSGSamplerDescription *self) {
+  return self->horizontalWrap;
+}
+
+//  writes the data member QSGTexture::WrapMode
+//      QSGSamplerDescription::horizontalWrap
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGSamplerDescription14horizontalWrap(
+    QSGSamplerDescription *self,
+    QSGTexture::WrapMode value) {
+  self->horizontalWrap = value;
+}
+
+//  reads the data member QSGTexture::WrapMode
+//      QSGSamplerDescription::verticalWrap
+extern "C" Q_DECL_EXPORT
+QSGTexture::WrapMode ritual_get_21QSGSamplerDescription12verticalWrap(
+    QSGSamplerDescription *self) {
+  return self->verticalWrap;
+}
+
+//  writes the data member QSGTexture::WrapMode
+//      QSGSamplerDescription::verticalWrap
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGSamplerDescription12verticalWrap(
+    QSGSamplerDescription *self,
+    QSGTexture::WrapMode value) {
+  self->verticalWrap = value;
+}
+
+//  reads the data member QSGTexture::AnisotropyLevel
+//      QSGSamplerDescription::anisotropylevel
+extern "C" Q_DECL_EXPORT
+QSGTexture::AnisotropyLevel ritual_get_21QSGSamplerDescription15anisotropylevel(
+    QSGSamplerDescription *self) {
+  return self->anisotropylevel;
+}
+
+//  writes the data member QSGTexture::AnisotropyLevel
+//      QSGSamplerDescription::anisotropylevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGSamplerDescription15anisotropylevel(
+    QSGSamplerDescription *self,
+    QSGTexture::AnisotropyLevel value) {
+  self->anisotropylevel = value;
+}

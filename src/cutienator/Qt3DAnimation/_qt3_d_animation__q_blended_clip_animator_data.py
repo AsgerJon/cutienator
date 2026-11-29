@@ -15,6 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import WAIT
+from ..occult import Rituals
 from . import Qt3DAnimation
 
 
@@ -37,9 +44,10 @@ class QBlendedClipAnimatorData(Qt3DAnimation.QAbstractClipAnimatorData):
   What exists
   -----------
 
-  No function of Qt's Qt3DAnimation::QBlendedClipAnimatorData yet. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  No function of Qt's Qt3DAnimation::QBlendedClipAnimatorData yet. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DAnimation::QBlendedClipAnimatorData that Python can read are
+  attributes, 1 in all: 'blendTreeRootId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,6 +97,13 @@ class QBlendedClipAnimatorData(Qt3DAnimation.QAbstractClipAnimatorData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DAnimation::QBlendedClipAnimatorData, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  blendTreeRootId = Field()
 
   #  Virtual Variables
 
@@ -96,9 +111,43 @@ class QBlendedClipAnimatorData(Qt3DAnimation.QAbstractClipAnimatorData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @blendTreeRootId.GET
+  def _getBlendTreeRootId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::QBlendedClipAnimatorData::blendTreeRootId' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this Qt3DAnimation::QBlendedClipAnimatorData. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::QBlendedClipAnimatorData::blendTreeRootId
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation24QBlendedClipAnimatorData15blendTreeRoo'
+        'tId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @blendTreeRootId.SET
+  def _setBlendTreeRootId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::QBlendedClipAnimatorData::blendTreeRootId'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('blendTreeRootId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::QBlendedClipAnimatorData::blendTreeRootId
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation24QBlendedClipAnimatorData15blendTreeRoo'
+        'tId',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -108,9 +157,61 @@ class QBlendedClipAnimatorData(Qt3DAnimation.QAbstractClipAnimatorData):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QBlendedClipAnimatorData:
+    """
+    Gives a new Qt3DAnimation::QBlendedClipAnimatorData made by Qt's copy
+    constructor: a C++ Qt3DAnimation::QBlendedClipAnimatorData of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QBlendedClipAnimatorData(self)
+
+  def __deepcopy__(self, memo: dict) -> QBlendedClipAnimatorData:
+    """As '__copy__': C++ copies a Qt3DAnimation::QBlendedClipAnimatorData whole."""
+    return QBlendedClipAnimatorData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DAnimation::QBlendedClipAnimatorData::QBlendedClipAnimatorData()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qblendedclipanimatordata.html
+    """
+    #  Qt3DAnimation::QBlendedClipAnimatorData::QBlendedClipAnimatorData()
+    self._noteCreation(QBlendedClipAnimatorData, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation24QBlendedClipAnimatorDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QBlendedClipAnimatorData) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DAnimation::QBlendedClipAnimatorData::QBlendedClipAnimatorData(const
+    Qt3DAnimation::QBlendedClipAnimatorData &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qblendedclipanimatordata.html
+
+    Parameters
+    ----------
+
+    other : QBlendedClipAnimatorData
+      Passed on as a value: Qt reads the C++
+      Qt3DAnimation::QBlendedClipAnimatorData, which stays Python's own.
+    """
+    #  Qt3DAnimation::QBlendedClipAnimatorData::QBlendedClipAnimatorData(
+    #      const Qt3DAnimation::QBlendedClipAnimatorData &other)
+    self._noteCreation(QBlendedClipAnimatorData, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation24QBlendedClipAnimatorDataC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

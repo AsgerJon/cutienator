@@ -64,6 +64,149 @@
     ],
     "ritual_ZNK21QOpenGLTexturePrivate23isUsingImmutableStorageEv": [
       "bool", "address"
+    ],
+    "ritual_ZN21QOpenGLTexturePrivateC1ERKS_": ["address", "address"],
+    "ritual_get_21QOpenGLTexturePrivate5q_ptr": ["address", "address"],
+    "ritual_set_21QOpenGLTexturePrivate5q_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QOpenGLTexturePrivate7context": ["address", "address"],
+    "ritual_set_21QOpenGLTexturePrivate7context": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QOpenGLTexturePrivate6target": ["int", "address"],
+    "ritual_set_21QOpenGLTexturePrivate6target": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QOpenGLTexturePrivate13bindingTarget": ["int", "address"],
+    "ritual_set_21QOpenGLTexturePrivate13bindingTarget": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QOpenGLTexturePrivate9textureId": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QOpenGLTexturePrivate9textureId": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QOpenGLTexturePrivate6format": ["int", "address"],
+    "ritual_set_21QOpenGLTexturePrivate6format": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QOpenGLTexturePrivate11formatClass": ["int", "address"],
+    "ritual_set_21QOpenGLTexturePrivate11formatClass": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QOpenGLTexturePrivate18requestedMipLevels": [
+      "int", "address"
+    ],
+    "ritual_set_21QOpenGLTexturePrivate18requestedMipLevels": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QOpenGLTexturePrivate9mipLevels": ["int", "address"],
+    "ritual_set_21QOpenGLTexturePrivate9mipLevels": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QOpenGLTexturePrivate6layers": ["int", "address"],
+    "ritual_set_21QOpenGLTexturePrivate6layers": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QOpenGLTexturePrivate5faces": ["int", "address"],
+    "ritual_set_21QOpenGLTexturePrivate5faces": ["nothing", "address", "int"],
+    "ritual_get_21QOpenGLTexturePrivate7samples": ["int", "address"],
+    "ritual_set_21QOpenGLTexturePrivate7samples": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QOpenGLTexturePrivate20fixedSamplePositions": [
+      "bool", "address"
+    ],
+    "ritual_set_21QOpenGLTexturePrivate20fixedSamplePositions": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QOpenGLTexturePrivate9baseLevel": ["int", "address"],
+    "ritual_set_21QOpenGLTexturePrivate9baseLevel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QOpenGLTexturePrivate8maxLevel": ["int", "address"],
+    "ritual_set_21QOpenGLTexturePrivate8maxLevel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QOpenGLTexturePrivate16depthStencilMode": [
+      "int", "address"
+    ],
+    "ritual_set_21QOpenGLTexturePrivate16depthStencilMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QOpenGLTexturePrivate18comparisonFunction": [
+      "int", "address"
+    ],
+    "ritual_set_21QOpenGLTexturePrivate18comparisonFunction": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QOpenGLTexturePrivate14comparisonMode": ["int", "address"],
+    "ritual_set_21QOpenGLTexturePrivate14comparisonMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QOpenGLTexturePrivate9minFilter": ["int", "address"],
+    "ritual_set_21QOpenGLTexturePrivate9minFilter": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QOpenGLTexturePrivate9magFilter": ["int", "address"],
+    "ritual_set_21QOpenGLTexturePrivate9magFilter": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QOpenGLTexturePrivate13maxAnisotropy": ["float", "address"],
+    "ritual_set_21QOpenGLTexturePrivate13maxAnisotropy": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_21QOpenGLTexturePrivate11borderColor": ["address", "address"],
+    "ritual_set_21QOpenGLTexturePrivate11borderColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QOpenGLTexturePrivate16minLevelOfDetail": [
+      "float", "address"
+    ],
+    "ritual_set_21QOpenGLTexturePrivate16minLevelOfDetail": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_21QOpenGLTexturePrivate16maxLevelOfDetail": [
+      "float", "address"
+    ],
+    "ritual_set_21QOpenGLTexturePrivate16maxLevelOfDetail": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_21QOpenGLTexturePrivate17levelOfDetailBias": [
+      "float", "address"
+    ],
+    "ritual_set_21QOpenGLTexturePrivate17levelOfDetailBias": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_21QOpenGLTexturePrivate11textureView": ["bool", "address"],
+    "ritual_set_21QOpenGLTexturePrivate11textureView": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QOpenGLTexturePrivate19autoGenerateMipMaps": [
+      "bool", "address"
+    ],
+    "ritual_set_21QOpenGLTexturePrivate19autoGenerateMipMaps": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QOpenGLTexturePrivate16storageAllocated": [
+      "bool", "address"
+    ],
+    "ritual_set_21QOpenGLTexturePrivate16storageAllocated": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QOpenGLTexturePrivate8texFuncs": ["address", "address"],
+    "ritual_set_21QOpenGLTexturePrivate8texFuncs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QOpenGLTexturePrivate9functions": ["address", "address"],
+    "ritual_set_21QOpenGLTexturePrivate9functions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QOpenGLTexturePrivate8features": ["int", "address"],
+    "ritual_set_21QOpenGLTexturePrivate8features": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -120,3 +120,185 @@ void ritual_ZN26QQuickTransformAnimatorJob6HelperD1Ev(
     QQuickTransformAnimatorJob::Helper *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickTransformAnimatorJob::Helper::Helper(const
+//      QQuickTransformAnimatorJob::Helper &other)
+extern "C" Q_DECL_EXPORT
+QQuickTransformAnimatorJob::Helper *ritual_ZN26QQuickTransformAnimatorJob6HelperC1ERKS0_(
+    const QQuickTransformAnimatorJob::Helper *other) {
+  return new QQuickTransformAnimatorJob::Helper(*other);
+}
+
+//  reads the data member int QQuickTransformAnimatorJob::Helper::ref
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QQuickTransformAnimatorJob6Helper3ref(
+    QQuickTransformAnimatorJob::Helper *self) {
+  return self->ref;
+}
+
+//  writes the data member int QQuickTransformAnimatorJob::Helper::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickTransformAnimatorJob6Helper3ref(
+    QQuickTransformAnimatorJob::Helper *self,
+    int value) {
+  self->ref = value;
+}
+
+//  reads the data member QQuickItem *
+//      QQuickTransformAnimatorJob::Helper::item
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_26QQuickTransformAnimatorJob6Helper4item(
+    QQuickTransformAnimatorJob::Helper *self) {
+  return self->item;
+}
+
+//  writes the data member QQuickItem *
+//      QQuickTransformAnimatorJob::Helper::item
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickTransformAnimatorJob6Helper4item(
+    QQuickTransformAnimatorJob::Helper *self,
+    QQuickItem *value) {
+  self->item = value;
+}
+
+//  reads the data member QSGTransformNode *
+//      QQuickTransformAnimatorJob::Helper::node
+extern "C" Q_DECL_EXPORT
+QSGTransformNode *ritual_get_26QQuickTransformAnimatorJob6Helper4node(
+    QQuickTransformAnimatorJob::Helper *self) {
+  return self->node;
+}
+
+//  writes the data member QSGTransformNode *
+//      QQuickTransformAnimatorJob::Helper::node
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickTransformAnimatorJob6Helper4node(
+    QQuickTransformAnimatorJob::Helper *self,
+    QSGTransformNode *value) {
+  self->node = value;
+}
+
+//  reads the data member float QQuickTransformAnimatorJob::Helper::ox
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuickTransformAnimatorJob6Helper2ox(
+    QQuickTransformAnimatorJob::Helper *self) {
+  return self->ox;
+}
+
+//  writes the data member float QQuickTransformAnimatorJob::Helper::ox
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickTransformAnimatorJob6Helper2ox(
+    QQuickTransformAnimatorJob::Helper *self,
+    float value) {
+  self->ox = value;
+}
+
+//  reads the data member float QQuickTransformAnimatorJob::Helper::oy
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuickTransformAnimatorJob6Helper2oy(
+    QQuickTransformAnimatorJob::Helper *self) {
+  return self->oy;
+}
+
+//  writes the data member float QQuickTransformAnimatorJob::Helper::oy
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickTransformAnimatorJob6Helper2oy(
+    QQuickTransformAnimatorJob::Helper *self,
+    float value) {
+  self->oy = value;
+}
+
+//  reads the data member float QQuickTransformAnimatorJob::Helper::dx
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuickTransformAnimatorJob6Helper2dx(
+    QQuickTransformAnimatorJob::Helper *self) {
+  return self->dx;
+}
+
+//  writes the data member float QQuickTransformAnimatorJob::Helper::dx
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickTransformAnimatorJob6Helper2dx(
+    QQuickTransformAnimatorJob::Helper *self,
+    float value) {
+  self->dx = value;
+}
+
+//  reads the data member float QQuickTransformAnimatorJob::Helper::dy
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuickTransformAnimatorJob6Helper2dy(
+    QQuickTransformAnimatorJob::Helper *self) {
+  return self->dy;
+}
+
+//  writes the data member float QQuickTransformAnimatorJob::Helper::dy
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickTransformAnimatorJob6Helper2dy(
+    QQuickTransformAnimatorJob::Helper *self,
+    float value) {
+  self->dy = value;
+}
+
+//  reads the data member float QQuickTransformAnimatorJob::Helper::scale
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuickTransformAnimatorJob6Helper5scale(
+    QQuickTransformAnimatorJob::Helper *self) {
+  return self->scale;
+}
+
+//  writes the data member float QQuickTransformAnimatorJob::Helper::scale
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickTransformAnimatorJob6Helper5scale(
+    QQuickTransformAnimatorJob::Helper *self,
+    float value) {
+  self->scale = value;
+}
+
+//  reads the data member float QQuickTransformAnimatorJob::Helper::rotation
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuickTransformAnimatorJob6Helper8rotation(
+    QQuickTransformAnimatorJob::Helper *self) {
+  return self->rotation;
+}
+
+//  writes the data member float QQuickTransformAnimatorJob::Helper::rotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickTransformAnimatorJob6Helper8rotation(
+    QQuickTransformAnimatorJob::Helper *self,
+    float value) {
+  self->rotation = value;
+}
+
+//  reads the data member uint QQuickTransformAnimatorJob::Helper::wasSynced
+extern "C" Q_DECL_EXPORT
+uint ritual_get_26QQuickTransformAnimatorJob6Helper9wasSynced(
+    QQuickTransformAnimatorJob::Helper *self) {
+  return self->wasSynced;
+}
+
+//  writes the data member uint QQuickTransformAnimatorJob::Helper::wasSynced
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickTransformAnimatorJob6Helper9wasSynced(
+    QQuickTransformAnimatorJob::Helper *self,
+    uint value) {
+  self->wasSynced = value;
+}
+
+//  reads the data member uint QQuickTransformAnimatorJob::Helper::wasChanged
+extern "C" Q_DECL_EXPORT
+uint ritual_get_26QQuickTransformAnimatorJob6Helper10wasChanged(
+    QQuickTransformAnimatorJob::Helper *self) {
+  return self->wasChanged;
+}
+
+//  writes the data member uint
+//      QQuickTransformAnimatorJob::Helper::wasChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickTransformAnimatorJob6Helper10wasChanged(
+    QQuickTransformAnimatorJob::Helper *self,
+    uint value) {
+  self->wasChanged = value;
+}

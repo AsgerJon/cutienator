@@ -12,6 +12,22 @@
     ],
     "ritual_ZN21QHttpMultiPartPrivate3getEPK14QHttpMultiPart": [
       "address", "address"
+    ],
+    "ritual_get_21QHttpMultiPartPrivate5parts": ["address", "address"],
+    "ritual_set_21QHttpMultiPartPrivate5parts": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QHttpMultiPartPrivate8boundary": ["address", "address"],
+    "ritual_set_21QHttpMultiPartPrivate8boundary": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QHttpMultiPartPrivate11contentType": ["int", "address"],
+    "ritual_set_21QHttpMultiPartPrivate11contentType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QHttpMultiPartPrivate6device": ["address", "address"],
+    "ritual_set_21QHttpMultiPartPrivate6device": [
+      "nothing", "address", "address"
     ]
   }
 }

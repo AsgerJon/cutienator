@@ -17,6 +17,30 @@
     ],
     "ritual_take_QQuickScriptActionPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_25QQuickScriptActionPrivate6script": ["address", "address"],
+    "ritual_set_25QQuickScriptActionPrivate6script": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickScriptActionPrivate4name": ["text", "address"],
+    "ritual_set_25QQuickScriptActionPrivate4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_25QQuickScriptActionPrivate15runScriptScript": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickScriptActionPrivate15runScriptScript": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickScriptActionPrivate18hasRunScriptScript": [
+      "bool", "address"
+    ],
+    "ritual_set_25QQuickScriptActionPrivate18hasRunScriptScript": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuickScriptActionPrivate9reversing": ["bool", "address"],
+    "ritual_set_25QQuickScriptActionPrivate9reversing": [
+      "nothing", "address", "bool"
     ]
   }
 }

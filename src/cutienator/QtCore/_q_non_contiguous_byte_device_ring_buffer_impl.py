@@ -17,6 +17,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from . import QNonContiguousByteDevice
 
@@ -43,7 +45,9 @@ class QNonContiguousByteDeviceRingBufferImpl(QNonContiguousByteDevice):
   ritual and that Python can call so far, 7 names in all: 'metaObject',
   'readPointer', 'advanceReadPointer', 'atEnd', 'reset', 'size', 'pos'. None
   can be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's
+  QNonContiguousByteDeviceRingBufferImpl that Python can read are attributes,
+  1 in all: 'currentPosition'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,12 +109,32 @@ class QNonContiguousByteDeviceRingBufferImpl(QNonContiguousByteDevice):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNonContiguousByteDeviceRingBufferImpl, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  currentPosition = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @currentPosition.GET
+  def _getCurrentPosition(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QNonContiguousByteDeviceRingBufferImpl::currentPosition'.
+    """
+    #  reads the data member qint64
+    #      QNonContiguousByteDeviceRingBufferImpl::currentPosition
+    return self.uglySide.call(
+        'ritual_get_38QNonContiguousByteDeviceRingBufferImpl15currentPositi'
+        'on',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -179,6 +203,23 @@ class QNonContiguousByteDeviceRingBufferImpl(QNonContiguousByteDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @currentPosition.SET
+  def _setCurrentPosition(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QNonContiguousByteDeviceRingBufferImpl::currentPosition'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentPosition', value, int)
+    #  writes the data member qint64
+    #      QNonContiguousByteDeviceRingBufferImpl::currentPosition
+    self.uglySide.call(
+        'ritual_set_38QNonContiguousByteDeviceRingBufferImpl15currentPositi'
+        'on',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

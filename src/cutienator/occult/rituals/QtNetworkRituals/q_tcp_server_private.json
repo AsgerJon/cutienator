@@ -63,6 +63,50 @@
     ],
     "ritual_own_ZN17QTcpServerPrivate27proxyAuthenticationRequiredERK13QNetworkProxyP14QAuthenticator": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_get_17QTcpServerPrivate18pendingConnections": [
+      "address", "address"
+    ],
+    "ritual_set_17QTcpServerPrivate18pendingConnections": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QTcpServerPrivate4port": ["unsigned short", "address"],
+    "ritual_set_17QTcpServerPrivate4port": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_17QTcpServerPrivate7address": ["address", "address"],
+    "ritual_set_17QTcpServerPrivate7address": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QTcpServerPrivate10socketType": ["int", "address"],
+    "ritual_set_17QTcpServerPrivate10socketType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QTcpServerPrivate5state": ["int", "address"],
+    "ritual_set_17QTcpServerPrivate5state": ["nothing", "address", "int"],
+    "ritual_get_17QTcpServerPrivate12socketEngine": ["address", "address"],
+    "ritual_set_17QTcpServerPrivate12socketEngine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QTcpServerPrivate17serverSocketError": ["int", "address"],
+    "ritual_set_17QTcpServerPrivate17serverSocketError": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QTcpServerPrivate23serverSocketErrorString": [
+      "text", "address"
+    ],
+    "ritual_set_17QTcpServerPrivate23serverSocketErrorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QTcpServerPrivate13listenBacklog": ["int", "address"],
+    "ritual_set_17QTcpServerPrivate13listenBacklog": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QTcpServerPrivate14maxConnections": ["int", "address"],
+    "ritual_set_17QTcpServerPrivate14maxConnections": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QTcpServerPrivate5proxy": ["address", "address"],
+    "ritual_set_17QTcpServerPrivate5proxy": ["nothing", "address", "address"]
   }
 }

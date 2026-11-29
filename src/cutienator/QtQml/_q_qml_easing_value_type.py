@@ -14,14 +14,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
-from ..QtCore import QEasingCurve
+from ..QtCore import QEasingCurve, QList
 from . import QQmlEasing
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
 
 
 class QQmlEasingValueType(QEasingCurve):
@@ -40,10 +38,10 @@ class QQmlEasingValueType(QEasingCurve):
   -----------
 
   Every function of Qt's QQmlEasingValueType that has a ritual and that
-  Python can call so far, 9 names in all: 'valueForProgress', 'type',
+  Python can call so far, 11 names in all: 'valueForProgress', 'type',
   'amplitude', 'overshoot', 'period', 'setType', 'setAmplitude',
-  'setOvershoot', 'setPeriod'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  'setOvershoot', 'setPeriod', 'setBezierCurve', 'bezierCurve'. It can be
+  made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,10 +50,6 @@ class QQmlEasingValueType(QEasingCurve):
     inner workings.
   - Qt's 'void QQmlEasingValueType::qt_qmlMarker_extended()': one of Qt's own
     inner workings.
-  - Qt's 'void QQmlEasingValueType::setBezierCurve(const QList<qreal> &a0)':
-    names 'QList<qreal>', which has no cute class yet.
-  - Qt's 'QList<qreal> QQmlEasingValueType::bezierCurve() const': gives a
-    type Python has no way to take yet.
   - Qt's 'QQmlEasingValueType::~QQmlEasingValueType()': the destructor:
     Python removes its C++ QQmlEasingValueType by it, and has no other use
     for it.
@@ -63,7 +57,7 @@ class QQmlEasingValueType(QEasingCurve):
   What has no ritual
   ------------------
 
-  3 of the 20 functions Qt declares: 3 not a gap.
+  3 of the 21 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -77,9 +71,6 @@ class QQmlEasingValueType(QEasingCurve):
     is as in C++.
   - A function giving a QQmlEasingValueType back gives a copy the ritual made
     for Python, in a new cute QQmlEasingValueType.
-  - Each name of Qt's QQmlEasingValueType that has no cute function yet,
-    'bezierCurve', 'setBezierCurve', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -163,6 +154,25 @@ class QQmlEasingValueType(QEasingCurve):
     #  qreal QQmlEasingValueType::period() const
     return self.uglySide.call('ritual_ZNK19QQmlEasingValueType6periodEv')
 
+  def bezierCurve(self) -> QList[float]:
+    """
+    Calls Qt's 'QList<qreal> QQmlEasingValueType::bezierCurve() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmleasingvaluetype.html#bezierCurve
+
+    Returns
+    -------
+
+    QList[float]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<qreal> QQmlEasingValueType::bezierCurve() const
+    address = self.uglySide.call(
+        'ritual_ZNK19QQmlEasingValueType11bezierCurveEv',
+    )
+    return QList[float]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -240,6 +250,29 @@ class QQmlEasingValueType(QEasingCurve):
     #  void QQmlEasingValueType::setPeriod(qreal a0)
     self.uglySide.call('ritual_ZN19QQmlEasingValueType9setPeriodEd', period)
 
+  @overload(QList[float])
+  def setBezierCurve(self, customCurveVariant: QList[float]) -> None:
+    """
+    Calls Qt's 'void QQmlEasingValueType::setBezierCurve(const QList<qreal>
+    &a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmleasingvaluetype.html#setBezierCurve
+
+    Parameters
+    ----------
+
+    customCurveVariant : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QQmlEasingValueType::setBezierCurve(const QList<qreal> &a0)
+    self.uglySide.call(
+        'ritual_ZN19QQmlEasingValueType14setBezierCurveERK5QListIdE',
+        self._valueOf(customCurveVariant),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -247,6 +280,18 @@ class QQmlEasingValueType(QEasingCurve):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlEasingValueType:
+    """
+    Gives a new QQmlEasingValueType made by Qt's copy constructor: a C++
+    QQmlEasingValueType of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlEasingValueType(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlEasingValueType:
+    """As '__copy__': C++ copies a QQmlEasingValueType whole."""
+    return QQmlEasingValueType(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -286,6 +331,29 @@ class QQmlEasingValueType(QEasingCurve):
     #  QQmlEasingValueType::QQmlEasingValueType(QQmlEasing::Type type)
     self._noteCreation(QQmlEasingValueType, lambda: Rituals.call(
         'ritual_ZN19QQmlEasingValueTypeC1EN10QQmlEasing4TypeE', type.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlEasingValueType) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlEasingValueType::QQmlEasingValueType(const QQmlEasingValueType
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmleasingvaluetype.html#QQmlEasingValueType
+
+    Parameters
+    ----------
+
+    other : QQmlEasingValueType
+      Passed on as a value: Qt reads the C++ QQmlEasingValueType, which stays
+      Python's own.
+    """
+    #  QQmlEasingValueType::QQmlEasingValueType(const QQmlEasingValueType
+    #      &other)
+    self._noteCreation(QQmlEasingValueType, lambda: Rituals.call(
+        'ritual_ZN19QQmlEasingValueTypeC1ERKS_', self._valueOf(other),
     ))
 
   @overload(QEasingCurve)
@@ -349,25 +417,3 @@ class QQmlEasingValueType(QEasingCurve):
     return self.uglySide.call(
         'ritual_ZN19QQmlEasingValueType16valueForProgressEd', progress,
     )
-
-  @staticmethod
-  def bezierCurve(*__, **_) -> Never:
-    """
-    Qt's 'QList<qreal> QQmlEasingValueType::bezierCurve() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlEasingValueType.bezierCurve' has no cute function yet. Qt's "
-        "'QList<qreal> QQmlEasingValueType::bezierCurve() const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def setBezierCurve(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlEasingValueType::setBezierCurve(const QList<qreal> &a0)':
-    names 'QList<qreal>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlEasingValueType.setBezierCurve' has no cute function yet. "
-        "Qt's 'void QQmlEasingValueType::setBezierCurve(const QList<qreal> "
-        "&a0)': names 'QList<qreal>', which has no cute class yet.")

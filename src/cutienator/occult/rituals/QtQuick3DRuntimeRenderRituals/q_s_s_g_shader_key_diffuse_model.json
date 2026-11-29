@@ -18,6 +18,7 @@
     "ritual_ZN25QSSGShaderKeyDiffuseModel10fromStringERK10QByteArray11QSSGDataRefIjE": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_ZN25QSSGShaderKeyDiffuseModelD1Ev": ["nothing", "address"]
+    "ritual_ZN25QSSGShaderKeyDiffuseModelD1Ev": ["nothing", "address"],
+    "ritual_ZN25QSSGShaderKeyDiffuseModelC1ERKS_": ["address", "address"]
   }
 }

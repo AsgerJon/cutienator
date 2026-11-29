@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -42,7 +43,7 @@ class QSSGShaderKeyShadowSoftness(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QSSGShaderKeyShadowSoftness yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -123,6 +124,18 @@ class QSSGShaderKeyShadowSoftness(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGShaderKeyShadowSoftness:
+    """
+    Gives a new QSSGShaderKeyShadowSoftness made by Qt's copy constructor: a
+    C++ QSSGShaderKeyShadowSoftness of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QSSGShaderKeyShadowSoftness(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGShaderKeyShadowSoftness:
+    """As '__copy__': C++ copies a QSSGShaderKeyShadowSoftness whole."""
+    return QSSGShaderKeyShadowSoftness(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -149,6 +162,30 @@ class QSSGShaderKeyShadowSoftness(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGShaderKeyShadowSoftness, lambda: Rituals.call(
         'ritual_ZN27QSSGShaderKeyShadowSoftnessC1EPKc',
         self._bytesOf(inName),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGShaderKeyShadowSoftness) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGShaderKeyShadowSoftness::QSSGShaderKeyShadowSoftness(const
+    QSSGShaderKeyShadowSoftness &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshaderkeyshadowsoftness.html
+
+    Parameters
+    ----------
+
+    other : QSSGShaderKeyShadowSoftness
+      Passed on as a value: Qt reads the C++ QSSGShaderKeyShadowSoftness,
+      which stays Python's own.
+    """
+    #  QSSGShaderKeyShadowSoftness::QSSGShaderKeyShadowSoftness(const
+    #      QSSGShaderKeyShadowSoftness &other)
+    self._noteCreation(QSSGShaderKeyShadowSoftness, lambda: Rituals.call(
+        'ritual_ZN27QSSGShaderKeyShadowSoftnessC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

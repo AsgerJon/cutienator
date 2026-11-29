@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 from ..QtWidgets import QGraphicsItem
 from . import HorizontalAxis
 
@@ -51,9 +53,11 @@ class ChartLogValueAxisX(HorizontalAxis):
   -----------
 
   Every function of Qt's ChartLogValueAxisX that has a ritual and that Python
-  can call so far, 6 names in all: 'metaObject', 'tr', 'sizeHint',
-  'updateGeometry', 'handleBaseChanged', 'handleLabelFormatChanged'. It can
-  be made from Python, in 1 way; see '__init__'.
+  can call so far, 7 names in all: 'metaObject', 'tr', 'sizeHint',
+  'calculateLayout', 'updateGeometry', 'handleBaseChanged',
+  'handleLabelFormatChanged'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's ChartLogValueAxisX that Python can
+  read are attributes, 1 in all: 'm_axis'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,8 +68,6 @@ class ChartLogValueAxisX(HorizontalAxis):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'ChartLogValueAxisX::~ChartLogValueAxisX()': the destructor: Python
     never removes a C++ ChartLogValueAxisX.
-  - Qt's 'QList<qreal> ChartLogValueAxisX::calculateLayout() const': gives a
-    type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -153,12 +155,28 @@ class ChartLogValueAxisX(HorizontalAxis):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ChartLogValueAxisX, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_axis = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_axis.GET
+  def _getM_axis(self) -> Optional[QLogValueAxis]:
+    """
+    Reads Qt's data member 'QLogValueAxis * ChartLogValueAxisX::m_axis'.
+    """
+    #  reads the data member QLogValueAxis * ChartLogValueAxisX::m_axis
+    address = self.uglySide.call('ritual_get_18ChartLogValueAxisX6m_axis')
+    from . import QLogValueAxis
+    return QLogValueAxis._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -218,9 +236,42 @@ class ChartLogValueAxisX(HorizontalAxis):
     from ..QtCore import QSizeF
     return QSizeF._cuteOwning(address)
 
+  def calculateLayout(self) -> QList[float]:
+    """
+    Calls Qt's 'QList<qreal> ChartLogValueAxisX::calculateLayout() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/chartlogvalueaxisx.html#calculateLayout
+
+    Returns
+    -------
+
+    QList[float]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<qreal> ChartLogValueAxisX::calculateLayout() const
+    address = self.uglySide.call(
+        'ritual_ZNK18ChartLogValueAxisX15calculateLayoutEv',
+    )
+    return QList[float]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_axis.SET
+  def _setM_axis(self, value: QLogValueAxis) -> None:
+    """
+    Writes Qt's data member 'QLogValueAxis * ChartLogValueAxisX::m_axis'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QLogValueAxis
+    if not isinstance(value, (QLogValueAxis, NoneType)):
+      raise TypeException('m_axis', value, QLogValueAxis, NoneType)
+    #  writes the data member QLogValueAxis * ChartLogValueAxisX::m_axis
+    self.uglySide.call(
+        'ritual_set_18ChartLogValueAxisX6m_axis', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

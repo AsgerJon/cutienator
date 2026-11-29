@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -32,8 +36,8 @@ class CommonUtils(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's CommonUtils yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's CommonUtils yet. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,7 +48,7 @@ class CommonUtils(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 2 functions Qt declares: 1 Qt's library has no name for it, and
+  1 of the 4 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -104,9 +108,53 @@ class CommonUtils(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> CommonUtils:
+    """
+    Gives a new CommonUtils made by Qt's copy constructor: a C++ CommonUtils
+    of its own, which Python owns, holding what this one holds.
+    """
+    return CommonUtils(self)
+
+  def __deepcopy__(self, memo: dict) -> CommonUtils:
+    """As '__copy__': C++ copies a CommonUtils whole."""
+    return CommonUtils(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'CommonUtils::CommonUtils()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/commonutils.html#CommonUtils
+    """
+    #  CommonUtils::CommonUtils()
+    self._noteCreation(CommonUtils, lambda: Rituals.call(
+        'ritual_ZN11CommonUtilsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: CommonUtils) -> None:
+    """
+    Notes what was given, for Qt's 'CommonUtils::CommonUtils(const
+    CommonUtils &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/commonutils.html#CommonUtils
+
+    Parameters
+    ----------
+
+    other : CommonUtils
+      Passed on as a value: Qt reads the C++ CommonUtils, which stays
+      Python's own.
+    """
+    #  CommonUtils::CommonUtils(const CommonUtils &other)
+    self._noteCreation(CommonUtils, lambda: Rituals.call(
+        'ritual_ZN11CommonUtilsC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

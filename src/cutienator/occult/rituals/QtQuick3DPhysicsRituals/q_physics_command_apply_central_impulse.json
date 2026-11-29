@@ -10,6 +10,12 @@
     ],
     "ritual_ZN34QPhysicsCommandApplyCentralImpulse7executeERK17QDynamicRigidBodyRN5physx11PxRigidBodyE": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_34QPhysicsCommandApplyCentralImpulse7impulse": [
+      "address", "address"
+    ],
+    "ritual_set_34QPhysicsCommandApplyCentralImpulse7impulse": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -22,6 +22,228 @@
     ],
     "ritual_take_Qt3DExtras_QAbstractCameraControllerPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate8m_camera": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate8m_camera": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate23m_leftMouseButtonAction": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate23m_leftMouseButtonAction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate25m_middleMouseButtonAction": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate25m_middleMouseButtonAction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate24m_rightMouseButtonAction": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate24m_rightMouseButtonAction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate17m_altButtonAction": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate17m_altButtonAction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate19m_shiftButtonAction": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate19m_shiftButtonAction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate20m_escapeButtonAction": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate20m_escapeButtonAction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate8m_rxAxis": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate8m_rxAxis": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate8m_ryAxis": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate8m_ryAxis": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate8m_txAxis": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate8m_txAxis": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate8m_tyAxis": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate8m_tyAxis": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate8m_tzAxis": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate8m_tzAxis": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate22m_leftMouseButtonInput": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate22m_leftMouseButtonInput": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate24m_middleMouseButtonInput": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate24m_middleMouseButtonInput": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate23m_rightMouseButtonInput": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate23m_rightMouseButtonInput": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate16m_altButtonInput": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate16m_altButtonInput": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate18m_shiftButtonInput": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate18m_shiftButtonInput": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate19m_escapeButtonInput": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate19m_escapeButtonInput": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate14m_mouseRxInput": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate14m_mouseRxInput": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate14m_mouseRyInput": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate14m_mouseRyInput": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate15m_mouseTzXInput": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate15m_mouseTzXInput": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate15m_mouseTzYInput": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate15m_mouseTzYInput": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate20m_keyboardTxPosInput": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate20m_keyboardTxPosInput": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate20m_keyboardTyPosInput": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate20m_keyboardTyPosInput": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate20m_keyboardTzPosInput": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate20m_keyboardTzPosInput": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate20m_keyboardTxNegInput": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate20m_keyboardTxNegInput": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate20m_keyboardTyNegInput": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate20m_keyboardTyNegInput": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate20m_keyboardTzNegInput": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate20m_keyboardTzNegInput": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate16m_keyboardDevice": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate16m_keyboardDevice": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate13m_mouseDevice": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate13m_mouseDevice": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate15m_logicalDevice": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate15m_logicalDevice": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate13m_frameAction": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate13m_frameAction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate13m_linearSpeed": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate13m_linearSpeed": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate11m_lookSpeed": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate11m_lookSpeed": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate14m_acceleration": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate14m_acceleration": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate14m_deceleration": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate14m_deceleration": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DExtras32QAbstractCameraControllerPrivate9m_sceneUp": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QAbstractCameraControllerPrivate9m_sceneUp": [
+      "nothing", "address", "address"
     ]
   }
 }

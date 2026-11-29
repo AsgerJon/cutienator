@@ -268,3 +268,39 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST13StringLiteral18lastSourceLoca
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::StringLiteral::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QStringView QQmlJS::AST::StringLiteral::value
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS3AST13StringLiteral5value(
+    QQmlJS::AST::StringLiteral *self) {
+  return new QString(self->value.toString());
+}
+
+//  writes the data member QStringView QQmlJS::AST::StringLiteral::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST13StringLiteral5value(
+    QQmlJS::AST::StringLiteral *self,
+    const QString *value) {
+  self->value = QStringView(*value);
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::StringLiteral::literalToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST13StringLiteral12literalToken(
+    QQmlJS::AST::StringLiteral *self) {
+  return &self->literalToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::StringLiteral::literalToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST13StringLiteral12literalToken(
+    QQmlJS::AST::StringLiteral *self,
+    const QQmlJS::SourceLocation *value) {
+  self->literalToken = *value;
+}

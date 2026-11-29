@@ -164,6 +164,32 @@
     ],
     "ritual_drop_QDeclarativeGeoRouteQuery__QList_int": [
       "nothing", "address"
+    ],
+    "ritual_get_25QDeclarativeGeoRouteQuery8request_": ["address", "address"],
+    "ritual_set_25QDeclarativeGeoRouteQuery8request_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QDeclarativeGeoRouteQuery9complete_": ["bool", "address"],
+    "ritual_set_25QDeclarativeGeoRouteQuery9complete_": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QDeclarativeGeoRouteQuery31m_excludedAreaCoordinateChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_25QDeclarativeGeoRouteQuery31m_excludedAreaCoordinateChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QDeclarativeGeoRouteQuery18m_waypointsChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_25QDeclarativeGeoRouteQuery18m_waypointsChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QDeclarativeGeoRouteQuery11m_waypoints": [
+      "address", "address"
+    ],
+    "ritual_set_25QDeclarativeGeoRouteQuery11m_waypoints": [
+      "nothing", "address", "address"
     ]
   }
 }

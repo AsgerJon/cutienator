@@ -31,3 +31,144 @@ void ritual_ZN28QCRhiDistanceFieldGlyphCache11TextureInfoD1Ev(
     QCRhiDistanceFieldGlyphCache::TextureInfo *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qsize.h>
+#include <QtGui/QtGui>
+#include <QtGui/6.12.0/QtGui/private/qdistancefield_p.h>
+#include <QtCore/qlist.h>
+
+//  QCRhiDistanceFieldGlyphCache::TextureInfo::TextureInfo(const
+//      QCRhiDistanceFieldGlyphCache::TextureInfo &other)
+extern "C" Q_DECL_EXPORT
+QCRhiDistanceFieldGlyphCache::TextureInfo *ritual_ZN28QCRhiDistanceFieldGlyphCache11TextureInfoC1ERKS0_(
+    const QCRhiDistanceFieldGlyphCache::TextureInfo *other) {
+  return new QCRhiDistanceFieldGlyphCache::TextureInfo(*other);
+}
+
+//  reads the data member QRhiTexture *
+//      QCRhiDistanceFieldGlyphCache::TextureInfo::texture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_28QCRhiDistanceFieldGlyphCache11TextureInfo7texture(
+    QCRhiDistanceFieldGlyphCache::TextureInfo *self) {
+  return self->texture;
+}
+
+//  writes the data member QRhiTexture *
+//      QCRhiDistanceFieldGlyphCache::TextureInfo::texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache11TextureInfo7texture(
+    QCRhiDistanceFieldGlyphCache::TextureInfo *self,
+    QRhiTexture *value) {
+  self->texture = value;
+}
+
+//  reads the data member QSize
+//      QCRhiDistanceFieldGlyphCache::TextureInfo::size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_28QCRhiDistanceFieldGlyphCache11TextureInfo4size(
+    QCRhiDistanceFieldGlyphCache::TextureInfo *self) {
+  return &self->size;
+}
+
+//  writes the data member QSize
+//      QCRhiDistanceFieldGlyphCache::TextureInfo::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache11TextureInfo4size(
+    QCRhiDistanceFieldGlyphCache::TextureInfo *self,
+    const QSize *value) {
+  self->size = *value;
+}
+
+//  reads the data member QRect
+//      QCRhiDistanceFieldGlyphCache::TextureInfo::allocatedArea
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_28QCRhiDistanceFieldGlyphCache11TextureInfo13allocatedArea(
+    QCRhiDistanceFieldGlyphCache::TextureInfo *self) {
+  return &self->allocatedArea;
+}
+
+//  writes the data member QRect
+//      QCRhiDistanceFieldGlyphCache::TextureInfo::allocatedArea
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache11TextureInfo13allocatedArea(
+    QCRhiDistanceFieldGlyphCache::TextureInfo *self,
+    const QRect *value) {
+  self->allocatedArea = *value;
+}
+
+//  reads the data member QDistanceField
+//      QCRhiDistanceFieldGlyphCache::TextureInfo::image
+extern "C" Q_DECL_EXPORT
+QDistanceField *ritual_get_28QCRhiDistanceFieldGlyphCache11TextureInfo5image(
+    QCRhiDistanceFieldGlyphCache::TextureInfo *self) {
+  return &self->image;
+}
+
+//  writes the data member QDistanceField
+//      QCRhiDistanceFieldGlyphCache::TextureInfo::image
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache11TextureInfo5image(
+    QCRhiDistanceFieldGlyphCache::TextureInfo *self,
+    const QDistanceField *value) {
+  self->image = *value;
+}
+
+//  reads the data member int
+//      QCRhiDistanceFieldGlyphCache::TextureInfo::padding
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QCRhiDistanceFieldGlyphCache11TextureInfo7padding(
+    QCRhiDistanceFieldGlyphCache::TextureInfo *self) {
+  return self->padding;
+}
+
+//  writes the data member int
+//      QCRhiDistanceFieldGlyphCache::TextureInfo::padding
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache11TextureInfo7padding(
+    QCRhiDistanceFieldGlyphCache::TextureInfo *self,
+    int value) {
+  self->padding = value;
+}
+
+//  QList<QCRhiDistanceFieldGlyphCache::TextureInfo>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QCRhiDistanceFieldGlyphCache::TextureInfo> *ritual_list_make_QCRhiDistanceFieldGlyphCache__TextureInfo() {
+  return new QList<QCRhiDistanceFieldGlyphCache::TextureInfo>();
+}
+
+//  void QList<QCRhiDistanceFieldGlyphCache::TextureInfo>::append(const
+//      QCRhiDistanceFieldGlyphCache::TextureInfo &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QCRhiDistanceFieldGlyphCache__TextureInfo(
+    QList<QCRhiDistanceFieldGlyphCache::TextureInfo> *self,
+    const QCRhiDistanceFieldGlyphCache::TextureInfo *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QCRhiDistanceFieldGlyphCache::TextureInfo>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QCRhiDistanceFieldGlyphCache__TextureInfo(
+    const QList<QCRhiDistanceFieldGlyphCache::TextureInfo> *self) {
+  return self->size();
+}
+
+//  const QCRhiDistanceFieldGlyphCache::TextureInfo
+//      &QList<QCRhiDistanceFieldGlyphCache::TextureInfo>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QCRhiDistanceFieldGlyphCache::TextureInfo *ritual_list_at_QCRhiDistanceFieldGlyphCache__TextureInfo(
+    const QList<QCRhiDistanceFieldGlyphCache::TextureInfo> *self,
+    long long index) {
+  return new QCRhiDistanceFieldGlyphCache::TextureInfo(self->at(index));
+}
+
+//  QList<QCRhiDistanceFieldGlyphCache::TextureInfo>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QCRhiDistanceFieldGlyphCache__TextureInfo(
+    QList<QCRhiDistanceFieldGlyphCache::TextureInfo> *self) {
+  delete self;
+}

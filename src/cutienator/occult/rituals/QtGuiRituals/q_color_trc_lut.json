@@ -66,6 +66,12 @@
     ],
     "ritual_drop_QColorTrcLut__std_shared_ptr_QColorTrcLut": [
       "nothing", "address"
+    ],
+    "ritual_get_12QColorTrcLut19m_unclampedToLinear": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_12QColorTrcLut19m_unclampedToLinear": [
+      "nothing", "address", "unsigned short"
     ]
   }
 }

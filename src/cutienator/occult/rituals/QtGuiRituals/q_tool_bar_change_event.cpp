@@ -117,3 +117,25 @@ QToolBarChangeEvent *ritual_own_ZNK19QToolBarChangeEvent5cloneEv(
 }
 
 #endif  // !defined(QT_NO_TOOLBAR)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_TOOLBAR)
+
+//  reads the data member bool QToolBarChangeEvent::m_toggle
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QToolBarChangeEvent8m_toggle(QToolBarChangeEvent *self) {
+  return self->m_toggle;
+}
+
+//  writes the data member bool QToolBarChangeEvent::m_toggle
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QToolBarChangeEvent8m_toggle(
+    QToolBarChangeEvent *self,
+    bool value) {
+  self->m_toggle = value;
+}
+
+#endif  // !defined(QT_NO_TOOLBAR)

@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class ForeignWebEngineHistory(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class ForeignWebEngineHistory(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's ForeignWebEngineHistory yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's ForeignWebEngineHistory yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,7 +50,7 @@ class ForeignWebEngineHistory(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 6 functions Qt declares: 3 not a gap.
+  3 of the 8 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -103,9 +107,59 @@ class ForeignWebEngineHistory(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ForeignWebEngineHistory:
+    """
+    Gives a new ForeignWebEngineHistory made by Qt's copy constructor: a C++
+    ForeignWebEngineHistory of its own, which Python owns, holding what this
+    one holds.
+    """
+    return ForeignWebEngineHistory(self)
+
+  def __deepcopy__(self, memo: dict) -> ForeignWebEngineHistory:
+    """As '__copy__': C++ copies a ForeignWebEngineHistory whole."""
+    return ForeignWebEngineHistory(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'ForeignWebEngineHistory::ForeignWebEngineHistory()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/foreignwebenginehistory.html
+    """
+    #  ForeignWebEngineHistory::ForeignWebEngineHistory()
+    self._noteCreation(ForeignWebEngineHistory, lambda: Rituals.call(
+        'ritual_ZN23ForeignWebEngineHistoryC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ForeignWebEngineHistory) -> None:
+    """
+    Notes what was given, for Qt's
+    'ForeignWebEngineHistory::ForeignWebEngineHistory(const
+    ForeignWebEngineHistory &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/foreignwebenginehistory.html
+
+    Parameters
+    ----------
+
+    other : ForeignWebEngineHistory
+      Passed on as a value: Qt reads the C++ ForeignWebEngineHistory, which
+      stays Python's own.
+    """
+    #  ForeignWebEngineHistory::ForeignWebEngineHistory(const
+    #      ForeignWebEngineHistory &other)
+    self._noteCreation(ForeignWebEngineHistory, lambda: Rituals.call(
+        'ritual_ZN23ForeignWebEngineHistoryC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

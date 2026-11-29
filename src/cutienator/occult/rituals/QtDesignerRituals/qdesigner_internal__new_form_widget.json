@@ -94,6 +94,30 @@
     ],
     "ritual_ZN18qdesigner_internal13NewFormWidget8loadFromERK7QStringRK5QListIS1_ES3_RP15QTreeWidgetItem": [
       "nothing", "address", "text", "address", "text", "address"
+    ],
+    "ritual_get_18qdesigner_internal13NewFormWidget6m_core": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal13NewFormWidget6m_core": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal13NewFormWidget13m_currentItem": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal13NewFormWidget13m_currentItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal13NewFormWidget14m_acceptedItem": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal13NewFormWidget14m_acceptedItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal13NewFormWidget16m_deviceProfiles": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal13NewFormWidget16m_deviceProfiles": [
+      "nothing", "address", "address"
     ]
   }
 }

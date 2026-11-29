@@ -8,6 +8,11 @@
     "ritual_ZN16QStackTextEngineC1ERK7QStringRK5QFont": [
       "address", "text", "address"
     ],
-    "ritual_ZN16QStackTextEngineD1Ev": ["nothing", "address"]
+    "ritual_ZN16QStackTextEngineD1Ev": ["nothing", "address"],
+    "ritual_ZN16QStackTextEngineC1ERKS_": ["address", "address"],
+    "ritual_get_16QStackTextEngine11_layoutData": ["address", "address"],
+    "ritual_set_16QStackTextEngine11_layoutData": [
+      "nothing", "address", "address"
+    ]
   }
 }

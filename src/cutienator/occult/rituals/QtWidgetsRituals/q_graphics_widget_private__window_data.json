@@ -8,6 +8,51 @@
     "ritual_ZN22QGraphicsWidgetPrivate10WindowDataC1Ev": ["address"],
     "ritual_ZN22QGraphicsWidgetPrivate10WindowDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN22QGraphicsWidgetPrivate10WindowDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_22QGraphicsWidgetPrivate10WindowData11windowTitle": [
+      "text", "address"
+    ],
+    "ritual_set_22QGraphicsWidgetPrivate10WindowData11windowTitle": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QGraphicsWidgetPrivate10WindowData17hoveredSubControl": [
+      "int", "address"
+    ],
+    "ritual_set_22QGraphicsWidgetPrivate10WindowData17hoveredSubControl": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QGraphicsWidgetPrivate10WindowData14grabbedSection": [
+      "int", "address"
+    ],
+    "ritual_set_22QGraphicsWidgetPrivate10WindowData14grabbedSection": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QGraphicsWidgetPrivate10WindowData15buttonMouseOver": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QGraphicsWidgetPrivate10WindowData15buttonMouseOver": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QGraphicsWidgetPrivate10WindowData12buttonSunken": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QGraphicsWidgetPrivate10WindowData12buttonSunken": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QGraphicsWidgetPrivate10WindowData13startGeometry": [
+      "address", "address"
+    ],
+    "ritual_set_22QGraphicsWidgetPrivate10WindowData13startGeometry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QGraphicsWidgetPrivate10WindowData10buttonRect": [
+      "address", "address"
+    ],
+    "ritual_set_22QGraphicsWidgetPrivate10WindowData10buttonRect": [
+      "nothing", "address", "address"
     ]
   }
 }

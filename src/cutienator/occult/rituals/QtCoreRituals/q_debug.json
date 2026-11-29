@@ -131,6 +131,8 @@
     ],
     "ritual_ZlsIN2Qt15strong_orderingELb1EE6QDebugS2_T_": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_get_6QDebug6stream": ["address", "address"],
+    "ritual_set_6QDebug6stream": ["nothing", "address", "address"]
   }
 }

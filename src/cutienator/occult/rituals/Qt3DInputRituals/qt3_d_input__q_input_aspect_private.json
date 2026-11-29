@@ -13,6 +13,12 @@
     ],
     "ritual_take_Qt3DInput_QInputAspectPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_9Qt3DInput19QInputAspectPrivate6m_time": [
+      "long long", "address"
+    ],
+    "ritual_set_9Qt3DInput19QInputAspectPrivate6m_time": [
+      "nothing", "address", "long long"
     ]
   }
 }

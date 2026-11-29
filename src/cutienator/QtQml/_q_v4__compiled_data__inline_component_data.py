@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,7 +47,10 @@ class InlineComponentData(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QV4::CompiledData::InlineComponentData yet. It can be
-  made from Python, in 2 ways; see '__init__'.
+  made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QV4::CompiledData::InlineComponentData that Python can read are attributes,
+  3 in all: 'qmlType', 'objectIndex', 'nameIndex'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,6 +98,15 @@ class InlineComponentData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::CompiledData::InlineComponentData, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  qmlType = Field()
+  objectIndex = Field()
+  nameIndex = Field()
 
   #  Virtual Variables
 
@@ -99,9 +114,99 @@ class InlineComponentData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @qmlType.GET
+  def _getQmlType(self) -> QQmlType:
+    """
+    Reads Qt's data member 'QQmlType
+    QV4::CompiledData::InlineComponentData::qmlType' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QV4::CompiledData::InlineComponentData. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QQmlType
+    #      QV4::CompiledData::InlineComponentData::qmlType
+    address = self.uglySide.call(
+        'ritual_get_3QV412CompiledData19InlineComponentData7qmlType',
+    )
+    from . import QQmlType
+    return QQmlType._cuteInside(address, self)
+
+  @objectIndex.GET
+  def _getObjectIndex(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QV4::CompiledData::InlineComponentData::objectIndex'.
+    """
+    #  reads the data member int
+    #      QV4::CompiledData::InlineComponentData::objectIndex
+    return self.uglySide.call(
+        'ritual_get_3QV412CompiledData19InlineComponentData11objectIndex',
+    )
+
+  @nameIndex.GET
+  def _getNameIndex(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QV4::CompiledData::InlineComponentData::nameIndex'.
+    """
+    #  reads the data member int
+    #      QV4::CompiledData::InlineComponentData::nameIndex
+    return self.uglySide.call(
+        'ritual_get_3QV412CompiledData19InlineComponentData9nameIndex',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @qmlType.SET
+  def _setQmlType(self, value: QQmlType) -> None:
+    """
+    Writes Qt's data member 'QQmlType
+    QV4::CompiledData::InlineComponentData::qmlType'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQmlType
+    if not isinstance(value, QQmlType):
+      raise TypeException('qmlType', value, QQmlType)
+    #  writes the data member QQmlType
+    #      QV4::CompiledData::InlineComponentData::qmlType
+    self.uglySide.call(
+        'ritual_set_3QV412CompiledData19InlineComponentData7qmlType',
+        self._valueOf(value),
+    )
+
+  @objectIndex.SET
+  def _setObjectIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QV4::CompiledData::InlineComponentData::objectIndex'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('objectIndex', value, int)
+    #  writes the data member int
+    #      QV4::CompiledData::InlineComponentData::objectIndex
+    self.uglySide.call(
+        'ritual_set_3QV412CompiledData19InlineComponentData11objectIndex',
+        value,
+    )
+
+  @nameIndex.SET
+  def _setNameIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QV4::CompiledData::InlineComponentData::nameIndex'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('nameIndex', value, int)
+    #  writes the data member int
+    #      QV4::CompiledData::InlineComponentData::nameIndex
+    self.uglySide.call(
+        'ritual_set_3QV412CompiledData19InlineComponentData9nameIndex',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -110,6 +215,18 @@ class InlineComponentData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> InlineComponentData:
+    """
+    Gives a new QV4::CompiledData::InlineComponentData made by Qt's copy
+    constructor: a C++ QV4::CompiledData::InlineComponentData of its own,
+    which Python owns, holding what this one holds.
+    """
+    return InlineComponentData(self)
+
+  def __deepcopy__(self, memo: dict) -> InlineComponentData:
+    """As '__copy__': C++ copies a QV4::CompiledData::InlineComponentData whole."""
+    return InlineComponentData(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -164,6 +281,31 @@ class InlineComponentData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(InlineComponentData, lambda: Rituals.call(
         'ritual_ZN3QV412CompiledData19InlineComponentDataC1ERK8QQmlTypeii',
         self._valueOf(qmlType), objectIndex, nameIndex,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: InlineComponentData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::CompiledData::InlineComponentData::InlineComponentData(const
+    QV4::CompiledData::InlineComponentData &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-inlinecomponentdata.html
+
+    Parameters
+    ----------
+
+    other : InlineComponentData
+      Passed on as a value: Qt reads the C++
+      QV4::CompiledData::InlineComponentData, which stays Python's own.
+    """
+    #  QV4::CompiledData::InlineComponentData::InlineComponentData(const
+    #      QV4::CompiledData::InlineComponentData &other)
+    self._noteCreation(InlineComponentData, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData19InlineComponentDataC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -17,6 +17,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
+from ..QtCore import QList
 from ..QtGui import QAccessible, QAccessibleValueInterface
 from . import QAccessibleWidgetV2
 
@@ -48,10 +49,10 @@ class QAccessibleAbstractSlider(QAccessibleWidgetV2, QAccessibleValueInterface):
   -----------
 
   Every function of Qt's QAccessibleAbstractSlider that has a ritual and that
-  Python can call so far, 7 names in all: 'attributeValue', 'currentValue',
-  'setCurrentValue', 'maximumValue', 'minimumValue', 'minimumStepSize',
-  'abstractSlider'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  Python can call so far, 8 names in all: 'attributeKeys', 'attributeValue',
+  'currentValue', 'setCurrentValue', 'maximumValue', 'minimumValue',
+  'minimumStepSize', 'abstractSlider'. None can be made from Python: one
+  comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,9 +60,6 @@ class QAccessibleAbstractSlider(QAccessibleWidgetV2, QAccessibleValueInterface):
   - Qt's 'void
     *QAccessibleAbstractSlider::interface_cast(QAccessible::InterfaceType
     t)': gives 'void', which has no cute class yet.
-  - Qt's 'QList<QAccessible::Attribute>
-    QAccessibleAbstractSlider::attributeKeys() const': gives a type Python
-    has no way to take yet.
 
   What has no ritual
   ------------------
@@ -122,6 +120,27 @@ class QAccessibleAbstractSlider(QAccessibleWidgetV2, QAccessibleValueInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def attributeKeys(self) -> QList[QAccessible.Attribute]:
+    """
+    Calls Qt's 'QList<QAccessible::Attribute>
+    QAccessibleAbstractSlider::attributeKeys() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibleabstractslider.html#attributeKeys
+
+    Returns
+    -------
+
+    QList[QAccessible.Attribute]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QAccessible::Attribute>
+    #      QAccessibleAbstractSlider::attributeKeys() const
+    address = self.uglySide.call(
+        'ritual_ZNK25QAccessibleAbstractSlider13attributeKeysEv',
+    )
+    return QList[QAccessible.Attribute]._cuteOwning(address)
 
   @overload(QAccessible.Attribute)
   def attributeValue(self, key: QAccessible.Attribute) -> QVariant:

@@ -308,6 +308,17 @@ class QGraphsLine(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGraphsLine:
+    """
+    Gives a new QGraphsLine made by Qt's copy constructor: a C++ QGraphsLine
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QGraphsLine(self)
+
+  def __deepcopy__(self, memo: dict) -> QGraphsLine:
+    """As '__copy__': C++ copies a QGraphsLine whole."""
+    return QGraphsLine(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QGraphsLine) -> bool:
     """

@@ -5,6 +5,44 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN3QV411ArrayVTableD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV411ArrayVTableD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV411ArrayVTableC1ERKS0_": ["address", "address"],
+    "ritual_get_3QV411ArrayVTable6vTable": ["address", "address"],
+    "ritual_get_3QV411ArrayVTable4type": ["unsigned int", "address"],
+    "ritual_set_3QV411ArrayVTable4type": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV411ArrayVTable10reallocate": ["address", "address"],
+    "ritual_set_3QV411ArrayVTable10reallocate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV411ArrayVTable3get": ["address", "address"],
+    "ritual_set_3QV411ArrayVTable3get": ["nothing", "address", "address"],
+    "ritual_get_3QV411ArrayVTable3put": ["address", "address"],
+    "ritual_set_3QV411ArrayVTable3put": ["nothing", "address", "address"],
+    "ritual_get_3QV411ArrayVTable8putArray": ["address", "address"],
+    "ritual_set_3QV411ArrayVTable8putArray": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV411ArrayVTable3del": ["address", "address"],
+    "ritual_set_3QV411ArrayVTable3del": ["nothing", "address", "address"],
+    "ritual_get_3QV411ArrayVTable12setAttribute": ["address", "address"],
+    "ritual_set_3QV411ArrayVTable12setAttribute": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV411ArrayVTable10push_front": ["address", "address"],
+    "ritual_set_3QV411ArrayVTable10push_front": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV411ArrayVTable9pop_front": ["address", "address"],
+    "ritual_set_3QV411ArrayVTable9pop_front": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV411ArrayVTable8truncate": ["address", "address"],
+    "ritual_set_3QV411ArrayVTable8truncate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV411ArrayVTable6length": ["address", "address"],
+    "ritual_set_3QV411ArrayVTable6length": ["nothing", "address", "address"]
   }
 }

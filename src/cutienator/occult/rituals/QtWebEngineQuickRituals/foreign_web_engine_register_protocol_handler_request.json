@@ -10,6 +10,12 @@
     ],
     "ritual_ZN46ForeignWebEngineRegisterProtocolHandlerRequestD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN46ForeignWebEngineRegisterProtocolHandlerRequestC1Ev": [
+      "address"
+    ],
+    "ritual_ZN46ForeignWebEngineRegisterProtocolHandlerRequestC1ERKS_": [
+      "address", "address"
     ]
   }
 }

@@ -14,11 +14,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute, WAIT
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class CaseClause(CuteMixin, metaclass=MetaCute):
@@ -32,7 +39,9 @@ class CaseClause(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::CaseClause that has a ritual and that
   Python can call so far, 2 names in all: 'firstSourceLocation',
   'lastSourceLocation'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQmlJS::AST::CaseClause that Python can read are attributes, 3 in all:
+  'statements', 'caseToken', 'colonToken'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -42,6 +51,9 @@ class CaseClause(CuteMixin, metaclass=MetaCute):
     cute class yet.
   - Qt's 'void QQmlJS::AST::CaseClause::accept0(BaseVisitor *visitor)': names
     'QQmlJS::AST::BaseVisitor', which has no cute class yet.
+  - Qt's 'reads the data member ExpressionNode *
+    QQmlJS::AST::CaseClause::expression': gives
+    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
 
   What to expect
   --------------
@@ -81,12 +93,63 @@ class CaseClause(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::CaseClause, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  statements = Field()
+  caseToken = Field()
+  colonToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @statements.GET
+  def _getStatements(self) -> Optional[QQmlJS.AST.StatementList]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::StatementList *
+    QQmlJS::AST::CaseClause::statements'.
+    """
+    #  reads the data member StatementList *
+    #      QQmlJS::AST::CaseClause::statements
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST10CaseClause10statements',
+    )
+    return QQmlJS.AST.StatementList._cuteAt(address)
+
+  @caseToken.GET
+  def _getCaseToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::CaseClause::caseToken' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlJS::AST::CaseClause. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::CaseClause::caseToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST10CaseClause9caseToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @colonToken.GET
+  def _getColonToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::CaseClause::colonToken' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlJS::AST::CaseClause. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::CaseClause::colonToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST10CaseClause10colonToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -135,6 +198,54 @@ class CaseClause(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @statements.SET
+  def _setStatements(self, value: QQmlJS.AST.StatementList) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::StatementList *
+    QQmlJS::AST::CaseClause::statements'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.StatementList, NoneType)):
+      raise TypeException(
+          'statements', value, QQmlJS.AST.StatementList, NoneType)
+    #  writes the data member StatementList *
+    #      QQmlJS::AST::CaseClause::statements
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST10CaseClause10statements',
+        self._addressOf(value),
+    )
+
+  @caseToken.SET
+  def _setCaseToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::CaseClause::caseToken'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('caseToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::CaseClause::caseToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST10CaseClause9caseToken', self._valueOf(value),
+    )
+
+  @colonToken.SET
+  def _setColonToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::CaseClause::colonToken'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('colonToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::CaseClause::colonToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST10CaseClause10colonToken',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

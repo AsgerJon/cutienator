@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class ArgumentsObjectData(CuteMixin, metaclass=MetaCute):
@@ -31,9 +37,10 @@ class ArgumentsObjectData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::Heap::ArgumentsObjectData yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's QV4::Heap::ArgumentsObjectData yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QV4::Heap::ArgumentsObjectData that Python can read are attributes, 3 in
+  all: 'fullyCreated', 'argCount', 'mapped'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +85,14 @@ class ArgumentsObjectData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Heap::ArgumentsObjectData, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  fullyCreated = Field()
+  argCount = Field()
+  mapped = Field()
 
   #  Virtual Variables
 
@@ -85,9 +100,91 @@ class ArgumentsObjectData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @fullyCreated.GET
+  def _getFullyCreated(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QV4::Heap::ArgumentsObjectData::fullyCreated'.
+    """
+    #  reads the data member bool
+    #      QV4::Heap::ArgumentsObjectData::fullyCreated
+    return self._callAs(
+        'QV4::Heap::ArgumentsObjectData',
+        'ritual_get_3QV44Heap19ArgumentsObjectData12fullyCreated',
+    )
+
+  @argCount.GET
+  def _getArgCount(self) -> int:
+    """
+    Reads Qt's data member 'uint QV4::Heap::ArgumentsObjectData::argCount'.
+    """
+    #  reads the data member uint QV4::Heap::ArgumentsObjectData::argCount
+    return self._callAs(
+        'QV4::Heap::ArgumentsObjectData',
+        'ritual_get_3QV44Heap19ArgumentsObjectData8argCount',
+    )
+
+  @mapped.GET
+  def _getMapped(self) -> int:
+    """
+    Reads Qt's data member 'quint64 QV4::Heap::ArgumentsObjectData::mapped'.
+    """
+    #  reads the data member quint64 QV4::Heap::ArgumentsObjectData::mapped
+    return self._callAs(
+        'QV4::Heap::ArgumentsObjectData',
+        'ritual_get_3QV44Heap19ArgumentsObjectData6mapped',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @fullyCreated.SET
+  def _setFullyCreated(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QV4::Heap::ArgumentsObjectData::fullyCreated'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('fullyCreated', value, bool)
+    #  writes the data member bool
+    #      QV4::Heap::ArgumentsObjectData::fullyCreated
+    self._callAs(
+        'QV4::Heap::ArgumentsObjectData',
+        'ritual_set_3QV44Heap19ArgumentsObjectData12fullyCreated',
+        value,
+    )
+
+  @argCount.SET
+  def _setArgCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QV4::Heap::ArgumentsObjectData::argCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('argCount', value, int)
+    #  writes the data member uint QV4::Heap::ArgumentsObjectData::argCount
+    self._callAs(
+        'QV4::Heap::ArgumentsObjectData',
+        'ritual_set_3QV44Heap19ArgumentsObjectData8argCount',
+        value,
+    )
+
+  @mapped.SET
+  def _setMapped(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64 QV4::Heap::ArgumentsObjectData::mapped'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('mapped', value, int)
+    #  writes the data member quint64 QV4::Heap::ArgumentsObjectData::mapped
+    self._callAs(
+        'QV4::Heap::ArgumentsObjectData',
+        'ritual_set_3QV44Heap19ArgumentsObjectData6mapped',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,9 +194,61 @@ class ArgumentsObjectData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ArgumentsObjectData:
+    """
+    Gives a new QV4::Heap::ArgumentsObjectData made by Qt's copy constructor:
+    a C++ QV4::Heap::ArgumentsObjectData of its own, which Python owns,
+    holding what this one holds.
+    """
+    return ArgumentsObjectData(self)
+
+  def __deepcopy__(self, memo: dict) -> ArgumentsObjectData:
+    """As '__copy__': C++ copies a QV4::Heap::ArgumentsObjectData whole."""
+    return ArgumentsObjectData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::ArgumentsObjectData::ArgumentsObjectData()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-argumentsobjectdata.html
+    """
+    #  QV4::Heap::ArgumentsObjectData::ArgumentsObjectData()
+    self._noteCreation(ArgumentsObjectData, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap19ArgumentsObjectDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ArgumentsObjectData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::ArgumentsObjectData::ArgumentsObjectData(const
+    QV4::Heap::ArgumentsObjectData &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-argumentsobjectdata.html
+
+    Parameters
+    ----------
+
+    other : ArgumentsObjectData
+      Passed on as a value: Qt reads the C++ QV4::Heap::ArgumentsObjectData,
+      which stays Python's own.
+    """
+    #  QV4::Heap::ArgumentsObjectData::ArgumentsObjectData(const
+    #      QV4::Heap::ArgumentsObjectData &other)
+    self._noteCreation(ArgumentsObjectData, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap19ArgumentsObjectDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::ArgumentsObjectData'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

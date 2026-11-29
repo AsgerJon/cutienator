@@ -210,3 +210,30 @@ void ritual_ZN27QHttpServerResponderPrivate6cancelEv(
     QHttpServerResponderPrivate *self) {
   self->cancel();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QHttpServerResponderPrivate::QHttpServerResponderPrivate(const
+//      QHttpServerResponderPrivate &other)
+extern "C" Q_DECL_EXPORT
+QHttpServerResponderPrivate *ritual_ZN27QHttpServerResponderPrivateC1ERKS_(
+    const QHttpServerResponderPrivate *other) {
+  return new QHttpServerResponderPrivate(*other);
+}
+
+//  reads the data member quint32 QHttpServerResponderPrivate::m_streamId
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_27QHttpServerResponderPrivate10m_streamId(
+    QHttpServerResponderPrivate *self) {
+  return self->m_streamId;
+}
+
+//  writes the data member quint32 QHttpServerResponderPrivate::m_streamId
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QHttpServerResponderPrivate10m_streamId(
+    QHttpServerResponderPrivate *self,
+    quint32 value) {
+  self->m_streamId = value;
+}

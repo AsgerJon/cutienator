@@ -514,3 +514,28 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZNK15QWidgetAnimator9animatingEv(const QWidgetAnimator *self) {
   return self->animating();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(mainwindow)
+//  reads the data member QMainWindowLayout *
+//      QWidgetAnimator::m_mainWindowLayout
+extern "C" Q_DECL_EXPORT
+QMainWindowLayout *ritual_get_15QWidgetAnimator18m_mainWindowLayout(
+    QWidgetAnimator *self) {
+  return self->m_mainWindowLayout;
+}
+#endif  // QT_CONFIG(mainwindow)
+
+#if QT_CONFIG(mainwindow)
+//  writes the data member QMainWindowLayout *
+//      QWidgetAnimator::m_mainWindowLayout
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QWidgetAnimator18m_mainWindowLayout(
+    QWidgetAnimator *self,
+    QMainWindowLayout *value) {
+  self->m_mainWindowLayout = value;
+}
+#endif  // QT_CONFIG(mainwindow)

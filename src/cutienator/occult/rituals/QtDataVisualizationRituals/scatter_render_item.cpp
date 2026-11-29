@@ -115,3 +115,73 @@ void ritual_ZN17ScatterRenderItem10setVisibleEb(
     bool visible) {
   self->setVisible(visible);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QVector3D ScatterRenderItem::m_position
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_17ScatterRenderItem10m_position(
+    ScatterRenderItem *self) {
+  return &self->m_position;
+}
+
+//  writes the data member QVector3D ScatterRenderItem::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_17ScatterRenderItem10m_position(
+    ScatterRenderItem *self,
+    const QVector3D *value) {
+  self->m_position = *value;
+}
+
+//  reads the data member bool ScatterRenderItem::m_visible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17ScatterRenderItem9m_visible(ScatterRenderItem *self) {
+  return self->m_visible;
+}
+
+//  writes the data member bool ScatterRenderItem::m_visible
+extern "C" Q_DECL_EXPORT
+void ritual_set_17ScatterRenderItem9m_visible(
+    ScatterRenderItem *self,
+    bool value) {
+  self->m_visible = value;
+}
+
+//  QList<ScatterRenderItem>::QList()
+extern "C" Q_DECL_EXPORT
+QList<ScatterRenderItem> *ritual_list_make_ScatterRenderItem() {
+  return new QList<ScatterRenderItem>();
+}
+
+//  void QList<ScatterRenderItem>::append(const ScatterRenderItem &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_ScatterRenderItem(
+    QList<ScatterRenderItem> *self,
+    const ScatterRenderItem *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<ScatterRenderItem>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_ScatterRenderItem(
+    const QList<ScatterRenderItem> *self) {
+  return self->size();
+}
+
+//  const ScatterRenderItem &QList<ScatterRenderItem>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+ScatterRenderItem *ritual_list_at_ScatterRenderItem(
+    const QList<ScatterRenderItem> *self,
+    long long index) {
+  return new ScatterRenderItem(self->at(index));
+}
+
+//  QList<ScatterRenderItem>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_ScatterRenderItem(QList<ScatterRenderItem> *self) {
+  delete self;
+}

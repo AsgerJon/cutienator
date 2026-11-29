@@ -24,6 +24,18 @@
     "ritual_ZN9DomLocale19setAttributeCountryERK7QString": [
       "nothing", "address", "text"
     ],
-    "ritual_ZN9DomLocale21clearAttributeCountryEv": ["nothing", "address"]
+    "ritual_ZN9DomLocale21clearAttributeCountryEv": ["nothing", "address"],
+    "ritual_get_9DomLocale15m_attr_language": ["text", "address"],
+    "ritual_set_9DomLocale15m_attr_language": ["nothing", "address", "text"],
+    "ritual_get_9DomLocale19m_has_attr_language": ["bool", "address"],
+    "ritual_set_9DomLocale19m_has_attr_language": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9DomLocale14m_attr_country": ["text", "address"],
+    "ritual_set_9DomLocale14m_attr_country": ["nothing", "address", "text"],
+    "ritual_get_9DomLocale18m_has_attr_country": ["bool", "address"],
+    "ritual_set_9DomLocale18m_has_attr_country": [
+      "nothing", "address", "bool"
+    ]
   }
 }

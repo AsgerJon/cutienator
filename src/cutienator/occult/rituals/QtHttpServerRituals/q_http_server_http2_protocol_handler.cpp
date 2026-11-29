@@ -631,3 +631,135 @@ QHttp2Stream *ritual_ZNK31QHttpServerHttp2ProtocolHandler9getStreamEj(
 #endif  // QT_CONFIG(ssl)
 #endif  // QT_CONFIG(http)
 #endif  // QT_CONFIG(http) && QT_CONFIG(ssl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http) && QT_CONFIG(ssl)
+#if QT_CONFIG(http)
+#if QT_CONFIG(ssl)
+#include <QtCore/qelapsedtimer.h>
+
+//  reads the data member QAbstractHttpServer *
+//      QHttpServerHttp2ProtocolHandler::m_server
+extern "C" Q_DECL_EXPORT
+QAbstractHttpServer *ritual_get_31QHttpServerHttp2ProtocolHandler8m_server(
+    QHttpServerHttp2ProtocolHandler *self) {
+  return self->m_server;
+}
+
+//  writes the data member QAbstractHttpServer *
+//      QHttpServerHttp2ProtocolHandler::m_server
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QHttpServerHttp2ProtocolHandler8m_server(
+    QHttpServerHttp2ProtocolHandler *self,
+    QAbstractHttpServer *value) {
+  self->m_server = value;
+}
+
+//  reads the data member QIODevice *
+//      QHttpServerHttp2ProtocolHandler::m_socket
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_get_31QHttpServerHttp2ProtocolHandler8m_socket(
+    QHttpServerHttp2ProtocolHandler *self) {
+  return self->m_socket;
+}
+
+//  writes the data member QIODevice *
+//      QHttpServerHttp2ProtocolHandler::m_socket
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QHttpServerHttp2ProtocolHandler8m_socket(
+    QHttpServerHttp2ProtocolHandler *self,
+    QIODevice *value) {
+  self->m_socket = value;
+}
+
+//  reads the data member QTcpSocket *
+//      QHttpServerHttp2ProtocolHandler::m_tcpSocket
+extern "C" Q_DECL_EXPORT
+QTcpSocket *ritual_get_31QHttpServerHttp2ProtocolHandler11m_tcpSocket(
+    QHttpServerHttp2ProtocolHandler *self) {
+  return self->m_tcpSocket;
+}
+
+//  writes the data member QTcpSocket *
+//      QHttpServerHttp2ProtocolHandler::m_tcpSocket
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QHttpServerHttp2ProtocolHandler11m_tcpSocket(
+    QHttpServerHttp2ProtocolHandler *self,
+    QTcpSocket *value) {
+  self->m_tcpSocket = value;
+}
+
+//  reads the data member QHttpServerRequestFilter *
+//      QHttpServerHttp2ProtocolHandler::m_filter
+extern "C" Q_DECL_EXPORT
+QHttpServerRequestFilter *ritual_get_31QHttpServerHttp2ProtocolHandler8m_filter(
+    QHttpServerHttp2ProtocolHandler *self) {
+  return self->m_filter;
+}
+
+//  writes the data member QHttpServerRequestFilter *
+//      QHttpServerHttp2ProtocolHandler::m_filter
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QHttpServerHttp2ProtocolHandler8m_filter(
+    QHttpServerHttp2ProtocolHandler *self,
+    QHttpServerRequestFilter *value) {
+  self->m_filter = value;
+}
+
+//  reads the data member QHttp2Connection *
+//      QHttpServerHttp2ProtocolHandler::m_connection
+extern "C" Q_DECL_EXPORT
+QHttp2Connection *ritual_get_31QHttpServerHttp2ProtocolHandler12m_connection(
+    QHttpServerHttp2ProtocolHandler *self) {
+  return self->m_connection;
+}
+
+//  writes the data member QHttp2Connection *
+//      QHttpServerHttp2ProtocolHandler::m_connection
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QHttpServerHttp2ProtocolHandler12m_connection(
+    QHttpServerHttp2ProtocolHandler *self,
+    QHttp2Connection *value) {
+  self->m_connection = value;
+}
+
+//  reads the data member qint32
+//      QHttpServerHttp2ProtocolHandler::m_responderCounter
+extern "C" Q_DECL_EXPORT
+qint32 ritual_get_31QHttpServerHttp2ProtocolHandler18m_responderCounter(
+    QHttpServerHttp2ProtocolHandler *self) {
+  return self->m_responderCounter;
+}
+
+//  writes the data member qint32
+//      QHttpServerHttp2ProtocolHandler::m_responderCounter
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QHttpServerHttp2ProtocolHandler18m_responderCounter(
+    QHttpServerHttp2ProtocolHandler *self,
+    qint32 value) {
+  self->m_responderCounter = value;
+}
+
+//  reads the data member QElapsedTimer
+//      QHttpServerHttp2ProtocolHandler::lastActiveTimer
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_31QHttpServerHttp2ProtocolHandler15lastActiveTimer(
+    QHttpServerHttp2ProtocolHandler *self) {
+  return &self->lastActiveTimer;
+}
+
+//  writes the data member QElapsedTimer
+//      QHttpServerHttp2ProtocolHandler::lastActiveTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QHttpServerHttp2ProtocolHandler15lastActiveTimer(
+    QHttpServerHttp2ProtocolHandler *self,
+    const QElapsedTimer *value) {
+  self->lastActiveTimer = *value;
+}
+
+#endif  // QT_CONFIG(ssl)
+#endif  // QT_CONFIG(http)
+#endif  // QT_CONFIG(http) && QT_CONFIG(ssl)

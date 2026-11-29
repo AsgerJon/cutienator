@@ -5,5 +5,54 @@
     "Changes made here are lost."
   ],
   "sigils": {
+    "ritual_ZN28QQmlObjectCreatorSharedStateC1Ev": ["address"],
+    "ritual_get_28QQmlObjectCreatorSharedState20allJavaScriptObjects": [
+      "address", "address"
+    ],
+    "ritual_set_28QQmlObjectCreatorSharedState20allJavaScriptObjects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQmlObjectCreatorSharedState17componentAttached": [
+      "address", "address"
+    ],
+    "ritual_set_28QQmlObjectCreatorSharedState17componentAttached": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQmlObjectCreatorSharedState13finalizeHooks": [
+      "address", "address"
+    ],
+    "ritual_set_28QQmlObjectCreatorSharedState13finalizeHooks": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQmlObjectCreatorSharedState8profiler": [
+      "address", "address"
+    ],
+    "ritual_set_28QQmlObjectCreatorSharedState8profiler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQmlObjectCreatorSharedState13recursionNode": [
+      "address", "address"
+    ],
+    "ritual_set_28QQmlObjectCreatorSharedState13recursionNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQmlObjectCreatorSharedState18requiredProperties": [
+      "address", "address"
+    ],
+    "ritual_set_28QQmlObjectCreatorSharedState18requiredProperties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQmlObjectCreatorSharedState20allQPropertyBindings": [
+      "address", "address"
+    ],
+    "ritual_set_28QQmlObjectCreatorSharedState20allQPropertyBindings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQmlObjectCreatorSharedState29hadTopLevelRequiredProperties": [
+      "bool", "address"
+    ],
+    "ritual_set_28QQmlObjectCreatorSharedState29hadTopLevelRequiredProperties": [
+      "nothing", "address", "bool"
+    ]
   }
 }

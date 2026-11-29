@@ -9,14 +9,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+from ..QtCore import QList
 
 
 class QModbusDataUnit(CuteMixin, metaclass=MetaCute):
@@ -32,21 +33,16 @@ class QModbusDataUnit(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QModbusDataUnit that has a ritual and that Python
-  can call so far, 9 names in all: 'registerType', 'setRegisterType',
-  'startAddress', 'setStartAddress', 'valueCount', 'setValueCount',
-  'setValue', 'value', 'isValid'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  can call so far, 11 names in all: 'registerType', 'setRegisterType',
+  'startAddress', 'setStartAddress', 'values', 'setValues', 'valueCount',
+  'setValueCount', 'setValue', 'value', 'isValid'. It can be made from
+  Python, in 5 ways; see '__init__'. The data members of Qt's QModbusDataUnit
+  that Python can read are attributes, 4 in all: 'm_type', 'm_startAddress',
+  'm_values', 'm_valueCount'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QModbusDataUnit::QModbusDataUnit(RegisterType type, int
-    newStartAddress, const QList<quint16> &newValues)': names
-    'QList<quint16>', which has no cute class yet.
-  - Qt's 'QList<quint16> QModbusDataUnit::values() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'void QModbusDataUnit::setValues(const QList<quint16> &newValues)':
-    names 'QList<quint16>', which has no cute class yet.
   - Qt's 'QModbusDataUnit::~QModbusDataUnit()': the destructor: Python
     removes its C++ QModbusDataUnit by it, and has no other use for it.
 
@@ -62,9 +58,6 @@ class QModbusDataUnit(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QModbusDataUnit back gives a copy the ritual made for
     Python, in a new cute QModbusDataUnit.
-  - Each name of Qt's QModbusDataUnit that has no cute function yet,
-    'setValues', 'values', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QModbusDataUnit, each a class in here as in
@@ -104,12 +97,60 @@ class QModbusDataUnit(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QModbusDataUnit, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_type = Field()
+  m_startAddress = Field()
+  m_values = Field()
+  m_valueCount = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.GET
+  def _getM_type(self) -> RegisterType:
+    """
+    Reads Qt's data member 'QModbusDataUnit::RegisterType
+    QModbusDataUnit::m_type'.
+    """
+    #  reads the data member RegisterType QModbusDataUnit::m_type
+    return QModbusDataUnit.RegisterType(self.uglySide.call(
+        'ritual_get_15QModbusDataUnit6m_type',
+    ))
+
+  @m_startAddress.GET
+  def _getM_startAddress(self) -> int:
+    """
+    Reads Qt's data member 'int QModbusDataUnit::m_startAddress'.
+    """
+    #  reads the data member int QModbusDataUnit::m_startAddress
+    return self.uglySide.call('ritual_get_15QModbusDataUnit14m_startAddress')
+
+  @m_values.GET
+  def _getM_values(self) -> QList['quint16']:
+    """
+    Reads Qt's data member 'QList<quint16> QModbusDataUnit::m_values' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QModbusDataUnit. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<quint16> QModbusDataUnit::m_values
+    address = self.uglySide.call('ritual_get_15QModbusDataUnit8m_values')
+    return QList['quint16']._cuteInside(address, self)
+
+  @m_valueCount.GET
+  def _getM_valueCount(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QModbusDataUnit::m_valueCount'.
+    """
+    #  reads the data member qsizetype QModbusDataUnit::m_valueCount
+    return self.uglySide.call('ritual_get_15QModbusDataUnit12m_valueCount')
 
   def registerType(self) -> RegisterType:
     """
@@ -138,6 +179,22 @@ class QModbusDataUnit(CuteMixin, metaclass=MetaCute):
     """
     #  int QModbusDataUnit::startAddress() const
     return self.uglySide.call('ritual_ZNK15QModbusDataUnit12startAddressEv')
+
+  def values(self) -> QList['quint16']:
+    """
+    Calls Qt's 'QList<quint16> QModbusDataUnit::values() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmodbusdataunit.html#values
+
+    Returns
+    -------
+
+    QList['quint16']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<quint16> QModbusDataUnit::values() const
+    address = self.uglySide.call('ritual_ZNK15QModbusDataUnit6valuesEv')
+    return QList['quint16']._cuteOwning(address)
 
   def valueCount(self) -> int:
     """
@@ -177,6 +234,55 @@ class QModbusDataUnit(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_type.SET
+  def _setM_type(self, value: RegisterType) -> None:
+    """
+    Writes Qt's data member 'QModbusDataUnit::RegisterType
+    QModbusDataUnit::m_type'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QModbusDataUnit.RegisterType):
+      raise TypeException('m_type', value, QModbusDataUnit.RegisterType)
+    #  writes the data member RegisterType QModbusDataUnit::m_type
+    self.uglySide.call('ritual_set_15QModbusDataUnit6m_type', value.value)
+
+  @m_startAddress.SET
+  def _setM_startAddress(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QModbusDataUnit::m_startAddress'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_startAddress', value, int)
+    #  writes the data member int QModbusDataUnit::m_startAddress
+    self.uglySide.call('ritual_set_15QModbusDataUnit14m_startAddress', value)
+
+  @m_values.SET
+  def _setM_values(self, value: QList['quint16']) -> None:
+    """
+    Writes Qt's data member 'QList<quint16> QModbusDataUnit::m_values'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['quint16'](value)
+    if not isinstance(value, QList['quint16']):
+      raise TypeException('m_values', value, QList['quint16'])
+    #  writes the data member QList<quint16> QModbusDataUnit::m_values
+    self.uglySide.call(
+        'ritual_set_15QModbusDataUnit8m_values', self._valueOf(value),
+    )
+
+  @m_valueCount.SET
+  def _setM_valueCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QModbusDataUnit::m_valueCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_valueCount', value, int)
+    #  writes the data member qsizetype QModbusDataUnit::m_valueCount
+    self.uglySide.call('ritual_set_15QModbusDataUnit12m_valueCount', value)
+
   @overload(RegisterType)
   def setRegisterType(self, type: RegisterType) -> None:
     """
@@ -214,6 +320,28 @@ class QModbusDataUnit(CuteMixin, metaclass=MetaCute):
     #  void QModbusDataUnit::setStartAddress(int newAddress)
     self.uglySide.call(
         'ritual_ZN15QModbusDataUnit15setStartAddressEi', newAddress,
+    )
+
+  @overload(QList['quint16'])
+  def setValues(self, newValues: QList['quint16']) -> None:
+    """
+    Calls Qt's 'void QModbusDataUnit::setValues(const QList<quint16>
+    &newValues)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmodbusdataunit.html#setValues
+
+    Parameters
+    ----------
+
+    newValues : QList['quint16']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QModbusDataUnit::setValues(const QList<quint16> &newValues)
+    self.uglySide.call(
+        'ritual_ZN15QModbusDataUnit9setValuesERK5QListItE',
+        self._valueOf(newValues),
     )
 
   @overload(int)
@@ -263,6 +391,18 @@ class QModbusDataUnit(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QModbusDataUnit:
+    """
+    Gives a new QModbusDataUnit made by Qt's copy constructor: a C++
+    QModbusDataUnit of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QModbusDataUnit(self)
+
+  def __deepcopy__(self, memo: dict) -> QModbusDataUnit:
+    """As '__copy__': C++ copies a QModbusDataUnit whole."""
+    return QModbusDataUnit(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -337,6 +477,63 @@ class QModbusDataUnit(CuteMixin, metaclass=MetaCute):
         type.value, newStartAddress, newValueCount,
     ))
 
+  @overload(RegisterType, int, QList['quint16'])
+  def __init__(
+      self,
+      type: RegisterType,
+      newStartAddress: int,
+      newValues: QList['quint16'],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QModbusDataUnit::QModbusDataUnit(RegisterType type, int newStartAddress,
+    const QList<quint16> &newValues)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusdataunit.html#QModbusDataUnit
+
+    Parameters
+    ----------
+
+    type : RegisterType
+      Passed on as its number.
+
+    newStartAddress : int
+      Passed on as it is.
+
+    newValues : QList['quint16']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  QModbusDataUnit::QModbusDataUnit(RegisterType type, int
+    #      newStartAddress, const QList<quint16> &newValues)
+    self._noteCreation(QModbusDataUnit, lambda: Rituals.call(
+        'ritual_ZN15QModbusDataUnitC1ENS_12RegisterTypeEiRK5QListItE',
+        type.value, newStartAddress, self._valueOf(newValues),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QModbusDataUnit) -> None:
+    """
+    Notes what was given, for Qt's 'QModbusDataUnit::QModbusDataUnit(const
+    QModbusDataUnit &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusdataunit.html#QModbusDataUnit
+
+    Parameters
+    ----------
+
+    other : QModbusDataUnit
+      Passed on as a value: Qt reads the C++ QModbusDataUnit, which stays
+      Python's own.
+    """
+    #  QModbusDataUnit::QModbusDataUnit(const QModbusDataUnit &other)
+    self._noteCreation(QModbusDataUnit, lambda: Rituals.call(
+        'ritual_ZN15QModbusDataUnitC1ERKS_', self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -356,25 +553,3 @@ class QModbusDataUnit(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def setValues(*__, **_) -> Never:
-    """
-    Qt's 'void QModbusDataUnit::setValues(const QList<quint16> &newValues)':
-    names 'QList<quint16>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QModbusDataUnit.setValues' has no cute function yet. Qt's 'void "
-        "QModbusDataUnit::setValues(const QList<quint16> &newValues)': "
-        "names 'QList<quint16>', which has no cute class yet.")
-
-  @staticmethod
-  def values(*__, **_) -> Never:
-    """
-    Qt's 'QList<quint16> QModbusDataUnit::values() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QModbusDataUnit.values' has no cute function yet. Qt's "
-        "'QList<quint16> QModbusDataUnit::values() const': gives a type "
-        "Python has no way to take yet.")

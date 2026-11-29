@@ -30,6 +30,24 @@
     "ritual_ZN8Scroller10lowerSpeedER7QPointFd": [
       "nothing", "address", "address", "double"
     ],
-    "ritual_take_Scroller": ["bool", "address", "chars", "address"]
+    "ritual_take_Scroller": ["bool", "address", "chars", "address"],
+    "ritual_get_8Scroller11m_timeStamp": ["address", "address"],
+    "ritual_set_8Scroller11m_timeStamp": ["nothing", "address", "address"],
+    "ritual_get_8Scroller7m_speed": ["address", "address"],
+    "ritual_set_8Scroller7m_speed": ["nothing", "address", "address"],
+    "ritual_get_8Scroller10m_fraction": ["address", "address"],
+    "ritual_set_8Scroller10m_fraction": ["nothing", "address", "address"],
+    "ritual_get_8Scroller17m_timeTresholdMin": ["int", "address"],
+    "ritual_set_8Scroller17m_timeTresholdMin": ["nothing", "address", "int"],
+    "ritual_get_8Scroller17m_timeTresholdMax": ["int", "address"],
+    "ritual_set_8Scroller17m_timeTresholdMax": ["nothing", "address", "int"],
+    "ritual_get_8Scroller7m_state": ["int", "address"],
+    "ritual_set_8Scroller7m_state": ["nothing", "address", "int"],
+    "ritual_get_8Scroller10m_pressPos": ["address", "address"],
+    "ritual_set_8Scroller10m_pressPos": ["nothing", "address", "address"],
+    "ritual_get_8Scroller9m_lastPos": ["address", "address"],
+    "ritual_set_8Scroller9m_lastPos": ["nothing", "address", "address"],
+    "ritual_get_8Scroller10m_treshold": ["double", "address"],
+    "ritual_set_8Scroller10m_treshold": ["nothing", "address", "double"]
   }
 }

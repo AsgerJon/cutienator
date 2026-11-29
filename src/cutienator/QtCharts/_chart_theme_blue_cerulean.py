@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -36,7 +37,7 @@ class ChartThemeBlueCerulean(ChartTheme):
   -----------
 
   No function of Qt's ChartThemeBlueCerulean yet. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,6 +101,18 @@ class ChartThemeBlueCerulean(ChartTheme):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ChartThemeBlueCerulean:
+    """
+    Gives a new ChartThemeBlueCerulean made by Qt's copy constructor: a C++
+    ChartThemeBlueCerulean of its own, which Python owns, holding what this
+    one holds.
+    """
+    return ChartThemeBlueCerulean(self)
+
+  def __deepcopy__(self, memo: dict) -> ChartThemeBlueCerulean:
+    """As '__copy__': C++ copies a ChartThemeBlueCerulean whole."""
+    return ChartThemeBlueCerulean(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -117,6 +130,29 @@ class ChartThemeBlueCerulean(ChartTheme):
     #  ChartThemeBlueCerulean::ChartThemeBlueCerulean()
     self._noteCreation(ChartThemeBlueCerulean, lambda: Rituals.call(
         'ritual_ZN22ChartThemeBlueCeruleanC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ChartThemeBlueCerulean) -> None:
+    """
+    Notes what was given, for Qt's
+    'ChartThemeBlueCerulean::ChartThemeBlueCerulean(const
+    ChartThemeBlueCerulean &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/chartthemebluecerulean.html#ChartThemeBlueCerulean
+
+    Parameters
+    ----------
+
+    other : ChartThemeBlueCerulean
+      Passed on as a value: Qt reads the C++ ChartThemeBlueCerulean, which
+      stays Python's own.
+    """
+    #  ChartThemeBlueCerulean::ChartThemeBlueCerulean(const
+    #      ChartThemeBlueCerulean &other)
+    self._noteCreation(ChartThemeBlueCerulean, lambda: Rituals.call(
+        'ritual_ZN22ChartThemeBlueCeruleanC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

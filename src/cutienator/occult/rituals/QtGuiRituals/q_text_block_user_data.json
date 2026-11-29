@@ -4,6 +4,8 @@
     "QtGui/qtextobject.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN18QTextBlockUserDataD1Ev": ["nothing", "address"]
+    "ritual_ZN18QTextBlockUserDataD1Ev": ["nothing", "address"],
+    "ritual_ZN18QTextBlockUserDataC1Ev": ["address"],
+    "ritual_ZN18QTextBlockUserDataC1ERKS_": ["address", "address"]
   }
 }

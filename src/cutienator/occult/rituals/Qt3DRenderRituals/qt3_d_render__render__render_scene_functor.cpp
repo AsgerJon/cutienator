@@ -142,3 +142,49 @@ void ritual_own_ZNK10Qt3DRender6Render18RenderSceneFunctor7destroyEN8Qt3DCore7QN
     const Qt3DCore::QNodeId *id) {
   self->Qt3DRender::Render::RenderSceneFunctor::destroy(*id);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::Render::RenderSceneFunctor::RenderSceneFunctor(const
+//      Qt3DRender::Render::RenderSceneFunctor &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::RenderSceneFunctor *ritual_ZN10Qt3DRender6Render18RenderSceneFunctorC1ERKS1_(
+    const Qt3DRender::Render::RenderSceneFunctor *other) {
+  return new Qt3DRender::Render::RenderSceneFunctor(*other);
+}
+
+//  reads the data member SceneManager *
+//      Qt3DRender::Render::RenderSceneFunctor::m_sceneManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::SceneManager *ritual_get_10Qt3DRender6Render18RenderSceneFunctor14m_sceneManager(
+    Qt3DRender::Render::RenderSceneFunctor *self) {
+  return self->m_sceneManager;
+}
+
+//  writes the data member SceneManager *
+//      Qt3DRender::Render::RenderSceneFunctor::m_sceneManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render18RenderSceneFunctor14m_sceneManager(
+    Qt3DRender::Render::RenderSceneFunctor *self,
+    Qt3DRender::Render::SceneManager *value) {
+  self->m_sceneManager = value;
+}
+
+//  reads the data member AbstractRenderer *
+//      Qt3DRender::Render::RenderSceneFunctor::m_renderer
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::AbstractRenderer *ritual_get_10Qt3DRender6Render18RenderSceneFunctor10m_renderer(
+    Qt3DRender::Render::RenderSceneFunctor *self) {
+  return self->m_renderer;
+}
+
+//  writes the data member AbstractRenderer *
+//      Qt3DRender::Render::RenderSceneFunctor::m_renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render18RenderSceneFunctor10m_renderer(
+    Qt3DRender::Render::RenderSceneFunctor *self,
+    Qt3DRender::Render::AbstractRenderer *value) {
+  self->m_renderer = value;
+}

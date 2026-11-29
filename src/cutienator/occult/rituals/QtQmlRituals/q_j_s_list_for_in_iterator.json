@@ -9,6 +9,16 @@
     "ritual_ZN20QJSListForInIteratorD1Ev": ["nothing", "address"],
     "ritual_ZN20QJSListForInIterator4initI16QQmlListPropertyI7QObjectEPS2_EEvRK7QJSListIT_T0_E": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN20QJSListForInIteratorC1Ev": ["address"],
+    "ritual_ZN20QJSListForInIteratorC1ERKS_": ["address", "address"],
+    "ritual_get_20QJSListForInIterator7m_index": ["long long", "address"],
+    "ritual_set_20QJSListForInIterator7m_index": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_20QJSListForInIterator6m_size": ["long long", "address"],
+    "ritual_set_20QJSListForInIterator6m_size": [
+      "nothing", "address", "long long"
     ]
   }
 }

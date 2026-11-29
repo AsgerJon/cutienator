@@ -38,3 +38,37 @@ QV4::Heap::ExecutionContextData *ritual_cast_QV4_Heap_ExecutionContext_QV4_Heap_
     QV4::Heap::ExecutionContext *self) {
   return static_cast<QV4::Heap::ExecutionContextData *>(self);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member quint32 QV4::Heap::ExecutionContext::type
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_3QV44Heap16ExecutionContext4type(
+    QV4::Heap::ExecutionContext *self) {
+  return self->type;
+}
+
+//  writes the data member quint32 QV4::Heap::ExecutionContext::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap16ExecutionContext4type(
+    QV4::Heap::ExecutionContext *self,
+    quint32 value) {
+  self->type = value;
+}
+
+//  reads the data member quint32 QV4::Heap::ExecutionContext::nArgs
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_3QV44Heap16ExecutionContext5nArgs(
+    QV4::Heap::ExecutionContext *self) {
+  return self->nArgs;
+}
+
+//  writes the data member quint32 QV4::Heap::ExecutionContext::nArgs
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap16ExecutionContext5nArgs(
+    QV4::Heap::ExecutionContext *self,
+    quint32 value) {
+  self->nArgs = value;
+}

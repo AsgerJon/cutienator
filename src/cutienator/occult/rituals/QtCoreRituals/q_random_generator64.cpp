@@ -118,3 +118,14 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QRandomGenerator64D1Ev(QRandomGenerator64 *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRandomGenerator64::QRandomGenerator64(const QRandomGenerator64 &other)
+extern "C" Q_DECL_EXPORT
+QRandomGenerator64 *ritual_ZN18QRandomGenerator64C1ERKS_(
+    const QRandomGenerator64 *other) {
+  return new QRandomGenerator64(*other);
+}

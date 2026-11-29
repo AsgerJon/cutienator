@@ -613,3 +613,44 @@ bool ritual_own_ZNK20QModbusClientPrivate6isOpenEv(
     const QModbusClientPrivate *self) {
   return self->QModbusClientPrivate::isOpen();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QModbusClientPrivate::QModbusClientPrivate()
+extern "C" Q_DECL_EXPORT
+QModbusClientPrivate *ritual_ZN20QModbusClientPrivateC1Ev() {
+  return new CuteQModbusClientPrivate();
+}
+
+//  reads the data member int QModbusClientPrivate::m_numberOfRetries
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QModbusClientPrivate17m_numberOfRetries(
+    QModbusClientPrivate *self) {
+  return self->m_numberOfRetries;
+}
+
+//  writes the data member int QModbusClientPrivate::m_numberOfRetries
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QModbusClientPrivate17m_numberOfRetries(
+    QModbusClientPrivate *self,
+    int value) {
+  self->m_numberOfRetries = value;
+}
+
+//  reads the data member int QModbusClientPrivate::m_responseTimeoutDuration
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QModbusClientPrivate25m_responseTimeoutDuration(
+    QModbusClientPrivate *self) {
+  return self->m_responseTimeoutDuration;
+}
+
+//  writes the data member int
+//      QModbusClientPrivate::m_responseTimeoutDuration
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QModbusClientPrivate25m_responseTimeoutDuration(
+    QModbusClientPrivate *self,
+    int value) {
+  self->m_responseTimeoutDuration = value;
+}

@@ -122,3 +122,21 @@ void ritual_ZN24QQuickWindowRenderTargetD1Ev(
     QQuickWindowRenderTarget *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickWindowRenderTarget::QQuickWindowRenderTarget()
+extern "C" Q_DECL_EXPORT
+QQuickWindowRenderTarget *ritual_ZN24QQuickWindowRenderTargetC1Ev() {
+  return new QQuickWindowRenderTarget();
+}
+
+//  QQuickWindowRenderTarget::QQuickWindowRenderTarget(const
+//      QQuickWindowRenderTarget &other)
+extern "C" Q_DECL_EXPORT
+QQuickWindowRenderTarget *ritual_ZN24QQuickWindowRenderTargetC1ERKS_(
+    const QQuickWindowRenderTarget *other) {
+  return new QQuickWindowRenderTarget(*other);
+}

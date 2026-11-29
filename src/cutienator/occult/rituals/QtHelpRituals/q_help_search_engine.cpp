@@ -377,3 +377,35 @@ bool ritual_take_QHelpSearchEngine(
 }
 
 #endif  // QT_CONFIG(fullqthelp)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(fullqthelp)
+#include <QtCore/QList>
+#include <QtHelp/QHelpSearchEngine>
+
+//  reads the data member QHelpSearchEnginePrivate * QHelpSearchEngine::d
+extern "C" Q_DECL_EXPORT
+QHelpSearchEnginePrivate *ritual_get_17QHelpSearchEngine1d(
+    QHelpSearchEngine *self) {
+  return self->d;
+}
+
+//  writes the data member QHelpSearchEnginePrivate * QHelpSearchEngine::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHelpSearchEngine1d(
+    QHelpSearchEngine *self,
+    QHelpSearchEnginePrivate *value) {
+  self->d = value;
+}
+
+//  a QList<QHelpSearchEngine::SearchHit> a ritual of QHelpSearchEngine gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QHelpSearchEngine__QList_QHelpSearchEngine_SearchHit(
+    QList<QHelpSearchEngine::SearchHit> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(fullqthelp)

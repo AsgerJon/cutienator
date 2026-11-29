@@ -142,3 +142,17 @@ void ritual_ZN8QX11InfoD1Ev(QX11Info *self) {
 }
 
 #endif  // defined(Q_OS_UNIX) && (QT_CONFIG(xcb))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if defined(Q_OS_UNIX) && (QT_CONFIG(xcb))
+
+//  QX11Info::QX11Info(const QX11Info &other)
+extern "C" Q_DECL_EXPORT
+QX11Info *ritual_ZN8QX11InfoC1ERKS_(const QX11Info *other) {
+  return new QX11Info(*other);
+}
+
+#endif  // defined(Q_OS_UNIX) && (QT_CONFIG(xcb))

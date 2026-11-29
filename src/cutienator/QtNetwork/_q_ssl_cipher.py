@@ -223,6 +223,17 @@ class QSslCipher(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSslCipher:
+    """
+    Gives a new QSslCipher made by Qt's copy constructor: a C++ QSslCipher of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QSslCipher(self)
+
+  def __deepcopy__(self, memo: dict) -> QSslCipher:
+    """As '__copy__': C++ copies a QSslCipher whole."""
+    return QSslCipher(self)
+
   @overload(THIS)
   def __eq__(self, other: QSslCipher) -> bool:
     """

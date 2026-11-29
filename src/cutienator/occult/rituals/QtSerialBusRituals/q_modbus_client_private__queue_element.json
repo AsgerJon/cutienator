@@ -14,6 +14,45 @@
     ],
     "ritual_ZN20QModbusClientPrivate12QueueElementD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN20QModbusClientPrivate12QueueElementC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_20QModbusClientPrivate12QueueElement10requestPdu": [
+      "address", "address"
+    ],
+    "ritual_set_20QModbusClientPrivate12QueueElement10requestPdu": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QModbusClientPrivate12QueueElement4unit": [
+      "address", "address"
+    ],
+    "ritual_set_20QModbusClientPrivate12QueueElement4unit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QModbusClientPrivate12QueueElement15numberOfRetries": [
+      "int", "address"
+    ],
+    "ritual_set_20QModbusClientPrivate12QueueElement15numberOfRetries": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QModbusClientPrivate12QueueElement3adu": [
+      "address", "address"
+    ],
+    "ritual_set_20QModbusClientPrivate12QueueElement3adu": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QModbusClientPrivate12QueueElement12bytesWritten": [
+      "long long", "address"
+    ],
+    "ritual_set_20QModbusClientPrivate12QueueElement12bytesWritten": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_20QModbusClientPrivate12QueueElement9m_timerId": [
+      "int", "address"
+    ],
+    "ritual_set_20QModbusClientPrivate12QueueElement9m_timerId": [
+      "nothing", "address", "int"
     ]
   }
 }

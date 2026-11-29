@@ -76,6 +76,32 @@
     ],
     "ritual_ZN15QQmlTypePrivate7enumKeyILNS_5Enums7ScopingE1EEE7QStringRK14QQmlRefPointerIKS_EP14QQmlTypeLoaderiiPb": [
       "text", "address", "address", "int", "int", "address"
+    ],
+    "ritual_get_15QQmlTypePrivate5index": ["int", "address"],
+    "ritual_set_15QQmlTypePrivate5index": ["nothing", "address", "int"],
+    "ritual_get_15QQmlTypePrivate6module": ["address", "address"],
+    "ritual_set_15QQmlTypePrivate6module": ["nothing", "address", "address"],
+    "ritual_get_15QQmlTypePrivate4name": ["text", "address"],
+    "ritual_set_15QQmlTypePrivate4name": ["nothing", "address", "text"],
+    "ritual_get_15QQmlTypePrivate11elementName": ["text", "address"],
+    "ritual_set_15QQmlTypePrivate11elementName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_15QQmlTypePrivate6typeId": ["address", "address"],
+    "ritual_set_15QQmlTypePrivate6typeId": ["nothing", "address", "address"],
+    "ritual_get_15QQmlTypePrivate6listId": ["address", "address"],
+    "ritual_set_15QQmlTypePrivate6listId": ["nothing", "address", "address"],
+    "ritual_get_15QQmlTypePrivate7regType": ["int", "address"],
+    "ritual_set_15QQmlTypePrivate7regType": ["nothing", "address", "int"],
+    "ritual_get_15QQmlTypePrivate7version": ["address", "address"],
+    "ritual_set_15QQmlTypePrivate7version": ["nothing", "address", "address"],
+    "ritual_get_15QQmlTypePrivate8revision": ["address", "address"],
+    "ritual_set_15QQmlTypePrivate8revision": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQmlTypePrivate14baseMetaObject": ["address", "address"],
+    "ritual_set_15QQmlTypePrivate14baseMetaObject": [
+      "nothing", "address", "address"
     ]
   }
 }

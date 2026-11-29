@@ -28,6 +28,8 @@
     "ritual_ZN5QUtf8D1Ev": ["nothing", "address"],
     "ritual_ZN5QUtf816convertToUnicodeEPDs14QByteArrayView": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_ZN5QUtf8C1Ev": ["address"],
+    "ritual_ZN5QUtf8C1ERKS_": ["address", "address"]
   }
 }

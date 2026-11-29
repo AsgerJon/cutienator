@@ -17,3 +17,143 @@ extern "C" Q_DECL_EXPORT
 QQuickRectanglePrivate::ExtraData *ritual_ZN22QQuickRectanglePrivate9ExtraDataC1Ev() {
   return new QQuickRectanglePrivate::ExtraData();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal
+//      QQuickRectanglePrivate::ExtraData::topLeftRadius
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickRectanglePrivate9ExtraData13topLeftRadius(
+    QQuickRectanglePrivate::ExtraData *self) {
+  return self->topLeftRadius;
+}
+
+//  writes the data member qreal
+//      QQuickRectanglePrivate::ExtraData::topLeftRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickRectanglePrivate9ExtraData13topLeftRadius(
+    QQuickRectanglePrivate::ExtraData *self,
+    qreal value) {
+  self->topLeftRadius = value;
+}
+
+//  reads the data member qreal
+//      QQuickRectanglePrivate::ExtraData::topRightRadius
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickRectanglePrivate9ExtraData14topRightRadius(
+    QQuickRectanglePrivate::ExtraData *self) {
+  return self->topRightRadius;
+}
+
+//  writes the data member qreal
+//      QQuickRectanglePrivate::ExtraData::topRightRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickRectanglePrivate9ExtraData14topRightRadius(
+    QQuickRectanglePrivate::ExtraData *self,
+    qreal value) {
+  self->topRightRadius = value;
+}
+
+//  reads the data member qreal
+//      QQuickRectanglePrivate::ExtraData::bottomLeftRadius
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickRectanglePrivate9ExtraData16bottomLeftRadius(
+    QQuickRectanglePrivate::ExtraData *self) {
+  return self->bottomLeftRadius;
+}
+
+//  writes the data member qreal
+//      QQuickRectanglePrivate::ExtraData::bottomLeftRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickRectanglePrivate9ExtraData16bottomLeftRadius(
+    QQuickRectanglePrivate::ExtraData *self,
+    qreal value) {
+  self->bottomLeftRadius = value;
+}
+
+//  reads the data member qreal
+//      QQuickRectanglePrivate::ExtraData::bottomRightRadius
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickRectanglePrivate9ExtraData17bottomRightRadius(
+    QQuickRectanglePrivate::ExtraData *self) {
+  return self->bottomRightRadius;
+}
+
+//  writes the data member qreal
+//      QQuickRectanglePrivate::ExtraData::bottomRightRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickRectanglePrivate9ExtraData17bottomRightRadius(
+    QQuickRectanglePrivate::ExtraData *self,
+    qreal value) {
+  self->bottomRightRadius = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickRectanglePrivate::ExtraData::isTopLeftRadiusSet
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_22QQuickRectanglePrivate9ExtraData18isTopLeftRadiusSet(
+    QQuickRectanglePrivate::ExtraData *self) {
+  return self->isTopLeftRadiusSet;
+}
+
+//  writes the data member unsigned int
+//      QQuickRectanglePrivate::ExtraData::isTopLeftRadiusSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickRectanglePrivate9ExtraData18isTopLeftRadiusSet(
+    QQuickRectanglePrivate::ExtraData *self,
+    unsigned int value) {
+  self->isTopLeftRadiusSet = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickRectanglePrivate::ExtraData::isTopRightRadiusSet
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_22QQuickRectanglePrivate9ExtraData19isTopRightRadiusSet(
+    QQuickRectanglePrivate::ExtraData *self) {
+  return self->isTopRightRadiusSet;
+}
+
+//  writes the data member unsigned int
+//      QQuickRectanglePrivate::ExtraData::isTopRightRadiusSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickRectanglePrivate9ExtraData19isTopRightRadiusSet(
+    QQuickRectanglePrivate::ExtraData *self,
+    unsigned int value) {
+  self->isTopRightRadiusSet = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickRectanglePrivate::ExtraData::isBottomLeftRadiusSet
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_22QQuickRectanglePrivate9ExtraData21isBottomLeftRadiusSet(
+    QQuickRectanglePrivate::ExtraData *self) {
+  return self->isBottomLeftRadiusSet;
+}
+
+//  writes the data member unsigned int
+//      QQuickRectanglePrivate::ExtraData::isBottomLeftRadiusSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickRectanglePrivate9ExtraData21isBottomLeftRadiusSet(
+    QQuickRectanglePrivate::ExtraData *self,
+    unsigned int value) {
+  self->isBottomLeftRadiusSet = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickRectanglePrivate::ExtraData::isBottomRightRadiusSet
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_22QQuickRectanglePrivate9ExtraData22isBottomRightRadiusSet(
+    QQuickRectanglePrivate::ExtraData *self) {
+  return self->isBottomRightRadiusSet;
+}
+
+//  writes the data member unsigned int
+//      QQuickRectanglePrivate::ExtraData::isBottomRightRadiusSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickRectanglePrivate9ExtraData22isBottomRightRadiusSet(
+    QQuickRectanglePrivate::ExtraData *self,
+    unsigned int value) {
+  self->isBottomRightRadiusSet = value;
+}

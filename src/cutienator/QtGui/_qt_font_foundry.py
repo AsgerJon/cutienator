@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -38,14 +41,17 @@ class QtFontFoundry(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtFontFoundry that has a ritual and that Python can
-  call so far, 1 name in all: 'style'. It can be made from Python, in 1 way;
-  see '__init__'.
+  call so far, 1 name in all: 'style'. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's QtFontFoundry that Python can read
+  are attributes, 2 in all: 'name', 'count'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QtFontFoundry::~QtFontFoundry()': the destructor: Python removes
     its C++ QtFontFoundry by it, and has no other use for it.
+  - Qt's 'reads the data member QtFontStyle ** QtFontFoundry::styles': gives
+    a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -103,6 +109,13 @@ class QtFontFoundry(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtFontFoundry, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  name = Field()
+  count = Field()
 
   #  Virtual Variables
 
@@ -110,9 +123,47 @@ class QtFontFoundry(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString QtFontFoundry::name'.
+    """
+    #  reads the data member QString QtFontFoundry::name
+    return self.uglySide.call('ritual_get_13QtFontFoundry4name')
+
+  @count.GET
+  def _getCount(self) -> int:
+    """
+    Reads Qt's data member 'int QtFontFoundry::count'.
+    """
+    #  reads the data member int QtFontFoundry::count
+    return self.uglySide.call('ritual_get_13QtFontFoundry5count')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QtFontFoundry::name'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QString QtFontFoundry::name
+    self.uglySide.call('ritual_set_13QtFontFoundry4name', value)
+
+  @count.SET
+  def _setCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QtFontFoundry::count'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('count', value, int)
+    #  writes the data member int QtFontFoundry::count
+    self.uglySide.call('ritual_set_13QtFontFoundry5count', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -121,6 +172,17 @@ class QtFontFoundry(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QtFontFoundry:
+    """
+    Gives a new QtFontFoundry made by Qt's copy constructor: a C++
+    QtFontFoundry of its own, which Python owns, holding what this one holds.
+    """
+    return QtFontFoundry(self)
+
+  def __deepcopy__(self, memo: dict) -> QtFontFoundry:
+    """As '__copy__': C++ copies a QtFontFoundry whole."""
+    return QtFontFoundry(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,6 +205,26 @@ class QtFontFoundry(CuteMixin, metaclass=MetaCute):
     #  QtFontFoundry::QtFontFoundry(const QString &n)
     self._noteCreation(QtFontFoundry, lambda: Rituals.call(
         'ritual_ZN13QtFontFoundryC1ERK7QString', n,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QtFontFoundry) -> None:
+    """
+    Notes what was given, for Qt's 'QtFontFoundry::QtFontFoundry(const
+    QtFontFoundry &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtfontfoundry.html#QtFontFoundry
+
+    Parameters
+    ----------
+
+    other : QtFontFoundry
+      Passed on as a value: Qt reads the C++ QtFontFoundry, which stays
+      Python's own.
+    """
+    #  QtFontFoundry::QtFontFoundry(const QtFontFoundry &other)
+    self._noteCreation(QtFontFoundry, lambda: Rituals.call(
+        'ritual_ZN13QtFontFoundryC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

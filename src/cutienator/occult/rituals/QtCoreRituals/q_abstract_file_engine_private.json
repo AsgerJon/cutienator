@@ -10,6 +10,14 @@
     ],
     "ritual_ZN26QAbstractFileEnginePrivateD1Ev": ["nothing", "address"],
     "ritual_ZN26QAbstractFileEnginePrivate6q_funcEv": ["address", "address"],
-    "ritual_ZNK26QAbstractFileEnginePrivate6q_funcEv": ["address", "address"]
+    "ritual_ZNK26QAbstractFileEnginePrivate6q_funcEv": ["address", "address"],
+    "ritual_ZN26QAbstractFileEnginePrivateC1ERKS_": ["address", "address"],
+    "ritual_get_26QAbstractFileEnginePrivate11errorString": [
+      "text", "address"
+    ],
+    "ritual_set_26QAbstractFileEnginePrivate11errorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_26QAbstractFileEnginePrivate5q_ptr": ["address", "address"]
   }
 }

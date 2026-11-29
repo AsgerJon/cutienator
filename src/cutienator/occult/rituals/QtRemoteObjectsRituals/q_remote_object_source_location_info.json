@@ -39,6 +39,21 @@
     ],
     "ritual_map_drop_QHash_QString_QRemoteObjectSourceLocationInfo": [
       "nothing", "address"
+    ],
+    "ritual_ZN31QRemoteObjectSourceLocationInfoC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_31QRemoteObjectSourceLocationInfo8typeName": [
+      "text", "address"
+    ],
+    "ritual_set_31QRemoteObjectSourceLocationInfo8typeName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_31QRemoteObjectSourceLocationInfo7hostUrl": [
+      "address", "address"
+    ],
+    "ritual_set_31QRemoteObjectSourceLocationInfo7hostUrl": [
+      "nothing", "address", "address"
     ]
   }
 }

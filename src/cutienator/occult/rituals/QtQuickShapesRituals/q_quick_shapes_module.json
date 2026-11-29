@@ -6,6 +6,8 @@
   ],
   "sigils": {
     "ritual_ZN18QQuickShapesModule12defineModuleEv": ["nothing"],
-    "ritual_ZN18QQuickShapesModuleD1Ev": ["nothing", "address"]
+    "ritual_ZN18QQuickShapesModuleD1Ev": ["nothing", "address"],
+    "ritual_ZN18QQuickShapesModuleC1Ev": ["address"],
+    "ritual_ZN18QQuickShapesModuleC1ERKS_": ["address", "address"]
   }
 }

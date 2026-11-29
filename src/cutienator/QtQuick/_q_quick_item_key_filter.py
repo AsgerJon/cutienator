@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -54,7 +57,10 @@ class QQuickItemKeyFilter(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQuickItemKeyFilter that has a ritual and that
   Python can call so far, 6 names in all: 'keyPressed', 'keyReleased',
   'inputMethodEvent', 'inputMethodQuery', 'shortcutOverrideEvent',
-  'componentComplete'. It can be made from Python, in 1 way; see '__init__'.
+  'componentComplete'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QQuickItemKeyFilter that Python can read are
+  attributes, 2 in all: 'm_processPost', 'm_next'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -162,12 +168,43 @@ class QQuickItemKeyFilter(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickItemKeyFilter, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_processPost = Field()
+  m_next = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_processPost.GET
+  def _getM_processPost(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickItemKeyFilter::m_processPost'.
+    """
+    #  reads the data member bool QQuickItemKeyFilter::m_processPost
+    return self._callAs(
+        'QQuickItemKeyFilter',
+        'ritual_get_19QQuickItemKeyFilter13m_processPost',
+    )
+
+  @m_next.GET
+  def _getM_next(self) -> Optional[QQuickItemKeyFilter]:
+    """
+    Reads Qt's data member 'QQuickItemKeyFilter *
+    QQuickItemKeyFilter::m_next'.
+    """
+    #  reads the data member QQuickItemKeyFilter *
+    #      QQuickItemKeyFilter::m_next
+    address = self._callAs(
+        'QQuickItemKeyFilter', 'ritual_get_19QQuickItemKeyFilter6m_next',
+    )
+    return QQuickItemKeyFilter._cuteAt(address)
 
   @overload(Qt.InputMethodQuery)
   def inputMethodQuery(self, query: Qt.InputMethodQuery) -> QVariant:
@@ -207,6 +244,37 @@ class QQuickItemKeyFilter(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_processPost.SET
+  def _setM_processPost(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickItemKeyFilter::m_processPost'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_processPost', value, bool)
+    #  writes the data member bool QQuickItemKeyFilter::m_processPost
+    self._callAs(
+        'QQuickItemKeyFilter',
+        'ritual_set_19QQuickItemKeyFilter13m_processPost',
+        value,
+    )
+
+  @m_next.SET
+  def _setM_next(self, value: QQuickItemKeyFilter) -> None:
+    """
+    Writes Qt's data member 'QQuickItemKeyFilter *
+    QQuickItemKeyFilter::m_next'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuickItemKeyFilter, NoneType)):
+      raise TypeException('m_next', value, QQuickItemKeyFilter, NoneType)
+    #  writes the data member QQuickItemKeyFilter *
+    #      QQuickItemKeyFilter::m_next
+    self._callAs(
+        'QQuickItemKeyFilter', 'ritual_set_19QQuickItemKeyFilter6m_next',
+        self._addressOf(value, 'QQuickItemKeyFilter'),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -214,6 +282,18 @@ class QQuickItemKeyFilter(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQuickItemKeyFilter:
+    """
+    Gives a new QQuickItemKeyFilter made by Qt's copy constructor: a C++
+    QQuickItemKeyFilter of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQuickItemKeyFilter(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickItemKeyFilter:
+    """As '__copy__': C++ copies a QQuickItemKeyFilter whole."""
+    return QQuickItemKeyFilter(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -242,6 +322,30 @@ class QQuickItemKeyFilter(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuickItemKeyFilter, lambda: Rituals.call(
         'ritual_ZN19QQuickItemKeyFilterC1EP10QQuickItem',
         self._addressOf(item),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickItemKeyFilter) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickItemKeyFilter::QQuickItemKeyFilter(const QQuickItemKeyFilter
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickitemkeyfilter.html#QQuickItemKeyFilter
+
+    Parameters
+    ----------
+
+    other : QQuickItemKeyFilter
+      Passed on as a value: Qt reads the C++ QQuickItemKeyFilter, which stays
+      Python's own.
+    """
+    #  QQuickItemKeyFilter::QQuickItemKeyFilter(const QQuickItemKeyFilter
+    #      &other)
+    self._noteCreation(QQuickItemKeyFilter, lambda: Rituals.call(
+        'ritual_ZN19QQuickItemKeyFilterC1ERKS_',
+        self._valueOf(other, 'QQuickItemKeyFilter'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

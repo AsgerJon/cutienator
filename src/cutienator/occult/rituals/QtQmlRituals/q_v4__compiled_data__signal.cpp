@@ -48,3 +48,35 @@ void ritual_ZN3QV412CompiledData6SignalD1Ev(
     QV4::CompiledData::Signal *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::CompiledData::Signal::Signal()
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Signal *ritual_ZN3QV412CompiledData6SignalC1Ev() {
+  return new QV4::CompiledData::Signal();
+}
+
+//  QV4::CompiledData::Signal::Signal(const QV4::CompiledData::Signal &other)
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Signal *ritual_ZN3QV412CompiledData6SignalC1ERKS1_(
+    const QV4::CompiledData::Signal *other) {
+  return new QV4::CompiledData::Signal(*other);
+}
+
+//  reads the data member Location QV4::CompiledData::Signal::location
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Location *ritual_get_3QV412CompiledData6Signal8location(
+    QV4::CompiledData::Signal *self) {
+  return &self->location;
+}
+
+//  writes the data member Location QV4::CompiledData::Signal::location
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412CompiledData6Signal8location(
+    QV4::CompiledData::Signal *self,
+    const QV4::CompiledData::Location *value) {
+  self->location = *value;
+}

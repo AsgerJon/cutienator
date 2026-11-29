@@ -9,6 +9,17 @@
     "ritual_ZN13QVoicePrivateC1ERK7QStringRK7QLocaleN6QVoice6GenderENS6_3AgeERK8QVariant": [
       "address", "text", "address", "int", "int", "address"
     ],
-    "ritual_ZN13QVoicePrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN13QVoicePrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN13QVoicePrivateC1ERKS_": ["address", "address"],
+    "ritual_get_13QVoicePrivate4name": ["text", "address"],
+    "ritual_set_13QVoicePrivate4name": ["nothing", "address", "text"],
+    "ritual_get_13QVoicePrivate6locale": ["address", "address"],
+    "ritual_set_13QVoicePrivate6locale": ["nothing", "address", "address"],
+    "ritual_get_13QVoicePrivate6gender": ["int", "address"],
+    "ritual_set_13QVoicePrivate6gender": ["nothing", "address", "int"],
+    "ritual_get_13QVoicePrivate3age": ["int", "address"],
+    "ritual_set_13QVoicePrivate3age": ["nothing", "address", "int"],
+    "ritual_get_13QVoicePrivate4data": ["address", "address"],
+    "ritual_set_13QVoicePrivate4data": ["nothing", "address", "address"]
   }
 }

@@ -58,6 +58,61 @@
     "ritual_own_ZN29QOpenGLCompositorBackingStore8rhiFlushEP7QWindowdRK7QRegionRK6QPointP20QPlatformTextureListbd": [
       "int", "address", "address", "double", "address", "address", "address",
       "bool", "double"
+    ],
+    "ritual_ZN29QOpenGLCompositorBackingStoreC1ERKS_": ["address", "address"],
+    "ritual_get_29QOpenGLCompositorBackingStore8m_window": [
+      "address", "address"
+    ],
+    "ritual_set_29QOpenGLCompositorBackingStore8m_window": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QOpenGLCompositorBackingStore7m_image": [
+      "address", "address"
+    ],
+    "ritual_set_29QOpenGLCompositorBackingStore7m_image": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QOpenGLCompositorBackingStore7m_dirty": [
+      "address", "address"
+    ],
+    "ritual_set_29QOpenGLCompositorBackingStore7m_dirty": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QOpenGLCompositorBackingStore11m_bsTexture": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_29QOpenGLCompositorBackingStore11m_bsTexture": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_29QOpenGLCompositorBackingStore18m_bsTextureWrapper": [
+      "address", "address"
+    ],
+    "ritual_set_29QOpenGLCompositorBackingStore18m_bsTextureWrapper": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QOpenGLCompositorBackingStore18m_bsTextureContext": [
+      "address", "address"
+    ],
+    "ritual_set_29QOpenGLCompositorBackingStore18m_bsTextureContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QOpenGLCompositorBackingStore10m_textures": [
+      "address", "address"
+    ],
+    "ritual_set_29QOpenGLCompositorBackingStore10m_textures": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QOpenGLCompositorBackingStore22m_lockedWidgetTextures": [
+      "address", "address"
+    ],
+    "ritual_set_29QOpenGLCompositorBackingStore22m_lockedWidgetTextures": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QOpenGLCompositorBackingStore5m_rhi": [
+      "address", "address"
+    ],
+    "ritual_set_29QOpenGLCompositorBackingStore5m_rhi": [
+      "nothing", "address", "address"
     ]
   }
 }

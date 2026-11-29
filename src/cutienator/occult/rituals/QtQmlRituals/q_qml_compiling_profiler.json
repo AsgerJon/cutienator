@@ -8,6 +8,7 @@
     "ritual_ZN21QQmlCompilingProfilerC1EP12QQmlProfilerP12QQmlDataBlob": [
       "address", "address", "address"
     ],
-    "ritual_ZN21QQmlCompilingProfilerD1Ev": ["nothing", "address"]
+    "ritual_ZN21QQmlCompilingProfilerD1Ev": ["nothing", "address"],
+    "ritual_ZN21QQmlCompilingProfilerC1ERKS_": ["address", "address"]
   }
 }

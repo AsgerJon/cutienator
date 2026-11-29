@@ -28,3 +28,19 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QQuickStyleD1Ev(QQuickStyle *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickStyle::QQuickStyle()
+extern "C" Q_DECL_EXPORT
+QQuickStyle *ritual_ZN11QQuickStyleC1Ev() {
+  return new QQuickStyle();
+}
+
+//  QQuickStyle::QQuickStyle(const QQuickStyle &other)
+extern "C" Q_DECL_EXPORT
+QQuickStyle *ritual_ZN11QQuickStyleC1ERKS_(const QQuickStyle *other) {
+  return new QQuickStyle(*other);
+}

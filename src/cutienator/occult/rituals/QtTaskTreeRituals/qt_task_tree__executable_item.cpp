@@ -106,3 +106,15 @@ void ritual_ZN10QtTaskTree14ExecutableItemD1Ev(
     QtTaskTree::ExecutableItem *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtTaskTree::ExecutableItem::ExecutableItem(const
+//      QtTaskTree::ExecutableItem &other)
+extern "C" Q_DECL_EXPORT
+QtTaskTree::ExecutableItem *ritual_ZN10QtTaskTree14ExecutableItemC1ERKS0_(
+    const QtTaskTree::ExecutableItem *other) {
+  return new QtTaskTree::ExecutableItem(*other);
+}

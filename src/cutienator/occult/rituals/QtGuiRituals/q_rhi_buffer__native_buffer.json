@@ -5,6 +5,12 @@
     "lost."
   ],
   "sigils": {
-    "ritual_ZN10QRhiBuffer12NativeBufferD1Ev": ["nothing", "address"]
+    "ritual_ZN10QRhiBuffer12NativeBufferD1Ev": ["nothing", "address"],
+    "ritual_ZN10QRhiBuffer12NativeBufferC1Ev": ["address"],
+    "ritual_ZN10QRhiBuffer12NativeBufferC1ERKS0_": ["address", "address"],
+    "ritual_get_10QRhiBuffer12NativeBuffer9slotCount": ["int", "address"],
+    "ritual_set_10QRhiBuffer12NativeBuffer9slotCount": [
+      "nothing", "address", "int"
+    ]
   }
 }

@@ -19,3 +19,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20QSkyboxEntityForeignD1Ev(QSkyboxEntityForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSkyboxEntityForeign::QSkyboxEntityForeign()
+extern "C" Q_DECL_EXPORT
+QSkyboxEntityForeign *ritual_ZN20QSkyboxEntityForeignC1Ev() {
+  return new QSkyboxEntityForeign();
+}
+
+//  QSkyboxEntityForeign::QSkyboxEntityForeign(const QSkyboxEntityForeign
+//      &other)
+extern "C" Q_DECL_EXPORT
+QSkyboxEntityForeign *ritual_ZN20QSkyboxEntityForeignC1ERKS_(
+    const QSkyboxEntityForeign *other) {
+  return new QSkyboxEntityForeign(*other);
+}

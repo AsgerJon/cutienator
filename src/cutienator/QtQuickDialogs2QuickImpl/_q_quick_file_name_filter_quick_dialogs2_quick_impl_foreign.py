@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QQuickFileNameFilterQuickDialogs2QuickImplForeign(CuteMixin, metaclass=MetaCute):
@@ -33,8 +37,7 @@ class QQuickFileNameFilterQuickDialogs2QuickImplForeign(CuteMixin, metaclass=Met
   -----------
 
   No function of Qt's QQuickFileNameFilterQuickDialogs2QuickImplForeign yet.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,7 +55,7 @@ class QQuickFileNameFilterQuickDialogs2QuickImplForeign(CuteMixin, metaclass=Met
   What has no ritual
   ------------------
 
-  3 of the 6 functions Qt declares: 3 not a gap.
+  3 of the 8 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -113,9 +116,74 @@ class QQuickFileNameFilterQuickDialogs2QuickImplForeign(CuteMixin, metaclass=Met
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickFileNameFilterQuickDialogs2QuickImplForeign:
+    """
+    Gives a new QQuickFileNameFilterQuickDialogs2QuickImplForeign made by
+    Qt's copy constructor: a C++
+    QQuickFileNameFilterQuickDialogs2QuickImplForeign of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QQuickFileNameFilterQuickDialogs2QuickImplForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickFileNameFilterQuickDialogs2QuickImplForeign:
+    """As '__copy__': C++ copies a QQuickFileNameFilterQuickDialogs2QuickImplForeign whole."""
+    return QQuickFileNameFilterQuickDialogs2QuickImplForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickFileNameFilterQuickDialogs2QuickImplForeign::
+    QQuickFileNameFilterQuickDialogs2QuickImplForeign()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickfilenamefilterquickdialogs2quickimplforeign.html
+    """
+    #  QQuickFileNameFilterQuickDialogs2QuickImplForeign::
+    #      QQuickFileNameFilterQuickDialogs2QuickImplForeign()
+    self._noteCreation(
+        QQuickFileNameFilterQuickDialogs2QuickImplForeign, lambda: Rituals.call(
+            'ritual_ZN49QQuickFileNameFilterQuickDialogs2QuickImplForeignC1'
+            'Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(
+      self,
+      other: QQuickFileNameFilterQuickDialogs2QuickImplForeign,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickFileNameFilterQuickDialogs2QuickImplForeign::
+    QQuickFileNameFilterQuickDialogs2QuickImplForeign(const
+    QQuickFileNameFilterQuickDialogs2QuickImplForeign &other)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickfilenamefilterquickdialogs2quickimplforeign.html
+
+    Parameters
+    ----------
+
+    other : QQuickFileNameFilterQuickDialogs2QuickImplForeign
+      Passed on as a value: Qt reads the C++
+      QQuickFileNameFilterQuickDialogs2QuickImplForeign, which stays Python's
+      own.
+    """
+    #  QQuickFileNameFilterQuickDialogs2QuickImplForeign::
+    #      QQuickFileNameFilterQuickDialogs2QuickImplForeign(const
+    #      QQuickFileNameFilterQuickDialogs2QuickImplForeign &other)
+    self._noteCreation(
+        QQuickFileNameFilterQuickDialogs2QuickImplForeign, lambda: Rituals.call(
+            'ritual_ZN49QQuickFileNameFilterQuickDialogs2QuickImplForeignC1'
+            'ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

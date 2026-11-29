@@ -474,3 +474,271 @@ void ritual_ZN19QQuick3DRenderStats21notifyRhiContextStatsEv(
     QQuick3DRenderStats *self) {
   self->notifyRhiContextStats();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qelapsedtimer.h>
+#include <QtCore/qobjectdefs.h>
+
+//  reads the data member QElapsedTimer QQuick3DRenderStats::m_frameTimer
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_19QQuick3DRenderStats12m_frameTimer(
+    QQuick3DRenderStats *self) {
+  return &self->m_frameTimer;
+}
+
+//  writes the data member QElapsedTimer QQuick3DRenderStats::m_frameTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DRenderStats12m_frameTimer(
+    QQuick3DRenderStats *self,
+    const QElapsedTimer *value) {
+  self->m_frameTimer = *value;
+}
+
+//  reads the data member int QQuick3DRenderStats::m_frameCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QQuick3DRenderStats12m_frameCount(
+    QQuick3DRenderStats *self) {
+  return self->m_frameCount;
+}
+
+//  writes the data member int QQuick3DRenderStats::m_frameCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DRenderStats12m_frameCount(
+    QQuick3DRenderStats *self,
+    int value) {
+  self->m_frameCount = value;
+}
+
+//  reads the data member float QQuick3DRenderStats::m_secTimer
+extern "C" Q_DECL_EXPORT
+float ritual_get_19QQuick3DRenderStats10m_secTimer(
+    QQuick3DRenderStats *self) {
+  return self->m_secTimer;
+}
+
+//  writes the data member float QQuick3DRenderStats::m_secTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DRenderStats10m_secTimer(
+    QQuick3DRenderStats *self,
+    float value) {
+  self->m_secTimer = value;
+}
+
+//  reads the data member float QQuick3DRenderStats::m_notifyTimer
+extern "C" Q_DECL_EXPORT
+float ritual_get_19QQuick3DRenderStats13m_notifyTimer(
+    QQuick3DRenderStats *self) {
+  return self->m_notifyTimer;
+}
+
+//  writes the data member float QQuick3DRenderStats::m_notifyTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DRenderStats13m_notifyTimer(
+    QQuick3DRenderStats *self,
+    float value) {
+  self->m_notifyTimer = value;
+}
+
+//  reads the data member float QQuick3DRenderStats::m_renderStartTime
+extern "C" Q_DECL_EXPORT
+float ritual_get_19QQuick3DRenderStats17m_renderStartTime(
+    QQuick3DRenderStats *self) {
+  return self->m_renderStartTime;
+}
+
+//  writes the data member float QQuick3DRenderStats::m_renderStartTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DRenderStats17m_renderStartTime(
+    QQuick3DRenderStats *self,
+    float value) {
+  self->m_renderStartTime = value;
+}
+
+//  reads the data member float QQuick3DRenderStats::m_renderPrepareStartTime
+extern "C" Q_DECL_EXPORT
+float ritual_get_19QQuick3DRenderStats24m_renderPrepareStartTime(
+    QQuick3DRenderStats *self) {
+  return self->m_renderPrepareStartTime;
+}
+
+//  writes the data member float
+//      QQuick3DRenderStats::m_renderPrepareStartTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DRenderStats24m_renderPrepareStartTime(
+    QQuick3DRenderStats *self,
+    float value) {
+  self->m_renderPrepareStartTime = value;
+}
+
+//  reads the data member float QQuick3DRenderStats::m_syncStartTime
+extern "C" Q_DECL_EXPORT
+float ritual_get_19QQuick3DRenderStats15m_syncStartTime(
+    QQuick3DRenderStats *self) {
+  return self->m_syncStartTime;
+}
+
+//  writes the data member float QQuick3DRenderStats::m_syncStartTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DRenderStats15m_syncStartTime(
+    QQuick3DRenderStats *self,
+    float value) {
+  self->m_syncStartTime = value;
+}
+
+//  reads the data member float QQuick3DRenderStats::m_internalMaxFrameTime
+extern "C" Q_DECL_EXPORT
+float ritual_get_19QQuick3DRenderStats22m_internalMaxFrameTime(
+    QQuick3DRenderStats *self) {
+  return self->m_internalMaxFrameTime;
+}
+
+//  writes the data member float QQuick3DRenderStats::m_internalMaxFrameTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DRenderStats22m_internalMaxFrameTime(
+    QQuick3DRenderStats *self,
+    float value) {
+  self->m_internalMaxFrameTime = value;
+}
+
+//  reads the data member float QQuick3DRenderStats::m_maxFrameTime
+extern "C" Q_DECL_EXPORT
+float ritual_get_19QQuick3DRenderStats14m_maxFrameTime(
+    QQuick3DRenderStats *self) {
+  return self->m_maxFrameTime;
+}
+
+//  writes the data member float QQuick3DRenderStats::m_maxFrameTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DRenderStats14m_maxFrameTime(
+    QQuick3DRenderStats *self,
+    float value) {
+  self->m_maxFrameTime = value;
+}
+
+//  reads the data member int QQuick3DRenderStats::m_fps
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QQuick3DRenderStats5m_fps(QQuick3DRenderStats *self) {
+  return self->m_fps;
+}
+
+//  writes the data member int QQuick3DRenderStats::m_fps
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DRenderStats5m_fps(
+    QQuick3DRenderStats *self,
+    int value) {
+  self->m_fps = value;
+}
+
+//  reads the data member QSSGRhiContextStats *
+//      QQuick3DRenderStats::m_contextStats
+extern "C" Q_DECL_EXPORT
+QSSGRhiContextStats *ritual_get_19QQuick3DRenderStats14m_contextStats(
+    QQuick3DRenderStats *self) {
+  return self->m_contextStats;
+}
+
+//  writes the data member QSSGRhiContextStats *
+//      QQuick3DRenderStats::m_contextStats
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DRenderStats14m_contextStats(
+    QQuick3DRenderStats *self,
+    QSSGRhiContextStats *value) {
+  self->m_contextStats = value;
+}
+
+//  reads the data member bool
+//      QQuick3DRenderStats::m_extendedDataCollectionEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuick3DRenderStats31m_extendedDataCollectionEnabled(
+    QQuick3DRenderStats *self) {
+  return self->m_extendedDataCollectionEnabled;
+}
+
+//  writes the data member bool
+//      QQuick3DRenderStats::m_extendedDataCollectionEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DRenderStats31m_extendedDataCollectionEnabled(
+    QQuick3DRenderStats *self,
+    bool value) {
+  self->m_extendedDataCollectionEnabled = value;
+}
+
+//  reads the data member QSSGRenderLayer * QQuick3DRenderStats::m_layer
+extern "C" Q_DECL_EXPORT
+QSSGRenderLayer *ritual_get_19QQuick3DRenderStats7m_layer(
+    QQuick3DRenderStats *self) {
+  return self->m_layer;
+}
+
+//  writes the data member QSSGRenderLayer * QQuick3DRenderStats::m_layer
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DRenderStats7m_layer(
+    QQuick3DRenderStats *self,
+    QSSGRenderLayer *value) {
+  self->m_layer = value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QQuick3DRenderStats::m_frameSwappedConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_19QQuick3DRenderStats24m_frameSwappedConnection(
+    QQuick3DRenderStats *self) {
+  return &self->m_frameSwappedConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QQuick3DRenderStats::m_frameSwappedConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DRenderStats24m_frameSwappedConnection(
+    QQuick3DRenderStats *self,
+    const QMetaObject::Connection *value) {
+  self->m_frameSwappedConnection = *value;
+}
+
+//  reads the data member QQuickWindow * QQuick3DRenderStats::m_window
+extern "C" Q_DECL_EXPORT
+QQuickWindow *ritual_get_19QQuick3DRenderStats8m_window(
+    QQuick3DRenderStats *self) {
+  return self->m_window;
+}
+
+//  writes the data member QQuickWindow * QQuick3DRenderStats::m_window
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DRenderStats8m_window(
+    QQuick3DRenderStats *self,
+    QQuickWindow *value) {
+  self->m_window = value;
+}
+
+//  reads the data member bool QQuick3DRenderStats::m_renderingThisFrame
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuick3DRenderStats20m_renderingThisFrame(
+    QQuick3DRenderStats *self) {
+  return self->m_renderingThisFrame;
+}
+
+//  writes the data member bool QQuick3DRenderStats::m_renderingThisFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DRenderStats20m_renderingThisFrame(
+    QQuick3DRenderStats *self,
+    bool value) {
+  self->m_renderingThisFrame = value;
+}
+
+//  reads the data member QString QQuick3DRenderStats::m_graphicsApiName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QQuick3DRenderStats17m_graphicsApiName(
+    QQuick3DRenderStats *self) {
+  return new QString(self->m_graphicsApiName);
+}
+
+//  writes the data member QString QQuick3DRenderStats::m_graphicsApiName
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DRenderStats17m_graphicsApiName(
+    QQuick3DRenderStats *self,
+    const QString *value) {
+  self->m_graphicsApiName = *value;
+}

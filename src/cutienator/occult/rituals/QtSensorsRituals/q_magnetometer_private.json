@@ -5,6 +5,10 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN20QMagnetometerPrivateC1Ev": ["address"]
+    "ritual_ZN20QMagnetometerPrivateC1Ev": ["address"],
+    "ritual_get_20QMagnetometerPrivate15returnGeoValues": ["bool", "address"],
+    "ritual_set_20QMagnetometerPrivate15returnGeoValues": [
+      "nothing", "address", "bool"
+    ]
   }
 }

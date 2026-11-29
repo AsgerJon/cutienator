@@ -419,3 +419,301 @@ bool ritual_own_ZN22QQuickImageBasePrivate22updateDevicePixelRatioEd(
   return self->QQuickImageBasePrivate::updateDevicePixelRatio(
       targetDevicePixelRatio);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qurl.h>
+#include <QtCore/qsize.h>
+#include <QtCore/qrect.h>
+#include <QtQuick/6.12.0/QtQuick/private/qquickpixmap_p.h>
+#include <QtGui/qcolorspace.h>
+
+//  reads the data member QUrl QQuickImageBasePrivate::url
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_22QQuickImageBasePrivate3url(QQuickImageBasePrivate *self) {
+  return &self->url;
+}
+
+//  writes the data member QUrl QQuickImageBasePrivate::url
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickImageBasePrivate3url(
+    QQuickImageBasePrivate *self,
+    const QUrl *value) {
+  self->url = *value;
+}
+
+//  reads the data member QQuickPixmap * QQuickImageBasePrivate::pendingPix
+extern "C" Q_DECL_EXPORT
+QQuickPixmap *ritual_get_22QQuickImageBasePrivate10pendingPix(
+    QQuickImageBasePrivate *self) {
+  return self->pendingPix;
+}
+
+//  writes the data member QQuickPixmap * QQuickImageBasePrivate::pendingPix
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickImageBasePrivate10pendingPix(
+    QQuickImageBasePrivate *self,
+    QQuickPixmap *value) {
+  self->pendingPix = value;
+}
+
+//  reads the data member QQuickPixmap * QQuickImageBasePrivate::currentPix
+extern "C" Q_DECL_EXPORT
+QQuickPixmap *ritual_get_22QQuickImageBasePrivate10currentPix(
+    QQuickImageBasePrivate *self) {
+  return self->currentPix;
+}
+
+//  writes the data member QQuickPixmap * QQuickImageBasePrivate::currentPix
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickImageBasePrivate10currentPix(
+    QQuickImageBasePrivate *self,
+    QQuickPixmap *value) {
+  self->currentPix = value;
+}
+
+//  reads the data member QSize QQuickImageBasePrivate::sourcesize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_22QQuickImageBasePrivate10sourcesize(
+    QQuickImageBasePrivate *self) {
+  return &self->sourcesize;
+}
+
+//  writes the data member QSize QQuickImageBasePrivate::sourcesize
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickImageBasePrivate10sourcesize(
+    QQuickImageBasePrivate *self,
+    const QSize *value) {
+  self->sourcesize = *value;
+}
+
+//  reads the data member QSize QQuickImageBasePrivate::oldSourceSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_22QQuickImageBasePrivate13oldSourceSize(
+    QQuickImageBasePrivate *self) {
+  return &self->oldSourceSize;
+}
+
+//  writes the data member QSize QQuickImageBasePrivate::oldSourceSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickImageBasePrivate13oldSourceSize(
+    QQuickImageBasePrivate *self,
+    const QSize *value) {
+  self->oldSourceSize = *value;
+}
+
+//  reads the data member QRectF QQuickImageBasePrivate::sourceClipRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_22QQuickImageBasePrivate14sourceClipRect(
+    QQuickImageBasePrivate *self) {
+  return &self->sourceClipRect;
+}
+
+//  writes the data member QRectF QQuickImageBasePrivate::sourceClipRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickImageBasePrivate14sourceClipRect(
+    QQuickImageBasePrivate *self,
+    const QRectF *value) {
+  self->sourceClipRect = *value;
+}
+
+//  reads the data member QQuickImageProviderOptions
+//      QQuickImageBasePrivate::providerOptions
+extern "C" Q_DECL_EXPORT
+QQuickImageProviderOptions *ritual_get_22QQuickImageBasePrivate15providerOptions(
+    QQuickImageBasePrivate *self) {
+  return &self->providerOptions;
+}
+
+//  writes the data member QQuickImageProviderOptions
+//      QQuickImageBasePrivate::providerOptions
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickImageBasePrivate15providerOptions(
+    QQuickImageBasePrivate *self,
+    const QQuickImageProviderOptions *value) {
+  self->providerOptions = *value;
+}
+
+//  reads the data member QColorSpace QQuickImageBasePrivate::colorSpace
+extern "C" Q_DECL_EXPORT
+QColorSpace *ritual_get_22QQuickImageBasePrivate10colorSpace(
+    QQuickImageBasePrivate *self) {
+  return &self->colorSpace;
+}
+
+//  writes the data member QColorSpace QQuickImageBasePrivate::colorSpace
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickImageBasePrivate10colorSpace(
+    QQuickImageBasePrivate *self,
+    const QColorSpace *value) {
+  self->colorSpace = *value;
+}
+
+//  reads the data member int QQuickImageBasePrivate::currentFrame
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickImageBasePrivate12currentFrame(
+    QQuickImageBasePrivate *self) {
+  return self->currentFrame;
+}
+
+//  writes the data member int QQuickImageBasePrivate::currentFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickImageBasePrivate12currentFrame(
+    QQuickImageBasePrivate *self,
+    int value) {
+  self->currentFrame = value;
+}
+
+//  reads the data member int QQuickImageBasePrivate::frameCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickImageBasePrivate10frameCount(
+    QQuickImageBasePrivate *self) {
+  return self->frameCount;
+}
+
+//  writes the data member int QQuickImageBasePrivate::frameCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickImageBasePrivate10frameCount(
+    QQuickImageBasePrivate *self,
+    int value) {
+  self->frameCount = value;
+}
+
+//  reads the data member qreal QQuickImageBasePrivate::progress
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickImageBasePrivate8progress(
+    QQuickImageBasePrivate *self) {
+  return self->progress;
+}
+
+//  writes the data member qreal QQuickImageBasePrivate::progress
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickImageBasePrivate8progress(
+    QQuickImageBasePrivate *self,
+    qreal value) {
+  self->progress = value;
+}
+
+//  reads the data member qreal QQuickImageBasePrivate::devicePixelRatio
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickImageBasePrivate16devicePixelRatio(
+    QQuickImageBasePrivate *self) {
+  return self->devicePixelRatio;
+}
+
+//  writes the data member qreal QQuickImageBasePrivate::devicePixelRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickImageBasePrivate16devicePixelRatio(
+    QQuickImageBasePrivate *self,
+    qreal value) {
+  self->devicePixelRatio = value;
+}
+
+//  reads the data member QQuickImageBase::Status
+//      QQuickImageBasePrivate::status
+extern "C" Q_DECL_EXPORT
+QQuickImageBase::Status ritual_get_22QQuickImageBasePrivate6status(
+    QQuickImageBasePrivate *self) {
+  return self->status;
+}
+
+//  writes the data member QQuickImageBase::Status
+//      QQuickImageBasePrivate::status
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickImageBasePrivate6status(
+    QQuickImageBasePrivate *self,
+    QQuickImageBase::Status value) {
+  self->status = value;
+}
+
+//  reads the data member bool QQuickImageBasePrivate::async
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickImageBasePrivate5async(
+    QQuickImageBasePrivate *self) {
+  return self->async;
+}
+
+//  writes the data member bool QQuickImageBasePrivate::async
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickImageBasePrivate5async(
+    QQuickImageBasePrivate *self,
+    bool value) {
+  self->async = value;
+}
+
+//  reads the data member bool QQuickImageBasePrivate::cache
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickImageBasePrivate5cache(
+    QQuickImageBasePrivate *self) {
+  return self->cache;
+}
+
+//  writes the data member bool QQuickImageBasePrivate::cache
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickImageBasePrivate5cache(
+    QQuickImageBasePrivate *self,
+    bool value) {
+  self->cache = value;
+}
+
+//  reads the data member bool QQuickImageBasePrivate::mirrorHorizontally
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickImageBasePrivate18mirrorHorizontally(
+    QQuickImageBasePrivate *self) {
+  return self->mirrorHorizontally;
+}
+
+//  writes the data member bool QQuickImageBasePrivate::mirrorHorizontally
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickImageBasePrivate18mirrorHorizontally(
+    QQuickImageBasePrivate *self,
+    bool value) {
+  self->mirrorHorizontally = value;
+}
+
+//  reads the data member bool QQuickImageBasePrivate::mirrorVertically
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickImageBasePrivate16mirrorVertically(
+    QQuickImageBasePrivate *self) {
+  return self->mirrorVertically;
+}
+
+//  writes the data member bool QQuickImageBasePrivate::mirrorVertically
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickImageBasePrivate16mirrorVertically(
+    QQuickImageBasePrivate *self,
+    bool value) {
+  self->mirrorVertically = value;
+}
+
+//  reads the data member bool QQuickImageBasePrivate::oldAutoTransform
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickImageBasePrivate16oldAutoTransform(
+    QQuickImageBasePrivate *self) {
+  return self->oldAutoTransform;
+}
+
+//  writes the data member bool QQuickImageBasePrivate::oldAutoTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickImageBasePrivate16oldAutoTransform(
+    QQuickImageBasePrivate *self,
+    bool value) {
+  self->oldAutoTransform = value;
+}
+
+//  reads the data member bool QQuickImageBasePrivate::retainWhileLoading
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickImageBasePrivate18retainWhileLoading(
+    QQuickImageBasePrivate *self) {
+  return self->retainWhileLoading;
+}
+
+//  writes the data member bool QQuickImageBasePrivate::retainWhileLoading
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickImageBasePrivate18retainWhileLoading(
+    QQuickImageBasePrivate *self,
+    bool value) {
+  self->retainWhileLoading = value;
+}

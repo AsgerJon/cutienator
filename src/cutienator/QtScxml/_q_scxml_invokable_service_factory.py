@@ -13,7 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from . import QScxmlExecutableContent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -46,9 +46,9 @@ class QScxmlInvokableServiceFactory(QObject):
   -----------
 
   Every function of Qt's QScxmlInvokableServiceFactory that has a ritual and
-  that Python can call so far, 5 names in all: 'metaObject', 'tr', 'd_func',
-  'invoke', 'invokeInfo'. It can be made from Python, in 1 way; see
-  '__init__'.
+  that Python can call so far, 6 names in all: 'metaObject', 'tr', 'd_func',
+  'invoke', 'invokeInfo', 'parameters'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,10 +67,6 @@ class QScxmlInvokableServiceFactory(QObject):
     QList<QScxmlExecutableContent::ParameterInfo> &parameters, QObject
     *parent)': names 'QList<QScxmlExecutableContent::StringId>', which has no
     cute class yet.
-  - Qt's 'const QList<QScxmlExecutableContent::ParameterInfo>
-    &QScxmlInvokableServiceFactory::parameters() const': gives
-    'QList<QScxmlExecutableContent::ParameterInfo>', which has no cute class
-    yet.
   - Qt's 'const QList<QScxmlExecutableContent::StringId>
     &QScxmlInvokableServiceFactory::names() const': gives
     'QList<QScxmlExecutableContent::StringId>', which has no cute class yet.
@@ -95,8 +91,8 @@ class QScxmlInvokableServiceFactory(QObject):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QScxmlInvokableServiceFactory that has no cute function
-    yet, 'names', 'parameters', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, 'names', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -230,6 +226,27 @@ class QScxmlInvokableServiceFactory(QObject):
         'ritual_ZNK29QScxmlInvokableServiceFactory10invokeInfoEv',
     )
     return QScxmlExecutableContent.InvokeInfo._cuteOwning(address)
+
+  def parameters(self) -> QList[QScxmlExecutableContent.ParameterInfo]:
+    """
+    Calls Qt's 'const QList<QScxmlExecutableContent::ParameterInfo>
+    &QScxmlInvokableServiceFactory::parameters() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlinvokableservicefactory.html#parameters
+
+    Returns
+    -------
+
+    QList[QScxmlExecutableContent.ParameterInfo]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  const QList<QScxmlExecutableContent::ParameterInfo>
+    #      &QScxmlInvokableServiceFactory::parameters() const
+    address = self.uglySide.call(
+        'ritual_ZNK29QScxmlInvokableServiceFactory10parametersEv',
+    )
+    return QList[QScxmlExecutableContent.ParameterInfo]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -376,19 +393,4 @@ class QScxmlInvokableServiceFactory(QObject):
         "Qt's 'const QList<QScxmlExecutableContent::StringId> "
         "&QScxmlInvokableServiceFactory::names() const': gives "
         "'QList<QScxmlExecutableContent::StringId>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def parameters(*__, **_) -> Never:
-    """
-    Qt's 'const QList<QScxmlExecutableContent::ParameterInfo>
-    &QScxmlInvokableServiceFactory::parameters() const': gives
-    'QList<QScxmlExecutableContent::ParameterInfo>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QScxmlInvokableServiceFactory.parameters' has no cute function "
-        "yet. Qt's 'const QList<QScxmlExecutableContent::ParameterInfo> "
-        "&QScxmlInvokableServiceFactory::parameters() const': gives "
-        "'QList<QScxmlExecutableContent::ParameterInfo>', which has no cute "
         "class yet.")

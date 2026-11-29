@@ -37,6 +37,8 @@
     ],
     "ritual_drop_QQmlJS_AotStats__std_optional_QQmlJS_AotStats": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN6QQmlJS8AotStatsC1Ev": ["address"],
+    "ritual_ZN6QQmlJS8AotStatsC1ERKS0_": ["address", "address"]
   }
 }

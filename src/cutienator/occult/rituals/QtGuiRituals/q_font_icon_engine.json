@@ -51,6 +51,23 @@
       "nothing", "address", "address", "address", "int", "int"
     ],
     "ritual_own_ZNK15QFontIconEngine6stringEv": ["text", "address"],
-    "ritual_own_ZNK15QFontIconEngine5glyphEv": ["unsigned int", "address"]
+    "ritual_own_ZNK15QFontIconEngine5glyphEv": ["unsigned int", "address"],
+    "ritual_ZN15QFontIconEngineC1ERKS_": ["address", "address"],
+    "ritual_get_15QFontIconEngine10m_iconName": ["text", "address"],
+    "ritual_get_15QFontIconEngine10m_iconFont": ["address", "address"],
+    "ritual_get_15QFontIconEngine8m_pixmap": ["address", "address"],
+    "ritual_set_15QFontIconEngine8m_pixmap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QFontIconEngine16m_pixmapCacheKey": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_15QFontIconEngine16m_pixmapCacheKey": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_15QFontIconEngine7m_glyph": ["unsigned int", "address"],
+    "ritual_set_15QFontIconEngine7m_glyph": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

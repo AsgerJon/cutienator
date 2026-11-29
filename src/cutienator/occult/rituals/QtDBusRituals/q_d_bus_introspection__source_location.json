@@ -7,6 +7,22 @@
   "sigils": {
     "ritual_ZN18QDBusIntrospection14SourceLocationD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN18QDBusIntrospection14SourceLocationC1Ev": ["address"],
+    "ritual_ZN18QDBusIntrospection14SourceLocationC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_18QDBusIntrospection14SourceLocation10lineNumber": [
+      "long long", "address"
+    ],
+    "ritual_set_18QDBusIntrospection14SourceLocation10lineNumber": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_18QDBusIntrospection14SourceLocation12columnNumber": [
+      "long long", "address"
+    ],
+    "ritual_set_18QDBusIntrospection14SourceLocation12columnNumber": [
+      "nothing", "address", "long long"
     ]
   }
 }

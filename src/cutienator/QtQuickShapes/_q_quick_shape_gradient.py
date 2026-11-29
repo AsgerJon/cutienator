@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,7 +48,8 @@ class QQuickShapeGradient(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQuickShapeGradient that has a ritual and that
   Python can call so far, 5 names in all: 'metaObject', 'tr', 'spread',
   'setSpread', 'spreadChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickShapeGradient that Python can
+  read are attributes, 1 in all: 'm_spread'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -158,12 +161,29 @@ class QQuickShapeGradient(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickShapeGradient, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_spread = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_spread.GET
+  def _getM_spread(self) -> SpreadMode:
+    """
+    Reads Qt's data member 'QQuickShapeGradient::SpreadMode
+    QQuickShapeGradient::m_spread'.
+    """
+    #  reads the data member SpreadMode QQuickShapeGradient::m_spread
+    return QQuickShapeGradient.SpreadMode(self.uglySide.call(
+        'ritual_get_19QQuickShapeGradient8m_spread',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -208,6 +228,20 @@ class QQuickShapeGradient(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_spread.SET
+  def _setM_spread(self, value: SpreadMode) -> None:
+    """
+    Writes Qt's data member 'QQuickShapeGradient::SpreadMode
+    QQuickShapeGradient::m_spread'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickShapeGradient.SpreadMode):
+      raise TypeException('m_spread', value, QQuickShapeGradient.SpreadMode)
+    #  writes the data member SpreadMode QQuickShapeGradient::m_spread
+    self.uglySide.call(
+        'ritual_set_19QQuickShapeGradient8m_spread', value.value,
+    )
 
   @overload(SpreadMode)
   def setSpread(self, mode: SpreadMode) -> None:

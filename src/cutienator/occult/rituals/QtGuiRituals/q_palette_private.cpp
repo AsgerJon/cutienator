@@ -43,3 +43,59 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15QPalettePrivateD1Ev(QPalettePrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qatomic.h>
+
+//  QPalettePrivate::QPalettePrivate(const QPalettePrivate &other)
+extern "C" Q_DECL_EXPORT
+QPalettePrivate *ritual_ZN15QPalettePrivateC1ERKS_(
+    const QPalettePrivate *other) {
+  return new QPalettePrivate(*other);
+}
+
+//  reads the data member QAtomicInt QPalettePrivate::ref
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_15QPalettePrivate3ref(QPalettePrivate *self) {
+  return &self->ref;
+}
+
+//  writes the data member QAtomicInt QPalettePrivate::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPalettePrivate3ref(
+    QPalettePrivate *self,
+    const QAtomicInt *value) {
+  self->ref = *value;
+}
+
+//  reads the data member QPalette::ResolveMask QPalettePrivate::resolveMask
+extern "C" Q_DECL_EXPORT
+QPalette::ResolveMask ritual_get_15QPalettePrivate11resolveMask(
+    QPalettePrivate *self) {
+  return self->resolveMask;
+}
+
+//  writes the data member QPalette::ResolveMask QPalettePrivate::resolveMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPalettePrivate11resolveMask(
+    QPalettePrivate *self,
+    QPalette::ResolveMask value) {
+  self->resolveMask = value;
+}
+
+//  reads the data member int QPalettePrivate::detach_no
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QPalettePrivate9detach_no(QPalettePrivate *self) {
+  return self->detach_no;
+}
+
+//  writes the data member int QPalettePrivate::detach_no
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPalettePrivate9detach_no(
+    QPalettePrivate *self,
+    int value) {
+  self->detach_no = value;
+}

@@ -21,3 +21,33 @@ const QNetworkCookieJar *ritual_ZNK24QNetworkCookieJarPrivate6q_funcEv(
     const QNetworkCookieJarPrivate *self) {
   return self->q_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtNetwork/qnetworkcookie.h>
+#include <QtCore/qlist.h>
+
+//  QNetworkCookieJarPrivate::QNetworkCookieJarPrivate()
+extern "C" Q_DECL_EXPORT
+QNetworkCookieJarPrivate *ritual_ZN24QNetworkCookieJarPrivateC1Ev() {
+  return new QNetworkCookieJarPrivate();
+}
+
+//  reads the data member QList<QNetworkCookie>
+//      QNetworkCookieJarPrivate::allCookies
+extern "C" Q_DECL_EXPORT
+QList<QNetworkCookie> *ritual_get_24QNetworkCookieJarPrivate10allCookies(
+    QNetworkCookieJarPrivate *self) {
+  return &self->allCookies;
+}
+
+//  writes the data member QList<QNetworkCookie>
+//      QNetworkCookieJarPrivate::allCookies
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QNetworkCookieJarPrivate10allCookies(
+    QNetworkCookieJarPrivate *self,
+    const QList<QNetworkCookie> *value) {
+  self->allCookies = *value;
+}

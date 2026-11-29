@@ -314,3 +314,58 @@ bool ritual_own_ZN6QQmlJS3AST13ObjectPattern33convertLiteralToAssignmentPatternE
       errorLocation,
       errorMessage);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member PatternPropertyList *
+//      QQmlJS::AST::ObjectPattern::properties
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::PatternPropertyList *ritual_get_6QQmlJS3AST13ObjectPattern10properties(
+    QQmlJS::AST::ObjectPattern *self) {
+  return self->properties;
+}
+
+//  writes the data member PatternPropertyList *
+//      QQmlJS::AST::ObjectPattern::properties
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST13ObjectPattern10properties(
+    QQmlJS::AST::ObjectPattern *self,
+    QQmlJS::AST::PatternPropertyList *value) {
+  self->properties = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ObjectPattern::lbraceToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST13ObjectPattern11lbraceToken(
+    QQmlJS::AST::ObjectPattern *self) {
+  return &self->lbraceToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ObjectPattern::lbraceToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST13ObjectPattern11lbraceToken(
+    QQmlJS::AST::ObjectPattern *self,
+    const QQmlJS::SourceLocation *value) {
+  self->lbraceToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ObjectPattern::rbraceToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST13ObjectPattern11rbraceToken(
+    QQmlJS::AST::ObjectPattern *self) {
+  return &self->rbraceToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ObjectPattern::rbraceToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST13ObjectPattern11rbraceToken(
+    QQmlJS::AST::ObjectPattern *self,
+    const QQmlJS::SourceLocation *value) {
+  self->rbraceToken = *value;
+}

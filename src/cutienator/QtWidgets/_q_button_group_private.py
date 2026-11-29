@@ -15,9 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
-from ..QtCore import QObjectPrivate
+from ..QtCore import QList, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -38,7 +40,9 @@ class QButtonGroupPrivate(QObjectPrivate):
 
   Every function of Qt's QButtonGroupPrivate that has a ritual and that
   Python can call so far, 2 names in all: 'q_func', 'detectCheckedButton'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QButtonGroupPrivate that Python can read are attributes, 2 in all:
+  'buttonList', 'exclusive'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,6 +80,13 @@ class QButtonGroupPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QButtonGroupPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  buttonList = Field()
+  exclusive = Field()
 
   #  Virtual Variables
 
@@ -83,9 +94,62 @@ class QButtonGroupPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @buttonList.GET
+  def _getButtonList(self) -> QList[QAbstractButton]:
+    """
+    Reads Qt's data member 'QList<QAbstractButton *>
+    QButtonGroupPrivate::buttonList' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QButtonGroupPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QAbstractButton *>
+    #      QButtonGroupPrivate::buttonList
+    address = self.uglySide.call(
+        'ritual_get_19QButtonGroupPrivate10buttonList',
+    )
+    from . import QAbstractButton
+    return QList[QAbstractButton]._cuteInside(address, self)
+
+  @exclusive.GET
+  def _getExclusive(self) -> bool:
+    """
+    Reads Qt's data member 'bool QButtonGroupPrivate::exclusive'.
+    """
+    #  reads the data member bool QButtonGroupPrivate::exclusive
+    return self.uglySide.call('ritual_get_19QButtonGroupPrivate9exclusive')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @buttonList.SET
+  def _setButtonList(self, value: QList[QAbstractButton]) -> None:
+    """
+    Writes Qt's data member 'QList<QAbstractButton *>
+    QButtonGroupPrivate::buttonList'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QAbstractButton
+    if isinstance(value, (list, tuple)):
+      value = QList[QAbstractButton](value)
+    if not isinstance(value, QList[QAbstractButton]):
+      raise TypeException('buttonList', value, QList[QAbstractButton])
+    #  writes the data member QList<QAbstractButton *>
+    #      QButtonGroupPrivate::buttonList
+    self.uglySide.call(
+        'ritual_set_19QButtonGroupPrivate10buttonList', self._valueOf(value),
+    )
+
+  @exclusive.SET
+  def _setExclusive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QButtonGroupPrivate::exclusive'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('exclusive', value, bool)
+    #  writes the data member bool QButtonGroupPrivate::exclusive
+    self.uglySide.call('ritual_set_19QButtonGroupPrivate9exclusive', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

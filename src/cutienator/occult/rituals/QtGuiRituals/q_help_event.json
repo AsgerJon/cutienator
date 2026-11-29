@@ -18,6 +18,10 @@
     "ritual_ZNK10QHelpEvent3posEv": ["address", "address"],
     "ritual_ZNK10QHelpEvent9globalPosEv": ["address", "address"],
     "ritual_take_QHelpEvent": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK10QHelpEvent5cloneEv": ["address", "address"]
+    "ritual_own_ZNK10QHelpEvent5cloneEv": ["address", "address"],
+    "ritual_get_10QHelpEvent5m_pos": ["address", "address"],
+    "ritual_set_10QHelpEvent5m_pos": ["nothing", "address", "address"],
+    "ritual_get_10QHelpEvent11m_globalPos": ["address", "address"],
+    "ritual_set_10QHelpEvent11m_globalPos": ["nothing", "address", "address"]
   }
 }

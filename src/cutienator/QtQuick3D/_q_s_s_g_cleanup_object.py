@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..QtCore import QObject
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -36,7 +39,9 @@ class QSSGCleanupObject(QObject):
   Every function of Qt's QSSGCleanupObject that has a ritual and that Python
   can call so far, 2 names in all: 'metaObject', 'cleanupResources'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QSSGCleanupObject that Python can
+  read are attributes, 1 in all: 'm_resourceCleanupQueue'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,12 +100,34 @@ class QSSGCleanupObject(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGCleanupObject, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_resourceCleanupQueue = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_resourceCleanupQueue.GET
+  def _getM_resourceCleanupQueue(self) -> QList[QSSGRenderGraphObject]:
+    """
+    Reads Qt's data member 'QList<QSSGRenderGraphObject *>
+    QSSGCleanupObject::m_resourceCleanupQueue' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGCleanupObject. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QSSGRenderGraphObject *>
+    #      QSSGCleanupObject::m_resourceCleanupQueue
+    address = self.uglySide.call(
+        'ritual_get_17QSSGCleanupObject22m_resourceCleanupQueue',
+    )
+    from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
+    return QList[QSSGRenderGraphObject]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -125,6 +152,29 @@ class QSSGCleanupObject(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_resourceCleanupQueue.SET
+  def _setM_resourceCleanupQueue(
+      self,
+      value: QList[QSSGRenderGraphObject],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QSSGRenderGraphObject *>
+    QSSGCleanupObject::m_resourceCleanupQueue'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGRenderGraphObject](value)
+    if not isinstance(value, QList[QSSGRenderGraphObject]):
+      raise TypeException(
+          'm_resourceCleanupQueue', value, QList[QSSGRenderGraphObject])
+    #  writes the data member QList<QSSGRenderGraphObject *>
+    #      QSSGCleanupObject::m_resourceCleanupQueue
+    self.uglySide.call(
+        'ritual_set_17QSSGCleanupObject22m_resourceCleanupQueue',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

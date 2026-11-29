@@ -29,6 +29,52 @@
     ],
     "ritual_ZN29QDBusAbstractInterfacePrivate22_q_serviceOwnerChangedERK7QStringS2_S2_": [
       "nothing", "address", "text", "text", "text"
+    ],
+    "ritual_get_29QDBusAbstractInterfacePrivate10connection": [
+      "address", "address"
+    ],
+    "ritual_set_29QDBusAbstractInterfacePrivate10connection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QDBusAbstractInterfacePrivate7service": ["text", "address"],
+    "ritual_set_29QDBusAbstractInterfacePrivate7service": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_29QDBusAbstractInterfacePrivate12currentOwner": [
+      "text", "address"
+    ],
+    "ritual_set_29QDBusAbstractInterfacePrivate12currentOwner": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_29QDBusAbstractInterfacePrivate4path": ["text", "address"],
+    "ritual_set_29QDBusAbstractInterfacePrivate4path": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_29QDBusAbstractInterfacePrivate9interface": [
+      "text", "address"
+    ],
+    "ritual_set_29QDBusAbstractInterfacePrivate9interface": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_29QDBusAbstractInterfacePrivate9lastError": [
+      "address", "address"
+    ],
+    "ritual_set_29QDBusAbstractInterfacePrivate9lastError": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QDBusAbstractInterfacePrivate7timeout": ["int", "address"],
+    "ritual_set_29QDBusAbstractInterfacePrivate7timeout": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QDBusAbstractInterfacePrivate31interactiveAuthorizationAllowed": [
+      "bool", "address"
+    ],
+    "ritual_set_29QDBusAbstractInterfacePrivate31interactiveAuthorizationAllowed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_29QDBusAbstractInterfacePrivate7isValid": ["bool", "address"],
+    "ritual_set_29QDBusAbstractInterfacePrivate7isValid": [
+      "nothing", "address", "bool"
     ]
   }
 }

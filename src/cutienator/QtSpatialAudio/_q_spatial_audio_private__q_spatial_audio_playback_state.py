@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -43,7 +45,10 @@ class QSpatialAudioPlaybackState(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QSpatialAudioPrivate::QSpatialAudioPlaybackState
   that has a ritual and that Python can call so far, 4 names in all: 'pause',
   'resume', 'setLoops', 'format'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's
+  QSpatialAudioPrivate::QSpatialAudioPlaybackState that Python can read are
+  attributes, 3 in all: 'm_currentSample', 'm_currentLoop', 'm_buffer'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,12 +92,62 @@ class QSpatialAudioPlaybackState(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's
+  #  QSpatialAudioPrivate::QSpatialAudioPlaybackState, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_currentSample = Field()
+  m_currentLoop = Field()
+  m_buffer = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_currentSample.GET
+  def _getM_currentSample(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QSpatialAudioPrivate::QSpatialAudioPlaybackState::m_currentSample'.
+    """
+    #  reads the data member int
+    #      QSpatialAudioPrivate::QSpatialAudioPlaybackState::m_currentSample
+    return self.uglySide.call(
+        'ritual_get_20QSpatialAudioPrivate26QSpatialAudioPlaybackState15m_c'
+        'urrentSample',
+    )
+
+  @m_currentLoop.GET
+  def _getM_currentLoop(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QSpatialAudioPrivate::QSpatialAudioPlaybackState::m_currentLoop'.
+    """
+    #  reads the data member int
+    #      QSpatialAudioPrivate::QSpatialAudioPlaybackState::m_currentLoop
+    return self.uglySide.call(
+        'ritual_get_20QSpatialAudioPrivate26QSpatialAudioPlaybackState13m_c'
+        'urrentLoop',
+    )
+
+  @m_buffer.GET
+  def _getM_buffer(self) -> QAudioBuffer:
+    """
+    Reads Qt's data member 'QAudioBuffer
+    QSpatialAudioPrivate::QSpatialAudioPlaybackState::m_buffer'.
+    """
+    #  reads the data member const QAudioBuffer
+    #      QSpatialAudioPrivate::QSpatialAudioPlaybackState::m_buffer
+    address = self.uglySide.call(
+        'ritual_get_20QSpatialAudioPrivate26QSpatialAudioPlaybackState8m_bu'
+        'ffer',
+    )
+    from ..QtMultimedia import QAudioBuffer
+    return QAudioBuffer._cuteOwning(address)
 
   def format(self) -> QAudioFormat:
     """
@@ -120,6 +175,40 @@ class QSpatialAudioPlaybackState(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_currentSample.SET
+  def _setM_currentSample(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QSpatialAudioPrivate::QSpatialAudioPlaybackState::m_currentSample'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currentSample', value, int)
+    #  writes the data member int
+    #      QSpatialAudioPrivate::QSpatialAudioPlaybackState::m_currentSample
+    self.uglySide.call(
+        'ritual_set_20QSpatialAudioPrivate26QSpatialAudioPlaybackState15m_c'
+        'urrentSample',
+        value,
+    )
+
+  @m_currentLoop.SET
+  def _setM_currentLoop(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QSpatialAudioPrivate::QSpatialAudioPlaybackState::m_currentLoop'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currentLoop', value, int)
+    #  writes the data member int
+    #      QSpatialAudioPrivate::QSpatialAudioPlaybackState::m_currentLoop
+    self.uglySide.call(
+        'ritual_set_20QSpatialAudioPrivate26QSpatialAudioPlaybackState13m_c'
+        'urrentLoop',
+        value,
+    )
 
   @overload(int)
   def setLoops(self, loops: int) -> None:

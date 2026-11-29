@@ -22,7 +22,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtGui import QOpenGLContext
 else:
@@ -45,17 +45,26 @@ class QOpenGLVertexArrayObjectHelper(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpenGLVertexArrayObjectHelper that has a ritual and
-  that Python can call so far, 6 names in all: 'initializeFromContext',
+  that Python can call so far, 7 names in all: 'initializeFromContext',
   'vertexArrayObjectHelperForContext', 'isValid', 'glGenVertexArrays',
-  'glBindVertexArray', 'glIsVertexArray'. It can be made from Python, in 1
-  way; see '__init__'.
+  'glDeleteVertexArrays', 'glBindVertexArray', 'glIsVertexArray'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QOpenGLVertexArrayObjectHelper::glDeleteVertexArrays(GLsizei
-    n, const GLuint *arrays) const': names 'GLuint', which has no cute class
-    yet.
+  - Qt's 'reads the data member qt_GenVertexArrays_t
+    QOpenGLVertexArrayObjectHelper::GenVertexArrays': gives a type Python has
+    no way to take yet.
+  - Qt's 'reads the data member qt_DeleteVertexArrays_t
+    QOpenGLVertexArrayObjectHelper::DeleteVertexArrays': gives a type Python
+    has no way to take yet.
+  - Qt's 'reads the data member qt_BindVertexArray_t
+    QOpenGLVertexArrayObjectHelper::BindVertexArray': gives a type Python has
+    no way to take yet.
+  - Qt's 'reads the data member qt_IsVertexArray_t
+    QOpenGLVertexArrayObjectHelper::IsVertexArray': gives a type Python has
+    no way to take yet.
 
   What has no ritual
   ------------------
@@ -73,9 +82,6 @@ class QOpenGLVertexArrayObjectHelper(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QOpenGLVertexArrayObjectHelper.
-  - Each name of Qt's QOpenGLVertexArrayObjectHelper that has no cute
-    function yet, 'glDeleteVertexArrays', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -291,6 +297,35 @@ class QOpenGLVertexArrayObjectHelper(CuteMixin, metaclass=MetaCute):
     )
     return arrays.value
 
+  @overload(int, list)
+  def glDeleteVertexArrays(self, n: int, arrays: list) -> None:
+    """
+    Calls Qt's 'void
+    QOpenGLVertexArrayObjectHelper::glDeleteVertexArrays(GLsizei n, const
+    GLuint *arrays) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglvertexarrayobjecthelper.html
+
+    Parameters
+    ----------
+
+    n : int
+      Passed on as it is.
+
+    arrays : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLVertexArrayObjectHelper::glDeleteVertexArrays(GLsizei n,
+    #      const GLuint *arrays) const
+    arrays = (ctypes.c_uint * len(arrays))(*arrays)
+    self.uglySide.call(
+        'ritual_ZNK30QOpenGLVertexArrayObjectHelper20glDeleteVertexArraysEi'
+        'PKj',
+        n, ctypes.addressof(arrays),
+    )
+
   @overload(int)
   def glBindVertexArray(self, array: int) -> None:
     """
@@ -312,17 +347,3 @@ class QOpenGLVertexArrayObjectHelper(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK30QOpenGLVertexArrayObjectHelper17glBindVertexArrayEj',
         array,
     )
-
-  @staticmethod
-  def glDeleteVertexArrays(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLVertexArrayObjectHelper::glDeleteVertexArrays(GLsizei
-    n, const GLuint *arrays) const': names 'GLuint', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLVertexArrayObjectHelper.glDeleteVertexArrays' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLVertexArrayObjectHelper::glDeleteVertexArrays(GLsizei n, "
-        "const GLuint *arrays) const': names 'GLuint', which has no cute "
-        "class yet.")

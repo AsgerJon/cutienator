@@ -14,12 +14,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..QtCore import Qt, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuickEnterKeyAttached(QObject):
@@ -36,7 +43,9 @@ class QQuickEnterKeyAttached(QObject):
   Every function of Qt's QQuickEnterKeyAttached that has a ritual and that
   Python can call so far, 3 names in all: 'metaObject', 'type',
   'typeChanged'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's
+  QQuickEnterKeyAttached that Python can read are attributes, 2 in all:
+  'itemPrivate', 'keyType'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,12 +101,44 @@ class QQuickEnterKeyAttached(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickEnterKeyAttached, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  itemPrivate = Field()
+  keyType = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @itemPrivate.GET
+  def _getItemPrivate(self) -> Optional[QQuickItemPrivate]:
+    """
+    Reads Qt's data member 'QQuickItemPrivate *
+    QQuickEnterKeyAttached::itemPrivate'.
+    """
+    #  reads the data member QQuickItemPrivate *
+    #      QQuickEnterKeyAttached::itemPrivate
+    address = self.uglySide.call(
+        'ritual_get_22QQuickEnterKeyAttached11itemPrivate',
+    )
+    from . import QQuickItemPrivate
+    return QQuickItemPrivate._cuteAt(address)
+
+  @keyType.GET
+  def _getKeyType(self) -> Qt.EnterKeyType:
+    """
+    Reads Qt's data member 'Qt::EnterKeyType
+    QQuickEnterKeyAttached::keyType'.
+    """
+    #  reads the data member Qt::EnterKeyType QQuickEnterKeyAttached::keyType
+    return Qt.EnterKeyType(self.uglySide.call(
+        'ritual_get_22QQuickEnterKeyAttached7keyType',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -143,6 +184,38 @@ class QQuickEnterKeyAttached(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @itemPrivate.SET
+  def _setItemPrivate(self, value: QQuickItemPrivate) -> None:
+    """
+    Writes Qt's data member 'QQuickItemPrivate *
+    QQuickEnterKeyAttached::itemPrivate'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickItemPrivate
+    if not isinstance(value, (QQuickItemPrivate, NoneType)):
+      raise TypeException('itemPrivate', value, QQuickItemPrivate, NoneType)
+    #  writes the data member QQuickItemPrivate *
+    #      QQuickEnterKeyAttached::itemPrivate
+    self.uglySide.call(
+        'ritual_set_22QQuickEnterKeyAttached11itemPrivate',
+        self._addressOf(value),
+    )
+
+  @keyType.SET
+  def _setKeyType(self, value: Qt.EnterKeyType) -> None:
+    """
+    Writes Qt's data member 'Qt::EnterKeyType
+    QQuickEnterKeyAttached::keyType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.EnterKeyType):
+      raise TypeException('keyType', value, Qt.EnterKeyType)
+    #  writes the data member Qt::EnterKeyType
+    #      QQuickEnterKeyAttached::keyType
+    self.uglySide.call(
+        'ritual_set_22QQuickEnterKeyAttached7keyType', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

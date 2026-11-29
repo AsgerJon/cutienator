@@ -258,3 +258,133 @@ void ritual_drop_QFileSystemModelPrivate_QFileSystemNode__QFile_Permissions(
 
 #endif  // QT_CONFIG(filesystemmodel)
 #endif  // QT_CONFIG(filesystemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(filesystemmodel)
+#if QT_CONFIG(filesystemmodel)
+#include <QtCore/qlist.h>
+
+//  reads the data member QString
+//      QFileSystemModelPrivate::QFileSystemNode::fileName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QFileSystemModelPrivate15QFileSystemNode8fileName(
+    QFileSystemModelPrivate::QFileSystemNode *self) {
+  return new QString(self->fileName);
+}
+
+//  writes the data member QString
+//      QFileSystemModelPrivate::QFileSystemNode::fileName
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QFileSystemModelPrivate15QFileSystemNode8fileName(
+    QFileSystemModelPrivate::QFileSystemNode *self,
+    const QString *value) {
+  self->fileName = *value;
+}
+
+//  reads the data member QList<QString>
+//      QFileSystemModelPrivate::QFileSystemNode::visibleChildren
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_23QFileSystemModelPrivate15QFileSystemNode15visibleChildren(
+    QFileSystemModelPrivate::QFileSystemNode *self) {
+  return &self->visibleChildren;
+}
+
+//  writes the data member QList<QString>
+//      QFileSystemModelPrivate::QFileSystemNode::visibleChildren
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QFileSystemModelPrivate15QFileSystemNode15visibleChildren(
+    QFileSystemModelPrivate::QFileSystemNode *self,
+    const QList<QString> *value) {
+  self->visibleChildren = *value;
+}
+
+//  reads the data member QExtendedInformation *
+//      QFileSystemModelPrivate::QFileSystemNode::info
+extern "C" Q_DECL_EXPORT
+QExtendedInformation *ritual_get_23QFileSystemModelPrivate15QFileSystemNode4info(
+    QFileSystemModelPrivate::QFileSystemNode *self) {
+  return self->info;
+}
+
+//  writes the data member QExtendedInformation *
+//      QFileSystemModelPrivate::QFileSystemNode::info
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QFileSystemModelPrivate15QFileSystemNode4info(
+    QFileSystemModelPrivate::QFileSystemNode *self,
+    QExtendedInformation *value) {
+  self->info = value;
+}
+
+//  reads the data member QFileSystemNode *
+//      QFileSystemModelPrivate::QFileSystemNode::parent
+extern "C" Q_DECL_EXPORT
+QFileSystemModelPrivate::QFileSystemNode *ritual_get_23QFileSystemModelPrivate15QFileSystemNode6parent(
+    QFileSystemModelPrivate::QFileSystemNode *self) {
+  return self->parent;
+}
+
+//  writes the data member QFileSystemNode *
+//      QFileSystemModelPrivate::QFileSystemNode::parent
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QFileSystemModelPrivate15QFileSystemNode6parent(
+    QFileSystemModelPrivate::QFileSystemNode *self,
+    QFileSystemModelPrivate::QFileSystemNode *value) {
+  self->parent = value;
+}
+
+//  reads the data member int
+//      QFileSystemModelPrivate::QFileSystemNode::dirtyChildrenIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QFileSystemModelPrivate15QFileSystemNode18dirtyChildrenIndex(
+    QFileSystemModelPrivate::QFileSystemNode *self) {
+  return self->dirtyChildrenIndex;
+}
+
+//  writes the data member int
+//      QFileSystemModelPrivate::QFileSystemNode::dirtyChildrenIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QFileSystemModelPrivate15QFileSystemNode18dirtyChildrenIndex(
+    QFileSystemModelPrivate::QFileSystemNode *self,
+    int value) {
+  self->dirtyChildrenIndex = value;
+}
+
+//  reads the data member bool
+//      QFileSystemModelPrivate::QFileSystemNode::populatedChildren
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QFileSystemModelPrivate15QFileSystemNode17populatedChildren(
+    QFileSystemModelPrivate::QFileSystemNode *self) {
+  return self->populatedChildren;
+}
+
+//  writes the data member bool
+//      QFileSystemModelPrivate::QFileSystemNode::populatedChildren
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QFileSystemModelPrivate15QFileSystemNode17populatedChildren(
+    QFileSystemModelPrivate::QFileSystemNode *self,
+    bool value) {
+  self->populatedChildren = value;
+}
+
+//  reads the data member bool
+//      QFileSystemModelPrivate::QFileSystemNode::isVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QFileSystemModelPrivate15QFileSystemNode9isVisible(
+    QFileSystemModelPrivate::QFileSystemNode *self) {
+  return self->isVisible;
+}
+
+//  writes the data member bool
+//      QFileSystemModelPrivate::QFileSystemNode::isVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QFileSystemModelPrivate15QFileSystemNode9isVisible(
+    QFileSystemModelPrivate::QFileSystemNode *self,
+    bool value) {
+  self->isVisible = value;
+}
+
+#endif  // QT_CONFIG(filesystemmodel)
+#endif  // QT_CONFIG(filesystemmodel)

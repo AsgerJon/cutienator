@@ -217,3 +217,21 @@ void ritual_own_ZN17QPlatformMenuItem20setHasExclusiveGroupEb(
     bool hasExclusiveGroup) {
   self->QPlatformMenuItem::setHasExclusiveGroup(hasExclusiveGroup);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member quintptr QPlatformMenuItem::m_tag
+extern "C" Q_DECL_EXPORT
+quintptr ritual_get_17QPlatformMenuItem5m_tag(QPlatformMenuItem *self) {
+  return self->m_tag;
+}
+
+//  writes the data member quintptr QPlatformMenuItem::m_tag
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPlatformMenuItem5m_tag(
+    QPlatformMenuItem *self,
+    quintptr value) {
+  self->m_tag = value;
+}

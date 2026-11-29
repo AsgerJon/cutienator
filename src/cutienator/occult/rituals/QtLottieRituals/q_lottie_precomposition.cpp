@@ -290,3 +290,22 @@ void ritual_map_drop_QMap_QString_QLottiePrecomposition_ptr(
     QMap<QString, QLottiePrecomposition *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString QLottiePrecomposition::m_refId
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QLottiePrecomposition7m_refId(
+    QLottiePrecomposition *self) {
+  return new QString(self->m_refId);
+}
+
+//  writes the data member QString QLottiePrecomposition::m_refId
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QLottiePrecomposition7m_refId(
+    QLottiePrecomposition *self,
+    const QString *value) {
+  self->m_refId = *value;
+}

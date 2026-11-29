@@ -2500,3 +2500,698 @@ bool ritual_own_ZNK10QRhiVulkan12isDeviceLostEv(const QRhiVulkan *self) {
 }
 
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(vulkan)
+#include <QtCore/qbitarray.h>
+#include <QtGui/6.12.0/QtGui/rhi/qrhi_platform.h>
+#include <QtCore/qlist.h>
+#include <QtCore/QByteArray>
+
+//  reads the data member QVulkanInstance * QRhiVulkan::inst
+extern "C" Q_DECL_EXPORT
+QVulkanInstance *ritual_get_10QRhiVulkan4inst(QRhiVulkan *self) {
+  return self->inst;
+}
+
+//  writes the data member QVulkanInstance * QRhiVulkan::inst
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan4inst(QRhiVulkan *self, QVulkanInstance *value) {
+  self->inst = value;
+}
+
+//  reads the data member QWindow * QRhiVulkan::maybeWindow
+extern "C" Q_DECL_EXPORT
+QWindow *ritual_get_10QRhiVulkan11maybeWindow(QRhiVulkan *self) {
+  return self->maybeWindow;
+}
+
+//  writes the data member QWindow * QRhiVulkan::maybeWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan11maybeWindow(QRhiVulkan *self, QWindow *value) {
+  self->maybeWindow = value;
+}
+
+//  reads the data member QByteArrayList
+//      QRhiVulkan::requestedDeviceExtensions
+extern "C" Q_DECL_EXPORT
+QList<QByteArray> *ritual_get_10QRhiVulkan25requestedDeviceExtensions(
+    QRhiVulkan *self) {
+  return &self->requestedDeviceExtensions;
+}
+
+//  writes the data member QByteArrayList
+//      QRhiVulkan::requestedDeviceExtensions
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan25requestedDeviceExtensions(
+    QRhiVulkan *self,
+    const QList<QByteArray> *value) {
+  self->requestedDeviceExtensions = *value;
+}
+
+//  reads the data member bool QRhiVulkan::importedDevice
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10QRhiVulkan14importedDevice(QRhiVulkan *self) {
+  return self->importedDevice;
+}
+
+//  writes the data member bool QRhiVulkan::importedDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan14importedDevice(QRhiVulkan *self, bool value) {
+  self->importedDevice = value;
+}
+
+//  reads the data member VkPhysicalDevice QRhiVulkan::physDev
+extern "C" Q_DECL_EXPORT
+VkPhysicalDevice ritual_get_10QRhiVulkan7physDev(QRhiVulkan *self) {
+  return self->physDev;
+}
+
+//  writes the data member VkPhysicalDevice QRhiVulkan::physDev
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan7physDev(
+    QRhiVulkan *self,
+    VkPhysicalDevice value) {
+  self->physDev = value;
+}
+
+//  reads the data member VkDevice QRhiVulkan::dev
+extern "C" Q_DECL_EXPORT
+VkDevice ritual_get_10QRhiVulkan3dev(QRhiVulkan *self) {
+  return self->dev;
+}
+
+//  writes the data member VkDevice QRhiVulkan::dev
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan3dev(QRhiVulkan *self, VkDevice value) {
+  self->dev = value;
+}
+
+//  reads the data member quint32 QRhiVulkan::gfxQueueFamilyIdx
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_10QRhiVulkan17gfxQueueFamilyIdx(QRhiVulkan *self) {
+  return self->gfxQueueFamilyIdx;
+}
+
+//  writes the data member quint32 QRhiVulkan::gfxQueueFamilyIdx
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan17gfxQueueFamilyIdx(
+    QRhiVulkan *self,
+    quint32 value) {
+  self->gfxQueueFamilyIdx = value;
+}
+
+//  reads the data member quint32 QRhiVulkan::gfxQueueIdx
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_10QRhiVulkan11gfxQueueIdx(QRhiVulkan *self) {
+  return self->gfxQueueIdx;
+}
+
+//  writes the data member quint32 QRhiVulkan::gfxQueueIdx
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan11gfxQueueIdx(QRhiVulkan *self, quint32 value) {
+  self->gfxQueueIdx = value;
+}
+
+//  reads the data member VkQueue QRhiVulkan::gfxQueue
+extern "C" Q_DECL_EXPORT
+VkQueue ritual_get_10QRhiVulkan8gfxQueue(QRhiVulkan *self) {
+  return self->gfxQueue;
+}
+
+//  writes the data member VkQueue QRhiVulkan::gfxQueue
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan8gfxQueue(QRhiVulkan *self, VkQueue value) {
+  self->gfxQueue = value;
+}
+
+//  reads the data member quint32 QRhiVulkan::timestampValidBits
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_10QRhiVulkan18timestampValidBits(QRhiVulkan *self) {
+  return self->timestampValidBits;
+}
+
+//  writes the data member quint32 QRhiVulkan::timestampValidBits
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan18timestampValidBits(
+    QRhiVulkan *self,
+    quint32 value) {
+  self->timestampValidBits = value;
+}
+
+//  reads the data member bool QRhiVulkan::importedAllocator
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10QRhiVulkan17importedAllocator(QRhiVulkan *self) {
+  return self->importedAllocator;
+}
+
+//  writes the data member bool QRhiVulkan::importedAllocator
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan17importedAllocator(
+    QRhiVulkan *self,
+    bool value) {
+  self->importedAllocator = value;
+}
+
+//  reads the data member QVkAllocator QRhiVulkan::allocator
+extern "C" Q_DECL_EXPORT
+QVkAllocator ritual_get_10QRhiVulkan9allocator(QRhiVulkan *self) {
+  return self->allocator;
+}
+
+//  writes the data member QVkAllocator QRhiVulkan::allocator
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan9allocator(
+    QRhiVulkan *self,
+    QVkAllocator value) {
+  self->allocator = value;
+}
+
+//  reads the data member QVulkanFunctions * QRhiVulkan::f
+extern "C" Q_DECL_EXPORT
+QVulkanFunctions *ritual_get_10QRhiVulkan1f(QRhiVulkan *self) {
+  return self->f;
+}
+
+//  writes the data member QVulkanFunctions * QRhiVulkan::f
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan1f(QRhiVulkan *self, QVulkanFunctions *value) {
+  self->f = value;
+}
+
+//  reads the data member QVulkanDeviceFunctions * QRhiVulkan::df
+extern "C" Q_DECL_EXPORT
+QVulkanDeviceFunctions *ritual_get_10QRhiVulkan2df(QRhiVulkan *self) {
+  return self->df;
+}
+
+//  writes the data member QVulkanDeviceFunctions * QRhiVulkan::df
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan2df(
+    QRhiVulkan *self,
+    QVulkanDeviceFunctions *value) {
+  self->df = value;
+}
+
+//  reads the data member QRhi::Flags QRhiVulkan::rhiFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_10QRhiVulkan8rhiFlags(QRhiVulkan *self) {
+  return static_cast<int>(self->rhiFlags.toInt());
+}
+
+//  writes the data member QRhi::Flags QRhiVulkan::rhiFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan8rhiFlags(QRhiVulkan *self, int value) {
+  self->rhiFlags = QFlags<QRhi::Flag>::fromInt(value);
+}
+
+//  reads the data member VkDeviceSize QRhiVulkan::ubufAlign
+extern "C" Q_DECL_EXPORT
+unsigned long long ritual_get_10QRhiVulkan9ubufAlign(QRhiVulkan *self) {
+  return self->ubufAlign;
+}
+
+//  writes the data member VkDeviceSize QRhiVulkan::ubufAlign
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan9ubufAlign(
+    QRhiVulkan *self,
+    unsigned long long value) {
+  self->ubufAlign = value;
+}
+
+//  reads the data member VkDeviceSize QRhiVulkan::texbufAlign
+extern "C" Q_DECL_EXPORT
+unsigned long long ritual_get_10QRhiVulkan11texbufAlign(QRhiVulkan *self) {
+  return self->texbufAlign;
+}
+
+//  writes the data member VkDeviceSize QRhiVulkan::texbufAlign
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan11texbufAlign(
+    QRhiVulkan *self,
+    unsigned long long value) {
+  self->texbufAlign = value;
+}
+
+//  reads the data member bool QRhiVulkan::deviceLost
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10QRhiVulkan10deviceLost(QRhiVulkan *self) {
+  return self->deviceLost;
+}
+
+//  writes the data member bool QRhiVulkan::deviceLost
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan10deviceLost(QRhiVulkan *self, bool value) {
+  self->deviceLost = value;
+}
+
+//  reads the data member bool
+//      QRhiVulkan::releaseCachedResourcesCalledBeforeFrameStart
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10QRhiVulkan44releaseCachedResourcesCalledBeforeFrameStart(
+    QRhiVulkan *self) {
+  return self->releaseCachedResourcesCalledBeforeFrameStart;
+}
+
+//  writes the data member bool
+//      QRhiVulkan::releaseCachedResourcesCalledBeforeFrameStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan44releaseCachedResourcesCalledBeforeFrameStart(
+    QRhiVulkan *self,
+    bool value) {
+  self->releaseCachedResourcesCalledBeforeFrameStart = value;
+}
+
+#if defined(VK_EXT_debug_utils)
+//  reads the data member PFN_vkSetDebugUtilsObjectNameEXT
+//      QRhiVulkan::vkSetDebugUtilsObjectNameEXT
+extern "C" Q_DECL_EXPORT
+void *ritual_get_10QRhiVulkan28vkSetDebugUtilsObjectNameEXT(
+    QRhiVulkan *self) {
+  return reinterpret_cast<void *>(self->vkSetDebugUtilsObjectNameEXT);
+}
+#endif  // defined(VK_EXT_debug_utils)
+
+#if defined(VK_EXT_debug_utils)
+//  writes the data member PFN_vkSetDebugUtilsObjectNameEXT
+//      QRhiVulkan::vkSetDebugUtilsObjectNameEXT
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan28vkSetDebugUtilsObjectNameEXT(
+    QRhiVulkan *self,
+    void *value) {
+  self->vkSetDebugUtilsObjectNameEXT = reinterpret_cast<PFN_vkSetDebugUtilsObjectNameEXT>(value);
+}
+#endif  // defined(VK_EXT_debug_utils)
+
+#if defined(VK_EXT_debug_utils)
+//  reads the data member PFN_vkCmdBeginDebugUtilsLabelEXT
+//      QRhiVulkan::vkCmdBeginDebugUtilsLabelEXT
+extern "C" Q_DECL_EXPORT
+void *ritual_get_10QRhiVulkan28vkCmdBeginDebugUtilsLabelEXT(
+    QRhiVulkan *self) {
+  return reinterpret_cast<void *>(self->vkCmdBeginDebugUtilsLabelEXT);
+}
+#endif  // defined(VK_EXT_debug_utils)
+
+#if defined(VK_EXT_debug_utils)
+//  writes the data member PFN_vkCmdBeginDebugUtilsLabelEXT
+//      QRhiVulkan::vkCmdBeginDebugUtilsLabelEXT
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan28vkCmdBeginDebugUtilsLabelEXT(
+    QRhiVulkan *self,
+    void *value) {
+  self->vkCmdBeginDebugUtilsLabelEXT = reinterpret_cast<PFN_vkCmdBeginDebugUtilsLabelEXT>(value);
+}
+#endif  // defined(VK_EXT_debug_utils)
+
+#if defined(VK_EXT_debug_utils)
+//  reads the data member PFN_vkCmdEndDebugUtilsLabelEXT
+//      QRhiVulkan::vkCmdEndDebugUtilsLabelEXT
+extern "C" Q_DECL_EXPORT
+void *ritual_get_10QRhiVulkan26vkCmdEndDebugUtilsLabelEXT(QRhiVulkan *self) {
+  return reinterpret_cast<void *>(self->vkCmdEndDebugUtilsLabelEXT);
+}
+#endif  // defined(VK_EXT_debug_utils)
+
+#if defined(VK_EXT_debug_utils)
+//  writes the data member PFN_vkCmdEndDebugUtilsLabelEXT
+//      QRhiVulkan::vkCmdEndDebugUtilsLabelEXT
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan26vkCmdEndDebugUtilsLabelEXT(
+    QRhiVulkan *self,
+    void *value) {
+  self->vkCmdEndDebugUtilsLabelEXT = reinterpret_cast<PFN_vkCmdEndDebugUtilsLabelEXT>(value);
+}
+#endif  // defined(VK_EXT_debug_utils)
+
+#if defined(VK_EXT_debug_utils)
+//  reads the data member PFN_vkCmdInsertDebugUtilsLabelEXT
+//      QRhiVulkan::vkCmdInsertDebugUtilsLabelEXT
+extern "C" Q_DECL_EXPORT
+void *ritual_get_10QRhiVulkan29vkCmdInsertDebugUtilsLabelEXT(
+    QRhiVulkan *self) {
+  return reinterpret_cast<void *>(self->vkCmdInsertDebugUtilsLabelEXT);
+}
+#endif  // defined(VK_EXT_debug_utils)
+
+#if defined(VK_EXT_debug_utils)
+//  writes the data member PFN_vkCmdInsertDebugUtilsLabelEXT
+//      QRhiVulkan::vkCmdInsertDebugUtilsLabelEXT
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan29vkCmdInsertDebugUtilsLabelEXT(
+    QRhiVulkan *self,
+    void *value) {
+  self->vkCmdInsertDebugUtilsLabelEXT = reinterpret_cast<PFN_vkCmdInsertDebugUtilsLabelEXT>(value);
+}
+#endif  // defined(VK_EXT_debug_utils)
+
+//  reads the data member PFN_vkCreateSwapchainKHR
+//      QRhiVulkan::vkCreateSwapchainKHR
+extern "C" Q_DECL_EXPORT
+void *ritual_get_10QRhiVulkan20vkCreateSwapchainKHR(QRhiVulkan *self) {
+  return reinterpret_cast<void *>(self->vkCreateSwapchainKHR);
+}
+
+//  writes the data member PFN_vkCreateSwapchainKHR
+//      QRhiVulkan::vkCreateSwapchainKHR
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan20vkCreateSwapchainKHR(
+    QRhiVulkan *self,
+    void *value) {
+  self->vkCreateSwapchainKHR = reinterpret_cast<PFN_vkCreateSwapchainKHR>(value);
+}
+
+//  reads the data member PFN_vkDestroySwapchainKHR
+//      QRhiVulkan::vkDestroySwapchainKHR
+extern "C" Q_DECL_EXPORT
+void *ritual_get_10QRhiVulkan21vkDestroySwapchainKHR(QRhiVulkan *self) {
+  return reinterpret_cast<void *>(self->vkDestroySwapchainKHR);
+}
+
+//  writes the data member PFN_vkDestroySwapchainKHR
+//      QRhiVulkan::vkDestroySwapchainKHR
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan21vkDestroySwapchainKHR(
+    QRhiVulkan *self,
+    void *value) {
+  self->vkDestroySwapchainKHR = reinterpret_cast<PFN_vkDestroySwapchainKHR>(value);
+}
+
+//  reads the data member PFN_vkGetSwapchainImagesKHR
+//      QRhiVulkan::vkGetSwapchainImagesKHR
+extern "C" Q_DECL_EXPORT
+void *ritual_get_10QRhiVulkan23vkGetSwapchainImagesKHR(QRhiVulkan *self) {
+  return reinterpret_cast<void *>(self->vkGetSwapchainImagesKHR);
+}
+
+//  writes the data member PFN_vkGetSwapchainImagesKHR
+//      QRhiVulkan::vkGetSwapchainImagesKHR
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan23vkGetSwapchainImagesKHR(
+    QRhiVulkan *self,
+    void *value) {
+  self->vkGetSwapchainImagesKHR = reinterpret_cast<PFN_vkGetSwapchainImagesKHR>(value);
+}
+
+//  reads the data member PFN_vkAcquireNextImageKHR
+//      QRhiVulkan::vkAcquireNextImageKHR
+extern "C" Q_DECL_EXPORT
+void *ritual_get_10QRhiVulkan21vkAcquireNextImageKHR(QRhiVulkan *self) {
+  return reinterpret_cast<void *>(self->vkAcquireNextImageKHR);
+}
+
+//  writes the data member PFN_vkAcquireNextImageKHR
+//      QRhiVulkan::vkAcquireNextImageKHR
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan21vkAcquireNextImageKHR(
+    QRhiVulkan *self,
+    void *value) {
+  self->vkAcquireNextImageKHR = reinterpret_cast<PFN_vkAcquireNextImageKHR>(value);
+}
+
+//  reads the data member PFN_vkQueuePresentKHR QRhiVulkan::vkQueuePresentKHR
+extern "C" Q_DECL_EXPORT
+void *ritual_get_10QRhiVulkan17vkQueuePresentKHR(QRhiVulkan *self) {
+  return reinterpret_cast<void *>(self->vkQueuePresentKHR);
+}
+
+//  writes the data member PFN_vkQueuePresentKHR
+//      QRhiVulkan::vkQueuePresentKHR
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan17vkQueuePresentKHR(
+    QRhiVulkan *self,
+    void *value) {
+  self->vkQueuePresentKHR = reinterpret_cast<PFN_vkQueuePresentKHR>(value);
+}
+
+//  reads the data member PFN_vkGetPhysicalDeviceSurfaceCapabilitiesKHR
+//      QRhiVulkan::vkGetPhysicalDeviceSurfaceCapabilitiesKHR
+extern "C" Q_DECL_EXPORT
+void *ritual_get_10QRhiVulkan41vkGetPhysicalDeviceSurfaceCapabilitiesKHR(
+    QRhiVulkan *self) {
+  return reinterpret_cast<void *>(self->vkGetPhysicalDeviceSurfaceCapabilitiesKHR);
+}
+
+//  writes the data member PFN_vkGetPhysicalDeviceSurfaceCapabilitiesKHR
+//      QRhiVulkan::vkGetPhysicalDeviceSurfaceCapabilitiesKHR
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan41vkGetPhysicalDeviceSurfaceCapabilitiesKHR(
+    QRhiVulkan *self,
+    void *value) {
+  self->vkGetPhysicalDeviceSurfaceCapabilitiesKHR = reinterpret_cast<PFN_vkGetPhysicalDeviceSurfaceCapabilitiesKHR>(value);
+}
+
+//  reads the data member PFN_vkGetPhysicalDeviceSurfaceFormatsKHR
+//      QRhiVulkan::vkGetPhysicalDeviceSurfaceFormatsKHR
+extern "C" Q_DECL_EXPORT
+void *ritual_get_10QRhiVulkan36vkGetPhysicalDeviceSurfaceFormatsKHR(
+    QRhiVulkan *self) {
+  return reinterpret_cast<void *>(self->vkGetPhysicalDeviceSurfaceFormatsKHR);
+}
+
+//  writes the data member PFN_vkGetPhysicalDeviceSurfaceFormatsKHR
+//      QRhiVulkan::vkGetPhysicalDeviceSurfaceFormatsKHR
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan36vkGetPhysicalDeviceSurfaceFormatsKHR(
+    QRhiVulkan *self,
+    void *value) {
+  self->vkGetPhysicalDeviceSurfaceFormatsKHR = reinterpret_cast<PFN_vkGetPhysicalDeviceSurfaceFormatsKHR>(value);
+}
+
+//  reads the data member PFN_vkGetPhysicalDeviceSurfacePresentModesKHR
+//      QRhiVulkan::vkGetPhysicalDeviceSurfacePresentModesKHR
+extern "C" Q_DECL_EXPORT
+void *ritual_get_10QRhiVulkan41vkGetPhysicalDeviceSurfacePresentModesKHR(
+    QRhiVulkan *self) {
+  return reinterpret_cast<void *>(self->vkGetPhysicalDeviceSurfacePresentModesKHR);
+}
+
+//  writes the data member PFN_vkGetPhysicalDeviceSurfacePresentModesKHR
+//      QRhiVulkan::vkGetPhysicalDeviceSurfacePresentModesKHR
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan41vkGetPhysicalDeviceSurfacePresentModesKHR(
+    QRhiVulkan *self,
+    void *value) {
+  self->vkGetPhysicalDeviceSurfacePresentModesKHR = reinterpret_cast<PFN_vkGetPhysicalDeviceSurfacePresentModesKHR>(value);
+}
+
+#if defined(VK_KHR_create_renderpass2)
+//  reads the data member PFN_vkCreateRenderPass2KHR
+//      QRhiVulkan::vkCreateRenderPass2KHR
+extern "C" Q_DECL_EXPORT
+void *ritual_get_10QRhiVulkan22vkCreateRenderPass2KHR(QRhiVulkan *self) {
+  return reinterpret_cast<void *>(self->vkCreateRenderPass2KHR);
+}
+#endif  // defined(VK_KHR_create_renderpass2)
+
+#if defined(VK_KHR_create_renderpass2)
+//  writes the data member PFN_vkCreateRenderPass2KHR
+//      QRhiVulkan::vkCreateRenderPass2KHR
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan22vkCreateRenderPass2KHR(
+    QRhiVulkan *self,
+    void *value) {
+  self->vkCreateRenderPass2KHR = reinterpret_cast<PFN_vkCreateRenderPass2KHR>(value);
+}
+#endif  // defined(VK_KHR_create_renderpass2)
+
+#if defined(VK_EXT_device_fault)
+//  reads the data member PFN_vkGetDeviceFaultInfoEXT
+//      QRhiVulkan::vkGetDeviceFaultInfoEXT
+extern "C" Q_DECL_EXPORT
+void *ritual_get_10QRhiVulkan23vkGetDeviceFaultInfoEXT(QRhiVulkan *self) {
+  return reinterpret_cast<void *>(self->vkGetDeviceFaultInfoEXT);
+}
+#endif  // defined(VK_EXT_device_fault)
+
+#if defined(VK_EXT_device_fault)
+//  writes the data member PFN_vkGetDeviceFaultInfoEXT
+//      QRhiVulkan::vkGetDeviceFaultInfoEXT
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan23vkGetDeviceFaultInfoEXT(
+    QRhiVulkan *self,
+    void *value) {
+  self->vkGetDeviceFaultInfoEXT = reinterpret_cast<PFN_vkGetDeviceFaultInfoEXT>(value);
+}
+#endif  // defined(VK_EXT_device_fault)
+
+//  reads the data member VkPipelineCache QRhiVulkan::pipelineCache
+extern "C" Q_DECL_EXPORT
+VkPipelineCache ritual_get_10QRhiVulkan13pipelineCache(QRhiVulkan *self) {
+  return self->pipelineCache;
+}
+
+//  writes the data member VkPipelineCache QRhiVulkan::pipelineCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan13pipelineCache(
+    QRhiVulkan *self,
+    VkPipelineCache value) {
+  self->pipelineCache = value;
+}
+
+//  reads the data member VkQueryPool QRhiVulkan::timestampQueryPool
+extern "C" Q_DECL_EXPORT
+VkQueryPool ritual_get_10QRhiVulkan18timestampQueryPool(QRhiVulkan *self) {
+  return self->timestampQueryPool;
+}
+
+//  writes the data member VkQueryPool QRhiVulkan::timestampQueryPool
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan18timestampQueryPool(
+    QRhiVulkan *self,
+    VkQueryPool value) {
+  self->timestampQueryPool = value;
+}
+
+//  reads the data member QBitArray QRhiVulkan::timestampQueryPoolMap
+extern "C" Q_DECL_EXPORT
+QBitArray *ritual_get_10QRhiVulkan21timestampQueryPoolMap(QRhiVulkan *self) {
+  return &self->timestampQueryPoolMap;
+}
+
+//  writes the data member QBitArray QRhiVulkan::timestampQueryPoolMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan21timestampQueryPoolMap(
+    QRhiVulkan *self,
+    const QBitArray *value) {
+  self->timestampQueryPoolMap = *value;
+}
+
+//  reads the data member QMatrix4x4 QRhiVulkan::clipCorrectMatrix
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_10QRhiVulkan17clipCorrectMatrix(QRhiVulkan *self) {
+  return &self->clipCorrectMatrix;
+}
+
+//  writes the data member QMatrix4x4 QRhiVulkan::clipCorrectMatrix
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan17clipCorrectMatrix(
+    QRhiVulkan *self,
+    const QMatrix4x4 *value) {
+  self->clipCorrectMatrix = *value;
+}
+
+//  reads the data member QVkSwapChain * QRhiVulkan::currentSwapChain
+extern "C" Q_DECL_EXPORT
+QVkSwapChain *ritual_get_10QRhiVulkan16currentSwapChain(QRhiVulkan *self) {
+  return self->currentSwapChain;
+}
+
+//  writes the data member QVkSwapChain * QRhiVulkan::currentSwapChain
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan16currentSwapChain(
+    QRhiVulkan *self,
+    QVkSwapChain *value) {
+  self->currentSwapChain = value;
+}
+
+//  reads the data member QRhiVulkanNativeHandles
+//      QRhiVulkan::nativeHandlesStruct
+extern "C" Q_DECL_EXPORT
+QRhiVulkanNativeHandles *ritual_get_10QRhiVulkan19nativeHandlesStruct(
+    QRhiVulkan *self) {
+  return &self->nativeHandlesStruct;
+}
+
+//  writes the data member QRhiVulkanNativeHandles
+//      QRhiVulkan::nativeHandlesStruct
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan19nativeHandlesStruct(
+    QRhiVulkan *self,
+    const QRhiVulkanNativeHandles *value) {
+  self->nativeHandlesStruct = *value;
+}
+
+//  reads the data member QRhiDriverInfo QRhiVulkan::driverInfoStruct
+extern "C" Q_DECL_EXPORT
+QRhiDriverInfo *ritual_get_10QRhiVulkan16driverInfoStruct(QRhiVulkan *self) {
+  return &self->driverInfoStruct;
+}
+
+//  writes the data member QRhiDriverInfo QRhiVulkan::driverInfoStruct
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan16driverInfoStruct(
+    QRhiVulkan *self,
+    const QRhiDriverInfo *value) {
+  self->driverInfoStruct = *value;
+}
+
+//  reads the data member QList<DeferredReleaseEntry>
+//      QRhiVulkan::releaseQueue
+extern "C" Q_DECL_EXPORT
+QList<QRhiVulkan::DeferredReleaseEntry> *ritual_get_10QRhiVulkan12releaseQueue(
+    QRhiVulkan *self) {
+  return &self->releaseQueue;
+}
+
+//  writes the data member QList<DeferredReleaseEntry>
+//      QRhiVulkan::releaseQueue
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan12releaseQueue(
+    QRhiVulkan *self,
+    const QList<QRhiVulkan::DeferredReleaseEntry> *value) {
+  self->releaseQueue = *value;
+}
+
+#if defined(VK_KHR_fragment_shading_rate)
+//  reads the data member PFN_vkCmdSetFragmentShadingRateKHR
+//      QRhiVulkan::vkCmdSetFragmentShadingRateKHR
+extern "C" Q_DECL_EXPORT
+void *ritual_get_10QRhiVulkan30vkCmdSetFragmentShadingRateKHR(
+    QRhiVulkan *self) {
+  return reinterpret_cast<void *>(self->vkCmdSetFragmentShadingRateKHR);
+}
+#endif  // defined(VK_KHR_fragment_shading_rate)
+
+#if defined(VK_KHR_fragment_shading_rate)
+//  writes the data member PFN_vkCmdSetFragmentShadingRateKHR
+//      QRhiVulkan::vkCmdSetFragmentShadingRateKHR
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan30vkCmdSetFragmentShadingRateKHR(
+    QRhiVulkan *self,
+    void *value) {
+  self->vkCmdSetFragmentShadingRateKHR = reinterpret_cast<PFN_vkCmdSetFragmentShadingRateKHR>(value);
+}
+#endif  // defined(VK_KHR_fragment_shading_rate)
+
+//  a VkResult a ritual of QRhiVulkan gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QRhiVulkan__VkResult(VkResult *self) {
+  delete self;
+}
+
+//  a VkFormat a ritual of QRhiVulkan gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QRhiVulkan__VkFormat(VkFormat *self) {
+  delete self;
+}
+
+//  a VkSampleCountFlagBits a ritual of QRhiVulkan gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QRhiVulkan__VkSampleCountFlagBits(
+    VkSampleCountFlagBits *self) {
+  delete self;
+}
+
+//  a VkShaderModule a ritual of QRhiVulkan gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QRhiVulkan__VkShaderModule(VkShaderModule *self) {
+  delete self;
+}
+
+//  a VkCommandBuffer a ritual of QRhiVulkan gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QRhiVulkan__VkCommandBuffer(VkCommandBuffer *self) {
+  delete self;
+}
+
+//  a VkDeviceSize a ritual of QRhiVulkan gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QRhiVulkan__VkDeviceSize(VkDeviceSize *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(vulkan)

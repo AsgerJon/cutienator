@@ -40,3 +40,53 @@ void ritual_ZN17QSslServerPrivate10SocketDataD1Ev(
 }
 
 #endif  // QT_CONFIG(ssl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(ssl)
+
+//  QSslServerPrivate::SocketData::SocketData(const
+//      QSslServerPrivate::SocketData &other)
+extern "C" Q_DECL_EXPORT
+QSslServerPrivate::SocketData *ritual_ZN17QSslServerPrivate10SocketDataC1ERKS0_(
+    const QSslServerPrivate::SocketData *other) {
+  return new QSslServerPrivate::SocketData(*other);
+}
+
+//  reads the data member QMetaObject::Connection
+//      QSslServerPrivate::SocketData::readyReadConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_17QSslServerPrivate10SocketData19readyReadConnection(
+    QSslServerPrivate::SocketData *self) {
+  return &self->readyReadConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QSslServerPrivate::SocketData::readyReadConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSslServerPrivate10SocketData19readyReadConnection(
+    QSslServerPrivate::SocketData *self,
+    const QMetaObject::Connection *value) {
+  self->readyReadConnection = *value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QSslServerPrivate::SocketData::destroyedConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_17QSslServerPrivate10SocketData19destroyedConnection(
+    QSslServerPrivate::SocketData *self) {
+  return &self->destroyedConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QSslServerPrivate::SocketData::destroyedConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSslServerPrivate10SocketData19destroyedConnection(
+    QSslServerPrivate::SocketData *self,
+    const QMetaObject::Connection *value) {
+  self->destroyedConnection = *value;
+}
+
+#endif  // QT_CONFIG(ssl)

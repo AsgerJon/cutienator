@@ -77,3 +77,75 @@ GLboolean ritual_ZNK30QOpenGLVertexArrayObjectHelper15glIsVertexArrayEj(
     GLuint array) {
   return self->glIsVertexArray(array);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qt_GenVertexArrays_t
+//      QOpenGLVertexArrayObjectHelper::GenVertexArrays
+extern "C" Q_DECL_EXPORT
+void *ritual_get_30QOpenGLVertexArrayObjectHelper15GenVertexArrays(
+    QOpenGLVertexArrayObjectHelper *self) {
+  return reinterpret_cast<void *>(self->GenVertexArrays);
+}
+
+//  writes the data member qt_GenVertexArrays_t
+//      QOpenGLVertexArrayObjectHelper::GenVertexArrays
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QOpenGLVertexArrayObjectHelper15GenVertexArrays(
+    QOpenGLVertexArrayObjectHelper *self,
+    void *value) {
+  self->GenVertexArrays = reinterpret_cast<QOpenGLVertexArrayObjectHelper::qt_GenVertexArrays_t>(value);
+}
+
+//  reads the data member qt_DeleteVertexArrays_t
+//      QOpenGLVertexArrayObjectHelper::DeleteVertexArrays
+extern "C" Q_DECL_EXPORT
+void *ritual_get_30QOpenGLVertexArrayObjectHelper18DeleteVertexArrays(
+    QOpenGLVertexArrayObjectHelper *self) {
+  return reinterpret_cast<void *>(self->DeleteVertexArrays);
+}
+
+//  writes the data member qt_DeleteVertexArrays_t
+//      QOpenGLVertexArrayObjectHelper::DeleteVertexArrays
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QOpenGLVertexArrayObjectHelper18DeleteVertexArrays(
+    QOpenGLVertexArrayObjectHelper *self,
+    void *value) {
+  self->DeleteVertexArrays = reinterpret_cast<QOpenGLVertexArrayObjectHelper::qt_DeleteVertexArrays_t>(value);
+}
+
+//  reads the data member qt_BindVertexArray_t
+//      QOpenGLVertexArrayObjectHelper::BindVertexArray
+extern "C" Q_DECL_EXPORT
+void *ritual_get_30QOpenGLVertexArrayObjectHelper15BindVertexArray(
+    QOpenGLVertexArrayObjectHelper *self) {
+  return reinterpret_cast<void *>(self->BindVertexArray);
+}
+
+//  writes the data member qt_BindVertexArray_t
+//      QOpenGLVertexArrayObjectHelper::BindVertexArray
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QOpenGLVertexArrayObjectHelper15BindVertexArray(
+    QOpenGLVertexArrayObjectHelper *self,
+    void *value) {
+  self->BindVertexArray = reinterpret_cast<QOpenGLVertexArrayObjectHelper::qt_BindVertexArray_t>(value);
+}
+
+//  reads the data member qt_IsVertexArray_t
+//      QOpenGLVertexArrayObjectHelper::IsVertexArray
+extern "C" Q_DECL_EXPORT
+void *ritual_get_30QOpenGLVertexArrayObjectHelper13IsVertexArray(
+    QOpenGLVertexArrayObjectHelper *self) {
+  return reinterpret_cast<void *>(self->IsVertexArray);
+}
+
+//  writes the data member qt_IsVertexArray_t
+//      QOpenGLVertexArrayObjectHelper::IsVertexArray
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QOpenGLVertexArrayObjectHelper13IsVertexArray(
+    QOpenGLVertexArrayObjectHelper *self,
+    void *value) {
+  self->IsVertexArray = reinterpret_cast<QOpenGLVertexArrayObjectHelper::qt_IsVertexArray_t>(value);
+}

@@ -15,6 +15,32 @@
     "ritual_ZN15QProcessPrivate7Channel8pipeFromEPS_": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN15QProcessPrivate7ChannelD1Ev": ["nothing", "address"]
+    "ritual_ZN15QProcessPrivate7ChannelD1Ev": ["nothing", "address"],
+    "ritual_ZN15QProcessPrivate7ChannelC1Ev": ["address"],
+    "ritual_ZN15QProcessPrivate7ChannelC1ERKS0_": ["address", "address"],
+    "ritual_get_15QProcessPrivate7Channel4file": ["text", "address"],
+    "ritual_set_15QProcessPrivate7Channel4file": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_15QProcessPrivate7Channel7process": ["address", "address"],
+    "ritual_set_15QProcessPrivate7Channel7process": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QProcessPrivate7Channel8notifier": ["address", "address"],
+    "ritual_set_15QProcessPrivate7Channel8notifier": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QProcessPrivate7Channel4type": ["char", "address"],
+    "ritual_set_15QProcessPrivate7Channel4type": [
+      "nothing", "address", "char"
+    ],
+    "ritual_get_15QProcessPrivate7Channel6closed": ["bool", "address"],
+    "ritual_set_15QProcessPrivate7Channel6closed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QProcessPrivate7Channel6append": ["bool", "address"],
+    "ritual_set_15QProcessPrivate7Channel6append": [
+      "nothing", "address", "bool"
+    ]
   }
 }

@@ -18,3 +18,93 @@ void ritual_ZN19QGles2CommandBuffer17GraphicsPassState9ColorMaskD1Ev(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+
+//  QGles2CommandBuffer::GraphicsPassState::ColorMask::ColorMask()
+extern "C" Q_DECL_EXPORT
+QGles2CommandBuffer::GraphicsPassState::ColorMask *ritual_ZN19QGles2CommandBuffer17GraphicsPassState9ColorMaskC1Ev() {
+  return new QGles2CommandBuffer::GraphicsPassState::ColorMask();
+}
+
+//  QGles2CommandBuffer::GraphicsPassState::ColorMask::ColorMask(const
+//      QGles2CommandBuffer::GraphicsPassState::ColorMask &other)
+extern "C" Q_DECL_EXPORT
+QGles2CommandBuffer::GraphicsPassState::ColorMask *ritual_ZN19QGles2CommandBuffer17GraphicsPassState9ColorMaskC1ERKS1_(
+    const QGles2CommandBuffer::GraphicsPassState::ColorMask *other) {
+  return new QGles2CommandBuffer::GraphicsPassState::ColorMask(*other);
+}
+
+//  reads the data member bool
+//      QGles2CommandBuffer::GraphicsPassState::ColorMask::r
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QGles2CommandBuffer17GraphicsPassState9ColorMask1r(
+    QGles2CommandBuffer::GraphicsPassState::ColorMask *self) {
+  return self->r;
+}
+
+//  writes the data member bool
+//      QGles2CommandBuffer::GraphicsPassState::ColorMask::r
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGles2CommandBuffer17GraphicsPassState9ColorMask1r(
+    QGles2CommandBuffer::GraphicsPassState::ColorMask *self,
+    bool value) {
+  self->r = value;
+}
+
+//  reads the data member bool
+//      QGles2CommandBuffer::GraphicsPassState::ColorMask::g
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QGles2CommandBuffer17GraphicsPassState9ColorMask1g(
+    QGles2CommandBuffer::GraphicsPassState::ColorMask *self) {
+  return self->g;
+}
+
+//  writes the data member bool
+//      QGles2CommandBuffer::GraphicsPassState::ColorMask::g
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGles2CommandBuffer17GraphicsPassState9ColorMask1g(
+    QGles2CommandBuffer::GraphicsPassState::ColorMask *self,
+    bool value) {
+  self->g = value;
+}
+
+//  reads the data member bool
+//      QGles2CommandBuffer::GraphicsPassState::ColorMask::b
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QGles2CommandBuffer17GraphicsPassState9ColorMask1b(
+    QGles2CommandBuffer::GraphicsPassState::ColorMask *self) {
+  return self->b;
+}
+
+//  writes the data member bool
+//      QGles2CommandBuffer::GraphicsPassState::ColorMask::b
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGles2CommandBuffer17GraphicsPassState9ColorMask1b(
+    QGles2CommandBuffer::GraphicsPassState::ColorMask *self,
+    bool value) {
+  self->b = value;
+}
+
+//  reads the data member bool
+//      QGles2CommandBuffer::GraphicsPassState::ColorMask::a
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QGles2CommandBuffer17GraphicsPassState9ColorMask1a(
+    QGles2CommandBuffer::GraphicsPassState::ColorMask *self) {
+  return self->a;
+}
+
+//  writes the data member bool
+//      QGles2CommandBuffer::GraphicsPassState::ColorMask::a
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGles2CommandBuffer17GraphicsPassState9ColorMask1a(
+    QGles2CommandBuffer::GraphicsPassState::ColorMask *self,
+    bool value) {
+  self->a = value;
+}
+
+#endif  // QT_CONFIG(opengl)

@@ -15,10 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtNetwork import QTcpServer
 from . import Qt3DCore
 
@@ -56,7 +60,10 @@ class AspectCommandDebugger(QTcpServer):
   ritual and that Python can call so far, 7 names in all: 'metaObject', 'tr',
   'initialize', 'asynchronousReplyFinished', 'sendReply',
   'onCommandReceived', 'executeCommand'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's
+  Qt3DCore::Debug::AspectCommandDebugger that Python can read are attributes,
+  3 in all: 'm_connections', 'm_service', 'm_readBuffer'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,8 +115,11 @@ class AspectCommandDebugger(QTcpServer):
 
     Every function of Qt's Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer
     that has a ritual and that Python can call so far, 3 names in all:
-    'size', 'insert', 'trim'. None can be made from Python: one comes out of
-    a function of another class that gives one back.
+    'size', 'insert', 'trim'. It can be made from Python, in 2 ways; see
+    '__init__'. The data members of Qt's
+    Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer that Python can read
+    are attributes, 3 in all: 'buffer', 'startIdx', 'endIdx'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -166,12 +176,66 @@ class AspectCommandDebugger(QTcpServer):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    buffer = Field()
+    startIdx = Field()
+    endIdx = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @buffer.GET
+    def _getBuffer(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer::buffer' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member QByteArray
+      #      Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer::buffer
+      address = self.uglySide.call(
+          'ritual_get_8Qt3DCore5Debug21AspectCommandDebugger10ReadBuffer6bu'
+          'ffer',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @startIdx.GET
+    def _getStartIdx(self) -> int:
+      """
+      Reads Qt's data member 'qsizetype
+      Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer::startIdx'.
+      """
+      #  reads the data member qsizetype
+      #      Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer::startIdx
+      return self.uglySide.call(
+          'ritual_get_8Qt3DCore5Debug21AspectCommandDebugger10ReadBuffer8st'
+          'artIdx',
+      )
+
+    @endIdx.GET
+    def _getEndIdx(self) -> int:
+      """
+      Reads Qt's data member 'qsizetype
+      Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer::endIdx'.
+      """
+      #  reads the data member qsizetype
+      #      Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer::endIdx
+      return self.uglySide.call(
+          'ritual_get_8Qt3DCore5Debug21AspectCommandDebugger10ReadBuffer6en'
+          'dIdx',
+      )
 
     def size(self) -> int:
       """
@@ -192,6 +256,58 @@ class AspectCommandDebugger(QTcpServer):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @buffer.SET
+    def _setBuffer(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer::buffer'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('buffer', value, QByteArray)
+      #  writes the data member QByteArray
+      #      Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer::buffer
+      self.uglySide.call(
+          'ritual_set_8Qt3DCore5Debug21AspectCommandDebugger10ReadBuffer6bu'
+          'ffer',
+          self._valueOf(value),
+      )
+
+    @startIdx.SET
+    def _setStartIdx(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qsizetype
+      Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer::startIdx'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('startIdx', value, int)
+      #  writes the data member qsizetype
+      #      Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer::startIdx
+      self.uglySide.call(
+          'ritual_set_8Qt3DCore5Debug21AspectCommandDebugger10ReadBuffer8st'
+          'artIdx',
+          value,
+      )
+
+    @endIdx.SET
+    def _setEndIdx(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qsizetype
+      Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer::endIdx'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('endIdx', value, int)
+      #  writes the data member qsizetype
+      #      Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer::endIdx
+      self.uglySide.call(
+          'ritual_set_8Qt3DCore5Debug21AspectCommandDebugger10ReadBuffer6en'
+          'dIdx',
+          value,
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -200,9 +316,67 @@ class AspectCommandDebugger(QTcpServer):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ReadBuffer:
+      """
+      Gives a new Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer made by
+      Qt's copy constructor: a C++
+      Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer of its own, which
+      Python owns, holding what this one holds.
+      """
+      return AspectCommandDebugger.ReadBuffer(self)
+
+    def __deepcopy__(self, memo: dict) -> ReadBuffer:
+      """As '__copy__': C++ copies a Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer whole."""
+      return AspectCommandDebugger.ReadBuffer(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer::ReadBuffer()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3dcore-debug-aspectcommanddebugger-readbuffer.html
+      """
+      #  Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer::ReadBuffer()
+      self._noteCreation(
+          AspectCommandDebugger.ReadBuffer, lambda: Rituals.call(
+              'ritual_ZN8Qt3DCore5Debug21AspectCommandDebugger10ReadBufferC'
+              '1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: AspectCommandDebugger.ReadBuffer) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer::ReadBuffer(const
+      Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3dcore-debug-aspectcommanddebugger-readbuffer.html
+
+      Parameters
+      ----------
+
+      other : AspectCommandDebugger.ReadBuffer
+        Passed on as a value: Qt reads the C++
+        Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer, which stays
+        Python's own.
+      """
+      #  Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer::ReadBuffer(const
+      #      Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer &other)
+      self._noteCreation(
+          AspectCommandDebugger.ReadBuffer, lambda: Rituals.call(
+              'ritual_ZN8Qt3DCore5Debug21AspectCommandDebugger10ReadBufferC'
+              '1ERKS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -326,12 +500,68 @@ class AspectCommandDebugger(QTcpServer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::Debug::AspectCommandDebugger, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_connections = Field()
+  m_service = Field()
+  m_readBuffer = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_connections.GET
+  def _getM_connections(self) -> QList[QTcpSocket]:
+    """
+    Reads Qt's data member 'QList<QTcpSocket *>
+    Qt3DCore::Debug::AspectCommandDebugger::m_connections' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DCore::Debug::AspectCommandDebugger. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QTcpSocket *>
+    #      Qt3DCore::Debug::AspectCommandDebugger::m_connections
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore5Debug21AspectCommandDebugger13m_connections',
+    )
+    from ..QtNetwork import QTcpSocket
+    return QList[QTcpSocket]._cuteInside(address, self)
+
+  @m_service.GET
+  def _getM_service(self) -> Optional[Qt3DCore.QSystemInformationService]:
+    """
+    Reads Qt's data member 'Qt3DCore::QSystemInformationService *
+    Qt3DCore::Debug::AspectCommandDebugger::m_service'.
+    """
+    #  reads the data member QSystemInformationService *
+    #      Qt3DCore::Debug::AspectCommandDebugger::m_service
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore5Debug21AspectCommandDebugger9m_service',
+    )
+    return Qt3DCore.QSystemInformationService._cuteAt(address)
+
+  @m_readBuffer.GET
+  def _getM_readBuffer(self) -> ReadBuffer:
+    """
+    Reads Qt's data member
+    'Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer
+    Qt3DCore::Debug::AspectCommandDebugger::m_readBuffer' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DCore::Debug::AspectCommandDebugger. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member ReadBuffer
+    #      Qt3DCore::Debug::AspectCommandDebugger::m_readBuffer
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore5Debug21AspectCommandDebugger12m_readBuffer',
+    )
+    return Qt3DCore.Debug.AspectCommandDebugger.ReadBuffer._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -359,6 +589,60 @@ class AspectCommandDebugger(QTcpServer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_connections.SET
+  def _setM_connections(self, value: QList[QTcpSocket]) -> None:
+    """
+    Writes Qt's data member 'QList<QTcpSocket *>
+    Qt3DCore::Debug::AspectCommandDebugger::m_connections'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QTcpSocket
+    if isinstance(value, (list, tuple)):
+      value = QList[QTcpSocket](value)
+    if not isinstance(value, QList[QTcpSocket]):
+      raise TypeException('m_connections', value, QList[QTcpSocket])
+    #  writes the data member QList<QTcpSocket *>
+    #      Qt3DCore::Debug::AspectCommandDebugger::m_connections
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore5Debug21AspectCommandDebugger13m_connections',
+        self._valueOf(value),
+    )
+
+  @m_service.SET
+  def _setM_service(self, value: Qt3DCore.QSystemInformationService) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QSystemInformationService *
+    Qt3DCore::Debug::AspectCommandDebugger::m_service'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QSystemInformationService, NoneType)):
+      raise TypeException(
+          'm_service', value, Qt3DCore.QSystemInformationService, NoneType)
+    #  writes the data member QSystemInformationService *
+    #      Qt3DCore::Debug::AspectCommandDebugger::m_service
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore5Debug21AspectCommandDebugger9m_service',
+        self._addressOf(value),
+    )
+
+  @m_readBuffer.SET
+  def _setM_readBuffer(self, value: ReadBuffer) -> None:
+    """
+    Writes Qt's data member
+    'Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer
+    Qt3DCore::Debug::AspectCommandDebugger::m_readBuffer'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.Debug.AspectCommandDebugger.ReadBuffer):
+      raise TypeException(
+          'm_readBuffer', value, Qt3DCore.Debug.AspectCommandDebugger.ReadBuffer)
+    #  writes the data member ReadBuffer
+    #      Qt3DCore::Debug::AspectCommandDebugger::m_readBuffer
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore5Debug21AspectCommandDebugger12m_readBuffer',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

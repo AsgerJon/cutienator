@@ -13,6 +13,28 @@
       "nothing", "address", "address", "text", "unsigned short"
     ],
     "ritual_ZN22QCoapConnectionPrivate6q_funcEv": ["address", "address"],
-    "ritual_ZNK22QCoapConnectionPrivate6q_funcEv": ["address", "address"]
+    "ritual_ZNK22QCoapConnectionPrivate6q_funcEv": ["address", "address"],
+    "ritual_get_22QCoapConnectionPrivate21securityConfiguration": [
+      "address", "address"
+    ],
+    "ritual_set_22QCoapConnectionPrivate21securityConfiguration": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QCoapConnectionPrivate12securityMode": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_22QCoapConnectionPrivate12securityMode": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_22QCoapConnectionPrivate5state": ["unsigned char", "address"],
+    "ritual_set_22QCoapConnectionPrivate5state": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_22QCoapConnectionPrivate19udpNetworkInterface": [
+      "address", "address"
+    ],
+    "ritual_set_22QCoapConnectionPrivate19udpNetworkInterface": [
+      "nothing", "address", "address"
+    ]
   }
 }

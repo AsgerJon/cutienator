@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,8 +49,10 @@ class Q3DObjectPrivate(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Q3DObjectPrivate yet. It can be made from Python, in 1
-  way; see '__init__'.
+  No function of Qt's Q3DObjectPrivate yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's Q3DObjectPrivate that Python
+  can read are attributes, 3 in all: 'q_ptr', 'm_position', 'm_isDirty'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,6 +102,14 @@ class Q3DObjectPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Q3DObjectPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
+  m_position = Field()
+  m_isDirty = Field()
 
   #  Virtual Variables
 
@@ -104,9 +117,79 @@ class Q3DObjectPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[Q3DObject]:
+    """
+    Reads Qt's data member 'Q3DObject * Q3DObjectPrivate::q_ptr'.
+    """
+    #  reads the data member Q3DObject * Q3DObjectPrivate::q_ptr
+    address = self.uglySide.call('ritual_get_16Q3DObjectPrivate5q_ptr')
+    from . import Q3DObject
+    return Q3DObject._cuteAt(address)
+
+  @m_position.GET
+  def _getM_position(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D Q3DObjectPrivate::m_position' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this Q3DObjectPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector3D Q3DObjectPrivate::m_position
+    address = self.uglySide.call('ritual_get_16Q3DObjectPrivate10m_position')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_isDirty.GET
+  def _getM_isDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool Q3DObjectPrivate::m_isDirty'.
+    """
+    #  reads the data member bool Q3DObjectPrivate::m_isDirty
+    return self.uglySide.call('ritual_get_16Q3DObjectPrivate9m_isDirty')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: Q3DObject) -> None:
+    """
+    Writes Qt's data member 'Q3DObject * Q3DObjectPrivate::q_ptr'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import Q3DObject
+    if not isinstance(value, (Q3DObject, NoneType)):
+      raise TypeException('q_ptr', value, Q3DObject, NoneType)
+    #  writes the data member Q3DObject * Q3DObjectPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_16Q3DObjectPrivate5q_ptr', self._addressOf(value),
+    )
+
+  @m_position.SET
+  def _setM_position(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D Q3DObjectPrivate::m_position'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_position', value, QVector3D)
+    #  writes the data member QVector3D Q3DObjectPrivate::m_position
+    self.uglySide.call(
+        'ritual_set_16Q3DObjectPrivate10m_position', self._valueOf(value),
+    )
+
+  @m_isDirty.SET
+  def _setM_isDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Q3DObjectPrivate::m_isDirty'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isDirty', value, bool)
+    #  writes the data member bool Q3DObjectPrivate::m_isDirty
+    self.uglySide.call('ritual_set_16Q3DObjectPrivate9m_isDirty', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -115,6 +198,18 @@ class Q3DObjectPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> Q3DObjectPrivate:
+    """
+    Gives a new Q3DObjectPrivate made by Qt's copy constructor: a C++
+    Q3DObjectPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return Q3DObjectPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> Q3DObjectPrivate:
+    """As '__copy__': C++ copies a Q3DObjectPrivate whole."""
+    return Q3DObjectPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -141,6 +236,27 @@ class Q3DObjectPrivate(CuteMixin, metaclass=MetaCute):
     #  Q3DObjectPrivate::Q3DObjectPrivate(Q3DObject *q)
     self._noteCreation(Q3DObjectPrivate, lambda: Rituals.call(
         'ritual_ZN16Q3DObjectPrivateC1EP9Q3DObject', self._addressOf(q),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Q3DObjectPrivate) -> None:
+    """
+    Notes what was given, for Qt's 'Q3DObjectPrivate::Q3DObjectPrivate(const
+    Q3DObjectPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/q3dobjectprivate.html#Q3DObjectPrivate
+
+    Parameters
+    ----------
+
+    other : Q3DObjectPrivate
+      Passed on as a value: Qt reads the C++ Q3DObjectPrivate, which stays
+      Python's own.
+    """
+    #  Q3DObjectPrivate::Q3DObjectPrivate(const Q3DObjectPrivate &other)
+    self._noteCreation(Q3DObjectPrivate, lambda: Rituals.call(
+        'ritual_ZN16Q3DObjectPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

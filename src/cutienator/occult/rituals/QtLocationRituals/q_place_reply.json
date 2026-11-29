@@ -34,6 +34,8 @@
     ],
     "ritual_take_QPlaceReply": ["bool", "address", "chars", "address"],
     "ritual_own_ZNK11QPlaceReply4typeEv": ["int", "address"],
-    "ritual_own_ZN11QPlaceReply5abortEv": ["nothing", "address"]
+    "ritual_own_ZN11QPlaceReply5abortEv": ["nothing", "address"],
+    "ritual_get_11QPlaceReply5d_ptr": ["address", "address"],
+    "ritual_set_11QPlaceReply5d_ptr": ["nothing", "address", "address"]
   }
 }

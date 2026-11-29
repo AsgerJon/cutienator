@@ -8,6 +8,8 @@
     "ritual_ZN13QLayerForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN13QLayerForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN13QLayerForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN13QLayerForeignC1Ev": ["address"],
+    "ritual_ZN13QLayerForeignC1ERKS_": ["address", "address"]
   }
 }

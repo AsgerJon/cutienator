@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -60,7 +62,8 @@ class SignalTransition(QSignalTransition, QQmlParserStatus):
   'guardChanged', 'invokeYourself', 'qmlSignalChanged', 'classBegin',
   'componentComplete', 'connectTriggered', '_qt_property_m_signal_offset',
   '_qt_property_m_guard_offset'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's SignalTransition that Python can read
+  are attributes, 1 in all: 'm_complete'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -192,12 +195,26 @@ class SignalTransition(QSignalTransition, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's SignalTransition, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_complete = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_complete.GET
+  def _getM_complete(self) -> bool:
+    """
+    Reads Qt's data member 'bool SignalTransition::m_complete'.
+    """
+    #  reads the data member bool SignalTransition::m_complete
+    return self.uglySide.call('ritual_get_16SignalTransition10m_complete')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -240,6 +257,17 @@ class SignalTransition(QSignalTransition, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_complete.SET
+  def _setM_complete(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool SignalTransition::m_complete'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_complete', value, bool)
+    #  writes the data member bool SignalTransition::m_complete
+    self.uglySide.call('ritual_set_16SignalTransition10m_complete', value)
 
   @overload(QQmlScriptString)
   def setGuard(self, guard: QQmlScriptString) -> None:

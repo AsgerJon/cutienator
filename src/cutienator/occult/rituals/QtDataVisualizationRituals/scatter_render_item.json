@@ -16,6 +16,19 @@
     "ritual_ZNK17ScatterRenderItem9isVisibleEv": ["bool", "address"],
     "ritual_ZN17ScatterRenderItem10setVisibleEb": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_get_17ScatterRenderItem10m_position": ["address", "address"],
+    "ritual_set_17ScatterRenderItem10m_position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17ScatterRenderItem9m_visible": ["bool", "address"],
+    "ritual_set_17ScatterRenderItem9m_visible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_list_make_ScatterRenderItem": ["address"],
+    "ritual_list_add_ScatterRenderItem": ["nothing", "address", "address"],
+    "ritual_list_size_ScatterRenderItem": ["long long", "address"],
+    "ritual_list_at_ScatterRenderItem": ["address", "address", "long long"],
+    "ritual_list_drop_ScatterRenderItem": ["nothing", "address"]
   }
 }

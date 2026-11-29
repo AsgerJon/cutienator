@@ -89,3 +89,54 @@ void ritual_drop_QtBluezPeripheralService__InterfaceList(
 }
 
 #endif  // QT_CONFIG(bluez)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(bluez)
+#include <QtDBus/qdbusextratypes.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member const bool QtBluezPeripheralService::m_isPrimary
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QtBluezPeripheralService11m_isPrimary(
+    QtBluezPeripheralService *self) {
+  return self->m_isPrimary;
+}
+
+//  reads the data member QtBluetoothPrivate::OrgBluezGattService1Adaptor *
+//      QtBluezPeripheralService::m_adaptor
+extern "C" Q_DECL_EXPORT
+QtBluetoothPrivate::OrgBluezGattService1Adaptor *ritual_get_24QtBluezPeripheralService9m_adaptor(
+    QtBluezPeripheralService *self) {
+  return self->m_adaptor;
+}
+
+//  writes the data member QtBluetoothPrivate::OrgBluezGattService1Adaptor *
+//      QtBluezPeripheralService::m_adaptor
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QtBluezPeripheralService9m_adaptor(
+    QtBluezPeripheralService *self,
+    QtBluetoothPrivate::OrgBluezGattService1Adaptor *value) {
+  self->m_adaptor = value;
+}
+
+//  reads the data member QList<QDBusObjectPath>
+//      QtBluezPeripheralService::m_includedServices
+extern "C" Q_DECL_EXPORT
+QList<QDBusObjectPath> *ritual_get_24QtBluezPeripheralService18m_includedServices(
+    QtBluezPeripheralService *self) {
+  return &self->m_includedServices;
+}
+
+//  writes the data member QList<QDBusObjectPath>
+//      QtBluezPeripheralService::m_includedServices
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QtBluezPeripheralService18m_includedServices(
+    QtBluezPeripheralService *self,
+    const QList<QDBusObjectPath> *value) {
+  self->m_includedServices = *value;
+}
+
+#endif  // QT_CONFIG(bluez)

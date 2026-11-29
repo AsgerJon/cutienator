@@ -14,3 +14,30 @@ void ritual_ZN15QPluginMetaData11MagicHeaderD1Ev(
     QPluginMetaData::MagicHeader *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPluginMetaData::MagicHeader::MagicHeader(const
+//      QPluginMetaData::MagicHeader &other)
+extern "C" Q_DECL_EXPORT
+QPluginMetaData::MagicHeader *ritual_ZN15QPluginMetaData11MagicHeaderC1ERKS0_(
+    const QPluginMetaData::MagicHeader *other) {
+  return new QPluginMetaData::MagicHeader(*other);
+}
+
+//  reads the data member Header QPluginMetaData::MagicHeader::header
+extern "C" Q_DECL_EXPORT
+QPluginMetaData::Header *ritual_get_15QPluginMetaData11MagicHeader6header(
+    QPluginMetaData::MagicHeader *self) {
+  return &self->header;
+}
+
+//  writes the data member Header QPluginMetaData::MagicHeader::header
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPluginMetaData11MagicHeader6header(
+    QPluginMetaData::MagicHeader *self,
+    const QPluginMetaData::Header *value) {
+  self->header = *value;
+}

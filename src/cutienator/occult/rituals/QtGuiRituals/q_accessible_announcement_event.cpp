@@ -101,3 +101,43 @@ bool ritual_take_QAccessibleAnnouncementEvent(
 }
 
 #endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(accessibility)
+
+//  reads the data member QString QAccessibleAnnouncementEvent::m_message
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_28QAccessibleAnnouncementEvent9m_message(
+    QAccessibleAnnouncementEvent *self) {
+  return new QString(self->m_message);
+}
+
+//  writes the data member QString QAccessibleAnnouncementEvent::m_message
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QAccessibleAnnouncementEvent9m_message(
+    QAccessibleAnnouncementEvent *self,
+    const QString *value) {
+  self->m_message = *value;
+}
+
+//  reads the data member QAccessible::AnnouncementPoliteness
+//      QAccessibleAnnouncementEvent::m_politeness
+extern "C" Q_DECL_EXPORT
+QAccessible::AnnouncementPoliteness ritual_get_28QAccessibleAnnouncementEvent12m_politeness(
+    QAccessibleAnnouncementEvent *self) {
+  return self->m_politeness;
+}
+
+//  writes the data member QAccessible::AnnouncementPoliteness
+//      QAccessibleAnnouncementEvent::m_politeness
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QAccessibleAnnouncementEvent12m_politeness(
+    QAccessibleAnnouncementEvent *self,
+    QAccessible::AnnouncementPoliteness value) {
+  self->m_politeness = value;
+}
+
+#endif  // QT_CONFIG(accessibility)

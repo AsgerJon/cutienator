@@ -19,3 +19,83 @@ void ritual_ZN8Qt3DCore32QSystemInformationServicePrivate11JobRunStatsD1Ev(
     Qt3DCore::QSystemInformationServicePrivate::JobRunStats *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DCore::QSystemInformationServicePrivate::JobRunStats::JobRunStats(cons
+//      t Qt3DCore::QSystemInformationServicePrivate::JobRunStats &other)
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QSystemInformationServicePrivate::JobRunStats *ritual_ZN8Qt3DCore32QSystemInformationServicePrivate11JobRunStatsC1ERKS1_(
+    const Qt3DCore::QSystemInformationServicePrivate::JobRunStats *other) {
+  return new Qt3DCore::QSystemInformationServicePrivate::JobRunStats(*other);
+}
+
+//  reads the data member qint64
+//      Qt3DCore::QSystemInformationServicePrivate::JobRunStats::startTime
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_8Qt3DCore32QSystemInformationServicePrivate11JobRunStats9startTime(
+    Qt3DCore::QSystemInformationServicePrivate::JobRunStats *self) {
+  return self->startTime;
+}
+
+//  writes the data member qint64
+//      Qt3DCore::QSystemInformationServicePrivate::JobRunStats::startTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore32QSystemInformationServicePrivate11JobRunStats9startTime(
+    Qt3DCore::QSystemInformationServicePrivate::JobRunStats *self,
+    qint64 value) {
+  self->startTime = value;
+}
+
+//  reads the data member qint64
+//      Qt3DCore::QSystemInformationServicePrivate::JobRunStats::endTime
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_8Qt3DCore32QSystemInformationServicePrivate11JobRunStats7endTime(
+    Qt3DCore::QSystemInformationServicePrivate::JobRunStats *self) {
+  return self->endTime;
+}
+
+//  writes the data member qint64
+//      Qt3DCore::QSystemInformationServicePrivate::JobRunStats::endTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore32QSystemInformationServicePrivate11JobRunStats7endTime(
+    Qt3DCore::QSystemInformationServicePrivate::JobRunStats *self,
+    qint64 value) {
+  self->endTime = value;
+}
+
+//  reads the data member JobId
+//      Qt3DCore::QSystemInformationServicePrivate::JobRunStats::jobId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::JobId *ritual_get_8Qt3DCore32QSystemInformationServicePrivate11JobRunStats5jobId(
+    Qt3DCore::QSystemInformationServicePrivate::JobRunStats *self) {
+  return &self->jobId;
+}
+
+//  writes the data member JobId
+//      Qt3DCore::QSystemInformationServicePrivate::JobRunStats::jobId
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore32QSystemInformationServicePrivate11JobRunStats5jobId(
+    Qt3DCore::QSystemInformationServicePrivate::JobRunStats *self,
+    const Qt3DCore::JobId *value) {
+  self->jobId = *value;
+}
+
+//  reads the data member quint64
+//      Qt3DCore::QSystemInformationServicePrivate::JobRunStats::threadId
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_8Qt3DCore32QSystemInformationServicePrivate11JobRunStats8threadId(
+    Qt3DCore::QSystemInformationServicePrivate::JobRunStats *self) {
+  return self->threadId;
+}
+
+//  writes the data member quint64
+//      Qt3DCore::QSystemInformationServicePrivate::JobRunStats::threadId
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore32QSystemInformationServicePrivate11JobRunStats8threadId(
+    Qt3DCore::QSystemInformationServicePrivate::JobRunStats *self,
+    quint64 value) {
+  self->threadId = value;
+}

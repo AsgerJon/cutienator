@@ -14,11 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 from . import QCss
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -66,7 +69,10 @@ class Parser(CuteMixin, metaclass=MetaCute):
   'parseNextFunction', 'lookupElementName', 'skipSpace', 'hasNext', 'next',
   'test', 'prev', 'symbol', 'lexem', 'unquotedLexem', 'lexemUntil', 'until',
   'lookup', 'testTokenAndEndsWith', 'recordError'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's QCss::Parser
+  that Python can read are attributes, 5 in all: 'symbols', 'index',
+  'errorIndex', 'hasEscapeSequences', 'sourcePath'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -124,12 +130,66 @@ class Parser(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCss::Parser, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  symbols = Field()
+  index = Field()
+  errorIndex = Field()
+  hasEscapeSequences = Field()
+  sourcePath = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @symbols.GET
+  def _getSymbols(self) -> QList[QCss.Symbol]:
+    """
+    Reads Qt's data member 'QList<QCss::Symbol> QCss::Parser::symbols' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QCss::Parser. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<Symbol> QCss::Parser::symbols
+    address = self.uglySide.call('ritual_get_4QCss6Parser7symbols')
+    return QList[QCss.Symbol]._cuteInside(address, self)
+
+  @index.GET
+  def _getIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QCss::Parser::index'.
+    """
+    #  reads the data member int QCss::Parser::index
+    return self.uglySide.call('ritual_get_4QCss6Parser5index')
+
+  @errorIndex.GET
+  def _getErrorIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QCss::Parser::errorIndex'.
+    """
+    #  reads the data member int QCss::Parser::errorIndex
+    return self.uglySide.call('ritual_get_4QCss6Parser10errorIndex')
+
+  @hasEscapeSequences.GET
+  def _getHasEscapeSequences(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCss::Parser::hasEscapeSequences'.
+    """
+    #  reads the data member bool QCss::Parser::hasEscapeSequences
+    return self.uglySide.call('ritual_get_4QCss6Parser18hasEscapeSequences')
+
+  @sourcePath.GET
+  def _getSourcePath(self) -> str:
+    """
+    Reads Qt's data member 'QString QCss::Parser::sourcePath'.
+    """
+    #  reads the data member QString QCss::Parser::sourcePath
+    return self.uglySide.call('ritual_get_4QCss6Parser10sourcePath')
 
   def lookupElementName(self) -> bool:
     """
@@ -218,6 +278,65 @@ class Parser(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @symbols.SET
+  def _setSymbols(self, value: QList[QCss.Symbol]) -> None:
+    """
+    Writes Qt's data member 'QList<QCss::Symbol> QCss::Parser::symbols'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QCss.Symbol](value)
+    if not isinstance(value, QList[QCss.Symbol]):
+      raise TypeException('symbols', value, QList[QCss.Symbol])
+    #  writes the data member QList<Symbol> QCss::Parser::symbols
+    self.uglySide.call(
+        'ritual_set_4QCss6Parser7symbols', self._valueOf(value),
+    )
+
+  @index.SET
+  def _setIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCss::Parser::index'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('index', value, int)
+    #  writes the data member int QCss::Parser::index
+    self.uglySide.call('ritual_set_4QCss6Parser5index', value)
+
+  @errorIndex.SET
+  def _setErrorIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCss::Parser::errorIndex'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('errorIndex', value, int)
+    #  writes the data member int QCss::Parser::errorIndex
+    self.uglySide.call('ritual_set_4QCss6Parser10errorIndex', value)
+
+  @hasEscapeSequences.SET
+  def _setHasEscapeSequences(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCss::Parser::hasEscapeSequences'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasEscapeSequences', value, bool)
+    #  writes the data member bool QCss::Parser::hasEscapeSequences
+    self.uglySide.call('ritual_set_4QCss6Parser18hasEscapeSequences', value)
+
+  @sourcePath.SET
+  def _setSourcePath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QCss::Parser::sourcePath'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('sourcePath', value, str)
+    #  writes the data member QString QCss::Parser::sourcePath
+    self.uglySide.call('ritual_set_4QCss6Parser10sourcePath', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -225,6 +344,17 @@ class Parser(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> Parser:
+    """
+    Gives a new QCss::Parser made by Qt's copy constructor: a C++
+    QCss::Parser of its own, which Python owns, holding what this one holds.
+    """
+    return Parser(self)
+
+  def __deepcopy__(self, memo: dict) -> Parser:
+    """As '__copy__': C++ copies a QCss::Parser whole."""
+    return Parser(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -264,6 +394,26 @@ class Parser(CuteMixin, metaclass=MetaCute):
     #  QCss::Parser::Parser(const QString &css, bool file)
     self._noteCreation(Parser, lambda: Rituals.call(
         'ritual_ZN4QCss6ParserC1ERK7QStringb', css, file,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Parser) -> None:
+    """
+    Notes what was given, for Qt's 'QCss::Parser::Parser(const QCss::Parser
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcss-parser.html#Parser
+
+    Parameters
+    ----------
+
+    other : Parser
+      Passed on as a value: Qt reads the C++ QCss::Parser, which stays
+      Python's own.
+    """
+    #  QCss::Parser::Parser(const QCss::Parser &other)
+    self._noteCreation(Parser, lambda: Rituals.call(
+        'ritual_ZN4QCss6ParserC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

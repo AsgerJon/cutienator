@@ -7,3 +7,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9QtPrivate9wrap_charD1Ev(QtPrivate::wrap_char *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtPrivate::wrap_char::wrap_char()
+extern "C" Q_DECL_EXPORT
+QtPrivate::wrap_char *ritual_ZN9QtPrivate9wrap_charC1Ev() {
+  return new QtPrivate::wrap_char();
+}
+
+//  QtPrivate::wrap_char::wrap_char(const QtPrivate::wrap_char &other)
+extern "C" Q_DECL_EXPORT
+QtPrivate::wrap_char *ritual_ZN9QtPrivate9wrap_charC1ERKS0_(
+    const QtPrivate::wrap_char *other) {
+  return new QtPrivate::wrap_char(*other);
+}

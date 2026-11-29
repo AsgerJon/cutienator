@@ -5,6 +5,12 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN17QtVirtualKeyboard20AppInputPanelPrivateC1Ev": ["address"]
+    "ritual_ZN17QtVirtualKeyboard20AppInputPanelPrivateC1Ev": ["address"],
+    "ritual_get_17QtVirtualKeyboard20AppInputPanelPrivate7visible": [
+      "bool", "address"
+    ],
+    "ritual_set_17QtVirtualKeyboard20AppInputPanelPrivate7visible": [
+      "nothing", "address", "bool"
+    ]
   }
 }

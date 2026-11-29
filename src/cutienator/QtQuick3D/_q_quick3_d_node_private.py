@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -59,6 +61,13 @@ class QQuick3DNodePrivate(QQuick3DObjectPrivate):
   'emitChangesToSceneTransform', 'isSceneTransformRelatedSignal',
   'isDirectionRelatedSignal', 'setIsHiddenInEditor', 'get',
   'setLocalTransform'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQuick3DNodePrivate that Python can read are
+  attributes, 16 in all: 'm_rotation', 'm_position', 'm_scale', 'm_pivot',
+  'm_tag', 'm_opacity', 'm_staticFlags', 'm_visible', 'm_sceneTransform',
+  'm_localTransform', 'm_sceneTransformDirty',
+  'm_sceneTransformConnectionCount', 'm_directionConnectionCount',
+  'm_isHiddenInEditor', 'm_hasInheritedUniformScale',
+  'm_hasExplicitLocalTransform'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -134,12 +143,226 @@ class QQuick3DNodePrivate(QQuick3DObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DNodePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_rotation = Field()
+  m_position = Field()
+  m_scale = Field()
+  m_pivot = Field()
+  m_tag = Field()
+  m_opacity = Field()
+  m_staticFlags = Field()
+  m_visible = Field()
+  m_sceneTransform = Field()
+  m_localTransform = Field()
+  m_sceneTransformDirty = Field()
+  m_sceneTransformConnectionCount = Field()
+  m_directionConnectionCount = Field()
+  m_isHiddenInEditor = Field()
+  m_hasInheritedUniformScale = Field()
+  m_hasExplicitLocalTransform = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rotation.GET
+  def _getM_rotation(self) -> RotationData:
+    """
+    Reads Qt's data member 'RotationData QQuick3DNodePrivate::m_rotation' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DNodePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member RotationData QQuick3DNodePrivate::m_rotation
+    address = self.uglySide.call(
+        'ritual_get_19QQuick3DNodePrivate10m_rotation',
+    )
+    from ..QtQuick3DUtils import RotationData
+    return RotationData._cuteInside(address, self)
+
+  @m_position.GET
+  def _getM_position(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuick3DNodePrivate::m_position' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DNodePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D QQuick3DNodePrivate::m_position
+    address = self.uglySide.call(
+        'ritual_get_19QQuick3DNodePrivate10m_position',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_scale.GET
+  def _getM_scale(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuick3DNodePrivate::m_scale' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuick3DNodePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector3D QQuick3DNodePrivate::m_scale
+    address = self.uglySide.call('ritual_get_19QQuick3DNodePrivate7m_scale')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_pivot.GET
+  def _getM_pivot(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuick3DNodePrivate::m_pivot' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuick3DNodePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector3D QQuick3DNodePrivate::m_pivot
+    address = self.uglySide.call('ritual_get_19QQuick3DNodePrivate7m_pivot')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_tag.GET
+  def _getM_tag(self) -> QSSGRenderFlag:
+    """
+    Reads Qt's data member 'QSSGRenderNodeTag QQuick3DNodePrivate::m_tag' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DNodePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSSGRenderNodeTag QQuick3DNodePrivate::m_tag
+    address = self.uglySide.call('ritual_get_19QQuick3DNodePrivate5m_tag')
+    from ..QtQuick3DUtils import QSSGRenderFlag
+    return QSSGRenderFlag._cuteInside(address, self)
+
+  @m_opacity.GET
+  def _getM_opacity(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DNodePrivate::m_opacity'.
+    """
+    #  reads the data member float QQuick3DNodePrivate::m_opacity
+    return self.uglySide.call('ritual_get_19QQuick3DNodePrivate9m_opacity')
+
+  @m_staticFlags.GET
+  def _getM_staticFlags(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DNodePrivate::m_staticFlags'.
+    """
+    #  reads the data member int QQuick3DNodePrivate::m_staticFlags
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DNodePrivate13m_staticFlags',
+    )
+
+  @m_visible.GET
+  def _getM_visible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DNodePrivate::m_visible'.
+    """
+    #  reads the data member bool QQuick3DNodePrivate::m_visible
+    return self.uglySide.call('ritual_get_19QQuick3DNodePrivate9m_visible')
+
+  @m_sceneTransform.GET
+  def _getM_sceneTransform(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'QMatrix4x4 QQuick3DNodePrivate::m_sceneTransform'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DNodePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QMatrix4x4 QQuick3DNodePrivate::m_sceneTransform
+    address = self.uglySide.call(
+        'ritual_get_19QQuick3DNodePrivate16m_sceneTransform',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteInside(address, self)
+
+  @m_localTransform.GET
+  def _getM_localTransform(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'QMatrix4x4 QQuick3DNodePrivate::m_localTransform'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DNodePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QMatrix4x4 QQuick3DNodePrivate::m_localTransform
+    address = self.uglySide.call(
+        'ritual_get_19QQuick3DNodePrivate16m_localTransform',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteInside(address, self)
+
+  @m_sceneTransformDirty.GET
+  def _getM_sceneTransformDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DNodePrivate::m_sceneTransformDirty'.
+    """
+    #  reads the data member bool QQuick3DNodePrivate::m_sceneTransformDirty
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DNodePrivate21m_sceneTransformDirty',
+    )
+
+  @m_sceneTransformConnectionCount.GET
+  def _getM_sceneTransformConnectionCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuick3DNodePrivate::m_sceneTransformConnectionCount'.
+    """
+    #  reads the data member int
+    #      QQuick3DNodePrivate::m_sceneTransformConnectionCount
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DNodePrivate31m_sceneTransformConnectionCount',
+    )
+
+  @m_directionConnectionCount.GET
+  def _getM_directionConnectionCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuick3DNodePrivate::m_directionConnectionCount'.
+    """
+    #  reads the data member int
+    #      QQuick3DNodePrivate::m_directionConnectionCount
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DNodePrivate26m_directionConnectionCount',
+    )
+
+  @m_isHiddenInEditor.GET
+  def _getM_isHiddenInEditor(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DNodePrivate::m_isHiddenInEditor'.
+    """
+    #  reads the data member bool QQuick3DNodePrivate::m_isHiddenInEditor
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DNodePrivate18m_isHiddenInEditor',
+    )
+
+  @m_hasInheritedUniformScale.GET
+  def _getM_hasInheritedUniformScale(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DNodePrivate::m_hasInheritedUniformScale'.
+    """
+    #  reads the data member bool
+    #      QQuick3DNodePrivate::m_hasInheritedUniformScale
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DNodePrivate26m_hasInheritedUniformScale',
+    )
+
+  @m_hasExplicitLocalTransform.GET
+  def _getM_hasExplicitLocalTransform(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DNodePrivate::m_hasExplicitLocalTransform'.
+    """
+    #  reads the data member bool
+    #      QQuick3DNodePrivate::m_hasExplicitLocalTransform
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DNodePrivate27m_hasExplicitLocalTransform',
+    )
 
   def localRotationMatrix(self) -> QMatrix4x4:
     """
@@ -232,6 +455,236 @@ class QQuick3DNodePrivate(QQuick3DObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rotation.SET
+  def _setM_rotation(self, value: RotationData) -> None:
+    """
+    Writes Qt's data member 'RotationData QQuick3DNodePrivate::m_rotation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3DUtils import RotationData
+    if not isinstance(value, RotationData):
+      raise TypeException('m_rotation', value, RotationData)
+    #  writes the data member RotationData QQuick3DNodePrivate::m_rotation
+    self.uglySide.call(
+        'ritual_set_19QQuick3DNodePrivate10m_rotation', self._valueOf(value),
+    )
+
+  @m_position.SET
+  def _setM_position(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QQuick3DNodePrivate::m_position'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_position', value, QVector3D)
+    #  writes the data member QVector3D QQuick3DNodePrivate::m_position
+    self.uglySide.call(
+        'ritual_set_19QQuick3DNodePrivate10m_position', self._valueOf(value),
+    )
+
+  @m_scale.SET
+  def _setM_scale(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QQuick3DNodePrivate::m_scale'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_scale', value, QVector3D)
+    #  writes the data member QVector3D QQuick3DNodePrivate::m_scale
+    self.uglySide.call(
+        'ritual_set_19QQuick3DNodePrivate7m_scale', self._valueOf(value),
+    )
+
+  @m_pivot.SET
+  def _setM_pivot(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QQuick3DNodePrivate::m_pivot'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_pivot', value, QVector3D)
+    #  writes the data member QVector3D QQuick3DNodePrivate::m_pivot
+    self.uglySide.call(
+        'ritual_set_19QQuick3DNodePrivate7m_pivot', self._valueOf(value),
+    )
+
+  @m_tag.SET
+  def _setM_tag(self, value: QSSGRenderFlag) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderNodeTag QQuick3DNodePrivate::m_tag'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3DUtils import QSSGRenderFlag
+    if not isinstance(value, QSSGRenderFlag):
+      raise TypeException('m_tag', value, QSSGRenderFlag)
+    #  writes the data member QSSGRenderNodeTag QQuick3DNodePrivate::m_tag
+    self.uglySide.call(
+        'ritual_set_19QQuick3DNodePrivate5m_tag', self._valueOf(value),
+    )
+
+  @m_opacity.SET
+  def _setM_opacity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DNodePrivate::m_opacity'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_opacity', value, int, float)
+    #  writes the data member float QQuick3DNodePrivate::m_opacity
+    self.uglySide.call('ritual_set_19QQuick3DNodePrivate9m_opacity', value)
+
+  @m_staticFlags.SET
+  def _setM_staticFlags(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DNodePrivate::m_staticFlags'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_staticFlags', value, int)
+    #  writes the data member int QQuick3DNodePrivate::m_staticFlags
+    self.uglySide.call(
+        'ritual_set_19QQuick3DNodePrivate13m_staticFlags', value,
+    )
+
+  @m_visible.SET
+  def _setM_visible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DNodePrivate::m_visible'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_visible', value, bool)
+    #  writes the data member bool QQuick3DNodePrivate::m_visible
+    self.uglySide.call('ritual_set_19QQuick3DNodePrivate9m_visible', value)
+
+  @m_sceneTransform.SET
+  def _setM_sceneTransform(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'QMatrix4x4
+    QQuick3DNodePrivate::m_sceneTransform'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if not isinstance(value, QMatrix4x4):
+      raise TypeException('m_sceneTransform', value, QMatrix4x4)
+    #  writes the data member QMatrix4x4
+    #      QQuick3DNodePrivate::m_sceneTransform
+    self.uglySide.call(
+        'ritual_set_19QQuick3DNodePrivate16m_sceneTransform',
+        self._valueOf(value),
+    )
+
+  @m_localTransform.SET
+  def _setM_localTransform(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'QMatrix4x4
+    QQuick3DNodePrivate::m_localTransform'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if not isinstance(value, QMatrix4x4):
+      raise TypeException('m_localTransform', value, QMatrix4x4)
+    #  writes the data member QMatrix4x4
+    #      QQuick3DNodePrivate::m_localTransform
+    self.uglySide.call(
+        'ritual_set_19QQuick3DNodePrivate16m_localTransform',
+        self._valueOf(value),
+    )
+
+  @m_sceneTransformDirty.SET
+  def _setM_sceneTransformDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DNodePrivate::m_sceneTransformDirty'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_sceneTransformDirty', value, bool)
+    #  writes the data member bool QQuick3DNodePrivate::m_sceneTransformDirty
+    self.uglySide.call(
+        'ritual_set_19QQuick3DNodePrivate21m_sceneTransformDirty', value,
+    )
+
+  @m_sceneTransformConnectionCount.SET
+  def _setM_sceneTransformConnectionCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuick3DNodePrivate::m_sceneTransformConnectionCount'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_sceneTransformConnectionCount', value, int)
+    #  writes the data member int
+    #      QQuick3DNodePrivate::m_sceneTransformConnectionCount
+    self.uglySide.call(
+        'ritual_set_19QQuick3DNodePrivate31m_sceneTransformConnectionCount',
+        value,
+    )
+
+  @m_directionConnectionCount.SET
+  def _setM_directionConnectionCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuick3DNodePrivate::m_directionConnectionCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_directionConnectionCount', value, int)
+    #  writes the data member int
+    #      QQuick3DNodePrivate::m_directionConnectionCount
+    self.uglySide.call(
+        'ritual_set_19QQuick3DNodePrivate26m_directionConnectionCount',
+        value,
+    )
+
+  @m_isHiddenInEditor.SET
+  def _setM_isHiddenInEditor(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DNodePrivate::m_isHiddenInEditor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isHiddenInEditor', value, bool)
+    #  writes the data member bool QQuick3DNodePrivate::m_isHiddenInEditor
+    self.uglySide.call(
+        'ritual_set_19QQuick3DNodePrivate18m_isHiddenInEditor', value,
+    )
+
+  @m_hasInheritedUniformScale.SET
+  def _setM_hasInheritedUniformScale(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DNodePrivate::m_hasInheritedUniformScale'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasInheritedUniformScale', value, bool)
+    #  writes the data member bool
+    #      QQuick3DNodePrivate::m_hasInheritedUniformScale
+    self.uglySide.call(
+        'ritual_set_19QQuick3DNodePrivate26m_hasInheritedUniformScale',
+        value,
+    )
+
+  @m_hasExplicitLocalTransform.SET
+  def _setM_hasExplicitLocalTransform(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DNodePrivate::m_hasExplicitLocalTransform'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasExplicitLocalTransform', value, bool)
+    #  writes the data member bool
+    #      QQuick3DNodePrivate::m_hasExplicitLocalTransform
+    self.uglySide.call(
+        'ritual_set_19QQuick3DNodePrivate27m_hasExplicitLocalTransform',
+        value,
+    )
 
   @overload(bool)
   def setIsHiddenInEditor(self, isHidden: bool) -> None:

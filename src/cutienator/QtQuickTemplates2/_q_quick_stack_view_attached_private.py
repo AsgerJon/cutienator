@@ -16,13 +16,15 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtQuick import QQuickItem
   from . import QQuickStackViewAttached
@@ -55,7 +57,9 @@ class QQuickStackViewAttachedPrivate(QObjectPrivate):
   Every function of Qt's QQuickStackViewAttachedPrivate that has a ritual and
   that Python can call so far, 3 names in all: 'q_func', 'get',
   'itemParentChanged'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQuickStackViewAttachedPrivate that Python can read are attributes, 2 in
+  all: 'explicitVisible', 'element'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,6 +68,11 @@ class QQuickStackViewAttachedPrivate(QObjectPrivate):
     *QQuickStackViewAttachedPrivate::q_func() const': takes in Python what
     'QQuickStackViewAttached *QQuickStackViewAttachedPrivate::q_func()'
     takes.
+
+  What has no ritual
+  ------------------
+
+  1 of the 5 functions Qt declares: 1 leans on 'QQuickStackViewPrivate.
 
   What to expect
   --------------
@@ -76,6 +85,9 @@ class QQuickStackViewAttachedPrivate(QObjectPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQuickStackViewAttachedPrivate.
+  - Each name of Qt's QQuickStackViewAttachedPrivate that has no cute
+    function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -153,6 +165,13 @@ class QQuickStackViewAttachedPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickStackViewAttachedPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  explicitVisible = Field()
+  element = Field()
 
   #  Virtual Variables
 
@@ -160,9 +179,68 @@ class QQuickStackViewAttachedPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @explicitVisible.GET
+  def _getExplicitVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickStackViewAttachedPrivate::explicitVisible'.
+    """
+    #  reads the data member bool
+    #      QQuickStackViewAttachedPrivate::explicitVisible
+    return self.uglySide.call(
+        'ritual_get_30QQuickStackViewAttachedPrivate15explicitVisible',
+    )
+
+  @element.GET
+  def _getElement(self) -> Optional[QQuickStackElement]:
+    """
+    Reads Qt's data member 'QQuickStackElement *
+    QQuickStackViewAttachedPrivate::element'.
+    """
+    #  reads the data member QQuickStackElement *
+    #      QQuickStackViewAttachedPrivate::element
+    address = self.uglySide.call(
+        'ritual_get_30QQuickStackViewAttachedPrivate7element',
+    )
+    from . import QQuickStackElement
+    return QQuickStackElement._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @explicitVisible.SET
+  def _setExplicitVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickStackViewAttachedPrivate::explicitVisible'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('explicitVisible', value, bool)
+    #  writes the data member bool
+    #      QQuickStackViewAttachedPrivate::explicitVisible
+    self.uglySide.call(
+        'ritual_set_30QQuickStackViewAttachedPrivate15explicitVisible',
+        value,
+    )
+
+  @element.SET
+  def _setElement(self, value: QQuickStackElement) -> None:
+    """
+    Writes Qt's data member 'QQuickStackElement *
+    QQuickStackViewAttachedPrivate::element'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickStackElement
+    if not isinstance(value, (QQuickStackElement, NoneType)):
+      raise TypeException('element', value, QQuickStackElement, NoneType)
+    #  writes the data member QQuickStackElement *
+    #      QQuickStackViewAttachedPrivate::element
+    self.uglySide.call(
+        'ritual_set_30QQuickStackViewAttachedPrivate7element',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -175,6 +253,22 @@ class QQuickStackViewAttachedPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QQuickStackViewAttachedPrivate::QQuickStackViewAttachedPrivate()':
+    leans on 'QQuickStackViewPrivate::findElement(QQuickItem*) const', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
+    """
+    raise NotImplementedError(
+        "'QQuickStackViewAttachedPrivate.__init__' has no cute function "
+        "yet. Qt's "
+        "'QQuickStackViewAttachedPrivate::QQuickStackViewAttachedPrivate()':"
+        " leans on 'QQuickStackViewPrivate::findElement(QQuickItem*) "
+        "const', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

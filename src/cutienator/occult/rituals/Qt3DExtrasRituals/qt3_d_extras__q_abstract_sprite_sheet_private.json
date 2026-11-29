@@ -35,6 +35,24 @@
     ],
     "ritual_own_ZN10Qt3DExtras27QAbstractSpriteSheetPrivate4initEv": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DExtras27QAbstractSpriteSheetPrivate9m_texture": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras27QAbstractSpriteSheetPrivate9m_texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras27QAbstractSpriteSheetPrivate13m_textureSize": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras27QAbstractSpriteSheetPrivate13m_textureSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras27QAbstractSpriteSheetPrivate14m_currentIndex": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DExtras27QAbstractSpriteSheetPrivate14m_currentIndex": [
+      "nothing", "address", "int"
     ]
   }
 }

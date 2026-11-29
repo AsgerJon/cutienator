@@ -45,3 +45,62 @@ QColor *ritual_ZNK21QFontEngineGlyphCache5colorEv(
     const QFontEngineGlyphCache *self) {
   return new QColor(self->color());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QFontEngineGlyphCache::QFontEngineGlyphCache(const QFontEngineGlyphCache
+//      &other)
+extern "C" Q_DECL_EXPORT
+QFontEngineGlyphCache *ritual_ZN21QFontEngineGlyphCacheC1ERKS_(
+    const QFontEngineGlyphCache *other) {
+  return new QFontEngineGlyphCache(*other);
+}
+
+//  reads the data member QFontEngine::GlyphFormat
+//      QFontEngineGlyphCache::m_format
+extern "C" Q_DECL_EXPORT
+QFontEngine::GlyphFormat ritual_get_21QFontEngineGlyphCache8m_format(
+    QFontEngineGlyphCache *self) {
+  return self->m_format;
+}
+
+//  writes the data member QFontEngine::GlyphFormat
+//      QFontEngineGlyphCache::m_format
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QFontEngineGlyphCache8m_format(
+    QFontEngineGlyphCache *self,
+    QFontEngine::GlyphFormat value) {
+  self->m_format = value;
+}
+
+//  reads the data member QTransform QFontEngineGlyphCache::m_transform
+extern "C" Q_DECL_EXPORT
+QTransform *ritual_get_21QFontEngineGlyphCache11m_transform(
+    QFontEngineGlyphCache *self) {
+  return &self->m_transform;
+}
+
+//  writes the data member QTransform QFontEngineGlyphCache::m_transform
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QFontEngineGlyphCache11m_transform(
+    QFontEngineGlyphCache *self,
+    const QTransform *value) {
+  self->m_transform = *value;
+}
+
+//  reads the data member QColor QFontEngineGlyphCache::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_21QFontEngineGlyphCache7m_color(
+    QFontEngineGlyphCache *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QFontEngineGlyphCache::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QFontEngineGlyphCache7m_color(
+    QFontEngineGlyphCache *self,
+    const QColor *value) {
+  self->m_color = *value;
+}

@@ -32,6 +32,14 @@
       "nothing", "address", "address"
     ],
     "ritual_ZN3QV44Heap8Sequence13loadReferenceEv": ["bool", "address"],
-    "ritual_ZN3QV44Heap8Sequence14storeReferenceEv": ["bool", "address"]
+    "ritual_ZN3QV44Heap8Sequence14storeReferenceEv": ["bool", "address"],
+    "ritual_get_3QV44Heap8Sequence10m_listType": ["address", "address"],
+    "ritual_set_3QV44Heap8Sequence10m_listType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Heap8Sequence14m_metaSequence": ["address", "address"],
+    "ritual_set_3QV44Heap8Sequence14m_metaSequence": [
+      "nothing", "address", "address"
+    ]
   }
 }

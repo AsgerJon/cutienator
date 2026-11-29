@@ -22,6 +22,41 @@
     ],
     "ritual_own_ZN13DocumentModel10Transition6acceptEPNS_11NodeVisitorE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_13DocumentModel10Transition6events": ["address", "address"],
+    "ritual_set_13DocumentModel10Transition6events": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13DocumentModel10Transition7targets": ["address", "address"],
+    "ritual_set_13DocumentModel10Transition7targets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13DocumentModel10Transition24instructionsOnTransition": [
+      "address", "address"
+    ],
+    "ritual_set_13DocumentModel10Transition24instructionsOnTransition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13DocumentModel10Transition4type": ["int", "address"],
+    "ritual_set_13DocumentModel10Transition4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13DocumentModel10Transition12targetStates": [
+      "address", "address"
+    ],
+    "ritual_set_13DocumentModel10Transition12targetStates": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_DocumentModel__Transition_ptr": ["address"],
+    "ritual_list_add_DocumentModel__Transition_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_DocumentModel__Transition_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_DocumentModel__Transition_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_DocumentModel__Transition_ptr": ["nothing", "address"]
   }
 }

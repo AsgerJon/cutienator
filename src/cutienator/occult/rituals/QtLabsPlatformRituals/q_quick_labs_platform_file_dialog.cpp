@@ -1009,3 +1009,73 @@ void ritual_own_ZN28QQuickLabsPlatformFileDialog6onHideEP21QPlatformDialogHelper
 #endif  // QT_DEPRECATED_SINCE(6, 9)
 
 #endif  // QT_DEPRECATED_SINCE(6, 9)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_DEPRECATED_SINCE(6, 9)
+
+//  reads the data member FileMode QQuickLabsPlatformFileDialog::m_fileMode
+extern "C" Q_DECL_EXPORT
+QQuickLabsPlatformFileDialog::FileMode ritual_get_28QQuickLabsPlatformFileDialog10m_fileMode(
+    QQuickLabsPlatformFileDialog *self) {
+  return self->m_fileMode;
+}
+
+//  writes the data member FileMode QQuickLabsPlatformFileDialog::m_fileMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickLabsPlatformFileDialog10m_fileMode(
+    QQuickLabsPlatformFileDialog *self,
+    QQuickLabsPlatformFileDialog::FileMode value) {
+  self->m_fileMode = value;
+}
+
+//  reads the data member QList<QUrl> QQuickLabsPlatformFileDialog::m_files
+extern "C" Q_DECL_EXPORT
+QList<QUrl> *ritual_get_28QQuickLabsPlatformFileDialog7m_files(
+    QQuickLabsPlatformFileDialog *self) {
+  return &self->m_files;
+}
+
+//  writes the data member QList<QUrl> QQuickLabsPlatformFileDialog::m_files
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickLabsPlatformFileDialog7m_files(
+    QQuickLabsPlatformFileDialog *self,
+    const QList<QUrl> *value) {
+  self->m_files = *value;
+}
+
+//  reads the data member bool QQuickLabsPlatformFileDialog::m_firstShow
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QQuickLabsPlatformFileDialog11m_firstShow(
+    QQuickLabsPlatformFileDialog *self) {
+  return self->m_firstShow;
+}
+
+//  writes the data member bool QQuickLabsPlatformFileDialog::m_firstShow
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickLabsPlatformFileDialog11m_firstShow(
+    QQuickLabsPlatformFileDialog *self,
+    bool value) {
+  self->m_firstShow = value;
+}
+
+//  reads the data member QQuickLabsPlatformFileNameFilter *
+//      QQuickLabsPlatformFileDialog::m_selectedNameFilter
+extern "C" Q_DECL_EXPORT
+QQuickLabsPlatformFileNameFilter *ritual_get_28QQuickLabsPlatformFileDialog20m_selectedNameFilter(
+    QQuickLabsPlatformFileDialog *self) {
+  return self->m_selectedNameFilter;
+}
+
+//  writes the data member QQuickLabsPlatformFileNameFilter *
+//      QQuickLabsPlatformFileDialog::m_selectedNameFilter
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickLabsPlatformFileDialog20m_selectedNameFilter(
+    QQuickLabsPlatformFileDialog *self,
+    QQuickLabsPlatformFileNameFilter *value) {
+  self->m_selectedNameFilter = value;
+}
+
+#endif  // QT_DEPRECATED_SINCE(6, 9)

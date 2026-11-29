@@ -1365,3 +1365,240 @@ void ritual_own_ZN13AreaChartItem19handleDomainUpdatedEv(
 }
 
 #endif  // QT_CONFIG(charts_area_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_area_chart)
+#include <QtGui/qpen.h>
+#include <QtGui/qbrush.h>
+#include <QtGui/qfont.h>
+#include <QtGui/qcolor.h>
+
+//  reads the data member QAreaSeries * AreaChartItem::m_series
+extern "C" Q_DECL_EXPORT
+QAreaSeries *ritual_get_13AreaChartItem8m_series(AreaChartItem *self) {
+  return self->m_series;
+}
+
+//  writes the data member QAreaSeries * AreaChartItem::m_series
+extern "C" Q_DECL_EXPORT
+void ritual_set_13AreaChartItem8m_series(
+    AreaChartItem *self,
+    QAreaSeries *value) {
+  self->m_series = value;
+}
+
+//  reads the data member LineChartItem * AreaChartItem::m_upper
+extern "C" Q_DECL_EXPORT
+LineChartItem *ritual_get_13AreaChartItem7m_upper(AreaChartItem *self) {
+  return self->m_upper;
+}
+
+//  writes the data member LineChartItem * AreaChartItem::m_upper
+extern "C" Q_DECL_EXPORT
+void ritual_set_13AreaChartItem7m_upper(
+    AreaChartItem *self,
+    LineChartItem *value) {
+  self->m_upper = value;
+}
+
+//  reads the data member LineChartItem * AreaChartItem::m_lower
+extern "C" Q_DECL_EXPORT
+LineChartItem *ritual_get_13AreaChartItem7m_lower(AreaChartItem *self) {
+  return self->m_lower;
+}
+
+//  writes the data member LineChartItem * AreaChartItem::m_lower
+extern "C" Q_DECL_EXPORT
+void ritual_set_13AreaChartItem7m_lower(
+    AreaChartItem *self,
+    LineChartItem *value) {
+  self->m_lower = value;
+}
+
+//  reads the data member QPainterPath AreaChartItem::m_path
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_13AreaChartItem6m_path(AreaChartItem *self) {
+  return &self->m_path;
+}
+
+//  writes the data member QPainterPath AreaChartItem::m_path
+extern "C" Q_DECL_EXPORT
+void ritual_set_13AreaChartItem6m_path(
+    AreaChartItem *self,
+    const QPainterPath *value) {
+  self->m_path = *value;
+}
+
+//  reads the data member QRectF AreaChartItem::m_rect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_13AreaChartItem6m_rect(AreaChartItem *self) {
+  return &self->m_rect;
+}
+
+//  writes the data member QRectF AreaChartItem::m_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_13AreaChartItem6m_rect(
+    AreaChartItem *self,
+    const QRectF *value) {
+  self->m_rect = *value;
+}
+
+//  reads the data member QPen AreaChartItem::m_linePen
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_13AreaChartItem9m_linePen(AreaChartItem *self) {
+  return &self->m_linePen;
+}
+
+//  writes the data member QPen AreaChartItem::m_linePen
+extern "C" Q_DECL_EXPORT
+void ritual_set_13AreaChartItem9m_linePen(
+    AreaChartItem *self,
+    const QPen *value) {
+  self->m_linePen = *value;
+}
+
+//  reads the data member QPen AreaChartItem::m_pointPen
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_13AreaChartItem10m_pointPen(AreaChartItem *self) {
+  return &self->m_pointPen;
+}
+
+//  writes the data member QPen AreaChartItem::m_pointPen
+extern "C" Q_DECL_EXPORT
+void ritual_set_13AreaChartItem10m_pointPen(
+    AreaChartItem *self,
+    const QPen *value) {
+  self->m_pointPen = *value;
+}
+
+//  reads the data member QBrush AreaChartItem::m_brush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_13AreaChartItem7m_brush(AreaChartItem *self) {
+  return &self->m_brush;
+}
+
+//  writes the data member QBrush AreaChartItem::m_brush
+extern "C" Q_DECL_EXPORT
+void ritual_set_13AreaChartItem7m_brush(
+    AreaChartItem *self,
+    const QBrush *value) {
+  self->m_brush = *value;
+}
+
+//  reads the data member bool AreaChartItem::m_pointsVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13AreaChartItem15m_pointsVisible(AreaChartItem *self) {
+  return self->m_pointsVisible;
+}
+
+//  writes the data member bool AreaChartItem::m_pointsVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_13AreaChartItem15m_pointsVisible(
+    AreaChartItem *self,
+    bool value) {
+  self->m_pointsVisible = value;
+}
+
+//  reads the data member bool AreaChartItem::m_pointLabelsVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13AreaChartItem20m_pointLabelsVisible(AreaChartItem *self) {
+  return self->m_pointLabelsVisible;
+}
+
+//  writes the data member bool AreaChartItem::m_pointLabelsVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_13AreaChartItem20m_pointLabelsVisible(
+    AreaChartItem *self,
+    bool value) {
+  self->m_pointLabelsVisible = value;
+}
+
+//  reads the data member QString AreaChartItem::m_pointLabelsFormat
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13AreaChartItem19m_pointLabelsFormat(
+    AreaChartItem *self) {
+  return new QString(self->m_pointLabelsFormat);
+}
+
+//  writes the data member QString AreaChartItem::m_pointLabelsFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_13AreaChartItem19m_pointLabelsFormat(
+    AreaChartItem *self,
+    const QString *value) {
+  self->m_pointLabelsFormat = *value;
+}
+
+//  reads the data member QFont AreaChartItem::m_pointLabelsFont
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_13AreaChartItem17m_pointLabelsFont(AreaChartItem *self) {
+  return &self->m_pointLabelsFont;
+}
+
+//  writes the data member QFont AreaChartItem::m_pointLabelsFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_13AreaChartItem17m_pointLabelsFont(
+    AreaChartItem *self,
+    const QFont *value) {
+  self->m_pointLabelsFont = *value;
+}
+
+//  reads the data member QColor AreaChartItem::m_pointLabelsColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_13AreaChartItem18m_pointLabelsColor(AreaChartItem *self) {
+  return &self->m_pointLabelsColor;
+}
+
+//  writes the data member QColor AreaChartItem::m_pointLabelsColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_13AreaChartItem18m_pointLabelsColor(
+    AreaChartItem *self,
+    const QColor *value) {
+  self->m_pointLabelsColor = *value;
+}
+
+//  reads the data member bool AreaChartItem::m_pointLabelsClipping
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13AreaChartItem21m_pointLabelsClipping(AreaChartItem *self) {
+  return self->m_pointLabelsClipping;
+}
+
+//  writes the data member bool AreaChartItem::m_pointLabelsClipping
+extern "C" Q_DECL_EXPORT
+void ritual_set_13AreaChartItem21m_pointLabelsClipping(
+    AreaChartItem *self,
+    bool value) {
+  self->m_pointLabelsClipping = value;
+}
+
+//  reads the data member QPointF AreaChartItem::m_lastMousePos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_13AreaChartItem14m_lastMousePos(AreaChartItem *self) {
+  return &self->m_lastMousePos;
+}
+
+//  writes the data member QPointF AreaChartItem::m_lastMousePos
+extern "C" Q_DECL_EXPORT
+void ritual_set_13AreaChartItem14m_lastMousePos(
+    AreaChartItem *self,
+    const QPointF *value) {
+  self->m_lastMousePos = *value;
+}
+
+//  reads the data member bool AreaChartItem::m_mousePressed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13AreaChartItem14m_mousePressed(AreaChartItem *self) {
+  return self->m_mousePressed;
+}
+
+//  writes the data member bool AreaChartItem::m_mousePressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_13AreaChartItem14m_mousePressed(
+    AreaChartItem *self,
+    bool value) {
+  self->m_mousePressed = value;
+}
+
+#endif  // QT_CONFIG(charts_area_chart)

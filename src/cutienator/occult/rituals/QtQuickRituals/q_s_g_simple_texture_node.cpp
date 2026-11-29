@@ -201,3 +201,22 @@ bool ritual_take_QSGSimpleTextureNode(
     void *call) {
   return static_cast<CuteQSGSimpleTextureNode *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRectF QSGSimpleTextureNode::m_rect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_20QSGSimpleTextureNode6m_rect(
+    QSGSimpleTextureNode *self) {
+  return &self->m_rect;
+}
+
+//  writes the data member QRectF QSGSimpleTextureNode::m_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGSimpleTextureNode6m_rect(
+    QSGSimpleTextureNode *self,
+    const QRectF *value) {
+  self->m_rect = *value;
+}

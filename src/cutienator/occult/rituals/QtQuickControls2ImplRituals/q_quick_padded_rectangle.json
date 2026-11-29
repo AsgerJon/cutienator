@@ -93,6 +93,56 @@
     ],
     "ritual_own_ZN21QQuickPaddedRectangle15updatePaintNodeEP7QSGNodePN10QQuickItem19UpdatePaintNodeDataE": [
       "address", "address", "address", "address"
+    ],
+    "ritual_get_21QQuickPaddedRectangle9m_padding": ["double", "address"],
+    "ritual_set_21QQuickPaddedRectangle9m_padding": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QQuickPaddedRectangle12m_topPadding": ["double", "address"],
+    "ritual_set_21QQuickPaddedRectangle12m_topPadding": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QQuickPaddedRectangle13m_leftPadding": [
+      "double", "address"
+    ],
+    "ritual_set_21QQuickPaddedRectangle13m_leftPadding": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QQuickPaddedRectangle14m_rightPadding": [
+      "double", "address"
+    ],
+    "ritual_set_21QQuickPaddedRectangle14m_rightPadding": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QQuickPaddedRectangle15m_bottomPadding": [
+      "double", "address"
+    ],
+    "ritual_set_21QQuickPaddedRectangle15m_bottomPadding": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QQuickPaddedRectangle15m_hasTopPadding": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuickPaddedRectangle15m_hasTopPadding": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickPaddedRectangle16m_hasLeftPadding": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuickPaddedRectangle16m_hasLeftPadding": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickPaddedRectangle17m_hasRightPadding": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuickPaddedRectangle17m_hasRightPadding": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickPaddedRectangle18m_hasBottomPadding": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuickPaddedRectangle18m_hasBottomPadding": [
+      "nothing", "address", "bool"
     ]
   }
 }

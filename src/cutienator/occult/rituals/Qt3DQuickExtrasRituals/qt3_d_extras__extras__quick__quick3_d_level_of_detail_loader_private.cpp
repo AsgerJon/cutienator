@@ -114,3 +114,65 @@ bool ritual_take_Qt3DExtras_Extras_Quick_Quick3DLevelOfDetailLoaderPrivate(
     void *call) {
   return static_cast<CuteQt3DExtras_Extras_Quick_Quick3DLevelOfDetailLoaderPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qvariant.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QVariantList
+//      Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoaderPrivate::m_sourc
+//      es
+extern "C" Q_DECL_EXPORT
+QList<QVariant> *ritual_get_10Qt3DExtras6Extras5Quick33Quick3DLevelOfDetailLoaderPrivate9m_sources(
+    Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoaderPrivate *self) {
+  return &self->m_sources;
+}
+
+//  writes the data member QVariantList
+//      Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoaderPrivate::m_sourc
+//      es
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras6Extras5Quick33Quick3DLevelOfDetailLoaderPrivate9m_sources(
+    Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoaderPrivate *self,
+    const QList<QVariant> *value) {
+  self->m_sources = *value;
+}
+
+//  reads the data member Qt3DCore::Quick::Quick3DEntityLoader *
+//      Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoaderPrivate::m_loade
+//      r
+extern "C" Q_DECL_EXPORT
+Qt3DCore::Quick::Quick3DEntityLoader *ritual_get_10Qt3DExtras6Extras5Quick33Quick3DLevelOfDetailLoaderPrivate8m_loader(
+    Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoaderPrivate *self) {
+  return self->m_loader;
+}
+
+//  writes the data member Qt3DCore::Quick::Quick3DEntityLoader *
+//      Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoaderPrivate::m_loade
+//      r
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras6Extras5Quick33Quick3DLevelOfDetailLoaderPrivate8m_loader(
+    Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoaderPrivate *self,
+    Qt3DCore::Quick::Quick3DEntityLoader *value) {
+  self->m_loader = value;
+}
+
+//  reads the data member Qt3DRender::QLevelOfDetail *
+//      Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoaderPrivate::m_lod
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QLevelOfDetail *ritual_get_10Qt3DExtras6Extras5Quick33Quick3DLevelOfDetailLoaderPrivate5m_lod(
+    Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoaderPrivate *self) {
+  return self->m_lod;
+}
+
+//  writes the data member Qt3DRender::QLevelOfDetail *
+//      Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoaderPrivate::m_lod
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras6Extras5Quick33Quick3DLevelOfDetailLoaderPrivate5m_lod(
+    Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoaderPrivate *self,
+    Qt3DRender::QLevelOfDetail *value) {
+  self->m_lod = value;
+}

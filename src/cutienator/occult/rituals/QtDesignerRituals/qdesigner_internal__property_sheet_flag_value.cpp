@@ -28,3 +28,49 @@ void ritual_ZN18qdesigner_internal22PropertySheetFlagValueD1Ev(
     qdesigner_internal::PropertySheetFlagValue *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  qdesigner_internal::PropertySheetFlagValue::PropertySheetFlagValue(const
+//      qdesigner_internal::PropertySheetFlagValue &other)
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::PropertySheetFlagValue *ritual_ZN18qdesigner_internal22PropertySheetFlagValueC1ERKS0_(
+    const qdesigner_internal::PropertySheetFlagValue *other) {
+  return new qdesigner_internal::PropertySheetFlagValue(*other);
+}
+
+//  reads the data member int
+//      qdesigner_internal::PropertySheetFlagValue::value
+extern "C" Q_DECL_EXPORT
+int ritual_get_18qdesigner_internal22PropertySheetFlagValue5value(
+    qdesigner_internal::PropertySheetFlagValue *self) {
+  return self->value;
+}
+
+//  writes the data member int
+//      qdesigner_internal::PropertySheetFlagValue::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal22PropertySheetFlagValue5value(
+    qdesigner_internal::PropertySheetFlagValue *self,
+    int value) {
+  self->value = value;
+}
+
+//  reads the data member DesignerMetaFlags
+//      qdesigner_internal::PropertySheetFlagValue::metaFlags
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::DesignerMetaFlags *ritual_get_18qdesigner_internal22PropertySheetFlagValue9metaFlags(
+    qdesigner_internal::PropertySheetFlagValue *self) {
+  return &self->metaFlags;
+}
+
+//  writes the data member DesignerMetaFlags
+//      qdesigner_internal::PropertySheetFlagValue::metaFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal22PropertySheetFlagValue9metaFlags(
+    qdesigner_internal::PropertySheetFlagValue *self,
+    const qdesigner_internal::DesignerMetaFlags *value) {
+  self->metaFlags = *value;
+}

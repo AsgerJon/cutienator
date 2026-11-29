@@ -15,11 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from . import Http2, QHttp2Stream
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -75,7 +77,18 @@ class QHttp2Connection(QObject):
   'handlePUSH_PROMISE', 'handlePING', 'handleGOAWAY', 'handleWINDOW_UPDATE',
   'handleCONTINUATION', 'handleContinuedHEADERS', 'validateHeaderListSize',
   'acceptSetting', 'readClientPreface'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QHttp2Connection that Python can
+  read are attributes, 27 in all: 'waitingForSettingsACK', 'm_config',
+  'm_resetStreamIDs', 'm_nextStreamID', 'maxFrameSize', 'frameReader',
+  'inboundFrame', 'frameWriter', 'continuationExpected', 'm_headerBlockSize',
+  'm_peerMaxConcurrentStreams', 'm_maxConcurrentStreams',
+  'maxSessionReceiveWindowSize', 'sessionReceiveWindowSize',
+  'streamInitialReceiveWindowSize', 'sessionSendWindowSize',
+  'streamInitialSendWindowSize', 'm_maxHeaderListSize',
+  'm_upgradedConnection', 'm_goingAway', 'pushPromiseEnabled',
+  'm_lastIncomingStreamID', 'm_lastStreamToProcess', 'm_goawayGraceTimer',
+  'm_connectionAborted', 'm_prefaceSent', 'm_waitingForClientPreface'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,6 +110,10 @@ class QHttp2Connection(QObject):
   - Qt's 'QH2Expected<QHttp2Stream *, QHttp2Connection::CreateStreamError>
     QHttp2Connection::createLocalStreamInternal(QHttp2Stream::Configuration
     a0)': gives a type Python has no way to take yet.
+  - Qt's 'reads the data member GracefulShutdownState
+    QHttp2Connection::m_gracefulShutdownState': gives the enum
+    'QHttp2Connection::GracefulShutdownState', whose class cannot be named
+    here.
 
   What has no ritual
   ------------------
@@ -341,12 +358,347 @@ class QHttp2Connection(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHttp2Connection, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  waitingForSettingsACK = Field()
+  m_config = Field()
+  m_resetStreamIDs = Field()
+  m_nextStreamID = Field()
+  maxFrameSize = Field()
+  frameReader = Field()
+  inboundFrame = Field()
+  frameWriter = Field()
+  continuationExpected = Field()
+  m_headerBlockSize = Field()
+  m_peerMaxConcurrentStreams = Field()
+  m_maxConcurrentStreams = Field()
+  maxSessionReceiveWindowSize = Field()
+  sessionReceiveWindowSize = Field()
+  streamInitialReceiveWindowSize = Field()
+  sessionSendWindowSize = Field()
+  streamInitialSendWindowSize = Field()
+  m_maxHeaderListSize = Field()
+  m_upgradedConnection = Field()
+  m_goingAway = Field()
+  pushPromiseEnabled = Field()
+  m_lastIncomingStreamID = Field()
+  m_lastStreamToProcess = Field()
+  m_goawayGraceTimer = Field()
+  m_connectionAborted = Field()
+  m_prefaceSent = Field()
+  m_waitingForClientPreface = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @waitingForSettingsACK.GET
+  def _getWaitingForSettingsACK(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttp2Connection::waitingForSettingsACK'.
+    """
+    #  reads the data member bool QHttp2Connection::waitingForSettingsACK
+    return self.uglySide.call(
+        'ritual_get_16QHttp2Connection21waitingForSettingsACK',
+    )
+
+  @m_config.GET
+  def _getM_config(self) -> QHttp2Configuration:
+    """
+    Reads Qt's data member 'QHttp2Configuration QHttp2Connection::m_config'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QHttp2Connection. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QHttp2Configuration QHttp2Connection::m_config
+    address = self.uglySide.call('ritual_get_16QHttp2Connection8m_config')
+    from . import QHttp2Configuration
+    return QHttp2Configuration._cuteInside(address, self)
+
+  @m_resetStreamIDs.GET
+  def _getM_resetStreamIDs(self) -> QList['quint32']:
+    """
+    Reads Qt's data member 'QList<quint32>
+    QHttp2Connection::m_resetStreamIDs' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QHttp2Connection. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<quint32>
+    #      QHttp2Connection::m_resetStreamIDs
+    address = self.uglySide.call(
+        'ritual_get_16QHttp2Connection16m_resetStreamIDs',
+    )
+    return QList['quint32']._cuteInside(address, self)
+
+  @m_nextStreamID.GET
+  def _getM_nextStreamID(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QHttp2Connection::m_nextStreamID'.
+    """
+    #  reads the data member quint32 QHttp2Connection::m_nextStreamID
+    return self.uglySide.call(
+        'ritual_get_16QHttp2Connection14m_nextStreamID',
+    )
+
+  @maxFrameSize.GET
+  def _getMaxFrameSize(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QHttp2Connection::maxFrameSize'.
+    """
+    #  reads the data member quint32 QHttp2Connection::maxFrameSize
+    return self.uglySide.call('ritual_get_16QHttp2Connection12maxFrameSize')
+
+  @frameReader.GET
+  def _getFrameReader(self) -> Http2.FrameReader:
+    """
+    Reads Qt's data member 'Http2::FrameReader QHttp2Connection::frameReader'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QHttp2Connection. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member Http2::FrameReader QHttp2Connection::frameReader
+    address = self.uglySide.call(
+        'ritual_get_16QHttp2Connection11frameReader',
+    )
+    return Http2.FrameReader._cuteInside(address, self)
+
+  @inboundFrame.GET
+  def _getInboundFrame(self) -> Http2.Frame:
+    """
+    Reads Qt's data member 'Http2::Frame QHttp2Connection::inboundFrame' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QHttp2Connection. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member Http2::Frame QHttp2Connection::inboundFrame
+    address = self.uglySide.call(
+        'ritual_get_16QHttp2Connection12inboundFrame',
+    )
+    return Http2.Frame._cuteInside(address, self)
+
+  @frameWriter.GET
+  def _getFrameWriter(self) -> Http2.FrameWriter:
+    """
+    Reads Qt's data member 'Http2::FrameWriter QHttp2Connection::frameWriter'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QHttp2Connection. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member Http2::FrameWriter QHttp2Connection::frameWriter
+    address = self.uglySide.call(
+        'ritual_get_16QHttp2Connection11frameWriter',
+    )
+    return Http2.FrameWriter._cuteInside(address, self)
+
+  @continuationExpected.GET
+  def _getContinuationExpected(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttp2Connection::continuationExpected'.
+    """
+    #  reads the data member bool QHttp2Connection::continuationExpected
+    return self.uglySide.call(
+        'ritual_get_16QHttp2Connection20continuationExpected',
+    )
+
+  @m_headerBlockSize.GET
+  def _getM_headerBlockSize(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QHttp2Connection::m_headerBlockSize'.
+    """
+    #  reads the data member quint32 QHttp2Connection::m_headerBlockSize
+    return self.uglySide.call(
+        'ritual_get_16QHttp2Connection17m_headerBlockSize',
+    )
+
+  @m_peerMaxConcurrentStreams.GET
+  def _getM_peerMaxConcurrentStreams(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QHttp2Connection::m_peerMaxConcurrentStreams'.
+    """
+    #  reads the data member quint32
+    #      QHttp2Connection::m_peerMaxConcurrentStreams
+    return self.uglySide.call(
+        'ritual_get_16QHttp2Connection26m_peerMaxConcurrentStreams',
+    )
+
+  @m_maxConcurrentStreams.GET
+  def _getM_maxConcurrentStreams(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QHttp2Connection::m_maxConcurrentStreams'.
+    """
+    #  reads the data member quint32 QHttp2Connection::m_maxConcurrentStreams
+    return self.uglySide.call(
+        'ritual_get_16QHttp2Connection22m_maxConcurrentStreams',
+    )
+
+  @maxSessionReceiveWindowSize.GET
+  def _getMaxSessionReceiveWindowSize(self) -> int:
+    """
+    Reads Qt's data member 'qint32
+    QHttp2Connection::maxSessionReceiveWindowSize'.
+    """
+    #  reads the data member qint32
+    #      QHttp2Connection::maxSessionReceiveWindowSize
+    return self.uglySide.call(
+        'ritual_get_16QHttp2Connection27maxSessionReceiveWindowSize',
+    )
+
+  @sessionReceiveWindowSize.GET
+  def _getSessionReceiveWindowSize(self) -> int:
+    """
+    Reads Qt's data member 'qint32
+    QHttp2Connection::sessionReceiveWindowSize'.
+    """
+    #  reads the data member qint32
+    #      QHttp2Connection::sessionReceiveWindowSize
+    return self.uglySide.call(
+        'ritual_get_16QHttp2Connection24sessionReceiveWindowSize',
+    )
+
+  @streamInitialReceiveWindowSize.GET
+  def _getStreamInitialReceiveWindowSize(self) -> int:
+    """
+    Reads Qt's data member 'qint32
+    QHttp2Connection::streamInitialReceiveWindowSize'.
+    """
+    #  reads the data member qint32
+    #      QHttp2Connection::streamInitialReceiveWindowSize
+    return self.uglySide.call(
+        'ritual_get_16QHttp2Connection30streamInitialReceiveWindowSize',
+    )
+
+  @sessionSendWindowSize.GET
+  def _getSessionSendWindowSize(self) -> int:
+    """
+    Reads Qt's data member 'qint32 QHttp2Connection::sessionSendWindowSize'.
+    """
+    #  reads the data member qint32 QHttp2Connection::sessionSendWindowSize
+    return self.uglySide.call(
+        'ritual_get_16QHttp2Connection21sessionSendWindowSize',
+    )
+
+  @streamInitialSendWindowSize.GET
+  def _getStreamInitialSendWindowSize(self) -> int:
+    """
+    Reads Qt's data member 'qint32
+    QHttp2Connection::streamInitialSendWindowSize'.
+    """
+    #  reads the data member qint32
+    #      QHttp2Connection::streamInitialSendWindowSize
+    return self.uglySide.call(
+        'ritual_get_16QHttp2Connection27streamInitialSendWindowSize',
+    )
+
+  @m_maxHeaderListSize.GET
+  def _getM_maxHeaderListSize(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QHttp2Connection::m_maxHeaderListSize'.
+    """
+    #  reads the data member quint32 QHttp2Connection::m_maxHeaderListSize
+    return self.uglySide.call(
+        'ritual_get_16QHttp2Connection19m_maxHeaderListSize',
+    )
+
+  @m_upgradedConnection.GET
+  def _getM_upgradedConnection(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttp2Connection::m_upgradedConnection'.
+    """
+    #  reads the data member bool QHttp2Connection::m_upgradedConnection
+    return self.uglySide.call(
+        'ritual_get_16QHttp2Connection20m_upgradedConnection',
+    )
+
+  @m_goingAway.GET
+  def _getM_goingAway(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttp2Connection::m_goingAway'.
+    """
+    #  reads the data member bool QHttp2Connection::m_goingAway
+    return self.uglySide.call('ritual_get_16QHttp2Connection11m_goingAway')
+
+  @pushPromiseEnabled.GET
+  def _getPushPromiseEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttp2Connection::pushPromiseEnabled'.
+    """
+    #  reads the data member bool QHttp2Connection::pushPromiseEnabled
+    return self.uglySide.call(
+        'ritual_get_16QHttp2Connection18pushPromiseEnabled',
+    )
+
+  @m_lastIncomingStreamID.GET
+  def _getM_lastIncomingStreamID(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QHttp2Connection::m_lastIncomingStreamID'.
+    """
+    #  reads the data member quint32 QHttp2Connection::m_lastIncomingStreamID
+    return self.uglySide.call(
+        'ritual_get_16QHttp2Connection22m_lastIncomingStreamID',
+    )
+
+  @m_lastStreamToProcess.GET
+  def _getM_lastStreamToProcess(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QHttp2Connection::m_lastStreamToProcess'.
+    """
+    #  reads the data member quint32 QHttp2Connection::m_lastStreamToProcess
+    return self.uglySide.call(
+        'ritual_get_16QHttp2Connection21m_lastStreamToProcess',
+    )
+
+  @m_goawayGraceTimer.GET
+  def _getM_goawayGraceTimer(self) -> QDeadlineTimer:
+    """
+    Reads Qt's data member 'QDeadlineTimer
+    QHttp2Connection::m_goawayGraceTimer' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QHttp2Connection. It keeps this object alive while it is held.
+    """
+    #  reads the data member QDeadlineTimer
+    #      QHttp2Connection::m_goawayGraceTimer
+    address = self.uglySide.call(
+        'ritual_get_16QHttp2Connection18m_goawayGraceTimer',
+    )
+    from ..QtCore import QDeadlineTimer
+    return QDeadlineTimer._cuteInside(address, self)
+
+  @m_connectionAborted.GET
+  def _getM_connectionAborted(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttp2Connection::m_connectionAborted'.
+    """
+    #  reads the data member bool QHttp2Connection::m_connectionAborted
+    return self.uglySide.call(
+        'ritual_get_16QHttp2Connection19m_connectionAborted',
+    )
+
+  @m_prefaceSent.GET
+  def _getM_prefaceSent(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttp2Connection::m_prefaceSent'.
+    """
+    #  reads the data member bool QHttp2Connection::m_prefaceSent
+    return self.uglySide.call('ritual_get_16QHttp2Connection13m_prefaceSent')
+
+  @m_waitingForClientPreface.GET
+  def _getM_waitingForClientPreface(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QHttp2Connection::m_waitingForClientPreface'.
+    """
+    #  reads the data member bool QHttp2Connection::m_waitingForClientPreface
+    return self.uglySide.call(
+        'ritual_get_16QHttp2Connection25m_waitingForClientPreface',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -567,6 +919,383 @@ class QHttp2Connection(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @waitingForSettingsACK.SET
+  def _setWaitingForSettingsACK(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHttp2Connection::waitingForSettingsACK'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('waitingForSettingsACK', value, bool)
+    #  writes the data member bool QHttp2Connection::waitingForSettingsACK
+    self.uglySide.call(
+        'ritual_set_16QHttp2Connection21waitingForSettingsACK', value,
+    )
+
+  @m_config.SET
+  def _setM_config(self, value: QHttp2Configuration) -> None:
+    """
+    Writes Qt's data member 'QHttp2Configuration QHttp2Connection::m_config'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QHttp2Configuration
+    if not isinstance(value, QHttp2Configuration):
+      raise TypeException('m_config', value, QHttp2Configuration)
+    #  writes the data member QHttp2Configuration QHttp2Connection::m_config
+    self.uglySide.call(
+        'ritual_set_16QHttp2Connection8m_config', self._valueOf(value),
+    )
+
+  @m_resetStreamIDs.SET
+  def _setM_resetStreamIDs(self, value: QList['quint32']) -> None:
+    """
+    Writes Qt's data member 'QList<quint32>
+    QHttp2Connection::m_resetStreamIDs'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['quint32'](value)
+    if not isinstance(value, QList['quint32']):
+      raise TypeException('m_resetStreamIDs', value, QList['quint32'])
+    #  writes the data member QList<quint32>
+    #      QHttp2Connection::m_resetStreamIDs
+    self.uglySide.call(
+        'ritual_set_16QHttp2Connection16m_resetStreamIDs',
+        self._valueOf(value),
+    )
+
+  @m_nextStreamID.SET
+  def _setM_nextStreamID(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QHttp2Connection::m_nextStreamID'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_nextStreamID', value, int)
+    #  writes the data member quint32 QHttp2Connection::m_nextStreamID
+    self.uglySide.call(
+        'ritual_set_16QHttp2Connection14m_nextStreamID', value,
+    )
+
+  @maxFrameSize.SET
+  def _setMaxFrameSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QHttp2Connection::maxFrameSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maxFrameSize', value, int)
+    #  writes the data member quint32 QHttp2Connection::maxFrameSize
+    self.uglySide.call('ritual_set_16QHttp2Connection12maxFrameSize', value)
+
+  @frameReader.SET
+  def _setFrameReader(self, value: Http2.FrameReader) -> None:
+    """
+    Writes Qt's data member 'Http2::FrameReader
+    QHttp2Connection::frameReader'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Http2.FrameReader):
+      raise TypeException('frameReader', value, Http2.FrameReader)
+    #  writes the data member Http2::FrameReader
+    #      QHttp2Connection::frameReader
+    self.uglySide.call(
+        'ritual_set_16QHttp2Connection11frameReader', self._valueOf(value),
+    )
+
+  @inboundFrame.SET
+  def _setInboundFrame(self, value: Http2.Frame) -> None:
+    """
+    Writes Qt's data member 'Http2::Frame QHttp2Connection::inboundFrame'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Http2.Frame):
+      raise TypeException('inboundFrame', value, Http2.Frame)
+    #  writes the data member Http2::Frame QHttp2Connection::inboundFrame
+    self.uglySide.call(
+        'ritual_set_16QHttp2Connection12inboundFrame', self._valueOf(value),
+    )
+
+  @frameWriter.SET
+  def _setFrameWriter(self, value: Http2.FrameWriter) -> None:
+    """
+    Writes Qt's data member 'Http2::FrameWriter
+    QHttp2Connection::frameWriter'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Http2.FrameWriter):
+      raise TypeException('frameWriter', value, Http2.FrameWriter)
+    #  writes the data member Http2::FrameWriter
+    #      QHttp2Connection::frameWriter
+    self.uglySide.call(
+        'ritual_set_16QHttp2Connection11frameWriter', self._valueOf(value),
+    )
+
+  @continuationExpected.SET
+  def _setContinuationExpected(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHttp2Connection::continuationExpected'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('continuationExpected', value, bool)
+    #  writes the data member bool QHttp2Connection::continuationExpected
+    self.uglySide.call(
+        'ritual_set_16QHttp2Connection20continuationExpected', value,
+    )
+
+  @m_headerBlockSize.SET
+  def _setM_headerBlockSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QHttp2Connection::m_headerBlockSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_headerBlockSize', value, int)
+    #  writes the data member quint32 QHttp2Connection::m_headerBlockSize
+    self.uglySide.call(
+        'ritual_set_16QHttp2Connection17m_headerBlockSize', value,
+    )
+
+  @m_peerMaxConcurrentStreams.SET
+  def _setM_peerMaxConcurrentStreams(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QHttp2Connection::m_peerMaxConcurrentStreams'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_peerMaxConcurrentStreams', value, int)
+    #  writes the data member quint32
+    #      QHttp2Connection::m_peerMaxConcurrentStreams
+    self.uglySide.call(
+        'ritual_set_16QHttp2Connection26m_peerMaxConcurrentStreams', value,
+    )
+
+  @m_maxConcurrentStreams.SET
+  def _setM_maxConcurrentStreams(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QHttp2Connection::m_maxConcurrentStreams'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_maxConcurrentStreams', value, int)
+    #  writes the data member quint32
+    #      QHttp2Connection::m_maxConcurrentStreams
+    self.uglySide.call(
+        'ritual_set_16QHttp2Connection22m_maxConcurrentStreams', value,
+    )
+
+  @maxSessionReceiveWindowSize.SET
+  def _setMaxSessionReceiveWindowSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint32
+    QHttp2Connection::maxSessionReceiveWindowSize'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maxSessionReceiveWindowSize', value, int)
+    #  writes the data member qint32
+    #      QHttp2Connection::maxSessionReceiveWindowSize
+    self.uglySide.call(
+        'ritual_set_16QHttp2Connection27maxSessionReceiveWindowSize', value,
+    )
+
+  @sessionReceiveWindowSize.SET
+  def _setSessionReceiveWindowSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint32
+    QHttp2Connection::sessionReceiveWindowSize'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('sessionReceiveWindowSize', value, int)
+    #  writes the data member qint32
+    #      QHttp2Connection::sessionReceiveWindowSize
+    self.uglySide.call(
+        'ritual_set_16QHttp2Connection24sessionReceiveWindowSize', value,
+    )
+
+  @streamInitialReceiveWindowSize.SET
+  def _setStreamInitialReceiveWindowSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint32
+    QHttp2Connection::streamInitialReceiveWindowSize'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('streamInitialReceiveWindowSize', value, int)
+    #  writes the data member qint32
+    #      QHttp2Connection::streamInitialReceiveWindowSize
+    self.uglySide.call(
+        'ritual_set_16QHttp2Connection30streamInitialReceiveWindowSize',
+        value,
+    )
+
+  @sessionSendWindowSize.SET
+  def _setSessionSendWindowSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint32 QHttp2Connection::sessionSendWindowSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('sessionSendWindowSize', value, int)
+    #  writes the data member qint32 QHttp2Connection::sessionSendWindowSize
+    self.uglySide.call(
+        'ritual_set_16QHttp2Connection21sessionSendWindowSize', value,
+    )
+
+  @streamInitialSendWindowSize.SET
+  def _setStreamInitialSendWindowSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint32
+    QHttp2Connection::streamInitialSendWindowSize'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('streamInitialSendWindowSize', value, int)
+    #  writes the data member qint32
+    #      QHttp2Connection::streamInitialSendWindowSize
+    self.uglySide.call(
+        'ritual_set_16QHttp2Connection27streamInitialSendWindowSize', value,
+    )
+
+  @m_maxHeaderListSize.SET
+  def _setM_maxHeaderListSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QHttp2Connection::m_maxHeaderListSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_maxHeaderListSize', value, int)
+    #  writes the data member quint32 QHttp2Connection::m_maxHeaderListSize
+    self.uglySide.call(
+        'ritual_set_16QHttp2Connection19m_maxHeaderListSize', value,
+    )
+
+  @m_upgradedConnection.SET
+  def _setM_upgradedConnection(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHttp2Connection::m_upgradedConnection'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_upgradedConnection', value, bool)
+    #  writes the data member bool QHttp2Connection::m_upgradedConnection
+    self.uglySide.call(
+        'ritual_set_16QHttp2Connection20m_upgradedConnection', value,
+    )
+
+  @m_goingAway.SET
+  def _setM_goingAway(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHttp2Connection::m_goingAway'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_goingAway', value, bool)
+    #  writes the data member bool QHttp2Connection::m_goingAway
+    self.uglySide.call('ritual_set_16QHttp2Connection11m_goingAway', value)
+
+  @pushPromiseEnabled.SET
+  def _setPushPromiseEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHttp2Connection::pushPromiseEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('pushPromiseEnabled', value, bool)
+    #  writes the data member bool QHttp2Connection::pushPromiseEnabled
+    self.uglySide.call(
+        'ritual_set_16QHttp2Connection18pushPromiseEnabled', value,
+    )
+
+  @m_lastIncomingStreamID.SET
+  def _setM_lastIncomingStreamID(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QHttp2Connection::m_lastIncomingStreamID'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lastIncomingStreamID', value, int)
+    #  writes the data member quint32
+    #      QHttp2Connection::m_lastIncomingStreamID
+    self.uglySide.call(
+        'ritual_set_16QHttp2Connection22m_lastIncomingStreamID', value,
+    )
+
+  @m_lastStreamToProcess.SET
+  def _setM_lastStreamToProcess(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QHttp2Connection::m_lastStreamToProcess'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lastStreamToProcess', value, int)
+    #  writes the data member quint32 QHttp2Connection::m_lastStreamToProcess
+    self.uglySide.call(
+        'ritual_set_16QHttp2Connection21m_lastStreamToProcess', value,
+    )
+
+  @m_goawayGraceTimer.SET
+  def _setM_goawayGraceTimer(self, value: QDeadlineTimer) -> None:
+    """
+    Writes Qt's data member 'QDeadlineTimer
+    QHttp2Connection::m_goawayGraceTimer'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QDeadlineTimer
+    if not isinstance(value, QDeadlineTimer):
+      raise TypeException('m_goawayGraceTimer', value, QDeadlineTimer)
+    #  writes the data member QDeadlineTimer
+    #      QHttp2Connection::m_goawayGraceTimer
+    self.uglySide.call(
+        'ritual_set_16QHttp2Connection18m_goawayGraceTimer',
+        self._valueOf(value),
+    )
+
+  @m_connectionAborted.SET
+  def _setM_connectionAborted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHttp2Connection::m_connectionAborted'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_connectionAborted', value, bool)
+    #  writes the data member bool QHttp2Connection::m_connectionAborted
+    self.uglySide.call(
+        'ritual_set_16QHttp2Connection19m_connectionAborted', value,
+    )
+
+  @m_prefaceSent.SET
+  def _setM_prefaceSent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHttp2Connection::m_prefaceSent'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_prefaceSent', value, bool)
+    #  writes the data member bool QHttp2Connection::m_prefaceSent
+    self.uglySide.call('ritual_set_16QHttp2Connection13m_prefaceSent', value)
+
+  @m_waitingForClientPreface.SET
+  def _setM_waitingForClientPreface(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QHttp2Connection::m_waitingForClientPreface'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_waitingForClientPreface', value, bool)
+    #  writes the data member bool
+    #      QHttp2Connection::m_waitingForClientPreface
+    self.uglySide.call(
+        'ritual_set_16QHttp2Connection25m_waitingForClientPreface', value,
+    )
 
   @overload(QHttp2Configuration)
   def setH2Configuration(self, config: QHttp2Configuration) -> None:

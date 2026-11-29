@@ -16,14 +16,16 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from . import QSSGRenderGraphObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtGui import QMatrix4x4, QQuaternion, QVector3D
   from ..QtQuick3DUtils import QSSGBounds3
@@ -36,6 +38,10 @@ else:
   QQuaternion = WAIT['QQuaternion']
   QSSGBufferManager = WAIT['QSSGBufferManager']
   QVector3D = WAIT['QVector3D']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSSGRenderNode(QSSGRenderGraphObject):
@@ -55,7 +61,11 @@ class QSSGRenderNode(QSSGRenderGraphObject):
   'removeFromGraph', 'calculateTransformMatrix', 'getBounds',
   'getChildBounds', 'getGlobalPos', 'getDirection',
   'getScalingCorrectDirection', 'calculateMVP', 'signedSquared'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSSGRenderNode that Python can read are attributes, 11 in all: 'pivot',
+  'staticFlags', 'localOpacity', 'flags', 'localTransform', 'parent',
+  'nextSibling', 'previousSibling', 'instanceRoot', 'tag', 'debugObjectName';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,6 +79,8 @@ class QSSGRenderNode(QSSGRenderGraphObject):
     &globalTransfor, const QMatrix4x4 &inViewProjection, QMatrix4x4 &outMVP,
     QMatrix3x3 &outNormalMatrix)': names 'QMatrix3x3', which has no cute
     class yet.
+  - Qt's 'reads the data member QSSGRenderRoot **
+    QSSGRenderNode::rootNodeRef': gives a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -353,12 +365,138 @@ class QSSGRenderNode(QSSGRenderGraphObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRenderNode, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  pivot = Field()
+  staticFlags = Field()
+  localOpacity = Field()
+  flags = Field()
+  localTransform = Field()
+  parent = Field()
+  nextSibling = Field()
+  previousSibling = Field()
+  instanceRoot = Field()
+  tag = Field()
+  debugObjectName = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @pivot.GET
+  def _getPivot(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QSSGRenderNode::pivot' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QSSGRenderNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D QSSGRenderNode::pivot
+    address = self.uglySide.call('ritual_get_14QSSGRenderNode5pivot')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @staticFlags.GET
+  def _getStaticFlags(self) -> int:
+    """
+    Reads Qt's data member 'int QSSGRenderNode::staticFlags'.
+    """
+    #  reads the data member int QSSGRenderNode::staticFlags
+    return self.uglySide.call('ritual_get_14QSSGRenderNode11staticFlags')
+
+  @localOpacity.GET
+  def _getLocalOpacity(self) -> float:
+    """
+    Reads Qt's data member 'float QSSGRenderNode::localOpacity'.
+    """
+    #  reads the data member float QSSGRenderNode::localOpacity
+    return self.uglySide.call('ritual_get_14QSSGRenderNode12localOpacity')
+
+  @flags.GET
+  def _getFlags(self) -> int:
+    """
+    Reads Qt's data member 'QSSGRenderNode::FlagT QSSGRenderNode::flags'.
+    """
+    #  reads the data member FlagT QSSGRenderNode::flags
+    return self.uglySide.call('ritual_get_14QSSGRenderNode5flags')
+
+  @localTransform.GET
+  def _getLocalTransform(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'QMatrix4x4 QSSGRenderNode::localTransform' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGRenderNode. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QMatrix4x4 QSSGRenderNode::localTransform
+    address = self.uglySide.call(
+        'ritual_get_14QSSGRenderNode14localTransform',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteInside(address, self)
+
+  @parent.GET
+  def _getParent(self) -> Optional[QSSGRenderNode]:
+    """
+    Reads Qt's data member 'QSSGRenderNode * QSSGRenderNode::parent'.
+    """
+    #  reads the data member QSSGRenderNode * QSSGRenderNode::parent
+    address = self.uglySide.call('ritual_get_14QSSGRenderNode6parent')
+    return QSSGRenderNode._cuteAt(address)
+
+  @nextSibling.GET
+  def _getNextSibling(self) -> Optional[QSSGRenderNode]:
+    """
+    Reads Qt's data member 'QSSGRenderNode * QSSGRenderNode::nextSibling'.
+    """
+    #  reads the data member QSSGRenderNode * QSSGRenderNode::nextSibling
+    address = self.uglySide.call('ritual_get_14QSSGRenderNode11nextSibling')
+    return QSSGRenderNode._cuteAt(address)
+
+  @previousSibling.GET
+  def _getPreviousSibling(self) -> Optional[QSSGRenderNode]:
+    """
+    Reads Qt's data member 'QSSGRenderNode *
+    QSSGRenderNode::previousSibling'.
+    """
+    #  reads the data member QSSGRenderNode * QSSGRenderNode::previousSibling
+    address = self.uglySide.call(
+        'ritual_get_14QSSGRenderNode15previousSibling',
+    )
+    return QSSGRenderNode._cuteAt(address)
+
+  @instanceRoot.GET
+  def _getInstanceRoot(self) -> Optional[QSSGRenderNode]:
+    """
+    Reads Qt's data member 'QSSGRenderNode * QSSGRenderNode::instanceRoot'.
+    """
+    #  reads the data member QSSGRenderNode * QSSGRenderNode::instanceRoot
+    address = self.uglySide.call('ritual_get_14QSSGRenderNode12instanceRoot')
+    return QSSGRenderNode._cuteAt(address)
+
+  @tag.GET
+  def _getTag(self) -> QSSGRenderFlag:
+    """
+    Reads Qt's data member 'QSSGRenderNodeTag QSSGRenderNode::tag' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSSGRenderNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGRenderNodeTag QSSGRenderNode::tag
+    address = self.uglySide.call('ritual_get_14QSSGRenderNode3tag')
+    from ..QtQuick3DUtils import QSSGRenderFlag
+    return QSSGRenderFlag._cuteInside(address, self)
+
+  @debugObjectName.GET
+  def _getDebugObjectName(self) -> str:
+    """
+    Reads Qt's data member 'QString QSSGRenderNode::debugObjectName'.
+    """
+    #  reads the data member QString QSSGRenderNode::debugObjectName
+    return self.uglySide.call('ritual_get_14QSSGRenderNode15debugObjectName')
 
   @overload()
   @overload(DirtyFlag)
@@ -491,6 +629,147 @@ class QSSGRenderNode(QSSGRenderGraphObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @pivot.SET
+  def _setPivot(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QSSGRenderNode::pivot'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('pivot', value, QVector3D)
+    #  writes the data member QVector3D QSSGRenderNode::pivot
+    self.uglySide.call(
+        'ritual_set_14QSSGRenderNode5pivot', self._valueOf(value),
+    )
+
+  @staticFlags.SET
+  def _setStaticFlags(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSSGRenderNode::staticFlags'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('staticFlags', value, int)
+    #  writes the data member int QSSGRenderNode::staticFlags
+    self.uglySide.call('ritual_set_14QSSGRenderNode11staticFlags', value)
+
+  @localOpacity.SET
+  def _setLocalOpacity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QSSGRenderNode::localOpacity'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('localOpacity', value, int, float)
+    #  writes the data member float QSSGRenderNode::localOpacity
+    self.uglySide.call('ritual_set_14QSSGRenderNode12localOpacity', value)
+
+  @flags.SET
+  def _setFlags(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderNode::FlagT QSSGRenderNode::flags'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('flags', value, int)
+    #  writes the data member FlagT QSSGRenderNode::flags
+    self.uglySide.call('ritual_set_14QSSGRenderNode5flags', value)
+
+  @localTransform.SET
+  def _setLocalTransform(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'QMatrix4x4 QSSGRenderNode::localTransform'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if not isinstance(value, QMatrix4x4):
+      raise TypeException('localTransform', value, QMatrix4x4)
+    #  writes the data member QMatrix4x4 QSSGRenderNode::localTransform
+    self.uglySide.call(
+        'ritual_set_14QSSGRenderNode14localTransform', self._valueOf(value),
+    )
+
+  @parent.SET
+  def _setParent(self, value: QSSGRenderNode) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderNode * QSSGRenderNode::parent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSSGRenderNode, NoneType)):
+      raise TypeException('parent', value, QSSGRenderNode, NoneType)
+    #  writes the data member QSSGRenderNode * QSSGRenderNode::parent
+    self.uglySide.call(
+        'ritual_set_14QSSGRenderNode6parent', self._addressOf(value),
+    )
+
+  @nextSibling.SET
+  def _setNextSibling(self, value: QSSGRenderNode) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderNode * QSSGRenderNode::nextSibling'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSSGRenderNode, NoneType)):
+      raise TypeException('nextSibling', value, QSSGRenderNode, NoneType)
+    #  writes the data member QSSGRenderNode * QSSGRenderNode::nextSibling
+    self.uglySide.call(
+        'ritual_set_14QSSGRenderNode11nextSibling', self._addressOf(value),
+    )
+
+  @previousSibling.SET
+  def _setPreviousSibling(self, value: QSSGRenderNode) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderNode *
+    QSSGRenderNode::previousSibling'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSSGRenderNode, NoneType)):
+      raise TypeException('previousSibling', value, QSSGRenderNode, NoneType)
+    #  writes the data member QSSGRenderNode *
+    #      QSSGRenderNode::previousSibling
+    self.uglySide.call(
+        'ritual_set_14QSSGRenderNode15previousSibling',
+        self._addressOf(value),
+    )
+
+  @instanceRoot.SET
+  def _setInstanceRoot(self, value: QSSGRenderNode) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderNode * QSSGRenderNode::instanceRoot'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSSGRenderNode, NoneType)):
+      raise TypeException('instanceRoot', value, QSSGRenderNode, NoneType)
+    #  writes the data member QSSGRenderNode * QSSGRenderNode::instanceRoot
+    self.uglySide.call(
+        'ritual_set_14QSSGRenderNode12instanceRoot', self._addressOf(value),
+    )
+
+  @tag.SET
+  def _setTag(self, value: QSSGRenderFlag) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderNodeTag QSSGRenderNode::tag'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3DUtils import QSSGRenderFlag
+    if not isinstance(value, QSSGRenderFlag):
+      raise TypeException('tag', value, QSSGRenderFlag)
+    #  writes the data member QSSGRenderNodeTag QSSGRenderNode::tag
+    self.uglySide.call(
+        'ritual_set_14QSSGRenderNode3tag', self._valueOf(value),
+    )
+
+  @debugObjectName.SET
+  def _setDebugObjectName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSSGRenderNode::debugObjectName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('debugObjectName', value, str)
+    #  writes the data member QString QSSGRenderNode::debugObjectName
+    self.uglySide.call('ritual_set_14QSSGRenderNode15debugObjectName', value)
 
   @overload(LocalState)
   @overload(LocalState, bool)

@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QGeoCoordinatePrivate
@@ -40,7 +42,9 @@ class QGeoMercatorCoordinatePrivate(QGeoCoordinatePrivate):
   -----------
 
   No function of Qt's QGeoMercatorCoordinatePrivate yet. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QGeoMercatorCoordinatePrivate that Python can read are attributes, 2 in
+  all: 'm_mercatorX', 'm_mercatorY'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,6 +89,13 @@ class QGeoMercatorCoordinatePrivate(QGeoCoordinatePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoMercatorCoordinatePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_mercatorX = Field()
+  m_mercatorY = Field()
 
   #  Virtual Variables
 
@@ -92,9 +103,63 @@ class QGeoMercatorCoordinatePrivate(QGeoCoordinatePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_mercatorX.GET
+  def _getM_mercatorX(self) -> float:
+    """
+    Reads Qt's data member 'double
+    QGeoMercatorCoordinatePrivate::m_mercatorX'.
+    """
+    #  reads the data member double
+    #      QGeoMercatorCoordinatePrivate::m_mercatorX
+    return self.uglySide.call(
+        'ritual_get_29QGeoMercatorCoordinatePrivate11m_mercatorX',
+    )
+
+  @m_mercatorY.GET
+  def _getM_mercatorY(self) -> float:
+    """
+    Reads Qt's data member 'double
+    QGeoMercatorCoordinatePrivate::m_mercatorY'.
+    """
+    #  reads the data member double
+    #      QGeoMercatorCoordinatePrivate::m_mercatorY
+    return self.uglySide.call(
+        'ritual_get_29QGeoMercatorCoordinatePrivate11m_mercatorY',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_mercatorX.SET
+  def _setM_mercatorX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double
+    QGeoMercatorCoordinatePrivate::m_mercatorX'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_mercatorX', value, int, float)
+    #  writes the data member double
+    #      QGeoMercatorCoordinatePrivate::m_mercatorX
+    self.uglySide.call(
+        'ritual_set_29QGeoMercatorCoordinatePrivate11m_mercatorX', value,
+    )
+
+  @m_mercatorY.SET
+  def _setM_mercatorY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double
+    QGeoMercatorCoordinatePrivate::m_mercatorY'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_mercatorY', value, int, float)
+    #  writes the data member double
+    #      QGeoMercatorCoordinatePrivate::m_mercatorY
+    self.uglySide.call(
+        'ritual_set_29QGeoMercatorCoordinatePrivate11m_mercatorY', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -103,6 +168,18 @@ class QGeoMercatorCoordinatePrivate(QGeoCoordinatePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QGeoMercatorCoordinatePrivate:
+    """
+    Gives a new QGeoMercatorCoordinatePrivate made by Qt's copy constructor:
+    a C++ QGeoMercatorCoordinatePrivate of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QGeoMercatorCoordinatePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoMercatorCoordinatePrivate:
+    """As '__copy__': C++ copies a QGeoMercatorCoordinatePrivate whole."""
+    return QGeoMercatorCoordinatePrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

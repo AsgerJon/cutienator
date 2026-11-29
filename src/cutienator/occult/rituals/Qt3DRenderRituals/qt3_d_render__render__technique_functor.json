@@ -28,6 +28,21 @@
     ],
     "ritual_own_ZNK10Qt3DRender6Render16TechniqueFunctor7destroyEN8Qt3DCore7QNodeIdE": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render16TechniqueFunctorC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render16TechniqueFunctor9m_manager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render16TechniqueFunctor9m_manager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render16TechniqueFunctor10m_renderer": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render16TechniqueFunctor10m_renderer": [
+      "nothing", "address", "address"
     ]
   }
 }

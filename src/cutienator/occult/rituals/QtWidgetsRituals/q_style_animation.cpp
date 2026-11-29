@@ -481,3 +481,80 @@ void ritual_own_ZN15QStyleAnimation17updateCurrentTimeEi(
 
 #endif  // QT_CONFIG(animation)
 #endif  // QT_CONFIG(animation)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(animation)
+#if QT_CONFIG(animation)
+
+//  reads the data member int QStyleAnimation::_delay
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QStyleAnimation6_delay(QStyleAnimation *self) {
+  return self->_delay;
+}
+
+//  writes the data member int QStyleAnimation::_delay
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStyleAnimation6_delay(QStyleAnimation *self, int value) {
+  self->_delay = value;
+}
+
+//  reads the data member int QStyleAnimation::_duration
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QStyleAnimation9_duration(QStyleAnimation *self) {
+  return self->_duration;
+}
+
+//  writes the data member int QStyleAnimation::_duration
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStyleAnimation9_duration(
+    QStyleAnimation *self,
+    int value) {
+  self->_duration = value;
+}
+
+//  reads the data member QTime QStyleAnimation::_startTime
+extern "C" Q_DECL_EXPORT
+QTime *ritual_get_15QStyleAnimation10_startTime(QStyleAnimation *self) {
+  return &self->_startTime;
+}
+
+//  writes the data member QTime QStyleAnimation::_startTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStyleAnimation10_startTime(
+    QStyleAnimation *self,
+    const QTime *value) {
+  self->_startTime = *value;
+}
+
+//  reads the data member FrameRate QStyleAnimation::_fps
+extern "C" Q_DECL_EXPORT
+QStyleAnimation::FrameRate ritual_get_15QStyleAnimation4_fps(
+    QStyleAnimation *self) {
+  return self->_fps;
+}
+
+//  writes the data member FrameRate QStyleAnimation::_fps
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStyleAnimation4_fps(
+    QStyleAnimation *self,
+    QStyleAnimation::FrameRate value) {
+  self->_fps = value;
+}
+
+//  reads the data member int QStyleAnimation::_skip
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QStyleAnimation5_skip(QStyleAnimation *self) {
+  return self->_skip;
+}
+
+//  writes the data member int QStyleAnimation::_skip
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStyleAnimation5_skip(QStyleAnimation *self, int value) {
+  self->_skip = value;
+}
+
+#endif  // QT_CONFIG(animation)
+#endif  // QT_CONFIG(animation)

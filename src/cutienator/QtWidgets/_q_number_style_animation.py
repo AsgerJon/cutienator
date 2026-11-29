@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -45,7 +47,10 @@ class QNumberStyleAnimation(QStyleAnimation):
   Every function of Qt's QNumberStyleAnimation that has a ritual and that
   Python can call so far, 8 names in all: 'metaObject', 'tr', 'startValue',
   'setStartValue', 'endValue', 'setEndValue', 'currentValue',
-  'isUpdateNeeded'. It can be made from Python, in 1 way; see '__init__'.
+  'isUpdateNeeded'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QNumberStyleAnimation that Python can read are
+  attributes, 3 in all: '_start', '_end', '_prev'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -142,12 +147,44 @@ class QNumberStyleAnimation(QStyleAnimation):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNumberStyleAnimation, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _start = Field()
+  _end = Field()
+  _prev = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_start.GET
+  def _getStart(self) -> float:
+    """
+    Reads Qt's data member 'qreal QNumberStyleAnimation::_start'.
+    """
+    #  reads the data member qreal QNumberStyleAnimation::_start
+    return self.uglySide.call('ritual_get_21QNumberStyleAnimation6_start')
+
+  @_end.GET
+  def _getEnd(self) -> float:
+    """
+    Reads Qt's data member 'qreal QNumberStyleAnimation::_end'.
+    """
+    #  reads the data member qreal QNumberStyleAnimation::_end
+    return self.uglySide.call('ritual_get_21QNumberStyleAnimation4_end')
+
+  @_prev.GET
+  def _getPrev(self) -> float:
+    """
+    Reads Qt's data member 'qreal QNumberStyleAnimation::_prev'.
+    """
+    #  reads the data member qreal QNumberStyleAnimation::_prev
+    return self.uglySide.call('ritual_get_21QNumberStyleAnimation5_prev')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -221,6 +258,39 @@ class QNumberStyleAnimation(QStyleAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_start.SET
+  def _setStart(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QNumberStyleAnimation::_start'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_start', value, int, float)
+    #  writes the data member qreal QNumberStyleAnimation::_start
+    self.uglySide.call('ritual_set_21QNumberStyleAnimation6_start', value)
+
+  @_end.SET
+  def _setEnd(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QNumberStyleAnimation::_end'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_end', value, int, float)
+    #  writes the data member qreal QNumberStyleAnimation::_end
+    self.uglySide.call('ritual_set_21QNumberStyleAnimation4_end', value)
+
+  @_prev.SET
+  def _setPrev(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QNumberStyleAnimation::_prev'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_prev', value, int, float)
+    #  writes the data member qreal QNumberStyleAnimation::_prev
+    self.uglySide.call('ritual_set_21QNumberStyleAnimation5_prev', value)
 
   @overload(float)
   def setStartValue(self, value: float) -> None:

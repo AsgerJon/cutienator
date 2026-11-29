@@ -14,6 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DAnimation
 
@@ -317,3 +318,17 @@ class QAbstractAnimationClip(Qt3DCore.QNode):
         'ritual_ZN13Qt3DAnimation22QAbstractAnimationClip6d_funcEv',
     )
     return Qt3DAnimation.QAbstractAnimationClipPrivate._cuteAt(address)
+
+
+#  Qt's 'QList<Qt3DAnimation::QAbstractAnimationClip *>': the list of
+#  Qt3DAnimation::QAbstractAnimationClip, which
+#  'QList[QAbstractAnimationClip]' gives. It is made here, so that there is
+#  one as soon as there can be a Qt3DAnimation::QAbstractAnimationClip.
+QList.createKind(
+    QAbstractAnimationClip, 'address',
+    make='ritual_list_make_Qt3DAnimation__QAbstractAnimationClip_ptr',
+    add='ritual_list_add_Qt3DAnimation__QAbstractAnimationClip_ptr',
+    size='ritual_list_size_Qt3DAnimation__QAbstractAnimationClip_ptr',
+    at='ritual_list_at_Qt3DAnimation__QAbstractAnimationClip_ptr',
+    drop='ritual_list_drop_Qt3DAnimation__QAbstractAnimationClip_ptr',
+)

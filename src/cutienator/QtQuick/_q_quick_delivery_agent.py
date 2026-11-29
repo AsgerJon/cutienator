@@ -99,9 +99,8 @@ class QQuickDeliveryAgent(QObject):
     -----------
 
     Every function of Qt's QQuickDeliveryAgent::Transform that has a ritual
-    and that Python can call so far, 1 name in all: 'map'. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    and that Python can call so far, 1 name in all: 'map'. It can be made
+    from Python, in 1 way; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -186,6 +185,21 @@ class QQuickDeliveryAgent(QObject):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickDeliveryAgent::Transform::Transform()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickdeliveryagent-transform.html#Transform
+      """
+      #  QQuickDeliveryAgent::Transform::Transform()
+      self._noteCreation(QQuickDeliveryAgent.Transform, lambda: Rituals.call(
+          'ritual_ZN19QQuickDeliveryAgent9TransformC1Ev',
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

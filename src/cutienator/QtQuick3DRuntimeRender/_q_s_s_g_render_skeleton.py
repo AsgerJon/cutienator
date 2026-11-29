@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QSSGRenderNode
@@ -32,7 +34,10 @@ class QSSGRenderSkeleton(QSSGRenderNode):
   -----------
 
   No function of Qt's QSSGRenderSkeleton yet. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's QSSGRenderSkeleton that
+  Python can read are attributes, 6 in all: 'maxIndex',
+  'boneTransformsDirty', 'skinningDirty', 'containsNonJointNodes',
+  'boneData', 'boneCount'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +80,17 @@ class QSSGRenderSkeleton(QSSGRenderNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRenderSkeleton, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  maxIndex = Field()
+  boneTransformsDirty = Field()
+  skinningDirty = Field()
+  containsNonJointNodes = Field()
+  boneData = Field()
+  boneCount = Field()
 
   #  Virtual Variables
 
@@ -82,9 +98,143 @@ class QSSGRenderSkeleton(QSSGRenderNode):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @maxIndex.GET
+  def _getMaxIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QSSGRenderSkeleton::maxIndex'.
+    """
+    #  reads the data member int QSSGRenderSkeleton::maxIndex
+    return self.uglySide.call('ritual_get_18QSSGRenderSkeleton8maxIndex')
+
+  @boneTransformsDirty.GET
+  def _getBoneTransformsDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSSGRenderSkeleton::boneTransformsDirty'.
+    """
+    #  reads the data member bool QSSGRenderSkeleton::boneTransformsDirty
+    return self.uglySide.call(
+        'ritual_get_18QSSGRenderSkeleton19boneTransformsDirty',
+    )
+
+  @skinningDirty.GET
+  def _getSkinningDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSSGRenderSkeleton::skinningDirty'.
+    """
+    #  reads the data member bool QSSGRenderSkeleton::skinningDirty
+    return self.uglySide.call(
+        'ritual_get_18QSSGRenderSkeleton13skinningDirty',
+    )
+
+  @containsNonJointNodes.GET
+  def _getContainsNonJointNodes(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSSGRenderSkeleton::containsNonJointNodes'.
+    """
+    #  reads the data member bool QSSGRenderSkeleton::containsNonJointNodes
+    return self.uglySide.call(
+        'ritual_get_18QSSGRenderSkeleton21containsNonJointNodes',
+    )
+
+  @boneData.GET
+  def _getBoneData(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QSSGRenderSkeleton::boneData' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGRenderSkeleton. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArray QSSGRenderSkeleton::boneData
+    address = self.uglySide.call('ritual_get_18QSSGRenderSkeleton8boneData')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @boneCount.GET
+  def _getBoneCount(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QSSGRenderSkeleton::boneCount'.
+    """
+    #  reads the data member quint32 QSSGRenderSkeleton::boneCount
+    return self.uglySide.call('ritual_get_18QSSGRenderSkeleton9boneCount')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @maxIndex.SET
+  def _setMaxIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSSGRenderSkeleton::maxIndex'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maxIndex', value, int)
+    #  writes the data member int QSSGRenderSkeleton::maxIndex
+    self.uglySide.call('ritual_set_18QSSGRenderSkeleton8maxIndex', value)
+
+  @boneTransformsDirty.SET
+  def _setBoneTransformsDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSSGRenderSkeleton::boneTransformsDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('boneTransformsDirty', value, bool)
+    #  writes the data member bool QSSGRenderSkeleton::boneTransformsDirty
+    self.uglySide.call(
+        'ritual_set_18QSSGRenderSkeleton19boneTransformsDirty', value,
+    )
+
+  @skinningDirty.SET
+  def _setSkinningDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSSGRenderSkeleton::skinningDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('skinningDirty', value, bool)
+    #  writes the data member bool QSSGRenderSkeleton::skinningDirty
+    self.uglySide.call(
+        'ritual_set_18QSSGRenderSkeleton13skinningDirty', value,
+    )
+
+  @containsNonJointNodes.SET
+  def _setContainsNonJointNodes(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSSGRenderSkeleton::containsNonJointNodes'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('containsNonJointNodes', value, bool)
+    #  writes the data member bool QSSGRenderSkeleton::containsNonJointNodes
+    self.uglySide.call(
+        'ritual_set_18QSSGRenderSkeleton21containsNonJointNodes', value,
+    )
+
+  @boneData.SET
+  def _setBoneData(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QSSGRenderSkeleton::boneData'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('boneData', value, QByteArray)
+    #  writes the data member QByteArray QSSGRenderSkeleton::boneData
+    self.uglySide.call(
+        'ritual_set_18QSSGRenderSkeleton8boneData', self._valueOf(value),
+    )
+
+  @boneCount.SET
+  def _setBoneCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QSSGRenderSkeleton::boneCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('boneCount', value, int)
+    #  writes the data member quint32 QSSGRenderSkeleton::boneCount
+    self.uglySide.call('ritual_set_18QSSGRenderSkeleton9boneCount', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

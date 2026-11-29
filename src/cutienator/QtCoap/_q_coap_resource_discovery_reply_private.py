@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QCoapResourceDiscoveryReplyPrivate(QCoapReplyPrivate):
   Every function of Qt's QCoapResourceDiscoveryReplyPrivate that has a ritual
   and that Python can call so far, 3 names in all: '_q_setContent',
   'resourcesFromCoreLinkList', 'q_func'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QCoapResourceDiscoveryReplyPrivate that Python can read are
+  attributes, 1 in all: 'resources'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -147,6 +151,12 @@ class QCoapResourceDiscoveryReplyPrivate(QCoapReplyPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCoapResourceDiscoveryReplyPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  resources = Field()
 
   #  Virtual Variables
 
@@ -154,9 +164,45 @@ class QCoapResourceDiscoveryReplyPrivate(QCoapReplyPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @resources.GET
+  def _getResources(self) -> QList[QCoapResource]:
+    """
+    Reads Qt's data member 'QList<QCoapResource>
+    QCoapResourceDiscoveryReplyPrivate::resources' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QCoapResourceDiscoveryReplyPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<QCoapResource>
+    #      QCoapResourceDiscoveryReplyPrivate::resources
+    address = self.uglySide.call(
+        'ritual_get_34QCoapResourceDiscoveryReplyPrivate9resources',
+    )
+    from . import QCoapResource
+    return QList[QCoapResource]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @resources.SET
+  def _setResources(self, value: QList[QCoapResource]) -> None:
+    """
+    Writes Qt's data member 'QList<QCoapResource>
+    QCoapResourceDiscoveryReplyPrivate::resources'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QCoapResource
+    if isinstance(value, (list, tuple)):
+      value = QList[QCoapResource](value)
+    if not isinstance(value, QList[QCoapResource]):
+      raise TypeException('resources', value, QList[QCoapResource])
+    #  writes the data member QList<QCoapResource>
+    #      QCoapResourceDiscoveryReplyPrivate::resources
+    self.uglySide.call(
+        'ritual_set_34QCoapResourceDiscoveryReplyPrivate9resources',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

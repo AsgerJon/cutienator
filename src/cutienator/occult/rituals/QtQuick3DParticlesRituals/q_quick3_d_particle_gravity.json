@@ -41,6 +41,22 @@
     ],
     "ritual_own_ZN23QQuick3DParticleGravity14affectParticleERK20QQuick3DParticleDataP27QQuick3DParticleDataCurrentf": [
       "nothing", "address", "address", "address", "float"
+    ],
+    "ritual_get_23QQuick3DParticleGravity11m_magnitude": ["float", "address"],
+    "ritual_set_23QQuick3DParticleGravity11m_magnitude": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_23QQuick3DParticleGravity11m_direction": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DParticleGravity11m_direction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DParticleGravity21m_directionNormalized": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DParticleGravity21m_directionNormalized": [
+      "nothing", "address", "address"
     ]
   }
 }

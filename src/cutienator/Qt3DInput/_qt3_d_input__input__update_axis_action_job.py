@@ -16,12 +16,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..Qt3DCore import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class UpdateAxisActionJob(Qt3DCore.QAspectJob):
@@ -39,7 +45,10 @@ class UpdateAxisActionJob(Qt3DCore.QAspectJob):
   Every function of Qt's Qt3DInput::Input::UpdateAxisActionJob that has a
   ritual and that Python can call so far, 3 names in all: 'run',
   'processActionInput', 'processAxisInput'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's Qt3DInput::Input::UpdateAxisActionJob that Python can read
+  are attributes, 2 in all: 'm_currentTime', 'm_handler'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,6 +97,14 @@ class UpdateAxisActionJob(Qt3DCore.QAspectJob):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::Input::UpdateAxisActionJob, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_currentTime = Field()
+  m_handler = Field()
 
   #  Virtual Variables
 
@@ -95,9 +112,51 @@ class UpdateAxisActionJob(Qt3DCore.QAspectJob):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_currentTime.GET
+  def _getM_currentTime(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    Qt3DInput::Input::UpdateAxisActionJob::m_currentTime'.
+    """
+    #  reads the data member const qint64
+    #      Qt3DInput::Input::UpdateAxisActionJob::m_currentTime
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input19UpdateAxisActionJob13m_currentTime',
+    )
+
+  @m_handler.GET
+  def _getM_handler(self) -> Optional[Qt3DInput.Input.InputHandler]:
+    """
+    Reads Qt's data member 'Qt3DInput::Input::InputHandler *
+    Qt3DInput::Input::UpdateAxisActionJob::m_handler'.
+    """
+    #  reads the data member InputHandler *
+    #      Qt3DInput::Input::UpdateAxisActionJob::m_handler
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input19UpdateAxisActionJob9m_handler',
+    )
+    return Qt3DInput.Input.InputHandler._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_handler.SET
+  def _setM_handler(self, value: Qt3DInput.Input.InputHandler) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::Input::InputHandler *
+    Qt3DInput::Input::UpdateAxisActionJob::m_handler'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.Input.InputHandler, NoneType)):
+      raise TypeException(
+          'm_handler', value, Qt3DInput.Input.InputHandler, NoneType)
+    #  writes the data member InputHandler *
+    #      Qt3DInput::Input::UpdateAxisActionJob::m_handler
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input19UpdateAxisActionJob9m_handler',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

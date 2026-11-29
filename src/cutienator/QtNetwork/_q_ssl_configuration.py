@@ -1315,6 +1315,18 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSslConfiguration:
+    """
+    Gives a new QSslConfiguration made by Qt's copy constructor: a C++
+    QSslConfiguration of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSslConfiguration(self)
+
+  def __deepcopy__(self, memo: dict) -> QSslConfiguration:
+    """As '__copy__': C++ copies a QSslConfiguration whole."""
+    return QSslConfiguration(self)
+
   @overload(THIS)
   def __eq__(self, other: QSslConfiguration) -> bool:
     """

@@ -41,6 +41,8 @@
     "ritual_ZN3QV414RuntimeHelpers9addHelperEPNS_15ExecutionEngineERKNS_5ValueES5_": [
       "unsigned long long", "address", "address", "address"
     ],
-    "ritual_ZN3QV414RuntimeHelpersD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV414RuntimeHelpersD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV414RuntimeHelpersC1Ev": ["address"],
+    "ritual_ZN3QV414RuntimeHelpersC1ERKS0_": ["address", "address"]
   }
 }

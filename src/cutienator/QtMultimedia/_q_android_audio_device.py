@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -48,7 +51,9 @@ class QAndroidAudioDevice(QAudioDevicePrivate):
 
   Every function of Qt's QAndroidAudioDevice that has a ritual and that
   Python can call so far, 1 name in all: 'isBluetoothDevice'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QAndroidAudioDevice that Python can read are attributes, 1 in all:
+  'm_isBluetoothDevice'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,12 +98,28 @@ class QAndroidAudioDevice(QAudioDevicePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAndroidAudioDevice, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_isBluetoothDevice = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_isBluetoothDevice.GET
+  def _getM_isBluetoothDevice(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAndroidAudioDevice::m_isBluetoothDevice'.
+    """
+    #  reads the data member bool QAndroidAudioDevice::m_isBluetoothDevice
+    return self.uglySide.call(
+        'ritual_get_19QAndroidAudioDevice19m_isBluetoothDevice',
+    )
 
   def isBluetoothDevice(self) -> bool:
     """
@@ -116,6 +137,19 @@ class QAndroidAudioDevice(QAudioDevicePrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_isBluetoothDevice.SET
+  def _setM_isBluetoothDevice(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAndroidAudioDevice::m_isBluetoothDevice'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isBluetoothDevice', value, bool)
+    #  writes the data member bool QAndroidAudioDevice::m_isBluetoothDevice
+    self.uglySide.call(
+        'ritual_set_19QAndroidAudioDevice19m_isBluetoothDevice', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -123,6 +157,18 @@ class QAndroidAudioDevice(QAudioDevicePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QAndroidAudioDevice:
+    """
+    Gives a new QAndroidAudioDevice made by Qt's copy constructor: a C++
+    QAndroidAudioDevice of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QAndroidAudioDevice(self)
+
+  def __deepcopy__(self, memo: dict) -> QAndroidAudioDevice:
+    """As '__copy__': C++ copies a QAndroidAudioDevice whole."""
+    return QAndroidAudioDevice(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -180,6 +226,29 @@ class QAndroidAudioDevice(QAudioDevicePrivate):
         'ce4ModeE12QAudioFormatbb',
         self._valueOf(device), desc, mode.value,
         self._valueOf(preferredFormat), isBluetoothDevice, isDefaultDevice,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QAndroidAudioDevice) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAndroidAudioDevice::QAndroidAudioDevice(const QAndroidAudioDevice
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qandroidaudiodevice.html#QAndroidAudioDevice
+
+    Parameters
+    ----------
+
+    other : QAndroidAudioDevice
+      Passed on as a value: Qt reads the C++ QAndroidAudioDevice, which stays
+      Python's own.
+    """
+    #  QAndroidAudioDevice::QAndroidAudioDevice(const QAndroidAudioDevice
+    #      &other)
+    self._noteCreation(QAndroidAudioDevice, lambda: Rituals.call(
+        'ritual_ZN19QAndroidAudioDeviceC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

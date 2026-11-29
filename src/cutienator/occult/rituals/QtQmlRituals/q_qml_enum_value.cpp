@@ -62,3 +62,39 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QQmlEnumValue(QList<QQmlEnumValue> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlEnumValue::QQmlEnumValue(const QQmlEnumValue &other)
+extern "C" Q_DECL_EXPORT
+QQmlEnumValue *ritual_ZN13QQmlEnumValueC1ERKS_(const QQmlEnumValue *other) {
+  return new QQmlEnumValue(*other);
+}
+
+//  reads the data member QString QQmlEnumValue::namedValue
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13QQmlEnumValue10namedValue(QQmlEnumValue *self) {
+  return new QString(self->namedValue);
+}
+
+//  writes the data member QString QQmlEnumValue::namedValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlEnumValue10namedValue(
+    QQmlEnumValue *self,
+    const QString *value) {
+  self->namedValue = *value;
+}
+
+//  reads the data member int QQmlEnumValue::value
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QQmlEnumValue5value(QQmlEnumValue *self) {
+  return self->value;
+}
+
+//  writes the data member int QQmlEnumValue::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlEnumValue5value(QQmlEnumValue *self, int value) {
+  self->value = value;
+}

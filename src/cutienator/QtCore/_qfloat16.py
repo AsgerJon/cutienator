@@ -47,7 +47,7 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
   '_limit_signaling_NaN', 'isNormal', '__pos__', '__neg__', '__add__',
   '__sub__', '__mul__', '__truediv__', '__radd__', '__rsub__', '__rmul__',
   '__rtruediv__', '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__',
-  '__rlshift__'. It can be made from Python, in 3 ways; see '__init__'.
+  '__rlshift__'. It can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -550,7 +550,7 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 241 functions Qt declares: 1 a template.
+  1 of the 242 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -817,6 +817,17 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> qfloat16:
+    """
+    Gives a new qfloat16 made by Qt's copy constructor: a C++ qfloat16 of its
+    own, which Python owns, holding what this one holds.
+    """
+    return qfloat16(self)
+
+  def __deepcopy__(self, memo: dict) -> qfloat16:
+    """As '__copy__': C++ copies a qfloat16 whole."""
+    return qfloat16(self)
 
   def __pos__(self) -> qfloat16:
     """
@@ -1828,6 +1839,26 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
     #  qfloat16::qfloat16(float f)
     self._noteCreation(qfloat16, lambda: Rituals.call(
         'ritual_ZN8qfloat16C1Ef', f,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: qfloat16) -> None:
+    """
+    Notes what was given, for Qt's 'qfloat16::qfloat16(const qfloat16
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfloat16.html#qfloat16
+
+    Parameters
+    ----------
+
+    other : qfloat16
+      Passed on as a value: Qt reads the C++ qfloat16, which stays Python's
+      own.
+    """
+    #  qfloat16::qfloat16(const qfloat16 &other)
+    self._noteCreation(qfloat16, lambda: Rituals.call(
+        'ritual_ZN8qfloat16C1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

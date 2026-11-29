@@ -120,3 +120,47 @@ bool ritual_take_QRhiResource(
     void *call) {
   return static_cast<CuteQRhiResource *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRhiImplementation * QRhiResource::m_rhi
+extern "C" Q_DECL_EXPORT
+QRhiImplementation *ritual_get_12QRhiResource5m_rhi(QRhiResource *self) {
+  return self->m_rhi;
+}
+
+//  writes the data member QRhiImplementation * QRhiResource::m_rhi
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QRhiResource5m_rhi(
+    QRhiResource *self,
+    QRhiImplementation *value) {
+  self->m_rhi = value;
+}
+
+//  reads the data member quint64 QRhiResource::m_id
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_12QRhiResource4m_id(QRhiResource *self) {
+  return self->m_id;
+}
+
+//  writes the data member quint64 QRhiResource::m_id
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QRhiResource4m_id(QRhiResource *self, quint64 value) {
+  self->m_id = value;
+}
+
+//  reads the data member QByteArray QRhiResource::m_objectName
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_12QRhiResource12m_objectName(QRhiResource *self) {
+  return &self->m_objectName;
+}
+
+//  writes the data member QByteArray QRhiResource::m_objectName
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QRhiResource12m_objectName(
+    QRhiResource *self,
+    const QByteArray *value) {
+  self->m_objectName = *value;
+}

@@ -71,3 +71,13 @@ QSSGMeshBVHNode *ritual_ZNK11QSSGMeshBVH5valueEx(
     qsizetype idx) {
   return new QSSGMeshBVHNode(self->value(idx));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGMeshBVH::QSSGMeshBVH(const QSSGMeshBVH &other)
+extern "C" Q_DECL_EXPORT
+QSSGMeshBVH *ritual_ZN11QSSGMeshBVHC1ERKS_(const QSSGMeshBVH *other) {
+  return new QSSGMeshBVH(*other);
+}

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -46,6 +48,9 @@ class SendBufferCaptureJob(Qt3DCore.QAspectJob):
   Every function of Qt's Qt3DRender::Render::SendBufferCaptureJob that has a
   ritual and that Python can call so far, 3 names in all: 'setManagers',
   'hasRequests', 'run'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's Qt3DRender::Render::SendBufferCaptureJob that
+  Python can read are attributes, 1 in all: 'm_nodeManagers'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,12 +107,33 @@ class SendBufferCaptureJob(Qt3DCore.QAspectJob):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::SendBufferCaptureJob, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_nodeManagers = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_nodeManagers.GET
+  def _getM_nodeManagers(self) -> Optional[Qt3DRender.Render.NodeManagers]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::NodeManagers *
+    Qt3DRender::Render::SendBufferCaptureJob::m_nodeManagers'.
+    """
+    #  reads the data member NodeManagers *
+    #      Qt3DRender::Render::SendBufferCaptureJob::m_nodeManagers
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render20SendBufferCaptureJob14m_nodeManage'
+        'rs',
+    )
+    return Qt3DRender.Render.NodeManagers._cuteAt(address)
 
   def hasRequests(self) -> bool:
     """
@@ -125,6 +151,27 @@ class SendBufferCaptureJob(Qt3DCore.QAspectJob):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_nodeManagers.SET
+  def _setM_nodeManagers(
+      self,
+      value: Qt3DRender.Render.NodeManagers,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::NodeManagers *
+    Qt3DRender::Render::SendBufferCaptureJob::m_nodeManagers'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.NodeManagers, NoneType)):
+      raise TypeException(
+          'm_nodeManagers', value, Qt3DRender.Render.NodeManagers, NoneType)
+    #  writes the data member NodeManagers *
+    #      Qt3DRender::Render::SendBufferCaptureJob::m_nodeManagers
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render20SendBufferCaptureJob14m_nodeManage'
+        'rs',
+        self._addressOf(value),
+    )
 
   @overload(WAIT['Qt3DRender.Render.NodeManagers'])
   @overload(NoneType)

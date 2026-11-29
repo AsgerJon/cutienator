@@ -12,3 +12,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QRhiNullInitParamsD1Ev(QRhiNullInitParams *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRhiNullInitParams::QRhiNullInitParams()
+extern "C" Q_DECL_EXPORT
+QRhiNullInitParams *ritual_ZN18QRhiNullInitParamsC1Ev() {
+  return new QRhiNullInitParams();
+}
+
+//  QRhiNullInitParams::QRhiNullInitParams(const QRhiNullInitParams &other)
+extern "C" Q_DECL_EXPORT
+QRhiNullInitParams *ritual_ZN18QRhiNullInitParamsC1ERKS_(
+    const QRhiNullInitParams *other) {
+  return new QRhiNullInitParams(*other);
+}

@@ -12,6 +12,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -41,7 +43,9 @@ class QRemoteObjectSourceLocationInfo(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QRemoteObjectSourceLocationInfo that has a ritual
   and that Python can call so far, 2 names in all: '__eq__', '__ne__'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  be made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QRemoteObjectSourceLocationInfo that Python can read are attributes, 2 in
+  all: 'typeName', 'hostUrl'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,6 +91,13 @@ class QRemoteObjectSourceLocationInfo(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRemoteObjectSourceLocationInfo, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  typeName = Field()
+  hostUrl = Field()
 
   #  Virtual Variables
 
@@ -94,9 +105,66 @@ class QRemoteObjectSourceLocationInfo(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @typeName.GET
+  def _getTypeName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QRemoteObjectSourceLocationInfo::typeName'.
+    """
+    #  reads the data member QString
+    #      QRemoteObjectSourceLocationInfo::typeName
+    return self.uglySide.call(
+        'ritual_get_31QRemoteObjectSourceLocationInfo8typeName',
+    )
+
+  @hostUrl.GET
+  def _getHostUrl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QRemoteObjectSourceLocationInfo::hostUrl' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QRemoteObjectSourceLocationInfo. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QUrl QRemoteObjectSourceLocationInfo::hostUrl
+    address = self.uglySide.call(
+        'ritual_get_31QRemoteObjectSourceLocationInfo7hostUrl',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @typeName.SET
+  def _setTypeName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QRemoteObjectSourceLocationInfo::typeName'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('typeName', value, str)
+    #  writes the data member QString
+    #      QRemoteObjectSourceLocationInfo::typeName
+    self.uglySide.call(
+        'ritual_set_31QRemoteObjectSourceLocationInfo8typeName', value,
+    )
+
+  @hostUrl.SET
+  def _setHostUrl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QRemoteObjectSourceLocationInfo::hostUrl'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('hostUrl', value, QUrl)
+    #  writes the data member QUrl QRemoteObjectSourceLocationInfo::hostUrl
+    self.uglySide.call(
+        'ritual_set_31QRemoteObjectSourceLocationInfo7hostUrl',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -105,6 +173,18 @@ class QRemoteObjectSourceLocationInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QRemoteObjectSourceLocationInfo:
+    """
+    Gives a new QRemoteObjectSourceLocationInfo made by Qt's copy
+    constructor: a C++ QRemoteObjectSourceLocationInfo of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QRemoteObjectSourceLocationInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> QRemoteObjectSourceLocationInfo:
+    """As '__copy__': C++ copies a QRemoteObjectSourceLocationInfo whole."""
+    return QRemoteObjectSourceLocationInfo(self)
 
   @overload(THIS)
   def __eq__(self, other: QRemoteObjectSourceLocationInfo) -> bool:
@@ -214,6 +294,31 @@ class QRemoteObjectSourceLocationInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QRemoteObjectSourceLocationInfo, lambda: Rituals.call(
         'ritual_ZN31QRemoteObjectSourceLocationInfoC1ERK7QStringRK4QUrl',
         typeName_, self._valueOf(hostUrl_),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRemoteObjectSourceLocationInfo) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRemoteObjectSourceLocationInfo::QRemoteObjectSourceLocationInfo(const
+    QRemoteObjectSourceLocationInfo &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectsourcelocationinfo.html
+
+    Parameters
+    ----------
+
+    other : QRemoteObjectSourceLocationInfo
+      Passed on as a value: Qt reads the C++ QRemoteObjectSourceLocationInfo,
+      which stays Python's own.
+    """
+    #  QRemoteObjectSourceLocationInfo::QRemoteObjectSourceLocationInfo(const
+    #      QRemoteObjectSourceLocationInfo &other)
+    self._noteCreation(QRemoteObjectSourceLocationInfo, lambda: Rituals.call(
+        'ritual_ZN31QRemoteObjectSourceLocationInfoC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

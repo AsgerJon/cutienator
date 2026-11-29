@@ -249,6 +249,18 @@ class QOpcUaWriteResult(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaWriteResult:
+    """
+    Gives a new QOpcUaWriteResult made by Qt's copy constructor: a C++
+    QOpcUaWriteResult of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QOpcUaWriteResult(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaWriteResult:
+    """As '__copy__': C++ copies a QOpcUaWriteResult whole."""
+    return QOpcUaWriteResult(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

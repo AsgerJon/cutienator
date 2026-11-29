@@ -29,6 +29,13 @@
     ],
     "ritual_ZN26QStubReplicaImplementation16_q_sendWithReplyEN11QMetaObject4CallEiRK5QListI8QVariantE": [
       "address", "address", "int", "int", "address"
+    ],
+    "ritual_ZN26QStubReplicaImplementationC1ERKS_": ["address", "address"],
+    "ritual_get_26QStubReplicaImplementation17m_propertyStorage": [
+      "address", "address"
+    ],
+    "ritual_set_26QStubReplicaImplementation17m_propertyStorage": [
+      "nothing", "address", "address"
     ]
   }
 }

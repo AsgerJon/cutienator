@@ -1223,3 +1223,240 @@ void ritual_own_ZN20QQuickParticleSystem17componentCompleteEv(
     QQuickParticleSystem *self) {
   static_cast<OwnQQuickParticleSystem *>(self)->OwnQQuickParticleSystem::componentComplete();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuickParticles/6.12.0/QtQuickParticles/private/qquickparticlegroup_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QQuickParticleData *>
+//      QQuickParticleSystem::bySysIdx
+extern "C" Q_DECL_EXPORT
+QList<QQuickParticleData *> *ritual_get_20QQuickParticleSystem8bySysIdx(
+    QQuickParticleSystem *self) {
+  return &self->bySysIdx;
+}
+
+//  writes the data member QList<QQuickParticleData *>
+//      QQuickParticleSystem::bySysIdx
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickParticleSystem8bySysIdx(
+    QQuickParticleSystem *self,
+    const QList<QQuickParticleData *> *value) {
+  self->bySysIdx = *value;
+}
+
+//  reads the data member QQuickStochasticEngine *
+//      QQuickParticleSystem::stateEngine
+extern "C" Q_DECL_EXPORT
+QQuickStochasticEngine *ritual_get_20QQuickParticleSystem11stateEngine(
+    QQuickParticleSystem *self) {
+  return self->stateEngine;
+}
+
+//  writes the data member QQuickStochasticEngine *
+//      QQuickParticleSystem::stateEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickParticleSystem11stateEngine(
+    QQuickParticleSystem *self,
+    QQuickStochasticEngine *value) {
+  self->stateEngine = value;
+}
+
+//  reads the data member int QQuickParticleSystem::nextFreeGroupId
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuickParticleSystem15nextFreeGroupId(
+    QQuickParticleSystem *self) {
+  return self->nextFreeGroupId;
+}
+
+//  writes the data member int QQuickParticleSystem::nextFreeGroupId
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickParticleSystem15nextFreeGroupId(
+    QQuickParticleSystem *self,
+    int value) {
+  self->nextFreeGroupId = value;
+}
+
+//  reads the data member QQuickParticleSystemAnimation *
+//      QQuickParticleSystem::m_animation
+extern "C" Q_DECL_EXPORT
+QQuickParticleSystemAnimation *ritual_get_20QQuickParticleSystem11m_animation(
+    QQuickParticleSystem *self) {
+  return self->m_animation;
+}
+
+//  writes the data member QQuickParticleSystemAnimation *
+//      QQuickParticleSystem::m_animation
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickParticleSystem11m_animation(
+    QQuickParticleSystem *self,
+    QQuickParticleSystemAnimation *value) {
+  self->m_animation = value;
+}
+
+//  reads the data member bool QQuickParticleSystem::m_running
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickParticleSystem9m_running(
+    QQuickParticleSystem *self) {
+  return self->m_running;
+}
+
+//  writes the data member bool QQuickParticleSystem::m_running
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickParticleSystem9m_running(
+    QQuickParticleSystem *self,
+    bool value) {
+  self->m_running = value;
+}
+
+//  reads the data member bool QQuickParticleSystem::m_debugMode
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickParticleSystem11m_debugMode(
+    QQuickParticleSystem *self) {
+  return self->m_debugMode;
+}
+
+//  writes the data member bool QQuickParticleSystem::m_debugMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickParticleSystem11m_debugMode(
+    QQuickParticleSystem *self,
+    bool value) {
+  self->m_debugMode = value;
+}
+
+//  reads the data member int QQuickParticleSystem::timeInt
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuickParticleSystem7timeInt(QQuickParticleSystem *self) {
+  return self->timeInt;
+}
+
+//  writes the data member int QQuickParticleSystem::timeInt
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickParticleSystem7timeInt(
+    QQuickParticleSystem *self,
+    int value) {
+  self->timeInt = value;
+}
+
+//  reads the data member bool QQuickParticleSystem::initialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickParticleSystem11initialized(
+    QQuickParticleSystem *self) {
+  return self->initialized;
+}
+
+//  writes the data member bool QQuickParticleSystem::initialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickParticleSystem11initialized(
+    QQuickParticleSystem *self,
+    bool value) {
+  self->initialized = value;
+}
+
+//  reads the data member int QQuickParticleSystem::particleCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuickParticleSystem13particleCount(
+    QQuickParticleSystem *self) {
+  return self->particleCount;
+}
+
+//  writes the data member int QQuickParticleSystem::particleCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickParticleSystem13particleCount(
+    QQuickParticleSystem *self,
+    int value) {
+  self->particleCount = value;
+}
+
+//  reads the data member QList<QQuickParticleGroup *>
+//      QQuickParticleSystem::m_groups
+extern "C" Q_DECL_EXPORT
+QList<QQuickParticleGroup *> *ritual_get_20QQuickParticleSystem8m_groups(
+    QQuickParticleSystem *self) {
+  return &self->m_groups;
+}
+
+//  writes the data member QList<QQuickParticleGroup *>
+//      QQuickParticleSystem::m_groups
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickParticleSystem8m_groups(
+    QQuickParticleSystem *self,
+    const QList<QQuickParticleGroup *> *value) {
+  self->m_groups = *value;
+}
+
+//  reads the data member int QQuickParticleSystem::m_nextIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuickParticleSystem11m_nextIndex(
+    QQuickParticleSystem *self) {
+  return self->m_nextIndex;
+}
+
+//  writes the data member int QQuickParticleSystem::m_nextIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickParticleSystem11m_nextIndex(
+    QQuickParticleSystem *self,
+    int value) {
+  self->m_nextIndex = value;
+}
+
+//  reads the data member bool QQuickParticleSystem::m_componentComplete
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickParticleSystem19m_componentComplete(
+    QQuickParticleSystem *self) {
+  return self->m_componentComplete;
+}
+
+//  writes the data member bool QQuickParticleSystem::m_componentComplete
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickParticleSystem19m_componentComplete(
+    QQuickParticleSystem *self,
+    bool value) {
+  self->m_componentComplete = value;
+}
+
+//  reads the data member bool QQuickParticleSystem::m_paused
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickParticleSystem8m_paused(QQuickParticleSystem *self) {
+  return self->m_paused;
+}
+
+//  writes the data member bool QQuickParticleSystem::m_paused
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickParticleSystem8m_paused(
+    QQuickParticleSystem *self,
+    bool value) {
+  self->m_paused = value;
+}
+
+//  reads the data member bool QQuickParticleSystem::m_allDead
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickParticleSystem9m_allDead(
+    QQuickParticleSystem *self) {
+  return self->m_allDead;
+}
+
+//  writes the data member bool QQuickParticleSystem::m_allDead
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickParticleSystem9m_allDead(
+    QQuickParticleSystem *self,
+    bool value) {
+  self->m_allDead = value;
+}
+
+//  reads the data member bool QQuickParticleSystem::m_empty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickParticleSystem7m_empty(QQuickParticleSystem *self) {
+  return self->m_empty;
+}
+
+//  writes the data member bool QQuickParticleSystem::m_empty
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickParticleSystem7m_empty(
+    QQuickParticleSystem *self,
+    bool value) {
+  self->m_empty = value;
+}

@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -52,7 +55,10 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
   'depthStencilBuffer', 'setDepthStencilBuffer', 'depthTexture',
   'setDepthTexture', 'depthLayer', 'setDepthLayer', 'depthResolveTexture',
   'setDepthResolveTexture', 'shadingRateMap', 'setShadingRateMap'. It can be
-  made from Python, in 4 ways; see '__init__'.
+  made from Python, in 5 ways; see '__init__'. The data members of Qt's
+  QRhiTextureRenderTargetDescription that Python can read are attributes, 5
+  in all: 'm_depthStencilBuffer', 'm_depthTexture', 'm_depthResolveTexture',
+  'm_shadingRateMap', 'm_depthLayer'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,7 +74,7 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 21 functions Qt declares: 1 a template.
+  1 of the 22 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -117,12 +123,92 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiTextureRenderTargetDescription, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_depthStencilBuffer = Field()
+  m_depthTexture = Field()
+  m_depthResolveTexture = Field()
+  m_shadingRateMap = Field()
+  m_depthLayer = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_depthStencilBuffer.GET
+  def _getM_depthStencilBuffer(self) -> Optional[QRhiRenderBuffer]:
+    """
+    Reads Qt's data member 'QRhiRenderBuffer *
+    QRhiTextureRenderTargetDescription::m_depthStencilBuffer'.
+    """
+    #  reads the data member QRhiRenderBuffer *
+    #      QRhiTextureRenderTargetDescription::m_depthStencilBuffer
+    address = self.uglySide.call(
+        'ritual_get_34QRhiTextureRenderTargetDescription20m_depthStencilBuf'
+        'fer',
+    )
+    from . import QRhiRenderBuffer
+    return QRhiRenderBuffer._cuteAt(address)
+
+  @m_depthTexture.GET
+  def _getM_depthTexture(self) -> Optional[QRhiTexture]:
+    """
+    Reads Qt's data member 'QRhiTexture *
+    QRhiTextureRenderTargetDescription::m_depthTexture'.
+    """
+    #  reads the data member QRhiTexture *
+    #      QRhiTextureRenderTargetDescription::m_depthTexture
+    address = self.uglySide.call(
+        'ritual_get_34QRhiTextureRenderTargetDescription14m_depthTexture',
+    )
+    from . import QRhiTexture
+    return QRhiTexture._cuteAt(address)
+
+  @m_depthResolveTexture.GET
+  def _getM_depthResolveTexture(self) -> Optional[QRhiTexture]:
+    """
+    Reads Qt's data member 'QRhiTexture *
+    QRhiTextureRenderTargetDescription::m_depthResolveTexture'.
+    """
+    #  reads the data member QRhiTexture *
+    #      QRhiTextureRenderTargetDescription::m_depthResolveTexture
+    address = self.uglySide.call(
+        'ritual_get_34QRhiTextureRenderTargetDescription21m_depthResolveTex'
+        'ture',
+    )
+    from . import QRhiTexture
+    return QRhiTexture._cuteAt(address)
+
+  @m_shadingRateMap.GET
+  def _getM_shadingRateMap(self) -> Optional[QRhiShadingRateMap]:
+    """
+    Reads Qt's data member 'QRhiShadingRateMap *
+    QRhiTextureRenderTargetDescription::m_shadingRateMap'.
+    """
+    #  reads the data member QRhiShadingRateMap *
+    #      QRhiTextureRenderTargetDescription::m_shadingRateMap
+    address = self.uglySide.call(
+        'ritual_get_34QRhiTextureRenderTargetDescription16m_shadingRateMap',
+    )
+    from . import QRhiShadingRateMap
+    return QRhiShadingRateMap._cuteAt(address)
+
+  @m_depthLayer.GET
+  def _getM_depthLayer(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QRhiTextureRenderTargetDescription::m_depthLayer'.
+    """
+    #  reads the data member int
+    #      QRhiTextureRenderTargetDescription::m_depthLayer
+    return self.uglySide.call(
+        'ritual_get_34QRhiTextureRenderTargetDescription12m_depthLayer',
+    )
 
   def cbeginColorAttachments(self) -> Optional[QRhiColorAttachment]:
     """
@@ -331,6 +417,95 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_depthStencilBuffer.SET
+  def _setM_depthStencilBuffer(self, value: QRhiRenderBuffer) -> None:
+    """
+    Writes Qt's data member 'QRhiRenderBuffer *
+    QRhiTextureRenderTargetDescription::m_depthStencilBuffer'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QRhiRenderBuffer
+    if not isinstance(value, (QRhiRenderBuffer, NoneType)):
+      raise TypeException(
+          'm_depthStencilBuffer', value, QRhiRenderBuffer, NoneType)
+    #  writes the data member QRhiRenderBuffer *
+    #      QRhiTextureRenderTargetDescription::m_depthStencilBuffer
+    self.uglySide.call(
+        'ritual_set_34QRhiTextureRenderTargetDescription20m_depthStencilBuf'
+        'fer',
+        self._addressOf(value),
+    )
+
+  @m_depthTexture.SET
+  def _setM_depthTexture(self, value: QRhiTexture) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture *
+    QRhiTextureRenderTargetDescription::m_depthTexture'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QRhiTexture
+    if not isinstance(value, (QRhiTexture, NoneType)):
+      raise TypeException('m_depthTexture', value, QRhiTexture, NoneType)
+    #  writes the data member QRhiTexture *
+    #      QRhiTextureRenderTargetDescription::m_depthTexture
+    self.uglySide.call(
+        'ritual_set_34QRhiTextureRenderTargetDescription14m_depthTexture',
+        self._addressOf(value),
+    )
+
+  @m_depthResolveTexture.SET
+  def _setM_depthResolveTexture(self, value: QRhiTexture) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture *
+    QRhiTextureRenderTargetDescription::m_depthResolveTexture'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QRhiTexture
+    if not isinstance(value, (QRhiTexture, NoneType)):
+      raise TypeException(
+          'm_depthResolveTexture', value, QRhiTexture, NoneType)
+    #  writes the data member QRhiTexture *
+    #      QRhiTextureRenderTargetDescription::m_depthResolveTexture
+    self.uglySide.call(
+        'ritual_set_34QRhiTextureRenderTargetDescription21m_depthResolveTex'
+        'ture',
+        self._addressOf(value),
+    )
+
+  @m_shadingRateMap.SET
+  def _setM_shadingRateMap(self, value: QRhiShadingRateMap) -> None:
+    """
+    Writes Qt's data member 'QRhiShadingRateMap *
+    QRhiTextureRenderTargetDescription::m_shadingRateMap'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QRhiShadingRateMap
+    if not isinstance(value, (QRhiShadingRateMap, NoneType)):
+      raise TypeException(
+          'm_shadingRateMap', value, QRhiShadingRateMap, NoneType)
+    #  writes the data member QRhiShadingRateMap *
+    #      QRhiTextureRenderTargetDescription::m_shadingRateMap
+    self.uglySide.call(
+        'ritual_set_34QRhiTextureRenderTargetDescription16m_shadingRateMap',
+        self._addressOf(value),
+    )
+
+  @m_depthLayer.SET
+  def _setM_depthLayer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QRhiTextureRenderTargetDescription::m_depthLayer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_depthLayer', value, int)
+    #  writes the data member int
+    #      QRhiTextureRenderTargetDescription::m_depthLayer
+    self.uglySide.call(
+        'ritual_set_34QRhiTextureRenderTargetDescription12m_depthLayer',
+        value,
+    )
+
   @overload(QRhiRenderBuffer)
   @overload(NoneType)
   def setDepthStencilBuffer(
@@ -467,6 +642,18 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRhiTextureRenderTargetDescription:
+    """
+    Gives a new QRhiTextureRenderTargetDescription made by Qt's copy
+    constructor: a C++ QRhiTextureRenderTargetDescription of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QRhiTextureRenderTargetDescription(self)
+
+  def __deepcopy__(self, memo: dict) -> QRhiTextureRenderTargetDescription:
+    """As '__copy__': C++ copies a QRhiTextureRenderTargetDescription whole."""
+    return QRhiTextureRenderTargetDescription(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -588,6 +775,33 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
             'ritual_ZN34QRhiTextureRenderTargetDescriptionC1ERK19QRhiColorA'
             'ttachmentP11QRhiTexture',
             self._valueOf(colorAttachment), self._addressOf(depthTexture),
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QRhiTextureRenderTargetDescription) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiTextureRenderTargetDescription::QRhiTextureRenderTargetDescription(
+    const QRhiTextureRenderTargetDescription &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhitexturerendertargetdescription.html
+
+    Parameters
+    ----------
+
+    other : QRhiTextureRenderTargetDescription
+      Passed on as a value: Qt reads the C++
+      QRhiTextureRenderTargetDescription, which stays Python's own.
+    """
+    #  QRhiTextureRenderTargetDescription::
+    #      QRhiTextureRenderTargetDescription(const
+    #      QRhiTextureRenderTargetDescription &other)
+    self._noteCreation(
+        QRhiTextureRenderTargetDescription, lambda: Rituals.call(
+            'ritual_ZN34QRhiTextureRenderTargetDescriptionC1ERKS_',
+            self._valueOf(other),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

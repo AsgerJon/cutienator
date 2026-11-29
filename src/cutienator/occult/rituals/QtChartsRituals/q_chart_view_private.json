@@ -12,6 +12,31 @@
     "ritual_ZN17QChartViewPrivate8setChartEP6QChart": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN17QChartViewPrivate6resizeEv": ["nothing", "address"]
+    "ritual_ZN17QChartViewPrivate6resizeEv": ["nothing", "address"],
+    "ritual_ZN17QChartViewPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_17QChartViewPrivate5q_ptr": ["address", "address"],
+    "ritual_set_17QChartViewPrivate5q_ptr": ["nothing", "address", "address"],
+    "ritual_get_17QChartViewPrivate7m_scene": ["address", "address"],
+    "ritual_set_17QChartViewPrivate7m_scene": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QChartViewPrivate7m_chart": ["address", "address"],
+    "ritual_set_17QChartViewPrivate7m_chart": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QChartViewPrivate18m_rubberBandOrigin": [
+      "address", "address"
+    ],
+    "ritual_set_17QChartViewPrivate18m_rubberBandOrigin": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QChartViewPrivate12m_rubberBand": ["address", "address"],
+    "ritual_set_17QChartViewPrivate12m_rubberBand": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QChartViewPrivate17m_rubberBandFlags": ["int", "address"],
+    "ritual_set_17QChartViewPrivate17m_rubberBandFlags": [
+      "nothing", "address", "int"
+    ]
   }
 }

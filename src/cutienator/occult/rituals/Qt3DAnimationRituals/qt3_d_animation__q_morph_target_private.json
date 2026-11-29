@@ -14,6 +14,18 @@
     ],
     "ritual_ZNK13Qt3DAnimation19QMorphTargetPrivate6q_funcEv": [
       "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation19QMorphTargetPrivate16m_attributeNames": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation19QMorphTargetPrivate16m_attributeNames": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation19QMorphTargetPrivate18m_targetAttributes": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation19QMorphTargetPrivate18m_targetAttributes": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -68,6 +68,24 @@
     ],
     "ritual_drop_Qt3DRender_Render_ShaderBuilder__std_vector_Qt3DRender_Render_ShaderBuilderUpdate": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render13ShaderBuilder13m_graphicsApi": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render13ShaderBuilder13m_graphicsApi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render13ShaderBuilder17m_shaderProgramId": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render13ShaderBuilder17m_shaderProgramId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render13ShaderBuilder15m_enabledLayers": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render13ShaderBuilder15m_enabledLayers": [
+      "nothing", "address", "address"
     ]
   }
 }

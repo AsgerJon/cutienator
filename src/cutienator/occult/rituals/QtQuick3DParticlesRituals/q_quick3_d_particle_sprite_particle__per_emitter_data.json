@@ -7,6 +7,36 @@
   "sigils": {
     "ritual_ZN30QQuick3DParticleSpriteParticle14PerEmitterDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN30QQuick3DParticleSpriteParticle14PerEmitterDataC1Ev": [
+      "address"
+    ],
+    "ritual_ZN30QQuick3DParticleSpriteParticle14PerEmitterDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteParticle14PerEmitterData18particleUpdateNode": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteParticle14PerEmitterData18particleUpdateNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteParticle14PerEmitterData13particleCount": [
+      "int", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteParticle14PerEmitterData13particleCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteParticle14PerEmitterData12emitterIndex": [
+      "int", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteParticle14PerEmitterData12emitterIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteParticle14PerEmitterData7emitter": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteParticle14PerEmitterData7emitter": [
+      "nothing", "address", "address"
     ]
   }
 }

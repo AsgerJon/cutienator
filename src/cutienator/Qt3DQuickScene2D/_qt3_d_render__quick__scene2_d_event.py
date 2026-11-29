@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -40,7 +41,7 @@ class Scene2DEvent(QEvent):
   -----------
 
   No function of Qt's Qt3DRender::Quick::Scene2DEvent yet. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -135,6 +136,18 @@ class Scene2DEvent(QEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Scene2DEvent:
+    """
+    Gives a new Qt3DRender::Quick::Scene2DEvent made by Qt's copy
+    constructor: a C++ Qt3DRender::Quick::Scene2DEvent of its own, which
+    Python owns, holding what this one holds.
+    """
+    return Scene2DEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> Scene2DEvent:
+    """As '__copy__': C++ copies a Qt3DRender::Quick::Scene2DEvent whole."""
+    return Scene2DEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -158,6 +171,31 @@ class Scene2DEvent(QEvent):
     #  Qt3DRender::Quick::Scene2DEvent::Scene2DEvent(Type type)
     self._noteCreation(Scene2DEvent, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender5Quick12Scene2DEventC1ENS1_4TypeE', type.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Scene2DEvent) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Quick::Scene2DEvent::Scene2DEvent(const
+    Qt3DRender::Quick::Scene2DEvent &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-quick-scene2devent.html#Scene2DEvent
+
+    Parameters
+    ----------
+
+    other : Scene2DEvent
+      Passed on as a value: Qt reads the C++ Qt3DRender::Quick::Scene2DEvent,
+      which stays Python's own.
+    """
+    #  Qt3DRender::Quick::Scene2DEvent::Scene2DEvent(const
+    #      Qt3DRender::Quick::Scene2DEvent &other)
+    self._noteCreation(Scene2DEvent, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender5Quick12Scene2DEventC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

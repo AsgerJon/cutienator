@@ -991,3 +991,71 @@ void ritual_own_ZN32QQuickAbstractColorPickerPrivate25itemImplicitHeightChangedE
     QQuickItem *item) {
   self->QQuickAbstractColorPickerPrivate::itemImplicitHeightChanged(item);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuickDialogs2QuickImpl/6.12.0/QtQuickDialogs2QuickImpl/private/qquickcolordialogutils_p.h>
+
+//  reads the data member HSVA QQuickAbstractColorPickerPrivate::m_hsva
+extern "C" Q_DECL_EXPORT
+HSVA *ritual_get_32QQuickAbstractColorPickerPrivate6m_hsva(
+    QQuickAbstractColorPickerPrivate *self) {
+  return &self->m_hsva;
+}
+
+//  writes the data member HSVA QQuickAbstractColorPickerPrivate::m_hsva
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickAbstractColorPickerPrivate6m_hsva(
+    QQuickAbstractColorPickerPrivate *self,
+    const HSVA *value) {
+  self->m_hsva = *value;
+}
+
+//  reads the data member QPointF
+//      QQuickAbstractColorPickerPrivate::m_pressPoint
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_32QQuickAbstractColorPickerPrivate12m_pressPoint(
+    QQuickAbstractColorPickerPrivate *self) {
+  return &self->m_pressPoint;
+}
+
+//  writes the data member QPointF
+//      QQuickAbstractColorPickerPrivate::m_pressPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickAbstractColorPickerPrivate12m_pressPoint(
+    QQuickAbstractColorPickerPrivate *self,
+    const QPointF *value) {
+  self->m_pressPoint = *value;
+}
+
+//  reads the data member bool QQuickAbstractColorPickerPrivate::m_pressed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_32QQuickAbstractColorPickerPrivate9m_pressed(
+    QQuickAbstractColorPickerPrivate *self) {
+  return self->m_pressed;
+}
+
+//  writes the data member bool QQuickAbstractColorPickerPrivate::m_pressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickAbstractColorPickerPrivate9m_pressed(
+    QQuickAbstractColorPickerPrivate *self,
+    bool value) {
+  self->m_pressed = value;
+}
+
+//  reads the data member bool QQuickAbstractColorPickerPrivate::m_hsl
+extern "C" Q_DECL_EXPORT
+bool ritual_get_32QQuickAbstractColorPickerPrivate5m_hsl(
+    QQuickAbstractColorPickerPrivate *self) {
+  return self->m_hsl;
+}
+
+//  writes the data member bool QQuickAbstractColorPickerPrivate::m_hsl
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickAbstractColorPickerPrivate5m_hsl(
+    QQuickAbstractColorPickerPrivate *self,
+    bool value) {
+  self->m_hsl = value;
+}

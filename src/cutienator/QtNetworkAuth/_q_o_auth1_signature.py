@@ -488,6 +488,18 @@ class QOAuth1Signature(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOAuth1Signature:
+    """
+    Gives a new QOAuth1Signature made by Qt's copy constructor: a C++
+    QOAuth1Signature of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QOAuth1Signature(self)
+
+  def __deepcopy__(self, memo: dict) -> QOAuth1Signature:
+    """As '__copy__': C++ copies a QOAuth1Signature whole."""
+    return QOAuth1Signature(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

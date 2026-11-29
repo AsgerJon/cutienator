@@ -16,7 +16,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -127,7 +129,25 @@ class QQuickItemPrivate(QObjectPrivate):
   'mirrorChange', 'setHasCursorInChild', 'setHasHoverInChild',
   'effectiveCursor', 'effectiveCursorHandler', 'updatePolish',
   'dumpItemTree', 'sizePolicy'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickItemPrivate that Python can read
+  are attributes, 60 in all: '_anchors', 'changeListeners', '_stateGroup',
+  'flags', 'widthValidFlag', 'heightValidFlag', 'componentComplete',
+  'keepMouse', 'keepTouch', 'hoverEnabled', 'smooth', 'antialiasing',
+  'focus', 'activeFocus', 'notifiedFocus', 'notifiedActiveFocus',
+  'filtersChildMouseEvents', 'explicitVisible', 'effectiveVisible',
+  'explicitEnable', 'effectiveEnable', 'polishScheduled',
+  'inheritedLayoutMirror', 'effectiveLayoutMirror', 'isMirrorImplicit',
+  'inheritMirrorFromParent', 'inheritMirrorFromItem', 'isAccessible',
+  'culled', 'hasCursor', 'subtreeCursorEnabled', 'subtreeHoverEnabled',
+  'activeFocusOnTab', 'implicitAntialiasing', 'antialiasingValid',
+  'isTabFence', 'replayingPressEvent', 'touchEnabled', 'hasCursorHandler',
+  'maybeHasSubsceneDeliveryAgent', 'subtreeTransformChangedEnabled',
+  'inDestructor', 'focusReason', 'focusPolicy',
+  'eventHandlingChildrenWithinBounds',
+  'eventHandlingChildrenWithinBoundsSet', 'customOverlay', 'dirtyAttributes',
+  'nextDirtyItem', 'window', 'windowRefCount', 'parentItem', 'childItems',
+  'implicitWidth', 'implicitHeight', 'baselineOffset', 'transforms',
+  'itemNodeInstance', 'paintNode', 'szPolicy'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -223,6 +243,12 @@ class QQuickItemPrivate(QObjectPrivate):
   - Qt's 'void QQuickItemPrivate::setSizePolicy(const QLayoutPolicy::Policy
     &horizontalPolicy, const QLayoutPolicy::Policy &verticalPolicy)': names
     'QLayoutPolicy::Policy', which has no cute class yet.
+  - Qt's 'reads the data member QQuickItem **
+    QQuickItemPrivate::prevDirtyItem': gives a type Python has no way to take
+    yet.
+  - Qt's 'reads the data member QList<QQuickItem *> *
+    QQuickItemPrivate::sortedChildItems': gives 'QList<QQuickItem *>', which
+    has no cute class yet.
 
   What has no ritual
   ------------------
@@ -338,7 +364,9 @@ class QQuickItemPrivate(QObjectPrivate):
 
     Every function of Qt's QQuickItemPrivate::ChangeListener that has a
     ritual and that Python can call so far, 1 name in all: '__eq__'. It can
-    be made from Python, in 1 way; see '__init__'.
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickItemPrivate::ChangeListener that Python can read are attributes, 2
+    in all: 'listener', 'gTypes'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -349,11 +377,14 @@ class QQuickItemPrivate(QObjectPrivate):
     - Qt's 'QQuickItemPrivate::ChangeListener::~ChangeListener()': the
       destructor: Python removes its C++ QQuickItemPrivate::ChangeListener by
       it, and has no other use for it.
+    - Qt's 'reads the data member ChangeTypes
+      QQuickItemPrivate::ChangeListener::types': gives the enum
+      'QQuickItemPrivate::ChangeType', whose class cannot be named here.
 
     What has no ritual
     ------------------
 
-    1 of the 5 functions Qt declares: 1 cannot be called and cannot be called
+    1 of the 6 functions Qt declares: 1 cannot be called and cannot be called
     through the meta-object and cannot be copied.
 
     What to expect
@@ -400,6 +431,14 @@ class QQuickItemPrivate(QObjectPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickItemPrivate::ChangeListener, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    listener = Field()
+    gTypes = Field()
 
     #  Virtual Variables
 
@@ -407,9 +446,75 @@ class QQuickItemPrivate(QObjectPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @listener.GET
+    def _getListener(self) -> Optional[QQuickItemChangeListener]:
+      """
+      Reads Qt's data member 'QQuickItemChangeListener *
+      QQuickItemPrivate::ChangeListener::listener'.
+      """
+      #  reads the data member QQuickItemChangeListener *
+      #      QQuickItemPrivate::ChangeListener::listener
+      address = self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate14ChangeListener8listener',
+      )
+      from . import QQuickItemChangeListener
+      return QQuickItemChangeListener._cuteAt(address)
+
+    @gTypes.GET
+    def _getGTypes(self) -> QQuickGeometryChange:
+      """
+      Reads Qt's data member 'QQuickGeometryChange
+      QQuickItemPrivate::ChangeListener::gTypes' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuickItemPrivate::ChangeListener. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QQuickGeometryChange
+      #      QQuickItemPrivate::ChangeListener::gTypes
+      address = self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate14ChangeListener6gTypes',
+      )
+      from . import QQuickGeometryChange
+      return QQuickGeometryChange._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @listener.SET
+    def _setListener(self, value: QQuickItemChangeListener) -> None:
+      """
+      Writes Qt's data member 'QQuickItemChangeListener *
+      QQuickItemPrivate::ChangeListener::listener'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QQuickItemChangeListener
+      if not isinstance(value, (QQuickItemChangeListener, NoneType)):
+        raise TypeException(
+            'listener', value, QQuickItemChangeListener, NoneType)
+      #  writes the data member QQuickItemChangeListener *
+      #      QQuickItemPrivate::ChangeListener::listener
+      self.uglySide.call(
+          'ritual_set_17QQuickItemPrivate14ChangeListener8listener',
+          self._addressOf(value, 'QQuickItemChangeListener'),
+      )
+
+    @gTypes.SET
+    def _setGTypes(self, value: QQuickGeometryChange) -> None:
+      """
+      Writes Qt's data member 'QQuickGeometryChange
+      QQuickItemPrivate::ChangeListener::gTypes'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QQuickGeometryChange
+      if not isinstance(value, QQuickGeometryChange):
+        raise TypeException('gTypes', value, QQuickGeometryChange)
+      #  writes the data member QQuickGeometryChange
+      #      QQuickItemPrivate::ChangeListener::gTypes
+      self.uglySide.call(
+          'ritual_set_17QQuickItemPrivate14ChangeListener6gTypes',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -418,6 +523,18 @@ class QQuickItemPrivate(QObjectPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ChangeListener:
+      """
+      Gives a new QQuickItemPrivate::ChangeListener made by Qt's copy
+      constructor: a C++ QQuickItemPrivate::ChangeListener of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuickItemPrivate.ChangeListener(self)
+
+    def __deepcopy__(self, memo: dict) -> ChangeListener:
+      """As '__copy__': C++ copies a QQuickItemPrivate::ChangeListener whole."""
+      return QQuickItemPrivate.ChangeListener(self)
 
     @overload(THIS)
     def __eq__(self, other: QQuickItemPrivate.ChangeListener) -> bool:
@@ -492,6 +609,32 @@ class QQuickItemPrivate(QObjectPrivate):
               self._valueOf(gt),
           ))
 
+    @overload(THIS)
+    def __init__(self, other: QQuickItemPrivate.ChangeListener) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickItemPrivate::ChangeListener::ChangeListener(const
+      QQuickItemPrivate::ChangeListener &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickitemprivate-changelistener.html
+
+      Parameters
+      ----------
+
+      other : QQuickItemPrivate.ChangeListener
+        Passed on as a value: Qt reads the C++
+        QQuickItemPrivate::ChangeListener, which stays Python's own.
+      """
+      #  QQuickItemPrivate::ChangeListener::ChangeListener(const
+      #      QQuickItemPrivate::ChangeListener &other)
+      self._noteCreation(
+          QQuickItemPrivate.ChangeListener, lambda: Rituals.call(
+              'ritual_ZN17QQuickItemPrivate14ChangeListenerC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -512,6 +655,19 @@ class QQuickItemPrivate(QObjectPrivate):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<QQuickItemPrivate::ChangeListener>': the list of
+  #  QQuickItemPrivate::ChangeListener, which 'QList[ChangeListener]' gives.
+  #  It is made here, so that there is one as soon as there can be a
+  #  QQuickItemPrivate::ChangeListener.
+  QList.createKind(
+      ChangeListener, 'value',
+      make='ritual_list_make_QQuickItemPrivate__ChangeListener',
+      add='ritual_list_add_QQuickItemPrivate__ChangeListener',
+      size='ritual_list_size_QQuickItemPrivate__ChangeListener',
+      at='ritual_list_at_QQuickItemPrivate__ChangeListener',
+      drop='ritual_list_drop_QQuickItemPrivate__ChangeListener',
+  )
+
   class ExtraData(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QQuickItemPrivate::ExtraData: a plain Python object
@@ -526,7 +682,18 @@ class QQuickItemPrivate(QObjectPrivate):
     -----------
 
     No function of Qt's QQuickItemPrivate::ExtraData yet. It can be made from
-    Python, in 1 way; see '__init__'.
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickItemPrivate::ExtraData that Python can read are attributes, 30 in
+    all: 'z', 'scale', 'rotation', 'opacity',
+    'biggestPointerHandlerMarginCache', 'contents', 'screenAttached',
+    'layoutDirectionAttached', 'enterKeyAttached', 'keyHandler',
+    'pointerHandlers', 'contextMenu', 'layer', 'cursor',
+    'userTransformOriginPoint', 'effectRefCount', 'hideRefCount',
+    'recursiveEffectRefCount', 'maskContainsIndex', 'opacityNode',
+    'clipNode', 'rootNode', 'subsceneDeliveryAgent', 'resourcesList',
+    'acceptedMouseButtons', 'acceptedMouseButtonsWithoutHandlers', 'origin',
+    'transparentForPositioner', 'mutabilityGroup', 'mutabilityGroupSet'; see
+    the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -571,6 +738,42 @@ class QQuickItemPrivate(QObjectPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickItemPrivate::ExtraData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    z = Field()
+    scale = Field()
+    rotation = Field()
+    opacity = Field()
+    biggestPointerHandlerMarginCache = Field()
+    contents = Field()
+    screenAttached = Field()
+    layoutDirectionAttached = Field()
+    enterKeyAttached = Field()
+    keyHandler = Field()
+    pointerHandlers = Field()
+    contextMenu = Field()
+    layer = Field()
+    cursor = Field()
+    userTransformOriginPoint = Field()
+    effectRefCount = Field()
+    hideRefCount = Field()
+    recursiveEffectRefCount = Field()
+    maskContainsIndex = Field()
+    opacityNode = Field()
+    clipNode = Field()
+    rootNode = Field()
+    subsceneDeliveryAgent = Field()
+    resourcesList = Field()
+    acceptedMouseButtons = Field()
+    acceptedMouseButtonsWithoutHandlers = Field()
+    origin = Field()
+    transparentForPositioner = Field()
+    mutabilityGroup = Field()
+    mutabilityGroupSet = Field()
 
     #  Virtual Variables
 
@@ -578,9 +781,907 @@ class QQuickItemPrivate(QObjectPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @z.GET
+    def _getZ(self) -> float:
+      """
+      Reads Qt's data member 'qreal QQuickItemPrivate::ExtraData::z'.
+      """
+      #  reads the data member qreal QQuickItemPrivate::ExtraData::z
+      return self.uglySide.call('ritual_get_17QQuickItemPrivate9ExtraData1z')
+
+    @scale.GET
+    def _getScale(self) -> float:
+      """
+      Reads Qt's data member 'qreal QQuickItemPrivate::ExtraData::scale'.
+      """
+      #  reads the data member qreal QQuickItemPrivate::ExtraData::scale
+      return self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate9ExtraData5scale',
+      )
+
+    @rotation.GET
+    def _getRotation(self) -> float:
+      """
+      Reads Qt's data member 'qreal QQuickItemPrivate::ExtraData::rotation'.
+      """
+      #  reads the data member qreal QQuickItemPrivate::ExtraData::rotation
+      return self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate9ExtraData8rotation',
+      )
+
+    @opacity.GET
+    def _getOpacity(self) -> float:
+      """
+      Reads Qt's data member 'qreal QQuickItemPrivate::ExtraData::opacity'.
+      """
+      #  reads the data member qreal QQuickItemPrivate::ExtraData::opacity
+      return self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate9ExtraData7opacity',
+      )
+
+    @biggestPointerHandlerMarginCache.GET
+    def _getBiggestPointerHandlerMarginCache(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickItemPrivate::ExtraData::biggestPointerHandlerMarginCache'.
+      """
+      #  reads the data member qreal
+      #      QQuickItemPrivate::ExtraData::biggestPointerHandlerMarginCache
+      return self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate9ExtraData32biggestPointerHandlerM'
+          'arginCache',
+      )
+
+    @contents.GET
+    def _getContents(self) -> Optional[QQuickContents]:
+      """
+      Reads Qt's data member 'QQuickContents *
+      QQuickItemPrivate::ExtraData::contents'.
+      """
+      #  reads the data member QQuickContents *
+      #      QQuickItemPrivate::ExtraData::contents
+      address = self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate9ExtraData8contents',
+      )
+      from . import QQuickContents
+      return QQuickContents._cuteAt(address)
+
+    @screenAttached.GET
+    def _getScreenAttached(self) -> Optional[QQuickScreenAttached]:
+      """
+      Reads Qt's data member 'QQuickScreenAttached *
+      QQuickItemPrivate::ExtraData::screenAttached'.
+      """
+      #  reads the data member QQuickScreenAttached *
+      #      QQuickItemPrivate::ExtraData::screenAttached
+      address = self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate9ExtraData14screenAttached',
+      )
+      from . import QQuickScreenAttached
+      return QQuickScreenAttached._cuteAt(address)
+
+    @layoutDirectionAttached.GET
+    def _getLayoutDirectionAttached(
+        self,
+    ) -> Optional[QQuickLayoutMirroringAttached]:
+      """
+      Reads Qt's data member 'QQuickLayoutMirroringAttached *
+      QQuickItemPrivate::ExtraData::layoutDirectionAttached'.
+      """
+      #  reads the data member QQuickLayoutMirroringAttached *
+      #      QQuickItemPrivate::ExtraData::layoutDirectionAttached
+      address = self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate9ExtraData23layoutDirectionAttache'
+          'd',
+      )
+      from . import QQuickLayoutMirroringAttached
+      return QQuickLayoutMirroringAttached._cuteAt(address)
+
+    @enterKeyAttached.GET
+    def _getEnterKeyAttached(self) -> Optional[QQuickEnterKeyAttached]:
+      """
+      Reads Qt's data member 'QQuickEnterKeyAttached *
+      QQuickItemPrivate::ExtraData::enterKeyAttached'.
+      """
+      #  reads the data member QQuickEnterKeyAttached *
+      #      QQuickItemPrivate::ExtraData::enterKeyAttached
+      address = self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate9ExtraData16enterKeyAttached',
+      )
+      from . import QQuickEnterKeyAttached
+      return QQuickEnterKeyAttached._cuteAt(address)
+
+    @keyHandler.GET
+    def _getKeyHandler(self) -> Optional[QQuickItemKeyFilter]:
+      """
+      Reads Qt's data member 'QQuickItemKeyFilter *
+      QQuickItemPrivate::ExtraData::keyHandler'.
+      """
+      #  reads the data member QQuickItemKeyFilter *
+      #      QQuickItemPrivate::ExtraData::keyHandler
+      address = self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate9ExtraData10keyHandler',
+      )
+      from . import QQuickItemKeyFilter
+      return QQuickItemKeyFilter._cuteAt(address)
+
+    @pointerHandlers.GET
+    def _getPointerHandlers(self) -> QList[QQuickPointerHandler]:
+      """
+      Reads Qt's data member 'QList<QQuickPointerHandler *>
+      QQuickItemPrivate::ExtraData::pointerHandlers' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuickItemPrivate::ExtraData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QList<QQuickPointerHandler *>
+      #      QQuickItemPrivate::ExtraData::pointerHandlers
+      address = self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate9ExtraData15pointerHandlers',
+      )
+      from . import QQuickPointerHandler
+      return QList[QQuickPointerHandler]._cuteInside(address, self)
+
+    @contextMenu.GET
+    def _getContextMenu(self) -> Optional[QObject]:
+      """
+      Reads Qt's data member 'QObject *
+      QQuickItemPrivate::ExtraData::contextMenu'.
+      """
+      #  reads the data member QObject *
+      #      QQuickItemPrivate::ExtraData::contextMenu
+      address = self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate9ExtraData11contextMenu',
+      )
+      from ..QtCore import QObject
+      return QObject._cuteAt(address)
+
+    @layer.GET
+    def _getLayer(self) -> Optional[QQuickItemLayer]:
+      """
+      Reads Qt's data member 'QQuickItemLayer *
+      QQuickItemPrivate::ExtraData::layer'.
+      """
+      #  reads the data member QQuickItemLayer *
+      #      QQuickItemPrivate::ExtraData::layer
+      address = self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate9ExtraData5layer',
+      )
+      from . import QQuickItemLayer
+      return QQuickItemLayer._cuteAt(address)
+
+    @cursor.GET
+    def _getCursor(self) -> QCursor:
+      """
+      Reads Qt's data member 'QCursor QQuickItemPrivate::ExtraData::cursor'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QQuickItemPrivate::ExtraData. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QCursor QQuickItemPrivate::ExtraData::cursor
+      address = self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate9ExtraData6cursor',
+      )
+      from ..QtGui import QCursor
+      return QCursor._cuteInside(address, self)
+
+    @userTransformOriginPoint.GET
+    def _getUserTransformOriginPoint(self) -> QPointF:
+      """
+      Reads Qt's data member 'QPointF
+      QQuickItemPrivate::ExtraData::userTransformOriginPoint' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QQuickItemPrivate::ExtraData. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QPointF
+      #      QQuickItemPrivate::ExtraData::userTransformOriginPoint
+      address = self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate9ExtraData24userTransformOriginPoi'
+          'nt',
+      )
+      from ..QtCore import QPointF
+      return QPointF._cuteInside(address, self)
+
+    @effectRefCount.GET
+    def _getEffectRefCount(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuickItemPrivate::ExtraData::effectRefCount'.
+      """
+      #  reads the data member int
+      #      QQuickItemPrivate::ExtraData::effectRefCount
+      return self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate9ExtraData14effectRefCount',
+      )
+
+    @hideRefCount.GET
+    def _getHideRefCount(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuickItemPrivate::ExtraData::hideRefCount'.
+      """
+      #  reads the data member int QQuickItemPrivate::ExtraData::hideRefCount
+      return self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate9ExtraData12hideRefCount',
+      )
+
+    @recursiveEffectRefCount.GET
+    def _getRecursiveEffectRefCount(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuickItemPrivate::ExtraData::recursiveEffectRefCount'.
+      """
+      #  reads the data member int
+      #      QQuickItemPrivate::ExtraData::recursiveEffectRefCount
+      return self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate9ExtraData23recursiveEffectRefCoun'
+          't',
+      )
+
+    @maskContainsIndex.GET
+    def _getMaskContainsIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuickItemPrivate::ExtraData::maskContainsIndex'.
+      """
+      #  reads the data member int
+      #      QQuickItemPrivate::ExtraData::maskContainsIndex
+      return self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate9ExtraData17maskContainsIndex',
+      )
+
+    @opacityNode.GET
+    def _getOpacityNode(self) -> Optional[QSGOpacityNode]:
+      """
+      Reads Qt's data member 'QSGOpacityNode *
+      QQuickItemPrivate::ExtraData::opacityNode'.
+      """
+      #  reads the data member QSGOpacityNode *
+      #      QQuickItemPrivate::ExtraData::opacityNode
+      address = self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate9ExtraData11opacityNode',
+      )
+      from . import QSGOpacityNode
+      return QSGOpacityNode._cuteAt(address)
+
+    @clipNode.GET
+    def _getClipNode(self) -> Optional[QQuickDefaultClipNode]:
+      """
+      Reads Qt's data member 'QQuickDefaultClipNode *
+      QQuickItemPrivate::ExtraData::clipNode'.
+      """
+      #  reads the data member QQuickDefaultClipNode *
+      #      QQuickItemPrivate::ExtraData::clipNode
+      address = self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate9ExtraData8clipNode',
+      )
+      from . import QQuickDefaultClipNode
+      return QQuickDefaultClipNode._cuteAt(address)
+
+    @rootNode.GET
+    def _getRootNode(self) -> Optional[QSGRootNode]:
+      """
+      Reads Qt's data member 'QSGRootNode *
+      QQuickItemPrivate::ExtraData::rootNode'.
+      """
+      #  reads the data member QSGRootNode *
+      #      QQuickItemPrivate::ExtraData::rootNode
+      address = self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate9ExtraData8rootNode',
+      )
+      from . import QSGRootNode
+      return QSGRootNode._cuteAt(address)
+
+    @subsceneDeliveryAgent.GET
+    def _getSubsceneDeliveryAgent(self) -> Optional[QQuickDeliveryAgent]:
+      """
+      Reads Qt's data member 'QQuickDeliveryAgent *
+      QQuickItemPrivate::ExtraData::subsceneDeliveryAgent'.
+      """
+      #  reads the data member QQuickDeliveryAgent *
+      #      QQuickItemPrivate::ExtraData::subsceneDeliveryAgent
+      address = self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate9ExtraData21subsceneDeliveryAgent',
+      )
+      from . import QQuickDeliveryAgent
+      return QQuickDeliveryAgent._cuteAt(address)
+
+    @resourcesList.GET
+    def _getResourcesList(self) -> QList[QObject]:
+      """
+      Reads Qt's data member 'QObjectList
+      QQuickItemPrivate::ExtraData::resourcesList' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuickItemPrivate::ExtraData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QObjectList
+      #      QQuickItemPrivate::ExtraData::resourcesList
+      address = self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate9ExtraData13resourcesList',
+      )
+      from ..QtCore import QObject
+      return QList[QObject]._cuteInside(address, self)
+
+    @acceptedMouseButtons.GET
+    def _getAcceptedMouseButtons(self) -> Qt.MouseButtons:
+      """
+      Reads Qt's data member 'Qt::MouseButtons
+      QQuickItemPrivate::ExtraData::acceptedMouseButtons'.
+      """
+      #  reads the data member Qt::MouseButtons
+      #      QQuickItemPrivate::ExtraData::acceptedMouseButtons
+      return Qt.MouseButtons(self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate9ExtraData20acceptedMouseButtons',
+      ))
+
+    @acceptedMouseButtonsWithoutHandlers.GET
+    def _getAcceptedMouseButtonsWithoutHandlers(self) -> Qt.MouseButtons:
+      """
+      Reads Qt's data member 'Qt::MouseButtons
+      QQuickItemPrivate::ExtraData::acceptedMouseButtonsWithoutHandlers'.
+      """
+      #  reads the data member Qt::MouseButtons
+      #      QQuickItemPrivate::ExtraData::
+      #      acceptedMouseButtonsWithoutHandlers
+      return Qt.MouseButtons(self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate9ExtraData35acceptedMouseButtonsWi'
+          'thoutHandlers',
+      ))
+
+    @origin.GET
+    def _getOrigin(self) -> int:
+      """
+      Reads Qt's data member 'uint QQuickItemPrivate::ExtraData::origin'.
+      """
+      #  reads the data member uint QQuickItemPrivate::ExtraData::origin
+      return self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate9ExtraData6origin',
+      )
+
+    @transparentForPositioner.GET
+    def _getTransparentForPositioner(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QQuickItemPrivate::ExtraData::transparentForPositioner'.
+      """
+      #  reads the data member uint
+      #      QQuickItemPrivate::ExtraData::transparentForPositioner
+      return self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate9ExtraData24transparentForPosition'
+          'er',
+      )
+
+    @mutabilityGroup.GET
+    def _getMutabilityGroup(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QQuickItemPrivate::ExtraData::mutabilityGroup'.
+      """
+      #  reads the data member uint
+      #      QQuickItemPrivate::ExtraData::mutabilityGroup
+      return self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate9ExtraData15mutabilityGroup',
+      )
+
+    @mutabilityGroupSet.GET
+    def _getMutabilityGroupSet(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QQuickItemPrivate::ExtraData::mutabilityGroupSet'.
+      """
+      #  reads the data member uint
+      #      QQuickItemPrivate::ExtraData::mutabilityGroupSet
+      return self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate9ExtraData18mutabilityGroupSet',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @z.SET
+    def _setZ(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QQuickItemPrivate::ExtraData::z'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('z', value, int, float)
+      #  writes the data member qreal QQuickItemPrivate::ExtraData::z
+      self.uglySide.call('ritual_set_17QQuickItemPrivate9ExtraData1z', value)
+
+    @scale.SET
+    def _setScale(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QQuickItemPrivate::ExtraData::scale'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('scale', value, int, float)
+      #  writes the data member qreal QQuickItemPrivate::ExtraData::scale
+      self.uglySide.call(
+          'ritual_set_17QQuickItemPrivate9ExtraData5scale', value,
+      )
+
+    @rotation.SET
+    def _setRotation(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QQuickItemPrivate::ExtraData::rotation'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('rotation', value, int, float)
+      #  writes the data member qreal QQuickItemPrivate::ExtraData::rotation
+      self.uglySide.call(
+          'ritual_set_17QQuickItemPrivate9ExtraData8rotation', value,
+      )
+
+    @opacity.SET
+    def _setOpacity(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QQuickItemPrivate::ExtraData::opacity'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('opacity', value, int, float)
+      #  writes the data member qreal QQuickItemPrivate::ExtraData::opacity
+      self.uglySide.call(
+          'ritual_set_17QQuickItemPrivate9ExtraData7opacity', value,
+      )
+
+    @biggestPointerHandlerMarginCache.SET
+    def _setBiggestPointerHandlerMarginCache(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickItemPrivate::ExtraData::biggestPointerHandlerMarginCache'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException(
+            'biggestPointerHandlerMarginCache', value, int, float)
+      #  writes the data member qreal
+      #      QQuickItemPrivate::ExtraData::biggestPointerHandlerMarginCache
+      self.uglySide.call(
+          'ritual_set_17QQuickItemPrivate9ExtraData32biggestPointerHandlerM'
+          'arginCache',
+          value,
+      )
+
+    @contents.SET
+    def _setContents(self, value: QQuickContents) -> None:
+      """
+      Writes Qt's data member 'QQuickContents *
+      QQuickItemPrivate::ExtraData::contents'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QQuickContents
+      if not isinstance(value, (QQuickContents, NoneType)):
+        raise TypeException('contents', value, QQuickContents, NoneType)
+      #  writes the data member QQuickContents *
+      #      QQuickItemPrivate::ExtraData::contents
+      self.uglySide.call(
+          'ritual_set_17QQuickItemPrivate9ExtraData8contents',
+          self._addressOf(value),
+      )
+
+    @screenAttached.SET
+    def _setScreenAttached(self, value: QQuickScreenAttached) -> None:
+      """
+      Writes Qt's data member 'QQuickScreenAttached *
+      QQuickItemPrivate::ExtraData::screenAttached'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QQuickScreenAttached
+      if not isinstance(value, (QQuickScreenAttached, NoneType)):
+        raise TypeException(
+            'screenAttached', value, QQuickScreenAttached, NoneType)
+      #  writes the data member QQuickScreenAttached *
+      #      QQuickItemPrivate::ExtraData::screenAttached
+      self.uglySide.call(
+          'ritual_set_17QQuickItemPrivate9ExtraData14screenAttached',
+          self._addressOf(value),
+      )
+
+    @layoutDirectionAttached.SET
+    def _setLayoutDirectionAttached(
+        self,
+        value: QQuickLayoutMirroringAttached,
+    ) -> None:
+      """
+      Writes Qt's data member 'QQuickLayoutMirroringAttached *
+      QQuickItemPrivate::ExtraData::layoutDirectionAttached'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from . import QQuickLayoutMirroringAttached
+      if not isinstance(value, (QQuickLayoutMirroringAttached, NoneType)):
+        raise TypeException(
+            'layoutDirectionAttached', value, QQuickLayoutMirroringAttached, NoneType)
+      #  writes the data member QQuickLayoutMirroringAttached *
+      #      QQuickItemPrivate::ExtraData::layoutDirectionAttached
+      self.uglySide.call(
+          'ritual_set_17QQuickItemPrivate9ExtraData23layoutDirectionAttache'
+          'd',
+          self._addressOf(value),
+      )
+
+    @enterKeyAttached.SET
+    def _setEnterKeyAttached(self, value: QQuickEnterKeyAttached) -> None:
+      """
+      Writes Qt's data member 'QQuickEnterKeyAttached *
+      QQuickItemPrivate::ExtraData::enterKeyAttached'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QQuickEnterKeyAttached
+      if not isinstance(value, (QQuickEnterKeyAttached, NoneType)):
+        raise TypeException(
+            'enterKeyAttached', value, QQuickEnterKeyAttached, NoneType)
+      #  writes the data member QQuickEnterKeyAttached *
+      #      QQuickItemPrivate::ExtraData::enterKeyAttached
+      self.uglySide.call(
+          'ritual_set_17QQuickItemPrivate9ExtraData16enterKeyAttached',
+          self._addressOf(value),
+      )
+
+    @keyHandler.SET
+    def _setKeyHandler(self, value: QQuickItemKeyFilter) -> None:
+      """
+      Writes Qt's data member 'QQuickItemKeyFilter *
+      QQuickItemPrivate::ExtraData::keyHandler'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QQuickItemKeyFilter
+      if not isinstance(value, (QQuickItemKeyFilter, NoneType)):
+        raise TypeException(
+            'keyHandler', value, QQuickItemKeyFilter, NoneType)
+      #  writes the data member QQuickItemKeyFilter *
+      #      QQuickItemPrivate::ExtraData::keyHandler
+      self.uglySide.call(
+          'ritual_set_17QQuickItemPrivate9ExtraData10keyHandler',
+          self._addressOf(value, 'QQuickItemKeyFilter'),
+      )
+
+    @pointerHandlers.SET
+    def _setPointerHandlers(
+        self,
+        value: QList[QQuickPointerHandler],
+    ) -> None:
+      """
+      Writes Qt's data member 'QList<QQuickPointerHandler *>
+      QQuickItemPrivate::ExtraData::pointerHandlers'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QQuickPointerHandler
+      if isinstance(value, (list, tuple)):
+        value = QList[QQuickPointerHandler](value)
+      if not isinstance(value, QList[QQuickPointerHandler]):
+        raise TypeException(
+            'pointerHandlers', value, QList[QQuickPointerHandler])
+      #  writes the data member QList<QQuickPointerHandler *>
+      #      QQuickItemPrivate::ExtraData::pointerHandlers
+      self.uglySide.call(
+          'ritual_set_17QQuickItemPrivate9ExtraData15pointerHandlers',
+          self._valueOf(value),
+      )
+
+    @contextMenu.SET
+    def _setContextMenu(self, value: QObject) -> None:
+      """
+      Writes Qt's data member 'QObject *
+      QQuickItemPrivate::ExtraData::contextMenu'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QObject
+      if not isinstance(value, (QObject, NoneType)):
+        raise TypeException('contextMenu', value, QObject, NoneType)
+      #  writes the data member QObject *
+      #      QQuickItemPrivate::ExtraData::contextMenu
+      self.uglySide.call(
+          'ritual_set_17QQuickItemPrivate9ExtraData11contextMenu',
+          self._addressOf(value, 'QObject'),
+      )
+
+    @layer.SET
+    def _setLayer(self, value: QQuickItemLayer) -> None:
+      """
+      Writes Qt's data member 'QQuickItemLayer *
+      QQuickItemPrivate::ExtraData::layer'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QQuickItemLayer
+      if not isinstance(value, (QQuickItemLayer, NoneType)):
+        raise TypeException('layer', value, QQuickItemLayer, NoneType)
+      #  writes the data member QQuickItemLayer *
+      #      QQuickItemPrivate::ExtraData::layer
+      self.uglySide.call(
+          'ritual_set_17QQuickItemPrivate9ExtraData5layer',
+          self._addressOf(value),
+      )
+
+    @cursor.SET
+    def _setCursor(self, value: QCursor) -> None:
+      """
+      Writes Qt's data member 'QCursor QQuickItemPrivate::ExtraData::cursor'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QCursor
+      if not isinstance(value, QCursor):
+        raise TypeException('cursor', value, QCursor)
+      #  writes the data member QCursor QQuickItemPrivate::ExtraData::cursor
+      self.uglySide.call(
+          'ritual_set_17QQuickItemPrivate9ExtraData6cursor',
+          self._valueOf(value),
+      )
+
+    @userTransformOriginPoint.SET
+    def _setUserTransformOriginPoint(self, value: QPointF) -> None:
+      """
+      Writes Qt's data member 'QPointF
+      QQuickItemPrivate::ExtraData::userTransformOriginPoint'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPointF
+      if not isinstance(value, QPointF):
+        raise TypeException('userTransformOriginPoint', value, QPointF)
+      #  writes the data member QPointF
+      #      QQuickItemPrivate::ExtraData::userTransformOriginPoint
+      self.uglySide.call(
+          'ritual_set_17QQuickItemPrivate9ExtraData24userTransformOriginPoi'
+          'nt',
+          self._valueOf(value, 'QPointF'),
+      )
+
+    @effectRefCount.SET
+    def _setEffectRefCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuickItemPrivate::ExtraData::effectRefCount'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('effectRefCount', value, int)
+      #  writes the data member int
+      #      QQuickItemPrivate::ExtraData::effectRefCount
+      self.uglySide.call(
+          'ritual_set_17QQuickItemPrivate9ExtraData14effectRefCount', value,
+      )
+
+    @hideRefCount.SET
+    def _setHideRefCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuickItemPrivate::ExtraData::hideRefCount'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('hideRefCount', value, int)
+      #  writes the data member int
+      #      QQuickItemPrivate::ExtraData::hideRefCount
+      self.uglySide.call(
+          'ritual_set_17QQuickItemPrivate9ExtraData12hideRefCount', value,
+      )
+
+    @recursiveEffectRefCount.SET
+    def _setRecursiveEffectRefCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuickItemPrivate::ExtraData::recursiveEffectRefCount'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('recursiveEffectRefCount', value, int)
+      #  writes the data member int
+      #      QQuickItemPrivate::ExtraData::recursiveEffectRefCount
+      self.uglySide.call(
+          'ritual_set_17QQuickItemPrivate9ExtraData23recursiveEffectRefCoun'
+          't',
+          value,
+      )
+
+    @maskContainsIndex.SET
+    def _setMaskContainsIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuickItemPrivate::ExtraData::maskContainsIndex'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('maskContainsIndex', value, int)
+      #  writes the data member int
+      #      QQuickItemPrivate::ExtraData::maskContainsIndex
+      self.uglySide.call(
+          'ritual_set_17QQuickItemPrivate9ExtraData17maskContainsIndex',
+          value,
+      )
+
+    @opacityNode.SET
+    def _setOpacityNode(self, value: QSGOpacityNode) -> None:
+      """
+      Writes Qt's data member 'QSGOpacityNode *
+      QQuickItemPrivate::ExtraData::opacityNode'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QSGOpacityNode
+      if not isinstance(value, (QSGOpacityNode, NoneType)):
+        raise TypeException('opacityNode', value, QSGOpacityNode, NoneType)
+      #  writes the data member QSGOpacityNode *
+      #      QQuickItemPrivate::ExtraData::opacityNode
+      self.uglySide.call(
+          'ritual_set_17QQuickItemPrivate9ExtraData11opacityNode',
+          self._addressOf(value),
+      )
+
+    @clipNode.SET
+    def _setClipNode(self, value: QQuickDefaultClipNode) -> None:
+      """
+      Writes Qt's data member 'QQuickDefaultClipNode *
+      QQuickItemPrivate::ExtraData::clipNode'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QQuickDefaultClipNode
+      if not isinstance(value, (QQuickDefaultClipNode, NoneType)):
+        raise TypeException(
+            'clipNode', value, QQuickDefaultClipNode, NoneType)
+      #  writes the data member QQuickDefaultClipNode *
+      #      QQuickItemPrivate::ExtraData::clipNode
+      self.uglySide.call(
+          'ritual_set_17QQuickItemPrivate9ExtraData8clipNode',
+          self._addressOf(value),
+      )
+
+    @rootNode.SET
+    def _setRootNode(self, value: QSGRootNode) -> None:
+      """
+      Writes Qt's data member 'QSGRootNode *
+      QQuickItemPrivate::ExtraData::rootNode'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QSGRootNode
+      if not isinstance(value, (QSGRootNode, NoneType)):
+        raise TypeException('rootNode', value, QSGRootNode, NoneType)
+      #  writes the data member QSGRootNode *
+      #      QQuickItemPrivate::ExtraData::rootNode
+      self.uglySide.call(
+          'ritual_set_17QQuickItemPrivate9ExtraData8rootNode',
+          self._addressOf(value, 'QSGRootNode'),
+      )
+
+    @subsceneDeliveryAgent.SET
+    def _setSubsceneDeliveryAgent(self, value: QQuickDeliveryAgent) -> None:
+      """
+      Writes Qt's data member 'QQuickDeliveryAgent *
+      QQuickItemPrivate::ExtraData::subsceneDeliveryAgent'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from . import QQuickDeliveryAgent
+      if not isinstance(value, (QQuickDeliveryAgent, NoneType)):
+        raise TypeException(
+            'subsceneDeliveryAgent', value, QQuickDeliveryAgent, NoneType)
+      #  writes the data member QQuickDeliveryAgent *
+      #      QQuickItemPrivate::ExtraData::subsceneDeliveryAgent
+      self.uglySide.call(
+          'ritual_set_17QQuickItemPrivate9ExtraData21subsceneDeliveryAgent',
+          self._addressOf(value),
+      )
+
+    @resourcesList.SET
+    def _setResourcesList(self, value: QList[QObject]) -> None:
+      """
+      Writes Qt's data member 'QObjectList
+      QQuickItemPrivate::ExtraData::resourcesList'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QObject
+      if isinstance(value, (list, tuple)):
+        value = QList[QObject](value)
+      if not isinstance(value, QList[QObject]):
+        raise TypeException('resourcesList', value, QList[QObject])
+      #  writes the data member QObjectList
+      #      QQuickItemPrivate::ExtraData::resourcesList
+      self.uglySide.call(
+          'ritual_set_17QQuickItemPrivate9ExtraData13resourcesList',
+          self._valueOf(value),
+      )
+
+    @acceptedMouseButtons.SET
+    def _setAcceptedMouseButtons(self, value: Qt.MouseButtons) -> None:
+      """
+      Writes Qt's data member 'Qt::MouseButtons
+      QQuickItemPrivate::ExtraData::acceptedMouseButtons'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.MouseButtons):
+        raise TypeException('acceptedMouseButtons', value, Qt.MouseButtons)
+      #  writes the data member Qt::MouseButtons
+      #      QQuickItemPrivate::ExtraData::acceptedMouseButtons
+      self.uglySide.call(
+          'ritual_set_17QQuickItemPrivate9ExtraData20acceptedMouseButtons',
+          value.value,
+      )
+
+    @acceptedMouseButtonsWithoutHandlers.SET
+    def _setAcceptedMouseButtonsWithoutHandlers(
+        self,
+        value: Qt.MouseButtons,
+    ) -> None:
+      """
+      Writes Qt's data member 'Qt::MouseButtons
+      QQuickItemPrivate::ExtraData::acceptedMouseButtonsWithoutHandlers'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.MouseButtons):
+        raise TypeException(
+            'acceptedMouseButtonsWithoutHandlers', value, Qt.MouseButtons)
+      #  writes the data member Qt::MouseButtons
+      #      QQuickItemPrivate::ExtraData::
+      #      acceptedMouseButtonsWithoutHandlers
+      self.uglySide.call(
+          'ritual_set_17QQuickItemPrivate9ExtraData35acceptedMouseButtonsWi'
+          'thoutHandlers',
+          value.value,
+      )
+
+    @origin.SET
+    def _setOrigin(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QQuickItemPrivate::ExtraData::origin'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('origin', value, int)
+      #  writes the data member uint QQuickItemPrivate::ExtraData::origin
+      self.uglySide.call(
+          'ritual_set_17QQuickItemPrivate9ExtraData6origin', value,
+      )
+
+    @transparentForPositioner.SET
+    def _setTransparentForPositioner(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QQuickItemPrivate::ExtraData::transparentForPositioner'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('transparentForPositioner', value, int)
+      #  writes the data member uint
+      #      QQuickItemPrivate::ExtraData::transparentForPositioner
+      self.uglySide.call(
+          'ritual_set_17QQuickItemPrivate9ExtraData24transparentForPosition'
+          'er',
+          value,
+      )
+
+    @mutabilityGroup.SET
+    def _setMutabilityGroup(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QQuickItemPrivate::ExtraData::mutabilityGroup'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('mutabilityGroup', value, int)
+      #  writes the data member uint
+      #      QQuickItemPrivate::ExtraData::mutabilityGroup
+      self.uglySide.call(
+          'ritual_set_17QQuickItemPrivate9ExtraData15mutabilityGroup', value,
+      )
+
+    @mutabilityGroupSet.SET
+    def _setMutabilityGroupSet(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QQuickItemPrivate::ExtraData::mutabilityGroupSet'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('mutabilityGroupSet', value, int)
+      #  writes the data member uint
+      #      QQuickItemPrivate::ExtraData::mutabilityGroupSet
+      self.uglySide.call(
+          'ritual_set_17QQuickItemPrivate9ExtraData18mutabilityGroupSet',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -589,6 +1690,18 @@ class QQuickItemPrivate(QObjectPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ExtraData:
+      """
+      Gives a new QQuickItemPrivate::ExtraData made by Qt's copy constructor:
+      a C++ QQuickItemPrivate::ExtraData of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QQuickItemPrivate.ExtraData(self)
+
+    def __deepcopy__(self, memo: dict) -> ExtraData:
+      """As '__copy__': C++ copies a QQuickItemPrivate::ExtraData whole."""
+      return QQuickItemPrivate.ExtraData(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -607,6 +1720,31 @@ class QQuickItemPrivate(QObjectPrivate):
       #  QQuickItemPrivate::ExtraData::ExtraData()
       self._noteCreation(QQuickItemPrivate.ExtraData, lambda: Rituals.call(
           'ritual_ZN17QQuickItemPrivate9ExtraDataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickItemPrivate.ExtraData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickItemPrivate::ExtraData::ExtraData(const
+      QQuickItemPrivate::ExtraData &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickitemprivate-extradata.html#ExtraData
+
+      Parameters
+      ----------
+
+      other : QQuickItemPrivate.ExtraData
+        Passed on as a value: Qt reads the C++ QQuickItemPrivate::ExtraData,
+        which stays Python's own.
+      """
+      #  QQuickItemPrivate::ExtraData::ExtraData(const
+      #      QQuickItemPrivate::ExtraData &other)
+      self._noteCreation(QQuickItemPrivate.ExtraData, lambda: Rituals.call(
+          'ritual_ZN17QQuickItemPrivate9ExtraDataC1ERKS0_',
+          self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1034,12 +2172,690 @@ class QQuickItemPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickItemPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _anchors = Field()
+  changeListeners = Field()
+  _stateGroup = Field()
+  flags = Field()
+  widthValidFlag = Field()
+  heightValidFlag = Field()
+  componentComplete = Field()
+  keepMouse = Field()
+  keepTouch = Field()
+  hoverEnabled = Field()
+  smooth = Field()
+  antialiasing = Field()
+  focus = Field()
+  activeFocus = Field()
+  notifiedFocus = Field()
+  notifiedActiveFocus = Field()
+  filtersChildMouseEvents = Field()
+  explicitVisible = Field()
+  effectiveVisible = Field()
+  explicitEnable = Field()
+  effectiveEnable = Field()
+  polishScheduled = Field()
+  inheritedLayoutMirror = Field()
+  effectiveLayoutMirror = Field()
+  isMirrorImplicit = Field()
+  inheritMirrorFromParent = Field()
+  inheritMirrorFromItem = Field()
+  isAccessible = Field()
+  culled = Field()
+  hasCursor = Field()
+  subtreeCursorEnabled = Field()
+  subtreeHoverEnabled = Field()
+  activeFocusOnTab = Field()
+  implicitAntialiasing = Field()
+  antialiasingValid = Field()
+  isTabFence = Field()
+  replayingPressEvent = Field()
+  touchEnabled = Field()
+  hasCursorHandler = Field()
+  maybeHasSubsceneDeliveryAgent = Field()
+  subtreeTransformChangedEnabled = Field()
+  inDestructor = Field()
+  focusReason = Field()
+  focusPolicy = Field()
+  eventHandlingChildrenWithinBounds = Field()
+  eventHandlingChildrenWithinBoundsSet = Field()
+  customOverlay = Field()
+  dirtyAttributes = Field()
+  nextDirtyItem = Field()
+  window = Field()
+  windowRefCount = Field()
+  parentItem = Field()
+  childItems = Field()
+  implicitWidth = Field()
+  implicitHeight = Field()
+  baselineOffset = Field()
+  transforms = Field()
+  itemNodeInstance = Field()
+  paintNode = Field()
+  szPolicy = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_anchors.GET
+  def _getAnchors(self) -> Optional[QQuickAnchors]:
+    """
+    Reads Qt's data member 'QQuickAnchors * QQuickItemPrivate::_anchors'.
+    """
+    #  reads the data member QQuickAnchors * QQuickItemPrivate::_anchors
+    address = self.uglySide.call('ritual_get_17QQuickItemPrivate8_anchors')
+    from . import QQuickAnchors
+    return QQuickAnchors._cuteAt(address)
+
+  @changeListeners.GET
+  def _getChangeListeners(self) -> QList[ChangeListener]:
+    """
+    Reads Qt's data member 'QList<QQuickItemPrivate::ChangeListener>
+    QQuickItemPrivate::changeListeners' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickItemPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickItemPrivate::ChangeListener>
+    #      QQuickItemPrivate::changeListeners
+    address = self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate15changeListeners',
+    )
+    return QList[QQuickItemPrivate.ChangeListener]._cuteInside(address, self)
+
+  @_stateGroup.GET
+  def _getStateGroup(self) -> Optional[QQuickStateGroup]:
+    """
+    Reads Qt's data member 'QQuickStateGroup *
+    QQuickItemPrivate::_stateGroup'.
+    """
+    #  reads the data member QQuickStateGroup *
+    #      QQuickItemPrivate::_stateGroup
+    address = self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate11_stateGroup',
+    )
+    from . import QQuickStateGroup
+    return QQuickStateGroup._cuteAt(address)
+
+  @flags.GET
+  def _getFlags(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::flags'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::flags
+    return self.uglySide.call('ritual_get_17QQuickItemPrivate5flags')
+
+  @widthValidFlag.GET
+  def _getWidthValidFlag(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::widthValidFlag'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::widthValidFlag
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate14widthValidFlag',
+    )
+
+  @heightValidFlag.GET
+  def _getHeightValidFlag(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::heightValidFlag'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::heightValidFlag
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate15heightValidFlag',
+    )
+
+  @componentComplete.GET
+  def _getComponentComplete(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::componentComplete'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::componentComplete
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate17componentComplete',
+    )
+
+  @keepMouse.GET
+  def _getKeepMouse(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::keepMouse'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::keepMouse
+    return self.uglySide.call('ritual_get_17QQuickItemPrivate9keepMouse')
+
+  @keepTouch.GET
+  def _getKeepTouch(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::keepTouch'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::keepTouch
+    return self.uglySide.call('ritual_get_17QQuickItemPrivate9keepTouch')
+
+  @hoverEnabled.GET
+  def _getHoverEnabled(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::hoverEnabled'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::hoverEnabled
+    return self.uglySide.call('ritual_get_17QQuickItemPrivate12hoverEnabled')
+
+  @smooth.GET
+  def _getSmooth(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::smooth'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::smooth
+    return self.uglySide.call('ritual_get_17QQuickItemPrivate6smooth')
+
+  @antialiasing.GET
+  def _getAntialiasing(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::antialiasing'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::antialiasing
+    return self.uglySide.call('ritual_get_17QQuickItemPrivate12antialiasing')
+
+  @focus.GET
+  def _getFocus(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::focus'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::focus
+    return self.uglySide.call('ritual_get_17QQuickItemPrivate5focus')
+
+  @activeFocus.GET
+  def _getActiveFocus(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::activeFocus'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::activeFocus
+    return self.uglySide.call('ritual_get_17QQuickItemPrivate11activeFocus')
+
+  @notifiedFocus.GET
+  def _getNotifiedFocus(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::notifiedFocus'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::notifiedFocus
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate13notifiedFocus',
+    )
+
+  @notifiedActiveFocus.GET
+  def _getNotifiedActiveFocus(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::notifiedActiveFocus'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::notifiedActiveFocus
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate19notifiedActiveFocus',
+    )
+
+  @filtersChildMouseEvents.GET
+  def _getFiltersChildMouseEvents(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QQuickItemPrivate::filtersChildMouseEvents'.
+    """
+    #  reads the data member quint32
+    #      QQuickItemPrivate::filtersChildMouseEvents
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate23filtersChildMouseEvents',
+    )
+
+  @explicitVisible.GET
+  def _getExplicitVisible(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::explicitVisible'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::explicitVisible
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate15explicitVisible',
+    )
+
+  @effectiveVisible.GET
+  def _getEffectiveVisible(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::effectiveVisible'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::effectiveVisible
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate16effectiveVisible',
+    )
+
+  @explicitEnable.GET
+  def _getExplicitEnable(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::explicitEnable'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::explicitEnable
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate14explicitEnable',
+    )
+
+  @effectiveEnable.GET
+  def _getEffectiveEnable(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::effectiveEnable'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::effectiveEnable
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate15effectiveEnable',
+    )
+
+  @polishScheduled.GET
+  def _getPolishScheduled(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::polishScheduled'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::polishScheduled
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate15polishScheduled',
+    )
+
+  @inheritedLayoutMirror.GET
+  def _getInheritedLayoutMirror(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QQuickItemPrivate::inheritedLayoutMirror'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::inheritedLayoutMirror
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate21inheritedLayoutMirror',
+    )
+
+  @effectiveLayoutMirror.GET
+  def _getEffectiveLayoutMirror(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QQuickItemPrivate::effectiveLayoutMirror'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::effectiveLayoutMirror
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate21effectiveLayoutMirror',
+    )
+
+  @isMirrorImplicit.GET
+  def _getIsMirrorImplicit(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::isMirrorImplicit'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::isMirrorImplicit
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate16isMirrorImplicit',
+    )
+
+  @inheritMirrorFromParent.GET
+  def _getInheritMirrorFromParent(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QQuickItemPrivate::inheritMirrorFromParent'.
+    """
+    #  reads the data member quint32
+    #      QQuickItemPrivate::inheritMirrorFromParent
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate23inheritMirrorFromParent',
+    )
+
+  @inheritMirrorFromItem.GET
+  def _getInheritMirrorFromItem(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QQuickItemPrivate::inheritMirrorFromItem'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::inheritMirrorFromItem
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate21inheritMirrorFromItem',
+    )
+
+  @isAccessible.GET
+  def _getIsAccessible(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::isAccessible'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::isAccessible
+    return self.uglySide.call('ritual_get_17QQuickItemPrivate12isAccessible')
+
+  @culled.GET
+  def _getCulled(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::culled'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::culled
+    return self.uglySide.call('ritual_get_17QQuickItemPrivate6culled')
+
+  @hasCursor.GET
+  def _getHasCursor(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::hasCursor'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::hasCursor
+    return self.uglySide.call('ritual_get_17QQuickItemPrivate9hasCursor')
+
+  @subtreeCursorEnabled.GET
+  def _getSubtreeCursorEnabled(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::subtreeCursorEnabled'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::subtreeCursorEnabled
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate20subtreeCursorEnabled',
+    )
+
+  @subtreeHoverEnabled.GET
+  def _getSubtreeHoverEnabled(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::subtreeHoverEnabled'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::subtreeHoverEnabled
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate19subtreeHoverEnabled',
+    )
+
+  @activeFocusOnTab.GET
+  def _getActiveFocusOnTab(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::activeFocusOnTab'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::activeFocusOnTab
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate16activeFocusOnTab',
+    )
+
+  @implicitAntialiasing.GET
+  def _getImplicitAntialiasing(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::implicitAntialiasing'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::implicitAntialiasing
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate20implicitAntialiasing',
+    )
+
+  @antialiasingValid.GET
+  def _getAntialiasingValid(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::antialiasingValid'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::antialiasingValid
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate17antialiasingValid',
+    )
+
+  @isTabFence.GET
+  def _getIsTabFence(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::isTabFence'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::isTabFence
+    return self.uglySide.call('ritual_get_17QQuickItemPrivate10isTabFence')
+
+  @replayingPressEvent.GET
+  def _getReplayingPressEvent(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::replayingPressEvent'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::replayingPressEvent
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate19replayingPressEvent',
+    )
+
+  @touchEnabled.GET
+  def _getTouchEnabled(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::touchEnabled'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::touchEnabled
+    return self.uglySide.call('ritual_get_17QQuickItemPrivate12touchEnabled')
+
+  @hasCursorHandler.GET
+  def _getHasCursorHandler(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::hasCursorHandler'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::hasCursorHandler
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate16hasCursorHandler',
+    )
+
+  @maybeHasSubsceneDeliveryAgent.GET
+  def _getMaybeHasSubsceneDeliveryAgent(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QQuickItemPrivate::maybeHasSubsceneDeliveryAgent'.
+    """
+    #  reads the data member quint32
+    #      QQuickItemPrivate::maybeHasSubsceneDeliveryAgent
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate29maybeHasSubsceneDeliveryAgent',
+    )
+
+  @subtreeTransformChangedEnabled.GET
+  def _getSubtreeTransformChangedEnabled(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QQuickItemPrivate::subtreeTransformChangedEnabled'.
+    """
+    #  reads the data member quint32
+    #      QQuickItemPrivate::subtreeTransformChangedEnabled
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate30subtreeTransformChangedEnabled',
+    )
+
+  @inDestructor.GET
+  def _getInDestructor(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::inDestructor'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::inDestructor
+    return self.uglySide.call('ritual_get_17QQuickItemPrivate12inDestructor')
+
+  @focusReason.GET
+  def _getFocusReason(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::focusReason'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::focusReason
+    return self.uglySide.call('ritual_get_17QQuickItemPrivate11focusReason')
+
+  @focusPolicy.GET
+  def _getFocusPolicy(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::focusPolicy'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::focusPolicy
+    return self.uglySide.call('ritual_get_17QQuickItemPrivate11focusPolicy')
+
+  @eventHandlingChildrenWithinBounds.GET
+  def _getEventHandlingChildrenWithinBounds(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QQuickItemPrivate::eventHandlingChildrenWithinBounds'.
+    """
+    #  reads the data member quint32
+    #      QQuickItemPrivate::eventHandlingChildrenWithinBounds
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate33eventHandlingChildrenWithinBounds',
+    )
+
+  @eventHandlingChildrenWithinBoundsSet.GET
+  def _getEventHandlingChildrenWithinBoundsSet(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QQuickItemPrivate::eventHandlingChildrenWithinBoundsSet'.
+    """
+    #  reads the data member quint32
+    #      QQuickItemPrivate::eventHandlingChildrenWithinBoundsSet
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate36eventHandlingChildrenWithinBoundsS'
+        'et',
+    )
+
+  @customOverlay.GET
+  def _getCustomOverlay(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::customOverlay'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::customOverlay
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate13customOverlay',
+    )
+
+  @dirtyAttributes.GET
+  def _getDirtyAttributes(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuickItemPrivate::dirtyAttributes'.
+    """
+    #  reads the data member quint32 QQuickItemPrivate::dirtyAttributes
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate15dirtyAttributes',
+    )
+
+  @nextDirtyItem.GET
+  def _getNextDirtyItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem * QQuickItemPrivate::nextDirtyItem'.
+    """
+    #  reads the data member QQuickItem * QQuickItemPrivate::nextDirtyItem
+    address = self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate13nextDirtyItem',
+    )
+    return QQuickItem._cuteAt(address)
+
+  @window.GET
+  def _getWindow(self) -> Optional[QQuickWindow]:
+    """
+    Reads Qt's data member 'QQuickWindow * QQuickItemPrivate::window'.
+    """
+    #  reads the data member QQuickWindow * QQuickItemPrivate::window
+    address = self.uglySide.call('ritual_get_17QQuickItemPrivate6window')
+    from . import QQuickWindow
+    return QQuickWindow._cuteAt(address)
+
+  @windowRefCount.GET
+  def _getWindowRefCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickItemPrivate::windowRefCount'.
+    """
+    #  reads the data member int QQuickItemPrivate::windowRefCount
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate14windowRefCount',
+    )
+
+  @parentItem.GET
+  def _getParentItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem * QQuickItemPrivate::parentItem'.
+    """
+    #  reads the data member QQuickItem * QQuickItemPrivate::parentItem
+    address = self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate10parentItem',
+    )
+    return QQuickItem._cuteAt(address)
+
+  @childItems.GET
+  def _getChildItems(self) -> QList[QQuickItem]:
+    """
+    Reads Qt's data member 'QList<QQuickItem *>
+    QQuickItemPrivate::childItems' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickItemPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickItem *>
+    #      QQuickItemPrivate::childItems
+    address = self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate10childItems',
+    )
+    return QList[QQuickItem]._cuteInside(address, self)
+
+  @implicitWidth.GET
+  def _getImplicitWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickItemPrivate::implicitWidth'.
+    """
+    #  reads the data member qreal QQuickItemPrivate::implicitWidth
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate13implicitWidth',
+    )
+
+  @implicitHeight.GET
+  def _getImplicitHeight(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickItemPrivate::implicitHeight'.
+    """
+    #  reads the data member qreal QQuickItemPrivate::implicitHeight
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate14implicitHeight',
+    )
+
+  @baselineOffset.GET
+  def _getBaselineOffset(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickItemPrivate::baselineOffset'.
+    """
+    #  reads the data member qreal QQuickItemPrivate::baselineOffset
+    return self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate14baselineOffset',
+    )
+
+  @transforms.GET
+  def _getTransforms(self) -> QList[QQuickTransform]:
+    """
+    Reads Qt's data member 'QList<QQuickTransform *>
+    QQuickItemPrivate::transforms' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickItemPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickTransform *>
+    #      QQuickItemPrivate::transforms
+    address = self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate10transforms',
+    )
+    from . import QQuickTransform
+    return QList[QQuickTransform]._cuteInside(address, self)
+
+  @itemNodeInstance.GET
+  def _getItemNodeInstance(self) -> Optional[QSGTransformNode]:
+    """
+    Reads Qt's data member 'QSGTransformNode *
+    QQuickItemPrivate::itemNodeInstance'.
+    """
+    #  reads the data member QSGTransformNode *
+    #      QQuickItemPrivate::itemNodeInstance
+    address = self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate16itemNodeInstance',
+    )
+    from . import QSGTransformNode
+    return QSGTransformNode._cuteAt(address)
+
+  @paintNode.GET
+  def _getPaintNode(self) -> Optional[QSGNode]:
+    """
+    Reads Qt's data member 'QSGNode * QQuickItemPrivate::paintNode'.
+    """
+    #  reads the data member QSGNode * QQuickItemPrivate::paintNode
+    address = self.uglySide.call('ritual_get_17QQuickItemPrivate9paintNode')
+    from . import QSGNode
+    return QSGNode._cuteAt(address)
+
+  @szPolicy.GET
+  def _getSzPolicy(self) -> QLayoutPolicy:
+    """
+    Reads Qt's data member 'QLayoutPolicy QQuickItemPrivate::szPolicy' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickItemPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QLayoutPolicy QQuickItemPrivate::szPolicy
+    address = self.uglySide.call('ritual_get_17QQuickItemPrivate8szPolicy')
+    from ..QtGui import QLayoutPolicy
+    return QLayoutPolicy._cuteInside(address, self)
 
   def state(self) -> str:
     """
@@ -1903,6 +3719,809 @@ class QQuickItemPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_anchors.SET
+  def _setAnchors(self, value: QQuickAnchors) -> None:
+    """
+    Writes Qt's data member 'QQuickAnchors * QQuickItemPrivate::_anchors'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickAnchors
+    if not isinstance(value, (QQuickAnchors, NoneType)):
+      raise TypeException('_anchors', value, QQuickAnchors, NoneType)
+    #  writes the data member QQuickAnchors * QQuickItemPrivate::_anchors
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate8_anchors', self._addressOf(value),
+    )
+
+  @changeListeners.SET
+  def _setChangeListeners(self, value: QList[ChangeListener]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickItemPrivate::ChangeListener>
+    QQuickItemPrivate::changeListeners'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickItemPrivate.ChangeListener](value)
+    if not isinstance(value, QList[QQuickItemPrivate.ChangeListener]):
+      raise TypeException(
+          'changeListeners', value, QList[QQuickItemPrivate.ChangeListener])
+    #  writes the data member QList<QQuickItemPrivate::ChangeListener>
+    #      QQuickItemPrivate::changeListeners
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate15changeListeners',
+        self._valueOf(value),
+    )
+
+  @_stateGroup.SET
+  def _setStateGroup(self, value: QQuickStateGroup) -> None:
+    """
+    Writes Qt's data member 'QQuickStateGroup *
+    QQuickItemPrivate::_stateGroup'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickStateGroup
+    if not isinstance(value, (QQuickStateGroup, NoneType)):
+      raise TypeException('_stateGroup', value, QQuickStateGroup, NoneType)
+    #  writes the data member QQuickStateGroup *
+    #      QQuickItemPrivate::_stateGroup
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate11_stateGroup',
+        self._addressOf(value),
+    )
+
+  @flags.SET
+  def _setFlags(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::flags'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('flags', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::flags
+    self.uglySide.call('ritual_set_17QQuickItemPrivate5flags', value)
+
+  @widthValidFlag.SET
+  def _setWidthValidFlag(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::widthValidFlag'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('widthValidFlag', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::widthValidFlag
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate14widthValidFlag', value,
+    )
+
+  @heightValidFlag.SET
+  def _setHeightValidFlag(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::heightValidFlag'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('heightValidFlag', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::heightValidFlag
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate15heightValidFlag', value,
+    )
+
+  @componentComplete.SET
+  def _setComponentComplete(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::componentComplete'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('componentComplete', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::componentComplete
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate17componentComplete', value,
+    )
+
+  @keepMouse.SET
+  def _setKeepMouse(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::keepMouse'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('keepMouse', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::keepMouse
+    self.uglySide.call('ritual_set_17QQuickItemPrivate9keepMouse', value)
+
+  @keepTouch.SET
+  def _setKeepTouch(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::keepTouch'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('keepTouch', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::keepTouch
+    self.uglySide.call('ritual_set_17QQuickItemPrivate9keepTouch', value)
+
+  @hoverEnabled.SET
+  def _setHoverEnabled(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::hoverEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hoverEnabled', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::hoverEnabled
+    self.uglySide.call('ritual_set_17QQuickItemPrivate12hoverEnabled', value)
+
+  @smooth.SET
+  def _setSmooth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::smooth'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('smooth', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::smooth
+    self.uglySide.call('ritual_set_17QQuickItemPrivate6smooth', value)
+
+  @antialiasing.SET
+  def _setAntialiasing(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::antialiasing'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('antialiasing', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::antialiasing
+    self.uglySide.call('ritual_set_17QQuickItemPrivate12antialiasing', value)
+
+  @focus.SET
+  def _setFocus(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::focus'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('focus', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::focus
+    self.uglySide.call('ritual_set_17QQuickItemPrivate5focus', value)
+
+  @activeFocus.SET
+  def _setActiveFocus(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::activeFocus'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('activeFocus', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::activeFocus
+    self.uglySide.call('ritual_set_17QQuickItemPrivate11activeFocus', value)
+
+  @notifiedFocus.SET
+  def _setNotifiedFocus(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::notifiedFocus'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('notifiedFocus', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::notifiedFocus
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate13notifiedFocus', value,
+    )
+
+  @notifiedActiveFocus.SET
+  def _setNotifiedActiveFocus(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::notifiedActiveFocus'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('notifiedActiveFocus', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::notifiedActiveFocus
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate19notifiedActiveFocus', value,
+    )
+
+  @filtersChildMouseEvents.SET
+  def _setFiltersChildMouseEvents(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QQuickItemPrivate::filtersChildMouseEvents'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('filtersChildMouseEvents', value, int)
+    #  writes the data member quint32
+    #      QQuickItemPrivate::filtersChildMouseEvents
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate23filtersChildMouseEvents', value,
+    )
+
+  @explicitVisible.SET
+  def _setExplicitVisible(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::explicitVisible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('explicitVisible', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::explicitVisible
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate15explicitVisible', value,
+    )
+
+  @effectiveVisible.SET
+  def _setEffectiveVisible(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::effectiveVisible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('effectiveVisible', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::effectiveVisible
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate16effectiveVisible', value,
+    )
+
+  @explicitEnable.SET
+  def _setExplicitEnable(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::explicitEnable'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('explicitEnable', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::explicitEnable
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate14explicitEnable', value,
+    )
+
+  @effectiveEnable.SET
+  def _setEffectiveEnable(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::effectiveEnable'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('effectiveEnable', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::effectiveEnable
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate15effectiveEnable', value,
+    )
+
+  @polishScheduled.SET
+  def _setPolishScheduled(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::polishScheduled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('polishScheduled', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::polishScheduled
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate15polishScheduled', value,
+    )
+
+  @inheritedLayoutMirror.SET
+  def _setInheritedLayoutMirror(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QQuickItemPrivate::inheritedLayoutMirror'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('inheritedLayoutMirror', value, int)
+    #  writes the data member quint32
+    #      QQuickItemPrivate::inheritedLayoutMirror
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate21inheritedLayoutMirror', value,
+    )
+
+  @effectiveLayoutMirror.SET
+  def _setEffectiveLayoutMirror(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QQuickItemPrivate::effectiveLayoutMirror'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('effectiveLayoutMirror', value, int)
+    #  writes the data member quint32
+    #      QQuickItemPrivate::effectiveLayoutMirror
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate21effectiveLayoutMirror', value,
+    )
+
+  @isMirrorImplicit.SET
+  def _setIsMirrorImplicit(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::isMirrorImplicit'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('isMirrorImplicit', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::isMirrorImplicit
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate16isMirrorImplicit', value,
+    )
+
+  @inheritMirrorFromParent.SET
+  def _setInheritMirrorFromParent(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QQuickItemPrivate::inheritMirrorFromParent'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('inheritMirrorFromParent', value, int)
+    #  writes the data member quint32
+    #      QQuickItemPrivate::inheritMirrorFromParent
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate23inheritMirrorFromParent', value,
+    )
+
+  @inheritMirrorFromItem.SET
+  def _setInheritMirrorFromItem(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QQuickItemPrivate::inheritMirrorFromItem'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('inheritMirrorFromItem', value, int)
+    #  writes the data member quint32
+    #      QQuickItemPrivate::inheritMirrorFromItem
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate21inheritMirrorFromItem', value,
+    )
+
+  @isAccessible.SET
+  def _setIsAccessible(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::isAccessible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('isAccessible', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::isAccessible
+    self.uglySide.call('ritual_set_17QQuickItemPrivate12isAccessible', value)
+
+  @culled.SET
+  def _setCulled(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::culled'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('culled', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::culled
+    self.uglySide.call('ritual_set_17QQuickItemPrivate6culled', value)
+
+  @hasCursor.SET
+  def _setHasCursor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::hasCursor'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hasCursor', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::hasCursor
+    self.uglySide.call('ritual_set_17QQuickItemPrivate9hasCursor', value)
+
+  @subtreeCursorEnabled.SET
+  def _setSubtreeCursorEnabled(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QQuickItemPrivate::subtreeCursorEnabled'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('subtreeCursorEnabled', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::subtreeCursorEnabled
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate20subtreeCursorEnabled', value,
+    )
+
+  @subtreeHoverEnabled.SET
+  def _setSubtreeHoverEnabled(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::subtreeHoverEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('subtreeHoverEnabled', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::subtreeHoverEnabled
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate19subtreeHoverEnabled', value,
+    )
+
+  @activeFocusOnTab.SET
+  def _setActiveFocusOnTab(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::activeFocusOnTab'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('activeFocusOnTab', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::activeFocusOnTab
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate16activeFocusOnTab', value,
+    )
+
+  @implicitAntialiasing.SET
+  def _setImplicitAntialiasing(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QQuickItemPrivate::implicitAntialiasing'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('implicitAntialiasing', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::implicitAntialiasing
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate20implicitAntialiasing', value,
+    )
+
+  @antialiasingValid.SET
+  def _setAntialiasingValid(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::antialiasingValid'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('antialiasingValid', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::antialiasingValid
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate17antialiasingValid', value,
+    )
+
+  @isTabFence.SET
+  def _setIsTabFence(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::isTabFence'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('isTabFence', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::isTabFence
+    self.uglySide.call('ritual_set_17QQuickItemPrivate10isTabFence', value)
+
+  @replayingPressEvent.SET
+  def _setReplayingPressEvent(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::replayingPressEvent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('replayingPressEvent', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::replayingPressEvent
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate19replayingPressEvent', value,
+    )
+
+  @touchEnabled.SET
+  def _setTouchEnabled(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::touchEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('touchEnabled', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::touchEnabled
+    self.uglySide.call('ritual_set_17QQuickItemPrivate12touchEnabled', value)
+
+  @hasCursorHandler.SET
+  def _setHasCursorHandler(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::hasCursorHandler'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hasCursorHandler', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::hasCursorHandler
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate16hasCursorHandler', value,
+    )
+
+  @maybeHasSubsceneDeliveryAgent.SET
+  def _setMaybeHasSubsceneDeliveryAgent(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QQuickItemPrivate::maybeHasSubsceneDeliveryAgent'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maybeHasSubsceneDeliveryAgent', value, int)
+    #  writes the data member quint32
+    #      QQuickItemPrivate::maybeHasSubsceneDeliveryAgent
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate29maybeHasSubsceneDeliveryAgent',
+        value,
+    )
+
+  @subtreeTransformChangedEnabled.SET
+  def _setSubtreeTransformChangedEnabled(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QQuickItemPrivate::subtreeTransformChangedEnabled'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('subtreeTransformChangedEnabled', value, int)
+    #  writes the data member quint32
+    #      QQuickItemPrivate::subtreeTransformChangedEnabled
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate30subtreeTransformChangedEnabled',
+        value,
+    )
+
+  @inDestructor.SET
+  def _setInDestructor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::inDestructor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('inDestructor', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::inDestructor
+    self.uglySide.call('ritual_set_17QQuickItemPrivate12inDestructor', value)
+
+  @focusReason.SET
+  def _setFocusReason(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::focusReason'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('focusReason', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::focusReason
+    self.uglySide.call('ritual_set_17QQuickItemPrivate11focusReason', value)
+
+  @focusPolicy.SET
+  def _setFocusPolicy(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::focusPolicy'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('focusPolicy', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::focusPolicy
+    self.uglySide.call('ritual_set_17QQuickItemPrivate11focusPolicy', value)
+
+  @eventHandlingChildrenWithinBounds.SET
+  def _setEventHandlingChildrenWithinBounds(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QQuickItemPrivate::eventHandlingChildrenWithinBounds'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('eventHandlingChildrenWithinBounds', value, int)
+    #  writes the data member quint32
+    #      QQuickItemPrivate::eventHandlingChildrenWithinBounds
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate33eventHandlingChildrenWithinBounds',
+        value,
+    )
+
+  @eventHandlingChildrenWithinBoundsSet.SET
+  def _setEventHandlingChildrenWithinBoundsSet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QQuickItemPrivate::eventHandlingChildrenWithinBoundsSet'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('eventHandlingChildrenWithinBoundsSet', value, int)
+    #  writes the data member quint32
+    #      QQuickItemPrivate::eventHandlingChildrenWithinBoundsSet
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate36eventHandlingChildrenWithinBoundsS'
+        'et',
+        value,
+    )
+
+  @customOverlay.SET
+  def _setCustomOverlay(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::customOverlay'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('customOverlay', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::customOverlay
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate13customOverlay', value,
+    )
+
+  @dirtyAttributes.SET
+  def _setDirtyAttributes(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuickItemPrivate::dirtyAttributes'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('dirtyAttributes', value, int)
+    #  writes the data member quint32 QQuickItemPrivate::dirtyAttributes
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate15dirtyAttributes', value,
+    )
+
+  @nextDirtyItem.SET
+  def _setNextDirtyItem(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem * QQuickItemPrivate::nextDirtyItem'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('nextDirtyItem', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem * QQuickItemPrivate::nextDirtyItem
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate13nextDirtyItem',
+        self._addressOf(value),
+    )
+
+  @window.SET
+  def _setWindow(self, value: QQuickWindow) -> None:
+    """
+    Writes Qt's data member 'QQuickWindow * QQuickItemPrivate::window'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickWindow
+    if not isinstance(value, (QQuickWindow, NoneType)):
+      raise TypeException('window', value, QQuickWindow, NoneType)
+    #  writes the data member QQuickWindow * QQuickItemPrivate::window
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate6window', self._addressOf(value),
+    )
+
+  @windowRefCount.SET
+  def _setWindowRefCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickItemPrivate::windowRefCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('windowRefCount', value, int)
+    #  writes the data member int QQuickItemPrivate::windowRefCount
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate14windowRefCount', value,
+    )
+
+  @parentItem.SET
+  def _setParentItem(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem * QQuickItemPrivate::parentItem'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('parentItem', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem * QQuickItemPrivate::parentItem
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate10parentItem', self._addressOf(value),
+    )
+
+  @childItems.SET
+  def _setChildItems(self, value: QList[QQuickItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickItem *>
+    QQuickItemPrivate::childItems'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickItem](value)
+    if not isinstance(value, QList[QQuickItem]):
+      raise TypeException('childItems', value, QList[QQuickItem])
+    #  writes the data member QList<QQuickItem *>
+    #      QQuickItemPrivate::childItems
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate10childItems', self._valueOf(value),
+    )
+
+  @implicitWidth.SET
+  def _setImplicitWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickItemPrivate::implicitWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('implicitWidth', value, int, float)
+    #  writes the data member qreal QQuickItemPrivate::implicitWidth
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate13implicitWidth', value,
+    )
+
+  @implicitHeight.SET
+  def _setImplicitHeight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickItemPrivate::implicitHeight'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('implicitHeight', value, int, float)
+    #  writes the data member qreal QQuickItemPrivate::implicitHeight
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate14implicitHeight', value,
+    )
+
+  @baselineOffset.SET
+  def _setBaselineOffset(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickItemPrivate::baselineOffset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('baselineOffset', value, int, float)
+    #  writes the data member qreal QQuickItemPrivate::baselineOffset
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate14baselineOffset', value,
+    )
+
+  @transforms.SET
+  def _setTransforms(self, value: QList[QQuickTransform]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickTransform *>
+    QQuickItemPrivate::transforms'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickTransform
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickTransform](value)
+    if not isinstance(value, QList[QQuickTransform]):
+      raise TypeException('transforms', value, QList[QQuickTransform])
+    #  writes the data member QList<QQuickTransform *>
+    #      QQuickItemPrivate::transforms
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate10transforms', self._valueOf(value),
+    )
+
+  @itemNodeInstance.SET
+  def _setItemNodeInstance(self, value: QSGTransformNode) -> None:
+    """
+    Writes Qt's data member 'QSGTransformNode *
+    QQuickItemPrivate::itemNodeInstance'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSGTransformNode
+    if not isinstance(value, (QSGTransformNode, NoneType)):
+      raise TypeException(
+          'itemNodeInstance', value, QSGTransformNode, NoneType)
+    #  writes the data member QSGTransformNode *
+    #      QQuickItemPrivate::itemNodeInstance
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate16itemNodeInstance',
+        self._addressOf(value, 'QSGTransformNode'),
+    )
+
+  @paintNode.SET
+  def _setPaintNode(self, value: QSGNode) -> None:
+    """
+    Writes Qt's data member 'QSGNode * QQuickItemPrivate::paintNode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSGNode
+    if not isinstance(value, (QSGNode, NoneType)):
+      raise TypeException('paintNode', value, QSGNode, NoneType)
+    #  writes the data member QSGNode * QQuickItemPrivate::paintNode
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate9paintNode',
+        self._addressOf(value, 'QSGNode'),
+    )
+
+  @szPolicy.SET
+  def _setSzPolicy(self, value: QLayoutPolicy) -> None:
+    """
+    Writes Qt's data member 'QLayoutPolicy QQuickItemPrivate::szPolicy'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QLayoutPolicy
+    if not isinstance(value, QLayoutPolicy):
+      raise TypeException('szPolicy', value, QLayoutPolicy)
+    #  writes the data member QLayoutPolicy QQuickItemPrivate::szPolicy
+    self.uglySide.call(
+        'ritual_set_17QQuickItemPrivate8szPolicy', self._valueOf(value),
+    )
 
   @overload(str)
   def setState(self, state: str) -> None:

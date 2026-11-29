@@ -12,6 +12,12 @@
       "address", "address"
     ],
     "ritual_ZN32QGraphicsDropShadowEffectPrivateC1Ev": ["address"],
-    "ritual_ZN32QGraphicsDropShadowEffectPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN32QGraphicsDropShadowEffectPrivateD1Ev": ["nothing", "address"],
+    "ritual_get_32QGraphicsDropShadowEffectPrivate6filter": [
+      "address", "address"
+    ],
+    "ritual_set_32QGraphicsDropShadowEffectPrivate6filter": [
+      "nothing", "address", "address"
+    ]
   }
 }

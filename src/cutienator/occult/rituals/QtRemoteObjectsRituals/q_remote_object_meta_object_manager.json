@@ -12,6 +12,15 @@
     ],
     "ritual_ZN30QRemoteObjectMetaObjectManager17addFromMetaObjectEPK11QMetaObject": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN30QRemoteObjectMetaObjectManagerC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_30QRemoteObjectMetaObjectManager12dynamicTypes": [
+      "address", "address"
+    ],
+    "ritual_set_30QRemoteObjectMetaObjectManager12dynamicTypes": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -26,3 +26,43 @@ void ritual_ZN25QOpenGLProgramBinaryCache11ProgramDescD1Ev(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+#include <QtCore/qlist.h>
+
+//  QOpenGLProgramBinaryCache::ProgramDesc::ProgramDesc()
+extern "C" Q_DECL_EXPORT
+QOpenGLProgramBinaryCache::ProgramDesc *ritual_ZN25QOpenGLProgramBinaryCache11ProgramDescC1Ev() {
+  return new QOpenGLProgramBinaryCache::ProgramDesc();
+}
+
+//  QOpenGLProgramBinaryCache::ProgramDesc::ProgramDesc(const
+//      QOpenGLProgramBinaryCache::ProgramDesc &other)
+extern "C" Q_DECL_EXPORT
+QOpenGLProgramBinaryCache::ProgramDesc *ritual_ZN25QOpenGLProgramBinaryCache11ProgramDescC1ERKS0_(
+    const QOpenGLProgramBinaryCache::ProgramDesc *other) {
+  return new QOpenGLProgramBinaryCache::ProgramDesc(*other);
+}
+
+//  reads the data member QList<ShaderDesc>
+//      QOpenGLProgramBinaryCache::ProgramDesc::shaders
+extern "C" Q_DECL_EXPORT
+QList<QOpenGLProgramBinaryCache::ShaderDesc> *ritual_get_25QOpenGLProgramBinaryCache11ProgramDesc7shaders(
+    QOpenGLProgramBinaryCache::ProgramDesc *self) {
+  return &self->shaders;
+}
+
+//  writes the data member QList<ShaderDesc>
+//      QOpenGLProgramBinaryCache::ProgramDesc::shaders
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QOpenGLProgramBinaryCache11ProgramDesc7shaders(
+    QOpenGLProgramBinaryCache::ProgramDesc *self,
+    const QList<QOpenGLProgramBinaryCache::ShaderDesc> *value) {
+  self->shaders = *value;
+}
+
+#endif  // QT_CONFIG(opengl)

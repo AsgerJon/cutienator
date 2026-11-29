@@ -335,3 +335,144 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QSGCurveFillNode__QList_quint32(QList<quint32> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QList<quint32> QSGCurveFillNode::m_uncookedIndexes
+extern "C" Q_DECL_EXPORT
+QList<unsigned int> *ritual_get_16QSGCurveFillNode17m_uncookedIndexes(
+    QSGCurveFillNode *self) {
+  return &self->m_uncookedIndexes;
+}
+
+//  writes the data member QList<quint32> QSGCurveFillNode::m_uncookedIndexes
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGCurveFillNode17m_uncookedIndexes(
+    QSGCurveFillNode *self,
+    const QList<unsigned int> *value) {
+  self->m_uncookedIndexes = *value;
+}
+
+//  reads the data member QSGGradientCache::GradientDesc
+//      QSGCurveFillNode::m_fillGradient
+extern "C" Q_DECL_EXPORT
+QSGGradientCache::GradientDesc *ritual_get_16QSGCurveFillNode14m_fillGradient(
+    QSGCurveFillNode *self) {
+  return &self->m_fillGradient;
+}
+
+//  writes the data member QSGGradientCache::GradientDesc
+//      QSGCurveFillNode::m_fillGradient
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGCurveFillNode14m_fillGradient(
+    QSGCurveFillNode *self,
+    const QSGGradientCache::GradientDesc *value) {
+  self->m_fillGradient = *value;
+}
+
+//  reads the data member QSGTextureProvider *
+//      QSGCurveFillNode::m_textureProvider
+extern "C" Q_DECL_EXPORT
+QSGTextureProvider *ritual_get_16QSGCurveFillNode17m_textureProvider(
+    QSGCurveFillNode *self) {
+  return self->m_textureProvider;
+}
+
+//  writes the data member QSGTextureProvider *
+//      QSGCurveFillNode::m_textureProvider
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGCurveFillNode17m_textureProvider(
+    QSGCurveFillNode *self,
+    QSGTextureProvider *value) {
+  self->m_textureProvider = value;
+}
+
+//  reads the data member QVector2D QSGCurveFillNode::m_boundsSize
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_get_16QSGCurveFillNode12m_boundsSize(
+    QSGCurveFillNode *self) {
+  return &self->m_boundsSize;
+}
+
+//  writes the data member QVector2D QSGCurveFillNode::m_boundsSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGCurveFillNode12m_boundsSize(
+    QSGCurveFillNode *self,
+    const QVector2D *value) {
+  self->m_boundsSize = *value;
+}
+
+//  reads the data member QSGTransform QSGCurveFillNode::m_fillTransform
+extern "C" Q_DECL_EXPORT
+QSGTransform *ritual_get_16QSGCurveFillNode15m_fillTransform(
+    QSGCurveFillNode *self) {
+  return &self->m_fillTransform;
+}
+
+//  writes the data member QSGTransform QSGCurveFillNode::m_fillTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGCurveFillNode15m_fillTransform(
+    QSGCurveFillNode *self,
+    const QSGTransform *value) {
+  self->m_fillTransform = *value;
+}
+
+//  reads the data member QColor QSGCurveFillNode::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_16QSGCurveFillNode7m_color(QSGCurveFillNode *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QSGCurveFillNode::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGCurveFillNode7m_color(
+    QSGCurveFillNode *self,
+    const QColor *value) {
+  self->m_color = *value;
+}
+
+//  reads the data member QGradient::Type QSGCurveFillNode::m_gradientType
+extern "C" Q_DECL_EXPORT
+QGradient::Type ritual_get_16QSGCurveFillNode14m_gradientType(
+    QSGCurveFillNode *self) {
+  return self->m_gradientType;
+}
+
+//  writes the data member QGradient::Type QSGCurveFillNode::m_gradientType
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGCurveFillNode14m_gradientType(
+    QSGCurveFillNode *self,
+    QGradient::Type value) {
+  self->m_gradientType = value;
+}
+
+//  reads the data member float QSGCurveFillNode::m_debug
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QSGCurveFillNode7m_debug(QSGCurveFillNode *self) {
+  return self->m_debug;
+}
+
+//  writes the data member float QSGCurveFillNode::m_debug
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGCurveFillNode7m_debug(
+    QSGCurveFillNode *self,
+    float value) {
+  self->m_debug = value;
+}
+
+//  reads the data member bool QSGCurveFillNode::m_useStandardDerivatives
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QSGCurveFillNode24m_useStandardDerivatives(
+    QSGCurveFillNode *self) {
+  return self->m_useStandardDerivatives;
+}
+
+//  writes the data member bool QSGCurveFillNode::m_useStandardDerivatives
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGCurveFillNode24m_useStandardDerivatives(
+    QSGCurveFillNode *self,
+    bool value) {
+  self->m_useStandardDerivatives = value;
+}

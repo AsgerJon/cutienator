@@ -11,6 +11,40 @@
     "ritual_ZN29QCanMessageDescriptionPrivate3getERK22QCanMessageDescription": [
       "address", "address"
     ],
-    "ritual_ZN29QCanMessageDescriptionPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN29QCanMessageDescriptionPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN29QCanMessageDescriptionPrivateC1Ev": ["address"],
+    "ritual_ZN29QCanMessageDescriptionPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_29QCanMessageDescriptionPrivate4name": ["text", "address"],
+    "ritual_set_29QCanMessageDescriptionPrivate4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_29QCanMessageDescriptionPrivate11transmitter": [
+      "text", "address"
+    ],
+    "ritual_set_29QCanMessageDescriptionPrivate11transmitter": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_29QCanMessageDescriptionPrivate7comment": ["text", "address"],
+    "ritual_set_29QCanMessageDescriptionPrivate7comment": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_29QCanMessageDescriptionPrivate2id": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_29QCanMessageDescriptionPrivate2id": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_29QCanMessageDescriptionPrivate4size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_29QCanMessageDescriptionPrivate4size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_29QCanMessageDescriptionPrivate14messageSignals": [
+      "address", "address"
+    ],
+    "ritual_set_29QCanMessageDescriptionPrivate14messageSignals": [
+      "nothing", "address", "address"
+    ]
   }
 }

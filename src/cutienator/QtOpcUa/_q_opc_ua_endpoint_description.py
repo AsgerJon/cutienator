@@ -486,6 +486,18 @@ class QOpcUaEndpointDescription(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaEndpointDescription:
+    """
+    Gives a new QOpcUaEndpointDescription made by Qt's copy constructor: a
+    C++ QOpcUaEndpointDescription of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QOpcUaEndpointDescription(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaEndpointDescription:
+    """As '__copy__': C++ copies a QOpcUaEndpointDescription whole."""
+    return QOpcUaEndpointDescription(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaEndpointDescription) -> bool:
     """

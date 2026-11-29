@@ -120,6 +120,8 @@
     ],
     "ritual_own_ZNK16QCalendarBackend21standaloneWeekDayNameERK7QLocaleiNS0_10FormatTypeE": [
       "text", "address", "address", "int", "int"
-    ]
+    ],
+    "ritual_get_16QCalendarBackend4m_id": ["address", "address"],
+    "ritual_set_16QCalendarBackend4m_id": ["nothing", "address", "address"]
   }
 }

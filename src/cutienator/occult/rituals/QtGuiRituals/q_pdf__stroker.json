@@ -7,6 +7,16 @@
   "sigils": {
     "ritual_ZN4QPdf7Stroker6setPenERK4QPen6QFlagsIN8QPainter10RenderHintEE": [
       "nothing", "address", "address", "int"
-    ]
+    ],
+    "ritual_get_4QPdf7Stroker6stream": ["address", "address"],
+    "ritual_set_4QPdf7Stroker6stream": ["nothing", "address", "address"],
+    "ritual_get_4QPdf7Stroker5first": ["bool", "address"],
+    "ritual_set_4QPdf7Stroker5first": ["nothing", "address", "bool"],
+    "ritual_get_4QPdf7Stroker6matrix": ["address", "address"],
+    "ritual_set_4QPdf7Stroker6matrix": ["nothing", "address", "address"],
+    "ritual_get_4QPdf7Stroker11cosmeticPen": ["bool", "address"],
+    "ritual_set_4QPdf7Stroker11cosmeticPen": ["nothing", "address", "bool"],
+    "ritual_get_4QPdf7Stroker7stroker": ["address", "address"],
+    "ritual_set_4QPdf7Stroker7stroker": ["nothing", "address", "address"]
   }
 }

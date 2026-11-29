@@ -237,3 +237,21 @@ extern "C" Q_DECL_EXPORT
 bool ritual_own_ZNK11QHoverEvent13isUpdateEventEv(const QHoverEvent *self) {
   return self->QHoverEvent::isUpdateEvent();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPointF QHoverEvent::m_oldPos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_11QHoverEvent8m_oldPos(QHoverEvent *self) {
+  return &self->m_oldPos;
+}
+
+//  writes the data member QPointF QHoverEvent::m_oldPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QHoverEvent8m_oldPos(
+    QHoverEvent *self,
+    const QPointF *value) {
+  self->m_oldPos = *value;
+}

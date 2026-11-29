@@ -108,3 +108,73 @@ bool ritual_take_QNetworkAccessCache_CacheableObject(
     void *call) {
   return static_cast<CuteQNetworkAccessCache_CacheableObject *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QByteArray
+//      QNetworkAccessCache::CacheableObject::key
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_19QNetworkAccessCache15CacheableObject3key(
+    QNetworkAccessCache::CacheableObject *self) {
+  return &self->key;
+}
+
+//  writes the data member QByteArray
+//      QNetworkAccessCache::CacheableObject::key
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QNetworkAccessCache15CacheableObject3key(
+    QNetworkAccessCache::CacheableObject *self,
+    const QByteArray *value) {
+  self->key = *value;
+}
+
+//  reads the data member bool QNetworkAccessCache::CacheableObject::expires
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QNetworkAccessCache15CacheableObject7expires(
+    QNetworkAccessCache::CacheableObject *self) {
+  return self->expires;
+}
+
+//  writes the data member bool QNetworkAccessCache::CacheableObject::expires
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QNetworkAccessCache15CacheableObject7expires(
+    QNetworkAccessCache::CacheableObject *self,
+    bool value) {
+  self->expires = value;
+}
+
+//  reads the data member bool
+//      QNetworkAccessCache::CacheableObject::shareable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QNetworkAccessCache15CacheableObject9shareable(
+    QNetworkAccessCache::CacheableObject *self) {
+  return self->shareable;
+}
+
+//  writes the data member bool
+//      QNetworkAccessCache::CacheableObject::shareable
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QNetworkAccessCache15CacheableObject9shareable(
+    QNetworkAccessCache::CacheableObject *self,
+    bool value) {
+  self->shareable = value;
+}
+
+//  reads the data member qint64
+//      QNetworkAccessCache::CacheableObject::expiryTimeoutSeconds
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_19QNetworkAccessCache15CacheableObject20expiryTimeoutSeconds(
+    QNetworkAccessCache::CacheableObject *self) {
+  return self->expiryTimeoutSeconds;
+}
+
+//  writes the data member qint64
+//      QNetworkAccessCache::CacheableObject::expiryTimeoutSeconds
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QNetworkAccessCache15CacheableObject20expiryTimeoutSeconds(
+    QNetworkAccessCache::CacheableObject *self,
+    qint64 value) {
+  self->expiryTimeoutSeconds = value;
+}

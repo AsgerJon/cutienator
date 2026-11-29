@@ -55,3 +55,21 @@ void ritual_ZN9Qt3DInput21QuickInputNodeFactoryD1Ev(
     Qt3DInput::QuickInputNodeFactory *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DInput::QuickInputNodeFactory::QuickInputNodeFactory()
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QuickInputNodeFactory *ritual_ZN9Qt3DInput21QuickInputNodeFactoryC1Ev() {
+  return new Qt3DInput::QuickInputNodeFactory();
+}
+
+//  Qt3DInput::QuickInputNodeFactory::QuickInputNodeFactory(const
+//      Qt3DInput::QuickInputNodeFactory &other)
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QuickInputNodeFactory *ritual_ZN9Qt3DInput21QuickInputNodeFactoryC1ERKS0_(
+    const Qt3DInput::QuickInputNodeFactory *other) {
+  return new Qt3DInput::QuickInputNodeFactory(*other);
+}

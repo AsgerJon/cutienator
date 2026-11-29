@@ -14,10 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
 from . import QQmlDataBlob, QQmlNotifyingBlob, QQmlPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -42,7 +47,9 @@ class QQmlScriptBlob(QQmlNotifyingBlob):
   Every function of Qt's QQmlScriptBlob that has a ritual and that Python can
   call so far, 4 names in all: 'dataReceived', 'initializeFromCachedUnit',
   'done', 'stringAt'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQmlScriptBlob that Python can read are attributes, 2 in all: 'm_scripts',
+  'm_isModule'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -106,9 +113,10 @@ class QQmlScriptBlob(QQmlNotifyingBlob):
     What exists
     -----------
 
-    No function of Qt's QQmlScriptBlob::ScriptReference yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QQmlScriptBlob::ScriptReference yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlScriptBlob::ScriptReference that Python can read are attributes, 3 in
+    all: 'location', 'qualifier', 'nameSpace'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -154,6 +162,15 @@ class QQmlScriptBlob(QQmlNotifyingBlob):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlScriptBlob::ScriptReference, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    location = Field()
+    qualifier = Field()
+    nameSpace = Field()
 
     #  Virtual Variables
 
@@ -161,9 +178,95 @@ class QQmlScriptBlob(QQmlNotifyingBlob):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @location.GET
+    def _getLocation(self) -> QV4.CompiledData.Location:
+      """
+      Reads Qt's data member 'QV4::CompiledData::Location
+      QQmlScriptBlob::ScriptReference::location' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQmlScriptBlob::ScriptReference. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QV4::CompiledData::Location
+      #      QQmlScriptBlob::ScriptReference::location
+      address = self.uglySide.call(
+          'ritual_get_14QQmlScriptBlob15ScriptReference8location',
+      )
+      return QV4.CompiledData.Location._cuteInside(address, self)
+
+    @qualifier.GET
+    def _getQualifier(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QQmlScriptBlob::ScriptReference::qualifier'.
+      """
+      #  reads the data member QString
+      #      QQmlScriptBlob::ScriptReference::qualifier
+      return self.uglySide.call(
+          'ritual_get_14QQmlScriptBlob15ScriptReference9qualifier',
+      )
+
+    @nameSpace.GET
+    def _getNameSpace(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QQmlScriptBlob::ScriptReference::nameSpace'.
+      """
+      #  reads the data member QString
+      #      QQmlScriptBlob::ScriptReference::nameSpace
+      return self.uglySide.call(
+          'ritual_get_14QQmlScriptBlob15ScriptReference9nameSpace',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @location.SET
+    def _setLocation(self, value: QV4.CompiledData.Location) -> None:
+      """
+      Writes Qt's data member 'QV4::CompiledData::Location
+      QQmlScriptBlob::ScriptReference::location'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QV4.CompiledData.Location):
+        raise TypeException('location', value, QV4.CompiledData.Location)
+      #  writes the data member QV4::CompiledData::Location
+      #      QQmlScriptBlob::ScriptReference::location
+      self.uglySide.call(
+          'ritual_set_14QQmlScriptBlob15ScriptReference8location',
+          self._valueOf(value),
+      )
+
+    @qualifier.SET
+    def _setQualifier(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QQmlScriptBlob::ScriptReference::qualifier'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('qualifier', value, str)
+      #  writes the data member QString
+      #      QQmlScriptBlob::ScriptReference::qualifier
+      self.uglySide.call(
+          'ritual_set_14QQmlScriptBlob15ScriptReference9qualifier', value,
+      )
+
+    @nameSpace.SET
+    def _setNameSpace(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QQmlScriptBlob::ScriptReference::nameSpace'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('nameSpace', value, str)
+      #  writes the data member QString
+      #      QQmlScriptBlob::ScriptReference::nameSpace
+      self.uglySide.call(
+          'ritual_set_14QQmlScriptBlob15ScriptReference9nameSpace', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -173,9 +276,63 @@ class QQmlScriptBlob(QQmlNotifyingBlob):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ScriptReference:
+      """
+      Gives a new QQmlScriptBlob::ScriptReference made by Qt's copy
+      constructor: a C++ QQmlScriptBlob::ScriptReference of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQmlScriptBlob.ScriptReference(self)
+
+    def __deepcopy__(self, memo: dict) -> ScriptReference:
+      """As '__copy__': C++ copies a QQmlScriptBlob::ScriptReference whole."""
+      return QQmlScriptBlob.ScriptReference(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlScriptBlob::ScriptReference::ScriptReference()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlscriptblob-scriptreference.html
+      """
+      #  QQmlScriptBlob::ScriptReference::ScriptReference()
+      self._noteCreation(
+          QQmlScriptBlob.ScriptReference, lambda: Rituals.call(
+              'ritual_ZN14QQmlScriptBlob15ScriptReferenceC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlScriptBlob.ScriptReference) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlScriptBlob::ScriptReference::ScriptReference(const
+      QQmlScriptBlob::ScriptReference &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlscriptblob-scriptreference.html
+
+      Parameters
+      ----------
+
+      other : QQmlScriptBlob.ScriptReference
+        Passed on as a value: Qt reads the C++
+        QQmlScriptBlob::ScriptReference, which stays Python's own.
+      """
+      #  QQmlScriptBlob::ScriptReference::ScriptReference(const
+      #      QQmlScriptBlob::ScriptReference &other)
+      self._noteCreation(
+          QQmlScriptBlob.ScriptReference, lambda: Rituals.call(
+              'ritual_ZN14QQmlScriptBlob15ScriptReferenceC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -196,6 +353,19 @@ class QQmlScriptBlob(QQmlNotifyingBlob):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQmlScriptBlob::ScriptReference>': the list of
+  #  QQmlScriptBlob::ScriptReference, which 'QList[ScriptReference]' gives.
+  #  It is made here, so that there is one as soon as there can be a
+  #  QQmlScriptBlob::ScriptReference.
+  QList.createKind(
+      ScriptReference, 'value',
+      make='ritual_list_make_QQmlScriptBlob__ScriptReference',
+      add='ritual_list_add_QQmlScriptBlob__ScriptReference',
+      size='ritual_list_size_QQmlScriptBlob__ScriptReference',
+      at='ritual_list_at_QQmlScriptBlob__ScriptReference',
+      drop='ritual_list_drop_QQmlScriptBlob__ScriptReference',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -219,12 +389,39 @@ class QQmlScriptBlob(QQmlNotifyingBlob):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlScriptBlob, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_scripts = Field()
+  m_isModule = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_scripts.GET
+  def _getM_scripts(self) -> QList[ScriptReference]:
+    """
+    Reads Qt's data member 'QList<QQmlScriptBlob::ScriptReference>
+    QQmlScriptBlob::m_scripts' in place: what it gives stands for the member
+    itself, and a change made through it changes this QQmlScriptBlob. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QList<ScriptReference> QQmlScriptBlob::m_scripts
+    address = self.uglySide.call('ritual_get_14QQmlScriptBlob9m_scripts')
+    return QList[QQmlScriptBlob.ScriptReference]._cuteInside(address, self)
+
+  @m_isModule.GET
+  def _getM_isModule(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlScriptBlob::m_isModule'.
+    """
+    #  reads the data member const bool QQmlScriptBlob::m_isModule
+    return self.uglySide.call('ritual_get_14QQmlScriptBlob10m_isModule')
 
   @overload(int)
   def stringAt(self, index: int) -> str:
@@ -254,6 +451,24 @@ class QQmlScriptBlob(QQmlNotifyingBlob):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_scripts.SET
+  def _setM_scripts(self, value: QList[ScriptReference]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlScriptBlob::ScriptReference>
+    QQmlScriptBlob::m_scripts'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlScriptBlob.ScriptReference](value)
+    if not isinstance(value, QList[QQmlScriptBlob.ScriptReference]):
+      raise TypeException(
+          'm_scripts', value, QList[QQmlScriptBlob.ScriptReference])
+    #  writes the data member QList<ScriptReference>
+    #      QQmlScriptBlob::m_scripts
+    self.uglySide.call(
+        'ritual_set_14QQmlScriptBlob9m_scripts', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

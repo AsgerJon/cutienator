@@ -94,3 +94,22 @@ QImage::Format ritual_own_ZNK26QPlatformPlaceholderScreen6formatEv(
     const QPlatformPlaceholderScreen *self) {
   return self->QPlatformPlaceholderScreen::format();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QPlatformPlaceholderScreen::m_virtualSibling
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QPlatformPlaceholderScreen16m_virtualSibling(
+    QPlatformPlaceholderScreen *self) {
+  return self->m_virtualSibling;
+}
+
+//  writes the data member bool QPlatformPlaceholderScreen::m_virtualSibling
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QPlatformPlaceholderScreen16m_virtualSibling(
+    QPlatformPlaceholderScreen *self,
+    bool value) {
+  self->m_virtualSibling = value;
+}

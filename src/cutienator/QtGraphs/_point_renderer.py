@@ -15,11 +15,16 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
-from ..QtCore import Qt
+from ..occult import Rituals
+from ..QtCore import Qt, QList
 from ..QtQuick import QQuickItem
+from ..QtCanvasPainter import QCanvasPainter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -33,6 +38,7 @@ else:
   #  see 'WAIT'.
   AxisRenderer = WAIT['AxisRenderer']
   QAbstractSeries = WAIT['QtGraphs:QAbstractSeries']
+  QCanvasPainter = WAIT['QCanvasPainter']
   QEventPoint = WAIT['QEventPoint']
   QHoverEvent = WAIT['QHoverEvent']
   QXYSeries = WAIT['QtGraphs:QXYSeries']
@@ -54,14 +60,20 @@ class PointRenderer(QQuickItem):
   -----------
 
   Every function of Qt's PointRenderer that has a ritual and that Python can
-  call so far, 16 names in all: 'metaObject', 'resetShapePathCount',
-  'synchronizeData', 'updateSeries', 'seriesAboutToBeRemoved',
-  'handleHoverMove', 'reverseRenderCoordinates', 'defaultSize',
-  'calculateRenderCoordinates', 'hidePointDelegates', 'onSingleTapped',
-  'onDoubleTapped', 'onPressedChanged', 'adjustPressedPointIndexForRemoval',
-  'adjustPressedPointIndexForInsertion', 'forgetPressedPoint'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  call so far, 17 names in all: 'metaObject', 'resetShapePathCount',
+  'paintSnapshot', 'synchronizeData', 'updateSeries',
+  'seriesAboutToBeRemoved', 'handleHoverMove', 'reverseRenderCoordinates',
+  'defaultSize', 'calculateRenderCoordinates', 'hidePointDelegates',
+  'onSingleTapped', 'onDoubleTapped', 'onPressedChanged',
+  'adjustPressedPointIndexForRemoval', 'adjustPressedPointIndexForInsertion',
+  'forgetPressedPoint'. None can be made from Python: one comes out of a
+  function of another class that gives one back. The data members of Qt's
+  PointRenderer that Python can read are attributes, 13 in all:
+  'm_pointPaintSnapshot', 'm_tempMarker', 'm_graph',
+  'm_currentShapePathIndex', 'm_previousDelta', 'm_pressedPointIndex',
+  'm_maxVertical', 'm_maxHorizontal', 'm_verticalOffset',
+  'm_horizontalOffset', 'm_areaWidth', 'm_areaHeight', 'm_tapHandler'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,11 +84,6 @@ class PointRenderer(QQuickItem):
     **a2)': one of Qt's own inner workings.
   - Qt's 'PointRenderer::~PointRenderer()': the destructor: Python never
     removes a C++ PointRenderer.
-  - Qt's 'void PointRenderer::paintSnapshot(const PaintSnapshot &snapshot,
-    QCanvasPainter *p)': names 'PointRenderer::PaintSnapshot', which has no
-    cute class yet.
-  - Qt's 'QList<PointPaintData> PointRenderer::paintSnapshot() const': gives
-    a type Python has no way to take yet.
   - Qt's 'void PointRenderer::afterUpdate(QList<QAbstractSeries *>
     &cleanupSeries)': names 'QList<QAbstractSeries *>', which has no cute
     class yet.
@@ -85,6 +92,8 @@ class PointRenderer(QQuickItem):
   - Qt's 'void PointRenderer::destroyGroupMarkers(PointGroup *group,
     qsizetype keepCount)': names 'PointRenderer::PointGroup', which has no
     cute class yet.
+  - Qt's 'reads the data member PointGroup * PointRenderer::m_pressedGroup':
+    gives 'PointRenderer::PointGroup', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -109,10 +118,9 @@ class PointRenderer(QQuickItem):
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's PointRenderer that has no cute function yet,
     '__init__', 'afterPolish', 'afterUpdate', 'destroyGroupMarkers',
-    'getSeriesStyle', 'handlePolish', 'paintSnapshot', 'updateLegendData',
-    'updateLineSeries', 'updatePointDelegate', 'updateScatterSeries',
-    'updateSplineSeries', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'getSeriesStyle', 'handlePolish', 'updateLegendData', 'updateLineSeries',
+    'updatePointDelegate', 'updateScatterSeries', 'updateSplineSeries', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside PointRenderer, each a class in here as in
@@ -131,9 +139,11 @@ class PointRenderer(QQuickItem):
     What exists
     -----------
 
-    No function of Qt's PointRenderer::PointPaintData yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's PointRenderer::PointPaintData yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    PointRenderer::PointPaintData that Python can read are attributes, 4 in
+    all: 'painterPath', 'strokeColor', 'lineWidth', 'lineCap'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -178,6 +188,16 @@ class PointRenderer(QQuickItem):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's PointRenderer::PointPaintData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    painterPath = Field()
+    strokeColor = Field()
+    lineWidth = Field()
+    lineCap = Field()
 
     #  Virtual Variables
 
@@ -185,9 +205,130 @@ class PointRenderer(QQuickItem):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @painterPath.GET
+    def _getPainterPath(self) -> QPainterPath:
+      """
+      Reads Qt's data member 'QPainterPath
+      PointRenderer::PointPaintData::painterPath' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      PointRenderer::PointPaintData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QPainterPath
+      #      PointRenderer::PointPaintData::painterPath
+      address = self.uglySide.call(
+          'ritual_get_13PointRenderer14PointPaintData11painterPath',
+      )
+      from ..QtGui import QPainterPath
+      return QPainterPath._cuteInside(address, self)
+
+    @strokeColor.GET
+    def _getStrokeColor(self) -> QColor:
+      """
+      Reads Qt's data member 'QColor
+      PointRenderer::PointPaintData::strokeColor' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      PointRenderer::PointPaintData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QColor
+      #      PointRenderer::PointPaintData::strokeColor
+      address = self.uglySide.call(
+          'ritual_get_13PointRenderer14PointPaintData11strokeColor',
+      )
+      from ..QtGui import QColor
+      return QColor._cuteInside(address, self)
+
+    @lineWidth.GET
+    def _getLineWidth(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      PointRenderer::PointPaintData::lineWidth'.
+      """
+      #  reads the data member qreal PointRenderer::PointPaintData::lineWidth
+      return self.uglySide.call(
+          'ritual_get_13PointRenderer14PointPaintData9lineWidth',
+      )
+
+    @lineCap.GET
+    def _getLineCap(self) -> QCanvasPainter.LineCap:
+      """
+      Reads Qt's data member 'QCanvasPainter::LineCap
+      PointRenderer::PointPaintData::lineCap'.
+      """
+      #  reads the data member QCanvasPainter::LineCap
+      #      PointRenderer::PointPaintData::lineCap
+      return QCanvasPainter.LineCap(self.uglySide.call(
+          'ritual_get_13PointRenderer14PointPaintData7lineCap',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @painterPath.SET
+    def _setPainterPath(self, value: QPainterPath) -> None:
+      """
+      Writes Qt's data member 'QPainterPath
+      PointRenderer::PointPaintData::painterPath'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QPainterPath
+      if not isinstance(value, QPainterPath):
+        raise TypeException('painterPath', value, QPainterPath)
+      #  writes the data member QPainterPath
+      #      PointRenderer::PointPaintData::painterPath
+      self.uglySide.call(
+          'ritual_set_13PointRenderer14PointPaintData11painterPath',
+          self._valueOf(value),
+      )
+
+    @strokeColor.SET
+    def _setStrokeColor(self, value: QColor) -> None:
+      """
+      Writes Qt's data member 'QColor
+      PointRenderer::PointPaintData::strokeColor'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QColor
+      if not isinstance(value, QColor):
+        raise TypeException('strokeColor', value, QColor)
+      #  writes the data member QColor
+      #      PointRenderer::PointPaintData::strokeColor
+      self.uglySide.call(
+          'ritual_set_13PointRenderer14PointPaintData11strokeColor',
+          self._valueOf(value),
+      )
+
+    @lineWidth.SET
+    def _setLineWidth(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      PointRenderer::PointPaintData::lineWidth'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('lineWidth', value, int, float)
+      #  writes the data member qreal
+      #      PointRenderer::PointPaintData::lineWidth
+      self.uglySide.call(
+          'ritual_set_13PointRenderer14PointPaintData9lineWidth', value,
+      )
+
+    @lineCap.SET
+    def _setLineCap(self, value: QCanvasPainter.LineCap) -> None:
+      """
+      Writes Qt's data member 'QCanvasPainter::LineCap
+      PointRenderer::PointPaintData::lineCap'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QCanvasPainter.LineCap):
+        raise TypeException('lineCap', value, QCanvasPainter.LineCap)
+      #  writes the data member QCanvasPainter::LineCap
+      #      PointRenderer::PointPaintData::lineCap
+      self.uglySide.call(
+          'ritual_set_13PointRenderer14PointPaintData7lineCap', value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -197,9 +338,61 @@ class PointRenderer(QQuickItem):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> PointPaintData:
+      """
+      Gives a new PointRenderer::PointPaintData made by Qt's copy
+      constructor: a C++ PointRenderer::PointPaintData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return PointRenderer.PointPaintData(self)
+
+    def __deepcopy__(self, memo: dict) -> PointPaintData:
+      """As '__copy__': C++ copies a PointRenderer::PointPaintData whole."""
+      return PointRenderer.PointPaintData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'PointRenderer::PointPaintData::PointPaintData()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/pointrenderer-pointpaintdata.html#PointPaintData
+      """
+      #  PointRenderer::PointPaintData::PointPaintData()
+      self._noteCreation(PointRenderer.PointPaintData, lambda: Rituals.call(
+          'ritual_ZN13PointRenderer14PointPaintDataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: PointRenderer.PointPaintData) -> None:
+      """
+      Notes what was given, for Qt's
+      'PointRenderer::PointPaintData::PointPaintData(const
+      PointRenderer::PointPaintData &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/pointrenderer-pointpaintdata.html#PointPaintData
+
+      Parameters
+      ----------
+
+      other : PointRenderer.PointPaintData
+        Passed on as a value: Qt reads the C++ PointRenderer::PointPaintData,
+        which stays Python's own.
+      """
+      #  PointRenderer::PointPaintData::PointPaintData(const
+      #      PointRenderer::PointPaintData &other)
+      self._noteCreation(PointRenderer.PointPaintData, lambda: Rituals.call(
+          'ritual_ZN13PointRenderer14PointPaintDataC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -221,9 +414,74 @@ class PointRenderer(QQuickItem):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<PointRenderer::PointPaintData>': the list of
+  #  PointRenderer::PointPaintData, which 'QList[PointPaintData]' gives. It
+  #  is made here, so that there is one as soon as there can be a
+  #  PointRenderer::PointPaintData.
+  QList.createKind(
+      PointPaintData, 'value',
+      make='ritual_list_make_PointRenderer__PointPaintData',
+      add='ritual_list_add_PointRenderer__PointPaintData',
+      size='ritual_list_size_PointRenderer__PointPaintData',
+      at='ritual_list_at_PointRenderer__PointPaintData',
+      drop='ritual_list_drop_PointRenderer__PointPaintData',
+  )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QList[PointPaintData], QCanvasPainter)
+  @overload(QList[PointPaintData], NoneType)
+  def paintSnapshot(
+      snapshot: QList[PointPaintData],
+      p: Optional[QCanvasPainter],
+  ) -> None:
+    """
+    Calls Qt's 'void PointRenderer::paintSnapshot(const PaintSnapshot
+    &snapshot, QCanvasPainter *p)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/pointrenderer.html#paintSnapshot
+
+    Parameters
+    ----------
+
+    snapshot : QList[PointPaintData]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    p : Optional[QCanvasPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void PointRenderer::paintSnapshot(const PaintSnapshot &snapshot,
+    #      QCanvasPainter *p)
+    Rituals.call(
+        'ritual_ZN13PointRenderer13paintSnapshotERK5QListINS_14PointPaintDa'
+        'taEEP14QCanvasPainter',
+        CuteMixin._valueOf(snapshot), CuteMixin._addressOf(p),
+    )
+
+  @overload()
+  def paintSnapshot(self) -> QList[PointPaintData]:
+    """
+    Calls Qt's 'QList<PointPaintData> PointRenderer::paintSnapshot() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/pointrenderer.html#paintSnapshot
+
+    Returns
+    -------
+
+    QList[PointPaintData]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<PointPaintData> PointRenderer::paintSnapshot() const
+    address = self.uglySide.call(
+        'ritual_ZNK13PointRenderer13paintSnapshotEv',
+    )
+    return QList[PointRenderer.PointPaintData]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -243,12 +501,160 @@ class PointRenderer(QQuickItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's PointRenderer, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_pointPaintSnapshot = Field()
+  m_tempMarker = Field()
+  m_graph = Field()
+  m_currentShapePathIndex = Field()
+  m_previousDelta = Field()
+  m_pressedPointIndex = Field()
+  m_maxVertical = Field()
+  m_maxHorizontal = Field()
+  m_verticalOffset = Field()
+  m_horizontalOffset = Field()
+  m_areaWidth = Field()
+  m_areaHeight = Field()
+  m_tapHandler = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pointPaintSnapshot.GET
+  def _getM_pointPaintSnapshot(self) -> QList[PointPaintData]:
+    """
+    Reads Qt's data member 'PointRenderer::PaintSnapshot
+    PointRenderer::m_pointPaintSnapshot' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    PointRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member PaintSnapshot
+    #      PointRenderer::m_pointPaintSnapshot
+    address = self.uglySide.call(
+        'ritual_get_13PointRenderer20m_pointPaintSnapshot',
+    )
+    return QList[PointRenderer.PointPaintData]._cuteInside(address, self)
+
+  @m_tempMarker.GET
+  def _getM_tempMarker(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent * PointRenderer::m_tempMarker'.
+    """
+    #  reads the data member QQmlComponent * PointRenderer::m_tempMarker
+    address = self.uglySide.call('ritual_get_13PointRenderer12m_tempMarker')
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @m_graph.GET
+  def _getM_graph(self) -> Optional[QGraphsView]:
+    """
+    Reads Qt's data member 'QGraphsView * PointRenderer::m_graph'.
+    """
+    #  reads the data member QGraphsView * PointRenderer::m_graph
+    address = self.uglySide.call('ritual_get_13PointRenderer7m_graph')
+    from . import QGraphsView
+    return QGraphsView._cuteAt(address)
+
+  @m_currentShapePathIndex.GET
+  def _getM_currentShapePathIndex(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype
+    PointRenderer::m_currentShapePathIndex'.
+    """
+    #  reads the data member qsizetype PointRenderer::m_currentShapePathIndex
+    return self.uglySide.call(
+        'ritual_get_13PointRenderer23m_currentShapePathIndex',
+    )
+
+  @m_previousDelta.GET
+  def _getM_previousDelta(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint PointRenderer::m_previousDelta' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this PointRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPoint PointRenderer::m_previousDelta
+    address = self.uglySide.call(
+        'ritual_get_13PointRenderer15m_previousDelta',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_pressedPointIndex.GET
+  def _getM_pressedPointIndex(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype PointRenderer::m_pressedPointIndex'.
+    """
+    #  reads the data member qsizetype PointRenderer::m_pressedPointIndex
+    return self.uglySide.call(
+        'ritual_get_13PointRenderer19m_pressedPointIndex',
+    )
+
+  @m_maxVertical.GET
+  def _getM_maxVertical(self) -> float:
+    """
+    Reads Qt's data member 'qreal PointRenderer::m_maxVertical'.
+    """
+    #  reads the data member qreal PointRenderer::m_maxVertical
+    return self.uglySide.call('ritual_get_13PointRenderer13m_maxVertical')
+
+  @m_maxHorizontal.GET
+  def _getM_maxHorizontal(self) -> float:
+    """
+    Reads Qt's data member 'qreal PointRenderer::m_maxHorizontal'.
+    """
+    #  reads the data member qreal PointRenderer::m_maxHorizontal
+    return self.uglySide.call('ritual_get_13PointRenderer15m_maxHorizontal')
+
+  @m_verticalOffset.GET
+  def _getM_verticalOffset(self) -> float:
+    """
+    Reads Qt's data member 'qreal PointRenderer::m_verticalOffset'.
+    """
+    #  reads the data member qreal PointRenderer::m_verticalOffset
+    return self.uglySide.call('ritual_get_13PointRenderer16m_verticalOffset')
+
+  @m_horizontalOffset.GET
+  def _getM_horizontalOffset(self) -> float:
+    """
+    Reads Qt's data member 'qreal PointRenderer::m_horizontalOffset'.
+    """
+    #  reads the data member qreal PointRenderer::m_horizontalOffset
+    return self.uglySide.call(
+        'ritual_get_13PointRenderer18m_horizontalOffset',
+    )
+
+  @m_areaWidth.GET
+  def _getM_areaWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal PointRenderer::m_areaWidth'.
+    """
+    #  reads the data member qreal PointRenderer::m_areaWidth
+    return self.uglySide.call('ritual_get_13PointRenderer11m_areaWidth')
+
+  @m_areaHeight.GET
+  def _getM_areaHeight(self) -> float:
+    """
+    Reads Qt's data member 'qreal PointRenderer::m_areaHeight'.
+    """
+    #  reads the data member qreal PointRenderer::m_areaHeight
+    return self.uglySide.call('ritual_get_13PointRenderer12m_areaHeight')
+
+  @m_tapHandler.GET
+  def _getM_tapHandler(self) -> Optional[QQuickTapHandler]:
+    """
+    Reads Qt's data member 'QQuickTapHandler * PointRenderer::m_tapHandler'.
+    """
+    #  reads the data member QQuickTapHandler * PointRenderer::m_tapHandler
+    address = self.uglySide.call('ritual_get_13PointRenderer12m_tapHandler')
+    from ..QtQuick import QQuickTapHandler
+    return QQuickTapHandler._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -271,6 +677,177 @@ class PointRenderer(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pointPaintSnapshot.SET
+  def _setM_pointPaintSnapshot(self, value: QList[PointPaintData]) -> None:
+    """
+    Writes Qt's data member 'PointRenderer::PaintSnapshot
+    PointRenderer::m_pointPaintSnapshot'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[PointRenderer.PointPaintData](value)
+    if not isinstance(value, QList[PointRenderer.PointPaintData]):
+      raise TypeException(
+          'm_pointPaintSnapshot', value, QList[PointRenderer.PointPaintData])
+    #  writes the data member PaintSnapshot
+    #      PointRenderer::m_pointPaintSnapshot
+    self.uglySide.call(
+        'ritual_set_13PointRenderer20m_pointPaintSnapshot',
+        self._valueOf(value),
+    )
+
+  @m_tempMarker.SET
+  def _setM_tempMarker(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent * PointRenderer::m_tempMarker'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException('m_tempMarker', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent * PointRenderer::m_tempMarker
+    self.uglySide.call(
+        'ritual_set_13PointRenderer12m_tempMarker', self._addressOf(value),
+    )
+
+  @m_graph.SET
+  def _setM_graph(self, value: QGraphsView) -> None:
+    """
+    Writes Qt's data member 'QGraphsView * PointRenderer::m_graph'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QGraphsView
+    if not isinstance(value, (QGraphsView, NoneType)):
+      raise TypeException('m_graph', value, QGraphsView, NoneType)
+    #  writes the data member QGraphsView * PointRenderer::m_graph
+    self.uglySide.call(
+        'ritual_set_13PointRenderer7m_graph', self._addressOf(value),
+    )
+
+  @m_currentShapePathIndex.SET
+  def _setM_currentShapePathIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype
+    PointRenderer::m_currentShapePathIndex'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currentShapePathIndex', value, int)
+    #  writes the data member qsizetype
+    #      PointRenderer::m_currentShapePathIndex
+    self.uglySide.call(
+        'ritual_set_13PointRenderer23m_currentShapePathIndex', value,
+    )
+
+  @m_previousDelta.SET
+  def _setM_previousDelta(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint PointRenderer::m_previousDelta'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_previousDelta', value, QPoint)
+    #  writes the data member QPoint PointRenderer::m_previousDelta
+    self.uglySide.call(
+        'ritual_set_13PointRenderer15m_previousDelta', self._valueOf(value),
+    )
+
+  @m_pressedPointIndex.SET
+  def _setM_pressedPointIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype PointRenderer::m_pressedPointIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_pressedPointIndex', value, int)
+    #  writes the data member qsizetype PointRenderer::m_pressedPointIndex
+    self.uglySide.call(
+        'ritual_set_13PointRenderer19m_pressedPointIndex', value,
+    )
+
+  @m_maxVertical.SET
+  def _setM_maxVertical(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal PointRenderer::m_maxVertical'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxVertical', value, int, float)
+    #  writes the data member qreal PointRenderer::m_maxVertical
+    self.uglySide.call('ritual_set_13PointRenderer13m_maxVertical', value)
+
+  @m_maxHorizontal.SET
+  def _setM_maxHorizontal(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal PointRenderer::m_maxHorizontal'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxHorizontal', value, int, float)
+    #  writes the data member qreal PointRenderer::m_maxHorizontal
+    self.uglySide.call('ritual_set_13PointRenderer15m_maxHorizontal', value)
+
+  @m_verticalOffset.SET
+  def _setM_verticalOffset(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal PointRenderer::m_verticalOffset'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_verticalOffset', value, int, float)
+    #  writes the data member qreal PointRenderer::m_verticalOffset
+    self.uglySide.call('ritual_set_13PointRenderer16m_verticalOffset', value)
+
+  @m_horizontalOffset.SET
+  def _setM_horizontalOffset(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal PointRenderer::m_horizontalOffset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_horizontalOffset', value, int, float)
+    #  writes the data member qreal PointRenderer::m_horizontalOffset
+    self.uglySide.call(
+        'ritual_set_13PointRenderer18m_horizontalOffset', value,
+    )
+
+  @m_areaWidth.SET
+  def _setM_areaWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal PointRenderer::m_areaWidth'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_areaWidth', value, int, float)
+    #  writes the data member qreal PointRenderer::m_areaWidth
+    self.uglySide.call('ritual_set_13PointRenderer11m_areaWidth', value)
+
+  @m_areaHeight.SET
+  def _setM_areaHeight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal PointRenderer::m_areaHeight'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_areaHeight', value, int, float)
+    #  writes the data member qreal PointRenderer::m_areaHeight
+    self.uglySide.call('ritual_set_13PointRenderer12m_areaHeight', value)
+
+  @m_tapHandler.SET
+  def _setM_tapHandler(self, value: QQuickTapHandler) -> None:
+    """
+    Writes Qt's data member 'QQuickTapHandler * PointRenderer::m_tapHandler'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickTapHandler
+    if not isinstance(value, (QQuickTapHandler, NoneType)):
+      raise TypeException('m_tapHandler', value, QQuickTapHandler, NoneType)
+    #  writes the data member QQuickTapHandler * PointRenderer::m_tapHandler
+    self.uglySide.call(
+        'ritual_set_13PointRenderer12m_tapHandler', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -839,23 +1416,6 @@ class PointRenderer(QQuickItem):
         "'PointRenderer::updateLegendData(QXYSeries*, QLegendData&)', which "
         "Qt's source does not mark for use from outside Qt and has no code "
         "for that could be taken.")
-
-  @staticmethod
-  def paintSnapshot(*__, **_) -> Never:
-    """
-    - Qt's 'void PointRenderer::paintSnapshot(const PaintSnapshot &snapshot,
-      QCanvasPainter *p)': names 'PointRenderer::PaintSnapshot', which has no
-      cute class yet.
-    - Qt's 'QList<PointPaintData> PointRenderer::paintSnapshot() const':
-      gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'PointRenderer.paintSnapshot' has no cute function yet. Qt's 'void "
-        "PointRenderer::paintSnapshot(const PaintSnapshot &snapshot, "
-        "QCanvasPainter *p)': names 'PointRenderer::PaintSnapshot', which "
-        "has no cute class yet. Qt's 'QList<PointPaintData> "
-        "PointRenderer::paintSnapshot() const': gives a type Python has no "
-        "way to take yet.")
 
   @staticmethod
   def updateLegendData(*__, **_) -> Never:

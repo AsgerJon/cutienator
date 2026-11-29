@@ -125,3 +125,32 @@ void ritual_drop_QQmlJSResourceFileMapper__QList_QQmlJSResourceFileMapper_Entry(
     QList<QQmlJSResourceFileMapper::Entry> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlJSResourceFileMapper::QQmlJSResourceFileMapper(const
+//      QQmlJSResourceFileMapper &other)
+extern "C" Q_DECL_EXPORT
+QQmlJSResourceFileMapper *ritual_ZN24QQmlJSResourceFileMapperC1ERKS_(
+    const QQmlJSResourceFileMapper *other) {
+  return new QQmlJSResourceFileMapper(*other);
+}
+
+//  reads the data member QList<Entry>
+//      QQmlJSResourceFileMapper::qrcPathToFileSystemPath
+extern "C" Q_DECL_EXPORT
+QList<QQmlJSResourceFileMapper::Entry> *ritual_get_24QQmlJSResourceFileMapper23qrcPathToFileSystemPath(
+    QQmlJSResourceFileMapper *self) {
+  return &self->qrcPathToFileSystemPath;
+}
+
+//  writes the data member QList<Entry>
+//      QQmlJSResourceFileMapper::qrcPathToFileSystemPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlJSResourceFileMapper23qrcPathToFileSystemPath(
+    QQmlJSResourceFileMapper *self,
+    const QList<QQmlJSResourceFileMapper::Entry> *value) {
+  self->qrcPathToFileSystemPath = *value;
+}

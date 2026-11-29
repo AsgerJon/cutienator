@@ -33,3 +33,48 @@ void ritual_ZN31QWebEngineGlobalSettingsPrivateD1Ev(
     QWebEngineGlobalSettingsPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWebEngineGlobalSettingsPrivate::QWebEngineGlobalSettingsPrivate(const
+//      QWebEngineGlobalSettingsPrivate &other)
+extern "C" Q_DECL_EXPORT
+QWebEngineGlobalSettingsPrivate *ritual_ZN31QWebEngineGlobalSettingsPrivateC1ERKS_(
+    const QWebEngineGlobalSettingsPrivate *other) {
+  return new QWebEngineGlobalSettingsPrivate(*other);
+}
+
+//  reads the data member QWebEngineGlobalSettings::SecureDnsMode
+//      QWebEngineGlobalSettingsPrivate::dnsMode
+extern "C" Q_DECL_EXPORT
+QWebEngineGlobalSettings::SecureDnsMode ritual_get_31QWebEngineGlobalSettingsPrivate7dnsMode(
+    QWebEngineGlobalSettingsPrivate *self) {
+  return self->dnsMode;
+}
+
+//  writes the data member QWebEngineGlobalSettings::SecureDnsMode
+//      QWebEngineGlobalSettingsPrivate::dnsMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QWebEngineGlobalSettingsPrivate7dnsMode(
+    QWebEngineGlobalSettingsPrivate *self,
+    QWebEngineGlobalSettings::SecureDnsMode value) {
+  self->dnsMode = value;
+}
+
+//  reads the data member const bool
+//      QWebEngineGlobalSettingsPrivate::insecureDnsClientEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QWebEngineGlobalSettingsPrivate24insecureDnsClientEnabled(
+    QWebEngineGlobalSettingsPrivate *self) {
+  return self->insecureDnsClientEnabled;
+}
+
+//  reads the data member const bool
+//      QWebEngineGlobalSettingsPrivate::additionalInsecureDnsTypesEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QWebEngineGlobalSettingsPrivate33additionalInsecureDnsTypesEnabled(
+    QWebEngineGlobalSettingsPrivate *self) {
+  return self->additionalInsecureDnsTypesEnabled;
+}

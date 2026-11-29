@@ -21,6 +21,10 @@
     "ritual_ZN17QSvgStructureNode18releaseDescendantsEv": [
       "nothing", "address"
     ],
-    "ritual_take_QSvgStructureNode": ["bool", "address", "chars", "address"]
+    "ritual_take_QSvgStructureNode": ["bool", "address", "chars", "address"],
+    "ritual_get_17QSvgStructureNode11m_recursing": ["bool", "address"],
+    "ritual_set_17QSvgStructureNode11m_recursing": [
+      "nothing", "address", "bool"
+    ]
   }
 }

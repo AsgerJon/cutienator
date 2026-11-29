@@ -236,3 +236,54 @@ void ritual_drop_QQmlContextPrivate__QList_QPointer_QObject(
     QList<QPointer<QObject>> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQmlContextData * QQmlContextPrivate::m_data
+extern "C" Q_DECL_EXPORT
+QQmlContextData *ritual_get_18QQmlContextPrivate6m_data(
+    QQmlContextPrivate *self) {
+  return self->m_data;
+}
+
+//  writes the data member QQmlContextData * QQmlContextPrivate::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlContextPrivate6m_data(
+    QQmlContextPrivate *self,
+    QQmlContextData *value) {
+  self->m_data = value;
+}
+
+//  reads the data member QList<QVariant>
+//      QQmlContextPrivate::m_propertyValues
+extern "C" Q_DECL_EXPORT
+QList<QVariant> *ritual_get_18QQmlContextPrivate16m_propertyValues(
+    QQmlContextPrivate *self) {
+  return &self->m_propertyValues;
+}
+
+//  writes the data member QList<QVariant>
+//      QQmlContextPrivate::m_propertyValues
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlContextPrivate16m_propertyValues(
+    QQmlContextPrivate *self,
+    const QList<QVariant> *value) {
+  self->m_propertyValues = *value;
+}
+
+//  reads the data member int QQmlContextPrivate::m_notifyIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQmlContextPrivate13m_notifyIndex(
+    QQmlContextPrivate *self) {
+  return self->m_notifyIndex;
+}
+
+//  writes the data member int QQmlContextPrivate::m_notifyIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlContextPrivate13m_notifyIndex(
+    QQmlContextPrivate *self,
+    int value) {
+  self->m_notifyIndex = value;
+}

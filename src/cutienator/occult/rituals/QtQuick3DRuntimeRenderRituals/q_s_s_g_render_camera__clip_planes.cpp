@@ -57,3 +57,15 @@ void ritual_ZN16QSSGRenderCamera10ClipPlanesD1Ev(
     QSSGRenderCamera::ClipPlanes *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGRenderCamera::ClipPlanes::ClipPlanes(const
+//      QSSGRenderCamera::ClipPlanes &other)
+extern "C" Q_DECL_EXPORT
+QSSGRenderCamera::ClipPlanes *ritual_ZN16QSSGRenderCamera10ClipPlanesC1ERKS0_(
+    const QSSGRenderCamera::ClipPlanes *other) {
+  return new QSSGRenderCamera::ClipPlanes(*other);
+}

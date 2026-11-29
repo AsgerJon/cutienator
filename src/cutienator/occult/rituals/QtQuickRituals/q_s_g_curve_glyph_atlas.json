@@ -16,6 +16,11 @@
     "ritual_ZNK18QSGCurveGlyphAtlas9addStrokeEP18QSGCurveStrokeNodejRK7QPointF": [
       "nothing", "address", "address", "unsigned int", "address"
     ],
-    "ritual_ZNK18QSGCurveGlyphAtlas8fontSizeEv": ["double", "address"]
+    "ritual_ZNK18QSGCurveGlyphAtlas8fontSizeEv": ["double", "address"],
+    "ritual_ZN18QSGCurveGlyphAtlasC1ERKS_": ["address", "address"],
+    "ritual_get_18QSGCurveGlyphAtlas6m_font": ["address", "address"],
+    "ritual_set_18QSGCurveGlyphAtlas6m_font": [
+      "nothing", "address", "address"
+    ]
   }
 }

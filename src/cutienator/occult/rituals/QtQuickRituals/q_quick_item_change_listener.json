@@ -126,6 +126,8 @@
     ],
     "ritual_own_ZN24QQuickItemChangeListener16removeSourceItemEP10QQuickItem": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN24QQuickItemChangeListenerC1Ev": ["address"],
+    "ritual_ZN24QQuickItemChangeListenerC1ERKS_": ["address", "address"]
   }
 }

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
@@ -51,7 +52,7 @@ class QQuickVector4DValueType(QVector4D):
   Python can call so far, 19 names in all: 'create', 'toString', 'x', 'y',
   'z', 'w', 'setX', 'setY', 'setZ', 'setW', 'dotProduct', 'times', 'plus',
   'minus', 'normalized', 'length', 'toVector2d', 'toVector3d', 'fuzzyEquals'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,7 +68,7 @@ class QQuickVector4DValueType(QVector4D):
   What has no ritual
   ------------------
 
-  3 of the 30 functions Qt declares: 3 not a gap.
+  3 of the 31 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -556,6 +557,18 @@ class QQuickVector4DValueType(QVector4D):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickVector4DValueType:
+    """
+    Gives a new QQuickVector4DValueType made by Qt's copy constructor: a C++
+    QQuickVector4DValueType of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQuickVector4DValueType(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickVector4DValueType:
+    """As '__copy__': C++ copies a QQuickVector4DValueType whole."""
+    return QQuickVector4DValueType(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -573,6 +586,29 @@ class QQuickVector4DValueType(QVector4D):
     #  QQuickVector4DValueType::QQuickVector4DValueType()
     self._noteCreation(QQuickVector4DValueType, lambda: Rituals.call(
         'ritual_ZN23QQuickVector4DValueTypeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickVector4DValueType) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickVector4DValueType::QQuickVector4DValueType(const
+    QQuickVector4DValueType &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickvector4dvaluetype.html
+
+    Parameters
+    ----------
+
+    other : QQuickVector4DValueType
+      Passed on as a value: Qt reads the C++ QQuickVector4DValueType, which
+      stays Python's own.
+    """
+    #  QQuickVector4DValueType::QQuickVector4DValueType(const
+    #      QQuickVector4DValueType &other)
+    self._noteCreation(QQuickVector4DValueType, lambda: Rituals.call(
+        'ritual_ZN23QQuickVector4DValueTypeC1ERKS_', self._valueOf(other),
     ))
 
   @overload(QVector4D)

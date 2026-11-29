@@ -14,6 +14,34 @@
     ],
     "ritual_ZN20QQmlComponentPrivate17AnnotatedQmlErrorD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN20QQmlComponentPrivate17AnnotatedQmlErrorC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_20QQmlComponentPrivate17AnnotatedQmlError5error": [
+      "address", "address"
+    ],
+    "ritual_set_20QQmlComponentPrivate17AnnotatedQmlError5error": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQmlComponentPrivate17AnnotatedQmlError11isTransient": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQmlComponentPrivate17AnnotatedQmlError11isTransient": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_list_make_QQmlComponentPrivate__AnnotatedQmlError": ["address"],
+    "ritual_list_add_QQmlComponentPrivate__AnnotatedQmlError": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQmlComponentPrivate__AnnotatedQmlError": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQmlComponentPrivate__AnnotatedQmlError": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQmlComponentPrivate__AnnotatedQmlError": [
+      "nothing", "address"
     ]
   }
 }

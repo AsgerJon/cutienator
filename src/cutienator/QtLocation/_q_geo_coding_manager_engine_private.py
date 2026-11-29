@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -30,7 +32,10 @@ class QGeoCodingManagerEnginePrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QGeoCodingManagerEnginePrivate yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QGeoCodingManagerEnginePrivate that Python can read are attributes, 3 in
+  all: 'managerName', 'locale', 'managerVersion'; see the section
+  'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -67,6 +72,14 @@ class QGeoCodingManagerEnginePrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoCodingManagerEnginePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  managerName = Field()
+  locale = Field()
+  managerVersion = Field()
 
   #  Virtual Variables
 
@@ -74,9 +87,93 @@ class QGeoCodingManagerEnginePrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @managerName.GET
+  def _getManagerName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QGeoCodingManagerEnginePrivate::managerName'.
+    """
+    #  reads the data member QString
+    #      QGeoCodingManagerEnginePrivate::managerName
+    return self.uglySide.call(
+        'ritual_get_30QGeoCodingManagerEnginePrivate11managerName',
+    )
+
+  @locale.GET
+  def _getLocale(self) -> QLocale:
+    """
+    Reads Qt's data member 'QLocale QGeoCodingManagerEnginePrivate::locale'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QGeoCodingManagerEnginePrivate. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QLocale QGeoCodingManagerEnginePrivate::locale
+    address = self.uglySide.call(
+        'ritual_get_30QGeoCodingManagerEnginePrivate6locale',
+    )
+    from ..QtCore import QLocale
+    return QLocale._cuteInside(address, self)
+
+  @managerVersion.GET
+  def _getManagerVersion(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QGeoCodingManagerEnginePrivate::managerVersion'.
+    """
+    #  reads the data member int
+    #      QGeoCodingManagerEnginePrivate::managerVersion
+    return self.uglySide.call(
+        'ritual_get_30QGeoCodingManagerEnginePrivate14managerVersion',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @managerName.SET
+  def _setManagerName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QGeoCodingManagerEnginePrivate::managerName'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('managerName', value, str)
+    #  writes the data member QString
+    #      QGeoCodingManagerEnginePrivate::managerName
+    self.uglySide.call(
+        'ritual_set_30QGeoCodingManagerEnginePrivate11managerName', value,
+    )
+
+  @locale.SET
+  def _setLocale(self, value: QLocale) -> None:
+    """
+    Writes Qt's data member 'QLocale QGeoCodingManagerEnginePrivate::locale'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QLocale
+    if not isinstance(value, QLocale):
+      raise TypeException('locale', value, QLocale)
+    #  writes the data member QLocale QGeoCodingManagerEnginePrivate::locale
+    self.uglySide.call(
+        'ritual_set_30QGeoCodingManagerEnginePrivate6locale',
+        self._valueOf(value),
+    )
+
+  @managerVersion.SET
+  def _setManagerVersion(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QGeoCodingManagerEnginePrivate::managerVersion'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('managerVersion', value, int)
+    #  writes the data member int
+    #      QGeoCodingManagerEnginePrivate::managerVersion
+    self.uglySide.call(
+        'ritual_set_30QGeoCodingManagerEnginePrivate14managerVersion', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

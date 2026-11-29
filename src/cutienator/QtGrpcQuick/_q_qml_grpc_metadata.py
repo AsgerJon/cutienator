@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -48,7 +50,9 @@ class QQmlGrpcMetadata(QObject):
 
   Every function of Qt's QQmlGrpcMetadata that has a ritual and that Python
   can call so far, 5 names in all: 'metaObject', 'tr', 'data', 'setData',
-  'dataChanged'. It can be made from Python, in 1 way; see '__init__'.
+  'dataChanged'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQmlGrpcMetadata that Python can read are attributes,
+  1 in all: 'm_variantdata'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -152,12 +156,33 @@ class QQmlGrpcMetadata(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlGrpcMetadata, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_variantdata = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_variantdata.GET
+  def _getM_variantdata(self) -> QMap[str, QVariant]:
+    """
+    Reads Qt's data member 'QVariantMap QQmlGrpcMetadata::m_variantdata' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlGrpcMetadata. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVariantMap QQmlGrpcMetadata::m_variantdata
+    address = self.uglySide.call(
+        'ritual_get_16QQmlGrpcMetadata13m_variantdata',
+    )
+    from ..QtCore import QVariant
+    return QMap[str, QVariant]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -199,6 +224,22 @@ class QQmlGrpcMetadata(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_variantdata.SET
+  def _setM_variantdata(self, value: QMap[str, QVariant]) -> None:
+    """
+    Writes Qt's data member 'QVariantMap QQmlGrpcMetadata::m_variantdata'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QMap[str, QVariant](value)
+    if not isinstance(value, QMap[str, QVariant]):
+      raise TypeException('m_variantdata', value, QMap[str, QVariant])
+    #  writes the data member QVariantMap QQmlGrpcMetadata::m_variantdata
+    self.uglySide.call(
+        'ritual_set_16QQmlGrpcMetadata13m_variantdata', self._valueOf(value),
+    )
 
   @overload(QMap[str, QVariant])
   def setData(self, data: QMap[str, QVariant]) -> None:

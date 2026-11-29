@@ -8,6 +8,17 @@
     "ritual_ZN28QWebEngineHistoryItemPrivateC1EPN15QtWebEngineCore24WebContentsAdapterClientEi": [
       "address", "address", "int"
     ],
-    "ritual_ZN28QWebEngineHistoryItemPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN28QWebEngineHistoryItemPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN28QWebEngineHistoryItemPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_28QWebEngineHistoryItemPrivate6client": [
+      "address", "address"
+    ],
+    "ritual_set_28QWebEngineHistoryItemPrivate6client": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QWebEngineHistoryItemPrivate5index": ["int", "address"],
+    "ritual_set_28QWebEngineHistoryItemPrivate5index": [
+      "nothing", "address", "int"
+    ]
   }
 }

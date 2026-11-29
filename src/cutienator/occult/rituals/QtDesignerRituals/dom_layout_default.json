@@ -32,6 +32,22 @@
     ],
     "ritual_ZN16DomLayoutDefault20clearAttributeMarginEv": [
       "nothing", "address"
+    ],
+    "ritual_get_16DomLayoutDefault14m_attr_spacing": ["int", "address"],
+    "ritual_set_16DomLayoutDefault14m_attr_spacing": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16DomLayoutDefault18m_has_attr_spacing": ["bool", "address"],
+    "ritual_set_16DomLayoutDefault18m_has_attr_spacing": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16DomLayoutDefault13m_attr_margin": ["int", "address"],
+    "ritual_set_16DomLayoutDefault13m_attr_margin": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16DomLayoutDefault17m_has_attr_margin": ["bool", "address"],
+    "ritual_set_16DomLayoutDefault17m_has_attr_margin": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -132,3 +132,35 @@ QFileOpenEvent *ritual_own_ZNK14QFileOpenEvent5cloneEv(
     const QFileOpenEvent *self) {
   return self->QFileOpenEvent::clone();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString QFileOpenEvent::m_file
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QFileOpenEvent6m_file(QFileOpenEvent *self) {
+  return new QString(self->m_file);
+}
+
+//  writes the data member QString QFileOpenEvent::m_file
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QFileOpenEvent6m_file(
+    QFileOpenEvent *self,
+    const QString *value) {
+  self->m_file = *value;
+}
+
+//  reads the data member QUrl QFileOpenEvent::m_url
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_14QFileOpenEvent5m_url(QFileOpenEvent *self) {
+  return &self->m_url;
+}
+
+//  writes the data member QUrl QFileOpenEvent::m_url
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QFileOpenEvent5m_url(
+    QFileOpenEvent *self,
+    const QUrl *value) {
+  self->m_url = *value;
+}

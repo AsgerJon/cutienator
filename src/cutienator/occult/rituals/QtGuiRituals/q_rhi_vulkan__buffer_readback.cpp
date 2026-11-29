@@ -22,3 +22,102 @@ void ritual_ZN10QRhiVulkan14BufferReadbackD1Ev(
 }
 
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(vulkan)
+
+//  QRhiVulkan::BufferReadback::BufferReadback()
+extern "C" Q_DECL_EXPORT
+QRhiVulkan::BufferReadback *ritual_ZN10QRhiVulkan14BufferReadbackC1Ev() {
+  return new QRhiVulkan::BufferReadback();
+}
+
+//  QRhiVulkan::BufferReadback::BufferReadback(const
+//      QRhiVulkan::BufferReadback &other)
+extern "C" Q_DECL_EXPORT
+QRhiVulkan::BufferReadback *ritual_ZN10QRhiVulkan14BufferReadbackC1ERKS0_(
+    const QRhiVulkan::BufferReadback *other) {
+  return new QRhiVulkan::BufferReadback(*other);
+}
+
+//  reads the data member int QRhiVulkan::BufferReadback::activeFrameSlot
+extern "C" Q_DECL_EXPORT
+int ritual_get_10QRhiVulkan14BufferReadback15activeFrameSlot(
+    QRhiVulkan::BufferReadback *self) {
+  return self->activeFrameSlot;
+}
+
+//  writes the data member int QRhiVulkan::BufferReadback::activeFrameSlot
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan14BufferReadback15activeFrameSlot(
+    QRhiVulkan::BufferReadback *self,
+    int value) {
+  self->activeFrameSlot = value;
+}
+
+//  reads the data member QRhiReadbackResult *
+//      QRhiVulkan::BufferReadback::result
+extern "C" Q_DECL_EXPORT
+QRhiReadbackResult *ritual_get_10QRhiVulkan14BufferReadback6result(
+    QRhiVulkan::BufferReadback *self) {
+  return self->result;
+}
+
+//  writes the data member QRhiReadbackResult *
+//      QRhiVulkan::BufferReadback::result
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan14BufferReadback6result(
+    QRhiVulkan::BufferReadback *self,
+    QRhiReadbackResult *value) {
+  self->result = value;
+}
+
+//  reads the data member quint32 QRhiVulkan::BufferReadback::byteSize
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_10QRhiVulkan14BufferReadback8byteSize(
+    QRhiVulkan::BufferReadback *self) {
+  return self->byteSize;
+}
+
+//  writes the data member quint32 QRhiVulkan::BufferReadback::byteSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan14BufferReadback8byteSize(
+    QRhiVulkan::BufferReadback *self,
+    quint32 value) {
+  self->byteSize = value;
+}
+
+//  reads the data member VkBuffer QRhiVulkan::BufferReadback::stagingBuf
+extern "C" Q_DECL_EXPORT
+VkBuffer ritual_get_10QRhiVulkan14BufferReadback10stagingBuf(
+    QRhiVulkan::BufferReadback *self) {
+  return self->stagingBuf;
+}
+
+//  writes the data member VkBuffer QRhiVulkan::BufferReadback::stagingBuf
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan14BufferReadback10stagingBuf(
+    QRhiVulkan::BufferReadback *self,
+    VkBuffer value) {
+  self->stagingBuf = value;
+}
+
+//  reads the data member QVkAlloc QRhiVulkan::BufferReadback::stagingAlloc
+extern "C" Q_DECL_EXPORT
+QVkAlloc ritual_get_10QRhiVulkan14BufferReadback12stagingAlloc(
+    QRhiVulkan::BufferReadback *self) {
+  return self->stagingAlloc;
+}
+
+//  writes the data member QVkAlloc QRhiVulkan::BufferReadback::stagingAlloc
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan14BufferReadback12stagingAlloc(
+    QRhiVulkan::BufferReadback *self,
+    QVkAlloc value) {
+  self->stagingAlloc = value;
+}
+
+#endif  // QT_CONFIG(vulkan)

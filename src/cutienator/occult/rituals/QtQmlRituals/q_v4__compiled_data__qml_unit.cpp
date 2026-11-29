@@ -29,3 +29,21 @@ void ritual_ZN3QV412CompiledData7QmlUnitD1Ev(
     QV4::CompiledData::QmlUnit *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::CompiledData::QmlUnit::QmlUnit()
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::QmlUnit *ritual_ZN3QV412CompiledData7QmlUnitC1Ev() {
+  return new QV4::CompiledData::QmlUnit();
+}
+
+//  QV4::CompiledData::QmlUnit::QmlUnit(const QV4::CompiledData::QmlUnit
+//      &other)
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::QmlUnit *ritual_ZN3QV412CompiledData7QmlUnitC1ERKS1_(
+    const QV4::CompiledData::QmlUnit *other) {
+  return new QV4::CompiledData::QmlUnit(*other);
+}

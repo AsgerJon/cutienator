@@ -12,3 +12,53 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN3QV419IdentifierHashEntryD1Ev(QV4::IdentifierHashEntry *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qv4propertykey_p.h>
+
+//  QV4::IdentifierHashEntry::IdentifierHashEntry()
+extern "C" Q_DECL_EXPORT
+QV4::IdentifierHashEntry *ritual_ZN3QV419IdentifierHashEntryC1Ev() {
+  return new QV4::IdentifierHashEntry();
+}
+
+//  QV4::IdentifierHashEntry::IdentifierHashEntry(const
+//      QV4::IdentifierHashEntry &other)
+extern "C" Q_DECL_EXPORT
+QV4::IdentifierHashEntry *ritual_ZN3QV419IdentifierHashEntryC1ERKS0_(
+    const QV4::IdentifierHashEntry *other) {
+  return new QV4::IdentifierHashEntry(*other);
+}
+
+//  reads the data member PropertyKey QV4::IdentifierHashEntry::identifier
+extern "C" Q_DECL_EXPORT
+QV4::PropertyKey *ritual_get_3QV419IdentifierHashEntry10identifier(
+    QV4::IdentifierHashEntry *self) {
+  return &self->identifier;
+}
+
+//  writes the data member PropertyKey QV4::IdentifierHashEntry::identifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV419IdentifierHashEntry10identifier(
+    QV4::IdentifierHashEntry *self,
+    const QV4::PropertyKey *value) {
+  self->identifier = *value;
+}
+
+//  reads the data member int QV4::IdentifierHashEntry::value
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV419IdentifierHashEntry5value(
+    QV4::IdentifierHashEntry *self) {
+  return self->value;
+}
+
+//  writes the data member int QV4::IdentifierHashEntry::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV419IdentifierHashEntry5value(
+    QV4::IdentifierHashEntry *self,
+    int value) {
+  self->value = value;
+}

@@ -81,3 +81,21 @@ bool ritual_take_QQmlParserStatus(
     void *call) {
   return static_cast<CuteQQmlParserStatus *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member quintptr QQmlParserStatus::d
+extern "C" Q_DECL_EXPORT
+quintptr ritual_get_16QQmlParserStatus1d(QQmlParserStatus *self) {
+  return self->d;
+}
+
+//  writes the data member quintptr QQmlParserStatus::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlParserStatus1d(
+    QQmlParserStatus *self,
+    quintptr value) {
+  self->d = value;
+}

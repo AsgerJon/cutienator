@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import Qt
@@ -66,7 +68,9 @@ class QEmulationPaintEngine(QPaintEngineEx):
   'compositionModeChanged', 'renderHintsChanged', 'transformChanged',
   'setState', 'beginNativePainting', 'endNativePainting', 'flags', 'state',
   'fillBGRect'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's
+  QEmulationPaintEngine that Python can read are attributes, 1 in all:
+  'real_engine'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -112,12 +116,31 @@ class QEmulationPaintEngine(QPaintEngineEx):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QEmulationPaintEngine, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  real_engine = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @real_engine.GET
+  def _getReal_engine(self) -> Optional[QPaintEngineEx]:
+    """
+    Reads Qt's data member 'QPaintEngineEx *
+    QEmulationPaintEngine::real_engine'.
+    """
+    #  reads the data member QPaintEngineEx *
+    #      QEmulationPaintEngine::real_engine
+    address = self.uglySide.call(
+        'ritual_get_21QEmulationPaintEngine11real_engine',
+    )
+    return QPaintEngineEx._cuteAt(address)
 
   def type(self) -> QPaintEngine.Type:
     """
@@ -193,6 +216,22 @@ class QEmulationPaintEngine(QPaintEngineEx):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @real_engine.SET
+  def _setReal_engine(self, value: QPaintEngineEx) -> None:
+    """
+    Writes Qt's data member 'QPaintEngineEx *
+    QEmulationPaintEngine::real_engine'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QPaintEngineEx, NoneType)):
+      raise TypeException('real_engine', value, QPaintEngineEx, NoneType)
+    #  writes the data member QPaintEngineEx *
+    #      QEmulationPaintEngine::real_engine
+    self.uglySide.call(
+        'ritual_set_21QEmulationPaintEngine11real_engine',
+        self._addressOf(value),
+    )
 
   @overload(QPainterState)
   @overload(NoneType)

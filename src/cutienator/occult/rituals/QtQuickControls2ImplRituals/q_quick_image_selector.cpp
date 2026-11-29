@@ -393,3 +393,138 @@ void ritual_own_ZN19QQuickImageSelector10classBeginEv(
     QQuickImageSelector *self) {
   static_cast<OwnQQuickImageSelector *>(self)->OwnQQuickImageSelector::classBegin();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQuickImageSelector::m_cache
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickImageSelector7m_cache(QQuickImageSelector *self) {
+  return self->m_cache;
+}
+
+//  writes the data member bool QQuickImageSelector::m_cache
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageSelector7m_cache(
+    QQuickImageSelector *self,
+    bool value) {
+  self->m_cache = value;
+}
+
+//  reads the data member bool QQuickImageSelector::m_complete
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickImageSelector10m_complete(
+    QQuickImageSelector *self) {
+  return self->m_complete;
+}
+
+//  writes the data member bool QQuickImageSelector::m_complete
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageSelector10m_complete(
+    QQuickImageSelector *self,
+    bool value) {
+  self->m_complete = value;
+}
+
+//  reads the data member QUrl QQuickImageSelector::m_source
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_19QQuickImageSelector8m_source(QQuickImageSelector *self) {
+  return &self->m_source;
+}
+
+//  writes the data member QUrl QQuickImageSelector::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageSelector8m_source(
+    QQuickImageSelector *self,
+    const QUrl *value) {
+  self->m_source = *value;
+}
+
+//  reads the data member QString QQuickImageSelector::m_path
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QQuickImageSelector6m_path(QQuickImageSelector *self) {
+  return new QString(self->m_path);
+}
+
+//  writes the data member QString QQuickImageSelector::m_path
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageSelector6m_path(
+    QQuickImageSelector *self,
+    const QString *value) {
+  self->m_path = *value;
+}
+
+//  reads the data member QString QQuickImageSelector::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QQuickImageSelector6m_name(QQuickImageSelector *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString QQuickImageSelector::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageSelector6m_name(
+    QQuickImageSelector *self,
+    const QString *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member QString QQuickImageSelector::m_separator
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QQuickImageSelector11m_separator(
+    QQuickImageSelector *self) {
+  return new QString(self->m_separator);
+}
+
+//  writes the data member QString QQuickImageSelector::m_separator
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageSelector11m_separator(
+    QQuickImageSelector *self,
+    const QString *value) {
+  self->m_separator = *value;
+}
+
+//  reads the data member QVariantList QQuickImageSelector::m_allStates
+extern "C" Q_DECL_EXPORT
+QList<QVariant> *ritual_get_19QQuickImageSelector11m_allStates(
+    QQuickImageSelector *self) {
+  return &self->m_allStates;
+}
+
+//  writes the data member QVariantList QQuickImageSelector::m_allStates
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageSelector11m_allStates(
+    QQuickImageSelector *self,
+    const QList<QVariant> *value) {
+  self->m_allStates = *value;
+}
+
+//  reads the data member QStringList QQuickImageSelector::m_activeStates
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_19QQuickImageSelector14m_activeStates(
+    QQuickImageSelector *self) {
+  return &self->m_activeStates;
+}
+
+//  writes the data member QStringList QQuickImageSelector::m_activeStates
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageSelector14m_activeStates(
+    QQuickImageSelector *self,
+    const QList<QString> *value) {
+  self->m_activeStates = *value;
+}
+
+//  reads the data member QQmlProperty QQuickImageSelector::m_property
+extern "C" Q_DECL_EXPORT
+QQmlProperty *ritual_get_19QQuickImageSelector10m_property(
+    QQuickImageSelector *self) {
+  return &self->m_property;
+}
+
+//  writes the data member QQmlProperty QQuickImageSelector::m_property
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageSelector10m_property(
+    QQuickImageSelector *self,
+    const QQmlProperty *value) {
+  self->m_property = *value;
+}

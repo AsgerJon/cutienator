@@ -56,6 +56,36 @@
     ],
     "ritual_own_ZN27QQuick3DQuadTextureProvider24markTrackedPropertyDirtyE13QMetaPropertyN30QQuick3DPropertyChangedTracker17DirtyPropertyHintE": [
       "nothing", "address", "address", "int"
+    ],
+    "ritual_get_27QQuick3DQuadTextureProvider16m_fragmentShader": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuick3DQuadTextureProvider16m_fragmentShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuick3DQuadTextureProvider20m_fragmentShaderCode": [
+      "text", "address"
+    ],
+    "ritual_set_27QQuick3DQuadTextureProvider20m_fragmentShaderCode": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_27QQuick3DQuadTextureProvider7m_width": ["int", "address"],
+    "ritual_set_27QQuick3DQuadTextureProvider7m_width": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuick3DQuadTextureProvider8m_height": ["int", "address"],
+    "ritual_set_27QQuick3DQuadTextureProvider8m_height": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuick3DQuadTextureProvider8m_format": ["int", "address"],
+    "ritual_set_27QQuick3DQuadTextureProvider8m_format": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuick3DQuadTextureProvider11m_dirtyFlag": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_27QQuick3DQuadTextureProvider11m_dirtyFlag": [
+      "nothing", "address", "unsigned char"
     ]
   }
 }

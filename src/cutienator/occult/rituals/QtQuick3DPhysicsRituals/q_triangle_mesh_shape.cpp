@@ -70,3 +70,13 @@ bool ritual_own_ZNK18QTriangleMeshShape13isStaticShapeEv(
     const QTriangleMeshShape *self) {
   return self->QTriangleMeshShape::isStaticShape();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTriangleMeshShape::QTriangleMeshShape()
+extern "C" Q_DECL_EXPORT
+QTriangleMeshShape *ritual_ZN18QTriangleMeshShapeC1Ev() {
+  return new QTriangleMeshShape();
+}

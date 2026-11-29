@@ -5,6 +5,16 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN15QGeoTileTextureD1Ev": ["nothing", "address"]
+    "ritual_ZN15QGeoTileTextureD1Ev": ["nothing", "address"],
+    "ritual_ZN15QGeoTileTextureC1Ev": ["address"],
+    "ritual_ZN15QGeoTileTextureC1ERKS_": ["address", "address"],
+    "ritual_get_15QGeoTileTexture4spec": ["address", "address"],
+    "ritual_set_15QGeoTileTexture4spec": ["nothing", "address", "address"],
+    "ritual_get_15QGeoTileTexture5image": ["address", "address"],
+    "ritual_set_15QGeoTileTexture5image": ["nothing", "address", "address"],
+    "ritual_get_15QGeoTileTexture12textureBound": ["bool", "address"],
+    "ritual_set_15QGeoTileTexture12textureBound": [
+      "nothing", "address", "bool"
+    ]
   }
 }

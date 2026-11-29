@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -54,7 +57,11 @@ class QHttpHeaderParser(CuteMixin, metaclass=MetaCute):
   'appendHeaderField', 'removeHeaderField', 'clearHeaders',
   'setMaxHeaderFieldSize', 'maxHeaderFieldSize', 'setMaxTotalHeaderSize',
   'maxTotalHeaderSize', 'setMaxHeaderFields', 'maxHeaderFields'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QHttpHeaderParser that Python can read are attributes, 8 in all: 'fields',
+  'reasonPhrase', 'statusCode', 'majorVersion', 'minorVersion',
+  'maxFieldSize', 'maxTotalSize', 'maxFieldCount'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,7 +72,7 @@ class QHttpHeaderParser(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 29 functions Qt declares: 1 not a gap.
+  1 of the 30 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -103,12 +110,96 @@ class QHttpHeaderParser(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHttpHeaderParser, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  fields = Field()
+  reasonPhrase = Field()
+  statusCode = Field()
+  majorVersion = Field()
+  minorVersion = Field()
+  maxFieldSize = Field()
+  maxTotalSize = Field()
+  maxFieldCount = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @fields.GET
+  def _getFields(self) -> QHttpHeaders:
+    """
+    Reads Qt's data member 'QHttpHeaders QHttpHeaderParser::fields' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QHttpHeaderParser. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QHttpHeaders QHttpHeaderParser::fields
+    address = self.uglySide.call('ritual_get_17QHttpHeaderParser6fields')
+    from . import QHttpHeaders
+    return QHttpHeaders._cuteInside(address, self)
+
+  @reasonPhrase.GET
+  def _getReasonPhrase(self) -> str:
+    """
+    Reads Qt's data member 'QString QHttpHeaderParser::reasonPhrase'.
+    """
+    #  reads the data member QString QHttpHeaderParser::reasonPhrase
+    return self.uglySide.call('ritual_get_17QHttpHeaderParser12reasonPhrase')
+
+  @statusCode.GET
+  def _getStatusCode(self) -> int:
+    """
+    Reads Qt's data member 'int QHttpHeaderParser::statusCode'.
+    """
+    #  reads the data member int QHttpHeaderParser::statusCode
+    return self.uglySide.call('ritual_get_17QHttpHeaderParser10statusCode')
+
+  @majorVersion.GET
+  def _getMajorVersion(self) -> int:
+    """
+    Reads Qt's data member 'int QHttpHeaderParser::majorVersion'.
+    """
+    #  reads the data member int QHttpHeaderParser::majorVersion
+    return self.uglySide.call('ritual_get_17QHttpHeaderParser12majorVersion')
+
+  @minorVersion.GET
+  def _getMinorVersion(self) -> int:
+    """
+    Reads Qt's data member 'int QHttpHeaderParser::minorVersion'.
+    """
+    #  reads the data member int QHttpHeaderParser::minorVersion
+    return self.uglySide.call('ritual_get_17QHttpHeaderParser12minorVersion')
+
+  @maxFieldSize.GET
+  def _getMaxFieldSize(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QHttpHeaderParser::maxFieldSize'.
+    """
+    #  reads the data member qsizetype QHttpHeaderParser::maxFieldSize
+    return self.uglySide.call('ritual_get_17QHttpHeaderParser12maxFieldSize')
+
+  @maxTotalSize.GET
+  def _getMaxTotalSize(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QHttpHeaderParser::maxTotalSize'.
+    """
+    #  reads the data member qsizetype QHttpHeaderParser::maxTotalSize
+    return self.uglySide.call('ritual_get_17QHttpHeaderParser12maxTotalSize')
+
+  @maxFieldCount.GET
+  def _getMaxFieldCount(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QHttpHeaderParser::maxFieldCount'.
+    """
+    #  reads the data member qsizetype QHttpHeaderParser::maxFieldCount
+    return self.uglySide.call(
+        'ritual_get_17QHttpHeaderParser13maxFieldCount',
+    )
 
   def headers(self) -> QHttpHeaders:
     """
@@ -341,6 +432,99 @@ class QHttpHeaderParser(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @fields.SET
+  def _setFields(self, value: QHttpHeaders) -> None:
+    """
+    Writes Qt's data member 'QHttpHeaders QHttpHeaderParser::fields'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QHttpHeaders
+    if not isinstance(value, QHttpHeaders):
+      raise TypeException('fields', value, QHttpHeaders)
+    #  writes the data member QHttpHeaders QHttpHeaderParser::fields
+    self.uglySide.call(
+        'ritual_set_17QHttpHeaderParser6fields', self._valueOf(value),
+    )
+
+  @reasonPhrase.SET
+  def _setReasonPhrase(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QHttpHeaderParser::reasonPhrase'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('reasonPhrase', value, str)
+    #  writes the data member QString QHttpHeaderParser::reasonPhrase
+    self.uglySide.call('ritual_set_17QHttpHeaderParser12reasonPhrase', value)
+
+  @statusCode.SET
+  def _setStatusCode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHttpHeaderParser::statusCode'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('statusCode', value, int)
+    #  writes the data member int QHttpHeaderParser::statusCode
+    self.uglySide.call('ritual_set_17QHttpHeaderParser10statusCode', value)
+
+  @majorVersion.SET
+  def _setMajorVersion(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHttpHeaderParser::majorVersion'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('majorVersion', value, int)
+    #  writes the data member int QHttpHeaderParser::majorVersion
+    self.uglySide.call('ritual_set_17QHttpHeaderParser12majorVersion', value)
+
+  @minorVersion.SET
+  def _setMinorVersion(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHttpHeaderParser::minorVersion'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('minorVersion', value, int)
+    #  writes the data member int QHttpHeaderParser::minorVersion
+    self.uglySide.call('ritual_set_17QHttpHeaderParser12minorVersion', value)
+
+  @maxFieldSize.SET
+  def _setMaxFieldSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QHttpHeaderParser::maxFieldSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maxFieldSize', value, int)
+    #  writes the data member qsizetype QHttpHeaderParser::maxFieldSize
+    self.uglySide.call('ritual_set_17QHttpHeaderParser12maxFieldSize', value)
+
+  @maxTotalSize.SET
+  def _setMaxTotalSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QHttpHeaderParser::maxTotalSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maxTotalSize', value, int)
+    #  writes the data member qsizetype QHttpHeaderParser::maxTotalSize
+    self.uglySide.call('ritual_set_17QHttpHeaderParser12maxTotalSize', value)
+
+  @maxFieldCount.SET
+  def _setMaxFieldCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QHttpHeaderParser::maxFieldCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maxFieldCount', value, int)
+    #  writes the data member qsizetype QHttpHeaderParser::maxFieldCount
+    self.uglySide.call(
+        'ritual_set_17QHttpHeaderParser13maxFieldCount', value,
+    )
+
   @overload(int)
   def setStatusCode(self, code: int) -> None:
     """
@@ -510,6 +694,18 @@ class QHttpHeaderParser(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QHttpHeaderParser:
+    """
+    Gives a new QHttpHeaderParser made by Qt's copy constructor: a C++
+    QHttpHeaderParser of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QHttpHeaderParser(self)
+
+  def __deepcopy__(self, memo: dict) -> QHttpHeaderParser:
+    """As '__copy__': C++ copies a QHttpHeaderParser whole."""
+    return QHttpHeaderParser(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -526,6 +722,28 @@ class QHttpHeaderParser(CuteMixin, metaclass=MetaCute):
     #  QHttpHeaderParser::QHttpHeaderParser()
     self._noteCreation(QHttpHeaderParser, lambda: Rituals.call(
         'ritual_ZN17QHttpHeaderParserC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QHttpHeaderParser) -> None:
+    """
+    Notes what was given, for Qt's
+    'QHttpHeaderParser::QHttpHeaderParser(const QHttpHeaderParser &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpheaderparser.html#QHttpHeaderParser
+
+    Parameters
+    ----------
+
+    other : QHttpHeaderParser
+      Passed on as a value: Qt reads the C++ QHttpHeaderParser, which stays
+      Python's own.
+    """
+    #  QHttpHeaderParser::QHttpHeaderParser(const QHttpHeaderParser &other)
+    self._noteCreation(QHttpHeaderParser, lambda: Rituals.call(
+        'ritual_ZN17QHttpHeaderParserC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

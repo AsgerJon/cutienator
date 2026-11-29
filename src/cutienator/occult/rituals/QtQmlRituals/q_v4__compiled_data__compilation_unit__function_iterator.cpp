@@ -63,3 +63,66 @@ void ritual_ZN3QV412CompiledData15CompilationUnit16FunctionIteratorD1Ev(
     QV4::CompiledData::CompilationUnit::FunctionIterator *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::CompiledData::CompilationUnit::FunctionIterator::FunctionIterator(co
+//      nst QV4::CompiledData::CompilationUnit::FunctionIterator &other)
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::CompilationUnit::FunctionIterator *ritual_ZN3QV412CompiledData15CompilationUnit16FunctionIteratorC1ERKS2_(
+    const QV4::CompiledData::CompilationUnit::FunctionIterator *other) {
+  return new QV4::CompiledData::CompilationUnit::FunctionIterator(*other);
+}
+
+//  reads the data member const CompiledData::Unit *
+//      QV4::CompiledData::CompilationUnit::FunctionIterator::unit
+extern "C" Q_DECL_EXPORT
+const QV4::CompiledData::Unit *ritual_get_3QV412CompiledData15CompilationUnit16FunctionIterator4unit(
+    QV4::CompiledData::CompilationUnit::FunctionIterator *self) {
+  return self->unit;
+}
+
+//  writes the data member const CompiledData::Unit *
+//      QV4::CompiledData::CompilationUnit::FunctionIterator::unit
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412CompiledData15CompilationUnit16FunctionIterator4unit(
+    QV4::CompiledData::CompilationUnit::FunctionIterator *self,
+    const QV4::CompiledData::Unit *value) {
+  self->unit = value;
+}
+
+//  reads the data member const CompiledObject *
+//      QV4::CompiledData::CompilationUnit::FunctionIterator::object
+extern "C" Q_DECL_EXPORT
+const QV4::CompiledData::CompilationUnit::CompiledObject *ritual_get_3QV412CompiledData15CompilationUnit16FunctionIterator6object(
+    QV4::CompiledData::CompilationUnit::FunctionIterator *self) {
+  return self->object;
+}
+
+//  writes the data member const CompiledObject *
+//      QV4::CompiledData::CompilationUnit::FunctionIterator::object
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412CompiledData15CompilationUnit16FunctionIterator6object(
+    QV4::CompiledData::CompilationUnit::FunctionIterator *self,
+    const QV4::CompiledData::CompilationUnit::CompiledObject *value) {
+  self->object = value;
+}
+
+//  reads the data member int
+//      QV4::CompiledData::CompilationUnit::FunctionIterator::index
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV412CompiledData15CompilationUnit16FunctionIterator5index(
+    QV4::CompiledData::CompilationUnit::FunctionIterator *self) {
+  return self->index;
+}
+
+//  writes the data member int
+//      QV4::CompiledData::CompilationUnit::FunctionIterator::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412CompiledData15CompilationUnit16FunctionIterator5index(
+    QV4::CompiledData::CompilationUnit::FunctionIterator *self,
+    int value) {
+  self->index = value;
+}

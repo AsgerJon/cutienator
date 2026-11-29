@@ -11,7 +11,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -30,7 +32,9 @@ class QSSGRenderGraphObject(CuteMixin, metaclass=MetaCute):
   Python can call so far, 10 names in all: 'isNodeType', 'isLight',
   'isCamera', 'isMaterial', 'isTexture', 'isRenderable', 'isResource',
   'isExtension', 'isUserType', 'hasGraphicsResources'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSSGRenderGraphObject that Python can read are attributes, 3 in all:
+  'type', 'flags', 'profilingId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -331,12 +335,50 @@ class QSSGRenderGraphObject(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRenderGraphObject, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  type = Field()
+  flags = Field()
+  profilingId = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @type.GET
+  def _getType(self) -> Type:
+    """
+    Reads Qt's data member 'QSSGRenderGraphObject::Type
+    QSSGRenderGraphObject::type'.
+    """
+    #  reads the data member const Type QSSGRenderGraphObject::type
+    return QSSGRenderGraphObject.Type(self.uglySide.call(
+        'ritual_get_21QSSGRenderGraphObject4type',
+    ))
+
+  @flags.GET
+  def _getFlags(self) -> int:
+    """
+    Reads Qt's data member 'QSSGRenderGraphObject::FlagT
+    QSSGRenderGraphObject::flags'.
+    """
+    #  reads the data member FlagT QSSGRenderGraphObject::flags
+    return self.uglySide.call('ritual_get_21QSSGRenderGraphObject5flags')
+
+  @profilingId.GET
+  def _getProfilingId(self) -> int:
+    """
+    Reads Qt's data member 'qint32 QSSGRenderGraphObject::profilingId'.
+    """
+    #  reads the data member qint32 QSSGRenderGraphObject::profilingId
+    return self.uglySide.call(
+        'ritual_get_21QSSGRenderGraphObject11profilingId',
+    )
 
   def hasGraphicsResources(self) -> bool:
     """
@@ -353,6 +395,31 @@ class QSSGRenderGraphObject(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @flags.SET
+  def _setFlags(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderGraphObject::FlagT
+    QSSGRenderGraphObject::flags'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('flags', value, int)
+    #  writes the data member FlagT QSSGRenderGraphObject::flags
+    self.uglySide.call('ritual_set_21QSSGRenderGraphObject5flags', value)
+
+  @profilingId.SET
+  def _setProfilingId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint32 QSSGRenderGraphObject::profilingId'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('profilingId', value, int)
+    #  writes the data member qint32 QSSGRenderGraphObject::profilingId
+    self.uglySide.call(
+        'ritual_set_21QSSGRenderGraphObject11profilingId', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

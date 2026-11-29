@@ -11,6 +11,22 @@
     "ritual_ZneRKN13QCanBusDevice6FilterES2_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN13QCanBusDevice6FilterD1Ev": ["nothing", "address"]
+    "ritual_ZN13QCanBusDevice6FilterD1Ev": ["nothing", "address"],
+    "ritual_ZN13QCanBusDevice6FilterC1Ev": ["address"],
+    "ritual_ZN13QCanBusDevice6FilterC1ERKS0_": ["address", "address"],
+    "ritual_get_13QCanBusDevice6Filter7frameId": ["unsigned int", "address"],
+    "ritual_set_13QCanBusDevice6Filter7frameId": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QCanBusDevice6Filter11frameIdMask": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_13QCanBusDevice6Filter11frameIdMask": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QCanBusDevice6Filter4type": ["int", "address"],
+    "ritual_set_13QCanBusDevice6Filter4type": ["nothing", "address", "int"],
+    "ritual_get_13QCanBusDevice6Filter6format": ["int", "address"],
+    "ritual_set_13QCanBusDevice6Filter6format": ["nothing", "address", "int"]
   }
 }

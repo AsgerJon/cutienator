@@ -7,6 +7,22 @@
   "sigils": {
     "ritual_ZN18QTextStreamPrivate13PaddingResultD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN18QTextStreamPrivate13PaddingResultC1Ev": ["address"],
+    "ritual_ZN18QTextStreamPrivate13PaddingResultC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_18QTextStreamPrivate13PaddingResult4left": [
+      "long long", "address"
+    ],
+    "ritual_set_18QTextStreamPrivate13PaddingResult4left": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_18QTextStreamPrivate13PaddingResult5right": [
+      "long long", "address"
+    ],
+    "ritual_set_18QTextStreamPrivate13PaddingResult5right": [
+      "nothing", "address", "long long"
     ]
   }
 }

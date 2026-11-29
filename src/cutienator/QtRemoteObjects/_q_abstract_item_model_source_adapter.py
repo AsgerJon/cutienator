@@ -16,21 +16,28 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QAbstractItemModel, QHash, QList, QObject
+from . import QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QByteArray, QItemSelectionModel, QMetaObject
-  from ..QtCore import QModelIndex, QPersistentModelIndex
+  from ..QtCore import QModelIndex, QPersistentModelIndex, QSize
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QModelIndex = WAIT['QModelIndex']
   QPersistentModelIndex = WAIT['QPersistentModelIndex']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QAbstractItemModelSourceAdapter(QObject):
@@ -45,11 +52,16 @@ class QAbstractItemModelSourceAdapter(QObject):
   -----------
 
   Every function of Qt's QAbstractItemModelSourceAdapter that has a ritual
-  and that Python can call so far, 9 names in all: 'metaObject',
-  'selectionModel', 'roleNames', 'sourceRowsInserted',
+  and that Python can call so far, 15 names in all: 'metaObject',
+  'selectionModel', 'availableRoles', 'roleNames', 'replicaSizeRequest',
+  'replicaRowRequest', 'replicaCacheRequest', 'sourceRowsInserted',
   'sourceColumnsInserted', 'sourceRowsRemoved', 'sourceCurrentChanged',
-  'sourceLayoutChanged', 'availableRolesChanged'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'sourceLayoutChanged', 'availableRolesChanged', 'currentChanged',
+  'layoutChanged'. None can be made from Python: one comes out of a function
+  of another class that gives one back. The data members of Qt's
+  QAbstractItemModelSourceAdapter that Python can read are attributes, 3 in
+  all: 'm_model', 'm_selectionModel', 'm_availableRoles'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,30 +70,11 @@ class QAbstractItemModelSourceAdapter(QObject):
     *a0)': one of Qt's own inner workings.
   - Qt's 'int QAbstractItemModelSourceAdapter::qt_metacall(QMetaObject::Call
     a0, int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QList<int> QAbstractItemModelSourceAdapter::availableRoles()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'QSize
-    QAbstractItemModelSourceAdapter::replicaSizeRequest(QtPrivate::IndexList
-    parentList)': takes a type Python has no way to hand over yet.
-  - Qt's 'QtPrivate::DataEntries
-    QAbstractItemModelSourceAdapter::replicaRowRequest(QtPrivate::IndexList
-    start, QtPrivate::IndexList end, QList<int> roles)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'QVariantList
     QAbstractItemModelSourceAdapter::replicaHeaderRequest(QList<Qt::
-    Orientation> orientations, QList<int> sections, QList<int> roles)': takes
-    a type Python has no way to hand over yet.
-  - Qt's 'QtPrivate::MetaAndDataEntries
-    QAbstractItemModelSourceAdapter::replicaCacheRequest(size_t size, const
-    QList<int> &roles)': names 'QList<int>', which has no cute class yet.
-  - Qt's 'void
-    QAbstractItemModelSourceAdapter::currentChanged(QtPrivate::IndexList
-    current, QtPrivate::IndexList previous)': takes a type Python has no way
-    to hand over yet.
-  - Qt's 'void
-    QAbstractItemModelSourceAdapter::layoutChanged(QtPrivate::IndexList
-    parents, QAbstractItemModel::LayoutChangeHint hint)': takes a type Python
-    has no way to hand over yet.
+    Orientation> orientations, QList<int> sections, QList<int> roles)': names
+    a list of the enum 'Qt::Orientation', which no class declares, so no
+    class has the rituals of its list.
 
   What has no ritual
   ------------------
@@ -110,11 +103,9 @@ class QAbstractItemModelSourceAdapter(QObject):
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QAbstractItemModelSourceAdapter that has no cute
-    function yet, '__init__', 'availableRoles', 'columnsInserted',
-    'currentChanged', 'dataChanged', 'fetchTree', 'layoutChanged',
-    'registerTypes', 'replicaCacheRequest', 'replicaHeaderRequest',
-    'replicaRowRequest', 'replicaSetCurrentIndex', 'replicaSetData',
-    'replicaSizeRequest', 'rowsInserted', 'rowsMoved', 'rowsRemoved',
+    function yet, '__init__', 'columnsInserted', 'dataChanged', 'fetchTree',
+    'registerTypes', 'replicaHeaderRequest', 'replicaSetCurrentIndex',
+    'replicaSetData', 'rowsInserted', 'rowsMoved', 'rowsRemoved',
     'setAvailableRoles', 'sourceDataChanged', 'sourceRowsMoved', holds a
     function that raises 'NotImplementedError', and its docstring says why.
   """
@@ -136,12 +127,63 @@ class QAbstractItemModelSourceAdapter(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractItemModelSourceAdapter, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_model = Field()
+  m_selectionModel = Field()
+  m_availableRoles = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_model.GET
+  def _getM_model(self) -> Optional[QAbstractItemModel]:
+    """
+    Reads Qt's data member 'QAbstractItemModel *
+    QAbstractItemModelSourceAdapter::m_model'.
+    """
+    #  reads the data member QAbstractItemModel *
+    #      QAbstractItemModelSourceAdapter::m_model
+    address = self.uglySide.call(
+        'ritual_get_31QAbstractItemModelSourceAdapter7m_model',
+    )
+    return QAbstractItemModel._cuteAt(address)
+
+  @m_selectionModel.GET
+  def _getM_selectionModel(self) -> Optional[QItemSelectionModel]:
+    """
+    Reads Qt's data member 'QItemSelectionModel *
+    QAbstractItemModelSourceAdapter::m_selectionModel'.
+    """
+    #  reads the data member QItemSelectionModel *
+    #      QAbstractItemModelSourceAdapter::m_selectionModel
+    address = self.uglySide.call(
+        'ritual_get_31QAbstractItemModelSourceAdapter16m_selectionModel',
+    )
+    from ..QtCore import QItemSelectionModel
+    return QItemSelectionModel._cuteAt(address)
+
+  @m_availableRoles.GET
+  def _getM_availableRoles(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int>
+    QAbstractItemModelSourceAdapter::m_availableRoles' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QAbstractItemModelSourceAdapter. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<int>
+    #      QAbstractItemModelSourceAdapter::m_availableRoles
+    address = self.uglySide.call(
+        'ritual_get_31QAbstractItemModelSourceAdapter16m_availableRoles',
+    )
+    return QList[int]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -188,6 +230,26 @@ class QAbstractItemModelSourceAdapter(QObject):
     from ..QtCore import QItemSelectionModel
     return QItemSelectionModel._cuteAt(address)
 
+  def availableRoles(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QAbstractItemModelSourceAdapter::availableRoles()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemmodelsourceadapter.html
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QAbstractItemModelSourceAdapter::availableRoles() const
+    address = self.uglySide.call(
+        'ritual_ZNK31QAbstractItemModelSourceAdapter14availableRolesEv',
+    )
+    return QList[int]._cuteOwning(address)
+
   def roleNames(self) -> QHash[int, QByteArray]:
     """
     Calls Qt's 'QIntHash QAbstractItemModelSourceAdapter::roleNames() const'.
@@ -211,6 +273,58 @@ class QAbstractItemModelSourceAdapter(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_model.SET
+  def _setM_model(self, value: QAbstractItemModel) -> None:
+    """
+    Writes Qt's data member 'QAbstractItemModel *
+    QAbstractItemModelSourceAdapter::m_model'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QAbstractItemModel, NoneType)):
+      raise TypeException('m_model', value, QAbstractItemModel, NoneType)
+    #  writes the data member QAbstractItemModel *
+    #      QAbstractItemModelSourceAdapter::m_model
+    self.uglySide.call(
+        'ritual_set_31QAbstractItemModelSourceAdapter7m_model',
+        self._addressOf(value),
+    )
+
+  @m_selectionModel.SET
+  def _setM_selectionModel(self, value: QItemSelectionModel) -> None:
+    """
+    Writes Qt's data member 'QItemSelectionModel *
+    QAbstractItemModelSourceAdapter::m_selectionModel'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QItemSelectionModel
+    if not isinstance(value, (QItemSelectionModel, NoneType)):
+      raise TypeException(
+          'm_selectionModel', value, QItemSelectionModel, NoneType)
+    #  writes the data member QItemSelectionModel *
+    #      QAbstractItemModelSourceAdapter::m_selectionModel
+    self.uglySide.call(
+        'ritual_set_31QAbstractItemModelSourceAdapter16m_selectionModel',
+        self._addressOf(value),
+    )
+
+  @m_availableRoles.SET
+  def _setM_availableRoles(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int>
+    QAbstractItemModelSourceAdapter::m_availableRoles'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('m_availableRoles', value, QList[int])
+    #  writes the data member QList<int>
+    #      QAbstractItemModelSourceAdapter::m_availableRoles
+    self.uglySide.call(
+        'ritual_set_31QAbstractItemModelSourceAdapter16m_availableRoles',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -278,6 +392,138 @@ class QAbstractItemModelSourceAdapter(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QList[WAIT['QtPrivate.ModelIndex']])
+  def replicaSizeRequest(
+      self,
+      parentList: QList[QtPrivate.ModelIndex],
+  ) -> QSize:
+    """
+    Calls Qt's 'QSize
+    QAbstractItemModelSourceAdapter::replicaSizeRequest(QtPrivate::IndexList
+    parentList)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemmodelsourceadapter.html
+
+    Parameters
+    ----------
+
+    parentList : QList[QtPrivate.ModelIndex]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    QSize
+      A new cute QSize around the copy Qt gave back. Python owns it.
+    """
+    #  QSize QAbstractItemModelSourceAdapter::replicaSizeRequest(QtPrivate::
+    #      IndexList parentList)
+    address = self.uglySide.call(
+        'ritual_ZN31QAbstractItemModelSourceAdapter18replicaSizeRequestE5QL'
+        'istIN9QtPrivate10ModelIndexEE',
+        self._valueOf(parentList),
+    )
+    from ..QtCore import QSize
+    return QSize._cuteOwning(address)
+
+  @overload(
+      QList[WAIT['QtPrivate.ModelIndex']],
+      QList[WAIT['QtPrivate.ModelIndex']], QList[int],
+  )
+  def replicaRowRequest(
+      self,
+      start: QList[QtPrivate.ModelIndex],
+      end: QList[QtPrivate.ModelIndex],
+      roles: QList[int],
+  ) -> QtPrivate.DataEntries:
+    """
+    Calls Qt's 'QtPrivate::DataEntries
+    QAbstractItemModelSourceAdapter::replicaRowRequest(QtPrivate::IndexList
+    start, QtPrivate::IndexList end, QList<int> roles)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemmodelsourceadapter.html
+
+    Parameters
+    ----------
+
+    start : QList[QtPrivate.ModelIndex]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    end : QList[QtPrivate.ModelIndex]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    roles : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    QtPrivate.DataEntries
+      A new cute QtPrivate::DataEntries around the copy Qt gave back. Python
+      owns it.
+    """
+    #  QtPrivate::DataEntries
+    #      QAbstractItemModelSourceAdapter::replicaRowRequest(QtPrivate::
+    #      IndexList start, QtPrivate::IndexList end, QList<int> roles)
+    address = self.uglySide.call(
+        'ritual_ZN31QAbstractItemModelSourceAdapter17replicaRowRequestE5QLi'
+        'stIN9QtPrivate10ModelIndexEES3_S0_IiE',
+        self._valueOf(start), self._valueOf(end), self._valueOf(roles),
+    )
+    return QtPrivate.DataEntries._cuteOwning(address)
+
+  @overload(int, QList[int])
+  def replicaCacheRequest(
+      self,
+      size: int,
+      roles: QList[int],
+  ) -> QtPrivate.MetaAndDataEntries:
+    """
+    Calls Qt's 'QtPrivate::MetaAndDataEntries
+    QAbstractItemModelSourceAdapter::replicaCacheRequest(size_t size, const
+    QList<int> &roles)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemmodelsourceadapter.html
+
+    Parameters
+    ----------
+
+    size : int
+      Passed on as it is.
+
+    roles : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    QtPrivate.MetaAndDataEntries
+      A new cute QtPrivate::MetaAndDataEntries around the copy Qt gave back.
+      Python owns it.
+    """
+    #  QtPrivate::MetaAndDataEntries
+    #      QAbstractItemModelSourceAdapter::replicaCacheRequest(size_t size,
+    #      const QList<int> &roles)
+    address = self.uglySide.call(
+        'ritual_ZN31QAbstractItemModelSourceAdapter19replicaCacheRequestEmR'
+        'K5QListIiE',
+        size, self._valueOf(roles),
+    )
+    return QtPrivate.MetaAndDataEntries._cuteOwning(address)
 
   @overload(QModelIndex, int, int)
   def sourceRowsInserted(
@@ -471,17 +717,79 @@ class QAbstractItemModelSourceAdapter(QObject):
         'v',
     )
 
-  @staticmethod
-  def availableRoles(*__, **_) -> Never:
+  @overload(
+      QList[WAIT['QtPrivate.ModelIndex']],
+      QList[WAIT['QtPrivate.ModelIndex']],
+  )
+  def currentChanged(
+      self,
+      current: QList[QtPrivate.ModelIndex],
+      previous: QList[QtPrivate.ModelIndex],
+  ) -> None:
     """
-    Qt's 'QList<int> QAbstractItemModelSourceAdapter::availableRoles()
-    const': gives a type Python has no way to take yet.
+    Calls Qt's 'void
+    QAbstractItemModelSourceAdapter::currentChanged(QtPrivate::IndexList
+    current, QtPrivate::IndexList previous)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemmodelsourceadapter.html
+
+    Parameters
+    ----------
+
+    current : QList[QtPrivate.ModelIndex]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    previous : QList[QtPrivate.ModelIndex]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
     """
-    raise NotImplementedError(
-        "'QAbstractItemModelSourceAdapter.availableRoles' has no cute "
-        "function yet. Qt's 'QList<int> "
-        "QAbstractItemModelSourceAdapter::availableRoles() const': gives a "
-        "type Python has no way to take yet.")
+    #  void QAbstractItemModelSourceAdapter::currentChanged(QtPrivate::
+    #      IndexList current, QtPrivate::IndexList previous)
+    self.uglySide.call(
+        'ritual_ZN31QAbstractItemModelSourceAdapter14currentChangedE5QListI'
+        'N9QtPrivate10ModelIndexEES3_',
+        self._valueOf(current), self._valueOf(previous),
+    )
+
+  @overload(
+      QList[WAIT['QtPrivate.ModelIndex']],
+      QAbstractItemModel.LayoutChangeHint,
+  )
+  def layoutChanged(
+      self,
+      parents: QList[QtPrivate.ModelIndex],
+      hint: QAbstractItemModel.LayoutChangeHint,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QAbstractItemModelSourceAdapter::layoutChanged(QtPrivate::IndexList
+    parents, QAbstractItemModel::LayoutChangeHint hint)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemmodelsourceadapter.html#layoutChanged
+
+    Parameters
+    ----------
+
+    parents : QList[QtPrivate.ModelIndex]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    hint : QAbstractItemModel.LayoutChangeHint
+      Passed on as its number.
+    """
+    #  void QAbstractItemModelSourceAdapter::layoutChanged(QtPrivate::
+    #      IndexList parents, QAbstractItemModel::LayoutChangeHint hint)
+    self.uglySide.call(
+        'ritual_ZN31QAbstractItemModelSourceAdapter13layoutChangedE5QListIN'
+        '9QtPrivate10ModelIndexEEN18QAbstractItemModel16LayoutChangeHintE',
+        self._valueOf(parents), hint.value,
+    )
 
   @staticmethod
   def columnsInserted(*__, **_) -> Never:
@@ -501,21 +809,6 @@ class QAbstractItemModelSourceAdapter(QObject):
         "ritual as it would be written here: static_cast from 'const "
         "QAbstractItemModelSourceAdapter *' to 'QObject *', which are not "
         "related by inheritance, is not allowed.")
-
-  @staticmethod
-  def currentChanged(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QAbstractItemModelSourceAdapter::currentChanged(QtPrivate::IndexList
-    current, QtPrivate::IndexList previous)': takes a type Python has no way
-    to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractItemModelSourceAdapter.currentChanged' has no cute "
-        "function yet. Qt's 'void "
-        "QAbstractItemModelSourceAdapter::currentChanged(QtPrivate::IndexLis"
-        "t current, QtPrivate::IndexList previous)': takes a type Python "
-        "has no way to hand over yet.")
 
   @staticmethod
   def dataChanged(*__, **_) -> Never:
@@ -557,21 +850,6 @@ class QAbstractItemModelSourceAdapter(QObject):
         "did you mean 'QModelRoleData'?.")
 
   @staticmethod
-  def layoutChanged(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QAbstractItemModelSourceAdapter::layoutChanged(QtPrivate::IndexList
-    parents, QAbstractItemModel::LayoutChangeHint hint)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractItemModelSourceAdapter.layoutChanged' has no cute "
-        "function yet. Qt's 'void "
-        "QAbstractItemModelSourceAdapter::layoutChanged(QtPrivate::IndexList"
-        " parents, QAbstractItemModel::LayoutChangeHint hint)': takes a "
-        "type Python has no way to hand over yet.")
-
-  @staticmethod
   def registerTypes(*__, **_) -> Never:
     """
     Qt's 'void QAbstractItemModelSourceAdapter::registerTypes()': leans on
@@ -588,48 +866,21 @@ class QAbstractItemModelSourceAdapter(QObject):
         "for that could be taken.")
 
   @staticmethod
-  def replicaCacheRequest(*__, **_) -> Never:
-    """
-    Qt's 'QtPrivate::MetaAndDataEntries
-    QAbstractItemModelSourceAdapter::replicaCacheRequest(size_t size, const
-    QList<int> &roles)': names 'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractItemModelSourceAdapter.replicaCacheRequest' has no cute "
-        "function yet. Qt's 'QtPrivate::MetaAndDataEntries "
-        "QAbstractItemModelSourceAdapter::replicaCacheRequest(size_t size, "
-        "const QList<int> &roles)': names 'QList<int>', which has no cute "
-        "class yet.")
-
-  @staticmethod
   def replicaHeaderRequest(*__, **_) -> Never:
     """
     Qt's 'QVariantList
     QAbstractItemModelSourceAdapter::replicaHeaderRequest(QList<Qt::
-    Orientation> orientations, QList<int> sections, QList<int> roles)': takes
-    a type Python has no way to hand over yet.
+    Orientation> orientations, QList<int> sections, QList<int> roles)': names
+    a list of the enum 'Qt::Orientation', which no class declares, so no
+    class has the rituals of its list.
     """
     raise NotImplementedError(
         "'QAbstractItemModelSourceAdapter.replicaHeaderRequest' has no cute "
         "function yet. Qt's 'QVariantList "
         "QAbstractItemModelSourceAdapter::replicaHeaderRequest(QList<Qt::Ori"
         "entation> orientations, QList<int> sections, QList<int> roles)': "
-        "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def replicaRowRequest(*__, **_) -> Never:
-    """
-    Qt's 'QtPrivate::DataEntries
-    QAbstractItemModelSourceAdapter::replicaRowRequest(QtPrivate::IndexList
-    start, QtPrivate::IndexList end, QList<int> roles)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractItemModelSourceAdapter.replicaRowRequest' has no cute "
-        "function yet. Qt's 'QtPrivate::DataEntries "
-        "QAbstractItemModelSourceAdapter::replicaRowRequest(QtPrivate::Index"
-        "List start, QtPrivate::IndexList end, QList<int> roles)': takes a "
-        "type Python has no way to hand over yet.")
+        "names a list of the enum 'Qt::Orientation', which no class "
+        "declares, so no class has the rituals of its list.")
 
   @staticmethod
   def replicaSetCurrentIndex(*__, **_) -> Never:
@@ -638,8 +889,8 @@ class QAbstractItemModelSourceAdapter(QObject):
     QAbstractItemModelSourceAdapter::replicaSetCurrentIndex(QtPrivate::
     IndexList index, QItemSelectionModel::SelectionFlags command)': the
     compiler refuses its ritual as it would be written here: redefinition of
-    'index' with a different type: 'const int' vs 'const QtPrivate::IndexList
-    *' (aka 'const QList<ModelIndex> *').
+    'index' with a different type: 'const int' vs 'const
+    QList<QtPrivate::ModelIndex> *'.
     """
     raise NotImplementedError(
         "'QAbstractItemModelSourceAdapter.replicaSetCurrentIndex' has no "
@@ -648,7 +899,7 @@ class QAbstractItemModelSourceAdapter(QObject):
         "IndexList index, QItemSelectionModel::SelectionFlags command)': "
         "the compiler refuses its ritual as it would be written here: "
         "redefinition of 'index' with a different type: 'const int' vs "
-        "'const QtPrivate::IndexList *' (aka 'const QList<ModelIndex> *').")
+        "'const QList<QtPrivate::ModelIndex> *'.")
 
   @staticmethod
   def replicaSetData(*__, **_) -> Never:
@@ -656,8 +907,8 @@ class QAbstractItemModelSourceAdapter(QObject):
     Qt's 'void QAbstractItemModelSourceAdapter::replicaSetData(const
     QtPrivate::IndexList &index, const QVariant &value, int role)': the
     compiler refuses its ritual as it would be written here: redefinition of
-    'index' with a different type: 'const int' vs 'const QtPrivate::IndexList
-    *' (aka 'const QList<ModelIndex> *').
+    'index' with a different type: 'const int' vs 'const
+    QList<QtPrivate::ModelIndex> *'.
     """
     raise NotImplementedError(
         "'QAbstractItemModelSourceAdapter.replicaSetData' has no cute "
@@ -666,21 +917,7 @@ class QAbstractItemModelSourceAdapter(QObject):
         "QtPrivate::IndexList &index, const QVariant &value, int role)': "
         "the compiler refuses its ritual as it would be written here: "
         "redefinition of 'index' with a different type: 'const int' vs "
-        "'const QtPrivate::IndexList *' (aka 'const QList<ModelIndex> *').")
-
-  @staticmethod
-  def replicaSizeRequest(*__, **_) -> Never:
-    """
-    Qt's 'QSize
-    QAbstractItemModelSourceAdapter::replicaSizeRequest(QtPrivate::IndexList
-    parentList)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractItemModelSourceAdapter.replicaSizeRequest' has no cute "
-        "function yet. Qt's 'QSize "
-        "QAbstractItemModelSourceAdapter::replicaSizeRequest(QtPrivate::Inde"
-        "xList parentList)': takes a type Python has no way to hand over "
-        "yet.")
+        "'const QList<QtPrivate::ModelIndex> *'.")
 
   @staticmethod
   def rowsInserted(*__, **_) -> Never:

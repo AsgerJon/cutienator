@@ -19,6 +19,127 @@
     ],
     "ritual_own_ZN22QtGraphicsAnchorLayout10AnchorData19updateChildrenSizesEv": [
       "nothing", "address"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout10AnchorData4name": [
+      "text", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout10AnchorData4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout10AnchorData4from": [
+      "address", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout10AnchorData4from": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout10AnchorData2to": [
+      "address", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout10AnchorData2to": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout10AnchorData7minSize": [
+      "double", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout10AnchorData7minSize": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout10AnchorData8prefSize": [
+      "double", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout10AnchorData8prefSize": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout10AnchorData7maxSize": [
+      "double", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout10AnchorData7maxSize": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout10AnchorData11minPrefSize": [
+      "double", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout10AnchorData11minPrefSize": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout10AnchorData11maxPrefSize": [
+      "double", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout10AnchorData11maxPrefSize": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout10AnchorData13sizeAtMinimum": [
+      "double", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout10AnchorData13sizeAtMinimum": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout10AnchorData15sizeAtPreferred": [
+      "double", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout10AnchorData15sizeAtPreferred": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout10AnchorData13sizeAtMaximum": [
+      "double", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout10AnchorData13sizeAtMaximum": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout10AnchorData4item": [
+      "address", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout10AnchorData4item": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout10AnchorData14graphicsAnchor": [
+      "address", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout10AnchorData14graphicsAnchor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout10AnchorData4type": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout10AnchorData4type": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout10AnchorData14isLayoutAnchor": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout10AnchorData14isLayoutAnchor": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout10AnchorData14isCenterAnchor": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout10AnchorData14isCenterAnchor": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout10AnchorData10isVertical": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout10AnchorData10isVertical": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout10AnchorData10dependency": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout10AnchorData10dependency": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_list_make_QtGraphicsAnchorLayout__AnchorData_ptr": ["address"],
+    "ritual_list_add_QtGraphicsAnchorLayout__AnchorData_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QtGraphicsAnchorLayout__AnchorData_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QtGraphicsAnchorLayout__AnchorData_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QtGraphicsAnchorLayout__AnchorData_ptr": [
+      "nothing", "address"
     ]
   }
 }

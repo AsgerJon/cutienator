@@ -143,3 +143,215 @@ void ritual_ZN18QOpenGLQueryHelperD1Ev(QOpenGLQueryHelper *self) {
 
 #endif  // !QT_CONFIG(opengles2)
 #endif  // !QT_CONFIG(opengles2)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !QT_CONFIG(opengles2)
+#if !QT_CONFIG(opengles2)
+
+//  QOpenGLQueryHelper::QOpenGLQueryHelper(const QOpenGLQueryHelper &other)
+extern "C" Q_DECL_EXPORT
+QOpenGLQueryHelper *ritual_ZN18QOpenGLQueryHelperC1ERKS_(
+    const QOpenGLQueryHelper *other) {
+  return new QOpenGLQueryHelper(*other);
+}
+
+//  reads the data member void (*)(GLuint, GLenum, GLuint *)
+//      QOpenGLQueryHelper::GetQueryObjectuiv
+extern "C" Q_DECL_EXPORT
+void *ritual_get_18QOpenGLQueryHelper17GetQueryObjectuiv(
+    QOpenGLQueryHelper *self) {
+  return reinterpret_cast<void *>(self->GetQueryObjectuiv);
+}
+
+//  writes the data member void (*)(GLuint, GLenum, GLuint *)
+//      QOpenGLQueryHelper::GetQueryObjectuiv
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QOpenGLQueryHelper17GetQueryObjectuiv(
+    QOpenGLQueryHelper *self,
+    void *value) {
+  self->GetQueryObjectuiv = reinterpret_cast<void (*)(GLuint, GLenum, GLuint *)>(value);
+}
+
+//  reads the data member void (*)(GLuint, GLenum, GLint *)
+//      QOpenGLQueryHelper::GetQueryObjectiv
+extern "C" Q_DECL_EXPORT
+void *ritual_get_18QOpenGLQueryHelper16GetQueryObjectiv(
+    QOpenGLQueryHelper *self) {
+  return reinterpret_cast<void *>(self->GetQueryObjectiv);
+}
+
+//  writes the data member void (*)(GLuint, GLenum, GLint *)
+//      QOpenGLQueryHelper::GetQueryObjectiv
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QOpenGLQueryHelper16GetQueryObjectiv(
+    QOpenGLQueryHelper *self,
+    void *value) {
+  self->GetQueryObjectiv = reinterpret_cast<void (*)(GLuint, GLenum, GLint *)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLenum, GLint *)
+//      QOpenGLQueryHelper::GetQueryiv
+extern "C" Q_DECL_EXPORT
+void *ritual_get_18QOpenGLQueryHelper10GetQueryiv(QOpenGLQueryHelper *self) {
+  return reinterpret_cast<void *>(self->GetQueryiv);
+}
+
+//  writes the data member void (*)(GLenum, GLenum, GLint *)
+//      QOpenGLQueryHelper::GetQueryiv
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QOpenGLQueryHelper10GetQueryiv(
+    QOpenGLQueryHelper *self,
+    void *value) {
+  self->GetQueryiv = reinterpret_cast<void (*)(GLenum, GLenum, GLint *)>(value);
+}
+
+//  reads the data member void (*)(GLenum) QOpenGLQueryHelper::EndQuery
+extern "C" Q_DECL_EXPORT
+void *ritual_get_18QOpenGLQueryHelper8EndQuery(QOpenGLQueryHelper *self) {
+  return reinterpret_cast<void *>(self->EndQuery);
+}
+
+//  writes the data member void (*)(GLenum) QOpenGLQueryHelper::EndQuery
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QOpenGLQueryHelper8EndQuery(
+    QOpenGLQueryHelper *self,
+    void *value) {
+  self->EndQuery = reinterpret_cast<void (*)(GLenum)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLuint)
+//      QOpenGLQueryHelper::BeginQuery
+extern "C" Q_DECL_EXPORT
+void *ritual_get_18QOpenGLQueryHelper10BeginQuery(QOpenGLQueryHelper *self) {
+  return reinterpret_cast<void *>(self->BeginQuery);
+}
+
+//  writes the data member void (*)(GLenum, GLuint)
+//      QOpenGLQueryHelper::BeginQuery
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QOpenGLQueryHelper10BeginQuery(
+    QOpenGLQueryHelper *self,
+    void *value) {
+  self->BeginQuery = reinterpret_cast<void (*)(GLenum, GLuint)>(value);
+}
+
+//  reads the data member GLboolean (*)(GLuint) QOpenGLQueryHelper::IsQuery
+extern "C" Q_DECL_EXPORT
+void *ritual_get_18QOpenGLQueryHelper7IsQuery(QOpenGLQueryHelper *self) {
+  return reinterpret_cast<void *>(self->IsQuery);
+}
+
+//  writes the data member GLboolean (*)(GLuint) QOpenGLQueryHelper::IsQuery
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QOpenGLQueryHelper7IsQuery(
+    QOpenGLQueryHelper *self,
+    void *value) {
+  self->IsQuery = reinterpret_cast<GLboolean (*)(GLuint)>(value);
+}
+
+//  reads the data member void (*)(GLsizei, const GLuint *)
+//      QOpenGLQueryHelper::DeleteQueries
+extern "C" Q_DECL_EXPORT
+void *ritual_get_18QOpenGLQueryHelper13DeleteQueries(
+    QOpenGLQueryHelper *self) {
+  return reinterpret_cast<void *>(self->DeleteQueries);
+}
+
+//  writes the data member void (*)(GLsizei, const GLuint *)
+//      QOpenGLQueryHelper::DeleteQueries
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QOpenGLQueryHelper13DeleteQueries(
+    QOpenGLQueryHelper *self,
+    void *value) {
+  self->DeleteQueries = reinterpret_cast<void (*)(GLsizei, const GLuint *)>(value);
+}
+
+//  reads the data member void (*)(GLsizei, GLuint *)
+//      QOpenGLQueryHelper::GenQueries
+extern "C" Q_DECL_EXPORT
+void *ritual_get_18QOpenGLQueryHelper10GenQueries(QOpenGLQueryHelper *self) {
+  return reinterpret_cast<void *>(self->GenQueries);
+}
+
+//  writes the data member void (*)(GLsizei, GLuint *)
+//      QOpenGLQueryHelper::GenQueries
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QOpenGLQueryHelper10GenQueries(
+    QOpenGLQueryHelper *self,
+    void *value) {
+  self->GenQueries = reinterpret_cast<void (*)(GLsizei, GLuint *)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLint64 *)
+//      QOpenGLQueryHelper::GetInteger64v
+extern "C" Q_DECL_EXPORT
+void *ritual_get_18QOpenGLQueryHelper13GetInteger64v(
+    QOpenGLQueryHelper *self) {
+  return reinterpret_cast<void *>(self->GetInteger64v);
+}
+
+//  writes the data member void (*)(GLenum, GLint64 *)
+//      QOpenGLQueryHelper::GetInteger64v
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QOpenGLQueryHelper13GetInteger64v(
+    QOpenGLQueryHelper *self,
+    void *value) {
+  self->GetInteger64v = reinterpret_cast<void (*)(GLenum, GLint64 *)>(value);
+}
+
+//  reads the data member void (*)(GLuint, GLenum, GLuint64 *)
+//      QOpenGLQueryHelper::GetQueryObjectui64v
+extern "C" Q_DECL_EXPORT
+void *ritual_get_18QOpenGLQueryHelper19GetQueryObjectui64v(
+    QOpenGLQueryHelper *self) {
+  return reinterpret_cast<void *>(self->GetQueryObjectui64v);
+}
+
+//  writes the data member void (*)(GLuint, GLenum, GLuint64 *)
+//      QOpenGLQueryHelper::GetQueryObjectui64v
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QOpenGLQueryHelper19GetQueryObjectui64v(
+    QOpenGLQueryHelper *self,
+    void *value) {
+  self->GetQueryObjectui64v = reinterpret_cast<void (*)(GLuint, GLenum, GLuint64 *)>(value);
+}
+
+//  reads the data member void (*)(GLuint, GLenum, GLint64 *)
+//      QOpenGLQueryHelper::GetQueryObjecti64v
+extern "C" Q_DECL_EXPORT
+void *ritual_get_18QOpenGLQueryHelper18GetQueryObjecti64v(
+    QOpenGLQueryHelper *self) {
+  return reinterpret_cast<void *>(self->GetQueryObjecti64v);
+}
+
+//  writes the data member void (*)(GLuint, GLenum, GLint64 *)
+//      QOpenGLQueryHelper::GetQueryObjecti64v
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QOpenGLQueryHelper18GetQueryObjecti64v(
+    QOpenGLQueryHelper *self,
+    void *value) {
+  self->GetQueryObjecti64v = reinterpret_cast<void (*)(GLuint, GLenum, GLint64 *)>(value);
+}
+
+//  reads the data member void (*)(GLuint, GLenum)
+//      QOpenGLQueryHelper::QueryCounter
+extern "C" Q_DECL_EXPORT
+void *ritual_get_18QOpenGLQueryHelper12QueryCounter(
+    QOpenGLQueryHelper *self) {
+  return reinterpret_cast<void *>(self->QueryCounter);
+}
+
+//  writes the data member void (*)(GLuint, GLenum)
+//      QOpenGLQueryHelper::QueryCounter
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QOpenGLQueryHelper12QueryCounter(
+    QOpenGLQueryHelper *self,
+    void *value) {
+  self->QueryCounter = reinterpret_cast<void (*)(GLuint, GLenum)>(value);
+}
+
+#endif  // !QT_CONFIG(opengles2)
+#endif  // !QT_CONFIG(opengles2)

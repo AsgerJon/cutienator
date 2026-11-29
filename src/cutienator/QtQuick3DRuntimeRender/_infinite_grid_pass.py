@@ -14,7 +14,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QSSGRenderPass
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class InfiniteGridPass(QSSGRenderPass):
@@ -35,7 +45,8 @@ class InfiniteGridPass(QSSGRenderPass):
   Every function of Qt's InfiniteGridPass that has a ritual and that Python
   can call so far, 2 names in all: 'passType', 'resetForFrame'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's InfiniteGridPass that Python can read
+  are attributes, 2 in all: 'ps', 'layer'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,8 +57,10 @@ class InfiniteGridPass(QSSGRenderPass):
   What has no ritual
   ------------------
 
-  2 of the 5 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
+  4 of the 7 functions Qt declares: 2 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file; 2 leans on
+  'vtable for InfiniteGridPass', which Qt's source does not mark for use from
+  outside Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -61,6 +74,9 @@ class InfiniteGridPass(QSSGRenderPass):
     is as in C++.
   - A function giving a InfiniteGridPass back gives a copy the ritual made
     for Python, in a new cute InfiniteGridPass.
+  - Each name of Qt's InfiniteGridPass that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -85,12 +101,43 @@ class InfiniteGridPass(QSSGRenderPass):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's InfiniteGridPass, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  ps = Field()
+  layer = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ps.GET
+  def _getPs(self) -> QSSGRhiGraphicsPipelineState:
+    """
+    Reads Qt's data member 'QSSGRhiGraphicsPipelineState
+    InfiniteGridPass::ps' in place: what it gives stands for the member
+    itself, and a change made through it changes this InfiniteGridPass. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGRhiGraphicsPipelineState
+    #      InfiniteGridPass::ps
+    address = self.uglySide.call('ritual_get_16InfiniteGridPass2ps')
+    from . import QSSGRhiGraphicsPipelineState
+    return QSSGRhiGraphicsPipelineState._cuteInside(address, self)
+
+  @layer.GET
+  def _getLayer(self) -> Optional[QSSGRenderLayer]:
+    """
+    Reads Qt's data member 'QSSGRenderLayer * InfiniteGridPass::layer'.
+    """
+    #  reads the data member QSSGRenderLayer * InfiniteGridPass::layer
+    address = self.uglySide.call('ritual_get_16InfiniteGridPass5layer')
+    from . import QSSGRenderLayer
+    return QSSGRenderLayer._cuteAt(address)
 
   def passType(self) -> QSSGRenderPass.Type:
     """
@@ -115,6 +162,36 @@ class InfiniteGridPass(QSSGRenderPass):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @ps.SET
+  def _setPs(self, value: QSSGRhiGraphicsPipelineState) -> None:
+    """
+    Writes Qt's data member 'QSSGRhiGraphicsPipelineState
+    InfiniteGridPass::ps'. Anything but what the member holds is refused with
+    'TypeException'.
+    """
+    from . import QSSGRhiGraphicsPipelineState
+    if not isinstance(value, QSSGRhiGraphicsPipelineState):
+      raise TypeException('ps', value, QSSGRhiGraphicsPipelineState)
+    #  writes the data member QSSGRhiGraphicsPipelineState
+    #      InfiniteGridPass::ps
+    self.uglySide.call(
+        'ritual_set_16InfiniteGridPass2ps', self._valueOf(value),
+    )
+
+  @layer.SET
+  def _setLayer(self, value: QSSGRenderLayer) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderLayer * InfiniteGridPass::layer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSSGRenderLayer
+    if not isinstance(value, (QSSGRenderLayer, NoneType)):
+      raise TypeException('layer', value, QSSGRenderLayer, NoneType)
+    #  writes the data member QSSGRenderLayer * InfiniteGridPass::layer
+    self.uglySide.call(
+        'ritual_set_16InfiniteGridPass5layer', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -126,6 +203,27 @@ class InfiniteGridPass(QSSGRenderPass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    - Qt's 'InfiniteGridPass::InfiniteGridPass()': leans on 'vtable for
+      InfiniteGridPass', which Qt's source does not mark for use from outside
+      Qt and has no code for that could be taken.
+    - Qt's 'InfiniteGridPass::InfiniteGridPass(const InfiniteGridPass
+      &other)': leans on 'vtable for InfiniteGridPass', which Qt's source
+      does not mark for use from outside Qt and has no code for that could be
+      taken.
+    """
+    raise NotImplementedError(
+        "'InfiniteGridPass.__init__' has no cute function yet. Qt's "
+        "'InfiniteGridPass::InfiniteGridPass()': leans on 'vtable for "
+        "InfiniteGridPass', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken. Qt's "
+        "'InfiniteGridPass::InfiniteGridPass(const InfiniteGridPass "
+        "&other)': leans on 'vtable for InfiniteGridPass', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

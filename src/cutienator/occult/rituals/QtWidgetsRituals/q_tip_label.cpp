@@ -190,3 +190,67 @@ void ritual_ZN9QTipLabel25styleSheetParentDestroyedEv(QTipLabel *self) {
 
 #endif  // QT_CONFIG(tooltip)
 #endif  // QT_CONFIG(tooltip)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(tooltip)
+#if QT_CONFIG(tooltip)
+
+#if QT_CONFIG(style_stylesheet)
+//  reads the data member QWidget * QTipLabel::styleSheetParent
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_9QTipLabel16styleSheetParent(QTipLabel *self) {
+  return self->styleSheetParent;
+}
+#endif  // QT_CONFIG(style_stylesheet)
+
+#if QT_CONFIG(style_stylesheet)
+//  writes the data member QWidget * QTipLabel::styleSheetParent
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QTipLabel16styleSheetParent(
+    QTipLabel *self,
+    QWidget *value) {
+  self->styleSheetParent = value;
+}
+#endif  // QT_CONFIG(style_stylesheet)
+
+//  reads the data member QWidget * QTipLabel::widget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_9QTipLabel6widget(QTipLabel *self) {
+  return self->widget;
+}
+
+//  writes the data member QWidget * QTipLabel::widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QTipLabel6widget(QTipLabel *self, QWidget *value) {
+  self->widget = value;
+}
+
+//  reads the data member QRect QTipLabel::rect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_9QTipLabel4rect(QTipLabel *self) {
+  return &self->rect;
+}
+
+//  writes the data member QRect QTipLabel::rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QTipLabel4rect(QTipLabel *self, const QRect *value) {
+  self->rect = *value;
+}
+
+//  reads the data member bool QTipLabel::fadingOut
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9QTipLabel9fadingOut(QTipLabel *self) {
+  return self->fadingOut;
+}
+
+//  writes the data member bool QTipLabel::fadingOut
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QTipLabel9fadingOut(QTipLabel *self, bool value) {
+  self->fadingOut = value;
+}
+
+#endif  // QT_CONFIG(tooltip)
+#endif  // QT_CONFIG(tooltip)

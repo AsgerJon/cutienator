@@ -13,6 +13,14 @@
     ],
     "ritual_ZN23QGeoPositionInfoPrivate3getERK16QGeoPositionInfo": [
       "address", "address"
+    ],
+    "ritual_get_23QGeoPositionInfoPrivate9timestamp": ["address", "address"],
+    "ritual_set_23QGeoPositionInfoPrivate9timestamp": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QGeoPositionInfoPrivate5coord": ["address", "address"],
+    "ritual_set_23QGeoPositionInfoPrivate5coord": [
+      "nothing", "address", "address"
     ]
   }
 }

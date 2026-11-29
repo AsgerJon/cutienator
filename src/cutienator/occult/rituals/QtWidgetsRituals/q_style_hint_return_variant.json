@@ -5,6 +5,11 @@
   ],
   "sigils": {
     "ritual_ZN23QStyleHintReturnVariantC1Ev": ["address"],
-    "ritual_ZN23QStyleHintReturnVariantD1Ev": ["nothing", "address"]
+    "ritual_ZN23QStyleHintReturnVariantD1Ev": ["nothing", "address"],
+    "ritual_ZN23QStyleHintReturnVariantC1ERKS_": ["address", "address"],
+    "ritual_get_23QStyleHintReturnVariant7variant": ["address", "address"],
+    "ritual_set_23QStyleHintReturnVariant7variant": [
+      "nothing", "address", "address"
+    ]
   }
 }

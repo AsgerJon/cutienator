@@ -49,6 +49,7 @@
     "ritual_ZNK15QRadialGradient11focalRadiusEv": ["double", "address"],
     "ritual_ZN15QRadialGradient14setFocalRadiusEd": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_ZN15QRadialGradientC1ERKS_": ["address", "address"]
   }
 }

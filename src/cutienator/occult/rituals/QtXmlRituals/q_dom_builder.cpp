@@ -679,3 +679,104 @@ QString *ritual_ZN11QDomBuilder17dtdInternalSubsetERK7QString(
 
 #endif  // QT_CONFIG(dom)
 #endif  // QT_CONFIG(dom)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(dom)
+#if QT_CONFIG(dom)
+
+//  QDomBuilder::QDomBuilder(const QDomBuilder &other)
+extern "C" Q_DECL_EXPORT
+QDomBuilder *ritual_ZN11QDomBuilderC1ERKS_(const QDomBuilder *other) {
+  return new QDomBuilder(*other);
+}
+
+//  reads the data member QDomDocument::ParseResult QDomBuilder::parseResult
+extern "C" Q_DECL_EXPORT
+QDomDocument::ParseResult *ritual_get_11QDomBuilder11parseResult(
+    QDomBuilder *self) {
+  return &self->parseResult;
+}
+
+//  writes the data member QDomDocument::ParseResult QDomBuilder::parseResult
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QDomBuilder11parseResult(
+    QDomBuilder *self,
+    const QDomDocument::ParseResult *value) {
+  self->parseResult = *value;
+}
+
+//  reads the data member QDomDocumentPrivate * QDomBuilder::doc
+extern "C" Q_DECL_EXPORT
+QDomDocumentPrivate *ritual_get_11QDomBuilder3doc(QDomBuilder *self) {
+  return self->doc;
+}
+
+//  writes the data member QDomDocumentPrivate * QDomBuilder::doc
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QDomBuilder3doc(
+    QDomBuilder *self,
+    QDomDocumentPrivate *value) {
+  self->doc = value;
+}
+
+//  reads the data member QDomNodePrivate * QDomBuilder::node
+extern "C" Q_DECL_EXPORT
+QDomNodePrivate *ritual_get_11QDomBuilder4node(QDomBuilder *self) {
+  return self->node;
+}
+
+//  writes the data member QDomNodePrivate * QDomBuilder::node
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QDomBuilder4node(
+    QDomBuilder *self,
+    QDomNodePrivate *value) {
+  self->node = value;
+}
+
+//  reads the data member QXmlStreamReader * QDomBuilder::reader
+extern "C" Q_DECL_EXPORT
+QXmlStreamReader *ritual_get_11QDomBuilder6reader(QDomBuilder *self) {
+  return self->reader;
+}
+
+//  writes the data member QXmlStreamReader * QDomBuilder::reader
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QDomBuilder6reader(
+    QDomBuilder *self,
+    QXmlStreamReader *value) {
+  self->reader = value;
+}
+
+//  reads the data member QString QDomBuilder::entityName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_11QDomBuilder10entityName(QDomBuilder *self) {
+  return new QString(self->entityName);
+}
+
+//  writes the data member QString QDomBuilder::entityName
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QDomBuilder10entityName(
+    QDomBuilder *self,
+    const QString *value) {
+  self->entityName = *value;
+}
+
+//  reads the data member QDomDocument::ParseOptions
+//      QDomBuilder::parseOptions
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QDomBuilder12parseOptions(QDomBuilder *self) {
+  return static_cast<int>(self->parseOptions.toInt());
+}
+
+//  writes the data member QDomDocument::ParseOptions
+//      QDomBuilder::parseOptions
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QDomBuilder12parseOptions(QDomBuilder *self, int value) {
+  self->parseOptions = QFlags<QDomDocument::ParseOption>::fromInt(value);
+}
+
+#endif  // QT_CONFIG(dom)
+#endif  // QT_CONFIG(dom)

@@ -14,10 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class NodeList(CuteMixin, metaclass=MetaCute):
@@ -32,8 +35,10 @@ class NodeList(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSSGSceneDesc::NodeList yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QSSGSceneDesc::NodeList yet. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QSSGSceneDesc::NodeList that Python can read are attributes, 1 in all:
+  'count'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -43,6 +48,8 @@ class NodeList(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSSGSceneDesc::NodeList::~NodeList()': the destructor: Python
     removes its C++ QSSGSceneDesc::NodeList by it, and has no other use for
     it.
+  - Qt's 'reads the data member Node ** QSSGSceneDesc::NodeList::head': gives
+    a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -56,9 +63,6 @@ class NodeList(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSSGSceneDesc::NodeList back gives a copy the ritual
     made for Python, in a new cute QSSGSceneDesc::NodeList.
-  - Each name of Qt's QSSGSceneDesc::NodeList that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -83,6 +87,12 @@ class NodeList(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGSceneDesc::NodeList, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  count = Field()
 
   #  Virtual Variables
 
@@ -90,9 +100,28 @@ class NodeList(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @count.GET
+  def _getCount(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QSSGSceneDesc::NodeList::count'.
+    """
+    #  reads the data member qsizetype QSSGSceneDesc::NodeList::count
+    return self.uglySide.call('ritual_get_13QSSGSceneDesc8NodeList5count')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @count.SET
+  def _setCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QSSGSceneDesc::NodeList::count'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('count', value, int)
+    #  writes the data member qsizetype QSSGSceneDesc::NodeList::count
+    self.uglySide.call('ritual_set_13QSSGSceneDesc8NodeList5count', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -102,20 +131,43 @@ class NodeList(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> NodeList:
+    """
+    Gives a new QSSGSceneDesc::NodeList made by Qt's copy constructor: a C++
+    QSSGSceneDesc::NodeList of its own, which Python owns, holding what this
+    one holds.
+    """
+    return NodeList(self)
+
+  def __deepcopy__(self, memo: dict) -> NodeList:
+    """As '__copy__': C++ copies a QSSGSceneDesc::NodeList whole."""
+    return NodeList(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: NodeList) -> None:
     """
-    Qt's 'QSSGSceneDesc::NodeList::NodeList(void *const *data, qsizetype n)':
-    names 'void *const', which has no cute class yet.
+    Notes what was given, for Qt's 'QSSGSceneDesc::NodeList::NodeList(const
+    QSSGSceneDesc::NodeList &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgscenedesc-nodelist.html#NodeList
+
+    Parameters
+    ----------
+
+    other : NodeList
+      Passed on as a value: Qt reads the C++ QSSGSceneDesc::NodeList, which
+      stays Python's own.
     """
-    raise NotImplementedError(
-        "'QSSGSceneDesc.NodeList.__init__' has no cute function yet. Qt's "
-        "'QSSGSceneDesc::NodeList::NodeList(void *const *data, qsizetype "
-        "n)': names 'void *const', which has no cute class yet.")
+    #  QSSGSceneDesc::NodeList::NodeList(const QSSGSceneDesc::NodeList
+    #      &other)
+    self._noteCreation(NodeList, lambda: Rituals.call(
+        'ritual_ZN13QSSGSceneDesc8NodeListC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

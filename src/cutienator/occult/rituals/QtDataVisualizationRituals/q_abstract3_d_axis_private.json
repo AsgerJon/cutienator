@@ -63,6 +63,60 @@
     ],
     "ritual_own_ZN22QAbstract3DAxisPrivate12updateLabelsEv": [
       "nothing", "address"
+    ],
+    "ritual_get_22QAbstract3DAxisPrivate5q_ptr": ["address", "address"],
+    "ritual_set_22QAbstract3DAxisPrivate5q_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QAbstract3DAxisPrivate7m_title": ["text", "address"],
+    "ritual_set_22QAbstract3DAxisPrivate7m_title": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QAbstract3DAxisPrivate8m_labels": ["address", "address"],
+    "ritual_set_22QAbstract3DAxisPrivate8m_labels": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QAbstract3DAxisPrivate13m_orientation": ["int", "address"],
+    "ritual_set_22QAbstract3DAxisPrivate13m_orientation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QAbstract3DAxisPrivate6m_type": ["int", "address"],
+    "ritual_set_22QAbstract3DAxisPrivate6m_type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QAbstract3DAxisPrivate15m_isDefaultAxis": [
+      "bool", "address"
+    ],
+    "ritual_set_22QAbstract3DAxisPrivate15m_isDefaultAxis": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QAbstract3DAxisPrivate5m_min": ["float", "address"],
+    "ritual_set_22QAbstract3DAxisPrivate5m_min": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_22QAbstract3DAxisPrivate5m_max": ["float", "address"],
+    "ritual_set_22QAbstract3DAxisPrivate5m_max": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_22QAbstract3DAxisPrivate12m_autoAdjust": ["bool", "address"],
+    "ritual_set_22QAbstract3DAxisPrivate12m_autoAdjust": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QAbstract3DAxisPrivate19m_labelAutoRotation": [
+      "float", "address"
+    ],
+    "ritual_set_22QAbstract3DAxisPrivate19m_labelAutoRotation": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_22QAbstract3DAxisPrivate14m_titleVisible": [
+      "bool", "address"
+    ],
+    "ritual_set_22QAbstract3DAxisPrivate14m_titleVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QAbstract3DAxisPrivate12m_titleFixed": ["bool", "address"],
+    "ritual_set_22QAbstract3DAxisPrivate12m_titleFixed": [
+      "nothing", "address", "bool"
     ]
   }
 }

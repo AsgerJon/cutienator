@@ -61,6 +61,24 @@
     ],
     "ritual_own_ZNK36QDeclarativePolygonMapItemPrivateCPU8containsERK7QPointF": [
       "bool", "address", "address"
+    ],
+    "ritual_get_36QDeclarativePolygonMapItemPrivateCPU7m_shape": [
+      "address", "address"
+    ],
+    "ritual_set_36QDeclarativePolygonMapItemPrivateCPU7m_shape": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_36QDeclarativePolygonMapItemPrivateCPU11m_shapePath": [
+      "address", "address"
+    ],
+    "ritual_set_36QDeclarativePolygonMapItemPrivateCPU11m_shapePath": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_36QDeclarativePolygonMapItemPrivateCPU13m_painterPath": [
+      "address", "address"
+    ],
+    "ritual_set_36QDeclarativePolygonMapItemPrivateCPU13m_painterPath": [
+      "nothing", "address", "address"
     ]
   }
 }

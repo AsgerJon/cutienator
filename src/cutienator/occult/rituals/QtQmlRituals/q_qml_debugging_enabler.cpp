@@ -94,3 +94,19 @@ void ritual_ZN20QQmlDebuggingEnablerD1Ev(QQmlDebuggingEnabler *self) {
 }
 
 #endif  // QT_CONFIG(qml_debug)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_debug)
+
+//  QQmlDebuggingEnabler::QQmlDebuggingEnabler(const QQmlDebuggingEnabler
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlDebuggingEnabler *ritual_ZN20QQmlDebuggingEnablerC1ERKS_(
+    const QQmlDebuggingEnabler *other) {
+  return new QQmlDebuggingEnabler(*other);
+}
+
+#endif  // QT_CONFIG(qml_debug)

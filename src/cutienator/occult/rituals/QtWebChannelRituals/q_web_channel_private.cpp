@@ -35,3 +35,50 @@ void ritual_ZN18QWebChannelPrivate21_q_transportDestroyedEP7QObject(
     QObject *object) {
   self->_q_transportDestroyed(object);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtWebChannel/qwebchannelabstracttransport.h>
+#include <QtCore/qlist.h>
+
+//  QWebChannelPrivate::QWebChannelPrivate()
+extern "C" Q_DECL_EXPORT
+QWebChannelPrivate *ritual_ZN18QWebChannelPrivateC1Ev() {
+  return new QWebChannelPrivate();
+}
+
+//  reads the data member QList<QWebChannelAbstractTransport *>
+//      QWebChannelPrivate::transports
+extern "C" Q_DECL_EXPORT
+QList<QWebChannelAbstractTransport *> *ritual_get_18QWebChannelPrivate10transports(
+    QWebChannelPrivate *self) {
+  return &self->transports;
+}
+
+//  writes the data member QList<QWebChannelAbstractTransport *>
+//      QWebChannelPrivate::transports
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWebChannelPrivate10transports(
+    QWebChannelPrivate *self,
+    const QList<QWebChannelAbstractTransport *> *value) {
+  self->transports = *value;
+}
+
+//  reads the data member QMetaObjectPublisher *
+//      QWebChannelPrivate::publisher
+extern "C" Q_DECL_EXPORT
+QMetaObjectPublisher *ritual_get_18QWebChannelPrivate9publisher(
+    QWebChannelPrivate *self) {
+  return self->publisher;
+}
+
+//  writes the data member QMetaObjectPublisher *
+//      QWebChannelPrivate::publisher
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWebChannelPrivate9publisher(
+    QWebChannelPrivate *self,
+    QMetaObjectPublisher *value) {
+  self->publisher = value;
+}

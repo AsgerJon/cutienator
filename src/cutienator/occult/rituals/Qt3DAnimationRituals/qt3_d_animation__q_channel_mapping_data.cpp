@@ -13,3 +13,107 @@ void ritual_ZN13Qt3DAnimation19QChannelMappingDataD1Ev(
     Qt3DAnimation::QChannelMappingData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <Qt3DCore/qnodeid.h>
+
+//  Qt3DAnimation::QChannelMappingData::QChannelMappingData()
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QChannelMappingData *ritual_ZN13Qt3DAnimation19QChannelMappingDataC1Ev() {
+  return new Qt3DAnimation::QChannelMappingData();
+}
+
+//  Qt3DAnimation::QChannelMappingData::QChannelMappingData(const
+//      Qt3DAnimation::QChannelMappingData &other)
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QChannelMappingData *ritual_ZN13Qt3DAnimation19QChannelMappingDataC1ERKS0_(
+    const Qt3DAnimation::QChannelMappingData *other) {
+  return new Qt3DAnimation::QChannelMappingData(*other);
+}
+
+//  reads the data member QString
+//      Qt3DAnimation::QChannelMappingData::channelName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13Qt3DAnimation19QChannelMappingData11channelName(
+    Qt3DAnimation::QChannelMappingData *self) {
+  return new QString(self->channelName);
+}
+
+//  writes the data member QString
+//      Qt3DAnimation::QChannelMappingData::channelName
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation19QChannelMappingData11channelName(
+    Qt3DAnimation::QChannelMappingData *self,
+    const QString *value) {
+  self->channelName = *value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DAnimation::QChannelMappingData::targetId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_13Qt3DAnimation19QChannelMappingData8targetId(
+    Qt3DAnimation::QChannelMappingData *self) {
+  return &self->targetId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DAnimation::QChannelMappingData::targetId
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation19QChannelMappingData8targetId(
+    Qt3DAnimation::QChannelMappingData *self,
+    const Qt3DCore::QNodeId *value) {
+  self->targetId = *value;
+}
+
+//  reads the data member int Qt3DAnimation::QChannelMappingData::type
+extern "C" Q_DECL_EXPORT
+int ritual_get_13Qt3DAnimation19QChannelMappingData4type(
+    Qt3DAnimation::QChannelMappingData *self) {
+  return self->type;
+}
+
+//  writes the data member int Qt3DAnimation::QChannelMappingData::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation19QChannelMappingData4type(
+    Qt3DAnimation::QChannelMappingData *self,
+    int value) {
+  self->type = value;
+}
+
+//  reads the data member int
+//      Qt3DAnimation::QChannelMappingData::componentCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_13Qt3DAnimation19QChannelMappingData14componentCount(
+    Qt3DAnimation::QChannelMappingData *self) {
+  return self->componentCount;
+}
+
+//  writes the data member int
+//      Qt3DAnimation::QChannelMappingData::componentCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation19QChannelMappingData14componentCount(
+    Qt3DAnimation::QChannelMappingData *self,
+    int value) {
+  self->componentCount = value;
+}
+
+//  reads the data member const char *
+//      Qt3DAnimation::QChannelMappingData::propertyName
+extern "C" Q_DECL_EXPORT
+const char *ritual_get_13Qt3DAnimation19QChannelMappingData12propertyName(
+    Qt3DAnimation::QChannelMappingData *self) {
+  return self->propertyName;
+}
+
+//  writes the data member const char *
+//      Qt3DAnimation::QChannelMappingData::propertyName
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation19QChannelMappingData12propertyName(
+    Qt3DAnimation::QChannelMappingData *self,
+    const char *value) {
+  self->propertyName = value;
+}

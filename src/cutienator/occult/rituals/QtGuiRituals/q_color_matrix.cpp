@@ -132,3 +132,61 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN12QColorMatrixD1Ev(QColorMatrix *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QColorMatrix::QColorMatrix()
+extern "C" Q_DECL_EXPORT
+QColorMatrix *ritual_ZN12QColorMatrixC1Ev() {
+  return new QColorMatrix();
+}
+
+//  QColorMatrix::QColorMatrix(const QColorMatrix &other)
+extern "C" Q_DECL_EXPORT
+QColorMatrix *ritual_ZN12QColorMatrixC1ERKS_(const QColorMatrix *other) {
+  return new QColorMatrix(*other);
+}
+
+//  reads the data member QColorVector QColorMatrix::r
+extern "C" Q_DECL_EXPORT
+QColorVector *ritual_get_12QColorMatrix1r(QColorMatrix *self) {
+  return &self->r;
+}
+
+//  writes the data member QColorVector QColorMatrix::r
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QColorMatrix1r(
+    QColorMatrix *self,
+    const QColorVector *value) {
+  self->r = *value;
+}
+
+//  reads the data member QColorVector QColorMatrix::g
+extern "C" Q_DECL_EXPORT
+QColorVector *ritual_get_12QColorMatrix1g(QColorMatrix *self) {
+  return &self->g;
+}
+
+//  writes the data member QColorVector QColorMatrix::g
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QColorMatrix1g(
+    QColorMatrix *self,
+    const QColorVector *value) {
+  self->g = *value;
+}
+
+//  reads the data member QColorVector QColorMatrix::b
+extern "C" Q_DECL_EXPORT
+QColorVector *ritual_get_12QColorMatrix1b(QColorMatrix *self) {
+  return &self->b;
+}
+
+//  writes the data member QColorVector QColorMatrix::b
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QColorMatrix1b(
+    QColorMatrix *self,
+    const QColorVector *value) {
+  self->b = *value;
+}

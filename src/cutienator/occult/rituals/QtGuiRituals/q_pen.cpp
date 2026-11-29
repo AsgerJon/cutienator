@@ -361,3 +361,37 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QPen__QList_qreal(QList<qreal> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QList<QPen>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QPen> *ritual_list_make_QPen() {
+  return new QList<QPen>();
+}
+
+//  void QList<QPen>::append(const QPen &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QPen(QList<QPen> *self, const QPen *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QPen>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QPen(const QList<QPen> *self) {
+  return self->size();
+}
+
+//  const QPen &QList<QPen>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QPen *ritual_list_at_QPen(const QList<QPen> *self, long long index) {
+  return new QPen(self->at(index));
+}
+
+//  QList<QPen>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QPen(QList<QPen> *self) {
+  delete self;
+}

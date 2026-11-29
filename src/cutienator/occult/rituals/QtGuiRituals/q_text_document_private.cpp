@@ -813,3 +813,608 @@ void ritual_ZN20QTextDocumentPrivate20mergeCachedResourcesEPKS_(
     const QTextDocumentPrivate *priv) {
   self->mergeCachedResources(priv);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qtextoption.h>
+#include <QtGui/6.12.0/QtGui/private/qcssparser_p.h>
+#include <QtCore/qsize.h>
+#include <QtCore/qurl.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member bool QTextDocumentPrivate::wasUndoAvailable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QTextDocumentPrivate16wasUndoAvailable(
+    QTextDocumentPrivate *self) {
+  return self->wasUndoAvailable;
+}
+
+//  writes the data member bool QTextDocumentPrivate::wasUndoAvailable
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate16wasUndoAvailable(
+    QTextDocumentPrivate *self,
+    bool value) {
+  self->wasUndoAvailable = value;
+}
+
+//  reads the data member bool QTextDocumentPrivate::wasRedoAvailable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QTextDocumentPrivate16wasRedoAvailable(
+    QTextDocumentPrivate *self) {
+  return self->wasRedoAvailable;
+}
+
+//  writes the data member bool QTextDocumentPrivate::wasRedoAvailable
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate16wasRedoAvailable(
+    QTextDocumentPrivate *self,
+    bool value) {
+  self->wasRedoAvailable = value;
+}
+
+//  reads the data member QString QTextDocumentPrivate::text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QTextDocumentPrivate4text(QTextDocumentPrivate *self) {
+  return new QString(self->text);
+}
+
+//  writes the data member QString QTextDocumentPrivate::text
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate4text(
+    QTextDocumentPrivate *self,
+    const QString *value) {
+  self->text = *value;
+}
+
+//  reads the data member uint
+//      QTextDocumentPrivate::unreachableCharacterCount
+extern "C" Q_DECL_EXPORT
+uint ritual_get_20QTextDocumentPrivate25unreachableCharacterCount(
+    QTextDocumentPrivate *self) {
+  return self->unreachableCharacterCount;
+}
+
+//  writes the data member uint
+//      QTextDocumentPrivate::unreachableCharacterCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate25unreachableCharacterCount(
+    QTextDocumentPrivate *self,
+    uint value) {
+  self->unreachableCharacterCount = value;
+}
+
+//  reads the data member QList<QTextUndoCommand>
+//      QTextDocumentPrivate::undoStack
+extern "C" Q_DECL_EXPORT
+QList<QTextUndoCommand> *ritual_get_20QTextDocumentPrivate9undoStack(
+    QTextDocumentPrivate *self) {
+  return &self->undoStack;
+}
+
+//  writes the data member QList<QTextUndoCommand>
+//      QTextDocumentPrivate::undoStack
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate9undoStack(
+    QTextDocumentPrivate *self,
+    const QList<QTextUndoCommand> *value) {
+  self->undoStack = *value;
+}
+
+//  reads the data member bool QTextDocumentPrivate::undoEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QTextDocumentPrivate11undoEnabled(
+    QTextDocumentPrivate *self) {
+  return self->undoEnabled;
+}
+
+//  writes the data member bool QTextDocumentPrivate::undoEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate11undoEnabled(
+    QTextDocumentPrivate *self,
+    bool value) {
+  self->undoEnabled = value;
+}
+
+//  reads the data member int QTextDocumentPrivate::undoState
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QTextDocumentPrivate9undoState(QTextDocumentPrivate *self) {
+  return self->undoState;
+}
+
+//  writes the data member int QTextDocumentPrivate::undoState
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate9undoState(
+    QTextDocumentPrivate *self,
+    int value) {
+  self->undoState = value;
+}
+
+//  reads the data member int QTextDocumentPrivate::revision
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QTextDocumentPrivate8revision(QTextDocumentPrivate *self) {
+  return self->revision;
+}
+
+//  writes the data member int QTextDocumentPrivate::revision
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate8revision(
+    QTextDocumentPrivate *self,
+    int value) {
+  self->revision = value;
+}
+
+//  reads the data member int QTextDocumentPrivate::modifiedState
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QTextDocumentPrivate13modifiedState(
+    QTextDocumentPrivate *self) {
+  return self->modifiedState;
+}
+
+//  writes the data member int QTextDocumentPrivate::modifiedState
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate13modifiedState(
+    QTextDocumentPrivate *self,
+    int value) {
+  self->modifiedState = value;
+}
+
+//  reads the data member bool QTextDocumentPrivate::modified
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QTextDocumentPrivate8modified(QTextDocumentPrivate *self) {
+  return self->modified;
+}
+
+//  writes the data member bool QTextDocumentPrivate::modified
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate8modified(
+    QTextDocumentPrivate *self,
+    bool value) {
+  self->modified = value;
+}
+
+//  reads the data member int QTextDocumentPrivate::editBlock
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QTextDocumentPrivate9editBlock(QTextDocumentPrivate *self) {
+  return self->editBlock;
+}
+
+//  writes the data member int QTextDocumentPrivate::editBlock
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate9editBlock(
+    QTextDocumentPrivate *self,
+    int value) {
+  self->editBlock = value;
+}
+
+//  reads the data member int QTextDocumentPrivate::editBlockCursorPosition
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QTextDocumentPrivate23editBlockCursorPosition(
+    QTextDocumentPrivate *self) {
+  return self->editBlockCursorPosition;
+}
+
+//  writes the data member int QTextDocumentPrivate::editBlockCursorPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate23editBlockCursorPosition(
+    QTextDocumentPrivate *self,
+    int value) {
+  self->editBlockCursorPosition = value;
+}
+
+//  reads the data member int QTextDocumentPrivate::docChangeFrom
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QTextDocumentPrivate13docChangeFrom(
+    QTextDocumentPrivate *self) {
+  return self->docChangeFrom;
+}
+
+//  writes the data member int QTextDocumentPrivate::docChangeFrom
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate13docChangeFrom(
+    QTextDocumentPrivate *self,
+    int value) {
+  self->docChangeFrom = value;
+}
+
+//  reads the data member int QTextDocumentPrivate::docChangeOldLength
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QTextDocumentPrivate18docChangeOldLength(
+    QTextDocumentPrivate *self) {
+  return self->docChangeOldLength;
+}
+
+//  writes the data member int QTextDocumentPrivate::docChangeOldLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate18docChangeOldLength(
+    QTextDocumentPrivate *self,
+    int value) {
+  self->docChangeOldLength = value;
+}
+
+//  reads the data member int QTextDocumentPrivate::docChangeLength
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QTextDocumentPrivate15docChangeLength(
+    QTextDocumentPrivate *self) {
+  return self->docChangeLength;
+}
+
+//  writes the data member int QTextDocumentPrivate::docChangeLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate15docChangeLength(
+    QTextDocumentPrivate *self,
+    int value) {
+  self->docChangeLength = value;
+}
+
+//  reads the data member bool QTextDocumentPrivate::framesDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QTextDocumentPrivate11framesDirty(
+    QTextDocumentPrivate *self) {
+  return self->framesDirty;
+}
+
+//  writes the data member bool QTextDocumentPrivate::framesDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate11framesDirty(
+    QTextDocumentPrivate *self,
+    bool value) {
+  self->framesDirty = value;
+}
+
+//  reads the data member QTextFrame * QTextDocumentPrivate::rtFrame
+extern "C" Q_DECL_EXPORT
+QTextFrame *ritual_get_20QTextDocumentPrivate7rtFrame(
+    QTextDocumentPrivate *self) {
+  return self->rtFrame;
+}
+
+//  writes the data member QTextFrame * QTextDocumentPrivate::rtFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate7rtFrame(
+    QTextDocumentPrivate *self,
+    QTextFrame *value) {
+  self->rtFrame = value;
+}
+
+//  reads the data member QAbstractTextDocumentLayout *
+//      QTextDocumentPrivate::lout
+extern "C" Q_DECL_EXPORT
+QAbstractTextDocumentLayout *ritual_get_20QTextDocumentPrivate4lout(
+    QTextDocumentPrivate *self) {
+  return self->lout;
+}
+
+//  writes the data member QAbstractTextDocumentLayout *
+//      QTextDocumentPrivate::lout
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate4lout(
+    QTextDocumentPrivate *self,
+    QAbstractTextDocumentLayout *value) {
+  self->lout = value;
+}
+
+//  reads the data member int
+//      QTextDocumentPrivate::initialBlockCharFormatIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QTextDocumentPrivate27initialBlockCharFormatIndex(
+    QTextDocumentPrivate *self) {
+  return self->initialBlockCharFormatIndex;
+}
+
+//  writes the data member int
+//      QTextDocumentPrivate::initialBlockCharFormatIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate27initialBlockCharFormatIndex(
+    QTextDocumentPrivate *self,
+    int value) {
+  self->initialBlockCharFormatIndex = value;
+}
+
+//  reads the data member QMap<int, QTextObject *>
+//      QTextDocumentPrivate::objects
+extern "C" Q_DECL_EXPORT
+QMap<int, QTextObject *> *ritual_get_20QTextDocumentPrivate7objects(
+    QTextDocumentPrivate *self) {
+  return &self->objects;
+}
+
+//  writes the data member QMap<int, QTextObject *>
+//      QTextDocumentPrivate::objects
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate7objects(
+    QTextDocumentPrivate *self,
+    const QMap<int, QTextObject *> *value) {
+  self->objects = *value;
+}
+
+//  reads the data member QString QTextDocumentPrivate::defaultStyleSheet
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QTextDocumentPrivate17defaultStyleSheet(
+    QTextDocumentPrivate *self) {
+  return new QString(self->defaultStyleSheet);
+}
+
+//  writes the data member QString QTextDocumentPrivate::defaultStyleSheet
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate17defaultStyleSheet(
+    QTextDocumentPrivate *self,
+    const QString *value) {
+  self->defaultStyleSheet = *value;
+}
+
+//  reads the data member int QTextDocumentPrivate::lastBlockCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QTextDocumentPrivate14lastBlockCount(
+    QTextDocumentPrivate *self) {
+  return self->lastBlockCount;
+}
+
+//  writes the data member int QTextDocumentPrivate::lastBlockCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate14lastBlockCount(
+    QTextDocumentPrivate *self,
+    int value) {
+  self->lastBlockCount = value;
+}
+
+//  reads the data member bool QTextDocumentPrivate::inContentsChange
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QTextDocumentPrivate16inContentsChange(
+    QTextDocumentPrivate *self) {
+  return self->inContentsChange;
+}
+
+//  writes the data member bool QTextDocumentPrivate::inContentsChange
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate16inContentsChange(
+    QTextDocumentPrivate *self,
+    bool value) {
+  self->inContentsChange = value;
+}
+
+//  reads the data member bool QTextDocumentPrivate::layoutEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QTextDocumentPrivate13layoutEnabled(
+    QTextDocumentPrivate *self) {
+  return self->layoutEnabled;
+}
+
+//  writes the data member bool QTextDocumentPrivate::layoutEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate13layoutEnabled(
+    QTextDocumentPrivate *self,
+    bool value) {
+  self->layoutEnabled = value;
+}
+
+//  reads the data member QTextOption QTextDocumentPrivate::defaultTextOption
+extern "C" Q_DECL_EXPORT
+QTextOption *ritual_get_20QTextDocumentPrivate17defaultTextOption(
+    QTextDocumentPrivate *self) {
+  return &self->defaultTextOption;
+}
+
+//  writes the data member QTextOption
+//      QTextDocumentPrivate::defaultTextOption
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate17defaultTextOption(
+    QTextDocumentPrivate *self,
+    const QTextOption *value) {
+  self->defaultTextOption = *value;
+}
+
+//  reads the data member Qt::CursorMoveStyle
+//      QTextDocumentPrivate::defaultCursorMoveStyle
+extern "C" Q_DECL_EXPORT
+Qt::CursorMoveStyle ritual_get_20QTextDocumentPrivate22defaultCursorMoveStyle(
+    QTextDocumentPrivate *self) {
+  return self->defaultCursorMoveStyle;
+}
+
+//  writes the data member Qt::CursorMoveStyle
+//      QTextDocumentPrivate::defaultCursorMoveStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate22defaultCursorMoveStyle(
+    QTextDocumentPrivate *self,
+    Qt::CursorMoveStyle value) {
+  self->defaultCursorMoveStyle = value;
+}
+
+#if !defined(QT_NO_CSSPARSER)
+//  reads the data member QCss::StyleSheet
+//      QTextDocumentPrivate::parsedDefaultStyleSheet
+extern "C" Q_DECL_EXPORT
+QCss::StyleSheet *ritual_get_20QTextDocumentPrivate23parsedDefaultStyleSheet(
+    QTextDocumentPrivate *self) {
+  return &self->parsedDefaultStyleSheet;
+}
+#endif  // !defined(QT_NO_CSSPARSER)
+
+#if !defined(QT_NO_CSSPARSER)
+//  writes the data member QCss::StyleSheet
+//      QTextDocumentPrivate::parsedDefaultStyleSheet
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate23parsedDefaultStyleSheet(
+    QTextDocumentPrivate *self,
+    const QCss::StyleSheet *value) {
+  self->parsedDefaultStyleSheet = *value;
+}
+#endif  // !defined(QT_NO_CSSPARSER)
+
+//  reads the data member int QTextDocumentPrivate::maximumBlockCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QTextDocumentPrivate17maximumBlockCount(
+    QTextDocumentPrivate *self) {
+  return self->maximumBlockCount;
+}
+
+//  writes the data member int QTextDocumentPrivate::maximumBlockCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate17maximumBlockCount(
+    QTextDocumentPrivate *self,
+    int value) {
+  self->maximumBlockCount = value;
+}
+
+//  reads the data member uint
+//      QTextDocumentPrivate::needsEnsureMaximumBlockCount
+extern "C" Q_DECL_EXPORT
+uint ritual_get_20QTextDocumentPrivate28needsEnsureMaximumBlockCount(
+    QTextDocumentPrivate *self) {
+  return self->needsEnsureMaximumBlockCount;
+}
+
+//  writes the data member uint
+//      QTextDocumentPrivate::needsEnsureMaximumBlockCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate28needsEnsureMaximumBlockCount(
+    QTextDocumentPrivate *self,
+    uint value) {
+  self->needsEnsureMaximumBlockCount = value;
+}
+
+//  reads the data member uint QTextDocumentPrivate::blockCursorAdjustment
+extern "C" Q_DECL_EXPORT
+uint ritual_get_20QTextDocumentPrivate21blockCursorAdjustment(
+    QTextDocumentPrivate *self) {
+  return self->blockCursorAdjustment;
+}
+
+//  writes the data member uint QTextDocumentPrivate::blockCursorAdjustment
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate21blockCursorAdjustment(
+    QTextDocumentPrivate *self,
+    uint value) {
+  self->blockCursorAdjustment = value;
+}
+
+//  reads the data member QSizeF QTextDocumentPrivate::pageSize
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_20QTextDocumentPrivate8pageSize(
+    QTextDocumentPrivate *self) {
+  return &self->pageSize;
+}
+
+//  writes the data member QSizeF QTextDocumentPrivate::pageSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate8pageSize(
+    QTextDocumentPrivate *self,
+    const QSizeF *value) {
+  self->pageSize = *value;
+}
+
+//  reads the data member QString QTextDocumentPrivate::title
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QTextDocumentPrivate5title(
+    QTextDocumentPrivate *self) {
+  return new QString(self->title);
+}
+
+//  writes the data member QString QTextDocumentPrivate::title
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate5title(
+    QTextDocumentPrivate *self,
+    const QString *value) {
+  self->title = *value;
+}
+
+//  reads the data member QString QTextDocumentPrivate::url
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QTextDocumentPrivate3url(QTextDocumentPrivate *self) {
+  return new QString(self->url);
+}
+
+//  writes the data member QString QTextDocumentPrivate::url
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate3url(
+    QTextDocumentPrivate *self,
+    const QString *value) {
+  self->url = *value;
+}
+
+//  reads the data member QString QTextDocumentPrivate::cssMedia
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QTextDocumentPrivate8cssMedia(
+    QTextDocumentPrivate *self) {
+  return new QString(self->cssMedia);
+}
+
+//  writes the data member QString QTextDocumentPrivate::cssMedia
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate8cssMedia(
+    QTextDocumentPrivate *self,
+    const QString *value) {
+  self->cssMedia = *value;
+}
+
+//  reads the data member QString QTextDocumentPrivate::frontMatter
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QTextDocumentPrivate11frontMatter(
+    QTextDocumentPrivate *self) {
+  return new QString(self->frontMatter);
+}
+
+//  writes the data member QString QTextDocumentPrivate::frontMatter
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate11frontMatter(
+    QTextDocumentPrivate *self,
+    const QString *value) {
+  self->frontMatter = *value;
+}
+
+//  reads the data member qreal QTextDocumentPrivate::indentWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QTextDocumentPrivate11indentWidth(
+    QTextDocumentPrivate *self) {
+  return self->indentWidth;
+}
+
+//  writes the data member qreal QTextDocumentPrivate::indentWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate11indentWidth(
+    QTextDocumentPrivate *self,
+    qreal value) {
+  self->indentWidth = value;
+}
+
+//  reads the data member qreal QTextDocumentPrivate::documentMargin
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QTextDocumentPrivate14documentMargin(
+    QTextDocumentPrivate *self) {
+  return self->documentMargin;
+}
+
+//  writes the data member qreal QTextDocumentPrivate::documentMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate14documentMargin(
+    QTextDocumentPrivate *self,
+    qreal value) {
+  self->documentMargin = value;
+}
+
+//  reads the data member QUrl QTextDocumentPrivate::baseUrl
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_20QTextDocumentPrivate7baseUrl(QTextDocumentPrivate *self) {
+  return &self->baseUrl;
+}
+
+//  writes the data member QUrl QTextDocumentPrivate::baseUrl
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate7baseUrl(
+    QTextDocumentPrivate *self,
+    const QUrl *value) {
+  self->baseUrl = *value;
+}
+
+//  a QTextDocumentPrivate::FragmentIterator a ritual of QTextDocumentPrivate
+//      gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QTextDocumentPrivate__QTextDocumentPrivate_FragmentIterator(
+    QTextDocumentPrivate::FragmentIterator *self) {
+  delete self;
+}

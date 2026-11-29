@@ -8,6 +8,8 @@
     "ritual_ZN3QV47Runtime15PushCallContext4callEPNS_17JSTypesStackFrameE": [
       "nothing", "address"
     ],
-    "ritual_ZN3QV47Runtime15PushCallContextD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV47Runtime15PushCallContextD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV47Runtime15PushCallContextC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime15PushCallContextC1ERKS1_": ["address", "address"]
   }
 }

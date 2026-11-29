@@ -37,6 +37,22 @@
     ],
     "ritual_take_CandlestickAnimation": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_20CandlestickAnimation6m_item": ["address", "address"],
+    "ritual_set_20CandlestickAnimation6m_item": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20CandlestickAnimation19m_animationDuration": [
+      "int", "address"
+    ],
+    "ritual_set_20CandlestickAnimation19m_animationDuration": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20CandlestickAnimation16m_animationCurve": [
+      "address", "address"
+    ],
+    "ritual_set_20CandlestickAnimation16m_animationCurve": [
+      "nothing", "address", "address"
     ]
   }
 }

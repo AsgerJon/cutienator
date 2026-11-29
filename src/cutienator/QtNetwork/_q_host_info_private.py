@@ -14,10 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
+from . import QHostInfo
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -35,8 +40,10 @@ class QHostInfoPrivate(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QHostInfoPrivate yet. It can be made from Python, in 1
-  way; see '__init__'.
+  No function of Qt's QHostInfoPrivate yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QHostInfoPrivate that Python
+  can read are attributes, 5 in all: 'err', 'errorStr', 'addrs', 'hostName',
+  'lookupId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,7 +54,7 @@ class QHostInfoPrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 3 functions Qt declares: 1 cannot be called and cannot be called
+  1 of the 4 functions Qt declares: 1 cannot be called and cannot be called
   through the meta-object and cannot be copied.
 
   What to expect
@@ -89,6 +96,16 @@ class QHostInfoPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHostInfoPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  err = Field()
+  errorStr = Field()
+  addrs = Field()
+  hostName = Field()
+  lookupId = Field()
 
   #  Virtual Variables
 
@@ -96,9 +113,116 @@ class QHostInfoPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @err.GET
+  def _getErr(self) -> QHostInfo.HostInfoError:
+    """
+    Reads Qt's data member 'QHostInfo::HostInfoError QHostInfoPrivate::err'.
+    """
+    #  reads the data member QHostInfo::HostInfoError QHostInfoPrivate::err
+    return QHostInfo.HostInfoError(self.uglySide.call(
+        'ritual_get_16QHostInfoPrivate3err',
+    ))
+
+  @errorStr.GET
+  def _getErrorStr(self) -> str:
+    """
+    Reads Qt's data member 'QString QHostInfoPrivate::errorStr'.
+    """
+    #  reads the data member QString QHostInfoPrivate::errorStr
+    return self.uglySide.call('ritual_get_16QHostInfoPrivate8errorStr')
+
+  @addrs.GET
+  def _getAddrs(self) -> QList[QHostAddress]:
+    """
+    Reads Qt's data member 'QList<QHostAddress> QHostInfoPrivate::addrs' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QHostInfoPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QHostAddress> QHostInfoPrivate::addrs
+    address = self.uglySide.call('ritual_get_16QHostInfoPrivate5addrs')
+    from . import QHostAddress
+    return QList[QHostAddress]._cuteInside(address, self)
+
+  @hostName.GET
+  def _getHostName(self) -> str:
+    """
+    Reads Qt's data member 'QString QHostInfoPrivate::hostName'.
+    """
+    #  reads the data member QString QHostInfoPrivate::hostName
+    return self.uglySide.call('ritual_get_16QHostInfoPrivate8hostName')
+
+  @lookupId.GET
+  def _getLookupId(self) -> int:
+    """
+    Reads Qt's data member 'int QHostInfoPrivate::lookupId'.
+    """
+    #  reads the data member int QHostInfoPrivate::lookupId
+    return self.uglySide.call('ritual_get_16QHostInfoPrivate8lookupId')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @err.SET
+  def _setErr(self, value: QHostInfo.HostInfoError) -> None:
+    """
+    Writes Qt's data member 'QHostInfo::HostInfoError QHostInfoPrivate::err'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QHostInfo.HostInfoError):
+      raise TypeException('err', value, QHostInfo.HostInfoError)
+    #  writes the data member QHostInfo::HostInfoError QHostInfoPrivate::err
+    self.uglySide.call('ritual_set_16QHostInfoPrivate3err', value.value)
+
+  @errorStr.SET
+  def _setErrorStr(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QHostInfoPrivate::errorStr'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('errorStr', value, str)
+    #  writes the data member QString QHostInfoPrivate::errorStr
+    self.uglySide.call('ritual_set_16QHostInfoPrivate8errorStr', value)
+
+  @addrs.SET
+  def _setAddrs(self, value: QList[QHostAddress]) -> None:
+    """
+    Writes Qt's data member 'QList<QHostAddress> QHostInfoPrivate::addrs'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QHostAddress
+    if isinstance(value, (list, tuple)):
+      value = QList[QHostAddress](value)
+    if not isinstance(value, QList[QHostAddress]):
+      raise TypeException('addrs', value, QList[QHostAddress])
+    #  writes the data member QList<QHostAddress> QHostInfoPrivate::addrs
+    self.uglySide.call(
+        'ritual_set_16QHostInfoPrivate5addrs', self._valueOf(value),
+    )
+
+  @hostName.SET
+  def _setHostName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QHostInfoPrivate::hostName'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('hostName', value, str)
+    #  writes the data member QString QHostInfoPrivate::hostName
+    self.uglySide.call('ritual_set_16QHostInfoPrivate8hostName', value)
+
+  @lookupId.SET
+  def _setLookupId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHostInfoPrivate::lookupId'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lookupId', value, int)
+    #  writes the data member int QHostInfoPrivate::lookupId
+    self.uglySide.call('ritual_set_16QHostInfoPrivate8lookupId', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -107,6 +231,18 @@ class QHostInfoPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QHostInfoPrivate:
+    """
+    Gives a new QHostInfoPrivate made by Qt's copy constructor: a C++
+    QHostInfoPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QHostInfoPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QHostInfoPrivate:
+    """As '__copy__': C++ copies a QHostInfoPrivate whole."""
+    return QHostInfoPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -124,6 +260,27 @@ class QHostInfoPrivate(CuteMixin, metaclass=MetaCute):
     #  QHostInfoPrivate::QHostInfoPrivate()
     self._noteCreation(QHostInfoPrivate, lambda: Rituals.call(
         'ritual_ZN16QHostInfoPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QHostInfoPrivate) -> None:
+    """
+    Notes what was given, for Qt's 'QHostInfoPrivate::QHostInfoPrivate(const
+    QHostInfoPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhostinfoprivate.html#QHostInfoPrivate
+
+    Parameters
+    ----------
+
+    other : QHostInfoPrivate
+      Passed on as a value: Qt reads the C++ QHostInfoPrivate, which stays
+      Python's own.
+    """
+    #  QHostInfoPrivate::QHostInfoPrivate(const QHostInfoPrivate &other)
+    self._noteCreation(QHostInfoPrivate, lambda: Rituals.call(
+        'ritual_ZN16QHostInfoPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

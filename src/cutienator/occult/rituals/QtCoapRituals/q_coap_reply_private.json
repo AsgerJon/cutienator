@@ -35,6 +35,36 @@
     "ritual_take_QCoapReplyPrivate": ["bool", "address", "chars", "address"],
     "ritual_own_ZN17QCoapReplyPrivate13_q_setContentERK12QHostAddressRK12QCoapMessageN6QtCoap12ResponseCodeE": [
       "nothing", "address", "address", "address", "unsigned char"
+    ],
+    "ritual_get_17QCoapReplyPrivate7request": ["address", "address"],
+    "ritual_set_17QCoapReplyPrivate7request": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QCoapReplyPrivate7message": ["address", "address"],
+    "ritual_set_17QCoapReplyPrivate7message": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QCoapReplyPrivate12responseCode": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_17QCoapReplyPrivate12responseCode": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_17QCoapReplyPrivate5error": ["unsigned char", "address"],
+    "ritual_set_17QCoapReplyPrivate5error": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_17QCoapReplyPrivate9isRunning": ["bool", "address"],
+    "ritual_set_17QCoapReplyPrivate9isRunning": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QCoapReplyPrivate10isFinished": ["bool", "address"],
+    "ritual_set_17QCoapReplyPrivate10isFinished": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QCoapReplyPrivate9isAborted": ["bool", "address"],
+    "ritual_set_17QCoapReplyPrivate9isAborted": [
+      "nothing", "address", "bool"
     ]
   }
 }

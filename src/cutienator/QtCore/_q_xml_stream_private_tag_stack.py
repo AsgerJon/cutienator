@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -35,7 +38,10 @@ class QXmlStreamPrivateTagStack(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QXmlStreamPrivateTagStack that has a ritual and that
   Python can call so far, 3 names in all: 'addToStringStorage',
   'tagStack_pop', 'tagStack_push'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QXmlStreamPrivateTagStack that Python
+  can read are attributes, 4 in all: 'tagStackStringStorage',
+  'tagStackStringStorageSize', 'initialTagStackStringStorageSize',
+  'tagsDone'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -73,8 +79,10 @@ class QXmlStreamPrivateTagStack(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QXmlStreamPrivateTagStack::NamespaceDeclaration yet.
-    None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    It can be made from Python, in 2 ways; see '__init__'. The data members
+    of Qt's QXmlStreamPrivateTagStack::NamespaceDeclaration that Python can
+    read are attributes, 2 in all: 'prefix', 'namespaceUri'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -124,6 +132,14 @@ class QXmlStreamPrivateTagStack(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QXmlStreamPrivateTagStack::NamespaceDeclaration, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    prefix = Field()
+    namespaceUri = Field()
 
     #  Virtual Variables
 
@@ -131,9 +147,78 @@ class QXmlStreamPrivateTagStack(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @prefix.GET
+    def _getPrefix(self) -> QtPrivate.XmlStringRef:
+      """
+      Reads Qt's data member 'QXmlStreamPrivateTagStack::XmlStringRef
+      QXmlStreamPrivateTagStack::NamespaceDeclaration::prefix' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QXmlStreamPrivateTagStack::NamespaceDeclaration. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member XmlStringRef
+      #      QXmlStreamPrivateTagStack::NamespaceDeclaration::prefix
+      address = self.uglySide.call(
+          'ritual_get_25QXmlStreamPrivateTagStack20NamespaceDeclaration6pre'
+          'fix',
+      )
+      return QtPrivate.XmlStringRef._cuteInside(address, self)
+
+    @namespaceUri.GET
+    def _getNamespaceUri(self) -> QtPrivate.XmlStringRef:
+      """
+      Reads Qt's data member 'QXmlStreamPrivateTagStack::XmlStringRef
+      QXmlStreamPrivateTagStack::NamespaceDeclaration::namespaceUri' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this
+      QXmlStreamPrivateTagStack::NamespaceDeclaration. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member XmlStringRef
+      #      QXmlStreamPrivateTagStack::NamespaceDeclaration::namespaceUri
+      address = self.uglySide.call(
+          'ritual_get_25QXmlStreamPrivateTagStack20NamespaceDeclaration12na'
+          'mespaceUri',
+      )
+      return QtPrivate.XmlStringRef._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @prefix.SET
+    def _setPrefix(self, value: QtPrivate.XmlStringRef) -> None:
+      """
+      Writes Qt's data member 'QXmlStreamPrivateTagStack::XmlStringRef
+      QXmlStreamPrivateTagStack::NamespaceDeclaration::prefix'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QtPrivate.XmlStringRef):
+        raise TypeException('prefix', value, QtPrivate.XmlStringRef)
+      #  writes the data member XmlStringRef
+      #      QXmlStreamPrivateTagStack::NamespaceDeclaration::prefix
+      self.uglySide.call(
+          'ritual_set_25QXmlStreamPrivateTagStack20NamespaceDeclaration6pre'
+          'fix',
+          self._valueOf(value),
+      )
+
+    @namespaceUri.SET
+    def _setNamespaceUri(self, value: QtPrivate.XmlStringRef) -> None:
+      """
+      Writes Qt's data member 'QXmlStreamPrivateTagStack::XmlStringRef
+      QXmlStreamPrivateTagStack::NamespaceDeclaration::namespaceUri'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QtPrivate.XmlStringRef):
+        raise TypeException('namespaceUri', value, QtPrivate.XmlStringRef)
+      #  writes the data member XmlStringRef
+      #      QXmlStreamPrivateTagStack::NamespaceDeclaration::namespaceUri
+      self.uglySide.call(
+          'ritual_set_25QXmlStreamPrivateTagStack20NamespaceDeclaration12na'
+          'mespaceUri',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,9 +228,72 @@ class QXmlStreamPrivateTagStack(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> NamespaceDeclaration:
+      """
+      Gives a new QXmlStreamPrivateTagStack::NamespaceDeclaration made by
+      Qt's copy constructor: a C++
+      QXmlStreamPrivateTagStack::NamespaceDeclaration of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QXmlStreamPrivateTagStack.NamespaceDeclaration(self)
+
+    def __deepcopy__(self, memo: dict) -> NamespaceDeclaration:
+      """As '__copy__': C++ copies a QXmlStreamPrivateTagStack::NamespaceDeclaration whole."""
+      return QXmlStreamPrivateTagStack.NamespaceDeclaration(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QXmlStreamPrivateTagStack::NamespaceDeclaration::NamespaceDeclaration(
+      )', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlstreamprivatetagstack-namespacedeclaration.html
+      """
+      #  QXmlStreamPrivateTagStack::NamespaceDeclaration::
+      #      NamespaceDeclaration()
+      self._noteCreation(
+          QXmlStreamPrivateTagStack.NamespaceDeclaration, lambda: Rituals.call(
+              'ritual_ZN25QXmlStreamPrivateTagStack20NamespaceDeclarationC1'
+              'Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QXmlStreamPrivateTagStack.NamespaceDeclaration,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QXmlStreamPrivateTagStack::NamespaceDeclaration::NamespaceDeclaration(
+      const QXmlStreamPrivateTagStack::NamespaceDeclaration &other)', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlstreamprivatetagstack-namespacedeclaration.html
+
+      Parameters
+      ----------
+
+      other : QXmlStreamPrivateTagStack.NamespaceDeclaration
+        Passed on as a value: Qt reads the C++
+        QXmlStreamPrivateTagStack::NamespaceDeclaration, which stays Python's
+        own.
+      """
+      #  QXmlStreamPrivateTagStack::NamespaceDeclaration::
+      #      NamespaceDeclaration(const
+      #      QXmlStreamPrivateTagStack::NamespaceDeclaration &other)
+      self._noteCreation(
+          QXmlStreamPrivateTagStack.NamespaceDeclaration, lambda: Rituals.call(
+              'ritual_ZN25QXmlStreamPrivateTagStack20NamespaceDeclarationC1'
+              'ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -180,9 +328,11 @@ class QXmlStreamPrivateTagStack(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QXmlStreamPrivateTagStack::Tag yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QXmlStreamPrivateTagStack::Tag yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QXmlStreamPrivateTagStack::Tag that Python can read are attributes, 4 in
+    all: 'name', 'qualifiedName', 'tagStackStringStorageSize',
+    'namespaceDeclarationsSize'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -190,6 +340,11 @@ class QXmlStreamPrivateTagStack(CuteMixin, metaclass=MetaCute):
     - Qt's 'QXmlStreamPrivateTagStack::Tag::~Tag()': the destructor: Python
       removes its C++ QXmlStreamPrivateTagStack::Tag by it, and has no other
       use for it.
+    - Qt's 'reads the data member NamespaceDeclaration
+      QXmlStreamPrivateTagStack::Tag::namespaceDeclaration': names
+      'QXmlStreamPrivateTagStack::NamespaceDeclaration', which stands beside
+      this class inside 'QXmlStreamPrivateTagStack' and cannot be named from
+      here.
 
     What to expect
     --------------
@@ -228,6 +383,16 @@ class QXmlStreamPrivateTagStack(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QXmlStreamPrivateTagStack::Tag, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    name = Field()
+    qualifiedName = Field()
+    tagStackStringStorageSize = Field()
+    namespaceDeclarationsSize = Field()
 
     #  Virtual Variables
 
@@ -235,9 +400,133 @@ class QXmlStreamPrivateTagStack(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> QtPrivate.XmlStringRef:
+      """
+      Reads Qt's data member 'QXmlStreamPrivateTagStack::XmlStringRef
+      QXmlStreamPrivateTagStack::Tag::name' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QXmlStreamPrivateTagStack::Tag. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member XmlStringRef
+      #      QXmlStreamPrivateTagStack::Tag::name
+      address = self.uglySide.call(
+          'ritual_get_25QXmlStreamPrivateTagStack3Tag4name',
+      )
+      return QtPrivate.XmlStringRef._cuteInside(address, self)
+
+    @qualifiedName.GET
+    def _getQualifiedName(self) -> QtPrivate.XmlStringRef:
+      """
+      Reads Qt's data member 'QXmlStreamPrivateTagStack::XmlStringRef
+      QXmlStreamPrivateTagStack::Tag::qualifiedName' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QXmlStreamPrivateTagStack::Tag. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member XmlStringRef
+      #      QXmlStreamPrivateTagStack::Tag::qualifiedName
+      address = self.uglySide.call(
+          'ritual_get_25QXmlStreamPrivateTagStack3Tag13qualifiedName',
+      )
+      return QtPrivate.XmlStringRef._cuteInside(address, self)
+
+    @tagStackStringStorageSize.GET
+    def _getTagStackStringStorageSize(self) -> int:
+      """
+      Reads Qt's data member 'qsizetype
+      QXmlStreamPrivateTagStack::Tag::tagStackStringStorageSize'.
+      """
+      #  reads the data member qsizetype
+      #      QXmlStreamPrivateTagStack::Tag::tagStackStringStorageSize
+      return self.uglySide.call(
+          'ritual_get_25QXmlStreamPrivateTagStack3Tag25tagStackStringStorag'
+          'eSize',
+      )
+
+    @namespaceDeclarationsSize.GET
+    def _getNamespaceDeclarationsSize(self) -> int:
+      """
+      Reads Qt's data member 'qsizetype
+      QXmlStreamPrivateTagStack::Tag::namespaceDeclarationsSize'.
+      """
+      #  reads the data member qsizetype
+      #      QXmlStreamPrivateTagStack::Tag::namespaceDeclarationsSize
+      return self.uglySide.call(
+          'ritual_get_25QXmlStreamPrivateTagStack3Tag25namespaceDeclaration'
+          'sSize',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: QtPrivate.XmlStringRef) -> None:
+      """
+      Writes Qt's data member 'QXmlStreamPrivateTagStack::XmlStringRef
+      QXmlStreamPrivateTagStack::Tag::name'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QtPrivate.XmlStringRef):
+        raise TypeException('name', value, QtPrivate.XmlStringRef)
+      #  writes the data member XmlStringRef
+      #      QXmlStreamPrivateTagStack::Tag::name
+      self.uglySide.call(
+          'ritual_set_25QXmlStreamPrivateTagStack3Tag4name',
+          self._valueOf(value),
+      )
+
+    @qualifiedName.SET
+    def _setQualifiedName(self, value: QtPrivate.XmlStringRef) -> None:
+      """
+      Writes Qt's data member 'QXmlStreamPrivateTagStack::XmlStringRef
+      QXmlStreamPrivateTagStack::Tag::qualifiedName'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QtPrivate.XmlStringRef):
+        raise TypeException('qualifiedName', value, QtPrivate.XmlStringRef)
+      #  writes the data member XmlStringRef
+      #      QXmlStreamPrivateTagStack::Tag::qualifiedName
+      self.uglySide.call(
+          'ritual_set_25QXmlStreamPrivateTagStack3Tag13qualifiedName',
+          self._valueOf(value),
+      )
+
+    @tagStackStringStorageSize.SET
+    def _setTagStackStringStorageSize(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qsizetype
+      QXmlStreamPrivateTagStack::Tag::tagStackStringStorageSize'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('tagStackStringStorageSize', value, int)
+      #  writes the data member qsizetype
+      #      QXmlStreamPrivateTagStack::Tag::tagStackStringStorageSize
+      self.uglySide.call(
+          'ritual_set_25QXmlStreamPrivateTagStack3Tag25tagStackStringStorag'
+          'eSize',
+          value,
+      )
+
+    @namespaceDeclarationsSize.SET
+    def _setNamespaceDeclarationsSize(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qsizetype
+      QXmlStreamPrivateTagStack::Tag::namespaceDeclarationsSize'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('namespaceDeclarationsSize', value, int)
+      #  writes the data member qsizetype
+      #      QXmlStreamPrivateTagStack::Tag::namespaceDeclarationsSize
+      self.uglySide.call(
+          'ritual_set_25QXmlStreamPrivateTagStack3Tag25namespaceDeclaration'
+          'sSize',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -247,9 +536,60 @@ class QXmlStreamPrivateTagStack(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Tag:
+      """
+      Gives a new QXmlStreamPrivateTagStack::Tag made by Qt's copy
+      constructor: a C++ QXmlStreamPrivateTagStack::Tag of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QXmlStreamPrivateTagStack.Tag(self)
+
+    def __deepcopy__(self, memo: dict) -> Tag:
+      """As '__copy__': C++ copies a QXmlStreamPrivateTagStack::Tag whole."""
+      return QXmlStreamPrivateTagStack.Tag(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QXmlStreamPrivateTagStack::Tag::Tag()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlstreamprivatetagstack-tag.html#Tag
+      """
+      #  QXmlStreamPrivateTagStack::Tag::Tag()
+      self._noteCreation(QXmlStreamPrivateTagStack.Tag, lambda: Rituals.call(
+          'ritual_ZN25QXmlStreamPrivateTagStack3TagC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QXmlStreamPrivateTagStack.Tag) -> None:
+      """
+      Notes what was given, for Qt's
+      'QXmlStreamPrivateTagStack::Tag::Tag(const
+      QXmlStreamPrivateTagStack::Tag &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlstreamprivatetagstack-tag.html#Tag
+
+      Parameters
+      ----------
+
+      other : QXmlStreamPrivateTagStack.Tag
+        Passed on as a value: Qt reads the C++
+        QXmlStreamPrivateTagStack::Tag, which stays Python's own.
+      """
+      #  QXmlStreamPrivateTagStack::Tag::Tag(const
+      #      QXmlStreamPrivateTagStack::Tag &other)
+      self._noteCreation(QXmlStreamPrivateTagStack.Tag, lambda: Rituals.call(
+          'ritual_ZN25QXmlStreamPrivateTagStack3TagC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,6 +628,15 @@ class QXmlStreamPrivateTagStack(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QXmlStreamPrivateTagStack, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  tagStackStringStorage = Field()
+  tagStackStringStorageSize = Field()
+  initialTagStackStringStorageSize = Field()
+  tagsDone = Field()
 
   #  Virtual Variables
 
@@ -295,9 +644,127 @@ class QXmlStreamPrivateTagStack(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @tagStackStringStorage.GET
+  def _getTagStackStringStorage(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QXmlStreamPrivateTagStack::tagStackStringStorage'.
+    """
+    #  reads the data member QString
+    #      QXmlStreamPrivateTagStack::tagStackStringStorage
+    return self._callAs(
+        'QXmlStreamPrivateTagStack',
+        'ritual_get_25QXmlStreamPrivateTagStack21tagStackStringStorage',
+    )
+
+  @tagStackStringStorageSize.GET
+  def _getTagStackStringStorageSize(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype
+    QXmlStreamPrivateTagStack::tagStackStringStorageSize'.
+    """
+    #  reads the data member qsizetype
+    #      QXmlStreamPrivateTagStack::tagStackStringStorageSize
+    return self._callAs(
+        'QXmlStreamPrivateTagStack',
+        'ritual_get_25QXmlStreamPrivateTagStack25tagStackStringStorageSize',
+    )
+
+  @initialTagStackStringStorageSize.GET
+  def _getInitialTagStackStringStorageSize(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype
+    QXmlStreamPrivateTagStack::initialTagStackStringStorageSize'.
+    """
+    #  reads the data member qsizetype
+    #      QXmlStreamPrivateTagStack::initialTagStackStringStorageSize
+    return self._callAs(
+        'QXmlStreamPrivateTagStack',
+        'ritual_get_25QXmlStreamPrivateTagStack32initialTagStackStringStora'
+        'geSize',
+    )
+
+  @tagsDone.GET
+  def _getTagsDone(self) -> bool:
+    """
+    Reads Qt's data member 'bool QXmlStreamPrivateTagStack::tagsDone'.
+    """
+    #  reads the data member bool QXmlStreamPrivateTagStack::tagsDone
+    return self._callAs(
+        'QXmlStreamPrivateTagStack',
+        'ritual_get_25QXmlStreamPrivateTagStack8tagsDone',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @tagStackStringStorage.SET
+  def _setTagStackStringStorage(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QXmlStreamPrivateTagStack::tagStackStringStorage'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('tagStackStringStorage', value, str)
+    #  writes the data member QString
+    #      QXmlStreamPrivateTagStack::tagStackStringStorage
+    self._callAs(
+        'QXmlStreamPrivateTagStack',
+        'ritual_set_25QXmlStreamPrivateTagStack21tagStackStringStorage',
+        value,
+    )
+
+  @tagStackStringStorageSize.SET
+  def _setTagStackStringStorageSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype
+    QXmlStreamPrivateTagStack::tagStackStringStorageSize'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('tagStackStringStorageSize', value, int)
+    #  writes the data member qsizetype
+    #      QXmlStreamPrivateTagStack::tagStackStringStorageSize
+    self._callAs(
+        'QXmlStreamPrivateTagStack',
+        'ritual_set_25QXmlStreamPrivateTagStack25tagStackStringStorageSize',
+        value,
+    )
+
+  @initialTagStackStringStorageSize.SET
+  def _setInitialTagStackStringStorageSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype
+    QXmlStreamPrivateTagStack::initialTagStackStringStorageSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('initialTagStackStringStorageSize', value, int)
+    #  writes the data member qsizetype
+    #      QXmlStreamPrivateTagStack::initialTagStackStringStorageSize
+    self._callAs(
+        'QXmlStreamPrivateTagStack',
+        'ritual_set_25QXmlStreamPrivateTagStack32initialTagStackStringStora'
+        'geSize',
+        value,
+    )
+
+  @tagsDone.SET
+  def _setTagsDone(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QXmlStreamPrivateTagStack::tagsDone'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('tagsDone', value, bool)
+    #  writes the data member bool QXmlStreamPrivateTagStack::tagsDone
+    self._callAs(
+        'QXmlStreamPrivateTagStack',
+        'ritual_set_25QXmlStreamPrivateTagStack8tagsDone',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

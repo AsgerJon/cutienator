@@ -15,6 +15,28 @@
       "bool", "address", "chars", "address"
     ],
     "ritual_own_ZN18QGles2RenderBuffer7destroyEv": ["nothing", "address"],
-    "ritual_own_ZNK18QGles2RenderBuffer13backingFormatEv": ["int", "address"]
+    "ritual_own_ZNK18QGles2RenderBuffer13backingFormatEv": ["int", "address"],
+    "ritual_get_18QGles2RenderBuffer12renderbuffer": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QGles2RenderBuffer12renderbuffer": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QGles2RenderBuffer19stencilRenderbuffer": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QGles2RenderBuffer19stencilRenderbuffer": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QGles2RenderBuffer7samples": ["int", "address"],
+    "ritual_set_18QGles2RenderBuffer7samples": ["nothing", "address", "int"],
+    "ritual_get_18QGles2RenderBuffer4owns": ["bool", "address"],
+    "ritual_set_18QGles2RenderBuffer4owns": ["nothing", "address", "bool"],
+    "ritual_get_18QGles2RenderBuffer10generation": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QGles2RenderBuffer10generation": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

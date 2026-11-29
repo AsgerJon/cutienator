@@ -60,6 +60,18 @@
     ],
     "ritual_drop_QQuick3DShaderUtilsRenderPass__QQmlListProperty_QQuick3DShaderUtilsShader": [
       "nothing", "address"
+    ],
+    "ritual_get_29QQuick3DShaderUtilsRenderPass10m_commands": [
+      "address", "address"
+    ],
+    "ritual_set_29QQuick3DShaderUtilsRenderPass10m_commands": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QQuick3DShaderUtilsRenderPass12outputBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_29QQuick3DShaderUtilsRenderPass12outputBuffer": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -16,9 +16,19 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
+from ..cute import WAIT
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QAbstractAxisInputPrivate(Qt3DCore.QNodePrivate):
@@ -34,7 +44,9 @@ class QAbstractAxisInputPrivate(Qt3DCore.QNodePrivate):
   -----------
 
   No function of Qt's Qt3DInput::QAbstractAxisInputPrivate yet. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DInput::QAbstractAxisInputPrivate that Python can read are attributes, 1
+  in all: 'm_sourceDevice'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -71,6 +83,12 @@ class QAbstractAxisInputPrivate(Qt3DCore.QNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::QAbstractAxisInputPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_sourceDevice = Field()
 
   #  Virtual Variables
 
@@ -78,9 +96,44 @@ class QAbstractAxisInputPrivate(Qt3DCore.QNodePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_sourceDevice.GET
+  def _getM_sourceDevice(
+      self,
+  ) -> Optional[Qt3DInput.QAbstractPhysicalDevice]:
+    """
+    Reads Qt's data member 'Qt3DInput::QAbstractPhysicalDevice *
+    Qt3DInput::QAbstractAxisInputPrivate::m_sourceDevice'.
+    """
+    #  reads the data member QAbstractPhysicalDevice *
+    #      Qt3DInput::QAbstractAxisInputPrivate::m_sourceDevice
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput25QAbstractAxisInputPrivate14m_sourceDevice',
+    )
+    return Qt3DInput.QAbstractPhysicalDevice._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sourceDevice.SET
+  def _setM_sourceDevice(
+      self,
+      value: Qt3DInput.QAbstractPhysicalDevice,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::QAbstractPhysicalDevice *
+    Qt3DInput::QAbstractAxisInputPrivate::m_sourceDevice'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.QAbstractPhysicalDevice, NoneType)):
+      raise TypeException(
+          'm_sourceDevice', value, Qt3DInput.QAbstractPhysicalDevice, NoneType)
+    #  writes the data member QAbstractPhysicalDevice *
+    #      Qt3DInput::QAbstractAxisInputPrivate::m_sourceDevice
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput25QAbstractAxisInputPrivate14m_sourceDevice',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

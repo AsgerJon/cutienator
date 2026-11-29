@@ -42,13 +42,14 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPrinterInfo that has a ritual and that Python can
-  call so far, 21 names in all: 'printerName', 'description', 'location',
+  call so far, 24 names in all: 'printerName', 'description', 'location',
   'makeAndModel', 'isNull', 'isDefault', 'isRemote', 'state',
   'supportedPageSizes', 'defaultPageSize', 'supportsCustomPageSizes',
-  'minimumPhysicalPageSize', 'maximumPhysicalPageSize', 'defaultDuplexMode',
-  'defaultColorMode', 'availablePrinterNames', 'availablePrinters',
-  'defaultPrinterName', 'defaultPrinter', 'printerInfo', '__rlshift__'. It
-  can be made from Python, in 4 ways; see '__init__'.
+  'minimumPhysicalPageSize', 'maximumPhysicalPageSize',
+  'supportedResolutions', 'defaultDuplexMode', 'supportedDuplexModes',
+  'defaultColorMode', 'supportedColorModes', 'availablePrinterNames',
+  'availablePrinters', 'defaultPrinterName', 'defaultPrinter', 'printerInfo',
+  '__rlshift__'. It can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,12 +58,6 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
     C++ QPrinterInfo by it, and has no other use for it.
   - Qt's 'QPrinterInfo &QPrinterInfo::operator=(const QPrinterInfo &other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'QList<int> QPrinterInfo::supportedResolutions() const': gives a
-    type Python has no way to take yet.
-  - Qt's 'QList<QPrinter::DuplexMode> QPrinterInfo::supportedDuplexModes()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'QList<QPrinter::ColorMode> QPrinterInfo::supportedColorModes()
-    const': gives a type Python has no way to take yet.
   - Qt's 'QPrinterInfoPrivate *QPrinterInfo::d_func()': gives
     'QPrinterInfoPrivate', which has no cute class yet.
   - Qt's 'const QPrinterInfoPrivate *QPrinterInfo::d_func() const': gives
@@ -81,7 +76,6 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
   - A function giving a QPrinterInfo back gives a copy the ritual made for
     Python, in a new cute QPrinterInfo.
   - Each name of Qt's QPrinterInfo that has no cute function yet, 'd_func',
-    'supportedColorModes', 'supportedDuplexModes', 'supportedResolutions',
     holds a function that raises 'NotImplementedError', and its docstring
     says why.
   """
@@ -410,6 +404,25 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
     from ..QtGui import QPageSize
     return QPageSize._cuteOwning(address)
 
+  def supportedResolutions(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QPrinterInfo::supportedResolutions() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qprinterinfo.html#supportedResolutions
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QPrinterInfo::supportedResolutions() const
+    address = self.uglySide.call(
+        'ritual_ZNK12QPrinterInfo20supportedResolutionsEv',
+    )
+    return QList[int]._cuteOwning(address)
+
   def defaultDuplexMode(self) -> QPrinter.DuplexMode:
     """
     Calls Qt's 'QPrinter::DuplexMode QPrinterInfo::defaultDuplexMode()
@@ -431,6 +444,26 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK12QPrinterInfo17defaultDuplexModeEv',
     ))
 
+  def supportedDuplexModes(self) -> QList[QPrinter.DuplexMode]:
+    """
+    Calls Qt's 'QList<QPrinter::DuplexMode>
+    QPrinterInfo::supportedDuplexModes() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qprinterinfo.html#supportedDuplexModes
+
+    Returns
+    -------
+
+    QList[QPrinter.DuplexMode]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QPrinter::DuplexMode> QPrinterInfo::supportedDuplexModes() const
+    address = self.uglySide.call(
+        'ritual_ZNK12QPrinterInfo20supportedDuplexModesEv',
+    )
+    return QList[QPrinter.DuplexMode]._cuteOwning(address)
+
   def defaultColorMode(self) -> QPrinter.ColorMode:
     """
     Calls Qt's 'QPrinter::ColorMode QPrinterInfo::defaultColorMode() const'.
@@ -450,6 +483,26 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK12QPrinterInfo16defaultColorModeEv',
     ))
 
+  def supportedColorModes(self) -> QList[QPrinter.ColorMode]:
+    """
+    Calls Qt's 'QList<QPrinter::ColorMode>
+    QPrinterInfo::supportedColorModes() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qprinterinfo.html#supportedColorModes
+
+    Returns
+    -------
+
+    QList[QPrinter.ColorMode]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QPrinter::ColorMode> QPrinterInfo::supportedColorModes() const
+    address = self.uglySide.call(
+        'ritual_ZNK12QPrinterInfo19supportedColorModesEv',
+    )
+    return QList[QPrinter.ColorMode]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -461,6 +514,17 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPrinterInfo:
+    """
+    Gives a new QPrinterInfo made by Qt's copy constructor: a C++
+    QPrinterInfo of its own, which Python owns, holding what this one holds.
+    """
+    return QPrinterInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> QPrinterInfo:
+    """As '__copy__': C++ copies a QPrinterInfo whole."""
+    return QPrinterInfo(self)
 
   @overload(QDebug)
   def __rlshift__(self, debug: QDebug) -> QDebug:
@@ -609,39 +673,6 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
         "'QPrinterInfoPrivate', which has no cute class yet. Qt's 'const "
         "QPrinterInfoPrivate *QPrinterInfo::d_func() const': gives "
         "'QPrinterInfoPrivate', which has no cute class yet.")
-
-  @staticmethod
-  def supportedColorModes(*__, **_) -> Never:
-    """
-    Qt's 'QList<QPrinter::ColorMode> QPrinterInfo::supportedColorModes()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QPrinterInfo.supportedColorModes' has no cute function yet. Qt's "
-        "'QList<QPrinter::ColorMode> QPrinterInfo::supportedColorModes() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def supportedDuplexModes(*__, **_) -> Never:
-    """
-    Qt's 'QList<QPrinter::DuplexMode> QPrinterInfo::supportedDuplexModes()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QPrinterInfo.supportedDuplexModes' has no cute function yet. Qt's "
-        "'QList<QPrinter::DuplexMode> QPrinterInfo::supportedDuplexModes() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def supportedResolutions(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QPrinterInfo::supportedResolutions() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QPrinterInfo.supportedResolutions' has no cute function yet. Qt's "
-        "'QList<int> QPrinterInfo::supportedResolutions() const': gives a "
-        "type Python has no way to take yet.")
 
 
 #  Qt's 'QList<QPrinterInfo>': the list of QPrinterInfo, which

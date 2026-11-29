@@ -124,3 +124,21 @@ QString *ritual_ZNK12QSpirvShader23translationErrorMessageEv(
     const QSpirvShader *self) {
   return new QString(self->translationErrorMessage());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSpirvShaderPrivate * QSpirvShader::d
+extern "C" Q_DECL_EXPORT
+QSpirvShaderPrivate *ritual_get_12QSpirvShader1d(QSpirvShader *self) {
+  return self->d;
+}
+
+//  writes the data member QSpirvShaderPrivate * QSpirvShader::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSpirvShader1d(
+    QSpirvShader *self,
+    QSpirvShaderPrivate *value) {
+  self->d = value;
+}

@@ -75,3 +75,45 @@ void ritual_ZN26QRhiDepthStencilClearValueD1Ev(
     QRhiDepthStencilClearValue *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRhiDepthStencilClearValue::QRhiDepthStencilClearValue(const
+//      QRhiDepthStencilClearValue &other)
+extern "C" Q_DECL_EXPORT
+QRhiDepthStencilClearValue *ritual_ZN26QRhiDepthStencilClearValueC1ERKS_(
+    const QRhiDepthStencilClearValue *other) {
+  return new QRhiDepthStencilClearValue(*other);
+}
+
+//  reads the data member float QRhiDepthStencilClearValue::m_d
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QRhiDepthStencilClearValue3m_d(
+    QRhiDepthStencilClearValue *self) {
+  return self->m_d;
+}
+
+//  writes the data member float QRhiDepthStencilClearValue::m_d
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QRhiDepthStencilClearValue3m_d(
+    QRhiDepthStencilClearValue *self,
+    float value) {
+  self->m_d = value;
+}
+
+//  reads the data member quint32 QRhiDepthStencilClearValue::m_s
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_26QRhiDepthStencilClearValue3m_s(
+    QRhiDepthStencilClearValue *self) {
+  return self->m_s;
+}
+
+//  writes the data member quint32 QRhiDepthStencilClearValue::m_s
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QRhiDepthStencilClearValue3m_s(
+    QRhiDepthStencilClearValue *self,
+    quint32 value) {
+  self->m_s = value;
+}

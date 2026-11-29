@@ -158,3 +158,66 @@ QPointF *ritual_own_ZN20QQuickAngleDirection6sampleERK7QPointF(
     const QPointF *from) {
   return new QPointF(self->QQuickAngleDirection::sample(*from));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal QQuickAngleDirection::m_angle
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickAngleDirection7m_angle(QQuickAngleDirection *self) {
+  return self->m_angle;
+}
+
+//  writes the data member qreal QQuickAngleDirection::m_angle
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAngleDirection7m_angle(
+    QQuickAngleDirection *self,
+    qreal value) {
+  self->m_angle = value;
+}
+
+//  reads the data member qreal QQuickAngleDirection::m_magnitude
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickAngleDirection11m_magnitude(
+    QQuickAngleDirection *self) {
+  return self->m_magnitude;
+}
+
+//  writes the data member qreal QQuickAngleDirection::m_magnitude
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAngleDirection11m_magnitude(
+    QQuickAngleDirection *self,
+    qreal value) {
+  self->m_magnitude = value;
+}
+
+//  reads the data member qreal QQuickAngleDirection::m_angleVariation
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickAngleDirection16m_angleVariation(
+    QQuickAngleDirection *self) {
+  return self->m_angleVariation;
+}
+
+//  writes the data member qreal QQuickAngleDirection::m_angleVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAngleDirection16m_angleVariation(
+    QQuickAngleDirection *self,
+    qreal value) {
+  self->m_angleVariation = value;
+}
+
+//  reads the data member qreal QQuickAngleDirection::m_magnitudeVariation
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickAngleDirection20m_magnitudeVariation(
+    QQuickAngleDirection *self) {
+  return self->m_magnitudeVariation;
+}
+
+//  writes the data member qreal QQuickAngleDirection::m_magnitudeVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAngleDirection20m_magnitudeVariation(
+    QQuickAngleDirection *self,
+    qreal value) {
+  self->m_magnitudeVariation = value;
+}

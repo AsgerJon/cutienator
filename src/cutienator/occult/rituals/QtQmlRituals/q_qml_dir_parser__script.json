@@ -9,6 +9,28 @@
     "ritual_ZN13QQmlDirParser6ScriptC1ERK7QStringS3_13QTypeRevision": [
       "address", "text", "text", "address"
     ],
-    "ritual_ZN13QQmlDirParser6ScriptD1Ev": ["nothing", "address"]
+    "ritual_ZN13QQmlDirParser6ScriptD1Ev": ["nothing", "address"],
+    "ritual_ZN13QQmlDirParser6ScriptC1ERKS0_": ["address", "address"],
+    "ritual_get_13QQmlDirParser6Script9nameSpace": ["text", "address"],
+    "ritual_set_13QQmlDirParser6Script9nameSpace": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13QQmlDirParser6Script8fileName": ["text", "address"],
+    "ritual_set_13QQmlDirParser6Script8fileName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13QQmlDirParser6Script7version": ["address", "address"],
+    "ritual_set_13QQmlDirParser6Script7version": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QQmlDirParser__Script": ["address"],
+    "ritual_list_add_QQmlDirParser__Script": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQmlDirParser__Script": ["long long", "address"],
+    "ritual_list_at_QQmlDirParser__Script": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQmlDirParser__Script": ["nothing", "address"]
   }
 }

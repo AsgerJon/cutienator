@@ -19,3 +19,27 @@ void ritual_ZN19QQmlNumberExtensionD1Ev(QQmlNumberExtension *self) {
 
 #endif  // QT_CONFIG(qml_locale)
 #endif  // QT_CONFIG(qml_locale)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_locale)
+#if QT_CONFIG(qml_locale)
+
+//  QQmlNumberExtension::QQmlNumberExtension()
+extern "C" Q_DECL_EXPORT
+QQmlNumberExtension *ritual_ZN19QQmlNumberExtensionC1Ev() {
+  return new QQmlNumberExtension();
+}
+
+//  QQmlNumberExtension::QQmlNumberExtension(const QQmlNumberExtension
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlNumberExtension *ritual_ZN19QQmlNumberExtensionC1ERKS_(
+    const QQmlNumberExtension *other) {
+  return new QQmlNumberExtension(*other);
+}
+
+#endif  // QT_CONFIG(qml_locale)
+#endif  // QT_CONFIG(qml_locale)

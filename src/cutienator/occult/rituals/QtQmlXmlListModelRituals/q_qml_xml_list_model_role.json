@@ -39,6 +39,27 @@
     ],
     "ritual_take_QQmlXmlListModelRole": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_get_20QQmlXmlListModelRole6m_name": ["text", "address"],
+    "ritual_set_20QQmlXmlListModelRole6m_name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QQmlXmlListModelRole13m_elementName": ["text", "address"],
+    "ritual_set_20QQmlXmlListModelRole13m_elementName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QQmlXmlListModelRole15m_attributeName": ["text", "address"],
+    "ritual_set_20QQmlXmlListModelRole15m_attributeName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_list_make_QQmlXmlListModelRole_ptr": ["address"],
+    "ritual_list_add_QQmlXmlListModelRole_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQmlXmlListModelRole_ptr": ["long long", "address"],
+    "ritual_list_at_QQmlXmlListModelRole_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQmlXmlListModelRole_ptr": ["nothing", "address"]
   }
 }

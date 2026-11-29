@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 
 class QAnimationClipChangeData(CuteMixin, metaclass=MetaCute):
@@ -32,9 +38,10 @@ class QAnimationClipChangeData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DAnimation::QAnimationClipChangeData yet. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  No function of Qt's Qt3DAnimation::QAnimationClipChangeData yet. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DAnimation::QAnimationClipChangeData that Python can read are
+  attributes, 1 in all: 'clipData'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,6 +91,13 @@ class QAnimationClipChangeData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DAnimation::QAnimationClipChangeData, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  clipData = Field()
 
   #  Virtual Variables
 
@@ -91,9 +105,42 @@ class QAnimationClipChangeData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @clipData.GET
+  def _getClipData(self) -> Qt3DAnimation.QAnimationClipData:
+    """
+    Reads Qt's data member 'Qt3DAnimation::QAnimationClipData
+    Qt3DAnimation::QAnimationClipChangeData::clipData' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DAnimation::QAnimationClipChangeData. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QAnimationClipData
+    #      Qt3DAnimation::QAnimationClipChangeData::clipData
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation24QAnimationClipChangeData8clipData',
+    )
+    return Qt3DAnimation.QAnimationClipData._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @clipData.SET
+  def _setClipData(self, value: Qt3DAnimation.QAnimationClipData) -> None:
+    """
+    Writes Qt's data member 'Qt3DAnimation::QAnimationClipData
+    Qt3DAnimation::QAnimationClipChangeData::clipData'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DAnimation.QAnimationClipData):
+      raise TypeException(
+          'clipData', value, Qt3DAnimation.QAnimationClipData)
+    #  writes the data member QAnimationClipData
+    #      Qt3DAnimation::QAnimationClipChangeData::clipData
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation24QAnimationClipChangeData8clipData',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -103,9 +150,61 @@ class QAnimationClipChangeData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QAnimationClipChangeData:
+    """
+    Gives a new Qt3DAnimation::QAnimationClipChangeData made by Qt's copy
+    constructor: a C++ Qt3DAnimation::QAnimationClipChangeData of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QAnimationClipChangeData(self)
+
+  def __deepcopy__(self, memo: dict) -> QAnimationClipChangeData:
+    """As '__copy__': C++ copies a Qt3DAnimation::QAnimationClipChangeData whole."""
+    return QAnimationClipChangeData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DAnimation::QAnimationClipChangeData::QAnimationClipChangeData()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qanimationclipchangedata.html
+    """
+    #  Qt3DAnimation::QAnimationClipChangeData::QAnimationClipChangeData()
+    self._noteCreation(QAnimationClipChangeData, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation24QAnimationClipChangeDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QAnimationClipChangeData) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DAnimation::QAnimationClipChangeData::QAnimationClipChangeData(const
+    Qt3DAnimation::QAnimationClipChangeData &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qanimationclipchangedata.html
+
+    Parameters
+    ----------
+
+    other : QAnimationClipChangeData
+      Passed on as a value: Qt reads the C++
+      Qt3DAnimation::QAnimationClipChangeData, which stays Python's own.
+    """
+    #  Qt3DAnimation::QAnimationClipChangeData::QAnimationClipChangeData(
+    #      const Qt3DAnimation::QAnimationClipChangeData &other)
+    self._noteCreation(QAnimationClipChangeData, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation24QAnimationClipChangeDataC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

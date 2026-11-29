@@ -185,3 +185,32 @@ void ritual_drop_QQmlSA_MethodsPrivate__QMultiHash_QString_QQmlSA_Method_const_i
     QMultiHash<QString, QQmlSA::Method>::const_iterator *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlSA::MethodsPrivate::MethodsPrivate(const QQmlSA::MethodsPrivate
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlSA::MethodsPrivate *ritual_ZN6QQmlSA14MethodsPrivateC1ERKS0_(
+    const QQmlSA::MethodsPrivate *other) {
+  return new QQmlSA::MethodsPrivate(*other);
+}
+
+//  reads the data member QQmlSA::Method::Methods *
+//      QQmlSA::MethodsPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QQmlSA::Method::Methods *ritual_get_6QQmlSA14MethodsPrivate5q_ptr(
+    QQmlSA::MethodsPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QQmlSA::Method::Methods *
+//      QQmlSA::MethodsPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlSA14MethodsPrivate5q_ptr(
+    QQmlSA::MethodsPrivate *self,
+    QQmlSA::Method::Methods *value) {
+  self->q_ptr = value;
+}

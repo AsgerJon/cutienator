@@ -39,3 +39,48 @@ void ritual_ZN4QCss9BrushDataD1Ev(QCss::BrushData *self) {
 
 #endif  // !defined(QT_NO_CSSPARSER)
 #endif  // QT_CONFIG(cssparser)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(cssparser)
+#if !defined(QT_NO_CSSPARSER)
+
+//  QCss::BrushData::BrushData(const QCss::BrushData &other)
+extern "C" Q_DECL_EXPORT
+QCss::BrushData *ritual_ZN4QCss9BrushDataC1ERKS0_(
+    const QCss::BrushData *other) {
+  return new QCss::BrushData(*other);
+}
+
+//  reads the data member QBrush QCss::BrushData::brush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_4QCss9BrushData5brush(QCss::BrushData *self) {
+  return &self->brush;
+}
+
+//  writes the data member QBrush QCss::BrushData::brush
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QCss9BrushData5brush(
+    QCss::BrushData *self,
+    const QBrush *value) {
+  self->brush = *value;
+}
+
+//  reads the data member QPalette::ColorRole QCss::BrushData::role
+extern "C" Q_DECL_EXPORT
+QPalette::ColorRole ritual_get_4QCss9BrushData4role(QCss::BrushData *self) {
+  return self->role;
+}
+
+//  writes the data member QPalette::ColorRole QCss::BrushData::role
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QCss9BrushData4role(
+    QCss::BrushData *self,
+    QPalette::ColorRole value) {
+  self->role = value;
+}
+
+#endif  // !defined(QT_NO_CSSPARSER)
+#endif  // QT_CONFIG(cssparser)

@@ -47,8 +47,8 @@ class QPlatformNativeInterface(QObject):
   Every function of Qt's QPlatformNativeInterface that has a ritual and that
   Python can call so far, 6 names in all: 'metaObject', 'tr',
   'windowProperties', 'windowProperty', 'setWindowProperty',
-  'windowPropertyChanged'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'windowPropertyChanged'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,7 +95,7 @@ class QPlatformNativeInterface(QObject):
   What has no ritual
   ------------------
 
-  2 of the 23 functions Qt declares: 2 not a gap.
+  2 of the 24 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -510,6 +510,21 @@ class QPlatformNativeInterface(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlatformNativeInterface::QPlatformNativeInterface()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformnativeinterface.html
+    """
+    #  QPlatformNativeInterface::QPlatformNativeInterface()
+    self._noteCreation(QPlatformNativeInterface, lambda: Rituals.call(
+        'ritual_ZN24QPlatformNativeInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

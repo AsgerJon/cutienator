@@ -17,6 +17,28 @@
     ],
     "ritual_take_QPaintEngineExPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_21QPaintEngineExPrivate13strokeHandler": [
+      "address", "address"
+    ],
+    "ritual_set_21QPaintEngineExPrivate13strokeHandler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QPaintEngineExPrivate13activeStroker": [
+      "address", "address"
+    ],
+    "ritual_set_21QPaintEngineExPrivate13activeStroker": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QPaintEngineExPrivate10strokerPen": ["address", "address"],
+    "ritual_set_21QPaintEngineExPrivate10strokerPen": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QPaintEngineExPrivate12exDeviceRect": [
+      "address", "address"
+    ],
+    "ritual_set_21QPaintEngineExPrivate12exDeviceRect": [
+      "nothing", "address", "address"
     ]
   }
 }

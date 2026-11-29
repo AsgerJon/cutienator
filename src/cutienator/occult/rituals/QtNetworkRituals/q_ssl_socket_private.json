@@ -195,6 +195,55 @@
     ],
     "ritual_ZN17QSslSocketPrivate16readyReadPointerEv": [
       "address", "address"
+    ],
+    "ritual_get_17QSslSocketPrivate11initialized": ["bool", "address"],
+    "ritual_set_17QSslSocketPrivate11initialized": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QSslSocketPrivate4mode": ["int", "address"],
+    "ritual_set_17QSslSocketPrivate4mode": ["nothing", "address", "int"],
+    "ritual_get_17QSslSocketPrivate18autoStartHandshake": ["bool", "address"],
+    "ritual_set_17QSslSocketPrivate18autoStartHandshake": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QSslSocketPrivate19connectionEncrypted": [
+      "bool", "address"
+    ],
+    "ritual_set_17QSslSocketPrivate19connectionEncrypted": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QSslSocketPrivate18ignoreAllSslErrors": ["bool", "address"],
+    "ritual_set_17QSslSocketPrivate18ignoreAllSslErrors": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QSslSocketPrivate16ignoreErrorsList": [
+      "address", "address"
+    ],
+    "ritual_set_17QSslSocketPrivate16ignoreErrorsList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSslSocketPrivate13configuration": ["address", "address"],
+    "ritual_get_17QSslSocketPrivate20verificationPeerName": [
+      "text", "address"
+    ],
+    "ritual_set_17QSslSocketPrivate20verificationPeerName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QSslSocketPrivate28allowRootCertOnDemandLoading": [
+      "bool", "address"
+    ],
+    "ritual_set_17QSslSocketPrivate28allowRootCertOnDemandLoading": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QSslSocketPrivate11plainSocket": ["address", "address"],
+    "ritual_set_17QSslSocketPrivate11plainSocket": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSslSocketPrivate6paused": ["bool", "address"],
+    "ritual_set_17QSslSocketPrivate6paused": ["nothing", "address", "bool"],
+    "ritual_get_17QSslSocketPrivate14flushTriggered": ["bool", "address"],
+    "ritual_set_17QSslSocketPrivate14flushTriggered": [
+      "nothing", "address", "bool"
     ]
   }
 }

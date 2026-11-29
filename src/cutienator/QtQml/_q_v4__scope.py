@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -39,7 +41,8 @@ class Scope(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QV4::Scope that has a ritual and that Python can
   call so far, 4 names in all: 'construct', 'constructUndefined',
   'hasException', 'alloc'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QV4::Scope that Python can read are
+  attributes, 2 in all: 'engine', 'mark'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,12 +84,37 @@ class Scope(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Scope, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  engine = Field()
+  mark = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @engine.GET
+  def _getEngine(self) -> Optional[QV4.ExecutionEngine]:
+    """
+    Reads Qt's data member 'QV4::ExecutionEngine * QV4::Scope::engine'.
+    """
+    #  reads the data member ExecutionEngine * QV4::Scope::engine
+    address = self.uglySide.call('ritual_get_3QV45Scope6engine')
+    return QV4.ExecutionEngine._cuteAt(address)
+
+  @mark.GET
+  def _getMark(self) -> Optional[QV4.Value]:
+    """
+    Reads Qt's data member 'QV4::Value * QV4::Scope::mark'.
+    """
+    #  reads the data member Value * QV4::Scope::mark
+    address = self.uglySide.call('ritual_get_3QV45Scope4mark')
+    return QV4.Value._cuteAt(address)
 
   @overload(int, int)
   def construct(
@@ -297,6 +325,30 @@ class Scope(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @engine.SET
+  def _setEngine(self, value: QV4.ExecutionEngine) -> None:
+    """
+    Writes Qt's data member 'QV4::ExecutionEngine * QV4::Scope::engine'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.ExecutionEngine, NoneType)):
+      raise TypeException('engine', value, QV4.ExecutionEngine, NoneType)
+    #  writes the data member ExecutionEngine * QV4::Scope::engine
+    self.uglySide.call(
+        'ritual_set_3QV45Scope6engine', self._addressOf(value),
+    )
+
+  @mark.SET
+  def _setMark(self, value: QV4.Value) -> None:
+    """
+    Writes Qt's data member 'QV4::Value * QV4::Scope::mark'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Value, NoneType)):
+      raise TypeException('mark', value, QV4.Value, NoneType)
+    #  writes the data member Value * QV4::Scope::mark
+    self.uglySide.call('ritual_set_3QV45Scope4mark', self._addressOf(value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

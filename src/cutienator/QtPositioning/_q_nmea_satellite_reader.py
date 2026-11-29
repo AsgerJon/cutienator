@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,7 +46,9 @@ class QNmeaSatelliteReader(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QNmeaSatelliteReader that has a ritual and that
   Python can call so far, 1 name in all: 'readAvailableData'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QNmeaSatelliteReader that Python can read are attributes, 1 in all:
+  'm_proxy'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,6 +109,12 @@ class QNmeaSatelliteReader(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNmeaSatelliteReader, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_proxy = Field()
 
   #  Virtual Variables
 
@@ -112,9 +122,38 @@ class QNmeaSatelliteReader(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_proxy.GET
+  def _getM_proxy(self) -> Optional[QNmeaSatelliteInfoSourcePrivate]:
+    """
+    Reads Qt's data member 'QNmeaSatelliteInfoSourcePrivate *
+    QNmeaSatelliteReader::m_proxy'.
+    """
+    #  reads the data member QNmeaSatelliteInfoSourcePrivate *
+    #      QNmeaSatelliteReader::m_proxy
+    address = self.uglySide.call('ritual_get_20QNmeaSatelliteReader7m_proxy')
+    from . import QNmeaSatelliteInfoSourcePrivate
+    return QNmeaSatelliteInfoSourcePrivate._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_proxy.SET
+  def _setM_proxy(self, value: QNmeaSatelliteInfoSourcePrivate) -> None:
+    """
+    Writes Qt's data member 'QNmeaSatelliteInfoSourcePrivate *
+    QNmeaSatelliteReader::m_proxy'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QNmeaSatelliteInfoSourcePrivate
+    if not isinstance(value, (QNmeaSatelliteInfoSourcePrivate, NoneType)):
+      raise TypeException(
+          'm_proxy', value, QNmeaSatelliteInfoSourcePrivate, NoneType)
+    #  writes the data member QNmeaSatelliteInfoSourcePrivate *
+    #      QNmeaSatelliteReader::m_proxy
+    self.uglySide.call(
+        'ritual_set_20QNmeaSatelliteReader7m_proxy', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -290,3 +290,43 @@ void ritual_drop_Qt3DInput_QAxis__QList_Qt3DInput_QAbstractAxisInput(
     QList<Qt3DInput::QAbstractAxisInput *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QList<Qt3DInput::QAxis *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DInput::QAxis *> *ritual_list_make_Qt3DInput__QAxis_ptr() {
+  return new QList<Qt3DInput::QAxis *>();
+}
+
+//  void QList<Qt3DInput::QAxis *>::append(const Qt3DInput::QAxis * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DInput__QAxis_ptr(
+    QList<Qt3DInput::QAxis *> *self,
+    Qt3DInput::QAxis *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<Qt3DInput::QAxis *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DInput__QAxis_ptr(
+    const QList<Qt3DInput::QAxis *> *self) {
+  return self->size();
+}
+
+//  const Qt3DInput::QAxis * &QList<Qt3DInput::QAxis *>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QAxis *ritual_list_at_Qt3DInput__QAxis_ptr(
+    const QList<Qt3DInput::QAxis *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<Qt3DInput::QAxis *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DInput__QAxis_ptr(QList<Qt3DInput::QAxis *> *self) {
+  delete self;
+}

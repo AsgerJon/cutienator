@@ -78,6 +78,8 @@
     "ritual_ZNK3QV412CompiledData4Unit12verifyHeaderE9QDateTimeP7QString": [
       "bool", "address", "address", "address"
     ],
-    "ritual_ZN3QV412CompiledData4UnitD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV412CompiledData4UnitD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV412CompiledData4UnitC1Ev": ["address"],
+    "ritual_ZN3QV412CompiledData4UnitC1ERKS1_": ["address", "address"]
   }
 }

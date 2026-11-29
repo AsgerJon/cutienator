@@ -28,6 +28,10 @@
     ],
     "ritual_own_ZNK18QPulseAudioDevices14hasCallbackApiEv": [
       "bool", "address"
+    ],
+    "ritual_get_18QPulseAudioDevices11pulseEngine": ["address", "address"],
+    "ritual_set_18QPulseAudioDevices11pulseEngine": [
+      "nothing", "address", "address"
     ]
   }
 }

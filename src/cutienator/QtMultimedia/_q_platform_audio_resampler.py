@@ -19,13 +19,9 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, MetaCute
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never
 
   from . import QAudioBuffer
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QPlatformAudioResampler(CuteMixin, metaclass=MetaCute):
@@ -46,6 +42,13 @@ class QPlatformAudioResampler(CuteMixin, metaclass=MetaCute):
   - Qt's 'QPlatformAudioResampler::~QPlatformAudioResampler()': the
     destructor: Python never removes a C++ QPlatformAudioResampler.
 
+  What has no ritual
+  ------------------
+
+  1 of the 3 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -57,6 +60,9 @@ class QPlatformAudioResampler(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QPlatformAudioResampler.
+  - Each name of Qt's QPlatformAudioResampler that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -110,6 +116,19 @@ class QPlatformAudioResampler(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QPlatformAudioResampler::QPlatformAudioResampler()': the class is
+    abstract, so C++ cannot make one, and the C++ class of ours does not fill
+    in every function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QPlatformAudioResampler.__init__' has no cute function yet. Qt's "
+        "'QPlatformAudioResampler::QPlatformAudioResampler()': the class is "
+        "abstract, so C++ cannot make one, and the C++ class of ours does "
+        "not fill in every function it leaves open.")
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -130,9 +149,8 @@ class QPlatformAudioResampler(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def resample(self, data: Optional[str], size: int) -> QAudioBuffer:
+  @overload(bytes)
+  def resample(self, data: bytes) -> QAudioBuffer:
     """
     Calls Qt's 'QAudioBuffer QPlatformAudioResampler::resample(const char
     *data, size_t size)'.
@@ -143,11 +161,9 @@ class QPlatformAudioResampler(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    size : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
 
     Returns
     -------
@@ -158,8 +174,7 @@ class QPlatformAudioResampler(CuteMixin, metaclass=MetaCute):
     #  QAudioBuffer QPlatformAudioResampler::resample(const char *data,
     #      size_t size)
     address = self.uglySide.call(
-        'ritual_ZN23QPlatformAudioResampler8resampleEPKcm',
-        self._bytesOf(data), size,
+        'ritual_ZN23QPlatformAudioResampler8resampleEPKcm', data, len(data),
     )
     from . import QAudioBuffer
     return QAudioBuffer._cuteOwning(address)

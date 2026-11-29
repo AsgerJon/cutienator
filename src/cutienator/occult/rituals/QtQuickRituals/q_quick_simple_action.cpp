@@ -118,3 +118,113 @@ bool ritual_ZNK18QQuickSimpleAction12reverseEventEv(
     const QQuickSimpleAction *self) {
   return self->reverseEvent();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQmlProperty QQuickSimpleAction::m_property
+extern "C" Q_DECL_EXPORT
+QQmlProperty *ritual_get_18QQuickSimpleAction10m_property(
+    QQuickSimpleAction *self) {
+  return &self->m_property;
+}
+
+//  writes the data member QQmlProperty QQuickSimpleAction::m_property
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickSimpleAction10m_property(
+    QQuickSimpleAction *self,
+    const QQmlProperty *value) {
+  self->m_property = *value;
+}
+
+//  reads the data member QVariant QQuickSimpleAction::m_value
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_18QQuickSimpleAction7m_value(QQuickSimpleAction *self) {
+  return &self->m_value;
+}
+
+//  writes the data member QVariant QQuickSimpleAction::m_value
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickSimpleAction7m_value(
+    QQuickSimpleAction *self,
+    const QVariant *value) {
+  self->m_value = *value;
+}
+
+//  reads the data member QQmlAnyBinding QQuickSimpleAction::m_binding
+extern "C" Q_DECL_EXPORT
+QQmlAnyBinding *ritual_get_18QQuickSimpleAction9m_binding(
+    QQuickSimpleAction *self) {
+  return &self->m_binding;
+}
+
+//  writes the data member QQmlAnyBinding QQuickSimpleAction::m_binding
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickSimpleAction9m_binding(
+    QQuickSimpleAction *self,
+    const QQmlAnyBinding *value) {
+  self->m_binding = *value;
+}
+
+//  reads the data member QObject * QQuickSimpleAction::m_specifiedObject
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_18QQuickSimpleAction17m_specifiedObject(
+    QQuickSimpleAction *self) {
+  return self->m_specifiedObject;
+}
+
+//  writes the data member QObject * QQuickSimpleAction::m_specifiedObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickSimpleAction17m_specifiedObject(
+    QQuickSimpleAction *self,
+    QObject *value) {
+  self->m_specifiedObject = value;
+}
+
+//  reads the data member QString QQuickSimpleAction::m_specifiedProperty
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QQuickSimpleAction19m_specifiedProperty(
+    QQuickSimpleAction *self) {
+  return new QString(self->m_specifiedProperty);
+}
+
+//  writes the data member QString QQuickSimpleAction::m_specifiedProperty
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickSimpleAction19m_specifiedProperty(
+    QQuickSimpleAction *self,
+    const QString *value) {
+  self->m_specifiedProperty = *value;
+}
+
+//  reads the data member QQuickStateActionEvent *
+//      QQuickSimpleAction::m_event
+extern "C" Q_DECL_EXPORT
+QQuickStateActionEvent *ritual_get_18QQuickSimpleAction7m_event(
+    QQuickSimpleAction *self) {
+  return self->m_event;
+}
+
+//  writes the data member QQuickStateActionEvent *
+//      QQuickSimpleAction::m_event
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickSimpleAction7m_event(
+    QQuickSimpleAction *self,
+    QQuickStateActionEvent *value) {
+  self->m_event = value;
+}
+
+//  reads the data member bool QQuickSimpleAction::m_reverseEvent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickSimpleAction14m_reverseEvent(
+    QQuickSimpleAction *self) {
+  return self->m_reverseEvent;
+}
+
+//  writes the data member bool QQuickSimpleAction::m_reverseEvent
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickSimpleAction14m_reverseEvent(
+    QQuickSimpleAction *self,
+    bool value) {
+  self->m_reverseEvent = value;
+}

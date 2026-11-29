@@ -230,3 +230,131 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QHttpHeaderParserD1Ev(QHttpHeaderParser *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QHttpHeaderParser::QHttpHeaderParser(const QHttpHeaderParser &other)
+extern "C" Q_DECL_EXPORT
+QHttpHeaderParser *ritual_ZN17QHttpHeaderParserC1ERKS_(
+    const QHttpHeaderParser *other) {
+  return new QHttpHeaderParser(*other);
+}
+
+//  reads the data member QHttpHeaders QHttpHeaderParser::fields
+extern "C" Q_DECL_EXPORT
+QHttpHeaders *ritual_get_17QHttpHeaderParser6fields(
+    QHttpHeaderParser *self) {
+  return &self->fields;
+}
+
+//  writes the data member QHttpHeaders QHttpHeaderParser::fields
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpHeaderParser6fields(
+    QHttpHeaderParser *self,
+    const QHttpHeaders *value) {
+  self->fields = *value;
+}
+
+//  reads the data member QString QHttpHeaderParser::reasonPhrase
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QHttpHeaderParser12reasonPhrase(
+    QHttpHeaderParser *self) {
+  return new QString(self->reasonPhrase);
+}
+
+//  writes the data member QString QHttpHeaderParser::reasonPhrase
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpHeaderParser12reasonPhrase(
+    QHttpHeaderParser *self,
+    const QString *value) {
+  self->reasonPhrase = *value;
+}
+
+//  reads the data member int QHttpHeaderParser::statusCode
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QHttpHeaderParser10statusCode(QHttpHeaderParser *self) {
+  return self->statusCode;
+}
+
+//  writes the data member int QHttpHeaderParser::statusCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpHeaderParser10statusCode(
+    QHttpHeaderParser *self,
+    int value) {
+  self->statusCode = value;
+}
+
+//  reads the data member int QHttpHeaderParser::majorVersion
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QHttpHeaderParser12majorVersion(QHttpHeaderParser *self) {
+  return self->majorVersion;
+}
+
+//  writes the data member int QHttpHeaderParser::majorVersion
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpHeaderParser12majorVersion(
+    QHttpHeaderParser *self,
+    int value) {
+  self->majorVersion = value;
+}
+
+//  reads the data member int QHttpHeaderParser::minorVersion
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QHttpHeaderParser12minorVersion(QHttpHeaderParser *self) {
+  return self->minorVersion;
+}
+
+//  writes the data member int QHttpHeaderParser::minorVersion
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpHeaderParser12minorVersion(
+    QHttpHeaderParser *self,
+    int value) {
+  self->minorVersion = value;
+}
+
+//  reads the data member qsizetype QHttpHeaderParser::maxFieldSize
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_17QHttpHeaderParser12maxFieldSize(
+    QHttpHeaderParser *self) {
+  return self->maxFieldSize;
+}
+
+//  writes the data member qsizetype QHttpHeaderParser::maxFieldSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpHeaderParser12maxFieldSize(
+    QHttpHeaderParser *self,
+    qsizetype value) {
+  self->maxFieldSize = value;
+}
+
+//  reads the data member qsizetype QHttpHeaderParser::maxTotalSize
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_17QHttpHeaderParser12maxTotalSize(
+    QHttpHeaderParser *self) {
+  return self->maxTotalSize;
+}
+
+//  writes the data member qsizetype QHttpHeaderParser::maxTotalSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpHeaderParser12maxTotalSize(
+    QHttpHeaderParser *self,
+    qsizetype value) {
+  self->maxTotalSize = value;
+}
+
+//  reads the data member qsizetype QHttpHeaderParser::maxFieldCount
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_17QHttpHeaderParser13maxFieldCount(
+    QHttpHeaderParser *self) {
+  return self->maxFieldCount;
+}
+
+//  writes the data member qsizetype QHttpHeaderParser::maxFieldCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpHeaderParser13maxFieldCount(
+    QHttpHeaderParser *self,
+    qsizetype value) {
+  self->maxFieldCount = value;
+}

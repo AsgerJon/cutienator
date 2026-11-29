@@ -162,3 +162,75 @@ QHttpServerWebSocketUpgradeResponse *ritual_ZN35QHttpServerWebSocketUpgradeRespo
     const QByteArray *message) {
   return new QHttpServerWebSocketUpgradeResponse(type, status, *message);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ResponseType
+//      QHttpServerWebSocketUpgradeResponse::responseType
+extern "C" Q_DECL_EXPORT
+QHttpServerWebSocketUpgradeResponse::ResponseType ritual_get_35QHttpServerWebSocketUpgradeResponse12responseType(
+    QHttpServerWebSocketUpgradeResponse *self) {
+  return self->responseType;
+}
+
+//  writes the data member ResponseType
+//      QHttpServerWebSocketUpgradeResponse::responseType
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QHttpServerWebSocketUpgradeResponse12responseType(
+    QHttpServerWebSocketUpgradeResponse *self,
+    QHttpServerWebSocketUpgradeResponse::ResponseType value) {
+  self->responseType = value;
+}
+
+//  reads the data member int
+//      QHttpServerWebSocketUpgradeResponse::errorStatus
+extern "C" Q_DECL_EXPORT
+int ritual_get_35QHttpServerWebSocketUpgradeResponse11errorStatus(
+    QHttpServerWebSocketUpgradeResponse *self) {
+  return self->errorStatus;
+}
+
+//  writes the data member int
+//      QHttpServerWebSocketUpgradeResponse::errorStatus
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QHttpServerWebSocketUpgradeResponse11errorStatus(
+    QHttpServerWebSocketUpgradeResponse *self,
+    int value) {
+  self->errorStatus = value;
+}
+
+//  reads the data member QByteArray
+//      QHttpServerWebSocketUpgradeResponse::errorMessage
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_35QHttpServerWebSocketUpgradeResponse12errorMessage(
+    QHttpServerWebSocketUpgradeResponse *self) {
+  return &self->errorMessage;
+}
+
+//  writes the data member QByteArray
+//      QHttpServerWebSocketUpgradeResponse::errorMessage
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QHttpServerWebSocketUpgradeResponse12errorMessage(
+    QHttpServerWebSocketUpgradeResponse *self,
+    const QByteArray *value) {
+  self->errorMessage = *value;
+}
+
+//  reads the data member void *
+//      QHttpServerWebSocketUpgradeResponse::reserved
+extern "C" Q_DECL_EXPORT
+void *ritual_get_35QHttpServerWebSocketUpgradeResponse8reserved(
+    QHttpServerWebSocketUpgradeResponse *self) {
+  return self->reserved;
+}
+
+//  writes the data member void *
+//      QHttpServerWebSocketUpgradeResponse::reserved
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QHttpServerWebSocketUpgradeResponse8reserved(
+    QHttpServerWebSocketUpgradeResponse *self,
+    void *value) {
+  self->reserved = value;
+}

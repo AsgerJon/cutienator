@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -34,7 +36,9 @@ class QSSGProgramGenerator(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSSGProgramGenerator that has a ritual and that
   Python can call so far, 1 name in all: 'linkStages'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QSSGProgramGenerator that Python can read are attributes, 2 in all: 'm_vs',
+  'm_fs'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,6 +71,9 @@ class QSSGProgramGenerator(CuteMixin, metaclass=MetaCute):
     &theCache, QSSGRhiShaderPipeline::StageFlags stageFlags, const
     QSSGUserShaderAugmentation &shaderAugmentation, int viewCount, bool
     perTargetCompilation)': gives a type Python has no way to take yet.
+  - Qt's 'reads the data member QSSGShaderGeneratorStageFlags
+    QSSGProgramGenerator::m_enabledStages': gives the enum
+    'QSSGShaderGeneratorStage', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -108,6 +115,13 @@ class QSSGProgramGenerator(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGProgramGenerator, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_vs = Field()
+  m_fs = Field()
 
   #  Virtual Variables
 
@@ -115,9 +129,69 @@ class QSSGProgramGenerator(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_vs.GET
+  def _getM_vs(self) -> QSSGVertexShaderGenerator:
+    """
+    Reads Qt's data member 'QSSGVertexShaderGenerator
+    QSSGProgramGenerator::m_vs' in place: what it gives stands for the member
+    itself, and a change made through it changes this QSSGProgramGenerator.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGVertexShaderGenerator
+    #      QSSGProgramGenerator::m_vs
+    address = self.uglySide.call('ritual_get_20QSSGProgramGenerator4m_vs')
+    from . import QSSGVertexShaderGenerator
+    return QSSGVertexShaderGenerator._cuteInside(address, self)
+
+  @m_fs.GET
+  def _getM_fs(self) -> QSSGFragmentShaderGenerator:
+    """
+    Reads Qt's data member 'QSSGFragmentShaderGenerator
+    QSSGProgramGenerator::m_fs' in place: what it gives stands for the member
+    itself, and a change made through it changes this QSSGProgramGenerator.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGFragmentShaderGenerator
+    #      QSSGProgramGenerator::m_fs
+    address = self.uglySide.call('ritual_get_20QSSGProgramGenerator4m_fs')
+    from . import QSSGFragmentShaderGenerator
+    return QSSGFragmentShaderGenerator._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_vs.SET
+  def _setM_vs(self, value: QSSGVertexShaderGenerator) -> None:
+    """
+    Writes Qt's data member 'QSSGVertexShaderGenerator
+    QSSGProgramGenerator::m_vs'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSSGVertexShaderGenerator
+    if not isinstance(value, QSSGVertexShaderGenerator):
+      raise TypeException('m_vs', value, QSSGVertexShaderGenerator)
+    #  writes the data member QSSGVertexShaderGenerator
+    #      QSSGProgramGenerator::m_vs
+    self.uglySide.call(
+        'ritual_set_20QSSGProgramGenerator4m_vs', self._valueOf(value),
+    )
+
+  @m_fs.SET
+  def _setM_fs(self, value: QSSGFragmentShaderGenerator) -> None:
+    """
+    Writes Qt's data member 'QSSGFragmentShaderGenerator
+    QSSGProgramGenerator::m_fs'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSSGFragmentShaderGenerator
+    if not isinstance(value, QSSGFragmentShaderGenerator):
+      raise TypeException('m_fs', value, QSSGFragmentShaderGenerator)
+    #  writes the data member QSSGFragmentShaderGenerator
+    #      QSSGProgramGenerator::m_fs
+    self.uglySide.call(
+        'ritual_set_20QSSGProgramGenerator4m_fs', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -499,3 +499,76 @@ void ritual_drop_QAudioEnginePrivate__QAudioEnginePrivate_SmallestRoomForListene
     QAudioEnginePrivate::SmallestRoomForListenerResult *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member float QAudioEnginePrivate::m_masterVolume
+extern "C" Q_DECL_EXPORT
+float ritual_get_19QAudioEnginePrivate14m_masterVolume(
+    QAudioEnginePrivate *self) {
+  return self->m_masterVolume;
+}
+
+//  writes the data member float QAudioEnginePrivate::m_masterVolume
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QAudioEnginePrivate14m_masterVolume(
+    QAudioEnginePrivate *self,
+    float value) {
+  self->m_masterVolume = value;
+}
+
+//  reads the data member const int QAudioEnginePrivate::m_sampleRate
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QAudioEnginePrivate12m_sampleRate(
+    QAudioEnginePrivate *self) {
+  return self->m_sampleRate;
+}
+
+//  reads the data member float QAudioEnginePrivate::m_distanceScale
+extern "C" Q_DECL_EXPORT
+float ritual_get_19QAudioEnginePrivate15m_distanceScale(
+    QAudioEnginePrivate *self) {
+  return self->m_distanceScale;
+}
+
+//  writes the data member float QAudioEnginePrivate::m_distanceScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QAudioEnginePrivate15m_distanceScale(
+    QAudioEnginePrivate *self,
+    float value) {
+  self->m_distanceScale = value;
+}
+
+//  reads the data member QAudioEngine::OutputMode
+//      QAudioEnginePrivate::m_outputMode
+extern "C" Q_DECL_EXPORT
+QAudioEngine::OutputMode ritual_get_19QAudioEnginePrivate12m_outputMode(
+    QAudioEnginePrivate *self) {
+  return self->m_outputMode;
+}
+
+//  writes the data member QAudioEngine::OutputMode
+//      QAudioEnginePrivate::m_outputMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QAudioEnginePrivate12m_outputMode(
+    QAudioEnginePrivate *self,
+    QAudioEngine::OutputMode value) {
+  self->m_outputMode = value;
+}
+
+//  reads the data member QAudioRoom * QAudioEnginePrivate::m_currentRoom
+extern "C" Q_DECL_EXPORT
+QAudioRoom *ritual_get_19QAudioEnginePrivate13m_currentRoom(
+    QAudioEnginePrivate *self) {
+  return self->m_currentRoom;
+}
+
+//  writes the data member QAudioRoom * QAudioEnginePrivate::m_currentRoom
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QAudioEnginePrivate13m_currentRoom(
+    QAudioEnginePrivate *self,
+    QAudioRoom *value) {
+  self->m_currentRoom = value;
+}

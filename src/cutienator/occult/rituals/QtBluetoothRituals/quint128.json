@@ -5,6 +5,8 @@
     "lost."
   ],
   "sigils": {
-    "ritual_ZN8quint128D1Ev": ["nothing", "address"]
+    "ritual_ZN8quint128D1Ev": ["nothing", "address"],
+    "ritual_ZN8quint128C1Ev": ["address"],
+    "ritual_ZN8quint128C1ERKS_": ["address", "address"]
   }
 }

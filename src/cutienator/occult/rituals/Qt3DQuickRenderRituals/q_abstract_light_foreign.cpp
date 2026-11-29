@@ -26,3 +26,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN21QAbstractLightForeignD1Ev(QAbstractLightForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QAbstractLightForeign::QAbstractLightForeign()
+extern "C" Q_DECL_EXPORT
+QAbstractLightForeign *ritual_ZN21QAbstractLightForeignC1Ev() {
+  return new QAbstractLightForeign();
+}
+
+//  QAbstractLightForeign::QAbstractLightForeign(const QAbstractLightForeign
+//      &other)
+extern "C" Q_DECL_EXPORT
+QAbstractLightForeign *ritual_ZN21QAbstractLightForeignC1ERKS_(
+    const QAbstractLightForeign *other) {
+  return new QAbstractLightForeign(*other);
+}

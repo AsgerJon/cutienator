@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
@@ -55,7 +57,9 @@ class QSvgFeBlend(QSvgFeFilterPrimitive):
 
   Every function of Qt's QSvgFeBlend that has a ritual and that Python can
   call so far, 5 names in all: 'type', 'apply', 'requiresSourceAlpha',
-  'input2', 'mode'. It can be made from Python, in 1 way; see '__init__'.
+  'input2', 'mode'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QSvgFeBlend that Python can read are attributes, 2 in
+  all: 'm_input2', 'm_mode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -114,12 +118,37 @@ class QSvgFeBlend(QSvgFeFilterPrimitive):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgFeBlend, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_input2 = Field()
+  m_mode = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_input2.GET
+  def _getM_input2(self) -> str:
+    """
+    Reads Qt's data member 'QString QSvgFeBlend::m_input2'.
+    """
+    #  reads the data member QString QSvgFeBlend::m_input2
+    return self.uglySide.call('ritual_get_11QSvgFeBlend8m_input2')
+
+  @m_mode.GET
+  def _getM_mode(self) -> Mode:
+    """
+    Reads Qt's data member 'QSvgFeBlend::Mode QSvgFeBlend::m_mode'.
+    """
+    #  reads the data member Mode QSvgFeBlend::m_mode
+    return QSvgFeBlend.Mode(self.uglySide.call(
+        'ritual_get_11QSvgFeBlend6m_mode',
+    ))
 
   def type(self) -> QSvgNode.Type:
     """
@@ -261,6 +290,28 @@ class QSvgFeBlend(QSvgFeFilterPrimitive):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_input2.SET
+  def _setM_input2(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSvgFeBlend::m_input2'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_input2', value, str)
+    #  writes the data member QString QSvgFeBlend::m_input2
+    self.uglySide.call('ritual_set_11QSvgFeBlend8m_input2', value)
+
+  @m_mode.SET
+  def _setM_mode(self, value: Mode) -> None:
+    """
+    Writes Qt's data member 'QSvgFeBlend::Mode QSvgFeBlend::m_mode'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSvgFeBlend.Mode):
+      raise TypeException('m_mode', value, QSvgFeBlend.Mode)
+    #  writes the data member Mode QSvgFeBlend::m_mode
+    self.uglySide.call('ritual_set_11QSvgFeBlend6m_mode', value.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

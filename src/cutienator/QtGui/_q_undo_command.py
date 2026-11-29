@@ -11,9 +11,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -34,7 +37,9 @@ class QUndoCommand(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QUndoCommand that has a ritual and that Python can
   call so far, 11 names in all: 'undo', 'redo', 'text', 'actionText',
   'setText', 'isObsolete', 'setObsolete', 'id', 'mergeWith', 'childCount',
-  'child'. It can be made from Python, in 2 ways; see '__init__'.
+  'child'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's QUndoCommand that Python can read are attributes, 1 in all:
+  'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,12 +116,28 @@ class QUndoCommand(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QUndoCommand, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QUndoCommandPrivate]:
+    """
+    Reads Qt's data member 'QUndoCommandPrivate * QUndoCommand::d'.
+    """
+    #  reads the data member QUndoCommandPrivate * QUndoCommand::d
+    address = self.uglySide.call('ritual_get_12QUndoCommand1d')
+    from . import QUndoCommandPrivate
+    return QUndoCommandPrivate._cuteAt(address)
 
   def text(self) -> str:
     """
@@ -205,6 +226,18 @@ class QUndoCommand(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.SET
+  def _setD(self, value: QUndoCommandPrivate) -> None:
+    """
+    Writes Qt's data member 'QUndoCommandPrivate * QUndoCommand::d'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QUndoCommandPrivate
+    if not isinstance(value, (QUndoCommandPrivate, NoneType)):
+      raise TypeException('d', value, QUndoCommandPrivate, NoneType)
+    #  writes the data member QUndoCommandPrivate * QUndoCommand::d
+    self.uglySide.call('ritual_set_12QUndoCommand1d', self._addressOf(value))
 
   @overload(str)
   def setText(self, text: str) -> None:
@@ -366,3 +399,16 @@ class QUndoCommand(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QUndoCommand9mergeWithEPKS_'
     return self.uglySide.call(ritual, self._addressOf(other))
+
+
+#  Qt's 'QList<QUndoCommand *>': the list of QUndoCommand, which
+#  'QList[QUndoCommand]' gives. It is made here, so that there is one as soon
+#  as there can be a QUndoCommand.
+QList.createKind(
+    QUndoCommand, 'address',
+    make='ritual_list_make_QUndoCommand_ptr',
+    add='ritual_list_add_QUndoCommand_ptr',
+    size='ritual_list_size_QUndoCommand_ptr',
+    at='ritual_list_at_QUndoCommand_ptr',
+    drop='ritual_list_drop_QUndoCommand_ptr',
+)

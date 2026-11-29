@@ -378,3 +378,89 @@ int ritual_own_ZNK13QWidgetItemV214heightForWidthEi(
     int width) {
   return self->QWidgetItemV2::heightForWidth(width);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSize QWidgetItemV2::q_cachedMinimumSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_13QWidgetItemV219q_cachedMinimumSize(QWidgetItemV2 *self) {
+  return &self->q_cachedMinimumSize;
+}
+
+//  writes the data member QSize QWidgetItemV2::q_cachedMinimumSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QWidgetItemV219q_cachedMinimumSize(
+    QWidgetItemV2 *self,
+    const QSize *value) {
+  self->q_cachedMinimumSize = *value;
+}
+
+//  reads the data member QSize QWidgetItemV2::q_cachedSizeHint
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_13QWidgetItemV216q_cachedSizeHint(QWidgetItemV2 *self) {
+  return &self->q_cachedSizeHint;
+}
+
+//  writes the data member QSize QWidgetItemV2::q_cachedSizeHint
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QWidgetItemV216q_cachedSizeHint(
+    QWidgetItemV2 *self,
+    const QSize *value) {
+  self->q_cachedSizeHint = *value;
+}
+
+//  reads the data member QSize QWidgetItemV2::q_cachedMaximumSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_13QWidgetItemV219q_cachedMaximumSize(QWidgetItemV2 *self) {
+  return &self->q_cachedMaximumSize;
+}
+
+//  writes the data member QSize QWidgetItemV2::q_cachedMaximumSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QWidgetItemV219q_cachedMaximumSize(
+    QWidgetItemV2 *self,
+    const QSize *value) {
+  self->q_cachedMaximumSize = *value;
+}
+
+//  reads the data member short QWidgetItemV2::q_firstCachedHfw
+extern "C" Q_DECL_EXPORT
+short ritual_get_13QWidgetItemV216q_firstCachedHfw(QWidgetItemV2 *self) {
+  return self->q_firstCachedHfw;
+}
+
+//  writes the data member short QWidgetItemV2::q_firstCachedHfw
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QWidgetItemV216q_firstCachedHfw(
+    QWidgetItemV2 *self,
+    short value) {
+  self->q_firstCachedHfw = value;
+}
+
+//  reads the data member short QWidgetItemV2::q_hfwCacheSize
+extern "C" Q_DECL_EXPORT
+short ritual_get_13QWidgetItemV214q_hfwCacheSize(QWidgetItemV2 *self) {
+  return self->q_hfwCacheSize;
+}
+
+//  writes the data member short QWidgetItemV2::q_hfwCacheSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QWidgetItemV214q_hfwCacheSize(
+    QWidgetItemV2 *self,
+    short value) {
+  self->q_hfwCacheSize = value;
+}
+
+//  reads the data member void * QWidgetItemV2::d
+extern "C" Q_DECL_EXPORT
+void *ritual_get_13QWidgetItemV21d(QWidgetItemV2 *self) {
+  return self->d;
+}
+
+//  writes the data member void * QWidgetItemV2::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QWidgetItemV21d(QWidgetItemV2 *self, void *value) {
+  self->d = value;
+}

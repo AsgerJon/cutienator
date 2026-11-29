@@ -15,12 +15,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..QtCore import QThread
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuickContext2DRenderThread(QThread):
@@ -37,7 +44,9 @@ class QQuickContext2DRenderThread(QThread):
   Every function of Qt's QQuickContext2DRenderThread that has a ritual and
   that Python can call so far, 1 name in all: 'metaObject'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QQuickContext2DRenderThread that Python can
+  read are attributes, 2 in all: 'm_engine', 'm_eventLoopQuitHack'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,12 +105,46 @@ class QQuickContext2DRenderThread(QThread):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickContext2DRenderThread, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_engine = Field()
+  m_eventLoopQuitHack = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_engine.GET
+  def _getM_engine(self) -> Optional[QQmlEngine]:
+    """
+    Reads Qt's data member 'QQmlEngine *
+    QQuickContext2DRenderThread::m_engine'.
+    """
+    #  reads the data member QQmlEngine *
+    #      QQuickContext2DRenderThread::m_engine
+    address = self.uglySide.call(
+        'ritual_get_27QQuickContext2DRenderThread8m_engine',
+    )
+    from ..QtQml import QQmlEngine
+    return QQmlEngine._cuteAt(address)
+
+  @m_eventLoopQuitHack.GET
+  def _getM_eventLoopQuitHack(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject *
+    QQuickContext2DRenderThread::m_eventLoopQuitHack'.
+    """
+    #  reads the data member QObject *
+    #      QQuickContext2DRenderThread::m_eventLoopQuitHack
+    address = self.uglySide.call(
+        'ritual_get_27QQuickContext2DRenderThread19m_eventLoopQuitHack',
+    )
+    return QObject._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -128,6 +171,39 @@ class QQuickContext2DRenderThread(QThread):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_engine.SET
+  def _setM_engine(self, value: QQmlEngine) -> None:
+    """
+    Writes Qt's data member 'QQmlEngine *
+    QQuickContext2DRenderThread::m_engine'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlEngine
+    if not isinstance(value, (QQmlEngine, NoneType)):
+      raise TypeException('m_engine', value, QQmlEngine, NoneType)
+    #  writes the data member QQmlEngine *
+    #      QQuickContext2DRenderThread::m_engine
+    self.uglySide.call(
+        'ritual_set_27QQuickContext2DRenderThread8m_engine',
+        self._addressOf(value),
+    )
+
+  @m_eventLoopQuitHack.SET
+  def _setM_eventLoopQuitHack(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject *
+    QQuickContext2DRenderThread::m_eventLoopQuitHack'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('m_eventLoopQuitHack', value, QObject, NoneType)
+    #  writes the data member QObject *
+    #      QQuickContext2DRenderThread::m_eventLoopQuitHack
+    self.uglySide.call(
+        'ritual_set_27QQuickContext2DRenderThread19m_eventLoopQuitHack',
+        self._addressOf(value, 'QObject'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

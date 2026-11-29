@@ -58,6 +58,41 @@
     ],
     "ritual_own_ZN11QRhiTexture15setNativeLayoutEi": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_get_11QRhiTexture8m_format": ["int", "address"],
+    "ritual_set_11QRhiTexture8m_format": ["nothing", "address", "int"],
+    "ritual_get_11QRhiTexture11m_pixelSize": ["address", "address"],
+    "ritual_set_11QRhiTexture11m_pixelSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QRhiTexture7m_depth": ["int", "address"],
+    "ritual_set_11QRhiTexture7m_depth": ["nothing", "address", "int"],
+    "ritual_get_11QRhiTexture11m_arraySize": ["int", "address"],
+    "ritual_set_11QRhiTexture11m_arraySize": ["nothing", "address", "int"],
+    "ritual_get_11QRhiTexture13m_sampleCount": ["int", "address"],
+    "ritual_set_11QRhiTexture13m_sampleCount": ["nothing", "address", "int"],
+    "ritual_get_11QRhiTexture7m_flags": ["int", "address"],
+    "ritual_set_11QRhiTexture7m_flags": ["nothing", "address", "int"],
+    "ritual_get_11QRhiTexture17m_arrayRangeStart": ["int", "address"],
+    "ritual_set_11QRhiTexture17m_arrayRangeStart": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QRhiTexture18m_arrayRangeLength": ["int", "address"],
+    "ritual_set_11QRhiTexture18m_arrayRangeLength": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QRhiTexture16m_readViewFormat": ["address", "address"],
+    "ritual_set_11QRhiTexture16m_readViewFormat": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QRhiTexture17m_writeViewFormat": ["address", "address"],
+    "ritual_set_11QRhiTexture17m_writeViewFormat": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QRhiTexture_ptr": ["address"],
+    "ritual_list_add_QRhiTexture_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QRhiTexture_ptr": ["long long", "address"],
+    "ritual_list_at_QRhiTexture_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QRhiTexture_ptr": ["nothing", "address"]
   }
 }

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -45,8 +46,8 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QXmlUtils that has a ritual and that Python can call
   so far, 11 names in all: 'isEncName', 'isChar', 'isNameChar', 'isLetter',
   'isNCName', 'isPublicID', 'isBaseChar', 'isDigit', 'isExtender',
-  'isIdeographic', 'isCombiningChar'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  'isIdeographic', 'isCombiningChar'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -317,9 +318,53 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QXmlUtils:
+    """
+    Gives a new QXmlUtils made by Qt's copy constructor: a C++ QXmlUtils of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QXmlUtils(self)
+
+  def __deepcopy__(self, memo: dict) -> QXmlUtils:
+    """As '__copy__': C++ copies a QXmlUtils whole."""
+    return QXmlUtils(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QXmlUtils::QXmlUtils()', which is called
+    at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qxmlutils.html#QXmlUtils
+    """
+    #  QXmlUtils::QXmlUtils()
+    self._noteCreation(QXmlUtils, lambda: Rituals.call(
+        'ritual_ZN9QXmlUtilsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QXmlUtils) -> None:
+    """
+    Notes what was given, for Qt's 'QXmlUtils::QXmlUtils(const QXmlUtils
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qxmlutils.html#QXmlUtils
+
+    Parameters
+    ----------
+
+    other : QXmlUtils
+      Passed on as a value: Qt reads the C++ QXmlUtils, which stays Python's
+      own.
+    """
+    #  QXmlUtils::QXmlUtils(const QXmlUtils &other)
+    self._noteCreation(QXmlUtils, lambda: Rituals.call(
+        'ritual_ZN9QXmlUtilsC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

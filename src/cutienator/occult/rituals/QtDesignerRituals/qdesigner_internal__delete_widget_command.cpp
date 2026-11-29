@@ -172,3 +172,213 @@ void ritual_own_ZN18qdesigner_internal19DeleteWidgetCommand4undoEv(
     qdesigner_internal::DeleteWidgetCommand *self) {
   self->qdesigner_internal::DeleteWidgetCommand::undo();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qrect.h>
+
+//  reads the data member QRect
+//      qdesigner_internal::DeleteWidgetCommand::m_geometry
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_18qdesigner_internal19DeleteWidgetCommand10m_geometry(
+    qdesigner_internal::DeleteWidgetCommand *self) {
+  return &self->m_geometry;
+}
+
+//  writes the data member QRect
+//      qdesigner_internal::DeleteWidgetCommand::m_geometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal19DeleteWidgetCommand10m_geometry(
+    qdesigner_internal::DeleteWidgetCommand *self,
+    const QRect *value) {
+  self->m_geometry = *value;
+}
+
+//  reads the data member LayoutInfo::Type
+//      qdesigner_internal::DeleteWidgetCommand::m_layoutType
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::LayoutInfo::Type ritual_get_18qdesigner_internal19DeleteWidgetCommand12m_layoutType(
+    qdesigner_internal::DeleteWidgetCommand *self) {
+  return self->m_layoutType;
+}
+
+//  writes the data member LayoutInfo::Type
+//      qdesigner_internal::DeleteWidgetCommand::m_layoutType
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal19DeleteWidgetCommand12m_layoutType(
+    qdesigner_internal::DeleteWidgetCommand *self,
+    qdesigner_internal::LayoutInfo::Type value) {
+  self->m_layoutType = value;
+}
+
+//  reads the data member LayoutHelper *
+//      qdesigner_internal::DeleteWidgetCommand::m_layoutHelper
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::LayoutHelper *ritual_get_18qdesigner_internal19DeleteWidgetCommand14m_layoutHelper(
+    qdesigner_internal::DeleteWidgetCommand *self) {
+  return self->m_layoutHelper;
+}
+
+//  writes the data member LayoutHelper *
+//      qdesigner_internal::DeleteWidgetCommand::m_layoutHelper
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal19DeleteWidgetCommand14m_layoutHelper(
+    qdesigner_internal::DeleteWidgetCommand *self,
+    qdesigner_internal::LayoutHelper *value) {
+  self->m_layoutHelper = value;
+}
+
+//  reads the data member unsigned int
+//      qdesigner_internal::DeleteWidgetCommand::m_flags
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_18qdesigner_internal19DeleteWidgetCommand7m_flags(
+    qdesigner_internal::DeleteWidgetCommand *self) {
+  return self->m_flags;
+}
+
+//  writes the data member unsigned int
+//      qdesigner_internal::DeleteWidgetCommand::m_flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal19DeleteWidgetCommand7m_flags(
+    qdesigner_internal::DeleteWidgetCommand *self,
+    unsigned int value) {
+  self->m_flags = value;
+}
+
+//  reads the data member QRect
+//      qdesigner_internal::DeleteWidgetCommand::m_layoutPosition
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_18qdesigner_internal19DeleteWidgetCommand16m_layoutPosition(
+    qdesigner_internal::DeleteWidgetCommand *self) {
+  return &self->m_layoutPosition;
+}
+
+//  writes the data member QRect
+//      qdesigner_internal::DeleteWidgetCommand::m_layoutPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal19DeleteWidgetCommand16m_layoutPosition(
+    qdesigner_internal::DeleteWidgetCommand *self,
+    const QRect *value) {
+  self->m_layoutPosition = *value;
+}
+
+//  reads the data member int
+//      qdesigner_internal::DeleteWidgetCommand::m_splitterIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_18qdesigner_internal19DeleteWidgetCommand15m_splitterIndex(
+    qdesigner_internal::DeleteWidgetCommand *self) {
+  return self->m_splitterIndex;
+}
+
+//  writes the data member int
+//      qdesigner_internal::DeleteWidgetCommand::m_splitterIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal19DeleteWidgetCommand15m_splitterIndex(
+    qdesigner_internal::DeleteWidgetCommand *self,
+    int value) {
+  self->m_splitterIndex = value;
+}
+
+//  reads the data member bool
+//      qdesigner_internal::DeleteWidgetCommand::m_layoutSimplified
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18qdesigner_internal19DeleteWidgetCommand18m_layoutSimplified(
+    qdesigner_internal::DeleteWidgetCommand *self) {
+  return self->m_layoutSimplified;
+}
+
+//  writes the data member bool
+//      qdesigner_internal::DeleteWidgetCommand::m_layoutSimplified
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal19DeleteWidgetCommand18m_layoutSimplified(
+    qdesigner_internal::DeleteWidgetCommand *self,
+    bool value) {
+  self->m_layoutSimplified = value;
+}
+
+//  reads the data member QDesignerMetaDataBaseItemInterface *
+//      qdesigner_internal::DeleteWidgetCommand::m_formItem
+extern "C" Q_DECL_EXPORT
+QDesignerMetaDataBaseItemInterface *ritual_get_18qdesigner_internal19DeleteWidgetCommand10m_formItem(
+    qdesigner_internal::DeleteWidgetCommand *self) {
+  return self->m_formItem;
+}
+
+//  writes the data member QDesignerMetaDataBaseItemInterface *
+//      qdesigner_internal::DeleteWidgetCommand::m_formItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal19DeleteWidgetCommand10m_formItem(
+    qdesigner_internal::DeleteWidgetCommand *self,
+    QDesignerMetaDataBaseItemInterface *value) {
+  self->m_formItem = value;
+}
+
+//  reads the data member int
+//      qdesigner_internal::DeleteWidgetCommand::m_tabOrderIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_18qdesigner_internal19DeleteWidgetCommand15m_tabOrderIndex(
+    qdesigner_internal::DeleteWidgetCommand *self) {
+  return self->m_tabOrderIndex;
+}
+
+//  writes the data member int
+//      qdesigner_internal::DeleteWidgetCommand::m_tabOrderIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal19DeleteWidgetCommand15m_tabOrderIndex(
+    qdesigner_internal::DeleteWidgetCommand *self,
+    int value) {
+  self->m_tabOrderIndex = value;
+}
+
+//  reads the data member int
+//      qdesigner_internal::DeleteWidgetCommand::m_widgetOrderIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_18qdesigner_internal19DeleteWidgetCommand18m_widgetOrderIndex(
+    qdesigner_internal::DeleteWidgetCommand *self) {
+  return self->m_widgetOrderIndex;
+}
+
+//  writes the data member int
+//      qdesigner_internal::DeleteWidgetCommand::m_widgetOrderIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal19DeleteWidgetCommand18m_widgetOrderIndex(
+    qdesigner_internal::DeleteWidgetCommand *self,
+    int value) {
+  self->m_widgetOrderIndex = value;
+}
+
+//  reads the data member int
+//      qdesigner_internal::DeleteWidgetCommand::m_zOrderIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_18qdesigner_internal19DeleteWidgetCommand13m_zOrderIndex(
+    qdesigner_internal::DeleteWidgetCommand *self) {
+  return self->m_zOrderIndex;
+}
+
+//  writes the data member int
+//      qdesigner_internal::DeleteWidgetCommand::m_zOrderIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal19DeleteWidgetCommand13m_zOrderIndex(
+    qdesigner_internal::DeleteWidgetCommand *self,
+    int value) {
+  self->m_zOrderIndex = value;
+}
+
+//  reads the data member ManageWidgetCommandHelper
+//      qdesigner_internal::DeleteWidgetCommand::m_manageHelper
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::ManageWidgetCommandHelper *ritual_get_18qdesigner_internal19DeleteWidgetCommand14m_manageHelper(
+    qdesigner_internal::DeleteWidgetCommand *self) {
+  return &self->m_manageHelper;
+}
+
+//  writes the data member ManageWidgetCommandHelper
+//      qdesigner_internal::DeleteWidgetCommand::m_manageHelper
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal19DeleteWidgetCommand14m_manageHelper(
+    qdesigner_internal::DeleteWidgetCommand *self,
+    const qdesigner_internal::ManageWidgetCommandHelper *value) {
+  self->m_manageHelper = *value;
+}

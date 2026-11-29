@@ -64,6 +64,11 @@
     "ritual_list_add_QLineF": ["nothing", "address", "address"],
     "ritual_list_size_QLineF": ["long long", "address"],
     "ritual_list_at_QLineF": ["address", "address", "long long"],
-    "ritual_list_drop_QLineF": ["nothing", "address"]
+    "ritual_list_drop_QLineF": ["nothing", "address"],
+    "ritual_ZN6QLineFC1ERKS_": ["address", "address"],
+    "ritual_get_6QLineF3pt1": ["address", "address"],
+    "ritual_set_6QLineF3pt1": ["nothing", "address", "address"],
+    "ritual_get_6QLineF3pt2": ["address", "address"],
+    "ritual_set_6QLineF3pt2": ["nothing", "address", "address"]
   }
 }

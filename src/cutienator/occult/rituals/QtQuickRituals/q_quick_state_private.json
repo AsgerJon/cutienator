@@ -29,6 +29,36 @@
     "ritual_ZNK18QQuickStatePrivate18generateActionListEv": [
       "address", "address"
     ],
-    "ritual_ZN18QQuickStatePrivate8completeEv": ["nothing", "address"]
+    "ritual_ZN18QQuickStatePrivate8completeEv": ["nothing", "address"],
+    "ritual_get_18QQuickStatePrivate4name": ["text", "address"],
+    "ritual_set_18QQuickStatePrivate4name": ["nothing", "address", "text"],
+    "ritual_get_18QQuickStatePrivate4when": ["bool", "address"],
+    "ritual_set_18QQuickStatePrivate4when": ["nothing", "address", "bool"],
+    "ritual_get_18QQuickStatePrivate9whenKnown": ["bool", "address"],
+    "ritual_set_18QQuickStatePrivate9whenKnown": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQuickStatePrivate5named": ["bool", "address"],
+    "ritual_set_18QQuickStatePrivate5named": ["nothing", "address", "bool"],
+    "ritual_get_18QQuickStatePrivate10operations": ["address", "address"],
+    "ritual_set_18QQuickStatePrivate10operations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickStatePrivate10revertList": ["address", "address"],
+    "ritual_set_18QQuickStatePrivate10revertList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickStatePrivate9reverting": ["address", "address"],
+    "ritual_set_18QQuickStatePrivate9reverting": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickStatePrivate7extends": ["text", "address"],
+    "ritual_set_18QQuickStatePrivate7extends": ["nothing", "address", "text"],
+    "ritual_get_18QQuickStatePrivate7inState": ["bool", "address"],
+    "ritual_set_18QQuickStatePrivate7inState": ["nothing", "address", "bool"],
+    "ritual_get_18QQuickStatePrivate5group": ["address", "address"],
+    "ritual_set_18QQuickStatePrivate5group": [
+      "nothing", "address", "address"
+    ]
   }
 }

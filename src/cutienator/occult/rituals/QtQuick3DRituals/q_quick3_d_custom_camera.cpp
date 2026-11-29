@@ -97,3 +97,22 @@ QSSGRenderGraphObject *ritual_own_ZN20QQuick3DCustomCamera17updateSpatialNodeEP2
   return static_cast<OwnQQuick3DCustomCamera *>(self)->OwnQQuick3DCustomCamera::updateSpatialNode(
       node);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QMatrix4x4 QQuick3DCustomCamera::m_projection
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_20QQuick3DCustomCamera12m_projection(
+    QQuick3DCustomCamera *self) {
+  return &self->m_projection;
+}
+
+//  writes the data member QMatrix4x4 QQuick3DCustomCamera::m_projection
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DCustomCamera12m_projection(
+    QQuick3DCustomCamera *self,
+    const QMatrix4x4 *value) {
+  self->m_projection = *value;
+}

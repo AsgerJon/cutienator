@@ -41,6 +41,78 @@
     ],
     "ritual_take_QQuickSelectionRectanglePrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_31QQuickSelectionRectanglePrivate23m_topLeftHandleDelegate": [
+      "address", "address"
+    ],
+    "ritual_set_31QQuickSelectionRectanglePrivate23m_topLeftHandleDelegate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QQuickSelectionRectanglePrivate27m_bottomRightHandleDelegate": [
+      "address", "address"
+    ],
+    "ritual_set_31QQuickSelectionRectanglePrivate27m_bottomRightHandleDelegate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QQuickSelectionRectanglePrivate12m_selectable": [
+      "address", "address"
+    ],
+    "ritual_set_31QQuickSelectionRectanglePrivate12m_selectable": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QQuickSelectionRectanglePrivate12m_tapHandler": [
+      "address", "address"
+    ],
+    "ritual_set_31QQuickSelectionRectanglePrivate12m_tapHandler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QQuickSelectionRectanglePrivate13m_dragHandler": [
+      "address", "address"
+    ],
+    "ritual_set_31QQuickSelectionRectanglePrivate13m_dragHandler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QQuickSelectionRectanglePrivate15m_scrollToPoint": [
+      "address", "address"
+    ],
+    "ritual_set_31QQuickSelectionRectanglePrivate15m_scrollToPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QQuickSelectionRectanglePrivate13m_scrollSpeed": [
+      "address", "address"
+    ],
+    "ritual_set_31QQuickSelectionRectanglePrivate13m_scrollSpeed": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QQuickSelectionRectanglePrivate15m_selectionMode": [
+      "int", "address"
+    ],
+    "ritual_set_31QQuickSelectionRectanglePrivate15m_selectionMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_31QQuickSelectionRectanglePrivate24m_effectiveSelectionMode": [
+      "int", "address"
+    ],
+    "ritual_set_31QQuickSelectionRectanglePrivate24m_effectiveSelectionMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_31QQuickSelectionRectanglePrivate9m_enabled": [
+      "bool", "address"
+    ],
+    "ritual_set_31QQuickSelectionRectanglePrivate9m_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_31QQuickSelectionRectanglePrivate8m_active": [
+      "bool", "address"
+    ],
+    "ritual_set_31QQuickSelectionRectanglePrivate8m_active": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_31QQuickSelectionRectanglePrivate10m_dragging": [
+      "bool", "address"
+    ],
+    "ritual_set_31QQuickSelectionRectanglePrivate10m_dragging": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -55,8 +58,11 @@ class QFSFileEnginePrivate(QAbstractFileEnginePrivate):
   Every function of Qt's QFSFileEnginePrivate that has a ritual and that
   Python can call so far, 9 names in all: 'q_func', 'openFd', 'closeFdFh',
   'flushFh', 'posFdFh', 'seekFdFh', 'openModeCanCreate',
-  'openModeToOpenFlags', 'init'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'openModeToOpenFlags', 'init'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QFSFileEnginePrivate that Python can
+  read are attributes, 11 in all: 'fileEntry', 'openMode', 'metaData', 'fd',
+  'lastIOCommand', 'lastFlushFailed', 'closeFileHandle', 'is_sequential',
+  'tried_stat', 'need_lstat', 'is_link'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,15 +72,18 @@ class QFSFileEnginePrivate(QAbstractFileEnginePrivate):
   - Qt's 'bool QFSFileEnginePrivate::openFh(QIODevice::OpenMode flags, FILE
     *fh)': names 'FILE', which has no cute class yet.
   - Qt's 'qint64 QFSFileEnginePrivate::readLineFdFh(char *data, qint64
-    maxlen)': names 'char', which has no cute class yet.
+    maxlen)': takes the address of numbers Qt writes, 'char', and Python
+    cannot know how many Qt writes there.
   - Qt's 'QFSFileEnginePrivate::~QFSFileEnginePrivate()': the destructor:
     Python removes its C++ QFSFileEnginePrivate by it, and has no other use
     for it.
+  - Qt's 'reads the data member FILE * QFSFileEnginePrivate::fh': gives
+    'FILE', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  23 of the 37 functions Qt declares: 16 cannot be called and cannot be
+  23 of the 38 functions Qt declares: 16 cannot be called and cannot be
   called through the meta-object and cannot be copied; 3 leans on
   'QFSFileEnginePrivate; 2 Qt's library has no name for it, and its code in
   Qt's source does not compile apart from its file; 1 leans on
@@ -132,9 +141,10 @@ class QFSFileEnginePrivate(QAbstractFileEnginePrivate):
     What exists
     -----------
 
-    No function of Qt's QFSFileEnginePrivate::StartAndLength yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QFSFileEnginePrivate::StartAndLength yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QFSFileEnginePrivate::StartAndLength that Python can read are attributes,
+    2 in all: 'start', 'length'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -181,6 +191,14 @@ class QFSFileEnginePrivate(QAbstractFileEnginePrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QFSFileEnginePrivate::StartAndLength, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    start = Field()
+    length = Field()
 
     #  Virtual Variables
 
@@ -188,9 +206,63 @@ class QFSFileEnginePrivate(QAbstractFileEnginePrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @start.GET
+    def _getStart(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QFSFileEnginePrivate::StartAndLength::start'.
+      """
+      #  reads the data member int
+      #      QFSFileEnginePrivate::StartAndLength::start
+      return self.uglySide.call(
+          'ritual_get_20QFSFileEnginePrivate14StartAndLength5start',
+      )
+
+    @length.GET
+    def _getLength(self) -> int:
+      """
+      Reads Qt's data member 'size_t
+      QFSFileEnginePrivate::StartAndLength::length'.
+      """
+      #  reads the data member size_t
+      #      QFSFileEnginePrivate::StartAndLength::length
+      return self.uglySide.call(
+          'ritual_get_20QFSFileEnginePrivate14StartAndLength6length',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @start.SET
+    def _setStart(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QFSFileEnginePrivate::StartAndLength::start'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('start', value, int)
+      #  writes the data member int
+      #      QFSFileEnginePrivate::StartAndLength::start
+      self.uglySide.call(
+          'ritual_set_20QFSFileEnginePrivate14StartAndLength5start', value,
+      )
+
+    @length.SET
+    def _setLength(self, value: int) -> None:
+      """
+      Writes Qt's data member 'size_t
+      QFSFileEnginePrivate::StartAndLength::length'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('length', value, int)
+      #  writes the data member size_t
+      #      QFSFileEnginePrivate::StartAndLength::length
+      self.uglySide.call(
+          'ritual_set_20QFSFileEnginePrivate14StartAndLength6length', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -200,9 +272,63 @@ class QFSFileEnginePrivate(QAbstractFileEnginePrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> StartAndLength:
+      """
+      Gives a new QFSFileEnginePrivate::StartAndLength made by Qt's copy
+      constructor: a C++ QFSFileEnginePrivate::StartAndLength of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QFSFileEnginePrivate.StartAndLength(self)
+
+    def __deepcopy__(self, memo: dict) -> StartAndLength:
+      """As '__copy__': C++ copies a QFSFileEnginePrivate::StartAndLength whole."""
+      return QFSFileEnginePrivate.StartAndLength(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QFSFileEnginePrivate::StartAndLength::StartAndLength()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qfsfileengineprivate-startandlength.html
+      """
+      #  QFSFileEnginePrivate::StartAndLength::StartAndLength()
+      self._noteCreation(
+          QFSFileEnginePrivate.StartAndLength, lambda: Rituals.call(
+              'ritual_ZN20QFSFileEnginePrivate14StartAndLengthC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QFSFileEnginePrivate.StartAndLength) -> None:
+      """
+      Notes what was given, for Qt's
+      'QFSFileEnginePrivate::StartAndLength::StartAndLength(const
+      QFSFileEnginePrivate::StartAndLength &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qfsfileengineprivate-startandlength.html
+
+      Parameters
+      ----------
+
+      other : QFSFileEnginePrivate.StartAndLength
+        Passed on as a value: Qt reads the C++
+        QFSFileEnginePrivate::StartAndLength, which stays Python's own.
+      """
+      #  QFSFileEnginePrivate::StartAndLength::StartAndLength(const
+      #      QFSFileEnginePrivate::StartAndLength &other)
+      self._noteCreation(
+          QFSFileEnginePrivate.StartAndLength, lambda: Rituals.call(
+              'ritual_ZN20QFSFileEnginePrivate14StartAndLengthC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -300,12 +426,149 @@ class QFSFileEnginePrivate(QAbstractFileEnginePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFSFileEnginePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  fileEntry = Field()
+  openMode = Field()
+  metaData = Field()
+  fd = Field()
+  lastIOCommand = Field()
+  lastFlushFailed = Field()
+  closeFileHandle = Field()
+  is_sequential = Field()
+  tried_stat = Field()
+  need_lstat = Field()
+  is_link = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @fileEntry.GET
+  def _getFileEntry(self) -> QFileSystemEntry:
+    """
+    Reads Qt's data member 'QFileSystemEntry QFSFileEnginePrivate::fileEntry'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QFSFileEnginePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QFileSystemEntry QFSFileEnginePrivate::fileEntry
+    address = self.uglySide.call(
+        'ritual_get_20QFSFileEnginePrivate9fileEntry',
+    )
+    from . import QFileSystemEntry
+    return QFileSystemEntry._cuteInside(address, self)
+
+  @openMode.GET
+  def _getOpenMode(self) -> QIODeviceBase.OpenMode:
+    """
+    Reads Qt's data member 'QIODevice::OpenMode
+    QFSFileEnginePrivate::openMode'.
+    """
+    #  reads the data member QIODevice::OpenMode
+    #      QFSFileEnginePrivate::openMode
+    return QIODeviceBase.OpenMode(self.uglySide.call(
+        'ritual_get_20QFSFileEnginePrivate8openMode',
+    ))
+
+  @metaData.GET
+  def _getMetaData(self) -> QFileSystemMetaData:
+    """
+    Reads Qt's data member 'QFileSystemMetaData
+    QFSFileEnginePrivate::metaData' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QFSFileEnginePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QFileSystemMetaData
+    #      QFSFileEnginePrivate::metaData
+    address = self.uglySide.call(
+        'ritual_get_20QFSFileEnginePrivate8metaData',
+    )
+    from . import QFileSystemMetaData
+    return QFileSystemMetaData._cuteInside(address, self)
+
+  @fd.GET
+  def _getFd(self) -> int:
+    """
+    Reads Qt's data member 'int QFSFileEnginePrivate::fd'.
+    """
+    #  reads the data member int QFSFileEnginePrivate::fd
+    return self.uglySide.call('ritual_get_20QFSFileEnginePrivate2fd')
+
+  @lastIOCommand.GET
+  def _getLastIOCommand(self) -> LastIOCommand:
+    """
+    Reads Qt's data member 'QFSFileEnginePrivate::LastIOCommand
+    QFSFileEnginePrivate::lastIOCommand'.
+    """
+    #  reads the data member LastIOCommand
+    #      QFSFileEnginePrivate::lastIOCommand
+    return QFSFileEnginePrivate.LastIOCommand(self.uglySide.call(
+        'ritual_get_20QFSFileEnginePrivate13lastIOCommand',
+    ))
+
+  @lastFlushFailed.GET
+  def _getLastFlushFailed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QFSFileEnginePrivate::lastFlushFailed'.
+    """
+    #  reads the data member bool QFSFileEnginePrivate::lastFlushFailed
+    return self.uglySide.call(
+        'ritual_get_20QFSFileEnginePrivate15lastFlushFailed',
+    )
+
+  @closeFileHandle.GET
+  def _getCloseFileHandle(self) -> bool:
+    """
+    Reads Qt's data member 'bool QFSFileEnginePrivate::closeFileHandle'.
+    """
+    #  reads the data member bool QFSFileEnginePrivate::closeFileHandle
+    return self.uglySide.call(
+        'ritual_get_20QFSFileEnginePrivate15closeFileHandle',
+    )
+
+  @is_sequential.GET
+  def _getIs_sequential(self) -> int:
+    """
+    Reads Qt's data member 'uint QFSFileEnginePrivate::is_sequential'.
+    """
+    #  reads the data member uint QFSFileEnginePrivate::is_sequential
+    return self.uglySide.call(
+        'ritual_get_20QFSFileEnginePrivate13is_sequential',
+    )
+
+  @tried_stat.GET
+  def _getTried_stat(self) -> int:
+    """
+    Reads Qt's data member 'uint QFSFileEnginePrivate::tried_stat'.
+    """
+    #  reads the data member uint QFSFileEnginePrivate::tried_stat
+    return self.uglySide.call(
+        'ritual_get_20QFSFileEnginePrivate10tried_stat',
+    )
+
+  @need_lstat.GET
+  def _getNeed_lstat(self) -> int:
+    """
+    Reads Qt's data member 'uint QFSFileEnginePrivate::need_lstat'.
+    """
+    #  reads the data member uint QFSFileEnginePrivate::need_lstat
+    return self.uglySide.call(
+        'ritual_get_20QFSFileEnginePrivate10need_lstat',
+    )
+
+  @is_link.GET
+  def _getIs_link(self) -> int:
+    """
+    Reads Qt's data member 'uint QFSFileEnginePrivate::is_link'.
+    """
+    #  reads the data member uint QFSFileEnginePrivate::is_link
+    return self.uglySide.call('ritual_get_20QFSFileEnginePrivate7is_link')
 
   def posFdFh(self) -> int:
     """
@@ -320,6 +583,156 @@ class QFSFileEnginePrivate(QAbstractFileEnginePrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @fileEntry.SET
+  def _setFileEntry(self, value: QFileSystemEntry) -> None:
+    """
+    Writes Qt's data member 'QFileSystemEntry
+    QFSFileEnginePrivate::fileEntry'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QFileSystemEntry
+    if not isinstance(value, QFileSystemEntry):
+      raise TypeException('fileEntry', value, QFileSystemEntry)
+    #  writes the data member QFileSystemEntry
+    #      QFSFileEnginePrivate::fileEntry
+    self.uglySide.call(
+        'ritual_set_20QFSFileEnginePrivate9fileEntry', self._valueOf(value),
+    )
+
+  @openMode.SET
+  def _setOpenMode(self, value: QIODeviceBase.OpenMode) -> None:
+    """
+    Writes Qt's data member 'QIODevice::OpenMode
+    QFSFileEnginePrivate::openMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QIODeviceBase.OpenMode):
+      raise TypeException('openMode', value, QIODeviceBase.OpenMode)
+    #  writes the data member QIODevice::OpenMode
+    #      QFSFileEnginePrivate::openMode
+    self.uglySide.call(
+        'ritual_set_20QFSFileEnginePrivate8openMode', value.value,
+    )
+
+  @metaData.SET
+  def _setMetaData(self, value: QFileSystemMetaData) -> None:
+    """
+    Writes Qt's data member 'QFileSystemMetaData
+    QFSFileEnginePrivate::metaData'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QFileSystemMetaData
+    if not isinstance(value, QFileSystemMetaData):
+      raise TypeException('metaData', value, QFileSystemMetaData)
+    #  writes the data member QFileSystemMetaData
+    #      QFSFileEnginePrivate::metaData
+    self.uglySide.call(
+        'ritual_set_20QFSFileEnginePrivate8metaData', self._valueOf(value),
+    )
+
+  @fd.SET
+  def _setFd(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QFSFileEnginePrivate::fd'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('fd', value, int)
+    #  writes the data member int QFSFileEnginePrivate::fd
+    self.uglySide.call('ritual_set_20QFSFileEnginePrivate2fd', value)
+
+  @lastIOCommand.SET
+  def _setLastIOCommand(self, value: LastIOCommand) -> None:
+    """
+    Writes Qt's data member 'QFSFileEnginePrivate::LastIOCommand
+    QFSFileEnginePrivate::lastIOCommand'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QFSFileEnginePrivate.LastIOCommand):
+      raise TypeException(
+          'lastIOCommand', value, QFSFileEnginePrivate.LastIOCommand)
+    #  writes the data member LastIOCommand
+    #      QFSFileEnginePrivate::lastIOCommand
+    self.uglySide.call(
+        'ritual_set_20QFSFileEnginePrivate13lastIOCommand', value.value,
+    )
+
+  @lastFlushFailed.SET
+  def _setLastFlushFailed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QFSFileEnginePrivate::lastFlushFailed'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('lastFlushFailed', value, bool)
+    #  writes the data member bool QFSFileEnginePrivate::lastFlushFailed
+    self.uglySide.call(
+        'ritual_set_20QFSFileEnginePrivate15lastFlushFailed', value,
+    )
+
+  @closeFileHandle.SET
+  def _setCloseFileHandle(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QFSFileEnginePrivate::closeFileHandle'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('closeFileHandle', value, bool)
+    #  writes the data member bool QFSFileEnginePrivate::closeFileHandle
+    self.uglySide.call(
+        'ritual_set_20QFSFileEnginePrivate15closeFileHandle', value,
+    )
+
+  @is_sequential.SET
+  def _setIs_sequential(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QFSFileEnginePrivate::is_sequential'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('is_sequential', value, int)
+    #  writes the data member uint QFSFileEnginePrivate::is_sequential
+    self.uglySide.call(
+        'ritual_set_20QFSFileEnginePrivate13is_sequential', value,
+    )
+
+  @tried_stat.SET
+  def _setTried_stat(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QFSFileEnginePrivate::tried_stat'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('tried_stat', value, int)
+    #  writes the data member uint QFSFileEnginePrivate::tried_stat
+    self.uglySide.call(
+        'ritual_set_20QFSFileEnginePrivate10tried_stat', value,
+    )
+
+  @need_lstat.SET
+  def _setNeed_lstat(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QFSFileEnginePrivate::need_lstat'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('need_lstat', value, int)
+    #  writes the data member uint QFSFileEnginePrivate::need_lstat
+    self.uglySide.call(
+        'ritual_set_20QFSFileEnginePrivate10need_lstat', value,
+    )
+
+  @is_link.SET
+  def _setIs_link(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QFSFileEnginePrivate::is_link'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('is_link', value, int)
+    #  writes the data member uint QFSFileEnginePrivate::is_link
+    self.uglySide.call('ritual_set_20QFSFileEnginePrivate7is_link', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -327,6 +740,18 @@ class QFSFileEnginePrivate(QAbstractFileEnginePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QFSFileEnginePrivate:
+    """
+    Gives a new QFSFileEnginePrivate made by Qt's copy constructor: a C++
+    QFSFileEnginePrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QFSFileEnginePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QFSFileEnginePrivate:
+    """As '__copy__': C++ copies a QFSFileEnginePrivate whole."""
+    return QFSFileEnginePrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -354,6 +779,29 @@ class QFSFileEnginePrivate(QAbstractFileEnginePrivate):
     self._noteCreation(QFSFileEnginePrivate, lambda: Rituals.call(
         'ritual_ZN20QFSFileEnginePrivateC1EP19QAbstractFileEngine',
         self._addressOf(q),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QFSFileEnginePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QFSFileEnginePrivate::QFSFileEnginePrivate(const QFSFileEnginePrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfsfileengineprivate.html#QFSFileEnginePrivate
+
+    Parameters
+    ----------
+
+    other : QFSFileEnginePrivate
+      Passed on as a value: Qt reads the C++ QFSFileEnginePrivate, which
+      stays Python's own.
+    """
+    #  QFSFileEnginePrivate::QFSFileEnginePrivate(const QFSFileEnginePrivate
+    #      &other)
+    self._noteCreation(QFSFileEnginePrivate, lambda: Rituals.call(
+        'ritual_ZN20QFSFileEnginePrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -867,12 +1315,14 @@ class QFSFileEnginePrivate(QAbstractFileEnginePrivate):
   def readLineFdFh(*__, **_) -> Never:
     """
     Qt's 'qint64 QFSFileEnginePrivate::readLineFdFh(char *data, qint64
-    maxlen)': names 'char', which has no cute class yet.
+    maxlen)': takes the address of numbers Qt writes, 'char', and Python
+    cannot know how many Qt writes there.
     """
     raise NotImplementedError(
         "'QFSFileEnginePrivate.readLineFdFh' has no cute function yet. Qt's "
         "'qint64 QFSFileEnginePrivate::readLineFdFh(char *data, qint64 "
-        "maxlen)': names 'char', which has no cute class yet.")
+        "maxlen)': takes the address of numbers Qt writes, 'char', and "
+        "Python cannot know how many Qt writes there.")
 
   @staticmethod
   def sizeFdFh(*__, **_) -> Never:

@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -47,7 +50,9 @@ class QMemoryVideoBuffer(QAbstractVideoBuffer):
 
   Every function of Qt's QMemoryVideoBuffer that has a ritual and that Python
   can call so far, 2 names in all: 'map', 'format'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QMemoryVideoBuffer that Python can read are attributes, 2 in all:
+  'm_bytesPerLine', 'm_data'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,12 +101,42 @@ class QMemoryVideoBuffer(QAbstractVideoBuffer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMemoryVideoBuffer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_bytesPerLine = Field()
+  m_data = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_bytesPerLine.GET
+  def _getM_bytesPerLine(self) -> int:
+    """
+    Reads Qt's data member 'int QMemoryVideoBuffer::m_bytesPerLine'.
+    """
+    #  reads the data member int QMemoryVideoBuffer::m_bytesPerLine
+    return self.uglySide.call(
+        'ritual_get_18QMemoryVideoBuffer14m_bytesPerLine',
+    )
+
+  @m_data.GET
+  def _getM_data(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QMemoryVideoBuffer::m_data' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QMemoryVideoBuffer. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray QMemoryVideoBuffer::m_data
+    address = self.uglySide.call('ritual_get_18QMemoryVideoBuffer6m_data')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
 
   def format(self) -> QVideoFrameFormat:
     """
@@ -128,6 +163,33 @@ class QMemoryVideoBuffer(QAbstractVideoBuffer):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_bytesPerLine.SET
+  def _setM_bytesPerLine(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMemoryVideoBuffer::m_bytesPerLine'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_bytesPerLine', value, int)
+    #  writes the data member int QMemoryVideoBuffer::m_bytesPerLine
+    self.uglySide.call(
+        'ritual_set_18QMemoryVideoBuffer14m_bytesPerLine', value,
+    )
+
+  @m_data.SET
+  def _setM_data(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QMemoryVideoBuffer::m_data'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_data', value, QByteArray)
+    #  writes the data member QByteArray QMemoryVideoBuffer::m_data
+    self.uglySide.call(
+        'ritual_set_18QMemoryVideoBuffer6m_data', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -135,6 +197,18 @@ class QMemoryVideoBuffer(QAbstractVideoBuffer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QMemoryVideoBuffer:
+    """
+    Gives a new QMemoryVideoBuffer made by Qt's copy constructor: a C++
+    QMemoryVideoBuffer of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QMemoryVideoBuffer(self)
+
+  def __deepcopy__(self, memo: dict) -> QMemoryVideoBuffer:
+    """As '__copy__': C++ copies a QMemoryVideoBuffer whole."""
+    return QMemoryVideoBuffer(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -165,6 +239,29 @@ class QMemoryVideoBuffer(QAbstractVideoBuffer):
     self._noteCreation(QMemoryVideoBuffer, lambda: Rituals.call(
         'ritual_ZN18QMemoryVideoBufferC1E10QByteArrayi',
         self._valueOf(data), bytesPerLine,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMemoryVideoBuffer) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMemoryVideoBuffer::QMemoryVideoBuffer(const QMemoryVideoBuffer
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmemoryvideobuffer.html#QMemoryVideoBuffer
+
+    Parameters
+    ----------
+
+    other : QMemoryVideoBuffer
+      Passed on as a value: Qt reads the C++ QMemoryVideoBuffer, which stays
+      Python's own.
+    """
+    #  QMemoryVideoBuffer::QMemoryVideoBuffer(const QMemoryVideoBuffer
+    #      &other)
+    self._noteCreation(QMemoryVideoBuffer, lambda: Rituals.call(
+        'ritual_ZN18QMemoryVideoBufferC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

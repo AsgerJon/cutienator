@@ -672,3 +672,236 @@ void ritual_own_ZN14QDialogPrivate10helperDoneEN7QDialog10DialogCodeEP21QPlatfor
 
 #endif  // QT_CONFIG(dialog)
 #endif  // QT_CONFIG(dialog)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(dialog)
+#if QT_CONFIG(dialog)
+#include <QtCore/qsize.h>
+#include <QtCore/qpoint.h>
+
+//  reads the data member Qt::Orientation QDialogPrivate::orientation
+extern "C" Q_DECL_EXPORT
+Qt::Orientation ritual_get_14QDialogPrivate11orientation(
+    QDialogPrivate *self) {
+  return self->orientation;
+}
+
+//  writes the data member Qt::Orientation QDialogPrivate::orientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QDialogPrivate11orientation(
+    QDialogPrivate *self,
+    Qt::Orientation value) {
+  self->orientation = value;
+}
+
+//  reads the data member QWidget * QDialogPrivate::extension
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_14QDialogPrivate9extension(QDialogPrivate *self) {
+  return self->extension;
+}
+
+//  writes the data member QWidget * QDialogPrivate::extension
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QDialogPrivate9extension(
+    QDialogPrivate *self,
+    QWidget *value) {
+  self->extension = value;
+}
+
+//  reads the data member bool QDialogPrivate::doShowExtension
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QDialogPrivate15doShowExtension(QDialogPrivate *self) {
+  return self->doShowExtension;
+}
+
+//  writes the data member bool QDialogPrivate::doShowExtension
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QDialogPrivate15doShowExtension(
+    QDialogPrivate *self,
+    bool value) {
+  self->doShowExtension = value;
+}
+
+//  reads the data member QSize QDialogPrivate::size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_14QDialogPrivate4size(QDialogPrivate *self) {
+  return &self->size;
+}
+
+//  writes the data member QSize QDialogPrivate::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QDialogPrivate4size(
+    QDialogPrivate *self,
+    const QSize *value) {
+  self->size = *value;
+}
+
+//  reads the data member QSize QDialogPrivate::min
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_14QDialogPrivate3min(QDialogPrivate *self) {
+  return &self->min;
+}
+
+//  writes the data member QSize QDialogPrivate::min
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QDialogPrivate3min(
+    QDialogPrivate *self,
+    const QSize *value) {
+  self->min = *value;
+}
+
+//  reads the data member QSize QDialogPrivate::max
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_14QDialogPrivate3max(QDialogPrivate *self) {
+  return &self->max;
+}
+
+//  writes the data member QSize QDialogPrivate::max
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QDialogPrivate3max(
+    QDialogPrivate *self,
+    const QSize *value) {
+  self->max = *value;
+}
+
+#if QT_CONFIG(sizegrip)
+//  reads the data member QSizeGrip * QDialogPrivate::resizer
+extern "C" Q_DECL_EXPORT
+QSizeGrip *ritual_get_14QDialogPrivate7resizer(QDialogPrivate *self) {
+  return self->resizer;
+}
+#endif  // QT_CONFIG(sizegrip)
+
+#if QT_CONFIG(sizegrip)
+//  writes the data member QSizeGrip * QDialogPrivate::resizer
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QDialogPrivate7resizer(
+    QDialogPrivate *self,
+    QSizeGrip *value) {
+  self->resizer = value;
+}
+#endif  // QT_CONFIG(sizegrip)
+
+#if QT_CONFIG(sizegrip)
+//  reads the data member bool QDialogPrivate::sizeGripEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QDialogPrivate15sizeGripEnabled(QDialogPrivate *self) {
+  return self->sizeGripEnabled;
+}
+#endif  // QT_CONFIG(sizegrip)
+
+#if QT_CONFIG(sizegrip)
+//  writes the data member bool QDialogPrivate::sizeGripEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QDialogPrivate15sizeGripEnabled(
+    QDialogPrivate *self,
+    bool value) {
+  self->sizeGripEnabled = value;
+}
+#endif  // QT_CONFIG(sizegrip)
+
+//  reads the data member QPoint QDialogPrivate::lastRMBPress
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_14QDialogPrivate12lastRMBPress(QDialogPrivate *self) {
+  return &self->lastRMBPress;
+}
+
+//  writes the data member QPoint QDialogPrivate::lastRMBPress
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QDialogPrivate12lastRMBPress(
+    QDialogPrivate *self,
+    const QPoint *value) {
+  self->lastRMBPress = *value;
+}
+
+//  reads the data member int QDialogPrivate::rescode
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QDialogPrivate7rescode(QDialogPrivate *self) {
+  return self->rescode;
+}
+
+//  writes the data member int QDialogPrivate::rescode
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QDialogPrivate7rescode(QDialogPrivate *self, int value) {
+  self->rescode = value;
+}
+
+//  reads the data member int QDialogPrivate::resetModalityTo
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QDialogPrivate15resetModalityTo(QDialogPrivate *self) {
+  return self->resetModalityTo;
+}
+
+//  writes the data member int QDialogPrivate::resetModalityTo
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QDialogPrivate15resetModalityTo(
+    QDialogPrivate *self,
+    int value) {
+  self->resetModalityTo = value;
+}
+
+//  reads the data member bool QDialogPrivate::wasModalitySet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QDialogPrivate14wasModalitySet(QDialogPrivate *self) {
+  return self->wasModalitySet;
+}
+
+//  writes the data member bool QDialogPrivate::wasModalitySet
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QDialogPrivate14wasModalitySet(
+    QDialogPrivate *self,
+    bool value) {
+  self->wasModalitySet = value;
+}
+
+//  reads the data member bool QDialogPrivate::nativeDialogInUse
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QDialogPrivate17nativeDialogInUse(QDialogPrivate *self) {
+  return self->nativeDialogInUse;
+}
+
+//  writes the data member bool QDialogPrivate::nativeDialogInUse
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QDialogPrivate17nativeDialogInUse(
+    QDialogPrivate *self,
+    bool value) {
+  self->nativeDialogInUse = value;
+}
+
+//  reads the data member QPlatformDialogHelper *
+//      QDialogPrivate::m_platformHelper
+extern "C" Q_DECL_EXPORT
+QPlatformDialogHelper *ritual_get_14QDialogPrivate16m_platformHelper(
+    QDialogPrivate *self) {
+  return self->m_platformHelper;
+}
+
+//  writes the data member QPlatformDialogHelper *
+//      QDialogPrivate::m_platformHelper
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QDialogPrivate16m_platformHelper(
+    QDialogPrivate *self,
+    QPlatformDialogHelper *value) {
+  self->m_platformHelper = value;
+}
+
+//  reads the data member bool QDialogPrivate::m_platformHelperCreated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QDialogPrivate23m_platformHelperCreated(
+    QDialogPrivate *self) {
+  return self->m_platformHelperCreated;
+}
+
+//  writes the data member bool QDialogPrivate::m_platformHelperCreated
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QDialogPrivate23m_platformHelperCreated(
+    QDialogPrivate *self,
+    bool value) {
+  self->m_platformHelperCreated = value;
+}
+
+#endif  // QT_CONFIG(dialog)
+#endif  // QT_CONFIG(dialog)

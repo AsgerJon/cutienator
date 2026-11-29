@@ -103,3 +103,28 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QQmlPropertyIndexD1Ev(QQmlPropertyIndex *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlPropertyIndex::QQmlPropertyIndex(const QQmlPropertyIndex &other)
+extern "C" Q_DECL_EXPORT
+QQmlPropertyIndex *ritual_ZN17QQmlPropertyIndexC1ERKS_(
+    const QQmlPropertyIndex *other) {
+  return new QQmlPropertyIndex(*other);
+}
+
+//  reads the data member qint32 QQmlPropertyIndex::index
+extern "C" Q_DECL_EXPORT
+qint32 ritual_get_17QQmlPropertyIndex5index(QQmlPropertyIndex *self) {
+  return self->index;
+}
+
+//  writes the data member qint32 QQmlPropertyIndex::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlPropertyIndex5index(
+    QQmlPropertyIndex *self,
+    qint32 value) {
+  self->index = value;
+}

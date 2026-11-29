@@ -13,3 +13,38 @@ void ritual_ZN10Qt3DRender18QBlendEquationDataD1Ev(
     Qt3DRender::QBlendEquationData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::QBlendEquationData::QBlendEquationData()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QBlendEquationData *ritual_ZN10Qt3DRender18QBlendEquationDataC1Ev() {
+  return new Qt3DRender::QBlendEquationData();
+}
+
+//  Qt3DRender::QBlendEquationData::QBlendEquationData(const
+//      Qt3DRender::QBlendEquationData &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QBlendEquationData *ritual_ZN10Qt3DRender18QBlendEquationDataC1ERKS0_(
+    const Qt3DRender::QBlendEquationData *other) {
+  return new Qt3DRender::QBlendEquationData(*other);
+}
+
+//  reads the data member QBlendEquation::BlendFunction
+//      Qt3DRender::QBlendEquationData::blendFunction
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QBlendEquation::BlendFunction ritual_get_10Qt3DRender18QBlendEquationData13blendFunction(
+    Qt3DRender::QBlendEquationData *self) {
+  return self->blendFunction;
+}
+
+//  writes the data member QBlendEquation::BlendFunction
+//      Qt3DRender::QBlendEquationData::blendFunction
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender18QBlendEquationData13blendFunction(
+    Qt3DRender::QBlendEquationData *self,
+    Qt3DRender::QBlendEquation::BlendFunction value) {
+  self->blendFunction = value;
+}

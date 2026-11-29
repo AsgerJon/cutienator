@@ -275,3 +275,74 @@ void ritual_drop_QQuick3DResourceLoader__QQmlListProperty_QQuick3DTexture(
     QQmlListProperty<QQuick3DTexture> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3D/qquick3dgeometry.h>
+#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dtexture_p.h>
+
+//  reads the data member quint32 QQuick3DResourceLoader::m_dirtyAttributes
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_22QQuick3DResourceLoader17m_dirtyAttributes(
+    QQuick3DResourceLoader *self) {
+  return self->m_dirtyAttributes;
+}
+
+//  writes the data member quint32 QQuick3DResourceLoader::m_dirtyAttributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DResourceLoader17m_dirtyAttributes(
+    QQuick3DResourceLoader *self,
+    quint32 value) {
+  self->m_dirtyAttributes = value;
+}
+
+//  reads the data member QList<QUrl> QQuick3DResourceLoader::m_meshSources
+extern "C" Q_DECL_EXPORT
+QList<QUrl> *ritual_get_22QQuick3DResourceLoader13m_meshSources(
+    QQuick3DResourceLoader *self) {
+  return &self->m_meshSources;
+}
+
+//  writes the data member QList<QUrl> QQuick3DResourceLoader::m_meshSources
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DResourceLoader13m_meshSources(
+    QQuick3DResourceLoader *self,
+    const QList<QUrl> *value) {
+  self->m_meshSources = *value;
+}
+
+//  reads the data member QList<QQuick3DGeometry *>
+//      QQuick3DResourceLoader::m_geometries
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DGeometry *> *ritual_get_22QQuick3DResourceLoader12m_geometries(
+    QQuick3DResourceLoader *self) {
+  return &self->m_geometries;
+}
+
+//  writes the data member QList<QQuick3DGeometry *>
+//      QQuick3DResourceLoader::m_geometries
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DResourceLoader12m_geometries(
+    QQuick3DResourceLoader *self,
+    const QList<QQuick3DGeometry *> *value) {
+  self->m_geometries = *value;
+}
+
+//  reads the data member QList<QQuick3DTexture *>
+//      QQuick3DResourceLoader::m_textures
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DTexture *> *ritual_get_22QQuick3DResourceLoader10m_textures(
+    QQuick3DResourceLoader *self) {
+  return &self->m_textures;
+}
+
+//  writes the data member QList<QQuick3DTexture *>
+//      QQuick3DResourceLoader::m_textures
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DResourceLoader10m_textures(
+    QQuick3DResourceLoader *self,
+    const QList<QQuick3DTexture *> *value) {
+  self->m_textures = *value;
+}

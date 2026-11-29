@@ -275,3 +275,190 @@ void ritual_ZN17QSvgCssPropertiesD1Ev(QSvgCssProperties *self) {
 }
 
 #endif  // QT_CONFIG(cssparser)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(cssparser)
+#include <QtCore/qstringview.h>
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  QSvgCssProperties::QSvgCssProperties(const QSvgCssProperties &other)
+extern "C" Q_DECL_EXPORT
+QSvgCssProperties *ritual_ZN17QSvgCssPropertiesC1ERKS_(
+    const QSvgCssProperties *other) {
+  return new QSvgCssProperties(*other);
+}
+
+//  reads the data member QList<QStringView> QSvgCssProperties::m_names
+extern "C" Q_DECL_EXPORT
+QList<QStringView> *ritual_get_17QSvgCssProperties7m_names(
+    QSvgCssProperties *self) {
+  return &self->m_names;
+}
+
+//  writes the data member QList<QStringView> QSvgCssProperties::m_names
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSvgCssProperties7m_names(
+    QSvgCssProperties *self,
+    const QList<QStringView> *value) {
+  self->m_names = *value;
+}
+
+//  reads the data member QList<QStringView> QSvgCssProperties::m_durations
+extern "C" Q_DECL_EXPORT
+QList<QStringView> *ritual_get_17QSvgCssProperties11m_durations(
+    QSvgCssProperties *self) {
+  return &self->m_durations;
+}
+
+//  writes the data member QList<QStringView> QSvgCssProperties::m_durations
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSvgCssProperties11m_durations(
+    QSvgCssProperties *self,
+    const QList<QStringView> *value) {
+  self->m_durations = *value;
+}
+
+//  reads the data member QList<QStringView> QSvgCssProperties::m_delays
+extern "C" Q_DECL_EXPORT
+QList<QStringView> *ritual_get_17QSvgCssProperties8m_delays(
+    QSvgCssProperties *self) {
+  return &self->m_delays;
+}
+
+//  writes the data member QList<QStringView> QSvgCssProperties::m_delays
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSvgCssProperties8m_delays(
+    QSvgCssProperties *self,
+    const QList<QStringView> *value) {
+  self->m_delays = *value;
+}
+
+//  reads the data member QList<QStringView>
+//      QSvgCssProperties::m_iterationCounts
+extern "C" Q_DECL_EXPORT
+QList<QStringView> *ritual_get_17QSvgCssProperties17m_iterationCounts(
+    QSvgCssProperties *self) {
+  return &self->m_iterationCounts;
+}
+
+//  writes the data member QList<QStringView>
+//      QSvgCssProperties::m_iterationCounts
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSvgCssProperties17m_iterationCounts(
+    QSvgCssProperties *self,
+    const QList<QStringView> *value) {
+  self->m_iterationCounts = *value;
+}
+
+//  reads the data member QList<QStringView> QSvgCssProperties::m_directions
+extern "C" Q_DECL_EXPORT
+QList<QStringView> *ritual_get_17QSvgCssProperties12m_directions(
+    QSvgCssProperties *self) {
+  return &self->m_directions;
+}
+
+//  writes the data member QList<QStringView> QSvgCssProperties::m_directions
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSvgCssProperties12m_directions(
+    QSvgCssProperties *self,
+    const QList<QStringView> *value) {
+  self->m_directions = *value;
+}
+
+//  reads the data member QList<QStringView>
+//      QSvgCssProperties::m_timingFunctions
+extern "C" Q_DECL_EXPORT
+QList<QStringView> *ritual_get_17QSvgCssProperties17m_timingFunctions(
+    QSvgCssProperties *self) {
+  return &self->m_timingFunctions;
+}
+
+//  writes the data member QList<QStringView>
+//      QSvgCssProperties::m_timingFunctions
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSvgCssProperties17m_timingFunctions(
+    QSvgCssProperties *self,
+    const QList<QStringView> *value) {
+  self->m_timingFunctions = *value;
+}
+
+//  reads the data member QList<QStringView> QSvgCssProperties::m_fillModes
+extern "C" Q_DECL_EXPORT
+QList<QStringView> *ritual_get_17QSvgCssProperties11m_fillModes(
+    QSvgCssProperties *self) {
+  return &self->m_fillModes;
+}
+
+//  writes the data member QList<QStringView> QSvgCssProperties::m_fillModes
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSvgCssProperties11m_fillModes(
+    QSvgCssProperties *self,
+    const QList<QStringView> *value) {
+  self->m_fillModes = *value;
+}
+
+//  reads the data member QList<QStringView> QSvgCssProperties::m_playStates
+extern "C" Q_DECL_EXPORT
+QList<QStringView> *ritual_get_17QSvgCssProperties12m_playStates(
+    QSvgCssProperties *self) {
+  return &self->m_playStates;
+}
+
+//  writes the data member QList<QStringView> QSvgCssProperties::m_playStates
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSvgCssProperties12m_playStates(
+    QSvgCssProperties *self,
+    const QList<QStringView> *value) {
+  self->m_playStates = *value;
+}
+
+//  reads the data member QStringView QSvgCssProperties::m_offsetPath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QSvgCssProperties12m_offsetPath(
+    QSvgCssProperties *self) {
+  return new QString(self->m_offsetPath.toString());
+}
+
+//  writes the data member QStringView QSvgCssProperties::m_offsetPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSvgCssProperties12m_offsetPath(
+    QSvgCssProperties *self,
+    const QString *value) {
+  self->m_offsetPath = QStringView(*value);
+}
+
+//  reads the data member QStringView QSvgCssProperties::m_offsetDistance
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QSvgCssProperties16m_offsetDistance(
+    QSvgCssProperties *self) {
+  return new QString(self->m_offsetDistance.toString());
+}
+
+//  writes the data member QStringView QSvgCssProperties::m_offsetDistance
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSvgCssProperties16m_offsetDistance(
+    QSvgCssProperties *self,
+    const QString *value) {
+  self->m_offsetDistance = QStringView(*value);
+}
+
+//  reads the data member QStringView QSvgCssProperties::m_offsetRotate
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QSvgCssProperties14m_offsetRotate(
+    QSvgCssProperties *self) {
+  return new QString(self->m_offsetRotate.toString());
+}
+
+//  writes the data member QStringView QSvgCssProperties::m_offsetRotate
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSvgCssProperties14m_offsetRotate(
+    QSvgCssProperties *self,
+    const QString *value) {
+  self->m_offsetRotate = QStringView(*value);
+}
+
+#endif  // QT_CONFIG(cssparser)

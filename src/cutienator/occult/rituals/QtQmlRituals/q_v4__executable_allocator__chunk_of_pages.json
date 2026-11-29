@@ -8,6 +8,21 @@
     "ritual_ZN3QV419ExecutableAllocator12ChunkOfPagesC1Ev": ["address"],
     "ritual_ZNK3QV419ExecutableAllocator12ChunkOfPages8containsEPNS0_10AllocationE": [
       "bool", "address", "address"
+    ],
+    "ritual_ZN3QV419ExecutableAllocator12ChunkOfPagesC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV419ExecutableAllocator12ChunkOfPages5pages": [
+      "address", "address"
+    ],
+    "ritual_set_3QV419ExecutableAllocator12ChunkOfPages5pages": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV419ExecutableAllocator12ChunkOfPages15firstAllocation": [
+      "address", "address"
+    ],
+    "ritual_set_3QV419ExecutableAllocator12ChunkOfPages15firstAllocation": [
+      "nothing", "address", "address"
     ]
   }
 }

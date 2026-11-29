@@ -58,6 +58,30 @@
     ],
     "ritual_ZN20QQuick3DXrController15isActiveChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_20QQuick3DXrController12m_controller": ["int", "address"],
+    "ritual_set_20QQuick3DXrController12m_controller": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuick3DXrController20m_isActiveConnection": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuick3DXrController20m_isActiveConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuick3DXrController11m_poseSpace": ["int", "address"],
+    "ritual_set_20QQuick3DXrController11m_poseSpace": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuick3DXrController14m_pokePosition": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuick3DXrController14m_pokePosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuick3DXrController10m_isActive": ["bool", "address"],
+    "ritual_set_20QQuick3DXrController10m_isActive": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -50,6 +50,9 @@ class QAccessibleObject(QAccessibleInterface):
 
   - Qt's 'QAccessibleObject::~QAccessibleObject()': the destructor: Python
     never removes a C++ QAccessibleObject.
+  - Qt's 'reads the data member QAccessibleObjectPrivate *
+    QAccessibleObject::d': gives 'QAccessibleObjectPrivate', which has no
+    cute class yet.
 
   What has no ritual
   ------------------

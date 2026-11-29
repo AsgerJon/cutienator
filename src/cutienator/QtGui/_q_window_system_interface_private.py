@@ -10,8 +10,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -55,9 +58,8 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
   'nonUserInputEventsQueued', 'getWindowSystemEvent',
   'getNonUserInputWindowSystemEvent', 'peekWindowSystemEvent',
   'removeWindowSystemEvent', 'toNativeTouchPoint',
-  'installWindowSystemEventHandler', 'removeWindowSystemEventhandler'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  'installWindowSystemEventHandler', 'removeWindowSystemEventhandler'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,8 +67,7 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'QList<QEventPoint>
     QWindowSystemInterfacePrivate::fromNativeTouchPoints(const
     QList<QWindowSystemInterface::TouchPoint> &points, const QWindow *window,
-    QEvent::Type *type)': names 'QList<QWindowSystemInterface::TouchPoint>',
-    which has no cute class yet.
+    QEvent::Type *type)': names 'QEvent::Type', which has no cute class yet.
   - Qt's 'QWindowSystemInterfacePrivate::~QWindowSystemInterfacePrivate()':
     the destructor: Python removes its C++ QWindowSystemInterfacePrivate by
     it, and has no other use for it.
@@ -74,7 +75,7 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 12 functions Qt declares: 1 a template.
+  1 of the 14 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -158,7 +159,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
 
     No function of Qt's
     QWindowSystemInterfacePrivate::ApplicationStateChangedEvent yet. It can
-    be made from Python, in 1 way; see '__init__'.
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QWindowSystemInterfacePrivate::ApplicationStateChangedEvent that Python
+    can read are attributes, 2 in all: 'newState', 'forcePropagate'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -219,6 +223,15 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QWindowSystemInterfacePrivate::ApplicationStateChangedEvent, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    newState = Field()
+    forcePropagate = Field()
 
     #  Virtual Variables
 
@@ -226,9 +239,73 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @newState.GET
+    def _getNewState(self) -> Qt.ApplicationState:
+      """
+      Reads Qt's data member 'Qt::ApplicationState
+      QWindowSystemInterfacePrivate::ApplicationStateChangedEvent::newState'.
+      """
+      #  reads the data member Qt::ApplicationState
+      #      QWindowSystemInterfacePrivate::ApplicationStateChangedEvent::
+      #      newState
+      return Qt.ApplicationState(self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate28ApplicationStateChan'
+          'gedEvent8newState',
+      ))
+
+    @forcePropagate.GET
+    def _getForcePropagate(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QWindowSystemInterfacePrivate::ApplicationStateChangedEvent::forcePropagate'.
+      """
+      #  reads the data member bool
+      #      QWindowSystemInterfacePrivate::ApplicationStateChangedEvent::
+      #      forcePropagate
+      return self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate28ApplicationStateChan'
+          'gedEvent14forcePropagate',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @newState.SET
+    def _setNewState(self, value: Qt.ApplicationState) -> None:
+      """
+      Writes Qt's data member 'Qt::ApplicationState
+      QWindowSystemInterfacePrivate::ApplicationStateChangedEvent::newState'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.ApplicationState):
+        raise TypeException('newState', value, Qt.ApplicationState)
+      #  writes the data member Qt::ApplicationState
+      #      QWindowSystemInterfacePrivate::ApplicationStateChangedEvent::
+      #      newState
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate28ApplicationStateChan'
+          'gedEvent8newState',
+          value.value,
+      )
+
+    @forcePropagate.SET
+    def _setForcePropagate(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QWindowSystemInterfacePrivate::ApplicationStateChangedEvent::forcePropagate'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('forcePropagate', value, bool)
+      #  writes the data member bool
+      #      QWindowSystemInterfacePrivate::ApplicationStateChangedEvent::
+      #      forcePropagate
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate28ApplicationStateChan'
+          'gedEvent14forcePropagate',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -237,6 +314,19 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ApplicationStateChangedEvent:
+      """
+      Gives a new QWindowSystemInterfacePrivate::ApplicationStateChangedEvent
+      made by Qt's copy constructor: a C++
+      QWindowSystemInterfacePrivate::ApplicationStateChangedEvent of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.ApplicationStateChangedEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> ApplicationStateChangedEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::ApplicationStateChangedEvent whole."""
+      return QWindowSystemInterfacePrivate.ApplicationStateChangedEvent(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -277,6 +367,40 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
               newState.value, forcePropagate,
           ))
 
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.ApplicationStateChangedEvent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::ApplicationStateChangedEvent::
+      ApplicationStateChangedEvent(const
+      QWindowSystemInterfacePrivate::ApplicationStateChangedEvent &other)',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-applicationstatechangedevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.ApplicationStateChangedEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::ApplicationStateChangedEvent, which
+        stays Python's own.
+      """
+      #  QWindowSystemInterfacePrivate::ApplicationStateChangedEvent::
+      #      ApplicationStateChangedEvent(const
+      #      QWindowSystemInterfacePrivate::ApplicationStateChangedEvent
+      #      &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.ApplicationStateChangedEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate28ApplicationStateCh'
+              'angedEventC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -312,7 +436,7 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QWindowSystemInterfacePrivate::CloseEvent yet. It can
-    be made from Python, in 1 way; see '__init__'.
+    be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -386,6 +510,18 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> CloseEvent:
+      """
+      Gives a new QWindowSystemInterfacePrivate::CloseEvent made by Qt's copy
+      constructor: a C++ QWindowSystemInterfacePrivate::CloseEvent of its
+      own, which Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.CloseEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> CloseEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::CloseEvent whole."""
+      return QWindowSystemInterfacePrivate.CloseEvent(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -414,6 +550,35 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
               'ritual_ZN29QWindowSystemInterfacePrivate10CloseEventC1EP7QWi'
               'ndow',
               self._addressOf(w),
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.CloseEvent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::CloseEvent::CloseEvent(const
+      QWindowSystemInterfacePrivate::CloseEvent &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-closeevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.CloseEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::CloseEvent, which stays Python's own.
+      """
+      #  QWindowSystemInterfacePrivate::CloseEvent::CloseEvent(const
+      #      QWindowSystemInterfacePrivate::CloseEvent &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.CloseEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate10CloseEventC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -451,7 +616,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QWindowSystemInterfacePrivate::ContextMenuEvent yet.
-    It can be made from Python, in 1 way; see '__init__'.
+    It can be made from Python, in 2 ways; see '__init__'. The data members
+    of Qt's QWindowSystemInterfacePrivate::ContextMenuEvent that Python can
+    read are attributes, 4 in all: 'mouseTriggered', 'pos', 'globalPos',
+    'modifiers'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -509,6 +677,16 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QWindowSystemInterfacePrivate::ContextMenuEvent, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    mouseTriggered = Field()
+    pos = Field()
+    globalPos = Field()
+    modifiers = Field()
 
     #  Virtual Variables
 
@@ -516,9 +694,139 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @mouseTriggered.GET
+    def _getMouseTriggered(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QWindowSystemInterfacePrivate::ContextMenuEvent::mouseTriggered'.
+      """
+      #  reads the data member bool
+      #      QWindowSystemInterfacePrivate::ContextMenuEvent::mouseTriggered
+      return self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate16ContextMenuEvent14mo'
+          'useTriggered',
+      )
+
+    @pos.GET
+    def _getPos(self) -> QPoint:
+      """
+      Reads Qt's data member 'QPoint
+      QWindowSystemInterfacePrivate::ContextMenuEvent::pos' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QWindowSystemInterfacePrivate::ContextMenuEvent. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member QPoint
+      #      QWindowSystemInterfacePrivate::ContextMenuEvent::pos
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate16ContextMenuEvent3pos',
+      )
+      from ..QtCore import QPoint
+      return QPoint._cuteInside(address, self)
+
+    @globalPos.GET
+    def _getGlobalPos(self) -> QPoint:
+      """
+      Reads Qt's data member 'QPoint
+      QWindowSystemInterfacePrivate::ContextMenuEvent::globalPos' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QWindowSystemInterfacePrivate::ContextMenuEvent. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member QPoint
+      #      QWindowSystemInterfacePrivate::ContextMenuEvent::globalPos
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate16ContextMenuEvent9glo'
+          'balPos',
+      )
+      from ..QtCore import QPoint
+      return QPoint._cuteInside(address, self)
+
+    @modifiers.GET
+    def _getModifiers(self) -> Qt.KeyboardModifiers:
+      """
+      Reads Qt's data member 'Qt::KeyboardModifiers
+      QWindowSystemInterfacePrivate::ContextMenuEvent::modifiers'.
+      """
+      #  reads the data member Qt::KeyboardModifiers
+      #      QWindowSystemInterfacePrivate::ContextMenuEvent::modifiers
+      return Qt.KeyboardModifiers(self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate16ContextMenuEvent9mod'
+          'ifiers',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @mouseTriggered.SET
+    def _setMouseTriggered(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QWindowSystemInterfacePrivate::ContextMenuEvent::mouseTriggered'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('mouseTriggered', value, bool)
+      #  writes the data member bool
+      #      QWindowSystemInterfacePrivate::ContextMenuEvent::mouseTriggered
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate16ContextMenuEvent14mo'
+          'useTriggered',
+          value,
+      )
+
+    @pos.SET
+    def _setPos(self, value: QPoint) -> None:
+      """
+      Writes Qt's data member 'QPoint
+      QWindowSystemInterfacePrivate::ContextMenuEvent::pos'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPoint
+      if not isinstance(value, QPoint):
+        raise TypeException('pos', value, QPoint)
+      #  writes the data member QPoint
+      #      QWindowSystemInterfacePrivate::ContextMenuEvent::pos
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate16ContextMenuEvent3pos',
+          self._valueOf(value),
+      )
+
+    @globalPos.SET
+    def _setGlobalPos(self, value: QPoint) -> None:
+      """
+      Writes Qt's data member 'QPoint
+      QWindowSystemInterfacePrivate::ContextMenuEvent::globalPos'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPoint
+      if not isinstance(value, QPoint):
+        raise TypeException('globalPos', value, QPoint)
+      #  writes the data member QPoint
+      #      QWindowSystemInterfacePrivate::ContextMenuEvent::globalPos
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate16ContextMenuEvent9glo'
+          'balPos',
+          self._valueOf(value),
+      )
+
+    @modifiers.SET
+    def _setModifiers(self, value: Qt.KeyboardModifiers) -> None:
+      """
+      Writes Qt's data member 'Qt::KeyboardModifiers
+      QWindowSystemInterfacePrivate::ContextMenuEvent::modifiers'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.KeyboardModifiers):
+        raise TypeException('modifiers', value, Qt.KeyboardModifiers)
+      #  writes the data member Qt::KeyboardModifiers
+      #      QWindowSystemInterfacePrivate::ContextMenuEvent::modifiers
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate16ContextMenuEvent9mod'
+          'ifiers',
+          value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -527,6 +835,19 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ContextMenuEvent:
+      """
+      Gives a new QWindowSystemInterfacePrivate::ContextMenuEvent made by
+      Qt's copy constructor: a C++
+      QWindowSystemInterfacePrivate::ContextMenuEvent of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.ContextMenuEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> ContextMenuEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::ContextMenuEvent whole."""
+      return QWindowSystemInterfacePrivate.ContextMenuEvent(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -584,6 +905,38 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
               self._valueOf(globalPos), modifiers.value,
           ))
 
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.ContextMenuEvent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::ContextMenuEvent::ContextMenuEvent(
+      const QWindowSystemInterfacePrivate::ContextMenuEvent &other)', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-contextmenuevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.ContextMenuEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::ContextMenuEvent, which stays Python's
+        own.
+      """
+      #  QWindowSystemInterfacePrivate::ContextMenuEvent::
+      #      ContextMenuEvent(const
+      #      QWindowSystemInterfacePrivate::ContextMenuEvent &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.ContextMenuEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate16ContextMenuEventC1'
+              'ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -619,7 +972,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QWindowSystemInterfacePrivate::EnterEvent yet. It can
-    be made from Python, in 1 way; see '__init__'.
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QWindowSystemInterfacePrivate::EnterEvent that Python can read are
+    attributes, 2 in all: 'localPos', 'globalPos'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -675,12 +1031,48 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QWindowSystemInterfacePrivate::EnterEvent,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    localPos = Field()
+    globalPos = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @localPos.GET
+    def _getLocalPos(self) -> QPointF:
+      """
+      Reads Qt's data member 'QPointF
+      QWindowSystemInterfacePrivate::EnterEvent::localPos'.
+      """
+      #  reads the data member const QPointF
+      #      QWindowSystemInterfacePrivate::EnterEvent::localPos
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate10EnterEvent8localPos',
+      )
+      from ..QtCore import QPointF
+      return QPointF._cuteOwning(address)
+
+    @globalPos.GET
+    def _getGlobalPos(self) -> QPointF:
+      """
+      Reads Qt's data member 'QPointF
+      QWindowSystemInterfacePrivate::EnterEvent::globalPos'.
+      """
+      #  reads the data member const QPointF
+      #      QWindowSystemInterfacePrivate::EnterEvent::globalPos
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate10EnterEvent9globalPos',
+      )
+      from ..QtCore import QPointF
+      return QPointF._cuteOwning(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -693,6 +1085,18 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> EnterEvent:
+      """
+      Gives a new QWindowSystemInterfacePrivate::EnterEvent made by Qt's copy
+      constructor: a C++ QWindowSystemInterfacePrivate::EnterEvent of its
+      own, which Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.EnterEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> EnterEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::EnterEvent whole."""
+      return QWindowSystemInterfacePrivate.EnterEvent(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -740,6 +1144,35 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
               self._valueOf(global_, 'QPointF'),
           ))
 
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.EnterEvent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::EnterEvent::EnterEvent(const
+      QWindowSystemInterfacePrivate::EnterEvent &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-enterevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.EnterEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::EnterEvent, which stays Python's own.
+      """
+      #  QWindowSystemInterfacePrivate::EnterEvent::EnterEvent(const
+      #      QWindowSystemInterfacePrivate::EnterEvent &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.EnterEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate10EnterEventC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -775,7 +1208,9 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QWindowSystemInterfacePrivate::ExposeEvent yet. It
-    can be made from Python, in 1 way; see '__init__'.
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QWindowSystemInterfacePrivate::ExposeEvent that Python can read are
+    attributes, 2 in all: 'isExposed', 'region'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -831,6 +1266,14 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QWindowSystemInterfacePrivate::ExposeEvent,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    isExposed = Field()
+    region = Field()
 
     #  Virtual Variables
 
@@ -838,9 +1281,73 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @isExposed.GET
+    def _getIsExposed(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QWindowSystemInterfacePrivate::ExposeEvent::isExposed'.
+      """
+      #  reads the data member bool
+      #      QWindowSystemInterfacePrivate::ExposeEvent::isExposed
+      return self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate11ExposeEvent9isExpose'
+          'd',
+      )
+
+    @region.GET
+    def _getRegion(self) -> QRegion:
+      """
+      Reads Qt's data member 'QRegion
+      QWindowSystemInterfacePrivate::ExposeEvent::region' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QWindowSystemInterfacePrivate::ExposeEvent. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QRegion
+      #      QWindowSystemInterfacePrivate::ExposeEvent::region
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate11ExposeEvent6region',
+      )
+      from . import QRegion
+      return QRegion._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @isExposed.SET
+    def _setIsExposed(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QWindowSystemInterfacePrivate::ExposeEvent::isExposed'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('isExposed', value, bool)
+      #  writes the data member bool
+      #      QWindowSystemInterfacePrivate::ExposeEvent::isExposed
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate11ExposeEvent9isExpose'
+          'd',
+          value,
+      )
+
+    @region.SET
+    def _setRegion(self, value: QRegion) -> None:
+      """
+      Writes Qt's data member 'QRegion
+      QWindowSystemInterfacePrivate::ExposeEvent::region'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from . import QRegion
+      if not isinstance(value, QRegion):
+        raise TypeException('region', value, QRegion)
+      #  writes the data member QRegion
+      #      QWindowSystemInterfacePrivate::ExposeEvent::region
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate11ExposeEvent6region',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -849,6 +1356,18 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ExposeEvent:
+      """
+      Gives a new QWindowSystemInterfacePrivate::ExposeEvent made by Qt's
+      copy constructor: a C++ QWindowSystemInterfacePrivate::ExposeEvent of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.ExposeEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> ExposeEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::ExposeEvent whole."""
+      return QWindowSystemInterfacePrivate.ExposeEvent(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -883,6 +1402,36 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
               'ritual_ZN29QWindowSystemInterfacePrivate11ExposeEventC1EP7QW'
               'indowRK7QRegion',
               self._addressOf(window), self._valueOf(region),
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.ExposeEvent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::ExposeEvent::ExposeEvent(const
+      QWindowSystemInterfacePrivate::ExposeEvent &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-exposeevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.ExposeEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::ExposeEvent, which stays Python's own.
+      """
+      #  QWindowSystemInterfacePrivate::ExposeEvent::ExposeEvent(const
+      #      QWindowSystemInterfacePrivate::ExposeEvent &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.ExposeEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate11ExposeEventC1ERKS0'
+              '_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -920,7 +1469,9 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QWindowSystemInterfacePrivate::FileOpenEvent yet. It
-    can be made from Python, in 2 ways; see '__init__'.
+    can be made from Python, in 3 ways; see '__init__'. The data members of
+    Qt's QWindowSystemInterfacePrivate::FileOpenEvent that Python can read
+    are attributes, 1 in all: 'url'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -983,6 +1534,13 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QWindowSystemInterfacePrivate::FileOpenEvent,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    url = Field()
 
     #  Virtual Variables
 
@@ -990,9 +1548,43 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @url.GET
+    def _getUrl(self) -> QUrl:
+      """
+      Reads Qt's data member 'QUrl
+      QWindowSystemInterfacePrivate::FileOpenEvent::url' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QWindowSystemInterfacePrivate::FileOpenEvent. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member QUrl
+      #      QWindowSystemInterfacePrivate::FileOpenEvent::url
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate13FileOpenEvent3url',
+      )
+      from ..QtCore import QUrl
+      return QUrl._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @url.SET
+    def _setUrl(self, value: QUrl) -> None:
+      """
+      Writes Qt's data member 'QUrl
+      QWindowSystemInterfacePrivate::FileOpenEvent::url'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QUrl
+      if not isinstance(value, QUrl):
+        raise TypeException('url', value, QUrl)
+      #  writes the data member QUrl
+      #      QWindowSystemInterfacePrivate::FileOpenEvent::url
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate13FileOpenEvent3url',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1001,6 +1593,18 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> FileOpenEvent:
+      """
+      Gives a new QWindowSystemInterfacePrivate::FileOpenEvent made by Qt's
+      copy constructor: a C++ QWindowSystemInterfacePrivate::FileOpenEvent of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.FileOpenEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> FileOpenEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::FileOpenEvent whole."""
+      return QWindowSystemInterfacePrivate.FileOpenEvent(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1057,6 +1661,37 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
               self._valueOf(url),
           ))
 
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.FileOpenEvent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::FileOpenEvent::FileOpenEvent(const
+      QWindowSystemInterfacePrivate::FileOpenEvent &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-fileopenevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.FileOpenEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::FileOpenEvent, which stays Python's
+        own.
+      """
+      #  QWindowSystemInterfacePrivate::FileOpenEvent::FileOpenEvent(const
+      #      QWindowSystemInterfacePrivate::FileOpenEvent &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.FileOpenEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate13FileOpenEventC1ERK'
+              'S0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1092,7 +1727,9 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QWindowSystemInterfacePrivate::FlushEventsEvent yet.
-    It can be made from Python, in 1 way; see '__init__'.
+    It can be made from Python, in 2 ways; see '__init__'. The data members
+    of Qt's QWindowSystemInterfacePrivate::FlushEventsEvent that Python can
+    read are attributes, 1 in all: 'flags'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1151,6 +1788,13 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QWindowSystemInterfacePrivate::FlushEventsEvent, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    flags = Field()
 
     #  Virtual Variables
 
@@ -1158,9 +1802,39 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @flags.GET
+    def _getFlags(self) -> QEventLoop.ProcessEventsFlags:
+      """
+      Reads Qt's data member 'QEventLoop::ProcessEventsFlags
+      QWindowSystemInterfacePrivate::FlushEventsEvent::flags'.
+      """
+      #  reads the data member QEventLoop::ProcessEventsFlags
+      #      QWindowSystemInterfacePrivate::FlushEventsEvent::flags
+      return QEventLoop.ProcessEventsFlags(self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate16FlushEventsEvent5fla'
+          'gs',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @flags.SET
+    def _setFlags(self, value: QEventLoop.ProcessEventsFlags) -> None:
+      """
+      Writes Qt's data member 'QEventLoop::ProcessEventsFlags
+      QWindowSystemInterfacePrivate::FlushEventsEvent::flags'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QEventLoop.ProcessEventsFlags):
+        raise TypeException('flags', value, QEventLoop.ProcessEventsFlags)
+      #  writes the data member QEventLoop::ProcessEventsFlags
+      #      QWindowSystemInterfacePrivate::FlushEventsEvent::flags
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate16FlushEventsEvent5fla'
+          'gs',
+          value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1169,6 +1843,19 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> FlushEventsEvent:
+      """
+      Gives a new QWindowSystemInterfacePrivate::FlushEventsEvent made by
+      Qt's copy constructor: a C++
+      QWindowSystemInterfacePrivate::FlushEventsEvent of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.FlushEventsEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> FlushEventsEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::FlushEventsEvent whole."""
+      return QWindowSystemInterfacePrivate.FlushEventsEvent(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1203,6 +1890,38 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
               'ritual_ZN29QWindowSystemInterfacePrivate16FlushEventsEventC1'
               'E6QFlagsIN10QEventLoop17ProcessEventsFlagEE',
               f.value,
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.FlushEventsEvent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::FlushEventsEvent::FlushEventsEvent(
+      const QWindowSystemInterfacePrivate::FlushEventsEvent &other)', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-flusheventsevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.FlushEventsEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::FlushEventsEvent, which stays Python's
+        own.
+      """
+      #  QWindowSystemInterfacePrivate::FlushEventsEvent::
+      #      FlushEventsEvent(const
+      #      QWindowSystemInterfacePrivate::FlushEventsEvent &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.FlushEventsEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate16FlushEventsEventC1'
+              'ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1240,7 +1959,9 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QWindowSystemInterfacePrivate::FocusWindowEvent yet.
-    It can be made from Python, in 1 way; see '__init__'.
+    It can be made from Python, in 2 ways; see '__init__'. The data members
+    of Qt's QWindowSystemInterfacePrivate::FocusWindowEvent that Python can
+    read are attributes, 1 in all: 'reason'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1297,6 +2018,13 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QWindowSystemInterfacePrivate::FocusWindowEvent, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    reason = Field()
 
     #  Virtual Variables
 
@@ -1304,9 +2032,39 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @reason.GET
+    def _getReason(self) -> Qt.FocusReason:
+      """
+      Reads Qt's data member 'Qt::FocusReason
+      QWindowSystemInterfacePrivate::FocusWindowEvent::reason'.
+      """
+      #  reads the data member Qt::FocusReason
+      #      QWindowSystemInterfacePrivate::FocusWindowEvent::reason
+      return Qt.FocusReason(self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate16FocusWindowEvent6rea'
+          'son',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @reason.SET
+    def _setReason(self, value: Qt.FocusReason) -> None:
+      """
+      Writes Qt's data member 'Qt::FocusReason
+      QWindowSystemInterfacePrivate::FocusWindowEvent::reason'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.FocusReason):
+        raise TypeException('reason', value, Qt.FocusReason)
+      #  writes the data member Qt::FocusReason
+      #      QWindowSystemInterfacePrivate::FocusWindowEvent::reason
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate16FocusWindowEvent6rea'
+          'son',
+          value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1315,6 +2073,19 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> FocusWindowEvent:
+      """
+      Gives a new QWindowSystemInterfacePrivate::FocusWindowEvent made by
+      Qt's copy constructor: a C++
+      QWindowSystemInterfacePrivate::FocusWindowEvent of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.FocusWindowEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> FocusWindowEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::FocusWindowEvent whole."""
+      return QWindowSystemInterfacePrivate.FocusWindowEvent(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1355,6 +2126,38 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
               self._addressOf(focusedWindow), r.value,
           ))
 
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.FocusWindowEvent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::FocusWindowEvent::FocusWindowEvent(
+      const QWindowSystemInterfacePrivate::FocusWindowEvent &other)', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-focuswindowevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.FocusWindowEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::FocusWindowEvent, which stays Python's
+        own.
+      """
+      #  QWindowSystemInterfacePrivate::FocusWindowEvent::
+      #      FocusWindowEvent(const
+      #      QWindowSystemInterfacePrivate::FocusWindowEvent &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.FocusWindowEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate16FocusWindowEventC1'
+              'ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1390,7 +2193,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QWindowSystemInterfacePrivate::GeometryChangeEvent
-    yet. It can be made from Python, in 1 way; see '__init__'.
+    yet. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QWindowSystemInterfacePrivate::GeometryChangeEvent that
+    Python can read are attributes, 2 in all: 'requestedGeometry',
+    'newGeometry'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1447,6 +2253,15 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QWindowSystemInterfacePrivate::GeometryChangeEvent, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    requestedGeometry = Field()
+    newGeometry = Field()
 
     #  Virtual Variables
 
@@ -1454,9 +2269,85 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @requestedGeometry.GET
+    def _getRequestedGeometry(self) -> QRect:
+      """
+      Reads Qt's data member 'QRect
+      QWindowSystemInterfacePrivate::GeometryChangeEvent::requestedGeometry'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this
+      QWindowSystemInterfacePrivate::GeometryChangeEvent. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QRect
+      #      QWindowSystemInterfacePrivate::GeometryChangeEvent::
+      #      requestedGeometry
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate19GeometryChangeEvent1'
+          '7requestedGeometry',
+      )
+      from ..QtCore import QRect
+      return QRect._cuteInside(address, self)
+
+    @newGeometry.GET
+    def _getNewGeometry(self) -> QRect:
+      """
+      Reads Qt's data member 'QRect
+      QWindowSystemInterfacePrivate::GeometryChangeEvent::newGeometry' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this
+      QWindowSystemInterfacePrivate::GeometryChangeEvent. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QRect
+      #      QWindowSystemInterfacePrivate::GeometryChangeEvent::newGeometry
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate19GeometryChangeEvent1'
+          '1newGeometry',
+      )
+      from ..QtCore import QRect
+      return QRect._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @requestedGeometry.SET
+    def _setRequestedGeometry(self, value: QRect) -> None:
+      """
+      Writes Qt's data member 'QRect
+      QWindowSystemInterfacePrivate::GeometryChangeEvent::requestedGeometry'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QRect
+      if not isinstance(value, QRect):
+        raise TypeException('requestedGeometry', value, QRect)
+      #  writes the data member QRect
+      #      QWindowSystemInterfacePrivate::GeometryChangeEvent::
+      #      requestedGeometry
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate19GeometryChangeEvent1'
+          '7requestedGeometry',
+          self._valueOf(value),
+      )
+
+    @newGeometry.SET
+    def _setNewGeometry(self, value: QRect) -> None:
+      """
+      Writes Qt's data member 'QRect
+      QWindowSystemInterfacePrivate::GeometryChangeEvent::newGeometry'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QRect
+      if not isinstance(value, QRect):
+        raise TypeException('newGeometry', value, QRect)
+      #  writes the data member QRect
+      #      QWindowSystemInterfacePrivate::GeometryChangeEvent::newGeometry
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate19GeometryChangeEvent1'
+          '1newGeometry',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1465,6 +2356,19 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> GeometryChangeEvent:
+      """
+      Gives a new QWindowSystemInterfacePrivate::GeometryChangeEvent made by
+      Qt's copy constructor: a C++
+      QWindowSystemInterfacePrivate::GeometryChangeEvent of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.GeometryChangeEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> GeometryChangeEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::GeometryChangeEvent whole."""
+      return QWindowSystemInterfacePrivate.GeometryChangeEvent(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1513,6 +2417,39 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
               self._valueOf(newGeometry),
           ))
 
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.GeometryChangeEvent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::GeometryChangeEvent::
+      GeometryChangeEvent(const
+      QWindowSystemInterfacePrivate::GeometryChangeEvent &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-geometrychangeevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.GeometryChangeEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::GeometryChangeEvent, which stays
+        Python's own.
+      """
+      #  QWindowSystemInterfacePrivate::GeometryChangeEvent::
+      #      GeometryChangeEvent(const
+      #      QWindowSystemInterfacePrivate::GeometryChangeEvent &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.GeometryChangeEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate19GeometryChangeEven'
+              'tC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1548,7 +2485,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QWindowSystemInterfacePrivate::GestureEvent yet. It
-    can be made from Python, in 1 way; see '__init__'.
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QWindowSystemInterfacePrivate::GestureEvent that Python can read are
+    attributes, 8 in all: 'type', 'pos', 'globalPos', 'delta', 'fingerCount',
+    'realValue', 'sequenceId', 'intValue'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1605,6 +2545,20 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QWindowSystemInterfacePrivate::GestureEvent,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    type = Field()
+    pos = Field()
+    globalPos = Field()
+    delta = Field()
+    fingerCount = Field()
+    realValue = Field()
+    sequenceId = Field()
+    intValue = Field()
 
     #  Virtual Variables
 
@@ -1612,9 +2566,261 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @type.GET
+    def _getType(self) -> Qt.NativeGestureType:
+      """
+      Reads Qt's data member 'Qt::NativeGestureType
+      QWindowSystemInterfacePrivate::GestureEvent::type'.
+      """
+      #  reads the data member Qt::NativeGestureType
+      #      QWindowSystemInterfacePrivate::GestureEvent::type
+      return Qt.NativeGestureType(self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate12GestureEvent4type',
+      ))
+
+    @pos.GET
+    def _getPos(self) -> QPointF:
+      """
+      Reads Qt's data member 'QPointF
+      QWindowSystemInterfacePrivate::GestureEvent::pos' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QWindowSystemInterfacePrivate::GestureEvent. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QPointF
+      #      QWindowSystemInterfacePrivate::GestureEvent::pos
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate12GestureEvent3pos',
+      )
+      from ..QtCore import QPointF
+      return QPointF._cuteInside(address, self)
+
+    @globalPos.GET
+    def _getGlobalPos(self) -> QPointF:
+      """
+      Reads Qt's data member 'QPointF
+      QWindowSystemInterfacePrivate::GestureEvent::globalPos' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QWindowSystemInterfacePrivate::GestureEvent. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QPointF
+      #      QWindowSystemInterfacePrivate::GestureEvent::globalPos
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate12GestureEvent9globalP'
+          'os',
+      )
+      from ..QtCore import QPointF
+      return QPointF._cuteInside(address, self)
+
+    @delta.GET
+    def _getDelta(self) -> QPointF:
+      """
+      Reads Qt's data member 'QPointF
+      QWindowSystemInterfacePrivate::GestureEvent::delta' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QWindowSystemInterfacePrivate::GestureEvent. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QPointF
+      #      QWindowSystemInterfacePrivate::GestureEvent::delta
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate12GestureEvent5delta',
+      )
+      from ..QtCore import QPointF
+      return QPointF._cuteInside(address, self)
+
+    @fingerCount.GET
+    def _getFingerCount(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QWindowSystemInterfacePrivate::GestureEvent::fingerCount'.
+      """
+      #  reads the data member int
+      #      QWindowSystemInterfacePrivate::GestureEvent::fingerCount
+      return self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate12GestureEvent11finger'
+          'Count',
+      )
+
+    @realValue.GET
+    def _getRealValue(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QWindowSystemInterfacePrivate::GestureEvent::realValue'.
+      """
+      #  reads the data member qreal
+      #      QWindowSystemInterfacePrivate::GestureEvent::realValue
+      return self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate12GestureEvent9realVal'
+          'ue',
+      )
+
+    @sequenceId.GET
+    def _getSequenceId(self) -> int:
+      """
+      Reads Qt's data member 'ulong
+      QWindowSystemInterfacePrivate::GestureEvent::sequenceId'.
+      """
+      #  reads the data member ulong
+      #      QWindowSystemInterfacePrivate::GestureEvent::sequenceId
+      return self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate12GestureEvent10sequen'
+          'ceId',
+      )
+
+    @intValue.GET
+    def _getIntValue(self) -> int:
+      """
+      Reads Qt's data member 'quint64
+      QWindowSystemInterfacePrivate::GestureEvent::intValue'.
+      """
+      #  reads the data member quint64
+      #      QWindowSystemInterfacePrivate::GestureEvent::intValue
+      return self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate12GestureEvent8intValu'
+          'e',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @type.SET
+    def _setType(self, value: Qt.NativeGestureType) -> None:
+      """
+      Writes Qt's data member 'Qt::NativeGestureType
+      QWindowSystemInterfacePrivate::GestureEvent::type'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.NativeGestureType):
+        raise TypeException('type', value, Qt.NativeGestureType)
+      #  writes the data member Qt::NativeGestureType
+      #      QWindowSystemInterfacePrivate::GestureEvent::type
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate12GestureEvent4type',
+          value.value,
+      )
+
+    @pos.SET
+    def _setPos(self, value: QPointF) -> None:
+      """
+      Writes Qt's data member 'QPointF
+      QWindowSystemInterfacePrivate::GestureEvent::pos'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPointF
+      if not isinstance(value, QPointF):
+        raise TypeException('pos', value, QPointF)
+      #  writes the data member QPointF
+      #      QWindowSystemInterfacePrivate::GestureEvent::pos
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate12GestureEvent3pos',
+          self._valueOf(value, 'QPointF'),
+      )
+
+    @globalPos.SET
+    def _setGlobalPos(self, value: QPointF) -> None:
+      """
+      Writes Qt's data member 'QPointF
+      QWindowSystemInterfacePrivate::GestureEvent::globalPos'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPointF
+      if not isinstance(value, QPointF):
+        raise TypeException('globalPos', value, QPointF)
+      #  writes the data member QPointF
+      #      QWindowSystemInterfacePrivate::GestureEvent::globalPos
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate12GestureEvent9globalP'
+          'os',
+          self._valueOf(value, 'QPointF'),
+      )
+
+    @delta.SET
+    def _setDelta(self, value: QPointF) -> None:
+      """
+      Writes Qt's data member 'QPointF
+      QWindowSystemInterfacePrivate::GestureEvent::delta'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPointF
+      if not isinstance(value, QPointF):
+        raise TypeException('delta', value, QPointF)
+      #  writes the data member QPointF
+      #      QWindowSystemInterfacePrivate::GestureEvent::delta
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate12GestureEvent5delta',
+          self._valueOf(value, 'QPointF'),
+      )
+
+    @fingerCount.SET
+    def _setFingerCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QWindowSystemInterfacePrivate::GestureEvent::fingerCount'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('fingerCount', value, int)
+      #  writes the data member int
+      #      QWindowSystemInterfacePrivate::GestureEvent::fingerCount
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate12GestureEvent11finger'
+          'Count',
+          value,
+      )
+
+    @realValue.SET
+    def _setRealValue(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QWindowSystemInterfacePrivate::GestureEvent::realValue'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('realValue', value, int, float)
+      #  writes the data member qreal
+      #      QWindowSystemInterfacePrivate::GestureEvent::realValue
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate12GestureEvent9realVal'
+          'ue',
+          value,
+      )
+
+    @sequenceId.SET
+    def _setSequenceId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'ulong
+      QWindowSystemInterfacePrivate::GestureEvent::sequenceId'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('sequenceId', value, int)
+      #  writes the data member ulong
+      #      QWindowSystemInterfacePrivate::GestureEvent::sequenceId
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate12GestureEvent10sequen'
+          'ceId',
+          value,
+      )
+
+    @intValue.SET
+    def _setIntValue(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64
+      QWindowSystemInterfacePrivate::GestureEvent::intValue'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('intValue', value, int)
+      #  writes the data member quint64
+      #      QWindowSystemInterfacePrivate::GestureEvent::intValue
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate12GestureEvent8intValu'
+          'e',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1623,6 +2829,18 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> GestureEvent:
+      """
+      Gives a new QWindowSystemInterfacePrivate::GestureEvent made by Qt's
+      copy constructor: a C++ QWindowSystemInterfacePrivate::GestureEvent of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.GestureEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> GestureEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::GestureEvent whole."""
+      return QWindowSystemInterfacePrivate.GestureEvent(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1716,6 +2934,37 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
               self._valueOf(delta, 'QPointF'),
           ))
 
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.GestureEvent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::GestureEvent::GestureEvent(const
+      QWindowSystemInterfacePrivate::GestureEvent &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-gestureevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.GestureEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::GestureEvent, which stays Python's
+        own.
+      """
+      #  QWindowSystemInterfacePrivate::GestureEvent::GestureEvent(const
+      #      QWindowSystemInterfacePrivate::GestureEvent &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.GestureEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate12GestureEventC1ERKS'
+              '0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1750,9 +2999,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QWindowSystemInterfacePrivate::InputEvent yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QWindowSystemInterfacePrivate::InputEvent yet. It can
+    be made from Python, in 1 way; see '__init__'. The data members of Qt's
+    QWindowSystemInterfacePrivate::InputEvent that Python can read are
+    attributes, 2 in all: 'modifiers', 'device'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1779,9 +3029,6 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     - A function giving a QWindowSystemInterfacePrivate::InputEvent back
       gives a copy the ritual made for Python, in a new cute
       QWindowSystemInterfacePrivate::InputEvent.
-    - Each name of Qt's QWindowSystemInterfacePrivate::InputEvent that has no
-      cute function yet, '__init__', holds a function that raises
-      'NotImplementedError', and its docstring says why.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1808,6 +3055,14 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QWindowSystemInterfacePrivate::InputEvent,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    modifiers = Field()
+    device = Field()
 
     #  Virtual Variables
 
@@ -1815,9 +3070,68 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @modifiers.GET
+    def _getModifiers(self) -> Qt.KeyboardModifiers:
+      """
+      Reads Qt's data member 'Qt::KeyboardModifiers
+      QWindowSystemInterfacePrivate::InputEvent::modifiers'.
+      """
+      #  reads the data member Qt::KeyboardModifiers
+      #      QWindowSystemInterfacePrivate::InputEvent::modifiers
+      return Qt.KeyboardModifiers(self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate10InputEvent9modifiers',
+      ))
+
+    @device.GET
+    def _getDevice(self) -> Optional[QInputDevice]:
+      """
+      Reads Qt's data member 'const QInputDevice *
+      QWindowSystemInterfacePrivate::InputEvent::device'.
+      """
+      #  reads the data member const QInputDevice *
+      #      QWindowSystemInterfacePrivate::InputEvent::device
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate10InputEvent6device',
+      )
+      from . import QInputDevice
+      return QInputDevice._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @modifiers.SET
+    def _setModifiers(self, value: Qt.KeyboardModifiers) -> None:
+      """
+      Writes Qt's data member 'Qt::KeyboardModifiers
+      QWindowSystemInterfacePrivate::InputEvent::modifiers'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.KeyboardModifiers):
+        raise TypeException('modifiers', value, Qt.KeyboardModifiers)
+      #  writes the data member Qt::KeyboardModifiers
+      #      QWindowSystemInterfacePrivate::InputEvent::modifiers
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate10InputEvent9modifiers',
+          value.value,
+      )
+
+    @device.SET
+    def _setDevice(self, value: QInputDevice) -> None:
+      """
+      Writes Qt's data member 'const QInputDevice *
+      QWindowSystemInterfacePrivate::InputEvent::device'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from . import QInputDevice
+      if not isinstance(value, (QInputDevice, NoneType)):
+        raise TypeException('device', value, QInputDevice, NoneType)
+      #  writes the data member const QInputDevice *
+      #      QWindowSystemInterfacePrivate::InputEvent::device
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate10InputEvent6device',
+          self._addressOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1827,26 +3141,50 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> InputEvent:
+      """
+      Gives a new QWindowSystemInterfacePrivate::InputEvent made by Qt's copy
+      constructor: a C++ QWindowSystemInterfacePrivate::InputEvent of its
+      own, which Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.InputEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> InputEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::InputEvent whole."""
+      return QWindowSystemInterfacePrivate.InputEvent(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def __init__(*__, **_) -> Never:
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.InputEvent,
+    ) -> None:
       """
-      Qt's 'QWindowSystemInterfacePrivate::InputEvent::InputEvent(QWindow *w,
-      ulong time, EventType t, Qt::KeyboardModifiers mods, const QInputDevice
-      *dev)': names the enum 'QWindowSystemInterfacePrivate::EventType',
-      whose class cannot be named here.
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::InputEvent::InputEvent(const
+      QWindowSystemInterfacePrivate::InputEvent &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-inputevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.InputEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::InputEvent, which stays Python's own.
       """
-      raise NotImplementedError(
-          "'QWindowSystemInterfacePrivate.InputEvent.__init__' has no cute "
-          "function yet. Qt's "
-          "'QWindowSystemInterfacePrivate::InputEvent::InputEvent(QWindow "
-          "*w, ulong time, EventType t, Qt::KeyboardModifiers mods, const "
-          "QInputDevice *dev)': names the enum "
-          "'QWindowSystemInterfacePrivate::EventType', whose class cannot "
-          "be named here.")
+      #  QWindowSystemInterfacePrivate::InputEvent::InputEvent(const
+      #      QWindowSystemInterfacePrivate::InputEvent &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.InputEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate10InputEventC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1883,7 +3221,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QWindowSystemInterfacePrivate::KeyEvent yet. It can
-    be made from Python, in 2 ways; see '__init__'.
+    be made from Python, in 3 ways; see '__init__'. The data members of Qt's
+    QWindowSystemInterfacePrivate::KeyEvent that Python can read are
+    attributes, 9 in all: 'source', 'key', 'unicode', 'repeat',
+    'repeatCount', 'keyType', 'nativeScanCode', 'nativeVirtualKey',
+    'nativeModifiers'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1939,6 +3281,21 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QWindowSystemInterfacePrivate::KeyEvent, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    source = Field()
+    key = Field()
+    unicode = Field()
+    repeat = Field()
+    repeatCount = Field()
+    keyType = Field()
+    nativeScanCode = Field()
+    nativeVirtualKey = Field()
+    nativeModifiers = Field()
 
     #  Virtual Variables
 
@@ -1946,9 +3303,269 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @source.GET
+    def _getSource(self) -> Optional[QInputDevice]:
+      """
+      Reads Qt's data member 'const QInputDevice *
+      QWindowSystemInterfacePrivate::KeyEvent::source'.
+      """
+      #  reads the data member const QInputDevice *
+      #      QWindowSystemInterfacePrivate::KeyEvent::source
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate8KeyEvent6source',
+      )
+      from . import QInputDevice
+      return QInputDevice._cuteAt(address)
+
+    @key.GET
+    def _getKey(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QWindowSystemInterfacePrivate::KeyEvent::key'.
+      """
+      #  reads the data member int
+      #      QWindowSystemInterfacePrivate::KeyEvent::key
+      return self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate8KeyEvent3key',
+      )
+
+    @unicode.GET
+    def _getUnicode(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QWindowSystemInterfacePrivate::KeyEvent::unicode'.
+      """
+      #  reads the data member QString
+      #      QWindowSystemInterfacePrivate::KeyEvent::unicode
+      return self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate8KeyEvent7unicode',
+      )
+
+    @repeat.GET
+    def _getRepeat(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QWindowSystemInterfacePrivate::KeyEvent::repeat'.
+      """
+      #  reads the data member bool
+      #      QWindowSystemInterfacePrivate::KeyEvent::repeat
+      return self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate8KeyEvent6repeat',
+      )
+
+    @repeatCount.GET
+    def _getRepeatCount(self) -> int:
+      """
+      Reads Qt's data member 'ushort
+      QWindowSystemInterfacePrivate::KeyEvent::repeatCount'.
+      """
+      #  reads the data member ushort
+      #      QWindowSystemInterfacePrivate::KeyEvent::repeatCount
+      return self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate8KeyEvent11repeatCount',
+      )
+
+    @keyType.GET
+    def _getKeyType(self) -> QEvent.Type:
+      """
+      Reads Qt's data member 'QEvent::Type
+      QWindowSystemInterfacePrivate::KeyEvent::keyType'.
+      """
+      #  reads the data member QEvent::Type
+      #      QWindowSystemInterfacePrivate::KeyEvent::keyType
+      return QEvent.Type(self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate8KeyEvent7keyType',
+      ))
+
+    @nativeScanCode.GET
+    def _getNativeScanCode(self) -> int:
+      """
+      Reads Qt's data member 'quint32
+      QWindowSystemInterfacePrivate::KeyEvent::nativeScanCode'.
+      """
+      #  reads the data member quint32
+      #      QWindowSystemInterfacePrivate::KeyEvent::nativeScanCode
+      return self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate8KeyEvent14nativeScanC'
+          'ode',
+      )
+
+    @nativeVirtualKey.GET
+    def _getNativeVirtualKey(self) -> int:
+      """
+      Reads Qt's data member 'quint32
+      QWindowSystemInterfacePrivate::KeyEvent::nativeVirtualKey'.
+      """
+      #  reads the data member quint32
+      #      QWindowSystemInterfacePrivate::KeyEvent::nativeVirtualKey
+      return self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate8KeyEvent16nativeVirtu'
+          'alKey',
+      )
+
+    @nativeModifiers.GET
+    def _getNativeModifiers(self) -> int:
+      """
+      Reads Qt's data member 'quint32
+      QWindowSystemInterfacePrivate::KeyEvent::nativeModifiers'.
+      """
+      #  reads the data member quint32
+      #      QWindowSystemInterfacePrivate::KeyEvent::nativeModifiers
+      return self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate8KeyEvent15nativeModif'
+          'iers',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @source.SET
+    def _setSource(self, value: QInputDevice) -> None:
+      """
+      Writes Qt's data member 'const QInputDevice *
+      QWindowSystemInterfacePrivate::KeyEvent::source'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QInputDevice
+      if not isinstance(value, (QInputDevice, NoneType)):
+        raise TypeException('source', value, QInputDevice, NoneType)
+      #  writes the data member const QInputDevice *
+      #      QWindowSystemInterfacePrivate::KeyEvent::source
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate8KeyEvent6source',
+          self._addressOf(value),
+      )
+
+    @key.SET
+    def _setKey(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QWindowSystemInterfacePrivate::KeyEvent::key'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('key', value, int)
+      #  writes the data member int
+      #      QWindowSystemInterfacePrivate::KeyEvent::key
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate8KeyEvent3key', value,
+      )
+
+    @unicode.SET
+    def _setUnicode(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QWindowSystemInterfacePrivate::KeyEvent::unicode'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('unicode', value, str)
+      #  writes the data member QString
+      #      QWindowSystemInterfacePrivate::KeyEvent::unicode
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate8KeyEvent7unicode',
+          value,
+      )
+
+    @repeat.SET
+    def _setRepeat(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QWindowSystemInterfacePrivate::KeyEvent::repeat'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('repeat', value, bool)
+      #  writes the data member bool
+      #      QWindowSystemInterfacePrivate::KeyEvent::repeat
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate8KeyEvent6repeat',
+          value,
+      )
+
+    @repeatCount.SET
+    def _setRepeatCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'ushort
+      QWindowSystemInterfacePrivate::KeyEvent::repeatCount'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('repeatCount', value, int)
+      #  writes the data member ushort
+      #      QWindowSystemInterfacePrivate::KeyEvent::repeatCount
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate8KeyEvent11repeatCount',
+          value,
+      )
+
+    @keyType.SET
+    def _setKeyType(self, value: QEvent.Type) -> None:
+      """
+      Writes Qt's data member 'QEvent::Type
+      QWindowSystemInterfacePrivate::KeyEvent::keyType'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QEvent.Type):
+        raise TypeException('keyType', value, QEvent.Type)
+      #  writes the data member QEvent::Type
+      #      QWindowSystemInterfacePrivate::KeyEvent::keyType
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate8KeyEvent7keyType',
+          value.value,
+      )
+
+    @nativeScanCode.SET
+    def _setNativeScanCode(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32
+      QWindowSystemInterfacePrivate::KeyEvent::nativeScanCode'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('nativeScanCode', value, int)
+      #  writes the data member quint32
+      #      QWindowSystemInterfacePrivate::KeyEvent::nativeScanCode
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate8KeyEvent14nativeScanC'
+          'ode',
+          value,
+      )
+
+    @nativeVirtualKey.SET
+    def _setNativeVirtualKey(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32
+      QWindowSystemInterfacePrivate::KeyEvent::nativeVirtualKey'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('nativeVirtualKey', value, int)
+      #  writes the data member quint32
+      #      QWindowSystemInterfacePrivate::KeyEvent::nativeVirtualKey
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate8KeyEvent16nativeVirtu'
+          'alKey',
+          value,
+      )
+
+    @nativeModifiers.SET
+    def _setNativeModifiers(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32
+      QWindowSystemInterfacePrivate::KeyEvent::nativeModifiers'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('nativeModifiers', value, int)
+      #  writes the data member quint32
+      #      QWindowSystemInterfacePrivate::KeyEvent::nativeModifiers
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate8KeyEvent15nativeModif'
+          'iers',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1957,6 +3574,18 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> KeyEvent:
+      """
+      Gives a new QWindowSystemInterfacePrivate::KeyEvent made by Qt's copy
+      constructor: a C++ QWindowSystemInterfacePrivate::KeyEvent of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.KeyEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> KeyEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::KeyEvent whole."""
+      return QWindowSystemInterfacePrivate.KeyEvent(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2199,6 +3828,35 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
               self._addressOf(device),
           ))
 
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.KeyEvent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::KeyEvent::KeyEvent(const
+      QWindowSystemInterfacePrivate::KeyEvent &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-keyevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.KeyEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::KeyEvent, which stays Python's own.
+      """
+      #  QWindowSystemInterfacePrivate::KeyEvent::KeyEvent(const
+      #      QWindowSystemInterfacePrivate::KeyEvent &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.KeyEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate8KeyEventC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2234,7 +3892,7 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QWindowSystemInterfacePrivate::LeaveEvent yet. It can
-    be made from Python, in 1 way; see '__init__'.
+    be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -2308,6 +3966,18 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> LeaveEvent:
+      """
+      Gives a new QWindowSystemInterfacePrivate::LeaveEvent made by Qt's copy
+      constructor: a C++ QWindowSystemInterfacePrivate::LeaveEvent of its
+      own, which Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.LeaveEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> LeaveEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::LeaveEvent whole."""
+      return QWindowSystemInterfacePrivate.LeaveEvent(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2337,6 +4007,35 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
               'ritual_ZN29QWindowSystemInterfacePrivate10LeaveEventC1EP7QWi'
               'ndow',
               self._addressOf(leave),
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.LeaveEvent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::LeaveEvent::LeaveEvent(const
+      QWindowSystemInterfacePrivate::LeaveEvent &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-leaveevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.LeaveEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::LeaveEvent, which stays Python's own.
+      """
+      #  QWindowSystemInterfacePrivate::LeaveEvent::LeaveEvent(const
+      #      QWindowSystemInterfacePrivate::LeaveEvent &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.LeaveEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate10LeaveEventC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2374,7 +4073,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QWindowSystemInterfacePrivate::MouseEvent yet. It can
-    be made from Python, in 1 way; see '__init__'.
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QWindowSystemInterfacePrivate::MouseEvent that Python can read are
+    attributes, 8 in all: 'localPos', 'globalPos', 'buttons', 'source',
+    'nonClientArea', 'button', 'buttonType', 'eventPointId'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -2431,6 +4134,20 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QWindowSystemInterfacePrivate::MouseEvent,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    localPos = Field()
+    globalPos = Field()
+    buttons = Field()
+    source = Field()
+    nonClientArea = Field()
+    button = Field()
+    buttonType = Field()
+    eventPointId = Field()
 
     #  Virtual Variables
 
@@ -2438,9 +4155,251 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @localPos.GET
+    def _getLocalPos(self) -> QPointF:
+      """
+      Reads Qt's data member 'QPointF
+      QWindowSystemInterfacePrivate::MouseEvent::localPos' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QWindowSystemInterfacePrivate::MouseEvent. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QPointF
+      #      QWindowSystemInterfacePrivate::MouseEvent::localPos
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate10MouseEvent8localPos',
+      )
+      from ..QtCore import QPointF
+      return QPointF._cuteInside(address, self)
+
+    @globalPos.GET
+    def _getGlobalPos(self) -> QPointF:
+      """
+      Reads Qt's data member 'QPointF
+      QWindowSystemInterfacePrivate::MouseEvent::globalPos' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QWindowSystemInterfacePrivate::MouseEvent. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QPointF
+      #      QWindowSystemInterfacePrivate::MouseEvent::globalPos
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate10MouseEvent9globalPos',
+      )
+      from ..QtCore import QPointF
+      return QPointF._cuteInside(address, self)
+
+    @buttons.GET
+    def _getButtons(self) -> Qt.MouseButtons:
+      """
+      Reads Qt's data member 'Qt::MouseButtons
+      QWindowSystemInterfacePrivate::MouseEvent::buttons'.
+      """
+      #  reads the data member Qt::MouseButtons
+      #      QWindowSystemInterfacePrivate::MouseEvent::buttons
+      return Qt.MouseButtons(self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate10MouseEvent7buttons',
+      ))
+
+    @source.GET
+    def _getSource(self) -> Qt.MouseEventSource:
+      """
+      Reads Qt's data member 'Qt::MouseEventSource
+      QWindowSystemInterfacePrivate::MouseEvent::source'.
+      """
+      #  reads the data member Qt::MouseEventSource
+      #      QWindowSystemInterfacePrivate::MouseEvent::source
+      return Qt.MouseEventSource(self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate10MouseEvent6source',
+      ))
+
+    @nonClientArea.GET
+    def _getNonClientArea(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QWindowSystemInterfacePrivate::MouseEvent::nonClientArea'.
+      """
+      #  reads the data member bool
+      #      QWindowSystemInterfacePrivate::MouseEvent::nonClientArea
+      return self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate10MouseEvent13nonClien'
+          'tArea',
+      )
+
+    @button.GET
+    def _getButton(self) -> Qt.MouseButton:
+      """
+      Reads Qt's data member 'Qt::MouseButton
+      QWindowSystemInterfacePrivate::MouseEvent::button'.
+      """
+      #  reads the data member Qt::MouseButton
+      #      QWindowSystemInterfacePrivate::MouseEvent::button
+      return Qt.MouseButton(self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate10MouseEvent6button',
+      ))
+
+    @buttonType.GET
+    def _getButtonType(self) -> QEvent.Type:
+      """
+      Reads Qt's data member 'QEvent::Type
+      QWindowSystemInterfacePrivate::MouseEvent::buttonType'.
+      """
+      #  reads the data member QEvent::Type
+      #      QWindowSystemInterfacePrivate::MouseEvent::buttonType
+      return QEvent.Type(self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate10MouseEvent10buttonTy'
+          'pe',
+      ))
+
+    @eventPointId.GET
+    def _getEventPointId(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QWindowSystemInterfacePrivate::MouseEvent::eventPointId'.
+      """
+      #  reads the data member int
+      #      QWindowSystemInterfacePrivate::MouseEvent::eventPointId
+      return self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate10MouseEvent12eventPoi'
+          'ntId',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @localPos.SET
+    def _setLocalPos(self, value: QPointF) -> None:
+      """
+      Writes Qt's data member 'QPointF
+      QWindowSystemInterfacePrivate::MouseEvent::localPos'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPointF
+      if not isinstance(value, QPointF):
+        raise TypeException('localPos', value, QPointF)
+      #  writes the data member QPointF
+      #      QWindowSystemInterfacePrivate::MouseEvent::localPos
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate10MouseEvent8localPos',
+          self._valueOf(value, 'QPointF'),
+      )
+
+    @globalPos.SET
+    def _setGlobalPos(self, value: QPointF) -> None:
+      """
+      Writes Qt's data member 'QPointF
+      QWindowSystemInterfacePrivate::MouseEvent::globalPos'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPointF
+      if not isinstance(value, QPointF):
+        raise TypeException('globalPos', value, QPointF)
+      #  writes the data member QPointF
+      #      QWindowSystemInterfacePrivate::MouseEvent::globalPos
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate10MouseEvent9globalPos',
+          self._valueOf(value, 'QPointF'),
+      )
+
+    @buttons.SET
+    def _setButtons(self, value: Qt.MouseButtons) -> None:
+      """
+      Writes Qt's data member 'Qt::MouseButtons
+      QWindowSystemInterfacePrivate::MouseEvent::buttons'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.MouseButtons):
+        raise TypeException('buttons', value, Qt.MouseButtons)
+      #  writes the data member Qt::MouseButtons
+      #      QWindowSystemInterfacePrivate::MouseEvent::buttons
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate10MouseEvent7buttons',
+          value.value,
+      )
+
+    @source.SET
+    def _setSource(self, value: Qt.MouseEventSource) -> None:
+      """
+      Writes Qt's data member 'Qt::MouseEventSource
+      QWindowSystemInterfacePrivate::MouseEvent::source'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.MouseEventSource):
+        raise TypeException('source', value, Qt.MouseEventSource)
+      #  writes the data member Qt::MouseEventSource
+      #      QWindowSystemInterfacePrivate::MouseEvent::source
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate10MouseEvent6source',
+          value.value,
+      )
+
+    @nonClientArea.SET
+    def _setNonClientArea(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QWindowSystemInterfacePrivate::MouseEvent::nonClientArea'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('nonClientArea', value, bool)
+      #  writes the data member bool
+      #      QWindowSystemInterfacePrivate::MouseEvent::nonClientArea
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate10MouseEvent13nonClien'
+          'tArea',
+          value,
+      )
+
+    @button.SET
+    def _setButton(self, value: Qt.MouseButton) -> None:
+      """
+      Writes Qt's data member 'Qt::MouseButton
+      QWindowSystemInterfacePrivate::MouseEvent::button'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.MouseButton):
+        raise TypeException('button', value, Qt.MouseButton)
+      #  writes the data member Qt::MouseButton
+      #      QWindowSystemInterfacePrivate::MouseEvent::button
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate10MouseEvent6button',
+          value.value,
+      )
+
+    @buttonType.SET
+    def _setButtonType(self, value: QEvent.Type) -> None:
+      """
+      Writes Qt's data member 'QEvent::Type
+      QWindowSystemInterfacePrivate::MouseEvent::buttonType'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QEvent.Type):
+        raise TypeException('buttonType', value, QEvent.Type)
+      #  writes the data member QEvent::Type
+      #      QWindowSystemInterfacePrivate::MouseEvent::buttonType
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate10MouseEvent10buttonTy'
+          'pe',
+          value.value,
+      )
+
+    @eventPointId.SET
+    def _setEventPointId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QWindowSystemInterfacePrivate::MouseEvent::eventPointId'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('eventPointId', value, int)
+      #  writes the data member int
+      #      QWindowSystemInterfacePrivate::MouseEvent::eventPointId
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate10MouseEvent12eventPoi'
+          'ntId',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2449,6 +4408,18 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> MouseEvent:
+      """
+      Gives a new QWindowSystemInterfacePrivate::MouseEvent made by Qt's copy
+      constructor: a C++ QWindowSystemInterfacePrivate::MouseEvent of its
+      own, which Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.MouseEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> MouseEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::MouseEvent whole."""
+      return QWindowSystemInterfacePrivate.MouseEvent(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2615,6 +4586,35 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
               evPtId,
           ))
 
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.MouseEvent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::MouseEvent::MouseEvent(const
+      QWindowSystemInterfacePrivate::MouseEvent &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-mouseevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.MouseEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::MouseEvent, which stays Python's own.
+      """
+      #  QWindowSystemInterfacePrivate::MouseEvent::MouseEvent(const
+      #      QWindowSystemInterfacePrivate::MouseEvent &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.MouseEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate10MouseEventC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2650,7 +4650,9 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QWindowSystemInterfacePrivate::PaintEvent yet. It can
-    be made from Python, in 1 way; see '__init__'.
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QWindowSystemInterfacePrivate::PaintEvent that Python can read are
+    attributes, 1 in all: 'region'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -2706,6 +4708,13 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QWindowSystemInterfacePrivate::PaintEvent,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    region = Field()
 
     #  Virtual Variables
 
@@ -2713,9 +4722,43 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @region.GET
+    def _getRegion(self) -> QRegion:
+      """
+      Reads Qt's data member 'QRegion
+      QWindowSystemInterfacePrivate::PaintEvent::region' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QWindowSystemInterfacePrivate::PaintEvent. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QRegion
+      #      QWindowSystemInterfacePrivate::PaintEvent::region
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate10PaintEvent6region',
+      )
+      from . import QRegion
+      return QRegion._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @region.SET
+    def _setRegion(self, value: QRegion) -> None:
+      """
+      Writes Qt's data member 'QRegion
+      QWindowSystemInterfacePrivate::PaintEvent::region'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from . import QRegion
+      if not isinstance(value, QRegion):
+        raise TypeException('region', value, QRegion)
+      #  writes the data member QRegion
+      #      QWindowSystemInterfacePrivate::PaintEvent::region
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate10PaintEvent6region',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2724,6 +4767,18 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> PaintEvent:
+      """
+      Gives a new QWindowSystemInterfacePrivate::PaintEvent made by Qt's copy
+      constructor: a C++ QWindowSystemInterfacePrivate::PaintEvent of its
+      own, which Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.PaintEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> PaintEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::PaintEvent whole."""
+      return QWindowSystemInterfacePrivate.PaintEvent(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2758,6 +4813,35 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
               'ritual_ZN29QWindowSystemInterfacePrivate10PaintEventC1EP7QWi'
               'ndowRK7QRegion',
               self._addressOf(window), self._valueOf(region),
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.PaintEvent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::PaintEvent::PaintEvent(const
+      QWindowSystemInterfacePrivate::PaintEvent &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-paintevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.PaintEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::PaintEvent, which stays Python's own.
+      """
+      #  QWindowSystemInterfacePrivate::PaintEvent::PaintEvent(const
+      #      QWindowSystemInterfacePrivate::PaintEvent &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.PaintEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate10PaintEventC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2795,7 +4879,7 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QWindowSystemInterfacePrivate::PlatformPanelEvent
-    yet. It can be made from Python, in 1 way; see '__init__'.
+    yet. It can be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -2870,6 +4954,19 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> PlatformPanelEvent:
+      """
+      Gives a new QWindowSystemInterfacePrivate::PlatformPanelEvent made by
+      Qt's copy constructor: a C++
+      QWindowSystemInterfacePrivate::PlatformPanelEvent of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.PlatformPanelEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> PlatformPanelEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::PlatformPanelEvent whole."""
+      return QWindowSystemInterfacePrivate.PlatformPanelEvent(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2899,6 +4996,38 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
               'ritual_ZN29QWindowSystemInterfacePrivate18PlatformPanelEvent'
               'C1EP7QWindow',
               self._addressOf(w),
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.PlatformPanelEvent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::PlatformPanelEvent::PlatformPanelEvent(
+      const QWindowSystemInterfacePrivate::PlatformPanelEvent &other)', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-platformpanelevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.PlatformPanelEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::PlatformPanelEvent, which stays
+        Python's own.
+      """
+      #  QWindowSystemInterfacePrivate::PlatformPanelEvent::
+      #      PlatformPanelEvent(const
+      #      QWindowSystemInterfacePrivate::PlatformPanelEvent &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.PlatformPanelEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate18PlatformPanelEvent'
+              'C1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2935,9 +5064,8 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QWindowSystemInterfacePrivate::PointerEvent yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QWindowSystemInterfacePrivate::PointerEvent yet. It
+    can be made from Python, in 1 way; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -2965,9 +5093,6 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     - A function giving a QWindowSystemInterfacePrivate::PointerEvent back
       gives a copy the ritual made for Python, in a new cute
       QWindowSystemInterfacePrivate::PointerEvent.
-    - Each name of Qt's QWindowSystemInterfacePrivate::PointerEvent that has
-      no cute function yet, '__init__', holds a function that raises
-      'NotImplementedError', and its docstring says why.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3013,27 +5138,52 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> PointerEvent:
+      """
+      Gives a new QWindowSystemInterfacePrivate::PointerEvent made by Qt's
+      copy constructor: a C++ QWindowSystemInterfacePrivate::PointerEvent of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.PointerEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> PointerEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::PointerEvent whole."""
+      return QWindowSystemInterfacePrivate.PointerEvent(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def __init__(*__, **_) -> Never:
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.PointerEvent,
+    ) -> None:
       """
-      Qt's 'QWindowSystemInterfacePrivate::PointerEvent::PointerEvent(QWindow
-      *w, ulong time, EventType t, Qt::KeyboardModifiers mods, const
-      QPointingDevice *device)': names the enum
-      'QWindowSystemInterfacePrivate::EventType', whose class cannot be named
-      here.
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::PointerEvent::PointerEvent(const
+      QWindowSystemInterfacePrivate::PointerEvent &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-pointerevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.PointerEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::PointerEvent, which stays Python's
+        own.
       """
-      raise NotImplementedError(
-          "'QWindowSystemInterfacePrivate.PointerEvent.__init__' has no "
-          "cute function yet. Qt's "
-          "'QWindowSystemInterfacePrivate::PointerEvent::PointerEvent(QWindo"
-          "w *w, ulong time, EventType t, Qt::KeyboardModifiers mods, const "
-          "QPointingDevice *device)': names the enum "
-          "'QWindowSystemInterfacePrivate::EventType', whose class cannot "
-          "be named here.")
+      #  QWindowSystemInterfacePrivate::PointerEvent::PointerEvent(const
+      #      QWindowSystemInterfacePrivate::PointerEvent &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.PointerEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate12PointerEventC1ERKS'
+              '0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3073,7 +5223,7 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
 
     No function of Qt's
     QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent yet. It can be
-    made from Python, in 1 way; see '__init__'.
+    made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -3159,6 +5309,19 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> SafeAreaMarginsChangedEvent:
+      """
+      Gives a new QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent
+      made by Qt's copy constructor: a C++
+      QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.SafeAreaMarginsChangedEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> SafeAreaMarginsChangedEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent whole."""
+      return QWindowSystemInterfacePrivate.SafeAreaMarginsChangedEvent(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3189,6 +5352,40 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
               'ritual_ZN29QWindowSystemInterfacePrivate27SafeAreaMarginsCha'
               'ngedEventC1EP7QWindow',
               self._addressOf(w),
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.SafeAreaMarginsChangedEvent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent::
+      SafeAreaMarginsChangedEvent(const
+      QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent &other)',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-safeareamarginschangedevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.SafeAreaMarginsChangedEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent, which
+        stays Python's own.
+      """
+      #  QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent::
+      #      SafeAreaMarginsChangedEvent(const
+      #      QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent
+      #      &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.SafeAreaMarginsChangedEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate27SafeAreaMarginsCha'
+              'ngedEventC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3226,7 +5423,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QWindowSystemInterfacePrivate::ScreenGeometryEvent
-    yet. It can be made from Python, in 1 way; see '__init__'.
+    yet. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QWindowSystemInterfacePrivate::ScreenGeometryEvent that
+    Python can read are attributes, 2 in all: 'geometry',
+    'availableGeometry'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -3283,6 +5483,15 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QWindowSystemInterfacePrivate::ScreenGeometryEvent, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    geometry = Field()
+    availableGeometry = Field()
 
     #  Virtual Variables
 
@@ -3290,9 +5499,84 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @geometry.GET
+    def _getGeometry(self) -> QRect:
+      """
+      Reads Qt's data member 'QRect
+      QWindowSystemInterfacePrivate::ScreenGeometryEvent::geometry' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QWindowSystemInterfacePrivate::ScreenGeometryEvent. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member QRect
+      #      QWindowSystemInterfacePrivate::ScreenGeometryEvent::geometry
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate19ScreenGeometryEvent8'
+          'geometry',
+      )
+      from ..QtCore import QRect
+      return QRect._cuteInside(address, self)
+
+    @availableGeometry.GET
+    def _getAvailableGeometry(self) -> QRect:
+      """
+      Reads Qt's data member 'QRect
+      QWindowSystemInterfacePrivate::ScreenGeometryEvent::availableGeometry'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this
+      QWindowSystemInterfacePrivate::ScreenGeometryEvent. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QRect
+      #      QWindowSystemInterfacePrivate::ScreenGeometryEvent::
+      #      availableGeometry
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate19ScreenGeometryEvent1'
+          '7availableGeometry',
+      )
+      from ..QtCore import QRect
+      return QRect._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @geometry.SET
+    def _setGeometry(self, value: QRect) -> None:
+      """
+      Writes Qt's data member 'QRect
+      QWindowSystemInterfacePrivate::ScreenGeometryEvent::geometry'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QRect
+      if not isinstance(value, QRect):
+        raise TypeException('geometry', value, QRect)
+      #  writes the data member QRect
+      #      QWindowSystemInterfacePrivate::ScreenGeometryEvent::geometry
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate19ScreenGeometryEvent8'
+          'geometry',
+          self._valueOf(value),
+      )
+
+    @availableGeometry.SET
+    def _setAvailableGeometry(self, value: QRect) -> None:
+      """
+      Writes Qt's data member 'QRect
+      QWindowSystemInterfacePrivate::ScreenGeometryEvent::availableGeometry'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QRect
+      if not isinstance(value, QRect):
+        raise TypeException('availableGeometry', value, QRect)
+      #  writes the data member QRect
+      #      QWindowSystemInterfacePrivate::ScreenGeometryEvent::
+      #      availableGeometry
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate19ScreenGeometryEvent1'
+          '7availableGeometry',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3301,6 +5585,19 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ScreenGeometryEvent:
+      """
+      Gives a new QWindowSystemInterfacePrivate::ScreenGeometryEvent made by
+      Qt's copy constructor: a C++
+      QWindowSystemInterfacePrivate::ScreenGeometryEvent of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.ScreenGeometryEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> ScreenGeometryEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::ScreenGeometryEvent whole."""
+      return QWindowSystemInterfacePrivate.ScreenGeometryEvent(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3342,6 +5639,39 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
               self._addressOf(s), self._valueOf(g), self._valueOf(ag),
           ))
 
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.ScreenGeometryEvent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::ScreenGeometryEvent::
+      ScreenGeometryEvent(const
+      QWindowSystemInterfacePrivate::ScreenGeometryEvent &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-screengeometryevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.ScreenGeometryEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::ScreenGeometryEvent, which stays
+        Python's own.
+      """
+      #  QWindowSystemInterfacePrivate::ScreenGeometryEvent::
+      #      ScreenGeometryEvent(const
+      #      QWindowSystemInterfacePrivate::ScreenGeometryEvent &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.ScreenGeometryEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate19ScreenGeometryEven'
+              'tC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3380,7 +5710,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
 
     No function of Qt's
     QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent yet. It can
-    be made from Python, in 1 way; see '__init__'.
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent that Python
+    can read are attributes, 2 in all: 'dpiX', 'dpiY'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -3438,6 +5771,15 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    dpiX = Field()
+    dpiY = Field()
 
     #  Virtual Variables
 
@@ -3445,9 +5787,73 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @dpiX.GET
+    def _getDpiX(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent::dpiX'.
+      """
+      #  reads the data member qreal
+      #      QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent::
+      #      dpiX
+      return self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate29ScreenLogicalDotsPer'
+          'InchEvent4dpiX',
+      )
+
+    @dpiY.GET
+    def _getDpiY(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent::dpiY'.
+      """
+      #  reads the data member qreal
+      #      QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent::
+      #      dpiY
+      return self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate29ScreenLogicalDotsPer'
+          'InchEvent4dpiY',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @dpiX.SET
+    def _setDpiX(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent::dpiX'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('dpiX', value, int, float)
+      #  writes the data member qreal
+      #      QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent::
+      #      dpiX
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate29ScreenLogicalDotsPer'
+          'InchEvent4dpiX',
+          value,
+      )
+
+    @dpiY.SET
+    def _setDpiY(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent::dpiY'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('dpiY', value, int, float)
+      #  writes the data member qreal
+      #      QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent::
+      #      dpiY
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate29ScreenLogicalDotsPer'
+          'InchEvent4dpiY',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3456,6 +5862,20 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ScreenLogicalDotsPerInchEvent:
+      """
+      Gives a new
+      QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent made by
+      Qt's copy constructor: a C++
+      QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent of its
+      own, which Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.ScreenLogicalDotsPerInchEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> ScreenLogicalDotsPerInchEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent whole."""
+      return QWindowSystemInterfacePrivate.ScreenLogicalDotsPerInchEvent(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3495,6 +5915,40 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
               self._addressOf(s), dx, dy,
           ))
 
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.ScreenLogicalDotsPerInchEvent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent::
+      ScreenLogicalDotsPerInchEvent(const
+      QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent &other)',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-screenlogicaldotsperinchevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.ScreenLogicalDotsPerInchEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent, which
+        stays Python's own.
+      """
+      #  QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent::
+      #      ScreenLogicalDotsPerInchEvent(const
+      #      QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent
+      #      &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.ScreenLogicalDotsPerInchEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate29ScreenLogicalDotsP'
+              'erInchEventC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3532,7 +5986,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QWindowSystemInterfacePrivate::ScreenOrientationEvent
-    yet. It can be made from Python, in 1 way; see '__init__'.
+    yet. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QWindowSystemInterfacePrivate::ScreenOrientationEvent
+    that Python can read are attributes, 1 in all: 'orientation'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -3589,6 +6046,14 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QWindowSystemInterfacePrivate::ScreenOrientationEvent, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    orientation = Field()
 
     #  Virtual Variables
 
@@ -3596,9 +6061,41 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @orientation.GET
+    def _getOrientation(self) -> Qt.ScreenOrientation:
+      """
+      Reads Qt's data member 'Qt::ScreenOrientation
+      QWindowSystemInterfacePrivate::ScreenOrientationEvent::orientation'.
+      """
+      #  reads the data member Qt::ScreenOrientation
+      #      QWindowSystemInterfacePrivate::ScreenOrientationEvent::
+      #      orientation
+      return Qt.ScreenOrientation(self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate22ScreenOrientationEve'
+          'nt11orientation',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @orientation.SET
+    def _setOrientation(self, value: Qt.ScreenOrientation) -> None:
+      """
+      Writes Qt's data member 'Qt::ScreenOrientation
+      QWindowSystemInterfacePrivate::ScreenOrientationEvent::orientation'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.ScreenOrientation):
+        raise TypeException('orientation', value, Qt.ScreenOrientation)
+      #  writes the data member Qt::ScreenOrientation
+      #      QWindowSystemInterfacePrivate::ScreenOrientationEvent::
+      #      orientation
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate22ScreenOrientationEve'
+          'nt11orientation',
+          value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3607,6 +6104,19 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ScreenOrientationEvent:
+      """
+      Gives a new QWindowSystemInterfacePrivate::ScreenOrientationEvent made
+      by Qt's copy constructor: a C++
+      QWindowSystemInterfacePrivate::ScreenOrientationEvent of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.ScreenOrientationEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> ScreenOrientationEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::ScreenOrientationEvent whole."""
+      return QWindowSystemInterfacePrivate.ScreenOrientationEvent(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3647,6 +6157,39 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
               self._addressOf(s), o.value,
           ))
 
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.ScreenOrientationEvent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::ScreenOrientationEvent::
+      ScreenOrientationEvent(const
+      QWindowSystemInterfacePrivate::ScreenOrientationEvent &other)', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-screenorientationevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.ScreenOrientationEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::ScreenOrientationEvent, which stays
+        Python's own.
+      """
+      #  QWindowSystemInterfacePrivate::ScreenOrientationEvent::
+      #      ScreenOrientationEvent(const
+      #      QWindowSystemInterfacePrivate::ScreenOrientationEvent &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.ScreenOrientationEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate22ScreenOrientationE'
+              'ventC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3684,7 +6227,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QWindowSystemInterfacePrivate::ScreenRefreshRateEvent
-    yet. It can be made from Python, in 1 way; see '__init__'.
+    yet. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QWindowSystemInterfacePrivate::ScreenRefreshRateEvent
+    that Python can read are attributes, 1 in all: 'rate'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -3741,6 +6287,14 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QWindowSystemInterfacePrivate::ScreenRefreshRateEvent, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    rate = Field()
 
     #  Virtual Variables
 
@@ -3748,9 +6302,39 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @rate.GET
+    def _getRate(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QWindowSystemInterfacePrivate::ScreenRefreshRateEvent::rate'.
+      """
+      #  reads the data member qreal
+      #      QWindowSystemInterfacePrivate::ScreenRefreshRateEvent::rate
+      return self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate22ScreenRefreshRateEve'
+          'nt4rate',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @rate.SET
+    def _setRate(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QWindowSystemInterfacePrivate::ScreenRefreshRateEvent::rate'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('rate', value, int, float)
+      #  writes the data member qreal
+      #      QWindowSystemInterfacePrivate::ScreenRefreshRateEvent::rate
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate22ScreenRefreshRateEve'
+          'nt4rate',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3759,6 +6343,19 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ScreenRefreshRateEvent:
+      """
+      Gives a new QWindowSystemInterfacePrivate::ScreenRefreshRateEvent made
+      by Qt's copy constructor: a C++
+      QWindowSystemInterfacePrivate::ScreenRefreshRateEvent of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.ScreenRefreshRateEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> ScreenRefreshRateEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::ScreenRefreshRateEvent whole."""
+      return QWindowSystemInterfacePrivate.ScreenRefreshRateEvent(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3793,6 +6390,39 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
               'ritual_ZN29QWindowSystemInterfacePrivate22ScreenRefreshRateE'
               'ventC1EP7QScreend',
               self._addressOf(s), r,
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.ScreenRefreshRateEvent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::ScreenRefreshRateEvent::
+      ScreenRefreshRateEvent(const
+      QWindowSystemInterfacePrivate::ScreenRefreshRateEvent &other)', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-screenrefreshrateevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.ScreenRefreshRateEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::ScreenRefreshRateEvent, which stays
+        Python's own.
+      """
+      #  QWindowSystemInterfacePrivate::ScreenRefreshRateEvent::
+      #      ScreenRefreshRateEvent(const
+      #      QWindowSystemInterfacePrivate::ScreenRefreshRateEvent &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.ScreenRefreshRateEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate22ScreenRefreshRateE'
+              'ventC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3833,7 +6463,7 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
 
     No function of Qt's
     QWindowSystemInterfacePrivate::TabletEnterProximityEvent yet. It can be
-    made from Python, in 1 way; see '__init__'.
+    made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -3910,6 +6540,19 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> TabletEnterProximityEvent:
+      """
+      Gives a new QWindowSystemInterfacePrivate::TabletEnterProximityEvent
+      made by Qt's copy constructor: a C++
+      QWindowSystemInterfacePrivate::TabletEnterProximityEvent of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.TabletEnterProximityEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> TabletEnterProximityEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::TabletEnterProximityEvent whole."""
+      return QWindowSystemInterfacePrivate.TabletEnterProximityEvent(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4015,6 +6658,39 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
               b.value, xTilt, yTilt, tpressure, rotation, z, mods.value,
           ))
 
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.TabletEnterProximityEvent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::TabletEnterProximityEvent::
+      TabletEnterProximityEvent(const
+      QWindowSystemInterfacePrivate::TabletEnterProximityEvent &other)',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-tabletenterproximityevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.TabletEnterProximityEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::TabletEnterProximityEvent, which stays
+        Python's own.
+      """
+      #  QWindowSystemInterfacePrivate::TabletEnterProximityEvent::
+      #      TabletEnterProximityEvent(const
+      #      QWindowSystemInterfacePrivate::TabletEnterProximityEvent &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.TabletEnterProximityEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate25TabletEnterProximi'
+              'tyEventC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4051,8 +6727,12 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QWindowSystemInterfacePrivate::TabletEvent that
     has a ritual and that Python can call so far, 1 name in all:
-    'setPlatformSynthesizesMouse'. It can be made from Python, in 1 way; see
-    '__init__'.
+    'setPlatformSynthesizesMouse'. It can be made from Python, in 2 ways; see
+    '__init__'. The data members of Qt's
+    QWindowSystemInterfacePrivate::TabletEvent that Python can read are
+    attributes, 9 in all: 'buttons', 'local', 'global_', 'pressure', 'xTilt',
+    'yTilt', 'tangentialPressure', 'rotation', 'z'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -4065,7 +6745,7 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     What has no ritual
     ------------------
 
-    1 of the 4 functions Qt declares: 1 cannot be called and cannot be called
+    1 of the 5 functions Qt declares: 1 cannot be called and cannot be called
     through the meta-object and cannot be copied.
 
     What to expect
@@ -4142,6 +6822,21 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QWindowSystemInterfacePrivate::TabletEvent,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    buttons = Field()
+    local = Field()
+    global_ = Field()
+    pressure = Field()
+    xTilt = Field()
+    yTilt = Field()
+    tangentialPressure = Field()
+    rotation = Field()
+    z = Field()
 
     #  Virtual Variables
 
@@ -4149,9 +6844,274 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @buttons.GET
+    def _getButtons(self) -> Qt.MouseButtons:
+      """
+      Reads Qt's data member 'Qt::MouseButtons
+      QWindowSystemInterfacePrivate::TabletEvent::buttons'.
+      """
+      #  reads the data member Qt::MouseButtons
+      #      QWindowSystemInterfacePrivate::TabletEvent::buttons
+      return Qt.MouseButtons(self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate11TabletEvent7buttons',
+      ))
+
+    @local.GET
+    def _getLocal(self) -> QPointF:
+      """
+      Reads Qt's data member 'QPointF
+      QWindowSystemInterfacePrivate::TabletEvent::local' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QWindowSystemInterfacePrivate::TabletEvent. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QPointF
+      #      QWindowSystemInterfacePrivate::TabletEvent::local
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate11TabletEvent5local',
+      )
+      from ..QtCore import QPointF
+      return QPointF._cuteInside(address, self)
+
+    @global_.GET
+    def _getGlobal_(self) -> QPointF:
+      """
+      Reads Qt's data member 'QPointF
+      QWindowSystemInterfacePrivate::TabletEvent::global' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QWindowSystemInterfacePrivate::TabletEvent. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QPointF
+      #      QWindowSystemInterfacePrivate::TabletEvent::global
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate11TabletEvent6global',
+      )
+      from ..QtCore import QPointF
+      return QPointF._cuteInside(address, self)
+
+    @pressure.GET
+    def _getPressure(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QWindowSystemInterfacePrivate::TabletEvent::pressure'.
+      """
+      #  reads the data member qreal
+      #      QWindowSystemInterfacePrivate::TabletEvent::pressure
+      return self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate11TabletEvent8pressure',
+      )
+
+    @xTilt.GET
+    def _getXTilt(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QWindowSystemInterfacePrivate::TabletEvent::xTilt'.
+      """
+      #  reads the data member qreal
+      #      QWindowSystemInterfacePrivate::TabletEvent::xTilt
+      return self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate11TabletEvent5xTilt',
+      )
+
+    @yTilt.GET
+    def _getYTilt(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QWindowSystemInterfacePrivate::TabletEvent::yTilt'.
+      """
+      #  reads the data member qreal
+      #      QWindowSystemInterfacePrivate::TabletEvent::yTilt
+      return self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate11TabletEvent5yTilt',
+      )
+
+    @tangentialPressure.GET
+    def _getTangentialPressure(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QWindowSystemInterfacePrivate::TabletEvent::tangentialPressure'.
+      """
+      #  reads the data member qreal
+      #      QWindowSystemInterfacePrivate::TabletEvent::tangentialPressure
+      return self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate11TabletEvent18tangent'
+          'ialPressure',
+      )
+
+    @rotation.GET
+    def _getRotation(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QWindowSystemInterfacePrivate::TabletEvent::rotation'.
+      """
+      #  reads the data member qreal
+      #      QWindowSystemInterfacePrivate::TabletEvent::rotation
+      return self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate11TabletEvent8rotation',
+      )
+
+    @z.GET
+    def _getZ(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QWindowSystemInterfacePrivate::TabletEvent::z'.
+      """
+      #  reads the data member qreal
+      #      QWindowSystemInterfacePrivate::TabletEvent::z
+      return self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate11TabletEvent1z',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @buttons.SET
+    def _setButtons(self, value: Qt.MouseButtons) -> None:
+      """
+      Writes Qt's data member 'Qt::MouseButtons
+      QWindowSystemInterfacePrivate::TabletEvent::buttons'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.MouseButtons):
+        raise TypeException('buttons', value, Qt.MouseButtons)
+      #  writes the data member Qt::MouseButtons
+      #      QWindowSystemInterfacePrivate::TabletEvent::buttons
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate11TabletEvent7buttons',
+          value.value,
+      )
+
+    @local.SET
+    def _setLocal(self, value: QPointF) -> None:
+      """
+      Writes Qt's data member 'QPointF
+      QWindowSystemInterfacePrivate::TabletEvent::local'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPointF
+      if not isinstance(value, QPointF):
+        raise TypeException('local', value, QPointF)
+      #  writes the data member QPointF
+      #      QWindowSystemInterfacePrivate::TabletEvent::local
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate11TabletEvent5local',
+          self._valueOf(value, 'QPointF'),
+      )
+
+    @global_.SET
+    def _setGlobal_(self, value: QPointF) -> None:
+      """
+      Writes Qt's data member 'QPointF
+      QWindowSystemInterfacePrivate::TabletEvent::global'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPointF
+      if not isinstance(value, QPointF):
+        raise TypeException('global_', value, QPointF)
+      #  writes the data member QPointF
+      #      QWindowSystemInterfacePrivate::TabletEvent::global
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate11TabletEvent6global',
+          self._valueOf(value, 'QPointF'),
+      )
+
+    @pressure.SET
+    def _setPressure(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QWindowSystemInterfacePrivate::TabletEvent::pressure'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('pressure', value, int, float)
+      #  writes the data member qreal
+      #      QWindowSystemInterfacePrivate::TabletEvent::pressure
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate11TabletEvent8pressure',
+          value,
+      )
+
+    @xTilt.SET
+    def _setXTilt(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QWindowSystemInterfacePrivate::TabletEvent::xTilt'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('xTilt', value, int, float)
+      #  writes the data member qreal
+      #      QWindowSystemInterfacePrivate::TabletEvent::xTilt
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate11TabletEvent5xTilt',
+          value,
+      )
+
+    @yTilt.SET
+    def _setYTilt(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QWindowSystemInterfacePrivate::TabletEvent::yTilt'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('yTilt', value, int, float)
+      #  writes the data member qreal
+      #      QWindowSystemInterfacePrivate::TabletEvent::yTilt
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate11TabletEvent5yTilt',
+          value,
+      )
+
+    @tangentialPressure.SET
+    def _setTangentialPressure(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QWindowSystemInterfacePrivate::TabletEvent::tangentialPressure'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('tangentialPressure', value, int, float)
+      #  writes the data member qreal
+      #      QWindowSystemInterfacePrivate::TabletEvent::tangentialPressure
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate11TabletEvent18tangent'
+          'ialPressure',
+          value,
+      )
+
+    @rotation.SET
+    def _setRotation(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QWindowSystemInterfacePrivate::TabletEvent::rotation'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('rotation', value, int, float)
+      #  writes the data member qreal
+      #      QWindowSystemInterfacePrivate::TabletEvent::rotation
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate11TabletEvent8rotation',
+          value,
+      )
+
+    @z.SET
+    def _setZ(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QWindowSystemInterfacePrivate::TabletEvent::z'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('z', value, int, float)
+      #  writes the data member qreal
+      #      QWindowSystemInterfacePrivate::TabletEvent::z
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate11TabletEvent1z', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4160,6 +7120,18 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> TabletEvent:
+      """
+      Gives a new QWindowSystemInterfacePrivate::TabletEvent made by Qt's
+      copy constructor: a C++ QWindowSystemInterfacePrivate::TabletEvent of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.TabletEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> TabletEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::TabletEvent whole."""
+      return QWindowSystemInterfacePrivate.TabletEvent(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4270,6 +7242,36 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
               mods.value,
           ))
 
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.TabletEvent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::TabletEvent::TabletEvent(const
+      QWindowSystemInterfacePrivate::TabletEvent &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-tabletevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.TabletEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::TabletEvent, which stays Python's own.
+      """
+      #  QWindowSystemInterfacePrivate::TabletEvent::TabletEvent(const
+      #      QWindowSystemInterfacePrivate::TabletEvent &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.TabletEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate11TabletEventC1ERKS0'
+              '_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4339,7 +7341,7 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
 
     No function of Qt's
     QWindowSystemInterfacePrivate::TabletLeaveProximityEvent yet. It can be
-    made from Python, in 1 way; see '__init__'.
+    made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -4416,6 +7418,19 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> TabletLeaveProximityEvent:
+      """
+      Gives a new QWindowSystemInterfacePrivate::TabletLeaveProximityEvent
+      made by Qt's copy constructor: a C++
+      QWindowSystemInterfacePrivate::TabletLeaveProximityEvent of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.TabletLeaveProximityEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> TabletLeaveProximityEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::TabletLeaveProximityEvent whole."""
+      return QWindowSystemInterfacePrivate.TabletLeaveProximityEvent(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4521,6 +7536,39 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
               b.value, xTilt, yTilt, tpressure, rotation, z, mods.value,
           ))
 
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.TabletLeaveProximityEvent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::TabletLeaveProximityEvent::
+      TabletLeaveProximityEvent(const
+      QWindowSystemInterfacePrivate::TabletLeaveProximityEvent &other)',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-tabletleaveproximityevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.TabletLeaveProximityEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::TabletLeaveProximityEvent, which stays
+        Python's own.
+      """
+      #  QWindowSystemInterfacePrivate::TabletLeaveProximityEvent::
+      #      TabletLeaveProximityEvent(const
+      #      QWindowSystemInterfacePrivate::TabletLeaveProximityEvent &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.TabletLeaveProximityEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate25TabletLeaveProximi'
+              'tyEventC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4556,7 +7604,7 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QWindowSystemInterfacePrivate::ThemeChangeEvent yet.
-    It can be made from Python, in 1 way; see '__init__'.
+    It can be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -4626,6 +7674,19 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ThemeChangeEvent:
+      """
+      Gives a new QWindowSystemInterfacePrivate::ThemeChangeEvent made by
+      Qt's copy constructor: a C++
+      QWindowSystemInterfacePrivate::ThemeChangeEvent of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.ThemeChangeEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> ThemeChangeEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::ThemeChangeEvent whole."""
+      return QWindowSystemInterfacePrivate.ThemeChangeEvent(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4645,6 +7706,38 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
           QWindowSystemInterfacePrivate.ThemeChangeEvent, lambda: Rituals.call(
               'ritual_ZN29QWindowSystemInterfacePrivate16ThemeChangeEventC1'
               'Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.ThemeChangeEvent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::ThemeChangeEvent::ThemeChangeEvent(
+      const QWindowSystemInterfacePrivate::ThemeChangeEvent &other)', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-themechangeevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.ThemeChangeEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::ThemeChangeEvent, which stays Python's
+        own.
+      """
+      #  QWindowSystemInterfacePrivate::ThemeChangeEvent::
+      #      ThemeChangeEvent(const
+      #      QWindowSystemInterfacePrivate::ThemeChangeEvent &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.ThemeChangeEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate16ThemeChangeEventC1'
+              'ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4682,7 +7775,9 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QWindowSystemInterfacePrivate::TouchEvent yet. It can
-    be made from Python, in 1 way; see '__init__'.
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QWindowSystemInterfacePrivate::TouchEvent that Python can read are
+    attributes, 2 in all: 'points', 'touchType'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -4739,6 +7834,14 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QWindowSystemInterfacePrivate::TouchEvent,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    points = Field()
+    touchType = Field()
 
     #  Virtual Variables
 
@@ -4746,9 +7849,73 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @points.GET
+    def _getPoints(self) -> QList[QEventPoint]:
+      """
+      Reads Qt's data member 'QList<QEventPoint>
+      QWindowSystemInterfacePrivate::TouchEvent::points' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QWindowSystemInterfacePrivate::TouchEvent. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QList<QEventPoint>
+      #      QWindowSystemInterfacePrivate::TouchEvent::points
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate10TouchEvent6points',
+      )
+      from . import QEventPoint
+      return QList[QEventPoint]._cuteInside(address, self)
+
+    @touchType.GET
+    def _getTouchType(self) -> QEvent.Type:
+      """
+      Reads Qt's data member 'QEvent::Type
+      QWindowSystemInterfacePrivate::TouchEvent::touchType'.
+      """
+      #  reads the data member QEvent::Type
+      #      QWindowSystemInterfacePrivate::TouchEvent::touchType
+      return QEvent.Type(self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate10TouchEvent9touchType',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @points.SET
+    def _setPoints(self, value: QList[QEventPoint]) -> None:
+      """
+      Writes Qt's data member 'QList<QEventPoint>
+      QWindowSystemInterfacePrivate::TouchEvent::points'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from . import QEventPoint
+      if isinstance(value, (list, tuple)):
+        value = QList[QEventPoint](value)
+      if not isinstance(value, QList[QEventPoint]):
+        raise TypeException('points', value, QList[QEventPoint])
+      #  writes the data member QList<QEventPoint>
+      #      QWindowSystemInterfacePrivate::TouchEvent::points
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate10TouchEvent6points',
+          self._valueOf(value),
+      )
+
+    @touchType.SET
+    def _setTouchType(self, value: QEvent.Type) -> None:
+      """
+      Writes Qt's data member 'QEvent::Type
+      QWindowSystemInterfacePrivate::TouchEvent::touchType'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QEvent.Type):
+        raise TypeException('touchType', value, QEvent.Type)
+      #  writes the data member QEvent::Type
+      #      QWindowSystemInterfacePrivate::TouchEvent::touchType
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate10TouchEvent9touchType',
+          value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4757,6 +7924,18 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> TouchEvent:
+      """
+      Gives a new QWindowSystemInterfacePrivate::TouchEvent made by Qt's copy
+      constructor: a C++ QWindowSystemInterfacePrivate::TouchEvent of its
+      own, which Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.TouchEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> TouchEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::TouchEvent whole."""
+      return QWindowSystemInterfacePrivate.TouchEvent(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4834,6 +8013,35 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
               self._valueOf(p), mods.value,
           ))
 
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.TouchEvent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::TouchEvent::TouchEvent(const
+      QWindowSystemInterfacePrivate::TouchEvent &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-touchevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.TouchEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::TouchEvent, which stays Python's own.
+      """
+      #  QWindowSystemInterfacePrivate::TouchEvent::TouchEvent(const
+      #      QWindowSystemInterfacePrivate::TouchEvent &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.TouchEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate10TouchEventC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4868,9 +8076,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QWindowSystemInterfacePrivate::UserEvent yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QWindowSystemInterfacePrivate::UserEvent yet. It can
+    be made from Python, in 1 way; see '__init__'. The data members of Qt's
+    QWindowSystemInterfacePrivate::UserEvent that Python can read are
+    attributes, 1 in all: 'timestamp'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -4897,9 +8106,6 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     - A function giving a QWindowSystemInterfacePrivate::UserEvent back gives
       a copy the ritual made for Python, in a new cute
       QWindowSystemInterfacePrivate::UserEvent.
-    - Each name of Qt's QWindowSystemInterfacePrivate::UserEvent that has no
-      cute function yet, '__init__', holds a function that raises
-      'NotImplementedError', and its docstring says why.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4926,6 +8132,13 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QWindowSystemInterfacePrivate::UserEvent,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    timestamp = Field()
 
     #  Virtual Variables
 
@@ -4933,9 +8146,37 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @timestamp.GET
+    def _getTimestamp(self) -> int:
+      """
+      Reads Qt's data member 'unsigned long
+      QWindowSystemInterfacePrivate::UserEvent::timestamp'.
+      """
+      #  reads the data member unsigned long
+      #      QWindowSystemInterfacePrivate::UserEvent::timestamp
+      return self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate9UserEvent9timestamp',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @timestamp.SET
+    def _setTimestamp(self, value: int) -> None:
+      """
+      Writes Qt's data member 'unsigned long
+      QWindowSystemInterfacePrivate::UserEvent::timestamp'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('timestamp', value, int)
+      #  writes the data member unsigned long
+      #      QWindowSystemInterfacePrivate::UserEvent::timestamp
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate9UserEvent9timestamp',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4945,25 +8186,50 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> UserEvent:
+      """
+      Gives a new QWindowSystemInterfacePrivate::UserEvent made by Qt's copy
+      constructor: a C++ QWindowSystemInterfacePrivate::UserEvent of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.UserEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> UserEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::UserEvent whole."""
+      return QWindowSystemInterfacePrivate.UserEvent(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def __init__(*__, **_) -> Never:
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.UserEvent,
+    ) -> None:
       """
-      Qt's 'QWindowSystemInterfacePrivate::UserEvent::UserEvent(QWindow *w,
-      ulong time, EventType t)': names the enum
-      'QWindowSystemInterfacePrivate::EventType', whose class cannot be named
-      here.
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::UserEvent::UserEvent(const
+      QWindowSystemInterfacePrivate::UserEvent &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-userevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.UserEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::UserEvent, which stays Python's own.
       """
-      raise NotImplementedError(
-          "'QWindowSystemInterfacePrivate.UserEvent.__init__' has no cute "
-          "function yet. Qt's "
-          "'QWindowSystemInterfacePrivate::UserEvent::UserEvent(QWindow *w, "
-          "ulong time, EventType t)': names the enum "
-          "'QWindowSystemInterfacePrivate::EventType', whose class cannot "
-          "be named here.")
+      #  QWindowSystemInterfacePrivate::UserEvent::UserEvent(const
+      #      QWindowSystemInterfacePrivate::UserEvent &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.UserEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate9UserEventC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5000,7 +8266,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QWindowSystemInterfacePrivate::WheelEvent yet. It can
-    be made from Python, in 1 way; see '__init__'.
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QWindowSystemInterfacePrivate::WheelEvent that Python can read are
+    attributes, 9 in all: 'pixelDelta', 'angleDelta', 'qt4Delta',
+    'qt4Orientation', 'localPos', 'globalPos', 'phase', 'source', 'inverted';
+    see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -5058,6 +8328,21 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QWindowSystemInterfacePrivate::WheelEvent,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    pixelDelta = Field()
+    angleDelta = Field()
+    qt4Delta = Field()
+    qt4Orientation = Field()
+    localPos = Field()
+    globalPos = Field()
+    phase = Field()
+    source = Field()
+    inverted = Field()
 
     #  Virtual Variables
 
@@ -5065,9 +8350,291 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @pixelDelta.GET
+    def _getPixelDelta(self) -> QPoint:
+      """
+      Reads Qt's data member 'QPoint
+      QWindowSystemInterfacePrivate::WheelEvent::pixelDelta' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QWindowSystemInterfacePrivate::WheelEvent. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QPoint
+      #      QWindowSystemInterfacePrivate::WheelEvent::pixelDelta
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate10WheelEvent10pixelDel'
+          'ta',
+      )
+      from ..QtCore import QPoint
+      return QPoint._cuteInside(address, self)
+
+    @angleDelta.GET
+    def _getAngleDelta(self) -> QPoint:
+      """
+      Reads Qt's data member 'QPoint
+      QWindowSystemInterfacePrivate::WheelEvent::angleDelta' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QWindowSystemInterfacePrivate::WheelEvent. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QPoint
+      #      QWindowSystemInterfacePrivate::WheelEvent::angleDelta
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate10WheelEvent10angleDel'
+          'ta',
+      )
+      from ..QtCore import QPoint
+      return QPoint._cuteInside(address, self)
+
+    @qt4Delta.GET
+    def _getQt4Delta(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QWindowSystemInterfacePrivate::WheelEvent::qt4Delta'.
+      """
+      #  reads the data member int
+      #      QWindowSystemInterfacePrivate::WheelEvent::qt4Delta
+      return self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate10WheelEvent8qt4Delta',
+      )
+
+    @qt4Orientation.GET
+    def _getQt4Orientation(self) -> Qt.Orientation:
+      """
+      Reads Qt's data member 'Qt::Orientation
+      QWindowSystemInterfacePrivate::WheelEvent::qt4Orientation'.
+      """
+      #  reads the data member Qt::Orientation
+      #      QWindowSystemInterfacePrivate::WheelEvent::qt4Orientation
+      return Qt.Orientation(self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate10WheelEvent14qt4Orien'
+          'tation',
+      ))
+
+    @localPos.GET
+    def _getLocalPos(self) -> QPointF:
+      """
+      Reads Qt's data member 'QPointF
+      QWindowSystemInterfacePrivate::WheelEvent::localPos' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QWindowSystemInterfacePrivate::WheelEvent. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QPointF
+      #      QWindowSystemInterfacePrivate::WheelEvent::localPos
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate10WheelEvent8localPos',
+      )
+      from ..QtCore import QPointF
+      return QPointF._cuteInside(address, self)
+
+    @globalPos.GET
+    def _getGlobalPos(self) -> QPointF:
+      """
+      Reads Qt's data member 'QPointF
+      QWindowSystemInterfacePrivate::WheelEvent::globalPos' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QWindowSystemInterfacePrivate::WheelEvent. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QPointF
+      #      QWindowSystemInterfacePrivate::WheelEvent::globalPos
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate10WheelEvent9globalPos',
+      )
+      from ..QtCore import QPointF
+      return QPointF._cuteInside(address, self)
+
+    @phase.GET
+    def _getPhase(self) -> Qt.ScrollPhase:
+      """
+      Reads Qt's data member 'Qt::ScrollPhase
+      QWindowSystemInterfacePrivate::WheelEvent::phase'.
+      """
+      #  reads the data member Qt::ScrollPhase
+      #      QWindowSystemInterfacePrivate::WheelEvent::phase
+      return Qt.ScrollPhase(self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate10WheelEvent5phase',
+      ))
+
+    @source.GET
+    def _getSource(self) -> Qt.MouseEventSource:
+      """
+      Reads Qt's data member 'Qt::MouseEventSource
+      QWindowSystemInterfacePrivate::WheelEvent::source'.
+      """
+      #  reads the data member Qt::MouseEventSource
+      #      QWindowSystemInterfacePrivate::WheelEvent::source
+      return Qt.MouseEventSource(self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate10WheelEvent6source',
+      ))
+
+    @inverted.GET
+    def _getInverted(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QWindowSystemInterfacePrivate::WheelEvent::inverted'.
+      """
+      #  reads the data member bool
+      #      QWindowSystemInterfacePrivate::WheelEvent::inverted
+      return self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate10WheelEvent8inverted',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @pixelDelta.SET
+    def _setPixelDelta(self, value: QPoint) -> None:
+      """
+      Writes Qt's data member 'QPoint
+      QWindowSystemInterfacePrivate::WheelEvent::pixelDelta'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPoint
+      if not isinstance(value, QPoint):
+        raise TypeException('pixelDelta', value, QPoint)
+      #  writes the data member QPoint
+      #      QWindowSystemInterfacePrivate::WheelEvent::pixelDelta
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate10WheelEvent10pixelDel'
+          'ta',
+          self._valueOf(value),
+      )
+
+    @angleDelta.SET
+    def _setAngleDelta(self, value: QPoint) -> None:
+      """
+      Writes Qt's data member 'QPoint
+      QWindowSystemInterfacePrivate::WheelEvent::angleDelta'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPoint
+      if not isinstance(value, QPoint):
+        raise TypeException('angleDelta', value, QPoint)
+      #  writes the data member QPoint
+      #      QWindowSystemInterfacePrivate::WheelEvent::angleDelta
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate10WheelEvent10angleDel'
+          'ta',
+          self._valueOf(value),
+      )
+
+    @qt4Delta.SET
+    def _setQt4Delta(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QWindowSystemInterfacePrivate::WheelEvent::qt4Delta'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('qt4Delta', value, int)
+      #  writes the data member int
+      #      QWindowSystemInterfacePrivate::WheelEvent::qt4Delta
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate10WheelEvent8qt4Delta',
+          value,
+      )
+
+    @qt4Orientation.SET
+    def _setQt4Orientation(self, value: Qt.Orientation) -> None:
+      """
+      Writes Qt's data member 'Qt::Orientation
+      QWindowSystemInterfacePrivate::WheelEvent::qt4Orientation'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.Orientation):
+        raise TypeException('qt4Orientation', value, Qt.Orientation)
+      #  writes the data member Qt::Orientation
+      #      QWindowSystemInterfacePrivate::WheelEvent::qt4Orientation
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate10WheelEvent14qt4Orien'
+          'tation',
+          value.value,
+      )
+
+    @localPos.SET
+    def _setLocalPos(self, value: QPointF) -> None:
+      """
+      Writes Qt's data member 'QPointF
+      QWindowSystemInterfacePrivate::WheelEvent::localPos'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPointF
+      if not isinstance(value, QPointF):
+        raise TypeException('localPos', value, QPointF)
+      #  writes the data member QPointF
+      #      QWindowSystemInterfacePrivate::WheelEvent::localPos
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate10WheelEvent8localPos',
+          self._valueOf(value, 'QPointF'),
+      )
+
+    @globalPos.SET
+    def _setGlobalPos(self, value: QPointF) -> None:
+      """
+      Writes Qt's data member 'QPointF
+      QWindowSystemInterfacePrivate::WheelEvent::globalPos'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPointF
+      if not isinstance(value, QPointF):
+        raise TypeException('globalPos', value, QPointF)
+      #  writes the data member QPointF
+      #      QWindowSystemInterfacePrivate::WheelEvent::globalPos
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate10WheelEvent9globalPos',
+          self._valueOf(value, 'QPointF'),
+      )
+
+    @phase.SET
+    def _setPhase(self, value: Qt.ScrollPhase) -> None:
+      """
+      Writes Qt's data member 'Qt::ScrollPhase
+      QWindowSystemInterfacePrivate::WheelEvent::phase'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.ScrollPhase):
+        raise TypeException('phase', value, Qt.ScrollPhase)
+      #  writes the data member Qt::ScrollPhase
+      #      QWindowSystemInterfacePrivate::WheelEvent::phase
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate10WheelEvent5phase',
+          value.value,
+      )
+
+    @source.SET
+    def _setSource(self, value: Qt.MouseEventSource) -> None:
+      """
+      Writes Qt's data member 'Qt::MouseEventSource
+      QWindowSystemInterfacePrivate::WheelEvent::source'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.MouseEventSource):
+        raise TypeException('source', value, Qt.MouseEventSource)
+      #  writes the data member Qt::MouseEventSource
+      #      QWindowSystemInterfacePrivate::WheelEvent::source
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate10WheelEvent6source',
+          value.value,
+      )
+
+    @inverted.SET
+    def _setInverted(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QWindowSystemInterfacePrivate::WheelEvent::inverted'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('inverted', value, bool)
+      #  writes the data member bool
+      #      QWindowSystemInterfacePrivate::WheelEvent::inverted
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate10WheelEvent8inverted',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5076,6 +8643,18 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> WheelEvent:
+      """
+      Gives a new QWindowSystemInterfacePrivate::WheelEvent made by Qt's copy
+      constructor: a C++ QWindowSystemInterfacePrivate::WheelEvent of its
+      own, which Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.WheelEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> WheelEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::WheelEvent whole."""
+      return QWindowSystemInterfacePrivate.WheelEvent(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5233,6 +8812,35 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
               phase.value, src.value, inverted, self._addressOf(device),
           ))
 
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.WheelEvent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::WheelEvent::WheelEvent(const
+      QWindowSystemInterfacePrivate::WheelEvent &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-wheelevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.WheelEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::WheelEvent, which stays Python's own.
+      """
+      #  QWindowSystemInterfacePrivate::WheelEvent::WheelEvent(const
+      #      QWindowSystemInterfacePrivate::WheelEvent &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.WheelEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate10WheelEventC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5272,7 +8880,7 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
 
     No function of Qt's
     QWindowSystemInterfacePrivate::WindowDevicePixelRatioChangedEvent yet. It
-    can be made from Python, in 1 way; see '__init__'.
+    can be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -5363,6 +8971,20 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> WindowDevicePixelRatioChangedEvent:
+      """
+      Gives a new
+      QWindowSystemInterfacePrivate::WindowDevicePixelRatioChangedEvent made
+      by Qt's copy constructor: a C++
+      QWindowSystemInterfacePrivate::WindowDevicePixelRatioChangedEvent of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.WindowDevicePixelRatioChangedEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> WindowDevicePixelRatioChangedEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::WindowDevicePixelRatioChangedEvent whole."""
+      return QWindowSystemInterfacePrivate.WindowDevicePixelRatioChangedEvent(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5393,6 +9015,40 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
               'ritual_ZN29QWindowSystemInterfacePrivate34WindowDevicePixelR'
               'atioChangedEventC1EP7QWindow',
               self._addressOf(w),
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.WindowDevicePixelRatioChangedEvent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::WindowDevicePixelRatioChangedEvent::
+      WindowDevicePixelRatioChangedEvent(const
+      QWindowSystemInterfacePrivate::WindowDevicePixelRatioChangedEvent
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-windowdevicepixelratiochangedevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.WindowDevicePixelRatioChangedEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::WindowDevicePixelRatioChangedEvent,
+        which stays Python's own.
+      """
+      #  QWindowSystemInterfacePrivate::WindowDevicePixelRatioChangedEvent::
+      #      WindowDevicePixelRatioChangedEvent(const
+      #      QWindowSystemInterfacePrivate::
+      #      WindowDevicePixelRatioChangedEvent &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.WindowDevicePixelRatioChangedEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate34WindowDevicePixelR'
+              'atioChangedEventC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5433,7 +9089,7 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
 
     No function of Qt's
     QWindowSystemInterfacePrivate::WindowScreenChangedEvent yet. It can be
-    made from Python, in 1 way; see '__init__'.
+    made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -5510,6 +9166,19 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> WindowScreenChangedEvent:
+      """
+      Gives a new QWindowSystemInterfacePrivate::WindowScreenChangedEvent
+      made by Qt's copy constructor: a C++
+      QWindowSystemInterfacePrivate::WindowScreenChangedEvent of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.WindowScreenChangedEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> WindowScreenChangedEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::WindowScreenChangedEvent whole."""
+      return QWindowSystemInterfacePrivate.WindowScreenChangedEvent(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5546,6 +9215,39 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
               'ritual_ZN29QWindowSystemInterfacePrivate24WindowScreenChange'
               'dEventC1EP7QWindowP7QScreen',
               self._addressOf(w), self._addressOf(s),
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.WindowScreenChangedEvent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::WindowScreenChangedEvent::
+      WindowScreenChangedEvent(const
+      QWindowSystemInterfacePrivate::WindowScreenChangedEvent &other)', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-windowscreenchangedevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.WindowScreenChangedEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::WindowScreenChangedEvent, which stays
+        Python's own.
+      """
+      #  QWindowSystemInterfacePrivate::WindowScreenChangedEvent::
+      #      WindowScreenChangedEvent(const
+      #      QWindowSystemInterfacePrivate::WindowScreenChangedEvent &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.WindowScreenChangedEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate24WindowScreenChange'
+              'dEventC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5586,7 +9288,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
 
     No function of Qt's
     QWindowSystemInterfacePrivate::WindowStateChangedEvent yet. It can be
-    made from Python, in 1 way; see '__init__'.
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QWindowSystemInterfacePrivate::WindowStateChangedEvent that Python can
+    read are attributes, 2 in all: 'newState', 'oldState'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -5643,6 +9348,15 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QWindowSystemInterfacePrivate::WindowStateChangedEvent, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    newState = Field()
+    oldState = Field()
 
     #  Virtual Variables
 
@@ -5650,9 +9364,69 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @newState.GET
+    def _getNewState(self) -> Qt.WindowStates:
+      """
+      Reads Qt's data member 'Qt::WindowStates
+      QWindowSystemInterfacePrivate::WindowStateChangedEvent::newState'.
+      """
+      #  reads the data member Qt::WindowStates
+      #      QWindowSystemInterfacePrivate::WindowStateChangedEvent::newState
+      return Qt.WindowStates(self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate23WindowStateChangedEv'
+          'ent8newState',
+      ))
+
+    @oldState.GET
+    def _getOldState(self) -> Qt.WindowStates:
+      """
+      Reads Qt's data member 'Qt::WindowStates
+      QWindowSystemInterfacePrivate::WindowStateChangedEvent::oldState'.
+      """
+      #  reads the data member Qt::WindowStates
+      #      QWindowSystemInterfacePrivate::WindowStateChangedEvent::oldState
+      return Qt.WindowStates(self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate23WindowStateChangedEv'
+          'ent8oldState',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @newState.SET
+    def _setNewState(self, value: Qt.WindowStates) -> None:
+      """
+      Writes Qt's data member 'Qt::WindowStates
+      QWindowSystemInterfacePrivate::WindowStateChangedEvent::newState'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.WindowStates):
+        raise TypeException('newState', value, Qt.WindowStates)
+      #  writes the data member Qt::WindowStates
+      #      QWindowSystemInterfacePrivate::WindowStateChangedEvent::newState
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate23WindowStateChangedEv'
+          'ent8newState',
+          value.value,
+      )
+
+    @oldState.SET
+    def _setOldState(self, value: Qt.WindowStates) -> None:
+      """
+      Writes Qt's data member 'Qt::WindowStates
+      QWindowSystemInterfacePrivate::WindowStateChangedEvent::oldState'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.WindowStates):
+        raise TypeException('oldState', value, Qt.WindowStates)
+      #  writes the data member Qt::WindowStates
+      #      QWindowSystemInterfacePrivate::WindowStateChangedEvent::oldState
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate23WindowStateChangedEv'
+          'ent8oldState',
+          value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5661,6 +9435,19 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> WindowStateChangedEvent:
+      """
+      Gives a new QWindowSystemInterfacePrivate::WindowStateChangedEvent made
+      by Qt's copy constructor: a C++
+      QWindowSystemInterfacePrivate::WindowStateChangedEvent of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.WindowStateChangedEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> WindowStateChangedEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::WindowStateChangedEvent whole."""
+      return QWindowSystemInterfacePrivate.WindowStateChangedEvent(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5706,6 +9493,39 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
               self._addressOf(_window), _newState.value, _oldState.value,
           ))
 
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.WindowStateChangedEvent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterfacePrivate::WindowStateChangedEvent::
+      WindowStateChangedEvent(const
+      QWindowSystemInterfacePrivate::WindowStateChangedEvent &other)', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-windowstatechangedevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.WindowStateChangedEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::WindowStateChangedEvent, which stays
+        Python's own.
+      """
+      #  QWindowSystemInterfacePrivate::WindowStateChangedEvent::
+      #      WindowStateChangedEvent(const
+      #      QWindowSystemInterfacePrivate::WindowStateChangedEvent &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.WindowStateChangedEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate23WindowStateChanged'
+              'EventC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5742,8 +9562,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QWindowSystemInterfacePrivate::WindowSystemEvent
     that has a ritual and that Python can call so far, 2 names in all:
-    'synthetic', 'nullWindow'. None can be made from Python: one comes out of
-    a function of another class that gives one back.
+    'synthetic', 'nullWindow'. It can be made from Python, in 1 way; see
+    '__init__'. The data members of Qt's
+    QWindowSystemInterfacePrivate::WindowSystemEvent that Python can read are
+    attributes, 2 in all: 'flags', 'eventAccepted'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -5758,6 +9581,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       )': the destructor: Python removes its C++
       QWindowSystemInterfacePrivate::WindowSystemEvent by it, and has no
       other use for it.
+    - Qt's 'reads the data member EventType
+      QWindowSystemInterfacePrivate::WindowSystemEvent::type': gives the enum
+      'QWindowSystemInterfacePrivate::EventType', whose class cannot be named
+      here.
 
     What to expect
     --------------
@@ -5773,9 +9600,6 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     - A function giving a QWindowSystemInterfacePrivate::WindowSystemEvent
       back gives a copy the ritual made for Python, in a new cute
       QWindowSystemInterfacePrivate::WindowSystemEvent.
-    - Each name of Qt's QWindowSystemInterfacePrivate::WindowSystemEvent that
-      has no cute function yet, '__init__', holds a function that raises
-      'NotImplementedError', and its docstring says why.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5802,12 +9626,47 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QWindowSystemInterfacePrivate::WindowSystemEvent, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    flags = Field()
+    eventAccepted = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @flags.GET
+    def _getFlags(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QWindowSystemInterfacePrivate::WindowSystemEvent::flags'.
+      """
+      #  reads the data member int
+      #      QWindowSystemInterfacePrivate::WindowSystemEvent::flags
+      return self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate17WindowSystemEvent5fl'
+          'ags',
+      )
+
+    @eventAccepted.GET
+    def _getEventAccepted(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QWindowSystemInterfacePrivate::WindowSystemEvent::eventAccepted'.
+      """
+      #  reads the data member bool
+      #      QWindowSystemInterfacePrivate::WindowSystemEvent::eventAccepted
+      return self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate17WindowSystemEvent13e'
+          'ventAccepted',
+      )
 
     def synthetic(self) -> bool:
       """
@@ -5843,6 +9702,40 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @flags.SET
+    def _setFlags(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QWindowSystemInterfacePrivate::WindowSystemEvent::flags'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('flags', value, int)
+      #  writes the data member int
+      #      QWindowSystemInterfacePrivate::WindowSystemEvent::flags
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate17WindowSystemEvent5fl'
+          'ags',
+          value,
+      )
+
+    @eventAccepted.SET
+    def _setEventAccepted(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QWindowSystemInterfacePrivate::WindowSystemEvent::eventAccepted'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('eventAccepted', value, bool)
+      #  writes the data member bool
+      #      QWindowSystemInterfacePrivate::WindowSystemEvent::eventAccepted
+      self.uglySide.call(
+          'ritual_set_29QWindowSystemInterfacePrivate17WindowSystemEvent13e'
+          'ventAccepted',
+          value,
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5851,26 +9744,54 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> WindowSystemEvent:
+      """
+      Gives a new QWindowSystemInterfacePrivate::WindowSystemEvent made by
+      Qt's copy constructor: a C++
+      QWindowSystemInterfacePrivate::WindowSystemEvent of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterfacePrivate.WindowSystemEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> WindowSystemEvent:
+      """As '__copy__': C++ copies a QWindowSystemInterfacePrivate::WindowSystemEvent whole."""
+      return QWindowSystemInterfacePrivate.WindowSystemEvent(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def __init__(*__, **_) -> Never:
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterfacePrivate.WindowSystemEvent,
+    ) -> None:
       """
-      Qt's
+      Notes what was given, for Qt's
       'QWindowSystemInterfacePrivate::WindowSystemEvent::WindowSystemEvent(
-      EventType t)': names the enum
-      'QWindowSystemInterfacePrivate::EventType', whose class cannot be named
-      here.
+      const QWindowSystemInterfacePrivate::WindowSystemEvent &other)', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate-windowsystemevent.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterfacePrivate.WindowSystemEvent
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterfacePrivate::WindowSystemEvent, which stays
+        Python's own.
       """
-      raise NotImplementedError(
-          "'QWindowSystemInterfacePrivate.WindowSystemEvent.__init__' has "
-          "no cute function yet. Qt's "
-          "'QWindowSystemInterfacePrivate::WindowSystemEvent::WindowSystemEv"
-          "ent(EventType t)': names the enum "
-          "'QWindowSystemInterfacePrivate::EventType', whose class cannot "
-          "be named here.")
+      #  QWindowSystemInterfacePrivate::WindowSystemEvent::
+      #      WindowSystemEvent(const
+      #      QWindowSystemInterfacePrivate::WindowSystemEvent &other)
+      self._noteCreation(
+          QWindowSystemInterfacePrivate.WindowSystemEvent, lambda: Rituals.call(
+              'ritual_ZN29QWindowSystemInterfacePrivate17WindowSystemEventC'
+              '1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5891,6 +9812,20 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QWindowSystemInterfacePrivate::WindowSystemEvent *>': the
+  #  list of QWindowSystemInterfacePrivate::WindowSystemEvent, which
+  #  'QList[WindowSystemEvent]' gives. It is made here, so that there is one
+  #  as soon as there can be a
+  #  QWindowSystemInterfacePrivate::WindowSystemEvent.
+  QList.createKind(
+      WindowSystemEvent, 'address',
+      make='ritual_list_make_QWindowSystemInterfacePrivate__WindowSystemEvent_ptr',
+      add='ritual_list_add_QWindowSystemInterfacePrivate__WindowSystemEvent_ptr',
+      size='ritual_list_size_QWindowSystemInterfacePrivate__WindowSystemEvent_ptr',
+      at='ritual_list_at_QWindowSystemInterfacePrivate__WindowSystemEvent_ptr',
+      drop='ritual_list_drop_QWindowSystemInterfacePrivate__WindowSystemEvent_ptr',
+  )
 
   class WindowSystemEventList(CuteMixin, metaclass=MetaCute):
     """
@@ -5946,6 +9881,12 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     - Qt's 'void
       QWindowSystemInterfacePrivate::WindowSystemEventList::remove(const
       WindowSystemEvent *e)': names
+      'QWindowSystemInterfacePrivate::WindowSystemEvent', which stands beside
+      this class inside 'QWindowSystemInterfacePrivate' and cannot be named
+      from here.
+    - Qt's 'reads the data member QList<WindowSystemEvent *>
+      QWindowSystemInterfacePrivate::WindowSystemEventList::impl': a list of
+      'QWindowSystemInterfacePrivate::WindowSystemEvent': names
       'QWindowSystemInterfacePrivate::WindowSystemEvent', which stands beside
       this class inside 'QWindowSystemInterfacePrivate' and cannot be named
       from here.
@@ -6489,9 +10430,60 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWindowSystemInterfacePrivate:
+    """
+    Gives a new QWindowSystemInterfacePrivate made by Qt's copy constructor:
+    a C++ QWindowSystemInterfacePrivate of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QWindowSystemInterfacePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QWindowSystemInterfacePrivate:
+    """As '__copy__': C++ copies a QWindowSystemInterfacePrivate whole."""
+    return QWindowSystemInterfacePrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWindowSystemInterfacePrivate::QWindowSystemInterfacePrivate()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate.html
+    """
+    #  QWindowSystemInterfacePrivate::QWindowSystemInterfacePrivate()
+    self._noteCreation(QWindowSystemInterfacePrivate, lambda: Rituals.call(
+        'ritual_ZN29QWindowSystemInterfacePrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QWindowSystemInterfacePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWindowSystemInterfacePrivate::QWindowSystemInterfacePrivate(const
+    QWindowSystemInterfacePrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate.html
+
+    Parameters
+    ----------
+
+    other : QWindowSystemInterfacePrivate
+      Passed on as a value: Qt reads the C++ QWindowSystemInterfacePrivate,
+      which stays Python's own.
+    """
+    #  QWindowSystemInterfacePrivate::QWindowSystemInterfacePrivate(const
+    #      QWindowSystemInterfacePrivate &other)
+    self._noteCreation(QWindowSystemInterfacePrivate, lambda: Rituals.call(
+        'ritual_ZN29QWindowSystemInterfacePrivateC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6519,17 +10511,15 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     Qt's 'QList<QEventPoint>
     QWindowSystemInterfacePrivate::fromNativeTouchPoints(const
     QList<QWindowSystemInterface::TouchPoint> &points, const QWindow *window,
-    QEvent::Type *type)': names 'QList<QWindowSystemInterface::TouchPoint>',
-    which has no cute class yet.
+    QEvent::Type *type)': names 'QEvent::Type', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QWindowSystemInterfacePrivate.fromNativeTouchPoints' has no cute "
         "function yet. Qt's 'QList<QEventPoint> "
         "QWindowSystemInterfacePrivate::fromNativeTouchPoints(const "
         "QList<QWindowSystemInterface::TouchPoint> &points, const QWindow "
-        "*window, QEvent::Type *type)': names "
-        "'QList<QWindowSystemInterface::TouchPoint>', which has no cute "
-        "class yet.")
+        "*window, QEvent::Type *type)': names 'QEvent::Type', which has no "
+        "cute class yet.")
 
   @staticmethod
   def toNativeTouchPoints(*__, **_) -> Never:

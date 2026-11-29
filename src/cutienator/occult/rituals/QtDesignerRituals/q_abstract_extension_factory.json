@@ -10,6 +10,7 @@
     ],
     "ritual_take_QAbstractExtensionFactory": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_ZN25QAbstractExtensionFactoryC1Ev": ["address"]
   }
 }

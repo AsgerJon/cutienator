@@ -161,3 +161,37 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13QElapsedTimerD1Ev(QElapsedTimer *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QElapsedTimer::QElapsedTimer(const QElapsedTimer &other)
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_ZN13QElapsedTimerC1ERKS_(const QElapsedTimer *other) {
+  return new QElapsedTimer(*other);
+}
+
+//  reads the data member qint64 QElapsedTimer::t1
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_13QElapsedTimer2t1(QElapsedTimer *self) {
+  return self->t1;
+}
+
+//  writes the data member qint64 QElapsedTimer::t1
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QElapsedTimer2t1(QElapsedTimer *self, qint64 value) {
+  self->t1 = value;
+}
+
+//  reads the data member qint64 QElapsedTimer::t2
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_13QElapsedTimer2t2(QElapsedTimer *self) {
+  return self->t2;
+}
+
+//  writes the data member qint64 QElapsedTimer::t2
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QElapsedTimer2t2(QElapsedTimer *self, qint64 value) {
+  self->t2 = value;
+}

@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,7 +49,11 @@ class QRhiTextureSubresourceUploadDescription(CuteMixin, metaclass=MetaCute):
   'setImage', 'data', 'setData', 'dataStride', 'setDataStride',
   'destinationTopLeft', 'setDestinationTopLeft', 'sourceSize',
   'setSourceSize', 'sourceTopLeft', 'setSourceTopLeft'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 4 ways; see '__init__'. The data members of Qt's
+  QRhiTextureSubresourceUploadDescription that Python can read are
+  attributes, 6 in all: 'm_image', 'm_data', 'm_dataStride',
+  'm_destinationTopLeft', 'm_sourceSize', 'm_sourceTopLeft'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,12 +105,123 @@ class QRhiTextureSubresourceUploadDescription(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiTextureSubresourceUploadDescription, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_image = Field()
+  m_data = Field()
+  m_dataStride = Field()
+  m_destinationTopLeft = Field()
+  m_sourceSize = Field()
+  m_sourceTopLeft = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_image.GET
+  def _getM_image(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage
+    QRhiTextureSubresourceUploadDescription::m_image' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QRhiTextureSubresourceUploadDescription. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QImage
+    #      QRhiTextureSubresourceUploadDescription::m_image
+    address = self.uglySide.call(
+        'ritual_get_39QRhiTextureSubresourceUploadDescription7m_image',
+    )
+    from . import QImage
+    return QImage._cuteInside(address, self)
+
+  @m_data.GET
+  def _getM_data(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QRhiTextureSubresourceUploadDescription::m_data' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QRhiTextureSubresourceUploadDescription. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QByteArray
+    #      QRhiTextureSubresourceUploadDescription::m_data
+    address = self.uglySide.call(
+        'ritual_get_39QRhiTextureSubresourceUploadDescription6m_data',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_dataStride.GET
+  def _getM_dataStride(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QRhiTextureSubresourceUploadDescription::m_dataStride'.
+    """
+    #  reads the data member quint32
+    #      QRhiTextureSubresourceUploadDescription::m_dataStride
+    return self.uglySide.call(
+        'ritual_get_39QRhiTextureSubresourceUploadDescription12m_dataStride',
+    )
+
+  @m_destinationTopLeft.GET
+  def _getM_destinationTopLeft(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint
+    QRhiTextureSubresourceUploadDescription::m_destinationTopLeft' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QRhiTextureSubresourceUploadDescription. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QPoint
+    #      QRhiTextureSubresourceUploadDescription::m_destinationTopLeft
+    address = self.uglySide.call(
+        'ritual_get_39QRhiTextureSubresourceUploadDescription20m_destinatio'
+        'nTopLeft',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_sourceSize.GET
+  def _getM_sourceSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize
+    QRhiTextureSubresourceUploadDescription::m_sourceSize' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QRhiTextureSubresourceUploadDescription. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSize
+    #      QRhiTextureSubresourceUploadDescription::m_sourceSize
+    address = self.uglySide.call(
+        'ritual_get_39QRhiTextureSubresourceUploadDescription12m_sourceSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_sourceTopLeft.GET
+  def _getM_sourceTopLeft(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint
+    QRhiTextureSubresourceUploadDescription::m_sourceTopLeft' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QRhiTextureSubresourceUploadDescription. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QPoint
+    #      QRhiTextureSubresourceUploadDescription::m_sourceTopLeft
+    address = self.uglySide.call(
+        'ritual_get_39QRhiTextureSubresourceUploadDescription15m_sourceTopL'
+        'eft',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
 
   def image(self) -> QImage:
     """
@@ -229,6 +347,109 @@ class QRhiTextureSubresourceUploadDescription(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_image.SET
+  def _setM_image(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage
+    QRhiTextureSubresourceUploadDescription::m_image'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('m_image', value, QImage)
+    #  writes the data member QImage
+    #      QRhiTextureSubresourceUploadDescription::m_image
+    self.uglySide.call(
+        'ritual_set_39QRhiTextureSubresourceUploadDescription7m_image',
+        self._valueOf(value),
+    )
+
+  @m_data.SET
+  def _setM_data(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QRhiTextureSubresourceUploadDescription::m_data'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_data', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QRhiTextureSubresourceUploadDescription::m_data
+    self.uglySide.call(
+        'ritual_set_39QRhiTextureSubresourceUploadDescription6m_data',
+        self._valueOf(value),
+    )
+
+  @m_dataStride.SET
+  def _setM_dataStride(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QRhiTextureSubresourceUploadDescription::m_dataStride'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dataStride', value, int)
+    #  writes the data member quint32
+    #      QRhiTextureSubresourceUploadDescription::m_dataStride
+    self.uglySide.call(
+        'ritual_set_39QRhiTextureSubresourceUploadDescription12m_dataStride',
+        value,
+    )
+
+  @m_destinationTopLeft.SET
+  def _setM_destinationTopLeft(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    QRhiTextureSubresourceUploadDescription::m_destinationTopLeft'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_destinationTopLeft', value, QPoint)
+    #  writes the data member QPoint
+    #      QRhiTextureSubresourceUploadDescription::m_destinationTopLeft
+    self.uglySide.call(
+        'ritual_set_39QRhiTextureSubresourceUploadDescription20m_destinatio'
+        'nTopLeft',
+        self._valueOf(value),
+    )
+
+  @m_sourceSize.SET
+  def _setM_sourceSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize
+    QRhiTextureSubresourceUploadDescription::m_sourceSize'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_sourceSize', value, QSize)
+    #  writes the data member QSize
+    #      QRhiTextureSubresourceUploadDescription::m_sourceSize
+    self.uglySide.call(
+        'ritual_set_39QRhiTextureSubresourceUploadDescription12m_sourceSize',
+        self._valueOf(value),
+    )
+
+  @m_sourceTopLeft.SET
+  def _setM_sourceTopLeft(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    QRhiTextureSubresourceUploadDescription::m_sourceTopLeft'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_sourceTopLeft', value, QPoint)
+    #  writes the data member QPoint
+    #      QRhiTextureSubresourceUploadDescription::m_sourceTopLeft
+    self.uglySide.call(
+        'ritual_set_39QRhiTextureSubresourceUploadDescription15m_sourceTopL'
+        'eft',
+        self._valueOf(value),
+    )
 
   @overload(QImage)
   def setImage(self, image: QImage) -> None:
@@ -383,6 +604,18 @@ class QRhiTextureSubresourceUploadDescription(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRhiTextureSubresourceUploadDescription:
+    """
+    Gives a new QRhiTextureSubresourceUploadDescription made by Qt's copy
+    constructor: a C++ QRhiTextureSubresourceUploadDescription of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QRhiTextureSubresourceUploadDescription(self)
+
+  def __deepcopy__(self, memo: dict) -> QRhiTextureSubresourceUploadDescription:
+    """As '__copy__': C++ copies a QRhiTextureSubresourceUploadDescription whole."""
+    return QRhiTextureSubresourceUploadDescription(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -453,6 +686,33 @@ class QRhiTextureSubresourceUploadDescription(CuteMixin, metaclass=MetaCute):
             'ritual_ZN39QRhiTextureSubresourceUploadDescriptionC1ERK10QByte'
             'Array',
             self._valueOf(data),
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QRhiTextureSubresourceUploadDescription) -> None:
+    """
+    Notes what was given, for Qt's 'QRhiTextureSubresourceUploadDescription::
+    QRhiTextureSubresourceUploadDescription(const
+    QRhiTextureSubresourceUploadDescription &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhitexturesubresourceuploaddescription.html
+
+    Parameters
+    ----------
+
+    other : QRhiTextureSubresourceUploadDescription
+      Passed on as a value: Qt reads the C++
+      QRhiTextureSubresourceUploadDescription, which stays Python's own.
+    """
+    #  QRhiTextureSubresourceUploadDescription::
+    #      QRhiTextureSubresourceUploadDescription(const
+    #      QRhiTextureSubresourceUploadDescription &other)
+    self._noteCreation(
+        QRhiTextureSubresourceUploadDescription, lambda: Rituals.call(
+            'ritual_ZN39QRhiTextureSubresourceUploadDescriptionC1ERKS_',
+            self._valueOf(other),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

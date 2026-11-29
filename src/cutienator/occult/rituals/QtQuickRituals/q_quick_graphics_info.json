@@ -63,6 +63,38 @@
     "ritual_ZN18QQuickGraphicsInfo10updateInfoEv": ["nothing", "address"],
     "ritual_ZN18QQuickGraphicsInfo9setWindowEP12QQuickWindow": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickGraphicsInfo5m_api": ["int", "address"],
+    "ritual_set_18QQuickGraphicsInfo5m_api": ["nothing", "address", "int"],
+    "ritual_get_18QQuickGraphicsInfo12m_shaderType": ["int", "address"],
+    "ritual_set_18QQuickGraphicsInfo12m_shaderType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickGraphicsInfo23m_shaderCompilationType": [
+      "int", "address"
+    ],
+    "ritual_set_18QQuickGraphicsInfo23m_shaderCompilationType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickGraphicsInfo18m_shaderSourceType": ["int", "address"],
+    "ritual_set_18QQuickGraphicsInfo18m_shaderSourceType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickGraphicsInfo14m_majorVersion": ["int", "address"],
+    "ritual_set_18QQuickGraphicsInfo14m_majorVersion": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickGraphicsInfo14m_minorVersion": ["int", "address"],
+    "ritual_set_18QQuickGraphicsInfo14m_minorVersion": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickGraphicsInfo9m_profile": ["int", "address"],
+    "ritual_set_18QQuickGraphicsInfo9m_profile": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickGraphicsInfo16m_renderableType": ["int", "address"],
+    "ritual_set_18QQuickGraphicsInfo16m_renderableType": [
+      "nothing", "address", "int"
     ]
   }
 }

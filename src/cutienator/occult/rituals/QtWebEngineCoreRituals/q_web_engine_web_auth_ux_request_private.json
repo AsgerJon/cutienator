@@ -10,6 +10,21 @@
     ],
     "ritual_ZN33QWebEngineWebAuthUxRequestPrivateD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN33QWebEngineWebAuthUxRequestPrivateC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_33QWebEngineWebAuthUxRequestPrivate14m_currentState": [
+      "int", "address"
+    ],
+    "ritual_set_33QWebEngineWebAuthUxRequestPrivate14m_currentState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_33QWebEngineWebAuthUxRequestPrivate23webAuthDialogController": [
+      "address", "address"
+    ],
+    "ritual_set_33QWebEngineWebAuthUxRequestPrivate23webAuthDialogController": [
+      "nothing", "address", "address"
     ]
   }
 }

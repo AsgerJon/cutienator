@@ -7,6 +7,24 @@
   "sigils": {
     "ritual_ZN19QAbstractFileEngine18MapExtensionOptionC1Exx6QFlagsIN11QFileDevice13MemoryMapFlagEE": [
       "address", "long long", "long long", "int"
+    ],
+    "ritual_get_19QAbstractFileEngine18MapExtensionOption6offset": [
+      "long long", "address"
+    ],
+    "ritual_set_19QAbstractFileEngine18MapExtensionOption6offset": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_19QAbstractFileEngine18MapExtensionOption4size": [
+      "long long", "address"
+    ],
+    "ritual_set_19QAbstractFileEngine18MapExtensionOption4size": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_19QAbstractFileEngine18MapExtensionOption5flags": [
+      "int", "address"
+    ],
+    "ritual_set_19QAbstractFileEngine18MapExtensionOption5flags": [
+      "nothing", "address", "int"
     ]
   }
 }

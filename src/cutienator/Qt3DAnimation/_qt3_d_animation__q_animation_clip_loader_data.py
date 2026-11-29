@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QAnimationClipLoaderData(CuteMixin, metaclass=MetaCute):
@@ -32,9 +38,10 @@ class QAnimationClipLoaderData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DAnimation::QAnimationClipLoaderData yet. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  No function of Qt's Qt3DAnimation::QAnimationClipLoaderData yet. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DAnimation::QAnimationClipLoaderData that Python can read are
+  attributes, 1 in all: 'source'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,6 +91,13 @@ class QAnimationClipLoaderData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DAnimation::QAnimationClipLoaderData, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  source = Field()
 
   #  Virtual Variables
 
@@ -91,9 +105,43 @@ class QAnimationClipLoaderData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @source.GET
+  def _getSource(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl
+    Qt3DAnimation::QAnimationClipLoaderData::source' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DAnimation::QAnimationClipLoaderData. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QUrl
+    #      Qt3DAnimation::QAnimationClipLoaderData::source
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation24QAnimationClipLoaderData6source',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @source.SET
+  def _setSource(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl
+    Qt3DAnimation::QAnimationClipLoaderData::source'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('source', value, QUrl)
+    #  writes the data member QUrl
+    #      Qt3DAnimation::QAnimationClipLoaderData::source
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation24QAnimationClipLoaderData6source',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -103,9 +151,61 @@ class QAnimationClipLoaderData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QAnimationClipLoaderData:
+    """
+    Gives a new Qt3DAnimation::QAnimationClipLoaderData made by Qt's copy
+    constructor: a C++ Qt3DAnimation::QAnimationClipLoaderData of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QAnimationClipLoaderData(self)
+
+  def __deepcopy__(self, memo: dict) -> QAnimationClipLoaderData:
+    """As '__copy__': C++ copies a Qt3DAnimation::QAnimationClipLoaderData whole."""
+    return QAnimationClipLoaderData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DAnimation::QAnimationClipLoaderData::QAnimationClipLoaderData()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qanimationcliploaderdata.html
+    """
+    #  Qt3DAnimation::QAnimationClipLoaderData::QAnimationClipLoaderData()
+    self._noteCreation(QAnimationClipLoaderData, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation24QAnimationClipLoaderDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QAnimationClipLoaderData) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DAnimation::QAnimationClipLoaderData::QAnimationClipLoaderData(const
+    Qt3DAnimation::QAnimationClipLoaderData &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qanimationcliploaderdata.html
+
+    Parameters
+    ----------
+
+    other : QAnimationClipLoaderData
+      Passed on as a value: Qt reads the C++
+      Qt3DAnimation::QAnimationClipLoaderData, which stays Python's own.
+    """
+    #  Qt3DAnimation::QAnimationClipLoaderData::QAnimationClipLoaderData(
+    #      const Qt3DAnimation::QAnimationClipLoaderData &other)
+    self._noteCreation(QAnimationClipLoaderData, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation24QAnimationClipLoaderDataC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

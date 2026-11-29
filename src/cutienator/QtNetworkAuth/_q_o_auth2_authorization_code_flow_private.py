@@ -16,11 +16,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import QMap
-from . import QAbstractOAuth2Private
+from . import QAbstractOAuth2Private, QOAuth2AuthorizationCodeFlow
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -28,7 +30,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QByteArray, QUrl, QVariant
   from ..QtNetwork import QAuthenticator, QNetworkAccessManager
   from ..QtNetwork import QNetworkReply
-  from . import QOAuth2AuthorizationCodeFlow
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -59,7 +60,10 @@ class QOAuth2AuthorizationCodeFlowPrivate(QAbstractOAuth2Private):
   Every function of Qt's QOAuth2AuthorizationCodeFlowPrivate that has a
   ritual and that Python can call so far, 4 names in all: 'q_func',
   '_q_handleCallback', '_q_authenticate', 'createPKCEChallenge'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QOAuth2AuthorizationCodeFlowPrivate that Python can read are attributes, 3
+  in all: 'pkceMethod', 'pkceVerifierLength', 'pkceCodeVerifier'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,6 +103,14 @@ class QOAuth2AuthorizationCodeFlowPrivate(QAbstractOAuth2Private):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOAuth2AuthorizationCodeFlowPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  pkceMethod = Field()
+  pkceVerifierLength = Field()
+  pkceCodeVerifier = Field()
 
   #  Virtual Variables
 
@@ -106,9 +118,105 @@ class QOAuth2AuthorizationCodeFlowPrivate(QAbstractOAuth2Private):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @pkceMethod.GET
+  def _getPkceMethod(self) -> QOAuth2AuthorizationCodeFlow.PkceMethod:
+    """
+    Reads Qt's data member 'QOAuth2AuthorizationCodeFlow::PkceMethod
+    QOAuth2AuthorizationCodeFlowPrivate::pkceMethod'.
+    """
+    #  reads the data member QOAuth2AuthorizationCodeFlow::PkceMethod
+    #      QOAuth2AuthorizationCodeFlowPrivate::pkceMethod
+    return QOAuth2AuthorizationCodeFlow.PkceMethod(self.uglySide.call(
+        'ritual_get_35QOAuth2AuthorizationCodeFlowPrivate10pkceMethod',
+    ))
+
+  @pkceVerifierLength.GET
+  def _getPkceVerifierLength(self) -> int:
+    """
+    Reads Qt's data member 'quint8
+    QOAuth2AuthorizationCodeFlowPrivate::pkceVerifierLength'.
+    """
+    #  reads the data member quint8
+    #      QOAuth2AuthorizationCodeFlowPrivate::pkceVerifierLength
+    return self.uglySide.call(
+        'ritual_get_35QOAuth2AuthorizationCodeFlowPrivate18pkceVerifierLeng'
+        'th',
+    )
+
+  @pkceCodeVerifier.GET
+  def _getPkceCodeVerifier(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QOAuth2AuthorizationCodeFlowPrivate::pkceCodeVerifier' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QOAuth2AuthorizationCodeFlowPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QOAuth2AuthorizationCodeFlowPrivate::pkceCodeVerifier
+    address = self.uglySide.call(
+        'ritual_get_35QOAuth2AuthorizationCodeFlowPrivate16pkceCodeVerifier',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @pkceMethod.SET
+  def _setPkceMethod(
+      self,
+      value: QOAuth2AuthorizationCodeFlow.PkceMethod,
+  ) -> None:
+    """
+    Writes Qt's data member 'QOAuth2AuthorizationCodeFlow::PkceMethod
+    QOAuth2AuthorizationCodeFlowPrivate::pkceMethod'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QOAuth2AuthorizationCodeFlow.PkceMethod):
+      raise TypeException(
+          'pkceMethod', value, QOAuth2AuthorizationCodeFlow.PkceMethod)
+    #  writes the data member QOAuth2AuthorizationCodeFlow::PkceMethod
+    #      QOAuth2AuthorizationCodeFlowPrivate::pkceMethod
+    self.uglySide.call(
+        'ritual_set_35QOAuth2AuthorizationCodeFlowPrivate10pkceMethod',
+        value.value,
+    )
+
+  @pkceVerifierLength.SET
+  def _setPkceVerifierLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8
+    QOAuth2AuthorizationCodeFlowPrivate::pkceVerifierLength'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pkceVerifierLength', value, int)
+    #  writes the data member quint8
+    #      QOAuth2AuthorizationCodeFlowPrivate::pkceVerifierLength
+    self.uglySide.call(
+        'ritual_set_35QOAuth2AuthorizationCodeFlowPrivate18pkceVerifierLeng'
+        'th',
+        value,
+    )
+
+  @pkceCodeVerifier.SET
+  def _setPkceCodeVerifier(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QOAuth2AuthorizationCodeFlowPrivate::pkceCodeVerifier'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('pkceCodeVerifier', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QOAuth2AuthorizationCodeFlowPrivate::pkceCodeVerifier
+    self.uglySide.call(
+        'ritual_set_35QOAuth2AuthorizationCodeFlowPrivate16pkceCodeVerifier',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -209,7 +317,6 @@ class QOAuth2AuthorizationCodeFlowPrivate(QAbstractOAuth2Private):
     address = self.uglySide.call(
         'ritual_ZN35QOAuth2AuthorizationCodeFlowPrivate6q_funcEv',
     )
-    from . import QOAuth2AuthorizationCodeFlow
     return QOAuth2AuthorizationCodeFlow._cuteAt(address)
 
   @overload(QMap[str, QVariant])

@@ -10,6 +10,21 @@
     ],
     "ritual_ZN29QWindowSystemInterfacePrivate11ExposeEventD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN29QWindowSystemInterfacePrivate11ExposeEventC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate11ExposeEvent9isExposed": [
+      "bool", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate11ExposeEvent9isExposed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate11ExposeEvent6region": [
+      "address", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate11ExposeEvent6region": [
+      "nothing", "address", "address"
     ]
   }
 }

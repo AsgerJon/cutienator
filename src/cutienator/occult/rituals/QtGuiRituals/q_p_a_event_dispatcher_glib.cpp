@@ -351,3 +351,28 @@ bool ritual_own_ZN22QPAEventDispatcherGlib13processEventsE6QFlagsIN10QEventLoop1
 }
 
 #endif  // QT_CONFIG(glib) && defined(Q_OS_UNIX)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(glib) && defined(Q_OS_UNIX)
+
+//  reads the data member QEventLoop::ProcessEventsFlags
+//      QPAEventDispatcherGlib::m_flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QPAEventDispatcherGlib7m_flags(
+    QPAEventDispatcherGlib *self) {
+  return static_cast<int>(self->m_flags.toInt());
+}
+
+//  writes the data member QEventLoop::ProcessEventsFlags
+//      QPAEventDispatcherGlib::m_flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPAEventDispatcherGlib7m_flags(
+    QPAEventDispatcherGlib *self,
+    int value) {
+  self->m_flags = QFlags<QEventLoop::ProcessEventsFlag>::fromInt(value);
+}
+
+#endif  // QT_CONFIG(glib) && defined(Q_OS_UNIX)

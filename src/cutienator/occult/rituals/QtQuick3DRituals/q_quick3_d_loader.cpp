@@ -582,3 +582,158 @@ void ritual_own_ZN14QQuick3DLoader17componentCompleteEv(
     QQuick3DLoader *self) {
   static_cast<OwnQQuick3DLoader *>(self)->OwnQQuick3DLoader::componentComplete();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/QtQml>
+#include <QtQml/6.12.0/QtQml/private/qv4persistent_p.h>
+
+//  reads the data member QUrl QQuick3DLoader::m_source
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_14QQuick3DLoader8m_source(QQuick3DLoader *self) {
+  return &self->m_source;
+}
+
+//  writes the data member QUrl QQuick3DLoader::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuick3DLoader8m_source(
+    QQuick3DLoader *self,
+    const QUrl *value) {
+  self->m_source = *value;
+}
+
+//  reads the data member QQuick3DNode * QQuick3DLoader::m_item
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_14QQuick3DLoader6m_item(QQuick3DLoader *self) {
+  return self->m_item;
+}
+
+//  writes the data member QQuick3DNode * QQuick3DLoader::m_item
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuick3DLoader6m_item(
+    QQuick3DLoader *self,
+    QQuick3DNode *value) {
+  self->m_item = value;
+}
+
+//  reads the data member QObject * QQuick3DLoader::m_object
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_14QQuick3DLoader8m_object(QQuick3DLoader *self) {
+  return self->m_object;
+}
+
+//  writes the data member QObject * QQuick3DLoader::m_object
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuick3DLoader8m_object(
+    QQuick3DLoader *self,
+    QObject *value) {
+  self->m_object = value;
+}
+
+//  reads the data member QQmlContext * QQuick3DLoader::m_itemContext
+extern "C" Q_DECL_EXPORT
+QQmlContext *ritual_get_14QQuick3DLoader13m_itemContext(
+    QQuick3DLoader *self) {
+  return self->m_itemContext;
+}
+
+//  writes the data member QQmlContext * QQuick3DLoader::m_itemContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuick3DLoader13m_itemContext(
+    QQuick3DLoader *self,
+    QQmlContext *value) {
+  self->m_itemContext = value;
+}
+
+//  reads the data member QQuick3DLoaderIncubator *
+//      QQuick3DLoader::m_incubator
+extern "C" Q_DECL_EXPORT
+QQuick3DLoaderIncubator *ritual_get_14QQuick3DLoader11m_incubator(
+    QQuick3DLoader *self) {
+  return self->m_incubator;
+}
+
+//  writes the data member QQuick3DLoaderIncubator *
+//      QQuick3DLoader::m_incubator
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuick3DLoader11m_incubator(
+    QQuick3DLoader *self,
+    QQuick3DLoaderIncubator *value) {
+  self->m_incubator = value;
+}
+
+//  reads the data member QV4::PersistentValue
+//      QQuick3DLoader::m_initialPropertyValues
+extern "C" Q_DECL_EXPORT
+QV4::PersistentValue *ritual_get_14QQuick3DLoader23m_initialPropertyValues(
+    QQuick3DLoader *self) {
+  return &self->m_initialPropertyValues;
+}
+
+//  writes the data member QV4::PersistentValue
+//      QQuick3DLoader::m_initialPropertyValues
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuick3DLoader23m_initialPropertyValues(
+    QQuick3DLoader *self,
+    const QV4::PersistentValue *value) {
+  self->m_initialPropertyValues = *value;
+}
+
+//  reads the data member QV4::PersistentValue
+//      QQuick3DLoader::m_qmlCallingContext
+extern "C" Q_DECL_EXPORT
+QV4::PersistentValue *ritual_get_14QQuick3DLoader19m_qmlCallingContext(
+    QQuick3DLoader *self) {
+  return &self->m_qmlCallingContext;
+}
+
+//  writes the data member QV4::PersistentValue
+//      QQuick3DLoader::m_qmlCallingContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuick3DLoader19m_qmlCallingContext(
+    QQuick3DLoader *self,
+    const QV4::PersistentValue *value) {
+  self->m_qmlCallingContext = *value;
+}
+
+//  reads the data member bool QQuick3DLoader::m_active
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QQuick3DLoader8m_active(QQuick3DLoader *self) {
+  return self->m_active;
+}
+
+//  writes the data member bool QQuick3DLoader::m_active
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuick3DLoader8m_active(QQuick3DLoader *self, bool value) {
+  self->m_active = value;
+}
+
+//  reads the data member bool QQuick3DLoader::m_loadingFromSource
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QQuick3DLoader19m_loadingFromSource(QQuick3DLoader *self) {
+  return self->m_loadingFromSource;
+}
+
+//  writes the data member bool QQuick3DLoader::m_loadingFromSource
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuick3DLoader19m_loadingFromSource(
+    QQuick3DLoader *self,
+    bool value) {
+  self->m_loadingFromSource = value;
+}
+
+//  reads the data member bool QQuick3DLoader::m_asynchronous
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QQuick3DLoader14m_asynchronous(QQuick3DLoader *self) {
+  return self->m_asynchronous;
+}
+
+//  writes the data member bool QQuick3DLoader::m_asynchronous
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuick3DLoader14m_asynchronous(
+    QQuick3DLoader *self,
+    bool value) {
+  self->m_asynchronous = value;
+}

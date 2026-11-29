@@ -83,6 +83,22 @@
     "ritual_own_ZN12PieChartItem19handleDomainUpdatedEv": [
       "nothing", "address"
     ],
-    "ritual_own_ZN12PieChartItem7cleanupEv": ["nothing", "address"]
+    "ritual_own_ZN12PieChartItem7cleanupEv": ["nothing", "address"],
+    "ritual_get_12PieChartItem6m_rect": ["address", "address"],
+    "ritual_set_12PieChartItem6m_rect": ["nothing", "address", "address"],
+    "ritual_get_12PieChartItem11m_pieCenter": ["address", "address"],
+    "ritual_set_12PieChartItem11m_pieCenter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12PieChartItem11m_pieRadius": ["double", "address"],
+    "ritual_set_12PieChartItem11m_pieRadius": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_12PieChartItem10m_holeSize": ["double", "address"],
+    "ritual_set_12PieChartItem10m_holeSize": ["nothing", "address", "double"],
+    "ritual_get_12PieChartItem11m_animation": ["address", "address"],
+    "ritual_set_12PieChartItem11m_animation": [
+      "nothing", "address", "address"
+    ]
   }
 }

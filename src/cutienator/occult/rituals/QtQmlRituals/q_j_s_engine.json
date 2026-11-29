@@ -238,6 +238,8 @@
     ],
     "ritual_ZN9QJSEngine11coerceValueI8QVariant7QStringEET0_RKT_": [
       "text", "address", "address"
-    ]
+    ],
+    "ritual_get_9QJSEngine10m_v4Engine": ["address", "address"],
+    "ritual_set_9QJSEngine10m_v4Engine": ["nothing", "address", "address"]
   }
 }

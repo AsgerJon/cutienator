@@ -55,6 +55,32 @@
     "ritual_take_TorusGeometry": ["bool", "address", "chars", "address"],
     "ritual_drop_TorusGeometry__TorusGeometry_GeometryData": [
       "nothing", "address"
+    ],
+    "ritual_get_13TorusGeometry7m_rings": ["int", "address"],
+    "ritual_set_13TorusGeometry7m_rings": ["nothing", "address", "int"],
+    "ritual_get_13TorusGeometry10m_segments": ["int", "address"],
+    "ritual_set_13TorusGeometry10m_segments": ["nothing", "address", "int"],
+    "ritual_get_13TorusGeometry8m_radius": ["float", "address"],
+    "ritual_set_13TorusGeometry8m_radius": ["nothing", "address", "float"],
+    "ritual_get_13TorusGeometry12m_tubeRadius": ["float", "address"],
+    "ritual_set_13TorusGeometry12m_tubeRadius": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13TorusGeometry14m_asynchronous": ["bool", "address"],
+    "ritual_set_13TorusGeometry14m_asynchronous": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13TorusGeometry8m_status": ["int", "address"],
+    "ritual_set_13TorusGeometry8m_status": ["nothing", "address", "int"],
+    "ritual_get_13TorusGeometry25m_geometryUpdateRequested": [
+      "bool", "address"
+    ],
+    "ritual_set_13TorusGeometry25m_geometryUpdateRequested": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13TorusGeometry20m_pendingAsyncUpdate": ["bool", "address"],
+    "ritual_set_13TorusGeometry20m_pendingAsyncUpdate": [
+      "nothing", "address", "bool"
     ]
   }
 }

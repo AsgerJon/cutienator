@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -46,6 +48,9 @@ class UpdateWorldBoundingVolumeJob(Qt3DCore.QAspectJob):
   Every function of Qt's Qt3DRender::Render::UpdateWorldBoundingVolumeJob
   that has a ritual and that Python can call so far, 2 names in all:
   'setManager', 'run'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's Qt3DRender::Render::UpdateWorldBoundingVolumeJob
+  that Python can read are attributes, 1 in all: 'm_manager'; see the section
+  'NAMESPACE'.
 
   What to expect
   --------------
@@ -79,6 +84,13 @@ class UpdateWorldBoundingVolumeJob(Qt3DCore.QAspectJob):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's
+  #  Qt3DRender::Render::UpdateWorldBoundingVolumeJob, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_manager = Field()
 
   #  Virtual Variables
 
@@ -86,9 +98,41 @@ class UpdateWorldBoundingVolumeJob(Qt3DCore.QAspectJob):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_manager.GET
+  def _getM_manager(self) -> Optional[Qt3DRender.Render.EntityManager]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::EntityManager *
+    Qt3DRender::Render::UpdateWorldBoundingVolumeJob::m_manager'.
+    """
+    #  reads the data member EntityManager *
+    #      Qt3DRender::Render::UpdateWorldBoundingVolumeJob::m_manager
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render28UpdateWorldBoundingVolumeJob9m_man'
+        'ager',
+    )
+    return Qt3DRender.Render.EntityManager._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_manager.SET
+  def _setM_manager(self, value: Qt3DRender.Render.EntityManager) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::EntityManager *
+    Qt3DRender::Render::UpdateWorldBoundingVolumeJob::m_manager'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.EntityManager, NoneType)):
+      raise TypeException(
+          'm_manager', value, Qt3DRender.Render.EntityManager, NoneType)
+    #  writes the data member EntityManager *
+    #      Qt3DRender::Render::UpdateWorldBoundingVolumeJob::m_manager
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render28UpdateWorldBoundingVolumeJob9m_man'
+        'ager',
+        self._addressOf(value),
+    )
 
   @overload(WAIT['Qt3DRender.Render.EntityManager'])
   @overload(NoneType)

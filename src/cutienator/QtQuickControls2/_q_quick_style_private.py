@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -39,9 +40,8 @@ class QQuickStylePrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQuickStylePrivate that has a ritual and that Python
   can call so far, 11 names in all: 'style', 'effectiveStyleName',
   'fallbackStyle', 'isCustomStyle', 'isResolved', 'isUsingDefaultStyle',
-  'init', 'reset', 'configFilePath', 'isDarkSystemTheme', 'builtInStyles'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  'init', 'reset', 'configFilePath', 'isDarkSystemTheme', 'builtInStyles'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,7 +60,7 @@ class QQuickStylePrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 16 functions Qt declares: 1 cannot be called and cannot be called
+  1 of the 18 functions Qt declares: 1 cannot be called and cannot be called
   through the meta-object and cannot be copied.
 
   What to expect
@@ -283,9 +283,59 @@ class QQuickStylePrivate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickStylePrivate:
+    """
+    Gives a new QQuickStylePrivate made by Qt's copy constructor: a C++
+    QQuickStylePrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQuickStylePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickStylePrivate:
+    """As '__copy__': C++ copies a QQuickStylePrivate whole."""
+    return QQuickStylePrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickStylePrivate::QQuickStylePrivate()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstyleprivate.html#QQuickStylePrivate
+    """
+    #  QQuickStylePrivate::QQuickStylePrivate()
+    self._noteCreation(QQuickStylePrivate, lambda: Rituals.call(
+        'ritual_ZN18QQuickStylePrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickStylePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickStylePrivate::QQuickStylePrivate(const QQuickStylePrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstyleprivate.html#QQuickStylePrivate
+
+    Parameters
+    ----------
+
+    other : QQuickStylePrivate
+      Passed on as a value: Qt reads the C++ QQuickStylePrivate, which stays
+      Python's own.
+    """
+    #  QQuickStylePrivate::QQuickStylePrivate(const QQuickStylePrivate
+    #      &other)
+    self._noteCreation(QQuickStylePrivate, lambda: Rituals.call(
+        'ritual_ZN18QQuickStylePrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

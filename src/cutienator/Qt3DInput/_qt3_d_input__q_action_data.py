@@ -14,7 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
 
 
 class QActionData(CuteMixin, metaclass=MetaCute):
@@ -29,8 +36,10 @@ class QActionData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DInput::QActionData yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's Qt3DInput::QActionData yet. It can be made from Python,
+  in 2 ways; see '__init__'. The data members of Qt's Qt3DInput::QActionData
+  that Python can read are attributes, 1 in all: 'inputIds'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +84,12 @@ class QActionData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::QActionData, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  inputIds = Field()
 
   #  Virtual Variables
 
@@ -82,9 +97,41 @@ class QActionData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @inputIds.GET
+  def _getInputIds(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Reads Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DInput::QActionData::inputIds' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    Qt3DInput::QActionData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DInput::QActionData::inputIds
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput11QActionData8inputIds',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @inputIds.SET
+  def _setInputIds(self, value: QList[Qt3DCore.QNodeId]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DInput::QActionData::inputIds'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.QNodeId](value)
+    if not isinstance(value, QList[Qt3DCore.QNodeId]):
+      raise TypeException('inputIds', value, QList[Qt3DCore.QNodeId])
+    #  writes the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DInput::QActionData::inputIds
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput11QActionData8inputIds', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,9 +141,57 @@ class QActionData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QActionData:
+    """
+    Gives a new Qt3DInput::QActionData made by Qt's copy constructor: a C++
+    Qt3DInput::QActionData of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QActionData(self)
+
+  def __deepcopy__(self, memo: dict) -> QActionData:
+    """As '__copy__': C++ copies a Qt3DInput::QActionData whole."""
+    return QActionData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'Qt3DInput::QActionData::QActionData()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qactiondata.html#QActionData
+    """
+    #  Qt3DInput::QActionData::QActionData()
+    self._noteCreation(QActionData, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput11QActionDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QActionData) -> None:
+    """
+    Notes what was given, for Qt's 'Qt3DInput::QActionData::QActionData(const
+    Qt3DInput::QActionData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qactiondata.html#QActionData
+
+    Parameters
+    ----------
+
+    other : QActionData
+      Passed on as a value: Qt reads the C++ Qt3DInput::QActionData, which
+      stays Python's own.
+    """
+    #  Qt3DInput::QActionData::QActionData(const Qt3DInput::QActionData
+    #      &other)
+    self._noteCreation(QActionData, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput11QActionDataC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

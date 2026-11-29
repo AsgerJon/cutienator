@@ -55,6 +55,10 @@
     ],
     "ritual_own_ZN16QQuickFontDialog6onShowEP21QPlatformDialogHelper": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickFontDialog14m_selectedFont": ["address", "address"],
+    "ritual_set_16QQuickFontDialog14m_selectedFont": [
+      "nothing", "address", "address"
     ]
   }
 }

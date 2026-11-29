@@ -111,3 +111,13 @@ QSGMaterialShader *ritual_own_ZNK18QSGTextureMaterial12createShaderEN20QSGRender
     QSGRendererInterface::RenderMode renderMode) {
   return self->QSGTextureMaterial::createShader(renderMode);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGTextureMaterial::QSGTextureMaterial()
+extern "C" Q_DECL_EXPORT
+QSGTextureMaterial *ritual_ZN18QSGTextureMaterialC1Ev() {
+  return new CuteQSGTextureMaterial();
+}

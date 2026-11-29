@@ -212,6 +212,10 @@
     ],
     "ritual_drop_QAccessibleQuickItem__QList_QAccessible_Attribute": [
       "nothing", "address"
+    ],
+    "ritual_get_20QAccessibleQuickItem5m_doc": ["address", "address"],
+    "ritual_set_20QAccessibleQuickItem5m_doc": [
+      "nothing", "address", "address"
     ]
   }
 }

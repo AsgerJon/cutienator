@@ -14,9 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -54,8 +56,8 @@ class QSSGRhiQuadRenderer(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSSGRhiQuadRenderer that has a ritual and that
   Python can call so far, 4 names in all: 'prepareQuad', 'recordRenderQuad',
-  'recordRenderQuadPass', 'ensureBuffers'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'recordRenderQuadPass', 'ensureBuffers'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -137,9 +139,59 @@ class QSSGRhiQuadRenderer(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGRhiQuadRenderer:
+    """
+    Gives a new QSSGRhiQuadRenderer made by Qt's copy constructor: a C++
+    QSSGRhiQuadRenderer of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSSGRhiQuadRenderer(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGRhiQuadRenderer:
+    """As '__copy__': C++ copies a QSSGRhiQuadRenderer whole."""
+    return QSSGRhiQuadRenderer(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGRhiQuadRenderer::QSSGRhiQuadRenderer()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhiquadrenderer.html#QSSGRhiQuadRenderer
+    """
+    #  QSSGRhiQuadRenderer::QSSGRhiQuadRenderer()
+    self._noteCreation(QSSGRhiQuadRenderer, lambda: Rituals.call(
+        'ritual_ZN19QSSGRhiQuadRendererC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGRhiQuadRenderer) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGRhiQuadRenderer::QSSGRhiQuadRenderer(const QSSGRhiQuadRenderer
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhiquadrenderer.html#QSSGRhiQuadRenderer
+
+    Parameters
+    ----------
+
+    other : QSSGRhiQuadRenderer
+      Passed on as a value: Qt reads the C++ QSSGRhiQuadRenderer, which stays
+      Python's own.
+    """
+    #  QSSGRhiQuadRenderer::QSSGRhiQuadRenderer(const QSSGRhiQuadRenderer
+    #      &other)
+    self._noteCreation(QSSGRhiQuadRenderer, lambda: Rituals.call(
+        'ritual_ZN19QSSGRhiQuadRendererC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

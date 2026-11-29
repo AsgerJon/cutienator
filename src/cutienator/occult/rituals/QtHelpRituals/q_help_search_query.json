@@ -12,6 +12,13 @@
     "ritual_list_add_QHelpSearchQuery": ["nothing", "address", "address"],
     "ritual_list_size_QHelpSearchQuery": ["long long", "address"],
     "ritual_list_at_QHelpSearchQuery": ["address", "address", "long long"],
-    "ritual_list_drop_QHelpSearchQuery": ["nothing", "address"]
+    "ritual_list_drop_QHelpSearchQuery": ["nothing", "address"],
+    "ritual_ZN16QHelpSearchQueryC1ERKS_": ["address", "address"],
+    "ritual_get_16QHelpSearchQuery9fieldName": ["int", "address"],
+    "ritual_set_16QHelpSearchQuery9fieldName": ["nothing", "address", "int"],
+    "ritual_get_16QHelpSearchQuery8wordList": ["address", "address"],
+    "ritual_set_16QHelpSearchQuery8wordList": [
+      "nothing", "address", "address"
+    ]
   }
 }

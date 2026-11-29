@@ -6,6 +6,125 @@
   ],
   "sigils": {
     "ritual_ZN15QQuickContext2D5StateC1Ev": ["address"],
-    "ritual_ZN15QQuickContext2D5StateD1Ev": ["nothing", "address"]
+    "ritual_ZN15QQuickContext2D5StateD1Ev": ["nothing", "address"],
+    "ritual_ZN15QQuickContext2D5StateC1ERKS0_": ["address", "address"],
+    "ritual_get_15QQuickContext2D5State6matrix": ["address", "address"],
+    "ritual_set_15QQuickContext2D5State6matrix": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuickContext2D5State8clipPath": ["address", "address"],
+    "ritual_set_15QQuickContext2D5State8clipPath": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuickContext2D5State11strokeStyle": ["address", "address"],
+    "ritual_set_15QQuickContext2D5State11strokeStyle": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuickContext2D5State9fillStyle": ["address", "address"],
+    "ritual_set_15QQuickContext2D5State9fillStyle": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuickContext2D5State18fillPatternRepeatX": [
+      "bool", "address"
+    ],
+    "ritual_set_15QQuickContext2D5State18fillPatternRepeatX": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QQuickContext2D5State18fillPatternRepeatY": [
+      "bool", "address"
+    ],
+    "ritual_set_15QQuickContext2D5State18fillPatternRepeatY": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QQuickContext2D5State20strokePatternRepeatX": [
+      "bool", "address"
+    ],
+    "ritual_set_15QQuickContext2D5State20strokePatternRepeatX": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QQuickContext2D5State20strokePatternRepeatY": [
+      "bool", "address"
+    ],
+    "ritual_set_15QQuickContext2D5State20strokePatternRepeatY": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QQuickContext2D5State13invertibleCTM": ["bool", "address"],
+    "ritual_set_15QQuickContext2D5State13invertibleCTM": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QQuickContext2D5State4clip": ["bool", "address"],
+    "ritual_set_15QQuickContext2D5State4clip": ["nothing", "address", "bool"],
+    "ritual_get_15QQuickContext2D5State8fillRule": ["int", "address"],
+    "ritual_set_15QQuickContext2D5State8fillRule": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QQuickContext2D5State11globalAlpha": ["double", "address"],
+    "ritual_set_15QQuickContext2D5State11globalAlpha": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_15QQuickContext2D5State9lineWidth": ["double", "address"],
+    "ritual_set_15QQuickContext2D5State9lineWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_15QQuickContext2D5State7lineCap": ["int", "address"],
+    "ritual_set_15QQuickContext2D5State7lineCap": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QQuickContext2D5State8lineJoin": ["int", "address"],
+    "ritual_set_15QQuickContext2D5State8lineJoin": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QQuickContext2D5State8lineDash": ["address", "address"],
+    "ritual_set_15QQuickContext2D5State8lineDash": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuickContext2D5State14lineDashOffset": [
+      "double", "address"
+    ],
+    "ritual_set_15QQuickContext2D5State14lineDashOffset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_15QQuickContext2D5State10miterLimit": ["double", "address"],
+    "ritual_set_15QQuickContext2D5State10miterLimit": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_15QQuickContext2D5State13shadowOffsetX": [
+      "double", "address"
+    ],
+    "ritual_set_15QQuickContext2D5State13shadowOffsetX": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_15QQuickContext2D5State13shadowOffsetY": [
+      "double", "address"
+    ],
+    "ritual_set_15QQuickContext2D5State13shadowOffsetY": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_15QQuickContext2D5State10shadowBlur": ["double", "address"],
+    "ritual_set_15QQuickContext2D5State10shadowBlur": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_15QQuickContext2D5State11shadowColor": ["address", "address"],
+    "ritual_set_15QQuickContext2D5State11shadowColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuickContext2D5State24globalCompositeOperation": [
+      "int", "address"
+    ],
+    "ritual_set_15QQuickContext2D5State24globalCompositeOperation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QQuickContext2D5State4font": ["address", "address"],
+    "ritual_set_15QQuickContext2D5State4font": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuickContext2D5State9textAlign": ["int", "address"],
+    "ritual_set_15QQuickContext2D5State9textAlign": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QQuickContext2D5State12textBaseline": ["int", "address"],
+    "ritual_set_15QQuickContext2D5State12textBaseline": [
+      "nothing", "address", "int"
+    ]
   }
 }

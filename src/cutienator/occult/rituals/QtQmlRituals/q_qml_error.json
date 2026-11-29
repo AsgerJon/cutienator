@@ -36,6 +36,8 @@
     "ritual_list_add_QQmlError": ["nothing", "address", "address"],
     "ritual_list_size_QQmlError": ["long long", "address"],
     "ritual_list_at_QQmlError": ["address", "address", "long long"],
-    "ritual_list_drop_QQmlError": ["nothing", "address"]
+    "ritual_list_drop_QQmlError": ["nothing", "address"],
+    "ritual_get_9QQmlError1d": ["address", "address"],
+    "ritual_set_9QQmlError1d": ["nothing", "address", "address"]
   }
 }

@@ -8,6 +8,8 @@
     "ritual_ZN17QFrontFaceForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN17QFrontFaceForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN17QFrontFaceForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN17QFrontFaceForeignC1Ev": ["address"],
+    "ritual_ZN17QFrontFaceForeignC1ERKS_": ["address", "address"]
   }
 }

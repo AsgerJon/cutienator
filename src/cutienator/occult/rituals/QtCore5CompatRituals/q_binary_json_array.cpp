@@ -335,3 +335,39 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QBinaryJsonArray__QBinaryJsonArray(QBinaryJsonArray *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QBinaryJsonPrivate::MutableData *
+//      QBinaryJsonArray::d
+extern "C" Q_DECL_EXPORT
+QBinaryJsonPrivate::MutableData *ritual_get_16QBinaryJsonArray1d(
+    QBinaryJsonArray *self) {
+  return self->d;
+}
+
+//  writes the data member QBinaryJsonPrivate::MutableData *
+//      QBinaryJsonArray::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QBinaryJsonArray1d(
+    QBinaryJsonArray *self,
+    QBinaryJsonPrivate::MutableData *value) {
+  self->d = value;
+}
+
+//  reads the data member QBinaryJsonPrivate::Array * QBinaryJsonArray::a
+extern "C" Q_DECL_EXPORT
+QBinaryJsonPrivate::Array *ritual_get_16QBinaryJsonArray1a(
+    QBinaryJsonArray *self) {
+  return self->a;
+}
+
+//  writes the data member QBinaryJsonPrivate::Array * QBinaryJsonArray::a
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QBinaryJsonArray1a(
+    QBinaryJsonArray *self,
+    QBinaryJsonPrivate::Array *value) {
+  self->a = value;
+}

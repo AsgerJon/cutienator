@@ -16,13 +16,15 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, WAIT
 from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QObject
   from . import QQmlEngine
@@ -61,7 +63,16 @@ class ReferenceObject(QV4.Heap.Object, QV4.Heap.ReferenceObjectData):
   'isAlwaysDirty', 'setAlwaysDirty', 'isConnected', 'destroy',
   'connectToNotifySignal', 'connectToBindable', 'hasFlag', 'setFlag'. None
   can be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QV4::Heap::ReferenceObject that
+  Python can read are attributes, 6 in all: 'm_function', 'm_property',
+  'm_statementIndex', 'm_flags', 'referenceEndpoint', 'bindableNotifier'; see
+  the section 'NAMESPACE'.
+
+  What has no ritual
+  ------------------
+
+  1 of the 25 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
 
   What to expect
   --------------
@@ -74,6 +85,9 @@ class ReferenceObject(QV4.Heap.Object, QV4.Heap.ReferenceObjectData):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::ReferenceObject.
+  - Each name of Qt's QV4::Heap::ReferenceObject that has no cute function
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QV4::Heap::ReferenceObject, each a class in
@@ -157,12 +171,97 @@ class ReferenceObject(QV4.Heap.Object, QV4.Heap.ReferenceObjectData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Heap::ReferenceObject, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_function = Field()
+  m_property = Field()
+  m_statementIndex = Field()
+  m_flags = Field()
+  referenceEndpoint = Field()
+  bindableNotifier = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_function.GET
+  def _getM_function(self) -> Optional[QV4.Function]:
+    """
+    Reads Qt's data member 'const QV4::Function *
+    QV4::Heap::ReferenceObject::m_function'.
+    """
+    #  reads the data member const Function *
+    #      QV4::Heap::ReferenceObject::m_function
+    address = self.uglySide.call(
+        'ritual_get_3QV44Heap15ReferenceObject10m_function',
+    )
+    return QV4.Function._cuteAt(address)
+
+  @m_property.GET
+  def _getM_property(self) -> int:
+    """
+    Reads Qt's data member 'int QV4::Heap::ReferenceObject::m_property'.
+    """
+    #  reads the data member int QV4::Heap::ReferenceObject::m_property
+    return self.uglySide.call(
+        'ritual_get_3QV44Heap15ReferenceObject10m_property',
+    )
+
+  @m_statementIndex.GET
+  def _getM_statementIndex(self) -> int:
+    """
+    Reads Qt's data member 'quint16
+    QV4::Heap::ReferenceObject::m_statementIndex'.
+    """
+    #  reads the data member quint16
+    #      QV4::Heap::ReferenceObject::m_statementIndex
+    return self.uglySide.call(
+        'ritual_get_3QV44Heap15ReferenceObject16m_statementIndex',
+    )
+
+  @m_flags.GET
+  def _getM_flags(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QV4::Heap::ReferenceObject::m_flags'.
+    """
+    #  reads the data member quint8 QV4::Heap::ReferenceObject::m_flags
+    return self.uglySide.call(
+        'ritual_get_3QV44Heap15ReferenceObject7m_flags',
+    )
+
+  @referenceEndpoint.GET
+  def _getReferenceEndpoint(
+      self,
+  ) -> Optional[QV4.Heap.ReferenceObjectEndpoint]:
+    """
+    Reads Qt's data member 'QV4::Heap::ReferenceObjectEndpoint *
+    QV4::Heap::ReferenceObject::referenceEndpoint'.
+    """
+    #  reads the data member ReferenceObjectEndpoint *
+    #      QV4::Heap::ReferenceObject::referenceEndpoint
+    address = self.uglySide.call(
+        'ritual_get_3QV44Heap15ReferenceObject17referenceEndpoint',
+    )
+    return QV4.Heap.ReferenceObjectEndpoint._cuteAt(address)
+
+  @bindableNotifier.GET
+  def _getBindableNotifier(self) -> Optional[QPropertyNotifier]:
+    """
+    Reads Qt's data member 'QPropertyNotifier *
+    QV4::Heap::ReferenceObject::bindableNotifier'.
+    """
+    #  reads the data member QPropertyNotifier *
+    #      QV4::Heap::ReferenceObject::bindableNotifier
+    address = self.uglySide.call(
+        'ritual_get_3QV44Heap15ReferenceObject16bindableNotifier',
+    )
+    from ..QtCore import QPropertyNotifier
+    return QPropertyNotifier._cuteAt(address)
 
   def flags(self) -> Flags:
     """
@@ -356,6 +455,101 @@ class ReferenceObject(QV4.Heap.Object, QV4.Heap.ReferenceObjectData):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_function.SET
+  def _setM_function(self, value: QV4.Function) -> None:
+    """
+    Writes Qt's data member 'const QV4::Function *
+    QV4::Heap::ReferenceObject::m_function'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Function, NoneType)):
+      raise TypeException('m_function', value, QV4.Function, NoneType)
+    #  writes the data member const Function *
+    #      QV4::Heap::ReferenceObject::m_function
+    self.uglySide.call(
+        'ritual_set_3QV44Heap15ReferenceObject10m_function',
+        self._addressOf(value),
+    )
+
+  @m_property.SET
+  def _setM_property(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QV4::Heap::ReferenceObject::m_property'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_property', value, int)
+    #  writes the data member int QV4::Heap::ReferenceObject::m_property
+    self.uglySide.call(
+        'ritual_set_3QV44Heap15ReferenceObject10m_property', value,
+    )
+
+  @m_statementIndex.SET
+  def _setM_statementIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16
+    QV4::Heap::ReferenceObject::m_statementIndex'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_statementIndex', value, int)
+    #  writes the data member quint16
+    #      QV4::Heap::ReferenceObject::m_statementIndex
+    self.uglySide.call(
+        'ritual_set_3QV44Heap15ReferenceObject16m_statementIndex', value,
+    )
+
+  @m_flags.SET
+  def _setM_flags(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QV4::Heap::ReferenceObject::m_flags'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_flags', value, int)
+    #  writes the data member quint8 QV4::Heap::ReferenceObject::m_flags
+    self.uglySide.call(
+        'ritual_set_3QV44Heap15ReferenceObject7m_flags', value,
+    )
+
+  @referenceEndpoint.SET
+  def _setReferenceEndpoint(
+      self,
+      value: QV4.Heap.ReferenceObjectEndpoint,
+  ) -> None:
+    """
+    Writes Qt's data member 'QV4::Heap::ReferenceObjectEndpoint *
+    QV4::Heap::ReferenceObject::referenceEndpoint'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Heap.ReferenceObjectEndpoint, NoneType)):
+      raise TypeException(
+          'referenceEndpoint', value, QV4.Heap.ReferenceObjectEndpoint, NoneType)
+    #  writes the data member ReferenceObjectEndpoint *
+    #      QV4::Heap::ReferenceObject::referenceEndpoint
+    self.uglySide.call(
+        'ritual_set_3QV44Heap15ReferenceObject17referenceEndpoint',
+        self._addressOf(value),
+    )
+
+  @bindableNotifier.SET
+  def _setBindableNotifier(self, value: QPropertyNotifier) -> None:
+    """
+    Writes Qt's data member 'QPropertyNotifier *
+    QV4::Heap::ReferenceObject::bindableNotifier'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPropertyNotifier
+    if not isinstance(value, (QPropertyNotifier, NoneType)):
+      raise TypeException(
+          'bindableNotifier', value, QPropertyNotifier, NoneType)
+    #  writes the data member QPropertyNotifier *
+    #      QV4::Heap::ReferenceObject::bindableNotifier
+    self.uglySide.call(
+        'ritual_set_3QV44Heap15ReferenceObject16bindableNotifier',
+        self._addressOf(value),
+    )
+
   @overload(QV4.Heap.Object)
   @overload(NoneType)
   def setObject(self, object: Optional[QV4.Heap.Object]) -> None:
@@ -483,6 +677,19 @@ class ReferenceObject(QV4.Heap.Object, QV4.Heap.ReferenceObjectData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::Heap::ReferenceObject::ReferenceObject()': the compiler
+    refuses its ritual as it would be written here: call to deleted function
+    'operator new'.
+    """
+    raise NotImplementedError(
+        "'QV4.Heap.ReferenceObject.__init__' has no cute function yet. Qt's "
+        "'QV4::Heap::ReferenceObject::ReferenceObject()': the compiler "
+        "refuses its ritual as it would be written here: call to deleted "
+        "function 'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

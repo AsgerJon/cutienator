@@ -16,10 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -51,7 +53,9 @@ class QDeclarativePluginParameter(QObject):
   that Python can call so far, 10 names in all: 'metaObject', 'tr',
   'setName', 'name', 'setValue', 'value', 'isInitialized', 'nameChanged',
   'valueChanged', 'initialized'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QDeclarativePluginParameter that
+  Python can read are attributes, 2 in all: 'name_', 'value_'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -151,12 +155,44 @@ class QDeclarativePluginParameter(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativePluginParameter, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  name_ = Field()
+  value_ = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name_.GET
+  def _getName_(self) -> str:
+    """
+    Reads Qt's data member 'QString QDeclarativePluginParameter::name_'.
+    """
+    #  reads the data member QString QDeclarativePluginParameter::name_
+    return self.uglySide.call(
+        'ritual_get_27QDeclarativePluginParameter5name_',
+    )
+
+  @value_.GET
+  def _getValue_(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QDeclarativePluginParameter::value_' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QDeclarativePluginParameter. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVariant QDeclarativePluginParameter::value_
+    address = self.uglySide.call(
+        'ritual_get_27QDeclarativePluginParameter6value_',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -233,6 +269,34 @@ class QDeclarativePluginParameter(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name_.SET
+  def _setName_(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDeclarativePluginParameter::name_'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name_', value, str)
+    #  writes the data member QString QDeclarativePluginParameter::name_
+    self.uglySide.call(
+        'ritual_set_27QDeclarativePluginParameter5name_', value,
+    )
+
+  @value_.SET
+  def _setValue_(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QDeclarativePluginParameter::value_'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('value_', value, QVariant)
+    #  writes the data member QVariant QDeclarativePluginParameter::value_
+    self.uglySide.call(
+        'ritual_set_27QDeclarativePluginParameter6value_',
+        self._valueOf(value),
+    )
 
   @overload(str)
   def setName(self, name: str) -> None:
@@ -388,3 +452,17 @@ class QDeclarativePluginParameter(QObject):
     self.uglySide.call(
         'ritual_ZN27QDeclarativePluginParameter11initializedEv',
     )
+
+
+#  Qt's 'QList<QDeclarativePluginParameter *>': the list of
+#  QDeclarativePluginParameter, which 'QList[QDeclarativePluginParameter]'
+#  gives. It is made here, so that there is one as soon as there can be a
+#  QDeclarativePluginParameter.
+QList.createKind(
+    QDeclarativePluginParameter, 'address',
+    make='ritual_list_make_QDeclarativePluginParameter_ptr',
+    add='ritual_list_add_QDeclarativePluginParameter_ptr',
+    size='ritual_list_size_QDeclarativePluginParameter_ptr',
+    at='ritual_list_at_QDeclarativePluginParameter_ptr',
+    drop='ritual_list_drop_QDeclarativePluginParameter_ptr',
+)

@@ -12,7 +12,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -57,7 +59,8 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
   'reset', 'hasNotifySignal', 'needsNotifySignal', 'connectNotifySignal',
   'isWritable', 'isBindable', 'isDesignable', 'isResettable', 'object',
   'index', 'property', 'method'. It can be made from Python, in 8 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQmlProperty that Python can read are
+  attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -140,12 +143,28 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlProperty, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QQmlPropertyPrivate]:
+    """
+    Reads Qt's data member 'QQmlPropertyPrivate * QQmlProperty::d'.
+    """
+    #  reads the data member QQmlPropertyPrivate * QQmlProperty::d
+    address = self.uglySide.call('ritual_get_12QQmlProperty1d')
+    from . import QQmlPropertyPrivate
+    return QQmlPropertyPrivate._cuteAt(address)
 
   def type(self) -> Type:
     """
@@ -748,6 +767,18 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d.SET
+  def _setD(self, value: QQmlPropertyPrivate) -> None:
+    """
+    Writes Qt's data member 'QQmlPropertyPrivate * QQmlProperty::d'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlPropertyPrivate
+    if not isinstance(value, (QQmlPropertyPrivate, NoneType)):
+      raise TypeException('d', value, QQmlPropertyPrivate, NoneType)
+    #  writes the data member QQmlPropertyPrivate * QQmlProperty::d
+    self.uglySide.call('ritual_set_12QQmlProperty1d', self._addressOf(value))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -755,6 +786,17 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlProperty:
+    """
+    Gives a new QQmlProperty made by Qt's copy constructor: a C++
+    QQmlProperty of its own, which Python owns, holding what this one holds.
+    """
+    return QQmlProperty(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlProperty:
+    """As '__copy__': C++ copies a QQmlProperty whole."""
+    return QQmlProperty(self)
 
   @overload(THIS)
   def __eq__(self, other: QQmlProperty) -> bool:

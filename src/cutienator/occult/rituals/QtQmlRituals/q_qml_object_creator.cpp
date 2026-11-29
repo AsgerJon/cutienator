@@ -518,3 +518,306 @@ void ritual_drop_QQmlObjectCreator__QQmlRefPointer_QQmlContextData(
     QQmlRefPointer<QQmlContextData> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/qqmlerror.h>
+#include <QtQml/6.12.0/QtQml/private/qqmlpropertycache_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QQmlError> QQmlObjectCreator::errors
+extern "C" Q_DECL_EXPORT
+QList<QQmlError> *ritual_get_17QQmlObjectCreator6errors(
+    QQmlObjectCreator *self) {
+  return &self->errors;
+}
+
+//  writes the data member QList<QQmlError> QQmlObjectCreator::errors
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlObjectCreator6errors(
+    QQmlObjectCreator *self,
+    const QList<QQmlError> *value) {
+  self->errors = *value;
+}
+
+//  reads the data member QQmlEngine * QQmlObjectCreator::engine
+extern "C" Q_DECL_EXPORT
+QQmlEngine *ritual_get_17QQmlObjectCreator6engine(QQmlObjectCreator *self) {
+  return self->engine;
+}
+
+//  writes the data member QQmlEngine * QQmlObjectCreator::engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlObjectCreator6engine(
+    QQmlObjectCreator *self,
+    QQmlEngine *value) {
+  self->engine = value;
+}
+
+//  reads the data member QV4::ExecutionEngine * QQmlObjectCreator::v4
+extern "C" Q_DECL_EXPORT
+QV4::ExecutionEngine *ritual_get_17QQmlObjectCreator2v4(
+    QQmlObjectCreator *self) {
+  return self->v4;
+}
+
+//  writes the data member QV4::ExecutionEngine * QQmlObjectCreator::v4
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlObjectCreator2v4(
+    QQmlObjectCreator *self,
+    QV4::ExecutionEngine *value) {
+  self->v4 = value;
+}
+
+//  reads the data member QString QQmlObjectCreator::m_inlineComponentName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QQmlObjectCreator21m_inlineComponentName(
+    QQmlObjectCreator *self) {
+  return new QString(self->m_inlineComponentName);
+}
+
+//  writes the data member QString QQmlObjectCreator::m_inlineComponentName
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlObjectCreator21m_inlineComponentName(
+    QQmlObjectCreator *self,
+    const QString *value) {
+  self->m_inlineComponentName = *value;
+}
+
+//  reads the data member const QV4::CompiledData::Unit *
+//      QQmlObjectCreator::qmlUnit
+extern "C" Q_DECL_EXPORT
+const QV4::CompiledData::Unit *ritual_get_17QQmlObjectCreator7qmlUnit(
+    QQmlObjectCreator *self) {
+  return self->qmlUnit;
+}
+
+//  writes the data member const QV4::CompiledData::Unit *
+//      QQmlObjectCreator::qmlUnit
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlObjectCreator7qmlUnit(
+    QQmlObjectCreator *self,
+    const QV4::CompiledData::Unit *value) {
+  self->qmlUnit = value;
+}
+
+//  reads the data member const QQmlPropertyCacheVector *
+//      QQmlObjectCreator::propertyCaches
+extern "C" Q_DECL_EXPORT
+const QQmlPropertyCacheVector *ritual_get_17QQmlObjectCreator14propertyCaches(
+    QQmlObjectCreator *self) {
+  return self->propertyCaches;
+}
+
+//  writes the data member const QQmlPropertyCacheVector *
+//      QQmlObjectCreator::propertyCaches
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlObjectCreator14propertyCaches(
+    QQmlObjectCreator *self,
+    const QQmlPropertyCacheVector *value) {
+  self->propertyCaches = value;
+}
+
+//  reads the data member bool QQmlObjectCreator::topLevelCreator
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQmlObjectCreator15topLevelCreator(
+    QQmlObjectCreator *self) {
+  return self->topLevelCreator;
+}
+
+//  writes the data member bool QQmlObjectCreator::topLevelCreator
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlObjectCreator15topLevelCreator(
+    QQmlObjectCreator *self,
+    bool value) {
+  self->topLevelCreator = value;
+}
+
+//  reads the data member bool QQmlObjectCreator::isContextObject
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQmlObjectCreator15isContextObject(
+    QQmlObjectCreator *self) {
+  return self->isContextObject;
+}
+
+//  writes the data member bool QQmlObjectCreator::isContextObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlObjectCreator15isContextObject(
+    QQmlObjectCreator *self,
+    bool value) {
+  self->isContextObject = value;
+}
+
+//  reads the data member QQmlIncubatorPrivate * QQmlObjectCreator::incubator
+extern "C" Q_DECL_EXPORT
+QQmlIncubatorPrivate *ritual_get_17QQmlObjectCreator9incubator(
+    QQmlObjectCreator *self) {
+  return self->incubator;
+}
+
+//  writes the data member QQmlIncubatorPrivate *
+//      QQmlObjectCreator::incubator
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlObjectCreator9incubator(
+    QQmlObjectCreator *self,
+    QQmlIncubatorPrivate *value) {
+  self->incubator = value;
+}
+
+//  reads the data member QObject * QQmlObjectCreator::_qobject
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_17QQmlObjectCreator8_qobject(QQmlObjectCreator *self) {
+  return self->_qobject;
+}
+
+//  writes the data member QObject * QQmlObjectCreator::_qobject
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlObjectCreator8_qobject(
+    QQmlObjectCreator *self,
+    QObject *value) {
+  self->_qobject = value;
+}
+
+//  reads the data member QObject * QQmlObjectCreator::_scopeObject
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_17QQmlObjectCreator12_scopeObject(
+    QQmlObjectCreator *self) {
+  return self->_scopeObject;
+}
+
+//  writes the data member QObject * QQmlObjectCreator::_scopeObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlObjectCreator12_scopeObject(
+    QQmlObjectCreator *self,
+    QObject *value) {
+  self->_scopeObject = value;
+}
+
+//  reads the data member QObject * QQmlObjectCreator::_bindingTarget
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_17QQmlObjectCreator14_bindingTarget(
+    QQmlObjectCreator *self) {
+  return self->_bindingTarget;
+}
+
+//  writes the data member QObject * QQmlObjectCreator::_bindingTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlObjectCreator14_bindingTarget(
+    QQmlObjectCreator *self,
+    QObject *value) {
+  self->_bindingTarget = value;
+}
+
+//  reads the data member const QQmlPropertyData *
+//      QQmlObjectCreator::_valueTypeProperty
+extern "C" Q_DECL_EXPORT
+const QQmlPropertyData *ritual_get_17QQmlObjectCreator18_valueTypeProperty(
+    QQmlObjectCreator *self) {
+  return self->_valueTypeProperty;
+}
+
+//  writes the data member const QQmlPropertyData *
+//      QQmlObjectCreator::_valueTypeProperty
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlObjectCreator18_valueTypeProperty(
+    QQmlObjectCreator *self,
+    const QQmlPropertyData *value) {
+  self->_valueTypeProperty = value;
+}
+
+//  reads the data member int QQmlObjectCreator::_compiledObjectIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QQmlObjectCreator20_compiledObjectIndex(
+    QQmlObjectCreator *self) {
+  return self->_compiledObjectIndex;
+}
+
+//  writes the data member int QQmlObjectCreator::_compiledObjectIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlObjectCreator20_compiledObjectIndex(
+    QQmlObjectCreator *self,
+    int value) {
+  self->_compiledObjectIndex = value;
+}
+
+//  reads the data member const QV4::CompiledData::Object *
+//      QQmlObjectCreator::_compiledObject
+extern "C" Q_DECL_EXPORT
+const QV4::CompiledData::Object *ritual_get_17QQmlObjectCreator15_compiledObject(
+    QQmlObjectCreator *self) {
+  return self->_compiledObject;
+}
+
+//  writes the data member const QV4::CompiledData::Object *
+//      QQmlObjectCreator::_compiledObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlObjectCreator15_compiledObject(
+    QQmlObjectCreator *self,
+    const QV4::CompiledData::Object *value) {
+  self->_compiledObject = value;
+}
+
+//  reads the data member QQmlData * QQmlObjectCreator::_ddata
+extern "C" Q_DECL_EXPORT
+QQmlData *ritual_get_17QQmlObjectCreator6_ddata(QQmlObjectCreator *self) {
+  return self->_ddata;
+}
+
+//  writes the data member QQmlData * QQmlObjectCreator::_ddata
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlObjectCreator6_ddata(
+    QQmlObjectCreator *self,
+    QQmlData *value) {
+  self->_ddata = value;
+}
+
+//  reads the data member QQmlPropertyCache::ConstPtr
+//      QQmlObjectCreator::_propertyCache
+extern "C" Q_DECL_EXPORT
+QQmlPropertyCache::ConstPtr *ritual_get_17QQmlObjectCreator14_propertyCache(
+    QQmlObjectCreator *self) {
+  return &self->_propertyCache;
+}
+
+//  writes the data member QQmlPropertyCache::ConstPtr
+//      QQmlObjectCreator::_propertyCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlObjectCreator14_propertyCache(
+    QQmlObjectCreator *self,
+    const QQmlPropertyCache::ConstPtr *value) {
+  self->_propertyCache = *value;
+}
+
+//  reads the data member QQmlVMEMetaObject *
+//      QQmlObjectCreator::_vmeMetaObject
+extern "C" Q_DECL_EXPORT
+QQmlVMEMetaObject *ritual_get_17QQmlObjectCreator14_vmeMetaObject(
+    QQmlObjectCreator *self) {
+  return self->_vmeMetaObject;
+}
+
+//  writes the data member QQmlVMEMetaObject *
+//      QQmlObjectCreator::_vmeMetaObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlObjectCreator14_vmeMetaObject(
+    QQmlObjectCreator *self,
+    QQmlVMEMetaObject *value) {
+  self->_vmeMetaObject = value;
+}
+
+//  reads the data member QV4::QmlContext * QQmlObjectCreator::_qmlContext
+extern "C" Q_DECL_EXPORT
+QV4::QmlContext *ritual_get_17QQmlObjectCreator11_qmlContext(
+    QQmlObjectCreator *self) {
+  return self->_qmlContext;
+}
+
+//  writes the data member QV4::QmlContext * QQmlObjectCreator::_qmlContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlObjectCreator11_qmlContext(
+    QQmlObjectCreator *self,
+    QV4::QmlContext *value) {
+  self->_qmlContext = value;
+}

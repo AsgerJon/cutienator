@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -61,7 +63,9 @@ class ThemeManager(QObject):
   'setLabelBorderEnabled', 'setFont', 'setBackgroundEnabled',
   'setGridEnabled', 'setLabelBackgroundEnabled', 'setColorStyle'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's ThemeManager that Python can read are
+  attributes, 3 in all: 'm_activeTheme', 'm_themes', 'm_controller'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -785,12 +789,53 @@ class ThemeManager(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ThemeManager, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_activeTheme = Field()
+  m_themes = Field()
+  m_controller = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_activeTheme.GET
+  def _getM_activeTheme(self) -> Optional[Q3DTheme]:
+    """
+    Reads Qt's data member 'Q3DTheme * ThemeManager::m_activeTheme'.
+    """
+    #  reads the data member Q3DTheme * ThemeManager::m_activeTheme
+    address = self.uglySide.call('ritual_get_12ThemeManager13m_activeTheme')
+    return Q3DTheme._cuteAt(address)
+
+  @m_themes.GET
+  def _getM_themes(self) -> QList[Q3DTheme]:
+    """
+    Reads Qt's data member 'QList<Q3DTheme *> ThemeManager::m_themes' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this ThemeManager. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<Q3DTheme *> ThemeManager::m_themes
+    address = self.uglySide.call('ritual_get_12ThemeManager8m_themes')
+    return QList[Q3DTheme]._cuteInside(address, self)
+
+  @m_controller.GET
+  def _getM_controller(self) -> Optional[Abstract3DController]:
+    """
+    Reads Qt's data member 'Abstract3DController *
+    ThemeManager::m_controller'.
+    """
+    #  reads the data member Abstract3DController *
+    #      ThemeManager::m_controller
+    address = self.uglySide.call('ritual_get_12ThemeManager12m_controller')
+    from . import Abstract3DController
+    return Abstract3DController._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -846,6 +891,51 @@ class ThemeManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_activeTheme.SET
+  def _setM_activeTheme(self, value: Q3DTheme) -> None:
+    """
+    Writes Qt's data member 'Q3DTheme * ThemeManager::m_activeTheme'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Q3DTheme, NoneType)):
+      raise TypeException('m_activeTheme', value, Q3DTheme, NoneType)
+    #  writes the data member Q3DTheme * ThemeManager::m_activeTheme
+    self.uglySide.call(
+        'ritual_set_12ThemeManager13m_activeTheme', self._addressOf(value),
+    )
+
+  @m_themes.SET
+  def _setM_themes(self, value: QList[Q3DTheme]) -> None:
+    """
+    Writes Qt's data member 'QList<Q3DTheme *> ThemeManager::m_themes'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Q3DTheme](value)
+    if not isinstance(value, QList[Q3DTheme]):
+      raise TypeException('m_themes', value, QList[Q3DTheme])
+    #  writes the data member QList<Q3DTheme *> ThemeManager::m_themes
+    self.uglySide.call(
+        'ritual_set_12ThemeManager8m_themes', self._valueOf(value),
+    )
+
+  @m_controller.SET
+  def _setM_controller(self, value: Abstract3DController) -> None:
+    """
+    Writes Qt's data member 'Abstract3DController *
+    ThemeManager::m_controller'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import Abstract3DController
+    if not isinstance(value, (Abstract3DController, NoneType)):
+      raise TypeException(
+          'm_controller', value, Abstract3DController, NoneType)
+    #  writes the data member Abstract3DController *
+    #      ThemeManager::m_controller
+    self.uglySide.call(
+        'ritual_set_12ThemeManager12m_controller', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

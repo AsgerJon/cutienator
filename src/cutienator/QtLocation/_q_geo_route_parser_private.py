@@ -15,15 +15,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObjectPrivate
+from . import QGeoRouteParser
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QUrl
-  from . import QGeoRouteParser, QGeoRouteRequest
+  from . import QGeoRouteRequest
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -45,7 +48,8 @@ class QGeoRouteParserPrivate(QObjectPrivate):
   Every function of Qt's QGeoRouteParserPrivate that has a ritual and that
   Python can call so far, 2 names in all: 'q_func', 'requestUrl'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QGeoRouteParserPrivate that Python can
+  read are attributes, 1 in all: 'trafficSide'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -133,12 +137,30 @@ class QGeoRouteParserPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoRouteParserPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  trafficSide = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @trafficSide.GET
+  def _getTrafficSide(self) -> QGeoRouteParser.TrafficSide:
+    """
+    Reads Qt's data member 'QGeoRouteParser::TrafficSide
+    QGeoRouteParserPrivate::trafficSide'.
+    """
+    #  reads the data member QGeoRouteParser::TrafficSide
+    #      QGeoRouteParserPrivate::trafficSide
+    return QGeoRouteParser.TrafficSide(self.uglySide.call(
+        'ritual_get_22QGeoRouteParserPrivate11trafficSide',
+    ))
 
   @overload(QGeoRouteRequest, str)
   def requestUrl(self, request: QGeoRouteRequest, prefix: str) -> QUrl:
@@ -178,6 +200,21 @@ class QGeoRouteParserPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @trafficSide.SET
+  def _setTrafficSide(self, value: QGeoRouteParser.TrafficSide) -> None:
+    """
+    Writes Qt's data member 'QGeoRouteParser::TrafficSide
+    QGeoRouteParserPrivate::trafficSide'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QGeoRouteParser.TrafficSide):
+      raise TypeException('trafficSide', value, QGeoRouteParser.TrafficSide)
+    #  writes the data member QGeoRouteParser::TrafficSide
+    #      QGeoRouteParserPrivate::trafficSide
+    self.uglySide.call(
+        'ritual_set_22QGeoRouteParserPrivate11trafficSide', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -241,7 +278,6 @@ class QGeoRouteParserPrivate(QObjectPrivate):
     address = self.uglySide.call(
         'ritual_ZN22QGeoRouteParserPrivate6q_funcEv',
     )
-    from . import QGeoRouteParser
     return QGeoRouteParser._cuteAt(address)
 
   @staticmethod

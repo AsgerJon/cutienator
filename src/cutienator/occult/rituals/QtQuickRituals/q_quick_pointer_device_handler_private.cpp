@@ -97,3 +97,81 @@ bool ritual_take_QQuickPointerDeviceHandlerPrivate(
     void *call) {
   return static_cast<CuteQQuickPointerDeviceHandlerPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickPointerDeviceHandlerPrivate::QQuickPointerDeviceHandlerPrivate()
+extern "C" Q_DECL_EXPORT
+QQuickPointerDeviceHandlerPrivate *ritual_ZN33QQuickPointerDeviceHandlerPrivateC1Ev() {
+  return new CuteQQuickPointerDeviceHandlerPrivate();
+}
+
+//  reads the data member QPointingDevice::DeviceTypes
+//      QQuickPointerDeviceHandlerPrivate::acceptedDevices
+extern "C" Q_DECL_EXPORT
+int ritual_get_33QQuickPointerDeviceHandlerPrivate15acceptedDevices(
+    QQuickPointerDeviceHandlerPrivate *self) {
+  return static_cast<int>(self->acceptedDevices.toInt());
+}
+
+//  writes the data member QPointingDevice::DeviceTypes
+//      QQuickPointerDeviceHandlerPrivate::acceptedDevices
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QQuickPointerDeviceHandlerPrivate15acceptedDevices(
+    QQuickPointerDeviceHandlerPrivate *self,
+    int value) {
+  self->acceptedDevices = QFlags<QInputDevice::DeviceType>::fromInt(value);
+}
+
+//  reads the data member QPointingDevice::PointerTypes
+//      QQuickPointerDeviceHandlerPrivate::acceptedPointerTypes
+extern "C" Q_DECL_EXPORT
+int ritual_get_33QQuickPointerDeviceHandlerPrivate20acceptedPointerTypes(
+    QQuickPointerDeviceHandlerPrivate *self) {
+  return static_cast<int>(self->acceptedPointerTypes.toInt());
+}
+
+//  writes the data member QPointingDevice::PointerTypes
+//      QQuickPointerDeviceHandlerPrivate::acceptedPointerTypes
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QQuickPointerDeviceHandlerPrivate20acceptedPointerTypes(
+    QQuickPointerDeviceHandlerPrivate *self,
+    int value) {
+  self->acceptedPointerTypes = QFlags<QPointingDevice::PointerType>::fromInt(value);
+}
+
+//  reads the data member Qt::MouseButtons
+//      QQuickPointerDeviceHandlerPrivate::acceptedButtons
+extern "C" Q_DECL_EXPORT
+int ritual_get_33QQuickPointerDeviceHandlerPrivate15acceptedButtons(
+    QQuickPointerDeviceHandlerPrivate *self) {
+  return static_cast<int>(self->acceptedButtons.toInt());
+}
+
+//  writes the data member Qt::MouseButtons
+//      QQuickPointerDeviceHandlerPrivate::acceptedButtons
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QQuickPointerDeviceHandlerPrivate15acceptedButtons(
+    QQuickPointerDeviceHandlerPrivate *self,
+    int value) {
+  self->acceptedButtons = QFlags<Qt::MouseButton>::fromInt(value);
+}
+
+//  reads the data member Qt::KeyboardModifiers
+//      QQuickPointerDeviceHandlerPrivate::acceptedModifiers
+extern "C" Q_DECL_EXPORT
+int ritual_get_33QQuickPointerDeviceHandlerPrivate17acceptedModifiers(
+    QQuickPointerDeviceHandlerPrivate *self) {
+  return static_cast<int>(self->acceptedModifiers.toInt());
+}
+
+//  writes the data member Qt::KeyboardModifiers
+//      QQuickPointerDeviceHandlerPrivate::acceptedModifiers
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QQuickPointerDeviceHandlerPrivate17acceptedModifiers(
+    QQuickPointerDeviceHandlerPrivate *self,
+    int value) {
+  self->acceptedModifiers = QFlags<Qt::KeyboardModifier>::fromInt(value);
+}

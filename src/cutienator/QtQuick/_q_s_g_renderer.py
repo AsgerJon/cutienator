@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -62,7 +64,12 @@ class QSGRenderer(QSGAbstractRenderer):
   'currentResourceUpdateBatch', 'currentRhi', 'setRenderTarget',
   'renderTarget', 'render', 'prepareInline', 'renderInline', 'preprocess',
   'addNodesToPreprocess', 'removeNodesToPreprocess'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's QSGRenderer that
+  Python can read are attributes, 13 in all: 'm_current_model_view_matrix',
+  'm_current_opacity', 'm_current_determinant', 'm_device_pixel_ratio',
+  'm_context', 'm_current_uniform_data', 'm_current_resource_update_batch',
+  'm_rhi', 'm_rt', 'm_node_updater', 'm_changed_emitted', 'm_is_rendering',
+  'm_is_preprocessing'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -165,12 +172,169 @@ class QSGRenderer(QSGAbstractRenderer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGRenderer, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_current_model_view_matrix = Field()
+  m_current_opacity = Field()
+  m_current_determinant = Field()
+  m_device_pixel_ratio = Field()
+  m_context = Field()
+  m_current_uniform_data = Field()
+  m_current_resource_update_batch = Field()
+  m_rhi = Field()
+  m_rt = Field()
+  m_node_updater = Field()
+  m_changed_emitted = Field()
+  m_is_rendering = Field()
+  m_is_preprocessing = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_current_model_view_matrix.GET
+  def _getM_current_model_view_matrix(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'QMatrix4x4
+    QSGRenderer::m_current_model_view_matrix' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSGRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMatrix4x4
+    #      QSGRenderer::m_current_model_view_matrix
+    address = self.uglySide.call(
+        'ritual_get_11QSGRenderer27m_current_model_view_matrix',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteInside(address, self)
+
+  @m_current_opacity.GET
+  def _getM_current_opacity(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSGRenderer::m_current_opacity'.
+    """
+    #  reads the data member qreal QSGRenderer::m_current_opacity
+    return self.uglySide.call('ritual_get_11QSGRenderer17m_current_opacity')
+
+  @m_current_determinant.GET
+  def _getM_current_determinant(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSGRenderer::m_current_determinant'.
+    """
+    #  reads the data member qreal QSGRenderer::m_current_determinant
+    return self.uglySide.call(
+        'ritual_get_11QSGRenderer21m_current_determinant',
+    )
+
+  @m_device_pixel_ratio.GET
+  def _getM_device_pixel_ratio(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSGRenderer::m_device_pixel_ratio'.
+    """
+    #  reads the data member qreal QSGRenderer::m_device_pixel_ratio
+    return self.uglySide.call(
+        'ritual_get_11QSGRenderer20m_device_pixel_ratio',
+    )
+
+  @m_context.GET
+  def _getM_context(self) -> Optional[QSGRenderContext]:
+    """
+    Reads Qt's data member 'QSGRenderContext * QSGRenderer::m_context'.
+    """
+    #  reads the data member QSGRenderContext * QSGRenderer::m_context
+    address = self.uglySide.call('ritual_get_11QSGRenderer9m_context')
+    from . import QSGRenderContext
+    return QSGRenderContext._cuteAt(address)
+
+  @m_current_uniform_data.GET
+  def _getM_current_uniform_data(self) -> Optional[QByteArray]:
+    """
+    Reads Qt's data member 'QByteArray *
+    QSGRenderer::m_current_uniform_data'.
+    """
+    #  reads the data member QByteArray * QSGRenderer::m_current_uniform_data
+    address = self.uglySide.call(
+        'ritual_get_11QSGRenderer22m_current_uniform_data',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteAt(address)
+
+  @m_current_resource_update_batch.GET
+  def _getM_current_resource_update_batch(
+      self,
+  ) -> Optional[QRhiResourceUpdateBatch]:
+    """
+    Reads Qt's data member 'QRhiResourceUpdateBatch *
+    QSGRenderer::m_current_resource_update_batch'.
+    """
+    #  reads the data member QRhiResourceUpdateBatch *
+    #      QSGRenderer::m_current_resource_update_batch
+    address = self.uglySide.call(
+        'ritual_get_11QSGRenderer31m_current_resource_update_batch',
+    )
+    from ..QtGui import QRhiResourceUpdateBatch
+    return QRhiResourceUpdateBatch._cuteAt(address)
+
+  @m_rhi.GET
+  def _getM_rhi(self) -> Optional[QRhi]:
+    """
+    Reads Qt's data member 'QRhi * QSGRenderer::m_rhi'.
+    """
+    #  reads the data member QRhi * QSGRenderer::m_rhi
+    address = self.uglySide.call('ritual_get_11QSGRenderer5m_rhi')
+    from ..QtGui import QRhi
+    return QRhi._cuteAt(address)
+
+  @m_rt.GET
+  def _getM_rt(self) -> QSGRenderTarget:
+    """
+    Reads Qt's data member 'QSGRenderTarget QSGRenderer::m_rt' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QSGRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSGRenderTarget QSGRenderer::m_rt
+    address = self.uglySide.call('ritual_get_11QSGRenderer4m_rt')
+    from . import QSGRenderTarget
+    return QSGRenderTarget._cuteInside(address, self)
+
+  @m_node_updater.GET
+  def _getM_node_updater(self) -> Optional[QSGNodeUpdater]:
+    """
+    Reads Qt's data member 'QSGNodeUpdater * QSGRenderer::m_node_updater'.
+    """
+    #  reads the data member QSGNodeUpdater * QSGRenderer::m_node_updater
+    address = self.uglySide.call('ritual_get_11QSGRenderer14m_node_updater')
+    from . import QSGNodeUpdater
+    return QSGNodeUpdater._cuteAt(address)
+
+  @m_changed_emitted.GET
+  def _getM_changed_emitted(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGRenderer::m_changed_emitted'.
+    """
+    #  reads the data member uint QSGRenderer::m_changed_emitted
+    return self.uglySide.call('ritual_get_11QSGRenderer17m_changed_emitted')
+
+  @m_is_rendering.GET
+  def _getM_is_rendering(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGRenderer::m_is_rendering'.
+    """
+    #  reads the data member uint QSGRenderer::m_is_rendering
+    return self.uglySide.call('ritual_get_11QSGRenderer14m_is_rendering')
+
+  @m_is_preprocessing.GET
+  def _getM_is_preprocessing(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGRenderer::m_is_preprocessing'.
+    """
+    #  reads the data member uint QSGRenderer::m_is_preprocessing
+    return self.uglySide.call('ritual_get_11QSGRenderer18m_is_preprocessing')
 
   @overload(int)
   def currentProjectionMatrix(self, index: int) -> QMatrix4x4:
@@ -456,6 +620,186 @@ class QSGRenderer(QSGAbstractRenderer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_current_model_view_matrix.SET
+  def _setM_current_model_view_matrix(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'QMatrix4x4
+    QSGRenderer::m_current_model_view_matrix'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if not isinstance(value, QMatrix4x4):
+      raise TypeException('m_current_model_view_matrix', value, QMatrix4x4)
+    #  writes the data member QMatrix4x4
+    #      QSGRenderer::m_current_model_view_matrix
+    self.uglySide.call(
+        'ritual_set_11QSGRenderer27m_current_model_view_matrix',
+        self._valueOf(value),
+    )
+
+  @m_current_opacity.SET
+  def _setM_current_opacity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSGRenderer::m_current_opacity'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_current_opacity', value, int, float)
+    #  writes the data member qreal QSGRenderer::m_current_opacity
+    self.uglySide.call('ritual_set_11QSGRenderer17m_current_opacity', value)
+
+  @m_current_determinant.SET
+  def _setM_current_determinant(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSGRenderer::m_current_determinant'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_current_determinant', value, int, float)
+    #  writes the data member qreal QSGRenderer::m_current_determinant
+    self.uglySide.call(
+        'ritual_set_11QSGRenderer21m_current_determinant', value,
+    )
+
+  @m_device_pixel_ratio.SET
+  def _setM_device_pixel_ratio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSGRenderer::m_device_pixel_ratio'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_device_pixel_ratio', value, int, float)
+    #  writes the data member qreal QSGRenderer::m_device_pixel_ratio
+    self.uglySide.call(
+        'ritual_set_11QSGRenderer20m_device_pixel_ratio', value,
+    )
+
+  @m_context.SET
+  def _setM_context(self, value: QSGRenderContext) -> None:
+    """
+    Writes Qt's data member 'QSGRenderContext * QSGRenderer::m_context'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSGRenderContext
+    if not isinstance(value, (QSGRenderContext, NoneType)):
+      raise TypeException('m_context', value, QSGRenderContext, NoneType)
+    #  writes the data member QSGRenderContext * QSGRenderer::m_context
+    self.uglySide.call(
+        'ritual_set_11QSGRenderer9m_context', self._addressOf(value),
+    )
+
+  @m_current_uniform_data.SET
+  def _setM_current_uniform_data(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray *
+    QSGRenderer::m_current_uniform_data'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, (QByteArray, NoneType)):
+      raise TypeException(
+          'm_current_uniform_data', value, QByteArray, NoneType)
+    #  writes the data member QByteArray *
+    #      QSGRenderer::m_current_uniform_data
+    self.uglySide.call(
+        'ritual_set_11QSGRenderer22m_current_uniform_data',
+        self._addressOf(value),
+    )
+
+  @m_current_resource_update_batch.SET
+  def _setM_current_resource_update_batch(
+      self,
+      value: QRhiResourceUpdateBatch,
+  ) -> None:
+    """
+    Writes Qt's data member 'QRhiResourceUpdateBatch *
+    QSGRenderer::m_current_resource_update_batch'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiResourceUpdateBatch
+    if not isinstance(value, (QRhiResourceUpdateBatch, NoneType)):
+      raise TypeException(
+          'm_current_resource_update_batch', value, QRhiResourceUpdateBatch, NoneType)
+    #  writes the data member QRhiResourceUpdateBatch *
+    #      QSGRenderer::m_current_resource_update_batch
+    self.uglySide.call(
+        'ritual_set_11QSGRenderer31m_current_resource_update_batch',
+        self._addressOf(value),
+    )
+
+  @m_rhi.SET
+  def _setM_rhi(self, value: QRhi) -> None:
+    """
+    Writes Qt's data member 'QRhi * QSGRenderer::m_rhi'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhi
+    if not isinstance(value, (QRhi, NoneType)):
+      raise TypeException('m_rhi', value, QRhi, NoneType)
+    #  writes the data member QRhi * QSGRenderer::m_rhi
+    self.uglySide.call(
+        'ritual_set_11QSGRenderer5m_rhi', self._addressOf(value),
+    )
+
+  @m_rt.SET
+  def _setM_rt(self, value: QSGRenderTarget) -> None:
+    """
+    Writes Qt's data member 'QSGRenderTarget QSGRenderer::m_rt'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QSGRenderTarget
+    if not isinstance(value, QSGRenderTarget):
+      raise TypeException('m_rt', value, QSGRenderTarget)
+    #  writes the data member QSGRenderTarget QSGRenderer::m_rt
+    self.uglySide.call('ritual_set_11QSGRenderer4m_rt', self._valueOf(value))
+
+  @m_node_updater.SET
+  def _setM_node_updater(self, value: QSGNodeUpdater) -> None:
+    """
+    Writes Qt's data member 'QSGNodeUpdater * QSGRenderer::m_node_updater'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSGNodeUpdater
+    if not isinstance(value, (QSGNodeUpdater, NoneType)):
+      raise TypeException('m_node_updater', value, QSGNodeUpdater, NoneType)
+    #  writes the data member QSGNodeUpdater * QSGRenderer::m_node_updater
+    self.uglySide.call(
+        'ritual_set_11QSGRenderer14m_node_updater', self._addressOf(value),
+    )
+
+  @m_changed_emitted.SET
+  def _setM_changed_emitted(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGRenderer::m_changed_emitted'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_changed_emitted', value, int)
+    #  writes the data member uint QSGRenderer::m_changed_emitted
+    self.uglySide.call('ritual_set_11QSGRenderer17m_changed_emitted', value)
+
+  @m_is_rendering.SET
+  def _setM_is_rendering(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGRenderer::m_is_rendering'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_is_rendering', value, int)
+    #  writes the data member uint QSGRenderer::m_is_rendering
+    self.uglySide.call('ritual_set_11QSGRenderer14m_is_rendering', value)
+
+  @m_is_preprocessing.SET
+  def _setM_is_preprocessing(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGRenderer::m_is_preprocessing'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_is_preprocessing', value, int)
+    #  writes the data member uint QSGRenderer::m_is_preprocessing
+    self.uglySide.call('ritual_set_11QSGRenderer18m_is_preprocessing', value)
 
   @overload(float)
   def setDevicePixelRatio(self, ratio: float) -> None:

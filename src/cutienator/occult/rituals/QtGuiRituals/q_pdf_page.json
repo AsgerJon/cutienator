@@ -6,6 +6,19 @@
   ],
   "sigils": {
     "ritual_ZN8QPdfPageC1Ev": ["address"],
-    "ritual_ZN8QPdfPageD1Ev": ["nothing", "address"]
+    "ritual_ZN8QPdfPageD1Ev": ["nothing", "address"],
+    "ritual_ZN8QPdfPageC1ERKS_": ["address", "address"],
+    "ritual_get_8QPdfPage6images": ["address", "address"],
+    "ritual_set_8QPdfPage6images": ["nothing", "address", "address"],
+    "ritual_get_8QPdfPage13graphicStates": ["address", "address"],
+    "ritual_set_8QPdfPage13graphicStates": ["nothing", "address", "address"],
+    "ritual_get_8QPdfPage8patterns": ["address", "address"],
+    "ritual_set_8QPdfPage8patterns": ["nothing", "address", "address"],
+    "ritual_get_8QPdfPage5fonts": ["address", "address"],
+    "ritual_set_8QPdfPage5fonts": ["nothing", "address", "address"],
+    "ritual_get_8QPdfPage11annotations": ["address", "address"],
+    "ritual_set_8QPdfPage11annotations": ["nothing", "address", "address"],
+    "ritual_get_8QPdfPage8pageSize": ["address", "address"],
+    "ritual_set_8QPdfPage8pageSize": ["nothing", "address", "address"]
   }
 }

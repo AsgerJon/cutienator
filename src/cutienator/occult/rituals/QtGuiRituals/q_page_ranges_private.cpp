@@ -61,3 +61,39 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QPageRangesPrivateD1Ev(QPageRangesPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QPageRangesPrivate::QPageRangesPrivate()
+extern "C" Q_DECL_EXPORT
+QPageRangesPrivate *ritual_ZN18QPageRangesPrivateC1Ev() {
+  return new QPageRangesPrivate();
+}
+
+//  QPageRangesPrivate::QPageRangesPrivate(const QPageRangesPrivate &other)
+extern "C" Q_DECL_EXPORT
+QPageRangesPrivate *ritual_ZN18QPageRangesPrivateC1ERKS_(
+    const QPageRangesPrivate *other) {
+  return new QPageRangesPrivate(*other);
+}
+
+//  reads the data member QList<QPageRanges::Range>
+//      QPageRangesPrivate::intervals
+extern "C" Q_DECL_EXPORT
+QList<QPageRanges::Range> *ritual_get_18QPageRangesPrivate9intervals(
+    QPageRangesPrivate *self) {
+  return &self->intervals;
+}
+
+//  writes the data member QList<QPageRanges::Range>
+//      QPageRangesPrivate::intervals
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QPageRangesPrivate9intervals(
+    QPageRangesPrivate *self,
+    const QList<QPageRanges::Range> *value) {
+  self->intervals = *value;
+}

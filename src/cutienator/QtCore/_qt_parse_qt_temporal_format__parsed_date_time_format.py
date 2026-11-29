@@ -15,7 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from . import QtParseCommon
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import WAIT
+from ..occult import Rituals
+from . import QList, QtParseCommon
 
 
 class ParsedDateTimeFormat(QtParseCommon.ParsedText):
@@ -36,9 +43,10 @@ class ParsedDateTimeFormat(QtParseCommon.ParsedText):
   What exists
   -----------
 
-  No function of Qt's QtParseQtTemporalFormat::ParsedDateTimeFormat yet. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  No function of Qt's QtParseQtTemporalFormat::ParsedDateTimeFormat yet. It
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QtParseQtTemporalFormat::ParsedDateTimeFormat that Python can read are
+  attributes, 1 in all: 'fields'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,6 +96,13 @@ class ParsedDateTimeFormat(QtParseCommon.ParsedText):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtParseQtTemporalFormat::ParsedDateTimeFormat,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  fields = Field()
 
   #  Virtual Variables
 
@@ -95,9 +110,47 @@ class ParsedDateTimeFormat(QtParseCommon.ParsedText):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @fields.GET
+  def _getFields(self) -> QList[QtTemporalPattern.TemporalField]:
+    """
+    Reads Qt's data member 'QList<QtTemporalPattern::TemporalField>
+    QtParseQtTemporalFormat::ParsedDateTimeFormat::fields' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QtParseQtTemporalFormat::ParsedDateTimeFormat. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QList<QtTemporalPattern::TemporalField>
+    #      QtParseQtTemporalFormat::ParsedDateTimeFormat::fields
+    address = self.uglySide.call(
+        'ritual_get_23QtParseQtTemporalFormat20ParsedDateTimeFormat6fields',
+    )
+    return QList[QtTemporalPattern.TemporalField]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @fields.SET
+  def _setFields(
+      self,
+      value: QList[QtTemporalPattern.TemporalField],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QtTemporalPattern::TemporalField>
+    QtParseQtTemporalFormat::ParsedDateTimeFormat::fields'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QtTemporalPattern.TemporalField](value)
+    if not isinstance(value, QList[QtTemporalPattern.TemporalField]):
+      raise TypeException(
+          'fields', value, QList[QtTemporalPattern.TemporalField])
+    #  writes the data member QList<QtTemporalPattern::TemporalField>
+    #      QtParseQtTemporalFormat::ParsedDateTimeFormat::fields
+    self.uglySide.call(
+        'ritual_set_23QtParseQtTemporalFormat20ParsedDateTimeFormat6fields',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -107,9 +160,63 @@ class ParsedDateTimeFormat(QtParseCommon.ParsedText):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ParsedDateTimeFormat:
+    """
+    Gives a new QtParseQtTemporalFormat::ParsedDateTimeFormat made by Qt's
+    copy constructor: a C++ QtParseQtTemporalFormat::ParsedDateTimeFormat of
+    its own, which Python owns, holding what this one holds.
+    """
+    return ParsedDateTimeFormat(self)
+
+  def __deepcopy__(self, memo: dict) -> ParsedDateTimeFormat:
+    """As '__copy__': C++ copies a QtParseQtTemporalFormat::ParsedDateTimeFormat whole."""
+    return ParsedDateTimeFormat(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtParseQtTemporalFormat::ParsedDateTimeFormat::ParsedDateTimeFormat()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtparseqttemporalformat-parseddatetimeformat.html
+    """
+    #  QtParseQtTemporalFormat::ParsedDateTimeFormat::ParsedDateTimeFormat()
+    self._noteCreation(ParsedDateTimeFormat, lambda: Rituals.call(
+        'ritual_ZN23QtParseQtTemporalFormat20ParsedDateTimeFormatC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ParsedDateTimeFormat) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtParseQtTemporalFormat::ParsedDateTimeFormat::ParsedDateTimeFormat(
+    const QtParseQtTemporalFormat::ParsedDateTimeFormat &other)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtparseqttemporalformat-parseddatetimeformat.html
+
+    Parameters
+    ----------
+
+    other : ParsedDateTimeFormat
+      Passed on as a value: Qt reads the C++
+      QtParseQtTemporalFormat::ParsedDateTimeFormat, which stays Python's
+      own.
+    """
+    #  QtParseQtTemporalFormat::ParsedDateTimeFormat::
+    #      ParsedDateTimeFormat(const
+    #      QtParseQtTemporalFormat::ParsedDateTimeFormat &other)
+    self._noteCreation(ParsedDateTimeFormat, lambda: Rituals.call(
+        'ritual_ZN23QtParseQtTemporalFormat20ParsedDateTimeFormatC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

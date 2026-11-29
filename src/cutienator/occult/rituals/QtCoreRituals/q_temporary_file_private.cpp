@@ -422,3 +422,41 @@ bool ritual_take_QTemporaryFilePrivate(
 }
 
 #endif  // QT_CONFIG(temporaryfile)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(temporaryfile)
+
+//  reads the data member bool QTemporaryFilePrivate::autoRemove
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QTemporaryFilePrivate10autoRemove(
+    QTemporaryFilePrivate *self) {
+  return self->autoRemove;
+}
+
+//  writes the data member bool QTemporaryFilePrivate::autoRemove
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QTemporaryFilePrivate10autoRemove(
+    QTemporaryFilePrivate *self,
+    bool value) {
+  self->autoRemove = value;
+}
+
+//  reads the data member QString QTemporaryFilePrivate::templateName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QTemporaryFilePrivate12templateName(
+    QTemporaryFilePrivate *self) {
+  return new QString(self->templateName);
+}
+
+//  writes the data member QString QTemporaryFilePrivate::templateName
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QTemporaryFilePrivate12templateName(
+    QTemporaryFilePrivate *self,
+    const QString *value) {
+  self->templateName = *value;
+}
+
+#endif  // QT_CONFIG(temporaryfile)

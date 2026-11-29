@@ -97,3 +97,60 @@ bool ritual_take_Qt3DRender_QPaintedTextureImagePrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QPaintedTextureImagePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qsize.h>
+
+//  reads the data member QSize
+//      Qt3DRender::QPaintedTextureImagePrivate::m_imageSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_10Qt3DRender27QPaintedTextureImagePrivate11m_imageSize(
+    Qt3DRender::QPaintedTextureImagePrivate *self) {
+  return &self->m_imageSize;
+}
+
+//  writes the data member QSize
+//      Qt3DRender::QPaintedTextureImagePrivate::m_imageSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender27QPaintedTextureImagePrivate11m_imageSize(
+    Qt3DRender::QPaintedTextureImagePrivate *self,
+    const QSize *value) {
+  self->m_imageSize = *value;
+}
+
+//  reads the data member qreal
+//      Qt3DRender::QPaintedTextureImagePrivate::m_devicePixelRatio
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_10Qt3DRender27QPaintedTextureImagePrivate18m_devicePixelRatio(
+    Qt3DRender::QPaintedTextureImagePrivate *self) {
+  return self->m_devicePixelRatio;
+}
+
+//  writes the data member qreal
+//      Qt3DRender::QPaintedTextureImagePrivate::m_devicePixelRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender27QPaintedTextureImagePrivate18m_devicePixelRatio(
+    Qt3DRender::QPaintedTextureImagePrivate *self,
+    qreal value) {
+  self->m_devicePixelRatio = value;
+}
+
+//  reads the data member quint64
+//      Qt3DRender::QPaintedTextureImagePrivate::m_generation
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_10Qt3DRender27QPaintedTextureImagePrivate12m_generation(
+    Qt3DRender::QPaintedTextureImagePrivate *self) {
+  return self->m_generation;
+}
+
+//  writes the data member quint64
+//      Qt3DRender::QPaintedTextureImagePrivate::m_generation
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender27QPaintedTextureImagePrivate12m_generation(
+    Qt3DRender::QPaintedTextureImagePrivate *self,
+    quint64 value) {
+  self->m_generation = value;
+}

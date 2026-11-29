@@ -6,6 +6,22 @@
   "sigils": {
     "ritual_ZN9QtPrivate24QPropertyBindingFunctionD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN9QtPrivate24QPropertyBindingFunctionC1Ev": ["address"],
+    "ritual_ZN9QtPrivate24QPropertyBindingFunctionC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_9QtPrivate24QPropertyBindingFunction6vtable": [
+      "address", "address"
+    ],
+    "ritual_set_9QtPrivate24QPropertyBindingFunction6vtable": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QtPrivate24QPropertyBindingFunction7functor": [
+      "address", "address"
+    ],
+    "ritual_set_9QtPrivate24QPropertyBindingFunction7functor": [
+      "nothing", "address", "address"
     ]
   }
 }

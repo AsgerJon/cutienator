@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,8 +52,9 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QNetworkHeadersPrivate that has a ritual and that
   Python can call so far, 8 names in all: 'rawHeadersKeys', 'rawHeader',
   'headers', 'clearHeaders', 'fromHttpDate', 'toHttpDate', 'fromCookieList',
-  'invalidateHeaderCache'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'invalidateHeaderCache'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QNetworkHeadersPrivate that Python can
+  read are attributes, 1 in all: 'httpHeaders'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,7 +82,7 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  8 of the 23 functions Qt declares: 5 Qt's library has no name for it, and
+  8 of the 25 functions Qt declares: 5 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 3 leans on
   'QNetworkHeadersPrivate.
 
@@ -219,12 +223,34 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNetworkHeadersPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  httpHeaders = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @httpHeaders.GET
+  def _getHttpHeaders(self) -> QHttpHeaders:
+    """
+    Reads Qt's data member 'QHttpHeaders QNetworkHeadersPrivate::httpHeaders'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QNetworkHeadersPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QHttpHeaders QNetworkHeadersPrivate::httpHeaders
+    address = self._callAs(
+        'QNetworkHeadersPrivate',
+        'ritual_get_22QNetworkHeadersPrivate11httpHeaders',
+    )
+    from . import QHttpHeaders
+    return QHttpHeaders._cuteInside(address, self)
 
   def rawHeadersKeys(self) -> QList[QByteArray]:
     """
@@ -304,6 +330,24 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @httpHeaders.SET
+  def _setHttpHeaders(self, value: QHttpHeaders) -> None:
+    """
+    Writes Qt's data member 'QHttpHeaders
+    QNetworkHeadersPrivate::httpHeaders'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QHttpHeaders
+    if not isinstance(value, QHttpHeaders):
+      raise TypeException('httpHeaders', value, QHttpHeaders)
+    #  writes the data member QHttpHeaders
+    #      QNetworkHeadersPrivate::httpHeaders
+    self._callAs(
+        'QNetworkHeadersPrivate',
+        'ritual_set_22QNetworkHeadersPrivate11httpHeaders',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -312,9 +356,60 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QNetworkHeadersPrivate:
+    """
+    Gives a new QNetworkHeadersPrivate made by Qt's copy constructor: a C++
+    QNetworkHeadersPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QNetworkHeadersPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QNetworkHeadersPrivate:
+    """As '__copy__': C++ copies a QNetworkHeadersPrivate whole."""
+    return QNetworkHeadersPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QNetworkHeadersPrivate::QNetworkHeadersPrivate()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkheadersprivate.html#QNetworkHeadersPrivate
+    """
+    #  QNetworkHeadersPrivate::QNetworkHeadersPrivate()
+    self._noteCreation(QNetworkHeadersPrivate, lambda: Rituals.call(
+        'ritual_ZN22QNetworkHeadersPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QNetworkHeadersPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QNetworkHeadersPrivate::QNetworkHeadersPrivate(const
+    QNetworkHeadersPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkheadersprivate.html#QNetworkHeadersPrivate
+
+    Parameters
+    ----------
+
+    other : QNetworkHeadersPrivate
+      Passed on as a value: Qt reads the C++ QNetworkHeadersPrivate, which
+      stays Python's own.
+    """
+    #  QNetworkHeadersPrivate::QNetworkHeadersPrivate(const
+    #      QNetworkHeadersPrivate &other)
+    self._noteCreation(QNetworkHeadersPrivate, lambda: Rituals.call(
+        'ritual_ZN22QNetworkHeadersPrivateC1ERKS_',
+        self._valueOf(other, 'QNetworkHeadersPrivate'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

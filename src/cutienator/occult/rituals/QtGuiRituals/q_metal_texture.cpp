@@ -159,3 +159,79 @@ bool ritual_take_QMetalTexture(
 }
 
 #endif  // QT_CONFIG(metal)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(metal)
+
+//  reads the data member QMetalTextureData * QMetalTexture::d
+extern "C" Q_DECL_EXPORT
+QMetalTextureData *ritual_get_13QMetalTexture1d(QMetalTexture *self) {
+  return self->d;
+}
+
+//  writes the data member QMetalTextureData * QMetalTexture::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QMetalTexture1d(
+    QMetalTexture *self,
+    QMetalTextureData *value) {
+  self->d = value;
+}
+
+//  reads the data member int QMetalTexture::mipLevelCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QMetalTexture13mipLevelCount(QMetalTexture *self) {
+  return self->mipLevelCount;
+}
+
+//  writes the data member int QMetalTexture::mipLevelCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QMetalTexture13mipLevelCount(
+    QMetalTexture *self,
+    int value) {
+  self->mipLevelCount = value;
+}
+
+//  reads the data member int QMetalTexture::samples
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QMetalTexture7samples(QMetalTexture *self) {
+  return self->samples;
+}
+
+//  writes the data member int QMetalTexture::samples
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QMetalTexture7samples(QMetalTexture *self, int value) {
+  self->samples = value;
+}
+
+//  reads the data member uint QMetalTexture::generation
+extern "C" Q_DECL_EXPORT
+uint ritual_get_13QMetalTexture10generation(QMetalTexture *self) {
+  return self->generation;
+}
+
+//  writes the data member uint QMetalTexture::generation
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QMetalTexture10generation(
+    QMetalTexture *self,
+    uint value) {
+  self->generation = value;
+}
+
+//  reads the data member int QMetalTexture::lastActiveFrameSlot
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QMetalTexture19lastActiveFrameSlot(QMetalTexture *self) {
+  return self->lastActiveFrameSlot;
+}
+
+//  writes the data member int QMetalTexture::lastActiveFrameSlot
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QMetalTexture19lastActiveFrameSlot(
+    QMetalTexture *self,
+    int value) {
+  self->lastActiveFrameSlot = value;
+}
+
+#endif  // QT_CONFIG(metal)

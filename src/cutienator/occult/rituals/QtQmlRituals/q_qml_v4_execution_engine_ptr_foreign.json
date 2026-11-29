@@ -14,6 +14,10 @@
     "ritual_ZN31QQmlV4ExecutionEnginePtrForeign21qt_qmlMarker_extendedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN31QQmlV4ExecutionEnginePtrForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN31QQmlV4ExecutionEnginePtrForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN31QQmlV4ExecutionEnginePtrForeignC1Ev": ["address"],
+    "ritual_ZN31QQmlV4ExecutionEnginePtrForeignC1ERKS_": [
+      "address", "address"
+    ]
   }
 }

@@ -11,3 +11,64 @@
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 #endif  // !defined(QT_NO_FILESYSTEMITERATOR)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_FILESYSTEMITERATOR)
+#include <QtCore/qstring.h>
+
+//  reads the data member QString QFileSystemIterator::dirPath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QFileSystemIterator7dirPath(
+    QFileSystemIterator *self) {
+  return new QString(self->dirPath);
+}
+
+//  writes the data member QString QFileSystemIterator::dirPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QFileSystemIterator7dirPath(
+    QFileSystemIterator *self,
+    const QString *value) {
+  self->dirPath = *value;
+}
+
+#if !(defined(Q_OS_WIN))
+//  reads the data member struct dirent * QFileSystemIterator::dirEntry
+extern "C" Q_DECL_EXPORT
+struct dirent *ritual_get_19QFileSystemIterator8dirEntry(
+    QFileSystemIterator *self) {
+  return self->dirEntry;
+}
+#endif  // !(defined(Q_OS_WIN))
+
+#if !(defined(Q_OS_WIN))
+//  writes the data member struct dirent * QFileSystemIterator::dirEntry
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QFileSystemIterator8dirEntry(
+    QFileSystemIterator *self,
+    struct dirent *value) {
+  self->dirEntry = value;
+}
+#endif  // !(defined(Q_OS_WIN))
+
+#if !(defined(Q_OS_WIN))
+//  reads the data member int QFileSystemIterator::lastError
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QFileSystemIterator9lastError(QFileSystemIterator *self) {
+  return self->lastError;
+}
+#endif  // !(defined(Q_OS_WIN))
+
+#if !(defined(Q_OS_WIN))
+//  writes the data member int QFileSystemIterator::lastError
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QFileSystemIterator9lastError(
+    QFileSystemIterator *self,
+    int value) {
+  self->lastError = value;
+}
+#endif  // !(defined(Q_OS_WIN))
+
+#endif  // !defined(QT_NO_FILESYSTEMITERATOR)

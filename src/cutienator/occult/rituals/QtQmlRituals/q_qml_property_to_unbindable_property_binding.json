@@ -25,6 +25,12 @@
     ],
     "ritual_take_QQmlPropertyToUnbindablePropertyBinding": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_39QQmlPropertyToUnbindablePropertyBinding9m_binding": [
+      "address", "address"
+    ],
+    "ritual_set_39QQmlPropertyToUnbindablePropertyBinding9m_binding": [
+      "nothing", "address", "address"
     ]
   }
 }

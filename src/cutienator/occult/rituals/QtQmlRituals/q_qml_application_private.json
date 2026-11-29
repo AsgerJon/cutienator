@@ -7,6 +7,14 @@
   "sigils": {
     "ritual_ZN22QQmlApplicationPrivate6q_funcEv": ["address", "address"],
     "ritual_ZNK22QQmlApplicationPrivate6q_funcEv": ["address", "address"],
-    "ritual_ZN22QQmlApplicationPrivateC1Ev": ["address"]
+    "ritual_ZN22QQmlApplicationPrivateC1Ev": ["address"],
+    "ritual_get_22QQmlApplicationPrivate8argsInit": ["bool", "address"],
+    "ritual_set_22QQmlApplicationPrivate8argsInit": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQmlApplicationPrivate4args": ["address", "address"],
+    "ritual_set_22QQmlApplicationPrivate4args": [
+      "nothing", "address", "address"
+    ]
   }
 }

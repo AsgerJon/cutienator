@@ -52,3 +52,32 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20QQmlPropertyResolverD1Ev(QQmlPropertyResolver *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlPropertyResolver::QQmlPropertyResolver(const QQmlPropertyResolver
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlPropertyResolver *ritual_ZN20QQmlPropertyResolverC1ERKS_(
+    const QQmlPropertyResolver *other) {
+  return new QQmlPropertyResolver(*other);
+}
+
+//  reads the data member QQmlPropertyCache::ConstPtr
+//      QQmlPropertyResolver::cache
+extern "C" Q_DECL_EXPORT
+QQmlPropertyCache::ConstPtr *ritual_get_20QQmlPropertyResolver5cache(
+    QQmlPropertyResolver *self) {
+  return &self->cache;
+}
+
+//  writes the data member QQmlPropertyCache::ConstPtr
+//      QQmlPropertyResolver::cache
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlPropertyResolver5cache(
+    QQmlPropertyResolver *self,
+    const QQmlPropertyCache::ConstPtr *value) {
+  self->cache = *value;
+}

@@ -12,6 +12,16 @@
     "ritual_list_add_QLegendData": ["nothing", "address", "address"],
     "ritual_list_size_QLegendData": ["long long", "address"],
     "ritual_list_at_QLegendData": ["address", "address", "long long"],
-    "ritual_list_drop_QLegendData": ["nothing", "address"]
+    "ritual_list_drop_QLegendData": ["nothing", "address"],
+    "ritual_ZN11QLegendDataC1Ev": ["address"],
+    "ritual_ZN11QLegendDataC1ERKS_": ["address", "address"],
+    "ritual_get_11QLegendData5color": ["address", "address"],
+    "ritual_set_11QLegendData5color": ["nothing", "address", "address"],
+    "ritual_get_11QLegendData11borderColor": ["address", "address"],
+    "ritual_set_11QLegendData11borderColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QLegendData5label": ["text", "address"],
+    "ritual_set_11QLegendData5label": ["nothing", "address", "text"]
   }
 }

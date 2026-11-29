@@ -358,3 +358,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QmlLidReading__QBindable_bool(QBindable<bool> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QLidSensor * QmlLidReading::m_sensor
+extern "C" Q_DECL_EXPORT
+QLidSensor *ritual_get_13QmlLidReading8m_sensor(QmlLidReading *self) {
+  return self->m_sensor;
+}
+
+//  writes the data member QLidSensor * QmlLidReading::m_sensor
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QmlLidReading8m_sensor(
+    QmlLidReading *self,
+    QLidSensor *value) {
+  self->m_sensor = value;
+}

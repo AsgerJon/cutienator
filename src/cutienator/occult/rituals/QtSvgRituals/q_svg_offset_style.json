@@ -31,6 +31,21 @@
     ],
     "ritual_ZNK15QSvgOffsetStyle8distanceEv": ["double", "address"],
     "ritual_take_QSvgOffsetStyle": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK15QSvgOffsetStyle4typeEv": ["unsigned char", "address"]
+    "ritual_own_ZNK15QSvgOffsetStyle4typeEv": ["unsigned char", "address"],
+    "ritual_ZN15QSvgOffsetStyleC1ERKS_": ["address", "address"],
+    "ritual_get_15QSvgOffsetStyle6m_path": ["address", "address"],
+    "ritual_set_15QSvgOffsetStyle6m_path": ["nothing", "address", "address"],
+    "ritual_get_15QSvgOffsetStyle10m_distance": ["double", "address"],
+    "ritual_set_15QSvgOffsetStyle10m_distance": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_15QSvgOffsetStyle13m_rotateAngle": ["double", "address"],
+    "ritual_set_15QSvgOffsetStyle13m_rotateAngle": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_15QSvgOffsetStyle12m_rotateType": ["unsigned int", "address"],
+    "ritual_set_15QSvgOffsetStyle12m_rotateType": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

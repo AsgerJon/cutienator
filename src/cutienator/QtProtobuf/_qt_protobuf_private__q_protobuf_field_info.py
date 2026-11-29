@@ -10,7 +10,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -35,8 +37,10 @@ class QProtobufFieldInfo(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QtProtobufPrivate::QProtobufFieldInfo that has a
   ritual and that Python can call so far, 3 names in all: 'fieldNumber',
-  'propertyIndex', 'fieldFlags'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'propertyIndex', 'fieldFlags'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QtProtobufPrivate::QProtobufFieldInfo
+  that Python can read are attributes, 2 in all: 'ordering', 'index'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,12 +91,45 @@ class QProtobufFieldInfo(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtProtobufPrivate::QProtobufFieldInfo, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  ordering = Field()
+  index = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ordering.GET
+  def _getOrdering(self) -> QtProtobufPrivate.QProtobufPropertyOrdering:
+    """
+    Reads Qt's data member 'QtProtobufPrivate::QProtobufPropertyOrdering
+    QtProtobufPrivate::QProtobufFieldInfo::ordering'.
+    """
+    #  reads the data member const QProtobufPropertyOrdering
+    #      QtProtobufPrivate::QProtobufFieldInfo::ordering
+    address = self.uglySide.call(
+        'ritual_get_17QtProtobufPrivate18QProtobufFieldInfo8ordering',
+    )
+    return QtProtobufPrivate.QProtobufPropertyOrdering._cuteOwning(address)
+
+  @index.GET
+  def _getIndex(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QtProtobufPrivate::QProtobufFieldInfo::index'.
+    """
+    #  reads the data member const int
+    #      QtProtobufPrivate::QProtobufFieldInfo::index
+    return self.uglySide.call(
+        'ritual_get_17QtProtobufPrivate18QProtobufFieldInfo5index',
+    )
 
   def fieldNumber(self) -> int:
     """
@@ -151,6 +188,18 @@ class QProtobufFieldInfo(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QProtobufFieldInfo:
+    """
+    Gives a new QtProtobufPrivate::QProtobufFieldInfo made by Qt's copy
+    constructor: a C++ QtProtobufPrivate::QProtobufFieldInfo of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QProtobufFieldInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> QProtobufFieldInfo:
+    """As '__copy__': C++ copies a QtProtobufPrivate::QProtobufFieldInfo whole."""
+    return QProtobufFieldInfo(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,6 +235,31 @@ class QProtobufFieldInfo(CuteMixin, metaclass=MetaCute):
         'ritual_ZN17QtProtobufPrivate18QProtobufFieldInfoC1ENS_25QProtobufP'
         'ropertyOrderingEi',
         self._valueOf(ord), ind,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QProtobufFieldInfo) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtProtobufPrivate::QProtobufFieldInfo::QProtobufFieldInfo(const
+    QtProtobufPrivate::QProtobufFieldInfo &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprotobufprivate-qprotobuffieldinfo.html
+
+    Parameters
+    ----------
+
+    other : QProtobufFieldInfo
+      Passed on as a value: Qt reads the C++
+      QtProtobufPrivate::QProtobufFieldInfo, which stays Python's own.
+    """
+    #  QtProtobufPrivate::QProtobufFieldInfo::QProtobufFieldInfo(const
+    #      QtProtobufPrivate::QProtobufFieldInfo &other)
+    self._noteCreation(QProtobufFieldInfo, lambda: Rituals.call(
+        'ritual_ZN17QtProtobufPrivate18QProtobufFieldInfoC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

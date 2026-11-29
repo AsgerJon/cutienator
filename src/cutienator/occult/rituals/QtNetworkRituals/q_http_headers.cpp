@@ -558,3 +558,45 @@ void ritual_drop_QHttpHeaders__QMultiHash_QByteArray_QByteArray(
     QMultiHash<QByteArray, QByteArray> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QList<QHttpHeaders::WellKnownHeader>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QHttpHeaders::WellKnownHeader> *ritual_list_make_QHttpHeaders__WellKnownHeader() {
+  return new QList<QHttpHeaders::WellKnownHeader>();
+}
+
+//  void QList<QHttpHeaders::WellKnownHeader>::append(const
+//      QHttpHeaders::WellKnownHeader &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QHttpHeaders__WellKnownHeader(
+    QList<QHttpHeaders::WellKnownHeader> *self,
+    QHttpHeaders::WellKnownHeader element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QHttpHeaders::WellKnownHeader>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QHttpHeaders__WellKnownHeader(
+    const QList<QHttpHeaders::WellKnownHeader> *self) {
+  return self->size();
+}
+
+//  const QHttpHeaders::WellKnownHeader
+//      &QList<QHttpHeaders::WellKnownHeader>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QHttpHeaders::WellKnownHeader ritual_list_at_QHttpHeaders__WellKnownHeader(
+    const QList<QHttpHeaders::WellKnownHeader> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QHttpHeaders::WellKnownHeader>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QHttpHeaders__WellKnownHeader(
+    QList<QHttpHeaders::WellKnownHeader> *self) {
+  delete self;
+}

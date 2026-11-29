@@ -228,3 +228,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QWebEngineFrame(QList<QWebEngineFrame> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member quint64 QWebEngineFrame::m_id
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_15QWebEngineFrame4m_id(QWebEngineFrame *self) {
+  return self->m_id;
+}
+
+//  writes the data member quint64 QWebEngineFrame::m_id
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QWebEngineFrame4m_id(
+    QWebEngineFrame *self,
+    quint64 value) {
+  self->m_id = value;
+}

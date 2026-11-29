@@ -90,3 +90,21 @@ QPointF *ritual_own_ZN18QQuickLineExtruder7extrudeERK6QRectF(
     const QRectF *a0) {
   return new QPointF(self->QQuickLineExtruder::extrude(*a0));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQuickLineExtruder::m_mirrored
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickLineExtruder10m_mirrored(QQuickLineExtruder *self) {
+  return self->m_mirrored;
+}
+
+//  writes the data member bool QQuickLineExtruder::m_mirrored
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickLineExtruder10m_mirrored(
+    QQuickLineExtruder *self,
+    bool value) {
+  self->m_mirrored = value;
+}

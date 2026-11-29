@@ -36,6 +36,16 @@
     ],
     "ritual_take_QSvgAbstractAnimator": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_20QSvgAbstractAnimator6m_time": ["long long", "address"],
+    "ritual_set_20QSvgAbstractAnimator6m_time": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_20QSvgAbstractAnimator19m_animationDuration": [
+      "long long", "address"
+    ],
+    "ritual_set_20QSvgAbstractAnimator19m_animationDuration": [
+      "nothing", "address", "long long"
     ]
   }
 }

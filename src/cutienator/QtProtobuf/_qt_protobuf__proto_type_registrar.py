@@ -9,10 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class ProtoTypeRegistrar(CuteMixin, metaclass=MetaCute):
@@ -28,9 +29,8 @@ class ProtoTypeRegistrar(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtProtobuf::ProtoTypeRegistrar yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's QtProtobuf::ProtoTypeRegistrar yet. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,9 +54,6 @@ class ProtoTypeRegistrar(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QtProtobuf::ProtoTypeRegistrar back gives a copy the
     ritual made for Python, in a new cute QtProtobuf::ProtoTypeRegistrar.
-  - Each name of Qt's QtProtobuf::ProtoTypeRegistrar that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -100,23 +97,46 @@ class ProtoTypeRegistrar(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ProtoTypeRegistrar:
+    """
+    Gives a new QtProtobuf::ProtoTypeRegistrar made by Qt's copy constructor:
+    a C++ QtProtobuf::ProtoTypeRegistrar of its own, which Python owns,
+    holding what this one holds.
+    """
+    return ProtoTypeRegistrar(self)
+
+  def __deepcopy__(self, memo: dict) -> ProtoTypeRegistrar:
+    """As '__copy__': C++ copies a QtProtobuf::ProtoTypeRegistrar whole."""
+    return ProtoTypeRegistrar(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: ProtoTypeRegistrar) -> None:
     """
-    Qt's 'QtProtobuf::ProtoTypeRegistrar::ProtoTypeRegistrar(QtProtobuf::
-    RegisterFunction initializer)': takes a type Python has no way to hand
-    over yet.
+    Notes what was given, for Qt's
+    'QtProtobuf::ProtoTypeRegistrar::ProtoTypeRegistrar(const
+    QtProtobuf::ProtoTypeRegistrar &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprotobuf-prototyperegistrar.html
+
+    Parameters
+    ----------
+
+    other : ProtoTypeRegistrar
+      Passed on as a value: Qt reads the C++ QtProtobuf::ProtoTypeRegistrar,
+      which stays Python's own.
     """
-    raise NotImplementedError(
-        "'QtProtobuf.ProtoTypeRegistrar.__init__' has no cute function yet. "
-        "Qt's "
-        "'QtProtobuf::ProtoTypeRegistrar::ProtoTypeRegistrar(QtProtobuf::Reg"
-        "isterFunction initializer)': takes a type Python has no way to "
-        "hand over yet.")
+    #  QtProtobuf::ProtoTypeRegistrar::ProtoTypeRegistrar(const
+    #      QtProtobuf::ProtoTypeRegistrar &other)
+    self._noteCreation(ProtoTypeRegistrar, lambda: Rituals.call(
+        'ritual_ZN10QtProtobuf18ProtoTypeRegistrarC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -20,6 +20,51 @@
     "ritual_list_add_QQuickStateAction": ["nothing", "address", "address"],
     "ritual_list_size_QQuickStateAction": ["long long", "address"],
     "ritual_list_at_QQuickStateAction": ["address", "address", "long long"],
-    "ritual_list_drop_QQuickStateAction": ["nothing", "address"]
+    "ritual_list_drop_QQuickStateAction": ["nothing", "address"],
+    "ritual_ZN17QQuickStateActionC1ERKS_": ["address", "address"],
+    "ritual_get_17QQuickStateAction7restore": ["bool", "address"],
+    "ritual_set_17QQuickStateAction7restore": ["nothing", "address", "bool"],
+    "ritual_get_17QQuickStateAction10actionDone": ["bool", "address"],
+    "ritual_set_17QQuickStateAction10actionDone": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQuickStateAction12reverseEvent": ["bool", "address"],
+    "ritual_set_17QQuickStateAction12reverseEvent": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQuickStateAction18deletableToBinding": ["bool", "address"],
+    "ritual_set_17QQuickStateAction18deletableToBinding": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQuickStateAction8property": ["address", "address"],
+    "ritual_set_17QQuickStateAction8property": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickStateAction9fromValue": ["address", "address"],
+    "ritual_set_17QQuickStateAction9fromValue": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickStateAction7toValue": ["address", "address"],
+    "ritual_set_17QQuickStateAction7toValue": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickStateAction11fromBinding": ["address", "address"],
+    "ritual_set_17QQuickStateAction11fromBinding": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickStateAction9toBinding": ["address", "address"],
+    "ritual_set_17QQuickStateAction9toBinding": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickStateAction5event": ["address", "address"],
+    "ritual_set_17QQuickStateAction5event": ["nothing", "address", "address"],
+    "ritual_get_17QQuickStateAction15specifiedObject": ["address", "address"],
+    "ritual_set_17QQuickStateAction15specifiedObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickStateAction17specifiedProperty": ["text", "address"],
+    "ritual_set_17QQuickStateAction17specifiedProperty": [
+      "nothing", "address", "text"
+    ]
   }
 }

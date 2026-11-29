@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -57,7 +59,13 @@ class QSGBasicInternalImageNode(QSGInternalImageNode):
   'setTexture', 'setAntialiasing', 'setMirror', 'update', 'preprocess',
   'updateGeometry', 'updateMaterialAntialiasing', 'setMaterialTexture',
   'materialTexture', 'updateMaterialBlending', 'supportsWrap'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSGBasicInternalImageNode that Python can read are attributes, 11 in all:
+  'm_targetRect', 'm_innerTargetRect', 'm_innerSourceRect',
+  'm_subSourceRect', 'm_antialiasing', 'm_mirrorHorizontally',
+  'm_mirrorVertically', 'm_dirtyGeometry', 'm_dynamicTexture',
+  'm_dynamicTextureSize', 'm_dynamicTextureSubRect'; see the section
+  'NAMESPACE'.
 
   What to expect
   --------------
@@ -237,12 +245,182 @@ class QSGBasicInternalImageNode(QSGInternalImageNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGBasicInternalImageNode, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_targetRect = Field()
+  m_innerTargetRect = Field()
+  m_innerSourceRect = Field()
+  m_subSourceRect = Field()
+  m_antialiasing = Field()
+  m_mirrorHorizontally = Field()
+  m_mirrorVertically = Field()
+  m_dirtyGeometry = Field()
+  m_dynamicTexture = Field()
+  m_dynamicTextureSize = Field()
+  m_dynamicTextureSubRect = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_targetRect.GET
+  def _getM_targetRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QSGBasicInternalImageNode::m_targetRect'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSGBasicInternalImageNode. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRectF QSGBasicInternalImageNode::m_targetRect
+    address = self.uglySide.call(
+        'ritual_get_25QSGBasicInternalImageNode12m_targetRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_innerTargetRect.GET
+  def _getM_innerTargetRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF
+    QSGBasicInternalImageNode::m_innerTargetRect' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSGBasicInternalImageNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF
+    #      QSGBasicInternalImageNode::m_innerTargetRect
+    address = self.uglySide.call(
+        'ritual_get_25QSGBasicInternalImageNode17m_innerTargetRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_innerSourceRect.GET
+  def _getM_innerSourceRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF
+    QSGBasicInternalImageNode::m_innerSourceRect' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSGBasicInternalImageNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF
+    #      QSGBasicInternalImageNode::m_innerSourceRect
+    address = self.uglySide.call(
+        'ritual_get_25QSGBasicInternalImageNode17m_innerSourceRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_subSourceRect.GET
+  def _getM_subSourceRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF
+    QSGBasicInternalImageNode::m_subSourceRect' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSGBasicInternalImageNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF
+    #      QSGBasicInternalImageNode::m_subSourceRect
+    address = self.uglySide.call(
+        'ritual_get_25QSGBasicInternalImageNode15m_subSourceRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_antialiasing.GET
+  def _getM_antialiasing(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGBasicInternalImageNode::m_antialiasing'.
+    """
+    #  reads the data member uint QSGBasicInternalImageNode::m_antialiasing
+    return self.uglySide.call(
+        'ritual_get_25QSGBasicInternalImageNode14m_antialiasing',
+    )
+
+  @m_mirrorHorizontally.GET
+  def _getM_mirrorHorizontally(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QSGBasicInternalImageNode::m_mirrorHorizontally'.
+    """
+    #  reads the data member uint
+    #      QSGBasicInternalImageNode::m_mirrorHorizontally
+    return self.uglySide.call(
+        'ritual_get_25QSGBasicInternalImageNode20m_mirrorHorizontally',
+    )
+
+  @m_mirrorVertically.GET
+  def _getM_mirrorVertically(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QSGBasicInternalImageNode::m_mirrorVertically'.
+    """
+    #  reads the data member uint
+    #      QSGBasicInternalImageNode::m_mirrorVertically
+    return self.uglySide.call(
+        'ritual_get_25QSGBasicInternalImageNode18m_mirrorVertically',
+    )
+
+  @m_dirtyGeometry.GET
+  def _getM_dirtyGeometry(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGBasicInternalImageNode::m_dirtyGeometry'.
+    """
+    #  reads the data member uint QSGBasicInternalImageNode::m_dirtyGeometry
+    return self.uglySide.call(
+        'ritual_get_25QSGBasicInternalImageNode15m_dirtyGeometry',
+    )
+
+  @m_dynamicTexture.GET
+  def _getM_dynamicTexture(self) -> Optional[QSGDynamicTexture]:
+    """
+    Reads Qt's data member 'QSGDynamicTexture *
+    QSGBasicInternalImageNode::m_dynamicTexture'.
+    """
+    #  reads the data member QSGDynamicTexture *
+    #      QSGBasicInternalImageNode::m_dynamicTexture
+    address = self.uglySide.call(
+        'ritual_get_25QSGBasicInternalImageNode16m_dynamicTexture',
+    )
+    from . import QSGDynamicTexture
+    return QSGDynamicTexture._cuteAt(address)
+
+  @m_dynamicTextureSize.GET
+  def _getM_dynamicTextureSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize
+    QSGBasicInternalImageNode::m_dynamicTextureSize' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSGBasicInternalImageNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize
+    #      QSGBasicInternalImageNode::m_dynamicTextureSize
+    address = self.uglySide.call(
+        'ritual_get_25QSGBasicInternalImageNode20m_dynamicTextureSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_dynamicTextureSubRect.GET
+  def _getM_dynamicTextureSubRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF
+    QSGBasicInternalImageNode::m_dynamicTextureSubRect' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSGBasicInternalImageNode. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRectF
+    #      QSGBasicInternalImageNode::m_dynamicTextureSubRect
+    address = self.uglySide.call(
+        'ritual_get_25QSGBasicInternalImageNode23m_dynamicTextureSubRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
 
   def materialTexture(self) -> Optional[QSGTexture]:
     """
@@ -290,6 +468,182 @@ class QSGBasicInternalImageNode(QSGInternalImageNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_targetRect.SET
+  def _setM_targetRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QSGBasicInternalImageNode::m_targetRect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_targetRect', value, QRectF)
+    #  writes the data member QRectF QSGBasicInternalImageNode::m_targetRect
+    self.uglySide.call(
+        'ritual_set_25QSGBasicInternalImageNode12m_targetRect',
+        self._valueOf(value),
+    )
+
+  @m_innerTargetRect.SET
+  def _setM_innerTargetRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF
+    QSGBasicInternalImageNode::m_innerTargetRect'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_innerTargetRect', value, QRectF)
+    #  writes the data member QRectF
+    #      QSGBasicInternalImageNode::m_innerTargetRect
+    self.uglySide.call(
+        'ritual_set_25QSGBasicInternalImageNode17m_innerTargetRect',
+        self._valueOf(value),
+    )
+
+  @m_innerSourceRect.SET
+  def _setM_innerSourceRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF
+    QSGBasicInternalImageNode::m_innerSourceRect'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_innerSourceRect', value, QRectF)
+    #  writes the data member QRectF
+    #      QSGBasicInternalImageNode::m_innerSourceRect
+    self.uglySide.call(
+        'ritual_set_25QSGBasicInternalImageNode17m_innerSourceRect',
+        self._valueOf(value),
+    )
+
+  @m_subSourceRect.SET
+  def _setM_subSourceRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF
+    QSGBasicInternalImageNode::m_subSourceRect'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_subSourceRect', value, QRectF)
+    #  writes the data member QRectF
+    #      QSGBasicInternalImageNode::m_subSourceRect
+    self.uglySide.call(
+        'ritual_set_25QSGBasicInternalImageNode15m_subSourceRect',
+        self._valueOf(value),
+    )
+
+  @m_antialiasing.SET
+  def _setM_antialiasing(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGBasicInternalImageNode::m_antialiasing'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_antialiasing', value, int)
+    #  writes the data member uint QSGBasicInternalImageNode::m_antialiasing
+    self.uglySide.call(
+        'ritual_set_25QSGBasicInternalImageNode14m_antialiasing', value,
+    )
+
+  @m_mirrorHorizontally.SET
+  def _setM_mirrorHorizontally(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QSGBasicInternalImageNode::m_mirrorHorizontally'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_mirrorHorizontally', value, int)
+    #  writes the data member uint
+    #      QSGBasicInternalImageNode::m_mirrorHorizontally
+    self.uglySide.call(
+        'ritual_set_25QSGBasicInternalImageNode20m_mirrorHorizontally',
+        value,
+    )
+
+  @m_mirrorVertically.SET
+  def _setM_mirrorVertically(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QSGBasicInternalImageNode::m_mirrorVertically'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_mirrorVertically', value, int)
+    #  writes the data member uint
+    #      QSGBasicInternalImageNode::m_mirrorVertically
+    self.uglySide.call(
+        'ritual_set_25QSGBasicInternalImageNode18m_mirrorVertically', value,
+    )
+
+  @m_dirtyGeometry.SET
+  def _setM_dirtyGeometry(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QSGBasicInternalImageNode::m_dirtyGeometry'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dirtyGeometry', value, int)
+    #  writes the data member uint QSGBasicInternalImageNode::m_dirtyGeometry
+    self.uglySide.call(
+        'ritual_set_25QSGBasicInternalImageNode15m_dirtyGeometry', value,
+    )
+
+  @m_dynamicTexture.SET
+  def _setM_dynamicTexture(self, value: QSGDynamicTexture) -> None:
+    """
+    Writes Qt's data member 'QSGDynamicTexture *
+    QSGBasicInternalImageNode::m_dynamicTexture'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QSGDynamicTexture
+    if not isinstance(value, (QSGDynamicTexture, NoneType)):
+      raise TypeException(
+          'm_dynamicTexture', value, QSGDynamicTexture, NoneType)
+    #  writes the data member QSGDynamicTexture *
+    #      QSGBasicInternalImageNode::m_dynamicTexture
+    self.uglySide.call(
+        'ritual_set_25QSGBasicInternalImageNode16m_dynamicTexture',
+        self._addressOf(value),
+    )
+
+  @m_dynamicTextureSize.SET
+  def _setM_dynamicTextureSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize
+    QSGBasicInternalImageNode::m_dynamicTextureSize'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_dynamicTextureSize', value, QSize)
+    #  writes the data member QSize
+    #      QSGBasicInternalImageNode::m_dynamicTextureSize
+    self.uglySide.call(
+        'ritual_set_25QSGBasicInternalImageNode20m_dynamicTextureSize',
+        self._valueOf(value),
+    )
+
+  @m_dynamicTextureSubRect.SET
+  def _setM_dynamicTextureSubRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF
+    QSGBasicInternalImageNode::m_dynamicTextureSubRect'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_dynamicTextureSubRect', value, QRectF)
+    #  writes the data member QRectF
+    #      QSGBasicInternalImageNode::m_dynamicTextureSubRect
+    self.uglySide.call(
+        'ritual_set_25QSGBasicInternalImageNode23m_dynamicTextureSubRect',
+        self._valueOf(value),
+    )
 
   @overload(QRectF)
   def setTargetRect(self, rect: QRectF) -> None:

@@ -23,3 +23,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN3QV47Runtime2InD1Ev(QV4::Runtime::In *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Runtime::In::In()
+extern "C" Q_DECL_EXPORT
+QV4::Runtime::In *ritual_ZN3QV47Runtime2InC1Ev() {
+  return new QV4::Runtime::In();
+}
+
+//  QV4::Runtime::In::In(const QV4::Runtime::In &other)
+extern "C" Q_DECL_EXPORT
+QV4::Runtime::In *ritual_ZN3QV47Runtime2InC1ERKS1_(
+    const QV4::Runtime::In *other) {
+  return new QV4::Runtime::In(*other);
+}

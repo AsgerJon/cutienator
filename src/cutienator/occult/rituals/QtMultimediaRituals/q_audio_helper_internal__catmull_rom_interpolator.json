@@ -16,6 +16,36 @@
     ],
     "ritual_ZN20QAudioHelperInternal22CatmullRomInterpolator15advancePositionEv": [
       "nothing", "address"
+    ],
+    "ritual_get_20QAudioHelperInternal22CatmullRomInterpolator11m_nChannels": [
+      "int", "address"
+    ],
+    "ritual_set_20QAudioHelperInternal22CatmullRomInterpolator11m_nChannels": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QAudioHelperInternal22CatmullRomInterpolator7m_ratio": [
+      "float", "address"
+    ],
+    "ritual_set_20QAudioHelperInternal22CatmullRomInterpolator7m_ratio": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_20QAudioHelperInternal22CatmullRomInterpolator6m_iPos": [
+      "long long", "address"
+    ],
+    "ritual_set_20QAudioHelperInternal22CatmullRomInterpolator6m_iPos": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_20QAudioHelperInternal22CatmullRomInterpolator6m_fPos": [
+      "float", "address"
+    ],
+    "ritual_set_20QAudioHelperInternal22CatmullRomInterpolator6m_fPos": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_20QAudioHelperInternal22CatmullRomInterpolator21m_inputFramesConsumed": [
+      "long long", "address"
+    ],
+    "ritual_set_20QAudioHelperInternal22CatmullRomInterpolator21m_inputFramesConsumed": [
+      "nothing", "address", "long long"
     ]
   }
 }

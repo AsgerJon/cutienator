@@ -61,6 +61,8 @@
     ],
     "ritual_own_ZNK19QFontconfigDatabase11defaultFontEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_ZN19QFontconfigDatabaseC1Ev": ["address"],
+    "ritual_ZN19QFontconfigDatabaseC1ERKS_": ["address", "address"]
   }
 }

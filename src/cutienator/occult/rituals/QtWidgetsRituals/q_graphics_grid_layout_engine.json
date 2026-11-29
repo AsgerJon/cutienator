@@ -23,6 +23,8 @@
     "ritual_ZNK25QGraphicsGridLayoutEngine13stretchFactorEP19QGraphicsLayoutItemN2Qt11OrientationE": [
       "int", "address", "address", "int"
     ],
-    "ritual_ZN25QGraphicsGridLayoutEngineD1Ev": ["nothing", "address"]
+    "ritual_ZN25QGraphicsGridLayoutEngineD1Ev": ["nothing", "address"],
+    "ritual_ZN25QGraphicsGridLayoutEngineC1Ev": ["address"],
+    "ritual_ZN25QGraphicsGridLayoutEngineC1ERKS_": ["address", "address"]
   }
 }

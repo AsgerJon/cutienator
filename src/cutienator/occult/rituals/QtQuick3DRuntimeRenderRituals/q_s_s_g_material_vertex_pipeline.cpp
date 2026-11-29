@@ -581,3 +581,235 @@ bool ritual_ZN26QSSGMaterialVertexPipeline17hasAttributeInKeyEN28QSSGShaderKeyVe
     const QSSGShaderDefaultMaterialKey *inKey) {
   return self->hasAttributeInKey(inAttr, *inKey);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  QSSGMaterialVertexPipeline::QSSGMaterialVertexPipeline(const
+//      QSSGMaterialVertexPipeline &other)
+extern "C" Q_DECL_EXPORT
+QSSGMaterialVertexPipeline *ritual_ZN26QSSGMaterialVertexPipelineC1ERKS_(
+    const QSSGMaterialVertexPipeline *other) {
+  return new QSSGMaterialVertexPipeline(*other);
+}
+
+//  reads the data member QSSGProgramGenerator *
+//      QSSGMaterialVertexPipeline::m_programGenerator
+extern "C" Q_DECL_EXPORT
+QSSGProgramGenerator *ritual_get_26QSSGMaterialVertexPipeline18m_programGenerator(
+    QSSGMaterialVertexPipeline *self) {
+  return self->m_programGenerator;
+}
+
+//  writes the data member QSSGProgramGenerator *
+//      QSSGMaterialVertexPipeline::m_programGenerator
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSSGMaterialVertexPipeline18m_programGenerator(
+    QSSGMaterialVertexPipeline *self,
+    QSSGProgramGenerator *value) {
+  self->m_programGenerator = value;
+}
+
+//  reads the data member QString QSSGMaterialVertexPipeline::m_tempString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_26QSSGMaterialVertexPipeline12m_tempString(
+    QSSGMaterialVertexPipeline *self) {
+  return new QString(self->m_tempString);
+}
+
+//  writes the data member QString QSSGMaterialVertexPipeline::m_tempString
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSSGMaterialVertexPipeline12m_tempString(
+    QSSGMaterialVertexPipeline *self,
+    const QString *value) {
+  self->m_tempString = *value;
+}
+
+//  reads the data member GenerationFlags
+//      QSSGMaterialVertexPipeline::m_generationFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QSSGMaterialVertexPipeline17m_generationFlags(
+    QSSGMaterialVertexPipeline *self) {
+  return static_cast<int>(self->m_generationFlags.toInt());
+}
+
+//  writes the data member GenerationFlags
+//      QSSGMaterialVertexPipeline::m_generationFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSSGMaterialVertexPipeline17m_generationFlags(
+    QSSGMaterialVertexPipeline *self,
+    int value) {
+  self->m_generationFlags = QFlags<QSSGMaterialVertexPipeline::GenerationFlag>::fromInt(value);
+}
+
+//  reads the data member bool QSSGMaterialVertexPipeline::m_hasSkinning
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QSSGMaterialVertexPipeline13m_hasSkinning(
+    QSSGMaterialVertexPipeline *self) {
+  return self->m_hasSkinning;
+}
+
+//  writes the data member bool QSSGMaterialVertexPipeline::m_hasSkinning
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSSGMaterialVertexPipeline13m_hasSkinning(
+    QSSGMaterialVertexPipeline *self,
+    bool value) {
+  self->m_hasSkinning = value;
+}
+
+//  reads the data member bool QSSGMaterialVertexPipeline::m_needsSkinning
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QSSGMaterialVertexPipeline15m_needsSkinning(
+    QSSGMaterialVertexPipeline *self) {
+  return self->m_needsSkinning;
+}
+
+//  writes the data member bool QSSGMaterialVertexPipeline::m_needsSkinning
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSSGMaterialVertexPipeline15m_needsSkinning(
+    QSSGMaterialVertexPipeline *self,
+    bool value) {
+  self->m_needsSkinning = value;
+}
+
+//  reads the data member bool QSSGMaterialVertexPipeline::m_hasMorphing
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QSSGMaterialVertexPipeline13m_hasMorphing(
+    QSSGMaterialVertexPipeline *self) {
+  return self->m_hasMorphing;
+}
+
+//  writes the data member bool QSSGMaterialVertexPipeline::m_hasMorphing
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSSGMaterialVertexPipeline13m_hasMorphing(
+    QSSGMaterialVertexPipeline *self,
+    bool value) {
+  self->m_hasMorphing = value;
+}
+
+//  reads the data member QList<QByteArray>
+//      QSSGMaterialVertexPipeline::m_addedFunctions
+extern "C" Q_DECL_EXPORT
+QList<QByteArray> *ritual_get_26QSSGMaterialVertexPipeline16m_addedFunctions(
+    QSSGMaterialVertexPipeline *self) {
+  return &self->m_addedFunctions;
+}
+
+//  writes the data member QList<QByteArray>
+//      QSSGMaterialVertexPipeline::m_addedFunctions
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSSGMaterialVertexPipeline16m_addedFunctions(
+    QSSGMaterialVertexPipeline *self,
+    const QList<QByteArray> *value) {
+  self->m_addedFunctions = *value;
+}
+
+//  reads the data member int QSSGMaterialVertexPipeline::m_viewCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QSSGMaterialVertexPipeline11m_viewCount(
+    QSSGMaterialVertexPipeline *self) {
+  return self->m_viewCount;
+}
+
+//  writes the data member int QSSGMaterialVertexPipeline::m_viewCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSSGMaterialVertexPipeline11m_viewCount(
+    QSSGMaterialVertexPipeline *self,
+    int value) {
+  self->m_viewCount = value;
+}
+
+//  reads the data member const QSSGShaderDefaultMaterialKeyProperties &
+//      QSSGMaterialVertexPipeline::defaultMaterialShaderKeyProperties
+extern "C" Q_DECL_EXPORT
+QSSGShaderDefaultMaterialKeyProperties *ritual_get_26QSSGMaterialVertexPipeline34defaultMaterialShaderKeyProperties(
+    QSSGMaterialVertexPipeline *self) {
+  return new QSSGShaderDefaultMaterialKeyProperties(self->defaultMaterialShaderKeyProperties);
+}
+
+//  reads the data member QSSGShaderMaterialAdapter *
+//      QSSGMaterialVertexPipeline::materialAdapter
+extern "C" Q_DECL_EXPORT
+QSSGShaderMaterialAdapter *ritual_get_26QSSGMaterialVertexPipeline15materialAdapter(
+    QSSGMaterialVertexPipeline *self) {
+  return self->materialAdapter;
+}
+
+//  writes the data member QSSGShaderMaterialAdapter *
+//      QSSGMaterialVertexPipeline::materialAdapter
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSSGMaterialVertexPipeline15materialAdapter(
+    QSSGMaterialVertexPipeline *self,
+    QSSGShaderMaterialAdapter *value) {
+  self->materialAdapter = value;
+}
+
+//  reads the data member bool
+//      QSSGMaterialVertexPipeline::useFloatJointIndices
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QSSGMaterialVertexPipeline20useFloatJointIndices(
+    QSSGMaterialVertexPipeline *self) {
+  return self->useFloatJointIndices;
+}
+
+//  writes the data member bool
+//      QSSGMaterialVertexPipeline::useFloatJointIndices
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSSGMaterialVertexPipeline20useFloatJointIndices(
+    QSSGMaterialVertexPipeline *self,
+    bool value) {
+  self->useFloatJointIndices = value;
+}
+
+//  reads the data member bool
+//      QSSGMaterialVertexPipeline::hasCustomShadedMain
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QSSGMaterialVertexPipeline19hasCustomShadedMain(
+    QSSGMaterialVertexPipeline *self) {
+  return self->hasCustomShadedMain;
+}
+
+//  writes the data member bool
+//      QSSGMaterialVertexPipeline::hasCustomShadedMain
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSSGMaterialVertexPipeline19hasCustomShadedMain(
+    QSSGMaterialVertexPipeline *self,
+    bool value) {
+  self->hasCustomShadedMain = value;
+}
+
+//  reads the data member bool QSSGMaterialVertexPipeline::usesInstancing
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QSSGMaterialVertexPipeline14usesInstancing(
+    QSSGMaterialVertexPipeline *self) {
+  return self->usesInstancing;
+}
+
+//  writes the data member bool QSSGMaterialVertexPipeline::usesInstancing
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSSGMaterialVertexPipeline14usesInstancing(
+    QSSGMaterialVertexPipeline *self,
+    bool value) {
+  self->usesInstancing = value;
+}
+
+//  reads the data member bool
+//      QSSGMaterialVertexPipeline::skipCustomFragmentSnippet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QSSGMaterialVertexPipeline25skipCustomFragmentSnippet(
+    QSSGMaterialVertexPipeline *self) {
+  return self->skipCustomFragmentSnippet;
+}
+
+//  writes the data member bool
+//      QSSGMaterialVertexPipeline::skipCustomFragmentSnippet
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSSGMaterialVertexPipeline25skipCustomFragmentSnippet(
+    QSSGMaterialVertexPipeline *self,
+    bool value) {
+  self->skipCustomFragmentSnippet = value;
+}

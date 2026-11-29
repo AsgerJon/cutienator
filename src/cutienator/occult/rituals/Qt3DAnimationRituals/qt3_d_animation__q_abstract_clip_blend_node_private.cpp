@@ -108,3 +108,27 @@ bool ritual_take_Qt3DAnimation_QAbstractClipBlendNodePrivate(
     void *call) {
   return static_cast<CuteQt3DAnimation_QAbstractClipBlendNodePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DAnimation/qabstractanimationclip.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QAbstractAnimationClip *>
+//      Qt3DAnimation::QAbstractClipBlendNodePrivate::m_clips
+extern "C" Q_DECL_EXPORT
+QList<Qt3DAnimation::QAbstractAnimationClip *> *ritual_get_13Qt3DAnimation29QAbstractClipBlendNodePrivate7m_clips(
+    Qt3DAnimation::QAbstractClipBlendNodePrivate *self) {
+  return &self->m_clips;
+}
+
+//  writes the data member QList<QAbstractAnimationClip *>
+//      Qt3DAnimation::QAbstractClipBlendNodePrivate::m_clips
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation29QAbstractClipBlendNodePrivate7m_clips(
+    Qt3DAnimation::QAbstractClipBlendNodePrivate *self,
+    const QList<Qt3DAnimation::QAbstractAnimationClip *> *value) {
+  self->m_clips = *value;
+}

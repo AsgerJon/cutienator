@@ -14,9 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QDnsRecordPrivate
 
 
@@ -36,7 +40,9 @@ class QDnsTextRecordPrivate(QDnsRecordPrivate):
   -----------
 
   No function of Qt's QDnsTextRecordPrivate yet. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'. The data members of Qt's QDnsTextRecordPrivate
+  that Python can read are attributes, 1 in all: 'values'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,6 +87,12 @@ class QDnsTextRecordPrivate(QDnsRecordPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDnsTextRecordPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  values = Field()
 
   #  Virtual Variables
 
@@ -88,9 +100,39 @@ class QDnsTextRecordPrivate(QDnsRecordPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @values.GET
+  def _getValues(self) -> QList[QByteArray]:
+    """
+    Reads Qt's data member 'QList<QByteArray> QDnsTextRecordPrivate::values'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QDnsTextRecordPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QByteArray> QDnsTextRecordPrivate::values
+    address = self.uglySide.call('ritual_get_21QDnsTextRecordPrivate6values')
+    from ..QtCore import QByteArray
+    return QList[QByteArray]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @values.SET
+  def _setValues(self, value: QList[QByteArray]) -> None:
+    """
+    Writes Qt's data member 'QList<QByteArray>
+    QDnsTextRecordPrivate::values'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QList[QByteArray](value)
+    if not isinstance(value, QList[QByteArray]):
+      raise TypeException('values', value, QList[QByteArray])
+    #  writes the data member QList<QByteArray> QDnsTextRecordPrivate::values
+    self.uglySide.call(
+        'ritual_set_21QDnsTextRecordPrivate6values', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -99,6 +141,18 @@ class QDnsTextRecordPrivate(QDnsRecordPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QDnsTextRecordPrivate:
+    """
+    Gives a new QDnsTextRecordPrivate made by Qt's copy constructor: a C++
+    QDnsTextRecordPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QDnsTextRecordPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QDnsTextRecordPrivate:
+    """As '__copy__': C++ copies a QDnsTextRecordPrivate whole."""
+    return QDnsTextRecordPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -117,6 +171,29 @@ class QDnsTextRecordPrivate(QDnsRecordPrivate):
     #  QDnsTextRecordPrivate::QDnsTextRecordPrivate()
     self._noteCreation(QDnsTextRecordPrivate, lambda: Rituals.call(
         'ritual_ZN21QDnsTextRecordPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDnsTextRecordPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QDnsTextRecordPrivate::QDnsTextRecordPrivate(const QDnsTextRecordPrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdnstextrecordprivate.html#QDnsTextRecordPrivate
+
+    Parameters
+    ----------
+
+    other : QDnsTextRecordPrivate
+      Passed on as a value: Qt reads the C++ QDnsTextRecordPrivate, which
+      stays Python's own.
+    """
+    #  QDnsTextRecordPrivate::QDnsTextRecordPrivate(const
+    #      QDnsTextRecordPrivate &other)
+    self._noteCreation(QDnsTextRecordPrivate, lambda: Rituals.call(
+        'ritual_ZN21QDnsTextRecordPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

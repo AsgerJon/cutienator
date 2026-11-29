@@ -32,6 +32,48 @@
     ],
     "ritual_own_ZN10Qt3DRender6Render15BlitFramebuffer16syncFromFrontEndEPKN8Qt3DCore5QNodeEb": [
       "nothing", "address", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render15BlitFramebuffer22m_sourceRenderTargetId": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render15BlitFramebuffer22m_sourceRenderTargetId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render15BlitFramebuffer27m_destinationRenderTargetId": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render15BlitFramebuffer27m_destinationRenderTargetId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render15BlitFramebuffer12m_sourceRect": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render15BlitFramebuffer12m_sourceRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render15BlitFramebuffer17m_destinationRect": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render15BlitFramebuffer17m_destinationRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render15BlitFramebuffer23m_sourceAttachmentPoint": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render15BlitFramebuffer23m_sourceAttachmentPoint": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render15BlitFramebuffer28m_destinationAttachmentPoint": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render15BlitFramebuffer28m_destinationAttachmentPoint": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render15BlitFramebuffer21m_interpolationMethod": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render15BlitFramebuffer21m_interpolationMethod": [
+      "nothing", "address", "int"
     ]
   }
 }

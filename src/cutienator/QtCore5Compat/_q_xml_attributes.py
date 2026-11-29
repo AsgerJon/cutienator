@@ -52,6 +52,8 @@ class QXmlAttributes(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QXmlAttributes::~QXmlAttributes()': the destructor: Python removes
     its C++ QXmlAttributes by it, and has no other use for it.
+  - Qt's 'reads the data member void * QXmlAttributes::unusable': gives
+    'void', which has no cute class yet.
 
   What to expect
   --------------
@@ -430,6 +432,18 @@ class QXmlAttributes(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QXmlAttributes:
+    """
+    Gives a new QXmlAttributes made by Qt's copy constructor: a C++
+    QXmlAttributes of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QXmlAttributes(self)
+
+  def __deepcopy__(self, memo: dict) -> QXmlAttributes:
+    """As '__copy__': C++ copies a QXmlAttributes whole."""
+    return QXmlAttributes(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

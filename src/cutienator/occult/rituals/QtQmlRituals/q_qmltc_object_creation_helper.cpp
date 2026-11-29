@@ -56,3 +56,45 @@ QObject *ritual_ZNK26QQmltcObjectCreationHelper3getI7QObjectEEPT_x(
     long long i) {
   return self->get<QObject>(static_cast<qsizetype>(i));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmltcObjectCreationHelper::QQmltcObjectCreationHelper(const
+//      QQmltcObjectCreationHelper &other)
+extern "C" Q_DECL_EXPORT
+QQmltcObjectCreationHelper *ritual_ZN26QQmltcObjectCreationHelperC1ERKS_(
+    const QQmltcObjectCreationHelper *other) {
+  return new QQmltcObjectCreationHelper(*other);
+}
+
+//  reads the data member QObject ** QQmltcObjectCreationHelper::m_data
+extern "C" Q_DECL_EXPORT
+QObject **ritual_get_26QQmltcObjectCreationHelper6m_data(
+    QQmltcObjectCreationHelper *self) {
+  return self->m_data;
+}
+
+//  writes the data member QObject ** QQmltcObjectCreationHelper::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQmltcObjectCreationHelper6m_data(
+    QQmltcObjectCreationHelper *self,
+    QObject **value) {
+  self->m_data = value;
+}
+
+//  reads the data member const qsizetype QQmltcObjectCreationHelper::m_size
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_26QQmltcObjectCreationHelper6m_size(
+    QQmltcObjectCreationHelper *self) {
+  return self->m_size;
+}
+
+//  reads the data member const qsizetype
+//      QQmltcObjectCreationHelper::m_offset
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_26QQmltcObjectCreationHelper8m_offset(
+    QQmltcObjectCreationHelper *self) {
+  return self->m_offset;
+}

@@ -308,3 +308,27 @@ void ritual_ZN21QDBusInterfacePrivateD1Ev(QDBusInterfacePrivate *self) {
 }
 
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_DBUS)
+
+//  reads the data member QDBusMetaObject * QDBusInterfacePrivate::metaObject
+extern "C" Q_DECL_EXPORT
+QDBusMetaObject *ritual_get_21QDBusInterfacePrivate10metaObject(
+    QDBusInterfacePrivate *self) {
+  return self->metaObject;
+}
+
+//  writes the data member QDBusMetaObject *
+//      QDBusInterfacePrivate::metaObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QDBusInterfacePrivate10metaObject(
+    QDBusInterfacePrivate *self,
+    QDBusMetaObject *value) {
+  self->metaObject = value;
+}
+
+#endif  // !defined(QT_NO_DBUS)

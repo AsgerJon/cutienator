@@ -8,6 +8,32 @@
     "ritual_ZNK6QQmlJS13AotStatsEntryltERKS0_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN6QQmlJS13AotStatsEntryD1Ev": ["nothing", "address"]
+    "ritual_ZN6QQmlJS13AotStatsEntryD1Ev": ["nothing", "address"],
+    "ritual_ZN6QQmlJS13AotStatsEntryC1Ev": ["address"],
+    "ritual_ZN6QQmlJS13AotStatsEntryC1ERKS0_": ["address", "address"],
+    "ritual_get_6QQmlJS13AotStatsEntry15codegenDuration": [
+      "long long", "address"
+    ],
+    "ritual_set_6QQmlJS13AotStatsEntry15codegenDuration": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_6QQmlJS13AotStatsEntry12functionName": ["text", "address"],
+    "ritual_set_6QQmlJS13AotStatsEntry12functionName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_6QQmlJS13AotStatsEntry7message": ["text", "address"],
+    "ritual_set_6QQmlJS13AotStatsEntry7message": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_6QQmlJS13AotStatsEntry4line": ["int", "address"],
+    "ritual_set_6QQmlJS13AotStatsEntry4line": ["nothing", "address", "int"],
+    "ritual_get_6QQmlJS13AotStatsEntry6column": ["int", "address"],
+    "ritual_set_6QQmlJS13AotStatsEntry6column": ["nothing", "address", "int"],
+    "ritual_get_6QQmlJS13AotStatsEntry13codegenResult": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_6QQmlJS13AotStatsEntry13codegenResult": [
+      "nothing", "address", "unsigned char"
+    ]
   }
 }

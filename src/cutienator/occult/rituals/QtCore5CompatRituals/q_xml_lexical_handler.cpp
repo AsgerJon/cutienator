@@ -228,3 +228,13 @@ bool ritual_take_QXmlLexicalHandler(
     void *call) {
   return static_cast<CuteQXmlLexicalHandler *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QXmlLexicalHandler::QXmlLexicalHandler()
+extern "C" Q_DECL_EXPORT
+QXmlLexicalHandler *ritual_ZN18QXmlLexicalHandlerC1Ev() {
+  return new CuteQXmlLexicalHandler();
+}

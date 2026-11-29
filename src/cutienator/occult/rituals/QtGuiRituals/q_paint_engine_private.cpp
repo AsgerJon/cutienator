@@ -204,3 +204,169 @@ Qt::HANDLE ritual_own_ZN19QPaintEnginePrivate12nativeHandleEv(
     QPaintEnginePrivate *self) {
   return self->QPaintEnginePrivate::nativeHandle();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qrect.h>
+
+//  QPaintEnginePrivate::QPaintEnginePrivate(const QPaintEnginePrivate
+//      &other)
+extern "C" Q_DECL_EXPORT
+QPaintEnginePrivate *ritual_ZN19QPaintEnginePrivateC1ERKS_(
+    const QPaintEnginePrivate *other) {
+  return new CuteQPaintEnginePrivate(*other);
+}
+
+//  reads the data member QPaintDevice * QPaintEnginePrivate::pdev
+extern "C" Q_DECL_EXPORT
+QPaintDevice *ritual_get_19QPaintEnginePrivate4pdev(
+    QPaintEnginePrivate *self) {
+  return self->pdev;
+}
+
+//  writes the data member QPaintDevice * QPaintEnginePrivate::pdev
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QPaintEnginePrivate4pdev(
+    QPaintEnginePrivate *self,
+    QPaintDevice *value) {
+  self->pdev = value;
+}
+
+//  reads the data member QPaintEngine * QPaintEnginePrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QPaintEngine *ritual_get_19QPaintEnginePrivate5q_ptr(
+    QPaintEnginePrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QPaintEngine * QPaintEnginePrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QPaintEnginePrivate5q_ptr(
+    QPaintEnginePrivate *self,
+    QPaintEngine *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member QRegion QPaintEnginePrivate::baseSystemClip
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_get_19QPaintEnginePrivate14baseSystemClip(
+    QPaintEnginePrivate *self) {
+  return &self->baseSystemClip;
+}
+
+//  writes the data member QRegion QPaintEnginePrivate::baseSystemClip
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QPaintEnginePrivate14baseSystemClip(
+    QPaintEnginePrivate *self,
+    const QRegion *value) {
+  self->baseSystemClip = *value;
+}
+
+//  reads the data member QRegion QPaintEnginePrivate::systemClip
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_get_19QPaintEnginePrivate10systemClip(
+    QPaintEnginePrivate *self) {
+  return &self->systemClip;
+}
+
+//  writes the data member QRegion QPaintEnginePrivate::systemClip
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QPaintEnginePrivate10systemClip(
+    QPaintEnginePrivate *self,
+    const QRegion *value) {
+  self->systemClip = *value;
+}
+
+//  reads the data member QRect QPaintEnginePrivate::systemRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_19QPaintEnginePrivate10systemRect(
+    QPaintEnginePrivate *self) {
+  return &self->systemRect;
+}
+
+//  writes the data member QRect QPaintEnginePrivate::systemRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QPaintEnginePrivate10systemRect(
+    QPaintEnginePrivate *self,
+    const QRect *value) {
+  self->systemRect = *value;
+}
+
+//  reads the data member QRegion QPaintEnginePrivate::systemViewport
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_get_19QPaintEnginePrivate14systemViewport(
+    QPaintEnginePrivate *self) {
+  return &self->systemViewport;
+}
+
+//  writes the data member QRegion QPaintEnginePrivate::systemViewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QPaintEnginePrivate14systemViewport(
+    QPaintEnginePrivate *self,
+    const QRegion *value) {
+  self->systemViewport = *value;
+}
+
+//  reads the data member QTransform QPaintEnginePrivate::systemTransform
+extern "C" Q_DECL_EXPORT
+QTransform *ritual_get_19QPaintEnginePrivate15systemTransform(
+    QPaintEnginePrivate *self) {
+  return &self->systemTransform;
+}
+
+//  writes the data member QTransform QPaintEnginePrivate::systemTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QPaintEnginePrivate15systemTransform(
+    QPaintEnginePrivate *self,
+    const QTransform *value) {
+  self->systemTransform = *value;
+}
+
+//  reads the data member QPaintDevice *
+//      QPaintEnginePrivate::currentClipDevice
+extern "C" Q_DECL_EXPORT
+QPaintDevice *ritual_get_19QPaintEnginePrivate17currentClipDevice(
+    QPaintEnginePrivate *self) {
+  return self->currentClipDevice;
+}
+
+//  writes the data member QPaintDevice *
+//      QPaintEnginePrivate::currentClipDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QPaintEnginePrivate17currentClipDevice(
+    QPaintEnginePrivate *self,
+    QPaintDevice *value) {
+  self->currentClipDevice = value;
+}
+
+//  reads the data member uint QPaintEnginePrivate::hasSystemTransform
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QPaintEnginePrivate18hasSystemTransform(
+    QPaintEnginePrivate *self) {
+  return self->hasSystemTransform;
+}
+
+//  writes the data member uint QPaintEnginePrivate::hasSystemTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QPaintEnginePrivate18hasSystemTransform(
+    QPaintEnginePrivate *self,
+    uint value) {
+  self->hasSystemTransform = value;
+}
+
+//  reads the data member uint QPaintEnginePrivate::hasSystemViewport
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QPaintEnginePrivate17hasSystemViewport(
+    QPaintEnginePrivate *self) {
+  return self->hasSystemViewport;
+}
+
+//  writes the data member uint QPaintEnginePrivate::hasSystemViewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QPaintEnginePrivate17hasSystemViewport(
+    QPaintEnginePrivate *self,
+    uint value) {
+  self->hasSystemViewport = value;
+}

@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,7 +48,9 @@ class QMimeMagicRuleMatcher(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QMimeMagicRuleMatcher that has a ritual and that
   Python can call so far, 8 names in all: 'swap', '__eq__', 'addRule',
   'addRules', 'magicRules', 'matches', 'priority', 'mimetype'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QMimeMagicRuleMatcher that Python can read are attributes, 3 in all:
+  'm_list', 'm_priority', 'm_mimetype'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,12 +95,54 @@ class QMimeMagicRuleMatcher(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMimeMagicRuleMatcher, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_list = Field()
+  m_priority = Field()
+  m_mimetype = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_list.GET
+  def _getM_list(self) -> QList[QMimeMagicRule]:
+    """
+    Reads Qt's data member 'QList<QMimeMagicRule>
+    QMimeMagicRuleMatcher::m_list' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QMimeMagicRuleMatcher. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QMimeMagicRule>
+    #      QMimeMagicRuleMatcher::m_list
+    address = self.uglySide.call('ritual_get_21QMimeMagicRuleMatcher6m_list')
+    from . import QMimeMagicRule
+    return QList[QMimeMagicRule]._cuteInside(address, self)
+
+  @m_priority.GET
+  def _getM_priority(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int QMimeMagicRuleMatcher::m_priority'.
+    """
+    #  reads the data member unsigned int QMimeMagicRuleMatcher::m_priority
+    return self.uglySide.call(
+        'ritual_get_21QMimeMagicRuleMatcher10m_priority',
+    )
+
+  @m_mimetype.GET
+  def _getM_mimetype(self) -> str:
+    """
+    Reads Qt's data member 'QString QMimeMagicRuleMatcher::m_mimetype'.
+    """
+    #  reads the data member QString QMimeMagicRuleMatcher::m_mimetype
+    return self.uglySide.call(
+        'ritual_get_21QMimeMagicRuleMatcher10m_mimetype',
+    )
 
   def magicRules(self) -> QList[QMimeMagicRule]:
     """
@@ -170,6 +216,50 @@ class QMimeMagicRuleMatcher(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_list.SET
+  def _setM_list(self, value: QList[QMimeMagicRule]) -> None:
+    """
+    Writes Qt's data member 'QList<QMimeMagicRule>
+    QMimeMagicRuleMatcher::m_list'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QMimeMagicRule
+    if isinstance(value, (list, tuple)):
+      value = QList[QMimeMagicRule](value)
+    if not isinstance(value, QList[QMimeMagicRule]):
+      raise TypeException('m_list', value, QList[QMimeMagicRule])
+    #  writes the data member QList<QMimeMagicRule>
+    #      QMimeMagicRuleMatcher::m_list
+    self.uglySide.call(
+        'ritual_set_21QMimeMagicRuleMatcher6m_list', self._valueOf(value),
+    )
+
+  @m_priority.SET
+  def _setM_priority(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int QMimeMagicRuleMatcher::m_priority'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_priority', value, int)
+    #  writes the data member unsigned int QMimeMagicRuleMatcher::m_priority
+    self.uglySide.call(
+        'ritual_set_21QMimeMagicRuleMatcher10m_priority', value,
+    )
+
+  @m_mimetype.SET
+  def _setM_mimetype(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QMimeMagicRuleMatcher::m_mimetype'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_mimetype', value, str)
+    #  writes the data member QString QMimeMagicRuleMatcher::m_mimetype
+    self.uglySide.call(
+        'ritual_set_21QMimeMagicRuleMatcher10m_mimetype', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -177,6 +267,18 @@ class QMimeMagicRuleMatcher(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QMimeMagicRuleMatcher:
+    """
+    Gives a new QMimeMagicRuleMatcher made by Qt's copy constructor: a C++
+    QMimeMagicRuleMatcher of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QMimeMagicRuleMatcher(self)
+
+  def __deepcopy__(self, memo: dict) -> QMimeMagicRuleMatcher:
+    """As '__copy__': C++ copies a QMimeMagicRuleMatcher whole."""
+    return QMimeMagicRuleMatcher(self)
 
   @overload(THIS)
   def __eq__(self, other: QMimeMagicRuleMatcher) -> bool:
@@ -237,6 +339,29 @@ class QMimeMagicRuleMatcher(CuteMixin, metaclass=MetaCute):
     #      unsigned int priority)
     self._noteCreation(QMimeMagicRuleMatcher, lambda: Rituals.call(
         'ritual_ZN21QMimeMagicRuleMatcherC1ERK7QStringj', mime, priority,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMimeMagicRuleMatcher) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMimeMagicRuleMatcher::QMimeMagicRuleMatcher(const QMimeMagicRuleMatcher
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmimemagicrulematcher.html#QMimeMagicRuleMatcher
+
+    Parameters
+    ----------
+
+    other : QMimeMagicRuleMatcher
+      Passed on as a value: Qt reads the C++ QMimeMagicRuleMatcher, which
+      stays Python's own.
+    """
+    #  QMimeMagicRuleMatcher::QMimeMagicRuleMatcher(const
+    #      QMimeMagicRuleMatcher &other)
+    self._noteCreation(QMimeMagicRuleMatcher, lambda: Rituals.call(
+        'ritual_ZN21QMimeMagicRuleMatcherC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -324,3 +449,16 @@ class QMimeMagicRuleMatcher(CuteMixin, metaclass=MetaCute):
         'eE',
         self._valueOf(rules),
     )
+
+
+#  Qt's 'QList<QMimeMagicRuleMatcher>': the list of QMimeMagicRuleMatcher,
+#  which 'QList[QMimeMagicRuleMatcher]' gives. It is made here, so that there
+#  is one as soon as there can be a QMimeMagicRuleMatcher.
+QList.createKind(
+    QMimeMagicRuleMatcher, 'value',
+    make='ritual_list_make_QMimeMagicRuleMatcher',
+    add='ritual_list_add_QMimeMagicRuleMatcher',
+    size='ritual_list_size_QMimeMagicRuleMatcher',
+    at='ritual_list_at_QMimeMagicRuleMatcher',
+    drop='ritual_list_drop_QMimeMagicRuleMatcher',
+)

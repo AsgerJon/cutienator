@@ -11,6 +11,11 @@
     ],
     "ritual_ZN26QQmlExtensionPluginPrivate3getEP19QQmlExtensionPlugin": [
       "address", "address"
+    ],
+    "ritual_ZN26QQmlExtensionPluginPrivateC1Ev": ["address"],
+    "ritual_get_26QQmlExtensionPluginPrivate7baseUrl": ["address", "address"],
+    "ritual_set_26QQmlExtensionPluginPrivate7baseUrl": [
+      "nothing", "address", "address"
     ]
   }
 }

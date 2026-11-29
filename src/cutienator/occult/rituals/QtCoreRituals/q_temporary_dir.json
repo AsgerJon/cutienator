@@ -20,6 +20,8 @@
     "ritual_ZNK13QTemporaryDir4pathEv": ["text", "address"],
     "ritual_ZNK13QTemporaryDir8filePathERK7QString": [
       "text", "address", "text"
-    ]
+    ],
+    "ritual_get_13QTemporaryDir5d_ptr": ["address", "address"],
+    "ritual_set_13QTemporaryDir5d_ptr": ["nothing", "address", "address"]
   }
 }

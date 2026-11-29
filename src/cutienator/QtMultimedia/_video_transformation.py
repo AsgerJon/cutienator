@@ -14,9 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 from . import QtVideo
 
 
@@ -34,9 +38,11 @@ class VideoTransformation(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's VideoTransformation that has a ritual and that
   Python can call so far, 5 names in all: 'rotate', 'mirrorHorizontally',
-  'mirrorVertically', 'rotationIndex', 'appendRotation'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  'mirrorVertically', 'rotationIndex', 'appendRotation'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  VideoTransformation that Python can read are attributes, 2 in all:
+  'rotation', 'mirroredHorizontallyAfterRotation'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,12 +87,42 @@ class VideoTransformation(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's VideoTransformation, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  rotation = Field()
+  mirroredHorizontallyAfterRotation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @rotation.GET
+  def _getRotation(self) -> QtVideo.Rotation:
+    """
+    Reads Qt's data member 'QtVideo::Rotation VideoTransformation::rotation'.
+    """
+    #  reads the data member QtVideo::Rotation VideoTransformation::rotation
+    return QtVideo.Rotation(self.uglySide.call(
+        'ritual_get_19VideoTransformation8rotation',
+    ))
+
+  @mirroredHorizontallyAfterRotation.GET
+  def _getMirroredHorizontallyAfterRotation(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    VideoTransformation::mirroredHorizontallyAfterRotation'.
+    """
+    #  reads the data member bool
+    #      VideoTransformation::mirroredHorizontallyAfterRotation
+    return self.uglySide.call(
+        'ritual_get_19VideoTransformation33mirroredHorizontallyAfterRotatio'
+        'n',
+    )
 
   def rotationIndex(self) -> int:
     """
@@ -104,6 +140,37 @@ class VideoTransformation(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @rotation.SET
+  def _setRotation(self, value: QtVideo.Rotation) -> None:
+    """
+    Writes Qt's data member 'QtVideo::Rotation
+    VideoTransformation::rotation'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QtVideo.Rotation):
+      raise TypeException('rotation', value, QtVideo.Rotation)
+    #  writes the data member QtVideo::Rotation VideoTransformation::rotation
+    self.uglySide.call(
+        'ritual_set_19VideoTransformation8rotation', value.value,
+    )
+
+  @mirroredHorizontallyAfterRotation.SET
+  def _setMirroredHorizontallyAfterRotation(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    VideoTransformation::mirroredHorizontallyAfterRotation'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('mirroredHorizontallyAfterRotation', value, bool)
+    #  writes the data member bool
+    #      VideoTransformation::mirroredHorizontallyAfterRotation
+    self.uglySide.call(
+        'ritual_set_19VideoTransformation33mirroredHorizontallyAfterRotatio'
+        'n',
+        value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -112,9 +179,59 @@ class VideoTransformation(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> VideoTransformation:
+    """
+    Gives a new VideoTransformation made by Qt's copy constructor: a C++
+    VideoTransformation of its own, which Python owns, holding what this one
+    holds.
+    """
+    return VideoTransformation(self)
+
+  def __deepcopy__(self, memo: dict) -> VideoTransformation:
+    """As '__copy__': C++ copies a VideoTransformation whole."""
+    return VideoTransformation(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'VideoTransformation::VideoTransformation()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/videotransformation.html#VideoTransformation
+    """
+    #  VideoTransformation::VideoTransformation()
+    self._noteCreation(VideoTransformation, lambda: Rituals.call(
+        'ritual_ZN19VideoTransformationC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: VideoTransformation) -> None:
+    """
+    Notes what was given, for Qt's
+    'VideoTransformation::VideoTransformation(const VideoTransformation
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/videotransformation.html#VideoTransformation
+
+    Parameters
+    ----------
+
+    other : VideoTransformation
+      Passed on as a value: Qt reads the C++ VideoTransformation, which stays
+      Python's own.
+    """
+    #  VideoTransformation::VideoTransformation(const VideoTransformation
+    #      &other)
+    self._noteCreation(VideoTransformation, lambda: Rituals.call(
+        'ritual_ZN19VideoTransformationC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

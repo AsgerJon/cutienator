@@ -15,10 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 from . import QQmlCompilePass
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -56,7 +60,10 @@ class QQmlDeferredAndCustomParserBindingScanner(QQmlCompilePass):
 
   Every function of Qt's QQmlDeferredAndCustomParserBindingScanner that has a
   ritual and that Python can call so far, 1 name in all: 'tr'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlDeferredAndCustomParserBindingScanner that Python can read are
+  attributes, 3 in all: 'propertyCaches', 'customParsers',
+  '_seenObjectWithId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,11 +72,14 @@ class QQmlDeferredAndCustomParserBindingScanner(QQmlCompilePass):
     ~QQmlDeferredAndCustomParserBindingScanner()': the destructor: Python
     removes its C++ QQmlDeferredAndCustomParserBindingScanner by it, and has
     no other use for it.
+  - Qt's 'reads the data member QList<QmlIR::Object *> *
+    QQmlDeferredAndCustomParserBindingScanner::qmlObjects': gives
+    'QList<QmlIR::Object *>', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  2 of the 5 functions Qt declares: 1 Qt's library has no name for it, and
+  2 of the 6 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 1 leans on
   'QQmlDeferredAndCustomParserBindingScanner.
 
@@ -172,6 +182,15 @@ class QQmlDeferredAndCustomParserBindingScanner(QQmlCompilePass):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlDeferredAndCustomParserBindingScanner, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  propertyCaches = Field()
+  customParsers = Field()
+  _seenObjectWithId = Field()
 
   #  Virtual Variables
 
@@ -179,9 +198,69 @@ class QQmlDeferredAndCustomParserBindingScanner(QQmlCompilePass):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @propertyCaches.GET
+  def _getPropertyCaches(self) -> Optional[QQmlPropertyCacheVector]:
+    """
+    Reads Qt's data member 'const QQmlPropertyCacheVector *
+    QQmlDeferredAndCustomParserBindingScanner::propertyCaches'.
+    """
+    #  reads the data member const QQmlPropertyCacheVector *const
+    #      QQmlDeferredAndCustomParserBindingScanner::propertyCaches
+    address = self.uglySide.call(
+        'ritual_get_41QQmlDeferredAndCustomParserBindingScanner14propertyCa'
+        'ches',
+    )
+    from . import QQmlPropertyCacheVector
+    return QQmlPropertyCacheVector._cuteAt(address)
+
+  @customParsers.GET
+  def _getCustomParsers(self) -> QHash[int, QQmlCustomParser]:
+    """
+    Reads Qt's data member 'const QHash<int, QQmlCustomParser *> &
+    QQmlDeferredAndCustomParserBindingScanner::customParsers'.
+    """
+    #  reads the data member const QHash<int, QQmlCustomParser *> &
+    #      QQmlDeferredAndCustomParserBindingScanner::customParsers
+    address = self.uglySide.call(
+        'ritual_get_41QQmlDeferredAndCustomParserBindingScanner13customPars'
+        'ers',
+    )
+    from . import QQmlCustomParser
+    return QHash[int, QQmlCustomParser]._cuteOwning(address)
+
+  @_seenObjectWithId.GET
+  def _getSeenObjectWithId(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQmlDeferredAndCustomParserBindingScanner::_seenObjectWithId'.
+    """
+    #  reads the data member bool
+    #      QQmlDeferredAndCustomParserBindingScanner::_seenObjectWithId
+    return self.uglySide.call(
+        'ritual_get_41QQmlDeferredAndCustomParserBindingScanner17_seenObjec'
+        'tWithId',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_seenObjectWithId.SET
+  def _setSeenObjectWithId(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlDeferredAndCustomParserBindingScanner::_seenObjectWithId'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('_seenObjectWithId', value, bool)
+    #  writes the data member bool
+    #      QQmlDeferredAndCustomParserBindingScanner::_seenObjectWithId
+    self.uglySide.call(
+        'ritual_set_41QQmlDeferredAndCustomParserBindingScanner17_seenObjec'
+        'tWithId',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -190,6 +269,18 @@ class QQmlDeferredAndCustomParserBindingScanner(QQmlCompilePass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlDeferredAndCustomParserBindingScanner:
+    """
+    Gives a new QQmlDeferredAndCustomParserBindingScanner made by Qt's copy
+    constructor: a C++ QQmlDeferredAndCustomParserBindingScanner of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QQmlDeferredAndCustomParserBindingScanner(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlDeferredAndCustomParserBindingScanner:
+    """As '__copy__': C++ copies a QQmlDeferredAndCustomParserBindingScanner whole."""
+    return QQmlDeferredAndCustomParserBindingScanner(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -222,6 +313,37 @@ class QQmlDeferredAndCustomParserBindingScanner(QQmlCompilePass):
             'ritual_ZN41QQmlDeferredAndCustomParserBindingScannerC1EP16QQml'
             'TypeCompiler',
             self._addressOf(typeCompiler),
+        ))
+
+  @overload(THIS)
+  def __init__(
+      self,
+      other: QQmlDeferredAndCustomParserBindingScanner,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlDeferredAndCustomParserBindingScanner::
+    QQmlDeferredAndCustomParserBindingScanner(const
+    QQmlDeferredAndCustomParserBindingScanner &other)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldeferredandcustomparserbindingscanner.html
+
+    Parameters
+    ----------
+
+    other : QQmlDeferredAndCustomParserBindingScanner
+      Passed on as a value: Qt reads the C++
+      QQmlDeferredAndCustomParserBindingScanner, which stays Python's own.
+    """
+    #  QQmlDeferredAndCustomParserBindingScanner::
+    #      QQmlDeferredAndCustomParserBindingScanner(const
+    #      QQmlDeferredAndCustomParserBindingScanner &other)
+    self._noteCreation(
+        QQmlDeferredAndCustomParserBindingScanner, lambda: Rituals.call(
+            'ritual_ZN41QQmlDeferredAndCustomParserBindingScannerC1ERKS_',
+            self._valueOf(other),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

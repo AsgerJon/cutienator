@@ -7,6 +7,34 @@
   "sigils": {
     "ritual_ZN31QSGGuiThreadShaderEffectManager10ShaderInfoD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN31QSGGuiThreadShaderEffectManager10ShaderInfoC1Ev": ["address"],
+    "ritual_ZN31QSGGuiThreadShaderEffectManager10ShaderInfoC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_31QSGGuiThreadShaderEffectManager10ShaderInfo4name": [
+      "text", "address"
+    ],
+    "ritual_set_31QSGGuiThreadShaderEffectManager10ShaderInfo4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_31QSGGuiThreadShaderEffectManager10ShaderInfo9rhiShader": [
+      "address", "address"
+    ],
+    "ritual_set_31QSGGuiThreadShaderEffectManager10ShaderInfo9rhiShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QSGGuiThreadShaderEffectManager10ShaderInfo4type": [
+      "int", "address"
+    ],
+    "ritual_set_31QSGGuiThreadShaderEffectManager10ShaderInfo4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_31QSGGuiThreadShaderEffectManager10ShaderInfo9variables": [
+      "address", "address"
+    ],
+    "ritual_set_31QSGGuiThreadShaderEffectManager10ShaderInfo9variables": [
+      "nothing", "address", "address"
     ]
   }
 }

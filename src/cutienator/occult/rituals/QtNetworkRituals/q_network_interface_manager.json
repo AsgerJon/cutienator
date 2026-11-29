@@ -12,6 +12,7 @@
     ],
     "ritual_drop_QNetworkInterfaceManager__QList_QSharedDataPointer_QNetworkInterfacePrivate": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN24QNetworkInterfaceManagerC1ERKS_": ["address", "address"]
   }
 }

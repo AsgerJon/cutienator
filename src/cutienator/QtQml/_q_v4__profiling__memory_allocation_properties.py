@@ -15,7 +15,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from ..QtCore import QList
+from . import QV4
 
 
 class MemoryAllocationProperties(CuteMixin, metaclass=MetaCute):
@@ -32,9 +40,11 @@ class MemoryAllocationProperties(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::Profiling::MemoryAllocationProperties yet. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  No function of Qt's QV4::Profiling::MemoryAllocationProperties yet. It can
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QV4::Profiling::MemoryAllocationProperties that Python can read are
+  attributes, 3 in all: 'timestamp', 'size', 'type'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,6 +94,15 @@ class MemoryAllocationProperties(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Profiling::MemoryAllocationProperties,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  timestamp = Field()
+  size = Field()
+  type = Field()
 
   #  Virtual Variables
 
@@ -91,9 +110,92 @@ class MemoryAllocationProperties(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @timestamp.GET
+  def _getTimestamp(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QV4::Profiling::MemoryAllocationProperties::timestamp'.
+    """
+    #  reads the data member qint64
+    #      QV4::Profiling::MemoryAllocationProperties::timestamp
+    return self.uglySide.call(
+        'ritual_get_3QV49Profiling26MemoryAllocationProperties9timestamp',
+    )
+
+  @size.GET
+  def _getSize(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QV4::Profiling::MemoryAllocationProperties::size'.
+    """
+    #  reads the data member qint64
+    #      QV4::Profiling::MemoryAllocationProperties::size
+    return self.uglySide.call(
+        'ritual_get_3QV49Profiling26MemoryAllocationProperties4size',
+    )
+
+  @type.GET
+  def _getType(self) -> QV4.Profiling.MemoryType:
+    """
+    Reads Qt's data member 'QV4::Profiling::MemoryType
+    QV4::Profiling::MemoryAllocationProperties::type'.
+    """
+    #  reads the data member MemoryType
+    #      QV4::Profiling::MemoryAllocationProperties::type
+    return QV4.Profiling.MemoryType(self.uglySide.call(
+        'ritual_get_3QV49Profiling26MemoryAllocationProperties4type',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @timestamp.SET
+  def _setTimestamp(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QV4::Profiling::MemoryAllocationProperties::timestamp'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('timestamp', value, int)
+    #  writes the data member qint64
+    #      QV4::Profiling::MemoryAllocationProperties::timestamp
+    self.uglySide.call(
+        'ritual_set_3QV49Profiling26MemoryAllocationProperties9timestamp',
+        value,
+    )
+
+  @size.SET
+  def _setSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QV4::Profiling::MemoryAllocationProperties::size'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('size', value, int)
+    #  writes the data member qint64
+    #      QV4::Profiling::MemoryAllocationProperties::size
+    self.uglySide.call(
+        'ritual_set_3QV49Profiling26MemoryAllocationProperties4size', value,
+    )
+
+  @type.SET
+  def _setType(self, value: QV4.Profiling.MemoryType) -> None:
+    """
+    Writes Qt's data member 'QV4::Profiling::MemoryType
+    QV4::Profiling::MemoryAllocationProperties::type'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Profiling.MemoryType):
+      raise TypeException('type', value, QV4.Profiling.MemoryType)
+    #  writes the data member MemoryType
+    #      QV4::Profiling::MemoryAllocationProperties::type
+    self.uglySide.call(
+        'ritual_set_3QV49Profiling26MemoryAllocationProperties4type',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -103,9 +205,63 @@ class MemoryAllocationProperties(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> MemoryAllocationProperties:
+    """
+    Gives a new QV4::Profiling::MemoryAllocationProperties made by Qt's copy
+    constructor: a C++ QV4::Profiling::MemoryAllocationProperties of its own,
+    which Python owns, holding what this one holds.
+    """
+    return MemoryAllocationProperties(self)
+
+  def __deepcopy__(self, memo: dict) -> MemoryAllocationProperties:
+    """As '__copy__': C++ copies a QV4::Profiling::MemoryAllocationProperties whole."""
+    return MemoryAllocationProperties(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Profiling::MemoryAllocationProperties::MemoryAllocationProperties(
+    )', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-profiling-memoryallocationproperties.html
+    """
+    #  QV4::Profiling::MemoryAllocationProperties::
+    #      MemoryAllocationProperties()
+    self._noteCreation(MemoryAllocationProperties, lambda: Rituals.call(
+        'ritual_ZN3QV49Profiling26MemoryAllocationPropertiesC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: MemoryAllocationProperties) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Profiling::MemoryAllocationProperties::MemoryAllocationProperties(
+    const QV4::Profiling::MemoryAllocationProperties &other)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-profiling-memoryallocationproperties.html
+
+    Parameters
+    ----------
+
+    other : MemoryAllocationProperties
+      Passed on as a value: Qt reads the C++
+      QV4::Profiling::MemoryAllocationProperties, which stays Python's own.
+    """
+    #  QV4::Profiling::MemoryAllocationProperties::
+    #      MemoryAllocationProperties(const
+    #      QV4::Profiling::MemoryAllocationProperties &other)
+    self._noteCreation(MemoryAllocationProperties, lambda: Rituals.call(
+        'ritual_ZN3QV49Profiling26MemoryAllocationPropertiesC1ERKS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -126,3 +282,18 @@ class MemoryAllocationProperties(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QV4::Profiling::MemoryAllocationProperties>': the list of
+#  QV4::Profiling::MemoryAllocationProperties, which
+#  'QList[MemoryAllocationProperties]' gives. It is made here, so that there
+#  is one as soon as there can be a
+#  QV4::Profiling::MemoryAllocationProperties.
+QList.createKind(
+    MemoryAllocationProperties, 'value',
+    make='ritual_list_make_QV4__Profiling__MemoryAllocationProperties',
+    add='ritual_list_add_QV4__Profiling__MemoryAllocationProperties',
+    size='ritual_list_size_QV4__Profiling__MemoryAllocationProperties',
+    at='ritual_list_at_QV4__Profiling__MemoryAllocationProperties',
+    drop='ritual_list_drop_QV4__Profiling__MemoryAllocationProperties',
+)

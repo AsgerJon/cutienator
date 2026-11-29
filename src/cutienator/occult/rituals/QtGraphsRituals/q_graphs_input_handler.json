@@ -92,6 +92,48 @@
     ],
     "ritual_take_QGraphsInputHandler": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_19QGraphsInputHandler10m_dragMode": ["int", "address"],
+    "ritual_set_19QGraphsInputHandler10m_dragMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QGraphsInputHandler14m_pendingPoint": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsInputHandler14m_pendingPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsInputHandler11m_pinchDiff": ["double", "address"],
+    "ritual_set_19QGraphsInputHandler11m_pinchDiff": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QGraphsInputHandler12m_tapHandler": ["address", "address"],
+    "ritual_set_19QGraphsInputHandler12m_tapHandler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsInputHandler14m_pinchHandler": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsInputHandler14m_pinchHandler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsInputHandler14m_wheelHandler": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsInputHandler14m_wheelHandler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsInputHandler13m_dragHandler": ["address", "address"],
+    "ritual_set_19QGraphsInputHandler13m_dragHandler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsInputHandler12m_panHandler": ["address", "address"],
+    "ritual_set_19QGraphsInputHandler12m_panHandler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsInputHandler12m_graphsItem": ["address", "address"],
+    "ritual_set_19QGraphsInputHandler12m_graphsItem": [
+      "nothing", "address", "address"
     ]
   }
 }

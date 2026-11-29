@@ -24,6 +24,31 @@
     "ritual_ZNK16QFileSystemEntry21resolveNativeFilePathEv": [
       "nothing", "address"
     ],
-    "ritual_ZN16QFileSystemEntryD1Ev": ["nothing", "address"]
+    "ritual_ZN16QFileSystemEntryD1Ev": ["nothing", "address"],
+    "ritual_ZN16QFileSystemEntryC1ERKS_": ["address", "address"],
+    "ritual_get_16QFileSystemEntry10m_filePath": ["text", "address"],
+    "ritual_set_16QFileSystemEntry10m_filePath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_16QFileSystemEntry16m_nativeFilePath": ["address", "address"],
+    "ritual_set_16QFileSystemEntry16m_nativeFilePath": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QFileSystemEntry15m_lastSeparator": ["short", "address"],
+    "ritual_set_16QFileSystemEntry15m_lastSeparator": [
+      "nothing", "address", "short"
+    ],
+    "ritual_get_16QFileSystemEntry20m_firstDotInFileName": [
+      "short", "address"
+    ],
+    "ritual_set_16QFileSystemEntry20m_firstDotInFileName": [
+      "nothing", "address", "short"
+    ],
+    "ritual_get_16QFileSystemEntry19m_lastDotInFileName": [
+      "short", "address"
+    ],
+    "ritual_set_16QFileSystemEntry19m_lastDotInFileName": [
+      "nothing", "address", "short"
+    ]
   }
 }

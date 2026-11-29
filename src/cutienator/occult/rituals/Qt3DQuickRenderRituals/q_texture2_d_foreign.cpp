@@ -26,3 +26,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QTexture2DForeignD1Ev(QTexture2DForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTexture2DForeign::QTexture2DForeign()
+extern "C" Q_DECL_EXPORT
+QTexture2DForeign *ritual_ZN17QTexture2DForeignC1Ev() {
+  return new QTexture2DForeign();
+}
+
+//  QTexture2DForeign::QTexture2DForeign(const QTexture2DForeign &other)
+extern "C" Q_DECL_EXPORT
+QTexture2DForeign *ritual_ZN17QTexture2DForeignC1ERKS_(
+    const QTexture2DForeign *other) {
+  return new QTexture2DForeign(*other);
+}

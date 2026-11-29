@@ -531,6 +531,51 @@
     ],
     "ritual_ZN8QPainter10doSetBrushERK6QBrushPS0_": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_listed_ZN8QPainter10drawPointsEPK7QPointFi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_listed_ZN8QPainter10drawPointsEPK6QPointi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_listed_ZN8QPainter9drawLinesEPK6QLineFi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_listed_ZN8QPainter9drawLinesEPK7QPointFi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_listed_ZN8QPainter9drawLinesEPK5QLinei": [
+      "nothing", "address", "address"
+    ],
+    "ritual_listed_ZN8QPainter9drawLinesEPK6QPointi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_listed_ZN8QPainter9drawRectsEPK6QRectFi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_listed_ZN8QPainter9drawRectsEPK5QRecti": [
+      "nothing", "address", "address"
+    ],
+    "ritual_listed_ZN8QPainter12drawPolylineEPK7QPointFi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_listed_ZN8QPainter12drawPolylineEPK6QPointi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_listed_ZN8QPainter11drawPolygonEPK7QPointFiN2Qt8FillRuleE": [
+      "nothing", "address", "address", "int"
+    ],
+    "ritual_listed_ZN8QPainter11drawPolygonEPK6QPointiN2Qt8FillRuleE": [
+      "nothing", "address", "address", "int"
+    ],
+    "ritual_listed_ZN8QPainter17drawConvexPolygonEPK7QPointFi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_listed_ZN8QPainter17drawConvexPolygonEPK6QPointi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_listed_ZN8QPainter19drawPixmapFragmentsEPKNS_14PixmapFragmentEiRK7QPixmap6QFlagsINS_18PixmapFragmentHintEE": [
+      "nothing", "address", "address", "address", "int"
     ]
   }
 }

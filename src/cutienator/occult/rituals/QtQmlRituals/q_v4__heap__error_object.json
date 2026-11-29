@@ -18,6 +18,14 @@
     "ritual_ZN3QV44Heap11ErrorObject7destroyEv": ["nothing", "address"],
     "ritual_cast_QV4_Heap_ErrorObject_QV4_Heap_ErrorObjectData": [
       "address", "address"
+    ],
+    "ritual_get_3QV44Heap11ErrorObject10stackTrace": ["address", "address"],
+    "ritual_set_3QV44Heap11ErrorObject10stackTrace": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Heap11ErrorObject9errorType": ["int", "address"],
+    "ritual_set_3QV44Heap11ErrorObject9errorType": [
+      "nothing", "address", "int"
     ]
   }
 }

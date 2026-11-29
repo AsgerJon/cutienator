@@ -790,3 +790,313 @@ QSSGRenderGraphObject *ritual_own_ZN34QQuick3DParticleModelBlendParticle17update
     QSSGRenderGraphObject *node) {
   return self->QQuick3DParticleModelBlendParticle::updateSpatialNode(node);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QVector<QVector3D>
+//      QQuick3DParticleModelBlendParticle::m_centerData
+extern "C" Q_DECL_EXPORT
+QList<QVector3D> *ritual_get_34QQuick3DParticleModelBlendParticle12m_centerData(
+    QQuick3DParticleModelBlendParticle *self) {
+  return &self->m_centerData;
+}
+
+//  writes the data member QVector<QVector3D>
+//      QQuick3DParticleModelBlendParticle::m_centerData
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuick3DParticleModelBlendParticle12m_centerData(
+    QQuick3DParticleModelBlendParticle *self,
+    const QList<QVector3D> *value) {
+  self->m_centerData = *value;
+}
+
+//  reads the data member QVector<int>
+//      QQuick3DParticleModelBlendParticle::m_randomParticles
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_34QQuick3DParticleModelBlendParticle17m_randomParticles(
+    QQuick3DParticleModelBlendParticle *self) {
+  return &self->m_randomParticles;
+}
+
+//  writes the data member QVector<int>
+//      QQuick3DParticleModelBlendParticle::m_randomParticles
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuick3DParticleModelBlendParticle17m_randomParticles(
+    QQuick3DParticleModelBlendParticle *self,
+    const QList<int> *value) {
+  self->m_randomParticles = *value;
+}
+
+//  reads the data member int
+//      QQuick3DParticleModelBlendParticle::m_nextEmitterIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_34QQuick3DParticleModelBlendParticle18m_nextEmitterIndex(
+    QQuick3DParticleModelBlendParticle *self) {
+  return self->m_nextEmitterIndex;
+}
+
+//  writes the data member int
+//      QQuick3DParticleModelBlendParticle::m_nextEmitterIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuick3DParticleModelBlendParticle18m_nextEmitterIndex(
+    QQuick3DParticleModelBlendParticle *self,
+    int value) {
+  self->m_nextEmitterIndex = value;
+}
+
+//  reads the data member QQmlComponent *
+//      QQuick3DParticleModelBlendParticle::m_delegate
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_34QQuick3DParticleModelBlendParticle10m_delegate(
+    QQuick3DParticleModelBlendParticle *self) {
+  return self->m_delegate;
+}
+
+//  writes the data member QQmlComponent *
+//      QQuick3DParticleModelBlendParticle::m_delegate
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuick3DParticleModelBlendParticle10m_delegate(
+    QQuick3DParticleModelBlendParticle *self,
+    QQmlComponent *value) {
+  self->m_delegate = value;
+}
+
+//  reads the data member QQuick3DModel *
+//      QQuick3DParticleModelBlendParticle::m_model
+extern "C" Q_DECL_EXPORT
+QQuick3DModel *ritual_get_34QQuick3DParticleModelBlendParticle7m_model(
+    QQuick3DParticleModelBlendParticle *self) {
+  return self->m_model;
+}
+
+//  writes the data member QQuick3DModel *
+//      QQuick3DParticleModelBlendParticle::m_model
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuick3DParticleModelBlendParticle7m_model(
+    QQuick3DParticleModelBlendParticle *self,
+    QQuick3DModel *value) {
+  self->m_model = value;
+}
+
+//  reads the data member QQuick3DGeometry *
+//      QQuick3DParticleModelBlendParticle::m_modelGeometry
+extern "C" Q_DECL_EXPORT
+QQuick3DGeometry *ritual_get_34QQuick3DParticleModelBlendParticle15m_modelGeometry(
+    QQuick3DParticleModelBlendParticle *self) {
+  return self->m_modelGeometry;
+}
+
+//  writes the data member QQuick3DGeometry *
+//      QQuick3DParticleModelBlendParticle::m_modelGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuick3DParticleModelBlendParticle15m_modelGeometry(
+    QQuick3DParticleModelBlendParticle *self,
+    QQuick3DGeometry *value) {
+  self->m_modelGeometry = value;
+}
+
+//  reads the data member QQuick3DNode *
+//      QQuick3DParticleModelBlendParticle::m_endNode
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_34QQuick3DParticleModelBlendParticle9m_endNode(
+    QQuick3DParticleModelBlendParticle *self) {
+  return self->m_endNode;
+}
+
+//  writes the data member QQuick3DNode *
+//      QQuick3DParticleModelBlendParticle::m_endNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuick3DParticleModelBlendParticle9m_endNode(
+    QQuick3DParticleModelBlendParticle *self,
+    QQuick3DNode *value) {
+  self->m_endNode = value;
+}
+
+//  reads the data member QVector3D
+//      QQuick3DParticleModelBlendParticle::m_endNodePosition
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_34QQuick3DParticleModelBlendParticle17m_endNodePosition(
+    QQuick3DParticleModelBlendParticle *self) {
+  return &self->m_endNodePosition;
+}
+
+//  writes the data member QVector3D
+//      QQuick3DParticleModelBlendParticle::m_endNodePosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuick3DParticleModelBlendParticle17m_endNodePosition(
+    QQuick3DParticleModelBlendParticle *self,
+    const QVector3D *value) {
+  self->m_endNodePosition = *value;
+}
+
+//  reads the data member QVector3D
+//      QQuick3DParticleModelBlendParticle::m_endNodeRotation
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_34QQuick3DParticleModelBlendParticle17m_endNodeRotation(
+    QQuick3DParticleModelBlendParticle *self) {
+  return &self->m_endNodeRotation;
+}
+
+//  writes the data member QVector3D
+//      QQuick3DParticleModelBlendParticle::m_endNodeRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuick3DParticleModelBlendParticle17m_endNodeRotation(
+    QQuick3DParticleModelBlendParticle *self,
+    const QVector3D *value) {
+  self->m_endNodeRotation = *value;
+}
+
+//  reads the data member QVector3D
+//      QQuick3DParticleModelBlendParticle::m_endNodeScale
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_34QQuick3DParticleModelBlendParticle14m_endNodeScale(
+    QQuick3DParticleModelBlendParticle *self) {
+  return &self->m_endNodeScale;
+}
+
+//  writes the data member QVector3D
+//      QQuick3DParticleModelBlendParticle::m_endNodeScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuick3DParticleModelBlendParticle14m_endNodeScale(
+    QQuick3DParticleModelBlendParticle *self,
+    const QVector3D *value) {
+  self->m_endNodeScale = *value;
+}
+
+//  reads the data member QMatrix4x4
+//      QQuick3DParticleModelBlendParticle::m_endRotationMatrix
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_34QQuick3DParticleModelBlendParticle19m_endRotationMatrix(
+    QQuick3DParticleModelBlendParticle *self) {
+  return &self->m_endRotationMatrix;
+}
+
+//  writes the data member QMatrix4x4
+//      QQuick3DParticleModelBlendParticle::m_endRotationMatrix
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuick3DParticleModelBlendParticle19m_endRotationMatrix(
+    QQuick3DParticleModelBlendParticle *self,
+    const QMatrix4x4 *value) {
+  self->m_endRotationMatrix = *value;
+}
+
+//  reads the data member int
+//      QQuick3DParticleModelBlendParticle::m_particleCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_34QQuick3DParticleModelBlendParticle15m_particleCount(
+    QQuick3DParticleModelBlendParticle *self) {
+  return self->m_particleCount;
+}
+
+//  writes the data member int
+//      QQuick3DParticleModelBlendParticle::m_particleCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuick3DParticleModelBlendParticle15m_particleCount(
+    QQuick3DParticleModelBlendParticle *self,
+    int value) {
+  self->m_particleCount = value;
+}
+
+//  reads the data member ModelBlendMode
+//      QQuick3DParticleModelBlendParticle::m_modelBlendMode
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleModelBlendParticle::ModelBlendMode ritual_get_34QQuick3DParticleModelBlendParticle16m_modelBlendMode(
+    QQuick3DParticleModelBlendParticle *self) {
+  return self->m_modelBlendMode;
+}
+
+//  writes the data member ModelBlendMode
+//      QQuick3DParticleModelBlendParticle::m_modelBlendMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuick3DParticleModelBlendParticle16m_modelBlendMode(
+    QQuick3DParticleModelBlendParticle *self,
+    QQuick3DParticleModelBlendParticle::ModelBlendMode value) {
+  self->m_modelBlendMode = value;
+}
+
+//  reads the data member int QQuick3DParticleModelBlendParticle::m_endTime
+extern "C" Q_DECL_EXPORT
+int ritual_get_34QQuick3DParticleModelBlendParticle9m_endTime(
+    QQuick3DParticleModelBlendParticle *self) {
+  return self->m_endTime;
+}
+
+//  writes the data member int QQuick3DParticleModelBlendParticle::m_endTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuick3DParticleModelBlendParticle9m_endTime(
+    QQuick3DParticleModelBlendParticle *self,
+    int value) {
+  self->m_endTime = value;
+}
+
+//  reads the data member bool
+//      QQuick3DParticleModelBlendParticle::m_dataChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_34QQuick3DParticleModelBlendParticle13m_dataChanged(
+    QQuick3DParticleModelBlendParticle *self) {
+  return self->m_dataChanged;
+}
+
+//  writes the data member bool
+//      QQuick3DParticleModelBlendParticle::m_dataChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuick3DParticleModelBlendParticle13m_dataChanged(
+    QQuick3DParticleModelBlendParticle *self,
+    bool value) {
+  self->m_dataChanged = value;
+}
+
+//  reads the data member ModelBlendEmitMode
+//      QQuick3DParticleModelBlendParticle::m_emitMode
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleModelBlendParticle::ModelBlendEmitMode ritual_get_34QQuick3DParticleModelBlendParticle10m_emitMode(
+    QQuick3DParticleModelBlendParticle *self) {
+  return self->m_emitMode;
+}
+
+//  writes the data member ModelBlendEmitMode
+//      QQuick3DParticleModelBlendParticle::m_emitMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuick3DParticleModelBlendParticle10m_emitMode(
+    QQuick3DParticleModelBlendParticle *self,
+    QQuick3DParticleModelBlendParticle::ModelBlendEmitMode value) {
+  self->m_emitMode = value;
+}
+
+//  reads the data member QQuick3DNode *
+//      QQuick3DParticleModelBlendParticle::m_activationNode
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_34QQuick3DParticleModelBlendParticle16m_activationNode(
+    QQuick3DParticleModelBlendParticle *self) {
+  return self->m_activationNode;
+}
+
+//  writes the data member QQuick3DNode *
+//      QQuick3DParticleModelBlendParticle::m_activationNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuick3DParticleModelBlendParticle16m_activationNode(
+    QQuick3DParticleModelBlendParticle *self,
+    QQuick3DNode *value) {
+  self->m_activationNode = value;
+}
+
+//  reads the data member float
+//      QQuick3DParticleModelBlendParticle::m_maxTriangleRadius
+extern "C" Q_DECL_EXPORT
+float ritual_get_34QQuick3DParticleModelBlendParticle19m_maxTriangleRadius(
+    QQuick3DParticleModelBlendParticle *self) {
+  return self->m_maxTriangleRadius;
+}
+
+//  writes the data member float
+//      QQuick3DParticleModelBlendParticle::m_maxTriangleRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuick3DParticleModelBlendParticle19m_maxTriangleRadius(
+    QQuick3DParticleModelBlendParticle *self,
+    float value) {
+  self->m_maxTriangleRadius = value;
+}

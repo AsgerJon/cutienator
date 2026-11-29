@@ -12,6 +12,18 @@
     "ritual_ZN10Qt3DRender6Render23UpdateWorldTransformJob11setManagersEPNS0_12NodeManagersE": ["nothing", "address", "address"],
     "ritual_ZN10Qt3DRender6Render23UpdateWorldTransformJob3runEv": ["nothing", "address"],
     "ritual_take_Qt3DRender_Render_UpdateWorldTransformJob": ["bool", "address", "chars", "address"],
-    "ritual_own_ZN10Qt3DRender6Render23UpdateWorldTransformJob3runEv": ["nothing", "address"]
+    "ritual_own_ZN10Qt3DRender6Render23UpdateWorldTransformJob3runEv": ["nothing", "address"],
+    "ritual_get_10Qt3DRender6Render23UpdateWorldTransformJob6m_node": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render23UpdateWorldTransformJob6m_node": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render23UpdateWorldTransformJob9m_manager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render23UpdateWorldTransformJob9m_manager": [
+      "nothing", "address", "address"
+    ]
   }
 }

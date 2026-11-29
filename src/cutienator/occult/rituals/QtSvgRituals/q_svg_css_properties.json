@@ -9,6 +9,55 @@
       "address", "address"
     ],
     "ritual_ZNK17QSvgCssProperties6offsetEv": ["address", "address"],
-    "ritual_ZN17QSvgCssPropertiesD1Ev": ["nothing", "address"]
+    "ritual_ZN17QSvgCssPropertiesD1Ev": ["nothing", "address"],
+    "ritual_ZN17QSvgCssPropertiesC1ERKS_": ["address", "address"],
+    "ritual_get_17QSvgCssProperties7m_names": ["address", "address"],
+    "ritual_set_17QSvgCssProperties7m_names": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSvgCssProperties11m_durations": ["address", "address"],
+    "ritual_set_17QSvgCssProperties11m_durations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSvgCssProperties8m_delays": ["address", "address"],
+    "ritual_set_17QSvgCssProperties8m_delays": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSvgCssProperties17m_iterationCounts": [
+      "address", "address"
+    ],
+    "ritual_set_17QSvgCssProperties17m_iterationCounts": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSvgCssProperties12m_directions": ["address", "address"],
+    "ritual_set_17QSvgCssProperties12m_directions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSvgCssProperties17m_timingFunctions": [
+      "address", "address"
+    ],
+    "ritual_set_17QSvgCssProperties17m_timingFunctions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSvgCssProperties11m_fillModes": ["address", "address"],
+    "ritual_set_17QSvgCssProperties11m_fillModes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSvgCssProperties12m_playStates": ["address", "address"],
+    "ritual_set_17QSvgCssProperties12m_playStates": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSvgCssProperties12m_offsetPath": ["text", "address"],
+    "ritual_set_17QSvgCssProperties12m_offsetPath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QSvgCssProperties16m_offsetDistance": ["text", "address"],
+    "ritual_set_17QSvgCssProperties16m_offsetDistance": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QSvgCssProperties14m_offsetRotate": ["text", "address"],
+    "ritual_set_17QSvgCssProperties14m_offsetRotate": [
+      "nothing", "address", "text"
+    ]
   }
 }

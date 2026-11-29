@@ -1366,3 +1366,301 @@ void ritual_own_ZN13LineChartItem21mouseDoubleClickEventEP24QGraphicsSceneMouseE
 }
 
 #endif  // QT_CONFIG(charts_line_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_line_chart)
+#include <QtGui/qpen.h>
+#include <QtGui/qfont.h>
+#include <QtGui/qcolor.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QLineSeries * LineChartItem::m_series
+extern "C" Q_DECL_EXPORT
+QLineSeries *ritual_get_13LineChartItem8m_series(LineChartItem *self) {
+  return self->m_series;
+}
+
+//  writes the data member QLineSeries * LineChartItem::m_series
+extern "C" Q_DECL_EXPORT
+void ritual_set_13LineChartItem8m_series(
+    LineChartItem *self,
+    QLineSeries *value) {
+  self->m_series = value;
+}
+
+//  reads the data member QPainterPath LineChartItem::m_linePath
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_13LineChartItem10m_linePath(LineChartItem *self) {
+  return &self->m_linePath;
+}
+
+//  writes the data member QPainterPath LineChartItem::m_linePath
+extern "C" Q_DECL_EXPORT
+void ritual_set_13LineChartItem10m_linePath(
+    LineChartItem *self,
+    const QPainterPath *value) {
+  self->m_linePath = *value;
+}
+
+//  reads the data member QPainterPath LineChartItem::m_linePathPolarRight
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_13LineChartItem20m_linePathPolarRight(
+    LineChartItem *self) {
+  return &self->m_linePathPolarRight;
+}
+
+//  writes the data member QPainterPath LineChartItem::m_linePathPolarRight
+extern "C" Q_DECL_EXPORT
+void ritual_set_13LineChartItem20m_linePathPolarRight(
+    LineChartItem *self,
+    const QPainterPath *value) {
+  self->m_linePathPolarRight = *value;
+}
+
+//  reads the data member QPainterPath LineChartItem::m_linePathPolarLeft
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_13LineChartItem19m_linePathPolarLeft(
+    LineChartItem *self) {
+  return &self->m_linePathPolarLeft;
+}
+
+//  writes the data member QPainterPath LineChartItem::m_linePathPolarLeft
+extern "C" Q_DECL_EXPORT
+void ritual_set_13LineChartItem19m_linePathPolarLeft(
+    LineChartItem *self,
+    const QPainterPath *value) {
+  self->m_linePathPolarLeft = *value;
+}
+
+//  reads the data member QPainterPath LineChartItem::m_fullPath
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_13LineChartItem10m_fullPath(LineChartItem *self) {
+  return &self->m_fullPath;
+}
+
+//  writes the data member QPainterPath LineChartItem::m_fullPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_13LineChartItem10m_fullPath(
+    LineChartItem *self,
+    const QPainterPath *value) {
+  self->m_fullPath = *value;
+}
+
+//  reads the data member QPainterPath LineChartItem::m_shapePath
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_13LineChartItem11m_shapePath(LineChartItem *self) {
+  return &self->m_shapePath;
+}
+
+//  writes the data member QPainterPath LineChartItem::m_shapePath
+extern "C" Q_DECL_EXPORT
+void ritual_set_13LineChartItem11m_shapePath(
+    LineChartItem *self,
+    const QPainterPath *value) {
+  self->m_shapePath = *value;
+}
+
+//  reads the data member QList<QPointF> LineChartItem::m_linePoints
+extern "C" Q_DECL_EXPORT
+QList<QPointF> *ritual_get_13LineChartItem12m_linePoints(
+    LineChartItem *self) {
+  return &self->m_linePoints;
+}
+
+//  writes the data member QList<QPointF> LineChartItem::m_linePoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_13LineChartItem12m_linePoints(
+    LineChartItem *self,
+    const QList<QPointF> *value) {
+  self->m_linePoints = *value;
+}
+
+//  reads the data member QRectF LineChartItem::m_rect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_13LineChartItem6m_rect(LineChartItem *self) {
+  return &self->m_rect;
+}
+
+//  writes the data member QRectF LineChartItem::m_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_13LineChartItem6m_rect(
+    LineChartItem *self,
+    const QRectF *value) {
+  self->m_rect = *value;
+}
+
+//  reads the data member QPen LineChartItem::m_linePen
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_13LineChartItem9m_linePen(LineChartItem *self) {
+  return &self->m_linePen;
+}
+
+//  writes the data member QPen LineChartItem::m_linePen
+extern "C" Q_DECL_EXPORT
+void ritual_set_13LineChartItem9m_linePen(
+    LineChartItem *self,
+    const QPen *value) {
+  self->m_linePen = *value;
+}
+
+//  reads the data member bool LineChartItem::m_pointsVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13LineChartItem15m_pointsVisible(LineChartItem *self) {
+  return self->m_pointsVisible;
+}
+
+//  writes the data member bool LineChartItem::m_pointsVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_13LineChartItem15m_pointsVisible(
+    LineChartItem *self,
+    bool value) {
+  self->m_pointsVisible = value;
+}
+
+//  reads the data member QChart::ChartType LineChartItem::m_chartType
+extern "C" Q_DECL_EXPORT
+QChart::ChartType ritual_get_13LineChartItem11m_chartType(
+    LineChartItem *self) {
+  return self->m_chartType;
+}
+
+//  writes the data member QChart::ChartType LineChartItem::m_chartType
+extern "C" Q_DECL_EXPORT
+void ritual_set_13LineChartItem11m_chartType(
+    LineChartItem *self,
+    QChart::ChartType value) {
+  self->m_chartType = value;
+}
+
+//  reads the data member bool LineChartItem::m_pointLabelsVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13LineChartItem20m_pointLabelsVisible(LineChartItem *self) {
+  return self->m_pointLabelsVisible;
+}
+
+//  writes the data member bool LineChartItem::m_pointLabelsVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_13LineChartItem20m_pointLabelsVisible(
+    LineChartItem *self,
+    bool value) {
+  self->m_pointLabelsVisible = value;
+}
+
+//  reads the data member qreal LineChartItem::m_markerSize
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_13LineChartItem12m_markerSize(LineChartItem *self) {
+  return self->m_markerSize;
+}
+
+//  writes the data member qreal LineChartItem::m_markerSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_13LineChartItem12m_markerSize(
+    LineChartItem *self,
+    qreal value) {
+  self->m_markerSize = value;
+}
+
+//  reads the data member QString LineChartItem::m_pointLabelsFormat
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13LineChartItem19m_pointLabelsFormat(
+    LineChartItem *self) {
+  return new QString(self->m_pointLabelsFormat);
+}
+
+//  writes the data member QString LineChartItem::m_pointLabelsFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_13LineChartItem19m_pointLabelsFormat(
+    LineChartItem *self,
+    const QString *value) {
+  self->m_pointLabelsFormat = *value;
+}
+
+//  reads the data member QFont LineChartItem::m_pointLabelsFont
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_13LineChartItem17m_pointLabelsFont(LineChartItem *self) {
+  return &self->m_pointLabelsFont;
+}
+
+//  writes the data member QFont LineChartItem::m_pointLabelsFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_13LineChartItem17m_pointLabelsFont(
+    LineChartItem *self,
+    const QFont *value) {
+  self->m_pointLabelsFont = *value;
+}
+
+//  reads the data member QColor LineChartItem::m_pointLabelsColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_13LineChartItem18m_pointLabelsColor(LineChartItem *self) {
+  return &self->m_pointLabelsColor;
+}
+
+//  writes the data member QColor LineChartItem::m_pointLabelsColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_13LineChartItem18m_pointLabelsColor(
+    LineChartItem *self,
+    const QColor *value) {
+  self->m_pointLabelsColor = *value;
+}
+
+//  reads the data member bool LineChartItem::m_pointLabelsClipping
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13LineChartItem21m_pointLabelsClipping(LineChartItem *self) {
+  return self->m_pointLabelsClipping;
+}
+
+//  writes the data member bool LineChartItem::m_pointLabelsClipping
+extern "C" Q_DECL_EXPORT
+void ritual_set_13LineChartItem21m_pointLabelsClipping(
+    LineChartItem *self,
+    bool value) {
+  self->m_pointLabelsClipping = value;
+}
+
+//  reads the data member QPointF LineChartItem::m_lastMousePos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_13LineChartItem14m_lastMousePos(LineChartItem *self) {
+  return &self->m_lastMousePos;
+}
+
+//  writes the data member QPointF LineChartItem::m_lastMousePos
+extern "C" Q_DECL_EXPORT
+void ritual_set_13LineChartItem14m_lastMousePos(
+    LineChartItem *self,
+    const QPointF *value) {
+  self->m_lastMousePos = *value;
+}
+
+//  reads the data member QPointF LineChartItem::m_lastHoveredMatchedPos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_13LineChartItem23m_lastHoveredMatchedPos(
+    LineChartItem *self) {
+  return &self->m_lastHoveredMatchedPos;
+}
+
+//  writes the data member QPointF LineChartItem::m_lastHoveredMatchedPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_13LineChartItem23m_lastHoveredMatchedPos(
+    LineChartItem *self,
+    const QPointF *value) {
+  self->m_lastHoveredMatchedPos = *value;
+}
+
+//  reads the data member bool LineChartItem::m_mousePressed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13LineChartItem14m_mousePressed(LineChartItem *self) {
+  return self->m_mousePressed;
+}
+
+//  writes the data member bool LineChartItem::m_mousePressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_13LineChartItem14m_mousePressed(
+    LineChartItem *self,
+    bool value) {
+  self->m_mousePressed = value;
+}
+
+#endif  // QT_CONFIG(charts_line_chart)

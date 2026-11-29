@@ -5,6 +5,31 @@
     "r_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN19Surface3DController9ChangeRowD1Ev": ["nothing", "address"]
+    "ritual_ZN19Surface3DController9ChangeRowD1Ev": ["nothing", "address"],
+    "ritual_ZN19Surface3DController9ChangeRowC1Ev": ["address"],
+    "ritual_ZN19Surface3DController9ChangeRowC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_19Surface3DController9ChangeRow6series": [
+      "address", "address"
+    ],
+    "ritual_set_19Surface3DController9ChangeRow6series": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19Surface3DController9ChangeRow3row": ["int", "address"],
+    "ritual_set_19Surface3DController9ChangeRow3row": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_Surface3DController__ChangeRow": ["address"],
+    "ritual_list_add_Surface3DController__ChangeRow": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Surface3DController__ChangeRow": [
+      "long long", "address"
+    ],
+    "ritual_list_at_Surface3DController__ChangeRow": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Surface3DController__ChangeRow": ["nothing", "address"]
   }
 }

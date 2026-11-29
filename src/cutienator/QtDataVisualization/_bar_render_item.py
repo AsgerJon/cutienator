@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -48,7 +50,9 @@ class BarRenderItem(AbstractRenderItem):
   Every function of Qt's BarRenderItem that has a ritual and that Python can
   call so far, 6 names in all: 'setPosition', 'position', 'setValue',
   'value', 'setHeight', 'height'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's BarRenderItem that Python can read are
+  attributes, 3 in all: 'm_value', 'm_position', 'm_height'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,12 +98,48 @@ class BarRenderItem(AbstractRenderItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's BarRenderItem, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_value = Field()
+  m_position = Field()
+  m_height = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_value.GET
+  def _getM_value(self) -> float:
+    """
+    Reads Qt's data member 'float BarRenderItem::m_value'.
+    """
+    #  reads the data member float BarRenderItem::m_value
+    return self.uglySide.call('ritual_get_13BarRenderItem7m_value')
+
+  @m_position.GET
+  def _getM_position(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint BarRenderItem::m_position' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this BarRenderItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPoint BarRenderItem::m_position
+    address = self.uglySide.call('ritual_get_13BarRenderItem10m_position')
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_height.GET
+  def _getM_height(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat BarRenderItem::m_height'.
+    """
+    #  reads the data member GLfloat BarRenderItem::m_height
+    return self.uglySide.call('ritual_get_13BarRenderItem8m_height')
 
   def position(self) -> QPoint:
     """
@@ -139,6 +179,42 @@ class BarRenderItem(AbstractRenderItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_value.SET
+  def _setM_value(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float BarRenderItem::m_value'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_value', value, int, float)
+    #  writes the data member float BarRenderItem::m_value
+    self.uglySide.call('ritual_set_13BarRenderItem7m_value', value)
+
+  @m_position.SET
+  def _setM_position(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint BarRenderItem::m_position'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_position', value, QPoint)
+    #  writes the data member QPoint BarRenderItem::m_position
+    self.uglySide.call(
+        'ritual_set_13BarRenderItem10m_position', self._valueOf(value),
+    )
+
+  @m_height.SET
+  def _setM_height(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat BarRenderItem::m_height'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_height', value, int, float)
+    #  writes the data member GLfloat BarRenderItem::m_height
+    self.uglySide.call('ritual_set_13BarRenderItem8m_height', value)
 
   @overload(QPoint)
   def setPosition(self, pos: QPoint) -> None:
@@ -199,6 +275,17 @@ class BarRenderItem(AbstractRenderItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> BarRenderItem:
+    """
+    Gives a new BarRenderItem made by Qt's copy constructor: a C++
+    BarRenderItem of its own, which Python owns, holding what this one holds.
+    """
+    return BarRenderItem(self)
+
+  def __deepcopy__(self, memo: dict) -> BarRenderItem:
+    """As '__copy__': C++ copies a BarRenderItem whole."""
+    return BarRenderItem(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

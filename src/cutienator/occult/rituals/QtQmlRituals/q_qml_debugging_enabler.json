@@ -24,6 +24,7 @@
     "ritual_ZN20QQmlDebuggingEnabler19startDebugConnectorERK7QStringRK5QHashIS0_8QVariantE": [
       "bool", "text", "address"
     ],
-    "ritual_ZN20QQmlDebuggingEnablerD1Ev": ["nothing", "address"]
+    "ritual_ZN20QQmlDebuggingEnablerD1Ev": ["nothing", "address"],
+    "ritual_ZN20QQmlDebuggingEnablerC1ERKS_": ["address", "address"]
   }
 }

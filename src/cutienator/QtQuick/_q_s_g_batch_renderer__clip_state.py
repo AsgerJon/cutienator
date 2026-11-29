@@ -15,7 +15,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, CuteFlags, MetaCute
+from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class ClipState(CuteMixin, metaclass=MetaCute):
@@ -32,8 +45,10 @@ class ClipState(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSGBatchRenderer::ClipState that has a ritual and
-  that Python can call so far, 1 name in all: 'reset'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  that Python can call so far, 1 name in all: 'reset'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSGBatchRenderer::ClipState that Python can read are attributes, 4 in all:
+  'clipList', 'type', 'scissor', 'stencilRef'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,6 +110,15 @@ class ClipState(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGBatchRenderer::ClipState, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  clipList = Field()
+  type = Field()
+  scissor = Field()
+  stencilRef = Field()
 
   #  Virtual Variables
 
@@ -102,9 +126,120 @@ class ClipState(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @clipList.GET
+  def _getClipList(self) -> Optional[QSGClipNode]:
+    """
+    Reads Qt's data member 'const QSGClipNode *
+    QSGBatchRenderer::ClipState::clipList'.
+    """
+    #  reads the data member const QSGClipNode *
+    #      QSGBatchRenderer::ClipState::clipList
+    address = self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer9ClipState8clipList',
+    )
+    from . import QSGClipNode
+    return QSGClipNode._cuteAt(address)
+
+  @type.GET
+  def _getType(self) -> ClipType:
+    """
+    Reads Qt's data member 'QSGBatchRenderer::ClipState::ClipType
+    QSGBatchRenderer::ClipState::type'.
+    """
+    #  reads the data member ClipType QSGBatchRenderer::ClipState::type
+    return ClipState.ClipType(self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer9ClipState4type',
+    ))
+
+  @scissor.GET
+  def _getScissor(self) -> QRhiScissor:
+    """
+    Reads Qt's data member 'QRhiScissor QSGBatchRenderer::ClipState::scissor'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSGBatchRenderer::ClipState. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRhiScissor QSGBatchRenderer::ClipState::scissor
+    address = self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer9ClipState7scissor',
+    )
+    from ..QtGui import QRhiScissor
+    return QRhiScissor._cuteInside(address, self)
+
+  @stencilRef.GET
+  def _getStencilRef(self) -> int:
+    """
+    Reads Qt's data member 'int QSGBatchRenderer::ClipState::stencilRef'.
+    """
+    #  reads the data member int QSGBatchRenderer::ClipState::stencilRef
+    return self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer9ClipState10stencilRef',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @clipList.SET
+  def _setClipList(self, value: QSGClipNode) -> None:
+    """
+    Writes Qt's data member 'const QSGClipNode *
+    QSGBatchRenderer::ClipState::clipList'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSGClipNode
+    if not isinstance(value, (QSGClipNode, NoneType)):
+      raise TypeException('clipList', value, QSGClipNode, NoneType)
+    #  writes the data member const QSGClipNode *
+    #      QSGBatchRenderer::ClipState::clipList
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer9ClipState8clipList',
+        self._addressOf(value),
+    )
+
+  @type.SET
+  def _setType(self, value: ClipType) -> None:
+    """
+    Writes Qt's data member 'QSGBatchRenderer::ClipState::ClipType
+    QSGBatchRenderer::ClipState::type'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, ClipState.ClipType):
+      raise TypeException('type', value, ClipState.ClipType)
+    #  writes the data member ClipType QSGBatchRenderer::ClipState::type
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer9ClipState4type', value.value,
+    )
+
+  @scissor.SET
+  def _setScissor(self, value: QRhiScissor) -> None:
+    """
+    Writes Qt's data member 'QRhiScissor
+    QSGBatchRenderer::ClipState::scissor'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiScissor
+    if not isinstance(value, QRhiScissor):
+      raise TypeException('scissor', value, QRhiScissor)
+    #  writes the data member QRhiScissor
+    #      QSGBatchRenderer::ClipState::scissor
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer9ClipState7scissor',
+        self._valueOf(value),
+    )
+
+  @stencilRef.SET
+  def _setStencilRef(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSGBatchRenderer::ClipState::stencilRef'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('stencilRef', value, int)
+    #  writes the data member int QSGBatchRenderer::ClipState::stencilRef
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer9ClipState10stencilRef', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -114,9 +249,60 @@ class ClipState(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ClipState:
+    """
+    Gives a new QSGBatchRenderer::ClipState made by Qt's copy constructor: a
+    C++ QSGBatchRenderer::ClipState of its own, which Python owns, holding
+    what this one holds.
+    """
+    return ClipState(self)
+
+  def __deepcopy__(self, memo: dict) -> ClipState:
+    """As '__copy__': C++ copies a QSGBatchRenderer::ClipState whole."""
+    return ClipState(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSGBatchRenderer::ClipState::ClipState()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgbatchrenderer-clipstate.html#ClipState
+    """
+    #  QSGBatchRenderer::ClipState::ClipState()
+    self._noteCreation(ClipState, lambda: Rituals.call(
+        'ritual_ZN16QSGBatchRenderer9ClipStateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ClipState) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSGBatchRenderer::ClipState::ClipState(const QSGBatchRenderer::ClipState
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgbatchrenderer-clipstate.html#ClipState
+
+    Parameters
+    ----------
+
+    other : ClipState
+      Passed on as a value: Qt reads the C++ QSGBatchRenderer::ClipState,
+      which stays Python's own.
+    """
+    #  QSGBatchRenderer::ClipState::ClipState(const
+    #      QSGBatchRenderer::ClipState &other)
+    self._noteCreation(ClipState, lambda: Rituals.call(
+        'ritual_ZN16QSGBatchRenderer9ClipStateC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

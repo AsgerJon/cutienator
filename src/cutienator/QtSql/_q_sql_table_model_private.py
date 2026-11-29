@@ -14,19 +14,22 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
-from . import QSqlQueryModelPrivate
+from ..QtCore import Qt, QList
+from . import QSqlQueryModelPrivate, QSqlTableModel
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QVariant
-  from . import QSqlRecord, QSqlTableModel
+  from . import QSqlRecord
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -51,7 +54,10 @@ class QSqlTableModelPrivate(QSqlQueryModelPrivate):
   Python can call so far, 10 names in all: 'q_func', 'clear', 'clearCache',
   'record', 'exec', 'revertCachedRow', 'nameToIndex', 'strippedFieldName',
   'insertCount', 'initRecordAndPrimaryIndex'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's QSqlTableModelPrivate that
+  Python can read are attributes, 10 in all: 'db', 'sortColumn', 'sortOrder',
+  'strategy', 'busyInsertingRows', 'editQuery', 'primaryIndex', 'tableName',
+  'filter', 'autoColumn'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,8 +111,11 @@ class QSqlTableModelPrivate(QSqlQueryModelPrivate):
     Every function of Qt's QSqlTableModelPrivate::ModifiedRow that has a
     ritual and that Python can call so far, 10 names in all: 'rec', 'recRef',
     'setValue', 'submitted', 'setSubmitted', 'refresh', 'insert', 'revert',
-    'primaryValues', 'setGenerated'. None can be made from Python: one comes
-    out of a function of another class that gives one back.
+    'primaryValues', 'setGenerated'. It can be made from Python, in 1 way;
+    see '__init__'. The data members of Qt's
+    QSqlTableModelPrivate::ModifiedRow that Python can read are attributes, 4
+    in all: 'm_rec', 'm_db_values', 'm_submitted', 'm_insert'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -121,6 +130,9 @@ class QSqlTableModelPrivate(QSqlQueryModelPrivate):
     - Qt's 'QSqlTableModelPrivate::ModifiedRow::~ModifiedRow()': the
       destructor: Python removes its C++ QSqlTableModelPrivate::ModifiedRow
       by it, and has no other use for it.
+    - Qt's 'reads the data member Op
+      QSqlTableModelPrivate::ModifiedRow::m_op': gives the enum
+      'QSqlTableModelPrivate::Op', whose class cannot be named here.
 
     What to expect
     --------------
@@ -136,7 +148,7 @@ class QSqlTableModelPrivate(QSqlQueryModelPrivate):
       copy the ritual made for Python, in a new cute
       QSqlTableModelPrivate::ModifiedRow.
     - Each name of Qt's QSqlTableModelPrivate::ModifiedRow that has no cute
-      function yet, '__init__', 'op', 'setOp', holds a function that raises
+      function yet, 'op', 'setOp', holds a function that raises
       'NotImplementedError', and its docstring says why.
     """
 
@@ -198,12 +210,80 @@ class QSqlTableModelPrivate(QSqlQueryModelPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSqlTableModelPrivate::ModifiedRow, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    m_rec = Field()
+    m_db_values = Field()
+    m_submitted = Field()
+    m_insert = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_rec.GET
+    def _getM_rec(self) -> QSqlRecord:
+      """
+      Reads Qt's data member 'QSqlRecord
+      QSqlTableModelPrivate::ModifiedRow::m_rec' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QSqlTableModelPrivate::ModifiedRow. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QSqlRecord
+      #      QSqlTableModelPrivate::ModifiedRow::m_rec
+      address = self.uglySide.call(
+          'ritual_get_21QSqlTableModelPrivate11ModifiedRow5m_rec',
+      )
+      from . import QSqlRecord
+      return QSqlRecord._cuteInside(address, self)
+
+    @m_db_values.GET
+    def _getM_db_values(self) -> QSqlRecord:
+      """
+      Reads Qt's data member 'QSqlRecord
+      QSqlTableModelPrivate::ModifiedRow::m_db_values' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QSqlTableModelPrivate::ModifiedRow. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QSqlRecord
+      #      QSqlTableModelPrivate::ModifiedRow::m_db_values
+      address = self.uglySide.call(
+          'ritual_get_21QSqlTableModelPrivate11ModifiedRow11m_db_values',
+      )
+      from . import QSqlRecord
+      return QSqlRecord._cuteInside(address, self)
+
+    @m_submitted.GET
+    def _getM_submitted(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QSqlTableModelPrivate::ModifiedRow::m_submitted'.
+      """
+      #  reads the data member bool
+      #      QSqlTableModelPrivate::ModifiedRow::m_submitted
+      return self.uglySide.call(
+          'ritual_get_21QSqlTableModelPrivate11ModifiedRow11m_submitted',
+      )
+
+    @m_insert.GET
+    def _getM_insert(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QSqlTableModelPrivate::ModifiedRow::m_insert'.
+      """
+      #  reads the data member bool
+      #      QSqlTableModelPrivate::ModifiedRow::m_insert
+      return self.uglySide.call(
+          'ritual_get_21QSqlTableModelPrivate11ModifiedRow8m_insert',
+      )
 
     def rec(self) -> QSqlRecord:
       """
@@ -288,6 +368,71 @@ class QSqlTableModelPrivate(QSqlQueryModelPrivate):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @m_rec.SET
+    def _setM_rec(self, value: QSqlRecord) -> None:
+      """
+      Writes Qt's data member 'QSqlRecord
+      QSqlTableModelPrivate::ModifiedRow::m_rec'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QSqlRecord
+      if not isinstance(value, QSqlRecord):
+        raise TypeException('m_rec', value, QSqlRecord)
+      #  writes the data member QSqlRecord
+      #      QSqlTableModelPrivate::ModifiedRow::m_rec
+      self.uglySide.call(
+          'ritual_set_21QSqlTableModelPrivate11ModifiedRow5m_rec',
+          self._valueOf(value),
+      )
+
+    @m_db_values.SET
+    def _setM_db_values(self, value: QSqlRecord) -> None:
+      """
+      Writes Qt's data member 'QSqlRecord
+      QSqlTableModelPrivate::ModifiedRow::m_db_values'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QSqlRecord
+      if not isinstance(value, QSqlRecord):
+        raise TypeException('m_db_values', value, QSqlRecord)
+      #  writes the data member QSqlRecord
+      #      QSqlTableModelPrivate::ModifiedRow::m_db_values
+      self.uglySide.call(
+          'ritual_set_21QSqlTableModelPrivate11ModifiedRow11m_db_values',
+          self._valueOf(value),
+      )
+
+    @m_submitted.SET
+    def _setM_submitted(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QSqlTableModelPrivate::ModifiedRow::m_submitted'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('m_submitted', value, bool)
+      #  writes the data member bool
+      #      QSqlTableModelPrivate::ModifiedRow::m_submitted
+      self.uglySide.call(
+          'ritual_set_21QSqlTableModelPrivate11ModifiedRow11m_submitted',
+          value,
+      )
+
+    @m_insert.SET
+    def _setM_insert(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QSqlTableModelPrivate::ModifiedRow::m_insert'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('m_insert', value, bool)
+      #  writes the data member bool
+      #      QSqlTableModelPrivate::ModifiedRow::m_insert
+      self.uglySide.call(
+          'ritual_set_21QSqlTableModelPrivate11ModifiedRow8m_insert', value,
+      )
+
     @overload(int, QVariant)
     def setValue(self, c: int, v: QVariant) -> None:
       """
@@ -335,23 +480,47 @@ class QSqlTableModelPrivate(QSqlQueryModelPrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ModifiedRow:
+      """
+      Gives a new QSqlTableModelPrivate::ModifiedRow made by Qt's copy
+      constructor: a C++ QSqlTableModelPrivate::ModifiedRow of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QSqlTableModelPrivate.ModifiedRow(self)
+
+    def __deepcopy__(self, memo: dict) -> ModifiedRow:
+      """As '__copy__': C++ copies a QSqlTableModelPrivate::ModifiedRow whole."""
+      return QSqlTableModelPrivate.ModifiedRow(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def __init__(*__, **_) -> Never:
+    @overload(THIS)
+    def __init__(self, other: QSqlTableModelPrivate.ModifiedRow) -> None:
       """
-      Qt's 'QSqlTableModelPrivate::ModifiedRow::ModifiedRow(Op o, const
-      QSqlRecord &r)': names the enum 'QSqlTableModelPrivate::Op', whose
-      class cannot be named here.
+      Notes what was given, for Qt's
+      'QSqlTableModelPrivate::ModifiedRow::ModifiedRow(const
+      QSqlTableModelPrivate::ModifiedRow &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsqltablemodelprivate-modifiedrow.html
+
+      Parameters
+      ----------
+
+      other : QSqlTableModelPrivate.ModifiedRow
+        Passed on as a value: Qt reads the C++
+        QSqlTableModelPrivate::ModifiedRow, which stays Python's own.
       """
-      raise NotImplementedError(
-          "'QSqlTableModelPrivate.ModifiedRow.__init__' has no cute "
-          "function yet. Qt's "
-          "'QSqlTableModelPrivate::ModifiedRow::ModifiedRow(Op o, const "
-          "QSqlRecord &r)': names the enum 'QSqlTableModelPrivate::Op', "
-          "whose class cannot be named here.")
+      #  QSqlTableModelPrivate::ModifiedRow::ModifiedRow(const
+      #      QSqlTableModelPrivate::ModifiedRow &other)
+      self._noteCreation(
+          QSqlTableModelPrivate.ModifiedRow, lambda: Rituals.call(
+              'ritual_ZN21QSqlTableModelPrivate11ModifiedRowC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -505,12 +674,138 @@ class QSqlTableModelPrivate(QSqlQueryModelPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSqlTableModelPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  db = Field()
+  sortColumn = Field()
+  sortOrder = Field()
+  strategy = Field()
+  busyInsertingRows = Field()
+  editQuery = Field()
+  primaryIndex = Field()
+  tableName = Field()
+  filter = Field()
+  autoColumn = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @db.GET
+  def _getDb(self) -> QSqlDatabase:
+    """
+    Reads Qt's data member 'QSqlDatabase QSqlTableModelPrivate::db' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSqlTableModelPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QSqlDatabase QSqlTableModelPrivate::db
+    address = self.uglySide.call('ritual_get_21QSqlTableModelPrivate2db')
+    from . import QSqlDatabase
+    return QSqlDatabase._cuteInside(address, self)
+
+  @sortColumn.GET
+  def _getSortColumn(self) -> int:
+    """
+    Reads Qt's data member 'int QSqlTableModelPrivate::sortColumn'.
+    """
+    #  reads the data member int QSqlTableModelPrivate::sortColumn
+    return self.uglySide.call(
+        'ritual_get_21QSqlTableModelPrivate10sortColumn',
+    )
+
+  @sortOrder.GET
+  def _getSortOrder(self) -> Qt.SortOrder:
+    """
+    Reads Qt's data member 'Qt::SortOrder QSqlTableModelPrivate::sortOrder'.
+    """
+    #  reads the data member Qt::SortOrder QSqlTableModelPrivate::sortOrder
+    return Qt.SortOrder(self.uglySide.call(
+        'ritual_get_21QSqlTableModelPrivate9sortOrder',
+    ))
+
+  @strategy.GET
+  def _getStrategy(self) -> QSqlTableModel.EditStrategy:
+    """
+    Reads Qt's data member 'QSqlTableModel::EditStrategy
+    QSqlTableModelPrivate::strategy'.
+    """
+    #  reads the data member QSqlTableModel::EditStrategy
+    #      QSqlTableModelPrivate::strategy
+    return QSqlTableModel.EditStrategy(self.uglySide.call(
+        'ritual_get_21QSqlTableModelPrivate8strategy',
+    ))
+
+  @busyInsertingRows.GET
+  def _getBusyInsertingRows(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSqlTableModelPrivate::busyInsertingRows'.
+    """
+    #  reads the data member bool QSqlTableModelPrivate::busyInsertingRows
+    return self.uglySide.call(
+        'ritual_get_21QSqlTableModelPrivate17busyInsertingRows',
+    )
+
+  @editQuery.GET
+  def _getEditQuery(self) -> QSqlQuery:
+    """
+    Reads Qt's data member 'QSqlQuery QSqlTableModelPrivate::editQuery' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSqlTableModelPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSqlQuery QSqlTableModelPrivate::editQuery
+    address = self.uglySide.call(
+        'ritual_get_21QSqlTableModelPrivate9editQuery',
+    )
+    from . import QSqlQuery
+    return QSqlQuery._cuteInside(address, self)
+
+  @primaryIndex.GET
+  def _getPrimaryIndex(self) -> QSqlIndex:
+    """
+    Reads Qt's data member 'QSqlIndex QSqlTableModelPrivate::primaryIndex' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSqlTableModelPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSqlIndex QSqlTableModelPrivate::primaryIndex
+    address = self.uglySide.call(
+        'ritual_get_21QSqlTableModelPrivate12primaryIndex',
+    )
+    from . import QSqlIndex
+    return QSqlIndex._cuteInside(address, self)
+
+  @tableName.GET
+  def _getTableName(self) -> str:
+    """
+    Reads Qt's data member 'QString QSqlTableModelPrivate::tableName'.
+    """
+    #  reads the data member QString QSqlTableModelPrivate::tableName
+    return self.uglySide.call('ritual_get_21QSqlTableModelPrivate9tableName')
+
+  @filter.GET
+  def _getFilter(self) -> str:
+    """
+    Reads Qt's data member 'QString QSqlTableModelPrivate::filter'.
+    """
+    #  reads the data member QString QSqlTableModelPrivate::filter
+    return self.uglySide.call('ritual_get_21QSqlTableModelPrivate6filter')
+
+  @autoColumn.GET
+  def _getAutoColumn(self) -> str:
+    """
+    Reads Qt's data member 'QString QSqlTableModelPrivate::autoColumn'.
+    """
+    #  reads the data member QString QSqlTableModelPrivate::autoColumn
+    return self.uglySide.call(
+        'ritual_get_21QSqlTableModelPrivate10autoColumn',
+    )
 
   @overload(QList[QVariant])
   def record(self, values: QList[QVariant]) -> QSqlRecord:
@@ -617,6 +912,138 @@ class QSqlTableModelPrivate(QSqlQueryModelPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @db.SET
+  def _setDb(self, value: QSqlDatabase) -> None:
+    """
+    Writes Qt's data member 'QSqlDatabase QSqlTableModelPrivate::db'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSqlDatabase
+    if not isinstance(value, QSqlDatabase):
+      raise TypeException('db', value, QSqlDatabase)
+    #  writes the data member QSqlDatabase QSqlTableModelPrivate::db
+    self.uglySide.call(
+        'ritual_set_21QSqlTableModelPrivate2db', self._valueOf(value),
+    )
+
+  @sortColumn.SET
+  def _setSortColumn(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSqlTableModelPrivate::sortColumn'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('sortColumn', value, int)
+    #  writes the data member int QSqlTableModelPrivate::sortColumn
+    self.uglySide.call(
+        'ritual_set_21QSqlTableModelPrivate10sortColumn', value,
+    )
+
+  @sortOrder.SET
+  def _setSortOrder(self, value: Qt.SortOrder) -> None:
+    """
+    Writes Qt's data member 'Qt::SortOrder QSqlTableModelPrivate::sortOrder'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.SortOrder):
+      raise TypeException('sortOrder', value, Qt.SortOrder)
+    #  writes the data member Qt::SortOrder QSqlTableModelPrivate::sortOrder
+    self.uglySide.call(
+        'ritual_set_21QSqlTableModelPrivate9sortOrder', value.value,
+    )
+
+  @strategy.SET
+  def _setStrategy(self, value: QSqlTableModel.EditStrategy) -> None:
+    """
+    Writes Qt's data member 'QSqlTableModel::EditStrategy
+    QSqlTableModelPrivate::strategy'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSqlTableModel.EditStrategy):
+      raise TypeException('strategy', value, QSqlTableModel.EditStrategy)
+    #  writes the data member QSqlTableModel::EditStrategy
+    #      QSqlTableModelPrivate::strategy
+    self.uglySide.call(
+        'ritual_set_21QSqlTableModelPrivate8strategy', value.value,
+    )
+
+  @busyInsertingRows.SET
+  def _setBusyInsertingRows(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSqlTableModelPrivate::busyInsertingRows'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('busyInsertingRows', value, bool)
+    #  writes the data member bool QSqlTableModelPrivate::busyInsertingRows
+    self.uglySide.call(
+        'ritual_set_21QSqlTableModelPrivate17busyInsertingRows', value,
+    )
+
+  @editQuery.SET
+  def _setEditQuery(self, value: QSqlQuery) -> None:
+    """
+    Writes Qt's data member 'QSqlQuery QSqlTableModelPrivate::editQuery'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSqlQuery
+    if not isinstance(value, QSqlQuery):
+      raise TypeException('editQuery', value, QSqlQuery)
+    #  writes the data member QSqlQuery QSqlTableModelPrivate::editQuery
+    self.uglySide.call(
+        'ritual_set_21QSqlTableModelPrivate9editQuery', self._valueOf(value),
+    )
+
+  @primaryIndex.SET
+  def _setPrimaryIndex(self, value: QSqlIndex) -> None:
+    """
+    Writes Qt's data member 'QSqlIndex QSqlTableModelPrivate::primaryIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSqlIndex
+    if not isinstance(value, QSqlIndex):
+      raise TypeException('primaryIndex', value, QSqlIndex)
+    #  writes the data member QSqlIndex QSqlTableModelPrivate::primaryIndex
+    self.uglySide.call(
+        'ritual_set_21QSqlTableModelPrivate12primaryIndex',
+        self._valueOf(value),
+    )
+
+  @tableName.SET
+  def _setTableName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSqlTableModelPrivate::tableName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('tableName', value, str)
+    #  writes the data member QString QSqlTableModelPrivate::tableName
+    self.uglySide.call('ritual_set_21QSqlTableModelPrivate9tableName', value)
+
+  @filter.SET
+  def _setFilter(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSqlTableModelPrivate::filter'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('filter', value, str)
+    #  writes the data member QString QSqlTableModelPrivate::filter
+    self.uglySide.call('ritual_set_21QSqlTableModelPrivate6filter', value)
+
+  @autoColumn.SET
+  def _setAutoColumn(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSqlTableModelPrivate::autoColumn'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('autoColumn', value, str)
+    #  writes the data member QString QSqlTableModelPrivate::autoColumn
+    self.uglySide.call(
+        'ritual_set_21QSqlTableModelPrivate10autoColumn', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -679,7 +1106,6 @@ class QSqlTableModelPrivate(QSqlQueryModelPrivate):
     """
     #  QSqlTableModel *QSqlTableModelPrivate::q_func()
     address = self.uglySide.call('ritual_ZN21QSqlTableModelPrivate6q_funcEv')
-    from . import QSqlTableModel
     return QSqlTableModel._cuteAt(address)
 
   def clear(self) -> None:

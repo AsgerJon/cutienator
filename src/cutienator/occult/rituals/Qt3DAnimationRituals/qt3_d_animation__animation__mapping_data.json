@@ -7,6 +7,64 @@
   "sigils": {
     "ritual_ZN13Qt3DAnimation9Animation11MappingDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN13Qt3DAnimation9Animation11MappingDataC1Ev": ["address"],
+    "ritual_ZN13Qt3DAnimation9Animation11MappingDataC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation11MappingData8targetId": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation11MappingData8targetId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation11MappingData8skeleton": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation11MappingData8skeleton": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation11MappingData10jointIndex": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation11MappingData10jointIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation11MappingData23jointTransformComponent": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation11MappingData23jointTransformComponent": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation11MappingData12propertyName": [
+      "chars", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation11MappingData12propertyName": [
+      "nothing", "address", "chars"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation11MappingData8callback": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation11MappingData8callback": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation11MappingData13callbackFlags": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation11MappingData13callbackFlags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation11MappingData4type": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation11MappingData4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation11MappingData14channelIndices": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation11MappingData14channelIndices": [
+      "nothing", "address", "address"
     ]
   }
 }

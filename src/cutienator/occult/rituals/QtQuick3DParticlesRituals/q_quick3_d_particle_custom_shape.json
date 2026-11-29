@@ -55,6 +55,34 @@
     ],
     "ritual_own_ZN27QQuick3DParticleCustomShape16getSurfaceNormalEi": [
       "address", "address", "int"
+    ],
+    "ritual_get_27QQuick3DParticleCustomShape8m_source": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuick3DParticleCustomShape8m_source": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuick3DParticleCustomShape8m_random": ["bool", "address"],
+    "ritual_set_27QQuick3DParticleCustomShape8m_random": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuick3DParticleCustomShape16m_randomizeDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuick3DParticleCustomShape16m_randomizeDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuick3DParticleCustomShape11m_positions": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuick3DParticleCustomShape11m_positions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuick3DParticleCustomShape8m_center": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuick3DParticleCustomShape8m_center": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -453,3 +453,84 @@ void ritual_own_ZN22QPlatformMediaRecorder14updateAutoStopEv(
     QPlatformMediaRecorder *self) {
   self->QPlatformMediaRecorder::updateAutoStop();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QMediaRecorder * QPlatformMediaRecorder::q
+extern "C" Q_DECL_EXPORT
+QMediaRecorder *ritual_get_22QPlatformMediaRecorder1q(
+    QPlatformMediaRecorder *self) {
+  return self->q;
+}
+
+//  writes the data member QMediaRecorder * QPlatformMediaRecorder::q
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPlatformMediaRecorder1q(
+    QPlatformMediaRecorder *self,
+    QMediaRecorder *value) {
+  self->q = value;
+}
+
+//  reads the data member QUrl QPlatformMediaRecorder::m_actualLocation
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_22QPlatformMediaRecorder16m_actualLocation(
+    QPlatformMediaRecorder *self) {
+  return &self->m_actualLocation;
+}
+
+//  writes the data member QUrl QPlatformMediaRecorder::m_actualLocation
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPlatformMediaRecorder16m_actualLocation(
+    QPlatformMediaRecorder *self,
+    const QUrl *value) {
+  self->m_actualLocation = *value;
+}
+
+//  reads the data member QUrl QPlatformMediaRecorder::m_outputLocation
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_22QPlatformMediaRecorder16m_outputLocation(
+    QPlatformMediaRecorder *self) {
+  return &self->m_outputLocation;
+}
+
+//  writes the data member QUrl QPlatformMediaRecorder::m_outputLocation
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPlatformMediaRecorder16m_outputLocation(
+    QPlatformMediaRecorder *self,
+    const QUrl *value) {
+  self->m_outputLocation = *value;
+}
+
+//  reads the data member qint64 QPlatformMediaRecorder::m_duration
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_22QPlatformMediaRecorder10m_duration(
+    QPlatformMediaRecorder *self) {
+  return self->m_duration;
+}
+
+//  writes the data member qint64 QPlatformMediaRecorder::m_duration
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPlatformMediaRecorder10m_duration(
+    QPlatformMediaRecorder *self,
+    qint64 value) {
+  self->m_duration = value;
+}
+
+//  reads the data member QMediaRecorder::RecorderState
+//      QPlatformMediaRecorder::m_state
+extern "C" Q_DECL_EXPORT
+QMediaRecorder::RecorderState ritual_get_22QPlatformMediaRecorder7m_state(
+    QPlatformMediaRecorder *self) {
+  return self->m_state;
+}
+
+//  writes the data member QMediaRecorder::RecorderState
+//      QPlatformMediaRecorder::m_state
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPlatformMediaRecorder7m_state(
+    QPlatformMediaRecorder *self,
+    QMediaRecorder::RecorderState value) {
+  self->m_state = value;
+}

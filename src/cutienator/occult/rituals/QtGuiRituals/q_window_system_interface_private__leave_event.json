@@ -10,6 +10,9 @@
     ],
     "ritual_ZN29QWindowSystemInterfacePrivate10LeaveEventD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN29QWindowSystemInterfacePrivate10LeaveEventC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

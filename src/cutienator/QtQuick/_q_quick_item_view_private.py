@@ -17,13 +17,16 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 from ..QtQml import QAnimationJobChangeListener, QQmlIncubator
-from . import QQuickFlickablePrivate, QQuickItemViewTransitionChangeListener
+from . import QQuickFlickablePrivate, QQuickItemView
+from . import QQuickItemViewTransitionChangeListener
 from ..QtQmlModels import QQmlChangeSet, QQmlInstanceModel
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -31,7 +34,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QObject, QRectF
   from ..QtQml import QAbstractAnimationJob, QQmlComponent
-  from . import FxViewItem, QQuickGeometryChange, QQuickItem, QQuickItemView
+  from . import FxViewItem, QQuickGeometryChange, QQuickItem
   from . import QQuickItemViewAttached, QQuickItemViewTransitionableItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -43,7 +46,6 @@ else:
   QQmlComponent = WAIT['QQmlComponent']
   QQuickGeometryChange = WAIT['QQuickGeometryChange']
   QQuickItem = WAIT['QQuickItem']
-  QQuickItemView = WAIT['QQuickItemView']
   QQuickItemViewTransitionableItem = WAIT['QQuickItemViewTransitionableItem']
   QRectF = WAIT['QRectF']
 
@@ -71,7 +73,7 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
   -----------
 
   Every function of Qt's QQuickItemViewPrivate that has a ritual and that
-  Python can call so far, 87 names in all: 'q_func', 'get', 'isValid',
+  Python can call so far, 88 names in all: 'q_func', 'get', 'isValid',
   'position', 'size', 'startPosition', 'endPosition', 'contentStartOffset',
   'findLastVisibleIndex', 'visibleItem', 'firstItemInView',
   'findLastIndexInView', 'mapFromModel', 'init', 'clear', 'updateViewport',
@@ -85,7 +87,7 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
   'updateSizeChangesBeforeVisiblePos', 'repositionFirstItem',
   'createTransitioner', 'prepareVisibleItemTransitions',
   'prepareNonVisibleItemTransition', 'viewItemTransitionFinished',
-  'checkVisible', 'showVisibleItems', 'markExtentsDirty',
+  'findMoveKeyIndex', 'checkVisible', 'showVisibleItems', 'markExtentsDirty',
   'hasPendingChanges', 'forceLayoutPolish', 'releaseVisibleItems',
   'getAttachedObject', 'storeFirstVisibleItemPosition', 'layoutOrientation',
   'isContentFlowReversed', 'positionAt', 'endPositionAt', 'originPosition',
@@ -100,7 +102,23 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
   'needsRefillForAddedOrRemovedIndex', 'translateAndTransitionItemsAfter',
   'initializeViewItem', 'initializeCurrentItem', 'updateSectionCriteria',
   'updateSections', 'itemGeometryChanged'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QQuickItemViewPrivate that Python can read are attributes,
+  50 in all: 'itemCount', 'buffer', 'bufferMode', 'displayMarginBeginning',
+  'displayMarginEnd', 'layoutDirection', 'verticalLayoutDirection',
+  'visibleItems', 'firstVisibleItemPosition', 'visibleIndex', 'currentIndex',
+  'currentItem', 'trackedItem', 'requestedIndex', 'currentChanges',
+  'bufferedChanges', 'highlightComponent', 'highlightRange',
+  'highlightRangeStart', 'highlightRangeEnd', 'highlightMoveDuration',
+  'headerComponent', 'header', 'footerComponent', 'footer', 'reusableFlag',
+  'transitioner', 'releasePendingTransition', 'minExtent', 'maxExtent',
+  'ownModel', 'wrap', 'keyNavigationEnabled', 'explicitKeyNavigationEnabled',
+  'inLayout', 'inViewportMoved', 'forceLayout', 'currentIndexCleared',
+  'haveHighlightRange', 'autoHighlight', 'highlightRangeStartValid',
+  'highlightRangeEndValid', 'fillCacheBuffer', 'inRequest',
+  'runDelayedRemoveTransition', 'delegateValidated', 'isClearing',
+  'explicitDelegate', 'explicitDelegateModelAccess', 'inRefill'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -113,9 +131,6 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     QMultiHash<QQmlChangeSet::MoveKey, FxViewItem *> *removedItems)': names
     'QMultiHash<QQmlChangeSet::MoveKey, FxViewItem *>', which has no cute
     class yet.
-  - Qt's 'int QQuickItemViewPrivate::findMoveKeyIndex(QQmlChangeSet::MoveKey
-    key, const QList<QQmlChangeSet::Change> &changes) const': names
-    'QList<QQmlChangeSet::Change>', which has no cute class yet.
   - Qt's 'bool QQuickItemViewPrivate::applyInsertionChange(const
     QQmlChangeSet::Change &insert, ChangeResult *changeResult,
     QList<FxViewItem *> *newItems, QList<MovedItem> *movingIntoView)': names
@@ -143,10 +158,10 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
   - Each name of Qt's QQuickItemViewPrivate that has no cute function yet,
     '__init__', 'applyDelegateChange', 'applyInsertionChange',
     'applyModelChanges', 'applyPendingChanges', 'connectModel',
-    'disconnectModel', 'emitCountChanged', 'findMoveKeyIndex', 'layout',
-    'positionViewAtIndex', 'prepareRemoveTransitions', 'refill',
-    'refillOrLayout', 'regenerate', 'updateCurrent', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'disconnectModel', 'emitCountChanged', 'layout', 'positionViewAtIndex',
+    'prepareRemoveTransitions', 'refill', 'refillOrLayout', 'regenerate',
+    'updateCurrent', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickItemViewPrivate, each a class in here
@@ -180,7 +195,12 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
 
     Every function of Qt's QQuickItemViewPrivate::ChangeResult that has a
     ritual and that Python can call so far, 2 names in all: '__iadd__',
-    'reset'. It can be made from Python, in 1 way; see '__init__'.
+    'reset'. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QQuickItemViewPrivate::ChangeResult that Python can read
+    are attributes, 5 in all: 'changedFirstItem',
+    'sizeChangesBeforeVisiblePos', 'sizeChangesAfterVisiblePos',
+    'countChangeBeforeVisible', 'countChangeAfterVisibleItems'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -229,6 +249,17 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickItemViewPrivate::ChangeResult, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    changedFirstItem = Field()
+    sizeChangesBeforeVisiblePos = Field()
+    sizeChangesAfterVisiblePos = Field()
+    countChangeBeforeVisible = Field()
+    countChangeAfterVisibleItems = Field()
 
     #  Virtual Variables
 
@@ -236,9 +267,159 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @changedFirstItem.GET
+    def _getChangedFirstItem(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickItemViewPrivate::ChangeResult::changedFirstItem'.
+      """
+      #  reads the data member bool
+      #      QQuickItemViewPrivate::ChangeResult::changedFirstItem
+      return self.uglySide.call(
+          'ritual_get_21QQuickItemViewPrivate12ChangeResult16changedFirstIt'
+          'em',
+      )
+
+    @sizeChangesBeforeVisiblePos.GET
+    def _getSizeChangesBeforeVisiblePos(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickItemViewPrivate::ChangeResult::sizeChangesBeforeVisiblePos'.
+      """
+      #  reads the data member qreal
+      #      QQuickItemViewPrivate::ChangeResult::sizeChangesBeforeVisiblePos
+      return self.uglySide.call(
+          'ritual_get_21QQuickItemViewPrivate12ChangeResult27sizeChangesBef'
+          'oreVisiblePos',
+      )
+
+    @sizeChangesAfterVisiblePos.GET
+    def _getSizeChangesAfterVisiblePos(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickItemViewPrivate::ChangeResult::sizeChangesAfterVisiblePos'.
+      """
+      #  reads the data member qreal
+      #      QQuickItemViewPrivate::ChangeResult::sizeChangesAfterVisiblePos
+      return self.uglySide.call(
+          'ritual_get_21QQuickItemViewPrivate12ChangeResult26sizeChangesAft'
+          'erVisiblePos',
+      )
+
+    @countChangeBeforeVisible.GET
+    def _getCountChangeBeforeVisible(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuickItemViewPrivate::ChangeResult::countChangeBeforeVisible'.
+      """
+      #  reads the data member int
+      #      QQuickItemViewPrivate::ChangeResult::countChangeBeforeVisible
+      return self.uglySide.call(
+          'ritual_get_21QQuickItemViewPrivate12ChangeResult24countChangeBef'
+          'oreVisible',
+      )
+
+    @countChangeAfterVisibleItems.GET
+    def _getCountChangeAfterVisibleItems(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuickItemViewPrivate::ChangeResult::countChangeAfterVisibleItems'.
+      """
+      #  reads the data member int QQuickItemViewPrivate::ChangeResult::
+      #      countChangeAfterVisibleItems
+      return self.uglySide.call(
+          'ritual_get_21QQuickItemViewPrivate12ChangeResult28countChangeAft'
+          'erVisibleItems',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @changedFirstItem.SET
+    def _setChangedFirstItem(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickItemViewPrivate::ChangeResult::changedFirstItem'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('changedFirstItem', value, bool)
+      #  writes the data member bool
+      #      QQuickItemViewPrivate::ChangeResult::changedFirstItem
+      self.uglySide.call(
+          'ritual_set_21QQuickItemViewPrivate12ChangeResult16changedFirstIt'
+          'em',
+          value,
+      )
+
+    @sizeChangesBeforeVisiblePos.SET
+    def _setSizeChangesBeforeVisiblePos(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickItemViewPrivate::ChangeResult::sizeChangesBeforeVisiblePos'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('sizeChangesBeforeVisiblePos', value, int, float)
+      #  writes the data member qreal
+      #      QQuickItemViewPrivate::ChangeResult::sizeChangesBeforeVisiblePos
+      self.uglySide.call(
+          'ritual_set_21QQuickItemViewPrivate12ChangeResult27sizeChangesBef'
+          'oreVisiblePos',
+          value,
+      )
+
+    @sizeChangesAfterVisiblePos.SET
+    def _setSizeChangesAfterVisiblePos(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickItemViewPrivate::ChangeResult::sizeChangesAfterVisiblePos'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('sizeChangesAfterVisiblePos', value, int, float)
+      #  writes the data member qreal
+      #      QQuickItemViewPrivate::ChangeResult::sizeChangesAfterVisiblePos
+      self.uglySide.call(
+          'ritual_set_21QQuickItemViewPrivate12ChangeResult26sizeChangesAft'
+          'erVisiblePos',
+          value,
+      )
+
+    @countChangeBeforeVisible.SET
+    def _setCountChangeBeforeVisible(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuickItemViewPrivate::ChangeResult::countChangeBeforeVisible'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('countChangeBeforeVisible', value, int)
+      #  writes the data member int
+      #      QQuickItemViewPrivate::ChangeResult::countChangeBeforeVisible
+      self.uglySide.call(
+          'ritual_set_21QQuickItemViewPrivate12ChangeResult24countChangeBef'
+          'oreVisible',
+          value,
+      )
+
+    @countChangeAfterVisibleItems.SET
+    def _setCountChangeAfterVisibleItems(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuickItemViewPrivate::ChangeResult::countChangeAfterVisibleItems'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('countChangeAfterVisibleItems', value, int)
+      #  writes the data member int QQuickItemViewPrivate::ChangeResult::
+      #      countChangeAfterVisibleItems
+      self.uglySide.call(
+          'ritual_set_21QQuickItemViewPrivate12ChangeResult28countChangeAft'
+          'erVisibleItems',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -247,6 +428,18 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ChangeResult:
+      """
+      Gives a new QQuickItemViewPrivate::ChangeResult made by Qt's copy
+      constructor: a C++ QQuickItemViewPrivate::ChangeResult of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQuickItemViewPrivate.ChangeResult(self)
+
+    def __deepcopy__(self, memo: dict) -> ChangeResult:
+      """As '__copy__': C++ copies a QQuickItemViewPrivate::ChangeResult whole."""
+      return QQuickItemViewPrivate.ChangeResult(self)
 
     @overload(THIS)
     def __iadd__(
@@ -305,6 +498,32 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
               'ritual_ZN21QQuickItemViewPrivate12ChangeResultC1Ev',
           ))
 
+    @overload(THIS)
+    def __init__(self, other: QQuickItemViewPrivate.ChangeResult) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickItemViewPrivate::ChangeResult::ChangeResult(const
+      QQuickItemViewPrivate::ChangeResult &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickitemviewprivate-changeresult.html
+
+      Parameters
+      ----------
+
+      other : QQuickItemViewPrivate.ChangeResult
+        Passed on as a value: Qt reads the C++
+        QQuickItemViewPrivate::ChangeResult, which stays Python's own.
+      """
+      #  QQuickItemViewPrivate::ChangeResult::ChangeResult(const
+      #      QQuickItemViewPrivate::ChangeResult &other)
+      self._noteCreation(
+          QQuickItemViewPrivate.ChangeResult, lambda: Rituals.call(
+              'ritual_ZN21QQuickItemViewPrivate12ChangeResultC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -351,7 +570,9 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     -----------
 
     No function of Qt's QQuickItemViewPrivate::MovedItem yet. It can be made
-    from Python, in 1 way; see '__init__'.
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickItemViewPrivate::MovedItem that Python can read are attributes, 2
+    in all: 'item', 'moveKey'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -403,6 +624,14 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickItemViewPrivate::MovedItem, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    item = Field()
+    moveKey = Field()
 
     #  Virtual Variables
 
@@ -410,9 +639,72 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @item.GET
+    def _getItem(self) -> Optional[FxViewItem]:
+      """
+      Reads Qt's data member 'FxViewItem *
+      QQuickItemViewPrivate::MovedItem::item'.
+      """
+      #  reads the data member FxViewItem *
+      #      QQuickItemViewPrivate::MovedItem::item
+      address = self.uglySide.call(
+          'ritual_get_21QQuickItemViewPrivate9MovedItem4item',
+      )
+      from . import FxViewItem
+      return FxViewItem._cuteAt(address)
+
+    @moveKey.GET
+    def _getMoveKey(self) -> QQmlChangeSet.MoveKey:
+      """
+      Reads Qt's data member 'QQmlChangeSet::MoveKey
+      QQuickItemViewPrivate::MovedItem::moveKey' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuickItemViewPrivate::MovedItem. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QQmlChangeSet::MoveKey
+      #      QQuickItemViewPrivate::MovedItem::moveKey
+      address = self.uglySide.call(
+          'ritual_get_21QQuickItemViewPrivate9MovedItem7moveKey',
+      )
+      return QQmlChangeSet.MoveKey._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @item.SET
+    def _setItem(self, value: FxViewItem) -> None:
+      """
+      Writes Qt's data member 'FxViewItem *
+      QQuickItemViewPrivate::MovedItem::item'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import FxViewItem
+      if not isinstance(value, (FxViewItem, NoneType)):
+        raise TypeException('item', value, FxViewItem, NoneType)
+      #  writes the data member FxViewItem *
+      #      QQuickItemViewPrivate::MovedItem::item
+      self.uglySide.call(
+          'ritual_set_21QQuickItemViewPrivate9MovedItem4item',
+          self._addressOf(value),
+      )
+
+    @moveKey.SET
+    def _setMoveKey(self, value: QQmlChangeSet.MoveKey) -> None:
+      """
+      Writes Qt's data member 'QQmlChangeSet::MoveKey
+      QQuickItemViewPrivate::MovedItem::moveKey'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QQmlChangeSet.MoveKey):
+        raise TypeException('moveKey', value, QQmlChangeSet.MoveKey)
+      #  writes the data member QQmlChangeSet::MoveKey
+      #      QQuickItemViewPrivate::MovedItem::moveKey
+      self.uglySide.call(
+          'ritual_set_21QQuickItemViewPrivate9MovedItem7moveKey',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -421,6 +713,18 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> MovedItem:
+      """
+      Gives a new QQuickItemViewPrivate::MovedItem made by Qt's copy
+      constructor: a C++ QQuickItemViewPrivate::MovedItem of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuickItemViewPrivate.MovedItem(self)
+
+    def __deepcopy__(self, memo: dict) -> MovedItem:
+      """As '__copy__': C++ copies a QQuickItemViewPrivate::MovedItem whole."""
+      return QQuickItemViewPrivate.MovedItem(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -459,6 +763,32 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
               'ritual_ZN21QQuickItemViewPrivate9MovedItemC1EP10FxViewItemN1'
               '3QQmlChangeSet7MoveKeyE',
               self._addressOf(i), self._valueOf(k),
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickItemViewPrivate.MovedItem) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickItemViewPrivate::MovedItem::MovedItem(const
+      QQuickItemViewPrivate::MovedItem &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickitemviewprivate-moveditem.html#MovedItem
+
+      Parameters
+      ----------
+
+      other : QQuickItemViewPrivate.MovedItem
+        Passed on as a value: Qt reads the C++
+        QQuickItemViewPrivate::MovedItem, which stays Python's own.
+      """
+      #  QQuickItemViewPrivate::MovedItem::MovedItem(const
+      #      QQuickItemViewPrivate::MovedItem &other)
+      self._noteCreation(
+          QQuickItemViewPrivate.MovedItem, lambda: Rituals.call(
+              'ritual_ZN21QQuickItemViewPrivate9MovedItemC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -851,12 +1181,618 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickItemViewPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  itemCount = Field()
+  buffer = Field()
+  bufferMode = Field()
+  displayMarginBeginning = Field()
+  displayMarginEnd = Field()
+  layoutDirection = Field()
+  verticalLayoutDirection = Field()
+  visibleItems = Field()
+  firstVisibleItemPosition = Field()
+  visibleIndex = Field()
+  currentIndex = Field()
+  currentItem = Field()
+  trackedItem = Field()
+  requestedIndex = Field()
+  currentChanges = Field()
+  bufferedChanges = Field()
+  highlightComponent = Field()
+  highlightRange = Field()
+  highlightRangeStart = Field()
+  highlightRangeEnd = Field()
+  highlightMoveDuration = Field()
+  headerComponent = Field()
+  header = Field()
+  footerComponent = Field()
+  footer = Field()
+  reusableFlag = Field()
+  transitioner = Field()
+  releasePendingTransition = Field()
+  minExtent = Field()
+  maxExtent = Field()
+  ownModel = Field()
+  wrap = Field()
+  keyNavigationEnabled = Field()
+  explicitKeyNavigationEnabled = Field()
+  inLayout = Field()
+  inViewportMoved = Field()
+  forceLayout = Field()
+  currentIndexCleared = Field()
+  haveHighlightRange = Field()
+  autoHighlight = Field()
+  highlightRangeStartValid = Field()
+  highlightRangeEndValid = Field()
+  fillCacheBuffer = Field()
+  inRequest = Field()
+  runDelayedRemoveTransition = Field()
+  delegateValidated = Field()
+  isClearing = Field()
+  explicitDelegate = Field()
+  explicitDelegateModelAccess = Field()
+  inRefill = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @itemCount.GET
+  def _getItemCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickItemViewPrivate::itemCount'.
+    """
+    #  reads the data member int QQuickItemViewPrivate::itemCount
+    return self.uglySide.call('ritual_get_21QQuickItemViewPrivate9itemCount')
+
+  @buffer.GET
+  def _getBuffer(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickItemViewPrivate::buffer'.
+    """
+    #  reads the data member int QQuickItemViewPrivate::buffer
+    return self.uglySide.call('ritual_get_21QQuickItemViewPrivate6buffer')
+
+  @bufferMode.GET
+  def _getBufferMode(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickItemViewPrivate::bufferMode'.
+    """
+    #  reads the data member int QQuickItemViewPrivate::bufferMode
+    return self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate10bufferMode',
+    )
+
+  @displayMarginBeginning.GET
+  def _getDisplayMarginBeginning(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuickItemViewPrivate::displayMarginBeginning'.
+    """
+    #  reads the data member int
+    #      QQuickItemViewPrivate::displayMarginBeginning
+    return self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate22displayMarginBeginning',
+    )
+
+  @displayMarginEnd.GET
+  def _getDisplayMarginEnd(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickItemViewPrivate::displayMarginEnd'.
+    """
+    #  reads the data member int QQuickItemViewPrivate::displayMarginEnd
+    return self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate16displayMarginEnd',
+    )
+
+  @layoutDirection.GET
+  def _getLayoutDirection(self) -> Qt.LayoutDirection:
+    """
+    Reads Qt's data member 'Qt::LayoutDirection
+    QQuickItemViewPrivate::layoutDirection'.
+    """
+    #  reads the data member Qt::LayoutDirection
+    #      QQuickItemViewPrivate::layoutDirection
+    return Qt.LayoutDirection(self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate15layoutDirection',
+    ))
+
+  @verticalLayoutDirection.GET
+  def _getVerticalLayoutDirection(
+      self,
+  ) -> QQuickItemView.VerticalLayoutDirection:
+    """
+    Reads Qt's data member 'QQuickItemView::VerticalLayoutDirection
+    QQuickItemViewPrivate::verticalLayoutDirection'.
+    """
+    #  reads the data member QQuickItemView::VerticalLayoutDirection
+    #      QQuickItemViewPrivate::verticalLayoutDirection
+    return QQuickItemView.VerticalLayoutDirection(self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate23verticalLayoutDirection',
+    ))
+
+  @visibleItems.GET
+  def _getVisibleItems(self) -> QList[FxViewItem]:
+    """
+    Reads Qt's data member 'QList<FxViewItem *>
+    QQuickItemViewPrivate::visibleItems' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickItemViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<FxViewItem *>
+    #      QQuickItemViewPrivate::visibleItems
+    address = self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate12visibleItems',
+    )
+    from . import FxViewItem
+    return QList[FxViewItem]._cuteInside(address, self)
+
+  @firstVisibleItemPosition.GET
+  def _getFirstVisibleItemPosition(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickItemViewPrivate::firstVisibleItemPosition'.
+    """
+    #  reads the data member qreal
+    #      QQuickItemViewPrivate::firstVisibleItemPosition
+    return self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate24firstVisibleItemPosition',
+    )
+
+  @visibleIndex.GET
+  def _getVisibleIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickItemViewPrivate::visibleIndex'.
+    """
+    #  reads the data member int QQuickItemViewPrivate::visibleIndex
+    return self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate12visibleIndex',
+    )
+
+  @currentIndex.GET
+  def _getCurrentIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickItemViewPrivate::currentIndex'.
+    """
+    #  reads the data member int QQuickItemViewPrivate::currentIndex
+    return self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate12currentIndex',
+    )
+
+  @currentItem.GET
+  def _getCurrentItem(self) -> Optional[FxViewItem]:
+    """
+    Reads Qt's data member 'FxViewItem * QQuickItemViewPrivate::currentItem'.
+    """
+    #  reads the data member FxViewItem * QQuickItemViewPrivate::currentItem
+    address = self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate11currentItem',
+    )
+    from . import FxViewItem
+    return FxViewItem._cuteAt(address)
+
+  @trackedItem.GET
+  def _getTrackedItem(self) -> Optional[FxViewItem]:
+    """
+    Reads Qt's data member 'FxViewItem * QQuickItemViewPrivate::trackedItem'.
+    """
+    #  reads the data member FxViewItem * QQuickItemViewPrivate::trackedItem
+    address = self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate11trackedItem',
+    )
+    from . import FxViewItem
+    return FxViewItem._cuteAt(address)
+
+  @requestedIndex.GET
+  def _getRequestedIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickItemViewPrivate::requestedIndex'.
+    """
+    #  reads the data member int QQuickItemViewPrivate::requestedIndex
+    return self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate14requestedIndex',
+    )
+
+  @currentChanges.GET
+  def _getCurrentChanges(self) -> QQuickItemViewChangeSet:
+    """
+    Reads Qt's data member 'QQuickItemViewChangeSet
+    QQuickItemViewPrivate::currentChanges' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickItemViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQuickItemViewChangeSet
+    #      QQuickItemViewPrivate::currentChanges
+    address = self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate14currentChanges',
+    )
+    from . import QQuickItemViewChangeSet
+    return QQuickItemViewChangeSet._cuteInside(address, self)
+
+  @bufferedChanges.GET
+  def _getBufferedChanges(self) -> QQuickItemViewChangeSet:
+    """
+    Reads Qt's data member 'QQuickItemViewChangeSet
+    QQuickItemViewPrivate::bufferedChanges' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickItemViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQuickItemViewChangeSet
+    #      QQuickItemViewPrivate::bufferedChanges
+    address = self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate15bufferedChanges',
+    )
+    from . import QQuickItemViewChangeSet
+    return QQuickItemViewChangeSet._cuteInside(address, self)
+
+  @highlightComponent.GET
+  def _getHighlightComponent(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    QQuickItemViewPrivate::highlightComponent'.
+    """
+    #  reads the data member QQmlComponent *
+    #      QQuickItemViewPrivate::highlightComponent
+    address = self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate18highlightComponent',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @highlightRange.GET
+  def _getHighlightRange(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickItemViewPrivate::highlightRange'.
+    """
+    #  reads the data member int QQuickItemViewPrivate::highlightRange
+    return self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate14highlightRange',
+    )
+
+  @highlightRangeStart.GET
+  def _getHighlightRangeStart(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickItemViewPrivate::highlightRangeStart'.
+    """
+    #  reads the data member qreal QQuickItemViewPrivate::highlightRangeStart
+    return self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate19highlightRangeStart',
+    )
+
+  @highlightRangeEnd.GET
+  def _getHighlightRangeEnd(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickItemViewPrivate::highlightRangeEnd'.
+    """
+    #  reads the data member qreal QQuickItemViewPrivate::highlightRangeEnd
+    return self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate17highlightRangeEnd',
+    )
+
+  @highlightMoveDuration.GET
+  def _getHighlightMoveDuration(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuickItemViewPrivate::highlightMoveDuration'.
+    """
+    #  reads the data member int QQuickItemViewPrivate::highlightMoveDuration
+    return self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate21highlightMoveDuration',
+    )
+
+  @headerComponent.GET
+  def _getHeaderComponent(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    QQuickItemViewPrivate::headerComponent'.
+    """
+    #  reads the data member QQmlComponent *
+    #      QQuickItemViewPrivate::headerComponent
+    address = self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate15headerComponent',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @header.GET
+  def _getHeader(self) -> Optional[FxViewItem]:
+    """
+    Reads Qt's data member 'FxViewItem * QQuickItemViewPrivate::header'.
+    """
+    #  reads the data member FxViewItem * QQuickItemViewPrivate::header
+    address = self.uglySide.call('ritual_get_21QQuickItemViewPrivate6header')
+    from . import FxViewItem
+    return FxViewItem._cuteAt(address)
+
+  @footerComponent.GET
+  def _getFooterComponent(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    QQuickItemViewPrivate::footerComponent'.
+    """
+    #  reads the data member QQmlComponent *
+    #      QQuickItemViewPrivate::footerComponent
+    address = self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate15footerComponent',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @footer.GET
+  def _getFooter(self) -> Optional[FxViewItem]:
+    """
+    Reads Qt's data member 'FxViewItem * QQuickItemViewPrivate::footer'.
+    """
+    #  reads the data member FxViewItem * QQuickItemViewPrivate::footer
+    address = self.uglySide.call('ritual_get_21QQuickItemViewPrivate6footer')
+    from . import FxViewItem
+    return FxViewItem._cuteAt(address)
+
+  @reusableFlag.GET
+  def _getReusableFlag(self) -> QQmlInstanceModel.ReusableFlag:
+    """
+    Reads Qt's data member 'QQmlInstanceModel::ReusableFlag
+    QQuickItemViewPrivate::reusableFlag'.
+    """
+    #  reads the data member QQmlInstanceModel::ReusableFlag
+    #      QQuickItemViewPrivate::reusableFlag
+    return QQmlInstanceModel.ReusableFlag(self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate12reusableFlag',
+    ))
+
+  @transitioner.GET
+  def _getTransitioner(self) -> Optional[QQuickItemViewTransitioner]:
+    """
+    Reads Qt's data member 'QQuickItemViewTransitioner *
+    QQuickItemViewPrivate::transitioner'.
+    """
+    #  reads the data member QQuickItemViewTransitioner *
+    #      QQuickItemViewPrivate::transitioner
+    address = self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate12transitioner',
+    )
+    from . import QQuickItemViewTransitioner
+    return QQuickItemViewTransitioner._cuteAt(address)
+
+  @releasePendingTransition.GET
+  def _getReleasePendingTransition(self) -> QList[FxViewItem]:
+    """
+    Reads Qt's data member 'QList<FxViewItem *>
+    QQuickItemViewPrivate::releasePendingTransition' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickItemViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<FxViewItem *>
+    #      QQuickItemViewPrivate::releasePendingTransition
+    address = self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate24releasePendingTransition',
+    )
+    from . import FxViewItem
+    return QList[FxViewItem]._cuteInside(address, self)
+
+  @minExtent.GET
+  def _getMinExtent(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickItemViewPrivate::minExtent'.
+    """
+    #  reads the data member qreal QQuickItemViewPrivate::minExtent
+    return self.uglySide.call('ritual_get_21QQuickItemViewPrivate9minExtent')
+
+  @maxExtent.GET
+  def _getMaxExtent(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickItemViewPrivate::maxExtent'.
+    """
+    #  reads the data member qreal QQuickItemViewPrivate::maxExtent
+    return self.uglySide.call('ritual_get_21QQuickItemViewPrivate9maxExtent')
+
+  @ownModel.GET
+  def _getOwnModel(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickItemViewPrivate::ownModel'.
+    """
+    #  reads the data member bool QQuickItemViewPrivate::ownModel
+    return self.uglySide.call('ritual_get_21QQuickItemViewPrivate8ownModel')
+
+  @wrap.GET
+  def _getWrap(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickItemViewPrivate::wrap'.
+    """
+    #  reads the data member bool QQuickItemViewPrivate::wrap
+    return self.uglySide.call('ritual_get_21QQuickItemViewPrivate4wrap')
+
+  @keyNavigationEnabled.GET
+  def _getKeyNavigationEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickItemViewPrivate::keyNavigationEnabled'.
+    """
+    #  reads the data member bool QQuickItemViewPrivate::keyNavigationEnabled
+    return self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate20keyNavigationEnabled',
+    )
+
+  @explicitKeyNavigationEnabled.GET
+  def _getExplicitKeyNavigationEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickItemViewPrivate::explicitKeyNavigationEnabled'.
+    """
+    #  reads the data member bool
+    #      QQuickItemViewPrivate::explicitKeyNavigationEnabled
+    return self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate28explicitKeyNavigationEnabled',
+    )
+
+  @inLayout.GET
+  def _getInLayout(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickItemViewPrivate::inLayout'.
+    """
+    #  reads the data member bool QQuickItemViewPrivate::inLayout
+    return self.uglySide.call('ritual_get_21QQuickItemViewPrivate8inLayout')
+
+  @inViewportMoved.GET
+  def _getInViewportMoved(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickItemViewPrivate::inViewportMoved'.
+    """
+    #  reads the data member bool QQuickItemViewPrivate::inViewportMoved
+    return self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate15inViewportMoved',
+    )
+
+  @forceLayout.GET
+  def _getForceLayout(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickItemViewPrivate::forceLayout'.
+    """
+    #  reads the data member bool QQuickItemViewPrivate::forceLayout
+    return self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate11forceLayout',
+    )
+
+  @currentIndexCleared.GET
+  def _getCurrentIndexCleared(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickItemViewPrivate::currentIndexCleared'.
+    """
+    #  reads the data member bool QQuickItemViewPrivate::currentIndexCleared
+    return self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate19currentIndexCleared',
+    )
+
+  @haveHighlightRange.GET
+  def _getHaveHighlightRange(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickItemViewPrivate::haveHighlightRange'.
+    """
+    #  reads the data member bool QQuickItemViewPrivate::haveHighlightRange
+    return self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate18haveHighlightRange',
+    )
+
+  @autoHighlight.GET
+  def _getAutoHighlight(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickItemViewPrivate::autoHighlight'.
+    """
+    #  reads the data member bool QQuickItemViewPrivate::autoHighlight
+    return self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate13autoHighlight',
+    )
+
+  @highlightRangeStartValid.GET
+  def _getHighlightRangeStartValid(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickItemViewPrivate::highlightRangeStartValid'.
+    """
+    #  reads the data member bool
+    #      QQuickItemViewPrivate::highlightRangeStartValid
+    return self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate24highlightRangeStartValid',
+    )
+
+  @highlightRangeEndValid.GET
+  def _getHighlightRangeEndValid(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickItemViewPrivate::highlightRangeEndValid'.
+    """
+    #  reads the data member bool
+    #      QQuickItemViewPrivate::highlightRangeEndValid
+    return self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate22highlightRangeEndValid',
+    )
+
+  @fillCacheBuffer.GET
+  def _getFillCacheBuffer(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickItemViewPrivate::fillCacheBuffer'.
+    """
+    #  reads the data member bool QQuickItemViewPrivate::fillCacheBuffer
+    return self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate15fillCacheBuffer',
+    )
+
+  @inRequest.GET
+  def _getInRequest(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickItemViewPrivate::inRequest'.
+    """
+    #  reads the data member bool QQuickItemViewPrivate::inRequest
+    return self.uglySide.call('ritual_get_21QQuickItemViewPrivate9inRequest')
+
+  @runDelayedRemoveTransition.GET
+  def _getRunDelayedRemoveTransition(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickItemViewPrivate::runDelayedRemoveTransition'.
+    """
+    #  reads the data member bool
+    #      QQuickItemViewPrivate::runDelayedRemoveTransition
+    return self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate26runDelayedRemoveTransition',
+    )
+
+  @delegateValidated.GET
+  def _getDelegateValidated(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickItemViewPrivate::delegateValidated'.
+    """
+    #  reads the data member bool QQuickItemViewPrivate::delegateValidated
+    return self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate17delegateValidated',
+    )
+
+  @isClearing.GET
+  def _getIsClearing(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickItemViewPrivate::isClearing'.
+    """
+    #  reads the data member bool QQuickItemViewPrivate::isClearing
+    return self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate10isClearing',
+    )
+
+  @explicitDelegate.GET
+  def _getExplicitDelegate(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickItemViewPrivate::explicitDelegate'.
+    """
+    #  reads the data member bool QQuickItemViewPrivate::explicitDelegate
+    return self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate16explicitDelegate',
+    )
+
+  @explicitDelegateModelAccess.GET
+  def _getExplicitDelegateModelAccess(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickItemViewPrivate::explicitDelegateModelAccess'.
+    """
+    #  reads the data member bool
+    #      QQuickItemViewPrivate::explicitDelegateModelAccess
+    return self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate27explicitDelegateModelAccess',
+    )
+
+  @inRefill.GET
+  def _getInRefill(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickItemViewPrivate::inRefill'.
+    """
+    #  reads the data member bool QQuickItemViewPrivate::inRefill
+    return self.uglySide.call('ritual_get_21QQuickItemViewPrivate8inRefill')
 
   def isValid(self) -> bool:
     """
@@ -1161,6 +2097,40 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
         'ritual_ZNK21QQuickItemViewPrivate19calculatedMaxExtentEv',
     )
 
+  @overload(QQmlChangeSet.MoveKey, QList[QQmlChangeSet.Change])
+  def findMoveKeyIndex(
+      self,
+      key: QQmlChangeSet.MoveKey,
+      changes: QList[QQmlChangeSet.Change],
+  ) -> int:
+    """
+    Calls Qt's 'int
+    QQuickItemViewPrivate::findMoveKeyIndex(QQmlChangeSet::MoveKey key, const
+    QList<QQmlChangeSet::Change> &changes) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickitemviewprivate.html#findMoveKeyIndex
+
+    Parameters
+    ----------
+
+    key : QQmlChangeSet.MoveKey
+      Passed on as a value: Qt reads the C++ QQmlChangeSet::MoveKey, which
+      stays Python's own.
+
+    changes : QList[QQmlChangeSet.Change]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  int QQuickItemViewPrivate::findMoveKeyIndex(QQmlChangeSet::MoveKey
+    #      key, const QList<QQmlChangeSet::Change> &changes) const
+    return self.uglySide.call(
+        'ritual_ZNK21QQuickItemViewPrivate16findMoveKeyIndexEN13QQmlChangeS'
+        'et7MoveKeyERK5QListINS0_6ChangeEE',
+        self._valueOf(key), self._valueOf(changes),
+    )
+
   def hasPendingChanges(self) -> bool:
     """
     Calls Qt's 'bool QQuickItemViewPrivate::hasPendingChanges() const'.
@@ -1427,6 +2397,723 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @itemCount.SET
+  def _setItemCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickItemViewPrivate::itemCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('itemCount', value, int)
+    #  writes the data member int QQuickItemViewPrivate::itemCount
+    self.uglySide.call('ritual_set_21QQuickItemViewPrivate9itemCount', value)
+
+  @buffer.SET
+  def _setBuffer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickItemViewPrivate::buffer'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('buffer', value, int)
+    #  writes the data member int QQuickItemViewPrivate::buffer
+    self.uglySide.call('ritual_set_21QQuickItemViewPrivate6buffer', value)
+
+  @bufferMode.SET
+  def _setBufferMode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickItemViewPrivate::bufferMode'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('bufferMode', value, int)
+    #  writes the data member int QQuickItemViewPrivate::bufferMode
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate10bufferMode', value,
+    )
+
+  @displayMarginBeginning.SET
+  def _setDisplayMarginBeginning(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickItemViewPrivate::displayMarginBeginning'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('displayMarginBeginning', value, int)
+    #  writes the data member int
+    #      QQuickItemViewPrivate::displayMarginBeginning
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate22displayMarginBeginning', value,
+    )
+
+  @displayMarginEnd.SET
+  def _setDisplayMarginEnd(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickItemViewPrivate::displayMarginEnd'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('displayMarginEnd', value, int)
+    #  writes the data member int QQuickItemViewPrivate::displayMarginEnd
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate16displayMarginEnd', value,
+    )
+
+  @layoutDirection.SET
+  def _setLayoutDirection(self, value: Qt.LayoutDirection) -> None:
+    """
+    Writes Qt's data member 'Qt::LayoutDirection
+    QQuickItemViewPrivate::layoutDirection'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.LayoutDirection):
+      raise TypeException('layoutDirection', value, Qt.LayoutDirection)
+    #  writes the data member Qt::LayoutDirection
+    #      QQuickItemViewPrivate::layoutDirection
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate15layoutDirection', value.value,
+    )
+
+  @verticalLayoutDirection.SET
+  def _setVerticalLayoutDirection(
+      self,
+      value: QQuickItemView.VerticalLayoutDirection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuickItemView::VerticalLayoutDirection
+    QQuickItemViewPrivate::verticalLayoutDirection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickItemView.VerticalLayoutDirection):
+      raise TypeException(
+          'verticalLayoutDirection', value, QQuickItemView.VerticalLayoutDirection)
+    #  writes the data member QQuickItemView::VerticalLayoutDirection
+    #      QQuickItemViewPrivate::verticalLayoutDirection
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate23verticalLayoutDirection',
+        value.value,
+    )
+
+  @visibleItems.SET
+  def _setVisibleItems(self, value: QList[FxViewItem]) -> None:
+    """
+    Writes Qt's data member 'QList<FxViewItem *>
+    QQuickItemViewPrivate::visibleItems'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import FxViewItem
+    if isinstance(value, (list, tuple)):
+      value = QList[FxViewItem](value)
+    if not isinstance(value, QList[FxViewItem]):
+      raise TypeException('visibleItems', value, QList[FxViewItem])
+    #  writes the data member QList<FxViewItem *>
+    #      QQuickItemViewPrivate::visibleItems
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate12visibleItems',
+        self._valueOf(value),
+    )
+
+  @firstVisibleItemPosition.SET
+  def _setFirstVisibleItemPosition(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickItemViewPrivate::firstVisibleItemPosition'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('firstVisibleItemPosition', value, int, float)
+    #  writes the data member qreal
+    #      QQuickItemViewPrivate::firstVisibleItemPosition
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate24firstVisibleItemPosition',
+        value,
+    )
+
+  @visibleIndex.SET
+  def _setVisibleIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickItemViewPrivate::visibleIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('visibleIndex', value, int)
+    #  writes the data member int QQuickItemViewPrivate::visibleIndex
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate12visibleIndex', value,
+    )
+
+  @currentIndex.SET
+  def _setCurrentIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickItemViewPrivate::currentIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentIndex', value, int)
+    #  writes the data member int QQuickItemViewPrivate::currentIndex
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate12currentIndex', value,
+    )
+
+  @currentItem.SET
+  def _setCurrentItem(self, value: FxViewItem) -> None:
+    """
+    Writes Qt's data member 'FxViewItem *
+    QQuickItemViewPrivate::currentItem'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import FxViewItem
+    if not isinstance(value, (FxViewItem, NoneType)):
+      raise TypeException('currentItem', value, FxViewItem, NoneType)
+    #  writes the data member FxViewItem * QQuickItemViewPrivate::currentItem
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate11currentItem',
+        self._addressOf(value),
+    )
+
+  @trackedItem.SET
+  def _setTrackedItem(self, value: FxViewItem) -> None:
+    """
+    Writes Qt's data member 'FxViewItem *
+    QQuickItemViewPrivate::trackedItem'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import FxViewItem
+    if not isinstance(value, (FxViewItem, NoneType)):
+      raise TypeException('trackedItem', value, FxViewItem, NoneType)
+    #  writes the data member FxViewItem * QQuickItemViewPrivate::trackedItem
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate11trackedItem',
+        self._addressOf(value),
+    )
+
+  @requestedIndex.SET
+  def _setRequestedIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickItemViewPrivate::requestedIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('requestedIndex', value, int)
+    #  writes the data member int QQuickItemViewPrivate::requestedIndex
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate14requestedIndex', value,
+    )
+
+  @currentChanges.SET
+  def _setCurrentChanges(self, value: QQuickItemViewChangeSet) -> None:
+    """
+    Writes Qt's data member 'QQuickItemViewChangeSet
+    QQuickItemViewPrivate::currentChanges'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickItemViewChangeSet
+    if not isinstance(value, QQuickItemViewChangeSet):
+      raise TypeException('currentChanges', value, QQuickItemViewChangeSet)
+    #  writes the data member QQuickItemViewChangeSet
+    #      QQuickItemViewPrivate::currentChanges
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate14currentChanges',
+        self._valueOf(value),
+    )
+
+  @bufferedChanges.SET
+  def _setBufferedChanges(self, value: QQuickItemViewChangeSet) -> None:
+    """
+    Writes Qt's data member 'QQuickItemViewChangeSet
+    QQuickItemViewPrivate::bufferedChanges'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickItemViewChangeSet
+    if not isinstance(value, QQuickItemViewChangeSet):
+      raise TypeException('bufferedChanges', value, QQuickItemViewChangeSet)
+    #  writes the data member QQuickItemViewChangeSet
+    #      QQuickItemViewPrivate::bufferedChanges
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate15bufferedChanges',
+        self._valueOf(value),
+    )
+
+  @highlightComponent.SET
+  def _setHighlightComponent(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    QQuickItemViewPrivate::highlightComponent'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException(
+          'highlightComponent', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      QQuickItemViewPrivate::highlightComponent
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate18highlightComponent',
+        self._addressOf(value),
+    )
+
+  @highlightRange.SET
+  def _setHighlightRange(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickItemViewPrivate::highlightRange'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('highlightRange', value, int)
+    #  writes the data member int QQuickItemViewPrivate::highlightRange
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate14highlightRange', value,
+    )
+
+  @highlightRangeStart.SET
+  def _setHighlightRangeStart(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickItemViewPrivate::highlightRangeStart'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('highlightRangeStart', value, int, float)
+    #  writes the data member qreal
+    #      QQuickItemViewPrivate::highlightRangeStart
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate19highlightRangeStart', value,
+    )
+
+  @highlightRangeEnd.SET
+  def _setHighlightRangeEnd(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickItemViewPrivate::highlightRangeEnd'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('highlightRangeEnd', value, int, float)
+    #  writes the data member qreal QQuickItemViewPrivate::highlightRangeEnd
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate17highlightRangeEnd', value,
+    )
+
+  @highlightMoveDuration.SET
+  def _setHighlightMoveDuration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickItemViewPrivate::highlightMoveDuration'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('highlightMoveDuration', value, int)
+    #  writes the data member int
+    #      QQuickItemViewPrivate::highlightMoveDuration
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate21highlightMoveDuration', value,
+    )
+
+  @headerComponent.SET
+  def _setHeaderComponent(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    QQuickItemViewPrivate::headerComponent'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException('headerComponent', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      QQuickItemViewPrivate::headerComponent
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate15headerComponent',
+        self._addressOf(value),
+    )
+
+  @header.SET
+  def _setHeader(self, value: FxViewItem) -> None:
+    """
+    Writes Qt's data member 'FxViewItem * QQuickItemViewPrivate::header'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import FxViewItem
+    if not isinstance(value, (FxViewItem, NoneType)):
+      raise TypeException('header', value, FxViewItem, NoneType)
+    #  writes the data member FxViewItem * QQuickItemViewPrivate::header
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate6header', self._addressOf(value),
+    )
+
+  @footerComponent.SET
+  def _setFooterComponent(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    QQuickItemViewPrivate::footerComponent'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException('footerComponent', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      QQuickItemViewPrivate::footerComponent
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate15footerComponent',
+        self._addressOf(value),
+    )
+
+  @footer.SET
+  def _setFooter(self, value: FxViewItem) -> None:
+    """
+    Writes Qt's data member 'FxViewItem * QQuickItemViewPrivate::footer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import FxViewItem
+    if not isinstance(value, (FxViewItem, NoneType)):
+      raise TypeException('footer', value, FxViewItem, NoneType)
+    #  writes the data member FxViewItem * QQuickItemViewPrivate::footer
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate6footer', self._addressOf(value),
+    )
+
+  @reusableFlag.SET
+  def _setReusableFlag(self, value: QQmlInstanceModel.ReusableFlag) -> None:
+    """
+    Writes Qt's data member 'QQmlInstanceModel::ReusableFlag
+    QQuickItemViewPrivate::reusableFlag'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlInstanceModel.ReusableFlag):
+      raise TypeException(
+          'reusableFlag', value, QQmlInstanceModel.ReusableFlag)
+    #  writes the data member QQmlInstanceModel::ReusableFlag
+    #      QQuickItemViewPrivate::reusableFlag
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate12reusableFlag', value.value,
+    )
+
+  @transitioner.SET
+  def _setTransitioner(self, value: QQuickItemViewTransitioner) -> None:
+    """
+    Writes Qt's data member 'QQuickItemViewTransitioner *
+    QQuickItemViewPrivate::transitioner'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickItemViewTransitioner
+    if not isinstance(value, (QQuickItemViewTransitioner, NoneType)):
+      raise TypeException(
+          'transitioner', value, QQuickItemViewTransitioner, NoneType)
+    #  writes the data member QQuickItemViewTransitioner *
+    #      QQuickItemViewPrivate::transitioner
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate12transitioner',
+        self._addressOf(value),
+    )
+
+  @releasePendingTransition.SET
+  def _setReleasePendingTransition(self, value: QList[FxViewItem]) -> None:
+    """
+    Writes Qt's data member 'QList<FxViewItem *>
+    QQuickItemViewPrivate::releasePendingTransition'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import FxViewItem
+    if isinstance(value, (list, tuple)):
+      value = QList[FxViewItem](value)
+    if not isinstance(value, QList[FxViewItem]):
+      raise TypeException(
+          'releasePendingTransition', value, QList[FxViewItem])
+    #  writes the data member QList<FxViewItem *>
+    #      QQuickItemViewPrivate::releasePendingTransition
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate24releasePendingTransition',
+        self._valueOf(value),
+    )
+
+  @minExtent.SET
+  def _setMinExtent(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickItemViewPrivate::minExtent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('minExtent', value, int, float)
+    #  writes the data member qreal QQuickItemViewPrivate::minExtent
+    self.uglySide.call('ritual_set_21QQuickItemViewPrivate9minExtent', value)
+
+  @maxExtent.SET
+  def _setMaxExtent(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickItemViewPrivate::maxExtent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('maxExtent', value, int, float)
+    #  writes the data member qreal QQuickItemViewPrivate::maxExtent
+    self.uglySide.call('ritual_set_21QQuickItemViewPrivate9maxExtent', value)
+
+  @ownModel.SET
+  def _setOwnModel(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickItemViewPrivate::ownModel'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('ownModel', value, bool)
+    #  writes the data member bool QQuickItemViewPrivate::ownModel
+    self.uglySide.call('ritual_set_21QQuickItemViewPrivate8ownModel', value)
+
+  @wrap.SET
+  def _setWrap(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickItemViewPrivate::wrap'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('wrap', value, bool)
+    #  writes the data member bool QQuickItemViewPrivate::wrap
+    self.uglySide.call('ritual_set_21QQuickItemViewPrivate4wrap', value)
+
+  @keyNavigationEnabled.SET
+  def _setKeyNavigationEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickItemViewPrivate::keyNavigationEnabled'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('keyNavigationEnabled', value, bool)
+    #  writes the data member bool
+    #      QQuickItemViewPrivate::keyNavigationEnabled
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate20keyNavigationEnabled', value,
+    )
+
+  @explicitKeyNavigationEnabled.SET
+  def _setExplicitKeyNavigationEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickItemViewPrivate::explicitKeyNavigationEnabled'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('explicitKeyNavigationEnabled', value, bool)
+    #  writes the data member bool
+    #      QQuickItemViewPrivate::explicitKeyNavigationEnabled
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate28explicitKeyNavigationEnabled',
+        value,
+    )
+
+  @inLayout.SET
+  def _setInLayout(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickItemViewPrivate::inLayout'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('inLayout', value, bool)
+    #  writes the data member bool QQuickItemViewPrivate::inLayout
+    self.uglySide.call('ritual_set_21QQuickItemViewPrivate8inLayout', value)
+
+  @inViewportMoved.SET
+  def _setInViewportMoved(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickItemViewPrivate::inViewportMoved'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('inViewportMoved', value, bool)
+    #  writes the data member bool QQuickItemViewPrivate::inViewportMoved
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate15inViewportMoved', value,
+    )
+
+  @forceLayout.SET
+  def _setForceLayout(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickItemViewPrivate::forceLayout'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('forceLayout', value, bool)
+    #  writes the data member bool QQuickItemViewPrivate::forceLayout
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate11forceLayout', value,
+    )
+
+  @currentIndexCleared.SET
+  def _setCurrentIndexCleared(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickItemViewPrivate::currentIndexCleared'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('currentIndexCleared', value, bool)
+    #  writes the data member bool QQuickItemViewPrivate::currentIndexCleared
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate19currentIndexCleared', value,
+    )
+
+  @haveHighlightRange.SET
+  def _setHaveHighlightRange(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickItemViewPrivate::haveHighlightRange'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('haveHighlightRange', value, bool)
+    #  writes the data member bool QQuickItemViewPrivate::haveHighlightRange
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate18haveHighlightRange', value,
+    )
+
+  @autoHighlight.SET
+  def _setAutoHighlight(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickItemViewPrivate::autoHighlight'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('autoHighlight', value, bool)
+    #  writes the data member bool QQuickItemViewPrivate::autoHighlight
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate13autoHighlight', value,
+    )
+
+  @highlightRangeStartValid.SET
+  def _setHighlightRangeStartValid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickItemViewPrivate::highlightRangeStartValid'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('highlightRangeStartValid', value, bool)
+    #  writes the data member bool
+    #      QQuickItemViewPrivate::highlightRangeStartValid
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate24highlightRangeStartValid',
+        value,
+    )
+
+  @highlightRangeEndValid.SET
+  def _setHighlightRangeEndValid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickItemViewPrivate::highlightRangeEndValid'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('highlightRangeEndValid', value, bool)
+    #  writes the data member bool
+    #      QQuickItemViewPrivate::highlightRangeEndValid
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate22highlightRangeEndValid', value,
+    )
+
+  @fillCacheBuffer.SET
+  def _setFillCacheBuffer(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickItemViewPrivate::fillCacheBuffer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('fillCacheBuffer', value, bool)
+    #  writes the data member bool QQuickItemViewPrivate::fillCacheBuffer
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate15fillCacheBuffer', value,
+    )
+
+  @inRequest.SET
+  def _setInRequest(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickItemViewPrivate::inRequest'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('inRequest', value, bool)
+    #  writes the data member bool QQuickItemViewPrivate::inRequest
+    self.uglySide.call('ritual_set_21QQuickItemViewPrivate9inRequest', value)
+
+  @runDelayedRemoveTransition.SET
+  def _setRunDelayedRemoveTransition(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickItemViewPrivate::runDelayedRemoveTransition'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('runDelayedRemoveTransition', value, bool)
+    #  writes the data member bool
+    #      QQuickItemViewPrivate::runDelayedRemoveTransition
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate26runDelayedRemoveTransition',
+        value,
+    )
+
+  @delegateValidated.SET
+  def _setDelegateValidated(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickItemViewPrivate::delegateValidated'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('delegateValidated', value, bool)
+    #  writes the data member bool QQuickItemViewPrivate::delegateValidated
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate17delegateValidated', value,
+    )
+
+  @isClearing.SET
+  def _setIsClearing(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickItemViewPrivate::isClearing'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isClearing', value, bool)
+    #  writes the data member bool QQuickItemViewPrivate::isClearing
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate10isClearing', value,
+    )
+
+  @explicitDelegate.SET
+  def _setExplicitDelegate(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickItemViewPrivate::explicitDelegate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('explicitDelegate', value, bool)
+    #  writes the data member bool QQuickItemViewPrivate::explicitDelegate
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate16explicitDelegate', value,
+    )
+
+  @explicitDelegateModelAccess.SET
+  def _setExplicitDelegateModelAccess(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickItemViewPrivate::explicitDelegateModelAccess'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('explicitDelegateModelAccess', value, bool)
+    #  writes the data member bool
+    #      QQuickItemViewPrivate::explicitDelegateModelAccess
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate27explicitDelegateModelAccess',
+        value,
+    )
+
+  @inRefill.SET
+  def _setInRefill(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickItemViewPrivate::inRefill'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('inRefill', value, bool)
+    #  writes the data member bool QQuickItemViewPrivate::inRefill
+    self.uglySide.call('ritual_set_21QQuickItemViewPrivate8inRefill', value)
+
   @overload(float)
   def setPosition(self, pos: float) -> None:
     """
@@ -1509,7 +3196,6 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     """
     #  QQuickItemView *QQuickItemViewPrivate::q_func()
     address = self.uglySide.call('ritual_ZN21QQuickItemViewPrivate6q_funcEv')
-    from . import QQuickItemView
     return QQuickItemView._cuteAt(address)
 
   def init(self) -> None:
@@ -2831,20 +4517,6 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
         "library has no name for it, and its code in Qt's source does not "
         "compile apart from its file: use of undeclared identifier "
         "'lcCount'.")
-
-  @staticmethod
-  def findMoveKeyIndex(*__, **_) -> Never:
-    """
-    Qt's 'int QQuickItemViewPrivate::findMoveKeyIndex(QQmlChangeSet::MoveKey
-    key, const QList<QQmlChangeSet::Change> &changes) const': names
-    'QList<QQmlChangeSet::Change>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickItemViewPrivate.findMoveKeyIndex' has no cute function yet. "
-        "Qt's 'int "
-        "QQuickItemViewPrivate::findMoveKeyIndex(QQmlChangeSet::MoveKey "
-        "key, const QList<QQmlChangeSet::Change> &changes) const': names "
-        "'QList<QQmlChangeSet::Change>', which has no cute class yet.")
 
   @staticmethod
   def layout(*__, **_) -> Never:

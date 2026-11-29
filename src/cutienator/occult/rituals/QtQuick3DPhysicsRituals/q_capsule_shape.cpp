@@ -439,3 +439,50 @@ bool ritual_own_ZNK13QCapsuleShape13isStaticShapeEv(
     const QCapsuleShape *self) {
   return self->QCapsuleShape::isStaticShape();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member physx::PxCapsuleGeometry *
+//      QCapsuleShape::m_physXGeometry
+extern "C" Q_DECL_EXPORT
+physx::PxCapsuleGeometry *ritual_get_13QCapsuleShape15m_physXGeometry(
+    QCapsuleShape *self) {
+  return self->m_physXGeometry;
+}
+
+//  writes the data member physx::PxCapsuleGeometry *
+//      QCapsuleShape::m_physXGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QCapsuleShape15m_physXGeometry(
+    QCapsuleShape *self,
+    physx::PxCapsuleGeometry *value) {
+  self->m_physXGeometry = value;
+}
+
+//  reads the data member float QCapsuleShape::m_diameter
+extern "C" Q_DECL_EXPORT
+float ritual_get_13QCapsuleShape10m_diameter(QCapsuleShape *self) {
+  return self->m_diameter;
+}
+
+//  writes the data member float QCapsuleShape::m_diameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QCapsuleShape10m_diameter(
+    QCapsuleShape *self,
+    float value) {
+  self->m_diameter = value;
+}
+
+//  reads the data member float QCapsuleShape::m_height
+extern "C" Q_DECL_EXPORT
+float ritual_get_13QCapsuleShape8m_height(QCapsuleShape *self) {
+  return self->m_height;
+}
+
+//  writes the data member float QCapsuleShape::m_height
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QCapsuleShape8m_height(QCapsuleShape *self, float value) {
+  self->m_height = value;
+}

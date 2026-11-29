@@ -207,3 +207,132 @@ void ritual_ZN15QtParseTemporal14ParsedTemporalD1Ev(
 
 #endif  // QT_CONFIG(datetimeparser)
 #endif  // QT_CONFIG(datetimeparser)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(datetimeparser)
+#if QT_CONFIG(datetimeparser)
+
+//  QtParseTemporal::ParsedTemporal::ParsedTemporal()
+extern "C" Q_DECL_EXPORT
+QtParseTemporal::ParsedTemporal *ritual_ZN15QtParseTemporal14ParsedTemporalC1Ev() {
+  return new QtParseTemporal::ParsedTemporal();
+}
+
+//  QtParseTemporal::ParsedTemporal::ParsedTemporal(const
+//      QtParseTemporal::ParsedTemporal &other)
+extern "C" Q_DECL_EXPORT
+QtParseTemporal::ParsedTemporal *ritual_ZN15QtParseTemporal14ParsedTemporalC1ERKS0_(
+    const QtParseTemporal::ParsedTemporal *other) {
+  return new QtParseTemporal::ParsedTemporal(*other);
+}
+
+//  reads the data member int QtParseTemporal::ParsedTemporal::millis
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QtParseTemporal14ParsedTemporal6millis(
+    QtParseTemporal::ParsedTemporal *self) {
+  return self->millis;
+}
+
+//  writes the data member int QtParseTemporal::ParsedTemporal::millis
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QtParseTemporal14ParsedTemporal6millis(
+    QtParseTemporal::ParsedTemporal *self,
+    int value) {
+  self->millis = value;
+}
+
+//  reads the data member int QtParseTemporal::ParsedTemporal::second
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QtParseTemporal14ParsedTemporal6second(
+    QtParseTemporal::ParsedTemporal *self) {
+  return self->second;
+}
+
+//  writes the data member int QtParseTemporal::ParsedTemporal::second
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QtParseTemporal14ParsedTemporal6second(
+    QtParseTemporal::ParsedTemporal *self,
+    int value) {
+  self->second = value;
+}
+
+//  reads the data member int QtParseTemporal::ParsedTemporal::minute
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QtParseTemporal14ParsedTemporal6minute(
+    QtParseTemporal::ParsedTemporal *self) {
+  return self->minute;
+}
+
+//  writes the data member int QtParseTemporal::ParsedTemporal::minute
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QtParseTemporal14ParsedTemporal6minute(
+    QtParseTemporal::ParsedTemporal *self,
+    int value) {
+  self->minute = value;
+}
+
+//  reads the data member int QtParseTemporal::ParsedTemporal::hour
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QtParseTemporal14ParsedTemporal4hour(
+    QtParseTemporal::ParsedTemporal *self) {
+  return self->hour;
+}
+
+//  writes the data member int QtParseTemporal::ParsedTemporal::hour
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QtParseTemporal14ParsedTemporal4hour(
+    QtParseTemporal::ParsedTemporal *self,
+    int value) {
+  self->hour = value;
+}
+
+//  reads the data member int QtParseTemporal::ParsedTemporal::dayOfWeek
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QtParseTemporal14ParsedTemporal9dayOfWeek(
+    QtParseTemporal::ParsedTemporal *self) {
+  return self->dayOfWeek;
+}
+
+//  writes the data member int QtParseTemporal::ParsedTemporal::dayOfWeek
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QtParseTemporal14ParsedTemporal9dayOfWeek(
+    QtParseTemporal::ParsedTemporal *self,
+    int value) {
+  self->dayOfWeek = value;
+}
+
+//  reads the data member int QtParseTemporal::ParsedTemporal::dayOfMonth
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QtParseTemporal14ParsedTemporal10dayOfMonth(
+    QtParseTemporal::ParsedTemporal *self) {
+  return self->dayOfMonth;
+}
+
+//  writes the data member int QtParseTemporal::ParsedTemporal::dayOfMonth
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QtParseTemporal14ParsedTemporal10dayOfMonth(
+    QtParseTemporal::ParsedTemporal *self,
+    int value) {
+  self->dayOfMonth = value;
+}
+
+//  reads the data member int QtParseTemporal::ParsedTemporal::month
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QtParseTemporal14ParsedTemporal5month(
+    QtParseTemporal::ParsedTemporal *self) {
+  return self->month;
+}
+
+//  writes the data member int QtParseTemporal::ParsedTemporal::month
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QtParseTemporal14ParsedTemporal5month(
+    QtParseTemporal::ParsedTemporal *self,
+    int value) {
+  self->month = value;
+}
+
+#endif  // QT_CONFIG(datetimeparser)
+#endif  // QT_CONFIG(datetimeparser)

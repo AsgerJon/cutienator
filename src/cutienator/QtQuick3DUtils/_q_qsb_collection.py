@@ -15,7 +15,10 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -62,7 +65,9 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 9 functions Qt declares: 1 a template.
+  2 of the 10 functions Qt declares: 1 a template; 1 the class is abstract,
+  so C++ cannot make one, and the C++ class of ours does not fill in every
+  function it leaves open.
 
   What to expect
   --------------
@@ -76,8 +81,8 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQsbCollection.
   - Each name of Qt's QQsbCollection that has no cute function yet,
-    'availableEntries', 'toFeatureSet', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'availableEntries', 'toFeatureSet', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QQsbCollection, each a class in here as in
@@ -97,7 +102,9 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QQsbCollection::Entry that has a ritual and that
     Python can call so far, 1 name in all: 'isValid'. It can be made from
-    Python, in 3 ways; see '__init__'.
+    Python, in 4 ways; see '__init__'. The data members of Qt's
+    QQsbCollection::Entry that Python can read are attributes, 3 in all:
+    'key', 'value', 'hashKey'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -147,12 +154,49 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQsbCollection::Entry, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    key = Field()
+    value = Field()
+    hashKey = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @key.GET
+    def _getKey(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray QQsbCollection::Entry::key' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QQsbCollection::Entry. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QByteArray QQsbCollection::Entry::key
+      address = self.uglySide.call('ritual_get_14QQsbCollection5Entry3key')
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @value.GET
+    def _getValue(self) -> int:
+      """
+      Reads Qt's data member 'qint64 QQsbCollection::Entry::value'.
+      """
+      #  reads the data member qint64 QQsbCollection::Entry::value
+      return self.uglySide.call('ritual_get_14QQsbCollection5Entry5value')
+
+    @hashKey.GET
+    def _getHashKey(self) -> int:
+      """
+      Reads Qt's data member 'size_t QQsbCollection::Entry::hashKey'.
+      """
+      #  reads the data member size_t QQsbCollection::Entry::hashKey
+      return self.uglySide.call('ritual_get_14QQsbCollection5Entry7hashKey')
 
     def isValid(self) -> bool:
       """
@@ -168,6 +212,42 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @key.SET
+    def _setKey(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray QQsbCollection::Entry::key'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('key', value, QByteArray)
+      #  writes the data member QByteArray QQsbCollection::Entry::key
+      self.uglySide.call(
+          'ritual_set_14QQsbCollection5Entry3key', self._valueOf(value),
+      )
+
+    @value.SET
+    def _setValue(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qint64 QQsbCollection::Entry::value'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('value', value, int)
+      #  writes the data member qint64 QQsbCollection::Entry::value
+      self.uglySide.call('ritual_set_14QQsbCollection5Entry5value', value)
+
+    @hashKey.SET
+    def _setHashKey(self, value: int) -> None:
+      """
+      Writes Qt's data member 'size_t QQsbCollection::Entry::hashKey'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('hashKey', value, int)
+      #  writes the data member size_t QQsbCollection::Entry::hashKey
+      self.uglySide.call('ritual_set_14QQsbCollection5Entry7hashKey', value)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -175,6 +255,18 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Entry:
+      """
+      Gives a new QQsbCollection::Entry made by Qt's copy constructor: a C++
+      QQsbCollection::Entry of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QQsbCollection.Entry(self)
+
+    def __deepcopy__(self, memo: dict) -> Entry:
+      """As '__copy__': C++ copies a QQsbCollection::Entry whole."""
+      return QQsbCollection.Entry(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -238,6 +330,26 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
           self._valueOf(key), value,
       ))
 
+    @overload(THIS)
+    def __init__(self, other: QQsbCollection.Entry) -> None:
+      """
+      Notes what was given, for Qt's 'QQsbCollection::Entry::Entry(const
+      QQsbCollection::Entry &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qqsbcollection-entry.html#Entry
+
+      Parameters
+      ----------
+
+      other : QQsbCollection.Entry
+        Passed on as a value: Qt reads the C++ QQsbCollection::Entry, which
+        stays Python's own.
+      """
+      #  QQsbCollection::Entry::Entry(const QQsbCollection::Entry &other)
+      self._noteCreation(QQsbCollection.Entry, lambda: Rituals.call(
+          'ritual_ZN14QQsbCollection5EntryC1ERKS0_', self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -272,9 +384,10 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QQsbCollection::EntryDesc that has a ritual and
-    that Python can call so far, 1 name in all: 'generateSha'. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    that Python can call so far, 1 name in all: 'generateSha'. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQsbCollection::EntryDesc that Python can read are attributes, 3 in all:
+    'materialKey', 'vertShader', 'fragShader'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -322,12 +435,67 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQsbCollection::EntryDesc, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    materialKey = Field()
+    vertShader = Field()
+    fragShader = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @materialKey.GET
+    def _getMaterialKey(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QQsbCollection::EntryDesc::materialKey' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QQsbCollection::EntryDesc. It keeps this object alive while it is held.
+      """
+      #  reads the data member QByteArray
+      #      QQsbCollection::EntryDesc::materialKey
+      address = self.uglySide.call(
+          'ritual_get_14QQsbCollection9EntryDesc11materialKey',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @vertShader.GET
+    def _getVertShader(self) -> QShader:
+      """
+      Reads Qt's data member 'QShader QQsbCollection::EntryDesc::vertShader'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QQsbCollection::EntryDesc. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QShader QQsbCollection::EntryDesc::vertShader
+      address = self.uglySide.call(
+          'ritual_get_14QQsbCollection9EntryDesc10vertShader',
+      )
+      from ..QtGui import QShader
+      return QShader._cuteInside(address, self)
+
+    @fragShader.GET
+    def _getFragShader(self) -> QShader:
+      """
+      Reads Qt's data member 'QShader QQsbCollection::EntryDesc::fragShader'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QQsbCollection::EntryDesc. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QShader QQsbCollection::EntryDesc::fragShader
+      address = self.uglySide.call(
+          'ritual_get_14QQsbCollection9EntryDesc10fragShader',
+      )
+      from ..QtGui import QShader
+      return QShader._cuteInside(address, self)
 
     def generateSha(self) -> QByteArray:
       """
@@ -353,6 +521,55 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @materialKey.SET
+    def _setMaterialKey(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QQsbCollection::EntryDesc::materialKey'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('materialKey', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QQsbCollection::EntryDesc::materialKey
+      self.uglySide.call(
+          'ritual_set_14QQsbCollection9EntryDesc11materialKey',
+          self._valueOf(value),
+      )
+
+    @vertShader.SET
+    def _setVertShader(self, value: QShader) -> None:
+      """
+      Writes Qt's data member 'QShader
+      QQsbCollection::EntryDesc::vertShader'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QShader
+      if not isinstance(value, QShader):
+        raise TypeException('vertShader', value, QShader)
+      #  writes the data member QShader QQsbCollection::EntryDesc::vertShader
+      self.uglySide.call(
+          'ritual_set_14QQsbCollection9EntryDesc10vertShader',
+          self._valueOf(value),
+      )
+
+    @fragShader.SET
+    def _setFragShader(self, value: QShader) -> None:
+      """
+      Writes Qt's data member 'QShader
+      QQsbCollection::EntryDesc::fragShader'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QShader
+      if not isinstance(value, QShader):
+        raise TypeException('fragShader', value, QShader)
+      #  writes the data member QShader QQsbCollection::EntryDesc::fragShader
+      self.uglySide.call(
+          'ritual_set_14QQsbCollection9EntryDesc10fragShader',
+          self._valueOf(value),
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -361,9 +578,60 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> EntryDesc:
+      """
+      Gives a new QQsbCollection::EntryDesc made by Qt's copy constructor: a
+      C++ QQsbCollection::EntryDesc of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QQsbCollection.EntryDesc(self)
+
+    def __deepcopy__(self, memo: dict) -> EntryDesc:
+      """As '__copy__': C++ copies a QQsbCollection::EntryDesc whole."""
+      return QQsbCollection.EntryDesc(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQsbCollection::EntryDesc::EntryDesc()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqsbcollection-entrydesc.html#EntryDesc
+      """
+      #  QQsbCollection::EntryDesc::EntryDesc()
+      self._noteCreation(QQsbCollection.EntryDesc, lambda: Rituals.call(
+          'ritual_ZN14QQsbCollection9EntryDescC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQsbCollection.EntryDesc) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQsbCollection::EntryDesc::EntryDesc(const QQsbCollection::EntryDesc
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqsbcollection-entrydesc.html#EntryDesc
+
+      Parameters
+      ----------
+
+      other : QQsbCollection.EntryDesc
+        Passed on as a value: Qt reads the C++ QQsbCollection::EntryDesc,
+        which stays Python's own.
+      """
+      #  QQsbCollection::EntryDesc::EntryDesc(const QQsbCollection::EntryDesc
+      #      &other)
+      self._noteCreation(QQsbCollection.EntryDesc, lambda: Rituals.call(
+          'ritual_ZN14QQsbCollection9EntryDescC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -458,6 +726,19 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QQsbCollection::QQsbCollection()': the class is abstract, so C++
+    cannot make one, and the C++ class of ours does not fill in every
+    function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QQsbCollection.__init__' has no cute function yet. Qt's "
+        "'QQsbCollection::QQsbCollection()': the class is abstract, so C++ "
+        "cannot make one, and the C++ class of ours does not fill in every "
+        "function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QQuickHeaderViewBasePrivate
@@ -40,7 +42,9 @@ class QQuickVerticalHeaderViewPrivate(QQuickHeaderViewBasePrivate):
 
   Every function of Qt's QQuickVerticalHeaderViewPrivate that has a ritual
   and that Python can call so far, 1 name in all: 'q_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickVerticalHeaderViewPrivate that Python can read are attributes, 1 in
+  all: 'm_movableRows'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,6 +93,12 @@ class QQuickVerticalHeaderViewPrivate(QQuickHeaderViewBasePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickVerticalHeaderViewPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_movableRows = Field()
 
   #  Virtual Variables
 
@@ -96,9 +106,36 @@ class QQuickVerticalHeaderViewPrivate(QQuickHeaderViewBasePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_movableRows.GET
+  def _getM_movableRows(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickVerticalHeaderViewPrivate::m_movableRows'.
+    """
+    #  reads the data member bool
+    #      QQuickVerticalHeaderViewPrivate::m_movableRows
+    return self.uglySide.call(
+        'ritual_get_31QQuickVerticalHeaderViewPrivate13m_movableRows',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_movableRows.SET
+  def _setM_movableRows(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickVerticalHeaderViewPrivate::m_movableRows'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_movableRows', value, bool)
+    #  writes the data member bool
+    #      QQuickVerticalHeaderViewPrivate::m_movableRows
+    self.uglySide.call(
+        'ritual_set_31QQuickVerticalHeaderViewPrivate13m_movableRows', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

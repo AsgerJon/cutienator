@@ -8,6 +8,16 @@
     "ritual_ZNK26QPlaceContactDetailPrivateeqERKS_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN26QPlaceContactDetailPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN26QPlaceContactDetailPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN26QPlaceContactDetailPrivateC1Ev": ["address"],
+    "ritual_ZN26QPlaceContactDetailPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_26QPlaceContactDetailPrivate5label": ["text", "address"],
+    "ritual_set_26QPlaceContactDetailPrivate5label": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_26QPlaceContactDetailPrivate5value": ["text", "address"],
+    "ritual_set_26QPlaceContactDetailPrivate5value": [
+      "nothing", "address", "text"
+    ]
   }
 }

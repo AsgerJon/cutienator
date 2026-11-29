@@ -53,6 +53,20 @@
     ],
     "ritual_drop_QQuick3DInstanceList__QQmlListProperty_QQuick3DInstanceListEntry": [
       "nothing", "address"
+    ],
+    "ritual_get_20QQuick3DInstanceList7m_dirty": ["bool", "address"],
+    "ritual_set_20QQuick3DInstanceList7m_dirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuick3DInstanceList14m_instanceData": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuick3DInstanceList14m_instanceData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuick3DInstanceList11m_instances": ["address", "address"],
+    "ritual_set_20QQuick3DInstanceList11m_instances": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -171,3 +171,134 @@ void ritual_ZN17QUndoStackPrivate15setPrefixedTextEP7QActionRK7QStringS4_S4_(
 
 #endif  // QT_CONFIG(undostack)
 #endif  // QT_CONFIG(undocommand)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(undocommand)
+#if QT_CONFIG(undostack)
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QUndoCommand *>
+//      QUndoStackPrivate::command_list
+extern "C" Q_DECL_EXPORT
+QList<QUndoCommand *> *ritual_get_17QUndoStackPrivate12command_list(
+    QUndoStackPrivate *self) {
+  return &self->command_list;
+}
+
+//  writes the data member QList<QUndoCommand *>
+//      QUndoStackPrivate::command_list
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QUndoStackPrivate12command_list(
+    QUndoStackPrivate *self,
+    const QList<QUndoCommand *> *value) {
+  self->command_list = *value;
+}
+
+//  reads the data member QList<QUndoCommand *>
+//      QUndoStackPrivate::macro_stack
+extern "C" Q_DECL_EXPORT
+QList<QUndoCommand *> *ritual_get_17QUndoStackPrivate11macro_stack(
+    QUndoStackPrivate *self) {
+  return &self->macro_stack;
+}
+
+//  writes the data member QList<QUndoCommand *>
+//      QUndoStackPrivate::macro_stack
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QUndoStackPrivate11macro_stack(
+    QUndoStackPrivate *self,
+    const QList<QUndoCommand *> *value) {
+  self->macro_stack = *value;
+}
+
+//  reads the data member int QUndoStackPrivate::index
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QUndoStackPrivate5index(QUndoStackPrivate *self) {
+  return self->index;
+}
+
+//  writes the data member int QUndoStackPrivate::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QUndoStackPrivate5index(
+    QUndoStackPrivate *self,
+    int value) {
+  self->index = value;
+}
+
+//  reads the data member int QUndoStackPrivate::clean_index
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QUndoStackPrivate11clean_index(QUndoStackPrivate *self) {
+  return self->clean_index;
+}
+
+//  writes the data member int QUndoStackPrivate::clean_index
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QUndoStackPrivate11clean_index(
+    QUndoStackPrivate *self,
+    int value) {
+  self->clean_index = value;
+}
+
+//  reads the data member QUndoGroup * QUndoStackPrivate::group
+extern "C" Q_DECL_EXPORT
+QUndoGroup *ritual_get_17QUndoStackPrivate5group(QUndoStackPrivate *self) {
+  return self->group;
+}
+
+//  writes the data member QUndoGroup * QUndoStackPrivate::group
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QUndoStackPrivate5group(
+    QUndoStackPrivate *self,
+    QUndoGroup *value) {
+  self->group = value;
+}
+
+//  reads the data member int QUndoStackPrivate::undo_limit
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QUndoStackPrivate10undo_limit(QUndoStackPrivate *self) {
+  return self->undo_limit;
+}
+
+//  writes the data member int QUndoStackPrivate::undo_limit
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QUndoStackPrivate10undo_limit(
+    QUndoStackPrivate *self,
+    int value) {
+  self->undo_limit = value;
+}
+
+//  reads the data member ActionState QUndoStackPrivate::undoActionState
+extern "C" Q_DECL_EXPORT
+QUndoStackPrivate::ActionState *ritual_get_17QUndoStackPrivate15undoActionState(
+    QUndoStackPrivate *self) {
+  return &self->undoActionState;
+}
+
+//  writes the data member ActionState QUndoStackPrivate::undoActionState
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QUndoStackPrivate15undoActionState(
+    QUndoStackPrivate *self,
+    const QUndoStackPrivate::ActionState *value) {
+  self->undoActionState = *value;
+}
+
+//  reads the data member ActionState QUndoStackPrivate::redoActionState
+extern "C" Q_DECL_EXPORT
+QUndoStackPrivate::ActionState *ritual_get_17QUndoStackPrivate15redoActionState(
+    QUndoStackPrivate *self) {
+  return &self->redoActionState;
+}
+
+//  writes the data member ActionState QUndoStackPrivate::redoActionState
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QUndoStackPrivate15redoActionState(
+    QUndoStackPrivate *self,
+    const QUndoStackPrivate::ActionState *value) {
+  self->redoActionState = *value;
+}
+
+#endif  // QT_CONFIG(undostack)
+#endif  // QT_CONFIG(undocommand)

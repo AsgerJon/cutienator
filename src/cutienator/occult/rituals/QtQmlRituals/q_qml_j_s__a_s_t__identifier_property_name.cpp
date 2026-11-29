@@ -272,3 +272,23 @@ QString *ritual_own_ZNK6QQmlJS3AST22IdentifierPropertyName8asStringEv(
     const QQmlJS::AST::IdentifierPropertyName *self) {
   return new QString(self->QQmlJS::AST::IdentifierPropertyName::asString());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QStringView QQmlJS::AST::IdentifierPropertyName::id
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS3AST22IdentifierPropertyName2id(
+    QQmlJS::AST::IdentifierPropertyName *self) {
+  return new QString(self->id.toString());
+}
+
+//  writes the data member QStringView
+//      QQmlJS::AST::IdentifierPropertyName::id
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST22IdentifierPropertyName2id(
+    QQmlJS::AST::IdentifierPropertyName *self,
+    const QString *value) {
+  self->id = QStringView(*value);
+}

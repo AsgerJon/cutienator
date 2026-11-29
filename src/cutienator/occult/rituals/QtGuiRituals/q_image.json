@@ -286,6 +286,8 @@
     "ritual_map_drop_QMap_QString_QImage": ["nothing", "address"],
     "ritual_drop_QImage__QList_QRgb": ["nothing", "address"],
     "ritual_ZN6QImage4bitsEv": ["address", "address"],
-    "ritual_ZN6QImage8scanLineEi": ["address", "address", "int"]
+    "ritual_ZN6QImage8scanLineEi": ["address", "address", "int"],
+    "ritual_get_6QImage1d": ["address", "address"],
+    "ritual_set_6QImage1d": ["nothing", "address", "address"]
   }
 }

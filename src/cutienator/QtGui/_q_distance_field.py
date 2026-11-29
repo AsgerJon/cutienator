@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -56,7 +57,7 @@ class QDistanceField(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QDistanceField that has a ritual and that Python can
   call so far, 7 names in all: 'isNull', 'glyph', 'setGlyph', 'width',
-  'height', 'copy', 'toImage'. It can be made from Python, in 7 ways; see
+  'height', 'copy', 'toImage'. It can be made from Python, in 8 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -76,7 +77,7 @@ class QDistanceField(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 23 functions Qt declares: 2 takes or gives a type that cannot be
+  2 of the 24 functions Qt declares: 2 takes or gives a type that cannot be
   passed yet.
 
   What to expect
@@ -345,6 +346,18 @@ class QDistanceField(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDistanceField:
+    """
+    Gives a new QDistanceField made by Qt's copy constructor: a C++
+    QDistanceField of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDistanceField(self)
+
+  def __deepcopy__(self, memo: dict) -> QDistanceField:
+    """As '__copy__': C++ copies a QDistanceField whole."""
+    return QDistanceField(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -551,6 +564,26 @@ class QDistanceField(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDistanceField, lambda: Rituals.call(
         'ritual_ZN14QDistanceFieldC1EP18QDistanceFieldData',
         self._addressOf(data),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDistanceField) -> None:
+    """
+    Notes what was given, for Qt's 'QDistanceField::QDistanceField(const
+    QDistanceField &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdistancefield.html#QDistanceField
+
+    Parameters
+    ----------
+
+    other : QDistanceField
+      Passed on as a value: Qt reads the C++ QDistanceField, which stays
+      Python's own.
+    """
+    #  QDistanceField::QDistanceField(const QDistanceField &other)
+    self._noteCreation(QDistanceField, lambda: Rituals.call(
+        'ritual_ZN14QDistanceFieldC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

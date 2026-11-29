@@ -9,10 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class SequentialIterator(CuteMixin, metaclass=MetaCute):
@@ -29,9 +30,8 @@ class SequentialIterator(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtMetaContainerPrivate::SequentialIterator yet. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  No function of Qt's QtMetaContainerPrivate::SequentialIterator yet. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,9 +64,6 @@ class SequentialIterator(CuteMixin, metaclass=MetaCute):
   - A function giving a QtMetaContainerPrivate::SequentialIterator back gives
     a copy the ritual made for Python, in a new cute
     QtMetaContainerPrivate::SequentialIterator.
-  - Each name of Qt's QtMetaContainerPrivate::SequentialIterator that has no
-    cute function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -112,23 +109,46 @@ class SequentialIterator(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> SequentialIterator:
+    """
+    Gives a new QtMetaContainerPrivate::SequentialIterator made by Qt's copy
+    constructor: a C++ QtMetaContainerPrivate::SequentialIterator of its own,
+    which Python owns, holding what this one holds.
+    """
+    return SequentialIterator(self)
+
+  def __deepcopy__(self, memo: dict) -> SequentialIterator:
+    """As '__copy__': C++ copies a QtMetaContainerPrivate::SequentialIterator whole."""
+    return SequentialIterator(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: SequentialIterator) -> None:
     """
-    Qt's 'QtMetaContainerPrivate::SequentialIterator::SequentialIterator(
-    QIterator<QMetaSequence> &&it)': takes a type Python has no way to hand
-    over yet.
+    Notes what was given, for Qt's
+    'QtMetaContainerPrivate::SequentialIterator::SequentialIterator(const
+    QtMetaContainerPrivate::SequentialIterator &other)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmetacontainerprivate-sequentialiterator.html
+
+    Parameters
+    ----------
+
+    other : SequentialIterator
+      Passed on as a value: Qt reads the C++
+      QtMetaContainerPrivate::SequentialIterator, which stays Python's own.
     """
-    raise NotImplementedError(
-        "'QtMetaContainerPrivate.SequentialIterator.__init__' has no cute "
-        "function yet. Qt's "
-        "'QtMetaContainerPrivate::SequentialIterator::SequentialIterator(QIt"
-        "erator<QMetaSequence> &&it)': takes a type Python has no way to "
-        "hand over yet.")
+    #  QtMetaContainerPrivate::SequentialIterator::SequentialIterator(const
+    #      QtMetaContainerPrivate::SequentialIterator &other)
+    self._noteCreation(SequentialIterator, lambda: Rituals.call(
+        'ritual_ZN22QtMetaContainerPrivate18SequentialIteratorC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

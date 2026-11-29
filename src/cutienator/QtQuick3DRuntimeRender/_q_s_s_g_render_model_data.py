@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -42,7 +44,9 @@ class QSSGRenderModelData(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QSSGRenderModelData that has a ritual and that
   Python can call so far, 3 names in all: 'getMesh', 'getMaterials',
   'getThreadPoolThreshold'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QSSGRenderModelData that Python can read are attributes, 2 in all:
+  'm_version', 'm_threadPoolThreshold'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -125,12 +129,39 @@ class QSSGRenderModelData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRenderModelData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_version = Field()
+  m_threadPoolThreshold = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_version.GET
+  def _getM_version(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QSSGRenderModelData::m_version'.
+    """
+    #  reads the data member quint32 QSSGRenderModelData::m_version
+    return self.uglySide.call('ritual_get_19QSSGRenderModelData9m_version')
+
+  @m_threadPoolThreshold.GET
+  def _getM_threadPoolThreshold(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QSSGRenderModelData::m_threadPoolThreshold'.
+    """
+    #  reads the data member const quint32
+    #      QSSGRenderModelData::m_threadPoolThreshold
+    return self.uglySide.call(
+        'ritual_get_19QSSGRenderModelData21m_threadPoolThreshold',
+    )
 
   @overload(QSSGRenderModel)
   def getMesh(self, model: QSSGRenderModel) -> Optional[QSSGRenderMesh]:
@@ -200,6 +231,17 @@ class QSSGRenderModelData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_version.SET
+  def _setM_version(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QSSGRenderModelData::m_version'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_version', value, int)
+    #  writes the data member quint32 QSSGRenderModelData::m_version
+    self.uglySide.call('ritual_set_19QSSGRenderModelData9m_version', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -52,7 +54,8 @@ class QPointerEvent(QInputEvent):
   'allPointsAccepted', 'setAccepted', 'exclusiveGrabber',
   'setExclusiveGrabber', 'clearPassiveGrabbers', 'addPassiveGrabber',
   'removePassiveGrabber'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QPointerEvent that Python can read are
+  attributes, 1 in all: 'm_points'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -132,12 +135,31 @@ class QPointerEvent(QInputEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPointerEvent, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_points = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_points.GET
+  def _getM_points(self) -> QList[QEventPoint]:
+    """
+    Reads Qt's data member 'QList<QEventPoint> QPointerEvent::m_points' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPointerEvent. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QEventPoint> QPointerEvent::m_points
+    address = self.uglySide.call('ritual_get_13QPointerEvent8m_points')
+    from . import QEventPoint
+    return QList[QEventPoint]._cuteInside(address, self)
 
   def clone(self) -> Optional[QPointerEvent]:
     """
@@ -320,6 +342,22 @@ class QPointerEvent(QInputEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_points.SET
+  def _setM_points(self, value: QList[QEventPoint]) -> None:
+    """
+    Writes Qt's data member 'QList<QEventPoint> QPointerEvent::m_points'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QEventPoint
+    if isinstance(value, (list, tuple)):
+      value = QList[QEventPoint](value)
+    if not isinstance(value, QList[QEventPoint]):
+      raise TypeException('m_points', value, QList[QEventPoint])
+    #  writes the data member QList<QEventPoint> QPointerEvent::m_points
+    self.uglySide.call(
+        'ritual_set_13QPointerEvent8m_points', self._valueOf(value),
+    )
 
   @overload(int)
   def setTimestamp(self, timestamp: int) -> None:

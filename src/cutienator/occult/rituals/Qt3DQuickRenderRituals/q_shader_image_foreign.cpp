@@ -19,3 +19,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QShaderImageForeignD1Ev(QShaderImageForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QShaderImageForeign::QShaderImageForeign()
+extern "C" Q_DECL_EXPORT
+QShaderImageForeign *ritual_ZN19QShaderImageForeignC1Ev() {
+  return new QShaderImageForeign();
+}
+
+//  QShaderImageForeign::QShaderImageForeign(const QShaderImageForeign
+//      &other)
+extern "C" Q_DECL_EXPORT
+QShaderImageForeign *ritual_ZN19QShaderImageForeignC1ERKS_(
+    const QShaderImageForeign *other) {
+  return new QShaderImageForeign(*other);
+}

@@ -34,6 +34,30 @@
       "int", "int", "int", "int", "int", "int"
     ],
     "ritual_ZN3QV412CompiledData8Function5alignEm": ["size_t", "size_t"],
-    "ritual_ZN3QV412CompiledData8FunctionD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV412CompiledData8FunctionD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV412CompiledData8FunctionC1Ev": ["address"],
+    "ritual_ZN3QV412CompiledData8FunctionC1ERKS1_": ["address", "address"],
+    "ritual_get_3QV412CompiledData8Function10returnType": [
+      "address", "address"
+    ],
+    "ritual_set_3QV412CompiledData8Function10returnType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV412CompiledData8Function8location": ["address", "address"],
+    "ritual_set_3QV412CompiledData8Function8location": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV412CompiledData8Function5flags": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_3QV412CompiledData8Function5flags": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_3QV412CompiledData8Function8padding1": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_3QV412CompiledData8Function8padding1": [
+      "nothing", "address", "unsigned char"
+    ]
   }
 }

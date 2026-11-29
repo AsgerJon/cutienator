@@ -5,6 +5,26 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN16QSGBatchRenderer6BufferD1Ev": ["nothing", "address"]
+    "ritual_ZN16QSGBatchRenderer6BufferD1Ev": ["nothing", "address"],
+    "ritual_ZN16QSGBatchRenderer6BufferC1Ev": ["address"],
+    "ritual_ZN16QSGBatchRenderer6BufferC1ERKS0_": ["address", "address"],
+    "ritual_get_16QSGBatchRenderer6Buffer4size": ["unsigned int", "address"],
+    "ritual_set_16QSGBatchRenderer6Buffer4size": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QSGBatchRenderer6Buffer4data": ["address", "address"],
+    "ritual_set_16QSGBatchRenderer6Buffer4data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer6Buffer3buf": ["address", "address"],
+    "ritual_set_16QSGBatchRenderer6Buffer3buf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer6Buffer21nonDynamicChangeCount": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer6Buffer21nonDynamicChangeCount": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

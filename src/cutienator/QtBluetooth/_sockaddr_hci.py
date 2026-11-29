@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class sockaddr_hci(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,10 @@ class sockaddr_hci(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's sockaddr_hci yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's sockaddr_hci yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's sockaddr_hci that Python can
+  read are attributes, 3 in all: 'hci_family', 'hci_dev', 'hci_channel'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,6 +81,14 @@ class sockaddr_hci(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's sockaddr_hci, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  hci_family = Field()
+  hci_dev = Field()
+  hci_channel = Field()
 
   #  Virtual Variables
 
@@ -80,9 +96,66 @@ class sockaddr_hci(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @hci_family.GET
+  def _getHci_family(self) -> int:
+    """
+    Reads Qt's data member 'sa_family_t sockaddr_hci::hci_family'.
+    """
+    #  reads the data member sa_family_t sockaddr_hci::hci_family
+    return self.uglySide.call('ritual_get_12sockaddr_hci10hci_family')
+
+  @hci_dev.GET
+  def _getHci_dev(self) -> int:
+    """
+    Reads Qt's data member 'unsigned short sockaddr_hci::hci_dev'.
+    """
+    #  reads the data member unsigned short sockaddr_hci::hci_dev
+    return self.uglySide.call('ritual_get_12sockaddr_hci7hci_dev')
+
+  @hci_channel.GET
+  def _getHci_channel(self) -> int:
+    """
+    Reads Qt's data member 'unsigned short sockaddr_hci::hci_channel'.
+    """
+    #  reads the data member unsigned short sockaddr_hci::hci_channel
+    return self.uglySide.call('ritual_get_12sockaddr_hci11hci_channel')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @hci_family.SET
+  def _setHci_family(self, value: int) -> None:
+    """
+    Writes Qt's data member 'sa_family_t sockaddr_hci::hci_family'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hci_family', value, int)
+    #  writes the data member sa_family_t sockaddr_hci::hci_family
+    self.uglySide.call('ritual_set_12sockaddr_hci10hci_family', value)
+
+  @hci_dev.SET
+  def _setHci_dev(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned short sockaddr_hci::hci_dev'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hci_dev', value, int)
+    #  writes the data member unsigned short sockaddr_hci::hci_dev
+    self.uglySide.call('ritual_set_12sockaddr_hci7hci_dev', value)
+
+  @hci_channel.SET
+  def _setHci_channel(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned short sockaddr_hci::hci_channel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hci_channel', value, int)
+    #  writes the data member unsigned short sockaddr_hci::hci_channel
+    self.uglySide.call('ritual_set_12sockaddr_hci11hci_channel', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -92,9 +165,53 @@ class sockaddr_hci(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> sockaddr_hci:
+    """
+    Gives a new sockaddr_hci made by Qt's copy constructor: a C++
+    sockaddr_hci of its own, which Python owns, holding what this one holds.
+    """
+    return sockaddr_hci(self)
+
+  def __deepcopy__(self, memo: dict) -> sockaddr_hci:
+    """As '__copy__': C++ copies a sockaddr_hci whole."""
+    return sockaddr_hci(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'sockaddr_hci::sockaddr_hci()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/sockaddr_hci.html#sockaddr_hci
+    """
+    #  sockaddr_hci::sockaddr_hci()
+    self._noteCreation(sockaddr_hci, lambda: Rituals.call(
+        'ritual_ZN12sockaddr_hciC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: sockaddr_hci) -> None:
+    """
+    Notes what was given, for Qt's 'sockaddr_hci::sockaddr_hci(const
+    sockaddr_hci &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/sockaddr_hci.html#sockaddr_hci
+
+    Parameters
+    ----------
+
+    other : sockaddr_hci
+      Passed on as a value: Qt reads the C++ sockaddr_hci, which stays
+      Python's own.
+    """
+    #  sockaddr_hci::sockaddr_hci(const sockaddr_hci &other)
+    self._noteCreation(sockaddr_hci, lambda: Rituals.call(
+        'ritual_ZN12sockaddr_hciC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

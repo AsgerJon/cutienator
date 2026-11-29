@@ -15,10 +15,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from . import QQmlTranslationPropertyBindingFunctorBase
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+from ..occult import Rituals
+from . import QQmlTranslationPropertyBindingFunctorBase
 
 
 class QQmlTranslationPropertyTranslationDataFunctor(QQmlTranslationPropertyBindingFunctorBase):
@@ -40,9 +42,10 @@ class QQmlTranslationPropertyTranslationDataFunctor(QQmlTranslationPropertyBindi
   What exists
   -----------
 
-  No function of Qt's QQmlTranslationPropertyTranslationDataFunctor yet. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  No function of Qt's QQmlTranslationPropertyTranslationDataFunctor yet. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlTranslationPropertyTranslationDataFunctor that Python can read are
+  attributes, 1 in all: 'translationData'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,9 +77,6 @@ class QQmlTranslationPropertyTranslationDataFunctor(QQmlTranslationPropertyBindi
   - A function giving a QQmlTranslationPropertyTranslationDataFunctor back
     gives a copy the ritual made for Python, in a new cute
     QQmlTranslationPropertyTranslationDataFunctor.
-  - Each name of Qt's QQmlTranslationPropertyTranslationDataFunctor that has
-    no cute function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -103,12 +103,34 @@ class QQmlTranslationPropertyTranslationDataFunctor(QQmlTranslationPropertyBindi
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlTranslationPropertyTranslationDataFunctor,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  translationData = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @translationData.GET
+  def _getTranslationData(self) -> QQmlTranslation:
+    """
+    Reads Qt's data member 'QQmlTranslation
+    QQmlTranslationPropertyTranslationDataFunctor::translationData'.
+    """
+    #  reads the data member const QQmlTranslation
+    #      QQmlTranslationPropertyTranslationDataFunctor::translationData
+    address = self.uglySide.call(
+        'ritual_get_45QQmlTranslationPropertyTranslationDataFunctor15transl'
+        'ationData',
+    )
+    from . import QQmlTranslation
+    return QQmlTranslation._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -122,29 +144,54 @@ class QQmlTranslationPropertyTranslationDataFunctor(QQmlTranslationPropertyBindi
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlTranslationPropertyTranslationDataFunctor:
+    """
+    Gives a new QQmlTranslationPropertyTranslationDataFunctor made by Qt's
+    copy constructor: a C++ QQmlTranslationPropertyTranslationDataFunctor of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QQmlTranslationPropertyTranslationDataFunctor(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlTranslationPropertyTranslationDataFunctor:
+    """As '__copy__': C++ copies a QQmlTranslationPropertyTranslationDataFunctor whole."""
+    return QQmlTranslationPropertyTranslationDataFunctor(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(
+      self,
+      other: QQmlTranslationPropertyTranslationDataFunctor,
+  ) -> None:
     """
-    Qt's 'QQmlTranslationPropertyTranslationDataFunctor::
+    Notes what was given, for Qt's
+    'QQmlTranslationPropertyTranslationDataFunctor::
     QQmlTranslationPropertyTranslationDataFunctor(const
-    QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit, const
-    QQmlTranslation &translationData)': names
-    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
-    yet.
+    QQmlTranslationPropertyTranslationDataFunctor &other)', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmltranslationpropertytranslationdatafunctor.html
+
+    Parameters
+    ----------
+
+    other : QQmlTranslationPropertyTranslationDataFunctor
+      Passed on as a value: Qt reads the C++
+      QQmlTranslationPropertyTranslationDataFunctor, which stays Python's
+      own.
     """
-    raise NotImplementedError(
-        "'QQmlTranslationPropertyTranslationDataFunctor.__init__' has no "
-        "cute function yet. Qt's "
-        "'QQmlTranslationPropertyTranslationDataFunctor::QQmlTranslationProp"
-        "ertyTranslationDataFunctor(const "
-        "QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit, "
-        "const QQmlTranslation &translationData)': names "
-        "'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no "
-        "cute class yet.")
+    #  QQmlTranslationPropertyTranslationDataFunctor::
+    #      QQmlTranslationPropertyTranslationDataFunctor(const
+    #      QQmlTranslationPropertyTranslationDataFunctor &other)
+    self._noteCreation(
+        QQmlTranslationPropertyTranslationDataFunctor, lambda: Rituals.call(
+            'ritual_ZN45QQmlTranslationPropertyTranslationDataFunctorC1ERKS'
+            '_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

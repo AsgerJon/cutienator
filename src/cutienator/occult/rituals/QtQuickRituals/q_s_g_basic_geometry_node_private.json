@@ -6,6 +6,7 @@
   ],
   "sigils": {
     "ritual_ZN27QSGBasicGeometryNodePrivateC1Ev": ["address"],
-    "ritual_ZN27QSGBasicGeometryNodePrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN27QSGBasicGeometryNodePrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN27QSGBasicGeometryNodePrivateC1ERKS_": ["address", "address"]
   }
 }

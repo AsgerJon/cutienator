@@ -50,3 +50,84 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN16QSSGRenderSubsetD1Ev(QSSGRenderSubset *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DUtils/QtQuick3DUtils>
+#include <QtQuick3DUtils/6.12.0/QtQuick3DUtils/private/qssgbounds3_p.h>
+#include <QtQuick3DUtils/6.12.0/QtQuick3DUtils/private/qssgmeshbvh_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member quint32 QSSGRenderSubset::count
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_16QSSGRenderSubset5count(QSSGRenderSubset *self) {
+  return self->count;
+}
+
+//  writes the data member quint32 QSSGRenderSubset::count
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSSGRenderSubset5count(
+    QSSGRenderSubset *self,
+    quint32 value) {
+  self->count = value;
+}
+
+//  reads the data member quint32 QSSGRenderSubset::offset
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_16QSSGRenderSubset6offset(QSSGRenderSubset *self) {
+  return self->offset;
+}
+
+//  writes the data member quint32 QSSGRenderSubset::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSSGRenderSubset6offset(
+    QSSGRenderSubset *self,
+    quint32 value) {
+  self->offset = value;
+}
+
+//  reads the data member QSSGBounds3 QSSGRenderSubset::bounds
+extern "C" Q_DECL_EXPORT
+QSSGBounds3 *ritual_get_16QSSGRenderSubset6bounds(QSSGRenderSubset *self) {
+  return &self->bounds;
+}
+
+//  writes the data member QSSGBounds3 QSSGRenderSubset::bounds
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSSGRenderSubset6bounds(
+    QSSGRenderSubset *self,
+    const QSSGBounds3 *value) {
+  self->bounds = *value;
+}
+
+//  reads the data member QSSGMeshBVHNode::Handle QSSGRenderSubset::bvhRoot
+extern "C" Q_DECL_EXPORT
+QSSGMeshBVHNode::Handle *ritual_get_16QSSGRenderSubset7bvhRoot(
+    QSSGRenderSubset *self) {
+  return &self->bvhRoot;
+}
+
+//  writes the data member QSSGMeshBVHNode::Handle QSSGRenderSubset::bvhRoot
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSSGRenderSubset7bvhRoot(
+    QSSGRenderSubset *self,
+    const QSSGMeshBVHNode::Handle *value) {
+  self->bvhRoot = *value;
+}
+
+//  reads the data member QVector<Lod> QSSGRenderSubset::lods
+extern "C" Q_DECL_EXPORT
+QList<QSSGRenderSubset::Lod> *ritual_get_16QSSGRenderSubset4lods(
+    QSSGRenderSubset *self) {
+  return &self->lods;
+}
+
+//  writes the data member QVector<Lod> QSSGRenderSubset::lods
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSSGRenderSubset4lods(
+    QSSGRenderSubset *self,
+    const QList<QSSGRenderSubset::Lod> *value) {
+  self->lods = *value;
+}

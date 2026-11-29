@@ -13,3 +13,70 @@ void ritual_ZN18QSSGRenderGeometry9AttributeD1Ev(
     QSSGRenderGeometry::Attribute *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGRenderGeometry::Attribute::Attribute()
+extern "C" Q_DECL_EXPORT
+QSSGRenderGeometry::Attribute *ritual_ZN18QSSGRenderGeometry9AttributeC1Ev() {
+  return new QSSGRenderGeometry::Attribute();
+}
+
+//  QSSGRenderGeometry::Attribute::Attribute(const
+//      QSSGRenderGeometry::Attribute &other)
+extern "C" Q_DECL_EXPORT
+QSSGRenderGeometry::Attribute *ritual_ZN18QSSGRenderGeometry9AttributeC1ERKS0_(
+    const QSSGRenderGeometry::Attribute *other) {
+  return new QSSGRenderGeometry::Attribute(*other);
+}
+
+//  reads the data member QSSGMesh::RuntimeMeshData::Attribute::Semantic
+//      QSSGRenderGeometry::Attribute::semantic
+extern "C" Q_DECL_EXPORT
+QSSGMesh::RuntimeMeshData::Attribute::Semantic ritual_get_18QSSGRenderGeometry9Attribute8semantic(
+    QSSGRenderGeometry::Attribute *self) {
+  return self->semantic;
+}
+
+//  writes the data member QSSGMesh::RuntimeMeshData::Attribute::Semantic
+//      QSSGRenderGeometry::Attribute::semantic
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGRenderGeometry9Attribute8semantic(
+    QSSGRenderGeometry::Attribute *self,
+    QSSGMesh::RuntimeMeshData::Attribute::Semantic value) {
+  self->semantic = value;
+}
+
+//  reads the data member int QSSGRenderGeometry::Attribute::offset
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QSSGRenderGeometry9Attribute6offset(
+    QSSGRenderGeometry::Attribute *self) {
+  return self->offset;
+}
+
+//  writes the data member int QSSGRenderGeometry::Attribute::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGRenderGeometry9Attribute6offset(
+    QSSGRenderGeometry::Attribute *self,
+    int value) {
+  self->offset = value;
+}
+
+//  reads the data member QSSGMesh::Mesh::ComponentType
+//      QSSGRenderGeometry::Attribute::componentType
+extern "C" Q_DECL_EXPORT
+QSSGMesh::Mesh::ComponentType ritual_get_18QSSGRenderGeometry9Attribute13componentType(
+    QSSGRenderGeometry::Attribute *self) {
+  return self->componentType;
+}
+
+//  writes the data member QSSGMesh::Mesh::ComponentType
+//      QSSGRenderGeometry::Attribute::componentType
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGRenderGeometry9Attribute13componentType(
+    QSSGRenderGeometry::Attribute *self,
+    QSSGMesh::Mesh::ComponentType value) {
+  self->componentType = value;
+}

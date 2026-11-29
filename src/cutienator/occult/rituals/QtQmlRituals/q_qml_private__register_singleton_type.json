@@ -6,6 +6,64 @@
   "sigils": {
     "ritual_ZN11QQmlPrivate21RegisterSingletonTypeD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN11QQmlPrivate21RegisterSingletonTypeC1Ev": ["address"],
+    "ritual_ZN11QQmlPrivate21RegisterSingletonTypeC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate21RegisterSingletonType13structVersion": [
+      "int", "address"
+    ],
+    "ritual_set_11QQmlPrivate21RegisterSingletonType13structVersion": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QQmlPrivate21RegisterSingletonType3uri": [
+      "chars", "address"
+    ],
+    "ritual_set_11QQmlPrivate21RegisterSingletonType3uri": [
+      "nothing", "address", "chars"
+    ],
+    "ritual_get_11QQmlPrivate21RegisterSingletonType7version": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate21RegisterSingletonType7version": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate21RegisterSingletonType8typeName": [
+      "chars", "address"
+    ],
+    "ritual_set_11QQmlPrivate21RegisterSingletonType8typeName": [
+      "nothing", "address", "chars"
+    ],
+    "ritual_get_11QQmlPrivate21RegisterSingletonType18instanceMetaObject": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate21RegisterSingletonType18instanceMetaObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate21RegisterSingletonType6typeId": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate21RegisterSingletonType6typeId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate21RegisterSingletonType21extensionObjectCreate": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate21RegisterSingletonType21extensionObjectCreate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate21RegisterSingletonType19extensionMetaObject": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate21RegisterSingletonType19extensionMetaObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate21RegisterSingletonType8revision": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate21RegisterSingletonType8revision": [
+      "nothing", "address", "address"
     ]
   }
 }

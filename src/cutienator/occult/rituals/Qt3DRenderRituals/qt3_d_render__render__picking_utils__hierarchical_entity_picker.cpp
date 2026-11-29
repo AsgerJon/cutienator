@@ -153,3 +153,107 @@ void ritual_drop_Qt3DRender_Render_PickingUtils_HierarchicalEntityPicker__QHash_
     QHash<Qt3DCore::QNodeId, int> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qnodeid.h>
+#include <QtCore/qlist.h>
+
+//  Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker::HierarchicalE
+//      ntityPicker(const
+//      Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker *ritual_ZN10Qt3DRender6Render12PickingUtils24HierarchicalEntityPickerC1ERKS2_(
+    const Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker *other) {
+  return new Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker(
+      *other);
+}
+
+//  reads the data member RayCasting::QRay3D
+//      Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker::m_ray
+extern "C" Q_DECL_EXPORT
+Qt3DRender::RayCasting::QRay3D *ritual_get_10Qt3DRender6Render12PickingUtils24HierarchicalEntityPicker5m_ray(
+    Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker *self) {
+  return &self->m_ray;
+}
+
+//  writes the data member RayCasting::QRay3D
+//      Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker::m_ray
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12PickingUtils24HierarchicalEntityPicker5m_ray(
+    Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker *self,
+    const Qt3DRender::RayCasting::QRay3D *value) {
+  self->m_ray = *value;
+}
+
+//  reads the data member bool Qt3DRender::Render::PickingUtils::Hierarchical
+//      EntityPicker::m_objectPickersRequired
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render12PickingUtils24HierarchicalEntityPicker23m_objectPickersRequired(
+    Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker *self) {
+  return self->m_objectPickersRequired;
+}
+
+//  writes the data member bool Qt3DRender::Render::PickingUtils::Hierarchica
+//      lEntityPicker::m_objectPickersRequired
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12PickingUtils24HierarchicalEntityPicker23m_objectPickersRequired(
+    Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker *self,
+    bool value) {
+  self->m_objectPickersRequired = value;
+}
+
+//  reads the data member Qt3DCore::QNodeIdVector Qt3DRender::Render::Picking
+//      Utils::HierarchicalEntityPicker::m_layerFilterIds
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_10Qt3DRender6Render12PickingUtils24HierarchicalEntityPicker16m_layerFilterIds(
+    Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker *self) {
+  return &self->m_layerFilterIds;
+}
+
+//  writes the data member Qt3DCore::QNodeIdVector Qt3DRender::Render::Pickin
+//      gUtils::HierarchicalEntityPicker::m_layerFilterIds
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12PickingUtils24HierarchicalEntityPicker16m_layerFilterIds(
+    Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_layerFilterIds = *value;
+}
+
+//  reads the data member Qt3DCore::QNodeIdVector
+//      Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker::m_layerId
+//      s
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_10Qt3DRender6Render12PickingUtils24HierarchicalEntityPicker10m_layerIds(
+    Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker *self) {
+  return &self->m_layerIds;
+}
+
+//  writes the data member Qt3DCore::QNodeIdVector
+//      Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker::m_layerId
+//      s
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12PickingUtils24HierarchicalEntityPicker10m_layerIds(
+    Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_layerIds = *value;
+}
+
+//  reads the data member QAbstractRayCaster::FilterMode Qt3DRender::Render::
+//      PickingUtils::HierarchicalEntityPicker::m_layerFilterMode
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QAbstractRayCaster::FilterMode ritual_get_10Qt3DRender6Render12PickingUtils24HierarchicalEntityPicker17m_layerFilterMode(
+    Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker *self) {
+  return self->m_layerFilterMode;
+}
+
+//  writes the data member QAbstractRayCaster::FilterMode Qt3DRender::Render:
+//      :PickingUtils::HierarchicalEntityPicker::m_layerFilterMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12PickingUtils24HierarchicalEntityPicker17m_layerFilterMode(
+    Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker *self,
+    Qt3DRender::QAbstractRayCaster::FilterMode value) {
+  self->m_layerFilterMode = value;
+}

@@ -15,7 +15,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 from . import QSizePolicy
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -1110,3 +1110,16 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
     )
     from . import QGraphicsLayoutItemPrivate
     return QGraphicsLayoutItemPrivate._cuteAt(address)
+
+
+#  Qt's 'QList<QGraphicsLayoutItem *>': the list of QGraphicsLayoutItem,
+#  which 'QList[QGraphicsLayoutItem]' gives. It is made here, so that there
+#  is one as soon as there can be a QGraphicsLayoutItem.
+QList.createKind(
+    QGraphicsLayoutItem, 'address',
+    make='ritual_list_make_QGraphicsLayoutItem_ptr',
+    add='ritual_list_add_QGraphicsLayoutItem_ptr',
+    size='ritual_list_size_QGraphicsLayoutItem_ptr',
+    at='ritual_list_at_QGraphicsLayoutItem_ptr',
+    drop='ritual_list_drop_QGraphicsLayoutItem_ptr',
+)

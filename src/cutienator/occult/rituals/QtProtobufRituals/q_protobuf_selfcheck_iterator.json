@@ -53,6 +53,22 @@
     "ritual_ZmiRK26QProtobufSelfcheckIteratorS1_": [
       "long long", "address", "address"
     ],
-    "ritual_ZN26QProtobufSelfcheckIteratorD1Ev": ["nothing", "address"]
+    "ritual_ZN26QProtobufSelfcheckIteratorD1Ev": ["nothing", "address"],
+    "ritual_get_26QProtobufSelfcheckIterator16m_containerBegin": [
+      "address", "address"
+    ],
+    "ritual_set_26QProtobufSelfcheckIterator16m_containerBegin": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QProtobufSelfcheckIterator14m_containerEnd": [
+      "address", "address"
+    ],
+    "ritual_set_26QProtobufSelfcheckIterator14m_containerEnd": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QProtobufSelfcheckIterator4m_it": ["address", "address"],
+    "ritual_set_26QProtobufSelfcheckIterator4m_it": [
+      "nothing", "address", "address"
+    ]
   }
 }

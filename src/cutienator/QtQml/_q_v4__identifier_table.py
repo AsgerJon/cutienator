@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,13 +49,21 @@ class IdentifierTable(CuteMixin, metaclass=MetaCute):
   'insertSymbol', 'asPropertyKey', 'asPropertyKeyImpl', 'resolveId',
   'stringForId', 'symbolForId', 'markObjects', 'sweep', 'addIdentifierHash',
   'removeIdentifierHash', 'resolveStringEntry'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'. The data members of Qt's QV4::IdentifierTable
+  that Python can read are attributes, 4 in all: 'engine', 'alloc', 'size',
+  'numBits'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QV4::IdentifierTable::~IdentifierTable()': the destructor: Python
     removes its C++ QV4::IdentifierTable by it, and has no other use for it.
+  - Qt's 'reads the data member Heap::StringOrSymbol **
+    QV4::IdentifierTable::entriesByHash': gives a type Python has no way to
+    take yet.
+  - Qt's 'reads the data member Heap::StringOrSymbol **
+    QV4::IdentifierTable::entriesById': gives a type Python has no way to
+    take yet.
 
   What to expect
   --------------
@@ -108,12 +119,55 @@ class IdentifierTable(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::IdentifierTable, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  engine = Field()
+  alloc = Field()
+  size = Field()
+  numBits = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @engine.GET
+  def _getEngine(self) -> Optional[QV4.ExecutionEngine]:
+    """
+    Reads Qt's data member 'QV4::ExecutionEngine *
+    QV4::IdentifierTable::engine'.
+    """
+    #  reads the data member ExecutionEngine * QV4::IdentifierTable::engine
+    address = self.uglySide.call('ritual_get_3QV415IdentifierTable6engine')
+    return QV4.ExecutionEngine._cuteAt(address)
+
+  @alloc.GET
+  def _getAlloc(self) -> int:
+    """
+    Reads Qt's data member 'uint QV4::IdentifierTable::alloc'.
+    """
+    #  reads the data member uint QV4::IdentifierTable::alloc
+    return self.uglySide.call('ritual_get_3QV415IdentifierTable5alloc')
+
+  @size.GET
+  def _getSize(self) -> int:
+    """
+    Reads Qt's data member 'uint QV4::IdentifierTable::size'.
+    """
+    #  reads the data member uint QV4::IdentifierTable::size
+    return self.uglySide.call('ritual_get_3QV415IdentifierTable4size')
+
+  @numBits.GET
+  def _getNumBits(self) -> int:
+    """
+    Reads Qt's data member 'int QV4::IdentifierTable::numBits'.
+    """
+    #  reads the data member int QV4::IdentifierTable::numBits
+    return self.uglySide.call('ritual_get_3QV415IdentifierTable7numBits')
 
   @overload(WAIT['QV4.PropertyKey'])
   def resolveId(
@@ -212,6 +266,53 @@ class IdentifierTable(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @engine.SET
+  def _setEngine(self, value: QV4.ExecutionEngine) -> None:
+    """
+    Writes Qt's data member 'QV4::ExecutionEngine *
+    QV4::IdentifierTable::engine'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.ExecutionEngine, NoneType)):
+      raise TypeException('engine', value, QV4.ExecutionEngine, NoneType)
+    #  writes the data member ExecutionEngine * QV4::IdentifierTable::engine
+    self.uglySide.call(
+        'ritual_set_3QV415IdentifierTable6engine', self._addressOf(value),
+    )
+
+  @alloc.SET
+  def _setAlloc(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QV4::IdentifierTable::alloc'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('alloc', value, int)
+    #  writes the data member uint QV4::IdentifierTable::alloc
+    self.uglySide.call('ritual_set_3QV415IdentifierTable5alloc', value)
+
+  @size.SET
+  def _setSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QV4::IdentifierTable::size'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('size', value, int)
+    #  writes the data member uint QV4::IdentifierTable::size
+    self.uglySide.call('ritual_set_3QV415IdentifierTable4size', value)
+
+  @numBits.SET
+  def _setNumBits(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QV4::IdentifierTable::numBits'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('numBits', value, int)
+    #  writes the data member int QV4::IdentifierTable::numBits
+    self.uglySide.call('ritual_set_3QV415IdentifierTable7numBits', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -219,6 +320,18 @@ class IdentifierTable(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> IdentifierTable:
+    """
+    Gives a new QV4::IdentifierTable made by Qt's copy constructor: a C++
+    QV4::IdentifierTable of its own, which Python owns, holding what this one
+    holds.
+    """
+    return IdentifierTable(self)
+
+  def __deepcopy__(self, memo: dict) -> IdentifierTable:
+    """As '__copy__': C++ copies a QV4::IdentifierTable whole."""
+    return IdentifierTable(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -256,6 +369,29 @@ class IdentifierTable(CuteMixin, metaclass=MetaCute):
     self._noteCreation(IdentifierTable, lambda: Rituals.call(
         'ritual_ZN3QV415IdentifierTableC1EPNS_15ExecutionEngineEi',
         self._addressOf(engine), numBits,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: IdentifierTable) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::IdentifierTable::IdentifierTable(const QV4::IdentifierTable
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-identifiertable.html#IdentifierTable
+
+    Parameters
+    ----------
+
+    other : IdentifierTable
+      Passed on as a value: Qt reads the C++ QV4::IdentifierTable, which
+      stays Python's own.
+    """
+    #  QV4::IdentifierTable::IdentifierTable(const QV4::IdentifierTable
+    #      &other)
+    self._noteCreation(IdentifierTable, lambda: Rituals.call(
+        'ritual_ZN3QV415IdentifierTableC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

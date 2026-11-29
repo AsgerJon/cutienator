@@ -58,8 +58,9 @@ class QIOQnxSource(QIODevice):
     'QIOQnxSourcePrivate', which has no cute class yet.
   - Qt's 'QIOQnxSource::~QIOQnxSource()': the destructor: Python never
     removes a C++ QIOQnxSource.
-  - Qt's 'qint64 QIOQnxSource::readData(char *a0, qint64 a1)': names 'char',
-    which has no cute class yet.
+  - Qt's 'qint64 QIOQnxSource::readData(char *a0, qint64 a1)': takes the
+    address of numbers Qt writes, 'char', and Python cannot know how many Qt
+    writes there.
 
   What has no ritual
   ------------------
@@ -397,9 +398,8 @@ class QIOQnxSource(QIODevice):
         socketState.value,
     )
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def writeData(self, data: Optional[str], size: int) -> int:
+  @overload(bytes)
+  def writeData(self, data: bytes) -> int:
     """
     Calls Qt's 'qint64 QIOQnxSource::writeData(const char *a0, qint64 a1)'.
 
@@ -408,15 +408,13 @@ class QIOQnxSource(QIODevice):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    size : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  qint64 QIOQnxSource::writeData(const char *a0, qint64 a1)
     return self.uglySide.call(
-        'ritual_ZN12QIOQnxSource9writeDataEPKcx', self._bytesOf(data), size,
+        'ritual_ZN12QIOQnxSource9writeDataEPKcx', data, len(data),
     )
 
   @overload(QIODeviceBase.OpenMode)

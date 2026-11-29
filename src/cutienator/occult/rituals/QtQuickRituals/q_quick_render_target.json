@@ -72,6 +72,8 @@
       "bool", "address", "address"
     ],
     "ritual_ZeqRK18QQuickRenderTargetS1_": ["bool", "address", "address"],
-    "ritual_ZneRK18QQuickRenderTargetS1_": ["bool", "address", "address"]
+    "ritual_ZneRK18QQuickRenderTargetS1_": ["bool", "address", "address"],
+    "ritual_get_18QQuickRenderTarget1d": ["address", "address"],
+    "ritual_set_18QQuickRenderTarget1d": ["nothing", "address", "address"]
   }
 }

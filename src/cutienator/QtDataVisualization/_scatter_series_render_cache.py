@@ -15,8 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..QtCore import QList
 from . import SeriesRenderCache
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -60,7 +63,13 @@ class ScatterSeriesRenderCache(SeriesRenderCache):
   'oldArraySize', 'setOldArraySize', 'oldMeshFileName', 'setOldMeshFileName',
   'setBufferObject', 'bufferObject', 'setBufferPoints', 'bufferPoints',
   'setVisibilityChanged', 'visibilityChanged'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's ScatterSeriesRenderCache that Python can read are
+  attributes, 11 in all: 'm_renderArray', 'm_itemSize',
+  'm_selectionIndexOffset', 'm_staticBufferDirty', 'm_oldRenderArraySize',
+  'm_oldMeshFileName', 'm_scatterBufferObj', 'm_scatterBufferPoints',
+  'm_updateIndices', 'm_bufferIndices', 'm_visibilityChanged'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,7 +87,7 @@ class ScatterSeriesRenderCache(SeriesRenderCache):
   What has no ritual
   ------------------
 
-  1 of the 23 functions Qt declares: 1 leans on 'SeriesRenderCache.
+  2 of the 24 functions Qt declares: 2 leans on 'SeriesRenderCache.
 
   What to expect
   --------------
@@ -124,12 +133,172 @@ class ScatterSeriesRenderCache(SeriesRenderCache):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ScatterSeriesRenderCache, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_renderArray = Field()
+  m_itemSize = Field()
+  m_selectionIndexOffset = Field()
+  m_staticBufferDirty = Field()
+  m_oldRenderArraySize = Field()
+  m_oldMeshFileName = Field()
+  m_scatterBufferObj = Field()
+  m_scatterBufferPoints = Field()
+  m_updateIndices = Field()
+  m_bufferIndices = Field()
+  m_visibilityChanged = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_renderArray.GET
+  def _getM_renderArray(self) -> QList[ScatterRenderItem]:
+    """
+    Reads Qt's data member 'ScatterRenderItemArray
+    ScatterSeriesRenderCache::m_renderArray' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    ScatterSeriesRenderCache. It keeps this object alive while it is held.
+    """
+    #  reads the data member ScatterRenderItemArray
+    #      ScatterSeriesRenderCache::m_renderArray
+    address = self.uglySide.call(
+        'ritual_get_24ScatterSeriesRenderCache13m_renderArray',
+    )
+    from . import ScatterRenderItem
+    return QList[ScatterRenderItem]._cuteInside(address, self)
+
+  @m_itemSize.GET
+  def _getM_itemSize(self) -> float:
+    """
+    Reads Qt's data member 'float ScatterSeriesRenderCache::m_itemSize'.
+    """
+    #  reads the data member float ScatterSeriesRenderCache::m_itemSize
+    return self.uglySide.call(
+        'ritual_get_24ScatterSeriesRenderCache10m_itemSize',
+    )
+
+  @m_selectionIndexOffset.GET
+  def _getM_selectionIndexOffset(self) -> int:
+    """
+    Reads Qt's data member 'int
+    ScatterSeriesRenderCache::m_selectionIndexOffset'.
+    """
+    #  reads the data member int
+    #      ScatterSeriesRenderCache::m_selectionIndexOffset
+    return self.uglySide.call(
+        'ritual_get_24ScatterSeriesRenderCache22m_selectionIndexOffset',
+    )
+
+  @m_staticBufferDirty.GET
+  def _getM_staticBufferDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    ScatterSeriesRenderCache::m_staticBufferDirty'.
+    """
+    #  reads the data member bool
+    #      ScatterSeriesRenderCache::m_staticBufferDirty
+    return self.uglySide.call(
+        'ritual_get_24ScatterSeriesRenderCache19m_staticBufferDirty',
+    )
+
+  @m_oldRenderArraySize.GET
+  def _getM_oldRenderArraySize(self) -> int:
+    """
+    Reads Qt's data member 'int
+    ScatterSeriesRenderCache::m_oldRenderArraySize'.
+    """
+    #  reads the data member int
+    #      ScatterSeriesRenderCache::m_oldRenderArraySize
+    return self.uglySide.call(
+        'ritual_get_24ScatterSeriesRenderCache20m_oldRenderArraySize',
+    )
+
+  @m_oldMeshFileName.GET
+  def _getM_oldMeshFileName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    ScatterSeriesRenderCache::m_oldMeshFileName'.
+    """
+    #  reads the data member QString
+    #      ScatterSeriesRenderCache::m_oldMeshFileName
+    return self.uglySide.call(
+        'ritual_get_24ScatterSeriesRenderCache17m_oldMeshFileName',
+    )
+
+  @m_scatterBufferObj.GET
+  def _getM_scatterBufferObj(self) -> Optional[ScatterObjectBufferHelper]:
+    """
+    Reads Qt's data member 'ScatterObjectBufferHelper *
+    ScatterSeriesRenderCache::m_scatterBufferObj'.
+    """
+    #  reads the data member ScatterObjectBufferHelper *
+    #      ScatterSeriesRenderCache::m_scatterBufferObj
+    address = self.uglySide.call(
+        'ritual_get_24ScatterSeriesRenderCache18m_scatterBufferObj',
+    )
+    from . import ScatterObjectBufferHelper
+    return ScatterObjectBufferHelper._cuteAt(address)
+
+  @m_scatterBufferPoints.GET
+  def _getM_scatterBufferPoints(self) -> Optional[ScatterPointBufferHelper]:
+    """
+    Reads Qt's data member 'ScatterPointBufferHelper *
+    ScatterSeriesRenderCache::m_scatterBufferPoints'.
+    """
+    #  reads the data member ScatterPointBufferHelper *
+    #      ScatterSeriesRenderCache::m_scatterBufferPoints
+    address = self.uglySide.call(
+        'ritual_get_24ScatterSeriesRenderCache21m_scatterBufferPoints',
+    )
+    from . import ScatterPointBufferHelper
+    return ScatterPointBufferHelper._cuteAt(address)
+
+  @m_updateIndices.GET
+  def _getM_updateIndices(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int>
+    ScatterSeriesRenderCache::m_updateIndices' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    ScatterSeriesRenderCache. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<int>
+    #      ScatterSeriesRenderCache::m_updateIndices
+    address = self.uglySide.call(
+        'ritual_get_24ScatterSeriesRenderCache15m_updateIndices',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @m_bufferIndices.GET
+  def _getM_bufferIndices(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int>
+    ScatterSeriesRenderCache::m_bufferIndices' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    ScatterSeriesRenderCache. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<int>
+    #      ScatterSeriesRenderCache::m_bufferIndices
+    address = self.uglySide.call(
+        'ritual_get_24ScatterSeriesRenderCache15m_bufferIndices',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @m_visibilityChanged.GET
+  def _getM_visibilityChanged(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    ScatterSeriesRenderCache::m_visibilityChanged'.
+    """
+    #  reads the data member bool
+    #      ScatterSeriesRenderCache::m_visibilityChanged
+    return self.uglySide.call(
+        'ritual_get_24ScatterSeriesRenderCache19m_visibilityChanged',
+    )
 
   def series(self) -> Optional[QScatter3DSeries]:
     """
@@ -280,6 +449,189 @@ class ScatterSeriesRenderCache(SeriesRenderCache):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_renderArray.SET
+  def _setM_renderArray(self, value: QList[ScatterRenderItem]) -> None:
+    """
+    Writes Qt's data member 'ScatterRenderItemArray
+    ScatterSeriesRenderCache::m_renderArray'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import ScatterRenderItem
+    if isinstance(value, (list, tuple)):
+      value = QList[ScatterRenderItem](value)
+    if not isinstance(value, QList[ScatterRenderItem]):
+      raise TypeException('m_renderArray', value, QList[ScatterRenderItem])
+    #  writes the data member ScatterRenderItemArray
+    #      ScatterSeriesRenderCache::m_renderArray
+    self.uglySide.call(
+        'ritual_set_24ScatterSeriesRenderCache13m_renderArray',
+        self._valueOf(value),
+    )
+
+  @m_itemSize.SET
+  def _setM_itemSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float ScatterSeriesRenderCache::m_itemSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_itemSize', value, int, float)
+    #  writes the data member float ScatterSeriesRenderCache::m_itemSize
+    self.uglySide.call(
+        'ritual_set_24ScatterSeriesRenderCache10m_itemSize', value,
+    )
+
+  @m_selectionIndexOffset.SET
+  def _setM_selectionIndexOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    ScatterSeriesRenderCache::m_selectionIndexOffset'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_selectionIndexOffset', value, int)
+    #  writes the data member int
+    #      ScatterSeriesRenderCache::m_selectionIndexOffset
+    self.uglySide.call(
+        'ritual_set_24ScatterSeriesRenderCache22m_selectionIndexOffset',
+        value,
+    )
+
+  @m_staticBufferDirty.SET
+  def _setM_staticBufferDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    ScatterSeriesRenderCache::m_staticBufferDirty'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_staticBufferDirty', value, bool)
+    #  writes the data member bool
+    #      ScatterSeriesRenderCache::m_staticBufferDirty
+    self.uglySide.call(
+        'ritual_set_24ScatterSeriesRenderCache19m_staticBufferDirty', value,
+    )
+
+  @m_oldRenderArraySize.SET
+  def _setM_oldRenderArraySize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    ScatterSeriesRenderCache::m_oldRenderArraySize'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_oldRenderArraySize', value, int)
+    #  writes the data member int
+    #      ScatterSeriesRenderCache::m_oldRenderArraySize
+    self.uglySide.call(
+        'ritual_set_24ScatterSeriesRenderCache20m_oldRenderArraySize', value,
+    )
+
+  @m_oldMeshFileName.SET
+  def _setM_oldMeshFileName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    ScatterSeriesRenderCache::m_oldMeshFileName'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_oldMeshFileName', value, str)
+    #  writes the data member QString
+    #      ScatterSeriesRenderCache::m_oldMeshFileName
+    self.uglySide.call(
+        'ritual_set_24ScatterSeriesRenderCache17m_oldMeshFileName', value,
+    )
+
+  @m_scatterBufferObj.SET
+  def _setM_scatterBufferObj(self, value: ScatterObjectBufferHelper) -> None:
+    """
+    Writes Qt's data member 'ScatterObjectBufferHelper *
+    ScatterSeriesRenderCache::m_scatterBufferObj'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import ScatterObjectBufferHelper
+    if not isinstance(value, (ScatterObjectBufferHelper, NoneType)):
+      raise TypeException(
+          'm_scatterBufferObj', value, ScatterObjectBufferHelper, NoneType)
+    #  writes the data member ScatterObjectBufferHelper *
+    #      ScatterSeriesRenderCache::m_scatterBufferObj
+    self.uglySide.call(
+        'ritual_set_24ScatterSeriesRenderCache18m_scatterBufferObj',
+        self._addressOf(value),
+    )
+
+  @m_scatterBufferPoints.SET
+  def _setM_scatterBufferPoints(
+      self,
+      value: ScatterPointBufferHelper,
+  ) -> None:
+    """
+    Writes Qt's data member 'ScatterPointBufferHelper *
+    ScatterSeriesRenderCache::m_scatterBufferPoints'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import ScatterPointBufferHelper
+    if not isinstance(value, (ScatterPointBufferHelper, NoneType)):
+      raise TypeException(
+          'm_scatterBufferPoints', value, ScatterPointBufferHelper, NoneType)
+    #  writes the data member ScatterPointBufferHelper *
+    #      ScatterSeriesRenderCache::m_scatterBufferPoints
+    self.uglySide.call(
+        'ritual_set_24ScatterSeriesRenderCache21m_scatterBufferPoints',
+        self._addressOf(value),
+    )
+
+  @m_updateIndices.SET
+  def _setM_updateIndices(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int>
+    ScatterSeriesRenderCache::m_updateIndices'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('m_updateIndices', value, QList[int])
+    #  writes the data member QList<int>
+    #      ScatterSeriesRenderCache::m_updateIndices
+    self.uglySide.call(
+        'ritual_set_24ScatterSeriesRenderCache15m_updateIndices',
+        self._valueOf(value),
+    )
+
+  @m_bufferIndices.SET
+  def _setM_bufferIndices(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int>
+    ScatterSeriesRenderCache::m_bufferIndices'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('m_bufferIndices', value, QList[int])
+    #  writes the data member QList<int>
+    #      ScatterSeriesRenderCache::m_bufferIndices
+    self.uglySide.call(
+        'ritual_set_24ScatterSeriesRenderCache15m_bufferIndices',
+        self._valueOf(value),
+    )
+
+  @m_visibilityChanged.SET
+  def _setM_visibilityChanged(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    ScatterSeriesRenderCache::m_visibilityChanged'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_visibilityChanged', value, bool)
+    #  writes the data member bool
+    #      ScatterSeriesRenderCache::m_visibilityChanged
+    self.uglySide.call(
+        'ritual_set_24ScatterSeriesRenderCache19m_visibilityChanged', value,
+    )
 
   @overload(float)
   def setItemSize(self, size: float) -> None:
@@ -477,16 +829,25 @@ class ScatterSeriesRenderCache(SeriesRenderCache):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's
-    'ScatterSeriesRenderCache::ScatterSeriesRenderCache(QAbstract3DSeries
-    *series, Abstract3DRenderer *renderer)': leans on
-    'SeriesRenderCache::populate(bool)', which Qt's source does not mark for
-    use from outside Qt and has no code for that could be taken.
+    - Qt's
+      'ScatterSeriesRenderCache::ScatterSeriesRenderCache(QAbstract3DSeries
+      *series, Abstract3DRenderer *renderer)': leans on
+      'SeriesRenderCache::populate(bool)', which Qt's source does not mark
+      for use from outside Qt and has no code for that could be taken.
+    - Qt's 'ScatterSeriesRenderCache::ScatterSeriesRenderCache(const
+      ScatterSeriesRenderCache &other)': leans on
+      'SeriesRenderCache::populate(bool)', which Qt's source does not mark
+      for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'ScatterSeriesRenderCache.__init__' has no cute function yet. Qt's "
         "'ScatterSeriesRenderCache::ScatterSeriesRenderCache(QAbstract3DSeri"
         "es *series, Abstract3DRenderer *renderer)': leans on "
+        "'SeriesRenderCache::populate(bool)', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken. Qt's "
+        "'ScatterSeriesRenderCache::ScatterSeriesRenderCache(const "
+        "ScatterSeriesRenderCache &other)': leans on "
         "'SeriesRenderCache::populate(bool)', which Qt's source does not "
         "mark for use from outside Qt and has no code for that could be "
         "taken.")

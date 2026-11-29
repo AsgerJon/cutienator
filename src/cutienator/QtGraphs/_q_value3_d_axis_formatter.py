@@ -14,10 +14,10 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject, QStringList
+from ..QtCore import QList, QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QLocale, QMetaObject
   from . import QValue3DAxis
@@ -47,12 +47,14 @@ class QValue3DAxisFormatter(QObject):
   -----------
 
   Every function of Qt's QValue3DAxisFormatter that has a ritual and that
-  Python can call so far, 21 names in all: 'metaObject', 'tr', 'd_func',
+  Python can call so far, 27 names in all: 'metaObject', 'tr', 'd_func',
   'markDirtyNoLabelChange', 'setAllowNegatives', 'allowNegatives',
   'setAllowZero', 'allowZero', 'setAxis', 'createNewInstance', 'recalculate',
   'stringForValue', 'positionAt', 'valueAt', 'populateCopy', 'markDirty',
-  'axis', 'labelStrings', 'setLabelStrings', 'setLocale', 'locale'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  'axis', 'gridPositions', 'setGridPoitions', 'subGridPositions',
+  'setSubGridPositions', 'labelPositions', 'setlabelPositions',
+  'labelStrings', 'setLabelStrings', 'setLocale', 'locale'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,18 +68,6 @@ class QValue3DAxisFormatter(QObject):
     *QValue3DAxisFormatter::d_func()' takes.
   - Qt's 'QValue3DAxisFormatter::~QValue3DAxisFormatter()': the destructor:
     Python never removes a C++ QValue3DAxisFormatter.
-  - Qt's 'const QList<float> &QValue3DAxisFormatter::gridPositions() const':
-    gives 'QList<float>', which has no cute class yet.
-  - Qt's 'void QValue3DAxisFormatter::setGridPoitions(QList<float>
-    gridPositions)': takes a type Python has no way to hand over yet.
-  - Qt's 'const QList<float> &QValue3DAxisFormatter::subGridPositions()
-    const': gives 'QList<float>', which has no cute class yet.
-  - Qt's 'void QValue3DAxisFormatter::setSubGridPositions(QList<float>
-    subGridPositions)': takes a type Python has no way to hand over yet.
-  - Qt's 'const QList<float> &QValue3DAxisFormatter::labelPositions() const':
-    gives 'QList<float>', which has no cute class yet.
-  - Qt's 'void QValue3DAxisFormatter::setlabelPositions(QList<float>
-    labelPositions)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -98,10 +88,6 @@ class QValue3DAxisFormatter(QObject):
   - Qt tells when it has removed the C++ QValue3DAxisFormatter. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QValue3DAxisFormatter that has no cute function yet,
-    'gridPositions', 'labelPositions', 'setGridPoitions',
-    'setSubGridPositions', 'setlabelPositions', 'subGridPositions', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -354,6 +340,66 @@ class QValue3DAxisFormatter(QObject):
     from . import QValue3DAxis
     return QValue3DAxis._cuteAt(address)
 
+  def gridPositions(self) -> QList['float']:
+    """
+    Calls Qt's 'const QList<float> &QValue3DAxisFormatter::gridPositions()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvalue3daxisformatter.html#gridPositions
+
+    Returns
+    -------
+
+    QList['float']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  const QList<float> &QValue3DAxisFormatter::gridPositions() const
+    address = self.uglySide.call(
+        'ritual_ZNKR21QValue3DAxisFormatter13gridPositionsEv',
+    )
+    return QList['float']._cuteOwning(address)
+
+  def subGridPositions(self) -> QList['float']:
+    """
+    Calls Qt's 'const QList<float> &QValue3DAxisFormatter::subGridPositions()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvalue3daxisformatter.html#subGridPositions
+
+    Returns
+    -------
+
+    QList['float']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  const QList<float> &QValue3DAxisFormatter::subGridPositions() const
+    address = self.uglySide.call(
+        'ritual_ZNKR21QValue3DAxisFormatter16subGridPositionsEv',
+    )
+    return QList['float']._cuteOwning(address)
+
+  def labelPositions(self) -> QList['float']:
+    """
+    Calls Qt's 'const QList<float> &QValue3DAxisFormatter::labelPositions()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvalue3daxisformatter.html#labelPositions
+
+    Returns
+    -------
+
+    QList['float']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  const QList<float> &QValue3DAxisFormatter::labelPositions() const
+    address = self.uglySide.call(
+        'ritual_ZNKR21QValue3DAxisFormatter14labelPositionsEv',
+    )
+    return QList['float']._cuteOwning(address)
+
   def labelStrings(self) -> QStringList:
     """
     Calls Qt's 'const QStringList &QValue3DAxisFormatter::labelStrings()
@@ -454,6 +500,54 @@ class QValue3DAxisFormatter(QObject):
     self.uglySide.call(
         'ritual_ZN21QValue3DAxisFormatter7setAxisEP12QValue3DAxis',
         self._addressOf(axis),
+    )
+
+  @overload(QList['float'])
+  def setGridPoitions(self, gridPositions: QList['float']) -> None:
+    """
+    Calls Qt's 'void QValue3DAxisFormatter::setGridPoitions(QList<float>
+    gridPositions)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvalue3daxisformatter.html#setGridPoitions
+
+    Parameters
+    ----------
+
+    gridPositions : QList['float']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QValue3DAxisFormatter::setGridPoitions(QList<float>
+    #      gridPositions)
+    self.uglySide.call(
+        'ritual_ZN21QValue3DAxisFormatter15setGridPoitionsE5QListIfE',
+        self._valueOf(gridPositions),
+    )
+
+  @overload(QList['float'])
+  def setSubGridPositions(self, subGridPositions: QList['float']) -> None:
+    """
+    Calls Qt's 'void QValue3DAxisFormatter::setSubGridPositions(QList<float>
+    subGridPositions)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvalue3daxisformatter.html#setSubGridPositions
+
+    Parameters
+    ----------
+
+    subGridPositions : QList['float']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QValue3DAxisFormatter::setSubGridPositions(QList<float>
+    #      subGridPositions)
+    self.uglySide.call(
+        'ritual_ZN21QValue3DAxisFormatter19setSubGridPositionsE5QListIfE',
+        self._valueOf(subGridPositions),
     )
 
   @overload(QStringList)
@@ -712,72 +806,26 @@ class QValue3DAxisFormatter(QObject):
         'ritual_ZN21QValue3DAxisFormatter9markDirtyEb', labelsChange,
     )
 
-  @staticmethod
-  def gridPositions(*__, **_) -> Never:
+  @overload(QList['float'])
+  def setlabelPositions(self, labelPositions: QList['float']) -> None:
     """
-    Qt's 'const QList<float> &QValue3DAxisFormatter::gridPositions() const':
-    gives 'QList<float>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QValue3DAxisFormatter.gridPositions' has no cute function yet. "
-        "Qt's 'const QList<float> &QValue3DAxisFormatter::gridPositions() "
-        "const': gives 'QList<float>', which has no cute class yet.")
+    Calls Qt's 'void QValue3DAxisFormatter::setlabelPositions(QList<float>
+    labelPositions)'.
 
-  @staticmethod
-  def labelPositions(*__, **_) -> Never:
-    """
-    Qt's 'const QList<float> &QValue3DAxisFormatter::labelPositions() const':
-    gives 'QList<float>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QValue3DAxisFormatter.labelPositions' has no cute function yet. "
-        "Qt's 'const QList<float> &QValue3DAxisFormatter::labelPositions() "
-        "const': gives 'QList<float>', which has no cute class yet.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvalue3daxisformatter.html#setlabelPositions
 
-  @staticmethod
-  def setGridPoitions(*__, **_) -> Never:
-    """
-    Qt's 'void QValue3DAxisFormatter::setGridPoitions(QList<float>
-    gridPositions)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QValue3DAxisFormatter.setGridPoitions' has no cute function yet. "
-        "Qt's 'void QValue3DAxisFormatter::setGridPoitions(QList<float> "
-        "gridPositions)': takes a type Python has no way to hand over yet.")
+    Parameters
+    ----------
 
-  @staticmethod
-  def setSubGridPositions(*__, **_) -> Never:
+    labelPositions : QList['float']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
     """
-    Qt's 'void QValue3DAxisFormatter::setSubGridPositions(QList<float>
-    subGridPositions)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QValue3DAxisFormatter.setSubGridPositions' has no cute function "
-        "yet. Qt's 'void "
-        "QValue3DAxisFormatter::setSubGridPositions(QList<float> "
-        "subGridPositions)': takes a type Python has no way to hand over "
-        "yet.")
-
-  @staticmethod
-  def setlabelPositions(*__, **_) -> Never:
-    """
-    Qt's 'void QValue3DAxisFormatter::setlabelPositions(QList<float>
-    labelPositions)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QValue3DAxisFormatter.setlabelPositions' has no cute function "
-        "yet. Qt's 'void "
-        "QValue3DAxisFormatter::setlabelPositions(QList<float> "
-        "labelPositions)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def subGridPositions(*__, **_) -> Never:
-    """
-    Qt's 'const QList<float> &QValue3DAxisFormatter::subGridPositions()
-    const': gives 'QList<float>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QValue3DAxisFormatter.subGridPositions' has no cute function yet. "
-        "Qt's 'const QList<float> "
-        "&QValue3DAxisFormatter::subGridPositions() const': gives "
-        "'QList<float>', which has no cute class yet.")
+    #  void QValue3DAxisFormatter::setlabelPositions(QList<float>
+    #      labelPositions)
+    self.uglySide.call(
+        'ritual_ZN21QValue3DAxisFormatter17setlabelPositionsE5QListIfE',
+        self._valueOf(labelPositions),
+    )

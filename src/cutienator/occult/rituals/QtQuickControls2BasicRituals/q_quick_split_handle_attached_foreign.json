@@ -11,6 +11,10 @@
     "ritual_ZN32QQuickSplitHandleAttachedForeign24qt_qmlMarker_uncreatableEv": [
       "nothing", "address"
     ],
-    "ritual_ZN32QQuickSplitHandleAttachedForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN32QQuickSplitHandleAttachedForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN32QQuickSplitHandleAttachedForeignC1Ev": ["address"],
+    "ritual_ZN32QQuickSplitHandleAttachedForeignC1ERKS_": [
+      "address", "address"
+    ]
   }
 }

@@ -14,18 +14,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtGui import QRhiTexture
 from . import QSGTexture
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QSize
-  from ..QtGui import QRhi, QRhiResourceUpdateBatch, QRhiTexture
-  from ..QtGui import QTextureFileData
+  from ..QtGui import QRhi, QRhiResourceUpdateBatch, QTextureFileData
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -54,7 +57,10 @@ class QSGCompressedTexture(QSGTexture):
   Python can call so far, 11 names in all: 'metaObject', 'tr', 'textureSize',
   'hasAlphaChannel', 'hasMipmaps', 'comparisonKey', 'rhiTexture',
   'commitTextureOperations', 'textureData', 'formatInfo', 'formatIsOpaque'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QSGCompressedTexture that Python can read are attributes, 5 in all:
+  'm_textureData', 'm_size', 'm_texture', 'm_hasAlpha', 'm_uploaded'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,9 +109,10 @@ class QSGCompressedTexture(QSGTexture):
     What exists
     -----------
 
-    No function of Qt's QSGCompressedTexture::FormatInfo yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QSGCompressedTexture::FormatInfo yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSGCompressedTexture::FormatInfo that Python can read are attributes, 2
+    in all: 'rhiFormat', 'isSRGB'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -151,6 +158,14 @@ class QSGCompressedTexture(QSGTexture):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSGCompressedTexture::FormatInfo, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    rhiFormat = Field()
+    isSRGB = Field()
 
     #  Virtual Variables
 
@@ -158,9 +173,61 @@ class QSGCompressedTexture(QSGTexture):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @rhiFormat.GET
+    def _getRhiFormat(self) -> QRhiTexture.Format:
+      """
+      Reads Qt's data member 'QRhiTexture::Format
+      QSGCompressedTexture::FormatInfo::rhiFormat'.
+      """
+      #  reads the data member QRhiTexture::Format
+      #      QSGCompressedTexture::FormatInfo::rhiFormat
+      return QRhiTexture.Format(self.uglySide.call(
+          'ritual_get_20QSGCompressedTexture10FormatInfo9rhiFormat',
+      ))
+
+    @isSRGB.GET
+    def _getIsSRGB(self) -> bool:
+      """
+      Reads Qt's data member 'bool QSGCompressedTexture::FormatInfo::isSRGB'.
+      """
+      #  reads the data member bool QSGCompressedTexture::FormatInfo::isSRGB
+      return self.uglySide.call(
+          'ritual_get_20QSGCompressedTexture10FormatInfo6isSRGB',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @rhiFormat.SET
+    def _setRhiFormat(self, value: QRhiTexture.Format) -> None:
+      """
+      Writes Qt's data member 'QRhiTexture::Format
+      QSGCompressedTexture::FormatInfo::rhiFormat'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QRhiTexture.Format):
+        raise TypeException('rhiFormat', value, QRhiTexture.Format)
+      #  writes the data member QRhiTexture::Format
+      #      QSGCompressedTexture::FormatInfo::rhiFormat
+      self.uglySide.call(
+          'ritual_set_20QSGCompressedTexture10FormatInfo9rhiFormat',
+          value.value,
+      )
+
+    @isSRGB.SET
+    def _setIsSRGB(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QSGCompressedTexture::FormatInfo::isSRGB'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('isSRGB', value, bool)
+      #  writes the data member bool QSGCompressedTexture::FormatInfo::isSRGB
+      self.uglySide.call(
+          'ritual_set_20QSGCompressedTexture10FormatInfo6isSRGB', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -170,9 +237,63 @@ class QSGCompressedTexture(QSGTexture):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> FormatInfo:
+      """
+      Gives a new QSGCompressedTexture::FormatInfo made by Qt's copy
+      constructor: a C++ QSGCompressedTexture::FormatInfo of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QSGCompressedTexture.FormatInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> FormatInfo:
+      """As '__copy__': C++ copies a QSGCompressedTexture::FormatInfo whole."""
+      return QSGCompressedTexture.FormatInfo(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGCompressedTexture::FormatInfo::FormatInfo()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgcompressedtexture-formatinfo.html#FormatInfo
+      """
+      #  QSGCompressedTexture::FormatInfo::FormatInfo()
+      self._noteCreation(
+          QSGCompressedTexture.FormatInfo, lambda: Rituals.call(
+              'ritual_ZN20QSGCompressedTexture10FormatInfoC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QSGCompressedTexture.FormatInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGCompressedTexture::FormatInfo::FormatInfo(const
+      QSGCompressedTexture::FormatInfo &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgcompressedtexture-formatinfo.html#FormatInfo
+
+      Parameters
+      ----------
+
+      other : QSGCompressedTexture.FormatInfo
+        Passed on as a value: Qt reads the C++
+        QSGCompressedTexture::FormatInfo, which stays Python's own.
+      """
+      #  QSGCompressedTexture::FormatInfo::FormatInfo(const
+      #      QSGCompressedTexture::FormatInfo &other)
+      self._noteCreation(
+          QSGCompressedTexture.FormatInfo, lambda: Rituals.call(
+              'ritual_ZN20QSGCompressedTexture10FormatInfoC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -315,12 +436,83 @@ class QSGCompressedTexture(QSGTexture):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGCompressedTexture, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_textureData = Field()
+  m_size = Field()
+  m_texture = Field()
+  m_hasAlpha = Field()
+  m_uploaded = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_textureData.GET
+  def _getM_textureData(self) -> QTextureFileData:
+    """
+    Reads Qt's data member 'QTextureFileData
+    QSGCompressedTexture::m_textureData' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSGCompressedTexture. It keeps this object alive while it is held.
+    """
+    #  reads the data member QTextureFileData
+    #      QSGCompressedTexture::m_textureData
+    address = self.uglySide.call(
+        'ritual_get_20QSGCompressedTexture13m_textureData',
+    )
+    from ..QtGui import QTextureFileData
+    return QTextureFileData._cuteInside(address, self)
+
+  @m_size.GET
+  def _getM_size(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QSGCompressedTexture::m_size' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSGCompressedTexture. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSize QSGCompressedTexture::m_size
+    address = self.uglySide.call('ritual_get_20QSGCompressedTexture6m_size')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_texture.GET
+  def _getM_texture(self) -> Optional[QRhiTexture]:
+    """
+    Reads Qt's data member 'QRhiTexture * QSGCompressedTexture::m_texture'.
+    """
+    #  reads the data member QRhiTexture * QSGCompressedTexture::m_texture
+    address = self.uglySide.call(
+        'ritual_get_20QSGCompressedTexture9m_texture',
+    )
+    from ..QtGui import QRhiTexture
+    return QRhiTexture._cuteAt(address)
+
+  @m_hasAlpha.GET
+  def _getM_hasAlpha(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGCompressedTexture::m_hasAlpha'.
+    """
+    #  reads the data member bool QSGCompressedTexture::m_hasAlpha
+    return self.uglySide.call(
+        'ritual_get_20QSGCompressedTexture10m_hasAlpha',
+    )
+
+  @m_uploaded.GET
+  def _getM_uploaded(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGCompressedTexture::m_uploaded'.
+    """
+    #  reads the data member bool QSGCompressedTexture::m_uploaded
+    return self.uglySide.call(
+        'ritual_get_20QSGCompressedTexture10m_uploaded',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -449,6 +641,78 @@ class QSGCompressedTexture(QSGTexture):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_textureData.SET
+  def _setM_textureData(self, value: QTextureFileData) -> None:
+    """
+    Writes Qt's data member 'QTextureFileData
+    QSGCompressedTexture::m_textureData'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtGui import QTextureFileData
+    if not isinstance(value, QTextureFileData):
+      raise TypeException('m_textureData', value, QTextureFileData)
+    #  writes the data member QTextureFileData
+    #      QSGCompressedTexture::m_textureData
+    self.uglySide.call(
+        'ritual_set_20QSGCompressedTexture13m_textureData',
+        self._valueOf(value),
+    )
+
+  @m_size.SET
+  def _setM_size(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QSGCompressedTexture::m_size'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_size', value, QSize)
+    #  writes the data member QSize QSGCompressedTexture::m_size
+    self.uglySide.call(
+        'ritual_set_20QSGCompressedTexture6m_size', self._valueOf(value),
+    )
+
+  @m_texture.SET
+  def _setM_texture(self, value: QRhiTexture) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture * QSGCompressedTexture::m_texture'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiTexture
+    if not isinstance(value, (QRhiTexture, NoneType)):
+      raise TypeException('m_texture', value, QRhiTexture, NoneType)
+    #  writes the data member QRhiTexture * QSGCompressedTexture::m_texture
+    self.uglySide.call(
+        'ritual_set_20QSGCompressedTexture9m_texture',
+        self._addressOf(value),
+    )
+
+  @m_hasAlpha.SET
+  def _setM_hasAlpha(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSGCompressedTexture::m_hasAlpha'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasAlpha', value, bool)
+    #  writes the data member bool QSGCompressedTexture::m_hasAlpha
+    self.uglySide.call(
+        'ritual_set_20QSGCompressedTexture10m_hasAlpha', value,
+    )
+
+  @m_uploaded.SET
+  def _setM_uploaded(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSGCompressedTexture::m_uploaded'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_uploaded', value, bool)
+    #  writes the data member bool QSGCompressedTexture::m_uploaded
+    self.uglySide.call(
+        'ritual_set_20QSGCompressedTexture10m_uploaded', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

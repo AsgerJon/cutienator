@@ -106,3 +106,75 @@ void ritual_drop_QDBusXmlParser__QSharedDataPointer_QDBusIntrospection_Object(
 }
 
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_DBUS)
+#include <QtCore/qstring.h>
+#include <QtDBus/6.12.0/QtDBus/private/qdbusintrospection_p.h>
+
+//  reads the data member QString QDBusXmlParser::m_service
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QDBusXmlParser9m_service(QDBusXmlParser *self) {
+  return new QString(self->m_service);
+}
+
+//  writes the data member QString QDBusXmlParser::m_service
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QDBusXmlParser9m_service(
+    QDBusXmlParser *self,
+    const QString *value) {
+  self->m_service = *value;
+}
+
+//  reads the data member QString QDBusXmlParser::m_path
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QDBusXmlParser6m_path(QDBusXmlParser *self) {
+  return new QString(self->m_path);
+}
+
+//  writes the data member QString QDBusXmlParser::m_path
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QDBusXmlParser6m_path(
+    QDBusXmlParser *self,
+    const QString *value) {
+  self->m_path = *value;
+}
+
+//  reads the data member QDBusIntrospection::SourceLocation
+//      QDBusXmlParser::m_currentLocation
+extern "C" Q_DECL_EXPORT
+QDBusIntrospection::SourceLocation *ritual_get_14QDBusXmlParser17m_currentLocation(
+    QDBusXmlParser *self) {
+  return &self->m_currentLocation;
+}
+
+//  writes the data member QDBusIntrospection::SourceLocation
+//      QDBusXmlParser::m_currentLocation
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QDBusXmlParser17m_currentLocation(
+    QDBusXmlParser *self,
+    const QDBusIntrospection::SourceLocation *value) {
+  self->m_currentLocation = *value;
+}
+
+//  reads the data member QDBusIntrospection::DiagnosticsReporter *
+//      QDBusXmlParser::m_reporter
+extern "C" Q_DECL_EXPORT
+QDBusIntrospection::DiagnosticsReporter *ritual_get_14QDBusXmlParser10m_reporter(
+    QDBusXmlParser *self) {
+  return self->m_reporter;
+}
+
+//  writes the data member QDBusIntrospection::DiagnosticsReporter *
+//      QDBusXmlParser::m_reporter
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QDBusXmlParser10m_reporter(
+    QDBusXmlParser *self,
+    QDBusIntrospection::DiagnosticsReporter *value) {
+  self->m_reporter = value;
+}
+
+#endif  // !defined(QT_NO_DBUS)

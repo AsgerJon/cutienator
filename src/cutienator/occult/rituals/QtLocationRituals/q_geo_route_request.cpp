@@ -250,3 +250,45 @@ void ritual_drop_QGeoRouteRequest__QList_QGeoRouteRequest_FeatureType(
     QList<QGeoRouteRequest::FeatureType> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QList<QGeoRouteRequest::FeatureType>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QGeoRouteRequest::FeatureType> *ritual_list_make_QGeoRouteRequest__FeatureType() {
+  return new QList<QGeoRouteRequest::FeatureType>();
+}
+
+//  void QList<QGeoRouteRequest::FeatureType>::append(const
+//      QGeoRouteRequest::FeatureType &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QGeoRouteRequest__FeatureType(
+    QList<QGeoRouteRequest::FeatureType> *self,
+    QGeoRouteRequest::FeatureType element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QGeoRouteRequest::FeatureType>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QGeoRouteRequest__FeatureType(
+    const QList<QGeoRouteRequest::FeatureType> *self) {
+  return self->size();
+}
+
+//  const QGeoRouteRequest::FeatureType
+//      &QList<QGeoRouteRequest::FeatureType>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QGeoRouteRequest::FeatureType ritual_list_at_QGeoRouteRequest__FeatureType(
+    const QList<QGeoRouteRequest::FeatureType> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QGeoRouteRequest::FeatureType>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QGeoRouteRequest__FeatureType(
+    QList<QGeoRouteRequest::FeatureType> *self) {
+  delete self;
+}

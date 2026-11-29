@@ -362,3 +362,19 @@ void ritual_ZN16QRandomGenerator9fillRangeIyLb1EEvPT_l(
     long long count) {
   self->fillRange<quint64>(buffer, count);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member uint QRandomGenerator::type
+extern "C" Q_DECL_EXPORT
+uint ritual_get_16QRandomGenerator4type(QRandomGenerator *self) {
+  return self->type;
+}
+
+//  writes the data member uint QRandomGenerator::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QRandomGenerator4type(QRandomGenerator *self, uint value) {
+  self->type = value;
+}

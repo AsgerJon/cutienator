@@ -7,6 +7,19 @@
   "sigils": {
     "ritual_ZN16QPlaceHolderItemC1Ev": ["address"],
     "ritual_ZN16QPlaceHolderItemC1EP7QWidget": ["address", "address"],
-    "ritual_ZN16QPlaceHolderItemD1Ev": ["nothing", "address"]
+    "ritual_ZN16QPlaceHolderItemD1Ev": ["nothing", "address"],
+    "ritual_ZN16QPlaceHolderItemC1ERKS_": ["address", "address"],
+    "ritual_get_16QPlaceHolderItem10objectName": ["text", "address"],
+    "ritual_set_16QPlaceHolderItem10objectName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_16QPlaceHolderItem6hidden": ["bool", "address"],
+    "ritual_set_16QPlaceHolderItem6hidden": ["nothing", "address", "bool"],
+    "ritual_get_16QPlaceHolderItem6window": ["bool", "address"],
+    "ritual_set_16QPlaceHolderItem6window": ["nothing", "address", "bool"],
+    "ritual_get_16QPlaceHolderItem12topLevelRect": ["address", "address"],
+    "ritual_set_16QPlaceHolderItem12topLevelRect": [
+      "nothing", "address", "address"
+    ]
   }
 }

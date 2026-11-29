@@ -40,6 +40,18 @@
     ],
     "ritual_ZN29QDeclarativeMapLineProperties12colorChangedERK6QColor": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_29QDeclarativeMapLineProperties6width_": [
+      "double", "address"
+    ],
+    "ritual_set_29QDeclarativeMapLineProperties6width_": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_29QDeclarativeMapLineProperties6color_": [
+      "address", "address"
+    ],
+    "ritual_set_29QDeclarativeMapLineProperties6color_": [
+      "nothing", "address", "address"
     ]
   }
 }

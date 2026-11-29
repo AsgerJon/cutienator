@@ -7,6 +7,37 @@
   "sigils": {
     "ritual_ZN28QCRhiDistanceFieldGlyphCache13GlyphPositionD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN28QCRhiDistanceFieldGlyphCache13GlyphPositionC1Ev": ["address"],
+    "ritual_ZN28QCRhiDistanceFieldGlyphCache13GlyphPositionC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_28QCRhiDistanceFieldGlyphCache13GlyphPosition5glyph": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QCRhiDistanceFieldGlyphCache13GlyphPosition5glyph": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_28QCRhiDistanceFieldGlyphCache13GlyphPosition8position": [
+      "address", "address"
+    ],
+    "ritual_set_28QCRhiDistanceFieldGlyphCache13GlyphPosition8position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QCRhiDistanceFieldGlyphCache__GlyphPosition": [
+      "address"
+    ],
+    "ritual_list_add_QCRhiDistanceFieldGlyphCache__GlyphPosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QCRhiDistanceFieldGlyphCache__GlyphPosition": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QCRhiDistanceFieldGlyphCache__GlyphPosition": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QCRhiDistanceFieldGlyphCache__GlyphPosition": [
+      "nothing", "address"
     ]
   }
 }

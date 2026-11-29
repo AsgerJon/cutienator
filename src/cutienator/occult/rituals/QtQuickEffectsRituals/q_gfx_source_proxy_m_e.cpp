@@ -1487,3 +1487,83 @@ void ritual_own_ZN17QGfxSourceProxyME12updatePolishEv(
     QGfxSourceProxyME *self) {
   static_cast<OwnQGfxSourceProxyME *>(self)->OwnQGfxSourceProxyME::updatePolish();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRectF QGfxSourceProxyME::m_sourceRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_17QGfxSourceProxyME12m_sourceRect(
+    QGfxSourceProxyME *self) {
+  return &self->m_sourceRect;
+}
+
+//  writes the data member QRectF QGfxSourceProxyME::m_sourceRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGfxSourceProxyME12m_sourceRect(
+    QGfxSourceProxyME *self,
+    const QRectF *value) {
+  self->m_sourceRect = *value;
+}
+
+//  reads the data member QQuickItem * QGfxSourceProxyME::m_input
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_17QGfxSourceProxyME7m_input(QGfxSourceProxyME *self) {
+  return self->m_input;
+}
+
+//  writes the data member QQuickItem * QGfxSourceProxyME::m_input
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGfxSourceProxyME7m_input(
+    QGfxSourceProxyME *self,
+    QQuickItem *value) {
+  self->m_input = value;
+}
+
+//  reads the data member QQuickItem * QGfxSourceProxyME::m_output
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_17QGfxSourceProxyME8m_output(
+    QGfxSourceProxyME *self) {
+  return self->m_output;
+}
+
+//  writes the data member QQuickItem * QGfxSourceProxyME::m_output
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGfxSourceProxyME8m_output(
+    QGfxSourceProxyME *self,
+    QQuickItem *value) {
+  self->m_output = value;
+}
+
+//  reads the data member QQuickShaderEffectSource *
+//      QGfxSourceProxyME::m_proxy
+extern "C" Q_DECL_EXPORT
+QQuickShaderEffectSource *ritual_get_17QGfxSourceProxyME7m_proxy(
+    QGfxSourceProxyME *self) {
+  return self->m_proxy;
+}
+
+//  writes the data member QQuickShaderEffectSource *
+//      QGfxSourceProxyME::m_proxy
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGfxSourceProxyME7m_proxy(
+    QGfxSourceProxyME *self,
+    QQuickShaderEffectSource *value) {
+  self->m_proxy = value;
+}
+
+//  reads the data member Interpolation QGfxSourceProxyME::m_interpolation
+extern "C" Q_DECL_EXPORT
+QGfxSourceProxyME::Interpolation ritual_get_17QGfxSourceProxyME15m_interpolation(
+    QGfxSourceProxyME *self) {
+  return self->m_interpolation;
+}
+
+//  writes the data member Interpolation QGfxSourceProxyME::m_interpolation
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGfxSourceProxyME15m_interpolation(
+    QGfxSourceProxyME *self,
+    QGfxSourceProxyME::Interpolation value) {
+  self->m_interpolation = value;
+}

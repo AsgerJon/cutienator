@@ -107,6 +107,43 @@
     ],
     "ritual_drop_QSvgDocument__QSharedPointer_QSvgAbstractAnimator": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_12QSvgDocument6m_size": ["address", "address"],
+    "ritual_set_12QSvgDocument6m_size": ["nothing", "address", "address"],
+    "ritual_get_12QSvgDocument14m_widthPercent": ["bool", "address"],
+    "ritual_set_12QSvgDocument14m_widthPercent": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QSvgDocument15m_heightPercent": ["bool", "address"],
+    "ritual_set_12QSvgDocument15m_heightPercent": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QSvgDocument28m_calculatingImplicitViewBox": [
+      "bool", "address"
+    ],
+    "ritual_set_12QSvgDocument28m_calculatingImplicitViewBox": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QSvgDocument17m_implicitViewBox": ["bool", "address"],
+    "ritual_set_12QSvgDocument17m_implicitViewBox": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QSvgDocument9m_viewBox": ["address", "address"],
+    "ritual_set_12QSvgDocument9m_viewBox": ["nothing", "address", "address"],
+    "ritual_get_12QSvgDocument21m_preserveAspectRatio": ["bool", "address"],
+    "ritual_set_12QSvgDocument21m_preserveAspectRatio": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QSvgDocument12m_namedNodes": ["address", "address"],
+    "ritual_set_12QSvgDocument12m_namedNodes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QSvgDocument10m_animated": ["bool", "address"],
+    "ritual_set_12QSvgDocument10m_animated": ["nothing", "address", "bool"],
+    "ritual_get_12QSvgDocument5m_fps": ["int", "address"],
+    "ritual_set_12QSvgDocument5m_fps": ["nothing", "address", "int"],
+    "ritual_get_12QSvgDocument8m_states": ["address", "address"],
+    "ritual_set_12QSvgDocument8m_states": ["nothing", "address", "address"],
+    "ritual_get_12QSvgDocument9m_options": ["int", "address"]
   }
 }

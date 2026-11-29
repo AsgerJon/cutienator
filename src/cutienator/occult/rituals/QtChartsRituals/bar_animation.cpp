@@ -444,3 +444,25 @@ void ritual_own_ZN12BarAnimation18updateCurrentValueERK8QVariant(
 }
 
 #endif  // QT_CONFIG(charts_bar_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_bar_chart)
+
+//  reads the data member AbstractBarChartItem * BarAnimation::m_item
+extern "C" Q_DECL_EXPORT
+AbstractBarChartItem *ritual_get_12BarAnimation6m_item(BarAnimation *self) {
+  return self->m_item;
+}
+
+//  writes the data member AbstractBarChartItem * BarAnimation::m_item
+extern "C" Q_DECL_EXPORT
+void ritual_set_12BarAnimation6m_item(
+    BarAnimation *self,
+    AbstractBarChartItem *value) {
+  self->m_item = value;
+}
+
+#endif  // QT_CONFIG(charts_bar_chart)

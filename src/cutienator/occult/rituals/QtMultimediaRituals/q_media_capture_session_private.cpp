@@ -84,3 +84,47 @@ void ritual_ZN27QMediaCaptureSessionPrivate12setVideoSinkEP10QVideoSink(
     QVideoSink *sink) {
   self->setVideoSink(sink);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QMediaCaptureSessionPrivate::QMediaCaptureSessionPrivate()
+extern "C" Q_DECL_EXPORT
+QMediaCaptureSessionPrivate *ritual_ZN27QMediaCaptureSessionPrivateC1Ev() {
+  return new QMediaCaptureSessionPrivate();
+}
+
+//  reads the data member QAudioInput *
+//      QMediaCaptureSessionPrivate::audioInput
+extern "C" Q_DECL_EXPORT
+QAudioInput *ritual_get_27QMediaCaptureSessionPrivate10audioInput(
+    QMediaCaptureSessionPrivate *self) {
+  return self->audioInput;
+}
+
+//  writes the data member QAudioInput *
+//      QMediaCaptureSessionPrivate::audioInput
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QMediaCaptureSessionPrivate10audioInput(
+    QMediaCaptureSessionPrivate *self,
+    QAudioInput *value) {
+  self->audioInput = value;
+}
+
+//  reads the data member QAudioOutput *
+//      QMediaCaptureSessionPrivate::audioOutput
+extern "C" Q_DECL_EXPORT
+QAudioOutput *ritual_get_27QMediaCaptureSessionPrivate11audioOutput(
+    QMediaCaptureSessionPrivate *self) {
+  return self->audioOutput;
+}
+
+//  writes the data member QAudioOutput *
+//      QMediaCaptureSessionPrivate::audioOutput
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QMediaCaptureSessionPrivate11audioOutput(
+    QMediaCaptureSessionPrivate *self,
+    QAudioOutput *value) {
+  self->audioOutput = value;
+}

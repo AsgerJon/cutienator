@@ -540,3 +540,90 @@ bool ritual_take_QQuickPathViewAttached(
 
 #endif  // QT_CONFIG(quick_pathview)
 #endif  // QT_CONFIG(quick_pathview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_pathview)
+#if QT_CONFIG(quick_pathview)
+
+//  reads the data member qreal QQuickPathViewAttached::m_percent
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickPathViewAttached9m_percent(
+    QQuickPathViewAttached *self) {
+  return self->m_percent;
+}
+
+//  writes the data member qreal QQuickPathViewAttached::m_percent
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPathViewAttached9m_percent(
+    QQuickPathViewAttached *self,
+    qreal value) {
+  self->m_percent = value;
+}
+
+//  reads the data member QQuickPathView * QQuickPathViewAttached::m_view
+extern "C" Q_DECL_EXPORT
+QQuickPathView *ritual_get_22QQuickPathViewAttached6m_view(
+    QQuickPathViewAttached *self) {
+  return self->m_view;
+}
+
+//  writes the data member QQuickPathView * QQuickPathViewAttached::m_view
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPathViewAttached6m_view(
+    QQuickPathViewAttached *self,
+    QQuickPathView *value) {
+  self->m_view = value;
+}
+
+//  reads the data member QQmlOpenMetaObject *
+//      QQuickPathViewAttached::m_metaobject
+extern "C" Q_DECL_EXPORT
+QQmlOpenMetaObject *ritual_get_22QQuickPathViewAttached12m_metaobject(
+    QQuickPathViewAttached *self) {
+  return self->m_metaobject;
+}
+
+//  writes the data member QQmlOpenMetaObject *
+//      QQuickPathViewAttached::m_metaobject
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPathViewAttached12m_metaobject(
+    QQuickPathViewAttached *self,
+    QQmlOpenMetaObject *value) {
+  self->m_metaobject = value;
+}
+
+//  reads the data member bool QQuickPathViewAttached::m_onPath
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickPathViewAttached8m_onPath(
+    QQuickPathViewAttached *self) {
+  return self->m_onPath;
+}
+
+//  writes the data member bool QQuickPathViewAttached::m_onPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPathViewAttached8m_onPath(
+    QQuickPathViewAttached *self,
+    bool value) {
+  self->m_onPath = value;
+}
+
+//  reads the data member bool QQuickPathViewAttached::m_isCurrent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickPathViewAttached11m_isCurrent(
+    QQuickPathViewAttached *self) {
+  return self->m_isCurrent;
+}
+
+//  writes the data member bool QQuickPathViewAttached::m_isCurrent
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPathViewAttached11m_isCurrent(
+    QQuickPathViewAttached *self,
+    bool value) {
+  self->m_isCurrent = value;
+}
+
+#endif  // QT_CONFIG(quick_pathview)
+#endif  // QT_CONFIG(quick_pathview)

@@ -16,6 +16,18 @@
     ],
     "ritual_own_ZN36QQmlTableInstanceModelIncubationTask13statusChangedEN13QQmlIncubator6StatusE": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_36QQmlTableInstanceModelIncubationTask19modelItemToIncubate": [
+      "address", "address"
+    ],
+    "ritual_set_36QQmlTableInstanceModelIncubationTask19modelItemToIncubate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_36QQmlTableInstanceModelIncubationTask18tableInstanceModel": [
+      "address", "address"
+    ],
+    "ritual_set_36QQmlTableInstanceModelIncubationTask18tableInstanceModel": [
+      "nothing", "address", "address"
     ]
   }
 }

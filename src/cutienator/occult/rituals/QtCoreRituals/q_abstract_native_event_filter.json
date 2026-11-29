@@ -8,6 +8,21 @@
     "ritual_ZN26QAbstractNativeEventFilterD1Ev": ["nothing", "address"],
     "ritual_ZN26QAbstractNativeEventFilter17nativeEventFilterERK10QByteArrayPvPx": [
       "bool", "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_get_26QAbstractNativeEventFilter1d": ["address", "address"],
+    "ritual_set_26QAbstractNativeEventFilter1d": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QAbstractNativeEventFilter_ptr": ["address"],
+    "ritual_list_add_QAbstractNativeEventFilter_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QAbstractNativeEventFilter_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QAbstractNativeEventFilter_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QAbstractNativeEventFilter_ptr": ["nothing", "address"]
   }
 }

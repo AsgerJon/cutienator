@@ -27,6 +27,16 @@
     ],
     "ritual_take_QQuick3DShaderUtilsShader": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_25QQuick3DShaderUtilsShader6shader": ["address", "address"],
+    "ritual_set_25QQuick3DShaderUtilsShader6shader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuick3DShaderUtilsShader5stage": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_25QQuick3DShaderUtilsShader5stage": [
+      "nothing", "address", "unsigned char"
     ]
   }
 }

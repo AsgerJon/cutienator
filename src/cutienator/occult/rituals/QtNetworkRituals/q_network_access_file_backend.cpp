@@ -832,3 +832,37 @@ qint64 ritual_own_ZN25QNetworkAccessFileBackend4readEPcx(
     qint64 maxlen) {
   return self->QNetworkAccessFileBackend::read(data, maxlen);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qint64 QNetworkAccessFileBackend::totalBytes
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_25QNetworkAccessFileBackend10totalBytes(
+    QNetworkAccessFileBackend *self) {
+  return self->totalBytes;
+}
+
+//  writes the data member qint64 QNetworkAccessFileBackend::totalBytes
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QNetworkAccessFileBackend10totalBytes(
+    QNetworkAccessFileBackend *self,
+    qint64 value) {
+  self->totalBytes = value;
+}
+
+//  reads the data member bool QNetworkAccessFileBackend::hasUploadFinished
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QNetworkAccessFileBackend17hasUploadFinished(
+    QNetworkAccessFileBackend *self) {
+  return self->hasUploadFinished;
+}
+
+//  writes the data member bool QNetworkAccessFileBackend::hasUploadFinished
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QNetworkAccessFileBackend17hasUploadFinished(
+    QNetworkAccessFileBackend *self,
+    bool value) {
+  self->hasUploadFinished = value;
+}

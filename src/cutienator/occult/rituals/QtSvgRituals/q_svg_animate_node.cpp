@@ -270,3 +270,63 @@ bool ritual_own_ZNK15QSvgAnimateNode8isActiveEv(
     const QSvgAnimateNode *self) {
   return self->QSvgAnimateNode::isActive();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal QSvgAnimateNode::m_end
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_15QSvgAnimateNode5m_end(QSvgAnimateNode *self) {
+  return self->m_end;
+}
+
+//  writes the data member qreal QSvgAnimateNode::m_end
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSvgAnimateNode5m_end(QSvgAnimateNode *self, qreal value) {
+  self->m_end = value;
+}
+
+//  reads the data member Fill QSvgAnimateNode::m_fill
+extern "C" Q_DECL_EXPORT
+QSvgAnimateNode::Fill ritual_get_15QSvgAnimateNode6m_fill(
+    QSvgAnimateNode *self) {
+  return self->m_fill;
+}
+
+//  writes the data member Fill QSvgAnimateNode::m_fill
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSvgAnimateNode6m_fill(
+    QSvgAnimateNode *self,
+    QSvgAnimateNode::Fill value) {
+  self->m_fill = value;
+}
+
+//  reads the data member Additive QSvgAnimateNode::m_additive
+extern "C" Q_DECL_EXPORT
+QSvgAnimateNode::Additive ritual_get_15QSvgAnimateNode10m_additive(
+    QSvgAnimateNode *self) {
+  return self->m_additive;
+}
+
+//  writes the data member Additive QSvgAnimateNode::m_additive
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSvgAnimateNode10m_additive(
+    QSvgAnimateNode *self,
+    QSvgAnimateNode::Additive value) {
+  self->m_additive = value;
+}
+
+//  reads the data member QString QSvgAnimateNode::m_linkId
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15QSvgAnimateNode8m_linkId(QSvgAnimateNode *self) {
+  return new QString(self->m_linkId);
+}
+
+//  writes the data member QString QSvgAnimateNode::m_linkId
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSvgAnimateNode8m_linkId(
+    QSvgAnimateNode *self,
+    const QString *value) {
+  self->m_linkId = *value;
+}

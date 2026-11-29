@@ -49,3 +49,87 @@ void ritual_ZN35QQmlSortFilterProxyModelGreaterThanD1Ev(
 }
 
 #endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+
+//  QQmlSortFilterProxyModelGreaterThan::QQmlSortFilterProxyModelGreaterThan(
+//      const QQmlSortFilterProxyModelGreaterThan &other)
+extern "C" Q_DECL_EXPORT
+QQmlSortFilterProxyModelGreaterThan *ritual_ZN35QQmlSortFilterProxyModelGreaterThanC1ERKS_(
+    const QQmlSortFilterProxyModelGreaterThan *other) {
+  return new QQmlSortFilterProxyModelGreaterThan(*other);
+}
+
+//  reads the data member int
+//      QQmlSortFilterProxyModelGreaterThan::sort_column
+extern "C" Q_DECL_EXPORT
+int ritual_get_35QQmlSortFilterProxyModelGreaterThan11sort_column(
+    QQmlSortFilterProxyModelGreaterThan *self) {
+  return self->sort_column;
+}
+
+//  writes the data member int
+//      QQmlSortFilterProxyModelGreaterThan::sort_column
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QQmlSortFilterProxyModelGreaterThan11sort_column(
+    QQmlSortFilterProxyModelGreaterThan *self,
+    int value) {
+  self->sort_column = value;
+}
+
+//  reads the data member QModelIndex
+//      QQmlSortFilterProxyModelGreaterThan::source_parent
+extern "C" Q_DECL_EXPORT
+QModelIndex *ritual_get_35QQmlSortFilterProxyModelGreaterThan13source_parent(
+    QQmlSortFilterProxyModelGreaterThan *self) {
+  return &self->source_parent;
+}
+
+//  writes the data member QModelIndex
+//      QQmlSortFilterProxyModelGreaterThan::source_parent
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QQmlSortFilterProxyModelGreaterThan13source_parent(
+    QQmlSortFilterProxyModelGreaterThan *self,
+    const QModelIndex *value) {
+  self->source_parent = *value;
+}
+
+//  reads the data member const QAbstractItemModel *
+//      QQmlSortFilterProxyModelGreaterThan::source_model
+extern "C" Q_DECL_EXPORT
+const QAbstractItemModel *ritual_get_35QQmlSortFilterProxyModelGreaterThan12source_model(
+    QQmlSortFilterProxyModelGreaterThan *self) {
+  return self->source_model;
+}
+
+//  writes the data member const QAbstractItemModel *
+//      QQmlSortFilterProxyModelGreaterThan::source_model
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QQmlSortFilterProxyModelGreaterThan12source_model(
+    QQmlSortFilterProxyModelGreaterThan *self,
+    const QAbstractItemModel *value) {
+  self->source_model = value;
+}
+
+//  reads the data member const QSortFilterProxyModelHelper *
+//      QQmlSortFilterProxyModelGreaterThan::proxy_model
+extern "C" Q_DECL_EXPORT
+const QSortFilterProxyModelHelper *ritual_get_35QQmlSortFilterProxyModelGreaterThan11proxy_model(
+    QQmlSortFilterProxyModelGreaterThan *self) {
+  return self->proxy_model;
+}
+
+//  writes the data member const QSortFilterProxyModelHelper *
+//      QQmlSortFilterProxyModelGreaterThan::proxy_model
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QQmlSortFilterProxyModelGreaterThan11proxy_model(
+    QQmlSortFilterProxyModelGreaterThan *self,
+    const QSortFilterProxyModelHelper *value) {
+  self->proxy_model = value;
+}
+
+#endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)

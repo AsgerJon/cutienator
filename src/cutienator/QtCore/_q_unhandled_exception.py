@@ -132,6 +132,18 @@ class QUnhandledException(QException):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QUnhandledException:
+    """
+    Gives a new QUnhandledException made by Qt's copy constructor: a C++
+    QUnhandledException of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QUnhandledException(self)
+
+  def __deepcopy__(self, memo: dict) -> QUnhandledException:
+    """As '__copy__': C++ copies a QUnhandledException whole."""
+    return QUnhandledException(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

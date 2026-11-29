@@ -108,3 +108,93 @@ void ritual_ZN15QDBusMarshaller21unregisteredTypeErrorE9QMetaType(
 #endif  // !defined(QT_NO_DBUS)
 
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_DBUS)
+
+//  reads the data member QDBusMarshaller * QDBusMarshaller::parent
+extern "C" Q_DECL_EXPORT
+QDBusMarshaller *ritual_get_15QDBusMarshaller6parent(QDBusMarshaller *self) {
+  return self->parent;
+}
+
+//  writes the data member QDBusMarshaller * QDBusMarshaller::parent
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDBusMarshaller6parent(
+    QDBusMarshaller *self,
+    QDBusMarshaller *value) {
+  self->parent = value;
+}
+
+//  reads the data member QByteArray * QDBusMarshaller::ba
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_15QDBusMarshaller2ba(QDBusMarshaller *self) {
+  return self->ba;
+}
+
+//  writes the data member QByteArray * QDBusMarshaller::ba
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDBusMarshaller2ba(
+    QDBusMarshaller *self,
+    QByteArray *value) {
+  self->ba = value;
+}
+
+//  reads the data member QString QDBusMarshaller::errorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15QDBusMarshaller11errorString(QDBusMarshaller *self) {
+  return new QString(self->errorString);
+}
+
+//  writes the data member QString QDBusMarshaller::errorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDBusMarshaller11errorString(
+    QDBusMarshaller *self,
+    const QString *value) {
+  self->errorString = *value;
+}
+
+//  reads the data member char QDBusMarshaller::closeCode
+extern "C" Q_DECL_EXPORT
+char ritual_get_15QDBusMarshaller9closeCode(QDBusMarshaller *self) {
+  return self->closeCode;
+}
+
+//  writes the data member char QDBusMarshaller::closeCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDBusMarshaller9closeCode(
+    QDBusMarshaller *self,
+    char value) {
+  self->closeCode = value;
+}
+
+//  reads the data member bool QDBusMarshaller::ok
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QDBusMarshaller2ok(QDBusMarshaller *self) {
+  return self->ok;
+}
+
+//  writes the data member bool QDBusMarshaller::ok
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDBusMarshaller2ok(QDBusMarshaller *self, bool value) {
+  self->ok = value;
+}
+
+//  reads the data member bool QDBusMarshaller::skipSignature
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QDBusMarshaller13skipSignature(QDBusMarshaller *self) {
+  return self->skipSignature;
+}
+
+//  writes the data member bool QDBusMarshaller::skipSignature
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDBusMarshaller13skipSignature(
+    QDBusMarshaller *self,
+    bool value) {
+  self->skipSignature = value;
+}
+
+#endif  // !defined(QT_NO_DBUS)

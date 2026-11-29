@@ -94,3 +94,13 @@ void ritual_own_ZNK24QAbstractAnimationAction11debugActionE6QDebugi(
     int a1) {
   self->QAbstractAnimationAction::debugAction(*a0, a1);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QAbstractAnimationAction::QAbstractAnimationAction()
+extern "C" Q_DECL_EXPORT
+QAbstractAnimationAction *ritual_ZN24QAbstractAnimationActionC1Ev() {
+  return new CuteQAbstractAnimationAction();
+}

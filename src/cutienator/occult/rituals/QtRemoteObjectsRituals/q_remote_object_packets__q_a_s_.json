@@ -6,6 +6,27 @@
   ],
   "sigils": {
     "ritual_ZN20QRemoteObjectPackets4QAS_C1Ev": ["address"],
-    "ritual_ZN20QRemoteObjectPackets4QAS_D1Ev": ["nothing", "address"]
+    "ritual_ZN20QRemoteObjectPackets4QAS_D1Ev": ["nothing", "address"],
+    "ritual_ZN20QRemoteObjectPackets4QAS_C1ERKS0_": ["address", "address"],
+    "ritual_get_20QRemoteObjectPackets4QAS_8typeName": ["address", "address"],
+    "ritual_set_20QRemoteObjectPackets4QAS_8typeName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QRemoteObjectPackets4QAS_11keyTypeName": [
+      "address", "address"
+    ],
+    "ritual_set_20QRemoteObjectPackets4QAS_11keyTypeName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QRemoteObjectPackets4QAS_13valueTypeName": [
+      "address", "address"
+    ],
+    "ritual_set_20QRemoteObjectPackets4QAS_13valueTypeName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QRemoteObjectPackets4QAS_6values": ["address", "address"],
+    "ritual_set_20QRemoteObjectPackets4QAS_6values": [
+      "nothing", "address", "address"
+    ]
   }
 }

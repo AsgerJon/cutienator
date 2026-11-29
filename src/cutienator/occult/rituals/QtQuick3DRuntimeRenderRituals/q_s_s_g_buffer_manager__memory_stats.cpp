@@ -13,3 +13,55 @@ void ritual_ZN17QSSGBufferManager11MemoryStatsD1Ev(
     QSSGBufferManager::MemoryStats *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGBufferManager::MemoryStats::MemoryStats()
+extern "C" Q_DECL_EXPORT
+QSSGBufferManager::MemoryStats *ritual_ZN17QSSGBufferManager11MemoryStatsC1Ev() {
+  return new QSSGBufferManager::MemoryStats();
+}
+
+//  QSSGBufferManager::MemoryStats::MemoryStats(const
+//      QSSGBufferManager::MemoryStats &other)
+extern "C" Q_DECL_EXPORT
+QSSGBufferManager::MemoryStats *ritual_ZN17QSSGBufferManager11MemoryStatsC1ERKS0_(
+    const QSSGBufferManager::MemoryStats *other) {
+  return new QSSGBufferManager::MemoryStats(*other);
+}
+
+//  reads the data member quint64
+//      QSSGBufferManager::MemoryStats::meshDataSize
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_17QSSGBufferManager11MemoryStats12meshDataSize(
+    QSSGBufferManager::MemoryStats *self) {
+  return self->meshDataSize;
+}
+
+//  writes the data member quint64
+//      QSSGBufferManager::MemoryStats::meshDataSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSSGBufferManager11MemoryStats12meshDataSize(
+    QSSGBufferManager::MemoryStats *self,
+    quint64 value) {
+  self->meshDataSize = value;
+}
+
+//  reads the data member quint64
+//      QSSGBufferManager::MemoryStats::imageDataSize
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_17QSSGBufferManager11MemoryStats13imageDataSize(
+    QSSGBufferManager::MemoryStats *self) {
+  return self->imageDataSize;
+}
+
+//  writes the data member quint64
+//      QSSGBufferManager::MemoryStats::imageDataSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSSGBufferManager11MemoryStats13imageDataSize(
+    QSSGBufferManager::MemoryStats *self,
+    quint64 value) {
+  self->imageDataSize = value;
+}

@@ -227,3 +227,24 @@ bool ritual_take_Qt3DRender_Render_PickEventFilter(
     void *call) {
   return static_cast<CuteQt3DRender_Render_PickEventFilter *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRenderAspectPrivate *
+//      Qt3DRender::Render::PickEventFilter::m_aspect
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderAspectPrivate *ritual_get_10Qt3DRender6Render15PickEventFilter8m_aspect(
+    Qt3DRender::Render::PickEventFilter *self) {
+  return self->m_aspect;
+}
+
+//  writes the data member QRenderAspectPrivate *
+//      Qt3DRender::Render::PickEventFilter::m_aspect
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render15PickEventFilter8m_aspect(
+    Qt3DRender::Render::PickEventFilter *self,
+    Qt3DRender::QRenderAspectPrivate *value) {
+  self->m_aspect = value;
+}

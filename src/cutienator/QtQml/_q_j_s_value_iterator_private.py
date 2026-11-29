@@ -15,17 +15,25 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from . import QJSValue
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QJSValue = WAIT['QJSValue']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QJSValueIteratorPrivate(CuteMixin, metaclass=MetaCute):
@@ -38,7 +46,9 @@ class QJSValueIteratorPrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QJSValueIteratorPrivate that has a ritual and that
   Python can call so far, 3 names in all: 'init', 'isValid', 'next'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QJSValueIteratorPrivate that Python can read are attributes, 4 in all:
+  'engine', 'object', 'currentKey', 'nextKey'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -76,12 +86,79 @@ class QJSValueIteratorPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QJSValueIteratorPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  engine = Field()
+  object = Field()
+  currentKey = Field()
+  nextKey = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @engine.GET
+  def _getEngine(self) -> Optional[QV4.ExecutionEngine]:
+    """
+    Reads Qt's data member 'QV4::ExecutionEngine *
+    QJSValueIteratorPrivate::engine'.
+    """
+    #  reads the data member QV4::ExecutionEngine *
+    #      QJSValueIteratorPrivate::engine
+    address = self.uglySide.call(
+        'ritual_get_23QJSValueIteratorPrivate6engine',
+    )
+    return QV4.ExecutionEngine._cuteAt(address)
+
+  @object.GET
+  def _getObject(self) -> QV4.PersistentValue:
+    """
+    Reads Qt's data member 'QV4::PersistentValue
+    QJSValueIteratorPrivate::object' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QJSValueIteratorPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QV4::PersistentValue
+    #      QJSValueIteratorPrivate::object
+    address = self.uglySide.call(
+        'ritual_get_23QJSValueIteratorPrivate6object',
+    )
+    return QV4.PersistentValue._cuteInside(address, self)
+
+  @currentKey.GET
+  def _getCurrentKey(self) -> QV4.PersistentValue:
+    """
+    Reads Qt's data member 'QV4::PersistentValue
+    QJSValueIteratorPrivate::currentKey' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QJSValueIteratorPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QV4::PersistentValue
+    #      QJSValueIteratorPrivate::currentKey
+    address = self.uglySide.call(
+        'ritual_get_23QJSValueIteratorPrivate10currentKey',
+    )
+    return QV4.PersistentValue._cuteInside(address, self)
+
+  @nextKey.GET
+  def _getNextKey(self) -> QV4.PersistentValue:
+    """
+    Reads Qt's data member 'QV4::PersistentValue
+    QJSValueIteratorPrivate::nextKey' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QJSValueIteratorPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QV4::PersistentValue
+    #      QJSValueIteratorPrivate::nextKey
+    address = self.uglySide.call(
+        'ritual_get_23QJSValueIteratorPrivate7nextKey',
+    )
+    return QV4.PersistentValue._cuteInside(address, self)
 
   def isValid(self) -> bool:
     """
@@ -98,6 +175,68 @@ class QJSValueIteratorPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @engine.SET
+  def _setEngine(self, value: QV4.ExecutionEngine) -> None:
+    """
+    Writes Qt's data member 'QV4::ExecutionEngine *
+    QJSValueIteratorPrivate::engine'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.ExecutionEngine, NoneType)):
+      raise TypeException('engine', value, QV4.ExecutionEngine, NoneType)
+    #  writes the data member QV4::ExecutionEngine *
+    #      QJSValueIteratorPrivate::engine
+    self.uglySide.call(
+        'ritual_set_23QJSValueIteratorPrivate6engine',
+        self._addressOf(value),
+    )
+
+  @object.SET
+  def _setObject(self, value: QV4.PersistentValue) -> None:
+    """
+    Writes Qt's data member 'QV4::PersistentValue
+    QJSValueIteratorPrivate::object'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.PersistentValue):
+      raise TypeException('object', value, QV4.PersistentValue)
+    #  writes the data member QV4::PersistentValue
+    #      QJSValueIteratorPrivate::object
+    self.uglySide.call(
+        'ritual_set_23QJSValueIteratorPrivate6object', self._valueOf(value),
+    )
+
+  @currentKey.SET
+  def _setCurrentKey(self, value: QV4.PersistentValue) -> None:
+    """
+    Writes Qt's data member 'QV4::PersistentValue
+    QJSValueIteratorPrivate::currentKey'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.PersistentValue):
+      raise TypeException('currentKey', value, QV4.PersistentValue)
+    #  writes the data member QV4::PersistentValue
+    #      QJSValueIteratorPrivate::currentKey
+    self.uglySide.call(
+        'ritual_set_23QJSValueIteratorPrivate10currentKey',
+        self._valueOf(value),
+    )
+
+  @nextKey.SET
+  def _setNextKey(self, value: QV4.PersistentValue) -> None:
+    """
+    Writes Qt's data member 'QV4::PersistentValue
+    QJSValueIteratorPrivate::nextKey'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.PersistentValue):
+      raise TypeException('nextKey', value, QV4.PersistentValue)
+    #  writes the data member QV4::PersistentValue
+    #      QJSValueIteratorPrivate::nextKey
+    self.uglySide.call(
+        'ritual_set_23QJSValueIteratorPrivate7nextKey', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

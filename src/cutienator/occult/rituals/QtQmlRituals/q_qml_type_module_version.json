@@ -19,6 +19,25 @@
     ],
     "ritual_ZNK21QQmlTypeModuleVersion4typeIPKN3QV46StringEEE8QQmlTypeT_": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_get_21QQmlTypeModuleVersion8m_module": ["address", "address"],
+    "ritual_set_21QQmlTypeModuleVersion8m_module": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQmlTypeModuleVersion7m_minor": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_21QQmlTypeModuleVersion7m_minor": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_list_make_QQmlTypeModuleVersion": ["address"],
+    "ritual_list_add_QQmlTypeModuleVersion": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQmlTypeModuleVersion": ["long long", "address"],
+    "ritual_list_at_QQmlTypeModuleVersion": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQmlTypeModuleVersion": ["nothing", "address"]
   }
 }

@@ -20,6 +20,36 @@
     ],
     "ritual_take_Qt3DInput_QAxisAccumulatorPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_9Qt3DInput23QAxisAccumulatorPrivate12m_sourceAxis": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput23QAxisAccumulatorPrivate12m_sourceAxis": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput23QAxisAccumulatorPrivate16m_sourceAxisType": [
+      "int", "address"
+    ],
+    "ritual_set_9Qt3DInput23QAxisAccumulatorPrivate16m_sourceAxisType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9Qt3DInput23QAxisAccumulatorPrivate7m_scale": [
+      "float", "address"
+    ],
+    "ritual_set_9Qt3DInput23QAxisAccumulatorPrivate7m_scale": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_9Qt3DInput23QAxisAccumulatorPrivate7m_value": [
+      "float", "address"
+    ],
+    "ritual_set_9Qt3DInput23QAxisAccumulatorPrivate7m_value": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_9Qt3DInput23QAxisAccumulatorPrivate10m_velocity": [
+      "float", "address"
+    ],
+    "ritual_set_9Qt3DInput23QAxisAccumulatorPrivate10m_velocity": [
+      "nothing", "address", "float"
     ]
   }
 }

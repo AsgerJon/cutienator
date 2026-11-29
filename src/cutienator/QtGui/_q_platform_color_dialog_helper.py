@@ -67,7 +67,9 @@ class QPlatformColorDialogHelper(QPlatformDialogHelper):
   What has no ritual
   ------------------
 
-  2 of the 12 functions Qt declares: 2 not a gap.
+  3 of the 13 functions Qt declares: 2 not a gap; 1 the class is abstract, so
+  C++ cannot make one, and the C++ class of ours does not fill in every
+  function it leaves open.
 
   What to expect
   --------------
@@ -84,7 +86,7 @@ class QPlatformColorDialogHelper(QPlatformDialogHelper):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QPlatformColorDialogHelper that has no cute function
-    yet, 'options', 'setOptions', holds a function that raises
+    yet, '__init__', 'options', 'setOptions', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -254,6 +256,19 @@ class QPlatformColorDialogHelper(QPlatformDialogHelper):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QPlatformColorDialogHelper::QPlatformColorDialogHelper()': the
+    class is abstract, so C++ cannot make one, and the C++ class of ours does
+    not fill in every function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QPlatformColorDialogHelper.__init__' has no cute function yet. "
+        "Qt's 'QPlatformColorDialogHelper::QPlatformColorDialogHelper()': "
+        "the class is abstract, so C++ cannot make one, and the C++ class "
+        "of ours does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

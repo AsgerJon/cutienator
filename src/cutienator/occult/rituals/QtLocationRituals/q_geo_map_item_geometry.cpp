@@ -255,3 +255,203 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QGeoMapItemGeometry__QList_quint32(QList<quint32> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QGeoMapItemGeometry::m_dataChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QGeoMapItemGeometry13m_dataChanged(
+    QGeoMapItemGeometry *self) {
+  return self->m_dataChanged;
+}
+
+//  writes the data member bool QGeoMapItemGeometry::m_dataChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoMapItemGeometry13m_dataChanged(
+    QGeoMapItemGeometry *self,
+    bool value) {
+  self->m_dataChanged = value;
+}
+
+//  reads the data member bool QGeoMapItemGeometry::sourceDirty_
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QGeoMapItemGeometry12sourceDirty_(
+    QGeoMapItemGeometry *self) {
+  return self->sourceDirty_;
+}
+
+//  writes the data member bool QGeoMapItemGeometry::sourceDirty_
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoMapItemGeometry12sourceDirty_(
+    QGeoMapItemGeometry *self,
+    bool value) {
+  self->sourceDirty_ = value;
+}
+
+//  reads the data member bool QGeoMapItemGeometry::screenDirty_
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QGeoMapItemGeometry12screenDirty_(
+    QGeoMapItemGeometry *self) {
+  return self->screenDirty_;
+}
+
+//  writes the data member bool QGeoMapItemGeometry::screenDirty_
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoMapItemGeometry12screenDirty_(
+    QGeoMapItemGeometry *self,
+    bool value) {
+  self->screenDirty_ = value;
+}
+
+//  reads the data member bool QGeoMapItemGeometry::clipToViewport_
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QGeoMapItemGeometry15clipToViewport_(
+    QGeoMapItemGeometry *self) {
+  return self->clipToViewport_;
+}
+
+//  writes the data member bool QGeoMapItemGeometry::clipToViewport_
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoMapItemGeometry15clipToViewport_(
+    QGeoMapItemGeometry *self,
+    bool value) {
+  self->clipToViewport_ = value;
+}
+
+//  reads the data member bool QGeoMapItemGeometry::preserveGeometry_
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QGeoMapItemGeometry17preserveGeometry_(
+    QGeoMapItemGeometry *self) {
+  return self->preserveGeometry_;
+}
+
+//  writes the data member bool QGeoMapItemGeometry::preserveGeometry_
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoMapItemGeometry17preserveGeometry_(
+    QGeoMapItemGeometry *self,
+    bool value) {
+  self->preserveGeometry_ = value;
+}
+
+//  reads the data member QGeoCoordinate QGeoMapItemGeometry::geoLeftBound_
+extern "C" Q_DECL_EXPORT
+QGeoCoordinate *ritual_get_19QGeoMapItemGeometry13geoLeftBound_(
+    QGeoMapItemGeometry *self) {
+  return &self->geoLeftBound_;
+}
+
+//  writes the data member QGeoCoordinate QGeoMapItemGeometry::geoLeftBound_
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoMapItemGeometry13geoLeftBound_(
+    QGeoMapItemGeometry *self,
+    const QGeoCoordinate *value) {
+  self->geoLeftBound_ = *value;
+}
+
+//  reads the data member QPointF QGeoMapItemGeometry::firstPointOffset_
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_19QGeoMapItemGeometry17firstPointOffset_(
+    QGeoMapItemGeometry *self) {
+  return &self->firstPointOffset_;
+}
+
+//  writes the data member QPointF QGeoMapItemGeometry::firstPointOffset_
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoMapItemGeometry17firstPointOffset_(
+    QGeoMapItemGeometry *self,
+    const QPointF *value) {
+  self->firstPointOffset_ = *value;
+}
+
+//  reads the data member QPainterPath QGeoMapItemGeometry::screenOutline_
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_19QGeoMapItemGeometry14screenOutline_(
+    QGeoMapItemGeometry *self) {
+  return &self->screenOutline_;
+}
+
+//  writes the data member QPainterPath QGeoMapItemGeometry::screenOutline_
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoMapItemGeometry14screenOutline_(
+    QGeoMapItemGeometry *self,
+    const QPainterPath *value) {
+  self->screenOutline_ = *value;
+}
+
+//  reads the data member QRectF QGeoMapItemGeometry::sourceBounds_
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_19QGeoMapItemGeometry13sourceBounds_(
+    QGeoMapItemGeometry *self) {
+  return &self->sourceBounds_;
+}
+
+//  writes the data member QRectF QGeoMapItemGeometry::sourceBounds_
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoMapItemGeometry13sourceBounds_(
+    QGeoMapItemGeometry *self,
+    const QRectF *value) {
+  self->sourceBounds_ = *value;
+}
+
+//  reads the data member QRectF QGeoMapItemGeometry::screenBounds_
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_19QGeoMapItemGeometry13screenBounds_(
+    QGeoMapItemGeometry *self) {
+  return &self->screenBounds_;
+}
+
+//  writes the data member QRectF QGeoMapItemGeometry::screenBounds_
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoMapItemGeometry13screenBounds_(
+    QGeoMapItemGeometry *self,
+    const QRectF *value) {
+  self->screenBounds_ = *value;
+}
+
+//  reads the data member QGeoCoordinate QGeoMapItemGeometry::srcOrigin_
+extern "C" Q_DECL_EXPORT
+QGeoCoordinate *ritual_get_19QGeoMapItemGeometry10srcOrigin_(
+    QGeoMapItemGeometry *self) {
+  return &self->srcOrigin_;
+}
+
+//  writes the data member QGeoCoordinate QGeoMapItemGeometry::srcOrigin_
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoMapItemGeometry10srcOrigin_(
+    QGeoMapItemGeometry *self,
+    const QGeoCoordinate *value) {
+  self->srcOrigin_ = *value;
+}
+
+//  reads the data member QList<QPointF> QGeoMapItemGeometry::screenVertices_
+extern "C" Q_DECL_EXPORT
+QList<QPointF> *ritual_get_19QGeoMapItemGeometry15screenVertices_(
+    QGeoMapItemGeometry *self) {
+  return &self->screenVertices_;
+}
+
+//  writes the data member QList<QPointF>
+//      QGeoMapItemGeometry::screenVertices_
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoMapItemGeometry15screenVertices_(
+    QGeoMapItemGeometry *self,
+    const QList<QPointF> *value) {
+  self->screenVertices_ = *value;
+}
+
+//  reads the data member QList<quint32> QGeoMapItemGeometry::screenIndices_
+extern "C" Q_DECL_EXPORT
+QList<unsigned int> *ritual_get_19QGeoMapItemGeometry14screenIndices_(
+    QGeoMapItemGeometry *self) {
+  return &self->screenIndices_;
+}
+
+//  writes the data member QList<quint32> QGeoMapItemGeometry::screenIndices_
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoMapItemGeometry14screenIndices_(
+    QGeoMapItemGeometry *self,
+    const QList<unsigned int> *value) {
+  self->screenIndices_ = *value;
+}

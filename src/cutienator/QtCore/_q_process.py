@@ -12,7 +12,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -77,8 +79,9 @@ class QProcess(QIODevice):
     gives a type Python has no way to take yet.
   - Qt's 'void QProcess::setChildProcessModifier(const std::function<void ()>
     &modifier)': names 'std::function<void ()>', which has no cute class yet.
-  - Qt's 'qint64 QProcess::readData(char *data, qint64 maxlen)': names
-    'char', which has no cute class yet.
+  - Qt's 'qint64 QProcess::readData(char *data, qint64 maxlen)': takes the
+    address of numbers Qt writes, 'char', and Python cannot know how many Qt
+    writes there.
   - Qt's 'const QProcessPrivate *QProcess::d_func() const': takes in Python
     what 'QProcessPrivate *QProcess::d_func()' takes.
   - Qt's 'Use_setChildProcessModifier_Instead QProcess::setupChildProcess()':
@@ -204,9 +207,10 @@ class QProcess(QIODevice):
     What exists
     -----------
 
-    No function of Qt's QProcess::UnixProcessParameters yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QProcess::UnixProcessParameters yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QProcess::UnixProcessParameters that Python can read are attributes, 1 in
+    all: 'lowestFileDescriptorToClose'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -214,6 +218,9 @@ class QProcess(QIODevice):
     - Qt's 'QProcess::UnixProcessParameters::~UnixProcessParameters()': the
       destructor: Python removes its C++ QProcess::UnixProcessParameters by
       it, and has no other use for it.
+    - Qt's 'reads the data member UnixProcessFlags
+      QProcess::UnixProcessParameters::flags': gives the enum
+      'QProcess::UnixProcessFlag', whose class cannot be named here.
 
     What to expect
     --------------
@@ -252,6 +259,13 @@ class QProcess(QIODevice):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QProcess::UnixProcessParameters, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    lowestFileDescriptorToClose = Field()
 
     #  Virtual Variables
 
@@ -259,9 +273,39 @@ class QProcess(QIODevice):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @lowestFileDescriptorToClose.GET
+    def _getLowestFileDescriptorToClose(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QProcess::UnixProcessParameters::lowestFileDescriptorToClose'.
+      """
+      #  reads the data member int
+      #      QProcess::UnixProcessParameters::lowestFileDescriptorToClose
+      return self.uglySide.call(
+          'ritual_get_8QProcess21UnixProcessParameters27lowestFileDescripto'
+          'rToClose',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @lowestFileDescriptorToClose.SET
+    def _setLowestFileDescriptorToClose(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QProcess::UnixProcessParameters::lowestFileDescriptorToClose'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('lowestFileDescriptorToClose', value, int)
+      #  writes the data member int
+      #      QProcess::UnixProcessParameters::lowestFileDescriptorToClose
+      self.uglySide.call(
+          'ritual_set_8QProcess21UnixProcessParameters27lowestFileDescripto'
+          'rToClose',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -271,9 +315,63 @@ class QProcess(QIODevice):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> UnixProcessParameters:
+      """
+      Gives a new QProcess::UnixProcessParameters made by Qt's copy
+      constructor: a C++ QProcess::UnixProcessParameters of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QProcess.UnixProcessParameters(self)
+
+    def __deepcopy__(self, memo: dict) -> UnixProcessParameters:
+      """As '__copy__': C++ copies a QProcess::UnixProcessParameters whole."""
+      return QProcess.UnixProcessParameters(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QProcess::UnixProcessParameters::UnixProcessParameters()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qprocess-unixprocessparameters.html
+      """
+      #  QProcess::UnixProcessParameters::UnixProcessParameters()
+      self._noteCreation(
+          QProcess.UnixProcessParameters, lambda: Rituals.call(
+              'ritual_ZN8QProcess21UnixProcessParametersC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QProcess.UnixProcessParameters) -> None:
+      """
+      Notes what was given, for Qt's
+      'QProcess::UnixProcessParameters::UnixProcessParameters(const
+      QProcess::UnixProcessParameters &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qprocess-unixprocessparameters.html
+
+      Parameters
+      ----------
+
+      other : QProcess.UnixProcessParameters
+        Passed on as a value: Qt reads the C++
+        QProcess::UnixProcessParameters, which stays Python's own.
+      """
+      #  QProcess::UnixProcessParameters::UnixProcessParameters(const
+      #      QProcess::UnixProcessParameters &other)
+      self._noteCreation(
+          QProcess.UnixProcessParameters, lambda: Rituals.call(
+              'ritual_ZN8QProcess21UnixProcessParametersC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1616,9 +1714,8 @@ class QProcess(QIODevice):
         'ritual_ZN8QProcess22readyReadStandardErrorENS_14QPrivateSignalE',
     )
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def writeData(self, data: Optional[str], len: int) -> int:
+  @overload(bytes)
+  def writeData(self, data: bytes) -> int:
     """
     Calls Qt's 'qint64 QProcess::writeData(const char *data, qint64 len)'.
 
@@ -1627,15 +1724,13 @@ class QProcess(QIODevice):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  qint64 QProcess::writeData(const char *data, qint64 len)
     return self.uglySide.call(
-        'ritual_ZN8QProcess9writeDataEPKcx', self._bytesOf(data), len,
+        'ritual_ZN8QProcess9writeDataEPKcx', data, len(data),
     )
 
   def d_func(self) -> Optional[QProcessPrivate]:

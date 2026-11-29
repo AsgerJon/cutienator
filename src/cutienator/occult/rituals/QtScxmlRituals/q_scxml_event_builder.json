@@ -16,6 +16,59 @@
     "ritual_ZN18QScxmlEventBuilder11submitErrorERK7QStringS2_S2_": [
       "nothing", "address", "text", "text", "text"
     ],
-    "ritual_ZN18QScxmlEventBuilderD1Ev": ["nothing", "address"]
+    "ritual_ZN18QScxmlEventBuilderD1Ev": ["nothing", "address"],
+    "ritual_ZN18QScxmlEventBuilderC1ERKS_": ["address", "address"],
+    "ritual_get_18QScxmlEventBuilder12stateMachine": ["address", "address"],
+    "ritual_set_18QScxmlEventBuilder12stateMachine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QScxmlEventBuilder19instructionLocation": [
+      "int", "address"
+    ],
+    "ritual_set_18QScxmlEventBuilder19instructionLocation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QScxmlEventBuilder5event": ["text", "address"],
+    "ritual_set_18QScxmlEventBuilder5event": ["nothing", "address", "text"],
+    "ritual_get_18QScxmlEventBuilder9eventexpr": ["int", "address"],
+    "ritual_set_18QScxmlEventBuilder9eventexpr": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QScxmlEventBuilder8contents": ["text", "address"],
+    "ritual_set_18QScxmlEventBuilder8contents": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QScxmlEventBuilder11contentExpr": ["int", "address"],
+    "ritual_set_18QScxmlEventBuilder11contentExpr": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QScxmlEventBuilder6params": ["address", "address"],
+    "ritual_set_18QScxmlEventBuilder6params": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QScxmlEventBuilder9eventType": ["int", "address"],
+    "ritual_set_18QScxmlEventBuilder9eventType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QScxmlEventBuilder2id": ["text", "address"],
+    "ritual_set_18QScxmlEventBuilder2id": ["nothing", "address", "text"],
+    "ritual_get_18QScxmlEventBuilder10idLocation": ["text", "address"],
+    "ritual_set_18QScxmlEventBuilder10idLocation": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QScxmlEventBuilder6target": ["text", "address"],
+    "ritual_set_18QScxmlEventBuilder6target": ["nothing", "address", "text"],
+    "ritual_get_18QScxmlEventBuilder10targetexpr": ["int", "address"],
+    "ritual_set_18QScxmlEventBuilder10targetexpr": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QScxmlEventBuilder4type": ["text", "address"],
+    "ritual_set_18QScxmlEventBuilder4type": ["nothing", "address", "text"],
+    "ritual_get_18QScxmlEventBuilder8typeexpr": ["int", "address"],
+    "ritual_set_18QScxmlEventBuilder8typeexpr": ["nothing", "address", "int"],
+    "ritual_get_18QScxmlEventBuilder8namelist": ["address", "address"],
+    "ritual_set_18QScxmlEventBuilder8namelist": [
+      "nothing", "address", "address"
+    ]
   }
 }

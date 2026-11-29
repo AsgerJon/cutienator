@@ -8,6 +8,7 @@
     "ritual_ZN13QSSGSceneDesc7TextureC1EN21QSSGRenderGraphObject4TypeERK10QByteArray": [
       "address", "unsigned int", "address"
     ],
-    "ritual_ZN13QSSGSceneDesc7TextureD1Ev": ["nothing", "address"]
+    "ritual_ZN13QSSGSceneDesc7TextureD1Ev": ["nothing", "address"],
+    "ritual_ZN13QSSGSceneDesc7TextureC1ERKS0_": ["address", "address"]
   }
 }

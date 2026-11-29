@@ -14,9 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QIcon, QIconLoaderEngineEntry
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -45,8 +49,9 @@ class ScalableEntry(QIconLoaderEngineEntry):
   -----------
 
   Every function of Qt's ScalableEntry that has a ritual and that Python can
-  call so far, 1 name in all: 'pixmap'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  call so far, 1 name in all: 'pixmap'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's ScalableEntry that Python
+  can read are attributes, 1 in all: 'svgIcon'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,6 +95,12 @@ class ScalableEntry(QIconLoaderEngineEntry):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ScalableEntry, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  svgIcon = Field()
 
   #  Virtual Variables
 
@@ -97,9 +108,33 @@ class ScalableEntry(QIconLoaderEngineEntry):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @svgIcon.GET
+  def _getSvgIcon(self) -> QIcon:
+    """
+    Reads Qt's data member 'QIcon ScalableEntry::svgIcon' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this ScalableEntry. It keeps this object alive while it is held.
+    """
+    #  reads the data member QIcon ScalableEntry::svgIcon
+    address = self.uglySide.call('ritual_get_13ScalableEntry7svgIcon')
+    return QIcon._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @svgIcon.SET
+  def _setSvgIcon(self, value: QIcon) -> None:
+    """
+    Writes Qt's data member 'QIcon ScalableEntry::svgIcon'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QIcon):
+      raise TypeException('svgIcon', value, QIcon)
+    #  writes the data member QIcon ScalableEntry::svgIcon
+    self.uglySide.call(
+        'ritual_set_13ScalableEntry7svgIcon', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -109,9 +144,53 @@ class ScalableEntry(QIconLoaderEngineEntry):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ScalableEntry:
+    """
+    Gives a new ScalableEntry made by Qt's copy constructor: a C++
+    ScalableEntry of its own, which Python owns, holding what this one holds.
+    """
+    return ScalableEntry(self)
+
+  def __deepcopy__(self, memo: dict) -> ScalableEntry:
+    """As '__copy__': C++ copies a ScalableEntry whole."""
+    return ScalableEntry(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'ScalableEntry::ScalableEntry()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/scalableentry.html#ScalableEntry
+    """
+    #  ScalableEntry::ScalableEntry()
+    self._noteCreation(ScalableEntry, lambda: Rituals.call(
+        'ritual_ZN13ScalableEntryC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ScalableEntry) -> None:
+    """
+    Notes what was given, for Qt's 'ScalableEntry::ScalableEntry(const
+    ScalableEntry &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/scalableentry.html#ScalableEntry
+
+    Parameters
+    ----------
+
+    other : ScalableEntry
+      Passed on as a value: Qt reads the C++ ScalableEntry, which stays
+      Python's own.
+    """
+    #  ScalableEntry::ScalableEntry(const ScalableEntry &other)
+    self._noteCreation(ScalableEntry, lambda: Rituals.call(
+        'ritual_ZN13ScalableEntryC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

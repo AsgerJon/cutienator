@@ -534,3 +534,58 @@ void ritual_ZN18qdesigner_internal10ActionView18slotCurrentChangedEP7QAction(
   static_cast<QObject *>(self)->qt_metacall(
       QMetaObject::InvokeMetaMethod, index, arguments);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ActionModel *
+//      qdesigner_internal::ActionView::m_model
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::ActionModel *ritual_get_18qdesigner_internal10ActionView7m_model(
+    qdesigner_internal::ActionView *self) {
+  return self->m_model;
+}
+
+//  writes the data member ActionModel *
+//      qdesigner_internal::ActionView::m_model
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal10ActionView7m_model(
+    qdesigner_internal::ActionView *self,
+    qdesigner_internal::ActionModel *value) {
+  self->m_model = value;
+}
+
+//  reads the data member ActionTreeView *
+//      qdesigner_internal::ActionView::m_actionTreeView
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::ActionTreeView *ritual_get_18qdesigner_internal10ActionView16m_actionTreeView(
+    qdesigner_internal::ActionView *self) {
+  return self->m_actionTreeView;
+}
+
+//  writes the data member ActionTreeView *
+//      qdesigner_internal::ActionView::m_actionTreeView
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal10ActionView16m_actionTreeView(
+    qdesigner_internal::ActionView *self,
+    qdesigner_internal::ActionTreeView *value) {
+  self->m_actionTreeView = value;
+}
+
+//  reads the data member ActionListView *
+//      qdesigner_internal::ActionView::m_actionListView
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::ActionListView *ritual_get_18qdesigner_internal10ActionView16m_actionListView(
+    qdesigner_internal::ActionView *self) {
+  return self->m_actionListView;
+}
+
+//  writes the data member ActionListView *
+//      qdesigner_internal::ActionView::m_actionListView
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal10ActionView16m_actionListView(
+    qdesigner_internal::ActionView *self,
+    qdesigner_internal::ActionListView *value) {
+  self->m_actionListView = value;
+}

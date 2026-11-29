@@ -52,6 +52,9 @@ class QTextDocumentWriter(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QTextDocumentWriter::~QTextDocumentWriter()': the destructor:
     Python never removes a C++ QTextDocumentWriter.
+  - Qt's 'reads the data member QTextDocumentWriterPrivate *
+    QTextDocumentWriter::d': gives 'QTextDocumentWriterPrivate', which has no
+    cute class yet.
 
   What has no ritual
   ------------------

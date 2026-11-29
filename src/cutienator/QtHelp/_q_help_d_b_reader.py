@@ -14,11 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from ..QtCore import QObject, QStringList
+from ..QtCore import QList, QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -42,7 +45,9 @@ class QHelpDBReader(QObject):
   'virtualFolder', 'version', 'fileData', 'customFilters',
   'filterAttributes', 'metaData', 'versionHeuristic', 'quote'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QHelpDBReader that Python can read are
+  attributes, 5 in all: 'm_initDone', 'm_dbName', 'm_uniqueId', 'm_error',
+  'm_namespace'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,9 +107,10 @@ class QHelpDBReader(QObject):
     What exists
     -----------
 
-    No function of Qt's QHelpDBReader::ContentsItem yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QHelpDBReader::ContentsItem yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QHelpDBReader::ContentsItem that Python can read are attributes, 2 in
+    all: 'data', 'filterAttributes'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -149,6 +155,14 @@ class QHelpDBReader(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QHelpDBReader::ContentsItem, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    data = Field()
+    filterAttributes = Field()
 
     #  Virtual Variables
 
@@ -156,9 +170,73 @@ class QHelpDBReader(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @data.GET
+    def _getData(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray QHelpDBReader::ContentsItem::data'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QHelpDBReader::ContentsItem. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QByteArray QHelpDBReader::ContentsItem::data
+      address = self.uglySide.call(
+          'ritual_get_13QHelpDBReader12ContentsItem4data',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @filterAttributes.GET
+    def _getFilterAttributes(self) -> QStringList:
+      """
+      Reads Qt's data member 'QStringList
+      QHelpDBReader::ContentsItem::filterAttributes' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QHelpDBReader::ContentsItem. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QStringList
+      #      QHelpDBReader::ContentsItem::filterAttributes
+      address = self.uglySide.call(
+          'ritual_get_13QHelpDBReader12ContentsItem16filterAttributes',
+      )
+      return QStringList._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @data.SET
+    def _setData(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray QHelpDBReader::ContentsItem::data'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('data', value, QByteArray)
+      #  writes the data member QByteArray QHelpDBReader::ContentsItem::data
+      self.uglySide.call(
+          'ritual_set_13QHelpDBReader12ContentsItem4data',
+          self._valueOf(value),
+      )
+
+    @filterAttributes.SET
+    def _setFilterAttributes(self, value: QStringList) -> None:
+      """
+      Writes Qt's data member 'QStringList
+      QHelpDBReader::ContentsItem::filterAttributes'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QStringList(value)
+      if not isinstance(value, QStringList):
+        raise TypeException('filterAttributes', value, QStringList)
+      #  writes the data member QStringList
+      #      QHelpDBReader::ContentsItem::filterAttributes
+      self.uglySide.call(
+          'ritual_set_13QHelpDBReader12ContentsItem16filterAttributes',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -168,9 +246,60 @@ class QHelpDBReader(QObject):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ContentsItem:
+      """
+      Gives a new QHelpDBReader::ContentsItem made by Qt's copy constructor:
+      a C++ QHelpDBReader::ContentsItem of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QHelpDBReader.ContentsItem(self)
+
+    def __deepcopy__(self, memo: dict) -> ContentsItem:
+      """As '__copy__': C++ copies a QHelpDBReader::ContentsItem whole."""
+      return QHelpDBReader.ContentsItem(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QHelpDBReader::ContentsItem::ContentsItem()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qhelpdbreader-contentsitem.html#ContentsItem
+      """
+      #  QHelpDBReader::ContentsItem::ContentsItem()
+      self._noteCreation(QHelpDBReader.ContentsItem, lambda: Rituals.call(
+          'ritual_ZN13QHelpDBReader12ContentsItemC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QHelpDBReader.ContentsItem) -> None:
+      """
+      Notes what was given, for Qt's
+      'QHelpDBReader::ContentsItem::ContentsItem(const
+      QHelpDBReader::ContentsItem &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qhelpdbreader-contentsitem.html#ContentsItem
+
+      Parameters
+      ----------
+
+      other : QHelpDBReader.ContentsItem
+        Passed on as a value: Qt reads the C++ QHelpDBReader::ContentsItem,
+        which stays Python's own.
+      """
+      #  QHelpDBReader::ContentsItem::ContentsItem(const
+      #      QHelpDBReader::ContentsItem &other)
+      self._noteCreation(QHelpDBReader.ContentsItem, lambda: Rituals.call(
+          'ritual_ZN13QHelpDBReader12ContentsItemC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -192,6 +321,19 @@ class QHelpDBReader(QObject):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<QHelpDBReader::ContentsItem>': the list of
+  #  QHelpDBReader::ContentsItem, which 'QList[ContentsItem]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  QHelpDBReader::ContentsItem.
+  QList.createKind(
+      ContentsItem, 'value',
+      make='ritual_list_make_QHelpDBReader__ContentsItem',
+      add='ritual_list_add_QHelpDBReader__ContentsItem',
+      size='ritual_list_size_QHelpDBReader__ContentsItem',
+      at='ritual_list_at_QHelpDBReader__ContentsItem',
+      drop='ritual_list_drop_QHelpDBReader__ContentsItem',
+  )
+
   class FileItem(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QHelpDBReader::FileItem: a plain Python object
@@ -204,8 +346,10 @@ class QHelpDBReader(QObject):
     What exists
     -----------
 
-    No function of Qt's QHelpDBReader::FileItem yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QHelpDBReader::FileItem yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QHelpDBReader::FileItem that Python can read are attributes, 3 in all:
+    'name', 'title', 'filterAttributes'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -250,6 +394,15 @@ class QHelpDBReader(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QHelpDBReader::FileItem, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    name = Field()
+    title = Field()
+    filterAttributes = Field()
 
     #  Virtual Variables
 
@@ -257,9 +410,80 @@ class QHelpDBReader(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> str:
+      """
+      Reads Qt's data member 'QString QHelpDBReader::FileItem::name'.
+      """
+      #  reads the data member QString QHelpDBReader::FileItem::name
+      return self.uglySide.call('ritual_get_13QHelpDBReader8FileItem4name')
+
+    @title.GET
+    def _getTitle(self) -> str:
+      """
+      Reads Qt's data member 'QString QHelpDBReader::FileItem::title'.
+      """
+      #  reads the data member QString QHelpDBReader::FileItem::title
+      return self.uglySide.call('ritual_get_13QHelpDBReader8FileItem5title')
+
+    @filterAttributes.GET
+    def _getFilterAttributes(self) -> QStringList:
+      """
+      Reads Qt's data member 'QStringList
+      QHelpDBReader::FileItem::filterAttributes' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QHelpDBReader::FileItem. It keeps this object alive while it is held.
+      """
+      #  reads the data member QStringList
+      #      QHelpDBReader::FileItem::filterAttributes
+      address = self.uglySide.call(
+          'ritual_get_13QHelpDBReader8FileItem16filterAttributes',
+      )
+      return QStringList._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QHelpDBReader::FileItem::name'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('name', value, str)
+      #  writes the data member QString QHelpDBReader::FileItem::name
+      self.uglySide.call('ritual_set_13QHelpDBReader8FileItem4name', value)
+
+    @title.SET
+    def _setTitle(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QHelpDBReader::FileItem::title'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('title', value, str)
+      #  writes the data member QString QHelpDBReader::FileItem::title
+      self.uglySide.call('ritual_set_13QHelpDBReader8FileItem5title', value)
+
+    @filterAttributes.SET
+    def _setFilterAttributes(self, value: QStringList) -> None:
+      """
+      Writes Qt's data member 'QStringList
+      QHelpDBReader::FileItem::filterAttributes'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QStringList(value)
+      if not isinstance(value, QStringList):
+        raise TypeException('filterAttributes', value, QStringList)
+      #  writes the data member QStringList
+      #      QHelpDBReader::FileItem::filterAttributes
+      self.uglySide.call(
+          'ritual_set_13QHelpDBReader8FileItem16filterAttributes',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -269,9 +493,57 @@ class QHelpDBReader(QObject):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> FileItem:
+      """
+      Gives a new QHelpDBReader::FileItem made by Qt's copy constructor: a
+      C++ QHelpDBReader::FileItem of its own, which Python owns, holding what
+      this one holds.
+      """
+      return QHelpDBReader.FileItem(self)
+
+    def __deepcopy__(self, memo: dict) -> FileItem:
+      """As '__copy__': C++ copies a QHelpDBReader::FileItem whole."""
+      return QHelpDBReader.FileItem(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QHelpDBReader::FileItem::FileItem()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qhelpdbreader-fileitem.html#FileItem
+      """
+      #  QHelpDBReader::FileItem::FileItem()
+      self._noteCreation(QHelpDBReader.FileItem, lambda: Rituals.call(
+          'ritual_ZN13QHelpDBReader8FileItemC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QHelpDBReader.FileItem) -> None:
+      """
+      Notes what was given, for Qt's 'QHelpDBReader::FileItem::FileItem(const
+      QHelpDBReader::FileItem &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qhelpdbreader-fileitem.html#FileItem
+
+      Parameters
+      ----------
+
+      other : QHelpDBReader.FileItem
+        Passed on as a value: Qt reads the C++ QHelpDBReader::FileItem, which
+        stays Python's own.
+      """
+      #  QHelpDBReader::FileItem::FileItem(const QHelpDBReader::FileItem
+      #      &other)
+      self._noteCreation(QHelpDBReader.FileItem, lambda: Rituals.call(
+          'ritual_ZN13QHelpDBReader8FileItemC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -293,6 +565,18 @@ class QHelpDBReader(QObject):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<QHelpDBReader::FileItem>': the list of
+  #  QHelpDBReader::FileItem, which 'QList[FileItem]' gives. It is made here,
+  #  so that there is one as soon as there can be a QHelpDBReader::FileItem.
+  QList.createKind(
+      FileItem, 'value',
+      make='ritual_list_make_QHelpDBReader__FileItem',
+      add='ritual_list_add_QHelpDBReader__FileItem',
+      size='ritual_list_size_QHelpDBReader__FileItem',
+      at='ritual_list_at_QHelpDBReader__FileItem',
+      drop='ritual_list_drop_QHelpDBReader__FileItem',
+  )
+
   class IndexItem(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QHelpDBReader::IndexItem: a plain Python object
@@ -306,8 +590,11 @@ class QHelpDBReader(QObject):
     What exists
     -----------
 
-    No function of Qt's QHelpDBReader::IndexItem yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QHelpDBReader::IndexItem yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QHelpDBReader::IndexItem that Python can read are attributes, 5 in all:
+    'name', 'identifier', 'fileId', 'anchor', 'filterAttributes'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -352,6 +639,17 @@ class QHelpDBReader(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QHelpDBReader::IndexItem, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    name = Field()
+    identifier = Field()
+    fileId = Field()
+    anchor = Field()
+    filterAttributes = Field()
 
     #  Virtual Variables
 
@@ -359,9 +657,130 @@ class QHelpDBReader(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> str:
+      """
+      Reads Qt's data member 'QString QHelpDBReader::IndexItem::name'.
+      """
+      #  reads the data member QString QHelpDBReader::IndexItem::name
+      return self.uglySide.call('ritual_get_13QHelpDBReader9IndexItem4name')
+
+    @identifier.GET
+    def _getIdentifier(self) -> str:
+      """
+      Reads Qt's data member 'QString QHelpDBReader::IndexItem::identifier'.
+      """
+      #  reads the data member QString QHelpDBReader::IndexItem::identifier
+      return self.uglySide.call(
+          'ritual_get_13QHelpDBReader9IndexItem10identifier',
+      )
+
+    @fileId.GET
+    def _getFileId(self) -> int:
+      """
+      Reads Qt's data member 'int QHelpDBReader::IndexItem::fileId'.
+      """
+      #  reads the data member int QHelpDBReader::IndexItem::fileId
+      return self.uglySide.call(
+          'ritual_get_13QHelpDBReader9IndexItem6fileId',
+      )
+
+    @anchor.GET
+    def _getAnchor(self) -> str:
+      """
+      Reads Qt's data member 'QString QHelpDBReader::IndexItem::anchor'.
+      """
+      #  reads the data member QString QHelpDBReader::IndexItem::anchor
+      return self.uglySide.call(
+          'ritual_get_13QHelpDBReader9IndexItem6anchor',
+      )
+
+    @filterAttributes.GET
+    def _getFilterAttributes(self) -> QStringList:
+      """
+      Reads Qt's data member 'QStringList
+      QHelpDBReader::IndexItem::filterAttributes' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QHelpDBReader::IndexItem. It keeps this object alive while it is held.
+      """
+      #  reads the data member QStringList
+      #      QHelpDBReader::IndexItem::filterAttributes
+      address = self.uglySide.call(
+          'ritual_get_13QHelpDBReader9IndexItem16filterAttributes',
+      )
+      return QStringList._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QHelpDBReader::IndexItem::name'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('name', value, str)
+      #  writes the data member QString QHelpDBReader::IndexItem::name
+      self.uglySide.call('ritual_set_13QHelpDBReader9IndexItem4name', value)
+
+    @identifier.SET
+    def _setIdentifier(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QHelpDBReader::IndexItem::identifier'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('identifier', value, str)
+      #  writes the data member QString QHelpDBReader::IndexItem::identifier
+      self.uglySide.call(
+          'ritual_set_13QHelpDBReader9IndexItem10identifier', value,
+      )
+
+    @fileId.SET
+    def _setFileId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QHelpDBReader::IndexItem::fileId'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('fileId', value, int)
+      #  writes the data member int QHelpDBReader::IndexItem::fileId
+      self.uglySide.call(
+          'ritual_set_13QHelpDBReader9IndexItem6fileId', value,
+      )
+
+    @anchor.SET
+    def _setAnchor(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QHelpDBReader::IndexItem::anchor'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('anchor', value, str)
+      #  writes the data member QString QHelpDBReader::IndexItem::anchor
+      self.uglySide.call(
+          'ritual_set_13QHelpDBReader9IndexItem6anchor', value,
+      )
+
+    @filterAttributes.SET
+    def _setFilterAttributes(self, value: QStringList) -> None:
+      """
+      Writes Qt's data member 'QStringList
+      QHelpDBReader::IndexItem::filterAttributes'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QStringList(value)
+      if not isinstance(value, QStringList):
+        raise TypeException('filterAttributes', value, QStringList)
+      #  writes the data member QStringList
+      #      QHelpDBReader::IndexItem::filterAttributes
+      self.uglySide.call(
+          'ritual_set_13QHelpDBReader9IndexItem16filterAttributes',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -371,9 +790,58 @@ class QHelpDBReader(QObject):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> IndexItem:
+      """
+      Gives a new QHelpDBReader::IndexItem made by Qt's copy constructor: a
+      C++ QHelpDBReader::IndexItem of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QHelpDBReader.IndexItem(self)
+
+    def __deepcopy__(self, memo: dict) -> IndexItem:
+      """As '__copy__': C++ copies a QHelpDBReader::IndexItem whole."""
+      return QHelpDBReader.IndexItem(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QHelpDBReader::IndexItem::IndexItem()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qhelpdbreader-indexitem.html#IndexItem
+      """
+      #  QHelpDBReader::IndexItem::IndexItem()
+      self._noteCreation(QHelpDBReader.IndexItem, lambda: Rituals.call(
+          'ritual_ZN13QHelpDBReader9IndexItemC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QHelpDBReader.IndexItem) -> None:
+      """
+      Notes what was given, for Qt's
+      'QHelpDBReader::IndexItem::IndexItem(const QHelpDBReader::IndexItem
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qhelpdbreader-indexitem.html#IndexItem
+
+      Parameters
+      ----------
+
+      other : QHelpDBReader.IndexItem
+        Passed on as a value: Qt reads the C++ QHelpDBReader::IndexItem,
+        which stays Python's own.
+      """
+      #  QHelpDBReader::IndexItem::IndexItem(const QHelpDBReader::IndexItem
+      #      &other)
+      self._noteCreation(QHelpDBReader.IndexItem, lambda: Rituals.call(
+          'ritual_ZN13QHelpDBReader9IndexItemC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -395,6 +863,19 @@ class QHelpDBReader(QObject):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<QHelpDBReader::IndexItem>': the list of
+  #  QHelpDBReader::IndexItem, which 'QList[IndexItem]' gives. It is made
+  #  here, so that there is one as soon as there can be a
+  #  QHelpDBReader::IndexItem.
+  QList.createKind(
+      IndexItem, 'value',
+      make='ritual_list_make_QHelpDBReader__IndexItem',
+      add='ritual_list_add_QHelpDBReader__IndexItem',
+      size='ritual_list_size_QHelpDBReader__IndexItem',
+      at='ritual_list_at_QHelpDBReader__IndexItem',
+      drop='ritual_list_drop_QHelpDBReader__IndexItem',
+  )
+
   class IndexTable(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QHelpDBReader::IndexTable: a plain Python object
@@ -408,8 +889,10 @@ class QHelpDBReader(QObject):
     What exists
     -----------
 
-    No function of Qt's QHelpDBReader::IndexTable yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QHelpDBReader::IndexTable yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QHelpDBReader::IndexTable that Python can read are attributes, 1 in all:
+    'usedFilterAttributes'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -417,6 +900,21 @@ class QHelpDBReader(QObject):
     - Qt's 'QHelpDBReader::IndexTable::~IndexTable()': the destructor: Python
       removes its C++ QHelpDBReader::IndexTable by it, and has no other use
       for it.
+    - Qt's 'reads the data member QList<IndexItem>
+      QHelpDBReader::IndexTable::indexItems': a list of
+      'QHelpDBReader::IndexItem': names 'QHelpDBReader::IndexItem', which
+      stands beside this class inside 'QHelpDBReader' and cannot be named
+      from here.
+    - Qt's 'reads the data member QList<FileItem>
+      QHelpDBReader::IndexTable::fileItems': a list of
+      'QHelpDBReader::FileItem': names 'QHelpDBReader::FileItem', which
+      stands beside this class inside 'QHelpDBReader' and cannot be named
+      from here.
+    - Qt's 'reads the data member QList<ContentsItem>
+      QHelpDBReader::IndexTable::contentsItems': a list of
+      'QHelpDBReader::ContentsItem': names 'QHelpDBReader::ContentsItem',
+      which stands beside this class inside 'QHelpDBReader' and cannot be
+      named from here.
 
     What to expect
     --------------
@@ -454,6 +952,13 @@ class QHelpDBReader(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QHelpDBReader::IndexTable, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    usedFilterAttributes = Field()
 
     #  Virtual Variables
 
@@ -461,9 +966,43 @@ class QHelpDBReader(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @usedFilterAttributes.GET
+    def _getUsedFilterAttributes(self) -> QStringList:
+      """
+      Reads Qt's data member 'QStringList
+      QHelpDBReader::IndexTable::usedFilterAttributes' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QHelpDBReader::IndexTable. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QStringList
+      #      QHelpDBReader::IndexTable::usedFilterAttributes
+      address = self.uglySide.call(
+          'ritual_get_13QHelpDBReader10IndexTable20usedFilterAttributes',
+      )
+      return QStringList._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @usedFilterAttributes.SET
+    def _setUsedFilterAttributes(self, value: QStringList) -> None:
+      """
+      Writes Qt's data member 'QStringList
+      QHelpDBReader::IndexTable::usedFilterAttributes'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QStringList(value)
+      if not isinstance(value, QStringList):
+        raise TypeException('usedFilterAttributes', value, QStringList)
+      #  writes the data member QStringList
+      #      QHelpDBReader::IndexTable::usedFilterAttributes
+      self.uglySide.call(
+          'ritual_set_13QHelpDBReader10IndexTable20usedFilterAttributes',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -473,9 +1012,60 @@ class QHelpDBReader(QObject):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> IndexTable:
+      """
+      Gives a new QHelpDBReader::IndexTable made by Qt's copy constructor: a
+      C++ QHelpDBReader::IndexTable of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QHelpDBReader.IndexTable(self)
+
+    def __deepcopy__(self, memo: dict) -> IndexTable:
+      """As '__copy__': C++ copies a QHelpDBReader::IndexTable whole."""
+      return QHelpDBReader.IndexTable(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QHelpDBReader::IndexTable::IndexTable()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qhelpdbreader-indextable.html#IndexTable
+      """
+      #  QHelpDBReader::IndexTable::IndexTable()
+      self._noteCreation(QHelpDBReader.IndexTable, lambda: Rituals.call(
+          'ritual_ZN13QHelpDBReader10IndexTableC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QHelpDBReader.IndexTable) -> None:
+      """
+      Notes what was given, for Qt's
+      'QHelpDBReader::IndexTable::IndexTable(const QHelpDBReader::IndexTable
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qhelpdbreader-indextable.html#IndexTable
+
+      Parameters
+      ----------
+
+      other : QHelpDBReader.IndexTable
+        Passed on as a value: Qt reads the C++ QHelpDBReader::IndexTable,
+        which stays Python's own.
+      """
+      #  QHelpDBReader::IndexTable::IndexTable(const
+      #      QHelpDBReader::IndexTable &other)
+      self._noteCreation(QHelpDBReader.IndexTable, lambda: Rituals.call(
+          'ritual_ZN13QHelpDBReader10IndexTableC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -550,12 +1140,62 @@ class QHelpDBReader(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHelpDBReader, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_initDone = Field()
+  m_dbName = Field()
+  m_uniqueId = Field()
+  m_error = Field()
+  m_namespace = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_initDone.GET
+  def _getM_initDone(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHelpDBReader::m_initDone'.
+    """
+    #  reads the data member bool QHelpDBReader::m_initDone
+    return self.uglySide.call('ritual_get_13QHelpDBReader10m_initDone')
+
+  @m_dbName.GET
+  def _getM_dbName(self) -> str:
+    """
+    Reads Qt's data member 'QString QHelpDBReader::m_dbName'.
+    """
+    #  reads the data member QString QHelpDBReader::m_dbName
+    return self.uglySide.call('ritual_get_13QHelpDBReader8m_dbName')
+
+  @m_uniqueId.GET
+  def _getM_uniqueId(self) -> str:
+    """
+    Reads Qt's data member 'QString QHelpDBReader::m_uniqueId'.
+    """
+    #  reads the data member QString QHelpDBReader::m_uniqueId
+    return self.uglySide.call('ritual_get_13QHelpDBReader10m_uniqueId')
+
+  @m_error.GET
+  def _getM_error(self) -> str:
+    """
+    Reads Qt's data member 'QString QHelpDBReader::m_error'.
+    """
+    #  reads the data member QString QHelpDBReader::m_error
+    return self.uglySide.call('ritual_get_13QHelpDBReader7m_error')
+
+  @m_namespace.GET
+  def _getM_namespace(self) -> str:
+    """
+    Reads Qt's data member 'QString QHelpDBReader::m_namespace'.
+    """
+    #  reads the data member QString QHelpDBReader::m_namespace
+    return self.uglySide.call('ritual_get_13QHelpDBReader11m_namespace')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -753,6 +1393,61 @@ class QHelpDBReader(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_initDone.SET
+  def _setM_initDone(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHelpDBReader::m_initDone'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_initDone', value, bool)
+    #  writes the data member bool QHelpDBReader::m_initDone
+    self.uglySide.call('ritual_set_13QHelpDBReader10m_initDone', value)
+
+  @m_dbName.SET
+  def _setM_dbName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QHelpDBReader::m_dbName'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_dbName', value, str)
+    #  writes the data member QString QHelpDBReader::m_dbName
+    self.uglySide.call('ritual_set_13QHelpDBReader8m_dbName', value)
+
+  @m_uniqueId.SET
+  def _setM_uniqueId(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QHelpDBReader::m_uniqueId'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_uniqueId', value, str)
+    #  writes the data member QString QHelpDBReader::m_uniqueId
+    self.uglySide.call('ritual_set_13QHelpDBReader10m_uniqueId', value)
+
+  @m_error.SET
+  def _setM_error(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QHelpDBReader::m_error'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_error', value, str)
+    #  writes the data member QString QHelpDBReader::m_error
+    self.uglySide.call('ritual_set_13QHelpDBReader7m_error', value)
+
+  @m_namespace.SET
+  def _setM_namespace(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QHelpDBReader::m_namespace'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_namespace', value, str)
+    #  writes the data member QString QHelpDBReader::m_namespace
+    self.uglySide.call('ritual_set_13QHelpDBReader11m_namespace', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -20,3 +20,68 @@ void ritual_ZN32QNetworkAuthenticationCredentialD1Ev(
     QNetworkAuthenticationCredential *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  QNetworkAuthenticationCredential::QNetworkAuthenticationCredential()
+extern "C" Q_DECL_EXPORT
+QNetworkAuthenticationCredential *ritual_ZN32QNetworkAuthenticationCredentialC1Ev() {
+  return new QNetworkAuthenticationCredential();
+}
+
+//  QNetworkAuthenticationCredential::QNetworkAuthenticationCredential(const
+//      QNetworkAuthenticationCredential &other)
+extern "C" Q_DECL_EXPORT
+QNetworkAuthenticationCredential *ritual_ZN32QNetworkAuthenticationCredentialC1ERKS_(
+    const QNetworkAuthenticationCredential *other) {
+  return new QNetworkAuthenticationCredential(*other);
+}
+
+//  reads the data member QString QNetworkAuthenticationCredential::domain
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_32QNetworkAuthenticationCredential6domain(
+    QNetworkAuthenticationCredential *self) {
+  return new QString(self->domain);
+}
+
+//  writes the data member QString QNetworkAuthenticationCredential::domain
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QNetworkAuthenticationCredential6domain(
+    QNetworkAuthenticationCredential *self,
+    const QString *value) {
+  self->domain = *value;
+}
+
+//  reads the data member QString QNetworkAuthenticationCredential::user
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_32QNetworkAuthenticationCredential4user(
+    QNetworkAuthenticationCredential *self) {
+  return new QString(self->user);
+}
+
+//  writes the data member QString QNetworkAuthenticationCredential::user
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QNetworkAuthenticationCredential4user(
+    QNetworkAuthenticationCredential *self,
+    const QString *value) {
+  self->user = *value;
+}
+
+//  reads the data member QString QNetworkAuthenticationCredential::password
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_32QNetworkAuthenticationCredential8password(
+    QNetworkAuthenticationCredential *self) {
+  return new QString(self->password);
+}
+
+//  writes the data member QString QNetworkAuthenticationCredential::password
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QNetworkAuthenticationCredential8password(
+    QNetworkAuthenticationCredential *self,
+    const QString *value) {
+  self->password = *value;
+}

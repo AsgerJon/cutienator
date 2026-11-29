@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
@@ -49,6 +51,9 @@ class QGfxSourceProxyME(QQuickItem):
   'outputChanged', 'sourceRectChanged', 'activeChanged',
   'interpolationChanged', 'repolish', 'findLayer'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QGfxSourceProxyME that Python can read are
+  attributes, 5 in all: 'm_sourceRect', 'm_input', 'm_output', 'm_proxy',
+  'm_interpolation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -152,12 +157,78 @@ class QGfxSourceProxyME(QQuickItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGfxSourceProxyME, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_sourceRect = Field()
+  m_input = Field()
+  m_output = Field()
+  m_proxy = Field()
+  m_interpolation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sourceRect.GET
+  def _getM_sourceRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QGfxSourceProxyME::m_sourceRect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QGfxSourceProxyME. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRectF QGfxSourceProxyME::m_sourceRect
+    address = self.uglySide.call(
+        'ritual_get_17QGfxSourceProxyME12m_sourceRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_input.GET
+  def _getM_input(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem * QGfxSourceProxyME::m_input'.
+    """
+    #  reads the data member QQuickItem * QGfxSourceProxyME::m_input
+    address = self.uglySide.call('ritual_get_17QGfxSourceProxyME7m_input')
+    return QQuickItem._cuteAt(address)
+
+  @m_output.GET
+  def _getM_output(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem * QGfxSourceProxyME::m_output'.
+    """
+    #  reads the data member QQuickItem * QGfxSourceProxyME::m_output
+    address = self.uglySide.call('ritual_get_17QGfxSourceProxyME8m_output')
+    return QQuickItem._cuteAt(address)
+
+  @m_proxy.GET
+  def _getM_proxy(self) -> Optional[QQuickShaderEffectSource]:
+    """
+    Reads Qt's data member 'QQuickShaderEffectSource *
+    QGfxSourceProxyME::m_proxy'.
+    """
+    #  reads the data member QQuickShaderEffectSource *
+    #      QGfxSourceProxyME::m_proxy
+    address = self.uglySide.call('ritual_get_17QGfxSourceProxyME7m_proxy')
+    from ..QtQuick import QQuickShaderEffectSource
+    return QQuickShaderEffectSource._cuteAt(address)
+
+  @m_interpolation.GET
+  def _getM_interpolation(self) -> Interpolation:
+    """
+    Reads Qt's data member 'QGfxSourceProxyME::Interpolation
+    QGfxSourceProxyME::m_interpolation'.
+    """
+    #  reads the data member Interpolation QGfxSourceProxyME::m_interpolation
+    return QGfxSourceProxyME.Interpolation(self.uglySide.call(
+        'ritual_get_17QGfxSourceProxyME15m_interpolation',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -264,6 +335,79 @@ class QGfxSourceProxyME(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sourceRect.SET
+  def _setM_sourceRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QGfxSourceProxyME::m_sourceRect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_sourceRect', value, QRectF)
+    #  writes the data member QRectF QGfxSourceProxyME::m_sourceRect
+    self.uglySide.call(
+        'ritual_set_17QGfxSourceProxyME12m_sourceRect', self._valueOf(value),
+    )
+
+  @m_input.SET
+  def _setM_input(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem * QGfxSourceProxyME::m_input'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('m_input', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem * QGfxSourceProxyME::m_input
+    self.uglySide.call(
+        'ritual_set_17QGfxSourceProxyME7m_input', self._addressOf(value),
+    )
+
+  @m_output.SET
+  def _setM_output(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem * QGfxSourceProxyME::m_output'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('m_output', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem * QGfxSourceProxyME::m_output
+    self.uglySide.call(
+        'ritual_set_17QGfxSourceProxyME8m_output', self._addressOf(value),
+    )
+
+  @m_proxy.SET
+  def _setM_proxy(self, value: QQuickShaderEffectSource) -> None:
+    """
+    Writes Qt's data member 'QQuickShaderEffectSource *
+    QGfxSourceProxyME::m_proxy'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickShaderEffectSource
+    if not isinstance(value, (QQuickShaderEffectSource, NoneType)):
+      raise TypeException(
+          'm_proxy', value, QQuickShaderEffectSource, NoneType)
+    #  writes the data member QQuickShaderEffectSource *
+    #      QGfxSourceProxyME::m_proxy
+    self.uglySide.call(
+        'ritual_set_17QGfxSourceProxyME7m_proxy', self._addressOf(value),
+    )
+
+  @m_interpolation.SET
+  def _setM_interpolation(self, value: Interpolation) -> None:
+    """
+    Writes Qt's data member 'QGfxSourceProxyME::Interpolation
+    QGfxSourceProxyME::m_interpolation'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QGfxSourceProxyME.Interpolation):
+      raise TypeException(
+          'm_interpolation', value, QGfxSourceProxyME.Interpolation)
+    #  writes the data member Interpolation
+    #      QGfxSourceProxyME::m_interpolation
+    self.uglySide.call(
+        'ritual_set_17QGfxSourceProxyME15m_interpolation', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

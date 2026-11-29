@@ -14,7 +14,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QSSGRenderPass
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class SSAOMapPass(QSSGRenderPass):
@@ -35,7 +45,9 @@ class SSAOMapPass(QSSGRenderPass):
   Every function of Qt's SSAOMapPass that has a ritual and that Python can
   call so far, 2 names in all: 'passType', 'resetForFrame'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's SSAOMapPass that Python can read are
+  attributes, 5 in all: 'rhiDepthTexture', 'camera', 'aoSettings', 'ps',
+  'rhiAoTexture'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,8 +58,10 @@ class SSAOMapPass(QSSGRenderPass):
   What has no ritual
   ------------------
 
-  2 of the 5 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
+  4 of the 7 functions Qt declares: 2 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file; 2 leans on
+  'vtable for SSAOMapPass', which Qt's source does not mark for use from
+  outside Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -61,6 +75,9 @@ class SSAOMapPass(QSSGRenderPass):
     is as in C++.
   - A function giving a SSAOMapPass back gives a copy the ritual made for
     Python, in a new cute SSAOMapPass.
+  - Each name of Qt's SSAOMapPass that has no cute function yet, '__init__',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -84,12 +101,83 @@ class SSAOMapPass(QSSGRenderPass):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's SSAOMapPass, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  rhiDepthTexture = Field()
+  camera = Field()
+  aoSettings = Field()
+  ps = Field()
+  rhiAoTexture = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @rhiDepthTexture.GET
+  def _getRhiDepthTexture(self) -> Optional[QSSGRhiRenderableTexture]:
+    """
+    Reads Qt's data member 'const QSSGRhiRenderableTexture *
+    SSAOMapPass::rhiDepthTexture'.
+    """
+    #  reads the data member const QSSGRhiRenderableTexture *
+    #      SSAOMapPass::rhiDepthTexture
+    address = self.uglySide.call('ritual_get_11SSAOMapPass15rhiDepthTexture')
+    from . import QSSGRhiRenderableTexture
+    return QSSGRhiRenderableTexture._cuteAt(address)
+
+  @camera.GET
+  def _getCamera(self) -> Optional[QSSGRenderCamera]:
+    """
+    Reads Qt's data member 'const QSSGRenderCamera * SSAOMapPass::camera'.
+    """
+    #  reads the data member const QSSGRenderCamera * SSAOMapPass::camera
+    address = self.uglySide.call('ritual_get_11SSAOMapPass6camera')
+    from . import QSSGRenderCamera
+    return QSSGRenderCamera._cuteAt(address)
+
+  @aoSettings.GET
+  def _getAoSettings(self) -> QSSGAmbientOcclusionSettings:
+    """
+    Reads Qt's data member 'QSSGAmbientOcclusionSettings
+    SSAOMapPass::aoSettings' in place: what it gives stands for the member
+    itself, and a change made through it changes this SSAOMapPass. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QSSGAmbientOcclusionSettings
+    #      SSAOMapPass::aoSettings
+    address = self.uglySide.call('ritual_get_11SSAOMapPass10aoSettings')
+    from ..QtQuick3DUtils import QSSGAmbientOcclusionSettings
+    return QSSGAmbientOcclusionSettings._cuteInside(address, self)
+
+  @ps.GET
+  def _getPs(self) -> QSSGRhiGraphicsPipelineState:
+    """
+    Reads Qt's data member 'QSSGRhiGraphicsPipelineState SSAOMapPass::ps' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this SSAOMapPass. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QSSGRhiGraphicsPipelineState SSAOMapPass::ps
+    address = self.uglySide.call('ritual_get_11SSAOMapPass2ps')
+    from . import QSSGRhiGraphicsPipelineState
+    return QSSGRhiGraphicsPipelineState._cuteInside(address, self)
+
+  @rhiAoTexture.GET
+  def _getRhiAoTexture(self) -> Optional[QSSGRhiRenderableTexture]:
+    """
+    Reads Qt's data member 'QSSGRhiRenderableTexture *
+    SSAOMapPass::rhiAoTexture'.
+    """
+    #  reads the data member QSSGRhiRenderableTexture *
+    #      SSAOMapPass::rhiAoTexture
+    address = self.uglySide.call('ritual_get_11SSAOMapPass12rhiAoTexture')
+    from . import QSSGRhiRenderableTexture
+    return QSSGRhiRenderableTexture._cuteAt(address)
 
   def passType(self) -> QSSGRenderPass.Type:
     """
@@ -114,6 +202,82 @@ class SSAOMapPass(QSSGRenderPass):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @rhiDepthTexture.SET
+  def _setRhiDepthTexture(self, value: QSSGRhiRenderableTexture) -> None:
+    """
+    Writes Qt's data member 'const QSSGRhiRenderableTexture *
+    SSAOMapPass::rhiDepthTexture'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSSGRhiRenderableTexture
+    if not isinstance(value, (QSSGRhiRenderableTexture, NoneType)):
+      raise TypeException(
+          'rhiDepthTexture', value, QSSGRhiRenderableTexture, NoneType)
+    #  writes the data member const QSSGRhiRenderableTexture *
+    #      SSAOMapPass::rhiDepthTexture
+    self.uglySide.call(
+        'ritual_set_11SSAOMapPass15rhiDepthTexture', self._addressOf(value),
+    )
+
+  @camera.SET
+  def _setCamera(self, value: QSSGRenderCamera) -> None:
+    """
+    Writes Qt's data member 'const QSSGRenderCamera * SSAOMapPass::camera'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSSGRenderCamera
+    if not isinstance(value, (QSSGRenderCamera, NoneType)):
+      raise TypeException('camera', value, QSSGRenderCamera, NoneType)
+    #  writes the data member const QSSGRenderCamera * SSAOMapPass::camera
+    self.uglySide.call(
+        'ritual_set_11SSAOMapPass6camera', self._addressOf(value),
+    )
+
+  @aoSettings.SET
+  def _setAoSettings(self, value: QSSGAmbientOcclusionSettings) -> None:
+    """
+    Writes Qt's data member 'QSSGAmbientOcclusionSettings
+    SSAOMapPass::aoSettings'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from ..QtQuick3DUtils import QSSGAmbientOcclusionSettings
+    if not isinstance(value, QSSGAmbientOcclusionSettings):
+      raise TypeException('aoSettings', value, QSSGAmbientOcclusionSettings)
+    #  writes the data member QSSGAmbientOcclusionSettings
+    #      SSAOMapPass::aoSettings
+    self.uglySide.call(
+        'ritual_set_11SSAOMapPass10aoSettings', self._valueOf(value),
+    )
+
+  @ps.SET
+  def _setPs(self, value: QSSGRhiGraphicsPipelineState) -> None:
+    """
+    Writes Qt's data member 'QSSGRhiGraphicsPipelineState SSAOMapPass::ps'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSSGRhiGraphicsPipelineState
+    if not isinstance(value, QSSGRhiGraphicsPipelineState):
+      raise TypeException('ps', value, QSSGRhiGraphicsPipelineState)
+    #  writes the data member QSSGRhiGraphicsPipelineState SSAOMapPass::ps
+    self.uglySide.call('ritual_set_11SSAOMapPass2ps', self._valueOf(value))
+
+  @rhiAoTexture.SET
+  def _setRhiAoTexture(self, value: QSSGRhiRenderableTexture) -> None:
+    """
+    Writes Qt's data member 'QSSGRhiRenderableTexture *
+    SSAOMapPass::rhiAoTexture'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QSSGRhiRenderableTexture
+    if not isinstance(value, (QSSGRhiRenderableTexture, NoneType)):
+      raise TypeException(
+          'rhiAoTexture', value, QSSGRhiRenderableTexture, NoneType)
+    #  writes the data member QSSGRhiRenderableTexture *
+    #      SSAOMapPass::rhiAoTexture
+    self.uglySide.call(
+        'ritual_set_11SSAOMapPass12rhiAoTexture', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -125,6 +289,25 @@ class SSAOMapPass(QSSGRenderPass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    - Qt's 'SSAOMapPass::SSAOMapPass()': leans on 'vtable for SSAOMapPass',
+      which Qt's source does not mark for use from outside Qt and has no code
+      for that could be taken.
+    - Qt's 'SSAOMapPass::SSAOMapPass(const SSAOMapPass &other)': leans on
+      'vtable for SSAOMapPass', which Qt's source does not mark for use from
+      outside Qt and has no code for that could be taken.
+    """
+    raise NotImplementedError(
+        "'SSAOMapPass.__init__' has no cute function yet. Qt's "
+        "'SSAOMapPass::SSAOMapPass()': leans on 'vtable for SSAOMapPass', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken. Qt's 'SSAOMapPass::SSAOMapPass(const "
+        "SSAOMapPass &other)': leans on 'vtable for SSAOMapPass', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

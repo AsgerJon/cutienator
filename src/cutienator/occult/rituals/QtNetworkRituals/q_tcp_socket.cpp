@@ -722,3 +722,43 @@ extern "C" Q_DECL_EXPORT
 bool ritual_take_QTcpSocket(QTcpSocket *self, const char *key, void *call) {
   return static_cast<CuteQTcpSocket *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<QTcpSocket *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QTcpSocket *> *ritual_list_make_QTcpSocket_ptr() {
+  return new QList<QTcpSocket *>();
+}
+
+//  void QList<QTcpSocket *>::append(const QTcpSocket * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QTcpSocket_ptr(
+    QList<QTcpSocket *> *self,
+    QTcpSocket *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QTcpSocket *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QTcpSocket_ptr(const QList<QTcpSocket *> *self) {
+  return self->size();
+}
+
+//  const QTcpSocket * &QList<QTcpSocket *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QTcpSocket *ritual_list_at_QTcpSocket_ptr(
+    const QList<QTcpSocket *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QTcpSocket *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QTcpSocket_ptr(QList<QTcpSocket *> *self) {
+  delete self;
+}

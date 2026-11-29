@@ -6,6 +6,22 @@
   ],
   "sigils": {
     "ritual_ZN4QCss6PseudoC1Ev": ["address"],
-    "ritual_ZN4QCss6PseudoD1Ev": ["nothing", "address"]
+    "ritual_ZN4QCss6PseudoD1Ev": ["nothing", "address"],
+    "ritual_ZN4QCss6PseudoC1ERKS0_": ["address", "address"],
+    "ritual_get_4QCss6Pseudo4type": ["unsigned long long", "address"],
+    "ritual_set_4QCss6Pseudo4type": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_4QCss6Pseudo4name": ["text", "address"],
+    "ritual_set_4QCss6Pseudo4name": ["nothing", "address", "text"],
+    "ritual_get_4QCss6Pseudo8function": ["text", "address"],
+    "ritual_set_4QCss6Pseudo8function": ["nothing", "address", "text"],
+    "ritual_get_4QCss6Pseudo7negated": ["bool", "address"],
+    "ritual_set_4QCss6Pseudo7negated": ["nothing", "address", "bool"],
+    "ritual_list_make_QCss__Pseudo": ["address"],
+    "ritual_list_add_QCss__Pseudo": ["nothing", "address", "address"],
+    "ritual_list_size_QCss__Pseudo": ["long long", "address"],
+    "ritual_list_at_QCss__Pseudo": ["address", "address", "long long"],
+    "ritual_list_drop_QCss__Pseudo": ["nothing", "address"]
   }
 }

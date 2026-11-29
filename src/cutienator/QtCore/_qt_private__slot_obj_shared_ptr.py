@@ -118,6 +118,18 @@ class SlotObjSharedPtr(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> SlotObjSharedPtr:
+    """
+    Gives a new QtPrivate::SlotObjSharedPtr made by Qt's copy constructor: a
+    C++ QtPrivate::SlotObjSharedPtr of its own, which Python owns, holding
+    what this one holds.
+    """
+    return SlotObjSharedPtr(self)
+
+  def __deepcopy__(self, memo: dict) -> SlotObjSharedPtr:
+    """As '__copy__': C++ copies a QtPrivate::SlotObjSharedPtr whole."""
+    return SlotObjSharedPtr(self)
+
   def __bool__(self) -> bool:
     """
     Calls Qt's 'bool QtPrivate::SlotObjSharedPtr::operator bool() const'.

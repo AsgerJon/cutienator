@@ -18,6 +18,10 @@
     ],
     "ritual_ZN10Qt3DRender5Quick15QScene2dForeignD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender5Quick15QScene2dForeignC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender5Quick15QScene2dForeignC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

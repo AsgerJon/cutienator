@@ -62,6 +62,18 @@
     ],
     "ritual_take_qdesigner_internal_OrderDialog": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_18qdesigner_internal11OrderDialog10m_orderMap": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal11OrderDialog10m_orderMap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal11OrderDialog8m_format": [
+      "int", "address"
+    ],
+    "ritual_set_18qdesigner_internal11OrderDialog8m_format": [
+      "nothing", "address", "int"
     ]
   }
 }

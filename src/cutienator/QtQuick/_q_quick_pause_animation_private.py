@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QQuickAbstractAnimationPrivate
@@ -40,7 +42,9 @@ class QQuickPauseAnimationPrivate(QQuickAbstractAnimationPrivate):
 
   Every function of Qt's QQuickPauseAnimationPrivate that has a ritual and
   that Python can call so far, 1 name in all: 'q_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickPauseAnimationPrivate that Python can read are attributes, 1 in all:
+  'duration'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,6 +88,12 @@ class QQuickPauseAnimationPrivate(QQuickAbstractAnimationPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPauseAnimationPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  duration = Field()
 
   #  Virtual Variables
 
@@ -91,9 +101,32 @@ class QQuickPauseAnimationPrivate(QQuickAbstractAnimationPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @duration.GET
+  def _getDuration(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickPauseAnimationPrivate::duration'.
+    """
+    #  reads the data member int QQuickPauseAnimationPrivate::duration
+    return self.uglySide.call(
+        'ritual_get_27QQuickPauseAnimationPrivate8duration',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @duration.SET
+  def _setDuration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickPauseAnimationPrivate::duration'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('duration', value, int)
+    #  writes the data member int QQuickPauseAnimationPrivate::duration
+    self.uglySide.call(
+        'ritual_set_27QQuickPauseAnimationPrivate8duration', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

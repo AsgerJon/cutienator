@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,8 +47,11 @@ class BoundingVolumeComputeData(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's Qt3DCore::BoundingVolumeComputeData that has a
   ritual and that Python can call so far, 3 names in all: 'fromView',
-  'valid', 'compute'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'valid', 'compute'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's Qt3DCore::BoundingVolumeComputeData that Python
+  can read are attributes, 5 in all: 'entity', 'provider',
+  'positionAttribute', 'indexAttribute', 'vertexCount'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -127,12 +133,86 @@ class BoundingVolumeComputeData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::BoundingVolumeComputeData, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  entity = Field()
+  provider = Field()
+  positionAttribute = Field()
+  indexAttribute = Field()
+  vertexCount = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @entity.GET
+  def _getEntity(self) -> Optional[Qt3DCore.QEntity]:
+    """
+    Reads Qt's data member 'Qt3DCore::QEntity *
+    Qt3DCore::BoundingVolumeComputeData::entity'.
+    """
+    #  reads the data member QEntity *
+    #      Qt3DCore::BoundingVolumeComputeData::entity
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore25BoundingVolumeComputeData6entity',
+    )
+    return Qt3DCore.QEntity._cuteAt(address)
+
+  @provider.GET
+  def _getProvider(self) -> Optional[Qt3DCore.QBoundingVolume]:
+    """
+    Reads Qt's data member 'Qt3DCore::QBoundingVolume *
+    Qt3DCore::BoundingVolumeComputeData::provider'.
+    """
+    #  reads the data member QBoundingVolume *
+    #      Qt3DCore::BoundingVolumeComputeData::provider
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore25BoundingVolumeComputeData8provider',
+    )
+    return Qt3DCore.QBoundingVolume._cuteAt(address)
+
+  @positionAttribute.GET
+  def _getPositionAttribute(self) -> Optional[Qt3DCore.QAttribute]:
+    """
+    Reads Qt's data member 'Qt3DCore::QAttribute *
+    Qt3DCore::BoundingVolumeComputeData::positionAttribute'.
+    """
+    #  reads the data member QAttribute *
+    #      Qt3DCore::BoundingVolumeComputeData::positionAttribute
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore25BoundingVolumeComputeData17positionAttribute',
+    )
+    return Qt3DCore.QAttribute._cuteAt(address)
+
+  @indexAttribute.GET
+  def _getIndexAttribute(self) -> Optional[Qt3DCore.QAttribute]:
+    """
+    Reads Qt's data member 'Qt3DCore::QAttribute *
+    Qt3DCore::BoundingVolumeComputeData::indexAttribute'.
+    """
+    #  reads the data member QAttribute *
+    #      Qt3DCore::BoundingVolumeComputeData::indexAttribute
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore25BoundingVolumeComputeData14indexAttribute',
+    )
+    return Qt3DCore.QAttribute._cuteAt(address)
+
+  @vertexCount.GET
+  def _getVertexCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DCore::BoundingVolumeComputeData::vertexCount'.
+    """
+    #  reads the data member int
+    #      Qt3DCore::BoundingVolumeComputeData::vertexCount
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore25BoundingVolumeComputeData11vertexCount',
+    )
 
   def valid(self) -> bool:
     """
@@ -172,6 +252,89 @@ class BoundingVolumeComputeData(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @entity.SET
+  def _setEntity(self, value: Qt3DCore.QEntity) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QEntity *
+    Qt3DCore::BoundingVolumeComputeData::entity'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QEntity, NoneType)):
+      raise TypeException('entity', value, Qt3DCore.QEntity, NoneType)
+    #  writes the data member QEntity *
+    #      Qt3DCore::BoundingVolumeComputeData::entity
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore25BoundingVolumeComputeData6entity',
+        self._addressOf(value),
+    )
+
+  @provider.SET
+  def _setProvider(self, value: Qt3DCore.QBoundingVolume) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QBoundingVolume *
+    Qt3DCore::BoundingVolumeComputeData::provider'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QBoundingVolume, NoneType)):
+      raise TypeException(
+          'provider', value, Qt3DCore.QBoundingVolume, NoneType)
+    #  writes the data member QBoundingVolume *
+    #      Qt3DCore::BoundingVolumeComputeData::provider
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore25BoundingVolumeComputeData8provider',
+        self._addressOf(value),
+    )
+
+  @positionAttribute.SET
+  def _setPositionAttribute(self, value: Qt3DCore.QAttribute) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QAttribute *
+    Qt3DCore::BoundingVolumeComputeData::positionAttribute'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QAttribute, NoneType)):
+      raise TypeException(
+          'positionAttribute', value, Qt3DCore.QAttribute, NoneType)
+    #  writes the data member QAttribute *
+    #      Qt3DCore::BoundingVolumeComputeData::positionAttribute
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore25BoundingVolumeComputeData17positionAttribute',
+        self._addressOf(value),
+    )
+
+  @indexAttribute.SET
+  def _setIndexAttribute(self, value: Qt3DCore.QAttribute) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QAttribute *
+    Qt3DCore::BoundingVolumeComputeData::indexAttribute'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QAttribute, NoneType)):
+      raise TypeException(
+          'indexAttribute', value, Qt3DCore.QAttribute, NoneType)
+    #  writes the data member QAttribute *
+    #      Qt3DCore::BoundingVolumeComputeData::indexAttribute
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore25BoundingVolumeComputeData14indexAttribute',
+        self._addressOf(value),
+    )
+
+  @vertexCount.SET
+  def _setVertexCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DCore::BoundingVolumeComputeData::vertexCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('vertexCount', value, int)
+    #  writes the data member int
+    #      Qt3DCore::BoundingVolumeComputeData::vertexCount
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore25BoundingVolumeComputeData11vertexCount',
+        value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -180,9 +343,61 @@ class BoundingVolumeComputeData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> BoundingVolumeComputeData:
+    """
+    Gives a new Qt3DCore::BoundingVolumeComputeData made by Qt's copy
+    constructor: a C++ Qt3DCore::BoundingVolumeComputeData of its own, which
+    Python owns, holding what this one holds.
+    """
+    return BoundingVolumeComputeData(self)
+
+  def __deepcopy__(self, memo: dict) -> BoundingVolumeComputeData:
+    """As '__copy__': C++ copies a Qt3DCore::BoundingVolumeComputeData whole."""
+    return BoundingVolumeComputeData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::BoundingVolumeComputeData::BoundingVolumeComputeData()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-boundingvolumecomputedata.html
+    """
+    #  Qt3DCore::BoundingVolumeComputeData::BoundingVolumeComputeData()
+    self._noteCreation(BoundingVolumeComputeData, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore25BoundingVolumeComputeDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: BoundingVolumeComputeData) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::BoundingVolumeComputeData::BoundingVolumeComputeData(const
+    Qt3DCore::BoundingVolumeComputeData &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-boundingvolumecomputedata.html
+
+    Parameters
+    ----------
+
+    other : BoundingVolumeComputeData
+      Passed on as a value: Qt reads the C++
+      Qt3DCore::BoundingVolumeComputeData, which stays Python's own.
+    """
+    #  Qt3DCore::BoundingVolumeComputeData::BoundingVolumeComputeData(const
+    #      Qt3DCore::BoundingVolumeComputeData &other)
+    self._noteCreation(BoundingVolumeComputeData, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore25BoundingVolumeComputeDataC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

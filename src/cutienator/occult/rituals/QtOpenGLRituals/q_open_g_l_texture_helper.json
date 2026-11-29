@@ -308,6 +308,275 @@
     "ritual_ZN20QOpenGLTextureHelper21setPixelUploadOptionsERK27QOpenGLPixelTransferOptions": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN20QOpenGLTextureHelperD1Ev": ["nothing", "address"]
+    "ritual_ZN20QOpenGLTextureHelperD1Ev": ["nothing", "address"],
+    "ritual_ZN20QOpenGLTextureHelperC1ERKS_": ["address", "address"],
+    "ritual_get_20QOpenGLTextureHelper9functions": ["address", "address"],
+    "ritual_set_20QOpenGLTextureHelper9functions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper20TextureParameteriEXT": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper20TextureParameteriEXT": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper21TextureParameterivEXT": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper21TextureParameterivEXT": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper20TextureParameterfEXT": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper20TextureParameterfEXT": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper21TextureParameterfvEXT": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper21TextureParameterfvEXT": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper24GenerateTextureMipmapEXT": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper24GenerateTextureMipmapEXT": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper19TextureStorage3DEXT": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper19TextureStorage3DEXT": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper19TextureStorage2DEXT": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper19TextureStorage2DEXT": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper19TextureStorage1DEXT": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper19TextureStorage1DEXT": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper30TextureStorage3DMultisampleEXT": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper30TextureStorage3DMultisampleEXT": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper30TextureStorage2DMultisampleEXT": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper30TextureStorage2DMultisampleEXT": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper17TextureImage3DEXT": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper17TextureImage3DEXT": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper17TextureImage2DEXT": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper17TextureImage2DEXT": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper17TextureImage1DEXT": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper17TextureImage1DEXT": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper20TextureSubImage3DEXT": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper20TextureSubImage3DEXT": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper20TextureSubImage2DEXT": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper20TextureSubImage2DEXT": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper20TextureSubImage1DEXT": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper20TextureSubImage1DEXT": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper30CompressedTextureSubImage1DEXT": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper30CompressedTextureSubImage1DEXT": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper30CompressedTextureSubImage2DEXT": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper30CompressedTextureSubImage2DEXT": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper30CompressedTextureSubImage3DEXT": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper30CompressedTextureSubImage3DEXT": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper27CompressedTextureImage1DEXT": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper27CompressedTextureImage1DEXT": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper27CompressedTextureImage2DEXT": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper27CompressedTextureImage2DEXT": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper27CompressedTextureImage3DEXT": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper27CompressedTextureImage3DEXT": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper27TextureImage3DMultisampleNV": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper27TextureImage3DMultisampleNV": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper27TextureImage2DMultisampleNV": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper27TextureImage2DMultisampleNV": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper10TexImage1D": ["address", "address"],
+    "ritual_set_20QOpenGLTextureHelper10TexImage1D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper13TexSubImage1D": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper13TexSubImage1D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper10TexImage3D": ["address", "address"],
+    "ritual_set_20QOpenGLTextureHelper10TexImage3D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper13TexSubImage3D": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper13TexSubImage3D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper21GetCompressedTexImage": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper21GetCompressedTexImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper23CompressedTexSubImage1D": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper23CompressedTexSubImage1D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper23CompressedTexSubImage2D": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper23CompressedTexSubImage2D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper23CompressedTexSubImage3D": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper23CompressedTexSubImage3D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper20CompressedTexImage1D": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper20CompressedTexImage1D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper20CompressedTexImage2D": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper20CompressedTexImage2D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper20CompressedTexImage3D": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper20CompressedTexImage3D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper13ActiveTexture": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper13ActiveTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper14GenerateMipmap": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper14GenerateMipmap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper21TexImage3DMultisample": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper21TexImage3DMultisample": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper21TexImage2DMultisample": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper21TexImage2DMultisample": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper12TexStorage3D": ["address", "address"],
+    "ritual_set_20QOpenGLTextureHelper12TexStorage3D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper12TexStorage2D": ["address", "address"],
+    "ritual_set_20QOpenGLTextureHelper12TexStorage2D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper12TexStorage1D": ["address", "address"],
+    "ritual_set_20QOpenGLTextureHelper12TexStorage1D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper23TexStorage3DMultisample": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper23TexStorage3DMultisample": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper23TexStorage2DMultisample": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper23TexStorage2DMultisample": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper14TexBufferRange": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLTextureHelper14TexBufferRange": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLTextureHelper11TextureView": ["address", "address"],
+    "ritual_set_20QOpenGLTextureHelper11TextureView": [
+      "nothing", "address", "address"
+    ]
   }
 }

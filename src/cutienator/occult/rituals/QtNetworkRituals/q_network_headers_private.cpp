@@ -665,3 +665,36 @@ void ritual_drop_QNetworkHeadersPrivate__QNetworkHeadersPrivate_RawHeadersList(
     QNetworkHeadersPrivate::RawHeadersList *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QNetworkHeadersPrivate::QNetworkHeadersPrivate()
+extern "C" Q_DECL_EXPORT
+QNetworkHeadersPrivate *ritual_ZN22QNetworkHeadersPrivateC1Ev() {
+  return new QNetworkHeadersPrivate();
+}
+
+//  QNetworkHeadersPrivate::QNetworkHeadersPrivate(const
+//      QNetworkHeadersPrivate &other)
+extern "C" Q_DECL_EXPORT
+QNetworkHeadersPrivate *ritual_ZN22QNetworkHeadersPrivateC1ERKS_(
+    const QNetworkHeadersPrivate *other) {
+  return new QNetworkHeadersPrivate(*other);
+}
+
+//  reads the data member QHttpHeaders QNetworkHeadersPrivate::httpHeaders
+extern "C" Q_DECL_EXPORT
+QHttpHeaders *ritual_get_22QNetworkHeadersPrivate11httpHeaders(
+    QNetworkHeadersPrivate *self) {
+  return &self->httpHeaders;
+}
+
+//  writes the data member QHttpHeaders QNetworkHeadersPrivate::httpHeaders
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QNetworkHeadersPrivate11httpHeaders(
+    QNetworkHeadersPrivate *self,
+    const QHttpHeaders *value) {
+  self->httpHeaders = *value;
+}

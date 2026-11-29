@@ -177,3 +177,69 @@ QSSGRenderGraphObject *ritual_own_ZN25QQuick3DPerspectiveCamera17updateSpatialNo
   return static_cast<OwnQQuick3DPerspectiveCamera *>(self)->OwnQQuick3DPerspectiveCamera::updateSpatialNode(
       node);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member float QQuick3DPerspectiveCamera::m_clipNear
+extern "C" Q_DECL_EXPORT
+float ritual_get_25QQuick3DPerspectiveCamera10m_clipNear(
+    QQuick3DPerspectiveCamera *self) {
+  return self->m_clipNear;
+}
+
+//  writes the data member float QQuick3DPerspectiveCamera::m_clipNear
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DPerspectiveCamera10m_clipNear(
+    QQuick3DPerspectiveCamera *self,
+    float value) {
+  self->m_clipNear = value;
+}
+
+//  reads the data member float QQuick3DPerspectiveCamera::m_clipFar
+extern "C" Q_DECL_EXPORT
+float ritual_get_25QQuick3DPerspectiveCamera9m_clipFar(
+    QQuick3DPerspectiveCamera *self) {
+  return self->m_clipFar;
+}
+
+//  writes the data member float QQuick3DPerspectiveCamera::m_clipFar
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DPerspectiveCamera9m_clipFar(
+    QQuick3DPerspectiveCamera *self,
+    float value) {
+  self->m_clipFar = value;
+}
+
+//  reads the data member float QQuick3DPerspectiveCamera::m_fieldOfView
+extern "C" Q_DECL_EXPORT
+float ritual_get_25QQuick3DPerspectiveCamera13m_fieldOfView(
+    QQuick3DPerspectiveCamera *self) {
+  return self->m_fieldOfView;
+}
+
+//  writes the data member float QQuick3DPerspectiveCamera::m_fieldOfView
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DPerspectiveCamera13m_fieldOfView(
+    QQuick3DPerspectiveCamera *self,
+    float value) {
+  self->m_fieldOfView = value;
+}
+
+//  reads the data member FieldOfViewOrientation
+//      QQuick3DPerspectiveCamera::m_fieldOfViewOrientation
+extern "C" Q_DECL_EXPORT
+QQuick3DPerspectiveCamera::FieldOfViewOrientation ritual_get_25QQuick3DPerspectiveCamera24m_fieldOfViewOrientation(
+    QQuick3DPerspectiveCamera *self) {
+  return self->m_fieldOfViewOrientation;
+}
+
+//  writes the data member FieldOfViewOrientation
+//      QQuick3DPerspectiveCamera::m_fieldOfViewOrientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DPerspectiveCamera24m_fieldOfViewOrientation(
+    QQuick3DPerspectiveCamera *self,
+    QQuick3DPerspectiveCamera::FieldOfViewOrientation value) {
+  self->m_fieldOfViewOrientation = value;
+}

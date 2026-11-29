@@ -224,3 +224,21 @@ void ritual_drop_QCocoaPrinterSupport__QPrintDevice(QPrintDevice *self) {
 
 #endif  // !defined(QT_NO_PRINTER)
 #endif  // defined(Q_OS_MACOS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if defined(Q_OS_MACOS)
+#if !defined(QT_NO_PRINTER)
+
+//  QCocoaPrinterSupport::QCocoaPrinterSupport(const QCocoaPrinterSupport
+//      &other)
+extern "C" Q_DECL_EXPORT
+QCocoaPrinterSupport *ritual_ZN20QCocoaPrinterSupportC1ERKS_(
+    const QCocoaPrinterSupport *other) {
+  return new CuteQCocoaPrinterSupport(*other);
+}
+
+#endif  // !defined(QT_NO_PRINTER)
+#endif  // defined(Q_OS_MACOS)

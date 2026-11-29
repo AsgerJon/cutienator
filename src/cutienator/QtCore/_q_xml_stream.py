@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -40,8 +41,8 @@ class QXmlStream(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QXmlStream that has a ritual and that Python can
-  call so far, 1 name in all: 'tr'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  call so far, 1 name in all: 'tr'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -151,9 +152,53 @@ class QXmlStream(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QXmlStream:
+    """
+    Gives a new QXmlStream made by Qt's copy constructor: a C++ QXmlStream of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QXmlStream(self)
+
+  def __deepcopy__(self, memo: dict) -> QXmlStream:
+    """As '__copy__': C++ copies a QXmlStream whole."""
+    return QXmlStream(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QXmlStream::QXmlStream()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qxmlstream.html#QXmlStream
+    """
+    #  QXmlStream::QXmlStream()
+    self._noteCreation(QXmlStream, lambda: Rituals.call(
+        'ritual_ZN10QXmlStreamC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QXmlStream) -> None:
+    """
+    Notes what was given, for Qt's 'QXmlStream::QXmlStream(const QXmlStream
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qxmlstream.html#QXmlStream
+
+    Parameters
+    ----------
+
+    other : QXmlStream
+      Passed on as a value: Qt reads the C++ QXmlStream, which stays Python's
+      own.
+    """
+    #  QXmlStream::QXmlStream(const QXmlStream &other)
+    self._noteCreation(QXmlStream, lambda: Rituals.call(
+        'ritual_ZN10QXmlStreamC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -21,3 +21,30 @@ void ritual_ZN24QScopedScopeLevelCounterD1Ev(
     QScopedScopeLevelCounter *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QScopedScopeLevelCounter::QScopedScopeLevelCounter(const
+//      QScopedScopeLevelCounter &other)
+extern "C" Q_DECL_EXPORT
+QScopedScopeLevelCounter *ritual_ZN24QScopedScopeLevelCounterC1ERKS_(
+    const QScopedScopeLevelCounter *other) {
+  return new QScopedScopeLevelCounter(*other);
+}
+
+//  reads the data member QThreadData * QScopedScopeLevelCounter::threadData
+extern "C" Q_DECL_EXPORT
+QThreadData *ritual_get_24QScopedScopeLevelCounter10threadData(
+    QScopedScopeLevelCounter *self) {
+  return self->threadData;
+}
+
+//  writes the data member QThreadData * QScopedScopeLevelCounter::threadData
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QScopedScopeLevelCounter10threadData(
+    QScopedScopeLevelCounter *self,
+    QThreadData *value) {
+  self->threadData = value;
+}

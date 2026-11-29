@@ -40,3 +40,46 @@ void ritual_ZN5HPack11HeaderFieldD1Ev(HPack::HeaderField *self) {
 }
 
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http)
+
+//  HPack::HeaderField::HeaderField(const HPack::HeaderField &other)
+extern "C" Q_DECL_EXPORT
+HPack::HeaderField *ritual_ZN5HPack11HeaderFieldC1ERKS0_(
+    const HPack::HeaderField *other) {
+  return new HPack::HeaderField(*other);
+}
+
+//  reads the data member QByteArray HPack::HeaderField::name
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_5HPack11HeaderField4name(HPack::HeaderField *self) {
+  return &self->name;
+}
+
+//  writes the data member QByteArray HPack::HeaderField::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_5HPack11HeaderField4name(
+    HPack::HeaderField *self,
+    const QByteArray *value) {
+  self->name = *value;
+}
+
+//  reads the data member QByteArray HPack::HeaderField::value
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_5HPack11HeaderField5value(HPack::HeaderField *self) {
+  return &self->value;
+}
+
+//  writes the data member QByteArray HPack::HeaderField::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_5HPack11HeaderField5value(
+    HPack::HeaderField *self,
+    const QByteArray *value) {
+  self->value = *value;
+}
+
+#endif  // QT_CONFIG(http)

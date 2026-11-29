@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -38,8 +39,7 @@ class QSystemSemaphoreWin32(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSystemSemaphoreWin32 that has a ritual and that
   Python can call so far, 2 names in all: 'supports', 'runtimeSupportCheck'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,11 +47,13 @@ class QSystemSemaphoreWin32(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSystemSemaphoreWin32::~QSystemSemaphoreWin32()': the destructor:
     Python removes its C++ QSystemSemaphoreWin32 by it, and has no other use
     for it.
+  - Qt's 'reads the data member Qt::HANDLE QSystemSemaphoreWin32::semaphore':
+    gives 'void', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  3 of the 6 functions Qt declares: 3 Qt's library has no name for it, and
+  3 of the 8 functions Qt declares: 3 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -147,9 +149,59 @@ class QSystemSemaphoreWin32(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSystemSemaphoreWin32:
+    """
+    Gives a new QSystemSemaphoreWin32 made by Qt's copy constructor: a C++
+    QSystemSemaphoreWin32 of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QSystemSemaphoreWin32(self)
+
+  def __deepcopy__(self, memo: dict) -> QSystemSemaphoreWin32:
+    """As '__copy__': C++ copies a QSystemSemaphoreWin32 whole."""
+    return QSystemSemaphoreWin32(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSystemSemaphoreWin32::QSystemSemaphoreWin32()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsystemsemaphorewin32.html#QSystemSemaphoreWin32
+    """
+    #  QSystemSemaphoreWin32::QSystemSemaphoreWin32()
+    self._noteCreation(QSystemSemaphoreWin32, lambda: Rituals.call(
+        'ritual_ZN21QSystemSemaphoreWin32C1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSystemSemaphoreWin32) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSystemSemaphoreWin32::QSystemSemaphoreWin32(const QSystemSemaphoreWin32
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsystemsemaphorewin32.html#QSystemSemaphoreWin32
+
+    Parameters
+    ----------
+
+    other : QSystemSemaphoreWin32
+      Passed on as a value: Qt reads the C++ QSystemSemaphoreWin32, which
+      stays Python's own.
+    """
+    #  QSystemSemaphoreWin32::QSystemSemaphoreWin32(const
+    #      QSystemSemaphoreWin32 &other)
+    self._noteCreation(QSystemSemaphoreWin32, lambda: Rituals.call(
+        'ritual_ZN21QSystemSemaphoreWin32C1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

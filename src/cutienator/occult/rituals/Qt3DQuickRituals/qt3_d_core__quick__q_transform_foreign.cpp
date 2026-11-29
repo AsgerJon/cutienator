@@ -20,3 +20,21 @@ void ritual_ZN8Qt3DCore5Quick17QTransformForeignD1Ev(
     Qt3DCore::Quick::QTransformForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DCore::Quick::QTransformForeign::QTransformForeign()
+extern "C" Q_DECL_EXPORT
+Qt3DCore::Quick::QTransformForeign *ritual_ZN8Qt3DCore5Quick17QTransformForeignC1Ev() {
+  return new Qt3DCore::Quick::QTransformForeign();
+}
+
+//  Qt3DCore::Quick::QTransformForeign::QTransformForeign(const
+//      Qt3DCore::Quick::QTransformForeign &other)
+extern "C" Q_DECL_EXPORT
+Qt3DCore::Quick::QTransformForeign *ritual_ZN8Qt3DCore5Quick17QTransformForeignC1ERKS1_(
+    const Qt3DCore::Quick::QTransformForeign *other) {
+  return new Qt3DCore::Quick::QTransformForeign(*other);
+}

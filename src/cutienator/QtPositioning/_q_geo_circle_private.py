@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -52,6 +54,9 @@ class QGeoCirclePrivate(QGeoShapePrivate):
   'center', 'boundingGeoRectangle', 'crossNorthPole', 'crossSouthPole',
   'updateBoundingBox', 'setCenter', 'setRadius', 'extendCircle', 'clone',
   '__eq__', 'hash'. It can be made from Python, in 3 ways; see '__init__'.
+  The data members of Qt's QGeoCirclePrivate that Python can read are
+  attributes, 3 in all: 'm_center', 'm_radius', 'm_bbox'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,12 +105,54 @@ class QGeoCirclePrivate(QGeoShapePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoCirclePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_center = Field()
+  m_radius = Field()
+  m_bbox = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_center.GET
+  def _getM_center(self) -> QGeoCoordinate:
+    """
+    Reads Qt's data member 'QGeoCoordinate QGeoCirclePrivate::m_center' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGeoCirclePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QGeoCoordinate QGeoCirclePrivate::m_center
+    address = self.uglySide.call('ritual_get_17QGeoCirclePrivate8m_center')
+    from . import QGeoCoordinate
+    return QGeoCoordinate._cuteInside(address, self)
+
+  @m_radius.GET
+  def _getM_radius(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGeoCirclePrivate::m_radius'.
+    """
+    #  reads the data member qreal QGeoCirclePrivate::m_radius
+    return self.uglySide.call('ritual_get_17QGeoCirclePrivate8m_radius')
+
+  @m_bbox.GET
+  def _getM_bbox(self) -> QGeoRectangle:
+    """
+    Reads Qt's data member 'QGeoRectangle QGeoCirclePrivate::m_bbox' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGeoCirclePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QGeoRectangle QGeoCirclePrivate::m_bbox
+    address = self.uglySide.call('ritual_get_17QGeoCirclePrivate6m_bbox')
+    from . import QGeoRectangle
+    return QGeoRectangle._cuteInside(address, self)
 
   def isValid(self) -> bool:
     """
@@ -263,6 +310,45 @@ class QGeoCirclePrivate(QGeoShapePrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_center.SET
+  def _setM_center(self, value: QGeoCoordinate) -> None:
+    """
+    Writes Qt's data member 'QGeoCoordinate QGeoCirclePrivate::m_center'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QGeoCoordinate
+    if not isinstance(value, QGeoCoordinate):
+      raise TypeException('m_center', value, QGeoCoordinate)
+    #  writes the data member QGeoCoordinate QGeoCirclePrivate::m_center
+    self.uglySide.call(
+        'ritual_set_17QGeoCirclePrivate8m_center', self._valueOf(value),
+    )
+
+  @m_radius.SET
+  def _setM_radius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGeoCirclePrivate::m_radius'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_radius', value, int, float)
+    #  writes the data member qreal QGeoCirclePrivate::m_radius
+    self.uglySide.call('ritual_set_17QGeoCirclePrivate8m_radius', value)
+
+  @m_bbox.SET
+  def _setM_bbox(self, value: QGeoRectangle) -> None:
+    """
+    Writes Qt's data member 'QGeoRectangle QGeoCirclePrivate::m_bbox'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QGeoRectangle
+    if not isinstance(value, QGeoRectangle):
+      raise TypeException('m_bbox', value, QGeoRectangle)
+    #  writes the data member QGeoRectangle QGeoCirclePrivate::m_bbox
+    self.uglySide.call(
+        'ritual_set_17QGeoCirclePrivate6m_bbox', self._valueOf(value),
+    )
+
   @overload(QGeoCoordinate)
   def setCenter(self, c: QGeoCoordinate) -> None:
     """
@@ -306,6 +392,18 @@ class QGeoCirclePrivate(QGeoShapePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QGeoCirclePrivate:
+    """
+    Gives a new QGeoCirclePrivate made by Qt's copy constructor: a C++
+    QGeoCirclePrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QGeoCirclePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoCirclePrivate:
+    """As '__copy__': C++ copies a QGeoCirclePrivate whole."""
+    return QGeoCirclePrivate(self)
 
   @overload(QGeoShapePrivate)
   def __eq__(self, other: QGeoShapePrivate) -> bool:

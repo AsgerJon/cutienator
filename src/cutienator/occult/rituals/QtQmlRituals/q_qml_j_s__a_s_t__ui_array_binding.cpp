@@ -266,3 +266,92 @@ void ritual_own_ZN6QQmlJS3AST14UiArrayBinding7accept0EPNS0_11BaseVisitorE(
     QQmlJS::AST::BaseVisitor *visitor) {
   self->QQmlJS::AST::UiArrayBinding::accept0(visitor);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member UiQualifiedId *
+//      QQmlJS::AST::UiArrayBinding::qualifiedId
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::UiQualifiedId *ritual_get_6QQmlJS3AST14UiArrayBinding11qualifiedId(
+    QQmlJS::AST::UiArrayBinding *self) {
+  return self->qualifiedId;
+}
+
+//  writes the data member UiQualifiedId *
+//      QQmlJS::AST::UiArrayBinding::qualifiedId
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST14UiArrayBinding11qualifiedId(
+    QQmlJS::AST::UiArrayBinding *self,
+    QQmlJS::AST::UiQualifiedId *value) {
+  self->qualifiedId = value;
+}
+
+//  reads the data member UiArrayMemberList *
+//      QQmlJS::AST::UiArrayBinding::members
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::UiArrayMemberList *ritual_get_6QQmlJS3AST14UiArrayBinding7members(
+    QQmlJS::AST::UiArrayBinding *self) {
+  return self->members;
+}
+
+//  writes the data member UiArrayMemberList *
+//      QQmlJS::AST::UiArrayBinding::members
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST14UiArrayBinding7members(
+    QQmlJS::AST::UiArrayBinding *self,
+    QQmlJS::AST::UiArrayMemberList *value) {
+  self->members = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiArrayBinding::colonToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST14UiArrayBinding10colonToken(
+    QQmlJS::AST::UiArrayBinding *self) {
+  return &self->colonToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiArrayBinding::colonToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST14UiArrayBinding10colonToken(
+    QQmlJS::AST::UiArrayBinding *self,
+    const QQmlJS::SourceLocation *value) {
+  self->colonToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiArrayBinding::lbracketToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST14UiArrayBinding13lbracketToken(
+    QQmlJS::AST::UiArrayBinding *self) {
+  return &self->lbracketToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiArrayBinding::lbracketToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST14UiArrayBinding13lbracketToken(
+    QQmlJS::AST::UiArrayBinding *self,
+    const QQmlJS::SourceLocation *value) {
+  self->lbracketToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiArrayBinding::rbracketToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST14UiArrayBinding13rbracketToken(
+    QQmlJS::AST::UiArrayBinding *self) {
+  return &self->rbracketToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiArrayBinding::rbracketToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST14UiArrayBinding13rbracketToken(
+    QQmlJS::AST::UiArrayBinding *self,
+    const QQmlJS::SourceLocation *value) {
+  self->rbracketToken = *value;
+}

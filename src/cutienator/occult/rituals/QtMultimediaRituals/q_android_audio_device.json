@@ -11,6 +11,13 @@
     "ritual_ZNK19QAndroidAudioDevice17isBluetoothDeviceEv": [
       "bool", "address"
     ],
-    "ritual_ZN19QAndroidAudioDeviceD1Ev": ["nothing", "address"]
+    "ritual_ZN19QAndroidAudioDeviceD1Ev": ["nothing", "address"],
+    "ritual_ZN19QAndroidAudioDeviceC1ERKS_": ["address", "address"],
+    "ritual_get_19QAndroidAudioDevice19m_isBluetoothDevice": [
+      "bool", "address"
+    ],
+    "ritual_set_19QAndroidAudioDevice19m_isBluetoothDevice": [
+      "nothing", "address", "bool"
+    ]
   }
 }

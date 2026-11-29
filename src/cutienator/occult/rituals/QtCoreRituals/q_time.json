@@ -51,6 +51,9 @@
     "ritual_ZgeRK5QTimeS1_": ["bool", "address", "address"],
     "ritual_ZlsR11QDataStream5QTime": ["address", "address", "address"],
     "ritual_ZrsR11QDataStreamR5QTime": ["address", "address", "address"],
-    "ritual_ZN5QTimeD1Ev": ["nothing", "address"]
+    "ritual_ZN5QTimeD1Ev": ["nothing", "address"],
+    "ritual_ZN5QTimeC1ERKS_": ["address", "address"],
+    "ritual_get_5QTime3mds": ["int", "address"],
+    "ritual_set_5QTime3mds": ["nothing", "address", "int"]
   }
 }

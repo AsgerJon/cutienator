@@ -28,6 +28,22 @@
     ],
     "ritual_cast_QHttpPartPrivate_QNetworkHeadersPrivate": [
       "address", "address"
+    ],
+    "ritual_get_16QHttpPartPrivate4body": ["address", "address"],
+    "ritual_set_16QHttpPartPrivate4body": ["nothing", "address", "address"],
+    "ritual_get_16QHttpPartPrivate10bodyDevice": ["address", "address"],
+    "ritual_set_16QHttpPartPrivate10bodyDevice": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QHttpPartPrivate6header": ["address", "address"],
+    "ritual_set_16QHttpPartPrivate6header": ["nothing", "address", "address"],
+    "ritual_get_16QHttpPartPrivate13headerCreated": ["bool", "address"],
+    "ritual_set_16QHttpPartPrivate13headerCreated": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QHttpPartPrivate11readPointer": ["long long", "address"],
+    "ritual_set_16QHttpPartPrivate11readPointer": [
+      "nothing", "address", "long long"
     ]
   }
 }

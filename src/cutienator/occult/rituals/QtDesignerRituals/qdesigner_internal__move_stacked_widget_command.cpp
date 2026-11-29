@@ -307,3 +307,41 @@ void ritual_own_ZN18qdesigner_internal24MoveStackedWidgetCommand4undoEv(
     qdesigner_internal::MoveStackedWidgetCommand *self) {
   self->qdesigner_internal::MoveStackedWidgetCommand::undo();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int
+//      qdesigner_internal::MoveStackedWidgetCommand::m_newIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_18qdesigner_internal24MoveStackedWidgetCommand10m_newIndex(
+    qdesigner_internal::MoveStackedWidgetCommand *self) {
+  return self->m_newIndex;
+}
+
+//  writes the data member int
+//      qdesigner_internal::MoveStackedWidgetCommand::m_newIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal24MoveStackedWidgetCommand10m_newIndex(
+    qdesigner_internal::MoveStackedWidgetCommand *self,
+    int value) {
+  self->m_newIndex = value;
+}
+
+//  reads the data member int
+//      qdesigner_internal::MoveStackedWidgetCommand::m_oldIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_18qdesigner_internal24MoveStackedWidgetCommand10m_oldIndex(
+    qdesigner_internal::MoveStackedWidgetCommand *self) {
+  return self->m_oldIndex;
+}
+
+//  writes the data member int
+//      qdesigner_internal::MoveStackedWidgetCommand::m_oldIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal24MoveStackedWidgetCommand10m_oldIndex(
+    qdesigner_internal::MoveStackedWidgetCommand *self,
+    int value) {
+  self->m_oldIndex = value;
+}

@@ -19,6 +19,15 @@
     ],
     "ritual_ZN28QQuickIndicatorButtonPrivate16executeIndicatorEb": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN28QQuickIndicatorButtonPrivateC1Ev": ["address"],
+    "ritual_get_28QQuickIndicatorButtonPrivate7pressed": ["bool", "address"],
+    "ritual_set_28QQuickIndicatorButtonPrivate7pressed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QQuickIndicatorButtonPrivate7hovered": ["bool", "address"],
+    "ritual_set_28QQuickIndicatorButtonPrivate7hovered": [
+      "nothing", "address", "bool"
     ]
   }
 }

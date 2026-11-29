@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -56,7 +58,10 @@ class QQuickAnimatorJob(QAbstractAnimationJob):
   'setEasingCurve', 'initialize', 'invalidate', 'writeBack', 'preSync',
   'postSync', 'commit', 'isTransform', 'isUniform', 'value', 'controller',
   'debugAnimation', 'progress', 'boundValue'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's QQuickAnimatorJob that
+  Python can read are attributes, 8 in all: 'm_controller', 'm_from', 'm_to',
+  'm_value', 'm_easing', 'm_duration', 'm_isTransform', 'm_isUniform'; see
+  the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -139,12 +144,102 @@ class QQuickAnimatorJob(QAbstractAnimationJob):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickAnimatorJob, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_controller = Field()
+  m_from = Field()
+  m_to = Field()
+  m_value = Field()
+  m_easing = Field()
+  m_duration = Field()
+  m_isTransform = Field()
+  m_isUniform = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_controller.GET
+  def _getM_controller(self) -> Optional[QQuickAnimatorController]:
+    """
+    Reads Qt's data member 'QQuickAnimatorController *
+    QQuickAnimatorJob::m_controller'.
+    """
+    #  reads the data member QQuickAnimatorController *
+    #      QQuickAnimatorJob::m_controller
+    address = self.uglySide.call(
+        'ritual_get_17QQuickAnimatorJob12m_controller',
+    )
+    from . import QQuickAnimatorController
+    return QQuickAnimatorController._cuteAt(address)
+
+  @m_from.GET
+  def _getM_from(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickAnimatorJob::m_from'.
+    """
+    #  reads the data member qreal QQuickAnimatorJob::m_from
+    return self.uglySide.call('ritual_get_17QQuickAnimatorJob6m_from')
+
+  @m_to.GET
+  def _getM_to(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickAnimatorJob::m_to'.
+    """
+    #  reads the data member qreal QQuickAnimatorJob::m_to
+    return self.uglySide.call('ritual_get_17QQuickAnimatorJob4m_to')
+
+  @m_value.GET
+  def _getM_value(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickAnimatorJob::m_value'.
+    """
+    #  reads the data member qreal QQuickAnimatorJob::m_value
+    return self.uglySide.call('ritual_get_17QQuickAnimatorJob7m_value')
+
+  @m_easing.GET
+  def _getM_easing(self) -> QEasingCurve:
+    """
+    Reads Qt's data member 'QEasingCurve QQuickAnimatorJob::m_easing' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickAnimatorJob. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QEasingCurve QQuickAnimatorJob::m_easing
+    address = self.uglySide.call('ritual_get_17QQuickAnimatorJob8m_easing')
+    from ..QtCore import QEasingCurve
+    return QEasingCurve._cuteInside(address, self)
+
+  @m_duration.GET
+  def _getM_duration(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickAnimatorJob::m_duration'.
+    """
+    #  reads the data member int QQuickAnimatorJob::m_duration
+    return self.uglySide.call('ritual_get_17QQuickAnimatorJob10m_duration')
+
+  @m_isTransform.GET
+  def _getM_isTransform(self) -> int:
+    """
+    Reads Qt's data member 'uint QQuickAnimatorJob::m_isTransform'.
+    """
+    #  reads the data member uint QQuickAnimatorJob::m_isTransform
+    return self.uglySide.call(
+        'ritual_get_17QQuickAnimatorJob13m_isTransform',
+    )
+
+  @m_isUniform.GET
+  def _getM_isUniform(self) -> int:
+    """
+    Reads Qt's data member 'uint QQuickAnimatorJob::m_isUniform'.
+    """
+    #  reads the data member uint QQuickAnimatorJob::m_isUniform
+    return self.uglySide.call('ritual_get_17QQuickAnimatorJob11m_isUniform')
 
   def target(self) -> Optional[QQuickItem]:
     """
@@ -282,6 +377,106 @@ class QQuickAnimatorJob(QAbstractAnimationJob):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_controller.SET
+  def _setM_controller(self, value: QQuickAnimatorController) -> None:
+    """
+    Writes Qt's data member 'QQuickAnimatorController *
+    QQuickAnimatorJob::m_controller'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickAnimatorController
+    if not isinstance(value, (QQuickAnimatorController, NoneType)):
+      raise TypeException(
+          'm_controller', value, QQuickAnimatorController, NoneType)
+    #  writes the data member QQuickAnimatorController *
+    #      QQuickAnimatorJob::m_controller
+    self.uglySide.call(
+        'ritual_set_17QQuickAnimatorJob12m_controller',
+        self._addressOf(value),
+    )
+
+  @m_from.SET
+  def _setM_from(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickAnimatorJob::m_from'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_from', value, int, float)
+    #  writes the data member qreal QQuickAnimatorJob::m_from
+    self.uglySide.call('ritual_set_17QQuickAnimatorJob6m_from', value)
+
+  @m_to.SET
+  def _setM_to(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickAnimatorJob::m_to'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_to', value, int, float)
+    #  writes the data member qreal QQuickAnimatorJob::m_to
+    self.uglySide.call('ritual_set_17QQuickAnimatorJob4m_to', value)
+
+  @m_value.SET
+  def _setM_value(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickAnimatorJob::m_value'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_value', value, int, float)
+    #  writes the data member qreal QQuickAnimatorJob::m_value
+    self.uglySide.call('ritual_set_17QQuickAnimatorJob7m_value', value)
+
+  @m_easing.SET
+  def _setM_easing(self, value: QEasingCurve) -> None:
+    """
+    Writes Qt's data member 'QEasingCurve QQuickAnimatorJob::m_easing'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QEasingCurve
+    if not isinstance(value, QEasingCurve):
+      raise TypeException('m_easing', value, QEasingCurve)
+    #  writes the data member QEasingCurve QQuickAnimatorJob::m_easing
+    self.uglySide.call(
+        'ritual_set_17QQuickAnimatorJob8m_easing', self._valueOf(value),
+    )
+
+  @m_duration.SET
+  def _setM_duration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickAnimatorJob::m_duration'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_duration', value, int)
+    #  writes the data member int QQuickAnimatorJob::m_duration
+    self.uglySide.call('ritual_set_17QQuickAnimatorJob10m_duration', value)
+
+  @m_isTransform.SET
+  def _setM_isTransform(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QQuickAnimatorJob::m_isTransform'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_isTransform', value, int)
+    #  writes the data member uint QQuickAnimatorJob::m_isTransform
+    self.uglySide.call(
+        'ritual_set_17QQuickAnimatorJob13m_isTransform', value,
+    )
+
+  @m_isUniform.SET
+  def _setM_isUniform(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QQuickAnimatorJob::m_isUniform'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_isUniform', value, int)
+    #  writes the data member uint QQuickAnimatorJob::m_isUniform
+    self.uglySide.call('ritual_set_17QQuickAnimatorJob11m_isUniform', value)
 
   @overload(QQuickItem)
   @overload(NoneType)

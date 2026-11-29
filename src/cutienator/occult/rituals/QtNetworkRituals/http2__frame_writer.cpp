@@ -531,3 +531,33 @@ void ritual_ZN5Http211FrameWriter6appendIjEEvT_(
 }
 
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http)
+
+//  Http2::FrameWriter::FrameWriter(const Http2::FrameWriter &other)
+extern "C" Q_DECL_EXPORT
+Http2::FrameWriter *ritual_ZN5Http211FrameWriterC1ERKS0_(
+    const Http2::FrameWriter *other) {
+  return new Http2::FrameWriter(*other);
+}
+
+//  reads the data member Frame Http2::FrameWriter::frame
+extern "C" Q_DECL_EXPORT
+Http2::Frame *ritual_get_5Http211FrameWriter5frame(
+    Http2::FrameWriter *self) {
+  return &self->frame;
+}
+
+//  writes the data member Frame Http2::FrameWriter::frame
+extern "C" Q_DECL_EXPORT
+void ritual_set_5Http211FrameWriter5frame(
+    Http2::FrameWriter *self,
+    const Http2::Frame *value) {
+  self->frame = *value;
+}
+
+#endif  // QT_CONFIG(http)

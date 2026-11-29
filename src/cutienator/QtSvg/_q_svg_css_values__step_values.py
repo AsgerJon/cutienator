@@ -14,7 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from . import QSvgCssValues
 
 
 class StepValues(CuteMixin, metaclass=MetaCute):
@@ -29,8 +36,10 @@ class StepValues(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSvgCssValues::StepValues yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QSvgCssValues::StepValues yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSvgCssValues::StepValues that Python can read are attributes, 2 in all:
+  'steps', 'stepPosition'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +84,13 @@ class StepValues(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgCssValues::StepValues, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  steps = Field()
+  stepPosition = Field()
 
   #  Virtual Variables
 
@@ -82,9 +98,55 @@ class StepValues(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @steps.GET
+  def _getSteps(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QSvgCssValues::StepValues::steps'.
+    """
+    #  reads the data member quint32 QSvgCssValues::StepValues::steps
+    return self.uglySide.call('ritual_get_13QSvgCssValues10StepValues5steps')
+
+  @stepPosition.GET
+  def _getStepPosition(self) -> QSvgCssValues.StepPosition:
+    """
+    Reads Qt's data member 'QSvgCssValues::StepPosition
+    QSvgCssValues::StepValues::stepPosition'.
+    """
+    #  reads the data member StepPosition
+    #      QSvgCssValues::StepValues::stepPosition
+    return QSvgCssValues.StepPosition(self.uglySide.call(
+        'ritual_get_13QSvgCssValues10StepValues12stepPosition',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @steps.SET
+  def _setSteps(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QSvgCssValues::StepValues::steps'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('steps', value, int)
+    #  writes the data member quint32 QSvgCssValues::StepValues::steps
+    self.uglySide.call('ritual_set_13QSvgCssValues10StepValues5steps', value)
+
+  @stepPosition.SET
+  def _setStepPosition(self, value: QSvgCssValues.StepPosition) -> None:
+    """
+    Writes Qt's data member 'QSvgCssValues::StepPosition
+    QSvgCssValues::StepValues::stepPosition'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSvgCssValues.StepPosition):
+      raise TypeException('stepPosition', value, QSvgCssValues.StepPosition)
+    #  writes the data member StepPosition
+    #      QSvgCssValues::StepValues::stepPosition
+    self.uglySide.call(
+        'ritual_set_13QSvgCssValues10StepValues12stepPosition', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,9 +156,58 @@ class StepValues(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> StepValues:
+    """
+    Gives a new QSvgCssValues::StepValues made by Qt's copy constructor: a
+    C++ QSvgCssValues::StepValues of its own, which Python owns, holding what
+    this one holds.
+    """
+    return StepValues(self)
+
+  def __deepcopy__(self, memo: dict) -> StepValues:
+    """As '__copy__': C++ copies a QSvgCssValues::StepValues whole."""
+    return StepValues(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSvgCssValues::StepValues::StepValues()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgcssvalues-stepvalues.html#StepValues
+    """
+    #  QSvgCssValues::StepValues::StepValues()
+    self._noteCreation(StepValues, lambda: Rituals.call(
+        'ritual_ZN13QSvgCssValues10StepValuesC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: StepValues) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSvgCssValues::StepValues::StepValues(const QSvgCssValues::StepValues
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgcssvalues-stepvalues.html#StepValues
+
+    Parameters
+    ----------
+
+    other : StepValues
+      Passed on as a value: Qt reads the C++ QSvgCssValues::StepValues, which
+      stays Python's own.
+    """
+    #  QSvgCssValues::StepValues::StepValues(const QSvgCssValues::StepValues
+    #      &other)
+    self._noteCreation(StepValues, lambda: Rituals.call(
+        'ritual_ZN13QSvgCssValues10StepValuesC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -12,6 +12,21 @@
     "ritual_ZN18QTextureFileReader7canReadEv": ["bool", "address"],
     "ritual_ZN18QTextureFileReader4readEv": ["address", "address"],
     "ritual_ZN18QTextureFileReader20supportedFileFormatsEv": ["address"],
-    "ritual_ZN18QTextureFileReader4initEv": ["bool", "address"]
+    "ritual_ZN18QTextureFileReader4initEv": ["bool", "address"],
+    "ritual_ZN18QTextureFileReaderC1ERKS_": ["address", "address"],
+    "ritual_get_18QTextureFileReader8m_device": ["address", "address"],
+    "ritual_set_18QTextureFileReader8m_device": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QTextureFileReader10m_fileName": ["text", "address"],
+    "ritual_set_18QTextureFileReader10m_fileName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QTextureFileReader9m_handler": ["address", "address"],
+    "ritual_set_18QTextureFileReader9m_handler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QTextureFileReader7checked": ["bool", "address"],
+    "ritual_set_18QTextureFileReader7checked": ["nothing", "address", "bool"]
   }
 }

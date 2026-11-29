@@ -132,3 +132,15 @@ void ritual_list_drop_QQuickWebEngineFrame(
     QList<QQuickWebEngineFrame> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickWebEngineFrame::QQuickWebEngineFrame(const QQuickWebEngineFrame
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQuickWebEngineFrame *ritual_ZN20QQuickWebEngineFrameC1ERKS_(
+    const QQuickWebEngineFrame *other) {
+  return new QQuickWebEngineFrame(*other);
+}

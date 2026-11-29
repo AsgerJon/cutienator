@@ -138,6 +138,56 @@
     ],
     "ritual_own_ZN19Surface3DController12removeSeriesEP17QAbstract3DSeries": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_19Surface3DController15m_changeTracker": [
+      "address", "address"
+    ],
+    "ritual_set_19Surface3DController15m_changeTracker": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19Surface3DController10m_renderer": ["address", "address"],
+    "ritual_set_19Surface3DController10m_renderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19Surface3DController15m_selectedPoint": [
+      "address", "address"
+    ],
+    "ritual_set_19Surface3DController15m_selectedPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19Surface3DController16m_selectedSeries": [
+      "address", "address"
+    ],
+    "ritual_set_19Surface3DController16m_selectedSeries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19Surface3DController22m_flatShadingSupported": [
+      "bool", "address"
+    ],
+    "ritual_set_19Surface3DController22m_flatShadingSupported": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19Surface3DController14m_changedItems": [
+      "address", "address"
+    ],
+    "ritual_set_19Surface3DController14m_changedItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19Surface3DController13m_changedRows": ["address", "address"],
+    "ritual_set_19Surface3DController13m_changedRows": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19Surface3DController20m_flipHorizontalGrid": [
+      "bool", "address"
+    ],
+    "ritual_set_19Surface3DController20m_flipHorizontalGrid": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19Surface3DController17m_changedTextures": [
+      "address", "address"
+    ],
+    "ritual_set_19Surface3DController17m_changedTextures": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -39,6 +39,38 @@
     ],
     "ritual_ZN26QOpcUaInternalDataTypeNode14handleFinishedEb": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_26QOpcUaInternalDataTypeNode12m_definition": [
+      "address", "address"
+    ],
+    "ritual_set_26QOpcUaInternalDataTypeNode12m_definition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QOpcUaInternalDataTypeNode12m_isAbstract": [
+      "bool", "address"
+    ],
+    "ritual_set_26QOpcUaInternalDataTypeNode12m_isAbstract": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QOpcUaInternalDataTypeNode6m_name": ["text", "address"],
+    "ritual_set_26QOpcUaInternalDataTypeNode6m_name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_26QOpcUaInternalDataTypeNode8m_nodeId": ["text", "address"],
+    "ritual_set_26QOpcUaInternalDataTypeNode8m_nodeId": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_26QOpcUaInternalDataTypeNode15m_finishedCount": [
+      "size_t", "address"
+    ],
+    "ritual_set_26QOpcUaInternalDataTypeNode15m_finishedCount": [
+      "nothing", "address", "size_t"
+    ],
+    "ritual_get_26QOpcUaInternalDataTypeNode10m_hasError": [
+      "bool", "address"
+    ],
+    "ritual_set_26QOpcUaInternalDataTypeNode10m_hasError": [
+      "nothing", "address", "bool"
     ]
   }
 }

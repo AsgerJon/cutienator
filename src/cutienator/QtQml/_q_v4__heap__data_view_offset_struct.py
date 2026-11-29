@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class DataViewOffsetStruct(CuteMixin, metaclass=MetaCute):
@@ -31,9 +37,10 @@ class DataViewOffsetStruct(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::Heap::DataViewOffsetStruct yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's QV4::Heap::DataViewOffsetStruct yet. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QV4::Heap::DataViewOffsetStruct that Python can read are attributes, 2 in
+  all: 'byteLength', 'byteOffset'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +85,13 @@ class DataViewOffsetStruct(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Heap::DataViewOffsetStruct, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  byteLength = Field()
+  byteOffset = Field()
 
   #  Virtual Variables
 
@@ -85,9 +99,67 @@ class DataViewOffsetStruct(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @byteLength.GET
+  def _getByteLength(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QV4::Heap::DataViewOffsetStruct::byteLength'.
+    """
+    #  reads the data member uint QV4::Heap::DataViewOffsetStruct::byteLength
+    return self._callAs(
+        'QV4::Heap::DataViewOffsetStruct',
+        'ritual_get_3QV44Heap20DataViewOffsetStruct10byteLength',
+    )
+
+  @byteOffset.GET
+  def _getByteOffset(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QV4::Heap::DataViewOffsetStruct::byteOffset'.
+    """
+    #  reads the data member uint QV4::Heap::DataViewOffsetStruct::byteOffset
+    return self._callAs(
+        'QV4::Heap::DataViewOffsetStruct',
+        'ritual_get_3QV44Heap20DataViewOffsetStruct10byteOffset',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @byteLength.SET
+  def _setByteLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QV4::Heap::DataViewOffsetStruct::byteLength'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('byteLength', value, int)
+    #  writes the data member uint
+    #      QV4::Heap::DataViewOffsetStruct::byteLength
+    self._callAs(
+        'QV4::Heap::DataViewOffsetStruct',
+        'ritual_set_3QV44Heap20DataViewOffsetStruct10byteLength',
+        value,
+    )
+
+  @byteOffset.SET
+  def _setByteOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QV4::Heap::DataViewOffsetStruct::byteOffset'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('byteOffset', value, int)
+    #  writes the data member uint
+    #      QV4::Heap::DataViewOffsetStruct::byteOffset
+    self._callAs(
+        'QV4::Heap::DataViewOffsetStruct',
+        'ritual_set_3QV44Heap20DataViewOffsetStruct10byteOffset',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,9 +169,61 @@ class DataViewOffsetStruct(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> DataViewOffsetStruct:
+    """
+    Gives a new QV4::Heap::DataViewOffsetStruct made by Qt's copy
+    constructor: a C++ QV4::Heap::DataViewOffsetStruct of its own, which
+    Python owns, holding what this one holds.
+    """
+    return DataViewOffsetStruct(self)
+
+  def __deepcopy__(self, memo: dict) -> DataViewOffsetStruct:
+    """As '__copy__': C++ copies a QV4::Heap::DataViewOffsetStruct whole."""
+    return DataViewOffsetStruct(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::DataViewOffsetStruct::DataViewOffsetStruct()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-dataviewoffsetstruct.html
+    """
+    #  QV4::Heap::DataViewOffsetStruct::DataViewOffsetStruct()
+    self._noteCreation(DataViewOffsetStruct, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap20DataViewOffsetStructC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: DataViewOffsetStruct) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::DataViewOffsetStruct::DataViewOffsetStruct(const
+    QV4::Heap::DataViewOffsetStruct &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-dataviewoffsetstruct.html
+
+    Parameters
+    ----------
+
+    other : DataViewOffsetStruct
+      Passed on as a value: Qt reads the C++ QV4::Heap::DataViewOffsetStruct,
+      which stays Python's own.
+    """
+    #  QV4::Heap::DataViewOffsetStruct::DataViewOffsetStruct(const
+    #      QV4::Heap::DataViewOffsetStruct &other)
+    self._noteCreation(DataViewOffsetStruct, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap20DataViewOffsetStructC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::DataViewOffsetStruct'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

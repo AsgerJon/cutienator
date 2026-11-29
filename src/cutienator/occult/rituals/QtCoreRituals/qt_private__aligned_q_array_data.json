@@ -4,5 +4,6 @@
     "QtCore/qarraydata.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
+    "ritual_ZN9QtPrivate17AlignedQArrayDataC1Ev": ["address"]
   }
 }

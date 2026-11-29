@@ -120,3 +120,44 @@ void ritual_own_ZN23QQuickTransitionManager8finishedEv(
     QQuickTransitionManager *self) {
   static_cast<OwnQQuickTransitionManager *>(self)->OwnQQuickTransitionManager::finished();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/QtQml>
+#include <QtQml/6.12.0/QtQml/private/qanimationjobutil_p.h>
+
+//  reads the data member SelfDeletable
+//      QQuickTransitionManager::m_selfDeletable
+extern "C" Q_DECL_EXPORT
+SelfDeletable *ritual_get_23QQuickTransitionManager15m_selfDeletable(
+    QQuickTransitionManager *self) {
+  return &self->m_selfDeletable;
+}
+
+//  writes the data member SelfDeletable
+//      QQuickTransitionManager::m_selfDeletable
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickTransitionManager15m_selfDeletable(
+    QQuickTransitionManager *self,
+    const SelfDeletable *value) {
+  self->m_selfDeletable = *value;
+}
+
+//  reads the data member QQuickTransitionManagerPrivate *
+//      QQuickTransitionManager::d
+extern "C" Q_DECL_EXPORT
+QQuickTransitionManagerPrivate *ritual_get_23QQuickTransitionManager1d(
+    QQuickTransitionManager *self) {
+  return self->d;
+}
+
+//  writes the data member QQuickTransitionManagerPrivate *
+//      QQuickTransitionManager::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickTransitionManager1d(
+    QQuickTransitionManager *self,
+    QQuickTransitionManagerPrivate *value) {
+  self->d = value;
+}

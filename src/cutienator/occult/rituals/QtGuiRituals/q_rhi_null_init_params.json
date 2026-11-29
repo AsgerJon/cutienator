@@ -5,6 +5,8 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN18QRhiNullInitParamsD1Ev": ["nothing", "address"]
+    "ritual_ZN18QRhiNullInitParamsD1Ev": ["nothing", "address"],
+    "ritual_ZN18QRhiNullInitParamsC1Ev": ["address"],
+    "ritual_ZN18QRhiNullInitParamsC1ERKS_": ["address", "address"]
   }
 }

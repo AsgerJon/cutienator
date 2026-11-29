@@ -31,6 +31,18 @@
     ],
     "ritual_own_ZN18qdesigner_internal13LayoutCommand4undoEv": [
       "nothing", "address"
+    ],
+    "ritual_get_18qdesigner_internal13LayoutCommand9m_widgets": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal13LayoutCommand9m_widgets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal13LayoutCommand7m_setup": [
+      "bool", "address"
+    ],
+    "ritual_set_18qdesigner_internal13LayoutCommand7m_setup": [
+      "nothing", "address", "bool"
     ]
   }
 }

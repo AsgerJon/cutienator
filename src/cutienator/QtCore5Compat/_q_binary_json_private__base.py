@@ -14,9 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -36,9 +38,8 @@ class Base(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QBinaryJsonPrivate::Base that has a ritual and that
   Python can call so far, 7 names in all: 'setIsObject', 'isObject',
-  'setIsArray', 'isArray', 'setLength', 'length', 'reserveSpace'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'setIsArray', 'isArray', 'setLength', 'length', 'reserveSpace'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -183,9 +184,54 @@ class Base(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Base:
+    """
+    Gives a new QBinaryJsonPrivate::Base made by Qt's copy constructor: a C++
+    QBinaryJsonPrivate::Base of its own, which Python owns, holding what this
+    one holds.
+    """
+    return Base(self)
+
+  def __deepcopy__(self, memo: dict) -> Base:
+    """As '__copy__': C++ copies a QBinaryJsonPrivate::Base whole."""
+    return Base(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QBinaryJsonPrivate::Base::Base()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbinaryjsonprivate-base.html#Base
+    """
+    #  QBinaryJsonPrivate::Base::Base()
+    self._noteCreation(Base, lambda: Rituals.call(
+        'ritual_ZN18QBinaryJsonPrivate4BaseC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Base) -> None:
+    """
+    Notes what was given, for Qt's 'QBinaryJsonPrivate::Base::Base(const
+    QBinaryJsonPrivate::Base &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbinaryjsonprivate-base.html#Base
+
+    Parameters
+    ----------
+
+    other : Base
+      Passed on as a value: Qt reads the C++ QBinaryJsonPrivate::Base, which
+      stays Python's own.
+    """
+    #  QBinaryJsonPrivate::Base::Base(const QBinaryJsonPrivate::Base &other)
+    self._noteCreation(Base, lambda: Rituals.call(
+        'ritual_ZN18QBinaryJsonPrivate4BaseC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

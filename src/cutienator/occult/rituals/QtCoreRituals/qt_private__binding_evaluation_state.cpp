@@ -60,3 +60,66 @@ void ritual_ZN9QtPrivate22BindingEvaluationStateD1Ev(
     QtPrivate::BindingEvaluationState *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtPrivate::BindingEvaluationState::BindingEvaluationState(const
+//      QtPrivate::BindingEvaluationState &other)
+extern "C" Q_DECL_EXPORT
+QtPrivate::BindingEvaluationState *ritual_ZN9QtPrivate22BindingEvaluationStateC1ERKS0_(
+    const QtPrivate::BindingEvaluationState *other) {
+  return new QtPrivate::BindingEvaluationState(*other);
+}
+
+//  reads the data member QPropertyBindingPrivate *
+//      QtPrivate::BindingEvaluationState::binding
+extern "C" Q_DECL_EXPORT
+QPropertyBindingPrivate *ritual_get_9QtPrivate22BindingEvaluationState7binding(
+    QtPrivate::BindingEvaluationState *self) {
+  return self->binding;
+}
+
+//  writes the data member QPropertyBindingPrivate *
+//      QtPrivate::BindingEvaluationState::binding
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtPrivate22BindingEvaluationState7binding(
+    QtPrivate::BindingEvaluationState *self,
+    QPropertyBindingPrivate *value) {
+  self->binding = value;
+}
+
+//  reads the data member BindingEvaluationState *
+//      QtPrivate::BindingEvaluationState::previousState
+extern "C" Q_DECL_EXPORT
+QtPrivate::BindingEvaluationState *ritual_get_9QtPrivate22BindingEvaluationState13previousState(
+    QtPrivate::BindingEvaluationState *self) {
+  return self->previousState;
+}
+
+//  writes the data member BindingEvaluationState *
+//      QtPrivate::BindingEvaluationState::previousState
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtPrivate22BindingEvaluationState13previousState(
+    QtPrivate::BindingEvaluationState *self,
+    QtPrivate::BindingEvaluationState *value) {
+  self->previousState = value;
+}
+
+//  reads the data member BindingEvaluationState **
+//      QtPrivate::BindingEvaluationState::currentState
+extern "C" Q_DECL_EXPORT
+QtPrivate::BindingEvaluationState **ritual_get_9QtPrivate22BindingEvaluationState12currentState(
+    QtPrivate::BindingEvaluationState *self) {
+  return self->currentState;
+}
+
+//  writes the data member BindingEvaluationState **
+//      QtPrivate::BindingEvaluationState::currentState
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtPrivate22BindingEvaluationState12currentState(
+    QtPrivate::BindingEvaluationState *self,
+    QtPrivate::BindingEvaluationState **value) {
+  self->currentState = value;
+}

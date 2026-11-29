@@ -47,6 +47,80 @@
     ],
     "ritual_own_ZNK18QQuickShapePrivate17getImplicitHeightEv": [
       "double", "address"
+    ],
+    "ritual_get_18QQuickShapePrivate14effectRefCount": ["int", "address"],
+    "ritual_set_18QQuickShapePrivate14effectRefCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickShapePrivate2sp": ["address", "address"],
+    "ritual_set_18QQuickShapePrivate2sp": ["nothing", "address", "address"],
+    "ritual_get_18QQuickShapePrivate9syncTimer": ["address", "address"],
+    "ritual_set_18QQuickShapePrivate9syncTimer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickShapePrivate8renderer": ["address", "address"],
+    "ritual_set_18QQuickShapePrivate8renderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickShapePrivate20syncTimingTotalDirty": [
+      "int", "address"
+    ],
+    "ritual_set_18QQuickShapePrivate20syncTimingTotalDirty": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickShapePrivate15syncTimeCounter": ["int", "address"],
+    "ritual_set_18QQuickShapePrivate15syncTimeCounter": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickShapePrivate6status": ["int", "address"],
+    "ritual_set_18QQuickShapePrivate6status": ["nothing", "address", "int"],
+    "ritual_get_18QQuickShapePrivate12rendererType": ["int", "address"],
+    "ritual_set_18QQuickShapePrivate12rendererType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickShapePrivate13preferredType": ["int", "address"],
+    "ritual_set_18QQuickShapePrivate13preferredType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickShapePrivate12containsMode": ["int", "address"],
+    "ritual_set_18QQuickShapePrivate12containsMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickShapePrivate8fillMode": ["int", "address"],
+    "ritual_set_18QQuickShapePrivate8fillMode": ["nothing", "address", "int"],
+    "ritual_get_18QQuickShapePrivate19horizontalAlignment": [
+      "int", "address"
+    ],
+    "ritual_set_18QQuickShapePrivate19horizontalAlignment": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickShapePrivate17verticalAlignment": ["int", "address"],
+    "ritual_set_18QQuickShapePrivate17verticalAlignment": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickShapePrivate9spChanged": ["bool", "address"],
+    "ritual_set_18QQuickShapePrivate9spChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQuickShapePrivate15rendererChanged": ["bool", "address"],
+    "ritual_set_18QQuickShapePrivate15rendererChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQuickShapePrivate5async": ["bool", "address"],
+    "ritual_set_18QQuickShapePrivate5async": ["nothing", "address", "bool"],
+    "ritual_get_18QQuickShapePrivate16enableVendorExts": ["bool", "address"],
+    "ritual_set_18QQuickShapePrivate16enableVendorExts": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQuickShapePrivate16syncTimingActive": ["bool", "address"],
+    "ritual_set_18QQuickShapePrivate16syncTimingActive": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQuickShapePrivate18triangulationScale": [
+      "double", "address"
+    ],
+    "ritual_set_18QQuickShapePrivate18triangulationScale": [
+      "nothing", "address", "double"
     ]
   }
 }

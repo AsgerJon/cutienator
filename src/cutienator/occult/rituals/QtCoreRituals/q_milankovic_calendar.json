@@ -25,6 +25,7 @@
     ],
     "ritual_own_ZNK19QMilankovicCalendar15julianDayToDateEx": [
       "address", "address", "long long"
-    ]
+    ],
+    "ritual_ZN19QMilankovicCalendarC1Ev": ["address"]
   }
 }

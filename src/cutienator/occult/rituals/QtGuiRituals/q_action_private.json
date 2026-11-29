@@ -37,6 +37,98 @@
     "ritual_own_ZNK14QActionPrivate4menuEv": ["address", "address"],
     "ritual_own_ZN14QActionPrivate7setMenuEP7QObject": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_14QActionPrivate4text": ["text", "address"],
+    "ritual_set_14QActionPrivate4text": ["nothing", "address", "text"],
+    "ritual_get_14QActionPrivate8iconText": ["text", "address"],
+    "ritual_set_14QActionPrivate8iconText": ["nothing", "address", "text"],
+    "ritual_get_14QActionPrivate4icon": ["address", "address"],
+    "ritual_set_14QActionPrivate4icon": ["nothing", "address", "address"],
+    "ritual_get_14QActionPrivate7tooltip": ["text", "address"],
+    "ritual_set_14QActionPrivate7tooltip": ["nothing", "address", "text"],
+    "ritual_get_14QActionPrivate9statustip": ["text", "address"],
+    "ritual_set_14QActionPrivate9statustip": ["nothing", "address", "text"],
+    "ritual_get_14QActionPrivate9whatsthis": ["text", "address"],
+    "ritual_set_14QActionPrivate9whatsthis": ["nothing", "address", "text"],
+    "ritual_get_14QActionPrivate9shortcuts": ["address", "address"],
+    "ritual_set_14QActionPrivate9shortcuts": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QActionPrivate8userData": ["address", "address"],
+    "ritual_set_14QActionPrivate8userData": ["nothing", "address", "address"],
+    "ritual_get_14QActionPrivate17associatedObjects": ["address", "address"],
+    "ritual_set_14QActionPrivate17associatedObjects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QActionPrivate11shortcutIds": ["address", "address"],
+    "ritual_set_14QActionPrivate11shortcutIds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QActionPrivate15shortcutContext": ["int", "address"],
+    "ritual_set_14QActionPrivate15shortcutContext": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QActionPrivate10autorepeat": ["unsigned int", "address"],
+    "ritual_set_14QActionPrivate10autorepeat": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QActionPrivate4font": ["address", "address"],
+    "ritual_set_14QActionPrivate4font": ["nothing", "address", "address"],
+    "ritual_get_14QActionPrivate7enabled": ["unsigned int", "address"],
+    "ritual_set_14QActionPrivate7enabled": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QActionPrivate15explicitEnabled": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_14QActionPrivate15explicitEnabled": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QActionPrivate20explicitEnabledValue": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_14QActionPrivate20explicitEnabledValue": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QActionPrivate7visible": ["unsigned int", "address"],
+    "ritual_set_14QActionPrivate7visible": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QActionPrivate14forceInvisible": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_14QActionPrivate14forceInvisible": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QActionPrivate9checkable": ["unsigned int", "address"],
+    "ritual_set_14QActionPrivate9checkable": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QActionPrivate7checked": ["unsigned int", "address"],
+    "ritual_set_14QActionPrivate7checked": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QActionPrivate9separator": ["unsigned int", "address"],
+    "ritual_set_14QActionPrivate9separator": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QActionPrivate7fontSet": ["unsigned int", "address"],
+    "ritual_set_14QActionPrivate7fontSet": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QActionPrivate17iconVisibleInMenu": ["int", "address"],
+    "ritual_set_14QActionPrivate17iconVisibleInMenu": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QActionPrivate28shortcutVisibleInContextMenu": [
+      "int", "address"
+    ],
+    "ritual_set_14QActionPrivate28shortcutVisibleInContextMenu": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QActionPrivate8menuRole": ["int", "address"],
+    "ritual_set_14QActionPrivate8menuRole": ["nothing", "address", "int"],
+    "ritual_get_14QActionPrivate8priority": ["int", "address"],
+    "ritual_set_14QActionPrivate8priority": ["nothing", "address", "int"]
   }
 }

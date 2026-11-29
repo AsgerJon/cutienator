@@ -281,3 +281,41 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST16UiAnnotationList18lastSourceL
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::UiAnnotationList::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member UiAnnotationList *
+//      QQmlJS::AST::UiAnnotationList::next
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::UiAnnotationList *ritual_get_6QQmlJS3AST16UiAnnotationList4next(
+    QQmlJS::AST::UiAnnotationList *self) {
+  return self->next;
+}
+
+//  writes the data member UiAnnotationList *
+//      QQmlJS::AST::UiAnnotationList::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16UiAnnotationList4next(
+    QQmlJS::AST::UiAnnotationList *self,
+    QQmlJS::AST::UiAnnotationList *value) {
+  self->next = value;
+}
+
+//  reads the data member UiAnnotation *
+//      QQmlJS::AST::UiAnnotationList::annotation
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::UiAnnotation *ritual_get_6QQmlJS3AST16UiAnnotationList10annotation(
+    QQmlJS::AST::UiAnnotationList *self) {
+  return self->annotation;
+}
+
+//  writes the data member UiAnnotation *
+//      QQmlJS::AST::UiAnnotationList::annotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16UiAnnotationList10annotation(
+    QQmlJS::AST::UiAnnotationList *self,
+    QQmlJS::AST::UiAnnotation *value) {
+  self->annotation = value;
+}

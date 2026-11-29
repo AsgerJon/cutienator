@@ -365,3 +365,21 @@ void ritual_ZN25QSSGRenderableObjectFlagsD1Ev(
     QSSGRenderableObjectFlags *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGRenderableObjectFlags::QSSGRenderableObjectFlags()
+extern "C" Q_DECL_EXPORT
+QSSGRenderableObjectFlags *ritual_ZN25QSSGRenderableObjectFlagsC1Ev() {
+  return new QSSGRenderableObjectFlags();
+}
+
+//  QSSGRenderableObjectFlags::QSSGRenderableObjectFlags(const
+//      QSSGRenderableObjectFlags &other)
+extern "C" Q_DECL_EXPORT
+QSSGRenderableObjectFlags *ritual_ZN25QSSGRenderableObjectFlagsC1ERKS_(
+    const QSSGRenderableObjectFlags *other) {
+  return new QSSGRenderableObjectFlags(*other);
+}

@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -50,7 +53,10 @@ class GenericDeviceBackendFunctor(Qt3DCore.QBackendNodeMapper):
 
   Every function of Qt's Qt3DInput::Input::GenericDeviceBackendFunctor that
   has a ritual and that Python can call so far, 3 names in all: 'create',
-  'get', 'destroy'. It can be made from Python, in 1 way; see '__init__'.
+  'get', 'destroy'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's Qt3DInput::Input::GenericDeviceBackendFunctor that
+  Python can read are attributes, 2 in all: 'm_inputAspect', 'm_handler'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,12 +105,47 @@ class GenericDeviceBackendFunctor(Qt3DCore.QBackendNodeMapper):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::Input::GenericDeviceBackendFunctor,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_inputAspect = Field()
+  m_handler = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_inputAspect.GET
+  def _getM_inputAspect(self) -> Optional[Qt3DInput.QInputAspect]:
+    """
+    Reads Qt's data member 'Qt3DInput::QInputAspect *
+    Qt3DInput::Input::GenericDeviceBackendFunctor::m_inputAspect'.
+    """
+    #  reads the data member QInputAspect *
+    #      Qt3DInput::Input::GenericDeviceBackendFunctor::m_inputAspect
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input27GenericDeviceBackendFunctor13m_inputA'
+        'spect',
+    )
+    return Qt3DInput.QInputAspect._cuteAt(address)
+
+  @m_handler.GET
+  def _getM_handler(self) -> Optional[Qt3DInput.Input.InputHandler]:
+    """
+    Reads Qt's data member 'Qt3DInput::Input::InputHandler *
+    Qt3DInput::Input::GenericDeviceBackendFunctor::m_handler'.
+    """
+    #  reads the data member InputHandler *
+    #      Qt3DInput::Input::GenericDeviceBackendFunctor::m_handler
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input27GenericDeviceBackendFunctor9m_handler',
+    )
+    return Qt3DInput.Input.InputHandler._cuteAt(address)
 
   @overload(WAIT['Qt3DCore.QNodeId'])
   def create(self, id: Qt3DCore.QNodeId) -> Optional[Qt3DCore.QBackendNode]:
@@ -184,6 +225,41 @@ class GenericDeviceBackendFunctor(Qt3DCore.QBackendNodeMapper):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_inputAspect.SET
+  def _setM_inputAspect(self, value: Qt3DInput.QInputAspect) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::QInputAspect *
+    Qt3DInput::Input::GenericDeviceBackendFunctor::m_inputAspect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.QInputAspect, NoneType)):
+      raise TypeException(
+          'm_inputAspect', value, Qt3DInput.QInputAspect, NoneType)
+    #  writes the data member QInputAspect *
+    #      Qt3DInput::Input::GenericDeviceBackendFunctor::m_inputAspect
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input27GenericDeviceBackendFunctor13m_inputA'
+        'spect',
+        self._addressOf(value),
+    )
+
+  @m_handler.SET
+  def _setM_handler(self, value: Qt3DInput.Input.InputHandler) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::Input::InputHandler *
+    Qt3DInput::Input::GenericDeviceBackendFunctor::m_handler'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.Input.InputHandler, NoneType)):
+      raise TypeException(
+          'm_handler', value, Qt3DInput.Input.InputHandler, NoneType)
+    #  writes the data member InputHandler *
+    #      Qt3DInput::Input::GenericDeviceBackendFunctor::m_handler
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input27GenericDeviceBackendFunctor9m_handler',
+        self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -191,6 +267,18 @@ class GenericDeviceBackendFunctor(Qt3DCore.QBackendNodeMapper):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> GenericDeviceBackendFunctor:
+    """
+    Gives a new Qt3DInput::Input::GenericDeviceBackendFunctor made by Qt's
+    copy constructor: a C++ Qt3DInput::Input::GenericDeviceBackendFunctor of
+    its own, which Python owns, holding what this one holds.
+    """
+    return GenericDeviceBackendFunctor(self)
+
+  def __deepcopy__(self, memo: dict) -> GenericDeviceBackendFunctor:
+    """As '__copy__': C++ copies a Qt3DInput::Input::GenericDeviceBackendFunctor whole."""
+    return GenericDeviceBackendFunctor(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -234,6 +322,34 @@ class GenericDeviceBackendFunctor(Qt3DCore.QBackendNodeMapper):
         'ritual_ZN9Qt3DInput5Input27GenericDeviceBackendFunctorC1EPNS_12QIn'
         'putAspectEPNS0_12InputHandlerE',
         self._addressOf(inputaspect), self._addressOf(handler),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: GenericDeviceBackendFunctor) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::Input::GenericDeviceBackendFunctor::
+    GenericDeviceBackendFunctor(const
+    Qt3DInput::Input::GenericDeviceBackendFunctor &other)', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-input-genericdevicebackendfunctor.html
+
+    Parameters
+    ----------
+
+    other : GenericDeviceBackendFunctor
+      Passed on as a value: Qt reads the C++
+      Qt3DInput::Input::GenericDeviceBackendFunctor, which stays Python's
+      own.
+    """
+    #  Qt3DInput::Input::GenericDeviceBackendFunctor::
+    #      GenericDeviceBackendFunctor(const
+    #      Qt3DInput::Input::GenericDeviceBackendFunctor &other)
+    self._noteCreation(GenericDeviceBackendFunctor, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput5Input27GenericDeviceBackendFunctorC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

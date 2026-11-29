@@ -53,6 +53,11 @@
     "ritual_ZN25QQuick3DShaderUtilsBuffer7changedEv": ["nothing", "address"],
     "ritual_take_QQuick3DShaderUtilsBuffer": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_get_25QQuick3DShaderUtilsBuffer7command": ["address", "address"],
+    "ritual_set_25QQuick3DShaderUtilsBuffer7command": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuick3DShaderUtilsBuffer4name": ["address", "address"]
   }
 }

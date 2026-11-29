@@ -2823,3 +2823,25 @@ void ritual_own_ZN8QSidebar14dragEnterEventEP15QDragEnterEvent(
 
 #endif  // QT_CONFIG(filedialog)
 #endif  // QT_CONFIG(filedialog)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(filedialog)
+#if QT_CONFIG(filedialog)
+
+//  reads the data member QUrlModel * QSidebar::urlModel
+extern "C" Q_DECL_EXPORT
+QUrlModel *ritual_get_8QSidebar8urlModel(QSidebar *self) {
+  return self->urlModel;
+}
+
+//  writes the data member QUrlModel * QSidebar::urlModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSidebar8urlModel(QSidebar *self, QUrlModel *value) {
+  self->urlModel = value;
+}
+
+#endif  // QT_CONFIG(filedialog)
+#endif  // QT_CONFIG(filedialog)

@@ -44,6 +44,17 @@
     ],
     "ritual_own_ZN6Spacer11resizeEventEP12QResizeEvent": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_6Spacer12m_SizeOffset": ["address", "address"],
+    "ritual_get_6Spacer12m_formWindow": ["address", "address"],
+    "ritual_set_6Spacer12m_formWindow": ["nothing", "address", "address"],
+    "ritual_get_6Spacer13m_orientation": ["int", "address"],
+    "ritual_set_6Spacer13m_orientation": ["nothing", "address", "int"],
+    "ritual_get_6Spacer13m_interactive": ["bool", "address"],
+    "ritual_set_6Spacer13m_interactive": ["nothing", "address", "bool"],
+    "ritual_get_6Spacer13m_layoutState": ["int", "address"],
+    "ritual_set_6Spacer13m_layoutState": ["nothing", "address", "int"],
+    "ritual_get_6Spacer10m_sizeHint": ["address", "address"],
+    "ritual_set_6Spacer10m_sizeHint": ["nothing", "address", "address"]
   }
 }

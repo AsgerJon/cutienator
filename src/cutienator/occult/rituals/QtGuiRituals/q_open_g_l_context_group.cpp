@@ -260,3 +260,49 @@ bool ritual_take_QOpenGLContextGroup(
 }
 
 #endif  // !defined(QT_NO_OPENGL)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_OPENGL)
+
+//  QList<QOpenGLContextGroup *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QOpenGLContextGroup *> *ritual_list_make_QOpenGLContextGroup_ptr() {
+  return new QList<QOpenGLContextGroup *>();
+}
+
+//  void QList<QOpenGLContextGroup *>::append(const QOpenGLContextGroup *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QOpenGLContextGroup_ptr(
+    QList<QOpenGLContextGroup *> *self,
+    QOpenGLContextGroup *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QOpenGLContextGroup *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QOpenGLContextGroup_ptr(
+    const QList<QOpenGLContextGroup *> *self) {
+  return self->size();
+}
+
+//  const QOpenGLContextGroup * &QList<QOpenGLContextGroup *>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QOpenGLContextGroup *ritual_list_at_QOpenGLContextGroup_ptr(
+    const QList<QOpenGLContextGroup *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QOpenGLContextGroup *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QOpenGLContextGroup_ptr(
+    QList<QOpenGLContextGroup *> *self) {
+  delete self;
+}
+
+#endif  // !defined(QT_NO_OPENGL)

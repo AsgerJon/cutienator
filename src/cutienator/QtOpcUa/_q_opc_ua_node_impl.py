@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -68,7 +70,9 @@ class QOpcUaNodeImpl(QObject):
   'monitoringEnableDisable', 'monitoringStatusChanged', 'methodCallFinished',
   'resolveBrowsePathFinished', 'readHistoryRawFinished'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QOpcUaNodeImpl that Python can read are
+  attributes, 2 in all: 'm_handle', 'm_registered'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -287,12 +291,35 @@ class QOpcUaNodeImpl(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpcUaNodeImpl, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_handle = Field()
+  m_registered = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_handle.GET
+  def _getM_handle(self) -> int:
+    """
+    Reads Qt's data member 'quint64 QOpcUaNodeImpl::m_handle'.
+    """
+    #  reads the data member quint64 QOpcUaNodeImpl::m_handle
+    return self.uglySide.call('ritual_get_14QOpcUaNodeImpl8m_handle')
+
+  @m_registered.GET
+  def _getM_registered(self) -> bool:
+    """
+    Reads Qt's data member 'bool QOpcUaNodeImpl::m_registered'.
+    """
+    #  reads the data member bool QOpcUaNodeImpl::m_registered
+    return self.uglySide.call('ritual_get_14QOpcUaNodeImpl12m_registered')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -348,6 +375,28 @@ class QOpcUaNodeImpl(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_handle.SET
+  def _setM_handle(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64 QOpcUaNodeImpl::m_handle'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_handle', value, int)
+    #  writes the data member quint64 QOpcUaNodeImpl::m_handle
+    self.uglySide.call('ritual_set_14QOpcUaNodeImpl8m_handle', value)
+
+  @m_registered.SET
+  def _setM_registered(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QOpcUaNodeImpl::m_registered'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_registered', value, bool)
+    #  writes the data member bool QOpcUaNodeImpl::m_registered
+    self.uglySide.call('ritual_set_14QOpcUaNodeImpl12m_registered', value)
 
   @overload(int)
   def setHandle(self, handle: int) -> None:

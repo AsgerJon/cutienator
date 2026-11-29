@@ -18,6 +18,49 @@
     ],
     "ritual_ZN18QDockWidgetPrivate19recalculatePressPosEP12QResizeEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN18QDockWidgetPrivateC1Ev": ["address"],
+    "ritual_get_18QDockWidgetPrivate11tabPosition": ["int", "address"],
+    "ritual_set_18QDockWidgetPrivate11tabPosition": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QDockWidgetPrivate5state": ["address", "address"],
+    "ritual_set_18QDockWidgetPrivate5state": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QDockWidgetPrivate8features": ["int", "address"],
+    "ritual_set_18QDockWidgetPrivate8features": ["nothing", "address", "int"],
+    "ritual_get_18QDockWidgetPrivate12allowedAreas": ["int", "address"],
+    "ritual_set_18QDockWidgetPrivate12allowedAreas": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QDockWidgetPrivate4font": ["address", "address"],
+    "ritual_set_18QDockWidgetPrivate4font": ["nothing", "address", "address"],
+    "ritual_get_18QDockWidgetPrivate16toggleViewAction": [
+      "address", "address"
+    ],
+    "ritual_set_18QDockWidgetPrivate16toggleViewAction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QDockWidgetPrivate16undockedGeometry": [
+      "address", "address"
+    ],
+    "ritual_set_18QDockWidgetPrivate16undockedGeometry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QDockWidgetPrivate16fixedWindowTitle": ["text", "address"],
+    "ritual_set_18QDockWidgetPrivate16fixedWindowTitle": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QDockWidgetPrivate17dockedWindowTitle": ["text", "address"],
+    "ritual_set_18QDockWidgetPrivate17dockedWindowTitle": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QDockWidgetPrivate6closed": ["bool", "address"],
+    "ritual_set_18QDockWidgetPrivate6closed": ["nothing", "address", "bool"],
+    "ritual_get_18QDockWidgetPrivate7resizer": ["address", "address"],
+    "ritual_set_18QDockWidgetPrivate7resizer": [
+      "nothing", "address", "address"
     ]
   }
 }

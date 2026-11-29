@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QQuickTextureFactory
@@ -52,7 +54,9 @@ class QQuickDefaultTextureFactory(QQuickTextureFactory):
   Every function of Qt's QQuickDefaultTextureFactory that has a ritual and
   that Python can call so far, 5 names in all: 'metaObject', 'createTexture',
   'textureSize', 'textureByteCount', 'image'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QQuickDefaultTextureFactory that Python can read are
+  attributes, 2 in all: 'im', 'size'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -106,12 +110,49 @@ class QQuickDefaultTextureFactory(QQuickTextureFactory):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickDefaultTextureFactory, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  im = Field()
+  size = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @im.GET
+  def _getIm(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage QQuickDefaultTextureFactory::im' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickDefaultTextureFactory. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QImage QQuickDefaultTextureFactory::im
+    address = self.uglySide.call(
+        'ritual_get_27QQuickDefaultTextureFactory2im',
+    )
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
+
+  @size.GET
+  def _getSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QQuickDefaultTextureFactory::size' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickDefaultTextureFactory. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QSize QQuickDefaultTextureFactory::size
+    address = self.uglySide.call(
+        'ritual_get_27QQuickDefaultTextureFactory4size',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -234,6 +275,35 @@ class QQuickDefaultTextureFactory(QQuickTextureFactory):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @im.SET
+  def _setIm(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage QQuickDefaultTextureFactory::im'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('im', value, QImage)
+    #  writes the data member QImage QQuickDefaultTextureFactory::im
+    self.uglySide.call(
+        'ritual_set_27QQuickDefaultTextureFactory2im', self._valueOf(value),
+    )
+
+  @size.SET
+  def _setSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QQuickDefaultTextureFactory::size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('size', value, QSize)
+    #  writes the data member QSize QQuickDefaultTextureFactory::size
+    self.uglySide.call(
+        'ritual_set_27QQuickDefaultTextureFactory4size',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

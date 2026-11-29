@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -49,8 +50,8 @@ class QQuickFluentWinUI3Theme(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQuickFluentWinUI3Theme that has a ritual and that
   Python can call so far, 2 names in all: 'initialize',
-  'initializeDefaultPalette'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  'initializeDefaultPalette'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -160,9 +161,59 @@ class QQuickFluentWinUI3Theme(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickFluentWinUI3Theme:
+    """
+    Gives a new QQuickFluentWinUI3Theme made by Qt's copy constructor: a C++
+    QQuickFluentWinUI3Theme of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQuickFluentWinUI3Theme(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickFluentWinUI3Theme:
+    """As '__copy__': C++ copies a QQuickFluentWinUI3Theme whole."""
+    return QQuickFluentWinUI3Theme(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickFluentWinUI3Theme::QQuickFluentWinUI3Theme()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickfluentwinui3theme.html
+    """
+    #  QQuickFluentWinUI3Theme::QQuickFluentWinUI3Theme()
+    self._noteCreation(QQuickFluentWinUI3Theme, lambda: Rituals.call(
+        'ritual_ZN23QQuickFluentWinUI3ThemeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickFluentWinUI3Theme) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickFluentWinUI3Theme::QQuickFluentWinUI3Theme(const
+    QQuickFluentWinUI3Theme &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickfluentwinui3theme.html
+
+    Parameters
+    ----------
+
+    other : QQuickFluentWinUI3Theme
+      Passed on as a value: Qt reads the C++ QQuickFluentWinUI3Theme, which
+      stays Python's own.
+    """
+    #  QQuickFluentWinUI3Theme::QQuickFluentWinUI3Theme(const
+    #      QQuickFluentWinUI3Theme &other)
+    self._noteCreation(QQuickFluentWinUI3Theme, lambda: Rituals.call(
+        'ritual_ZN23QQuickFluentWinUI3ThemeC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

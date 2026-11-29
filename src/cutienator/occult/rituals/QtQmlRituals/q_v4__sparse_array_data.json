@@ -57,6 +57,12 @@
     ],
     "ritual_ZN3QV415SparseArrayData6lengthEPKNS_4Heap9ArrayDataE": [
       "unsigned int", "address"
+    ],
+    "ritual_listed_ZN3QV415SparseArrayData8putArrayEPNS_6ObjectEjPKNS_5ValueEj": [
+      "bool", "address", "unsigned int", "address"
+    ],
+    "ritual_listed_ZN3QV415SparseArrayData10push_frontEPNS_6ObjectEPKNS_5ValueEj": [
+      "nothing", "address", "address"
     ]
   }
 }

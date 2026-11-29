@@ -10,6 +10,18 @@
     ],
     "ritual_ZN38QPhysicsCommandSetMassAndInertiaTensor7executeERK17QDynamicRigidBodyRN5physx11PxRigidBodyE": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_38QPhysicsCommandSetMassAndInertiaTensor4mass": [
+      "float", "address"
+    ],
+    "ritual_set_38QPhysicsCommandSetMassAndInertiaTensor4mass": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_38QPhysicsCommandSetMassAndInertiaTensor7inertia": [
+      "address", "address"
+    ],
+    "ritual_set_38QPhysicsCommandSetMassAndInertiaTensor7inertia": [
+      "nothing", "address", "address"
     ]
   }
 }

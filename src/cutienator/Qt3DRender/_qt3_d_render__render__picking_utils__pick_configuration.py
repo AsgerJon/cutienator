@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,7 +47,12 @@ class PickConfiguration(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's Qt3DRender::Render::PickingUtils::PickConfiguration
-  yet. It can be made from Python, in 1 way; see '__init__'.
+  yet. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's Qt3DRender::Render::PickingUtils::PickConfiguration that
+  Python can read are attributes, 7 in all: 'trianglePickingRequested',
+  'edgePickingRequested', 'pointPickingRequested',
+  'primitivePickingRequested', 'frontFaceRequested', 'backFaceRequested',
+  'pickWorldSpaceTolerance'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,6 +103,19 @@ class PickConfiguration(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's
+  #  Qt3DRender::Render::PickingUtils::PickConfiguration, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  trianglePickingRequested = Field()
+  edgePickingRequested = Field()
+  pointPickingRequested = Field()
+  primitivePickingRequested = Field()
+  frontFaceRequested = Field()
+  backFaceRequested = Field()
+  pickWorldSpaceTolerance = Field()
 
   #  Virtual Variables
 
@@ -102,9 +123,233 @@ class PickConfiguration(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @trianglePickingRequested.GET
+  def _getTrianglePickingRequested(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Render::PickingUtils::PickConfiguration::trianglePickingRequested'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::Render::PickingUtils::PickConfiguration::
+    #      trianglePickingRequested
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12PickingUtils17PickConfiguration24t'
+        'rianglePickingRequested',
+    )
+
+  @edgePickingRequested.GET
+  def _getEdgePickingRequested(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Render::PickingUtils::PickConfiguration::edgePickingRequested'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::Render::PickingUtils::PickConfiguration::
+    #      edgePickingRequested
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12PickingUtils17PickConfiguration20e'
+        'dgePickingRequested',
+    )
+
+  @pointPickingRequested.GET
+  def _getPointPickingRequested(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Render::PickingUtils::PickConfiguration::pointPickingRequested'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::Render::PickingUtils::PickConfiguration::
+    #      pointPickingRequested
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12PickingUtils17PickConfiguration21p'
+        'ointPickingRequested',
+    )
+
+  @primitivePickingRequested.GET
+  def _getPrimitivePickingRequested(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Render::PickingUtils::PickConfiguration::primitivePickingRequested'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::Render::PickingUtils::PickConfiguration::
+    #      primitivePickingRequested
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12PickingUtils17PickConfiguration25p'
+        'rimitivePickingRequested',
+    )
+
+  @frontFaceRequested.GET
+  def _getFrontFaceRequested(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Render::PickingUtils::PickConfiguration::frontFaceRequested'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::Render::PickingUtils::PickConfiguration::
+    #      frontFaceRequested
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12PickingUtils17PickConfiguration18f'
+        'rontFaceRequested',
+    )
+
+  @backFaceRequested.GET
+  def _getBackFaceRequested(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Render::PickingUtils::PickConfiguration::backFaceRequested'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::Render::PickingUtils::PickConfiguration::
+    #      backFaceRequested
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12PickingUtils17PickConfiguration17b'
+        'ackFaceRequested',
+    )
+
+  @pickWorldSpaceTolerance.GET
+  def _getPickWorldSpaceTolerance(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DRender::Render::PickingUtils::PickConfiguration::pickWorldSpaceTolerance'.
+    """
+    #  reads the data member float
+    #      Qt3DRender::Render::PickingUtils::PickConfiguration::
+    #      pickWorldSpaceTolerance
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12PickingUtils17PickConfiguration23p'
+        'ickWorldSpaceTolerance',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @trianglePickingRequested.SET
+  def _setTrianglePickingRequested(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Render::PickingUtils::PickConfiguration::trianglePickingRequested'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('trianglePickingRequested', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::Render::PickingUtils::PickConfiguration::
+    #      trianglePickingRequested
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12PickingUtils17PickConfiguration24t'
+        'rianglePickingRequested',
+        value,
+    )
+
+  @edgePickingRequested.SET
+  def _setEdgePickingRequested(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Render::PickingUtils::PickConfiguration::edgePickingRequested'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('edgePickingRequested', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::Render::PickingUtils::PickConfiguration::
+    #      edgePickingRequested
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12PickingUtils17PickConfiguration20e'
+        'dgePickingRequested',
+        value,
+    )
+
+  @pointPickingRequested.SET
+  def _setPointPickingRequested(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Render::PickingUtils::PickConfiguration::pointPickingRequested'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('pointPickingRequested', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::Render::PickingUtils::PickConfiguration::
+    #      pointPickingRequested
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12PickingUtils17PickConfiguration21p'
+        'ointPickingRequested',
+        value,
+    )
+
+  @primitivePickingRequested.SET
+  def _setPrimitivePickingRequested(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Render::PickingUtils::PickConfiguration::primitivePickingRequested'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('primitivePickingRequested', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::Render::PickingUtils::PickConfiguration::
+    #      primitivePickingRequested
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12PickingUtils17PickConfiguration25p'
+        'rimitivePickingRequested',
+        value,
+    )
+
+  @frontFaceRequested.SET
+  def _setFrontFaceRequested(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Render::PickingUtils::PickConfiguration::frontFaceRequested'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('frontFaceRequested', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::Render::PickingUtils::PickConfiguration::
+    #      frontFaceRequested
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12PickingUtils17PickConfiguration18f'
+        'rontFaceRequested',
+        value,
+    )
+
+  @backFaceRequested.SET
+  def _setBackFaceRequested(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Render::PickingUtils::PickConfiguration::backFaceRequested'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('backFaceRequested', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::Render::PickingUtils::PickConfiguration::
+    #      backFaceRequested
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12PickingUtils17PickConfiguration17b'
+        'ackFaceRequested',
+        value,
+    )
+
+  @pickWorldSpaceTolerance.SET
+  def _setPickWorldSpaceTolerance(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DRender::Render::PickingUtils::PickConfiguration::pickWorldSpaceTolerance'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('pickWorldSpaceTolerance', value, int, float)
+    #  writes the data member float
+    #      Qt3DRender::Render::PickingUtils::PickConfiguration::
+    #      pickWorldSpaceTolerance
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12PickingUtils17PickConfiguration23p'
+        'ickWorldSpaceTolerance',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -113,6 +358,19 @@ class PickConfiguration(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> PickConfiguration:
+    """
+    Gives a new Qt3DRender::Render::PickingUtils::PickConfiguration made by
+    Qt's copy constructor: a C++
+    Qt3DRender::Render::PickingUtils::PickConfiguration of its own, which
+    Python owns, holding what this one holds.
+    """
+    return PickConfiguration(self)
+
+  def __deepcopy__(self, memo: dict) -> PickConfiguration:
+    """As '__copy__': C++ copies a Qt3DRender::Render::PickingUtils::PickConfiguration whole."""
+    return PickConfiguration(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -157,6 +415,34 @@ class PickConfiguration(CuteMixin, metaclass=MetaCute):
         'ritual_ZN10Qt3DRender6Render12PickingUtils17PickConfigurationC1EPN'
         'S0_14FrameGraphNodeEPNS0_14RenderSettingsE',
         self._addressOf(frameGraphRoot), self._addressOf(renderSettings),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: PickConfiguration) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::PickingUtils::PickConfiguration::PickConfiguration(
+    const Qt3DRender::Render::PickingUtils::PickConfiguration &other)', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-pickingutils-pickconfiguration.html
+
+    Parameters
+    ----------
+
+    other : PickConfiguration
+      Passed on as a value: Qt reads the C++
+      Qt3DRender::Render::PickingUtils::PickConfiguration, which stays
+      Python's own.
+    """
+    #  Qt3DRender::Render::PickingUtils::PickConfiguration::
+    #      PickConfiguration(const
+    #      Qt3DRender::Render::PickingUtils::PickConfiguration &other)
+    self._noteCreation(PickConfiguration, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render12PickingUtils17PickConfigurationC1ERK'
+        'S2_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

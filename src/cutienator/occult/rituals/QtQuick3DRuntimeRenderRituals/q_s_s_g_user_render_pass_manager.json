@@ -61,6 +61,24 @@
     ],
     "ritual_drop_QSSGUserRenderPassManager__QSSGRhiRenderableTextureV2Ptr": [
       "nothing", "address"
+    ],
+    "ritual_get_25QSSGUserRenderPassManager21m_scheduledUserPasses": [
+      "address", "address"
+    ],
+    "ritual_set_25QSSGUserRenderPassManager21m_scheduledUserPasses": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSSGUserRenderPassManager19m_userPassSlotsUsed": [
+      "size_t", "address"
+    ],
+    "ritual_set_25QSSGUserRenderPassManager19m_userPassSlotsUsed": [
+      "nothing", "address", "size_t"
+    ],
+    "ritual_get_25QSSGUserRenderPassManager15m_passlistDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_25QSSGUserRenderPassManager15m_passlistDirty": [
+      "nothing", "address", "bool"
     ]
   }
 }

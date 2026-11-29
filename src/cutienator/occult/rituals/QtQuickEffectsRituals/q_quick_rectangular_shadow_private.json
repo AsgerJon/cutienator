@@ -53,6 +53,60 @@
     ],
     "ritual_ZN30QQuickRectangularShadowPrivate19updateDefaultShaderEv": [
       "nothing", "address"
+    ],
+    "ritual_get_30QQuickRectangularShadowPrivate17m_defaultMaterial": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickRectangularShadowPrivate17m_defaultMaterial": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickRectangularShadowPrivate10m_material": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickRectangularShadowPrivate10m_material": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickRectangularShadowPrivate7m_color": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickRectangularShadowPrivate7m_color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickRectangularShadowPrivate8m_offset": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickRectangularShadowPrivate8m_offset": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickRectangularShadowPrivate6m_blur": [
+      "double", "address"
+    ],
+    "ritual_set_30QQuickRectangularShadowPrivate6m_blur": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_30QQuickRectangularShadowPrivate8m_radius": [
+      "double", "address"
+    ],
+    "ritual_set_30QQuickRectangularShadowPrivate8m_radius": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_30QQuickRectangularShadowPrivate8m_spread": [
+      "double", "address"
+    ],
+    "ritual_set_30QQuickRectangularShadowPrivate8m_spread": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_30QQuickRectangularShadowPrivate8m_cached": [
+      "bool", "address"
+    ],
+    "ritual_set_30QQuickRectangularShadowPrivate8m_cached": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QQuickRectangularShadowPrivate13m_initialized": [
+      "bool", "address"
+    ],
+    "ritual_set_30QQuickRectangularShadowPrivate13m_initialized": [
+      "nothing", "address", "bool"
     ]
   }
 }

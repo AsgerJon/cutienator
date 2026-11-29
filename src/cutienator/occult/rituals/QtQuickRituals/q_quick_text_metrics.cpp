@@ -204,3 +204,98 @@ void ritual_ZN17QQuickTextMetrics17renderTypeChangedEv(
     QQuickTextMetrics *self) {
   self->renderTypeChanged();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qfontmetrics.h>
+
+//  reads the data member QString QQuickTextMetrics::m_text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QQuickTextMetrics6m_text(QQuickTextMetrics *self) {
+  return new QString(self->m_text);
+}
+
+//  writes the data member QString QQuickTextMetrics::m_text
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextMetrics6m_text(
+    QQuickTextMetrics *self,
+    const QString *value) {
+  self->m_text = *value;
+}
+
+//  reads the data member QFont QQuickTextMetrics::m_font
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_17QQuickTextMetrics6m_font(QQuickTextMetrics *self) {
+  return &self->m_font;
+}
+
+//  writes the data member QFont QQuickTextMetrics::m_font
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextMetrics6m_font(
+    QQuickTextMetrics *self,
+    const QFont *value) {
+  self->m_font = *value;
+}
+
+//  reads the data member QFontMetricsF QQuickTextMetrics::m_metrics
+extern "C" Q_DECL_EXPORT
+QFontMetricsF *ritual_get_17QQuickTextMetrics9m_metrics(
+    QQuickTextMetrics *self) {
+  return &self->m_metrics;
+}
+
+//  writes the data member QFontMetricsF QQuickTextMetrics::m_metrics
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextMetrics9m_metrics(
+    QQuickTextMetrics *self,
+    const QFontMetricsF *value) {
+  self->m_metrics = *value;
+}
+
+//  reads the data member Qt::TextElideMode QQuickTextMetrics::m_elide
+extern "C" Q_DECL_EXPORT
+Qt::TextElideMode ritual_get_17QQuickTextMetrics7m_elide(
+    QQuickTextMetrics *self) {
+  return self->m_elide;
+}
+
+//  writes the data member Qt::TextElideMode QQuickTextMetrics::m_elide
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextMetrics7m_elide(
+    QQuickTextMetrics *self,
+    Qt::TextElideMode value) {
+  self->m_elide = value;
+}
+
+//  reads the data member qreal QQuickTextMetrics::m_elideWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QQuickTextMetrics12m_elideWidth(QQuickTextMetrics *self) {
+  return self->m_elideWidth;
+}
+
+//  writes the data member qreal QQuickTextMetrics::m_elideWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextMetrics12m_elideWidth(
+    QQuickTextMetrics *self,
+    qreal value) {
+  self->m_elideWidth = value;
+}
+
+//  reads the data member QQuickText::RenderType
+//      QQuickTextMetrics::m_renderType
+extern "C" Q_DECL_EXPORT
+QQuickText::RenderType ritual_get_17QQuickTextMetrics12m_renderType(
+    QQuickTextMetrics *self) {
+  return self->m_renderType;
+}
+
+//  writes the data member QQuickText::RenderType
+//      QQuickTextMetrics::m_renderType
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextMetrics12m_renderType(
+    QQuickTextMetrics *self,
+    QQuickText::RenderType value) {
+  self->m_renderType = value;
+}

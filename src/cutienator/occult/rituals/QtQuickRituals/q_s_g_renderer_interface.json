@@ -28,6 +28,7 @@
     ],
     "ritual_own_ZNK20QSGRendererInterface11getResourceEP12QQuickWindowNS_8ResourceE": [
       "address", "address", "address", "int"
-    ]
+    ],
+    "ritual_ZN20QSGRendererInterfaceC1Ev": ["address"]
   }
 }

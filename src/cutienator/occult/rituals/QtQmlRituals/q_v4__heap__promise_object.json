@@ -20,6 +20,10 @@
     "ritual_ZNK3QV44Heap13PromiseObject10isRejectedEv": ["bool", "address"],
     "ritual_cast_QV4_Heap_PromiseObject_QV4_Heap_PromiseObjectData": [
       "address", "address"
+    ],
+    "ritual_get_3QV44Heap13PromiseObject5state": ["int", "address"],
+    "ritual_set_3QV44Heap13PromiseObject5state": [
+      "nothing", "address", "int"
     ]
   }
 }

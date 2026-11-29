@@ -16,8 +16,11 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QMatrix4x4
@@ -42,8 +45,9 @@ class Rect(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSGBatchRenderer::Rect that has a ritual and that
   Python can call so far, 4 names in all: 'map', 'set', 'intersects',
-  'isOutsideFloatRange'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'isOutsideFloatRange'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QSGBatchRenderer::Rect that Python can
+  read are attributes, 2 in all: 'tl', 'br'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,12 +95,43 @@ class Rect(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGBatchRenderer::Rect, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  tl = Field()
+  br = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @tl.GET
+  def _getTl(self) -> QSGBatchRenderer.Pt:
+    """
+    Reads Qt's data member 'QSGBatchRenderer::Pt QSGBatchRenderer::Rect::tl'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSGBatchRenderer::Rect. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member Pt QSGBatchRenderer::Rect::tl
+    address = self.uglySide.call('ritual_get_16QSGBatchRenderer4Rect2tl')
+    return QSGBatchRenderer.Pt._cuteInside(address, self)
+
+  @br.GET
+  def _getBr(self) -> QSGBatchRenderer.Pt:
+    """
+    Reads Qt's data member 'QSGBatchRenderer::Pt QSGBatchRenderer::Rect::br'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSGBatchRenderer::Rect. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member Pt QSGBatchRenderer::Rect::br
+    address = self.uglySide.call('ritual_get_16QSGBatchRenderer4Rect2br')
+    return QSGBatchRenderer.Pt._cuteInside(address, self)
 
   def isOutsideFloatRange(self) -> bool:
     """
@@ -114,6 +149,34 @@ class Rect(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @tl.SET
+  def _setTl(self, value: QSGBatchRenderer.Pt) -> None:
+    """
+    Writes Qt's data member 'QSGBatchRenderer::Pt
+    QSGBatchRenderer::Rect::tl'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGBatchRenderer.Pt):
+      raise TypeException('tl', value, QSGBatchRenderer.Pt)
+    #  writes the data member Pt QSGBatchRenderer::Rect::tl
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer4Rect2tl', self._valueOf(value),
+    )
+
+  @br.SET
+  def _setBr(self, value: QSGBatchRenderer.Pt) -> None:
+    """
+    Writes Qt's data member 'QSGBatchRenderer::Pt
+    QSGBatchRenderer::Rect::br'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGBatchRenderer.Pt):
+      raise TypeException('br', value, QSGBatchRenderer.Pt)
+    #  writes the data member Pt QSGBatchRenderer::Rect::br
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer4Rect2br', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -122,9 +185,54 @@ class Rect(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Rect:
+    """
+    Gives a new QSGBatchRenderer::Rect made by Qt's copy constructor: a C++
+    QSGBatchRenderer::Rect of its own, which Python owns, holding what this
+    one holds.
+    """
+    return Rect(self)
+
+  def __deepcopy__(self, memo: dict) -> Rect:
+    """As '__copy__': C++ copies a QSGBatchRenderer::Rect whole."""
+    return Rect(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSGBatchRenderer::Rect::Rect()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgbatchrenderer-rect.html#Rect
+    """
+    #  QSGBatchRenderer::Rect::Rect()
+    self._noteCreation(Rect, lambda: Rituals.call(
+        'ritual_ZN16QSGBatchRenderer4RectC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Rect) -> None:
+    """
+    Notes what was given, for Qt's 'QSGBatchRenderer::Rect::Rect(const
+    QSGBatchRenderer::Rect &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgbatchrenderer-rect.html#Rect
+
+    Parameters
+    ----------
+
+    other : Rect
+      Passed on as a value: Qt reads the C++ QSGBatchRenderer::Rect, which
+      stays Python's own.
+    """
+    #  QSGBatchRenderer::Rect::Rect(const QSGBatchRenderer::Rect &other)
+    self._noteCreation(Rect, lambda: Rituals.call(
+        'ritual_ZN16QSGBatchRenderer4RectC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -46,6 +46,19 @@
     ],
     "ritual_ZN13QModbusDevice4openEv": ["bool", "address"],
     "ritual_ZN13QModbusDevice5closeEv": ["nothing", "address"],
-    "ritual_take_QModbusDevice": ["bool", "address", "chars", "address"]
+    "ritual_take_QModbusDevice": ["bool", "address", "chars", "address"],
+    "ritual_list_make_QModbusDevice__IntermediateError": ["address"],
+    "ritual_list_add_QModbusDevice__IntermediateError": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_size_QModbusDevice__IntermediateError": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QModbusDevice__IntermediateError": [
+      "int", "address", "long long"
+    ],
+    "ritual_list_drop_QModbusDevice__IntermediateError": [
+      "nothing", "address"
+    ]
   }
 }

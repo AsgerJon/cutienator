@@ -20,3 +20,21 @@ void ritual_ZN24QStencilOperationForeignD1Ev(
     QStencilOperationForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QStencilOperationForeign::QStencilOperationForeign()
+extern "C" Q_DECL_EXPORT
+QStencilOperationForeign *ritual_ZN24QStencilOperationForeignC1Ev() {
+  return new QStencilOperationForeign();
+}
+
+//  QStencilOperationForeign::QStencilOperationForeign(const
+//      QStencilOperationForeign &other)
+extern "C" Q_DECL_EXPORT
+QStencilOperationForeign *ritual_ZN24QStencilOperationForeignC1ERKS_(
+    const QStencilOperationForeign *other) {
+  return new QStencilOperationForeign(*other);
+}

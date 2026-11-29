@@ -134,3 +134,28 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QSSGFrameData__QSSGNodeIdList(QSSGNodeIdList *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGFrameData::QSSGFrameData(const QSSGFrameData &other)
+extern "C" Q_DECL_EXPORT
+QSSGFrameData *ritual_ZN13QSSGFrameDataC1ERKS_(const QSSGFrameData *other) {
+  return new QSSGFrameData(*other);
+}
+
+//  reads the data member QSSGRenderContextInterface * QSSGFrameData::m_ctx
+extern "C" Q_DECL_EXPORT
+QSSGRenderContextInterface *ritual_get_13QSSGFrameData5m_ctx(
+    QSSGFrameData *self) {
+  return self->m_ctx;
+}
+
+//  writes the data member QSSGRenderContextInterface * QSSGFrameData::m_ctx
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSSGFrameData5m_ctx(
+    QSSGFrameData *self,
+    QSSGRenderContextInterface *value) {
+  self->m_ctx = value;
+}

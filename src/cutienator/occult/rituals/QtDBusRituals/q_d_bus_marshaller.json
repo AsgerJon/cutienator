@@ -13,6 +13,22 @@
     ],
     "ritual_ZN15QDBusMarshaller21unregisteredTypeErrorE9QMetaType": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_15QDBusMarshaller6parent": ["address", "address"],
+    "ritual_set_15QDBusMarshaller6parent": ["nothing", "address", "address"],
+    "ritual_get_15QDBusMarshaller2ba": ["address", "address"],
+    "ritual_set_15QDBusMarshaller2ba": ["nothing", "address", "address"],
+    "ritual_get_15QDBusMarshaller11errorString": ["text", "address"],
+    "ritual_set_15QDBusMarshaller11errorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_15QDBusMarshaller9closeCode": ["char", "address"],
+    "ritual_set_15QDBusMarshaller9closeCode": ["nothing", "address", "char"],
+    "ritual_get_15QDBusMarshaller2ok": ["bool", "address"],
+    "ritual_set_15QDBusMarshaller2ok": ["nothing", "address", "bool"],
+    "ritual_get_15QDBusMarshaller13skipSignature": ["bool", "address"],
+    "ritual_set_15QDBusMarshaller13skipSignature": [
+      "nothing", "address", "bool"
     ]
   }
 }

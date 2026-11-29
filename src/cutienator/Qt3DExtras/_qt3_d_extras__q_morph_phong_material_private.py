@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -31,6 +33,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QVariant = WAIT['QVariant']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QMorphPhongMaterialPrivate(Qt3DRender.QMaterialPrivate):
@@ -50,7 +56,16 @@ class QMorphPhongMaterialPrivate(Qt3DRender.QMaterialPrivate):
   ritual and that Python can call so far, 7 names in all: 'init',
   'handleAmbientChanged', 'handleDiffuseChanged', 'handleSpecularChanged',
   'handleShininessChanged', 'handleInterpolatorChanged', 'q_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DExtras::QMorphPhongMaterialPrivate that Python can read are attributes,
+  21 in all: 'm_phongEffect', 'm_ambientParameter', 'm_diffuseParameter',
+  'm_specularParameter', 'm_shininessParameter', 'm_interpolatorParameter',
+  'm_phongGL3Technique', 'm_phongGL2Technique', 'm_phongES2Technique',
+  'm_phongRHITechnique', 'm_phongGL3RenderPass', 'm_phongGL2RenderPass',
+  'm_phongES2RenderPass', 'm_phongRHIRenderPass', 'm_phongGL3Shader',
+  'm_phongGL2ES2Shader', 'm_phongRHIShader', 'm_phongGL3ShaderBuilder',
+  'm_phongGL2ES2ShaderBuilder', 'm_phongRHIShaderBuilder', 'm_filterKey'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,6 +110,33 @@ class QMorphPhongMaterialPrivate(Qt3DRender.QMaterialPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DExtras::QMorphPhongMaterialPrivate, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_phongEffect = Field()
+  m_ambientParameter = Field()
+  m_diffuseParameter = Field()
+  m_specularParameter = Field()
+  m_shininessParameter = Field()
+  m_interpolatorParameter = Field()
+  m_phongGL3Technique = Field()
+  m_phongGL2Technique = Field()
+  m_phongES2Technique = Field()
+  m_phongRHITechnique = Field()
+  m_phongGL3RenderPass = Field()
+  m_phongGL2RenderPass = Field()
+  m_phongES2RenderPass = Field()
+  m_phongRHIRenderPass = Field()
+  m_phongGL3Shader = Field()
+  m_phongGL2ES2Shader = Field()
+  m_phongRHIShader = Field()
+  m_phongGL3ShaderBuilder = Field()
+  m_phongGL2ES2ShaderBuilder = Field()
+  m_phongRHIShaderBuilder = Field()
+  m_filterKey = Field()
 
   #  Virtual Variables
 
@@ -102,9 +144,698 @@ class QMorphPhongMaterialPrivate(Qt3DRender.QMaterialPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_phongEffect.GET
+  def _getM_phongEffect(self) -> Optional[Qt3DRender.QEffect]:
+    """
+    Reads Qt's data member 'Qt3DRender::QEffect *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_phongEffect'.
+    """
+    #  reads the data member Qt3DRender::QEffect *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongEffect
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate13m_phongEffect',
+    )
+    return Qt3DRender.QEffect._cuteAt(address)
+
+  @m_ambientParameter.GET
+  def _getM_ambientParameter(self) -> Optional[Qt3DRender.QParameter]:
+    """
+    Reads Qt's data member 'Qt3DRender::QParameter *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_ambientParameter'.
+    """
+    #  reads the data member Qt3DRender::QParameter *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_ambientParameter
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate18m_ambientPara'
+        'meter',
+    )
+    return Qt3DRender.QParameter._cuteAt(address)
+
+  @m_diffuseParameter.GET
+  def _getM_diffuseParameter(self) -> Optional[Qt3DRender.QParameter]:
+    """
+    Reads Qt's data member 'Qt3DRender::QParameter *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_diffuseParameter'.
+    """
+    #  reads the data member Qt3DRender::QParameter *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_diffuseParameter
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate18m_diffusePara'
+        'meter',
+    )
+    return Qt3DRender.QParameter._cuteAt(address)
+
+  @m_specularParameter.GET
+  def _getM_specularParameter(self) -> Optional[Qt3DRender.QParameter]:
+    """
+    Reads Qt's data member 'Qt3DRender::QParameter *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_specularParameter'.
+    """
+    #  reads the data member Qt3DRender::QParameter *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_specularParameter
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate19m_specularPar'
+        'ameter',
+    )
+    return Qt3DRender.QParameter._cuteAt(address)
+
+  @m_shininessParameter.GET
+  def _getM_shininessParameter(self) -> Optional[Qt3DRender.QParameter]:
+    """
+    Reads Qt's data member 'Qt3DRender::QParameter *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_shininessParameter'.
+    """
+    #  reads the data member Qt3DRender::QParameter *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_shininessParameter
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate20m_shininessPa'
+        'rameter',
+    )
+    return Qt3DRender.QParameter._cuteAt(address)
+
+  @m_interpolatorParameter.GET
+  def _getM_interpolatorParameter(self) -> Optional[Qt3DRender.QParameter]:
+    """
+    Reads Qt's data member 'Qt3DRender::QParameter *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_interpolatorParameter'.
+    """
+    #  reads the data member Qt3DRender::QParameter *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_interpolatorParameter
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate23m_interpolato'
+        'rParameter',
+    )
+    return Qt3DRender.QParameter._cuteAt(address)
+
+  @m_phongGL3Technique.GET
+  def _getM_phongGL3Technique(self) -> Optional[Qt3DRender.QTechnique]:
+    """
+    Reads Qt's data member 'Qt3DRender::QTechnique *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL3Technique'.
+    """
+    #  reads the data member Qt3DRender::QTechnique *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL3Technique
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate19m_phongGL3Tec'
+        'hnique',
+    )
+    return Qt3DRender.QTechnique._cuteAt(address)
+
+  @m_phongGL2Technique.GET
+  def _getM_phongGL2Technique(self) -> Optional[Qt3DRender.QTechnique]:
+    """
+    Reads Qt's data member 'Qt3DRender::QTechnique *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL2Technique'.
+    """
+    #  reads the data member Qt3DRender::QTechnique *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL2Technique
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate19m_phongGL2Tec'
+        'hnique',
+    )
+    return Qt3DRender.QTechnique._cuteAt(address)
+
+  @m_phongES2Technique.GET
+  def _getM_phongES2Technique(self) -> Optional[Qt3DRender.QTechnique]:
+    """
+    Reads Qt's data member 'Qt3DRender::QTechnique *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_phongES2Technique'.
+    """
+    #  reads the data member Qt3DRender::QTechnique *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongES2Technique
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate19m_phongES2Tec'
+        'hnique',
+    )
+    return Qt3DRender.QTechnique._cuteAt(address)
+
+  @m_phongRHITechnique.GET
+  def _getM_phongRHITechnique(self) -> Optional[Qt3DRender.QTechnique]:
+    """
+    Reads Qt's data member 'Qt3DRender::QTechnique *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_phongRHITechnique'.
+    """
+    #  reads the data member Qt3DRender::QTechnique *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongRHITechnique
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate19m_phongRHITec'
+        'hnique',
+    )
+    return Qt3DRender.QTechnique._cuteAt(address)
+
+  @m_phongGL3RenderPass.GET
+  def _getM_phongGL3RenderPass(self) -> Optional[Qt3DRender.QRenderPass]:
+    """
+    Reads Qt's data member 'Qt3DRender::QRenderPass *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL3RenderPass'.
+    """
+    #  reads the data member Qt3DRender::QRenderPass *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL3RenderPass
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate20m_phongGL3Ren'
+        'derPass',
+    )
+    return Qt3DRender.QRenderPass._cuteAt(address)
+
+  @m_phongGL2RenderPass.GET
+  def _getM_phongGL2RenderPass(self) -> Optional[Qt3DRender.QRenderPass]:
+    """
+    Reads Qt's data member 'Qt3DRender::QRenderPass *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL2RenderPass'.
+    """
+    #  reads the data member Qt3DRender::QRenderPass *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL2RenderPass
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate20m_phongGL2Ren'
+        'derPass',
+    )
+    return Qt3DRender.QRenderPass._cuteAt(address)
+
+  @m_phongES2RenderPass.GET
+  def _getM_phongES2RenderPass(self) -> Optional[Qt3DRender.QRenderPass]:
+    """
+    Reads Qt's data member 'Qt3DRender::QRenderPass *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_phongES2RenderPass'.
+    """
+    #  reads the data member Qt3DRender::QRenderPass *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongES2RenderPass
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate20m_phongES2Ren'
+        'derPass',
+    )
+    return Qt3DRender.QRenderPass._cuteAt(address)
+
+  @m_phongRHIRenderPass.GET
+  def _getM_phongRHIRenderPass(self) -> Optional[Qt3DRender.QRenderPass]:
+    """
+    Reads Qt's data member 'Qt3DRender::QRenderPass *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_phongRHIRenderPass'.
+    """
+    #  reads the data member Qt3DRender::QRenderPass *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongRHIRenderPass
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate20m_phongRHIRen'
+        'derPass',
+    )
+    return Qt3DRender.QRenderPass._cuteAt(address)
+
+  @m_phongGL3Shader.GET
+  def _getM_phongGL3Shader(self) -> Optional[Qt3DRender.QShaderProgram]:
+    """
+    Reads Qt's data member 'Qt3DRender::QShaderProgram *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL3Shader'.
+    """
+    #  reads the data member Qt3DRender::QShaderProgram *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL3Shader
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate16m_phongGL3Sha'
+        'der',
+    )
+    return Qt3DRender.QShaderProgram._cuteAt(address)
+
+  @m_phongGL2ES2Shader.GET
+  def _getM_phongGL2ES2Shader(self) -> Optional[Qt3DRender.QShaderProgram]:
+    """
+    Reads Qt's data member 'Qt3DRender::QShaderProgram *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL2ES2Shader'.
+    """
+    #  reads the data member Qt3DRender::QShaderProgram *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL2ES2Shader
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate19m_phongGL2ES2'
+        'Shader',
+    )
+    return Qt3DRender.QShaderProgram._cuteAt(address)
+
+  @m_phongRHIShader.GET
+  def _getM_phongRHIShader(self) -> Optional[Qt3DRender.QShaderProgram]:
+    """
+    Reads Qt's data member 'Qt3DRender::QShaderProgram *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_phongRHIShader'.
+    """
+    #  reads the data member Qt3DRender::QShaderProgram *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongRHIShader
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate16m_phongRHISha'
+        'der',
+    )
+    return Qt3DRender.QShaderProgram._cuteAt(address)
+
+  @m_phongGL3ShaderBuilder.GET
+  def _getM_phongGL3ShaderBuilder(
+      self,
+  ) -> Optional[Qt3DRender.QShaderProgramBuilder]:
+    """
+    Reads Qt's data member 'Qt3DRender::QShaderProgramBuilder *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL3ShaderBuilder'.
+    """
+    #  reads the data member Qt3DRender::QShaderProgramBuilder *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL3ShaderBuilder
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate23m_phongGL3Sha'
+        'derBuilder',
+    )
+    return Qt3DRender.QShaderProgramBuilder._cuteAt(address)
+
+  @m_phongGL2ES2ShaderBuilder.GET
+  def _getM_phongGL2ES2ShaderBuilder(
+      self,
+  ) -> Optional[Qt3DRender.QShaderProgramBuilder]:
+    """
+    Reads Qt's data member 'Qt3DRender::QShaderProgramBuilder *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL2ES2ShaderBuilder'.
+    """
+    #  reads the data member Qt3DRender::QShaderProgramBuilder *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL2ES2ShaderBuilder
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate26m_phongGL2ES2'
+        'ShaderBuilder',
+    )
+    return Qt3DRender.QShaderProgramBuilder._cuteAt(address)
+
+  @m_phongRHIShaderBuilder.GET
+  def _getM_phongRHIShaderBuilder(
+      self,
+  ) -> Optional[Qt3DRender.QShaderProgramBuilder]:
+    """
+    Reads Qt's data member 'Qt3DRender::QShaderProgramBuilder *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_phongRHIShaderBuilder'.
+    """
+    #  reads the data member Qt3DRender::QShaderProgramBuilder *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongRHIShaderBuilder
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate23m_phongRHISha'
+        'derBuilder',
+    )
+    return Qt3DRender.QShaderProgramBuilder._cuteAt(address)
+
+  @m_filterKey.GET
+  def _getM_filterKey(self) -> Optional[Qt3DRender.QFilterKey]:
+    """
+    Reads Qt's data member 'Qt3DRender::QFilterKey *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_filterKey'.
+    """
+    #  reads the data member Qt3DRender::QFilterKey *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_filterKey
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate11m_filterKey',
+    )
+    return Qt3DRender.QFilterKey._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_phongEffect.SET
+  def _setM_phongEffect(self, value: Qt3DRender.QEffect) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QEffect *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_phongEffect'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QEffect, NoneType)):
+      raise TypeException(
+          'm_phongEffect', value, Qt3DRender.QEffect, NoneType)
+    #  writes the data member Qt3DRender::QEffect *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongEffect
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate13m_phongEffect',
+        self._addressOf(value),
+    )
+
+  @m_ambientParameter.SET
+  def _setM_ambientParameter(self, value: Qt3DRender.QParameter) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QParameter *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_ambientParameter'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QParameter, NoneType)):
+      raise TypeException(
+          'm_ambientParameter', value, Qt3DRender.QParameter, NoneType)
+    #  writes the data member Qt3DRender::QParameter *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_ambientParameter
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate18m_ambientPara'
+        'meter',
+        self._addressOf(value),
+    )
+
+  @m_diffuseParameter.SET
+  def _setM_diffuseParameter(self, value: Qt3DRender.QParameter) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QParameter *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_diffuseParameter'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QParameter, NoneType)):
+      raise TypeException(
+          'm_diffuseParameter', value, Qt3DRender.QParameter, NoneType)
+    #  writes the data member Qt3DRender::QParameter *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_diffuseParameter
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate18m_diffusePara'
+        'meter',
+        self._addressOf(value),
+    )
+
+  @m_specularParameter.SET
+  def _setM_specularParameter(self, value: Qt3DRender.QParameter) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QParameter *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_specularParameter'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QParameter, NoneType)):
+      raise TypeException(
+          'm_specularParameter', value, Qt3DRender.QParameter, NoneType)
+    #  writes the data member Qt3DRender::QParameter *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_specularParameter
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate19m_specularPar'
+        'ameter',
+        self._addressOf(value),
+    )
+
+  @m_shininessParameter.SET
+  def _setM_shininessParameter(self, value: Qt3DRender.QParameter) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QParameter *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_shininessParameter'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QParameter, NoneType)):
+      raise TypeException(
+          'm_shininessParameter', value, Qt3DRender.QParameter, NoneType)
+    #  writes the data member Qt3DRender::QParameter *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_shininessParameter
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate20m_shininessPa'
+        'rameter',
+        self._addressOf(value),
+    )
+
+  @m_interpolatorParameter.SET
+  def _setM_interpolatorParameter(
+      self,
+      value: Qt3DRender.QParameter,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QParameter *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_interpolatorParameter'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QParameter, NoneType)):
+      raise TypeException(
+          'm_interpolatorParameter', value, Qt3DRender.QParameter, NoneType)
+    #  writes the data member Qt3DRender::QParameter *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_interpolatorParameter
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate23m_interpolato'
+        'rParameter',
+        self._addressOf(value),
+    )
+
+  @m_phongGL3Technique.SET
+  def _setM_phongGL3Technique(self, value: Qt3DRender.QTechnique) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QTechnique *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL3Technique'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QTechnique, NoneType)):
+      raise TypeException(
+          'm_phongGL3Technique', value, Qt3DRender.QTechnique, NoneType)
+    #  writes the data member Qt3DRender::QTechnique *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL3Technique
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate19m_phongGL3Tec'
+        'hnique',
+        self._addressOf(value),
+    )
+
+  @m_phongGL2Technique.SET
+  def _setM_phongGL2Technique(self, value: Qt3DRender.QTechnique) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QTechnique *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL2Technique'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QTechnique, NoneType)):
+      raise TypeException(
+          'm_phongGL2Technique', value, Qt3DRender.QTechnique, NoneType)
+    #  writes the data member Qt3DRender::QTechnique *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL2Technique
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate19m_phongGL2Tec'
+        'hnique',
+        self._addressOf(value),
+    )
+
+  @m_phongES2Technique.SET
+  def _setM_phongES2Technique(self, value: Qt3DRender.QTechnique) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QTechnique *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_phongES2Technique'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QTechnique, NoneType)):
+      raise TypeException(
+          'm_phongES2Technique', value, Qt3DRender.QTechnique, NoneType)
+    #  writes the data member Qt3DRender::QTechnique *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongES2Technique
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate19m_phongES2Tec'
+        'hnique',
+        self._addressOf(value),
+    )
+
+  @m_phongRHITechnique.SET
+  def _setM_phongRHITechnique(self, value: Qt3DRender.QTechnique) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QTechnique *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_phongRHITechnique'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QTechnique, NoneType)):
+      raise TypeException(
+          'm_phongRHITechnique', value, Qt3DRender.QTechnique, NoneType)
+    #  writes the data member Qt3DRender::QTechnique *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongRHITechnique
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate19m_phongRHITec'
+        'hnique',
+        self._addressOf(value),
+    )
+
+  @m_phongGL3RenderPass.SET
+  def _setM_phongGL3RenderPass(self, value: Qt3DRender.QRenderPass) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QRenderPass *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL3RenderPass'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QRenderPass, NoneType)):
+      raise TypeException(
+          'm_phongGL3RenderPass', value, Qt3DRender.QRenderPass, NoneType)
+    #  writes the data member Qt3DRender::QRenderPass *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL3RenderPass
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate20m_phongGL3Ren'
+        'derPass',
+        self._addressOf(value),
+    )
+
+  @m_phongGL2RenderPass.SET
+  def _setM_phongGL2RenderPass(self, value: Qt3DRender.QRenderPass) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QRenderPass *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL2RenderPass'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QRenderPass, NoneType)):
+      raise TypeException(
+          'm_phongGL2RenderPass', value, Qt3DRender.QRenderPass, NoneType)
+    #  writes the data member Qt3DRender::QRenderPass *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL2RenderPass
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate20m_phongGL2Ren'
+        'derPass',
+        self._addressOf(value),
+    )
+
+  @m_phongES2RenderPass.SET
+  def _setM_phongES2RenderPass(self, value: Qt3DRender.QRenderPass) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QRenderPass *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_phongES2RenderPass'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QRenderPass, NoneType)):
+      raise TypeException(
+          'm_phongES2RenderPass', value, Qt3DRender.QRenderPass, NoneType)
+    #  writes the data member Qt3DRender::QRenderPass *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongES2RenderPass
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate20m_phongES2Ren'
+        'derPass',
+        self._addressOf(value),
+    )
+
+  @m_phongRHIRenderPass.SET
+  def _setM_phongRHIRenderPass(self, value: Qt3DRender.QRenderPass) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QRenderPass *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_phongRHIRenderPass'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QRenderPass, NoneType)):
+      raise TypeException(
+          'm_phongRHIRenderPass', value, Qt3DRender.QRenderPass, NoneType)
+    #  writes the data member Qt3DRender::QRenderPass *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongRHIRenderPass
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate20m_phongRHIRen'
+        'derPass',
+        self._addressOf(value),
+    )
+
+  @m_phongGL3Shader.SET
+  def _setM_phongGL3Shader(self, value: Qt3DRender.QShaderProgram) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QShaderProgram *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL3Shader'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QShaderProgram, NoneType)):
+      raise TypeException(
+          'm_phongGL3Shader', value, Qt3DRender.QShaderProgram, NoneType)
+    #  writes the data member Qt3DRender::QShaderProgram *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL3Shader
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate16m_phongGL3Sha'
+        'der',
+        self._addressOf(value),
+    )
+
+  @m_phongGL2ES2Shader.SET
+  def _setM_phongGL2ES2Shader(
+      self,
+      value: Qt3DRender.QShaderProgram,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QShaderProgram *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL2ES2Shader'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QShaderProgram, NoneType)):
+      raise TypeException(
+          'm_phongGL2ES2Shader', value, Qt3DRender.QShaderProgram, NoneType)
+    #  writes the data member Qt3DRender::QShaderProgram *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL2ES2Shader
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate19m_phongGL2ES2'
+        'Shader',
+        self._addressOf(value),
+    )
+
+  @m_phongRHIShader.SET
+  def _setM_phongRHIShader(self, value: Qt3DRender.QShaderProgram) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QShaderProgram *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_phongRHIShader'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QShaderProgram, NoneType)):
+      raise TypeException(
+          'm_phongRHIShader', value, Qt3DRender.QShaderProgram, NoneType)
+    #  writes the data member Qt3DRender::QShaderProgram *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongRHIShader
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate16m_phongRHISha'
+        'der',
+        self._addressOf(value),
+    )
+
+  @m_phongGL3ShaderBuilder.SET
+  def _setM_phongGL3ShaderBuilder(
+      self,
+      value: Qt3DRender.QShaderProgramBuilder,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QShaderProgramBuilder *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL3ShaderBuilder'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QShaderProgramBuilder, NoneType)):
+      raise TypeException(
+          'm_phongGL3ShaderBuilder', value, Qt3DRender.QShaderProgramBuilder, NoneType)
+    #  writes the data member Qt3DRender::QShaderProgramBuilder *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL3ShaderBuilder
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate23m_phongGL3Sha'
+        'derBuilder',
+        self._addressOf(value),
+    )
+
+  @m_phongGL2ES2ShaderBuilder.SET
+  def _setM_phongGL2ES2ShaderBuilder(
+      self,
+      value: Qt3DRender.QShaderProgramBuilder,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QShaderProgramBuilder *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL2ES2ShaderBuilder'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QShaderProgramBuilder, NoneType)):
+      raise TypeException(
+          'm_phongGL2ES2ShaderBuilder', value, Qt3DRender.QShaderProgramBuilder, NoneType)
+    #  writes the data member Qt3DRender::QShaderProgramBuilder *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL2ES2ShaderBuilder
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate26m_phongGL2ES2'
+        'ShaderBuilder',
+        self._addressOf(value),
+    )
+
+  @m_phongRHIShaderBuilder.SET
+  def _setM_phongRHIShaderBuilder(
+      self,
+      value: Qt3DRender.QShaderProgramBuilder,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QShaderProgramBuilder *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_phongRHIShaderBuilder'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QShaderProgramBuilder, NoneType)):
+      raise TypeException(
+          'm_phongRHIShaderBuilder', value, Qt3DRender.QShaderProgramBuilder, NoneType)
+    #  writes the data member Qt3DRender::QShaderProgramBuilder *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongRHIShaderBuilder
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate23m_phongRHISha'
+        'derBuilder',
+        self._addressOf(value),
+    )
+
+  @m_filterKey.SET
+  def _setM_filterKey(self, value: Qt3DRender.QFilterKey) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QFilterKey *
+    Qt3DExtras::QMorphPhongMaterialPrivate::m_filterKey'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QFilterKey, NoneType)):
+      raise TypeException(
+          'm_filterKey', value, Qt3DRender.QFilterKey, NoneType)
+    #  writes the data member Qt3DRender::QFilterKey *
+    #      Qt3DExtras::QMorphPhongMaterialPrivate::m_filterKey
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate11m_filterKey',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

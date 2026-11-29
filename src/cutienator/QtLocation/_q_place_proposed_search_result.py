@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -46,7 +47,7 @@ class QPlaceProposedSearchResult(QPlaceSearchResult):
 
   Every function of Qt's QPlaceProposedSearchResult that has a ritual and
   that Python can call so far, 3 names in all: 'searchRequest',
-  'setSearchRequest', 'd_func'. It can be made from Python, in 2 ways; see
+  'setSearchRequest', 'd_func'. It can be made from Python, in 3 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -59,7 +60,7 @@ class QPlaceProposedSearchResult(QPlaceSearchResult):
   What has no ritual
   ------------------
 
-  1 of the 7 functions Qt declares: 1 leans on
+  1 of the 8 functions Qt declares: 1 leans on
   'QSharedDataPointer<QPlaceSearchResultPrivate>.
 
   What to expect
@@ -186,6 +187,18 @@ class QPlaceProposedSearchResult(QPlaceSearchResult):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPlaceProposedSearchResult:
+    """
+    Gives a new QPlaceProposedSearchResult made by Qt's copy constructor: a
+    C++ QPlaceProposedSearchResult of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QPlaceProposedSearchResult(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlaceProposedSearchResult:
+    """As '__copy__': C++ copies a QPlaceProposedSearchResult whole."""
+    return QPlaceProposedSearchResult(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -203,6 +216,29 @@ class QPlaceProposedSearchResult(QPlaceSearchResult):
     #  QPlaceProposedSearchResult::QPlaceProposedSearchResult()
     self._noteCreation(QPlaceProposedSearchResult, lambda: Rituals.call(
         'ritual_ZN26QPlaceProposedSearchResultC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPlaceProposedSearchResult) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlaceProposedSearchResult::QPlaceProposedSearchResult(const
+    QPlaceProposedSearchResult &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplaceproposedsearchresult.html
+
+    Parameters
+    ----------
+
+    other : QPlaceProposedSearchResult
+      Passed on as a value: Qt reads the C++ QPlaceProposedSearchResult,
+      which stays Python's own.
+    """
+    #  QPlaceProposedSearchResult::QPlaceProposedSearchResult(const
+    #      QPlaceProposedSearchResult &other)
+    self._noteCreation(QPlaceProposedSearchResult, lambda: Rituals.call(
+        'ritual_ZN26QPlaceProposedSearchResultC1ERKS_', self._valueOf(other),
     ))
 
   @overload(QPlaceSearchResult)

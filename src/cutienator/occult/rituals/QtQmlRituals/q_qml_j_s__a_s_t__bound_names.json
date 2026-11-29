@@ -11,6 +11,8 @@
     "ritual_ZNK6QQmlJS3AST10BoundNames8containsERK7QString": [
       "bool", "address", "text"
     ],
-    "ritual_ZN6QQmlJS3AST10BoundNamesD1Ev": ["nothing", "address"]
+    "ritual_ZN6QQmlJS3AST10BoundNamesD1Ev": ["nothing", "address"],
+    "ritual_ZN6QQmlJS3AST10BoundNamesC1Ev": ["address"],
+    "ritual_ZN6QQmlJS3AST10BoundNamesC1ERKS1_": ["address", "address"]
   }
 }

@@ -9,7 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QTextBlockUserData(CuteMixin, metaclass=MetaCute):
@@ -24,8 +28,8 @@ class QTextBlockUserData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QTextBlockUserData yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QTextBlockUserData yet. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,9 +92,59 @@ class QTextBlockUserData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QTextBlockUserData:
+    """
+    Gives a new QTextBlockUserData made by Qt's copy constructor: a C++
+    QTextBlockUserData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QTextBlockUserData(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextBlockUserData:
+    """As '__copy__': C++ copies a QTextBlockUserData whole."""
+    return QTextBlockUserData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTextBlockUserData::QTextBlockUserData()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextblockuserdata.html#QTextBlockUserData
+    """
+    #  QTextBlockUserData::QTextBlockUserData()
+    self._noteCreation(QTextBlockUserData, lambda: Rituals.call(
+        'ritual_ZN18QTextBlockUserDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTextBlockUserData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTextBlockUserData::QTextBlockUserData(const QTextBlockUserData
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextblockuserdata.html#QTextBlockUserData
+
+    Parameters
+    ----------
+
+    other : QTextBlockUserData
+      Passed on as a value: Qt reads the C++ QTextBlockUserData, which stays
+      Python's own.
+    """
+    #  QTextBlockUserData::QTextBlockUserData(const QTextBlockUserData
+    #      &other)
+    self._noteCreation(QTextBlockUserData, lambda: Rituals.call(
+        'ritual_ZN18QTextBlockUserDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

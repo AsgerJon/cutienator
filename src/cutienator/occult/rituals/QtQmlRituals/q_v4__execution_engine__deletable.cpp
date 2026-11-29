@@ -13,3 +13,61 @@ void ritual_ZN3QV415ExecutionEngine9DeletableD1Ev(
     QV4::ExecutionEngine::Deletable *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QV4::ExecutionEngine::Deletable::Deletable()
+extern "C" Q_DECL_EXPORT
+QV4::ExecutionEngine::Deletable *ritual_ZN3QV415ExecutionEngine9DeletableC1Ev() {
+  return new QV4::ExecutionEngine::Deletable();
+}
+
+//  QV4::ExecutionEngine::Deletable::Deletable(const
+//      QV4::ExecutionEngine::Deletable &other)
+extern "C" Q_DECL_EXPORT
+QV4::ExecutionEngine::Deletable *ritual_ZN3QV415ExecutionEngine9DeletableC1ERKS1_(
+    const QV4::ExecutionEngine::Deletable *other) {
+  return new QV4::ExecutionEngine::Deletable(*other);
+}
+
+//  QList<QV4::ExecutionEngine::Deletable *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QV4::ExecutionEngine::Deletable *> *ritual_list_make_QV4__ExecutionEngine__Deletable_ptr() {
+  return new QList<QV4::ExecutionEngine::Deletable *>();
+}
+
+//  void QList<QV4::ExecutionEngine::Deletable *>::append(const
+//      QV4::ExecutionEngine::Deletable * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QV4__ExecutionEngine__Deletable_ptr(
+    QList<QV4::ExecutionEngine::Deletable *> *self,
+    QV4::ExecutionEngine::Deletable *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QV4::ExecutionEngine::Deletable *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QV4__ExecutionEngine__Deletable_ptr(
+    const QList<QV4::ExecutionEngine::Deletable *> *self) {
+  return self->size();
+}
+
+//  const QV4::ExecutionEngine::Deletable *
+//      &QList<QV4::ExecutionEngine::Deletable *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QV4::ExecutionEngine::Deletable *ritual_list_at_QV4__ExecutionEngine__Deletable_ptr(
+    const QList<QV4::ExecutionEngine::Deletable *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QV4::ExecutionEngine::Deletable *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QV4__ExecutionEngine__Deletable_ptr(
+    QList<QV4::ExecutionEngine::Deletable *> *self) {
+  delete self;
+}

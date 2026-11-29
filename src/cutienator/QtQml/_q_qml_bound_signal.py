@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -56,13 +59,18 @@ class QQmlBoundSignal(QQmlNotifierEndpoint):
   Every function of Qt's QQmlBoundSignal that has a ritual and that Python
   can call so far, 5 names in all: 'removeFromObject', 'expression',
   'takeExpression', 'setEnabled', 'addToObject'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'. The data members of Qt's QQmlBoundSignal that
+  Python can read are attributes, 2 in all: 'm_nextSignal', 'm_enabled'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQmlBoundSignal::~QQmlBoundSignal()': the destructor: Python
     removes its C++ QQmlBoundSignal by it, and has no other use for it.
+  - Qt's 'reads the data member QQmlBoundSignal **
+    QQmlBoundSignal::m_prevSignal': gives a type Python has no way to take
+    yet.
 
   What to expect
   --------------
@@ -100,12 +108,38 @@ class QQmlBoundSignal(QQmlNotifierEndpoint):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlBoundSignal, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_nextSignal = Field()
+  m_enabled = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_nextSignal.GET
+  def _getM_nextSignal(self) -> Optional[QQmlBoundSignal]:
+    """
+    Reads Qt's data member 'QQmlBoundSignal * QQmlBoundSignal::m_nextSignal'.
+    """
+    #  reads the data member QQmlBoundSignal * QQmlBoundSignal::m_nextSignal
+    address = self.uglySide.call(
+        'ritual_get_15QQmlBoundSignal12m_nextSignal',
+    )
+    return QQmlBoundSignal._cuteAt(address)
+
+  @m_enabled.GET
+  def _getM_enabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlBoundSignal::m_enabled'.
+    """
+    #  reads the data member bool QQmlBoundSignal::m_enabled
+    return self.uglySide.call('ritual_get_15QQmlBoundSignal9m_enabled')
 
   def expression(self) -> Optional[QQmlBoundSignalExpression]:
     """
@@ -130,6 +164,31 @@ class QQmlBoundSignal(QQmlNotifierEndpoint):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_nextSignal.SET
+  def _setM_nextSignal(self, value: QQmlBoundSignal) -> None:
+    """
+    Writes Qt's data member 'QQmlBoundSignal *
+    QQmlBoundSignal::m_nextSignal'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlBoundSignal, NoneType)):
+      raise TypeException('m_nextSignal', value, QQmlBoundSignal, NoneType)
+    #  writes the data member QQmlBoundSignal * QQmlBoundSignal::m_nextSignal
+    self.uglySide.call(
+        'ritual_set_15QQmlBoundSignal12m_nextSignal', self._addressOf(value),
+    )
+
+  @m_enabled.SET
+  def _setM_enabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlBoundSignal::m_enabled'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enabled', value, bool)
+    #  writes the data member bool QQmlBoundSignal::m_enabled
+    self.uglySide.call('ritual_set_15QQmlBoundSignal9m_enabled', value)
+
   @overload(bool)
   def setEnabled(self, enabled: bool) -> None:
     """
@@ -153,6 +212,18 @@ class QQmlBoundSignal(QQmlNotifierEndpoint):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlBoundSignal:
+    """
+    Gives a new QQmlBoundSignal made by Qt's copy constructor: a C++
+    QQmlBoundSignal of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlBoundSignal(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlBoundSignal:
+    """As '__copy__': C++ copies a QQmlBoundSignal whole."""
+    return QQmlBoundSignal(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -205,6 +276,27 @@ class QQmlBoundSignal(QQmlNotifierEndpoint):
         'ritual_ZN15QQmlBoundSignalC1EP7QObjectiS1_P10QQmlEngine',
         self._addressOf(target, 'QObject'), signal, self._addressOf(owner,
         'QObject'), self._addressOf(engine),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlBoundSignal) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlBoundSignal::QQmlBoundSignal(const
+    QQmlBoundSignal &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlboundsignal.html#QQmlBoundSignal
+
+    Parameters
+    ----------
+
+    other : QQmlBoundSignal
+      Passed on as a value: Qt reads the C++ QQmlBoundSignal, which stays
+      Python's own.
+    """
+    #  QQmlBoundSignal::QQmlBoundSignal(const QQmlBoundSignal &other)
+    self._noteCreation(QQmlBoundSignal, lambda: Rituals.call(
+        'ritual_ZN15QQmlBoundSignalC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

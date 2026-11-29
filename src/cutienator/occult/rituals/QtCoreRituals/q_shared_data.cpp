@@ -19,3 +19,23 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QSharedDataD1Ev(QSharedData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qatomic.h>
+
+//  reads the data member QAtomicInt QSharedData::ref
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_11QSharedData3ref(QSharedData *self) {
+  return &self->ref;
+}
+
+//  writes the data member QAtomicInt QSharedData::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSharedData3ref(
+    QSharedData *self,
+    const QAtomicInt *value) {
+  self->ref = *value;
+}

@@ -10,6 +10,36 @@
     ],
     "ritual_take_Qt3DRender_Render_AbstractPickingJob": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render18AbstractPickingJob9m_manager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render18AbstractPickingJob9m_manager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render18AbstractPickingJob6m_node": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render18AbstractPickingJob6m_node": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render18AbstractPickingJob16m_frameGraphRoot": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render18AbstractPickingJob16m_frameGraphRoot": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render18AbstractPickingJob16m_renderSettings": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render18AbstractPickingJob16m_renderSettings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render18AbstractPickingJob19m_oneEnabledAtLeast": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render18AbstractPickingJob19m_oneEnabledAtLeast": [
+      "nothing", "address", "bool"
     ]
   }
 }

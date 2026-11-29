@@ -9,6 +9,24 @@
       "nothing", "address", "address", "address"
     ],
     "ritual_ZNK13ShadowMapPass8passTypeEv": ["int", "address"],
-    "ritual_ZN13ShadowMapPass13resetForFrameEv": ["nothing", "address"]
+    "ritual_ZN13ShadowMapPass13resetForFrameEv": ["nothing", "address"],
+    "ritual_get_13ShadowMapPass17shadowPassObjects": ["address", "address"],
+    "ritual_set_13ShadowMapPass17shadowPassObjects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13ShadowMapPass6camera": ["address", "address"],
+    "ritual_set_13ShadowMapPass6camera": ["nothing", "address", "address"],
+    "ritual_get_13ShadowMapPass2ps": ["address", "address"],
+    "ritual_set_13ShadowMapPass2ps": ["nothing", "address", "address"],
+    "ritual_get_13ShadowMapPass17castingObjectsBox": ["address", "address"],
+    "ritual_set_13ShadowMapPass17castingObjectsBox": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13ShadowMapPass19receivingObjectsBox": ["address", "address"],
+    "ritual_set_13ShadowMapPass19receivingObjectsBox": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13ShadowMapPass7enabled": ["bool", "address"],
+    "ritual_set_13ShadowMapPass7enabled": ["nothing", "address", "bool"]
   }
 }

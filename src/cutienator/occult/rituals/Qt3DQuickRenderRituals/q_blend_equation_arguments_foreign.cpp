@@ -20,3 +20,21 @@ void ritual_ZN30QBlendEquationArgumentsForeignD1Ev(
     QBlendEquationArgumentsForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QBlendEquationArgumentsForeign::QBlendEquationArgumentsForeign()
+extern "C" Q_DECL_EXPORT
+QBlendEquationArgumentsForeign *ritual_ZN30QBlendEquationArgumentsForeignC1Ev() {
+  return new QBlendEquationArgumentsForeign();
+}
+
+//  QBlendEquationArgumentsForeign::QBlendEquationArgumentsForeign(const
+//      QBlendEquationArgumentsForeign &other)
+extern "C" Q_DECL_EXPORT
+QBlendEquationArgumentsForeign *ritual_ZN30QBlendEquationArgumentsForeignC1ERKS_(
+    const QBlendEquationArgumentsForeign *other) {
+  return new QBlendEquationArgumentsForeign(*other);
+}

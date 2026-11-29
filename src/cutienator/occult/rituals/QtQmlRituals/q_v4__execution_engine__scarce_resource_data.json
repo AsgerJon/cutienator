@@ -11,6 +11,21 @@
     ],
     "ritual_ZN3QV415ExecutionEngine18ScarceResourceDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV415ExecutionEngine18ScarceResourceDataC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV415ExecutionEngine18ScarceResourceData4data": [
+      "address", "address"
+    ],
+    "ritual_set_3QV415ExecutionEngine18ScarceResourceData4data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV415ExecutionEngine18ScarceResourceData4node": [
+      "address", "address"
+    ],
+    "ritual_set_3QV415ExecutionEngine18ScarceResourceData4node": [
+      "nothing", "address", "address"
     ]
   }
 }

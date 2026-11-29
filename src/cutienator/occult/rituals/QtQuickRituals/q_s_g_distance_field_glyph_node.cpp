@@ -691,3 +691,278 @@ void ritual_own_ZN25QSGDistanceFieldGlyphNode7recycleEv(
     QSGDistanceFieldGlyphNode *self) {
   self->QSGDistanceFieldGlyphNode::recycle();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member DistanceFieldGlyphNodeType
+//      QSGDistanceFieldGlyphNode::m_glyphNodeType
+extern "C" Q_DECL_EXPORT
+QSGDistanceFieldGlyphNode::DistanceFieldGlyphNodeType ritual_get_25QSGDistanceFieldGlyphNode15m_glyphNodeType(
+    QSGDistanceFieldGlyphNode *self) {
+  return self->m_glyphNodeType;
+}
+
+//  writes the data member DistanceFieldGlyphNodeType
+//      QSGDistanceFieldGlyphNode::m_glyphNodeType
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGDistanceFieldGlyphNode15m_glyphNodeType(
+    QSGDistanceFieldGlyphNode *self,
+    QSGDistanceFieldGlyphNode::DistanceFieldGlyphNodeType value) {
+  self->m_glyphNodeType = value;
+}
+
+//  reads the data member QColor QSGDistanceFieldGlyphNode::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_25QSGDistanceFieldGlyphNode7m_color(
+    QSGDistanceFieldGlyphNode *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QSGDistanceFieldGlyphNode::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGDistanceFieldGlyphNode7m_color(
+    QSGDistanceFieldGlyphNode *self,
+    const QColor *value) {
+  self->m_color = *value;
+}
+
+//  reads the data member QPointF QSGDistanceFieldGlyphNode::m_baseLine
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_25QSGDistanceFieldGlyphNode10m_baseLine(
+    QSGDistanceFieldGlyphNode *self) {
+  return &self->m_baseLine;
+}
+
+//  writes the data member QPointF QSGDistanceFieldGlyphNode::m_baseLine
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGDistanceFieldGlyphNode10m_baseLine(
+    QSGDistanceFieldGlyphNode *self,
+    const QPointF *value) {
+  self->m_baseLine = *value;
+}
+
+//  reads the data member QSGRenderContext *
+//      QSGDistanceFieldGlyphNode::m_context
+extern "C" Q_DECL_EXPORT
+QSGRenderContext *ritual_get_25QSGDistanceFieldGlyphNode9m_context(
+    QSGDistanceFieldGlyphNode *self) {
+  return self->m_context;
+}
+
+//  writes the data member QSGRenderContext *
+//      QSGDistanceFieldGlyphNode::m_context
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGDistanceFieldGlyphNode9m_context(
+    QSGDistanceFieldGlyphNode *self,
+    QSGRenderContext *value) {
+  self->m_context = value;
+}
+
+//  reads the data member QSGDistanceFieldTextMaterial *
+//      QSGDistanceFieldGlyphNode::m_material
+extern "C" Q_DECL_EXPORT
+QSGDistanceFieldTextMaterial *ritual_get_25QSGDistanceFieldGlyphNode10m_material(
+    QSGDistanceFieldGlyphNode *self) {
+  return self->m_material;
+}
+
+//  writes the data member QSGDistanceFieldTextMaterial *
+//      QSGDistanceFieldGlyphNode::m_material
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGDistanceFieldGlyphNode10m_material(
+    QSGDistanceFieldGlyphNode *self,
+    QSGDistanceFieldTextMaterial *value) {
+  self->m_material = value;
+}
+
+//  reads the data member QPointF
+//      QSGDistanceFieldGlyphNode::m_originalPosition
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_25QSGDistanceFieldGlyphNode18m_originalPosition(
+    QSGDistanceFieldGlyphNode *self) {
+  return &self->m_originalPosition;
+}
+
+//  writes the data member QPointF
+//      QSGDistanceFieldGlyphNode::m_originalPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGDistanceFieldGlyphNode18m_originalPosition(
+    QSGDistanceFieldGlyphNode *self,
+    const QPointF *value) {
+  self->m_originalPosition = *value;
+}
+
+//  reads the data member QPointF QSGDistanceFieldGlyphNode::m_position
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_25QSGDistanceFieldGlyphNode10m_position(
+    QSGDistanceFieldGlyphNode *self) {
+  return &self->m_position;
+}
+
+//  writes the data member QPointF QSGDistanceFieldGlyphNode::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGDistanceFieldGlyphNode10m_position(
+    QSGDistanceFieldGlyphNode *self,
+    const QPointF *value) {
+  self->m_position = *value;
+}
+
+//  reads the data member QGlyphRun QSGDistanceFieldGlyphNode::m_glyphs
+extern "C" Q_DECL_EXPORT
+QGlyphRun *ritual_get_25QSGDistanceFieldGlyphNode8m_glyphs(
+    QSGDistanceFieldGlyphNode *self) {
+  return &self->m_glyphs;
+}
+
+//  writes the data member QGlyphRun QSGDistanceFieldGlyphNode::m_glyphs
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGDistanceFieldGlyphNode8m_glyphs(
+    QSGDistanceFieldGlyphNode *self,
+    const QGlyphRun *value) {
+  self->m_glyphs = *value;
+}
+
+//  reads the data member QSGDistanceFieldGlyphCache *
+//      QSGDistanceFieldGlyphNode::m_glyph_cache
+extern "C" Q_DECL_EXPORT
+QSGDistanceFieldGlyphCache *ritual_get_25QSGDistanceFieldGlyphNode13m_glyph_cache(
+    QSGDistanceFieldGlyphNode *self) {
+  return self->m_glyph_cache;
+}
+
+//  writes the data member QSGDistanceFieldGlyphCache *
+//      QSGDistanceFieldGlyphNode::m_glyph_cache
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGDistanceFieldGlyphNode13m_glyph_cache(
+    QSGDistanceFieldGlyphNode *self,
+    QSGDistanceFieldGlyphCache *value) {
+  self->m_glyph_cache = value;
+}
+
+//  reads the data member QQuickText::TextStyle
+//      QSGDistanceFieldGlyphNode::m_style
+extern "C" Q_DECL_EXPORT
+QQuickText::TextStyle ritual_get_25QSGDistanceFieldGlyphNode7m_style(
+    QSGDistanceFieldGlyphNode *self) {
+  return self->m_style;
+}
+
+//  writes the data member QQuickText::TextStyle
+//      QSGDistanceFieldGlyphNode::m_style
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGDistanceFieldGlyphNode7m_style(
+    QSGDistanceFieldGlyphNode *self,
+    QQuickText::TextStyle value) {
+  self->m_style = value;
+}
+
+//  reads the data member QColor QSGDistanceFieldGlyphNode::m_styleColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_25QSGDistanceFieldGlyphNode12m_styleColor(
+    QSGDistanceFieldGlyphNode *self) {
+  return &self->m_styleColor;
+}
+
+//  writes the data member QColor QSGDistanceFieldGlyphNode::m_styleColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGDistanceFieldGlyphNode12m_styleColor(
+    QSGDistanceFieldGlyphNode *self,
+    const QColor *value) {
+  self->m_styleColor = *value;
+}
+
+//  reads the data member AntialiasingMode
+//      QSGDistanceFieldGlyphNode::m_antialiasingMode
+extern "C" Q_DECL_EXPORT
+QSGGlyphNode::AntialiasingMode ritual_get_25QSGDistanceFieldGlyphNode18m_antialiasingMode(
+    QSGDistanceFieldGlyphNode *self) {
+  return self->m_antialiasingMode;
+}
+
+//  writes the data member AntialiasingMode
+//      QSGDistanceFieldGlyphNode::m_antialiasingMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGDistanceFieldGlyphNode18m_antialiasingMode(
+    QSGDistanceFieldGlyphNode *self,
+    QSGGlyphNode::AntialiasingMode value) {
+  self->m_antialiasingMode = value;
+}
+
+//  reads the data member QRectF QSGDistanceFieldGlyphNode::m_boundingRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_25QSGDistanceFieldGlyphNode14m_boundingRect(
+    QSGDistanceFieldGlyphNode *self) {
+  return &self->m_boundingRect;
+}
+
+//  writes the data member QRectF QSGDistanceFieldGlyphNode::m_boundingRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGDistanceFieldGlyphNode14m_boundingRect(
+    QSGDistanceFieldGlyphNode *self,
+    const QRectF *value) {
+  self->m_boundingRect = *value;
+}
+
+//  reads the data member const QSGDistanceFieldGlyphCache::Texture *
+//      QSGDistanceFieldGlyphNode::m_texture
+extern "C" Q_DECL_EXPORT
+const QSGDistanceFieldGlyphCache::Texture *ritual_get_25QSGDistanceFieldGlyphNode9m_texture(
+    QSGDistanceFieldGlyphNode *self) {
+  return self->m_texture;
+}
+
+//  writes the data member const QSGDistanceFieldGlyphCache::Texture *
+//      QSGDistanceFieldGlyphNode::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGDistanceFieldGlyphNode9m_texture(
+    QSGDistanceFieldGlyphNode *self,
+    const QSGDistanceFieldGlyphCache::Texture *value) {
+  self->m_texture = value;
+}
+
+//  reads the data member int QSGDistanceFieldGlyphNode::m_renderTypeQuality
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QSGDistanceFieldGlyphNode19m_renderTypeQuality(
+    QSGDistanceFieldGlyphNode *self) {
+  return self->m_renderTypeQuality;
+}
+
+//  writes the data member int QSGDistanceFieldGlyphNode::m_renderTypeQuality
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGDistanceFieldGlyphNode19m_renderTypeQuality(
+    QSGDistanceFieldGlyphNode *self,
+    int value) {
+  self->m_renderTypeQuality = value;
+}
+
+//  reads the data member uint QSGDistanceFieldGlyphNode::m_dirtyGeometry
+extern "C" Q_DECL_EXPORT
+uint ritual_get_25QSGDistanceFieldGlyphNode15m_dirtyGeometry(
+    QSGDistanceFieldGlyphNode *self) {
+  return self->m_dirtyGeometry;
+}
+
+//  writes the data member uint QSGDistanceFieldGlyphNode::m_dirtyGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGDistanceFieldGlyphNode15m_dirtyGeometry(
+    QSGDistanceFieldGlyphNode *self,
+    uint value) {
+  self->m_dirtyGeometry = value;
+}
+
+//  reads the data member uint QSGDistanceFieldGlyphNode::m_dirtyMaterial
+extern "C" Q_DECL_EXPORT
+uint ritual_get_25QSGDistanceFieldGlyphNode15m_dirtyMaterial(
+    QSGDistanceFieldGlyphNode *self) {
+  return self->m_dirtyMaterial;
+}
+
+//  writes the data member uint QSGDistanceFieldGlyphNode::m_dirtyMaterial
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGDistanceFieldGlyphNode15m_dirtyMaterial(
+    QSGDistanceFieldGlyphNode *self,
+    uint value) {
+  self->m_dirtyMaterial = value;
+}

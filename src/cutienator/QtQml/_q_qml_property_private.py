@@ -15,8 +15,11 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -66,7 +69,10 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
   'removeBinding', 'binding', 'signalIndex', 'get', 'signalExpression',
   'setSignalExpression', 'takeSignalExpression', 'write', 'propertyIndex',
   'findSignalByName', 'findPropertyByName', 'connect', 'flushSignal',
-  'urlSequence'. It can be made from Python, in 1 way; see '__init__'.
+  'urlSequence'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQmlPropertyPrivate that Python can read are
+  attributes, 3 in all: 'core', 'valueTypeData', 'nameCache'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -186,9 +192,10 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QQmlPropertyPrivate::ResolvedAlias yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QQmlPropertyPrivate::ResolvedAlias yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlPropertyPrivate::ResolvedAlias that Python can read are attributes, 2
+    in all: 'targetObject', 'targetIndex'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -234,6 +241,14 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlPropertyPrivate::ResolvedAlias, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    targetObject = Field()
+    targetIndex = Field()
 
     #  Virtual Variables
 
@@ -241,9 +256,74 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @targetObject.GET
+    def _getTargetObject(self) -> Optional[QObject]:
+      """
+      Reads Qt's data member 'QObject *
+      QQmlPropertyPrivate::ResolvedAlias::targetObject'.
+      """
+      #  reads the data member QObject *
+      #      QQmlPropertyPrivate::ResolvedAlias::targetObject
+      address = self.uglySide.call(
+          'ritual_get_19QQmlPropertyPrivate13ResolvedAlias12targetObject',
+      )
+      from ..QtCore import QObject
+      return QObject._cuteAt(address)
+
+    @targetIndex.GET
+    def _getTargetIndex(self) -> QQmlPropertyIndex:
+      """
+      Reads Qt's data member 'QQmlPropertyIndex
+      QQmlPropertyPrivate::ResolvedAlias::targetIndex' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QQmlPropertyPrivate::ResolvedAlias. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QQmlPropertyIndex
+      #      QQmlPropertyPrivate::ResolvedAlias::targetIndex
+      address = self.uglySide.call(
+          'ritual_get_19QQmlPropertyPrivate13ResolvedAlias11targetIndex',
+      )
+      from . import QQmlPropertyIndex
+      return QQmlPropertyIndex._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @targetObject.SET
+    def _setTargetObject(self, value: QObject) -> None:
+      """
+      Writes Qt's data member 'QObject *
+      QQmlPropertyPrivate::ResolvedAlias::targetObject'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QObject
+      if not isinstance(value, (QObject, NoneType)):
+        raise TypeException('targetObject', value, QObject, NoneType)
+      #  writes the data member QObject *
+      #      QQmlPropertyPrivate::ResolvedAlias::targetObject
+      self.uglySide.call(
+          'ritual_set_19QQmlPropertyPrivate13ResolvedAlias12targetObject',
+          self._addressOf(value, 'QObject'),
+      )
+
+    @targetIndex.SET
+    def _setTargetIndex(self, value: QQmlPropertyIndex) -> None:
+      """
+      Writes Qt's data member 'QQmlPropertyIndex
+      QQmlPropertyPrivate::ResolvedAlias::targetIndex'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QQmlPropertyIndex
+      if not isinstance(value, QQmlPropertyIndex):
+        raise TypeException('targetIndex', value, QQmlPropertyIndex)
+      #  writes the data member QQmlPropertyIndex
+      #      QQmlPropertyPrivate::ResolvedAlias::targetIndex
+      self.uglySide.call(
+          'ritual_set_19QQmlPropertyPrivate13ResolvedAlias11targetIndex',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,9 +333,63 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ResolvedAlias:
+      """
+      Gives a new QQmlPropertyPrivate::ResolvedAlias made by Qt's copy
+      constructor: a C++ QQmlPropertyPrivate::ResolvedAlias of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQmlPropertyPrivate.ResolvedAlias(self)
+
+    def __deepcopy__(self, memo: dict) -> ResolvedAlias:
+      """As '__copy__': C++ copies a QQmlPropertyPrivate::ResolvedAlias whole."""
+      return QQmlPropertyPrivate.ResolvedAlias(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlPropertyPrivate::ResolvedAlias::ResolvedAlias()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlpropertyprivate-resolvedalias.html
+      """
+      #  QQmlPropertyPrivate::ResolvedAlias::ResolvedAlias()
+      self._noteCreation(
+          QQmlPropertyPrivate.ResolvedAlias, lambda: Rituals.call(
+              'ritual_ZN19QQmlPropertyPrivate13ResolvedAliasC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlPropertyPrivate.ResolvedAlias) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlPropertyPrivate::ResolvedAlias::ResolvedAlias(const
+      QQmlPropertyPrivate::ResolvedAlias &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlpropertyprivate-resolvedalias.html
+
+      Parameters
+      ----------
+
+      other : QQmlPropertyPrivate.ResolvedAlias
+        Passed on as a value: Qt reads the C++
+        QQmlPropertyPrivate::ResolvedAlias, which stays Python's own.
+      """
+      #  QQmlPropertyPrivate::ResolvedAlias::ResolvedAlias(const
+      #      QQmlPropertyPrivate::ResolvedAlias &other)
+      self._noteCreation(
+          QQmlPropertyPrivate.ResolvedAlias, lambda: Rituals.call(
+              'ritual_ZN19QQmlPropertyPrivate13ResolvedAliasC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1170,12 +1304,55 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlPropertyPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  core = Field()
+  valueTypeData = Field()
+  nameCache = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @core.GET
+  def _getCore(self) -> QQmlPropertyData:
+    """
+    Reads Qt's data member 'QQmlPropertyData QQmlPropertyPrivate::core' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlPropertyPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QQmlPropertyData QQmlPropertyPrivate::core
+    address = self.uglySide.call('ritual_get_19QQmlPropertyPrivate4core')
+    return QQmlPropertyData._cuteInside(address, self)
+
+  @valueTypeData.GET
+  def _getValueTypeData(self) -> QQmlPropertyData:
+    """
+    Reads Qt's data member 'QQmlPropertyData
+    QQmlPropertyPrivate::valueTypeData' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlPropertyPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlPropertyData
+    #      QQmlPropertyPrivate::valueTypeData
+    address = self.uglySide.call(
+        'ritual_get_19QQmlPropertyPrivate13valueTypeData',
+    )
+    return QQmlPropertyData._cuteInside(address, self)
+
+  @nameCache.GET
+  def _getNameCache(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlPropertyPrivate::nameCache'.
+    """
+    #  reads the data member QString QQmlPropertyPrivate::nameCache
+    return self.uglySide.call('ritual_get_19QQmlPropertyPrivate9nameCache')
 
   @overload()
   def encodedIndex(self) -> QQmlPropertyIndex:
@@ -1328,6 +1505,46 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @core.SET
+  def _setCore(self, value: QQmlPropertyData) -> None:
+    """
+    Writes Qt's data member 'QQmlPropertyData QQmlPropertyPrivate::core'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlPropertyData):
+      raise TypeException('core', value, QQmlPropertyData)
+    #  writes the data member QQmlPropertyData QQmlPropertyPrivate::core
+    self.uglySide.call(
+        'ritual_set_19QQmlPropertyPrivate4core', self._valueOf(value),
+    )
+
+  @valueTypeData.SET
+  def _setValueTypeData(self, value: QQmlPropertyData) -> None:
+    """
+    Writes Qt's data member 'QQmlPropertyData
+    QQmlPropertyPrivate::valueTypeData'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlPropertyData):
+      raise TypeException('valueTypeData', value, QQmlPropertyData)
+    #  writes the data member QQmlPropertyData
+    #      QQmlPropertyPrivate::valueTypeData
+    self.uglySide.call(
+        'ritual_set_19QQmlPropertyPrivate13valueTypeData',
+        self._valueOf(value),
+    )
+
+  @nameCache.SET
+  def _setNameCache(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlPropertyPrivate::nameCache'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('nameCache', value, str)
+    #  writes the data member QString QQmlPropertyPrivate::nameCache
+    self.uglySide.call('ritual_set_19QQmlPropertyPrivate9nameCache', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

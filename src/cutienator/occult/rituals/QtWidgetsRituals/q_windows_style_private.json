@@ -23,6 +23,40 @@
     "ritual_ZNK20QWindowsStylePrivate7altDownEv": ["bool", "address"],
     "ritual_take_QWindowsStylePrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_20QWindowsStylePrivate8alt_down": ["bool", "address"],
+    "ritual_set_20QWindowsStylePrivate8alt_down": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QWindowsStylePrivate19inactiveCaptionText": [
+      "address", "address"
+    ],
+    "ritual_set_20QWindowsStylePrivate19inactiveCaptionText": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QWindowsStylePrivate18activeCaptionColor": [
+      "address", "address"
+    ],
+    "ritual_set_20QWindowsStylePrivate18activeCaptionColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QWindowsStylePrivate26activeGradientCaptionColor": [
+      "address", "address"
+    ],
+    "ritual_set_20QWindowsStylePrivate26activeGradientCaptionColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QWindowsStylePrivate20inactiveCaptionColor": [
+      "address", "address"
+    ],
+    "ritual_set_20QWindowsStylePrivate20inactiveCaptionColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QWindowsStylePrivate28inactiveGradientCaptionColor": [
+      "address", "address"
+    ],
+    "ritual_set_20QWindowsStylePrivate28inactiveGradientCaptionColor": [
+      "nothing", "address", "address"
     ]
   }
 }

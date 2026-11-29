@@ -233,3 +233,276 @@ QSvgStyleProperty::Type ritual_own_ZNK15QSvgStrokeStyle4typeEv(
     const QSvgStrokeStyle *self) {
   return self->QSvgStrokeStyle::type();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSvgStrokeStyle::QSvgStrokeStyle(const QSvgStrokeStyle &other)
+extern "C" Q_DECL_EXPORT
+QSvgStrokeStyle *ritual_ZN15QSvgStrokeStyleC1ERKS_(
+    const QSvgStrokeStyle *other) {
+  return new CuteQSvgStrokeStyle(*other);
+}
+
+//  reads the data member QPen QSvgStrokeStyle::m_stroke
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_15QSvgStrokeStyle8m_stroke(QSvgStrokeStyle *self) {
+  return &self->m_stroke;
+}
+
+//  writes the data member QPen QSvgStrokeStyle::m_stroke
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSvgStrokeStyle8m_stroke(
+    QSvgStrokeStyle *self,
+    const QPen *value) {
+  self->m_stroke = *value;
+}
+
+//  reads the data member QPen QSvgStrokeStyle::m_oldStroke
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_15QSvgStrokeStyle11m_oldStroke(QSvgStrokeStyle *self) {
+  return &self->m_oldStroke;
+}
+
+//  writes the data member QPen QSvgStrokeStyle::m_oldStroke
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSvgStrokeStyle11m_oldStroke(
+    QSvgStrokeStyle *self,
+    const QPen *value) {
+  self->m_oldStroke = *value;
+}
+
+//  reads the data member qreal QSvgStrokeStyle::m_strokeOpacity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_15QSvgStrokeStyle15m_strokeOpacity(QSvgStrokeStyle *self) {
+  return self->m_strokeOpacity;
+}
+
+//  writes the data member qreal QSvgStrokeStyle::m_strokeOpacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSvgStrokeStyle15m_strokeOpacity(
+    QSvgStrokeStyle *self,
+    qreal value) {
+  self->m_strokeOpacity = value;
+}
+
+//  reads the data member qreal QSvgStrokeStyle::m_oldStrokeOpacity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_15QSvgStrokeStyle18m_oldStrokeOpacity(
+    QSvgStrokeStyle *self) {
+  return self->m_oldStrokeOpacity;
+}
+
+//  writes the data member qreal QSvgStrokeStyle::m_oldStrokeOpacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSvgStrokeStyle18m_oldStrokeOpacity(
+    QSvgStrokeStyle *self,
+    qreal value) {
+  self->m_oldStrokeOpacity = value;
+}
+
+//  reads the data member qreal QSvgStrokeStyle::m_strokeDashOffset
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_15QSvgStrokeStyle18m_strokeDashOffset(
+    QSvgStrokeStyle *self) {
+  return self->m_strokeDashOffset;
+}
+
+//  writes the data member qreal QSvgStrokeStyle::m_strokeDashOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSvgStrokeStyle18m_strokeDashOffset(
+    QSvgStrokeStyle *self,
+    qreal value) {
+  self->m_strokeDashOffset = value;
+}
+
+//  reads the data member qreal QSvgStrokeStyle::m_oldStrokeDashOffset
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_15QSvgStrokeStyle21m_oldStrokeDashOffset(
+    QSvgStrokeStyle *self) {
+  return self->m_oldStrokeDashOffset;
+}
+
+//  writes the data member qreal QSvgStrokeStyle::m_oldStrokeDashOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSvgStrokeStyle21m_oldStrokeDashOffset(
+    QSvgStrokeStyle *self,
+    qreal value) {
+  self->m_oldStrokeDashOffset = value;
+}
+
+//  reads the data member QString QSvgStrokeStyle::m_paintStyleId
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15QSvgStrokeStyle14m_paintStyleId(
+    QSvgStrokeStyle *self) {
+  return new QString(self->m_paintStyleId);
+}
+
+//  writes the data member QString QSvgStrokeStyle::m_paintStyleId
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSvgStrokeStyle14m_paintStyleId(
+    QSvgStrokeStyle *self,
+    const QString *value) {
+  self->m_paintStyleId = *value;
+}
+
+//  reads the data member uint QSvgStrokeStyle::m_vectorEffect
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QSvgStrokeStyle14m_vectorEffect(QSvgStrokeStyle *self) {
+  return self->m_vectorEffect;
+}
+
+//  writes the data member uint QSvgStrokeStyle::m_vectorEffect
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSvgStrokeStyle14m_vectorEffect(
+    QSvgStrokeStyle *self,
+    uint value) {
+  self->m_vectorEffect = value;
+}
+
+//  reads the data member uint QSvgStrokeStyle::m_oldVectorEffect
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QSvgStrokeStyle17m_oldVectorEffect(QSvgStrokeStyle *self) {
+  return self->m_oldVectorEffect;
+}
+
+//  writes the data member uint QSvgStrokeStyle::m_oldVectorEffect
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSvgStrokeStyle17m_oldVectorEffect(
+    QSvgStrokeStyle *self,
+    uint value) {
+  self->m_oldVectorEffect = value;
+}
+
+//  reads the data member uint QSvgStrokeStyle::m_strokeSet
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QSvgStrokeStyle11m_strokeSet(QSvgStrokeStyle *self) {
+  return self->m_strokeSet;
+}
+
+//  writes the data member uint QSvgStrokeStyle::m_strokeSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSvgStrokeStyle11m_strokeSet(
+    QSvgStrokeStyle *self,
+    uint value) {
+  self->m_strokeSet = value;
+}
+
+//  reads the data member uint QSvgStrokeStyle::m_strokeDashArraySet
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QSvgStrokeStyle20m_strokeDashArraySet(
+    QSvgStrokeStyle *self) {
+  return self->m_strokeDashArraySet;
+}
+
+//  writes the data member uint QSvgStrokeStyle::m_strokeDashArraySet
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSvgStrokeStyle20m_strokeDashArraySet(
+    QSvgStrokeStyle *self,
+    uint value) {
+  self->m_strokeDashArraySet = value;
+}
+
+//  reads the data member uint QSvgStrokeStyle::m_strokeDashOffsetSet
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QSvgStrokeStyle21m_strokeDashOffsetSet(
+    QSvgStrokeStyle *self) {
+  return self->m_strokeDashOffsetSet;
+}
+
+//  writes the data member uint QSvgStrokeStyle::m_strokeDashOffsetSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSvgStrokeStyle21m_strokeDashOffsetSet(
+    QSvgStrokeStyle *self,
+    uint value) {
+  self->m_strokeDashOffsetSet = value;
+}
+
+//  reads the data member uint QSvgStrokeStyle::m_strokeLineCapSet
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QSvgStrokeStyle18m_strokeLineCapSet(
+    QSvgStrokeStyle *self) {
+  return self->m_strokeLineCapSet;
+}
+
+//  writes the data member uint QSvgStrokeStyle::m_strokeLineCapSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSvgStrokeStyle18m_strokeLineCapSet(
+    QSvgStrokeStyle *self,
+    uint value) {
+  self->m_strokeLineCapSet = value;
+}
+
+//  reads the data member uint QSvgStrokeStyle::m_strokeLineJoinSet
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QSvgStrokeStyle19m_strokeLineJoinSet(
+    QSvgStrokeStyle *self) {
+  return self->m_strokeLineJoinSet;
+}
+
+//  writes the data member uint QSvgStrokeStyle::m_strokeLineJoinSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSvgStrokeStyle19m_strokeLineJoinSet(
+    QSvgStrokeStyle *self,
+    uint value) {
+  self->m_strokeLineJoinSet = value;
+}
+
+//  reads the data member uint QSvgStrokeStyle::m_strokeMiterLimitSet
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QSvgStrokeStyle21m_strokeMiterLimitSet(
+    QSvgStrokeStyle *self) {
+  return self->m_strokeMiterLimitSet;
+}
+
+//  writes the data member uint QSvgStrokeStyle::m_strokeMiterLimitSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSvgStrokeStyle21m_strokeMiterLimitSet(
+    QSvgStrokeStyle *self,
+    uint value) {
+  self->m_strokeMiterLimitSet = value;
+}
+
+//  reads the data member uint QSvgStrokeStyle::m_strokeOpacitySet
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QSvgStrokeStyle18m_strokeOpacitySet(
+    QSvgStrokeStyle *self) {
+  return self->m_strokeOpacitySet;
+}
+
+//  writes the data member uint QSvgStrokeStyle::m_strokeOpacitySet
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSvgStrokeStyle18m_strokeOpacitySet(
+    QSvgStrokeStyle *self,
+    uint value) {
+  self->m_strokeOpacitySet = value;
+}
+
+//  reads the data member uint QSvgStrokeStyle::m_strokeWidthSet
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QSvgStrokeStyle16m_strokeWidthSet(QSvgStrokeStyle *self) {
+  return self->m_strokeWidthSet;
+}
+
+//  writes the data member uint QSvgStrokeStyle::m_strokeWidthSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSvgStrokeStyle16m_strokeWidthSet(
+    QSvgStrokeStyle *self,
+    uint value) {
+  self->m_strokeWidthSet = value;
+}
+
+//  reads the data member uint QSvgStrokeStyle::m_vectorEffectSet
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QSvgStrokeStyle17m_vectorEffectSet(QSvgStrokeStyle *self) {
+  return self->m_vectorEffectSet;
+}
+
+//  writes the data member uint QSvgStrokeStyle::m_vectorEffectSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSvgStrokeStyle17m_vectorEffectSet(
+    QSvgStrokeStyle *self,
+    uint value) {
+  self->m_vectorEffectSet = value;
+}

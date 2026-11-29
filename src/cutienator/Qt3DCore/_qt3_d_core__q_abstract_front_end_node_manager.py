@@ -18,6 +18,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
+from ..QtCore import QList
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -34,9 +35,9 @@ class QAbstractFrontEndNodeManager(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DCore::QAbstractFrontEndNodeManager that has a
-  ritual and that Python can call so far, 1 name in all: 'lookupNode'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  ritual and that Python can call so far, 2 names in all: 'lookupNode',
+  'lookupNodes'. None can be made from Python: one comes out of a function of
+  another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,10 +46,6 @@ class QAbstractFrontEndNodeManager(CuteMixin, metaclass=MetaCute):
     'Qt3DCore::QAbstractFrontEndNodeManager::~QAbstractFrontEndNodeManager(
     )': the destructor: Python never removes a C++
     Qt3DCore::QAbstractFrontEndNodeManager.
-  - Qt's 'QList<QNode *>
-    Qt3DCore::QAbstractFrontEndNodeManager::lookupNodes(const QList<QNodeId>
-    &ids) const': names 'QList<Qt3DCore::QNodeId>', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -69,7 +66,7 @@ class QAbstractFrontEndNodeManager(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ Qt3DCore::QAbstractFrontEndNodeManager.
   - Each name of Qt's Qt3DCore::QAbstractFrontEndNodeManager that has no cute
-    function yet, '__init__', 'lookupNodes', holds a function that raises
+    function yet, '__init__', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -183,6 +180,44 @@ class QAbstractFrontEndNodeManager(CuteMixin, metaclass=MetaCute):
     )
     return Qt3DCore.QNode._cuteAt(address)
 
+  @overload(QList[WAIT['Qt3DCore.QNodeId']])
+  def lookupNodes(
+      self,
+      ids: QList[Qt3DCore.QNodeId],
+  ) -> QList[Qt3DCore.QNode]:
+    """
+    Calls Qt's 'QList<QNode *>
+    Qt3DCore::QAbstractFrontEndNodeManager::lookupNodes(const QList<QNodeId>
+    &ids) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qabstractfrontendnodemanager.html
+
+    Parameters
+    ----------
+
+    ids : QList[Qt3DCore.QNodeId]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QNode]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QNode *>
+    #      Qt3DCore::QAbstractFrontEndNodeManager::lookupNodes(const
+    #      QList<QNodeId> &ids) const
+    address = self._callAs(
+        'Qt3DCore::QAbstractFrontEndNodeManager',
+        'ritual_ZNK8Qt3DCore28QAbstractFrontEndNodeManager11lookupNodesERK5'
+        'QListINS_7QNodeIdEE',
+        self._valueOf(ids),
+    )
+    return QList[Qt3DCore.QNode]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,18 +268,3 @@ class QAbstractFrontEndNodeManager(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def lookupNodes(*__, **_) -> Never:
-    """
-    Qt's 'QList<QNode *>
-    Qt3DCore::QAbstractFrontEndNodeManager::lookupNodes(const QList<QNodeId>
-    &ids) const': names 'QList<Qt3DCore::QNodeId>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.QAbstractFrontEndNodeManager.lookupNodes' has no cute "
-        "function yet. Qt's 'QList<QNode *> "
-        "Qt3DCore::QAbstractFrontEndNodeManager::lookupNodes(const "
-        "QList<QNodeId> &ids) const': names 'QList<Qt3DCore::QNodeId>', "
-        "which has no cute class yet.")

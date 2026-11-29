@@ -61,8 +61,6 @@ class QBoxSet(QObject):
     one of Qt's own inner workings.
   - Qt's 'QBoxSet::~QBoxSet()': the destructor: Python never removes a C++
     QBoxSet.
-  - Qt's 'void QBoxSet::append(const QList<qreal> &values)': names
-    'QList<qreal>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -520,6 +518,26 @@ class QBoxSet(QObject):
     """
     #  void QBoxSet::append(const qreal value)
     self.uglySide.call('ritual_ZN7QBoxSet6appendEd', value)
+
+  @overload(QList[float])
+  def append(self, values: QList[float]) -> None:
+    """
+    Calls Qt's 'void QBoxSet::append(const QList<qreal> &values)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qboxset.html#append
+
+    Parameters
+    ----------
+
+    values : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QBoxSet::append(const QList<qreal> &values)
+    self.uglySide.call(
+        'ritual_ZN7QBoxSet6appendERK5QListIdE', self._valueOf(values),
+    )
 
   def clear(self) -> None:
     """

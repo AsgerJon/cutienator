@@ -18,6 +18,8 @@
       "address", "address", "text"
     ],
     "ritual_ZN13QOpenGLConfigD1Ev": ["nothing", "address"],
-    "ritual_drop_QOpenGLConfig__QSet_QString": ["nothing", "address"]
+    "ritual_drop_QOpenGLConfig__QSet_QString": ["nothing", "address"],
+    "ritual_ZN13QOpenGLConfigC1Ev": ["address"],
+    "ritual_ZN13QOpenGLConfigC1ERKS_": ["address", "address"]
   }
 }

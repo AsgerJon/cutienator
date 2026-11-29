@@ -202,6 +202,10 @@
     ],
     "ritual_ZN16QQuickColorGroup10resetColorEN8QPalette9ColorRoleEMS_FvvE": [
       "nothing", "address", "int", "chars"
+    ],
+    "ritual_get_16QQuickColorGroup10m_groupTag": ["int", "address"],
+    "ritual_set_16QQuickColorGroup10m_groupTag": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -169,3 +169,61 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9QMarginsFD1Ev(QMarginsF *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QMarginsF::QMarginsF(const QMarginsF &other)
+extern "C" Q_DECL_EXPORT
+QMarginsF *ritual_ZN9QMarginsFC1ERKS_(const QMarginsF *other) {
+  return new QMarginsF(*other);
+}
+
+//  reads the data member qreal QMarginsF::m_left
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_9QMarginsF6m_left(QMarginsF *self) {
+  return self->m_left;
+}
+
+//  writes the data member qreal QMarginsF::m_left
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QMarginsF6m_left(QMarginsF *self, qreal value) {
+  self->m_left = value;
+}
+
+//  reads the data member qreal QMarginsF::m_top
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_9QMarginsF5m_top(QMarginsF *self) {
+  return self->m_top;
+}
+
+//  writes the data member qreal QMarginsF::m_top
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QMarginsF5m_top(QMarginsF *self, qreal value) {
+  self->m_top = value;
+}
+
+//  reads the data member qreal QMarginsF::m_right
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_9QMarginsF7m_right(QMarginsF *self) {
+  return self->m_right;
+}
+
+//  writes the data member qreal QMarginsF::m_right
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QMarginsF7m_right(QMarginsF *self, qreal value) {
+  self->m_right = value;
+}
+
+//  reads the data member qreal QMarginsF::m_bottom
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_9QMarginsF8m_bottom(QMarginsF *self) {
+  return self->m_bottom;
+}
+
+//  writes the data member qreal QMarginsF::m_bottom
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QMarginsF8m_bottom(QMarginsF *self, qreal value) {
+  self->m_bottom = value;
+}

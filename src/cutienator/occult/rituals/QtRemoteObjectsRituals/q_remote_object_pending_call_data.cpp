@@ -53,3 +53,73 @@ void ritual_ZN28QRemoteObjectPendingCallDataD1Ev(
     QRemoteObjectPendingCallData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qvariant.h>
+
+//  reads the data member QRemoteObjectReplicaImplementation *
+//      QRemoteObjectPendingCallData::replica
+extern "C" Q_DECL_EXPORT
+QRemoteObjectReplicaImplementation *ritual_get_28QRemoteObjectPendingCallData7replica(
+    QRemoteObjectPendingCallData *self) {
+  return self->replica;
+}
+
+//  writes the data member QRemoteObjectReplicaImplementation *
+//      QRemoteObjectPendingCallData::replica
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QRemoteObjectPendingCallData7replica(
+    QRemoteObjectPendingCallData *self,
+    QRemoteObjectReplicaImplementation *value) {
+  self->replica = value;
+}
+
+//  reads the data member int QRemoteObjectPendingCallData::serialId
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QRemoteObjectPendingCallData8serialId(
+    QRemoteObjectPendingCallData *self) {
+  return self->serialId;
+}
+
+//  writes the data member int QRemoteObjectPendingCallData::serialId
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QRemoteObjectPendingCallData8serialId(
+    QRemoteObjectPendingCallData *self,
+    int value) {
+  self->serialId = value;
+}
+
+//  reads the data member QVariant QRemoteObjectPendingCallData::returnValue
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_28QRemoteObjectPendingCallData11returnValue(
+    QRemoteObjectPendingCallData *self) {
+  return &self->returnValue;
+}
+
+//  writes the data member QVariant QRemoteObjectPendingCallData::returnValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QRemoteObjectPendingCallData11returnValue(
+    QRemoteObjectPendingCallData *self,
+    const QVariant *value) {
+  self->returnValue = *value;
+}
+
+//  reads the data member QRemoteObjectPendingCall::Error
+//      QRemoteObjectPendingCallData::error
+extern "C" Q_DECL_EXPORT
+QRemoteObjectPendingCall::Error ritual_get_28QRemoteObjectPendingCallData5error(
+    QRemoteObjectPendingCallData *self) {
+  return self->error;
+}
+
+//  writes the data member QRemoteObjectPendingCall::Error
+//      QRemoteObjectPendingCallData::error
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QRemoteObjectPendingCallData5error(
+    QRemoteObjectPendingCallData *self,
+    QRemoteObjectPendingCall::Error value) {
+  self->error = value;
+}

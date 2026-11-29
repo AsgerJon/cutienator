@@ -263,3 +263,98 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST5Catch18lastSourceLocationEv(
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::Catch::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member PatternElement * QQmlJS::AST::Catch::patternElement
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::PatternElement *ritual_get_6QQmlJS3AST5Catch14patternElement(
+    QQmlJS::AST::Catch *self) {
+  return self->patternElement;
+}
+
+//  writes the data member PatternElement *
+//      QQmlJS::AST::Catch::patternElement
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST5Catch14patternElement(
+    QQmlJS::AST::Catch *self,
+    QQmlJS::AST::PatternElement *value) {
+  self->patternElement = value;
+}
+
+//  reads the data member Block * QQmlJS::AST::Catch::statement
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::Block *ritual_get_6QQmlJS3AST5Catch9statement(
+    QQmlJS::AST::Catch *self) {
+  return self->statement;
+}
+
+//  writes the data member Block * QQmlJS::AST::Catch::statement
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST5Catch9statement(
+    QQmlJS::AST::Catch *self,
+    QQmlJS::AST::Block *value) {
+  self->statement = value;
+}
+
+//  reads the data member SourceLocation QQmlJS::AST::Catch::catchToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST5Catch10catchToken(
+    QQmlJS::AST::Catch *self) {
+  return &self->catchToken;
+}
+
+//  writes the data member SourceLocation QQmlJS::AST::Catch::catchToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST5Catch10catchToken(
+    QQmlJS::AST::Catch *self,
+    const QQmlJS::SourceLocation *value) {
+  self->catchToken = *value;
+}
+
+//  reads the data member SourceLocation QQmlJS::AST::Catch::lparenToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST5Catch11lparenToken(
+    QQmlJS::AST::Catch *self) {
+  return &self->lparenToken;
+}
+
+//  writes the data member SourceLocation QQmlJS::AST::Catch::lparenToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST5Catch11lparenToken(
+    QQmlJS::AST::Catch *self,
+    const QQmlJS::SourceLocation *value) {
+  self->lparenToken = *value;
+}
+
+//  reads the data member SourceLocation QQmlJS::AST::Catch::identifierToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST5Catch15identifierToken(
+    QQmlJS::AST::Catch *self) {
+  return &self->identifierToken;
+}
+
+//  writes the data member SourceLocation QQmlJS::AST::Catch::identifierToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST5Catch15identifierToken(
+    QQmlJS::AST::Catch *self,
+    const QQmlJS::SourceLocation *value) {
+  self->identifierToken = *value;
+}
+
+//  reads the data member SourceLocation QQmlJS::AST::Catch::rparenToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST5Catch11rparenToken(
+    QQmlJS::AST::Catch *self) {
+  return &self->rparenToken;
+}
+
+//  writes the data member SourceLocation QQmlJS::AST::Catch::rparenToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST5Catch11rparenToken(
+    QQmlJS::AST::Catch *self,
+    const QQmlJS::SourceLocation *value) {
+  self->rparenToken = *value;
+}

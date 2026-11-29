@@ -1201,3 +1201,37 @@ void ritual_own_ZN24AbstractItemModelHandler20handlePendingResolveEv(
     AbstractItemModelHandler *self) {
   self->AbstractItemModelHandler::handlePendingResolve();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool AbstractItemModelHandler::resolvePending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24AbstractItemModelHandler14resolvePending(
+    AbstractItemModelHandler *self) {
+  return self->resolvePending;
+}
+
+//  writes the data member bool AbstractItemModelHandler::resolvePending
+extern "C" Q_DECL_EXPORT
+void ritual_set_24AbstractItemModelHandler14resolvePending(
+    AbstractItemModelHandler *self,
+    bool value) {
+  self->resolvePending = value;
+}
+
+//  reads the data member bool AbstractItemModelHandler::m_fullReset
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24AbstractItemModelHandler11m_fullReset(
+    AbstractItemModelHandler *self) {
+  return self->m_fullReset;
+}
+
+//  writes the data member bool AbstractItemModelHandler::m_fullReset
+extern "C" Q_DECL_EXPORT
+void ritual_set_24AbstractItemModelHandler11m_fullReset(
+    AbstractItemModelHandler *self,
+    bool value) {
+  self->m_fullReset = value;
+}

@@ -23,6 +23,8 @@
     ],
     "ritual_drop_QSystemLocale__QSharedDataPointer_QLocalePrivate": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_13QSystemLocale4next": ["address", "address"],
+    "ritual_set_13QSystemLocale4next": ["nothing", "address", "address"]
   }
 }

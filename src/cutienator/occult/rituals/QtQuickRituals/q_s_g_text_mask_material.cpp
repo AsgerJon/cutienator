@@ -718,3 +718,116 @@ int ritual_own_ZNK19QSGTextMaskMaterial7compareEPK11QSGMaterial(
     const QSGMaterial *other) {
   return self->QSGTextMaskMaterial::compare(other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qrawfont.h>
+#include <QtCore/qsize.h>
+
+//  reads the data member QSGDefaultRenderContext * QSGTextMaskMaterial::m_rc
+extern "C" Q_DECL_EXPORT
+QSGDefaultRenderContext *ritual_get_19QSGTextMaskMaterial4m_rc(
+    QSGTextMaskMaterial *self) {
+  return self->m_rc;
+}
+
+//  writes the data member QSGDefaultRenderContext *
+//      QSGTextMaskMaterial::m_rc
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGTextMaskMaterial4m_rc(
+    QSGTextMaskMaterial *self,
+    QSGDefaultRenderContext *value) {
+  self->m_rc = value;
+}
+
+//  reads the data member QSGPlainTexture * QSGTextMaskMaterial::m_texture
+extern "C" Q_DECL_EXPORT
+QSGPlainTexture *ritual_get_19QSGTextMaskMaterial9m_texture(
+    QSGTextMaskMaterial *self) {
+  return self->m_texture;
+}
+
+//  writes the data member QSGPlainTexture * QSGTextMaskMaterial::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGTextMaskMaterial9m_texture(
+    QSGTextMaskMaterial *self,
+    QSGPlainTexture *value) {
+  self->m_texture = value;
+}
+
+//  reads the data member QRawFont QSGTextMaskMaterial::m_font
+extern "C" Q_DECL_EXPORT
+QRawFont *ritual_get_19QSGTextMaskMaterial6m_font(
+    QSGTextMaskMaterial *self) {
+  return &self->m_font;
+}
+
+//  writes the data member QRawFont QSGTextMaskMaterial::m_font
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGTextMaskMaterial6m_font(
+    QSGTextMaskMaterial *self,
+    const QRawFont *value) {
+  self->m_font = *value;
+}
+
+//  reads the data member QFontEngine *
+//      QSGTextMaskMaterial::m_retainedFontEngine
+extern "C" Q_DECL_EXPORT
+QFontEngine *ritual_get_19QSGTextMaskMaterial20m_retainedFontEngine(
+    QSGTextMaskMaterial *self) {
+  return self->m_retainedFontEngine;
+}
+
+//  writes the data member QFontEngine *
+//      QSGTextMaskMaterial::m_retainedFontEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGTextMaskMaterial20m_retainedFontEngine(
+    QSGTextMaskMaterial *self,
+    QFontEngine *value) {
+  self->m_retainedFontEngine = value;
+}
+
+//  reads the data member QRhi * QSGTextMaskMaterial::m_rhi
+extern "C" Q_DECL_EXPORT
+QRhi *ritual_get_19QSGTextMaskMaterial5m_rhi(QSGTextMaskMaterial *self) {
+  return self->m_rhi;
+}
+
+//  writes the data member QRhi * QSGTextMaskMaterial::m_rhi
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGTextMaskMaterial5m_rhi(
+    QSGTextMaskMaterial *self,
+    QRhi *value) {
+  self->m_rhi = value;
+}
+
+//  reads the data member QVector4D QSGTextMaskMaterial::m_color
+extern "C" Q_DECL_EXPORT
+QVector4D *ritual_get_19QSGTextMaskMaterial7m_color(
+    QSGTextMaskMaterial *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QVector4D QSGTextMaskMaterial::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGTextMaskMaterial7m_color(
+    QSGTextMaskMaterial *self,
+    const QVector4D *value) {
+  self->m_color = *value;
+}
+
+//  reads the data member QSize QSGTextMaskMaterial::m_size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_19QSGTextMaskMaterial6m_size(QSGTextMaskMaterial *self) {
+  return &self->m_size;
+}
+
+//  writes the data member QSize QSGTextMaskMaterial::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGTextMaskMaterial6m_size(
+    QSGTextMaskMaterial *self,
+    const QSize *value) {
+  self->m_size = *value;
+}

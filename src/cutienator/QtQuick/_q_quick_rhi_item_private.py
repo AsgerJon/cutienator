@@ -15,20 +15,16 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
-from . import QQuickItemPrivate
+from ..QtGui import QRhiTexture
+from . import QQuickItemPrivate, QQuickRhiItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
-
-  from . import QQuickRhiItem
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QQuickRhiItem = WAIT['QQuickRhiItem']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,9 +43,12 @@ class QQuickRhiItemPrivate(QQuickItemPrivate):
   -----------
 
   Every function of Qt's QQuickRhiItemPrivate that has a ritual and that
-  Python can call so far, 2 names in all: 'q_func', 'get'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  Python can call so far, 2 names in all: 'q_func', 'get'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickRhiItemPrivate that Python can read are attributes, 10 in all:
+  'node', 'itemTextureFormat', 'rhiTextureFormat', 'samples',
+  'autoRenderTarget', 'mirrorVertically', 'blend', 'fixedTextureWidth',
+  'fixedTextureHeight', 'effectiveTextureSize'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -123,6 +122,21 @@ class QQuickRhiItemPrivate(QQuickItemPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickRhiItemPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  node = Field()
+  itemTextureFormat = Field()
+  rhiTextureFormat = Field()
+  samples = Field()
+  autoRenderTarget = Field()
+  mirrorVertically = Field()
+  blend = Field()
+  fixedTextureWidth = Field()
+  fixedTextureHeight = Field()
+  effectiveTextureSize = Field()
 
   #  Virtual Variables
 
@@ -130,9 +144,253 @@ class QQuickRhiItemPrivate(QQuickItemPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @node.GET
+  def _getNode(self) -> Optional[QQuickRhiItemNode]:
+    """
+    Reads Qt's data member 'QQuickRhiItemNode * QQuickRhiItemPrivate::node'.
+    """
+    #  reads the data member QQuickRhiItemNode * QQuickRhiItemPrivate::node
+    address = self.uglySide.call('ritual_get_20QQuickRhiItemPrivate4node')
+    from . import QQuickRhiItemNode
+    return QQuickRhiItemNode._cuteAt(address)
+
+  @itemTextureFormat.GET
+  def _getItemTextureFormat(self) -> QQuickRhiItem.TextureFormat:
+    """
+    Reads Qt's data member 'QQuickRhiItem::TextureFormat
+    QQuickRhiItemPrivate::itemTextureFormat'.
+    """
+    #  reads the data member QQuickRhiItem::TextureFormat
+    #      QQuickRhiItemPrivate::itemTextureFormat
+    return QQuickRhiItem.TextureFormat(self.uglySide.call(
+        'ritual_get_20QQuickRhiItemPrivate17itemTextureFormat',
+    ))
+
+  @rhiTextureFormat.GET
+  def _getRhiTextureFormat(self) -> QRhiTexture.Format:
+    """
+    Reads Qt's data member 'QRhiTexture::Format
+    QQuickRhiItemPrivate::rhiTextureFormat'.
+    """
+    #  reads the data member QRhiTexture::Format
+    #      QQuickRhiItemPrivate::rhiTextureFormat
+    return QRhiTexture.Format(self.uglySide.call(
+        'ritual_get_20QQuickRhiItemPrivate16rhiTextureFormat',
+    ))
+
+  @samples.GET
+  def _getSamples(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickRhiItemPrivate::samples'.
+    """
+    #  reads the data member int QQuickRhiItemPrivate::samples
+    return self.uglySide.call('ritual_get_20QQuickRhiItemPrivate7samples')
+
+  @autoRenderTarget.GET
+  def _getAutoRenderTarget(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickRhiItemPrivate::autoRenderTarget'.
+    """
+    #  reads the data member bool QQuickRhiItemPrivate::autoRenderTarget
+    return self.uglySide.call(
+        'ritual_get_20QQuickRhiItemPrivate16autoRenderTarget',
+    )
+
+  @mirrorVertically.GET
+  def _getMirrorVertically(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickRhiItemPrivate::mirrorVertically'.
+    """
+    #  reads the data member bool QQuickRhiItemPrivate::mirrorVertically
+    return self.uglySide.call(
+        'ritual_get_20QQuickRhiItemPrivate16mirrorVertically',
+    )
+
+  @blend.GET
+  def _getBlend(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickRhiItemPrivate::blend'.
+    """
+    #  reads the data member bool QQuickRhiItemPrivate::blend
+    return self.uglySide.call('ritual_get_20QQuickRhiItemPrivate5blend')
+
+  @fixedTextureWidth.GET
+  def _getFixedTextureWidth(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickRhiItemPrivate::fixedTextureWidth'.
+    """
+    #  reads the data member int QQuickRhiItemPrivate::fixedTextureWidth
+    return self.uglySide.call(
+        'ritual_get_20QQuickRhiItemPrivate17fixedTextureWidth',
+    )
+
+  @fixedTextureHeight.GET
+  def _getFixedTextureHeight(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickRhiItemPrivate::fixedTextureHeight'.
+    """
+    #  reads the data member int QQuickRhiItemPrivate::fixedTextureHeight
+    return self.uglySide.call(
+        'ritual_get_20QQuickRhiItemPrivate18fixedTextureHeight',
+    )
+
+  @effectiveTextureSize.GET
+  def _getEffectiveTextureSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QQuickRhiItemPrivate::effectiveTextureSize'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickRhiItemPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSize QQuickRhiItemPrivate::effectiveTextureSize
+    address = self.uglySide.call(
+        'ritual_get_20QQuickRhiItemPrivate20effectiveTextureSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @node.SET
+  def _setNode(self, value: QQuickRhiItemNode) -> None:
+    """
+    Writes Qt's data member 'QQuickRhiItemNode * QQuickRhiItemPrivate::node'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickRhiItemNode
+    if not isinstance(value, (QQuickRhiItemNode, NoneType)):
+      raise TypeException('node', value, QQuickRhiItemNode, NoneType)
+    #  writes the data member QQuickRhiItemNode * QQuickRhiItemPrivate::node
+    self.uglySide.call(
+        'ritual_set_20QQuickRhiItemPrivate4node', self._addressOf(value),
+    )
+
+  @itemTextureFormat.SET
+  def _setItemTextureFormat(
+      self,
+      value: QQuickRhiItem.TextureFormat,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuickRhiItem::TextureFormat
+    QQuickRhiItemPrivate::itemTextureFormat'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickRhiItem.TextureFormat):
+      raise TypeException(
+          'itemTextureFormat', value, QQuickRhiItem.TextureFormat)
+    #  writes the data member QQuickRhiItem::TextureFormat
+    #      QQuickRhiItemPrivate::itemTextureFormat
+    self.uglySide.call(
+        'ritual_set_20QQuickRhiItemPrivate17itemTextureFormat', value.value,
+    )
+
+  @rhiTextureFormat.SET
+  def _setRhiTextureFormat(self, value: QRhiTexture.Format) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture::Format
+    QQuickRhiItemPrivate::rhiTextureFormat'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiTexture.Format):
+      raise TypeException('rhiTextureFormat', value, QRhiTexture.Format)
+    #  writes the data member QRhiTexture::Format
+    #      QQuickRhiItemPrivate::rhiTextureFormat
+    self.uglySide.call(
+        'ritual_set_20QQuickRhiItemPrivate16rhiTextureFormat', value.value,
+    )
+
+  @samples.SET
+  def _setSamples(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickRhiItemPrivate::samples'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('samples', value, int)
+    #  writes the data member int QQuickRhiItemPrivate::samples
+    self.uglySide.call('ritual_set_20QQuickRhiItemPrivate7samples', value)
+
+  @autoRenderTarget.SET
+  def _setAutoRenderTarget(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickRhiItemPrivate::autoRenderTarget'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('autoRenderTarget', value, bool)
+    #  writes the data member bool QQuickRhiItemPrivate::autoRenderTarget
+    self.uglySide.call(
+        'ritual_set_20QQuickRhiItemPrivate16autoRenderTarget', value,
+    )
+
+  @mirrorVertically.SET
+  def _setMirrorVertically(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickRhiItemPrivate::mirrorVertically'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('mirrorVertically', value, bool)
+    #  writes the data member bool QQuickRhiItemPrivate::mirrorVertically
+    self.uglySide.call(
+        'ritual_set_20QQuickRhiItemPrivate16mirrorVertically', value,
+    )
+
+  @blend.SET
+  def _setBlend(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickRhiItemPrivate::blend'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('blend', value, bool)
+    #  writes the data member bool QQuickRhiItemPrivate::blend
+    self.uglySide.call('ritual_set_20QQuickRhiItemPrivate5blend', value)
+
+  @fixedTextureWidth.SET
+  def _setFixedTextureWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickRhiItemPrivate::fixedTextureWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('fixedTextureWidth', value, int)
+    #  writes the data member int QQuickRhiItemPrivate::fixedTextureWidth
+    self.uglySide.call(
+        'ritual_set_20QQuickRhiItemPrivate17fixedTextureWidth', value,
+    )
+
+  @fixedTextureHeight.SET
+  def _setFixedTextureHeight(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickRhiItemPrivate::fixedTextureHeight'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('fixedTextureHeight', value, int)
+    #  writes the data member int QQuickRhiItemPrivate::fixedTextureHeight
+    self.uglySide.call(
+        'ritual_set_20QQuickRhiItemPrivate18fixedTextureHeight', value,
+    )
+
+  @effectiveTextureSize.SET
+  def _setEffectiveTextureSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize
+    QQuickRhiItemPrivate::effectiveTextureSize'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('effectiveTextureSize', value, QSize)
+    #  writes the data member QSize
+    #      QQuickRhiItemPrivate::effectiveTextureSize
+    self.uglySide.call(
+        'ritual_set_20QQuickRhiItemPrivate20effectiveTextureSize',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -145,6 +403,21 @@ class QQuickRhiItemPrivate(QQuickItemPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickRhiItemPrivate::QQuickRhiItemPrivate()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickrhiitemprivate.html#QQuickRhiItemPrivate
+    """
+    #  QQuickRhiItemPrivate::QQuickRhiItemPrivate()
+    self._noteCreation(QQuickRhiItemPrivate, lambda: Rituals.call(
+        'ritual_ZN20QQuickRhiItemPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -181,5 +454,4 @@ class QQuickRhiItemPrivate(QQuickItemPrivate):
     """
     #  QQuickRhiItem *QQuickRhiItemPrivate::q_func()
     address = self.uglySide.call('ritual_ZN20QQuickRhiItemPrivate6q_funcEv')
-    from . import QQuickRhiItem
     return QQuickRhiItem._cuteAt(address)

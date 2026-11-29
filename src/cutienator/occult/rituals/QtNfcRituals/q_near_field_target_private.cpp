@@ -1014,3 +1014,22 @@ void ritual_own_ZN23QNearFieldTargetPrivate21setResponseForRequestERKN16QNearFie
       *response,
       emitRequestCompleted);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QNearFieldTarget * QNearFieldTargetPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QNearFieldTarget *ritual_get_23QNearFieldTargetPrivate5q_ptr(
+    QNearFieldTargetPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QNearFieldTarget * QNearFieldTargetPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QNearFieldTargetPrivate5q_ptr(
+    QNearFieldTargetPrivate *self,
+    QNearFieldTarget *value) {
+  self->q_ptr = value;
+}

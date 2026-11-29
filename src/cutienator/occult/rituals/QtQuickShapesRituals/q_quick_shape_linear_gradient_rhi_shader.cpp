@@ -139,3 +139,62 @@ void ritual_ZN34QQuickShapeLinearGradientRhiShader18updateSampledImageERN17QSGMa
       newMaterial,
       oldMaterial);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick/QtQuick>
+#include <QtQuick/6.12.0/QtQuick/private/qsgtransform_p.h>
+#include <QtGui/qvectornd.h>
+
+//  reads the data member QSGTransform
+//      QQuickShapeLinearGradientRhiShader::m_fillTransform
+extern "C" Q_DECL_EXPORT
+QSGTransform *ritual_get_34QQuickShapeLinearGradientRhiShader15m_fillTransform(
+    QQuickShapeLinearGradientRhiShader *self) {
+  return &self->m_fillTransform;
+}
+
+//  writes the data member QSGTransform
+//      QQuickShapeLinearGradientRhiShader::m_fillTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuickShapeLinearGradientRhiShader15m_fillTransform(
+    QQuickShapeLinearGradientRhiShader *self,
+    const QSGTransform *value) {
+  self->m_fillTransform = *value;
+}
+
+//  reads the data member QVector2D
+//      QQuickShapeLinearGradientRhiShader::m_gradA
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_get_34QQuickShapeLinearGradientRhiShader7m_gradA(
+    QQuickShapeLinearGradientRhiShader *self) {
+  return &self->m_gradA;
+}
+
+//  writes the data member QVector2D
+//      QQuickShapeLinearGradientRhiShader::m_gradA
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuickShapeLinearGradientRhiShader7m_gradA(
+    QQuickShapeLinearGradientRhiShader *self,
+    const QVector2D *value) {
+  self->m_gradA = *value;
+}
+
+//  reads the data member QVector2D
+//      QQuickShapeLinearGradientRhiShader::m_gradB
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_get_34QQuickShapeLinearGradientRhiShader7m_gradB(
+    QQuickShapeLinearGradientRhiShader *self) {
+  return &self->m_gradB;
+}
+
+//  writes the data member QVector2D
+//      QQuickShapeLinearGradientRhiShader::m_gradB
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuickShapeLinearGradientRhiShader7m_gradB(
+    QQuickShapeLinearGradientRhiShader *self,
+    const QVector2D *value) {
+  self->m_gradB = *value;
+}

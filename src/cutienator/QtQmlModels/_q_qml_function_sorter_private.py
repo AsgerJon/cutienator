@@ -14,6 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..occult import Rituals
 from . import QQmlRoleSorterPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -35,8 +40,11 @@ class QQmlFunctionSorterPrivate(QQmlRoleSorterPrivate):
   -----------
 
   Every function of Qt's QQmlFunctionSorterPrivate that has a ritual and that
-  Python can call so far, 1 name in all: 'q_func'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 1 name in all: 'q_func'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlFunctionSorterPrivate that Python can read are attributes, 3 in all:
+  'm_method', 'm_lhsParameterData', 'm_rhsParameterData'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +83,14 @@ class QQmlFunctionSorterPrivate(QQmlRoleSorterPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlFunctionSorterPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_method = Field()
+  m_lhsParameterData = Field()
+  m_rhsParameterData = Field()
 
   #  Virtual Variables
 
@@ -82,9 +98,106 @@ class QQmlFunctionSorterPrivate(QQmlRoleSorterPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_method.GET
+  def _getM_method(self) -> QMetaMethod:
+    """
+    Reads Qt's data member 'QMetaMethod QQmlFunctionSorterPrivate::m_method'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlFunctionSorterPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QMetaMethod QQmlFunctionSorterPrivate::m_method
+    address = self.uglySide.call(
+        'ritual_get_25QQmlFunctionSorterPrivate8m_method',
+    )
+    from ..QtCore import QMetaMethod
+    return QMetaMethod._cuteInside(address, self)
+
+  @m_lhsParameterData.GET
+  def _getM_lhsParameterData(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant
+    QQmlFunctionSorterPrivate::m_lhsParameterData' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlFunctionSorterPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVariant
+    #      QQmlFunctionSorterPrivate::m_lhsParameterData
+    address = self.uglySide.call(
+        'ritual_get_25QQmlFunctionSorterPrivate18m_lhsParameterData',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @m_rhsParameterData.GET
+  def _getM_rhsParameterData(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant
+    QQmlFunctionSorterPrivate::m_rhsParameterData' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlFunctionSorterPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVariant
+    #      QQmlFunctionSorterPrivate::m_rhsParameterData
+    address = self.uglySide.call(
+        'ritual_get_25QQmlFunctionSorterPrivate18m_rhsParameterData',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_method.SET
+  def _setM_method(self, value: QMetaMethod) -> None:
+    """
+    Writes Qt's data member 'QMetaMethod
+    QQmlFunctionSorterPrivate::m_method'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QMetaMethod
+    if not isinstance(value, QMetaMethod):
+      raise TypeException('m_method', value, QMetaMethod)
+    #  writes the data member QMetaMethod QQmlFunctionSorterPrivate::m_method
+    self.uglySide.call(
+        'ritual_set_25QQmlFunctionSorterPrivate8m_method',
+        self._valueOf(value),
+    )
+
+  @m_lhsParameterData.SET
+  def _setM_lhsParameterData(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant
+    QQmlFunctionSorterPrivate::m_lhsParameterData'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_lhsParameterData', value, QVariant)
+    #  writes the data member QVariant
+    #      QQmlFunctionSorterPrivate::m_lhsParameterData
+    self.uglySide.call(
+        'ritual_set_25QQmlFunctionSorterPrivate18m_lhsParameterData',
+        self._valueOf(value),
+    )
+
+  @m_rhsParameterData.SET
+  def _setM_rhsParameterData(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant
+    QQmlFunctionSorterPrivate::m_rhsParameterData'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_rhsParameterData', value, QVariant)
+    #  writes the data member QVariant
+    #      QQmlFunctionSorterPrivate::m_rhsParameterData
+    self.uglySide.call(
+        'ritual_set_25QQmlFunctionSorterPrivate18m_rhsParameterData',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,6 +210,21 @@ class QQmlFunctionSorterPrivate(QQmlRoleSorterPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlFunctionSorterPrivate::QQmlFunctionSorterPrivate()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlfunctionsorterprivate.html
+    """
+    #  QQmlFunctionSorterPrivate::QQmlFunctionSorterPrivate()
+    self._noteCreation(QQmlFunctionSorterPrivate, lambda: Rituals.call(
+        'ritual_ZN25QQmlFunctionSorterPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

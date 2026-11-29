@@ -69,3 +69,43 @@ void ritual_own_ZN10Qt3DRender6Render10ShaderData16syncFromFrontEndEPKN8Qt3DCore
       frontEnd,
       firstTime);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qmatrix4x4.h>
+
+//  reads the data member Matrix4x4
+//      Qt3DRender::Render::ShaderData::m_worldMatrix
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_10Qt3DRender6Render10ShaderData13m_worldMatrix(
+    Qt3DRender::Render::ShaderData *self) {
+  return &self->m_worldMatrix;
+}
+
+//  writes the data member Matrix4x4
+//      Qt3DRender::Render::ShaderData::m_worldMatrix
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render10ShaderData13m_worldMatrix(
+    Qt3DRender::Render::ShaderData *self,
+    const QMatrix4x4 *value) {
+  self->m_worldMatrix = *value;
+}
+
+//  reads the data member NodeManagers *
+//      Qt3DRender::Render::ShaderData::m_managers
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::NodeManagers *ritual_get_10Qt3DRender6Render10ShaderData10m_managers(
+    Qt3DRender::Render::ShaderData *self) {
+  return self->m_managers;
+}
+
+//  writes the data member NodeManagers *
+//      Qt3DRender::Render::ShaderData::m_managers
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render10ShaderData10m_managers(
+    Qt3DRender::Render::ShaderData *self,
+    Qt3DRender::Render::NodeManagers *value) {
+  self->m_managers = value;
+}

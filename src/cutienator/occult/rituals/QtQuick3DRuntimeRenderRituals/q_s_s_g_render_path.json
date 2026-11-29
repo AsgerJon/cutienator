@@ -12,6 +12,15 @@
     "ritual_ZNK14QSSGRenderPath4pathEv": ["text", "address"],
     "ritual_ZeqRK14QSSGRenderPathS1_": ["bool", "address", "address"],
     "ritual_ZneRK14QSSGRenderPathS1_": ["bool", "address", "address"],
-    "ritual_ZN14QSSGRenderPathD1Ev": ["nothing", "address"]
+    "ritual_ZN14QSSGRenderPathD1Ev": ["nothing", "address"],
+    "ritual_ZN14QSSGRenderPathC1ERKS_": ["address", "address"],
+    "ritual_get_14QSSGRenderPath6m_path": ["text", "address"],
+    "ritual_set_14QSSGRenderPath6m_path": ["nothing", "address", "text"],
+    "ritual_get_14QSSGRenderPath13m_lightmapKey": ["text", "address"],
+    "ritual_set_14QSSGRenderPath13m_lightmapKey": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_14QSSGRenderPath5m_key": ["size_t", "address"],
+    "ritual_set_14QSSGRenderPath5m_key": ["nothing", "address", "size_t"]
   }
 }

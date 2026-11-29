@@ -769,3 +769,166 @@ bool ritual_take_QLottieRasterRenderer(
     void *call) {
   return static_cast<CuteQLottieRasterRenderer *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qpainterpath.h>
+#include <QtGui/qtransform.h>
+
+//  reads the data member QPainter * QLottieRasterRenderer::m_painter
+extern "C" Q_DECL_EXPORT
+QPainter *ritual_get_21QLottieRasterRenderer9m_painter(
+    QLottieRasterRenderer *self) {
+  return self->m_painter;
+}
+
+//  writes the data member QPainter * QLottieRasterRenderer::m_painter
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QLottieRasterRenderer9m_painter(
+    QLottieRasterRenderer *self,
+    QPainter *value) {
+  self->m_painter = value;
+}
+
+//  reads the data member QPainterPath QLottieRasterRenderer::m_renderPath
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_21QLottieRasterRenderer12m_renderPath(
+    QLottieRasterRenderer *self) {
+  return &self->m_renderPath;
+}
+
+//  writes the data member QPainterPath QLottieRasterRenderer::m_renderPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QLottieRasterRenderer12m_renderPath(
+    QLottieRasterRenderer *self,
+    const QPainterPath *value) {
+  self->m_renderPath = *value;
+}
+
+//  reads the data member QPainterPath QLottieRasterRenderer::m_unitedPath
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_21QLottieRasterRenderer12m_unitedPath(
+    QLottieRasterRenderer *self) {
+  return &self->m_unitedPath;
+}
+
+//  writes the data member QPainterPath QLottieRasterRenderer::m_unitedPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QLottieRasterRenderer12m_unitedPath(
+    QLottieRasterRenderer *self,
+    const QPainterPath *value) {
+  self->m_unitedPath = *value;
+}
+
+//  reads the data member const QLottieFillEffect *
+//      QLottieRasterRenderer::m_fillEffect
+extern "C" Q_DECL_EXPORT
+const QLottieFillEffect *ritual_get_21QLottieRasterRenderer12m_fillEffect(
+    QLottieRasterRenderer *self) {
+  return self->m_fillEffect;
+}
+
+//  writes the data member const QLottieFillEffect *
+//      QLottieRasterRenderer::m_fillEffect
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QLottieRasterRenderer12m_fillEffect(
+    QLottieRasterRenderer *self,
+    const QLottieFillEffect *value) {
+  self->m_fillEffect = value;
+}
+
+//  reads the data member const QLottieRepeaterTransform *
+//      QLottieRasterRenderer::m_repeaterTransform
+extern "C" Q_DECL_EXPORT
+const QLottieRepeaterTransform *ritual_get_21QLottieRasterRenderer19m_repeaterTransform(
+    QLottieRasterRenderer *self) {
+  return self->m_repeaterTransform;
+}
+
+//  writes the data member const QLottieRepeaterTransform *
+//      QLottieRasterRenderer::m_repeaterTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QLottieRasterRenderer19m_repeaterTransform(
+    QLottieRasterRenderer *self,
+    const QLottieRepeaterTransform *value) {
+  self->m_repeaterTransform = value;
+}
+
+//  reads the data member int QLottieRasterRenderer::m_repeatCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QLottieRasterRenderer13m_repeatCount(
+    QLottieRasterRenderer *self) {
+  return self->m_repeatCount;
+}
+
+//  writes the data member int QLottieRasterRenderer::m_repeatCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QLottieRasterRenderer13m_repeatCount(
+    QLottieRasterRenderer *self,
+    int value) {
+  self->m_repeatCount = value;
+}
+
+//  reads the data member qreal QLottieRasterRenderer::m_repeatOffset
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QLottieRasterRenderer14m_repeatOffset(
+    QLottieRasterRenderer *self) {
+  return self->m_repeatOffset;
+}
+
+//  writes the data member qreal QLottieRasterRenderer::m_repeatOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QLottieRasterRenderer14m_repeatOffset(
+    QLottieRasterRenderer *self,
+    qreal value) {
+  self->m_repeatOffset = value;
+}
+
+//  reads the data member bool QLottieRasterRenderer::m_buildingClipRegion
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QLottieRasterRenderer20m_buildingClipRegion(
+    QLottieRasterRenderer *self) {
+  return self->m_buildingClipRegion;
+}
+
+//  writes the data member bool QLottieRasterRenderer::m_buildingClipRegion
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QLottieRasterRenderer20m_buildingClipRegion(
+    QLottieRasterRenderer *self,
+    bool value) {
+  self->m_buildingClipRegion = value;
+}
+
+//  reads the data member QPainterPath QLottieRasterRenderer::m_clipPath
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_21QLottieRasterRenderer10m_clipPath(
+    QLottieRasterRenderer *self) {
+  return &self->m_clipPath;
+}
+
+//  writes the data member QPainterPath QLottieRasterRenderer::m_clipPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QLottieRasterRenderer10m_clipPath(
+    QLottieRasterRenderer *self,
+    const QPainterPath *value) {
+  self->m_clipPath = *value;
+}
+
+//  reads the data member QTransform
+//      QLottieRasterRenderer::m_inverseFillTransform
+extern "C" Q_DECL_EXPORT
+QTransform *ritual_get_21QLottieRasterRenderer22m_inverseFillTransform(
+    QLottieRasterRenderer *self) {
+  return &self->m_inverseFillTransform;
+}
+
+//  writes the data member QTransform
+//      QLottieRasterRenderer::m_inverseFillTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QLottieRasterRenderer22m_inverseFillTransform(
+    QLottieRasterRenderer *self,
+    const QTransform *value) {
+  self->m_inverseFillTransform = *value;
+}

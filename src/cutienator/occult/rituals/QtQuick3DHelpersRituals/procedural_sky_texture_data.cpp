@@ -745,3 +745,253 @@ bool ritual_take_ProceduralSkyTextureData(
     void *call) {
   return static_cast<CuteProceduralSkyTextureData *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QColor ProceduralSkyTextureData::m_skyTopColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_24ProceduralSkyTextureData13m_skyTopColor(
+    ProceduralSkyTextureData *self) {
+  return &self->m_skyTopColor;
+}
+
+//  writes the data member QColor ProceduralSkyTextureData::m_skyTopColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_24ProceduralSkyTextureData13m_skyTopColor(
+    ProceduralSkyTextureData *self,
+    const QColor *value) {
+  self->m_skyTopColor = *value;
+}
+
+//  reads the data member QColor ProceduralSkyTextureData::m_skyHorizonColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_24ProceduralSkyTextureData17m_skyHorizonColor(
+    ProceduralSkyTextureData *self) {
+  return &self->m_skyHorizonColor;
+}
+
+//  writes the data member QColor ProceduralSkyTextureData::m_skyHorizonColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_24ProceduralSkyTextureData17m_skyHorizonColor(
+    ProceduralSkyTextureData *self,
+    const QColor *value) {
+  self->m_skyHorizonColor = *value;
+}
+
+//  reads the data member float ProceduralSkyTextureData::m_skyCurve
+extern "C" Q_DECL_EXPORT
+float ritual_get_24ProceduralSkyTextureData10m_skyCurve(
+    ProceduralSkyTextureData *self) {
+  return self->m_skyCurve;
+}
+
+//  writes the data member float ProceduralSkyTextureData::m_skyCurve
+extern "C" Q_DECL_EXPORT
+void ritual_set_24ProceduralSkyTextureData10m_skyCurve(
+    ProceduralSkyTextureData *self,
+    float value) {
+  self->m_skyCurve = value;
+}
+
+//  reads the data member float ProceduralSkyTextureData::m_skyEnergy
+extern "C" Q_DECL_EXPORT
+float ritual_get_24ProceduralSkyTextureData11m_skyEnergy(
+    ProceduralSkyTextureData *self) {
+  return self->m_skyEnergy;
+}
+
+//  writes the data member float ProceduralSkyTextureData::m_skyEnergy
+extern "C" Q_DECL_EXPORT
+void ritual_set_24ProceduralSkyTextureData11m_skyEnergy(
+    ProceduralSkyTextureData *self,
+    float value) {
+  self->m_skyEnergy = value;
+}
+
+//  reads the data member QColor
+//      ProceduralSkyTextureData::m_groundBottomColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_24ProceduralSkyTextureData19m_groundBottomColor(
+    ProceduralSkyTextureData *self) {
+  return &self->m_groundBottomColor;
+}
+
+//  writes the data member QColor
+//      ProceduralSkyTextureData::m_groundBottomColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_24ProceduralSkyTextureData19m_groundBottomColor(
+    ProceduralSkyTextureData *self,
+    const QColor *value) {
+  self->m_groundBottomColor = *value;
+}
+
+//  reads the data member QColor
+//      ProceduralSkyTextureData::m_groundHorizonColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_24ProceduralSkyTextureData20m_groundHorizonColor(
+    ProceduralSkyTextureData *self) {
+  return &self->m_groundHorizonColor;
+}
+
+//  writes the data member QColor
+//      ProceduralSkyTextureData::m_groundHorizonColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_24ProceduralSkyTextureData20m_groundHorizonColor(
+    ProceduralSkyTextureData *self,
+    const QColor *value) {
+  self->m_groundHorizonColor = *value;
+}
+
+//  reads the data member float ProceduralSkyTextureData::m_groundCurve
+extern "C" Q_DECL_EXPORT
+float ritual_get_24ProceduralSkyTextureData13m_groundCurve(
+    ProceduralSkyTextureData *self) {
+  return self->m_groundCurve;
+}
+
+//  writes the data member float ProceduralSkyTextureData::m_groundCurve
+extern "C" Q_DECL_EXPORT
+void ritual_set_24ProceduralSkyTextureData13m_groundCurve(
+    ProceduralSkyTextureData *self,
+    float value) {
+  self->m_groundCurve = value;
+}
+
+//  reads the data member float ProceduralSkyTextureData::m_groundEnergy
+extern "C" Q_DECL_EXPORT
+float ritual_get_24ProceduralSkyTextureData14m_groundEnergy(
+    ProceduralSkyTextureData *self) {
+  return self->m_groundEnergy;
+}
+
+//  writes the data member float ProceduralSkyTextureData::m_groundEnergy
+extern "C" Q_DECL_EXPORT
+void ritual_set_24ProceduralSkyTextureData14m_groundEnergy(
+    ProceduralSkyTextureData *self,
+    float value) {
+  self->m_groundEnergy = value;
+}
+
+//  reads the data member QColor ProceduralSkyTextureData::m_sunColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_24ProceduralSkyTextureData10m_sunColor(
+    ProceduralSkyTextureData *self) {
+  return &self->m_sunColor;
+}
+
+//  writes the data member QColor ProceduralSkyTextureData::m_sunColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_24ProceduralSkyTextureData10m_sunColor(
+    ProceduralSkyTextureData *self,
+    const QColor *value) {
+  self->m_sunColor = *value;
+}
+
+//  reads the data member float ProceduralSkyTextureData::m_sunLatitude
+extern "C" Q_DECL_EXPORT
+float ritual_get_24ProceduralSkyTextureData13m_sunLatitude(
+    ProceduralSkyTextureData *self) {
+  return self->m_sunLatitude;
+}
+
+//  writes the data member float ProceduralSkyTextureData::m_sunLatitude
+extern "C" Q_DECL_EXPORT
+void ritual_set_24ProceduralSkyTextureData13m_sunLatitude(
+    ProceduralSkyTextureData *self,
+    float value) {
+  self->m_sunLatitude = value;
+}
+
+//  reads the data member float ProceduralSkyTextureData::m_sunLongitude
+extern "C" Q_DECL_EXPORT
+float ritual_get_24ProceduralSkyTextureData14m_sunLongitude(
+    ProceduralSkyTextureData *self) {
+  return self->m_sunLongitude;
+}
+
+//  writes the data member float ProceduralSkyTextureData::m_sunLongitude
+extern "C" Q_DECL_EXPORT
+void ritual_set_24ProceduralSkyTextureData14m_sunLongitude(
+    ProceduralSkyTextureData *self,
+    float value) {
+  self->m_sunLongitude = value;
+}
+
+//  reads the data member float ProceduralSkyTextureData::m_sunAngleMin
+extern "C" Q_DECL_EXPORT
+float ritual_get_24ProceduralSkyTextureData13m_sunAngleMin(
+    ProceduralSkyTextureData *self) {
+  return self->m_sunAngleMin;
+}
+
+//  writes the data member float ProceduralSkyTextureData::m_sunAngleMin
+extern "C" Q_DECL_EXPORT
+void ritual_set_24ProceduralSkyTextureData13m_sunAngleMin(
+    ProceduralSkyTextureData *self,
+    float value) {
+  self->m_sunAngleMin = value;
+}
+
+//  reads the data member float ProceduralSkyTextureData::m_sunAngleMax
+extern "C" Q_DECL_EXPORT
+float ritual_get_24ProceduralSkyTextureData13m_sunAngleMax(
+    ProceduralSkyTextureData *self) {
+  return self->m_sunAngleMax;
+}
+
+//  writes the data member float ProceduralSkyTextureData::m_sunAngleMax
+extern "C" Q_DECL_EXPORT
+void ritual_set_24ProceduralSkyTextureData13m_sunAngleMax(
+    ProceduralSkyTextureData *self,
+    float value) {
+  self->m_sunAngleMax = value;
+}
+
+//  reads the data member float ProceduralSkyTextureData::m_sunCurve
+extern "C" Q_DECL_EXPORT
+float ritual_get_24ProceduralSkyTextureData10m_sunCurve(
+    ProceduralSkyTextureData *self) {
+  return self->m_sunCurve;
+}
+
+//  writes the data member float ProceduralSkyTextureData::m_sunCurve
+extern "C" Q_DECL_EXPORT
+void ritual_set_24ProceduralSkyTextureData10m_sunCurve(
+    ProceduralSkyTextureData *self,
+    float value) {
+  self->m_sunCurve = value;
+}
+
+//  reads the data member float ProceduralSkyTextureData::m_sunEnergy
+extern "C" Q_DECL_EXPORT
+float ritual_get_24ProceduralSkyTextureData11m_sunEnergy(
+    ProceduralSkyTextureData *self) {
+  return self->m_sunEnergy;
+}
+
+//  writes the data member float ProceduralSkyTextureData::m_sunEnergy
+extern "C" Q_DECL_EXPORT
+void ritual_set_24ProceduralSkyTextureData11m_sunEnergy(
+    ProceduralSkyTextureData *self,
+    float value) {
+  self->m_sunEnergy = value;
+}
+
+//  reads the data member SkyTextureQuality
+//      ProceduralSkyTextureData::m_textureQuality
+extern "C" Q_DECL_EXPORT
+ProceduralSkyTextureData::SkyTextureQuality ritual_get_24ProceduralSkyTextureData16m_textureQuality(
+    ProceduralSkyTextureData *self) {
+  return self->m_textureQuality;
+}
+
+//  writes the data member SkyTextureQuality
+//      ProceduralSkyTextureData::m_textureQuality
+extern "C" Q_DECL_EXPORT
+void ritual_set_24ProceduralSkyTextureData16m_textureQuality(
+    ProceduralSkyTextureData *self,
+    ProceduralSkyTextureData::SkyTextureQuality value) {
+  self->m_textureQuality = value;
+}

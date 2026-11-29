@@ -58,6 +58,13 @@ class PropertyCall(CuteMixin, metaclass=MetaCute):
   - Qt's 'bool QSSGSceneDesc::PropertyCall::get(const QQuick3DObject &a0,
     const void **a1) const': takes a type Python has no way to hand over yet.
 
+  What has no ritual
+  ------------------
+
+  1 of the 5 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -70,8 +77,8 @@ class PropertyCall(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSSGSceneDesc::PropertyCall.
   - Each name of Qt's QSSGSceneDesc::PropertyCall that has no cute function
-    yet, 'get', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    yet, '__init__', 'get', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -131,6 +138,19 @@ class PropertyCall(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QSSGSceneDesc::PropertyCall::PropertyCall()': the class is
+    abstract, so C++ cannot make one, and the C++ class of ours does not fill
+    in every function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QSSGSceneDesc.PropertyCall.__init__' has no cute function yet. "
+        "Qt's 'QSSGSceneDesc::PropertyCall::PropertyCall()': the class is "
+        "abstract, so C++ cannot make one, and the C++ class of ours does "
+        "not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

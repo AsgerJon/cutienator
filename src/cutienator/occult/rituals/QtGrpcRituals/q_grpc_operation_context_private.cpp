@@ -39,3 +39,69 @@ QGrpcOperationContextPrivate *ritual_ZN28QGrpcOperationContextPrivateC1EON6QtGrp
       std::move(*serializer_),
       operationId_);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGrpc/qtgrpcnamespace.h>
+#include <QtCore/qmetatype.h>
+
+//  reads the data member QtGrpc::RpcDescriptor
+//      QGrpcOperationContextPrivate::descriptor
+extern "C" Q_DECL_EXPORT
+QtGrpc::RpcDescriptor *ritual_get_28QGrpcOperationContextPrivate10descriptor(
+    QGrpcOperationContextPrivate *self) {
+  return &self->descriptor;
+}
+
+//  writes the data member QtGrpc::RpcDescriptor
+//      QGrpcOperationContextPrivate::descriptor
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QGrpcOperationContextPrivate10descriptor(
+    QGrpcOperationContextPrivate *self,
+    const QtGrpc::RpcDescriptor *value) {
+  self->descriptor = *value;
+}
+
+//  reads the data member QGrpcCallOptions
+//      QGrpcOperationContextPrivate::options
+extern "C" Q_DECL_EXPORT
+QGrpcCallOptions *ritual_get_28QGrpcOperationContextPrivate7options(
+    QGrpcOperationContextPrivate *self) {
+  return &self->options;
+}
+
+//  writes the data member QGrpcCallOptions
+//      QGrpcOperationContextPrivate::options
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QGrpcOperationContextPrivate7options(
+    QGrpcOperationContextPrivate *self,
+    const QGrpcCallOptions *value) {
+  self->options = *value;
+}
+
+//  reads the data member QMetaType
+//      QGrpcOperationContextPrivate::responseMetaType
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_get_28QGrpcOperationContextPrivate16responseMetaType(
+    QGrpcOperationContextPrivate *self) {
+  return &self->responseMetaType;
+}
+
+//  writes the data member QMetaType
+//      QGrpcOperationContextPrivate::responseMetaType
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QGrpcOperationContextPrivate16responseMetaType(
+    QGrpcOperationContextPrivate *self,
+    const QMetaType *value) {
+  self->responseMetaType = *value;
+}
+
+//  reads the data member const quint64
+//      QGrpcOperationContextPrivate::operationId
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_28QGrpcOperationContextPrivate11operationId(
+    QGrpcOperationContextPrivate *self) {
+  return self->operationId;
+}

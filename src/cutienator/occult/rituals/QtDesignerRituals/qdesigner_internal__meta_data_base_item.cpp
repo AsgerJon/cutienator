@@ -240,3 +240,109 @@ void ritual_own_ZN18qdesigner_internal16MetaDataBaseItem10setEnabledEb(
     bool b) {
   self->qdesigner_internal::MetaDataBaseItem::setEnabled(b);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QObject *
+//      qdesigner_internal::MetaDataBaseItem::m_object
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_18qdesigner_internal16MetaDataBaseItem8m_object(
+    qdesigner_internal::MetaDataBaseItem *self) {
+  return self->m_object;
+}
+
+//  writes the data member QObject *
+//      qdesigner_internal::MetaDataBaseItem::m_object
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal16MetaDataBaseItem8m_object(
+    qdesigner_internal::MetaDataBaseItem *self,
+    QObject *value) {
+  self->m_object = value;
+}
+
+//  reads the data member QWidgetList
+//      qdesigner_internal::MetaDataBaseItem::m_tabOrder
+extern "C" Q_DECL_EXPORT
+QList<QWidget *> *ritual_get_18qdesigner_internal16MetaDataBaseItem10m_tabOrder(
+    qdesigner_internal::MetaDataBaseItem *self) {
+  return &self->m_tabOrder;
+}
+
+//  writes the data member QWidgetList
+//      qdesigner_internal::MetaDataBaseItem::m_tabOrder
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal16MetaDataBaseItem10m_tabOrder(
+    qdesigner_internal::MetaDataBaseItem *self,
+    const QList<QWidget *> *value) {
+  self->m_tabOrder = *value;
+}
+
+//  reads the data member bool
+//      qdesigner_internal::MetaDataBaseItem::m_enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18qdesigner_internal16MetaDataBaseItem9m_enabled(
+    qdesigner_internal::MetaDataBaseItem *self) {
+  return self->m_enabled;
+}
+
+//  writes the data member bool
+//      qdesigner_internal::MetaDataBaseItem::m_enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal16MetaDataBaseItem9m_enabled(
+    qdesigner_internal::MetaDataBaseItem *self,
+    bool value) {
+  self->m_enabled = value;
+}
+
+//  reads the data member QString
+//      qdesigner_internal::MetaDataBaseItem::m_customClassName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal16MetaDataBaseItem17m_customClassName(
+    qdesigner_internal::MetaDataBaseItem *self) {
+  return new QString(self->m_customClassName);
+}
+
+//  writes the data member QString
+//      qdesigner_internal::MetaDataBaseItem::m_customClassName
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal16MetaDataBaseItem17m_customClassName(
+    qdesigner_internal::MetaDataBaseItem *self,
+    const QString *value) {
+  self->m_customClassName = *value;
+}
+
+//  reads the data member QStringList
+//      qdesigner_internal::MetaDataBaseItem::m_fakeSlots
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_18qdesigner_internal16MetaDataBaseItem11m_fakeSlots(
+    qdesigner_internal::MetaDataBaseItem *self) {
+  return &self->m_fakeSlots;
+}
+
+//  writes the data member QStringList
+//      qdesigner_internal::MetaDataBaseItem::m_fakeSlots
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal16MetaDataBaseItem11m_fakeSlots(
+    qdesigner_internal::MetaDataBaseItem *self,
+    const QList<QString> *value) {
+  self->m_fakeSlots = *value;
+}
+
+//  reads the data member QStringList
+//      qdesigner_internal::MetaDataBaseItem::m_fakeSignals
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_18qdesigner_internal16MetaDataBaseItem13m_fakeSignals(
+    qdesigner_internal::MetaDataBaseItem *self) {
+  return &self->m_fakeSignals;
+}
+
+//  writes the data member QStringList
+//      qdesigner_internal::MetaDataBaseItem::m_fakeSignals
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal16MetaDataBaseItem13m_fakeSignals(
+    qdesigner_internal::MetaDataBaseItem *self,
+    const QList<QString> *value) {
+  self->m_fakeSignals = *value;
+}

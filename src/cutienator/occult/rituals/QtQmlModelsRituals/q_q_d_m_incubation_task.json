@@ -16,6 +16,21 @@
     ],
     "ritual_own_ZN18QQDMIncubationTask15setInitialStateEP7QObject": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_18QQDMIncubationTask10incubating": ["address", "address"],
+    "ritual_set_18QQDMIncubationTask10incubating": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQDMIncubationTask3vdm": ["address", "address"],
+    "ritual_set_18QQDMIncubationTask3vdm": ["nothing", "address", "address"],
+    "ritual_list_make_QQDMIncubationTask_ptr": ["address"],
+    "ritual_list_add_QQDMIncubationTask_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQDMIncubationTask_ptr": ["long long", "address"],
+    "ritual_list_at_QQDMIncubationTask_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQDMIncubationTask_ptr": ["nothing", "address"]
   }
 }

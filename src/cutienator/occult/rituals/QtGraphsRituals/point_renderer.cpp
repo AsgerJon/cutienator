@@ -1672,3 +1672,225 @@ bool ritual_take_PointRenderer(
 }
 
 #endif  // (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_area) || QT_CONFIG(graphs_2d_line) || QT_CONFIG(graphs_2d_scatter) || QT_CONFIG(graphs_2d_spline))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_area) || QT_CONFIG(graphs_2d_line) || QT_CONFIG(graphs_2d_scatter) || QT_CONFIG(graphs_2d_spline))
+#include <QtCore/qlist.h>
+
+#if QT_CONFIG(graphs_2d_high_performance_backend)
+//  reads the data member PaintSnapshot PointRenderer::m_pointPaintSnapshot
+extern "C" Q_DECL_EXPORT
+QList<PointRenderer::PointPaintData> *ritual_get_13PointRenderer20m_pointPaintSnapshot(
+    PointRenderer *self) {
+  return &self->m_pointPaintSnapshot;
+}
+#endif  // QT_CONFIG(graphs_2d_high_performance_backend)
+
+#if QT_CONFIG(graphs_2d_high_performance_backend)
+//  writes the data member PaintSnapshot PointRenderer::m_pointPaintSnapshot
+extern "C" Q_DECL_EXPORT
+void ritual_set_13PointRenderer20m_pointPaintSnapshot(
+    PointRenderer *self,
+    const QList<PointRenderer::PointPaintData> *value) {
+  self->m_pointPaintSnapshot = *value;
+}
+#endif  // QT_CONFIG(graphs_2d_high_performance_backend)
+
+//  reads the data member QQmlComponent * PointRenderer::m_tempMarker
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_13PointRenderer12m_tempMarker(
+    PointRenderer *self) {
+  return self->m_tempMarker;
+}
+
+//  writes the data member QQmlComponent * PointRenderer::m_tempMarker
+extern "C" Q_DECL_EXPORT
+void ritual_set_13PointRenderer12m_tempMarker(
+    PointRenderer *self,
+    QQmlComponent *value) {
+  self->m_tempMarker = value;
+}
+
+//  reads the data member QGraphsView * PointRenderer::m_graph
+extern "C" Q_DECL_EXPORT
+QGraphsView *ritual_get_13PointRenderer7m_graph(PointRenderer *self) {
+  return self->m_graph;
+}
+
+//  writes the data member QGraphsView * PointRenderer::m_graph
+extern "C" Q_DECL_EXPORT
+void ritual_set_13PointRenderer7m_graph(
+    PointRenderer *self,
+    QGraphsView *value) {
+  self->m_graph = value;
+}
+
+//  reads the data member qsizetype PointRenderer::m_currentShapePathIndex
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_13PointRenderer23m_currentShapePathIndex(
+    PointRenderer *self) {
+  return self->m_currentShapePathIndex;
+}
+
+//  writes the data member qsizetype PointRenderer::m_currentShapePathIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_13PointRenderer23m_currentShapePathIndex(
+    PointRenderer *self,
+    qsizetype value) {
+  self->m_currentShapePathIndex = value;
+}
+
+//  reads the data member QPoint PointRenderer::m_previousDelta
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_13PointRenderer15m_previousDelta(PointRenderer *self) {
+  return &self->m_previousDelta;
+}
+
+//  writes the data member QPoint PointRenderer::m_previousDelta
+extern "C" Q_DECL_EXPORT
+void ritual_set_13PointRenderer15m_previousDelta(
+    PointRenderer *self,
+    const QPoint *value) {
+  self->m_previousDelta = *value;
+}
+
+//  reads the data member PointGroup * PointRenderer::m_pressedGroup
+extern "C" Q_DECL_EXPORT
+PointRenderer::PointGroup *ritual_get_13PointRenderer14m_pressedGroup(
+    PointRenderer *self) {
+  return self->m_pressedGroup;
+}
+
+//  writes the data member PointGroup * PointRenderer::m_pressedGroup
+extern "C" Q_DECL_EXPORT
+void ritual_set_13PointRenderer14m_pressedGroup(
+    PointRenderer *self,
+    PointRenderer::PointGroup *value) {
+  self->m_pressedGroup = value;
+}
+
+//  reads the data member qsizetype PointRenderer::m_pressedPointIndex
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_13PointRenderer19m_pressedPointIndex(
+    PointRenderer *self) {
+  return self->m_pressedPointIndex;
+}
+
+//  writes the data member qsizetype PointRenderer::m_pressedPointIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_13PointRenderer19m_pressedPointIndex(
+    PointRenderer *self,
+    qsizetype value) {
+  self->m_pressedPointIndex = value;
+}
+
+//  reads the data member qreal PointRenderer::m_maxVertical
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_13PointRenderer13m_maxVertical(PointRenderer *self) {
+  return self->m_maxVertical;
+}
+
+//  writes the data member qreal PointRenderer::m_maxVertical
+extern "C" Q_DECL_EXPORT
+void ritual_set_13PointRenderer13m_maxVertical(
+    PointRenderer *self,
+    qreal value) {
+  self->m_maxVertical = value;
+}
+
+//  reads the data member qreal PointRenderer::m_maxHorizontal
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_13PointRenderer15m_maxHorizontal(PointRenderer *self) {
+  return self->m_maxHorizontal;
+}
+
+//  writes the data member qreal PointRenderer::m_maxHorizontal
+extern "C" Q_DECL_EXPORT
+void ritual_set_13PointRenderer15m_maxHorizontal(
+    PointRenderer *self,
+    qreal value) {
+  self->m_maxHorizontal = value;
+}
+
+//  reads the data member qreal PointRenderer::m_verticalOffset
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_13PointRenderer16m_verticalOffset(PointRenderer *self) {
+  return self->m_verticalOffset;
+}
+
+//  writes the data member qreal PointRenderer::m_verticalOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_13PointRenderer16m_verticalOffset(
+    PointRenderer *self,
+    qreal value) {
+  self->m_verticalOffset = value;
+}
+
+//  reads the data member qreal PointRenderer::m_horizontalOffset
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_13PointRenderer18m_horizontalOffset(PointRenderer *self) {
+  return self->m_horizontalOffset;
+}
+
+//  writes the data member qreal PointRenderer::m_horizontalOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_13PointRenderer18m_horizontalOffset(
+    PointRenderer *self,
+    qreal value) {
+  self->m_horizontalOffset = value;
+}
+
+//  reads the data member qreal PointRenderer::m_areaWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_13PointRenderer11m_areaWidth(PointRenderer *self) {
+  return self->m_areaWidth;
+}
+
+//  writes the data member qreal PointRenderer::m_areaWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_13PointRenderer11m_areaWidth(
+    PointRenderer *self,
+    qreal value) {
+  self->m_areaWidth = value;
+}
+
+//  reads the data member qreal PointRenderer::m_areaHeight
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_13PointRenderer12m_areaHeight(PointRenderer *self) {
+  return self->m_areaHeight;
+}
+
+//  writes the data member qreal PointRenderer::m_areaHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_13PointRenderer12m_areaHeight(
+    PointRenderer *self,
+    qreal value) {
+  self->m_areaHeight = value;
+}
+
+//  reads the data member QQuickTapHandler * PointRenderer::m_tapHandler
+extern "C" Q_DECL_EXPORT
+QQuickTapHandler *ritual_get_13PointRenderer12m_tapHandler(
+    PointRenderer *self) {
+  return self->m_tapHandler;
+}
+
+//  writes the data member QQuickTapHandler * PointRenderer::m_tapHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_13PointRenderer12m_tapHandler(
+    PointRenderer *self,
+    QQuickTapHandler *value) {
+  self->m_tapHandler = value;
+}
+
+//  a PointRenderer::SeriesStyle a ritual of PointRenderer gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_PointRenderer__PointRenderer_SeriesStyle(
+    PointRenderer::SeriesStyle *self) {
+  delete self;
+}
+
+#endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_area) || QT_CONFIG(graphs_2d_line) || QT_CONFIG(graphs_2d_scatter) || QT_CONFIG(graphs_2d_spline))

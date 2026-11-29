@@ -17,6 +17,7 @@
     "ritual_ZN18QDBusIntrospectionD1Ev": ["nothing", "address"],
     "ritual_drop_QDBusIntrospection__QDBusIntrospection_Interfaces": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN18QDBusIntrospectionC1ERKS_": ["address", "address"]
   }
 }

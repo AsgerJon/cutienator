@@ -335,3 +335,79 @@ bool ritual_take_QIdentityProxyModelPrivate(
 }
 
 #endif  // QT_CONFIG(identityproxymodel) && QT_CONFIG(proxymodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(identityproxymodel) && QT_CONFIG(proxymodel)
+
+//  reads the data member QList<QPersistentModelIndex>
+//      QIdentityProxyModelPrivate::layoutChangePersistentIndexes
+extern "C" Q_DECL_EXPORT
+QList<QPersistentModelIndex> *ritual_get_26QIdentityProxyModelPrivate29layoutChangePersistentIndexes(
+    QIdentityProxyModelPrivate *self) {
+  return &self->layoutChangePersistentIndexes;
+}
+
+//  writes the data member QList<QPersistentModelIndex>
+//      QIdentityProxyModelPrivate::layoutChangePersistentIndexes
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QIdentityProxyModelPrivate29layoutChangePersistentIndexes(
+    QIdentityProxyModelPrivate *self,
+    const QList<QPersistentModelIndex> *value) {
+  self->layoutChangePersistentIndexes = *value;
+}
+
+//  reads the data member QModelIndexList
+//      QIdentityProxyModelPrivate::proxyIndexes
+extern "C" Q_DECL_EXPORT
+QList<QModelIndex> *ritual_get_26QIdentityProxyModelPrivate12proxyIndexes(
+    QIdentityProxyModelPrivate *self) {
+  return &self->proxyIndexes;
+}
+
+//  writes the data member QModelIndexList
+//      QIdentityProxyModelPrivate::proxyIndexes
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QIdentityProxyModelPrivate12proxyIndexes(
+    QIdentityProxyModelPrivate *self,
+    const QList<QModelIndex> *value) {
+  self->proxyIndexes = *value;
+}
+
+//  reads the data member bool
+//      QIdentityProxyModelPrivate::m_handleLayoutChanges
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QIdentityProxyModelPrivate21m_handleLayoutChanges(
+    QIdentityProxyModelPrivate *self) {
+  return self->m_handleLayoutChanges;
+}
+
+//  writes the data member bool
+//      QIdentityProxyModelPrivate::m_handleLayoutChanges
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QIdentityProxyModelPrivate21m_handleLayoutChanges(
+    QIdentityProxyModelPrivate *self,
+    bool value) {
+  self->m_handleLayoutChanges = value;
+}
+
+//  reads the data member bool
+//      QIdentityProxyModelPrivate::m_handleDataChanges
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QIdentityProxyModelPrivate19m_handleDataChanges(
+    QIdentityProxyModelPrivate *self) {
+  return self->m_handleDataChanges;
+}
+
+//  writes the data member bool
+//      QIdentityProxyModelPrivate::m_handleDataChanges
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QIdentityProxyModelPrivate19m_handleDataChanges(
+    QIdentityProxyModelPrivate *self,
+    bool value) {
+  self->m_handleDataChanges = value;
+}
+
+#endif  // QT_CONFIG(identityproxymodel) && QT_CONFIG(proxymodel)

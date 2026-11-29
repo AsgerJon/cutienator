@@ -158,3 +158,45 @@ void ritual_list_drop_QOpcUaUserTokenPolicy(
     QList<QOpcUaUserTokenPolicy> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QList<QOpcUaUserTokenPolicy::TokenType>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QOpcUaUserTokenPolicy::TokenType> *ritual_list_make_QOpcUaUserTokenPolicy__TokenType() {
+  return new QList<QOpcUaUserTokenPolicy::TokenType>();
+}
+
+//  void QList<QOpcUaUserTokenPolicy::TokenType>::append(const
+//      QOpcUaUserTokenPolicy::TokenType &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QOpcUaUserTokenPolicy__TokenType(
+    QList<QOpcUaUserTokenPolicy::TokenType> *self,
+    QOpcUaUserTokenPolicy::TokenType element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QOpcUaUserTokenPolicy::TokenType>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QOpcUaUserTokenPolicy__TokenType(
+    const QList<QOpcUaUserTokenPolicy::TokenType> *self) {
+  return self->size();
+}
+
+//  const QOpcUaUserTokenPolicy::TokenType
+//      &QList<QOpcUaUserTokenPolicy::TokenType>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QOpcUaUserTokenPolicy::TokenType ritual_list_at_QOpcUaUserTokenPolicy__TokenType(
+    const QList<QOpcUaUserTokenPolicy::TokenType> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QOpcUaUserTokenPolicy::TokenType>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QOpcUaUserTokenPolicy__TokenType(
+    QList<QOpcUaUserTokenPolicy::TokenType> *self) {
+  delete self;
+}

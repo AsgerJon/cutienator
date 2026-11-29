@@ -86,6 +86,118 @@
     "ritual_ZNK3QV48Compiler7Codegen9Reference9stackSlotEv": [
       "address", "address"
     ],
-    "ritual_ZN3QV48Compiler7Codegen9ReferenceD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV48Compiler7Codegen9ReferenceD1Ev": ["nothing", "address"],
+    "ritual_get_3QV48Compiler7Codegen9Reference4name": ["text", "address"],
+    "ritual_set_3QV48Compiler7Codegen9Reference4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_3QV48Compiler7Codegen9Reference7codegen": [
+      "address", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen9Reference7codegen": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Codegen9Reference11isArgOrEval": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen9Reference11isArgOrEval": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV48Compiler7Codegen9Reference10isReadonly": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen9Reference10isReadonly": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV48Compiler7Codegen9Reference18isReferenceToConst": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen9Reference18isReferenceToConst": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV48Compiler7Codegen9Reference16requiresTDZCheck": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen9Reference16requiresTDZCheck": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV48Compiler7Codegen9Reference25subscriptRequiresTDZCheck": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen9Reference25subscriptRequiresTDZCheck": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV48Compiler7Codegen9Reference26stackSlotIsLocalOrArgument": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen9Reference26stackSlotIsLocalOrArgument": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV48Compiler7Codegen9Reference10isVolatile": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen9Reference10isVolatile": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV48Compiler7Codegen9Reference6global": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen9Reference6global": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV48Compiler7Codegen9Reference9qmlGlobal": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen9Reference9qmlGlobal": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV48Compiler7Codegen9Reference20throwsReferenceError": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen9Reference20throwsReferenceError": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV48Compiler7Codegen9Reference22subscriptLoadedForCall": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen9Reference22subscriptLoadedForCall": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV48Compiler7Codegen9Reference10isOptional": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen9Reference10isOptional": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV48Compiler7Codegen9Reference20hasSavedCallBaseSlot": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen9Reference20hasSavedCallBaseSlot": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV48Compiler7Codegen9Reference14sourceLocation": [
+      "address", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen9Reference14sourceLocation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Codegen9Reference25optionalChainJumpsToPatch": [
+      "address", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen9Reference25optionalChainJumpsToPatch": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Codegen9Reference17savedCallBaseSlot": [
+      "int", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen9Reference17savedCallBaseSlot": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV48Compiler7Codegen9Reference26savedCallPropertyNameIndex": [
+      "int", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen9Reference26savedCallPropertyNameIndex": [
+      "nothing", "address", "int"
+    ]
   }
 }

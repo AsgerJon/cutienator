@@ -445,3 +445,131 @@ bool ritual_take_QFramePrivate(
     void *call) {
   return static_cast<CuteQFramePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qrect.h>
+
+//  reads the data member QRect QFramePrivate::frect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_13QFramePrivate5frect(QFramePrivate *self) {
+  return &self->frect;
+}
+
+//  writes the data member QRect QFramePrivate::frect
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QFramePrivate5frect(
+    QFramePrivate *self,
+    const QRect *value) {
+  self->frect = *value;
+}
+
+//  reads the data member int QFramePrivate::frameStyle
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QFramePrivate10frameStyle(QFramePrivate *self) {
+  return self->frameStyle;
+}
+
+//  writes the data member int QFramePrivate::frameStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QFramePrivate10frameStyle(QFramePrivate *self, int value) {
+  self->frameStyle = value;
+}
+
+//  reads the data member short QFramePrivate::lineWidth
+extern "C" Q_DECL_EXPORT
+short ritual_get_13QFramePrivate9lineWidth(QFramePrivate *self) {
+  return self->lineWidth;
+}
+
+//  writes the data member short QFramePrivate::lineWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QFramePrivate9lineWidth(QFramePrivate *self, short value) {
+  self->lineWidth = value;
+}
+
+//  reads the data member short QFramePrivate::midLineWidth
+extern "C" Q_DECL_EXPORT
+short ritual_get_13QFramePrivate12midLineWidth(QFramePrivate *self) {
+  return self->midLineWidth;
+}
+
+//  writes the data member short QFramePrivate::midLineWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QFramePrivate12midLineWidth(
+    QFramePrivate *self,
+    short value) {
+  self->midLineWidth = value;
+}
+
+//  reads the data member short QFramePrivate::frameWidth
+extern "C" Q_DECL_EXPORT
+short ritual_get_13QFramePrivate10frameWidth(QFramePrivate *self) {
+  return self->frameWidth;
+}
+
+//  writes the data member short QFramePrivate::frameWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QFramePrivate10frameWidth(
+    QFramePrivate *self,
+    short value) {
+  self->frameWidth = value;
+}
+
+//  reads the data member short QFramePrivate::leftFrameWidth
+extern "C" Q_DECL_EXPORT
+short ritual_get_13QFramePrivate14leftFrameWidth(QFramePrivate *self) {
+  return self->leftFrameWidth;
+}
+
+//  writes the data member short QFramePrivate::leftFrameWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QFramePrivate14leftFrameWidth(
+    QFramePrivate *self,
+    short value) {
+  self->leftFrameWidth = value;
+}
+
+//  reads the data member short QFramePrivate::rightFrameWidth
+extern "C" Q_DECL_EXPORT
+short ritual_get_13QFramePrivate15rightFrameWidth(QFramePrivate *self) {
+  return self->rightFrameWidth;
+}
+
+//  writes the data member short QFramePrivate::rightFrameWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QFramePrivate15rightFrameWidth(
+    QFramePrivate *self,
+    short value) {
+  self->rightFrameWidth = value;
+}
+
+//  reads the data member short QFramePrivate::topFrameWidth
+extern "C" Q_DECL_EXPORT
+short ritual_get_13QFramePrivate13topFrameWidth(QFramePrivate *self) {
+  return self->topFrameWidth;
+}
+
+//  writes the data member short QFramePrivate::topFrameWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QFramePrivate13topFrameWidth(
+    QFramePrivate *self,
+    short value) {
+  self->topFrameWidth = value;
+}
+
+//  reads the data member short QFramePrivate::bottomFrameWidth
+extern "C" Q_DECL_EXPORT
+short ritual_get_13QFramePrivate16bottomFrameWidth(QFramePrivate *self) {
+  return self->bottomFrameWidth;
+}
+
+//  writes the data member short QFramePrivate::bottomFrameWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QFramePrivate16bottomFrameWidth(
+    QFramePrivate *self,
+    short value) {
+  self->bottomFrameWidth = value;
+}

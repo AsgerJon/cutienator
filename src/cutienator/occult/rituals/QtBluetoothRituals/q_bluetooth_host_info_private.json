@@ -6,6 +6,17 @@
   ],
   "sigils": {
     "ritual_ZN25QBluetoothHostInfoPrivateC1Ev": ["address"],
-    "ritual_ZN25QBluetoothHostInfoPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN25QBluetoothHostInfoPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN25QBluetoothHostInfoPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_25QBluetoothHostInfoPrivate9m_address": [
+      "address", "address"
+    ],
+    "ritual_set_25QBluetoothHostInfoPrivate9m_address": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QBluetoothHostInfoPrivate6m_name": ["text", "address"],
+    "ritual_set_25QBluetoothHostInfoPrivate6m_name": [
+      "nothing", "address", "text"
+    ]
   }
 }

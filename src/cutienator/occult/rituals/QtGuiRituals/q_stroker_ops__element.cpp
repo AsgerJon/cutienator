@@ -40,3 +40,65 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QStrokerOps7ElementD1Ev(QStrokerOps::Element *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QStrokerOps::Element::Element()
+extern "C" Q_DECL_EXPORT
+QStrokerOps::Element *ritual_ZN11QStrokerOps7ElementC1Ev() {
+  return new QStrokerOps::Element();
+}
+
+//  QStrokerOps::Element::Element(const QStrokerOps::Element &other)
+extern "C" Q_DECL_EXPORT
+QStrokerOps::Element *ritual_ZN11QStrokerOps7ElementC1ERKS0_(
+    const QStrokerOps::Element *other) {
+  return new QStrokerOps::Element(*other);
+}
+
+//  reads the data member QPainterPath::ElementType
+//      QStrokerOps::Element::type
+extern "C" Q_DECL_EXPORT
+QPainterPath::ElementType ritual_get_11QStrokerOps7Element4type(
+    QStrokerOps::Element *self) {
+  return self->type;
+}
+
+//  writes the data member QPainterPath::ElementType
+//      QStrokerOps::Element::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QStrokerOps7Element4type(
+    QStrokerOps::Element *self,
+    QPainterPath::ElementType value) {
+  self->type = value;
+}
+
+//  reads the data member qfixed QStrokerOps::Element::x
+extern "C" Q_DECL_EXPORT
+qfixed ritual_get_11QStrokerOps7Element1x(QStrokerOps::Element *self) {
+  return self->x;
+}
+
+//  writes the data member qfixed QStrokerOps::Element::x
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QStrokerOps7Element1x(
+    QStrokerOps::Element *self,
+    qfixed value) {
+  self->x = value;
+}
+
+//  reads the data member qfixed QStrokerOps::Element::y
+extern "C" Q_DECL_EXPORT
+qfixed ritual_get_11QStrokerOps7Element1y(QStrokerOps::Element *self) {
+  return self->y;
+}
+
+//  writes the data member qfixed QStrokerOps::Element::y
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QStrokerOps7Element1y(
+    QStrokerOps::Element *self,
+    qfixed value) {
+  self->y = value;
+}

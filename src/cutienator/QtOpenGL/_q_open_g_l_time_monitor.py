@@ -13,7 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -37,10 +37,10 @@ class QOpenGLTimeMonitor(QObject):
   -----------
 
   Every function of Qt's QOpenGLTimeMonitor that has a ritual and that Python
-  can call so far, 10 names in all: 'metaObject', 'tr', 'setSampleCount',
-  'sampleCount', 'create', 'destroy', 'isCreated', 'recordSample',
-  'isResultAvailable', 'reset'. It can be made from Python, in 1 way; see
-  '__init__'.
+  can call so far, 11 names in all: 'metaObject', 'tr', 'setSampleCount',
+  'sampleCount', 'create', 'destroy', 'isCreated', 'objectIds',
+  'recordSample', 'isResultAvailable', 'reset'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,8 +51,6 @@ class QOpenGLTimeMonitor(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QOpenGLTimeMonitor::~QOpenGLTimeMonitor()': the destructor: Python
     never removes a C++ QOpenGLTimeMonitor.
-  - Qt's 'QList<GLuint> QOpenGLTimeMonitor::objectIds() const': gives a type
-    Python has no way to take yet.
   - Qt's 'QList<GLuint64> QOpenGLTimeMonitor::waitForSamples() const': gives
     a type Python has no way to take yet.
   - Qt's 'QList<GLuint64> QOpenGLTimeMonitor::waitForIntervals() const':
@@ -82,8 +80,8 @@ class QOpenGLTimeMonitor(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QOpenGLTimeMonitor that has no cute function yet,
-    'objectIds', 'waitForIntervals', 'waitForSamples', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'waitForIntervals', 'waitForSamples', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -198,6 +196,24 @@ class QOpenGLTimeMonitor(QObject):
     """
     #  bool QOpenGLTimeMonitor::isCreated() const
     return self.uglySide.call('ritual_ZNK18QOpenGLTimeMonitor9isCreatedEv')
+
+  def objectIds(self) -> QList['quint32']:
+    """
+    Calls Qt's 'QList<GLuint> QOpenGLTimeMonitor::objectIds() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopengltimemonitor.html#objectIds
+
+    Returns
+    -------
+
+    QList['quint32']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<GLuint> QOpenGLTimeMonitor::objectIds() const
+    address = self.uglySide.call(
+        'ritual_ZNK18QOpenGLTimeMonitor9objectIdsEv',
+    )
+    return QList['quint32']._cuteOwning(address)
 
   def isResultAvailable(self) -> bool:
     """
@@ -329,17 +345,6 @@ class QOpenGLTimeMonitor(QObject):
     """
     #  void QOpenGLTimeMonitor::reset()
     self.uglySide.call('ritual_ZN18QOpenGLTimeMonitor5resetEv')
-
-  @staticmethod
-  def objectIds(*__, **_) -> Never:
-    """
-    Qt's 'QList<GLuint> QOpenGLTimeMonitor::objectIds() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLTimeMonitor.objectIds' has no cute function yet. Qt's "
-        "'QList<GLuint> QOpenGLTimeMonitor::objectIds() const': gives a "
-        "type Python has no way to take yet.")
 
   @staticmethod
   def waitForIntervals(*__, **_) -> Never:

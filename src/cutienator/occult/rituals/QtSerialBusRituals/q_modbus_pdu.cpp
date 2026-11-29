@@ -142,3 +142,35 @@ void ritual_own_ZN10QModbusPdu15setFunctionCodeENS_12FunctionCodeE(
     QModbusPdu::FunctionCode code) {
   self->QModbusPdu::setFunctionCode(code);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member FunctionCode QModbusPdu::m_code
+extern "C" Q_DECL_EXPORT
+QModbusPdu::FunctionCode ritual_get_10QModbusPdu6m_code(QModbusPdu *self) {
+  return self->m_code;
+}
+
+//  writes the data member FunctionCode QModbusPdu::m_code
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QModbusPdu6m_code(
+    QModbusPdu *self,
+    QModbusPdu::FunctionCode value) {
+  self->m_code = value;
+}
+
+//  reads the data member QByteArray QModbusPdu::m_data
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_10QModbusPdu6m_data(QModbusPdu *self) {
+  return &self->m_data;
+}
+
+//  writes the data member QByteArray QModbusPdu::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QModbusPdu6m_data(
+    QModbusPdu *self,
+    const QByteArray *value) {
+  self->m_data = *value;
+}

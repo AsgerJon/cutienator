@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -24,6 +26,10 @@ from . import Qt3DExtras
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QConeGeometryPrivate(Qt3DCore.QGeometryPrivate):
@@ -40,7 +46,13 @@ class QConeGeometryPrivate(Qt3DCore.QGeometryPrivate):
 
   Every function of Qt's Qt3DExtras::QConeGeometryPrivate that has a ritual
   and that Python can call so far, 1 name in all: 'q_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DExtras::QConeGeometryPrivate that Python can read are attributes, 14 in
+  all: 'm_hasTopEndcap', 'm_hasBottomEndcap', 'm_rings', 'm_slices',
+  'm_topRadius', 'm_bottomRadius', 'm_length', 'm_positionAttribute',
+  'm_normalAttribute', 'm_texCoordAttribute', 'm_indexAttribute',
+  'm_positionBuffer', 'm_vertexBuffer', 'm_indexBuffer'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,6 +106,25 @@ class QConeGeometryPrivate(Qt3DCore.QGeometryPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DExtras::QConeGeometryPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_hasTopEndcap = Field()
+  m_hasBottomEndcap = Field()
+  m_rings = Field()
+  m_slices = Field()
+  m_topRadius = Field()
+  m_bottomRadius = Field()
+  m_length = Field()
+  m_positionAttribute = Field()
+  m_normalAttribute = Field()
+  m_texCoordAttribute = Field()
+  m_indexAttribute = Field()
+  m_positionBuffer = Field()
+  m_vertexBuffer = Field()
+  m_indexBuffer = Field()
 
   #  Virtual Variables
 
@@ -101,9 +132,401 @@ class QConeGeometryPrivate(Qt3DCore.QGeometryPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_hasTopEndcap.GET
+  def _getM_hasTopEndcap(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DExtras::QConeGeometryPrivate::m_hasTopEndcap'.
+    """
+    #  reads the data member bool
+    #      Qt3DExtras::QConeGeometryPrivate::m_hasTopEndcap
+    return self.uglySide.call(
+        'ritual_get_10Qt3DExtras20QConeGeometryPrivate14m_hasTopEndcap',
+    )
+
+  @m_hasBottomEndcap.GET
+  def _getM_hasBottomEndcap(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DExtras::QConeGeometryPrivate::m_hasBottomEndcap'.
+    """
+    #  reads the data member bool
+    #      Qt3DExtras::QConeGeometryPrivate::m_hasBottomEndcap
+    return self.uglySide.call(
+        'ritual_get_10Qt3DExtras20QConeGeometryPrivate17m_hasBottomEndcap',
+    )
+
+  @m_rings.GET
+  def _getM_rings(self) -> int:
+    """
+    Reads Qt's data member 'int Qt3DExtras::QConeGeometryPrivate::m_rings'.
+    """
+    #  reads the data member int Qt3DExtras::QConeGeometryPrivate::m_rings
+    return self.uglySide.call(
+        'ritual_get_10Qt3DExtras20QConeGeometryPrivate7m_rings',
+    )
+
+  @m_slices.GET
+  def _getM_slices(self) -> int:
+    """
+    Reads Qt's data member 'int Qt3DExtras::QConeGeometryPrivate::m_slices'.
+    """
+    #  reads the data member int Qt3DExtras::QConeGeometryPrivate::m_slices
+    return self.uglySide.call(
+        'ritual_get_10Qt3DExtras20QConeGeometryPrivate8m_slices',
+    )
+
+  @m_topRadius.GET
+  def _getM_topRadius(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DExtras::QConeGeometryPrivate::m_topRadius'.
+    """
+    #  reads the data member float
+    #      Qt3DExtras::QConeGeometryPrivate::m_topRadius
+    return self.uglySide.call(
+        'ritual_get_10Qt3DExtras20QConeGeometryPrivate11m_topRadius',
+    )
+
+  @m_bottomRadius.GET
+  def _getM_bottomRadius(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DExtras::QConeGeometryPrivate::m_bottomRadius'.
+    """
+    #  reads the data member float
+    #      Qt3DExtras::QConeGeometryPrivate::m_bottomRadius
+    return self.uglySide.call(
+        'ritual_get_10Qt3DExtras20QConeGeometryPrivate14m_bottomRadius',
+    )
+
+  @m_length.GET
+  def _getM_length(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DExtras::QConeGeometryPrivate::m_length'.
+    """
+    #  reads the data member float Qt3DExtras::QConeGeometryPrivate::m_length
+    return self.uglySide.call(
+        'ritual_get_10Qt3DExtras20QConeGeometryPrivate8m_length',
+    )
+
+  @m_positionAttribute.GET
+  def _getM_positionAttribute(self) -> Optional[Qt3DCore.QAttribute]:
+    """
+    Reads Qt's data member 'Qt3DCore::QAttribute *
+    Qt3DExtras::QConeGeometryPrivate::m_positionAttribute'.
+    """
+    #  reads the data member Qt3DCore::QAttribute *
+    #      Qt3DExtras::QConeGeometryPrivate::m_positionAttribute
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras20QConeGeometryPrivate19m_positionAttribute',
+    )
+    return Qt3DCore.QAttribute._cuteAt(address)
+
+  @m_normalAttribute.GET
+  def _getM_normalAttribute(self) -> Optional[Qt3DCore.QAttribute]:
+    """
+    Reads Qt's data member 'Qt3DCore::QAttribute *
+    Qt3DExtras::QConeGeometryPrivate::m_normalAttribute'.
+    """
+    #  reads the data member Qt3DCore::QAttribute *
+    #      Qt3DExtras::QConeGeometryPrivate::m_normalAttribute
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras20QConeGeometryPrivate17m_normalAttribute',
+    )
+    return Qt3DCore.QAttribute._cuteAt(address)
+
+  @m_texCoordAttribute.GET
+  def _getM_texCoordAttribute(self) -> Optional[Qt3DCore.QAttribute]:
+    """
+    Reads Qt's data member 'Qt3DCore::QAttribute *
+    Qt3DExtras::QConeGeometryPrivate::m_texCoordAttribute'.
+    """
+    #  reads the data member Qt3DCore::QAttribute *
+    #      Qt3DExtras::QConeGeometryPrivate::m_texCoordAttribute
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras20QConeGeometryPrivate19m_texCoordAttribute',
+    )
+    return Qt3DCore.QAttribute._cuteAt(address)
+
+  @m_indexAttribute.GET
+  def _getM_indexAttribute(self) -> Optional[Qt3DCore.QAttribute]:
+    """
+    Reads Qt's data member 'Qt3DCore::QAttribute *
+    Qt3DExtras::QConeGeometryPrivate::m_indexAttribute'.
+    """
+    #  reads the data member Qt3DCore::QAttribute *
+    #      Qt3DExtras::QConeGeometryPrivate::m_indexAttribute
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras20QConeGeometryPrivate16m_indexAttribute',
+    )
+    return Qt3DCore.QAttribute._cuteAt(address)
+
+  @m_positionBuffer.GET
+  def _getM_positionBuffer(self) -> Optional[Qt3DCore.QBuffer]:
+    """
+    Reads Qt's data member 'Qt3DCore::QBuffer *
+    Qt3DExtras::QConeGeometryPrivate::m_positionBuffer'.
+    """
+    #  reads the data member Qt3DCore::QBuffer *
+    #      Qt3DExtras::QConeGeometryPrivate::m_positionBuffer
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras20QConeGeometryPrivate16m_positionBuffer',
+    )
+    return Qt3DCore.QBuffer._cuteAt(address)
+
+  @m_vertexBuffer.GET
+  def _getM_vertexBuffer(self) -> Optional[Qt3DCore.QBuffer]:
+    """
+    Reads Qt's data member 'Qt3DCore::QBuffer *
+    Qt3DExtras::QConeGeometryPrivate::m_vertexBuffer'.
+    """
+    #  reads the data member Qt3DCore::QBuffer *
+    #      Qt3DExtras::QConeGeometryPrivate::m_vertexBuffer
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras20QConeGeometryPrivate14m_vertexBuffer',
+    )
+    return Qt3DCore.QBuffer._cuteAt(address)
+
+  @m_indexBuffer.GET
+  def _getM_indexBuffer(self) -> Optional[Qt3DCore.QBuffer]:
+    """
+    Reads Qt's data member 'Qt3DCore::QBuffer *
+    Qt3DExtras::QConeGeometryPrivate::m_indexBuffer'.
+    """
+    #  reads the data member Qt3DCore::QBuffer *
+    #      Qt3DExtras::QConeGeometryPrivate::m_indexBuffer
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras20QConeGeometryPrivate13m_indexBuffer',
+    )
+    return Qt3DCore.QBuffer._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_hasTopEndcap.SET
+  def _setM_hasTopEndcap(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DExtras::QConeGeometryPrivate::m_hasTopEndcap'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasTopEndcap', value, bool)
+    #  writes the data member bool
+    #      Qt3DExtras::QConeGeometryPrivate::m_hasTopEndcap
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras20QConeGeometryPrivate14m_hasTopEndcap',
+        value,
+    )
+
+  @m_hasBottomEndcap.SET
+  def _setM_hasBottomEndcap(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DExtras::QConeGeometryPrivate::m_hasBottomEndcap'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasBottomEndcap', value, bool)
+    #  writes the data member bool
+    #      Qt3DExtras::QConeGeometryPrivate::m_hasBottomEndcap
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras20QConeGeometryPrivate17m_hasBottomEndcap',
+        value,
+    )
+
+  @m_rings.SET
+  def _setM_rings(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int Qt3DExtras::QConeGeometryPrivate::m_rings'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_rings', value, int)
+    #  writes the data member int Qt3DExtras::QConeGeometryPrivate::m_rings
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras20QConeGeometryPrivate7m_rings', value,
+    )
+
+  @m_slices.SET
+  def _setM_slices(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int Qt3DExtras::QConeGeometryPrivate::m_slices'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_slices', value, int)
+    #  writes the data member int Qt3DExtras::QConeGeometryPrivate::m_slices
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras20QConeGeometryPrivate8m_slices', value,
+    )
+
+  @m_topRadius.SET
+  def _setM_topRadius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DExtras::QConeGeometryPrivate::m_topRadius'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_topRadius', value, int, float)
+    #  writes the data member float
+    #      Qt3DExtras::QConeGeometryPrivate::m_topRadius
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras20QConeGeometryPrivate11m_topRadius', value,
+    )
+
+  @m_bottomRadius.SET
+  def _setM_bottomRadius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DExtras::QConeGeometryPrivate::m_bottomRadius'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_bottomRadius', value, int, float)
+    #  writes the data member float
+    #      Qt3DExtras::QConeGeometryPrivate::m_bottomRadius
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras20QConeGeometryPrivate14m_bottomRadius',
+        value,
+    )
+
+  @m_length.SET
+  def _setM_length(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DExtras::QConeGeometryPrivate::m_length'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_length', value, int, float)
+    #  writes the data member float
+    #      Qt3DExtras::QConeGeometryPrivate::m_length
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras20QConeGeometryPrivate8m_length', value,
+    )
+
+  @m_positionAttribute.SET
+  def _setM_positionAttribute(self, value: Qt3DCore.QAttribute) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QAttribute *
+    Qt3DExtras::QConeGeometryPrivate::m_positionAttribute'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QAttribute, NoneType)):
+      raise TypeException(
+          'm_positionAttribute', value, Qt3DCore.QAttribute, NoneType)
+    #  writes the data member Qt3DCore::QAttribute *
+    #      Qt3DExtras::QConeGeometryPrivate::m_positionAttribute
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras20QConeGeometryPrivate19m_positionAttribute',
+        self._addressOf(value),
+    )
+
+  @m_normalAttribute.SET
+  def _setM_normalAttribute(self, value: Qt3DCore.QAttribute) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QAttribute *
+    Qt3DExtras::QConeGeometryPrivate::m_normalAttribute'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QAttribute, NoneType)):
+      raise TypeException(
+          'm_normalAttribute', value, Qt3DCore.QAttribute, NoneType)
+    #  writes the data member Qt3DCore::QAttribute *
+    #      Qt3DExtras::QConeGeometryPrivate::m_normalAttribute
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras20QConeGeometryPrivate17m_normalAttribute',
+        self._addressOf(value),
+    )
+
+  @m_texCoordAttribute.SET
+  def _setM_texCoordAttribute(self, value: Qt3DCore.QAttribute) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QAttribute *
+    Qt3DExtras::QConeGeometryPrivate::m_texCoordAttribute'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QAttribute, NoneType)):
+      raise TypeException(
+          'm_texCoordAttribute', value, Qt3DCore.QAttribute, NoneType)
+    #  writes the data member Qt3DCore::QAttribute *
+    #      Qt3DExtras::QConeGeometryPrivate::m_texCoordAttribute
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras20QConeGeometryPrivate19m_texCoordAttribute',
+        self._addressOf(value),
+    )
+
+  @m_indexAttribute.SET
+  def _setM_indexAttribute(self, value: Qt3DCore.QAttribute) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QAttribute *
+    Qt3DExtras::QConeGeometryPrivate::m_indexAttribute'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QAttribute, NoneType)):
+      raise TypeException(
+          'm_indexAttribute', value, Qt3DCore.QAttribute, NoneType)
+    #  writes the data member Qt3DCore::QAttribute *
+    #      Qt3DExtras::QConeGeometryPrivate::m_indexAttribute
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras20QConeGeometryPrivate16m_indexAttribute',
+        self._addressOf(value),
+    )
+
+  @m_positionBuffer.SET
+  def _setM_positionBuffer(self, value: Qt3DCore.QBuffer) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QBuffer *
+    Qt3DExtras::QConeGeometryPrivate::m_positionBuffer'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QBuffer, NoneType)):
+      raise TypeException(
+          'm_positionBuffer', value, Qt3DCore.QBuffer, NoneType)
+    #  writes the data member Qt3DCore::QBuffer *
+    #      Qt3DExtras::QConeGeometryPrivate::m_positionBuffer
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras20QConeGeometryPrivate16m_positionBuffer',
+        self._addressOf(value),
+    )
+
+  @m_vertexBuffer.SET
+  def _setM_vertexBuffer(self, value: Qt3DCore.QBuffer) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QBuffer *
+    Qt3DExtras::QConeGeometryPrivate::m_vertexBuffer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QBuffer, NoneType)):
+      raise TypeException(
+          'm_vertexBuffer', value, Qt3DCore.QBuffer, NoneType)
+    #  writes the data member Qt3DCore::QBuffer *
+    #      Qt3DExtras::QConeGeometryPrivate::m_vertexBuffer
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras20QConeGeometryPrivate14m_vertexBuffer',
+        self._addressOf(value),
+    )
+
+  @m_indexBuffer.SET
+  def _setM_indexBuffer(self, value: Qt3DCore.QBuffer) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QBuffer *
+    Qt3DExtras::QConeGeometryPrivate::m_indexBuffer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QBuffer, NoneType)):
+      raise TypeException('m_indexBuffer', value, Qt3DCore.QBuffer, NoneType)
+    #  writes the data member Qt3DCore::QBuffer *
+    #      Qt3DExtras::QConeGeometryPrivate::m_indexBuffer
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras20QConeGeometryPrivate13m_indexBuffer',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

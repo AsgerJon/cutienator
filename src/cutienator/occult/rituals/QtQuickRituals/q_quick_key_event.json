@@ -40,6 +40,28 @@
     ],
     "ritual_ZNK14QQuickKeyEvent7matchesEN12QKeySequence11StandardKeyE": [
       "bool", "address", "int"
+    ],
+    "ritual_get_14QQuickKeyEvent6m_text": ["text", "address"],
+    "ritual_set_14QQuickKeyEvent6m_text": ["nothing", "address", "text"],
+    "ritual_get_14QQuickKeyEvent16m_nativeScanCode": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_14QQuickKeyEvent16m_nativeScanCode": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QQuickKeyEvent6m_type": ["int", "address"],
+    "ritual_set_14QQuickKeyEvent6m_type": ["nothing", "address", "int"],
+    "ritual_get_14QQuickKeyEvent5m_key": ["int", "address"],
+    "ritual_set_14QQuickKeyEvent5m_key": ["nothing", "address", "int"],
+    "ritual_get_14QQuickKeyEvent11m_modifiers": ["int", "address"],
+    "ritual_set_14QQuickKeyEvent11m_modifiers": ["nothing", "address", "int"],
+    "ritual_get_14QQuickKeyEvent7m_count": ["int", "address"],
+    "ritual_set_14QQuickKeyEvent7m_count": ["nothing", "address", "int"],
+    "ritual_get_14QQuickKeyEvent10m_accepted": ["bool", "address"],
+    "ritual_set_14QQuickKeyEvent10m_accepted": ["nothing", "address", "bool"],
+    "ritual_get_14QQuickKeyEvent12m_autoRepeat": ["bool", "address"],
+    "ritual_set_14QQuickKeyEvent12m_autoRepeat": [
+      "nothing", "address", "bool"
     ]
   }
 }

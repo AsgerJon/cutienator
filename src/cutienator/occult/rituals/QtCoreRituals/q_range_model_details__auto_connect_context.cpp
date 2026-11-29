@@ -201,3 +201,30 @@ bool ritual_take_QRangeModelDetails_AutoConnectContext(
 
 #endif  // !defined(Q_QDOC)
 #endif  // QT_CONFIG(rangemodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(rangemodel)
+#if !defined(Q_QDOC)
+
+//  reads the data member AutoConnectMapping
+//      QRangeModelDetails::AutoConnectContext::mapping
+extern "C" Q_DECL_EXPORT
+QRangeModelDetails::AutoConnectContext::AutoConnectMapping ritual_get_18QRangeModelDetails18AutoConnectContext7mapping(
+    QRangeModelDetails::AutoConnectContext *self) {
+  return self->mapping;
+}
+
+//  writes the data member AutoConnectMapping
+//      QRangeModelDetails::AutoConnectContext::mapping
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QRangeModelDetails18AutoConnectContext7mapping(
+    QRangeModelDetails::AutoConnectContext *self,
+    QRangeModelDetails::AutoConnectContext::AutoConnectMapping value) {
+  self->mapping = value;
+}
+
+#endif  // !defined(Q_QDOC)
+#endif  // QT_CONFIG(rangemodel)

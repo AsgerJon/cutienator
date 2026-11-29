@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
@@ -51,7 +52,7 @@ class QQuickVector3DValueType(QVector3D):
   Python can call so far, 18 names in all: 'create', 'toString', 'x', 'y',
   'z', 'setX', 'setY', 'setZ', 'crossProduct', 'dotProduct', 'times', 'plus',
   'minus', 'normalized', 'length', 'toVector2d', 'toVector4d', 'fuzzyEquals'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,7 +68,7 @@ class QQuickVector3DValueType(QVector3D):
   What has no ritual
   ------------------
 
-  3 of the 29 functions Qt declares: 3 not a gap.
+  3 of the 30 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -561,6 +562,18 @@ class QQuickVector3DValueType(QVector3D):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickVector3DValueType:
+    """
+    Gives a new QQuickVector3DValueType made by Qt's copy constructor: a C++
+    QQuickVector3DValueType of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQuickVector3DValueType(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickVector3DValueType:
+    """As '__copy__': C++ copies a QQuickVector3DValueType whole."""
+    return QQuickVector3DValueType(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -578,6 +591,29 @@ class QQuickVector3DValueType(QVector3D):
     #  QQuickVector3DValueType::QQuickVector3DValueType()
     self._noteCreation(QQuickVector3DValueType, lambda: Rituals.call(
         'ritual_ZN23QQuickVector3DValueTypeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickVector3DValueType) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickVector3DValueType::QQuickVector3DValueType(const
+    QQuickVector3DValueType &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickvector3dvaluetype.html
+
+    Parameters
+    ----------
+
+    other : QQuickVector3DValueType
+      Passed on as a value: Qt reads the C++ QQuickVector3DValueType, which
+      stays Python's own.
+    """
+    #  QQuickVector3DValueType::QQuickVector3DValueType(const
+    #      QQuickVector3DValueType &other)
+    self._noteCreation(QQuickVector3DValueType, lambda: Rituals.call(
+        'ritual_ZN23QQuickVector3DValueTypeC1ERKS_', self._valueOf(other),
     ))
 
   @overload(QVector3D)

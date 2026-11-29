@@ -282,3 +282,64 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QHostAddressPrivateD1Ev(QHostAddressPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QHostAddressPrivate::QHostAddressPrivate()
+extern "C" Q_DECL_EXPORT
+QHostAddressPrivate *ritual_ZN19QHostAddressPrivateC1Ev() {
+  return new QHostAddressPrivate();
+}
+
+//  QHostAddressPrivate::QHostAddressPrivate(const QHostAddressPrivate
+//      &other)
+extern "C" Q_DECL_EXPORT
+QHostAddressPrivate *ritual_ZN19QHostAddressPrivateC1ERKS_(
+    const QHostAddressPrivate *other) {
+  return new QHostAddressPrivate(*other);
+}
+
+//  reads the data member QString QHostAddressPrivate::scopeId
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QHostAddressPrivate7scopeId(
+    QHostAddressPrivate *self) {
+  return new QString(self->scopeId);
+}
+
+//  writes the data member QString QHostAddressPrivate::scopeId
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHostAddressPrivate7scopeId(
+    QHostAddressPrivate *self,
+    const QString *value) {
+  self->scopeId = *value;
+}
+
+//  reads the data member quint32 QHostAddressPrivate::a
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_19QHostAddressPrivate1a(QHostAddressPrivate *self) {
+  return self->a;
+}
+
+//  writes the data member quint32 QHostAddressPrivate::a
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHostAddressPrivate1a(
+    QHostAddressPrivate *self,
+    quint32 value) {
+  self->a = value;
+}
+
+//  reads the data member qint8 QHostAddressPrivate::protocol
+extern "C" Q_DECL_EXPORT
+qint8 ritual_get_19QHostAddressPrivate8protocol(QHostAddressPrivate *self) {
+  return self->protocol;
+}
+
+//  writes the data member qint8 QHostAddressPrivate::protocol
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHostAddressPrivate8protocol(
+    QHostAddressPrivate *self,
+    qint8 value) {
+  self->protocol = value;
+}

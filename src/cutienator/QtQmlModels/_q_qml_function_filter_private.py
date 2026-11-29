@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 from . import QQmlFilterBasePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -36,8 +42,10 @@ class QQmlFunctionFilterPrivate(QQmlFilterBasePrivate):
   -----------
 
   Every function of Qt's QQmlFunctionFilterPrivate that has a ritual and that
-  Python can call so far, 1 name in all: 'q_func'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 1 name in all: 'q_func'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlFunctionFilterPrivate that Python can read are attributes, 1 in all:
+  'method'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,9 +84,8 @@ class QQmlFunctionFilterPrivate(QQmlFilterBasePrivate):
     What exists
     -----------
 
-    No function of Qt's QQmlFunctionFilterPrivate::ParameterCache yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QQmlFunctionFilterPrivate::ParameterCache yet. It can
+    be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -87,6 +94,11 @@ class QQmlFunctionFilterPrivate(QQmlFilterBasePrivate):
       the destructor: Python removes its C++
       QQmlFunctionFilterPrivate::ParameterCache by it, and has no other use
       for it.
+    - Qt's 'reads the data member QVector<ParameterInfo>
+      QQmlFunctionFilterPrivate::ParameterCache::paramsInfo': a list of
+      'QQmlFunctionFilterPrivate::ParameterInfo': names
+      'QQmlFunctionFilterPrivate::ParameterInfo', which stands beside this
+      class inside 'QQmlFunctionFilterPrivate' and cannot be named from here.
 
     What to expect
     --------------
@@ -146,9 +158,66 @@ class QQmlFunctionFilterPrivate(QQmlFilterBasePrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ParameterCache:
+      """
+      Gives a new QQmlFunctionFilterPrivate::ParameterCache made by Qt's copy
+      constructor: a C++ QQmlFunctionFilterPrivate::ParameterCache of its
+      own, which Python owns, holding what this one holds.
+      """
+      return QQmlFunctionFilterPrivate.ParameterCache(self)
+
+    def __deepcopy__(self, memo: dict) -> ParameterCache:
+      """As '__copy__': C++ copies a QQmlFunctionFilterPrivate::ParameterCache whole."""
+      return QQmlFunctionFilterPrivate.ParameterCache(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlFunctionFilterPrivate::ParameterCache::ParameterCache()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlfunctionfilterprivate-parametercache.html
+      """
+      #  QQmlFunctionFilterPrivate::ParameterCache::ParameterCache()
+      self._noteCreation(
+          QQmlFunctionFilterPrivate.ParameterCache, lambda: Rituals.call(
+              'ritual_ZN25QQmlFunctionFilterPrivate14ParameterCacheC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQmlFunctionFilterPrivate.ParameterCache,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlFunctionFilterPrivate::ParameterCache::ParameterCache(const
+      QQmlFunctionFilterPrivate::ParameterCache &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlfunctionfilterprivate-parametercache.html
+
+      Parameters
+      ----------
+
+      other : QQmlFunctionFilterPrivate.ParameterCache
+        Passed on as a value: Qt reads the C++
+        QQmlFunctionFilterPrivate::ParameterCache, which stays Python's own.
+      """
+      #  QQmlFunctionFilterPrivate::ParameterCache::ParameterCache(const
+      #      QQmlFunctionFilterPrivate::ParameterCache &other)
+      self._noteCreation(
+          QQmlFunctionFilterPrivate.ParameterCache, lambda: Rituals.call(
+              'ritual_ZN25QQmlFunctionFilterPrivate14ParameterCacheC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -184,9 +253,11 @@ class QQmlFunctionFilterPrivate(QQmlFilterBasePrivate):
     What exists
     -----------
 
-    No function of Qt's QQmlFunctionFilterPrivate::ParameterInfo yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QQmlFunctionFilterPrivate::ParameterInfo yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlFunctionFilterPrivate::ParameterInfo that Python can read are
+    attributes, 3 in all: 'roleId', 'value', 'expectedType'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -235,6 +306,15 @@ class QQmlFunctionFilterPrivate(QQmlFilterBasePrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlFunctionFilterPrivate::ParameterInfo,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    roleId = Field()
+    value = Field()
+    expectedType = Field()
 
     #  Virtual Variables
 
@@ -242,9 +322,107 @@ class QQmlFunctionFilterPrivate(QQmlFilterBasePrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @roleId.GET
+    def _getRoleId(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQmlFunctionFilterPrivate::ParameterInfo::roleId'.
+      """
+      #  reads the data member int
+      #      QQmlFunctionFilterPrivate::ParameterInfo::roleId
+      return self.uglySide.call(
+          'ritual_get_25QQmlFunctionFilterPrivate13ParameterInfo6roleId',
+      )
+
+    @value.GET
+    def _getValue(self) -> QVariant:
+      """
+      Reads Qt's data member 'QVariant
+      QQmlFunctionFilterPrivate::ParameterInfo::value' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QQmlFunctionFilterPrivate::ParameterInfo. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QVariant
+      #      QQmlFunctionFilterPrivate::ParameterInfo::value
+      address = self.uglySide.call(
+          'ritual_get_25QQmlFunctionFilterPrivate13ParameterInfo5value',
+      )
+      from ..QtCore import QVariant
+      return QVariant._cuteInside(address, self)
+
+    @expectedType.GET
+    def _getExpectedType(self) -> QMetaType:
+      """
+      Reads Qt's data member 'QMetaType
+      QQmlFunctionFilterPrivate::ParameterInfo::expectedType' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QQmlFunctionFilterPrivate::ParameterInfo. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QMetaType
+      #      QQmlFunctionFilterPrivate::ParameterInfo::expectedType
+      address = self.uglySide.call(
+          'ritual_get_25QQmlFunctionFilterPrivate13ParameterInfo12expectedT'
+          'ype',
+      )
+      from ..QtCore import QMetaType
+      return QMetaType._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @roleId.SET
+    def _setRoleId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQmlFunctionFilterPrivate::ParameterInfo::roleId'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('roleId', value, int)
+      #  writes the data member int
+      #      QQmlFunctionFilterPrivate::ParameterInfo::roleId
+      self.uglySide.call(
+          'ritual_set_25QQmlFunctionFilterPrivate13ParameterInfo6roleId',
+          value,
+      )
+
+    @value.SET
+    def _setValue(self, value: QVariant) -> None:
+      """
+      Writes Qt's data member 'QVariant
+      QQmlFunctionFilterPrivate::ParameterInfo::value'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QVariant
+      if not isinstance(value, QVariant):
+        raise TypeException('value', value, QVariant)
+      #  writes the data member QVariant
+      #      QQmlFunctionFilterPrivate::ParameterInfo::value
+      self.uglySide.call(
+          'ritual_set_25QQmlFunctionFilterPrivate13ParameterInfo5value',
+          self._valueOf(value),
+      )
+
+    @expectedType.SET
+    def _setExpectedType(self, value: QMetaType) -> None:
+      """
+      Writes Qt's data member 'QMetaType
+      QQmlFunctionFilterPrivate::ParameterInfo::expectedType'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QMetaType
+      if not isinstance(value, QMetaType):
+        raise TypeException('expectedType', value, QMetaType)
+      #  writes the data member QMetaType
+      #      QQmlFunctionFilterPrivate::ParameterInfo::expectedType
+      self.uglySide.call(
+          'ritual_set_25QQmlFunctionFilterPrivate13ParameterInfo12expectedT'
+          'ype',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,9 +432,66 @@ class QQmlFunctionFilterPrivate(QQmlFilterBasePrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ParameterInfo:
+      """
+      Gives a new QQmlFunctionFilterPrivate::ParameterInfo made by Qt's copy
+      constructor: a C++ QQmlFunctionFilterPrivate::ParameterInfo of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQmlFunctionFilterPrivate.ParameterInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> ParameterInfo:
+      """As '__copy__': C++ copies a QQmlFunctionFilterPrivate::ParameterInfo whole."""
+      return QQmlFunctionFilterPrivate.ParameterInfo(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlFunctionFilterPrivate::ParameterInfo::ParameterInfo()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlfunctionfilterprivate-parameterinfo.html
+      """
+      #  QQmlFunctionFilterPrivate::ParameterInfo::ParameterInfo()
+      self._noteCreation(
+          QQmlFunctionFilterPrivate.ParameterInfo, lambda: Rituals.call(
+              'ritual_ZN25QQmlFunctionFilterPrivate13ParameterInfoC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQmlFunctionFilterPrivate.ParameterInfo,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlFunctionFilterPrivate::ParameterInfo::ParameterInfo(const
+      QQmlFunctionFilterPrivate::ParameterInfo &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlfunctionfilterprivate-parameterinfo.html
+
+      Parameters
+      ----------
+
+      other : QQmlFunctionFilterPrivate.ParameterInfo
+        Passed on as a value: Qt reads the C++
+        QQmlFunctionFilterPrivate::ParameterInfo, which stays Python's own.
+      """
+      #  QQmlFunctionFilterPrivate::ParameterInfo::ParameterInfo(const
+      #      QQmlFunctionFilterPrivate::ParameterInfo &other)
+      self._noteCreation(
+          QQmlFunctionFilterPrivate.ParameterInfo, lambda: Rituals.call(
+              'ritual_ZN25QQmlFunctionFilterPrivate13ParameterInfoC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -295,6 +530,12 @@ class QQmlFunctionFilterPrivate(QQmlFilterBasePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlFunctionFilterPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  method = Field()
 
   #  Virtual Variables
 
@@ -302,9 +543,39 @@ class QQmlFunctionFilterPrivate(QQmlFilterBasePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @method.GET
+  def _getMethod(self) -> QMetaMethod:
+    """
+    Reads Qt's data member 'QMetaMethod QQmlFunctionFilterPrivate::method' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlFunctionFilterPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QMetaMethod QQmlFunctionFilterPrivate::method
+    address = self.uglySide.call(
+        'ritual_get_25QQmlFunctionFilterPrivate6method',
+    )
+    from ..QtCore import QMetaMethod
+    return QMetaMethod._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @method.SET
+  def _setMethod(self, value: QMetaMethod) -> None:
+    """
+    Writes Qt's data member 'QMetaMethod QQmlFunctionFilterPrivate::method'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMetaMethod
+    if not isinstance(value, QMetaMethod):
+      raise TypeException('method', value, QMetaMethod)
+    #  writes the data member QMetaMethod QQmlFunctionFilterPrivate::method
+    self.uglySide.call(
+        'ritual_set_25QQmlFunctionFilterPrivate6method',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -317,6 +588,21 @@ class QQmlFunctionFilterPrivate(QQmlFilterBasePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlFunctionFilterPrivate::QQmlFunctionFilterPrivate()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlfunctionfilterprivate.html
+    """
+    #  QQmlFunctionFilterPrivate::QQmlFunctionFilterPrivate()
+    self._noteCreation(QQmlFunctionFilterPrivate, lambda: Rituals.call(
+        'ritual_ZN25QQmlFunctionFilterPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

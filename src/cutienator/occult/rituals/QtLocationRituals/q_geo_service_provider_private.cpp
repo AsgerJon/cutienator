@@ -98,3 +98,358 @@ void ritual_drop_QGeoServiceProviderPrivate__QMultiHash_QString_QCborMap(
     QMultiHash<QString, QCborMap> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qcbormap.h>
+#include <QtCore/qvariant.h>
+#include <QtCore/qstring.h>
+#include <QtCore/qlocale.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QGeoServiceProviderFactory *
+//      QGeoServiceProviderPrivate::factory
+extern "C" Q_DECL_EXPORT
+QGeoServiceProviderFactory *ritual_get_26QGeoServiceProviderPrivate7factory(
+    QGeoServiceProviderPrivate *self) {
+  return self->factory;
+}
+
+//  writes the data member QGeoServiceProviderFactory *
+//      QGeoServiceProviderPrivate::factory
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGeoServiceProviderPrivate7factory(
+    QGeoServiceProviderPrivate *self,
+    QGeoServiceProviderFactory *value) {
+  self->factory = value;
+}
+
+//  reads the data member QCborMap QGeoServiceProviderPrivate::metaData
+extern "C" Q_DECL_EXPORT
+QCborMap *ritual_get_26QGeoServiceProviderPrivate8metaData(
+    QGeoServiceProviderPrivate *self) {
+  return &self->metaData;
+}
+
+//  writes the data member QCborMap QGeoServiceProviderPrivate::metaData
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGeoServiceProviderPrivate8metaData(
+    QGeoServiceProviderPrivate *self,
+    const QCborMap *value) {
+  self->metaData = *value;
+}
+
+//  reads the data member QVariantMap
+//      QGeoServiceProviderPrivate::parameterMap
+extern "C" Q_DECL_EXPORT
+QMap<QString, QVariant> *ritual_get_26QGeoServiceProviderPrivate12parameterMap(
+    QGeoServiceProviderPrivate *self) {
+  return &self->parameterMap;
+}
+
+//  writes the data member QVariantMap
+//      QGeoServiceProviderPrivate::parameterMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGeoServiceProviderPrivate12parameterMap(
+    QGeoServiceProviderPrivate *self,
+    const QMap<QString, QVariant> *value) {
+  self->parameterMap = *value;
+}
+
+//  reads the data member QVariantMap
+//      QGeoServiceProviderPrivate::cleanedParameterMap
+extern "C" Q_DECL_EXPORT
+QMap<QString, QVariant> *ritual_get_26QGeoServiceProviderPrivate19cleanedParameterMap(
+    QGeoServiceProviderPrivate *self) {
+  return &self->cleanedParameterMap;
+}
+
+//  writes the data member QVariantMap
+//      QGeoServiceProviderPrivate::cleanedParameterMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGeoServiceProviderPrivate19cleanedParameterMap(
+    QGeoServiceProviderPrivate *self,
+    const QMap<QString, QVariant> *value) {
+  self->cleanedParameterMap = *value;
+}
+
+//  reads the data member bool QGeoServiceProviderPrivate::experimental
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QGeoServiceProviderPrivate12experimental(
+    QGeoServiceProviderPrivate *self) {
+  return self->experimental;
+}
+
+//  writes the data member bool QGeoServiceProviderPrivate::experimental
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGeoServiceProviderPrivate12experimental(
+    QGeoServiceProviderPrivate *self,
+    bool value) {
+  self->experimental = value;
+}
+
+//  reads the data member QQmlEngine * QGeoServiceProviderPrivate::qmlEngine
+extern "C" Q_DECL_EXPORT
+QQmlEngine *ritual_get_26QGeoServiceProviderPrivate9qmlEngine(
+    QGeoServiceProviderPrivate *self) {
+  return self->qmlEngine;
+}
+
+//  writes the data member QQmlEngine * QGeoServiceProviderPrivate::qmlEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGeoServiceProviderPrivate9qmlEngine(
+    QGeoServiceProviderPrivate *self,
+    QQmlEngine *value) {
+  self->qmlEngine = value;
+}
+
+//  reads the data member QGeoServiceProvider::Error
+//      QGeoServiceProviderPrivate::geocodeError
+extern "C" Q_DECL_EXPORT
+QGeoServiceProvider::Error ritual_get_26QGeoServiceProviderPrivate12geocodeError(
+    QGeoServiceProviderPrivate *self) {
+  return self->geocodeError;
+}
+
+//  writes the data member QGeoServiceProvider::Error
+//      QGeoServiceProviderPrivate::geocodeError
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGeoServiceProviderPrivate12geocodeError(
+    QGeoServiceProviderPrivate *self,
+    QGeoServiceProvider::Error value) {
+  self->geocodeError = value;
+}
+
+//  reads the data member QGeoServiceProvider::Error
+//      QGeoServiceProviderPrivate::routingError
+extern "C" Q_DECL_EXPORT
+QGeoServiceProvider::Error ritual_get_26QGeoServiceProviderPrivate12routingError(
+    QGeoServiceProviderPrivate *self) {
+  return self->routingError;
+}
+
+//  writes the data member QGeoServiceProvider::Error
+//      QGeoServiceProviderPrivate::routingError
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGeoServiceProviderPrivate12routingError(
+    QGeoServiceProviderPrivate *self,
+    QGeoServiceProvider::Error value) {
+  self->routingError = value;
+}
+
+//  reads the data member QGeoServiceProvider::Error
+//      QGeoServiceProviderPrivate::mappingError
+extern "C" Q_DECL_EXPORT
+QGeoServiceProvider::Error ritual_get_26QGeoServiceProviderPrivate12mappingError(
+    QGeoServiceProviderPrivate *self) {
+  return self->mappingError;
+}
+
+//  writes the data member QGeoServiceProvider::Error
+//      QGeoServiceProviderPrivate::mappingError
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGeoServiceProviderPrivate12mappingError(
+    QGeoServiceProviderPrivate *self,
+    QGeoServiceProvider::Error value) {
+  self->mappingError = value;
+}
+
+//  reads the data member QGeoServiceProvider::Error
+//      QGeoServiceProviderPrivate::placeError
+extern "C" Q_DECL_EXPORT
+QGeoServiceProvider::Error ritual_get_26QGeoServiceProviderPrivate10placeError(
+    QGeoServiceProviderPrivate *self) {
+  return self->placeError;
+}
+
+//  writes the data member QGeoServiceProvider::Error
+//      QGeoServiceProviderPrivate::placeError
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGeoServiceProviderPrivate10placeError(
+    QGeoServiceProviderPrivate *self,
+    QGeoServiceProvider::Error value) {
+  self->placeError = value;
+}
+
+//  reads the data member QGeoServiceProvider::Error
+//      QGeoServiceProviderPrivate::navigationError
+extern "C" Q_DECL_EXPORT
+QGeoServiceProvider::Error ritual_get_26QGeoServiceProviderPrivate15navigationError(
+    QGeoServiceProviderPrivate *self) {
+  return self->navigationError;
+}
+
+//  writes the data member QGeoServiceProvider::Error
+//      QGeoServiceProviderPrivate::navigationError
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGeoServiceProviderPrivate15navigationError(
+    QGeoServiceProviderPrivate *self,
+    QGeoServiceProvider::Error value) {
+  self->navigationError = value;
+}
+
+//  reads the data member QString
+//      QGeoServiceProviderPrivate::geocodeErrorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_26QGeoServiceProviderPrivate18geocodeErrorString(
+    QGeoServiceProviderPrivate *self) {
+  return new QString(self->geocodeErrorString);
+}
+
+//  writes the data member QString
+//      QGeoServiceProviderPrivate::geocodeErrorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGeoServiceProviderPrivate18geocodeErrorString(
+    QGeoServiceProviderPrivate *self,
+    const QString *value) {
+  self->geocodeErrorString = *value;
+}
+
+//  reads the data member QString
+//      QGeoServiceProviderPrivate::routingErrorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_26QGeoServiceProviderPrivate18routingErrorString(
+    QGeoServiceProviderPrivate *self) {
+  return new QString(self->routingErrorString);
+}
+
+//  writes the data member QString
+//      QGeoServiceProviderPrivate::routingErrorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGeoServiceProviderPrivate18routingErrorString(
+    QGeoServiceProviderPrivate *self,
+    const QString *value) {
+  self->routingErrorString = *value;
+}
+
+//  reads the data member QString
+//      QGeoServiceProviderPrivate::mappingErrorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_26QGeoServiceProviderPrivate18mappingErrorString(
+    QGeoServiceProviderPrivate *self) {
+  return new QString(self->mappingErrorString);
+}
+
+//  writes the data member QString
+//      QGeoServiceProviderPrivate::mappingErrorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGeoServiceProviderPrivate18mappingErrorString(
+    QGeoServiceProviderPrivate *self,
+    const QString *value) {
+  self->mappingErrorString = *value;
+}
+
+//  reads the data member QString
+//      QGeoServiceProviderPrivate::placeErrorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_26QGeoServiceProviderPrivate16placeErrorString(
+    QGeoServiceProviderPrivate *self) {
+  return new QString(self->placeErrorString);
+}
+
+//  writes the data member QString
+//      QGeoServiceProviderPrivate::placeErrorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGeoServiceProviderPrivate16placeErrorString(
+    QGeoServiceProviderPrivate *self,
+    const QString *value) {
+  self->placeErrorString = *value;
+}
+
+//  reads the data member QString
+//      QGeoServiceProviderPrivate::navigationErrorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_26QGeoServiceProviderPrivate21navigationErrorString(
+    QGeoServiceProviderPrivate *self) {
+  return new QString(self->navigationErrorString);
+}
+
+//  writes the data member QString
+//      QGeoServiceProviderPrivate::navigationErrorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGeoServiceProviderPrivate21navigationErrorString(
+    QGeoServiceProviderPrivate *self,
+    const QString *value) {
+  self->navigationErrorString = *value;
+}
+
+//  reads the data member QGeoServiceProvider::Error
+//      QGeoServiceProviderPrivate::error
+extern "C" Q_DECL_EXPORT
+QGeoServiceProvider::Error ritual_get_26QGeoServiceProviderPrivate5error(
+    QGeoServiceProviderPrivate *self) {
+  return self->error;
+}
+
+//  writes the data member QGeoServiceProvider::Error
+//      QGeoServiceProviderPrivate::error
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGeoServiceProviderPrivate5error(
+    QGeoServiceProviderPrivate *self,
+    QGeoServiceProvider::Error value) {
+  self->error = value;
+}
+
+//  reads the data member QString QGeoServiceProviderPrivate::errorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_26QGeoServiceProviderPrivate11errorString(
+    QGeoServiceProviderPrivate *self) {
+  return new QString(self->errorString);
+}
+
+//  writes the data member QString QGeoServiceProviderPrivate::errorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGeoServiceProviderPrivate11errorString(
+    QGeoServiceProviderPrivate *self,
+    const QString *value) {
+  self->errorString = *value;
+}
+
+//  reads the data member QString QGeoServiceProviderPrivate::providerName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_26QGeoServiceProviderPrivate12providerName(
+    QGeoServiceProviderPrivate *self) {
+  return new QString(self->providerName);
+}
+
+//  writes the data member QString QGeoServiceProviderPrivate::providerName
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGeoServiceProviderPrivate12providerName(
+    QGeoServiceProviderPrivate *self,
+    const QString *value) {
+  self->providerName = *value;
+}
+
+//  reads the data member QLocale QGeoServiceProviderPrivate::locale
+extern "C" Q_DECL_EXPORT
+QLocale *ritual_get_26QGeoServiceProviderPrivate6locale(
+    QGeoServiceProviderPrivate *self) {
+  return &self->locale;
+}
+
+//  writes the data member QLocale QGeoServiceProviderPrivate::locale
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGeoServiceProviderPrivate6locale(
+    QGeoServiceProviderPrivate *self,
+    const QLocale *value) {
+  self->locale = *value;
+}
+
+//  reads the data member bool QGeoServiceProviderPrivate::localeSet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QGeoServiceProviderPrivate9localeSet(
+    QGeoServiceProviderPrivate *self) {
+  return self->localeSet;
+}
+
+//  writes the data member bool QGeoServiceProviderPrivate::localeSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGeoServiceProviderPrivate9localeSet(
+    QGeoServiceProviderPrivate *self,
+    bool value) {
+  self->localeSet = value;
+}

@@ -598,3 +598,87 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QVirtualKeyboardInputEngine__QList_int(QList<int> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QList<QVirtualKeyboardInputEngine::InputMode>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QVirtualKeyboardInputEngine::InputMode> *ritual_list_make_QVirtualKeyboardInputEngine__InputMode() {
+  return new QList<QVirtualKeyboardInputEngine::InputMode>();
+}
+
+//  void QList<QVirtualKeyboardInputEngine::InputMode>::append(const
+//      QVirtualKeyboardInputEngine::InputMode &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QVirtualKeyboardInputEngine__InputMode(
+    QList<QVirtualKeyboardInputEngine::InputMode> *self,
+    QVirtualKeyboardInputEngine::InputMode element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QVirtualKeyboardInputEngine::InputMode>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QVirtualKeyboardInputEngine__InputMode(
+    const QList<QVirtualKeyboardInputEngine::InputMode> *self) {
+  return self->size();
+}
+
+//  const QVirtualKeyboardInputEngine::InputMode
+//      &QList<QVirtualKeyboardInputEngine::InputMode>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QVirtualKeyboardInputEngine::InputMode ritual_list_at_QVirtualKeyboardInputEngine__InputMode(
+    const QList<QVirtualKeyboardInputEngine::InputMode> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QVirtualKeyboardInputEngine::InputMode>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QVirtualKeyboardInputEngine__InputMode(
+    QList<QVirtualKeyboardInputEngine::InputMode> *self) {
+  delete self;
+}
+
+//  QList<QVirtualKeyboardInputEngine::PatternRecognitionMode>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QVirtualKeyboardInputEngine::PatternRecognitionMode> *ritual_list_make_QVirtualKeyboardInputEngine__PatternRecognitionMode() {
+  return new QList<QVirtualKeyboardInputEngine::PatternRecognitionMode>();
+}
+
+//  void
+//      QList<QVirtualKeyboardInputEngine::PatternRecognitionMode>::append(co
+//      nst QVirtualKeyboardInputEngine::PatternRecognitionMode &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QVirtualKeyboardInputEngine__PatternRecognitionMode(
+    QList<QVirtualKeyboardInputEngine::PatternRecognitionMode> *self,
+    QVirtualKeyboardInputEngine::PatternRecognitionMode element) {
+  self->append(element);
+}
+
+//  qsizetype
+//      QList<QVirtualKeyboardInputEngine::PatternRecognitionMode>::size()
+//      const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QVirtualKeyboardInputEngine__PatternRecognitionMode(
+    const QList<QVirtualKeyboardInputEngine::PatternRecognitionMode> *self) {
+  return self->size();
+}
+
+//  const QVirtualKeyboardInputEngine::PatternRecognitionMode
+//      &QList<QVirtualKeyboardInputEngine::PatternRecognitionMode>::at(qsize
+//      type i) const
+extern "C" Q_DECL_EXPORT
+QVirtualKeyboardInputEngine::PatternRecognitionMode ritual_list_at_QVirtualKeyboardInputEngine__PatternRecognitionMode(
+    const QList<QVirtualKeyboardInputEngine::PatternRecognitionMode> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QVirtualKeyboardInputEngine::PatternRecognitionMode>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QVirtualKeyboardInputEngine__PatternRecognitionMode(
+    QList<QVirtualKeyboardInputEngine::PatternRecognitionMode> *self) {
+  delete self;
+}

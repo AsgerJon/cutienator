@@ -483,3 +483,219 @@ bool ritual_take_QCustom3DItemPrivate(
     void *call) {
   return static_cast<CuteQCustom3DItemPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QCustom3DItem * QCustom3DItemPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QCustom3DItem *ritual_get_20QCustom3DItemPrivate5q_ptr(
+    QCustom3DItemPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QCustom3DItem * QCustom3DItemPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCustom3DItemPrivate5q_ptr(
+    QCustom3DItemPrivate *self,
+    QCustom3DItem *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member QImage QCustom3DItemPrivate::m_textureImage
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_20QCustom3DItemPrivate14m_textureImage(
+    QCustom3DItemPrivate *self) {
+  return &self->m_textureImage;
+}
+
+//  writes the data member QImage QCustom3DItemPrivate::m_textureImage
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCustom3DItemPrivate14m_textureImage(
+    QCustom3DItemPrivate *self,
+    const QImage *value) {
+  self->m_textureImage = *value;
+}
+
+//  reads the data member QString QCustom3DItemPrivate::m_textureFile
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QCustom3DItemPrivate13m_textureFile(
+    QCustom3DItemPrivate *self) {
+  return new QString(self->m_textureFile);
+}
+
+//  writes the data member QString QCustom3DItemPrivate::m_textureFile
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCustom3DItemPrivate13m_textureFile(
+    QCustom3DItemPrivate *self,
+    const QString *value) {
+  self->m_textureFile = *value;
+}
+
+//  reads the data member QString QCustom3DItemPrivate::m_meshFile
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QCustom3DItemPrivate10m_meshFile(
+    QCustom3DItemPrivate *self) {
+  return new QString(self->m_meshFile);
+}
+
+//  writes the data member QString QCustom3DItemPrivate::m_meshFile
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCustom3DItemPrivate10m_meshFile(
+    QCustom3DItemPrivate *self,
+    const QString *value) {
+  self->m_meshFile = *value;
+}
+
+//  reads the data member QVector3D QCustom3DItemPrivate::m_position
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_20QCustom3DItemPrivate10m_position(
+    QCustom3DItemPrivate *self) {
+  return &self->m_position;
+}
+
+//  writes the data member QVector3D QCustom3DItemPrivate::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCustom3DItemPrivate10m_position(
+    QCustom3DItemPrivate *self,
+    const QVector3D *value) {
+  self->m_position = *value;
+}
+
+//  reads the data member bool QCustom3DItemPrivate::m_positionAbsolute
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QCustom3DItemPrivate18m_positionAbsolute(
+    QCustom3DItemPrivate *self) {
+  return self->m_positionAbsolute;
+}
+
+//  writes the data member bool QCustom3DItemPrivate::m_positionAbsolute
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCustom3DItemPrivate18m_positionAbsolute(
+    QCustom3DItemPrivate *self,
+    bool value) {
+  self->m_positionAbsolute = value;
+}
+
+//  reads the data member QVector3D QCustom3DItemPrivate::m_scaling
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_20QCustom3DItemPrivate9m_scaling(
+    QCustom3DItemPrivate *self) {
+  return &self->m_scaling;
+}
+
+//  writes the data member QVector3D QCustom3DItemPrivate::m_scaling
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCustom3DItemPrivate9m_scaling(
+    QCustom3DItemPrivate *self,
+    const QVector3D *value) {
+  self->m_scaling = *value;
+}
+
+//  reads the data member bool QCustom3DItemPrivate::m_scalingAbsolute
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QCustom3DItemPrivate17m_scalingAbsolute(
+    QCustom3DItemPrivate *self) {
+  return self->m_scalingAbsolute;
+}
+
+//  writes the data member bool QCustom3DItemPrivate::m_scalingAbsolute
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCustom3DItemPrivate17m_scalingAbsolute(
+    QCustom3DItemPrivate *self,
+    bool value) {
+  self->m_scalingAbsolute = value;
+}
+
+//  reads the data member QQuaternion QCustom3DItemPrivate::m_rotation
+extern "C" Q_DECL_EXPORT
+QQuaternion *ritual_get_20QCustom3DItemPrivate10m_rotation(
+    QCustom3DItemPrivate *self) {
+  return &self->m_rotation;
+}
+
+//  writes the data member QQuaternion QCustom3DItemPrivate::m_rotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCustom3DItemPrivate10m_rotation(
+    QCustom3DItemPrivate *self,
+    const QQuaternion *value) {
+  self->m_rotation = *value;
+}
+
+//  reads the data member bool QCustom3DItemPrivate::m_visible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QCustom3DItemPrivate9m_visible(
+    QCustom3DItemPrivate *self) {
+  return self->m_visible;
+}
+
+//  writes the data member bool QCustom3DItemPrivate::m_visible
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCustom3DItemPrivate9m_visible(
+    QCustom3DItemPrivate *self,
+    bool value) {
+  self->m_visible = value;
+}
+
+//  reads the data member bool QCustom3DItemPrivate::m_shadowCasting
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QCustom3DItemPrivate15m_shadowCasting(
+    QCustom3DItemPrivate *self) {
+  return self->m_shadowCasting;
+}
+
+//  writes the data member bool QCustom3DItemPrivate::m_shadowCasting
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCustom3DItemPrivate15m_shadowCasting(
+    QCustom3DItemPrivate *self,
+    bool value) {
+  self->m_shadowCasting = value;
+}
+
+//  reads the data member bool QCustom3DItemPrivate::m_isLabelItem
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QCustom3DItemPrivate13m_isLabelItem(
+    QCustom3DItemPrivate *self) {
+  return self->m_isLabelItem;
+}
+
+//  writes the data member bool QCustom3DItemPrivate::m_isLabelItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCustom3DItemPrivate13m_isLabelItem(
+    QCustom3DItemPrivate *self,
+    bool value) {
+  self->m_isLabelItem = value;
+}
+
+//  reads the data member bool QCustom3DItemPrivate::m_isVolumeItem
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QCustom3DItemPrivate14m_isVolumeItem(
+    QCustom3DItemPrivate *self) {
+  return self->m_isVolumeItem;
+}
+
+//  writes the data member bool QCustom3DItemPrivate::m_isVolumeItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCustom3DItemPrivate14m_isVolumeItem(
+    QCustom3DItemPrivate *self,
+    bool value) {
+  self->m_isVolumeItem = value;
+}
+
+//  reads the data member QCustomItemDirtyBitField
+//      QCustom3DItemPrivate::m_dirtyBits
+extern "C" Q_DECL_EXPORT
+QCustomItemDirtyBitField *ritual_get_20QCustom3DItemPrivate11m_dirtyBits(
+    QCustom3DItemPrivate *self) {
+  return &self->m_dirtyBits;
+}
+
+//  writes the data member QCustomItemDirtyBitField
+//      QCustom3DItemPrivate::m_dirtyBits
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCustom3DItemPrivate11m_dirtyBits(
+    QCustom3DItemPrivate *self,
+    const QCustomItemDirtyBitField *value) {
+  self->m_dirtyBits = *value;
+}

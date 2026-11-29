@@ -7,6 +7,48 @@
   "sigils": {
     "ritual_ZN17QtProtobufPrivate25QProtobufPropertyOrdering4DataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN17QtProtobufPrivate25QProtobufPropertyOrdering4DataC1Ev": [
+      "address"
+    ],
+    "ritual_ZN17QtProtobufPrivate25QProtobufPropertyOrdering4DataC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_17QtProtobufPrivate25QProtobufPropertyOrdering4Data7version": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17QtProtobufPrivate25QProtobufPropertyOrdering4Data7version": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17QtProtobufPrivate25QProtobufPropertyOrdering4Data9numFields": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17QtProtobufPrivate25QProtobufPropertyOrdering4Data9numFields": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17QtProtobufPrivate25QProtobufPropertyOrdering4Data17fieldNumberOffset": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17QtProtobufPrivate25QProtobufPropertyOrdering4Data17fieldNumberOffset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17QtProtobufPrivate25QProtobufPropertyOrdering4Data19propertyIndexOffset": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17QtProtobufPrivate25QProtobufPropertyOrdering4Data19propertyIndexOffset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17QtProtobufPrivate25QProtobufPropertyOrdering4Data11flagsOffset": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17QtProtobufPrivate25QProtobufPropertyOrdering4Data11flagsOffset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17QtProtobufPrivate25QProtobufPropertyOrdering4Data19fullPackageNameSize": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17QtProtobufPrivate25QProtobufPropertyOrdering4Data19fullPackageNameSize": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

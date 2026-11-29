@@ -614,3 +614,154 @@ void ritual_drop_QHttp2Stream__HPack_HttpHeader(HPack::HttpHeader *self) {
 }
 
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http)
+
+//  reads the data member const quint32 QHttp2Stream::m_streamID
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_12QHttp2Stream10m_streamID(QHttp2Stream *self) {
+  return self->m_streamID;
+}
+
+//  reads the data member qint32 QHttp2Stream::m_recvWindow
+extern "C" Q_DECL_EXPORT
+qint32 ritual_get_12QHttp2Stream12m_recvWindow(QHttp2Stream *self) {
+  return self->m_recvWindow;
+}
+
+//  writes the data member qint32 QHttp2Stream::m_recvWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QHttp2Stream12m_recvWindow(
+    QHttp2Stream *self,
+    qint32 value) {
+  self->m_recvWindow = value;
+}
+
+//  reads the data member qint32 QHttp2Stream::m_sendWindow
+extern "C" Q_DECL_EXPORT
+qint32 ritual_get_12QHttp2Stream12m_sendWindow(QHttp2Stream *self) {
+  return self->m_sendWindow;
+}
+
+//  writes the data member qint32 QHttp2Stream::m_sendWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QHttp2Stream12m_sendWindow(
+    QHttp2Stream *self,
+    qint32 value) {
+  self->m_sendWindow = value;
+}
+
+//  reads the data member bool QHttp2Stream::m_endStreamAfterDATA
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QHttp2Stream20m_endStreamAfterDATA(QHttp2Stream *self) {
+  return self->m_endStreamAfterDATA;
+}
+
+//  writes the data member bool QHttp2Stream::m_endStreamAfterDATA
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QHttp2Stream20m_endStreamAfterDATA(
+    QHttp2Stream *self,
+    bool value) {
+  self->m_endStreamAfterDATA = value;
+}
+
+//  reads the data member QIODevice * QHttp2Stream::m_uploadDevice
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_get_12QHttp2Stream14m_uploadDevice(QHttp2Stream *self) {
+  return self->m_uploadDevice;
+}
+
+//  writes the data member QIODevice * QHttp2Stream::m_uploadDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QHttp2Stream14m_uploadDevice(
+    QHttp2Stream *self,
+    QIODevice *value) {
+  self->m_uploadDevice = value;
+}
+
+//  reads the data member QNonContiguousByteDevice *
+//      QHttp2Stream::m_uploadByteDevice
+extern "C" Q_DECL_EXPORT
+QNonContiguousByteDevice *ritual_get_12QHttp2Stream18m_uploadByteDevice(
+    QHttp2Stream *self) {
+  return self->m_uploadByteDevice;
+}
+
+//  writes the data member QNonContiguousByteDevice *
+//      QHttp2Stream::m_uploadByteDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QHttp2Stream18m_uploadByteDevice(
+    QHttp2Stream *self,
+    QNonContiguousByteDevice *value) {
+  self->m_uploadByteDevice = value;
+}
+
+//  reads the data member QByteDataBuffer QHttp2Stream::m_downloadBuffer
+extern "C" Q_DECL_EXPORT
+QByteDataBuffer *ritual_get_12QHttp2Stream16m_downloadBuffer(
+    QHttp2Stream *self) {
+  return &self->m_downloadBuffer;
+}
+
+//  writes the data member QByteDataBuffer QHttp2Stream::m_downloadBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QHttp2Stream16m_downloadBuffer(
+    QHttp2Stream *self,
+    const QByteDataBuffer *value) {
+  self->m_downloadBuffer = *value;
+}
+
+//  reads the data member State QHttp2Stream::m_state
+extern "C" Q_DECL_EXPORT
+QHttp2Stream::State ritual_get_12QHttp2Stream7m_state(QHttp2Stream *self) {
+  return self->m_state;
+}
+
+//  writes the data member State QHttp2Stream::m_state
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QHttp2Stream7m_state(
+    QHttp2Stream *self,
+    QHttp2Stream::State value) {
+  self->m_state = value;
+}
+
+//  reads the data member bool QHttp2Stream::m_isReserved
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QHttp2Stream12m_isReserved(QHttp2Stream *self) {
+  return self->m_isReserved;
+}
+
+//  writes the data member bool QHttp2Stream::m_isReserved
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QHttp2Stream12m_isReserved(
+    QHttp2Stream *self,
+    bool value) {
+  self->m_isReserved = value;
+}
+
+//  reads the data member bool QHttp2Stream::m_owningByteDevice
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QHttp2Stream18m_owningByteDevice(QHttp2Stream *self) {
+  return self->m_owningByteDevice;
+}
+
+//  writes the data member bool QHttp2Stream::m_owningByteDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QHttp2Stream18m_owningByteDevice(
+    QHttp2Stream *self,
+    bool value) {
+  self->m_owningByteDevice = value;
+}
+
+//  reads the data member const Configuration QHttp2Stream::m_configuration
+extern "C" Q_DECL_EXPORT
+QHttp2Stream::Configuration *ritual_get_12QHttp2Stream15m_configuration(
+    QHttp2Stream *self) {
+  return new QHttp2Stream::Configuration(self->m_configuration);
+}
+
+#endif  // QT_CONFIG(http)

@@ -87,6 +87,7 @@ __all__ = (
     'CacheData',
     'QRemoteObjectHost',
     'QRemoteObjectRegistryHost',
+    'CachedRowEntry',
     'QRemoteObjectSourceLocations',
     'QRemoteObjectInternalTypes',
     'QRemoteObjectPackets',
@@ -168,6 +169,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._cache_data import CacheData
   from ._q_remote_object_host import QRemoteObjectHost
   from ._q_remote_object_registry_host import QRemoteObjectRegistryHost
+  from ._cache_entry import CachedRowEntry
   from ._q_remote_object_source_location_info import QRemoteObjectSourceLocations
   from . import QRemoteObjectInternalTypes
   from . import QRemoteObjectPackets
@@ -248,6 +250,7 @@ else:
       'CacheData': '_cache_data',
       'QRemoteObjectHost': '_q_remote_object_host',
       'QRemoteObjectRegistryHost': '_q_remote_object_registry_host',
+      'CachedRowEntry': '_cache_entry',
       'QRemoteObjectSourceLocations': '_q_remote_object_source_location_info',
   }
   #  The namespaces of the part, each a package of its own.

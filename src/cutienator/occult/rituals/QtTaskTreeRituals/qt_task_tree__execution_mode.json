@@ -5,6 +5,7 @@
   ],
   "sigils": {
     "ritual_ZN10QtTaskTree13ExecutionModeC1Ei": ["address", "int"],
-    "ritual_ZN10QtTaskTree13ExecutionModeD1Ev": ["nothing", "address"]
+    "ritual_ZN10QtTaskTree13ExecutionModeD1Ev": ["nothing", "address"],
+    "ritual_ZN10QtTaskTree13ExecutionModeC1ERKS0_": ["address", "address"]
   }
 }

@@ -105,3 +105,42 @@ bool ritual_take_Qt3DCore_QComponentPrivate(
     void *call) {
   return static_cast<CuteQt3DCore_QComponentPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qentity.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member bool Qt3DCore::QComponentPrivate::m_shareable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8Qt3DCore17QComponentPrivate11m_shareable(
+    Qt3DCore::QComponentPrivate *self) {
+  return self->m_shareable;
+}
+
+//  writes the data member bool Qt3DCore::QComponentPrivate::m_shareable
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore17QComponentPrivate11m_shareable(
+    Qt3DCore::QComponentPrivate *self,
+    bool value) {
+  self->m_shareable = value;
+}
+
+//  reads the data member QList<QEntity *>
+//      Qt3DCore::QComponentPrivate::m_entities
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QEntity *> *ritual_get_8Qt3DCore17QComponentPrivate10m_entities(
+    Qt3DCore::QComponentPrivate *self) {
+  return &self->m_entities;
+}
+
+//  writes the data member QList<QEntity *>
+//      Qt3DCore::QComponentPrivate::m_entities
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore17QComponentPrivate10m_entities(
+    Qt3DCore::QComponentPrivate *self,
+    const QList<Qt3DCore::QEntity *> *value) {
+  self->m_entities = *value;
+}

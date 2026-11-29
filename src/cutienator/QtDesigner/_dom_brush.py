@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -55,7 +57,10 @@ class DomBrush(CuteMixin, metaclass=MetaCute):
   'setElementColor', 'elementTexture', 'takeElementTexture',
   'setElementTexture', 'elementGradient', 'takeElementGradient',
   'setElementGradient', 'clear'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's DomBrush that Python can read are
+  attributes, 6 in all: 'm_attr_brushStyle', 'm_has_attr_brushStyle',
+  'm_kind', 'm_color', 'm_texture', 'm_gradient'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,12 +113,77 @@ class DomBrush(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomBrush, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_attr_brushStyle = Field()
+  m_has_attr_brushStyle = Field()
+  m_kind = Field()
+  m_color = Field()
+  m_texture = Field()
+  m_gradient = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_brushStyle.GET
+  def _getM_attr_brushStyle(self) -> str:
+    """
+    Reads Qt's data member 'QString DomBrush::m_attr_brushStyle'.
+    """
+    #  reads the data member QString DomBrush::m_attr_brushStyle
+    return self.uglySide.call('ritual_get_8DomBrush17m_attr_brushStyle')
+
+  @m_has_attr_brushStyle.GET
+  def _getM_has_attr_brushStyle(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomBrush::m_has_attr_brushStyle'.
+    """
+    #  reads the data member bool DomBrush::m_has_attr_brushStyle
+    return self.uglySide.call('ritual_get_8DomBrush21m_has_attr_brushStyle')
+
+  @m_kind.GET
+  def _getM_kind(self) -> Kind:
+    """
+    Reads Qt's data member 'DomBrush::Kind DomBrush::m_kind'.
+    """
+    #  reads the data member Kind DomBrush::m_kind
+    return DomBrush.Kind(self.uglySide.call('ritual_get_8DomBrush6m_kind'))
+
+  @m_color.GET
+  def _getM_color(self) -> Optional[DomColor]:
+    """
+    Reads Qt's data member 'DomColor * DomBrush::m_color'.
+    """
+    #  reads the data member DomColor * DomBrush::m_color
+    address = self.uglySide.call('ritual_get_8DomBrush7m_color')
+    from . import DomColor
+    return DomColor._cuteAt(address)
+
+  @m_texture.GET
+  def _getM_texture(self) -> Optional[DomProperty]:
+    """
+    Reads Qt's data member 'DomProperty * DomBrush::m_texture'.
+    """
+    #  reads the data member DomProperty * DomBrush::m_texture
+    address = self.uglySide.call('ritual_get_8DomBrush9m_texture')
+    from . import DomProperty
+    return DomProperty._cuteAt(address)
+
+  @m_gradient.GET
+  def _getM_gradient(self) -> Optional[DomGradient]:
+    """
+    Reads Qt's data member 'DomGradient * DomBrush::m_gradient'.
+    """
+    #  reads the data member DomGradient * DomBrush::m_gradient
+    address = self.uglySide.call('ritual_get_8DomBrush10m_gradient')
+    from . import DomGradient
+    return DomGradient._cuteAt(address)
 
   def hasAttributeBrushStyle(self) -> bool:
     """
@@ -215,6 +285,81 @@ class DomBrush(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_brushStyle.SET
+  def _setM_attr_brushStyle(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomBrush::m_attr_brushStyle'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_brushStyle', value, str)
+    #  writes the data member QString DomBrush::m_attr_brushStyle
+    self.uglySide.call('ritual_set_8DomBrush17m_attr_brushStyle', value)
+
+  @m_has_attr_brushStyle.SET
+  def _setM_has_attr_brushStyle(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomBrush::m_has_attr_brushStyle'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_brushStyle', value, bool)
+    #  writes the data member bool DomBrush::m_has_attr_brushStyle
+    self.uglySide.call('ritual_set_8DomBrush21m_has_attr_brushStyle', value)
+
+  @m_kind.SET
+  def _setM_kind(self, value: Kind) -> None:
+    """
+    Writes Qt's data member 'DomBrush::Kind DomBrush::m_kind'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, DomBrush.Kind):
+      raise TypeException('m_kind', value, DomBrush.Kind)
+    #  writes the data member Kind DomBrush::m_kind
+    self.uglySide.call('ritual_set_8DomBrush6m_kind', value.value)
+
+  @m_color.SET
+  def _setM_color(self, value: DomColor) -> None:
+    """
+    Writes Qt's data member 'DomColor * DomBrush::m_color'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import DomColor
+    if not isinstance(value, (DomColor, NoneType)):
+      raise TypeException('m_color', value, DomColor, NoneType)
+    #  writes the data member DomColor * DomBrush::m_color
+    self.uglySide.call(
+        'ritual_set_8DomBrush7m_color', self._addressOf(value),
+    )
+
+  @m_texture.SET
+  def _setM_texture(self, value: DomProperty) -> None:
+    """
+    Writes Qt's data member 'DomProperty * DomBrush::m_texture'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import DomProperty
+    if not isinstance(value, (DomProperty, NoneType)):
+      raise TypeException('m_texture', value, DomProperty, NoneType)
+    #  writes the data member DomProperty * DomBrush::m_texture
+    self.uglySide.call(
+        'ritual_set_8DomBrush9m_texture', self._addressOf(value),
+    )
+
+  @m_gradient.SET
+  def _setM_gradient(self, value: DomGradient) -> None:
+    """
+    Writes Qt's data member 'DomGradient * DomBrush::m_gradient'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomGradient
+    if not isinstance(value, (DomGradient, NoneType)):
+      raise TypeException('m_gradient', value, DomGradient, NoneType)
+    #  writes the data member DomGradient * DomBrush::m_gradient
+    self.uglySide.call(
+        'ritual_set_8DomBrush10m_gradient', self._addressOf(value),
+    )
 
   @overload(str)
   def setAttributeBrushStyle(self, a: str) -> None:

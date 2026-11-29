@@ -17,3 +17,55 @@ void ritual_ZN22QRhiMetalNativeHandlesD1Ev(QRhiMetalNativeHandles *self) {
 }
 
 #endif  // QT_CONFIG(metal) || defined(Q_QDOC)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(metal) || defined(Q_QDOC)
+
+//  QRhiMetalNativeHandles::QRhiMetalNativeHandles()
+extern "C" Q_DECL_EXPORT
+QRhiMetalNativeHandles *ritual_ZN22QRhiMetalNativeHandlesC1Ev() {
+  return new QRhiMetalNativeHandles();
+}
+
+//  QRhiMetalNativeHandles::QRhiMetalNativeHandles(const
+//      QRhiMetalNativeHandles &other)
+extern "C" Q_DECL_EXPORT
+QRhiMetalNativeHandles *ritual_ZN22QRhiMetalNativeHandlesC1ERKS_(
+    const QRhiMetalNativeHandles *other) {
+  return new QRhiMetalNativeHandles(*other);
+}
+
+//  reads the data member MTLDevice * QRhiMetalNativeHandles::dev
+extern "C" Q_DECL_EXPORT
+MTLDevice *ritual_get_22QRhiMetalNativeHandles3dev(
+    QRhiMetalNativeHandles *self) {
+  return self->dev;
+}
+
+//  writes the data member MTLDevice * QRhiMetalNativeHandles::dev
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QRhiMetalNativeHandles3dev(
+    QRhiMetalNativeHandles *self,
+    MTLDevice *value) {
+  self->dev = value;
+}
+
+//  reads the data member MTLCommandQueue * QRhiMetalNativeHandles::cmdQueue
+extern "C" Q_DECL_EXPORT
+MTLCommandQueue *ritual_get_22QRhiMetalNativeHandles8cmdQueue(
+    QRhiMetalNativeHandles *self) {
+  return self->cmdQueue;
+}
+
+//  writes the data member MTLCommandQueue * QRhiMetalNativeHandles::cmdQueue
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QRhiMetalNativeHandles8cmdQueue(
+    QRhiMetalNativeHandles *self,
+    MTLCommandQueue *value) {
+  self->cmdQueue = value;
+}
+
+#endif  // QT_CONFIG(metal) || defined(Q_QDOC)

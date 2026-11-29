@@ -324,3 +324,92 @@ bool ritual_take_QQuickWebEngineAuthenticationDialogRequest(
     void *call) {
   return static_cast<CuteQQuickWebEngineAuthenticationDialogRequest *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QUrl
+//      QQuickWebEngineAuthenticationDialogRequest::m_url
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_42QQuickWebEngineAuthenticationDialogRequest5m_url(
+    QQuickWebEngineAuthenticationDialogRequest *self) {
+  return &self->m_url;
+}
+
+//  writes the data member QUrl
+//      QQuickWebEngineAuthenticationDialogRequest::m_url
+extern "C" Q_DECL_EXPORT
+void ritual_set_42QQuickWebEngineAuthenticationDialogRequest5m_url(
+    QQuickWebEngineAuthenticationDialogRequest *self,
+    const QUrl *value) {
+  self->m_url = *value;
+}
+
+//  reads the data member QString
+//      QQuickWebEngineAuthenticationDialogRequest::m_realm
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_42QQuickWebEngineAuthenticationDialogRequest7m_realm(
+    QQuickWebEngineAuthenticationDialogRequest *self) {
+  return new QString(self->m_realm);
+}
+
+//  writes the data member QString
+//      QQuickWebEngineAuthenticationDialogRequest::m_realm
+extern "C" Q_DECL_EXPORT
+void ritual_set_42QQuickWebEngineAuthenticationDialogRequest7m_realm(
+    QQuickWebEngineAuthenticationDialogRequest *self,
+    const QString *value) {
+  self->m_realm = *value;
+}
+
+//  reads the data member AuthenticationType
+//      QQuickWebEngineAuthenticationDialogRequest::m_type
+extern "C" Q_DECL_EXPORT
+QQuickWebEngineAuthenticationDialogRequest::AuthenticationType ritual_get_42QQuickWebEngineAuthenticationDialogRequest6m_type(
+    QQuickWebEngineAuthenticationDialogRequest *self) {
+  return self->m_type;
+}
+
+//  writes the data member AuthenticationType
+//      QQuickWebEngineAuthenticationDialogRequest::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_42QQuickWebEngineAuthenticationDialogRequest6m_type(
+    QQuickWebEngineAuthenticationDialogRequest *self,
+    QQuickWebEngineAuthenticationDialogRequest::AuthenticationType value) {
+  self->m_type = value;
+}
+
+//  reads the data member QString
+//      QQuickWebEngineAuthenticationDialogRequest::m_host
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_42QQuickWebEngineAuthenticationDialogRequest6m_host(
+    QQuickWebEngineAuthenticationDialogRequest *self) {
+  return new QString(self->m_host);
+}
+
+//  writes the data member QString
+//      QQuickWebEngineAuthenticationDialogRequest::m_host
+extern "C" Q_DECL_EXPORT
+void ritual_set_42QQuickWebEngineAuthenticationDialogRequest6m_host(
+    QQuickWebEngineAuthenticationDialogRequest *self,
+    const QString *value) {
+  self->m_host = *value;
+}
+
+//  reads the data member bool
+//      QQuickWebEngineAuthenticationDialogRequest::m_accepted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_42QQuickWebEngineAuthenticationDialogRequest10m_accepted(
+    QQuickWebEngineAuthenticationDialogRequest *self) {
+  return self->m_accepted;
+}
+
+//  writes the data member bool
+//      QQuickWebEngineAuthenticationDialogRequest::m_accepted
+extern "C" Q_DECL_EXPORT
+void ritual_set_42QQuickWebEngineAuthenticationDialogRequest10m_accepted(
+    QQuickWebEngineAuthenticationDialogRequest *self,
+    bool value) {
+  self->m_accepted = value;
+}

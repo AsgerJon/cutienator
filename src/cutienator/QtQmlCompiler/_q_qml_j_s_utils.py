@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -52,9 +55,8 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJSUtils that has a ritual and that Python can
   call so far, 5 names in all: 'constRefify',
   'bindablePropertyHasDefaultAccessor', 'resourceFilesFromBuildFolders',
-  'qmlSourcePathFromBuildPath', 'qmlBuildPathFromSourcePath'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'qmlSourcePathFromBuildPath', 'qmlBuildPathFromSourcePath'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,7 +100,7 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  6 of the 22 functions Qt declares: 6 a template.
+  6 of the 24 functions Qt declares: 6 a template.
 
   What to expect
   --------------
@@ -160,9 +162,8 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QQmlJSUtils::AliasResolutionVisitor yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QQmlJSUtils::AliasResolutionVisitor yet. It can be
+    made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -227,9 +228,63 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> AliasResolutionVisitor:
+      """
+      Gives a new QQmlJSUtils::AliasResolutionVisitor made by Qt's copy
+      constructor: a C++ QQmlJSUtils::AliasResolutionVisitor of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQmlJSUtils.AliasResolutionVisitor(self)
+
+    def __deepcopy__(self, memo: dict) -> AliasResolutionVisitor:
+      """As '__copy__': C++ copies a QQmlJSUtils::AliasResolutionVisitor whole."""
+      return QQmlJSUtils.AliasResolutionVisitor(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSUtils::AliasResolutionVisitor::AliasResolutionVisitor()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsutils-aliasresolutionvisitor.html
+      """
+      #  QQmlJSUtils::AliasResolutionVisitor::AliasResolutionVisitor()
+      self._noteCreation(
+          QQmlJSUtils.AliasResolutionVisitor, lambda: Rituals.call(
+              'ritual_ZN11QQmlJSUtils22AliasResolutionVisitorC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlJSUtils.AliasResolutionVisitor) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSUtils::AliasResolutionVisitor::AliasResolutionVisitor(const
+      QQmlJSUtils::AliasResolutionVisitor &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsutils-aliasresolutionvisitor.html
+
+      Parameters
+      ----------
+
+      other : QQmlJSUtils.AliasResolutionVisitor
+        Passed on as a value: Qt reads the C++
+        QQmlJSUtils::AliasResolutionVisitor, which stays Python's own.
+      """
+      #  QQmlJSUtils::AliasResolutionVisitor::AliasResolutionVisitor(const
+      #      QQmlJSUtils::AliasResolutionVisitor &other)
+      self._noteCreation(
+          QQmlJSUtils.AliasResolutionVisitor, lambda: Rituals.call(
+              'ritual_ZN11QQmlJSUtils22AliasResolutionVisitorC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -264,8 +319,10 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QQmlJSUtils::ResolvedAlias yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QQmlJSUtils::ResolvedAlias yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlJSUtils::ResolvedAlias that Python can read are attributes, 1 in all:
+    'property'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -273,6 +330,9 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
     - Qt's 'QQmlJSUtils::ResolvedAlias::~ResolvedAlias()': the destructor:
       Python removes its C++ QQmlJSUtils::ResolvedAlias by it, and has no
       other use for it.
+    - Qt's 'reads the data member ResolvedAliasTarget
+      QQmlJSUtils::ResolvedAlias::kind': gives the enum
+      'QQmlJSUtils::ResolvedAliasTarget', whose class cannot be named here.
 
     What to expect
     --------------
@@ -310,6 +370,13 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlJSUtils::ResolvedAlias, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    property = Field()
 
     #  Virtual Variables
 
@@ -317,9 +384,43 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @property.GET
+    def _getProperty(self) -> QQmlJSMetaProperty:
+      """
+      Reads Qt's data member 'QQmlJSMetaProperty
+      QQmlJSUtils::ResolvedAlias::property' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QQmlJSUtils::ResolvedAlias. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QQmlJSMetaProperty
+      #      QQmlJSUtils::ResolvedAlias::property
+      address = self.uglySide.call(
+          'ritual_get_11QQmlJSUtils13ResolvedAlias8property',
+      )
+      from . import QQmlJSMetaProperty
+      return QQmlJSMetaProperty._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @property.SET
+    def _setProperty(self, value: QQmlJSMetaProperty) -> None:
+      """
+      Writes Qt's data member 'QQmlJSMetaProperty
+      QQmlJSUtils::ResolvedAlias::property'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QQmlJSMetaProperty
+      if not isinstance(value, QQmlJSMetaProperty):
+        raise TypeException('property', value, QQmlJSMetaProperty)
+      #  writes the data member QQmlJSMetaProperty
+      #      QQmlJSUtils::ResolvedAlias::property
+      self.uglySide.call(
+          'ritual_set_11QQmlJSUtils13ResolvedAlias8property',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -329,9 +430,60 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ResolvedAlias:
+      """
+      Gives a new QQmlJSUtils::ResolvedAlias made by Qt's copy constructor: a
+      C++ QQmlJSUtils::ResolvedAlias of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QQmlJSUtils.ResolvedAlias(self)
+
+    def __deepcopy__(self, memo: dict) -> ResolvedAlias:
+      """As '__copy__': C++ copies a QQmlJSUtils::ResolvedAlias whole."""
+      return QQmlJSUtils.ResolvedAlias(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSUtils::ResolvedAlias::ResolvedAlias()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsutils-resolvedalias.html#ResolvedAlias
+      """
+      #  QQmlJSUtils::ResolvedAlias::ResolvedAlias()
+      self._noteCreation(QQmlJSUtils.ResolvedAlias, lambda: Rituals.call(
+          'ritual_ZN11QQmlJSUtils13ResolvedAliasC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlJSUtils.ResolvedAlias) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSUtils::ResolvedAlias::ResolvedAlias(const
+      QQmlJSUtils::ResolvedAlias &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsutils-resolvedalias.html#ResolvedAlias
+
+      Parameters
+      ----------
+
+      other : QQmlJSUtils.ResolvedAlias
+        Passed on as a value: Qt reads the C++ QQmlJSUtils::ResolvedAlias,
+        which stays Python's own.
+      """
+      #  QQmlJSUtils::ResolvedAlias::ResolvedAlias(const
+      #      QQmlJSUtils::ResolvedAlias &other)
+      self._noteCreation(QQmlJSUtils.ResolvedAlias, lambda: Rituals.call(
+          'ritual_ZN11QQmlJSUtils13ResolvedAliasC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -560,9 +712,53 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlJSUtils:
+    """
+    Gives a new QQmlJSUtils made by Qt's copy constructor: a C++ QQmlJSUtils
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QQmlJSUtils(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlJSUtils:
+    """As '__copy__': C++ copies a QQmlJSUtils whole."""
+    return QQmlJSUtils(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlJSUtils::QQmlJSUtils()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljsutils.html#QQmlJSUtils
+    """
+    #  QQmlJSUtils::QQmlJSUtils()
+    self._noteCreation(QQmlJSUtils, lambda: Rituals.call(
+        'ritual_ZN11QQmlJSUtilsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlJSUtils) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlJSUtils::QQmlJSUtils(const
+    QQmlJSUtils &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljsutils.html#QQmlJSUtils
+
+    Parameters
+    ----------
+
+    other : QQmlJSUtils
+      Passed on as a value: Qt reads the C++ QQmlJSUtils, which stays
+      Python's own.
+    """
+    #  QQmlJSUtils::QQmlJSUtils(const QQmlJSUtils &other)
+    self._noteCreation(QQmlJSUtils, lambda: Rituals.call(
+        'ritual_ZN11QQmlJSUtilsC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

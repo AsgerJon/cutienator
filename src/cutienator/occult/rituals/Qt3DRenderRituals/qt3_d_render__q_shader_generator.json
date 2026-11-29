@@ -8,6 +8,18 @@
     "ritual_ZNK10Qt3DRender16QShaderGenerator16createShaderCodeERK5QListI7QStringE": [
       "address", "address", "address"
     ],
-    "ritual_ZN10Qt3DRender16QShaderGeneratorD1Ev": ["nothing", "address"]
+    "ritual_ZN10Qt3DRender16QShaderGeneratorD1Ev": ["nothing", "address"],
+    "ritual_ZN10Qt3DRender16QShaderGeneratorC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender16QShaderGeneratorC1ERKS0_": ["address", "address"],
+    "ritual_get_10Qt3DRender16QShaderGenerator5graph": ["address", "address"],
+    "ritual_set_10Qt3DRender16QShaderGenerator5graph": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender16QShaderGenerator6format": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender16QShaderGenerator6format": [
+      "nothing", "address", "address"
+    ]
   }
 }

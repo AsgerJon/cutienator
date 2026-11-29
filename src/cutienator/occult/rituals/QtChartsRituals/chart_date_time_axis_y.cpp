@@ -1407,3 +1407,26 @@ void ritual_drop_ChartDateTimeAxisY__QList_qreal(QList<qreal> *self) {
 }
 
 #endif  // QT_CONFIG(charts_datetime_axis)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_datetime_axis)
+
+//  reads the data member QDateTimeAxis * ChartDateTimeAxisY::m_axis
+extern "C" Q_DECL_EXPORT
+QDateTimeAxis *ritual_get_18ChartDateTimeAxisY6m_axis(
+    ChartDateTimeAxisY *self) {
+  return self->m_axis;
+}
+
+//  writes the data member QDateTimeAxis * ChartDateTimeAxisY::m_axis
+extern "C" Q_DECL_EXPORT
+void ritual_set_18ChartDateTimeAxisY6m_axis(
+    ChartDateTimeAxisY *self,
+    QDateTimeAxis *value) {
+  self->m_axis = value;
+}
+
+#endif  // QT_CONFIG(charts_datetime_axis)

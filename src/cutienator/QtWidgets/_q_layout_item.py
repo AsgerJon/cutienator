@@ -10,10 +10,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 from . import QSizePolicy
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -42,7 +44,8 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
   'hasHeightForWidth', 'heightForWidth', 'minimumHeightForWidth',
   'invalidate', 'widget', 'layout', 'spacerItem', 'alignment',
   'setAlignment', 'controlTypes'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QLayoutItem that Python can read are
+  attributes, 1 in all: 'align'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -173,12 +176,28 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLayoutItem, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  align = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @align.GET
+  def _getAlign(self) -> Qt.Alignment:
+    """
+    Reads Qt's data member 'Qt::Alignment QLayoutItem::align'.
+    """
+    #  reads the data member Qt::Alignment QLayoutItem::align
+    return Qt.Alignment(self._callAs(
+        'QLayoutItem', 'ritual_get_11QLayoutItem5align',
+    ))
 
   def sizeHint(self) -> QSize:
     """
@@ -394,6 +413,19 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @align.SET
+  def _setAlign(self, value: Qt.Alignment) -> None:
+    """
+    Writes Qt's data member 'Qt::Alignment QLayoutItem::align'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Alignment):
+      raise TypeException('align', value, Qt.Alignment)
+    #  writes the data member Qt::Alignment QLayoutItem::align
+    self._callAs(
+        'QLayoutItem', 'ritual_set_11QLayoutItem5align', value.value,
+    )
+
   @overload(QRect)
   def setGeometry(self, a0: QRect) -> None:
     """
@@ -540,3 +572,16 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
     address = self._callAs('QLayoutItem', ritual)
     from . import QSpacerItem
     return QSpacerItem._cuteAt(address)
+
+
+#  Qt's 'QList<QLayoutItem *>': the list of QLayoutItem, which
+#  'QList[QLayoutItem]' gives. It is made here, so that there is one as soon
+#  as there can be a QLayoutItem.
+QList.createKind(
+    QLayoutItem, 'address',
+    make='ritual_list_make_QLayoutItem_ptr',
+    add='ritual_list_add_QLayoutItem_ptr',
+    size='ritual_list_size_QLayoutItem_ptr',
+    at='ritual_list_at_QLayoutItem_ptr',
+    drop='ritual_list_drop_QLayoutItem_ptr',
+)

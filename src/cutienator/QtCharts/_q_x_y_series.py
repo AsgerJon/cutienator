@@ -21,7 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject, QPointF
-  from ..QtGui import QBrush, QColor, QFont, QImage, QPen
+  from ..QtGui import QBrush, QColor, QFont, QImage, QLinearGradient, QPen
   from . import QXYSeriesPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -31,6 +31,7 @@ else:
   QColor = WAIT['QColor']
   QFont = WAIT['QFont']
   QImage = WAIT['QImage']
+  QLinearGradient = WAIT['QLinearGradient']
   QPen = WAIT['QPen']
   QPointF = WAIT['QPointF']
   QXYSeriesPrivate = WAIT['QXYSeriesPrivate']
@@ -52,7 +53,7 @@ class QXYSeries(QAbstractSeries):
   -----------
 
   Every function of Qt's QXYSeries that has a ritual and that Python can call
-  so far, 79 names in all: 'metaObject', 'tr', 'append', 'replace', 'remove',
+  so far, 85 names in all: 'metaObject', 'tr', 'append', 'replace', 'remove',
   'removePoints', 'insert', 'clear', 'count', 'points', 'pointsVector', 'at',
   '__lshift__', 'setPen', 'pen', 'setBrush', 'brush', 'setColor', 'color',
   'setSelectedColor', 'selectedColor', 'setPointsVisible', 'pointsVisible',
@@ -60,18 +61,19 @@ class QXYSeries(QAbstractSeries):
   'pointLabelsVisible', 'setPointLabelsFont', 'pointLabelsFont',
   'setPointLabelsColor', 'pointLabelsColor', 'setPointLabelsClipping',
   'pointLabelsClipping', 'isPointSelected', 'selectPoint', 'deselectPoint',
-  'setPointSelected', 'selectAllPoints', 'deselectAllPoints',
-  'setLightMarker', 'lightMarker', 'setSelectedLightMarker',
-  'selectedLightMarker', 'setMarkerSize', 'markerSize',
-  'setBestFitLineVisible', 'bestFitLineVisible', 'setBestFitLinePen',
-  'bestFitLinePen', 'setBestFitLineColor', 'bestFitLineColor',
-  'clearPointConfiguration', 'clearPointsConfiguration', 'clicked',
-  'hovered', 'pressed', 'released', 'doubleClicked', 'pointReplaced',
-  'pointRemoved', 'pointAdded', 'colorChanged', 'selectedColorChanged',
-  'pointsReplaced', 'pointLabelsFormatChanged',
-  'pointLabelsVisibilityChanged', 'pointLabelsFontChanged',
-  'pointLabelsColorChanged', 'pointLabelsClippingChanged', 'pointsRemoved',
-  'penChanged', 'selectedPointsChanged', 'lightMarkerChanged',
+  'setPointSelected', 'selectAllPoints', 'deselectAllPoints', 'selectPoints',
+  'deselectPoints', 'toggleSelection', 'selectedPoints', 'setLightMarker',
+  'lightMarker', 'setSelectedLightMarker', 'selectedLightMarker',
+  'setMarkerSize', 'markerSize', 'setBestFitLineVisible',
+  'bestFitLineVisible', 'setBestFitLinePen', 'bestFitLinePen',
+  'setBestFitLineColor', 'bestFitLineColor', 'clearPointConfiguration',
+  'clearPointsConfiguration', 'sizeBy', 'colorBy', 'clicked', 'hovered',
+  'pressed', 'released', 'doubleClicked', 'pointReplaced', 'pointRemoved',
+  'pointAdded', 'colorChanged', 'selectedColorChanged', 'pointsReplaced',
+  'pointLabelsFormatChanged', 'pointLabelsVisibilityChanged',
+  'pointLabelsFontChanged', 'pointLabelsColorChanged',
+  'pointLabelsClippingChanged', 'pointsRemoved', 'penChanged',
+  'selectedPointsChanged', 'lightMarkerChanged',
   'selectedLightMarkerChanged', 'bestFitLineVisibilityChanged',
   'bestFitLinePenChanged', 'bestFitLineColorChanged', 'markerSizeChanged',
   'd_func'. It can be made from Python, in 1 way; see '__init__'.
@@ -85,14 +87,6 @@ class QXYSeries(QAbstractSeries):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QXYSeries::~QXYSeries()': the destructor: Python never removes a
     C++ QXYSeries.
-  - Qt's 'void QXYSeries::selectPoints(const QList<int> &indexes)': names
-    'QList<int>', which has no cute class yet.
-  - Qt's 'void QXYSeries::deselectPoints(const QList<int> &indexes)': names
-    'QList<int>', which has no cute class yet.
-  - Qt's 'void QXYSeries::toggleSelection(const QList<int> &indexes)': names
-    'QList<int>', which has no cute class yet.
-  - Qt's 'QList<int> QXYSeries::selectedPoints() const': gives a type Python
-    has no way to take yet.
   - Qt's 'QPair<qreal, qreal> QXYSeries::bestFitLineEquation(bool &ok)
     const': gives a type Python has no way to take yet.
   - Qt's 'void QXYSeries::clearPointConfiguration(const int index, const
@@ -116,12 +110,6 @@ class QXYSeries(QAbstractSeries):
     Python has no way to take yet.
   - Qt's 'PointsConfigurationHash QXYSeries::pointsConfiguration() const':
     gives a type Python has no way to take yet.
-  - Qt's 'void QXYSeries::sizeBy(const QList<qreal> &sourceData, const qreal
-    minSize, const qreal maxSize)': names 'QList<qreal>', which has no cute
-    class yet.
-  - Qt's 'void QXYSeries::colorBy(const QList<qreal> &sourceData, const
-    QLinearGradient &gradient)': names 'QList<qreal>', which has no cute
-    class yet.
   - Qt's 'void QXYSeries::pointsConfigurationChanged(const
     QXYSeries::PointsConfigurationHash &configuration)': names
     'QXYSeries::PointsConfigurationHash', which has no cute class yet.
@@ -147,10 +135,9 @@ class QXYSeries(QAbstractSeries):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's QXYSeries that has no cute function yet,
-    'bestFitLineEquation', 'colorBy', 'deselectPoints', 'pointConfiguration',
-    'pointsConfiguration', 'pointsConfigurationChanged', 'selectPoints',
-    'selectedPoints', 'setPointConfiguration', 'setPointsConfiguration',
-    'sizeBy', 'toggleSelection', holds a function that raises
+    'bestFitLineEquation', 'pointConfiguration', 'pointsConfiguration',
+    'pointsConfigurationChanged', 'setPointConfiguration',
+    'setPointsConfiguration', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -507,6 +494,22 @@ class QXYSeries(QAbstractSeries):
     """
     #  bool QXYSeries::pointLabelsClipping() const
     return self.uglySide.call('ritual_ZNK9QXYSeries19pointLabelsClippingEv')
+
+  def selectedPoints(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QXYSeries::selectedPoints() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qxyseries.html#selectedPoints
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QXYSeries::selectedPoints() const
+    address = self.uglySide.call('ritual_ZNK9QXYSeries14selectedPointsEv')
+    return QList[int]._cuteOwning(address)
 
   def lightMarker(self) -> QImage:
     """
@@ -1422,6 +1425,69 @@ class QXYSeries(QAbstractSeries):
     #  void QXYSeries::deselectAllPoints()
     self.uglySide.call('ritual_ZN9QXYSeries17deselectAllPointsEv')
 
+  @overload(QList[int])
+  def selectPoints(self, indexes: QList[int]) -> None:
+    """
+    Calls Qt's 'void QXYSeries::selectPoints(const QList<int> &indexes)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qxyseries.html#selectPoints
+
+    Parameters
+    ----------
+
+    indexes : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QXYSeries::selectPoints(const QList<int> &indexes)
+    self.uglySide.call(
+        'ritual_ZN9QXYSeries12selectPointsERK5QListIiE',
+        self._valueOf(indexes),
+    )
+
+  @overload(QList[int])
+  def deselectPoints(self, indexes: QList[int]) -> None:
+    """
+    Calls Qt's 'void QXYSeries::deselectPoints(const QList<int> &indexes)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qxyseries.html#deselectPoints
+
+    Parameters
+    ----------
+
+    indexes : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QXYSeries::deselectPoints(const QList<int> &indexes)
+    self.uglySide.call(
+        'ritual_ZN9QXYSeries14deselectPointsERK5QListIiE',
+        self._valueOf(indexes),
+    )
+
+  @overload(QList[int])
+  def toggleSelection(self, indexes: QList[int]) -> None:
+    """
+    Calls Qt's 'void QXYSeries::toggleSelection(const QList<int> &indexes)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qxyseries.html#toggleSelection
+
+    Parameters
+    ----------
+
+    indexes : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QXYSeries::toggleSelection(const QList<int> &indexes)
+    self.uglySide.call(
+        'ritual_ZN9QXYSeries15toggleSelectionERK5QListIiE',
+        self._valueOf(indexes),
+    )
+
   @overload(int)
   def clearPointConfiguration(self, index: int) -> None:
     """
@@ -1450,6 +1516,76 @@ class QXYSeries(QAbstractSeries):
     """
     #  void QXYSeries::clearPointsConfiguration()
     self.uglySide.call('ritual_ZN9QXYSeries24clearPointsConfigurationEv')
+
+  @overload(QList[float], float, float)
+  def sizeBy(
+      self,
+      sourceData: QList[float],
+      minSize: float,
+      maxSize: float,
+  ) -> None:
+    """
+    Calls Qt's 'void QXYSeries::sizeBy(const QList<qreal> &sourceData, const
+    qreal minSize, const qreal maxSize)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qxyseries.html#sizeBy
+
+    Parameters
+    ----------
+
+    sourceData : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    minSize : float
+      Passed on as it is.
+
+    maxSize : float
+      Passed on as it is.
+    """
+    #  void QXYSeries::sizeBy(const QList<qreal> &sourceData, const qreal
+    #      minSize, const qreal maxSize)
+    self.uglySide.call(
+        'ritual_ZN9QXYSeries6sizeByERK5QListIdEdd',
+        self._valueOf(sourceData), minSize, maxSize,
+    )
+
+  @overload(QList[float])
+  @overload(QList[float], QLinearGradient)
+  def colorBy(
+      self,
+      sourceData: QList[float],
+      gradient: Optional[QLinearGradient] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QXYSeries::colorBy(const QList<qreal> &sourceData, const
+    QLinearGradient &gradient)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qxyseries.html#colorBy
+
+    Parameters
+    ----------
+
+    sourceData : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    gradient : Optional[QLinearGradient]
+      Passed on as a value: Qt reads the C++ QLinearGradient, which stays
+      Python's own. May be left out, as in Qt: a new 'QLinearGradient()' is
+      then passed on.
+    """
+    #  void QXYSeries::colorBy(const QList<qreal> &sourceData, const
+    #      QLinearGradient &gradient)
+    if gradient is None:
+      from ..QtGui import QLinearGradient
+      gradient = QLinearGradient()
+    self.uglySide.call(
+        'ritual_ZN9QXYSeries7colorByERK5QListIdERK15QLinearGradient',
+        self._valueOf(sourceData), self._valueOf(gradient),
+    )
 
   @overload(QPointF)
   def clicked(self, point: QPointF) -> None:
@@ -1949,30 +2085,6 @@ class QXYSeries(QAbstractSeries):
         "const': gives a type Python has no way to take yet.")
 
   @staticmethod
-  def colorBy(*__, **_) -> Never:
-    """
-    Qt's 'void QXYSeries::colorBy(const QList<qreal> &sourceData, const
-    QLinearGradient &gradient)': names 'QList<qreal>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QXYSeries.colorBy' has no cute function yet. Qt's 'void "
-        "QXYSeries::colorBy(const QList<qreal> &sourceData, const "
-        "QLinearGradient &gradient)': names 'QList<qreal>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def deselectPoints(*__, **_) -> Never:
-    """
-    Qt's 'void QXYSeries::deselectPoints(const QList<int> &indexes)': names
-    'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QXYSeries.deselectPoints' has no cute function yet. Qt's 'void "
-        "QXYSeries::deselectPoints(const QList<int> &indexes)': names "
-        "'QList<int>', which has no cute class yet.")
-
-  @staticmethod
   def pointConfiguration(*__, **_) -> Never:
     """
     Qt's 'QHash<PointConfiguration, QVariant>
@@ -2010,28 +2122,6 @@ class QXYSeries(QAbstractSeries):
         "'QXYSeries::PointsConfigurationHash', which has no cute class yet.")
 
   @staticmethod
-  def selectPoints(*__, **_) -> Never:
-    """
-    Qt's 'void QXYSeries::selectPoints(const QList<int> &indexes)': names
-    'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QXYSeries.selectPoints' has no cute function yet. Qt's 'void "
-        "QXYSeries::selectPoints(const QList<int> &indexes)': names "
-        "'QList<int>', which has no cute class yet.")
-
-  @staticmethod
-  def selectedPoints(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QXYSeries::selectedPoints() const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QXYSeries.selectedPoints' has no cute function yet. Qt's "
-        "'QList<int> QXYSeries::selectedPoints() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
   def setPointConfiguration(*__, **_) -> Never:
     """
     - Qt's 'void QXYSeries::setPointConfiguration(const int index, const
@@ -2066,27 +2156,3 @@ class QXYSeries(QAbstractSeries):
         "&pointsConfiguration)': names 'QHash<int, "
         "QHash<QXYSeries::PointConfiguration, QVariant>>', which has no "
         "cute class yet.")
-
-  @staticmethod
-  def sizeBy(*__, **_) -> Never:
-    """
-    Qt's 'void QXYSeries::sizeBy(const QList<qreal> &sourceData, const qreal
-    minSize, const qreal maxSize)': names 'QList<qreal>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QXYSeries.sizeBy' has no cute function yet. Qt's 'void "
-        "QXYSeries::sizeBy(const QList<qreal> &sourceData, const qreal "
-        "minSize, const qreal maxSize)': names 'QList<qreal>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def toggleSelection(*__, **_) -> Never:
-    """
-    Qt's 'void QXYSeries::toggleSelection(const QList<int> &indexes)': names
-    'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QXYSeries.toggleSelection' has no cute function yet. Qt's 'void "
-        "QXYSeries::toggleSelection(const QList<int> &indexes)': names "
-        "'QList<int>', which has no cute class yet.")

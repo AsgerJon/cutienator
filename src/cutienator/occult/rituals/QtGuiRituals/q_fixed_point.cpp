@@ -48,3 +48,73 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QFixedPointD1Ev(QFixedPoint *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QFixedPoint::QFixedPoint(const QFixedPoint &other)
+extern "C" Q_DECL_EXPORT
+QFixedPoint *ritual_ZN11QFixedPointC1ERKS_(const QFixedPoint *other) {
+  return new QFixedPoint(*other);
+}
+
+//  reads the data member QFixed QFixedPoint::x
+extern "C" Q_DECL_EXPORT
+QFixed *ritual_get_11QFixedPoint1x(QFixedPoint *self) {
+  return &self->x;
+}
+
+//  writes the data member QFixed QFixedPoint::x
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QFixedPoint1x(QFixedPoint *self, const QFixed *value) {
+  self->x = *value;
+}
+
+//  reads the data member QFixed QFixedPoint::y
+extern "C" Q_DECL_EXPORT
+QFixed *ritual_get_11QFixedPoint1y(QFixedPoint *self) {
+  return &self->y;
+}
+
+//  writes the data member QFixed QFixedPoint::y
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QFixedPoint1y(QFixedPoint *self, const QFixed *value) {
+  self->y = *value;
+}
+
+//  QList<QFixedPoint>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QFixedPoint> *ritual_list_make_QFixedPoint() {
+  return new QList<QFixedPoint>();
+}
+
+//  void QList<QFixedPoint>::append(const QFixedPoint &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QFixedPoint(
+    QList<QFixedPoint> *self,
+    const QFixedPoint *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QFixedPoint>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QFixedPoint(const QList<QFixedPoint> *self) {
+  return self->size();
+}
+
+//  const QFixedPoint &QList<QFixedPoint>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QFixedPoint *ritual_list_at_QFixedPoint(
+    const QList<QFixedPoint> *self,
+    long long index) {
+  return new QFixedPoint(self->at(index));
+}
+
+//  QList<QFixedPoint>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QFixedPoint(QList<QFixedPoint> *self) {
+  delete self;
+}

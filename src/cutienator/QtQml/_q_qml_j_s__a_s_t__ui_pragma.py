@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -39,6 +41,9 @@ class UiPragma(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::UiPragma that has a ritual and that
   Python can call so far, 2 names in all: 'firstSourceLocation',
   'lastSourceLocation'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQmlJS::AST::UiPragma that Python can read are
+  attributes, 6 in all: 'name', 'values', 'pragmaToken', 'pragmaIdToken',
+  'colonToken', 'semicolonToken'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,12 +89,101 @@ class UiPragma(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::UiPragma, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  name = Field()
+  values = Field()
+  pragmaToken = Field()
+  pragmaIdToken = Field()
+  colonToken = Field()
+  semicolonToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QStringView QQmlJS::AST::UiPragma::name'.
+    """
+    #  reads the data member QStringView QQmlJS::AST::UiPragma::name
+    return self.uglySide.call('ritual_get_6QQmlJS3AST8UiPragma4name')
+
+  @values.GET
+  def _getValues(self) -> Optional[QQmlJS.AST.UiPragmaValueList]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::UiPragmaValueList *
+    QQmlJS::AST::UiPragma::values'.
+    """
+    #  reads the data member UiPragmaValueList *
+    #      QQmlJS::AST::UiPragma::values
+    address = self.uglySide.call('ritual_get_6QQmlJS3AST8UiPragma6values')
+    return QQmlJS.AST.UiPragmaValueList._cuteAt(address)
+
+  @pragmaToken.GET
+  def _getPragmaToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPragma::pragmaToken' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlJS::AST::UiPragma. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiPragma::pragmaToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST8UiPragma11pragmaToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @pragmaIdToken.GET
+  def _getPragmaIdToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPragma::pragmaIdToken' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlJS::AST::UiPragma. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiPragma::pragmaIdToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST8UiPragma13pragmaIdToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @colonToken.GET
+  def _getColonToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPragma::colonToken' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlJS::AST::UiPragma. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation QQmlJS::AST::UiPragma::colonToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST8UiPragma10colonToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @semicolonToken.GET
+  def _getSemicolonToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPragma::semicolonToken' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlJS::AST::UiPragma. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiPragma::semicolonToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST8UiPragma14semicolonToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -138,6 +232,95 @@ class UiPragma(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QStringView QQmlJS::AST::UiPragma::name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QStringView QQmlJS::AST::UiPragma::name
+    self.uglySide.call('ritual_set_6QQmlJS3AST8UiPragma4name', value)
+
+  @values.SET
+  def _setValues(self, value: QQmlJS.AST.UiPragmaValueList) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::UiPragmaValueList *
+    QQmlJS::AST::UiPragma::values'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.UiPragmaValueList, NoneType)):
+      raise TypeException(
+          'values', value, QQmlJS.AST.UiPragmaValueList, NoneType)
+    #  writes the data member UiPragmaValueList *
+    #      QQmlJS::AST::UiPragma::values
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST8UiPragma6values', self._addressOf(value),
+    )
+
+  @pragmaToken.SET
+  def _setPragmaToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPragma::pragmaToken'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('pragmaToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiPragma::pragmaToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST8UiPragma11pragmaToken', self._valueOf(value),
+    )
+
+  @pragmaIdToken.SET
+  def _setPragmaIdToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPragma::pragmaIdToken'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('pragmaIdToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiPragma::pragmaIdToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST8UiPragma13pragmaIdToken',
+        self._valueOf(value),
+    )
+
+  @colonToken.SET
+  def _setColonToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPragma::colonToken'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('colonToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiPragma::colonToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST8UiPragma10colonToken', self._valueOf(value),
+    )
+
+  @semicolonToken.SET
+  def _setSemicolonToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPragma::semicolonToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('semicolonToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiPragma::semicolonToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST8UiPragma14semicolonToken',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

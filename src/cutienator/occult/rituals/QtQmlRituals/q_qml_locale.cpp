@@ -55,3 +55,64 @@ void ritual_ZN10QQmlLocaleD1Ev(QQmlLocale *self) {
 
 #endif  // QT_CONFIG(qml_locale)
 #endif  // QT_CONFIG(qml_locale)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_locale)
+#if QT_CONFIG(qml_locale)
+#include <QtCore/qlist.h>
+
+//  QQmlLocale::QQmlLocale()
+extern "C" Q_DECL_EXPORT
+QQmlLocale *ritual_ZN10QQmlLocaleC1Ev() {
+  return new QQmlLocale();
+}
+
+//  QQmlLocale::QQmlLocale(const QQmlLocale &other)
+extern "C" Q_DECL_EXPORT
+QQmlLocale *ritual_ZN10QQmlLocaleC1ERKS_(const QQmlLocale *other) {
+  return new QQmlLocale(*other);
+}
+
+//  QList<QQmlLocale::DayOfWeek>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlLocale::DayOfWeek> *ritual_list_make_QQmlLocale__DayOfWeek() {
+  return new QList<QQmlLocale::DayOfWeek>();
+}
+
+//  void QList<QQmlLocale::DayOfWeek>::append(const QQmlLocale::DayOfWeek
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlLocale__DayOfWeek(
+    QList<QQmlLocale::DayOfWeek> *self,
+    QQmlLocale::DayOfWeek element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQmlLocale::DayOfWeek>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlLocale__DayOfWeek(
+    const QList<QQmlLocale::DayOfWeek> *self) {
+  return self->size();
+}
+
+//  const QQmlLocale::DayOfWeek &QList<QQmlLocale::DayOfWeek>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QQmlLocale::DayOfWeek ritual_list_at_QQmlLocale__DayOfWeek(
+    const QList<QQmlLocale::DayOfWeek> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQmlLocale::DayOfWeek>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlLocale__DayOfWeek(
+    QList<QQmlLocale::DayOfWeek> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(qml_locale)
+#endif  // QT_CONFIG(qml_locale)

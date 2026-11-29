@@ -64,6 +64,32 @@
     ],
     "ritual_ZN19QQuick3DXrHandInput21isHandTrackingChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_19QQuick3DXrHandInput10m_isActive": ["bool", "address"],
+    "ritual_set_19QQuick3DXrHandInput10m_isActive": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuick3DXrHandInput16m_jointPositions": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuick3DXrHandInput16m_jointPositions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuick3DXrHandInput16m_jointRotations": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuick3DXrHandInput16m_jointRotations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuick3DXrHandInput14m_pokePosition": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuick3DXrHandInput14m_pokePosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuick3DXrHandInput16m_isHandTracking": ["bool", "address"],
+    "ritual_set_19QQuick3DXrHandInput16m_isHandTracking": [
+      "nothing", "address", "bool"
     ]
   }
 }

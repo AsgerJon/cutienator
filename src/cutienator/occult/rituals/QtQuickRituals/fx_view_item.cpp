@@ -181,3 +181,74 @@ bool ritual_take_FxViewItem(FxViewItem *self, const char *key, void *call) {
 
 #endif  // QT_CONFIG(quick_itemview)
 #endif  // QT_CONFIG(quick_itemview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_itemview)
+#if QT_CONFIG(quick_itemview)
+#include <QtCore/qlist.h>
+
+//  reads the data member QQuickItemView * FxViewItem::view
+extern "C" Q_DECL_EXPORT
+QQuickItemView *ritual_get_10FxViewItem4view(FxViewItem *self) {
+  return self->view;
+}
+
+//  writes the data member QQuickItemView * FxViewItem::view
+extern "C" Q_DECL_EXPORT
+void ritual_set_10FxViewItem4view(FxViewItem *self, QQuickItemView *value) {
+  self->view = value;
+}
+
+//  reads the data member QQuickItemViewAttached * FxViewItem::attached
+extern "C" Q_DECL_EXPORT
+QQuickItemViewAttached *ritual_get_10FxViewItem8attached(FxViewItem *self) {
+  return self->attached;
+}
+
+//  writes the data member QQuickItemViewAttached * FxViewItem::attached
+extern "C" Q_DECL_EXPORT
+void ritual_set_10FxViewItem8attached(
+    FxViewItem *self,
+    QQuickItemViewAttached *value) {
+  self->attached = value;
+}
+
+//  QList<FxViewItem *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<FxViewItem *> *ritual_list_make_FxViewItem_ptr() {
+  return new QList<FxViewItem *>();
+}
+
+//  void QList<FxViewItem *>::append(const FxViewItem * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_FxViewItem_ptr(
+    QList<FxViewItem *> *self,
+    FxViewItem *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<FxViewItem *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_FxViewItem_ptr(const QList<FxViewItem *> *self) {
+  return self->size();
+}
+
+//  const FxViewItem * &QList<FxViewItem *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+FxViewItem *ritual_list_at_FxViewItem_ptr(
+    const QList<FxViewItem *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<FxViewItem *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_FxViewItem_ptr(QList<FxViewItem *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(quick_itemview)
+#endif  // QT_CONFIG(quick_itemview)

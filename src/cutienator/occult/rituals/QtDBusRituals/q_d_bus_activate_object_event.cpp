@@ -334,3 +334,92 @@ bool ritual_take_QDBusActivateObjectEvent(
 }
 
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_DBUS)
+#include <QtDBus/qdbusconnection.h>
+#include <QtDBus/6.12.0/QtDBus/private/qdbusconnection_p.h>
+
+//  reads the data member QDBusConnection
+//      QDBusActivateObjectEvent::connection
+extern "C" Q_DECL_EXPORT
+QDBusConnection *ritual_get_24QDBusActivateObjectEvent10connection(
+    QDBusActivateObjectEvent *self) {
+  return &self->connection;
+}
+
+//  writes the data member QDBusConnection
+//      QDBusActivateObjectEvent::connection
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QDBusActivateObjectEvent10connection(
+    QDBusActivateObjectEvent *self,
+    const QDBusConnection *value) {
+  self->connection = *value;
+}
+
+//  reads the data member QDBusConnectionPrivate::ObjectTreeNode
+//      QDBusActivateObjectEvent::node
+extern "C" Q_DECL_EXPORT
+QDBusConnectionPrivate::ObjectTreeNode *ritual_get_24QDBusActivateObjectEvent4node(
+    QDBusActivateObjectEvent *self) {
+  return &self->node;
+}
+
+//  writes the data member QDBusConnectionPrivate::ObjectTreeNode
+//      QDBusActivateObjectEvent::node
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QDBusActivateObjectEvent4node(
+    QDBusActivateObjectEvent *self,
+    const QDBusConnectionPrivate::ObjectTreeNode *value) {
+  self->node = *value;
+}
+
+//  reads the data member int QDBusActivateObjectEvent::pathStartPos
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QDBusActivateObjectEvent12pathStartPos(
+    QDBusActivateObjectEvent *self) {
+  return self->pathStartPos;
+}
+
+//  writes the data member int QDBusActivateObjectEvent::pathStartPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QDBusActivateObjectEvent12pathStartPos(
+    QDBusActivateObjectEvent *self,
+    int value) {
+  self->pathStartPos = value;
+}
+
+//  reads the data member QDBusMessage QDBusActivateObjectEvent::message
+extern "C" Q_DECL_EXPORT
+QDBusMessage *ritual_get_24QDBusActivateObjectEvent7message(
+    QDBusActivateObjectEvent *self) {
+  return &self->message;
+}
+
+//  writes the data member QDBusMessage QDBusActivateObjectEvent::message
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QDBusActivateObjectEvent7message(
+    QDBusActivateObjectEvent *self,
+    const QDBusMessage *value) {
+  self->message = *value;
+}
+
+//  reads the data member bool QDBusActivateObjectEvent::handled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QDBusActivateObjectEvent7handled(
+    QDBusActivateObjectEvent *self) {
+  return self->handled;
+}
+
+//  writes the data member bool QDBusActivateObjectEvent::handled
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QDBusActivateObjectEvent7handled(
+    QDBusActivateObjectEvent *self,
+    bool value) {
+  self->handled = value;
+}
+
+#endif  // !defined(QT_NO_DBUS)

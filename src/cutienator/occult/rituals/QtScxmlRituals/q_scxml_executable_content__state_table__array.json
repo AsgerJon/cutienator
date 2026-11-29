@@ -25,6 +25,15 @@
     ],
     "ritual_ZN23QScxmlExecutableContent10StateTable5ArrayD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN23QScxmlExecutableContent10StateTable5ArrayC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_23QScxmlExecutableContent10StateTable5Array5start": [
+      "address", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent10StateTable5Array5start": [
+      "nothing", "address", "address"
     ]
   }
 }

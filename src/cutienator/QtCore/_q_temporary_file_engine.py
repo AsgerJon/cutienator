@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
 from . import QAbstractFileEngine, QFSFileEngine, QIODeviceBase
@@ -41,7 +43,10 @@ class QTemporaryFileEngine(QFSFileEngine):
   Python can call so far, 9 names in all: 'd_func', 'isReallyOpen',
   'setFileName', 'remove', 'rename', 'renameOverwrite', 'close', 'fileName',
   'isUnnamedFile'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  of another class that gives one back. The data members of Qt's
+  QTemporaryFileEngine that Python can read are attributes, 6 in all:
+  'templateName', 'fileMode', 'flags', 'filePathIsTemplate',
+  'filePathWasTemplate', 'unnamedFile'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -120,12 +125,81 @@ class QTemporaryFileEngine(QFSFileEngine):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTemporaryFileEngine, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  templateName = Field()
+  fileMode = Field()
+  flags = Field()
+  filePathIsTemplate = Field()
+  filePathWasTemplate = Field()
+  unnamedFile = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @templateName.GET
+  def _getTemplateName(self) -> str:
+    """
+    Reads Qt's data member 'const QString &
+    QTemporaryFileEngine::templateName'.
+    """
+    #  reads the data member const QString &
+    #      QTemporaryFileEngine::templateName
+    return self.uglySide.call(
+        'ritual_get_20QTemporaryFileEngine12templateName',
+    )
+
+  @fileMode.GET
+  def _getFileMode(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QTemporaryFileEngine::fileMode'.
+    """
+    #  reads the data member quint32 QTemporaryFileEngine::fileMode
+    return self.uglySide.call('ritual_get_20QTemporaryFileEngine8fileMode')
+
+  @flags.GET
+  def _getFlags(self) -> int:
+    """
+    Reads Qt's data member 'int QTemporaryFileEngine::flags'.
+    """
+    #  reads the data member int QTemporaryFileEngine::flags
+    return self.uglySide.call('ritual_get_20QTemporaryFileEngine5flags')
+
+  @filePathIsTemplate.GET
+  def _getFilePathIsTemplate(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTemporaryFileEngine::filePathIsTemplate'.
+    """
+    #  reads the data member bool QTemporaryFileEngine::filePathIsTemplate
+    return self.uglySide.call(
+        'ritual_get_20QTemporaryFileEngine18filePathIsTemplate',
+    )
+
+  @filePathWasTemplate.GET
+  def _getFilePathWasTemplate(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTemporaryFileEngine::filePathWasTemplate'.
+    """
+    #  reads the data member bool QTemporaryFileEngine::filePathWasTemplate
+    return self.uglySide.call(
+        'ritual_get_20QTemporaryFileEngine19filePathWasTemplate',
+    )
+
+  @unnamedFile.GET
+  def _getUnnamedFile(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTemporaryFileEngine::unnamedFile'.
+    """
+    #  reads the data member bool QTemporaryFileEngine::unnamedFile
+    return self.uglySide.call(
+        'ritual_get_20QTemporaryFileEngine11unnamedFile',
+    )
 
   def isReallyOpen(self) -> bool:
     """
@@ -180,6 +254,67 @@ class QTemporaryFileEngine(QFSFileEngine):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @fileMode.SET
+  def _setFileMode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QTemporaryFileEngine::fileMode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('fileMode', value, int)
+    #  writes the data member quint32 QTemporaryFileEngine::fileMode
+    self.uglySide.call('ritual_set_20QTemporaryFileEngine8fileMode', value)
+
+  @flags.SET
+  def _setFlags(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTemporaryFileEngine::flags'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('flags', value, int)
+    #  writes the data member int QTemporaryFileEngine::flags
+    self.uglySide.call('ritual_set_20QTemporaryFileEngine5flags', value)
+
+  @filePathIsTemplate.SET
+  def _setFilePathIsTemplate(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTemporaryFileEngine::filePathIsTemplate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('filePathIsTemplate', value, bool)
+    #  writes the data member bool QTemporaryFileEngine::filePathIsTemplate
+    self.uglySide.call(
+        'ritual_set_20QTemporaryFileEngine18filePathIsTemplate', value,
+    )
+
+  @filePathWasTemplate.SET
+  def _setFilePathWasTemplate(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTemporaryFileEngine::filePathWasTemplate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('filePathWasTemplate', value, bool)
+    #  writes the data member bool QTemporaryFileEngine::filePathWasTemplate
+    self.uglySide.call(
+        'ritual_set_20QTemporaryFileEngine19filePathWasTemplate', value,
+    )
+
+  @unnamedFile.SET
+  def _setUnnamedFile(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTemporaryFileEngine::unnamedFile'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('unnamedFile', value, bool)
+    #  writes the data member bool QTemporaryFileEngine::unnamedFile
+    self.uglySide.call(
+        'ritual_set_20QTemporaryFileEngine11unnamedFile', value,
+    )
 
   @overload(str)
   def setFileName(self, file: str) -> None:

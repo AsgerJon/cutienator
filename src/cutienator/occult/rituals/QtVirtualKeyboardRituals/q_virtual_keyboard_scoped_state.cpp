@@ -23,3 +23,41 @@ void ritual_ZN27QVirtualKeyboardScopedStateD1Ev(
     QVirtualKeyboardScopedState *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QVirtualKeyboardInputContextPrivate *
+//      QVirtualKeyboardScopedState::d
+extern "C" Q_DECL_EXPORT
+QVirtualKeyboardInputContextPrivate *ritual_get_27QVirtualKeyboardScopedState1d(
+    QVirtualKeyboardScopedState *self) {
+  return self->d;
+}
+
+//  writes the data member QVirtualKeyboardInputContextPrivate *
+//      QVirtualKeyboardScopedState::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QVirtualKeyboardScopedState1d(
+    QVirtualKeyboardScopedState *self,
+    QVirtualKeyboardInputContextPrivate *value) {
+  self->d = value;
+}
+
+//  reads the data member QVirtualKeyboardInputContextPrivate::State
+//      QVirtualKeyboardScopedState::state
+extern "C" Q_DECL_EXPORT
+QVirtualKeyboardInputContextPrivate::State ritual_get_27QVirtualKeyboardScopedState5state(
+    QVirtualKeyboardScopedState *self) {
+  return self->state;
+}
+
+//  writes the data member QVirtualKeyboardInputContextPrivate::State
+//      QVirtualKeyboardScopedState::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QVirtualKeyboardScopedState5state(
+    QVirtualKeyboardScopedState *self,
+    QVirtualKeyboardInputContextPrivate::State value) {
+  self->state = value;
+}

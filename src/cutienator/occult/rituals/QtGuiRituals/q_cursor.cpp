@@ -191,3 +191,56 @@ bool ritual_ZneRK7QCursorS1_(const QCursor *lhs, const QCursor *rhs) {
 }
 
 #endif  // !defined(QT_NO_CURSOR)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_CURSOR)
+#include <QtCore/qlist.h>
+
+//  reads the data member QCursorData * QCursor::d
+extern "C" Q_DECL_EXPORT
+QCursorData *ritual_get_7QCursor1d(QCursor *self) {
+  return self->d;
+}
+
+//  writes the data member QCursorData * QCursor::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QCursor1d(QCursor *self, QCursorData *value) {
+  self->d = value;
+}
+
+//  QList<QCursor>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QCursor> *ritual_list_make_QCursor() {
+  return new QList<QCursor>();
+}
+
+//  void QList<QCursor>::append(const QCursor &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QCursor(QList<QCursor> *self, const QCursor *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QCursor>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QCursor(const QList<QCursor> *self) {
+  return self->size();
+}
+
+//  const QCursor &QList<QCursor>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QCursor *ritual_list_at_QCursor(
+    const QList<QCursor> *self,
+    long long index) {
+  return new QCursor(self->at(index));
+}
+
+//  QList<QCursor>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QCursor(QList<QCursor> *self) {
+  delete self;
+}
+
+#endif  // !defined(QT_NO_CURSOR)

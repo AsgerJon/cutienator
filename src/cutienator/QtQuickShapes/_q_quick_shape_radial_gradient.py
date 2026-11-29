@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -49,7 +51,10 @@ class QQuickShapeRadialGradient(QQuickShapeGradient):
   'focalX', 'setFocalX', 'focalY', 'setFocalY', 'focalRadius',
   'setFocalRadius', 'centerXChanged', 'centerYChanged', 'focalXChanged',
   'focalYChanged', 'centerRadiusChanged', 'focalRadiusChanged'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickShapeRadialGradient that Python can read are attributes, 4 in all:
+  'm_centerPoint', 'm_focalPoint', 'm_centerRadius', 'm_focalRadius'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -147,12 +152,71 @@ class QQuickShapeRadialGradient(QQuickShapeGradient):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickShapeRadialGradient, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_centerPoint = Field()
+  m_focalPoint = Field()
+  m_centerRadius = Field()
+  m_focalRadius = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_centerPoint.GET
+  def _getM_centerPoint(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickShapeRadialGradient::m_centerPoint'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickShapeRadialGradient. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPointF QQuickShapeRadialGradient::m_centerPoint
+    address = self.uglySide.call(
+        'ritual_get_25QQuickShapeRadialGradient13m_centerPoint',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_focalPoint.GET
+  def _getM_focalPoint(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickShapeRadialGradient::m_focalPoint'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickShapeRadialGradient. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPointF QQuickShapeRadialGradient::m_focalPoint
+    address = self.uglySide.call(
+        'ritual_get_25QQuickShapeRadialGradient12m_focalPoint',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_centerRadius.GET
+  def _getM_centerRadius(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickShapeRadialGradient::m_centerRadius'.
+    """
+    #  reads the data member qreal QQuickShapeRadialGradient::m_centerRadius
+    return self.uglySide.call(
+        'ritual_get_25QQuickShapeRadialGradient14m_centerRadius',
+    )
+
+  @m_focalRadius.GET
+  def _getM_focalRadius(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickShapeRadialGradient::m_focalRadius'.
+    """
+    #  reads the data member qreal QQuickShapeRadialGradient::m_focalRadius
+    return self.uglySide.call(
+        'ritual_get_25QQuickShapeRadialGradient13m_focalRadius',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -251,6 +315,66 @@ class QQuickShapeRadialGradient(QQuickShapeGradient):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_centerPoint.SET
+  def _setM_centerPoint(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF
+    QQuickShapeRadialGradient::m_centerPoint'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_centerPoint', value, QPointF)
+    #  writes the data member QPointF
+    #      QQuickShapeRadialGradient::m_centerPoint
+    self.uglySide.call(
+        'ritual_set_25QQuickShapeRadialGradient13m_centerPoint',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_focalPoint.SET
+  def _setM_focalPoint(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF
+    QQuickShapeRadialGradient::m_focalPoint'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_focalPoint', value, QPointF)
+    #  writes the data member QPointF QQuickShapeRadialGradient::m_focalPoint
+    self.uglySide.call(
+        'ritual_set_25QQuickShapeRadialGradient12m_focalPoint',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_centerRadius.SET
+  def _setM_centerRadius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickShapeRadialGradient::m_centerRadius'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_centerRadius', value, int, float)
+    #  writes the data member qreal QQuickShapeRadialGradient::m_centerRadius
+    self.uglySide.call(
+        'ritual_set_25QQuickShapeRadialGradient14m_centerRadius', value,
+    )
+
+  @m_focalRadius.SET
+  def _setM_focalRadius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickShapeRadialGradient::m_focalRadius'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_focalRadius', value, int, float)
+    #  writes the data member qreal QQuickShapeRadialGradient::m_focalRadius
+    self.uglySide.call(
+        'ritual_set_25QQuickShapeRadialGradient13m_focalRadius', value,
+    )
 
   @overload(float)
   def setCenterX(self, v: float) -> None:

@@ -8,6 +8,142 @@
     "ritual_ZN19QMetalCommandBuffer7destroyEv": ["nothing", "address"],
     "ritual_take_QMetalCommandBuffer": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_19QMetalCommandBuffer1d": ["address", "address"],
+    "ritual_set_19QMetalCommandBuffer1d": ["nothing", "address", "address"],
+    "ritual_get_19QMetalCommandBuffer19nativeHandlesStruct": [
+      "address", "address"
+    ],
+    "ritual_set_19QMetalCommandBuffer19nativeHandlesStruct": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QMetalCommandBuffer13recordingPass": ["int", "address"],
+    "ritual_set_19QMetalCommandBuffer13recordingPass": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QMetalCommandBuffer13currentTarget": ["address", "address"],
+    "ritual_set_19QMetalCommandBuffer13currentTarget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QMetalCommandBuffer23currentGraphicsPipeline": [
+      "address", "address"
+    ],
+    "ritual_set_19QMetalCommandBuffer23currentGraphicsPipeline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QMetalCommandBuffer22currentComputePipeline": [
+      "address", "address"
+    ],
+    "ritual_set_19QMetalCommandBuffer22currentComputePipeline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QMetalCommandBuffer25currentPipelineGeneration": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QMetalCommandBuffer25currentPipelineGeneration": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QMetalCommandBuffer18currentGraphicsSrb": [
+      "address", "address"
+    ],
+    "ritual_set_19QMetalCommandBuffer18currentGraphicsSrb": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QMetalCommandBuffer17currentComputeSrb": [
+      "address", "address"
+    ],
+    "ritual_set_19QMetalCommandBuffer17currentComputeSrb": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QMetalCommandBuffer20currentSrbGeneration": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QMetalCommandBuffer20currentSrbGeneration": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QMetalCommandBuffer14currentResSlot": ["int", "address"],
+    "ritual_set_19QMetalCommandBuffer14currentResSlot": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QMetalCommandBuffer18currentIndexBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_19QMetalCommandBuffer18currentIndexBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QMetalCommandBuffer18currentIndexOffset": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QMetalCommandBuffer18currentIndexOffset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QMetalCommandBuffer18currentIndexFormat": [
+      "int", "address"
+    ],
+    "ritual_set_19QMetalCommandBuffer18currentIndexFormat": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QMetalCommandBuffer15currentCullMode": ["int", "address"],
+    "ritual_set_19QMetalCommandBuffer15currentCullMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QMetalCommandBuffer23currentTriangleFillMode": [
+      "int", "address"
+    ],
+    "ritual_set_19QMetalCommandBuffer23currentTriangleFillMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QMetalCommandBuffer20currentDepthClipMode": [
+      "int", "address"
+    ],
+    "ritual_set_19QMetalCommandBuffer20currentDepthClipMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QMetalCommandBuffer23currentFrontFaceWinding": [
+      "int", "address"
+    ],
+    "ritual_set_19QMetalCommandBuffer23currentFrontFaceWinding": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QMetalCommandBuffer19hasCustomScissorSet": [
+      "bool", "address"
+    ],
+    "ritual_set_19QMetalCommandBuffer19hasCustomScissorSet": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QMetalCommandBuffer14currentScissor": [
+      "address", "address"
+    ],
+    "ritual_set_19QMetalCommandBuffer14currentScissor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QMetalCommandBuffer15currentViewport": [
+      "address", "address"
+    ],
+    "ritual_set_19QMetalCommandBuffer15currentViewport": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QMetalCommandBuffer20hasBlendConstantsSet": [
+      "bool", "address"
+    ],
+    "ritual_set_19QMetalCommandBuffer20hasBlendConstantsSet": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QMetalCommandBuffer21currentBlendConstants": [
+      "address", "address"
+    ],
+    "ritual_set_19QMetalCommandBuffer21currentBlendConstants": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QMetalCommandBuffer16hasStencilRefSet": ["bool", "address"],
+    "ritual_set_19QMetalCommandBuffer16hasStencilRefSet": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QMetalCommandBuffer17currentStencilRef": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QMetalCommandBuffer17currentStencilRef": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

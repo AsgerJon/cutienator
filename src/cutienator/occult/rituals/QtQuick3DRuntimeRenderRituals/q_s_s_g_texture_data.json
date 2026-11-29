@@ -5,6 +5,18 @@
     "adedtexture_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN15QSSGTextureDataD1Ev": ["nothing", "address"]
+    "ritual_ZN15QSSGTextureDataD1Ev": ["nothing", "address"],
+    "ritual_ZN15QSSGTextureDataC1Ev": ["address"],
+    "ritual_ZN15QSSGTextureDataC1ERKS_": ["address", "address"],
+    "ritual_get_15QSSGTextureData4data": ["address", "address"],
+    "ritual_set_15QSSGTextureData4data": ["nothing", "address", "address"],
+    "ritual_get_15QSSGTextureData15dataSizeInBytes": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QSSGTextureData15dataSizeInBytes": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QSSGTextureData6format": ["address", "address"],
+    "ritual_set_15QSSGTextureData6format": ["nothing", "address", "address"]
   }
 }

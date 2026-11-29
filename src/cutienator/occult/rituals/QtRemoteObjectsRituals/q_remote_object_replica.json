@@ -72,6 +72,15 @@
     ],
     "ritual_own_ZN20QRemoteObjectReplica10initializeEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_list_make_QRemoteObjectReplica_ptr": ["address"],
+    "ritual_list_add_QRemoteObjectReplica_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QRemoteObjectReplica_ptr": ["long long", "address"],
+    "ritual_list_at_QRemoteObjectReplica_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QRemoteObjectReplica_ptr": ["nothing", "address"]
   }
 }

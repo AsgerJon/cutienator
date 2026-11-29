@@ -27,3 +27,108 @@ void ritual_ZN6QQmlJS17DiagnosticMessageD1Ev(
     QQmlJS::DiagnosticMessage *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtQml/6.12.0/QtQml/private/qqmljssourcelocation_p.h>
+#include <QtCore/qlist.h>
+
+//  QQmlJS::DiagnosticMessage::DiagnosticMessage()
+extern "C" Q_DECL_EXPORT
+QQmlJS::DiagnosticMessage *ritual_ZN6QQmlJS17DiagnosticMessageC1Ev() {
+  return new QQmlJS::DiagnosticMessage();
+}
+
+//  QQmlJS::DiagnosticMessage::DiagnosticMessage(const
+//      QQmlJS::DiagnosticMessage &other)
+extern "C" Q_DECL_EXPORT
+QQmlJS::DiagnosticMessage *ritual_ZN6QQmlJS17DiagnosticMessageC1ERKS0_(
+    const QQmlJS::DiagnosticMessage *other) {
+  return new QQmlJS::DiagnosticMessage(*other);
+}
+
+//  reads the data member QString QQmlJS::DiagnosticMessage::message
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS17DiagnosticMessage7message(
+    QQmlJS::DiagnosticMessage *self) {
+  return new QString(self->message);
+}
+
+//  writes the data member QString QQmlJS::DiagnosticMessage::message
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS17DiagnosticMessage7message(
+    QQmlJS::DiagnosticMessage *self,
+    const QString *value) {
+  self->message = *value;
+}
+
+//  reads the data member QtMsgType QQmlJS::DiagnosticMessage::type
+extern "C" Q_DECL_EXPORT
+QtMsgType ritual_get_6QQmlJS17DiagnosticMessage4type(
+    QQmlJS::DiagnosticMessage *self) {
+  return self->type;
+}
+
+//  writes the data member QtMsgType QQmlJS::DiagnosticMessage::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS17DiagnosticMessage4type(
+    QQmlJS::DiagnosticMessage *self,
+    QtMsgType value) {
+  self->type = value;
+}
+
+//  reads the data member SourceLocation QQmlJS::DiagnosticMessage::loc
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS17DiagnosticMessage3loc(
+    QQmlJS::DiagnosticMessage *self) {
+  return &self->loc;
+}
+
+//  writes the data member SourceLocation QQmlJS::DiagnosticMessage::loc
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS17DiagnosticMessage3loc(
+    QQmlJS::DiagnosticMessage *self,
+    const QQmlJS::SourceLocation *value) {
+  self->loc = *value;
+}
+
+//  QList<QQmlJS::DiagnosticMessage>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlJS::DiagnosticMessage> *ritual_list_make_QQmlJS__DiagnosticMessage() {
+  return new QList<QQmlJS::DiagnosticMessage>();
+}
+
+//  void QList<QQmlJS::DiagnosticMessage>::append(const
+//      QQmlJS::DiagnosticMessage &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlJS__DiagnosticMessage(
+    QList<QQmlJS::DiagnosticMessage> *self,
+    const QQmlJS::DiagnosticMessage *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQmlJS::DiagnosticMessage>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlJS__DiagnosticMessage(
+    const QList<QQmlJS::DiagnosticMessage> *self) {
+  return self->size();
+}
+
+//  const QQmlJS::DiagnosticMessage
+//      &QList<QQmlJS::DiagnosticMessage>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQmlJS::DiagnosticMessage *ritual_list_at_QQmlJS__DiagnosticMessage(
+    const QList<QQmlJS::DiagnosticMessage> *self,
+    long long index) {
+  return new QQmlJS::DiagnosticMessage(self->at(index));
+}
+
+//  QList<QQmlJS::DiagnosticMessage>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlJS__DiagnosticMessage(
+    QList<QQmlJS::DiagnosticMessage> *self) {
+  delete self;
+}

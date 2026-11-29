@@ -14,10 +14,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from . import QDBusIntrospection
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QDBusXmlParser(CuteMixin, metaclass=MetaCute):
@@ -31,7 +39,9 @@ class QDBusXmlParser(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QDBusXmlParser that has a ritual and that Python can
   call so far, 2 names in all: 'readNextStartElement',
   'updateCurrentLocation'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QDBusXmlParser that Python can read are attributes, 4 in all: 'm_service',
+  'm_path', 'm_currentLocation', 'm_reporter'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +93,15 @@ class QDBusXmlParser(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDBusXmlParser, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_service = Field()
+  m_path = Field()
+  m_currentLocation = Field()
+  m_reporter = Field()
 
   #  Virtual Variables
 
@@ -90,9 +109,114 @@ class QDBusXmlParser(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_service.GET
+  def _getM_service(self) -> str:
+    """
+    Reads Qt's data member 'QString QDBusXmlParser::m_service'.
+    """
+    #  reads the data member QString QDBusXmlParser::m_service
+    return self.uglySide.call('ritual_get_14QDBusXmlParser9m_service')
+
+  @m_path.GET
+  def _getM_path(self) -> str:
+    """
+    Reads Qt's data member 'QString QDBusXmlParser::m_path'.
+    """
+    #  reads the data member QString QDBusXmlParser::m_path
+    return self.uglySide.call('ritual_get_14QDBusXmlParser6m_path')
+
+  @m_currentLocation.GET
+  def _getM_currentLocation(self) -> QDBusIntrospection.SourceLocation:
+    """
+    Reads Qt's data member 'QDBusIntrospection::SourceLocation
+    QDBusXmlParser::m_currentLocation' in place: what it gives stands for the
+    member itself, and a change made through it changes this QDBusXmlParser.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QDBusIntrospection::SourceLocation
+    #      QDBusXmlParser::m_currentLocation
+    address = self.uglySide.call(
+        'ritual_get_14QDBusXmlParser17m_currentLocation',
+    )
+    return QDBusIntrospection.SourceLocation._cuteInside(address, self)
+
+  @m_reporter.GET
+  def _getM_reporter(
+      self,
+  ) -> Optional[QDBusIntrospection.DiagnosticsReporter]:
+    """
+    Reads Qt's data member 'QDBusIntrospection::DiagnosticsReporter *
+    QDBusXmlParser::m_reporter'.
+    """
+    #  reads the data member QDBusIntrospection::DiagnosticsReporter *
+    #      QDBusXmlParser::m_reporter
+    address = self.uglySide.call('ritual_get_14QDBusXmlParser10m_reporter')
+    return QDBusIntrospection.DiagnosticsReporter._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_service.SET
+  def _setM_service(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDBusXmlParser::m_service'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_service', value, str)
+    #  writes the data member QString QDBusXmlParser::m_service
+    self.uglySide.call('ritual_set_14QDBusXmlParser9m_service', value)
+
+  @m_path.SET
+  def _setM_path(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDBusXmlParser::m_path'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_path', value, str)
+    #  writes the data member QString QDBusXmlParser::m_path
+    self.uglySide.call('ritual_set_14QDBusXmlParser6m_path', value)
+
+  @m_currentLocation.SET
+  def _setM_currentLocation(
+      self,
+      value: QDBusIntrospection.SourceLocation,
+  ) -> None:
+    """
+    Writes Qt's data member 'QDBusIntrospection::SourceLocation
+    QDBusXmlParser::m_currentLocation'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QDBusIntrospection.SourceLocation):
+      raise TypeException(
+          'm_currentLocation', value, QDBusIntrospection.SourceLocation)
+    #  writes the data member QDBusIntrospection::SourceLocation
+    #      QDBusXmlParser::m_currentLocation
+    self.uglySide.call(
+        'ritual_set_14QDBusXmlParser17m_currentLocation',
+        self._valueOf(value),
+    )
+
+  @m_reporter.SET
+  def _setM_reporter(
+      self,
+      value: QDBusIntrospection.DiagnosticsReporter,
+  ) -> None:
+    """
+    Writes Qt's data member 'QDBusIntrospection::DiagnosticsReporter *
+    QDBusXmlParser::m_reporter'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QDBusIntrospection.DiagnosticsReporter, NoneType)):
+      raise TypeException(
+          'm_reporter', value, QDBusIntrospection.DiagnosticsReporter, NoneType)
+    #  writes the data member QDBusIntrospection::DiagnosticsReporter *
+    #      QDBusXmlParser::m_reporter
+    self.uglySide.call(
+        'ritual_set_14QDBusXmlParser10m_reporter', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

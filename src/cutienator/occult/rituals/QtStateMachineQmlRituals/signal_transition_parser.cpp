@@ -90,3 +90,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN22SignalTransitionParserD1Ev(SignalTransitionParser *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  SignalTransitionParser::SignalTransitionParser()
+extern "C" Q_DECL_EXPORT
+SignalTransitionParser *ritual_ZN22SignalTransitionParserC1Ev() {
+  return new SignalTransitionParser();
+}
+
+//  SignalTransitionParser::SignalTransitionParser(const
+//      SignalTransitionParser &other)
+extern "C" Q_DECL_EXPORT
+SignalTransitionParser *ritual_ZN22SignalTransitionParserC1ERKS_(
+    const SignalTransitionParser *other) {
+  return new SignalTransitionParser(*other);
+}

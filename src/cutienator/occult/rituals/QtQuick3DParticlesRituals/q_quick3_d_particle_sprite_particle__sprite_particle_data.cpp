@@ -13,3 +13,142 @@ void ritual_ZN30QQuick3DParticleSpriteParticle18SpriteParticleDataD1Ev(
     QQuick3DParticleSpriteParticle::SpriteParticleData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qvectornd.h>
+
+//  QQuick3DParticleSpriteParticle::SpriteParticleData::SpriteParticleData()
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleSpriteParticle::SpriteParticleData *ritual_ZN30QQuick3DParticleSpriteParticle18SpriteParticleDataC1Ev() {
+  return new QQuick3DParticleSpriteParticle::SpriteParticleData();
+}
+
+//  QQuick3DParticleSpriteParticle::SpriteParticleData::SpriteParticleData(co
+//      nst QQuick3DParticleSpriteParticle::SpriteParticleData &other)
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleSpriteParticle::SpriteParticleData *ritual_ZN30QQuick3DParticleSpriteParticle18SpriteParticleDataC1ERKS0_(
+    const QQuick3DParticleSpriteParticle::SpriteParticleData *other) {
+  return new QQuick3DParticleSpriteParticle::SpriteParticleData(*other);
+}
+
+//  reads the data member QVector3D
+//      QQuick3DParticleSpriteParticle::SpriteParticleData::position
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_30QQuick3DParticleSpriteParticle18SpriteParticleData8position(
+    QQuick3DParticleSpriteParticle::SpriteParticleData *self) {
+  return &self->position;
+}
+
+//  writes the data member QVector3D
+//      QQuick3DParticleSpriteParticle::SpriteParticleData::position
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteParticle18SpriteParticleData8position(
+    QQuick3DParticleSpriteParticle::SpriteParticleData *self,
+    const QVector3D *value) {
+  self->position = *value;
+}
+
+//  reads the data member QVector3D
+//      QQuick3DParticleSpriteParticle::SpriteParticleData::rotation
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_30QQuick3DParticleSpriteParticle18SpriteParticleData8rotation(
+    QQuick3DParticleSpriteParticle::SpriteParticleData *self) {
+  return &self->rotation;
+}
+
+//  writes the data member QVector3D
+//      QQuick3DParticleSpriteParticle::SpriteParticleData::rotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteParticle18SpriteParticleData8rotation(
+    QQuick3DParticleSpriteParticle::SpriteParticleData *self,
+    const QVector3D *value) {
+  self->rotation = *value;
+}
+
+//  reads the data member QVector4D
+//      QQuick3DParticleSpriteParticle::SpriteParticleData::color
+extern "C" Q_DECL_EXPORT
+QVector4D *ritual_get_30QQuick3DParticleSpriteParticle18SpriteParticleData5color(
+    QQuick3DParticleSpriteParticle::SpriteParticleData *self) {
+  return &self->color;
+}
+
+//  writes the data member QVector4D
+//      QQuick3DParticleSpriteParticle::SpriteParticleData::color
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteParticle18SpriteParticleData5color(
+    QQuick3DParticleSpriteParticle::SpriteParticleData *self,
+    const QVector4D *value) {
+  self->color = *value;
+}
+
+//  reads the data member float
+//      QQuick3DParticleSpriteParticle::SpriteParticleData::size
+extern "C" Q_DECL_EXPORT
+float ritual_get_30QQuick3DParticleSpriteParticle18SpriteParticleData4size(
+    QQuick3DParticleSpriteParticle::SpriteParticleData *self) {
+  return self->size;
+}
+
+//  writes the data member float
+//      QQuick3DParticleSpriteParticle::SpriteParticleData::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteParticle18SpriteParticleData4size(
+    QQuick3DParticleSpriteParticle::SpriteParticleData *self,
+    float value) {
+  self->size = value;
+}
+
+//  reads the data member float
+//      QQuick3DParticleSpriteParticle::SpriteParticleData::age
+extern "C" Q_DECL_EXPORT
+float ritual_get_30QQuick3DParticleSpriteParticle18SpriteParticleData3age(
+    QQuick3DParticleSpriteParticle::SpriteParticleData *self) {
+  return self->age;
+}
+
+//  writes the data member float
+//      QQuick3DParticleSpriteParticle::SpriteParticleData::age
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteParticle18SpriteParticleData3age(
+    QQuick3DParticleSpriteParticle::SpriteParticleData *self,
+    float value) {
+  self->age = value;
+}
+
+//  reads the data member float
+//      QQuick3DParticleSpriteParticle::SpriteParticleData::animationFrame
+extern "C" Q_DECL_EXPORT
+float ritual_get_30QQuick3DParticleSpriteParticle18SpriteParticleData14animationFrame(
+    QQuick3DParticleSpriteParticle::SpriteParticleData *self) {
+  return self->animationFrame;
+}
+
+//  writes the data member float
+//      QQuick3DParticleSpriteParticle::SpriteParticleData::animationFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteParticle18SpriteParticleData14animationFrame(
+    QQuick3DParticleSpriteParticle::SpriteParticleData *self,
+    float value) {
+  self->animationFrame = value;
+}
+
+//  reads the data member int
+//      QQuick3DParticleSpriteParticle::SpriteParticleData::emitterIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QQuick3DParticleSpriteParticle18SpriteParticleData12emitterIndex(
+    QQuick3DParticleSpriteParticle::SpriteParticleData *self) {
+  return self->emitterIndex;
+}
+
+//  writes the data member int
+//      QQuick3DParticleSpriteParticle::SpriteParticleData::emitterIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteParticle18SpriteParticleData12emitterIndex(
+    QQuick3DParticleSpriteParticle::SpriteParticleData *self,
+    int value) {
+  self->emitterIndex = value;
+}

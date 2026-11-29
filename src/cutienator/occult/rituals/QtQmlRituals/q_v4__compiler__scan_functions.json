@@ -266,6 +266,31 @@
     ],
     "ritual_own_ZN3QV48Compiler13ScanFunctions24throwRecursionDepthErrorEv": [
       "nothing", "address"
+    ],
+    "ritual_get_3QV48Compiler13ScanFunctions3_cg": ["address", "address"],
+    "ritual_set_3QV48Compiler13ScanFunctions3_cg": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler13ScanFunctions11_sourceCode": [
+      "text", "address"
+    ],
+    "ritual_get_3QV48Compiler13ScanFunctions8_context": [
+      "address", "address"
+    ],
+    "ritual_set_3QV48Compiler13ScanFunctions8_context": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler13ScanFunctions15_allowFuncDecls": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV48Compiler13ScanFunctions15_allowFuncDecls": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler13ScanFunctions18defaultProgramType": [
+      "int", "address"
+    ],
+    "ritual_set_3QV48Compiler13ScanFunctions18defaultProgramType": [
+      "nothing", "address", "int"
     ]
   }
 }

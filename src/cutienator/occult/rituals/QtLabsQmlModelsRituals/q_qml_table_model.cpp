@@ -1405,3 +1405,39 @@ void ritual_own_ZN14QQmlTableModel14setDataPrivateERK11QModelIndexRK7QString8QVa
 
 #endif  // QT_CONFIG(qml_table_model)
 #endif  // QT_CONFIG(qml_table_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_table_model)
+#if QT_CONFIG(qml_table_model)
+
+//  reads the data member QVariantList QQmlTableModel::mRows
+extern "C" Q_DECL_EXPORT
+QList<QVariant> *ritual_get_14QQmlTableModel5mRows(QQmlTableModel *self) {
+  return &self->mRows;
+}
+
+//  writes the data member QVariantList QQmlTableModel::mRows
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlTableModel5mRows(
+    QQmlTableModel *self,
+    const QList<QVariant> *value) {
+  self->mRows = *value;
+}
+
+//  reads the data member int QQmlTableModel::mRowCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QQmlTableModel9mRowCount(QQmlTableModel *self) {
+  return self->mRowCount;
+}
+
+//  writes the data member int QQmlTableModel::mRowCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlTableModel9mRowCount(QQmlTableModel *self, int value) {
+  self->mRowCount = value;
+}
+
+#endif  // QT_CONFIG(qml_table_model)
+#endif  // QT_CONFIG(qml_table_model)

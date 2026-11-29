@@ -12,3 +12,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18IntermediateBufferD1Ev(IntermediateBuffer *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  IntermediateBuffer::IntermediateBuffer()
+extern "C" Q_DECL_EXPORT
+IntermediateBuffer *ritual_ZN18IntermediateBufferC1Ev() {
+  return new IntermediateBuffer();
+}
+
+//  IntermediateBuffer::IntermediateBuffer(const IntermediateBuffer &other)
+extern "C" Q_DECL_EXPORT
+IntermediateBuffer *ritual_ZN18IntermediateBufferC1ERKS_(
+    const IntermediateBuffer *other) {
+  return new IntermediateBuffer(*other);
+}

@@ -318,3 +318,25 @@ bool ritual_take_SizeWatcher(
     void *call) {
   return static_cast<CuteSizeWatcher *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtRemoteObjects/6.12.0/QtRemoteObjects/private/qremoteobjectabstractitemmodeltypes_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QtPrivate::IndexList SizeWatcher::parentList
+extern "C" Q_DECL_EXPORT
+QList<QtPrivate::ModelIndex> *ritual_get_11SizeWatcher10parentList(
+    SizeWatcher *self) {
+  return &self->parentList;
+}
+
+//  writes the data member QtPrivate::IndexList SizeWatcher::parentList
+extern "C" Q_DECL_EXPORT
+void ritual_set_11SizeWatcher10parentList(
+    SizeWatcher *self,
+    const QList<QtPrivate::ModelIndex> *value) {
+  self->parentList = *value;
+}

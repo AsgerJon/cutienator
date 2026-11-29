@@ -14,6 +14,42 @@
     ],
     "ritual_take_Qt3DAnimation_QChannelMappingPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_13Qt3DAnimation22QChannelMappingPrivate13m_channelName": [
+      "text", "address"
+    ],
+    "ritual_set_13Qt3DAnimation22QChannelMappingPrivate13m_channelName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13Qt3DAnimation22QChannelMappingPrivate8m_target": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation22QChannelMappingPrivate8m_target": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation22QChannelMappingPrivate10m_property": [
+      "text", "address"
+    ],
+    "ritual_set_13Qt3DAnimation22QChannelMappingPrivate10m_property": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13Qt3DAnimation22QChannelMappingPrivate14m_propertyName": [
+      "chars", "address"
+    ],
+    "ritual_set_13Qt3DAnimation22QChannelMappingPrivate14m_propertyName": [
+      "nothing", "address", "chars"
+    ],
+    "ritual_get_13Qt3DAnimation22QChannelMappingPrivate6m_type": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation22QChannelMappingPrivate6m_type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13Qt3DAnimation22QChannelMappingPrivate16m_componentCount": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation22QChannelMappingPrivate16m_componentCount": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -354,3 +354,48 @@ QImage::Format ritual_own_ZNK19QRasterBackingStore6formatEv(
 }
 
 #endif  // (defined(Q_OS_DARWIN)) || (defined(Q_OS_QNX)) || (defined(Q_OS_ANDROID)) || (defined(Q_OS_HARMONY))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (defined(Q_OS_DARWIN)) || (defined(Q_OS_QNX)) || (defined(Q_OS_ANDROID)) || (defined(Q_OS_HARMONY))
+
+//  QRasterBackingStore::QRasterBackingStore(const QRasterBackingStore
+//      &other)
+extern "C" Q_DECL_EXPORT
+QRasterBackingStore *ritual_ZN19QRasterBackingStoreC1ERKS_(
+    const QRasterBackingStore *other) {
+  return new CuteQRasterBackingStore(*other);
+}
+
+//  reads the data member QImage QRasterBackingStore::m_image
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_19QRasterBackingStore7m_image(QRasterBackingStore *self) {
+  return &self->m_image;
+}
+
+//  writes the data member QImage QRasterBackingStore::m_image
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QRasterBackingStore7m_image(
+    QRasterBackingStore *self,
+    const QImage *value) {
+  self->m_image = *value;
+}
+
+//  reads the data member QSize QRasterBackingStore::m_requestedSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_19QRasterBackingStore15m_requestedSize(
+    QRasterBackingStore *self) {
+  return &self->m_requestedSize;
+}
+
+//  writes the data member QSize QRasterBackingStore::m_requestedSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QRasterBackingStore15m_requestedSize(
+    QRasterBackingStore *self,
+    const QSize *value) {
+  self->m_requestedSize = *value;
+}
+
+#endif  // (defined(Q_OS_DARWIN)) || (defined(Q_OS_QNX)) || (defined(Q_OS_ANDROID)) || (defined(Q_OS_HARMONY))

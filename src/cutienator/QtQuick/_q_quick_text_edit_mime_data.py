@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -44,7 +46,9 @@ class QQuickTextEditMimeData(QMimeData):
 
   Every function of Qt's QQuickTextEditMimeData that has a ritual and that
   Python can call so far, 3 names in all: 'formats', 'retrieveData', 'setup'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QQuickTextEditMimeData that Python can read are attributes, 1 in all:
+  'fragment'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -85,12 +89,34 @@ class QQuickTextEditMimeData(QMimeData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTextEditMimeData, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  fragment = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @fragment.GET
+  def _getFragment(self) -> QTextDocumentFragment:
+    """
+    Reads Qt's data member 'QTextDocumentFragment
+    QQuickTextEditMimeData::fragment' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickTextEditMimeData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QTextDocumentFragment
+    #      QQuickTextEditMimeData::fragment
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTextEditMimeData8fragment',
+    )
+    from ..QtGui import QTextDocumentFragment
+    return QTextDocumentFragment._cuteInside(address, self)
 
   def formats(self) -> QStringList:
     """
@@ -152,6 +178,22 @@ class QQuickTextEditMimeData(QMimeData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @fragment.SET
+  def _setFragment(self, value: QTextDocumentFragment) -> None:
+    """
+    Writes Qt's data member 'QTextDocumentFragment
+    QQuickTextEditMimeData::fragment'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QTextDocumentFragment
+    if not isinstance(value, QTextDocumentFragment):
+      raise TypeException('fragment', value, QTextDocumentFragment)
+    #  writes the data member QTextDocumentFragment
+    #      QQuickTextEditMimeData::fragment
+    self.uglySide.call(
+        'ritual_set_22QQuickTextEditMimeData8fragment', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

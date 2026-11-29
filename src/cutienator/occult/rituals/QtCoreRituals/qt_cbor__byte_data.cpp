@@ -104,3 +104,35 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QtCbor_ByteData__QUtf8StringView(QUtf8StringView *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtCbor::ByteData::ByteData()
+extern "C" Q_DECL_EXPORT
+QtCbor::ByteData *ritual_ZN6QtCbor8ByteDataC1Ev() {
+  return new QtCbor::ByteData();
+}
+
+//  QtCbor::ByteData::ByteData(const QtCbor::ByteData &other)
+extern "C" Q_DECL_EXPORT
+QtCbor::ByteData *ritual_ZN6QtCbor8ByteDataC1ERKS0_(
+    const QtCbor::ByteData *other) {
+  return new QtCbor::ByteData(*other);
+}
+
+//  reads the data member QByteArray::size_type QtCbor::ByteData::len
+extern "C" Q_DECL_EXPORT
+QByteArray::size_type ritual_get_6QtCbor8ByteData3len(
+    QtCbor::ByteData *self) {
+  return self->len;
+}
+
+//  writes the data member QByteArray::size_type QtCbor::ByteData::len
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QtCbor8ByteData3len(
+    QtCbor::ByteData *self,
+    QByteArray::size_type value) {
+  self->len = value;
+}

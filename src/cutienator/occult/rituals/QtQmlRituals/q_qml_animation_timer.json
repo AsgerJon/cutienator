@@ -70,6 +70,52 @@
     ],
     "ritual_own_ZNK18QQmlAnimationTimer21runningAnimationCountEv": [
       "long long", "address"
+    ],
+    "ritual_get_18QQmlAnimationTimer8lastTick": ["long long", "address"],
+    "ritual_set_18QQmlAnimationTimer8lastTick": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_18QQmlAnimationTimer19currentAnimationIdx": [
+      "int", "address"
+    ],
+    "ritual_set_18QQmlAnimationTimer19currentAnimationIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQmlAnimationTimer10insideTick": ["bool", "address"],
+    "ritual_set_18QQmlAnimationTimer10insideTick": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQmlAnimationTimer21startAnimationPending": [
+      "bool", "address"
+    ],
+    "ritual_set_18QQmlAnimationTimer21startAnimationPending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQmlAnimationTimer16stopTimerPending": ["bool", "address"],
+    "ritual_set_18QQmlAnimationTimer16stopTimerPending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQmlAnimationTimer10animations": ["address", "address"],
+    "ritual_set_18QQmlAnimationTimer10animations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQmlAnimationTimer17animationsToStart": [
+      "address", "address"
+    ],
+    "ritual_set_18QQmlAnimationTimer17animationsToStart": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQmlAnimationTimer21runningLeafAnimations": [
+      "int", "address"
+    ],
+    "ritual_set_18QQmlAnimationTimer21runningLeafAnimations": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQmlAnimationTimer22runningPauseAnimations": [
+      "address", "address"
+    ],
+    "ritual_set_18QQmlAnimationTimer22runningPauseAnimations": [
+      "nothing", "address", "address"
     ]
   }
 }

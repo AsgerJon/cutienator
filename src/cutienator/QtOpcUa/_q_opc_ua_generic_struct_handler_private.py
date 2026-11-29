@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -63,7 +65,10 @@ class QOpcUaGenericStructHandlerPrivate(QObjectPrivate):
   'addCustomEnumDefinition', 'initialized', 'handleInitializeFinished',
   'processDataTypeRecursive', 'processStructRecursive',
   'processEnumRecursive', 'processSubtypeOfKnownTypeRecursive'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QOpcUaGenericStructHandlerPrivate that Python can read are attributes, 4 in
+  all: 'm_finishedCount', 'm_hasError', 'm_maxNestingLevel', 'm_initialized';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -125,12 +130,69 @@ class QOpcUaGenericStructHandlerPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpcUaGenericStructHandlerPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_finishedCount = Field()
+  m_hasError = Field()
+  m_maxNestingLevel = Field()
+  m_initialized = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_finishedCount.GET
+  def _getM_finishedCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QOpcUaGenericStructHandlerPrivate::m_finishedCount'.
+    """
+    #  reads the data member int
+    #      QOpcUaGenericStructHandlerPrivate::m_finishedCount
+    return self.uglySide.call(
+        'ritual_get_33QOpcUaGenericStructHandlerPrivate15m_finishedCount',
+    )
+
+  @m_hasError.GET
+  def _getM_hasError(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QOpcUaGenericStructHandlerPrivate::m_hasError'.
+    """
+    #  reads the data member bool
+    #      QOpcUaGenericStructHandlerPrivate::m_hasError
+    return self.uglySide.call(
+        'ritual_get_33QOpcUaGenericStructHandlerPrivate10m_hasError',
+    )
+
+  @m_maxNestingLevel.GET
+  def _getM_maxNestingLevel(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QOpcUaGenericStructHandlerPrivate::m_maxNestingLevel'.
+    """
+    #  reads the data member const int
+    #      QOpcUaGenericStructHandlerPrivate::m_maxNestingLevel
+    return self.uglySide.call(
+        'ritual_get_33QOpcUaGenericStructHandlerPrivate17m_maxNestingLevel',
+    )
+
+  @m_initialized.GET
+  def _getM_initialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QOpcUaGenericStructHandlerPrivate::m_initialized'.
+    """
+    #  reads the data member bool
+    #      QOpcUaGenericStructHandlerPrivate::m_initialized
+    return self.uglySide.call(
+        'ritual_get_33QOpcUaGenericStructHandlerPrivate13m_initialized',
+    )
 
   @overload(str)
   def structureDefinitionForBinaryEncodingId(
@@ -405,6 +467,53 @@ class QOpcUaGenericStructHandlerPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_finishedCount.SET
+  def _setM_finishedCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QOpcUaGenericStructHandlerPrivate::m_finishedCount'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_finishedCount', value, int)
+    #  writes the data member int
+    #      QOpcUaGenericStructHandlerPrivate::m_finishedCount
+    self.uglySide.call(
+        'ritual_set_33QOpcUaGenericStructHandlerPrivate15m_finishedCount',
+        value,
+    )
+
+  @m_hasError.SET
+  def _setM_hasError(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QOpcUaGenericStructHandlerPrivate::m_hasError'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasError', value, bool)
+    #  writes the data member bool
+    #      QOpcUaGenericStructHandlerPrivate::m_hasError
+    self.uglySide.call(
+        'ritual_set_33QOpcUaGenericStructHandlerPrivate10m_hasError', value,
+    )
+
+  @m_initialized.SET
+  def _setM_initialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QOpcUaGenericStructHandlerPrivate::m_initialized'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_initialized', value, bool)
+    #  writes the data member bool
+    #      QOpcUaGenericStructHandlerPrivate::m_initialized
+    self.uglySide.call(
+        'ritual_set_33QOpcUaGenericStructHandlerPrivate13m_initialized',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,8 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
+from ..occult import Rituals
 from ..QtMultimedia import QPlaybackOptions
 
 
@@ -40,9 +42,8 @@ class QPlaybackOptionsDerived(QPlaybackOptions):
 
   Every function of Qt's QtMultimediaPrivate::QPlaybackOptionsDerived that
   has a ritual and that Python can call so far, 3 names in all:
-  'networkTimeoutMs', 'setNetworkTimeoutMs', 'resetNetworkTimeoutMs'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  'networkTimeoutMs', 'setNetworkTimeoutMs', 'resetNetworkTimeoutMs'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,7 +63,7 @@ class QPlaybackOptionsDerived(QPlaybackOptions):
   What has no ritual
   ------------------
 
-  3 of the 9 functions Qt declares: 3 not a gap.
+  3 of the 11 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -163,9 +164,63 @@ class QPlaybackOptionsDerived(QPlaybackOptions):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPlaybackOptionsDerived:
+    """
+    Gives a new QtMultimediaPrivate::QPlaybackOptionsDerived made by Qt's
+    copy constructor: a C++ QtMultimediaPrivate::QPlaybackOptionsDerived of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QPlaybackOptionsDerived(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlaybackOptionsDerived:
+    """As '__copy__': C++ copies a QtMultimediaPrivate::QPlaybackOptionsDerived whole."""
+    return QPlaybackOptionsDerived(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::QPlaybackOptionsDerived::QPlaybackOptionsDerived(
+    )', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-qplaybackoptionsderived.html
+    """
+    #  QtMultimediaPrivate::QPlaybackOptionsDerived::
+    #      QPlaybackOptionsDerived()
+    self._noteCreation(QPlaybackOptionsDerived, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate23QPlaybackOptionsDerivedC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPlaybackOptionsDerived) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::QPlaybackOptionsDerived::QPlaybackOptionsDerived(
+    const QtMultimediaPrivate::QPlaybackOptionsDerived &other)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-qplaybackoptionsderived.html
+
+    Parameters
+    ----------
+
+    other : QPlaybackOptionsDerived
+      Passed on as a value: Qt reads the C++
+      QtMultimediaPrivate::QPlaybackOptionsDerived, which stays Python's own.
+    """
+    #  QtMultimediaPrivate::QPlaybackOptionsDerived::
+    #      QPlaybackOptionsDerived(const
+    #      QtMultimediaPrivate::QPlaybackOptionsDerived &other)
+    self._noteCreation(QPlaybackOptionsDerived, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate23QPlaybackOptionsDerivedC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

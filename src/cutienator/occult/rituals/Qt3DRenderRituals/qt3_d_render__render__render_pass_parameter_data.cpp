@@ -13,3 +13,57 @@ void ritual_ZN10Qt3DRender6Render23RenderPassParameterDataD1Ev(
     Qt3DRender::Render::RenderPassParameterData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  Qt3DRender::Render::RenderPassParameterData::RenderPassParameterData()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::RenderPassParameterData *ritual_ZN10Qt3DRender6Render23RenderPassParameterDataC1Ev() {
+  return new Qt3DRender::Render::RenderPassParameterData();
+}
+
+//  Qt3DRender::Render::RenderPassParameterData::RenderPassParameterData(cons
+//      t Qt3DRender::Render::RenderPassParameterData &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::RenderPassParameterData *ritual_ZN10Qt3DRender6Render23RenderPassParameterDataC1ERKS1_(
+    const Qt3DRender::Render::RenderPassParameterData *other) {
+  return new Qt3DRender::Render::RenderPassParameterData(*other);
+}
+
+//  reads the data member RenderPass *
+//      Qt3DRender::Render::RenderPassParameterData::pass
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::RenderPass *ritual_get_10Qt3DRender6Render23RenderPassParameterData4pass(
+    Qt3DRender::Render::RenderPassParameterData *self) {
+  return self->pass;
+}
+
+//  writes the data member RenderPass *
+//      Qt3DRender::Render::RenderPassParameterData::pass
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render23RenderPassParameterData4pass(
+    Qt3DRender::Render::RenderPassParameterData *self,
+    Qt3DRender::Render::RenderPass *value) {
+  self->pass = value;
+}
+
+//  reads the data member ParameterInfoList
+//      Qt3DRender::Render::RenderPassParameterData::parameterInfo
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::Render::ParameterInfo> *ritual_get_10Qt3DRender6Render23RenderPassParameterData13parameterInfo(
+    Qt3DRender::Render::RenderPassParameterData *self) {
+  return &self->parameterInfo;
+}
+
+//  writes the data member ParameterInfoList
+//      Qt3DRender::Render::RenderPassParameterData::parameterInfo
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render23RenderPassParameterData13parameterInfo(
+    Qt3DRender::Render::RenderPassParameterData *self,
+    const QList<Qt3DRender::Render::ParameterInfo> *value) {
+  self->parameterInfo = *value;
+}

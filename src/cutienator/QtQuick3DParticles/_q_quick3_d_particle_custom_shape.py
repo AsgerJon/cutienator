@@ -16,10 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from . import QQuick3DParticleAbstractShape
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -55,7 +57,9 @@ class QQuick3DParticleCustomShape(QQuick3DParticleAbstractShape):
   'randomizeData', 'getPosition', 'getSurfaceNormal', 'setSource',
   'setRandomizeData', 'sourceChanged', 'randomizeDataChanged',
   'loadFromSource', 'doRandomizeData'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QQuick3DParticleCustomShape that
+  Python can read are attributes, 5 in all: 'm_source', 'm_random',
+  'm_randomizeDirty', 'm_positions', 'm_center'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -148,12 +152,90 @@ class QQuick3DParticleCustomShape(QQuick3DParticleAbstractShape):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DParticleCustomShape, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_source = Field()
+  m_random = Field()
+  m_randomizeDirty = Field()
+  m_positions = Field()
+  m_center = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.GET
+  def _getM_source(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuick3DParticleCustomShape::m_source' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DParticleCustomShape. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QUrl QQuick3DParticleCustomShape::m_source
+    address = self.uglySide.call(
+        'ritual_get_27QQuick3DParticleCustomShape8m_source',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_random.GET
+  def _getM_random(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DParticleCustomShape::m_random'.
+    """
+    #  reads the data member bool QQuick3DParticleCustomShape::m_random
+    return self.uglySide.call(
+        'ritual_get_27QQuick3DParticleCustomShape8m_random',
+    )
+
+  @m_randomizeDirty.GET
+  def _getM_randomizeDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DParticleCustomShape::m_randomizeDirty'.
+    """
+    #  reads the data member bool
+    #      QQuick3DParticleCustomShape::m_randomizeDirty
+    return self.uglySide.call(
+        'ritual_get_27QQuick3DParticleCustomShape16m_randomizeDirty',
+    )
+
+  @m_positions.GET
+  def _getM_positions(self) -> QList[QVector3D]:
+    """
+    Reads Qt's data member 'QList<QVector3D>
+    QQuick3DParticleCustomShape::m_positions' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DParticleCustomShape. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QVector3D>
+    #      QQuick3DParticleCustomShape::m_positions
+    address = self.uglySide.call(
+        'ritual_get_27QQuick3DParticleCustomShape11m_positions',
+    )
+    from ..QtGui import QVector3D
+    return QList[QVector3D]._cuteInside(address, self)
+
+  @m_center.GET
+  def _getM_center(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuick3DParticleCustomShape::m_center'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DParticleCustomShape. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVector3D QQuick3DParticleCustomShape::m_center
+    address = self.uglySide.call(
+        'ritual_get_27QQuick3DParticleCustomShape8m_center',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -212,6 +294,84 @@ class QQuick3DParticleCustomShape(QQuick3DParticleAbstractShape):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.SET
+  def _setM_source(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuick3DParticleCustomShape::m_source'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_source', value, QUrl)
+    #  writes the data member QUrl QQuick3DParticleCustomShape::m_source
+    self.uglySide.call(
+        'ritual_set_27QQuick3DParticleCustomShape8m_source',
+        self._valueOf(value),
+    )
+
+  @m_random.SET
+  def _setM_random(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DParticleCustomShape::m_random'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_random', value, bool)
+    #  writes the data member bool QQuick3DParticleCustomShape::m_random
+    self.uglySide.call(
+        'ritual_set_27QQuick3DParticleCustomShape8m_random', value,
+    )
+
+  @m_randomizeDirty.SET
+  def _setM_randomizeDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DParticleCustomShape::m_randomizeDirty'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_randomizeDirty', value, bool)
+    #  writes the data member bool
+    #      QQuick3DParticleCustomShape::m_randomizeDirty
+    self.uglySide.call(
+        'ritual_set_27QQuick3DParticleCustomShape16m_randomizeDirty', value,
+    )
+
+  @m_positions.SET
+  def _setM_positions(self, value: QList[QVector3D]) -> None:
+    """
+    Writes Qt's data member 'QList<QVector3D>
+    QQuick3DParticleCustomShape::m_positions'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if isinstance(value, (list, tuple)):
+      value = QList[QVector3D](value)
+    if not isinstance(value, QList[QVector3D]):
+      raise TypeException('m_positions', value, QList[QVector3D])
+    #  writes the data member QList<QVector3D>
+    #      QQuick3DParticleCustomShape::m_positions
+    self.uglySide.call(
+        'ritual_set_27QQuick3DParticleCustomShape11m_positions',
+        self._valueOf(value),
+    )
+
+  @m_center.SET
+  def _setM_center(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DParticleCustomShape::m_center'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_center', value, QVector3D)
+    #  writes the data member QVector3D QQuick3DParticleCustomShape::m_center
+    self.uglySide.call(
+        'ritual_set_27QQuick3DParticleCustomShape8m_center',
+        self._valueOf(value),
+    )
 
   @overload(QUrl)
   def setSource(self, source: QUrl) -> None:

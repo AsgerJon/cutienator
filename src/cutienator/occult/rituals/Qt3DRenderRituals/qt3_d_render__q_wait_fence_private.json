@@ -8,6 +8,30 @@
     "ritual_ZN10Qt3DRender17QWaitFencePrivateC1Ev": ["address"],
     "ritual_take_Qt3DRender_QWaitFencePrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DRender17QWaitFencePrivate12m_handleType": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender17QWaitFencePrivate12m_handleType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender17QWaitFencePrivate8m_handle": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender17QWaitFencePrivate8m_handle": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender17QWaitFencePrivate11m_waitOnCPU": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender17QWaitFencePrivate11m_waitOnCPU": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender17QWaitFencePrivate9m_timeout": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_10Qt3DRender17QWaitFencePrivate9m_timeout": [
+      "nothing", "address", "unsigned long long"
     ]
   }
 }

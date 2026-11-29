@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QPlatformAudioBufferInput(QAudioBufferSource):
   Every function of Qt's QPlatformAudioBufferInput that has a ritual and that
   Python can call so far, 6 names in all: 'metaObject', 'tr', 'audioFormat',
   'encoderInterface', 'setEncoderInterface', 'encoderUpdated'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QPlatformAudioBufferInput that Python can read are attributes, 2 in all:
+  'm_encoderInterface', 'm_format'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -150,12 +154,48 @@ class QPlatformAudioBufferInput(QAudioBufferSource):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlatformAudioBufferInput, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_encoderInterface = Field()
+  m_format = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_encoderInterface.GET
+  def _getM_encoderInterface(self) -> Optional[QMediaInputEncoderInterface]:
+    """
+    Reads Qt's data member 'QMediaInputEncoderInterface *
+    QPlatformAudioBufferInput::m_encoderInterface'.
+    """
+    #  reads the data member QMediaInputEncoderInterface *
+    #      QPlatformAudioBufferInput::m_encoderInterface
+    address = self.uglySide.call(
+        'ritual_get_25QPlatformAudioBufferInput18m_encoderInterface',
+    )
+    from . import QMediaInputEncoderInterface
+    return QMediaInputEncoderInterface._cuteAt(address)
+
+  @m_format.GET
+  def _getM_format(self) -> QAudioFormat:
+    """
+    Reads Qt's data member 'QAudioFormat QPlatformAudioBufferInput::m_format'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QPlatformAudioBufferInput. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QAudioFormat QPlatformAudioBufferInput::m_format
+    address = self.uglySide.call(
+        'ritual_get_25QPlatformAudioBufferInput8m_format',
+    )
+    from . import QAudioFormat
+    return QAudioFormat._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -227,6 +267,44 @@ class QPlatformAudioBufferInput(QAudioBufferSource):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_encoderInterface.SET
+  def _setM_encoderInterface(
+      self,
+      value: QMediaInputEncoderInterface,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMediaInputEncoderInterface *
+    QPlatformAudioBufferInput::m_encoderInterface'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QMediaInputEncoderInterface
+    if not isinstance(value, (QMediaInputEncoderInterface, NoneType)):
+      raise TypeException(
+          'm_encoderInterface', value, QMediaInputEncoderInterface, NoneType)
+    #  writes the data member QMediaInputEncoderInterface *
+    #      QPlatformAudioBufferInput::m_encoderInterface
+    self.uglySide.call(
+        'ritual_set_25QPlatformAudioBufferInput18m_encoderInterface',
+        self._addressOf(value),
+    )
+
+  @m_format.SET
+  def _setM_format(self, value: QAudioFormat) -> None:
+    """
+    Writes Qt's data member 'QAudioFormat
+    QPlatformAudioBufferInput::m_format'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QAudioFormat
+    if not isinstance(value, QAudioFormat):
+      raise TypeException('m_format', value, QAudioFormat)
+    #  writes the data member QAudioFormat
+    #      QPlatformAudioBufferInput::m_format
+    self.uglySide.call(
+        'ritual_set_25QPlatformAudioBufferInput8m_format',
+        self._valueOf(value),
+    )
+
   @overload(QMediaInputEncoderInterface)
   @overload(NoneType)
   def setEncoderInterface(
@@ -267,8 +345,9 @@ class QPlatformAudioBufferInput(QAudioBufferSource):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload()
   @overload(QAudioFormat)
-  def __init__(self, format: QAudioFormat) -> None:
+  def __init__(self, format: Optional[QAudioFormat] = None) -> None:
     """
     Notes what was given, for Qt's
     'QPlatformAudioBufferInput::QPlatformAudioBufferInput(const QAudioFormat
@@ -280,12 +359,16 @@ class QPlatformAudioBufferInput(QAudioBufferSource):
     Parameters
     ----------
 
-    format : QAudioFormat
+    format : Optional[QAudioFormat]
       Passed on as a value: Qt reads the C++ QAudioFormat, which stays
-      Python's own.
+      Python's own. May be left out, as in Qt: a new 'QAudioFormat()' is then
+      passed on.
     """
     #  QPlatformAudioBufferInput::QPlatformAudioBufferInput(const
     #      QAudioFormat &format)
+    if format is None:
+      from . import QAudioFormat
+      format = QAudioFormat()
     self._noteCreation(QPlatformAudioBufferInput, lambda: Rituals.call(
         'ritual_ZN25QPlatformAudioBufferInputC1ERK12QAudioFormat',
         self._valueOf(format),

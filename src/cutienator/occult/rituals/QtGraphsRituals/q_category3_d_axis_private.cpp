@@ -496,3 +496,26 @@ bool ritual_own_ZN22QCategory3DAxisPrivate15allowMinMaxSameEv(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
+
+//  reads the data member bool QCategory3DAxisPrivate::m_labelsExplicitlySet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QCategory3DAxisPrivate21m_labelsExplicitlySet(
+    QCategory3DAxisPrivate *self) {
+  return self->m_labelsExplicitlySet;
+}
+
+//  writes the data member bool QCategory3DAxisPrivate::m_labelsExplicitlySet
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCategory3DAxisPrivate21m_labelsExplicitlySet(
+    QCategory3DAxisPrivate *self,
+    bool value) {
+  self->m_labelsExplicitlySet = value;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))

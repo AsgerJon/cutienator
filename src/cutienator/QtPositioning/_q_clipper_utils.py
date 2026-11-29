@@ -58,6 +58,8 @@ class QClipperUtils(CuteMixin, metaclass=MetaCute):
   - Qt's 'QList<QList<QDoubleVector2D>> QClipperUtils::execute(Operation op,
     PolyFillType subjFillType, PolyFillType clipFillType)': gives a type
     Python has no way to take yet.
+  - Qt's 'reads the data member QClipperUtilsPrivate * QClipperUtils::d_ptr':
+    gives 'QClipperUtilsPrivate', which has no cute class yet.
 
   What to expect
   --------------
@@ -227,6 +229,17 @@ class QClipperUtils(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QClipperUtils:
+    """
+    Gives a new QClipperUtils made by Qt's copy constructor: a C++
+    QClipperUtils of its own, which Python owns, holding what this one holds.
+    """
+    return QClipperUtils(self)
+
+  def __deepcopy__(self, memo: dict) -> QClipperUtils:
+    """As '__copy__': C++ copies a QClipperUtils whole."""
+    return QClipperUtils(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

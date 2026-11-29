@@ -194,3 +194,89 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18qdesigner_internal4GridD1Ev(qdesigner_internal::Grid *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  qdesigner_internal::Grid::Grid(const qdesigner_internal::Grid &other)
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::Grid *ritual_ZN18qdesigner_internal4GridC1ERKS0_(
+    const qdesigner_internal::Grid *other) {
+  return new qdesigner_internal::Grid(*other);
+}
+
+//  reads the data member bool qdesigner_internal::Grid::m_visible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18qdesigner_internal4Grid9m_visible(
+    qdesigner_internal::Grid *self) {
+  return self->m_visible;
+}
+
+//  writes the data member bool qdesigner_internal::Grid::m_visible
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal4Grid9m_visible(
+    qdesigner_internal::Grid *self,
+    bool value) {
+  self->m_visible = value;
+}
+
+//  reads the data member bool qdesigner_internal::Grid::m_snapX
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18qdesigner_internal4Grid7m_snapX(
+    qdesigner_internal::Grid *self) {
+  return self->m_snapX;
+}
+
+//  writes the data member bool qdesigner_internal::Grid::m_snapX
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal4Grid7m_snapX(
+    qdesigner_internal::Grid *self,
+    bool value) {
+  self->m_snapX = value;
+}
+
+//  reads the data member bool qdesigner_internal::Grid::m_snapY
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18qdesigner_internal4Grid7m_snapY(
+    qdesigner_internal::Grid *self) {
+  return self->m_snapY;
+}
+
+//  writes the data member bool qdesigner_internal::Grid::m_snapY
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal4Grid7m_snapY(
+    qdesigner_internal::Grid *self,
+    bool value) {
+  self->m_snapY = value;
+}
+
+//  reads the data member int qdesigner_internal::Grid::m_deltaX
+extern "C" Q_DECL_EXPORT
+int ritual_get_18qdesigner_internal4Grid8m_deltaX(
+    qdesigner_internal::Grid *self) {
+  return self->m_deltaX;
+}
+
+//  writes the data member int qdesigner_internal::Grid::m_deltaX
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal4Grid8m_deltaX(
+    qdesigner_internal::Grid *self,
+    int value) {
+  self->m_deltaX = value;
+}
+
+//  reads the data member int qdesigner_internal::Grid::m_deltaY
+extern "C" Q_DECL_EXPORT
+int ritual_get_18qdesigner_internal4Grid8m_deltaY(
+    qdesigner_internal::Grid *self) {
+  return self->m_deltaY;
+}
+
+//  writes the data member int qdesigner_internal::Grid::m_deltaY
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal4Grid8m_deltaY(
+    qdesigner_internal::Grid *self,
+    int value) {
+  self->m_deltaY = value;
+}

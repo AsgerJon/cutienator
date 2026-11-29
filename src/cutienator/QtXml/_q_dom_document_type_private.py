@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QDomNode, QDomNodePrivate
@@ -53,7 +55,10 @@ class QDomDocumentTypePrivate(QDomNodePrivate):
   Python can call so far, 9 names in all: 'init', 'cloneNode',
   'insertBefore', 'insertAfter', 'replaceChild', 'removeChild',
   'appendChild', 'nodeType', 'save'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's QDomDocumentTypePrivate that Python can read are attributes, 5 in all:
+  'entities', 'notations', 'publicId', 'systemId', 'internalSubset'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,7 +70,7 @@ class QDomDocumentTypePrivate(QDomNodePrivate):
   What has no ritual
   ------------------
 
-  2 of the 12 functions Qt declares: 2 leans on 'QDomNodePrivate.
+  3 of the 13 functions Qt declares: 3 leans on 'QDomNodePrivate.
 
   What to expect
   --------------
@@ -111,12 +116,80 @@ class QDomDocumentTypePrivate(QDomNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDomDocumentTypePrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  entities = Field()
+  notations = Field()
+  publicId = Field()
+  systemId = Field()
+  internalSubset = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @entities.GET
+  def _getEntities(self) -> Optional[QDomNamedNodeMapPrivate]:
+    """
+    Reads Qt's data member 'QDomNamedNodeMapPrivate *
+    QDomDocumentTypePrivate::entities'.
+    """
+    #  reads the data member QDomNamedNodeMapPrivate *
+    #      QDomDocumentTypePrivate::entities
+    address = self.uglySide.call(
+        'ritual_get_23QDomDocumentTypePrivate8entities',
+    )
+    from . import QDomNamedNodeMapPrivate
+    return QDomNamedNodeMapPrivate._cuteAt(address)
+
+  @notations.GET
+  def _getNotations(self) -> Optional[QDomNamedNodeMapPrivate]:
+    """
+    Reads Qt's data member 'QDomNamedNodeMapPrivate *
+    QDomDocumentTypePrivate::notations'.
+    """
+    #  reads the data member QDomNamedNodeMapPrivate *
+    #      QDomDocumentTypePrivate::notations
+    address = self.uglySide.call(
+        'ritual_get_23QDomDocumentTypePrivate9notations',
+    )
+    from . import QDomNamedNodeMapPrivate
+    return QDomNamedNodeMapPrivate._cuteAt(address)
+
+  @publicId.GET
+  def _getPublicId(self) -> str:
+    """
+    Reads Qt's data member 'QString QDomDocumentTypePrivate::publicId'.
+    """
+    #  reads the data member QString QDomDocumentTypePrivate::publicId
+    return self.uglySide.call(
+        'ritual_get_23QDomDocumentTypePrivate8publicId',
+    )
+
+  @systemId.GET
+  def _getSystemId(self) -> str:
+    """
+    Reads Qt's data member 'QString QDomDocumentTypePrivate::systemId'.
+    """
+    #  reads the data member QString QDomDocumentTypePrivate::systemId
+    return self.uglySide.call(
+        'ritual_get_23QDomDocumentTypePrivate8systemId',
+    )
+
+  @internalSubset.GET
+  def _getInternalSubset(self) -> str:
+    """
+    Reads Qt's data member 'QString QDomDocumentTypePrivate::internalSubset'.
+    """
+    #  reads the data member QString QDomDocumentTypePrivate::internalSubset
+    return self.uglySide.call(
+        'ritual_get_23QDomDocumentTypePrivate14internalSubset',
+    )
 
   def nodeType(self) -> QDomNode.NodeType:
     """
@@ -144,6 +217,82 @@ class QDomDocumentTypePrivate(QDomNodePrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @entities.SET
+  def _setEntities(self, value: QDomNamedNodeMapPrivate) -> None:
+    """
+    Writes Qt's data member 'QDomNamedNodeMapPrivate *
+    QDomDocumentTypePrivate::entities'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QDomNamedNodeMapPrivate
+    if not isinstance(value, (QDomNamedNodeMapPrivate, NoneType)):
+      raise TypeException(
+          'entities', value, QDomNamedNodeMapPrivate, NoneType)
+    #  writes the data member QDomNamedNodeMapPrivate *
+    #      QDomDocumentTypePrivate::entities
+    self.uglySide.call(
+        'ritual_set_23QDomDocumentTypePrivate8entities',
+        self._addressOf(value),
+    )
+
+  @notations.SET
+  def _setNotations(self, value: QDomNamedNodeMapPrivate) -> None:
+    """
+    Writes Qt's data member 'QDomNamedNodeMapPrivate *
+    QDomDocumentTypePrivate::notations'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QDomNamedNodeMapPrivate
+    if not isinstance(value, (QDomNamedNodeMapPrivate, NoneType)):
+      raise TypeException(
+          'notations', value, QDomNamedNodeMapPrivate, NoneType)
+    #  writes the data member QDomNamedNodeMapPrivate *
+    #      QDomDocumentTypePrivate::notations
+    self.uglySide.call(
+        'ritual_set_23QDomDocumentTypePrivate9notations',
+        self._addressOf(value),
+    )
+
+  @publicId.SET
+  def _setPublicId(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDomDocumentTypePrivate::publicId'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('publicId', value, str)
+    #  writes the data member QString QDomDocumentTypePrivate::publicId
+    self.uglySide.call(
+        'ritual_set_23QDomDocumentTypePrivate8publicId', value,
+    )
+
+  @systemId.SET
+  def _setSystemId(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDomDocumentTypePrivate::systemId'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('systemId', value, str)
+    #  writes the data member QString QDomDocumentTypePrivate::systemId
+    self.uglySide.call(
+        'ritual_set_23QDomDocumentTypePrivate8systemId', value,
+    )
+
+  @internalSubset.SET
+  def _setInternalSubset(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QDomDocumentTypePrivate::internalSubset'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('internalSubset', value, str)
+    #  writes the data member QString QDomDocumentTypePrivate::internalSubset
+    self.uglySide.call(
+        'ritual_set_23QDomDocumentTypePrivate14internalSubset', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -170,6 +319,11 @@ class QDomDocumentTypePrivate(QDomNodePrivate):
       'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which Qt's
       source does not mark for use from outside Qt and has no code for that
       could be taken.
+    - Qt's 'QDomDocumentTypePrivate::QDomDocumentTypePrivate(const
+      QDomDocumentTypePrivate &other)': leans on
+      'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which Qt's
+      source does not mark for use from outside Qt and has no code for that
+      could be taken.
     """
     raise NotImplementedError(
         "'QDomDocumentTypePrivate.__init__' has no cute function yet. Qt's "
@@ -180,6 +334,11 @@ class QDomDocumentTypePrivate(QDomNodePrivate):
         "outside Qt and has no code for that could be taken. Qt's "
         "'QDomDocumentTypePrivate::QDomDocumentTypePrivate(QDomDocumentTypeP"
         "rivate *n, bool deep)': leans on "
+        "'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken. Qt's "
+        "'QDomDocumentTypePrivate::QDomDocumentTypePrivate(const "
+        "QDomDocumentTypePrivate &other)': leans on "
         "'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which "
         "Qt's source does not mark for use from outside Qt and has no code "
         "for that could be taken.")

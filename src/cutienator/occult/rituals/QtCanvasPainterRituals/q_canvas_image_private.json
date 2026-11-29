@@ -12,6 +12,29 @@
     "ritual_ZN19QCanvasImagePrivate3getEPK12QCanvasImage": [
       "address", "address"
     ],
-    "ritual_ZN19QCanvasImagePrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN19QCanvasImagePrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN19QCanvasImagePrivateC1ERKS_": ["address", "address"],
+    "ritual_get_19QCanvasImagePrivate2id": ["int", "address"],
+    "ritual_set_19QCanvasImagePrivate2id": ["nothing", "address", "int"],
+    "ritual_get_19QCanvasImagePrivate5width": ["int", "address"],
+    "ritual_set_19QCanvasImagePrivate5width": ["nothing", "address", "int"],
+    "ritual_get_19QCanvasImagePrivate6height": ["int", "address"],
+    "ritual_set_19QCanvasImagePrivate6height": ["nothing", "address", "int"],
+    "ritual_get_19QCanvasImagePrivate16devicePixelRatio": [
+      "double", "address"
+    ],
+    "ritual_set_19QCanvasImagePrivate16devicePixelRatio": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QCanvasImagePrivate4type": ["int", "address"],
+    "ritual_set_19QCanvasImagePrivate4type": ["nothing", "address", "int"],
+    "ritual_get_19QCanvasImagePrivate11sizeInBytes": ["long long", "address"],
+    "ritual_set_19QCanvasImagePrivate11sizeInBytes": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_19QCanvasImagePrivate9tintColor": ["address", "address"],
+    "ritual_set_19QCanvasImagePrivate9tintColor": [
+      "nothing", "address", "address"
+    ]
   }
 }

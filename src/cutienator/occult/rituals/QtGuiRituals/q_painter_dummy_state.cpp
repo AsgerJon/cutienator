@@ -12,3 +12,82 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QPainterDummyStateD1Ev(QPainterDummyState *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qfont.h>
+#include <QtGui/qpen.h>
+#include <QtGui/qbrush.h>
+#include <QtGui/qtransform.h>
+
+//  QPainterDummyState::QPainterDummyState()
+extern "C" Q_DECL_EXPORT
+QPainterDummyState *ritual_ZN18QPainterDummyStateC1Ev() {
+  return new QPainterDummyState();
+}
+
+//  QPainterDummyState::QPainterDummyState(const QPainterDummyState &other)
+extern "C" Q_DECL_EXPORT
+QPainterDummyState *ritual_ZN18QPainterDummyStateC1ERKS_(
+    const QPainterDummyState *other) {
+  return new QPainterDummyState(*other);
+}
+
+//  reads the data member QFont QPainterDummyState::font
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_18QPainterDummyState4font(QPainterDummyState *self) {
+  return &self->font;
+}
+
+//  writes the data member QFont QPainterDummyState::font
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QPainterDummyState4font(
+    QPainterDummyState *self,
+    const QFont *value) {
+  self->font = *value;
+}
+
+//  reads the data member QPen QPainterDummyState::pen
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_18QPainterDummyState3pen(QPainterDummyState *self) {
+  return &self->pen;
+}
+
+//  writes the data member QPen QPainterDummyState::pen
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QPainterDummyState3pen(
+    QPainterDummyState *self,
+    const QPen *value) {
+  self->pen = *value;
+}
+
+//  reads the data member QBrush QPainterDummyState::brush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_18QPainterDummyState5brush(QPainterDummyState *self) {
+  return &self->brush;
+}
+
+//  writes the data member QBrush QPainterDummyState::brush
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QPainterDummyState5brush(
+    QPainterDummyState *self,
+    const QBrush *value) {
+  self->brush = *value;
+}
+
+//  reads the data member QTransform QPainterDummyState::transform
+extern "C" Q_DECL_EXPORT
+QTransform *ritual_get_18QPainterDummyState9transform(
+    QPainterDummyState *self) {
+  return &self->transform;
+}
+
+//  writes the data member QTransform QPainterDummyState::transform
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QPainterDummyState9transform(
+    QPainterDummyState *self,
+    const QTransform *value) {
+  self->transform = *value;
+}

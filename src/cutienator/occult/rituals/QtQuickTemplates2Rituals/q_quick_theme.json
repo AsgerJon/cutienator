@@ -21,6 +21,10 @@
     ],
     "ritual_ZN11QQuickTheme18usePlatformPaletteEv": ["bool", "address"],
     "ritual_ZN11QQuickTheme6d_funcEv": ["address", "address"],
-    "ritual_ZNK11QQuickTheme6d_funcEv": ["address", "address"]
+    "ritual_ZNK11QQuickTheme6d_funcEv": ["address", "address"],
+    "ritual_get_11QQuickTheme19preferPlatformTheme": ["bool", "address"],
+    "ritual_set_11QQuickTheme19preferPlatformTheme": [
+      "nothing", "address", "bool"
+    ]
   }
 }

@@ -19,3 +19,60 @@ void ritual_ZN24QGyroscopeReadingPrivateD1Ev(
     QGyroscopeReadingPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QGyroscopeReadingPrivate::QGyroscopeReadingPrivate(const
+//      QGyroscopeReadingPrivate &other)
+extern "C" Q_DECL_EXPORT
+QGyroscopeReadingPrivate *ritual_ZN24QGyroscopeReadingPrivateC1ERKS_(
+    const QGyroscopeReadingPrivate *other) {
+  return new QGyroscopeReadingPrivate(*other);
+}
+
+//  reads the data member qreal QGyroscopeReadingPrivate::x
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_24QGyroscopeReadingPrivate1x(
+    QGyroscopeReadingPrivate *self) {
+  return self->x;
+}
+
+//  writes the data member qreal QGyroscopeReadingPrivate::x
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGyroscopeReadingPrivate1x(
+    QGyroscopeReadingPrivate *self,
+    qreal value) {
+  self->x = value;
+}
+
+//  reads the data member qreal QGyroscopeReadingPrivate::y
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_24QGyroscopeReadingPrivate1y(
+    QGyroscopeReadingPrivate *self) {
+  return self->y;
+}
+
+//  writes the data member qreal QGyroscopeReadingPrivate::y
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGyroscopeReadingPrivate1y(
+    QGyroscopeReadingPrivate *self,
+    qreal value) {
+  self->y = value;
+}
+
+//  reads the data member qreal QGyroscopeReadingPrivate::z
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_24QGyroscopeReadingPrivate1z(
+    QGyroscopeReadingPrivate *self) {
+  return self->z;
+}
+
+//  writes the data member qreal QGyroscopeReadingPrivate::z
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGyroscopeReadingPrivate1z(
+    QGyroscopeReadingPrivate *self,
+    qreal value) {
+  self->z = value;
+}

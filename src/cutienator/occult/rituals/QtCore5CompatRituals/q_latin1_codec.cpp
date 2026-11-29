@@ -250,3 +250,19 @@ int ritual_own_ZNK12QLatin1Codec7mibEnumEv(const QLatin1Codec *self) {
 
 #endif  // QT_CONFIG(textcodec)
 #endif  // QT_CONFIG(textcodec)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(textcodec)
+#if QT_CONFIG(textcodec)
+
+//  QLatin1Codec::QLatin1Codec()
+extern "C" Q_DECL_EXPORT
+QLatin1Codec *ritual_ZN12QLatin1CodecC1Ev() {
+  return new CuteQLatin1Codec();
+}
+
+#endif  // QT_CONFIG(textcodec)
+#endif  // QT_CONFIG(textcodec)

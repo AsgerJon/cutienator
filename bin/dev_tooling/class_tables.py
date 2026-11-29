@@ -46,6 +46,13 @@ CTYPES_NUMBERS = {
     'size_t': 'c_size_t', 'float': 'c_float', 'double': 'c_double',
 }
 
+#  The names Python has for the kinds of list of a number that Python
+#  has a class for: Qt's 'QList<int>' is 'QList[int]' and its
+#  'QList<qreal>' 'QList[float]'. Every other kind of a number is named
+#  by the number as Qt writes it, as "QList['quint32']"; see
+#  'ListExpert.getNumberKinds'.
+NUMBER_LISTS = {'int': 'QList[int]', 'qreal': 'QList[float]'}
+
 #  The words Python has for the names of Qt that are words of Python in
 #  an enum.
 PYTHON_WORDS = {'None': 'NULL', 'True': 'TRUE', 'False': 'FALSE'}

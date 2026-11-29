@@ -8,6 +8,8 @@
     "ritual_ZN26QMetalRoughMaterialForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN26QMetalRoughMaterialForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN26QMetalRoughMaterialForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN26QMetalRoughMaterialForeignC1Ev": ["address"],
+    "ritual_ZN26QMetalRoughMaterialForeignC1ERKS_": ["address", "address"]
   }
 }

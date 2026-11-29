@@ -22,7 +22,7 @@ from ..QtCore import QStringList
 from . import QNetworkAccessBackendFactory, QNetworkAccessManager
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from . import QNetworkAccessBackend, QNetworkRequest
 else:
@@ -49,6 +49,13 @@ class QNetworkAccessFileBackendFactory(QNetworkAccessBackendFactory):
   'create'. None can be made from Python: one comes out of a function of
   another class that gives one back.
 
+  What has no ritual
+  ------------------
+
+  1 of the 3 functions Qt declares: 1 leans on 'vtable for
+  QNetworkAccessFileBackend', which Qt's source does not mark for use from
+  outside Qt and has no code for that could be taken.
+
   What to expect
   --------------
 
@@ -63,6 +70,9 @@ class QNetworkAccessFileBackendFactory(QNetworkAccessBackendFactory):
   - Qt tells when it has removed the C++ QNetworkAccessFileBackendFactory.
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
+  - Each name of Qt's QNetworkAccessFileBackendFactory that has no cute
+    function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -171,6 +181,22 @@ class QNetworkAccessFileBackendFactory(QNetworkAccessBackendFactory):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's
+    'QNetworkAccessFileBackendFactory::QNetworkAccessFileBackendFactory()':
+    leans on 'vtable for QNetworkAccessFileBackend', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
+    """
+    raise NotImplementedError(
+        "'QNetworkAccessFileBackendFactory.__init__' has no cute function "
+        "yet. Qt's "
+        "'QNetworkAccessFileBackendFactory::QNetworkAccessFileBackendFactory"
+        "()': leans on 'vtable for QNetworkAccessFileBackend', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

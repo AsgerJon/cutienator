@@ -270,3 +270,90 @@ void ritual_own_ZN6QQmlJS3AST15UiObjectBinding7accept0EPNS0_11BaseVisitorE(
     QQmlJS::AST::BaseVisitor *visitor) {
   self->QQmlJS::AST::UiObjectBinding::accept0(visitor);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member UiQualifiedId *
+//      QQmlJS::AST::UiObjectBinding::qualifiedId
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::UiQualifiedId *ritual_get_6QQmlJS3AST15UiObjectBinding11qualifiedId(
+    QQmlJS::AST::UiObjectBinding *self) {
+  return self->qualifiedId;
+}
+
+//  writes the data member UiQualifiedId *
+//      QQmlJS::AST::UiObjectBinding::qualifiedId
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15UiObjectBinding11qualifiedId(
+    QQmlJS::AST::UiObjectBinding *self,
+    QQmlJS::AST::UiQualifiedId *value) {
+  self->qualifiedId = value;
+}
+
+//  reads the data member UiQualifiedId *
+//      QQmlJS::AST::UiObjectBinding::qualifiedTypeNameId
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::UiQualifiedId *ritual_get_6QQmlJS3AST15UiObjectBinding19qualifiedTypeNameId(
+    QQmlJS::AST::UiObjectBinding *self) {
+  return self->qualifiedTypeNameId;
+}
+
+//  writes the data member UiQualifiedId *
+//      QQmlJS::AST::UiObjectBinding::qualifiedTypeNameId
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15UiObjectBinding19qualifiedTypeNameId(
+    QQmlJS::AST::UiObjectBinding *self,
+    QQmlJS::AST::UiQualifiedId *value) {
+  self->qualifiedTypeNameId = value;
+}
+
+//  reads the data member UiObjectInitializer *
+//      QQmlJS::AST::UiObjectBinding::initializer
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::UiObjectInitializer *ritual_get_6QQmlJS3AST15UiObjectBinding11initializer(
+    QQmlJS::AST::UiObjectBinding *self) {
+  return self->initializer;
+}
+
+//  writes the data member UiObjectInitializer *
+//      QQmlJS::AST::UiObjectBinding::initializer
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15UiObjectBinding11initializer(
+    QQmlJS::AST::UiObjectBinding *self,
+    QQmlJS::AST::UiObjectInitializer *value) {
+  self->initializer = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiObjectBinding::colonToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST15UiObjectBinding10colonToken(
+    QQmlJS::AST::UiObjectBinding *self) {
+  return &self->colonToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiObjectBinding::colonToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15UiObjectBinding10colonToken(
+    QQmlJS::AST::UiObjectBinding *self,
+    const QQmlJS::SourceLocation *value) {
+  self->colonToken = *value;
+}
+
+//  reads the data member bool QQmlJS::AST::UiObjectBinding::hasOnToken
+extern "C" Q_DECL_EXPORT
+bool ritual_get_6QQmlJS3AST15UiObjectBinding10hasOnToken(
+    QQmlJS::AST::UiObjectBinding *self) {
+  return self->hasOnToken;
+}
+
+//  writes the data member bool QQmlJS::AST::UiObjectBinding::hasOnToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15UiObjectBinding10hasOnToken(
+    QQmlJS::AST::UiObjectBinding *self,
+    bool value) {
+  self->hasOnToken = value;
+}

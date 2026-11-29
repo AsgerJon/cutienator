@@ -62,3 +62,123 @@ void ritual_ZN30QRhiResourceUpdateBatchPrivate9TextureOpD1Ev(
     QRhiResourceUpdateBatchPrivate::TextureOp *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRhiResourceUpdateBatchPrivate::TextureOp::TextureOp()
+extern "C" Q_DECL_EXPORT
+QRhiResourceUpdateBatchPrivate::TextureOp *ritual_ZN30QRhiResourceUpdateBatchPrivate9TextureOpC1Ev() {
+  return new QRhiResourceUpdateBatchPrivate::TextureOp();
+}
+
+//  QRhiResourceUpdateBatchPrivate::TextureOp::TextureOp(const
+//      QRhiResourceUpdateBatchPrivate::TextureOp &other)
+extern "C" Q_DECL_EXPORT
+QRhiResourceUpdateBatchPrivate::TextureOp *ritual_ZN30QRhiResourceUpdateBatchPrivate9TextureOpC1ERKS0_(
+    const QRhiResourceUpdateBatchPrivate::TextureOp *other) {
+  return new QRhiResourceUpdateBatchPrivate::TextureOp(*other);
+}
+
+//  reads the data member Type
+//      QRhiResourceUpdateBatchPrivate::TextureOp::type
+extern "C" Q_DECL_EXPORT
+QRhiResourceUpdateBatchPrivate::TextureOp::Type ritual_get_30QRhiResourceUpdateBatchPrivate9TextureOp4type(
+    QRhiResourceUpdateBatchPrivate::TextureOp *self) {
+  return self->type;
+}
+
+//  writes the data member Type
+//      QRhiResourceUpdateBatchPrivate::TextureOp::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QRhiResourceUpdateBatchPrivate9TextureOp4type(
+    QRhiResourceUpdateBatchPrivate::TextureOp *self,
+    QRhiResourceUpdateBatchPrivate::TextureOp::Type value) {
+  self->type = value;
+}
+
+//  reads the data member QRhiTexture *
+//      QRhiResourceUpdateBatchPrivate::TextureOp::dst
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_30QRhiResourceUpdateBatchPrivate9TextureOp3dst(
+    QRhiResourceUpdateBatchPrivate::TextureOp *self) {
+  return self->dst;
+}
+
+//  writes the data member QRhiTexture *
+//      QRhiResourceUpdateBatchPrivate::TextureOp::dst
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QRhiResourceUpdateBatchPrivate9TextureOp3dst(
+    QRhiResourceUpdateBatchPrivate::TextureOp *self,
+    QRhiTexture *value) {
+  self->dst = value;
+}
+
+//  reads the data member QRhiTexture *
+//      QRhiResourceUpdateBatchPrivate::TextureOp::src
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_30QRhiResourceUpdateBatchPrivate9TextureOp3src(
+    QRhiResourceUpdateBatchPrivate::TextureOp *self) {
+  return self->src;
+}
+
+//  writes the data member QRhiTexture *
+//      QRhiResourceUpdateBatchPrivate::TextureOp::src
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QRhiResourceUpdateBatchPrivate9TextureOp3src(
+    QRhiResourceUpdateBatchPrivate::TextureOp *self,
+    QRhiTexture *value) {
+  self->src = value;
+}
+
+//  reads the data member QRhiTextureCopyDescription
+//      QRhiResourceUpdateBatchPrivate::TextureOp::desc
+extern "C" Q_DECL_EXPORT
+QRhiTextureCopyDescription *ritual_get_30QRhiResourceUpdateBatchPrivate9TextureOp4desc(
+    QRhiResourceUpdateBatchPrivate::TextureOp *self) {
+  return &self->desc;
+}
+
+//  writes the data member QRhiTextureCopyDescription
+//      QRhiResourceUpdateBatchPrivate::TextureOp::desc
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QRhiResourceUpdateBatchPrivate9TextureOp4desc(
+    QRhiResourceUpdateBatchPrivate::TextureOp *self,
+    const QRhiTextureCopyDescription *value) {
+  self->desc = *value;
+}
+
+//  reads the data member QRhiReadbackDescription
+//      QRhiResourceUpdateBatchPrivate::TextureOp::rb
+extern "C" Q_DECL_EXPORT
+QRhiReadbackDescription *ritual_get_30QRhiResourceUpdateBatchPrivate9TextureOp2rb(
+    QRhiResourceUpdateBatchPrivate::TextureOp *self) {
+  return &self->rb;
+}
+
+//  writes the data member QRhiReadbackDescription
+//      QRhiResourceUpdateBatchPrivate::TextureOp::rb
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QRhiResourceUpdateBatchPrivate9TextureOp2rb(
+    QRhiResourceUpdateBatchPrivate::TextureOp *self,
+    const QRhiReadbackDescription *value) {
+  self->rb = *value;
+}
+
+//  reads the data member QRhiReadbackResult *
+//      QRhiResourceUpdateBatchPrivate::TextureOp::result
+extern "C" Q_DECL_EXPORT
+QRhiReadbackResult *ritual_get_30QRhiResourceUpdateBatchPrivate9TextureOp6result(
+    QRhiResourceUpdateBatchPrivate::TextureOp *self) {
+  return self->result;
+}
+
+//  writes the data member QRhiReadbackResult *
+//      QRhiResourceUpdateBatchPrivate::TextureOp::result
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QRhiResourceUpdateBatchPrivate9TextureOp6result(
+    QRhiResourceUpdateBatchPrivate::TextureOp *self,
+    QRhiReadbackResult *value) {
+  self->result = value;
+}

@@ -8,6 +8,8 @@
     "ritual_ZNK23QProtobufMessageDeleterclEP16QProtobufMessage": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN23QProtobufMessageDeleterD1Ev": ["nothing", "address"]
+    "ritual_ZN23QProtobufMessageDeleterD1Ev": ["nothing", "address"],
+    "ritual_ZN23QProtobufMessageDeleterC1Ev": ["address"],
+    "ritual_ZN23QProtobufMessageDeleterC1ERKS_": ["address", "address"]
   }
 }

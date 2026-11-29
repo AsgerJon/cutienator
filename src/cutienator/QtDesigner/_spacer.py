@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -56,7 +58,10 @@ class Spacer(QWidget):
   'setSizeHintProperty', 'sizeType', 'setSizeType', 'alignment',
   'orientation', 'setOrientation', 'setInteractiveMode', 'event',
   'paintEvent', 'resizeEvent', 'updateMask', 'isInLayout', 'updateToolTip'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's Spacer that Python can read are attributes, 5 in all: 'm_SizeOffset',
+  'm_formWindow', 'm_orientation', 'm_interactive', 'm_sizeHint'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,6 +70,8 @@ class Spacer(QWidget):
     workings.
   - Qt's 'int Spacer::qt_metacall(QMetaObject::Call a0, int a1, void **a2)':
     one of Qt's own inner workings.
+  - Qt's 'reads the data member LayoutState Spacer::m_layoutState': gives the
+    enum 'Spacer::LayoutState', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -151,12 +158,74 @@ class Spacer(QWidget):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Spacer, each read and written by rituals of its
+  #  own. A member that is a value of a class is read in place: what reading
+  #  it gives stands for the member itself, so a change made through it
+  #  changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_SizeOffset = Field()
+  m_formWindow = Field()
+  m_orientation = Field()
+  m_interactive = Field()
+  m_sizeHint = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_SizeOffset.GET
+  def _getM_SizeOffset(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize Spacer::m_SizeOffset'.
+    """
+    #  reads the data member const QSize Spacer::m_SizeOffset
+    address = self.uglySide.call('ritual_get_6Spacer12m_SizeOffset')
+    from ..QtCore import QSize
+    return QSize._cuteOwning(address)
+
+  @m_formWindow.GET
+  def _getM_formWindow(self) -> Optional[QDesignerFormWindowInterface]:
+    """
+    Reads Qt's data member 'QDesignerFormWindowInterface *
+    Spacer::m_formWindow'.
+    """
+    #  reads the data member QDesignerFormWindowInterface *
+    #      Spacer::m_formWindow
+    address = self.uglySide.call('ritual_get_6Spacer12m_formWindow')
+    from . import QDesignerFormWindowInterface
+    return QDesignerFormWindowInterface._cuteAt(address)
+
+  @m_orientation.GET
+  def _getM_orientation(self) -> Qt.Orientation:
+    """
+    Reads Qt's data member 'Qt::Orientation Spacer::m_orientation'.
+    """
+    #  reads the data member Qt::Orientation Spacer::m_orientation
+    return Qt.Orientation(self.uglySide.call(
+        'ritual_get_6Spacer13m_orientation',
+    ))
+
+  @m_interactive.GET
+  def _getM_interactive(self) -> bool:
+    """
+    Reads Qt's data member 'bool Spacer::m_interactive'.
+    """
+    #  reads the data member bool Spacer::m_interactive
+    return self.uglySide.call('ritual_get_6Spacer13m_interactive')
+
+  @m_sizeHint.GET
+  def _getM_sizeHint(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize Spacer::m_sizeHint' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Spacer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize Spacer::m_sizeHint
+    address = self.uglySide.call('ritual_get_6Spacer10m_sizeHint')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -278,6 +347,59 @@ class Spacer(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_formWindow.SET
+  def _setM_formWindow(self, value: QDesignerFormWindowInterface) -> None:
+    """
+    Writes Qt's data member 'QDesignerFormWindowInterface *
+    Spacer::m_formWindow'. Anything but what the member holds is refused with
+    'TypeException'.
+    """
+    from . import QDesignerFormWindowInterface
+    if not isinstance(value, (QDesignerFormWindowInterface, NoneType)):
+      raise TypeException(
+          'm_formWindow', value, QDesignerFormWindowInterface, NoneType)
+    #  writes the data member QDesignerFormWindowInterface *
+    #      Spacer::m_formWindow
+    self.uglySide.call(
+        'ritual_set_6Spacer12m_formWindow', self._addressOf(value),
+    )
+
+  @m_orientation.SET
+  def _setM_orientation(self, value: Qt.Orientation) -> None:
+    """
+    Writes Qt's data member 'Qt::Orientation Spacer::m_orientation'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Orientation):
+      raise TypeException('m_orientation', value, Qt.Orientation)
+    #  writes the data member Qt::Orientation Spacer::m_orientation
+    self.uglySide.call('ritual_set_6Spacer13m_orientation', value.value)
+
+  @m_interactive.SET
+  def _setM_interactive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Spacer::m_interactive'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_interactive', value, bool)
+    #  writes the data member bool Spacer::m_interactive
+    self.uglySide.call('ritual_set_6Spacer13m_interactive', value)
+
+  @m_sizeHint.SET
+  def _setM_sizeHint(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize Spacer::m_sizeHint'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_sizeHint', value, QSize)
+    #  writes the data member QSize Spacer::m_sizeHint
+    self.uglySide.call(
+        'ritual_set_6Spacer10m_sizeHint', self._valueOf(value),
+    )
 
   @overload(QSize)
   def setSizeHintProperty(self, s: QSize) -> None:

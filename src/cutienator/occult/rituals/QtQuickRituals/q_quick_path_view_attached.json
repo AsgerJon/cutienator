@@ -43,6 +43,28 @@
     ],
     "ritual_take_QQuickPathViewAttached": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_22QQuickPathViewAttached9m_percent": ["double", "address"],
+    "ritual_set_22QQuickPathViewAttached9m_percent": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickPathViewAttached6m_view": ["address", "address"],
+    "ritual_set_22QQuickPathViewAttached6m_view": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickPathViewAttached12m_metaobject": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickPathViewAttached12m_metaobject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickPathViewAttached8m_onPath": ["bool", "address"],
+    "ritual_set_22QQuickPathViewAttached8m_onPath": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickPathViewAttached11m_isCurrent": ["bool", "address"],
+    "ritual_set_22QQuickPathViewAttached11m_isCurrent": [
+      "nothing", "address", "bool"
     ]
   }
 }

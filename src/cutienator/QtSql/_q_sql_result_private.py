@@ -14,10 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
+from . import QSql
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -53,7 +58,11 @@ class QSqlResultPrivate(CuteMixin, metaclass=MetaCute):
   can call so far, 10 names in all: 'q_func', 'clearValues',
   'resetBindCount', 'clearIndex', 'clear', 'fieldSerial',
   'positionalToNamedBinding', 'namedToPositionalBinding', 'holderAt',
-  'isVariantNull'. It can be made from Python, in 1 way; see '__init__'.
+  'isVariantNull'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QSqlResultPrivate that Python can read are attributes,
+  13 in all: 'q_ptr', 'sql', 'error', 'executedQuery', 'values', 'holders',
+  'precisionPolicy', 'idx', 'bindCount', 'active', 'isSel', 'forwardOnly',
+  'positionalBindingEnabled'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,6 +71,9 @@ class QSqlResultPrivate(CuteMixin, metaclass=MetaCute):
     Python what 'QSqlResult *QSqlResultPrivate::q_func()' takes.
   - Qt's 'QSqlResultPrivate::~QSqlResultPrivate()': the destructor: Python
     removes its C++ QSqlResultPrivate by it, and has no other use for it.
+  - Qt's 'reads the data member QSqlResult::BindingSyntax
+    QSqlResultPrivate::binds': gives the enum 'QSqlResult::BindingSyntax',
+    whose class cannot be named here.
 
   What to expect
   --------------
@@ -141,12 +153,160 @@ class QSqlResultPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSqlResultPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
+  sql = Field()
+  error = Field()
+  executedQuery = Field()
+  values = Field()
+  holders = Field()
+  precisionPolicy = Field()
+  idx = Field()
+  bindCount = Field()
+  active = Field()
+  isSel = Field()
+  forwardOnly = Field()
+  positionalBindingEnabled = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QSqlResult]:
+    """
+    Reads Qt's data member 'QSqlResult * QSqlResultPrivate::q_ptr'.
+    """
+    #  reads the data member QSqlResult * QSqlResultPrivate::q_ptr
+    address = self.uglySide.call('ritual_get_17QSqlResultPrivate5q_ptr')
+    from . import QSqlResult
+    return QSqlResult._cuteAt(address)
+
+  @sql.GET
+  def _getSql(self) -> str:
+    """
+    Reads Qt's data member 'QString QSqlResultPrivate::sql'.
+    """
+    #  reads the data member QString QSqlResultPrivate::sql
+    return self.uglySide.call('ritual_get_17QSqlResultPrivate3sql')
+
+  @error.GET
+  def _getError(self) -> QSqlError:
+    """
+    Reads Qt's data member 'QSqlError QSqlResultPrivate::error' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSqlResultPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSqlError QSqlResultPrivate::error
+    address = self.uglySide.call('ritual_get_17QSqlResultPrivate5error')
+    from . import QSqlError
+    return QSqlError._cuteInside(address, self)
+
+  @executedQuery.GET
+  def _getExecutedQuery(self) -> str:
+    """
+    Reads Qt's data member 'QString QSqlResultPrivate::executedQuery'.
+    """
+    #  reads the data member QString QSqlResultPrivate::executedQuery
+    return self.uglySide.call(
+        'ritual_get_17QSqlResultPrivate13executedQuery',
+    )
+
+  @values.GET
+  def _getValues(self) -> QList[QVariant]:
+    """
+    Reads Qt's data member 'QList<QVariant> QSqlResultPrivate::values' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSqlResultPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QVariant> QSqlResultPrivate::values
+    address = self.uglySide.call('ritual_get_17QSqlResultPrivate6values')
+    from ..QtCore import QVariant
+    return QList[QVariant]._cuteInside(address, self)
+
+  @holders.GET
+  def _getHolders(self) -> QList[QHolder]:
+    """
+    Reads Qt's data member 'QSqlResultPrivate::QHolderVector
+    QSqlResultPrivate::holders' in place: what it gives stands for the member
+    itself, and a change made through it changes this QSqlResultPrivate. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QHolderVector QSqlResultPrivate::holders
+    address = self.uglySide.call('ritual_get_17QSqlResultPrivate7holders')
+    from . import QHolder
+    return QList[QHolder]._cuteInside(address, self)
+
+  @precisionPolicy.GET
+  def _getPrecisionPolicy(self) -> QSql.NumericalPrecisionPolicy:
+    """
+    Reads Qt's data member 'QSql::NumericalPrecisionPolicy
+    QSqlResultPrivate::precisionPolicy'.
+    """
+    #  reads the data member QSql::NumericalPrecisionPolicy
+    #      QSqlResultPrivate::precisionPolicy
+    return QSql.NumericalPrecisionPolicy(self.uglySide.call(
+        'ritual_get_17QSqlResultPrivate15precisionPolicy',
+    ))
+
+  @idx.GET
+  def _getIdx(self) -> int:
+    """
+    Reads Qt's data member 'int QSqlResultPrivate::idx'.
+    """
+    #  reads the data member int QSqlResultPrivate::idx
+    return self.uglySide.call('ritual_get_17QSqlResultPrivate3idx')
+
+  @bindCount.GET
+  def _getBindCount(self) -> int:
+    """
+    Reads Qt's data member 'int QSqlResultPrivate::bindCount'.
+    """
+    #  reads the data member int QSqlResultPrivate::bindCount
+    return self.uglySide.call('ritual_get_17QSqlResultPrivate9bindCount')
+
+  @active.GET
+  def _getActive(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSqlResultPrivate::active'.
+    """
+    #  reads the data member bool QSqlResultPrivate::active
+    return self.uglySide.call('ritual_get_17QSqlResultPrivate6active')
+
+  @isSel.GET
+  def _getIsSel(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSqlResultPrivate::isSel'.
+    """
+    #  reads the data member bool QSqlResultPrivate::isSel
+    return self.uglySide.call('ritual_get_17QSqlResultPrivate5isSel')
+
+  @forwardOnly.GET
+  def _getForwardOnly(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSqlResultPrivate::forwardOnly'.
+    """
+    #  reads the data member bool QSqlResultPrivate::forwardOnly
+    return self.uglySide.call('ritual_get_17QSqlResultPrivate11forwardOnly')
+
+  @positionalBindingEnabled.GET
+  def _getPositionalBindingEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSqlResultPrivate::positionalBindingEnabled'.
+    """
+    #  reads the data member bool QSqlResultPrivate::positionalBindingEnabled
+    return self.uglySide.call(
+        'ritual_get_17QSqlResultPrivate24positionalBindingEnabled',
+    )
 
   @overload(int)
   def fieldSerial(self, i: int) -> str:
@@ -229,6 +389,180 @@ class QSqlResultPrivate(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QSqlResult) -> None:
+    """
+    Writes Qt's data member 'QSqlResult * QSqlResultPrivate::q_ptr'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSqlResult
+    if not isinstance(value, (QSqlResult, NoneType)):
+      raise TypeException('q_ptr', value, QSqlResult, NoneType)
+    #  writes the data member QSqlResult * QSqlResultPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_17QSqlResultPrivate5q_ptr', self._addressOf(value),
+    )
+
+  @sql.SET
+  def _setSql(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSqlResultPrivate::sql'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('sql', value, str)
+    #  writes the data member QString QSqlResultPrivate::sql
+    self.uglySide.call('ritual_set_17QSqlResultPrivate3sql', value)
+
+  @error.SET
+  def _setError(self, value: QSqlError) -> None:
+    """
+    Writes Qt's data member 'QSqlError QSqlResultPrivate::error'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSqlError
+    if not isinstance(value, QSqlError):
+      raise TypeException('error', value, QSqlError)
+    #  writes the data member QSqlError QSqlResultPrivate::error
+    self.uglySide.call(
+        'ritual_set_17QSqlResultPrivate5error', self._valueOf(value),
+    )
+
+  @executedQuery.SET
+  def _setExecutedQuery(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSqlResultPrivate::executedQuery'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('executedQuery', value, str)
+    #  writes the data member QString QSqlResultPrivate::executedQuery
+    self.uglySide.call(
+        'ritual_set_17QSqlResultPrivate13executedQuery', value,
+    )
+
+  @values.SET
+  def _setValues(self, value: QList[QVariant]) -> None:
+    """
+    Writes Qt's data member 'QList<QVariant> QSqlResultPrivate::values'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QList[QVariant](value)
+    if not isinstance(value, QList[QVariant]):
+      raise TypeException('values', value, QList[QVariant])
+    #  writes the data member QList<QVariant> QSqlResultPrivate::values
+    self.uglySide.call(
+        'ritual_set_17QSqlResultPrivate6values', self._valueOf(value),
+    )
+
+  @holders.SET
+  def _setHolders(self, value: QList[QHolder]) -> None:
+    """
+    Writes Qt's data member 'QSqlResultPrivate::QHolderVector
+    QSqlResultPrivate::holders'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QHolder
+    if isinstance(value, (list, tuple)):
+      value = QList[QHolder](value)
+    if not isinstance(value, QList[QHolder]):
+      raise TypeException('holders', value, QList[QHolder])
+    #  writes the data member QHolderVector QSqlResultPrivate::holders
+    self.uglySide.call(
+        'ritual_set_17QSqlResultPrivate7holders', self._valueOf(value),
+    )
+
+  @precisionPolicy.SET
+  def _setPrecisionPolicy(
+      self,
+      value: QSql.NumericalPrecisionPolicy,
+  ) -> None:
+    """
+    Writes Qt's data member 'QSql::NumericalPrecisionPolicy
+    QSqlResultPrivate::precisionPolicy'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSql.NumericalPrecisionPolicy):
+      raise TypeException(
+          'precisionPolicy', value, QSql.NumericalPrecisionPolicy)
+    #  writes the data member QSql::NumericalPrecisionPolicy
+    #      QSqlResultPrivate::precisionPolicy
+    self.uglySide.call(
+        'ritual_set_17QSqlResultPrivate15precisionPolicy', value.value,
+    )
+
+  @idx.SET
+  def _setIdx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSqlResultPrivate::idx'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('idx', value, int)
+    #  writes the data member int QSqlResultPrivate::idx
+    self.uglySide.call('ritual_set_17QSqlResultPrivate3idx', value)
+
+  @bindCount.SET
+  def _setBindCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSqlResultPrivate::bindCount'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('bindCount', value, int)
+    #  writes the data member int QSqlResultPrivate::bindCount
+    self.uglySide.call('ritual_set_17QSqlResultPrivate9bindCount', value)
+
+  @active.SET
+  def _setActive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSqlResultPrivate::active'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('active', value, bool)
+    #  writes the data member bool QSqlResultPrivate::active
+    self.uglySide.call('ritual_set_17QSqlResultPrivate6active', value)
+
+  @isSel.SET
+  def _setIsSel(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSqlResultPrivate::isSel'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isSel', value, bool)
+    #  writes the data member bool QSqlResultPrivate::isSel
+    self.uglySide.call('ritual_set_17QSqlResultPrivate5isSel', value)
+
+  @forwardOnly.SET
+  def _setForwardOnly(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSqlResultPrivate::forwardOnly'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('forwardOnly', value, bool)
+    #  writes the data member bool QSqlResultPrivate::forwardOnly
+    self.uglySide.call('ritual_set_17QSqlResultPrivate11forwardOnly', value)
+
+  @positionalBindingEnabled.SET
+  def _setPositionalBindingEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSqlResultPrivate::positionalBindingEnabled'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('positionalBindingEnabled', value, bool)
+    #  writes the data member bool
+    #      QSqlResultPrivate::positionalBindingEnabled
+    self.uglySide.call(
+        'ritual_set_17QSqlResultPrivate24positionalBindingEnabled', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -236,6 +570,18 @@ class QSqlResultPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSqlResultPrivate:
+    """
+    Gives a new QSqlResultPrivate made by Qt's copy constructor: a C++
+    QSqlResultPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSqlResultPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QSqlResultPrivate:
+    """As '__copy__': C++ copies a QSqlResultPrivate whole."""
+    return QSqlResultPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -274,6 +620,28 @@ class QSqlResultPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSqlResultPrivate, lambda: Rituals.call(
         'ritual_ZN17QSqlResultPrivateC1EP10QSqlResultPK10QSqlDriver',
         self._addressOf(q), self._addressOf(drv),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSqlResultPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSqlResultPrivate::QSqlResultPrivate(const QSqlResultPrivate &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsqlresultprivate.html#QSqlResultPrivate
+
+    Parameters
+    ----------
+
+    other : QSqlResultPrivate
+      Passed on as a value: Qt reads the C++ QSqlResultPrivate, which stays
+      Python's own.
+    """
+    #  QSqlResultPrivate::QSqlResultPrivate(const QSqlResultPrivate &other)
+    self._noteCreation(QSqlResultPrivate, lambda: Rituals.call(
+        'ritual_ZN17QSqlResultPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

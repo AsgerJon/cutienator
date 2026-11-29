@@ -53,7 +53,7 @@ class QDomCharacterDataPrivate(QDomNodePrivate):
   What has no ritual
   ------------------
 
-  2 of the 11 functions Qt declares: 2 leans on 'QDomNodePrivate.
+  3 of the 12 functions Qt declares: 3 leans on 'QDomNodePrivate.
 
   What to expect
   --------------
@@ -201,6 +201,11 @@ class QDomCharacterDataPrivate(QDomNodePrivate):
       'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which Qt's
       source does not mark for use from outside Qt and has no code for that
       could be taken.
+    - Qt's 'QDomCharacterDataPrivate::QDomCharacterDataPrivate(const
+      QDomCharacterDataPrivate &other)': leans on
+      'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which Qt's
+      source does not mark for use from outside Qt and has no code for that
+      could be taken.
     """
     raise NotImplementedError(
         "'QDomCharacterDataPrivate.__init__' has no cute function yet. Qt's "
@@ -211,6 +216,11 @@ class QDomCharacterDataPrivate(QDomNodePrivate):
         "outside Qt and has no code for that could be taken. Qt's "
         "'QDomCharacterDataPrivate::QDomCharacterDataPrivate(QDomCharacterDa"
         "taPrivate *n, bool deep)': leans on "
+        "'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken. Qt's "
+        "'QDomCharacterDataPrivate::QDomCharacterDataPrivate(const "
+        "QDomCharacterDataPrivate &other)': leans on "
         "'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which "
         "Qt's source does not mark for use from outside Qt and has no code "
         "for that could be taken.")

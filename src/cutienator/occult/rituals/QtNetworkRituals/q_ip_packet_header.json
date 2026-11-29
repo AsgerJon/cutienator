@@ -9,6 +9,41 @@
       "address", "address", "unsigned short"
     ],
     "ritual_ZN15QIpPacketHeader5clearEv": ["nothing", "address"],
-    "ritual_ZN15QIpPacketHeaderD1Ev": ["nothing", "address"]
+    "ritual_ZN15QIpPacketHeaderD1Ev": ["nothing", "address"],
+    "ritual_ZN15QIpPacketHeaderC1ERKS_": ["address", "address"],
+    "ritual_get_15QIpPacketHeader13senderAddress": ["address", "address"],
+    "ritual_set_15QIpPacketHeader13senderAddress": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QIpPacketHeader18destinationAddress": [
+      "address", "address"
+    ],
+    "ritual_set_15QIpPacketHeader18destinationAddress": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QIpPacketHeader7ifindex": ["unsigned int", "address"],
+    "ritual_set_15QIpPacketHeader7ifindex": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QIpPacketHeader8hopLimit": ["int", "address"],
+    "ritual_set_15QIpPacketHeader8hopLimit": ["nothing", "address", "int"],
+    "ritual_get_15QIpPacketHeader12streamNumber": ["int", "address"],
+    "ritual_set_15QIpPacketHeader12streamNumber": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QIpPacketHeader10senderPort": ["unsigned short", "address"],
+    "ritual_set_15QIpPacketHeader10senderPort": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_15QIpPacketHeader15destinationPort": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_15QIpPacketHeader15destinationPort": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_15QIpPacketHeader11endOfRecord": ["bool", "address"],
+    "ritual_set_15QIpPacketHeader11endOfRecord": [
+      "nothing", "address", "bool"
+    ]
   }
 }

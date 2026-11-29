@@ -28,6 +28,14 @@
     "ritual_ZN16QBinaryJsonValueC1EPN18QBinaryJsonPrivate11MutableDataEPNS0_4BaseERKNS0_5ValueE": [
       "address", "address", "address", "address"
     ],
-    "ritual_drop_QBinaryJsonValue__QBinaryJsonValue": ["nothing", "address"]
+    "ritual_drop_QBinaryJsonValue__QBinaryJsonValue": ["nothing", "address"],
+    "ritual_get_16QBinaryJsonValue10stringData": ["text", "address"],
+    "ritual_set_16QBinaryJsonValue10stringData": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_16QBinaryJsonValue1d": ["address", "address"],
+    "ritual_set_16QBinaryJsonValue1d": ["nothing", "address", "address"],
+    "ritual_get_16QBinaryJsonValue1t": ["int", "address"],
+    "ritual_set_16QBinaryJsonValue1t": ["nothing", "address", "int"]
   }
 }

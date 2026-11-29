@@ -667,3 +667,24 @@ bool ritual_take_QRegistrySource(
     void *call) {
   return static_cast<CuteQRegistrySource *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRemoteObjectSourceLocations
+//      QRegistrySource::m_sourceLocations
+extern "C" Q_DECL_EXPORT
+QHash<QString, QRemoteObjectSourceLocationInfo> *ritual_get_15QRegistrySource17m_sourceLocations(
+    QRegistrySource *self) {
+  return &self->m_sourceLocations;
+}
+
+//  writes the data member QRemoteObjectSourceLocations
+//      QRegistrySource::m_sourceLocations
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QRegistrySource17m_sourceLocations(
+    QRegistrySource *self,
+    const QHash<QString, QRemoteObjectSourceLocationInfo> *value) {
+  self->m_sourceLocations = *value;
+}

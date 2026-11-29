@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from . import QObjectPrivate
+from . import QList, QObjectPrivate, QThread
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -52,13 +54,19 @@ class QThreadPoolPrivate(QObjectPrivate):
   'activeThreadCount', 'tryToStartMoreThreads', 'areAllThreadsActive',
   'tooManyThreadsActive', 'maxThreadCount', 'startThread', 'reset',
   'waitForDone', 'clear', 'stealAndRunRunnable'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QThreadPoolPrivate that
+  Python can read are attributes, 8 in all: 'queue', 'objectName',
+  'requestedMaxThreadCount', 'reservedThreads', 'activeThreads', 'stackSize',
+  'threadPriority', 'serviceLevel'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QThreadPool *QThreadPoolPrivate::q_func() const': takes in
     Python what 'QThreadPool *QThreadPoolPrivate::q_func()' takes.
+  - Qt's 'reads the data member std::chrono::duration<int, std::milli>
+    QThreadPoolPrivate::expiryTimeout': gives a type Python has no way to
+    take yet.
 
   What has no ritual
   ------------------
@@ -99,12 +107,108 @@ class QThreadPoolPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QThreadPoolPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  queue = Field()
+  objectName = Field()
+  requestedMaxThreadCount = Field()
+  reservedThreads = Field()
+  activeThreads = Field()
+  stackSize = Field()
+  threadPriority = Field()
+  serviceLevel = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @queue.GET
+  def _getQueue(self) -> QList[QueuePage]:
+    """
+    Reads Qt's data member 'QList<QueuePage *> QThreadPoolPrivate::queue' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QThreadPoolPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QueuePage *> QThreadPoolPrivate::queue
+    address = self.uglySide.call('ritual_get_18QThreadPoolPrivate5queue')
+    from . import QueuePage
+    return QList[QueuePage]._cuteInside(address, self)
+
+  @objectName.GET
+  def _getObjectName(self) -> str:
+    """
+    Reads Qt's data member 'QString QThreadPoolPrivate::objectName'.
+    """
+    #  reads the data member QString QThreadPoolPrivate::objectName
+    return self.uglySide.call('ritual_get_18QThreadPoolPrivate10objectName')
+
+  @requestedMaxThreadCount.GET
+  def _getRequestedMaxThreadCount(self) -> int:
+    """
+    Reads Qt's data member 'int QThreadPoolPrivate::requestedMaxThreadCount'.
+    """
+    #  reads the data member int QThreadPoolPrivate::requestedMaxThreadCount
+    return self.uglySide.call(
+        'ritual_get_18QThreadPoolPrivate23requestedMaxThreadCount',
+    )
+
+  @reservedThreads.GET
+  def _getReservedThreads(self) -> int:
+    """
+    Reads Qt's data member 'int QThreadPoolPrivate::reservedThreads'.
+    """
+    #  reads the data member int QThreadPoolPrivate::reservedThreads
+    return self.uglySide.call(
+        'ritual_get_18QThreadPoolPrivate15reservedThreads',
+    )
+
+  @activeThreads.GET
+  def _getActiveThreads(self) -> int:
+    """
+    Reads Qt's data member 'int QThreadPoolPrivate::activeThreads'.
+    """
+    #  reads the data member int QThreadPoolPrivate::activeThreads
+    return self.uglySide.call(
+        'ritual_get_18QThreadPoolPrivate13activeThreads',
+    )
+
+  @stackSize.GET
+  def _getStackSize(self) -> int:
+    """
+    Reads Qt's data member 'uint QThreadPoolPrivate::stackSize'.
+    """
+    #  reads the data member uint QThreadPoolPrivate::stackSize
+    return self.uglySide.call('ritual_get_18QThreadPoolPrivate9stackSize')
+
+  @threadPriority.GET
+  def _getThreadPriority(self) -> QThread.Priority:
+    """
+    Reads Qt's data member 'QThread::Priority
+    QThreadPoolPrivate::threadPriority'.
+    """
+    #  reads the data member QThread::Priority
+    #      QThreadPoolPrivate::threadPriority
+    return QThread.Priority(self.uglySide.call(
+        'ritual_get_18QThreadPoolPrivate14threadPriority',
+    ))
+
+  @serviceLevel.GET
+  def _getServiceLevel(self) -> QThread.QualityOfService:
+    """
+    Reads Qt's data member 'QThread::QualityOfService
+    QThreadPoolPrivate::serviceLevel'.
+    """
+    #  reads the data member QThread::QualityOfService
+    #      QThreadPoolPrivate::serviceLevel
+    return QThread.QualityOfService(self.uglySide.call(
+        'ritual_get_18QThreadPoolPrivate12serviceLevel',
+    ))
 
   def activeThreadCount(self) -> int:
     """
@@ -157,6 +261,114 @@ class QThreadPoolPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @queue.SET
+  def _setQueue(self, value: QList[QueuePage]) -> None:
+    """
+    Writes Qt's data member 'QList<QueuePage *> QThreadPoolPrivate::queue'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QueuePage
+    if isinstance(value, (list, tuple)):
+      value = QList[QueuePage](value)
+    if not isinstance(value, QList[QueuePage]):
+      raise TypeException('queue', value, QList[QueuePage])
+    #  writes the data member QList<QueuePage *> QThreadPoolPrivate::queue
+    self.uglySide.call(
+        'ritual_set_18QThreadPoolPrivate5queue', self._valueOf(value),
+    )
+
+  @objectName.SET
+  def _setObjectName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QThreadPoolPrivate::objectName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('objectName', value, str)
+    #  writes the data member QString QThreadPoolPrivate::objectName
+    self.uglySide.call('ritual_set_18QThreadPoolPrivate10objectName', value)
+
+  @requestedMaxThreadCount.SET
+  def _setRequestedMaxThreadCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QThreadPoolPrivate::requestedMaxThreadCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('requestedMaxThreadCount', value, int)
+    #  writes the data member int QThreadPoolPrivate::requestedMaxThreadCount
+    self.uglySide.call(
+        'ritual_set_18QThreadPoolPrivate23requestedMaxThreadCount', value,
+    )
+
+  @reservedThreads.SET
+  def _setReservedThreads(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QThreadPoolPrivate::reservedThreads'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('reservedThreads', value, int)
+    #  writes the data member int QThreadPoolPrivate::reservedThreads
+    self.uglySide.call(
+        'ritual_set_18QThreadPoolPrivate15reservedThreads', value,
+    )
+
+  @activeThreads.SET
+  def _setActiveThreads(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QThreadPoolPrivate::activeThreads'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('activeThreads', value, int)
+    #  writes the data member int QThreadPoolPrivate::activeThreads
+    self.uglySide.call(
+        'ritual_set_18QThreadPoolPrivate13activeThreads', value,
+    )
+
+  @stackSize.SET
+  def _setStackSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QThreadPoolPrivate::stackSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('stackSize', value, int)
+    #  writes the data member uint QThreadPoolPrivate::stackSize
+    self.uglySide.call('ritual_set_18QThreadPoolPrivate9stackSize', value)
+
+  @threadPriority.SET
+  def _setThreadPriority(self, value: QThread.Priority) -> None:
+    """
+    Writes Qt's data member 'QThread::Priority
+    QThreadPoolPrivate::threadPriority'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QThread.Priority):
+      raise TypeException('threadPriority', value, QThread.Priority)
+    #  writes the data member QThread::Priority
+    #      QThreadPoolPrivate::threadPriority
+    self.uglySide.call(
+        'ritual_set_18QThreadPoolPrivate14threadPriority', value.value,
+    )
+
+  @serviceLevel.SET
+  def _setServiceLevel(self, value: QThread.QualityOfService) -> None:
+    """
+    Writes Qt's data member 'QThread::QualityOfService
+    QThreadPoolPrivate::serviceLevel'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QThread.QualityOfService):
+      raise TypeException('serviceLevel', value, QThread.QualityOfService)
+    #  writes the data member QThread::QualityOfService
+    #      QThreadPoolPrivate::serviceLevel
+    self.uglySide.call(
+        'ritual_set_18QThreadPoolPrivate12serviceLevel', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

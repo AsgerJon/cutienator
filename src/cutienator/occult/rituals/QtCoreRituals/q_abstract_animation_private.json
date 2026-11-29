@@ -41,6 +41,34 @@
       "size_t"
     ],
     "ritual_ZN25QAbstractAnimationPrivate6q_funcEv": ["address", "address"],
-    "ritual_ZNK25QAbstractAnimationPrivate6q_funcEv": ["address", "address"]
+    "ritual_ZNK25QAbstractAnimationPrivate6q_funcEv": ["address", "address"],
+    "ritual_get_25QAbstractAnimationPrivate11currentTime": ["int", "address"],
+    "ritual_set_25QAbstractAnimationPrivate11currentTime": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QAbstractAnimationPrivate17deleteWhenStopped": [
+      "bool", "address"
+    ],
+    "ritual_set_25QAbstractAnimationPrivate17deleteWhenStopped": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QAbstractAnimationPrivate18hasRegisteredTimer": [
+      "bool", "address"
+    ],
+    "ritual_set_25QAbstractAnimationPrivate18hasRegisteredTimer": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QAbstractAnimationPrivate7isPause": ["bool", "address"],
+    "ritual_set_25QAbstractAnimationPrivate7isPause": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QAbstractAnimationPrivate7isGroup": ["bool", "address"],
+    "ritual_set_25QAbstractAnimationPrivate7isGroup": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QAbstractAnimationPrivate5group": ["address", "address"],
+    "ritual_set_25QAbstractAnimationPrivate5group": [
+      "nothing", "address", "address"
+    ]
   }
 }

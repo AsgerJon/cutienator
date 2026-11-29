@@ -298,3 +298,122 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST15UiParameterList18lastSourceLo
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::UiParameterList::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Type * QQmlJS::AST::UiParameterList::type
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::Type *ritual_get_6QQmlJS3AST15UiParameterList4type(
+    QQmlJS::AST::UiParameterList *self) {
+  return self->type;
+}
+
+//  writes the data member Type * QQmlJS::AST::UiParameterList::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15UiParameterList4type(
+    QQmlJS::AST::UiParameterList *self,
+    QQmlJS::AST::Type *value) {
+  self->type = value;
+}
+
+//  reads the data member QStringView QQmlJS::AST::UiParameterList::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS3AST15UiParameterList4name(
+    QQmlJS::AST::UiParameterList *self) {
+  return new QString(self->name.toString());
+}
+
+//  writes the data member QStringView QQmlJS::AST::UiParameterList::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15UiParameterList4name(
+    QQmlJS::AST::UiParameterList *self,
+    const QString *value) {
+  self->name = QStringView(*value);
+}
+
+//  reads the data member UiParameterList *
+//      QQmlJS::AST::UiParameterList::next
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::UiParameterList *ritual_get_6QQmlJS3AST15UiParameterList4next(
+    QQmlJS::AST::UiParameterList *self) {
+  return self->next;
+}
+
+//  writes the data member UiParameterList *
+//      QQmlJS::AST::UiParameterList::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15UiParameterList4next(
+    QQmlJS::AST::UiParameterList *self,
+    QQmlJS::AST::UiParameterList *value) {
+  self->next = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiParameterList::commaToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST15UiParameterList10commaToken(
+    QQmlJS::AST::UiParameterList *self) {
+  return &self->commaToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiParameterList::commaToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15UiParameterList10commaToken(
+    QQmlJS::AST::UiParameterList *self,
+    const QQmlJS::SourceLocation *value) {
+  self->commaToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiParameterList::propertyTypeToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST15UiParameterList17propertyTypeToken(
+    QQmlJS::AST::UiParameterList *self) {
+  return &self->propertyTypeToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiParameterList::propertyTypeToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15UiParameterList17propertyTypeToken(
+    QQmlJS::AST::UiParameterList *self,
+    const QQmlJS::SourceLocation *value) {
+  self->propertyTypeToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiParameterList::identifierToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST15UiParameterList15identifierToken(
+    QQmlJS::AST::UiParameterList *self) {
+  return &self->identifierToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiParameterList::identifierToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15UiParameterList15identifierToken(
+    QQmlJS::AST::UiParameterList *self,
+    const QQmlJS::SourceLocation *value) {
+  self->identifierToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiParameterList::colonToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST15UiParameterList10colonToken(
+    QQmlJS::AST::UiParameterList *self) {
+  return &self->colonToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiParameterList::colonToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15UiParameterList10colonToken(
+    QQmlJS::AST::UiParameterList *self,
+    const QQmlJS::SourceLocation *value) {
+  self->colonToken = *value;
+}

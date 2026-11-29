@@ -11,10 +11,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
 from ..occult import Rituals
+from ..QtCore import Qt
 from . import QStyleOptionComplex
 
 
@@ -34,7 +37,9 @@ class QStyleOptionTitleBar(QStyleOptionComplex):
   -----------
 
   No function of Qt's QStyleOptionTitleBar yet. It can be made from Python,
-  in 3 ways; see '__init__'.
+  in 3 ways; see '__init__'. The data members of Qt's QStyleOptionTitleBar
+  that Python can read are attributes, 4 in all: 'text', 'icon',
+  'titleBarState', 'titleBarFlags'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,6 +112,15 @@ class QStyleOptionTitleBar(QStyleOptionComplex):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStyleOptionTitleBar, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  text = Field()
+  icon = Field()
+  titleBarState = Field()
+  titleBarFlags = Field()
 
   #  Virtual Variables
 
@@ -114,9 +128,105 @@ class QStyleOptionTitleBar(QStyleOptionComplex):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @text.GET
+  def _getText(self) -> str:
+    """
+    Reads Qt's data member 'QString QStyleOptionTitleBar::text'.
+    """
+    #  reads the data member QString QStyleOptionTitleBar::text
+    return self.uglySide.call('ritual_get_20QStyleOptionTitleBar4text')
+
+  @icon.GET
+  def _getIcon(self) -> QIcon:
+    """
+    Reads Qt's data member 'QIcon QStyleOptionTitleBar::icon' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QStyleOptionTitleBar. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QIcon QStyleOptionTitleBar::icon
+    address = self.uglySide.call('ritual_get_20QStyleOptionTitleBar4icon')
+    from ..QtGui import QIcon
+    return QIcon._cuteInside(address, self)
+
+  @titleBarState.GET
+  def _getTitleBarState(self) -> int:
+    """
+    Reads Qt's data member 'int QStyleOptionTitleBar::titleBarState'.
+    """
+    #  reads the data member int QStyleOptionTitleBar::titleBarState
+    return self.uglySide.call(
+        'ritual_get_20QStyleOptionTitleBar13titleBarState',
+    )
+
+  @titleBarFlags.GET
+  def _getTitleBarFlags(self) -> Qt.WindowFlags:
+    """
+    Reads Qt's data member 'Qt::WindowFlags
+    QStyleOptionTitleBar::titleBarFlags'.
+    """
+    #  reads the data member Qt::WindowFlags
+    #      QStyleOptionTitleBar::titleBarFlags
+    return Qt.WindowFlags(self.uglySide.call(
+        'ritual_get_20QStyleOptionTitleBar13titleBarFlags',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @text.SET
+  def _setText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QStyleOptionTitleBar::text'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('text', value, str)
+    #  writes the data member QString QStyleOptionTitleBar::text
+    self.uglySide.call('ritual_set_20QStyleOptionTitleBar4text', value)
+
+  @icon.SET
+  def _setIcon(self, value: QIcon) -> None:
+    """
+    Writes Qt's data member 'QIcon QStyleOptionTitleBar::icon'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QIcon
+    if not isinstance(value, QIcon):
+      raise TypeException('icon', value, QIcon)
+    #  writes the data member QIcon QStyleOptionTitleBar::icon
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionTitleBar4icon', self._valueOf(value),
+    )
+
+  @titleBarState.SET
+  def _setTitleBarState(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStyleOptionTitleBar::titleBarState'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('titleBarState', value, int)
+    #  writes the data member int QStyleOptionTitleBar::titleBarState
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionTitleBar13titleBarState', value,
+    )
+
+  @titleBarFlags.SET
+  def _setTitleBarFlags(self, value: Qt.WindowFlags) -> None:
+    """
+    Writes Qt's data member 'Qt::WindowFlags
+    QStyleOptionTitleBar::titleBarFlags'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.WindowFlags):
+      raise TypeException('titleBarFlags', value, Qt.WindowFlags)
+    #  writes the data member Qt::WindowFlags
+    #      QStyleOptionTitleBar::titleBarFlags
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionTitleBar13titleBarFlags', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -125,6 +235,18 @@ class QStyleOptionTitleBar(QStyleOptionComplex):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStyleOptionTitleBar:
+    """
+    Gives a new QStyleOptionTitleBar made by Qt's copy constructor: a C++
+    QStyleOptionTitleBar of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QStyleOptionTitleBar(self)
+
+  def __deepcopy__(self, memo: dict) -> QStyleOptionTitleBar:
+    """As '__copy__': C++ copies a QStyleOptionTitleBar whole."""
+    return QStyleOptionTitleBar(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

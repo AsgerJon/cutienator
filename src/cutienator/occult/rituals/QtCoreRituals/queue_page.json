@@ -18,6 +18,18 @@
       "bool", "address", "address"
     ],
     "ritual_ZNK9QueuePage8priorityEv": ["int", "address"],
-    "ritual_ZN9QueuePageD1Ev": ["nothing", "address"]
+    "ritual_ZN9QueuePageD1Ev": ["nothing", "address"],
+    "ritual_ZN9QueuePageC1ERKS_": ["address", "address"],
+    "ritual_get_9QueuePage10m_priority": ["int", "address"],
+    "ritual_set_9QueuePage10m_priority": ["nothing", "address", "int"],
+    "ritual_get_9QueuePage12m_firstIndex": ["int", "address"],
+    "ritual_set_9QueuePage12m_firstIndex": ["nothing", "address", "int"],
+    "ritual_get_9QueuePage11m_lastIndex": ["int", "address"],
+    "ritual_set_9QueuePage11m_lastIndex": ["nothing", "address", "int"],
+    "ritual_list_make_QueuePage_ptr": ["address"],
+    "ritual_list_add_QueuePage_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QueuePage_ptr": ["long long", "address"],
+    "ritual_list_at_QueuePage_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QueuePage_ptr": ["nothing", "address"]
   }
 }

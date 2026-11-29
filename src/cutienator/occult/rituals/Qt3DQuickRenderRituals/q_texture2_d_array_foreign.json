@@ -11,6 +11,8 @@
     "ritual_ZN22QTexture2DArrayForeign21qt_qmlMarker_extendedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN22QTexture2DArrayForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN22QTexture2DArrayForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN22QTexture2DArrayForeignC1Ev": ["address"],
+    "ritual_ZN22QTexture2DArrayForeignC1ERKS_": ["address", "address"]
   }
 }

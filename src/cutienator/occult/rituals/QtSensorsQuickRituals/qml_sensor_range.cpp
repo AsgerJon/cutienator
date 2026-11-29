@@ -267,3 +267,31 @@ bool ritual_take_QmlSensorRange(
     void *call) {
   return static_cast<CuteQmlSensorRange *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QmlSensorRange::min
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QmlSensorRange3min(QmlSensorRange *self) {
+  return self->min;
+}
+
+//  writes the data member int QmlSensorRange::min
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QmlSensorRange3min(QmlSensorRange *self, int value) {
+  self->min = value;
+}
+
+//  reads the data member int QmlSensorRange::max
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QmlSensorRange3max(QmlSensorRange *self) {
+  return self->max;
+}
+
+//  writes the data member int QmlSensorRange::max
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QmlSensorRange3max(QmlSensorRange *self, int value) {
+  self->max = value;
+}

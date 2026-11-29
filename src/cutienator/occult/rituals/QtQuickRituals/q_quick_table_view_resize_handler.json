@@ -34,6 +34,38 @@
     ],
     "ritual_take_QQuickTableViewResizeHandler": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_28QQuickTableViewResizeHandler5m_row": ["int", "address"],
+    "ritual_set_28QQuickTableViewResizeHandler5m_row": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QQuickTableViewResizeHandler11m_rowStartY": [
+      "double", "address"
+    ],
+    "ritual_set_28QQuickTableViewResizeHandler11m_rowStartY": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_28QQuickTableViewResizeHandler16m_rowStartHeight": [
+      "double", "address"
+    ],
+    "ritual_set_28QQuickTableViewResizeHandler16m_rowStartHeight": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_28QQuickTableViewResizeHandler8m_column": ["int", "address"],
+    "ritual_set_28QQuickTableViewResizeHandler8m_column": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QQuickTableViewResizeHandler14m_columnStartX": [
+      "double", "address"
+    ],
+    "ritual_set_28QQuickTableViewResizeHandler14m_columnStartX": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_28QQuickTableViewResizeHandler18m_columnStartWidth": [
+      "double", "address"
+    ],
+    "ritual_set_28QQuickTableViewResizeHandler18m_columnStartWidth": [
+      "nothing", "address", "double"
     ]
   }
 }

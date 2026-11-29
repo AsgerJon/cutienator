@@ -136,3 +136,41 @@ QString *ritual_own_ZNK14QQuickGridMesh3logEv(const QQuickGridMesh *self) {
 
 #endif  // QT_CONFIG(quick_shadereffect)
 #endif  // QT_CONFIG(quick_shadereffect)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_shadereffect)
+#if QT_CONFIG(quick_shadereffect)
+
+//  reads the data member QSize QQuickGridMesh::m_resolution
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_14QQuickGridMesh12m_resolution(QQuickGridMesh *self) {
+  return &self->m_resolution;
+}
+
+//  writes the data member QSize QQuickGridMesh::m_resolution
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickGridMesh12m_resolution(
+    QQuickGridMesh *self,
+    const QSize *value) {
+  self->m_resolution = *value;
+}
+
+//  reads the data member QString QQuickGridMesh::m_log
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QQuickGridMesh5m_log(QQuickGridMesh *self) {
+  return new QString(self->m_log);
+}
+
+//  writes the data member QString QQuickGridMesh::m_log
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickGridMesh5m_log(
+    QQuickGridMesh *self,
+    const QString *value) {
+  self->m_log = *value;
+}
+
+#endif  // QT_CONFIG(quick_shadereffect)
+#endif  // QT_CONFIG(quick_shadereffect)

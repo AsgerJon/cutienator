@@ -13,6 +13,10 @@
     ],
     "ritual_ZN33QTexture2DMultisampleArrayForeignD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN33QTexture2DMultisampleArrayForeignC1Ev": ["address"],
+    "ritual_ZN33QTexture2DMultisampleArrayForeignC1ERKS_": [
+      "address", "address"
     ]
   }
 }

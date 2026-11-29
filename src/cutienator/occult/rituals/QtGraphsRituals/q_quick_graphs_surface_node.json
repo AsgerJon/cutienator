@@ -125,6 +125,12 @@
     ],
     "ritual_drop_QQuickGraphsSurfaceNode__QQmlListProperty_QSurface3DSeries": [
       "nothing", "address"
+    ],
+    "ritual_get_23QQuickGraphsSurfaceNode20m_flipHorizontalGrid": [
+      "bool", "address"
+    ],
+    "ritual_set_23QQuickGraphsSurfaceNode20m_flipHorizontalGrid": [
+      "nothing", "address", "bool"
     ]
   }
 }

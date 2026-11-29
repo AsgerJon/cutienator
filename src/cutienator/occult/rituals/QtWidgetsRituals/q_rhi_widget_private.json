@@ -40,6 +40,79 @@
     "ritual_own_ZN17QRhiWidgetPrivate10endComposeEv": ["nothing", "address"],
     "ritual_own_ZN17QRhiWidgetPrivate15grabFramebufferEv": [
       "address", "address"
+    ],
+    "ritual_ZN17QRhiWidgetPrivateC1Ev": ["address"],
+    "ritual_get_17QRhiWidgetPrivate3rhi": ["address", "address"],
+    "ritual_set_17QRhiWidgetPrivate3rhi": ["nothing", "address", "address"],
+    "ritual_get_17QRhiWidgetPrivate6noSize": ["bool", "address"],
+    "ritual_set_17QRhiWidgetPrivate6noSize": ["nothing", "address", "bool"],
+    "ritual_get_17QRhiWidgetPrivate6config": ["address", "address"],
+    "ritual_set_17QRhiWidgetPrivate6config": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QRhiWidgetPrivate19widgetTextureFormat": ["int", "address"],
+    "ritual_set_17QRhiWidgetPrivate19widgetTextureFormat": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QRhiWidgetPrivate16rhiTextureFormat": ["int", "address"],
+    "ritual_set_17QRhiWidgetPrivate16rhiTextureFormat": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QRhiWidgetPrivate7samples": ["int", "address"],
+    "ritual_set_17QRhiWidgetPrivate7samples": ["nothing", "address", "int"],
+    "ritual_get_17QRhiWidgetPrivate9fixedSize": ["address", "address"],
+    "ritual_set_17QRhiWidgetPrivate9fixedSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QRhiWidgetPrivate16autoRenderTarget": ["bool", "address"],
+    "ritual_set_17QRhiWidgetPrivate16autoRenderTarget": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QRhiWidgetPrivate16mirrorVertically": ["bool", "address"],
+    "ritual_set_17QRhiWidgetPrivate16mirrorVertically": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QRhiWidgetPrivate17offscreenRenderer": [
+      "address", "address"
+    ],
+    "ritual_set_17QRhiWidgetPrivate17offscreenRenderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QRhiWidgetPrivate14textureInvalid": ["bool", "address"],
+    "ritual_set_17QRhiWidgetPrivate14textureInvalid": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QRhiWidgetPrivate12colorTexture": ["address", "address"],
+    "ritual_set_17QRhiWidgetPrivate12colorTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QRhiWidgetPrivate15msaaColorBuffer": ["address", "address"],
+    "ritual_set_17QRhiWidgetPrivate15msaaColorBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QRhiWidgetPrivate14resolveTexture": ["address", "address"],
+    "ritual_set_17QRhiWidgetPrivate14resolveTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QRhiWidgetPrivate18depthStencilBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_17QRhiWidgetPrivate18depthStencilBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QRhiWidgetPrivate12renderTarget": ["address", "address"],
+    "ritual_set_17QRhiWidgetPrivate12renderTarget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QRhiWidgetPrivate20renderPassDescriptor": [
+      "address", "address"
+    ],
+    "ritual_set_17QRhiWidgetPrivate20renderPassDescriptor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QRhiWidgetPrivate14pendingDeletes": ["address", "address"],
+    "ritual_set_17QRhiWidgetPrivate14pendingDeletes": [
+      "nothing", "address", "address"
     ]
   }
 }

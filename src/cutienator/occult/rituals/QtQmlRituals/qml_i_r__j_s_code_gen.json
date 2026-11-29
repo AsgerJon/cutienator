@@ -14,6 +14,8 @@
     "ritual_ZN5QmlIR9JSCodeGen24generateRuntimeFunctionsEPNS_6ObjectE": [
       "bool", "address", "address"
     ],
-    "ritual_drop_QmlIR_JSCodeGen__QList_int": ["nothing", "address"]
+    "ritual_drop_QmlIR_JSCodeGen__QList_int": ["nothing", "address"],
+    "ritual_get_5QmlIR9JSCodeGen8document": ["address", "address"],
+    "ritual_set_5QmlIR9JSCodeGen8document": ["nothing", "address", "address"]
   }
 }

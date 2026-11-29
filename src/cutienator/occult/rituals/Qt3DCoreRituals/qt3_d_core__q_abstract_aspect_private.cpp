@@ -345,3 +345,90 @@ void ritual_ZN8Qt3DCore22QAbstractAspectPrivate21unregisterBackendTypeINS_10QCom
     Qt3DCore::QAbstractAspectPrivate *self) {
   self->unregisterBackendType<Qt3DCore::QComponent>();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qnodeid.h>
+
+//  reads the data member QEntity * Qt3DCore::QAbstractAspectPrivate::m_root
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QEntity *ritual_get_8Qt3DCore22QAbstractAspectPrivate6m_root(
+    Qt3DCore::QAbstractAspectPrivate *self) {
+  return self->m_root;
+}
+
+//  writes the data member QEntity * Qt3DCore::QAbstractAspectPrivate::m_root
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore22QAbstractAspectPrivate6m_root(
+    Qt3DCore::QAbstractAspectPrivate *self,
+    Qt3DCore::QEntity *value) {
+  self->m_root = value;
+}
+
+//  reads the data member QNodeId Qt3DCore::QAbstractAspectPrivate::m_rootId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_8Qt3DCore22QAbstractAspectPrivate8m_rootId(
+    Qt3DCore::QAbstractAspectPrivate *self) {
+  return &self->m_rootId;
+}
+
+//  writes the data member QNodeId Qt3DCore::QAbstractAspectPrivate::m_rootId
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore22QAbstractAspectPrivate8m_rootId(
+    Qt3DCore::QAbstractAspectPrivate *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_rootId = *value;
+}
+
+//  reads the data member QAspectManager *
+//      Qt3DCore::QAbstractAspectPrivate::m_aspectManager
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAspectManager *ritual_get_8Qt3DCore22QAbstractAspectPrivate15m_aspectManager(
+    Qt3DCore::QAbstractAspectPrivate *self) {
+  return self->m_aspectManager;
+}
+
+//  writes the data member QAspectManager *
+//      Qt3DCore::QAbstractAspectPrivate::m_aspectManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore22QAbstractAspectPrivate15m_aspectManager(
+    Qt3DCore::QAbstractAspectPrivate *self,
+    Qt3DCore::QAspectManager *value) {
+  self->m_aspectManager = value;
+}
+
+//  reads the data member QAbstractAspectJobManager *
+//      Qt3DCore::QAbstractAspectPrivate::m_jobManager
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAbstractAspectJobManager *ritual_get_8Qt3DCore22QAbstractAspectPrivate12m_jobManager(
+    Qt3DCore::QAbstractAspectPrivate *self) {
+  return self->m_jobManager;
+}
+
+//  writes the data member QAbstractAspectJobManager *
+//      Qt3DCore::QAbstractAspectPrivate::m_jobManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore22QAbstractAspectPrivate12m_jobManager(
+    Qt3DCore::QAbstractAspectPrivate *self,
+    Qt3DCore::QAbstractAspectJobManager *value) {
+  self->m_jobManager = value;
+}
+
+//  reads the data member QChangeArbiter *
+//      Qt3DCore::QAbstractAspectPrivate::m_arbiter
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QChangeArbiter *ritual_get_8Qt3DCore22QAbstractAspectPrivate9m_arbiter(
+    Qt3DCore::QAbstractAspectPrivate *self) {
+  return self->m_arbiter;
+}
+
+//  writes the data member QChangeArbiter *
+//      Qt3DCore::QAbstractAspectPrivate::m_arbiter
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore22QAbstractAspectPrivate9m_arbiter(
+    Qt3DCore::QAbstractAspectPrivate *self,
+    Qt3DCore::QChangeArbiter *value) {
+  self->m_arbiter = value;
+}

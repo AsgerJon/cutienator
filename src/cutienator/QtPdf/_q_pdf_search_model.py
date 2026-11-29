@@ -10,7 +10,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -52,7 +54,8 @@ class QPdfSearchModel(QAbstractListModel):
   'data', 'count', 'status', 'setSearchString', 'setDocument',
   'documentChanged', 'searchStringChanged', 'countChanged', 'statusChanged',
   'updatePage', 'timerEvent'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QPdfSearchModel that Python can read
+  are attributes, 1 in all: 'm_roleNames'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -182,12 +185,32 @@ class QPdfSearchModel(QAbstractListModel):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPdfSearchModel, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_roleNames = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_roleNames.GET
+  def _getM_roleNames(self) -> QHash[int, QByteArray]:
+    """
+    Reads Qt's data member 'QHash<int, QByteArray>
+    QPdfSearchModel::m_roleNames' in place: what it gives stands for the
+    member itself, and a change made through it changes this QPdfSearchModel.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<int, QByteArray>
+    #      QPdfSearchModel::m_roleNames
+    address = self.uglySide.call('ritual_get_15QPdfSearchModel11m_roleNames')
+    from ..QtCore import QByteArray
+    return QHash[int, QByteArray]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -394,6 +417,24 @@ class QPdfSearchModel(QAbstractListModel):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_roleNames.SET
+  def _setM_roleNames(self, value: QHash[int, QByteArray]) -> None:
+    """
+    Writes Qt's data member 'QHash<int, QByteArray>
+    QPdfSearchModel::m_roleNames'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QHash[int, QByteArray](value)
+    if not isinstance(value, QHash[int, QByteArray]):
+      raise TypeException('m_roleNames', value, QHash[int, QByteArray])
+    #  writes the data member QHash<int, QByteArray>
+    #      QPdfSearchModel::m_roleNames
+    self.uglySide.call(
+        'ritual_set_15QPdfSearchModel11m_roleNames', self._valueOf(value),
+    )
 
   @overload(str)
   def setSearchString(self, searchString: str) -> None:

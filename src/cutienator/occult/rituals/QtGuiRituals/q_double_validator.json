@@ -59,6 +59,12 @@
     ],
     "ritual_ZN16QDoubleValidator6d_funcEv": ["address", "address"],
     "ritual_ZNK16QDoubleValidator6d_funcEv": ["address", "address"],
-    "ritual_take_QDoubleValidator": ["bool", "address", "chars", "address"]
+    "ritual_take_QDoubleValidator": ["bool", "address", "chars", "address"],
+    "ritual_get_16QDoubleValidator1b": ["double", "address"],
+    "ritual_set_16QDoubleValidator1b": ["nothing", "address", "double"],
+    "ritual_get_16QDoubleValidator1t": ["double", "address"],
+    "ritual_set_16QDoubleValidator1t": ["nothing", "address", "double"],
+    "ritual_get_16QDoubleValidator3dec": ["int", "address"],
+    "ritual_set_16QDoubleValidator3dec": ["nothing", "address", "int"]
   }
 }

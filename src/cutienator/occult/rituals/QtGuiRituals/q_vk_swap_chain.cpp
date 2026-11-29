@@ -512,3 +512,185 @@ QRhiSwapChainHdrInfo *ritual_own_ZN12QVkSwapChain7hdrInfoEv(
 }
 
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(vulkan)
+
+//  reads the data member QWindow * QVkSwapChain::window
+extern "C" Q_DECL_EXPORT
+QWindow *ritual_get_12QVkSwapChain6window(QVkSwapChain *self) {
+  return self->window;
+}
+
+//  writes the data member QWindow * QVkSwapChain::window
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QVkSwapChain6window(QVkSwapChain *self, QWindow *value) {
+  self->window = value;
+}
+
+//  reads the data member QSize QVkSwapChain::pixelSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_12QVkSwapChain9pixelSize(QVkSwapChain *self) {
+  return &self->pixelSize;
+}
+
+//  writes the data member QSize QVkSwapChain::pixelSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QVkSwapChain9pixelSize(
+    QVkSwapChain *self,
+    const QSize *value) {
+  self->pixelSize = *value;
+}
+
+//  reads the data member bool QVkSwapChain::supportsReadback
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QVkSwapChain16supportsReadback(QVkSwapChain *self) {
+  return self->supportsReadback;
+}
+
+//  writes the data member bool QVkSwapChain::supportsReadback
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QVkSwapChain16supportsReadback(
+    QVkSwapChain *self,
+    bool value) {
+  self->supportsReadback = value;
+}
+
+//  reads the data member bool QVkSwapChain::stereo
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QVkSwapChain6stereo(QVkSwapChain *self) {
+  return self->stereo;
+}
+
+//  writes the data member bool QVkSwapChain::stereo
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QVkSwapChain6stereo(QVkSwapChain *self, bool value) {
+  self->stereo = value;
+}
+
+//  reads the data member VkSwapchainKHR QVkSwapChain::sc
+extern "C" Q_DECL_EXPORT
+VkSwapchainKHR ritual_get_12QVkSwapChain2sc(QVkSwapChain *self) {
+  return self->sc;
+}
+
+//  writes the data member VkSwapchainKHR QVkSwapChain::sc
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QVkSwapChain2sc(QVkSwapChain *self, VkSwapchainKHR value) {
+  self->sc = value;
+}
+
+//  reads the data member int QVkSwapChain::bufferCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QVkSwapChain11bufferCount(QVkSwapChain *self) {
+  return self->bufferCount;
+}
+
+//  writes the data member int QVkSwapChain::bufferCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QVkSwapChain11bufferCount(QVkSwapChain *self, int value) {
+  self->bufferCount = value;
+}
+
+//  reads the data member VkSurfaceKHR QVkSwapChain::surface
+extern "C" Q_DECL_EXPORT
+VkSurfaceKHR ritual_get_12QVkSwapChain7surface(QVkSwapChain *self) {
+  return self->surface;
+}
+
+//  writes the data member VkSurfaceKHR QVkSwapChain::surface
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QVkSwapChain7surface(
+    QVkSwapChain *self,
+    VkSurfaceKHR value) {
+  self->surface = value;
+}
+
+//  reads the data member VkSurfaceKHR QVkSwapChain::lastConnectedSurface
+extern "C" Q_DECL_EXPORT
+VkSurfaceKHR ritual_get_12QVkSwapChain20lastConnectedSurface(
+    QVkSwapChain *self) {
+  return self->lastConnectedSurface;
+}
+
+//  writes the data member VkSurfaceKHR QVkSwapChain::lastConnectedSurface
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QVkSwapChain20lastConnectedSurface(
+    QVkSwapChain *self,
+    VkSurfaceKHR value) {
+  self->lastConnectedSurface = value;
+}
+
+//  reads the data member QVkRenderBuffer * QVkSwapChain::ds
+extern "C" Q_DECL_EXPORT
+QVkRenderBuffer *ritual_get_12QVkSwapChain2ds(QVkSwapChain *self) {
+  return self->ds;
+}
+
+//  writes the data member QVkRenderBuffer * QVkSwapChain::ds
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QVkSwapChain2ds(
+    QVkSwapChain *self,
+    QVkRenderBuffer *value) {
+  self->ds = value;
+}
+
+//  reads the data member VkDeviceMemory QVkSwapChain::msaaImageMem
+extern "C" Q_DECL_EXPORT
+VkDeviceMemory ritual_get_12QVkSwapChain12msaaImageMem(QVkSwapChain *self) {
+  return self->msaaImageMem;
+}
+
+//  writes the data member VkDeviceMemory QVkSwapChain::msaaImageMem
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QVkSwapChain12msaaImageMem(
+    QVkSwapChain *self,
+    VkDeviceMemory value) {
+  self->msaaImageMem = value;
+}
+
+//  reads the data member VkImageView QVkSwapChain::shadingRateMapView
+extern "C" Q_DECL_EXPORT
+VkImageView ritual_get_12QVkSwapChain18shadingRateMapView(
+    QVkSwapChain *self) {
+  return self->shadingRateMapView;
+}
+
+//  writes the data member VkImageView QVkSwapChain::shadingRateMapView
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QVkSwapChain18shadingRateMapView(
+    QVkSwapChain *self,
+    VkImageView value) {
+  self->shadingRateMapView = value;
+}
+
+//  reads the data member quint32 QVkSwapChain::currentImageIndex
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_12QVkSwapChain17currentImageIndex(QVkSwapChain *self) {
+  return self->currentImageIndex;
+}
+
+//  writes the data member quint32 QVkSwapChain::currentImageIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QVkSwapChain17currentImageIndex(
+    QVkSwapChain *self,
+    quint32 value) {
+  self->currentImageIndex = value;
+}
+
+//  reads the data member int QVkSwapChain::frameCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QVkSwapChain10frameCount(QVkSwapChain *self) {
+  return self->frameCount;
+}
+
+//  writes the data member int QVkSwapChain::frameCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QVkSwapChain10frameCount(QVkSwapChain *self, int value) {
+  self->frameCount = value;
+}
+
+#endif  // QT_CONFIG(vulkan)

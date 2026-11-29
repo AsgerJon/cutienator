@@ -11,6 +11,7 @@
     ],
     "ritual_take_QQuickSafeAreaAttachable": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_ZN24QQuickSafeAreaAttachableC1Ev": ["address"]
   }
 }

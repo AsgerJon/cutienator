@@ -14,9 +14,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute
+from ..occult import Rituals
 
 
 class QQmlProfilerDefinitions(CuteMixin, metaclass=MetaCute):
@@ -31,8 +34,8 @@ class QQmlProfilerDefinitions(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQmlProfilerDefinitions yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QQmlProfilerDefinitions yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -238,9 +241,60 @@ class QQmlProfilerDefinitions(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlProfilerDefinitions:
+    """
+    Gives a new QQmlProfilerDefinitions made by Qt's copy constructor: a C++
+    QQmlProfilerDefinitions of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQmlProfilerDefinitions(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlProfilerDefinitions:
+    """As '__copy__': C++ copies a QQmlProfilerDefinitions whole."""
+    return QQmlProfilerDefinitions(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlProfilerDefinitions::QQmlProfilerDefinitions()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprofilerdefinitions.html
+    """
+    #  QQmlProfilerDefinitions::QQmlProfilerDefinitions()
+    self._noteCreation(QQmlProfilerDefinitions, lambda: Rituals.call(
+        'ritual_ZN23QQmlProfilerDefinitionsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlProfilerDefinitions) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlProfilerDefinitions::QQmlProfilerDefinitions(const
+    QQmlProfilerDefinitions &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprofilerdefinitions.html
+
+    Parameters
+    ----------
+
+    other : QQmlProfilerDefinitions
+      Passed on as a value: Qt reads the C++ QQmlProfilerDefinitions, which
+      stays Python's own.
+    """
+    #  QQmlProfilerDefinitions::QQmlProfilerDefinitions(const
+    #      QQmlProfilerDefinitions &other)
+    self._noteCreation(QQmlProfilerDefinitions, lambda: Rituals.call(
+        'ritual_ZN23QQmlProfilerDefinitionsC1ERKS_',
+        self._valueOf(other, 'QQmlProfilerDefinitions'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

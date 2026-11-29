@@ -1551,3 +1551,58 @@ QFontEngine *ritual_own_ZN16QFontEngineMulti10loadEngineEi(
   return static_cast<OwnQFontEngineMulti *>(self)->OwnQFontEngineMulti::loadEngine(
       at);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QList<QFontEngine *> QFontEngineMulti::m_engines
+extern "C" Q_DECL_EXPORT
+QList<QFontEngine *> *ritual_get_16QFontEngineMulti9m_engines(
+    QFontEngineMulti *self) {
+  return &self->m_engines;
+}
+
+//  writes the data member QList<QFontEngine *> QFontEngineMulti::m_engines
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QFontEngineMulti9m_engines(
+    QFontEngineMulti *self,
+    const QList<QFontEngine *> *value) {
+  self->m_engines = *value;
+}
+
+//  reads the data member QStringList QFontEngineMulti::m_fallbackFamilies
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_16QFontEngineMulti18m_fallbackFamilies(
+    QFontEngineMulti *self) {
+  return &self->m_fallbackFamilies;
+}
+
+//  writes the data member QStringList QFontEngineMulti::m_fallbackFamilies
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QFontEngineMulti18m_fallbackFamilies(
+    QFontEngineMulti *self,
+    const QList<QString> *value) {
+  self->m_fallbackFamilies = *value;
+}
+
+//  reads the data member const int QFontEngineMulti::m_script
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QFontEngineMulti8m_script(QFontEngineMulti *self) {
+  return self->m_script;
+}
+
+//  reads the data member bool QFontEngineMulti::m_fallbackFamiliesQueried
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QFontEngineMulti25m_fallbackFamiliesQueried(
+    QFontEngineMulti *self) {
+  return self->m_fallbackFamiliesQueried;
+}
+
+//  writes the data member bool QFontEngineMulti::m_fallbackFamiliesQueried
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QFontEngineMulti25m_fallbackFamiliesQueried(
+    QFontEngineMulti *self,
+    bool value) {
+  self->m_fallbackFamiliesQueried = value;
+}

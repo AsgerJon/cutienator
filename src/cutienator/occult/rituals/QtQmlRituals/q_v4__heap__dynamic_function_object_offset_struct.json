@@ -7,6 +7,16 @@
   "sigils": {
     "ritual_ZN3QV44Heap33DynamicFunctionObjectOffsetStructD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV44Heap33DynamicFunctionObjectOffsetStructC1Ev": ["address"],
+    "ritual_ZN3QV44Heap33DynamicFunctionObjectOffsetStructC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV44Heap33DynamicFunctionObjectOffsetStruct6jsCall": [
+      "address", "address"
+    ],
+    "ritual_set_3QV44Heap33DynamicFunctionObjectOffsetStruct6jsCall": [
+      "nothing", "address", "address"
     ]
   }
 }

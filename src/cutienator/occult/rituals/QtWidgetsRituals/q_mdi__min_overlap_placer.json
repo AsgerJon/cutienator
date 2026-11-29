@@ -26,6 +26,8 @@
     "ritual_ZN4QMdi16MinOverlapPlacer18findMaxOverlappersERK5QRectRK5QListIS1_E": [
       "address", "address", "address"
     ],
-    "ritual_ZN4QMdi16MinOverlapPlacerD1Ev": ["nothing", "address"]
+    "ritual_ZN4QMdi16MinOverlapPlacerD1Ev": ["nothing", "address"],
+    "ritual_ZN4QMdi16MinOverlapPlacerC1Ev": ["address"],
+    "ritual_ZN4QMdi16MinOverlapPlacerC1ERKS0_": ["address", "address"]
   }
 }

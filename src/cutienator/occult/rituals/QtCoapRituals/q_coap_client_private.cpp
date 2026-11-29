@@ -114,3 +114,73 @@ const QCoapClient *ritual_ZNK18QCoapClientPrivate6q_funcEv(
     const QCoapClientPrivate *self) {
   return self->q_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtNetwork/qnetworkinterface.h>
+
+//  reads the data member QCoapProtocol * QCoapClientPrivate::protocol
+extern "C" Q_DECL_EXPORT
+QCoapProtocol *ritual_get_18QCoapClientPrivate8protocol(
+    QCoapClientPrivate *self) {
+  return self->protocol;
+}
+
+//  writes the data member QCoapProtocol * QCoapClientPrivate::protocol
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QCoapClientPrivate8protocol(
+    QCoapClientPrivate *self,
+    QCoapProtocol *value) {
+  self->protocol = value;
+}
+
+//  reads the data member QCoapConnection * QCoapClientPrivate::connection
+extern "C" Q_DECL_EXPORT
+QCoapConnection *ritual_get_18QCoapClientPrivate10connection(
+    QCoapClientPrivate *self) {
+  return self->connection;
+}
+
+//  writes the data member QCoapConnection * QCoapClientPrivate::connection
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QCoapClientPrivate10connection(
+    QCoapClientPrivate *self,
+    QCoapConnection *value) {
+  self->connection = value;
+}
+
+//  reads the data member QThread * QCoapClientPrivate::workerThread
+extern "C" Q_DECL_EXPORT
+QThread *ritual_get_18QCoapClientPrivate12workerThread(
+    QCoapClientPrivate *self) {
+  return self->workerThread;
+}
+
+//  writes the data member QThread * QCoapClientPrivate::workerThread
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QCoapClientPrivate12workerThread(
+    QCoapClientPrivate *self,
+    QThread *value) {
+  self->workerThread = value;
+}
+
+#if QT_CONFIG(networkinterface)
+//  reads the data member QNetworkInterface QCoapClientPrivate::interface
+extern "C" Q_DECL_EXPORT
+QNetworkInterface *ritual_get_18QCoapClientPrivate9interface(
+    QCoapClientPrivate *self) {
+  return &self->interface;
+}
+#endif  // QT_CONFIG(networkinterface)
+
+#if QT_CONFIG(networkinterface)
+//  writes the data member QNetworkInterface QCoapClientPrivate::interface
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QCoapClientPrivate9interface(
+    QCoapClientPrivate *self,
+    const QNetworkInterface *value) {
+  self->interface = *value;
+}
+#endif  // QT_CONFIG(networkinterface)

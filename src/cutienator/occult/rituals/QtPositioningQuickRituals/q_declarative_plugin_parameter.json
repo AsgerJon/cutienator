@@ -45,6 +45,27 @@
     ],
     "ritual_take_QDeclarativePluginParameter": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_27QDeclarativePluginParameter5name_": ["text", "address"],
+    "ritual_set_27QDeclarativePluginParameter5name_": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_27QDeclarativePluginParameter6value_": ["address", "address"],
+    "ritual_set_27QDeclarativePluginParameter6value_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QDeclarativePluginParameter_ptr": ["address"],
+    "ritual_list_add_QDeclarativePluginParameter_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QDeclarativePluginParameter_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QDeclarativePluginParameter_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QDeclarativePluginParameter_ptr": [
+      "nothing", "address"
     ]
   }
 }

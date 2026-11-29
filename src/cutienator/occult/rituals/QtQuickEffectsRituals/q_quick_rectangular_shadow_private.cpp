@@ -381,3 +381,151 @@ void ritual_ZN30QQuickRectangularShadowPrivate19updateDefaultShaderEv(
 }
 
 #endif  // QT_CONFIG(quick_shadereffect)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_shadereffect)
+#include <QtGui/qcolor.h>
+
+//  reads the data member QQuickShaderEffect *
+//      QQuickRectangularShadowPrivate::m_defaultMaterial
+extern "C" Q_DECL_EXPORT
+QQuickShaderEffect *ritual_get_30QQuickRectangularShadowPrivate17m_defaultMaterial(
+    QQuickRectangularShadowPrivate *self) {
+  return self->m_defaultMaterial;
+}
+
+//  writes the data member QQuickShaderEffect *
+//      QQuickRectangularShadowPrivate::m_defaultMaterial
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickRectangularShadowPrivate17m_defaultMaterial(
+    QQuickRectangularShadowPrivate *self,
+    QQuickShaderEffect *value) {
+  self->m_defaultMaterial = value;
+}
+
+//  reads the data member QQuickItem *
+//      QQuickRectangularShadowPrivate::m_material
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_30QQuickRectangularShadowPrivate10m_material(
+    QQuickRectangularShadowPrivate *self) {
+  return self->m_material;
+}
+
+//  writes the data member QQuickItem *
+//      QQuickRectangularShadowPrivate::m_material
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickRectangularShadowPrivate10m_material(
+    QQuickRectangularShadowPrivate *self,
+    QQuickItem *value) {
+  self->m_material = value;
+}
+
+//  reads the data member QColor QQuickRectangularShadowPrivate::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_30QQuickRectangularShadowPrivate7m_color(
+    QQuickRectangularShadowPrivate *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QQuickRectangularShadowPrivate::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickRectangularShadowPrivate7m_color(
+    QQuickRectangularShadowPrivate *self,
+    const QColor *value) {
+  self->m_color = *value;
+}
+
+//  reads the data member QVector2D QQuickRectangularShadowPrivate::m_offset
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_get_30QQuickRectangularShadowPrivate8m_offset(
+    QQuickRectangularShadowPrivate *self) {
+  return &self->m_offset;
+}
+
+//  writes the data member QVector2D QQuickRectangularShadowPrivate::m_offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickRectangularShadowPrivate8m_offset(
+    QQuickRectangularShadowPrivate *self,
+    const QVector2D *value) {
+  self->m_offset = *value;
+}
+
+//  reads the data member qreal QQuickRectangularShadowPrivate::m_blur
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_30QQuickRectangularShadowPrivate6m_blur(
+    QQuickRectangularShadowPrivate *self) {
+  return self->m_blur;
+}
+
+//  writes the data member qreal QQuickRectangularShadowPrivate::m_blur
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickRectangularShadowPrivate6m_blur(
+    QQuickRectangularShadowPrivate *self,
+    qreal value) {
+  self->m_blur = value;
+}
+
+//  reads the data member qreal QQuickRectangularShadowPrivate::m_radius
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_30QQuickRectangularShadowPrivate8m_radius(
+    QQuickRectangularShadowPrivate *self) {
+  return self->m_radius;
+}
+
+//  writes the data member qreal QQuickRectangularShadowPrivate::m_radius
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickRectangularShadowPrivate8m_radius(
+    QQuickRectangularShadowPrivate *self,
+    qreal value) {
+  self->m_radius = value;
+}
+
+//  reads the data member qreal QQuickRectangularShadowPrivate::m_spread
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_30QQuickRectangularShadowPrivate8m_spread(
+    QQuickRectangularShadowPrivate *self) {
+  return self->m_spread;
+}
+
+//  writes the data member qreal QQuickRectangularShadowPrivate::m_spread
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickRectangularShadowPrivate8m_spread(
+    QQuickRectangularShadowPrivate *self,
+    qreal value) {
+  self->m_spread = value;
+}
+
+//  reads the data member bool QQuickRectangularShadowPrivate::m_cached
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuickRectangularShadowPrivate8m_cached(
+    QQuickRectangularShadowPrivate *self) {
+  return self->m_cached;
+}
+
+//  writes the data member bool QQuickRectangularShadowPrivate::m_cached
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickRectangularShadowPrivate8m_cached(
+    QQuickRectangularShadowPrivate *self,
+    bool value) {
+  self->m_cached = value;
+}
+
+//  reads the data member bool QQuickRectangularShadowPrivate::m_initialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuickRectangularShadowPrivate13m_initialized(
+    QQuickRectangularShadowPrivate *self) {
+  return self->m_initialized;
+}
+
+//  writes the data member bool QQuickRectangularShadowPrivate::m_initialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickRectangularShadowPrivate13m_initialized(
+    QQuickRectangularShadowPrivate *self,
+    bool value) {
+  self->m_initialized = value;
+}
+
+#endif  // QT_CONFIG(quick_shadereffect)

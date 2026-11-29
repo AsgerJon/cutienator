@@ -5,6 +5,32 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN8QSSGMesh4Mesh6SubsetD1Ev": ["nothing", "address"]
+    "ritual_ZN8QSSGMesh4Mesh6SubsetD1Ev": ["nothing", "address"],
+    "ritual_ZN8QSSGMesh4Mesh6SubsetC1Ev": ["address"],
+    "ritual_ZN8QSSGMesh4Mesh6SubsetC1ERKS1_": ["address", "address"],
+    "ritual_get_8QSSGMesh4Mesh6Subset4name": ["text", "address"],
+    "ritual_set_8QSSGMesh4Mesh6Subset4name": ["nothing", "address", "text"],
+    "ritual_get_8QSSGMesh4Mesh6Subset6bounds": ["address", "address"],
+    "ritual_set_8QSSGMesh4Mesh6Subset6bounds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8QSSGMesh4Mesh6Subset5count": ["unsigned int", "address"],
+    "ritual_set_8QSSGMesh4Mesh6Subset5count": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_8QSSGMesh4Mesh6Subset6offset": ["unsigned int", "address"],
+    "ritual_set_8QSSGMesh4Mesh6Subset6offset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_8QSSGMesh4Mesh6Subset16lightmapSizeHint": [
+      "address", "address"
+    ],
+    "ritual_set_8QSSGMesh4Mesh6Subset16lightmapSizeHint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8QSSGMesh4Mesh6Subset4lods": ["address", "address"],
+    "ritual_set_8QSSGMesh4Mesh6Subset4lods": [
+      "nothing", "address", "address"
+    ]
   }
 }

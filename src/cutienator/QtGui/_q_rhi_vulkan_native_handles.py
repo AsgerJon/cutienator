@@ -10,7 +10,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..occult import Rituals
 from . import QRhiNativeHandles
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QRhiVulkanNativeHandles(QRhiNativeHandles):
@@ -29,8 +42,10 @@ class QRhiVulkanNativeHandles(QRhiNativeHandles):
   What exists
   -----------
 
-  No function of Qt's QRhiVulkanNativeHandles yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QRhiVulkanNativeHandles yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QRhiVulkanNativeHandles that Python can read are attributes, 3 in all:
+  'gfxQueueFamilyIdx', 'gfxQueueIdx', 'inst'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -38,6 +53,16 @@ class QRhiVulkanNativeHandles(QRhiNativeHandles):
   - Qt's 'QRhiVulkanNativeHandles::~QRhiVulkanNativeHandles()': the
     destructor: Python removes its C++ QRhiVulkanNativeHandles by it, and has
     no other use for it.
+  - Qt's 'reads the data member VkPhysicalDevice
+    QRhiVulkanNativeHandles::physDev': gives 'VkPhysicalDevice', which has no
+    cute class yet.
+  - Qt's 'reads the data member VkDevice QRhiVulkanNativeHandles::dev': gives
+    'VkDevice', which has no cute class yet.
+  - Qt's 'reads the data member void *
+    QRhiVulkanNativeHandles::vmemAllocator': gives 'void', which has no cute
+    class yet.
+  - Qt's 'reads the data member VkQueue QRhiVulkanNativeHandles::gfxQueue':
+    gives 'VkQueue', which has no cute class yet.
 
   What to expect
   --------------
@@ -75,6 +100,14 @@ class QRhiVulkanNativeHandles(QRhiNativeHandles):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiVulkanNativeHandles, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  gfxQueueFamilyIdx = Field()
+  gfxQueueIdx = Field()
+  inst = Field()
 
   #  Virtual Variables
 
@@ -82,9 +115,84 @@ class QRhiVulkanNativeHandles(QRhiNativeHandles):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @gfxQueueFamilyIdx.GET
+  def _getGfxQueueFamilyIdx(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QRhiVulkanNativeHandles::gfxQueueFamilyIdx'.
+    """
+    #  reads the data member quint32
+    #      QRhiVulkanNativeHandles::gfxQueueFamilyIdx
+    return self.uglySide.call(
+        'ritual_get_23QRhiVulkanNativeHandles17gfxQueueFamilyIdx',
+    )
+
+  @gfxQueueIdx.GET
+  def _getGfxQueueIdx(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QRhiVulkanNativeHandles::gfxQueueIdx'.
+    """
+    #  reads the data member quint32 QRhiVulkanNativeHandles::gfxQueueIdx
+    return self.uglySide.call(
+        'ritual_get_23QRhiVulkanNativeHandles11gfxQueueIdx',
+    )
+
+  @inst.GET
+  def _getInst(self) -> Optional[QVulkanInstance]:
+    """
+    Reads Qt's data member 'QVulkanInstance * QRhiVulkanNativeHandles::inst'.
+    """
+    #  reads the data member QVulkanInstance * QRhiVulkanNativeHandles::inst
+    address = self.uglySide.call('ritual_get_23QRhiVulkanNativeHandles4inst')
+    from . import QVulkanInstance
+    return QVulkanInstance._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @gfxQueueFamilyIdx.SET
+  def _setGfxQueueFamilyIdx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QRhiVulkanNativeHandles::gfxQueueFamilyIdx'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('gfxQueueFamilyIdx', value, int)
+    #  writes the data member quint32
+    #      QRhiVulkanNativeHandles::gfxQueueFamilyIdx
+    self.uglySide.call(
+        'ritual_set_23QRhiVulkanNativeHandles17gfxQueueFamilyIdx', value,
+    )
+
+  @gfxQueueIdx.SET
+  def _setGfxQueueIdx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QRhiVulkanNativeHandles::gfxQueueIdx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('gfxQueueIdx', value, int)
+    #  writes the data member quint32 QRhiVulkanNativeHandles::gfxQueueIdx
+    self.uglySide.call(
+        'ritual_set_23QRhiVulkanNativeHandles11gfxQueueIdx', value,
+    )
+
+  @inst.SET
+  def _setInst(self, value: QVulkanInstance) -> None:
+    """
+    Writes Qt's data member 'QVulkanInstance *
+    QRhiVulkanNativeHandles::inst'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QVulkanInstance
+    if not isinstance(value, (QVulkanInstance, NoneType)):
+      raise TypeException('inst', value, QVulkanInstance, NoneType)
+    #  writes the data member QVulkanInstance * QRhiVulkanNativeHandles::inst
+    self.uglySide.call(
+        'ritual_set_23QRhiVulkanNativeHandles4inst', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,9 +202,59 @@ class QRhiVulkanNativeHandles(QRhiNativeHandles):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRhiVulkanNativeHandles:
+    """
+    Gives a new QRhiVulkanNativeHandles made by Qt's copy constructor: a C++
+    QRhiVulkanNativeHandles of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QRhiVulkanNativeHandles(self)
+
+  def __deepcopy__(self, memo: dict) -> QRhiVulkanNativeHandles:
+    """As '__copy__': C++ copies a QRhiVulkanNativeHandles whole."""
+    return QRhiVulkanNativeHandles(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiVulkanNativeHandles::QRhiVulkanNativeHandles()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhivulkannativehandles.html
+    """
+    #  QRhiVulkanNativeHandles::QRhiVulkanNativeHandles()
+    self._noteCreation(QRhiVulkanNativeHandles, lambda: Rituals.call(
+        'ritual_ZN23QRhiVulkanNativeHandlesC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRhiVulkanNativeHandles) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiVulkanNativeHandles::QRhiVulkanNativeHandles(const
+    QRhiVulkanNativeHandles &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhivulkannativehandles.html
+
+    Parameters
+    ----------
+
+    other : QRhiVulkanNativeHandles
+      Passed on as a value: Qt reads the C++ QRhiVulkanNativeHandles, which
+      stays Python's own.
+    """
+    #  QRhiVulkanNativeHandles::QRhiVulkanNativeHandles(const
+    #      QRhiVulkanNativeHandles &other)
+    self._noteCreation(QRhiVulkanNativeHandles, lambda: Rituals.call(
+        'ritual_ZN23QRhiVulkanNativeHandlesC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

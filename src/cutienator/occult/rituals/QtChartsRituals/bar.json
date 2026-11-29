@@ -79,6 +79,22 @@
     ],
     "ritual_own_ZN3Bar5paintEP8QPainterPK24QStyleOptionGraphicsItemP7QWidget": [
       "nothing", "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_get_3Bar7m_index": ["int", "address"],
+    "ritual_set_3Bar7m_index": ["nothing", "address", "int"],
+    "ritual_get_3Bar13m_layoutIndex": ["int", "address"],
+    "ritual_set_3Bar13m_layoutIndex": ["nothing", "address", "int"],
+    "ritual_get_3Bar8m_barset": ["address", "address"],
+    "ritual_set_3Bar8m_barset": ["nothing", "address", "address"],
+    "ritual_get_3Bar11m_labelItem": ["address", "address"],
+    "ritual_set_3Bar11m_labelItem": ["nothing", "address", "address"],
+    "ritual_get_3Bar10m_hovering": ["bool", "address"],
+    "ritual_set_3Bar10m_hovering": ["nothing", "address", "bool"],
+    "ritual_get_3Bar14m_mousePressed": ["bool", "address"],
+    "ritual_set_3Bar14m_mousePressed": ["nothing", "address", "bool"],
+    "ritual_get_3Bar14m_visualsDirty": ["bool", "address"],
+    "ritual_set_3Bar14m_visualsDirty": ["nothing", "address", "bool"],
+    "ritual_get_3Bar12m_labelDirty": ["bool", "address"],
+    "ritual_set_3Bar12m_labelDirty": ["nothing", "address", "bool"]
   }
 }

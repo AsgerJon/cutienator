@@ -162,6 +162,48 @@
     ],
     "ritual_drop_QQuickGraphsBarsNode__QQmlListProperty_QBar3DSeries": [
       "nothing", "address"
+    ],
+    "ritual_get_20QQuickGraphsBarsNode20m_multiSeriesUniform": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQuickGraphsBarsNode20m_multiSeriesUniform": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickGraphsBarsNode12m_barSpacing": ["address", "address"],
+    "ritual_set_20QQuickGraphsBarsNode12m_barSpacing": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickGraphsBarsNode14m_barThickness": ["float", "address"],
+    "ritual_set_20QQuickGraphsBarsNode14m_barThickness": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_20QQuickGraphsBarsNode20m_barSpacingRelative": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQuickGraphsBarsNode20m_barSpacingRelative": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickGraphsBarsNode17m_barSeriesMargin": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickGraphsBarsNode17m_barSeriesMargin": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickGraphsBarsNode15m_primarySeries": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickGraphsBarsNode15m_primarySeries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickGraphsBarsNode16m_selectedSeries": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickGraphsBarsNode16m_selectedSeries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickGraphsBarsNode12m_floorLevel": ["float", "address"],
+    "ritual_set_20QQuickGraphsBarsNode12m_floorLevel": [
+      "nothing", "address", "float"
     ]
   }
 }

@@ -13,6 +13,10 @@
     ],
     "ritual_ZNK13QBezierEasing6bezierEv": ["address", "address"],
     "ritual_ZNK13QBezierEasing5tForXEd": ["double", "address", "double"],
-    "ritual_ZN13QBezierEasingD1Ev": ["nothing", "address"]
+    "ritual_ZN13QBezierEasingD1Ev": ["nothing", "address"],
+    "ritual_ZN13QBezierEasingC1Ev": ["address"],
+    "ritual_ZN13QBezierEasingC1ERKS_": ["address", "address"],
+    "ritual_get_13QBezierEasing7mBezier": ["address", "address"],
+    "ritual_set_13QBezierEasing7mBezier": ["nothing", "address", "address"]
   }
 }

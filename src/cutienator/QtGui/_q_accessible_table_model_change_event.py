@@ -10,7 +10,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
@@ -49,7 +51,10 @@ class QAccessibleTableModelChangeEvent(QAccessibleEvent):
   and that Python can call so far, 10 names in all: 'setModelChangeType',
   'modelChangeType', 'setFirstRow', 'setFirstColumn', 'setLastRow',
   'setLastColumn', 'firstRow', 'firstColumn', 'lastRow', 'lastColumn'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QAccessibleTableModelChangeEvent that Python can read are attributes, 5 in
+  all: 'm_modelChangeType', 'm_firstRow', 'm_firstColumn', 'm_lastRow',
+  'm_lastColumn'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,12 +116,81 @@ class QAccessibleTableModelChangeEvent(QAccessibleEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAccessibleTableModelChangeEvent, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_modelChangeType = Field()
+  m_firstRow = Field()
+  m_firstColumn = Field()
+  m_lastRow = Field()
+  m_lastColumn = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_modelChangeType.GET
+  def _getM_modelChangeType(self) -> ModelChangeType:
+    """
+    Reads Qt's data member 'QAccessibleTableModelChangeEvent::ModelChangeType
+    QAccessibleTableModelChangeEvent::m_modelChangeType'.
+    """
+    #  reads the data member ModelChangeType
+    #      QAccessibleTableModelChangeEvent::m_modelChangeType
+    return QAccessibleTableModelChangeEvent.ModelChangeType(
+        self.uglySide.call(
+            'ritual_get_32QAccessibleTableModelChangeEvent17m_modelChangeTy'
+            'pe',
+        ))
+
+  @m_firstRow.GET
+  def _getM_firstRow(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QAccessibleTableModelChangeEvent::m_firstRow'.
+    """
+    #  reads the data member int QAccessibleTableModelChangeEvent::m_firstRow
+    return self.uglySide.call(
+        'ritual_get_32QAccessibleTableModelChangeEvent10m_firstRow',
+    )
+
+  @m_firstColumn.GET
+  def _getM_firstColumn(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QAccessibleTableModelChangeEvent::m_firstColumn'.
+    """
+    #  reads the data member int
+    #      QAccessibleTableModelChangeEvent::m_firstColumn
+    return self.uglySide.call(
+        'ritual_get_32QAccessibleTableModelChangeEvent13m_firstColumn',
+    )
+
+  @m_lastRow.GET
+  def _getM_lastRow(self) -> int:
+    """
+    Reads Qt's data member 'int QAccessibleTableModelChangeEvent::m_lastRow'.
+    """
+    #  reads the data member int QAccessibleTableModelChangeEvent::m_lastRow
+    return self.uglySide.call(
+        'ritual_get_32QAccessibleTableModelChangeEvent9m_lastRow',
+    )
+
+  @m_lastColumn.GET
+  def _getM_lastColumn(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QAccessibleTableModelChangeEvent::m_lastColumn'.
+    """
+    #  reads the data member int
+    #      QAccessibleTableModelChangeEvent::m_lastColumn
+    return self.uglySide.call(
+        'ritual_get_32QAccessibleTableModelChangeEvent12m_lastColumn',
+    )
 
   def modelChangeType(self) -> ModelChangeType:
     """
@@ -193,6 +267,84 @@ class QAccessibleTableModelChangeEvent(QAccessibleEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_modelChangeType.SET
+  def _setM_modelChangeType(self, value: ModelChangeType) -> None:
+    """
+    Writes Qt's data member
+    'QAccessibleTableModelChangeEvent::ModelChangeType
+    QAccessibleTableModelChangeEvent::m_modelChangeType'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAccessibleTableModelChangeEvent.ModelChangeType):
+      raise TypeException(
+          'm_modelChangeType', value, QAccessibleTableModelChangeEvent.ModelChangeType)
+    #  writes the data member ModelChangeType
+    #      QAccessibleTableModelChangeEvent::m_modelChangeType
+    self.uglySide.call(
+        'ritual_set_32QAccessibleTableModelChangeEvent17m_modelChangeType',
+        value.value,
+    )
+
+  @m_firstRow.SET
+  def _setM_firstRow(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QAccessibleTableModelChangeEvent::m_firstRow'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_firstRow', value, int)
+    #  writes the data member int
+    #      QAccessibleTableModelChangeEvent::m_firstRow
+    self.uglySide.call(
+        'ritual_set_32QAccessibleTableModelChangeEvent10m_firstRow', value,
+    )
+
+  @m_firstColumn.SET
+  def _setM_firstColumn(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QAccessibleTableModelChangeEvent::m_firstColumn'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_firstColumn', value, int)
+    #  writes the data member int
+    #      QAccessibleTableModelChangeEvent::m_firstColumn
+    self.uglySide.call(
+        'ritual_set_32QAccessibleTableModelChangeEvent13m_firstColumn',
+        value,
+    )
+
+  @m_lastRow.SET
+  def _setM_lastRow(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QAccessibleTableModelChangeEvent::m_lastRow'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lastRow', value, int)
+    #  writes the data member int QAccessibleTableModelChangeEvent::m_lastRow
+    self.uglySide.call(
+        'ritual_set_32QAccessibleTableModelChangeEvent9m_lastRow', value,
+    )
+
+  @m_lastColumn.SET
+  def _setM_lastColumn(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QAccessibleTableModelChangeEvent::m_lastColumn'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lastColumn', value, int)
+    #  writes the data member int
+    #      QAccessibleTableModelChangeEvent::m_lastColumn
+    self.uglySide.call(
+        'ritual_set_32QAccessibleTableModelChangeEvent12m_lastColumn', value,
+    )
 
   @overload(ModelChangeType)
   def setModelChangeType(self, changeType: ModelChangeType) -> None:

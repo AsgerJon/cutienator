@@ -956,3 +956,195 @@ void ritual_drop_QDBusPlatformMenuItem__QList_const_QDBusPlatformMenuItem(
 }
 
 #endif  // 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+
+//  reads the data member QString QDBusPlatformMenuItem::m_text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QDBusPlatformMenuItem6m_text(
+    QDBusPlatformMenuItem *self) {
+  return new QString(self->m_text);
+}
+
+//  writes the data member QString QDBusPlatformMenuItem::m_text
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QDBusPlatformMenuItem6m_text(
+    QDBusPlatformMenuItem *self,
+    const QString *value) {
+  self->m_text = *value;
+}
+
+//  reads the data member QIcon QDBusPlatformMenuItem::m_icon
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_21QDBusPlatformMenuItem6m_icon(
+    QDBusPlatformMenuItem *self) {
+  return &self->m_icon;
+}
+
+//  writes the data member QIcon QDBusPlatformMenuItem::m_icon
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QDBusPlatformMenuItem6m_icon(
+    QDBusPlatformMenuItem *self,
+    const QIcon *value) {
+  self->m_icon = *value;
+}
+
+//  reads the data member QPlatformMenu * QDBusPlatformMenuItem::m_subMenu
+extern "C" Q_DECL_EXPORT
+QPlatformMenu *ritual_get_21QDBusPlatformMenuItem9m_subMenu(
+    QDBusPlatformMenuItem *self) {
+  return self->m_subMenu;
+}
+
+//  writes the data member QPlatformMenu * QDBusPlatformMenuItem::m_subMenu
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QDBusPlatformMenuItem9m_subMenu(
+    QDBusPlatformMenuItem *self,
+    QPlatformMenu *value) {
+  self->m_subMenu = value;
+}
+
+//  reads the data member MenuRole QDBusPlatformMenuItem::m_role
+extern "C" Q_DECL_EXPORT
+QPlatformMenuItem::MenuRole ritual_get_21QDBusPlatformMenuItem6m_role(
+    QDBusPlatformMenuItem *self) {
+  return self->m_role;
+}
+
+//  writes the data member MenuRole QDBusPlatformMenuItem::m_role
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QDBusPlatformMenuItem6m_role(
+    QDBusPlatformMenuItem *self,
+    QPlatformMenuItem::MenuRole value) {
+  self->m_role = value;
+}
+
+//  reads the data member bool QDBusPlatformMenuItem::m_isEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QDBusPlatformMenuItem11m_isEnabled(
+    QDBusPlatformMenuItem *self) {
+  return self->m_isEnabled;
+}
+
+//  writes the data member bool QDBusPlatformMenuItem::m_isEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QDBusPlatformMenuItem11m_isEnabled(
+    QDBusPlatformMenuItem *self,
+    bool value) {
+  self->m_isEnabled = value;
+}
+
+//  reads the data member bool QDBusPlatformMenuItem::m_isVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QDBusPlatformMenuItem11m_isVisible(
+    QDBusPlatformMenuItem *self) {
+  return self->m_isVisible;
+}
+
+//  writes the data member bool QDBusPlatformMenuItem::m_isVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QDBusPlatformMenuItem11m_isVisible(
+    QDBusPlatformMenuItem *self,
+    bool value) {
+  self->m_isVisible = value;
+}
+
+//  reads the data member bool QDBusPlatformMenuItem::m_isSeparator
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QDBusPlatformMenuItem13m_isSeparator(
+    QDBusPlatformMenuItem *self) {
+  return self->m_isSeparator;
+}
+
+//  writes the data member bool QDBusPlatformMenuItem::m_isSeparator
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QDBusPlatformMenuItem13m_isSeparator(
+    QDBusPlatformMenuItem *self,
+    bool value) {
+  self->m_isSeparator = value;
+}
+
+//  reads the data member bool QDBusPlatformMenuItem::m_isCheckable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QDBusPlatformMenuItem13m_isCheckable(
+    QDBusPlatformMenuItem *self) {
+  return self->m_isCheckable;
+}
+
+//  writes the data member bool QDBusPlatformMenuItem::m_isCheckable
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QDBusPlatformMenuItem13m_isCheckable(
+    QDBusPlatformMenuItem *self,
+    bool value) {
+  self->m_isCheckable = value;
+}
+
+//  reads the data member bool QDBusPlatformMenuItem::m_isChecked
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QDBusPlatformMenuItem11m_isChecked(
+    QDBusPlatformMenuItem *self) {
+  return self->m_isChecked;
+}
+
+//  writes the data member bool QDBusPlatformMenuItem::m_isChecked
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QDBusPlatformMenuItem11m_isChecked(
+    QDBusPlatformMenuItem *self,
+    bool value) {
+  self->m_isChecked = value;
+}
+
+//  reads the data member bool QDBusPlatformMenuItem::m_hasExclusiveGroup
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QDBusPlatformMenuItem19m_hasExclusiveGroup(
+    QDBusPlatformMenuItem *self) {
+  return self->m_hasExclusiveGroup;
+}
+
+//  writes the data member bool QDBusPlatformMenuItem::m_hasExclusiveGroup
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QDBusPlatformMenuItem19m_hasExclusiveGroup(
+    QDBusPlatformMenuItem *self,
+    bool value) {
+  self->m_hasExclusiveGroup = value;
+}
+
+//  reads the data member short QDBusPlatformMenuItem::m_dbusID
+extern "C" Q_DECL_EXPORT
+short ritual_get_21QDBusPlatformMenuItem8m_dbusID(
+    QDBusPlatformMenuItem *self) {
+  return self->m_dbusID;
+}
+
+//  writes the data member short QDBusPlatformMenuItem::m_dbusID
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QDBusPlatformMenuItem8m_dbusID(
+    QDBusPlatformMenuItem *self,
+    short value) {
+  self->m_dbusID = value;
+}
+
+#if QT_CONFIG(shortcut)
+//  reads the data member QKeySequence QDBusPlatformMenuItem::m_shortcut
+extern "C" Q_DECL_EXPORT
+QKeySequence *ritual_get_21QDBusPlatformMenuItem10m_shortcut(
+    QDBusPlatformMenuItem *self) {
+  return &self->m_shortcut;
+}
+#endif  // QT_CONFIG(shortcut)
+
+#if QT_CONFIG(shortcut)
+//  writes the data member QKeySequence QDBusPlatformMenuItem::m_shortcut
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QDBusPlatformMenuItem10m_shortcut(
+    QDBusPlatformMenuItem *self,
+    const QKeySequence *value) {
+  self->m_shortcut = *value;
+}
+#endif  // QT_CONFIG(shortcut)
+
+#endif  // 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))

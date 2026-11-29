@@ -14,7 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import Qt, QList
+from . import Qt, QHash, QList, QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -45,7 +45,7 @@ class QSize(CuteMixin, metaclass=MetaCute):
   'expandedTo', 'boundedTo', 'grownBy', 'shrunkBy', '__iadd__', '__isub__',
   '__imul__', '__itruediv__', '__eq__', '__ne__', '__add__', '__sub__',
   '__mul__', '__rmul__', '__truediv__', 'toSizeF'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,7 +58,7 @@ class QSize(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 35 functions Qt declares: 2 takes or gives a type that cannot be
+  2 of the 36 functions Qt declares: 2 takes or gives a type that cannot be
   passed yet.
 
   What to expect
@@ -390,6 +390,17 @@ class QSize(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSize:
+    """
+    Gives a new QSize made by Qt's copy constructor: a C++ QSize of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QSize(self)
+
+  def __deepcopy__(self, memo: dict) -> QSize:
+    """As '__copy__': C++ copies a QSize whole."""
+    return QSize(self)
 
   @overload(THIS)
   def __iadd__(self, a0: QSize) -> QSize:
@@ -760,6 +771,25 @@ class QSize(CuteMixin, metaclass=MetaCute):
         'ritual_ZN5QSizeC1Eii', w, h,
     ))
 
+  @overload(THIS)
+  def __init__(self, other: QSize) -> None:
+    """
+    Notes what was given, for Qt's 'QSize::QSize(const QSize &other)', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsize.html#QSize
+
+    Parameters
+    ----------
+
+    other : QSize
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+    """
+    #  QSize::QSize(const QSize &other)
+    self._noteCreation(QSize, lambda: Rituals.call(
+        'ritual_ZN5QSizeC1ERKS_', self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -867,4 +897,36 @@ QList.createKind(
     size='ritual_list_size_QSize',
     at='ritual_list_at_QSize',
     drop='ritual_list_drop_QSize',
+)
+
+
+#  Qt's 'QMap<int, QSize>': the QMap from a number to QSize, which 'QMap[int,
+#  QSize]' gives. It is completed here, in the file of the class of its
+#  values.
+QMap.createKind(
+    int, QSize, 'value',
+    make='ritual_map_make_QMap_int_QSize',
+    put='ritual_map_put_QMap_int_QSize',
+    size='ritual_map_size_QMap_int_QSize',
+    key='ritual_map_key_QMap_int_QSize',
+    value='ritual_map_value_QMap_int_QSize',
+    has='ritual_map_has_QMap_int_QSize',
+    get='ritual_map_get_QMap_int_QSize',
+    drop='ritual_map_drop_QMap_int_QSize',
+)
+
+
+#  Qt's 'QHash<QString, QSize>': the QHash from text to QSize, which
+#  'QHash[str, QSize]' gives. It is completed here, in the file of the class
+#  of its values.
+QHash.createKind(
+    str, QSize, 'value',
+    make='ritual_map_make_QHash_QString_QSize',
+    put='ritual_map_put_QHash_QString_QSize',
+    size='ritual_map_size_QHash_QString_QSize',
+    key='ritual_map_key_QHash_QString_QSize',
+    value='ritual_map_value_QHash_QString_QSize',
+    has='ritual_map_has_QHash_QString_QSize',
+    get='ritual_map_get_QHash_QString_QSize',
+    drop='ritual_map_drop_QHash_QString_QSize',
 )

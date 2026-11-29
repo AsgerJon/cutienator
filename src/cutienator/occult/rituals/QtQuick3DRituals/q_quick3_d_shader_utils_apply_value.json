@@ -27,6 +27,18 @@
     ],
     "ritual_own_ZN29QQuick3DShaderUtilsApplyValue12cloneCommandEv": [
       "address", "address"
+    ],
+    "ritual_get_29QQuick3DShaderUtilsApplyValue7command": [
+      "address", "address"
+    ],
+    "ritual_set_29QQuick3DShaderUtilsApplyValue7command": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QQuick3DShaderUtilsApplyValue5value": [
+      "address", "address"
+    ],
+    "ritual_get_29QQuick3DShaderUtilsApplyValue6target": [
+      "address", "address"
     ]
   }
 }

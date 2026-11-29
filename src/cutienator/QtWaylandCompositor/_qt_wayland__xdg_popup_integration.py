@@ -15,12 +15,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QWaylandQuickShellIntegration
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class XdgPopupIntegration(QWaylandQuickShellIntegration):
@@ -38,7 +45,9 @@ class XdgPopupIntegration(QWaylandQuickShellIntegration):
   Every function of Qt's QtWayland::XdgPopupIntegration that has a ritual and
   that Python can call so far, 2 names in all: 'metaObject',
   'handleGeometryChanged'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QtWayland::XdgPopupIntegration that Python can read are attributes, 3 in
+  all: 'm_item', 'm_xdgSurface', 'm_popup'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,12 +98,62 @@ class XdgPopupIntegration(QWaylandQuickShellIntegration):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtWayland::XdgPopupIntegration, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_item = Field()
+  m_xdgSurface = Field()
+  m_popup = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_item.GET
+  def _getM_item(self) -> Optional[QWaylandQuickShellSurfaceItem]:
+    """
+    Reads Qt's data member 'QWaylandQuickShellSurfaceItem *
+    QtWayland::XdgPopupIntegration::m_item'.
+    """
+    #  reads the data member QWaylandQuickShellSurfaceItem *
+    #      QtWayland::XdgPopupIntegration::m_item
+    address = self.uglySide.call(
+        'ritual_get_9QtWayland19XdgPopupIntegration6m_item',
+    )
+    from . import QWaylandQuickShellSurfaceItem
+    return QWaylandQuickShellSurfaceItem._cuteAt(address)
+
+  @m_xdgSurface.GET
+  def _getM_xdgSurface(self) -> Optional[QWaylandXdgSurface]:
+    """
+    Reads Qt's data member 'QWaylandXdgSurface *
+    QtWayland::XdgPopupIntegration::m_xdgSurface'.
+    """
+    #  reads the data member QWaylandXdgSurface *
+    #      QtWayland::XdgPopupIntegration::m_xdgSurface
+    address = self.uglySide.call(
+        'ritual_get_9QtWayland19XdgPopupIntegration12m_xdgSurface',
+    )
+    from . import QWaylandXdgSurface
+    return QWaylandXdgSurface._cuteAt(address)
+
+  @m_popup.GET
+  def _getM_popup(self) -> Optional[QWaylandXdgPopup]:
+    """
+    Reads Qt's data member 'QWaylandXdgPopup *
+    QtWayland::XdgPopupIntegration::m_popup'.
+    """
+    #  reads the data member QWaylandXdgPopup *
+    #      QtWayland::XdgPopupIntegration::m_popup
+    address = self.uglySide.call(
+        'ritual_get_9QtWayland19XdgPopupIntegration7m_popup',
+    )
+    from . import QWaylandXdgPopup
+    return QWaylandXdgPopup._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -121,6 +180,59 @@ class XdgPopupIntegration(QWaylandQuickShellIntegration):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_item.SET
+  def _setM_item(self, value: QWaylandQuickShellSurfaceItem) -> None:
+    """
+    Writes Qt's data member 'QWaylandQuickShellSurfaceItem *
+    QtWayland::XdgPopupIntegration::m_item'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QWaylandQuickShellSurfaceItem
+    if not isinstance(value, (QWaylandQuickShellSurfaceItem, NoneType)):
+      raise TypeException(
+          'm_item', value, QWaylandQuickShellSurfaceItem, NoneType)
+    #  writes the data member QWaylandQuickShellSurfaceItem *
+    #      QtWayland::XdgPopupIntegration::m_item
+    self.uglySide.call(
+        'ritual_set_9QtWayland19XdgPopupIntegration6m_item',
+        self._addressOf(value),
+    )
+
+  @m_xdgSurface.SET
+  def _setM_xdgSurface(self, value: QWaylandXdgSurface) -> None:
+    """
+    Writes Qt's data member 'QWaylandXdgSurface *
+    QtWayland::XdgPopupIntegration::m_xdgSurface'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QWaylandXdgSurface
+    if not isinstance(value, (QWaylandXdgSurface, NoneType)):
+      raise TypeException(
+          'm_xdgSurface', value, QWaylandXdgSurface, NoneType)
+    #  writes the data member QWaylandXdgSurface *
+    #      QtWayland::XdgPopupIntegration::m_xdgSurface
+    self.uglySide.call(
+        'ritual_set_9QtWayland19XdgPopupIntegration12m_xdgSurface',
+        self._addressOf(value),
+    )
+
+  @m_popup.SET
+  def _setM_popup(self, value: QWaylandXdgPopup) -> None:
+    """
+    Writes Qt's data member 'QWaylandXdgPopup *
+    QtWayland::XdgPopupIntegration::m_popup'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QWaylandXdgPopup
+    if not isinstance(value, (QWaylandXdgPopup, NoneType)):
+      raise TypeException('m_popup', value, QWaylandXdgPopup, NoneType)
+    #  writes the data member QWaylandXdgPopup *
+    #      QtWayland::XdgPopupIntegration::m_popup
+    self.uglySide.call(
+        'ritual_set_9QtWayland19XdgPopupIntegration7m_popup',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

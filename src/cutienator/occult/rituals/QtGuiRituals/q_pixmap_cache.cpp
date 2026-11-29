@@ -81,3 +81,19 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN12QPixmapCacheD1Ev(QPixmapCache *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPixmapCache::QPixmapCache()
+extern "C" Q_DECL_EXPORT
+QPixmapCache *ritual_ZN12QPixmapCacheC1Ev() {
+  return new QPixmapCache();
+}
+
+//  QPixmapCache::QPixmapCache(const QPixmapCache &other)
+extern "C" Q_DECL_EXPORT
+QPixmapCache *ritual_ZN12QPixmapCacheC1ERKS_(const QPixmapCache *other) {
+  return new QPixmapCache(*other);
+}

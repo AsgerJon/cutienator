@@ -7,6 +7,43 @@
   "sigils": {
     "ritual_ZN10Qt3DExtras24QDistanceFieldGlyphCache5GlyphD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DExtras24QDistanceFieldGlyphCache5GlyphC1Ev": ["address"],
+    "ritual_ZN10Qt3DExtras24QDistanceFieldGlyphCache5GlyphC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras24QDistanceFieldGlyphCache5Glyph7texture": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras24QDistanceFieldGlyphCache5Glyph7texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras24QDistanceFieldGlyphCache5Glyph21glyphPathBoundingRect": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras24QDistanceFieldGlyphCache5Glyph21glyphPathBoundingRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras24QDistanceFieldGlyphCache5Glyph9texCoords": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras24QDistanceFieldGlyphCache5Glyph9texCoords": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_Qt3DExtras__QDistanceFieldGlyphCache__Glyph": [
+      "address"
+    ],
+    "ritual_list_add_Qt3DExtras__QDistanceFieldGlyphCache__Glyph": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Qt3DExtras__QDistanceFieldGlyphCache__Glyph": [
+      "long long", "address"
+    ],
+    "ritual_list_at_Qt3DExtras__QDistanceFieldGlyphCache__Glyph": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DExtras__QDistanceFieldGlyphCache__Glyph": [
+      "nothing", "address"
     ]
   }
 }

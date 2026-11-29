@@ -86,6 +86,13 @@
     ],
     "ritual_ZN12QQuickPixmap21isScalableImageFormatERK4QUrl": [
       "bool", "address"
-    ]
+    ],
+    "ritual_get_12QQuickPixmap1d": ["address", "address"],
+    "ritual_set_12QQuickPixmap1d": ["nothing", "address", "address"],
+    "ritual_list_make_QQuickPixmap_ptr": ["address"],
+    "ritual_list_add_QQuickPixmap_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QQuickPixmap_ptr": ["long long", "address"],
+    "ritual_list_at_QQuickPixmap_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QQuickPixmap_ptr": ["nothing", "address"]
   }
 }

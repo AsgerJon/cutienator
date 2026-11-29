@@ -43,7 +43,7 @@ class QRhiVertexInputLayout(CuteMixin, metaclass=MetaCute):
   Python can call so far, 11 names in all: 'cbeginBindings', 'cendBindings',
   'bindingAt', 'bindingCount', 'cbeginAttributes', 'cendAttributes',
   'attributeAt', 'attributeCount', '__eq__', '__ne__', '__rlshift__'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,7 +61,7 @@ class QRhiVertexInputLayout(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 17 functions Qt declares: 2 a template.
+  2 of the 18 functions Qt declares: 2 a template.
 
   What to expect
   --------------
@@ -297,6 +297,18 @@ class QRhiVertexInputLayout(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRhiVertexInputLayout:
+    """
+    Gives a new QRhiVertexInputLayout made by Qt's copy constructor: a C++
+    QRhiVertexInputLayout of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QRhiVertexInputLayout(self)
+
+  def __deepcopy__(self, memo: dict) -> QRhiVertexInputLayout:
+    """As '__copy__': C++ copies a QRhiVertexInputLayout whole."""
+    return QRhiVertexInputLayout(self)
+
   @overload(THIS)
   def __eq__(self, b: QRhiVertexInputLayout) -> bool:
     """
@@ -417,6 +429,29 @@ class QRhiVertexInputLayout(CuteMixin, metaclass=MetaCute):
     #  QRhiVertexInputLayout::QRhiVertexInputLayout()
     self._noteCreation(QRhiVertexInputLayout, lambda: Rituals.call(
         'ritual_ZN21QRhiVertexInputLayoutC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRhiVertexInputLayout) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiVertexInputLayout::QRhiVertexInputLayout(const QRhiVertexInputLayout
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhivertexinputlayout.html#QRhiVertexInputLayout
+
+    Parameters
+    ----------
+
+    other : QRhiVertexInputLayout
+      Passed on as a value: Qt reads the C++ QRhiVertexInputLayout, which
+      stays Python's own.
+    """
+    #  QRhiVertexInputLayout::QRhiVertexInputLayout(const
+    #      QRhiVertexInputLayout &other)
+    self._noteCreation(QRhiVertexInputLayout, lambda: Rituals.call(
+        'ritual_ZN21QRhiVertexInputLayoutC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

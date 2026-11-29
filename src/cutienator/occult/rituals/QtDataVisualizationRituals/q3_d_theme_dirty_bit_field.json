@@ -6,6 +6,133 @@
   ],
   "sigils": {
     "ritual_ZN21Q3DThemeDirtyBitFieldC1Ev": ["address"],
-    "ritual_ZN21Q3DThemeDirtyBitFieldD1Ev": ["nothing", "address"]
+    "ritual_ZN21Q3DThemeDirtyBitFieldD1Ev": ["nothing", "address"],
+    "ritual_ZN21Q3DThemeDirtyBitFieldC1ERKS_": ["address", "address"],
+    "ritual_get_21Q3DThemeDirtyBitField14baseColorDirty": ["bool", "address"],
+    "ritual_set_21Q3DThemeDirtyBitField14baseColorDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21Q3DThemeDirtyBitField20backgroundColorDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_21Q3DThemeDirtyBitField20backgroundColorDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21Q3DThemeDirtyBitField16windowColorDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_21Q3DThemeDirtyBitField16windowColorDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21Q3DThemeDirtyBitField19labelTextColorDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_21Q3DThemeDirtyBitField19labelTextColorDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21Q3DThemeDirtyBitField25labelBackgroundColorDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_21Q3DThemeDirtyBitField25labelBackgroundColorDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21Q3DThemeDirtyBitField18gridLineColorDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_21Q3DThemeDirtyBitField18gridLineColorDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21Q3DThemeDirtyBitField25singleHighlightColorDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_21Q3DThemeDirtyBitField25singleHighlightColorDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21Q3DThemeDirtyBitField24multiHighlightColorDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_21Q3DThemeDirtyBitField24multiHighlightColorDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21Q3DThemeDirtyBitField15lightColorDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_21Q3DThemeDirtyBitField15lightColorDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21Q3DThemeDirtyBitField17baseGradientDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_21Q3DThemeDirtyBitField17baseGradientDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21Q3DThemeDirtyBitField28singleHighlightGradientDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_21Q3DThemeDirtyBitField28singleHighlightGradientDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21Q3DThemeDirtyBitField27multiHighlightGradientDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_21Q3DThemeDirtyBitField27multiHighlightGradientDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21Q3DThemeDirtyBitField18lightStrengthDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_21Q3DThemeDirtyBitField18lightStrengthDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21Q3DThemeDirtyBitField25ambientLightStrengthDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_21Q3DThemeDirtyBitField25ambientLightStrengthDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21Q3DThemeDirtyBitField27highlightLightStrengthDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_21Q3DThemeDirtyBitField27highlightLightStrengthDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21Q3DThemeDirtyBitField23labelBorderEnabledDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_21Q3DThemeDirtyBitField23labelBorderEnabledDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21Q3DThemeDirtyBitField15colorStyleDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_21Q3DThemeDirtyBitField15colorStyleDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21Q3DThemeDirtyBitField9fontDirty": ["bool", "address"],
+    "ritual_set_21Q3DThemeDirtyBitField9fontDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21Q3DThemeDirtyBitField22backgroundEnabledDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_21Q3DThemeDirtyBitField22backgroundEnabledDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21Q3DThemeDirtyBitField16gridEnabledDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_21Q3DThemeDirtyBitField16gridEnabledDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21Q3DThemeDirtyBitField27labelBackgroundEnabledDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_21Q3DThemeDirtyBitField27labelBackgroundEnabledDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21Q3DThemeDirtyBitField12themeIdDirty": ["bool", "address"],
+    "ritual_set_21Q3DThemeDirtyBitField12themeIdDirty": [
+      "nothing", "address", "bool"
+    ]
   }
 }

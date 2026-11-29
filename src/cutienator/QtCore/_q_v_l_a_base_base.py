@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -26,7 +28,9 @@ class QVLABaseBase(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QVLABaseBase that has a ritual and that Python can
   call so far, 4 names in all: 'verify', 'capacity', 'size', 'empty'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QVLABaseBase that Python can read are attributes, 2 in all: 'a', 's'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -39,6 +43,8 @@ class QVLABaseBase(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QVLABaseBase &QVLABaseBase::operator=(QVLABaseBase &&a0)':
     assignment: Python binds a name and has no operator for it.
+  - Qt's 'reads the data member void * QVLABaseBase::ptr': gives 'void',
+    which has no cute class yet.
 
   What to expect
   --------------
@@ -70,12 +76,35 @@ class QVLABaseBase(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QVLABaseBase, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  a = Field()
+  s = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @a.GET
+  def _getA(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QVLABaseBase::a'.
+    """
+    #  reads the data member qsizetype QVLABaseBase::a
+    return self.uglySide.call('ritual_get_12QVLABaseBase1a')
+
+  @s.GET
+  def _getS(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QVLABaseBase::s'.
+    """
+    #  reads the data member qsizetype QVLABaseBase::s
+    return self.uglySide.call('ritual_get_12QVLABaseBase1s')
 
   def capacity(self) -> int:
     """
@@ -107,6 +136,28 @@ class QVLABaseBase(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @a.SET
+  def _setA(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QVLABaseBase::a'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('a', value, int)
+    #  writes the data member qsizetype QVLABaseBase::a
+    self.uglySide.call('ritual_set_12QVLABaseBase1a', value)
+
+  @s.SET
+  def _setS(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QVLABaseBase::s'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('s', value, int)
+    #  writes the data member qsizetype QVLABaseBase::s
+    self.uglySide.call('ritual_set_12QVLABaseBase1s', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

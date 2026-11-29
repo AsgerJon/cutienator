@@ -89,3 +89,70 @@ void ritual_ZN41QQmlDeferredAndCustomParserBindingScannerD1Ev(
     QQmlDeferredAndCustomParserBindingScanner *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qqmlcustomparser_p.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QQmlDeferredAndCustomParserBindingScanner::QQmlDeferredAndCustomParserBin
+//      dingScanner(const QQmlDeferredAndCustomParserBindingScanner &other)
+extern "C" Q_DECL_EXPORT
+QQmlDeferredAndCustomParserBindingScanner *ritual_ZN41QQmlDeferredAndCustomParserBindingScannerC1ERKS_(
+    const QQmlDeferredAndCustomParserBindingScanner *other) {
+  return new QQmlDeferredAndCustomParserBindingScanner(*other);
+}
+
+//  reads the data member QList<QmlIR::Object *> *
+//      QQmlDeferredAndCustomParserBindingScanner::qmlObjects
+extern "C" Q_DECL_EXPORT
+QList<QmlIR::Object *> *ritual_get_41QQmlDeferredAndCustomParserBindingScanner10qmlObjects(
+    QQmlDeferredAndCustomParserBindingScanner *self) {
+  return self->qmlObjects;
+}
+
+//  writes the data member QList<QmlIR::Object *> *
+//      QQmlDeferredAndCustomParserBindingScanner::qmlObjects
+extern "C" Q_DECL_EXPORT
+void ritual_set_41QQmlDeferredAndCustomParserBindingScanner10qmlObjects(
+    QQmlDeferredAndCustomParserBindingScanner *self,
+    QList<QmlIR::Object *> *value) {
+  self->qmlObjects = value;
+}
+
+//  reads the data member const QQmlPropertyCacheVector *const
+//      QQmlDeferredAndCustomParserBindingScanner::propertyCaches
+extern "C" Q_DECL_EXPORT
+const QQmlPropertyCacheVector *ritual_get_41QQmlDeferredAndCustomParserBindingScanner14propertyCaches(
+    QQmlDeferredAndCustomParserBindingScanner *self) {
+  return self->propertyCaches;
+}
+
+//  reads the data member const QHash<int, QQmlCustomParser *> &
+//      QQmlDeferredAndCustomParserBindingScanner::customParsers
+extern "C" Q_DECL_EXPORT
+QHash<int, QQmlCustomParser *> *ritual_get_41QQmlDeferredAndCustomParserBindingScanner13customParsers(
+    QQmlDeferredAndCustomParserBindingScanner *self) {
+  return new QHash<int, QQmlCustomParser *>(self->customParsers);
+}
+
+//  reads the data member bool
+//      QQmlDeferredAndCustomParserBindingScanner::_seenObjectWithId
+extern "C" Q_DECL_EXPORT
+bool ritual_get_41QQmlDeferredAndCustomParserBindingScanner17_seenObjectWithId(
+    QQmlDeferredAndCustomParserBindingScanner *self) {
+  return self->_seenObjectWithId;
+}
+
+//  writes the data member bool
+//      QQmlDeferredAndCustomParserBindingScanner::_seenObjectWithId
+extern "C" Q_DECL_EXPORT
+void ritual_set_41QQmlDeferredAndCustomParserBindingScanner17_seenObjectWithId(
+    QQmlDeferredAndCustomParserBindingScanner *self,
+    bool value) {
+  self->_seenObjectWithId = value;
+}

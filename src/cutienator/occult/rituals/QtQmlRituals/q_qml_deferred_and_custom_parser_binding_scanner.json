@@ -13,6 +13,27 @@
     ],
     "ritual_ZN41QQmlDeferredAndCustomParserBindingScannerD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN41QQmlDeferredAndCustomParserBindingScannerC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_41QQmlDeferredAndCustomParserBindingScanner10qmlObjects": [
+      "address", "address"
+    ],
+    "ritual_set_41QQmlDeferredAndCustomParserBindingScanner10qmlObjects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_41QQmlDeferredAndCustomParserBindingScanner14propertyCaches": [
+      "address", "address"
+    ],
+    "ritual_get_41QQmlDeferredAndCustomParserBindingScanner13customParsers": [
+      "address", "address"
+    ],
+    "ritual_get_41QQmlDeferredAndCustomParserBindingScanner17_seenObjectWithId": [
+      "bool", "address"
+    ],
+    "ritual_set_41QQmlDeferredAndCustomParserBindingScanner17_seenObjectWithId": [
+      "nothing", "address", "bool"
     ]
   }
 }

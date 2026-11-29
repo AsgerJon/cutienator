@@ -5,6 +5,25 @@
     "lost."
   ],
   "sigils": {
-    "ritual_ZN18QRhiReadbackResultD1Ev": ["nothing", "address"]
+    "ritual_ZN18QRhiReadbackResultD1Ev": ["nothing", "address"],
+    "ritual_ZN18QRhiReadbackResultC1Ev": ["address"],
+    "ritual_ZN18QRhiReadbackResultC1ERKS_": ["address", "address"],
+    "ritual_get_18QRhiReadbackResult6format": ["int", "address"],
+    "ritual_set_18QRhiReadbackResult6format": ["nothing", "address", "int"],
+    "ritual_get_18QRhiReadbackResult9pixelSize": ["address", "address"],
+    "ritual_set_18QRhiReadbackResult9pixelSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QRhiReadbackResult4data": ["address", "address"],
+    "ritual_set_18QRhiReadbackResult4data": ["nothing", "address", "address"],
+    "ritual_list_make_QRhiReadbackResult_ptr": ["address"],
+    "ritual_list_add_QRhiReadbackResult_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QRhiReadbackResult_ptr": ["long long", "address"],
+    "ritual_list_at_QRhiReadbackResult_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QRhiReadbackResult_ptr": ["nothing", "address"]
   }
 }

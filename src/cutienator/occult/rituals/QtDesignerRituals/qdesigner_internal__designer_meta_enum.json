@@ -20,6 +20,9 @@
     ],
     "ritual_ZN18qdesigner_internal16DesignerMetaEnumD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN18qdesigner_internal16DesignerMetaEnumC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

@@ -23,6 +23,20 @@
     "ritual_ZN19QSGSoftwareRenderer6renderEv": ["nothing", "address"],
     "ritual_take_QSGSoftwareRenderer": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_19QSGSoftwareRenderer13m_paintDevice": ["address", "address"],
+    "ritual_set_19QSGSoftwareRenderer13m_paintDevice": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSGSoftwareRenderer14m_backingStore": [
+      "address", "address"
+    ],
+    "ritual_set_19QSGSoftwareRenderer14m_backingStore": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSGSoftwareRenderer13m_flushRegion": ["address", "address"],
+    "ritual_set_19QSGSoftwareRenderer13m_flushRegion": [
+      "nothing", "address", "address"
     ]
   }
 }

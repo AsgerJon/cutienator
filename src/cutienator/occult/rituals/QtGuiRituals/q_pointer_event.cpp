@@ -384,3 +384,22 @@ void ritual_drop_QPointerEvent__QList_QPointer_QObject(
     QList<QPointer<QObject>> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QList<QEventPoint> QPointerEvent::m_points
+extern "C" Q_DECL_EXPORT
+QList<QEventPoint> *ritual_get_13QPointerEvent8m_points(
+    QPointerEvent *self) {
+  return &self->m_points;
+}
+
+//  writes the data member QList<QEventPoint> QPointerEvent::m_points
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPointerEvent8m_points(
+    QPointerEvent *self,
+    const QList<QEventPoint> *value) {
+  self->m_points = *value;
+}

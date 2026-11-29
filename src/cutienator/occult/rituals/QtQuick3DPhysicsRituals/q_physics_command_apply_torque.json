@@ -8,6 +8,10 @@
     "ritual_ZN26QPhysicsCommandApplyTorqueD1Ev": ["nothing", "address"],
     "ritual_ZN26QPhysicsCommandApplyTorque7executeERK17QDynamicRigidBodyRN5physx11PxRigidBodyE": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_26QPhysicsCommandApplyTorque6torque": ["address", "address"],
+    "ritual_set_26QPhysicsCommandApplyTorque6torque": [
+      "nothing", "address", "address"
     ]
   }
 }

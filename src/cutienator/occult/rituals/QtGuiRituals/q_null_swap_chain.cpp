@@ -488,3 +488,35 @@ extern "C" Q_DECL_EXPORT
 bool ritual_own_ZN14QNullSwapChain14createOrResizeEv(QNullSwapChain *self) {
   return self->QNullSwapChain::createOrResize();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QWindow * QNullSwapChain::window
+extern "C" Q_DECL_EXPORT
+QWindow *ritual_get_14QNullSwapChain6window(QNullSwapChain *self) {
+  return self->window;
+}
+
+//  writes the data member QWindow * QNullSwapChain::window
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QNullSwapChain6window(
+    QNullSwapChain *self,
+    QWindow *value) {
+  self->window = value;
+}
+
+//  reads the data member int QNullSwapChain::frameCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QNullSwapChain10frameCount(QNullSwapChain *self) {
+  return self->frameCount;
+}
+
+//  writes the data member int QNullSwapChain::frameCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QNullSwapChain10frameCount(
+    QNullSwapChain *self,
+    int value) {
+  self->frameCount = value;
+}

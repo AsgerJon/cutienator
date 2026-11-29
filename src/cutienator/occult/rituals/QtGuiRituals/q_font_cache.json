@@ -39,6 +39,22 @@
     "ritual_take_QFontCache": ["bool", "address", "chars", "address"],
     "ritual_own_ZN10QFontCache10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_10QFontCache10total_cost": ["unsigned int", "address"],
+    "ritual_set_10QFontCache10total_cost": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10QFontCache8max_cost": ["unsigned int", "address"],
+    "ritual_set_10QFontCache8max_cost": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10QFontCache17current_timestamp": ["unsigned int", "address"],
+    "ritual_set_10QFontCache17current_timestamp": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10QFontCache4fast": ["bool", "address"],
+    "ritual_set_10QFontCache4fast": ["nothing", "address", "bool"],
+    "ritual_get_10QFontCache9autoClean": ["bool", "address"],
+    "ritual_get_10QFontCache4m_id": ["int", "address"]
   }
 }

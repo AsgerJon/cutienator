@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -49,7 +51,11 @@ class BlitFramebuffer(Qt3DRender.Render.FrameGraphNode):
   'sourceRenderTargetId', 'destinationRenderTargetId', 'sourceRect',
   'destinationRect', 'sourceAttachmentPoint', 'destinationAttachmentPoint',
   'interpolationMethod'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's Qt3DRender::Render::BlitFramebuffer
+  that Python can read are attributes, 7 in all: 'm_sourceRenderTargetId',
+  'm_destinationRenderTargetId', 'm_sourceRect', 'm_destinationRect',
+  'm_sourceAttachmentPoint', 'm_destinationAttachmentPoint',
+  'm_interpolationMethod'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -81,12 +87,138 @@ class BlitFramebuffer(Qt3DRender.Render.FrameGraphNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::BlitFramebuffer, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_sourceRenderTargetId = Field()
+  m_destinationRenderTargetId = Field()
+  m_sourceRect = Field()
+  m_destinationRect = Field()
+  m_sourceAttachmentPoint = Field()
+  m_destinationAttachmentPoint = Field()
+  m_interpolationMethod = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sourceRenderTargetId.GET
+  def _getM_sourceRenderTargetId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::BlitFramebuffer::m_sourceRenderTargetId' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this Qt3DRender::Render::BlitFramebuffer. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::BlitFramebuffer::m_sourceRenderTargetId
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render15BlitFramebuffer22m_sourceRenderTar'
+        'getId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_destinationRenderTargetId.GET
+  def _getM_destinationRenderTargetId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::BlitFramebuffer::m_destinationRenderTargetId' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DRender::Render::BlitFramebuffer. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::BlitFramebuffer::m_destinationRenderTargetId
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render15BlitFramebuffer27m_destinationRend'
+        'erTargetId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_sourceRect.GET
+  def _getM_sourceRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect
+    Qt3DRender::Render::BlitFramebuffer::m_sourceRect' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DRender::Render::BlitFramebuffer. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRect
+    #      Qt3DRender::Render::BlitFramebuffer::m_sourceRect
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render15BlitFramebuffer12m_sourceRect',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @m_destinationRect.GET
+  def _getM_destinationRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect
+    Qt3DRender::Render::BlitFramebuffer::m_destinationRect' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DRender::Render::BlitFramebuffer. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRect
+    #      Qt3DRender::Render::BlitFramebuffer::m_destinationRect
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render15BlitFramebuffer17m_destinationRect',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @m_sourceAttachmentPoint.GET
+  def _getM_sourceAttachmentPoint(
+      self,
+  ) -> Qt3DRender.QRenderTargetOutput.AttachmentPoint:
+    """
+    Reads Qt's data member 'Qt3DRender::QRenderTargetOutput::AttachmentPoint
+    Qt3DRender::Render::BlitFramebuffer::m_sourceAttachmentPoint'.
+    """
+    #  reads the data member Qt3DRender::QRenderTargetOutput::AttachmentPoint
+    #      Qt3DRender::Render::BlitFramebuffer::m_sourceAttachmentPoint
+    return Qt3DRender.QRenderTargetOutput.AttachmentPoint(self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render15BlitFramebuffer23m_sourceAttachmen'
+        'tPoint',
+    ))
+
+  @m_destinationAttachmentPoint.GET
+  def _getM_destinationAttachmentPoint(
+      self,
+  ) -> Qt3DRender.QRenderTargetOutput.AttachmentPoint:
+    """
+    Reads Qt's data member 'Qt3DRender::QRenderTargetOutput::AttachmentPoint
+    Qt3DRender::Render::BlitFramebuffer::m_destinationAttachmentPoint'.
+    """
+    #  reads the data member Qt3DRender::QRenderTargetOutput::AttachmentPoint
+    #      Qt3DRender::Render::BlitFramebuffer::m_destinationAttachmentPoint
+    return Qt3DRender.QRenderTargetOutput.AttachmentPoint(self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render15BlitFramebuffer28m_destinationAtta'
+        'chmentPoint',
+    ))
+
+  @m_interpolationMethod.GET
+  def _getM_interpolationMethod(
+      self,
+  ) -> Qt3DRender.QBlitFramebuffer.InterpolationMethod:
+    """
+    Reads Qt's data member 'Qt3DRender::QBlitFramebuffer::InterpolationMethod
+    Qt3DRender::Render::BlitFramebuffer::m_interpolationMethod'.
+    """
+    #  reads the data member QBlitFramebuffer::InterpolationMethod
+    #      Qt3DRender::Render::BlitFramebuffer::m_interpolationMethod
+    return Qt3DRender.QBlitFramebuffer.InterpolationMethod(
+        self.uglySide.call(
+            'ritual_get_10Qt3DRender6Render15BlitFramebuffer21m_interpolati'
+            'onMethod',
+        ))
 
   def sourceRenderTargetId(self) -> Qt3DCore.QNodeId:
     """
@@ -257,6 +389,141 @@ class BlitFramebuffer(Qt3DRender.Render.FrameGraphNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sourceRenderTargetId.SET
+  def _setM_sourceRenderTargetId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::BlitFramebuffer::m_sourceRenderTargetId'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_sourceRenderTargetId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::BlitFramebuffer::m_sourceRenderTargetId
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render15BlitFramebuffer22m_sourceRenderTar'
+        'getId',
+        self._valueOf(value),
+    )
+
+  @m_destinationRenderTargetId.SET
+  def _setM_destinationRenderTargetId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::BlitFramebuffer::m_destinationRenderTargetId'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException(
+          'm_destinationRenderTargetId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::BlitFramebuffer::m_destinationRenderTargetId
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render15BlitFramebuffer27m_destinationRend'
+        'erTargetId',
+        self._valueOf(value),
+    )
+
+  @m_sourceRect.SET
+  def _setM_sourceRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect
+    Qt3DRender::Render::BlitFramebuffer::m_sourceRect'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_sourceRect', value, QRect)
+    #  writes the data member QRect
+    #      Qt3DRender::Render::BlitFramebuffer::m_sourceRect
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render15BlitFramebuffer12m_sourceRect',
+        self._valueOf(value),
+    )
+
+  @m_destinationRect.SET
+  def _setM_destinationRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect
+    Qt3DRender::Render::BlitFramebuffer::m_destinationRect'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_destinationRect', value, QRect)
+    #  writes the data member QRect
+    #      Qt3DRender::Render::BlitFramebuffer::m_destinationRect
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render15BlitFramebuffer17m_destinationRect',
+        self._valueOf(value),
+    )
+
+  @m_sourceAttachmentPoint.SET
+  def _setM_sourceAttachmentPoint(
+      self,
+      value: Qt3DRender.QRenderTargetOutput.AttachmentPoint,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QRenderTargetOutput::AttachmentPoint
+    Qt3DRender::Render::BlitFramebuffer::m_sourceAttachmentPoint'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QRenderTargetOutput.AttachmentPoint):
+      raise TypeException(
+          'm_sourceAttachmentPoint', value, Qt3DRender.QRenderTargetOutput.AttachmentPoint)
+    #  writes the data member
+    #      Qt3DRender::QRenderTargetOutput::AttachmentPoint
+    #      Qt3DRender::Render::BlitFramebuffer::m_sourceAttachmentPoint
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render15BlitFramebuffer23m_sourceAttachmen'
+        'tPoint',
+        value.value,
+    )
+
+  @m_destinationAttachmentPoint.SET
+  def _setM_destinationAttachmentPoint(
+      self,
+      value: Qt3DRender.QRenderTargetOutput.AttachmentPoint,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QRenderTargetOutput::AttachmentPoint
+    Qt3DRender::Render::BlitFramebuffer::m_destinationAttachmentPoint'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QRenderTargetOutput.AttachmentPoint):
+      raise TypeException(
+          'm_destinationAttachmentPoint', value, Qt3DRender.QRenderTargetOutput.AttachmentPoint)
+    #  writes the data member
+    #      Qt3DRender::QRenderTargetOutput::AttachmentPoint
+    #      Qt3DRender::Render::BlitFramebuffer::m_destinationAttachmentPoint
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render15BlitFramebuffer28m_destinationAtta'
+        'chmentPoint',
+        value.value,
+    )
+
+  @m_interpolationMethod.SET
+  def _setM_interpolationMethod(
+      self,
+      value: Qt3DRender.QBlitFramebuffer.InterpolationMethod,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'Qt3DRender::QBlitFramebuffer::InterpolationMethod
+    Qt3DRender::Render::BlitFramebuffer::m_interpolationMethod'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QBlitFramebuffer.InterpolationMethod):
+      raise TypeException(
+          'm_interpolationMethod', value, Qt3DRender.QBlitFramebuffer.InterpolationMethod)
+    #  writes the data member QBlitFramebuffer::InterpolationMethod
+    #      Qt3DRender::Render::BlitFramebuffer::m_interpolationMethod
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render15BlitFramebuffer21m_interpolationMe'
+        'thod',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

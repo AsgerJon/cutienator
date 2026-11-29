@@ -174,3 +174,39 @@ bool ritual_take_Qt3DInput_QKeyboardHandlerPrivate(
     void *call) {
   return static_cast<CuteQt3DInput_QKeyboardHandlerPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QKeyboardDevice *
+//      Qt3DInput::QKeyboardHandlerPrivate::m_keyboardDevice
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QKeyboardDevice *ritual_get_9Qt3DInput23QKeyboardHandlerPrivate16m_keyboardDevice(
+    Qt3DInput::QKeyboardHandlerPrivate *self) {
+  return self->m_keyboardDevice;
+}
+
+//  writes the data member QKeyboardDevice *
+//      Qt3DInput::QKeyboardHandlerPrivate::m_keyboardDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput23QKeyboardHandlerPrivate16m_keyboardDevice(
+    Qt3DInput::QKeyboardHandlerPrivate *self,
+    Qt3DInput::QKeyboardDevice *value) {
+  self->m_keyboardDevice = value;
+}
+
+//  reads the data member bool Qt3DInput::QKeyboardHandlerPrivate::m_focus
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9Qt3DInput23QKeyboardHandlerPrivate7m_focus(
+    Qt3DInput::QKeyboardHandlerPrivate *self) {
+  return self->m_focus;
+}
+
+//  writes the data member bool Qt3DInput::QKeyboardHandlerPrivate::m_focus
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput23QKeyboardHandlerPrivate7m_focus(
+    Qt3DInput::QKeyboardHandlerPrivate *self,
+    bool value) {
+  self->m_focus = value;
+}

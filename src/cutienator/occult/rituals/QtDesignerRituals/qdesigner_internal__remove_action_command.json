@@ -22,6 +22,18 @@
     ],
     "ritual_own_ZN18qdesigner_internal19RemoveActionCommand4undoEv": [
       "nothing", "address"
+    ],
+    "ritual_get_18qdesigner_internal19RemoveActionCommand8m_action": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal19RemoveActionCommand8m_action": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal19RemoveActionCommand12m_actionData": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal19RemoveActionCommand12m_actionData": [
+      "nothing", "address", "address"
     ]
   }
 }

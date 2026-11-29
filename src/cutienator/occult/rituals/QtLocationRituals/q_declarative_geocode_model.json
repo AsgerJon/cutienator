@@ -145,6 +145,78 @@
     ],
     "ritual_own_ZNK24QDeclarativeGeocodeModel4dataERK11QModelIndexi": [
       "address", "address", "address", "int"
+    ],
+    "ritual_get_24QDeclarativeGeocodeModel11autoUpdate_": ["bool", "address"],
+    "ritual_set_24QDeclarativeGeocodeModel11autoUpdate_": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QDeclarativeGeocodeModel9complete_": ["bool", "address"],
+    "ritual_set_24QDeclarativeGeocodeModel9complete_": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QDeclarativeGeocodeModel6reply_": ["address", "address"],
+    "ritual_set_24QDeclarativeGeocodeModel6reply_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QDeclarativeGeocodeModel7plugin_": ["address", "address"],
+    "ritual_set_24QDeclarativeGeocodeModel7plugin_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QDeclarativeGeocodeModel13boundingArea_": [
+      "address", "address"
+    ],
+    "ritual_set_24QDeclarativeGeocodeModel13boundingArea_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QDeclarativeGeocodeModel21declarativeLocations_": [
+      "address", "address"
+    ],
+    "ritual_set_24QDeclarativeGeocodeModel21declarativeLocations_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QDeclarativeGeocodeModel7status_": ["int", "address"],
+    "ritual_set_24QDeclarativeGeocodeModel7status_": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QDeclarativeGeocodeModel12errorString_": [
+      "text", "address"
+    ],
+    "ritual_set_24QDeclarativeGeocodeModel12errorString_": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QDeclarativeGeocodeModel6error_": ["int", "address"],
+    "ritual_set_24QDeclarativeGeocodeModel6error_": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QDeclarativeGeocodeModel13queryVariant_": [
+      "address", "address"
+    ],
+    "ritual_set_24QDeclarativeGeocodeModel13queryVariant_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QDeclarativeGeocodeModel11coordinate_": [
+      "address", "address"
+    ],
+    "ritual_set_24QDeclarativeGeocodeModel11coordinate_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QDeclarativeGeocodeModel8address_": ["address", "address"],
+    "ritual_set_24QDeclarativeGeocodeModel8address_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QDeclarativeGeocodeModel13searchString_": [
+      "text", "address"
+    ],
+    "ritual_set_24QDeclarativeGeocodeModel13searchString_": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QDeclarativeGeocodeModel6limit_": ["int", "address"],
+    "ritual_set_24QDeclarativeGeocodeModel6limit_": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QDeclarativeGeocodeModel7offset_": ["int", "address"],
+    "ritual_set_24QDeclarativeGeocodeModel7offset_": [
+      "nothing", "address", "int"
     ]
   }
 }

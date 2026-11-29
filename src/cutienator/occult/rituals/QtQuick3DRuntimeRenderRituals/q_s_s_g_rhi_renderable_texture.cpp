@@ -34,3 +34,104 @@ void ritual_ZN24QSSGRhiRenderableTextureD1Ev(
     QSSGRhiRenderableTexture *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGRhiRenderableTexture::QSSGRhiRenderableTexture()
+extern "C" Q_DECL_EXPORT
+QSSGRhiRenderableTexture *ritual_ZN24QSSGRhiRenderableTextureC1Ev() {
+  return new QSSGRhiRenderableTexture();
+}
+
+//  QSSGRhiRenderableTexture::QSSGRhiRenderableTexture(const
+//      QSSGRhiRenderableTexture &other)
+extern "C" Q_DECL_EXPORT
+QSSGRhiRenderableTexture *ritual_ZN24QSSGRhiRenderableTextureC1ERKS_(
+    const QSSGRhiRenderableTexture *other) {
+  return new QSSGRhiRenderableTexture(*other);
+}
+
+//  reads the data member QRhiTexture * QSSGRhiRenderableTexture::texture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_24QSSGRhiRenderableTexture7texture(
+    QSSGRhiRenderableTexture *self) {
+  return self->texture;
+}
+
+//  writes the data member QRhiTexture * QSSGRhiRenderableTexture::texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGRhiRenderableTexture7texture(
+    QSSGRhiRenderableTexture *self,
+    QRhiTexture *value) {
+  self->texture = value;
+}
+
+//  reads the data member QRhiRenderBuffer *
+//      QSSGRhiRenderableTexture::depthStencil
+extern "C" Q_DECL_EXPORT
+QRhiRenderBuffer *ritual_get_24QSSGRhiRenderableTexture12depthStencil(
+    QSSGRhiRenderableTexture *self) {
+  return self->depthStencil;
+}
+
+//  writes the data member QRhiRenderBuffer *
+//      QSSGRhiRenderableTexture::depthStencil
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGRhiRenderableTexture12depthStencil(
+    QSSGRhiRenderableTexture *self,
+    QRhiRenderBuffer *value) {
+  self->depthStencil = value;
+}
+
+//  reads the data member QRhiTexture *
+//      QSSGRhiRenderableTexture::depthTexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_24QSSGRhiRenderableTexture12depthTexture(
+    QSSGRhiRenderableTexture *self) {
+  return self->depthTexture;
+}
+
+//  writes the data member QRhiTexture *
+//      QSSGRhiRenderableTexture::depthTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGRhiRenderableTexture12depthTexture(
+    QSSGRhiRenderableTexture *self,
+    QRhiTexture *value) {
+  self->depthTexture = value;
+}
+
+//  reads the data member QRhiRenderPassDescriptor *
+//      QSSGRhiRenderableTexture::rpDesc
+extern "C" Q_DECL_EXPORT
+QRhiRenderPassDescriptor *ritual_get_24QSSGRhiRenderableTexture6rpDesc(
+    QSSGRhiRenderableTexture *self) {
+  return self->rpDesc;
+}
+
+//  writes the data member QRhiRenderPassDescriptor *
+//      QSSGRhiRenderableTexture::rpDesc
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGRhiRenderableTexture6rpDesc(
+    QSSGRhiRenderableTexture *self,
+    QRhiRenderPassDescriptor *value) {
+  self->rpDesc = value;
+}
+
+//  reads the data member QRhiTextureRenderTarget *
+//      QSSGRhiRenderableTexture::rt
+extern "C" Q_DECL_EXPORT
+QRhiTextureRenderTarget *ritual_get_24QSSGRhiRenderableTexture2rt(
+    QSSGRhiRenderableTexture *self) {
+  return self->rt;
+}
+
+//  writes the data member QRhiTextureRenderTarget *
+//      QSSGRhiRenderableTexture::rt
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGRhiRenderableTexture2rt(
+    QSSGRhiRenderableTexture *self,
+    QRhiTextureRenderTarget *value) {
+  self->rt = value;
+}

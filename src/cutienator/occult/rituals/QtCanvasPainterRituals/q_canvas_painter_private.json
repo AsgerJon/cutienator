@@ -67,6 +67,29 @@
     ],
     "ritual_ZN21QCanvasPainterPrivate22setAntialiasingEnabledEb": [
       "nothing", "address", "bool"
+    ],
+    "ritual_listed_ZN21QCanvasPainterPrivate14fillShapedTextEP11QFontEnginePKjPK11QFixedPointi": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_get_21QCanvasPainterPrivate14m_imageTracker": [
+      "address", "address"
+    ],
+    "ritual_set_21QCanvasPainterPrivate14m_imageTracker": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QCanvasPainterPrivate10m_renderer": ["address", "address"],
+    "ritual_set_21QCanvasPainterPrivate10m_renderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QCanvasPainterPrivate13m_maxTextures": ["int", "address"],
+    "ritual_set_21QCanvasPainterPrivate13m_maxTextures": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QCanvasPainterPrivate18m_trackingDisabled": [
+      "bool", "address"
+    ],
+    "ritual_set_21QCanvasPainterPrivate18m_trackingDisabled": [
+      "nothing", "address", "bool"
     ]
   }
 }

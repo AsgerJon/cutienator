@@ -49,9 +49,9 @@ class UrlSearchParamsPrototype(QV4.Object):
   What has no ritual
   ------------------
 
-  13 of the 14 functions Qt declares: 12 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
-  'QV4.
+  14 of the 15 functions Qt declares: 12 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file; 1 the
+  compiler refuses its ritual as it would be written here; 1 leans on 'QV4.
 
   What to expect
   --------------
@@ -65,11 +65,11 @@ class UrlSearchParamsPrototype(QV4.Object):
     is as in C++.
   - Python never removes the C++ QV4::UrlSearchParamsPrototype.
   - Each name of Qt's QV4::UrlSearchParamsPrototype that has no cute function
-    yet, 'init', 'method_append', 'method_delete', 'method_entries',
-    'method_forEach', 'method_get', 'method_getAll', 'method_has',
-    'method_keys', 'method_set', 'method_sort', 'method_toString',
-    'method_values', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    yet, '__init__', 'init', 'method_append', 'method_delete',
+    'method_entries', 'method_forEach', 'method_get', 'method_getAll',
+    'method_has', 'method_keys', 'method_set', 'method_sort',
+    'method_toString', 'method_values', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -148,6 +148,21 @@ class UrlSearchParamsPrototype(QV4.Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::UrlSearchParamsPrototype::UrlSearchParamsPrototype()': the
+    compiler refuses its ritual as it would be written here: call to
+    implicitly-deleted default constructor of
+    'QV4::UrlSearchParamsPrototype'.
+    """
+    raise NotImplementedError(
+        "'QV4.UrlSearchParamsPrototype.__init__' has no cute function yet. "
+        "Qt's 'QV4::UrlSearchParamsPrototype::UrlSearchParamsPrototype()': "
+        "the compiler refuses its ritual as it would be written here: call "
+        "to implicitly-deleted default constructor of "
+        "'QV4::UrlSearchParamsPrototype'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

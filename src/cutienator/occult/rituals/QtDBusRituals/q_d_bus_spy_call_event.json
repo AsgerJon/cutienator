@@ -9,6 +9,10 @@
     "ritual_ZN17QDBusSpyCallEvent13placeMetaCallEP7QObject": [
       "nothing", "address", "address"
     ],
-    "ritual_take_QDBusSpyCallEvent": ["bool", "address", "chars", "address"]
+    "ritual_take_QDBusSpyCallEvent": ["bool", "address", "chars", "address"],
+    "ritual_get_17QDBusSpyCallEvent4conn": ["address", "address"],
+    "ritual_set_17QDBusSpyCallEvent4conn": ["nothing", "address", "address"],
+    "ritual_get_17QDBusSpyCallEvent3msg": ["address", "address"],
+    "ritual_set_17QDBusSpyCallEvent3msg": ["nothing", "address", "address"]
   }
 }

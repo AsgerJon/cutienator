@@ -317,3 +317,58 @@ void ritual_drop_Qt3DAnimation_Animation_LerpClipBlend__Qt3DAnimation_Animation_
     Qt3DAnimation::Animation::ClipResults *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DAnimation::Animation::LerpClipBlend::m_startClipId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_13Qt3DAnimation9Animation13LerpClipBlend13m_startClipId(
+    Qt3DAnimation::Animation::LerpClipBlend *self) {
+  return &self->m_startClipId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DAnimation::Animation::LerpClipBlend::m_startClipId
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation13LerpClipBlend13m_startClipId(
+    Qt3DAnimation::Animation::LerpClipBlend *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_startClipId = *value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DAnimation::Animation::LerpClipBlend::m_endClipId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_13Qt3DAnimation9Animation13LerpClipBlend11m_endClipId(
+    Qt3DAnimation::Animation::LerpClipBlend *self) {
+  return &self->m_endClipId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DAnimation::Animation::LerpClipBlend::m_endClipId
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation13LerpClipBlend11m_endClipId(
+    Qt3DAnimation::Animation::LerpClipBlend *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_endClipId = *value;
+}
+
+//  reads the data member float
+//      Qt3DAnimation::Animation::LerpClipBlend::m_blendFactor
+extern "C" Q_DECL_EXPORT
+float ritual_get_13Qt3DAnimation9Animation13LerpClipBlend13m_blendFactor(
+    Qt3DAnimation::Animation::LerpClipBlend *self) {
+  return self->m_blendFactor;
+}
+
+//  writes the data member float
+//      Qt3DAnimation::Animation::LerpClipBlend::m_blendFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation13LerpClipBlend13m_blendFactor(
+    Qt3DAnimation::Animation::LerpClipBlend *self,
+    float value) {
+  self->m_blendFactor = value;
+}

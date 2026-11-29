@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,7 +49,9 @@ class QQuickVectorImageAnimations(CuteMixin, metaclass=MetaCute):
   that Python can call so far, 10 names in all: 'metaObject', 'tr', 'loops',
   'setLoops', 'paused', 'setPaused', 'restart', 'loopsChanged',
   'enabledChanged', 'pausedChanged'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QQuickVectorImageAnimations that
+  Python can read are attributes, 2 in all: 'm_loops', 'm_paused'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -149,12 +153,39 @@ class QQuickVectorImageAnimations(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickVectorImageAnimations, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_loops = Field()
+  m_paused = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_loops.GET
+  def _getM_loops(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickVectorImageAnimations::m_loops'.
+    """
+    #  reads the data member int QQuickVectorImageAnimations::m_loops
+    return self.uglySide.call(
+        'ritual_get_27QQuickVectorImageAnimations7m_loops',
+    )
+
+  @m_paused.GET
+  def _getM_paused(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickVectorImageAnimations::m_paused'.
+    """
+    #  reads the data member bool QQuickVectorImageAnimations::m_paused
+    return self.uglySide.call(
+        'ritual_get_27QQuickVectorImageAnimations8m_paused',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -205,6 +236,32 @@ class QQuickVectorImageAnimations(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_loops.SET
+  def _setM_loops(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickVectorImageAnimations::m_loops'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_loops', value, int)
+    #  writes the data member int QQuickVectorImageAnimations::m_loops
+    self.uglySide.call(
+        'ritual_set_27QQuickVectorImageAnimations7m_loops', value,
+    )
+
+  @m_paused.SET
+  def _setM_paused(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickVectorImageAnimations::m_paused'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_paused', value, bool)
+    #  writes the data member bool QQuickVectorImageAnimations::m_paused
+    self.uglySide.call(
+        'ritual_set_27QQuickVectorImageAnimations8m_paused', value,
+    )
 
   @overload(int)
   def setLoops(self, loops: int) -> None:

@@ -55,7 +55,8 @@ class InternalClass(QV4.Managed):
   What has no ritual
   ------------------
 
-  5 of the 12 functions Qt declares: 4 leans on 'QV4; 1 not a gap.
+  6 of the 13 functions Qt declares: 4 leans on 'QV4; 1 not a gap; 1 the
+  compiler refuses its ritual as it would be written here.
 
   What to expect
   --------------
@@ -69,8 +70,9 @@ class InternalClass(QV4.Managed):
     is as in C++.
   - Python never removes the C++ QV4::InternalClass.
   - Each name of Qt's QV4::InternalClass that has no cute function yet,
-    'addMember', 'changeMember', 'changeVTable', 'virtualDestroy', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'addMember', 'changeMember', 'changeVTable',
+    'virtualDestroy', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -185,6 +187,19 @@ class InternalClass(QV4.Managed):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::InternalClass::InternalClass()': the compiler refuses its
+    ritual as it would be written here: call to implicitly-deleted default
+    constructor of 'QV4::InternalClass'.
+    """
+    raise NotImplementedError(
+        "'QV4.InternalClass.__init__' has no cute function yet. Qt's "
+        "'QV4::InternalClass::InternalClass()': the compiler refuses its "
+        "ritual as it would be written here: call to implicitly-deleted "
+        "default constructor of 'QV4::InternalClass'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

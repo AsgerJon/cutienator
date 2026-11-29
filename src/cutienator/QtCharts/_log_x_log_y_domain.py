@@ -16,6 +16,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -57,7 +59,9 @@ class LogXLogYDomain(AbstractDomain):
   'calculateDomainPoint', 'calculateGeometryPoints', 'attachAxis',
   'detachAxis', 'handleVerticalAxisBaseChanged',
   'handleHorizontalAxisBaseChanged'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's LogXLogYDomain that Python can
+  read are attributes, 6 in all: 'm_logLeftX', 'm_logRightX', 'm_logBaseX',
+  'm_logLeftY', 'm_logRightY', 'm_logBaseY'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -162,12 +166,71 @@ class LogXLogYDomain(AbstractDomain):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's LogXLogYDomain, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_logLeftX = Field()
+  m_logRightX = Field()
+  m_logBaseX = Field()
+  m_logLeftY = Field()
+  m_logRightY = Field()
+  m_logBaseY = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_logLeftX.GET
+  def _getM_logLeftX(self) -> float:
+    """
+    Reads Qt's data member 'qreal LogXLogYDomain::m_logLeftX'.
+    """
+    #  reads the data member qreal LogXLogYDomain::m_logLeftX
+    return self.uglySide.call('ritual_get_14LogXLogYDomain10m_logLeftX')
+
+  @m_logRightX.GET
+  def _getM_logRightX(self) -> float:
+    """
+    Reads Qt's data member 'qreal LogXLogYDomain::m_logRightX'.
+    """
+    #  reads the data member qreal LogXLogYDomain::m_logRightX
+    return self.uglySide.call('ritual_get_14LogXLogYDomain11m_logRightX')
+
+  @m_logBaseX.GET
+  def _getM_logBaseX(self) -> float:
+    """
+    Reads Qt's data member 'qreal LogXLogYDomain::m_logBaseX'.
+    """
+    #  reads the data member qreal LogXLogYDomain::m_logBaseX
+    return self.uglySide.call('ritual_get_14LogXLogYDomain10m_logBaseX')
+
+  @m_logLeftY.GET
+  def _getM_logLeftY(self) -> float:
+    """
+    Reads Qt's data member 'qreal LogXLogYDomain::m_logLeftY'.
+    """
+    #  reads the data member qreal LogXLogYDomain::m_logLeftY
+    return self.uglySide.call('ritual_get_14LogXLogYDomain10m_logLeftY')
+
+  @m_logRightY.GET
+  def _getM_logRightY(self) -> float:
+    """
+    Reads Qt's data member 'qreal LogXLogYDomain::m_logRightY'.
+    """
+    #  reads the data member qreal LogXLogYDomain::m_logRightY
+    return self.uglySide.call('ritual_get_14LogXLogYDomain11m_logRightY')
+
+  @m_logBaseY.GET
+  def _getM_logBaseY(self) -> float:
+    """
+    Reads Qt's data member 'qreal LogXLogYDomain::m_logBaseY'.
+    """
+    #  reads the data member qreal LogXLogYDomain::m_logBaseY
+    return self.uglySide.call('ritual_get_14LogXLogYDomain10m_logBaseY')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -297,6 +360,72 @@ class LogXLogYDomain(AbstractDomain):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_logLeftX.SET
+  def _setM_logLeftX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal LogXLogYDomain::m_logLeftX'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_logLeftX', value, int, float)
+    #  writes the data member qreal LogXLogYDomain::m_logLeftX
+    self.uglySide.call('ritual_set_14LogXLogYDomain10m_logLeftX', value)
+
+  @m_logRightX.SET
+  def _setM_logRightX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal LogXLogYDomain::m_logRightX'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_logRightX', value, int, float)
+    #  writes the data member qreal LogXLogYDomain::m_logRightX
+    self.uglySide.call('ritual_set_14LogXLogYDomain11m_logRightX', value)
+
+  @m_logBaseX.SET
+  def _setM_logBaseX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal LogXLogYDomain::m_logBaseX'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_logBaseX', value, int, float)
+    #  writes the data member qreal LogXLogYDomain::m_logBaseX
+    self.uglySide.call('ritual_set_14LogXLogYDomain10m_logBaseX', value)
+
+  @m_logLeftY.SET
+  def _setM_logLeftY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal LogXLogYDomain::m_logLeftY'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_logLeftY', value, int, float)
+    #  writes the data member qreal LogXLogYDomain::m_logLeftY
+    self.uglySide.call('ritual_set_14LogXLogYDomain10m_logLeftY', value)
+
+  @m_logRightY.SET
+  def _setM_logRightY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal LogXLogYDomain::m_logRightY'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_logRightY', value, int, float)
+    #  writes the data member qreal LogXLogYDomain::m_logRightY
+    self.uglySide.call('ritual_set_14LogXLogYDomain11m_logRightY', value)
+
+  @m_logBaseY.SET
+  def _setM_logBaseY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal LogXLogYDomain::m_logBaseY'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_logBaseY', value, int, float)
+    #  writes the data member qreal LogXLogYDomain::m_logBaseY
+    self.uglySide.call('ritual_set_14LogXLogYDomain10m_logBaseY', value)
 
   @overload(float, float, float, float)
   def setRange(

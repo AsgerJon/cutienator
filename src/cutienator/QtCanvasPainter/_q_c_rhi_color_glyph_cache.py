@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -53,7 +56,10 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
   Python can call so far, 8 names in all: 'commitResourceUpdate',
   'optimizeAfterRendering', 'texture', 'isEmpty', 'ensureAtlas', 'growAtlas',
   'useTextureResizeWorkaround', 'evictUntilAllocated'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QCRhiColorGlyphCache that Python can read are attributes, 7 in all:
+  'm_rhi', 'm_atlas', 'm_batch', 'm_allocator', 'm_atlasSize',
+  'm_maxAtlasSize', 'm_atlasImage'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,7 +82,7 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 14 functions Qt declares: 1 Qt's library has no name for it, and
+  1 of the 15 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -124,12 +130,105 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCRhiColorGlyphCache, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_rhi = Field()
+  m_atlas = Field()
+  m_batch = Field()
+  m_allocator = Field()
+  m_atlasSize = Field()
+  m_maxAtlasSize = Field()
+  m_atlasImage = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rhi.GET
+  def _getM_rhi(self) -> Optional[QRhi]:
+    """
+    Reads Qt's data member 'QRhi * QCRhiColorGlyphCache::m_rhi'.
+    """
+    #  reads the data member QRhi * QCRhiColorGlyphCache::m_rhi
+    address = self.uglySide.call('ritual_get_20QCRhiColorGlyphCache5m_rhi')
+    from ..QtGui import QRhi
+    return QRhi._cuteAt(address)
+
+  @m_atlas.GET
+  def _getM_atlas(self) -> Optional[QRhiTexture]:
+    """
+    Reads Qt's data member 'QRhiTexture * QCRhiColorGlyphCache::m_atlas'.
+    """
+    #  reads the data member QRhiTexture * QCRhiColorGlyphCache::m_atlas
+    address = self.uglySide.call('ritual_get_20QCRhiColorGlyphCache7m_atlas')
+    from ..QtGui import QRhiTexture
+    return QRhiTexture._cuteAt(address)
+
+  @m_batch.GET
+  def _getM_batch(self) -> Optional[QRhiResourceUpdateBatch]:
+    """
+    Reads Qt's data member 'QRhiResourceUpdateBatch *
+    QCRhiColorGlyphCache::m_batch'.
+    """
+    #  reads the data member QRhiResourceUpdateBatch *
+    #      QCRhiColorGlyphCache::m_batch
+    address = self.uglySide.call('ritual_get_20QCRhiColorGlyphCache7m_batch')
+    from ..QtGui import QRhiResourceUpdateBatch
+    return QRhiResourceUpdateBatch._cuteAt(address)
+
+  @m_allocator.GET
+  def _getM_allocator(self) -> Optional[QCAreaAllocator]:
+    """
+    Reads Qt's data member 'QCAreaAllocator *
+    QCRhiColorGlyphCache::m_allocator'.
+    """
+    #  reads the data member QCAreaAllocator *
+    #      QCRhiColorGlyphCache::m_allocator
+    address = self.uglySide.call(
+        'ritual_get_20QCRhiColorGlyphCache11m_allocator',
+    )
+    from . import QCAreaAllocator
+    return QCAreaAllocator._cuteAt(address)
+
+  @m_atlasSize.GET
+  def _getM_atlasSize(self) -> int:
+    """
+    Reads Qt's data member 'int QCRhiColorGlyphCache::m_atlasSize'.
+    """
+    #  reads the data member int QCRhiColorGlyphCache::m_atlasSize
+    return self.uglySide.call(
+        'ritual_get_20QCRhiColorGlyphCache11m_atlasSize',
+    )
+
+  @m_maxAtlasSize.GET
+  def _getM_maxAtlasSize(self) -> int:
+    """
+    Reads Qt's data member 'int QCRhiColorGlyphCache::m_maxAtlasSize'.
+    """
+    #  reads the data member int QCRhiColorGlyphCache::m_maxAtlasSize
+    return self.uglySide.call(
+        'ritual_get_20QCRhiColorGlyphCache14m_maxAtlasSize',
+    )
+
+  @m_atlasImage.GET
+  def _getM_atlasImage(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage QCRhiColorGlyphCache::m_atlasImage' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QCRhiColorGlyphCache. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QImage QCRhiColorGlyphCache::m_atlasImage
+    address = self.uglySide.call(
+        'ritual_get_20QCRhiColorGlyphCache12m_atlasImage',
+    )
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
 
   def texture(self) -> Optional[QRhiTexture]:
     """
@@ -177,6 +276,109 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_rhi.SET
+  def _setM_rhi(self, value: QRhi) -> None:
+    """
+    Writes Qt's data member 'QRhi * QCRhiColorGlyphCache::m_rhi'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhi
+    if not isinstance(value, (QRhi, NoneType)):
+      raise TypeException('m_rhi', value, QRhi, NoneType)
+    #  writes the data member QRhi * QCRhiColorGlyphCache::m_rhi
+    self.uglySide.call(
+        'ritual_set_20QCRhiColorGlyphCache5m_rhi', self._addressOf(value),
+    )
+
+  @m_atlas.SET
+  def _setM_atlas(self, value: QRhiTexture) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture * QCRhiColorGlyphCache::m_atlas'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiTexture
+    if not isinstance(value, (QRhiTexture, NoneType)):
+      raise TypeException('m_atlas', value, QRhiTexture, NoneType)
+    #  writes the data member QRhiTexture * QCRhiColorGlyphCache::m_atlas
+    self.uglySide.call(
+        'ritual_set_20QCRhiColorGlyphCache7m_atlas', self._addressOf(value),
+    )
+
+  @m_batch.SET
+  def _setM_batch(self, value: QRhiResourceUpdateBatch) -> None:
+    """
+    Writes Qt's data member 'QRhiResourceUpdateBatch *
+    QCRhiColorGlyphCache::m_batch'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiResourceUpdateBatch
+    if not isinstance(value, (QRhiResourceUpdateBatch, NoneType)):
+      raise TypeException(
+          'm_batch', value, QRhiResourceUpdateBatch, NoneType)
+    #  writes the data member QRhiResourceUpdateBatch *
+    #      QCRhiColorGlyphCache::m_batch
+    self.uglySide.call(
+        'ritual_set_20QCRhiColorGlyphCache7m_batch', self._addressOf(value),
+    )
+
+  @m_allocator.SET
+  def _setM_allocator(self, value: QCAreaAllocator) -> None:
+    """
+    Writes Qt's data member 'QCAreaAllocator *
+    QCRhiColorGlyphCache::m_allocator'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QCAreaAllocator
+    if not isinstance(value, (QCAreaAllocator, NoneType)):
+      raise TypeException('m_allocator', value, QCAreaAllocator, NoneType)
+    #  writes the data member QCAreaAllocator *
+    #      QCRhiColorGlyphCache::m_allocator
+    self.uglySide.call(
+        'ritual_set_20QCRhiColorGlyphCache11m_allocator',
+        self._addressOf(value),
+    )
+
+  @m_atlasSize.SET
+  def _setM_atlasSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCRhiColorGlyphCache::m_atlasSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_atlasSize', value, int)
+    #  writes the data member int QCRhiColorGlyphCache::m_atlasSize
+    self.uglySide.call(
+        'ritual_set_20QCRhiColorGlyphCache11m_atlasSize', value,
+    )
+
+  @m_maxAtlasSize.SET
+  def _setM_maxAtlasSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCRhiColorGlyphCache::m_maxAtlasSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_maxAtlasSize', value, int)
+    #  writes the data member int QCRhiColorGlyphCache::m_maxAtlasSize
+    self.uglySide.call(
+        'ritual_set_20QCRhiColorGlyphCache14m_maxAtlasSize', value,
+    )
+
+  @m_atlasImage.SET
+  def _setM_atlasImage(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage QCRhiColorGlyphCache::m_atlasImage'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('m_atlasImage', value, QImage)
+    #  writes the data member QImage QCRhiColorGlyphCache::m_atlasImage
+    self.uglySide.call(
+        'ritual_set_20QCRhiColorGlyphCache12m_atlasImage',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -184,6 +386,18 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QCRhiColorGlyphCache:
+    """
+    Gives a new QCRhiColorGlyphCache made by Qt's copy constructor: a C++
+    QCRhiColorGlyphCache of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QCRhiColorGlyphCache(self)
+
+  def __deepcopy__(self, memo: dict) -> QCRhiColorGlyphCache:
+    """As '__copy__': C++ copies a QCRhiColorGlyphCache whole."""
+    return QCRhiColorGlyphCache(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -210,6 +424,29 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
     #  QCRhiColorGlyphCache::QCRhiColorGlyphCache(QRhi *rhi)
     self._noteCreation(QCRhiColorGlyphCache, lambda: Rituals.call(
         'ritual_ZN20QCRhiColorGlyphCacheC1EP4QRhi', self._addressOf(rhi),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QCRhiColorGlyphCache) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCRhiColorGlyphCache::QCRhiColorGlyphCache(const QCRhiColorGlyphCache
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcrhicolorglyphcache.html#QCRhiColorGlyphCache
+
+    Parameters
+    ----------
+
+    other : QCRhiColorGlyphCache
+      Passed on as a value: Qt reads the C++ QCRhiColorGlyphCache, which
+      stays Python's own.
+    """
+    #  QCRhiColorGlyphCache::QCRhiColorGlyphCache(const QCRhiColorGlyphCache
+    #      &other)
+    self._noteCreation(QCRhiColorGlyphCache, lambda: Rituals.call(
+        'ritual_ZN20QCRhiColorGlyphCacheC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

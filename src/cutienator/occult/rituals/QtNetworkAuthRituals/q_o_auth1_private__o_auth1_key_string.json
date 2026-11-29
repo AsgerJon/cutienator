@@ -5,6 +5,10 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN14QOAuth1Private15OAuth1KeyStringD1Ev": ["nothing", "address"]
+    "ritual_ZN14QOAuth1Private15OAuth1KeyStringD1Ev": ["nothing", "address"],
+    "ritual_ZN14QOAuth1Private15OAuth1KeyStringC1Ev": ["address"],
+    "ritual_ZN14QOAuth1Private15OAuth1KeyStringC1ERKS0_": [
+      "address", "address"
+    ]
   }
 }

@@ -29,6 +29,66 @@
     "ritual_take_QGles2CommandBuffer": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_own_ZN19QGles2CommandBuffer7destroyEv": ["nothing", "address"]
+    "ritual_own_ZN19QGles2CommandBuffer7destroyEv": ["nothing", "address"],
+    "ritual_get_19QGles2CommandBuffer26currentPassResTrackerIndex": [
+      "int", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer26currentPassResTrackerIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QGles2CommandBuffer13recordingPass": ["int", "address"],
+    "ritual_set_19QGles2CommandBuffer13recordingPass": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QGles2CommandBuffer25passNeedsResourceTracking": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer25passNeedsResourceTracking": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGles2CommandBuffer11lastGpuTime": ["double", "address"],
+    "ritual_set_19QGles2CommandBuffer11lastGpuTime": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QGles2CommandBuffer13currentTarget": ["address", "address"],
+    "ritual_set_19QGles2CommandBuffer13currentTarget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGles2CommandBuffer23currentGraphicsPipeline": [
+      "address", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer23currentGraphicsPipeline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGles2CommandBuffer22currentComputePipeline": [
+      "address", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer22currentComputePipeline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGles2CommandBuffer25currentPipelineGeneration": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer25currentPipelineGeneration": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QGles2CommandBuffer18currentGraphicsSrb": [
+      "address", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer18currentGraphicsSrb": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGles2CommandBuffer17currentComputeSrb": [
+      "address", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17currentComputeSrb": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGles2CommandBuffer20currentSrbGeneration": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer20currentSrbGeneration": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

@@ -14,6 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..occult import Rituals
 from . import QQmlRoleSorterPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -35,8 +40,10 @@ class QQmlStringSorterPrivate(QQmlRoleSorterPrivate):
   -----------
 
   Every function of Qt's QQmlStringSorterPrivate that has a ritual and that
-  Python can call so far, 1 name in all: 'q_func'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 1 name in all: 'q_func'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlStringSorterPrivate that Python can read are attributes, 1 in all:
+  'm_collator'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +82,12 @@ class QQmlStringSorterPrivate(QQmlRoleSorterPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlStringSorterPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_collator = Field()
 
   #  Virtual Variables
 
@@ -82,9 +95,39 @@ class QQmlStringSorterPrivate(QQmlRoleSorterPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_collator.GET
+  def _getM_collator(self) -> QCollator:
+    """
+    Reads Qt's data member 'QCollator QQmlStringSorterPrivate::m_collator' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlStringSorterPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QCollator QQmlStringSorterPrivate::m_collator
+    address = self.uglySide.call(
+        'ritual_get_23QQmlStringSorterPrivate10m_collator',
+    )
+    from ..QtCore import QCollator
+    return QCollator._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_collator.SET
+  def _setM_collator(self, value: QCollator) -> None:
+    """
+    Writes Qt's data member 'QCollator QQmlStringSorterPrivate::m_collator'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QCollator
+    if not isinstance(value, QCollator):
+      raise TypeException('m_collator', value, QCollator)
+    #  writes the data member QCollator QQmlStringSorterPrivate::m_collator
+    self.uglySide.call(
+        'ritual_set_23QQmlStringSorterPrivate10m_collator',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,6 +140,21 @@ class QQmlStringSorterPrivate(QQmlRoleSorterPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlStringSorterPrivate::QQmlStringSorterPrivate()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlstringsorterprivate.html
+    """
+    #  QQmlStringSorterPrivate::QQmlStringSorterPrivate()
+    self._noteCreation(QQmlStringSorterPrivate, lambda: Rituals.call(
+        'ritual_ZN23QQmlStringSorterPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

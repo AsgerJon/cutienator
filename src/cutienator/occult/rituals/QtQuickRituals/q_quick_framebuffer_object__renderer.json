@@ -35,6 +35,12 @@
     ],
     "ritual_own_ZN23QQuickFramebufferObject8Renderer11synchronizeEPS_": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuickFramebufferObject8Renderer4data": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuickFramebufferObject8Renderer4data": [
+      "nothing", "address", "address"
     ]
   }
 }

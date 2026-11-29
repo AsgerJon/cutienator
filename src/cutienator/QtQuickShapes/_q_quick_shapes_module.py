@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
@@ -31,8 +34,8 @@ class QQuickShapesModule(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickShapesModule that has a ritual and that Python
-  can call so far, 1 name in all: 'defineModule'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  can call so far, 1 name in all: 'defineModule'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -106,9 +109,59 @@ class QQuickShapesModule(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickShapesModule:
+    """
+    Gives a new QQuickShapesModule made by Qt's copy constructor: a C++
+    QQuickShapesModule of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQuickShapesModule(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickShapesModule:
+    """As '__copy__': C++ copies a QQuickShapesModule whole."""
+    return QQuickShapesModule(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickShapesModule::QQuickShapesModule()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshapesmodule.html#QQuickShapesModule
+    """
+    #  QQuickShapesModule::QQuickShapesModule()
+    self._noteCreation(QQuickShapesModule, lambda: Rituals.call(
+        'ritual_ZN18QQuickShapesModuleC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickShapesModule) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickShapesModule::QQuickShapesModule(const QQuickShapesModule
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshapesmodule.html#QQuickShapesModule
+
+    Parameters
+    ----------
+
+    other : QQuickShapesModule
+      Passed on as a value: Qt reads the C++ QQuickShapesModule, which stays
+      Python's own.
+    """
+    #  QQuickShapesModule::QQuickShapesModule(const QQuickShapesModule
+    #      &other)
+    self._noteCreation(QQuickShapesModule, lambda: Rituals.call(
+        'ritual_ZN18QQuickShapesModuleC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

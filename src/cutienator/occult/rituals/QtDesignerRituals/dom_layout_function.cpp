@@ -95,3 +95,67 @@ void ritual_ZN17DomLayoutFunction20clearAttributeMarginEv(
     DomLayoutFunction *self) {
   self->clearAttributeMargin();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString DomLayoutFunction::m_attr_spacing
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17DomLayoutFunction14m_attr_spacing(
+    DomLayoutFunction *self) {
+  return new QString(self->m_attr_spacing);
+}
+
+//  writes the data member QString DomLayoutFunction::m_attr_spacing
+extern "C" Q_DECL_EXPORT
+void ritual_set_17DomLayoutFunction14m_attr_spacing(
+    DomLayoutFunction *self,
+    const QString *value) {
+  self->m_attr_spacing = *value;
+}
+
+//  reads the data member bool DomLayoutFunction::m_has_attr_spacing
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17DomLayoutFunction18m_has_attr_spacing(
+    DomLayoutFunction *self) {
+  return self->m_has_attr_spacing;
+}
+
+//  writes the data member bool DomLayoutFunction::m_has_attr_spacing
+extern "C" Q_DECL_EXPORT
+void ritual_set_17DomLayoutFunction18m_has_attr_spacing(
+    DomLayoutFunction *self,
+    bool value) {
+  self->m_has_attr_spacing = value;
+}
+
+//  reads the data member QString DomLayoutFunction::m_attr_margin
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17DomLayoutFunction13m_attr_margin(
+    DomLayoutFunction *self) {
+  return new QString(self->m_attr_margin);
+}
+
+//  writes the data member QString DomLayoutFunction::m_attr_margin
+extern "C" Q_DECL_EXPORT
+void ritual_set_17DomLayoutFunction13m_attr_margin(
+    DomLayoutFunction *self,
+    const QString *value) {
+  self->m_attr_margin = *value;
+}
+
+//  reads the data member bool DomLayoutFunction::m_has_attr_margin
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17DomLayoutFunction17m_has_attr_margin(
+    DomLayoutFunction *self) {
+  return self->m_has_attr_margin;
+}
+
+//  writes the data member bool DomLayoutFunction::m_has_attr_margin
+extern "C" Q_DECL_EXPORT
+void ritual_set_17DomLayoutFunction17m_has_attr_margin(
+    DomLayoutFunction *self,
+    bool value) {
+  self->m_has_attr_margin = value;
+}

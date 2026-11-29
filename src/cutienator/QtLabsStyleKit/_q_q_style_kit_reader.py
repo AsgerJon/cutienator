@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -75,7 +77,13 @@ class QQStyleKitReader(QQStyleKitControlProperties):
   'dontEmitChangedSignals', 'stateGroup', 'createControlChangesComponent',
   'createDelegateChangesComponent', 'instantiatePropertyChanges',
   'maybeTrackDelegates', 'rebuildEffectivePalette', 'rebuildEffectiveFont'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QQStyleKitReader that Python can read are attributes, 13 in all:
+  'm_type', 'm_dontEmitChangedSignals', 'm_effectiveVariationsDirty',
+  'm_transitionsEnabled', 'm_completed', 'm_effectivePalette', 'm_font',
+  'm_fontDirty', 'm_lastTextFontOverridesSignature', 'm_alternateState',
+  'm_state', 'm_stateGroup', 'm_trackedDelegates'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -273,12 +281,175 @@ class QQStyleKitReader(QQStyleKitControlProperties):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQStyleKitReader, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_type = Field()
+  m_dontEmitChangedSignals = Field()
+  m_effectiveVariationsDirty = Field()
+  m_transitionsEnabled = Field()
+  m_completed = Field()
+  m_effectivePalette = Field()
+  m_font = Field()
+  m_fontDirty = Field()
+  m_lastTextFontOverridesSignature = Field()
+  m_alternateState = Field()
+  m_state = Field()
+  m_stateGroup = Field()
+  m_trackedDelegates = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.GET
+  def _getM_type(self) -> int:
+    """
+    Reads Qt's data member 'QQStyleKitExtendableControlType
+    QQStyleKitReader::m_type'.
+    """
+    #  reads the data member QQStyleKitExtendableControlType
+    #      QQStyleKitReader::m_type
+    return self.uglySide.call('ritual_get_16QQStyleKitReader6m_type')
+
+  @m_dontEmitChangedSignals.GET
+  def _getM_dontEmitChangedSignals(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQStyleKitReader::m_dontEmitChangedSignals'.
+    """
+    #  reads the data member bool QQStyleKitReader::m_dontEmitChangedSignals
+    return self.uglySide.call(
+        'ritual_get_16QQStyleKitReader24m_dontEmitChangedSignals',
+    )
+
+  @m_effectiveVariationsDirty.GET
+  def _getM_effectiveVariationsDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQStyleKitReader::m_effectiveVariationsDirty'.
+    """
+    #  reads the data member bool
+    #      QQStyleKitReader::m_effectiveVariationsDirty
+    return self.uglySide.call(
+        'ritual_get_16QQStyleKitReader26m_effectiveVariationsDirty',
+    )
+
+  @m_transitionsEnabled.GET
+  def _getM_transitionsEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQStyleKitReader::m_transitionsEnabled'.
+    """
+    #  reads the data member bool QQStyleKitReader::m_transitionsEnabled
+    return self.uglySide.call(
+        'ritual_get_16QQStyleKitReader20m_transitionsEnabled',
+    )
+
+  @m_completed.GET
+  def _getM_completed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQStyleKitReader::m_completed'.
+    """
+    #  reads the data member bool QQStyleKitReader::m_completed
+    return self.uglySide.call('ritual_get_16QQStyleKitReader11m_completed')
+
+  @m_effectivePalette.GET
+  def _getM_effectivePalette(self) -> QPalette:
+    """
+    Reads Qt's data member 'QPalette QQStyleKitReader::m_effectivePalette' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQStyleKitReader. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPalette QQStyleKitReader::m_effectivePalette
+    address = self.uglySide.call(
+        'ritual_get_16QQStyleKitReader18m_effectivePalette',
+    )
+    from ..QtGui import QPalette
+    return QPalette._cuteInside(address, self)
+
+  @m_font.GET
+  def _getM_font(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont QQStyleKitReader::m_font' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQStyleKitReader. It keeps this object alive while it is held.
+    """
+    #  reads the data member QFont QQStyleKitReader::m_font
+    address = self.uglySide.call('ritual_get_16QQStyleKitReader6m_font')
+    from ..QtGui import QFont
+    return QFont._cuteInside(address, self)
+
+  @m_fontDirty.GET
+  def _getM_fontDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQStyleKitReader::m_fontDirty'.
+    """
+    #  reads the data member bool QQStyleKitReader::m_fontDirty
+    return self.uglySide.call('ritual_get_16QQStyleKitReader11m_fontDirty')
+
+  @m_lastTextFontOverridesSignature.GET
+  def _getM_lastTextFontOverridesSignature(self) -> int:
+    """
+    Reads Qt's data member 'quint64
+    QQStyleKitReader::m_lastTextFontOverridesSignature'.
+    """
+    #  reads the data member quint64
+    #      QQStyleKitReader::m_lastTextFontOverridesSignature
+    return self.uglySide.call(
+        'ritual_get_16QQStyleKitReader32m_lastTextFontOverridesSignature',
+    )
+
+  @m_alternateState.GET
+  def _getM_alternateState(self) -> AlternateState:
+    """
+    Reads Qt's data member 'QQStyleKitReader::AlternateState
+    QQStyleKitReader::m_alternateState'.
+    """
+    #  reads the data member AlternateState
+    #      QQStyleKitReader::m_alternateState
+    return QQStyleKitReader.AlternateState(self.uglySide.call(
+        'ritual_get_16QQStyleKitReader16m_alternateState',
+    ))
+
+  @m_state.GET
+  def _getM_state(self) -> QQSK.State:
+    """
+    Reads Qt's data member 'QQSK::State QQStyleKitReader::m_state'.
+    """
+    #  reads the data member QQSK::State QQStyleKitReader::m_state
+    return QQSK.State(self.uglySide.call(
+        'ritual_get_16QQStyleKitReader7m_state',
+    ))
+
+  @m_stateGroup.GET
+  def _getM_stateGroup(self) -> Optional[QQuickStateGroup]:
+    """
+    Reads Qt's data member 'QQuickStateGroup *
+    QQStyleKitReader::m_stateGroup'.
+    """
+    #  reads the data member QQuickStateGroup *
+    #      QQStyleKitReader::m_stateGroup
+    address = self.uglySide.call(
+        'ritual_get_16QQStyleKitReader12m_stateGroup',
+    )
+    from ..QtQuick import QQuickStateGroup
+    return QQuickStateGroup._cuteAt(address)
+
+  @m_trackedDelegates.GET
+  def _getM_trackedDelegates(self) -> QQSK.Delegates:
+    """
+    Reads Qt's data member 'QQSK::Delegates
+    QQStyleKitReader::m_trackedDelegates'.
+    """
+    #  reads the data member QQSK::Delegates
+    #      QQStyleKitReader::m_trackedDelegates
+    return QQSK.Delegates(self.uglySide.call(
+        'ritual_get_16QQStyleKitReader18m_trackedDelegates',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -635,6 +806,187 @@ class QQStyleKitReader(QQStyleKitControlProperties):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.SET
+  def _setM_type(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QQStyleKitExtendableControlType
+    QQStyleKitReader::m_type'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_type', value, int)
+    #  writes the data member QQStyleKitExtendableControlType
+    #      QQStyleKitReader::m_type
+    self.uglySide.call('ritual_set_16QQStyleKitReader6m_type', value)
+
+  @m_dontEmitChangedSignals.SET
+  def _setM_dontEmitChangedSignals(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQStyleKitReader::m_dontEmitChangedSignals'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dontEmitChangedSignals', value, bool)
+    #  writes the data member bool QQStyleKitReader::m_dontEmitChangedSignals
+    self.uglySide.call(
+        'ritual_set_16QQStyleKitReader24m_dontEmitChangedSignals', value,
+    )
+
+  @m_effectiveVariationsDirty.SET
+  def _setM_effectiveVariationsDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQStyleKitReader::m_effectiveVariationsDirty'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_effectiveVariationsDirty', value, bool)
+    #  writes the data member bool
+    #      QQStyleKitReader::m_effectiveVariationsDirty
+    self.uglySide.call(
+        'ritual_set_16QQStyleKitReader26m_effectiveVariationsDirty', value,
+    )
+
+  @m_transitionsEnabled.SET
+  def _setM_transitionsEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQStyleKitReader::m_transitionsEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_transitionsEnabled', value, bool)
+    #  writes the data member bool QQStyleKitReader::m_transitionsEnabled
+    self.uglySide.call(
+        'ritual_set_16QQStyleKitReader20m_transitionsEnabled', value,
+    )
+
+  @m_completed.SET
+  def _setM_completed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQStyleKitReader::m_completed'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_completed', value, bool)
+    #  writes the data member bool QQStyleKitReader::m_completed
+    self.uglySide.call('ritual_set_16QQStyleKitReader11m_completed', value)
+
+  @m_effectivePalette.SET
+  def _setM_effectivePalette(self, value: QPalette) -> None:
+    """
+    Writes Qt's data member 'QPalette QQStyleKitReader::m_effectivePalette'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPalette
+    if not isinstance(value, QPalette):
+      raise TypeException('m_effectivePalette', value, QPalette)
+    #  writes the data member QPalette QQStyleKitReader::m_effectivePalette
+    self.uglySide.call(
+        'ritual_set_16QQStyleKitReader18m_effectivePalette',
+        self._valueOf(value),
+    )
+
+  @m_font.SET
+  def _setM_font(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont QQStyleKitReader::m_font'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('m_font', value, QFont)
+    #  writes the data member QFont QQStyleKitReader::m_font
+    self.uglySide.call(
+        'ritual_set_16QQStyleKitReader6m_font', self._valueOf(value),
+    )
+
+  @m_fontDirty.SET
+  def _setM_fontDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQStyleKitReader::m_fontDirty'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_fontDirty', value, bool)
+    #  writes the data member bool QQStyleKitReader::m_fontDirty
+    self.uglySide.call('ritual_set_16QQStyleKitReader11m_fontDirty', value)
+
+  @m_lastTextFontOverridesSignature.SET
+  def _setM_lastTextFontOverridesSignature(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64
+    QQStyleKitReader::m_lastTextFontOverridesSignature'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lastTextFontOverridesSignature', value, int)
+    #  writes the data member quint64
+    #      QQStyleKitReader::m_lastTextFontOverridesSignature
+    self.uglySide.call(
+        'ritual_set_16QQStyleKitReader32m_lastTextFontOverridesSignature',
+        value,
+    )
+
+  @m_alternateState.SET
+  def _setM_alternateState(self, value: AlternateState) -> None:
+    """
+    Writes Qt's data member 'QQStyleKitReader::AlternateState
+    QQStyleKitReader::m_alternateState'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQStyleKitReader.AlternateState):
+      raise TypeException(
+          'm_alternateState', value, QQStyleKitReader.AlternateState)
+    #  writes the data member AlternateState
+    #      QQStyleKitReader::m_alternateState
+    self.uglySide.call(
+        'ritual_set_16QQStyleKitReader16m_alternateState', value.value,
+    )
+
+  @m_state.SET
+  def _setM_state(self, value: QQSK.State) -> None:
+    """
+    Writes Qt's data member 'QQSK::State QQStyleKitReader::m_state'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQSK.State):
+      raise TypeException('m_state', value, QQSK.State)
+    #  writes the data member QQSK::State QQStyleKitReader::m_state
+    self.uglySide.call('ritual_set_16QQStyleKitReader7m_state', value.value)
+
+  @m_stateGroup.SET
+  def _setM_stateGroup(self, value: QQuickStateGroup) -> None:
+    """
+    Writes Qt's data member 'QQuickStateGroup *
+    QQStyleKitReader::m_stateGroup'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickStateGroup
+    if not isinstance(value, (QQuickStateGroup, NoneType)):
+      raise TypeException('m_stateGroup', value, QQuickStateGroup, NoneType)
+    #  writes the data member QQuickStateGroup *
+    #      QQStyleKitReader::m_stateGroup
+    self.uglySide.call(
+        'ritual_set_16QQStyleKitReader12m_stateGroup',
+        self._addressOf(value),
+    )
+
+  @m_trackedDelegates.SET
+  def _setM_trackedDelegates(self, value: QQSK.Delegates) -> None:
+    """
+    Writes Qt's data member 'QQSK::Delegates
+    QQStyleKitReader::m_trackedDelegates'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQSK.Delegates):
+      raise TypeException('m_trackedDelegates', value, QQSK.Delegates)
+    #  writes the data member QQSK::Delegates
+    #      QQStyleKitReader::m_trackedDelegates
+    self.uglySide.call(
+        'ritual_set_16QQStyleKitReader18m_trackedDelegates', value.value,
+    )
 
   @overload(int)
   def setControlType(self, type: int) -> None:

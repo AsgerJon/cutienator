@@ -19,6 +19,12 @@
     ],
     "ritual_take_QCoapResourceDiscoveryReplyPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_34QCoapResourceDiscoveryReplyPrivate9resources": [
+      "address", "address"
+    ],
+    "ritual_set_34QCoapResourceDiscoveryReplyPrivate9resources": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -41,8 +42,7 @@ class QQmlJSAotCompilerStats(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::QQmlJSAotCompilerStats that has a ritual and
   that Python can call so far, 7 names in all: 'instance', 'recordAotStats',
   'setRecordAotStats', 'moduleId', 'setModuleId', 'registerFile', 'addEntry'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -256,9 +256,61 @@ class QQmlJSAotCompilerStats(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlJSAotCompilerStats:
+    """
+    Gives a new QQmlJS::QQmlJSAotCompilerStats made by Qt's copy constructor:
+    a C++ QQmlJS::QQmlJSAotCompilerStats of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QQmlJSAotCompilerStats(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlJSAotCompilerStats:
+    """As '__copy__': C++ copies a QQmlJS::QQmlJSAotCompilerStats whole."""
+    return QQmlJSAotCompilerStats(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJS::QQmlJSAotCompilerStats::QQmlJSAotCompilerStats()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-qqmljsaotcompilerstats.html
+    """
+    #  QQmlJS::QQmlJSAotCompilerStats::QQmlJSAotCompilerStats()
+    self._noteCreation(QQmlJSAotCompilerStats, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS22QQmlJSAotCompilerStatsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlJSAotCompilerStats) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJS::QQmlJSAotCompilerStats::QQmlJSAotCompilerStats(const
+    QQmlJS::QQmlJSAotCompilerStats &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-qqmljsaotcompilerstats.html
+
+    Parameters
+    ----------
+
+    other : QQmlJSAotCompilerStats
+      Passed on as a value: Qt reads the C++ QQmlJS::QQmlJSAotCompilerStats,
+      which stays Python's own.
+    """
+    #  QQmlJS::QQmlJSAotCompilerStats::QQmlJSAotCompilerStats(const
+    #      QQmlJS::QQmlJSAotCompilerStats &other)
+    self._noteCreation(QQmlJSAotCompilerStats, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS22QQmlJSAotCompilerStatsC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

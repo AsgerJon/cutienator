@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -69,7 +71,11 @@ class QDeclarativeGeocodeModel(QAbstractListModel, QQmlParserStatus):
   'limitChanged', 'offsetChanged', 'update', 'queryContentChanged',
   'geocodeFinished', 'geocodeError', 'pluginReady', 'setStatus', 'setError',
   'setLocations', 'abortRequest'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QDeclarativeGeocodeModel that Python
+  can read are attributes, 15 in all: 'autoUpdate_', 'complete_', 'reply_',
+  'plugin_', 'boundingArea_', 'declarativeLocations_', 'status_',
+  'errorString_', 'error_', 'queryVariant_', 'coordinate_', 'address_',
+  'searchString_', 'limit_', 'offset_'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -220,12 +226,215 @@ class QDeclarativeGeocodeModel(QAbstractListModel, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativeGeocodeModel, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  autoUpdate_ = Field()
+  complete_ = Field()
+  reply_ = Field()
+  plugin_ = Field()
+  boundingArea_ = Field()
+  declarativeLocations_ = Field()
+  status_ = Field()
+  errorString_ = Field()
+  error_ = Field()
+  queryVariant_ = Field()
+  coordinate_ = Field()
+  address_ = Field()
+  searchString_ = Field()
+  limit_ = Field()
+  offset_ = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @autoUpdate_.GET
+  def _getAutoUpdate_(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDeclarativeGeocodeModel::autoUpdate_'.
+    """
+    #  reads the data member bool QDeclarativeGeocodeModel::autoUpdate_
+    return self.uglySide.call(
+        'ritual_get_24QDeclarativeGeocodeModel11autoUpdate_',
+    )
+
+  @complete_.GET
+  def _getComplete_(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDeclarativeGeocodeModel::complete_'.
+    """
+    #  reads the data member bool QDeclarativeGeocodeModel::complete_
+    return self.uglySide.call(
+        'ritual_get_24QDeclarativeGeocodeModel9complete_',
+    )
+
+  @reply_.GET
+  def _getReply_(self) -> Optional[QGeoCodeReply]:
+    """
+    Reads Qt's data member 'QGeoCodeReply *
+    QDeclarativeGeocodeModel::reply_'.
+    """
+    #  reads the data member QGeoCodeReply * QDeclarativeGeocodeModel::reply_
+    address = self.uglySide.call(
+        'ritual_get_24QDeclarativeGeocodeModel6reply_',
+    )
+    return QGeoCodeReply._cuteAt(address)
+
+  @plugin_.GET
+  def _getPlugin_(self) -> Optional[QDeclarativeGeoServiceProvider]:
+    """
+    Reads Qt's data member 'QDeclarativeGeoServiceProvider *
+    QDeclarativeGeocodeModel::plugin_'.
+    """
+    #  reads the data member QDeclarativeGeoServiceProvider *
+    #      QDeclarativeGeocodeModel::plugin_
+    address = self.uglySide.call(
+        'ritual_get_24QDeclarativeGeocodeModel7plugin_',
+    )
+    from . import QDeclarativeGeoServiceProvider
+    return QDeclarativeGeoServiceProvider._cuteAt(address)
+
+  @boundingArea_.GET
+  def _getBoundingArea_(self) -> QGeoShape:
+    """
+    Reads Qt's data member 'QGeoShape
+    QDeclarativeGeocodeModel::boundingArea_' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QDeclarativeGeocodeModel. It keeps this object alive while it is held.
+    """
+    #  reads the data member QGeoShape
+    #      QDeclarativeGeocodeModel::boundingArea_
+    address = self.uglySide.call(
+        'ritual_get_24QDeclarativeGeocodeModel13boundingArea_',
+    )
+    from ..QtPositioning import QGeoShape
+    return QGeoShape._cuteInside(address, self)
+
+  @declarativeLocations_.GET
+  def _getDeclarativeLocations_(self) -> QList[QDeclarativeGeoLocation]:
+    """
+    Reads Qt's data member 'QList<QDeclarativeGeoLocation *>
+    QDeclarativeGeocodeModel::declarativeLocations_' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QDeclarativeGeocodeModel. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QDeclarativeGeoLocation *>
+    #      QDeclarativeGeocodeModel::declarativeLocations_
+    address = self.uglySide.call(
+        'ritual_get_24QDeclarativeGeocodeModel21declarativeLocations_',
+    )
+    from ..QtPositioningQuick import QDeclarativeGeoLocation
+    return QList[QDeclarativeGeoLocation]._cuteInside(address, self)
+
+  @status_.GET
+  def _getStatus_(self) -> Status:
+    """
+    Reads Qt's data member 'QDeclarativeGeocodeModel::Status
+    QDeclarativeGeocodeModel::status_'.
+    """
+    #  reads the data member Status QDeclarativeGeocodeModel::status_
+    return QDeclarativeGeocodeModel.Status(self.uglySide.call(
+        'ritual_get_24QDeclarativeGeocodeModel7status_',
+    ))
+
+  @errorString_.GET
+  def _getErrorString_(self) -> str:
+    """
+    Reads Qt's data member 'QString QDeclarativeGeocodeModel::errorString_'.
+    """
+    #  reads the data member QString QDeclarativeGeocodeModel::errorString_
+    return self.uglySide.call(
+        'ritual_get_24QDeclarativeGeocodeModel12errorString_',
+    )
+
+  @error_.GET
+  def _getError_(self) -> GeocodeError:
+    """
+    Reads Qt's data member 'QDeclarativeGeocodeModel::GeocodeError
+    QDeclarativeGeocodeModel::error_'.
+    """
+    #  reads the data member GeocodeError QDeclarativeGeocodeModel::error_
+    return QDeclarativeGeocodeModel.GeocodeError(self.uglySide.call(
+        'ritual_get_24QDeclarativeGeocodeModel6error_',
+    ))
+
+  @queryVariant_.GET
+  def _getQueryVariant_(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QDeclarativeGeocodeModel::queryVariant_'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QDeclarativeGeocodeModel. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVariant QDeclarativeGeocodeModel::queryVariant_
+    address = self.uglySide.call(
+        'ritual_get_24QDeclarativeGeocodeModel13queryVariant_',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @coordinate_.GET
+  def _getCoordinate_(self) -> QGeoCoordinate:
+    """
+    Reads Qt's data member 'QGeoCoordinate
+    QDeclarativeGeocodeModel::coordinate_' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QDeclarativeGeocodeModel. It keeps this object alive while it is held.
+    """
+    #  reads the data member QGeoCoordinate
+    #      QDeclarativeGeocodeModel::coordinate_
+    address = self.uglySide.call(
+        'ritual_get_24QDeclarativeGeocodeModel11coordinate_',
+    )
+    from ..QtPositioning import QGeoCoordinate
+    return QGeoCoordinate._cuteInside(address, self)
+
+  @address_.GET
+  def _getAddress_(self) -> Optional[QDeclarativeGeoAddress]:
+    """
+    Reads Qt's data member 'QDeclarativeGeoAddress *
+    QDeclarativeGeocodeModel::address_'.
+    """
+    #  reads the data member QDeclarativeGeoAddress *
+    #      QDeclarativeGeocodeModel::address_
+    address = self.uglySide.call(
+        'ritual_get_24QDeclarativeGeocodeModel8address_',
+    )
+    from ..QtPositioningQuick import QDeclarativeGeoAddress
+    return QDeclarativeGeoAddress._cuteAt(address)
+
+  @searchString_.GET
+  def _getSearchString_(self) -> str:
+    """
+    Reads Qt's data member 'QString QDeclarativeGeocodeModel::searchString_'.
+    """
+    #  reads the data member QString QDeclarativeGeocodeModel::searchString_
+    return self.uglySide.call(
+        'ritual_get_24QDeclarativeGeocodeModel13searchString_',
+    )
+
+  @limit_.GET
+  def _getLimit_(self) -> int:
+    """
+    Reads Qt's data member 'int QDeclarativeGeocodeModel::limit_'.
+    """
+    #  reads the data member int QDeclarativeGeocodeModel::limit_
+    return self.uglySide.call('ritual_get_24QDeclarativeGeocodeModel6limit_')
+
+  @offset_.GET
+  def _getOffset_(self) -> int:
+    """
+    Reads Qt's data member 'int QDeclarativeGeocodeModel::offset_'.
+    """
+    #  reads the data member int QDeclarativeGeocodeModel::offset_
+    return self.uglySide.call(
+        'ritual_get_24QDeclarativeGeocodeModel7offset_',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -496,6 +705,238 @@ class QDeclarativeGeocodeModel(QAbstractListModel, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @autoUpdate_.SET
+  def _setAutoUpdate_(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDeclarativeGeocodeModel::autoUpdate_'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('autoUpdate_', value, bool)
+    #  writes the data member bool QDeclarativeGeocodeModel::autoUpdate_
+    self.uglySide.call(
+        'ritual_set_24QDeclarativeGeocodeModel11autoUpdate_', value,
+    )
+
+  @complete_.SET
+  def _setComplete_(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDeclarativeGeocodeModel::complete_'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('complete_', value, bool)
+    #  writes the data member bool QDeclarativeGeocodeModel::complete_
+    self.uglySide.call(
+        'ritual_set_24QDeclarativeGeocodeModel9complete_', value,
+    )
+
+  @reply_.SET
+  def _setReply_(self, value: QGeoCodeReply) -> None:
+    """
+    Writes Qt's data member 'QGeoCodeReply *
+    QDeclarativeGeocodeModel::reply_'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QGeoCodeReply, NoneType)):
+      raise TypeException('reply_', value, QGeoCodeReply, NoneType)
+    #  writes the data member QGeoCodeReply *
+    #      QDeclarativeGeocodeModel::reply_
+    self.uglySide.call(
+        'ritual_set_24QDeclarativeGeocodeModel6reply_',
+        self._addressOf(value),
+    )
+
+  @plugin_.SET
+  def _setPlugin_(self, value: QDeclarativeGeoServiceProvider) -> None:
+    """
+    Writes Qt's data member 'QDeclarativeGeoServiceProvider *
+    QDeclarativeGeocodeModel::plugin_'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QDeclarativeGeoServiceProvider
+    if not isinstance(value, (QDeclarativeGeoServiceProvider, NoneType)):
+      raise TypeException(
+          'plugin_', value, QDeclarativeGeoServiceProvider, NoneType)
+    #  writes the data member QDeclarativeGeoServiceProvider *
+    #      QDeclarativeGeocodeModel::plugin_
+    self.uglySide.call(
+        'ritual_set_24QDeclarativeGeocodeModel7plugin_',
+        self._addressOf(value),
+    )
+
+  @boundingArea_.SET
+  def _setBoundingArea_(self, value: QGeoShape) -> None:
+    """
+    Writes Qt's data member 'QGeoShape
+    QDeclarativeGeocodeModel::boundingArea_'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QGeoShape
+    if not isinstance(value, QGeoShape):
+      raise TypeException('boundingArea_', value, QGeoShape)
+    #  writes the data member QGeoShape
+    #      QDeclarativeGeocodeModel::boundingArea_
+    self.uglySide.call(
+        'ritual_set_24QDeclarativeGeocodeModel13boundingArea_',
+        self._valueOf(value),
+    )
+
+  @declarativeLocations_.SET
+  def _setDeclarativeLocations_(
+      self,
+      value: QList[QDeclarativeGeoLocation],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QDeclarativeGeoLocation *>
+    QDeclarativeGeocodeModel::declarativeLocations_'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtPositioningQuick import QDeclarativeGeoLocation
+    if isinstance(value, (list, tuple)):
+      value = QList[QDeclarativeGeoLocation](value)
+    if not isinstance(value, QList[QDeclarativeGeoLocation]):
+      raise TypeException(
+          'declarativeLocations_', value, QList[QDeclarativeGeoLocation])
+    #  writes the data member QList<QDeclarativeGeoLocation *>
+    #      QDeclarativeGeocodeModel::declarativeLocations_
+    self.uglySide.call(
+        'ritual_set_24QDeclarativeGeocodeModel21declarativeLocations_',
+        self._valueOf(value),
+    )
+
+  @status_.SET
+  def _setStatus_(self, value: Status) -> None:
+    """
+    Writes Qt's data member 'QDeclarativeGeocodeModel::Status
+    QDeclarativeGeocodeModel::status_'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QDeclarativeGeocodeModel.Status):
+      raise TypeException('status_', value, QDeclarativeGeocodeModel.Status)
+    #  writes the data member Status QDeclarativeGeocodeModel::status_
+    self.uglySide.call(
+        'ritual_set_24QDeclarativeGeocodeModel7status_', value.value,
+    )
+
+  @errorString_.SET
+  def _setErrorString_(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDeclarativeGeocodeModel::errorString_'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('errorString_', value, str)
+    #  writes the data member QString QDeclarativeGeocodeModel::errorString_
+    self.uglySide.call(
+        'ritual_set_24QDeclarativeGeocodeModel12errorString_', value,
+    )
+
+  @error_.SET
+  def _setError_(self, value: GeocodeError) -> None:
+    """
+    Writes Qt's data member 'QDeclarativeGeocodeModel::GeocodeError
+    QDeclarativeGeocodeModel::error_'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QDeclarativeGeocodeModel.GeocodeError):
+      raise TypeException(
+          'error_', value, QDeclarativeGeocodeModel.GeocodeError)
+    #  writes the data member GeocodeError QDeclarativeGeocodeModel::error_
+    self.uglySide.call(
+        'ritual_set_24QDeclarativeGeocodeModel6error_', value.value,
+    )
+
+  @queryVariant_.SET
+  def _setQueryVariant_(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant
+    QDeclarativeGeocodeModel::queryVariant_'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('queryVariant_', value, QVariant)
+    #  writes the data member QVariant
+    #      QDeclarativeGeocodeModel::queryVariant_
+    self.uglySide.call(
+        'ritual_set_24QDeclarativeGeocodeModel13queryVariant_',
+        self._valueOf(value),
+    )
+
+  @coordinate_.SET
+  def _setCoordinate_(self, value: QGeoCoordinate) -> None:
+    """
+    Writes Qt's data member 'QGeoCoordinate
+    QDeclarativeGeocodeModel::coordinate_'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QGeoCoordinate
+    if not isinstance(value, QGeoCoordinate):
+      raise TypeException('coordinate_', value, QGeoCoordinate)
+    #  writes the data member QGeoCoordinate
+    #      QDeclarativeGeocodeModel::coordinate_
+    self.uglySide.call(
+        'ritual_set_24QDeclarativeGeocodeModel11coordinate_',
+        self._valueOf(value),
+    )
+
+  @address_.SET
+  def _setAddress_(self, value: QDeclarativeGeoAddress) -> None:
+    """
+    Writes Qt's data member 'QDeclarativeGeoAddress *
+    QDeclarativeGeocodeModel::address_'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtPositioningQuick import QDeclarativeGeoAddress
+    if not isinstance(value, (QDeclarativeGeoAddress, NoneType)):
+      raise TypeException(
+          'address_', value, QDeclarativeGeoAddress, NoneType)
+    #  writes the data member QDeclarativeGeoAddress *
+    #      QDeclarativeGeocodeModel::address_
+    self.uglySide.call(
+        'ritual_set_24QDeclarativeGeocodeModel8address_',
+        self._addressOf(value),
+    )
+
+  @searchString_.SET
+  def _setSearchString_(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QDeclarativeGeocodeModel::searchString_'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('searchString_', value, str)
+    #  writes the data member QString QDeclarativeGeocodeModel::searchString_
+    self.uglySide.call(
+        'ritual_set_24QDeclarativeGeocodeModel13searchString_', value,
+    )
+
+  @limit_.SET
+  def _setLimit_(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QDeclarativeGeocodeModel::limit_'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('limit_', value, int)
+    #  writes the data member int QDeclarativeGeocodeModel::limit_
+    self.uglySide.call('ritual_set_24QDeclarativeGeocodeModel6limit_', value)
+
+  @offset_.SET
+  def _setOffset_(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QDeclarativeGeocodeModel::offset_'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('offset_', value, int)
+    #  writes the data member int QDeclarativeGeocodeModel::offset_
+    self.uglySide.call(
+        'ritual_set_24QDeclarativeGeocodeModel7offset_', value,
+    )
 
   @overload(QDeclarativeGeoServiceProvider)
   @overload(NoneType)

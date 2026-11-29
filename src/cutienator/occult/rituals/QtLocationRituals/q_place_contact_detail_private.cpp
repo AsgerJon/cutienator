@@ -43,3 +43,53 @@ void ritual_ZN26QPlaceContactDetailPrivateD1Ev(
     QPlaceContactDetailPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  QPlaceContactDetailPrivate::QPlaceContactDetailPrivate()
+extern "C" Q_DECL_EXPORT
+QPlaceContactDetailPrivate *ritual_ZN26QPlaceContactDetailPrivateC1Ev() {
+  return new QPlaceContactDetailPrivate();
+}
+
+//  QPlaceContactDetailPrivate::QPlaceContactDetailPrivate(const
+//      QPlaceContactDetailPrivate &other)
+extern "C" Q_DECL_EXPORT
+QPlaceContactDetailPrivate *ritual_ZN26QPlaceContactDetailPrivateC1ERKS_(
+    const QPlaceContactDetailPrivate *other) {
+  return new QPlaceContactDetailPrivate(*other);
+}
+
+//  reads the data member QString QPlaceContactDetailPrivate::label
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_26QPlaceContactDetailPrivate5label(
+    QPlaceContactDetailPrivate *self) {
+  return new QString(self->label);
+}
+
+//  writes the data member QString QPlaceContactDetailPrivate::label
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QPlaceContactDetailPrivate5label(
+    QPlaceContactDetailPrivate *self,
+    const QString *value) {
+  self->label = *value;
+}
+
+//  reads the data member QString QPlaceContactDetailPrivate::value
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_26QPlaceContactDetailPrivate5value(
+    QPlaceContactDetailPrivate *self) {
+  return new QString(self->value);
+}
+
+//  writes the data member QString QPlaceContactDetailPrivate::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QPlaceContactDetailPrivate5value(
+    QPlaceContactDetailPrivate *self,
+    const QString *value) {
+  self->value = *value;
+}

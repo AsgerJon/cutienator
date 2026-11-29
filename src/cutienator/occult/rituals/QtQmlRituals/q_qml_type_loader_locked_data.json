@@ -12,6 +12,14 @@
     "ritual_ZNK24QQmlTypeLoaderLockedData6engineEv": ["address", "address"],
     "ritual_ZNK24QQmlTypeLoaderLockedData23isCurrentJsEngineThreadEv": [
       "bool", "address"
+    ],
+    "ritual_get_24QQmlTypeLoaderLockedData8m_engine": ["address", "address"],
+    "ritual_set_24QQmlTypeLoaderLockedData8m_engine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQmlTypeLoaderLockedData8m_thread": ["address", "address"],
+    "ritual_set_24QQmlTypeLoaderLockedData8m_thread": [
+      "nothing", "address", "address"
     ]
   }
 }

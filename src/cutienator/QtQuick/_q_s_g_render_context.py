@@ -14,12 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from . import QSGRendererInterface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -72,7 +75,9 @@ class QSGRenderContext(QObject):
   'unregisterFontengineForCleanup', 'registerFontengineForCleanup', 'rhi',
   'initialized', 'invalidated', 'releaseCachedResourcesRequested',
   'textureFactoryDestroyed'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QSGRenderContext that Python can read
+  are attributes, 1 in all: 'm_staleGlyphCaches'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -144,9 +149,8 @@ class QSGRenderContext(QObject):
     What exists
     -----------
 
-    No function of Qt's QSGRenderContext::InitParams yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QSGRenderContext::InitParams yet. It can be made from
+    Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -210,9 +214,61 @@ class QSGRenderContext(QObject):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> InitParams:
+      """
+      Gives a new QSGRenderContext::InitParams made by Qt's copy constructor:
+      a C++ QSGRenderContext::InitParams of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QSGRenderContext.InitParams(self)
+
+    def __deepcopy__(self, memo: dict) -> InitParams:
+      """As '__copy__': C++ copies a QSGRenderContext::InitParams whole."""
+      return QSGRenderContext.InitParams(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGRenderContext::InitParams::InitParams()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgrendercontext-initparams.html#InitParams
+      """
+      #  QSGRenderContext::InitParams::InitParams()
+      self._noteCreation(QSGRenderContext.InitParams, lambda: Rituals.call(
+          'ritual_ZN16QSGRenderContext10InitParamsC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QSGRenderContext.InitParams) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGRenderContext::InitParams::InitParams(const
+      QSGRenderContext::InitParams &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgrendercontext-initparams.html#InitParams
+
+      Parameters
+      ----------
+
+      other : QSGRenderContext.InitParams
+        Passed on as a value: Qt reads the C++ QSGRenderContext::InitParams,
+        which stays Python's own.
+      """
+      #  QSGRenderContext::InitParams::InitParams(const
+      #      QSGRenderContext::InitParams &other)
+      self._noteCreation(QSGRenderContext.InitParams, lambda: Rituals.call(
+          'ritual_ZN16QSGRenderContext10InitParamsC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -434,12 +490,34 @@ class QSGRenderContext(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGRenderContext, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_staleGlyphCaches = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_staleGlyphCaches.GET
+  def _getM_staleGlyphCaches(self) -> QList[QSGDistanceFieldGlyphCache]:
+    """
+    Reads Qt's data member 'QList<QSGDistanceFieldGlyphCache *>
+    QSGRenderContext::m_staleGlyphCaches' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSGRenderContext. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QSGDistanceFieldGlyphCache *>
+    #      QSGRenderContext::m_staleGlyphCaches
+    address = self.uglySide.call(
+        'ritual_get_16QSGRenderContext18m_staleGlyphCaches',
+    )
+    from . import QSGDistanceFieldGlyphCache
+    return QList[QSGDistanceFieldGlyphCache]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -611,6 +689,29 @@ class QSGRenderContext(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_staleGlyphCaches.SET
+  def _setM_staleGlyphCaches(
+      self,
+      value: QList[QSGDistanceFieldGlyphCache],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QSGDistanceFieldGlyphCache *>
+    QSGRenderContext::m_staleGlyphCaches'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSGDistanceFieldGlyphCache
+    if isinstance(value, (list, tuple)):
+      value = QList[QSGDistanceFieldGlyphCache](value)
+    if not isinstance(value, QList[QSGDistanceFieldGlyphCache]):
+      raise TypeException(
+          'm_staleGlyphCaches', value, QList[QSGDistanceFieldGlyphCache])
+    #  writes the data member QList<QSGDistanceFieldGlyphCache *>
+    #      QSGRenderContext::m_staleGlyphCaches
+    self.uglySide.call(
+        'ritual_set_16QSGRenderContext18m_staleGlyphCaches',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

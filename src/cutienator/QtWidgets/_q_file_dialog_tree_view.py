@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -51,7 +53,9 @@ class QFileDialogTreeView(QTreeView):
 
   Every function of Qt's QFileDialogTreeView that has a ritual and that
   Python can call so far, 3 names in all: 'setFileDialogPrivate', 'sizeHint',
-  'keyPressEvent'. It can be made from Python, in 1 way; see '__init__'.
+  'keyPressEvent'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QFileDialogTreeView that Python can read are
+  attributes, 1 in all: 'd_ptr'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -92,12 +96,28 @@ class QFileDialogTreeView(QTreeView):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFileDialogTreeView, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[QFileDialogPrivate]:
+    """
+    Reads Qt's data member 'QFileDialogPrivate * QFileDialogTreeView::d_ptr'.
+    """
+    #  reads the data member QFileDialogPrivate * QFileDialogTreeView::d_ptr
+    address = self.uglySide.call('ritual_get_19QFileDialogTreeView5d_ptr')
+    from . import QFileDialogPrivate
+    return QFileDialogPrivate._cuteAt(address)
 
   def sizeHint(self) -> QSize:
     """
@@ -122,6 +142,21 @@ class QFileDialogTreeView(QTreeView):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.SET
+  def _setD_ptr(self, value: QFileDialogPrivate) -> None:
+    """
+    Writes Qt's data member 'QFileDialogPrivate *
+    QFileDialogTreeView::d_ptr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QFileDialogPrivate
+    if not isinstance(value, (QFileDialogPrivate, NoneType)):
+      raise TypeException('d_ptr', value, QFileDialogPrivate, NoneType)
+    #  writes the data member QFileDialogPrivate * QFileDialogTreeView::d_ptr
+    self.uglySide.call(
+        'ritual_set_19QFileDialogTreeView5d_ptr', self._addressOf(value),
+    )
 
   @overload(QFileDialogPrivate)
   @overload(NoneType)

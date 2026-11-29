@@ -61,6 +61,64 @@
     "ritual_ZNK15QMenuBarPrivate7indexOfEP7QAction": [
       "int", "address", "address"
     ],
-    "ritual_take_QMenuBarPrivate": ["bool", "address", "chars", "address"]
+    "ritual_take_QMenuBarPrivate": ["bool", "address", "chars", "address"],
+    "ritual_get_15QMenuBarPrivate10itemsDirty": ["unsigned int", "address"],
+    "ritual_set_15QMenuBarPrivate10itemsDirty": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QMenuBarPrivate16shortcutIndexMap": ["address", "address"],
+    "ritual_set_15QMenuBarPrivate16shortcutIndexMap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QMenuBarPrivate11actionRects": ["address", "address"],
+    "ritual_set_15QMenuBarPrivate11actionRects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QMenuBarPrivate9mouseDown": ["unsigned int", "address"],
+    "ritual_set_15QMenuBarPrivate9mouseDown": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QMenuBarPrivate14closePopupMode": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QMenuBarPrivate14closePopupMode": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QMenuBarPrivate14defaultPopDown": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QMenuBarPrivate14defaultPopDown": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QMenuBarPrivate10popupState": ["unsigned int", "address"],
+    "ritual_set_15QMenuBarPrivate10popupState": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QMenuBarPrivate13keyboardState": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QMenuBarPrivate13keyboardState": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QMenuBarPrivate10altPressed": ["unsigned int", "address"],
+    "ritual_set_15QMenuBarPrivate10altPressed": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QMenuBarPrivate9extension": ["address", "address"],
+    "ritual_set_15QMenuBarPrivate9extension": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QMenuBarPrivate14doChildEffects": ["bool", "address"],
+    "ritual_set_15QMenuBarPrivate14doChildEffects": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QMenuBarPrivate13hiddenActions": ["address", "address"],
+    "ritual_set_15QMenuBarPrivate13hiddenActions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QMenuBarPrivate15platformMenuBar": ["address", "address"],
+    "ritual_set_15QMenuBarPrivate15platformMenuBar": [
+      "nothing", "address", "address"
+    ]
   }
 }

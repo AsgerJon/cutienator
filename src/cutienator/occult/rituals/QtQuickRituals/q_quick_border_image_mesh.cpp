@@ -606,3 +606,75 @@ QSGGeometry *ritual_own_ZN21QQuickBorderImageMesh14updateGeometryEP11QSGGeometry
 
 #endif  // QT_CONFIG(quick_shadereffect)
 #endif  // QT_CONFIG(quick_shadereffect)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_shadereffect)
+#if QT_CONFIG(quick_shadereffect)
+
+//  reads the data member QQuickScaleGrid * QQuickBorderImageMesh::m_border
+extern "C" Q_DECL_EXPORT
+QQuickScaleGrid *ritual_get_21QQuickBorderImageMesh8m_border(
+    QQuickBorderImageMesh *self) {
+  return self->m_border;
+}
+
+//  writes the data member QQuickScaleGrid * QQuickBorderImageMesh::m_border
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickBorderImageMesh8m_border(
+    QQuickBorderImageMesh *self,
+    QQuickScaleGrid *value) {
+  self->m_border = value;
+}
+
+//  reads the data member QSize QQuickBorderImageMesh::m_size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_21QQuickBorderImageMesh6m_size(
+    QQuickBorderImageMesh *self) {
+  return &self->m_size;
+}
+
+//  writes the data member QSize QQuickBorderImageMesh::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickBorderImageMesh6m_size(
+    QQuickBorderImageMesh *self,
+    const QSize *value) {
+  self->m_size = *value;
+}
+
+//  reads the data member TileMode
+//      QQuickBorderImageMesh::m_horizontalTileMode
+extern "C" Q_DECL_EXPORT
+QQuickBorderImageMesh::TileMode ritual_get_21QQuickBorderImageMesh20m_horizontalTileMode(
+    QQuickBorderImageMesh *self) {
+  return self->m_horizontalTileMode;
+}
+
+//  writes the data member TileMode
+//      QQuickBorderImageMesh::m_horizontalTileMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickBorderImageMesh20m_horizontalTileMode(
+    QQuickBorderImageMesh *self,
+    QQuickBorderImageMesh::TileMode value) {
+  self->m_horizontalTileMode = value;
+}
+
+//  reads the data member TileMode QQuickBorderImageMesh::m_verticalTileMode
+extern "C" Q_DECL_EXPORT
+QQuickBorderImageMesh::TileMode ritual_get_21QQuickBorderImageMesh18m_verticalTileMode(
+    QQuickBorderImageMesh *self) {
+  return self->m_verticalTileMode;
+}
+
+//  writes the data member TileMode QQuickBorderImageMesh::m_verticalTileMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickBorderImageMesh18m_verticalTileMode(
+    QQuickBorderImageMesh *self,
+    QQuickBorderImageMesh::TileMode value) {
+  self->m_verticalTileMode = value;
+}
+
+#endif  // QT_CONFIG(quick_shadereffect)
+#endif  // QT_CONFIG(quick_shadereffect)

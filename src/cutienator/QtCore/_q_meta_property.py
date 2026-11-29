@@ -10,7 +10,10 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -54,7 +57,9 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
   'hasNotifySignal', 'notifySignal', 'notifySignalIndex', 'revision', 'read',
   'write', 'reset', 'bindable', 'hasStdCppSet', 'isAlias', 'isValid',
   'enclosingMetaObject', 'registerPropertyType'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  in 3 ways; see '__init__'. The data members of Qt's QMetaProperty that
+  Python can read are attributes, 2 in all: 'mobj', 'menum'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -114,12 +119,41 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMetaProperty, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  mobj = Field()
+  menum = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mobj.GET
+  def _getMobj(self) -> Optional[QMetaObject]:
+    """
+    Reads Qt's data member 'const QMetaObject * QMetaProperty::mobj'.
+    """
+    #  reads the data member const QMetaObject * QMetaProperty::mobj
+    address = self.uglySide.call('ritual_get_13QMetaProperty4mobj')
+    from . import QMetaObject
+    return QMetaObject._cuteAt(address)
+
+  @menum.GET
+  def _getMenum(self) -> QMetaEnum:
+    """
+    Reads Qt's data member 'QMetaEnum QMetaProperty::menum' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QMetaProperty. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaEnum QMetaProperty::menum
+    address = self.uglySide.call('ritual_get_13QMetaProperty5menum')
+    from . import QMetaEnum
+    return QMetaEnum._cuteInside(address, self)
 
   def name(self) -> Optional[str]:
     """
@@ -598,6 +632,35 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @mobj.SET
+  def _setMobj(self, value: QMetaObject) -> None:
+    """
+    Writes Qt's data member 'const QMetaObject * QMetaProperty::mobj'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QMetaObject
+    if not isinstance(value, (QMetaObject, NoneType)):
+      raise TypeException('mobj', value, QMetaObject, NoneType)
+    #  writes the data member const QMetaObject * QMetaProperty::mobj
+    self.uglySide.call(
+        'ritual_set_13QMetaProperty4mobj',
+        self._addressOf(value, 'QMetaObject'),
+    )
+
+  @menum.SET
+  def _setMenum(self, value: QMetaEnum) -> None:
+    """
+    Writes Qt's data member 'QMetaEnum QMetaProperty::menum'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QMetaEnum
+    if not isinstance(value, QMetaEnum):
+      raise TypeException('menum', value, QMetaEnum)
+    #  writes the data member QMetaEnum QMetaProperty::menum
+    self.uglySide.call(
+        'ritual_set_13QMetaProperty5menum', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -605,6 +668,17 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QMetaProperty:
+    """
+    Gives a new QMetaProperty made by Qt's copy constructor: a C++
+    QMetaProperty of its own, which Python owns, holding what this one holds.
+    """
+    return QMetaProperty(self)
+
+  def __deepcopy__(self, memo: dict) -> QMetaProperty:
+    """As '__copy__': C++ copies a QMetaProperty whole."""
+    return QMetaProperty(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -646,6 +720,26 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QMetaProperty, lambda: Rituals.call(
         'ritual_ZN13QMetaPropertyC1EPK11QMetaObjecti',
         self._addressOf(mobj, 'QMetaObject'), index,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMetaProperty) -> None:
+    """
+    Notes what was given, for Qt's 'QMetaProperty::QMetaProperty(const
+    QMetaProperty &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaproperty.html#QMetaProperty
+
+    Parameters
+    ----------
+
+    other : QMetaProperty
+      Passed on as a value: Qt reads the C++ QMetaProperty, which stays
+      Python's own.
+    """
+    #  QMetaProperty::QMetaProperty(const QMetaProperty &other)
+    self._noteCreation(QMetaProperty, lambda: Rituals.call(
+        'ritual_ZN13QMetaPropertyC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

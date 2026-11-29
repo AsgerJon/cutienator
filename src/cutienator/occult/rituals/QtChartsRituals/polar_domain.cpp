@@ -438,3 +438,33 @@ void ritual_own_ZN11PolarDomain7setSizeERK6QSizeF(
     const QSizeF *size) {
   self->PolarDomain::setSize(*size);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPointF PolarDomain::m_center
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_11PolarDomain8m_center(PolarDomain *self) {
+  return &self->m_center;
+}
+
+//  writes the data member QPointF PolarDomain::m_center
+extern "C" Q_DECL_EXPORT
+void ritual_set_11PolarDomain8m_center(
+    PolarDomain *self,
+    const QPointF *value) {
+  self->m_center = *value;
+}
+
+//  reads the data member qreal PolarDomain::m_radius
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11PolarDomain8m_radius(PolarDomain *self) {
+  return self->m_radius;
+}
+
+//  writes the data member qreal PolarDomain::m_radius
+extern "C" Q_DECL_EXPORT
+void ritual_set_11PolarDomain8m_radius(PolarDomain *self, qreal value) {
+  self->m_radius = value;
+}

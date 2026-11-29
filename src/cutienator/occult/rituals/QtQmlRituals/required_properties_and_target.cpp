@@ -55,3 +55,22 @@ void ritual_ZN27RequiredPropertiesAndTargetD1Ev(
     RequiredPropertiesAndTarget *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QObject * RequiredPropertiesAndTarget::target
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_27RequiredPropertiesAndTarget6target(
+    RequiredPropertiesAndTarget *self) {
+  return self->target;
+}
+
+//  writes the data member QObject * RequiredPropertiesAndTarget::target
+extern "C" Q_DECL_EXPORT
+void ritual_set_27RequiredPropertiesAndTarget6target(
+    RequiredPropertiesAndTarget *self,
+    QObject *value) {
+  self->target = value;
+}

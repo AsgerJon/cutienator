@@ -7,6 +7,26 @@
   "sigils": {
     "ritual_ZNK13ScreenMapPass8passTypeEv": ["int", "address"],
     "ritual_ZN13ScreenMapPass13resetForFrameEv": ["nothing", "address"],
-    "ritual_ZN13ScreenMapPassD1Ev": ["nothing", "address"]
+    "ritual_ZN13ScreenMapPassD1Ev": ["nothing", "address"],
+    "ritual_get_13ScreenMapPass16rhiScreenTexture": ["address", "address"],
+    "ritual_set_13ScreenMapPass16rhiScreenTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13ScreenMapPass14shaderFeatures": ["address", "address"],
+    "ritual_set_13ScreenMapPass14shaderFeatures": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13ScreenMapPass19sortedOpaqueObjects": ["address", "address"],
+    "ritual_set_13ScreenMapPass19sortedOpaqueObjects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13ScreenMapPass2ps": ["address", "address"],
+    "ritual_set_13ScreenMapPass2ps": ["nothing", "address", "address"],
+    "ritual_get_13ScreenMapPass10clearColor": ["address", "address"],
+    "ritual_set_13ScreenMapPass10clearColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13ScreenMapPass9wantsMips": ["bool", "address"],
+    "ritual_set_13ScreenMapPass9wantsMips": ["nothing", "address", "bool"]
   }
 }

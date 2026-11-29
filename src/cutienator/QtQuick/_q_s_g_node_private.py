@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,7 +52,9 @@ class QSGNodePrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QSGNodePrivate that has a ritual and that Python can
   call so far, 4 names in all: 'mutabilityGroup',
   'setMutabilityGroupOfSubtree', 'setDescription', 'description'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSGNodePrivate that Python can read are attributes, 2 in all: 'descr',
+  'm_mutabilityGroup'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -202,6 +207,13 @@ class QSGNodePrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGNodePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  descr = Field()
+  m_mutabilityGroup = Field()
 
   #  Virtual Variables
 
@@ -209,9 +221,51 @@ class QSGNodePrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @descr.GET
+  def _getDescr(self) -> str:
+    """
+    Reads Qt's data member 'QString QSGNodePrivate::descr'.
+    """
+    #  reads the data member QString QSGNodePrivate::descr
+    return self.uglySide.call('ritual_get_14QSGNodePrivate5descr')
+
+  @m_mutabilityGroup.GET
+  def _getM_mutabilityGroup(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QSGNodePrivate::m_mutabilityGroup'.
+    """
+    #  reads the data member quint8 QSGNodePrivate::m_mutabilityGroup
+    return self.uglySide.call(
+        'ritual_get_14QSGNodePrivate17m_mutabilityGroup',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @descr.SET
+  def _setDescr(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSGNodePrivate::descr'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('descr', value, str)
+    #  writes the data member QString QSGNodePrivate::descr
+    self.uglySide.call('ritual_set_14QSGNodePrivate5descr', value)
+
+  @m_mutabilityGroup.SET
+  def _setM_mutabilityGroup(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QSGNodePrivate::m_mutabilityGroup'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_mutabilityGroup', value, int)
+    #  writes the data member quint8 QSGNodePrivate::m_mutabilityGroup
+    self.uglySide.call(
+        'ritual_set_14QSGNodePrivate17m_mutabilityGroup', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -220,6 +274,18 @@ class QSGNodePrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSGNodePrivate:
+    """
+    Gives a new QSGNodePrivate made by Qt's copy constructor: a C++
+    QSGNodePrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSGNodePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QSGNodePrivate:
+    """As '__copy__': C++ copies a QSGNodePrivate whole."""
+    return QSGNodePrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -236,6 +302,26 @@ class QSGNodePrivate(CuteMixin, metaclass=MetaCute):
     #  QSGNodePrivate::QSGNodePrivate()
     self._noteCreation(QSGNodePrivate, lambda: Rituals.call(
         'ritual_ZN14QSGNodePrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSGNodePrivate) -> None:
+    """
+    Notes what was given, for Qt's 'QSGNodePrivate::QSGNodePrivate(const
+    QSGNodePrivate &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgnodeprivate.html#QSGNodePrivate
+
+    Parameters
+    ----------
+
+    other : QSGNodePrivate
+      Passed on as a value: Qt reads the C++ QSGNodePrivate, which stays
+      Python's own.
+    """
+    #  QSGNodePrivate::QSGNodePrivate(const QSGNodePrivate &other)
+    self._noteCreation(QSGNodePrivate, lambda: Rituals.call(
+        'ritual_ZN14QSGNodePrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -19,3 +19,65 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QLocaleData10GroupSizesD1Ev(QLocaleData::GroupSizes *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QLocaleData::GroupSizes::GroupSizes()
+extern "C" Q_DECL_EXPORT
+QLocaleData::GroupSizes *ritual_ZN11QLocaleData10GroupSizesC1Ev() {
+  return new QLocaleData::GroupSizes();
+}
+
+//  QLocaleData::GroupSizes::GroupSizes(const QLocaleData::GroupSizes &other)
+extern "C" Q_DECL_EXPORT
+QLocaleData::GroupSizes *ritual_ZN11QLocaleData10GroupSizesC1ERKS0_(
+    const QLocaleData::GroupSizes *other) {
+  return new QLocaleData::GroupSizes(*other);
+}
+
+//  reads the data member int QLocaleData::GroupSizes::first
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QLocaleData10GroupSizes5first(
+    QLocaleData::GroupSizes *self) {
+  return self->first;
+}
+
+//  writes the data member int QLocaleData::GroupSizes::first
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QLocaleData10GroupSizes5first(
+    QLocaleData::GroupSizes *self,
+    int value) {
+  self->first = value;
+}
+
+//  reads the data member int QLocaleData::GroupSizes::higher
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QLocaleData10GroupSizes6higher(
+    QLocaleData::GroupSizes *self) {
+  return self->higher;
+}
+
+//  writes the data member int QLocaleData::GroupSizes::higher
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QLocaleData10GroupSizes6higher(
+    QLocaleData::GroupSizes *self,
+    int value) {
+  self->higher = value;
+}
+
+//  reads the data member int QLocaleData::GroupSizes::least
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QLocaleData10GroupSizes5least(
+    QLocaleData::GroupSizes *self) {
+  return self->least;
+}
+
+//  writes the data member int QLocaleData::GroupSizes::least
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QLocaleData10GroupSizes5least(
+    QLocaleData::GroupSizes *self,
+    int value) {
+  self->least = value;
+}

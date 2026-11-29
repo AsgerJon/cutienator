@@ -14,6 +14,10 @@
     ],
     "ritual_own_ZN10Qt3DRender6Render11StencilMask16updatePropertiesEPKNS_12QRenderStateE": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render11StencilMaskC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender6Render11StencilMaskC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

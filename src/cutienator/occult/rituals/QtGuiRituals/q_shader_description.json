@@ -87,6 +87,8 @@
     ],
     "ritual_drop_QShaderDescription__std_array_uint_3": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_18QShaderDescription1d": ["address", "address"],
+    "ritual_set_18QShaderDescription1d": ["nothing", "address", "address"]
   }
 }

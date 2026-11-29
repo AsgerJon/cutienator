@@ -15,14 +15,19 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
-from ..QtCore import QIODevicePrivate
+from ..QtCore import QIODeviceBase, QIODevicePrivate
+from . import QLocalSocket
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QLocalSocket
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QLocalSocketPrivate(QIODevicePrivate):
@@ -40,7 +45,11 @@ class QLocalSocketPrivate(QIODevicePrivate):
   Python can call so far, 5 names in all: 'q_func',
   '_q_abortConnectionAttempt', 'cancelDelayedConnect', 'describeSocket',
   '_qt_property_socketOptions_offset'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QLocalSocketPrivate that Python can read are attributes, 8
+  in all: 'delayConnect', 'connectTimer', 'connectingName',
+  'connectingSocket', 'connectingOpenMode', 'state', 'serverName',
+  'fullServerName'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -112,6 +121,19 @@ class QLocalSocketPrivate(QIODevicePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLocalSocketPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  delayConnect = Field()
+  connectTimer = Field()
+  connectingName = Field()
+  connectingSocket = Field()
+  connectingOpenMode = Field()
+  state = Field()
+  serverName = Field()
+  fullServerName = Field()
 
   #  Virtual Variables
 
@@ -119,9 +141,208 @@ class QLocalSocketPrivate(QIODevicePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @delayConnect.GET
+  def _getDelayConnect(self) -> Optional[QSocketNotifier]:
+    """
+    Reads Qt's data member 'QSocketNotifier *
+    QLocalSocketPrivate::delayConnect'.
+    """
+    #  reads the data member QSocketNotifier *
+    #      QLocalSocketPrivate::delayConnect
+    address = self.uglySide.call(
+        'ritual_get_19QLocalSocketPrivate12delayConnect',
+    )
+    from ..QtCore import QSocketNotifier
+    return QSocketNotifier._cuteAt(address)
+
+  @connectTimer.GET
+  def _getConnectTimer(self) -> Optional[QTimer]:
+    """
+    Reads Qt's data member 'QTimer * QLocalSocketPrivate::connectTimer'.
+    """
+    #  reads the data member QTimer * QLocalSocketPrivate::connectTimer
+    address = self.uglySide.call(
+        'ritual_get_19QLocalSocketPrivate12connectTimer',
+    )
+    from ..QtCore import QTimer
+    return QTimer._cuteAt(address)
+
+  @connectingName.GET
+  def _getConnectingName(self) -> str:
+    """
+    Reads Qt's data member 'QString QLocalSocketPrivate::connectingName'.
+    """
+    #  reads the data member QString QLocalSocketPrivate::connectingName
+    return self.uglySide.call(
+        'ritual_get_19QLocalSocketPrivate14connectingName',
+    )
+
+  @connectingSocket.GET
+  def _getConnectingSocket(self) -> int:
+    """
+    Reads Qt's data member 'int QLocalSocketPrivate::connectingSocket'.
+    """
+    #  reads the data member int QLocalSocketPrivate::connectingSocket
+    return self.uglySide.call(
+        'ritual_get_19QLocalSocketPrivate16connectingSocket',
+    )
+
+  @connectingOpenMode.GET
+  def _getConnectingOpenMode(self) -> QIODeviceBase.OpenMode:
+    """
+    Reads Qt's data member 'QIODevice::OpenMode
+    QLocalSocketPrivate::connectingOpenMode'.
+    """
+    #  reads the data member QIODevice::OpenMode
+    #      QLocalSocketPrivate::connectingOpenMode
+    return QIODeviceBase.OpenMode(self.uglySide.call(
+        'ritual_get_19QLocalSocketPrivate18connectingOpenMode',
+    ))
+
+  @state.GET
+  def _getState(self) -> QLocalSocket.LocalSocketState:
+    """
+    Reads Qt's data member 'QLocalSocket::LocalSocketState
+    QLocalSocketPrivate::state'.
+    """
+    #  reads the data member QLocalSocket::LocalSocketState
+    #      QLocalSocketPrivate::state
+    return QLocalSocket.LocalSocketState(self.uglySide.call(
+        'ritual_get_19QLocalSocketPrivate5state',
+    ))
+
+  @serverName.GET
+  def _getServerName(self) -> str:
+    """
+    Reads Qt's data member 'QString QLocalSocketPrivate::serverName'.
+    """
+    #  reads the data member QString QLocalSocketPrivate::serverName
+    return self.uglySide.call('ritual_get_19QLocalSocketPrivate10serverName')
+
+  @fullServerName.GET
+  def _getFullServerName(self) -> str:
+    """
+    Reads Qt's data member 'QString QLocalSocketPrivate::fullServerName'.
+    """
+    #  reads the data member QString QLocalSocketPrivate::fullServerName
+    return self.uglySide.call(
+        'ritual_get_19QLocalSocketPrivate14fullServerName',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @delayConnect.SET
+  def _setDelayConnect(self, value: QSocketNotifier) -> None:
+    """
+    Writes Qt's data member 'QSocketNotifier *
+    QLocalSocketPrivate::delayConnect'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QSocketNotifier
+    if not isinstance(value, (QSocketNotifier, NoneType)):
+      raise TypeException('delayConnect', value, QSocketNotifier, NoneType)
+    #  writes the data member QSocketNotifier *
+    #      QLocalSocketPrivate::delayConnect
+    self.uglySide.call(
+        'ritual_set_19QLocalSocketPrivate12delayConnect',
+        self._addressOf(value),
+    )
+
+  @connectTimer.SET
+  def _setConnectTimer(self, value: QTimer) -> None:
+    """
+    Writes Qt's data member 'QTimer * QLocalSocketPrivate::connectTimer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QTimer
+    if not isinstance(value, (QTimer, NoneType)):
+      raise TypeException('connectTimer', value, QTimer, NoneType)
+    #  writes the data member QTimer * QLocalSocketPrivate::connectTimer
+    self.uglySide.call(
+        'ritual_set_19QLocalSocketPrivate12connectTimer',
+        self._addressOf(value),
+    )
+
+  @connectingName.SET
+  def _setConnectingName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QLocalSocketPrivate::connectingName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('connectingName', value, str)
+    #  writes the data member QString QLocalSocketPrivate::connectingName
+    self.uglySide.call(
+        'ritual_set_19QLocalSocketPrivate14connectingName', value,
+    )
+
+  @connectingSocket.SET
+  def _setConnectingSocket(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLocalSocketPrivate::connectingSocket'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('connectingSocket', value, int)
+    #  writes the data member int QLocalSocketPrivate::connectingSocket
+    self.uglySide.call(
+        'ritual_set_19QLocalSocketPrivate16connectingSocket', value,
+    )
+
+  @connectingOpenMode.SET
+  def _setConnectingOpenMode(self, value: QIODeviceBase.OpenMode) -> None:
+    """
+    Writes Qt's data member 'QIODevice::OpenMode
+    QLocalSocketPrivate::connectingOpenMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QIODeviceBase.OpenMode):
+      raise TypeException(
+          'connectingOpenMode', value, QIODeviceBase.OpenMode)
+    #  writes the data member QIODevice::OpenMode
+    #      QLocalSocketPrivate::connectingOpenMode
+    self.uglySide.call(
+        'ritual_set_19QLocalSocketPrivate18connectingOpenMode', value.value,
+    )
+
+  @state.SET
+  def _setState(self, value: QLocalSocket.LocalSocketState) -> None:
+    """
+    Writes Qt's data member 'QLocalSocket::LocalSocketState
+    QLocalSocketPrivate::state'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QLocalSocket.LocalSocketState):
+      raise TypeException('state', value, QLocalSocket.LocalSocketState)
+    #  writes the data member QLocalSocket::LocalSocketState
+    #      QLocalSocketPrivate::state
+    self.uglySide.call('ritual_set_19QLocalSocketPrivate5state', value.value)
+
+  @serverName.SET
+  def _setServerName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QLocalSocketPrivate::serverName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('serverName', value, str)
+    #  writes the data member QString QLocalSocketPrivate::serverName
+    self.uglySide.call('ritual_set_19QLocalSocketPrivate10serverName', value)
+
+  @fullServerName.SET
+  def _setFullServerName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QLocalSocketPrivate::fullServerName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('fullServerName', value, str)
+    #  writes the data member QString QLocalSocketPrivate::fullServerName
+    self.uglySide.call(
+        'ritual_set_19QLocalSocketPrivate14fullServerName', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -190,7 +411,6 @@ class QLocalSocketPrivate(QIODevicePrivate):
     """
     #  QLocalSocket *QLocalSocketPrivate::q_func()
     address = self.uglySide.call('ritual_ZN19QLocalSocketPrivate6q_funcEv')
-    from . import QLocalSocket
     return QLocalSocket._cuteAt(address)
 
   def _q_abortConnectionAttempt(self) -> None:

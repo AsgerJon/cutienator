@@ -51,3 +51,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QSSGRhiCubeRendererD1Ev(QSSGRhiCubeRenderer *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGRhiCubeRenderer::QSSGRhiCubeRenderer()
+extern "C" Q_DECL_EXPORT
+QSSGRhiCubeRenderer *ritual_ZN19QSSGRhiCubeRendererC1Ev() {
+  return new QSSGRhiCubeRenderer();
+}
+
+//  QSSGRhiCubeRenderer::QSSGRhiCubeRenderer(const QSSGRhiCubeRenderer
+//      &other)
+extern "C" Q_DECL_EXPORT
+QSSGRhiCubeRenderer *ritual_ZN19QSSGRhiCubeRendererC1ERKS_(
+    const QSSGRhiCubeRenderer *other) {
+  return new QSSGRhiCubeRenderer(*other);
+}

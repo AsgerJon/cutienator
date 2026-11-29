@@ -246,6 +246,18 @@ class QCanvasLinearGradient(QCanvasGradient):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCanvasLinearGradient:
+    """
+    Gives a new QCanvasLinearGradient made by Qt's copy constructor: a C++
+    QCanvasLinearGradient of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QCanvasLinearGradient(self)
+
+  def __deepcopy__(self, memo: dict) -> QCanvasLinearGradient:
+    """As '__copy__': C++ copies a QCanvasLinearGradient whole."""
+    return QCanvasLinearGradient(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

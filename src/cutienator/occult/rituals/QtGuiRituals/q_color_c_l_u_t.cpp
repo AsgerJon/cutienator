@@ -47,3 +47,83 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN10QColorCLUTD1Ev(QColorCLUT *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QColorCLUT::QColorCLUT()
+extern "C" Q_DECL_EXPORT
+QColorCLUT *ritual_ZN10QColorCLUTC1Ev() {
+  return new QColorCLUT();
+}
+
+//  QColorCLUT::QColorCLUT(const QColorCLUT &other)
+extern "C" Q_DECL_EXPORT
+QColorCLUT *ritual_ZN10QColorCLUTC1ERKS_(const QColorCLUT *other) {
+  return new QColorCLUT(*other);
+}
+
+//  reads the data member uint32_t QColorCLUT::gridPointsX
+extern "C" Q_DECL_EXPORT
+uint32_t ritual_get_10QColorCLUT11gridPointsX(QColorCLUT *self) {
+  return self->gridPointsX;
+}
+
+//  writes the data member uint32_t QColorCLUT::gridPointsX
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QColorCLUT11gridPointsX(QColorCLUT *self, uint32_t value) {
+  self->gridPointsX = value;
+}
+
+//  reads the data member uint32_t QColorCLUT::gridPointsY
+extern "C" Q_DECL_EXPORT
+uint32_t ritual_get_10QColorCLUT11gridPointsY(QColorCLUT *self) {
+  return self->gridPointsY;
+}
+
+//  writes the data member uint32_t QColorCLUT::gridPointsY
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QColorCLUT11gridPointsY(QColorCLUT *self, uint32_t value) {
+  self->gridPointsY = value;
+}
+
+//  reads the data member uint32_t QColorCLUT::gridPointsZ
+extern "C" Q_DECL_EXPORT
+uint32_t ritual_get_10QColorCLUT11gridPointsZ(QColorCLUT *self) {
+  return self->gridPointsZ;
+}
+
+//  writes the data member uint32_t QColorCLUT::gridPointsZ
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QColorCLUT11gridPointsZ(QColorCLUT *self, uint32_t value) {
+  self->gridPointsZ = value;
+}
+
+//  reads the data member uint32_t QColorCLUT::gridPointsW
+extern "C" Q_DECL_EXPORT
+uint32_t ritual_get_10QColorCLUT11gridPointsW(QColorCLUT *self) {
+  return self->gridPointsW;
+}
+
+//  writes the data member uint32_t QColorCLUT::gridPointsW
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QColorCLUT11gridPointsW(QColorCLUT *self, uint32_t value) {
+  self->gridPointsW = value;
+}
+
+//  reads the data member QList<QColorVector> QColorCLUT::table
+extern "C" Q_DECL_EXPORT
+QList<QColorVector> *ritual_get_10QColorCLUT5table(QColorCLUT *self) {
+  return &self->table;
+}
+
+//  writes the data member QList<QColorVector> QColorCLUT::table
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QColorCLUT5table(
+    QColorCLUT *self,
+    const QList<QColorVector> *value) {
+  self->table = *value;
+}

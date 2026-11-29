@@ -209,3 +209,19 @@ void ritual_drop_QCTextLayout__std_pair_float_float(
     std::pair<float, float> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QCTextLayout::QCTextLayout()
+extern "C" Q_DECL_EXPORT
+QCTextLayout *ritual_ZN12QCTextLayoutC1Ev() {
+  return new QCTextLayout();
+}
+
+//  QCTextLayout::QCTextLayout(const QCTextLayout &other)
+extern "C" Q_DECL_EXPORT
+QCTextLayout *ritual_ZN12QCTextLayoutC1ERKS_(const QCTextLayout *other) {
+  return new QCTextLayout(*other);
+}

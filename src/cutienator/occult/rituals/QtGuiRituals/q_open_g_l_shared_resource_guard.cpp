@@ -147,3 +147,44 @@ void ritual_own_ZN26QOpenGLSharedResourceGuard12freeResourceEP14QOpenGLContext(
 
 #endif  // !defined(QT_NO_OPENGL)
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+#if !defined(QT_NO_OPENGL)
+
+//  reads the data member GLuint QOpenGLSharedResourceGuard::m_id
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_26QOpenGLSharedResourceGuard4m_id(
+    QOpenGLSharedResourceGuard *self) {
+  return self->m_id;
+}
+
+//  writes the data member GLuint QOpenGLSharedResourceGuard::m_id
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QOpenGLSharedResourceGuard4m_id(
+    QOpenGLSharedResourceGuard *self,
+    GLuint value) {
+  self->m_id = value;
+}
+
+//  reads the data member FreeResourceFunc QOpenGLSharedResourceGuard::m_func
+extern "C" Q_DECL_EXPORT
+void *ritual_get_26QOpenGLSharedResourceGuard6m_func(
+    QOpenGLSharedResourceGuard *self) {
+  return reinterpret_cast<void *>(self->m_func);
+}
+
+//  writes the data member FreeResourceFunc
+//      QOpenGLSharedResourceGuard::m_func
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QOpenGLSharedResourceGuard6m_func(
+    QOpenGLSharedResourceGuard *self,
+    void *value) {
+  self->m_func = reinterpret_cast<QOpenGLSharedResourceGuard::FreeResourceFunc>(value);
+}
+
+#endif  // !defined(QT_NO_OPENGL)
+#endif  // QT_CONFIG(opengl)

@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
@@ -52,7 +54,8 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
   'depthTexture', 'setDepthTexture', 'fromOpenGLTexture',
   'fromOpenGLRenderBuffer', 'fromRhiRenderTarget', 'fromPaintDevice',
   'detach', 'isEqual', '__eq__', '__ne__'. It can be made from Python, in 2
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QQuickRenderTarget that
+  Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -395,12 +398,30 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickRenderTarget, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QQuickRenderTargetPrivate]:
+    """
+    Reads Qt's data member 'QQuickRenderTargetPrivate *
+    QQuickRenderTarget::d'.
+    """
+    #  reads the data member QQuickRenderTargetPrivate *
+    #      QQuickRenderTarget::d
+    address = self.uglySide.call('ritual_get_18QQuickRenderTarget1d')
+    from . import QQuickRenderTargetPrivate
+    return QQuickRenderTargetPrivate._cuteAt(address)
 
   def isNull(self) -> bool:
     """
@@ -481,6 +502,22 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d.SET
+  def _setD(self, value: QQuickRenderTargetPrivate) -> None:
+    """
+    Writes Qt's data member 'QQuickRenderTargetPrivate *
+    QQuickRenderTarget::d'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QQuickRenderTargetPrivate
+    if not isinstance(value, (QQuickRenderTargetPrivate, NoneType)):
+      raise TypeException('d', value, QQuickRenderTargetPrivate, NoneType)
+    #  writes the data member QQuickRenderTargetPrivate *
+    #      QQuickRenderTarget::d
+    self.uglySide.call(
+        'ritual_set_18QQuickRenderTarget1d', self._addressOf(value),
+    )
+
   @overload(float)
   def setDevicePixelRatio(self, ratio: float) -> None:
     """
@@ -549,6 +586,18 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQuickRenderTarget:
+    """
+    Gives a new QQuickRenderTarget made by Qt's copy constructor: a C++
+    QQuickRenderTarget of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQuickRenderTarget(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickRenderTarget:
+    """As '__copy__': C++ copies a QQuickRenderTarget whole."""
+    return QQuickRenderTarget(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QQuickRenderTarget) -> bool:

@@ -227,3 +227,70 @@ QCPaint *ritual_own_ZNK25QCanvasCustomBrushPrivate11createPaintEP14QCanvasPainte
     QCanvasPainter *painter) {
   return new QCPaint(self->QCanvasCustomBrushPrivate::createPaint(painter));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/QtGui>
+#include <QtGui/6.12.0/QtGui/rhi/qshader.h>
+
+//  reads the data member QShader QCanvasCustomBrushPrivate::fragmentShader
+extern "C" Q_DECL_EXPORT
+QShader *ritual_get_25QCanvasCustomBrushPrivate14fragmentShader(
+    QCanvasCustomBrushPrivate *self) {
+  return &self->fragmentShader;
+}
+
+//  writes the data member QShader QCanvasCustomBrushPrivate::fragmentShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCanvasCustomBrushPrivate14fragmentShader(
+    QCanvasCustomBrushPrivate *self,
+    const QShader *value) {
+  self->fragmentShader = *value;
+}
+
+//  reads the data member QShader QCanvasCustomBrushPrivate::vertexShader
+extern "C" Q_DECL_EXPORT
+QShader *ritual_get_25QCanvasCustomBrushPrivate12vertexShader(
+    QCanvasCustomBrushPrivate *self) {
+  return &self->vertexShader;
+}
+
+//  writes the data member QShader QCanvasCustomBrushPrivate::vertexShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCanvasCustomBrushPrivate12vertexShader(
+    QCanvasCustomBrushPrivate *self,
+    const QShader *value) {
+  self->vertexShader = *value;
+}
+
+//  reads the data member bool QCanvasCustomBrushPrivate::timeRunning
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QCanvasCustomBrushPrivate11timeRunning(
+    QCanvasCustomBrushPrivate *self) {
+  return self->timeRunning;
+}
+
+//  writes the data member bool QCanvasCustomBrushPrivate::timeRunning
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCanvasCustomBrushPrivate11timeRunning(
+    QCanvasCustomBrushPrivate *self,
+    bool value) {
+  self->timeRunning = value;
+}
+
+//  reads the data member float QCanvasCustomBrushPrivate::time
+extern "C" Q_DECL_EXPORT
+float ritual_get_25QCanvasCustomBrushPrivate4time(
+    QCanvasCustomBrushPrivate *self) {
+  return self->time;
+}
+
+//  writes the data member float QCanvasCustomBrushPrivate::time
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCanvasCustomBrushPrivate4time(
+    QCanvasCustomBrushPrivate *self,
+    float value) {
+  self->time = value;
+}

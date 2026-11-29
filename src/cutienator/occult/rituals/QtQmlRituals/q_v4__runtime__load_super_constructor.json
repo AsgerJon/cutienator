@@ -8,6 +8,10 @@
     "ritual_ZN3QV47Runtime20LoadSuperConstructor4callEPNS_15ExecutionEngineERKNS_5ValueE": [
       "unsigned long long", "address", "address"
     ],
-    "ritual_ZN3QV47Runtime20LoadSuperConstructorD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV47Runtime20LoadSuperConstructorD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV47Runtime20LoadSuperConstructorC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime20LoadSuperConstructorC1ERKS1_": [
+      "address", "address"
+    ]
   }
 }

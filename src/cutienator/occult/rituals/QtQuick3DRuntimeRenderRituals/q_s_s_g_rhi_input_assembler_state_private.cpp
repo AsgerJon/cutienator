@@ -31,3 +31,21 @@ void ritual_ZN33QSSGRhiInputAssemblerStatePrivateD1Ev(
     QSSGRhiInputAssemblerStatePrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGRhiInputAssemblerStatePrivate::QSSGRhiInputAssemblerStatePrivate()
+extern "C" Q_DECL_EXPORT
+QSSGRhiInputAssemblerStatePrivate *ritual_ZN33QSSGRhiInputAssemblerStatePrivateC1Ev() {
+  return new QSSGRhiInputAssemblerStatePrivate();
+}
+
+//  QSSGRhiInputAssemblerStatePrivate::QSSGRhiInputAssemblerStatePrivate(cons
+//      t QSSGRhiInputAssemblerStatePrivate &other)
+extern "C" Q_DECL_EXPORT
+QSSGRhiInputAssemblerStatePrivate *ritual_ZN33QSSGRhiInputAssemblerStatePrivateC1ERKS_(
+    const QSSGRhiInputAssemblerStatePrivate *other) {
+  return new QSSGRhiInputAssemblerStatePrivate(*other);
+}

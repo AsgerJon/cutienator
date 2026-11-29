@@ -279,3 +279,71 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST4Type18lastSourceLocationEv(
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::Type::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member UiQualifiedId * QQmlJS::AST::Type::typeId
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::UiQualifiedId *ritual_get_6QQmlJS3AST4Type6typeId(
+    QQmlJS::AST::Type *self) {
+  return self->typeId;
+}
+
+//  writes the data member UiQualifiedId * QQmlJS::AST::Type::typeId
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST4Type6typeId(
+    QQmlJS::AST::Type *self,
+    QQmlJS::AST::UiQualifiedId *value) {
+  self->typeId = value;
+}
+
+//  reads the data member UiQualifiedId * QQmlJS::AST::Type::typeArgument
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::UiQualifiedId *ritual_get_6QQmlJS3AST4Type12typeArgument(
+    QQmlJS::AST::Type *self) {
+  return self->typeArgument;
+}
+
+//  writes the data member UiQualifiedId * QQmlJS::AST::Type::typeArgument
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST4Type12typeArgument(
+    QQmlJS::AST::Type *self,
+    QQmlJS::AST::UiQualifiedId *value) {
+  self->typeArgument = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::Type::lAngleBracketToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST4Type18lAngleBracketToken(
+    QQmlJS::AST::Type *self) {
+  return &self->lAngleBracketToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::Type::lAngleBracketToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST4Type18lAngleBracketToken(
+    QQmlJS::AST::Type *self,
+    const QQmlJS::SourceLocation *value) {
+  self->lAngleBracketToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::Type::rAngleBracketToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST4Type18rAngleBracketToken(
+    QQmlJS::AST::Type *self) {
+  return &self->rAngleBracketToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::Type::rAngleBracketToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST4Type18rAngleBracketToken(
+    QQmlJS::AST::Type *self,
+    const QQmlJS::SourceLocation *value) {
+  self->rAngleBracketToken = *value;
+}

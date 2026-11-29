@@ -27,3 +27,21 @@ void ritual_ZN28ForeignWebEngineHistoryModelD1Ev(
     ForeignWebEngineHistoryModel *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  ForeignWebEngineHistoryModel::ForeignWebEngineHistoryModel()
+extern "C" Q_DECL_EXPORT
+ForeignWebEngineHistoryModel *ritual_ZN28ForeignWebEngineHistoryModelC1Ev() {
+  return new ForeignWebEngineHistoryModel();
+}
+
+//  ForeignWebEngineHistoryModel::ForeignWebEngineHistoryModel(const
+//      ForeignWebEngineHistoryModel &other)
+extern "C" Q_DECL_EXPORT
+ForeignWebEngineHistoryModel *ritual_ZN28ForeignWebEngineHistoryModelC1ERKS_(
+    const ForeignWebEngineHistoryModel *other) {
+  return new ForeignWebEngineHistoryModel(*other);
+}

@@ -108,3 +108,29 @@ void ritual_own_ZN19QQuickTimeLineValue8setValueEd(
     qreal v) {
   self->QQuickTimeLineValue::setValue(v);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickTimeLineValue::QQuickTimeLineValue(const QQuickTimeLineValue
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQuickTimeLineValue *ritual_ZN19QQuickTimeLineValueC1ERKS_(
+    const QQuickTimeLineValue *other) {
+  return new QQuickTimeLineValue(*other);
+}
+
+//  reads the data member qreal QQuickTimeLineValue::_v
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QQuickTimeLineValue2_v(QQuickTimeLineValue *self) {
+  return self->_v;
+}
+
+//  writes the data member qreal QQuickTimeLineValue::_v
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickTimeLineValue2_v(
+    QQuickTimeLineValue *self,
+    qreal value) {
+  self->_v = value;
+}

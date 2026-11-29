@@ -142,3 +142,60 @@ void ritual_ZN35QQuickShapeConicalGradientRhiShader18updateSampledImageERN17QSGM
       newMaterial,
       oldMaterial);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick/QtQuick>
+#include <QtQuick/6.12.0/QtQuick/private/qsgtransform_p.h>
+#include <QtGui/qvectornd.h>
+
+//  reads the data member QSGTransform
+//      QQuickShapeConicalGradientRhiShader::m_fillTransform
+extern "C" Q_DECL_EXPORT
+QSGTransform *ritual_get_35QQuickShapeConicalGradientRhiShader15m_fillTransform(
+    QQuickShapeConicalGradientRhiShader *self) {
+  return &self->m_fillTransform;
+}
+
+//  writes the data member QSGTransform
+//      QQuickShapeConicalGradientRhiShader::m_fillTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QQuickShapeConicalGradientRhiShader15m_fillTransform(
+    QQuickShapeConicalGradientRhiShader *self,
+    const QSGTransform *value) {
+  self->m_fillTransform = *value;
+}
+
+//  reads the data member QVector2D
+//      QQuickShapeConicalGradientRhiShader::m_centerPoint
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_get_35QQuickShapeConicalGradientRhiShader13m_centerPoint(
+    QQuickShapeConicalGradientRhiShader *self) {
+  return &self->m_centerPoint;
+}
+
+//  writes the data member QVector2D
+//      QQuickShapeConicalGradientRhiShader::m_centerPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QQuickShapeConicalGradientRhiShader13m_centerPoint(
+    QQuickShapeConicalGradientRhiShader *self,
+    const QVector2D *value) {
+  self->m_centerPoint = *value;
+}
+
+//  reads the data member float QQuickShapeConicalGradientRhiShader::m_angle
+extern "C" Q_DECL_EXPORT
+float ritual_get_35QQuickShapeConicalGradientRhiShader7m_angle(
+    QQuickShapeConicalGradientRhiShader *self) {
+  return self->m_angle;
+}
+
+//  writes the data member float QQuickShapeConicalGradientRhiShader::m_angle
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QQuickShapeConicalGradientRhiShader7m_angle(
+    QQuickShapeConicalGradientRhiShader *self,
+    float value) {
+  self->m_angle = value;
+}

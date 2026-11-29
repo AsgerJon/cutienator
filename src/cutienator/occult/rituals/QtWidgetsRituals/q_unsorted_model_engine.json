@@ -23,6 +23,7 @@
     ],
     "ritual_own_ZN20QUnsortedModelEngine6filterERK7QStringRK11QModelIndexi": [
       "address", "address", "text", "address", "int"
-    ]
+    ],
+    "ritual_ZN20QUnsortedModelEngineC1ERKS_": ["address", "address"]
   }
 }

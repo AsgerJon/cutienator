@@ -5,6 +5,26 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN15QSpiDeviceEventD1Ev": ["nothing", "address"]
+    "ritual_ZN15QSpiDeviceEventD1Ev": ["nothing", "address"],
+    "ritual_ZN15QSpiDeviceEventC1Ev": ["address"],
+    "ritual_ZN15QSpiDeviceEventC1ERKS_": ["address", "address"],
+    "ritual_get_15QSpiDeviceEvent4type": ["unsigned int", "address"],
+    "ritual_set_15QSpiDeviceEvent4type": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QSpiDeviceEvent2id": ["int", "address"],
+    "ritual_set_15QSpiDeviceEvent2id": ["nothing", "address", "int"],
+    "ritual_get_15QSpiDeviceEvent12hardwareCode": ["int", "address"],
+    "ritual_set_15QSpiDeviceEvent12hardwareCode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QSpiDeviceEvent9modifiers": ["int", "address"],
+    "ritual_set_15QSpiDeviceEvent9modifiers": ["nothing", "address", "int"],
+    "ritual_get_15QSpiDeviceEvent9timestamp": ["int", "address"],
+    "ritual_set_15QSpiDeviceEvent9timestamp": ["nothing", "address", "int"],
+    "ritual_get_15QSpiDeviceEvent4text": ["text", "address"],
+    "ritual_set_15QSpiDeviceEvent4text": ["nothing", "address", "text"],
+    "ritual_get_15QSpiDeviceEvent6isText": ["bool", "address"],
+    "ritual_set_15QSpiDeviceEvent6isText": ["nothing", "address", "bool"]
   }
 }

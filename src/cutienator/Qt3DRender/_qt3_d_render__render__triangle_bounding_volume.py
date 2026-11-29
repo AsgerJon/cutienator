@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..Qt3DCore import Qt3DCore
@@ -53,7 +55,10 @@ class TriangleBoundingVolume(Qt3DRender.RayCasting.QBoundingVolume):
   Every function of Qt's Qt3DRender::Render::TriangleBoundingVolume that has
   a ritual and that Python can call so far, 8 names in all: 'id', 'type',
   'a', 'b', 'c', 'setA', 'setB', 'setC'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's Qt3DRender::Render::TriangleBoundingVolume that Python can
+  read are attributes, 4 in all: 'm_id', 'm_a', 'm_b', 'm_c'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,7 +72,7 @@ class TriangleBoundingVolume(Qt3DRender.RayCasting.QBoundingVolume):
   What has no ritual
   ------------------
 
-  5 of the 14 functions Qt declares: 5 leans on 'Qt3DRender.
+  6 of the 15 functions Qt declares: 6 leans on 'Qt3DRender.
 
   What to expect
   --------------
@@ -111,12 +116,89 @@ class TriangleBoundingVolume(Qt3DRender.RayCasting.QBoundingVolume):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::TriangleBoundingVolume,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_id = Field()
+  m_a = Field()
+  m_b = Field()
+  m_c = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_id.GET
+  def _getM_id(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::TriangleBoundingVolume::m_id' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::TriangleBoundingVolume. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::TriangleBoundingVolume::m_id
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render22TriangleBoundingVolume4m_id',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_a.GET
+  def _getM_a(self) -> QVector3D:
+    """
+    Reads Qt's data member 'Vector3D
+    Qt3DRender::Render::TriangleBoundingVolume::m_a' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::TriangleBoundingVolume. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member Vector3D
+    #      Qt3DRender::Render::TriangleBoundingVolume::m_a
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render22TriangleBoundingVolume3m_a',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_b.GET
+  def _getM_b(self) -> QVector3D:
+    """
+    Reads Qt's data member 'Vector3D
+    Qt3DRender::Render::TriangleBoundingVolume::m_b' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::TriangleBoundingVolume. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member Vector3D
+    #      Qt3DRender::Render::TriangleBoundingVolume::m_b
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render22TriangleBoundingVolume3m_b',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_c.GET
+  def _getM_c(self) -> QVector3D:
+    """
+    Reads Qt's data member 'Vector3D
+    Qt3DRender::Render::TriangleBoundingVolume::m_c' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::TriangleBoundingVolume. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member Vector3D
+    #      Qt3DRender::Render::TriangleBoundingVolume::m_c
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render22TriangleBoundingVolume3m_c',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
 
   def id(self) -> Qt3DCore.QNodeId:
     """
@@ -228,6 +310,73 @@ class TriangleBoundingVolume(Qt3DRender.RayCasting.QBoundingVolume):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_id.SET
+  def _setM_id(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::TriangleBoundingVolume::m_id'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_id', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::TriangleBoundingVolume::m_id
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render22TriangleBoundingVolume4m_id',
+        self._valueOf(value),
+    )
+
+  @m_a.SET
+  def _setM_a(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'Vector3D
+    Qt3DRender::Render::TriangleBoundingVolume::m_a'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_a', value, QVector3D)
+    #  writes the data member Vector3D
+    #      Qt3DRender::Render::TriangleBoundingVolume::m_a
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render22TriangleBoundingVolume3m_a',
+        self._valueOf(value),
+    )
+
+  @m_b.SET
+  def _setM_b(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'Vector3D
+    Qt3DRender::Render::TriangleBoundingVolume::m_b'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_b', value, QVector3D)
+    #  writes the data member Vector3D
+    #      Qt3DRender::Render::TriangleBoundingVolume::m_b
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render22TriangleBoundingVolume3m_b',
+        self._valueOf(value),
+    )
+
+  @m_c.SET
+  def _setM_c(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'Vector3D
+    Qt3DRender::Render::TriangleBoundingVolume::m_c'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_c', value, QVector3D)
+    #  writes the data member Vector3D
+    #      Qt3DRender::Render::TriangleBoundingVolume::m_c
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render22TriangleBoundingVolume3m_c',
+        self._valueOf(value),
+    )
+
   @overload(QVector3D)
   def setA(self, a: QVector3D) -> None:
     """
@@ -329,6 +478,13 @@ class TriangleBoundingVolume(Qt3DRender.RayCasting.QBoundingVolume):
       RayCasting::QRay3D const&, QVector3D const&, QVector3D const&,
       QVector3D const&, QVector3D&, float&)', which Qt's source does not mark
       for use from outside Qt and has no code for that could be taken.
+    - Qt's
+      'Qt3DRender::Render::TriangleBoundingVolume::TriangleBoundingVolume(
+      const Qt3DRender::Render::TriangleBoundingVolume &other)': leans on
+      'Qt3DRender::Render::intersectsSegmentTriangle(Qt3DRender::
+      RayCasting::QRay3D const&, QVector3D const&, QVector3D const&,
+      QVector3D const&, QVector3D&, float&)', which Qt's source does not mark
+      for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.TriangleBoundingVolume.__init__' has no cute "
@@ -342,6 +498,13 @@ class TriangleBoundingVolume(Qt3DRender.RayCasting.QBoundingVolume):
         "'Qt3DRender::Render::TriangleBoundingVolume::TriangleBoundingVolume"
         "(Qt3DCore::QNodeId id, const Vector3D &a, const Vector3D &b, const "
         "Vector3D &c)': leans on "
+        "'Qt3DRender::Render::intersectsSegmentTriangle(Qt3DRender::RayCasti"
+        "ng::QRay3D const&, QVector3D const&, QVector3D const&, QVector3D "
+        "const&, QVector3D&, float&)', which Qt's source does not mark for "
+        "use from outside Qt and has no code for that could be taken. Qt's "
+        "'Qt3DRender::Render::TriangleBoundingVolume::TriangleBoundingVolume"
+        "(const Qt3DRender::Render::TriangleBoundingVolume &other)': leans "
+        "on "
         "'Qt3DRender::Render::intersectsSegmentTriangle(Qt3DRender::RayCasti"
         "ng::QRay3D const&, QVector3D const&, QVector3D const&, QVector3D "
         "const&, QVector3D&, float&)', which Qt's source does not mark for "

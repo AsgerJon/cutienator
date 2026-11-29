@@ -15,6 +15,7 @@
     "ritual_ZN12CachedShader5storeEP20QOpenGLShaderProgramP14QOpenGLContext": [
       "bool", "address", "address", "address"
     ],
-    "ritual_ZN12CachedShaderD1Ev": ["nothing", "address"]
+    "ritual_ZN12CachedShaderD1Ev": ["nothing", "address"],
+    "ritual_ZN12CachedShaderC1ERKS_": ["address", "address"]
   }
 }

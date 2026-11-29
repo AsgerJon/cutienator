@@ -8,6 +8,15 @@
     "ritual_ZN12QToolBarItemC1EP7QWidget": ["address", "address"],
     "ritual_ZNK12QToolBarItem7isEmptyEv": ["bool", "address"],
     "ritual_take_QToolBarItem": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK12QToolBarItem7isEmptyEv": ["bool", "address"]
+    "ritual_own_ZNK12QToolBarItem7isEmptyEv": ["bool", "address"],
+    "ritual_get_12QToolBarItem6action": ["address", "address"],
+    "ritual_set_12QToolBarItem6action": ["nothing", "address", "address"],
+    "ritual_get_12QToolBarItem12customWidget": ["bool", "address"],
+    "ritual_set_12QToolBarItem12customWidget": ["nothing", "address", "bool"],
+    "ritual_list_make_QToolBarItem_ptr": ["address"],
+    "ritual_list_add_QToolBarItem_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QToolBarItem_ptr": ["long long", "address"],
+    "ritual_list_at_QToolBarItem_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QToolBarItem_ptr": ["nothing", "address"]
   }
 }

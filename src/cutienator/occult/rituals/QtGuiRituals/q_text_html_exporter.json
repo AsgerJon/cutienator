@@ -47,6 +47,25 @@
     "ritual_ZN17QTextHtmlExporter15findUrlForImageEPK13QTextDocumentxb": [
       "text", "address", "address", "long long", "bool"
     ],
-    "ritual_ZN17QTextHtmlExporterD1Ev": ["nothing", "address"]
+    "ritual_ZN17QTextHtmlExporterD1Ev": ["nothing", "address"],
+    "ritual_ZN17QTextHtmlExporterC1ERKS_": ["address", "address"],
+    "ritual_get_17QTextHtmlExporter4html": ["text", "address"],
+    "ritual_set_17QTextHtmlExporter4html": ["nothing", "address", "text"],
+    "ritual_get_17QTextHtmlExporter17defaultCharFormat": [
+      "address", "address"
+    ],
+    "ritual_set_17QTextHtmlExporter17defaultCharFormat": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QTextHtmlExporter3doc": ["address", "address"],
+    "ritual_set_17QTextHtmlExporter3doc": ["nothing", "address", "address"],
+    "ritual_get_17QTextHtmlExporter15fragmentMarkers": ["bool", "address"],
+    "ritual_set_17QTextHtmlExporter15fragmentMarkers": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QTextHtmlExporter11closingTags": ["address", "address"],
+    "ritual_set_17QTextHtmlExporter11closingTags": [
+      "nothing", "address", "address"
+    ]
   }
 }

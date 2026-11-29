@@ -12,3 +12,55 @@ extern "C" Q_DECL_EXPORT
 QPlaceManagerEnginePrivate *ritual_ZN26QPlaceManagerEnginePrivateC1Ev() {
   return new QPlaceManagerEnginePrivate();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  reads the data member QString QPlaceManagerEnginePrivate::managerName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_26QPlaceManagerEnginePrivate11managerName(
+    QPlaceManagerEnginePrivate *self) {
+  return new QString(self->managerName);
+}
+
+//  writes the data member QString QPlaceManagerEnginePrivate::managerName
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QPlaceManagerEnginePrivate11managerName(
+    QPlaceManagerEnginePrivate *self,
+    const QString *value) {
+  self->managerName = *value;
+}
+
+//  reads the data member int QPlaceManagerEnginePrivate::managerVersion
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QPlaceManagerEnginePrivate14managerVersion(
+    QPlaceManagerEnginePrivate *self) {
+  return self->managerVersion;
+}
+
+//  writes the data member int QPlaceManagerEnginePrivate::managerVersion
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QPlaceManagerEnginePrivate14managerVersion(
+    QPlaceManagerEnginePrivate *self,
+    int value) {
+  self->managerVersion = value;
+}
+
+//  reads the data member QPlaceManager * QPlaceManagerEnginePrivate::manager
+extern "C" Q_DECL_EXPORT
+QPlaceManager *ritual_get_26QPlaceManagerEnginePrivate7manager(
+    QPlaceManagerEnginePrivate *self) {
+  return self->manager;
+}
+
+//  writes the data member QPlaceManager *
+//      QPlaceManagerEnginePrivate::manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QPlaceManagerEnginePrivate7manager(
+    QPlaceManagerEnginePrivate *self,
+    QPlaceManager *value) {
+  self->manager = value;
+}

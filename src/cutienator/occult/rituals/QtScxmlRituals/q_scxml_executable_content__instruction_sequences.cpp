@@ -43,3 +43,55 @@ void ritual_ZN23QScxmlExecutableContent20InstructionSequencesD1Ev(
     QScxmlExecutableContent::InstructionSequences *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QScxmlExecutableContent::InstructionSequences::InstructionSequences()
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::InstructionSequences *ritual_ZN23QScxmlExecutableContent20InstructionSequencesC1Ev() {
+  return new QScxmlExecutableContent::InstructionSequences();
+}
+
+//  QScxmlExecutableContent::InstructionSequences::InstructionSequences(const
+//      QScxmlExecutableContent::InstructionSequences &other)
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::InstructionSequences *ritual_ZN23QScxmlExecutableContent20InstructionSequencesC1ERKS0_(
+    const QScxmlExecutableContent::InstructionSequences *other) {
+  return new QScxmlExecutableContent::InstructionSequences(*other);
+}
+
+//  reads the data member qint32
+//      QScxmlExecutableContent::InstructionSequences::sequenceCount
+extern "C" Q_DECL_EXPORT
+qint32 ritual_get_23QScxmlExecutableContent20InstructionSequences13sequenceCount(
+    QScxmlExecutableContent::InstructionSequences *self) {
+  return self->sequenceCount;
+}
+
+//  writes the data member qint32
+//      QScxmlExecutableContent::InstructionSequences::sequenceCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QScxmlExecutableContent20InstructionSequences13sequenceCount(
+    QScxmlExecutableContent::InstructionSequences *self,
+    qint32 value) {
+  self->sequenceCount = value;
+}
+
+//  reads the data member qint32
+//      QScxmlExecutableContent::InstructionSequences::entryCount
+extern "C" Q_DECL_EXPORT
+qint32 ritual_get_23QScxmlExecutableContent20InstructionSequences10entryCount(
+    QScxmlExecutableContent::InstructionSequences *self) {
+  return self->entryCount;
+}
+
+//  writes the data member qint32
+//      QScxmlExecutableContent::InstructionSequences::entryCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QScxmlExecutableContent20InstructionSequences10entryCount(
+    QScxmlExecutableContent::InstructionSequences *self,
+    qint32 value) {
+  self->entryCount = value;
+}

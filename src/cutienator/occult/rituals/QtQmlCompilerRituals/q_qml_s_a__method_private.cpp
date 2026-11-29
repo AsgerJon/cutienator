@@ -170,3 +170,44 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN6QQmlSA13MethodPrivateD1Ev(QQmlSA::MethodPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlSA::MethodPrivate::MethodPrivate(const QQmlSA::MethodPrivate &other)
+extern "C" Q_DECL_EXPORT
+QQmlSA::MethodPrivate *ritual_ZN6QQmlSA13MethodPrivateC1ERKS0_(
+    const QQmlSA::MethodPrivate *other) {
+  return new QQmlSA::MethodPrivate(*other);
+}
+
+//  reads the data member QQmlJSMetaMethod QQmlSA::MethodPrivate::m_method
+extern "C" Q_DECL_EXPORT
+QQmlJSMetaMethod *ritual_get_6QQmlSA13MethodPrivate8m_method(
+    QQmlSA::MethodPrivate *self) {
+  return &self->m_method;
+}
+
+//  writes the data member QQmlJSMetaMethod QQmlSA::MethodPrivate::m_method
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlSA13MethodPrivate8m_method(
+    QQmlSA::MethodPrivate *self,
+    const QQmlJSMetaMethod *value) {
+  self->m_method = *value;
+}
+
+//  reads the data member Method * QQmlSA::MethodPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QQmlSA::Method *ritual_get_6QQmlSA13MethodPrivate5q_ptr(
+    QQmlSA::MethodPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member Method * QQmlSA::MethodPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlSA13MethodPrivate5q_ptr(
+    QQmlSA::MethodPrivate *self,
+    QQmlSA::Method *value) {
+  self->q_ptr = value;
+}

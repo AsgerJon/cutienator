@@ -50,3 +50,160 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN23QGeoRouteRequestPrivateD1Ev(QGeoRouteRequestPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtPositioning/qgeocoordinate.h>
+#include <QtPositioning/qgeorectangle.h>
+#include <QtCore/qdatetime.h>
+#include <QtCore/qlist.h>
+
+//  QGeoRouteRequestPrivate::QGeoRouteRequestPrivate()
+extern "C" Q_DECL_EXPORT
+QGeoRouteRequestPrivate *ritual_ZN23QGeoRouteRequestPrivateC1Ev() {
+  return new QGeoRouteRequestPrivate();
+}
+
+//  QGeoRouteRequestPrivate::QGeoRouteRequestPrivate(const
+//      QGeoRouteRequestPrivate &other)
+extern "C" Q_DECL_EXPORT
+QGeoRouteRequestPrivate *ritual_ZN23QGeoRouteRequestPrivateC1ERKS_(
+    const QGeoRouteRequestPrivate *other) {
+  return new QGeoRouteRequestPrivate(*other);
+}
+
+//  reads the data member QList<QGeoCoordinate>
+//      QGeoRouteRequestPrivate::waypoints
+extern "C" Q_DECL_EXPORT
+QList<QGeoCoordinate> *ritual_get_23QGeoRouteRequestPrivate9waypoints(
+    QGeoRouteRequestPrivate *self) {
+  return &self->waypoints;
+}
+
+//  writes the data member QList<QGeoCoordinate>
+//      QGeoRouteRequestPrivate::waypoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QGeoRouteRequestPrivate9waypoints(
+    QGeoRouteRequestPrivate *self,
+    const QList<QGeoCoordinate> *value) {
+  self->waypoints = *value;
+}
+
+//  reads the data member QList<QGeoRectangle>
+//      QGeoRouteRequestPrivate::excludeAreas
+extern "C" Q_DECL_EXPORT
+QList<QGeoRectangle> *ritual_get_23QGeoRouteRequestPrivate12excludeAreas(
+    QGeoRouteRequestPrivate *self) {
+  return &self->excludeAreas;
+}
+
+//  writes the data member QList<QGeoRectangle>
+//      QGeoRouteRequestPrivate::excludeAreas
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QGeoRouteRequestPrivate12excludeAreas(
+    QGeoRouteRequestPrivate *self,
+    const QList<QGeoRectangle> *value) {
+  self->excludeAreas = *value;
+}
+
+//  reads the data member int
+//      QGeoRouteRequestPrivate::numberAlternativeRoutes
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QGeoRouteRequestPrivate23numberAlternativeRoutes(
+    QGeoRouteRequestPrivate *self) {
+  return self->numberAlternativeRoutes;
+}
+
+//  writes the data member int
+//      QGeoRouteRequestPrivate::numberAlternativeRoutes
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QGeoRouteRequestPrivate23numberAlternativeRoutes(
+    QGeoRouteRequestPrivate *self,
+    int value) {
+  self->numberAlternativeRoutes = value;
+}
+
+//  reads the data member QGeoRouteRequest::TravelModes
+//      QGeoRouteRequestPrivate::travelModes
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QGeoRouteRequestPrivate11travelModes(
+    QGeoRouteRequestPrivate *self) {
+  return static_cast<int>(self->travelModes.toInt());
+}
+
+//  writes the data member QGeoRouteRequest::TravelModes
+//      QGeoRouteRequestPrivate::travelModes
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QGeoRouteRequestPrivate11travelModes(
+    QGeoRouteRequestPrivate *self,
+    int value) {
+  self->travelModes = QFlags<QGeoRouteRequest::TravelMode>::fromInt(value);
+}
+
+//  reads the data member QGeoRouteRequest::RouteOptimizations
+//      QGeoRouteRequestPrivate::routeOptimization
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QGeoRouteRequestPrivate17routeOptimization(
+    QGeoRouteRequestPrivate *self) {
+  return static_cast<int>(self->routeOptimization.toInt());
+}
+
+//  writes the data member QGeoRouteRequest::RouteOptimizations
+//      QGeoRouteRequestPrivate::routeOptimization
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QGeoRouteRequestPrivate17routeOptimization(
+    QGeoRouteRequestPrivate *self,
+    int value) {
+  self->routeOptimization = QFlags<QGeoRouteRequest::RouteOptimization>::fromInt(value);
+}
+
+//  reads the data member QGeoRouteRequest::SegmentDetail
+//      QGeoRouteRequestPrivate::segmentDetail
+extern "C" Q_DECL_EXPORT
+QGeoRouteRequest::SegmentDetail ritual_get_23QGeoRouteRequestPrivate13segmentDetail(
+    QGeoRouteRequestPrivate *self) {
+  return self->segmentDetail;
+}
+
+//  writes the data member QGeoRouteRequest::SegmentDetail
+//      QGeoRouteRequestPrivate::segmentDetail
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QGeoRouteRequestPrivate13segmentDetail(
+    QGeoRouteRequestPrivate *self,
+    QGeoRouteRequest::SegmentDetail value) {
+  self->segmentDetail = value;
+}
+
+//  reads the data member QGeoRouteRequest::ManeuverDetail
+//      QGeoRouteRequestPrivate::maneuverDetail
+extern "C" Q_DECL_EXPORT
+QGeoRouteRequest::ManeuverDetail ritual_get_23QGeoRouteRequestPrivate14maneuverDetail(
+    QGeoRouteRequestPrivate *self) {
+  return self->maneuverDetail;
+}
+
+//  writes the data member QGeoRouteRequest::ManeuverDetail
+//      QGeoRouteRequestPrivate::maneuverDetail
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QGeoRouteRequestPrivate14maneuverDetail(
+    QGeoRouteRequestPrivate *self,
+    QGeoRouteRequest::ManeuverDetail value) {
+  self->maneuverDetail = value;
+}
+
+//  reads the data member QDateTime QGeoRouteRequestPrivate::departureTime
+extern "C" Q_DECL_EXPORT
+QDateTime *ritual_get_23QGeoRouteRequestPrivate13departureTime(
+    QGeoRouteRequestPrivate *self) {
+  return &self->departureTime;
+}
+
+//  writes the data member QDateTime QGeoRouteRequestPrivate::departureTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QGeoRouteRequestPrivate13departureTime(
+    QGeoRouteRequestPrivate *self,
+    const QDateTime *value) {
+  self->departureTime = *value;
+}

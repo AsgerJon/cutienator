@@ -22,6 +22,13 @@
     ],
     "ritual_drop_QBackingStoreDefaultCompositor__QBackingStoreDefaultCompositor_PerQuadData": [
       "nothing", "address"
+    ],
+    "ritual_ZN30QBackingStoreDefaultCompositorC1Ev": ["address"],
+    "ritual_get_30QBackingStoreDefaultCompositor5m_rhi": [
+      "address", "address"
+    ],
+    "ritual_set_30QBackingStoreDefaultCompositor5m_rhi": [
+      "nothing", "address", "address"
     ]
   }
 }

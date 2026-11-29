@@ -424,3 +424,102 @@ void ritual_own_ZN26QPlatformAudioEndpointBase9setVolumeEf(
     float volume) {
   self->QPlatformAudioEndpointBase::setVolume(volume);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const QAudioDevice
+//      QPlatformAudioEndpointBase::m_audioDevice
+extern "C" Q_DECL_EXPORT
+QAudioDevice *ritual_get_26QPlatformAudioEndpointBase13m_audioDevice(
+    QPlatformAudioEndpointBase *self) {
+  return new QAudioDevice(self->m_audioDevice);
+}
+
+//  reads the data member const QAudioFormat
+//      QPlatformAudioEndpointBase::m_format
+extern "C" Q_DECL_EXPORT
+QAudioFormat *ritual_get_26QPlatformAudioEndpointBase8m_format(
+    QPlatformAudioEndpointBase *self) {
+  return new QAudioFormat(self->m_format);
+}
+
+//  reads the data member QAudio::State
+//      QPlatformAudioEndpointBase::m_streamState
+extern "C" Q_DECL_EXPORT
+QAudio::State ritual_get_26QPlatformAudioEndpointBase13m_streamState(
+    QPlatformAudioEndpointBase *self) {
+  return self->m_streamState;
+}
+
+//  writes the data member QAudio::State
+//      QPlatformAudioEndpointBase::m_streamState
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QPlatformAudioEndpointBase13m_streamState(
+    QPlatformAudioEndpointBase *self,
+    QAudio::State value) {
+  self->m_streamState = value;
+}
+
+//  reads the data member QAudio::State
+//      QPlatformAudioEndpointBase::m_inferredState
+extern "C" Q_DECL_EXPORT
+QAudio::State ritual_get_26QPlatformAudioEndpointBase15m_inferredState(
+    QPlatformAudioEndpointBase *self) {
+  return self->m_inferredState;
+}
+
+//  writes the data member QAudio::State
+//      QPlatformAudioEndpointBase::m_inferredState
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QPlatformAudioEndpointBase15m_inferredState(
+    QPlatformAudioEndpointBase *self,
+    QAudio::State value) {
+  self->m_inferredState = value;
+}
+
+//  reads the data member QAudio::Error QPlatformAudioEndpointBase::m_error
+extern "C" Q_DECL_EXPORT
+QAudio::Error ritual_get_26QPlatformAudioEndpointBase7m_error(
+    QPlatformAudioEndpointBase *self) {
+  return self->m_error;
+}
+
+//  writes the data member QAudio::Error QPlatformAudioEndpointBase::m_error
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QPlatformAudioEndpointBase7m_error(
+    QPlatformAudioEndpointBase *self,
+    QAudio::Error value) {
+  self->m_error = value;
+}
+
+//  reads the data member bool QPlatformAudioEndpointBase::m_streamIsIdle
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QPlatformAudioEndpointBase14m_streamIsIdle(
+    QPlatformAudioEndpointBase *self) {
+  return self->m_streamIsIdle;
+}
+
+//  writes the data member bool QPlatformAudioEndpointBase::m_streamIsIdle
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QPlatformAudioEndpointBase14m_streamIsIdle(
+    QPlatformAudioEndpointBase *self,
+    bool value) {
+  self->m_streamIsIdle = value;
+}
+
+//  reads the data member float QPlatformAudioEndpointBase::m_volume
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QPlatformAudioEndpointBase8m_volume(
+    QPlatformAudioEndpointBase *self) {
+  return self->m_volume;
+}
+
+//  writes the data member float QPlatformAudioEndpointBase::m_volume
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QPlatformAudioEndpointBase8m_volume(
+    QPlatformAudioEndpointBase *self,
+    float value) {
+  self->m_volume = value;
+}

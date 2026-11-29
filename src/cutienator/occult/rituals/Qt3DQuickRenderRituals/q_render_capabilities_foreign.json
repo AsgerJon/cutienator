@@ -11,6 +11,8 @@
     "ritual_ZN26QRenderCapabilitiesForeign24qt_qmlMarker_uncreatableEv": [
       "nothing", "address"
     ],
-    "ritual_ZN26QRenderCapabilitiesForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN26QRenderCapabilitiesForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN26QRenderCapabilitiesForeignC1Ev": ["address"],
+    "ritual_ZN26QRenderCapabilitiesForeignC1ERKS_": ["address", "address"]
   }
 }

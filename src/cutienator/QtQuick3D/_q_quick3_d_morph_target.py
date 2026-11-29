@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, WAIT
 from ..occult import Rituals
@@ -51,7 +53,10 @@ class QQuick3DMorphTarget(QQuick3DObject):
   Python can call so far, 11 names in all: 'metaObject', 'tr', 'weight',
   'attributes', 'setWeight', 'setAttributes', 'weightChanged',
   'attributesChanged', 'updateSpatialNode', 'markAllDirty', 'numAttribs'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DMorphTarget that Python can read are attributes, 4 in all:
+  'm_dirtyAttributes', 'm_weight', 'm_attributes', 'm_numAttribs'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -176,12 +181,61 @@ class QQuick3DMorphTarget(QQuick3DObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DMorphTarget, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_dirtyAttributes = Field()
+  m_weight = Field()
+  m_attributes = Field()
+  m_numAttribs = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dirtyAttributes.GET
+  def _getM_dirtyAttributes(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuick3DMorphTarget::m_dirtyAttributes'.
+    """
+    #  reads the data member quint32 QQuick3DMorphTarget::m_dirtyAttributes
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DMorphTarget17m_dirtyAttributes',
+    )
+
+  @m_weight.GET
+  def _getM_weight(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DMorphTarget::m_weight'.
+    """
+    #  reads the data member float QQuick3DMorphTarget::m_weight
+    return self.uglySide.call('ritual_get_19QQuick3DMorphTarget8m_weight')
+
+  @m_attributes.GET
+  def _getM_attributes(self) -> MorphTargetAttributes:
+    """
+    Reads Qt's data member 'QQuick3DMorphTarget::MorphTargetAttributes
+    QQuick3DMorphTarget::m_attributes'.
+    """
+    #  reads the data member MorphTargetAttributes
+    #      QQuick3DMorphTarget::m_attributes
+    return QQuick3DMorphTarget.MorphTargetAttributes(self.uglySide.call(
+        'ritual_get_19QQuick3DMorphTarget12m_attributes',
+    ))
+
+  @m_numAttribs.GET
+  def _getM_numAttribs(self) -> int:
+    """
+    Reads Qt's data member 'size_t QQuick3DMorphTarget::m_numAttribs'.
+    """
+    #  reads the data member size_t QQuick3DMorphTarget::m_numAttribs
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DMorphTarget12m_numAttribs',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -235,6 +289,59 @@ class QQuick3DMorphTarget(QQuick3DObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dirtyAttributes.SET
+  def _setM_dirtyAttributes(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuick3DMorphTarget::m_dirtyAttributes'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dirtyAttributes', value, int)
+    #  writes the data member quint32 QQuick3DMorphTarget::m_dirtyAttributes
+    self.uglySide.call(
+        'ritual_set_19QQuick3DMorphTarget17m_dirtyAttributes', value,
+    )
+
+  @m_weight.SET
+  def _setM_weight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DMorphTarget::m_weight'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_weight', value, int, float)
+    #  writes the data member float QQuick3DMorphTarget::m_weight
+    self.uglySide.call('ritual_set_19QQuick3DMorphTarget8m_weight', value)
+
+  @m_attributes.SET
+  def _setM_attributes(self, value: MorphTargetAttributes) -> None:
+    """
+    Writes Qt's data member 'QQuick3DMorphTarget::MorphTargetAttributes
+    QQuick3DMorphTarget::m_attributes'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DMorphTarget.MorphTargetAttributes):
+      raise TypeException(
+          'm_attributes', value, QQuick3DMorphTarget.MorphTargetAttributes)
+    #  writes the data member MorphTargetAttributes
+    #      QQuick3DMorphTarget::m_attributes
+    self.uglySide.call(
+        'ritual_set_19QQuick3DMorphTarget12m_attributes', value.value,
+    )
+
+  @m_numAttribs.SET
+  def _setM_numAttribs(self, value: int) -> None:
+    """
+    Writes Qt's data member 'size_t QQuick3DMorphTarget::m_numAttribs'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_numAttribs', value, int)
+    #  writes the data member size_t QQuick3DMorphTarget::m_numAttribs
+    self.uglySide.call(
+        'ritual_set_19QQuick3DMorphTarget12m_numAttribs', value,
+    )
 
   @overload(float)
   def setWeight(self, castsShadows: float) -> None:

@@ -1,6 +1,5 @@
 """
-QNativeSocketEngine stands in for the class 'QNativeSocketEngine' of Qt,
-which has no cute class yet.
+QNativeSocketEngine binding of the Qt C++
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -13,18 +12,123 @@ which has no cute class yet.
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
-from ..cute import UnsupportedMeta
+from typing import TYPE_CHECKING
+
+from . import QAbstractSocketEngine
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
 
 
-class QNativeSocketEngine(metaclass=UnsupportedMeta):
+class QNativeSocketEngine(QAbstractSocketEngine):
   """
-  Qt's class 'QNativeSocketEngine' of QtNetwork: writing its cute class
-  raised RuntimeError: The compiler refuses the ritual file of
-  'QNativeSocketEngine' as it would be written, for what no code taken from
-  Qt's source is to blame: line 175: expected 'while' in do/while loop; line
-  434: unknown type name 'CuteQNativeSocketEngineCall0'; line 869: expected
-  '}'
+  The cute side of Qt's QNativeSocketEngine: a plain Python object standing
+  in front of one C++ QNativeSocketEngine.
+
+  It is built on the cute 'QAbstractSocketEngine', as Qt's
+  QNativeSocketEngine is built on Qt's QAbstractSocketEngine, and has
+  everything that class has.
+
+  What exists
+  -----------
+
+  No function of Qt's QNativeSocketEngine yet. None can be made from Python:
+  one comes out of a function of another class that gives one back.
+
+  What has no ritual
+  ------------------
+
+  48 of the 48 functions Qt declares: 42 the compiler refuses its ritual as
+  it would be written here; 4 forbidden; 2 not a gap.
+
+  What to expect
+  --------------
+
+  - The C++ QNativeSocketEngine is created at the first use, not by
+    'QNativeSocketEngine(...)'.
+  - A wrong argument is refused in Python, with 'DispatchException', and
+    never reaches C++.
+  - None is taken wherever Qt takes an object by its address, or text as C
+    has it, and is passed on as nothing. Whether Qt can do with nothing there
+    is as in C++.
+  - Python never removes the C++ QNativeSocketEngine.
+  - Qt tells when it has removed the C++ QNativeSocketEngine. Every call on
+    the cute object, and every use of it as an argument, then raises
+    'RuntimeError', and nothing reaches C++.
+  - Each name of Qt's QNativeSocketEngine that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
-  #  The class of Qt this class stands in for.
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Class Variables
+  #  The class of Qt this class stands for.
   __qt_class__ = 'QNativeSocketEngine'
+
+  #  Fallback Variables
+
+  #  Private Variables
+
+  #  Public Variables
+
+  #  Virtual Variables
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QNativeSocketEngine::QNativeSocketEngine(QObject *parent)': the
+    compiler refuses its ritual as it would be written here: expected
+    unqualified-id.
+    """
+    raise NotImplementedError(
+        "'QNativeSocketEngine.__init__' has no cute function yet. Qt's "
+        "'QNativeSocketEngine::QNativeSocketEngine(QObject *parent)': the "
+        "compiler refuses its ritual as it would be written here: expected "
+        "unqualified-id.")
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

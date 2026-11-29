@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObject
@@ -59,7 +61,10 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
   'postJob', 'interleaveIncubation', 'animationStarted', 'animationStopped',
   'anyoneShowing', 'startOrStopAnimationTimer', 'releaseSwapchain',
   'eventFilter'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's
+  QSGThreadedRenderLoop that Python can read are attributes, 5 in all: 'sg',
+  'm_animation_driver', 'm_animation_timer', 'm_lockedForSync', 'm_inPolish';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -124,12 +129,76 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGThreadedRenderLoop, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  sg = Field()
+  m_animation_driver = Field()
+  m_animation_timer = Field()
+  m_lockedForSync = Field()
+  m_inPolish = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sg.GET
+  def _getSg(self) -> Optional[QSGContext]:
+    """
+    Reads Qt's data member 'QSGContext * QSGThreadedRenderLoop::sg'.
+    """
+    #  reads the data member QSGContext * QSGThreadedRenderLoop::sg
+    address = self.uglySide.call('ritual_get_21QSGThreadedRenderLoop2sg')
+    from . import QSGContext
+    return QSGContext._cuteAt(address)
+
+  @m_animation_driver.GET
+  def _getM_animation_driver(self) -> Optional[QAnimationDriver]:
+    """
+    Reads Qt's data member 'QAnimationDriver *
+    QSGThreadedRenderLoop::m_animation_driver'.
+    """
+    #  reads the data member QAnimationDriver *
+    #      QSGThreadedRenderLoop::m_animation_driver
+    address = self.uglySide.call(
+        'ritual_get_21QSGThreadedRenderLoop18m_animation_driver',
+    )
+    from ..QtCore import QAnimationDriver
+    return QAnimationDriver._cuteAt(address)
+
+  @m_animation_timer.GET
+  def _getM_animation_timer(self) -> int:
+    """
+    Reads Qt's data member 'int QSGThreadedRenderLoop::m_animation_timer'.
+    """
+    #  reads the data member int QSGThreadedRenderLoop::m_animation_timer
+    return self.uglySide.call(
+        'ritual_get_21QSGThreadedRenderLoop17m_animation_timer',
+    )
+
+  @m_lockedForSync.GET
+  def _getM_lockedForSync(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGThreadedRenderLoop::m_lockedForSync'.
+    """
+    #  reads the data member bool QSGThreadedRenderLoop::m_lockedForSync
+    return self.uglySide.call(
+        'ritual_get_21QSGThreadedRenderLoop15m_lockedForSync',
+    )
+
+  @m_inPolish.GET
+  def _getM_inPolish(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGThreadedRenderLoop::m_inPolish'.
+    """
+    #  reads the data member bool QSGThreadedRenderLoop::m_inPolish
+    return self.uglySide.call(
+        'ritual_get_21QSGThreadedRenderLoop10m_inPolish',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -268,6 +337,77 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sg.SET
+  def _setSg(self, value: QSGContext) -> None:
+    """
+    Writes Qt's data member 'QSGContext * QSGThreadedRenderLoop::sg'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSGContext
+    if not isinstance(value, (QSGContext, NoneType)):
+      raise TypeException('sg', value, QSGContext, NoneType)
+    #  writes the data member QSGContext * QSGThreadedRenderLoop::sg
+    self.uglySide.call(
+        'ritual_set_21QSGThreadedRenderLoop2sg', self._addressOf(value),
+    )
+
+  @m_animation_driver.SET
+  def _setM_animation_driver(self, value: QAnimationDriver) -> None:
+    """
+    Writes Qt's data member 'QAnimationDriver *
+    QSGThreadedRenderLoop::m_animation_driver'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QAnimationDriver
+    if not isinstance(value, (QAnimationDriver, NoneType)):
+      raise TypeException(
+          'm_animation_driver', value, QAnimationDriver, NoneType)
+    #  writes the data member QAnimationDriver *
+    #      QSGThreadedRenderLoop::m_animation_driver
+    self.uglySide.call(
+        'ritual_set_21QSGThreadedRenderLoop18m_animation_driver',
+        self._addressOf(value),
+    )
+
+  @m_animation_timer.SET
+  def _setM_animation_timer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSGThreadedRenderLoop::m_animation_timer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_animation_timer', value, int)
+    #  writes the data member int QSGThreadedRenderLoop::m_animation_timer
+    self.uglySide.call(
+        'ritual_set_21QSGThreadedRenderLoop17m_animation_timer', value,
+    )
+
+  @m_lockedForSync.SET
+  def _setM_lockedForSync(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSGThreadedRenderLoop::m_lockedForSync'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_lockedForSync', value, bool)
+    #  writes the data member bool QSGThreadedRenderLoop::m_lockedForSync
+    self.uglySide.call(
+        'ritual_set_21QSGThreadedRenderLoop15m_lockedForSync', value,
+    )
+
+  @m_inPolish.SET
+  def _setM_inPolish(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSGThreadedRenderLoop::m_inPolish'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_inPolish', value, bool)
+    #  writes the data member bool QSGThreadedRenderLoop::m_inPolish
+    self.uglySide.call(
+        'ritual_set_21QSGThreadedRenderLoop10m_inPolish', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

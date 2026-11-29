@@ -34,6 +34,22 @@
     "ritual_take_QSvgSymbolLike": ["bool", "address", "chars", "address"],
     "ritual_own_ZNK14QSvgSymbolLike22requiresGroupRenderingEv": [
       "bool", "address"
+    ],
+    "ritual_get_14QSvgSymbolLike6m_rect": ["address", "address"],
+    "ritual_set_14QSvgSymbolLike6m_rect": ["nothing", "address", "address"],
+    "ritual_get_14QSvgSymbolLike9m_viewBox": ["address", "address"],
+    "ritual_set_14QSvgSymbolLike9m_viewBox": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QSvgSymbolLike6m_refP": ["address", "address"],
+    "ritual_set_14QSvgSymbolLike6m_refP": ["nothing", "address", "address"],
+    "ritual_get_14QSvgSymbolLike15m_pAspectRatios": ["int", "address"],
+    "ritual_set_14QSvgSymbolLike15m_pAspectRatios": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QSvgSymbolLike10m_overflow": ["unsigned char", "address"],
+    "ritual_set_14QSvgSymbolLike10m_overflow": [
+      "nothing", "address", "unsigned char"
     ]
   }
 }

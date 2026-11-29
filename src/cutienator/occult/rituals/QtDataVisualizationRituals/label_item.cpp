@@ -110,3 +110,67 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9LabelItem5clearEv(LabelItem *self) {
   self->clear();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QSize LabelItem::m_size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_9LabelItem6m_size(LabelItem *self) {
+  return &self->m_size;
+}
+
+//  writes the data member QSize LabelItem::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_9LabelItem6m_size(LabelItem *self, const QSize *value) {
+  self->m_size = *value;
+}
+
+//  reads the data member GLuint LabelItem::m_textureId
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_9LabelItem11m_textureId(LabelItem *self) {
+  return self->m_textureId;
+}
+
+//  writes the data member GLuint LabelItem::m_textureId
+extern "C" Q_DECL_EXPORT
+void ritual_set_9LabelItem11m_textureId(LabelItem *self, GLuint value) {
+  self->m_textureId = value;
+}
+
+//  QList<LabelItem *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<LabelItem *> *ritual_list_make_LabelItem_ptr() {
+  return new QList<LabelItem *>();
+}
+
+//  void QList<LabelItem *>::append(const LabelItem * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_LabelItem_ptr(
+    QList<LabelItem *> *self,
+    LabelItem *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<LabelItem *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_LabelItem_ptr(const QList<LabelItem *> *self) {
+  return self->size();
+}
+
+//  const LabelItem * &QList<LabelItem *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+LabelItem *ritual_list_at_LabelItem_ptr(
+    const QList<LabelItem *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<LabelItem *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_LabelItem_ptr(QList<LabelItem *> *self) {
+  delete self;
+}

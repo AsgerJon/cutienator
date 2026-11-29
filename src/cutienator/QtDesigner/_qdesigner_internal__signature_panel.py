@@ -17,6 +17,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObject, QStringList
@@ -31,6 +33,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QItemSelection = WAIT['QItemSelection']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class SignaturePanel(QObject):
@@ -50,6 +56,9 @@ class SignaturePanel(QObject):
   'fakeMethods', 'setData', 'count', 'checkSignature', 'slotAdd',
   'slotRemove', 'slotSelectionChanged', 'closeEditor'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's qdesigner_internal::SignaturePanel that Python can
+  read are attributes, 4 in all: 'm_newPrefix', 'm_model', 'm_listView',
+  'm_removeButton'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,12 +111,74 @@ class SignaturePanel(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::SignaturePanel, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_newPrefix = Field()
+  m_model = Field()
+  m_listView = Field()
+  m_removeButton = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_newPrefix.GET
+  def _getM_newPrefix(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    qdesigner_internal::SignaturePanel::m_newPrefix'.
+    """
+    #  reads the data member const QString
+    #      qdesigner_internal::SignaturePanel::m_newPrefix
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal14SignaturePanel11m_newPrefix',
+    )
+
+  @m_model.GET
+  def _getM_model(self) -> Optional[qdesigner_internal.SignatureModel]:
+    """
+    Reads Qt's data member 'qdesigner_internal::SignatureModel *
+    qdesigner_internal::SignaturePanel::m_model'.
+    """
+    #  reads the data member SignatureModel *
+    #      qdesigner_internal::SignaturePanel::m_model
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal14SignaturePanel7m_model',
+    )
+    return qdesigner_internal.SignatureModel._cuteAt(address)
+
+  @m_listView.GET
+  def _getM_listView(self) -> Optional[QListView]:
+    """
+    Reads Qt's data member 'QListView *
+    qdesigner_internal::SignaturePanel::m_listView'.
+    """
+    #  reads the data member QListView *
+    #      qdesigner_internal::SignaturePanel::m_listView
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal14SignaturePanel10m_listView',
+    )
+    from ..QtWidgets import QListView
+    return QListView._cuteAt(address)
+
+  @m_removeButton.GET
+  def _getM_removeButton(self) -> Optional[QToolButton]:
+    """
+    Reads Qt's data member 'QToolButton *
+    qdesigner_internal::SignaturePanel::m_removeButton'.
+    """
+    #  reads the data member QToolButton *
+    #      qdesigner_internal::SignaturePanel::m_removeButton
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal14SignaturePanel14m_removeButton',
+    )
+    from ..QtWidgets import QToolButton
+    return QToolButton._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -177,6 +248,57 @@ class SignaturePanel(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_model.SET
+  def _setM_model(self, value: qdesigner_internal.SignatureModel) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::SignatureModel *
+    qdesigner_internal::SignaturePanel::m_model'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (qdesigner_internal.SignatureModel, NoneType)):
+      raise TypeException(
+          'm_model', value, qdesigner_internal.SignatureModel, NoneType)
+    #  writes the data member SignatureModel *
+    #      qdesigner_internal::SignaturePanel::m_model
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal14SignaturePanel7m_model',
+        self._addressOf(value),
+    )
+
+  @m_listView.SET
+  def _setM_listView(self, value: QListView) -> None:
+    """
+    Writes Qt's data member 'QListView *
+    qdesigner_internal::SignaturePanel::m_listView'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QListView
+    if not isinstance(value, (QListView, NoneType)):
+      raise TypeException('m_listView', value, QListView, NoneType)
+    #  writes the data member QListView *
+    #      qdesigner_internal::SignaturePanel::m_listView
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal14SignaturePanel10m_listView',
+        self._addressOf(value),
+    )
+
+  @m_removeButton.SET
+  def _setM_removeButton(self, value: QToolButton) -> None:
+    """
+    Writes Qt's data member 'QToolButton *
+    qdesigner_internal::SignaturePanel::m_removeButton'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QToolButton
+    if not isinstance(value, (QToolButton, NoneType)):
+      raise TypeException('m_removeButton', value, QToolButton, NoneType)
+    #  writes the data member QToolButton *
+    #      qdesigner_internal::SignaturePanel::m_removeButton
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal14SignaturePanel14m_removeButton',
+        self._addressOf(value),
+    )
 
   @overload(WAIT['qdesigner_internal.SignalSlotDialogData'])
   def setData(self, d: qdesigner_internal.SignalSlotDialogData) -> None:

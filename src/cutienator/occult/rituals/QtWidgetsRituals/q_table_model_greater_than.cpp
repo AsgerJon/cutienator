@@ -29,3 +29,27 @@ void ritual_ZN22QTableModelGreaterThanD1Ev(QTableModelGreaterThan *self) {
 
 #endif  // QT_CONFIG(tablewidget)
 #endif  // QT_CONFIG(tablewidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(tablewidget)
+#if QT_CONFIG(tablewidget)
+
+//  QTableModelGreaterThan::QTableModelGreaterThan()
+extern "C" Q_DECL_EXPORT
+QTableModelGreaterThan *ritual_ZN22QTableModelGreaterThanC1Ev() {
+  return new QTableModelGreaterThan();
+}
+
+//  QTableModelGreaterThan::QTableModelGreaterThan(const
+//      QTableModelGreaterThan &other)
+extern "C" Q_DECL_EXPORT
+QTableModelGreaterThan *ritual_ZN22QTableModelGreaterThanC1ERKS_(
+    const QTableModelGreaterThan *other) {
+  return new QTableModelGreaterThan(*other);
+}
+
+#endif  // QT_CONFIG(tablewidget)
+#endif  // QT_CONFIG(tablewidget)

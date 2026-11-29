@@ -24,3 +24,15 @@ void ritual_ZN21QBluetoothServiceInfo8SequenceD1Ev(
     QBluetoothServiceInfo::Sequence *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QBluetoothServiceInfo::Sequence::Sequence(const
+//      QBluetoothServiceInfo::Sequence &other)
+extern "C" Q_DECL_EXPORT
+QBluetoothServiceInfo::Sequence *ritual_ZN21QBluetoothServiceInfo8SequenceC1ERKS0_(
+    const QBluetoothServiceInfo::Sequence *other) {
+  return new QBluetoothServiceInfo::Sequence(*other);
+}

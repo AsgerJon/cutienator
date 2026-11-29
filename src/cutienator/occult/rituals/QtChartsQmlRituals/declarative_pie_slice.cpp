@@ -86,3 +86,42 @@ void ritual_ZN19DeclarativePieSlice18handleBrushChangedEv(
 }
 
 #endif  // QT_CONFIG(charts_pie_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_pie_chart)
+#include <QtGui/qimage.h>
+
+//  reads the data member QString DeclarativePieSlice::m_brushFilename
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19DeclarativePieSlice15m_brushFilename(
+    DeclarativePieSlice *self) {
+  return new QString(self->m_brushFilename);
+}
+
+//  writes the data member QString DeclarativePieSlice::m_brushFilename
+extern "C" Q_DECL_EXPORT
+void ritual_set_19DeclarativePieSlice15m_brushFilename(
+    DeclarativePieSlice *self,
+    const QString *value) {
+  self->m_brushFilename = *value;
+}
+
+//  reads the data member QImage DeclarativePieSlice::m_brushImage
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_19DeclarativePieSlice12m_brushImage(
+    DeclarativePieSlice *self) {
+  return &self->m_brushImage;
+}
+
+//  writes the data member QImage DeclarativePieSlice::m_brushImage
+extern "C" Q_DECL_EXPORT
+void ritual_set_19DeclarativePieSlice12m_brushImage(
+    DeclarativePieSlice *self,
+    const QImage *value) {
+  self->m_brushImage = *value;
+}
+
+#endif  // QT_CONFIG(charts_pie_chart)

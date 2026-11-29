@@ -13,6 +13,10 @@
     ],
     "ritual_ZN35QSSGRhiGraphicsPipelineStatePrivateD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN35QSSGRhiGraphicsPipelineStatePrivateC1Ev": ["address"],
+    "ritual_ZN35QSSGRhiGraphicsPipelineStatePrivateC1ERKS_": [
+      "address", "address"
     ]
   }
 }

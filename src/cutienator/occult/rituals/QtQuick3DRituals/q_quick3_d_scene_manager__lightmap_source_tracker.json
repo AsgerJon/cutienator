@@ -7,6 +7,22 @@
   "sigils": {
     "ritual_ZN20QQuick3DSceneManager21LightmapSourceTrackerD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN20QQuick3DSceneManager21LightmapSourceTrackerC1Ev": ["address"],
+    "ritual_ZN20QQuick3DSceneManager21LightmapSourceTrackerC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_20QQuick3DSceneManager21LightmapSourceTracker14lightmapSource": [
+      "text", "address"
+    ],
+    "ritual_set_20QQuick3DSceneManager21LightmapSourceTracker14lightmapSource": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QQuick3DSceneManager21LightmapSourceTracker7isDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQuick3DSceneManager21LightmapSourceTracker7isDirty": [
+      "nothing", "address", "bool"
     ]
   }
 }

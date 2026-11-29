@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -60,7 +62,11 @@ class QPlacePrivateDefault(QPlacePrivate):
   'supplier', 'setSupplier', 'name', 'setName', 'placeId', 'setPlaceId',
   'attribution', 'setAttribution', 'visibility', 'setVisibility', 'icon',
   'setIcon', 'detailsFetched', 'setDetailsFetched', 'extendedAttributes'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QPlacePrivateDefault that Python can read are attributes, 11 in all:
+  'm_categories', 'm_location', 'm_ratings', 'm_supplier', 'm_name',
+  'm_placeId', 'm_attribution', 'm_extendedAttributes', 'm_visibility',
+  'm_icon', 'm_detailsFetched'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -119,12 +125,166 @@ class QPlacePrivateDefault(QPlacePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlacePrivateDefault, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_categories = Field()
+  m_location = Field()
+  m_ratings = Field()
+  m_supplier = Field()
+  m_name = Field()
+  m_placeId = Field()
+  m_attribution = Field()
+  m_extendedAttributes = Field()
+  m_visibility = Field()
+  m_icon = Field()
+  m_detailsFetched = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_categories.GET
+  def _getM_categories(self) -> QList[QPlaceCategory]:
+    """
+    Reads Qt's data member 'QList<QPlaceCategory>
+    QPlacePrivateDefault::m_categories' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QPlacePrivateDefault. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QPlaceCategory>
+    #      QPlacePrivateDefault::m_categories
+    address = self.uglySide.call(
+        'ritual_get_20QPlacePrivateDefault12m_categories',
+    )
+    from . import QPlaceCategory
+    return QList[QPlaceCategory]._cuteInside(address, self)
+
+  @m_location.GET
+  def _getM_location(self) -> QGeoLocation:
+    """
+    Reads Qt's data member 'QGeoLocation QPlacePrivateDefault::m_location' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPlacePrivateDefault. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QGeoLocation QPlacePrivateDefault::m_location
+    address = self.uglySide.call(
+        'ritual_get_20QPlacePrivateDefault10m_location',
+    )
+    from ..QtPositioning import QGeoLocation
+    return QGeoLocation._cuteInside(address, self)
+
+  @m_ratings.GET
+  def _getM_ratings(self) -> QPlaceRatings:
+    """
+    Reads Qt's data member 'QPlaceRatings QPlacePrivateDefault::m_ratings' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPlacePrivateDefault. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPlaceRatings QPlacePrivateDefault::m_ratings
+    address = self.uglySide.call(
+        'ritual_get_20QPlacePrivateDefault9m_ratings',
+    )
+    from . import QPlaceRatings
+    return QPlaceRatings._cuteInside(address, self)
+
+  @m_supplier.GET
+  def _getM_supplier(self) -> QPlaceSupplier:
+    """
+    Reads Qt's data member 'QPlaceSupplier QPlacePrivateDefault::m_supplier'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QPlacePrivateDefault. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPlaceSupplier QPlacePrivateDefault::m_supplier
+    address = self.uglySide.call(
+        'ritual_get_20QPlacePrivateDefault10m_supplier',
+    )
+    from . import QPlaceSupplier
+    return QPlaceSupplier._cuteInside(address, self)
+
+  @m_name.GET
+  def _getM_name(self) -> str:
+    """
+    Reads Qt's data member 'QString QPlacePrivateDefault::m_name'.
+    """
+    #  reads the data member QString QPlacePrivateDefault::m_name
+    return self.uglySide.call('ritual_get_20QPlacePrivateDefault6m_name')
+
+  @m_placeId.GET
+  def _getM_placeId(self) -> str:
+    """
+    Reads Qt's data member 'QString QPlacePrivateDefault::m_placeId'.
+    """
+    #  reads the data member QString QPlacePrivateDefault::m_placeId
+    return self.uglySide.call('ritual_get_20QPlacePrivateDefault9m_placeId')
+
+  @m_attribution.GET
+  def _getM_attribution(self) -> str:
+    """
+    Reads Qt's data member 'QString QPlacePrivateDefault::m_attribution'.
+    """
+    #  reads the data member QString QPlacePrivateDefault::m_attribution
+    return self.uglySide.call(
+        'ritual_get_20QPlacePrivateDefault13m_attribution',
+    )
+
+  @m_extendedAttributes.GET
+  def _getM_extendedAttributes(self) -> QMap[str, QPlaceAttribute]:
+    """
+    Reads Qt's data member 'QMap<QString, QPlaceAttribute>
+    QPlacePrivateDefault::m_extendedAttributes' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QPlacePrivateDefault. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMap<QString, QPlaceAttribute>
+    #      QPlacePrivateDefault::m_extendedAttributes
+    address = self.uglySide.call(
+        'ritual_get_20QPlacePrivateDefault20m_extendedAttributes',
+    )
+    from . import QPlaceAttribute
+    return QMap[str, QPlaceAttribute]._cuteInside(address, self)
+
+  @m_visibility.GET
+  def _getM_visibility(self) -> QLocation.Visibility:
+    """
+    Reads Qt's data member 'QLocation::Visibility
+    QPlacePrivateDefault::m_visibility'.
+    """
+    #  reads the data member QLocation::Visibility
+    #      QPlacePrivateDefault::m_visibility
+    return QLocation.Visibility(self.uglySide.call(
+        'ritual_get_20QPlacePrivateDefault12m_visibility',
+    ))
+
+  @m_icon.GET
+  def _getM_icon(self) -> QPlaceIcon:
+    """
+    Reads Qt's data member 'QPlaceIcon QPlacePrivateDefault::m_icon' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPlacePrivateDefault. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPlaceIcon QPlacePrivateDefault::m_icon
+    address = self.uglySide.call('ritual_get_20QPlacePrivateDefault6m_icon')
+    from . import QPlaceIcon
+    return QPlaceIcon._cuteInside(address, self)
+
+  @m_detailsFetched.GET
+  def _getM_detailsFetched(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPlacePrivateDefault::m_detailsFetched'.
+    """
+    #  reads the data member bool QPlacePrivateDefault::m_detailsFetched
+    return self.uglySide.call(
+        'ritual_get_20QPlacePrivateDefault16m_detailsFetched',
+    )
 
   def categories(self) -> QList[QPlaceCategory]:
     """
@@ -342,6 +502,170 @@ class QPlacePrivateDefault(QPlacePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_categories.SET
+  def _setM_categories(self, value: QList[QPlaceCategory]) -> None:
+    """
+    Writes Qt's data member 'QList<QPlaceCategory>
+    QPlacePrivateDefault::m_categories'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QPlaceCategory
+    if isinstance(value, (list, tuple)):
+      value = QList[QPlaceCategory](value)
+    if not isinstance(value, QList[QPlaceCategory]):
+      raise TypeException('m_categories', value, QList[QPlaceCategory])
+    #  writes the data member QList<QPlaceCategory>
+    #      QPlacePrivateDefault::m_categories
+    self.uglySide.call(
+        'ritual_set_20QPlacePrivateDefault12m_categories',
+        self._valueOf(value),
+    )
+
+  @m_location.SET
+  def _setM_location(self, value: QGeoLocation) -> None:
+    """
+    Writes Qt's data member 'QGeoLocation QPlacePrivateDefault::m_location'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QGeoLocation
+    if not isinstance(value, QGeoLocation):
+      raise TypeException('m_location', value, QGeoLocation)
+    #  writes the data member QGeoLocation QPlacePrivateDefault::m_location
+    self.uglySide.call(
+        'ritual_set_20QPlacePrivateDefault10m_location',
+        self._valueOf(value),
+    )
+
+  @m_ratings.SET
+  def _setM_ratings(self, value: QPlaceRatings) -> None:
+    """
+    Writes Qt's data member 'QPlaceRatings QPlacePrivateDefault::m_ratings'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPlaceRatings
+    if not isinstance(value, QPlaceRatings):
+      raise TypeException('m_ratings', value, QPlaceRatings)
+    #  writes the data member QPlaceRatings QPlacePrivateDefault::m_ratings
+    self.uglySide.call(
+        'ritual_set_20QPlacePrivateDefault9m_ratings', self._valueOf(value),
+    )
+
+  @m_supplier.SET
+  def _setM_supplier(self, value: QPlaceSupplier) -> None:
+    """
+    Writes Qt's data member 'QPlaceSupplier
+    QPlacePrivateDefault::m_supplier'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QPlaceSupplier
+    if not isinstance(value, QPlaceSupplier):
+      raise TypeException('m_supplier', value, QPlaceSupplier)
+    #  writes the data member QPlaceSupplier QPlacePrivateDefault::m_supplier
+    self.uglySide.call(
+        'ritual_set_20QPlacePrivateDefault10m_supplier',
+        self._valueOf(value),
+    )
+
+  @m_name.SET
+  def _setM_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QPlacePrivateDefault::m_name'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_name', value, str)
+    #  writes the data member QString QPlacePrivateDefault::m_name
+    self.uglySide.call('ritual_set_20QPlacePrivateDefault6m_name', value)
+
+  @m_placeId.SET
+  def _setM_placeId(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QPlacePrivateDefault::m_placeId'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_placeId', value, str)
+    #  writes the data member QString QPlacePrivateDefault::m_placeId
+    self.uglySide.call('ritual_set_20QPlacePrivateDefault9m_placeId', value)
+
+  @m_attribution.SET
+  def _setM_attribution(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QPlacePrivateDefault::m_attribution'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attribution', value, str)
+    #  writes the data member QString QPlacePrivateDefault::m_attribution
+    self.uglySide.call(
+        'ritual_set_20QPlacePrivateDefault13m_attribution', value,
+    )
+
+  @m_extendedAttributes.SET
+  def _setM_extendedAttributes(
+      self,
+      value: QMap[str, QPlaceAttribute],
+  ) -> None:
+    """
+    Writes Qt's data member 'QMap<QString, QPlaceAttribute>
+    QPlacePrivateDefault::m_extendedAttributes'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QPlaceAttribute
+    if isinstance(value, (list, tuple)):
+      value = QMap[str, QPlaceAttribute](value)
+    if not isinstance(value, QMap[str, QPlaceAttribute]):
+      raise TypeException(
+          'm_extendedAttributes', value, QMap[str, QPlaceAttribute])
+    #  writes the data member QMap<QString, QPlaceAttribute>
+    #      QPlacePrivateDefault::m_extendedAttributes
+    self.uglySide.call(
+        'ritual_set_20QPlacePrivateDefault20m_extendedAttributes',
+        self._valueOf(value),
+    )
+
+  @m_visibility.SET
+  def _setM_visibility(self, value: QLocation.Visibility) -> None:
+    """
+    Writes Qt's data member 'QLocation::Visibility
+    QPlacePrivateDefault::m_visibility'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QLocation.Visibility):
+      raise TypeException('m_visibility', value, QLocation.Visibility)
+    #  writes the data member QLocation::Visibility
+    #      QPlacePrivateDefault::m_visibility
+    self.uglySide.call(
+        'ritual_set_20QPlacePrivateDefault12m_visibility', value.value,
+    )
+
+  @m_icon.SET
+  def _setM_icon(self, value: QPlaceIcon) -> None:
+    """
+    Writes Qt's data member 'QPlaceIcon QPlacePrivateDefault::m_icon'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPlaceIcon
+    if not isinstance(value, QPlaceIcon):
+      raise TypeException('m_icon', value, QPlaceIcon)
+    #  writes the data member QPlaceIcon QPlacePrivateDefault::m_icon
+    self.uglySide.call(
+        'ritual_set_20QPlacePrivateDefault6m_icon', self._valueOf(value),
+    )
+
+  @m_detailsFetched.SET
+  def _setM_detailsFetched(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPlacePrivateDefault::m_detailsFetched'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_detailsFetched', value, bool)
+    #  writes the data member bool QPlacePrivateDefault::m_detailsFetched
+    self.uglySide.call(
+        'ritual_set_20QPlacePrivateDefault16m_detailsFetched', value,
+    )
 
   @overload(QList[QPlaceCategory])
   def setCategories(self, categories: QList[QPlaceCategory]) -> None:
@@ -576,6 +900,18 @@ class QPlacePrivateDefault(QPlacePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPlacePrivateDefault:
+    """
+    Gives a new QPlacePrivateDefault made by Qt's copy constructor: a C++
+    QPlacePrivateDefault of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QPlacePrivateDefault(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlacePrivateDefault:
+    """As '__copy__': C++ copies a QPlacePrivateDefault whole."""
+    return QPlacePrivateDefault(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

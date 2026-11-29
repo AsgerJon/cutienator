@@ -7,6 +7,22 @@
   "sigils": {
     "ritual_ZNK11QCRhiCanvas6isNullEv": ["bool", "address"],
     "ritual_ZN11QCRhiCanvas7destroyEv": ["nothing", "address"],
-    "ritual_ZN11QCRhiCanvasD1Ev": ["nothing", "address"]
+    "ritual_ZN11QCRhiCanvasD1Ev": ["nothing", "address"],
+    "ritual_ZN11QCRhiCanvasC1Ev": ["address"],
+    "ritual_ZN11QCRhiCanvasC1ERKS_": ["address", "address"],
+    "ritual_get_11QCRhiCanvas3tex": ["address", "address"],
+    "ritual_set_11QCRhiCanvas3tex": ["nothing", "address", "address"],
+    "ritual_get_11QCRhiCanvas15msaaColorBuffer": ["address", "address"],
+    "ritual_set_11QCRhiCanvas15msaaColorBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QCRhiCanvas2ds": ["address", "address"],
+    "ritual_set_11QCRhiCanvas2ds": ["nothing", "address", "address"],
+    "ritual_get_11QCRhiCanvas2rt": ["address", "address"],
+    "ritual_set_11QCRhiCanvas2rt": ["nothing", "address", "address"],
+    "ritual_get_11QCRhiCanvas2rp": ["address", "address"],
+    "ritual_set_11QCRhiCanvas2rp": ["nothing", "address", "address"],
+    "ritual_get_11QCRhiCanvas5flags": ["int", "address"],
+    "ritual_set_11QCRhiCanvas5flags": ["nothing", "address", "int"]
   }
 }

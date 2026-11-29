@@ -72,3 +72,62 @@ void ritual_list_drop_QSSGRenderableObjectHandle(
     QList<QSSGRenderableObjectHandle> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGRenderableObjectHandle::QSSGRenderableObjectHandle(const
+//      QSSGRenderableObjectHandle &other)
+extern "C" Q_DECL_EXPORT
+QSSGRenderableObjectHandle *ritual_ZN26QSSGRenderableObjectHandleC1ERKS_(
+    const QSSGRenderableObjectHandle *other) {
+  return new QSSGRenderableObjectHandle(*other);
+}
+
+//  reads the data member QSSGRenderableObject *
+//      QSSGRenderableObjectHandle::obj
+extern "C" Q_DECL_EXPORT
+QSSGRenderableObject *ritual_get_26QSSGRenderableObjectHandle3obj(
+    QSSGRenderableObjectHandle *self) {
+  return self->obj;
+}
+
+//  writes the data member QSSGRenderableObject *
+//      QSSGRenderableObjectHandle::obj
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSSGRenderableObjectHandle3obj(
+    QSSGRenderableObjectHandle *self,
+    QSSGRenderableObject *value) {
+  self->obj = value;
+}
+
+//  reads the data member float QSSGRenderableObjectHandle::cameraDistanceSq
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QSSGRenderableObjectHandle16cameraDistanceSq(
+    QSSGRenderableObjectHandle *self) {
+  return self->cameraDistanceSq;
+}
+
+//  writes the data member float QSSGRenderableObjectHandle::cameraDistanceSq
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSSGRenderableObjectHandle16cameraDistanceSq(
+    QSSGRenderableObjectHandle *self,
+    float value) {
+  self->cameraDistanceSq = value;
+}
+
+//  reads the data member QSSGRenderNodeTag QSSGRenderableObjectHandle::tag
+extern "C" Q_DECL_EXPORT
+QSSGRenderFlag *ritual_get_26QSSGRenderableObjectHandle3tag(
+    QSSGRenderableObjectHandle *self) {
+  return &self->tag;
+}
+
+//  writes the data member QSSGRenderNodeTag QSSGRenderableObjectHandle::tag
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSSGRenderableObjectHandle3tag(
+    QSSGRenderableObjectHandle *self,
+    const QSSGRenderFlag *value) {
+  self->tag = *value;
+}

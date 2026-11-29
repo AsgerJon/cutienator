@@ -7,6 +7,46 @@
   "sigils": {
     "ritual_ZN27QSortFilterProxyModelHelper7MappingD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN27QSortFilterProxyModelHelper7MappingC1Ev": ["address"],
+    "ritual_ZN27QSortFilterProxyModelHelper7MappingC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_27QSortFilterProxyModelHelper7Mapping11source_rows": [
+      "address", "address"
+    ],
+    "ritual_set_27QSortFilterProxyModelHelper7Mapping11source_rows": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QSortFilterProxyModelHelper7Mapping14source_columns": [
+      "address", "address"
+    ],
+    "ritual_set_27QSortFilterProxyModelHelper7Mapping14source_columns": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QSortFilterProxyModelHelper7Mapping10proxy_rows": [
+      "address", "address"
+    ],
+    "ritual_set_27QSortFilterProxyModelHelper7Mapping10proxy_rows": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QSortFilterProxyModelHelper7Mapping13proxy_columns": [
+      "address", "address"
+    ],
+    "ritual_set_27QSortFilterProxyModelHelper7Mapping13proxy_columns": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QSortFilterProxyModelHelper7Mapping15mapped_children": [
+      "address", "address"
+    ],
+    "ritual_set_27QSortFilterProxyModelHelper7Mapping15mapped_children": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QSortFilterProxyModelHelper7Mapping13source_parent": [
+      "address", "address"
+    ],
+    "ritual_set_27QSortFilterProxyModelHelper7Mapping13source_parent": [
+      "nothing", "address", "address"
     ]
   }
 }

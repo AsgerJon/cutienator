@@ -40,6 +40,19 @@
     ],
     "ritual_ZN10Qt3DRender19QRenderCaptureReplyC1EP7QObject": [
       "address", "address"
+    ],
+    "ritual_list_make_Qt3DRender__QRenderCaptureReply_ptr": ["address"],
+    "ritual_list_add_Qt3DRender__QRenderCaptureReply_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Qt3DRender__QRenderCaptureReply_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_Qt3DRender__QRenderCaptureReply_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DRender__QRenderCaptureReply_ptr": [
+      "nothing", "address"
     ]
   }
 }

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class DomPalette(CuteMixin, metaclass=MetaCute):
   'setElementInactive', 'hasElementInactive', 'clearElementInactive',
   'elementDisabled', 'takeElementDisabled', 'setElementDisabled',
   'hasElementDisabled', 'clearElementDisabled'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's DomPalette that Python
+  can read are attributes, 4 in all: 'm_children', 'm_active', 'm_inactive',
+  'm_disabled'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,12 +98,59 @@ class DomPalette(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomPalette, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_children = Field()
+  m_active = Field()
+  m_inactive = Field()
+  m_disabled = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.GET
+  def _getM_children(self) -> int:
+    """
+    Reads Qt's data member 'uint DomPalette::m_children'.
+    """
+    #  reads the data member uint DomPalette::m_children
+    return self.uglySide.call('ritual_get_10DomPalette10m_children')
+
+  @m_active.GET
+  def _getM_active(self) -> Optional[DomColorGroup]:
+    """
+    Reads Qt's data member 'DomColorGroup * DomPalette::m_active'.
+    """
+    #  reads the data member DomColorGroup * DomPalette::m_active
+    address = self.uglySide.call('ritual_get_10DomPalette8m_active')
+    from . import DomColorGroup
+    return DomColorGroup._cuteAt(address)
+
+  @m_inactive.GET
+  def _getM_inactive(self) -> Optional[DomColorGroup]:
+    """
+    Reads Qt's data member 'DomColorGroup * DomPalette::m_inactive'.
+    """
+    #  reads the data member DomColorGroup * DomPalette::m_inactive
+    address = self.uglySide.call('ritual_get_10DomPalette10m_inactive')
+    from . import DomColorGroup
+    return DomColorGroup._cuteAt(address)
+
+  @m_disabled.GET
+  def _getM_disabled(self) -> Optional[DomColorGroup]:
+    """
+    Reads Qt's data member 'DomColorGroup * DomPalette::m_disabled'.
+    """
+    #  reads the data member DomColorGroup * DomPalette::m_disabled
+    address = self.uglySide.call('ritual_get_10DomPalette10m_disabled')
+    from . import DomColorGroup
+    return DomColorGroup._cuteAt(address)
 
   def elementActive(self) -> Optional[DomColorGroup]:
     """
@@ -185,6 +236,59 @@ class DomPalette(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.SET
+  def _setM_children(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint DomPalette::m_children'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_children', value, int)
+    #  writes the data member uint DomPalette::m_children
+    self.uglySide.call('ritual_set_10DomPalette10m_children', value)
+
+  @m_active.SET
+  def _setM_active(self, value: DomColorGroup) -> None:
+    """
+    Writes Qt's data member 'DomColorGroup * DomPalette::m_active'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomColorGroup
+    if not isinstance(value, (DomColorGroup, NoneType)):
+      raise TypeException('m_active', value, DomColorGroup, NoneType)
+    #  writes the data member DomColorGroup * DomPalette::m_active
+    self.uglySide.call(
+        'ritual_set_10DomPalette8m_active', self._addressOf(value),
+    )
+
+  @m_inactive.SET
+  def _setM_inactive(self, value: DomColorGroup) -> None:
+    """
+    Writes Qt's data member 'DomColorGroup * DomPalette::m_inactive'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomColorGroup
+    if not isinstance(value, (DomColorGroup, NoneType)):
+      raise TypeException('m_inactive', value, DomColorGroup, NoneType)
+    #  writes the data member DomColorGroup * DomPalette::m_inactive
+    self.uglySide.call(
+        'ritual_set_10DomPalette10m_inactive', self._addressOf(value),
+    )
+
+  @m_disabled.SET
+  def _setM_disabled(self, value: DomColorGroup) -> None:
+    """
+    Writes Qt's data member 'DomColorGroup * DomPalette::m_disabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomColorGroup
+    if not isinstance(value, (DomColorGroup, NoneType)):
+      raise TypeException('m_disabled', value, DomColorGroup, NoneType)
+    #  writes the data member DomColorGroup * DomPalette::m_disabled
+    self.uglySide.call(
+        'ritual_set_10DomPalette10m_disabled', self._addressOf(value),
+    )
 
   @overload(DomColorGroup)
   @overload(NoneType)

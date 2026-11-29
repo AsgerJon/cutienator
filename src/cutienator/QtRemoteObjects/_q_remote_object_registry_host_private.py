@@ -15,6 +15,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..QtCore import QHash
 from . import QRemoteObjectHostBasePrivate
 
@@ -22,6 +25,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from . import QRemoteObjectRegistryHost, QRemoteObjectSourceLocationInfo
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QRemoteObjectRegistryHostPrivate(QRemoteObjectHostBasePrivate):
@@ -39,7 +46,9 @@ class QRemoteObjectRegistryHostPrivate(QRemoteObjectHostBasePrivate):
   Every function of Qt's QRemoteObjectRegistryHostPrivate that has a ritual
   and that Python can call so far, 2 names in all: 'remoteObjectAddresses',
   'q_func'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's
+  QRemoteObjectRegistryHostPrivate that Python can read are attributes, 1 in
+  all: 'registrySource'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,12 +106,32 @@ class QRemoteObjectRegistryHostPrivate(QRemoteObjectHostBasePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRemoteObjectRegistryHostPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  registrySource = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @registrySource.GET
+  def _getRegistrySource(self) -> Optional[QRegistrySource]:
+    """
+    Reads Qt's data member 'QRegistrySource *
+    QRemoteObjectRegistryHostPrivate::registrySource'.
+    """
+    #  reads the data member QRegistrySource *
+    #      QRemoteObjectRegistryHostPrivate::registrySource
+    address = self.uglySide.call(
+        'ritual_get_32QRemoteObjectRegistryHostPrivate14registrySource',
+    )
+    from . import QRegistrySource
+    return QRegistrySource._cuteAt(address)
 
   def remoteObjectAddresses(
       self,
@@ -132,6 +161,23 @@ class QRemoteObjectRegistryHostPrivate(QRemoteObjectHostBasePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @registrySource.SET
+  def _setRegistrySource(self, value: QRegistrySource) -> None:
+    """
+    Writes Qt's data member 'QRegistrySource *
+    QRemoteObjectRegistryHostPrivate::registrySource'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QRegistrySource
+    if not isinstance(value, (QRegistrySource, NoneType)):
+      raise TypeException('registrySource', value, QRegistrySource, NoneType)
+    #  writes the data member QRegistrySource *
+    #      QRemoteObjectRegistryHostPrivate::registrySource
+    self.uglySide.call(
+        'ritual_set_32QRemoteObjectRegistryHostPrivate14registrySource',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

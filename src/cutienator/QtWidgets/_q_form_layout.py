@@ -9,8 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -154,8 +157,10 @@ class QFormLayout(QLayout):
     What exists
     -----------
 
-    No function of Qt's QFormLayout::TakeRowResult yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QFormLayout::TakeRowResult yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QFormLayout::TakeRowResult that Python can read are attributes, 2 in all:
+    'labelItem', 'fieldItem'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -200,6 +205,14 @@ class QFormLayout(QLayout):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QFormLayout::TakeRowResult, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    labelItem = Field()
+    fieldItem = Field()
 
     #  Virtual Variables
 
@@ -207,9 +220,71 @@ class QFormLayout(QLayout):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @labelItem.GET
+    def _getLabelItem(self) -> Optional[QLayoutItem]:
+      """
+      Reads Qt's data member 'QLayoutItem *
+      QFormLayout::TakeRowResult::labelItem'.
+      """
+      #  reads the data member QLayoutItem *
+      #      QFormLayout::TakeRowResult::labelItem
+      address = self.uglySide.call(
+          'ritual_get_11QFormLayout13TakeRowResult9labelItem',
+      )
+      from . import QLayoutItem
+      return QLayoutItem._cuteAt(address)
+
+    @fieldItem.GET
+    def _getFieldItem(self) -> Optional[QLayoutItem]:
+      """
+      Reads Qt's data member 'QLayoutItem *
+      QFormLayout::TakeRowResult::fieldItem'.
+      """
+      #  reads the data member QLayoutItem *
+      #      QFormLayout::TakeRowResult::fieldItem
+      address = self.uglySide.call(
+          'ritual_get_11QFormLayout13TakeRowResult9fieldItem',
+      )
+      from . import QLayoutItem
+      return QLayoutItem._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @labelItem.SET
+    def _setLabelItem(self, value: QLayoutItem) -> None:
+      """
+      Writes Qt's data member 'QLayoutItem *
+      QFormLayout::TakeRowResult::labelItem'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QLayoutItem
+      if not isinstance(value, (QLayoutItem, NoneType)):
+        raise TypeException('labelItem', value, QLayoutItem, NoneType)
+      #  writes the data member QLayoutItem *
+      #      QFormLayout::TakeRowResult::labelItem
+      self.uglySide.call(
+          'ritual_set_11QFormLayout13TakeRowResult9labelItem',
+          self._addressOf(value, 'QLayoutItem'),
+      )
+
+    @fieldItem.SET
+    def _setFieldItem(self, value: QLayoutItem) -> None:
+      """
+      Writes Qt's data member 'QLayoutItem *
+      QFormLayout::TakeRowResult::fieldItem'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QLayoutItem
+      if not isinstance(value, (QLayoutItem, NoneType)):
+        raise TypeException('fieldItem', value, QLayoutItem, NoneType)
+      #  writes the data member QLayoutItem *
+      #      QFormLayout::TakeRowResult::fieldItem
+      self.uglySide.call(
+          'ritual_set_11QFormLayout13TakeRowResult9fieldItem',
+          self._addressOf(value, 'QLayoutItem'),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -219,9 +294,60 @@ class QFormLayout(QLayout):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> TakeRowResult:
+      """
+      Gives a new QFormLayout::TakeRowResult made by Qt's copy constructor: a
+      C++ QFormLayout::TakeRowResult of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QFormLayout.TakeRowResult(self)
+
+    def __deepcopy__(self, memo: dict) -> TakeRowResult:
+      """As '__copy__': C++ copies a QFormLayout::TakeRowResult whole."""
+      return QFormLayout.TakeRowResult(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QFormLayout::TakeRowResult::TakeRowResult()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qformlayout-takerowresult.html#TakeRowResult
+      """
+      #  QFormLayout::TakeRowResult::TakeRowResult()
+      self._noteCreation(QFormLayout.TakeRowResult, lambda: Rituals.call(
+          'ritual_ZN11QFormLayout13TakeRowResultC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QFormLayout.TakeRowResult) -> None:
+      """
+      Notes what was given, for Qt's
+      'QFormLayout::TakeRowResult::TakeRowResult(const
+      QFormLayout::TakeRowResult &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qformlayout-takerowresult.html#TakeRowResult
+
+      Parameters
+      ----------
+
+      other : QFormLayout.TakeRowResult
+        Passed on as a value: Qt reads the C++ QFormLayout::TakeRowResult,
+        which stays Python's own.
+      """
+      #  QFormLayout::TakeRowResult::TakeRowResult(const
+      #      QFormLayout::TakeRowResult &other)
+      self._noteCreation(QFormLayout.TakeRowResult, lambda: Rituals.call(
+          'ritual_ZN11QFormLayout13TakeRowResultC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

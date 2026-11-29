@@ -115,6 +115,55 @@
     ],
     "ritual_own_ZN32QQuickFolderBreadcrumbBarPrivate25itemImplicitHeightChangedEP10QQuickItem": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN32QQuickFolderBreadcrumbBarPrivateC1Ev": ["address"],
+    "ritual_get_32QQuickFolderBreadcrumbBarPrivate6dialog": [
+      "address", "address"
+    ],
+    "ritual_set_32QQuickFolderBreadcrumbBarPrivate6dialog": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QQuickFolderBreadcrumbBarPrivate11folderPaths": [
+      "address", "address"
+    ],
+    "ritual_set_32QQuickFolderBreadcrumbBarPrivate11folderPaths": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QQuickFolderBreadcrumbBarPrivate14buttonDelegate": [
+      "address", "address"
+    ],
+    "ritual_set_32QQuickFolderBreadcrumbBarPrivate14buttonDelegate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QQuickFolderBreadcrumbBarPrivate17separatorDelegate": [
+      "address", "address"
+    ],
+    "ritual_set_32QQuickFolderBreadcrumbBarPrivate17separatorDelegate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QQuickFolderBreadcrumbBarPrivate24editPathToggleShortcutId": [
+      "int", "address"
+    ],
+    "ritual_set_32QQuickFolderBreadcrumbBarPrivate24editPathToggleShortcutId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_32QQuickFolderBreadcrumbBarPrivate14goUpShortcutId": [
+      "int", "address"
+    ],
+    "ritual_set_32QQuickFolderBreadcrumbBarPrivate14goUpShortcutId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_32QQuickFolderBreadcrumbBarPrivate15upButtonSpacing": [
+      "int", "address"
+    ],
+    "ritual_set_32QQuickFolderBreadcrumbBarPrivate15upButtonSpacing": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_32QQuickFolderBreadcrumbBarPrivate12repopulating": [
+      "bool", "address"
+    ],
+    "ritual_set_32QQuickFolderBreadcrumbBarPrivate12repopulating": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -23,6 +25,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from . import QQuickStarShape
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuickStarShapePrivate(CuteMixin, metaclass=MetaCute):
@@ -36,7 +42,9 @@ class QQuickStarShapePrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQuickStarShapePrivate that has a ritual and that
   Python can call so far, 5 names in all: 'q_func', 'updatePath',
   'updatePoints', 'constructPolygonPath', 'constructRoundedPolygonPath'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickStarShapePrivate that Python can read are attributes, 4 in all:
+  'cornerRadius', 'pointCount', 'ratio', 'path'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,6 +90,15 @@ class QQuickStarShapePrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickStarShapePrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  cornerRadius = Field()
+  pointCount = Field()
+  ratio = Field()
+  path = Field()
 
   #  Virtual Variables
 
@@ -89,9 +106,98 @@ class QQuickStarShapePrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @cornerRadius.GET
+  def _getCornerRadius(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickStarShapePrivate::cornerRadius'.
+    """
+    #  reads the data member qreal QQuickStarShapePrivate::cornerRadius
+    return self.uglySide.call(
+        'ritual_get_22QQuickStarShapePrivate12cornerRadius',
+    )
+
+  @pointCount.GET
+  def _getPointCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickStarShapePrivate::pointCount'.
+    """
+    #  reads the data member int QQuickStarShapePrivate::pointCount
+    return self.uglySide.call(
+        'ritual_get_22QQuickStarShapePrivate10pointCount',
+    )
+
+  @ratio.GET
+  def _getRatio(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickStarShapePrivate::ratio'.
+    """
+    #  reads the data member qreal QQuickStarShapePrivate::ratio
+    return self.uglySide.call('ritual_get_22QQuickStarShapePrivate5ratio')
+
+  @path.GET
+  def _getPath(self) -> Optional[QQuickShapePath]:
+    """
+    Reads Qt's data member 'QQuickShapePath * QQuickStarShapePrivate::path'.
+    """
+    #  reads the data member QQuickShapePath * QQuickStarShapePrivate::path
+    address = self.uglySide.call('ritual_get_22QQuickStarShapePrivate4path')
+    from ..QtQuickShapes import QQuickShapePath
+    return QQuickShapePath._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @cornerRadius.SET
+  def _setCornerRadius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickStarShapePrivate::cornerRadius'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('cornerRadius', value, int, float)
+    #  writes the data member qreal QQuickStarShapePrivate::cornerRadius
+    self.uglySide.call(
+        'ritual_set_22QQuickStarShapePrivate12cornerRadius', value,
+    )
+
+  @pointCount.SET
+  def _setPointCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickStarShapePrivate::pointCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pointCount', value, int)
+    #  writes the data member int QQuickStarShapePrivate::pointCount
+    self.uglySide.call(
+        'ritual_set_22QQuickStarShapePrivate10pointCount', value,
+    )
+
+  @ratio.SET
+  def _setRatio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickStarShapePrivate::ratio'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('ratio', value, int, float)
+    #  writes the data member qreal QQuickStarShapePrivate::ratio
+    self.uglySide.call('ritual_set_22QQuickStarShapePrivate5ratio', value)
+
+  @path.SET
+  def _setPath(self, value: QQuickShapePath) -> None:
+    """
+    Writes Qt's data member 'QQuickShapePath * QQuickStarShapePrivate::path'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuickShapes import QQuickShapePath
+    if not isinstance(value, (QQuickShapePath, NoneType)):
+      raise TypeException('path', value, QQuickShapePath, NoneType)
+    #  writes the data member QQuickShapePath * QQuickStarShapePrivate::path
+    self.uglySide.call(
+        'ritual_set_22QQuickStarShapePrivate4path', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

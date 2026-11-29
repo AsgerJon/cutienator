@@ -30,3 +30,49 @@ void ritual_ZN13QSystemLocale24CurrencyToStringArgumentD1Ev(
     QSystemLocale::CurrencyToStringArgument *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSystemLocale::CurrencyToStringArgument::CurrencyToStringArgument(const
+//      QSystemLocale::CurrencyToStringArgument &other)
+extern "C" Q_DECL_EXPORT
+QSystemLocale::CurrencyToStringArgument *ritual_ZN13QSystemLocale24CurrencyToStringArgumentC1ERKS0_(
+    const QSystemLocale::CurrencyToStringArgument *other) {
+  return new QSystemLocale::CurrencyToStringArgument(*other);
+}
+
+//  reads the data member QVariant
+//      QSystemLocale::CurrencyToStringArgument::value
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_13QSystemLocale24CurrencyToStringArgument5value(
+    QSystemLocale::CurrencyToStringArgument *self) {
+  return &self->value;
+}
+
+//  writes the data member QVariant
+//      QSystemLocale::CurrencyToStringArgument::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSystemLocale24CurrencyToStringArgument5value(
+    QSystemLocale::CurrencyToStringArgument *self,
+    const QVariant *value) {
+  self->value = *value;
+}
+
+//  reads the data member QString
+//      QSystemLocale::CurrencyToStringArgument::symbol
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13QSystemLocale24CurrencyToStringArgument6symbol(
+    QSystemLocale::CurrencyToStringArgument *self) {
+  return new QString(self->symbol);
+}
+
+//  writes the data member QString
+//      QSystemLocale::CurrencyToStringArgument::symbol
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSystemLocale24CurrencyToStringArgument6symbol(
+    QSystemLocale::CurrencyToStringArgument *self,
+    const QString *value) {
+  self->symbol = *value;
+}

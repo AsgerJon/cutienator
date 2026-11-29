@@ -132,3 +132,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QBinaryJsonPrivate4BaseD1Ev(QBinaryJsonPrivate::Base *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QBinaryJsonPrivate::Base::Base()
+extern "C" Q_DECL_EXPORT
+QBinaryJsonPrivate::Base *ritual_ZN18QBinaryJsonPrivate4BaseC1Ev() {
+  return new QBinaryJsonPrivate::Base();
+}
+
+//  QBinaryJsonPrivate::Base::Base(const QBinaryJsonPrivate::Base &other)
+extern "C" Q_DECL_EXPORT
+QBinaryJsonPrivate::Base *ritual_ZN18QBinaryJsonPrivate4BaseC1ERKS0_(
+    const QBinaryJsonPrivate::Base *other) {
+  return new QBinaryJsonPrivate::Base(*other);
+}

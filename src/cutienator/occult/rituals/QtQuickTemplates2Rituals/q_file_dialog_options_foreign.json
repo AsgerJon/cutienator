@@ -11,6 +11,8 @@
     "ritual_ZN25QFileDialogOptionsForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN25QFileDialogOptionsForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN25QFileDialogOptionsForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN25QFileDialogOptionsForeignC1Ev": ["address"],
+    "ritual_ZN25QFileDialogOptionsForeignC1ERKS_": ["address", "address"]
   }
 }

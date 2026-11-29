@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class PromiseReactionData(CuteMixin, metaclass=MetaCute):
@@ -31,9 +35,8 @@ class PromiseReactionData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::Heap::PromiseReactionData yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's QV4::Heap::PromiseReactionData yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,9 +100,61 @@ class PromiseReactionData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> PromiseReactionData:
+    """
+    Gives a new QV4::Heap::PromiseReactionData made by Qt's copy constructor:
+    a C++ QV4::Heap::PromiseReactionData of its own, which Python owns,
+    holding what this one holds.
+    """
+    return PromiseReactionData(self)
+
+  def __deepcopy__(self, memo: dict) -> PromiseReactionData:
+    """As '__copy__': C++ copies a QV4::Heap::PromiseReactionData whole."""
+    return PromiseReactionData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::PromiseReactionData::PromiseReactionData()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-promisereactiondata.html
+    """
+    #  QV4::Heap::PromiseReactionData::PromiseReactionData()
+    self._noteCreation(PromiseReactionData, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap19PromiseReactionDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: PromiseReactionData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::PromiseReactionData::PromiseReactionData(const
+    QV4::Heap::PromiseReactionData &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-promisereactiondata.html
+
+    Parameters
+    ----------
+
+    other : PromiseReactionData
+      Passed on as a value: Qt reads the C++ QV4::Heap::PromiseReactionData,
+      which stays Python's own.
+    """
+    #  QV4::Heap::PromiseReactionData::PromiseReactionData(const
+    #      QV4::Heap::PromiseReactionData &other)
+    self._noteCreation(PromiseReactionData, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap19PromiseReactionDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::PromiseReactionData'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

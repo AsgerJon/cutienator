@@ -779,3 +779,144 @@ bool ritual_take_QLowEnergyServicePrivate(
     void *call) {
   return static_cast<CuteQLowEnergyServicePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtBluetooth/qbluetoothuuid.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QLowEnergyHandle
+//      QLowEnergyServicePrivate::startHandle
+extern "C" Q_DECL_EXPORT
+QLowEnergyHandle ritual_get_24QLowEnergyServicePrivate11startHandle(
+    QLowEnergyServicePrivate *self) {
+  return self->startHandle;
+}
+
+//  writes the data member QLowEnergyHandle
+//      QLowEnergyServicePrivate::startHandle
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QLowEnergyServicePrivate11startHandle(
+    QLowEnergyServicePrivate *self,
+    QLowEnergyHandle value) {
+  self->startHandle = value;
+}
+
+//  reads the data member QLowEnergyHandle
+//      QLowEnergyServicePrivate::endHandle
+extern "C" Q_DECL_EXPORT
+QLowEnergyHandle ritual_get_24QLowEnergyServicePrivate9endHandle(
+    QLowEnergyServicePrivate *self) {
+  return self->endHandle;
+}
+
+//  writes the data member QLowEnergyHandle
+//      QLowEnergyServicePrivate::endHandle
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QLowEnergyServicePrivate9endHandle(
+    QLowEnergyServicePrivate *self,
+    QLowEnergyHandle value) {
+  self->endHandle = value;
+}
+
+//  reads the data member QBluetoothUuid QLowEnergyServicePrivate::uuid
+extern "C" Q_DECL_EXPORT
+QBluetoothUuid *ritual_get_24QLowEnergyServicePrivate4uuid(
+    QLowEnergyServicePrivate *self) {
+  return &self->uuid;
+}
+
+//  writes the data member QBluetoothUuid QLowEnergyServicePrivate::uuid
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QLowEnergyServicePrivate4uuid(
+    QLowEnergyServicePrivate *self,
+    const QBluetoothUuid *value) {
+  self->uuid = *value;
+}
+
+//  reads the data member QList<QBluetoothUuid>
+//      QLowEnergyServicePrivate::includedServices
+extern "C" Q_DECL_EXPORT
+QList<QBluetoothUuid> *ritual_get_24QLowEnergyServicePrivate16includedServices(
+    QLowEnergyServicePrivate *self) {
+  return &self->includedServices;
+}
+
+//  writes the data member QList<QBluetoothUuid>
+//      QLowEnergyServicePrivate::includedServices
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QLowEnergyServicePrivate16includedServices(
+    QLowEnergyServicePrivate *self,
+    const QList<QBluetoothUuid> *value) {
+  self->includedServices = *value;
+}
+
+//  reads the data member QLowEnergyService::ServiceTypes
+//      QLowEnergyServicePrivate::type
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QLowEnergyServicePrivate4type(
+    QLowEnergyServicePrivate *self) {
+  return static_cast<int>(self->type.toInt());
+}
+
+//  writes the data member QLowEnergyService::ServiceTypes
+//      QLowEnergyServicePrivate::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QLowEnergyServicePrivate4type(
+    QLowEnergyServicePrivate *self,
+    int value) {
+  self->type = QFlags<QLowEnergyService::ServiceType>::fromInt(value);
+}
+
+//  reads the data member QLowEnergyService::ServiceState
+//      QLowEnergyServicePrivate::state
+extern "C" Q_DECL_EXPORT
+QLowEnergyService::ServiceState ritual_get_24QLowEnergyServicePrivate5state(
+    QLowEnergyServicePrivate *self) {
+  return self->state;
+}
+
+//  writes the data member QLowEnergyService::ServiceState
+//      QLowEnergyServicePrivate::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QLowEnergyServicePrivate5state(
+    QLowEnergyServicePrivate *self,
+    QLowEnergyService::ServiceState value) {
+  self->state = value;
+}
+
+//  reads the data member QLowEnergyService::ServiceError
+//      QLowEnergyServicePrivate::lastError
+extern "C" Q_DECL_EXPORT
+QLowEnergyService::ServiceError ritual_get_24QLowEnergyServicePrivate9lastError(
+    QLowEnergyServicePrivate *self) {
+  return self->lastError;
+}
+
+//  writes the data member QLowEnergyService::ServiceError
+//      QLowEnergyServicePrivate::lastError
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QLowEnergyServicePrivate9lastError(
+    QLowEnergyServicePrivate *self,
+    QLowEnergyService::ServiceError value) {
+  self->lastError = value;
+}
+
+//  reads the data member QLowEnergyService::DiscoveryMode
+//      QLowEnergyServicePrivate::mode
+extern "C" Q_DECL_EXPORT
+QLowEnergyService::DiscoveryMode ritual_get_24QLowEnergyServicePrivate4mode(
+    QLowEnergyServicePrivate *self) {
+  return self->mode;
+}
+
+//  writes the data member QLowEnergyService::DiscoveryMode
+//      QLowEnergyServicePrivate::mode
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QLowEnergyServicePrivate4mode(
+    QLowEnergyServicePrivate *self,
+    QLowEnergyService::DiscoveryMode value) {
+  self->mode = value;
+}

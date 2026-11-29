@@ -11,10 +11,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -50,7 +52,9 @@ class QCursor(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QCursor that has a ritual and that Python can call
   so far, 11 names in all: 'swap', 'shape', 'setShape', 'bitmap', 'mask',
   'pixmap', 'hotSpot', 'pos', 'setPos', '__eq__', '__ne__'. It can be made
-  from Python, in 5 ways; see '__init__'.
+  from Python, in 5 ways; see '__init__'. The data members of Qt's QCursor
+  that Python can read are attributes, 1 in all: 'd'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -246,12 +250,28 @@ class QCursor(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCursor, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QCursorData]:
+    """
+    Reads Qt's data member 'QCursorData * QCursor::d'.
+    """
+    #  reads the data member QCursorData * QCursor::d
+    address = self.uglySide.call('ritual_get_7QCursor1d')
+    from . import QCursorData
+    return QCursorData._cuteAt(address)
 
   def shape(self) -> Qt.CursorShape:
     """
@@ -396,6 +416,18 @@ class QCursor(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d.SET
+  def _setD(self, value: QCursorData) -> None:
+    """
+    Writes Qt's data member 'QCursorData * QCursor::d'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QCursorData
+    if not isinstance(value, (QCursorData, NoneType)):
+      raise TypeException('d', value, QCursorData, NoneType)
+    #  writes the data member QCursorData * QCursor::d
+    self.uglySide.call('ritual_set_7QCursor1d', self._addressOf(value))
+
   @overload(Qt.CursorShape)
   def setShape(self, newShape: Qt.CursorShape) -> None:
     """
@@ -421,6 +453,17 @@ class QCursor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QCursor:
+    """
+    Gives a new QCursor made by Qt's copy constructor: a C++ QCursor of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QCursor(self)
+
+  def __deepcopy__(self, memo: dict) -> QCursor:
+    """As '__copy__': C++ copies a QCursor whole."""
+    return QCursor(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QCursor) -> bool:
@@ -647,3 +690,15 @@ class QCursor(CuteMixin, metaclass=MetaCute):
     """
     #  void QCursor::swap(QCursor &other)
     self.uglySide.call('ritual_ZN7QCursor4swapERS_', self._addressOf(other))
+
+
+#  Qt's 'QList<QCursor>': the list of QCursor, which 'QList[QCursor]' gives.
+#  It is made here, so that there is one as soon as there can be a QCursor.
+QList.createKind(
+    QCursor, 'value',
+    make='ritual_list_make_QCursor',
+    add='ritual_list_add_QCursor',
+    size='ritual_list_size_QCursor',
+    at='ritual_list_at_QCursor',
+    drop='ritual_list_drop_QCursor',
+)

@@ -99,6 +99,172 @@
     ],
     "ritual_take_QNetworkReplyHttpImplPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_28QNetworkReplyHttpImplPrivate7manager": [
+      "address", "address"
+    ],
+    "ritual_set_28QNetworkReplyHttpImplPrivate7manager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QNetworkReplyHttpImplPrivate14managerPrivate": [
+      "address", "address"
+    ],
+    "ritual_set_28QNetworkReplyHttpImplPrivate14managerPrivate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QNetworkReplyHttpImplPrivate11httpRequest": [
+      "address", "address"
+    ],
+    "ritual_set_28QNetworkReplyHttpImplPrivate11httpRequest": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QNetworkReplyHttpImplPrivate11synchronous": [
+      "bool", "address"
+    ],
+    "ritual_set_28QNetworkReplyHttpImplPrivate11synchronous": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QNetworkReplyHttpImplPrivate5state": ["int", "address"],
+    "ritual_set_28QNetworkReplyHttpImplPrivate5state": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QNetworkReplyHttpImplPrivate10statusCode": [
+      "int", "address"
+    ],
+    "ritual_set_28QNetworkReplyHttpImplPrivate10statusCode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QNetworkReplyHttpImplPrivate12reasonPhrase": [
+      "text", "address"
+    ],
+    "ritual_set_28QNetworkReplyHttpImplPrivate12reasonPhrase": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_28QNetworkReplyHttpImplPrivate24uploadByteDevicePosition": [
+      "long long", "address"
+    ],
+    "ritual_set_28QNetworkReplyHttpImplPrivate24uploadByteDevicePosition": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_28QNetworkReplyHttpImplPrivate19uploadDeviceChoking": [
+      "bool", "address"
+    ],
+    "ritual_set_28QNetworkReplyHttpImplPrivate19uploadDeviceChoking": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QNetworkReplyHttpImplPrivate12outgoingData": [
+      "address", "address"
+    ],
+    "ritual_set_28QNetworkReplyHttpImplPrivate12outgoingData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QNetworkReplyHttpImplPrivate13bytesUploaded": [
+      "long long", "address"
+    ],
+    "ritual_set_28QNetworkReplyHttpImplPrivate13bytesUploaded": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_28QNetworkReplyHttpImplPrivate15cacheLoadDevice": [
+      "address", "address"
+    ],
+    "ritual_set_28QNetworkReplyHttpImplPrivate15cacheLoadDevice": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QNetworkReplyHttpImplPrivate16loadingFromCache": [
+      "bool", "address"
+    ],
+    "ritual_set_28QNetworkReplyHttpImplPrivate16loadingFromCache": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QNetworkReplyHttpImplPrivate15cacheSaveDevice": [
+      "address", "address"
+    ],
+    "ritual_set_28QNetworkReplyHttpImplPrivate15cacheSaveDevice": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QNetworkReplyHttpImplPrivate12cacheEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_28QNetworkReplyHttpImplPrivate12cacheEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QNetworkReplyHttpImplPrivate24urlForLastAuthentication": [
+      "address", "address"
+    ],
+    "ritual_set_28QNetworkReplyHttpImplPrivate24urlForLastAuthentication": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QNetworkReplyHttpImplPrivate23lastProxyAuthentication": [
+      "address", "address"
+    ],
+    "ritual_set_28QNetworkReplyHttpImplPrivate23lastProxyAuthentication": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QNetworkReplyHttpImplPrivate12resumeOffset": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_28QNetworkReplyHttpImplPrivate12resumeOffset": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_28QNetworkReplyHttpImplPrivate15bytesDownloaded": [
+      "long long", "address"
+    ],
+    "ritual_set_28QNetworkReplyHttpImplPrivate15bytesDownloaded": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_28QNetworkReplyHttpImplPrivate13bytesBuffered": [
+      "long long", "address"
+    ],
+    "ritual_set_28QNetworkReplyHttpImplPrivate13bytesBuffered": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_28QNetworkReplyHttpImplPrivate24lastReadyReadEmittedSize": [
+      "long long", "address"
+    ],
+    "ritual_set_28QNetworkReplyHttpImplPrivate24lastReadyReadEmittedSize": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_28QNetworkReplyHttpImplPrivate15transferTimeout": [
+      "address", "address"
+    ],
+    "ritual_set_28QNetworkReplyHttpImplPrivate15transferTimeout": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QNetworkReplyHttpImplPrivate26downloadBufferReadPosition": [
+      "long long", "address"
+    ],
+    "ritual_set_28QNetworkReplyHttpImplPrivate26downloadBufferReadPosition": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_28QNetworkReplyHttpImplPrivate25downloadBufferCurrentSize": [
+      "long long", "address"
+    ],
+    "ritual_set_28QNetworkReplyHttpImplPrivate25downloadBufferCurrentSize": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_28QNetworkReplyHttpImplPrivate22downloadZerocopyBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_28QNetworkReplyHttpImplPrivate22downloadZerocopyBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QNetworkReplyHttpImplPrivate25pendingIgnoreAllSslErrors": [
+      "bool", "address"
+    ],
+    "ritual_set_28QNetworkReplyHttpImplPrivate25pendingIgnoreAllSslErrors": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QNetworkReplyHttpImplPrivate26pendingIgnoreSslErrorsList": [
+      "address", "address"
+    ],
+    "ritual_set_28QNetworkReplyHttpImplPrivate26pendingIgnoreSslErrorsList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QNetworkReplyHttpImplPrivate15redirectRequest": [
+      "address", "address"
+    ],
+    "ritual_set_28QNetworkReplyHttpImplPrivate15redirectRequest": [
+      "nothing", "address", "address"
     ]
   }
 }

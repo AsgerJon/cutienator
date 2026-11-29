@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QSignalSpyCallbackSet(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QSignalSpyCallbackSet(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSignalSpyCallbackSet yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QSignalSpyCallbackSet yet. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -38,6 +42,18 @@ class QSignalSpyCallbackSet(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSignalSpyCallbackSet::~QSignalSpyCallbackSet()': the destructor:
     Python removes its C++ QSignalSpyCallbackSet by it, and has no other use
     for it.
+  - Qt's 'reads the data member BeginCallback
+    QSignalSpyCallbackSet::signal_begin_callback': gives a type Python has no
+    way to take yet.
+  - Qt's 'reads the data member BeginCallback
+    QSignalSpyCallbackSet::slot_begin_callback': gives a type Python has no
+    way to take yet.
+  - Qt's 'reads the data member EndCallback
+    QSignalSpyCallbackSet::signal_end_callback': gives a type Python has no
+    way to take yet.
+  - Qt's 'reads the data member EndCallback
+    QSignalSpyCallbackSet::slot_end_callback': gives a type Python has no way
+    to take yet.
 
   What to expect
   --------------
@@ -94,9 +110,59 @@ class QSignalSpyCallbackSet(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSignalSpyCallbackSet:
+    """
+    Gives a new QSignalSpyCallbackSet made by Qt's copy constructor: a C++
+    QSignalSpyCallbackSet of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QSignalSpyCallbackSet(self)
+
+  def __deepcopy__(self, memo: dict) -> QSignalSpyCallbackSet:
+    """As '__copy__': C++ copies a QSignalSpyCallbackSet whole."""
+    return QSignalSpyCallbackSet(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSignalSpyCallbackSet::QSignalSpyCallbackSet()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsignalspycallbackset.html#QSignalSpyCallbackSet
+    """
+    #  QSignalSpyCallbackSet::QSignalSpyCallbackSet()
+    self._noteCreation(QSignalSpyCallbackSet, lambda: Rituals.call(
+        'ritual_ZN21QSignalSpyCallbackSetC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSignalSpyCallbackSet) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSignalSpyCallbackSet::QSignalSpyCallbackSet(const QSignalSpyCallbackSet
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsignalspycallbackset.html#QSignalSpyCallbackSet
+
+    Parameters
+    ----------
+
+    other : QSignalSpyCallbackSet
+      Passed on as a value: Qt reads the C++ QSignalSpyCallbackSet, which
+      stays Python's own.
+    """
+    #  QSignalSpyCallbackSet::QSignalSpyCallbackSet(const
+    #      QSignalSpyCallbackSet &other)
+    self._noteCreation(QSignalSpyCallbackSet, lambda: Rituals.call(
+        'ritual_ZN21QSignalSpyCallbackSetC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -7,6 +7,26 @@
   "sigils": {
     "ritual_ZN19QLibraryInfoPrivate12LocationInfoD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QLibraryInfoPrivate12LocationInfoC1Ev": ["address"],
+    "ritual_ZN19QLibraryInfoPrivate12LocationInfoC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_19QLibraryInfoPrivate12LocationInfo3key": ["text", "address"],
+    "ritual_set_19QLibraryInfoPrivate12LocationInfo3key": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QLibraryInfoPrivate12LocationInfo12defaultValue": [
+      "text", "address"
+    ],
+    "ritual_set_19QLibraryInfoPrivate12LocationInfo12defaultValue": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QLibraryInfoPrivate12LocationInfo11fallbackKey": [
+      "text", "address"
+    ],
+    "ritual_set_19QLibraryInfoPrivate12LocationInfo11fallbackKey": [
+      "nothing", "address", "text"
     ]
   }
 }

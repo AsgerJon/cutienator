@@ -1682,3 +1682,218 @@ void ritual_own_ZN10Qt3DRender11Scene3DItem15mousePressEventEP11QMouseEvent(
     QMouseEvent *event) {
   self->Qt3DRender::Scene3DItem::mousePressEvent(event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobjectdefs.h>
+
+//  reads the data member QStringList Qt3DRender::Scene3DItem::m_aspects
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_10Qt3DRender11Scene3DItem9m_aspects(
+    Qt3DRender::Scene3DItem *self) {
+  return &self->m_aspects;
+}
+
+//  writes the data member QStringList Qt3DRender::Scene3DItem::m_aspects
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender11Scene3DItem9m_aspects(
+    Qt3DRender::Scene3DItem *self,
+    const QList<QString> *value) {
+  self->m_aspects = *value;
+}
+
+//  reads the data member Qt3DCore::QEntity *
+//      Qt3DRender::Scene3DItem::m_entity
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QEntity *ritual_get_10Qt3DRender11Scene3DItem8m_entity(
+    Qt3DRender::Scene3DItem *self) {
+  return self->m_entity;
+}
+
+//  writes the data member Qt3DCore::QEntity *
+//      Qt3DRender::Scene3DItem::m_entity
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender11Scene3DItem8m_entity(
+    Qt3DRender::Scene3DItem *self,
+    Qt3DCore::QEntity *value) {
+  self->m_entity = value;
+}
+
+//  reads the data member Qt3DCore::QAspectEngine *
+//      Qt3DRender::Scene3DItem::m_aspectEngine
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAspectEngine *ritual_get_10Qt3DRender11Scene3DItem14m_aspectEngine(
+    Qt3DRender::Scene3DItem *self) {
+  return self->m_aspectEngine;
+}
+
+//  writes the data member Qt3DCore::QAspectEngine *
+//      Qt3DRender::Scene3DItem::m_aspectEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender11Scene3DItem14m_aspectEngine(
+    Qt3DRender::Scene3DItem *self,
+    Qt3DCore::QAspectEngine *value) {
+  self->m_aspectEngine = value;
+}
+
+//  reads the data member Qt3DCore::QAspectEngine *
+//      Qt3DRender::Scene3DItem::m_aspectToDelete
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAspectEngine *ritual_get_10Qt3DRender11Scene3DItem16m_aspectToDelete(
+    Qt3DRender::Scene3DItem *self) {
+  return self->m_aspectToDelete;
+}
+
+//  writes the data member Qt3DCore::QAspectEngine *
+//      Qt3DRender::Scene3DItem::m_aspectToDelete
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender11Scene3DItem16m_aspectToDelete(
+    Qt3DRender::Scene3DItem *self,
+    Qt3DCore::QAspectEngine *value) {
+  self->m_aspectToDelete = value;
+}
+
+//  reads the data member QSGNode *
+//      Qt3DRender::Scene3DItem::m_lastManagerNode
+extern "C" Q_DECL_EXPORT
+QSGNode *ritual_get_10Qt3DRender11Scene3DItem17m_lastManagerNode(
+    Qt3DRender::Scene3DItem *self) {
+  return self->m_lastManagerNode;
+}
+
+//  writes the data member QSGNode *
+//      Qt3DRender::Scene3DItem::m_lastManagerNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender11Scene3DItem17m_lastManagerNode(
+    Qt3DRender::Scene3DItem *self,
+    QSGNode *value) {
+  self->m_lastManagerNode = value;
+}
+
+//  reads the data member bool Qt3DRender::Scene3DItem::m_multisample
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender11Scene3DItem13m_multisample(
+    Qt3DRender::Scene3DItem *self) {
+  return self->m_multisample;
+}
+
+//  writes the data member bool Qt3DRender::Scene3DItem::m_multisample
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender11Scene3DItem13m_multisample(
+    Qt3DRender::Scene3DItem *self,
+    bool value) {
+  self->m_multisample = value;
+}
+
+//  reads the data member bool Qt3DRender::Scene3DItem::m_dirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender11Scene3DItem7m_dirty(
+    Qt3DRender::Scene3DItem *self) {
+  return self->m_dirty;
+}
+
+//  writes the data member bool Qt3DRender::Scene3DItem::m_dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender11Scene3DItem7m_dirty(
+    Qt3DRender::Scene3DItem *self,
+    bool value) {
+  self->m_dirty = value;
+}
+
+//  reads the data member bool Qt3DRender::Scene3DItem::m_wasFrameProcessed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender11Scene3DItem19m_wasFrameProcessed(
+    Qt3DRender::Scene3DItem *self) {
+  return self->m_wasFrameProcessed;
+}
+
+//  writes the data member bool Qt3DRender::Scene3DItem::m_wasFrameProcessed
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender11Scene3DItem19m_wasFrameProcessed(
+    Qt3DRender::Scene3DItem *self,
+    bool value) {
+  self->m_wasFrameProcessed = value;
+}
+
+//  reads the data member bool Qt3DRender::Scene3DItem::m_wasSGUpdated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender11Scene3DItem14m_wasSGUpdated(
+    Qt3DRender::Scene3DItem *self) {
+  return self->m_wasSGUpdated;
+}
+
+//  writes the data member bool Qt3DRender::Scene3DItem::m_wasSGUpdated
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender11Scene3DItem14m_wasSGUpdated(
+    Qt3DRender::Scene3DItem *self,
+    bool value) {
+  self->m_wasSGUpdated = value;
+}
+
+//  reads the data member CameraAspectRatioMode
+//      Qt3DRender::Scene3DItem::m_cameraAspectRatioMode
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Scene3DItem::CameraAspectRatioMode ritual_get_10Qt3DRender11Scene3DItem23m_cameraAspectRatioMode(
+    Qt3DRender::Scene3DItem *self) {
+  return self->m_cameraAspectRatioMode;
+}
+
+//  writes the data member CameraAspectRatioMode
+//      Qt3DRender::Scene3DItem::m_cameraAspectRatioMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender11Scene3DItem23m_cameraAspectRatioMode(
+    Qt3DRender::Scene3DItem *self,
+    Qt3DRender::Scene3DItem::CameraAspectRatioMode value) {
+  self->m_cameraAspectRatioMode = value;
+}
+
+//  reads the data member CompositingMode
+//      Qt3DRender::Scene3DItem::m_compositingMode
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Scene3DItem::CompositingMode ritual_get_10Qt3DRender11Scene3DItem17m_compositingMode(
+    Qt3DRender::Scene3DItem *self) {
+  return self->m_compositingMode;
+}
+
+//  writes the data member CompositingMode
+//      Qt3DRender::Scene3DItem::m_compositingMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender11Scene3DItem17m_compositingMode(
+    Qt3DRender::Scene3DItem *self,
+    Qt3DRender::Scene3DItem::CompositingMode value) {
+  self->m_compositingMode = value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      Qt3DRender::Scene3DItem::m_windowConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_10Qt3DRender11Scene3DItem18m_windowConnection(
+    Qt3DRender::Scene3DItem *self) {
+  return &self->m_windowConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      Qt3DRender::Scene3DItem::m_windowConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender11Scene3DItem18m_windowConnection(
+    Qt3DRender::Scene3DItem *self,
+    const QMetaObject::Connection *value) {
+  self->m_windowConnection = *value;
+}
+
+//  reads the data member qint8 Qt3DRender::Scene3DItem::m_framesToRender
+extern "C" Q_DECL_EXPORT
+qint8 ritual_get_10Qt3DRender11Scene3DItem16m_framesToRender(
+    Qt3DRender::Scene3DItem *self) {
+  return self->m_framesToRender;
+}
+
+//  writes the data member qint8 Qt3DRender::Scene3DItem::m_framesToRender
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender11Scene3DItem16m_framesToRender(
+    Qt3DRender::Scene3DItem *self,
+    qint8 value) {
+  self->m_framesToRender = value;
+}

@@ -42,3 +42,49 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN3QV413PropertyIndexD1Ev(QV4::PropertyIndex *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::PropertyIndex::PropertyIndex()
+extern "C" Q_DECL_EXPORT
+QV4::PropertyIndex *ritual_ZN3QV413PropertyIndexC1Ev() {
+  return new QV4::PropertyIndex();
+}
+
+//  QV4::PropertyIndex::PropertyIndex(const QV4::PropertyIndex &other)
+extern "C" Q_DECL_EXPORT
+QV4::PropertyIndex *ritual_ZN3QV413PropertyIndexC1ERKS0_(
+    const QV4::PropertyIndex *other) {
+  return new QV4::PropertyIndex(*other);
+}
+
+//  reads the data member Heap::Base * QV4::PropertyIndex::base
+extern "C" Q_DECL_EXPORT
+QV4::Heap::Base *ritual_get_3QV413PropertyIndex4base(
+    QV4::PropertyIndex *self) {
+  return self->base;
+}
+
+//  writes the data member Heap::Base * QV4::PropertyIndex::base
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV413PropertyIndex4base(
+    QV4::PropertyIndex *self,
+    QV4::Heap::Base *value) {
+  self->base = value;
+}
+
+//  reads the data member Value * QV4::PropertyIndex::slot
+extern "C" Q_DECL_EXPORT
+QV4::Value *ritual_get_3QV413PropertyIndex4slot(QV4::PropertyIndex *self) {
+  return self->slot;
+}
+
+//  writes the data member Value * QV4::PropertyIndex::slot
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV413PropertyIndex4slot(
+    QV4::PropertyIndex *self,
+    QV4::Value *value) {
+  self->slot = value;
+}

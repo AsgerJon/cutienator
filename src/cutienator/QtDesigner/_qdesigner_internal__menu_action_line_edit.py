@@ -21,7 +21,7 @@ from ..cute import WAIT
 from ..QtWidgets import QLineEdit
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QMetaObject
   from ..QtGui import QFocusEvent
@@ -66,7 +66,7 @@ class MenuActionLineEdit(QLineEdit):
   What has no ritual
   ------------------
 
-  3 of the 8 functions Qt declares: 2 not a gap; 1 leans on
+  4 of the 9 functions Qt declares: 2 not a gap; 2 leans on
   'qdesigner_internal.
 
   What to expect
@@ -84,6 +84,9 @@ class MenuActionLineEdit(QLineEdit):
     qdesigner_internal::MenuActionLineEdit. Every call on the cute object,
     and every use of it as an argument, then raises 'RuntimeError', and
     nothing reaches C++.
+  - Each name of Qt's qdesigner_internal::MenuActionLineEdit that has no cute
+    function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -153,6 +156,24 @@ class MenuActionLineEdit(QLineEdit):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'qdesigner_internal::MenuActionLineEdit::MenuActionLineEdit()':
+    leans on
+    'qdesigner_internal::MenuActionLineEdit::qt_metacall(QMetaObject::Call,
+    int, void**)', which Qt's source does not mark for use from outside Qt
+    and has no code for that could be taken.
+    """
+    raise NotImplementedError(
+        "'qdesigner_internal.MenuActionLineEdit.__init__' has no cute "
+        "function yet. Qt's "
+        "'qdesigner_internal::MenuActionLineEdit::MenuActionLineEdit()': "
+        "leans on "
+        "'qdesigner_internal::MenuActionLineEdit::qt_metacall(QMetaObject::C"
+        "all, int, void**)', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

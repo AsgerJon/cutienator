@@ -181,6 +181,17 @@ class QDomEntity(QDomNode):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDomEntity:
+    """
+    Gives a new QDomEntity made by Qt's copy constructor: a C++ QDomEntity of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QDomEntity(self)
+
+  def __deepcopy__(self, memo: dict) -> QDomEntity:
+    """As '__copy__': C++ copies a QDomEntity whole."""
+    return QDomEntity(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -102,3 +102,43 @@ void ritual_ZN17QtVirtualKeyboard11UnipenTrace12setDirectoryERK7QString(
 }
 
 #endif  // QT_CONFIG(vkb_record_trace_input)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(vkb_record_trace_input)
+
+//  reads the data member QStringList QtVirtualKeyboard::UnipenTrace::m_lines
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_17QtVirtualKeyboard11UnipenTrace7m_lines(
+    QtVirtualKeyboard::UnipenTrace *self) {
+  return &self->m_lines;
+}
+
+//  writes the data member QStringList
+//      QtVirtualKeyboard::UnipenTrace::m_lines
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard11UnipenTrace7m_lines(
+    QtVirtualKeyboard::UnipenTrace *self,
+    const QList<QString> *value) {
+  self->m_lines = *value;
+}
+
+//  reads the data member QString QtVirtualKeyboard::UnipenTrace::m_directory
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QtVirtualKeyboard11UnipenTrace11m_directory(
+    QtVirtualKeyboard::UnipenTrace *self) {
+  return new QString(self->m_directory);
+}
+
+//  writes the data member QString
+//      QtVirtualKeyboard::UnipenTrace::m_directory
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard11UnipenTrace11m_directory(
+    QtVirtualKeyboard::UnipenTrace *self,
+    const QString *value) {
+  self->m_directory = *value;
+}
+
+#endif  // QT_CONFIG(vkb_record_trace_input)

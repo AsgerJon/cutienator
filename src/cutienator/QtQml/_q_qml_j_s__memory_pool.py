@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -33,7 +36,9 @@ class MemoryPool(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlJS::MemoryPool that has a ritual and that Python
   can call so far, 2 names in all: 'reset', 'newString'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlJS::MemoryPool that Python can read are attributes, 3 in all:
+  '_allocatedBlocks', '_blockCount', 'strings'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,6 +49,10 @@ class MemoryPool(CuteMixin, metaclass=MetaCute):
     which has no cute class yet.
   - Qt's 'void *QQmlJS::MemoryPool::allocate_helper(size_t size)': gives
     'void', which has no cute class yet.
+  - Qt's 'reads the data member char * QQmlJS::MemoryPool::_ptr': gives
+    'char', which has no cute class yet.
+  - Qt's 'reads the data member char * QQmlJS::MemoryPool::_end': gives
+    'char', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -83,6 +92,14 @@ class MemoryPool(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::MemoryPool, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _allocatedBlocks = Field()
+  _blockCount = Field()
+  strings = Field()
 
   #  Virtual Variables
 
@@ -90,9 +107,78 @@ class MemoryPool(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @_allocatedBlocks.GET
+  def _getAllocatedBlocks(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlJS::MemoryPool::_allocatedBlocks'.
+    """
+    #  reads the data member int QQmlJS::MemoryPool::_allocatedBlocks
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS10MemoryPool16_allocatedBlocks',
+    )
+
+  @_blockCount.GET
+  def _getBlockCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlJS::MemoryPool::_blockCount'.
+    """
+    #  reads the data member int QQmlJS::MemoryPool::_blockCount
+    return self.uglySide.call('ritual_get_6QQmlJS10MemoryPool11_blockCount')
+
+  @strings.GET
+  def _getStrings(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QQmlJS::MemoryPool::strings' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlJS::MemoryPool. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QStringList QQmlJS::MemoryPool::strings
+    address = self.uglySide.call('ritual_get_6QQmlJS10MemoryPool7strings')
+    return QStringList._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_allocatedBlocks.SET
+  def _setAllocatedBlocks(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlJS::MemoryPool::_allocatedBlocks'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('_allocatedBlocks', value, int)
+    #  writes the data member int QQmlJS::MemoryPool::_allocatedBlocks
+    self.uglySide.call(
+        'ritual_set_6QQmlJS10MemoryPool16_allocatedBlocks', value,
+    )
+
+  @_blockCount.SET
+  def _setBlockCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlJS::MemoryPool::_blockCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('_blockCount', value, int)
+    #  writes the data member int QQmlJS::MemoryPool::_blockCount
+    self.uglySide.call('ritual_set_6QQmlJS10MemoryPool11_blockCount', value)
+
+  @strings.SET
+  def _setStrings(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QQmlJS::MemoryPool::strings'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('strings', value, QStringList)
+    #  writes the data member QStringList QQmlJS::MemoryPool::strings
+    self.uglySide.call(
+        'ritual_set_6QQmlJS10MemoryPool7strings', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

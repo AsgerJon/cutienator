@@ -81,6 +81,76 @@
       "address", "address", "address"
     ],
     "ritual_ZNK12AxisRenderer5themeEv": ["address", "address"],
-    "ritual_take_AxisRenderer": ["bool", "address", "chars", "address"]
+    "ritual_take_AxisRenderer": ["bool", "address", "chars", "address"],
+    "ritual_get_12AxisRenderer7m_graph": ["address", "address"],
+    "ritual_set_12AxisRenderer7m_graph": ["nothing", "address", "address"],
+    "ritual_get_12AxisRenderer13m_initialized": ["bool", "address"],
+    "ritual_set_12AxisRenderer13m_initialized": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12AxisRenderer13m_wasVertical": ["bool", "address"],
+    "ritual_set_12AxisRenderer13m_wasVertical": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12AxisRenderer10m_horzAxes": ["address", "address"],
+    "ritual_set_12AxisRenderer10m_horzAxes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12AxisRenderer10m_vertAxes": ["address", "address"],
+    "ritual_set_12AxisRenderer10m_vertAxes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12AxisRenderer10m_axisGrid": ["address", "address"],
+    "ritual_set_12AxisRenderer10m_axisGrid": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12AxisRenderer16m_axisGridShadow": ["address", "address"],
+    "ritual_set_12AxisRenderer16m_axisGridShadow": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12AxisRenderer28m_gridHorizontalLinesVisible": [
+      "bool", "address"
+    ],
+    "ritual_set_12AxisRenderer28m_gridHorizontalLinesVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12AxisRenderer26m_gridVerticalLinesVisible": [
+      "bool", "address"
+    ],
+    "ritual_set_12AxisRenderer26m_gridVerticalLinesVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12AxisRenderer31m_gridHorizontalSubLinesVisible": [
+      "bool", "address"
+    ],
+    "ritual_set_12AxisRenderer31m_gridHorizontalSubLinesVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12AxisRenderer29m_gridVerticalSubLinesVisible": [
+      "bool", "address"
+    ],
+    "ritual_set_12AxisRenderer29m_gridVerticalSubLinesVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12AxisRenderer13m_y1AxisWidth": ["double", "address"],
+    "ritual_set_12AxisRenderer13m_y1AxisWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_12AxisRenderer13m_y2AxisWidth": ["double", "address"],
+    "ritual_set_12AxisRenderer13m_y2AxisWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_12AxisRenderer14m_x1AxisHeight": ["double", "address"],
+    "ritual_set_12AxisRenderer14m_x1AxisHeight": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_12AxisRenderer14m_x2AxisHeight": ["double", "address"],
+    "ritual_set_12AxisRenderer14m_x2AxisHeight": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_12AxisRenderer13m_dragHandler": ["address", "address"],
+    "ritual_set_12AxisRenderer13m_dragHandler": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -71,3 +71,84 @@ void ritual_ZN17QFormBuilderExtra16CustomWidgetDataD1Ev(
     QFormBuilderExtra::CustomWidgetData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  QFormBuilderExtra::CustomWidgetData::CustomWidgetData(const
+//      QFormBuilderExtra::CustomWidgetData &other)
+extern "C" Q_DECL_EXPORT
+QFormBuilderExtra::CustomWidgetData *ritual_ZN17QFormBuilderExtra16CustomWidgetDataC1ERKS0_(
+    const QFormBuilderExtra::CustomWidgetData *other) {
+  return new QFormBuilderExtra::CustomWidgetData(*other);
+}
+
+//  reads the data member QString
+//      QFormBuilderExtra::CustomWidgetData::addPageMethod
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QFormBuilderExtra16CustomWidgetData13addPageMethod(
+    QFormBuilderExtra::CustomWidgetData *self) {
+  return new QString(self->addPageMethod);
+}
+
+//  writes the data member QString
+//      QFormBuilderExtra::CustomWidgetData::addPageMethod
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QFormBuilderExtra16CustomWidgetData13addPageMethod(
+    QFormBuilderExtra::CustomWidgetData *self,
+    const QString *value) {
+  self->addPageMethod = *value;
+}
+
+//  reads the data member QString QFormBuilderExtra::CustomWidgetData::script
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QFormBuilderExtra16CustomWidgetData6script(
+    QFormBuilderExtra::CustomWidgetData *self) {
+  return new QString(self->script);
+}
+
+//  writes the data member QString
+//      QFormBuilderExtra::CustomWidgetData::script
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QFormBuilderExtra16CustomWidgetData6script(
+    QFormBuilderExtra::CustomWidgetData *self,
+    const QString *value) {
+  self->script = *value;
+}
+
+//  reads the data member QString
+//      QFormBuilderExtra::CustomWidgetData::baseClass
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QFormBuilderExtra16CustomWidgetData9baseClass(
+    QFormBuilderExtra::CustomWidgetData *self) {
+  return new QString(self->baseClass);
+}
+
+//  writes the data member QString
+//      QFormBuilderExtra::CustomWidgetData::baseClass
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QFormBuilderExtra16CustomWidgetData9baseClass(
+    QFormBuilderExtra::CustomWidgetData *self,
+    const QString *value) {
+  self->baseClass = *value;
+}
+
+//  reads the data member bool
+//      QFormBuilderExtra::CustomWidgetData::isContainer
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QFormBuilderExtra16CustomWidgetData11isContainer(
+    QFormBuilderExtra::CustomWidgetData *self) {
+  return self->isContainer;
+}
+
+//  writes the data member bool
+//      QFormBuilderExtra::CustomWidgetData::isContainer
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QFormBuilderExtra16CustomWidgetData11isContainer(
+    QFormBuilderExtra::CustomWidgetData *self,
+    bool value) {
+  self->isContainer = value;
+}

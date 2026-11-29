@@ -250,6 +250,18 @@ class QPlaceMatchRequest(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPlaceMatchRequest:
+    """
+    Gives a new QPlaceMatchRequest made by Qt's copy constructor: a C++
+    QPlaceMatchRequest of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QPlaceMatchRequest(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlaceMatchRequest:
+    """As '__copy__': C++ copies a QPlaceMatchRequest whole."""
+    return QPlaceMatchRequest(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QPlaceMatchRequest) -> bool:
     """

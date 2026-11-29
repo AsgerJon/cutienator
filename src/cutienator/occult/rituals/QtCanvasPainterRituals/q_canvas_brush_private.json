@@ -22,6 +22,8 @@
     "ritual_ZN19QCanvasBrushPrivate6createEPS_": ["address", "address"],
     "ritual_take_QCanvasBrushPrivate": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_get_19QCanvasBrushPrivate4type": ["int", "address"],
+    "ritual_set_19QCanvasBrushPrivate4type": ["nothing", "address", "int"]
   }
 }

@@ -449,3 +449,127 @@ void ritual_drop_QQStyleKitLayout__QQmlListProperty_QQStyleKitLayoutItem(
     QQmlListProperty<QQStyleKitLayoutItem> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QQStyleKitLayoutItem *>
+//      QQStyleKitLayout::m_layoutItems
+extern "C" Q_DECL_EXPORT
+QList<QQStyleKitLayoutItem *> *ritual_get_16QQStyleKitLayout13m_layoutItems(
+    QQStyleKitLayout *self) {
+  return &self->m_layoutItems;
+}
+
+//  writes the data member QList<QQStyleKitLayoutItem *>
+//      QQStyleKitLayout::m_layoutItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQStyleKitLayout13m_layoutItems(
+    QQStyleKitLayout *self,
+    const QList<QQStyleKitLayoutItem *> *value) {
+  self->m_layoutItems = *value;
+}
+
+//  reads the data member QMarginsF QQStyleKitLayout::m_contentMargins
+extern "C" Q_DECL_EXPORT
+QMarginsF *ritual_get_16QQStyleKitLayout16m_contentMargins(
+    QQStyleKitLayout *self) {
+  return &self->m_contentMargins;
+}
+
+//  writes the data member QMarginsF QQStyleKitLayout::m_contentMargins
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQStyleKitLayout16m_contentMargins(
+    QQStyleKitLayout *self,
+    const QMarginsF *value) {
+  self->m_contentMargins = *value;
+}
+
+//  reads the data member QMarginsF QQStyleKitLayout::m_padding
+extern "C" Q_DECL_EXPORT
+QMarginsF *ritual_get_16QQStyleKitLayout9m_padding(QQStyleKitLayout *self) {
+  return &self->m_padding;
+}
+
+//  writes the data member QMarginsF QQStyleKitLayout::m_padding
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQStyleKitLayout9m_padding(
+    QQStyleKitLayout *self,
+    const QMarginsF *value) {
+  self->m_padding = *value;
+}
+
+//  reads the data member qreal QQStyleKitLayout::m_spacing
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QQStyleKitLayout9m_spacing(QQStyleKitLayout *self) {
+  return self->m_spacing;
+}
+
+//  writes the data member qreal QQStyleKitLayout::m_spacing
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQStyleKitLayout9m_spacing(
+    QQStyleKitLayout *self,
+    qreal value) {
+  self->m_spacing = value;
+}
+
+//  reads the data member qreal QQStyleKitLayout::m_implicitWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QQStyleKitLayout15m_implicitWidth(
+    QQStyleKitLayout *self) {
+  return self->m_implicitWidth;
+}
+
+//  writes the data member qreal QQStyleKitLayout::m_implicitWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQStyleKitLayout15m_implicitWidth(
+    QQStyleKitLayout *self,
+    qreal value) {
+  self->m_implicitWidth = value;
+}
+
+//  reads the data member qreal QQStyleKitLayout::m_implicitHeight
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QQStyleKitLayout16m_implicitHeight(
+    QQStyleKitLayout *self) {
+  return self->m_implicitHeight;
+}
+
+//  writes the data member qreal QQStyleKitLayout::m_implicitHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQStyleKitLayout16m_implicitHeight(
+    QQStyleKitLayout *self,
+    qreal value) {
+  self->m_implicitHeight = value;
+}
+
+//  reads the data member bool QQStyleKitLayout::m_mirrored
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQStyleKitLayout10m_mirrored(QQStyleKitLayout *self) {
+  return self->m_mirrored;
+}
+
+//  writes the data member bool QQStyleKitLayout::m_mirrored
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQStyleKitLayout10m_mirrored(
+    QQStyleKitLayout *self,
+    bool value) {
+  self->m_mirrored = value;
+}
+
+//  reads the data member bool QQStyleKitLayout::m_enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQStyleKitLayout9m_enabled(QQStyleKitLayout *self) {
+  return self->m_enabled;
+}
+
+//  writes the data member bool QQStyleKitLayout::m_enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQStyleKitLayout9m_enabled(
+    QQStyleKitLayout *self,
+    bool value) {
+  self->m_enabled = value;
+}

@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QStylePainter(QPainter):
   Every function of Qt's QStylePainter that has a ritual and that Python can
   call so far, 7 names in all: 'begin', 'drawPrimitive', 'drawControl',
   'drawComplexControl', 'drawItemText', 'drawItemPixmap', 'style'. It can be
-  made from Python, in 3 ways; see '__init__'.
+  made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QStylePainter that Python can read are attributes, 2 in all: 'widget',
+  'wstyle'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -89,12 +93,38 @@ class QStylePainter(QPainter):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStylePainter, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  widget = Field()
+  wstyle = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @widget.GET
+  def _getWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget * QStylePainter::widget'.
+    """
+    #  reads the data member QWidget * QStylePainter::widget
+    address = self.uglySide.call('ritual_get_13QStylePainter6widget')
+    from . import QWidget
+    return QWidget._cuteAt(address)
+
+  @wstyle.GET
+  def _getWstyle(self) -> Optional[QStyle]:
+    """
+    Reads Qt's data member 'QStyle * QStylePainter::wstyle'.
+    """
+    #  reads the data member QStyle * QStylePainter::wstyle
+    address = self.uglySide.call('ritual_get_13QStylePainter6wstyle')
+    return QStyle._cuteAt(address)
 
   def style(self) -> Optional[QStyle]:
     """
@@ -116,6 +146,33 @@ class QStylePainter(QPainter):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @widget.SET
+  def _setWidget(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget * QStylePainter::widget'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QWidget
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('widget', value, QWidget, NoneType)
+    #  writes the data member QWidget * QStylePainter::widget
+    self.uglySide.call(
+        'ritual_set_13QStylePainter6widget', self._addressOf(value),
+    )
+
+  @wstyle.SET
+  def _setWstyle(self, value: QStyle) -> None:
+    """
+    Writes Qt's data member 'QStyle * QStylePainter::wstyle'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QStyle, NoneType)):
+      raise TypeException('wstyle', value, QStyle, NoneType)
+    #  writes the data member QStyle * QStylePainter::wstyle
+    self.uglySide.call(
+        'ritual_set_13QStylePainter6wstyle', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

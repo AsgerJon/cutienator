@@ -64,6 +64,48 @@
     ],
     "ritual_ZNK31QHttpServerHttp2ProtocolHandler9getStreamEj": [
       "address", "address", "unsigned int"
+    ],
+    "ritual_get_31QHttpServerHttp2ProtocolHandler8m_server": [
+      "address", "address"
+    ],
+    "ritual_set_31QHttpServerHttp2ProtocolHandler8m_server": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QHttpServerHttp2ProtocolHandler8m_socket": [
+      "address", "address"
+    ],
+    "ritual_set_31QHttpServerHttp2ProtocolHandler8m_socket": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QHttpServerHttp2ProtocolHandler11m_tcpSocket": [
+      "address", "address"
+    ],
+    "ritual_set_31QHttpServerHttp2ProtocolHandler11m_tcpSocket": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QHttpServerHttp2ProtocolHandler8m_filter": [
+      "address", "address"
+    ],
+    "ritual_set_31QHttpServerHttp2ProtocolHandler8m_filter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QHttpServerHttp2ProtocolHandler12m_connection": [
+      "address", "address"
+    ],
+    "ritual_set_31QHttpServerHttp2ProtocolHandler12m_connection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QHttpServerHttp2ProtocolHandler18m_responderCounter": [
+      "int", "address"
+    ],
+    "ritual_set_31QHttpServerHttp2ProtocolHandler18m_responderCounter": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_31QHttpServerHttp2ProtocolHandler15lastActiveTimer": [
+      "address", "address"
+    ],
+    "ritual_set_31QHttpServerHttp2ProtocolHandler15lastActiveTimer": [
+      "nothing", "address", "address"
     ]
   }
 }

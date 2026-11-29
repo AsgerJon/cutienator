@@ -47,6 +47,16 @@
     ],
     "ritual_own_ZN27QBoxPlotLegendMarkerPrivate7updatedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_27QBoxPlotLegendMarkerPrivate5q_ptr": ["address", "address"],
+    "ritual_set_27QBoxPlotLegendMarkerPrivate5q_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QBoxPlotLegendMarkerPrivate8m_series": [
+      "address", "address"
+    ],
+    "ritual_set_27QBoxPlotLegendMarkerPrivate8m_series": [
+      "nothing", "address", "address"
     ]
   }
 }

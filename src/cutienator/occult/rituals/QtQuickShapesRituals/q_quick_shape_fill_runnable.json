@@ -21,6 +21,46 @@
     "ritual_cast_QQuickShapeFillRunnable_QRunnable": ["address", "address"],
     "ritual_take_QQuickShapeFillRunnable": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_23QQuickShapeFillRunnable8orphaned": ["bool", "address"],
+    "ritual_set_23QQuickShapeFillRunnable8orphaned": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QQuickShapeFillRunnable4path": ["address", "address"],
+    "ritual_set_23QQuickShapeFillRunnable4path": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuickShapeFillRunnable9fillColor": ["address", "address"],
+    "ritual_set_23QQuickShapeFillRunnable9fillColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuickShapeFillRunnable24supportsElementIndexUint": [
+      "bool", "address"
+    ],
+    "ritual_set_23QQuickShapeFillRunnable24supportsElementIndexUint": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QQuickShapeFillRunnable18triangulationScale": [
+      "double", "address"
+    ],
+    "ritual_set_23QQuickShapeFillRunnable18triangulationScale": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_23QQuickShapeFillRunnable12fillVertices": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuickShapeFillRunnable12fillVertices": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuickShapeFillRunnable11fillIndices": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuickShapeFillRunnable11fillIndices": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuickShapeFillRunnable9indexType": ["int", "address"],
+    "ritual_set_23QQuickShapeFillRunnable9indexType": [
+      "nothing", "address", "int"
     ]
   }
 }

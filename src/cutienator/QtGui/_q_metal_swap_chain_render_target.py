@@ -40,6 +40,13 @@ class QMetalSwapChainRenderTarget(QRhiSwapChainRenderTarget):
   'devicePixelRatio', 'sampleCount'. None can be made from Python: one comes
   out of a function of another class that gives one back.
 
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'reads the data member QMetalRenderTargetData *
+    QMetalSwapChainRenderTarget::d': gives 'QMetalRenderTargetData', which
+    has no cute class yet.
+
   What has no ritual
   ------------------
 

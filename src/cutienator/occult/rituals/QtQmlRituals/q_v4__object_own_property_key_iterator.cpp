@@ -85,3 +85,69 @@ QV4::PropertyKey *ritual_own_ZN3QV428ObjectOwnPropertyKeyIterator4nextEPKNS_6Obj
           pd,
           attrs));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::ObjectOwnPropertyKeyIterator::ObjectOwnPropertyKeyIterator()
+extern "C" Q_DECL_EXPORT
+QV4::ObjectOwnPropertyKeyIterator *ritual_ZN3QV428ObjectOwnPropertyKeyIteratorC1Ev() {
+  return new CuteQV4_ObjectOwnPropertyKeyIterator();
+}
+
+//  QV4::ObjectOwnPropertyKeyIterator::ObjectOwnPropertyKeyIterator(const
+//      QV4::ObjectOwnPropertyKeyIterator &other)
+extern "C" Q_DECL_EXPORT
+QV4::ObjectOwnPropertyKeyIterator *ritual_ZN3QV428ObjectOwnPropertyKeyIteratorC1ERKS0_(
+    const QV4::ObjectOwnPropertyKeyIterator *other) {
+  return new CuteQV4_ObjectOwnPropertyKeyIterator(*other);
+}
+
+//  reads the data member uint QV4::ObjectOwnPropertyKeyIterator::arrayIndex
+extern "C" Q_DECL_EXPORT
+uint ritual_get_3QV428ObjectOwnPropertyKeyIterator10arrayIndex(
+    QV4::ObjectOwnPropertyKeyIterator *self) {
+  return self->arrayIndex;
+}
+
+//  writes the data member uint QV4::ObjectOwnPropertyKeyIterator::arrayIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV428ObjectOwnPropertyKeyIterator10arrayIndex(
+    QV4::ObjectOwnPropertyKeyIterator *self,
+    uint value) {
+  self->arrayIndex = value;
+}
+
+//  reads the data member uint QV4::ObjectOwnPropertyKeyIterator::memberIndex
+extern "C" Q_DECL_EXPORT
+uint ritual_get_3QV428ObjectOwnPropertyKeyIterator11memberIndex(
+    QV4::ObjectOwnPropertyKeyIterator *self) {
+  return self->memberIndex;
+}
+
+//  writes the data member uint
+//      QV4::ObjectOwnPropertyKeyIterator::memberIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV428ObjectOwnPropertyKeyIterator11memberIndex(
+    QV4::ObjectOwnPropertyKeyIterator *self,
+    uint value) {
+  self->memberIndex = value;
+}
+
+//  reads the data member bool
+//      QV4::ObjectOwnPropertyKeyIterator::iterateOverSymbols
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV428ObjectOwnPropertyKeyIterator18iterateOverSymbols(
+    QV4::ObjectOwnPropertyKeyIterator *self) {
+  return self->iterateOverSymbols;
+}
+
+//  writes the data member bool
+//      QV4::ObjectOwnPropertyKeyIterator::iterateOverSymbols
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV428ObjectOwnPropertyKeyIterator18iterateOverSymbols(
+    QV4::ObjectOwnPropertyKeyIterator *self,
+    bool value) {
+  self->iterateOverSymbols = value;
+}

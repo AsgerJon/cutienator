@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -34,7 +37,9 @@ class QSerialPortErrorInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QSerialPortErrorInfo yet. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'. The data members of Qt's QSerialPortErrorInfo
+  that Python can read are attributes, 2 in all: 'errorCode', 'errorString';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,6 +90,13 @@ class QSerialPortErrorInfo(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSerialPortErrorInfo, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  errorCode = Field()
+  errorString = Field()
 
   #  Virtual Variables
 
@@ -92,9 +104,59 @@ class QSerialPortErrorInfo(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @errorCode.GET
+  def _getErrorCode(self) -> QSerialPort.SerialPortError:
+    """
+    Reads Qt's data member 'QSerialPort::SerialPortError
+    QSerialPortErrorInfo::errorCode'.
+    """
+    #  reads the data member QSerialPort::SerialPortError
+    #      QSerialPortErrorInfo::errorCode
+    return QSerialPort.SerialPortError(self.uglySide.call(
+        'ritual_get_20QSerialPortErrorInfo9errorCode',
+    ))
+
+  @errorString.GET
+  def _getErrorString(self) -> str:
+    """
+    Reads Qt's data member 'QString QSerialPortErrorInfo::errorString'.
+    """
+    #  reads the data member QString QSerialPortErrorInfo::errorString
+    return self.uglySide.call(
+        'ritual_get_20QSerialPortErrorInfo11errorString',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @errorCode.SET
+  def _setErrorCode(self, value: QSerialPort.SerialPortError) -> None:
+    """
+    Writes Qt's data member 'QSerialPort::SerialPortError
+    QSerialPortErrorInfo::errorCode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSerialPort.SerialPortError):
+      raise TypeException('errorCode', value, QSerialPort.SerialPortError)
+    #  writes the data member QSerialPort::SerialPortError
+    #      QSerialPortErrorInfo::errorCode
+    self.uglySide.call(
+        'ritual_set_20QSerialPortErrorInfo9errorCode', value.value,
+    )
+
+  @errorString.SET
+  def _setErrorString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSerialPortErrorInfo::errorString'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('errorString', value, str)
+    #  writes the data member QString QSerialPortErrorInfo::errorString
+    self.uglySide.call(
+        'ritual_set_20QSerialPortErrorInfo11errorString', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -103,6 +165,18 @@ class QSerialPortErrorInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSerialPortErrorInfo:
+    """
+    Gives a new QSerialPortErrorInfo made by Qt's copy constructor: a C++
+    QSerialPortErrorInfo of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSerialPortErrorInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> QSerialPortErrorInfo:
+    """As '__copy__': C++ copies a QSerialPortErrorInfo whole."""
+    return QSerialPortErrorInfo(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,6 +217,29 @@ class QSerialPortErrorInfo(CuteMixin, metaclass=MetaCute):
         'ritual_ZN20QSerialPortErrorInfoC1EN11QSerialPort15SerialPortErrorE'
         'RK7QString',
         newErrorCode.value, newErrorString,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSerialPortErrorInfo) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSerialPortErrorInfo::QSerialPortErrorInfo(const QSerialPortErrorInfo
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qserialporterrorinfo.html#QSerialPortErrorInfo
+
+    Parameters
+    ----------
+
+    other : QSerialPortErrorInfo
+      Passed on as a value: Qt reads the C++ QSerialPortErrorInfo, which
+      stays Python's own.
+    """
+    #  QSerialPortErrorInfo::QSerialPortErrorInfo(const QSerialPortErrorInfo
+    #      &other)
+    self._noteCreation(QSerialPortErrorInfo, lambda: Rituals.call(
+        'ritual_ZN20QSerialPortErrorInfoC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

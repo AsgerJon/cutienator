@@ -15,19 +15,29 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
+from ..QtGui import QRhiTextureRenderTarget
 from . import QSSGRenderGraphObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from . import QSSGRenderContextInterface
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QSSGRenderContextInterface = WAIT['QSSGRenderContextInterface']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSSGRenderUserPass(QSSGRenderGraphObject):
@@ -44,7 +54,12 @@ class QSSGRenderUserPass(QSSGRenderGraphObject):
   Every function of Qt's QSSGRenderUserPass that has a ritual and that Python
   can call so far, 7 names in all: 'isDirty', 'markDirty', 'clearDirty',
   'isReady', 'finalizeShaders', 'setDependencyIndex', 'resetCommands'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSSGRenderUserPass that Python can read are attributes, 13 in all:
+  'commands', 'key', 'clearColor', 'renderTargetFlags', 'materialMode',
+  'overrideMaterial', 'shaderAugmentation', 'depthStencilClearValue',
+  'passMode', 'role', 'm_dirtyFlags', 'm_state', 'm_dependencyIndex'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -136,12 +151,189 @@ class QSSGRenderUserPass(QSSGRenderGraphObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRenderUserPass, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  commands = Field()
+  key = Field()
+  clearColor = Field()
+  renderTargetFlags = Field()
+  materialMode = Field()
+  overrideMaterial = Field()
+  shaderAugmentation = Field()
+  depthStencilClearValue = Field()
+  passMode = Field()
+  role = Field()
+  m_dirtyFlags = Field()
+  m_state = Field()
+  m_dependencyIndex = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @commands.GET
+  def _getCommands(self) -> QList[QSSGCommand]:
+    """
+    Reads Qt's data member 'QVector<QSSGCommand *>
+    QSSGRenderUserPass::commands' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSSGRenderUserPass. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QSSGCommand *>
+    #      QSSGRenderUserPass::commands
+    address = self.uglySide.call('ritual_get_18QSSGRenderUserPass8commands')
+    from . import QSSGCommand
+    return QList[QSSGCommand]._cuteInside(address, self)
+
+  @key.GET
+  def _getKey(self) -> str:
+    """
+    Reads Qt's data member 'QString QSSGRenderUserPass::key'.
+    """
+    #  reads the data member QString QSSGRenderUserPass::key
+    return self.uglySide.call('ritual_get_18QSSGRenderUserPass3key')
+
+  @clearColor.GET
+  def _getClearColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QSSGRenderUserPass::clearColor' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSSGRenderUserPass. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColor QSSGRenderUserPass::clearColor
+    address = self.uglySide.call(
+        'ritual_get_18QSSGRenderUserPass10clearColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @renderTargetFlags.GET
+  def _getRenderTargetFlags(self) -> QRhiTextureRenderTarget.Flags:
+    """
+    Reads Qt's data member 'QRhiTextureRenderTarget::Flags
+    QSSGRenderUserPass::renderTargetFlags'.
+    """
+    #  reads the data member QRhiTextureRenderTarget::Flags
+    #      QSSGRenderUserPass::renderTargetFlags
+    return QRhiTextureRenderTarget.Flags(self.uglySide.call(
+        'ritual_get_18QSSGRenderUserPass17renderTargetFlags',
+    ))
+
+  @materialMode.GET
+  def _getMaterialMode(self) -> MaterialModes:
+    """
+    Reads Qt's data member 'QSSGRenderUserPass::MaterialModes
+    QSSGRenderUserPass::materialMode'.
+    """
+    #  reads the data member MaterialModes QSSGRenderUserPass::materialMode
+    return QSSGRenderUserPass.MaterialModes(self.uglySide.call(
+        'ritual_get_18QSSGRenderUserPass12materialMode',
+    ))
+
+  @overrideMaterial.GET
+  def _getOverrideMaterial(self) -> Optional[QSSGRenderGraphObject]:
+    """
+    Reads Qt's data member 'QSSGRenderGraphObject *
+    QSSGRenderUserPass::overrideMaterial'.
+    """
+    #  reads the data member QSSGRenderGraphObject *
+    #      QSSGRenderUserPass::overrideMaterial
+    address = self.uglySide.call(
+        'ritual_get_18QSSGRenderUserPass16overrideMaterial',
+    )
+    return QSSGRenderGraphObject._cuteAt(address)
+
+  @shaderAugmentation.GET
+  def _getShaderAugmentation(self) -> QSSGUserShaderAugmentation:
+    """
+    Reads Qt's data member 'QSSGUserShaderAugmentation
+    QSSGRenderUserPass::shaderAugmentation' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGRenderUserPass. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGUserShaderAugmentation
+    #      QSSGRenderUserPass::shaderAugmentation
+    address = self.uglySide.call(
+        'ritual_get_18QSSGRenderUserPass18shaderAugmentation',
+    )
+    from . import QSSGUserShaderAugmentation
+    return QSSGUserShaderAugmentation._cuteInside(address, self)
+
+  @depthStencilClearValue.GET
+  def _getDepthStencilClearValue(self) -> QRhiDepthStencilClearValue:
+    """
+    Reads Qt's data member 'QRhiDepthStencilClearValue
+    QSSGRenderUserPass::depthStencilClearValue' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSSGRenderUserPass. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRhiDepthStencilClearValue
+    #      QSSGRenderUserPass::depthStencilClearValue
+    address = self.uglySide.call(
+        'ritual_get_18QSSGRenderUserPass22depthStencilClearValue',
+    )
+    from ..QtGui import QRhiDepthStencilClearValue
+    return QRhiDepthStencilClearValue._cuteInside(address, self)
+
+  @passMode.GET
+  def _getPassMode(self) -> PassModes:
+    """
+    Reads Qt's data member 'QSSGRenderUserPass::PassModes
+    QSSGRenderUserPass::passMode'.
+    """
+    #  reads the data member PassModes QSSGRenderUserPass::passMode
+    return QSSGRenderUserPass.PassModes(self.uglySide.call(
+        'ritual_get_18QSSGRenderUserPass8passMode',
+    ))
+
+  @role.GET
+  def _getRole(self) -> Role:
+    """
+    Reads Qt's data member 'QSSGRenderUserPass::Role
+    QSSGRenderUserPass::role'.
+    """
+    #  reads the data member Role QSSGRenderUserPass::role
+    return QSSGRenderUserPass.Role(self.uglySide.call(
+        'ritual_get_18QSSGRenderUserPass4role',
+    ))
+
+  @m_dirtyFlags.GET
+  def _getM_dirtyFlags(self) -> int:
+    """
+    Reads Qt's data member 'QSSGRenderUserPass::FlagT
+    QSSGRenderUserPass::m_dirtyFlags'.
+    """
+    #  reads the data member FlagT QSSGRenderUserPass::m_dirtyFlags
+    return self.uglySide.call(
+        'ritual_get_18QSSGRenderUserPass12m_dirtyFlags',
+    )
+
+  @m_state.GET
+  def _getM_state(self) -> State:
+    """
+    Reads Qt's data member 'QSSGRenderUserPass::State
+    QSSGRenderUserPass::m_state'.
+    """
+    #  reads the data member State QSSGRenderUserPass::m_state
+    return QSSGRenderUserPass.State(self.uglySide.call(
+        'ritual_get_18QSSGRenderUserPass7m_state',
+    ))
+
+  @m_dependencyIndex.GET
+  def _getM_dependencyIndex(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QSSGRenderUserPass::m_dependencyIndex'.
+    """
+    #  reads the data member quint32 QSSGRenderUserPass::m_dependencyIndex
+    return self.uglySide.call(
+        'ritual_get_18QSSGRenderUserPass17m_dependencyIndex',
+    )
 
   @overload(DirtyFlag)
   def isDirty(self, flag: DirtyFlag) -> bool:
@@ -173,6 +365,209 @@ class QSSGRenderUserPass(QSSGRenderGraphObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @commands.SET
+  def _setCommands(self, value: QList[QSSGCommand]) -> None:
+    """
+    Writes Qt's data member 'QVector<QSSGCommand *>
+    QSSGRenderUserPass::commands'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSSGCommand
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGCommand](value)
+    if not isinstance(value, QList[QSSGCommand]):
+      raise TypeException('commands', value, QList[QSSGCommand])
+    #  writes the data member QVector<QSSGCommand *>
+    #      QSSGRenderUserPass::commands
+    self.uglySide.call(
+        'ritual_set_18QSSGRenderUserPass8commands', self._valueOf(value),
+    )
+
+  @key.SET
+  def _setKey(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSSGRenderUserPass::key'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('key', value, str)
+    #  writes the data member QString QSSGRenderUserPass::key
+    self.uglySide.call('ritual_set_18QSSGRenderUserPass3key', value)
+
+  @clearColor.SET
+  def _setClearColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QSSGRenderUserPass::clearColor'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('clearColor', value, QColor)
+    #  writes the data member QColor QSSGRenderUserPass::clearColor
+    self.uglySide.call(
+        'ritual_set_18QSSGRenderUserPass10clearColor', self._valueOf(value),
+    )
+
+  @renderTargetFlags.SET
+  def _setRenderTargetFlags(
+      self,
+      value: QRhiTextureRenderTarget.Flags,
+  ) -> None:
+    """
+    Writes Qt's data member 'QRhiTextureRenderTarget::Flags
+    QSSGRenderUserPass::renderTargetFlags'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiTextureRenderTarget.Flags):
+      raise TypeException(
+          'renderTargetFlags', value, QRhiTextureRenderTarget.Flags)
+    #  writes the data member QRhiTextureRenderTarget::Flags
+    #      QSSGRenderUserPass::renderTargetFlags
+    self.uglySide.call(
+        'ritual_set_18QSSGRenderUserPass17renderTargetFlags', value.value,
+    )
+
+  @materialMode.SET
+  def _setMaterialMode(self, value: MaterialModes) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderUserPass::MaterialModes
+    QSSGRenderUserPass::materialMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderUserPass.MaterialModes):
+      raise TypeException(
+          'materialMode', value, QSSGRenderUserPass.MaterialModes)
+    #  writes the data member MaterialModes QSSGRenderUserPass::materialMode
+    self.uglySide.call(
+        'ritual_set_18QSSGRenderUserPass12materialMode', value.value,
+    )
+
+  @overrideMaterial.SET
+  def _setOverrideMaterial(self, value: QSSGRenderGraphObject) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderGraphObject *
+    QSSGRenderUserPass::overrideMaterial'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSSGRenderGraphObject, NoneType)):
+      raise TypeException(
+          'overrideMaterial', value, QSSGRenderGraphObject, NoneType)
+    #  writes the data member QSSGRenderGraphObject *
+    #      QSSGRenderUserPass::overrideMaterial
+    self.uglySide.call(
+        'ritual_set_18QSSGRenderUserPass16overrideMaterial',
+        self._addressOf(value),
+    )
+
+  @shaderAugmentation.SET
+  def _setShaderAugmentation(
+      self,
+      value: QSSGUserShaderAugmentation,
+  ) -> None:
+    """
+    Writes Qt's data member 'QSSGUserShaderAugmentation
+    QSSGRenderUserPass::shaderAugmentation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSSGUserShaderAugmentation
+    if not isinstance(value, QSSGUserShaderAugmentation):
+      raise TypeException(
+          'shaderAugmentation', value, QSSGUserShaderAugmentation)
+    #  writes the data member QSSGUserShaderAugmentation
+    #      QSSGRenderUserPass::shaderAugmentation
+    self.uglySide.call(
+        'ritual_set_18QSSGRenderUserPass18shaderAugmentation',
+        self._valueOf(value),
+    )
+
+  @depthStencilClearValue.SET
+  def _setDepthStencilClearValue(
+      self,
+      value: QRhiDepthStencilClearValue,
+  ) -> None:
+    """
+    Writes Qt's data member 'QRhiDepthStencilClearValue
+    QSSGRenderUserPass::depthStencilClearValue'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiDepthStencilClearValue
+    if not isinstance(value, QRhiDepthStencilClearValue):
+      raise TypeException(
+          'depthStencilClearValue', value, QRhiDepthStencilClearValue)
+    #  writes the data member QRhiDepthStencilClearValue
+    #      QSSGRenderUserPass::depthStencilClearValue
+    self.uglySide.call(
+        'ritual_set_18QSSGRenderUserPass22depthStencilClearValue',
+        self._valueOf(value),
+    )
+
+  @passMode.SET
+  def _setPassMode(self, value: PassModes) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderUserPass::PassModes
+    QSSGRenderUserPass::passMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderUserPass.PassModes):
+      raise TypeException('passMode', value, QSSGRenderUserPass.PassModes)
+    #  writes the data member PassModes QSSGRenderUserPass::passMode
+    self.uglySide.call(
+        'ritual_set_18QSSGRenderUserPass8passMode', value.value,
+    )
+
+  @role.SET
+  def _setRole(self, value: Role) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderUserPass::Role
+    QSSGRenderUserPass::role'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderUserPass.Role):
+      raise TypeException('role', value, QSSGRenderUserPass.Role)
+    #  writes the data member Role QSSGRenderUserPass::role
+    self.uglySide.call('ritual_set_18QSSGRenderUserPass4role', value.value)
+
+  @m_dirtyFlags.SET
+  def _setM_dirtyFlags(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderUserPass::FlagT
+    QSSGRenderUserPass::m_dirtyFlags'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dirtyFlags', value, int)
+    #  writes the data member FlagT QSSGRenderUserPass::m_dirtyFlags
+    self.uglySide.call(
+        'ritual_set_18QSSGRenderUserPass12m_dirtyFlags', value,
+    )
+
+  @m_state.SET
+  def _setM_state(self, value: State) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderUserPass::State
+    QSSGRenderUserPass::m_state'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderUserPass.State):
+      raise TypeException('m_state', value, QSSGRenderUserPass.State)
+    #  writes the data member State QSSGRenderUserPass::m_state
+    self.uglySide.call(
+        'ritual_set_18QSSGRenderUserPass7m_state', value.value,
+    )
+
+  @m_dependencyIndex.SET
+  def _setM_dependencyIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QSSGRenderUserPass::m_dependencyIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dependencyIndex', value, int)
+    #  writes the data member quint32 QSSGRenderUserPass::m_dependencyIndex
+    self.uglySide.call(
+        'ritual_set_18QSSGRenderUserPass17m_dependencyIndex', value,
+    )
 
   @overload(int)
   def setDependencyIndex(self, index: int) -> None:
@@ -310,3 +705,16 @@ class QSSGRenderUserPass(QSSGRenderGraphObject):
     """
     #  void QSSGRenderUserPass::resetCommands()
     self.uglySide.call('ritual_ZN18QSSGRenderUserPass13resetCommandsEv')
+
+
+#  Qt's 'QList<QSSGRenderUserPass *>': the list of QSSGRenderUserPass, which
+#  'QList[QSSGRenderUserPass]' gives. It is made here, so that there is one
+#  as soon as there can be a QSSGRenderUserPass.
+QList.createKind(
+    QSSGRenderUserPass, 'address',
+    make='ritual_list_make_QSSGRenderUserPass_ptr',
+    add='ritual_list_add_QSSGRenderUserPass_ptr',
+    size='ritual_list_size_QSSGRenderUserPass_ptr',
+    at='ritual_list_at_QSSGRenderUserPass_ptr',
+    drop='ritual_list_drop_QSSGRenderUserPass_ptr',
+)

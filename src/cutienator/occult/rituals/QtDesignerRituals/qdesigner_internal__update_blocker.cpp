@@ -20,3 +20,32 @@ void ritual_ZN18qdesigner_internal13UpdateBlockerD1Ev(
     qdesigner_internal::UpdateBlocker *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QWidget *
+//      qdesigner_internal::UpdateBlocker::m_widget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18qdesigner_internal13UpdateBlocker8m_widget(
+    qdesigner_internal::UpdateBlocker *self) {
+  return self->m_widget;
+}
+
+//  writes the data member QWidget *
+//      qdesigner_internal::UpdateBlocker::m_widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal13UpdateBlocker8m_widget(
+    qdesigner_internal::UpdateBlocker *self,
+    QWidget *value) {
+  self->m_widget = value;
+}
+
+//  reads the data member const bool
+//      qdesigner_internal::UpdateBlocker::m_enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18qdesigner_internal13UpdateBlocker9m_enabled(
+    qdesigner_internal::UpdateBlocker *self) {
+  return self->m_enabled;
+}

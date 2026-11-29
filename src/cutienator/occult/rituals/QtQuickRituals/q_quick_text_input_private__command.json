@@ -9,6 +9,46 @@
     "ritual_ZN22QQuickTextInputPrivate7CommandC1ENS_11CommandTypeEi5QCharii": [
       "address", "int", "int", "address", "int", "int"
     ],
-    "ritual_ZN22QQuickTextInputPrivate7CommandD1Ev": ["nothing", "address"]
+    "ritual_ZN22QQuickTextInputPrivate7CommandD1Ev": ["nothing", "address"],
+    "ritual_ZN22QQuickTextInputPrivate7CommandC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_22QQuickTextInputPrivate7Command4type": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QQuickTextInputPrivate7Command4type": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QQuickTextInputPrivate7Command2uc": ["address", "address"],
+    "ritual_set_22QQuickTextInputPrivate7Command2uc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTextInputPrivate7Command3pos": ["int", "address"],
+    "ritual_set_22QQuickTextInputPrivate7Command3pos": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickTextInputPrivate7Command8selStart": [
+      "int", "address"
+    ],
+    "ritual_set_22QQuickTextInputPrivate7Command8selStart": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickTextInputPrivate7Command6selEnd": ["int", "address"],
+    "ritual_set_22QQuickTextInputPrivate7Command6selEnd": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QQuickTextInputPrivate__Command": ["address"],
+    "ritual_list_add_QQuickTextInputPrivate__Command": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuickTextInputPrivate__Command": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQuickTextInputPrivate__Command": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuickTextInputPrivate__Command": [
+      "nothing", "address"
+    ]
   }
 }

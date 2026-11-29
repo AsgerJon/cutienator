@@ -17,6 +17,7 @@ from typing import TYPE_CHECKING
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -43,6 +44,13 @@ class Rearranger(CuteMixin, metaclass=MetaCute):
   - Qt's 'QMdi::Rearranger::~Rearranger()': the destructor: Python never
     removes a C++ QMdi::Rearranger.
 
+  What has no ritual
+  ------------------
+
+  1 of the 4 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -55,8 +63,8 @@ class Rearranger(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QMdi::Rearranger.
   - Each name of Qt's QMdi::Rearranger that has no cute function yet,
-    'rearrange', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    '__init__', 'rearrange', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QMdi::Rearranger, each a class in here as in
@@ -157,6 +165,19 @@ class Rearranger(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QMdi::Rearranger::Rearranger()': the class is abstract, so C++
+    cannot make one, and the C++ class of ours does not fill in every
+    function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QMdi.Rearranger.__init__' has no cute function yet. Qt's "
+        "'QMdi::Rearranger::Rearranger()': the class is abstract, so C++ "
+        "cannot make one, and the C++ class of ours does not fill in every "
+        "function it leaves open.")
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -189,3 +210,16 @@ class Rearranger(CuteMixin, metaclass=MetaCute):
         "QMdi::Rearranger::rearrange(QList<QWidget *> &widgets, const QRect "
         "&domain) const': names 'QList<QWidget *>', which has no cute class "
         "yet.")
+
+
+#  Qt's 'QList<QMdi::Rearranger *>': the list of QMdi::Rearranger, which
+#  'QList[Rearranger]' gives. It is made here, so that there is one as soon
+#  as there can be a QMdi::Rearranger.
+QList.createKind(
+    Rearranger, 'address',
+    make='ritual_list_make_QMdi__Rearranger_ptr',
+    add='ritual_list_add_QMdi__Rearranger_ptr',
+    size='ritual_list_size_QMdi__Rearranger_ptr',
+    at='ritual_list_at_QMdi__Rearranger_ptr',
+    drop='ritual_list_drop_QMdi__Rearranger_ptr',
+)

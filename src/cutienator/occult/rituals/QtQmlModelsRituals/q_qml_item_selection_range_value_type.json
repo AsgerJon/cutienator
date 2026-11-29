@@ -64,6 +64,14 @@
     "ritual_ZNK31QQmlItemSelectionRangeValueTypecv19QItemSelectionRangeEv": [
       "address", "address"
     ],
-    "ritual_ZN31QQmlItemSelectionRangeValueTypeD1Ev": ["nothing", "address"]
+    "ritual_ZN31QQmlItemSelectionRangeValueTypeD1Ev": ["nothing", "address"],
+    "ritual_ZN31QQmlItemSelectionRangeValueTypeC1Ev": ["address"],
+    "ritual_ZN31QQmlItemSelectionRangeValueTypeC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_31QQmlItemSelectionRangeValueType1v": ["address", "address"],
+    "ritual_set_31QQmlItemSelectionRangeValueType1v": [
+      "nothing", "address", "address"
+    ]
   }
 }

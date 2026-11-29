@@ -91,9 +91,8 @@ class QHttpServerPrivate(QAbstractHttpServerPrivate):
     What exists
     -----------
 
-    No function of Qt's QHttpServerPrivate::AfterRequestHandler yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QHttpServerPrivate::AfterRequestHandler yet. It can
+    be made from Python, in 1 way; see '__init__'.
 
     What to expect
     --------------
@@ -148,6 +147,22 @@ class QHttpServerPrivate(QAbstractHttpServerPrivate):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QHttpServerPrivate::AfterRequestHandler::AfterRequestHandler()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qhttpserverprivate-afterrequesthandler.html
+      """
+      #  QHttpServerPrivate::AfterRequestHandler::AfterRequestHandler()
+      self._noteCreation(
+          QHttpServerPrivate.AfterRequestHandler, lambda: Rituals.call(
+              'ritual_ZN18QHttpServerPrivate19AfterRequestHandlerC1Ev',
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -176,9 +191,8 @@ class QHttpServerPrivate(QAbstractHttpServerPrivate):
     What exists
     -----------
 
-    No function of Qt's QHttpServerPrivate::MissingHandler yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QHttpServerPrivate::MissingHandler yet. It can be
+    made from Python, in 1 way; see '__init__'.
 
     What to expect
     --------------
@@ -232,6 +246,22 @@ class QHttpServerPrivate(QAbstractHttpServerPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QHttpServerPrivate::MissingHandler::MissingHandler()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qhttpserverprivate-missinghandler.html
+      """
+      #  QHttpServerPrivate::MissingHandler::MissingHandler()
+      self._noteCreation(
+          QHttpServerPrivate.MissingHandler, lambda: Rituals.call(
+              'ritual_ZN18QHttpServerPrivate14MissingHandlerC1Ev',
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

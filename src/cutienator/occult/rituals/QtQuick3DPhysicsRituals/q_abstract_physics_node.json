@@ -122,6 +122,75 @@
     ],
     "ritual_drop_QAbstractPhysicsNode__QQmlListProperty_QAbstractCollisionShape": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_20QAbstractPhysicsNode17m_collisionShapes": [
+      "address", "address"
+    ],
+    "ritual_set_20QAbstractPhysicsNode17m_collisionShapes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QAbstractPhysicsNode13m_shapesDirty": ["bool", "address"],
+    "ritual_set_20QAbstractPhysicsNode13m_shapesDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QAbstractPhysicsNode20m_sendContactReports": [
+      "bool", "address"
+    ],
+    "ritual_set_20QAbstractPhysicsNode20m_sendContactReports": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QAbstractPhysicsNode23m_receiveContactReports": [
+      "bool", "address"
+    ],
+    "ritual_set_20QAbstractPhysicsNode23m_receiveContactReports": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QAbstractPhysicsNode20m_sendTriggerReports": [
+      "bool", "address"
+    ],
+    "ritual_set_20QAbstractPhysicsNode20m_sendTriggerReports": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QAbstractPhysicsNode23m_receiveTriggerReports": [
+      "bool", "address"
+    ],
+    "ritual_set_20QAbstractPhysicsNode23m_receiveTriggerReports": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QAbstractPhysicsNode17m_hasStaticShapes": [
+      "bool", "address"
+    ],
+    "ritual_set_20QAbstractPhysicsNode17m_hasStaticShapes": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QAbstractPhysicsNode13m_filterGroup": ["int", "address"],
+    "ritual_set_20QAbstractPhysicsNode13m_filterGroup": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QAbstractPhysicsNode20m_filterIgnoreGroups": [
+      "int", "address"
+    ],
+    "ritual_set_20QAbstractPhysicsNode20m_filterIgnoreGroups": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QAbstractPhysicsNode14m_filtersDirty": ["bool", "address"],
+    "ritual_set_20QAbstractPhysicsNode14m_filtersDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QAbstractPhysicsNode15m_backendObject": [
+      "address", "address"
+    ],
+    "ritual_set_20QAbstractPhysicsNode15m_backendObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QAbstractPhysicsNode_ptr": ["address"],
+    "ritual_list_add_QAbstractPhysicsNode_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QAbstractPhysicsNode_ptr": ["long long", "address"],
+    "ritual_list_at_QAbstractPhysicsNode_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QAbstractPhysicsNode_ptr": ["nothing", "address"]
   }
 }

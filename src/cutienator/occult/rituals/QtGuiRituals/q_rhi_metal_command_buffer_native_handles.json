@@ -7,6 +7,22 @@
   "sigils": {
     "ritual_ZN35QRhiMetalCommandBufferNativeHandlesD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN35QRhiMetalCommandBufferNativeHandlesC1Ev": ["address"],
+    "ritual_ZN35QRhiMetalCommandBufferNativeHandlesC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_35QRhiMetalCommandBufferNativeHandles13commandBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_35QRhiMetalCommandBufferNativeHandles13commandBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QRhiMetalCommandBufferNativeHandles7encoder": [
+      "address", "address"
+    ],
+    "ritual_set_35QRhiMetalCommandBufferNativeHandles7encoder": [
+      "nothing", "address", "address"
     ]
   }
 }

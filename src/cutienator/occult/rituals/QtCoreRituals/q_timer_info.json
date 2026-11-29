@@ -8,6 +8,22 @@
     "ritual_ZN10QTimerInfoC1EN2Qt7TimerIdENSt6chrono8durationIlSt5ratioILl1ELl1000000000EEEENS0_9TimerTypeEP7QObject": [
       "address", "int", "long long", "int", "address"
     ],
-    "ritual_ZN10QTimerInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN10QTimerInfoD1Ev": ["nothing", "address"],
+    "ritual_ZN10QTimerInfoC1ERKS_": ["address", "address"],
+    "ritual_get_10QTimerInfo8interval": ["long long", "address"],
+    "ritual_set_10QTimerInfo8interval": ["nothing", "address", "long long"],
+    "ritual_get_10QTimerInfo2id": ["int", "address"],
+    "ritual_set_10QTimerInfo2id": ["nothing", "address", "int"],
+    "ritual_get_10QTimerInfo9timerType": ["int", "address"],
+    "ritual_set_10QTimerInfo9timerType": ["nothing", "address", "int"],
+    "ritual_get_10QTimerInfo3obj": ["address", "address"],
+    "ritual_set_10QTimerInfo3obj": ["nothing", "address", "address"],
+    "ritual_get_10QTimerInfo11activateRef": ["address", "address"],
+    "ritual_set_10QTimerInfo11activateRef": ["nothing", "address", "address"],
+    "ritual_list_make_QTimerInfo_ptr": ["address"],
+    "ritual_list_add_QTimerInfo_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QTimerInfo_ptr": ["long long", "address"],
+    "ritual_list_at_QTimerInfo_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QTimerInfo_ptr": ["nothing", "address"]
   }
 }

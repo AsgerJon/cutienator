@@ -24,3 +24,72 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QSSGRenderableImageD1Ev(QSSGRenderableImage *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGRenderableImage::QSSGRenderableImage(const QSSGRenderableImage
+//      &other)
+extern "C" Q_DECL_EXPORT
+QSSGRenderableImage *ritual_ZN19QSSGRenderableImageC1ERKS_(
+    const QSSGRenderableImage *other) {
+  return new QSSGRenderableImage(*other);
+}
+
+//  reads the data member const QSSGRenderImage &
+//      QSSGRenderableImage::m_imageNode
+extern "C" Q_DECL_EXPORT
+const QSSGRenderImage *ritual_get_19QSSGRenderableImage11m_imageNode(
+    QSSGRenderableImage *self) {
+  return &(self->m_imageNode);
+}
+
+//  reads the data member QSSGRenderImageTexture
+//      QSSGRenderableImage::m_texture
+extern "C" Q_DECL_EXPORT
+QSSGRenderImageTexture *ritual_get_19QSSGRenderableImage9m_texture(
+    QSSGRenderableImage *self) {
+  return &self->m_texture;
+}
+
+//  writes the data member QSSGRenderImageTexture
+//      QSSGRenderableImage::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGRenderableImage9m_texture(
+    QSSGRenderableImage *self,
+    const QSSGRenderImageTexture *value) {
+  self->m_texture = *value;
+}
+
+//  reads the data member QSSGRenderableImage *
+//      QSSGRenderableImage::m_nextImage
+extern "C" Q_DECL_EXPORT
+QSSGRenderableImage *ritual_get_19QSSGRenderableImage11m_nextImage(
+    QSSGRenderableImage *self) {
+  return self->m_nextImage;
+}
+
+//  writes the data member QSSGRenderableImage *
+//      QSSGRenderableImage::m_nextImage
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGRenderableImage11m_nextImage(
+    QSSGRenderableImage *self,
+    QSSGRenderableImage *value) {
+  self->m_nextImage = value;
+}
+
+//  reads the data member Type QSSGRenderableImage::m_mapType
+extern "C" Q_DECL_EXPORT
+QSSGRenderableImage::Type ritual_get_19QSSGRenderableImage9m_mapType(
+    QSSGRenderableImage *self) {
+  return self->m_mapType;
+}
+
+//  writes the data member Type QSSGRenderableImage::m_mapType
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGRenderableImage9m_mapType(
+    QSSGRenderableImage *self,
+    QSSGRenderableImage::Type value) {
+  self->m_mapType = value;
+}

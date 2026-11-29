@@ -240,6 +240,18 @@ class QProtobufOneof(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QProtobufOneof:
+    """
+    Gives a new QtProtobufPrivate::QProtobufOneof made by Qt's copy
+    constructor: a C++ QtProtobufPrivate::QProtobufOneof of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QProtobufOneof(self)
+
+  def __deepcopy__(self, memo: dict) -> QProtobufOneof:
+    """As '__copy__': C++ copies a QtProtobufPrivate::QProtobufOneof whole."""
+    return QProtobufOneof(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QProtobufOneof) -> bool:
     """

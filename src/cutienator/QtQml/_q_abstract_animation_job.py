@@ -15,10 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QInheritedListNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -61,7 +64,14 @@ class QAbstractAnimationJob(QInheritedListNode):
   'updateState', 'updateDirection', 'topLevelAnimationLoopChanged',
   'debugAnimation', 'fireTopLevelAnimationLoopChanged', 'setState',
   'finished', 'stateChanged', 'currentLoopChanged', 'currentTimeChanged'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QAbstractAnimationJob that Python can read are attributes, 18 in all:
+  'm_selfDeletable', 'm_loopCount', 'm_group', 'm_direction', 'm_state',
+  'm_totalCurrentTime', 'm_currentTime', 'm_currentLoop',
+  'm_uncontrolledFinishTime', 'm_currentLoopStartTime', 'm_timer',
+  'm_hasRegisteredTimer', 'm_isPause', 'm_isGroup', 'm_disableUserControl',
+  'm_hasCurrentTimeChangeListeners', 'm_isRenderThreadJob',
+  'm_isRenderThreadProxy'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -204,12 +214,262 @@ class QAbstractAnimationJob(QInheritedListNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractAnimationJob, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_selfDeletable = Field()
+  m_loopCount = Field()
+  m_group = Field()
+  m_direction = Field()
+  m_state = Field()
+  m_totalCurrentTime = Field()
+  m_currentTime = Field()
+  m_currentLoop = Field()
+  m_uncontrolledFinishTime = Field()
+  m_currentLoopStartTime = Field()
+  m_timer = Field()
+  m_hasRegisteredTimer = Field()
+  m_isPause = Field()
+  m_isGroup = Field()
+  m_disableUserControl = Field()
+  m_hasCurrentTimeChangeListeners = Field()
+  m_isRenderThreadJob = Field()
+  m_isRenderThreadProxy = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_selfDeletable.GET
+  def _getM_selfDeletable(self) -> SelfDeletable:
+    """
+    Reads Qt's data member 'SelfDeletable
+    QAbstractAnimationJob::m_selfDeletable' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QAbstractAnimationJob. It keeps this object alive while it is held.
+    """
+    #  reads the data member SelfDeletable
+    #      QAbstractAnimationJob::m_selfDeletable
+    address = self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_get_21QAbstractAnimationJob15m_selfDeletable',
+    )
+    from . import SelfDeletable
+    return SelfDeletable._cuteInside(address, self)
+
+  @m_loopCount.GET
+  def _getM_loopCount(self) -> int:
+    """
+    Reads Qt's data member 'int QAbstractAnimationJob::m_loopCount'.
+    """
+    #  reads the data member int QAbstractAnimationJob::m_loopCount
+    return self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_get_21QAbstractAnimationJob11m_loopCount',
+    )
+
+  @m_group.GET
+  def _getM_group(self) -> Optional[QAnimationGroupJob]:
+    """
+    Reads Qt's data member 'QAnimationGroupJob *
+    QAbstractAnimationJob::m_group'.
+    """
+    #  reads the data member QAnimationGroupJob *
+    #      QAbstractAnimationJob::m_group
+    address = self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_get_21QAbstractAnimationJob7m_group',
+    )
+    from . import QAnimationGroupJob
+    return QAnimationGroupJob._cuteAt(address)
+
+  @m_direction.GET
+  def _getM_direction(self) -> Direction:
+    """
+    Reads Qt's data member 'QAbstractAnimationJob::Direction
+    QAbstractAnimationJob::m_direction'.
+    """
+    #  reads the data member QAbstractAnimationJob::Direction
+    #      QAbstractAnimationJob::m_direction
+    return QAbstractAnimationJob.Direction(self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_get_21QAbstractAnimationJob11m_direction',
+    ))
+
+  @m_state.GET
+  def _getM_state(self) -> State:
+    """
+    Reads Qt's data member 'QAbstractAnimationJob::State
+    QAbstractAnimationJob::m_state'.
+    """
+    #  reads the data member QAbstractAnimationJob::State
+    #      QAbstractAnimationJob::m_state
+    return QAbstractAnimationJob.State(self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_get_21QAbstractAnimationJob7m_state',
+    ))
+
+  @m_totalCurrentTime.GET
+  def _getM_totalCurrentTime(self) -> int:
+    """
+    Reads Qt's data member 'int QAbstractAnimationJob::m_totalCurrentTime'.
+    """
+    #  reads the data member int QAbstractAnimationJob::m_totalCurrentTime
+    return self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_get_21QAbstractAnimationJob18m_totalCurrentTime',
+    )
+
+  @m_currentTime.GET
+  def _getM_currentTime(self) -> int:
+    """
+    Reads Qt's data member 'int QAbstractAnimationJob::m_currentTime'.
+    """
+    #  reads the data member int QAbstractAnimationJob::m_currentTime
+    return self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_get_21QAbstractAnimationJob13m_currentTime',
+    )
+
+  @m_currentLoop.GET
+  def _getM_currentLoop(self) -> int:
+    """
+    Reads Qt's data member 'int QAbstractAnimationJob::m_currentLoop'.
+    """
+    #  reads the data member int QAbstractAnimationJob::m_currentLoop
+    return self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_get_21QAbstractAnimationJob13m_currentLoop',
+    )
+
+  @m_uncontrolledFinishTime.GET
+  def _getM_uncontrolledFinishTime(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QAbstractAnimationJob::m_uncontrolledFinishTime'.
+    """
+    #  reads the data member int
+    #      QAbstractAnimationJob::m_uncontrolledFinishTime
+    return self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_get_21QAbstractAnimationJob24m_uncontrolledFinishTime',
+    )
+
+  @m_currentLoopStartTime.GET
+  def _getM_currentLoopStartTime(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QAbstractAnimationJob::m_currentLoopStartTime'.
+    """
+    #  reads the data member int
+    #      QAbstractAnimationJob::m_currentLoopStartTime
+    return self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_get_21QAbstractAnimationJob22m_currentLoopStartTime',
+    )
+
+  @m_timer.GET
+  def _getM_timer(self) -> Optional[QQmlAnimationTimer]:
+    """
+    Reads Qt's data member 'QQmlAnimationTimer *
+    QAbstractAnimationJob::m_timer'.
+    """
+    #  reads the data member QQmlAnimationTimer *
+    #      QAbstractAnimationJob::m_timer
+    address = self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_get_21QAbstractAnimationJob7m_timer',
+    )
+    from . import QQmlAnimationTimer
+    return QQmlAnimationTimer._cuteAt(address)
+
+  @m_hasRegisteredTimer.GET
+  def _getM_hasRegisteredTimer(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstractAnimationJob::m_hasRegisteredTimer'.
+    """
+    #  reads the data member bool QAbstractAnimationJob::m_hasRegisteredTimer
+    return self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_get_21QAbstractAnimationJob20m_hasRegisteredTimer',
+    )
+
+  @m_isPause.GET
+  def _getM_isPause(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractAnimationJob::m_isPause'.
+    """
+    #  reads the data member bool QAbstractAnimationJob::m_isPause
+    return self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_get_21QAbstractAnimationJob9m_isPause',
+    )
+
+  @m_isGroup.GET
+  def _getM_isGroup(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractAnimationJob::m_isGroup'.
+    """
+    #  reads the data member bool QAbstractAnimationJob::m_isGroup
+    return self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_get_21QAbstractAnimationJob9m_isGroup',
+    )
+
+  @m_disableUserControl.GET
+  def _getM_disableUserControl(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstractAnimationJob::m_disableUserControl'.
+    """
+    #  reads the data member bool QAbstractAnimationJob::m_disableUserControl
+    return self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_get_21QAbstractAnimationJob20m_disableUserControl',
+    )
+
+  @m_hasCurrentTimeChangeListeners.GET
+  def _getM_hasCurrentTimeChangeListeners(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstractAnimationJob::m_hasCurrentTimeChangeListeners'.
+    """
+    #  reads the data member bool
+    #      QAbstractAnimationJob::m_hasCurrentTimeChangeListeners
+    return self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_get_21QAbstractAnimationJob31m_hasCurrentTimeChangeListener'
+        's',
+    )
+
+  @m_isRenderThreadJob.GET
+  def _getM_isRenderThreadJob(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractAnimationJob::m_isRenderThreadJob'.
+    """
+    #  reads the data member bool QAbstractAnimationJob::m_isRenderThreadJob
+    return self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_get_21QAbstractAnimationJob19m_isRenderThreadJob',
+    )
+
+  @m_isRenderThreadProxy.GET
+  def _getM_isRenderThreadProxy(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstractAnimationJob::m_isRenderThreadProxy'.
+    """
+    #  reads the data member bool
+    #      QAbstractAnimationJob::m_isRenderThreadProxy
+    return self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_get_21QAbstractAnimationJob21m_isRenderThreadProxy',
+    )
 
   def group(self) -> Optional[QAnimationGroupJob]:
     """
@@ -404,6 +664,304 @@ class QAbstractAnimationJob(QInheritedListNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_selfDeletable.SET
+  def _setM_selfDeletable(self, value: SelfDeletable) -> None:
+    """
+    Writes Qt's data member 'SelfDeletable
+    QAbstractAnimationJob::m_selfDeletable'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import SelfDeletable
+    if not isinstance(value, SelfDeletable):
+      raise TypeException('m_selfDeletable', value, SelfDeletable)
+    #  writes the data member SelfDeletable
+    #      QAbstractAnimationJob::m_selfDeletable
+    self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_set_21QAbstractAnimationJob15m_selfDeletable',
+        self._valueOf(value),
+    )
+
+  @m_loopCount.SET
+  def _setM_loopCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAbstractAnimationJob::m_loopCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_loopCount', value, int)
+    #  writes the data member int QAbstractAnimationJob::m_loopCount
+    self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_set_21QAbstractAnimationJob11m_loopCount',
+        value,
+    )
+
+  @m_group.SET
+  def _setM_group(self, value: QAnimationGroupJob) -> None:
+    """
+    Writes Qt's data member 'QAnimationGroupJob *
+    QAbstractAnimationJob::m_group'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QAnimationGroupJob
+    if not isinstance(value, (QAnimationGroupJob, NoneType)):
+      raise TypeException('m_group', value, QAnimationGroupJob, NoneType)
+    #  writes the data member QAnimationGroupJob *
+    #      QAbstractAnimationJob::m_group
+    self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_set_21QAbstractAnimationJob7m_group',
+        self._addressOf(value),
+    )
+
+  @m_direction.SET
+  def _setM_direction(self, value: Direction) -> None:
+    """
+    Writes Qt's data member 'QAbstractAnimationJob::Direction
+    QAbstractAnimationJob::m_direction'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractAnimationJob.Direction):
+      raise TypeException(
+          'm_direction', value, QAbstractAnimationJob.Direction)
+    #  writes the data member QAbstractAnimationJob::Direction
+    #      QAbstractAnimationJob::m_direction
+    self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_set_21QAbstractAnimationJob11m_direction',
+        value.value,
+    )
+
+  @m_state.SET
+  def _setM_state(self, value: State) -> None:
+    """
+    Writes Qt's data member 'QAbstractAnimationJob::State
+    QAbstractAnimationJob::m_state'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractAnimationJob.State):
+      raise TypeException('m_state', value, QAbstractAnimationJob.State)
+    #  writes the data member QAbstractAnimationJob::State
+    #      QAbstractAnimationJob::m_state
+    self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_set_21QAbstractAnimationJob7m_state',
+        value.value,
+    )
+
+  @m_totalCurrentTime.SET
+  def _setM_totalCurrentTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAbstractAnimationJob::m_totalCurrentTime'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_totalCurrentTime', value, int)
+    #  writes the data member int QAbstractAnimationJob::m_totalCurrentTime
+    self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_set_21QAbstractAnimationJob18m_totalCurrentTime',
+        value,
+    )
+
+  @m_currentTime.SET
+  def _setM_currentTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAbstractAnimationJob::m_currentTime'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currentTime', value, int)
+    #  writes the data member int QAbstractAnimationJob::m_currentTime
+    self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_set_21QAbstractAnimationJob13m_currentTime',
+        value,
+    )
+
+  @m_currentLoop.SET
+  def _setM_currentLoop(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAbstractAnimationJob::m_currentLoop'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currentLoop', value, int)
+    #  writes the data member int QAbstractAnimationJob::m_currentLoop
+    self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_set_21QAbstractAnimationJob13m_currentLoop',
+        value,
+    )
+
+  @m_uncontrolledFinishTime.SET
+  def _setM_uncontrolledFinishTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QAbstractAnimationJob::m_uncontrolledFinishTime'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_uncontrolledFinishTime', value, int)
+    #  writes the data member int
+    #      QAbstractAnimationJob::m_uncontrolledFinishTime
+    self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_set_21QAbstractAnimationJob24m_uncontrolledFinishTime',
+        value,
+    )
+
+  @m_currentLoopStartTime.SET
+  def _setM_currentLoopStartTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QAbstractAnimationJob::m_currentLoopStartTime'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currentLoopStartTime', value, int)
+    #  writes the data member int
+    #      QAbstractAnimationJob::m_currentLoopStartTime
+    self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_set_21QAbstractAnimationJob22m_currentLoopStartTime',
+        value,
+    )
+
+  @m_timer.SET
+  def _setM_timer(self, value: QQmlAnimationTimer) -> None:
+    """
+    Writes Qt's data member 'QQmlAnimationTimer *
+    QAbstractAnimationJob::m_timer'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlAnimationTimer
+    if not isinstance(value, (QQmlAnimationTimer, NoneType)):
+      raise TypeException('m_timer', value, QQmlAnimationTimer, NoneType)
+    #  writes the data member QQmlAnimationTimer *
+    #      QAbstractAnimationJob::m_timer
+    self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_set_21QAbstractAnimationJob7m_timer',
+        self._addressOf(value),
+    )
+
+  @m_hasRegisteredTimer.SET
+  def _setM_hasRegisteredTimer(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractAnimationJob::m_hasRegisteredTimer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasRegisteredTimer', value, bool)
+    #  writes the data member bool
+    #      QAbstractAnimationJob::m_hasRegisteredTimer
+    self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_set_21QAbstractAnimationJob20m_hasRegisteredTimer',
+        value,
+    )
+
+  @m_isPause.SET
+  def _setM_isPause(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractAnimationJob::m_isPause'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isPause', value, bool)
+    #  writes the data member bool QAbstractAnimationJob::m_isPause
+    self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_set_21QAbstractAnimationJob9m_isPause',
+        value,
+    )
+
+  @m_isGroup.SET
+  def _setM_isGroup(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractAnimationJob::m_isGroup'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isGroup', value, bool)
+    #  writes the data member bool QAbstractAnimationJob::m_isGroup
+    self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_set_21QAbstractAnimationJob9m_isGroup',
+        value,
+    )
+
+  @m_disableUserControl.SET
+  def _setM_disableUserControl(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractAnimationJob::m_disableUserControl'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_disableUserControl', value, bool)
+    #  writes the data member bool
+    #      QAbstractAnimationJob::m_disableUserControl
+    self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_set_21QAbstractAnimationJob20m_disableUserControl',
+        value,
+    )
+
+  @m_hasCurrentTimeChangeListeners.SET
+  def _setM_hasCurrentTimeChangeListeners(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractAnimationJob::m_hasCurrentTimeChangeListeners'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasCurrentTimeChangeListeners', value, bool)
+    #  writes the data member bool
+    #      QAbstractAnimationJob::m_hasCurrentTimeChangeListeners
+    self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_set_21QAbstractAnimationJob31m_hasCurrentTimeChangeListener'
+        's',
+        value,
+    )
+
+  @m_isRenderThreadJob.SET
+  def _setM_isRenderThreadJob(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractAnimationJob::m_isRenderThreadJob'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isRenderThreadJob', value, bool)
+    #  writes the data member bool QAbstractAnimationJob::m_isRenderThreadJob
+    self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_set_21QAbstractAnimationJob19m_isRenderThreadJob',
+        value,
+    )
+
+  @m_isRenderThreadProxy.SET
+  def _setM_isRenderThreadProxy(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractAnimationJob::m_isRenderThreadProxy'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isRenderThreadProxy', value, bool)
+    #  writes the data member bool
+    #      QAbstractAnimationJob::m_isRenderThreadProxy
+    self._callAs(
+        'QAbstractAnimationJob',
+        'ritual_set_21QAbstractAnimationJob21m_isRenderThreadProxy',
+        value,
+    )
 
   @overload(int)
   def setLoopCount(self, loopCount: int) -> None:
@@ -981,3 +1539,16 @@ class QAbstractAnimationJob(QInheritedListNode):
         "invokable function giving back nothing, of a class built on "
         "QObject, and Qt's source has no code for it that could be told "
         "from the rest.")
+
+
+#  Qt's 'QList<QAbstractAnimationJob *>': the list of QAbstractAnimationJob,
+#  which 'QList[QAbstractAnimationJob]' gives. It is made here, so that there
+#  is one as soon as there can be a QAbstractAnimationJob.
+QList.createKind(
+    QAbstractAnimationJob, 'address',
+    make='ritual_list_make_QAbstractAnimationJob_ptr',
+    add='ritual_list_add_QAbstractAnimationJob_ptr',
+    size='ritual_list_size_QAbstractAnimationJob_ptr',
+    at='ritual_list_at_QAbstractAnimationJob_ptr',
+    drop='ritual_list_drop_QAbstractAnimationJob_ptr',
+)

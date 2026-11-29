@@ -248,3 +248,51 @@ bool ritual_take_QQuickPathElement(
 
 #endif  // QT_CONFIG(quick_path)
 #endif  // QT_CONFIG(quick_path)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_path)
+#if QT_CONFIG(quick_path)
+#include <QtCore/qlist.h>
+
+//  QList<QQuickPathElement *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickPathElement *> *ritual_list_make_QQuickPathElement_ptr() {
+  return new QList<QQuickPathElement *>();
+}
+
+//  void QList<QQuickPathElement *>::append(const QQuickPathElement * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickPathElement_ptr(
+    QList<QQuickPathElement *> *self,
+    QQuickPathElement *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuickPathElement *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickPathElement_ptr(
+    const QList<QQuickPathElement *> *self) {
+  return self->size();
+}
+
+//  const QQuickPathElement * &QList<QQuickPathElement *>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QQuickPathElement *ritual_list_at_QQuickPathElement_ptr(
+    const QList<QQuickPathElement *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuickPathElement *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickPathElement_ptr(
+    QList<QQuickPathElement *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(quick_path)
+#endif  // QT_CONFIG(quick_path)

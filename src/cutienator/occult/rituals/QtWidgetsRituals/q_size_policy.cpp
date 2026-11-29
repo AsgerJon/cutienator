@@ -216,3 +216,13 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QSizePolicyD1Ev(QSizePolicy *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSizePolicy::QSizePolicy(const QSizePolicy &other)
+extern "C" Q_DECL_EXPORT
+QSizePolicy *ritual_ZN11QSizePolicyC1ERKS_(const QSizePolicy *other) {
+  return new QSizePolicy(*other);
+}

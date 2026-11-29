@@ -27,6 +27,16 @@
     ],
     "ritual_own_ZN12ChartElement10setDataSetEP12ChartDataSet": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_12ChartElement11m_presenter": ["address", "address"],
+    "ritual_set_12ChartElement11m_presenter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12ChartElement14m_themeManager": ["address", "address"],
+    "ritual_set_12ChartElement14m_themeManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12ChartElement9m_dataSet": ["address", "address"],
+    "ritual_set_12ChartElement9m_dataSet": ["nothing", "address", "address"]
   }
 }

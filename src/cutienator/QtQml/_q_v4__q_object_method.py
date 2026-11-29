@@ -18,7 +18,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QMetaObject
+from ..QtCore import QList, QMetaObject
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -75,8 +75,8 @@ class QObjectMethod(QV4.FunctionObject):
     void **argv, int argc, const QMetaType *types)': takes a type Python has
     no way to hand over yet.
   - Qt's 'const QQmlPropertyData *QV4::QObjectMethod::resolveOverloaded(const
-    QQmlPropertyData *methods, int methodCount, void **argv, int argc, const
-    QMetaType *types)': takes a type Python has no way to hand over yet.
+    QList<QQmlPropertyData> &methods, void **argv, int argc, const QMetaType
+    *types)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -346,42 +346,29 @@ class QObjectMethod(QV4.FunctionObject):
 
   @staticmethod
   @overload(
-      QQmlObjectOrGadget, QQmlPropertyData, int, WAIT['QV4.ExecutionEngine'],
+      QQmlObjectOrGadget, QList[QQmlPropertyData],
+      WAIT['QV4.ExecutionEngine'], WAIT['QV4.CallData'],
+  )
+  @overload(
+      QQmlObjectOrGadget, QList[QQmlPropertyData],
+      WAIT['QV4.ExecutionEngine'], NoneType,
+  )
+  @overload(
+      QQmlObjectOrGadget, QList[QQmlPropertyData], NoneType,
       WAIT['QV4.CallData'],
   )
-  @overload(
-      QQmlObjectOrGadget, QQmlPropertyData, int, WAIT['QV4.ExecutionEngine'],
-      NoneType,
-  )
-  @overload(
-      QQmlObjectOrGadget, QQmlPropertyData, int, NoneType,
-      WAIT['QV4.CallData'],
-  )
-  @overload(QQmlObjectOrGadget, QQmlPropertyData, int, NoneType, NoneType)
-  @overload(
-      QQmlObjectOrGadget, NoneType, int, WAIT['QV4.ExecutionEngine'],
-      WAIT['QV4.CallData'],
-  )
-  @overload(
-      QQmlObjectOrGadget, NoneType, int, WAIT['QV4.ExecutionEngine'],
-      NoneType,
-  )
-  @overload(
-      QQmlObjectOrGadget, NoneType, int, NoneType, WAIT['QV4.CallData'],
-  )
-  @overload(QQmlObjectOrGadget, NoneType, int, NoneType, NoneType)
+  @overload(QQmlObjectOrGadget, QList[QQmlPropertyData], NoneType, NoneType)
   def resolveOverloaded(
       object: QQmlObjectOrGadget,
-      methods: Optional[QQmlPropertyData],
-      methodCount: int,
+      methods: QList[QQmlPropertyData],
       engine: Optional[QV4.ExecutionEngine],
       callArgs: Optional[QV4.CallData],
   ) -> Optional[QQmlPropertyData]:
     """
     Calls Qt's 'const QQmlPropertyData
     *QV4::QObjectMethod::resolveOverloaded(const QQmlObjectOrGadget &object,
-    const QQmlPropertyData *methods, int methodCount, ExecutionEngine
-    *engine, CallData *callArgs)'.
+    const QList<QQmlPropertyData> &methods, ExecutionEngine *engine, CallData
+    *callArgs)'.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-qobjectmethod.html#resolveOverloaded
@@ -393,12 +380,10 @@ class QObjectMethod(QV4.FunctionObject):
       Passed on as a value: Qt reads the C++ QQmlObjectOrGadget, which stays
       Python's own.
 
-    methods : Optional[QQmlPropertyData]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    methodCount : int
-      Passed on as it is.
+    methods : QList[QQmlPropertyData]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
 
     engine : Optional[QV4.ExecutionEngine]
       Passed on as the address of its C++ object. None is passed on as no
@@ -416,14 +401,14 @@ class QObjectMethod(QV4.FunctionObject):
       no object.
     """
     #  const QQmlPropertyData *QV4::QObjectMethod::resolveOverloaded(const
-    #      QQmlObjectOrGadget &object, const QQmlPropertyData *methods, int
-    #      methodCount, ExecutionEngine *engine, CallData *callArgs)
+    #      QQmlObjectOrGadget &object, const QList<QQmlPropertyData>
+    #      &methods, ExecutionEngine *engine, CallData *callArgs)
     address = Rituals.call(
-        'ritual_ZN3QV413QObjectMethod17resolveOverloadedERK18QQmlObjectOrGa'
-        'dgetPK16QQmlPropertyDataiPNS_15ExecutionEngineEPNS_8CallDataE',
-        CuteMixin._valueOf(object), CuteMixin._addressOf(methods),
-        methodCount, CuteMixin._addressOf(engine),
-        CuteMixin._addressOf(callArgs),
+        'ritual_listed_ZN3QV413QObjectMethod17resolveOverloadedERK18QQmlObj'
+        'ectOrGadgetPK16QQmlPropertyDataiPNS_15ExecutionEngineEPNS_8CallDat'
+        'aE',
+        CuteMixin._valueOf(object), CuteMixin._valueOf(methods),
+        CuteMixin._addressOf(engine), CuteMixin._addressOf(callArgs),
     )
     from . import QQmlPropertyData
     return QQmlPropertyData._cuteAt(address)

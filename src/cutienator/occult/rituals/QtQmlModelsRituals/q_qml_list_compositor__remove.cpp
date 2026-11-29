@@ -35,3 +35,19 @@ void ritual_ZN18QQmlListCompositor6RemoveD1Ev(
 }
 
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_delegate_model)
+
+//  QQmlListCompositor::Remove::Remove(const QQmlListCompositor::Remove
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlListCompositor::Remove *ritual_ZN18QQmlListCompositor6RemoveC1ERKS0_(
+    const QQmlListCompositor::Remove *other) {
+  return new QQmlListCompositor::Remove(*other);
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)

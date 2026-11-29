@@ -62,6 +62,34 @@
     "ritual_ZN11QSvgHandler4initEv": ["nothing", "address"],
     "ritual_ZN11QSvgHandler5parseEv": ["nothing", "address"],
     "ritual_ZN11QSvgHandler19resolvePaintServersEv": ["nothing", "address"],
-    "ritual_ZN11QSvgHandler12resolveNodesEv": ["nothing", "address"]
+    "ritual_ZN11QSvgHandler12resolveNodesEv": ["nothing", "address"],
+    "ritual_get_11QSvgHandler14m_toBeResolved": ["address", "address"],
+    "ritual_set_11QSvgHandler14m_toBeResolved": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QSvgHandler18m_unresolvedStyles": ["address", "address"],
+    "ritual_set_11QSvgHandler18m_unresolvedStyles": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QSvgHandler15m_defaultCoords": ["int", "address"],
+    "ritual_set_11QSvgHandler15m_defaultCoords": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QSvgHandler9m_animEnd": ["int", "address"],
+    "ritual_set_11QSvgHandler9m_animEnd": ["nothing", "address", "int"],
+    "ritual_get_11QSvgHandler3xml": ["address", "address"],
+    "ritual_get_11QSvgHandler9m_inStyle": ["bool", "address"],
+    "ritual_set_11QSvgHandler9m_inStyle": ["nothing", "address", "bool"],
+    "ritual_get_11QSvgHandler12m_cssHandler": ["address", "address"],
+    "ritual_set_11QSvgHandler12m_cssHandler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QSvgHandler12m_defaultPen": ["address", "address"],
+    "ritual_set_11QSvgHandler12m_defaultPen": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QSvgHandler12m_ownsReader": ["bool", "address"],
+    "ritual_get_11QSvgHandler9m_options": ["int", "address"],
+    "ritual_get_11QSvgHandler14m_animatorType": ["unsigned int", "address"]
   }
 }

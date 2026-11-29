@@ -31,6 +31,12 @@
     ],
     "ritual_own_ZN22QCategory3DAxisPrivate15allowMinMaxSameEv": [
       "bool", "address"
+    ],
+    "ritual_get_22QCategory3DAxisPrivate21m_labelsExplicitlySet": [
+      "bool", "address"
+    ],
+    "ritual_set_22QCategory3DAxisPrivate21m_labelsExplicitlySet": [
+      "nothing", "address", "bool"
     ]
   }
 }

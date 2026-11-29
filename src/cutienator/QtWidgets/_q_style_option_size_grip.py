@@ -11,10 +11,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
 from ..occult import Rituals
+from ..QtCore import Qt
 from . import QStyleOptionComplex
 
 
@@ -34,7 +37,9 @@ class QStyleOptionSizeGrip(QStyleOptionComplex):
   -----------
 
   No function of Qt's QStyleOptionSizeGrip yet. It can be made from Python,
-  in 3 ways; see '__init__'.
+  in 3 ways; see '__init__'. The data members of Qt's QStyleOptionSizeGrip
+  that Python can read are attributes, 1 in all: 'corner'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,6 +112,12 @@ class QStyleOptionSizeGrip(QStyleOptionComplex):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStyleOptionSizeGrip, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  corner = Field()
 
   #  Virtual Variables
 
@@ -114,9 +125,32 @@ class QStyleOptionSizeGrip(QStyleOptionComplex):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @corner.GET
+  def _getCorner(self) -> Qt.Corner:
+    """
+    Reads Qt's data member 'Qt::Corner QStyleOptionSizeGrip::corner'.
+    """
+    #  reads the data member Qt::Corner QStyleOptionSizeGrip::corner
+    return Qt.Corner(self.uglySide.call(
+        'ritual_get_20QStyleOptionSizeGrip6corner',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @corner.SET
+  def _setCorner(self, value: Qt.Corner) -> None:
+    """
+    Writes Qt's data member 'Qt::Corner QStyleOptionSizeGrip::corner'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Corner):
+      raise TypeException('corner', value, Qt.Corner)
+    #  writes the data member Qt::Corner QStyleOptionSizeGrip::corner
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionSizeGrip6corner', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -125,6 +159,18 @@ class QStyleOptionSizeGrip(QStyleOptionComplex):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStyleOptionSizeGrip:
+    """
+    Gives a new QStyleOptionSizeGrip made by Qt's copy constructor: a C++
+    QStyleOptionSizeGrip of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QStyleOptionSizeGrip(self)
+
+  def __deepcopy__(self, memo: dict) -> QStyleOptionSizeGrip:
+    """As '__copy__': C++ copies a QStyleOptionSizeGrip whole."""
+    return QStyleOptionSizeGrip(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

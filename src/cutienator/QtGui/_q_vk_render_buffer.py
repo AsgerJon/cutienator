@@ -14,10 +14,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QRhiRenderBuffer, QRhiTexture
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QVkRenderBuffer(QRhiRenderBuffer):
@@ -34,13 +41,21 @@ class QVkRenderBuffer(QRhiRenderBuffer):
   Every function of Qt's QVkRenderBuffer that has a ritual and that Python
   can call so far, 3 names in all: 'destroy', 'create', 'backingFormat'. None
   can be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QVkRenderBuffer that Python can
+  read are attributes, 3 in all: 'backingTexture', 'lastActiveFrameSlot',
+  'generation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QVkRenderBuffer::~QVkRenderBuffer()': the destructor: Python never
     removes a C++ QVkRenderBuffer.
+  - Qt's 'reads the data member VkDeviceMemory QVkRenderBuffer::memory':
+    gives 'VkDeviceMemory', which has no cute class yet.
+  - Qt's 'reads the data member VkImage QVkRenderBuffer::image': gives
+    'VkImage', which has no cute class yet.
+  - Qt's 'reads the data member VkImageView QVkRenderBuffer::imageView':
+    gives 'VkImageView', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -85,12 +100,50 @@ class QVkRenderBuffer(QRhiRenderBuffer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QVkRenderBuffer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  backingTexture = Field()
+  lastActiveFrameSlot = Field()
+  generation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @backingTexture.GET
+  def _getBackingTexture(self) -> Optional[QVkTexture]:
+    """
+    Reads Qt's data member 'QVkTexture * QVkRenderBuffer::backingTexture'.
+    """
+    #  reads the data member QVkTexture * QVkRenderBuffer::backingTexture
+    address = self.uglySide.call(
+        'ritual_get_15QVkRenderBuffer14backingTexture',
+    )
+    from . import QVkTexture
+    return QVkTexture._cuteAt(address)
+
+  @lastActiveFrameSlot.GET
+  def _getLastActiveFrameSlot(self) -> int:
+    """
+    Reads Qt's data member 'int QVkRenderBuffer::lastActiveFrameSlot'.
+    """
+    #  reads the data member int QVkRenderBuffer::lastActiveFrameSlot
+    return self.uglySide.call(
+        'ritual_get_15QVkRenderBuffer19lastActiveFrameSlot',
+    )
+
+  @generation.GET
+  def _getGeneration(self) -> int:
+    """
+    Reads Qt's data member 'uint QVkRenderBuffer::generation'.
+    """
+    #  reads the data member uint QVkRenderBuffer::generation
+    return self.uglySide.call('ritual_get_15QVkRenderBuffer10generation')
 
   def backingFormat(self) -> QRhiTexture.Format:
     """
@@ -115,6 +168,45 @@ class QVkRenderBuffer(QRhiRenderBuffer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @backingTexture.SET
+  def _setBackingTexture(self, value: QVkTexture) -> None:
+    """
+    Writes Qt's data member 'QVkTexture * QVkRenderBuffer::backingTexture'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QVkTexture
+    if not isinstance(value, (QVkTexture, NoneType)):
+      raise TypeException('backingTexture', value, QVkTexture, NoneType)
+    #  writes the data member QVkTexture * QVkRenderBuffer::backingTexture
+    self.uglySide.call(
+        'ritual_set_15QVkRenderBuffer14backingTexture',
+        self._addressOf(value),
+    )
+
+  @lastActiveFrameSlot.SET
+  def _setLastActiveFrameSlot(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QVkRenderBuffer::lastActiveFrameSlot'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastActiveFrameSlot', value, int)
+    #  writes the data member int QVkRenderBuffer::lastActiveFrameSlot
+    self.uglySide.call(
+        'ritual_set_15QVkRenderBuffer19lastActiveFrameSlot', value,
+    )
+
+  @generation.SET
+  def _setGeneration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QVkRenderBuffer::generation'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('generation', value, int)
+    #  writes the data member uint QVkRenderBuffer::generation
+    self.uglySide.call('ritual_set_15QVkRenderBuffer10generation', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

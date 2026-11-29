@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..occult import Rituals
 from ..QtCore import Qt, QContactsPermission, QObject
 
@@ -37,7 +40,9 @@ class QQmlContactsPermission(QObject):
   Every function of Qt's QQmlContactsPermission that has a ritual and that
   Python can call so far, 4 names in all: 'metaObject', 'status',
   'qmlExtendedNamespace', 'accessMode'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QQmlContactsPermission that Python can read are attributes,
+  1 in all: 'm_permission'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,7 +57,7 @@ class QQmlContactsPermission(QObject):
   What has no ritual
   ------------------
 
-  7 of the 14 functions Qt declares: 3 leans on 'QQmlContactsPermission; 2
+  8 of the 15 functions Qt declares: 4 leans on 'QQmlContactsPermission; 2
   not a gap; 2 cannot be called and cannot be called through the meta-object
   and cannot be copied.
 
@@ -71,8 +76,9 @@ class QQmlContactsPermission(QObject):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQmlContactsPermission that has no cute function yet,
-    'accessModeChanged', 'request', 'setAccessMode', 'statusChanged', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'accessModeChanged', 'request', 'setAccessMode',
+    'statusChanged', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -120,12 +126,33 @@ class QQmlContactsPermission(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlContactsPermission, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_permission = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_permission.GET
+  def _getM_permission(self) -> QContactsPermission:
+    """
+    Reads Qt's data member 'QContactsPermission
+    QQmlContactsPermission::m_permission' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlContactsPermission. It keeps this object alive while it is held.
+    """
+    #  reads the data member QContactsPermission
+    #      QQmlContactsPermission::m_permission
+    address = self.uglySide.call(
+        'ritual_get_22QQmlContactsPermission12m_permission',
+    )
+    return QContactsPermission._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -194,6 +221,22 @@ class QQmlContactsPermission(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_permission.SET
+  def _setM_permission(self, value: QContactsPermission) -> None:
+    """
+    Writes Qt's data member 'QContactsPermission
+    QQmlContactsPermission::m_permission'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QContactsPermission):
+      raise TypeException('m_permission', value, QContactsPermission)
+    #  writes the data member QContactsPermission
+    #      QQmlContactsPermission::m_permission
+    self.uglySide.call(
+        'ritual_set_22QQmlContactsPermission12m_permission',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -205,6 +248,21 @@ class QQmlContactsPermission(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QQmlContactsPermission::QQmlContactsPermission()': leans on
+    'QQmlContactsPermission::qt_metacall(QMetaObject::Call, int, void**)',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
+    """
+    raise NotImplementedError(
+        "'QQmlContactsPermission.__init__' has no cute function yet. Qt's "
+        "'QQmlContactsPermission::QQmlContactsPermission()': leans on "
+        "'QQmlContactsPermission::qt_metacall(QMetaObject::Call, int, "
+        "void**)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

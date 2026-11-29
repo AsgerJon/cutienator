@@ -23,6 +23,10 @@
     "ritual_ZN30QQuick3DParticleShapeDataUtils10writeValueER17QCborStreamWriterRK8QVariant": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN30QQuick3DParticleShapeDataUtilsD1Ev": ["nothing", "address"]
+    "ritual_ZN30QQuick3DParticleShapeDataUtilsD1Ev": ["nothing", "address"],
+    "ritual_ZN30QQuick3DParticleShapeDataUtilsC1Ev": ["address"],
+    "ritual_ZN30QQuick3DParticleShapeDataUtilsC1ERKS_": [
+      "address", "address"
+    ]
   }
 }

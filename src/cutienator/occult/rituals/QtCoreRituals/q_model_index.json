@@ -47,6 +47,15 @@
     "ritual_list_add_QModelIndex": ["nothing", "address", "address"],
     "ritual_list_size_QModelIndex": ["long long", "address"],
     "ritual_list_at_QModelIndex": ["address", "address", "long long"],
-    "ritual_list_drop_QModelIndex": ["nothing", "address"]
+    "ritual_list_drop_QModelIndex": ["nothing", "address"],
+    "ritual_ZN11QModelIndexC1ERKS_": ["address", "address"],
+    "ritual_get_11QModelIndex1r": ["int", "address"],
+    "ritual_set_11QModelIndex1r": ["nothing", "address", "int"],
+    "ritual_get_11QModelIndex1c": ["int", "address"],
+    "ritual_set_11QModelIndex1c": ["nothing", "address", "int"],
+    "ritual_get_11QModelIndex1i": ["unsigned long long", "address"],
+    "ritual_set_11QModelIndex1i": [
+      "nothing", "address", "unsigned long long"
+    ]
   }
 }

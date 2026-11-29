@@ -22,3 +22,53 @@ void ritual_ZN25QSSGMeshProcessingOptionsD1Ev(
     QSSGMeshProcessingOptions *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  QSSGMeshProcessingOptions::QSSGMeshProcessingOptions()
+extern "C" Q_DECL_EXPORT
+QSSGMeshProcessingOptions *ritual_ZN25QSSGMeshProcessingOptionsC1Ev() {
+  return new QSSGMeshProcessingOptions();
+}
+
+//  QSSGMeshProcessingOptions::QSSGMeshProcessingOptions(const
+//      QSSGMeshProcessingOptions &other)
+extern "C" Q_DECL_EXPORT
+QSSGMeshProcessingOptions *ritual_ZN25QSSGMeshProcessingOptionsC1ERKS_(
+    const QSSGMeshProcessingOptions *other) {
+  return new QSSGMeshProcessingOptions(*other);
+}
+
+//  reads the data member QString QSSGMeshProcessingOptions::lightmapPath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_25QSSGMeshProcessingOptions12lightmapPath(
+    QSSGMeshProcessingOptions *self) {
+  return new QString(self->lightmapPath);
+}
+
+//  writes the data member QString QSSGMeshProcessingOptions::lightmapPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSSGMeshProcessingOptions12lightmapPath(
+    QSSGMeshProcessingOptions *self,
+    const QString *value) {
+  self->lightmapPath = *value;
+}
+
+//  reads the data member QString QSSGMeshProcessingOptions::lightmapKey
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_25QSSGMeshProcessingOptions11lightmapKey(
+    QSSGMeshProcessingOptions *self) {
+  return new QString(self->lightmapKey);
+}
+
+//  writes the data member QString QSSGMeshProcessingOptions::lightmapKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSSGMeshProcessingOptions11lightmapKey(
+    QSSGMeshProcessingOptions *self,
+    const QString *value) {
+  self->lightmapKey = *value;
+}

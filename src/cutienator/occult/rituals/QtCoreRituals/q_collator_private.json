@@ -9,6 +9,28 @@
     "ritual_ZNK16QCollatorPrivate3isCEv": ["bool", "address"],
     "ritual_ZN16QCollatorPrivate15sortKeyFromDataEO10QByteArray": [
       "address", "address"
+    ],
+    "ritual_get_16QCollatorPrivate3ref": ["address", "address"],
+    "ritual_set_16QCollatorPrivate3ref": ["nothing", "address", "address"],
+    "ritual_get_16QCollatorPrivate6locale": ["address", "address"],
+    "ritual_set_16QCollatorPrivate6locale": ["nothing", "address", "address"],
+    "ritual_get_16QCollatorPrivate15caseSensitivity": ["int", "address"],
+    "ritual_set_16QCollatorPrivate15caseSensitivity": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QCollatorPrivate11numericMode": ["bool", "address"],
+    "ritual_set_16QCollatorPrivate11numericMode": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QCollatorPrivate17ignorePunctuation": ["bool", "address"],
+    "ritual_set_16QCollatorPrivate17ignorePunctuation": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QCollatorPrivate5dirty": ["bool", "address"],
+    "ritual_set_16QCollatorPrivate5dirty": ["nothing", "address", "bool"],
+    "ritual_get_16QCollatorPrivate8collator": ["address", "address"],
+    "ritual_set_16QCollatorPrivate8collator": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -38,6 +38,8 @@
     "ritual_own_ZNK14QHwVideoBuffer8isDmaBufEv": ["bool", "address"],
     "ritual_drop_QHwVideoBuffer__QVideoFrameTexturesUPtr": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_14QHwVideoBuffer6m_type": ["int", "address"],
+    "ritual_set_14QHwVideoBuffer6m_type": ["nothing", "address", "int"]
   }
 }

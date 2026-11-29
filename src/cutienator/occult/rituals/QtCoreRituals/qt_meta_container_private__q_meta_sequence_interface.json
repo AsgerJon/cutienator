@@ -9,6 +9,81 @@
     ],
     "ritual_ZN22QtMetaContainerPrivate22QMetaSequenceInterfaceD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN22QtMetaContainerPrivate22QMetaSequenceInterfaceC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_22QtMetaContainerPrivate22QMetaSequenceInterface13valueMetaType": [
+      "address", "address"
+    ],
+    "ritual_set_22QtMetaContainerPrivate22QMetaSequenceInterface13valueMetaType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtMetaContainerPrivate22QMetaSequenceInterface21addRemoveCapabilities": [
+      "int", "address"
+    ],
+    "ritual_set_22QtMetaContainerPrivate22QMetaSequenceInterface21addRemoveCapabilities": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QtMetaContainerPrivate22QMetaSequenceInterface14valueAtIndexFn": [
+      "address", "address"
+    ],
+    "ritual_set_22QtMetaContainerPrivate22QMetaSequenceInterface14valueAtIndexFn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtMetaContainerPrivate22QMetaSequenceInterface17setValueAtIndexFn": [
+      "address", "address"
+    ],
+    "ritual_set_22QtMetaContainerPrivate22QMetaSequenceInterface17setValueAtIndexFn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtMetaContainerPrivate22QMetaSequenceInterface10addValueFn": [
+      "address", "address"
+    ],
+    "ritual_set_22QtMetaContainerPrivate22QMetaSequenceInterface10addValueFn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtMetaContainerPrivate22QMetaSequenceInterface13removeValueFn": [
+      "address", "address"
+    ],
+    "ritual_set_22QtMetaContainerPrivate22QMetaSequenceInterface13removeValueFn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtMetaContainerPrivate22QMetaSequenceInterface17valueAtIteratorFn": [
+      "address", "address"
+    ],
+    "ritual_set_22QtMetaContainerPrivate22QMetaSequenceInterface17valueAtIteratorFn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtMetaContainerPrivate22QMetaSequenceInterface20setValueAtIteratorFn": [
+      "address", "address"
+    ],
+    "ritual_set_22QtMetaContainerPrivate22QMetaSequenceInterface20setValueAtIteratorFn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtMetaContainerPrivate22QMetaSequenceInterface23insertValueAtIteratorFn": [
+      "address", "address"
+    ],
+    "ritual_set_22QtMetaContainerPrivate22QMetaSequenceInterface23insertValueAtIteratorFn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtMetaContainerPrivate22QMetaSequenceInterface22valueAtConstIteratorFn": [
+      "address", "address"
+    ],
+    "ritual_set_22QtMetaContainerPrivate22QMetaSequenceInterface22valueAtConstIteratorFn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtMetaContainerPrivate22QMetaSequenceInterface22eraseValueAtIteratorFn": [
+      "address", "address"
+    ],
+    "ritual_set_22QtMetaContainerPrivate22QMetaSequenceInterface22eraseValueAtIteratorFn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtMetaContainerPrivate22QMetaSequenceInterface22eraseRangeAtIteratorFn": [
+      "address", "address"
+    ],
+    "ritual_set_22QtMetaContainerPrivate22QMetaSequenceInterface22eraseRangeAtIteratorFn": [
+      "nothing", "address", "address"
     ]
   }
 }

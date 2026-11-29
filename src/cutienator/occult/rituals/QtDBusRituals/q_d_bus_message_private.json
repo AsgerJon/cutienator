@@ -15,6 +15,79 @@
     ],
     "ritual_ZN19QDBusMessagePrivate7isLocalERK12QDBusMessage": [
       "bool", "address"
+    ],
+    "ritual_ZN19QDBusMessagePrivateC1ERKS_": ["address", "address"],
+    "ritual_get_19QDBusMessagePrivate9arguments": ["address", "address"],
+    "ritual_set_19QDBusMessagePrivate9arguments": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QDBusMessagePrivate7service": ["text", "address"],
+    "ritual_set_19QDBusMessagePrivate7service": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QDBusMessagePrivate4path": ["text", "address"],
+    "ritual_set_19QDBusMessagePrivate4path": ["nothing", "address", "text"],
+    "ritual_get_19QDBusMessagePrivate9interface": ["text", "address"],
+    "ritual_set_19QDBusMessagePrivate9interface": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QDBusMessagePrivate4name": ["text", "address"],
+    "ritual_set_19QDBusMessagePrivate4name": ["nothing", "address", "text"],
+    "ritual_get_19QDBusMessagePrivate7message": ["text", "address"],
+    "ritual_set_19QDBusMessagePrivate7message": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QDBusMessagePrivate9signature": ["text", "address"],
+    "ritual_set_19QDBusMessagePrivate9signature": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QDBusMessagePrivate10localReply": ["address", "address"],
+    "ritual_set_19QDBusMessagePrivate10localReply": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QDBusMessagePrivate3ref": ["address", "address"],
+    "ritual_set_19QDBusMessagePrivate3ref": ["nothing", "address", "address"],
+    "ritual_get_19QDBusMessagePrivate4type": ["int", "address"],
+    "ritual_set_19QDBusMessagePrivate4type": ["nothing", "address", "int"],
+    "ritual_get_19QDBusMessagePrivate6serial": ["unsigned int", "address"],
+    "ritual_set_19QDBusMessagePrivate6serial": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QDBusMessagePrivate12delayedReply": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QDBusMessagePrivate12delayedReply": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QDBusMessagePrivate19parametersValidated": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QDBusMessagePrivate19parametersValidated": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QDBusMessagePrivate12localMessage": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QDBusMessagePrivate12localMessage": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QDBusMessagePrivate16autoStartService": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QDBusMessagePrivate16autoStartService": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QDBusMessagePrivate31interactiveAuthorizationAllowed": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QDBusMessagePrivate31interactiveAuthorizationAllowed": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QDBusMessagePrivate15isReplyRequired": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QDBusMessagePrivate15isReplyRequired": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

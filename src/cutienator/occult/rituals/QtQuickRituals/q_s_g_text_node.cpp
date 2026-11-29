@@ -653,3 +653,13 @@ bool ritual_take_QSGTextNode(
     void *call) {
   return static_cast<CuteQSGTextNode *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGTextNode::QSGTextNode()
+extern "C" Q_DECL_EXPORT
+QSGTextNode *ritual_ZN11QSGTextNodeC1Ev() {
+  return new CuteQSGTextNode();
+}

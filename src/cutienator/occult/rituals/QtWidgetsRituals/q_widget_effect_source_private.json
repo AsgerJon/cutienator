@@ -70,6 +70,28 @@
     ],
     "ritual_own_ZNK26QWidgetEffectSourcePrivate6pixmapEN2Qt16CoordinateSystemEP6QPointN15QGraphicsEffect13PixmapPadModeE": [
       "address", "address", "int", "address", "int"
+    ],
+    "ritual_get_26QWidgetEffectSourcePrivate8m_widget": [
+      "address", "address"
+    ],
+    "ritual_set_26QWidgetEffectSourcePrivate8m_widget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QWidgetEffectSourcePrivate7context": ["address", "address"],
+    "ritual_set_26QWidgetEffectSourcePrivate7context": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QWidgetEffectSourcePrivate19lastEffectTransform": [
+      "address", "address"
+    ],
+    "ritual_set_26QWidgetEffectSourcePrivate19lastEffectTransform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QWidgetEffectSourcePrivate25updateDueToGraphicsEffect": [
+      "bool", "address"
+    ],
+    "ritual_set_26QWidgetEffectSourcePrivate25updateDueToGraphicsEffect": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -250,6 +250,18 @@ class QProcessEnvironment(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QProcessEnvironment:
+    """
+    Gives a new QProcessEnvironment made by Qt's copy constructor: a C++
+    QProcessEnvironment of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QProcessEnvironment(self)
+
+  def __deepcopy__(self, memo: dict) -> QProcessEnvironment:
+    """As '__copy__': C++ copies a QProcessEnvironment whole."""
+    return QProcessEnvironment(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QProcessEnvironment) -> bool:
     """

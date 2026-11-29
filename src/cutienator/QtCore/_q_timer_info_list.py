@@ -14,11 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import Qt
+from . import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -51,7 +54,10 @@ class QTimerInfoList(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QTimerInfoList that has a ritual and that Python can
   call so far, 8 names in all: 'timerInsert', 'unregisterTimer',
   'unregisterTimers', 'activateTimers', 'hasPendingTimers', 'clearTimers',
-  'isEmpty', 'size'. It can be made from Python, in 1 way; see '__init__'.
+  'isEmpty', 'size'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QTimerInfoList that Python can read are
+  attributes, 2 in all: 'firstTimerInfo', 'timers'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -114,12 +120,44 @@ class QTimerInfoList(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTimerInfoList, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  firstTimerInfo = Field()
+  timers = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @firstTimerInfo.GET
+  def _getFirstTimerInfo(self) -> Optional[QTimerInfo]:
+    """
+    Reads Qt's data member 'QTimerInfo * QTimerInfoList::firstTimerInfo'.
+    """
+    #  reads the data member QTimerInfo * QTimerInfoList::firstTimerInfo
+    address = self.uglySide.call(
+        'ritual_get_14QTimerInfoList14firstTimerInfo',
+    )
+    from . import QTimerInfo
+    return QTimerInfo._cuteAt(address)
+
+  @timers.GET
+  def _getTimers(self) -> QList[QTimerInfo]:
+    """
+    Reads Qt's data member 'QList<QTimerInfo *> QTimerInfoList::timers' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QTimerInfoList. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QTimerInfo *> QTimerInfoList::timers
+    address = self.uglySide.call('ritual_get_14QTimerInfoList6timers')
+    from . import QTimerInfo
+    return QList[QTimerInfo]._cuteInside(address, self)
 
   def isEmpty(self) -> bool:
     """
@@ -143,6 +181,37 @@ class QTimerInfoList(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @firstTimerInfo.SET
+  def _setFirstTimerInfo(self, value: QTimerInfo) -> None:
+    """
+    Writes Qt's data member 'QTimerInfo * QTimerInfoList::firstTimerInfo'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QTimerInfo
+    if not isinstance(value, (QTimerInfo, NoneType)):
+      raise TypeException('firstTimerInfo', value, QTimerInfo, NoneType)
+    #  writes the data member QTimerInfo * QTimerInfoList::firstTimerInfo
+    self.uglySide.call(
+        'ritual_set_14QTimerInfoList14firstTimerInfo',
+        self._addressOf(value),
+    )
+
+  @timers.SET
+  def _setTimers(self, value: QList[QTimerInfo]) -> None:
+    """
+    Writes Qt's data member 'QList<QTimerInfo *> QTimerInfoList::timers'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QTimerInfo
+    if isinstance(value, (list, tuple)):
+      value = QList[QTimerInfo](value)
+    if not isinstance(value, QList[QTimerInfo]):
+      raise TypeException('timers', value, QList[QTimerInfo])
+    #  writes the data member QList<QTimerInfo *> QTimerInfoList::timers
+    self.uglySide.call(
+        'ritual_set_14QTimerInfoList6timers', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -150,6 +219,18 @@ class QTimerInfoList(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QTimerInfoList:
+    """
+    Gives a new QTimerInfoList made by Qt's copy constructor: a C++
+    QTimerInfoList of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QTimerInfoList(self)
+
+  def __deepcopy__(self, memo: dict) -> QTimerInfoList:
+    """As '__copy__': C++ copies a QTimerInfoList whole."""
+    return QTimerInfoList(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -166,6 +247,26 @@ class QTimerInfoList(CuteMixin, metaclass=MetaCute):
     #  QTimerInfoList::QTimerInfoList()
     self._noteCreation(QTimerInfoList, lambda: Rituals.call(
         'ritual_ZN14QTimerInfoListC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTimerInfoList) -> None:
+    """
+    Notes what was given, for Qt's 'QTimerInfoList::QTimerInfoList(const
+    QTimerInfoList &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtimerinfolist.html#QTimerInfoList
+
+    Parameters
+    ----------
+
+    other : QTimerInfoList
+      Passed on as a value: Qt reads the C++ QTimerInfoList, which stays
+      Python's own.
+    """
+    #  QTimerInfoList::QTimerInfoList(const QTimerInfoList &other)
+    self._noteCreation(QTimerInfoList, lambda: Rituals.call(
+        'ritual_ZN14QTimerInfoListC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

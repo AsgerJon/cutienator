@@ -14,6 +14,108 @@
     "ritual_ZN28QQuickLayoutItemProxyPrivateC1Ev": ["address"],
     "ritual_take_QQuickLayoutItemProxyPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_28QQuickLayoutItemProxyPrivate6target": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuickLayoutItemProxyPrivate6target": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuickLayoutItemProxyPrivate31m_expectProxyMinimumWidthChange": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QQuickLayoutItemProxyPrivate31m_expectProxyMinimumWidthChange": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_28QQuickLayoutItemProxyPrivate32m_expectProxyMinimumHeightChange": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QQuickLayoutItemProxyPrivate32m_expectProxyMinimumHeightChange": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_28QQuickLayoutItemProxyPrivate33m_expectProxyPreferredWidthChange": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QQuickLayoutItemProxyPrivate33m_expectProxyPreferredWidthChange": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_28QQuickLayoutItemProxyPrivate34m_expectProxyPreferredHeightChange": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QQuickLayoutItemProxyPrivate34m_expectProxyPreferredHeightChange": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_28QQuickLayoutItemProxyPrivate31m_expectProxyMaximumWidthChange": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QQuickLayoutItemProxyPrivate31m_expectProxyMaximumWidthChange": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_28QQuickLayoutItemProxyPrivate32m_expectProxyMaximumHeightChange": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QQuickLayoutItemProxyPrivate32m_expectProxyMaximumHeightChange": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_28QQuickLayoutItemProxyPrivate28m_expectProxyFillWidthChange": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QQuickLayoutItemProxyPrivate28m_expectProxyFillWidthChange": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_28QQuickLayoutItemProxyPrivate29m_expectProxyFillHeightChange": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QQuickLayoutItemProxyPrivate29m_expectProxyFillHeightChange": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_28QQuickLayoutItemProxyPrivate28m_expectProxyAlignmentChange": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QQuickLayoutItemProxyPrivate28m_expectProxyAlignmentChange": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_28QQuickLayoutItemProxyPrivate42m_expectProxyHorizontalStretchFactorChange": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QQuickLayoutItemProxyPrivate42m_expectProxyHorizontalStretchFactorChange": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_28QQuickLayoutItemProxyPrivate40m_expectProxyVerticalStretchFactorChange": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QQuickLayoutItemProxyPrivate40m_expectProxyVerticalStretchFactorChange": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_28QQuickLayoutItemProxyPrivate26m_expectProxyMarginsChange": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QQuickLayoutItemProxyPrivate26m_expectProxyMarginsChange": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_28QQuickLayoutItemProxyPrivate29m_expectProxyLeftMarginChange": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QQuickLayoutItemProxyPrivate29m_expectProxyLeftMarginChange": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_28QQuickLayoutItemProxyPrivate28m_expectProxyTopMarginChange": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QQuickLayoutItemProxyPrivate28m_expectProxyTopMarginChange": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_28QQuickLayoutItemProxyPrivate30m_expectProxyRightMarginChange": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QQuickLayoutItemProxyPrivate30m_expectProxyRightMarginChange": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_28QQuickLayoutItemProxyPrivate31m_expectProxyBottomMarginChange": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QQuickLayoutItemProxyPrivate31m_expectProxyBottomMarginChange": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

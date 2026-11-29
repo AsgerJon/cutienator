@@ -341,6 +341,18 @@ class QQuickImageProviderOptions(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickImageProviderOptions:
+    """
+    Gives a new QQuickImageProviderOptions made by Qt's copy constructor: a
+    C++ QQuickImageProviderOptions of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QQuickImageProviderOptions(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickImageProviderOptions:
+    """As '__copy__': C++ copies a QQuickImageProviderOptions whole."""
+    return QQuickImageProviderOptions(self)
+
   @overload(THIS)
   def __eq__(self, other: QQuickImageProviderOptions) -> bool:
     """

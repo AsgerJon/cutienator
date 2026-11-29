@@ -15,11 +15,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QSharedData
+from ..QtCore import QSharedData, QSysInfo
+from . import QtCanBus
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -50,9 +54,11 @@ class QCanUniqueIdDescriptionPrivate(QSharedData):
   -----------
 
   Every function of Qt's QCanUniqueIdDescriptionPrivate that has a ritual and
-  that Python can call so far, 2 names in all: 'isShared', 'get'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  that Python can call so far, 2 names in all: 'isShared', 'get'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QCanUniqueIdDescriptionPrivate that Python can read are attributes, 4 in
+  all: 'source', 'endian', 'startBit', 'bitLength'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -134,12 +140,67 @@ class QCanUniqueIdDescriptionPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCanUniqueIdDescriptionPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  source = Field()
+  endian = Field()
+  startBit = Field()
+  bitLength = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @source.GET
+  def _getSource(self) -> QtCanBus.DataSource:
+    """
+    Reads Qt's data member 'QtCanBus::DataSource
+    QCanUniqueIdDescriptionPrivate::source'.
+    """
+    #  reads the data member QtCanBus::DataSource
+    #      QCanUniqueIdDescriptionPrivate::source
+    return QtCanBus.DataSource(self.uglySide.call(
+        'ritual_get_30QCanUniqueIdDescriptionPrivate6source',
+    ))
+
+  @endian.GET
+  def _getEndian(self) -> QSysInfo.Endian:
+    """
+    Reads Qt's data member 'QSysInfo::Endian
+    QCanUniqueIdDescriptionPrivate::endian'.
+    """
+    #  reads the data member QSysInfo::Endian
+    #      QCanUniqueIdDescriptionPrivate::endian
+    return QSysInfo.Endian(self.uglySide.call(
+        'ritual_get_30QCanUniqueIdDescriptionPrivate6endian',
+    ))
+
+  @startBit.GET
+  def _getStartBit(self) -> int:
+    """
+    Reads Qt's data member 'quint16
+    QCanUniqueIdDescriptionPrivate::startBit'.
+    """
+    #  reads the data member quint16 QCanUniqueIdDescriptionPrivate::startBit
+    return self.uglySide.call(
+        'ritual_get_30QCanUniqueIdDescriptionPrivate8startBit',
+    )
+
+  @bitLength.GET
+  def _getBitLength(self) -> int:
+    """
+    Reads Qt's data member 'quint8
+    QCanUniqueIdDescriptionPrivate::bitLength'.
+    """
+    #  reads the data member quint8 QCanUniqueIdDescriptionPrivate::bitLength
+    return self.uglySide.call(
+        'ritual_get_30QCanUniqueIdDescriptionPrivate9bitLength',
+    )
 
   def isShared(self) -> bool:
     """
@@ -157,6 +218,66 @@ class QCanUniqueIdDescriptionPrivate(QSharedData):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @source.SET
+  def _setSource(self, value: QtCanBus.DataSource) -> None:
+    """
+    Writes Qt's data member 'QtCanBus::DataSource
+    QCanUniqueIdDescriptionPrivate::source'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtCanBus.DataSource):
+      raise TypeException('source', value, QtCanBus.DataSource)
+    #  writes the data member QtCanBus::DataSource
+    #      QCanUniqueIdDescriptionPrivate::source
+    self.uglySide.call(
+        'ritual_set_30QCanUniqueIdDescriptionPrivate6source', value.value,
+    )
+
+  @endian.SET
+  def _setEndian(self, value: QSysInfo.Endian) -> None:
+    """
+    Writes Qt's data member 'QSysInfo::Endian
+    QCanUniqueIdDescriptionPrivate::endian'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSysInfo.Endian):
+      raise TypeException('endian', value, QSysInfo.Endian)
+    #  writes the data member QSysInfo::Endian
+    #      QCanUniqueIdDescriptionPrivate::endian
+    self.uglySide.call(
+        'ritual_set_30QCanUniqueIdDescriptionPrivate6endian', value.value,
+    )
+
+  @startBit.SET
+  def _setStartBit(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16
+    QCanUniqueIdDescriptionPrivate::startBit'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('startBit', value, int)
+    #  writes the data member quint16
+    #      QCanUniqueIdDescriptionPrivate::startBit
+    self.uglySide.call(
+        'ritual_set_30QCanUniqueIdDescriptionPrivate8startBit', value,
+    )
+
+  @bitLength.SET
+  def _setBitLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8
+    QCanUniqueIdDescriptionPrivate::bitLength'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('bitLength', value, int)
+    #  writes the data member quint8
+    #      QCanUniqueIdDescriptionPrivate::bitLength
+    self.uglySide.call(
+        'ritual_set_30QCanUniqueIdDescriptionPrivate9bitLength', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -165,9 +286,61 @@ class QCanUniqueIdDescriptionPrivate(QSharedData):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCanUniqueIdDescriptionPrivate:
+    """
+    Gives a new QCanUniqueIdDescriptionPrivate made by Qt's copy constructor:
+    a C++ QCanUniqueIdDescriptionPrivate of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QCanUniqueIdDescriptionPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QCanUniqueIdDescriptionPrivate:
+    """As '__copy__': C++ copies a QCanUniqueIdDescriptionPrivate whole."""
+    return QCanUniqueIdDescriptionPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCanUniqueIdDescriptionPrivate::QCanUniqueIdDescriptionPrivate()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanuniqueiddescriptionprivate.html
+    """
+    #  QCanUniqueIdDescriptionPrivate::QCanUniqueIdDescriptionPrivate()
+    self._noteCreation(QCanUniqueIdDescriptionPrivate, lambda: Rituals.call(
+        'ritual_ZN30QCanUniqueIdDescriptionPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QCanUniqueIdDescriptionPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCanUniqueIdDescriptionPrivate::QCanUniqueIdDescriptionPrivate(const
+    QCanUniqueIdDescriptionPrivate &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanuniqueiddescriptionprivate.html
+
+    Parameters
+    ----------
+
+    other : QCanUniqueIdDescriptionPrivate
+      Passed on as a value: Qt reads the C++ QCanUniqueIdDescriptionPrivate,
+      which stays Python's own.
+    """
+    #  QCanUniqueIdDescriptionPrivate::QCanUniqueIdDescriptionPrivate(const
+    #      QCanUniqueIdDescriptionPrivate &other)
+    self._noteCreation(QCanUniqueIdDescriptionPrivate, lambda: Rituals.call(
+        'ritual_ZN30QCanUniqueIdDescriptionPrivateC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

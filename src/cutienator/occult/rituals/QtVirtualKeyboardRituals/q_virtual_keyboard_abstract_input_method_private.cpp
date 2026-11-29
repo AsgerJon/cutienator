@@ -13,3 +13,24 @@ extern "C" Q_DECL_EXPORT
 QVirtualKeyboardAbstractInputMethodPrivate *ritual_ZN42QVirtualKeyboardAbstractInputMethodPrivateC1Ev() {
   return new QVirtualKeyboardAbstractInputMethodPrivate();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QVirtualKeyboardInputEngine *
+//      QVirtualKeyboardAbstractInputMethodPrivate::inputEngine
+extern "C" Q_DECL_EXPORT
+QVirtualKeyboardInputEngine *ritual_get_42QVirtualKeyboardAbstractInputMethodPrivate11inputEngine(
+    QVirtualKeyboardAbstractInputMethodPrivate *self) {
+  return self->inputEngine;
+}
+
+//  writes the data member QVirtualKeyboardInputEngine *
+//      QVirtualKeyboardAbstractInputMethodPrivate::inputEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_42QVirtualKeyboardAbstractInputMethodPrivate11inputEngine(
+    QVirtualKeyboardAbstractInputMethodPrivate *self,
+    QVirtualKeyboardInputEngine *value) {
+  self->inputEngine = value;
+}

@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -53,9 +55,10 @@ class QMeshShape(QAbstractCollisionShape):
   Every function of Qt's QMeshShape that has a ritual and that Python can
   call so far, 12 names in all: 'metaObject', 'tr', 'shapeType', 'source',
   'setSource', 'geometry', 'setGeometry', 'sourceChanged', 'geometryChanged',
-  'geometryDestroyed', 'geometryContentChanged', 'updatePhysXGeometry'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  'geometryDestroyed', 'geometryContentChanged', 'updatePhysXGeometry'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QMeshShape that Python can read are attributes, 4 in all: 'm_dirtyPhysx',
+  'm_meshSource', 'm_mesh', 'm_geometry'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,11 +73,17 @@ class QMeshShape(QAbstractCollisionShape):
     C++ QMeshShape.
   - Qt's 'physx::PxGeometry *QMeshShape::getPhysXGeometry()': gives
     'physx::PxGeometry', which has no cute class yet.
+  - Qt's 'reads the data member physx::PxConvexMeshGeometry *
+    QMeshShape::m_convexGeometry': gives 'physx::PxConvexMeshGeometry', which
+    has no cute class yet.
+  - Qt's 'reads the data member physx::PxTriangleMeshGeometry *
+    QMeshShape::m_triangleGeometry': gives 'physx::PxTriangleMeshGeometry',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  2 of the 19 functions Qt declares: 2 not a gap.
+  2 of the 20 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -180,12 +189,61 @@ class QMeshShape(QAbstractCollisionShape):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMeshShape, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_dirtyPhysx = Field()
+  m_meshSource = Field()
+  m_mesh = Field()
+  m_geometry = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dirtyPhysx.GET
+  def _getM_dirtyPhysx(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMeshShape::m_dirtyPhysx'.
+    """
+    #  reads the data member bool QMeshShape::m_dirtyPhysx
+    return self.uglySide.call('ritual_get_10QMeshShape12m_dirtyPhysx')
+
+  @m_meshSource.GET
+  def _getM_meshSource(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QMeshShape::m_meshSource' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QMeshShape. It keeps this object alive while it is held.
+    """
+    #  reads the data member QUrl QMeshShape::m_meshSource
+    address = self.uglySide.call('ritual_get_10QMeshShape12m_meshSource')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_mesh.GET
+  def _getM_mesh(self) -> Optional[QQuick3DPhysicsMesh]:
+    """
+    Reads Qt's data member 'QQuick3DPhysicsMesh * QMeshShape::m_mesh'.
+    """
+    #  reads the data member QQuick3DPhysicsMesh * QMeshShape::m_mesh
+    address = self.uglySide.call('ritual_get_10QMeshShape6m_mesh')
+    from . import QQuick3DPhysicsMesh
+    return QQuick3DPhysicsMesh._cuteAt(address)
+
+  @m_geometry.GET
+  def _getM_geometry(self) -> Optional[QQuick3DGeometry]:
+    """
+    Reads Qt's data member 'QQuick3DGeometry * QMeshShape::m_geometry'.
+    """
+    #  reads the data member QQuick3DGeometry * QMeshShape::m_geometry
+    address = self.uglySide.call('ritual_get_10QMeshShape10m_geometry')
+    from ..QtQuick3D import QQuick3DGeometry
+    return QQuick3DGeometry._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -262,6 +320,59 @@ class QMeshShape(QAbstractCollisionShape):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_dirtyPhysx.SET
+  def _setM_dirtyPhysx(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMeshShape::m_dirtyPhysx'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dirtyPhysx', value, bool)
+    #  writes the data member bool QMeshShape::m_dirtyPhysx
+    self.uglySide.call('ritual_set_10QMeshShape12m_dirtyPhysx', value)
+
+  @m_meshSource.SET
+  def _setM_meshSource(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QMeshShape::m_meshSource'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_meshSource', value, QUrl)
+    #  writes the data member QUrl QMeshShape::m_meshSource
+    self.uglySide.call(
+        'ritual_set_10QMeshShape12m_meshSource', self._valueOf(value),
+    )
+
+  @m_mesh.SET
+  def _setM_mesh(self, value: QQuick3DPhysicsMesh) -> None:
+    """
+    Writes Qt's data member 'QQuick3DPhysicsMesh * QMeshShape::m_mesh'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DPhysicsMesh
+    if not isinstance(value, (QQuick3DPhysicsMesh, NoneType)):
+      raise TypeException('m_mesh', value, QQuick3DPhysicsMesh, NoneType)
+    #  writes the data member QQuick3DPhysicsMesh * QMeshShape::m_mesh
+    self.uglySide.call(
+        'ritual_set_10QMeshShape6m_mesh', self._addressOf(value),
+    )
+
+  @m_geometry.SET
+  def _setM_geometry(self, value: QQuick3DGeometry) -> None:
+    """
+    Writes Qt's data member 'QQuick3DGeometry * QMeshShape::m_geometry'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DGeometry
+    if not isinstance(value, (QQuick3DGeometry, NoneType)):
+      raise TypeException('m_geometry', value, QQuick3DGeometry, NoneType)
+    #  writes the data member QQuick3DGeometry * QMeshShape::m_geometry
+    self.uglySide.call(
+        'ritual_set_10QMeshShape10m_geometry', self._addressOf(value),
+    )
+
   @overload(QUrl)
   def setSource(self, newSource: QUrl) -> None:
     """
@@ -312,6 +423,19 @@ class QMeshShape(QAbstractCollisionShape):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QMeshShape::QMeshShape()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmeshshape.html#QMeshShape
+    """
+    #  QMeshShape::QMeshShape()
+    self._noteCreation(QMeshShape, lambda: Rituals.call(
+        'ritual_ZN10QMeshShapeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

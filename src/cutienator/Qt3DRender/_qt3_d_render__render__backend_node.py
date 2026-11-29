@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -45,7 +47,9 @@ class BackendNode(Qt3DCore.QBackendNode):
   Every function of Qt's Qt3DRender::Render::BackendNode that has a ritual
   and that Python can call so far, 4 names in all: 'syncFromFrontEnd',
   'setRenderer', 'renderer', 'markDirty'. It can be made from Python, in 2
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::BackendNode that Python can read are attributes, 1 in
+  all: 'm_renderer'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,12 +105,31 @@ class BackendNode(Qt3DCore.QBackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::BackendNode, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_renderer = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_renderer.GET
+  def _getM_renderer(self) -> Optional[Qt3DRender.Render.AbstractRenderer]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::AbstractRenderer *
+    Qt3DRender::Render::BackendNode::m_renderer'.
+    """
+    #  reads the data member AbstractRenderer *
+    #      Qt3DRender::Render::BackendNode::m_renderer
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render11BackendNode10m_renderer',
+    )
+    return Qt3DRender.Render.AbstractRenderer._cuteAt(address)
 
   def renderer(self) -> Optional[Qt3DRender.Render.AbstractRenderer]:
     """
@@ -132,6 +155,26 @@ class BackendNode(Qt3DCore.QBackendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_renderer.SET
+  def _setM_renderer(
+      self,
+      value: Qt3DRender.Render.AbstractRenderer,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::AbstractRenderer *
+    Qt3DRender::Render::BackendNode::m_renderer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.AbstractRenderer, NoneType)):
+      raise TypeException(
+          'm_renderer', value, Qt3DRender.Render.AbstractRenderer, NoneType)
+    #  writes the data member AbstractRenderer *
+    #      Qt3DRender::Render::BackendNode::m_renderer
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render11BackendNode10m_renderer',
+        self._addressOf(value),
+    )
 
   @overload(WAIT['Qt3DRender.Render.AbstractRenderer'])
   @overload(NoneType)

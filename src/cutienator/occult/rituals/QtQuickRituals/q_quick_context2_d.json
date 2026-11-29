@@ -128,6 +128,71 @@
     "ritual_own_ZNK15QQuickContext2D8v4EngineEv": ["address", "address"],
     "ritual_drop_QQuickContext2D__QQmlRefPointer_QQuickCanvasPixmap": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_15QQuickContext2D5state": ["address", "address"],
+    "ritual_set_15QQuickContext2D5state": ["nothing", "address", "address"],
+    "ritual_get_15QQuickContext2D8m_canvas": ["address", "address"],
+    "ritual_set_15QQuickContext2D8m_canvas": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuickContext2D8m_buffer": ["address", "address"],
+    "ritual_set_15QQuickContext2D8m_buffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuickContext2D6m_path": ["address", "address"],
+    "ritual_set_15QQuickContext2D6m_path": ["nothing", "address", "address"],
+    "ritual_get_15QQuickContext2D11m_fillStyle": ["address", "address"],
+    "ritual_set_15QQuickContext2D11m_fillStyle": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuickContext2D13m_strokeStyle": ["address", "address"],
+    "ritual_set_15QQuickContext2D13m_strokeStyle": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuickContext2D8m_v4path": ["address", "address"],
+    "ritual_set_15QQuickContext2D8m_v4path": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuickContext2D10m_v4engine": ["address", "address"],
+    "ritual_set_15QQuickContext2D10m_v4engine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuickContext2D9m_v4value": ["address", "address"],
+    "ritual_set_15QQuickContext2D9m_v4value": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuickContext2D9m_texture": ["address", "address"],
+    "ritual_set_15QQuickContext2D9m_texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuickContext2D14m_renderTarget": ["int", "address"],
+    "ritual_set_15QQuickContext2D14m_renderTarget": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QQuickContext2D16m_renderStrategy": ["int", "address"],
+    "ritual_set_15QQuickContext2D16m_renderStrategy": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QQuickContext2D8m_thread": ["address", "address"],
+    "ritual_set_15QQuickContext2D8m_thread": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuickContext2D14m_grabbedImage": ["address", "address"],
+    "ritual_set_15QQuickContext2D14m_grabbedImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuickContext2D9m_grabbed": ["bool", "address"],
+    "ritual_set_15QQuickContext2D9m_grabbed": ["nothing", "address", "bool"],
+    "ritual_list_make_QQuickContext2D__PaintCommand": ["address"],
+    "ritual_list_add_QQuickContext2D__PaintCommand": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_size_QQuickContext2D__PaintCommand": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQuickContext2D__PaintCommand": [
+      "int", "address", "long long"
+    ],
+    "ritual_list_drop_QQuickContext2D__PaintCommand": ["nothing", "address"]
   }
 }

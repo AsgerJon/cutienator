@@ -107,3 +107,59 @@ void ritual_list_drop_QSimplexConstraint_ptr(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  reads the data member qreal QSimplexConstraint::constant
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QSimplexConstraint8constant(QSimplexConstraint *self) {
+  return self->constant;
+}
+
+//  writes the data member qreal QSimplexConstraint::constant
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSimplexConstraint8constant(
+    QSimplexConstraint *self,
+    qreal value) {
+  self->constant = value;
+}
+
+//  reads the data member Ratio QSimplexConstraint::ratio
+extern "C" Q_DECL_EXPORT
+QSimplexConstraint::Ratio ritual_get_18QSimplexConstraint5ratio(
+    QSimplexConstraint *self) {
+  return self->ratio;
+}
+
+//  writes the data member Ratio QSimplexConstraint::ratio
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSimplexConstraint5ratio(
+    QSimplexConstraint *self,
+    QSimplexConstraint::Ratio value) {
+  self->ratio = value;
+}
+
+//  reads the data member QConcreteSimplexVariable *
+//      QSimplexConstraint::artificial
+extern "C" Q_DECL_EXPORT
+QConcreteSimplexVariable *ritual_get_18QSimplexConstraint10artificial(
+    QSimplexConstraint *self) {
+  return self->artificial;
+}
+
+//  writes the data member QConcreteSimplexVariable *
+//      QSimplexConstraint::artificial
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSimplexConstraint10artificial(
+    QSimplexConstraint *self,
+    QConcreteSimplexVariable *value) {
+  self->artificial = value;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

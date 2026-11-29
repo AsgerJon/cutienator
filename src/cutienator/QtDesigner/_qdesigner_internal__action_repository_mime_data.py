@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -54,7 +56,10 @@ class ActionRepositoryMimeData(QMimeData):
   Every function of Qt's qdesigner_internal::ActionRepositoryMimeData that
   has a ritual and that Python can call so far, 6 names in all: 'metaObject',
   'tr', 'actionList', 'formats', 'actionDragPixmap', 'accept'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  qdesigner_internal::ActionRepositoryMimeData that Python can read are
+  attributes, 2 in all: 'm_dropAction', 'm_actionList'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -188,12 +193,52 @@ class ActionRepositoryMimeData(QMimeData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::ActionRepositoryMimeData,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_dropAction = Field()
+  m_actionList = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dropAction.GET
+  def _getM_dropAction(self) -> Qt.DropAction:
+    """
+    Reads Qt's data member 'Qt::DropAction
+    qdesigner_internal::ActionRepositoryMimeData::m_dropAction'.
+    """
+    #  reads the data member const Qt::DropAction
+    #      qdesigner_internal::ActionRepositoryMimeData::m_dropAction
+    return Qt.DropAction(self.uglySide.call(
+        'ritual_get_18qdesigner_internal24ActionRepositoryMimeData12m_dropA'
+        'ction',
+    ))
+
+  @m_actionList.GET
+  def _getM_actionList(self) -> QList[QAction]:
+    """
+    Reads Qt's data member
+    'qdesigner_internal::ActionRepositoryMimeData::ActionList
+    qdesigner_internal::ActionRepositoryMimeData::m_actionList' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this qdesigner_internal::ActionRepositoryMimeData. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member ActionList
+    #      qdesigner_internal::ActionRepositoryMimeData::m_actionList
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal24ActionRepositoryMimeData12m_actio'
+        'nList',
+    )
+    from ..QtGui import QAction
+    return QList[QAction]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -266,6 +311,27 @@ class ActionRepositoryMimeData(QMimeData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_actionList.SET
+  def _setM_actionList(self, value: QList[QAction]) -> None:
+    """
+    Writes Qt's data member
+    'qdesigner_internal::ActionRepositoryMimeData::ActionList
+    qdesigner_internal::ActionRepositoryMimeData::m_actionList'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if isinstance(value, (list, tuple)):
+      value = QList[QAction](value)
+    if not isinstance(value, QList[QAction]):
+      raise TypeException('m_actionList', value, QList[QAction])
+    #  writes the data member ActionList
+    #      qdesigner_internal::ActionRepositoryMimeData::m_actionList
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal24ActionRepositoryMimeData12m_actio'
+        'nList',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,12 +15,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObjectPrivate
-from . import QQmlDelegateModelGroupEmitter
+from ..QtCore import QList, QMetaObject, QObjectPrivate
+from . import QQmlDelegateModelGroupEmitter, QQmlListCompositor
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -66,7 +68,14 @@ class QQmlDelegateModelPrivate(QObjectPrivate, QQmlDelegateModelGroupEmitter):
   'emitInitItem', 'emitDestroyingItem', 'destroyCacheItem',
   'drainReusableItemsPool', 'resolveDelegate', 'emitModelUpdated',
   'adaptorModelCount', 'releaseIncubator'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QQmlDelegateModelPrivate that Python can read are
+  attributes, 18 in all: 'm_compositor', 'm_delegateChooser',
+  'm_delegateChooserChanged', 'm_parts', 'm_cache', 'm_reusableItemsPool',
+  'm_finishedIncubating', 'm_watchedRoles', 'm_filterGroup', 'm_count',
+  'm_groupCount', 'm_compositorGroup', 'm_complete', 'm_delegateValidated',
+  'm_reset', 'm_transaction', 'm_incubatorCleanupScheduled',
+  'm_waitingToFetchMore'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -207,12 +216,266 @@ class QQmlDelegateModelPrivate(QObjectPrivate, QQmlDelegateModelGroupEmitter):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlDelegateModelPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_compositor = Field()
+  m_delegateChooser = Field()
+  m_delegateChooserChanged = Field()
+  m_parts = Field()
+  m_cache = Field()
+  m_reusableItemsPool = Field()
+  m_finishedIncubating = Field()
+  m_watchedRoles = Field()
+  m_filterGroup = Field()
+  m_count = Field()
+  m_groupCount = Field()
+  m_compositorGroup = Field()
+  m_complete = Field()
+  m_delegateValidated = Field()
+  m_reset = Field()
+  m_transaction = Field()
+  m_incubatorCleanupScheduled = Field()
+  m_waitingToFetchMore = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_compositor.GET
+  def _getM_compositor(self) -> QQmlListCompositor:
+    """
+    Reads Qt's data member 'QQmlListCompositor
+    QQmlDelegateModelPrivate::m_compositor' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlDelegateModelPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlListCompositor
+    #      QQmlDelegateModelPrivate::m_compositor
+    address = self.uglySide.call(
+        'ritual_get_24QQmlDelegateModelPrivate12m_compositor',
+    )
+    return QQmlListCompositor._cuteInside(address, self)
+
+  @m_delegateChooser.GET
+  def _getM_delegateChooser(self) -> Optional[QQmlAbstractDelegateComponent]:
+    """
+    Reads Qt's data member 'QQmlAbstractDelegateComponent *
+    QQmlDelegateModelPrivate::m_delegateChooser'.
+    """
+    #  reads the data member QQmlAbstractDelegateComponent *
+    #      QQmlDelegateModelPrivate::m_delegateChooser
+    address = self.uglySide.call(
+        'ritual_get_24QQmlDelegateModelPrivate17m_delegateChooser',
+    )
+    from . import QQmlAbstractDelegateComponent
+    return QQmlAbstractDelegateComponent._cuteAt(address)
+
+  @m_delegateChooserChanged.GET
+  def _getM_delegateChooserChanged(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QQmlDelegateModelPrivate::m_delegateChooserChanged' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQmlDelegateModelPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QQmlDelegateModelPrivate::m_delegateChooserChanged
+    address = self.uglySide.call(
+        'ritual_get_24QQmlDelegateModelPrivate24m_delegateChooserChanged',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @m_parts.GET
+  def _getM_parts(self) -> Optional[QQmlDelegateModelParts]:
+    """
+    Reads Qt's data member 'QQmlDelegateModelParts *
+    QQmlDelegateModelPrivate::m_parts'.
+    """
+    #  reads the data member QQmlDelegateModelParts *
+    #      QQmlDelegateModelPrivate::m_parts
+    address = self.uglySide.call(
+        'ritual_get_24QQmlDelegateModelPrivate7m_parts',
+    )
+    from . import QQmlDelegateModelParts
+    return QQmlDelegateModelParts._cuteAt(address)
+
+  @m_cache.GET
+  def _getM_cache(self) -> QList[QQmlDelegateModelItem]:
+    """
+    Reads Qt's data member 'QList<QQmlDelegateModelItem *>
+    QQmlDelegateModelPrivate::m_cache' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlDelegateModelPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQmlDelegateModelItem *>
+    #      QQmlDelegateModelPrivate::m_cache
+    address = self.uglySide.call(
+        'ritual_get_24QQmlDelegateModelPrivate7m_cache',
+    )
+    from . import QQmlDelegateModelItem
+    return QList[QQmlDelegateModelItem]._cuteInside(address, self)
+
+  @m_reusableItemsPool.GET
+  def _getM_reusableItemsPool(self) -> QQmlReusableDelegateModelItemsPool:
+    """
+    Reads Qt's data member 'QQmlReusableDelegateModelItemsPool
+    QQmlDelegateModelPrivate::m_reusableItemsPool' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlDelegateModelPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlReusableDelegateModelItemsPool
+    #      QQmlDelegateModelPrivate::m_reusableItemsPool
+    address = self.uglySide.call(
+        'ritual_get_24QQmlDelegateModelPrivate19m_reusableItemsPool',
+    )
+    from . import QQmlReusableDelegateModelItemsPool
+    return QQmlReusableDelegateModelItemsPool._cuteInside(address, self)
+
+  @m_finishedIncubating.GET
+  def _getM_finishedIncubating(self) -> QList[QQDMIncubationTask]:
+    """
+    Reads Qt's data member 'QList<QQDMIncubationTask *>
+    QQmlDelegateModelPrivate::m_finishedIncubating' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlDelegateModelPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQDMIncubationTask *>
+    #      QQmlDelegateModelPrivate::m_finishedIncubating
+    address = self.uglySide.call(
+        'ritual_get_24QQmlDelegateModelPrivate20m_finishedIncubating',
+    )
+    from . import QQDMIncubationTask
+    return QList[QQDMIncubationTask]._cuteInside(address, self)
+
+  @m_watchedRoles.GET
+  def _getM_watchedRoles(self) -> QList[QByteArray]:
+    """
+    Reads Qt's data member 'QList<QByteArray>
+    QQmlDelegateModelPrivate::m_watchedRoles' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlDelegateModelPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QByteArray>
+    #      QQmlDelegateModelPrivate::m_watchedRoles
+    address = self.uglySide.call(
+        'ritual_get_24QQmlDelegateModelPrivate14m_watchedRoles',
+    )
+    from ..QtCore import QByteArray
+    return QList[QByteArray]._cuteInside(address, self)
+
+  @m_filterGroup.GET
+  def _getM_filterGroup(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlDelegateModelPrivate::m_filterGroup'.
+    """
+    #  reads the data member QString QQmlDelegateModelPrivate::m_filterGroup
+    return self.uglySide.call(
+        'ritual_get_24QQmlDelegateModelPrivate13m_filterGroup',
+    )
+
+  @m_count.GET
+  def _getM_count(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlDelegateModelPrivate::m_count'.
+    """
+    #  reads the data member int QQmlDelegateModelPrivate::m_count
+    return self.uglySide.call(
+        'ritual_get_24QQmlDelegateModelPrivate7m_count',
+    )
+
+  @m_groupCount.GET
+  def _getM_groupCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlDelegateModelPrivate::m_groupCount'.
+    """
+    #  reads the data member int QQmlDelegateModelPrivate::m_groupCount
+    return self.uglySide.call(
+        'ritual_get_24QQmlDelegateModelPrivate12m_groupCount',
+    )
+
+  @m_compositorGroup.GET
+  def _getM_compositorGroup(self) -> QQmlListCompositor.Group:
+    """
+    Reads Qt's data member 'QQmlListCompositor::Group
+    QQmlDelegateModelPrivate::m_compositorGroup'.
+    """
+    #  reads the data member QQmlListCompositor::Group
+    #      QQmlDelegateModelPrivate::m_compositorGroup
+    return QQmlListCompositor.Group(self.uglySide.call(
+        'ritual_get_24QQmlDelegateModelPrivate17m_compositorGroup',
+    ))
+
+  @m_complete.GET
+  def _getM_complete(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlDelegateModelPrivate::m_complete'.
+    """
+    #  reads the data member bool QQmlDelegateModelPrivate::m_complete
+    return self.uglySide.call(
+        'ritual_get_24QQmlDelegateModelPrivate10m_complete',
+    )
+
+  @m_delegateValidated.GET
+  def _getM_delegateValidated(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQmlDelegateModelPrivate::m_delegateValidated'.
+    """
+    #  reads the data member bool
+    #      QQmlDelegateModelPrivate::m_delegateValidated
+    return self.uglySide.call(
+        'ritual_get_24QQmlDelegateModelPrivate19m_delegateValidated',
+    )
+
+  @m_reset.GET
+  def _getM_reset(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlDelegateModelPrivate::m_reset'.
+    """
+    #  reads the data member bool QQmlDelegateModelPrivate::m_reset
+    return self.uglySide.call(
+        'ritual_get_24QQmlDelegateModelPrivate7m_reset',
+    )
+
+  @m_transaction.GET
+  def _getM_transaction(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlDelegateModelPrivate::m_transaction'.
+    """
+    #  reads the data member bool QQmlDelegateModelPrivate::m_transaction
+    return self.uglySide.call(
+        'ritual_get_24QQmlDelegateModelPrivate13m_transaction',
+    )
+
+  @m_incubatorCleanupScheduled.GET
+  def _getM_incubatorCleanupScheduled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQmlDelegateModelPrivate::m_incubatorCleanupScheduled'.
+    """
+    #  reads the data member bool
+    #      QQmlDelegateModelPrivate::m_incubatorCleanupScheduled
+    return self.uglySide.call(
+        'ritual_get_24QQmlDelegateModelPrivate27m_incubatorCleanupScheduled',
+    )
+
+  @m_waitingToFetchMore.GET
+  def _getM_waitingToFetchMore(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQmlDelegateModelPrivate::m_waitingToFetchMore'.
+    """
+    #  reads the data member bool
+    #      QQmlDelegateModelPrivate::m_waitingToFetchMore
+    return self.uglySide.call(
+        'ritual_get_24QQmlDelegateModelPrivate20m_waitingToFetchMore',
+    )
 
   def adaptorModelCount(self) -> int:
     """
@@ -229,6 +492,304 @@ class QQmlDelegateModelPrivate(QObjectPrivate, QQmlDelegateModelGroupEmitter):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_compositor.SET
+  def _setM_compositor(self, value: QQmlListCompositor) -> None:
+    """
+    Writes Qt's data member 'QQmlListCompositor
+    QQmlDelegateModelPrivate::m_compositor'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlListCompositor):
+      raise TypeException('m_compositor', value, QQmlListCompositor)
+    #  writes the data member QQmlListCompositor
+    #      QQmlDelegateModelPrivate::m_compositor
+    self.uglySide.call(
+        'ritual_set_24QQmlDelegateModelPrivate12m_compositor',
+        self._valueOf(value),
+    )
+
+  @m_delegateChooser.SET
+  def _setM_delegateChooser(
+      self,
+      value: QQmlAbstractDelegateComponent,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQmlAbstractDelegateComponent *
+    QQmlDelegateModelPrivate::m_delegateChooser'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQmlAbstractDelegateComponent
+    if not isinstance(value, (QQmlAbstractDelegateComponent, NoneType)):
+      raise TypeException(
+          'm_delegateChooser', value, QQmlAbstractDelegateComponent, NoneType)
+    #  writes the data member QQmlAbstractDelegateComponent *
+    #      QQmlDelegateModelPrivate::m_delegateChooser
+    self.uglySide.call(
+        'ritual_set_24QQmlDelegateModelPrivate17m_delegateChooser',
+        self._addressOf(value),
+    )
+
+  @m_delegateChooserChanged.SET
+  def _setM_delegateChooserChanged(
+      self,
+      value: QMetaObject.Connection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QQmlDelegateModelPrivate::m_delegateChooserChanged'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_delegateChooserChanged', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QQmlDelegateModelPrivate::m_delegateChooserChanged
+    self.uglySide.call(
+        'ritual_set_24QQmlDelegateModelPrivate24m_delegateChooserChanged',
+        self._valueOf(value),
+    )
+
+  @m_parts.SET
+  def _setM_parts(self, value: QQmlDelegateModelParts) -> None:
+    """
+    Writes Qt's data member 'QQmlDelegateModelParts *
+    QQmlDelegateModelPrivate::m_parts'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlDelegateModelParts
+    if not isinstance(value, (QQmlDelegateModelParts, NoneType)):
+      raise TypeException('m_parts', value, QQmlDelegateModelParts, NoneType)
+    #  writes the data member QQmlDelegateModelParts *
+    #      QQmlDelegateModelPrivate::m_parts
+    self.uglySide.call(
+        'ritual_set_24QQmlDelegateModelPrivate7m_parts',
+        self._addressOf(value),
+    )
+
+  @m_cache.SET
+  def _setM_cache(self, value: QList[QQmlDelegateModelItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlDelegateModelItem *>
+    QQmlDelegateModelPrivate::m_cache'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlDelegateModelItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlDelegateModelItem](value)
+    if not isinstance(value, QList[QQmlDelegateModelItem]):
+      raise TypeException('m_cache', value, QList[QQmlDelegateModelItem])
+    #  writes the data member QList<QQmlDelegateModelItem *>
+    #      QQmlDelegateModelPrivate::m_cache
+    self.uglySide.call(
+        'ritual_set_24QQmlDelegateModelPrivate7m_cache',
+        self._valueOf(value),
+    )
+
+  @m_reusableItemsPool.SET
+  def _setM_reusableItemsPool(
+      self,
+      value: QQmlReusableDelegateModelItemsPool,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQmlReusableDelegateModelItemsPool
+    QQmlDelegateModelPrivate::m_reusableItemsPool'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQmlReusableDelegateModelItemsPool
+    if not isinstance(value, QQmlReusableDelegateModelItemsPool):
+      raise TypeException(
+          'm_reusableItemsPool', value, QQmlReusableDelegateModelItemsPool)
+    #  writes the data member QQmlReusableDelegateModelItemsPool
+    #      QQmlDelegateModelPrivate::m_reusableItemsPool
+    self.uglySide.call(
+        'ritual_set_24QQmlDelegateModelPrivate19m_reusableItemsPool',
+        self._valueOf(value),
+    )
+
+  @m_finishedIncubating.SET
+  def _setM_finishedIncubating(
+      self,
+      value: QList[QQDMIncubationTask],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QQDMIncubationTask *>
+    QQmlDelegateModelPrivate::m_finishedIncubating'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQDMIncubationTask
+    if isinstance(value, (list, tuple)):
+      value = QList[QQDMIncubationTask](value)
+    if not isinstance(value, QList[QQDMIncubationTask]):
+      raise TypeException(
+          'm_finishedIncubating', value, QList[QQDMIncubationTask])
+    #  writes the data member QList<QQDMIncubationTask *>
+    #      QQmlDelegateModelPrivate::m_finishedIncubating
+    self.uglySide.call(
+        'ritual_set_24QQmlDelegateModelPrivate20m_finishedIncubating',
+        self._valueOf(value),
+    )
+
+  @m_watchedRoles.SET
+  def _setM_watchedRoles(self, value: QList[QByteArray]) -> None:
+    """
+    Writes Qt's data member 'QList<QByteArray>
+    QQmlDelegateModelPrivate::m_watchedRoles'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QList[QByteArray](value)
+    if not isinstance(value, QList[QByteArray]):
+      raise TypeException('m_watchedRoles', value, QList[QByteArray])
+    #  writes the data member QList<QByteArray>
+    #      QQmlDelegateModelPrivate::m_watchedRoles
+    self.uglySide.call(
+        'ritual_set_24QQmlDelegateModelPrivate14m_watchedRoles',
+        self._valueOf(value),
+    )
+
+  @m_filterGroup.SET
+  def _setM_filterGroup(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQmlDelegateModelPrivate::m_filterGroup'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_filterGroup', value, str)
+    #  writes the data member QString QQmlDelegateModelPrivate::m_filterGroup
+    self.uglySide.call(
+        'ritual_set_24QQmlDelegateModelPrivate13m_filterGroup', value,
+    )
+
+  @m_count.SET
+  def _setM_count(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlDelegateModelPrivate::m_count'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_count', value, int)
+    #  writes the data member int QQmlDelegateModelPrivate::m_count
+    self.uglySide.call(
+        'ritual_set_24QQmlDelegateModelPrivate7m_count', value,
+    )
+
+  @m_groupCount.SET
+  def _setM_groupCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlDelegateModelPrivate::m_groupCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_groupCount', value, int)
+    #  writes the data member int QQmlDelegateModelPrivate::m_groupCount
+    self.uglySide.call(
+        'ritual_set_24QQmlDelegateModelPrivate12m_groupCount', value,
+    )
+
+  @m_compositorGroup.SET
+  def _setM_compositorGroup(self, value: QQmlListCompositor.Group) -> None:
+    """
+    Writes Qt's data member 'QQmlListCompositor::Group
+    QQmlDelegateModelPrivate::m_compositorGroup'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlListCompositor.Group):
+      raise TypeException(
+          'm_compositorGroup', value, QQmlListCompositor.Group)
+    #  writes the data member QQmlListCompositor::Group
+    #      QQmlDelegateModelPrivate::m_compositorGroup
+    self.uglySide.call(
+        'ritual_set_24QQmlDelegateModelPrivate17m_compositorGroup',
+        value.value,
+    )
+
+  @m_complete.SET
+  def _setM_complete(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlDelegateModelPrivate::m_complete'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_complete', value, bool)
+    #  writes the data member bool QQmlDelegateModelPrivate::m_complete
+    self.uglySide.call(
+        'ritual_set_24QQmlDelegateModelPrivate10m_complete', value,
+    )
+
+  @m_delegateValidated.SET
+  def _setM_delegateValidated(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlDelegateModelPrivate::m_delegateValidated'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_delegateValidated', value, bool)
+    #  writes the data member bool
+    #      QQmlDelegateModelPrivate::m_delegateValidated
+    self.uglySide.call(
+        'ritual_set_24QQmlDelegateModelPrivate19m_delegateValidated', value,
+    )
+
+  @m_reset.SET
+  def _setM_reset(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlDelegateModelPrivate::m_reset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_reset', value, bool)
+    #  writes the data member bool QQmlDelegateModelPrivate::m_reset
+    self.uglySide.call(
+        'ritual_set_24QQmlDelegateModelPrivate7m_reset', value,
+    )
+
+  @m_transaction.SET
+  def _setM_transaction(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlDelegateModelPrivate::m_transaction'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_transaction', value, bool)
+    #  writes the data member bool QQmlDelegateModelPrivate::m_transaction
+    self.uglySide.call(
+        'ritual_set_24QQmlDelegateModelPrivate13m_transaction', value,
+    )
+
+  @m_incubatorCleanupScheduled.SET
+  def _setM_incubatorCleanupScheduled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlDelegateModelPrivate::m_incubatorCleanupScheduled'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_incubatorCleanupScheduled', value, bool)
+    #  writes the data member bool
+    #      QQmlDelegateModelPrivate::m_incubatorCleanupScheduled
+    self.uglySide.call(
+        'ritual_set_24QQmlDelegateModelPrivate27m_incubatorCleanupScheduled',
+        value,
+    )
+
+  @m_waitingToFetchMore.SET
+  def _setM_waitingToFetchMore(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlDelegateModelPrivate::m_waitingToFetchMore'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_waitingToFetchMore', value, bool)
+    #  writes the data member bool
+    #      QQmlDelegateModelPrivate::m_waitingToFetchMore
+    self.uglySide.call(
+        'ritual_set_24QQmlDelegateModelPrivate20m_waitingToFetchMore', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

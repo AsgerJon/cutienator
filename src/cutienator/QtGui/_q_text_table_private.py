@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QTextFramePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -52,7 +55,10 @@ class QTextTablePrivate(QTextFramePrivate):
   Every function of Qt's QTextTablePrivate that has a ritual and that Python
   can call so far, 5 names in all: 'q_func', 'createTable', 'fragmentAdded',
   'fragmentRemoved', 'update'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  a function of another class that gives one back. The data members of Qt's
+  QTextTablePrivate that Python can read are attributes, 6 in all: 'cells',
+  'cellIndices', 'nRows', 'nCols', 'dirty', 'blockFragmentUpdates'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -160,6 +166,17 @@ class QTextTablePrivate(QTextFramePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTextTablePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  cells = Field()
+  cellIndices = Field()
+  nRows = Field()
+  nCols = Field()
+  dirty = Field()
+  blockFragmentUpdates = Field()
 
   #  Virtual Variables
 
@@ -167,9 +184,145 @@ class QTextTablePrivate(QTextFramePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @cells.GET
+  def _getCells(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> QTextTablePrivate::cells' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QTextTablePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<int> QTextTablePrivate::cells
+    address = self.uglySide.call('ritual_get_17QTextTablePrivate5cells')
+    return QList[int]._cuteInside(address, self)
+
+  @cellIndices.GET
+  def _getCellIndices(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> QTextTablePrivate::cellIndices' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QTextTablePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<int> QTextTablePrivate::cellIndices
+    address = self.uglySide.call(
+        'ritual_get_17QTextTablePrivate11cellIndices',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @nRows.GET
+  def _getNRows(self) -> int:
+    """
+    Reads Qt's data member 'int QTextTablePrivate::nRows'.
+    """
+    #  reads the data member int QTextTablePrivate::nRows
+    return self.uglySide.call('ritual_get_17QTextTablePrivate5nRows')
+
+  @nCols.GET
+  def _getNCols(self) -> int:
+    """
+    Reads Qt's data member 'int QTextTablePrivate::nCols'.
+    """
+    #  reads the data member int QTextTablePrivate::nCols
+    return self.uglySide.call('ritual_get_17QTextTablePrivate5nCols')
+
+  @dirty.GET
+  def _getDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTextTablePrivate::dirty'.
+    """
+    #  reads the data member bool QTextTablePrivate::dirty
+    return self.uglySide.call('ritual_get_17QTextTablePrivate5dirty')
+
+  @blockFragmentUpdates.GET
+  def _getBlockFragmentUpdates(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTextTablePrivate::blockFragmentUpdates'.
+    """
+    #  reads the data member bool QTextTablePrivate::blockFragmentUpdates
+    return self.uglySide.call(
+        'ritual_get_17QTextTablePrivate20blockFragmentUpdates',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @cells.SET
+  def _setCells(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int> QTextTablePrivate::cells'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('cells', value, QList[int])
+    #  writes the data member QList<int> QTextTablePrivate::cells
+    self.uglySide.call(
+        'ritual_set_17QTextTablePrivate5cells', self._valueOf(value),
+    )
+
+  @cellIndices.SET
+  def _setCellIndices(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int> QTextTablePrivate::cellIndices'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('cellIndices', value, QList[int])
+    #  writes the data member QList<int> QTextTablePrivate::cellIndices
+    self.uglySide.call(
+        'ritual_set_17QTextTablePrivate11cellIndices', self._valueOf(value),
+    )
+
+  @nRows.SET
+  def _setNRows(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextTablePrivate::nRows'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('nRows', value, int)
+    #  writes the data member int QTextTablePrivate::nRows
+    self.uglySide.call('ritual_set_17QTextTablePrivate5nRows', value)
+
+  @nCols.SET
+  def _setNCols(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextTablePrivate::nCols'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('nCols', value, int)
+    #  writes the data member int QTextTablePrivate::nCols
+    self.uglySide.call('ritual_set_17QTextTablePrivate5nCols', value)
+
+  @dirty.SET
+  def _setDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTextTablePrivate::dirty'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('dirty', value, bool)
+    #  writes the data member bool QTextTablePrivate::dirty
+    self.uglySide.call('ritual_set_17QTextTablePrivate5dirty', value)
+
+  @blockFragmentUpdates.SET
+  def _setBlockFragmentUpdates(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTextTablePrivate::blockFragmentUpdates'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('blockFragmentUpdates', value, bool)
+    #  writes the data member bool QTextTablePrivate::blockFragmentUpdates
+    self.uglySide.call(
+        'ritual_set_17QTextTablePrivate20blockFragmentUpdates', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

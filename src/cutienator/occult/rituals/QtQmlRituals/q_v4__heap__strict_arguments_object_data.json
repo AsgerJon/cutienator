@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN3QV44Heap25StrictArgumentsObjectDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV44Heap25StrictArgumentsObjectDataC1Ev": ["address"],
+    "ritual_ZN3QV44Heap25StrictArgumentsObjectDataC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

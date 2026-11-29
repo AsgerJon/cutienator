@@ -13,3 +13,61 @@ void ritual_ZN3QV412CompiledData15TranslationDataD1Ev(
     QV4::CompiledData::TranslationData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QV4::CompiledData::TranslationData::TranslationData()
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::TranslationData *ritual_ZN3QV412CompiledData15TranslationDataC1Ev() {
+  return new QV4::CompiledData::TranslationData();
+}
+
+//  QV4::CompiledData::TranslationData::TranslationData(const
+//      QV4::CompiledData::TranslationData &other)
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::TranslationData *ritual_ZN3QV412CompiledData15TranslationDataC1ERKS1_(
+    const QV4::CompiledData::TranslationData *other) {
+  return new QV4::CompiledData::TranslationData(*other);
+}
+
+//  QList<QV4::CompiledData::TranslationData>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QV4::CompiledData::TranslationData> *ritual_list_make_QV4__CompiledData__TranslationData() {
+  return new QList<QV4::CompiledData::TranslationData>();
+}
+
+//  void QList<QV4::CompiledData::TranslationData>::append(const
+//      QV4::CompiledData::TranslationData &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QV4__CompiledData__TranslationData(
+    QList<QV4::CompiledData::TranslationData> *self,
+    const QV4::CompiledData::TranslationData *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QV4::CompiledData::TranslationData>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QV4__CompiledData__TranslationData(
+    const QList<QV4::CompiledData::TranslationData> *self) {
+  return self->size();
+}
+
+//  const QV4::CompiledData::TranslationData
+//      &QList<QV4::CompiledData::TranslationData>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::TranslationData *ritual_list_at_QV4__CompiledData__TranslationData(
+    const QList<QV4::CompiledData::TranslationData> *self,
+    long long index) {
+  return new QV4::CompiledData::TranslationData(self->at(index));
+}
+
+//  QList<QV4::CompiledData::TranslationData>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QV4__CompiledData__TranslationData(
+    QList<QV4::CompiledData::TranslationData> *self) {
+  delete self;
+}

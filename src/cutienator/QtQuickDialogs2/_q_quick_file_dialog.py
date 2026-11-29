@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -67,6 +69,9 @@ class QQuickFileDialog(QQuickAbstractDialog):
   'acceptLabelChanged', 'rejectLabelChanged', 'useNativeDialog', 'onCreate',
   'onShow', 'onHide', 'accept', 'addDefaultSuffix', 'addDefaultSuffixes',
   'setSelectedFiles'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQuickFileDialog that Python can read are
+  attributes, 3 in all: 'm_fileMode', 'm_selectedFiles',
+  'm_selectedNameFilter'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -194,12 +199,60 @@ class QQuickFileDialog(QQuickAbstractDialog):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickFileDialog, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_fileMode = Field()
+  m_selectedFiles = Field()
+  m_selectedNameFilter = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fileMode.GET
+  def _getM_fileMode(self) -> FileMode:
+    """
+    Reads Qt's data member 'QQuickFileDialog::FileMode
+    QQuickFileDialog::m_fileMode'.
+    """
+    #  reads the data member FileMode QQuickFileDialog::m_fileMode
+    return QQuickFileDialog.FileMode(self.uglySide.call(
+        'ritual_get_16QQuickFileDialog10m_fileMode',
+    ))
+
+  @m_selectedFiles.GET
+  def _getM_selectedFiles(self) -> QList[QUrl]:
+    """
+    Reads Qt's data member 'QList<QUrl> QQuickFileDialog::m_selectedFiles' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickFileDialog. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QUrl> QQuickFileDialog::m_selectedFiles
+    address = self.uglySide.call(
+        'ritual_get_16QQuickFileDialog15m_selectedFiles',
+    )
+    from ..QtCore import QUrl
+    return QList[QUrl]._cuteInside(address, self)
+
+  @m_selectedNameFilter.GET
+  def _getM_selectedNameFilter(self) -> Optional[QQuickFileNameFilter]:
+    """
+    Reads Qt's data member 'QQuickFileNameFilter *
+    QQuickFileDialog::m_selectedNameFilter'.
+    """
+    #  reads the data member QQuickFileNameFilter *
+    #      QQuickFileDialog::m_selectedNameFilter
+    address = self.uglySide.call(
+        'ritual_get_16QQuickFileDialog20m_selectedNameFilter',
+    )
+    from ..QtQuickDialogs2Utils import QQuickFileNameFilter
+    return QQuickFileNameFilter._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -520,6 +573,55 @@ class QQuickFileDialog(QQuickAbstractDialog):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fileMode.SET
+  def _setM_fileMode(self, value: FileMode) -> None:
+    """
+    Writes Qt's data member 'QQuickFileDialog::FileMode
+    QQuickFileDialog::m_fileMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickFileDialog.FileMode):
+      raise TypeException('m_fileMode', value, QQuickFileDialog.FileMode)
+    #  writes the data member FileMode QQuickFileDialog::m_fileMode
+    self.uglySide.call(
+        'ritual_set_16QQuickFileDialog10m_fileMode', value.value,
+    )
+
+  @m_selectedFiles.SET
+  def _setM_selectedFiles(self, value: QList[QUrl]) -> None:
+    """
+    Writes Qt's data member 'QList<QUrl> QQuickFileDialog::m_selectedFiles'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if isinstance(value, (list, tuple)):
+      value = QList[QUrl](value)
+    if not isinstance(value, QList[QUrl]):
+      raise TypeException('m_selectedFiles', value, QList[QUrl])
+    #  writes the data member QList<QUrl> QQuickFileDialog::m_selectedFiles
+    self.uglySide.call(
+        'ritual_set_16QQuickFileDialog15m_selectedFiles',
+        self._valueOf(value),
+    )
+
+  @m_selectedNameFilter.SET
+  def _setM_selectedNameFilter(self, value: QQuickFileNameFilter) -> None:
+    """
+    Writes Qt's data member 'QQuickFileNameFilter *
+    QQuickFileDialog::m_selectedNameFilter'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuickDialogs2Utils import QQuickFileNameFilter
+    if not isinstance(value, (QQuickFileNameFilter, NoneType)):
+      raise TypeException(
+          'm_selectedNameFilter', value, QQuickFileNameFilter, NoneType)
+    #  writes the data member QQuickFileNameFilter *
+    #      QQuickFileDialog::m_selectedNameFilter
+    self.uglySide.call(
+        'ritual_set_16QQuickFileDialog20m_selectedNameFilter',
+        self._addressOf(value),
+    )
 
   @overload(FileMode)
   def setFileMode(self, fileMode: FileMode) -> None:

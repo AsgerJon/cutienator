@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QSpiEventListener(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,10 @@ class QSpiEventListener(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSpiEventListener yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QSpiEventListener yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QSpiEventListener that
+  Python can read are attributes, 2 in all: 'listenerAddress', 'eventName';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,6 +82,13 @@ class QSpiEventListener(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSpiEventListener, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  listenerAddress = Field()
+  eventName = Field()
 
   #  Virtual Variables
 
@@ -81,9 +96,51 @@ class QSpiEventListener(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @listenerAddress.GET
+  def _getListenerAddress(self) -> str:
+    """
+    Reads Qt's data member 'QString QSpiEventListener::listenerAddress'.
+    """
+    #  reads the data member QString QSpiEventListener::listenerAddress
+    return self.uglySide.call(
+        'ritual_get_17QSpiEventListener15listenerAddress',
+    )
+
+  @eventName.GET
+  def _getEventName(self) -> str:
+    """
+    Reads Qt's data member 'QString QSpiEventListener::eventName'.
+    """
+    #  reads the data member QString QSpiEventListener::eventName
+    return self.uglySide.call('ritual_get_17QSpiEventListener9eventName')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @listenerAddress.SET
+  def _setListenerAddress(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSpiEventListener::listenerAddress'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('listenerAddress', value, str)
+    #  writes the data member QString QSpiEventListener::listenerAddress
+    self.uglySide.call(
+        'ritual_set_17QSpiEventListener15listenerAddress', value,
+    )
+
+  @eventName.SET
+  def _setEventName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSpiEventListener::eventName'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('eventName', value, str)
+    #  writes the data member QString QSpiEventListener::eventName
+    self.uglySide.call('ritual_set_17QSpiEventListener9eventName', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -93,9 +150,57 @@ class QSpiEventListener(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSpiEventListener:
+    """
+    Gives a new QSpiEventListener made by Qt's copy constructor: a C++
+    QSpiEventListener of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSpiEventListener(self)
+
+  def __deepcopy__(self, memo: dict) -> QSpiEventListener:
+    """As '__copy__': C++ copies a QSpiEventListener whole."""
+    return QSpiEventListener(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSpiEventListener::QSpiEventListener()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qspieventlistener.html#QSpiEventListener
+    """
+    #  QSpiEventListener::QSpiEventListener()
+    self._noteCreation(QSpiEventListener, lambda: Rituals.call(
+        'ritual_ZN17QSpiEventListenerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSpiEventListener) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSpiEventListener::QSpiEventListener(const QSpiEventListener &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qspieventlistener.html#QSpiEventListener
+
+    Parameters
+    ----------
+
+    other : QSpiEventListener
+      Passed on as a value: Qt reads the C++ QSpiEventListener, which stays
+      Python's own.
+    """
+    #  QSpiEventListener::QSpiEventListener(const QSpiEventListener &other)
+    self._noteCreation(QSpiEventListener, lambda: Rituals.call(
+        'ritual_ZN17QSpiEventListenerC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

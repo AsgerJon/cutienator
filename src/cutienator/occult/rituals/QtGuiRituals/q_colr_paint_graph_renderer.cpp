@@ -551,3 +551,135 @@ bool ritual_ZNK23QColrPaintGraphRenderer11isRenderingEv(
     const QColrPaintGraphRenderer *self) {
   return self->isRendering();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QColrPaintGraphRenderer::QColrPaintGraphRenderer()
+extern "C" Q_DECL_EXPORT
+QColrPaintGraphRenderer *ritual_ZN23QColrPaintGraphRendererC1Ev() {
+  return new QColrPaintGraphRenderer();
+}
+
+//  QColrPaintGraphRenderer::QColrPaintGraphRenderer(const
+//      QColrPaintGraphRenderer &other)
+extern "C" Q_DECL_EXPORT
+QColrPaintGraphRenderer *ritual_ZN23QColrPaintGraphRendererC1ERKS_(
+    const QColrPaintGraphRenderer *other) {
+  return new QColrPaintGraphRenderer(*other);
+}
+
+//  reads the data member QImage QColrPaintGraphRenderer::m_image
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_23QColrPaintGraphRenderer7m_image(
+    QColrPaintGraphRenderer *self) {
+  return &self->m_image;
+}
+
+//  writes the data member QImage QColrPaintGraphRenderer::m_image
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QColrPaintGraphRenderer7m_image(
+    QColrPaintGraphRenderer *self,
+    const QImage *value) {
+  self->m_image = *value;
+}
+
+//  reads the data member QPainter * QColrPaintGraphRenderer::m_painter
+extern "C" Q_DECL_EXPORT
+QPainter *ritual_get_23QColrPaintGraphRenderer9m_painter(
+    QColrPaintGraphRenderer *self) {
+  return self->m_painter;
+}
+
+//  writes the data member QPainter * QColrPaintGraphRenderer::m_painter
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QColrPaintGraphRenderer9m_painter(
+    QColrPaintGraphRenderer *self,
+    QPainter *value) {
+  self->m_painter = value;
+}
+
+//  reads the data member QTransform
+//      QColrPaintGraphRenderer::m_currentTransform
+extern "C" Q_DECL_EXPORT
+QTransform *ritual_get_23QColrPaintGraphRenderer18m_currentTransform(
+    QColrPaintGraphRenderer *self) {
+  return &self->m_currentTransform;
+}
+
+//  writes the data member QTransform
+//      QColrPaintGraphRenderer::m_currentTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QColrPaintGraphRenderer18m_currentTransform(
+    QColrPaintGraphRenderer *self,
+    const QTransform *value) {
+  self->m_currentTransform = *value;
+}
+
+//  reads the data member QRectF QColrPaintGraphRenderer::m_boundingRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_23QColrPaintGraphRenderer14m_boundingRect(
+    QColrPaintGraphRenderer *self) {
+  return &self->m_boundingRect;
+}
+
+//  writes the data member QRectF QColrPaintGraphRenderer::m_boundingRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QColrPaintGraphRenderer14m_boundingRect(
+    QColrPaintGraphRenderer *self,
+    const QRectF *value) {
+  self->m_boundingRect = *value;
+}
+
+//  reads the data member QPainterPath QColrPaintGraphRenderer::m_currentPath
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_23QColrPaintGraphRenderer13m_currentPath(
+    QColrPaintGraphRenderer *self) {
+  return &self->m_currentPath;
+}
+
+//  writes the data member QPainterPath
+//      QColrPaintGraphRenderer::m_currentPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QColrPaintGraphRenderer13m_currentPath(
+    QColrPaintGraphRenderer *self,
+    const QPainterPath *value) {
+  self->m_currentPath = *value;
+}
+
+//  reads the data member QList<QPainterPath>
+//      QColrPaintGraphRenderer::m_oldPaths
+extern "C" Q_DECL_EXPORT
+QList<QPainterPath> *ritual_get_23QColrPaintGraphRenderer10m_oldPaths(
+    QColrPaintGraphRenderer *self) {
+  return &self->m_oldPaths;
+}
+
+//  writes the data member QList<QPainterPath>
+//      QColrPaintGraphRenderer::m_oldPaths
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QColrPaintGraphRenderer10m_oldPaths(
+    QColrPaintGraphRenderer *self,
+    const QList<QPainterPath> *value) {
+  self->m_oldPaths = *value;
+}
+
+//  reads the data member QList<QTransform>
+//      QColrPaintGraphRenderer::m_oldTransforms
+extern "C" Q_DECL_EXPORT
+QList<QTransform> *ritual_get_23QColrPaintGraphRenderer15m_oldTransforms(
+    QColrPaintGraphRenderer *self) {
+  return &self->m_oldTransforms;
+}
+
+//  writes the data member QList<QTransform>
+//      QColrPaintGraphRenderer::m_oldTransforms
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QColrPaintGraphRenderer15m_oldTransforms(
+    QColrPaintGraphRenderer *self,
+    const QList<QTransform> *value) {
+  self->m_oldTransforms = *value;
+}

@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -51,7 +54,10 @@ class QGeometryPrivate(Qt3DCore.QNodePrivate):
   Every function of Qt's Qt3DCore::QGeometryPrivate that has a ritual and
   that Python can call so far, 5 names in all: 'q_func', 'setScene',
   'update', 'setExtent', 'get'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's Qt3DCore::QGeometryPrivate that Python
+  can read are attributes, 5 in all: 'm_attributes',
+  'm_boundingVolumePositionAttribute', 'm_minExtent', 'm_maxExtent',
+  'm_dirty'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -127,6 +133,16 @@ class QGeometryPrivate(Qt3DCore.QNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::QGeometryPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_attributes = Field()
+  m_boundingVolumePositionAttribute = Field()
+  m_minExtent = Field()
+  m_maxExtent = Field()
+  m_dirty = Field()
 
   #  Virtual Variables
 
@@ -134,9 +150,168 @@ class QGeometryPrivate(Qt3DCore.QNodePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_attributes.GET
+  def _getM_attributes(self) -> QList[Qt3DCore.QAttribute]:
+    """
+    Reads Qt's data member 'QList<Qt3DCore::QAttribute *>
+    Qt3DCore::QGeometryPrivate::m_attributes' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DCore::QGeometryPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QAttribute *>
+    #      Qt3DCore::QGeometryPrivate::m_attributes
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore16QGeometryPrivate12m_attributes',
+    )
+    return QList[Qt3DCore.QAttribute]._cuteInside(address, self)
+
+  @m_boundingVolumePositionAttribute.GET
+  def _getM_boundingVolumePositionAttribute(
+      self,
+  ) -> Optional[Qt3DCore.QAttribute]:
+    """
+    Reads Qt's data member 'Qt3DCore::QAttribute *
+    Qt3DCore::QGeometryPrivate::m_boundingVolumePositionAttribute'.
+    """
+    #  reads the data member QAttribute *
+    #      Qt3DCore::QGeometryPrivate::m_boundingVolumePositionAttribute
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore16QGeometryPrivate33m_boundingVolumePositionAt'
+        'tribute',
+    )
+    return Qt3DCore.QAttribute._cuteAt(address)
+
+  @m_minExtent.GET
+  def _getM_minExtent(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    Qt3DCore::QGeometryPrivate::m_minExtent' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DCore::QGeometryPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D
+    #      Qt3DCore::QGeometryPrivate::m_minExtent
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore16QGeometryPrivate11m_minExtent',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_maxExtent.GET
+  def _getM_maxExtent(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    Qt3DCore::QGeometryPrivate::m_maxExtent' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DCore::QGeometryPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D
+    #      Qt3DCore::QGeometryPrivate::m_maxExtent
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore16QGeometryPrivate11m_maxExtent',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_dirty.GET
+  def _getM_dirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool Qt3DCore::QGeometryPrivate::m_dirty'.
+    """
+    #  reads the data member bool Qt3DCore::QGeometryPrivate::m_dirty
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore16QGeometryPrivate7m_dirty',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attributes.SET
+  def _setM_attributes(self, value: QList[Qt3DCore.QAttribute]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DCore::QAttribute *>
+    Qt3DCore::QGeometryPrivate::m_attributes'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.QAttribute](value)
+    if not isinstance(value, QList[Qt3DCore.QAttribute]):
+      raise TypeException('m_attributes', value, QList[Qt3DCore.QAttribute])
+    #  writes the data member QList<QAttribute *>
+    #      Qt3DCore::QGeometryPrivate::m_attributes
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore16QGeometryPrivate12m_attributes',
+        self._valueOf(value),
+    )
+
+  @m_boundingVolumePositionAttribute.SET
+  def _setM_boundingVolumePositionAttribute(
+      self,
+      value: Qt3DCore.QAttribute,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QAttribute *
+    Qt3DCore::QGeometryPrivate::m_boundingVolumePositionAttribute'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QAttribute, NoneType)):
+      raise TypeException(
+          'm_boundingVolumePositionAttribute', value, Qt3DCore.QAttribute, NoneType)
+    #  writes the data member QAttribute *
+    #      Qt3DCore::QGeometryPrivate::m_boundingVolumePositionAttribute
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore16QGeometryPrivate33m_boundingVolumePositionAt'
+        'tribute',
+        self._addressOf(value),
+    )
+
+  @m_minExtent.SET
+  def _setM_minExtent(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    Qt3DCore::QGeometryPrivate::m_minExtent'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_minExtent', value, QVector3D)
+    #  writes the data member QVector3D
+    #      Qt3DCore::QGeometryPrivate::m_minExtent
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore16QGeometryPrivate11m_minExtent',
+        self._valueOf(value),
+    )
+
+  @m_maxExtent.SET
+  def _setM_maxExtent(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    Qt3DCore::QGeometryPrivate::m_maxExtent'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_maxExtent', value, QVector3D)
+    #  writes the data member QVector3D
+    #      Qt3DCore::QGeometryPrivate::m_maxExtent
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore16QGeometryPrivate11m_maxExtent',
+        self._valueOf(value),
+    )
+
+  @m_dirty.SET
+  def _setM_dirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Qt3DCore::QGeometryPrivate::m_dirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dirty', value, bool)
+    #  writes the data member bool Qt3DCore::QGeometryPrivate::m_dirty
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore16QGeometryPrivate7m_dirty', value,
+    )
 
   @overload(WAIT['Qt3DCore.QScene'])
   @overload(NoneType)

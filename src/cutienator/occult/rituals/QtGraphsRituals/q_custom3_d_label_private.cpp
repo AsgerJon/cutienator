@@ -178,3 +178,147 @@ void ritual_ZN21QCustom3DLabelPrivate14resetDirtyBitsEv(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
+#include <QtGui/qcolor.h>
+
+//  reads the data member QString QCustom3DLabelPrivate::m_text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QCustom3DLabelPrivate6m_text(
+    QCustom3DLabelPrivate *self) {
+  return new QString(self->m_text);
+}
+
+//  writes the data member QString QCustom3DLabelPrivate::m_text
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QCustom3DLabelPrivate6m_text(
+    QCustom3DLabelPrivate *self,
+    const QString *value) {
+  self->m_text = *value;
+}
+
+//  reads the data member QFont QCustom3DLabelPrivate::m_font
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_21QCustom3DLabelPrivate6m_font(
+    QCustom3DLabelPrivate *self) {
+  return &self->m_font;
+}
+
+//  writes the data member QFont QCustom3DLabelPrivate::m_font
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QCustom3DLabelPrivate6m_font(
+    QCustom3DLabelPrivate *self,
+    const QFont *value) {
+  self->m_font = *value;
+}
+
+//  reads the data member QColor QCustom3DLabelPrivate::m_bgrColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_21QCustom3DLabelPrivate10m_bgrColor(
+    QCustom3DLabelPrivate *self) {
+  return &self->m_bgrColor;
+}
+
+//  writes the data member QColor QCustom3DLabelPrivate::m_bgrColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QCustom3DLabelPrivate10m_bgrColor(
+    QCustom3DLabelPrivate *self,
+    const QColor *value) {
+  self->m_bgrColor = *value;
+}
+
+//  reads the data member QColor QCustom3DLabelPrivate::m_txtColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_21QCustom3DLabelPrivate10m_txtColor(
+    QCustom3DLabelPrivate *self) {
+  return &self->m_txtColor;
+}
+
+//  writes the data member QColor QCustom3DLabelPrivate::m_txtColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QCustom3DLabelPrivate10m_txtColor(
+    QCustom3DLabelPrivate *self,
+    const QColor *value) {
+  self->m_txtColor = *value;
+}
+
+//  reads the data member bool QCustom3DLabelPrivate::m_background
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QCustom3DLabelPrivate12m_background(
+    QCustom3DLabelPrivate *self) {
+  return self->m_background;
+}
+
+//  writes the data member bool QCustom3DLabelPrivate::m_background
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QCustom3DLabelPrivate12m_background(
+    QCustom3DLabelPrivate *self,
+    bool value) {
+  self->m_background = value;
+}
+
+//  reads the data member bool QCustom3DLabelPrivate::m_borders
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QCustom3DLabelPrivate9m_borders(
+    QCustom3DLabelPrivate *self) {
+  return self->m_borders;
+}
+
+//  writes the data member bool QCustom3DLabelPrivate::m_borders
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QCustom3DLabelPrivate9m_borders(
+    QCustom3DLabelPrivate *self,
+    bool value) {
+  self->m_borders = value;
+}
+
+//  reads the data member bool QCustom3DLabelPrivate::m_facingCamera
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QCustom3DLabelPrivate14m_facingCamera(
+    QCustom3DLabelPrivate *self) {
+  return self->m_facingCamera;
+}
+
+//  writes the data member bool QCustom3DLabelPrivate::m_facingCamera
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QCustom3DLabelPrivate14m_facingCamera(
+    QCustom3DLabelPrivate *self,
+    bool value) {
+  self->m_facingCamera = value;
+}
+
+//  reads the data member bool QCustom3DLabelPrivate::m_customVisuals
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QCustom3DLabelPrivate15m_customVisuals(
+    QCustom3DLabelPrivate *self) {
+  return self->m_customVisuals;
+}
+
+//  writes the data member bool QCustom3DLabelPrivate::m_customVisuals
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QCustom3DLabelPrivate15m_customVisuals(
+    QCustom3DLabelPrivate *self,
+    bool value) {
+  self->m_customVisuals = value;
+}
+
+//  reads the data member bool QCustom3DLabelPrivate::m_facingCameraDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QCustom3DLabelPrivate19m_facingCameraDirty(
+    QCustom3DLabelPrivate *self) {
+  return self->m_facingCameraDirty;
+}
+
+//  writes the data member bool QCustom3DLabelPrivate::m_facingCameraDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QCustom3DLabelPrivate19m_facingCameraDirty(
+    QCustom3DLabelPrivate *self,
+    bool value) {
+  self->m_facingCameraDirty = value;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))

@@ -12,3 +12,40 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN6QQmlJS16FileSelectorInfoD1Ev(QQmlJS::FileSelectorInfo *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QQmlJS::FileSelectorInfo::FileSelectorInfo()
+extern "C" Q_DECL_EXPORT
+QQmlJS::FileSelectorInfo *ritual_ZN6QQmlJS16FileSelectorInfoC1Ev() {
+  return new QQmlJS::FileSelectorInfo();
+}
+
+//  QQmlJS::FileSelectorInfo::FileSelectorInfo(const QQmlJS::FileSelectorInfo
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlJS::FileSelectorInfo *ritual_ZN6QQmlJS16FileSelectorInfoC1ERKS0_(
+    const QQmlJS::FileSelectorInfo *other) {
+  return new QQmlJS::FileSelectorInfo(*other);
+}
+
+//  reads the data member QList<FileSelectedType>
+//      QQmlJS::FileSelectorInfo::fileSelectedTypes
+extern "C" Q_DECL_EXPORT
+QList<QQmlJS::FileSelectedType> *ritual_get_6QQmlJS16FileSelectorInfo17fileSelectedTypes(
+    QQmlJS::FileSelectorInfo *self) {
+  return &self->fileSelectedTypes;
+}
+
+//  writes the data member QList<FileSelectedType>
+//      QQmlJS::FileSelectorInfo::fileSelectedTypes
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS16FileSelectorInfo17fileSelectedTypes(
+    QQmlJS::FileSelectorInfo *self,
+    const QList<QQmlJS::FileSelectedType> *value) {
+  self->fileSelectedTypes = *value;
+}

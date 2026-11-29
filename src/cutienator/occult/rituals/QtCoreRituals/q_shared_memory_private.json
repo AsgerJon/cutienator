@@ -31,6 +31,28 @@
     ],
     "ritual_ZN20QSharedMemoryPrivate9tryLockerEP19QSharedMemoryLockerRK7QString": [
       "bool", "address", "address", "text"
-    ]
+    ],
+    "ritual_get_20QSharedMemoryPrivate6memory": ["address", "address"],
+    "ritual_set_20QSharedMemoryPrivate6memory": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSharedMemoryPrivate4size": ["long long", "address"],
+    "ritual_set_20QSharedMemoryPrivate4size": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_20QSharedMemoryPrivate9nativeKey": ["address", "address"],
+    "ritual_set_20QSharedMemoryPrivate9nativeKey": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSharedMemoryPrivate11errorString": ["text", "address"],
+    "ritual_set_20QSharedMemoryPrivate11errorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QSharedMemoryPrivate10lockedByMe": ["bool", "address"],
+    "ritual_set_20QSharedMemoryPrivate10lockedByMe": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QSharedMemoryPrivate5error": ["int", "address"],
+    "ritual_set_20QSharedMemoryPrivate5error": ["nothing", "address", "int"]
   }
 }

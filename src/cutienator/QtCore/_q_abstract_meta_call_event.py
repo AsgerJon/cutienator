@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -49,7 +51,9 @@ class QAbstractMetaCallEvent(QEvent):
 
   Every function of Qt's QAbstractMetaCallEvent that has a ritual and that
   Python can call so far, 3 names in all: 'placeMetaCall', 'sender',
-  'signalId'. It can be made from Python, in 1 way; see '__init__'.
+  'signalId'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QAbstractMetaCallEvent that Python can read are attributes,
+  3 in all: 'signalId_', 'sender_', 'latch'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -106,12 +110,52 @@ class QAbstractMetaCallEvent(QEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractMetaCallEvent, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  signalId_ = Field()
+  sender_ = Field()
+  latch = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @signalId_.GET
+  def _getSignalId_(self) -> int:
+    """
+    Reads Qt's data member 'int QAbstractMetaCallEvent::signalId_'.
+    """
+    #  reads the data member int QAbstractMetaCallEvent::signalId_
+    return self.uglySide.call(
+        'ritual_get_22QAbstractMetaCallEvent9signalId_',
+    )
+
+  @sender_.GET
+  def _getSender_(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'const QObject * QAbstractMetaCallEvent::sender_'.
+    """
+    #  reads the data member const QObject * QAbstractMetaCallEvent::sender_
+    address = self.uglySide.call(
+        'ritual_get_22QAbstractMetaCallEvent7sender_',
+    )
+    from . import QObject
+    return QObject._cuteAt(address)
+
+  @latch.GET
+  def _getLatch(self) -> Optional[QLatch]:
+    """
+    Reads Qt's data member 'QLatch * QAbstractMetaCallEvent::latch'.
+    """
+    #  reads the data member QLatch * QAbstractMetaCallEvent::latch
+    address = self.uglySide.call('ritual_get_22QAbstractMetaCallEvent5latch')
+    from . import QLatch
+    return QLatch._cuteAt(address)
 
   def sender(self) -> Optional[QObject]:
     """
@@ -148,6 +192,49 @@ class QAbstractMetaCallEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @signalId_.SET
+  def _setSignalId_(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAbstractMetaCallEvent::signalId_'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('signalId_', value, int)
+    #  writes the data member int QAbstractMetaCallEvent::signalId_
+    self.uglySide.call(
+        'ritual_set_22QAbstractMetaCallEvent9signalId_', value,
+    )
+
+  @sender_.SET
+  def _setSender_(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'const QObject *
+    QAbstractMetaCallEvent::sender_'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('sender_', value, QObject, NoneType)
+    #  writes the data member const QObject * QAbstractMetaCallEvent::sender_
+    self.uglySide.call(
+        'ritual_set_22QAbstractMetaCallEvent7sender_',
+        self._addressOf(value, 'QObject'),
+    )
+
+  @latch.SET
+  def _setLatch(self, value: QLatch) -> None:
+    """
+    Writes Qt's data member 'QLatch * QAbstractMetaCallEvent::latch'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QLatch
+    if not isinstance(value, (QLatch, NoneType)):
+      raise TypeException('latch', value, QLatch, NoneType)
+    #  writes the data member QLatch * QAbstractMetaCallEvent::latch
+    self.uglySide.call(
+        'ritual_set_22QAbstractMetaCallEvent5latch', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -86,6 +86,92 @@
     ],
     "ritual_ZN29QHttpNetworkConnectionPrivate31emitProxyAuthenticationRequiredEPK29QHttpNetworkConnectionChannelRK13QNetworkProxyP14QAuthenticator": [
       "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_get_29QHttpNetworkConnectionPrivate5state": ["int", "address"],
+    "ritual_set_29QHttpNetworkConnectionPrivate5state": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QHttpNetworkConnectionPrivate17networkLayerState": [
+      "int", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionPrivate17networkLayerState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QHttpNetworkConnectionPrivate8hostName": [
+      "text", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionPrivate8hostName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_29QHttpNetworkConnectionPrivate4port": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionPrivate4port": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_29QHttpNetworkConnectionPrivate7encrypt": ["bool", "address"],
+    "ritual_set_29QHttpNetworkConnectionPrivate7encrypt": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_29QHttpNetworkConnectionPrivate13isLocalSocket": [
+      "bool", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionPrivate13isLocalSocket": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_29QHttpNetworkConnectionPrivate9delayIpv4": [
+      "bool", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionPrivate9delayIpv4": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_29QHttpNetworkConnectionPrivate18activeChannelCount": [
+      "int", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionPrivate18activeChannelCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QHttpNetworkConnectionPrivate12channelCount": [
+      "int", "address"
+    ],
+    "ritual_get_29QHttpNetworkConnectionPrivate8channels": [
+      "address", "address"
+    ],
+    "ritual_get_29QHttpNetworkConnectionPrivate12networkProxy": [
+      "address", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionPrivate12networkProxy": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QHttpNetworkConnectionPrivate18preConnectRequests": [
+      "int", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionPrivate18preConnectRequests": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QHttpNetworkConnectionPrivate14connectionType": [
+      "int", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionPrivate14connectionType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QHttpNetworkConnectionPrivate15http2Parameters": [
+      "address", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionPrivate15http2Parameters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QHttpNetworkConnectionPrivate14peerVerifyName": [
+      "text", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionPrivate14peerVerifyName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_29QHttpNetworkConnectionPrivate25tcpKeepAliveConfiguration": [
+      "address", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionPrivate25tcpKeepAliveConfiguration": [
+      "nothing", "address", "address"
     ]
   }
 }

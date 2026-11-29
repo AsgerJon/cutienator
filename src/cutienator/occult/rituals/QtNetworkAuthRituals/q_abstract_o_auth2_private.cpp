@@ -563,3 +563,270 @@ void ritual_drop_QAbstractOAuth2Private__QSet_QByteArray(
     QSet<QByteArray> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString
+//      QAbstractOAuth2Private::clientIdentifierSharedKey
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QAbstractOAuth2Private25clientIdentifierSharedKey(
+    QAbstractOAuth2Private *self) {
+  return new QString(self->clientIdentifierSharedKey);
+}
+
+//  writes the data member QString
+//      QAbstractOAuth2Private::clientIdentifierSharedKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractOAuth2Private25clientIdentifierSharedKey(
+    QAbstractOAuth2Private *self,
+    const QString *value) {
+  self->clientIdentifierSharedKey = *value;
+}
+
+//  reads the data member QString QAbstractOAuth2Private::state
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QAbstractOAuth2Private5state(
+    QAbstractOAuth2Private *self) {
+  return new QString(self->state);
+}
+
+//  writes the data member QString QAbstractOAuth2Private::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractOAuth2Private5state(
+    QAbstractOAuth2Private *self,
+    const QString *value) {
+  self->state = *value;
+}
+
+//  reads the data member QString QAbstractOAuth2Private::userAgent
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QAbstractOAuth2Private9userAgent(
+    QAbstractOAuth2Private *self) {
+  return new QString(self->userAgent);
+}
+
+//  writes the data member QString QAbstractOAuth2Private::userAgent
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractOAuth2Private9userAgent(
+    QAbstractOAuth2Private *self,
+    const QString *value) {
+  self->userAgent = *value;
+}
+
+//  reads the data member QString QAbstractOAuth2Private::responseType
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QAbstractOAuth2Private12responseType(
+    QAbstractOAuth2Private *self) {
+  return new QString(self->responseType);
+}
+
+//  writes the data member QString QAbstractOAuth2Private::responseType
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractOAuth2Private12responseType(
+    QAbstractOAuth2Private *self,
+    const QString *value) {
+  self->responseType = *value;
+}
+
+//  reads the data member const QString QAbstractOAuth2Private::bearerFormat
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QAbstractOAuth2Private12bearerFormat(
+    QAbstractOAuth2Private *self) {
+  return new QString(self->bearerFormat);
+}
+
+//  reads the data member QDateTime QAbstractOAuth2Private::expiresAtUtc
+extern "C" Q_DECL_EXPORT
+QDateTime *ritual_get_22QAbstractOAuth2Private12expiresAtUtc(
+    QAbstractOAuth2Private *self) {
+  return &self->expiresAtUtc;
+}
+
+//  writes the data member QDateTime QAbstractOAuth2Private::expiresAtUtc
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractOAuth2Private12expiresAtUtc(
+    QAbstractOAuth2Private *self,
+    const QDateTime *value) {
+  self->expiresAtUtc = *value;
+}
+
+//  reads the data member QString QAbstractOAuth2Private::refreshToken
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QAbstractOAuth2Private12refreshToken(
+    QAbstractOAuth2Private *self) {
+  return new QString(self->refreshToken);
+}
+
+//  writes the data member QString QAbstractOAuth2Private::refreshToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractOAuth2Private12refreshToken(
+    QAbstractOAuth2Private *self,
+    const QString *value) {
+  self->refreshToken = *value;
+}
+
+//  reads the data member std::chrono::seconds
+//      QAbstractOAuth2Private::refreshLeadTime
+extern "C" Q_DECL_EXPORT
+long long ritual_get_22QAbstractOAuth2Private15refreshLeadTime(
+    QAbstractOAuth2Private *self) {
+  return static_cast<long long>(self->refreshLeadTime.count());
+}
+
+//  writes the data member std::chrono::seconds
+//      QAbstractOAuth2Private::refreshLeadTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractOAuth2Private15refreshLeadTime(
+    QAbstractOAuth2Private *self,
+    long long value) {
+  self->refreshLeadTime = std::chrono::seconds(value);
+}
+
+#if !defined(QOAUTH2_NO_LEGACY_SCOPE)
+//  reads the data member QString QAbstractOAuth2Private::legacyScope
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QAbstractOAuth2Private11legacyScope(
+    QAbstractOAuth2Private *self) {
+  return new QString(self->legacyScope);
+}
+#endif  // !defined(QOAUTH2_NO_LEGACY_SCOPE)
+
+#if !defined(QOAUTH2_NO_LEGACY_SCOPE)
+//  writes the data member QString QAbstractOAuth2Private::legacyScope
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractOAuth2Private11legacyScope(
+    QAbstractOAuth2Private *self,
+    const QString *value) {
+  self->legacyScope = *value;
+}
+#endif  // !defined(QOAUTH2_NO_LEGACY_SCOPE)
+
+#if !defined(QOAUTH2_NO_LEGACY_SCOPE)
+//  reads the data member bool
+//      QAbstractOAuth2Private::legacyScopeWasSetByUser
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QAbstractOAuth2Private23legacyScopeWasSetByUser(
+    QAbstractOAuth2Private *self) {
+  return self->legacyScopeWasSetByUser;
+}
+#endif  // !defined(QOAUTH2_NO_LEGACY_SCOPE)
+
+#if !defined(QOAUTH2_NO_LEGACY_SCOPE)
+//  writes the data member bool
+//      QAbstractOAuth2Private::legacyScopeWasSetByUser
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractOAuth2Private23legacyScopeWasSetByUser(
+    QAbstractOAuth2Private *self,
+    bool value) {
+  self->legacyScopeWasSetByUser = value;
+}
+#endif  // !defined(QOAUTH2_NO_LEGACY_SCOPE)
+
+//  reads the data member bool QAbstractOAuth2Private::autoRefresh
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QAbstractOAuth2Private11autoRefresh(
+    QAbstractOAuth2Private *self) {
+  return self->autoRefresh;
+}
+
+//  writes the data member bool QAbstractOAuth2Private::autoRefresh
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractOAuth2Private11autoRefresh(
+    QAbstractOAuth2Private *self,
+    bool value) {
+  self->autoRefresh = value;
+}
+
+//  reads the data member QAbstractOAuth2::NonceMode
+//      QAbstractOAuth2Private::nonceMode
+extern "C" Q_DECL_EXPORT
+QAbstractOAuth2::NonceMode ritual_get_22QAbstractOAuth2Private9nonceMode(
+    QAbstractOAuth2Private *self) {
+  return self->nonceMode;
+}
+
+//  writes the data member QAbstractOAuth2::NonceMode
+//      QAbstractOAuth2Private::nonceMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractOAuth2Private9nonceMode(
+    QAbstractOAuth2Private *self,
+    QAbstractOAuth2::NonceMode value) {
+  self->nonceMode = value;
+}
+
+//  reads the data member QString QAbstractOAuth2Private::nonce
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QAbstractOAuth2Private5nonce(
+    QAbstractOAuth2Private *self) {
+  return new QString(self->nonce);
+}
+
+//  writes the data member QString QAbstractOAuth2Private::nonce
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractOAuth2Private5nonce(
+    QAbstractOAuth2Private *self,
+    const QString *value) {
+  self->nonce = *value;
+}
+
+//  reads the data member QString QAbstractOAuth2Private::idToken
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QAbstractOAuth2Private7idToken(
+    QAbstractOAuth2Private *self) {
+  return new QString(self->idToken);
+}
+
+//  writes the data member QString QAbstractOAuth2Private::idToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractOAuth2Private7idToken(
+    QAbstractOAuth2Private *self,
+    const QString *value) {
+  self->idToken = *value;
+}
+
+//  reads the data member QString QAbstractOAuth2Private::tokenType
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QAbstractOAuth2Private9tokenType(
+    QAbstractOAuth2Private *self) {
+  return new QString(self->tokenType);
+}
+
+//  writes the data member QString QAbstractOAuth2Private::tokenType
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractOAuth2Private9tokenType(
+    QAbstractOAuth2Private *self,
+    const QString *value) {
+  self->tokenType = *value;
+}
+
+//  reads the data member QUrl QAbstractOAuth2Private::tokenUrl
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_22QAbstractOAuth2Private8tokenUrl(
+    QAbstractOAuth2Private *self) {
+  return &self->tokenUrl;
+}
+
+//  writes the data member QUrl QAbstractOAuth2Private::tokenUrl
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractOAuth2Private8tokenUrl(
+    QAbstractOAuth2Private *self,
+    const QUrl *value) {
+  self->tokenUrl = *value;
+}
+
+//  reads the data member qlonglong QAbstractOAuth2Private::tokenLifetime
+extern "C" Q_DECL_EXPORT
+qlonglong ritual_get_22QAbstractOAuth2Private13tokenLifetime(
+    QAbstractOAuth2Private *self) {
+  return self->tokenLifetime;
+}
+
+//  writes the data member qlonglong QAbstractOAuth2Private::tokenLifetime
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractOAuth2Private13tokenLifetime(
+    QAbstractOAuth2Private *self,
+    qlonglong value) {
+  self->tokenLifetime = value;
+}

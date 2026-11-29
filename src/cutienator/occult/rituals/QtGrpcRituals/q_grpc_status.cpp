@@ -155,3 +155,35 @@ QDataStream *ritual_ZrsR11QDataStreamR11QGrpcStatus(
   return &(operator>>(*in, *status));
 }
 #endif  // !defined(QT_NO_DATASTREAM)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QtGrpc::StatusCode QGrpcStatus::m_code
+extern "C" Q_DECL_EXPORT
+QtGrpc::StatusCode ritual_get_11QGrpcStatus6m_code(QGrpcStatus *self) {
+  return self->m_code;
+}
+
+//  writes the data member QtGrpc::StatusCode QGrpcStatus::m_code
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGrpcStatus6m_code(
+    QGrpcStatus *self,
+    QtGrpc::StatusCode value) {
+  self->m_code = value;
+}
+
+//  reads the data member QString QGrpcStatus::m_message
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_11QGrpcStatus9m_message(QGrpcStatus *self) {
+  return new QString(self->m_message);
+}
+
+//  writes the data member QString QGrpcStatus::m_message
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGrpcStatus9m_message(
+    QGrpcStatus *self,
+    const QString *value) {
+  self->m_message = *value;
+}

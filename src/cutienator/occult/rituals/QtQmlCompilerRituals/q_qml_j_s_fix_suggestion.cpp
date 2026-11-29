@@ -130,3 +130,94 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QQmlJSFixSuggestionD1Ev(QQmlJSFixSuggestion *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlJSFixSuggestion::QQmlJSFixSuggestion(const QQmlJSFixSuggestion
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlJSFixSuggestion *ritual_ZN19QQmlJSFixSuggestionC1ERKS_(
+    const QQmlJSFixSuggestion *other) {
+  return new QQmlJSFixSuggestion(*other);
+}
+
+//  reads the data member QString QQmlJSFixSuggestion::m_description
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QQmlJSFixSuggestion13m_description(
+    QQmlJSFixSuggestion *self) {
+  return new QString(self->m_description);
+}
+
+//  writes the data member QString QQmlJSFixSuggestion::m_description
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSFixSuggestion13m_description(
+    QQmlJSFixSuggestion *self,
+    const QString *value) {
+  self->m_description = *value;
+}
+
+//  reads the data member QString QQmlJSFixSuggestion::m_filename
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QQmlJSFixSuggestion10m_filename(
+    QQmlJSFixSuggestion *self) {
+  return new QString(self->m_filename);
+}
+
+//  writes the data member QString QQmlJSFixSuggestion::m_filename
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSFixSuggestion10m_filename(
+    QQmlJSFixSuggestion *self,
+    const QString *value) {
+  self->m_filename = *value;
+}
+
+//  reads the data member QQmlJS::SourceLocation
+//      QQmlJSFixSuggestion::m_location
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_19QQmlJSFixSuggestion10m_location(
+    QQmlJSFixSuggestion *self) {
+  return &self->m_location;
+}
+
+//  writes the data member QQmlJS::SourceLocation
+//      QQmlJSFixSuggestion::m_location
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSFixSuggestion10m_location(
+    QQmlJSFixSuggestion *self,
+    const QQmlJS::SourceLocation *value) {
+  self->m_location = *value;
+}
+
+//  reads the data member QList<QQmlJSDocumentEdit>
+//      QQmlJSFixSuggestion::m_documentEdits
+extern "C" Q_DECL_EXPORT
+QList<QQmlJSDocumentEdit> *ritual_get_19QQmlJSFixSuggestion15m_documentEdits(
+    QQmlJSFixSuggestion *self) {
+  return &self->m_documentEdits;
+}
+
+//  writes the data member QList<QQmlJSDocumentEdit>
+//      QQmlJSFixSuggestion::m_documentEdits
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSFixSuggestion15m_documentEdits(
+    QQmlJSFixSuggestion *self,
+    const QList<QQmlJSDocumentEdit> *value) {
+  self->m_documentEdits = *value;
+}
+
+//  reads the data member bool QQmlJSFixSuggestion::m_autoApplicable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQmlJSFixSuggestion16m_autoApplicable(
+    QQmlJSFixSuggestion *self) {
+  return self->m_autoApplicable;
+}
+
+//  writes the data member bool QQmlJSFixSuggestion::m_autoApplicable
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSFixSuggestion16m_autoApplicable(
+    QQmlJSFixSuggestion *self,
+    bool value) {
+  self->m_autoApplicable = value;
+}

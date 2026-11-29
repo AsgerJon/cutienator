@@ -58,6 +58,8 @@ class QZipWriter(CuteMixin, metaclass=MetaCute):
     C++ QZipWriter.
   - Qt's 'QFile::Permissions QZipWriter::creationPermissions() const': gives
     a type Python has no way to take yet.
+  - Qt's 'reads the data member QZipWriterPrivate * QZipWriter::d': gives
+    'QZipWriterPrivate', which has no cute class yet.
 
   What has no ritual
   ------------------

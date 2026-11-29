@@ -106,6 +106,90 @@
     ],
     "ritual_own_ZN22QQuickContext2DTexture16adjustedTileSizeERK5QSize": [
       "address", "address", "address"
+    ],
+    "ritual_get_22QQuickContext2DTexture7m_tiles": ["address", "address"],
+    "ritual_set_22QQuickContext2DTexture7m_tiles": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickContext2DTexture9m_context": ["address", "address"],
+    "ritual_set_22QQuickContext2DTexture9m_context": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickContext2DTexture9m_surface": ["address", "address"],
+    "ritual_set_22QQuickContext2DTexture9m_surface": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickContext2DTexture7m_state": ["address", "address"],
+    "ritual_set_22QQuickContext2DTexture7m_state": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickContext2DTexture6m_item": ["address", "address"],
+    "ritual_set_22QQuickContext2DTexture6m_item": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickContext2DTexture12m_canvasSize": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickContext2DTexture12m_canvasSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickContext2DTexture10m_tileSize": ["address", "address"],
+    "ritual_set_22QQuickContext2DTexture10m_tileSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickContext2DTexture14m_canvasWindow": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickContext2DTexture14m_canvasWindow": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickContext2DTexture24m_canvasDevicePixelRatio": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickContext2DTexture24m_canvasDevicePixelRatio": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickContext2DTexture21m_canvasWindowChanged": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QQuickContext2DTexture21m_canvasWindowChanged": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QQuickContext2DTexture14m_dirtyTexture": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QQuickContext2DTexture14m_dirtyTexture": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QQuickContext2DTexture8m_smooth": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QQuickContext2DTexture8m_smooth": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QQuickContext2DTexture14m_antialiasing": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QQuickContext2DTexture14m_antialiasing": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QQuickContext2DTexture13m_tiledCanvas": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QQuickContext2DTexture13m_tiledCanvas": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QQuickContext2DTexture10m_painting": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QQuickContext2DTexture10m_painting": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QQuickContext2DTexture16m_onCustomThread": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QQuickContext2DTexture16m_onCustomThread": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

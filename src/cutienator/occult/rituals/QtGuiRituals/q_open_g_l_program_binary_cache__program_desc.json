@@ -10,6 +10,16 @@
     ],
     "ritual_ZN25QOpenGLProgramBinaryCache11ProgramDescD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN25QOpenGLProgramBinaryCache11ProgramDescC1Ev": ["address"],
+    "ritual_ZN25QOpenGLProgramBinaryCache11ProgramDescC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_25QOpenGLProgramBinaryCache11ProgramDesc7shaders": [
+      "address", "address"
+    ],
+    "ritual_set_25QOpenGLProgramBinaryCache11ProgramDesc7shaders": [
+      "nothing", "address", "address"
     ]
   }
 }

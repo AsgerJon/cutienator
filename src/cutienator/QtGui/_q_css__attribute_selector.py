@@ -14,9 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
+from ..occult import Rituals
+from ..QtCore import QList
 
 
 class AttributeSelector(CuteMixin, metaclass=MetaCute):
@@ -31,8 +37,10 @@ class AttributeSelector(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QCss::AttributeSelector yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QCss::AttributeSelector yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QCss::AttributeSelector that Python can read are attributes, 3 in all:
+  'name', 'value', 'valueMatchCriterium'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,6 +102,14 @@ class AttributeSelector(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCss::AttributeSelector, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  name = Field()
+  value = Field()
+  valueMatchCriterium = Field()
 
   #  Virtual Variables
 
@@ -101,9 +117,76 @@ class AttributeSelector(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString QCss::AttributeSelector::name'.
+    """
+    #  reads the data member QString QCss::AttributeSelector::name
+    return self.uglySide.call('ritual_get_4QCss17AttributeSelector4name')
+
+  @value.GET
+  def _getValue(self) -> str:
+    """
+    Reads Qt's data member 'QString QCss::AttributeSelector::value'.
+    """
+    #  reads the data member QString QCss::AttributeSelector::value
+    return self.uglySide.call('ritual_get_4QCss17AttributeSelector5value')
+
+  @valueMatchCriterium.GET
+  def _getValueMatchCriterium(self) -> ValueMatchType:
+    """
+    Reads Qt's data member 'QCss::AttributeSelector::ValueMatchType
+    QCss::AttributeSelector::valueMatchCriterium'.
+    """
+    #  reads the data member ValueMatchType
+    #      QCss::AttributeSelector::valueMatchCriterium
+    return AttributeSelector.ValueMatchType(self.uglySide.call(
+        'ritual_get_4QCss17AttributeSelector19valueMatchCriterium',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QCss::AttributeSelector::name'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QString QCss::AttributeSelector::name
+    self.uglySide.call('ritual_set_4QCss17AttributeSelector4name', value)
+
+  @value.SET
+  def _setValue(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QCss::AttributeSelector::value'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('value', value, str)
+    #  writes the data member QString QCss::AttributeSelector::value
+    self.uglySide.call('ritual_set_4QCss17AttributeSelector5value', value)
+
+  @valueMatchCriterium.SET
+  def _setValueMatchCriterium(self, value: ValueMatchType) -> None:
+    """
+    Writes Qt's data member 'QCss::AttributeSelector::ValueMatchType
+    QCss::AttributeSelector::valueMatchCriterium'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, AttributeSelector.ValueMatchType):
+      raise TypeException(
+          'valueMatchCriterium', value, AttributeSelector.ValueMatchType)
+    #  writes the data member ValueMatchType
+    #      QCss::AttributeSelector::valueMatchCriterium
+    self.uglySide.call(
+        'ritual_set_4QCss17AttributeSelector19valueMatchCriterium',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -113,9 +196,59 @@ class AttributeSelector(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> AttributeSelector:
+    """
+    Gives a new QCss::AttributeSelector made by Qt's copy constructor: a C++
+    QCss::AttributeSelector of its own, which Python owns, holding what this
+    one holds.
+    """
+    return AttributeSelector(self)
+
+  def __deepcopy__(self, memo: dict) -> AttributeSelector:
+    """As '__copy__': C++ copies a QCss::AttributeSelector whole."""
+    return AttributeSelector(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCss::AttributeSelector::AttributeSelector()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcss-attributeselector.html#AttributeSelector
+    """
+    #  QCss::AttributeSelector::AttributeSelector()
+    self._noteCreation(AttributeSelector, lambda: Rituals.call(
+        'ritual_ZN4QCss17AttributeSelectorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: AttributeSelector) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCss::AttributeSelector::AttributeSelector(const QCss::AttributeSelector
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcss-attributeselector.html#AttributeSelector
+
+    Parameters
+    ----------
+
+    other : AttributeSelector
+      Passed on as a value: Qt reads the C++ QCss::AttributeSelector, which
+      stays Python's own.
+    """
+    #  QCss::AttributeSelector::AttributeSelector(const
+    #      QCss::AttributeSelector &other)
+    self._noteCreation(AttributeSelector, lambda: Rituals.call(
+        'ritual_ZN4QCss17AttributeSelectorC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -136,3 +269,17 @@ class AttributeSelector(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QCss::AttributeSelector>': the list of
+#  QCss::AttributeSelector, which 'QList[AttributeSelector]' gives. It is
+#  made here, so that there is one as soon as there can be a
+#  QCss::AttributeSelector.
+QList.createKind(
+    AttributeSelector, 'value',
+    make='ritual_list_make_QCss__AttributeSelector',
+    add='ritual_list_add_QCss__AttributeSelector',
+    size='ritual_list_size_QCss__AttributeSelector',
+    at='ritual_list_at_QCss__AttributeSelector',
+    drop='ritual_list_drop_QCss__AttributeSelector',
+)

@@ -127,3 +127,36 @@ QByteArray *ritual_ZN35QOpcUaX509CertificateSigningRequest27createSelfSignedCert
 }
 
 #endif  // QT_CONFIG(gds) && QT_CONFIG(openssl) && !defined(Q_OS_DARWIN) && !defined(Q_OS_WINRT)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(gds) && QT_CONFIG(openssl) && !defined(Q_OS_DARWIN) && !defined(Q_OS_WINRT)
+
+//  QOpcUaX509CertificateSigningRequest::QOpcUaX509CertificateSigningRequest(
+//      const QOpcUaX509CertificateSigningRequest &other)
+extern "C" Q_DECL_EXPORT
+QOpcUaX509CertificateSigningRequest *ritual_ZN35QOpcUaX509CertificateSigningRequestC1ERKS_(
+    const QOpcUaX509CertificateSigningRequest *other) {
+  return new QOpcUaX509CertificateSigningRequest(*other);
+}
+
+//  reads the data member QOpcUaX509CertificateSigningRequestPrivate *
+//      QOpcUaX509CertificateSigningRequest::d_ptr
+extern "C" Q_DECL_EXPORT
+QOpcUaX509CertificateSigningRequestPrivate *ritual_get_35QOpcUaX509CertificateSigningRequest5d_ptr(
+    QOpcUaX509CertificateSigningRequest *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QOpcUaX509CertificateSigningRequestPrivate *
+//      QOpcUaX509CertificateSigningRequest::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QOpcUaX509CertificateSigningRequest5d_ptr(
+    QOpcUaX509CertificateSigningRequest *self,
+    QOpcUaX509CertificateSigningRequestPrivate *value) {
+  self->d_ptr = value;
+}
+
+#endif  // QT_CONFIG(gds) && QT_CONFIG(openssl) && !defined(Q_OS_DARWIN) && !defined(Q_OS_WINRT)

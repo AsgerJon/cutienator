@@ -12,3 +12,35 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20QConicalGradientDataD1Ev(QConicalGradientData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QConicalGradientData::QConicalGradientData()
+extern "C" Q_DECL_EXPORT
+QConicalGradientData *ritual_ZN20QConicalGradientDataC1Ev() {
+  return new QConicalGradientData();
+}
+
+//  QConicalGradientData::QConicalGradientData(const QConicalGradientData
+//      &other)
+extern "C" Q_DECL_EXPORT
+QConicalGradientData *ritual_ZN20QConicalGradientDataC1ERKS_(
+    const QConicalGradientData *other) {
+  return new QConicalGradientData(*other);
+}
+
+//  reads the data member qreal QConicalGradientData::angle
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QConicalGradientData5angle(QConicalGradientData *self) {
+  return self->angle;
+}
+
+//  writes the data member qreal QConicalGradientData::angle
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QConicalGradientData5angle(
+    QConicalGradientData *self,
+    qreal value) {
+  self->angle = value;
+}

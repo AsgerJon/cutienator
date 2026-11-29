@@ -427,3 +427,24 @@ bool ritual_take_QGeoServiceProvider(
     void *call) {
   return static_cast<CuteQGeoServiceProvider *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QGeoServiceProviderPrivate *
+//      QGeoServiceProvider::d_ptr
+extern "C" Q_DECL_EXPORT
+QGeoServiceProviderPrivate *ritual_get_19QGeoServiceProvider5d_ptr(
+    QGeoServiceProvider *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QGeoServiceProviderPrivate *
+//      QGeoServiceProvider::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoServiceProvider5d_ptr(
+    QGeoServiceProvider *self,
+    QGeoServiceProviderPrivate *value) {
+  self->d_ptr = value;
+}

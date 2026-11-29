@@ -17,6 +17,12 @@
     ],
     "ritual_take_QQuickHorizontalHeaderViewPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_33QQuickHorizontalHeaderViewPrivate16m_movableColumns": [
+      "bool", "address"
+    ],
+    "ritual_set_33QQuickHorizontalHeaderViewPrivate16m_movableColumns": [
+      "nothing", "address", "bool"
     ]
   }
 }

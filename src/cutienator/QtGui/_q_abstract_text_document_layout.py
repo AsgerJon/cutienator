@@ -10,11 +10,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QObject
+from ..QtCore import Qt, QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -119,7 +122,10 @@ class QAbstractTextDocumentLayout(QObject):
     -----------
 
     No function of Qt's QAbstractTextDocumentLayout::PaintContext yet. It can
-    be made from Python, in 1 way; see '__init__'.
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QAbstractTextDocumentLayout::PaintContext that Python can read are
+    attributes, 3 in all: 'cursorPosition', 'palette', 'clip'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -128,6 +134,12 @@ class QAbstractTextDocumentLayout(QObject):
       destructor: Python removes its C++
       QAbstractTextDocumentLayout::PaintContext by it, and has no other use
       for it.
+    - Qt's 'reads the data member QList<Selection>
+      QAbstractTextDocumentLayout::PaintContext::selections': a list of
+      'QAbstractTextDocumentLayout::Selection': names
+      'QAbstractTextDocumentLayout::Selection', which stands beside this
+      class inside 'QAbstractTextDocumentLayout' and cannot be named from
+      here.
 
     What to expect
     --------------
@@ -168,6 +180,15 @@ class QAbstractTextDocumentLayout(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QAbstractTextDocumentLayout::PaintContext,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    cursorPosition = Field()
+    palette = Field()
+    clip = Field()
 
     #  Virtual Variables
 
@@ -175,9 +196,107 @@ class QAbstractTextDocumentLayout(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @cursorPosition.GET
+    def _getCursorPosition(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QAbstractTextDocumentLayout::PaintContext::cursorPosition'.
+      """
+      #  reads the data member int
+      #      QAbstractTextDocumentLayout::PaintContext::cursorPosition
+      return self.uglySide.call(
+          'ritual_get_27QAbstractTextDocumentLayout12PaintContext14cursorPo'
+          'sition',
+      )
+
+    @palette.GET
+    def _getPalette(self) -> QPalette:
+      """
+      Reads Qt's data member 'QPalette
+      QAbstractTextDocumentLayout::PaintContext::palette' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QAbstractTextDocumentLayout::PaintContext. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QPalette
+      #      QAbstractTextDocumentLayout::PaintContext::palette
+      address = self.uglySide.call(
+          'ritual_get_27QAbstractTextDocumentLayout12PaintContext7palette',
+      )
+      from . import QPalette
+      return QPalette._cuteInside(address, self)
+
+    @clip.GET
+    def _getClip(self) -> QRectF:
+      """
+      Reads Qt's data member 'QRectF
+      QAbstractTextDocumentLayout::PaintContext::clip' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QAbstractTextDocumentLayout::PaintContext. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QRectF
+      #      QAbstractTextDocumentLayout::PaintContext::clip
+      address = self.uglySide.call(
+          'ritual_get_27QAbstractTextDocumentLayout12PaintContext4clip',
+      )
+      from ..QtCore import QRectF
+      return QRectF._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @cursorPosition.SET
+    def _setCursorPosition(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QAbstractTextDocumentLayout::PaintContext::cursorPosition'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('cursorPosition', value, int)
+      #  writes the data member int
+      #      QAbstractTextDocumentLayout::PaintContext::cursorPosition
+      self.uglySide.call(
+          'ritual_set_27QAbstractTextDocumentLayout12PaintContext14cursorPo'
+          'sition',
+          value,
+      )
+
+    @palette.SET
+    def _setPalette(self, value: QPalette) -> None:
+      """
+      Writes Qt's data member 'QPalette
+      QAbstractTextDocumentLayout::PaintContext::palette'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from . import QPalette
+      if not isinstance(value, QPalette):
+        raise TypeException('palette', value, QPalette)
+      #  writes the data member QPalette
+      #      QAbstractTextDocumentLayout::PaintContext::palette
+      self.uglySide.call(
+          'ritual_set_27QAbstractTextDocumentLayout12PaintContext7palette',
+          self._valueOf(value),
+      )
+
+    @clip.SET
+    def _setClip(self, value: QRectF) -> None:
+      """
+      Writes Qt's data member 'QRectF
+      QAbstractTextDocumentLayout::PaintContext::clip'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QRectF
+      if not isinstance(value, QRectF):
+        raise TypeException('clip', value, QRectF)
+      #  writes the data member QRectF
+      #      QAbstractTextDocumentLayout::PaintContext::clip
+      self.uglySide.call(
+          'ritual_set_27QAbstractTextDocumentLayout12PaintContext4clip',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,6 +305,18 @@ class QAbstractTextDocumentLayout(QObject):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> PaintContext:
+      """
+      Gives a new QAbstractTextDocumentLayout::PaintContext made by Qt's copy
+      constructor: a C++ QAbstractTextDocumentLayout::PaintContext of its
+      own, which Python owns, holding what this one holds.
+      """
+      return QAbstractTextDocumentLayout.PaintContext(self)
+
+    def __deepcopy__(self, memo: dict) -> PaintContext:
+      """As '__copy__': C++ copies a QAbstractTextDocumentLayout::PaintContext whole."""
+      return QAbstractTextDocumentLayout.PaintContext(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -205,6 +336,35 @@ class QAbstractTextDocumentLayout(QObject):
       self._noteCreation(
           QAbstractTextDocumentLayout.PaintContext, lambda: Rituals.call(
               'ritual_ZN27QAbstractTextDocumentLayout12PaintContextC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QAbstractTextDocumentLayout.PaintContext,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QAbstractTextDocumentLayout::PaintContext::PaintContext(const
+      QAbstractTextDocumentLayout::PaintContext &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qabstracttextdocumentlayout-paintcontext.html
+
+      Parameters
+      ----------
+
+      other : QAbstractTextDocumentLayout.PaintContext
+        Passed on as a value: Qt reads the C++
+        QAbstractTextDocumentLayout::PaintContext, which stays Python's own.
+      """
+      #  QAbstractTextDocumentLayout::PaintContext::PaintContext(const
+      #      QAbstractTextDocumentLayout::PaintContext &other)
+      self._noteCreation(
+          QAbstractTextDocumentLayout.PaintContext, lambda: Rituals.call(
+              'ritual_ZN27QAbstractTextDocumentLayout12PaintContextC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -241,9 +401,10 @@ class QAbstractTextDocumentLayout(QObject):
     What exists
     -----------
 
-    No function of Qt's QAbstractTextDocumentLayout::Selection yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QAbstractTextDocumentLayout::Selection yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QAbstractTextDocumentLayout::Selection that Python can read are
+    attributes, 2 in all: 'cursor', 'format'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -292,6 +453,14 @@ class QAbstractTextDocumentLayout(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QAbstractTextDocumentLayout::Selection, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    cursor = Field()
+    format = Field()
 
     #  Virtual Variables
 
@@ -299,9 +468,77 @@ class QAbstractTextDocumentLayout(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @cursor.GET
+    def _getCursor(self) -> QTextCursor:
+      """
+      Reads Qt's data member 'QTextCursor
+      QAbstractTextDocumentLayout::Selection::cursor' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QAbstractTextDocumentLayout::Selection. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QTextCursor
+      #      QAbstractTextDocumentLayout::Selection::cursor
+      address = self.uglySide.call(
+          'ritual_get_27QAbstractTextDocumentLayout9Selection6cursor',
+      )
+      from . import QTextCursor
+      return QTextCursor._cuteInside(address, self)
+
+    @format.GET
+    def _getFormat(self) -> QTextCharFormat:
+      """
+      Reads Qt's data member 'QTextCharFormat
+      QAbstractTextDocumentLayout::Selection::format' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QAbstractTextDocumentLayout::Selection. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QTextCharFormat
+      #      QAbstractTextDocumentLayout::Selection::format
+      address = self.uglySide.call(
+          'ritual_get_27QAbstractTextDocumentLayout9Selection6format',
+      )
+      from . import QTextCharFormat
+      return QTextCharFormat._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @cursor.SET
+    def _setCursor(self, value: QTextCursor) -> None:
+      """
+      Writes Qt's data member 'QTextCursor
+      QAbstractTextDocumentLayout::Selection::cursor'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QTextCursor
+      if not isinstance(value, QTextCursor):
+        raise TypeException('cursor', value, QTextCursor)
+      #  writes the data member QTextCursor
+      #      QAbstractTextDocumentLayout::Selection::cursor
+      self.uglySide.call(
+          'ritual_set_27QAbstractTextDocumentLayout9Selection6cursor',
+          self._valueOf(value),
+      )
+
+    @format.SET
+    def _setFormat(self, value: QTextCharFormat) -> None:
+      """
+      Writes Qt's data member 'QTextCharFormat
+      QAbstractTextDocumentLayout::Selection::format'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QTextCharFormat
+      if not isinstance(value, QTextCharFormat):
+        raise TypeException('format', value, QTextCharFormat)
+      #  writes the data member QTextCharFormat
+      #      QAbstractTextDocumentLayout::Selection::format
+      self.uglySide.call(
+          'ritual_set_27QAbstractTextDocumentLayout9Selection6format',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -311,9 +548,63 @@ class QAbstractTextDocumentLayout(QObject):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Selection:
+      """
+      Gives a new QAbstractTextDocumentLayout::Selection made by Qt's copy
+      constructor: a C++ QAbstractTextDocumentLayout::Selection of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QAbstractTextDocumentLayout.Selection(self)
+
+    def __deepcopy__(self, memo: dict) -> Selection:
+      """As '__copy__': C++ copies a QAbstractTextDocumentLayout::Selection whole."""
+      return QAbstractTextDocumentLayout.Selection(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QAbstractTextDocumentLayout::Selection::Selection()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qabstracttextdocumentlayout-selection.html
+      """
+      #  QAbstractTextDocumentLayout::Selection::Selection()
+      self._noteCreation(
+          QAbstractTextDocumentLayout.Selection, lambda: Rituals.call(
+              'ritual_ZN27QAbstractTextDocumentLayout9SelectionC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QAbstractTextDocumentLayout.Selection) -> None:
+      """
+      Notes what was given, for Qt's
+      'QAbstractTextDocumentLayout::Selection::Selection(const
+      QAbstractTextDocumentLayout::Selection &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qabstracttextdocumentlayout-selection.html
+
+      Parameters
+      ----------
+
+      other : QAbstractTextDocumentLayout.Selection
+        Passed on as a value: Qt reads the C++
+        QAbstractTextDocumentLayout::Selection, which stays Python's own.
+      """
+      #  QAbstractTextDocumentLayout::Selection::Selection(const
+      #      QAbstractTextDocumentLayout::Selection &other)
+      self._noteCreation(
+          QAbstractTextDocumentLayout.Selection, lambda: Rituals.call(
+              'ritual_ZN27QAbstractTextDocumentLayout9SelectionC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -334,6 +625,19 @@ class QAbstractTextDocumentLayout(QObject):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QAbstractTextDocumentLayout::Selection>': the list of
+  #  QAbstractTextDocumentLayout::Selection, which 'QList[Selection]' gives.
+  #  It is made here, so that there is one as soon as there can be a
+  #  QAbstractTextDocumentLayout::Selection.
+  QList.createKind(
+      Selection, 'value',
+      make='ritual_list_make_QAbstractTextDocumentLayout__Selection',
+      add='ritual_list_add_QAbstractTextDocumentLayout__Selection',
+      size='ritual_list_size_QAbstractTextDocumentLayout__Selection',
+      at='ritual_list_at_QAbstractTextDocumentLayout__Selection',
+      drop='ritual_list_drop_QAbstractTextDocumentLayout__Selection',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

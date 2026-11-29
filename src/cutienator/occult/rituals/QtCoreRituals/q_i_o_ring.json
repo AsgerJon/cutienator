@@ -31,6 +31,50 @@
     ],
     "ritual_ZN7QIORing27finalizeReadWriteCompletionEPNS_18GenericRequestTypeENS_15ReadWriteStatusE": [
       "nothing", "address", "address", "bool"
-    ]
+    ],
+    "ritual_get_7QIORing9sqEntries": ["unsigned int", "address"],
+    "ritual_set_7QIORing9sqEntries": ["nothing", "address", "unsigned int"],
+    "ritual_get_7QIORing9cqEntries": ["unsigned int", "address"],
+    "ritual_set_7QIORing9cqEntries": ["nothing", "address", "unsigned int"],
+    "ritual_get_7QIORing16inFlightRequests": ["unsigned int", "address"],
+    "ritual_set_7QIORing16inFlightRequests": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_7QIORing16unstagedRequests": ["unsigned int", "address"],
+    "ritual_set_7QIORing16unstagedRequests": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_7QIORing12stagePending": ["bool", "address"],
+    "ritual_set_7QIORing12stagePending": ["nothing", "address", "bool"],
+    "ritual_get_7QIORing17preparingRequests": ["bool", "address"],
+    "ritual_set_7QIORing17preparingRequests": ["nothing", "address", "bool"],
+    "ritual_get_7QIORing22ongoingSplitOperations": ["long long", "address"],
+    "ritual_set_7QIORing22ongoingSplitOperations": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_7QIORing15submissionQueue": ["address", "address"],
+    "ritual_set_7QIORing15submissionQueue": ["nothing", "address", "address"],
+    "ritual_get_7QIORing22submissionQueueEntries": ["address", "address"],
+    "ritual_set_7QIORing22submissionQueueEntries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_7QIORing22completionQueueEntries": ["address", "address"],
+    "ritual_set_7QIORing22completionQueueEntries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_7QIORing6sqHead": ["address", "address"],
+    "ritual_set_7QIORing6sqHead": ["nothing", "address", "address"],
+    "ritual_get_7QIORing11sqIndexMask": ["address", "address"],
+    "ritual_set_7QIORing11sqIndexMask": ["nothing", "address", "address"],
+    "ritual_get_7QIORing6cqTail": ["address", "address"],
+    "ritual_set_7QIORing6cqTail": ["nothing", "address", "address"],
+    "ritual_get_7QIORing11cqIndexMask": ["address", "address"],
+    "ritual_set_7QIORing11cqIndexMask": ["nothing", "address", "address"],
+    "ritual_get_7QIORing15flushInProgress": ["bool", "address"],
+    "ritual_set_7QIORing15flushInProgress": ["nothing", "address", "bool"],
+    "ritual_get_7QIORing10io_uringFd": ["int", "address"],
+    "ritual_set_7QIORing10io_uringFd": ["nothing", "address", "int"],
+    "ritual_get_7QIORing15eventDescriptor": ["int", "address"],
+    "ritual_set_7QIORing15eventDescriptor": ["nothing", "address", "int"]
   }
 }

@@ -16,14 +16,17 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtGui import QVector3D
 else:
@@ -50,17 +53,19 @@ class Geometry(Qt3DRender.Render.BackendNode):
   -----------
 
   Every function of Qt's Qt3DRender::Render::Geometry that has a ritual and
-  that Python can call so far, 8 names in all: 'cleanup', 'syncFromFrontEnd',
-  'isDirty', 'boundingPositionAttribute', 'unsetDirty', 'min', 'max',
-  'updateExtent'. It can be made from Python, in 1 way; see '__init__'.
+  that Python can call so far, 9 names in all: 'cleanup', 'syncFromFrontEnd',
+  'attributes', 'isDirty', 'boundingPositionAttribute', 'unsetDirty', 'min',
+  'max', 'updateExtent'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's Qt3DRender::Render::Geometry that
+  Python can read are attributes, 5 in all: 'm_attributes',
+  'm_geometryDirty', 'm_boundingPositionAttribute', 'm_min', 'm_max'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'Qt3DRender::Render::Geometry::~Geometry()': the destructor: Python
     never removes a C++ Qt3DRender::Render::Geometry.
-  - Qt's 'QList<Qt3DCore::QNodeId> Qt3DRender::Render::Geometry::attributes()
-    const': gives a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -73,9 +78,6 @@ class Geometry(Qt3DRender.Render.BackendNode):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DRender::Render::Geometry.
-  - Each name of Qt's Qt3DRender::Render::Geometry that has no cute function
-    yet, 'attributes', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -100,12 +102,118 @@ class Geometry(Qt3DRender.Render.BackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::Geometry, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_attributes = Field()
+  m_geometryDirty = Field()
+  m_boundingPositionAttribute = Field()
+  m_min = Field()
+  m_max = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attributes.GET
+  def _getM_attributes(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Reads Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::Geometry::m_attributes' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::Geometry. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DRender::Render::Geometry::m_attributes
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render8Geometry12m_attributes',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteInside(address, self)
+
+  @m_geometryDirty.GET
+  def _getM_geometryDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Render::Geometry::m_geometryDirty'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::Render::Geometry::m_geometryDirty
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render8Geometry15m_geometryDirty',
+    )
+
+  @m_boundingPositionAttribute.GET
+  def _getM_boundingPositionAttribute(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::Geometry::m_boundingPositionAttribute' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this Qt3DRender::Render::Geometry. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::Geometry::m_boundingPositionAttribute
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render8Geometry27m_boundingPositionAttribu'
+        'te',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_min.GET
+  def _getM_min(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D Qt3DRender::Render::Geometry::m_min' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DRender::Render::Geometry. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QVector3D Qt3DRender::Render::Geometry::m_min
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render8Geometry5m_min',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_max.GET
+  def _getM_max(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D Qt3DRender::Render::Geometry::m_max' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DRender::Render::Geometry. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QVector3D Qt3DRender::Render::Geometry::m_max
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render8Geometry5m_max',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  def attributes(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Calls Qt's 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::Geometry::attributes() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-geometry.html#attributes
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QNodeId]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Qt3DCore::QNodeId> Qt3DRender::Render::Geometry::attributes()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender6Render8Geometry10attributesEv',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteOwning(address)
 
   def isDirty(self) -> bool:
     """
@@ -185,6 +293,87 @@ class Geometry(Qt3DRender.Render.BackendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attributes.SET
+  def _setM_attributes(self, value: QList[Qt3DCore.QNodeId]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::Geometry::m_attributes'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.QNodeId](value)
+    if not isinstance(value, QList[Qt3DCore.QNodeId]):
+      raise TypeException('m_attributes', value, QList[Qt3DCore.QNodeId])
+    #  writes the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DRender::Render::Geometry::m_attributes
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render8Geometry12m_attributes',
+        self._valueOf(value),
+    )
+
+  @m_geometryDirty.SET
+  def _setM_geometryDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Render::Geometry::m_geometryDirty'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_geometryDirty', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::Render::Geometry::m_geometryDirty
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render8Geometry15m_geometryDirty', value,
+    )
+
+  @m_boundingPositionAttribute.SET
+  def _setM_boundingPositionAttribute(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::Geometry::m_boundingPositionAttribute'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException(
+          'm_boundingPositionAttribute', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::Geometry::m_boundingPositionAttribute
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render8Geometry27m_boundingPositionAttribu'
+        'te',
+        self._valueOf(value),
+    )
+
+  @m_min.SET
+  def _setM_min(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D Qt3DRender::Render::Geometry::m_min'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_min', value, QVector3D)
+    #  writes the data member QVector3D Qt3DRender::Render::Geometry::m_min
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render8Geometry5m_min',
+        self._valueOf(value),
+    )
+
+  @m_max.SET
+  def _setM_max(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D Qt3DRender::Render::Geometry::m_max'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_max', value, QVector3D)
+    #  writes the data member QVector3D Qt3DRender::Render::Geometry::m_max
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render8Geometry5m_max',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -315,15 +504,3 @@ class Geometry(Qt3DRender.Render.BackendNode):
         '_',
         self._valueOf(min), self._valueOf(max),
     )
-
-  @staticmethod
-  def attributes(*__, **_) -> Never:
-    """
-    Qt's 'QList<Qt3DCore::QNodeId> Qt3DRender::Render::Geometry::attributes()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.Geometry.attributes' has no cute function yet. "
-        "Qt's 'QList<Qt3DCore::QNodeId> "
-        "Qt3DRender::Render::Geometry::attributes() const': gives a type "
-        "Python has no way to take yet.")

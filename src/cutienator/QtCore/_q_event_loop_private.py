@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QObjectPrivate
@@ -38,7 +40,9 @@ class QEventLoopPrivate(QObjectPrivate):
 
   Every function of Qt's QEventLoopPrivate that has a ritual and that Python
   can call so far, 3 names in all: 'q_func', 'ref', 'deref'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QEventLoopPrivate that Python can read are attributes, 4 in all:
+  'quitLockRef', 'exit', 'returnCode', 'inExec'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +82,15 @@ class QEventLoopPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QEventLoopPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  quitLockRef = Field()
+  exit = Field()
+  returnCode = Field()
+  inExec = Field()
 
   #  Virtual Variables
 
@@ -85,9 +98,113 @@ class QEventLoopPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @quitLockRef.GET
+  def _getQuitLockRef(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QEventLoopPrivate::quitLockRef' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QEventLoopPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QAtomicInt QEventLoopPrivate::quitLockRef
+    address = self.uglySide.call(
+        'ritual_get_17QEventLoopPrivate11quitLockRef',
+    )
+    from . import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @exit.GET
+  def _getExit(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QEventLoopPrivate::exit' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QEventLoopPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QAtomicInt QEventLoopPrivate::exit
+    address = self.uglySide.call('ritual_get_17QEventLoopPrivate4exit')
+    from . import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @returnCode.GET
+  def _getReturnCode(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QEventLoopPrivate::returnCode' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QEventLoopPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QAtomicInt QEventLoopPrivate::returnCode
+    address = self.uglySide.call(
+        'ritual_get_17QEventLoopPrivate10returnCode',
+    )
+    from . import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @inExec.GET
+  def _getInExec(self) -> bool:
+    """
+    Reads Qt's data member 'bool QEventLoopPrivate::inExec'.
+    """
+    #  reads the data member bool QEventLoopPrivate::inExec
+    return self.uglySide.call('ritual_get_17QEventLoopPrivate6inExec')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @quitLockRef.SET
+  def _setQuitLockRef(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QEventLoopPrivate::quitLockRef'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('quitLockRef', value, QAtomicInt)
+    #  writes the data member QAtomicInt QEventLoopPrivate::quitLockRef
+    self.uglySide.call(
+        'ritual_set_17QEventLoopPrivate11quitLockRef', self._valueOf(value),
+    )
+
+  @exit.SET
+  def _setExit(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QEventLoopPrivate::exit'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('exit', value, QAtomicInt)
+    #  writes the data member QAtomicInt QEventLoopPrivate::exit
+    self.uglySide.call(
+        'ritual_set_17QEventLoopPrivate4exit', self._valueOf(value),
+    )
+
+  @returnCode.SET
+  def _setReturnCode(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QEventLoopPrivate::returnCode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('returnCode', value, QAtomicInt)
+    #  writes the data member QAtomicInt QEventLoopPrivate::returnCode
+    self.uglySide.call(
+        'ritual_set_17QEventLoopPrivate10returnCode', self._valueOf(value),
+    )
+
+  @inExec.SET
+  def _setInExec(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QEventLoopPrivate::inExec'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('inExec', value, bool)
+    #  writes the data member bool QEventLoopPrivate::inExec
+    self.uglySide.call('ritual_set_17QEventLoopPrivate6inExec', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

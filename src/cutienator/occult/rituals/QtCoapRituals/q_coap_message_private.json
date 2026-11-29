@@ -20,6 +20,32 @@
     "ritual_own_ZNK19QCoapMessagePrivate5cloneEv": ["address", "address"],
     "ritual_drop_QCoapMessagePrivate__QList_QCoapOption_const_iterator": [
       "nothing", "address"
+    ],
+    "ritual_get_19QCoapMessagePrivate7version": ["unsigned char", "address"],
+    "ritual_set_19QCoapMessagePrivate7version": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_19QCoapMessagePrivate4type": ["unsigned char", "address"],
+    "ritual_set_19QCoapMessagePrivate4type": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_19QCoapMessagePrivate9messageId": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_19QCoapMessagePrivate9messageId": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_19QCoapMessagePrivate5token": ["address", "address"],
+    "ritual_set_19QCoapMessagePrivate5token": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QCoapMessagePrivate7options": ["address", "address"],
+    "ritual_set_19QCoapMessagePrivate7options": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QCoapMessagePrivate7payload": ["address", "address"],
+    "ritual_set_19QCoapMessagePrivate7payload": [
+      "nothing", "address", "address"
     ]
   }
 }

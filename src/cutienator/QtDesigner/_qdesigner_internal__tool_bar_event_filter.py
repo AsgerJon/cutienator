@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -70,7 +72,10 @@ class ToolBarEventFilter(QObject):
   'handleDragLeaveEvent', 'handleDropEvent', 'handleMousePressEvent',
   'handleMouseReleaseEvent', 'handleMouseMoveEvent', 'formWindow',
   'adjustDragIndicator', 'hideDragIndicator', 'startDrag'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  qdesigner_internal::ToolBarEventFilter that Python can read are attributes,
+  3 in all: 'm_toolBar', 'm_promotionTaskMenu', 'm_startPosition'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -438,12 +443,69 @@ class ToolBarEventFilter(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::ToolBarEventFilter, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_toolBar = Field()
+  m_promotionTaskMenu = Field()
+  m_startPosition = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_toolBar.GET
+  def _getM_toolBar(self) -> Optional[QToolBar]:
+    """
+    Reads Qt's data member 'QToolBar *
+    qdesigner_internal::ToolBarEventFilter::m_toolBar'.
+    """
+    #  reads the data member QToolBar *
+    #      qdesigner_internal::ToolBarEventFilter::m_toolBar
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal18ToolBarEventFilter9m_toolBar',
+    )
+    from ..QtWidgets import QToolBar
+    return QToolBar._cuteAt(address)
+
+  @m_promotionTaskMenu.GET
+  def _getM_promotionTaskMenu(
+      self,
+  ) -> Optional[qdesigner_internal.PromotionTaskMenu]:
+    """
+    Reads Qt's data member 'qdesigner_internal::PromotionTaskMenu *
+    qdesigner_internal::ToolBarEventFilter::m_promotionTaskMenu'.
+    """
+    #  reads the data member PromotionTaskMenu *
+    #      qdesigner_internal::ToolBarEventFilter::m_promotionTaskMenu
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal18ToolBarEventFilter19m_promotionTa'
+        'skMenu',
+    )
+    return qdesigner_internal.PromotionTaskMenu._cuteAt(address)
+
+  @m_startPosition.GET
+  def _getM_startPosition(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint
+    qdesigner_internal::ToolBarEventFilter::m_startPosition' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this qdesigner_internal::ToolBarEventFilter. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPoint
+    #      qdesigner_internal::ToolBarEventFilter::m_startPosition
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal18ToolBarEventFilter15m_startPositi'
+        'on',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -494,6 +556,62 @@ class ToolBarEventFilter(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_toolBar.SET
+  def _setM_toolBar(self, value: QToolBar) -> None:
+    """
+    Writes Qt's data member 'QToolBar *
+    qdesigner_internal::ToolBarEventFilter::m_toolBar'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QToolBar
+    if not isinstance(value, (QToolBar, NoneType)):
+      raise TypeException('m_toolBar', value, QToolBar, NoneType)
+    #  writes the data member QToolBar *
+    #      qdesigner_internal::ToolBarEventFilter::m_toolBar
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18ToolBarEventFilter9m_toolBar',
+        self._addressOf(value),
+    )
+
+  @m_promotionTaskMenu.SET
+  def _setM_promotionTaskMenu(
+      self,
+      value: qdesigner_internal.PromotionTaskMenu,
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::PromotionTaskMenu *
+    qdesigner_internal::ToolBarEventFilter::m_promotionTaskMenu'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (qdesigner_internal.PromotionTaskMenu, NoneType)):
+      raise TypeException(
+          'm_promotionTaskMenu', value, qdesigner_internal.PromotionTaskMenu, NoneType)
+    #  writes the data member PromotionTaskMenu *
+    #      qdesigner_internal::ToolBarEventFilter::m_promotionTaskMenu
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18ToolBarEventFilter19m_promotionTa'
+        'skMenu',
+        self._addressOf(value),
+    )
+
+  @m_startPosition.SET
+  def _setM_startPosition(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    qdesigner_internal::ToolBarEventFilter::m_startPosition'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_startPosition', value, QPoint)
+    #  writes the data member QPoint
+    #      qdesigner_internal::ToolBarEventFilter::m_startPosition
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18ToolBarEventFilter15m_startPositi'
+        'on',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

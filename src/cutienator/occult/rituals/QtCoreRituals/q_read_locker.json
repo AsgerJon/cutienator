@@ -8,6 +8,10 @@
     "ritual_ZN11QReadLockerD1Ev": ["nothing", "address"],
     "ritual_ZN11QReadLocker6unlockEv": ["nothing", "address"],
     "ritual_ZN11QReadLocker6relockEv": ["nothing", "address"],
-    "ritual_ZNK11QReadLocker13readWriteLockEv": ["address", "address"]
+    "ritual_ZNK11QReadLocker13readWriteLockEv": ["address", "address"],
+    "ritual_get_11QReadLocker5q_val": ["unsigned long long", "address"],
+    "ritual_set_11QReadLocker5q_val": [
+      "nothing", "address", "unsigned long long"
+    ]
   }
 }

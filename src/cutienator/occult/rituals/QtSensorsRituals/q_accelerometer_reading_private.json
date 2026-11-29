@@ -6,6 +6,19 @@
   ],
   "sigils": {
     "ritual_ZN28QAccelerometerReadingPrivateC1Ev": ["address"],
-    "ritual_ZN28QAccelerometerReadingPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN28QAccelerometerReadingPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN28QAccelerometerReadingPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_28QAccelerometerReadingPrivate1x": ["double", "address"],
+    "ritual_set_28QAccelerometerReadingPrivate1x": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_28QAccelerometerReadingPrivate1y": ["double", "address"],
+    "ritual_set_28QAccelerometerReadingPrivate1y": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_28QAccelerometerReadingPrivate1z": ["double", "address"],
+    "ritual_set_28QAccelerometerReadingPrivate1z": [
+      "nothing", "address", "double"
+    ]
   }
 }

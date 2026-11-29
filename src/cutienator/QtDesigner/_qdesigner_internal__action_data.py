@@ -17,9 +17,11 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 
@@ -38,8 +40,10 @@ class ActionData(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's qdesigner_internal::ActionData that has a ritual and
   that Python can call so far, 3 names in all: 'compare', '__eq__', '__ne__'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's qdesigner_internal::ActionData that Python can read are attributes, 7
+  in all: 'text', 'name', 'toolTip', 'icon', 'checkable', 'keysequence',
+  'menuRole'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,12 +106,114 @@ class ActionData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::ActionData, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  text = Field()
+  name = Field()
+  toolTip = Field()
+  icon = Field()
+  checkable = Field()
+  keysequence = Field()
+  menuRole = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @text.GET
+  def _getText(self) -> str:
+    """
+    Reads Qt's data member 'QString qdesigner_internal::ActionData::text'.
+    """
+    #  reads the data member QString qdesigner_internal::ActionData::text
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal10ActionData4text',
+    )
+
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString qdesigner_internal::ActionData::name'.
+    """
+    #  reads the data member QString qdesigner_internal::ActionData::name
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal10ActionData4name',
+    )
+
+  @toolTip.GET
+  def _getToolTip(self) -> str:
+    """
+    Reads Qt's data member 'QString qdesigner_internal::ActionData::toolTip'.
+    """
+    #  reads the data member QString qdesigner_internal::ActionData::toolTip
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal10ActionData7toolTip',
+    )
+
+  @icon.GET
+  def _getIcon(self) -> qdesigner_internal.PropertySheetIconValue:
+    """
+    Reads Qt's data member 'qdesigner_internal::PropertySheetIconValue
+    qdesigner_internal::ActionData::icon' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    qdesigner_internal::ActionData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member PropertySheetIconValue
+    #      qdesigner_internal::ActionData::icon
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal10ActionData4icon',
+    )
+    return qdesigner_internal.PropertySheetIconValue._cuteInside(address, self)
+
+  @checkable.GET
+  def _getCheckable(self) -> bool:
+    """
+    Reads Qt's data member 'bool qdesigner_internal::ActionData::checkable'.
+    """
+    #  reads the data member bool qdesigner_internal::ActionData::checkable
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal10ActionData9checkable',
+    )
+
+  @keysequence.GET
+  def _getKeysequence(
+      self,
+  ) -> qdesigner_internal.PropertySheetKeySequenceValue:
+    """
+    Reads Qt's data member 'qdesigner_internal::PropertySheetKeySequenceValue
+    qdesigner_internal::ActionData::keysequence' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    qdesigner_internal::ActionData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member PropertySheetKeySequenceValue
+    #      qdesigner_internal::ActionData::keysequence
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal10ActionData11keysequence',
+    )
+    return qdesigner_internal.PropertySheetKeySequenceValue._cuteInside(address, self)
+
+  @menuRole.GET
+  def _getMenuRole(self) -> qdesigner_internal.PropertySheetFlagValue:
+    """
+    Reads Qt's data member 'qdesigner_internal::PropertySheetFlagValue
+    qdesigner_internal::ActionData::menuRole' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    qdesigner_internal::ActionData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member PropertySheetFlagValue
+    #      qdesigner_internal::ActionData::menuRole
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal10ActionData8menuRole',
+    )
+    return qdesigner_internal.PropertySheetFlagValue._cuteInside(address, self)
 
   @overload(THIS)
   def compare(self, rhs: ActionData) -> int:
@@ -136,6 +242,120 @@ class ActionData(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @text.SET
+  def _setText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString qdesigner_internal::ActionData::text'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('text', value, str)
+    #  writes the data member QString qdesigner_internal::ActionData::text
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal10ActionData4text', value,
+    )
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString qdesigner_internal::ActionData::name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QString qdesigner_internal::ActionData::name
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal10ActionData4name', value,
+    )
+
+  @toolTip.SET
+  def _setToolTip(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    qdesigner_internal::ActionData::toolTip'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('toolTip', value, str)
+    #  writes the data member QString qdesigner_internal::ActionData::toolTip
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal10ActionData7toolTip', value,
+    )
+
+  @icon.SET
+  def _setIcon(
+      self,
+      value: qdesigner_internal.PropertySheetIconValue,
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::PropertySheetIconValue
+    qdesigner_internal::ActionData::icon'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, qdesigner_internal.PropertySheetIconValue):
+      raise TypeException(
+          'icon', value, qdesigner_internal.PropertySheetIconValue)
+    #  writes the data member PropertySheetIconValue
+    #      qdesigner_internal::ActionData::icon
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal10ActionData4icon',
+        self._valueOf(value),
+    )
+
+  @checkable.SET
+  def _setCheckable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool qdesigner_internal::ActionData::checkable'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('checkable', value, bool)
+    #  writes the data member bool qdesigner_internal::ActionData::checkable
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal10ActionData9checkable', value,
+    )
+
+  @keysequence.SET
+  def _setKeysequence(
+      self,
+      value: qdesigner_internal.PropertySheetKeySequenceValue,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'qdesigner_internal::PropertySheetKeySequenceValue
+    qdesigner_internal::ActionData::keysequence'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, qdesigner_internal.PropertySheetKeySequenceValue):
+      raise TypeException(
+          'keysequence', value, qdesigner_internal.PropertySheetKeySequenceValue)
+    #  writes the data member PropertySheetKeySequenceValue
+    #      qdesigner_internal::ActionData::keysequence
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal10ActionData11keysequence',
+        self._valueOf(value),
+    )
+
+  @menuRole.SET
+  def _setMenuRole(
+      self,
+      value: qdesigner_internal.PropertySheetFlagValue,
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::PropertySheetFlagValue
+    qdesigner_internal::ActionData::menuRole'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, qdesigner_internal.PropertySheetFlagValue):
+      raise TypeException(
+          'menuRole', value, qdesigner_internal.PropertySheetFlagValue)
+    #  writes the data member PropertySheetFlagValue
+    #      qdesigner_internal::ActionData::menuRole
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal10ActionData8menuRole',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,6 +363,18 @@ class ActionData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> ActionData:
+    """
+    Gives a new qdesigner_internal::ActionData made by Qt's copy constructor:
+    a C++ qdesigner_internal::ActionData of its own, which Python owns,
+    holding what this one holds.
+    """
+    return ActionData(self)
+
+  def __deepcopy__(self, memo: dict) -> ActionData:
+    """As '__copy__': C++ copies a qdesigner_internal::ActionData whole."""
+    return ActionData(self)
 
   @overload(THIS)
   def __eq__(self, rhs: ActionData) -> bool:
@@ -209,6 +441,46 @@ class ActionData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'qdesigner_internal::ActionData::ActionData()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-actiondata.html#ActionData
+    """
+    #  qdesigner_internal::ActionData::ActionData()
+    self._noteCreation(ActionData, lambda: Rituals.call(
+        'ritual_ZN18qdesigner_internal10ActionDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ActionData) -> None:
+    """
+    Notes what was given, for Qt's
+    'qdesigner_internal::ActionData::ActionData(const
+    qdesigner_internal::ActionData &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-actiondata.html#ActionData
+
+    Parameters
+    ----------
+
+    other : ActionData
+      Passed on as a value: Qt reads the C++ qdesigner_internal::ActionData,
+      which stays Python's own.
+    """
+    #  qdesigner_internal::ActionData::ActionData(const
+    #      qdesigner_internal::ActionData &other)
+    self._noteCreation(ActionData, lambda: Rituals.call(
+        'ritual_ZN18qdesigner_internal10ActionDataC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

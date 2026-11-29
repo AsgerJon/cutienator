@@ -227,3 +227,87 @@ bool ritual_ZN3QV419ExecutableAllocator10Allocation13mergePreviousEPS0_(
     QV4::ExecutableAllocator *allocator) {
   return self->mergePrevious(allocator);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member quintptr QV4::ExecutableAllocator::Allocation::addr
+extern "C" Q_DECL_EXPORT
+quintptr ritual_get_3QV419ExecutableAllocator10Allocation4addr(
+    QV4::ExecutableAllocator::Allocation *self) {
+  return self->addr;
+}
+
+//  writes the data member quintptr
+//      QV4::ExecutableAllocator::Allocation::addr
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV419ExecutableAllocator10Allocation4addr(
+    QV4::ExecutableAllocator::Allocation *self,
+    quintptr value) {
+  self->addr = value;
+}
+
+//  reads the data member uint QV4::ExecutableAllocator::Allocation::size
+extern "C" Q_DECL_EXPORT
+uint ritual_get_3QV419ExecutableAllocator10Allocation4size(
+    QV4::ExecutableAllocator::Allocation *self) {
+  return self->size;
+}
+
+//  writes the data member uint QV4::ExecutableAllocator::Allocation::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV419ExecutableAllocator10Allocation4size(
+    QV4::ExecutableAllocator::Allocation *self,
+    uint value) {
+  self->size = value;
+}
+
+//  reads the data member uint QV4::ExecutableAllocator::Allocation::free
+extern "C" Q_DECL_EXPORT
+uint ritual_get_3QV419ExecutableAllocator10Allocation4free(
+    QV4::ExecutableAllocator::Allocation *self) {
+  return self->free;
+}
+
+//  writes the data member uint QV4::ExecutableAllocator::Allocation::free
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV419ExecutableAllocator10Allocation4free(
+    QV4::ExecutableAllocator::Allocation *self,
+    uint value) {
+  self->free = value;
+}
+
+//  reads the data member Allocation *
+//      QV4::ExecutableAllocator::Allocation::next
+extern "C" Q_DECL_EXPORT
+QV4::ExecutableAllocator::Allocation *ritual_get_3QV419ExecutableAllocator10Allocation4next(
+    QV4::ExecutableAllocator::Allocation *self) {
+  return self->next;
+}
+
+//  writes the data member Allocation *
+//      QV4::ExecutableAllocator::Allocation::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV419ExecutableAllocator10Allocation4next(
+    QV4::ExecutableAllocator::Allocation *self,
+    QV4::ExecutableAllocator::Allocation *value) {
+  self->next = value;
+}
+
+//  reads the data member Allocation *
+//      QV4::ExecutableAllocator::Allocation::prev
+extern "C" Q_DECL_EXPORT
+QV4::ExecutableAllocator::Allocation *ritual_get_3QV419ExecutableAllocator10Allocation4prev(
+    QV4::ExecutableAllocator::Allocation *self) {
+  return self->prev;
+}
+
+//  writes the data member Allocation *
+//      QV4::ExecutableAllocator::Allocation::prev
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV419ExecutableAllocator10Allocation4prev(
+    QV4::ExecutableAllocator::Allocation *self,
+    QV4::ExecutableAllocator::Allocation *value) {
+  self->prev = value;
+}

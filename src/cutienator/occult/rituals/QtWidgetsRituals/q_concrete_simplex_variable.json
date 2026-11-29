@@ -5,6 +5,8 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN24QConcreteSimplexVariableD1Ev": ["nothing", "address"]
+    "ritual_ZN24QConcreteSimplexVariableD1Ev": ["nothing", "address"],
+    "ritual_ZN24QConcreteSimplexVariableC1Ev": ["address"],
+    "ritual_ZN24QConcreteSimplexVariableC1ERKS_": ["address", "address"]
   }
 }

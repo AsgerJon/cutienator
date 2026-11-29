@@ -344,3 +344,24 @@ void ritual_drop_QmlOrientationSensorReading__QBindable_QOrientationReading_Orie
     QBindable<QOrientationReading::Orientation> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QOrientationSensor *
+//      QmlOrientationSensorReading::m_sensor
+extern "C" Q_DECL_EXPORT
+QOrientationSensor *ritual_get_27QmlOrientationSensorReading8m_sensor(
+    QmlOrientationSensorReading *self) {
+  return self->m_sensor;
+}
+
+//  writes the data member QOrientationSensor *
+//      QmlOrientationSensorReading::m_sensor
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QmlOrientationSensorReading8m_sensor(
+    QmlOrientationSensorReading *self,
+    QOrientationSensor *value) {
+  self->m_sensor = value;
+}

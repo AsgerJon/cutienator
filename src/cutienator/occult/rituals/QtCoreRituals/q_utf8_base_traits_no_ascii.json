@@ -5,6 +5,8 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN22QUtf8BaseTraitsNoAsciiD1Ev": ["nothing", "address"]
+    "ritual_ZN22QUtf8BaseTraitsNoAsciiD1Ev": ["nothing", "address"],
+    "ritual_ZN22QUtf8BaseTraitsNoAsciiC1Ev": ["address"],
+    "ritual_ZN22QUtf8BaseTraitsNoAsciiC1ERKS_": ["address", "address"]
   }
 }

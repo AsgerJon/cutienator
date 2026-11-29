@@ -39,3 +39,37 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN10QFixedSizeD1Ev(QFixedSize *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QFixedSize::QFixedSize(const QFixedSize &other)
+extern "C" Q_DECL_EXPORT
+QFixedSize *ritual_ZN10QFixedSizeC1ERKS_(const QFixedSize *other) {
+  return new QFixedSize(*other);
+}
+
+//  reads the data member QFixed QFixedSize::width
+extern "C" Q_DECL_EXPORT
+QFixed *ritual_get_10QFixedSize5width(QFixedSize *self) {
+  return &self->width;
+}
+
+//  writes the data member QFixed QFixedSize::width
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QFixedSize5width(QFixedSize *self, const QFixed *value) {
+  self->width = *value;
+}
+
+//  reads the data member QFixed QFixedSize::height
+extern "C" Q_DECL_EXPORT
+QFixed *ritual_get_10QFixedSize6height(QFixedSize *self) {
+  return &self->height;
+}
+
+//  writes the data member QFixed QFixedSize::height
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QFixedSize6height(QFixedSize *self, const QFixed *value) {
+  self->height = *value;
+}

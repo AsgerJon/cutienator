@@ -70,6 +70,18 @@
     ],
     "ritual_drop_QScxmlInvokedServices__QQmlListProperty_QObject": [
       "nothing", "address"
+    ],
+    "ritual_get_21QScxmlInvokedServices19m_serviceConnection": [
+      "address", "address"
+    ],
+    "ritual_set_21QScxmlInvokedServices19m_serviceConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QScxmlInvokedServices13m_qmlChildren": [
+      "address", "address"
+    ],
+    "ritual_set_21QScxmlInvokedServices13m_qmlChildren": [
+      "nothing", "address", "address"
     ]
   }
 }

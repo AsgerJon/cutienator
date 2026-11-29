@@ -128,3 +128,57 @@ extern "C" Q_DECL_EXPORT
 unsigned short ritual_ZNK16QModbusSerialAdu8checksumItEEDTcvT__EEv(const QModbusSerialAdu *self) {
   return self->checksum<unsigned short>();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QModbusSerialAdu::QModbusSerialAdu(const QModbusSerialAdu &other)
+extern "C" Q_DECL_EXPORT
+QModbusSerialAdu *ritual_ZN16QModbusSerialAduC1ERKS_(
+    const QModbusSerialAdu *other) {
+  return new QModbusSerialAdu(*other);
+}
+
+//  reads the data member Type QModbusSerialAdu::m_type
+extern "C" Q_DECL_EXPORT
+QModbusSerialAdu::Type ritual_get_16QModbusSerialAdu6m_type(
+    QModbusSerialAdu *self) {
+  return self->m_type;
+}
+
+//  writes the data member Type QModbusSerialAdu::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QModbusSerialAdu6m_type(
+    QModbusSerialAdu *self,
+    QModbusSerialAdu::Type value) {
+  self->m_type = value;
+}
+
+//  reads the data member QByteArray QModbusSerialAdu::m_data
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_16QModbusSerialAdu6m_data(QModbusSerialAdu *self) {
+  return &self->m_data;
+}
+
+//  writes the data member QByteArray QModbusSerialAdu::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QModbusSerialAdu6m_data(
+    QModbusSerialAdu *self,
+    const QByteArray *value) {
+  self->m_data = *value;
+}
+
+//  reads the data member QByteArray QModbusSerialAdu::m_rawData
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_16QModbusSerialAdu9m_rawData(QModbusSerialAdu *self) {
+  return &self->m_rawData;
+}
+
+//  writes the data member QByteArray QModbusSerialAdu::m_rawData
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QModbusSerialAdu9m_rawData(
+    QModbusSerialAdu *self,
+    const QByteArray *value) {
+  self->m_rawData = *value;
+}

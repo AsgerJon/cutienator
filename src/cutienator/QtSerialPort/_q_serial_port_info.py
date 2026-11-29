@@ -17,7 +17,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QSerialPort, QSerialPortInfoPrivate
 else:
@@ -41,11 +41,11 @@ class QSerialPortInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSerialPortInfo that has a ritual and that Python
-  can call so far, 13 names in all: 'd_func', 'swap', 'portName',
+  can call so far, 14 names in all: 'd_func', 'swap', 'portName',
   'systemLocation', 'description', 'manufacturer', 'serialNumber',
   'vendorIdentifier', 'productIdentifier', 'hasVendorIdentifier',
-  'hasProductIdentifier', 'isNull', 'availablePorts'. It can be made from
-  Python, in 5 ways; see '__init__'.
+  'hasProductIdentifier', 'isNull', 'standardBaudRates', 'availablePorts'. It
+  can be made from Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,8 +57,6 @@ class QSerialPortInfo(CuteMixin, metaclass=MetaCute):
     removes its C++ QSerialPortInfo by it, and has no other use for it.
   - Qt's 'QSerialPortInfo &QSerialPortInfo::operator=(const QSerialPortInfo
     &other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'QList<qint32> QSerialPortInfo::standardBaudRates()': gives a type
-    Python has no way to take yet.
 
   What to expect
   --------------
@@ -72,14 +70,29 @@ class QSerialPortInfo(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSerialPortInfo back gives a copy the ritual made for
     Python, in a new cute QSerialPortInfo.
-  - Each name of Qt's QSerialPortInfo that has no cute function yet,
-    'standardBaudRates', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def standardBaudRates() -> QList[int]:
+    """
+    Calls Qt's 'QList<qint32> QSerialPortInfo::standardBaudRates()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qserialportinfo.html#standardBaudRates
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<qint32> QSerialPortInfo::standardBaudRates()
+    address = Rituals.call('ritual_ZN15QSerialPortInfo17standardBaudRatesEv')
+    return QList[int]._cuteOwning(address)
 
   @staticmethod
   def availablePorts() -> QList[QSerialPortInfo]:
@@ -277,6 +290,18 @@ class QSerialPortInfo(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSerialPortInfo:
+    """
+    Gives a new QSerialPortInfo made by Qt's copy constructor: a C++
+    QSerialPortInfo of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSerialPortInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> QSerialPortInfo:
+    """As '__copy__': C++ copies a QSerialPortInfo whole."""
+    return QSerialPortInfo(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -436,17 +461,6 @@ class QSerialPortInfo(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN15QSerialPortInfo4swapERS_', self._addressOf(other),
     )
-
-  @staticmethod
-  def standardBaudRates(*__, **_) -> Never:
-    """
-    Qt's 'QList<qint32> QSerialPortInfo::standardBaudRates()': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSerialPortInfo.standardBaudRates' has no cute function yet. Qt's "
-        "'QList<qint32> QSerialPortInfo::standardBaudRates()': gives a type "
-        "Python has no way to take yet.")
 
 
 #  Qt's 'QList<QSerialPortInfo>': the list of QSerialPortInfo, which

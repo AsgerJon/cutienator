@@ -364,8 +364,51 @@ class ProbeExpert(RitualExpert):
             unwritten.append((plan['function'], reason))
         dropped.add(owner)
       if not dropped:
-        return
+        #  The compiler blames no ritual: the error lies in code it
+        #  writes itself, which it notes at the class and not at the
+        #  ritual using it, as the copy constructor of a class holding a
+        #  'std::vector<std::unique_ptr<...>>', which C++ takes to be
+        #  copyable until it writes the code. What the compiler writes
+        #  itself is taken out, the copying constructors first, then the
+        #  rest of it, then the rituals of the lists of the class, which
+        #  copy its objects, then those writing a member by copying.
+        said = ' '.join(next(iter(refused.values())).split())[:300]
+        suspects = self._findSuspects(written)
+        if not suspects:
+          return
+        infoSpec = """the compiler refuses code it writes itself for the
+        class, where the file stands, and names no line of the ritual:
+        %s"""
+        reason = ' '.join((infoSpec % said).split())
+        for plan in suspects:
+          written.remove(plan)
+          if CopyExpert.isOursOnly(plan['kind']):
+            self.__unwritten_extras__.append((plan['function'], reason))
+          else:
+            unwritten.append((plan['function'], reason))
       generator.getExpert(HeldValueExpert).forgetDrops(written)
+
+  @staticmethod
+  def _findSuspects(written: List[Record]) -> List[Record]:
+    """Gives the rituals to take out when the compiler refuses code it
+    writes itself and blames no ritual: the copying constructors the
+    compiler writes, or else whatever else it writes, or else the
+    rituals of the lists of the class, or else the rituals writing a
+    data member that is a value of a class, which copy one in; see
+    'settle'."""
+    made = [plan for plan in written if plan.get('madeByCompiler')]
+    copying = [plan for plan in made if plan.get('arguments')]
+    if copying:
+      return copying
+    if made:
+      return made
+    listed = [plan for plan in written if plan['kind'] == 'list']
+    if listed:
+      return listed
+    return [
+        plan for plan in written
+        if plan['kind'] == 'field' and plan.get('fieldRole') == 'set'
+        and plan['field']['passing']['kind'] in ('value', 'list', 'map')]
 
   def _makeProbeHeaders(self, kept: Dict[str, Any]) -> None:
     """Makes the probe headers 'getProbeHeader' gives, and keeps them

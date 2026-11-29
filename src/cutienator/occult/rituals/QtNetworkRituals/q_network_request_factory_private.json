@@ -12,6 +12,59 @@
     "ritual_ZNK29QNetworkRequestFactoryPrivate10newRequestERK4QUrl": [
       "address", "address", "address"
     ],
-    "ritual_ZN29QNetworkRequestFactoryPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN29QNetworkRequestFactoryPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN29QNetworkRequestFactoryPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_29QNetworkRequestFactoryPrivate9sslConfig": [
+      "address", "address"
+    ],
+    "ritual_set_29QNetworkRequestFactoryPrivate9sslConfig": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QNetworkRequestFactoryPrivate7baseUrl": [
+      "address", "address"
+    ],
+    "ritual_set_29QNetworkRequestFactoryPrivate7baseUrl": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QNetworkRequestFactoryPrivate7headers": [
+      "address", "address"
+    ],
+    "ritual_set_29QNetworkRequestFactoryPrivate7headers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QNetworkRequestFactoryPrivate11bearerToken": [
+      "address", "address"
+    ],
+    "ritual_set_29QNetworkRequestFactoryPrivate11bearerToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QNetworkRequestFactoryPrivate8userName": [
+      "text", "address"
+    ],
+    "ritual_set_29QNetworkRequestFactoryPrivate8userName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_29QNetworkRequestFactoryPrivate8password": [
+      "text", "address"
+    ],
+    "ritual_set_29QNetworkRequestFactoryPrivate8password": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_29QNetworkRequestFactoryPrivate15queryParameters": [
+      "address", "address"
+    ],
+    "ritual_set_29QNetworkRequestFactoryPrivate15queryParameters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QNetworkRequestFactoryPrivate8priority": ["int", "address"],
+    "ritual_set_29QNetworkRequestFactoryPrivate8priority": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QNetworkRequestFactoryPrivate15transferTimeout": [
+      "long long", "address"
+    ],
+    "ritual_set_29QNetworkRequestFactoryPrivate15transferTimeout": [
+      "nothing", "address", "long long"
+    ]
   }
 }

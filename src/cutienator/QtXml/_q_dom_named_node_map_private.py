@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -51,7 +54,9 @@ class QDomNamedNodeMapPrivate(CuteMixin, metaclass=MetaCute):
   'setNamedItem', 'setNamedItemNS', 'removeNamedItem', 'item', 'length',
   'contains', 'containsNS', 'clearMap', 'isReadOnly', 'setReadOnly',
   'isAppendToParent', 'setAppendToParent', 'clone'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QDomNamedNodeMapPrivate that Python can read are attributes, 4 in all:
+  'ref', 'parent', 'readonly', 'appendToParent'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,12 +107,68 @@ class QDomNamedNodeMapPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDomNamedNodeMapPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  ref = Field()
+  parent = Field()
+  readonly = Field()
+  appendToParent = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ref.GET
+  def _getRef(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QDomNamedNodeMapPrivate::ref' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QDomNamedNodeMapPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QAtomicInt QDomNamedNodeMapPrivate::ref
+    address = self.uglySide.call('ritual_get_23QDomNamedNodeMapPrivate3ref')
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @parent.GET
+  def _getParent(self) -> Optional[QDomNodePrivate]:
+    """
+    Reads Qt's data member 'QDomNodePrivate *
+    QDomNamedNodeMapPrivate::parent'.
+    """
+    #  reads the data member QDomNodePrivate *
+    #      QDomNamedNodeMapPrivate::parent
+    address = self.uglySide.call(
+        'ritual_get_23QDomNamedNodeMapPrivate6parent',
+    )
+    from . import QDomNodePrivate
+    return QDomNodePrivate._cuteAt(address)
+
+  @readonly.GET
+  def _getReadonly(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDomNamedNodeMapPrivate::readonly'.
+    """
+    #  reads the data member bool QDomNamedNodeMapPrivate::readonly
+    return self.uglySide.call(
+        'ritual_get_23QDomNamedNodeMapPrivate8readonly',
+    )
+
+  @appendToParent.GET
+  def _getAppendToParent(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDomNamedNodeMapPrivate::appendToParent'.
+    """
+    #  reads the data member bool QDomNamedNodeMapPrivate::appendToParent
+    return self.uglySide.call(
+        'ritual_get_23QDomNamedNodeMapPrivate14appendToParent',
+    )
 
   @overload(str)
   def namedItem(self, name: str) -> Optional[QDomNodePrivate]:
@@ -264,6 +325,63 @@ class QDomNamedNodeMapPrivate(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @ref.SET
+  def _setRef(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QDomNamedNodeMapPrivate::ref'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('ref', value, QAtomicInt)
+    #  writes the data member QAtomicInt QDomNamedNodeMapPrivate::ref
+    self.uglySide.call(
+        'ritual_set_23QDomNamedNodeMapPrivate3ref', self._valueOf(value),
+    )
+
+  @parent.SET
+  def _setParent(self, value: QDomNodePrivate) -> None:
+    """
+    Writes Qt's data member 'QDomNodePrivate *
+    QDomNamedNodeMapPrivate::parent'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QDomNodePrivate
+    if not isinstance(value, (QDomNodePrivate, NoneType)):
+      raise TypeException('parent', value, QDomNodePrivate, NoneType)
+    #  writes the data member QDomNodePrivate *
+    #      QDomNamedNodeMapPrivate::parent
+    self.uglySide.call(
+        'ritual_set_23QDomNamedNodeMapPrivate6parent',
+        self._addressOf(value),
+    )
+
+  @readonly.SET
+  def _setReadonly(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDomNamedNodeMapPrivate::readonly'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('readonly', value, bool)
+    #  writes the data member bool QDomNamedNodeMapPrivate::readonly
+    self.uglySide.call(
+        'ritual_set_23QDomNamedNodeMapPrivate8readonly', value,
+    )
+
+  @appendToParent.SET
+  def _setAppendToParent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDomNamedNodeMapPrivate::appendToParent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('appendToParent', value, bool)
+    #  writes the data member bool QDomNamedNodeMapPrivate::appendToParent
+    self.uglySide.call(
+        'ritual_set_23QDomNamedNodeMapPrivate14appendToParent', value,
+    )
+
   @overload(QDomNodePrivate)
   @overload(NoneType)
   def setNamedItem(
@@ -384,6 +502,18 @@ class QDomNamedNodeMapPrivate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDomNamedNodeMapPrivate:
+    """
+    Gives a new QDomNamedNodeMapPrivate made by Qt's copy constructor: a C++
+    QDomNamedNodeMapPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QDomNamedNodeMapPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QDomNamedNodeMapPrivate:
+    """As '__copy__': C++ copies a QDomNamedNodeMapPrivate whole."""
+    return QDomNamedNodeMapPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -410,6 +540,29 @@ class QDomNamedNodeMapPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDomNamedNodeMapPrivate, lambda: Rituals.call(
         'ritual_ZN23QDomNamedNodeMapPrivateC1EP15QDomNodePrivate',
         self._addressOf(pimpl),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDomNamedNodeMapPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QDomNamedNodeMapPrivate::QDomNamedNodeMapPrivate(const
+    QDomNamedNodeMapPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdomnamednodemapprivate.html
+
+    Parameters
+    ----------
+
+    other : QDomNamedNodeMapPrivate
+      Passed on as a value: Qt reads the C++ QDomNamedNodeMapPrivate, which
+      stays Python's own.
+    """
+    #  QDomNamedNodeMapPrivate::QDomNamedNodeMapPrivate(const
+    #      QDomNamedNodeMapPrivate &other)
+    self._noteCreation(QDomNamedNodeMapPrivate, lambda: Rituals.call(
+        'ritual_ZN23QDomNamedNodeMapPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

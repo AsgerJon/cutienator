@@ -77,3 +77,40 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15QQmlSignalNamesD1Ev(QQmlSignalNames *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/QByteArray>
+#include <QtCore/QUtf8StringView>
+#include <optional>
+#include <QtCore/QString>
+#include <QtCore/QStringView>
+
+//  QQmlSignalNames::QQmlSignalNames()
+extern "C" Q_DECL_EXPORT
+QQmlSignalNames *ritual_ZN15QQmlSignalNamesC1Ev() {
+  return new QQmlSignalNames();
+}
+
+//  QQmlSignalNames::QQmlSignalNames(const QQmlSignalNames &other)
+extern "C" Q_DECL_EXPORT
+QQmlSignalNames *ritual_ZN15QQmlSignalNamesC1ERKS_(
+    const QQmlSignalNames *other) {
+  return new QQmlSignalNames(*other);
+}
+
+//  a std::optional<QString> a ritual of QQmlSignalNames gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlSignalNames__std_optional_QString(
+    std::optional<QString> *self) {
+  delete self;
+}
+
+//  a std::optional<QByteArray> a ritual of QQmlSignalNames gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlSignalNames__std_optional_QByteArray(
+    std::optional<QByteArray> *self) {
+  delete self;
+}

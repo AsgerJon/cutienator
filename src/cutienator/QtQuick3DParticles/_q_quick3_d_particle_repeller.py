@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -55,7 +57,9 @@ class QQuick3DParticleRepeller(QQuick3DParticleAffector):
   'outerRadius', 'strength', 'setRadius', 'setOuterRadius', 'setStrength',
   'radiusChanged', 'outerRadiusChanged', 'strengthChanged',
   'prepareToAffect', 'affectParticle'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QQuick3DParticleRepeller that
+  Python can read are attributes, 3 in all: 'm_radius', 'm_outerRadius',
+  'm_strength'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -153,12 +157,50 @@ class QQuick3DParticleRepeller(QQuick3DParticleAffector):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DParticleRepeller, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_radius = Field()
+  m_outerRadius = Field()
+  m_strength = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_radius.GET
+  def _getM_radius(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DParticleRepeller::m_radius'.
+    """
+    #  reads the data member float QQuick3DParticleRepeller::m_radius
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DParticleRepeller8m_radius',
+    )
+
+  @m_outerRadius.GET
+  def _getM_outerRadius(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DParticleRepeller::m_outerRadius'.
+    """
+    #  reads the data member float QQuick3DParticleRepeller::m_outerRadius
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DParticleRepeller13m_outerRadius',
+    )
+
+  @m_strength.GET
+  def _getM_strength(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DParticleRepeller::m_strength'.
+    """
+    #  reads the data member float QQuick3DParticleRepeller::m_strength
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DParticleRepeller10m_strength',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -221,6 +263,45 @@ class QQuick3DParticleRepeller(QQuick3DParticleAffector):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_radius.SET
+  def _setM_radius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DParticleRepeller::m_radius'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_radius', value, int, float)
+    #  writes the data member float QQuick3DParticleRepeller::m_radius
+    self.uglySide.call(
+        'ritual_set_24QQuick3DParticleRepeller8m_radius', value,
+    )
+
+  @m_outerRadius.SET
+  def _setM_outerRadius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DParticleRepeller::m_outerRadius'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_outerRadius', value, int, float)
+    #  writes the data member float QQuick3DParticleRepeller::m_outerRadius
+    self.uglySide.call(
+        'ritual_set_24QQuick3DParticleRepeller13m_outerRadius', value,
+    )
+
+  @m_strength.SET
+  def _setM_strength(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DParticleRepeller::m_strength'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_strength', value, int, float)
+    #  writes the data member float QQuick3DParticleRepeller::m_strength
+    self.uglySide.call(
+        'ritual_set_24QQuick3DParticleRepeller10m_strength', value,
+    )
 
   @overload(float)
   def setRadius(self, radius: float) -> None:

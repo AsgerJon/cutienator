@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -50,7 +52,10 @@ class QQuick3DParticleAbstractShape(QObject, QQmlParserStatus):
   Every function of Qt's QQuick3DParticleAbstractShape that has a ritual and
   that Python can call so far, 7 names in all: 'metaObject', 'tr',
   'getPosition', 'getSurfaceNormal', 'componentComplete', 'classBegin',
-  'parentNode'. It can be made from Python, in 1 way; see '__init__'.
+  'parentNode'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuick3DParticleAbstractShape that Python can read are
+  attributes, 2 in all: 'm_parentNode', 'm_system'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -180,12 +185,47 @@ class QQuick3DParticleAbstractShape(QObject, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DParticleAbstractShape, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_parentNode = Field()
+  m_system = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_parentNode.GET
+  def _getM_parentNode(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QQuick3DNode *
+    QQuick3DParticleAbstractShape::m_parentNode'.
+    """
+    #  reads the data member QQuick3DNode *
+    #      QQuick3DParticleAbstractShape::m_parentNode
+    address = self.uglySide.call(
+        'ritual_get_29QQuick3DParticleAbstractShape12m_parentNode',
+    )
+    from ..QtQuick3D import QQuick3DNode
+    return QQuick3DNode._cuteAt(address)
+
+  @m_system.GET
+  def _getM_system(self) -> Optional[QQuick3DParticleSystem]:
+    """
+    Reads Qt's data member 'QQuick3DParticleSystem *
+    QQuick3DParticleAbstractShape::m_system'.
+    """
+    #  reads the data member QQuick3DParticleSystem *
+    #      QQuick3DParticleAbstractShape::m_system
+    address = self.uglySide.call(
+        'ritual_get_29QQuick3DParticleAbstractShape8m_system',
+    )
+    from . import QQuick3DParticleSystem
+    return QQuick3DParticleSystem._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -212,6 +252,41 @@ class QQuick3DParticleAbstractShape(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_parentNode.SET
+  def _setM_parentNode(self, value: QQuick3DNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DNode *
+    QQuick3DParticleAbstractShape::m_parentNode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DNode
+    if not isinstance(value, (QQuick3DNode, NoneType)):
+      raise TypeException('m_parentNode', value, QQuick3DNode, NoneType)
+    #  writes the data member QQuick3DNode *
+    #      QQuick3DParticleAbstractShape::m_parentNode
+    self.uglySide.call(
+        'ritual_set_29QQuick3DParticleAbstractShape12m_parentNode',
+        self._addressOf(value),
+    )
+
+  @m_system.SET
+  def _setM_system(self, value: QQuick3DParticleSystem) -> None:
+    """
+    Writes Qt's data member 'QQuick3DParticleSystem *
+    QQuick3DParticleAbstractShape::m_system'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DParticleSystem
+    if not isinstance(value, (QQuick3DParticleSystem, NoneType)):
+      raise TypeException(
+          'm_system', value, QQuick3DParticleSystem, NoneType)
+    #  writes the data member QQuick3DParticleSystem *
+    #      QQuick3DParticleAbstractShape::m_system
+    self.uglySide.call(
+        'ritual_set_29QQuick3DParticleAbstractShape8m_system',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

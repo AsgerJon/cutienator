@@ -5,6 +5,60 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN26QMqttPublishPropertiesDataD1Ev": ["nothing", "address"]
+    "ritual_ZN26QMqttPublishPropertiesDataD1Ev": ["nothing", "address"],
+    "ritual_ZN26QMqttPublishPropertiesDataC1Ev": ["address"],
+    "ritual_ZN26QMqttPublishPropertiesDataC1ERKS_": ["address", "address"],
+    "ritual_get_26QMqttPublishPropertiesData13responseTopic": [
+      "text", "address"
+    ],
+    "ritual_set_26QMqttPublishPropertiesData13responseTopic": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_26QMqttPublishPropertiesData11contentType": [
+      "text", "address"
+    ],
+    "ritual_set_26QMqttPublishPropertiesData11contentType": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_26QMqttPublishPropertiesData15correlationData": [
+      "address", "address"
+    ],
+    "ritual_set_26QMqttPublishPropertiesData15correlationData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QMqttPublishPropertiesData13messageExpiry": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_26QMqttPublishPropertiesData13messageExpiry": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_26QMqttPublishPropertiesData22subscriptionIdentifier": [
+      "address", "address"
+    ],
+    "ritual_set_26QMqttPublishPropertiesData22subscriptionIdentifier": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QMqttPublishPropertiesData7details": ["int", "address"],
+    "ritual_set_26QMqttPublishPropertiesData7details": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QMqttPublishPropertiesData10topicAlias": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_26QMqttPublishPropertiesData10topicAlias": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_26QMqttPublishPropertiesData16payloadIndicator": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_26QMqttPublishPropertiesData16payloadIndicator": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_26QMqttPublishPropertiesData14userProperties": [
+      "address", "address"
+    ],
+    "ritual_set_26QMqttPublishPropertiesData14userProperties": [
+      "nothing", "address", "address"
+    ]
   }
 }

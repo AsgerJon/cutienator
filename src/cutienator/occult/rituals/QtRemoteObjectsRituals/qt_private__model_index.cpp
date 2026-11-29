@@ -42,3 +42,82 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9QtPrivate10ModelIndexD1Ev(QtPrivate::ModelIndex *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QtPrivate::ModelIndex::ModelIndex(const QtPrivate::ModelIndex &other)
+extern "C" Q_DECL_EXPORT
+QtPrivate::ModelIndex *ritual_ZN9QtPrivate10ModelIndexC1ERKS0_(
+    const QtPrivate::ModelIndex *other) {
+  return new QtPrivate::ModelIndex(*other);
+}
+
+//  reads the data member int QtPrivate::ModelIndex::row
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QtPrivate10ModelIndex3row(QtPrivate::ModelIndex *self) {
+  return self->row;
+}
+
+//  writes the data member int QtPrivate::ModelIndex::row
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtPrivate10ModelIndex3row(
+    QtPrivate::ModelIndex *self,
+    int value) {
+  self->row = value;
+}
+
+//  reads the data member int QtPrivate::ModelIndex::column
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QtPrivate10ModelIndex6column(QtPrivate::ModelIndex *self) {
+  return self->column;
+}
+
+//  writes the data member int QtPrivate::ModelIndex::column
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtPrivate10ModelIndex6column(
+    QtPrivate::ModelIndex *self,
+    int value) {
+  self->column = value;
+}
+
+//  QList<QtPrivate::ModelIndex>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QtPrivate::ModelIndex> *ritual_list_make_QtPrivate__ModelIndex() {
+  return new QList<QtPrivate::ModelIndex>();
+}
+
+//  void QList<QtPrivate::ModelIndex>::append(const QtPrivate::ModelIndex
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QtPrivate__ModelIndex(
+    QList<QtPrivate::ModelIndex> *self,
+    const QtPrivate::ModelIndex *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QtPrivate::ModelIndex>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QtPrivate__ModelIndex(
+    const QList<QtPrivate::ModelIndex> *self) {
+  return self->size();
+}
+
+//  const QtPrivate::ModelIndex &QList<QtPrivate::ModelIndex>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QtPrivate::ModelIndex *ritual_list_at_QtPrivate__ModelIndex(
+    const QList<QtPrivate::ModelIndex> *self,
+    long long index) {
+  return new QtPrivate::ModelIndex(self->at(index));
+}
+
+//  QList<QtPrivate::ModelIndex>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QtPrivate__ModelIndex(
+    QList<QtPrivate::ModelIndex> *self) {
+  delete self;
+}

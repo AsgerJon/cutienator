@@ -5,6 +5,8 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN16CoapExchangeDataD1Ev": ["nothing", "address"]
+    "ritual_ZN16CoapExchangeDataD1Ev": ["nothing", "address"],
+    "ritual_ZN16CoapExchangeDataC1Ev": ["address"],
+    "ritual_ZN16CoapExchangeDataC1ERKS_": ["address", "address"]
   }
 }

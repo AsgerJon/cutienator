@@ -114,3 +114,24 @@ QApplicationStateChangeEvent *ritual_own_ZNK28QApplicationStateChangeEvent5clone
     const QApplicationStateChangeEvent *self) {
   return self->QApplicationStateChangeEvent::clone();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt::ApplicationState
+//      QApplicationStateChangeEvent::m_applicationState
+extern "C" Q_DECL_EXPORT
+Qt::ApplicationState ritual_get_28QApplicationStateChangeEvent18m_applicationState(
+    QApplicationStateChangeEvent *self) {
+  return self->m_applicationState;
+}
+
+//  writes the data member Qt::ApplicationState
+//      QApplicationStateChangeEvent::m_applicationState
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QApplicationStateChangeEvent18m_applicationState(
+    QApplicationStateChangeEvent *self,
+    Qt::ApplicationState value) {
+  self->m_applicationState = value;
+}

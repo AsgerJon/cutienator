@@ -25,6 +25,12 @@
     ],
     "ritual_ZN26QQuick3DSimpleQuadRenderer18updateSceneManagerEP20QQuick3DSceneManager": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuick3DSimpleQuadRenderer8m_source": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuick3DSimpleQuadRenderer8m_source": [
+      "nothing", "address", "address"
     ]
   }
 }

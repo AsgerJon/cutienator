@@ -40,6 +40,8 @@
     "ritual_own_ZNK11QWidgetItem21minimumHeightForWidthEi": [
       "int", "address", "int"
     ],
-    "ritual_own_ZNK11QWidgetItem12controlTypesEv": ["int", "address"]
+    "ritual_own_ZNK11QWidgetItem12controlTypesEv": ["int", "address"],
+    "ritual_get_11QWidgetItem3wid": ["address", "address"],
+    "ritual_set_11QWidgetItem3wid": ["nothing", "address", "address"]
   }
 }

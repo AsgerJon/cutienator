@@ -372,6 +372,18 @@ class QOpenGLPixelTransferOptions(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpenGLPixelTransferOptions:
+    """
+    Gives a new QOpenGLPixelTransferOptions made by Qt's copy constructor: a
+    C++ QOpenGLPixelTransferOptions of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QOpenGLPixelTransferOptions(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpenGLPixelTransferOptions:
+    """As '__copy__': C++ copies a QOpenGLPixelTransferOptions whole."""
+    return QOpenGLPixelTransferOptions(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

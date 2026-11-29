@@ -19,6 +19,24 @@
     ],
     "ritual_ZN20QRemoteObjectPackets16DataStreamPacket5resetEv": [
       "nothing", "address"
+    ],
+    "ritual_get_20QRemoteObjectPackets16DataStreamPacket5array": [
+      "address", "address"
+    ],
+    "ritual_set_20QRemoteObjectPackets16DataStreamPacket5array": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QRemoteObjectPackets16DataStreamPacket11baseAddress": [
+      "int", "address"
+    ],
+    "ritual_set_20QRemoteObjectPackets16DataStreamPacket11baseAddress": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QRemoteObjectPackets16DataStreamPacket4size": [
+      "int", "address"
+    ],
+    "ritual_set_20QRemoteObjectPackets16DataStreamPacket4size": [
+      "nothing", "address", "int"
     ]
   }
 }

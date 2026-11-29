@@ -23,3 +23,21 @@ void ritual_ZN34QAudioDevicePrivateAllMembersEqualD1Ev(
     QAudioDevicePrivateAllMembersEqual *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QAudioDevicePrivateAllMembersEqual::QAudioDevicePrivateAllMembersEqual()
+extern "C" Q_DECL_EXPORT
+QAudioDevicePrivateAllMembersEqual *ritual_ZN34QAudioDevicePrivateAllMembersEqualC1Ev() {
+  return new QAudioDevicePrivateAllMembersEqual();
+}
+
+//  QAudioDevicePrivateAllMembersEqual::QAudioDevicePrivateAllMembersEqual(co
+//      nst QAudioDevicePrivateAllMembersEqual &other)
+extern "C" Q_DECL_EXPORT
+QAudioDevicePrivateAllMembersEqual *ritual_ZN34QAudioDevicePrivateAllMembersEqualC1ERKS_(
+    const QAudioDevicePrivateAllMembersEqual *other) {
+  return new QAudioDevicePrivateAllMembersEqual(*other);
+}

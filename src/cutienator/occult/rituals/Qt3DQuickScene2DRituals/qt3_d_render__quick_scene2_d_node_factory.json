@@ -18,6 +18,10 @@
     ],
     "ritual_ZN10Qt3DRender23QuickScene2DNodeFactoryD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender23QuickScene2DNodeFactoryC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender23QuickScene2DNodeFactoryC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

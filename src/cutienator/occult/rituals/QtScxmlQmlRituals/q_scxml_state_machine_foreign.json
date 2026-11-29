@@ -14,6 +14,8 @@
     "ritual_ZN25QScxmlStateMachineForeign21qt_qmlMarker_extendedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN25QScxmlStateMachineForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN25QScxmlStateMachineForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN25QScxmlStateMachineForeignC1Ev": ["address"],
+    "ritual_ZN25QScxmlStateMachineForeignC1ERKS_": ["address", "address"]
   }
 }

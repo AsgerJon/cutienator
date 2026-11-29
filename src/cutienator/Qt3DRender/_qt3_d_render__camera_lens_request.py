@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 
 class CameraLensRequest(CuteMixin, metaclass=MetaCute):
@@ -32,9 +38,10 @@ class CameraLensRequest(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DRender::CameraLensRequest that has a ritual and
-  that Python can call so far, 1 name in all: '__bool__'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  that Python can call so far, 1 name in all: '__bool__'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DRender::CameraLensRequest that Python can read are attributes, 3 in
+  all: 'requestId', 'cameraId', 'entityId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,6 +86,14 @@ class CameraLensRequest(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::CameraLensRequest, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  requestId = Field()
+  cameraId = Field()
+  entityId = Field()
 
   #  Virtual Variables
 
@@ -86,9 +101,105 @@ class CameraLensRequest(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @requestId.GET
+  def _getRequestId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::CameraLensRequest::requestId' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DRender::CameraLensRequest. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DRender::CameraLensRequest::requestId
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender17CameraLensRequest9requestId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @cameraId.GET
+  def _getCameraId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::CameraLensRequest::cameraId' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DRender::CameraLensRequest. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DRender::CameraLensRequest::cameraId
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender17CameraLensRequest8cameraId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @entityId.GET
+  def _getEntityId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::CameraLensRequest::entityId' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DRender::CameraLensRequest. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DRender::CameraLensRequest::entityId
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender17CameraLensRequest8entityId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @requestId.SET
+  def _setRequestId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::CameraLensRequest::requestId'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('requestId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DRender::CameraLensRequest::requestId
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender17CameraLensRequest9requestId',
+        self._valueOf(value),
+    )
+
+  @cameraId.SET
+  def _setCameraId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::CameraLensRequest::cameraId'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('cameraId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DRender::CameraLensRequest::cameraId
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender17CameraLensRequest8cameraId',
+        self._valueOf(value),
+    )
+
+  @entityId.SET
+  def _setEntityId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::CameraLensRequest::entityId'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('entityId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DRender::CameraLensRequest::entityId
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender17CameraLensRequest8entityId',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,6 +208,18 @@ class CameraLensRequest(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> CameraLensRequest:
+    """
+    Gives a new Qt3DRender::CameraLensRequest made by Qt's copy constructor:
+    a C++ Qt3DRender::CameraLensRequest of its own, which Python owns,
+    holding what this one holds.
+    """
+    return CameraLensRequest(self)
+
+  def __deepcopy__(self, memo: dict) -> CameraLensRequest:
+    """As '__copy__': C++ copies a Qt3DRender::CameraLensRequest whole."""
+    return CameraLensRequest(self)
 
   def __bool__(self) -> bool:
     """
@@ -113,6 +236,45 @@ class CameraLensRequest(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::CameraLensRequest::CameraLensRequest()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-cameralensrequest.html
+    """
+    #  Qt3DRender::CameraLensRequest::CameraLensRequest()
+    self._noteCreation(CameraLensRequest, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender17CameraLensRequestC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: CameraLensRequest) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::CameraLensRequest::CameraLensRequest(const
+    Qt3DRender::CameraLensRequest &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-cameralensrequest.html
+
+    Parameters
+    ----------
+
+    other : CameraLensRequest
+      Passed on as a value: Qt reads the C++ Qt3DRender::CameraLensRequest,
+      which stays Python's own.
+    """
+    #  Qt3DRender::CameraLensRequest::CameraLensRequest(const
+    #      Qt3DRender::CameraLensRequest &other)
+    self._noteCreation(CameraLensRequest, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender17CameraLensRequestC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

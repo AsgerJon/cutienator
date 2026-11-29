@@ -35,6 +35,30 @@
     ],
     "ritual_own_ZN10Qt3DRender6Render17FrustumCullingJob10isRequiredEv": [
       "bool", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render17FrustumCullingJob16m_viewProjection": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render17FrustumCullingJob16m_viewProjection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render17FrustumCullingJob6m_root": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render17FrustumCullingJob6m_root": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render17FrustumCullingJob9m_manager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render17FrustumCullingJob9m_manager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render17FrustumCullingJob8m_active": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render17FrustumCullingJob8m_active": [
+      "nothing", "address", "bool"
     ]
   }
 }

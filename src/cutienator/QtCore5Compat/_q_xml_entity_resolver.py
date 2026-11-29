@@ -36,8 +36,9 @@ class QXmlEntityResolver(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 3 functions Qt declares: 1 takes or gives a type that cannot be
-  passed yet.
+  2 of the 4 functions Qt declares: 1 takes or gives a type that cannot be
+  passed yet; 1 the class is abstract, so C++ cannot make one, and the C++
+  class of ours does not fill in every function it leaves open.
 
   What to expect
   --------------
@@ -51,8 +52,8 @@ class QXmlEntityResolver(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QXmlEntityResolver.
   - Each name of Qt's QXmlEntityResolver that has no cute function yet,
-    'resolveEntity', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    '__init__', 'resolveEntity', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -141,6 +142,19 @@ class QXmlEntityResolver(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QXmlEntityResolver::QXmlEntityResolver()': the class is abstract,
+    so C++ cannot make one, and the C++ class of ours does not fill in every
+    function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QXmlEntityResolver.__init__' has no cute function yet. Qt's "
+        "'QXmlEntityResolver::QXmlEntityResolver()': the class is abstract, "
+        "so C++ cannot make one, and the C++ class of ours does not fill in "
+        "every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

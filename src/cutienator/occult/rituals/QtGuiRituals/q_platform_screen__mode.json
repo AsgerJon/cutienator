@@ -5,6 +5,25 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN15QPlatformScreen4ModeD1Ev": ["nothing", "address"]
+    "ritual_ZN15QPlatformScreen4ModeD1Ev": ["nothing", "address"],
+    "ritual_ZN15QPlatformScreen4ModeC1Ev": ["address"],
+    "ritual_ZN15QPlatformScreen4ModeC1ERKS0_": ["address", "address"],
+    "ritual_get_15QPlatformScreen4Mode4size": ["address", "address"],
+    "ritual_set_15QPlatformScreen4Mode4size": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QPlatformScreen4Mode11refreshRate": ["double", "address"],
+    "ritual_set_15QPlatformScreen4Mode11refreshRate": [
+      "nothing", "address", "double"
+    ],
+    "ritual_list_make_QPlatformScreen__Mode": ["address"],
+    "ritual_list_add_QPlatformScreen__Mode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QPlatformScreen__Mode": ["long long", "address"],
+    "ritual_list_at_QPlatformScreen__Mode": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QPlatformScreen__Mode": ["nothing", "address"]
   }
 }

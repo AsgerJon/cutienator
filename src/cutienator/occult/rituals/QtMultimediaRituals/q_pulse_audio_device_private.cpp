@@ -18,3 +18,19 @@ void ritual_ZN24QPulseAudioDevicePrivateD1Ev(
 }
 
 #endif  // QT_CONFIG(pulseaudio)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(pulseaudio)
+
+//  QPulseAudioDevicePrivate::QPulseAudioDevicePrivate(const
+//      QPulseAudioDevicePrivate &other)
+extern "C" Q_DECL_EXPORT
+QPulseAudioDevicePrivate *ritual_ZN24QPulseAudioDevicePrivateC1ERKS_(
+    const QPulseAudioDevicePrivate *other) {
+  return new QPulseAudioDevicePrivate(*other);
+}
+
+#endif  // QT_CONFIG(pulseaudio)

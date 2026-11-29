@@ -9,7 +9,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from . import QHash
 
 
 class PropertyCache(CuteMixin, metaclass=MetaCute):
@@ -21,9 +27,10 @@ class PropertyCache(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRangeModelDetails::PropertyCache that has a ritual
-  and that Python can call so far, 1 name in all: 'invalidateCaches'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  and that Python can call so far, 1 name in all: 'invalidateCaches'. It can
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QRangeModelDetails::PropertyCache that Python can read are attributes, 1 in
+  all: 'properties'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,6 +68,12 @@ class PropertyCache(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRangeModelDetails::PropertyCache, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  properties = Field()
 
   #  Virtual Variables
 
@@ -68,9 +81,45 @@ class PropertyCache(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @properties.GET
+  def _getProperties(self) -> QHash[int, QMetaProperty]:
+    """
+    Reads Qt's data member 'QHash<int, QMetaProperty>
+    QRangeModelDetails::PropertyCache::properties' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QRangeModelDetails::PropertyCache. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QHash<int, QMetaProperty>
+    #      QRangeModelDetails::PropertyCache::properties
+    address = self.uglySide.call(
+        'ritual_get_18QRangeModelDetails13PropertyCache10properties',
+    )
+    from . import QMetaProperty
+    return QHash[int, QMetaProperty]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @properties.SET
+  def _setProperties(self, value: QHash[int, QMetaProperty]) -> None:
+    """
+    Writes Qt's data member 'QHash<int, QMetaProperty>
+    QRangeModelDetails::PropertyCache::properties'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QMetaProperty
+    if isinstance(value, (list, tuple)):
+      value = QHash[int, QMetaProperty](value)
+    if not isinstance(value, QHash[int, QMetaProperty]):
+      raise TypeException('properties', value, QHash[int, QMetaProperty])
+    #  writes the data member QHash<int, QMetaProperty>
+    #      QRangeModelDetails::PropertyCache::properties
+    self.uglySide.call(
+        'ritual_set_18QRangeModelDetails13PropertyCache10properties',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -83,6 +132,21 @@ class PropertyCache(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRangeModelDetails::PropertyCache::PropertyCache()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrangemodeldetails-propertycache.html
+    """
+    #  QRangeModelDetails::PropertyCache::PropertyCache()
+    self._noteCreation(PropertyCache, lambda: Rituals.call(
+        'ritual_ZN18QRangeModelDetails13PropertyCacheC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

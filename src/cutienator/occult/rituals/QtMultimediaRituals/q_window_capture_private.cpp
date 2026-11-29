@@ -30,3 +30,30 @@ void ritual_ZN21QWindowCapturePrivate19setIgnoreDropShadowEb(
     bool a0) {
   self->setIgnoreDropShadow(a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWindowCapturePrivate::QWindowCapturePrivate()
+extern "C" Q_DECL_EXPORT
+QWindowCapturePrivate *ritual_ZN21QWindowCapturePrivateC1Ev() {
+  return new QWindowCapturePrivate();
+}
+
+//  reads the data member QMediaCaptureSession *
+//      QWindowCapturePrivate::captureSession
+extern "C" Q_DECL_EXPORT
+QMediaCaptureSession *ritual_get_21QWindowCapturePrivate14captureSession(
+    QWindowCapturePrivate *self) {
+  return self->captureSession;
+}
+
+//  writes the data member QMediaCaptureSession *
+//      QWindowCapturePrivate::captureSession
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QWindowCapturePrivate14captureSession(
+    QWindowCapturePrivate *self,
+    QMediaCaptureSession *value) {
+  self->captureSession = value;
+}

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QV4, QQmlJS
@@ -51,7 +53,9 @@ class ScanFunctions(QQmlJS.AST.Visitor):
   'leaveEnvironment', 'enterQmlFunction', 'checkDirectivePrologue',
   'checkName', 'visit', 'endVisit', 'throwRecursionDepthError'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QV4::Compiler::ScanFunctions that Python
+  can read are attributes, 4 in all: '_sourceCode', '_context',
+  '_allowFuncDecls', 'defaultProgramType'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,11 +75,13 @@ class ScanFunctions(QQmlJS.AST.Visitor):
   - Qt's 'QV4::Compiler::ScanFunctions::~ScanFunctions()': the destructor:
     Python removes its C++ QV4::Compiler::ScanFunctions by it, and has no
     other use for it.
+  - Qt's 'reads the data member Codegen * QV4::Compiler::ScanFunctions::_cg':
+    gives 'QV4::Compiler::Codegen', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  3 of the 53 functions Qt declares: 2 leans on 'QV4; 1 Qt's library has no
+  4 of the 54 functions Qt declares: 3 leans on 'QV4; 1 Qt's library has no
   name for it, and its code in Qt's source does not compile apart from its
   file.
 
@@ -119,6 +125,15 @@ class ScanFunctions(QQmlJS.AST.Visitor):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Compiler::ScanFunctions, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  _sourceCode = Field()
+  _context = Field()
+  _allowFuncDecls = Field()
+  defaultProgramType = Field()
 
   #  Virtual Variables
 
@@ -126,9 +141,105 @@ class ScanFunctions(QQmlJS.AST.Visitor):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @_sourceCode.GET
+  def _getSourceCode(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QV4::Compiler::ScanFunctions::_sourceCode'.
+    """
+    #  reads the data member const QString
+    #      QV4::Compiler::ScanFunctions::_sourceCode
+    return self.uglySide.call(
+        'ritual_get_3QV48Compiler13ScanFunctions11_sourceCode',
+    )
+
+  @_context.GET
+  def _getContext(self) -> Optional[QV4.Compiler.Context]:
+    """
+    Reads Qt's data member 'QV4::Compiler::Context *
+    QV4::Compiler::ScanFunctions::_context'.
+    """
+    #  reads the data member Context * QV4::Compiler::ScanFunctions::_context
+    address = self.uglySide.call(
+        'ritual_get_3QV48Compiler13ScanFunctions8_context',
+    )
+    return QV4.Compiler.Context._cuteAt(address)
+
+  @_allowFuncDecls.GET
+  def _getAllowFuncDecls(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QV4::Compiler::ScanFunctions::_allowFuncDecls'.
+    """
+    #  reads the data member bool
+    #      QV4::Compiler::ScanFunctions::_allowFuncDecls
+    return self.uglySide.call(
+        'ritual_get_3QV48Compiler13ScanFunctions15_allowFuncDecls',
+    )
+
+  @defaultProgramType.GET
+  def _getDefaultProgramType(self) -> QV4.Compiler.ContextType:
+    """
+    Reads Qt's data member 'QV4::Compiler::ContextType
+    QV4::Compiler::ScanFunctions::defaultProgramType'.
+    """
+    #  reads the data member ContextType
+    #      QV4::Compiler::ScanFunctions::defaultProgramType
+    return QV4.Compiler.ContextType(self.uglySide.call(
+        'ritual_get_3QV48Compiler13ScanFunctions18defaultProgramType',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_context.SET
+  def _setContext(self, value: QV4.Compiler.Context) -> None:
+    """
+    Writes Qt's data member 'QV4::Compiler::Context *
+    QV4::Compiler::ScanFunctions::_context'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Compiler.Context, NoneType)):
+      raise TypeException('_context', value, QV4.Compiler.Context, NoneType)
+    #  writes the data member Context *
+    #      QV4::Compiler::ScanFunctions::_context
+    self.uglySide.call(
+        'ritual_set_3QV48Compiler13ScanFunctions8_context',
+        self._addressOf(value),
+    )
+
+  @_allowFuncDecls.SET
+  def _setAllowFuncDecls(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QV4::Compiler::ScanFunctions::_allowFuncDecls'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('_allowFuncDecls', value, bool)
+    #  writes the data member bool
+    #      QV4::Compiler::ScanFunctions::_allowFuncDecls
+    self.uglySide.call(
+        'ritual_set_3QV48Compiler13ScanFunctions15_allowFuncDecls', value,
+    )
+
+  @defaultProgramType.SET
+  def _setDefaultProgramType(self, value: QV4.Compiler.ContextType) -> None:
+    """
+    Writes Qt's data member 'QV4::Compiler::ContextType
+    QV4::Compiler::ScanFunctions::defaultProgramType'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Compiler.ContextType):
+      raise TypeException(
+          'defaultProgramType', value, QV4.Compiler.ContextType)
+    #  writes the data member ContextType
+    #      QV4::Compiler::ScanFunctions::defaultProgramType
+    self.uglySide.call(
+        'ritual_set_3QV48Compiler13ScanFunctions18defaultProgramType',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -145,17 +256,27 @@ class ScanFunctions(QQmlJS.AST.Visitor):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QV4::Compiler::ScanFunctions::ScanFunctions(Codegen *cg, const
-    QString &sourceCode, ContextType defaultProgramType)': leans on
-    'QV4::Compiler::ScanFunctions::visit(QQmlJS::AST::ExportDeclaration*)',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
+    - Qt's 'QV4::Compiler::ScanFunctions::ScanFunctions(Codegen *cg, const
+      QString &sourceCode, ContextType defaultProgramType)': leans on
+      'QV4::Compiler::ScanFunctions::visit(QQmlJS::AST::ExportDeclaration*)',
+      which Qt's source does not mark for use from outside Qt and has no code
+      for that could be taken.
+    - Qt's 'QV4::Compiler::ScanFunctions::ScanFunctions(const
+      QV4::Compiler::ScanFunctions &other)': leans on
+      'QV4::Compiler::ScanFunctions::visit(QQmlJS::AST::ExportDeclaration*)',
+      which Qt's source does not mark for use from outside Qt and has no code
+      for that could be taken.
     """
     raise NotImplementedError(
         "'QV4.Compiler.ScanFunctions.__init__' has no cute function yet. "
         "Qt's 'QV4::Compiler::ScanFunctions::ScanFunctions(Codegen *cg, "
         "const QString &sourceCode, ContextType defaultProgramType)': leans "
         "on "
+        "'QV4::Compiler::ScanFunctions::visit(QQmlJS::AST::ExportDeclaration"
+        "*)', which Qt's source does not mark for use from outside Qt and "
+        "has no code for that could be taken. Qt's "
+        "'QV4::Compiler::ScanFunctions::ScanFunctions(const "
+        "QV4::Compiler::ScanFunctions &other)': leans on "
         "'QV4::Compiler::ScanFunctions::visit(QQmlJS::AST::ExportDeclaration"
         "*)', which Qt's source does not mark for use from outside Qt and "
         "has no code for that could be taken.")

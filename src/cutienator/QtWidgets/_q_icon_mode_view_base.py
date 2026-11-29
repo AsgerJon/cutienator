@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -72,7 +75,10 @@ class QIconModeViewBase(QCommonListViewBase):
   'filterDropEvent', 'filterStartDrag', 'initBspTree', 'initDynamicLayout',
   'doDynamicLayout', 'itemsRect', 'draggedItemsRect', 'snapToGrid',
   'updateContentsSize', 'draggedItemsDelta', 'moveItem'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QIconModeViewBase that Python can read are attributes, 5 in all: 'tree',
+  'items', 'moved', 'draggedItems', 'draggedItemsPos'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,11 +88,14 @@ class QIconModeViewBase(QCommonListViewBase):
     no cute class yet.
   - Qt's 'QIconModeViewBase::~QIconModeViewBase()': the destructor: Python
     removes its C++ QIconModeViewBase by it, and has no other use for it.
+  - Qt's 'reads the data member QList<QModelIndex> *
+    QIconModeViewBase::interSectingVector': gives 'QList<QModelIndex>', which
+    has no cute class yet.
 
   What has no ritual
   ------------------
 
-  1 of the 28 functions Qt declares: 1 not a gap.
+  1 of the 29 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -127,12 +136,92 @@ class QIconModeViewBase(QCommonListViewBase):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QIconModeViewBase, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  tree = Field()
+  items = Field()
+  moved = Field()
+  draggedItems = Field()
+  draggedItemsPos = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @tree.GET
+  def _getTree(self) -> QBspTree:
+    """
+    Reads Qt's data member 'QBspTree QIconModeViewBase::tree' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QIconModeViewBase. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QBspTree QIconModeViewBase::tree
+    address = self.uglySide.call('ritual_get_17QIconModeViewBase4tree')
+    from . import QBspTree
+    return QBspTree._cuteInside(address, self)
+
+  @items.GET
+  def _getItems(self) -> QList[QListViewItem]:
+    """
+    Reads Qt's data member 'QList<QListViewItem> QIconModeViewBase::items' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QIconModeViewBase. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QListViewItem> QIconModeViewBase::items
+    address = self.uglySide.call('ritual_get_17QIconModeViewBase5items')
+    from . import QListViewItem
+    return QList[QListViewItem]._cuteInside(address, self)
+
+  @moved.GET
+  def _getMoved(self) -> QBitArray:
+    """
+    Reads Qt's data member 'QBitArray QIconModeViewBase::moved' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QIconModeViewBase. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QBitArray QIconModeViewBase::moved
+    address = self.uglySide.call('ritual_get_17QIconModeViewBase5moved')
+    from ..QtCore import QBitArray
+    return QBitArray._cuteInside(address, self)
+
+  @draggedItems.GET
+  def _getDraggedItems(self) -> QList[QModelIndex]:
+    """
+    Reads Qt's data member 'QList<QModelIndex>
+    QIconModeViewBase::draggedItems' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QIconModeViewBase. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QModelIndex>
+    #      QIconModeViewBase::draggedItems
+    address = self.uglySide.call(
+        'ritual_get_17QIconModeViewBase12draggedItems',
+    )
+    from ..QtCore import QModelIndex
+    return QList[QModelIndex]._cuteInside(address, self)
+
+  @draggedItemsPos.GET
+  def _getDraggedItemsPos(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QIconModeViewBase::draggedItemsPos' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QIconModeViewBase. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPoint QIconModeViewBase::draggedItemsPos
+    address = self.uglySide.call(
+        'ritual_get_17QIconModeViewBase15draggedItemsPos',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
 
   @overload(QListViewItem)
   def itemIndex(self, item: QListViewItem) -> int:
@@ -324,6 +413,83 @@ class QIconModeViewBase(QCommonListViewBase):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @tree.SET
+  def _setTree(self, value: QBspTree) -> None:
+    """
+    Writes Qt's data member 'QBspTree QIconModeViewBase::tree'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QBspTree
+    if not isinstance(value, QBspTree):
+      raise TypeException('tree', value, QBspTree)
+    #  writes the data member QBspTree QIconModeViewBase::tree
+    self.uglySide.call(
+        'ritual_set_17QIconModeViewBase4tree', self._valueOf(value),
+    )
+
+  @items.SET
+  def _setItems(self, value: QList[QListViewItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QListViewItem> QIconModeViewBase::items'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QListViewItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QListViewItem](value)
+    if not isinstance(value, QList[QListViewItem]):
+      raise TypeException('items', value, QList[QListViewItem])
+    #  writes the data member QList<QListViewItem> QIconModeViewBase::items
+    self.uglySide.call(
+        'ritual_set_17QIconModeViewBase5items', self._valueOf(value),
+    )
+
+  @moved.SET
+  def _setMoved(self, value: QBitArray) -> None:
+    """
+    Writes Qt's data member 'QBitArray QIconModeViewBase::moved'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QBitArray
+    if not isinstance(value, QBitArray):
+      raise TypeException('moved', value, QBitArray)
+    #  writes the data member QBitArray QIconModeViewBase::moved
+    self.uglySide.call(
+        'ritual_set_17QIconModeViewBase5moved', self._valueOf(value),
+    )
+
+  @draggedItems.SET
+  def _setDraggedItems(self, value: QList[QModelIndex]) -> None:
+    """
+    Writes Qt's data member 'QList<QModelIndex>
+    QIconModeViewBase::draggedItems'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QModelIndex
+    if isinstance(value, (list, tuple)):
+      value = QList[QModelIndex](value)
+    if not isinstance(value, QList[QModelIndex]):
+      raise TypeException('draggedItems', value, QList[QModelIndex])
+    #  writes the data member QList<QModelIndex>
+    #      QIconModeViewBase::draggedItems
+    self.uglySide.call(
+        'ritual_set_17QIconModeViewBase12draggedItems', self._valueOf(value),
+    )
+
+  @draggedItemsPos.SET
+  def _setDraggedItemsPos(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QIconModeViewBase::draggedItemsPos'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('draggedItemsPos', value, QPoint)
+    #  writes the data member QPoint QIconModeViewBase::draggedItemsPos
+    self.uglySide.call(
+        'ritual_set_17QIconModeViewBase15draggedItemsPos',
+        self._valueOf(value),
+    )
+
   @overload(int)
   def setRowCount(self, rowCount: int) -> None:
     """
@@ -386,6 +552,18 @@ class QIconModeViewBase(QCommonListViewBase):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QIconModeViewBase:
+    """
+    Gives a new QIconModeViewBase made by Qt's copy constructor: a C++
+    QIconModeViewBase of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QIconModeViewBase(self)
+
+  def __deepcopy__(self, memo: dict) -> QIconModeViewBase:
+    """As '__copy__': C++ copies a QIconModeViewBase whole."""
+    return QIconModeViewBase(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -423,6 +601,28 @@ class QIconModeViewBase(QCommonListViewBase):
     self._noteCreation(QIconModeViewBase, lambda: Rituals.call(
         'ritual_ZN17QIconModeViewBaseC1EP9QListViewP16QListViewPrivate',
         self._addressOf(q), self._addressOf(d),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QIconModeViewBase) -> None:
+    """
+    Notes what was given, for Qt's
+    'QIconModeViewBase::QIconModeViewBase(const QIconModeViewBase &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qiconmodeviewbase.html#QIconModeViewBase
+
+    Parameters
+    ----------
+
+    other : QIconModeViewBase
+      Passed on as a value: Qt reads the C++ QIconModeViewBase, which stays
+      Python's own.
+    """
+    #  QIconModeViewBase::QIconModeViewBase(const QIconModeViewBase &other)
+    self._noteCreation(QIconModeViewBase, lambda: Rituals.call(
+        'ritual_ZN17QIconModeViewBaseC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -93,6 +93,8 @@
     ],
     "ritual_own_ZNK16QStringListModel20supportedDropActionsEv": [
       "int", "address"
-    ]
+    ],
+    "ritual_get_16QStringListModel3lst": ["address", "address"],
+    "ritual_set_16QStringListModel3lst": ["nothing", "address", "address"]
   }
 }

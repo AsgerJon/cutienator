@@ -13,3 +13,51 @@ void ritual_ZN3QV44Moth5Instr21instr_LoadScopedLocalD1Ev(
     QV4::Moth::Instr::instr_LoadScopedLocal *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Moth::Instr::instr_LoadScopedLocal::instr_LoadScopedLocal()
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_LoadScopedLocal *ritual_ZN3QV44Moth5Instr21instr_LoadScopedLocalC1Ev() {
+  return new QV4::Moth::Instr::instr_LoadScopedLocal();
+}
+
+//  QV4::Moth::Instr::instr_LoadScopedLocal::instr_LoadScopedLocal(const
+//      QV4::Moth::Instr::instr_LoadScopedLocal &other)
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_LoadScopedLocal *ritual_ZN3QV44Moth5Instr21instr_LoadScopedLocalC1ERKS2_(
+    const QV4::Moth::Instr::instr_LoadScopedLocal *other) {
+  return new QV4::Moth::Instr::instr_LoadScopedLocal(*other);
+}
+
+//  reads the data member int QV4::Moth::Instr::instr_LoadScopedLocal::scope
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth5Instr21instr_LoadScopedLocal5scope(
+    QV4::Moth::Instr::instr_LoadScopedLocal *self) {
+  return self->scope;
+}
+
+//  writes the data member int QV4::Moth::Instr::instr_LoadScopedLocal::scope
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth5Instr21instr_LoadScopedLocal5scope(
+    QV4::Moth::Instr::instr_LoadScopedLocal *self,
+    int value) {
+  self->scope = value;
+}
+
+//  reads the data member int QV4::Moth::Instr::instr_LoadScopedLocal::index
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth5Instr21instr_LoadScopedLocal5index(
+    QV4::Moth::Instr::instr_LoadScopedLocal *self) {
+  return self->index;
+}
+
+//  writes the data member int QV4::Moth::Instr::instr_LoadScopedLocal::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth5Instr21instr_LoadScopedLocal5index(
+    QV4::Moth::Instr::instr_LoadScopedLocal *self,
+    int value) {
+  self->index = value;
+}

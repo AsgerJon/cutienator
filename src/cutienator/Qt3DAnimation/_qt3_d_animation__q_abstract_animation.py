@@ -14,7 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -477,3 +477,17 @@ class QAbstractAnimation(QObject):
         'ritual_ZN13Qt3DAnimation18QAbstractAnimation6d_funcEv',
     )
     return Qt3DAnimation.QAbstractAnimationPrivate._cuteAt(address)
+
+
+#  Qt's 'QList<Qt3DAnimation::QAbstractAnimation *>': the list of
+#  Qt3DAnimation::QAbstractAnimation, which 'QList[QAbstractAnimation]'
+#  gives. It is made here, so that there is one as soon as there can be a
+#  Qt3DAnimation::QAbstractAnimation.
+QList.createKind(
+    QAbstractAnimation, 'address',
+    make='ritual_list_make_Qt3DAnimation__QAbstractAnimation_ptr',
+    add='ritual_list_add_Qt3DAnimation__QAbstractAnimation_ptr',
+    size='ritual_list_size_Qt3DAnimation__QAbstractAnimation_ptr',
+    at='ritual_list_at_Qt3DAnimation__QAbstractAnimation_ptr',
+    drop='ritual_list_drop_Qt3DAnimation__QAbstractAnimation_ptr',
+)

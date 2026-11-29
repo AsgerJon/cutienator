@@ -73,6 +73,9 @@ class QGraphicsVideoItem(QGraphicsObject):
     'QGraphicsVideoItemPrivate', which has no cute class yet.
   - Qt's 'const QGraphicsVideoItemPrivate *QGraphicsVideoItem::d_func()
     const': gives 'QGraphicsVideoItemPrivate', which has no cute class yet.
+  - Qt's 'reads the data member QGraphicsVideoItemPrivate *
+    QGraphicsVideoItem::d_ptr': gives 'QGraphicsVideoItemPrivate', which has
+    no cute class yet.
 
   What has no ritual
   ------------------

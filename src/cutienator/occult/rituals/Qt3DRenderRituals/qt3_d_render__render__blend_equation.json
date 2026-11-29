@@ -16,6 +16,10 @@
     ],
     "ritual_own_ZN10Qt3DRender6Render13BlendEquation16updatePropertiesEPKNS_12QRenderStateE": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render13BlendEquationC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender6Render13BlendEquationC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

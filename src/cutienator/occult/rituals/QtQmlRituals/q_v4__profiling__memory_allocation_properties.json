@@ -7,6 +7,43 @@
   "sigils": {
     "ritual_ZN3QV49Profiling26MemoryAllocationPropertiesD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV49Profiling26MemoryAllocationPropertiesC1Ev": ["address"],
+    "ritual_ZN3QV49Profiling26MemoryAllocationPropertiesC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV49Profiling26MemoryAllocationProperties9timestamp": [
+      "long long", "address"
+    ],
+    "ritual_set_3QV49Profiling26MemoryAllocationProperties9timestamp": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_3QV49Profiling26MemoryAllocationProperties4size": [
+      "long long", "address"
+    ],
+    "ritual_set_3QV49Profiling26MemoryAllocationProperties4size": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_3QV49Profiling26MemoryAllocationProperties4type": [
+      "int", "address"
+    ],
+    "ritual_set_3QV49Profiling26MemoryAllocationProperties4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QV4__Profiling__MemoryAllocationProperties": [
+      "address"
+    ],
+    "ritual_list_add_QV4__Profiling__MemoryAllocationProperties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QV4__Profiling__MemoryAllocationProperties": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QV4__Profiling__MemoryAllocationProperties": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QV4__Profiling__MemoryAllocationProperties": [
+      "nothing", "address"
     ]
   }
 }

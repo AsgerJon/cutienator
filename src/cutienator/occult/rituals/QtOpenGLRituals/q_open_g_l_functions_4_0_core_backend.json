@@ -6,6 +6,9 @@
   ],
   "sigils": {
     "ritual_ZN32QOpenGLFunctions_4_0_CoreBackend13versionStatusEv": ["int"],
-    "ritual_ZN32QOpenGLFunctions_4_0_CoreBackendD1Ev": ["nothing", "address"]
+    "ritual_ZN32QOpenGLFunctions_4_0_CoreBackendD1Ev": ["nothing", "address"],
+    "ritual_ZN32QOpenGLFunctions_4_0_CoreBackendC1ERKS_": [
+      "address", "address"
+    ]
   }
 }

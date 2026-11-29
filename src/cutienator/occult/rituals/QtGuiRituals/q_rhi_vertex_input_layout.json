@@ -41,6 +41,7 @@
     "ritual_Zls6QDebugRK21QRhiVertexInputLayout": [
       "address", "address", "address"
     ],
-    "ritual_ZN21QRhiVertexInputLayoutD1Ev": ["nothing", "address"]
+    "ritual_ZN21QRhiVertexInputLayoutD1Ev": ["nothing", "address"],
+    "ritual_ZN21QRhiVertexInputLayoutC1ERKS_": ["address", "address"]
   }
 }

@@ -27,6 +27,58 @@
     "ritual_ZN14FileInfoThread15findChangeRangeERK5QListI12FilePropertyERiS5_": [
       "nothing", "address", "address", "address", "address"
     ],
-    "ritual_take_FileInfoThread": ["bool", "address", "chars", "address"]
+    "ritual_take_FileInfoThread": ["bool", "address", "chars", "address"],
+    "ritual_get_14FileInfoThread11scanPending": ["bool", "address"],
+    "ritual_set_14FileInfoThread11scanPending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14FileInfoThread7watcher": ["address", "address"],
+    "ritual_set_14FileInfoThread7watcher": ["nothing", "address", "address"],
+    "ritual_get_14FileInfoThread15currentFileList": ["address", "address"],
+    "ritual_set_14FileInfoThread15currentFileList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14FileInfoThread9sortFlags": ["int", "address"],
+    "ritual_set_14FileInfoThread9sortFlags": ["nothing", "address", "int"],
+    "ritual_get_14FileInfoThread11currentPath": ["text", "address"],
+    "ritual_set_14FileInfoThread11currentPath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_14FileInfoThread8rootPath": ["text", "address"],
+    "ritual_set_14FileInfoThread8rootPath": ["nothing", "address", "text"],
+    "ritual_get_14FileInfoThread11nameFilters": ["address", "address"],
+    "ritual_set_14FileInfoThread11nameFilters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14FileInfoThread10needUpdate": ["bool", "address"],
+    "ritual_set_14FileInfoThread10needUpdate": ["nothing", "address", "bool"],
+    "ritual_get_14FileInfoThread11updateTypes": ["int", "address"],
+    "ritual_set_14FileInfoThread11updateTypes": ["nothing", "address", "int"],
+    "ritual_get_14FileInfoThread9showFiles": ["bool", "address"],
+    "ritual_set_14FileInfoThread9showFiles": ["nothing", "address", "bool"],
+    "ritual_get_14FileInfoThread8showDirs": ["bool", "address"],
+    "ritual_set_14FileInfoThread8showDirs": ["nothing", "address", "bool"],
+    "ritual_get_14FileInfoThread13showDirsFirst": ["bool", "address"],
+    "ritual_set_14FileInfoThread13showDirsFirst": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14FileInfoThread16showDotAndDotDot": ["bool", "address"],
+    "ritual_set_14FileInfoThread16showDotAndDotDot": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14FileInfoThread7showDot": ["bool", "address"],
+    "ritual_set_14FileInfoThread7showDot": ["nothing", "address", "bool"],
+    "ritual_get_14FileInfoThread10showDotDot": ["bool", "address"],
+    "ritual_set_14FileInfoThread10showDotDot": ["nothing", "address", "bool"],
+    "ritual_get_14FileInfoThread10showHidden": ["bool", "address"],
+    "ritual_set_14FileInfoThread10showHidden": ["nothing", "address", "bool"],
+    "ritual_get_14FileInfoThread16showOnlyReadable": ["bool", "address"],
+    "ritual_set_14FileInfoThread16showOnlyReadable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14FileInfoThread13caseSensitive": ["bool", "address"],
+    "ritual_set_14FileInfoThread13caseSensitive": [
+      "nothing", "address", "bool"
+    ]
   }
 }

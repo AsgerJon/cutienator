@@ -14,10 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -38,8 +41,10 @@ class CallData(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QV4::CallData that has a ritual and that Python can
   call so far, 4 names in all: 'argc', 'setArgc', 'argument', 'HeaderSize'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QV4::CallData that Python can read are attributes, 6 in all:
+  'function', 'context', 'accumulator', 'thisObject', 'newTarget', '_argc';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,7 +55,7 @@ class CallData(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 7 functions Qt declares: 2 a template.
+  2 of the 9 functions Qt declares: 2 a template.
 
   What to expect
   --------------
@@ -118,12 +123,94 @@ class CallData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::CallData, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  function = Field()
+  context = Field()
+  accumulator = Field()
+  thisObject = Field()
+  newTarget = Field()
+  _argc = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @function.GET
+  def _getFunction(self) -> QV4.StaticValue:
+    """
+    Reads Qt's data member 'QV4::StaticValue QV4::CallData::function' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QV4::CallData. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member StaticValue QV4::CallData::function
+    address = self.uglySide.call('ritual_get_3QV48CallData8function')
+    return QV4.StaticValue._cuteInside(address, self)
+
+  @context.GET
+  def _getContext(self) -> QV4.StaticValue:
+    """
+    Reads Qt's data member 'QV4::StaticValue QV4::CallData::context' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QV4::CallData. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member StaticValue QV4::CallData::context
+    address = self.uglySide.call('ritual_get_3QV48CallData7context')
+    return QV4.StaticValue._cuteInside(address, self)
+
+  @accumulator.GET
+  def _getAccumulator(self) -> QV4.StaticValue:
+    """
+    Reads Qt's data member 'QV4::StaticValue QV4::CallData::accumulator' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QV4::CallData. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member StaticValue QV4::CallData::accumulator
+    address = self.uglySide.call('ritual_get_3QV48CallData11accumulator')
+    return QV4.StaticValue._cuteInside(address, self)
+
+  @thisObject.GET
+  def _getThisObject(self) -> QV4.StaticValue:
+    """
+    Reads Qt's data member 'QV4::StaticValue QV4::CallData::thisObject' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QV4::CallData. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member StaticValue QV4::CallData::thisObject
+    address = self.uglySide.call('ritual_get_3QV48CallData10thisObject')
+    return QV4.StaticValue._cuteInside(address, self)
+
+  @newTarget.GET
+  def _getNewTarget(self) -> QV4.StaticValue:
+    """
+    Reads Qt's data member 'QV4::StaticValue QV4::CallData::newTarget' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QV4::CallData. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member StaticValue QV4::CallData::newTarget
+    address = self.uglySide.call('ritual_get_3QV48CallData9newTarget')
+    return QV4.StaticValue._cuteInside(address, self)
+
+  @_argc.GET
+  def _getArgc(self) -> QV4.StaticValue:
+    """
+    Reads Qt's data member 'QV4::StaticValue QV4::CallData::_argc' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QV4::CallData. It keeps this object alive while it is held.
+    """
+    #  reads the data member StaticValue QV4::CallData::_argc
+    address = self.uglySide.call('ritual_get_3QV48CallData5_argc')
+    return QV4.StaticValue._cuteInside(address, self)
 
   def argc(self) -> int:
     """
@@ -154,6 +241,84 @@ class CallData(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @function.SET
+  def _setFunction(self, value: QV4.StaticValue) -> None:
+    """
+    Writes Qt's data member 'QV4::StaticValue QV4::CallData::function'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.StaticValue):
+      raise TypeException('function', value, QV4.StaticValue)
+    #  writes the data member StaticValue QV4::CallData::function
+    self.uglySide.call(
+        'ritual_set_3QV48CallData8function', self._valueOf(value),
+    )
+
+  @context.SET
+  def _setContext(self, value: QV4.StaticValue) -> None:
+    """
+    Writes Qt's data member 'QV4::StaticValue QV4::CallData::context'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.StaticValue):
+      raise TypeException('context', value, QV4.StaticValue)
+    #  writes the data member StaticValue QV4::CallData::context
+    self.uglySide.call(
+        'ritual_set_3QV48CallData7context', self._valueOf(value),
+    )
+
+  @accumulator.SET
+  def _setAccumulator(self, value: QV4.StaticValue) -> None:
+    """
+    Writes Qt's data member 'QV4::StaticValue QV4::CallData::accumulator'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.StaticValue):
+      raise TypeException('accumulator', value, QV4.StaticValue)
+    #  writes the data member StaticValue QV4::CallData::accumulator
+    self.uglySide.call(
+        'ritual_set_3QV48CallData11accumulator', self._valueOf(value),
+    )
+
+  @thisObject.SET
+  def _setThisObject(self, value: QV4.StaticValue) -> None:
+    """
+    Writes Qt's data member 'QV4::StaticValue QV4::CallData::thisObject'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.StaticValue):
+      raise TypeException('thisObject', value, QV4.StaticValue)
+    #  writes the data member StaticValue QV4::CallData::thisObject
+    self.uglySide.call(
+        'ritual_set_3QV48CallData10thisObject', self._valueOf(value),
+    )
+
+  @newTarget.SET
+  def _setNewTarget(self, value: QV4.StaticValue) -> None:
+    """
+    Writes Qt's data member 'QV4::StaticValue QV4::CallData::newTarget'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.StaticValue):
+      raise TypeException('newTarget', value, QV4.StaticValue)
+    #  writes the data member StaticValue QV4::CallData::newTarget
+    self.uglySide.call(
+        'ritual_set_3QV48CallData9newTarget', self._valueOf(value),
+    )
+
+  @_argc.SET
+  def _setArgc(self, value: QV4.StaticValue) -> None:
+    """
+    Writes Qt's data member 'QV4::StaticValue QV4::CallData::_argc'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.StaticValue):
+      raise TypeException('_argc', value, QV4.StaticValue)
+    #  writes the data member StaticValue QV4::CallData::_argc
+    self.uglySide.call(
+        'ritual_set_3QV48CallData5_argc', self._valueOf(value),
+    )
+
   @overload(int)
   def setArgc(self, argc: int) -> None:
     """
@@ -178,9 +343,53 @@ class CallData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> CallData:
+    """
+    Gives a new QV4::CallData made by Qt's copy constructor: a C++
+    QV4::CallData of its own, which Python owns, holding what this one holds.
+    """
+    return CallData(self)
+
+  def __deepcopy__(self, memo: dict) -> CallData:
+    """As '__copy__': C++ copies a QV4::CallData whole."""
+    return CallData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::CallData::CallData()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-calldata.html#CallData
+    """
+    #  QV4::CallData::CallData()
+    self._noteCreation(CallData, lambda: Rituals.call(
+        'ritual_ZN3QV48CallDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: CallData) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::CallData::CallData(const
+    QV4::CallData &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-calldata.html#CallData
+
+    Parameters
+    ----------
+
+    other : CallData
+      Passed on as a value: Qt reads the C++ QV4::CallData, which stays
+      Python's own.
+    """
+    #  QV4::CallData::CallData(const QV4::CallData &other)
+    self._noteCreation(CallData, lambda: Rituals.call(
+        'ritual_ZN3QV48CallDataC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

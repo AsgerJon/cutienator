@@ -44,6 +44,28 @@
     "ritual_ZN18QQmlDelegateChoice7changedEv": ["nothing", "address"],
     "ritual_own_ZNK18QQmlDelegateChoice5matchEiiRK8QVariant": [
       "bool", "address", "int", "int", "address"
-    ]
+    ],
+    "ritual_ZN18QQmlDelegateChoiceC1Ev": ["address"],
+    "ritual_get_18QQmlDelegateChoice7m_value": ["address", "address"],
+    "ritual_set_18QQmlDelegateChoice7m_value": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQmlDelegateChoice5m_row": ["int", "address"],
+    "ritual_set_18QQmlDelegateChoice5m_row": ["nothing", "address", "int"],
+    "ritual_get_18QQmlDelegateChoice8m_column": ["int", "address"],
+    "ritual_set_18QQmlDelegateChoice8m_column": ["nothing", "address", "int"],
+    "ritual_get_18QQmlDelegateChoice10m_delegate": ["address", "address"],
+    "ritual_set_18QQmlDelegateChoice10m_delegate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QQmlDelegateChoice_ptr": ["address"],
+    "ritual_list_add_QQmlDelegateChoice_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQmlDelegateChoice_ptr": ["long long", "address"],
+    "ritual_list_at_QQmlDelegateChoice_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQmlDelegateChoice_ptr": ["nothing", "address"]
   }
 }

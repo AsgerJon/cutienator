@@ -37,6 +37,36 @@
     ],
     "ritual_ZN28QQmlApplicationEnginePrivate26updateTranslationDirectoryERK4QUrl": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_28QQmlApplicationEnginePrivate7objects": [
+      "address", "address"
+    ],
+    "ritual_set_28QQmlApplicationEnginePrivate7objects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQmlApplicationEnginePrivate17initialProperties": [
+      "address", "address"
+    ],
+    "ritual_set_28QQmlApplicationEnginePrivate17initialProperties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQmlApplicationEnginePrivate18extraFileSelectors": [
+      "address", "address"
+    ],
+    "ritual_set_28QQmlApplicationEnginePrivate18extraFileSelectors": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQmlApplicationEnginePrivate21translationsDirectory": [
+      "text", "address"
+    ],
+    "ritual_set_28QQmlApplicationEnginePrivate21translationsDirectory": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_28QQmlApplicationEnginePrivate13isInitialized": [
+      "bool", "address"
+    ],
+    "ritual_set_28QQmlApplicationEnginePrivate13isInitialized": [
+      "nothing", "address", "bool"
     ]
   }
 }

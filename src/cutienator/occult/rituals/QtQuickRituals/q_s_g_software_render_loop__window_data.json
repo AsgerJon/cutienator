@@ -7,6 +7,22 @@
   "sigils": {
     "ritual_ZN21QSGSoftwareRenderLoop10WindowDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN21QSGSoftwareRenderLoop10WindowDataC1Ev": ["address"],
+    "ritual_ZN21QSGSoftwareRenderLoop10WindowDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_21QSGSoftwareRenderLoop10WindowData13updatePending": [
+      "bool", "address"
+    ],
+    "ritual_set_21QSGSoftwareRenderLoop10WindowData13updatePending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QSGSoftwareRenderLoop10WindowData8grabOnly": [
+      "bool", "address"
+    ],
+    "ritual_set_21QSGSoftwareRenderLoop10WindowData8grabOnly": [
+      "nothing", "address", "bool"
     ]
   }
 }

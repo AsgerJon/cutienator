@@ -9,8 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -204,9 +207,10 @@ class QQuickWindow(QWindow):
     What exists
     -----------
 
-    No function of Qt's QQuickWindow::GraphicsStateInfo yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QQuickWindow::GraphicsStateInfo yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickWindow::GraphicsStateInfo that Python can read are attributes, 2 in
+    all: 'currentFrameSlot', 'framesInFlight'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -252,6 +256,14 @@ class QQuickWindow(QWindow):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickWindow::GraphicsStateInfo, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    currentFrameSlot = Field()
+    framesInFlight = Field()
 
     #  Virtual Variables
 
@@ -259,9 +271,65 @@ class QQuickWindow(QWindow):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @currentFrameSlot.GET
+    def _getCurrentFrameSlot(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuickWindow::GraphicsStateInfo::currentFrameSlot'.
+      """
+      #  reads the data member int
+      #      QQuickWindow::GraphicsStateInfo::currentFrameSlot
+      return self.uglySide.call(
+          'ritual_get_12QQuickWindow17GraphicsStateInfo16currentFrameSlot',
+      )
+
+    @framesInFlight.GET
+    def _getFramesInFlight(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuickWindow::GraphicsStateInfo::framesInFlight'.
+      """
+      #  reads the data member int
+      #      QQuickWindow::GraphicsStateInfo::framesInFlight
+      return self.uglySide.call(
+          'ritual_get_12QQuickWindow17GraphicsStateInfo14framesInFlight',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @currentFrameSlot.SET
+    def _setCurrentFrameSlot(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuickWindow::GraphicsStateInfo::currentFrameSlot'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('currentFrameSlot', value, int)
+      #  writes the data member int
+      #      QQuickWindow::GraphicsStateInfo::currentFrameSlot
+      self.uglySide.call(
+          'ritual_set_12QQuickWindow17GraphicsStateInfo16currentFrameSlot',
+          value,
+      )
+
+    @framesInFlight.SET
+    def _setFramesInFlight(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuickWindow::GraphicsStateInfo::framesInFlight'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('framesInFlight', value, int)
+      #  writes the data member int
+      #      QQuickWindow::GraphicsStateInfo::framesInFlight
+      self.uglySide.call(
+          'ritual_set_12QQuickWindow17GraphicsStateInfo14framesInFlight',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -271,9 +339,63 @@ class QQuickWindow(QWindow):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> GraphicsStateInfo:
+      """
+      Gives a new QQuickWindow::GraphicsStateInfo made by Qt's copy
+      constructor: a C++ QQuickWindow::GraphicsStateInfo of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuickWindow.GraphicsStateInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> GraphicsStateInfo:
+      """As '__copy__': C++ copies a QQuickWindow::GraphicsStateInfo whole."""
+      return QQuickWindow.GraphicsStateInfo(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickWindow::GraphicsStateInfo::GraphicsStateInfo()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickwindow-graphicsstateinfo.html
+      """
+      #  QQuickWindow::GraphicsStateInfo::GraphicsStateInfo()
+      self._noteCreation(
+          QQuickWindow.GraphicsStateInfo, lambda: Rituals.call(
+              'ritual_ZN12QQuickWindow17GraphicsStateInfoC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickWindow.GraphicsStateInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickWindow::GraphicsStateInfo::GraphicsStateInfo(const
+      QQuickWindow::GraphicsStateInfo &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickwindow-graphicsstateinfo.html
+
+      Parameters
+      ----------
+
+      other : QQuickWindow.GraphicsStateInfo
+        Passed on as a value: Qt reads the C++
+        QQuickWindow::GraphicsStateInfo, which stays Python's own.
+      """
+      #  QQuickWindow::GraphicsStateInfo::GraphicsStateInfo(const
+      #      QQuickWindow::GraphicsStateInfo &other)
+      self._noteCreation(
+          QQuickWindow.GraphicsStateInfo, lambda: Rituals.call(
+              'ritual_ZN12QQuickWindow17GraphicsStateInfoC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

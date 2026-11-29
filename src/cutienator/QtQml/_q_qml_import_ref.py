@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 
 
 class QQmlImportRef(CuteMixin, metaclass=MetaCute):
@@ -32,8 +36,10 @@ class QQmlImportRef(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQmlImportRef yet. It can be made from Python, in 1
-  way; see '__init__'.
+  No function of Qt's QQmlImportRef yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QQmlImportRef that Python
+  can read are attributes, 3 in all: 'modules', 'scriptIndex', 'm_qualifier';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,6 +83,14 @@ class QQmlImportRef(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlImportRef, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  modules = Field()
+  scriptIndex = Field()
+  m_qualifier = Field()
 
   #  Virtual Variables
 
@@ -84,9 +98,79 @@ class QQmlImportRef(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @modules.GET
+  def _getModules(self) -> QList[QQmlTypeModuleVersion]:
+    """
+    Reads Qt's data member 'QList<QQmlTypeModuleVersion>
+    QQmlImportRef::modules' in place: what it gives stands for the member
+    itself, and a change made through it changes this QQmlImportRef. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QList<QQmlTypeModuleVersion>
+    #      QQmlImportRef::modules
+    address = self.uglySide.call('ritual_get_13QQmlImportRef7modules')
+    from . import QQmlTypeModuleVersion
+    return QList[QQmlTypeModuleVersion]._cuteInside(address, self)
+
+  @scriptIndex.GET
+  def _getScriptIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlImportRef::scriptIndex'.
+    """
+    #  reads the data member int QQmlImportRef::scriptIndex
+    return self.uglySide.call('ritual_get_13QQmlImportRef11scriptIndex')
+
+  @m_qualifier.GET
+  def _getM_qualifier(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlImportRef::m_qualifier'.
+    """
+    #  reads the data member QString QQmlImportRef::m_qualifier
+    return self.uglySide.call('ritual_get_13QQmlImportRef11m_qualifier')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @modules.SET
+  def _setModules(self, value: QList[QQmlTypeModuleVersion]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlTypeModuleVersion>
+    QQmlImportRef::modules'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QQmlTypeModuleVersion
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlTypeModuleVersion](value)
+    if not isinstance(value, QList[QQmlTypeModuleVersion]):
+      raise TypeException('modules', value, QList[QQmlTypeModuleVersion])
+    #  writes the data member QList<QQmlTypeModuleVersion>
+    #      QQmlImportRef::modules
+    self.uglySide.call(
+        'ritual_set_13QQmlImportRef7modules', self._valueOf(value),
+    )
+
+  @scriptIndex.SET
+  def _setScriptIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlImportRef::scriptIndex'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('scriptIndex', value, int)
+    #  writes the data member int QQmlImportRef::scriptIndex
+    self.uglySide.call('ritual_set_13QQmlImportRef11scriptIndex', value)
+
+  @m_qualifier.SET
+  def _setM_qualifier(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlImportRef::m_qualifier'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_qualifier', value, str)
+    #  writes the data member QString QQmlImportRef::m_qualifier
+    self.uglySide.call('ritual_set_13QQmlImportRef11m_qualifier', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -95,6 +179,17 @@ class QQmlImportRef(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlImportRef:
+    """
+    Gives a new QQmlImportRef made by Qt's copy constructor: a C++
+    QQmlImportRef of its own, which Python owns, holding what this one holds.
+    """
+    return QQmlImportRef(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlImportRef:
+    """As '__copy__': C++ copies a QQmlImportRef whole."""
+    return QQmlImportRef(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -111,6 +206,26 @@ class QQmlImportRef(CuteMixin, metaclass=MetaCute):
     #  QQmlImportRef::QQmlImportRef()
     self._noteCreation(QQmlImportRef, lambda: Rituals.call(
         'ritual_ZN13QQmlImportRefC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlImportRef) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlImportRef::QQmlImportRef(const
+    QQmlImportRef &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlimportref.html#QQmlImportRef
+
+    Parameters
+    ----------
+
+    other : QQmlImportRef
+      Passed on as a value: Qt reads the C++ QQmlImportRef, which stays
+      Python's own.
+    """
+    #  QQmlImportRef::QQmlImportRef(const QQmlImportRef &other)
+    self._noteCreation(QQmlImportRef, lambda: Rituals.call(
+        'ritual_ZN13QQmlImportRefC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

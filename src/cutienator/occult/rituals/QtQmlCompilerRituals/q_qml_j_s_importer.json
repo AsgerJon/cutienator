@@ -134,6 +134,23 @@
     ],
     "ritual_drop_QQmlJSImporter__QQmlJSImporter_Import": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN14QQmlJSImporterC1ERKS_": ["address", "address"],
+    "ritual_get_14QQmlJSImporter13m_importPaths": ["address", "address"],
+    "ritual_set_14QQmlJSImporter13m_importPaths": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQmlJSImporter16m_globalWarnings": ["address", "address"],
+    "ritual_set_14QQmlJSImporter16m_globalWarnings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQmlJSImporter8m_mapper": ["address", "address"],
+    "ritual_set_14QQmlJSImporter8m_mapper": ["nothing", "address", "address"],
+    "ritual_get_14QQmlJSImporter16m_metaDataMapper": ["address", "address"],
+    "ritual_set_14QQmlJSImporter16m_metaDataMapper": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQmlJSImporter7m_flags": ["int", "address"],
+    "ritual_set_14QQmlJSImporter7m_flags": ["nothing", "address", "int"]
   }
 }

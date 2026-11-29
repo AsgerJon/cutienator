@@ -70,6 +70,8 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
     'QCanvasPathPrivate', which has no cute class yet.
   - Qt's 'const QCanvasPathPrivate *QCanvasPath::d_func() const': gives
     'QCanvasPathPrivate', which has no cute class yet.
+  - Qt's 'reads the data member QCanvasPathPrivate * QCanvasPath::d_ptr':
+    gives 'QCanvasPathPrivate', which has no cute class yet.
 
   What to expect
   --------------
@@ -285,6 +287,17 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QCanvasPath:
+    """
+    Gives a new QCanvasPath made by Qt's copy constructor: a C++ QCanvasPath
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QCanvasPath(self)
+
+  def __deepcopy__(self, memo: dict) -> QCanvasPath:
+    """As '__copy__': C++ copies a QCanvasPath whole."""
+    return QCanvasPath(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QCanvasPath) -> bool:

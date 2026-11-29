@@ -20,3 +20,15 @@ void ritual_ZN29QWindowSystemInterfacePrivate10CloseEventD1Ev(
     QWindowSystemInterfacePrivate::CloseEvent *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWindowSystemInterfacePrivate::CloseEvent::CloseEvent(const
+//      QWindowSystemInterfacePrivate::CloseEvent &other)
+extern "C" Q_DECL_EXPORT
+QWindowSystemInterfacePrivate::CloseEvent *ritual_ZN29QWindowSystemInterfacePrivate10CloseEventC1ERKS0_(
+    const QWindowSystemInterfacePrivate::CloseEvent *other) {
+  return new QWindowSystemInterfacePrivate::CloseEvent(*other);
+}

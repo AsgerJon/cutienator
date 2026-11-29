@@ -15,10 +15,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
+from ..QtQml import QQmlPropertyCache
+from . import QQmlDelegateModel
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -26,11 +30,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QAbstractItemModel, QByteArray, QTypeRevision
   from ..QtCore import QVariant
   from ..QtQml import QQmlGuardImpl
+  from . import QQmlDelegateModelItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QQmlDelegateModelItem = WAIT['QQmlDelegateModelItem']
   QQmlGuardImpl = WAIT['QQmlGuardImpl']
   QTypeRevision = WAIT['QTypeRevision']
   QVariant = WAIT['QVariant']
@@ -49,12 +55,15 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlAdaptorModel that has a ritual and that Python
-  can call so far, 21 names in all: 'model', 'setModel', 'invalidateModel',
+  can call so far, 22 names in all: 'model', 'setModel', 'invalidateModel',
   'isValid', 'count', 'rowCount', 'columnCount', 'rowAt', 'columnAt',
   'indexAt', 'useImportVersion', 'adaptsAim', 'aim', 'value',
-  'hasProxyObject', 'replaceWatchedRoles', 'modelIndex', 'parentModelIndex',
-  'canFetchMore', 'fetchMore', 'objectDestroyedImpl'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'hasProxyObject', 'notify', 'replaceWatchedRoles', 'modelIndex',
+  'parentModelIndex', 'canFetchMore', 'fetchMore', 'objectDestroyedImpl'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlAdaptorModel that Python can read are attributes, 6 in all:
+  'accessors', 'rootIndex', 'list', 'modelStrongReference',
+  'modelItemRevision', 'delegateModelAccess'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,9 +76,6 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
     QQmlRefPointer<QQmlDelegateModelItemMetaType> &metaType, int index)':
     names 'QQmlRefPointer<QQmlDelegateModelItemMetaType>', which has no cute
     class yet.
-  - Qt's 'bool QQmlAdaptorModel::notify(const QList<QQmlDelegateModelItem *>
-    &items, int index, int count, const QList<int> &roles) const': names
-    'QList<int>', which has no cute class yet.
 
   What to expect
   --------------
@@ -83,8 +89,8 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQmlAdaptorModel.
   - Each name of Qt's QQmlAdaptorModel that has no cute function yet,
-    'createItem', 'notify', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'createItem', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The classes Qt writes inside QQmlAdaptorModel, each a class in here as
@@ -99,10 +105,12 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QQmlAdaptorModel::Accessors that has a ritual and
-    that Python can call so far, 9 names in all: 'rowCount', 'columnCount',
-    'cleanup', 'value', 'replaceWatchedRoles', 'parentModelIndex',
+    that Python can call so far, 10 names in all: 'rowCount', 'columnCount',
+    'cleanup', 'value', 'notify', 'replaceWatchedRoles', 'parentModelIndex',
     'modelIndex', 'canFetchMore', 'fetchMore'. It can be made from Python, in
-    1 way; see '__init__'.
+    1 way; see '__init__'. The data members of Qt's
+    QQmlAdaptorModel::Accessors that Python can read are attributes, 1 in
+    all: 'propertyCache'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -114,10 +122,6 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
       QQmlRefPointer<QQmlDelegateModelItemMetaType> &a1, int a2, int a3, int
       a4)': names 'QQmlRefPointer<QQmlDelegateModelItemMetaType>', which has
       no cute class yet.
-    - Qt's 'bool QQmlAdaptorModel::Accessors::notify(const QQmlAdaptorModel
-      &a0, const QList<QQmlDelegateModelItem *> &a1, int a2, int a3, const
-      QList<int> &a4) const': names 'QList<int>', which has no cute class
-      yet.
 
     What to expect
     --------------
@@ -131,8 +135,8 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
       there is as in C++.
     - Python never removes the C++ QQmlAdaptorModel::Accessors.
     - Each name of Qt's QQmlAdaptorModel::Accessors that has no cute function
-      yet, 'createItem', 'notify', holds a function that raises
-      'NotImplementedError', and its docstring says why.
+      yet, 'createItem', holds a function that raises 'NotImplementedError',
+      and its docstring says why.
     """
 
     #  The cute classes this class names and is not built on. Each waits
@@ -141,6 +145,7 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
     if not TYPE_CHECKING:
       QByteArray = WAIT['QByteArray']
       QQmlAdaptorModel = WAIT['QQmlAdaptorModel']
+      QQmlDelegateModelItem = WAIT['QQmlDelegateModelItem']
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -216,12 +221,36 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlAdaptorModel::Accessors, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    propertyCache = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @propertyCache.GET
+    def _getPropertyCache(self) -> QQmlPropertyCache.ConstPtr:
+      """
+      Reads Qt's data member 'QQmlPropertyCache::ConstPtr
+      QQmlAdaptorModel::Accessors::propertyCache' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQmlAdaptorModel::Accessors. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QQmlPropertyCache::ConstPtr
+      #      QQmlAdaptorModel::Accessors::propertyCache
+      address = self._callAs(
+          'QQmlAdaptorModel::Accessors',
+          'ritual_get_16QQmlAdaptorModel9Accessors13propertyCache',
+      )
+      return QQmlPropertyCache.ConstPtr._cuteInside(address, self)
 
     @overload(QQmlAdaptorModel)
     def rowCount(self, parent: QQmlAdaptorModel) -> int:
@@ -308,6 +337,58 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
       )
       from ..QtCore import QVariant
       return QVariant._cuteOwning(address)
+
+    @overload(
+        QQmlAdaptorModel, QList[QQmlDelegateModelItem], int, int, QList[int],
+    )
+    def notify(
+        self,
+        a0: QQmlAdaptorModel,
+        a1: QList[QQmlDelegateModelItem],
+        a2: int,
+        a3: int,
+        a4: QList[int],
+    ) -> bool:
+      """
+      Calls Qt's 'bool QQmlAdaptorModel::Accessors::notify(const
+      QQmlAdaptorModel &a0, const QList<QQmlDelegateModelItem *> &a1, int a2,
+      int a3, const QList<int> &a4) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmladaptormodel-accessors.html#notify
+
+      Parameters
+      ----------
+
+      a0 : QQmlAdaptorModel
+        Passed on as the address of its C++ object, which Qt reads and may
+        change: the change is seen in the object.
+
+      a1 : QList[QQmlDelegateModelItem]
+        Passed on as a list of Qt: Qt reads the C++ list, which stays
+        Python's own. A list or tuple of Python is made into one first, and
+        refused when an element does not fit.
+
+      a2 : int
+        Passed on as it is.
+
+      a3 : int
+        Passed on as it is.
+
+      a4 : QList[int]
+        Passed on as a list of Qt: Qt reads the C++ list, which stays
+        Python's own. A list or tuple of Python is made into one first, and
+        refused when an element does not fit.
+      """
+      #  bool QQmlAdaptorModel::Accessors::notify(const QQmlAdaptorModel &a0,
+      #      const QList<QQmlDelegateModelItem *> &a1, int a2, int a3, const
+      #      QList<int> &a4) const
+      return self._callAs(
+          'QQmlAdaptorModel::Accessors',
+          'ritual_ZNK16QQmlAdaptorModel9Accessors6notifyERKS_RK5QListIP21QQ'
+          'mlDelegateModelItemEiiRKS3_IiE',
+          self._addressOf(a0), self._valueOf(a1), a2, a3, self._valueOf(a4),
+      )
 
     @overload(QQmlAdaptorModel)
     def parentModelIndex(self, a0: QQmlAdaptorModel) -> QVariant:
@@ -404,6 +485,24 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @propertyCache.SET
+    def _setPropertyCache(self, value: QQmlPropertyCache.ConstPtr) -> None:
+      """
+      Writes Qt's data member 'QQmlPropertyCache::ConstPtr
+      QQmlAdaptorModel::Accessors::propertyCache'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QQmlPropertyCache.ConstPtr):
+        raise TypeException(
+            'propertyCache', value, QQmlPropertyCache.ConstPtr)
+      #  writes the data member QQmlPropertyCache::ConstPtr
+      #      QQmlAdaptorModel::Accessors::propertyCache
+      self._callAs(
+          'QQmlAdaptorModel::Accessors',
+          'ritual_set_16QQmlAdaptorModel9Accessors13propertyCache',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -560,21 +659,6 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
           "'QQmlRefPointer<QQmlDelegateModelItemMetaType>', which has no "
           "cute class yet.")
 
-    @staticmethod
-    def notify(*__, **_) -> Never:
-      """
-      Qt's 'bool QQmlAdaptorModel::Accessors::notify(const QQmlAdaptorModel
-      &a0, const QList<QQmlDelegateModelItem *> &a1, int a2, int a3, const
-      QList<int> &a4) const': names 'QList<int>', which has no cute class
-      yet.
-      """
-      raise NotImplementedError(
-          "'QQmlAdaptorModel.Accessors.notify' has no cute function yet. "
-          "Qt's 'bool QQmlAdaptorModel::Accessors::notify(const "
-          "QQmlAdaptorModel &a0, const QList<QQmlDelegateModelItem *> &a1, "
-          "int a2, int a3, const QList<int> &a4) const': names "
-          "'QList<int>', which has no cute class yet.")
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -616,12 +700,103 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlAdaptorModel, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  accessors = Field()
+  rootIndex = Field()
+  list = Field()
+  modelStrongReference = Field()
+  modelItemRevision = Field()
+  delegateModelAccess = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @accessors.GET
+  def _getAccessors(self) -> Optional[Accessors]:
+    """
+    Reads Qt's data member 'QQmlAdaptorModel::Accessors *
+    QQmlAdaptorModel::accessors'.
+    """
+    #  reads the data member Accessors * QQmlAdaptorModel::accessors
+    address = self.uglySide.call('ritual_get_16QQmlAdaptorModel9accessors')
+    return QQmlAdaptorModel.Accessors._cuteAt(address)
+
+  @rootIndex.GET
+  def _getRootIndex(self) -> QPersistentModelIndex:
+    """
+    Reads Qt's data member 'QPersistentModelIndex
+    QQmlAdaptorModel::rootIndex' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlAdaptorModel. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPersistentModelIndex
+    #      QQmlAdaptorModel::rootIndex
+    address = self.uglySide.call('ritual_get_16QQmlAdaptorModel9rootIndex')
+    from ..QtCore import QPersistentModelIndex
+    return QPersistentModelIndex._cuteInside(address, self)
+
+  @list.GET
+  def _getList(self) -> QQmlListAccessor:
+    """
+    Reads Qt's data member 'QQmlListAccessor QQmlAdaptorModel::list' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlAdaptorModel. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QQmlListAccessor QQmlAdaptorModel::list
+    address = self.uglySide.call('ritual_get_16QQmlAdaptorModel4list')
+    from . import QQmlListAccessor
+    return QQmlListAccessor._cuteInside(address, self)
+
+  @modelStrongReference.GET
+  def _getModelStrongReference(self) -> QV4.PersistentValue:
+    """
+    Reads Qt's data member 'QV4::PersistentValue
+    QQmlAdaptorModel::modelStrongReference' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlAdaptorModel. It keeps this object alive while it is held.
+    """
+    #  reads the data member QV4::PersistentValue
+    #      QQmlAdaptorModel::modelStrongReference
+    address = self.uglySide.call(
+        'ritual_get_16QQmlAdaptorModel20modelStrongReference',
+    )
+    return QV4.PersistentValue._cuteInside(address, self)
+
+  @modelItemRevision.GET
+  def _getModelItemRevision(self) -> QTypeRevision:
+    """
+    Reads Qt's data member 'QTypeRevision
+    QQmlAdaptorModel::modelItemRevision' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlAdaptorModel. It keeps this object alive while it is held.
+    """
+    #  reads the data member QTypeRevision
+    #      QQmlAdaptorModel::modelItemRevision
+    address = self.uglySide.call(
+        'ritual_get_16QQmlAdaptorModel17modelItemRevision',
+    )
+    from ..QtCore import QTypeRevision
+    return QTypeRevision._cuteInside(address, self)
+
+  @delegateModelAccess.GET
+  def _getDelegateModelAccess(self) -> QQmlDelegateModel.DelegateModelAccess:
+    """
+    Reads Qt's data member 'QQmlDelegateModel::DelegateModelAccess
+    QQmlAdaptorModel::delegateModelAccess'.
+    """
+    #  reads the data member QQmlDelegateModel::DelegateModelAccess
+    #      QQmlAdaptorModel::delegateModelAccess
+    return QQmlDelegateModel.DelegateModelAccess(self.uglySide.call(
+        'ritual_get_16QQmlAdaptorModel19delegateModelAccess',
+    ))
 
   def model(self) -> QVariant:
     """
@@ -782,6 +957,48 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK16QQmlAdaptorModel14hasProxyObjectEv',
     )
 
+  @overload(QList[QQmlDelegateModelItem], int, int, QList[int])
+  def notify(
+      self,
+      items: QList[QQmlDelegateModelItem],
+      index: int,
+      count: int,
+      roles: QList[int],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QQmlAdaptorModel::notify(const
+    QList<QQmlDelegateModelItem *> &items, int index, int count, const
+    QList<int> &roles) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmladaptormodel.html#notify
+
+    Parameters
+    ----------
+
+    items : QList[QQmlDelegateModelItem]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    index : int
+      Passed on as it is.
+
+    count : int
+      Passed on as it is.
+
+    roles : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  bool QQmlAdaptorModel::notify(const QList<QQmlDelegateModelItem *>
+    #      &items, int index, int count, const QList<int> &roles) const
+    return self.uglySide.call(
+        'ritual_ZNK16QQmlAdaptorModel6notifyERK5QListIP21QQmlDelegateModelI'
+        'temEiiRKS0_IiE',
+        self._valueOf(items), index, count, self._valueOf(roles),
+    )
+
   @overload(int)
   def modelIndex(self, index: int) -> QVariant:
     """
@@ -840,6 +1057,104 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @accessors.SET
+  def _setAccessors(self, value: Accessors) -> None:
+    """
+    Writes Qt's data member 'QQmlAdaptorModel::Accessors *
+    QQmlAdaptorModel::accessors'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlAdaptorModel.Accessors, NoneType)):
+      raise TypeException(
+          'accessors', value, QQmlAdaptorModel.Accessors, NoneType)
+    #  writes the data member Accessors * QQmlAdaptorModel::accessors
+    self.uglySide.call(
+        'ritual_set_16QQmlAdaptorModel9accessors',
+        self._addressOf(value, 'QQmlAdaptorModel::Accessors'),
+    )
+
+  @rootIndex.SET
+  def _setRootIndex(self, value: QPersistentModelIndex) -> None:
+    """
+    Writes Qt's data member 'QPersistentModelIndex
+    QQmlAdaptorModel::rootIndex'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QPersistentModelIndex
+    if not isinstance(value, QPersistentModelIndex):
+      raise TypeException('rootIndex', value, QPersistentModelIndex)
+    #  writes the data member QPersistentModelIndex
+    #      QQmlAdaptorModel::rootIndex
+    self.uglySide.call(
+        'ritual_set_16QQmlAdaptorModel9rootIndex', self._valueOf(value),
+    )
+
+  @list.SET
+  def _setList(self, value: QQmlListAccessor) -> None:
+    """
+    Writes Qt's data member 'QQmlListAccessor QQmlAdaptorModel::list'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlListAccessor
+    if not isinstance(value, QQmlListAccessor):
+      raise TypeException('list', value, QQmlListAccessor)
+    #  writes the data member QQmlListAccessor QQmlAdaptorModel::list
+    self.uglySide.call(
+        'ritual_set_16QQmlAdaptorModel4list', self._valueOf(value),
+    )
+
+  @modelStrongReference.SET
+  def _setModelStrongReference(self, value: QV4.PersistentValue) -> None:
+    """
+    Writes Qt's data member 'QV4::PersistentValue
+    QQmlAdaptorModel::modelStrongReference'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.PersistentValue):
+      raise TypeException('modelStrongReference', value, QV4.PersistentValue)
+    #  writes the data member QV4::PersistentValue
+    #      QQmlAdaptorModel::modelStrongReference
+    self.uglySide.call(
+        'ritual_set_16QQmlAdaptorModel20modelStrongReference',
+        self._valueOf(value),
+    )
+
+  @modelItemRevision.SET
+  def _setModelItemRevision(self, value: QTypeRevision) -> None:
+    """
+    Writes Qt's data member 'QTypeRevision
+    QQmlAdaptorModel::modelItemRevision'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QTypeRevision
+    if not isinstance(value, QTypeRevision):
+      raise TypeException('modelItemRevision', value, QTypeRevision)
+    #  writes the data member QTypeRevision
+    #      QQmlAdaptorModel::modelItemRevision
+    self.uglySide.call(
+        'ritual_set_16QQmlAdaptorModel17modelItemRevision',
+        self._valueOf(value),
+    )
+
+  @delegateModelAccess.SET
+  def _setDelegateModelAccess(
+      self,
+      value: QQmlDelegateModel.DelegateModelAccess,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQmlDelegateModel::DelegateModelAccess
+    QQmlAdaptorModel::delegateModelAccess'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlDelegateModel.DelegateModelAccess):
+      raise TypeException(
+          'delegateModelAccess', value, QQmlDelegateModel.DelegateModelAccess)
+    #  writes the data member QQmlDelegateModel::DelegateModelAccess
+    #      QQmlAdaptorModel::delegateModelAccess
+    self.uglySide.call(
+        'ritual_set_16QQmlAdaptorModel19delegateModelAccess', value.value,
+    )
 
   @overload(QVariant)
   def setModel(self, variant: QVariant) -> None:
@@ -1014,16 +1329,3 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
         "QQmlRefPointer<QQmlDelegateModelItemMetaType> &metaType, int "
         "index)': names 'QQmlRefPointer<QQmlDelegateModelItemMetaType>', "
         "which has no cute class yet.")
-
-  @staticmethod
-  def notify(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlAdaptorModel::notify(const QList<QQmlDelegateModelItem *>
-    &items, int index, int count, const QList<int> &roles) const': names
-    'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlAdaptorModel.notify' has no cute function yet. Qt's 'bool "
-        "QQmlAdaptorModel::notify(const QList<QQmlDelegateModelItem *> "
-        "&items, int index, int count, const QList<int> &roles) const': "
-        "names 'QList<int>', which has no cute class yet.")

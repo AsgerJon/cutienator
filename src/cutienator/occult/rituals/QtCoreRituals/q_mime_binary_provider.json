@@ -29,6 +29,18 @@
     ],
     "ritual_drop_QMimeBinaryProvider__QMimeTypePrivate_LocaleHash": [
       "nothing", "address"
+    ],
+    "ritual_get_19QMimeBinaryProvider16m_cacheFileNames": [
+      "address", "address"
+    ],
+    "ritual_set_19QMimeBinaryProvider16m_cacheFileNames": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QMimeBinaryProvider20m_mimetypeListLoaded": [
+      "bool", "address"
+    ],
+    "ritual_set_19QMimeBinaryProvider20m_mimetypeListLoaded": [
+      "nothing", "address", "bool"
     ]
   }
 }

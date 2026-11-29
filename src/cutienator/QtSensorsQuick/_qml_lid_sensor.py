@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -46,7 +48,9 @@ class QmlLidSensor(QmlSensor):
 
   Every function of Qt's QmlLidSensor that has a ritual and that Python can
   call so far, 4 names in all: 'metaObject', 'tr', 'sensor', 'createReading'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QmlLidSensor that Python can read are attributes, 1 in all:
+  'm_sensor'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -144,12 +148,28 @@ class QmlLidSensor(QmlSensor):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QmlLidSensor, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_sensor = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sensor.GET
+  def _getM_sensor(self) -> Optional[QLidSensor]:
+    """
+    Reads Qt's data member 'QLidSensor * QmlLidSensor::m_sensor'.
+    """
+    #  reads the data member QLidSensor * QmlLidSensor::m_sensor
+    address = self.uglySide.call('ritual_get_12QmlLidSensor8m_sensor')
+    from ..QtSensors import QLidSensor
+    return QLidSensor._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -214,6 +234,20 @@ class QmlLidSensor(QmlSensor):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sensor.SET
+  def _setM_sensor(self, value: QLidSensor) -> None:
+    """
+    Writes Qt's data member 'QLidSensor * QmlLidSensor::m_sensor'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtSensors import QLidSensor
+    if not isinstance(value, (QLidSensor, NoneType)):
+      raise TypeException('m_sensor', value, QLidSensor, NoneType)
+    #  writes the data member QLidSensor * QmlLidSensor::m_sensor
+    self.uglySide.call(
+        'ritual_set_12QmlLidSensor8m_sensor', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

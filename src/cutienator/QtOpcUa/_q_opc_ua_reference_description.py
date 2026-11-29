@@ -418,6 +418,18 @@ class QOpcUaReferenceDescription(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaReferenceDescription:
+    """
+    Gives a new QOpcUaReferenceDescription made by Qt's copy constructor: a
+    C++ QOpcUaReferenceDescription of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QOpcUaReferenceDescription(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaReferenceDescription:
+    """As '__copy__': C++ copies a QOpcUaReferenceDescription whole."""
+    return QOpcUaReferenceDescription(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

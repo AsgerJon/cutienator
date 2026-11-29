@@ -1471,3 +1471,28 @@ void ritual_own_ZN13QQmlTreeModel14setDataPrivateERK11QModelIndexRK7QString8QVar
 
 #endif  // QT_CONFIG(qml_tree_model)
 #endif  // QT_CONFIG(qml_tree_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_tree_model)
+#if QT_CONFIG(qml_tree_model)
+
+//  reads the data member QVariantList QQmlTreeModel::mInitialRows
+extern "C" Q_DECL_EXPORT
+QList<QVariant> *ritual_get_13QQmlTreeModel12mInitialRows(
+    QQmlTreeModel *self) {
+  return &self->mInitialRows;
+}
+
+//  writes the data member QVariantList QQmlTreeModel::mInitialRows
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlTreeModel12mInitialRows(
+    QQmlTreeModel *self,
+    const QList<QVariant> *value) {
+  self->mInitialRows = *value;
+}
+
+#endif  // QT_CONFIG(qml_tree_model)
+#endif  // QT_CONFIG(qml_tree_model)

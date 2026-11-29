@@ -96,6 +96,64 @@
     ],
     "ritual_drop_QLowEnergyControllerPrivate__QSharedPointer_QLowEnergyServicePrivate": [
       "nothing", "address"
+    ],
+    "ritual_get_27QLowEnergyControllerPrivate4role": ["int", "address"],
+    "ritual_set_27QLowEnergyControllerPrivate4role": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QLowEnergyControllerPrivate11addressType": [
+      "int", "address"
+    ],
+    "ritual_set_27QLowEnergyControllerPrivate11addressType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QLowEnergyControllerPrivate5state": ["int", "address"],
+    "ritual_set_27QLowEnergyControllerPrivate5state": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QLowEnergyControllerPrivate5error": ["int", "address"],
+    "ritual_set_27QLowEnergyControllerPrivate5error": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QLowEnergyControllerPrivate11errorString": [
+      "text", "address"
+    ],
+    "ritual_set_27QLowEnergyControllerPrivate11errorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_27QLowEnergyControllerPrivate12remoteDevice": [
+      "address", "address"
+    ],
+    "ritual_set_27QLowEnergyControllerPrivate12remoteDevice": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QLowEnergyControllerPrivate12localAdapter": [
+      "address", "address"
+    ],
+    "ritual_set_27QLowEnergyControllerPrivate12localAdapter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QLowEnergyControllerPrivate15lastLocalHandle": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_27QLowEnergyControllerPrivate15lastLocalHandle": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_27QLowEnergyControllerPrivate10remoteName": [
+      "text", "address"
+    ],
+    "ritual_set_27QLowEnergyControllerPrivate10remoteName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_27QLowEnergyControllerPrivate10deviceUuid": [
+      "address", "address"
+    ],
+    "ritual_set_27QLowEnergyControllerPrivate10deviceUuid": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QLowEnergyControllerPrivate5q_ptr": ["address", "address"],
+    "ritual_set_27QLowEnergyControllerPrivate5q_ptr": [
+      "nothing", "address", "address"
     ]
   }
 }

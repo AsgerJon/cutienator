@@ -40,6 +40,150 @@
     ],
     "ritual_own_ZN10Qt3DExtras32QNormalDiffuseMapMaterialPrivate4initEv": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate21m_normalDiffuseEffect": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate21m_normalDiffuseEffect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate16m_diffuseTexture": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate16m_diffuseTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate15m_normalTexture": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate15m_normalTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate18m_ambientParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate18m_ambientParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate18m_diffuseParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate18m_diffuseParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate17m_normalParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate17m_normalParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate19m_specularParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate19m_specularParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate20m_shininessParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate20m_shininessParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate23m_textureScaleParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate23m_textureScaleParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate27m_normalDiffuseGL3Technique": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate27m_normalDiffuseGL3Technique": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate27m_normalDiffuseGL2Technique": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate27m_normalDiffuseGL2Technique": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate27m_normalDiffuseES2Technique": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate27m_normalDiffuseES2Technique": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate27m_normalDiffuseRHITechnique": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate27m_normalDiffuseRHITechnique": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate28m_normalDiffuseGL3RenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate28m_normalDiffuseGL3RenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate28m_normalDiffuseGL2RenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate28m_normalDiffuseGL2RenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate28m_normalDiffuseES2RenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate28m_normalDiffuseES2RenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate28m_normalDiffuseRHIRenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate28m_normalDiffuseRHIRenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate24m_normalDiffuseGL3Shader": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate24m_normalDiffuseGL3Shader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate31m_normalDiffuseGL3ShaderBuilder": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate31m_normalDiffuseGL3ShaderBuilder": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate27m_normalDiffuseGL2ES2Shader": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate27m_normalDiffuseGL2ES2Shader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate34m_normalDiffuseGL2ES2ShaderBuilder": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate34m_normalDiffuseGL2ES2ShaderBuilder": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate24m_normalDiffuseRHIShader": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate24m_normalDiffuseRHIShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate31m_normalDiffuseRHIShaderBuilder": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate31m_normalDiffuseRHIShaderBuilder": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate11m_filterKey": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate11m_filterKey": [
+      "nothing", "address", "address"
     ]
   }
 }

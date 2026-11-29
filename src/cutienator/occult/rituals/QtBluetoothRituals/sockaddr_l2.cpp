@@ -17,3 +17,83 @@ void ritual_ZN11sockaddr_l2D1Ev(sockaddr_l2 *self) {
 }
 
 #endif  // QT_CONFIG(bluez)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(bluez)
+
+//  sockaddr_l2::sockaddr_l2()
+extern "C" Q_DECL_EXPORT
+sockaddr_l2 *ritual_ZN11sockaddr_l2C1Ev() {
+  return new sockaddr_l2();
+}
+
+//  sockaddr_l2::sockaddr_l2(const sockaddr_l2 &other)
+extern "C" Q_DECL_EXPORT
+sockaddr_l2 *ritual_ZN11sockaddr_l2C1ERKS_(const sockaddr_l2 *other) {
+  return new sockaddr_l2(*other);
+}
+
+//  reads the data member sa_family_t sockaddr_l2::l2_family
+extern "C" Q_DECL_EXPORT
+sa_family_t ritual_get_11sockaddr_l29l2_family(sockaddr_l2 *self) {
+  return self->l2_family;
+}
+
+//  writes the data member sa_family_t sockaddr_l2::l2_family
+extern "C" Q_DECL_EXPORT
+void ritual_set_11sockaddr_l29l2_family(
+    sockaddr_l2 *self,
+    sa_family_t value) {
+  self->l2_family = value;
+}
+
+//  reads the data member unsigned short sockaddr_l2::l2_psm
+extern "C" Q_DECL_EXPORT
+unsigned short ritual_get_11sockaddr_l26l2_psm(sockaddr_l2 *self) {
+  return self->l2_psm;
+}
+
+//  writes the data member unsigned short sockaddr_l2::l2_psm
+extern "C" Q_DECL_EXPORT
+void ritual_set_11sockaddr_l26l2_psm(
+    sockaddr_l2 *self,
+    unsigned short value) {
+  self->l2_psm = value;
+}
+
+//  reads the data member unsigned short sockaddr_l2::l2_cid
+extern "C" Q_DECL_EXPORT
+unsigned short ritual_get_11sockaddr_l26l2_cid(sockaddr_l2 *self) {
+  return self->l2_cid;
+}
+
+//  writes the data member unsigned short sockaddr_l2::l2_cid
+extern "C" Q_DECL_EXPORT
+void ritual_set_11sockaddr_l26l2_cid(
+    sockaddr_l2 *self,
+    unsigned short value) {
+  self->l2_cid = value;
+}
+
+#if !defined(QT_BLUEZ_NO_BTLE)
+//  reads the data member quint8 sockaddr_l2::l2_bdaddr_type
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_11sockaddr_l214l2_bdaddr_type(sockaddr_l2 *self) {
+  return self->l2_bdaddr_type;
+}
+#endif  // !defined(QT_BLUEZ_NO_BTLE)
+
+#if !defined(QT_BLUEZ_NO_BTLE)
+//  writes the data member quint8 sockaddr_l2::l2_bdaddr_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_11sockaddr_l214l2_bdaddr_type(
+    sockaddr_l2 *self,
+    quint8 value) {
+  self->l2_bdaddr_type = value;
+}
+#endif  // !defined(QT_BLUEZ_NO_BTLE)
+
+#endif  // QT_CONFIG(bluez)

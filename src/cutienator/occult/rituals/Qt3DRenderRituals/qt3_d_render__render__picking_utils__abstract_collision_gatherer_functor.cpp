@@ -121,3 +121,62 @@ void ritual_drop_Qt3DRender_Render_PickingUtils_AbstractCollisionGathererFunctor
     Qt3DRender::Render::PickingUtils::HitList *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DRender/6.12.0/Qt3DRender/private/qray3d_p.h>
+
+//  reads the data member bool Qt3DRender::Render::PickingUtils::AbstractColl
+//      isionGathererFunctor::m_objectPickersRequired
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render12PickingUtils32AbstractCollisionGathererFunctor23m_objectPickersRequired(
+    Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor *self) {
+  return self->m_objectPickersRequired;
+}
+
+//  writes the data member bool Qt3DRender::Render::PickingUtils::AbstractCol
+//      lisionGathererFunctor::m_objectPickersRequired
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12PickingUtils32AbstractCollisionGathererFunctor23m_objectPickersRequired(
+    Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor *self,
+    bool value) {
+  self->m_objectPickersRequired = value;
+}
+
+//  reads the data member NodeManagers * Qt3DRender::Render::PickingUtils::Ab
+//      stractCollisionGathererFunctor::m_manager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::NodeManagers *ritual_get_10Qt3DRender6Render12PickingUtils32AbstractCollisionGathererFunctor9m_manager(
+    Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor *self) {
+  return self->m_manager;
+}
+
+//  writes the data member NodeManagers * Qt3DRender::Render::PickingUtils::A
+//      bstractCollisionGathererFunctor::m_manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12PickingUtils32AbstractCollisionGathererFunctor9m_manager(
+    Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor *self,
+    Qt3DRender::Render::NodeManagers *value) {
+  self->m_manager = value;
+}
+
+//  reads the data member RayCasting::QRay3D
+//      Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor::m
+//      _ray
+extern "C" Q_DECL_EXPORT
+Qt3DRender::RayCasting::QRay3D *ritual_get_10Qt3DRender6Render12PickingUtils32AbstractCollisionGathererFunctor5m_ray(
+    Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor *self) {
+  return &self->m_ray;
+}
+
+//  writes the data member RayCasting::QRay3D
+//      Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor::m
+//      _ray
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12PickingUtils32AbstractCollisionGathererFunctor5m_ray(
+    Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor *self,
+    const Qt3DRender::RayCasting::QRay3D *value) {
+  self->m_ray = *value;
+}

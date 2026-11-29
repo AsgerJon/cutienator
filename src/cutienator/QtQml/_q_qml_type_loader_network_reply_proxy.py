@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObject
@@ -50,7 +52,9 @@ class QQmlTypeLoaderNetworkReplyProxy(QObject):
   Every function of Qt's QQmlTypeLoaderNetworkReplyProxy that has a ritual
   and that Python can call so far, 4 names in all: 'metaObject', 'finished',
   'downloadProgress', 'manualFinished'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QQmlTypeLoaderNetworkReplyProxy that Python can read are
+  attributes, 1 in all: 'l'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,12 +108,32 @@ class QQmlTypeLoaderNetworkReplyProxy(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlTypeLoaderNetworkReplyProxy, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  l = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @l.GET
+  def _getL(self) -> Optional[QQmlTypeLoader]:
+    """
+    Reads Qt's data member 'QQmlTypeLoader *
+    QQmlTypeLoaderNetworkReplyProxy::l'.
+    """
+    #  reads the data member QQmlTypeLoader *
+    #      QQmlTypeLoaderNetworkReplyProxy::l
+    address = self.uglySide.call(
+        'ritual_get_31QQmlTypeLoaderNetworkReplyProxy1l',
+    )
+    from . import QQmlTypeLoader
+    return QQmlTypeLoader._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -136,6 +160,23 @@ class QQmlTypeLoaderNetworkReplyProxy(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @l.SET
+  def _setL(self, value: QQmlTypeLoader) -> None:
+    """
+    Writes Qt's data member 'QQmlTypeLoader *
+    QQmlTypeLoaderNetworkReplyProxy::l'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQmlTypeLoader
+    if not isinstance(value, (QQmlTypeLoader, NoneType)):
+      raise TypeException('l', value, QQmlTypeLoader, NoneType)
+    #  writes the data member QQmlTypeLoader *
+    #      QQmlTypeLoaderNetworkReplyProxy::l
+    self.uglySide.call(
+        'ritual_set_31QQmlTypeLoaderNetworkReplyProxy1l',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

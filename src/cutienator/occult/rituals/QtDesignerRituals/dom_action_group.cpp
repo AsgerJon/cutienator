@@ -162,3 +162,111 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_DomActionGroup_ptr(QList<DomActionGroup *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString DomActionGroup::m_attr_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14DomActionGroup11m_attr_name(DomActionGroup *self) {
+  return new QString(self->m_attr_name);
+}
+
+//  writes the data member QString DomActionGroup::m_attr_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_14DomActionGroup11m_attr_name(
+    DomActionGroup *self,
+    const QString *value) {
+  self->m_attr_name = *value;
+}
+
+//  reads the data member bool DomActionGroup::m_has_attr_name
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14DomActionGroup15m_has_attr_name(DomActionGroup *self) {
+  return self->m_has_attr_name;
+}
+
+//  writes the data member bool DomActionGroup::m_has_attr_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_14DomActionGroup15m_has_attr_name(
+    DomActionGroup *self,
+    bool value) {
+  self->m_has_attr_name = value;
+}
+
+//  reads the data member uint DomActionGroup::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14DomActionGroup10m_children(DomActionGroup *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomActionGroup::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_14DomActionGroup10m_children(
+    DomActionGroup *self,
+    uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member QList<DomAction *> DomActionGroup::m_action
+extern "C" Q_DECL_EXPORT
+QList<DomAction *> *ritual_get_14DomActionGroup8m_action(
+    DomActionGroup *self) {
+  return &self->m_action;
+}
+
+//  writes the data member QList<DomAction *> DomActionGroup::m_action
+extern "C" Q_DECL_EXPORT
+void ritual_set_14DomActionGroup8m_action(
+    DomActionGroup *self,
+    const QList<DomAction *> *value) {
+  self->m_action = *value;
+}
+
+//  reads the data member QList<DomActionGroup *>
+//      DomActionGroup::m_actionGroup
+extern "C" Q_DECL_EXPORT
+QList<DomActionGroup *> *ritual_get_14DomActionGroup13m_actionGroup(
+    DomActionGroup *self) {
+  return &self->m_actionGroup;
+}
+
+//  writes the data member QList<DomActionGroup *>
+//      DomActionGroup::m_actionGroup
+extern "C" Q_DECL_EXPORT
+void ritual_set_14DomActionGroup13m_actionGroup(
+    DomActionGroup *self,
+    const QList<DomActionGroup *> *value) {
+  self->m_actionGroup = *value;
+}
+
+//  reads the data member QList<DomProperty *> DomActionGroup::m_property
+extern "C" Q_DECL_EXPORT
+QList<DomProperty *> *ritual_get_14DomActionGroup10m_property(
+    DomActionGroup *self) {
+  return &self->m_property;
+}
+
+//  writes the data member QList<DomProperty *> DomActionGroup::m_property
+extern "C" Q_DECL_EXPORT
+void ritual_set_14DomActionGroup10m_property(
+    DomActionGroup *self,
+    const QList<DomProperty *> *value) {
+  self->m_property = *value;
+}
+
+//  reads the data member QList<DomProperty *> DomActionGroup::m_attribute
+extern "C" Q_DECL_EXPORT
+QList<DomProperty *> *ritual_get_14DomActionGroup11m_attribute(
+    DomActionGroup *self) {
+  return &self->m_attribute;
+}
+
+//  writes the data member QList<DomProperty *> DomActionGroup::m_attribute
+extern "C" Q_DECL_EXPORT
+void ritual_set_14DomActionGroup11m_attribute(
+    DomActionGroup *self,
+    const QList<DomProperty *> *value) {
+  self->m_attribute = *value;
+}

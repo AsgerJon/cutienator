@@ -360,3 +360,22 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN14QGeoRouteReply5abortEv(QGeoRouteReply *self) {
   self->QGeoRouteReply::abort();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QGeoRouteReplyPrivate * QGeoRouteReply::d_ptr
+extern "C" Q_DECL_EXPORT
+QGeoRouteReplyPrivate *ritual_get_14QGeoRouteReply5d_ptr(
+    QGeoRouteReply *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QGeoRouteReplyPrivate * QGeoRouteReply::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QGeoRouteReply5d_ptr(
+    QGeoRouteReply *self,
+    QGeoRouteReplyPrivate *value) {
+  self->d_ptr = value;
+}

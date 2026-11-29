@@ -13,6 +13,8 @@
     "ritual_ZN23QRhiPassResourceTracker25toPassTrackerTextureStageE6QFlagsIN25QRhiShaderResourceBinding9StageFlagEE": [
       "int", "int"
     ],
-    "ritual_ZN23QRhiPassResourceTrackerD1Ev": ["nothing", "address"]
+    "ritual_ZN23QRhiPassResourceTrackerD1Ev": ["nothing", "address"],
+    "ritual_ZN23QRhiPassResourceTrackerC1Ev": ["address"],
+    "ritual_ZN23QRhiPassResourceTrackerC1ERKS_": ["address", "address"]
   }
 }

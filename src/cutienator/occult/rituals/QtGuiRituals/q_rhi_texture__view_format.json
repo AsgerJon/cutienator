@@ -5,6 +5,16 @@
     "lost."
   ],
   "sigils": {
-    "ritual_ZN11QRhiTexture10ViewFormatD1Ev": ["nothing", "address"]
+    "ritual_ZN11QRhiTexture10ViewFormatD1Ev": ["nothing", "address"],
+    "ritual_ZN11QRhiTexture10ViewFormatC1Ev": ["address"],
+    "ritual_ZN11QRhiTexture10ViewFormatC1ERKS0_": ["address", "address"],
+    "ritual_get_11QRhiTexture10ViewFormat6format": ["int", "address"],
+    "ritual_set_11QRhiTexture10ViewFormat6format": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QRhiTexture10ViewFormat4srgb": ["bool", "address"],
+    "ritual_set_11QRhiTexture10ViewFormat4srgb": [
+      "nothing", "address", "bool"
+    ]
   }
 }

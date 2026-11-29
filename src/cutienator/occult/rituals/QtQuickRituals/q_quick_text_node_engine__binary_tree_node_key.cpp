@@ -70,3 +70,82 @@ void ritual_ZN20QQuickTextNodeEngine17BinaryTreeNodeKeyD1Ev(
     QQuickTextNodeEngine::BinaryTreeNodeKey *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickTextNodeEngine::BinaryTreeNodeKey::BinaryTreeNodeKey(const
+//      QQuickTextNodeEngine::BinaryTreeNodeKey &other)
+extern "C" Q_DECL_EXPORT
+QQuickTextNodeEngine::BinaryTreeNodeKey *ritual_ZN20QQuickTextNodeEngine17BinaryTreeNodeKeyC1ERKS0_(
+    const QQuickTextNodeEngine::BinaryTreeNodeKey *other) {
+  return new QQuickTextNodeEngine::BinaryTreeNodeKey(*other);
+}
+
+//  reads the data member QFontEngine *
+//      QQuickTextNodeEngine::BinaryTreeNodeKey::fontEngine
+extern "C" Q_DECL_EXPORT
+QFontEngine *ritual_get_20QQuickTextNodeEngine17BinaryTreeNodeKey10fontEngine(
+    QQuickTextNodeEngine::BinaryTreeNodeKey *self) {
+  return self->fontEngine;
+}
+
+//  writes the data member QFontEngine *
+//      QQuickTextNodeEngine::BinaryTreeNodeKey::fontEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine17BinaryTreeNodeKey10fontEngine(
+    QQuickTextNodeEngine::BinaryTreeNodeKey *self,
+    QFontEngine *value) {
+  self->fontEngine = value;
+}
+
+//  reads the data member QQuickDefaultClipNode *
+//      QQuickTextNodeEngine::BinaryTreeNodeKey::clipNode
+extern "C" Q_DECL_EXPORT
+QQuickDefaultClipNode *ritual_get_20QQuickTextNodeEngine17BinaryTreeNodeKey8clipNode(
+    QQuickTextNodeEngine::BinaryTreeNodeKey *self) {
+  return self->clipNode;
+}
+
+//  writes the data member QQuickDefaultClipNode *
+//      QQuickTextNodeEngine::BinaryTreeNodeKey::clipNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine17BinaryTreeNodeKey8clipNode(
+    QQuickTextNodeEngine::BinaryTreeNodeKey *self,
+    QQuickDefaultClipNode *value) {
+  self->clipNode = value;
+}
+
+//  reads the data member QRgb QQuickTextNodeEngine::BinaryTreeNodeKey::color
+extern "C" Q_DECL_EXPORT
+QRgb ritual_get_20QQuickTextNodeEngine17BinaryTreeNodeKey5color(
+    QQuickTextNodeEngine::BinaryTreeNodeKey *self) {
+  return self->color;
+}
+
+//  writes the data member QRgb
+//      QQuickTextNodeEngine::BinaryTreeNodeKey::color
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine17BinaryTreeNodeKey5color(
+    QQuickTextNodeEngine::BinaryTreeNodeKey *self,
+    QRgb value) {
+  self->color = value;
+}
+
+//  reads the data member int
+//      QQuickTextNodeEngine::BinaryTreeNodeKey::selectionState
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuickTextNodeEngine17BinaryTreeNodeKey14selectionState(
+    QQuickTextNodeEngine::BinaryTreeNodeKey *self) {
+  return self->selectionState;
+}
+
+//  writes the data member int
+//      QQuickTextNodeEngine::BinaryTreeNodeKey::selectionState
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine17BinaryTreeNodeKey14selectionState(
+    QQuickTextNodeEngine::BinaryTreeNodeKey *self,
+    int value) {
+  self->selectionState = value;
+}

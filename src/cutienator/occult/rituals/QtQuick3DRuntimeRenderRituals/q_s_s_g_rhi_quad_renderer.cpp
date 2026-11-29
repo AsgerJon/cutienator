@@ -70,3 +70,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QSSGRhiQuadRendererD1Ev(QSSGRhiQuadRenderer *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGRhiQuadRenderer::QSSGRhiQuadRenderer()
+extern "C" Q_DECL_EXPORT
+QSSGRhiQuadRenderer *ritual_ZN19QSSGRhiQuadRendererC1Ev() {
+  return new QSSGRhiQuadRenderer();
+}
+
+//  QSSGRhiQuadRenderer::QSSGRhiQuadRenderer(const QSSGRhiQuadRenderer
+//      &other)
+extern "C" Q_DECL_EXPORT
+QSSGRhiQuadRenderer *ritual_ZN19QSSGRhiQuadRendererC1ERKS_(
+    const QSSGRhiQuadRenderer *other) {
+  return new QSSGRhiQuadRenderer(*other);
+}

@@ -16,6 +16,18 @@
     ],
     "ritual_own_ZN13DocumentModel8DoneData6acceptEPNS_11NodeVisitorE": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_13DocumentModel8DoneData8contents": ["text", "address"],
+    "ritual_set_13DocumentModel8DoneData8contents": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13DocumentModel8DoneData4expr": ["text", "address"],
+    "ritual_set_13DocumentModel8DoneData4expr": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13DocumentModel8DoneData6params": ["address", "address"],
+    "ritual_set_13DocumentModel8DoneData6params": [
+      "nothing", "address", "address"
     ]
   }
 }

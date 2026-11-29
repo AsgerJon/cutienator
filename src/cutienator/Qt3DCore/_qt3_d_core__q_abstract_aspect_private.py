@@ -16,10 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObjectPrivate
+from ..QtCore import QList, QObjectPrivate
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -54,32 +56,24 @@ class QAbstractAspectPrivate(QObjectPrivate, Qt3DCore.QAspectJobProviderInterfac
   -----------
 
   Every function of Qt's Qt3DCore::QAbstractAspectPrivate that has a ritual
-  and that Python can call so far, 11 names in all: 'services', 'jobManager',
-  'jobsDone', 'frameDone', 'createBackendNode', 'clearBackendNode',
-  'syncDirtyFrontEndNode', 'onEngineAboutToShutdown',
-  'unregisterBackendType', 'q_func', 'get'. It can be made from Python, in 1
-  way; see '__init__'.
+  and that Python can call so far, 14 names in all: 'setRootAndCreateNodes',
+  'services', 'jobManager', 'jobsDone', 'frameDone', 'createBackendNode',
+  'clearBackendNode', 'syncDirtyFrontEndNodes',
+  'syncDirtyEntityComponentNodes', 'syncDirtyFrontEndNode',
+  'onEngineAboutToShutdown', 'unregisterBackendType', 'q_func', 'get'. It can
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DCore::QAbstractAspectPrivate that Python can read are attributes, 5 in
+  all: 'm_root', 'm_rootId', 'm_aspectManager', 'm_jobManager', 'm_arbiter';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'Qt3DCore::QAbstractAspectPrivate::~QAbstractAspectPrivate()': the
     destructor: Python never removes a C++ Qt3DCore::QAbstractAspectPrivate.
-  - Qt's 'void
-    Qt3DCore::QAbstractAspectPrivate::setRootAndCreateNodes(QEntity
-    *rootObject, const QList<NodeTreeChange> &nodesTreeChanges)': names
-    'QList<Qt3DCore::NodeTreeChange>', which has no cute class yet.
   - Qt's 'std::vector<QAspectJobPtr>
     Qt3DCore::QAbstractAspectPrivate::jobsToExecute(qint64 time)': gives a
     type Python has no way to take yet.
-  - Qt's 'void Qt3DCore::QAbstractAspectPrivate::syncDirtyFrontEndNodes(const
-    QList<QNode *> &nodes)': names 'QList<Qt3DCore::QNode *>', which has no
-    cute class yet.
-  - Qt's 'void
-    Qt3DCore::QAbstractAspectPrivate::syncDirtyEntityComponentNodes(const
-    QList<ComponentRelationshipChange> &nodes)': names
-    'QList<Qt3DCore::ComponentRelationshipChange>', which has no cute class
-    yet.
   - Qt's 'const QAbstractAspect *Qt3DCore::QAbstractAspectPrivate::q_func()
     const': takes in Python what 'QAbstractAspect
     *Qt3DCore::QAbstractAspectPrivate::q_func()' takes.
@@ -104,9 +98,8 @@ class QAbstractAspectPrivate(QObjectPrivate, Qt3DCore.QAspectJobProviderInterfac
     is as in C++.
   - Python never removes the C++ Qt3DCore::QAbstractAspectPrivate.
   - Each name of Qt's Qt3DCore::QAbstractAspectPrivate that has no cute
-    function yet, 'mapperForNode', 'setRootAndCreateNodes',
-    'syncDirtyEntityComponentNodes', 'syncDirtyFrontEndNodes', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    function yet, 'mapperForNode', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -198,12 +191,90 @@ class QAbstractAspectPrivate(QObjectPrivate, Qt3DCore.QAspectJobProviderInterfac
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::QAbstractAspectPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_root = Field()
+  m_rootId = Field()
+  m_aspectManager = Field()
+  m_jobManager = Field()
+  m_arbiter = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_root.GET
+  def _getM_root(self) -> Optional[Qt3DCore.QEntity]:
+    """
+    Reads Qt's data member 'Qt3DCore::QEntity *
+    Qt3DCore::QAbstractAspectPrivate::m_root'.
+    """
+    #  reads the data member QEntity *
+    #      Qt3DCore::QAbstractAspectPrivate::m_root
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore22QAbstractAspectPrivate6m_root',
+    )
+    return Qt3DCore.QEntity._cuteAt(address)
+
+  @m_rootId.GET
+  def _getM_rootId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DCore::QAbstractAspectPrivate::m_rootId' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DCore::QAbstractAspectPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QNodeId
+    #      Qt3DCore::QAbstractAspectPrivate::m_rootId
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore22QAbstractAspectPrivate8m_rootId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_aspectManager.GET
+  def _getM_aspectManager(self) -> Optional[Qt3DCore.QAspectManager]:
+    """
+    Reads Qt's data member 'Qt3DCore::QAspectManager *
+    Qt3DCore::QAbstractAspectPrivate::m_aspectManager'.
+    """
+    #  reads the data member QAspectManager *
+    #      Qt3DCore::QAbstractAspectPrivate::m_aspectManager
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore22QAbstractAspectPrivate15m_aspectManager',
+    )
+    return Qt3DCore.QAspectManager._cuteAt(address)
+
+  @m_jobManager.GET
+  def _getM_jobManager(self) -> Optional[Qt3DCore.QAbstractAspectJobManager]:
+    """
+    Reads Qt's data member 'Qt3DCore::QAbstractAspectJobManager *
+    Qt3DCore::QAbstractAspectPrivate::m_jobManager'.
+    """
+    #  reads the data member QAbstractAspectJobManager *
+    #      Qt3DCore::QAbstractAspectPrivate::m_jobManager
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore22QAbstractAspectPrivate12m_jobManager',
+    )
+    return Qt3DCore.QAbstractAspectJobManager._cuteAt(address)
+
+  @m_arbiter.GET
+  def _getM_arbiter(self) -> Optional[Qt3DCore.QChangeArbiter]:
+    """
+    Reads Qt's data member 'Qt3DCore::QChangeArbiter *
+    Qt3DCore::QAbstractAspectPrivate::m_arbiter'.
+    """
+    #  reads the data member QChangeArbiter *
+    #      Qt3DCore::QAbstractAspectPrivate::m_arbiter
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore22QAbstractAspectPrivate9m_arbiter',
+    )
+    return Qt3DCore.QChangeArbiter._cuteAt(address)
 
   def services(self) -> Optional[Qt3DCore.QServiceLocator]:
     """
@@ -288,6 +359,127 @@ class QAbstractAspectPrivate(QObjectPrivate, Qt3DCore.QAspectJobProviderInterfac
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_root.SET
+  def _setM_root(self, value: Qt3DCore.QEntity) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QEntity *
+    Qt3DCore::QAbstractAspectPrivate::m_root'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QEntity, NoneType)):
+      raise TypeException('m_root', value, Qt3DCore.QEntity, NoneType)
+    #  writes the data member QEntity *
+    #      Qt3DCore::QAbstractAspectPrivate::m_root
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore22QAbstractAspectPrivate6m_root',
+        self._addressOf(value),
+    )
+
+  @m_rootId.SET
+  def _setM_rootId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DCore::QAbstractAspectPrivate::m_rootId'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_rootId', value, Qt3DCore.QNodeId)
+    #  writes the data member QNodeId
+    #      Qt3DCore::QAbstractAspectPrivate::m_rootId
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore22QAbstractAspectPrivate8m_rootId',
+        self._valueOf(value),
+    )
+
+  @m_aspectManager.SET
+  def _setM_aspectManager(self, value: Qt3DCore.QAspectManager) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QAspectManager *
+    Qt3DCore::QAbstractAspectPrivate::m_aspectManager'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QAspectManager, NoneType)):
+      raise TypeException(
+          'm_aspectManager', value, Qt3DCore.QAspectManager, NoneType)
+    #  writes the data member QAspectManager *
+    #      Qt3DCore::QAbstractAspectPrivate::m_aspectManager
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore22QAbstractAspectPrivate15m_aspectManager',
+        self._addressOf(value),
+    )
+
+  @m_jobManager.SET
+  def _setM_jobManager(
+      self,
+      value: Qt3DCore.QAbstractAspectJobManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QAbstractAspectJobManager *
+    Qt3DCore::QAbstractAspectPrivate::m_jobManager'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QAbstractAspectJobManager, NoneType)):
+      raise TypeException(
+          'm_jobManager', value, Qt3DCore.QAbstractAspectJobManager, NoneType)
+    #  writes the data member QAbstractAspectJobManager *
+    #      Qt3DCore::QAbstractAspectPrivate::m_jobManager
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore22QAbstractAspectPrivate12m_jobManager',
+        self._addressOf(value),
+    )
+
+  @m_arbiter.SET
+  def _setM_arbiter(self, value: Qt3DCore.QChangeArbiter) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QChangeArbiter *
+    Qt3DCore::QAbstractAspectPrivate::m_arbiter'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QChangeArbiter, NoneType)):
+      raise TypeException(
+          'm_arbiter', value, Qt3DCore.QChangeArbiter, NoneType)
+    #  writes the data member QChangeArbiter *
+    #      Qt3DCore::QAbstractAspectPrivate::m_arbiter
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore22QAbstractAspectPrivate9m_arbiter',
+        self._addressOf(value),
+    )
+
+  @overload(WAIT['Qt3DCore.QEntity'], QList[WAIT['Qt3DCore.NodeTreeChange']])
+  @overload(NoneType, QList[WAIT['Qt3DCore.NodeTreeChange']])
+  def setRootAndCreateNodes(
+      self,
+      rootObject: Optional[Qt3DCore.QEntity],
+      nodesTreeChanges: QList[Qt3DCore.NodeTreeChange],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DCore::QAbstractAspectPrivate::setRootAndCreateNodes(QEntity
+    *rootObject, const QList<NodeTreeChange> &nodesTreeChanges)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qabstractaspectprivate.html
+
+    Parameters
+    ----------
+
+    rootObject : Optional[Qt3DCore.QEntity]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    nodesTreeChanges : QList[Qt3DCore.NodeTreeChange]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DCore::QAbstractAspectPrivate::setRootAndCreateNodes(QEntity
+    #      *rootObject, const QList<NodeTreeChange> &nodesTreeChanges)
+    self.uglySide.call(
+        'ritual_ZN8Qt3DCore22QAbstractAspectPrivate21setRootAndCreateNodesE'
+        'PNS_7QEntityERK5QListINS_14NodeTreeChangeEE',
+        self._addressOf(rootObject), self._valueOf(nodesTreeChanges),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -384,6 +576,61 @@ class QAbstractAspectPrivate(QObjectPrivate, Qt3DCore.QAspectJobProviderInterfac
         'ritual_ZNK8Qt3DCore22QAbstractAspectPrivate16clearBackendNodeERKNS'
         '_14NodeTreeChangeE',
         self._valueOf(change),
+    )
+
+  @overload(QList[WAIT['Qt3DCore.QNode']])
+  def syncDirtyFrontEndNodes(self, nodes: QList[Qt3DCore.QNode]) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DCore::QAbstractAspectPrivate::syncDirtyFrontEndNodes(const
+    QList<QNode *> &nodes)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qabstractaspectprivate.html
+
+    Parameters
+    ----------
+
+    nodes : QList[Qt3DCore.QNode]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DCore::QAbstractAspectPrivate::syncDirtyFrontEndNodes(const
+    #      QList<QNode *> &nodes)
+    self.uglySide.call(
+        'ritual_ZN8Qt3DCore22QAbstractAspectPrivate22syncDirtyFrontEndNodes'
+        'ERK5QListIPNS_5QNodeEE',
+        self._valueOf(nodes),
+    )
+
+  @overload(QList[WAIT['Qt3DCore.ComponentRelationshipChange']])
+  def syncDirtyEntityComponentNodes(
+      self,
+      nodes: QList[Qt3DCore.ComponentRelationshipChange],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DCore::QAbstractAspectPrivate::syncDirtyEntityComponentNodes(const
+    QList<ComponentRelationshipChange> &nodes)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qabstractaspectprivate.html
+
+    Parameters
+    ----------
+
+    nodes : QList[Qt3DCore.ComponentRelationshipChange]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DCore::QAbstractAspectPrivate::syncDirtyEntityComponentNodes(
+    #      const QList<ComponentRelationshipChange> &nodes)
+    self.uglySide.call(
+        'ritual_ZN8Qt3DCore22QAbstractAspectPrivate29syncDirtyEntityCompone'
+        'ntNodesERK5QListINS_27ComponentRelationshipChangeEE',
+        self._valueOf(nodes),
     )
 
   @overload(WAIT['Qt3DCore.QNode'], WAIT['Qt3DCore.QBackendNode'], bool)
@@ -506,50 +753,3 @@ class QAbstractAspectPrivate(QObjectPrivate, Qt3DCore.QAspectJobProviderInterfac
         "function yet. Qt's 'QBackendNodeMapperPtr "
         "Qt3DCore::QAbstractAspectPrivate::mapperForNode(const QMetaObject "
         "*metaObj) const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def setRootAndCreateNodes(*__, **_) -> Never:
-    """
-    Qt's 'void
-    Qt3DCore::QAbstractAspectPrivate::setRootAndCreateNodes(QEntity
-    *rootObject, const QList<NodeTreeChange> &nodesTreeChanges)': names
-    'QList<Qt3DCore::NodeTreeChange>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.QAbstractAspectPrivate.setRootAndCreateNodes' has no "
-        "cute function yet. Qt's 'void "
-        "Qt3DCore::QAbstractAspectPrivate::setRootAndCreateNodes(QEntity "
-        "*rootObject, const QList<NodeTreeChange> &nodesTreeChanges)': "
-        "names 'QList<Qt3DCore::NodeTreeChange>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def syncDirtyEntityComponentNodes(*__, **_) -> Never:
-    """
-    Qt's 'void
-    Qt3DCore::QAbstractAspectPrivate::syncDirtyEntityComponentNodes(const
-    QList<ComponentRelationshipChange> &nodes)': names
-    'QList<Qt3DCore::ComponentRelationshipChange>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.QAbstractAspectPrivate.syncDirtyEntityComponentNodes' "
-        "has no cute function yet. Qt's 'void "
-        "Qt3DCore::QAbstractAspectPrivate::syncDirtyEntityComponentNodes(con"
-        "st QList<ComponentRelationshipChange> &nodes)': names "
-        "'QList<Qt3DCore::ComponentRelationshipChange>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def syncDirtyFrontEndNodes(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DCore::QAbstractAspectPrivate::syncDirtyFrontEndNodes(const
-    QList<QNode *> &nodes)': names 'QList<Qt3DCore::QNode *>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.QAbstractAspectPrivate.syncDirtyFrontEndNodes' has no "
-        "cute function yet. Qt's 'void "
-        "Qt3DCore::QAbstractAspectPrivate::syncDirtyFrontEndNodes(const "
-        "QList<QNode *> &nodes)': names 'QList<Qt3DCore::QNode *>', which "
-        "has no cute class yet.")

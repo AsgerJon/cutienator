@@ -36,6 +36,20 @@
     ],
     "ritual_own_ZNK12QDBusMenuBar10menuForTagEy": [
       "address", "address", "unsigned long long"
-    ]
+    ],
+    "ritual_get_12QDBusMenuBar6m_menu": ["address", "address"],
+    "ritual_set_12QDBusMenuBar6m_menu": ["nothing", "address", "address"],
+    "ritual_get_12QDBusMenuBar13m_menuAdaptor": ["address", "address"],
+    "ritual_set_12QDBusMenuBar13m_menuAdaptor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QDBusMenuBar10m_windowId": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_12QDBusMenuBar10m_windowId": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_12QDBusMenuBar12m_objectPath": ["text", "address"],
+    "ritual_set_12QDBusMenuBar12m_objectPath": ["nothing", "address", "text"]
   }
 }

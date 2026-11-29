@@ -14,9 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import QList
 from . import QRhi, QRhiBuffer, QRhiCommandBuffer, QRhiImplementation
 from . import QRhiRenderBuffer, QRhiSampler, QRhiTexture
@@ -68,7 +72,7 @@ class QRhiMetal(QRhiImplementation):
   -----------
 
   Every function of Qt's QRhiMetal that has a ritual and that Python can call
-  so far, 56 names in all: 'create', 'destroy', 'createGraphicsPipeline',
+  so far, 57 names in all: 'create', 'destroy', 'createGraphicsPipeline',
   'createComputePipeline', 'createShaderResourceBindings', 'createBuffer',
   'createRenderBuffer', 'createTexture', 'createSampler',
   'createTextureRenderTarget', 'createShadingRateMap', 'createSwapChain',
@@ -78,14 +82,18 @@ class QRhiMetal(QRhiImplementation):
   'drawIndexed', 'drawIndirect', 'drawIndexedIndirect', 'debugMarkBegin',
   'debugMarkEnd', 'debugMarkMsg', 'beginComputePass', 'endComputePass',
   'setComputePipeline', 'dispatch', 'nativeHandles', 'beginExternal',
-  'endExternal', 'lastCompletedGpuTime', 'supportedShadingRates',
-  'ubufAlignment', 'isYUpInFramebuffer', 'isYUpInNDC',
-  'isClipDepthZeroToOne', 'clipSpaceCorrMatrix', 'isTextureFormatSupported',
-  'isFeatureSupported', 'resourceLimit', 'driverInfo', 'statistics',
-  'makeThreadLocalNativeContextCurrent', 'setQueueSubmitParams',
-  'releaseCachedResources', 'isDeviceLost', 'pipelineCacheData',
-  'setPipelineCacheData'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'endExternal', 'lastCompletedGpuTime', 'supportedSampleCounts',
+  'supportedShadingRates', 'ubufAlignment', 'isYUpInFramebuffer',
+  'isYUpInNDC', 'isClipDepthZeroToOne', 'clipSpaceCorrMatrix',
+  'isTextureFormatSupported', 'isFeatureSupported', 'resourceLimit',
+  'driverInfo', 'statistics', 'makeThreadLocalNativeContextCurrent',
+  'setQueueSubmitParams', 'releaseCachedResources', 'isDeviceLost',
+  'pipelineCacheData', 'setPipelineCacheData'. None can be made from Python:
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QRhiMetal that Python can read are attributes, 8 in all:
+  'rhiFlags', 'importedDevice', 'importedCmdQueue', 'currentSwapChain',
+  'nativeHandlesStruct', 'driverInfoStruct', 'osMajor', 'osMinor'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -106,14 +114,14 @@ class QRhiMetal(QRhiImplementation):
     *bindings, QRhiBuffer *indexBuf, quint32 indexOffset,
     QRhiCommandBuffer::IndexFormat indexFormat)': names
     'QRhiCommandBuffer::VertexInput', which has no cute class yet.
-  - Qt's 'QList<int> QRhiMetal::supportedSampleCounts() const': gives a type
-    Python has no way to take yet.
+  - Qt's 'reads the data member QRhiMetalData * QRhiMetal::d': gives
+    'QRhiMetalData', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  17 of the 79 functions Qt declares: 17 cannot be called and cannot be
-  called through the meta-object and cannot be copied.
+  18 of the 80 functions Qt declares: 17 cannot be called and cannot be
+  called through the meta-object and cannot be copied; 1 leans on 'QRhiMetal.
 
   What to expect
   --------------
@@ -151,8 +159,10 @@ class QRhiMetal(QRhiImplementation):
     What exists
     -----------
 
-    No function of Qt's QRhiMetal::TessDrawArgs yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QRhiMetal::TessDrawArgs yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QRhiMetal::TessDrawArgs that Python can read are attributes, 1 in all:
+    'cbD'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -192,9 +202,11 @@ class QRhiMetal(QRhiImplementation):
       What exists
       -----------
 
-      No function of Qt's QRhiMetal::TessDrawArgs::IndexedArgs yet. None can
-      be made from Python: one comes out of a function of another class that
-      gives one back.
+      No function of Qt's QRhiMetal::TessDrawArgs::IndexedArgs yet. It can be
+      made from Python, in 2 ways; see '__init__'. The data members of Qt's
+      QRhiMetal::TessDrawArgs::IndexedArgs that Python can read are
+      attributes, 5 in all: 'indexCount', 'instanceCount', 'firstIndex',
+      'vertexOffset', 'firstInstance'; see the section 'NAMESPACE'.
 
       What has a ritual and is left out, and why
       ------------------------------------------
@@ -203,6 +215,9 @@ class QRhiMetal(QRhiImplementation):
         destructor: Python removes its C++
         QRhiMetal::TessDrawArgs::IndexedArgs by it, and has no other use for
         it.
+      - Qt's 'reads the data member void *
+        QRhiMetal::TessDrawArgs::IndexedArgs::indexBuffer': gives 'void',
+        which has no cute class yet.
 
       What to expect
       --------------
@@ -243,6 +258,17 @@ class QRhiMetal(QRhiImplementation):
       #  Private Variables
 
       #  Public Variables
+      #  The data members of Qt's QRhiMetal::TessDrawArgs::IndexedArgs, each
+      #  read and written by rituals of its own. A member that is a value of
+      #  a class is read in place: what reading it gives stands for the
+      #  member itself, so a change made through it changes this object, as
+      #  in C++. One that cannot be changed has no function writing it, and
+      #  writing it is refused.
+      indexCount = Field()
+      instanceCount = Field()
+      firstIndex = Field()
+      vertexOffset = Field()
+      firstInstance = Field()
 
       #  Virtual Variables
 
@@ -250,9 +276,153 @@ class QRhiMetal(QRhiImplementation):
       #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+      @indexCount.GET
+      def _getIndexCount(self) -> int:
+        """
+        Reads Qt's data member 'quint32
+        QRhiMetal::TessDrawArgs::IndexedArgs::indexCount'.
+        """
+        #  reads the data member quint32
+        #      QRhiMetal::TessDrawArgs::IndexedArgs::indexCount
+        return self.uglySide.call(
+            'ritual_get_9QRhiMetal12TessDrawArgs11IndexedArgs10indexCount',
+        )
+
+      @instanceCount.GET
+      def _getInstanceCount(self) -> int:
+        """
+        Reads Qt's data member 'quint32
+        QRhiMetal::TessDrawArgs::IndexedArgs::instanceCount'.
+        """
+        #  reads the data member quint32
+        #      QRhiMetal::TessDrawArgs::IndexedArgs::instanceCount
+        return self.uglySide.call(
+            'ritual_get_9QRhiMetal12TessDrawArgs11IndexedArgs13instanceCoun'
+            't',
+        )
+
+      @firstIndex.GET
+      def _getFirstIndex(self) -> int:
+        """
+        Reads Qt's data member 'quint32
+        QRhiMetal::TessDrawArgs::IndexedArgs::firstIndex'.
+        """
+        #  reads the data member quint32
+        #      QRhiMetal::TessDrawArgs::IndexedArgs::firstIndex
+        return self.uglySide.call(
+            'ritual_get_9QRhiMetal12TessDrawArgs11IndexedArgs10firstIndex',
+        )
+
+      @vertexOffset.GET
+      def _getVertexOffset(self) -> int:
+        """
+        Reads Qt's data member 'qint32
+        QRhiMetal::TessDrawArgs::IndexedArgs::vertexOffset'.
+        """
+        #  reads the data member qint32
+        #      QRhiMetal::TessDrawArgs::IndexedArgs::vertexOffset
+        return self.uglySide.call(
+            'ritual_get_9QRhiMetal12TessDrawArgs11IndexedArgs12vertexOffset',
+        )
+
+      @firstInstance.GET
+      def _getFirstInstance(self) -> int:
+        """
+        Reads Qt's data member 'quint32
+        QRhiMetal::TessDrawArgs::IndexedArgs::firstInstance'.
+        """
+        #  reads the data member quint32
+        #      QRhiMetal::TessDrawArgs::IndexedArgs::firstInstance
+        return self.uglySide.call(
+            'ritual_get_9QRhiMetal12TessDrawArgs11IndexedArgs13firstInstanc'
+            'e',
+        )
+
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+      @indexCount.SET
+      def _setIndexCount(self, value: int) -> None:
+        """
+        Writes Qt's data member 'quint32
+        QRhiMetal::TessDrawArgs::IndexedArgs::indexCount'. Anything but what
+        the member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, int):
+          raise TypeException('indexCount', value, int)
+        #  writes the data member quint32
+        #      QRhiMetal::TessDrawArgs::IndexedArgs::indexCount
+        self.uglySide.call(
+            'ritual_set_9QRhiMetal12TessDrawArgs11IndexedArgs10indexCount',
+            value,
+        )
+
+      @instanceCount.SET
+      def _setInstanceCount(self, value: int) -> None:
+        """
+        Writes Qt's data member 'quint32
+        QRhiMetal::TessDrawArgs::IndexedArgs::instanceCount'. Anything but
+        what the member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, int):
+          raise TypeException('instanceCount', value, int)
+        #  writes the data member quint32
+        #      QRhiMetal::TessDrawArgs::IndexedArgs::instanceCount
+        self.uglySide.call(
+            'ritual_set_9QRhiMetal12TessDrawArgs11IndexedArgs13instanceCoun'
+            't',
+            value,
+        )
+
+      @firstIndex.SET
+      def _setFirstIndex(self, value: int) -> None:
+        """
+        Writes Qt's data member 'quint32
+        QRhiMetal::TessDrawArgs::IndexedArgs::firstIndex'. Anything but what
+        the member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, int):
+          raise TypeException('firstIndex', value, int)
+        #  writes the data member quint32
+        #      QRhiMetal::TessDrawArgs::IndexedArgs::firstIndex
+        self.uglySide.call(
+            'ritual_set_9QRhiMetal12TessDrawArgs11IndexedArgs10firstIndex',
+            value,
+        )
+
+      @vertexOffset.SET
+      def _setVertexOffset(self, value: int) -> None:
+        """
+        Writes Qt's data member 'qint32
+        QRhiMetal::TessDrawArgs::IndexedArgs::vertexOffset'. Anything but
+        what the member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, int):
+          raise TypeException('vertexOffset', value, int)
+        #  writes the data member qint32
+        #      QRhiMetal::TessDrawArgs::IndexedArgs::vertexOffset
+        self.uglySide.call(
+            'ritual_set_9QRhiMetal12TessDrawArgs11IndexedArgs12vertexOffset',
+            value,
+        )
+
+      @firstInstance.SET
+      def _setFirstInstance(self, value: int) -> None:
+        """
+        Writes Qt's data member 'quint32
+        QRhiMetal::TessDrawArgs::IndexedArgs::firstInstance'. Anything but
+        what the member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, int):
+          raise TypeException('firstInstance', value, int)
+        #  writes the data member quint32
+        #      QRhiMetal::TessDrawArgs::IndexedArgs::firstInstance
+        self.uglySide.call(
+            'ritual_set_9QRhiMetal12TessDrawArgs11IndexedArgs13firstInstanc'
+            'e',
+            value,
+        )
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -262,9 +432,63 @@ class QRhiMetal(QRhiImplementation):
       #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+      def __copy__(self) -> IndexedArgs:
+        """
+        Gives a new QRhiMetal::TessDrawArgs::IndexedArgs made by Qt's copy
+        constructor: a C++ QRhiMetal::TessDrawArgs::IndexedArgs of its own,
+        which Python owns, holding what this one holds.
+        """
+        return QRhiMetal.TessDrawArgs.IndexedArgs(self)
+
+      def __deepcopy__(self, memo: dict) -> IndexedArgs:
+        """As '__copy__': C++ copies a QRhiMetal::TessDrawArgs::IndexedArgs whole."""
+        return QRhiMetal.TessDrawArgs.IndexedArgs(self)
+
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+      @overload()
+      def __init__(self) -> None:
+        """
+        Notes what was given, for Qt's
+        'QRhiMetal::TessDrawArgs::IndexedArgs::IndexedArgs()', which is
+        called at the first use.
+
+        Qt's own words:
+        https://doc.qt.io/qt-6/qrhimetal-tessdrawargs-indexedargs.html
+        """
+        #  QRhiMetal::TessDrawArgs::IndexedArgs::IndexedArgs()
+        self._noteCreation(
+            QRhiMetal.TessDrawArgs.IndexedArgs, lambda: Rituals.call(
+                'ritual_ZN9QRhiMetal12TessDrawArgs11IndexedArgsC1Ev',
+            ))
+
+      @overload(THIS)
+      def __init__(self, other: QRhiMetal.TessDrawArgs.IndexedArgs) -> None:
+        """
+        Notes what was given, for Qt's
+        'QRhiMetal::TessDrawArgs::IndexedArgs::IndexedArgs(const
+        QRhiMetal::TessDrawArgs::IndexedArgs &other)', which is called at the
+        first use.
+
+        Qt's own words:
+        https://doc.qt.io/qt-6/qrhimetal-tessdrawargs-indexedargs.html
+
+        Parameters
+        ----------
+
+        other : QRhiMetal.TessDrawArgs.IndexedArgs
+          Passed on as a value: Qt reads the C++
+          QRhiMetal::TessDrawArgs::IndexedArgs, which stays Python's own.
+        """
+        #  QRhiMetal::TessDrawArgs::IndexedArgs::IndexedArgs(const
+        #      QRhiMetal::TessDrawArgs::IndexedArgs &other)
+        self._noteCreation(
+            QRhiMetal.TessDrawArgs.IndexedArgs, lambda: Rituals.call(
+                'ritual_ZN9QRhiMetal12TessDrawArgs11IndexedArgsC1ERKS1_',
+                self._valueOf(other),
+            ))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -300,9 +524,11 @@ class QRhiMetal(QRhiImplementation):
       What exists
       -----------
 
-      No function of Qt's QRhiMetal::TessDrawArgs::NonIndexedArgs yet. None
-      can be made from Python: one comes out of a function of another class
-      that gives one back.
+      No function of Qt's QRhiMetal::TessDrawArgs::NonIndexedArgs yet. It can
+      be made from Python, in 2 ways; see '__init__'. The data members of
+      Qt's QRhiMetal::TessDrawArgs::NonIndexedArgs that Python can read are
+      attributes, 4 in all: 'vertexCount', 'instanceCount', 'firstVertex',
+      'firstInstance'; see the section 'NAMESPACE'.
 
       What has a ritual and is left out, and why
       ------------------------------------------
@@ -351,6 +577,16 @@ class QRhiMetal(QRhiImplementation):
       #  Private Variables
 
       #  Public Variables
+      #  The data members of Qt's QRhiMetal::TessDrawArgs::NonIndexedArgs,
+      #  each read and written by rituals of its own. A member that is a
+      #  value of a class is read in place: what reading it gives stands for
+      #  the member itself, so a change made through it changes this object,
+      #  as in C++. One that cannot be changed has no function writing it,
+      #  and writing it is refused.
+      vertexCount = Field()
+      instanceCount = Field()
+      firstVertex = Field()
+      firstInstance = Field()
 
       #  Virtual Variables
 
@@ -358,9 +594,129 @@ class QRhiMetal(QRhiImplementation):
       #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+      @vertexCount.GET
+      def _getVertexCount(self) -> int:
+        """
+        Reads Qt's data member 'quint32
+        QRhiMetal::TessDrawArgs::NonIndexedArgs::vertexCount'.
+        """
+        #  reads the data member quint32
+        #      QRhiMetal::TessDrawArgs::NonIndexedArgs::vertexCount
+        return self.uglySide.call(
+            'ritual_get_9QRhiMetal12TessDrawArgs14NonIndexedArgs11vertexCou'
+            'nt',
+        )
+
+      @instanceCount.GET
+      def _getInstanceCount(self) -> int:
+        """
+        Reads Qt's data member 'quint32
+        QRhiMetal::TessDrawArgs::NonIndexedArgs::instanceCount'.
+        """
+        #  reads the data member quint32
+        #      QRhiMetal::TessDrawArgs::NonIndexedArgs::instanceCount
+        return self.uglySide.call(
+            'ritual_get_9QRhiMetal12TessDrawArgs14NonIndexedArgs13instanceC'
+            'ount',
+        )
+
+      @firstVertex.GET
+      def _getFirstVertex(self) -> int:
+        """
+        Reads Qt's data member 'quint32
+        QRhiMetal::TessDrawArgs::NonIndexedArgs::firstVertex'.
+        """
+        #  reads the data member quint32
+        #      QRhiMetal::TessDrawArgs::NonIndexedArgs::firstVertex
+        return self.uglySide.call(
+            'ritual_get_9QRhiMetal12TessDrawArgs14NonIndexedArgs11firstVert'
+            'ex',
+        )
+
+      @firstInstance.GET
+      def _getFirstInstance(self) -> int:
+        """
+        Reads Qt's data member 'quint32
+        QRhiMetal::TessDrawArgs::NonIndexedArgs::firstInstance'.
+        """
+        #  reads the data member quint32
+        #      QRhiMetal::TessDrawArgs::NonIndexedArgs::firstInstance
+        return self.uglySide.call(
+            'ritual_get_9QRhiMetal12TessDrawArgs14NonIndexedArgs13firstInst'
+            'ance',
+        )
+
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+      @vertexCount.SET
+      def _setVertexCount(self, value: int) -> None:
+        """
+        Writes Qt's data member 'quint32
+        QRhiMetal::TessDrawArgs::NonIndexedArgs::vertexCount'. Anything but
+        what the member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, int):
+          raise TypeException('vertexCount', value, int)
+        #  writes the data member quint32
+        #      QRhiMetal::TessDrawArgs::NonIndexedArgs::vertexCount
+        self.uglySide.call(
+            'ritual_set_9QRhiMetal12TessDrawArgs14NonIndexedArgs11vertexCou'
+            'nt',
+            value,
+        )
+
+      @instanceCount.SET
+      def _setInstanceCount(self, value: int) -> None:
+        """
+        Writes Qt's data member 'quint32
+        QRhiMetal::TessDrawArgs::NonIndexedArgs::instanceCount'. Anything but
+        what the member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, int):
+          raise TypeException('instanceCount', value, int)
+        #  writes the data member quint32
+        #      QRhiMetal::TessDrawArgs::NonIndexedArgs::instanceCount
+        self.uglySide.call(
+            'ritual_set_9QRhiMetal12TessDrawArgs14NonIndexedArgs13instanceC'
+            'ount',
+            value,
+        )
+
+      @firstVertex.SET
+      def _setFirstVertex(self, value: int) -> None:
+        """
+        Writes Qt's data member 'quint32
+        QRhiMetal::TessDrawArgs::NonIndexedArgs::firstVertex'. Anything but
+        what the member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, int):
+          raise TypeException('firstVertex', value, int)
+        #  writes the data member quint32
+        #      QRhiMetal::TessDrawArgs::NonIndexedArgs::firstVertex
+        self.uglySide.call(
+            'ritual_set_9QRhiMetal12TessDrawArgs14NonIndexedArgs11firstVert'
+            'ex',
+            value,
+        )
+
+      @firstInstance.SET
+      def _setFirstInstance(self, value: int) -> None:
+        """
+        Writes Qt's data member 'quint32
+        QRhiMetal::TessDrawArgs::NonIndexedArgs::firstInstance'. Anything but
+        what the member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, int):
+          raise TypeException('firstInstance', value, int)
+        #  writes the data member quint32
+        #      QRhiMetal::TessDrawArgs::NonIndexedArgs::firstInstance
+        self.uglySide.call(
+            'ritual_set_9QRhiMetal12TessDrawArgs14NonIndexedArgs13firstInst'
+            'ance',
+            value,
+        )
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -370,9 +726,66 @@ class QRhiMetal(QRhiImplementation):
       #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+      def __copy__(self) -> NonIndexedArgs:
+        """
+        Gives a new QRhiMetal::TessDrawArgs::NonIndexedArgs made by Qt's copy
+        constructor: a C++ QRhiMetal::TessDrawArgs::NonIndexedArgs of its
+        own, which Python owns, holding what this one holds.
+        """
+        return QRhiMetal.TessDrawArgs.NonIndexedArgs(self)
+
+      def __deepcopy__(self, memo: dict) -> NonIndexedArgs:
+        """As '__copy__': C++ copies a QRhiMetal::TessDrawArgs::NonIndexedArgs whole."""
+        return QRhiMetal.TessDrawArgs.NonIndexedArgs(self)
+
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+      @overload()
+      def __init__(self) -> None:
+        """
+        Notes what was given, for Qt's
+        'QRhiMetal::TessDrawArgs::NonIndexedArgs::NonIndexedArgs()', which is
+        called at the first use.
+
+        Qt's own words:
+        https://doc.qt.io/qt-6/qrhimetal-tessdrawargs-nonindexedargs.html
+        """
+        #  QRhiMetal::TessDrawArgs::NonIndexedArgs::NonIndexedArgs()
+        self._noteCreation(
+            QRhiMetal.TessDrawArgs.NonIndexedArgs, lambda: Rituals.call(
+                'ritual_ZN9QRhiMetal12TessDrawArgs14NonIndexedArgsC1Ev',
+            ))
+
+      @overload(THIS)
+      def __init__(
+          self,
+          other: QRhiMetal.TessDrawArgs.NonIndexedArgs,
+      ) -> None:
+        """
+        Notes what was given, for Qt's
+        'QRhiMetal::TessDrawArgs::NonIndexedArgs::NonIndexedArgs(const
+        QRhiMetal::TessDrawArgs::NonIndexedArgs &other)', which is called at
+        the first use.
+
+        Qt's own words:
+        https://doc.qt.io/qt-6/qrhimetal-tessdrawargs-nonindexedargs.html
+
+        Parameters
+        ----------
+
+        other : QRhiMetal.TessDrawArgs.NonIndexedArgs
+          Passed on as a value: Qt reads the C++
+          QRhiMetal::TessDrawArgs::NonIndexedArgs, which stays Python's own.
+        """
+        #  QRhiMetal::TessDrawArgs::NonIndexedArgs::NonIndexedArgs(const
+        #      QRhiMetal::TessDrawArgs::NonIndexedArgs &other)
+        self._noteCreation(
+            QRhiMetal.TessDrawArgs.NonIndexedArgs, lambda: Rituals.call(
+                'ritual_ZN9QRhiMetal12TessDrawArgs14NonIndexedArgsC1ERKS1_',
+                self._valueOf(other),
+            ))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -416,6 +829,13 @@ class QRhiMetal(QRhiImplementation):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QRhiMetal::TessDrawArgs, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    cbD = Field()
 
     #  Virtual Variables
 
@@ -423,9 +843,37 @@ class QRhiMetal(QRhiImplementation):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @cbD.GET
+    def _getCbD(self) -> Optional[QMetalCommandBuffer]:
+      """
+      Reads Qt's data member 'QMetalCommandBuffer *
+      QRhiMetal::TessDrawArgs::cbD'.
+      """
+      #  reads the data member QMetalCommandBuffer *
+      #      QRhiMetal::TessDrawArgs::cbD
+      address = self.uglySide.call('ritual_get_9QRhiMetal12TessDrawArgs3cbD')
+      from . import QMetalCommandBuffer
+      return QMetalCommandBuffer._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @cbD.SET
+    def _setCbD(self, value: QMetalCommandBuffer) -> None:
+      """
+      Writes Qt's data member 'QMetalCommandBuffer *
+      QRhiMetal::TessDrawArgs::cbD'. Anything but what the member holds is
+      refused with 'TypeException'.
+      """
+      from . import QMetalCommandBuffer
+      if not isinstance(value, (QMetalCommandBuffer, NoneType)):
+        raise TypeException('cbD', value, QMetalCommandBuffer, NoneType)
+      #  writes the data member QMetalCommandBuffer *
+      #      QRhiMetal::TessDrawArgs::cbD
+      self.uglySide.call(
+          'ritual_set_9QRhiMetal12TessDrawArgs3cbD', self._addressOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -435,9 +883,59 @@ class QRhiMetal(QRhiImplementation):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> TessDrawArgs:
+      """
+      Gives a new QRhiMetal::TessDrawArgs made by Qt's copy constructor: a
+      C++ QRhiMetal::TessDrawArgs of its own, which Python owns, holding what
+      this one holds.
+      """
+      return QRhiMetal.TessDrawArgs(self)
+
+    def __deepcopy__(self, memo: dict) -> TessDrawArgs:
+      """As '__copy__': C++ copies a QRhiMetal::TessDrawArgs whole."""
+      return QRhiMetal.TessDrawArgs(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiMetal::TessDrawArgs::TessDrawArgs()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhimetal-tessdrawargs.html#TessDrawArgs
+      """
+      #  QRhiMetal::TessDrawArgs::TessDrawArgs()
+      self._noteCreation(QRhiMetal.TessDrawArgs, lambda: Rituals.call(
+          'ritual_ZN9QRhiMetal12TessDrawArgsC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QRhiMetal.TessDrawArgs) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiMetal::TessDrawArgs::TessDrawArgs(const QRhiMetal::TessDrawArgs
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhimetal-tessdrawargs.html#TessDrawArgs
+
+      Parameters
+      ----------
+
+      other : QRhiMetal.TessDrawArgs
+        Passed on as a value: Qt reads the C++ QRhiMetal::TessDrawArgs, which
+        stays Python's own.
+      """
+      #  QRhiMetal::TessDrawArgs::TessDrawArgs(const QRhiMetal::TessDrawArgs
+      #      &other)
+      self._noteCreation(QRhiMetal.TessDrawArgs, lambda: Rituals.call(
+          'ritual_ZN9QRhiMetal12TessDrawArgsC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -481,12 +979,123 @@ class QRhiMetal(QRhiImplementation):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiMetal, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  rhiFlags = Field()
+  importedDevice = Field()
+  importedCmdQueue = Field()
+  currentSwapChain = Field()
+  nativeHandlesStruct = Field()
+  driverInfoStruct = Field()
+  osMajor = Field()
+  osMinor = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @rhiFlags.GET
+  def _getRhiFlags(self) -> QRhi.Flags:
+    """
+    Reads Qt's data member 'QRhi::Flags QRhiMetal::rhiFlags'.
+    """
+    #  reads the data member QRhi::Flags QRhiMetal::rhiFlags
+    return QRhi.Flags(self.uglySide.call('ritual_get_9QRhiMetal8rhiFlags'))
+
+  @importedDevice.GET
+  def _getImportedDevice(self) -> bool:
+    """
+    Reads Qt's data member 'bool QRhiMetal::importedDevice'.
+    """
+    #  reads the data member bool QRhiMetal::importedDevice
+    return self.uglySide.call('ritual_get_9QRhiMetal14importedDevice')
+
+  @importedCmdQueue.GET
+  def _getImportedCmdQueue(self) -> bool:
+    """
+    Reads Qt's data member 'bool QRhiMetal::importedCmdQueue'.
+    """
+    #  reads the data member bool QRhiMetal::importedCmdQueue
+    return self.uglySide.call('ritual_get_9QRhiMetal16importedCmdQueue')
+
+  @currentSwapChain.GET
+  def _getCurrentSwapChain(self) -> Optional[QMetalSwapChain]:
+    """
+    Reads Qt's data member 'QMetalSwapChain * QRhiMetal::currentSwapChain'.
+    """
+    #  reads the data member QMetalSwapChain * QRhiMetal::currentSwapChain
+    address = self.uglySide.call('ritual_get_9QRhiMetal16currentSwapChain')
+    from . import QMetalSwapChain
+    return QMetalSwapChain._cuteAt(address)
+
+  @nativeHandlesStruct.GET
+  def _getNativeHandlesStruct(self) -> QRhiMetalNativeHandles:
+    """
+    Reads Qt's data member 'QRhiMetalNativeHandles
+    QRhiMetal::nativeHandlesStruct' in place: what it gives stands for the
+    member itself, and a change made through it changes this QRhiMetal. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QRhiMetalNativeHandles
+    #      QRhiMetal::nativeHandlesStruct
+    address = self.uglySide.call(
+        'ritual_get_9QRhiMetal19nativeHandlesStruct',
+    )
+    from . import QRhiMetalNativeHandles
+    return QRhiMetalNativeHandles._cuteInside(address, self)
+
+  @driverInfoStruct.GET
+  def _getDriverInfoStruct(self) -> QRhiDriverInfo:
+    """
+    Reads Qt's data member 'QRhiDriverInfo QRhiMetal::driverInfoStruct' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QRhiMetal. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRhiDriverInfo QRhiMetal::driverInfoStruct
+    address = self.uglySide.call('ritual_get_9QRhiMetal16driverInfoStruct')
+    from . import QRhiDriverInfo
+    return QRhiDriverInfo._cuteInside(address, self)
+
+  @osMajor.GET
+  def _getOsMajor(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QRhiMetal::osMajor'.
+    """
+    #  reads the data member quint32 QRhiMetal::osMajor
+    return self.uglySide.call('ritual_get_9QRhiMetal7osMajor')
+
+  @osMinor.GET
+  def _getOsMinor(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QRhiMetal::osMinor'.
+    """
+    #  reads the data member quint32 QRhiMetal::osMinor
+    return self.uglySide.call('ritual_get_9QRhiMetal7osMinor')
+
+  def supportedSampleCounts(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QRhiMetal::supportedSampleCounts() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhimetal.html#supportedSampleCounts
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QRhiMetal::supportedSampleCounts() const
+    address = self.uglySide.call(
+        'ritual_ZNK9QRhiMetal21supportedSampleCountsEv',
+    )
+    return QList[int]._cuteOwning(address)
 
   @overload(int)
   def supportedShadingRates(self, sampleCount: int) -> QList[QSize]:
@@ -671,6 +1280,107 @@ class QRhiMetal(QRhiImplementation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @rhiFlags.SET
+  def _setRhiFlags(self, value: QRhi.Flags) -> None:
+    """
+    Writes Qt's data member 'QRhi::Flags QRhiMetal::rhiFlags'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhi.Flags):
+      raise TypeException('rhiFlags', value, QRhi.Flags)
+    #  writes the data member QRhi::Flags QRhiMetal::rhiFlags
+    self.uglySide.call('ritual_set_9QRhiMetal8rhiFlags', value.value)
+
+  @importedDevice.SET
+  def _setImportedDevice(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QRhiMetal::importedDevice'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('importedDevice', value, bool)
+    #  writes the data member bool QRhiMetal::importedDevice
+    self.uglySide.call('ritual_set_9QRhiMetal14importedDevice', value)
+
+  @importedCmdQueue.SET
+  def _setImportedCmdQueue(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QRhiMetal::importedCmdQueue'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('importedCmdQueue', value, bool)
+    #  writes the data member bool QRhiMetal::importedCmdQueue
+    self.uglySide.call('ritual_set_9QRhiMetal16importedCmdQueue', value)
+
+  @currentSwapChain.SET
+  def _setCurrentSwapChain(self, value: QMetalSwapChain) -> None:
+    """
+    Writes Qt's data member 'QMetalSwapChain * QRhiMetal::currentSwapChain'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QMetalSwapChain
+    if not isinstance(value, (QMetalSwapChain, NoneType)):
+      raise TypeException(
+          'currentSwapChain', value, QMetalSwapChain, NoneType)
+    #  writes the data member QMetalSwapChain * QRhiMetal::currentSwapChain
+    self.uglySide.call(
+        'ritual_set_9QRhiMetal16currentSwapChain', self._addressOf(value),
+    )
+
+  @nativeHandlesStruct.SET
+  def _setNativeHandlesStruct(self, value: QRhiMetalNativeHandles) -> None:
+    """
+    Writes Qt's data member 'QRhiMetalNativeHandles
+    QRhiMetal::nativeHandlesStruct'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QRhiMetalNativeHandles
+    if not isinstance(value, QRhiMetalNativeHandles):
+      raise TypeException(
+          'nativeHandlesStruct', value, QRhiMetalNativeHandles)
+    #  writes the data member QRhiMetalNativeHandles
+    #      QRhiMetal::nativeHandlesStruct
+    self.uglySide.call(
+        'ritual_set_9QRhiMetal19nativeHandlesStruct', self._valueOf(value),
+    )
+
+  @driverInfoStruct.SET
+  def _setDriverInfoStruct(self, value: QRhiDriverInfo) -> None:
+    """
+    Writes Qt's data member 'QRhiDriverInfo QRhiMetal::driverInfoStruct'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QRhiDriverInfo
+    if not isinstance(value, QRhiDriverInfo):
+      raise TypeException('driverInfoStruct', value, QRhiDriverInfo)
+    #  writes the data member QRhiDriverInfo QRhiMetal::driverInfoStruct
+    self.uglySide.call(
+        'ritual_set_9QRhiMetal16driverInfoStruct', self._valueOf(value),
+    )
+
+  @osMajor.SET
+  def _setOsMajor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QRhiMetal::osMajor'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('osMajor', value, int)
+    #  writes the data member quint32 QRhiMetal::osMajor
+    self.uglySide.call('ritual_set_9QRhiMetal7osMajor', value)
+
+  @osMinor.SET
+  def _setOsMinor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QRhiMetal::osMinor'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('osMinor', value, int)
+    #  writes the data member quint32 QRhiMetal::osMinor
+    self.uglySide.call('ritual_set_9QRhiMetal7osMinor', value)
 
   @overload(QRhiCommandBuffer, QRhiGraphicsPipeline)
   @overload(QRhiCommandBuffer, NoneType)
@@ -958,13 +1668,17 @@ class QRhiMetal(QRhiImplementation):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QRhiMetal::QRhiMetal(QRhiMetalInitParams *params,
-    QRhiMetalNativeHandles *importDevice)': cannot be called and cannot be
-    called through the meta-object and cannot be copied: no header file has
-    its code, Qt's source does not mark it or its class for use from outside
-    Qt or writes it 'inline' or nowhere, and it is no signal, slot or
-    invokable function giving back nothing, of a class built on QObject, and
-    Qt's source has no code for it that could be told from the rest.
+    - Qt's 'QRhiMetal::QRhiMetal(QRhiMetalInitParams *params,
+      QRhiMetalNativeHandles *importDevice)': cannot be called and cannot be
+      called through the meta-object and cannot be copied: no header file has
+      its code, Qt's source does not mark it or its class for use from
+      outside Qt or writes it 'inline' or nowhere, and it is no signal, slot
+      or invokable function giving back nothing, of a class built on QObject,
+      and Qt's source has no code for it that could be told from the rest.
+    - Qt's 'QRhiMetal::QRhiMetal(const QRhiMetal &other)': leans on
+      'QRhiMetal::beginFrame(QRhiSwapChain*, QFlags<QRhi::BeginFrameFlag>)',
+      which Qt's source does not mark for use from outside Qt and has no code
+      for that could be taken.
     """
     raise NotImplementedError(
         "'QRhiMetal.__init__' has no cute function yet. Qt's "
@@ -975,7 +1689,11 @@ class QRhiMetal(QRhiImplementation):
         "class for use from outside Qt or writes it 'inline' or nowhere, "
         "and it is no signal, slot or invokable function giving back "
         "nothing, of a class built on QObject, and Qt's source has no code "
-        "for it that could be told from the rest.")
+        "for it that could be told from the rest. Qt's "
+        "'QRhiMetal::QRhiMetal(const QRhiMetal &other)': leans on "
+        "'QRhiMetal::beginFrame(QRhiSwapChain*, "
+        "QFlags<QRhi::BeginFrameFlag>)', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

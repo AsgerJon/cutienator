@@ -56,3 +56,25 @@ void ritual_own_ZN13QSGNodeDumper13visitChildrenEP7QSGNode(
     QSGNode *n) {
   self->QSGNodeDumper::visitChildren(n);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGNodeDumper::QSGNodeDumper(const QSGNodeDumper &other)
+extern "C" Q_DECL_EXPORT
+QSGNodeDumper *ritual_ZN13QSGNodeDumperC1ERKS_(const QSGNodeDumper *other) {
+  return new QSGNodeDumper(*other);
+}
+
+//  reads the data member int QSGNodeDumper::m_indent
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QSGNodeDumper8m_indent(QSGNodeDumper *self) {
+  return self->m_indent;
+}
+
+//  writes the data member int QSGNodeDumper::m_indent
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSGNodeDumper8m_indent(QSGNodeDumper *self, int value) {
+  self->m_indent = value;
+}

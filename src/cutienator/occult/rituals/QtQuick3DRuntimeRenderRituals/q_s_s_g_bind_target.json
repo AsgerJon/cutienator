@@ -12,6 +12,10 @@
     "ritual_ZNK14QSSGBindTarget8addDebugER6QDebug": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN14QSSGBindTargetD1Ev": ["nothing", "address"]
+    "ritual_ZN14QSSGBindTargetD1Ev": ["nothing", "address"],
+    "ritual_get_14QSSGBindTarget14m_outputFormat": ["address", "address"],
+    "ritual_set_14QSSGBindTarget14m_outputFormat": [
+      "nothing", "address", "address"
+    ]
   }
 }

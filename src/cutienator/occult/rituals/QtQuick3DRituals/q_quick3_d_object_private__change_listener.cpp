@@ -37,3 +37,49 @@ void ritual_ZN21QQuick3DObjectPrivate14ChangeListenerD1Ev(
     QQuick3DObjectPrivate::ChangeListener *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuick3DObjectPrivate::ChangeListener::ChangeListener(const
+//      QQuick3DObjectPrivate::ChangeListener &other)
+extern "C" Q_DECL_EXPORT
+QQuick3DObjectPrivate::ChangeListener *ritual_ZN21QQuick3DObjectPrivate14ChangeListenerC1ERKS0_(
+    const QQuick3DObjectPrivate::ChangeListener *other) {
+  return new QQuick3DObjectPrivate::ChangeListener(*other);
+}
+
+//  reads the data member QQuick3DObjectChangeListener *
+//      QQuick3DObjectPrivate::ChangeListener::listener
+extern "C" Q_DECL_EXPORT
+QQuick3DObjectChangeListener *ritual_get_21QQuick3DObjectPrivate14ChangeListener8listener(
+    QQuick3DObjectPrivate::ChangeListener *self) {
+  return self->listener;
+}
+
+//  writes the data member QQuick3DObjectChangeListener *
+//      QQuick3DObjectPrivate::ChangeListener::listener
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DObjectPrivate14ChangeListener8listener(
+    QQuick3DObjectPrivate::ChangeListener *self,
+    QQuick3DObjectChangeListener *value) {
+  self->listener = value;
+}
+
+//  reads the data member ChangeTypes
+//      QQuick3DObjectPrivate::ChangeListener::types
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuick3DObjectPrivate14ChangeListener5types(
+    QQuick3DObjectPrivate::ChangeListener *self) {
+  return static_cast<int>(self->types.toInt());
+}
+
+//  writes the data member ChangeTypes
+//      QQuick3DObjectPrivate::ChangeListener::types
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DObjectPrivate14ChangeListener5types(
+    QQuick3DObjectPrivate::ChangeListener *self,
+    int value) {
+  self->types = QFlags<QQuick3DObjectPrivate::ChangeType>::fromInt(value);
+}

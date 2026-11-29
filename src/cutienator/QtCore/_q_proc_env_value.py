@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -43,7 +45,9 @@ class QProcEnvValue(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QProcEnvValue that has a ritual and that Python can
   call so far, 3 names in all: '__eq__', 'bytes', 'string'. It can be made
-  from Python, in 3 ways; see '__init__'.
+  from Python, in 4 ways; see '__init__'. The data members of Qt's
+  QProcEnvValue that Python can read are attributes, 2 in all: 'byteValue',
+  'stringValue'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,12 +91,39 @@ class QProcEnvValue(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QProcEnvValue, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  byteValue = Field()
+  stringValue = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @byteValue.GET
+  def _getByteValue(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QProcEnvValue::byteValue' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QProcEnvValue. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray QProcEnvValue::byteValue
+    address = self.uglySide.call('ritual_get_13QProcEnvValue9byteValue')
+    from . import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @stringValue.GET
+  def _getStringValue(self) -> str:
+    """
+    Reads Qt's data member 'QString QProcEnvValue::stringValue'.
+    """
+    #  reads the data member QString QProcEnvValue::stringValue
+    return self.uglySide.call('ritual_get_13QProcEnvValue11stringValue')
 
   def bytes(self) -> QByteArray:
     """
@@ -130,6 +161,31 @@ class QProcEnvValue(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @byteValue.SET
+  def _setByteValue(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QProcEnvValue::byteValue'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('byteValue', value, QByteArray)
+    #  writes the data member QByteArray QProcEnvValue::byteValue
+    self.uglySide.call(
+        'ritual_set_13QProcEnvValue9byteValue', self._valueOf(value),
+    )
+
+  @stringValue.SET
+  def _setStringValue(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QProcEnvValue::stringValue'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('stringValue', value, str)
+    #  writes the data member QString QProcEnvValue::stringValue
+    self.uglySide.call('ritual_set_13QProcEnvValue11stringValue', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -137,6 +193,17 @@ class QProcEnvValue(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QProcEnvValue:
+    """
+    Gives a new QProcEnvValue made by Qt's copy constructor: a C++
+    QProcEnvValue of its own, which Python owns, holding what this one holds.
+    """
+    return QProcEnvValue(self)
+
+  def __deepcopy__(self, memo: dict) -> QProcEnvValue:
+    """As '__copy__': C++ copies a QProcEnvValue whole."""
+    return QProcEnvValue(self)
 
   @overload(THIS)
   def __eq__(self, other: QProcEnvValue) -> bool:
@@ -221,6 +288,26 @@ class QProcEnvValue(CuteMixin, metaclass=MetaCute):
     #  QProcEnvValue::QProcEnvValue(const QByteArray &value)
     self._noteCreation(QProcEnvValue, lambda: Rituals.call(
         'ritual_ZN13QProcEnvValueC1ERK10QByteArray', self._valueOf(value),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QProcEnvValue) -> None:
+    """
+    Notes what was given, for Qt's 'QProcEnvValue::QProcEnvValue(const
+    QProcEnvValue &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qprocenvvalue.html#QProcEnvValue
+
+    Parameters
+    ----------
+
+    other : QProcEnvValue
+      Passed on as a value: Qt reads the C++ QProcEnvValue, which stays
+      Python's own.
+    """
+    #  QProcEnvValue::QProcEnvValue(const QProcEnvValue &other)
+    self._noteCreation(QProcEnvValue, lambda: Rituals.call(
+        'ritual_ZN13QProcEnvValueC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

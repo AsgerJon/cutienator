@@ -15,6 +15,9 @@ from worktoy.dispatch import overload
 
 from ..Qt3DCore import Qt3DCore
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
 
 class QTextureImageDataGenerator(Qt3DCore.QAbstractFunctor):
   """
@@ -45,6 +48,13 @@ class QTextureImageDataGenerator(Qt3DCore.QAbstractFunctor):
     Qt3DRender::QTextureImageDataGenerator::operator()()': gives a type
     Python has no way to take yet.
 
+  What has no ritual
+  ------------------
+
+  1 of the 4 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -56,6 +66,9 @@ class QTextureImageDataGenerator(Qt3DCore.QAbstractFunctor):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DRender::QTextureImageDataGenerator.
+  - Each name of Qt's Qt3DRender::QTextureImageDataGenerator that has no cute
+    function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -134,6 +147,21 @@ class QTextureImageDataGenerator(Qt3DCore.QAbstractFunctor):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's
+    'Qt3DRender::QTextureImageDataGenerator::QTextureImageDataGenerator()':
+    the class is abstract, so C++ cannot make one, and the C++ class of ours
+    does not fill in every function it leaves open.
+    """
+    raise NotImplementedError(
+        "'Qt3DRender.QTextureImageDataGenerator.__init__' has no cute "
+        "function yet. Qt's "
+        "'Qt3DRender::QTextureImageDataGenerator::QTextureImageDataGenerator"
+        "()': the class is abstract, so C++ cannot make one, and the C++ "
+        "class of ours does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

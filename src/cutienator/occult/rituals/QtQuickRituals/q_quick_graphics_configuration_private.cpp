@@ -45,3 +45,93 @@ void ritual_ZN34QQuickGraphicsConfigurationPrivateD1Ev(
     QQuickGraphicsConfigurationPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qatomic.h>
+#include <QtCore/qbytearray.h>
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QAtomicInt QQuickGraphicsConfigurationPrivate::ref
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_34QQuickGraphicsConfigurationPrivate3ref(
+    QQuickGraphicsConfigurationPrivate *self) {
+  return &self->ref;
+}
+
+//  writes the data member QAtomicInt QQuickGraphicsConfigurationPrivate::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuickGraphicsConfigurationPrivate3ref(
+    QQuickGraphicsConfigurationPrivate *self,
+    const QAtomicInt *value) {
+  self->ref = *value;
+}
+
+//  reads the data member QByteArrayList
+//      QQuickGraphicsConfigurationPrivate::deviceExtensions
+extern "C" Q_DECL_EXPORT
+QList<QByteArray> *ritual_get_34QQuickGraphicsConfigurationPrivate16deviceExtensions(
+    QQuickGraphicsConfigurationPrivate *self) {
+  return &self->deviceExtensions;
+}
+
+//  writes the data member QByteArrayList
+//      QQuickGraphicsConfigurationPrivate::deviceExtensions
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuickGraphicsConfigurationPrivate16deviceExtensions(
+    QQuickGraphicsConfigurationPrivate *self,
+    const QList<QByteArray> *value) {
+  self->deviceExtensions = *value;
+}
+
+//  reads the data member Flags QQuickGraphicsConfigurationPrivate::flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_34QQuickGraphicsConfigurationPrivate5flags(
+    QQuickGraphicsConfigurationPrivate *self) {
+  return static_cast<int>(self->flags.toInt());
+}
+
+//  writes the data member Flags QQuickGraphicsConfigurationPrivate::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuickGraphicsConfigurationPrivate5flags(
+    QQuickGraphicsConfigurationPrivate *self,
+    int value) {
+  self->flags = QFlags<QQuickGraphicsConfigurationPrivate::Flag>::fromInt(value);
+}
+
+//  reads the data member QString
+//      QQuickGraphicsConfigurationPrivate::pipelineCacheSaveFile
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_34QQuickGraphicsConfigurationPrivate21pipelineCacheSaveFile(
+    QQuickGraphicsConfigurationPrivate *self) {
+  return new QString(self->pipelineCacheSaveFile);
+}
+
+//  writes the data member QString
+//      QQuickGraphicsConfigurationPrivate::pipelineCacheSaveFile
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuickGraphicsConfigurationPrivate21pipelineCacheSaveFile(
+    QQuickGraphicsConfigurationPrivate *self,
+    const QString *value) {
+  self->pipelineCacheSaveFile = *value;
+}
+
+//  reads the data member QString
+//      QQuickGraphicsConfigurationPrivate::pipelineCacheLoadFile
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_34QQuickGraphicsConfigurationPrivate21pipelineCacheLoadFile(
+    QQuickGraphicsConfigurationPrivate *self) {
+  return new QString(self->pipelineCacheLoadFile);
+}
+
+//  writes the data member QString
+//      QQuickGraphicsConfigurationPrivate::pipelineCacheLoadFile
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuickGraphicsConfigurationPrivate21pipelineCacheLoadFile(
+    QQuickGraphicsConfigurationPrivate *self,
+    const QString *value) {
+  self->pipelineCacheLoadFile = *value;
+}

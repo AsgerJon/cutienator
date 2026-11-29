@@ -5,6 +5,8 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_take_QPixmapCacheEntry": ["bool", "address", "chars", "address"]
+    "ritual_take_QPixmapCacheEntry": ["bool", "address", "chars", "address"],
+    "ritual_get_17QPixmapCacheEntry3key": ["address", "address"],
+    "ritual_set_17QPixmapCacheEntry3key": ["nothing", "address", "address"]
   }
 }

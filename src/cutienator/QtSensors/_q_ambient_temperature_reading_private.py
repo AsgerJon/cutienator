@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -35,7 +38,9 @@ class QAmbientTemperatureReadingPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QAmbientTemperatureReadingPrivate yet. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QAmbientTemperatureReadingPrivate that Python can read are attributes, 1 in
+  all: 'temperature'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,6 +87,12 @@ class QAmbientTemperatureReadingPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAmbientTemperatureReadingPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  temperature = Field()
 
   #  Virtual Variables
 
@@ -89,9 +100,36 @@ class QAmbientTemperatureReadingPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @temperature.GET
+  def _getTemperature(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QAmbientTemperatureReadingPrivate::temperature'.
+    """
+    #  reads the data member qreal
+    #      QAmbientTemperatureReadingPrivate::temperature
+    return self.uglySide.call(
+        'ritual_get_33QAmbientTemperatureReadingPrivate11temperature',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @temperature.SET
+  def _setTemperature(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QAmbientTemperatureReadingPrivate::temperature'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('temperature', value, int, float)
+    #  writes the data member qreal
+    #      QAmbientTemperatureReadingPrivate::temperature
+    self.uglySide.call(
+        'ritual_set_33QAmbientTemperatureReadingPrivate11temperature', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -100,6 +138,18 @@ class QAmbientTemperatureReadingPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QAmbientTemperatureReadingPrivate:
+    """
+    Gives a new QAmbientTemperatureReadingPrivate made by Qt's copy
+    constructor: a C++ QAmbientTemperatureReadingPrivate of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QAmbientTemperatureReadingPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QAmbientTemperatureReadingPrivate:
+    """As '__copy__': C++ copies a QAmbientTemperatureReadingPrivate whole."""
+    return QAmbientTemperatureReadingPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -119,6 +169,33 @@ class QAmbientTemperatureReadingPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QAmbientTemperatureReadingPrivate, lambda: Rituals.call(
             'ritual_ZN33QAmbientTemperatureReadingPrivateC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QAmbientTemperatureReadingPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAmbientTemperatureReadingPrivate::QAmbientTemperatureReadingPrivate(
+    const QAmbientTemperatureReadingPrivate &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qambienttemperaturereadingprivate.html
+
+    Parameters
+    ----------
+
+    other : QAmbientTemperatureReadingPrivate
+      Passed on as a value: Qt reads the C++
+      QAmbientTemperatureReadingPrivate, which stays Python's own.
+    """
+    #  QAmbientTemperatureReadingPrivate::
+    #      QAmbientTemperatureReadingPrivate(const
+    #      QAmbientTemperatureReadingPrivate &other)
+    self._noteCreation(
+        QAmbientTemperatureReadingPrivate, lambda: Rituals.call(
+            'ritual_ZN33QAmbientTemperatureReadingPrivateC1ERKS_',
+            self._valueOf(other),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

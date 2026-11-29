@@ -45,3 +45,39 @@ void ritual_ZN20QPhysicsCommandReset7executeERK17QDynamicRigidBodyRN5physx11PxRi
     physx::PxRigidBody *body) {
   self->execute(*rigidBody, *body);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qvectornd.h>
+
+//  reads the data member QVector3D QPhysicsCommandReset::position
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_20QPhysicsCommandReset8position(
+    QPhysicsCommandReset *self) {
+  return &self->position;
+}
+
+//  writes the data member QVector3D QPhysicsCommandReset::position
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPhysicsCommandReset8position(
+    QPhysicsCommandReset *self,
+    const QVector3D *value) {
+  self->position = *value;
+}
+
+//  reads the data member QVector3D QPhysicsCommandReset::eulerRotation
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_20QPhysicsCommandReset13eulerRotation(
+    QPhysicsCommandReset *self) {
+  return &self->eulerRotation;
+}
+
+//  writes the data member QVector3D QPhysicsCommandReset::eulerRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPhysicsCommandReset13eulerRotation(
+    QPhysicsCommandReset *self,
+    const QVector3D *value) {
+  self->eulerRotation = *value;
+}

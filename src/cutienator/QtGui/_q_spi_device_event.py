@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QSpiDeviceEvent(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,10 @@ class QSpiDeviceEvent(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSpiDeviceEvent yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's QSpiDeviceEvent yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QSpiDeviceEvent that Python
+  can read are attributes, 7 in all: 'type', 'id', 'hardwareCode',
+  'modifiers', 'timestamp', 'text', 'isText'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,6 +82,18 @@ class QSpiDeviceEvent(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSpiDeviceEvent, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  type = Field()
+  id = Field()
+  hardwareCode = Field()
+  modifiers = Field()
+  timestamp = Field()
+  text = Field()
+  isText = Field()
 
   #  Virtual Variables
 
@@ -81,9 +101,142 @@ class QSpiDeviceEvent(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @type.GET
+  def _getType(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int QSpiDeviceEvent::type'.
+    """
+    #  reads the data member unsigned int QSpiDeviceEvent::type
+    return self.uglySide.call('ritual_get_15QSpiDeviceEvent4type')
+
+  @id.GET
+  def _getId(self) -> int:
+    """
+    Reads Qt's data member 'int QSpiDeviceEvent::id'.
+    """
+    #  reads the data member int QSpiDeviceEvent::id
+    return self.uglySide.call('ritual_get_15QSpiDeviceEvent2id')
+
+  @hardwareCode.GET
+  def _getHardwareCode(self) -> int:
+    """
+    Reads Qt's data member 'int QSpiDeviceEvent::hardwareCode'.
+    """
+    #  reads the data member int QSpiDeviceEvent::hardwareCode
+    return self.uglySide.call('ritual_get_15QSpiDeviceEvent12hardwareCode')
+
+  @modifiers.GET
+  def _getModifiers(self) -> int:
+    """
+    Reads Qt's data member 'int QSpiDeviceEvent::modifiers'.
+    """
+    #  reads the data member int QSpiDeviceEvent::modifiers
+    return self.uglySide.call('ritual_get_15QSpiDeviceEvent9modifiers')
+
+  @timestamp.GET
+  def _getTimestamp(self) -> int:
+    """
+    Reads Qt's data member 'int QSpiDeviceEvent::timestamp'.
+    """
+    #  reads the data member int QSpiDeviceEvent::timestamp
+    return self.uglySide.call('ritual_get_15QSpiDeviceEvent9timestamp')
+
+  @text.GET
+  def _getText(self) -> str:
+    """
+    Reads Qt's data member 'QString QSpiDeviceEvent::text'.
+    """
+    #  reads the data member QString QSpiDeviceEvent::text
+    return self.uglySide.call('ritual_get_15QSpiDeviceEvent4text')
+
+  @isText.GET
+  def _getIsText(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSpiDeviceEvent::isText'.
+    """
+    #  reads the data member bool QSpiDeviceEvent::isText
+    return self.uglySide.call('ritual_get_15QSpiDeviceEvent6isText')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @type.SET
+  def _setType(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int QSpiDeviceEvent::type'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('type', value, int)
+    #  writes the data member unsigned int QSpiDeviceEvent::type
+    self.uglySide.call('ritual_set_15QSpiDeviceEvent4type', value)
+
+  @id.SET
+  def _setId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSpiDeviceEvent::id'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('id', value, int)
+    #  writes the data member int QSpiDeviceEvent::id
+    self.uglySide.call('ritual_set_15QSpiDeviceEvent2id', value)
+
+  @hardwareCode.SET
+  def _setHardwareCode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSpiDeviceEvent::hardwareCode'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hardwareCode', value, int)
+    #  writes the data member int QSpiDeviceEvent::hardwareCode
+    self.uglySide.call('ritual_set_15QSpiDeviceEvent12hardwareCode', value)
+
+  @modifiers.SET
+  def _setModifiers(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSpiDeviceEvent::modifiers'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('modifiers', value, int)
+    #  writes the data member int QSpiDeviceEvent::modifiers
+    self.uglySide.call('ritual_set_15QSpiDeviceEvent9modifiers', value)
+
+  @timestamp.SET
+  def _setTimestamp(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSpiDeviceEvent::timestamp'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('timestamp', value, int)
+    #  writes the data member int QSpiDeviceEvent::timestamp
+    self.uglySide.call('ritual_set_15QSpiDeviceEvent9timestamp', value)
+
+  @text.SET
+  def _setText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSpiDeviceEvent::text'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('text', value, str)
+    #  writes the data member QString QSpiDeviceEvent::text
+    self.uglySide.call('ritual_set_15QSpiDeviceEvent4text', value)
+
+  @isText.SET
+  def _setIsText(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSpiDeviceEvent::isText'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isText', value, bool)
+    #  writes the data member bool QSpiDeviceEvent::isText
+    self.uglySide.call('ritual_set_15QSpiDeviceEvent6isText', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -93,9 +246,56 @@ class QSpiDeviceEvent(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSpiDeviceEvent:
+    """
+    Gives a new QSpiDeviceEvent made by Qt's copy constructor: a C++
+    QSpiDeviceEvent of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSpiDeviceEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QSpiDeviceEvent:
+    """As '__copy__': C++ copies a QSpiDeviceEvent whole."""
+    return QSpiDeviceEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSpiDeviceEvent::QSpiDeviceEvent()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qspideviceevent.html#QSpiDeviceEvent
+    """
+    #  QSpiDeviceEvent::QSpiDeviceEvent()
+    self._noteCreation(QSpiDeviceEvent, lambda: Rituals.call(
+        'ritual_ZN15QSpiDeviceEventC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSpiDeviceEvent) -> None:
+    """
+    Notes what was given, for Qt's 'QSpiDeviceEvent::QSpiDeviceEvent(const
+    QSpiDeviceEvent &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qspideviceevent.html#QSpiDeviceEvent
+
+    Parameters
+    ----------
+
+    other : QSpiDeviceEvent
+      Passed on as a value: Qt reads the C++ QSpiDeviceEvent, which stays
+      Python's own.
+    """
+    #  QSpiDeviceEvent::QSpiDeviceEvent(const QSpiDeviceEvent &other)
+    self._noteCreation(QSpiDeviceEvent, lambda: Rituals.call(
+        'ritual_ZN15QSpiDeviceEventC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

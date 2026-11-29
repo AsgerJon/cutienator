@@ -273,6 +273,18 @@ class QPdfOutputIntent(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPdfOutputIntent:
+    """
+    Gives a new QPdfOutputIntent made by Qt's copy constructor: a C++
+    QPdfOutputIntent of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QPdfOutputIntent(self)
+
+  def __deepcopy__(self, memo: dict) -> QPdfOutputIntent:
+    """As '__copy__': C++ copies a QPdfOutputIntent whole."""
+    return QPdfOutputIntent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

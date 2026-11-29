@@ -5,6 +5,34 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN24QGles2UniformDescriptionD1Ev": ["nothing", "address"]
+    "ritual_ZN24QGles2UniformDescriptionD1Ev": ["nothing", "address"],
+    "ritual_ZN24QGles2UniformDescriptionC1Ev": ["address"],
+    "ritual_ZN24QGles2UniformDescriptionC1ERKS_": ["address", "address"],
+    "ritual_get_24QGles2UniformDescription4type": ["int", "address"],
+    "ritual_set_24QGles2UniformDescription4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QGles2UniformDescription12glslLocation": ["int", "address"],
+    "ritual_set_24QGles2UniformDescription12glslLocation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QGles2UniformDescription7binding": ["int", "address"],
+    "ritual_set_24QGles2UniformDescription7binding": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QGles2UniformDescription6offset": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QGles2UniformDescription6offset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24QGles2UniformDescription4size": ["unsigned int", "address"],
+    "ritual_set_24QGles2UniformDescription4size": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24QGles2UniformDescription8arrayDim": ["int", "address"],
+    "ritual_set_24QGles2UniformDescription8arrayDim": [
+      "nothing", "address", "int"
+    ]
   }
 }

@@ -329,3 +329,24 @@ extern "C" Q_DECL_EXPORT
 bool ritual_own_ZNK12QLottieRound11acceptsTrimEv(const QLottieRound *self) {
   return self->QLottieRound::acceptsTrim();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtLottie/6.12.0/QtLottie/private/qlottiespatialproperty_p.h>
+
+//  reads the data member QLottieSpatialProperty QLottieRound::m_position
+extern "C" Q_DECL_EXPORT
+QLottieSpatialProperty *ritual_get_12QLottieRound10m_position(
+    QLottieRound *self) {
+  return &self->m_position;
+}
+
+//  writes the data member QLottieSpatialProperty QLottieRound::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QLottieRound10m_position(
+    QLottieRound *self,
+    const QLottieSpatialProperty *value) {
+  self->m_position = *value;
+}

@@ -17,21 +17,24 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
+from . import QPainterPath
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional, Tuple
 
   from ..QtCore import QPointF
-  from . import QBezier, QPainterPath, QVectorPath
+  from . import QBezier, QVectorPath
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QPainterPath = WAIT['QPainterPath']
   QPointF = WAIT['QPointF']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -57,7 +60,11 @@ class QPainterPathPrivate(CuteMixin, metaclass=MetaCute):
   'elementAtLength', 'elementAtT', 'bezierAtT', 'appendTrimmedElement',
   'appendStartOfElement', 'appendEndOfElement', 'appendSliceOfElement',
   'appendElementRange', 'vectorPath'. It can be made from Python, in 3 ways;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QPainterPathPrivate that Python
+  can read are attributes, 12 in all: 'elements', 'm_runLengths', 'bounds',
+  'controlBounds', 'cStart', 'require_moveTo', 'dirtyBounds',
+  'dirtyControlBounds', 'dirtyRunLengths', 'convex', 'hasWindingFill',
+  'cacheEnabled'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -126,12 +133,160 @@ class QPainterPathPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPainterPathPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  elements = Field()
+  m_runLengths = Field()
+  bounds = Field()
+  controlBounds = Field()
+  cStart = Field()
+  require_moveTo = Field()
+  dirtyBounds = Field()
+  dirtyControlBounds = Field()
+  dirtyRunLengths = Field()
+  convex = Field()
+  hasWindingFill = Field()
+  cacheEnabled = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @elements.GET
+  def _getElements(self) -> QList[QPainterPath.Element]:
+    """
+    Reads Qt's data member 'QList<QPainterPath::Element>
+    QPainterPathPrivate::elements' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QPainterPathPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QPainterPath::Element>
+    #      QPainterPathPrivate::elements
+    address = self.uglySide.call('ritual_get_19QPainterPathPrivate8elements')
+    return QList[QPainterPath.Element]._cuteInside(address, self)
+
+  @m_runLengths.GET
+  def _getM_runLengths(self) -> QList[float]:
+    """
+    Reads Qt's data member 'QList<qreal> QPainterPathPrivate::m_runLengths'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QPainterPathPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<qreal> QPainterPathPrivate::m_runLengths
+    address = self.uglySide.call(
+        'ritual_get_19QPainterPathPrivate12m_runLengths',
+    )
+    return QList[float]._cuteInside(address, self)
+
+  @bounds.GET
+  def _getBounds(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QPainterPathPrivate::bounds' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QPainterPathPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRectF QPainterPathPrivate::bounds
+    address = self.uglySide.call('ritual_get_19QPainterPathPrivate6bounds')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @controlBounds.GET
+  def _getControlBounds(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QPainterPathPrivate::controlBounds' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPainterPathPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRectF QPainterPathPrivate::controlBounds
+    address = self.uglySide.call(
+        'ritual_get_19QPainterPathPrivate13controlBounds',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @cStart.GET
+  def _getCStart(self) -> int:
+    """
+    Reads Qt's data member 'int QPainterPathPrivate::cStart'.
+    """
+    #  reads the data member int QPainterPathPrivate::cStart
+    return self.uglySide.call('ritual_get_19QPainterPathPrivate6cStart')
+
+  @require_moveTo.GET
+  def _getRequire_moveTo(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPainterPathPrivate::require_moveTo'.
+    """
+    #  reads the data member bool QPainterPathPrivate::require_moveTo
+    return self.uglySide.call(
+        'ritual_get_19QPainterPathPrivate14require_moveTo',
+    )
+
+  @dirtyBounds.GET
+  def _getDirtyBounds(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPainterPathPrivate::dirtyBounds'.
+    """
+    #  reads the data member bool QPainterPathPrivate::dirtyBounds
+    return self.uglySide.call(
+        'ritual_get_19QPainterPathPrivate11dirtyBounds',
+    )
+
+  @dirtyControlBounds.GET
+  def _getDirtyControlBounds(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPainterPathPrivate::dirtyControlBounds'.
+    """
+    #  reads the data member bool QPainterPathPrivate::dirtyControlBounds
+    return self.uglySide.call(
+        'ritual_get_19QPainterPathPrivate18dirtyControlBounds',
+    )
+
+  @dirtyRunLengths.GET
+  def _getDirtyRunLengths(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPainterPathPrivate::dirtyRunLengths'.
+    """
+    #  reads the data member bool QPainterPathPrivate::dirtyRunLengths
+    return self.uglySide.call(
+        'ritual_get_19QPainterPathPrivate15dirtyRunLengths',
+    )
+
+  @convex.GET
+  def _getConvex(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPainterPathPrivate::convex'.
+    """
+    #  reads the data member bool QPainterPathPrivate::convex
+    return self.uglySide.call('ritual_get_19QPainterPathPrivate6convex')
+
+  @hasWindingFill.GET
+  def _getHasWindingFill(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPainterPathPrivate::hasWindingFill'.
+    """
+    #  reads the data member bool QPainterPathPrivate::hasWindingFill
+    return self.uglySide.call(
+        'ritual_get_19QPainterPathPrivate14hasWindingFill',
+    )
+
+  @cacheEnabled.GET
+  def _getCacheEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPainterPathPrivate::cacheEnabled'.
+    """
+    #  reads the data member bool QPainterPathPrivate::cacheEnabled
+    return self.uglySide.call(
+        'ritual_get_19QPainterPathPrivate12cacheEnabled',
+    )
 
   def isClosed(self) -> bool:
     """
@@ -216,6 +371,168 @@ class QPainterPathPrivate(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @elements.SET
+  def _setElements(self, value: QList[QPainterPath.Element]) -> None:
+    """
+    Writes Qt's data member 'QList<QPainterPath::Element>
+    QPainterPathPrivate::elements'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QPainterPath.Element](value)
+    if not isinstance(value, QList[QPainterPath.Element]):
+      raise TypeException('elements', value, QList[QPainterPath.Element])
+    #  writes the data member QList<QPainterPath::Element>
+    #      QPainterPathPrivate::elements
+    self.uglySide.call(
+        'ritual_set_19QPainterPathPrivate8elements', self._valueOf(value),
+    )
+
+  @m_runLengths.SET
+  def _setM_runLengths(self, value: QList[float]) -> None:
+    """
+    Writes Qt's data member 'QList<qreal> QPainterPathPrivate::m_runLengths'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[float](value)
+    if not isinstance(value, QList[float]):
+      raise TypeException('m_runLengths', value, QList[float])
+    #  writes the data member QList<qreal> QPainterPathPrivate::m_runLengths
+    self.uglySide.call(
+        'ritual_set_19QPainterPathPrivate12m_runLengths',
+        self._valueOf(value),
+    )
+
+  @bounds.SET
+  def _setBounds(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QPainterPathPrivate::bounds'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('bounds', value, QRectF)
+    #  writes the data member QRectF QPainterPathPrivate::bounds
+    self.uglySide.call(
+        'ritual_set_19QPainterPathPrivate6bounds', self._valueOf(value),
+    )
+
+  @controlBounds.SET
+  def _setControlBounds(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QPainterPathPrivate::controlBounds'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('controlBounds', value, QRectF)
+    #  writes the data member QRectF QPainterPathPrivate::controlBounds
+    self.uglySide.call(
+        'ritual_set_19QPainterPathPrivate13controlBounds',
+        self._valueOf(value),
+    )
+
+  @cStart.SET
+  def _setCStart(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPainterPathPrivate::cStart'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('cStart', value, int)
+    #  writes the data member int QPainterPathPrivate::cStart
+    self.uglySide.call('ritual_set_19QPainterPathPrivate6cStart', value)
+
+  @require_moveTo.SET
+  def _setRequire_moveTo(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPainterPathPrivate::require_moveTo'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('require_moveTo', value, bool)
+    #  writes the data member bool QPainterPathPrivate::require_moveTo
+    self.uglySide.call(
+        'ritual_set_19QPainterPathPrivate14require_moveTo', value,
+    )
+
+  @dirtyBounds.SET
+  def _setDirtyBounds(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPainterPathPrivate::dirtyBounds'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('dirtyBounds', value, bool)
+    #  writes the data member bool QPainterPathPrivate::dirtyBounds
+    self.uglySide.call(
+        'ritual_set_19QPainterPathPrivate11dirtyBounds', value,
+    )
+
+  @dirtyControlBounds.SET
+  def _setDirtyControlBounds(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPainterPathPrivate::dirtyControlBounds'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('dirtyControlBounds', value, bool)
+    #  writes the data member bool QPainterPathPrivate::dirtyControlBounds
+    self.uglySide.call(
+        'ritual_set_19QPainterPathPrivate18dirtyControlBounds', value,
+    )
+
+  @dirtyRunLengths.SET
+  def _setDirtyRunLengths(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPainterPathPrivate::dirtyRunLengths'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('dirtyRunLengths', value, bool)
+    #  writes the data member bool QPainterPathPrivate::dirtyRunLengths
+    self.uglySide.call(
+        'ritual_set_19QPainterPathPrivate15dirtyRunLengths', value,
+    )
+
+  @convex.SET
+  def _setConvex(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPainterPathPrivate::convex'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('convex', value, bool)
+    #  writes the data member bool QPainterPathPrivate::convex
+    self.uglySide.call('ritual_set_19QPainterPathPrivate6convex', value)
+
+  @hasWindingFill.SET
+  def _setHasWindingFill(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPainterPathPrivate::hasWindingFill'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasWindingFill', value, bool)
+    #  writes the data member bool QPainterPathPrivate::hasWindingFill
+    self.uglySide.call(
+        'ritual_set_19QPainterPathPrivate14hasWindingFill', value,
+    )
+
+  @cacheEnabled.SET
+  def _setCacheEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPainterPathPrivate::cacheEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('cacheEnabled', value, bool)
+    #  writes the data member bool QPainterPathPrivate::cacheEnabled
+    self.uglySide.call(
+        'ritual_set_19QPainterPathPrivate12cacheEnabled', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -223,6 +540,18 @@ class QPainterPathPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPainterPathPrivate:
+    """
+    Gives a new QPainterPathPrivate made by Qt's copy constructor: a C++
+    QPainterPathPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QPainterPathPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QPainterPathPrivate:
+    """As '__copy__': C++ copies a QPainterPathPrivate whole."""
+    return QPainterPathPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

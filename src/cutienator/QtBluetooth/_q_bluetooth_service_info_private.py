@@ -16,7 +16,10 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
+from ..cute import WAIT
 from ..QtCore import QObject
 from . import QBluetoothServiceInfo, QBluetoothUuid
 
@@ -24,6 +27,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QBluetoothServiceInfoPrivate(QObject):
@@ -40,7 +47,11 @@ class QBluetoothServiceInfoPrivate(QObject):
   Every function of Qt's QBluetoothServiceInfoPrivate that has a ritual and
   that Python can call so far, 3 names in all: 'metaObject',
   'protocolDescriptor', 'serverChannel'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QBluetoothServiceInfoPrivate that Python can read are
+  attributes, 6 in all: 'deviceInfo', 'service', 'serviceRecord',
+  'currentLocalAdapter', 'profilePath', 'registered'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,12 +110,108 @@ class QBluetoothServiceInfoPrivate(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBluetoothServiceInfoPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  deviceInfo = Field()
+  service = Field()
+  serviceRecord = Field()
+  currentLocalAdapter = Field()
+  profilePath = Field()
+  registered = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @deviceInfo.GET
+  def _getDeviceInfo(self) -> QBluetoothDeviceInfo:
+    """
+    Reads Qt's data member 'QBluetoothDeviceInfo
+    QBluetoothServiceInfoPrivate::deviceInfo' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QBluetoothServiceInfoPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QBluetoothDeviceInfo
+    #      QBluetoothServiceInfoPrivate::deviceInfo
+    address = self.uglySide.call(
+        'ritual_get_28QBluetoothServiceInfoPrivate10deviceInfo',
+    )
+    from . import QBluetoothDeviceInfo
+    return QBluetoothDeviceInfo._cuteInside(address, self)
+
+  @service.GET
+  def _getService(
+      self,
+  ) -> Optional[QtBluetoothPrivate.OrgBluezProfileManager1Interface]:
+    """
+    Reads Qt's data member
+    'QtBluetoothPrivate::OrgBluezProfileManager1Interface *
+    QBluetoothServiceInfoPrivate::service'.
+    """
+    #  reads the data member
+    #      QtBluetoothPrivate::OrgBluezProfileManager1Interface *
+    #      QBluetoothServiceInfoPrivate::service
+    address = self.uglySide.call(
+        'ritual_get_28QBluetoothServiceInfoPrivate7service',
+    )
+    return QtBluetoothPrivate.OrgBluezProfileManager1Interface._cuteAt(address)
+
+  @serviceRecord.GET
+  def _getServiceRecord(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QBluetoothServiceInfoPrivate::serviceRecord'.
+    """
+    #  reads the data member quint32
+    #      QBluetoothServiceInfoPrivate::serviceRecord
+    return self.uglySide.call(
+        'ritual_get_28QBluetoothServiceInfoPrivate13serviceRecord',
+    )
+
+  @currentLocalAdapter.GET
+  def _getCurrentLocalAdapter(self) -> QBluetoothAddress:
+    """
+    Reads Qt's data member 'QBluetoothAddress
+    QBluetoothServiceInfoPrivate::currentLocalAdapter' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QBluetoothServiceInfoPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QBluetoothAddress
+    #      QBluetoothServiceInfoPrivate::currentLocalAdapter
+    address = self.uglySide.call(
+        'ritual_get_28QBluetoothServiceInfoPrivate19currentLocalAdapter',
+    )
+    from . import QBluetoothAddress
+    return QBluetoothAddress._cuteInside(address, self)
+
+  @profilePath.GET
+  def _getProfilePath(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QBluetoothServiceInfoPrivate::profilePath'.
+    """
+    #  reads the data member QString
+    #      QBluetoothServiceInfoPrivate::profilePath
+    return self.uglySide.call(
+        'ritual_get_28QBluetoothServiceInfoPrivate11profilePath',
+    )
+
+  @registered.GET
+  def _getRegistered(self) -> bool:
+    """
+    Reads Qt's data member 'bool QBluetoothServiceInfoPrivate::registered'.
+    """
+    #  reads the data member bool QBluetoothServiceInfoPrivate::registered
+    return self.uglySide.call(
+        'ritual_get_28QBluetoothServiceInfoPrivate10registered',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -179,6 +286,105 @@ class QBluetoothServiceInfoPrivate(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @deviceInfo.SET
+  def _setDeviceInfo(self, value: QBluetoothDeviceInfo) -> None:
+    """
+    Writes Qt's data member 'QBluetoothDeviceInfo
+    QBluetoothServiceInfoPrivate::deviceInfo'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QBluetoothDeviceInfo
+    if not isinstance(value, QBluetoothDeviceInfo):
+      raise TypeException('deviceInfo', value, QBluetoothDeviceInfo)
+    #  writes the data member QBluetoothDeviceInfo
+    #      QBluetoothServiceInfoPrivate::deviceInfo
+    self.uglySide.call(
+        'ritual_set_28QBluetoothServiceInfoPrivate10deviceInfo',
+        self._valueOf(value),
+    )
+
+  @service.SET
+  def _setService(
+      self,
+      value: QtBluetoothPrivate.OrgBluezProfileManager1Interface,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QtBluetoothPrivate::OrgBluezProfileManager1Interface *
+    QBluetoothServiceInfoPrivate::service'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtBluetoothPrivate.OrgBluezProfileManager1Interface, NoneType)):
+      raise TypeException(
+          'service', value, QtBluetoothPrivate.OrgBluezProfileManager1Interface, NoneType)
+    #  writes the data member
+    #      QtBluetoothPrivate::OrgBluezProfileManager1Interface *
+    #      QBluetoothServiceInfoPrivate::service
+    self.uglySide.call(
+        'ritual_set_28QBluetoothServiceInfoPrivate7service',
+        self._addressOf(value),
+    )
+
+  @serviceRecord.SET
+  def _setServiceRecord(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QBluetoothServiceInfoPrivate::serviceRecord'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('serviceRecord', value, int)
+    #  writes the data member quint32
+    #      QBluetoothServiceInfoPrivate::serviceRecord
+    self.uglySide.call(
+        'ritual_set_28QBluetoothServiceInfoPrivate13serviceRecord', value,
+    )
+
+  @currentLocalAdapter.SET
+  def _setCurrentLocalAdapter(self, value: QBluetoothAddress) -> None:
+    """
+    Writes Qt's data member 'QBluetoothAddress
+    QBluetoothServiceInfoPrivate::currentLocalAdapter'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QBluetoothAddress
+    if not isinstance(value, QBluetoothAddress):
+      raise TypeException('currentLocalAdapter', value, QBluetoothAddress)
+    #  writes the data member QBluetoothAddress
+    #      QBluetoothServiceInfoPrivate::currentLocalAdapter
+    self.uglySide.call(
+        'ritual_set_28QBluetoothServiceInfoPrivate19currentLocalAdapter',
+        self._valueOf(value),
+    )
+
+  @profilePath.SET
+  def _setProfilePath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QBluetoothServiceInfoPrivate::profilePath'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('profilePath', value, str)
+    #  writes the data member QString
+    #      QBluetoothServiceInfoPrivate::profilePath
+    self.uglySide.call(
+        'ritual_set_28QBluetoothServiceInfoPrivate11profilePath', value,
+    )
+
+  @registered.SET
+  def _setRegistered(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QBluetoothServiceInfoPrivate::registered'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('registered', value, bool)
+    #  writes the data member bool QBluetoothServiceInfoPrivate::registered
+    self.uglySide.call(
+        'ritual_set_28QBluetoothServiceInfoPrivate10registered', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

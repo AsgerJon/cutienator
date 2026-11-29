@@ -16,9 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QPointF
@@ -45,8 +48,9 @@ class QColorVector(CuteMixin, metaclass=MetaCute):
   call so far, 17 names in all: 'fromXYChromaticity', 'isNull', 'isValid',
   'isValidChromaticity', '__mul__', '__add__', '__sub__', 'toChromaticity',
   'D50Chromaticity', 'D65Chromaticity', 'D50', 'D65', 'xyzToLab', 'labToXyz',
-  '__eq__', '__ne__', 'fastCbrt'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__eq__', '__ne__', 'fastCbrt'. It can be made from Python, in 3 ways; see
+  '__init__'. The data members of Qt's QColorVector that Python can read are
+  attributes, 4 in all: 'x', 'y', 'z', 'w'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -229,12 +233,53 @@ class QColorVector(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QColorVector, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  x = Field()
+  y = Field()
+  z = Field()
+  w = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @x.GET
+  def _getX(self) -> float:
+    """
+    Reads Qt's data member 'float QColorVector::x'.
+    """
+    #  reads the data member float QColorVector::x
+    return self.uglySide.call('ritual_get_12QColorVector1x')
+
+  @y.GET
+  def _getY(self) -> float:
+    """
+    Reads Qt's data member 'float QColorVector::y'.
+    """
+    #  reads the data member float QColorVector::y
+    return self.uglySide.call('ritual_get_12QColorVector1y')
+
+  @z.GET
+  def _getZ(self) -> float:
+    """
+    Reads Qt's data member 'float QColorVector::z'.
+    """
+    #  reads the data member float QColorVector::z
+    return self.uglySide.call('ritual_get_12QColorVector1z')
+
+  @w.GET
+  def _getW(self) -> float:
+    """
+    Reads Qt's data member 'float QColorVector::w'.
+    """
+    #  reads the data member float QColorVector::w
+    return self.uglySide.call('ritual_get_12QColorVector1w')
 
   def isNull(self) -> bool:
     """
@@ -309,6 +354,50 @@ class QColorVector(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @x.SET
+  def _setX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QColorVector::x'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('x', value, int, float)
+    #  writes the data member float QColorVector::x
+    self.uglySide.call('ritual_set_12QColorVector1x', value)
+
+  @y.SET
+  def _setY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QColorVector::y'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('y', value, int, float)
+    #  writes the data member float QColorVector::y
+    self.uglySide.call('ritual_set_12QColorVector1y', value)
+
+  @z.SET
+  def _setZ(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QColorVector::z'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('z', value, int, float)
+    #  writes the data member float QColorVector::z
+    self.uglySide.call('ritual_set_12QColorVector1z', value)
+
+  @w.SET
+  def _setW(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QColorVector::w'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('w', value, int, float)
+    #  writes the data member float QColorVector::w
+    self.uglySide.call('ritual_set_12QColorVector1w', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,6 +405,17 @@ class QColorVector(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QColorVector:
+    """
+    Gives a new QColorVector made by Qt's copy constructor: a C++
+    QColorVector of its own, which Python owns, holding what this one holds.
+    """
+    return QColorVector(self)
+
+  def __deepcopy__(self, memo: dict) -> QColorVector:
+    """As '__copy__': C++ copies a QColorVector whole."""
+    return QColorVector(self)
 
   @overload(float)
   def __mul__(self, f: float) -> QColorVector:
@@ -527,6 +627,26 @@ class QColorVector(CuteMixin, metaclass=MetaCute):
         'ritual_ZN12QColorVectorC1Effff', x, y, z, w,
     ))
 
+  @overload(THIS)
+  def __init__(self, other: QColorVector) -> None:
+    """
+    Notes what was given, for Qt's 'QColorVector::QColorVector(const
+    QColorVector &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolorvector.html#QColorVector
+
+    Parameters
+    ----------
+
+    other : QColorVector
+      Passed on as a value: Qt reads the C++ QColorVector, which stays
+      Python's own.
+    """
+    #  QColorVector::QColorVector(const QColorVector &other)
+    self._noteCreation(QColorVector, lambda: Rituals.call(
+        'ritual_ZN12QColorVectorC1ERKS_', self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -546,3 +666,16 @@ class QColorVector(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QColorVector>': the list of QColorVector, which
+#  'QList[QColorVector]' gives. It is made here, so that there is one as soon
+#  as there can be a QColorVector.
+QList.createKind(
+    QColorVector, 'value',
+    make='ritual_list_make_QColorVector',
+    add='ritual_list_add_QColorVector',
+    size='ritual_list_size_QColorVector',
+    at='ritual_list_at_QColorVector',
+    drop='ritual_list_drop_QColorVector',
+)

@@ -453,3 +453,38 @@ void ritual_ZN8Qt3DCore5Quick26QQuick3DMatrix4x4ValueTypeD1Ev(
     Qt3DCore::Quick::QQuick3DMatrix4x4ValueType *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DCore::Quick::QQuick3DMatrix4x4ValueType::QQuick3DMatrix4x4ValueType()
+extern "C" Q_DECL_EXPORT
+Qt3DCore::Quick::QQuick3DMatrix4x4ValueType *ritual_ZN8Qt3DCore5Quick26QQuick3DMatrix4x4ValueTypeC1Ev() {
+  return new Qt3DCore::Quick::QQuick3DMatrix4x4ValueType();
+}
+
+//  Qt3DCore::Quick::QQuick3DMatrix4x4ValueType::QQuick3DMatrix4x4ValueType(c
+//      onst Qt3DCore::Quick::QQuick3DMatrix4x4ValueType &other)
+extern "C" Q_DECL_EXPORT
+Qt3DCore::Quick::QQuick3DMatrix4x4ValueType *ritual_ZN8Qt3DCore5Quick26QQuick3DMatrix4x4ValueTypeC1ERKS1_(
+    const Qt3DCore::Quick::QQuick3DMatrix4x4ValueType *other) {
+  return new Qt3DCore::Quick::QQuick3DMatrix4x4ValueType(*other);
+}
+
+//  reads the data member QMatrix4x4
+//      Qt3DCore::Quick::QQuick3DMatrix4x4ValueType::v
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_8Qt3DCore5Quick26QQuick3DMatrix4x4ValueType1v(
+    Qt3DCore::Quick::QQuick3DMatrix4x4ValueType *self) {
+  return &self->v;
+}
+
+//  writes the data member QMatrix4x4
+//      Qt3DCore::Quick::QQuick3DMatrix4x4ValueType::v
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore5Quick26QQuick3DMatrix4x4ValueType1v(
+    Qt3DCore::Quick::QQuick3DMatrix4x4ValueType *self,
+    const QMatrix4x4 *value) {
+  self->v = *value;
+}

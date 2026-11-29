@@ -7,6 +7,20 @@
   "sigils": {
     "ritual_ZNK11SSAOMapPass8passTypeEv": ["int", "address"],
     "ritual_ZN11SSAOMapPass13resetForFrameEv": ["nothing", "address"],
-    "ritual_ZN11SSAOMapPassD1Ev": ["nothing", "address"]
+    "ritual_ZN11SSAOMapPassD1Ev": ["nothing", "address"],
+    "ritual_get_11SSAOMapPass15rhiDepthTexture": ["address", "address"],
+    "ritual_set_11SSAOMapPass15rhiDepthTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11SSAOMapPass6camera": ["address", "address"],
+    "ritual_set_11SSAOMapPass6camera": ["nothing", "address", "address"],
+    "ritual_get_11SSAOMapPass10aoSettings": ["address", "address"],
+    "ritual_set_11SSAOMapPass10aoSettings": ["nothing", "address", "address"],
+    "ritual_get_11SSAOMapPass2ps": ["address", "address"],
+    "ritual_set_11SSAOMapPass2ps": ["nothing", "address", "address"],
+    "ritual_get_11SSAOMapPass12rhiAoTexture": ["address", "address"],
+    "ritual_set_11SSAOMapPass12rhiAoTexture": [
+      "nothing", "address", "address"
+    ]
   }
 }

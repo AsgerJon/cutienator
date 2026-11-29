@@ -2192,3 +2192,425 @@ void ritual_drop_QMenuPrivate__QList_QPointer_QWidget(
 
 #endif  // QT_CONFIG(menu)
 #endif  // QT_CONFIG(menu)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(menu)
+#if QT_CONFIG(menu)
+#include <QtCore/qstring.h>
+
+//  reads the data member QList<QRect> QMenuPrivate::actionRects
+extern "C" Q_DECL_EXPORT
+QList<QRect> *ritual_get_12QMenuPrivate11actionRects(QMenuPrivate *self) {
+  return &self->actionRects;
+}
+
+//  writes the data member QList<QRect> QMenuPrivate::actionRects
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate11actionRects(
+    QMenuPrivate *self,
+    const QList<QRect> *value) {
+  self->actionRects = *value;
+}
+
+//  reads the data member QPointF QMenuPrivate::mousePopupPos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_12QMenuPrivate13mousePopupPos(QMenuPrivate *self) {
+  return &self->mousePopupPos;
+}
+
+//  writes the data member QPointF QMenuPrivate::mousePopupPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate13mousePopupPos(
+    QMenuPrivate *self,
+    const QPointF *value) {
+  self->mousePopupPos = *value;
+}
+
+//  reads the data member QAction * QMenuPrivate::currentAction
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_12QMenuPrivate13currentAction(QMenuPrivate *self) {
+  return self->currentAction;
+}
+
+//  writes the data member QAction * QMenuPrivate::currentAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate13currentAction(
+    QMenuPrivate *self,
+    QAction *value) {
+  self->currentAction = value;
+}
+
+//  reads the data member struct QMenuScroller * QMenuPrivate::scroll
+extern "C" Q_DECL_EXPORT
+struct QMenuPrivate::QMenuScroller *ritual_get_12QMenuPrivate6scroll(
+    QMenuPrivate *self) {
+  return self->scroll;
+}
+
+//  writes the data member struct QMenuScroller * QMenuPrivate::scroll
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate6scroll(
+    QMenuPrivate *self,
+    struct QMenuPrivate::QMenuScroller *value) {
+  self->scroll = value;
+}
+
+//  reads the data member QEventLoop * QMenuPrivate::eventLoop
+extern "C" Q_DECL_EXPORT
+QEventLoop *ritual_get_12QMenuPrivate9eventLoop(QMenuPrivate *self) {
+  return self->eventLoop;
+}
+
+//  writes the data member QEventLoop * QMenuPrivate::eventLoop
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate9eventLoop(
+    QMenuPrivate *self,
+    QEventLoop *value) {
+  self->eventLoop = value;
+}
+
+//  reads the data member QString QMenuPrivate::searchBuffer
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_12QMenuPrivate12searchBuffer(QMenuPrivate *self) {
+  return new QString(self->searchBuffer);
+}
+
+//  writes the data member QString QMenuPrivate::searchBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate12searchBuffer(
+    QMenuPrivate *self,
+    const QString *value) {
+  self->searchBuffer = *value;
+}
+
+//  reads the data member QMenuCaused QMenuPrivate::causedPopup
+extern "C" Q_DECL_EXPORT
+QMenuPrivate::QMenuCaused *ritual_get_12QMenuPrivate11causedPopup(
+    QMenuPrivate *self) {
+  return &self->causedPopup;
+}
+
+//  writes the data member QMenuCaused QMenuPrivate::causedPopup
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate11causedPopup(
+    QMenuPrivate *self,
+    const QMenuPrivate::QMenuCaused *value) {
+  self->causedPopup = *value;
+}
+
+//  reads the data member QAction * QMenuPrivate::menuAction
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_12QMenuPrivate10menuAction(QMenuPrivate *self) {
+  return self->menuAction;
+}
+
+//  writes the data member QAction * QMenuPrivate::menuAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate10menuAction(
+    QMenuPrivate *self,
+    QAction *value) {
+  self->menuAction = value;
+}
+
+//  reads the data member QAction * QMenuPrivate::defaultMenuAction
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_12QMenuPrivate17defaultMenuAction(QMenuPrivate *self) {
+  return self->defaultMenuAction;
+}
+
+//  writes the data member QAction * QMenuPrivate::defaultMenuAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate17defaultMenuAction(
+    QMenuPrivate *self,
+    QAction *value) {
+  self->defaultMenuAction = value;
+}
+
+//  reads the data member ScrollerTearOffItem *
+//      QMenuPrivate::scrollUpTearOffItem
+extern "C" Q_DECL_EXPORT
+QMenuPrivate::ScrollerTearOffItem *ritual_get_12QMenuPrivate19scrollUpTearOffItem(
+    QMenuPrivate *self) {
+  return self->scrollUpTearOffItem;
+}
+
+//  writes the data member ScrollerTearOffItem *
+//      QMenuPrivate::scrollUpTearOffItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate19scrollUpTearOffItem(
+    QMenuPrivate *self,
+    QMenuPrivate::ScrollerTearOffItem *value) {
+  self->scrollUpTearOffItem = value;
+}
+
+//  reads the data member ScrollerTearOffItem * QMenuPrivate::scrollDownItem
+extern "C" Q_DECL_EXPORT
+QMenuPrivate::ScrollerTearOffItem *ritual_get_12QMenuPrivate14scrollDownItem(
+    QMenuPrivate *self) {
+  return self->scrollDownItem;
+}
+
+//  writes the data member ScrollerTearOffItem * QMenuPrivate::scrollDownItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate14scrollDownItem(
+    QMenuPrivate *self,
+    QMenuPrivate::ScrollerTearOffItem *value) {
+  self->scrollDownItem = value;
+}
+
+//  reads the data member uint QMenuPrivate::maxIconWidth
+extern "C" Q_DECL_EXPORT
+uint ritual_get_12QMenuPrivate12maxIconWidth(QMenuPrivate *self) {
+  return self->maxIconWidth;
+}
+
+//  writes the data member uint QMenuPrivate::maxIconWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate12maxIconWidth(
+    QMenuPrivate *self,
+    uint value) {
+  self->maxIconWidth = value;
+}
+
+//  reads the data member uint QMenuPrivate::tabWidth
+extern "C" Q_DECL_EXPORT
+uint ritual_get_12QMenuPrivate8tabWidth(QMenuPrivate *self) {
+  return self->tabWidth;
+}
+
+//  writes the data member uint QMenuPrivate::tabWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate8tabWidth(QMenuPrivate *self, uint value) {
+  self->tabWidth = value;
+}
+
+//  reads the data member int QMenuPrivate::motions
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QMenuPrivate7motions(QMenuPrivate *self) {
+  return self->motions;
+}
+
+//  writes the data member int QMenuPrivate::motions
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate7motions(QMenuPrivate *self, int value) {
+  self->motions = value;
+}
+
+//  reads the data member int QMenuPrivate::mousePopupDelay
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QMenuPrivate15mousePopupDelay(QMenuPrivate *self) {
+  return self->mousePopupDelay;
+}
+
+//  writes the data member int QMenuPrivate::mousePopupDelay
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate15mousePopupDelay(
+    QMenuPrivate *self,
+    int value) {
+  self->mousePopupDelay = value;
+}
+
+//  reads the data member bool QMenuPrivate::activationRecursionGuard
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QMenuPrivate24activationRecursionGuard(
+    QMenuPrivate *self) {
+  return self->activationRecursionGuard;
+}
+
+//  writes the data member bool QMenuPrivate::activationRecursionGuard
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate24activationRecursionGuard(
+    QMenuPrivate *self,
+    bool value) {
+  self->activationRecursionGuard = value;
+}
+
+//  reads the data member quint8 QMenuPrivate::ncols
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_12QMenuPrivate5ncols(QMenuPrivate *self) {
+  return self->ncols;
+}
+
+//  writes the data member quint8 QMenuPrivate::ncols
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate5ncols(QMenuPrivate *self, quint8 value) {
+  self->ncols = value;
+}
+
+//  reads the data member bool QMenuPrivate::itemsDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QMenuPrivate10itemsDirty(QMenuPrivate *self) {
+  return self->itemsDirty;
+}
+
+//  writes the data member bool QMenuPrivate::itemsDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate10itemsDirty(QMenuPrivate *self, bool value) {
+  self->itemsDirty = value;
+}
+
+//  reads the data member bool QMenuPrivate::hasCheckableItems
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QMenuPrivate17hasCheckableItems(QMenuPrivate *self) {
+  return self->hasCheckableItems;
+}
+
+//  writes the data member bool QMenuPrivate::hasCheckableItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate17hasCheckableItems(
+    QMenuPrivate *self,
+    bool value) {
+  self->hasCheckableItems = value;
+}
+
+//  reads the data member bool QMenuPrivate::lastContextMenu
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QMenuPrivate15lastContextMenu(QMenuPrivate *self) {
+  return self->lastContextMenu;
+}
+
+//  writes the data member bool QMenuPrivate::lastContextMenu
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate15lastContextMenu(
+    QMenuPrivate *self,
+    bool value) {
+  self->lastContextMenu = value;
+}
+
+//  reads the data member bool QMenuPrivate::collapsibleSeparators
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QMenuPrivate21collapsibleSeparators(QMenuPrivate *self) {
+  return self->collapsibleSeparators;
+}
+
+//  writes the data member bool QMenuPrivate::collapsibleSeparators
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate21collapsibleSeparators(
+    QMenuPrivate *self,
+    bool value) {
+  self->collapsibleSeparators = value;
+}
+
+//  reads the data member bool QMenuPrivate::toolTipsVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QMenuPrivate15toolTipsVisible(QMenuPrivate *self) {
+  return self->toolTipsVisible;
+}
+
+//  writes the data member bool QMenuPrivate::toolTipsVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate15toolTipsVisible(
+    QMenuPrivate *self,
+    bool value) {
+  self->toolTipsVisible = value;
+}
+
+//  reads the data member bool QMenuPrivate::delayedPopupGuard
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QMenuPrivate17delayedPopupGuard(QMenuPrivate *self) {
+  return self->delayedPopupGuard;
+}
+
+//  writes the data member bool QMenuPrivate::delayedPopupGuard
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate17delayedPopupGuard(
+    QMenuPrivate *self,
+    bool value) {
+  self->delayedPopupGuard = value;
+}
+
+//  reads the data member bool QMenuPrivate::hasReceievedEnter
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QMenuPrivate17hasReceievedEnter(QMenuPrivate *self) {
+  return self->hasReceievedEnter;
+}
+
+//  writes the data member bool QMenuPrivate::hasReceievedEnter
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate17hasReceievedEnter(
+    QMenuPrivate *self,
+    bool value) {
+  self->hasReceievedEnter = value;
+}
+
+//  reads the data member bool QMenuPrivate::hasHadMouse
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QMenuPrivate11hasHadMouse(QMenuPrivate *self) {
+  return self->hasHadMouse;
+}
+
+//  writes the data member bool QMenuPrivate::hasHadMouse
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate11hasHadMouse(QMenuPrivate *self, bool value) {
+  self->hasHadMouse = value;
+}
+
+//  reads the data member bool QMenuPrivate::aboutToHide
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QMenuPrivate11aboutToHide(QMenuPrivate *self) {
+  return self->aboutToHide;
+}
+
+//  writes the data member bool QMenuPrivate::aboutToHide
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate11aboutToHide(QMenuPrivate *self, bool value) {
+  self->aboutToHide = value;
+}
+
+//  reads the data member bool QMenuPrivate::tearoff
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QMenuPrivate7tearoff(QMenuPrivate *self) {
+  return self->tearoff;
+}
+
+//  writes the data member bool QMenuPrivate::tearoff
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate7tearoff(QMenuPrivate *self, bool value) {
+  self->tearoff = value;
+}
+
+//  reads the data member bool QMenuPrivate::tornoff
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QMenuPrivate7tornoff(QMenuPrivate *self) {
+  return self->tornoff;
+}
+
+//  writes the data member bool QMenuPrivate::tornoff
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate7tornoff(QMenuPrivate *self, bool value) {
+  self->tornoff = value;
+}
+
+//  reads the data member bool QMenuPrivate::tearoffHighlighted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QMenuPrivate18tearoffHighlighted(QMenuPrivate *self) {
+  return self->tearoffHighlighted;
+}
+
+//  writes the data member bool QMenuPrivate::tearoffHighlighted
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate18tearoffHighlighted(
+    QMenuPrivate *self,
+    bool value) {
+  self->tearoffHighlighted = value;
+}
+
+//  reads the data member bool QMenuPrivate::doChildEffects
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QMenuPrivate14doChildEffects(QMenuPrivate *self) {
+  return self->doChildEffects;
+}
+
+//  writes the data member bool QMenuPrivate::doChildEffects
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate14doChildEffects(
+    QMenuPrivate *self,
+    bool value) {
+  self->doChildEffects = value;
+}
+
+#endif  // QT_CONFIG(menu)
+#endif  // QT_CONFIG(menu)

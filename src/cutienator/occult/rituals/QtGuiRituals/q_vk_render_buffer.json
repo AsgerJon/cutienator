@@ -11,6 +11,26 @@
     "ritual_ZNK15QVkRenderBuffer13backingFormatEv": ["int", "address"],
     "ritual_take_QVkRenderBuffer": ["bool", "address", "chars", "address"],
     "ritual_own_ZN15QVkRenderBuffer7destroyEv": ["nothing", "address"],
-    "ritual_own_ZNK15QVkRenderBuffer13backingFormatEv": ["int", "address"]
+    "ritual_own_ZNK15QVkRenderBuffer13backingFormatEv": ["int", "address"],
+    "ritual_get_15QVkRenderBuffer6memory": ["address", "address"],
+    "ritual_set_15QVkRenderBuffer6memory": ["nothing", "address", "address"],
+    "ritual_get_15QVkRenderBuffer5image": ["address", "address"],
+    "ritual_set_15QVkRenderBuffer5image": ["nothing", "address", "address"],
+    "ritual_get_15QVkRenderBuffer9imageView": ["address", "address"],
+    "ritual_set_15QVkRenderBuffer9imageView": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QVkRenderBuffer14backingTexture": ["address", "address"],
+    "ritual_set_15QVkRenderBuffer14backingTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QVkRenderBuffer19lastActiveFrameSlot": ["int", "address"],
+    "ritual_set_15QVkRenderBuffer19lastActiveFrameSlot": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QVkRenderBuffer10generation": ["unsigned int", "address"],
+    "ritual_set_15QVkRenderBuffer10generation": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

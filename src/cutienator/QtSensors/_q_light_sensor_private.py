@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QSensorPrivate
@@ -32,7 +34,9 @@ class QLightSensorPrivate(QSensorPrivate):
   -----------
 
   No function of Qt's QLightSensorPrivate yet. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's QLightSensorPrivate that
+  Python can read are attributes, 1 in all: 'fieldOfView'; see the section
+  'NAMESPACE'.
 
   What to expect
   --------------
@@ -64,6 +68,12 @@ class QLightSensorPrivate(QSensorPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLightSensorPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  fieldOfView = Field()
 
   #  Virtual Variables
 
@@ -71,9 +81,32 @@ class QLightSensorPrivate(QSensorPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @fieldOfView.GET
+  def _getFieldOfView(self) -> float:
+    """
+    Reads Qt's data member 'qreal QLightSensorPrivate::fieldOfView'.
+    """
+    #  reads the data member qreal QLightSensorPrivate::fieldOfView
+    return self.uglySide.call(
+        'ritual_get_19QLightSensorPrivate11fieldOfView',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @fieldOfView.SET
+  def _setFieldOfView(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QLightSensorPrivate::fieldOfView'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('fieldOfView', value, int, float)
+    #  writes the data member qreal QLightSensorPrivate::fieldOfView
+    self.uglySide.call(
+        'ritual_set_19QLightSensorPrivate11fieldOfView', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

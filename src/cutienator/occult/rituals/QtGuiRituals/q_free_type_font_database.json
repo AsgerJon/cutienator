@@ -54,6 +54,8 @@
     ],
     "ritual_own_ZNK21QFreeTypeFontDatabase19supportsColrv0FontsEv": [
       "bool", "address"
-    ]
+    ],
+    "ritual_ZN21QFreeTypeFontDatabaseC1Ev": ["address"],
+    "ritual_ZN21QFreeTypeFontDatabaseC1ERKS_": ["address", "address"]
   }
 }

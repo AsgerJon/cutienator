@@ -15,19 +15,22 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from . import QRemoteObjectNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QIODevice, QMetaObject, QUrl
+  from ..QtCore import QAbstractItemModel, QIODevice, QItemSelectionModel
+  from ..QtCore import QMetaObject, QUrl
   from . import QRemoteObjectHostBasePrivate, SourceApiMap
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAbstractItemModel = WAIT['QAbstractItemModel']
   QIODevice = WAIT['QIODevice']
+  QItemSelectionModel = WAIT['QItemSelectionModel']
   QRemoteObjectHostBasePrivate = WAIT['QRemoteObjectHostBasePrivate']
   QUrl = WAIT['QUrl']
   SourceApiMap = WAIT['SourceApiMap']
@@ -63,9 +66,6 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QRemoteObjectHostBase::~QRemoteObjectHostBase()': the destructor:
     Python never removes a C++ QRemoteObjectHostBase.
-  - Qt's 'bool QRemoteObjectHostBase::enableRemoting(QAbstractItemModel
-    *model, const QString &name, const QList<int> roles, QItemSelectionModel
-    *selectionModel)': takes a type Python has no way to hand over yet.
   - Qt's 'bool QRemoteObjectHostBase::proxy(const QUrl &registryUrl, const
     QUrl &hostUrl, RemoteObjectNameFilter filter)': takes a type Python has
     no way to hand over yet.
@@ -407,6 +407,56 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
         'ritual_ZN21QRemoteObjectHostBase14enableRemotingEP7QObjectRK7QStri'
         'ng',
         self._addressOf(object, 'QObject'), name,
+    )
+
+  @overload(QAbstractItemModel, str, QList[int])
+  @overload(NoneType, str, QList[int])
+  @overload(QAbstractItemModel, str, QList[int], QItemSelectionModel)
+  @overload(QAbstractItemModel, str, QList[int], NoneType)
+  @overload(NoneType, str, QList[int], QItemSelectionModel)
+  @overload(NoneType, str, QList[int], NoneType)
+  def enableRemoting(
+      self,
+      model: Optional[QAbstractItemModel],
+      name: str,
+      roles: QList[int],
+      selectionModel: Optional[QItemSelectionModel] = None,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QRemoteObjectHostBase::enableRemoting(QAbstractItemModel
+    *model, const QString &name, const QList<int> roles, QItemSelectionModel
+    *selectionModel)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjecthostbase.html#enableRemoting
+
+    Parameters
+    ----------
+
+    model : Optional[QAbstractItemModel]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    roles : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    selectionModel : Optional[QItemSelectionModel]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  bool QRemoteObjectHostBase::enableRemoting(QAbstractItemModel *model,
+    #      const QString &name, const QList<int> roles, QItemSelectionModel
+    #      *selectionModel)
+    return self.uglySide.call(
+        'ritual_ZN21QRemoteObjectHostBase14enableRemotingEP18QAbstractItemM'
+        'odelRK7QString5QListIiEP19QItemSelectionModel',
+        self._addressOf(model), name, self._valueOf(roles),
+        self._addressOf(selectionModel),
     )
 
   @overload(QObject, SourceApiMap)

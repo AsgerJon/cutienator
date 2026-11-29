@@ -128,3 +128,42 @@ bool ritual_own_ZNK16QSvgOpacityStyle9isDefaultEv(
     const QSvgOpacityStyle *self) {
   return self->QSvgOpacityStyle::isDefault();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSvgOpacityStyle::QSvgOpacityStyle(const QSvgOpacityStyle &other)
+extern "C" Q_DECL_EXPORT
+QSvgOpacityStyle *ritual_ZN16QSvgOpacityStyleC1ERKS_(
+    const QSvgOpacityStyle *other) {
+  return new CuteQSvgOpacityStyle(*other);
+}
+
+//  reads the data member qreal QSvgOpacityStyle::m_opacity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QSvgOpacityStyle9m_opacity(QSvgOpacityStyle *self) {
+  return self->m_opacity;
+}
+
+//  writes the data member qreal QSvgOpacityStyle::m_opacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSvgOpacityStyle9m_opacity(
+    QSvgOpacityStyle *self,
+    qreal value) {
+  self->m_opacity = value;
+}
+
+//  reads the data member qreal QSvgOpacityStyle::m_oldOpacity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QSvgOpacityStyle12m_oldOpacity(QSvgOpacityStyle *self) {
+  return self->m_oldOpacity;
+}
+
+//  writes the data member qreal QSvgOpacityStyle::m_oldOpacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSvgOpacityStyle12m_oldOpacity(
+    QSvgOpacityStyle *self,
+    qreal value) {
+  self->m_oldOpacity = value;
+}

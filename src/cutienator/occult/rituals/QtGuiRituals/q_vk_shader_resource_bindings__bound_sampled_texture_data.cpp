@@ -23,3 +23,43 @@ void ritual_ZN25QVkShaderResourceBindings23BoundSampledTextureDataD1Ev(
 }
 
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(vulkan)
+
+//  QVkShaderResourceBindings::BoundSampledTextureData::BoundSampledTextureDa
+//      ta()
+extern "C" Q_DECL_EXPORT
+QVkShaderResourceBindings::BoundSampledTextureData *ritual_ZN25QVkShaderResourceBindings23BoundSampledTextureDataC1Ev() {
+  return new QVkShaderResourceBindings::BoundSampledTextureData();
+}
+
+//  QVkShaderResourceBindings::BoundSampledTextureData::BoundSampledTextureDa
+//      ta(const QVkShaderResourceBindings::BoundSampledTextureData &other)
+extern "C" Q_DECL_EXPORT
+QVkShaderResourceBindings::BoundSampledTextureData *ritual_ZN25QVkShaderResourceBindings23BoundSampledTextureDataC1ERKS0_(
+    const QVkShaderResourceBindings::BoundSampledTextureData *other) {
+  return new QVkShaderResourceBindings::BoundSampledTextureData(*other);
+}
+
+//  reads the data member int
+//      QVkShaderResourceBindings::BoundSampledTextureData::count
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QVkShaderResourceBindings23BoundSampledTextureData5count(
+    QVkShaderResourceBindings::BoundSampledTextureData *self) {
+  return self->count;
+}
+
+//  writes the data member int
+//      QVkShaderResourceBindings::BoundSampledTextureData::count
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QVkShaderResourceBindings23BoundSampledTextureData5count(
+    QVkShaderResourceBindings::BoundSampledTextureData *self,
+    int value) {
+  self->count = value;
+}
+
+#endif  // QT_CONFIG(vulkan)

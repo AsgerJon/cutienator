@@ -5,6 +5,8 @@
     "pes_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN28QWebEngineLoadingInfoDerivedD1Ev": ["nothing", "address"]
+    "ritual_ZN28QWebEngineLoadingInfoDerivedD1Ev": ["nothing", "address"],
+    "ritual_ZN28QWebEngineLoadingInfoDerivedC1Ev": ["address"],
+    "ritual_ZN28QWebEngineLoadingInfoDerivedC1ERKS_": ["address", "address"]
   }
 }

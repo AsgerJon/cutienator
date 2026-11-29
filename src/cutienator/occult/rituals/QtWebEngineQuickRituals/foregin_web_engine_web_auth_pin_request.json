@@ -10,6 +10,10 @@
     ],
     "ritual_ZN33ForeginWebEngineWebAuthPinRequestD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN33ForeginWebEngineWebAuthPinRequestC1Ev": ["address"],
+    "ritual_ZN33ForeginWebEngineWebAuthPinRequestC1ERKS_": [
+      "address", "address"
     ]
   }
 }

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,7 +48,10 @@ class DomItem(CuteMixin, metaclass=MetaCute):
   'hasAttributeColumn', 'attributeColumn', 'setAttributeColumn',
   'clearAttributeColumn', 'elementProperty', 'setElementProperty',
   'elementItem', 'setElementItem'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's DomItem that Python can read are
+  attributes, 7 in all: 'm_attr_row', 'm_has_attr_row', 'm_attr_column',
+  'm_has_attr_column', 'm_children', 'm_property', 'm_item'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,12 +93,88 @@ class DomItem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomItem, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_attr_row = Field()
+  m_has_attr_row = Field()
+  m_attr_column = Field()
+  m_has_attr_column = Field()
+  m_children = Field()
+  m_property = Field()
+  m_item = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_row.GET
+  def _getM_attr_row(self) -> int:
+    """
+    Reads Qt's data member 'int DomItem::m_attr_row'.
+    """
+    #  reads the data member int DomItem::m_attr_row
+    return self.uglySide.call('ritual_get_7DomItem10m_attr_row')
+
+  @m_has_attr_row.GET
+  def _getM_has_attr_row(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomItem::m_has_attr_row'.
+    """
+    #  reads the data member bool DomItem::m_has_attr_row
+    return self.uglySide.call('ritual_get_7DomItem14m_has_attr_row')
+
+  @m_attr_column.GET
+  def _getM_attr_column(self) -> int:
+    """
+    Reads Qt's data member 'int DomItem::m_attr_column'.
+    """
+    #  reads the data member int DomItem::m_attr_column
+    return self.uglySide.call('ritual_get_7DomItem13m_attr_column')
+
+  @m_has_attr_column.GET
+  def _getM_has_attr_column(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomItem::m_has_attr_column'.
+    """
+    #  reads the data member bool DomItem::m_has_attr_column
+    return self.uglySide.call('ritual_get_7DomItem17m_has_attr_column')
+
+  @m_children.GET
+  def _getM_children(self) -> int:
+    """
+    Reads Qt's data member 'uint DomItem::m_children'.
+    """
+    #  reads the data member uint DomItem::m_children
+    return self.uglySide.call('ritual_get_7DomItem10m_children')
+
+  @m_property.GET
+  def _getM_property(self) -> QList[DomProperty]:
+    """
+    Reads Qt's data member 'QList<DomProperty *> DomItem::m_property' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this DomItem. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<DomProperty *> DomItem::m_property
+    address = self.uglySide.call('ritual_get_7DomItem10m_property')
+    from . import DomProperty
+    return QList[DomProperty]._cuteInside(address, self)
+
+  @m_item.GET
+  def _getM_item(self) -> QList[DomItem]:
+    """
+    Reads Qt's data member 'QList<DomItem *> DomItem::m_item' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this DomItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<DomItem *> DomItem::m_item
+    address = self.uglySide.call('ritual_get_7DomItem6m_item')
+    return QList[DomItem]._cuteInside(address, self)
 
   def hasAttributeRow(self) -> bool:
     """
@@ -167,6 +248,90 @@ class DomItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_row.SET
+  def _setM_attr_row(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomItem::m_attr_row'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_attr_row', value, int)
+    #  writes the data member int DomItem::m_attr_row
+    self.uglySide.call('ritual_set_7DomItem10m_attr_row', value)
+
+  @m_has_attr_row.SET
+  def _setM_has_attr_row(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomItem::m_has_attr_row'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_row', value, bool)
+    #  writes the data member bool DomItem::m_has_attr_row
+    self.uglySide.call('ritual_set_7DomItem14m_has_attr_row', value)
+
+  @m_attr_column.SET
+  def _setM_attr_column(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomItem::m_attr_column'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_attr_column', value, int)
+    #  writes the data member int DomItem::m_attr_column
+    self.uglySide.call('ritual_set_7DomItem13m_attr_column', value)
+
+  @m_has_attr_column.SET
+  def _setM_has_attr_column(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomItem::m_has_attr_column'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_column', value, bool)
+    #  writes the data member bool DomItem::m_has_attr_column
+    self.uglySide.call('ritual_set_7DomItem17m_has_attr_column', value)
+
+  @m_children.SET
+  def _setM_children(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint DomItem::m_children'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_children', value, int)
+    #  writes the data member uint DomItem::m_children
+    self.uglySide.call('ritual_set_7DomItem10m_children', value)
+
+  @m_property.SET
+  def _setM_property(self, value: QList[DomProperty]) -> None:
+    """
+    Writes Qt's data member 'QList<DomProperty *> DomItem::m_property'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomProperty
+    if isinstance(value, (list, tuple)):
+      value = QList[DomProperty](value)
+    if not isinstance(value, QList[DomProperty]):
+      raise TypeException('m_property', value, QList[DomProperty])
+    #  writes the data member QList<DomProperty *> DomItem::m_property
+    self.uglySide.call(
+        'ritual_set_7DomItem10m_property', self._valueOf(value),
+    )
+
+  @m_item.SET
+  def _setM_item(self, value: QList[DomItem]) -> None:
+    """
+    Writes Qt's data member 'QList<DomItem *> DomItem::m_item'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[DomItem](value)
+    if not isinstance(value, QList[DomItem]):
+      raise TypeException('m_item', value, QList[DomItem])
+    #  writes the data member QList<DomItem *> DomItem::m_item
+    self.uglySide.call('ritual_set_7DomItem6m_item', self._valueOf(value))
 
   @overload(int)
   def setAttributeRow(self, a: int) -> None:

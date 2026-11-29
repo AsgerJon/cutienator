@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,7 +46,9 @@ class QDBusSignature(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QDBusSignature that has a ritual and that Python can
   call so far, 4 names in all: 'swap', 'setSignature', 'signature',
-  'doCheck'. It can be made from Python, in 3 ways; see '__init__'.
+  'doCheck'. It can be made from Python, in 4 ways; see '__init__'. The data
+  members of Qt's QDBusSignature that Python can read are attributes, 1 in
+  all: 'm_signature'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,12 +97,26 @@ class QDBusSignature(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDBusSignature, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_signature = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_signature.GET
+  def _getM_signature(self) -> str:
+    """
+    Reads Qt's data member 'QString QDBusSignature::m_signature'.
+    """
+    #  reads the data member QString QDBusSignature::m_signature
+    return self.uglySide.call('ritual_get_14QDBusSignature11m_signature')
 
   def signature(self) -> str:
     """
@@ -118,6 +136,17 @@ class QDBusSignature(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_signature.SET
+  def _setM_signature(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDBusSignature::m_signature'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_signature', value, str)
+    #  writes the data member QString QDBusSignature::m_signature
+    self.uglySide.call('ritual_set_14QDBusSignature11m_signature', value)
 
   @overload(str)
   def setSignature(self, signature: str) -> None:
@@ -144,6 +173,18 @@ class QDBusSignature(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QDBusSignature:
+    """
+    Gives a new QDBusSignature made by Qt's copy constructor: a C++
+    QDBusSignature of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDBusSignature(self)
+
+  def __deepcopy__(self, memo: dict) -> QDBusSignature:
+    """As '__copy__': C++ copies a QDBusSignature whole."""
+    return QDBusSignature(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -202,6 +243,26 @@ class QDBusSignature(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDBusSignature, lambda: Rituals.call(
         'ritual_ZN14QDBusSignatureC1E13QLatin1String',
         self._valueOf(signature),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDBusSignature) -> None:
+    """
+    Notes what was given, for Qt's 'QDBusSignature::QDBusSignature(const
+    QDBusSignature &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbussignature.html#QDBusSignature
+
+    Parameters
+    ----------
+
+    other : QDBusSignature
+      Passed on as a value: Qt reads the C++ QDBusSignature, which stays
+      Python's own.
+    """
+    #  QDBusSignature::QDBusSignature(const QDBusSignature &other)
+    self._noteCreation(QDBusSignature, lambda: Rituals.call(
+        'ritual_ZN14QDBusSignatureC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -57,6 +57,7 @@
     "ritual_ZNK21QSSGShaderKeyImageMap8toStringER10QByteArray12QSSGDataViewIjE": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_ZN21QSSGShaderKeyImageMapD1Ev": ["nothing", "address"]
+    "ritual_ZN21QSSGShaderKeyImageMapD1Ev": ["nothing", "address"],
+    "ritual_ZN21QSSGShaderKeyImageMapC1ERKS_": ["address", "address"]
   }
 }

@@ -8,6 +8,13 @@
     "ritual_ZN28QQmlObjectCompletionProfilerC1EP15QQmlVmeProfiler": [
       "address", "address"
     ],
-    "ritual_ZN28QQmlObjectCompletionProfilerD1Ev": ["nothing", "address"]
+    "ritual_ZN28QQmlObjectCompletionProfilerD1Ev": ["nothing", "address"],
+    "ritual_ZN28QQmlObjectCompletionProfilerC1ERKS_": ["address", "address"],
+    "ritual_get_28QQmlObjectCompletionProfiler8profiler": [
+      "address", "address"
+    ],
+    "ritual_set_28QQmlObjectCompletionProfiler8profiler": [
+      "nothing", "address", "address"
+    ]
   }
 }

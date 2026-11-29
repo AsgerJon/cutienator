@@ -363,3 +363,22 @@ void ritual_drop_QHelpFilterEngine__QMap_QString_QString(
     QMap<QString, QString> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QHelpFilterEnginePrivate * QHelpFilterEngine::d
+extern "C" Q_DECL_EXPORT
+QHelpFilterEnginePrivate *ritual_get_17QHelpFilterEngine1d(
+    QHelpFilterEngine *self) {
+  return self->d;
+}
+
+//  writes the data member QHelpFilterEnginePrivate * QHelpFilterEngine::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHelpFilterEngine1d(
+    QHelpFilterEngine *self,
+    QHelpFilterEnginePrivate *value) {
+  self->d = value;
+}

@@ -8,6 +8,11 @@
     "ritual_ZN17QUpdateLaterEventC1ERK7QRegion": ["address", "address"],
     "ritual_ZNK17QUpdateLaterEvent6regionEv": ["address", "address"],
     "ritual_ZN17QUpdateLaterEventD1Ev": ["nothing", "address"],
-    "ritual_take_QUpdateLaterEvent": ["bool", "address", "chars", "address"]
+    "ritual_take_QUpdateLaterEvent": ["bool", "address", "chars", "address"],
+    "ritual_ZN17QUpdateLaterEventC1ERKS_": ["address", "address"],
+    "ritual_get_17QUpdateLaterEvent8m_region": ["address", "address"],
+    "ritual_set_17QUpdateLaterEvent8m_region": [
+      "nothing", "address", "address"
+    ]
   }
 }

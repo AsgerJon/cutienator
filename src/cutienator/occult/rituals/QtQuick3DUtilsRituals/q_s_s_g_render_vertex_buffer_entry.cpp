@@ -53,3 +53,73 @@ void ritual_ZN27QSSGRenderVertexBufferEntryD1Ev(
     QSSGRenderVertexBufferEntry *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QByteArray QSSGRenderVertexBufferEntry::m_name
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_27QSSGRenderVertexBufferEntry6m_name(
+    QSSGRenderVertexBufferEntry *self) {
+  return &self->m_name;
+}
+
+//  writes the data member QByteArray QSSGRenderVertexBufferEntry::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QSSGRenderVertexBufferEntry6m_name(
+    QSSGRenderVertexBufferEntry *self,
+    const QByteArray *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member QSSGRenderComponentType
+//      QSSGRenderVertexBufferEntry::m_componentType
+extern "C" Q_DECL_EXPORT
+QSSGRenderComponentType ritual_get_27QSSGRenderVertexBufferEntry15m_componentType(
+    QSSGRenderVertexBufferEntry *self) {
+  return self->m_componentType;
+}
+
+//  writes the data member QSSGRenderComponentType
+//      QSSGRenderVertexBufferEntry::m_componentType
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QSSGRenderVertexBufferEntry15m_componentType(
+    QSSGRenderVertexBufferEntry *self,
+    QSSGRenderComponentType value) {
+  self->m_componentType = value;
+}
+
+//  reads the data member quint32
+//      QSSGRenderVertexBufferEntry::m_numComponents
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_27QSSGRenderVertexBufferEntry15m_numComponents(
+    QSSGRenderVertexBufferEntry *self) {
+  return self->m_numComponents;
+}
+
+//  writes the data member quint32
+//      QSSGRenderVertexBufferEntry::m_numComponents
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QSSGRenderVertexBufferEntry15m_numComponents(
+    QSSGRenderVertexBufferEntry *self,
+    quint32 value) {
+  self->m_numComponents = value;
+}
+
+//  reads the data member quint32
+//      QSSGRenderVertexBufferEntry::m_firstItemOffset
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_27QSSGRenderVertexBufferEntry17m_firstItemOffset(
+    QSSGRenderVertexBufferEntry *self) {
+  return self->m_firstItemOffset;
+}
+
+//  writes the data member quint32
+//      QSSGRenderVertexBufferEntry::m_firstItemOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QSSGRenderVertexBufferEntry17m_firstItemOffset(
+    QSSGRenderVertexBufferEntry *self,
+    quint32 value) {
+  self->m_firstItemOffset = value;
+}

@@ -290,3 +290,95 @@ void ritual_own_ZN19QQuickContext2DTile11aboutToDrawEv(
 
 #endif  // QT_CONFIG(quick_canvas)
 #endif  // QT_CONFIG(quick_canvas)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_canvas)
+#if QT_CONFIG(quick_canvas)
+#include <QtCore/qlist.h>
+
+//  reads the data member uint QQuickContext2DTile::m_dirty
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QQuickContext2DTile7m_dirty(QQuickContext2DTile *self) {
+  return self->m_dirty;
+}
+
+//  writes the data member uint QQuickContext2DTile::m_dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickContext2DTile7m_dirty(
+    QQuickContext2DTile *self,
+    uint value) {
+  self->m_dirty = value;
+}
+
+//  reads the data member QRect QQuickContext2DTile::m_rect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_19QQuickContext2DTile6m_rect(QQuickContext2DTile *self) {
+  return &self->m_rect;
+}
+
+//  writes the data member QRect QQuickContext2DTile::m_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickContext2DTile6m_rect(
+    QQuickContext2DTile *self,
+    const QRect *value) {
+  self->m_rect = *value;
+}
+
+//  reads the data member QPaintDevice * QQuickContext2DTile::m_device
+extern "C" Q_DECL_EXPORT
+QPaintDevice *ritual_get_19QQuickContext2DTile8m_device(
+    QQuickContext2DTile *self) {
+  return self->m_device;
+}
+
+//  writes the data member QPaintDevice * QQuickContext2DTile::m_device
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickContext2DTile8m_device(
+    QQuickContext2DTile *self,
+    QPaintDevice *value) {
+  self->m_device = value;
+}
+
+//  QList<QQuickContext2DTile *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickContext2DTile *> *ritual_list_make_QQuickContext2DTile_ptr() {
+  return new QList<QQuickContext2DTile *>();
+}
+
+//  void QList<QQuickContext2DTile *>::append(const QQuickContext2DTile *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickContext2DTile_ptr(
+    QList<QQuickContext2DTile *> *self,
+    QQuickContext2DTile *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuickContext2DTile *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickContext2DTile_ptr(
+    const QList<QQuickContext2DTile *> *self) {
+  return self->size();
+}
+
+//  const QQuickContext2DTile * &QList<QQuickContext2DTile *>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QQuickContext2DTile *ritual_list_at_QQuickContext2DTile_ptr(
+    const QList<QQuickContext2DTile *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuickContext2DTile *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickContext2DTile_ptr(
+    QList<QQuickContext2DTile *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(quick_canvas)
+#endif  // QT_CONFIG(quick_canvas)

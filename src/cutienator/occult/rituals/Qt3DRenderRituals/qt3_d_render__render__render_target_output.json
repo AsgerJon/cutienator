@@ -35,6 +35,18 @@
     ],
     "ritual_own_ZN10Qt3DRender6Render18RenderTargetOutput16syncFromFrontEndEPKN8Qt3DCore5QNodeEb": [
       "nothing", "address", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render18RenderTargetOutput16m_attachmentUuid": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render18RenderTargetOutput16m_attachmentUuid": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render18RenderTargetOutput16m_attachmentData": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render18RenderTargetOutput16m_attachmentData": [
+      "nothing", "address", "address"
     ]
   }
 }

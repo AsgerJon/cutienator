@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -63,7 +65,10 @@ class QQuickDragHandler(QQuickMultiPointHandler):
   'translationChanged', 'snapModeChanged', 'wantsPointerEvent',
   'onActiveChanged', 'onGrabChanged', 'enforceAxisConstraints',
   'targetCentroidPosition'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickDragHandler that Python can read
+  are attributes, 4 in all: 'm_pressTargetPos', 'm_snapMode',
+  'm_pressedInsideParent', 'm_pressedInsideTarget'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -168,12 +173,68 @@ class QQuickDragHandler(QQuickMultiPointHandler):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickDragHandler, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_pressTargetPos = Field()
+  m_snapMode = Field()
+  m_pressedInsideParent = Field()
+  m_pressedInsideTarget = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pressTargetPos.GET
+  def _getM_pressTargetPos(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickDragHandler::m_pressTargetPos' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickDragHandler. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPointF QQuickDragHandler::m_pressTargetPos
+    address = self.uglySide.call(
+        'ritual_get_17QQuickDragHandler16m_pressTargetPos',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_snapMode.GET
+  def _getM_snapMode(self) -> SnapMode:
+    """
+    Reads Qt's data member 'QQuickDragHandler::SnapMode
+    QQuickDragHandler::m_snapMode'.
+    """
+    #  reads the data member QQuickDragHandler::SnapMode
+    #      QQuickDragHandler::m_snapMode
+    return QQuickDragHandler.SnapMode(self.uglySide.call(
+        'ritual_get_17QQuickDragHandler10m_snapMode',
+    ))
+
+  @m_pressedInsideParent.GET
+  def _getM_pressedInsideParent(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickDragHandler::m_pressedInsideParent'.
+    """
+    #  reads the data member bool QQuickDragHandler::m_pressedInsideParent
+    return self.uglySide.call(
+        'ritual_get_17QQuickDragHandler21m_pressedInsideParent',
+    )
+
+  @m_pressedInsideTarget.GET
+  def _getM_pressedInsideTarget(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickDragHandler::m_pressedInsideTarget'.
+    """
+    #  reads the data member bool QQuickDragHandler::m_pressedInsideTarget
+    return self.uglySide.call(
+        'ritual_get_17QQuickDragHandler21m_pressedInsideTarget',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -276,6 +337,62 @@ class QQuickDragHandler(QQuickMultiPointHandler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pressTargetPos.SET
+  def _setM_pressTargetPos(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QQuickDragHandler::m_pressTargetPos'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_pressTargetPos', value, QPointF)
+    #  writes the data member QPointF QQuickDragHandler::m_pressTargetPos
+    self.uglySide.call(
+        'ritual_set_17QQuickDragHandler16m_pressTargetPos',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_snapMode.SET
+  def _setM_snapMode(self, value: SnapMode) -> None:
+    """
+    Writes Qt's data member 'QQuickDragHandler::SnapMode
+    QQuickDragHandler::m_snapMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickDragHandler.SnapMode):
+      raise TypeException('m_snapMode', value, QQuickDragHandler.SnapMode)
+    #  writes the data member QQuickDragHandler::SnapMode
+    #      QQuickDragHandler::m_snapMode
+    self.uglySide.call(
+        'ritual_set_17QQuickDragHandler10m_snapMode', value.value,
+    )
+
+  @m_pressedInsideParent.SET
+  def _setM_pressedInsideParent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickDragHandler::m_pressedInsideParent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pressedInsideParent', value, bool)
+    #  writes the data member bool QQuickDragHandler::m_pressedInsideParent
+    self.uglySide.call(
+        'ritual_set_17QQuickDragHandler21m_pressedInsideParent', value,
+    )
+
+  @m_pressedInsideTarget.SET
+  def _setM_pressedInsideTarget(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickDragHandler::m_pressedInsideTarget'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pressedInsideTarget', value, bool)
+    #  writes the data member bool QQuickDragHandler::m_pressedInsideTarget
+    self.uglySide.call(
+        'ritual_set_17QQuickDragHandler21m_pressedInsideTarget', value,
+    )
 
   @overload(QVector2D)
   def setActiveTranslation(self, trans: QVector2D) -> None:

@@ -8,6 +8,8 @@
     "ritual_ZN3QV47Runtime12CallProperty4callEPNS_15ExecutionEngineERKNS_5ValueEiPS4_i": [
       "unsigned long long", "address", "address", "int", "address", "int"
     ],
-    "ritual_ZN3QV47Runtime12CallPropertyD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV47Runtime12CallPropertyD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV47Runtime12CallPropertyC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime12CallPropertyC1ERKS1_": ["address", "address"]
   }
 }

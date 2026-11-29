@@ -8,6 +8,8 @@
     "ritual_ZN3QV412CompiledData6String13calculateSizeERK7QString": [
       "int", "text"
     ],
-    "ritual_ZN3QV412CompiledData6StringD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV412CompiledData6StringD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV412CompiledData6StringC1Ev": ["address"],
+    "ritual_ZN3QV412CompiledData6StringC1ERKS1_": ["address", "address"]
   }
 }

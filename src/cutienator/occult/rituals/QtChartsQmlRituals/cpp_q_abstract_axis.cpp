@@ -26,3 +26,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN16CppQAbstractAxisD1Ev(CppQAbstractAxis *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  CppQAbstractAxis::CppQAbstractAxis()
+extern "C" Q_DECL_EXPORT
+CppQAbstractAxis *ritual_ZN16CppQAbstractAxisC1Ev() {
+  return new CppQAbstractAxis();
+}
+
+//  CppQAbstractAxis::CppQAbstractAxis(const CppQAbstractAxis &other)
+extern "C" Q_DECL_EXPORT
+CppQAbstractAxis *ritual_ZN16CppQAbstractAxisC1ERKS_(
+    const CppQAbstractAxis *other) {
+  return new CppQAbstractAxis(*other);
+}

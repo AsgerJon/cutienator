@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QSvgTspan(QSvgNode):
   Every function of Qt's QSvgTspan that has a ritual and that Python can call
   so far, 7 names in all: 'type', 'drawCommand', 'addText', 'text',
   'isTspan', 'setWhitespaceMode', 'whitespaceMode'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's QSvgTspan that
+  Python can read are attributes, 3 in all: 'm_text', 'm_mode', 'm_isTspan';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,12 +104,46 @@ class QSvgTspan(QSvgNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgTspan, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_text = Field()
+  m_mode = Field()
+  m_isTspan = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_text.GET
+  def _getM_text(self) -> str:
+    """
+    Reads Qt's data member 'QString QSvgTspan::m_text'.
+    """
+    #  reads the data member QString QSvgTspan::m_text
+    return self.uglySide.call('ritual_get_9QSvgTspan6m_text')
+
+  @m_mode.GET
+  def _getM_mode(self) -> QSvgText.WhitespaceMode:
+    """
+    Reads Qt's data member 'QSvgText::WhitespaceMode QSvgTspan::m_mode'.
+    """
+    #  reads the data member QSvgText::WhitespaceMode QSvgTspan::m_mode
+    return QSvgText.WhitespaceMode(self.uglySide.call(
+        'ritual_get_9QSvgTspan6m_mode',
+    ))
+
+  @m_isTspan.GET
+  def _getM_isTspan(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSvgTspan::m_isTspan'.
+    """
+    #  reads the data member bool QSvgTspan::m_isTspan
+    return self.uglySide.call('ritual_get_9QSvgTspan9m_isTspan')
 
   def type(self) -> QSvgNode.Type:
     """
@@ -173,6 +211,39 @@ class QSvgTspan(QSvgNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_text.SET
+  def _setM_text(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSvgTspan::m_text'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_text', value, str)
+    #  writes the data member QString QSvgTspan::m_text
+    self.uglySide.call('ritual_set_9QSvgTspan6m_text', value)
+
+  @m_mode.SET
+  def _setM_mode(self, value: QSvgText.WhitespaceMode) -> None:
+    """
+    Writes Qt's data member 'QSvgText::WhitespaceMode QSvgTspan::m_mode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSvgText.WhitespaceMode):
+      raise TypeException('m_mode', value, QSvgText.WhitespaceMode)
+    #  writes the data member QSvgText::WhitespaceMode QSvgTspan::m_mode
+    self.uglySide.call('ritual_set_9QSvgTspan6m_mode', value.value)
+
+  @m_isTspan.SET
+  def _setM_isTspan(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSvgTspan::m_isTspan'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isTspan', value, bool)
+    #  writes the data member bool QSvgTspan::m_isTspan
+    self.uglySide.call('ritual_set_9QSvgTspan9m_isTspan', value)
 
   @overload(QSvgText.WhitespaceMode)
   def setWhitespaceMode(self, mode: QSvgText.WhitespaceMode) -> None:

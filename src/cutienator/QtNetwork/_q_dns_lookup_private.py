@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtCore import QObjectPrivate
@@ -23,6 +25,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from . import QDnsLookup
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QDnsLookupPrivate(QObjectPrivate):
@@ -43,7 +49,9 @@ class QDnsLookupPrivate(QObjectPrivate):
   '_qt_property_type_offset', 'nameserverPortChanged',
   '_qt_property_port_offset', 'nameserverProtocolChanged',
   '_qt_property_protocol_offset', 'q_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QDnsLookupPrivate that Python
+  can read are attributes, 3 in all: 'reply', 'runnable', 'isFinished'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -146,6 +154,14 @@ class QDnsLookupPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDnsLookupPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  reply = Field()
+  runnable = Field()
+  isFinished = Field()
 
   #  Virtual Variables
 
@@ -153,9 +169,82 @@ class QDnsLookupPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @reply.GET
+  def _getReply(self) -> QDnsLookupReply:
+    """
+    Reads Qt's data member 'QDnsLookupReply QDnsLookupPrivate::reply' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QDnsLookupPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QDnsLookupReply QDnsLookupPrivate::reply
+    address = self.uglySide.call('ritual_get_17QDnsLookupPrivate5reply')
+    from . import QDnsLookupReply
+    return QDnsLookupReply._cuteInside(address, self)
+
+  @runnable.GET
+  def _getRunnable(self) -> Optional[QDnsLookupRunnable]:
+    """
+    Reads Qt's data member 'QDnsLookupRunnable *
+    QDnsLookupPrivate::runnable'.
+    """
+    #  reads the data member QDnsLookupRunnable * QDnsLookupPrivate::runnable
+    address = self.uglySide.call('ritual_get_17QDnsLookupPrivate8runnable')
+    from . import QDnsLookupRunnable
+    return QDnsLookupRunnable._cuteAt(address)
+
+  @isFinished.GET
+  def _getIsFinished(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDnsLookupPrivate::isFinished'.
+    """
+    #  reads the data member bool QDnsLookupPrivate::isFinished
+    return self.uglySide.call('ritual_get_17QDnsLookupPrivate10isFinished')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @reply.SET
+  def _setReply(self, value: QDnsLookupReply) -> None:
+    """
+    Writes Qt's data member 'QDnsLookupReply QDnsLookupPrivate::reply'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QDnsLookupReply
+    if not isinstance(value, QDnsLookupReply):
+      raise TypeException('reply', value, QDnsLookupReply)
+    #  writes the data member QDnsLookupReply QDnsLookupPrivate::reply
+    self.uglySide.call(
+        'ritual_set_17QDnsLookupPrivate5reply', self._valueOf(value),
+    )
+
+  @runnable.SET
+  def _setRunnable(self, value: QDnsLookupRunnable) -> None:
+    """
+    Writes Qt's data member 'QDnsLookupRunnable *
+    QDnsLookupPrivate::runnable'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QDnsLookupRunnable
+    if not isinstance(value, (QDnsLookupRunnable, NoneType)):
+      raise TypeException('runnable', value, QDnsLookupRunnable, NoneType)
+    #  writes the data member QDnsLookupRunnable *
+    #      QDnsLookupPrivate::runnable
+    self.uglySide.call(
+        'ritual_set_17QDnsLookupPrivate8runnable', self._addressOf(value),
+    )
+
+  @isFinished.SET
+  def _setIsFinished(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDnsLookupPrivate::isFinished'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isFinished', value, bool)
+    #  writes the data member bool QDnsLookupPrivate::isFinished
+    self.uglySide.call('ritual_set_17QDnsLookupPrivate10isFinished', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

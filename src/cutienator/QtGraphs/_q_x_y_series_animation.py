@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QGraphAnimation, QGraphTransition
@@ -46,7 +48,10 @@ class QXYSeriesAnimation(QGraphAnimation):
   can call so far, 6 names in all: 'metaObject', 'updateCurrent',
   'setAnimatingValue', 'animate', 'end', 'valueUpdated'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QXYSeriesAnimation that Python can read are
+  attributes, 5 in all: 'm_currentTransitionType',
+  'm_previousTransitionType', 'm_activePointIndex', 'm_newPointIndex',
+  'm_newPoint'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,12 +110,81 @@ class QXYSeriesAnimation(QGraphAnimation):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QXYSeriesAnimation, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_currentTransitionType = Field()
+  m_previousTransitionType = Field()
+  m_activePointIndex = Field()
+  m_newPointIndex = Field()
+  m_newPoint = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_currentTransitionType.GET
+  def _getM_currentTransitionType(self) -> QGraphTransition.TransitionType:
+    """
+    Reads Qt's data member 'QGraphTransition::TransitionType
+    QXYSeriesAnimation::m_currentTransitionType'.
+    """
+    #  reads the data member QGraphTransition::TransitionType
+    #      QXYSeriesAnimation::m_currentTransitionType
+    return QGraphTransition.TransitionType(self.uglySide.call(
+        'ritual_get_18QXYSeriesAnimation23m_currentTransitionType',
+    ))
+
+  @m_previousTransitionType.GET
+  def _getM_previousTransitionType(self) -> QGraphTransition.TransitionType:
+    """
+    Reads Qt's data member 'QGraphTransition::TransitionType
+    QXYSeriesAnimation::m_previousTransitionType'.
+    """
+    #  reads the data member QGraphTransition::TransitionType
+    #      QXYSeriesAnimation::m_previousTransitionType
+    return QGraphTransition.TransitionType(self.uglySide.call(
+        'ritual_get_18QXYSeriesAnimation24m_previousTransitionType',
+    ))
+
+  @m_activePointIndex.GET
+  def _getM_activePointIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QXYSeriesAnimation::m_activePointIndex'.
+    """
+    #  reads the data member int QXYSeriesAnimation::m_activePointIndex
+    return self.uglySide.call(
+        'ritual_get_18QXYSeriesAnimation18m_activePointIndex',
+    )
+
+  @m_newPointIndex.GET
+  def _getM_newPointIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QXYSeriesAnimation::m_newPointIndex'.
+    """
+    #  reads the data member int QXYSeriesAnimation::m_newPointIndex
+    return self.uglySide.call(
+        'ritual_get_18QXYSeriesAnimation15m_newPointIndex',
+    )
+
+  @m_newPoint.GET
+  def _getM_newPoint(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QXYSeriesAnimation::m_newPoint' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QXYSeriesAnimation. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPointF QXYSeriesAnimation::m_newPoint
+    address = self.uglySide.call(
+        'ritual_get_18QXYSeriesAnimation10m_newPoint',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -135,6 +209,87 @@ class QXYSeriesAnimation(QGraphAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_currentTransitionType.SET
+  def _setM_currentTransitionType(
+      self,
+      value: QGraphTransition.TransitionType,
+  ) -> None:
+    """
+    Writes Qt's data member 'QGraphTransition::TransitionType
+    QXYSeriesAnimation::m_currentTransitionType'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QGraphTransition.TransitionType):
+      raise TypeException(
+          'm_currentTransitionType', value, QGraphTransition.TransitionType)
+    #  writes the data member QGraphTransition::TransitionType
+    #      QXYSeriesAnimation::m_currentTransitionType
+    self.uglySide.call(
+        'ritual_set_18QXYSeriesAnimation23m_currentTransitionType',
+        value.value,
+    )
+
+  @m_previousTransitionType.SET
+  def _setM_previousTransitionType(
+      self,
+      value: QGraphTransition.TransitionType,
+  ) -> None:
+    """
+    Writes Qt's data member 'QGraphTransition::TransitionType
+    QXYSeriesAnimation::m_previousTransitionType'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QGraphTransition.TransitionType):
+      raise TypeException(
+          'm_previousTransitionType', value, QGraphTransition.TransitionType)
+    #  writes the data member QGraphTransition::TransitionType
+    #      QXYSeriesAnimation::m_previousTransitionType
+    self.uglySide.call(
+        'ritual_set_18QXYSeriesAnimation24m_previousTransitionType',
+        value.value,
+    )
+
+  @m_activePointIndex.SET
+  def _setM_activePointIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QXYSeriesAnimation::m_activePointIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_activePointIndex', value, int)
+    #  writes the data member int QXYSeriesAnimation::m_activePointIndex
+    self.uglySide.call(
+        'ritual_set_18QXYSeriesAnimation18m_activePointIndex', value,
+    )
+
+  @m_newPointIndex.SET
+  def _setM_newPointIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QXYSeriesAnimation::m_newPointIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_newPointIndex', value, int)
+    #  writes the data member int QXYSeriesAnimation::m_newPointIndex
+    self.uglySide.call(
+        'ritual_set_18QXYSeriesAnimation15m_newPointIndex', value,
+    )
+
+  @m_newPoint.SET
+  def _setM_newPoint(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QXYSeriesAnimation::m_newPoint'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_newPoint', value, QPointF)
+    #  writes the data member QPointF QXYSeriesAnimation::m_newPoint
+    self.uglySide.call(
+        'ritual_set_18QXYSeriesAnimation10m_newPoint',
+        self._valueOf(value, 'QPointF'),
+    )
 
   @overload(QVariant, QVariant)
   def setAnimatingValue(self, start: QVariant, end: QVariant) -> None:

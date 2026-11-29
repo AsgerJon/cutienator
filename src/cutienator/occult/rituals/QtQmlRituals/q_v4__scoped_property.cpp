@@ -40,3 +40,29 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN3QV414ScopedPropertyD1Ev(QV4::ScopedProperty *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::ScopedProperty::ScopedProperty(const QV4::ScopedProperty &other)
+extern "C" Q_DECL_EXPORT
+QV4::ScopedProperty *ritual_ZN3QV414ScopedPropertyC1ERKS0_(
+    const QV4::ScopedProperty *other) {
+  return new QV4::ScopedProperty(*other);
+}
+
+//  reads the data member Property * QV4::ScopedProperty::property
+extern "C" Q_DECL_EXPORT
+QV4::Property *ritual_get_3QV414ScopedProperty8property(
+    QV4::ScopedProperty *self) {
+  return self->property;
+}
+
+//  writes the data member Property * QV4::ScopedProperty::property
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV414ScopedProperty8property(
+    QV4::ScopedProperty *self,
+    QV4::Property *value) {
+  self->property = value;
+}

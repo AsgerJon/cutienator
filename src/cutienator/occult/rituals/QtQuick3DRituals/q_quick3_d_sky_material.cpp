@@ -270,3 +270,127 @@ void ritual_own_ZN19QQuick3DSkyMaterial24markTrackedPropertyDirtyE13QMetaPropert
       *property,
       hint);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QQuick3DSkyMaterial::m_radianceMapSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QQuick3DSkyMaterial17m_radianceMapSize(
+    QQuick3DSkyMaterial *self) {
+  return self->m_radianceMapSize;
+}
+
+//  writes the data member int QQuick3DSkyMaterial::m_radianceMapSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DSkyMaterial17m_radianceMapSize(
+    QQuick3DSkyMaterial *self,
+    int value) {
+  self->m_radianceMapSize = value;
+}
+
+//  reads the data member QUrl QQuick3DSkyMaterial::m_fragmentShader
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_19QQuick3DSkyMaterial16m_fragmentShader(
+    QQuick3DSkyMaterial *self) {
+  return &self->m_fragmentShader;
+}
+
+//  writes the data member QUrl QQuick3DSkyMaterial::m_fragmentShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DSkyMaterial16m_fragmentShader(
+    QQuick3DSkyMaterial *self,
+    const QUrl *value) {
+  self->m_fragmentShader = *value;
+}
+
+//  reads the data member DirtyT QQuick3DSkyMaterial::m_dirtyFlag
+extern "C" Q_DECL_EXPORT
+QQuick3DSkyMaterial::DirtyT ritual_get_19QQuick3DSkyMaterial11m_dirtyFlag(
+    QQuick3DSkyMaterial *self) {
+  return self->m_dirtyFlag;
+}
+
+//  writes the data member DirtyT QQuick3DSkyMaterial::m_dirtyFlag
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DSkyMaterial11m_dirtyFlag(
+    QQuick3DSkyMaterial *self,
+    QQuick3DSkyMaterial::DirtyT value) {
+  self->m_dirtyFlag = value;
+}
+
+//  reads the data member bool QQuick3DSkyMaterial::m_enableIBL
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuick3DSkyMaterial11m_enableIBL(
+    QQuick3DSkyMaterial *self) {
+  return self->m_enableIBL;
+}
+
+//  writes the data member bool QQuick3DSkyMaterial::m_enableIBL
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DSkyMaterial11m_enableIBL(
+    QQuick3DSkyMaterial *self,
+    bool value) {
+  self->m_enableIBL = value;
+}
+
+//  reads the data member int QQuick3DSkyMaterial::m_iblSampleCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QQuick3DSkyMaterial16m_iblSampleCount(
+    QQuick3DSkyMaterial *self) {
+  return self->m_iblSampleCount;
+}
+
+//  writes the data member int QQuick3DSkyMaterial::m_iblSampleCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DSkyMaterial16m_iblSampleCount(
+    QQuick3DSkyMaterial *self,
+    int value) {
+  self->m_iblSampleCount = value;
+}
+
+//  reads the data member int QQuick3DSkyMaterial::m_iblRenderFrames
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QQuick3DSkyMaterial17m_iblRenderFrames(
+    QQuick3DSkyMaterial *self) {
+  return self->m_iblRenderFrames;
+}
+
+//  writes the data member int QQuick3DSkyMaterial::m_iblRenderFrames
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DSkyMaterial17m_iblRenderFrames(
+    QQuick3DSkyMaterial *self,
+    int value) {
+  self->m_iblRenderFrames = value;
+}
+
+//  reads the data member SkyboxMode QQuick3DSkyMaterial::m_skyboxMode
+extern "C" Q_DECL_EXPORT
+QQuick3DSkyMaterial::SkyboxMode ritual_get_19QQuick3DSkyMaterial12m_skyboxMode(
+    QQuick3DSkyMaterial *self) {
+  return self->m_skyboxMode;
+}
+
+//  writes the data member SkyboxMode QQuick3DSkyMaterial::m_skyboxMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DSkyMaterial12m_skyboxMode(
+    QQuick3DSkyMaterial *self,
+    QQuick3DSkyMaterial::SkyboxMode value) {
+  self->m_skyboxMode = value;
+}
+
+//  reads the data member QString QQuick3DSkyMaterial::m_fragmentShaderCode
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QQuick3DSkyMaterial20m_fragmentShaderCode(
+    QQuick3DSkyMaterial *self) {
+  return new QString(self->m_fragmentShaderCode);
+}
+
+//  writes the data member QString QQuick3DSkyMaterial::m_fragmentShaderCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DSkyMaterial20m_fragmentShaderCode(
+    QQuick3DSkyMaterial *self,
+    const QString *value) {
+  self->m_fragmentShaderCode = *value;
+}

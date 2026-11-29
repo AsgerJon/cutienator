@@ -239,3 +239,62 @@ QTreeWidgetItem *ritual_ZN30QTreeWidgetItemIteratorPrivate8previousEPK15QTreeWid
 
 #endif  // QT_CONFIG(treewidget)
 #endif  // QT_CONFIG(treewidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(treewidget)
+#if QT_CONFIG(treewidget)
+
+//  reads the data member int QTreeWidgetItemIteratorPrivate::m_currentIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QTreeWidgetItemIteratorPrivate14m_currentIndex(
+    QTreeWidgetItemIteratorPrivate *self) {
+  return self->m_currentIndex;
+}
+
+//  writes the data member int QTreeWidgetItemIteratorPrivate::m_currentIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QTreeWidgetItemIteratorPrivate14m_currentIndex(
+    QTreeWidgetItemIteratorPrivate *self,
+    int value) {
+  self->m_currentIndex = value;
+}
+
+//  reads the data member QTreeModel *
+//      QTreeWidgetItemIteratorPrivate::m_model
+extern "C" Q_DECL_EXPORT
+QTreeModel *ritual_get_30QTreeWidgetItemIteratorPrivate7m_model(
+    QTreeWidgetItemIteratorPrivate *self) {
+  return self->m_model;
+}
+
+//  writes the data member QTreeModel *
+//      QTreeWidgetItemIteratorPrivate::m_model
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QTreeWidgetItemIteratorPrivate7m_model(
+    QTreeWidgetItemIteratorPrivate *self,
+    QTreeModel *value) {
+  self->m_model = value;
+}
+
+//  reads the data member QTreeWidgetItemIterator *
+//      QTreeWidgetItemIteratorPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QTreeWidgetItemIterator *ritual_get_30QTreeWidgetItemIteratorPrivate5q_ptr(
+    QTreeWidgetItemIteratorPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QTreeWidgetItemIterator *
+//      QTreeWidgetItemIteratorPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QTreeWidgetItemIteratorPrivate5q_ptr(
+    QTreeWidgetItemIteratorPrivate *self,
+    QTreeWidgetItemIterator *value) {
+  self->q_ptr = value;
+}
+
+#endif  // QT_CONFIG(treewidget)
+#endif  // QT_CONFIG(treewidget)

@@ -11,6 +11,8 @@
     "ritual_ZN13QStateForeign24qt_qmlMarker_uncreatableEv": [
       "nothing", "address"
     ],
-    "ritual_ZN13QStateForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN13QStateForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN13QStateForeignC1Ev": ["address"],
+    "ritual_ZN13QStateForeignC1ERKS_": ["address", "address"]
   }
 }

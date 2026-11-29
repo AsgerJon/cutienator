@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QQuick3DNode
@@ -50,7 +52,9 @@ class QQuick3DSceneRootNode(QQuick3DNode):
   Every function of Qt's QQuick3DSceneRootNode that has a ritual and that
   Python can call so far, 3 names in all: 'metaObject', 'view3D',
   'updateSpatialNode'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQuick3DSceneRootNode that Python can read are attributes, 1 in all:
+  'm_view3D'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -109,12 +113,32 @@ class QQuick3DSceneRootNode(QQuick3DNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DSceneRootNode, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_view3D = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_view3D.GET
+  def _getM_view3D(self) -> Optional[QQuick3DViewport]:
+    """
+    Reads Qt's data member 'QQuick3DViewport *
+    QQuick3DSceneRootNode::m_view3D'.
+    """
+    #  reads the data member QQuick3DViewport *
+    #      QQuick3DSceneRootNode::m_view3D
+    address = self.uglySide.call(
+        'ritual_get_21QQuick3DSceneRootNode8m_view3D',
+    )
+    from . import QQuick3DViewport
+    return QQuick3DViewport._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -141,6 +165,23 @@ class QQuick3DSceneRootNode(QQuick3DNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_view3D.SET
+  def _setM_view3D(self, value: QQuick3DViewport) -> None:
+    """
+    Writes Qt's data member 'QQuick3DViewport *
+    QQuick3DSceneRootNode::m_view3D'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DViewport
+    if not isinstance(value, (QQuick3DViewport, NoneType)):
+      raise TypeException('m_view3D', value, QQuick3DViewport, NoneType)
+    #  writes the data member QQuick3DViewport *
+    #      QQuick3DSceneRootNode::m_view3D
+    self.uglySide.call(
+        'ritual_set_21QQuick3DSceneRootNode8m_view3D',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

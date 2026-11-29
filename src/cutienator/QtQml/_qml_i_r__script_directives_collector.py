@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -48,8 +51,10 @@ class ScriptDirectivesCollector(QQmlJS.Directives):
 
   Every function of Qt's QmlIR::ScriptDirectivesCollector that has a ritual
   and that Python can call so far, 3 names in all: 'pragmaLibrary',
-  'importFile', 'importModule'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'importFile', 'importModule'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QmlIR::ScriptDirectivesCollector that
+  Python can read are attributes, 3 in all: 'document', 'engine',
+  'jsGenerator'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,6 +112,14 @@ class ScriptDirectivesCollector(QQmlJS.Directives):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QmlIR::ScriptDirectivesCollector, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  document = Field()
+  engine = Field()
+  jsGenerator = Field()
 
   #  Virtual Variables
 
@@ -114,9 +127,97 @@ class ScriptDirectivesCollector(QQmlJS.Directives):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @document.GET
+  def _getDocument(self) -> Optional[QmlIR.Document]:
+    """
+    Reads Qt's data member 'QmlIR::Document *
+    QmlIR::ScriptDirectivesCollector::document'.
+    """
+    #  reads the data member QmlIR::Document *
+    #      QmlIR::ScriptDirectivesCollector::document
+    address = self.uglySide.call(
+        'ritual_get_5QmlIR25ScriptDirectivesCollector8document',
+    )
+    return QmlIR.Document._cuteAt(address)
+
+  @engine.GET
+  def _getEngine(self) -> Optional[QQmlJS.Engine]:
+    """
+    Reads Qt's data member 'QQmlJS::Engine *
+    QmlIR::ScriptDirectivesCollector::engine'.
+    """
+    #  reads the data member QQmlJS::Engine *
+    #      QmlIR::ScriptDirectivesCollector::engine
+    address = self.uglySide.call(
+        'ritual_get_5QmlIR25ScriptDirectivesCollector6engine',
+    )
+    return QQmlJS.Engine._cuteAt(address)
+
+  @jsGenerator.GET
+  def _getJsGenerator(self) -> Optional[QV4.Compiler.JSUnitGenerator]:
+    """
+    Reads Qt's data member 'QV4::Compiler::JSUnitGenerator *
+    QmlIR::ScriptDirectivesCollector::jsGenerator'.
+    """
+    #  reads the data member QV4::Compiler::JSUnitGenerator *
+    #      QmlIR::ScriptDirectivesCollector::jsGenerator
+    address = self.uglySide.call(
+        'ritual_get_5QmlIR25ScriptDirectivesCollector11jsGenerator',
+    )
+    return QV4.Compiler.JSUnitGenerator._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @document.SET
+  def _setDocument(self, value: QmlIR.Document) -> None:
+    """
+    Writes Qt's data member 'QmlIR::Document *
+    QmlIR::ScriptDirectivesCollector::document'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QmlIR.Document, NoneType)):
+      raise TypeException('document', value, QmlIR.Document, NoneType)
+    #  writes the data member QmlIR::Document *
+    #      QmlIR::ScriptDirectivesCollector::document
+    self.uglySide.call(
+        'ritual_set_5QmlIR25ScriptDirectivesCollector8document',
+        self._addressOf(value),
+    )
+
+  @engine.SET
+  def _setEngine(self, value: QQmlJS.Engine) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::Engine *
+    QmlIR::ScriptDirectivesCollector::engine'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.Engine, NoneType)):
+      raise TypeException('engine', value, QQmlJS.Engine, NoneType)
+    #  writes the data member QQmlJS::Engine *
+    #      QmlIR::ScriptDirectivesCollector::engine
+    self.uglySide.call(
+        'ritual_set_5QmlIR25ScriptDirectivesCollector6engine',
+        self._addressOf(value),
+    )
+
+  @jsGenerator.SET
+  def _setJsGenerator(self, value: QV4.Compiler.JSUnitGenerator) -> None:
+    """
+    Writes Qt's data member 'QV4::Compiler::JSUnitGenerator *
+    QmlIR::ScriptDirectivesCollector::jsGenerator'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Compiler.JSUnitGenerator, NoneType)):
+      raise TypeException(
+          'jsGenerator', value, QV4.Compiler.JSUnitGenerator, NoneType)
+    #  writes the data member QV4::Compiler::JSUnitGenerator *
+    #      QmlIR::ScriptDirectivesCollector::jsGenerator
+    self.uglySide.call(
+        'ritual_set_5QmlIR25ScriptDirectivesCollector11jsGenerator',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -125,6 +226,18 @@ class ScriptDirectivesCollector(QQmlJS.Directives):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> ScriptDirectivesCollector:
+    """
+    Gives a new QmlIR::ScriptDirectivesCollector made by Qt's copy
+    constructor: a C++ QmlIR::ScriptDirectivesCollector of its own, which
+    Python owns, holding what this one holds.
+    """
+    return ScriptDirectivesCollector(self)
+
+  def __deepcopy__(self, memo: dict) -> ScriptDirectivesCollector:
+    """As '__copy__': C++ copies a QmlIR::ScriptDirectivesCollector whole."""
+    return ScriptDirectivesCollector(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -153,6 +266,31 @@ class ScriptDirectivesCollector(QQmlJS.Directives):
     self._noteCreation(ScriptDirectivesCollector, lambda: Rituals.call(
         'ritual_ZN5QmlIR25ScriptDirectivesCollectorC1EPNS_8DocumentE',
         self._addressOf(doc),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ScriptDirectivesCollector) -> None:
+    """
+    Notes what was given, for Qt's
+    'QmlIR::ScriptDirectivesCollector::ScriptDirectivesCollector(const
+    QmlIR::ScriptDirectivesCollector &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmlir-scriptdirectivescollector.html
+
+    Parameters
+    ----------
+
+    other : ScriptDirectivesCollector
+      Passed on as a value: Qt reads the C++
+      QmlIR::ScriptDirectivesCollector, which stays Python's own.
+    """
+    #  QmlIR::ScriptDirectivesCollector::ScriptDirectivesCollector(const
+    #      QmlIR::ScriptDirectivesCollector &other)
+    self._noteCreation(ScriptDirectivesCollector, lambda: Rituals.call(
+        'ritual_ZN5QmlIR25ScriptDirectivesCollectorC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

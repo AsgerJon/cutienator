@@ -7,6 +7,28 @@
   "sigils": {
     "ritual_ZN16QQuick3DGeometry15TargetAttributeD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN16QQuick3DGeometry15TargetAttributeC1Ev": ["address"],
+    "ritual_ZN16QQuick3DGeometry15TargetAttributeC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_16QQuick3DGeometry15TargetAttribute8targetId": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QQuick3DGeometry15TargetAttribute8targetId": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QQuick3DGeometry15TargetAttribute4attr": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuick3DGeometry15TargetAttribute4attr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuick3DGeometry15TargetAttribute6stride": [
+      "int", "address"
+    ],
+    "ritual_set_16QQuick3DGeometry15TargetAttribute6stride": [
+      "nothing", "address", "int"
     ]
   }
 }

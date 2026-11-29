@@ -21,3 +21,30 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9QtPrivate13QAnyStringArgD1Ev(QtPrivate::QAnyStringArg *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtPrivate::QAnyStringArg::QAnyStringArg(const QtPrivate::QAnyStringArg
+//      &other)
+extern "C" Q_DECL_EXPORT
+QtPrivate::QAnyStringArg *ritual_ZN9QtPrivate13QAnyStringArgC1ERKS0_(
+    const QtPrivate::QAnyStringArg *other) {
+  return new QtPrivate::QAnyStringArg(*other);
+}
+
+//  reads the data member QAnyStringView QtPrivate::QAnyStringArg::string
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9QtPrivate13QAnyStringArg6string(
+    QtPrivate::QAnyStringArg *self) {
+  return new QString(self->string.toString());
+}
+
+//  writes the data member QAnyStringView QtPrivate::QAnyStringArg::string
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtPrivate13QAnyStringArg6string(
+    QtPrivate::QAnyStringArg *self,
+    const QString *value) {
+  self->string = QAnyStringView(*value);
+}

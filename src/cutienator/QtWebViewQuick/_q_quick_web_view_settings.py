@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -55,7 +57,9 @@ class QQuickWebViewSettings(QObject):
   'setLocalContentCanAccessFileUrls', 'localStorageEnabledChanged',
   'javaScriptEnabledChanged', 'allowFileAccessChanged',
   'localContentCanAccessFileUrlsChanged'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QQuickWebViewSettings that
+  Python can read are attributes, 2 in all: 'd', 'm_allowFileAccess'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -155,12 +159,39 @@ class QQuickWebViewSettings(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickWebViewSettings, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
+  m_allowFileAccess = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QWebViewSettings]:
+    """
+    Reads Qt's data member 'QWebViewSettings * QQuickWebViewSettings::d'.
+    """
+    #  reads the data member QWebViewSettings * QQuickWebViewSettings::d
+    address = self.uglySide.call('ritual_get_21QQuickWebViewSettings1d')
+    from ..QtWebView import QWebViewSettings
+    return QWebViewSettings._cuteAt(address)
+
+  @m_allowFileAccess.GET
+  def _getM_allowFileAccess(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickWebViewSettings::m_allowFileAccess'.
+    """
+    #  reads the data member bool QQuickWebViewSettings::m_allowFileAccess
+    return self.uglySide.call(
+        'ritual_get_21QQuickWebViewSettings17m_allowFileAccess',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -236,6 +267,33 @@ class QQuickWebViewSettings(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.SET
+  def _setD(self, value: QWebViewSettings) -> None:
+    """
+    Writes Qt's data member 'QWebViewSettings * QQuickWebViewSettings::d'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtWebView import QWebViewSettings
+    if not isinstance(value, (QWebViewSettings, NoneType)):
+      raise TypeException('d', value, QWebViewSettings, NoneType)
+    #  writes the data member QWebViewSettings * QQuickWebViewSettings::d
+    self.uglySide.call(
+        'ritual_set_21QQuickWebViewSettings1d', self._addressOf(value),
+    )
+
+  @m_allowFileAccess.SET
+  def _setM_allowFileAccess(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickWebViewSettings::m_allowFileAccess'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_allowFileAccess', value, bool)
+    #  writes the data member bool QQuickWebViewSettings::m_allowFileAccess
+    self.uglySide.call(
+        'ritual_set_21QQuickWebViewSettings17m_allowFileAccess', value,
+    )
 
   @overload(bool)
   def setLocalStorageEnabled(self, enabled: bool) -> None:

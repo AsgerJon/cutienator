@@ -11,6 +11,57 @@
     ],
     "ritual_ZN29QWindowSystemInterfacePrivate10MouseEventD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN29QWindowSystemInterfacePrivate10MouseEventC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate10MouseEvent8localPos": [
+      "address", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate10MouseEvent8localPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate10MouseEvent9globalPos": [
+      "address", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate10MouseEvent9globalPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate10MouseEvent7buttons": [
+      "int", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate10MouseEvent7buttons": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate10MouseEvent6source": [
+      "int", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate10MouseEvent6source": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate10MouseEvent13nonClientArea": [
+      "bool", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate10MouseEvent13nonClientArea": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate10MouseEvent6button": [
+      "int", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate10MouseEvent6button": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate10MouseEvent10buttonType": [
+      "int", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate10MouseEvent10buttonType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate10MouseEvent12eventPointId": [
+      "int", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate10MouseEvent12eventPointId": [
+      "nothing", "address", "int"
     ]
   }
 }

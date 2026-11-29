@@ -11,6 +11,8 @@
     "ritual_ZN16QDesktopServices15unsetUrlHandlerERK7QString": [
       "nothing", "text"
     ],
-    "ritual_ZN16QDesktopServicesD1Ev": ["nothing", "address"]
+    "ritual_ZN16QDesktopServicesD1Ev": ["nothing", "address"],
+    "ritual_ZN16QDesktopServicesC1Ev": ["address"],
+    "ritual_ZN16QDesktopServicesC1ERKS_": ["address", "address"]
   }
 }

@@ -68,6 +68,20 @@
     ],
     "ritual_drop_QBarDataProxyPrivate__QPair_GLfloat_GLfloat": [
       "nothing", "address"
+    ],
+    "ritual_get_20QBarDataProxyPrivate11m_dataArray": ["address", "address"],
+    "ritual_set_20QBarDataProxyPrivate11m_dataArray": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QBarDataProxyPrivate11m_rowLabels": ["address", "address"],
+    "ritual_set_20QBarDataProxyPrivate11m_rowLabels": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QBarDataProxyPrivate14m_columnLabels": [
+      "address", "address"
+    ],
+    "ritual_set_20QBarDataProxyPrivate14m_columnLabels": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -58,6 +58,26 @@
     "ritual_take_QQuick3DSpotLight": ["bool", "address", "chars", "address"],
     "ritual_own_ZN17QQuick3DSpotLight17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
+    ],
+    "ritual_get_17QQuick3DSpotLight14m_constantFade": ["float", "address"],
+    "ritual_set_17QQuick3DSpotLight14m_constantFade": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_17QQuick3DSpotLight12m_linearFade": ["float", "address"],
+    "ritual_set_17QQuick3DSpotLight12m_linearFade": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_17QQuick3DSpotLight15m_quadraticFade": ["float", "address"],
+    "ritual_set_17QQuick3DSpotLight15m_quadraticFade": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_17QQuick3DSpotLight11m_coneAngle": ["float", "address"],
+    "ritual_set_17QQuick3DSpotLight11m_coneAngle": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_17QQuick3DSpotLight16m_innerConeAngle": ["float", "address"],
+    "ritual_set_17QQuick3DSpotLight16m_innerConeAngle": [
+      "nothing", "address", "float"
     ]
   }
 }

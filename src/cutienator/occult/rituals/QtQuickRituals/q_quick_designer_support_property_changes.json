@@ -34,6 +34,10 @@
     ],
     "ritual_ZN36QQuickDesignerSupportPropertyChangesD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN36QQuickDesignerSupportPropertyChangesC1Ev": ["address"],
+    "ritual_ZN36QQuickDesignerSupportPropertyChangesC1ERKS_": [
+      "address", "address"
     ]
   }
 }

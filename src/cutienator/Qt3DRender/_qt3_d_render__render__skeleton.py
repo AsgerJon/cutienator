@@ -16,10 +16,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
@@ -51,7 +54,11 @@ class Skeleton(Qt3DRender.Render.BackendNode):
   'syncFromFrontEnd', 'setStatus', 'status', 'source', 'dataType',
   'createJoints', 'setName', 'name', 'jointCount', 'rootJointId',
   'clearData', 'setSkeletonData', 'skeletonData'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::Skeleton that Python can read are attributes, 10 in
+  all: 'm_skinningPalette', 'm_source', 'm_status', 'm_createJoints',
+  'm_rootJointId', 'm_dataType', 'm_name', 'm_skeletonData',
+  'm_skeletonManager', 'm_jointManager'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -120,12 +127,165 @@ class Skeleton(Qt3DRender.Render.BackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::Skeleton, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_skinningPalette = Field()
+  m_source = Field()
+  m_status = Field()
+  m_createJoints = Field()
+  m_rootJointId = Field()
+  m_dataType = Field()
+  m_name = Field()
+  m_skeletonData = Field()
+  m_skeletonManager = Field()
+  m_jointManager = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_skinningPalette.GET
+  def _getM_skinningPalette(self) -> QList[QMatrix4x4]:
+    """
+    Reads Qt's data member 'QVector<QMatrix4x4>
+    Qt3DRender::Render::Skeleton::m_skinningPalette' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::Skeleton. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector<QMatrix4x4>
+    #      Qt3DRender::Render::Skeleton::m_skinningPalette
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render8Skeleton17m_skinningPalette',
+    )
+    from ..QtGui import QMatrix4x4
+    return QList[QMatrix4x4]._cuteInside(address, self)
+
+  @m_source.GET
+  def _getM_source(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl Qt3DRender::Render::Skeleton::m_source' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DRender::Render::Skeleton. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QUrl Qt3DRender::Render::Skeleton::m_source
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render8Skeleton8m_source',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_status.GET
+  def _getM_status(self) -> Qt3DCore.QSkeletonLoader.Status:
+    """
+    Reads Qt's data member 'Qt3DCore::QSkeletonLoader::Status
+    Qt3DRender::Render::Skeleton::m_status'.
+    """
+    #  reads the data member Qt3DCore::QSkeletonLoader::Status
+    #      Qt3DRender::Render::Skeleton::m_status
+    return Qt3DCore.QSkeletonLoader.Status(self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render8Skeleton8m_status',
+    ))
+
+  @m_createJoints.GET
+  def _getM_createJoints(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Render::Skeleton::m_createJoints'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::Render::Skeleton::m_createJoints
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render8Skeleton14m_createJoints',
+    )
+
+  @m_rootJointId.GET
+  def _getM_rootJointId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::Skeleton::m_rootJointId' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::Skeleton. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::Skeleton::m_rootJointId
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render8Skeleton13m_rootJointId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_dataType.GET
+  def _getM_dataType(self) -> SkeletonDataType:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::Skeleton::SkeletonDataType
+    Qt3DRender::Render::Skeleton::m_dataType'.
+    """
+    #  reads the data member SkeletonDataType
+    #      Qt3DRender::Render::Skeleton::m_dataType
+    return Skeleton.SkeletonDataType(self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render8Skeleton10m_dataType',
+    ))
+
+  @m_name.GET
+  def _getM_name(self) -> str:
+    """
+    Reads Qt's data member 'QString Qt3DRender::Render::Skeleton::m_name'.
+    """
+    #  reads the data member QString Qt3DRender::Render::Skeleton::m_name
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render8Skeleton6m_name',
+    )
+
+  @m_skeletonData.GET
+  def _getM_skeletonData(self) -> Qt3DRender.Render.SkeletonData:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::SkeletonData
+    Qt3DRender::Render::Skeleton::m_skeletonData' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::Skeleton. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SkeletonData
+    #      Qt3DRender::Render::Skeleton::m_skeletonData
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render8Skeleton14m_skeletonData',
+    )
+    return Qt3DRender.Render.SkeletonData._cuteInside(address, self)
+
+  @m_skeletonManager.GET
+  def _getM_skeletonManager(
+      self,
+  ) -> Optional[Qt3DRender.Render.SkeletonManager]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::SkeletonManager *
+    Qt3DRender::Render::Skeleton::m_skeletonManager'.
+    """
+    #  reads the data member SkeletonManager *
+    #      Qt3DRender::Render::Skeleton::m_skeletonManager
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render8Skeleton17m_skeletonManager',
+    )
+    return Qt3DRender.Render.SkeletonManager._cuteAt(address)
+
+  @m_jointManager.GET
+  def _getM_jointManager(self) -> Optional[Qt3DRender.Render.JointManager]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::JointManager *
+    Qt3DRender::Render::Skeleton::m_jointManager'.
+    """
+    #  reads the data member JointManager *
+    #      Qt3DRender::Render::Skeleton::m_jointManager
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render8Skeleton14m_jointManager',
+    )
+    return Qt3DRender.Render.JointManager._cuteAt(address)
 
   def skeletonManager(self) -> Optional[Qt3DRender.Render.SkeletonManager]:
     """
@@ -319,6 +479,174 @@ class Skeleton(Qt3DRender.Render.BackendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_skinningPalette.SET
+  def _setM_skinningPalette(self, value: QList[QMatrix4x4]) -> None:
+    """
+    Writes Qt's data member 'QVector<QMatrix4x4>
+    Qt3DRender::Render::Skeleton::m_skinningPalette'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if isinstance(value, (list, tuple)):
+      value = QList[QMatrix4x4](value)
+    if not isinstance(value, QList[QMatrix4x4]):
+      raise TypeException('m_skinningPalette', value, QList[QMatrix4x4])
+    #  writes the data member QVector<QMatrix4x4>
+    #      Qt3DRender::Render::Skeleton::m_skinningPalette
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render8Skeleton17m_skinningPalette',
+        self._valueOf(value),
+    )
+
+  @m_source.SET
+  def _setM_source(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl Qt3DRender::Render::Skeleton::m_source'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_source', value, QUrl)
+    #  writes the data member QUrl Qt3DRender::Render::Skeleton::m_source
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render8Skeleton8m_source',
+        self._valueOf(value),
+    )
+
+  @m_status.SET
+  def _setM_status(self, value: Qt3DCore.QSkeletonLoader.Status) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QSkeletonLoader::Status
+    Qt3DRender::Render::Skeleton::m_status'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QSkeletonLoader.Status):
+      raise TypeException('m_status', value, Qt3DCore.QSkeletonLoader.Status)
+    #  writes the data member Qt3DCore::QSkeletonLoader::Status
+    #      Qt3DRender::Render::Skeleton::m_status
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render8Skeleton8m_status', value.value,
+    )
+
+  @m_createJoints.SET
+  def _setM_createJoints(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Render::Skeleton::m_createJoints'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_createJoints', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::Render::Skeleton::m_createJoints
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render8Skeleton14m_createJoints', value,
+    )
+
+  @m_rootJointId.SET
+  def _setM_rootJointId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::Skeleton::m_rootJointId'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_rootJointId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::Skeleton::m_rootJointId
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render8Skeleton13m_rootJointId',
+        self._valueOf(value),
+    )
+
+  @m_dataType.SET
+  def _setM_dataType(self, value: SkeletonDataType) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::Skeleton::SkeletonDataType
+    Qt3DRender::Render::Skeleton::m_dataType'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Skeleton.SkeletonDataType):
+      raise TypeException('m_dataType', value, Skeleton.SkeletonDataType)
+    #  writes the data member SkeletonDataType
+    #      Qt3DRender::Render::Skeleton::m_dataType
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render8Skeleton10m_dataType', value.value,
+    )
+
+  @m_name.SET
+  def _setM_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString Qt3DRender::Render::Skeleton::m_name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_name', value, str)
+    #  writes the data member QString Qt3DRender::Render::Skeleton::m_name
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render8Skeleton6m_name', value,
+    )
+
+  @m_skeletonData.SET
+  def _setM_skeletonData(
+      self,
+      value: Qt3DRender.Render.SkeletonData,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::SkeletonData
+    Qt3DRender::Render::Skeleton::m_skeletonData'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.Render.SkeletonData):
+      raise TypeException(
+          'm_skeletonData', value, Qt3DRender.Render.SkeletonData)
+    #  writes the data member SkeletonData
+    #      Qt3DRender::Render::Skeleton::m_skeletonData
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render8Skeleton14m_skeletonData',
+        self._valueOf(value),
+    )
+
+  @m_skeletonManager.SET
+  def _setM_skeletonManager(
+      self,
+      value: Qt3DRender.Render.SkeletonManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::SkeletonManager *
+    Qt3DRender::Render::Skeleton::m_skeletonManager'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.SkeletonManager, NoneType)):
+      raise TypeException(
+          'm_skeletonManager', value, Qt3DRender.Render.SkeletonManager, NoneType)
+    #  writes the data member SkeletonManager *
+    #      Qt3DRender::Render::Skeleton::m_skeletonManager
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render8Skeleton17m_skeletonManager',
+        self._addressOf(value),
+    )
+
+  @m_jointManager.SET
+  def _setM_jointManager(
+      self,
+      value: Qt3DRender.Render.JointManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::JointManager *
+    Qt3DRender::Render::Skeleton::m_jointManager'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.JointManager, NoneType)):
+      raise TypeException(
+          'm_jointManager', value, Qt3DRender.Render.JointManager, NoneType)
+    #  writes the data member JointManager *
+    #      Qt3DRender::Render::Skeleton::m_jointManager
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render8Skeleton14m_jointManager',
+        self._addressOf(value),
+    )
 
   @overload(WAIT['Qt3DRender.Render.SkeletonManager'])
   @overload(NoneType)

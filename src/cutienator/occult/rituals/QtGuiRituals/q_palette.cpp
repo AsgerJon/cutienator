@@ -556,3 +556,33 @@ QDataStream *ritual_ZlsR11QDataStreamRK8QPalette(
     const QPalette *p) {
   return &(operator<<(*s, *p));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPalettePrivate * QPalette::d
+extern "C" Q_DECL_EXPORT
+QPalettePrivate *ritual_get_8QPalette1d(QPalette *self) {
+  return self->d;
+}
+
+//  writes the data member QPalettePrivate * QPalette::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QPalette1d(QPalette *self, QPalettePrivate *value) {
+  self->d = value;
+}
+
+//  reads the data member ColorGroup QPalette::currentGroup
+extern "C" Q_DECL_EXPORT
+QPalette::ColorGroup ritual_get_8QPalette12currentGroup(QPalette *self) {
+  return self->currentGroup;
+}
+
+//  writes the data member ColorGroup QPalette::currentGroup
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QPalette12currentGroup(
+    QPalette *self,
+    QPalette::ColorGroup value) {
+  self->currentGroup = value;
+}

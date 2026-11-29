@@ -8,6 +8,8 @@
     "ritual_ZN7QQmlVME23enableComponentCompleteEv": ["nothing"],
     "ritual_ZN7QQmlVME24disableComponentCompleteEv": ["nothing"],
     "ritual_ZN7QQmlVME24componentCompleteEnabledEv": ["bool"],
-    "ritual_ZN7QQmlVMED1Ev": ["nothing", "address"]
+    "ritual_ZN7QQmlVMED1Ev": ["nothing", "address"],
+    "ritual_ZN7QQmlVMEC1Ev": ["address"],
+    "ritual_ZN7QQmlVMEC1ERKS_": ["address", "address"]
   }
 }

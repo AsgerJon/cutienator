@@ -1226,3 +1226,301 @@ void ritual_own_ZN11BoxWhiskers5paintEP8QPainterPK24QStyleOptionGraphicsItemP7QW
 }
 
 #endif  // QT_CONFIG(charts_boxplot_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_boxplot_chart)
+#include <QtCore/qlist.h>
+
+//  reads the data member QBoxSet * BoxWhiskers::m_boxSet
+extern "C" Q_DECL_EXPORT
+QBoxSet *ritual_get_11BoxWhiskers8m_boxSet(BoxWhiskers *self) {
+  return self->m_boxSet;
+}
+
+//  writes the data member QBoxSet * BoxWhiskers::m_boxSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_11BoxWhiskers8m_boxSet(BoxWhiskers *self, QBoxSet *value) {
+  self->m_boxSet = value;
+}
+
+//  reads the data member AbstractDomain * BoxWhiskers::m_domain
+extern "C" Q_DECL_EXPORT
+AbstractDomain *ritual_get_11BoxWhiskers8m_domain(BoxWhiskers *self) {
+  return self->m_domain;
+}
+
+//  writes the data member AbstractDomain * BoxWhiskers::m_domain
+extern "C" Q_DECL_EXPORT
+void ritual_set_11BoxWhiskers8m_domain(
+    BoxWhiskers *self,
+    AbstractDomain *value) {
+  self->m_domain = value;
+}
+
+//  reads the data member QPainterPath BoxWhiskers::m_boxPath
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_11BoxWhiskers9m_boxPath(BoxWhiskers *self) {
+  return &self->m_boxPath;
+}
+
+//  writes the data member QPainterPath BoxWhiskers::m_boxPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_11BoxWhiskers9m_boxPath(
+    BoxWhiskers *self,
+    const QPainterPath *value) {
+  self->m_boxPath = *value;
+}
+
+//  reads the data member QRectF BoxWhiskers::m_boundingRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_11BoxWhiskers14m_boundingRect(BoxWhiskers *self) {
+  return &self->m_boundingRect;
+}
+
+//  writes the data member QRectF BoxWhiskers::m_boundingRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_11BoxWhiskers14m_boundingRect(
+    BoxWhiskers *self,
+    const QRectF *value) {
+  self->m_boundingRect = *value;
+}
+
+//  reads the data member bool BoxWhiskers::m_hovering
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11BoxWhiskers10m_hovering(BoxWhiskers *self) {
+  return self->m_hovering;
+}
+
+//  writes the data member bool BoxWhiskers::m_hovering
+extern "C" Q_DECL_EXPORT
+void ritual_set_11BoxWhiskers10m_hovering(BoxWhiskers *self, bool value) {
+  self->m_hovering = value;
+}
+
+//  reads the data member bool BoxWhiskers::m_validData
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11BoxWhiskers11m_validData(BoxWhiskers *self) {
+  return self->m_validData;
+}
+
+//  writes the data member bool BoxWhiskers::m_validData
+extern "C" Q_DECL_EXPORT
+void ritual_set_11BoxWhiskers11m_validData(BoxWhiskers *self, bool value) {
+  self->m_validData = value;
+}
+
+//  reads the data member QBrush BoxWhiskers::m_brush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_11BoxWhiskers7m_brush(BoxWhiskers *self) {
+  return &self->m_brush;
+}
+
+//  writes the data member QBrush BoxWhiskers::m_brush
+extern "C" Q_DECL_EXPORT
+void ritual_set_11BoxWhiskers7m_brush(
+    BoxWhiskers *self,
+    const QBrush *value) {
+  self->m_brush = *value;
+}
+
+//  reads the data member QPen BoxWhiskers::m_pen
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_11BoxWhiskers5m_pen(BoxWhiskers *self) {
+  return &self->m_pen;
+}
+
+//  writes the data member QPen BoxWhiskers::m_pen
+extern "C" Q_DECL_EXPORT
+void ritual_set_11BoxWhiskers5m_pen(BoxWhiskers *self, const QPen *value) {
+  self->m_pen = *value;
+}
+
+//  reads the data member QPen BoxWhiskers::m_medianPen
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_11BoxWhiskers11m_medianPen(BoxWhiskers *self) {
+  return &self->m_medianPen;
+}
+
+//  writes the data member QPen BoxWhiskers::m_medianPen
+extern "C" Q_DECL_EXPORT
+void ritual_set_11BoxWhiskers11m_medianPen(
+    BoxWhiskers *self,
+    const QPen *value) {
+  self->m_medianPen = *value;
+}
+
+//  reads the data member QPen BoxWhiskers::m_outlinePen
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_11BoxWhiskers12m_outlinePen(BoxWhiskers *self) {
+  return &self->m_outlinePen;
+}
+
+//  writes the data member QPen BoxWhiskers::m_outlinePen
+extern "C" Q_DECL_EXPORT
+void ritual_set_11BoxWhiskers12m_outlinePen(
+    BoxWhiskers *self,
+    const QPen *value) {
+  self->m_outlinePen = *value;
+}
+
+//  reads the data member bool BoxWhiskers::m_boxOutlined
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11BoxWhiskers13m_boxOutlined(BoxWhiskers *self) {
+  return self->m_boxOutlined;
+}
+
+//  writes the data member bool BoxWhiskers::m_boxOutlined
+extern "C" Q_DECL_EXPORT
+void ritual_set_11BoxWhiskers13m_boxOutlined(BoxWhiskers *self, bool value) {
+  self->m_boxOutlined = value;
+}
+
+//  reads the data member qreal BoxWhiskers::m_boxWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11BoxWhiskers10m_boxWidth(BoxWhiskers *self) {
+  return self->m_boxWidth;
+}
+
+//  writes the data member qreal BoxWhiskers::m_boxWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_11BoxWhiskers10m_boxWidth(BoxWhiskers *self, qreal value) {
+  self->m_boxWidth = value;
+}
+
+//  reads the data member BoxWhiskersData BoxWhiskers::m_data
+extern "C" Q_DECL_EXPORT
+BoxWhiskersData *ritual_get_11BoxWhiskers6m_data(BoxWhiskers *self) {
+  return &self->m_data;
+}
+
+//  writes the data member BoxWhiskersData BoxWhiskers::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_11BoxWhiskers6m_data(
+    BoxWhiskers *self,
+    const BoxWhiskersData *value) {
+  self->m_data = *value;
+}
+
+//  reads the data member QSizeF BoxWhiskers::m_domainSize
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_11BoxWhiskers12m_domainSize(BoxWhiskers *self) {
+  return &self->m_domainSize;
+}
+
+//  writes the data member QSizeF BoxWhiskers::m_domainSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_11BoxWhiskers12m_domainSize(
+    BoxWhiskers *self,
+    const QSizeF *value) {
+  self->m_domainSize = *value;
+}
+
+//  reads the data member QRectF BoxWhiskers::m_middleBox
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_11BoxWhiskers11m_middleBox(BoxWhiskers *self) {
+  return &self->m_middleBox;
+}
+
+//  writes the data member QRectF BoxWhiskers::m_middleBox
+extern "C" Q_DECL_EXPORT
+void ritual_set_11BoxWhiskers11m_middleBox(
+    BoxWhiskers *self,
+    const QRectF *value) {
+  self->m_middleBox = *value;
+}
+
+//  reads the data member qreal BoxWhiskers::m_geometryMedian
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11BoxWhiskers16m_geometryMedian(BoxWhiskers *self) {
+  return self->m_geometryMedian;
+}
+
+//  writes the data member qreal BoxWhiskers::m_geometryMedian
+extern "C" Q_DECL_EXPORT
+void ritual_set_11BoxWhiskers16m_geometryMedian(
+    BoxWhiskers *self,
+    qreal value) {
+  self->m_geometryMedian = value;
+}
+
+//  reads the data member qreal BoxWhiskers::m_geometryLeft
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11BoxWhiskers14m_geometryLeft(BoxWhiskers *self) {
+  return self->m_geometryLeft;
+}
+
+//  writes the data member qreal BoxWhiskers::m_geometryLeft
+extern "C" Q_DECL_EXPORT
+void ritual_set_11BoxWhiskers14m_geometryLeft(
+    BoxWhiskers *self,
+    qreal value) {
+  self->m_geometryLeft = value;
+}
+
+//  reads the data member qreal BoxWhiskers::m_geometryRight
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11BoxWhiskers15m_geometryRight(BoxWhiskers *self) {
+  return self->m_geometryRight;
+}
+
+//  writes the data member qreal BoxWhiskers::m_geometryRight
+extern "C" Q_DECL_EXPORT
+void ritual_set_11BoxWhiskers15m_geometryRight(
+    BoxWhiskers *self,
+    qreal value) {
+  self->m_geometryRight = value;
+}
+
+//  reads the data member bool BoxWhiskers::m_mousePressed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11BoxWhiskers14m_mousePressed(BoxWhiskers *self) {
+  return self->m_mousePressed;
+}
+
+//  writes the data member bool BoxWhiskers::m_mousePressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_11BoxWhiskers14m_mousePressed(
+    BoxWhiskers *self,
+    bool value) {
+  self->m_mousePressed = value;
+}
+
+//  QList<BoxWhiskers *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<BoxWhiskers *> *ritual_list_make_BoxWhiskers_ptr() {
+  return new QList<BoxWhiskers *>();
+}
+
+//  void QList<BoxWhiskers *>::append(const BoxWhiskers * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_BoxWhiskers_ptr(
+    QList<BoxWhiskers *> *self,
+    BoxWhiskers *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<BoxWhiskers *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_BoxWhiskers_ptr(
+    const QList<BoxWhiskers *> *self) {
+  return self->size();
+}
+
+//  const BoxWhiskers * &QList<BoxWhiskers *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+BoxWhiskers *ritual_list_at_BoxWhiskers_ptr(
+    const QList<BoxWhiskers *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<BoxWhiskers *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_BoxWhiskers_ptr(QList<BoxWhiskers *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(charts_boxplot_chart)

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,6 +42,9 @@ class UiObjectBinding(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::UiObjectBinding that has a ritual and
   that Python can call so far, 2 names in all: 'firstSourceLocation',
   'lastSourceLocation'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQmlJS::AST::UiObjectBinding that Python can read
+  are attributes, 5 in all: 'qualifiedId', 'qualifiedTypeNameId',
+  'initializer', 'colonToken', 'hasOnToken'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,12 +90,87 @@ class UiObjectBinding(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::UiObjectBinding, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  qualifiedId = Field()
+  qualifiedTypeNameId = Field()
+  initializer = Field()
+  colonToken = Field()
+  hasOnToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @qualifiedId.GET
+  def _getQualifiedId(self) -> Optional[QQmlJS.AST.UiQualifiedId]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::UiQualifiedId *
+    QQmlJS::AST::UiObjectBinding::qualifiedId'.
+    """
+    #  reads the data member UiQualifiedId *
+    #      QQmlJS::AST::UiObjectBinding::qualifiedId
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST15UiObjectBinding11qualifiedId',
+    )
+    return QQmlJS.AST.UiQualifiedId._cuteAt(address)
+
+  @qualifiedTypeNameId.GET
+  def _getQualifiedTypeNameId(self) -> Optional[QQmlJS.AST.UiQualifiedId]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::UiQualifiedId *
+    QQmlJS::AST::UiObjectBinding::qualifiedTypeNameId'.
+    """
+    #  reads the data member UiQualifiedId *
+    #      QQmlJS::AST::UiObjectBinding::qualifiedTypeNameId
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST15UiObjectBinding19qualifiedTypeNameId',
+    )
+    return QQmlJS.AST.UiQualifiedId._cuteAt(address)
+
+  @initializer.GET
+  def _getInitializer(self) -> Optional[QQmlJS.AST.UiObjectInitializer]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::UiObjectInitializer *
+    QQmlJS::AST::UiObjectBinding::initializer'.
+    """
+    #  reads the data member UiObjectInitializer *
+    #      QQmlJS::AST::UiObjectBinding::initializer
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST15UiObjectBinding11initializer',
+    )
+    return QQmlJS.AST.UiObjectInitializer._cuteAt(address)
+
+  @colonToken.GET
+  def _getColonToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiObjectBinding::colonToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::UiObjectBinding. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiObjectBinding::colonToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST15UiObjectBinding10colonToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @hasOnToken.GET
+  def _getHasOnToken(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJS::AST::UiObjectBinding::hasOnToken'.
+    """
+    #  reads the data member bool QQmlJS::AST::UiObjectBinding::hasOnToken
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS3AST15UiObjectBinding10hasOnToken',
+    )
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -144,6 +224,86 @@ class UiObjectBinding(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @qualifiedId.SET
+  def _setQualifiedId(self, value: QQmlJS.AST.UiQualifiedId) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::UiQualifiedId *
+    QQmlJS::AST::UiObjectBinding::qualifiedId'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.UiQualifiedId, NoneType)):
+      raise TypeException(
+          'qualifiedId', value, QQmlJS.AST.UiQualifiedId, NoneType)
+    #  writes the data member UiQualifiedId *
+    #      QQmlJS::AST::UiObjectBinding::qualifiedId
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST15UiObjectBinding11qualifiedId',
+        self._addressOf(value),
+    )
+
+  @qualifiedTypeNameId.SET
+  def _setQualifiedTypeNameId(self, value: QQmlJS.AST.UiQualifiedId) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::UiQualifiedId *
+    QQmlJS::AST::UiObjectBinding::qualifiedTypeNameId'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.UiQualifiedId, NoneType)):
+      raise TypeException(
+          'qualifiedTypeNameId', value, QQmlJS.AST.UiQualifiedId, NoneType)
+    #  writes the data member UiQualifiedId *
+    #      QQmlJS::AST::UiObjectBinding::qualifiedTypeNameId
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST15UiObjectBinding19qualifiedTypeNameId',
+        self._addressOf(value),
+    )
+
+  @initializer.SET
+  def _setInitializer(self, value: QQmlJS.AST.UiObjectInitializer) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::UiObjectInitializer *
+    QQmlJS::AST::UiObjectBinding::initializer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.UiObjectInitializer, NoneType)):
+      raise TypeException(
+          'initializer', value, QQmlJS.AST.UiObjectInitializer, NoneType)
+    #  writes the data member UiObjectInitializer *
+    #      QQmlJS::AST::UiObjectBinding::initializer
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST15UiObjectBinding11initializer',
+        self._addressOf(value),
+    )
+
+  @colonToken.SET
+  def _setColonToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiObjectBinding::colonToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('colonToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiObjectBinding::colonToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST15UiObjectBinding10colonToken',
+        self._valueOf(value),
+    )
+
+  @hasOnToken.SET
+  def _setHasOnToken(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlJS::AST::UiObjectBinding::hasOnToken'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasOnToken', value, bool)
+    #  writes the data member bool QQmlJS::AST::UiObjectBinding::hasOnToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST15UiObjectBinding10hasOnToken', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

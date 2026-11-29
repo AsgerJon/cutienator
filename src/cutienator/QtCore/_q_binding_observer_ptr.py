@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,7 +47,9 @@ class QBindingObserverPtr(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QBindingObserverPtr that has a ritual and that
   Python can call so far, 2 names in all: 'swap', 'binding'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QBindingObserverPtr that Python can read are attributes, 1 in all: 'd'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,12 +105,28 @@ class QBindingObserverPtr(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBindingObserverPtr, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QPropertyObserver]:
+    """
+    Reads Qt's data member 'QPropertyObserver * QBindingObserverPtr::d'.
+    """
+    #  reads the data member QPropertyObserver * QBindingObserverPtr::d
+    address = self.uglySide.call('ritual_get_19QBindingObserverPtr1d')
+    from . import QPropertyObserver
+    return QPropertyObserver._cuteAt(address)
 
   def binding(self) -> Optional[QPropertyBindingPrivate]:
     """
@@ -130,6 +150,20 @@ class QBindingObserverPtr(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.SET
+  def _setD(self, value: QPropertyObserver) -> None:
+    """
+    Writes Qt's data member 'QPropertyObserver * QBindingObserverPtr::d'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPropertyObserver
+    if not isinstance(value, (QPropertyObserver, NoneType)):
+      raise TypeException('d', value, QPropertyObserver, NoneType)
+    #  writes the data member QPropertyObserver * QBindingObserverPtr::d
+    self.uglySide.call(
+        'ritual_set_19QBindingObserverPtr1d', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

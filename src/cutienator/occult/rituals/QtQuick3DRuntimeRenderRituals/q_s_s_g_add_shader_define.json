@@ -12,6 +12,13 @@
     "ritual_ZNK19QSSGAddShaderDefine8addDebugER6QDebug": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN19QSSGAddShaderDefineD1Ev": ["nothing", "address"]
+    "ritual_ZN19QSSGAddShaderDefineD1Ev": ["nothing", "address"],
+    "ritual_ZN19QSSGAddShaderDefineC1ERKS_": ["address", "address"],
+    "ritual_get_19QSSGAddShaderDefine6m_name": ["address", "address"],
+    "ritual_set_19QSSGAddShaderDefine6m_name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGAddShaderDefine7m_value": ["int", "address"],
+    "ritual_set_19QSSGAddShaderDefine7m_value": ["nothing", "address", "int"]
   }
 }

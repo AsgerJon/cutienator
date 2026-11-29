@@ -485,3 +485,133 @@ void ritual_own_ZN30QQuick3DParticleSpriteSequence10classBeginEv(
     QQuick3DParticleSpriteSequence *self) {
   static_cast<OwnQQuick3DParticleSpriteSequence *>(self)->OwnQQuick3DParticleSpriteSequence::classBegin();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuick3DParticleSpriteParticle *
+//      QQuick3DParticleSpriteSequence::m_parentParticle
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleSpriteParticle *ritual_get_30QQuick3DParticleSpriteSequence16m_parentParticle(
+    QQuick3DParticleSpriteSequence *self) {
+  return self->m_parentParticle;
+}
+
+//  writes the data member QQuick3DParticleSpriteParticle *
+//      QQuick3DParticleSpriteSequence::m_parentParticle
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteSequence16m_parentParticle(
+    QQuick3DParticleSpriteSequence *self,
+    QQuick3DParticleSpriteParticle *value) {
+  self->m_parentParticle = value;
+}
+
+//  reads the data member int QQuick3DParticleSpriteSequence::m_frameCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QQuick3DParticleSpriteSequence12m_frameCount(
+    QQuick3DParticleSpriteSequence *self) {
+  return self->m_frameCount;
+}
+
+//  writes the data member int QQuick3DParticleSpriteSequence::m_frameCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteSequence12m_frameCount(
+    QQuick3DParticleSpriteSequence *self,
+    int value) {
+  self->m_frameCount = value;
+}
+
+//  reads the data member int QQuick3DParticleSpriteSequence::m_frameIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QQuick3DParticleSpriteSequence12m_frameIndex(
+    QQuick3DParticleSpriteSequence *self) {
+  return self->m_frameIndex;
+}
+
+//  writes the data member int QQuick3DParticleSpriteSequence::m_frameIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteSequence12m_frameIndex(
+    QQuick3DParticleSpriteSequence *self,
+    int value) {
+  self->m_frameIndex = value;
+}
+
+//  reads the data member bool QQuick3DParticleSpriteSequence::m_interpolate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuick3DParticleSpriteSequence13m_interpolate(
+    QQuick3DParticleSpriteSequence *self) {
+  return self->m_interpolate;
+}
+
+//  writes the data member bool QQuick3DParticleSpriteSequence::m_interpolate
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteSequence13m_interpolate(
+    QQuick3DParticleSpriteSequence *self,
+    bool value) {
+  self->m_interpolate = value;
+}
+
+//  reads the data member int QQuick3DParticleSpriteSequence::m_duration
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QQuick3DParticleSpriteSequence10m_duration(
+    QQuick3DParticleSpriteSequence *self) {
+  return self->m_duration;
+}
+
+//  writes the data member int QQuick3DParticleSpriteSequence::m_duration
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteSequence10m_duration(
+    QQuick3DParticleSpriteSequence *self,
+    int value) {
+  self->m_duration = value;
+}
+
+//  reads the data member int
+//      QQuick3DParticleSpriteSequence::m_durationVariation
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QQuick3DParticleSpriteSequence19m_durationVariation(
+    QQuick3DParticleSpriteSequence *self) {
+  return self->m_durationVariation;
+}
+
+//  writes the data member int
+//      QQuick3DParticleSpriteSequence::m_durationVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteSequence19m_durationVariation(
+    QQuick3DParticleSpriteSequence *self,
+    int value) {
+  self->m_durationVariation = value;
+}
+
+//  reads the data member bool QQuick3DParticleSpriteSequence::m_randomStart
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuick3DParticleSpriteSequence13m_randomStart(
+    QQuick3DParticleSpriteSequence *self) {
+  return self->m_randomStart;
+}
+
+//  writes the data member bool QQuick3DParticleSpriteSequence::m_randomStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteSequence13m_randomStart(
+    QQuick3DParticleSpriteSequence *self,
+    bool value) {
+  self->m_randomStart = value;
+}
+
+//  reads the data member AnimationDirection
+//      QQuick3DParticleSpriteSequence::m_animationDirection
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleSpriteSequence::AnimationDirection ritual_get_30QQuick3DParticleSpriteSequence20m_animationDirection(
+    QQuick3DParticleSpriteSequence *self) {
+  return self->m_animationDirection;
+}
+
+//  writes the data member AnimationDirection
+//      QQuick3DParticleSpriteSequence::m_animationDirection
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteSequence20m_animationDirection(
+    QQuick3DParticleSpriteSequence *self,
+    QQuick3DParticleSpriteSequence::AnimationDirection value) {
+  self->m_animationDirection = value;
+}

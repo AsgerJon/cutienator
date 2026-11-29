@@ -15,17 +15,19 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QAbstractListModel, QHash, QObject
+from ..QtCore import QAbstractListModel, QHash, QMetaObject, QObject
 from ..QtQuick3D import QQuick3DInstancing
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QByteArray, QMetaObject, QModelIndex, QVariant
+  from ..QtCore import QByteArray, QModelIndex, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -52,7 +54,9 @@ class InstanceModel(QAbstractListModel):
   call so far, 11 names in all: 'metaObject', 'tr', 'data', 'rowCount',
   'instancing', 'setInstancing', 'instanceData', 'roleNames', 'reset',
   'instancingChanged', 'ensureTable'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's InstanceModel that Python can read
+  are attributes, 4 in all: 'm_instancing', 'm_instanceData', 'm_count',
+  'm_tableConnection'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -157,12 +161,69 @@ class InstanceModel(QAbstractListModel):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's InstanceModel, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_instancing = Field()
+  m_instanceData = Field()
+  m_count = Field()
+  m_tableConnection = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_instancing.GET
+  def _getM_instancing(self) -> Optional[QQuick3DInstancing]:
+    """
+    Reads Qt's data member 'QQuick3DInstancing *
+    InstanceModel::m_instancing'.
+    """
+    #  reads the data member QQuick3DInstancing * InstanceModel::m_instancing
+    address = self.uglySide.call('ritual_get_13InstanceModel12m_instancing')
+    return QQuick3DInstancing._cuteAt(address)
+
+  @m_instanceData.GET
+  def _getM_instanceData(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray InstanceModel::m_instanceData' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this InstanceModel. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QByteArray InstanceModel::m_instanceData
+    address = self.uglySide.call(
+        'ritual_get_13InstanceModel14m_instanceData',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_count.GET
+  def _getM_count(self) -> int:
+    """
+    Reads Qt's data member 'int InstanceModel::m_count'.
+    """
+    #  reads the data member int InstanceModel::m_count
+    return self.uglySide.call('ritual_get_13InstanceModel7m_count')
+
+  @m_tableConnection.GET
+  def _getM_tableConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    InstanceModel::m_tableConnection' in place: what it gives stands for the
+    member itself, and a change made through it changes this InstanceModel.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      InstanceModel::m_tableConnection
+    address = self.uglySide.call(
+        'ritual_get_13InstanceModel17m_tableConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -179,7 +240,6 @@ class InstanceModel(QAbstractListModel):
     """
     #  const QMetaObject *InstanceModel::metaObject() const
     address = self.uglySide.call('ritual_ZNK13InstanceModel10metaObjectEv')
-    from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
   @overload(QModelIndex, int)
@@ -303,6 +363,63 @@ class InstanceModel(QAbstractListModel):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_instancing.SET
+  def _setM_instancing(self, value: QQuick3DInstancing) -> None:
+    """
+    Writes Qt's data member 'QQuick3DInstancing *
+    InstanceModel::m_instancing'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuick3DInstancing, NoneType)):
+      raise TypeException(
+          'm_instancing', value, QQuick3DInstancing, NoneType)
+    #  writes the data member QQuick3DInstancing *
+    #      InstanceModel::m_instancing
+    self.uglySide.call(
+        'ritual_set_13InstanceModel12m_instancing', self._addressOf(value),
+    )
+
+  @m_instanceData.SET
+  def _setM_instanceData(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray InstanceModel::m_instanceData'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_instanceData', value, QByteArray)
+    #  writes the data member QByteArray InstanceModel::m_instanceData
+    self.uglySide.call(
+        'ritual_set_13InstanceModel14m_instanceData', self._valueOf(value),
+    )
+
+  @m_count.SET
+  def _setM_count(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int InstanceModel::m_count'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_count', value, int)
+    #  writes the data member int InstanceModel::m_count
+    self.uglySide.call('ritual_set_13InstanceModel7m_count', value)
+
+  @m_tableConnection.SET
+  def _setM_tableConnection(self, value: QMetaObject.Connection) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    InstanceModel::m_tableConnection'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException('m_tableConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      InstanceModel::m_tableConnection
+    self.uglySide.call(
+        'ritual_set_13InstanceModel17m_tableConnection',
+        self._valueOf(value),
+    )
 
   @overload(QQuick3DInstancing)
   @overload(NoneType)

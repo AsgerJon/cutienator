@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -53,7 +55,9 @@ class QQuick3DShaderUtilsRenderPassColorAttachment(QQuick3DShaderUtilsRenderComm
   Every function of Qt's QQuick3DShaderUtilsRenderPassColorAttachment that
   has a ritual and that Python can call so far, 5 names in all: 'metaObject',
   'tr', 'name', 'setName', 'cloneCommand'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's
+  QQuick3DShaderUtilsRenderPassColorAttachment that Python can read are
+  attributes, 1 in all: 'm_name'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -159,12 +163,36 @@ class QQuick3DShaderUtilsRenderPassColorAttachment(QQuick3DShaderUtilsRenderComm
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DShaderUtilsRenderPassColorAttachment,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_name = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_name.GET
+  def _getM_name(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QQuick3DShaderUtilsRenderPassColorAttachment::m_name' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuick3DShaderUtilsRenderPassColorAttachment. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QQuick3DShaderUtilsRenderPassColorAttachment::m_name
+    address = self.uglySide.call(
+        'ritual_get_44QQuick3DShaderUtilsRenderPassColorAttachment6m_name',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -214,6 +242,23 @@ class QQuick3DShaderUtilsRenderPassColorAttachment(QQuick3DShaderUtilsRenderComm
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_name.SET
+  def _setM_name(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QQuick3DShaderUtilsRenderPassColorAttachment::m_name'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_name', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QQuick3DShaderUtilsRenderPassColorAttachment::m_name
+    self.uglySide.call(
+        'ritual_set_44QQuick3DShaderUtilsRenderPassColorAttachment6m_name',
+        self._valueOf(value),
+    )
 
   @overload(QByteArray)
   def setName(self, newName: QByteArray) -> None:

@@ -22,6 +22,24 @@
     ],
     "ritual_ZN35QOAuth2AuthorizationCodeFlowPrivate19createPKCEChallengeEv": [
       "address", "address"
+    ],
+    "ritual_get_35QOAuth2AuthorizationCodeFlowPrivate10pkceMethod": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_35QOAuth2AuthorizationCodeFlowPrivate10pkceMethod": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_35QOAuth2AuthorizationCodeFlowPrivate18pkceVerifierLength": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_35QOAuth2AuthorizationCodeFlowPrivate18pkceVerifierLength": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_35QOAuth2AuthorizationCodeFlowPrivate16pkceCodeVerifier": [
+      "address", "address"
+    ],
+    "ritual_set_35QOAuth2AuthorizationCodeFlowPrivate16pkceCodeVerifier": [
+      "nothing", "address", "address"
     ]
   }
 }

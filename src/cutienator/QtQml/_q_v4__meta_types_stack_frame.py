@@ -14,9 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QQmlPrivate, QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -49,8 +51,8 @@ class MetaTypesStackFrame(QV4.CppStackFrame):
   Python can call so far, 11 names in all: 'returnType',
   'isReturnValueUndefined', 'setReturnValueUndefined', 'argTypes',
   'returnAndArgTypes', 'thisObject', 'context', 'setContext', 'locals',
-  'setLocals', 'callContext'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  'setLocals', 'callContext'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -351,9 +353,59 @@ class MetaTypesStackFrame(QV4.CppStackFrame):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> MetaTypesStackFrame:
+    """
+    Gives a new QV4::MetaTypesStackFrame made by Qt's copy constructor: a C++
+    QV4::MetaTypesStackFrame of its own, which Python owns, holding what this
+    one holds.
+    """
+    return MetaTypesStackFrame(self)
+
+  def __deepcopy__(self, memo: dict) -> MetaTypesStackFrame:
+    """As '__copy__': C++ copies a QV4::MetaTypesStackFrame whole."""
+    return MetaTypesStackFrame(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::MetaTypesStackFrame::MetaTypesStackFrame()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-metatypesstackframe.html#MetaTypesStackFrame
+    """
+    #  QV4::MetaTypesStackFrame::MetaTypesStackFrame()
+    self._noteCreation(MetaTypesStackFrame, lambda: Rituals.call(
+        'ritual_ZN3QV419MetaTypesStackFrameC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: MetaTypesStackFrame) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::MetaTypesStackFrame::MetaTypesStackFrame(const
+    QV4::MetaTypesStackFrame &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-metatypesstackframe.html#MetaTypesStackFrame
+
+    Parameters
+    ----------
+
+    other : MetaTypesStackFrame
+      Passed on as a value: Qt reads the C++ QV4::MetaTypesStackFrame, which
+      stays Python's own.
+    """
+    #  QV4::MetaTypesStackFrame::MetaTypesStackFrame(const
+    #      QV4::MetaTypesStackFrame &other)
+    self._noteCreation(MetaTypesStackFrame, lambda: Rituals.call(
+        'ritual_ZN3QV419MetaTypesStackFrameC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

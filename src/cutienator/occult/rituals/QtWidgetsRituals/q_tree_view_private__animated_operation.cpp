@@ -415,3 +415,79 @@ void ritual_own_ZN16QTreeViewPrivate17AnimatedOperation11updateStateEN18QAbstrac
 #endif  // QT_CONFIG(animation)
 #endif  // QT_CONFIG(treeview)
 #endif  // QT_CONFIG(treeview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(treeview)
+#if QT_CONFIG(treeview)
+#if QT_CONFIG(animation)
+#include <QtGui/qpixmap.h>
+
+//  reads the data member int QTreeViewPrivate::AnimatedOperation::item
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QTreeViewPrivate17AnimatedOperation4item(
+    QTreeViewPrivate::AnimatedOperation *self) {
+  return self->item;
+}
+
+//  writes the data member int QTreeViewPrivate::AnimatedOperation::item
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate17AnimatedOperation4item(
+    QTreeViewPrivate::AnimatedOperation *self,
+    int value) {
+  self->item = value;
+}
+
+//  reads the data member QPixmap QTreeViewPrivate::AnimatedOperation::before
+extern "C" Q_DECL_EXPORT
+QPixmap *ritual_get_16QTreeViewPrivate17AnimatedOperation6before(
+    QTreeViewPrivate::AnimatedOperation *self) {
+  return &self->before;
+}
+
+//  writes the data member QPixmap
+//      QTreeViewPrivate::AnimatedOperation::before
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate17AnimatedOperation6before(
+    QTreeViewPrivate::AnimatedOperation *self,
+    const QPixmap *value) {
+  self->before = *value;
+}
+
+//  reads the data member QPixmap QTreeViewPrivate::AnimatedOperation::after
+extern "C" Q_DECL_EXPORT
+QPixmap *ritual_get_16QTreeViewPrivate17AnimatedOperation5after(
+    QTreeViewPrivate::AnimatedOperation *self) {
+  return &self->after;
+}
+
+//  writes the data member QPixmap QTreeViewPrivate::AnimatedOperation::after
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate17AnimatedOperation5after(
+    QTreeViewPrivate::AnimatedOperation *self,
+    const QPixmap *value) {
+  self->after = *value;
+}
+
+//  reads the data member QWidget *
+//      QTreeViewPrivate::AnimatedOperation::viewport
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_16QTreeViewPrivate17AnimatedOperation8viewport(
+    QTreeViewPrivate::AnimatedOperation *self) {
+  return self->viewport;
+}
+
+//  writes the data member QWidget *
+//      QTreeViewPrivate::AnimatedOperation::viewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate17AnimatedOperation8viewport(
+    QTreeViewPrivate::AnimatedOperation *self,
+    QWidget *value) {
+  self->viewport = value;
+}
+
+#endif  // QT_CONFIG(animation)
+#endif  // QT_CONFIG(treeview)
+#endif  // QT_CONFIG(treeview)

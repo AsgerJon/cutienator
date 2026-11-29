@@ -10,6 +10,10 @@
     ],
     "ritual_ZN19QtMultimediaPrivate19QAudioOutputForeignD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QtMultimediaPrivate19QAudioOutputForeignC1Ev": ["address"],
+    "ritual_ZN19QtMultimediaPrivate19QAudioOutputForeignC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

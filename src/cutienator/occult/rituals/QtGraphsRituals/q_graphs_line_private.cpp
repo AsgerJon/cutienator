@@ -93,3 +93,143 @@ void ritual_ZN18QGraphsLinePrivate15resetCustomBitsEv(
     QGraphsLinePrivate *self) {
   self->resetCustomBits();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qcolor.h>
+
+//  reads the data member QColor QGraphsLinePrivate::m_mainColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_18QGraphsLinePrivate11m_mainColor(
+    QGraphsLinePrivate *self) {
+  return &self->m_mainColor;
+}
+
+//  writes the data member QColor QGraphsLinePrivate::m_mainColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGraphsLinePrivate11m_mainColor(
+    QGraphsLinePrivate *self,
+    const QColor *value) {
+  self->m_mainColor = *value;
+}
+
+//  reads the data member QColor QGraphsLinePrivate::m_subColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_18QGraphsLinePrivate10m_subColor(
+    QGraphsLinePrivate *self) {
+  return &self->m_subColor;
+}
+
+//  writes the data member QColor QGraphsLinePrivate::m_subColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGraphsLinePrivate10m_subColor(
+    QGraphsLinePrivate *self,
+    const QColor *value) {
+  self->m_subColor = *value;
+}
+
+//  reads the data member qreal QGraphsLinePrivate::m_mainWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QGraphsLinePrivate11m_mainWidth(
+    QGraphsLinePrivate *self) {
+  return self->m_mainWidth;
+}
+
+//  writes the data member qreal QGraphsLinePrivate::m_mainWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGraphsLinePrivate11m_mainWidth(
+    QGraphsLinePrivate *self,
+    qreal value) {
+  self->m_mainWidth = value;
+}
+
+//  reads the data member qreal QGraphsLinePrivate::m_subWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QGraphsLinePrivate10m_subWidth(QGraphsLinePrivate *self) {
+  return self->m_subWidth;
+}
+
+//  writes the data member qreal QGraphsLinePrivate::m_subWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGraphsLinePrivate10m_subWidth(
+    QGraphsLinePrivate *self,
+    qreal value) {
+  self->m_subWidth = value;
+}
+
+//  reads the data member QColor QGraphsLinePrivate::m_labelTextColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_18QGraphsLinePrivate16m_labelTextColor(
+    QGraphsLinePrivate *self) {
+  return &self->m_labelTextColor;
+}
+
+//  writes the data member QColor QGraphsLinePrivate::m_labelTextColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGraphsLinePrivate16m_labelTextColor(
+    QGraphsLinePrivate *self,
+    const QColor *value) {
+  self->m_labelTextColor = *value;
+}
+
+//  reads the data member QColor QGraphsLinePrivate::m_mainThemeColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_18QGraphsLinePrivate16m_mainThemeColor(
+    QGraphsLinePrivate *self) {
+  return &self->m_mainThemeColor;
+}
+
+//  writes the data member QColor QGraphsLinePrivate::m_mainThemeColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGraphsLinePrivate16m_mainThemeColor(
+    QGraphsLinePrivate *self,
+    const QColor *value) {
+  self->m_mainThemeColor = *value;
+}
+
+//  reads the data member QColor QGraphsLinePrivate::m_subThemeColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_18QGraphsLinePrivate15m_subThemeColor(
+    QGraphsLinePrivate *self) {
+  return &self->m_subThemeColor;
+}
+
+//  writes the data member QColor QGraphsLinePrivate::m_subThemeColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGraphsLinePrivate15m_subThemeColor(
+    QGraphsLinePrivate *self,
+    const QColor *value) {
+  self->m_subThemeColor = *value;
+}
+
+//  reads the data member QColor QGraphsLinePrivate::m_labelTextThemeColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_18QGraphsLinePrivate21m_labelTextThemeColor(
+    QGraphsLinePrivate *self) {
+  return &self->m_labelTextThemeColor;
+}
+
+//  writes the data member QColor QGraphsLinePrivate::m_labelTextThemeColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGraphsLinePrivate21m_labelTextThemeColor(
+    QGraphsLinePrivate *self,
+    const QColor *value) {
+  self->m_labelTextThemeColor = *value;
+}
+
+//  reads the data member QGraphsLineCustomField QGraphsLinePrivate::m_bits
+extern "C" Q_DECL_EXPORT
+QGraphsLinePrivate::QGraphsLineCustomField *ritual_get_18QGraphsLinePrivate6m_bits(
+    QGraphsLinePrivate *self) {
+  return &self->m_bits;
+}
+
+//  writes the data member QGraphsLineCustomField QGraphsLinePrivate::m_bits
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGraphsLinePrivate6m_bits(
+    QGraphsLinePrivate *self,
+    const QGraphsLinePrivate::QGraphsLineCustomField *value) {
+  self->m_bits = *value;
+}

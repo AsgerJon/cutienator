@@ -95,6 +95,19 @@
     "ritual_ZN9QtPrivate12XmlStringRefD1Ev": ["nothing", "address"],
     "ritual_drop_QtPrivate_XmlStringRef__QtPrivate_XmlStringRef_const_reverse_iterator": [
       "nothing", "address"
+    ],
+    "ritual_ZN9QtPrivate12XmlStringRefC1ERKS0_": ["address", "address"],
+    "ritual_get_9QtPrivate12XmlStringRef8m_string": ["address", "address"],
+    "ritual_set_9QtPrivate12XmlStringRef8m_string": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QtPrivate12XmlStringRef5m_pos": ["long long", "address"],
+    "ritual_set_9QtPrivate12XmlStringRef5m_pos": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_9QtPrivate12XmlStringRef6m_size": ["long long", "address"],
+    "ritual_set_9QtPrivate12XmlStringRef6m_size": [
+      "nothing", "address", "long long"
     ]
   }
 }

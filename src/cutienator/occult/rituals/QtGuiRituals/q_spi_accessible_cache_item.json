@@ -14,6 +14,47 @@
     "ritual_list_at_QSpiAccessibleCacheItem": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QSpiAccessibleCacheItem": ["nothing", "address"]
+    "ritual_list_drop_QSpiAccessibleCacheItem": ["nothing", "address"],
+    "ritual_ZN23QSpiAccessibleCacheItemC1ERKS_": ["address", "address"],
+    "ritual_get_23QSpiAccessibleCacheItem4path": ["address", "address"],
+    "ritual_set_23QSpiAccessibleCacheItem4path": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSpiAccessibleCacheItem11application": [
+      "address", "address"
+    ],
+    "ritual_set_23QSpiAccessibleCacheItem11application": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSpiAccessibleCacheItem6parent": ["address", "address"],
+    "ritual_set_23QSpiAccessibleCacheItem6parent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSpiAccessibleCacheItem8children": ["address", "address"],
+    "ritual_set_23QSpiAccessibleCacheItem8children": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSpiAccessibleCacheItem19supportedInterfaces": [
+      "address", "address"
+    ],
+    "ritual_set_23QSpiAccessibleCacheItem19supportedInterfaces": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSpiAccessibleCacheItem4name": ["text", "address"],
+    "ritual_set_23QSpiAccessibleCacheItem4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QSpiAccessibleCacheItem4role": ["unsigned int", "address"],
+    "ritual_set_23QSpiAccessibleCacheItem4role": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QSpiAccessibleCacheItem11description": ["text", "address"],
+    "ritual_set_23QSpiAccessibleCacheItem11description": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QSpiAccessibleCacheItem5state": ["address", "address"],
+    "ritual_set_23QSpiAccessibleCacheItem5state": [
+      "nothing", "address", "address"
+    ]
   }
 }

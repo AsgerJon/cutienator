@@ -141,3 +141,105 @@ bool ritual_take_Qt3DRender_QObjectPickerPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QObjectPickerPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool
+//      Qt3DRender::QObjectPickerPrivate::m_hoverEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender20QObjectPickerPrivate14m_hoverEnabled(
+    Qt3DRender::QObjectPickerPrivate *self) {
+  return self->m_hoverEnabled;
+}
+
+//  writes the data member bool
+//      Qt3DRender::QObjectPickerPrivate::m_hoverEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QObjectPickerPrivate14m_hoverEnabled(
+    Qt3DRender::QObjectPickerPrivate *self,
+    bool value) {
+  self->m_hoverEnabled = value;
+}
+
+//  reads the data member bool
+//      Qt3DRender::QObjectPickerPrivate::m_dragEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender20QObjectPickerPrivate13m_dragEnabled(
+    Qt3DRender::QObjectPickerPrivate *self) {
+  return self->m_dragEnabled;
+}
+
+//  writes the data member bool
+//      Qt3DRender::QObjectPickerPrivate::m_dragEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QObjectPickerPrivate13m_dragEnabled(
+    Qt3DRender::QObjectPickerPrivate *self,
+    bool value) {
+  self->m_dragEnabled = value;
+}
+
+//  reads the data member bool Qt3DRender::QObjectPickerPrivate::m_pressed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender20QObjectPickerPrivate9m_pressed(
+    Qt3DRender::QObjectPickerPrivate *self) {
+  return self->m_pressed;
+}
+
+//  writes the data member bool Qt3DRender::QObjectPickerPrivate::m_pressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QObjectPickerPrivate9m_pressed(
+    Qt3DRender::QObjectPickerPrivate *self,
+    bool value) {
+  self->m_pressed = value;
+}
+
+//  reads the data member bool
+//      Qt3DRender::QObjectPickerPrivate::m_containsMouse
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender20QObjectPickerPrivate15m_containsMouse(
+    Qt3DRender::QObjectPickerPrivate *self) {
+  return self->m_containsMouse;
+}
+
+//  writes the data member bool
+//      Qt3DRender::QObjectPickerPrivate::m_containsMouse
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QObjectPickerPrivate15m_containsMouse(
+    Qt3DRender::QObjectPickerPrivate *self,
+    bool value) {
+  self->m_containsMouse = value;
+}
+
+//  reads the data member bool
+//      Qt3DRender::QObjectPickerPrivate::m_acceptedLastPressedEvent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender20QObjectPickerPrivate26m_acceptedLastPressedEvent(
+    Qt3DRender::QObjectPickerPrivate *self) {
+  return self->m_acceptedLastPressedEvent;
+}
+
+//  writes the data member bool
+//      Qt3DRender::QObjectPickerPrivate::m_acceptedLastPressedEvent
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QObjectPickerPrivate26m_acceptedLastPressedEvent(
+    Qt3DRender::QObjectPickerPrivate *self,
+    bool value) {
+  self->m_acceptedLastPressedEvent = value;
+}
+
+//  reads the data member int Qt3DRender::QObjectPickerPrivate::m_priority
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender20QObjectPickerPrivate10m_priority(
+    Qt3DRender::QObjectPickerPrivate *self) {
+  return self->m_priority;
+}
+
+//  writes the data member int Qt3DRender::QObjectPickerPrivate::m_priority
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QObjectPickerPrivate10m_priority(
+    Qt3DRender::QObjectPickerPrivate *self,
+    int value) {
+  self->m_priority = value;
+}

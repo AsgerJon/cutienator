@@ -3259,3 +3259,738 @@ void ritual_own_ZN14Bars3DRenderer17updateDepthBufferEv(
     Bars3DRenderer *self) {
   self->Bars3DRenderer::updateDepthBuffer();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtDataVisualization/6.12.0/QtDataVisualization/private/barrenderitem_p.h>
+
+//  reads the data member QSizeF Bars3DRenderer::m_cachedBarThickness
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_14Bars3DRenderer20m_cachedBarThickness(
+    Bars3DRenderer *self) {
+  return &self->m_cachedBarThickness;
+}
+
+//  writes the data member QSizeF Bars3DRenderer::m_cachedBarThickness
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer20m_cachedBarThickness(
+    Bars3DRenderer *self,
+    const QSizeF *value) {
+  self->m_cachedBarThickness = *value;
+}
+
+//  reads the data member QSizeF Bars3DRenderer::m_cachedBarSpacing
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_14Bars3DRenderer18m_cachedBarSpacing(
+    Bars3DRenderer *self) {
+  return &self->m_cachedBarSpacing;
+}
+
+//  writes the data member QSizeF Bars3DRenderer::m_cachedBarSpacing
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer18m_cachedBarSpacing(
+    Bars3DRenderer *self,
+    const QSizeF *value) {
+  self->m_cachedBarSpacing = *value;
+}
+
+//  reads the data member bool Bars3DRenderer::m_cachedIsSlicingActivated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14Bars3DRenderer26m_cachedIsSlicingActivated(
+    Bars3DRenderer *self) {
+  return self->m_cachedIsSlicingActivated;
+}
+
+//  writes the data member bool Bars3DRenderer::m_cachedIsSlicingActivated
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer26m_cachedIsSlicingActivated(
+    Bars3DRenderer *self,
+    bool value) {
+  self->m_cachedIsSlicingActivated = value;
+}
+
+//  reads the data member int Bars3DRenderer::m_cachedRowCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_14Bars3DRenderer16m_cachedRowCount(Bars3DRenderer *self) {
+  return self->m_cachedRowCount;
+}
+
+//  writes the data member int Bars3DRenderer::m_cachedRowCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer16m_cachedRowCount(
+    Bars3DRenderer *self,
+    int value) {
+  self->m_cachedRowCount = value;
+}
+
+//  reads the data member int Bars3DRenderer::m_cachedColumnCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_14Bars3DRenderer19m_cachedColumnCount(Bars3DRenderer *self) {
+  return self->m_cachedColumnCount;
+}
+
+//  writes the data member int Bars3DRenderer::m_cachedColumnCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer19m_cachedColumnCount(
+    Bars3DRenderer *self,
+    int value) {
+  self->m_cachedColumnCount = value;
+}
+
+//  reads the data member QSizeF Bars3DRenderer::m_cachedBarSeriesMargin
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_14Bars3DRenderer23m_cachedBarSeriesMargin(
+    Bars3DRenderer *self) {
+  return &self->m_cachedBarSeriesMargin;
+}
+
+//  writes the data member QSizeF Bars3DRenderer::m_cachedBarSeriesMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer23m_cachedBarSeriesMargin(
+    Bars3DRenderer *self,
+    const QSizeF *value) {
+  self->m_cachedBarSeriesMargin = *value;
+}
+
+//  reads the data member BarRenderItem * Bars3DRenderer::m_selectedBar
+extern "C" Q_DECL_EXPORT
+BarRenderItem *ritual_get_14Bars3DRenderer13m_selectedBar(
+    Bars3DRenderer *self) {
+  return self->m_selectedBar;
+}
+
+//  writes the data member BarRenderItem * Bars3DRenderer::m_selectedBar
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer13m_selectedBar(
+    Bars3DRenderer *self,
+    BarRenderItem *value) {
+  self->m_selectedBar = value;
+}
+
+//  reads the data member AxisRenderCache * Bars3DRenderer::m_sliceCache
+extern "C" Q_DECL_EXPORT
+AxisRenderCache *ritual_get_14Bars3DRenderer12m_sliceCache(
+    Bars3DRenderer *self) {
+  return self->m_sliceCache;
+}
+
+//  writes the data member AxisRenderCache * Bars3DRenderer::m_sliceCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer12m_sliceCache(
+    Bars3DRenderer *self,
+    AxisRenderCache *value) {
+  self->m_sliceCache = value;
+}
+
+//  reads the data member const LabelItem * Bars3DRenderer::m_sliceTitleItem
+extern "C" Q_DECL_EXPORT
+const LabelItem *ritual_get_14Bars3DRenderer16m_sliceTitleItem(
+    Bars3DRenderer *self) {
+  return self->m_sliceTitleItem;
+}
+
+//  writes the data member const LabelItem * Bars3DRenderer::m_sliceTitleItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer16m_sliceTitleItem(
+    Bars3DRenderer *self,
+    const LabelItem *value) {
+  self->m_sliceTitleItem = value;
+}
+
+//  reads the data member bool Bars3DRenderer::m_updateLabels
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14Bars3DRenderer14m_updateLabels(Bars3DRenderer *self) {
+  return self->m_updateLabels;
+}
+
+//  writes the data member bool Bars3DRenderer::m_updateLabels
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer14m_updateLabels(
+    Bars3DRenderer *self,
+    bool value) {
+  self->m_updateLabels = value;
+}
+
+//  reads the data member ShaderHelper * Bars3DRenderer::m_barShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_14Bars3DRenderer11m_barShader(
+    Bars3DRenderer *self) {
+  return self->m_barShader;
+}
+
+//  writes the data member ShaderHelper * Bars3DRenderer::m_barShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer11m_barShader(
+    Bars3DRenderer *self,
+    ShaderHelper *value) {
+  self->m_barShader = value;
+}
+
+//  reads the data member ShaderHelper * Bars3DRenderer::m_barGradientShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_14Bars3DRenderer19m_barGradientShader(
+    Bars3DRenderer *self) {
+  return self->m_barGradientShader;
+}
+
+//  writes the data member ShaderHelper * Bars3DRenderer::m_barGradientShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer19m_barGradientShader(
+    Bars3DRenderer *self,
+    ShaderHelper *value) {
+  self->m_barGradientShader = value;
+}
+
+//  reads the data member ShaderHelper * Bars3DRenderer::m_depthShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_14Bars3DRenderer13m_depthShader(
+    Bars3DRenderer *self) {
+  return self->m_depthShader;
+}
+
+//  writes the data member ShaderHelper * Bars3DRenderer::m_depthShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer13m_depthShader(
+    Bars3DRenderer *self,
+    ShaderHelper *value) {
+  self->m_depthShader = value;
+}
+
+//  reads the data member ShaderHelper * Bars3DRenderer::m_selectionShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_14Bars3DRenderer17m_selectionShader(
+    Bars3DRenderer *self) {
+  return self->m_selectionShader;
+}
+
+//  writes the data member ShaderHelper * Bars3DRenderer::m_selectionShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer17m_selectionShader(
+    Bars3DRenderer *self,
+    ShaderHelper *value) {
+  self->m_selectionShader = value;
+}
+
+//  reads the data member ShaderHelper * Bars3DRenderer::m_backgroundShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_14Bars3DRenderer18m_backgroundShader(
+    Bars3DRenderer *self) {
+  return self->m_backgroundShader;
+}
+
+//  writes the data member ShaderHelper * Bars3DRenderer::m_backgroundShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer18m_backgroundShader(
+    Bars3DRenderer *self,
+    ShaderHelper *value) {
+  self->m_backgroundShader = value;
+}
+
+//  reads the data member GLuint Bars3DRenderer::m_bgrTexture
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_14Bars3DRenderer12m_bgrTexture(Bars3DRenderer *self) {
+  return self->m_bgrTexture;
+}
+
+//  writes the data member GLuint Bars3DRenderer::m_bgrTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer12m_bgrTexture(
+    Bars3DRenderer *self,
+    GLuint value) {
+  self->m_bgrTexture = value;
+}
+
+//  reads the data member GLuint Bars3DRenderer::m_selectionTexture
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_14Bars3DRenderer18m_selectionTexture(
+    Bars3DRenderer *self) {
+  return self->m_selectionTexture;
+}
+
+//  writes the data member GLuint Bars3DRenderer::m_selectionTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer18m_selectionTexture(
+    Bars3DRenderer *self,
+    GLuint value) {
+  self->m_selectionTexture = value;
+}
+
+//  reads the data member GLuint Bars3DRenderer::m_depthFrameBuffer
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_14Bars3DRenderer18m_depthFrameBuffer(
+    Bars3DRenderer *self) {
+  return self->m_depthFrameBuffer;
+}
+
+//  writes the data member GLuint Bars3DRenderer::m_depthFrameBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer18m_depthFrameBuffer(
+    Bars3DRenderer *self,
+    GLuint value) {
+  self->m_depthFrameBuffer = value;
+}
+
+//  reads the data member GLuint Bars3DRenderer::m_selectionFrameBuffer
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_14Bars3DRenderer22m_selectionFrameBuffer(
+    Bars3DRenderer *self) {
+  return self->m_selectionFrameBuffer;
+}
+
+//  writes the data member GLuint Bars3DRenderer::m_selectionFrameBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer22m_selectionFrameBuffer(
+    Bars3DRenderer *self,
+    GLuint value) {
+  self->m_selectionFrameBuffer = value;
+}
+
+//  reads the data member GLuint Bars3DRenderer::m_selectionDepthBuffer
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_14Bars3DRenderer22m_selectionDepthBuffer(
+    Bars3DRenderer *self) {
+  return self->m_selectionDepthBuffer;
+}
+
+//  writes the data member GLuint Bars3DRenderer::m_selectionDepthBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer22m_selectionDepthBuffer(
+    Bars3DRenderer *self,
+    GLuint value) {
+  self->m_selectionDepthBuffer = value;
+}
+
+//  reads the data member GLfloat Bars3DRenderer::m_shadowQualityToShader
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_14Bars3DRenderer23m_shadowQualityToShader(
+    Bars3DRenderer *self) {
+  return self->m_shadowQualityToShader;
+}
+
+//  writes the data member GLfloat Bars3DRenderer::m_shadowQualityToShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer23m_shadowQualityToShader(
+    Bars3DRenderer *self,
+    GLfloat value) {
+  self->m_shadowQualityToShader = value;
+}
+
+//  reads the data member GLint Bars3DRenderer::m_shadowQualityMultiplier
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_14Bars3DRenderer25m_shadowQualityMultiplier(
+    Bars3DRenderer *self) {
+  return self->m_shadowQualityMultiplier;
+}
+
+//  writes the data member GLint Bars3DRenderer::m_shadowQualityMultiplier
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer25m_shadowQualityMultiplier(
+    Bars3DRenderer *self,
+    GLint value) {
+  self->m_shadowQualityMultiplier = value;
+}
+
+//  reads the data member GLfloat Bars3DRenderer::m_heightNormalizer
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_14Bars3DRenderer18m_heightNormalizer(
+    Bars3DRenderer *self) {
+  return self->m_heightNormalizer;
+}
+
+//  writes the data member GLfloat Bars3DRenderer::m_heightNormalizer
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer18m_heightNormalizer(
+    Bars3DRenderer *self,
+    GLfloat value) {
+  self->m_heightNormalizer = value;
+}
+
+//  reads the data member GLfloat Bars3DRenderer::m_gradientFraction
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_14Bars3DRenderer18m_gradientFraction(
+    Bars3DRenderer *self) {
+  return self->m_gradientFraction;
+}
+
+//  writes the data member GLfloat Bars3DRenderer::m_gradientFraction
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer18m_gradientFraction(
+    Bars3DRenderer *self,
+    GLfloat value) {
+  self->m_gradientFraction = value;
+}
+
+//  reads the data member GLfloat Bars3DRenderer::m_backgroundAdjustment
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_14Bars3DRenderer22m_backgroundAdjustment(
+    Bars3DRenderer *self) {
+  return self->m_backgroundAdjustment;
+}
+
+//  writes the data member GLfloat Bars3DRenderer::m_backgroundAdjustment
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer22m_backgroundAdjustment(
+    Bars3DRenderer *self,
+    GLfloat value) {
+  self->m_backgroundAdjustment = value;
+}
+
+//  reads the data member GLfloat Bars3DRenderer::m_rowWidth
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_14Bars3DRenderer10m_rowWidth(Bars3DRenderer *self) {
+  return self->m_rowWidth;
+}
+
+//  writes the data member GLfloat Bars3DRenderer::m_rowWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer10m_rowWidth(
+    Bars3DRenderer *self,
+    GLfloat value) {
+  self->m_rowWidth = value;
+}
+
+//  reads the data member GLfloat Bars3DRenderer::m_columnDepth
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_14Bars3DRenderer13m_columnDepth(Bars3DRenderer *self) {
+  return self->m_columnDepth;
+}
+
+//  writes the data member GLfloat Bars3DRenderer::m_columnDepth
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer13m_columnDepth(
+    Bars3DRenderer *self,
+    GLfloat value) {
+  self->m_columnDepth = value;
+}
+
+//  reads the data member GLfloat Bars3DRenderer::m_maxDimension
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_14Bars3DRenderer14m_maxDimension(Bars3DRenderer *self) {
+  return self->m_maxDimension;
+}
+
+//  writes the data member GLfloat Bars3DRenderer::m_maxDimension
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer14m_maxDimension(
+    Bars3DRenderer *self,
+    GLfloat value) {
+  self->m_maxDimension = value;
+}
+
+//  reads the data member GLfloat Bars3DRenderer::m_scaleX
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_14Bars3DRenderer8m_scaleX(Bars3DRenderer *self) {
+  return self->m_scaleX;
+}
+
+//  writes the data member GLfloat Bars3DRenderer::m_scaleX
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer8m_scaleX(
+    Bars3DRenderer *self,
+    GLfloat value) {
+  self->m_scaleX = value;
+}
+
+//  reads the data member GLfloat Bars3DRenderer::m_scaleZ
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_14Bars3DRenderer8m_scaleZ(Bars3DRenderer *self) {
+  return self->m_scaleZ;
+}
+
+//  writes the data member GLfloat Bars3DRenderer::m_scaleZ
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer8m_scaleZ(
+    Bars3DRenderer *self,
+    GLfloat value) {
+  self->m_scaleZ = value;
+}
+
+//  reads the data member GLfloat Bars3DRenderer::m_scaleFactor
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_14Bars3DRenderer13m_scaleFactor(Bars3DRenderer *self) {
+  return self->m_scaleFactor;
+}
+
+//  writes the data member GLfloat Bars3DRenderer::m_scaleFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer13m_scaleFactor(
+    Bars3DRenderer *self,
+    GLfloat value) {
+  self->m_scaleFactor = value;
+}
+
+//  reads the data member GLfloat Bars3DRenderer::m_maxSceneSize
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_14Bars3DRenderer14m_maxSceneSize(Bars3DRenderer *self) {
+  return self->m_maxSceneSize;
+}
+
+//  writes the data member GLfloat Bars3DRenderer::m_maxSceneSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer14m_maxSceneSize(
+    Bars3DRenderer *self,
+    GLfloat value) {
+  self->m_maxSceneSize = value;
+}
+
+//  reads the data member QPoint Bars3DRenderer::m_visualSelectedBarPos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_14Bars3DRenderer22m_visualSelectedBarPos(
+    Bars3DRenderer *self) {
+  return &self->m_visualSelectedBarPos;
+}
+
+//  writes the data member QPoint Bars3DRenderer::m_visualSelectedBarPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer22m_visualSelectedBarPos(
+    Bars3DRenderer *self,
+    const QPoint *value) {
+  self->m_visualSelectedBarPos = *value;
+}
+
+//  reads the data member QPoint Bars3DRenderer::m_selectedBarPos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_14Bars3DRenderer16m_selectedBarPos(Bars3DRenderer *self) {
+  return &self->m_selectedBarPos;
+}
+
+//  writes the data member QPoint Bars3DRenderer::m_selectedBarPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer16m_selectedBarPos(
+    Bars3DRenderer *self,
+    const QPoint *value) {
+  self->m_selectedBarPos = *value;
+}
+
+//  reads the data member BarSeriesRenderCache *
+//      Bars3DRenderer::m_selectedSeriesCache
+extern "C" Q_DECL_EXPORT
+BarSeriesRenderCache *ritual_get_14Bars3DRenderer21m_selectedSeriesCache(
+    Bars3DRenderer *self) {
+  return self->m_selectedSeriesCache;
+}
+
+//  writes the data member BarSeriesRenderCache *
+//      Bars3DRenderer::m_selectedSeriesCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer21m_selectedSeriesCache(
+    Bars3DRenderer *self,
+    BarSeriesRenderCache *value) {
+  self->m_selectedSeriesCache = value;
+}
+
+//  reads the data member BarRenderItem Bars3DRenderer::m_dummyBarRenderItem
+extern "C" Q_DECL_EXPORT
+BarRenderItem *ritual_get_14Bars3DRenderer20m_dummyBarRenderItem(
+    Bars3DRenderer *self) {
+  return &self->m_dummyBarRenderItem;
+}
+
+//  writes the data member BarRenderItem Bars3DRenderer::m_dummyBarRenderItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer20m_dummyBarRenderItem(
+    Bars3DRenderer *self,
+    const BarRenderItem *value) {
+  self->m_dummyBarRenderItem = *value;
+}
+
+//  reads the data member bool Bars3DRenderer::m_noZeroInRange
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14Bars3DRenderer15m_noZeroInRange(Bars3DRenderer *self) {
+  return self->m_noZeroInRange;
+}
+
+//  writes the data member bool Bars3DRenderer::m_noZeroInRange
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer15m_noZeroInRange(
+    Bars3DRenderer *self,
+    bool value) {
+  self->m_noZeroInRange = value;
+}
+
+//  reads the data member float Bars3DRenderer::m_seriesScaleX
+extern "C" Q_DECL_EXPORT
+float ritual_get_14Bars3DRenderer14m_seriesScaleX(Bars3DRenderer *self) {
+  return self->m_seriesScaleX;
+}
+
+//  writes the data member float Bars3DRenderer::m_seriesScaleX
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer14m_seriesScaleX(
+    Bars3DRenderer *self,
+    float value) {
+  self->m_seriesScaleX = value;
+}
+
+//  reads the data member float Bars3DRenderer::m_seriesScaleZ
+extern "C" Q_DECL_EXPORT
+float ritual_get_14Bars3DRenderer14m_seriesScaleZ(Bars3DRenderer *self) {
+  return self->m_seriesScaleZ;
+}
+
+//  writes the data member float Bars3DRenderer::m_seriesScaleZ
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer14m_seriesScaleZ(
+    Bars3DRenderer *self,
+    float value) {
+  self->m_seriesScaleZ = value;
+}
+
+//  reads the data member float Bars3DRenderer::m_seriesStep
+extern "C" Q_DECL_EXPORT
+float ritual_get_14Bars3DRenderer12m_seriesStep(Bars3DRenderer *self) {
+  return self->m_seriesStep;
+}
+
+//  writes the data member float Bars3DRenderer::m_seriesStep
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer12m_seriesStep(
+    Bars3DRenderer *self,
+    float value) {
+  self->m_seriesStep = value;
+}
+
+//  reads the data member float Bars3DRenderer::m_seriesStart
+extern "C" Q_DECL_EXPORT
+float ritual_get_14Bars3DRenderer13m_seriesStart(Bars3DRenderer *self) {
+  return self->m_seriesStart;
+}
+
+//  writes the data member float Bars3DRenderer::m_seriesStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer13m_seriesStart(
+    Bars3DRenderer *self,
+    float value) {
+  self->m_seriesStart = value;
+}
+
+//  reads the data member QPoint Bars3DRenderer::m_clickedPosition
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_14Bars3DRenderer17m_clickedPosition(
+    Bars3DRenderer *self) {
+  return &self->m_clickedPosition;
+}
+
+//  writes the data member QPoint Bars3DRenderer::m_clickedPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer17m_clickedPosition(
+    Bars3DRenderer *self,
+    const QPoint *value) {
+  self->m_clickedPosition = *value;
+}
+
+//  reads the data member bool Bars3DRenderer::m_keepSeriesUniform
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14Bars3DRenderer19m_keepSeriesUniform(Bars3DRenderer *self) {
+  return self->m_keepSeriesUniform;
+}
+
+//  writes the data member bool Bars3DRenderer::m_keepSeriesUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer19m_keepSeriesUniform(
+    Bars3DRenderer *self,
+    bool value) {
+  self->m_keepSeriesUniform = value;
+}
+
+//  reads the data member bool Bars3DRenderer::m_haveUniformColorSeries
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14Bars3DRenderer24m_haveUniformColorSeries(
+    Bars3DRenderer *self) {
+  return self->m_haveUniformColorSeries;
+}
+
+//  writes the data member bool Bars3DRenderer::m_haveUniformColorSeries
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer24m_haveUniformColorSeries(
+    Bars3DRenderer *self,
+    bool value) {
+  self->m_haveUniformColorSeries = value;
+}
+
+//  reads the data member bool Bars3DRenderer::m_haveGradientSeries
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14Bars3DRenderer20m_haveGradientSeries(
+    Bars3DRenderer *self) {
+  return self->m_haveGradientSeries;
+}
+
+//  writes the data member bool Bars3DRenderer::m_haveGradientSeries
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer20m_haveGradientSeries(
+    Bars3DRenderer *self,
+    bool value) {
+  self->m_haveGradientSeries = value;
+}
+
+//  reads the data member float Bars3DRenderer::m_zeroPosition
+extern "C" Q_DECL_EXPORT
+float ritual_get_14Bars3DRenderer14m_zeroPosition(Bars3DRenderer *self) {
+  return self->m_zeroPosition;
+}
+
+//  writes the data member float Bars3DRenderer::m_zeroPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer14m_zeroPosition(
+    Bars3DRenderer *self,
+    float value) {
+  self->m_zeroPosition = value;
+}
+
+//  reads the data member float Bars3DRenderer::m_xScaleFactor
+extern "C" Q_DECL_EXPORT
+float ritual_get_14Bars3DRenderer14m_xScaleFactor(Bars3DRenderer *self) {
+  return self->m_xScaleFactor;
+}
+
+//  writes the data member float Bars3DRenderer::m_xScaleFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer14m_xScaleFactor(
+    Bars3DRenderer *self,
+    float value) {
+  self->m_xScaleFactor = value;
+}
+
+//  reads the data member float Bars3DRenderer::m_zScaleFactor
+extern "C" Q_DECL_EXPORT
+float ritual_get_14Bars3DRenderer14m_zScaleFactor(Bars3DRenderer *self) {
+  return self->m_zScaleFactor;
+}
+
+//  writes the data member float Bars3DRenderer::m_zScaleFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer14m_zScaleFactor(
+    Bars3DRenderer *self,
+    float value) {
+  self->m_zScaleFactor = value;
+}
+
+//  reads the data member float Bars3DRenderer::m_floorLevel
+extern "C" Q_DECL_EXPORT
+float ritual_get_14Bars3DRenderer12m_floorLevel(Bars3DRenderer *self) {
+  return self->m_floorLevel;
+}
+
+//  writes the data member float Bars3DRenderer::m_floorLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer12m_floorLevel(
+    Bars3DRenderer *self,
+    float value) {
+  self->m_floorLevel = value;
+}
+
+//  reads the data member float Bars3DRenderer::m_actualFloorLevel
+extern "C" Q_DECL_EXPORT
+float ritual_get_14Bars3DRenderer18m_actualFloorLevel(Bars3DRenderer *self) {
+  return self->m_actualFloorLevel;
+}
+
+//  writes the data member float Bars3DRenderer::m_actualFloorLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Bars3DRenderer18m_actualFloorLevel(
+    Bars3DRenderer *self,
+    float value) {
+  self->m_actualFloorLevel = value;
+}

@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -33,9 +36,10 @@ class StackSlot(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::Moth::StackSlot that has a ritual and that
-  Python can call so far, 2 names in all: 'createRegister', 'stackSlot'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  Python can call so far, 2 names in all: 'createRegister', 'stackSlot'. It
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QV4::Moth::StackSlot that Python can read are attributes, 1 in all:
+  'index'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -109,12 +113,26 @@ class StackSlot(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Moth::StackSlot, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  index = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @index.GET
+  def _getIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QV4::Moth::StackSlot::index'.
+    """
+    #  reads the data member int QV4::Moth::StackSlot::index
+    return self.uglySide.call('ritual_get_3QV44Moth9StackSlot5index')
 
   def stackSlot(self) -> int:
     """
@@ -129,6 +147,17 @@ class StackSlot(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @index.SET
+  def _setIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QV4::Moth::StackSlot::index'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('index', value, int)
+    #  writes the data member int QV4::Moth::StackSlot::index
+    self.uglySide.call('ritual_set_3QV44Moth9StackSlot5index', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -137,9 +166,54 @@ class StackSlot(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> StackSlot:
+    """
+    Gives a new QV4::Moth::StackSlot made by Qt's copy constructor: a C++
+    QV4::Moth::StackSlot of its own, which Python owns, holding what this one
+    holds.
+    """
+    return StackSlot(self)
+
+  def __deepcopy__(self, memo: dict) -> StackSlot:
+    """As '__copy__': C++ copies a QV4::Moth::StackSlot whole."""
+    return StackSlot(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::Moth::StackSlot::StackSlot()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-moth-stackslot.html#StackSlot
+    """
+    #  QV4::Moth::StackSlot::StackSlot()
+    self._noteCreation(StackSlot, lambda: Rituals.call(
+        'ritual_ZN3QV44Moth9StackSlotC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: StackSlot) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::Moth::StackSlot::StackSlot(const
+    QV4::Moth::StackSlot &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-moth-stackslot.html#StackSlot
+
+    Parameters
+    ----------
+
+    other : StackSlot
+      Passed on as a value: Qt reads the C++ QV4::Moth::StackSlot, which
+      stays Python's own.
+    """
+    #  QV4::Moth::StackSlot::StackSlot(const QV4::Moth::StackSlot &other)
+    self._noteCreation(StackSlot, lambda: Rituals.call(
+        'ritual_ZN3QV44Moth9StackSlotC1ERKS1_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

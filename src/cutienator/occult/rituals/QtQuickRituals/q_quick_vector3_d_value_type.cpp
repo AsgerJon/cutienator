@@ -208,3 +208,15 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN23QQuickVector3DValueTypeD1Ev(QQuickVector3DValueType *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickVector3DValueType::QQuickVector3DValueType(const
+//      QQuickVector3DValueType &other)
+extern "C" Q_DECL_EXPORT
+QQuickVector3DValueType *ritual_ZN23QQuickVector3DValueTypeC1ERKS_(
+    const QQuickVector3DValueType *other) {
+  return new QQuickVector3DValueType(*other);
+}

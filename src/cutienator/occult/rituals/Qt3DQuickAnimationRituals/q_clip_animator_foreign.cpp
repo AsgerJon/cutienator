@@ -19,3 +19,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20QClipAnimatorForeignD1Ev(QClipAnimatorForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QClipAnimatorForeign::QClipAnimatorForeign()
+extern "C" Q_DECL_EXPORT
+QClipAnimatorForeign *ritual_ZN20QClipAnimatorForeignC1Ev() {
+  return new QClipAnimatorForeign();
+}
+
+//  QClipAnimatorForeign::QClipAnimatorForeign(const QClipAnimatorForeign
+//      &other)
+extern "C" Q_DECL_EXPORT
+QClipAnimatorForeign *ritual_ZN20QClipAnimatorForeignC1ERKS_(
+    const QClipAnimatorForeign *other) {
+  return new QClipAnimatorForeign(*other);
+}

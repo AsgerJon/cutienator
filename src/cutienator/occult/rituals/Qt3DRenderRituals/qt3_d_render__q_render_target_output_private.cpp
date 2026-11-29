@@ -83,3 +83,91 @@ bool ritual_take_Qt3DRender_QRenderTargetOutputPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QRenderTargetOutputPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QAbstractTexture *
+//      Qt3DRender::QRenderTargetOutputPrivate::m_texture
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QAbstractTexture *ritual_get_10Qt3DRender26QRenderTargetOutputPrivate9m_texture(
+    Qt3DRender::QRenderTargetOutputPrivate *self) {
+  return self->m_texture;
+}
+
+//  writes the data member QAbstractTexture *
+//      Qt3DRender::QRenderTargetOutputPrivate::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender26QRenderTargetOutputPrivate9m_texture(
+    Qt3DRender::QRenderTargetOutputPrivate *self,
+    Qt3DRender::QAbstractTexture *value) {
+  self->m_texture = value;
+}
+
+//  reads the data member QRenderTargetOutput::AttachmentPoint
+//      Qt3DRender::QRenderTargetOutputPrivate::m_attachmentPoint
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderTargetOutput::AttachmentPoint ritual_get_10Qt3DRender26QRenderTargetOutputPrivate17m_attachmentPoint(
+    Qt3DRender::QRenderTargetOutputPrivate *self) {
+  return self->m_attachmentPoint;
+}
+
+//  writes the data member QRenderTargetOutput::AttachmentPoint
+//      Qt3DRender::QRenderTargetOutputPrivate::m_attachmentPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender26QRenderTargetOutputPrivate17m_attachmentPoint(
+    Qt3DRender::QRenderTargetOutputPrivate *self,
+    Qt3DRender::QRenderTargetOutput::AttachmentPoint value) {
+  self->m_attachmentPoint = value;
+}
+
+//  reads the data member int
+//      Qt3DRender::QRenderTargetOutputPrivate::m_mipLevel
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender26QRenderTargetOutputPrivate10m_mipLevel(
+    Qt3DRender::QRenderTargetOutputPrivate *self) {
+  return self->m_mipLevel;
+}
+
+//  writes the data member int
+//      Qt3DRender::QRenderTargetOutputPrivate::m_mipLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender26QRenderTargetOutputPrivate10m_mipLevel(
+    Qt3DRender::QRenderTargetOutputPrivate *self,
+    int value) {
+  self->m_mipLevel = value;
+}
+
+//  reads the data member int Qt3DRender::QRenderTargetOutputPrivate::m_layer
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender26QRenderTargetOutputPrivate7m_layer(
+    Qt3DRender::QRenderTargetOutputPrivate *self) {
+  return self->m_layer;
+}
+
+//  writes the data member int
+//      Qt3DRender::QRenderTargetOutputPrivate::m_layer
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender26QRenderTargetOutputPrivate7m_layer(
+    Qt3DRender::QRenderTargetOutputPrivate *self,
+    int value) {
+  self->m_layer = value;
+}
+
+//  reads the data member QAbstractTexture::CubeMapFace
+//      Qt3DRender::QRenderTargetOutputPrivate::m_face
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QAbstractTexture::CubeMapFace ritual_get_10Qt3DRender26QRenderTargetOutputPrivate6m_face(
+    Qt3DRender::QRenderTargetOutputPrivate *self) {
+  return self->m_face;
+}
+
+//  writes the data member QAbstractTexture::CubeMapFace
+//      Qt3DRender::QRenderTargetOutputPrivate::m_face
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender26QRenderTargetOutputPrivate6m_face(
+    Qt3DRender::QRenderTargetOutputPrivate *self,
+    Qt3DRender::QAbstractTexture::CubeMapFace value) {
+  self->m_face = value;
+}

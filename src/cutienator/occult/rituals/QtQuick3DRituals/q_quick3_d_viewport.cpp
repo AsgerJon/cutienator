@@ -1738,3 +1738,419 @@ void ritual_drop_QQuick3DViewport__QVarLengthArray_QSSGRenderPickResult_20(
     QVarLengthArray<QSSGRenderPickResult, 20> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuick3DCamera * QQuick3DViewport::m_camera
+extern "C" Q_DECL_EXPORT
+QQuick3DCamera *ritual_get_16QQuick3DViewport8m_camera(
+    QQuick3DViewport *self) {
+  return self->m_camera;
+}
+
+//  writes the data member QQuick3DCamera * QQuick3DViewport::m_camera
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DViewport8m_camera(
+    QQuick3DViewport *self,
+    QQuick3DCamera *value) {
+  self->m_camera = value;
+}
+
+//  reads the data member QQuick3DSceneEnvironment *
+//      QQuick3DViewport::m_environment
+extern "C" Q_DECL_EXPORT
+QQuick3DSceneEnvironment *ritual_get_16QQuick3DViewport13m_environment(
+    QQuick3DViewport *self) {
+  return self->m_environment;
+}
+
+//  writes the data member QQuick3DSceneEnvironment *
+//      QQuick3DViewport::m_environment
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DViewport13m_environment(
+    QQuick3DViewport *self,
+    QQuick3DSceneEnvironment *value) {
+  self->m_environment = value;
+}
+
+//  reads the data member QQuick3DSceneRootNode *
+//      QQuick3DViewport::m_sceneRoot
+extern "C" Q_DECL_EXPORT
+QQuick3DSceneRootNode *ritual_get_16QQuick3DViewport11m_sceneRoot(
+    QQuick3DViewport *self) {
+  return self->m_sceneRoot;
+}
+
+//  writes the data member QQuick3DSceneRootNode *
+//      QQuick3DViewport::m_sceneRoot
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DViewport11m_sceneRoot(
+    QQuick3DViewport *self,
+    QQuick3DSceneRootNode *value) {
+  self->m_sceneRoot = value;
+}
+
+//  reads the data member QQuick3DNode * QQuick3DViewport::m_importScene
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_16QQuick3DViewport13m_importScene(
+    QQuick3DViewport *self) {
+  return self->m_importScene;
+}
+
+//  writes the data member QQuick3DNode * QQuick3DViewport::m_importScene
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DViewport13m_importScene(
+    QQuick3DViewport *self,
+    QQuick3DNode *value) {
+  self->m_importScene = value;
+}
+
+//  reads the data member SGFramebufferObjectNode * QQuick3DViewport::m_node
+extern "C" Q_DECL_EXPORT
+SGFramebufferObjectNode *ritual_get_16QQuick3DViewport6m_node(
+    QQuick3DViewport *self) {
+  return self->m_node;
+}
+
+//  writes the data member SGFramebufferObjectNode * QQuick3DViewport::m_node
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DViewport6m_node(
+    QQuick3DViewport *self,
+    SGFramebufferObjectNode *value) {
+  self->m_node = value;
+}
+
+//  reads the data member QQuick3DSGRenderNode *
+//      QQuick3DViewport::m_renderNode
+extern "C" Q_DECL_EXPORT
+QQuick3DSGRenderNode *ritual_get_16QQuick3DViewport12m_renderNode(
+    QQuick3DViewport *self) {
+  return self->m_renderNode;
+}
+
+//  writes the data member QQuick3DSGRenderNode *
+//      QQuick3DViewport::m_renderNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DViewport12m_renderNode(
+    QQuick3DViewport *self,
+    QQuick3DSGRenderNode *value) {
+  self->m_renderNode = value;
+}
+
+//  reads the data member QQuick3DSGDirectRenderer *
+//      QQuick3DViewport::m_directRenderer
+extern "C" Q_DECL_EXPORT
+QQuick3DSGDirectRenderer *ritual_get_16QQuick3DViewport16m_directRenderer(
+    QQuick3DViewport *self) {
+  return self->m_directRenderer;
+}
+
+//  writes the data member QQuick3DSGDirectRenderer *
+//      QQuick3DViewport::m_directRenderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DViewport16m_directRenderer(
+    QQuick3DViewport *self,
+    QQuick3DSGDirectRenderer *value) {
+  self->m_directRenderer = value;
+}
+
+//  reads the data member bool QQuick3DViewport::m_renderModeDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuick3DViewport17m_renderModeDirty(
+    QQuick3DViewport *self) {
+  return self->m_renderModeDirty;
+}
+
+//  writes the data member bool QQuick3DViewport::m_renderModeDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DViewport17m_renderModeDirty(
+    QQuick3DViewport *self,
+    bool value) {
+  self->m_renderModeDirty = value;
+}
+
+//  reads the data member RenderMode QQuick3DViewport::m_renderMode
+extern "C" Q_DECL_EXPORT
+QQuick3DViewport::RenderMode ritual_get_16QQuick3DViewport12m_renderMode(
+    QQuick3DViewport *self) {
+  return self->m_renderMode;
+}
+
+//  writes the data member RenderMode QQuick3DViewport::m_renderMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DViewport12m_renderMode(
+    QQuick3DViewport *self,
+    QQuick3DViewport::RenderMode value) {
+  self->m_renderMode = value;
+}
+
+#if QT_CONFIG(quick_shadereffect)
+//  reads the data member QQuickShaderEffectSource::Format
+//      QQuick3DViewport::m_renderFormat
+extern "C" Q_DECL_EXPORT
+QQuickShaderEffectSource::Format ritual_get_16QQuick3DViewport14m_renderFormat(
+    QQuick3DViewport *self) {
+  return self->m_renderFormat;
+}
+#endif  // QT_CONFIG(quick_shadereffect)
+
+#if QT_CONFIG(quick_shadereffect)
+//  writes the data member QQuickShaderEffectSource::Format
+//      QQuick3DViewport::m_renderFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DViewport14m_renderFormat(
+    QQuick3DViewport *self,
+    QQuickShaderEffectSource::Format value) {
+  self->m_renderFormat = value;
+}
+#endif  // QT_CONFIG(quick_shadereffect)
+
+//  reads the data member int QQuick3DViewport::m_explicitTextureWidth
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQuick3DViewport22m_explicitTextureWidth(
+    QQuick3DViewport *self) {
+  return self->m_explicitTextureWidth;
+}
+
+//  writes the data member int QQuick3DViewport::m_explicitTextureWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DViewport22m_explicitTextureWidth(
+    QQuick3DViewport *self,
+    int value) {
+  self->m_explicitTextureWidth = value;
+}
+
+//  reads the data member int QQuick3DViewport::m_explicitTextureHeight
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQuick3DViewport23m_explicitTextureHeight(
+    QQuick3DViewport *self) {
+  return self->m_explicitTextureHeight;
+}
+
+//  writes the data member int QQuick3DViewport::m_explicitTextureHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DViewport23m_explicitTextureHeight(
+    QQuick3DViewport *self,
+    int value) {
+  self->m_explicitTextureHeight = value;
+}
+
+//  reads the data member QSize QQuick3DViewport::m_effectiveTextureSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_16QQuick3DViewport22m_effectiveTextureSize(
+    QQuick3DViewport *self) {
+  return &self->m_effectiveTextureSize;
+}
+
+//  writes the data member QSize QQuick3DViewport::m_effectiveTextureSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DViewport22m_effectiveTextureSize(
+    QQuick3DViewport *self,
+    const QSize *value) {
+  self->m_effectiveTextureSize = *value;
+}
+
+//  reads the data member float QQuick3DViewport::m_widthMultiplier
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuick3DViewport17m_widthMultiplier(
+    QQuick3DViewport *self) {
+  return self->m_widthMultiplier;
+}
+
+//  writes the data member float QQuick3DViewport::m_widthMultiplier
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DViewport17m_widthMultiplier(
+    QQuick3DViewport *self,
+    float value) {
+  self->m_widthMultiplier = value;
+}
+
+//  reads the data member float QQuick3DViewport::m_heightMultiplier
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuick3DViewport18m_heightMultiplier(
+    QQuick3DViewport *self) {
+  return self->m_heightMultiplier;
+}
+
+//  writes the data member float QQuick3DViewport::m_heightMultiplier
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DViewport18m_heightMultiplier(
+    QQuick3DViewport *self,
+    float value) {
+  self->m_heightMultiplier = value;
+}
+
+//  reads the data member QQuick3DRenderStats *
+//      QQuick3DViewport::m_renderStats
+extern "C" Q_DECL_EXPORT
+QQuick3DRenderStats *ritual_get_16QQuick3DViewport13m_renderStats(
+    QQuick3DViewport *self) {
+  return self->m_renderStats;
+}
+
+//  writes the data member QQuick3DRenderStats *
+//      QQuick3DViewport::m_renderStats
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DViewport13m_renderStats(
+    QQuick3DViewport *self,
+    QQuick3DRenderStats *value) {
+  self->m_renderStats = value;
+}
+
+//  reads the data member bool QQuick3DViewport::m_enableInputProcessing
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuick3DViewport23m_enableInputProcessing(
+    QQuick3DViewport *self) {
+  return self->m_enableInputProcessing;
+}
+
+//  writes the data member bool QQuick3DViewport::m_enableInputProcessing
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DViewport23m_enableInputProcessing(
+    QQuick3DViewport *self,
+    bool value) {
+  self->m_enableInputProcessing = value;
+}
+
+//  reads the data member QQuick3DLightmapBaker *
+//      QQuick3DViewport::m_lightmapBaker
+extern "C" Q_DECL_EXPORT
+QQuick3DLightmapBaker *ritual_get_16QQuick3DViewport15m_lightmapBaker(
+    QQuick3DViewport *self) {
+  return self->m_lightmapBaker;
+}
+
+//  writes the data member QQuick3DLightmapBaker *
+//      QQuick3DViewport::m_lightmapBaker
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DViewport15m_lightmapBaker(
+    QQuick3DViewport *self,
+    QQuick3DLightmapBaker *value) {
+  self->m_lightmapBaker = value;
+}
+
+//  reads the data member QList<QQuick3DObject *>
+//      QQuick3DViewport::m_extensions
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DObject *> *ritual_get_16QQuick3DViewport12m_extensions(
+    QQuick3DViewport *self) {
+  return &self->m_extensions;
+}
+
+//  writes the data member QList<QQuick3DObject *>
+//      QQuick3DViewport::m_extensions
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DViewport12m_extensions(
+    QQuick3DViewport *self,
+    const QList<QQuick3DObject *> *value) {
+  self->m_extensions = *value;
+}
+
+//  reads the data member bool QQuick3DViewport::m_extensionListDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuick3DViewport20m_extensionListDirty(
+    QQuick3DViewport *self) {
+  return self->m_extensionListDirty;
+}
+
+//  writes the data member bool QQuick3DViewport::m_extensionListDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DViewport20m_extensionListDirty(
+    QQuick3DViewport *self,
+    bool value) {
+  self->m_extensionListDirty = value;
+}
+
+//  reads the data member bool QQuick3DViewport::m_isXrViewInstance
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuick3DViewport18m_isXrViewInstance(
+    QQuick3DViewport *self) {
+  return self->m_isXrViewInstance;
+}
+
+//  writes the data member bool QQuick3DViewport::m_isXrViewInstance
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DViewport18m_isXrViewInstance(
+    QQuick3DViewport *self,
+    bool value) {
+  self->m_isXrViewInstance = value;
+}
+
+//  reads the data member bool QQuick3DViewport::m_visibilityChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuick3DViewport19m_visibilityChanged(
+    QQuick3DViewport *self) {
+  return self->m_visibilityChanged;
+}
+
+//  writes the data member bool QQuick3DViewport::m_visibilityChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DViewport19m_visibilityChanged(
+    QQuick3DViewport *self,
+    bool value) {
+  self->m_visibilityChanged = value;
+}
+
+//  reads the data member QPointingDevice *
+//      QQuick3DViewport::m_syntheticTouchDevice
+extern "C" Q_DECL_EXPORT
+QPointingDevice *ritual_get_16QQuick3DViewport22m_syntheticTouchDevice(
+    QQuick3DViewport *self) {
+  return self->m_syntheticTouchDevice;
+}
+
+//  writes the data member QPointingDevice *
+//      QQuick3DViewport::m_syntheticTouchDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DViewport22m_syntheticTouchDevice(
+    QQuick3DViewport *self,
+    QPointingDevice *value) {
+  self->m_syntheticTouchDevice = value;
+}
+
+//  reads the data member QPointF QQuick3DViewport::m_prevMousePos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_16QQuick3DViewport14m_prevMousePos(
+    QQuick3DViewport *self) {
+  return &self->m_prevMousePos;
+}
+
+//  writes the data member QPointF QQuick3DViewport::m_prevMousePos
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DViewport14m_prevMousePos(
+    QQuick3DViewport *self,
+    const QPointF *value) {
+  self->m_prevMousePos = *value;
+}
+
+//  reads the data member RenderOverrides QQuick3DViewport::m_renderOverrides
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQuick3DViewport17m_renderOverrides(
+    QQuick3DViewport *self) {
+  return static_cast<int>(self->m_renderOverrides.toInt());
+}
+
+//  writes the data member RenderOverrides
+//      QQuick3DViewport::m_renderOverrides
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DViewport17m_renderOverrides(
+    QQuick3DViewport *self,
+    int value) {
+  self->m_renderOverrides = QFlags<QQuick3DViewport::RenderOverride>::fromInt(value);
+}
+
+//  reads the data member int QQuick3DViewport::profilingId
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQuick3DViewport11profilingId(QQuick3DViewport *self) {
+  return self->profilingId;
+}
+
+//  writes the data member int QQuick3DViewport::profilingId
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DViewport11profilingId(
+    QQuick3DViewport *self,
+    int value) {
+  self->profilingId = value;
+}

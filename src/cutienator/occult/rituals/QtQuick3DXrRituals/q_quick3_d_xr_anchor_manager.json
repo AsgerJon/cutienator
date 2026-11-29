@@ -29,6 +29,34 @@
     "ritual_ZN23QQuick3DXrAnchorManager18getSpaceBoundary2DEP9XrSpace_TP14XrBoundary2DFB": ["int", "address", "address", "address"],
     "ritual_ZN23QQuick3DXrAnchorManager18getSpaceRoomLayoutEP9XrSpace_TP14XrRoomLayoutFB": ["int", "address", "address", "address"],
     "ritual_ZN23QQuick3DXrAnchorManager17getSpaceContainerEP9XrSpace_TP18XrSpaceContainerFB": ["int", "address", "address", "address"],
-    "ritual_ZN23QQuick3DXrAnchorManager19requestSceneCaptureEPK27XrSceneCaptureRequestInfoFBPm": ["int", "address", "address", "address"]
+    "ritual_ZN23QQuick3DXrAnchorManager19requestSceneCaptureEPK27XrSceneCaptureRequestInfoFBPm": ["int", "address", "address", "address"],
+    "ritual_get_23QQuick3DXrAnchorManager24m_planeDetectionProvider": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DXrAnchorManager24m_planeDetectionProvider": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DXrAnchorManager9m_anchors": ["address", "address"],
+    "ritual_set_23QQuick3DXrAnchorManager9m_anchors": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DXrAnchorManager21m_requestedAnchorType": [
+      "int", "address"
+    ],
+    "ritual_set_23QQuick3DXrAnchorManager21m_requestedAnchorType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQuick3DXrAnchorManager15m_isInitialized": [
+      "bool", "address"
+    ],
+    "ritual_set_23QQuick3DXrAnchorManager15m_isInitialized": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QQuick3DXrAnchorManager27m_isPlaneDetectionSupported": [
+      "bool", "address"
+    ],
+    "ritual_set_23QQuick3DXrAnchorManager27m_isPlaneDetectionSupported": [
+      "nothing", "address", "bool"
+    ]
   }
 }

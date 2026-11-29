@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QImageScaleInfo(CuteMixin, metaclass=MetaCute):
@@ -31,8 +37,10 @@ class QImageScaleInfo(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QImageScale::QImageScaleInfo yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QImageScale::QImageScaleInfo yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QImageScale::QImageScaleInfo that Python can read are attributes, 3 in all:
+  'xup_yup', 'sh', 'sw'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -40,6 +48,9 @@ class QImageScaleInfo(CuteMixin, metaclass=MetaCute):
   - Qt's 'QImageScale::QImageScaleInfo::~QImageScaleInfo()': the destructor:
     Python removes its C++ QImageScale::QImageScaleInfo by it, and has no
     other use for it.
+  - Qt's 'reads the data member const unsigned int **
+    QImageScale::QImageScaleInfo::ypoints': gives a type Python has no way to
+    take yet.
 
   What to expect
   --------------
@@ -77,6 +88,14 @@ class QImageScaleInfo(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QImageScale::QImageScaleInfo, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  xup_yup = Field()
+  sh = Field()
+  sw = Field()
 
   #  Virtual Variables
 
@@ -84,9 +103,70 @@ class QImageScaleInfo(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @xup_yup.GET
+  def _getXup_yup(self) -> int:
+    """
+    Reads Qt's data member 'int QImageScale::QImageScaleInfo::xup_yup'.
+    """
+    #  reads the data member int QImageScale::QImageScaleInfo::xup_yup
+    return self.uglySide.call(
+        'ritual_get_11QImageScale15QImageScaleInfo7xup_yup',
+    )
+
+  @sh.GET
+  def _getSh(self) -> int:
+    """
+    Reads Qt's data member 'int QImageScale::QImageScaleInfo::sh'.
+    """
+    #  reads the data member int QImageScale::QImageScaleInfo::sh
+    return self.uglySide.call('ritual_get_11QImageScale15QImageScaleInfo2sh')
+
+  @sw.GET
+  def _getSw(self) -> int:
+    """
+    Reads Qt's data member 'int QImageScale::QImageScaleInfo::sw'.
+    """
+    #  reads the data member int QImageScale::QImageScaleInfo::sw
+    return self.uglySide.call('ritual_get_11QImageScale15QImageScaleInfo2sw')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @xup_yup.SET
+  def _setXup_yup(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QImageScale::QImageScaleInfo::xup_yup'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('xup_yup', value, int)
+    #  writes the data member int QImageScale::QImageScaleInfo::xup_yup
+    self.uglySide.call(
+        'ritual_set_11QImageScale15QImageScaleInfo7xup_yup', value,
+    )
+
+  @sh.SET
+  def _setSh(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QImageScale::QImageScaleInfo::sh'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('sh', value, int)
+    #  writes the data member int QImageScale::QImageScaleInfo::sh
+    self.uglySide.call('ritual_set_11QImageScale15QImageScaleInfo2sh', value)
+
+  @sw.SET
+  def _setSw(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QImageScale::QImageScaleInfo::sw'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('sw', value, int)
+    #  writes the data member int QImageScale::QImageScaleInfo::sw
+    self.uglySide.call('ritual_set_11QImageScale15QImageScaleInfo2sw', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,9 +176,60 @@ class QImageScaleInfo(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QImageScaleInfo:
+    """
+    Gives a new QImageScale::QImageScaleInfo made by Qt's copy constructor: a
+    C++ QImageScale::QImageScaleInfo of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QImageScaleInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> QImageScaleInfo:
+    """As '__copy__': C++ copies a QImageScale::QImageScaleInfo whole."""
+    return QImageScaleInfo(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QImageScale::QImageScaleInfo::QImageScaleInfo()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qimagescale-qimagescaleinfo.html#QImageScaleInfo
+    """
+    #  QImageScale::QImageScaleInfo::QImageScaleInfo()
+    self._noteCreation(QImageScaleInfo, lambda: Rituals.call(
+        'ritual_ZN11QImageScale15QImageScaleInfoC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QImageScaleInfo) -> None:
+    """
+    Notes what was given, for Qt's
+    'QImageScale::QImageScaleInfo::QImageScaleInfo(const
+    QImageScale::QImageScaleInfo &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qimagescale-qimagescaleinfo.html#QImageScaleInfo
+
+    Parameters
+    ----------
+
+    other : QImageScaleInfo
+      Passed on as a value: Qt reads the C++ QImageScale::QImageScaleInfo,
+      which stays Python's own.
+    """
+    #  QImageScale::QImageScaleInfo::QImageScaleInfo(const
+    #      QImageScale::QImageScaleInfo &other)
+    self._noteCreation(QImageScaleInfo, lambda: Rituals.call(
+        'ritual_ZN11QImageScale15QImageScaleInfoC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

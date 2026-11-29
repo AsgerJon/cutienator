@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -53,7 +55,11 @@ class QQuick3DRenderOutputProvider(CuteMixin, metaclass=MetaCute):
   'textureSource', 'setTextureSource', 'renderPass', 'setRenderPass',
   'attachmentSelector', 'setAttachmentSelector', 'textureSourceChanged',
   'renderPassChanged', 'attachmentSelectorChanged', 'updateSpatialNode',
-  'markAllDirty'. It can be made from Python, in 1 way; see '__init__'.
+  'markAllDirty'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuick3DRenderOutputProvider that Python can read are
+  attributes, 5 in all: 'm_renderPass', 'm_textureSource',
+  'm_dirtyAttributes', 'm_userPassKey', 'm_attachmentSelector'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -183,12 +189,86 @@ class QQuick3DRenderOutputProvider(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DRenderOutputProvider, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_renderPass = Field()
+  m_textureSource = Field()
+  m_dirtyAttributes = Field()
+  m_userPassKey = Field()
+  m_attachmentSelector = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_renderPass.GET
+  def _getM_renderPass(self) -> Optional[QQuick3DRenderPass]:
+    """
+    Reads Qt's data member 'QQuick3DRenderPass *
+    QQuick3DRenderOutputProvider::m_renderPass'.
+    """
+    #  reads the data member QQuick3DRenderPass *
+    #      QQuick3DRenderOutputProvider::m_renderPass
+    address = self.uglySide.call(
+        'ritual_get_28QQuick3DRenderOutputProvider12m_renderPass',
+    )
+    from ..QtQuick3D import QQuick3DRenderPass
+    return QQuick3DRenderPass._cuteAt(address)
+
+  @m_textureSource.GET
+  def _getM_textureSource(self) -> TextureSource:
+    """
+    Reads Qt's data member 'QQuick3DRenderOutputProvider::TextureSource
+    QQuick3DRenderOutputProvider::m_textureSource'.
+    """
+    #  reads the data member TextureSource
+    #      QQuick3DRenderOutputProvider::m_textureSource
+    return QQuick3DRenderOutputProvider.TextureSource(self.uglySide.call(
+        'ritual_get_28QQuick3DRenderOutputProvider15m_textureSource',
+    ))
+
+  @m_dirtyAttributes.GET
+  def _getM_dirtyAttributes(self) -> int:
+    """
+    Reads Qt's data member 'QQuick3DRenderOutputProvider::DirtyTypeT
+    QQuick3DRenderOutputProvider::m_dirtyAttributes'.
+    """
+    #  reads the data member DirtyTypeT
+    #      QQuick3DRenderOutputProvider::m_dirtyAttributes
+    return self.uglySide.call(
+        'ritual_get_28QQuick3DRenderOutputProvider17m_dirtyAttributes',
+    )
+
+  @m_userPassKey.GET
+  def _getM_userPassKey(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQuick3DRenderOutputProvider::m_userPassKey'.
+    """
+    #  reads the data member QString
+    #      QQuick3DRenderOutputProvider::m_userPassKey
+    return self.uglySide.call(
+        'ritual_get_28QQuick3DRenderOutputProvider13m_userPassKey',
+    )
+
+  @m_attachmentSelector.GET
+  def _getM_attachmentSelector(self) -> AttachmentSelector:
+    """
+    Reads Qt's data member 'QQuick3DRenderOutputProvider::AttachmentSelector
+    QQuick3DRenderOutputProvider::m_attachmentSelector'.
+    """
+    #  reads the data member AttachmentSelector
+    #      QQuick3DRenderOutputProvider::m_attachmentSelector
+    return QQuick3DRenderOutputProvider.AttachmentSelector(
+        self.uglySide.call(
+            'ritual_get_28QQuick3DRenderOutputProvider20m_attachmentSelecto'
+            'r',
+        ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -281,6 +361,89 @@ class QQuick3DRenderOutputProvider(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_renderPass.SET
+  def _setM_renderPass(self, value: QQuick3DRenderPass) -> None:
+    """
+    Writes Qt's data member 'QQuick3DRenderPass *
+    QQuick3DRenderOutputProvider::m_renderPass'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DRenderPass
+    if not isinstance(value, (QQuick3DRenderPass, NoneType)):
+      raise TypeException(
+          'm_renderPass', value, QQuick3DRenderPass, NoneType)
+    #  writes the data member QQuick3DRenderPass *
+    #      QQuick3DRenderOutputProvider::m_renderPass
+    self.uglySide.call(
+        'ritual_set_28QQuick3DRenderOutputProvider12m_renderPass',
+        self._addressOf(value),
+    )
+
+  @m_textureSource.SET
+  def _setM_textureSource(self, value: TextureSource) -> None:
+    """
+    Writes Qt's data member 'QQuick3DRenderOutputProvider::TextureSource
+    QQuick3DRenderOutputProvider::m_textureSource'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DRenderOutputProvider.TextureSource):
+      raise TypeException(
+          'm_textureSource', value, QQuick3DRenderOutputProvider.TextureSource)
+    #  writes the data member TextureSource
+    #      QQuick3DRenderOutputProvider::m_textureSource
+    self.uglySide.call(
+        'ritual_set_28QQuick3DRenderOutputProvider15m_textureSource',
+        value.value,
+    )
+
+  @m_dirtyAttributes.SET
+  def _setM_dirtyAttributes(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QQuick3DRenderOutputProvider::DirtyTypeT
+    QQuick3DRenderOutputProvider::m_dirtyAttributes'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dirtyAttributes', value, int)
+    #  writes the data member DirtyTypeT
+    #      QQuick3DRenderOutputProvider::m_dirtyAttributes
+    self.uglySide.call(
+        'ritual_set_28QQuick3DRenderOutputProvider17m_dirtyAttributes',
+        value,
+    )
+
+  @m_userPassKey.SET
+  def _setM_userPassKey(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuick3DRenderOutputProvider::m_userPassKey'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_userPassKey', value, str)
+    #  writes the data member QString
+    #      QQuick3DRenderOutputProvider::m_userPassKey
+    self.uglySide.call(
+        'ritual_set_28QQuick3DRenderOutputProvider13m_userPassKey', value,
+    )
+
+  @m_attachmentSelector.SET
+  def _setM_attachmentSelector(self, value: AttachmentSelector) -> None:
+    """
+    Writes Qt's data member 'QQuick3DRenderOutputProvider::AttachmentSelector
+    QQuick3DRenderOutputProvider::m_attachmentSelector'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DRenderOutputProvider.AttachmentSelector):
+      raise TypeException(
+          'm_attachmentSelector', value, QQuick3DRenderOutputProvider.AttachmentSelector)
+    #  writes the data member AttachmentSelector
+    #      QQuick3DRenderOutputProvider::m_attachmentSelector
+    self.uglySide.call(
+        'ritual_set_28QQuick3DRenderOutputProvider20m_attachmentSelector',
+        value.value,
+    )
 
   @overload(TextureSource)
   def setTextureSource(self, newTextureSource: TextureSource) -> None:

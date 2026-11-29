@@ -6,6 +6,36 @@
   ],
   "sigils": {
     "ritual_ZN19QSSGRhiDrawCallData5resetEv": ["nothing", "address"],
-    "ritual_ZN19QSSGRhiDrawCallDataD1Ev": ["nothing", "address"]
+    "ritual_ZN19QSSGRhiDrawCallDataD1Ev": ["nothing", "address"],
+    "ritual_ZN19QSSGRhiDrawCallDataC1Ev": ["address"],
+    "ritual_ZN19QSSGRhiDrawCallDataC1ERKS_": ["address", "address"],
+    "ritual_get_19QSSGRhiDrawCallData4ubuf": ["address", "address"],
+    "ritual_set_19QSSGRhiDrawCallData4ubuf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRhiDrawCallData3srb": ["address", "address"],
+    "ritual_set_19QSSGRhiDrawCallData3srb": ["nothing", "address", "address"],
+    "ritual_get_19QSSGRhiDrawCallData8bindings": ["address", "address"],
+    "ritual_set_19QSSGRhiDrawCallData8bindings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRhiDrawCallData8pipeline": ["address", "address"],
+    "ritual_set_19QSSGRhiDrawCallData8pipeline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRhiDrawCallData27renderTargetDescriptionHash": [
+      "size_t", "address"
+    ],
+    "ritual_set_19QSSGRhiDrawCallData27renderTargetDescriptionHash": [
+      "nothing", "address", "size_t"
+    ],
+    "ritual_get_19QSSGRhiDrawCallData23renderTargetDescription": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGRhiDrawCallData23renderTargetDescription": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRhiDrawCallData2ps": ["address", "address"],
+    "ritual_set_19QSSGRhiDrawCallData2ps": ["nothing", "address", "address"]
   }
 }

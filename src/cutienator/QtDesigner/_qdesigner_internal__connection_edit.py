@@ -16,10 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from ..QtWidgets import QWidget
 from . import qdesigner_internal
 
@@ -67,7 +69,7 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
   -----------
 
   Every function of Qt's qdesigner_internal::ConnectionEdit that has a ritual
-  and that Python can call so far, 57 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 58 names in all: 'metaObject', 'tr',
   'setSelected', 'selected', 'connectionCount', 'connection',
   'indexOfConnection', 'setSource', 'setTarget', 'undoStack', 'clear',
   'showEvent', 'aboutToAddConnection', 'connectionAdded',
@@ -78,12 +80,17 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
   'mouseMoveEvent', 'mousePressEvent', 'mouseReleaseEvent', 'keyPressEvent',
   'mouseDoubleClickEvent', 'resizeEvent', 'contextMenuEvent',
   'createConnection', 'modifyConnection', 'widgetAt', 'createContextMenu',
-  'addConnection', 'widgetRect', 'endConnection', 'takeConnection',
-  'newlyAddedConnection', 'clearNewlyAddedConnection',
+  'addConnection', 'widgetRect', 'endConnection', 'connectionList',
+  'takeConnection', 'newlyAddedConnection', 'clearNewlyAddedConnection',
   'findObjectsUnderMouse', 'startConnection', 'continueConnection',
   'abortConnection', 'startDrag', 'continueDrag', 'endDrag', 'adjustHotSopt',
   'connectionAt', 'endPointAt', 'paintLabel'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's
+  qdesigner_internal::ConnectionEdit that Python can read are attributes, 11
+  in all: 'm_undo_stack', 'm_enable_update_background', 'm_tmp_con',
+  'm_con_list', 'm_start_connection_on_drag', 'm_end_point_under_mouse',
+  'm_drag_end_point', 'm_old_source_pos', 'm_old_target_pos',
+  'm_inactive_color', 'm_active_color'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,9 +109,6 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
   - Qt's 'State qdesigner_internal::ConnectionEdit::state() const': gives the
     enum 'qdesigner_internal::ConnectionEdit::State', whose class cannot be
     named here.
-  - Qt's 'const ConnectionList
-    &qdesigner_internal::ConnectionEdit::connectionList() const': gives
-    'QList<qdesigner_internal::Connection *>', which has no cute class yet.
   - Qt's 'const ConnectionSet
     &qdesigner_internal::ConnectionEdit::selection() const': gives
     'QHash<qdesigner_internal::Connection *, qdesigner_internal::Connection
@@ -134,9 +138,9 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's qdesigner_internal::ConnectionEdit that has no cute
-    function yet, 'background', 'connectionList', 'paintConnection',
-    'selection', 'state', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    function yet, 'background', 'paintConnection', 'selection', 'state',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -323,12 +327,194 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::ConnectionEdit, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_undo_stack = Field()
+  m_enable_update_background = Field()
+  m_tmp_con = Field()
+  m_con_list = Field()
+  m_start_connection_on_drag = Field()
+  m_end_point_under_mouse = Field()
+  m_drag_end_point = Field()
+  m_old_source_pos = Field()
+  m_old_target_pos = Field()
+  m_inactive_color = Field()
+  m_active_color = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_undo_stack.GET
+  def _getM_undo_stack(self) -> Optional[QUndoStack]:
+    """
+    Reads Qt's data member 'QUndoStack *
+    qdesigner_internal::ConnectionEdit::m_undo_stack'.
+    """
+    #  reads the data member QUndoStack *
+    #      qdesigner_internal::ConnectionEdit::m_undo_stack
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal14ConnectionEdit12m_undo_stack',
+    )
+    from ..QtGui import QUndoStack
+    return QUndoStack._cuteAt(address)
+
+  @m_enable_update_background.GET
+  def _getM_enable_update_background(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    qdesigner_internal::ConnectionEdit::m_enable_update_background'.
+    """
+    #  reads the data member bool
+    #      qdesigner_internal::ConnectionEdit::m_enable_update_background
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal14ConnectionEdit26m_enable_update_b'
+        'ackground',
+    )
+
+  @m_tmp_con.GET
+  def _getM_tmp_con(self) -> Optional[qdesigner_internal.Connection]:
+    """
+    Reads Qt's data member 'qdesigner_internal::Connection *
+    qdesigner_internal::ConnectionEdit::m_tmp_con'.
+    """
+    #  reads the data member Connection *
+    #      qdesigner_internal::ConnectionEdit::m_tmp_con
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal14ConnectionEdit9m_tmp_con',
+    )
+    return qdesigner_internal.Connection._cuteAt(address)
+
+  @m_con_list.GET
+  def _getM_con_list(self) -> QList[qdesigner_internal.Connection]:
+    """
+    Reads Qt's data member 'qdesigner_internal::CETypes::ConnectionList
+    qdesigner_internal::ConnectionEdit::m_con_list' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    qdesigner_internal::ConnectionEdit. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member ConnectionList
+    #      qdesigner_internal::ConnectionEdit::m_con_list
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal14ConnectionEdit10m_con_list',
+    )
+    return QList[qdesigner_internal.Connection]._cuteInside(address, self)
+
+  @m_start_connection_on_drag.GET
+  def _getM_start_connection_on_drag(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    qdesigner_internal::ConnectionEdit::m_start_connection_on_drag'.
+    """
+    #  reads the data member bool
+    #      qdesigner_internal::ConnectionEdit::m_start_connection_on_drag
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal14ConnectionEdit26m_start_connectio'
+        'n_on_drag',
+    )
+
+  @m_end_point_under_mouse.GET
+  def _getM_end_point_under_mouse(
+      self,
+  ) -> qdesigner_internal.CETypes.EndPoint:
+    """
+    Reads Qt's data member 'qdesigner_internal::CETypes::EndPoint
+    qdesigner_internal::ConnectionEdit::m_end_point_under_mouse' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this qdesigner_internal::ConnectionEdit. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member EndPoint
+    #      qdesigner_internal::ConnectionEdit::m_end_point_under_mouse
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal14ConnectionEdit23m_end_point_under'
+        '_mouse',
+    )
+    return qdesigner_internal.CETypes.EndPoint._cuteInside(address, self)
+
+  @m_drag_end_point.GET
+  def _getM_drag_end_point(self) -> qdesigner_internal.CETypes.EndPoint:
+    """
+    Reads Qt's data member 'qdesigner_internal::CETypes::EndPoint
+    qdesigner_internal::ConnectionEdit::m_drag_end_point' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this qdesigner_internal::ConnectionEdit. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member EndPoint
+    #      qdesigner_internal::ConnectionEdit::m_drag_end_point
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal14ConnectionEdit16m_drag_end_point',
+    )
+    return qdesigner_internal.CETypes.EndPoint._cuteInside(address, self)
+
+  @m_old_source_pos.GET
+  def _getM_old_source_pos(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint
+    qdesigner_internal::ConnectionEdit::m_old_source_pos' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this qdesigner_internal::ConnectionEdit. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QPoint
+    #      qdesigner_internal::ConnectionEdit::m_old_source_pos
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal14ConnectionEdit16m_old_source_pos',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_old_target_pos.GET
+  def _getM_old_target_pos(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint
+    qdesigner_internal::ConnectionEdit::m_old_target_pos' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this qdesigner_internal::ConnectionEdit. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QPoint
+    #      qdesigner_internal::ConnectionEdit::m_old_target_pos
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal14ConnectionEdit16m_old_target_pos',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_inactive_color.GET
+  def _getM_inactive_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor
+    qdesigner_internal::ConnectionEdit::m_inactive_color'.
+    """
+    #  reads the data member const QColor
+    #      qdesigner_internal::ConnectionEdit::m_inactive_color
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal14ConnectionEdit16m_inactive_color',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteOwning(address)
+
+  @m_active_color.GET
+  def _getM_active_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor
+    qdesigner_internal::ConnectionEdit::m_active_color'.
+    """
+    #  reads the data member const QColor
+    #      qdesigner_internal::ConnectionEdit::m_active_color
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal14ConnectionEdit14m_active_color',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteOwning(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -537,6 +723,27 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
+  def connectionList(self) -> QList[qdesigner_internal.Connection]:
+    """
+    Calls Qt's 'const ConnectionList
+    &qdesigner_internal::ConnectionEdit::connectionList() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-connectionedit.html
+
+    Returns
+    -------
+
+    QList[qdesigner_internal.Connection]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  const ConnectionList
+    #      &qdesigner_internal::ConnectionEdit::connectionList() const
+    address = self.uglySide.call(
+        'ritual_ZNK18qdesigner_internal14ConnectionEdit14connectionListEv',
+    )
+    return QList[qdesigner_internal.Connection]._cuteOwning(address)
+
   @overload(QPoint)
   def connectionAt(
       self,
@@ -608,6 +815,171 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_undo_stack.SET
+  def _setM_undo_stack(self, value: QUndoStack) -> None:
+    """
+    Writes Qt's data member 'QUndoStack *
+    qdesigner_internal::ConnectionEdit::m_undo_stack'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QUndoStack
+    if not isinstance(value, (QUndoStack, NoneType)):
+      raise TypeException('m_undo_stack', value, QUndoStack, NoneType)
+    #  writes the data member QUndoStack *
+    #      qdesigner_internal::ConnectionEdit::m_undo_stack
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal14ConnectionEdit12m_undo_stack',
+        self._addressOf(value),
+    )
+
+  @m_enable_update_background.SET
+  def _setM_enable_update_background(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    qdesigner_internal::ConnectionEdit::m_enable_update_background'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enable_update_background', value, bool)
+    #  writes the data member bool
+    #      qdesigner_internal::ConnectionEdit::m_enable_update_background
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal14ConnectionEdit26m_enable_update_b'
+        'ackground',
+        value,
+    )
+
+  @m_tmp_con.SET
+  def _setM_tmp_con(self, value: qdesigner_internal.Connection) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::Connection *
+    qdesigner_internal::ConnectionEdit::m_tmp_con'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (qdesigner_internal.Connection, NoneType)):
+      raise TypeException(
+          'm_tmp_con', value, qdesigner_internal.Connection, NoneType)
+    #  writes the data member Connection *
+    #      qdesigner_internal::ConnectionEdit::m_tmp_con
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal14ConnectionEdit9m_tmp_con',
+        self._addressOf(value),
+    )
+
+  @m_con_list.SET
+  def _setM_con_list(
+      self,
+      value: QList[qdesigner_internal.Connection],
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::CETypes::ConnectionList
+    qdesigner_internal::ConnectionEdit::m_con_list'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[qdesigner_internal.Connection](value)
+    if not isinstance(value, QList[qdesigner_internal.Connection]):
+      raise TypeException(
+          'm_con_list', value, QList[qdesigner_internal.Connection])
+    #  writes the data member ConnectionList
+    #      qdesigner_internal::ConnectionEdit::m_con_list
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal14ConnectionEdit10m_con_list',
+        self._valueOf(value),
+    )
+
+  @m_start_connection_on_drag.SET
+  def _setM_start_connection_on_drag(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    qdesigner_internal::ConnectionEdit::m_start_connection_on_drag'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_start_connection_on_drag', value, bool)
+    #  writes the data member bool
+    #      qdesigner_internal::ConnectionEdit::m_start_connection_on_drag
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal14ConnectionEdit26m_start_connectio'
+        'n_on_drag',
+        value,
+    )
+
+  @m_end_point_under_mouse.SET
+  def _setM_end_point_under_mouse(
+      self,
+      value: qdesigner_internal.CETypes.EndPoint,
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::CETypes::EndPoint
+    qdesigner_internal::ConnectionEdit::m_end_point_under_mouse'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, qdesigner_internal.CETypes.EndPoint):
+      raise TypeException(
+          'm_end_point_under_mouse', value, qdesigner_internal.CETypes.EndPoint)
+    #  writes the data member EndPoint
+    #      qdesigner_internal::ConnectionEdit::m_end_point_under_mouse
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal14ConnectionEdit23m_end_point_under'
+        '_mouse',
+        self._valueOf(value),
+    )
+
+  @m_drag_end_point.SET
+  def _setM_drag_end_point(
+      self,
+      value: qdesigner_internal.CETypes.EndPoint,
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::CETypes::EndPoint
+    qdesigner_internal::ConnectionEdit::m_drag_end_point'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, qdesigner_internal.CETypes.EndPoint):
+      raise TypeException(
+          'm_drag_end_point', value, qdesigner_internal.CETypes.EndPoint)
+    #  writes the data member EndPoint
+    #      qdesigner_internal::ConnectionEdit::m_drag_end_point
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal14ConnectionEdit16m_drag_end_point',
+        self._valueOf(value),
+    )
+
+  @m_old_source_pos.SET
+  def _setM_old_source_pos(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    qdesigner_internal::ConnectionEdit::m_old_source_pos'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_old_source_pos', value, QPoint)
+    #  writes the data member QPoint
+    #      qdesigner_internal::ConnectionEdit::m_old_source_pos
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal14ConnectionEdit16m_old_source_pos',
+        self._valueOf(value),
+    )
+
+  @m_old_target_pos.SET
+  def _setM_old_target_pos(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    qdesigner_internal::ConnectionEdit::m_old_target_pos'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_old_target_pos', value, QPoint)
+    #  writes the data member QPoint
+    #      qdesigner_internal::ConnectionEdit::m_old_target_pos
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal14ConnectionEdit16m_old_target_pos',
+        self._valueOf(value),
+    )
 
   @overload(WAIT['qdesigner_internal.Connection'], bool)
   @overload(NoneType, bool)
@@ -1903,20 +2275,6 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
         "function yet. Qt's 'const QPointer<QWidget> "
         "&qdesigner_internal::ConnectionEdit::background() const': gives "
         "'QPointer<QWidget>', which has no cute class yet.")
-
-  @staticmethod
-  def connectionList(*__, **_) -> Never:
-    """
-    Qt's 'const ConnectionList
-    &qdesigner_internal::ConnectionEdit::connectionList() const': gives
-    'QList<qdesigner_internal::Connection *>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.ConnectionEdit.connectionList' has no cute "
-        "function yet. Qt's 'const ConnectionList "
-        "&qdesigner_internal::ConnectionEdit::connectionList() const': "
-        "gives 'QList<qdesigner_internal::Connection *>', which has no cute "
-        "class yet.")
 
   @staticmethod
   def paintConnection(*__, **_) -> Never:

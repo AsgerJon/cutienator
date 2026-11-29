@@ -16,6 +16,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class QQuick3DFileInstancing(QQuick3DInstancing):
   'setSource', 'loadFromBinaryFile', 'loadFromXmlFile', 'writeToBinaryFile',
   'instanceCount', 'instanceCountChanged', 'sourceChanged',
   'getInstanceBuffer', 'loadFromFile'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QQuick3DFileInstancing that Python
+  can read are attributes, 5 in all: 'm_instanceCount', 'm_instanceData',
+  'm_dataFile', 'm_dirty', 'm_source'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -153,12 +157,83 @@ class QQuick3DFileInstancing(QQuick3DInstancing):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DFileInstancing, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_instanceCount = Field()
+  m_instanceData = Field()
+  m_dataFile = Field()
+  m_dirty = Field()
+  m_source = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_instanceCount.GET
+  def _getM_instanceCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DFileInstancing::m_instanceCount'.
+    """
+    #  reads the data member int QQuick3DFileInstancing::m_instanceCount
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DFileInstancing15m_instanceCount',
+    )
+
+  @m_instanceData.GET
+  def _getM_instanceData(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QQuick3DFileInstancing::m_instanceData' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DFileInstancing. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QQuick3DFileInstancing::m_instanceData
+    address = self.uglySide.call(
+        'ritual_get_22QQuick3DFileInstancing14m_instanceData',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_dataFile.GET
+  def _getM_dataFile(self) -> Optional[QFile]:
+    """
+    Reads Qt's data member 'QFile * QQuick3DFileInstancing::m_dataFile'.
+    """
+    #  reads the data member QFile * QQuick3DFileInstancing::m_dataFile
+    address = self.uglySide.call(
+        'ritual_get_22QQuick3DFileInstancing10m_dataFile',
+    )
+    from ..QtCore import QFile
+    return QFile._cuteAt(address)
+
+  @m_dirty.GET
+  def _getM_dirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DFileInstancing::m_dirty'.
+    """
+    #  reads the data member bool QQuick3DFileInstancing::m_dirty
+    return self.uglySide.call('ritual_get_22QQuick3DFileInstancing7m_dirty')
+
+  @m_source.GET
+  def _getM_source(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuick3DFileInstancing::m_source' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuick3DFileInstancing. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QUrl QQuick3DFileInstancing::m_source
+    address = self.uglySide.call(
+        'ritual_get_22QQuick3DFileInstancing8m_source',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -216,6 +291,76 @@ class QQuick3DFileInstancing(QQuick3DInstancing):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_instanceCount.SET
+  def _setM_instanceCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DFileInstancing::m_instanceCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_instanceCount', value, int)
+    #  writes the data member int QQuick3DFileInstancing::m_instanceCount
+    self.uglySide.call(
+        'ritual_set_22QQuick3DFileInstancing15m_instanceCount', value,
+    )
+
+  @m_instanceData.SET
+  def _setM_instanceData(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QQuick3DFileInstancing::m_instanceData'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_instanceData', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QQuick3DFileInstancing::m_instanceData
+    self.uglySide.call(
+        'ritual_set_22QQuick3DFileInstancing14m_instanceData',
+        self._valueOf(value),
+    )
+
+  @m_dataFile.SET
+  def _setM_dataFile(self, value: QFile) -> None:
+    """
+    Writes Qt's data member 'QFile * QQuick3DFileInstancing::m_dataFile'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QFile
+    if not isinstance(value, (QFile, NoneType)):
+      raise TypeException('m_dataFile', value, QFile, NoneType)
+    #  writes the data member QFile * QQuick3DFileInstancing::m_dataFile
+    self.uglySide.call(
+        'ritual_set_22QQuick3DFileInstancing10m_dataFile',
+        self._addressOf(value),
+    )
+
+  @m_dirty.SET
+  def _setM_dirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DFileInstancing::m_dirty'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dirty', value, bool)
+    #  writes the data member bool QQuick3DFileInstancing::m_dirty
+    self.uglySide.call('ritual_set_22QQuick3DFileInstancing7m_dirty', value)
+
+  @m_source.SET
+  def _setM_source(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuick3DFileInstancing::m_source'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_source', value, QUrl)
+    #  writes the data member QUrl QQuick3DFileInstancing::m_source
+    self.uglySide.call(
+        'ritual_set_22QQuick3DFileInstancing8m_source', self._valueOf(value),
+    )
 
   @overload(QUrl)
   def setSource(self, newSource: QUrl) -> None:

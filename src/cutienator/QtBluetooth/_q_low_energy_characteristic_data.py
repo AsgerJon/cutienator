@@ -487,6 +487,18 @@ class QLowEnergyCharacteristicData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QLowEnergyCharacteristicData:
+    """
+    Gives a new QLowEnergyCharacteristicData made by Qt's copy constructor: a
+    C++ QLowEnergyCharacteristicData of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QLowEnergyCharacteristicData(self)
+
+  def __deepcopy__(self, memo: dict) -> QLowEnergyCharacteristicData:
+    """As '__copy__': C++ copies a QLowEnergyCharacteristicData whole."""
+    return QLowEnergyCharacteristicData(self)
+
   @overload(THIS)
   def __eq__(self, b: QLowEnergyCharacteristicData) -> bool:
     """

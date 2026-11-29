@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -42,7 +43,7 @@ class QRadialGradient(QGradient):
   Every function of Qt's QRadialGradient that has a ritual and that Python
   can call so far, 10 names in all: 'center', 'setCenter', 'focalPoint',
   'setFocalPoint', 'radius', 'setRadius', 'centerRadius', 'setCenterRadius',
-  'focalRadius', 'setFocalRadius'. It can be made from Python, in 7 ways; see
+  'focalRadius', 'setFocalRadius'. It can be made from Python, in 8 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -300,6 +301,18 @@ class QRadialGradient(QGradient):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRadialGradient:
+    """
+    Gives a new QRadialGradient made by Qt's copy constructor: a C++
+    QRadialGradient of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QRadialGradient(self)
+
+  def __deepcopy__(self, memo: dict) -> QRadialGradient:
+    """As '__copy__': C++ copies a QRadialGradient whole."""
+    return QRadialGradient(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -532,6 +545,27 @@ class QRadialGradient(QGradient):
     self._noteCreation(QRadialGradient, lambda: Rituals.call(
         'ritual_ZN15QRadialGradientC1Edddddd',
         cx, cy, centerRadius, fx, fy, focalRadius,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRadialGradient) -> None:
+    """
+    Notes what was given, for Qt's 'QRadialGradient::QRadialGradient(const
+    QRadialGradient &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qradialgradient.html#QRadialGradient
+
+    Parameters
+    ----------
+
+    other : QRadialGradient
+      Passed on as a value: Qt reads the C++ QRadialGradient, which stays
+      Python's own.
+    """
+    #  QRadialGradient::QRadialGradient(const QRadialGradient &other)
+    self._noteCreation(QRadialGradient, lambda: Rituals.call(
+        'ritual_ZN15QRadialGradientC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

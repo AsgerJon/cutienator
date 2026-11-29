@@ -19,7 +19,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaType
   from . import QAbstractHttpServer, QHttpServerRequest, QHttpServerResponder
-  from . import QHttpServerRouterPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -43,16 +42,17 @@ class QHttpServerRouter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttpServerRouter that has a ritual and that Python
-  can call so far, 5 names in all: 'd_func', 'addConverter',
-  'removeConverter', 'clearConverters', 'handleRequest'. It can be made from
-  Python, in 1 way; see '__init__'.
+  can call so far, 4 names in all: 'addConverter', 'removeConverter',
+  'clearConverters', 'handleRequest'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
+  - Qt's 'QHttpServerRouterPrivate *QHttpServerRouter::d_func()': gives
+    'QHttpServerRouterPrivate', which has no cute class yet.
   - Qt's 'const QHttpServerRouterPrivate *QHttpServerRouter::d_func() const':
-    takes in Python what 'QHttpServerRouterPrivate
-    *QHttpServerRouter::d_func()' takes.
+    gives 'QHttpServerRouterPrivate', which has no cute class yet.
   - Qt's 'QHttpServerRouter::~QHttpServerRouter()': the destructor: Python
     never removes a C++ QHttpServerRouter.
   - Qt's 'const QHash<QMetaType, QString> &QHttpServerRouter::converters()
@@ -76,8 +76,8 @@ class QHttpServerRouter(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QHttpServerRouter.
   - Each name of Qt's QHttpServerRouter that has no cute function yet,
-    'addRule', 'addRuleHelper', 'addRuleImpl', 'converters', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'addRule', 'addRuleHelper', 'addRuleImpl', 'converters', 'd_func', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -196,24 +196,6 @@ class QHttpServerRouter(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def d_func(self) -> Optional[QHttpServerRouterPrivate]:
-    """
-    Calls Qt's 'QHttpServerRouterPrivate *QHttpServerRouter::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qhttpserverrouter.html#d_func
-
-    Returns
-    -------
-
-    Optional[QHttpServerRouterPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QHttpServerRouterPrivate *QHttpServerRouter::d_func()
-    address = self.uglySide.call('ritual_ZN17QHttpServerRouter6d_funcEv')
-    from . import QHttpServerRouterPrivate
-    return QHttpServerRouterPrivate._cuteAt(address)
-
   @overload(QMetaType, str)
   def addConverter(self, metaType: QMetaType, regexp: str) -> None:
     """
@@ -321,4 +303,20 @@ class QHttpServerRouter(CuteMixin, metaclass=MetaCute):
         "'QHttpServerRouter.converters' has no cute function yet. Qt's "
         "'const QHash<QMetaType, QString> &QHttpServerRouter::converters() "
         "const': gives 'QHash<QMetaType, QString>', which has no cute class "
+        "yet.")
+
+  @staticmethod
+  def d_func(*__, **_) -> Never:
+    """
+    - Qt's 'QHttpServerRouterPrivate *QHttpServerRouter::d_func()': gives
+      'QHttpServerRouterPrivate', which has no cute class yet.
+    - Qt's 'const QHttpServerRouterPrivate *QHttpServerRouter::d_func()
+      const': gives 'QHttpServerRouterPrivate', which has no cute class yet.
+    """
+    raise NotImplementedError(
+        "'QHttpServerRouter.d_func' has no cute function yet. Qt's "
+        "'QHttpServerRouterPrivate *QHttpServerRouter::d_func()': gives "
+        "'QHttpServerRouterPrivate', which has no cute class yet. Qt's "
+        "'const QHttpServerRouterPrivate *QHttpServerRouter::d_func() "
+        "const': gives 'QHttpServerRouterPrivate', which has no cute class "
         "yet.")

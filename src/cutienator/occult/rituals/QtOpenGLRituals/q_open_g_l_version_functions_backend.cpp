@@ -21,3 +21,52 @@ void ritual_ZN30QOpenGLVersionFunctionsBackendD1Ev(
 }
 
 #endif  // !defined(QT_NO_OPENGL)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_OPENGL)
+#include <QtCore/qatomic.h>
+
+//  QOpenGLVersionFunctionsBackend::QOpenGLVersionFunctionsBackend(const
+//      QOpenGLVersionFunctionsBackend &other)
+extern "C" Q_DECL_EXPORT
+QOpenGLVersionFunctionsBackend *ritual_ZN30QOpenGLVersionFunctionsBackendC1ERKS_(
+    const QOpenGLVersionFunctionsBackend *other) {
+  return new QOpenGLVersionFunctionsBackend(*other);
+}
+
+//  reads the data member QOpenGLContext *
+//      QOpenGLVersionFunctionsBackend::context
+extern "C" Q_DECL_EXPORT
+QOpenGLContext *ritual_get_30QOpenGLVersionFunctionsBackend7context(
+    QOpenGLVersionFunctionsBackend *self) {
+  return self->context;
+}
+
+//  writes the data member QOpenGLContext *
+//      QOpenGLVersionFunctionsBackend::context
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QOpenGLVersionFunctionsBackend7context(
+    QOpenGLVersionFunctionsBackend *self,
+    QOpenGLContext *value) {
+  self->context = value;
+}
+
+//  reads the data member QAtomicInt QOpenGLVersionFunctionsBackend::refs
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_30QOpenGLVersionFunctionsBackend4refs(
+    QOpenGLVersionFunctionsBackend *self) {
+  return &self->refs;
+}
+
+//  writes the data member QAtomicInt QOpenGLVersionFunctionsBackend::refs
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QOpenGLVersionFunctionsBackend4refs(
+    QOpenGLVersionFunctionsBackend *self,
+    const QAtomicInt *value) {
+  self->refs = *value;
+}
+
+#endif  // !defined(QT_NO_OPENGL)

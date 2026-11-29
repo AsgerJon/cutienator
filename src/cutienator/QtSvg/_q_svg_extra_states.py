@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -47,8 +51,13 @@ class QSvgExtraStates(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSvgExtraStates that has a ritual and that Python
-  can call so far, 1 name in all: 'doc'. It can be made from Python, in 2
-  ways; see '__init__'.
+  can call so far, 1 name in all: 'doc'. It can be made from Python, in 3
+  ways; see '__init__'. The data members of Qt's QSvgExtraStates that Python
+  can read are attributes, 15 in all: 'fillOpacity', 'strokeOpacity',
+  'svgFont', 'textAnchor', 'fontWeight', 'fillRule', 'strokeDashOffset',
+  'nestedUseLevel', 'nestedUseCount', 'trustedSource',
+  'remainingNestedNodes', 'vectorEffect', 'imageRendering', 'inUse', 'm_doc';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,12 +101,164 @@ class QSvgExtraStates(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgExtraStates, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  fillOpacity = Field()
+  strokeOpacity = Field()
+  svgFont = Field()
+  textAnchor = Field()
+  fontWeight = Field()
+  fillRule = Field()
+  strokeDashOffset = Field()
+  nestedUseLevel = Field()
+  nestedUseCount = Field()
+  trustedSource = Field()
+  remainingNestedNodes = Field()
+  vectorEffect = Field()
+  imageRendering = Field()
+  inUse = Field()
+  m_doc = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @fillOpacity.GET
+  def _getFillOpacity(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSvgExtraStates::fillOpacity'.
+    """
+    #  reads the data member qreal QSvgExtraStates::fillOpacity
+    return self.uglySide.call('ritual_get_15QSvgExtraStates11fillOpacity')
+
+  @strokeOpacity.GET
+  def _getStrokeOpacity(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSvgExtraStates::strokeOpacity'.
+    """
+    #  reads the data member qreal QSvgExtraStates::strokeOpacity
+    return self.uglySide.call('ritual_get_15QSvgExtraStates13strokeOpacity')
+
+  @svgFont.GET
+  def _getSvgFont(self) -> Optional[QSvgFont]:
+    """
+    Reads Qt's data member 'QSvgFont * QSvgExtraStates::svgFont'.
+    """
+    #  reads the data member QSvgFont * QSvgExtraStates::svgFont
+    address = self.uglySide.call('ritual_get_15QSvgExtraStates7svgFont')
+    from . import QSvgFont
+    return QSvgFont._cuteAt(address)
+
+  @textAnchor.GET
+  def _getTextAnchor(self) -> Qt.Alignment:
+    """
+    Reads Qt's data member 'Qt::Alignment QSvgExtraStates::textAnchor'.
+    """
+    #  reads the data member Qt::Alignment QSvgExtraStates::textAnchor
+    return Qt.Alignment(self.uglySide.call(
+        'ritual_get_15QSvgExtraStates10textAnchor',
+    ))
+
+  @fontWeight.GET
+  def _getFontWeight(self) -> int:
+    """
+    Reads Qt's data member 'int QSvgExtraStates::fontWeight'.
+    """
+    #  reads the data member int QSvgExtraStates::fontWeight
+    return self.uglySide.call('ritual_get_15QSvgExtraStates10fontWeight')
+
+  @fillRule.GET
+  def _getFillRule(self) -> Qt.FillRule:
+    """
+    Reads Qt's data member 'Qt::FillRule QSvgExtraStates::fillRule'.
+    """
+    #  reads the data member Qt::FillRule QSvgExtraStates::fillRule
+    return Qt.FillRule(self.uglySide.call(
+        'ritual_get_15QSvgExtraStates8fillRule',
+    ))
+
+  @strokeDashOffset.GET
+  def _getStrokeDashOffset(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSvgExtraStates::strokeDashOffset'.
+    """
+    #  reads the data member qreal QSvgExtraStates::strokeDashOffset
+    return self.uglySide.call(
+        'ritual_get_15QSvgExtraStates16strokeDashOffset',
+    )
+
+  @nestedUseLevel.GET
+  def _getNestedUseLevel(self) -> int:
+    """
+    Reads Qt's data member 'int QSvgExtraStates::nestedUseLevel'.
+    """
+    #  reads the data member int QSvgExtraStates::nestedUseLevel
+    return self.uglySide.call('ritual_get_15QSvgExtraStates14nestedUseLevel')
+
+  @nestedUseCount.GET
+  def _getNestedUseCount(self) -> int:
+    """
+    Reads Qt's data member 'int QSvgExtraStates::nestedUseCount'.
+    """
+    #  reads the data member int QSvgExtraStates::nestedUseCount
+    return self.uglySide.call('ritual_get_15QSvgExtraStates14nestedUseCount')
+
+  @trustedSource.GET
+  def _getTrustedSource(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSvgExtraStates::trustedSource'.
+    """
+    #  reads the data member bool QSvgExtraStates::trustedSource
+    return self.uglySide.call('ritual_get_15QSvgExtraStates13trustedSource')
+
+  @remainingNestedNodes.GET
+  def _getRemainingNestedNodes(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QSvgExtraStates::remainingNestedNodes'.
+    """
+    #  reads the data member quint8 QSvgExtraStates::remainingNestedNodes
+    return self.uglySide.call(
+        'ritual_get_15QSvgExtraStates20remainingNestedNodes',
+    )
+
+  @vectorEffect.GET
+  def _getVectorEffect(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSvgExtraStates::vectorEffect'.
+    """
+    #  reads the data member bool QSvgExtraStates::vectorEffect
+    return self.uglySide.call('ritual_get_15QSvgExtraStates12vectorEffect')
+
+  @imageRendering.GET
+  def _getImageRendering(self) -> int:
+    """
+    Reads Qt's data member 'qint8 QSvgExtraStates::imageRendering'.
+    """
+    #  reads the data member qint8 QSvgExtraStates::imageRendering
+    return self.uglySide.call('ritual_get_15QSvgExtraStates14imageRendering')
+
+  @inUse.GET
+  def _getInUse(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSvgExtraStates::inUse'.
+    """
+    #  reads the data member bool QSvgExtraStates::inUse
+    return self.uglySide.call('ritual_get_15QSvgExtraStates5inUse')
+
+  @m_doc.GET
+  def _getM_doc(self) -> Optional[QSvgDocument]:
+    """
+    Reads Qt's data member 'const QSvgDocument * QSvgExtraStates::m_doc'.
+    """
+    #  reads the data member const QSvgDocument * QSvgExtraStates::m_doc
+    address = self.uglySide.call('ritual_get_15QSvgExtraStates5m_doc')
+    from . import QSvgDocument
+    return QSvgDocument._cuteAt(address)
 
   def doc(self) -> Optional[QSvgDocument]:
     """
@@ -121,6 +282,183 @@ class QSvgExtraStates(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @fillOpacity.SET
+  def _setFillOpacity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSvgExtraStates::fillOpacity'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('fillOpacity', value, int, float)
+    #  writes the data member qreal QSvgExtraStates::fillOpacity
+    self.uglySide.call('ritual_set_15QSvgExtraStates11fillOpacity', value)
+
+  @strokeOpacity.SET
+  def _setStrokeOpacity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSvgExtraStates::strokeOpacity'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('strokeOpacity', value, int, float)
+    #  writes the data member qreal QSvgExtraStates::strokeOpacity
+    self.uglySide.call('ritual_set_15QSvgExtraStates13strokeOpacity', value)
+
+  @svgFont.SET
+  def _setSvgFont(self, value: QSvgFont) -> None:
+    """
+    Writes Qt's data member 'QSvgFont * QSvgExtraStates::svgFont'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSvgFont
+    if not isinstance(value, (QSvgFont, NoneType)):
+      raise TypeException('svgFont', value, QSvgFont, NoneType)
+    #  writes the data member QSvgFont * QSvgExtraStates::svgFont
+    self.uglySide.call(
+        'ritual_set_15QSvgExtraStates7svgFont', self._addressOf(value),
+    )
+
+  @textAnchor.SET
+  def _setTextAnchor(self, value: Qt.Alignment) -> None:
+    """
+    Writes Qt's data member 'Qt::Alignment QSvgExtraStates::textAnchor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Alignment):
+      raise TypeException('textAnchor', value, Qt.Alignment)
+    #  writes the data member Qt::Alignment QSvgExtraStates::textAnchor
+    self.uglySide.call(
+        'ritual_set_15QSvgExtraStates10textAnchor', value.value,
+    )
+
+  @fontWeight.SET
+  def _setFontWeight(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSvgExtraStates::fontWeight'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('fontWeight', value, int)
+    #  writes the data member int QSvgExtraStates::fontWeight
+    self.uglySide.call('ritual_set_15QSvgExtraStates10fontWeight', value)
+
+  @fillRule.SET
+  def _setFillRule(self, value: Qt.FillRule) -> None:
+    """
+    Writes Qt's data member 'Qt::FillRule QSvgExtraStates::fillRule'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.FillRule):
+      raise TypeException('fillRule', value, Qt.FillRule)
+    #  writes the data member Qt::FillRule QSvgExtraStates::fillRule
+    self.uglySide.call('ritual_set_15QSvgExtraStates8fillRule', value.value)
+
+  @strokeDashOffset.SET
+  def _setStrokeDashOffset(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSvgExtraStates::strokeDashOffset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('strokeDashOffset', value, int, float)
+    #  writes the data member qreal QSvgExtraStates::strokeDashOffset
+    self.uglySide.call(
+        'ritual_set_15QSvgExtraStates16strokeDashOffset', value,
+    )
+
+  @nestedUseLevel.SET
+  def _setNestedUseLevel(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSvgExtraStates::nestedUseLevel'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('nestedUseLevel', value, int)
+    #  writes the data member int QSvgExtraStates::nestedUseLevel
+    self.uglySide.call('ritual_set_15QSvgExtraStates14nestedUseLevel', value)
+
+  @nestedUseCount.SET
+  def _setNestedUseCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSvgExtraStates::nestedUseCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('nestedUseCount', value, int)
+    #  writes the data member int QSvgExtraStates::nestedUseCount
+    self.uglySide.call('ritual_set_15QSvgExtraStates14nestedUseCount', value)
+
+  @trustedSource.SET
+  def _setTrustedSource(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSvgExtraStates::trustedSource'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('trustedSource', value, bool)
+    #  writes the data member bool QSvgExtraStates::trustedSource
+    self.uglySide.call('ritual_set_15QSvgExtraStates13trustedSource', value)
+
+  @remainingNestedNodes.SET
+  def _setRemainingNestedNodes(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QSvgExtraStates::remainingNestedNodes'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('remainingNestedNodes', value, int)
+    #  writes the data member quint8 QSvgExtraStates::remainingNestedNodes
+    self.uglySide.call(
+        'ritual_set_15QSvgExtraStates20remainingNestedNodes', value,
+    )
+
+  @vectorEffect.SET
+  def _setVectorEffect(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSvgExtraStates::vectorEffect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('vectorEffect', value, bool)
+    #  writes the data member bool QSvgExtraStates::vectorEffect
+    self.uglySide.call('ritual_set_15QSvgExtraStates12vectorEffect', value)
+
+  @imageRendering.SET
+  def _setImageRendering(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint8 QSvgExtraStates::imageRendering'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('imageRendering', value, int)
+    #  writes the data member qint8 QSvgExtraStates::imageRendering
+    self.uglySide.call('ritual_set_15QSvgExtraStates14imageRendering', value)
+
+  @inUse.SET
+  def _setInUse(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSvgExtraStates::inUse'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('inUse', value, bool)
+    #  writes the data member bool QSvgExtraStates::inUse
+    self.uglySide.call('ritual_set_15QSvgExtraStates5inUse', value)
+
+  @m_doc.SET
+  def _setM_doc(self, value: QSvgDocument) -> None:
+    """
+    Writes Qt's data member 'const QSvgDocument * QSvgExtraStates::m_doc'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSvgDocument
+    if not isinstance(value, (QSvgDocument, NoneType)):
+      raise TypeException('m_doc', value, QSvgDocument, NoneType)
+    #  writes the data member const QSvgDocument * QSvgExtraStates::m_doc
+    self.uglySide.call(
+        'ritual_set_15QSvgExtraStates5m_doc', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -128,6 +466,18 @@ class QSvgExtraStates(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSvgExtraStates:
+    """
+    Gives a new QSvgExtraStates made by Qt's copy constructor: a C++
+    QSvgExtraStates of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSvgExtraStates(self)
+
+  def __deepcopy__(self, memo: dict) -> QSvgExtraStates:
+    """As '__copy__': C++ copies a QSvgExtraStates whole."""
+    return QSvgExtraStates(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -168,6 +518,27 @@ class QSvgExtraStates(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSvgExtraStates, lambda: Rituals.call(
         'ritual_ZN15QSvgExtraStatesC1EPK12QSvgDocument',
         self._addressOf(doc),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSvgExtraStates) -> None:
+    """
+    Notes what was given, for Qt's 'QSvgExtraStates::QSvgExtraStates(const
+    QSvgExtraStates &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgextrastates.html#QSvgExtraStates
+
+    Parameters
+    ----------
+
+    other : QSvgExtraStates
+      Passed on as a value: Qt reads the C++ QSvgExtraStates, which stays
+      Python's own.
+    """
+    #  QSvgExtraStates::QSvgExtraStates(const QSvgExtraStates &other)
+    self._noteCreation(QSvgExtraStates, lambda: Rituals.call(
+        'ritual_ZN15QSvgExtraStatesC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -546,3 +546,49 @@ bool ritual_own_ZN16XLogYPolarDomain10detachAxisEP13QAbstractAxis(
     QAbstractAxis *axis) {
   return self->XLogYPolarDomain::detachAxis(axis);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal XLogYPolarDomain::m_logInnerY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16XLogYPolarDomain11m_logInnerY(XLogYPolarDomain *self) {
+  return self->m_logInnerY;
+}
+
+//  writes the data member qreal XLogYPolarDomain::m_logInnerY
+extern "C" Q_DECL_EXPORT
+void ritual_set_16XLogYPolarDomain11m_logInnerY(
+    XLogYPolarDomain *self,
+    qreal value) {
+  self->m_logInnerY = value;
+}
+
+//  reads the data member qreal XLogYPolarDomain::m_logOuterY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16XLogYPolarDomain11m_logOuterY(XLogYPolarDomain *self) {
+  return self->m_logOuterY;
+}
+
+//  writes the data member qreal XLogYPolarDomain::m_logOuterY
+extern "C" Q_DECL_EXPORT
+void ritual_set_16XLogYPolarDomain11m_logOuterY(
+    XLogYPolarDomain *self,
+    qreal value) {
+  self->m_logOuterY = value;
+}
+
+//  reads the data member qreal XLogYPolarDomain::m_logBaseY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16XLogYPolarDomain10m_logBaseY(XLogYPolarDomain *self) {
+  return self->m_logBaseY;
+}
+
+//  writes the data member qreal XLogYPolarDomain::m_logBaseY
+extern "C" Q_DECL_EXPORT
+void ritual_set_16XLogYPolarDomain10m_logBaseY(
+    XLogYPolarDomain *self,
+    qreal value) {
+  self->m_logBaseY = value;
+}

@@ -12,6 +12,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -55,8 +57,9 @@ class QRectF(CuteMixin, metaclass=MetaCute):
   'height', 'setWidth', 'setHeight', 'setSize', '__or__', '__and__',
   '__ior__', '__iand__', 'contains', 'united', 'intersected', 'intersects',
   'marginsAdded', 'marginsRemoved', '__iadd__', '__isub__', '__eq__',
-  '__ne__', 'toRect', 'toAlignedRect'. It can be made from Python, in 5 ways;
-  see '__init__'.
+  '__ne__', 'toRect', 'toAlignedRect'. It can be made from Python, in 6 ways;
+  see '__init__'. The data members of Qt's QRectF that Python can read are
+  attributes, 4 in all: 'xp', 'yp', 'w', 'h'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,12 +111,53 @@ class QRectF(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRectF, each read and written by rituals of its
+  #  own. A member that is a value of a class is read in place: what reading
+  #  it gives stands for the member itself, so a change made through it
+  #  changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  xp = Field()
+  yp = Field()
+  w = Field()
+  h = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @xp.GET
+  def _getXp(self) -> float:
+    """
+    Reads Qt's data member 'qreal QRectF::xp'.
+    """
+    #  reads the data member qreal QRectF::xp
+    return self.uglySide.call('ritual_get_6QRectF2xp')
+
+  @yp.GET
+  def _getYp(self) -> float:
+    """
+    Reads Qt's data member 'qreal QRectF::yp'.
+    """
+    #  reads the data member qreal QRectF::yp
+    return self.uglySide.call('ritual_get_6QRectF2yp')
+
+  @w.GET
+  def _getW(self) -> float:
+    """
+    Reads Qt's data member 'qreal QRectF::w'.
+    """
+    #  reads the data member qreal QRectF::w
+    return self.uglySide.call('ritual_get_6QRectF1w')
+
+  @h.GET
+  def _getH(self) -> float:
+    """
+    Reads Qt's data member 'qreal QRectF::h'.
+    """
+    #  reads the data member qreal QRectF::h
+    return self.uglySide.call('ritual_get_6QRectF1h')
 
   def isNull(self) -> bool:
     """
@@ -657,6 +701,50 @@ class QRectF(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @xp.SET
+  def _setXp(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QRectF::xp'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('xp', value, int, float)
+    #  writes the data member qreal QRectF::xp
+    self.uglySide.call('ritual_set_6QRectF2xp', value)
+
+  @yp.SET
+  def _setYp(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QRectF::yp'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('yp', value, int, float)
+    #  writes the data member qreal QRectF::yp
+    self.uglySide.call('ritual_set_6QRectF2yp', value)
+
+  @w.SET
+  def _setW(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QRectF::w'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('w', value, int, float)
+    #  writes the data member qreal QRectF::w
+    self.uglySide.call('ritual_set_6QRectF1w', value)
+
+  @h.SET
+  def _setH(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QRectF::h'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('h', value, int, float)
+    #  writes the data member qreal QRectF::h
+    self.uglySide.call('ritual_set_6QRectF1h', value)
+
   @overload(float)
   def setLeft(self, pos: float) -> None:
     """
@@ -942,6 +1030,17 @@ class QRectF(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QRectF:
+    """
+    Gives a new QRectF made by Qt's copy constructor: a C++ QRectF of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QRectF(self)
+
+  def __deepcopy__(self, memo: dict) -> QRectF:
+    """As '__copy__': C++ copies a QRectF whole."""
+    return QRectF(self)
 
   @overload(THIS)
   def __or__(self, r: QRectF) -> QRectF:
@@ -1338,6 +1437,26 @@ class QRectF(CuteMixin, metaclass=MetaCute):
     #  QRectF::QRectF(const QRect &rect)
     self._noteCreation(QRectF, lambda: Rituals.call(
         'ritual_ZN6QRectFC1ERK5QRect', self._valueOf(rect),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRectF) -> None:
+    """
+    Notes what was given, for Qt's 'QRectF::QRectF(const QRectF &other)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrectf.html#QRectF
+
+    Parameters
+    ----------
+
+    other : QRectF
+      Passed on as a value: Qt reads the C++ QRectF, which stays Python's
+      own.
+    """
+    #  QRectF::QRectF(const QRectF &other)
+    self._noteCreation(QRectF, lambda: Rituals.call(
+        'ritual_ZN6QRectFC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

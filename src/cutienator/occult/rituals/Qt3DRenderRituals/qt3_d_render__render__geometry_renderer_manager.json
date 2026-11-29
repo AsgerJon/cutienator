@@ -17,6 +17,18 @@
     ],
     "ritual_drop_Qt3DRender_Render_GeometryRendererManager__QList_Qt3DCore_QNodeId": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render23GeometryRendererManager24m_dirtyGeometryRenderers": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render23GeometryRendererManager24m_dirtyGeometryRenderers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render23GeometryRendererManager43m_geometryRenderersRequiringTriangleRefresh": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render23GeometryRendererManager43m_geometryRenderersRequiringTriangleRefresh": [
+      "nothing", "address", "address"
     ]
   }
 }

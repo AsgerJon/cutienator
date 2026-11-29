@@ -350,3 +350,22 @@ void ritual_drop_QFileDialogOptions__QSharedPointer_QFileDialogOptions(
     QSharedPointer<QFileDialogOptions> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QFileDialogOptionsPrivate * QFileDialogOptions::d
+extern "C" Q_DECL_EXPORT
+QFileDialogOptionsPrivate *ritual_get_18QFileDialogOptions1d(
+    QFileDialogOptions *self) {
+  return self->d;
+}
+
+//  writes the data member QFileDialogOptionsPrivate * QFileDialogOptions::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFileDialogOptions1d(
+    QFileDialogOptions *self,
+    QFileDialogOptionsPrivate *value) {
+  self->d = value;
+}

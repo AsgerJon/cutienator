@@ -11,6 +11,72 @@
     ],
     "ritual_ZNK27QCoapInternalRequestPrivate6q_funcEv": [
       "address", "address"
+    ],
+    "ritual_get_27QCoapInternalRequestPrivate9targetUri": [
+      "address", "address"
+    ],
+    "ritual_set_27QCoapInternalRequestPrivate9targetUri": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QCoapInternalRequestPrivate6method": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_27QCoapInternalRequestPrivate6method": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_27QCoapInternalRequestPrivate10connection": [
+      "address", "address"
+    ],
+    "ritual_set_27QCoapInternalRequestPrivate10connection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QCoapInternalRequestPrivate11fullPayload": [
+      "address", "address"
+    ],
+    "ritual_set_27QCoapInternalRequestPrivate11fullPayload": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QCoapInternalRequestPrivate7timeout": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_27QCoapInternalRequestPrivate7timeout": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_27QCoapInternalRequestPrivate21retransmissionCounter": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_27QCoapInternalRequestPrivate21retransmissionCounter": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_27QCoapInternalRequestPrivate12timeoutTimer": [
+      "address", "address"
+    ],
+    "ritual_set_27QCoapInternalRequestPrivate12timeoutTimer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QCoapInternalRequestPrivate20maxTransmitWaitTimer": [
+      "address", "address"
+    ],
+    "ritual_set_27QCoapInternalRequestPrivate20maxTransmitWaitTimer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QCoapInternalRequestPrivate20multicastExpireTimer": [
+      "address", "address"
+    ],
+    "ritual_set_27QCoapInternalRequestPrivate20multicastExpireTimer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QCoapInternalRequestPrivate16observeCancelled": [
+      "bool", "address"
+    ],
+    "ritual_set_27QCoapInternalRequestPrivate16observeCancelled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QCoapInternalRequestPrivate22transmissionInProgress": [
+      "bool", "address"
+    ],
+    "ritual_set_27QCoapInternalRequestPrivate22transmissionInProgress": [
+      "nothing", "address", "bool"
     ]
   }
 }

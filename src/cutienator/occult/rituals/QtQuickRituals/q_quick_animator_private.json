@@ -14,6 +14,32 @@
     ],
     "ritual_take_QQuickAnimatorPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_21QQuickAnimatorPrivate8duration": ["int", "address"],
+    "ritual_set_21QQuickAnimatorPrivate8duration": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QQuickAnimatorPrivate6easing": ["address", "address"],
+    "ritual_set_21QQuickAnimatorPrivate6easing": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuickAnimatorPrivate4from": ["double", "address"],
+    "ritual_set_21QQuickAnimatorPrivate4from": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QQuickAnimatorPrivate2to": ["double", "address"],
+    "ritual_set_21QQuickAnimatorPrivate2to": ["nothing", "address", "double"],
+    "ritual_get_21QQuickAnimatorPrivate13fromIsDefined": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QQuickAnimatorPrivate13fromIsDefined": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QQuickAnimatorPrivate11toIsDefined": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QQuickAnimatorPrivate11toIsDefined": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

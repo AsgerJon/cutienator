@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,7 +49,9 @@ class QHttpServerResponse(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QHttpServerResponse that has a ritual and that
   Python can call so far, 7 names in all: 'd_func', 'swap', 'data',
   'mimeType', 'statusCode', 'headers', 'setHeaders'. It can be made from
-  Python, in 6 ways; see '__init__'.
+  Python, in 6 ways; see '__init__'. The data members of Qt's
+  QHttpServerResponse that Python can read are attributes, 1 in all: 'd_ptr';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -114,12 +118,30 @@ class QHttpServerResponse(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHttpServerResponse, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[QHttpServerResponsePrivate]:
+    """
+    Reads Qt's data member 'QHttpServerResponsePrivate *
+    QHttpServerResponse::d_ptr'.
+    """
+    #  reads the data member QHttpServerResponsePrivate *
+    #      QHttpServerResponse::d_ptr
+    address = self.uglySide.call('ritual_get_19QHttpServerResponse5d_ptr')
+    from . import QHttpServerResponsePrivate
+    return QHttpServerResponsePrivate._cuteAt(address)
 
   def data(self) -> QByteArray:
     """
@@ -197,6 +219,23 @@ class QHttpServerResponse(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.SET
+  def _setD_ptr(self, value: QHttpServerResponsePrivate) -> None:
+    """
+    Writes Qt's data member 'QHttpServerResponsePrivate *
+    QHttpServerResponse::d_ptr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QHttpServerResponsePrivate
+    if not isinstance(value, (QHttpServerResponsePrivate, NoneType)):
+      raise TypeException(
+          'd_ptr', value, QHttpServerResponsePrivate, NoneType)
+    #  writes the data member QHttpServerResponsePrivate *
+    #      QHttpServerResponse::d_ptr
+    self.uglySide.call(
+        'ritual_set_19QHttpServerResponse5d_ptr', self._addressOf(value),
+    )
 
   @overload(QHttpHeaders)
   def setHeaders(self, newHeaders: QHttpHeaders) -> None:

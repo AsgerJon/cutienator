@@ -35,3 +35,123 @@ void ritual_ZN25QQuickEllipseShapePrivate13RoundedCornerD1Ev(
     QQuickEllipseShapePrivate::RoundedCorner *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickEllipseShapePrivate::RoundedCorner::RoundedCorner()
+extern "C" Q_DECL_EXPORT
+QQuickEllipseShapePrivate::RoundedCorner *ritual_ZN25QQuickEllipseShapePrivate13RoundedCornerC1Ev() {
+  return new QQuickEllipseShapePrivate::RoundedCorner();
+}
+
+//  QQuickEllipseShapePrivate::RoundedCorner::RoundedCorner(const
+//      QQuickEllipseShapePrivate::RoundedCorner &other)
+extern "C" Q_DECL_EXPORT
+QQuickEllipseShapePrivate::RoundedCorner *ritual_ZN25QQuickEllipseShapePrivate13RoundedCornerC1ERKS0_(
+    const QQuickEllipseShapePrivate::RoundedCorner *other) {
+  return new QQuickEllipseShapePrivate::RoundedCorner(*other);
+}
+
+//  reads the data member QVector2D
+//      QQuickEllipseShapePrivate::RoundedCorner::A
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_get_25QQuickEllipseShapePrivate13RoundedCorner1A(
+    QQuickEllipseShapePrivate::RoundedCorner *self) {
+  return &self->A;
+}
+
+//  writes the data member QVector2D
+//      QQuickEllipseShapePrivate::RoundedCorner::A
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickEllipseShapePrivate13RoundedCorner1A(
+    QQuickEllipseShapePrivate::RoundedCorner *self,
+    const QVector2D *value) {
+  self->A = *value;
+}
+
+//  reads the data member QVector2D
+//      QQuickEllipseShapePrivate::RoundedCorner::B
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_get_25QQuickEllipseShapePrivate13RoundedCorner1B(
+    QQuickEllipseShapePrivate::RoundedCorner *self) {
+  return &self->B;
+}
+
+//  writes the data member QVector2D
+//      QQuickEllipseShapePrivate::RoundedCorner::B
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickEllipseShapePrivate13RoundedCorner1B(
+    QQuickEllipseShapePrivate::RoundedCorner *self,
+    const QVector2D *value) {
+  self->B = *value;
+}
+
+//  reads the data member QVector2D
+//      QQuickEllipseShapePrivate::RoundedCorner::C
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_get_25QQuickEllipseShapePrivate13RoundedCorner1C(
+    QQuickEllipseShapePrivate::RoundedCorner *self) {
+  return &self->C;
+}
+
+//  writes the data member QVector2D
+//      QQuickEllipseShapePrivate::RoundedCorner::C
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickEllipseShapePrivate13RoundedCorner1C(
+    QQuickEllipseShapePrivate::RoundedCorner *self,
+    const QVector2D *value) {
+  self->C = *value;
+}
+
+//  reads the data member qreal
+//      QQuickEllipseShapePrivate::RoundedCorner::alpha
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_25QQuickEllipseShapePrivate13RoundedCorner5alpha(
+    QQuickEllipseShapePrivate::RoundedCorner *self) {
+  return self->alpha;
+}
+
+//  writes the data member qreal
+//      QQuickEllipseShapePrivate::RoundedCorner::alpha
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickEllipseShapePrivate13RoundedCorner5alpha(
+    QQuickEllipseShapePrivate::RoundedCorner *self,
+    qreal value) {
+  self->alpha = value;
+}
+
+//  reads the data member qreal
+//      QQuickEllipseShapePrivate::RoundedCorner::radius
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_25QQuickEllipseShapePrivate13RoundedCorner6radius(
+    QQuickEllipseShapePrivate::RoundedCorner *self) {
+  return self->radius;
+}
+
+//  writes the data member qreal
+//      QQuickEllipseShapePrivate::RoundedCorner::radius
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickEllipseShapePrivate13RoundedCorner6radius(
+    QQuickEllipseShapePrivate::RoundedCorner *self,
+    qreal value) {
+  self->radius = value;
+}
+
+//  reads the data member qreal
+//      QQuickEllipseShapePrivate::RoundedCorner::diff
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_25QQuickEllipseShapePrivate13RoundedCorner4diff(
+    QQuickEllipseShapePrivate::RoundedCorner *self) {
+  return self->diff;
+}
+
+//  writes the data member qreal
+//      QQuickEllipseShapePrivate::RoundedCorner::diff
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickEllipseShapePrivate13RoundedCorner4diff(
+    QQuickEllipseShapePrivate::RoundedCorner *self,
+    qreal value) {
+  self->diff = value;
+}

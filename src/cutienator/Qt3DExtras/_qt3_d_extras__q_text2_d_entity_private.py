@@ -15,9 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import Qt, QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DExtras
 
@@ -44,7 +49,11 @@ class QText2DEntityPrivate(Qt3DCore.QEntityPrivate):
   Every function of Qt's Qt3DExtras::QText2DEntityPrivate that has a ritual
   and that Python can call so far, 3 names in all: 'q_func', 'setScene',
   'computeActualScale'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  Qt3DExtras::QText2DEntityPrivate that Python can read are attributes, 10 in
+  all: 'm_currentGlyphRuns', 'm_glyphCache', 'm_font', 'm_scaledFont',
+  'm_color', 'm_text', 'm_width', 'm_height', 'm_alignment', 'm_renderers';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,9 +105,11 @@ class QText2DEntityPrivate(Qt3DCore.QEntityPrivate):
     What exists
     -----------
 
-    No function of Qt's Qt3DExtras::QText2DEntityPrivate::CacheEntry yet.
-    None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    No function of Qt's Qt3DExtras::QText2DEntityPrivate::CacheEntry yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's Qt3DExtras::QText2DEntityPrivate::CacheEntry that Python can read
+    are attributes, 2 in all: 'glyphCache', 'count'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -147,6 +158,14 @@ class QText2DEntityPrivate(Qt3DCore.QEntityPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's Qt3DExtras::QText2DEntityPrivate::CacheEntry,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    glyphCache = Field()
+    count = Field()
 
     #  Virtual Variables
 
@@ -154,9 +173,74 @@ class QText2DEntityPrivate(Qt3DCore.QEntityPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @glyphCache.GET
+    def _getGlyphCache(
+        self,
+    ) -> Optional[Qt3DExtras.QDistanceFieldGlyphCache]:
+      """
+      Reads Qt's data member 'Qt3DExtras::QDistanceFieldGlyphCache *
+      Qt3DExtras::QText2DEntityPrivate::CacheEntry::glyphCache'.
+      """
+      #  reads the data member QDistanceFieldGlyphCache *
+      #      Qt3DExtras::QText2DEntityPrivate::CacheEntry::glyphCache
+      address = self.uglySide.call(
+          'ritual_get_10Qt3DExtras20QText2DEntityPrivate10CacheEntry10glyph'
+          'Cache',
+      )
+      return Qt3DExtras.QDistanceFieldGlyphCache._cuteAt(address)
+
+    @count.GET
+    def _getCount(self) -> int:
+      """
+      Reads Qt's data member 'int
+      Qt3DExtras::QText2DEntityPrivate::CacheEntry::count'.
+      """
+      #  reads the data member int
+      #      Qt3DExtras::QText2DEntityPrivate::CacheEntry::count
+      return self.uglySide.call(
+          'ritual_get_10Qt3DExtras20QText2DEntityPrivate10CacheEntry5count',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @glyphCache.SET
+    def _setGlyphCache(
+        self,
+        value: Qt3DExtras.QDistanceFieldGlyphCache,
+    ) -> None:
+      """
+      Writes Qt's data member 'Qt3DExtras::QDistanceFieldGlyphCache *
+      Qt3DExtras::QText2DEntityPrivate::CacheEntry::glyphCache'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (Qt3DExtras.QDistanceFieldGlyphCache, NoneType)):
+        raise TypeException(
+            'glyphCache', value, Qt3DExtras.QDistanceFieldGlyphCache, NoneType)
+      #  writes the data member QDistanceFieldGlyphCache *
+      #      Qt3DExtras::QText2DEntityPrivate::CacheEntry::glyphCache
+      self.uglySide.call(
+          'ritual_set_10Qt3DExtras20QText2DEntityPrivate10CacheEntry10glyph'
+          'Cache',
+          self._addressOf(value),
+      )
+
+    @count.SET
+    def _setCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      Qt3DExtras::QText2DEntityPrivate::CacheEntry::count'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('count', value, int)
+      #  writes the data member int
+      #      Qt3DExtras::QText2DEntityPrivate::CacheEntry::count
+      self.uglySide.call(
+          'ritual_set_10Qt3DExtras20QText2DEntityPrivate10CacheEntry5count',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -166,9 +250,65 @@ class QText2DEntityPrivate(Qt3DCore.QEntityPrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> CacheEntry:
+      """
+      Gives a new Qt3DExtras::QText2DEntityPrivate::CacheEntry made by Qt's
+      copy constructor: a C++ Qt3DExtras::QText2DEntityPrivate::CacheEntry of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QText2DEntityPrivate.CacheEntry(self)
+
+    def __deepcopy__(self, memo: dict) -> CacheEntry:
+      """As '__copy__': C++ copies a Qt3DExtras::QText2DEntityPrivate::CacheEntry whole."""
+      return QText2DEntityPrivate.CacheEntry(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DExtras::QText2DEntityPrivate::CacheEntry::CacheEntry()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3dextras-qtext2dentityprivate-cacheentry.html
+      """
+      #  Qt3DExtras::QText2DEntityPrivate::CacheEntry::CacheEntry()
+      self._noteCreation(
+          QText2DEntityPrivate.CacheEntry, lambda: Rituals.call(
+              'ritual_ZN10Qt3DExtras20QText2DEntityPrivate10CacheEntryC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QText2DEntityPrivate.CacheEntry) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DExtras::QText2DEntityPrivate::CacheEntry::CacheEntry(const
+      Qt3DExtras::QText2DEntityPrivate::CacheEntry &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3dextras-qtext2dentityprivate-cacheentry.html
+
+      Parameters
+      ----------
+
+      other : QText2DEntityPrivate.CacheEntry
+        Passed on as a value: Qt reads the C++
+        Qt3DExtras::QText2DEntityPrivate::CacheEntry, which stays Python's
+        own.
+      """
+      #  Qt3DExtras::QText2DEntityPrivate::CacheEntry::CacheEntry(const
+      #      Qt3DExtras::QText2DEntityPrivate::CacheEntry &other)
+      self._noteCreation(
+          QText2DEntityPrivate.CacheEntry, lambda: Rituals.call(
+              'ritual_ZN10Qt3DExtras20QText2DEntityPrivate10CacheEntryC1ERK'
+              'S1_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -212,12 +352,166 @@ class QText2DEntityPrivate(Qt3DCore.QEntityPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DExtras::QText2DEntityPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_currentGlyphRuns = Field()
+  m_glyphCache = Field()
+  m_font = Field()
+  m_scaledFont = Field()
+  m_color = Field()
+  m_text = Field()
+  m_width = Field()
+  m_height = Field()
+  m_alignment = Field()
+  m_renderers = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_currentGlyphRuns.GET
+  def _getM_currentGlyphRuns(self) -> QList[QGlyphRun]:
+    """
+    Reads Qt's data member 'QList<QGlyphRun>
+    Qt3DExtras::QText2DEntityPrivate::m_currentGlyphRuns' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DExtras::QText2DEntityPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QGlyphRun>
+    #      Qt3DExtras::QText2DEntityPrivate::m_currentGlyphRuns
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras20QText2DEntityPrivate18m_currentGlyphRuns',
+    )
+    from ..QtGui import QGlyphRun
+    return QList[QGlyphRun]._cuteInside(address, self)
+
+  @m_glyphCache.GET
+  def _getM_glyphCache(
+      self,
+  ) -> Optional[Qt3DExtras.QDistanceFieldGlyphCache]:
+    """
+    Reads Qt's data member 'Qt3DExtras::QDistanceFieldGlyphCache *
+    Qt3DExtras::QText2DEntityPrivate::m_glyphCache'.
+    """
+    #  reads the data member QDistanceFieldGlyphCache *
+    #      Qt3DExtras::QText2DEntityPrivate::m_glyphCache
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras20QText2DEntityPrivate12m_glyphCache',
+    )
+    return Qt3DExtras.QDistanceFieldGlyphCache._cuteAt(address)
+
+  @m_font.GET
+  def _getM_font(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont Qt3DExtras::QText2DEntityPrivate::m_font'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DExtras::QText2DEntityPrivate. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QFont Qt3DExtras::QText2DEntityPrivate::m_font
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras20QText2DEntityPrivate6m_font',
+    )
+    from ..QtGui import QFont
+    return QFont._cuteInside(address, self)
+
+  @m_scaledFont.GET
+  def _getM_scaledFont(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont
+    Qt3DExtras::QText2DEntityPrivate::m_scaledFont' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DExtras::QText2DEntityPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QFont
+    #      Qt3DExtras::QText2DEntityPrivate::m_scaledFont
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras20QText2DEntityPrivate12m_scaledFont',
+    )
+    from ..QtGui import QFont
+    return QFont._cuteInside(address, self)
+
+  @m_color.GET
+  def _getM_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor Qt3DExtras::QText2DEntityPrivate::m_color'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DExtras::QText2DEntityPrivate. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QColor Qt3DExtras::QText2DEntityPrivate::m_color
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras20QText2DEntityPrivate7m_color',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_text.GET
+  def _getM_text(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    Qt3DExtras::QText2DEntityPrivate::m_text'.
+    """
+    #  reads the data member QString Qt3DExtras::QText2DEntityPrivate::m_text
+    return self.uglySide.call(
+        'ritual_get_10Qt3DExtras20QText2DEntityPrivate6m_text',
+    )
+
+  @m_width.GET
+  def _getM_width(self) -> float:
+    """
+    Reads Qt's data member 'float Qt3DExtras::QText2DEntityPrivate::m_width'.
+    """
+    #  reads the data member float Qt3DExtras::QText2DEntityPrivate::m_width
+    return self.uglySide.call(
+        'ritual_get_10Qt3DExtras20QText2DEntityPrivate7m_width',
+    )
+
+  @m_height.GET
+  def _getM_height(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DExtras::QText2DEntityPrivate::m_height'.
+    """
+    #  reads the data member float Qt3DExtras::QText2DEntityPrivate::m_height
+    return self.uglySide.call(
+        'ritual_get_10Qt3DExtras20QText2DEntityPrivate8m_height',
+    )
+
+  @m_alignment.GET
+  def _getM_alignment(self) -> Qt.Alignment:
+    """
+    Reads Qt's data member 'Qt::Alignment
+    Qt3DExtras::QText2DEntityPrivate::m_alignment'.
+    """
+    #  reads the data member Qt::Alignment
+    #      Qt3DExtras::QText2DEntityPrivate::m_alignment
+    return Qt.Alignment(self.uglySide.call(
+        'ritual_get_10Qt3DExtras20QText2DEntityPrivate11m_alignment',
+    ))
+
+  @m_renderers.GET
+  def _getM_renderers(self) -> QList[Qt3DExtras.DistanceFieldTextRenderer]:
+    """
+    Reads Qt's data member 'QList<Qt3DExtras::DistanceFieldTextRenderer *>
+    Qt3DExtras::QText2DEntityPrivate::m_renderers' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DExtras::QText2DEntityPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<DistanceFieldTextRenderer *>
+    #      Qt3DExtras::QText2DEntityPrivate::m_renderers
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras20QText2DEntityPrivate11m_renderers',
+    )
+    return QList[Qt3DExtras.DistanceFieldTextRenderer]._cuteInside(address, self)
 
   def computeActualScale(self) -> float:
     """
@@ -235,6 +529,176 @@ class QText2DEntityPrivate(Qt3DCore.QEntityPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_currentGlyphRuns.SET
+  def _setM_currentGlyphRuns(self, value: QList[QGlyphRun]) -> None:
+    """
+    Writes Qt's data member 'QList<QGlyphRun>
+    Qt3DExtras::QText2DEntityPrivate::m_currentGlyphRuns'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QGlyphRun
+    if isinstance(value, (list, tuple)):
+      value = QList[QGlyphRun](value)
+    if not isinstance(value, QList[QGlyphRun]):
+      raise TypeException('m_currentGlyphRuns', value, QList[QGlyphRun])
+    #  writes the data member QList<QGlyphRun>
+    #      Qt3DExtras::QText2DEntityPrivate::m_currentGlyphRuns
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras20QText2DEntityPrivate18m_currentGlyphRuns',
+        self._valueOf(value),
+    )
+
+  @m_glyphCache.SET
+  def _setM_glyphCache(
+      self,
+      value: Qt3DExtras.QDistanceFieldGlyphCache,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DExtras::QDistanceFieldGlyphCache *
+    Qt3DExtras::QText2DEntityPrivate::m_glyphCache'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DExtras.QDistanceFieldGlyphCache, NoneType)):
+      raise TypeException(
+          'm_glyphCache', value, Qt3DExtras.QDistanceFieldGlyphCache, NoneType)
+    #  writes the data member QDistanceFieldGlyphCache *
+    #      Qt3DExtras::QText2DEntityPrivate::m_glyphCache
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras20QText2DEntityPrivate12m_glyphCache',
+        self._addressOf(value),
+    )
+
+  @m_font.SET
+  def _setM_font(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont Qt3DExtras::QText2DEntityPrivate::m_font'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('m_font', value, QFont)
+    #  writes the data member QFont Qt3DExtras::QText2DEntityPrivate::m_font
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras20QText2DEntityPrivate6m_font',
+        self._valueOf(value),
+    )
+
+  @m_scaledFont.SET
+  def _setM_scaledFont(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont
+    Qt3DExtras::QText2DEntityPrivate::m_scaledFont'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('m_scaledFont', value, QFont)
+    #  writes the data member QFont
+    #      Qt3DExtras::QText2DEntityPrivate::m_scaledFont
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras20QText2DEntityPrivate12m_scaledFont',
+        self._valueOf(value),
+    )
+
+  @m_color.SET
+  def _setM_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    Qt3DExtras::QText2DEntityPrivate::m_color'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_color', value, QColor)
+    #  writes the data member QColor
+    #      Qt3DExtras::QText2DEntityPrivate::m_color
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras20QText2DEntityPrivate7m_color',
+        self._valueOf(value),
+    )
+
+  @m_text.SET
+  def _setM_text(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    Qt3DExtras::QText2DEntityPrivate::m_text'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_text', value, str)
+    #  writes the data member QString
+    #      Qt3DExtras::QText2DEntityPrivate::m_text
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras20QText2DEntityPrivate6m_text', value,
+    )
+
+  @m_width.SET
+  def _setM_width(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DExtras::QText2DEntityPrivate::m_width'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_width', value, int, float)
+    #  writes the data member float Qt3DExtras::QText2DEntityPrivate::m_width
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras20QText2DEntityPrivate7m_width', value,
+    )
+
+  @m_height.SET
+  def _setM_height(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DExtras::QText2DEntityPrivate::m_height'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_height', value, int, float)
+    #  writes the data member float
+    #      Qt3DExtras::QText2DEntityPrivate::m_height
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras20QText2DEntityPrivate8m_height', value,
+    )
+
+  @m_alignment.SET
+  def _setM_alignment(self, value: Qt.Alignment) -> None:
+    """
+    Writes Qt's data member 'Qt::Alignment
+    Qt3DExtras::QText2DEntityPrivate::m_alignment'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Alignment):
+      raise TypeException('m_alignment', value, Qt.Alignment)
+    #  writes the data member Qt::Alignment
+    #      Qt3DExtras::QText2DEntityPrivate::m_alignment
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras20QText2DEntityPrivate11m_alignment',
+        value.value,
+    )
+
+  @m_renderers.SET
+  def _setM_renderers(
+      self,
+      value: QList[Qt3DExtras.DistanceFieldTextRenderer],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DExtras::DistanceFieldTextRenderer *>
+    Qt3DExtras::QText2DEntityPrivate::m_renderers'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DExtras.DistanceFieldTextRenderer](value)
+    if not isinstance(value, QList[Qt3DExtras.DistanceFieldTextRenderer]):
+      raise TypeException(
+          'm_renderers', value, QList[Qt3DExtras.DistanceFieldTextRenderer])
+    #  writes the data member QList<DistanceFieldTextRenderer *>
+    #      Qt3DExtras::QText2DEntityPrivate::m_renderers
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras20QText2DEntityPrivate11m_renderers',
+        self._valueOf(value),
+    )
 
   @overload(WAIT['Qt3DCore.QScene'])
   @overload(NoneType)

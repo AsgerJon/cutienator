@@ -207,3 +207,117 @@ void ritual_ZN13Qt3DAnimation9Animation19FunctionRangeFinderD1Ev(
     Qt3DAnimation::Animation::FunctionRangeFinder *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DAnimation::Animation::FunctionRangeFinder::FunctionRangeFinder(const
+//      Qt3DAnimation::Animation::FunctionRangeFinder &other)
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::FunctionRangeFinder *ritual_ZN13Qt3DAnimation9Animation19FunctionRangeFinderC1ERKS1_(
+    const Qt3DAnimation::Animation::FunctionRangeFinder *other) {
+  return new Qt3DAnimation::Animation::FunctionRangeFinder(*other);
+}
+
+//  reads the data member QList<float> *
+//      Qt3DAnimation::Animation::FunctionRangeFinder::m_x
+extern "C" Q_DECL_EXPORT
+QList<float> *ritual_get_13Qt3DAnimation9Animation19FunctionRangeFinder3m_x(
+    Qt3DAnimation::Animation::FunctionRangeFinder *self) {
+  return self->m_x;
+}
+
+//  writes the data member QList<float> *
+//      Qt3DAnimation::Animation::FunctionRangeFinder::m_x
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation19FunctionRangeFinder3m_x(
+    Qt3DAnimation::Animation::FunctionRangeFinder *self,
+    QList<float> *value) {
+  self->m_x = value;
+}
+
+//  reads the data member qsizetype
+//      Qt3DAnimation::Animation::FunctionRangeFinder::m_previousLowerBound
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_13Qt3DAnimation9Animation19FunctionRangeFinder20m_previousLowerBound(
+    Qt3DAnimation::Animation::FunctionRangeFinder *self) {
+  return self->m_previousLowerBound;
+}
+
+//  writes the data member qsizetype
+//      Qt3DAnimation::Animation::FunctionRangeFinder::m_previousLowerBound
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation19FunctionRangeFinder20m_previousLowerBound(
+    Qt3DAnimation::Animation::FunctionRangeFinder *self,
+    qsizetype value) {
+  self->m_previousLowerBound = value;
+}
+
+//  reads the data member bool
+//      Qt3DAnimation::Animation::FunctionRangeFinder::m_correlated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13Qt3DAnimation9Animation19FunctionRangeFinder12m_correlated(
+    Qt3DAnimation::Animation::FunctionRangeFinder *self) {
+  return self->m_correlated;
+}
+
+//  writes the data member bool
+//      Qt3DAnimation::Animation::FunctionRangeFinder::m_correlated
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation19FunctionRangeFinder12m_correlated(
+    Qt3DAnimation::Animation::FunctionRangeFinder *self,
+    bool value) {
+  self->m_correlated = value;
+}
+
+//  reads the data member int
+//      Qt3DAnimation::Animation::FunctionRangeFinder::m_rangeSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_13Qt3DAnimation9Animation19FunctionRangeFinder11m_rangeSize(
+    Qt3DAnimation::Animation::FunctionRangeFinder *self) {
+  return self->m_rangeSize;
+}
+
+//  writes the data member int
+//      Qt3DAnimation::Animation::FunctionRangeFinder::m_rangeSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation19FunctionRangeFinder11m_rangeSize(
+    Qt3DAnimation::Animation::FunctionRangeFinder *self,
+    int value) {
+  self->m_rangeSize = value;
+}
+
+//  reads the data member int
+//      Qt3DAnimation::Animation::FunctionRangeFinder::m_correlationThreshold
+extern "C" Q_DECL_EXPORT
+int ritual_get_13Qt3DAnimation9Animation19FunctionRangeFinder22m_correlationThreshold(
+    Qt3DAnimation::Animation::FunctionRangeFinder *self) {
+  return self->m_correlationThreshold;
+}
+
+//  writes the data member int
+//      Qt3DAnimation::Animation::FunctionRangeFinder::m_correlationThreshold
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation19FunctionRangeFinder22m_correlationThreshold(
+    Qt3DAnimation::Animation::FunctionRangeFinder *self,
+    int value) {
+  self->m_correlationThreshold = value;
+}
+
+//  reads the data member bool
+//      Qt3DAnimation::Animation::FunctionRangeFinder::m_ascending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13Qt3DAnimation9Animation19FunctionRangeFinder11m_ascending(
+    Qt3DAnimation::Animation::FunctionRangeFinder *self) {
+  return self->m_ascending;
+}
+
+//  writes the data member bool
+//      Qt3DAnimation::Animation::FunctionRangeFinder::m_ascending
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation19FunctionRangeFinder11m_ascending(
+    Qt3DAnimation::Animation::FunctionRangeFinder *self,
+    bool value) {
+  self->m_ascending = value;
+}

@@ -13,3 +13,24 @@ QCollatorSortKeyPrivate *ritual_ZN23QCollatorSortKeyPrivateC1EO10QByteArray(
     CollatorKeyType *list) {
   return new QCollatorSortKeyPrivate(std::move(*list));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+
+//  reads the data member CollatorKeyType QCollatorSortKeyPrivate::m_key
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_23QCollatorSortKeyPrivate5m_key(
+    QCollatorSortKeyPrivate *self) {
+  return &self->m_key;
+}
+
+//  writes the data member CollatorKeyType QCollatorSortKeyPrivate::m_key
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QCollatorSortKeyPrivate5m_key(
+    QCollatorSortKeyPrivate *self,
+    const QByteArray *value) {
+  self->m_key = *value;
+}

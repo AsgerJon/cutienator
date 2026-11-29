@@ -439,3 +439,28 @@ quint64 *ritual_ZN3QV411StaticValue11rawValueRefEv(
     QV4::StaticValue *self) {
   return &(self->rawValueRef());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::StaticValue::StaticValue(const QV4::StaticValue &other)
+extern "C" Q_DECL_EXPORT
+QV4::StaticValue *ritual_ZN3QV411StaticValueC1ERKS0_(
+    const QV4::StaticValue *other) {
+  return new QV4::StaticValue(*other);
+}
+
+//  reads the data member quint64 QV4::StaticValue::_val
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_3QV411StaticValue4_val(QV4::StaticValue *self) {
+  return self->_val;
+}
+
+//  writes the data member quint64 QV4::StaticValue::_val
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV411StaticValue4_val(
+    QV4::StaticValue *self,
+    quint64 value) {
+  self->_val = value;
+}

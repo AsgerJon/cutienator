@@ -36,6 +36,7 @@
     ],
     "ritual_own_ZN19QSGShaderEffectNode6acceptEP16QSGNodeVisitorEx": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN19QSGShaderEffectNodeC1Ev": ["address"]
   }
 }

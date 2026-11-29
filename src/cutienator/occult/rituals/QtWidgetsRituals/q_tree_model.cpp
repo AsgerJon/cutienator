@@ -2572,3 +2572,86 @@ void ritual_drop_QTreeModel__QList_QTreeWidgetItem_iterator(
 
 #endif  // QT_CONFIG(treewidget)
 #endif  // QT_CONFIG(treewidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(treewidget)
+#if QT_CONFIG(treewidget)
+#include <QtWidgets/qtreewidgetitemiterator.h>
+
+//  reads the data member QTreeWidgetItem * QTreeModel::rootItem
+extern "C" Q_DECL_EXPORT
+QTreeWidgetItem *ritual_get_10QTreeModel8rootItem(QTreeModel *self) {
+  return self->rootItem;
+}
+
+//  writes the data member QTreeWidgetItem * QTreeModel::rootItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QTreeModel8rootItem(
+    QTreeModel *self,
+    QTreeWidgetItem *value) {
+  self->rootItem = value;
+}
+
+//  reads the data member QTreeWidgetItem * QTreeModel::headerItem
+extern "C" Q_DECL_EXPORT
+QTreeWidgetItem *ritual_get_10QTreeModel10headerItem(QTreeModel *self) {
+  return self->headerItem;
+}
+
+//  writes the data member QTreeWidgetItem * QTreeModel::headerItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QTreeModel10headerItem(
+    QTreeModel *self,
+    QTreeWidgetItem *value) {
+  self->headerItem = value;
+}
+
+//  reads the data member QModelIndexList QTreeModel::cachedIndexes
+extern "C" Q_DECL_EXPORT
+QList<QModelIndex> *ritual_get_10QTreeModel13cachedIndexes(
+    QTreeModel *self) {
+  return &self->cachedIndexes;
+}
+
+//  writes the data member QModelIndexList QTreeModel::cachedIndexes
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QTreeModel13cachedIndexes(
+    QTreeModel *self,
+    const QList<QModelIndex> *value) {
+  self->cachedIndexes = *value;
+}
+
+//  reads the data member QList<QTreeWidgetItemIterator *>
+//      QTreeModel::iterators
+extern "C" Q_DECL_EXPORT
+QList<QTreeWidgetItemIterator *> *ritual_get_10QTreeModel9iterators(
+    QTreeModel *self) {
+  return &self->iterators;
+}
+
+//  writes the data member QList<QTreeWidgetItemIterator *>
+//      QTreeModel::iterators
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QTreeModel9iterators(
+    QTreeModel *self,
+    const QList<QTreeWidgetItemIterator *> *value) {
+  self->iterators = *value;
+}
+
+//  reads the data member bool QTreeModel::skipPendingSort
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10QTreeModel15skipPendingSort(QTreeModel *self) {
+  return self->skipPendingSort;
+}
+
+//  writes the data member bool QTreeModel::skipPendingSort
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QTreeModel15skipPendingSort(QTreeModel *self, bool value) {
+  self->skipPendingSort = value;
+}
+
+#endif  // QT_CONFIG(treewidget)
+#endif  // QT_CONFIG(treewidget)

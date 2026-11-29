@@ -158,3 +158,96 @@ void ritual_ZN34QQuickShapeRadialGradientRhiShader18updateSampledImageERN17QSGMa
       newMaterial,
       oldMaterial);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick/QtQuick>
+#include <QtQuick/6.12.0/QtQuick/private/qsgtransform_p.h>
+#include <QtGui/qvectornd.h>
+
+//  reads the data member QSGTransform
+//      QQuickShapeRadialGradientRhiShader::m_fillTransform
+extern "C" Q_DECL_EXPORT
+QSGTransform *ritual_get_34QQuickShapeRadialGradientRhiShader15m_fillTransform(
+    QQuickShapeRadialGradientRhiShader *self) {
+  return &self->m_fillTransform;
+}
+
+//  writes the data member QSGTransform
+//      QQuickShapeRadialGradientRhiShader::m_fillTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuickShapeRadialGradientRhiShader15m_fillTransform(
+    QQuickShapeRadialGradientRhiShader *self,
+    const QSGTransform *value) {
+  self->m_fillTransform = *value;
+}
+
+//  reads the data member QVector2D
+//      QQuickShapeRadialGradientRhiShader::m_focalPoint
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_get_34QQuickShapeRadialGradientRhiShader12m_focalPoint(
+    QQuickShapeRadialGradientRhiShader *self) {
+  return &self->m_focalPoint;
+}
+
+//  writes the data member QVector2D
+//      QQuickShapeRadialGradientRhiShader::m_focalPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuickShapeRadialGradientRhiShader12m_focalPoint(
+    QQuickShapeRadialGradientRhiShader *self,
+    const QVector2D *value) {
+  self->m_focalPoint = *value;
+}
+
+//  reads the data member QVector2D
+//      QQuickShapeRadialGradientRhiShader::m_focalToCenter
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_get_34QQuickShapeRadialGradientRhiShader15m_focalToCenter(
+    QQuickShapeRadialGradientRhiShader *self) {
+  return &self->m_focalToCenter;
+}
+
+//  writes the data member QVector2D
+//      QQuickShapeRadialGradientRhiShader::m_focalToCenter
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuickShapeRadialGradientRhiShader15m_focalToCenter(
+    QQuickShapeRadialGradientRhiShader *self,
+    const QVector2D *value) {
+  self->m_focalToCenter = *value;
+}
+
+//  reads the data member float
+//      QQuickShapeRadialGradientRhiShader::m_centerRadius
+extern "C" Q_DECL_EXPORT
+float ritual_get_34QQuickShapeRadialGradientRhiShader14m_centerRadius(
+    QQuickShapeRadialGradientRhiShader *self) {
+  return self->m_centerRadius;
+}
+
+//  writes the data member float
+//      QQuickShapeRadialGradientRhiShader::m_centerRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuickShapeRadialGradientRhiShader14m_centerRadius(
+    QQuickShapeRadialGradientRhiShader *self,
+    float value) {
+  self->m_centerRadius = value;
+}
+
+//  reads the data member float
+//      QQuickShapeRadialGradientRhiShader::m_focalRadius
+extern "C" Q_DECL_EXPORT
+float ritual_get_34QQuickShapeRadialGradientRhiShader13m_focalRadius(
+    QQuickShapeRadialGradientRhiShader *self) {
+  return self->m_focalRadius;
+}
+
+//  writes the data member float
+//      QQuickShapeRadialGradientRhiShader::m_focalRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuickShapeRadialGradientRhiShader13m_focalRadius(
+    QQuickShapeRadialGradientRhiShader *self,
+    float value) {
+  self->m_focalRadius = value;
+}

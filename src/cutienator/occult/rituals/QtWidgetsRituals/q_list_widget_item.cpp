@@ -519,3 +519,68 @@ void ritual_list_drop_QListWidgetItem_ptr(QList<QListWidgetItem *> *self) {
 
 #endif  // QT_CONFIG(listwidget)
 #endif  // QT_CONFIG(listwidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(listwidget)
+#if QT_CONFIG(listwidget)
+
+//  reads the data member int QListWidgetItem::rtti
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QListWidgetItem4rtti(QListWidgetItem *self) {
+  return self->rtti;
+}
+
+//  writes the data member int QListWidgetItem::rtti
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QListWidgetItem4rtti(QListWidgetItem *self, int value) {
+  self->rtti = value;
+}
+
+//  reads the data member QListWidget * QListWidgetItem::view
+extern "C" Q_DECL_EXPORT
+QListWidget *ritual_get_15QListWidgetItem4view(QListWidgetItem *self) {
+  return self->view;
+}
+
+//  writes the data member QListWidget * QListWidgetItem::view
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QListWidgetItem4view(
+    QListWidgetItem *self,
+    QListWidget *value) {
+  self->view = value;
+}
+
+//  reads the data member QListWidgetItemPrivate * QListWidgetItem::d
+extern "C" Q_DECL_EXPORT
+QListWidgetItemPrivate *ritual_get_15QListWidgetItem1d(
+    QListWidgetItem *self) {
+  return self->d;
+}
+
+//  writes the data member QListWidgetItemPrivate * QListWidgetItem::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QListWidgetItem1d(
+    QListWidgetItem *self,
+    QListWidgetItemPrivate *value) {
+  self->d = value;
+}
+
+//  reads the data member Qt::ItemFlags QListWidgetItem::itemFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QListWidgetItem9itemFlags(QListWidgetItem *self) {
+  return static_cast<int>(self->itemFlags.toInt());
+}
+
+//  writes the data member Qt::ItemFlags QListWidgetItem::itemFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QListWidgetItem9itemFlags(
+    QListWidgetItem *self,
+    int value) {
+  self->itemFlags = QFlags<Qt::ItemFlag>::fromInt(value);
+}
+
+#endif  // QT_CONFIG(listwidget)
+#endif  // QT_CONFIG(listwidget)

@@ -15,6 +15,12 @@
     "ritual_ZN31QQuickVerticalHeaderViewPrivateD1Ev": ["nothing", "address"],
     "ritual_take_QQuickVerticalHeaderViewPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_31QQuickVerticalHeaderViewPrivate13m_movableRows": [
+      "bool", "address"
+    ],
+    "ritual_set_31QQuickVerticalHeaderViewPrivate13m_movableRows": [
+      "nothing", "address", "bool"
     ]
   }
 }

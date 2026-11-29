@@ -443,3 +443,236 @@ void ritual_ZN33QGraphicsSceneBspTreeIndexPrivate9sortItemsEP5QListIP13QGraphics
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+#include <QtWidgets/6.12.0/QtWidgets/private/qgraphicsscene_bsp_p.h>
+#include <QtCore/qrect.h>
+#include <QtWidgets/qgraphicsitem.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QGraphicsSceneBspTree
+//      QGraphicsSceneBspTreeIndexPrivate::bsp
+extern "C" Q_DECL_EXPORT
+QGraphicsSceneBspTree *ritual_get_33QGraphicsSceneBspTreeIndexPrivate3bsp(
+    QGraphicsSceneBspTreeIndexPrivate *self) {
+  return &self->bsp;
+}
+
+//  writes the data member QGraphicsSceneBspTree
+//      QGraphicsSceneBspTreeIndexPrivate::bsp
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QGraphicsSceneBspTreeIndexPrivate3bsp(
+    QGraphicsSceneBspTreeIndexPrivate *self,
+    const QGraphicsSceneBspTree *value) {
+  self->bsp = *value;
+}
+
+//  reads the data member QRectF QGraphicsSceneBspTreeIndexPrivate::sceneRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_33QGraphicsSceneBspTreeIndexPrivate9sceneRect(
+    QGraphicsSceneBspTreeIndexPrivate *self) {
+  return &self->sceneRect;
+}
+
+//  writes the data member QRectF
+//      QGraphicsSceneBspTreeIndexPrivate::sceneRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QGraphicsSceneBspTreeIndexPrivate9sceneRect(
+    QGraphicsSceneBspTreeIndexPrivate *self,
+    const QRectF *value) {
+  self->sceneRect = *value;
+}
+
+//  reads the data member int QGraphicsSceneBspTreeIndexPrivate::bspTreeDepth
+extern "C" Q_DECL_EXPORT
+int ritual_get_33QGraphicsSceneBspTreeIndexPrivate12bspTreeDepth(
+    QGraphicsSceneBspTreeIndexPrivate *self) {
+  return self->bspTreeDepth;
+}
+
+//  writes the data member int
+//      QGraphicsSceneBspTreeIndexPrivate::bspTreeDepth
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QGraphicsSceneBspTreeIndexPrivate12bspTreeDepth(
+    QGraphicsSceneBspTreeIndexPrivate *self,
+    int value) {
+  self->bspTreeDepth = value;
+}
+
+//  reads the data member bool
+//      QGraphicsSceneBspTreeIndexPrivate::restartIndexTimer
+extern "C" Q_DECL_EXPORT
+bool ritual_get_33QGraphicsSceneBspTreeIndexPrivate17restartIndexTimer(
+    QGraphicsSceneBspTreeIndexPrivate *self) {
+  return self->restartIndexTimer;
+}
+
+//  writes the data member bool
+//      QGraphicsSceneBspTreeIndexPrivate::restartIndexTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QGraphicsSceneBspTreeIndexPrivate17restartIndexTimer(
+    QGraphicsSceneBspTreeIndexPrivate *self,
+    bool value) {
+  self->restartIndexTimer = value;
+}
+
+//  reads the data member bool
+//      QGraphicsSceneBspTreeIndexPrivate::regenerateIndex
+extern "C" Q_DECL_EXPORT
+bool ritual_get_33QGraphicsSceneBspTreeIndexPrivate15regenerateIndex(
+    QGraphicsSceneBspTreeIndexPrivate *self) {
+  return self->regenerateIndex;
+}
+
+//  writes the data member bool
+//      QGraphicsSceneBspTreeIndexPrivate::regenerateIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QGraphicsSceneBspTreeIndexPrivate15regenerateIndex(
+    QGraphicsSceneBspTreeIndexPrivate *self,
+    bool value) {
+  self->regenerateIndex = value;
+}
+
+//  reads the data member int
+//      QGraphicsSceneBspTreeIndexPrivate::lastItemCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_33QGraphicsSceneBspTreeIndexPrivate13lastItemCount(
+    QGraphicsSceneBspTreeIndexPrivate *self) {
+  return self->lastItemCount;
+}
+
+//  writes the data member int
+//      QGraphicsSceneBspTreeIndexPrivate::lastItemCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QGraphicsSceneBspTreeIndexPrivate13lastItemCount(
+    QGraphicsSceneBspTreeIndexPrivate *self,
+    int value) {
+  self->lastItemCount = value;
+}
+
+//  reads the data member QList<QGraphicsItem *>
+//      QGraphicsSceneBspTreeIndexPrivate::indexedItems
+extern "C" Q_DECL_EXPORT
+QList<QGraphicsItem *> *ritual_get_33QGraphicsSceneBspTreeIndexPrivate12indexedItems(
+    QGraphicsSceneBspTreeIndexPrivate *self) {
+  return &self->indexedItems;
+}
+
+//  writes the data member QList<QGraphicsItem *>
+//      QGraphicsSceneBspTreeIndexPrivate::indexedItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QGraphicsSceneBspTreeIndexPrivate12indexedItems(
+    QGraphicsSceneBspTreeIndexPrivate *self,
+    const QList<QGraphicsItem *> *value) {
+  self->indexedItems = *value;
+}
+
+//  reads the data member QList<QGraphicsItem *>
+//      QGraphicsSceneBspTreeIndexPrivate::unindexedItems
+extern "C" Q_DECL_EXPORT
+QList<QGraphicsItem *> *ritual_get_33QGraphicsSceneBspTreeIndexPrivate14unindexedItems(
+    QGraphicsSceneBspTreeIndexPrivate *self) {
+  return &self->unindexedItems;
+}
+
+//  writes the data member QList<QGraphicsItem *>
+//      QGraphicsSceneBspTreeIndexPrivate::unindexedItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QGraphicsSceneBspTreeIndexPrivate14unindexedItems(
+    QGraphicsSceneBspTreeIndexPrivate *self,
+    const QList<QGraphicsItem *> *value) {
+  self->unindexedItems = *value;
+}
+
+//  reads the data member QList<QGraphicsItem *>
+//      QGraphicsSceneBspTreeIndexPrivate::untransformableItems
+extern "C" Q_DECL_EXPORT
+QList<QGraphicsItem *> *ritual_get_33QGraphicsSceneBspTreeIndexPrivate20untransformableItems(
+    QGraphicsSceneBspTreeIndexPrivate *self) {
+  return &self->untransformableItems;
+}
+
+//  writes the data member QList<QGraphicsItem *>
+//      QGraphicsSceneBspTreeIndexPrivate::untransformableItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QGraphicsSceneBspTreeIndexPrivate20untransformableItems(
+    QGraphicsSceneBspTreeIndexPrivate *self,
+    const QList<QGraphicsItem *> *value) {
+  self->untransformableItems = *value;
+}
+
+//  reads the data member QList<int>
+//      QGraphicsSceneBspTreeIndexPrivate::freeItemIndexes
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_33QGraphicsSceneBspTreeIndexPrivate15freeItemIndexes(
+    QGraphicsSceneBspTreeIndexPrivate *self) {
+  return &self->freeItemIndexes;
+}
+
+//  writes the data member QList<int>
+//      QGraphicsSceneBspTreeIndexPrivate::freeItemIndexes
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QGraphicsSceneBspTreeIndexPrivate15freeItemIndexes(
+    QGraphicsSceneBspTreeIndexPrivate *self,
+    const QList<int> *value) {
+  self->freeItemIndexes = *value;
+}
+
+//  reads the data member bool
+//      QGraphicsSceneBspTreeIndexPrivate::purgePending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_33QGraphicsSceneBspTreeIndexPrivate12purgePending(
+    QGraphicsSceneBspTreeIndexPrivate *self) {
+  return self->purgePending;
+}
+
+//  writes the data member bool
+//      QGraphicsSceneBspTreeIndexPrivate::purgePending
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QGraphicsSceneBspTreeIndexPrivate12purgePending(
+    QGraphicsSceneBspTreeIndexPrivate *self,
+    bool value) {
+  self->purgePending = value;
+}
+
+//  reads the data member bool
+//      QGraphicsSceneBspTreeIndexPrivate::sortCacheEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_33QGraphicsSceneBspTreeIndexPrivate16sortCacheEnabled(
+    QGraphicsSceneBspTreeIndexPrivate *self) {
+  return self->sortCacheEnabled;
+}
+
+//  writes the data member bool
+//      QGraphicsSceneBspTreeIndexPrivate::sortCacheEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QGraphicsSceneBspTreeIndexPrivate16sortCacheEnabled(
+    QGraphicsSceneBspTreeIndexPrivate *self,
+    bool value) {
+  self->sortCacheEnabled = value;
+}
+
+//  reads the data member bool
+//      QGraphicsSceneBspTreeIndexPrivate::updatingSortCache
+extern "C" Q_DECL_EXPORT
+bool ritual_get_33QGraphicsSceneBspTreeIndexPrivate17updatingSortCache(
+    QGraphicsSceneBspTreeIndexPrivate *self) {
+  return self->updatingSortCache;
+}
+
+//  writes the data member bool
+//      QGraphicsSceneBspTreeIndexPrivate::updatingSortCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QGraphicsSceneBspTreeIndexPrivate17updatingSortCache(
+    QGraphicsSceneBspTreeIndexPrivate *self,
+    bool value) {
+  self->updatingSortCache = value;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

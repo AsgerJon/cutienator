@@ -8,6 +8,7 @@
     "ritual_ZN13QSSGSceneDesc5LightC1EN21QSSGRenderGraphObject4TypeE": [
       "address", "unsigned int"
     ],
-    "ritual_ZN13QSSGSceneDesc5LightD1Ev": ["nothing", "address"]
+    "ritual_ZN13QSSGSceneDesc5LightD1Ev": ["nothing", "address"],
+    "ritual_ZN13QSSGSceneDesc5LightC1ERKS0_": ["address", "address"]
   }
 }

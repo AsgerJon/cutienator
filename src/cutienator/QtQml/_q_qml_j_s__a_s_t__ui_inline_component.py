@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,7 +42,9 @@ class UiInlineComponent(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::UiInlineComponent that has a ritual and
   that Python can call so far, 2 names in all: 'lastSourceLocation',
   'firstSourceLocation'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQmlJS::AST::UiInlineComponent that
+  Python can read are attributes, 4 in all: 'name', 'component',
+  'componentToken', 'identifierToken'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,12 +91,77 @@ class UiInlineComponent(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::UiInlineComponent, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  name = Field()
+  component = Field()
+  componentToken = Field()
+  identifierToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QStringView
+    QQmlJS::AST::UiInlineComponent::name'.
+    """
+    #  reads the data member QStringView QQmlJS::AST::UiInlineComponent::name
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS3AST17UiInlineComponent4name',
+    )
+
+  @component.GET
+  def _getComponent(self) -> Optional[QQmlJS.AST.UiObjectDefinition]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::UiObjectDefinition *
+    QQmlJS::AST::UiInlineComponent::component'.
+    """
+    #  reads the data member UiObjectDefinition *
+    #      QQmlJS::AST::UiInlineComponent::component
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST17UiInlineComponent9component',
+    )
+    return QQmlJS.AST.UiObjectDefinition._cuteAt(address)
+
+  @componentToken.GET
+  def _getComponentToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiInlineComponent::componentToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::UiInlineComponent. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiInlineComponent::componentToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST17UiInlineComponent14componentToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @identifierToken.GET
+  def _getIdentifierToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiInlineComponent::identifierToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::UiInlineComponent. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiInlineComponent::identifierToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST17UiInlineComponent15identifierToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def lastSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -148,6 +217,70 @@ class UiInlineComponent(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QStringView
+    QQmlJS::AST::UiInlineComponent::name'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QStringView
+    #      QQmlJS::AST::UiInlineComponent::name
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST17UiInlineComponent4name', value,
+    )
+
+  @component.SET
+  def _setComponent(self, value: QQmlJS.AST.UiObjectDefinition) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::UiObjectDefinition *
+    QQmlJS::AST::UiInlineComponent::component'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.UiObjectDefinition, NoneType)):
+      raise TypeException(
+          'component', value, QQmlJS.AST.UiObjectDefinition, NoneType)
+    #  writes the data member UiObjectDefinition *
+    #      QQmlJS::AST::UiInlineComponent::component
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST17UiInlineComponent9component',
+        self._addressOf(value),
+    )
+
+  @componentToken.SET
+  def _setComponentToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiInlineComponent::componentToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('componentToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiInlineComponent::componentToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST17UiInlineComponent14componentToken',
+        self._valueOf(value),
+    )
+
+  @identifierToken.SET
+  def _setIdentifierToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiInlineComponent::identifierToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('identifierToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiInlineComponent::identifierToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST17UiInlineComponent15identifierToken',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

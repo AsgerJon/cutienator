@@ -37,3 +37,142 @@ void ritual_ZN26QHttp2ConfigurationPrivateD1Ev(
 }
 
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http)
+
+//  QHttp2ConfigurationPrivate::QHttp2ConfigurationPrivate()
+extern "C" Q_DECL_EXPORT
+QHttp2ConfigurationPrivate *ritual_ZN26QHttp2ConfigurationPrivateC1Ev() {
+  return new QHttp2ConfigurationPrivate();
+}
+
+//  QHttp2ConfigurationPrivate::QHttp2ConfigurationPrivate(const
+//      QHttp2ConfigurationPrivate &other)
+extern "C" Q_DECL_EXPORT
+QHttp2ConfigurationPrivate *ritual_ZN26QHttp2ConfigurationPrivateC1ERKS_(
+    const QHttp2ConfigurationPrivate *other) {
+  return new QHttp2ConfigurationPrivate(*other);
+}
+
+//  reads the data member unsigned int
+//      QHttp2ConfigurationPrivate::sessionWindowSize
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_26QHttp2ConfigurationPrivate17sessionWindowSize(
+    QHttp2ConfigurationPrivate *self) {
+  return self->sessionWindowSize;
+}
+
+//  writes the data member unsigned int
+//      QHttp2ConfigurationPrivate::sessionWindowSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QHttp2ConfigurationPrivate17sessionWindowSize(
+    QHttp2ConfigurationPrivate *self,
+    unsigned int value) {
+  self->sessionWindowSize = value;
+}
+
+//  reads the data member unsigned int
+//      QHttp2ConfigurationPrivate::streamWindowSize
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_26QHttp2ConfigurationPrivate16streamWindowSize(
+    QHttp2ConfigurationPrivate *self) {
+  return self->streamWindowSize;
+}
+
+//  writes the data member unsigned int
+//      QHttp2ConfigurationPrivate::streamWindowSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QHttp2ConfigurationPrivate16streamWindowSize(
+    QHttp2ConfigurationPrivate *self,
+    unsigned int value) {
+  self->streamWindowSize = value;
+}
+
+//  reads the data member unsigned int
+//      QHttp2ConfigurationPrivate::maxFrameSize
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_26QHttp2ConfigurationPrivate12maxFrameSize(
+    QHttp2ConfigurationPrivate *self) {
+  return self->maxFrameSize;
+}
+
+//  writes the data member unsigned int
+//      QHttp2ConfigurationPrivate::maxFrameSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QHttp2ConfigurationPrivate12maxFrameSize(
+    QHttp2ConfigurationPrivate *self,
+    unsigned int value) {
+  self->maxFrameSize = value;
+}
+
+//  reads the data member unsigned int
+//      QHttp2ConfigurationPrivate::maxConcurrentStreams
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_26QHttp2ConfigurationPrivate20maxConcurrentStreams(
+    QHttp2ConfigurationPrivate *self) {
+  return self->maxConcurrentStreams;
+}
+
+//  writes the data member unsigned int
+//      QHttp2ConfigurationPrivate::maxConcurrentStreams
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QHttp2ConfigurationPrivate20maxConcurrentStreams(
+    QHttp2ConfigurationPrivate *self,
+    unsigned int value) {
+  self->maxConcurrentStreams = value;
+}
+
+//  reads the data member quint32
+//      QHttp2ConfigurationPrivate::maxHeaderListSize
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_26QHttp2ConfigurationPrivate17maxHeaderListSize(
+    QHttp2ConfigurationPrivate *self) {
+  return self->maxHeaderListSize;
+}
+
+//  writes the data member quint32
+//      QHttp2ConfigurationPrivate::maxHeaderListSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QHttp2ConfigurationPrivate17maxHeaderListSize(
+    QHttp2ConfigurationPrivate *self,
+    quint32 value) {
+  self->maxHeaderListSize = value;
+}
+
+//  reads the data member bool QHttp2ConfigurationPrivate::pushEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QHttp2ConfigurationPrivate11pushEnabled(
+    QHttp2ConfigurationPrivate *self) {
+  return self->pushEnabled;
+}
+
+//  writes the data member bool QHttp2ConfigurationPrivate::pushEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QHttp2ConfigurationPrivate11pushEnabled(
+    QHttp2ConfigurationPrivate *self,
+    bool value) {
+  self->pushEnabled = value;
+}
+
+//  reads the data member bool
+//      QHttp2ConfigurationPrivate::huffmanCompressionEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QHttp2ConfigurationPrivate25huffmanCompressionEnabled(
+    QHttp2ConfigurationPrivate *self) {
+  return self->huffmanCompressionEnabled;
+}
+
+//  writes the data member bool
+//      QHttp2ConfigurationPrivate::huffmanCompressionEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QHttp2ConfigurationPrivate25huffmanCompressionEnabled(
+    QHttp2ConfigurationPrivate *self,
+    bool value) {
+  self->huffmanCompressionEnabled = value;
+}
+
+#endif  // QT_CONFIG(http)

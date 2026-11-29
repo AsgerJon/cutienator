@@ -11,6 +11,9 @@
     ],
     "ritual_ZN21QScxmlCompilerPrivate13DefaultLoaderD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN21QScxmlCompilerPrivate13DefaultLoaderC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

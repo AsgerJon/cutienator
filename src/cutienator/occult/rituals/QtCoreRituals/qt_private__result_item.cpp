@@ -55,3 +55,49 @@ void ritual_ZN9QtPrivate10ResultItemD1Ev(QtPrivate::ResultItem *self) {
 
 #endif  // QT_CONFIG(future)
 #endif  // QT_CONFIG(future)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(future)
+#if QT_CONFIG(future)
+
+//  QtPrivate::ResultItem::ResultItem(const QtPrivate::ResultItem &other)
+extern "C" Q_DECL_EXPORT
+QtPrivate::ResultItem *ritual_ZN9QtPrivate10ResultItemC1ERKS0_(
+    const QtPrivate::ResultItem *other) {
+  return new QtPrivate::ResultItem(*other);
+}
+
+//  reads the data member int QtPrivate::ResultItem::m_count
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QtPrivate10ResultItem7m_count(QtPrivate::ResultItem *self) {
+  return self->m_count;
+}
+
+//  writes the data member int QtPrivate::ResultItem::m_count
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtPrivate10ResultItem7m_count(
+    QtPrivate::ResultItem *self,
+    int value) {
+  self->m_count = value;
+}
+
+//  reads the data member const void * QtPrivate::ResultItem::result
+extern "C" Q_DECL_EXPORT
+const void *ritual_get_9QtPrivate10ResultItem6result(
+    QtPrivate::ResultItem *self) {
+  return self->result;
+}
+
+//  writes the data member const void * QtPrivate::ResultItem::result
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtPrivate10ResultItem6result(
+    QtPrivate::ResultItem *self,
+    const void *value) {
+  self->result = value;
+}
+
+#endif  // QT_CONFIG(future)
+#endif  // QT_CONFIG(future)

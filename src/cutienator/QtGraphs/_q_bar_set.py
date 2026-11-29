@@ -16,7 +16,7 @@ from ..occult import Rituals
 from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QVariant
   from ..QtGui import QColor
@@ -45,18 +45,19 @@ class QBarSet(QObject):
   -----------
 
   Every function of Qt's QBarSet that has a ritual and that Python can call
-  so far, 48 names in all: 'metaObject', 'tr', 'd_func', 'setLabel', 'label',
+  so far, 53 names in all: 'metaObject', 'tr', 'd_func', 'setLabel', 'label',
   'append', 'insert', 'remove', 'replace', 'at', 'count', 'sum', 'clear',
   '__getitem__', '__lshift__', 'color', 'setColor', 'borderColor',
   'setBorderColor', 'labelColor', 'setLabelColor', 'selectedColor',
   'setSelectedColor', 'values', 'setValues', 'borderWidth', 'setBorderWidth',
   'isBarSelected', 'selectBar', 'deselectBar', 'setBarSelected',
-  'selectAllBars', 'deselectAllBars', 'update', 'labelChanged',
+  'selectAllBars', 'deselectAllBars', 'selectBars', 'deselectBars',
+  'toggleSelection', 'selectedBars', 'update', 'labelChanged',
   'colorChanged', 'borderColorChanged', 'labelColorChanged', 'valuesChanged',
   'selectedColorChanged', 'countChanged', 'borderWidthChanged',
   'valuesAdded', 'valuesRemoved', 'valueChanged', 'updatedBars',
-  'valueAdded', 'valueRemoved'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'valueAdded', 'valueRemoved', 'selectedBarsChanged'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,18 +70,6 @@ class QBarSet(QObject):
     what 'QBarSetPrivate *QBarSet::d_func()' takes.
   - Qt's 'QBarSet::~QBarSet()': the destructor: Python never removes a C++
     QBarSet.
-  - Qt's 'void QBarSet::append(const QList<qreal> &values)': names
-    'QList<qreal>', which has no cute class yet.
-  - Qt's 'void QBarSet::selectBars(const QList<qsizetype> &indexes)': names
-    'QList<qsizetype>', which has no cute class yet.
-  - Qt's 'void QBarSet::deselectBars(const QList<qsizetype> &indexes)': names
-    'QList<qsizetype>', which has no cute class yet.
-  - Qt's 'void QBarSet::toggleSelection(const QList<qsizetype> &indexes)':
-    names 'QList<qsizetype>', which has no cute class yet.
-  - Qt's 'QList<qsizetype> QBarSet::selectedBars() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'void QBarSet::selectedBarsChanged(const QList<qsizetype>
-    &indexes)': names 'QList<qsizetype>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -100,10 +89,6 @@ class QBarSet(QObject):
   - Qt tells when it has removed the C++ QBarSet. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QBarSet that has no cute function yet, 'deselectBars',
-    'selectBars', 'selectedBars', 'selectedBarsChanged', 'toggleSelection',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -355,6 +340,22 @@ class QBarSet(QObject):
     """
     #  bool QBarSet::isBarSelected(qsizetype index) const
     return self.uglySide.call('ritual_ZNK7QBarSet13isBarSelectedEx', index)
+
+  def selectedBars(self) -> QList['qsizetype']:
+    """
+    Calls Qt's 'QList<qsizetype> QBarSet::selectedBars() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbarset.html#selectedBars
+
+    Returns
+    -------
+
+    QList['qsizetype']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<qsizetype> QBarSet::selectedBars() const
+    address = self.uglySide.call('ritual_ZNK7QBarSet12selectedBarsEv')
+    return QList['qsizetype']._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -674,6 +675,26 @@ class QBarSet(QObject):
     #  void QBarSet::append(qreal value)
     self.uglySide.call('ritual_ZN7QBarSet6appendEd', value)
 
+  @overload(QList[float])
+  def append(self, values: QList[float]) -> None:
+    """
+    Calls Qt's 'void QBarSet::append(const QList<qreal> &values)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbarset.html#append
+
+    Parameters
+    ----------
+
+    values : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QBarSet::append(const QList<qreal> &values)
+    self.uglySide.call(
+        'ritual_ZN7QBarSet6appendERK5QListIdE', self._valueOf(values),
+    )
+
   @overload(int, float)
   def insert(self, index: int, value: float) -> None:
     """
@@ -790,6 +811,69 @@ class QBarSet(QObject):
     """
     #  void QBarSet::deselectAllBars()
     self.uglySide.call('ritual_ZN7QBarSet15deselectAllBarsEv')
+
+  @overload(QList['qsizetype'])
+  def selectBars(self, indexes: QList['qsizetype']) -> None:
+    """
+    Calls Qt's 'void QBarSet::selectBars(const QList<qsizetype> &indexes)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbarset.html#selectBars
+
+    Parameters
+    ----------
+
+    indexes : QList['qsizetype']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QBarSet::selectBars(const QList<qsizetype> &indexes)
+    self.uglySide.call(
+        'ritual_ZN7QBarSet10selectBarsERK5QListIxE', self._valueOf(indexes),
+    )
+
+  @overload(QList['qsizetype'])
+  def deselectBars(self, indexes: QList['qsizetype']) -> None:
+    """
+    Calls Qt's 'void QBarSet::deselectBars(const QList<qsizetype> &indexes)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbarset.html#deselectBars
+
+    Parameters
+    ----------
+
+    indexes : QList['qsizetype']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QBarSet::deselectBars(const QList<qsizetype> &indexes)
+    self.uglySide.call(
+        'ritual_ZN7QBarSet12deselectBarsERK5QListIxE',
+        self._valueOf(indexes),
+    )
+
+  @overload(QList['qsizetype'])
+  def toggleSelection(self, indexes: QList['qsizetype']) -> None:
+    """
+    Calls Qt's 'void QBarSet::toggleSelection(const QList<qsizetype>
+    &indexes)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbarset.html#toggleSelection
+
+    Parameters
+    ----------
+
+    indexes : QList['qsizetype']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QBarSet::toggleSelection(const QList<qsizetype> &indexes)
+    self.uglySide.call(
+        'ritual_ZN7QBarSet15toggleSelectionERK5QListIxE',
+        self._valueOf(indexes),
+    )
 
   def update(self) -> None:
     """
@@ -1024,60 +1108,27 @@ class QBarSet(QObject):
     #  void QBarSet::valueRemoved(qsizetype index, qsizetype count)
     self.uglySide.call('ritual_ZN7QBarSet12valueRemovedExx', index, count)
 
-  @staticmethod
-  def deselectBars(*__, **_) -> Never:
+  @overload(QList['qsizetype'])
+  def selectedBarsChanged(self, indexes: QList['qsizetype']) -> None:
     """
-    Qt's 'void QBarSet::deselectBars(const QList<qsizetype> &indexes)': names
-    'QList<qsizetype>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QBarSet.deselectBars' has no cute function yet. Qt's 'void "
-        "QBarSet::deselectBars(const QList<qsizetype> &indexes)': names "
-        "'QList<qsizetype>', which has no cute class yet.")
+    Calls Qt's 'void QBarSet::selectedBarsChanged(const QList<qsizetype>
+    &indexes)'.
 
-  @staticmethod
-  def selectBars(*__, **_) -> Never:
-    """
-    Qt's 'void QBarSet::selectBars(const QList<qsizetype> &indexes)': names
-    'QList<qsizetype>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QBarSet.selectBars' has no cute function yet. Qt's 'void "
-        "QBarSet::selectBars(const QList<qsizetype> &indexes)': names "
-        "'QList<qsizetype>', which has no cute class yet.")
+    Qt's own words: https://doc.qt.io/qt-6/qbarset.html#selectedBarsChanged
 
-  @staticmethod
-  def selectedBars(*__, **_) -> Never:
-    """
-    Qt's 'QList<qsizetype> QBarSet::selectedBars() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QBarSet.selectedBars' has no cute function yet. Qt's "
-        "'QList<qsizetype> QBarSet::selectedBars() const': gives a type "
-        "Python has no way to take yet.")
+    Parameters
+    ----------
 
-  @staticmethod
-  def selectedBarsChanged(*__, **_) -> Never:
+    indexes : QList['qsizetype']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
     """
-    Qt's 'void QBarSet::selectedBarsChanged(const QList<qsizetype>
-    &indexes)': names 'QList<qsizetype>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QBarSet.selectedBarsChanged' has no cute function yet. Qt's 'void "
-        "QBarSet::selectedBarsChanged(const QList<qsizetype> &indexes)': "
-        "names 'QList<qsizetype>', which has no cute class yet.")
-
-  @staticmethod
-  def toggleSelection(*__, **_) -> Never:
-    """
-    Qt's 'void QBarSet::toggleSelection(const QList<qsizetype> &indexes)':
-    names 'QList<qsizetype>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QBarSet.toggleSelection' has no cute function yet. Qt's 'void "
-        "QBarSet::toggleSelection(const QList<qsizetype> &indexes)': names "
-        "'QList<qsizetype>', which has no cute class yet.")
+    #  void QBarSet::selectedBarsChanged(const QList<qsizetype> &indexes)
+    self.uglySide.call(
+        'ritual_ZN7QBarSet19selectedBarsChangedERK5QListIxE',
+        self._valueOf(indexes),
+    )
 
 
 #  Qt's 'QList<QBarSet *>': the list of QBarSet, which 'QList[QBarSet]'

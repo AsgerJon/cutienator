@@ -5,6 +5,15 @@
   ],
   "sigils": {
     "ritual_ZN10QQuickItem19UpdatePaintNodeDataC1Ev": ["address"],
-    "ritual_ZN10QQuickItem19UpdatePaintNodeDataD1Ev": ["nothing", "address"]
+    "ritual_ZN10QQuickItem19UpdatePaintNodeDataD1Ev": ["nothing", "address"],
+    "ritual_ZN10QQuickItem19UpdatePaintNodeDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_10QQuickItem19UpdatePaintNodeData13transformNode": [
+      "address", "address"
+    ],
+    "ritual_set_10QQuickItem19UpdatePaintNodeData13transformNode": [
+      "nothing", "address", "address"
+    ]
   }
 }

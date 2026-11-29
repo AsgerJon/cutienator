@@ -11,10 +11,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList, QObject
+from ..QtCore import Qt, QList, QMap, QObject
 from ..QtGui import QPaintDevice, QPalette
 from . import QSizePolicy
 
@@ -165,7 +167,8 @@ class QWidget(QObject, QPaintDevice):
   'updateMicroFocus', 'create', 'destroy', 'focusNextPrevChild',
   'focusNextChild', 'focusPreviousChild', 'setBackingStore',
   'testAttribute_helper', 'takeLayout'. It can be made from Python, in 2
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QWidget that Python can read
+  are attributes, 1 in all: 'data'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -681,12 +684,28 @@ class QWidget(QObject, QPaintDevice):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWidget, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  data = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @data.GET
+  def _getData(self) -> Optional[QWidgetData]:
+    """
+    Reads Qt's data member 'QWidgetData * QWidget::data'.
+    """
+    #  reads the data member QWidgetData * QWidget::data
+    address = self.uglySide.call('ritual_get_7QWidget4data')
+    from . import QWidgetData
+    return QWidgetData._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -2816,6 +2835,18 @@ class QWidget(QObject, QPaintDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @data.SET
+  def _setData(self, value: QWidgetData) -> None:
+    """
+    Writes Qt's data member 'QWidgetData * QWidget::data'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QWidgetData
+    if not isinstance(value, (QWidgetData, NoneType)):
+      raise TypeException('data', value, QWidgetData, NoneType)
+    #  writes the data member QWidgetData * QWidget::data
+    self.uglySide.call('ritual_set_7QWidget4data', self._addressOf(value))
 
   @overload(QStyle)
   @overload(NoneType)
@@ -6489,4 +6520,20 @@ QWidgetList = QList.createKind(
     size='ritual_list_size_QWidget_ptr',
     at='ritual_list_at_QWidget_ptr',
     drop='ritual_list_drop_QWidget_ptr',
+)
+
+
+#  Qt's 'QMap<int, QWidget *>': the QMap from a number to QWidget, which
+#  'QMap[int, QWidget]' gives. It is completed here, in the file of the class
+#  of its values.
+QMap.createKind(
+    int, QWidget, 'address',
+    make='ritual_map_make_QMap_int_QWidget_ptr',
+    put='ritual_map_put_QMap_int_QWidget_ptr',
+    size='ritual_map_size_QMap_int_QWidget_ptr',
+    key='ritual_map_key_QMap_int_QWidget_ptr',
+    value='ritual_map_value_QMap_int_QWidget_ptr',
+    has='ritual_map_has_QMap_int_QWidget_ptr',
+    get='ritual_map_get_QMap_int_QWidget_ptr',
+    drop='ritual_map_drop_QMap_int_QWidget_ptr',
 )

@@ -186,3 +186,189 @@ void ritual_own_ZN19QGles2CommandBuffer7destroyEv(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+
+//  reads the data member int QGles2CommandBuffer::currentPassResTrackerIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QGles2CommandBuffer26currentPassResTrackerIndex(
+    QGles2CommandBuffer *self) {
+  return self->currentPassResTrackerIndex;
+}
+
+//  writes the data member int
+//      QGles2CommandBuffer::currentPassResTrackerIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGles2CommandBuffer26currentPassResTrackerIndex(
+    QGles2CommandBuffer *self,
+    int value) {
+  self->currentPassResTrackerIndex = value;
+}
+
+//  reads the data member PassType QGles2CommandBuffer::recordingPass
+extern "C" Q_DECL_EXPORT
+QGles2CommandBuffer::PassType ritual_get_19QGles2CommandBuffer13recordingPass(
+    QGles2CommandBuffer *self) {
+  return self->recordingPass;
+}
+
+//  writes the data member PassType QGles2CommandBuffer::recordingPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGles2CommandBuffer13recordingPass(
+    QGles2CommandBuffer *self,
+    QGles2CommandBuffer::PassType value) {
+  self->recordingPass = value;
+}
+
+//  reads the data member bool QGles2CommandBuffer::passNeedsResourceTracking
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QGles2CommandBuffer25passNeedsResourceTracking(
+    QGles2CommandBuffer *self) {
+  return self->passNeedsResourceTracking;
+}
+
+//  writes the data member bool
+//      QGles2CommandBuffer::passNeedsResourceTracking
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGles2CommandBuffer25passNeedsResourceTracking(
+    QGles2CommandBuffer *self,
+    bool value) {
+  self->passNeedsResourceTracking = value;
+}
+
+//  reads the data member double QGles2CommandBuffer::lastGpuTime
+extern "C" Q_DECL_EXPORT
+double ritual_get_19QGles2CommandBuffer11lastGpuTime(
+    QGles2CommandBuffer *self) {
+  return self->lastGpuTime;
+}
+
+//  writes the data member double QGles2CommandBuffer::lastGpuTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGles2CommandBuffer11lastGpuTime(
+    QGles2CommandBuffer *self,
+    double value) {
+  self->lastGpuTime = value;
+}
+
+//  reads the data member QRhiRenderTarget *
+//      QGles2CommandBuffer::currentTarget
+extern "C" Q_DECL_EXPORT
+QRhiRenderTarget *ritual_get_19QGles2CommandBuffer13currentTarget(
+    QGles2CommandBuffer *self) {
+  return self->currentTarget;
+}
+
+//  writes the data member QRhiRenderTarget *
+//      QGles2CommandBuffer::currentTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGles2CommandBuffer13currentTarget(
+    QGles2CommandBuffer *self,
+    QRhiRenderTarget *value) {
+  self->currentTarget = value;
+}
+
+//  reads the data member QRhiGraphicsPipeline *
+//      QGles2CommandBuffer::currentGraphicsPipeline
+extern "C" Q_DECL_EXPORT
+QRhiGraphicsPipeline *ritual_get_19QGles2CommandBuffer23currentGraphicsPipeline(
+    QGles2CommandBuffer *self) {
+  return self->currentGraphicsPipeline;
+}
+
+//  writes the data member QRhiGraphicsPipeline *
+//      QGles2CommandBuffer::currentGraphicsPipeline
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGles2CommandBuffer23currentGraphicsPipeline(
+    QGles2CommandBuffer *self,
+    QRhiGraphicsPipeline *value) {
+  self->currentGraphicsPipeline = value;
+}
+
+//  reads the data member QRhiComputePipeline *
+//      QGles2CommandBuffer::currentComputePipeline
+extern "C" Q_DECL_EXPORT
+QRhiComputePipeline *ritual_get_19QGles2CommandBuffer22currentComputePipeline(
+    QGles2CommandBuffer *self) {
+  return self->currentComputePipeline;
+}
+
+//  writes the data member QRhiComputePipeline *
+//      QGles2CommandBuffer::currentComputePipeline
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGles2CommandBuffer22currentComputePipeline(
+    QGles2CommandBuffer *self,
+    QRhiComputePipeline *value) {
+  self->currentComputePipeline = value;
+}
+
+//  reads the data member uint QGles2CommandBuffer::currentPipelineGeneration
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QGles2CommandBuffer25currentPipelineGeneration(
+    QGles2CommandBuffer *self) {
+  return self->currentPipelineGeneration;
+}
+
+//  writes the data member uint
+//      QGles2CommandBuffer::currentPipelineGeneration
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGles2CommandBuffer25currentPipelineGeneration(
+    QGles2CommandBuffer *self,
+    uint value) {
+  self->currentPipelineGeneration = value;
+}
+
+//  reads the data member QRhiShaderResourceBindings *
+//      QGles2CommandBuffer::currentGraphicsSrb
+extern "C" Q_DECL_EXPORT
+QRhiShaderResourceBindings *ritual_get_19QGles2CommandBuffer18currentGraphicsSrb(
+    QGles2CommandBuffer *self) {
+  return self->currentGraphicsSrb;
+}
+
+//  writes the data member QRhiShaderResourceBindings *
+//      QGles2CommandBuffer::currentGraphicsSrb
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGles2CommandBuffer18currentGraphicsSrb(
+    QGles2CommandBuffer *self,
+    QRhiShaderResourceBindings *value) {
+  self->currentGraphicsSrb = value;
+}
+
+//  reads the data member QRhiShaderResourceBindings *
+//      QGles2CommandBuffer::currentComputeSrb
+extern "C" Q_DECL_EXPORT
+QRhiShaderResourceBindings *ritual_get_19QGles2CommandBuffer17currentComputeSrb(
+    QGles2CommandBuffer *self) {
+  return self->currentComputeSrb;
+}
+
+//  writes the data member QRhiShaderResourceBindings *
+//      QGles2CommandBuffer::currentComputeSrb
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGles2CommandBuffer17currentComputeSrb(
+    QGles2CommandBuffer *self,
+    QRhiShaderResourceBindings *value) {
+  self->currentComputeSrb = value;
+}
+
+//  reads the data member uint QGles2CommandBuffer::currentSrbGeneration
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QGles2CommandBuffer20currentSrbGeneration(
+    QGles2CommandBuffer *self) {
+  return self->currentSrbGeneration;
+}
+
+//  writes the data member uint QGles2CommandBuffer::currentSrbGeneration
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGles2CommandBuffer20currentSrbGeneration(
+    QGles2CommandBuffer *self,
+    uint value) {
+  self->currentSrbGeneration = value;
+}
+
+#endif  // QT_CONFIG(opengl)

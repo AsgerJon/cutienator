@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QWidgetPrivate
@@ -38,7 +40,9 @@ class QColumnViewGripPrivate(QWidgetPrivate):
 
   Every function of Qt's QColumnViewGripPrivate that has a ritual and that
   Python can call so far, 1 name in all: 'q_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QColumnViewGripPrivate that Python can read are attributes, 1 in all:
+  'originalXLocation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,6 +88,12 @@ class QColumnViewGripPrivate(QWidgetPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QColumnViewGripPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  originalXLocation = Field()
 
   #  Virtual Variables
 
@@ -91,9 +101,32 @@ class QColumnViewGripPrivate(QWidgetPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @originalXLocation.GET
+  def _getOriginalXLocation(self) -> int:
+    """
+    Reads Qt's data member 'int QColumnViewGripPrivate::originalXLocation'.
+    """
+    #  reads the data member int QColumnViewGripPrivate::originalXLocation
+    return self.uglySide.call(
+        'ritual_get_22QColumnViewGripPrivate17originalXLocation',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @originalXLocation.SET
+  def _setOriginalXLocation(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QColumnViewGripPrivate::originalXLocation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('originalXLocation', value, int)
+    #  writes the data member int QColumnViewGripPrivate::originalXLocation
+    self.uglySide.call(
+        'ritual_set_22QColumnViewGripPrivate17originalXLocation', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

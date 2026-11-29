@@ -22,6 +22,10 @@
     ],
     "ritual_own_ZNK25QSvgAnimatedPropertyColor11interpolateEjd": [
       "nothing", "address", "unsigned int", "double"
+    ],
+    "ritual_get_25QSvgAnimatedPropertyColor8m_colors": ["address", "address"],
+    "ritual_set_25QSvgAnimatedPropertyColor8m_colors": [
+      "nothing", "address", "address"
     ]
   }
 }

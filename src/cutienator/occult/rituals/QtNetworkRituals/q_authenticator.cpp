@@ -133,3 +133,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN14QAuthenticator5clearEv(QAuthenticator *self) {
   self->clear();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QAuthenticatorPrivate * QAuthenticator::d
+extern "C" Q_DECL_EXPORT
+QAuthenticatorPrivate *ritual_get_14QAuthenticator1d(QAuthenticator *self) {
+  return self->d;
+}
+
+//  writes the data member QAuthenticatorPrivate * QAuthenticator::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QAuthenticator1d(
+    QAuthenticator *self,
+    QAuthenticatorPrivate *value) {
+  self->d = value;
+}

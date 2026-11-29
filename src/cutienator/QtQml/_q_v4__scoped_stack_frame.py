@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -41,7 +44,9 @@ class ScopedStackFrame(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QV4::ScopedStackFrame yet. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'. The data members of Qt's QV4::ScopedStackFrame
+  that Python can read are attributes, 2 in all: 'engine', 'frame'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,6 +90,13 @@ class ScopedStackFrame(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::ScopedStackFrame, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  engine = Field()
+  frame = Field()
 
   #  Virtual Variables
 
@@ -92,9 +104,60 @@ class ScopedStackFrame(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @engine.GET
+  def _getEngine(self) -> Optional[QV4.ExecutionEngine]:
+    """
+    Reads Qt's data member 'QV4::ExecutionEngine *
+    QV4::ScopedStackFrame::engine'.
+    """
+    #  reads the data member ExecutionEngine * QV4::ScopedStackFrame::engine
+    address = self.uglySide.call('ritual_get_3QV416ScopedStackFrame6engine')
+    return QV4.ExecutionEngine._cuteAt(address)
+
+  @frame.GET
+  def _getFrame(self) -> QV4.MetaTypesStackFrame:
+    """
+    Reads Qt's data member 'QV4::MetaTypesStackFrame
+    QV4::ScopedStackFrame::frame' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::ScopedStackFrame. It keeps this object alive while it is held.
+    """
+    #  reads the data member MetaTypesStackFrame QV4::ScopedStackFrame::frame
+    address = self.uglySide.call('ritual_get_3QV416ScopedStackFrame5frame')
+    return QV4.MetaTypesStackFrame._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @engine.SET
+  def _setEngine(self, value: QV4.ExecutionEngine) -> None:
+    """
+    Writes Qt's data member 'QV4::ExecutionEngine *
+    QV4::ScopedStackFrame::engine'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.ExecutionEngine, NoneType)):
+      raise TypeException('engine', value, QV4.ExecutionEngine, NoneType)
+    #  writes the data member ExecutionEngine * QV4::ScopedStackFrame::engine
+    self.uglySide.call(
+        'ritual_set_3QV416ScopedStackFrame6engine', self._addressOf(value),
+    )
+
+  @frame.SET
+  def _setFrame(self, value: QV4.MetaTypesStackFrame) -> None:
+    """
+    Writes Qt's data member 'QV4::MetaTypesStackFrame
+    QV4::ScopedStackFrame::frame'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.MetaTypesStackFrame):
+      raise TypeException('frame', value, QV4.MetaTypesStackFrame)
+    #  writes the data member MetaTypesStackFrame
+    #      QV4::ScopedStackFrame::frame
+    self.uglySide.call(
+        'ritual_set_3QV416ScopedStackFrame5frame', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -103,6 +166,18 @@ class ScopedStackFrame(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> ScopedStackFrame:
+    """
+    Gives a new QV4::ScopedStackFrame made by Qt's copy constructor: a C++
+    QV4::ScopedStackFrame of its own, which Python owns, holding what this
+    one holds.
+    """
+    return ScopedStackFrame(self)
+
+  def __deepcopy__(self, memo: dict) -> ScopedStackFrame:
+    """As '__copy__': C++ copies a QV4::ScopedStackFrame whole."""
+    return ScopedStackFrame(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -140,6 +215,29 @@ class ScopedStackFrame(CuteMixin, metaclass=MetaCute):
         'ritual_ZN3QV416ScopedStackFrameC1ERKNS_5ScopeEPNS_16ExecutionConte'
         'xtE',
         self._addressOf(scope), self._addressOf(context),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ScopedStackFrame) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::ScopedStackFrame::ScopedStackFrame(const QV4::ScopedStackFrame
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-scopedstackframe.html#ScopedStackFrame
+
+    Parameters
+    ----------
+
+    other : ScopedStackFrame
+      Passed on as a value: Qt reads the C++ QV4::ScopedStackFrame, which
+      stays Python's own.
+    """
+    #  QV4::ScopedStackFrame::ScopedStackFrame(const QV4::ScopedStackFrame
+    #      &other)
+    self._noteCreation(ScopedStackFrame, lambda: Rituals.call(
+        'ritual_ZN3QV416ScopedStackFrameC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

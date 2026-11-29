@@ -15,6 +15,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QPhysicsCommand
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -36,7 +39,9 @@ class QPhysicsCommandSetMassAndInertiaMatrix(QPhysicsCommand):
 
   No function of Qt's QPhysicsCommandSetMassAndInertiaMatrix yet. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QPhysicsCommandSetMassAndInertiaMatrix
+  that Python can read are attributes, 1 in all: 'mass'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,6 +92,13 @@ class QPhysicsCommandSetMassAndInertiaMatrix(QPhysicsCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPhysicsCommandSetMassAndInertiaMatrix, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  mass = Field()
 
   #  Virtual Variables
 
@@ -94,9 +106,36 @@ class QPhysicsCommandSetMassAndInertiaMatrix(QPhysicsCommand):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @mass.GET
+  def _getMass(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QPhysicsCommandSetMassAndInertiaMatrix::mass'.
+    """
+    #  reads the data member float
+    #      QPhysicsCommandSetMassAndInertiaMatrix::mass
+    return self.uglySide.call(
+        'ritual_get_38QPhysicsCommandSetMassAndInertiaMatrix4mass',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mass.SET
+  def _setMass(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QPhysicsCommandSetMassAndInertiaMatrix::mass'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('mass', value, int, float)
+    #  writes the data member float
+    #      QPhysicsCommandSetMassAndInertiaMatrix::mass
+    self.uglySide.call(
+        'ritual_set_38QPhysicsCommandSetMassAndInertiaMatrix4mass', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

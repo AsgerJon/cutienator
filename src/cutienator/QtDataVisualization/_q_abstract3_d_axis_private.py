@@ -15,14 +15,20 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
-from ..QtCore import QObject
+from ..QtCore import QObject, QStringList
 from . import QAbstract3DAxis
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QAbstract3DAxisPrivate(QObject):
@@ -41,7 +47,11 @@ class QAbstract3DAxisPrivate(QObject):
   'isDefaultAxis', 'setDefaultAxis', 'setRange', 'setMin', 'setMax',
   'updateLabels', 'allowZero', 'allowNegatives', 'allowMinMaxSame'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QAbstract3DAxisPrivate that Python
+  can read are attributes, 12 in all: 'q_ptr', 'm_title', 'm_labels',
+  'm_orientation', 'm_type', 'm_isDefaultAxis', 'm_min', 'm_max',
+  'm_autoAdjust', 'm_labelAutoRotation', 'm_titleVisible', 'm_titleFixed';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -152,12 +162,152 @@ class QAbstract3DAxisPrivate(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstract3DAxisPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
+  m_title = Field()
+  m_labels = Field()
+  m_orientation = Field()
+  m_type = Field()
+  m_isDefaultAxis = Field()
+  m_min = Field()
+  m_max = Field()
+  m_autoAdjust = Field()
+  m_labelAutoRotation = Field()
+  m_titleVisible = Field()
+  m_titleFixed = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QAbstract3DAxis]:
+    """
+    Reads Qt's data member 'QAbstract3DAxis * QAbstract3DAxisPrivate::q_ptr'.
+    """
+    #  reads the data member QAbstract3DAxis * QAbstract3DAxisPrivate::q_ptr
+    address = self.uglySide.call('ritual_get_22QAbstract3DAxisPrivate5q_ptr')
+    return QAbstract3DAxis._cuteAt(address)
+
+  @m_title.GET
+  def _getM_title(self) -> str:
+    """
+    Reads Qt's data member 'QString QAbstract3DAxisPrivate::m_title'.
+    """
+    #  reads the data member QString QAbstract3DAxisPrivate::m_title
+    return self.uglySide.call('ritual_get_22QAbstract3DAxisPrivate7m_title')
+
+  @m_labels.GET
+  def _getM_labels(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QAbstract3DAxisPrivate::m_labels' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QAbstract3DAxisPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QStringList QAbstract3DAxisPrivate::m_labels
+    address = self.uglySide.call(
+        'ritual_get_22QAbstract3DAxisPrivate8m_labels',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_orientation.GET
+  def _getM_orientation(self) -> QAbstract3DAxis.AxisOrientation:
+    """
+    Reads Qt's data member 'QAbstract3DAxis::AxisOrientation
+    QAbstract3DAxisPrivate::m_orientation'.
+    """
+    #  reads the data member QAbstract3DAxis::AxisOrientation
+    #      QAbstract3DAxisPrivate::m_orientation
+    return QAbstract3DAxis.AxisOrientation(self.uglySide.call(
+        'ritual_get_22QAbstract3DAxisPrivate13m_orientation',
+    ))
+
+  @m_type.GET
+  def _getM_type(self) -> QAbstract3DAxis.AxisType:
+    """
+    Reads Qt's data member 'QAbstract3DAxis::AxisType
+    QAbstract3DAxisPrivate::m_type'.
+    """
+    #  reads the data member QAbstract3DAxis::AxisType
+    #      QAbstract3DAxisPrivate::m_type
+    return QAbstract3DAxis.AxisType(self.uglySide.call(
+        'ritual_get_22QAbstract3DAxisPrivate6m_type',
+    ))
+
+  @m_isDefaultAxis.GET
+  def _getM_isDefaultAxis(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstract3DAxisPrivate::m_isDefaultAxis'.
+    """
+    #  reads the data member bool QAbstract3DAxisPrivate::m_isDefaultAxis
+    return self.uglySide.call(
+        'ritual_get_22QAbstract3DAxisPrivate15m_isDefaultAxis',
+    )
+
+  @m_min.GET
+  def _getM_min(self) -> float:
+    """
+    Reads Qt's data member 'float QAbstract3DAxisPrivate::m_min'.
+    """
+    #  reads the data member float QAbstract3DAxisPrivate::m_min
+    return self.uglySide.call('ritual_get_22QAbstract3DAxisPrivate5m_min')
+
+  @m_max.GET
+  def _getM_max(self) -> float:
+    """
+    Reads Qt's data member 'float QAbstract3DAxisPrivate::m_max'.
+    """
+    #  reads the data member float QAbstract3DAxisPrivate::m_max
+    return self.uglySide.call('ritual_get_22QAbstract3DAxisPrivate5m_max')
+
+  @m_autoAdjust.GET
+  def _getM_autoAdjust(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstract3DAxisPrivate::m_autoAdjust'.
+    """
+    #  reads the data member bool QAbstract3DAxisPrivate::m_autoAdjust
+    return self.uglySide.call(
+        'ritual_get_22QAbstract3DAxisPrivate12m_autoAdjust',
+    )
+
+  @m_labelAutoRotation.GET
+  def _getM_labelAutoRotation(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QAbstract3DAxisPrivate::m_labelAutoRotation'.
+    """
+    #  reads the data member float
+    #      QAbstract3DAxisPrivate::m_labelAutoRotation
+    return self.uglySide.call(
+        'ritual_get_22QAbstract3DAxisPrivate19m_labelAutoRotation',
+    )
+
+  @m_titleVisible.GET
+  def _getM_titleVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstract3DAxisPrivate::m_titleVisible'.
+    """
+    #  reads the data member bool QAbstract3DAxisPrivate::m_titleVisible
+    return self.uglySide.call(
+        'ritual_get_22QAbstract3DAxisPrivate14m_titleVisible',
+    )
+
+  @m_titleFixed.GET
+  def _getM_titleFixed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstract3DAxisPrivate::m_titleFixed'.
+    """
+    #  reads the data member bool QAbstract3DAxisPrivate::m_titleFixed
+    return self.uglySide.call(
+        'ritual_get_22QAbstract3DAxisPrivate12m_titleFixed',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -184,6 +334,169 @@ class QAbstract3DAxisPrivate(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QAbstract3DAxis) -> None:
+    """
+    Writes Qt's data member 'QAbstract3DAxis *
+    QAbstract3DAxisPrivate::q_ptr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QAbstract3DAxis, NoneType)):
+      raise TypeException('q_ptr', value, QAbstract3DAxis, NoneType)
+    #  writes the data member QAbstract3DAxis * QAbstract3DAxisPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_22QAbstract3DAxisPrivate5q_ptr', self._addressOf(value),
+    )
+
+  @m_title.SET
+  def _setM_title(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QAbstract3DAxisPrivate::m_title'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_title', value, str)
+    #  writes the data member QString QAbstract3DAxisPrivate::m_title
+    self.uglySide.call('ritual_set_22QAbstract3DAxisPrivate7m_title', value)
+
+  @m_labels.SET
+  def _setM_labels(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QAbstract3DAxisPrivate::m_labels'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_labels', value, QStringList)
+    #  writes the data member QStringList QAbstract3DAxisPrivate::m_labels
+    self.uglySide.call(
+        'ritual_set_22QAbstract3DAxisPrivate8m_labels', self._valueOf(value),
+    )
+
+  @m_orientation.SET
+  def _setM_orientation(
+      self,
+      value: QAbstract3DAxis.AxisOrientation,
+  ) -> None:
+    """
+    Writes Qt's data member 'QAbstract3DAxis::AxisOrientation
+    QAbstract3DAxisPrivate::m_orientation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstract3DAxis.AxisOrientation):
+      raise TypeException(
+          'm_orientation', value, QAbstract3DAxis.AxisOrientation)
+    #  writes the data member QAbstract3DAxis::AxisOrientation
+    #      QAbstract3DAxisPrivate::m_orientation
+    self.uglySide.call(
+        'ritual_set_22QAbstract3DAxisPrivate13m_orientation', value.value,
+    )
+
+  @m_type.SET
+  def _setM_type(self, value: QAbstract3DAxis.AxisType) -> None:
+    """
+    Writes Qt's data member 'QAbstract3DAxis::AxisType
+    QAbstract3DAxisPrivate::m_type'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstract3DAxis.AxisType):
+      raise TypeException('m_type', value, QAbstract3DAxis.AxisType)
+    #  writes the data member QAbstract3DAxis::AxisType
+    #      QAbstract3DAxisPrivate::m_type
+    self.uglySide.call(
+        'ritual_set_22QAbstract3DAxisPrivate6m_type', value.value,
+    )
+
+  @m_isDefaultAxis.SET
+  def _setM_isDefaultAxis(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstract3DAxisPrivate::m_isDefaultAxis'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isDefaultAxis', value, bool)
+    #  writes the data member bool QAbstract3DAxisPrivate::m_isDefaultAxis
+    self.uglySide.call(
+        'ritual_set_22QAbstract3DAxisPrivate15m_isDefaultAxis', value,
+    )
+
+  @m_min.SET
+  def _setM_min(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QAbstract3DAxisPrivate::m_min'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_min', value, int, float)
+    #  writes the data member float QAbstract3DAxisPrivate::m_min
+    self.uglySide.call('ritual_set_22QAbstract3DAxisPrivate5m_min', value)
+
+  @m_max.SET
+  def _setM_max(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QAbstract3DAxisPrivate::m_max'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_max', value, int, float)
+    #  writes the data member float QAbstract3DAxisPrivate::m_max
+    self.uglySide.call('ritual_set_22QAbstract3DAxisPrivate5m_max', value)
+
+  @m_autoAdjust.SET
+  def _setM_autoAdjust(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstract3DAxisPrivate::m_autoAdjust'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_autoAdjust', value, bool)
+    #  writes the data member bool QAbstract3DAxisPrivate::m_autoAdjust
+    self.uglySide.call(
+        'ritual_set_22QAbstract3DAxisPrivate12m_autoAdjust', value,
+    )
+
+  @m_labelAutoRotation.SET
+  def _setM_labelAutoRotation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QAbstract3DAxisPrivate::m_labelAutoRotation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_labelAutoRotation', value, int, float)
+    #  writes the data member float
+    #      QAbstract3DAxisPrivate::m_labelAutoRotation
+    self.uglySide.call(
+        'ritual_set_22QAbstract3DAxisPrivate19m_labelAutoRotation', value,
+    )
+
+  @m_titleVisible.SET
+  def _setM_titleVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstract3DAxisPrivate::m_titleVisible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_titleVisible', value, bool)
+    #  writes the data member bool QAbstract3DAxisPrivate::m_titleVisible
+    self.uglySide.call(
+        'ritual_set_22QAbstract3DAxisPrivate14m_titleVisible', value,
+    )
+
+  @m_titleFixed.SET
+  def _setM_titleFixed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstract3DAxisPrivate::m_titleFixed'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_titleFixed', value, bool)
+    #  writes the data member bool QAbstract3DAxisPrivate::m_titleFixed
+    self.uglySide.call(
+        'ritual_set_22QAbstract3DAxisPrivate12m_titleFixed', value,
+    )
 
   @overload(QAbstract3DAxis.AxisOrientation)
   def setOrientation(

@@ -8,6 +8,8 @@
       "unsigned long long", "address", "unsigned long long",
       "unsigned long long"
     ],
-    "ritual_ZN9QtPrivate17QHashCombineMixerD1Ev": ["nothing", "address"]
+    "ritual_ZN9QtPrivate17QHashCombineMixerD1Ev": ["nothing", "address"],
+    "ritual_ZN9QtPrivate17QHashCombineMixerC1Ev": ["address"],
+    "ritual_ZN9QtPrivate17QHashCombineMixerC1ERKS0_": ["address", "address"]
   }
 }

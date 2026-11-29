@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -42,8 +44,9 @@ class QCanvasGradientStop(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QCanvasGradientStop that has a ritual and that
   Python can call so far, 3 names in all: '__eq__', '__ne__', '__rlshift__'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QCanvasGradientStop that Python can read are attributes, 2 in all:
+  'position', 'color'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,6 +93,13 @@ class QCanvasGradientStop(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCanvasGradientStop, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  position = Field()
+  color = Field()
 
   #  Virtual Variables
 
@@ -97,9 +107,55 @@ class QCanvasGradientStop(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @position.GET
+  def _getPosition(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCanvasGradientStop::position'.
+    """
+    #  reads the data member qreal QCanvasGradientStop::position
+    return self.uglySide.call('ritual_get_19QCanvasGradientStop8position')
+
+  @color.GET
+  def _getColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QCanvasGradientStop::color' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QCanvasGradientStop. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColor QCanvasGradientStop::color
+    address = self.uglySide.call('ritual_get_19QCanvasGradientStop5color')
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @position.SET
+  def _setPosition(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCanvasGradientStop::position'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('position', value, int, float)
+    #  writes the data member qreal QCanvasGradientStop::position
+    self.uglySide.call('ritual_set_19QCanvasGradientStop8position', value)
+
+  @color.SET
+  def _setColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QCanvasGradientStop::color'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('color', value, QColor)
+    #  writes the data member QColor QCanvasGradientStop::color
+    self.uglySide.call(
+        'ritual_set_19QCanvasGradientStop5color', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -108,6 +164,18 @@ class QCanvasGradientStop(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QCanvasGradientStop:
+    """
+    Gives a new QCanvasGradientStop made by Qt's copy constructor: a C++
+    QCanvasGradientStop of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QCanvasGradientStop(self)
+
+  def __deepcopy__(self, memo: dict) -> QCanvasGradientStop:
+    """As '__copy__': C++ copies a QCanvasGradientStop whole."""
+    return QCanvasGradientStop(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QCanvasGradientStop) -> bool:
@@ -247,6 +315,44 @@ class QCanvasGradientStop(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCanvasGradientStop::QCanvasGradientStop()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvasgradientstop.html#QCanvasGradientStop
+    """
+    #  QCanvasGradientStop::QCanvasGradientStop()
+    self._noteCreation(QCanvasGradientStop, lambda: Rituals.call(
+        'ritual_ZN19QCanvasGradientStopC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QCanvasGradientStop) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCanvasGradientStop::QCanvasGradientStop(const QCanvasGradientStop
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvasgradientstop.html#QCanvasGradientStop
+
+    Parameters
+    ----------
+
+    other : QCanvasGradientStop
+      Passed on as a value: Qt reads the C++ QCanvasGradientStop, which stays
+      Python's own.
+    """
+    #  QCanvasGradientStop::QCanvasGradientStop(const QCanvasGradientStop
+    #      &other)
+    self._noteCreation(QCanvasGradientStop, lambda: Rituals.call(
+        'ritual_ZN19QCanvasGradientStopC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

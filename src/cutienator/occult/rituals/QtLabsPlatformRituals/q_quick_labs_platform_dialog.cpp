@@ -1029,3 +1029,166 @@ void ritual_drop_QQuickLabsPlatformDialog__QQmlListProperty_QObject(
     QQmlListProperty<QObject> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobject.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member bool QQuickLabsPlatformDialog::m_visible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickLabsPlatformDialog9m_visible(
+    QQuickLabsPlatformDialog *self) {
+  return self->m_visible;
+}
+
+//  writes the data member bool QQuickLabsPlatformDialog::m_visible
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickLabsPlatformDialog9m_visible(
+    QQuickLabsPlatformDialog *self,
+    bool value) {
+  self->m_visible = value;
+}
+
+//  reads the data member bool QQuickLabsPlatformDialog::m_complete
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickLabsPlatformDialog10m_complete(
+    QQuickLabsPlatformDialog *self) {
+  return self->m_complete;
+}
+
+//  writes the data member bool QQuickLabsPlatformDialog::m_complete
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickLabsPlatformDialog10m_complete(
+    QQuickLabsPlatformDialog *self,
+    bool value) {
+  self->m_complete = value;
+}
+
+//  reads the data member int QQuickLabsPlatformDialog::m_result
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QQuickLabsPlatformDialog8m_result(
+    QQuickLabsPlatformDialog *self) {
+  return self->m_result;
+}
+
+//  writes the data member int QQuickLabsPlatformDialog::m_result
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickLabsPlatformDialog8m_result(
+    QQuickLabsPlatformDialog *self,
+    int value) {
+  self->m_result = value;
+}
+
+//  reads the data member QWindow * QQuickLabsPlatformDialog::m_parentWindow
+extern "C" Q_DECL_EXPORT
+QWindow *ritual_get_24QQuickLabsPlatformDialog14m_parentWindow(
+    QQuickLabsPlatformDialog *self) {
+  return self->m_parentWindow;
+}
+
+//  writes the data member QWindow * QQuickLabsPlatformDialog::m_parentWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickLabsPlatformDialog14m_parentWindow(
+    QQuickLabsPlatformDialog *self,
+    QWindow *value) {
+  self->m_parentWindow = value;
+}
+
+//  reads the data member QString QQuickLabsPlatformDialog::m_title
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QQuickLabsPlatformDialog7m_title(
+    QQuickLabsPlatformDialog *self) {
+  return new QString(self->m_title);
+}
+
+//  writes the data member QString QQuickLabsPlatformDialog::m_title
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickLabsPlatformDialog7m_title(
+    QQuickLabsPlatformDialog *self,
+    const QString *value) {
+  self->m_title = *value;
+}
+
+//  reads the data member Qt::WindowFlags QQuickLabsPlatformDialog::m_flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QQuickLabsPlatformDialog7m_flags(
+    QQuickLabsPlatformDialog *self) {
+  return static_cast<int>(self->m_flags.toInt());
+}
+
+//  writes the data member Qt::WindowFlags QQuickLabsPlatformDialog::m_flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickLabsPlatformDialog7m_flags(
+    QQuickLabsPlatformDialog *self,
+    int value) {
+  self->m_flags = QFlags<Qt::WindowType>::fromInt(value);
+}
+
+//  reads the data member Qt::WindowModality
+//      QQuickLabsPlatformDialog::m_modality
+extern "C" Q_DECL_EXPORT
+Qt::WindowModality ritual_get_24QQuickLabsPlatformDialog10m_modality(
+    QQuickLabsPlatformDialog *self) {
+  return self->m_modality;
+}
+
+//  writes the data member Qt::WindowModality
+//      QQuickLabsPlatformDialog::m_modality
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickLabsPlatformDialog10m_modality(
+    QQuickLabsPlatformDialog *self,
+    Qt::WindowModality value) {
+  self->m_modality = value;
+}
+
+//  reads the data member QPlatformTheme::DialogType
+//      QQuickLabsPlatformDialog::m_type
+extern "C" Q_DECL_EXPORT
+QPlatformTheme::DialogType ritual_get_24QQuickLabsPlatformDialog6m_type(
+    QQuickLabsPlatformDialog *self) {
+  return self->m_type;
+}
+
+//  writes the data member QPlatformTheme::DialogType
+//      QQuickLabsPlatformDialog::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickLabsPlatformDialog6m_type(
+    QQuickLabsPlatformDialog *self,
+    QPlatformTheme::DialogType value) {
+  self->m_type = value;
+}
+
+//  reads the data member QList<QObject *> QQuickLabsPlatformDialog::m_data
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_24QQuickLabsPlatformDialog6m_data(
+    QQuickLabsPlatformDialog *self) {
+  return &self->m_data;
+}
+
+//  writes the data member QList<QObject *> QQuickLabsPlatformDialog::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickLabsPlatformDialog6m_data(
+    QQuickLabsPlatformDialog *self,
+    const QList<QObject *> *value) {
+  self->m_data = *value;
+}
+
+//  reads the data member QPlatformDialogHelper *
+//      QQuickLabsPlatformDialog::m_handle
+extern "C" Q_DECL_EXPORT
+QPlatformDialogHelper *ritual_get_24QQuickLabsPlatformDialog8m_handle(
+    QQuickLabsPlatformDialog *self) {
+  return self->m_handle;
+}
+
+//  writes the data member QPlatformDialogHelper *
+//      QQuickLabsPlatformDialog::m_handle
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickLabsPlatformDialog8m_handle(
+    QQuickLabsPlatformDialog *self,
+    QPlatformDialogHelper *value) {
+  self->m_handle = value;
+}

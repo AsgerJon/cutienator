@@ -17,6 +17,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..QtCore import QList
 from ..QtQuick import QQuickItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -765,3 +766,16 @@ class QQuickLayoutItemProxy(CuteMixin, metaclass=MetaCute):
         "leans on 'QQuickLayoutItemProxy::targetChanged()', which Qt's "
         "source does not mark for use from outside Qt and has no code for "
         "that could be taken.")
+
+
+#  Qt's 'QList<QQuickLayoutItemProxy *>': the list of QQuickLayoutItemProxy,
+#  which 'QList[QQuickLayoutItemProxy]' gives. It is made here, so that there
+#  is one as soon as there can be a QQuickLayoutItemProxy.
+QList.createKind(
+    QQuickLayoutItemProxy, 'address',
+    make='ritual_list_make_QQuickLayoutItemProxy_ptr',
+    add='ritual_list_add_QQuickLayoutItemProxy_ptr',
+    size='ritual_list_size_QQuickLayoutItemProxy_ptr',
+    at='ritual_list_at_QQuickLayoutItemProxy_ptr',
+    drop='ritual_list_drop_QQuickLayoutItemProxy_ptr',
+)

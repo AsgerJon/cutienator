@@ -8,6 +8,9 @@
     "ritual_ZN10QtProtobuf18ProtoTypeRegistrarC1EPFvvE": [
       "address", "address"
     ],
-    "ritual_ZN10QtProtobuf18ProtoTypeRegistrarD1Ev": ["nothing", "address"]
+    "ritual_ZN10QtProtobuf18ProtoTypeRegistrarD1Ev": ["nothing", "address"],
+    "ritual_ZN10QtProtobuf18ProtoTypeRegistrarC1ERKS0_": [
+      "address", "address"
+    ]
   }
 }

@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import qdesigner_internal
@@ -44,8 +46,10 @@ class PropertySheetStringValue(qdesigner_internal.PropertySheetTranslatableData)
 
   Every function of Qt's qdesigner_internal::PropertySheetStringValue that
   has a ritual and that Python can call so far, 4 names in all: 'value',
-  'setValue', '__eq__', '__ne__'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'setValue', '__eq__', '__ne__'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's
+  qdesigner_internal::PropertySheetStringValue that Python can read are
+  attributes, 1 in all: 'm_value'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,12 +107,31 @@ class PropertySheetStringValue(qdesigner_internal.PropertySheetTranslatableData)
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::PropertySheetStringValue,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_value = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_value.GET
+  def _getM_value(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    qdesigner_internal::PropertySheetStringValue::m_value'.
+    """
+    #  reads the data member QString
+    #      qdesigner_internal::PropertySheetStringValue::m_value
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal24PropertySheetStringValue7m_value',
+    )
 
   def value(self) -> str:
     """
@@ -132,6 +155,22 @@ class PropertySheetStringValue(qdesigner_internal.PropertySheetTranslatableData)
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_value.SET
+  def _setM_value(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    qdesigner_internal::PropertySheetStringValue::m_value'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_value', value, str)
+    #  writes the data member QString
+    #      qdesigner_internal::PropertySheetStringValue::m_value
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal24PropertySheetStringValue7m_value',
+        value,
+    )
 
   @overload(str)
   def setValue(self, value: str) -> None:
@@ -164,6 +203,18 @@ class PropertySheetStringValue(qdesigner_internal.PropertySheetTranslatableData)
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> PropertySheetStringValue:
+    """
+    Gives a new qdesigner_internal::PropertySheetStringValue made by Qt's
+    copy constructor: a C++ qdesigner_internal::PropertySheetStringValue of
+    its own, which Python owns, holding what this one holds.
+    """
+    return PropertySheetStringValue(self)
+
+  def __deepcopy__(self, memo: dict) -> PropertySheetStringValue:
+    """As '__copy__': C++ copies a qdesigner_internal::PropertySheetStringValue whole."""
+    return PropertySheetStringValue(self)
 
   @overload(THIS)
   def __eq__(self, rhs: PropertySheetStringValue) -> bool:
@@ -281,6 +332,32 @@ class PropertySheetStringValue(qdesigner_internal.PropertySheetTranslatableData)
         'ritual_ZN18qdesigner_internal24PropertySheetStringValueC1ERK7QStri'
         'ngbS3_S3_',
         value, translatable, disambiguation, comment,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: PropertySheetStringValue) -> None:
+    """
+    Notes what was given, for Qt's
+    'qdesigner_internal::PropertySheetStringValue::PropertySheetStringValue(
+    const qdesigner_internal::PropertySheetStringValue &other)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-propertysheetstringvalue.html
+
+    Parameters
+    ----------
+
+    other : PropertySheetStringValue
+      Passed on as a value: Qt reads the C++
+      qdesigner_internal::PropertySheetStringValue, which stays Python's own.
+    """
+    #  qdesigner_internal::PropertySheetStringValue::
+    #      PropertySheetStringValue(const
+    #      qdesigner_internal::PropertySheetStringValue &other)
+    self._noteCreation(PropertySheetStringValue, lambda: Rituals.call(
+        'ritual_ZN18qdesigner_internal24PropertySheetStringValueC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

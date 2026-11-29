@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -43,7 +45,9 @@ class BindingsPrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlSA::BindingsPrivate that has a ritual and that
   Python can call so far, 1 name in all: 'q_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QQmlSA::BindingsPrivate that Python can read are attributes, 1 in all:
+  'q_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -112,6 +116,12 @@ class BindingsPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlSA::BindingsPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
 
   #  Virtual Variables
 
@@ -119,9 +129,35 @@ class BindingsPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QQmlSA.Binding.Bindings]:
+    """
+    Reads Qt's data member 'QQmlSA::Binding::Bindings *
+    QQmlSA::BindingsPrivate::q_ptr'.
+    """
+    #  reads the data member QQmlSA::Binding::Bindings *
+    #      QQmlSA::BindingsPrivate::q_ptr
+    address = self.uglySide.call('ritual_get_6QQmlSA15BindingsPrivate5q_ptr')
+    return QQmlSA.Binding.Bindings._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QQmlSA.Binding.Bindings) -> None:
+    """
+    Writes Qt's data member 'QQmlSA::Binding::Bindings *
+    QQmlSA::BindingsPrivate::q_ptr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlSA.Binding.Bindings, NoneType)):
+      raise TypeException('q_ptr', value, QQmlSA.Binding.Bindings, NoneType)
+    #  writes the data member QQmlSA::Binding::Bindings *
+    #      QQmlSA::BindingsPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_6QQmlSA15BindingsPrivate5q_ptr', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -130,6 +166,18 @@ class BindingsPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> BindingsPrivate:
+    """
+    Gives a new QQmlSA::BindingsPrivate made by Qt's copy constructor: a C++
+    QQmlSA::BindingsPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return BindingsPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> BindingsPrivate:
+    """As '__copy__': C++ copies a QQmlSA::BindingsPrivate whole."""
+    return BindingsPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -191,6 +239,29 @@ class BindingsPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(BindingsPrivate, lambda: Rituals.call(
         'ritual_ZN6QQmlSA15BindingsPrivateC1EPNS_7Binding8BindingsERKS0_',
         self._addressOf(iface), self._valueOf(other),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: BindingsPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlSA::BindingsPrivate::BindingsPrivate(const QQmlSA::BindingsPrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsa-bindingsprivate.html#BindingsPrivate
+
+    Parameters
+    ----------
+
+    other : BindingsPrivate
+      Passed on as a value: Qt reads the C++ QQmlSA::BindingsPrivate, which
+      stays Python's own.
+    """
+    #  QQmlSA::BindingsPrivate::BindingsPrivate(const QQmlSA::BindingsPrivate
+    #      &other)
+    self._noteCreation(BindingsPrivate, lambda: Rituals.call(
+        'ritual_ZN6QQmlSA15BindingsPrivateC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

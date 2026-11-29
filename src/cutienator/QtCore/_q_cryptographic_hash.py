@@ -73,6 +73,9 @@ class QCryptographicHash(CuteMixin, metaclass=MetaCute):
   - Qt's 'QByteArrayView QCryptographicHash::hashInto(QSpan<std::byte>
     buffer, QSpan<const QByteArrayView> data, Algorithm method)': takes a
     type Python has no way to hand over yet.
+  - Qt's 'reads the data member QCryptographicHashPrivate *
+    QCryptographicHash::d': gives 'QCryptographicHashPrivate', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
@@ -372,9 +375,8 @@ class QCryptographicHash(CuteMixin, metaclass=MetaCute):
     #  void QCryptographicHash::reset()
     self.uglySide.call('ritual_ZN18QCryptographicHash5resetEv')
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def addData(self, data: Optional[str], length: int) -> None:
+  @overload(bytes)
+  def addData(self, data: bytes) -> None:
     """
     Calls Qt's 'void QCryptographicHash::addData(const char *data, qsizetype
     length)'.
@@ -384,16 +386,13 @@ class QCryptographicHash(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    length : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  void QCryptographicHash::addData(const char *data, qsizetype length)
     self.uglySide.call(
-        'ritual_ZN18QCryptographicHash7addDataEPKcx',
-        self._bytesOf(data), length,
+        'ritual_ZN18QCryptographicHash7addDataEPKcx', data, len(data),
     )
 
   @overload(QByteArrayView)

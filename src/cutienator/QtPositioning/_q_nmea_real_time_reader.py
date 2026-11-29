@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QNmeaReader
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -34,7 +37,10 @@ class QNmeaRealTimeReader(QNmeaReader):
   Every function of Qt's QNmeaRealTimeReader that has a ritual and that
   Python can call so far, 2 names in all: 'readAvailableData',
   'notifyNewUpdate'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QNmeaRealTimeReader that Python can read are attributes, 5 in all:
+  'm_update', 'm_lastPushedTS', 'm_updateParsed', 'm_hasFix', 'm_pushDelay';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,6 +92,16 @@ class QNmeaRealTimeReader(QNmeaReader):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNmeaRealTimeReader, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_update = Field()
+  m_lastPushedTS = Field()
+  m_updateParsed = Field()
+  m_hasFix = Field()
+  m_pushDelay = Field()
 
   #  Virtual Variables
 
@@ -93,9 +109,131 @@ class QNmeaRealTimeReader(QNmeaReader):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_update.GET
+  def _getM_update(self) -> QGeoPositionInfo:
+    """
+    Reads Qt's data member 'QGeoPositionInfo QNmeaRealTimeReader::m_update'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QNmeaRealTimeReader. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QGeoPositionInfo QNmeaRealTimeReader::m_update
+    address = self.uglySide.call('ritual_get_19QNmeaRealTimeReader8m_update')
+    from . import QGeoPositionInfo
+    return QGeoPositionInfo._cuteInside(address, self)
+
+  @m_lastPushedTS.GET
+  def _getM_lastPushedTS(self) -> QDateTime:
+    """
+    Reads Qt's data member 'QDateTime QNmeaRealTimeReader::m_lastPushedTS' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QNmeaRealTimeReader. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QDateTime QNmeaRealTimeReader::m_lastPushedTS
+    address = self.uglySide.call(
+        'ritual_get_19QNmeaRealTimeReader14m_lastPushedTS',
+    )
+    from ..QtCore import QDateTime
+    return QDateTime._cuteInside(address, self)
+
+  @m_updateParsed.GET
+  def _getM_updateParsed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QNmeaRealTimeReader::m_updateParsed'.
+    """
+    #  reads the data member bool QNmeaRealTimeReader::m_updateParsed
+    return self.uglySide.call(
+        'ritual_get_19QNmeaRealTimeReader14m_updateParsed',
+    )
+
+  @m_hasFix.GET
+  def _getM_hasFix(self) -> bool:
+    """
+    Reads Qt's data member 'bool QNmeaRealTimeReader::m_hasFix'.
+    """
+    #  reads the data member bool QNmeaRealTimeReader::m_hasFix
+    return self.uglySide.call('ritual_get_19QNmeaRealTimeReader8m_hasFix')
+
+  @m_pushDelay.GET
+  def _getM_pushDelay(self) -> int:
+    """
+    Reads Qt's data member 'int QNmeaRealTimeReader::m_pushDelay'.
+    """
+    #  reads the data member int QNmeaRealTimeReader::m_pushDelay
+    return self.uglySide.call(
+        'ritual_get_19QNmeaRealTimeReader11m_pushDelay',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_update.SET
+  def _setM_update(self, value: QGeoPositionInfo) -> None:
+    """
+    Writes Qt's data member 'QGeoPositionInfo QNmeaRealTimeReader::m_update'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QGeoPositionInfo
+    if not isinstance(value, QGeoPositionInfo):
+      raise TypeException('m_update', value, QGeoPositionInfo)
+    #  writes the data member QGeoPositionInfo QNmeaRealTimeReader::m_update
+    self.uglySide.call(
+        'ritual_set_19QNmeaRealTimeReader8m_update', self._valueOf(value),
+    )
+
+  @m_lastPushedTS.SET
+  def _setM_lastPushedTS(self, value: QDateTime) -> None:
+    """
+    Writes Qt's data member 'QDateTime QNmeaRealTimeReader::m_lastPushedTS'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QDateTime
+    if not isinstance(value, QDateTime):
+      raise TypeException('m_lastPushedTS', value, QDateTime)
+    #  writes the data member QDateTime QNmeaRealTimeReader::m_lastPushedTS
+    self.uglySide.call(
+        'ritual_set_19QNmeaRealTimeReader14m_lastPushedTS',
+        self._valueOf(value),
+    )
+
+  @m_updateParsed.SET
+  def _setM_updateParsed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QNmeaRealTimeReader::m_updateParsed'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_updateParsed', value, bool)
+    #  writes the data member bool QNmeaRealTimeReader::m_updateParsed
+    self.uglySide.call(
+        'ritual_set_19QNmeaRealTimeReader14m_updateParsed', value,
+    )
+
+  @m_hasFix.SET
+  def _setM_hasFix(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QNmeaRealTimeReader::m_hasFix'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasFix', value, bool)
+    #  writes the data member bool QNmeaRealTimeReader::m_hasFix
+    self.uglySide.call('ritual_set_19QNmeaRealTimeReader8m_hasFix', value)
+
+  @m_pushDelay.SET
+  def _setM_pushDelay(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QNmeaRealTimeReader::m_pushDelay'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_pushDelay', value, int)
+    #  writes the data member int QNmeaRealTimeReader::m_pushDelay
+    self.uglySide.call(
+        'ritual_set_19QNmeaRealTimeReader11m_pushDelay', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

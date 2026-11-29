@@ -16,6 +16,18 @@
     ],
     "ritual_ZN25QProtobufDeserializerImpl29setUnexpectedEndOfStreamErrorEv": [
       "nothing", "address"
+    ],
+    "ritual_get_25QProtobufDeserializerImpl4m_it": ["address", "address"],
+    "ritual_set_25QProtobufDeserializerImpl4m_it": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QProtobufDeserializerImpl10m_wireType": ["int", "address"],
+    "ritual_set_25QProtobufDeserializerImpl10m_wireType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QProtobufDeserializerImpl8m_parent": ["address", "address"],
+    "ritual_set_25QProtobufDeserializerImpl8m_parent": [
+      "nothing", "address", "address"
     ]
   }
 }

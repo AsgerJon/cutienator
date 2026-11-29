@@ -9,10 +9,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QVersionTag(CuteMixin, metaclass=MetaCute):
@@ -27,8 +30,10 @@ class QVersionTag(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtPrivate::QVersionTag yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QtPrivate::QVersionTag yet. It can be made from Python,
+  in 1 way; see '__init__'. The data members of Qt's QtPrivate::QVersionTag
+  that Python can read are attributes, 1 in all: 'version'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -38,6 +43,8 @@ class QVersionTag(CuteMixin, metaclass=MetaCute):
   - Qt's 'QtPrivate::QVersionTag::~QVersionTag()': the destructor: Python
     removes its C++ QtPrivate::QVersionTag by it, and has no other use for
     it.
+  - Qt's 'reads the data member const void * QtPrivate::QVersionTag::symbol':
+    gives 'void', which has no cute class yet.
 
   What to expect
   --------------
@@ -51,9 +58,6 @@ class QVersionTag(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QtPrivate::QVersionTag back gives a copy the ritual
     made for Python, in a new cute QtPrivate::QVersionTag.
-  - Each name of Qt's QtPrivate::QVersionTag that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -78,6 +82,12 @@ class QVersionTag(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtPrivate::QVersionTag, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  version = Field()
 
   #  Virtual Variables
 
@@ -85,9 +95,28 @@ class QVersionTag(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @version.GET
+  def _getVersion(self) -> int:
+    """
+    Reads Qt's data member 'quintptr QtPrivate::QVersionTag::version'.
+    """
+    #  reads the data member quintptr QtPrivate::QVersionTag::version
+    return self.uglySide.call('ritual_get_9QtPrivate11QVersionTag7version')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @version.SET
+  def _setVersion(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quintptr QtPrivate::QVersionTag::version'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('version', value, int)
+    #  writes the data member quintptr QtPrivate::QVersionTag::version
+    self.uglySide.call('ritual_set_9QtPrivate11QVersionTag7version', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,20 +126,43 @@ class QVersionTag(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QVersionTag:
+    """
+    Gives a new QtPrivate::QVersionTag made by Qt's copy constructor: a C++
+    QtPrivate::QVersionTag of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QVersionTag(self)
+
+  def __deepcopy__(self, memo: dict) -> QVersionTag:
+    """As '__copy__': C++ copies a QtPrivate::QVersionTag whole."""
+    return QVersionTag(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QVersionTag) -> None:
     """
-    Qt's 'QtPrivate::QVersionTag::QVersionTag(const void *sym, int
-    currentVersion)': names 'void', which has no cute class yet.
+    Notes what was given, for Qt's 'QtPrivate::QVersionTag::QVersionTag(const
+    QtPrivate::QVersionTag &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qversiontag.html#QVersionTag
+
+    Parameters
+    ----------
+
+    other : QVersionTag
+      Passed on as a value: Qt reads the C++ QtPrivate::QVersionTag, which
+      stays Python's own.
     """
-    raise NotImplementedError(
-        "'QtPrivate.QVersionTag.__init__' has no cute function yet. Qt's "
-        "'QtPrivate::QVersionTag::QVersionTag(const void *sym, int "
-        "currentVersion)': names 'void', which has no cute class yet.")
+    #  QtPrivate::QVersionTag::QVersionTag(const QtPrivate::QVersionTag
+    #      &other)
+    self._noteCreation(QVersionTag, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate11QVersionTagC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

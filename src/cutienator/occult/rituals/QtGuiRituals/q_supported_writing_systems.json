@@ -26,6 +26,10 @@
     ],
     "ritual_Zls6QDebugRK24QSupportedWritingSystems": [
       "address", "address", "address"
+    ],
+    "ritual_get_24QSupportedWritingSystems1d": ["address", "address"],
+    "ritual_set_24QSupportedWritingSystems1d": [
+      "nothing", "address", "address"
     ]
   }
 }

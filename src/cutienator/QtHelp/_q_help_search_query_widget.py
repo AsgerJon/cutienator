@@ -62,6 +62,9 @@ class QHelpSearchQueryWidget(QWidget):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QHelpSearchQueryWidget::~QHelpSearchQueryWidget()': the destructor:
     Python never removes a C++ QHelpSearchQueryWidget.
+  - Qt's 'reads the data member QHelpSearchQueryWidgetPrivate *
+    QHelpSearchQueryWidget::d': gives 'QHelpSearchQueryWidgetPrivate', which
+    has no cute class yet.
 
   What has no ritual
   ------------------

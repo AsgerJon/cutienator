@@ -285,3 +285,139 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST16ForEachStatement18lastSourceL
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::ForEachStatement::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Node * QQmlJS::AST::ForEachStatement::lhs
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::Node *ritual_get_6QQmlJS3AST16ForEachStatement3lhs(
+    QQmlJS::AST::ForEachStatement *self) {
+  return self->lhs;
+}
+
+//  writes the data member Node * QQmlJS::AST::ForEachStatement::lhs
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16ForEachStatement3lhs(
+    QQmlJS::AST::ForEachStatement *self,
+    QQmlJS::AST::Node *value) {
+  self->lhs = value;
+}
+
+//  reads the data member ExpressionNode *
+//      QQmlJS::AST::ForEachStatement::expression
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ExpressionNode *ritual_get_6QQmlJS3AST16ForEachStatement10expression(
+    QQmlJS::AST::ForEachStatement *self) {
+  return self->expression;
+}
+
+//  writes the data member ExpressionNode *
+//      QQmlJS::AST::ForEachStatement::expression
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16ForEachStatement10expression(
+    QQmlJS::AST::ForEachStatement *self,
+    QQmlJS::AST::ExpressionNode *value) {
+  self->expression = value;
+}
+
+//  reads the data member Statement *
+//      QQmlJS::AST::ForEachStatement::statement
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::Statement *ritual_get_6QQmlJS3AST16ForEachStatement9statement(
+    QQmlJS::AST::ForEachStatement *self) {
+  return self->statement;
+}
+
+//  writes the data member Statement *
+//      QQmlJS::AST::ForEachStatement::statement
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16ForEachStatement9statement(
+    QQmlJS::AST::ForEachStatement *self,
+    QQmlJS::AST::Statement *value) {
+  self->statement = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ForEachStatement::forToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST16ForEachStatement8forToken(
+    QQmlJS::AST::ForEachStatement *self) {
+  return &self->forToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ForEachStatement::forToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16ForEachStatement8forToken(
+    QQmlJS::AST::ForEachStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->forToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ForEachStatement::lparenToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST16ForEachStatement11lparenToken(
+    QQmlJS::AST::ForEachStatement *self) {
+  return &self->lparenToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ForEachStatement::lparenToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16ForEachStatement11lparenToken(
+    QQmlJS::AST::ForEachStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->lparenToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ForEachStatement::inOfToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST16ForEachStatement9inOfToken(
+    QQmlJS::AST::ForEachStatement *self) {
+  return &self->inOfToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ForEachStatement::inOfToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16ForEachStatement9inOfToken(
+    QQmlJS::AST::ForEachStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->inOfToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ForEachStatement::rparenToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST16ForEachStatement11rparenToken(
+    QQmlJS::AST::ForEachStatement *self) {
+  return &self->rparenToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ForEachStatement::rparenToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16ForEachStatement11rparenToken(
+    QQmlJS::AST::ForEachStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->rparenToken = *value;
+}
+
+//  reads the data member ForEachType QQmlJS::AST::ForEachStatement::type
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ForEachType ritual_get_6QQmlJS3AST16ForEachStatement4type(
+    QQmlJS::AST::ForEachStatement *self) {
+  return self->type;
+}
+
+//  writes the data member ForEachType QQmlJS::AST::ForEachStatement::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16ForEachStatement4type(
+    QQmlJS::AST::ForEachStatement *self,
+    QQmlJS::AST::ForEachType value) {
+  self->type = value;
+}

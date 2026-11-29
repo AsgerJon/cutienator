@@ -50,3 +50,54 @@ void ritual_ZN3QV412CompiledData6LookupD1Ev(
     QV4::CompiledData::Lookup *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QV4::CompiledData::Lookup::Lookup(const QV4::CompiledData::Lookup &other)
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Lookup *ritual_ZN3QV412CompiledData6LookupC1ERKS1_(
+    const QV4::CompiledData::Lookup *other) {
+  return new QV4::CompiledData::Lookup(*other);
+}
+
+//  QList<QV4::CompiledData::Lookup>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QV4::CompiledData::Lookup> *ritual_list_make_QV4__CompiledData__Lookup() {
+  return new QList<QV4::CompiledData::Lookup>();
+}
+
+//  void QList<QV4::CompiledData::Lookup>::append(const
+//      QV4::CompiledData::Lookup &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QV4__CompiledData__Lookup(
+    QList<QV4::CompiledData::Lookup> *self,
+    const QV4::CompiledData::Lookup *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QV4::CompiledData::Lookup>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QV4__CompiledData__Lookup(
+    const QList<QV4::CompiledData::Lookup> *self) {
+  return self->size();
+}
+
+//  const QV4::CompiledData::Lookup
+//      &QList<QV4::CompiledData::Lookup>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Lookup *ritual_list_at_QV4__CompiledData__Lookup(
+    const QList<QV4::CompiledData::Lookup> *self,
+    long long index) {
+  return new QV4::CompiledData::Lookup(self->at(index));
+}
+
+//  QList<QV4::CompiledData::Lookup>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QV4__CompiledData__Lookup(
+    QList<QV4::CompiledData::Lookup> *self) {
+  delete self;
+}

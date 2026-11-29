@@ -130,6 +130,18 @@ class QOpcUaElementOperand(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaElementOperand:
+    """
+    Gives a new QOpcUaElementOperand made by Qt's copy constructor: a C++
+    QOpcUaElementOperand of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QOpcUaElementOperand(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaElementOperand:
+    """As '__copy__': C++ copies a QOpcUaElementOperand whole."""
+    return QOpcUaElementOperand(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaElementOperand) -> bool:
     """

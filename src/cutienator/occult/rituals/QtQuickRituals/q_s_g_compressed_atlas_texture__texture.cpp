@@ -743,3 +743,73 @@ QSGTexture *ritual_own_ZNK25QSGCompressedAtlasTexture7Texture16removedFromAtlasE
     QRhiResourceUpdateBatch *a0) {
   return self->QSGCompressedAtlasTexture::Texture::removedFromAtlas(a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRectF
+//      QSGCompressedAtlasTexture::Texture::m_texture_coords_rect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_25QSGCompressedAtlasTexture7Texture21m_texture_coords_rect(
+    QSGCompressedAtlasTexture::Texture *self) {
+  return &self->m_texture_coords_rect;
+}
+
+//  writes the data member QRectF
+//      QSGCompressedAtlasTexture::Texture::m_texture_coords_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGCompressedAtlasTexture7Texture21m_texture_coords_rect(
+    QSGCompressedAtlasTexture::Texture *self,
+    const QRectF *value) {
+  self->m_texture_coords_rect = *value;
+}
+
+//  reads the data member QSGTexture *
+//      QSGCompressedAtlasTexture::Texture::m_nonatlas_texture
+extern "C" Q_DECL_EXPORT
+QSGTexture *ritual_get_25QSGCompressedAtlasTexture7Texture18m_nonatlas_texture(
+    QSGCompressedAtlasTexture::Texture *self) {
+  return self->m_nonatlas_texture;
+}
+
+//  writes the data member QSGTexture *
+//      QSGCompressedAtlasTexture::Texture::m_nonatlas_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGCompressedAtlasTexture7Texture18m_nonatlas_texture(
+    QSGCompressedAtlasTexture::Texture *self,
+    QSGTexture *value) {
+  self->m_nonatlas_texture = value;
+}
+
+//  reads the data member QByteArray
+//      QSGCompressedAtlasTexture::Texture::m_data
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_25QSGCompressedAtlasTexture7Texture6m_data(
+    QSGCompressedAtlasTexture::Texture *self) {
+  return &self->m_data;
+}
+
+//  writes the data member QByteArray
+//      QSGCompressedAtlasTexture::Texture::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGCompressedAtlasTexture7Texture6m_data(
+    QSGCompressedAtlasTexture::Texture *self,
+    const QByteArray *value) {
+  self->m_data = *value;
+}
+
+//  reads the data member QSize QSGCompressedAtlasTexture::Texture::m_size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_25QSGCompressedAtlasTexture7Texture6m_size(
+    QSGCompressedAtlasTexture::Texture *self) {
+  return &self->m_size;
+}
+
+//  writes the data member QSize QSGCompressedAtlasTexture::Texture::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGCompressedAtlasTexture7Texture6m_size(
+    QSGCompressedAtlasTexture::Texture *self,
+    const QSize *value) {
+  self->m_size = *value;
+}

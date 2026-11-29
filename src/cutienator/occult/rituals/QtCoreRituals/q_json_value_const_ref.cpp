@@ -358,3 +358,43 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QJsonValueConstRefD1Ev(QJsonValueConstRef *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0) && !defined(QT_BOOTSTRAPPED)
+//  reads the data member quint64 QJsonValueConstRef::is_object
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_18QJsonValueConstRef9is_object(QJsonValueConstRef *self) {
+  return self->is_object;
+}
+#endif
+
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0) && !defined(QT_BOOTSTRAPPED)
+//  writes the data member quint64 QJsonValueConstRef::is_object
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QJsonValueConstRef9is_object(
+    QJsonValueConstRef *self,
+    quint64 value) {
+  self->is_object = value;
+}
+#endif
+
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0) && !defined(QT_BOOTSTRAPPED)
+//  reads the data member quint64 QJsonValueConstRef::index
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_18QJsonValueConstRef5index(QJsonValueConstRef *self) {
+  return self->index;
+}
+#endif
+
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0) && !defined(QT_BOOTSTRAPPED)
+//  writes the data member quint64 QJsonValueConstRef::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QJsonValueConstRef5index(
+    QJsonValueConstRef *self,
+    quint64 value) {
+  self->index = value;
+}
+#endif

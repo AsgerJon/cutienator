@@ -33,6 +33,10 @@
     ],
     "ritual_own_ZNK16QActionAnimation14debugAnimationE6QDebug": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_16QActionAnimation10animAction": ["address", "address"],
+    "ritual_set_16QActionAnimation10animAction": [
+      "nothing", "address", "address"
     ]
   }
 }

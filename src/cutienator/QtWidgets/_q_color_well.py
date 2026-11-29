@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QWellArray
@@ -58,6 +60,9 @@ class QColorWell(QWellArray):
   'mousePressEvent', 'mouseMoveEvent', 'mouseReleaseEvent', 'dragEnterEvent',
   'dragLeaveEvent', 'dragMoveEvent', 'dropEvent'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QColorWell that Python can read are attributes, 3
+  in all: 'mousePressed', 'pressPos', 'oldCurrent'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,6 +73,8 @@ class QColorWell(QWellArray):
     **a2)': one of Qt's own inner workings.
   - Qt's 'const QRgb *QColorWell::rgbValues()': gives 'unsigned int', which
     has no cute class yet.
+  - Qt's 'reads the data member const QRgb * QColorWell::values': gives
+    'unsigned int', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -111,12 +118,52 @@ class QColorWell(QWellArray):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QColorWell, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  mousePressed = Field()
+  pressPos = Field()
+  oldCurrent = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mousePressed.GET
+  def _getMousePressed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QColorWell::mousePressed'.
+    """
+    #  reads the data member bool QColorWell::mousePressed
+    return self.uglySide.call('ritual_get_10QColorWell12mousePressed')
+
+  @pressPos.GET
+  def _getPressPos(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QColorWell::pressPos' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QColorWell. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPoint QColorWell::pressPos
+    address = self.uglySide.call('ritual_get_10QColorWell8pressPos')
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @oldCurrent.GET
+  def _getOldCurrent(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QColorWell::oldCurrent' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QColorWell. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPoint QColorWell::oldCurrent
+    address = self.uglySide.call('ritual_get_10QColorWell10oldCurrent')
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -139,6 +186,45 @@ class QColorWell(QWellArray):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mousePressed.SET
+  def _setMousePressed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QColorWell::mousePressed'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('mousePressed', value, bool)
+    #  writes the data member bool QColorWell::mousePressed
+    self.uglySide.call('ritual_set_10QColorWell12mousePressed', value)
+
+  @pressPos.SET
+  def _setPressPos(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QColorWell::pressPos'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('pressPos', value, QPoint)
+    #  writes the data member QPoint QColorWell::pressPos
+    self.uglySide.call(
+        'ritual_set_10QColorWell8pressPos', self._valueOf(value),
+    )
+
+  @oldCurrent.SET
+  def _setOldCurrent(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QColorWell::oldCurrent'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('oldCurrent', value, QPoint)
+    #  writes the data member QPoint QColorWell::oldCurrent
+    self.uglySide.call(
+        'ritual_set_10QColorWell10oldCurrent', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

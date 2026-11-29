@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QList
@@ -64,6 +66,10 @@ class QDBusPlatformMenu(QPlatformMenu):
   'menuItemForTag', 'items', 'createMenuItem', 'createSubMenu', 'revision',
   'updated', 'propertiesUpdated', 'popupRequested'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QDBusPlatformMenu that Python can read are
+  attributes, 7 in all: 'm_text', 'm_icon', 'm_isEnabled', 'm_isVisible',
+  'm_revision', 'm_items', 'm_containingMenuItem'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -122,12 +128,97 @@ class QDBusPlatformMenu(QPlatformMenu):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDBusPlatformMenu, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_text = Field()
+  m_icon = Field()
+  m_isEnabled = Field()
+  m_isVisible = Field()
+  m_revision = Field()
+  m_items = Field()
+  m_containingMenuItem = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_text.GET
+  def _getM_text(self) -> str:
+    """
+    Reads Qt's data member 'QString QDBusPlatformMenu::m_text'.
+    """
+    #  reads the data member QString QDBusPlatformMenu::m_text
+    return self.uglySide.call('ritual_get_17QDBusPlatformMenu6m_text')
+
+  @m_icon.GET
+  def _getM_icon(self) -> QIcon:
+    """
+    Reads Qt's data member 'QIcon QDBusPlatformMenu::m_icon' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QDBusPlatformMenu. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QIcon QDBusPlatformMenu::m_icon
+    address = self.uglySide.call('ritual_get_17QDBusPlatformMenu6m_icon')
+    from . import QIcon
+    return QIcon._cuteInside(address, self)
+
+  @m_isEnabled.GET
+  def _getM_isEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDBusPlatformMenu::m_isEnabled'.
+    """
+    #  reads the data member bool QDBusPlatformMenu::m_isEnabled
+    return self.uglySide.call('ritual_get_17QDBusPlatformMenu11m_isEnabled')
+
+  @m_isVisible.GET
+  def _getM_isVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDBusPlatformMenu::m_isVisible'.
+    """
+    #  reads the data member bool QDBusPlatformMenu::m_isVisible
+    return self.uglySide.call('ritual_get_17QDBusPlatformMenu11m_isVisible')
+
+  @m_revision.GET
+  def _getM_revision(self) -> int:
+    """
+    Reads Qt's data member 'uint QDBusPlatformMenu::m_revision'.
+    """
+    #  reads the data member uint QDBusPlatformMenu::m_revision
+    return self.uglySide.call('ritual_get_17QDBusPlatformMenu10m_revision')
+
+  @m_items.GET
+  def _getM_items(self) -> QList[QDBusPlatformMenuItem]:
+    """
+    Reads Qt's data member 'QList<QDBusPlatformMenuItem *>
+    QDBusPlatformMenu::m_items' in place: what it gives stands for the member
+    itself, and a change made through it changes this QDBusPlatformMenu. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QDBusPlatformMenuItem *>
+    #      QDBusPlatformMenu::m_items
+    address = self.uglySide.call('ritual_get_17QDBusPlatformMenu7m_items')
+    from . import QDBusPlatformMenuItem
+    return QList[QDBusPlatformMenuItem]._cuteInside(address, self)
+
+  @m_containingMenuItem.GET
+  def _getM_containingMenuItem(self) -> Optional[QDBusPlatformMenuItem]:
+    """
+    Reads Qt's data member 'QDBusPlatformMenuItem *
+    QDBusPlatformMenu::m_containingMenuItem'.
+    """
+    #  reads the data member QDBusPlatformMenuItem *
+    #      QDBusPlatformMenu::m_containingMenuItem
+    address = self.uglySide.call(
+        'ritual_get_17QDBusPlatformMenu20m_containingMenuItem',
+    )
+    from . import QDBusPlatformMenuItem
+    return QDBusPlatformMenuItem._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -334,6 +425,100 @@ class QDBusPlatformMenu(QPlatformMenu):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_text.SET
+  def _setM_text(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDBusPlatformMenu::m_text'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_text', value, str)
+    #  writes the data member QString QDBusPlatformMenu::m_text
+    self.uglySide.call('ritual_set_17QDBusPlatformMenu6m_text', value)
+
+  @m_icon.SET
+  def _setM_icon(self, value: QIcon) -> None:
+    """
+    Writes Qt's data member 'QIcon QDBusPlatformMenu::m_icon'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QIcon
+    if not isinstance(value, QIcon):
+      raise TypeException('m_icon', value, QIcon)
+    #  writes the data member QIcon QDBusPlatformMenu::m_icon
+    self.uglySide.call(
+        'ritual_set_17QDBusPlatformMenu6m_icon', self._valueOf(value),
+    )
+
+  @m_isEnabled.SET
+  def _setM_isEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDBusPlatformMenu::m_isEnabled'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isEnabled', value, bool)
+    #  writes the data member bool QDBusPlatformMenu::m_isEnabled
+    self.uglySide.call('ritual_set_17QDBusPlatformMenu11m_isEnabled', value)
+
+  @m_isVisible.SET
+  def _setM_isVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDBusPlatformMenu::m_isVisible'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isVisible', value, bool)
+    #  writes the data member bool QDBusPlatformMenu::m_isVisible
+    self.uglySide.call('ritual_set_17QDBusPlatformMenu11m_isVisible', value)
+
+  @m_revision.SET
+  def _setM_revision(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QDBusPlatformMenu::m_revision'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_revision', value, int)
+    #  writes the data member uint QDBusPlatformMenu::m_revision
+    self.uglySide.call('ritual_set_17QDBusPlatformMenu10m_revision', value)
+
+  @m_items.SET
+  def _setM_items(self, value: QList[QDBusPlatformMenuItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QDBusPlatformMenuItem *>
+    QDBusPlatformMenu::m_items'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QDBusPlatformMenuItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QDBusPlatformMenuItem](value)
+    if not isinstance(value, QList[QDBusPlatformMenuItem]):
+      raise TypeException('m_items', value, QList[QDBusPlatformMenuItem])
+    #  writes the data member QList<QDBusPlatformMenuItem *>
+    #      QDBusPlatformMenu::m_items
+    self.uglySide.call(
+        'ritual_set_17QDBusPlatformMenu7m_items', self._valueOf(value),
+    )
+
+  @m_containingMenuItem.SET
+  def _setM_containingMenuItem(self, value: QDBusPlatformMenuItem) -> None:
+    """
+    Writes Qt's data member 'QDBusPlatformMenuItem *
+    QDBusPlatformMenu::m_containingMenuItem'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QDBusPlatformMenuItem
+    if not isinstance(value, (QDBusPlatformMenuItem, NoneType)):
+      raise TypeException(
+          'm_containingMenuItem', value, QDBusPlatformMenuItem, NoneType)
+    #  writes the data member QDBusPlatformMenuItem *
+    #      QDBusPlatformMenu::m_containingMenuItem
+    self.uglySide.call(
+        'ritual_set_17QDBusPlatformMenu20m_containingMenuItem',
+        self._addressOf(value),
+    )
 
   @overload(str)
   def setText(self, text: str) -> None:

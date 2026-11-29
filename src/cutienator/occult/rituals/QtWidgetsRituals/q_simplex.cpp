@@ -684,3 +684,92 @@ void ritual_ZN8QSimplex14collectResultsEv(QSimplex *self) {
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  reads the data member QList<QSimplexConstraint *> QSimplex::constraints
+extern "C" Q_DECL_EXPORT
+QList<QSimplexConstraint *> *ritual_get_8QSimplex11constraints(
+    QSimplex *self) {
+  return &self->constraints;
+}
+
+//  writes the data member QList<QSimplexConstraint *> QSimplex::constraints
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSimplex11constraints(
+    QSimplex *self,
+    const QList<QSimplexConstraint *> *value) {
+  self->constraints = *value;
+}
+
+//  reads the data member QList<QSimplexVariable *> QSimplex::variables
+extern "C" Q_DECL_EXPORT
+QList<QSimplexVariable *> *ritual_get_8QSimplex9variables(QSimplex *self) {
+  return &self->variables;
+}
+
+//  writes the data member QList<QSimplexVariable *> QSimplex::variables
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSimplex9variables(
+    QSimplex *self,
+    const QList<QSimplexVariable *> *value) {
+  self->variables = *value;
+}
+
+//  reads the data member QSimplexConstraint * QSimplex::objective
+extern "C" Q_DECL_EXPORT
+QSimplexConstraint *ritual_get_8QSimplex9objective(QSimplex *self) {
+  return self->objective;
+}
+
+//  writes the data member QSimplexConstraint * QSimplex::objective
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSimplex9objective(
+    QSimplex *self,
+    QSimplexConstraint *value) {
+  self->objective = value;
+}
+
+//  reads the data member int QSimplex::rows
+extern "C" Q_DECL_EXPORT
+int ritual_get_8QSimplex4rows(QSimplex *self) {
+  return self->rows;
+}
+
+//  writes the data member int QSimplex::rows
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSimplex4rows(QSimplex *self, int value) {
+  self->rows = value;
+}
+
+//  reads the data member int QSimplex::columns
+extern "C" Q_DECL_EXPORT
+int ritual_get_8QSimplex7columns(QSimplex *self) {
+  return self->columns;
+}
+
+//  writes the data member int QSimplex::columns
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSimplex7columns(QSimplex *self, int value) {
+  self->columns = value;
+}
+
+//  reads the data member int QSimplex::firstArtificial
+extern "C" Q_DECL_EXPORT
+int ritual_get_8QSimplex15firstArtificial(QSimplex *self) {
+  return self->firstArtificial;
+}
+
+//  writes the data member int QSimplex::firstArtificial
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSimplex15firstArtificial(QSimplex *self, int value) {
+  self->firstArtificial = value;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

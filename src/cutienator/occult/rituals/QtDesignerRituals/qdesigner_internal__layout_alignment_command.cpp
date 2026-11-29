@@ -180,3 +180,58 @@ void ritual_own_ZN18qdesigner_internal22LayoutAlignmentCommand4undoEv(
     qdesigner_internal::LayoutAlignmentCommand *self) {
   self->qdesigner_internal::LayoutAlignmentCommand::undo();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt::Alignment
+//      qdesigner_internal::LayoutAlignmentCommand::m_newAlignment
+extern "C" Q_DECL_EXPORT
+int ritual_get_18qdesigner_internal22LayoutAlignmentCommand14m_newAlignment(
+    qdesigner_internal::LayoutAlignmentCommand *self) {
+  return static_cast<int>(self->m_newAlignment.toInt());
+}
+
+//  writes the data member Qt::Alignment
+//      qdesigner_internal::LayoutAlignmentCommand::m_newAlignment
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal22LayoutAlignmentCommand14m_newAlignment(
+    qdesigner_internal::LayoutAlignmentCommand *self,
+    int value) {
+  self->m_newAlignment = QFlags<Qt::AlignmentFlag>::fromInt(value);
+}
+
+//  reads the data member Qt::Alignment
+//      qdesigner_internal::LayoutAlignmentCommand::m_oldAlignment
+extern "C" Q_DECL_EXPORT
+int ritual_get_18qdesigner_internal22LayoutAlignmentCommand14m_oldAlignment(
+    qdesigner_internal::LayoutAlignmentCommand *self) {
+  return static_cast<int>(self->m_oldAlignment.toInt());
+}
+
+//  writes the data member Qt::Alignment
+//      qdesigner_internal::LayoutAlignmentCommand::m_oldAlignment
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal22LayoutAlignmentCommand14m_oldAlignment(
+    qdesigner_internal::LayoutAlignmentCommand *self,
+    int value) {
+  self->m_oldAlignment = QFlags<Qt::AlignmentFlag>::fromInt(value);
+}
+
+//  reads the data member QWidget *
+//      qdesigner_internal::LayoutAlignmentCommand::m_widget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18qdesigner_internal22LayoutAlignmentCommand8m_widget(
+    qdesigner_internal::LayoutAlignmentCommand *self) {
+  return self->m_widget;
+}
+
+//  writes the data member QWidget *
+//      qdesigner_internal::LayoutAlignmentCommand::m_widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal22LayoutAlignmentCommand8m_widget(
+    qdesigner_internal::LayoutAlignmentCommand *self,
+    QWidget *value) {
+  self->m_widget = value;
+}

@@ -15,21 +15,22 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObjectPrivate
+from ..QtCore import Qt, QObjectPrivate
+from . import QCompleter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QItemSelection, QModelIndex, QRect
-  from . import QCompleter
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QCompleter = WAIT['QCompleter']
   QItemSelection = WAIT['QItemSelection']
   QModelIndex = WAIT['QModelIndex']
   QRect = WAIT['QRect']
@@ -53,7 +54,11 @@ class QCompleterPrivate(QObjectPrivate):
   Every function of Qt's QCompleterPrivate that has a ritual and that Python
   can call so far, 7 names in all: 'q_func', 'showPopup', '_q_complete',
   '_q_completionSelected', '_q_autoResizePopup', 'setCurrentIndex', 'get'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QCompleterPrivate that Python can read are attributes, 14 in all: 'proxy',
+  'popup', 'mode', 'filterMode', 'prefix', 'cs', 'role', 'column',
+  'maxVisibleItems', 'sorting', 'wrap', 'eatFocusOut', 'popupRect',
+  'hiddenBecauseNoMatch'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -137,6 +142,25 @@ class QCompleterPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCompleterPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  proxy = Field()
+  popup = Field()
+  mode = Field()
+  filterMode = Field()
+  prefix = Field()
+  cs = Field()
+  role = Field()
+  column = Field()
+  maxVisibleItems = Field()
+  sorting = Field()
+  wrap = Field()
+  eatFocusOut = Field()
+  popupRect = Field()
+  hiddenBecauseNoMatch = Field()
 
   #  Virtual Variables
 
@@ -144,9 +168,319 @@ class QCompleterPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @proxy.GET
+  def _getProxy(self) -> Optional[QCompletionModel]:
+    """
+    Reads Qt's data member 'QCompletionModel * QCompleterPrivate::proxy'.
+    """
+    #  reads the data member QCompletionModel * QCompleterPrivate::proxy
+    address = self.uglySide.call('ritual_get_17QCompleterPrivate5proxy')
+    from . import QCompletionModel
+    return QCompletionModel._cuteAt(address)
+
+  @popup.GET
+  def _getPopup(self) -> Optional[QAbstractItemView]:
+    """
+    Reads Qt's data member 'QAbstractItemView * QCompleterPrivate::popup'.
+    """
+    #  reads the data member QAbstractItemView * QCompleterPrivate::popup
+    address = self.uglySide.call('ritual_get_17QCompleterPrivate5popup')
+    from . import QAbstractItemView
+    return QAbstractItemView._cuteAt(address)
+
+  @mode.GET
+  def _getMode(self) -> QCompleter.CompletionMode:
+    """
+    Reads Qt's data member 'QCompleter::CompletionMode
+    QCompleterPrivate::mode'.
+    """
+    #  reads the data member QCompleter::CompletionMode
+    #      QCompleterPrivate::mode
+    return QCompleter.CompletionMode(self.uglySide.call(
+        'ritual_get_17QCompleterPrivate4mode',
+    ))
+
+  @filterMode.GET
+  def _getFilterMode(self) -> Qt.MatchFlags:
+    """
+    Reads Qt's data member 'Qt::MatchFlags QCompleterPrivate::filterMode'.
+    """
+    #  reads the data member Qt::MatchFlags QCompleterPrivate::filterMode
+    return Qt.MatchFlags(self.uglySide.call(
+        'ritual_get_17QCompleterPrivate10filterMode',
+    ))
+
+  @prefix.GET
+  def _getPrefix(self) -> str:
+    """
+    Reads Qt's data member 'QString QCompleterPrivate::prefix'.
+    """
+    #  reads the data member QString QCompleterPrivate::prefix
+    return self.uglySide.call('ritual_get_17QCompleterPrivate6prefix')
+
+  @cs.GET
+  def _getCs(self) -> Qt.CaseSensitivity:
+    """
+    Reads Qt's data member 'Qt::CaseSensitivity QCompleterPrivate::cs'.
+    """
+    #  reads the data member Qt::CaseSensitivity QCompleterPrivate::cs
+    return Qt.CaseSensitivity(self.uglySide.call(
+        'ritual_get_17QCompleterPrivate2cs',
+    ))
+
+  @role.GET
+  def _getRole(self) -> int:
+    """
+    Reads Qt's data member 'int QCompleterPrivate::role'.
+    """
+    #  reads the data member int QCompleterPrivate::role
+    return self.uglySide.call('ritual_get_17QCompleterPrivate4role')
+
+  @column.GET
+  def _getColumn(self) -> int:
+    """
+    Reads Qt's data member 'int QCompleterPrivate::column'.
+    """
+    #  reads the data member int QCompleterPrivate::column
+    return self.uglySide.call('ritual_get_17QCompleterPrivate6column')
+
+  @maxVisibleItems.GET
+  def _getMaxVisibleItems(self) -> int:
+    """
+    Reads Qt's data member 'int QCompleterPrivate::maxVisibleItems'.
+    """
+    #  reads the data member int QCompleterPrivate::maxVisibleItems
+    return self.uglySide.call(
+        'ritual_get_17QCompleterPrivate15maxVisibleItems',
+    )
+
+  @sorting.GET
+  def _getSorting(self) -> QCompleter.ModelSorting:
+    """
+    Reads Qt's data member 'QCompleter::ModelSorting
+    QCompleterPrivate::sorting'.
+    """
+    #  reads the data member QCompleter::ModelSorting
+    #      QCompleterPrivate::sorting
+    return QCompleter.ModelSorting(self.uglySide.call(
+        'ritual_get_17QCompleterPrivate7sorting',
+    ))
+
+  @wrap.GET
+  def _getWrap(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCompleterPrivate::wrap'.
+    """
+    #  reads the data member bool QCompleterPrivate::wrap
+    return self.uglySide.call('ritual_get_17QCompleterPrivate4wrap')
+
+  @eatFocusOut.GET
+  def _getEatFocusOut(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCompleterPrivate::eatFocusOut'.
+    """
+    #  reads the data member bool QCompleterPrivate::eatFocusOut
+    return self.uglySide.call('ritual_get_17QCompleterPrivate11eatFocusOut')
+
+  @popupRect.GET
+  def _getPopupRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QCompleterPrivate::popupRect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QCompleterPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRect QCompleterPrivate::popupRect
+    address = self.uglySide.call('ritual_get_17QCompleterPrivate9popupRect')
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @hiddenBecauseNoMatch.GET
+  def _getHiddenBecauseNoMatch(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCompleterPrivate::hiddenBecauseNoMatch'.
+    """
+    #  reads the data member bool QCompleterPrivate::hiddenBecauseNoMatch
+    return self.uglySide.call(
+        'ritual_get_17QCompleterPrivate20hiddenBecauseNoMatch',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @proxy.SET
+  def _setProxy(self, value: QCompletionModel) -> None:
+    """
+    Writes Qt's data member 'QCompletionModel * QCompleterPrivate::proxy'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QCompletionModel
+    if not isinstance(value, (QCompletionModel, NoneType)):
+      raise TypeException('proxy', value, QCompletionModel, NoneType)
+    #  writes the data member QCompletionModel * QCompleterPrivate::proxy
+    self.uglySide.call(
+        'ritual_set_17QCompleterPrivate5proxy', self._addressOf(value),
+    )
+
+  @popup.SET
+  def _setPopup(self, value: QAbstractItemView) -> None:
+    """
+    Writes Qt's data member 'QAbstractItemView * QCompleterPrivate::popup'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAbstractItemView
+    if not isinstance(value, (QAbstractItemView, NoneType)):
+      raise TypeException('popup', value, QAbstractItemView, NoneType)
+    #  writes the data member QAbstractItemView * QCompleterPrivate::popup
+    self.uglySide.call(
+        'ritual_set_17QCompleterPrivate5popup', self._addressOf(value),
+    )
+
+  @mode.SET
+  def _setMode(self, value: QCompleter.CompletionMode) -> None:
+    """
+    Writes Qt's data member 'QCompleter::CompletionMode
+    QCompleterPrivate::mode'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QCompleter.CompletionMode):
+      raise TypeException('mode', value, QCompleter.CompletionMode)
+    #  writes the data member QCompleter::CompletionMode
+    #      QCompleterPrivate::mode
+    self.uglySide.call('ritual_set_17QCompleterPrivate4mode', value.value)
+
+  @filterMode.SET
+  def _setFilterMode(self, value: Qt.MatchFlags) -> None:
+    """
+    Writes Qt's data member 'Qt::MatchFlags QCompleterPrivate::filterMode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.MatchFlags):
+      raise TypeException('filterMode', value, Qt.MatchFlags)
+    #  writes the data member Qt::MatchFlags QCompleterPrivate::filterMode
+    self.uglySide.call(
+        'ritual_set_17QCompleterPrivate10filterMode', value.value,
+    )
+
+  @prefix.SET
+  def _setPrefix(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QCompleterPrivate::prefix'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('prefix', value, str)
+    #  writes the data member QString QCompleterPrivate::prefix
+    self.uglySide.call('ritual_set_17QCompleterPrivate6prefix', value)
+
+  @cs.SET
+  def _setCs(self, value: Qt.CaseSensitivity) -> None:
+    """
+    Writes Qt's data member 'Qt::CaseSensitivity QCompleterPrivate::cs'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.CaseSensitivity):
+      raise TypeException('cs', value, Qt.CaseSensitivity)
+    #  writes the data member Qt::CaseSensitivity QCompleterPrivate::cs
+    self.uglySide.call('ritual_set_17QCompleterPrivate2cs', value.value)
+
+  @role.SET
+  def _setRole(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCompleterPrivate::role'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('role', value, int)
+    #  writes the data member int QCompleterPrivate::role
+    self.uglySide.call('ritual_set_17QCompleterPrivate4role', value)
+
+  @column.SET
+  def _setColumn(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCompleterPrivate::column'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('column', value, int)
+    #  writes the data member int QCompleterPrivate::column
+    self.uglySide.call('ritual_set_17QCompleterPrivate6column', value)
+
+  @maxVisibleItems.SET
+  def _setMaxVisibleItems(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCompleterPrivate::maxVisibleItems'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maxVisibleItems', value, int)
+    #  writes the data member int QCompleterPrivate::maxVisibleItems
+    self.uglySide.call(
+        'ritual_set_17QCompleterPrivate15maxVisibleItems', value,
+    )
+
+  @sorting.SET
+  def _setSorting(self, value: QCompleter.ModelSorting) -> None:
+    """
+    Writes Qt's data member 'QCompleter::ModelSorting
+    QCompleterPrivate::sorting'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QCompleter.ModelSorting):
+      raise TypeException('sorting', value, QCompleter.ModelSorting)
+    #  writes the data member QCompleter::ModelSorting
+    #      QCompleterPrivate::sorting
+    self.uglySide.call('ritual_set_17QCompleterPrivate7sorting', value.value)
+
+  @wrap.SET
+  def _setWrap(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCompleterPrivate::wrap'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('wrap', value, bool)
+    #  writes the data member bool QCompleterPrivate::wrap
+    self.uglySide.call('ritual_set_17QCompleterPrivate4wrap', value)
+
+  @eatFocusOut.SET
+  def _setEatFocusOut(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCompleterPrivate::eatFocusOut'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('eatFocusOut', value, bool)
+    #  writes the data member bool QCompleterPrivate::eatFocusOut
+    self.uglySide.call('ritual_set_17QCompleterPrivate11eatFocusOut', value)
+
+  @popupRect.SET
+  def _setPopupRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QCompleterPrivate::popupRect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('popupRect', value, QRect)
+    #  writes the data member QRect QCompleterPrivate::popupRect
+    self.uglySide.call(
+        'ritual_set_17QCompleterPrivate9popupRect', self._valueOf(value),
+    )
+
+  @hiddenBecauseNoMatch.SET
+  def _setHiddenBecauseNoMatch(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCompleterPrivate::hiddenBecauseNoMatch'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hiddenBecauseNoMatch', value, bool)
+    #  writes the data member bool QCompleterPrivate::hiddenBecauseNoMatch
+    self.uglySide.call(
+        'ritual_set_17QCompleterPrivate20hiddenBecauseNoMatch', value,
+    )
 
   @overload(QModelIndex)
   @overload(QModelIndex, bool)
@@ -235,7 +569,6 @@ class QCompleterPrivate(QObjectPrivate):
     """
     #  QCompleter *QCompleterPrivate::q_func()
     address = self.uglySide.call('ritual_ZN17QCompleterPrivate6q_funcEv')
-    from . import QCompleter
     return QCompleter._cuteAt(address)
 
   @overload(QRect)

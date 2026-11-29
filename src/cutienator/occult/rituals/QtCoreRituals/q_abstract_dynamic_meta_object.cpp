@@ -137,3 +137,21 @@ QMetaObject *ritual_own_ZN26QAbstractDynamicMetaObject19toDynamicMetaObjectEP7QO
   return self->QAbstractDynamicMetaObject::toDynamicMetaObject(a0);
 }
 #endif  // !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QAbstractDynamicMetaObject::QAbstractDynamicMetaObject()
+extern "C" Q_DECL_EXPORT
+QAbstractDynamicMetaObject *ritual_ZN26QAbstractDynamicMetaObjectC1Ev() {
+  return new CuteQAbstractDynamicMetaObject();
+}
+
+//  QAbstractDynamicMetaObject::QAbstractDynamicMetaObject(const
+//      QAbstractDynamicMetaObject &other)
+extern "C" Q_DECL_EXPORT
+QAbstractDynamicMetaObject *ritual_ZN26QAbstractDynamicMetaObjectC1ERKS_(
+    const QAbstractDynamicMetaObject *other) {
+  return new CuteQAbstractDynamicMetaObject(*other);
+}

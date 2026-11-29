@@ -70,6 +70,12 @@
     ],
     "ritual_own_ZN30QQuickLabsPlatformFolderDialog6onShowEP21QPlatformDialogHelper": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickLabsPlatformFolderDialog8m_folder": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickLabsPlatformFolderDialog8m_folder": [
+      "nothing", "address", "address"
     ]
   }
 }

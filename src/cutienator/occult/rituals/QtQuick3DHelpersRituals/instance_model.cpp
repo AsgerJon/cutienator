@@ -138,3 +138,67 @@ int ritual_own_ZNK13InstanceModel8rowCountERK11QModelIndex(
     const QModelIndex *parent) {
   return self->InstanceModel::rowCount(*parent);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobjectdefs.h>
+
+//  reads the data member QQuick3DInstancing * InstanceModel::m_instancing
+extern "C" Q_DECL_EXPORT
+QQuick3DInstancing *ritual_get_13InstanceModel12m_instancing(
+    InstanceModel *self) {
+  return self->m_instancing;
+}
+
+//  writes the data member QQuick3DInstancing * InstanceModel::m_instancing
+extern "C" Q_DECL_EXPORT
+void ritual_set_13InstanceModel12m_instancing(
+    InstanceModel *self,
+    QQuick3DInstancing *value) {
+  self->m_instancing = value;
+}
+
+//  reads the data member QByteArray InstanceModel::m_instanceData
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_13InstanceModel14m_instanceData(InstanceModel *self) {
+  return &self->m_instanceData;
+}
+
+//  writes the data member QByteArray InstanceModel::m_instanceData
+extern "C" Q_DECL_EXPORT
+void ritual_set_13InstanceModel14m_instanceData(
+    InstanceModel *self,
+    const QByteArray *value) {
+  self->m_instanceData = *value;
+}
+
+//  reads the data member int InstanceModel::m_count
+extern "C" Q_DECL_EXPORT
+int ritual_get_13InstanceModel7m_count(InstanceModel *self) {
+  return self->m_count;
+}
+
+//  writes the data member int InstanceModel::m_count
+extern "C" Q_DECL_EXPORT
+void ritual_set_13InstanceModel7m_count(InstanceModel *self, int value) {
+  self->m_count = value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      InstanceModel::m_tableConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_13InstanceModel17m_tableConnection(
+    InstanceModel *self) {
+  return &self->m_tableConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      InstanceModel::m_tableConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_13InstanceModel17m_tableConnection(
+    InstanceModel *self,
+    const QMetaObject::Connection *value) {
+  self->m_tableConnection = *value;
+}

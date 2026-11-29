@@ -16,11 +16,15 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList, QMetaObject
 from ..Qt3DCore import Qt3DCore
 from ..Qt3DRender import Qt3DRender
+from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -48,6 +52,12 @@ class Scene2D(Qt3DRender.Render.BackendNode):
   'initializeSharedObject', 'syncFromFrontEnd', 'syncRenderControl',
   'registerObjectPickerEvents', 'unregisterObjectPickerEvents',
   'handlePickEvent'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's Qt3DRender::Render::Quick::Scene2D that Python can
+  read are attributes, 15 in all: 'm_surface', 'm_context', 'm_shareContext',
+  'm_rhi', 'm_renderThread', 'm_outputId', 'm_peerId', 'm_attachmentData',
+  'm_textureSize', 'm_initialized', 'm_renderInitialized', 'm_mouseEnabled',
+  'm_renderPolicy', 'm_entities', 'm_connections'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,6 +107,26 @@ class Scene2D(Qt3DRender.Render.BackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::Quick::Scene2D, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_surface = Field()
+  m_context = Field()
+  m_shareContext = Field()
+  m_rhi = Field()
+  m_renderThread = Field()
+  m_outputId = Field()
+  m_peerId = Field()
+  m_attachmentData = Field()
+  m_textureSize = Field()
+  m_initialized = Field()
+  m_renderInitialized = Field()
+  m_mouseEnabled = Field()
+  m_renderPolicy = Field()
+  m_entities = Field()
+  m_connections = Field()
 
   #  Virtual Variables
 
@@ -104,9 +134,481 @@ class Scene2D(Qt3DRender.Render.BackendNode):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_surface.GET
+  def _getM_surface(self) -> Optional[QOffscreenSurface]:
+    """
+    Reads Qt's data member 'QOffscreenSurface *
+    Qt3DRender::Render::Quick::Scene2D::m_surface'.
+    """
+    #  reads the data member QOffscreenSurface *
+    #      Qt3DRender::Render::Quick::Scene2D::m_surface
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render5Quick7Scene2D9m_surface',
+    )
+    from ..QtGui import QOffscreenSurface
+    return QOffscreenSurface._cuteAt(address)
+
+  @m_context.GET
+  def _getM_context(self) -> Optional[QOpenGLContext]:
+    """
+    Reads Qt's data member 'QOpenGLContext *
+    Qt3DRender::Render::Quick::Scene2D::m_context'.
+    """
+    #  reads the data member QOpenGLContext *
+    #      Qt3DRender::Render::Quick::Scene2D::m_context
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render5Quick7Scene2D9m_context',
+    )
+    from ..QtGui import QOpenGLContext
+    return QOpenGLContext._cuteAt(address)
+
+  @m_shareContext.GET
+  def _getM_shareContext(self) -> Optional[QOpenGLContext]:
+    """
+    Reads Qt's data member 'QOpenGLContext *
+    Qt3DRender::Render::Quick::Scene2D::m_shareContext'.
+    """
+    #  reads the data member QOpenGLContext *
+    #      Qt3DRender::Render::Quick::Scene2D::m_shareContext
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render5Quick7Scene2D14m_shareContext',
+    )
+    from ..QtGui import QOpenGLContext
+    return QOpenGLContext._cuteAt(address)
+
+  @m_rhi.GET
+  def _getM_rhi(self) -> Optional[QRhi]:
+    """
+    Reads Qt's data member 'QRhi *
+    Qt3DRender::Render::Quick::Scene2D::m_rhi'.
+    """
+    #  reads the data member QRhi * Qt3DRender::Render::Quick::Scene2D::m_rhi
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render5Quick7Scene2D5m_rhi',
+    )
+    from ..QtGui import QRhi
+    return QRhi._cuteAt(address)
+
+  @m_renderThread.GET
+  def _getM_renderThread(self) -> Optional[QThread]:
+    """
+    Reads Qt's data member 'QThread *
+    Qt3DRender::Render::Quick::Scene2D::m_renderThread'.
+    """
+    #  reads the data member QThread *
+    #      Qt3DRender::Render::Quick::Scene2D::m_renderThread
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render5Quick7Scene2D14m_renderThread',
+    )
+    from ..QtCore import QThread
+    return QThread._cuteAt(address)
+
+  @m_outputId.GET
+  def _getM_outputId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::Quick::Scene2D::m_outputId' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::Quick::Scene2D. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::Quick::Scene2D::m_outputId
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render5Quick7Scene2D10m_outputId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_peerId.GET
+  def _getM_peerId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::Quick::Scene2D::m_peerId' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::Quick::Scene2D. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::Quick::Scene2D::m_peerId
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render5Quick7Scene2D8m_peerId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_attachmentData.GET
+  def _getM_attachmentData(self) -> Qt3DRender.Render.Attachment:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::Attachment
+    Qt3DRender::Render::Quick::Scene2D::m_attachmentData' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DRender::Render::Quick::Scene2D. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member Qt3DRender::Render::Attachment
+    #      Qt3DRender::Render::Quick::Scene2D::m_attachmentData
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render5Quick7Scene2D16m_attachmentData',
+    )
+    return Qt3DRender.Render.Attachment._cuteInside(address, self)
+
+  @m_textureSize.GET
+  def _getM_textureSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize
+    Qt3DRender::Render::Quick::Scene2D::m_textureSize' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DRender::Render::Quick::Scene2D. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QSize
+    #      Qt3DRender::Render::Quick::Scene2D::m_textureSize
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render5Quick7Scene2D13m_textureSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_initialized.GET
+  def _getM_initialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Render::Quick::Scene2D::m_initialized'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::Render::Quick::Scene2D::m_initialized
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render5Quick7Scene2D13m_initialized',
+    )
+
+  @m_renderInitialized.GET
+  def _getM_renderInitialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Render::Quick::Scene2D::m_renderInitialized'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::Render::Quick::Scene2D::m_renderInitialized
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render5Quick7Scene2D19m_renderInitialized',
+    )
+
+  @m_mouseEnabled.GET
+  def _getM_mouseEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Render::Quick::Scene2D::m_mouseEnabled'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::Render::Quick::Scene2D::m_mouseEnabled
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render5Quick7Scene2D14m_mouseEnabled',
+    )
+
+  @m_renderPolicy.GET
+  def _getM_renderPolicy(self) -> Qt3DRender.Quick.QScene2D.RenderPolicy:
+    """
+    Reads Qt's data member 'Qt3DRender::Quick::QScene2D::RenderPolicy
+    Qt3DRender::Render::Quick::Scene2D::m_renderPolicy'.
+    """
+    #  reads the data member Qt3DRender::Quick::QScene2D::RenderPolicy
+    #      Qt3DRender::Render::Quick::Scene2D::m_renderPolicy
+    return Qt3DRender.Quick.QScene2D.RenderPolicy(self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render5Quick7Scene2D14m_renderPolicy',
+    ))
+
+  @m_entities.GET
+  def _getM_entities(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Reads Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::Quick::Scene2D::m_entities' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::Quick::Scene2D. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DRender::Render::Quick::Scene2D::m_entities
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render5Quick7Scene2D10m_entities',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteInside(address, self)
+
+  @m_connections.GET
+  def _getM_connections(self) -> QList[QMetaObject.Connection]:
+    """
+    Reads Qt's data member 'QList<QMetaObject::Connection>
+    Qt3DRender::Render::Quick::Scene2D::m_connections' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DRender::Render::Quick::Scene2D. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QMetaObject::Connection>
+    #      Qt3DRender::Render::Quick::Scene2D::m_connections
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render5Quick7Scene2D13m_connections',
+    )
+    return QList[QMetaObject.Connection]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_surface.SET
+  def _setM_surface(self, value: QOffscreenSurface) -> None:
+    """
+    Writes Qt's data member 'QOffscreenSurface *
+    Qt3DRender::Render::Quick::Scene2D::m_surface'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QOffscreenSurface
+    if not isinstance(value, (QOffscreenSurface, NoneType)):
+      raise TypeException('m_surface', value, QOffscreenSurface, NoneType)
+    #  writes the data member QOffscreenSurface *
+    #      Qt3DRender::Render::Quick::Scene2D::m_surface
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render5Quick7Scene2D9m_surface',
+        self._addressOf(value),
+    )
+
+  @m_context.SET
+  def _setM_context(self, value: QOpenGLContext) -> None:
+    """
+    Writes Qt's data member 'QOpenGLContext *
+    Qt3DRender::Render::Quick::Scene2D::m_context'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QOpenGLContext
+    if not isinstance(value, (QOpenGLContext, NoneType)):
+      raise TypeException('m_context', value, QOpenGLContext, NoneType)
+    #  writes the data member QOpenGLContext *
+    #      Qt3DRender::Render::Quick::Scene2D::m_context
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render5Quick7Scene2D9m_context',
+        self._addressOf(value),
+    )
+
+  @m_shareContext.SET
+  def _setM_shareContext(self, value: QOpenGLContext) -> None:
+    """
+    Writes Qt's data member 'QOpenGLContext *
+    Qt3DRender::Render::Quick::Scene2D::m_shareContext'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QOpenGLContext
+    if not isinstance(value, (QOpenGLContext, NoneType)):
+      raise TypeException('m_shareContext', value, QOpenGLContext, NoneType)
+    #  writes the data member QOpenGLContext *
+    #      Qt3DRender::Render::Quick::Scene2D::m_shareContext
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render5Quick7Scene2D14m_shareContext',
+        self._addressOf(value),
+    )
+
+  @m_rhi.SET
+  def _setM_rhi(self, value: QRhi) -> None:
+    """
+    Writes Qt's data member 'QRhi *
+    Qt3DRender::Render::Quick::Scene2D::m_rhi'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhi
+    if not isinstance(value, (QRhi, NoneType)):
+      raise TypeException('m_rhi', value, QRhi, NoneType)
+    #  writes the data member QRhi *
+    #      Qt3DRender::Render::Quick::Scene2D::m_rhi
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render5Quick7Scene2D5m_rhi',
+        self._addressOf(value),
+    )
+
+  @m_renderThread.SET
+  def _setM_renderThread(self, value: QThread) -> None:
+    """
+    Writes Qt's data member 'QThread *
+    Qt3DRender::Render::Quick::Scene2D::m_renderThread'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QThread
+    if not isinstance(value, (QThread, NoneType)):
+      raise TypeException('m_renderThread', value, QThread, NoneType)
+    #  writes the data member QThread *
+    #      Qt3DRender::Render::Quick::Scene2D::m_renderThread
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render5Quick7Scene2D14m_renderThread',
+        self._addressOf(value),
+    )
+
+  @m_outputId.SET
+  def _setM_outputId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::Quick::Scene2D::m_outputId'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_outputId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::Quick::Scene2D::m_outputId
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render5Quick7Scene2D10m_outputId',
+        self._valueOf(value),
+    )
+
+  @m_peerId.SET
+  def _setM_peerId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::Quick::Scene2D::m_peerId'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_peerId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::Quick::Scene2D::m_peerId
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render5Quick7Scene2D8m_peerId',
+        self._valueOf(value),
+    )
+
+  @m_attachmentData.SET
+  def _setM_attachmentData(
+      self,
+      value: Qt3DRender.Render.Attachment,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::Attachment
+    Qt3DRender::Render::Quick::Scene2D::m_attachmentData'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.Render.Attachment):
+      raise TypeException(
+          'm_attachmentData', value, Qt3DRender.Render.Attachment)
+    #  writes the data member Qt3DRender::Render::Attachment
+    #      Qt3DRender::Render::Quick::Scene2D::m_attachmentData
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render5Quick7Scene2D16m_attachmentData',
+        self._valueOf(value),
+    )
+
+  @m_textureSize.SET
+  def _setM_textureSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize
+    Qt3DRender::Render::Quick::Scene2D::m_textureSize'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_textureSize', value, QSize)
+    #  writes the data member QSize
+    #      Qt3DRender::Render::Quick::Scene2D::m_textureSize
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render5Quick7Scene2D13m_textureSize',
+        self._valueOf(value),
+    )
+
+  @m_initialized.SET
+  def _setM_initialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Render::Quick::Scene2D::m_initialized'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_initialized', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::Render::Quick::Scene2D::m_initialized
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render5Quick7Scene2D13m_initialized', value,
+    )
+
+  @m_renderInitialized.SET
+  def _setM_renderInitialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Render::Quick::Scene2D::m_renderInitialized'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_renderInitialized', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::Render::Quick::Scene2D::m_renderInitialized
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render5Quick7Scene2D19m_renderInitialized',
+        value,
+    )
+
+  @m_mouseEnabled.SET
+  def _setM_mouseEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Render::Quick::Scene2D::m_mouseEnabled'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_mouseEnabled', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::Render::Quick::Scene2D::m_mouseEnabled
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render5Quick7Scene2D14m_mouseEnabled',
+        value,
+    )
+
+  @m_renderPolicy.SET
+  def _setM_renderPolicy(
+      self,
+      value: Qt3DRender.Quick.QScene2D.RenderPolicy,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Quick::QScene2D::RenderPolicy
+    Qt3DRender::Render::Quick::Scene2D::m_renderPolicy'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.Quick.QScene2D.RenderPolicy):
+      raise TypeException(
+          'm_renderPolicy', value, Qt3DRender.Quick.QScene2D.RenderPolicy)
+    #  writes the data member Qt3DRender::Quick::QScene2D::RenderPolicy
+    #      Qt3DRender::Render::Quick::Scene2D::m_renderPolicy
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render5Quick7Scene2D14m_renderPolicy',
+        value.value,
+    )
+
+  @m_entities.SET
+  def _setM_entities(self, value: QList[Qt3DCore.QNodeId]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::Quick::Scene2D::m_entities'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.QNodeId](value)
+    if not isinstance(value, QList[Qt3DCore.QNodeId]):
+      raise TypeException('m_entities', value, QList[Qt3DCore.QNodeId])
+    #  writes the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DRender::Render::Quick::Scene2D::m_entities
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render5Quick7Scene2D10m_entities',
+        self._valueOf(value),
+    )
+
+  @m_connections.SET
+  def _setM_connections(self, value: QList[QMetaObject.Connection]) -> None:
+    """
+    Writes Qt's data member 'QList<QMetaObject::Connection>
+    Qt3DRender::Render::Quick::Scene2D::m_connections'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QMetaObject.Connection](value)
+    if not isinstance(value, QList[QMetaObject.Connection]):
+      raise TypeException(
+          'm_connections', value, QList[QMetaObject.Connection])
+    #  writes the data member QList<QMetaObject::Connection>
+    #      Qt3DRender::Render::Quick::Scene2D::m_connections
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render5Quick7Scene2D13m_connections',
+        self._valueOf(value),
+    )
 
   @overload(WAIT['Qt3DCore.QNodeId'])
   def setOutput(self, outputId: Qt3DCore.QNodeId) -> None:

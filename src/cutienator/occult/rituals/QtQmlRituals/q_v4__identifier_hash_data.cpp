@@ -36,3 +36,85 @@ void ritual_ZNK3QV418IdentifierHashData11markObjectsEPNS_9MarkStackE(
     QV4::MarkStack *markStack) {
   self->markObjects(markStack);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QV4::IdentifierHashData::alloc
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV418IdentifierHashData5alloc(
+    QV4::IdentifierHashData *self) {
+  return self->alloc;
+}
+
+//  writes the data member int QV4::IdentifierHashData::alloc
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV418IdentifierHashData5alloc(
+    QV4::IdentifierHashData *self,
+    int value) {
+  self->alloc = value;
+}
+
+//  reads the data member int QV4::IdentifierHashData::size
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV418IdentifierHashData4size(QV4::IdentifierHashData *self) {
+  return self->size;
+}
+
+//  writes the data member int QV4::IdentifierHashData::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV418IdentifierHashData4size(
+    QV4::IdentifierHashData *self,
+    int value) {
+  self->size = value;
+}
+
+//  reads the data member int QV4::IdentifierHashData::numBits
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV418IdentifierHashData7numBits(
+    QV4::IdentifierHashData *self) {
+  return self->numBits;
+}
+
+//  writes the data member int QV4::IdentifierHashData::numBits
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV418IdentifierHashData7numBits(
+    QV4::IdentifierHashData *self,
+    int value) {
+  self->numBits = value;
+}
+
+//  reads the data member IdentifierTable *
+//      QV4::IdentifierHashData::identifierTable
+extern "C" Q_DECL_EXPORT
+QV4::IdentifierTable *ritual_get_3QV418IdentifierHashData15identifierTable(
+    QV4::IdentifierHashData *self) {
+  return self->identifierTable;
+}
+
+//  writes the data member IdentifierTable *
+//      QV4::IdentifierHashData::identifierTable
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV418IdentifierHashData15identifierTable(
+    QV4::IdentifierHashData *self,
+    QV4::IdentifierTable *value) {
+  self->identifierTable = value;
+}
+
+//  reads the data member IdentifierHashEntry *
+//      QV4::IdentifierHashData::entries
+extern "C" Q_DECL_EXPORT
+QV4::IdentifierHashEntry *ritual_get_3QV418IdentifierHashData7entries(
+    QV4::IdentifierHashData *self) {
+  return self->entries;
+}
+
+//  writes the data member IdentifierHashEntry *
+//      QV4::IdentifierHashData::entries
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV418IdentifierHashData7entries(
+    QV4::IdentifierHashData *self,
+    QV4::IdentifierHashEntry *value) {
+  self->entries = value;
+}

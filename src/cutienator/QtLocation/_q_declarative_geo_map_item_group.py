@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -55,6 +57,9 @@ class QDeclarativeGeoMapItemGroup(QQuickItem):
   'mapItemOpacityChanged', 'addTransitionFinished',
   'removeTransitionFinished', 'classBegin', 'componentComplete',
   'onMapSizeChanged'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QDeclarativeGeoMapItemGroup that Python can read
+  are attributes, 2 in all: 'm_quickMap', 'm_parentGroup'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -154,12 +159,46 @@ class QDeclarativeGeoMapItemGroup(QQuickItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativeGeoMapItemGroup, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_quickMap = Field()
+  m_parentGroup = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_quickMap.GET
+  def _getM_quickMap(self) -> Optional[QDeclarativeGeoMap]:
+    """
+    Reads Qt's data member 'QDeclarativeGeoMap *
+    QDeclarativeGeoMapItemGroup::m_quickMap'.
+    """
+    #  reads the data member QDeclarativeGeoMap *
+    #      QDeclarativeGeoMapItemGroup::m_quickMap
+    address = self.uglySide.call(
+        'ritual_get_27QDeclarativeGeoMapItemGroup10m_quickMap',
+    )
+    from . import QDeclarativeGeoMap
+    return QDeclarativeGeoMap._cuteAt(address)
+
+  @m_parentGroup.GET
+  def _getM_parentGroup(self) -> Optional[QDeclarativeGeoMapItemGroup]:
+    """
+    Reads Qt's data member 'QDeclarativeGeoMapItemGroup *
+    QDeclarativeGeoMapItemGroup::m_parentGroup'.
+    """
+    #  reads the data member QDeclarativeGeoMapItemGroup *
+    #      QDeclarativeGeoMapItemGroup::m_parentGroup
+    address = self.uglySide.call(
+        'ritual_get_27QDeclarativeGeoMapItemGroup13m_parentGroup',
+    )
+    return QDeclarativeGeoMapItemGroup._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -220,6 +259,40 @@ class QDeclarativeGeoMapItemGroup(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_quickMap.SET
+  def _setM_quickMap(self, value: QDeclarativeGeoMap) -> None:
+    """
+    Writes Qt's data member 'QDeclarativeGeoMap *
+    QDeclarativeGeoMapItemGroup::m_quickMap'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QDeclarativeGeoMap
+    if not isinstance(value, (QDeclarativeGeoMap, NoneType)):
+      raise TypeException('m_quickMap', value, QDeclarativeGeoMap, NoneType)
+    #  writes the data member QDeclarativeGeoMap *
+    #      QDeclarativeGeoMapItemGroup::m_quickMap
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeGeoMapItemGroup10m_quickMap',
+        self._addressOf(value),
+    )
+
+  @m_parentGroup.SET
+  def _setM_parentGroup(self, value: QDeclarativeGeoMapItemGroup) -> None:
+    """
+    Writes Qt's data member 'QDeclarativeGeoMapItemGroup *
+    QDeclarativeGeoMapItemGroup::m_parentGroup'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QDeclarativeGeoMapItemGroup, NoneType)):
+      raise TypeException(
+          'm_parentGroup', value, QDeclarativeGeoMapItemGroup, NoneType)
+    #  writes the data member QDeclarativeGeoMapItemGroup *
+    #      QDeclarativeGeoMapItemGroup::m_parentGroup
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeGeoMapItemGroup13m_parentGroup',
+        self._addressOf(value),
+    )
 
   @overload(THIS)
   def setParentGroup(self, parentGroup: QDeclarativeGeoMapItemGroup) -> None:

@@ -14,7 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from ..QtCore import QStringList
 
 
 class QQmlXmlListModelQueryJob(CuteMixin, metaclass=MetaCute):
@@ -29,8 +36,11 @@ class QQmlXmlListModelQueryJob(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQmlXmlListModelQueryJob yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QQmlXmlListModelQueryJob yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlXmlListModelQueryJob that Python can read are attributes, 6 in all:
+  'queryId', 'data', 'query', 'roleNames', 'elementNames',
+  'elementAttributes'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +85,17 @@ class QQmlXmlListModelQueryJob(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlXmlListModelQueryJob, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  queryId = Field()
+  data = Field()
+  query = Field()
+  roleNames = Field()
+  elementNames = Field()
+  elementAttributes = Field()
 
   #  Virtual Variables
 
@@ -82,9 +103,177 @@ class QQmlXmlListModelQueryJob(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @queryId.GET
+  def _getQueryId(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlXmlListModelQueryJob::queryId'.
+    """
+    #  reads the data member int QQmlXmlListModelQueryJob::queryId
+    return self.uglySide.call(
+        'ritual_get_24QQmlXmlListModelQueryJob7queryId',
+    )
+
+  @data.GET
+  def _getData(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QQmlXmlListModelQueryJob::data' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlXmlListModelQueryJob. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QByteArray QQmlXmlListModelQueryJob::data
+    address = self.uglySide.call(
+        'ritual_get_24QQmlXmlListModelQueryJob4data',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @query.GET
+  def _getQuery(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlXmlListModelQueryJob::query'.
+    """
+    #  reads the data member QString QQmlXmlListModelQueryJob::query
+    return self.uglySide.call('ritual_get_24QQmlXmlListModelQueryJob5query')
+
+  @roleNames.GET
+  def _getRoleNames(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QQmlXmlListModelQueryJob::roleNames'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlXmlListModelQueryJob. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QStringList QQmlXmlListModelQueryJob::roleNames
+    address = self.uglySide.call(
+        'ritual_get_24QQmlXmlListModelQueryJob9roleNames',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @elementNames.GET
+  def _getElementNames(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QQmlXmlListModelQueryJob::elementNames' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlXmlListModelQueryJob. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList
+    #      QQmlXmlListModelQueryJob::elementNames
+    address = self.uglySide.call(
+        'ritual_get_24QQmlXmlListModelQueryJob12elementNames',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @elementAttributes.GET
+  def _getElementAttributes(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QQmlXmlListModelQueryJob::elementAttributes' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlXmlListModelQueryJob. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList
+    #      QQmlXmlListModelQueryJob::elementAttributes
+    address = self.uglySide.call(
+        'ritual_get_24QQmlXmlListModelQueryJob17elementAttributes',
+    )
+    return QStringList._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @queryId.SET
+  def _setQueryId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlXmlListModelQueryJob::queryId'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('queryId', value, int)
+    #  writes the data member int QQmlXmlListModelQueryJob::queryId
+    self.uglySide.call(
+        'ritual_set_24QQmlXmlListModelQueryJob7queryId', value,
+    )
+
+  @data.SET
+  def _setData(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QQmlXmlListModelQueryJob::data'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('data', value, QByteArray)
+    #  writes the data member QByteArray QQmlXmlListModelQueryJob::data
+    self.uglySide.call(
+        'ritual_set_24QQmlXmlListModelQueryJob4data', self._valueOf(value),
+    )
+
+  @query.SET
+  def _setQuery(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlXmlListModelQueryJob::query'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('query', value, str)
+    #  writes the data member QString QQmlXmlListModelQueryJob::query
+    self.uglySide.call('ritual_set_24QQmlXmlListModelQueryJob5query', value)
+
+  @roleNames.SET
+  def _setRoleNames(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QQmlXmlListModelQueryJob::roleNames'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('roleNames', value, QStringList)
+    #  writes the data member QStringList QQmlXmlListModelQueryJob::roleNames
+    self.uglySide.call(
+        'ritual_set_24QQmlXmlListModelQueryJob9roleNames',
+        self._valueOf(value),
+    )
+
+  @elementNames.SET
+  def _setElementNames(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QQmlXmlListModelQueryJob::elementNames'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('elementNames', value, QStringList)
+    #  writes the data member QStringList
+    #      QQmlXmlListModelQueryJob::elementNames
+    self.uglySide.call(
+        'ritual_set_24QQmlXmlListModelQueryJob12elementNames',
+        self._valueOf(value),
+    )
+
+  @elementAttributes.SET
+  def _setElementAttributes(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QQmlXmlListModelQueryJob::elementAttributes'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('elementAttributes', value, QStringList)
+    #  writes the data member QStringList
+    #      QQmlXmlListModelQueryJob::elementAttributes
+    self.uglySide.call(
+        'ritual_set_24QQmlXmlListModelQueryJob17elementAttributes',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,9 +283,59 @@ class QQmlXmlListModelQueryJob(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlXmlListModelQueryJob:
+    """
+    Gives a new QQmlXmlListModelQueryJob made by Qt's copy constructor: a C++
+    QQmlXmlListModelQueryJob of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQmlXmlListModelQueryJob(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlXmlListModelQueryJob:
+    """As '__copy__': C++ copies a QQmlXmlListModelQueryJob whole."""
+    return QQmlXmlListModelQueryJob(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlXmlListModelQueryJob::QQmlXmlListModelQueryJob()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlxmllistmodelqueryjob.html
+    """
+    #  QQmlXmlListModelQueryJob::QQmlXmlListModelQueryJob()
+    self._noteCreation(QQmlXmlListModelQueryJob, lambda: Rituals.call(
+        'ritual_ZN24QQmlXmlListModelQueryJobC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlXmlListModelQueryJob) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlXmlListModelQueryJob::QQmlXmlListModelQueryJob(const
+    QQmlXmlListModelQueryJob &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlxmllistmodelqueryjob.html
+
+    Parameters
+    ----------
+
+    other : QQmlXmlListModelQueryJob
+      Passed on as a value: Qt reads the C++ QQmlXmlListModelQueryJob, which
+      stays Python's own.
+    """
+    #  QQmlXmlListModelQueryJob::QQmlXmlListModelQueryJob(const
+    #      QQmlXmlListModelQueryJob &other)
+    self._noteCreation(QQmlXmlListModelQueryJob, lambda: Rituals.call(
+        'ritual_ZN24QQmlXmlListModelQueryJobC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

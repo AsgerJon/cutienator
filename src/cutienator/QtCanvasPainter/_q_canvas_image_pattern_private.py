@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -60,7 +62,10 @@ class QCanvasImagePatternPrivate(QCanvasBrushPrivate):
   that Python can call so far, 7 names in all: 'nextSerialNumber', 'clone',
   'equals', 'createPaint', 'get', 'create', 'getFromCanvasBrush'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QCanvasImagePatternPrivate that Python
+  can read are attributes, 10 in all: 'image', 'paint', 'tintColor', 'x',
+  'y', 'width', 'height', 'angle', 'changed', 'serialNumber'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -240,12 +245,138 @@ class QCanvasImagePatternPrivate(QCanvasBrushPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCanvasImagePatternPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  image = Field()
+  paint = Field()
+  tintColor = Field()
+  x = Field()
+  y = Field()
+  width = Field()
+  height = Field()
+  angle = Field()
+  changed = Field()
+  serialNumber = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @image.GET
+  def _getImage(self) -> QCanvasImage:
+    """
+    Reads Qt's data member 'QCanvasImage QCanvasImagePatternPrivate::image'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QCanvasImagePatternPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QCanvasImage QCanvasImagePatternPrivate::image
+    address = self.uglySide.call(
+        'ritual_get_26QCanvasImagePatternPrivate5image',
+    )
+    from . import QCanvasImage
+    return QCanvasImage._cuteInside(address, self)
+
+  @paint.GET
+  def _getPaint(self) -> QCPaint:
+    """
+    Reads Qt's data member 'QCPaint QCanvasImagePatternPrivate::paint' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QCanvasImagePatternPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QCPaint QCanvasImagePatternPrivate::paint
+    address = self.uglySide.call(
+        'ritual_get_26QCanvasImagePatternPrivate5paint',
+    )
+    from . import QCPaint
+    return QCPaint._cuteInside(address, self)
+
+  @tintColor.GET
+  def _getTintColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QCanvasImagePatternPrivate::tintColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QCanvasImagePatternPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QColor QCanvasImagePatternPrivate::tintColor
+    address = self.uglySide.call(
+        'ritual_get_26QCanvasImagePatternPrivate9tintColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @x.GET
+  def _getX(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCanvasImagePatternPrivate::x'.
+    """
+    #  reads the data member qreal QCanvasImagePatternPrivate::x
+    return self.uglySide.call('ritual_get_26QCanvasImagePatternPrivate1x')
+
+  @y.GET
+  def _getY(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCanvasImagePatternPrivate::y'.
+    """
+    #  reads the data member qreal QCanvasImagePatternPrivate::y
+    return self.uglySide.call('ritual_get_26QCanvasImagePatternPrivate1y')
+
+  @width.GET
+  def _getWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCanvasImagePatternPrivate::width'.
+    """
+    #  reads the data member qreal QCanvasImagePatternPrivate::width
+    return self.uglySide.call(
+        'ritual_get_26QCanvasImagePatternPrivate5width',
+    )
+
+  @height.GET
+  def _getHeight(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCanvasImagePatternPrivate::height'.
+    """
+    #  reads the data member qreal QCanvasImagePatternPrivate::height
+    return self.uglySide.call(
+        'ritual_get_26QCanvasImagePatternPrivate6height',
+    )
+
+  @angle.GET
+  def _getAngle(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCanvasImagePatternPrivate::angle'.
+    """
+    #  reads the data member qreal QCanvasImagePatternPrivate::angle
+    return self.uglySide.call(
+        'ritual_get_26QCanvasImagePatternPrivate5angle',
+    )
+
+  @changed.GET
+  def _getChanged(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCanvasImagePatternPrivate::changed'.
+    """
+    #  reads the data member bool QCanvasImagePatternPrivate::changed
+    return self.uglySide.call(
+        'ritual_get_26QCanvasImagePatternPrivate7changed',
+    )
+
+  @serialNumber.GET
+  def _getSerialNumber(self) -> int:
+    """
+    Reads Qt's data member 'uint QCanvasImagePatternPrivate::serialNumber'.
+    """
+    #  reads the data member uint QCanvasImagePatternPrivate::serialNumber
+    return self.uglySide.call(
+        'ritual_get_26QCanvasImagePatternPrivate12serialNumber',
+    )
 
   @overload(QCanvasBrushPrivate)
   def equals(self, other: QCanvasBrushPrivate) -> bool:
@@ -307,6 +438,138 @@ class QCanvasImagePatternPrivate(QCanvasBrushPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @image.SET
+  def _setImage(self, value: QCanvasImage) -> None:
+    """
+    Writes Qt's data member 'QCanvasImage QCanvasImagePatternPrivate::image'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QCanvasImage
+    if not isinstance(value, QCanvasImage):
+      raise TypeException('image', value, QCanvasImage)
+    #  writes the data member QCanvasImage QCanvasImagePatternPrivate::image
+    self.uglySide.call(
+        'ritual_set_26QCanvasImagePatternPrivate5image',
+        self._valueOf(value),
+    )
+
+  @paint.SET
+  def _setPaint(self, value: QCPaint) -> None:
+    """
+    Writes Qt's data member 'QCPaint QCanvasImagePatternPrivate::paint'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QCPaint
+    if not isinstance(value, QCPaint):
+      raise TypeException('paint', value, QCPaint)
+    #  writes the data member QCPaint QCanvasImagePatternPrivate::paint
+    self.uglySide.call(
+        'ritual_set_26QCanvasImagePatternPrivate5paint',
+        self._valueOf(value),
+    )
+
+  @tintColor.SET
+  def _setTintColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QCanvasImagePatternPrivate::tintColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('tintColor', value, QColor)
+    #  writes the data member QColor QCanvasImagePatternPrivate::tintColor
+    self.uglySide.call(
+        'ritual_set_26QCanvasImagePatternPrivate9tintColor',
+        self._valueOf(value),
+    )
+
+  @x.SET
+  def _setX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCanvasImagePatternPrivate::x'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('x', value, int, float)
+    #  writes the data member qreal QCanvasImagePatternPrivate::x
+    self.uglySide.call('ritual_set_26QCanvasImagePatternPrivate1x', value)
+
+  @y.SET
+  def _setY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCanvasImagePatternPrivate::y'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('y', value, int, float)
+    #  writes the data member qreal QCanvasImagePatternPrivate::y
+    self.uglySide.call('ritual_set_26QCanvasImagePatternPrivate1y', value)
+
+  @width.SET
+  def _setWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCanvasImagePatternPrivate::width'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('width', value, int, float)
+    #  writes the data member qreal QCanvasImagePatternPrivate::width
+    self.uglySide.call(
+        'ritual_set_26QCanvasImagePatternPrivate5width', value,
+    )
+
+  @height.SET
+  def _setHeight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCanvasImagePatternPrivate::height'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('height', value, int, float)
+    #  writes the data member qreal QCanvasImagePatternPrivate::height
+    self.uglySide.call(
+        'ritual_set_26QCanvasImagePatternPrivate6height', value,
+    )
+
+  @angle.SET
+  def _setAngle(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCanvasImagePatternPrivate::angle'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('angle', value, int, float)
+    #  writes the data member qreal QCanvasImagePatternPrivate::angle
+    self.uglySide.call(
+        'ritual_set_26QCanvasImagePatternPrivate5angle', value,
+    )
+
+  @changed.SET
+  def _setChanged(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCanvasImagePatternPrivate::changed'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('changed', value, bool)
+    #  writes the data member bool QCanvasImagePatternPrivate::changed
+    self.uglySide.call(
+        'ritual_set_26QCanvasImagePatternPrivate7changed', value,
+    )
+
+  @serialNumber.SET
+  def _setSerialNumber(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QCanvasImagePatternPrivate::serialNumber'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('serialNumber', value, int)
+    #  writes the data member uint QCanvasImagePatternPrivate::serialNumber
+    self.uglySide.call(
+        'ritual_set_26QCanvasImagePatternPrivate12serialNumber', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

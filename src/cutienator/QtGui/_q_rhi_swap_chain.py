@@ -10,7 +10,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
@@ -59,7 +61,11 @@ class QRhiSwapChain(QRhiResource):
   'setShadingRateMap', 'currentPixelSize', 'currentFrameCommandBuffer',
   'currentFrameRenderTarget', 'surfacePixelSize', 'isFormatSupported',
   'newCompatibleRenderPassDescriptor', 'createOrResize', 'hdrInfo'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QRhiSwapChain that Python can read are attributes, 9 in all: 'm_window',
+  'm_flags', 'm_format', 'm_depthStencil', 'm_sampleCount',
+  'm_renderPassDesc', 'm_currentPixelSize', 'm_proxyData',
+  'm_shadingRateMap'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -189,12 +195,134 @@ class QRhiSwapChain(QRhiResource):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiSwapChain, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_window = Field()
+  m_flags = Field()
+  m_format = Field()
+  m_depthStencil = Field()
+  m_sampleCount = Field()
+  m_renderPassDesc = Field()
+  m_currentPixelSize = Field()
+  m_proxyData = Field()
+  m_shadingRateMap = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_window.GET
+  def _getM_window(self) -> Optional[QWindow]:
+    """
+    Reads Qt's data member 'QWindow * QRhiSwapChain::m_window'.
+    """
+    #  reads the data member QWindow * QRhiSwapChain::m_window
+    address = self.uglySide.call('ritual_get_13QRhiSwapChain8m_window')
+    from . import QWindow
+    return QWindow._cuteAt(address)
+
+  @m_flags.GET
+  def _getM_flags(self) -> Flags:
+    """
+    Reads Qt's data member 'QRhiSwapChain::Flags QRhiSwapChain::m_flags'.
+    """
+    #  reads the data member Flags QRhiSwapChain::m_flags
+    return QRhiSwapChain.Flags(self.uglySide.call(
+        'ritual_get_13QRhiSwapChain7m_flags',
+    ))
+
+  @m_format.GET
+  def _getM_format(self) -> Format:
+    """
+    Reads Qt's data member 'QRhiSwapChain::Format QRhiSwapChain::m_format'.
+    """
+    #  reads the data member Format QRhiSwapChain::m_format
+    return QRhiSwapChain.Format(self.uglySide.call(
+        'ritual_get_13QRhiSwapChain8m_format',
+    ))
+
+  @m_depthStencil.GET
+  def _getM_depthStencil(self) -> Optional[QRhiRenderBuffer]:
+    """
+    Reads Qt's data member 'QRhiRenderBuffer *
+    QRhiSwapChain::m_depthStencil'.
+    """
+    #  reads the data member QRhiRenderBuffer * QRhiSwapChain::m_depthStencil
+    address = self.uglySide.call(
+        'ritual_get_13QRhiSwapChain14m_depthStencil',
+    )
+    from . import QRhiRenderBuffer
+    return QRhiRenderBuffer._cuteAt(address)
+
+  @m_sampleCount.GET
+  def _getM_sampleCount(self) -> int:
+    """
+    Reads Qt's data member 'int QRhiSwapChain::m_sampleCount'.
+    """
+    #  reads the data member int QRhiSwapChain::m_sampleCount
+    return self.uglySide.call('ritual_get_13QRhiSwapChain13m_sampleCount')
+
+  @m_renderPassDesc.GET
+  def _getM_renderPassDesc(self) -> Optional[QRhiRenderPassDescriptor]:
+    """
+    Reads Qt's data member 'QRhiRenderPassDescriptor *
+    QRhiSwapChain::m_renderPassDesc'.
+    """
+    #  reads the data member QRhiRenderPassDescriptor *
+    #      QRhiSwapChain::m_renderPassDesc
+    address = self.uglySide.call(
+        'ritual_get_13QRhiSwapChain16m_renderPassDesc',
+    )
+    from . import QRhiRenderPassDescriptor
+    return QRhiRenderPassDescriptor._cuteAt(address)
+
+  @m_currentPixelSize.GET
+  def _getM_currentPixelSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QRhiSwapChain::m_currentPixelSize' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QRhiSwapChain. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QSize QRhiSwapChain::m_currentPixelSize
+    address = self.uglySide.call(
+        'ritual_get_13QRhiSwapChain18m_currentPixelSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_proxyData.GET
+  def _getM_proxyData(self) -> QRhiSwapChainProxyData:
+    """
+    Reads Qt's data member 'QRhiSwapChainProxyData
+    QRhiSwapChain::m_proxyData' in place: what it gives stands for the member
+    itself, and a change made through it changes this QRhiSwapChain. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QRhiSwapChainProxyData
+    #      QRhiSwapChain::m_proxyData
+    address = self.uglySide.call('ritual_get_13QRhiSwapChain11m_proxyData')
+    from . import QRhiSwapChainProxyData
+    return QRhiSwapChainProxyData._cuteInside(address, self)
+
+  @m_shadingRateMap.GET
+  def _getM_shadingRateMap(self) -> Optional[QRhiShadingRateMap]:
+    """
+    Reads Qt's data member 'QRhiShadingRateMap *
+    QRhiSwapChain::m_shadingRateMap'.
+    """
+    #  reads the data member QRhiShadingRateMap *
+    #      QRhiSwapChain::m_shadingRateMap
+    address = self.uglySide.call(
+        'ritual_get_13QRhiSwapChain16m_shadingRateMap',
+    )
+    from . import QRhiShadingRateMap
+    return QRhiShadingRateMap._cuteAt(address)
 
   def resourceType(self) -> QRhiResource.Type:
     """
@@ -379,6 +507,137 @@ class QRhiSwapChain(QRhiResource):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_window.SET
+  def _setM_window(self, value: QWindow) -> None:
+    """
+    Writes Qt's data member 'QWindow * QRhiSwapChain::m_window'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QWindow
+    if not isinstance(value, (QWindow, NoneType)):
+      raise TypeException('m_window', value, QWindow, NoneType)
+    #  writes the data member QWindow * QRhiSwapChain::m_window
+    self.uglySide.call(
+        'ritual_set_13QRhiSwapChain8m_window', self._addressOf(value),
+    )
+
+  @m_flags.SET
+  def _setM_flags(self, value: Flags) -> None:
+    """
+    Writes Qt's data member 'QRhiSwapChain::Flags QRhiSwapChain::m_flags'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiSwapChain.Flags):
+      raise TypeException('m_flags', value, QRhiSwapChain.Flags)
+    #  writes the data member Flags QRhiSwapChain::m_flags
+    self.uglySide.call('ritual_set_13QRhiSwapChain7m_flags', value.value)
+
+  @m_format.SET
+  def _setM_format(self, value: Format) -> None:
+    """
+    Writes Qt's data member 'QRhiSwapChain::Format QRhiSwapChain::m_format'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiSwapChain.Format):
+      raise TypeException('m_format', value, QRhiSwapChain.Format)
+    #  writes the data member Format QRhiSwapChain::m_format
+    self.uglySide.call('ritual_set_13QRhiSwapChain8m_format', value.value)
+
+  @m_depthStencil.SET
+  def _setM_depthStencil(self, value: QRhiRenderBuffer) -> None:
+    """
+    Writes Qt's data member 'QRhiRenderBuffer *
+    QRhiSwapChain::m_depthStencil'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QRhiRenderBuffer
+    if not isinstance(value, (QRhiRenderBuffer, NoneType)):
+      raise TypeException(
+          'm_depthStencil', value, QRhiRenderBuffer, NoneType)
+    #  writes the data member QRhiRenderBuffer *
+    #      QRhiSwapChain::m_depthStencil
+    self.uglySide.call(
+        'ritual_set_13QRhiSwapChain14m_depthStencil', self._addressOf(value),
+    )
+
+  @m_sampleCount.SET
+  def _setM_sampleCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRhiSwapChain::m_sampleCount'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_sampleCount', value, int)
+    #  writes the data member int QRhiSwapChain::m_sampleCount
+    self.uglySide.call('ritual_set_13QRhiSwapChain13m_sampleCount', value)
+
+  @m_renderPassDesc.SET
+  def _setM_renderPassDesc(self, value: QRhiRenderPassDescriptor) -> None:
+    """
+    Writes Qt's data member 'QRhiRenderPassDescriptor *
+    QRhiSwapChain::m_renderPassDesc'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QRhiRenderPassDescriptor
+    if not isinstance(value, (QRhiRenderPassDescriptor, NoneType)):
+      raise TypeException(
+          'm_renderPassDesc', value, QRhiRenderPassDescriptor, NoneType)
+    #  writes the data member QRhiRenderPassDescriptor *
+    #      QRhiSwapChain::m_renderPassDesc
+    self.uglySide.call(
+        'ritual_set_13QRhiSwapChain16m_renderPassDesc',
+        self._addressOf(value),
+    )
+
+  @m_currentPixelSize.SET
+  def _setM_currentPixelSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QRhiSwapChain::m_currentPixelSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_currentPixelSize', value, QSize)
+    #  writes the data member QSize QRhiSwapChain::m_currentPixelSize
+    self.uglySide.call(
+        'ritual_set_13QRhiSwapChain18m_currentPixelSize',
+        self._valueOf(value),
+    )
+
+  @m_proxyData.SET
+  def _setM_proxyData(self, value: QRhiSwapChainProxyData) -> None:
+    """
+    Writes Qt's data member 'QRhiSwapChainProxyData
+    QRhiSwapChain::m_proxyData'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QRhiSwapChainProxyData
+    if not isinstance(value, QRhiSwapChainProxyData):
+      raise TypeException('m_proxyData', value, QRhiSwapChainProxyData)
+    #  writes the data member QRhiSwapChainProxyData
+    #      QRhiSwapChain::m_proxyData
+    self.uglySide.call(
+        'ritual_set_13QRhiSwapChain11m_proxyData', self._valueOf(value),
+    )
+
+  @m_shadingRateMap.SET
+  def _setM_shadingRateMap(self, value: QRhiShadingRateMap) -> None:
+    """
+    Writes Qt's data member 'QRhiShadingRateMap *
+    QRhiSwapChain::m_shadingRateMap'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QRhiShadingRateMap
+    if not isinstance(value, (QRhiShadingRateMap, NoneType)):
+      raise TypeException(
+          'm_shadingRateMap', value, QRhiShadingRateMap, NoneType)
+    #  writes the data member QRhiShadingRateMap *
+    #      QRhiSwapChain::m_shadingRateMap
+    self.uglySide.call(
+        'ritual_set_13QRhiSwapChain16m_shadingRateMap',
+        self._addressOf(value),
+    )
 
   @overload(QWindow)
   @overload(NoneType)

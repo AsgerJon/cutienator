@@ -16,10 +16,12 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from . import QQuick3DInstancing, QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -47,7 +49,9 @@ class QQuick3DInstanceList(QQuick3DInstancing):
   Python can call so far, 8 names in all: 'metaObject', 'tr',
   'getInstanceBuffer', 'instanceCount', 'instanceCountChanged',
   'handleInstanceChange', 'onInstanceDestroyed', 'generateInstanceData'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DInstanceList that Python can read are attributes, 3 in all:
+  'm_dirty', 'm_instanceData', 'm_instances'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -170,12 +174,59 @@ class QQuick3DInstanceList(QQuick3DInstancing):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DInstanceList, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_dirty = Field()
+  m_instanceData = Field()
+  m_instances = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dirty.GET
+  def _getM_dirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DInstanceList::m_dirty'.
+    """
+    #  reads the data member bool QQuick3DInstanceList::m_dirty
+    return self.uglySide.call('ritual_get_20QQuick3DInstanceList7m_dirty')
+
+  @m_instanceData.GET
+  def _getM_instanceData(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QQuick3DInstanceList::m_instanceData'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DInstanceList. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArray QQuick3DInstanceList::m_instanceData
+    address = self.uglySide.call(
+        'ritual_get_20QQuick3DInstanceList14m_instanceData',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_instances.GET
+  def _getM_instances(self) -> QList[QQuick3DInstanceListEntry]:
+    """
+    Reads Qt's data member 'QList<QQuick3DInstanceListEntry *>
+    QQuick3DInstanceList::m_instances' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuick3DInstanceList. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuick3DInstanceListEntry *>
+    #      QQuick3DInstanceList::m_instances
+    address = self.uglySide.call(
+        'ritual_get_20QQuick3DInstanceList11m_instances',
+    )
+    from . import QQuick3DInstanceListEntry
+    return QList[QQuick3DInstanceListEntry]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -213,6 +264,53 @@ class QQuick3DInstanceList(QQuick3DInstancing):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dirty.SET
+  def _setM_dirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DInstanceList::m_dirty'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dirty', value, bool)
+    #  writes the data member bool QQuick3DInstanceList::m_dirty
+    self.uglySide.call('ritual_set_20QQuick3DInstanceList7m_dirty', value)
+
+  @m_instanceData.SET
+  def _setM_instanceData(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QQuick3DInstanceList::m_instanceData'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_instanceData', value, QByteArray)
+    #  writes the data member QByteArray QQuick3DInstanceList::m_instanceData
+    self.uglySide.call(
+        'ritual_set_20QQuick3DInstanceList14m_instanceData',
+        self._valueOf(value),
+    )
+
+  @m_instances.SET
+  def _setM_instances(self, value: QList[QQuick3DInstanceListEntry]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuick3DInstanceListEntry *>
+    QQuick3DInstanceList::m_instances'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DInstanceListEntry
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DInstanceListEntry](value)
+    if not isinstance(value, QList[QQuick3DInstanceListEntry]):
+      raise TypeException(
+          'm_instances', value, QList[QQuick3DInstanceListEntry])
+    #  writes the data member QList<QQuick3DInstanceListEntry *>
+    #      QQuick3DInstanceList::m_instances
+    self.uglySide.call(
+        'ritual_set_20QQuick3DInstanceList11m_instances',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

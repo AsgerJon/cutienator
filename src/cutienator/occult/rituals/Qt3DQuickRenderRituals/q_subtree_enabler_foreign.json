@@ -8,6 +8,8 @@
     "ritual_ZN22QSubtreeEnablerForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN22QSubtreeEnablerForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN22QSubtreeEnablerForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN22QSubtreeEnablerForeignC1Ev": ["address"],
+    "ritual_ZN22QSubtreeEnablerForeignC1ERKS_": ["address", "address"]
   }
 }

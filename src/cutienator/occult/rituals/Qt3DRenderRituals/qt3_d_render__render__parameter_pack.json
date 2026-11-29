@@ -26,6 +26,15 @@
     ],
     "ritual_drop_Qt3DRender_Render_ParameterPack__QList_Qt3DCore_QNodeId": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render13ParameterPackC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render13ParameterPack7m_peers": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render13ParameterPack7m_peers": [
+      "nothing", "address", "address"
     ]
   }
 }

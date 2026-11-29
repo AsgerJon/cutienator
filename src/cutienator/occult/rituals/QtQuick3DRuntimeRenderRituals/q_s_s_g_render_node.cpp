@@ -204,3 +204,184 @@ extern "C" Q_DECL_EXPORT
 float ritual_ZN14QSSGRenderNode13signedSquaredEf(float val) {
   return QSSGRenderNode::signedSquared(val);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DUtils/6.12.0/QtQuick3DUtils/private/qssgutils_p.h>
+#include <QtCore/qstring.h>
+
+//  reads the data member QVector3D QSSGRenderNode::pivot
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_14QSSGRenderNode5pivot(QSSGRenderNode *self) {
+  return &self->pivot;
+}
+
+//  writes the data member QVector3D QSSGRenderNode::pivot
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSSGRenderNode5pivot(
+    QSSGRenderNode *self,
+    const QVector3D *value) {
+  self->pivot = *value;
+}
+
+//  reads the data member int QSSGRenderNode::staticFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QSSGRenderNode11staticFlags(QSSGRenderNode *self) {
+  return self->staticFlags;
+}
+
+//  writes the data member int QSSGRenderNode::staticFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSSGRenderNode11staticFlags(
+    QSSGRenderNode *self,
+    int value) {
+  self->staticFlags = value;
+}
+
+//  reads the data member float QSSGRenderNode::localOpacity
+extern "C" Q_DECL_EXPORT
+float ritual_get_14QSSGRenderNode12localOpacity(QSSGRenderNode *self) {
+  return self->localOpacity;
+}
+
+//  writes the data member float QSSGRenderNode::localOpacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSSGRenderNode12localOpacity(
+    QSSGRenderNode *self,
+    float value) {
+  self->localOpacity = value;
+}
+
+//  reads the data member FlagT QSSGRenderNode::flags
+extern "C" Q_DECL_EXPORT
+QSSGRenderNode::FlagT ritual_get_14QSSGRenderNode5flags(
+    QSSGRenderNode *self) {
+  return self->flags;
+}
+
+//  writes the data member FlagT QSSGRenderNode::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSSGRenderNode5flags(
+    QSSGRenderNode *self,
+    QSSGRenderNode::FlagT value) {
+  self->flags = value;
+}
+
+//  reads the data member QMatrix4x4 QSSGRenderNode::localTransform
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_14QSSGRenderNode14localTransform(
+    QSSGRenderNode *self) {
+  return &self->localTransform;
+}
+
+//  writes the data member QMatrix4x4 QSSGRenderNode::localTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSSGRenderNode14localTransform(
+    QSSGRenderNode *self,
+    const QMatrix4x4 *value) {
+  self->localTransform = *value;
+}
+
+//  reads the data member QSSGRenderRoot ** QSSGRenderNode::rootNodeRef
+extern "C" Q_DECL_EXPORT
+QSSGRenderRoot **ritual_get_14QSSGRenderNode11rootNodeRef(
+    QSSGRenderNode *self) {
+  return self->rootNodeRef;
+}
+
+//  writes the data member QSSGRenderRoot ** QSSGRenderNode::rootNodeRef
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSSGRenderNode11rootNodeRef(
+    QSSGRenderNode *self,
+    QSSGRenderRoot **value) {
+  self->rootNodeRef = value;
+}
+
+//  reads the data member QSSGRenderNode * QSSGRenderNode::parent
+extern "C" Q_DECL_EXPORT
+QSSGRenderNode *ritual_get_14QSSGRenderNode6parent(QSSGRenderNode *self) {
+  return self->parent;
+}
+
+//  writes the data member QSSGRenderNode * QSSGRenderNode::parent
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSSGRenderNode6parent(
+    QSSGRenderNode *self,
+    QSSGRenderNode *value) {
+  self->parent = value;
+}
+
+//  reads the data member QSSGRenderNode * QSSGRenderNode::nextSibling
+extern "C" Q_DECL_EXPORT
+QSSGRenderNode *ritual_get_14QSSGRenderNode11nextSibling(
+    QSSGRenderNode *self) {
+  return self->nextSibling;
+}
+
+//  writes the data member QSSGRenderNode * QSSGRenderNode::nextSibling
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSSGRenderNode11nextSibling(
+    QSSGRenderNode *self,
+    QSSGRenderNode *value) {
+  self->nextSibling = value;
+}
+
+//  reads the data member QSSGRenderNode * QSSGRenderNode::previousSibling
+extern "C" Q_DECL_EXPORT
+QSSGRenderNode *ritual_get_14QSSGRenderNode15previousSibling(
+    QSSGRenderNode *self) {
+  return self->previousSibling;
+}
+
+//  writes the data member QSSGRenderNode * QSSGRenderNode::previousSibling
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSSGRenderNode15previousSibling(
+    QSSGRenderNode *self,
+    QSSGRenderNode *value) {
+  self->previousSibling = value;
+}
+
+//  reads the data member QSSGRenderNode * QSSGRenderNode::instanceRoot
+extern "C" Q_DECL_EXPORT
+QSSGRenderNode *ritual_get_14QSSGRenderNode12instanceRoot(
+    QSSGRenderNode *self) {
+  return self->instanceRoot;
+}
+
+//  writes the data member QSSGRenderNode * QSSGRenderNode::instanceRoot
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSSGRenderNode12instanceRoot(
+    QSSGRenderNode *self,
+    QSSGRenderNode *value) {
+  self->instanceRoot = value;
+}
+
+//  reads the data member QSSGRenderNodeTag QSSGRenderNode::tag
+extern "C" Q_DECL_EXPORT
+QSSGRenderFlag *ritual_get_14QSSGRenderNode3tag(QSSGRenderNode *self) {
+  return &self->tag;
+}
+
+//  writes the data member QSSGRenderNodeTag QSSGRenderNode::tag
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSSGRenderNode3tag(
+    QSSGRenderNode *self,
+    const QSSGRenderFlag *value) {
+  self->tag = *value;
+}
+
+//  reads the data member QString QSSGRenderNode::debugObjectName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QSSGRenderNode15debugObjectName(QSSGRenderNode *self) {
+  return new QString(self->debugObjectName);
+}
+
+//  writes the data member QString QSSGRenderNode::debugObjectName
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSSGRenderNode15debugObjectName(
+    QSSGRenderNode *self,
+    const QString *value) {
+  self->debugObjectName = *value;
+}

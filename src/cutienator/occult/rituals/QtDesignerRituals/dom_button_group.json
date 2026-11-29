@@ -33,6 +33,26 @@
     "ritual_list_add_DomButtonGroup_ptr": ["nothing", "address", "address"],
     "ritual_list_size_DomButtonGroup_ptr": ["long long", "address"],
     "ritual_list_at_DomButtonGroup_ptr": ["address", "address", "long long"],
-    "ritual_list_drop_DomButtonGroup_ptr": ["nothing", "address"]
+    "ritual_list_drop_DomButtonGroup_ptr": ["nothing", "address"],
+    "ritual_get_14DomButtonGroup11m_attr_name": ["text", "address"],
+    "ritual_set_14DomButtonGroup11m_attr_name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_14DomButtonGroup15m_has_attr_name": ["bool", "address"],
+    "ritual_set_14DomButtonGroup15m_has_attr_name": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14DomButtonGroup10m_children": ["unsigned int", "address"],
+    "ritual_set_14DomButtonGroup10m_children": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14DomButtonGroup10m_property": ["address", "address"],
+    "ritual_set_14DomButtonGroup10m_property": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14DomButtonGroup11m_attribute": ["address", "address"],
+    "ritual_set_14DomButtonGroup11m_attribute": [
+      "nothing", "address", "address"
+    ]
   }
 }

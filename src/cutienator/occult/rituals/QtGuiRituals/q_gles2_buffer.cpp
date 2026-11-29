@@ -342,3 +342,81 @@ void ritual_own_ZN12QGles2Buffer41endFullDynamicBufferUpdateForCurrentFrameEv(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+#include <QtCore/qbytearray.h>
+
+//  reads the data member quint32 QGles2Buffer::nonZeroSize
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_12QGles2Buffer11nonZeroSize(QGles2Buffer *self) {
+  return self->nonZeroSize;
+}
+
+//  writes the data member quint32 QGles2Buffer::nonZeroSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QGles2Buffer11nonZeroSize(
+    QGles2Buffer *self,
+    quint32 value) {
+  self->nonZeroSize = value;
+}
+
+//  reads the data member GLuint QGles2Buffer::buffer
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_12QGles2Buffer6buffer(QGles2Buffer *self) {
+  return self->buffer;
+}
+
+//  writes the data member GLuint QGles2Buffer::buffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QGles2Buffer6buffer(QGles2Buffer *self, GLuint value) {
+  self->buffer = value;
+}
+
+//  reads the data member GLenum QGles2Buffer::targetForDataOps
+extern "C" Q_DECL_EXPORT
+GLenum ritual_get_12QGles2Buffer16targetForDataOps(QGles2Buffer *self) {
+  return self->targetForDataOps;
+}
+
+//  writes the data member GLenum QGles2Buffer::targetForDataOps
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QGles2Buffer16targetForDataOps(
+    QGles2Buffer *self,
+    GLenum value) {
+  self->targetForDataOps = value;
+}
+
+//  reads the data member QByteArray QGles2Buffer::data
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_12QGles2Buffer4data(QGles2Buffer *self) {
+  return &self->data;
+}
+
+//  writes the data member QByteArray QGles2Buffer::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QGles2Buffer4data(
+    QGles2Buffer *self,
+    const QByteArray *value) {
+  self->data = *value;
+}
+
+//  reads the data member UsageState QGles2Buffer::usageState
+extern "C" Q_DECL_EXPORT
+QGles2Buffer::UsageState *ritual_get_12QGles2Buffer10usageState(
+    QGles2Buffer *self) {
+  return &self->usageState;
+}
+
+//  writes the data member UsageState QGles2Buffer::usageState
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QGles2Buffer10usageState(
+    QGles2Buffer *self,
+    const QGles2Buffer::UsageState *value) {
+  self->usageState = *value;
+}
+
+#endif  // QT_CONFIG(opengl)

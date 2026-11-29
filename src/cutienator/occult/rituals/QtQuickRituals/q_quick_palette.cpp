@@ -279,3 +279,22 @@ void ritual_ZN13QQuickPalette13setColorGroupEN8QPalette10ColorGroupERK8QPointerI
   }
   qFatal("no member function named %s here", notifier);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPalette::ColorGroup QQuickPalette::m_currentGroup
+extern "C" Q_DECL_EXPORT
+QPalette::ColorGroup ritual_get_13QQuickPalette14m_currentGroup(
+    QQuickPalette *self) {
+  return self->m_currentGroup;
+}
+
+//  writes the data member QPalette::ColorGroup QQuickPalette::m_currentGroup
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuickPalette14m_currentGroup(
+    QQuickPalette *self,
+    QPalette::ColorGroup value) {
+  self->m_currentGroup = value;
+}

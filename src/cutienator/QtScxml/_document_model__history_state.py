@@ -16,10 +16,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import DocumentModel
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -48,7 +51,9 @@ class HistoryState(DocumentModel.AbstractState, DocumentModel.StateOrTransition)
   Every function of Qt's DocumentModel::HistoryState that has a ritual and
   that Python can call so far, 4 names in all: 'add', 'defaultConfiguration',
   'asHistoryState', 'accept'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's DocumentModel::HistoryState that
+  Python can read are attributes, 2 in all: 'type', 'children'; see the
+  section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -114,6 +119,13 @@ class HistoryState(DocumentModel.AbstractState, DocumentModel.StateOrTransition)
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DocumentModel::HistoryState, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  type = Field()
+  children = Field()
 
   #  Virtual Variables
 
@@ -121,9 +133,71 @@ class HistoryState(DocumentModel.AbstractState, DocumentModel.StateOrTransition)
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @type.GET
+  def _getType(self) -> Type:
+    """
+    Reads Qt's data member 'DocumentModel::HistoryState::Type
+    DocumentModel::HistoryState::type'.
+    """
+    #  reads the data member Type DocumentModel::HistoryState::type
+    return HistoryState.Type(self.uglySide.call(
+        'ritual_get_13DocumentModel12HistoryState4type',
+    ))
+
+  @children.GET
+  def _getChildren(self) -> QList[DocumentModel.StateOrTransition]:
+    """
+    Reads Qt's data member 'QList<DocumentModel::StateOrTransition *>
+    DocumentModel::HistoryState::children' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    DocumentModel::HistoryState. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<StateOrTransition *>
+    #      DocumentModel::HistoryState::children
+    address = self.uglySide.call(
+        'ritual_get_13DocumentModel12HistoryState8children',
+    )
+    return QList[DocumentModel.StateOrTransition]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @type.SET
+  def _setType(self, value: Type) -> None:
+    """
+    Writes Qt's data member 'DocumentModel::HistoryState::Type
+    DocumentModel::HistoryState::type'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, HistoryState.Type):
+      raise TypeException('type', value, HistoryState.Type)
+    #  writes the data member Type DocumentModel::HistoryState::type
+    self.uglySide.call(
+        'ritual_set_13DocumentModel12HistoryState4type', value.value,
+    )
+
+  @children.SET
+  def _setChildren(
+      self,
+      value: QList[DocumentModel.StateOrTransition],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<DocumentModel::StateOrTransition *>
+    DocumentModel::HistoryState::children'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[DocumentModel.StateOrTransition](value)
+    if not isinstance(value, QList[DocumentModel.StateOrTransition]):
+      raise TypeException(
+          'children', value, QList[DocumentModel.StateOrTransition])
+    #  writes the data member QList<StateOrTransition *>
+    #      DocumentModel::HistoryState::children
+    self.uglySide.call(
+        'ritual_set_13DocumentModel12HistoryState8children',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

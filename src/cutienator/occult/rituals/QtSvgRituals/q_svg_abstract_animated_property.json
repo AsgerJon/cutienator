@@ -55,6 +55,28 @@
     ],
     "ritual_drop_QSvgAbstractAnimatedProperty__QList_qreal": [
       "nothing", "address"
+    ],
+    "ritual_get_28QSvgAbstractAnimatedProperty11m_keyFrames": [
+      "address", "address"
+    ],
+    "ritual_set_28QSvgAbstractAnimatedProperty11m_keyFrames": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSvgAbstractAnimatedProperty19m_interpolatedValue": [
+      "address", "address"
+    ],
+    "ritual_set_28QSvgAbstractAnimatedProperty19m_interpolatedValue": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSvgAbstractAnimatedProperty14m_propertyName": [
+      "text", "address"
+    ],
+    "ritual_set_28QSvgAbstractAnimatedProperty14m_propertyName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_28QSvgAbstractAnimatedProperty6m_type": ["int", "address"],
+    "ritual_set_28QSvgAbstractAnimatedProperty6m_type": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -717,3 +717,353 @@ bool ritual_take_QValue3DAxisFormatterPrivate(
     void *call) {
   return static_cast<CuteQValue3DAxisFormatterPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+#include <QtCore/qlocale.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QValue3DAxisFormatter *
+//      QValue3DAxisFormatterPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QValue3DAxisFormatter *ritual_get_28QValue3DAxisFormatterPrivate5q_ptr(
+    QValue3DAxisFormatterPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QValue3DAxisFormatter *
+//      QValue3DAxisFormatterPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QValue3DAxisFormatterPrivate5q_ptr(
+    QValue3DAxisFormatterPrivate *self,
+    QValue3DAxisFormatter *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member bool
+//      QValue3DAxisFormatterPrivate::m_needsRecalculate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QValue3DAxisFormatterPrivate18m_needsRecalculate(
+    QValue3DAxisFormatterPrivate *self) {
+  return self->m_needsRecalculate;
+}
+
+//  writes the data member bool
+//      QValue3DAxisFormatterPrivate::m_needsRecalculate
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QValue3DAxisFormatterPrivate18m_needsRecalculate(
+    QValue3DAxisFormatterPrivate *self,
+    bool value) {
+  self->m_needsRecalculate = value;
+}
+
+//  reads the data member float QValue3DAxisFormatterPrivate::m_min
+extern "C" Q_DECL_EXPORT
+float ritual_get_28QValue3DAxisFormatterPrivate5m_min(
+    QValue3DAxisFormatterPrivate *self) {
+  return self->m_min;
+}
+
+//  writes the data member float QValue3DAxisFormatterPrivate::m_min
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QValue3DAxisFormatterPrivate5m_min(
+    QValue3DAxisFormatterPrivate *self,
+    float value) {
+  self->m_min = value;
+}
+
+//  reads the data member float QValue3DAxisFormatterPrivate::m_max
+extern "C" Q_DECL_EXPORT
+float ritual_get_28QValue3DAxisFormatterPrivate5m_max(
+    QValue3DAxisFormatterPrivate *self) {
+  return self->m_max;
+}
+
+//  writes the data member float QValue3DAxisFormatterPrivate::m_max
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QValue3DAxisFormatterPrivate5m_max(
+    QValue3DAxisFormatterPrivate *self,
+    float value) {
+  self->m_max = value;
+}
+
+//  reads the data member float
+//      QValue3DAxisFormatterPrivate::m_rangeNormalizer
+extern "C" Q_DECL_EXPORT
+float ritual_get_28QValue3DAxisFormatterPrivate17m_rangeNormalizer(
+    QValue3DAxisFormatterPrivate *self) {
+  return self->m_rangeNormalizer;
+}
+
+//  writes the data member float
+//      QValue3DAxisFormatterPrivate::m_rangeNormalizer
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QValue3DAxisFormatterPrivate17m_rangeNormalizer(
+    QValue3DAxisFormatterPrivate *self,
+    float value) {
+  self->m_rangeNormalizer = value;
+}
+
+//  reads the data member QList<float>
+//      QValue3DAxisFormatterPrivate::m_gridPositions
+extern "C" Q_DECL_EXPORT
+QList<float> *ritual_get_28QValue3DAxisFormatterPrivate15m_gridPositions(
+    QValue3DAxisFormatterPrivate *self) {
+  return &self->m_gridPositions;
+}
+
+//  writes the data member QList<float>
+//      QValue3DAxisFormatterPrivate::m_gridPositions
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QValue3DAxisFormatterPrivate15m_gridPositions(
+    QValue3DAxisFormatterPrivate *self,
+    const QList<float> *value) {
+  self->m_gridPositions = *value;
+}
+
+//  reads the data member QList<float>
+//      QValue3DAxisFormatterPrivate::m_subGridPositions
+extern "C" Q_DECL_EXPORT
+QList<float> *ritual_get_28QValue3DAxisFormatterPrivate18m_subGridPositions(
+    QValue3DAxisFormatterPrivate *self) {
+  return &self->m_subGridPositions;
+}
+
+//  writes the data member QList<float>
+//      QValue3DAxisFormatterPrivate::m_subGridPositions
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QValue3DAxisFormatterPrivate18m_subGridPositions(
+    QValue3DAxisFormatterPrivate *self,
+    const QList<float> *value) {
+  self->m_subGridPositions = *value;
+}
+
+//  reads the data member QList<float>
+//      QValue3DAxisFormatterPrivate::m_labelPositions
+extern "C" Q_DECL_EXPORT
+QList<float> *ritual_get_28QValue3DAxisFormatterPrivate16m_labelPositions(
+    QValue3DAxisFormatterPrivate *self) {
+  return &self->m_labelPositions;
+}
+
+//  writes the data member QList<float>
+//      QValue3DAxisFormatterPrivate::m_labelPositions
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QValue3DAxisFormatterPrivate16m_labelPositions(
+    QValue3DAxisFormatterPrivate *self,
+    const QList<float> *value) {
+  self->m_labelPositions = *value;
+}
+
+//  reads the data member QStringList
+//      QValue3DAxisFormatterPrivate::m_labelStrings
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_28QValue3DAxisFormatterPrivate14m_labelStrings(
+    QValue3DAxisFormatterPrivate *self) {
+  return &self->m_labelStrings;
+}
+
+//  writes the data member QStringList
+//      QValue3DAxisFormatterPrivate::m_labelStrings
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QValue3DAxisFormatterPrivate14m_labelStrings(
+    QValue3DAxisFormatterPrivate *self,
+    const QList<QString> *value) {
+  self->m_labelStrings = *value;
+}
+
+//  reads the data member QValue3DAxis * QValue3DAxisFormatterPrivate::m_axis
+extern "C" Q_DECL_EXPORT
+QValue3DAxis *ritual_get_28QValue3DAxisFormatterPrivate6m_axis(
+    QValue3DAxisFormatterPrivate *self) {
+  return self->m_axis;
+}
+
+//  writes the data member QValue3DAxis *
+//      QValue3DAxisFormatterPrivate::m_axis
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QValue3DAxisFormatterPrivate6m_axis(
+    QValue3DAxisFormatterPrivate *self,
+    QValue3DAxis *value) {
+  self->m_axis = value;
+}
+
+//  reads the data member QString
+//      QValue3DAxisFormatterPrivate::m_previousLabelFormat
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_28QValue3DAxisFormatterPrivate21m_previousLabelFormat(
+    QValue3DAxisFormatterPrivate *self) {
+  return new QString(self->m_previousLabelFormat);
+}
+
+//  writes the data member QString
+//      QValue3DAxisFormatterPrivate::m_previousLabelFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QValue3DAxisFormatterPrivate21m_previousLabelFormat(
+    QValue3DAxisFormatterPrivate *self,
+    const QString *value) {
+  self->m_previousLabelFormat = *value;
+}
+
+//  reads the data member QByteArray
+//      QValue3DAxisFormatterPrivate::m_labelFormatArray
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_28QValue3DAxisFormatterPrivate18m_labelFormatArray(
+    QValue3DAxisFormatterPrivate *self) {
+  return &self->m_labelFormatArray;
+}
+
+//  writes the data member QByteArray
+//      QValue3DAxisFormatterPrivate::m_labelFormatArray
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QValue3DAxisFormatterPrivate18m_labelFormatArray(
+    QValue3DAxisFormatterPrivate *self,
+    const QByteArray *value) {
+  self->m_labelFormatArray = *value;
+}
+
+//  reads the data member Utils::ParamType
+//      QValue3DAxisFormatterPrivate::m_preparsedParamType
+extern "C" Q_DECL_EXPORT
+Utils::ParamType ritual_get_28QValue3DAxisFormatterPrivate20m_preparsedParamType(
+    QValue3DAxisFormatterPrivate *self) {
+  return self->m_preparsedParamType;
+}
+
+//  writes the data member Utils::ParamType
+//      QValue3DAxisFormatterPrivate::m_preparsedParamType
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QValue3DAxisFormatterPrivate20m_preparsedParamType(
+    QValue3DAxisFormatterPrivate *self,
+    Utils::ParamType value) {
+  self->m_preparsedParamType = value;
+}
+
+//  reads the data member bool QValue3DAxisFormatterPrivate::m_allowNegatives
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QValue3DAxisFormatterPrivate16m_allowNegatives(
+    QValue3DAxisFormatterPrivate *self) {
+  return self->m_allowNegatives;
+}
+
+//  writes the data member bool
+//      QValue3DAxisFormatterPrivate::m_allowNegatives
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QValue3DAxisFormatterPrivate16m_allowNegatives(
+    QValue3DAxisFormatterPrivate *self,
+    bool value) {
+  self->m_allowNegatives = value;
+}
+
+//  reads the data member bool QValue3DAxisFormatterPrivate::m_allowZero
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QValue3DAxisFormatterPrivate11m_allowZero(
+    QValue3DAxisFormatterPrivate *self) {
+  return self->m_allowZero;
+}
+
+//  writes the data member bool QValue3DAxisFormatterPrivate::m_allowZero
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QValue3DAxisFormatterPrivate11m_allowZero(
+    QValue3DAxisFormatterPrivate *self,
+    bool value) {
+  self->m_allowZero = value;
+}
+
+//  reads the data member QLocale QValue3DAxisFormatterPrivate::m_locale
+extern "C" Q_DECL_EXPORT
+QLocale *ritual_get_28QValue3DAxisFormatterPrivate8m_locale(
+    QValue3DAxisFormatterPrivate *self) {
+  return &self->m_locale;
+}
+
+//  writes the data member QLocale QValue3DAxisFormatterPrivate::m_locale
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QValue3DAxisFormatterPrivate8m_locale(
+    QValue3DAxisFormatterPrivate *self,
+    const QLocale *value) {
+  self->m_locale = *value;
+}
+
+//  reads the data member QString
+//      QValue3DAxisFormatterPrivate::m_formatPreStr
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_28QValue3DAxisFormatterPrivate14m_formatPreStr(
+    QValue3DAxisFormatterPrivate *self) {
+  return new QString(self->m_formatPreStr);
+}
+
+//  writes the data member QString
+//      QValue3DAxisFormatterPrivate::m_formatPreStr
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QValue3DAxisFormatterPrivate14m_formatPreStr(
+    QValue3DAxisFormatterPrivate *self,
+    const QString *value) {
+  self->m_formatPreStr = *value;
+}
+
+//  reads the data member QString
+//      QValue3DAxisFormatterPrivate::m_formatPostStr
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_28QValue3DAxisFormatterPrivate15m_formatPostStr(
+    QValue3DAxisFormatterPrivate *self) {
+  return new QString(self->m_formatPostStr);
+}
+
+//  writes the data member QString
+//      QValue3DAxisFormatterPrivate::m_formatPostStr
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QValue3DAxisFormatterPrivate15m_formatPostStr(
+    QValue3DAxisFormatterPrivate *self,
+    const QString *value) {
+  self->m_formatPostStr = *value;
+}
+
+//  reads the data member int QValue3DAxisFormatterPrivate::m_formatPrecision
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QValue3DAxisFormatterPrivate17m_formatPrecision(
+    QValue3DAxisFormatterPrivate *self) {
+  return self->m_formatPrecision;
+}
+
+//  writes the data member int
+//      QValue3DAxisFormatterPrivate::m_formatPrecision
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QValue3DAxisFormatterPrivate17m_formatPrecision(
+    QValue3DAxisFormatterPrivate *self,
+    int value) {
+  self->m_formatPrecision = value;
+}
+
+//  reads the data member char QValue3DAxisFormatterPrivate::m_formatSpec
+extern "C" Q_DECL_EXPORT
+char ritual_get_28QValue3DAxisFormatterPrivate12m_formatSpec(
+    QValue3DAxisFormatterPrivate *self) {
+  return self->m_formatSpec;
+}
+
+//  writes the data member char QValue3DAxisFormatterPrivate::m_formatSpec
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QValue3DAxisFormatterPrivate12m_formatSpec(
+    QValue3DAxisFormatterPrivate *self,
+    char value) {
+  self->m_formatSpec = value;
+}
+
+//  reads the data member bool QValue3DAxisFormatterPrivate::m_cLocaleInUse
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QValue3DAxisFormatterPrivate14m_cLocaleInUse(
+    QValue3DAxisFormatterPrivate *self) {
+  return self->m_cLocaleInUse;
+}
+
+//  writes the data member bool QValue3DAxisFormatterPrivate::m_cLocaleInUse
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QValue3DAxisFormatterPrivate14m_cLocaleInUse(
+    QValue3DAxisFormatterPrivate *self,
+    bool value) {
+  self->m_cLocaleInUse = value;
+}

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -48,7 +50,11 @@ class QSSGRenderTextureData(QSSGRenderGraphObject):
   Python can call so far, 11 names in all: 'textureData', 'setTextureData',
   'size', 'setSize', 'depth', 'setDepth', 'format', 'setFormat',
   'hasTransparency', 'setHasTransparency', 'version'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSSGRenderTextureData that Python can read are attributes, 7 in all:
+  'debugObjectName', 'm_textureData', 'm_size', 'm_depth',
+  'm_textureDataVersion', 'm_format', 'm_hasTransparency'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,12 +97,108 @@ class QSSGRenderTextureData(QSSGRenderGraphObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRenderTextureData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  debugObjectName = Field()
+  m_textureData = Field()
+  m_size = Field()
+  m_depth = Field()
+  m_textureDataVersion = Field()
+  m_format = Field()
+  m_hasTransparency = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @debugObjectName.GET
+  def _getDebugObjectName(self) -> str:
+    """
+    Reads Qt's data member 'QString QSSGRenderTextureData::debugObjectName'.
+    """
+    #  reads the data member QString QSSGRenderTextureData::debugObjectName
+    return self.uglySide.call(
+        'ritual_get_21QSSGRenderTextureData15debugObjectName',
+    )
+
+  @m_textureData.GET
+  def _getM_textureData(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QSSGRenderTextureData::m_textureData'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGRenderTextureData. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArray QSSGRenderTextureData::m_textureData
+    address = self.uglySide.call(
+        'ritual_get_21QSSGRenderTextureData13m_textureData',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_size.GET
+  def _getM_size(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QSSGRenderTextureData::m_size' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSSGRenderTextureData. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QSize QSSGRenderTextureData::m_size
+    address = self.uglySide.call('ritual_get_21QSSGRenderTextureData6m_size')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_depth.GET
+  def _getM_depth(self) -> int:
+    """
+    Reads Qt's data member 'int QSSGRenderTextureData::m_depth'.
+    """
+    #  reads the data member int QSSGRenderTextureData::m_depth
+    return self.uglySide.call('ritual_get_21QSSGRenderTextureData7m_depth')
+
+  @m_textureDataVersion.GET
+  def _getM_textureDataVersion(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QSSGRenderTextureData::m_textureDataVersion'.
+    """
+    #  reads the data member quint32
+    #      QSSGRenderTextureData::m_textureDataVersion
+    return self.uglySide.call(
+        'ritual_get_21QSSGRenderTextureData20m_textureDataVersion',
+    )
+
+  @m_format.GET
+  def _getM_format(self) -> QSSGRenderTextureFormat:
+    """
+    Reads Qt's data member 'QSSGRenderTextureFormat
+    QSSGRenderTextureData::m_format' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSSGRenderTextureData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGRenderTextureFormat
+    #      QSSGRenderTextureData::m_format
+    address = self.uglySide.call(
+        'ritual_get_21QSSGRenderTextureData8m_format',
+    )
+    from ..QtQuick3DUtils import QSSGRenderTextureFormat
+    return QSSGRenderTextureFormat._cuteInside(address, self)
+
+  @m_hasTransparency.GET
+  def _getM_hasTransparency(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSSGRenderTextureData::m_hasTransparency'.
+    """
+    #  reads the data member bool QSSGRenderTextureData::m_hasTransparency
+    return self.uglySide.call(
+        'ritual_get_21QSSGRenderTextureData17m_hasTransparency',
+    )
 
   def textureData(self) -> QByteArray:
     """
@@ -190,6 +292,104 @@ class QSSGRenderTextureData(QSSGRenderGraphObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @debugObjectName.SET
+  def _setDebugObjectName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSSGRenderTextureData::debugObjectName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('debugObjectName', value, str)
+    #  writes the data member QString QSSGRenderTextureData::debugObjectName
+    self.uglySide.call(
+        'ritual_set_21QSSGRenderTextureData15debugObjectName', value,
+    )
+
+  @m_textureData.SET
+  def _setM_textureData(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QSSGRenderTextureData::m_textureData'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_textureData', value, QByteArray)
+    #  writes the data member QByteArray QSSGRenderTextureData::m_textureData
+    self.uglySide.call(
+        'ritual_set_21QSSGRenderTextureData13m_textureData',
+        self._valueOf(value),
+    )
+
+  @m_size.SET
+  def _setM_size(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QSSGRenderTextureData::m_size'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_size', value, QSize)
+    #  writes the data member QSize QSSGRenderTextureData::m_size
+    self.uglySide.call(
+        'ritual_set_21QSSGRenderTextureData6m_size', self._valueOf(value),
+    )
+
+  @m_depth.SET
+  def _setM_depth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSSGRenderTextureData::m_depth'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_depth', value, int)
+    #  writes the data member int QSSGRenderTextureData::m_depth
+    self.uglySide.call('ritual_set_21QSSGRenderTextureData7m_depth', value)
+
+  @m_textureDataVersion.SET
+  def _setM_textureDataVersion(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QSSGRenderTextureData::m_textureDataVersion'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_textureDataVersion', value, int)
+    #  writes the data member quint32
+    #      QSSGRenderTextureData::m_textureDataVersion
+    self.uglySide.call(
+        'ritual_set_21QSSGRenderTextureData20m_textureDataVersion', value,
+    )
+
+  @m_format.SET
+  def _setM_format(self, value: QSSGRenderTextureFormat) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderTextureFormat
+    QSSGRenderTextureData::m_format'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick3DUtils import QSSGRenderTextureFormat
+    if not isinstance(value, QSSGRenderTextureFormat):
+      raise TypeException('m_format', value, QSSGRenderTextureFormat)
+    #  writes the data member QSSGRenderTextureFormat
+    #      QSSGRenderTextureData::m_format
+    self.uglySide.call(
+        'ritual_set_21QSSGRenderTextureData8m_format', self._valueOf(value),
+    )
+
+  @m_hasTransparency.SET
+  def _setM_hasTransparency(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSSGRenderTextureData::m_hasTransparency'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasTransparency', value, bool)
+    #  writes the data member bool QSSGRenderTextureData::m_hasTransparency
+    self.uglySide.call(
+        'ritual_set_21QSSGRenderTextureData17m_hasTransparency', value,
+    )
 
   @overload(QByteArray)
   def setTextureData(self, data: QByteArray) -> None:

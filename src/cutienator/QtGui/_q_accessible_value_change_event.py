@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -47,7 +49,9 @@ class QAccessibleValueChangeEvent(QAccessibleEvent):
 
   Every function of Qt's QAccessibleValueChangeEvent that has a ritual and
   that Python can call so far, 2 names in all: 'setValue', 'value'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QAccessibleValueChangeEvent that Python can read are attributes, 1 in all:
+  'm_value'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,12 +94,33 @@ class QAccessibleValueChangeEvent(QAccessibleEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAccessibleValueChangeEvent, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_value = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_value.GET
+  def _getM_value(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QAccessibleValueChangeEvent::m_value' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QAccessibleValueChangeEvent. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVariant QAccessibleValueChangeEvent::m_value
+    address = self.uglySide.call(
+        'ritual_get_27QAccessibleValueChangeEvent7m_value',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
 
   def value(self) -> QVariant:
     """
@@ -120,6 +145,21 @@ class QAccessibleValueChangeEvent(QAccessibleEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_value.SET
+  def _setM_value(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QAccessibleValueChangeEvent::m_value'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_value', value, QVariant)
+    #  writes the data member QVariant QAccessibleValueChangeEvent::m_value
+    self.uglySide.call(
+        'ritual_set_27QAccessibleValueChangeEvent7m_value',
+        self._valueOf(value),
+    )
 
   @overload(QVariant)
   def setValue(self, val: QVariant) -> None:

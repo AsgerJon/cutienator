@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -36,7 +38,9 @@ class Decoder(CuteMixin, metaclass=MetaCute):
   call so far, 6 names in all: 'dynamicTableSize', 'dynamicTableCapacity',
   'maxDynamicTableCapacity', 'setMaxDynamicTableSize',
   'setMaxHeaderListSize', 'handleStreamError'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's HPack::Decoder that Python
+  can read are attributes, 2 in all: 'headerListSize', 'maxHeaderListSize';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,12 +95,35 @@ class Decoder(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's HPack::Decoder, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  headerListSize = Field()
+  maxHeaderListSize = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @headerListSize.GET
+  def _getHeaderListSize(self) -> int:
+    """
+    Reads Qt's data member 'quint64 HPack::Decoder::headerListSize'.
+    """
+    #  reads the data member quint64 HPack::Decoder::headerListSize
+    return self.uglySide.call('ritual_get_5HPack7Decoder14headerListSize')
+
+  @maxHeaderListSize.GET
+  def _getMaxHeaderListSize(self) -> int:
+    """
+    Reads Qt's data member 'quint32 HPack::Decoder::maxHeaderListSize'.
+    """
+    #  reads the data member quint32 HPack::Decoder::maxHeaderListSize
+    return self.uglySide.call('ritual_get_5HPack7Decoder17maxHeaderListSize')
 
   def dynamicTableSize(self) -> int:
     """
@@ -135,6 +162,28 @@ class Decoder(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @headerListSize.SET
+  def _setHeaderListSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64 HPack::Decoder::headerListSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('headerListSize', value, int)
+    #  writes the data member quint64 HPack::Decoder::headerListSize
+    self.uglySide.call('ritual_set_5HPack7Decoder14headerListSize', value)
+
+  @maxHeaderListSize.SET
+  def _setMaxHeaderListSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 HPack::Decoder::maxHeaderListSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maxHeaderListSize', value, int)
+    #  writes the data member quint32 HPack::Decoder::maxHeaderListSize
+    self.uglySide.call('ritual_set_5HPack7Decoder17maxHeaderListSize', value)
 
   @overload(int)
   def setMaxDynamicTableSize(self, size: int) -> None:

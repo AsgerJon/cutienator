@@ -107,3 +107,94 @@ void ritual_ZN10QQmlSslKeyD1Ev(QQmlSslKey *self) {
 }
 
 #endif  // QT_CONFIG(qml_ssl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_ssl)
+
+//  QQmlSslKey::QQmlSslKey()
+extern "C" Q_DECL_EXPORT
+QQmlSslKey *ritual_ZN10QQmlSslKeyC1Ev() {
+  return new QQmlSslKey();
+}
+
+//  QQmlSslKey::QQmlSslKey(const QQmlSslKey &other)
+extern "C" Q_DECL_EXPORT
+QQmlSslKey *ritual_ZN10QQmlSslKeyC1ERKS_(const QQmlSslKey *other) {
+  return new QQmlSslKey(*other);
+}
+
+//  reads the data member QString QQmlSslKey::m_keyFile
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_10QQmlSslKey9m_keyFile(QQmlSslKey *self) {
+  return new QString(self->m_keyFile);
+}
+
+//  writes the data member QString QQmlSslKey::m_keyFile
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QQmlSslKey9m_keyFile(
+    QQmlSslKey *self,
+    const QString *value) {
+  self->m_keyFile = *value;
+}
+
+//  reads the data member QByteArray QQmlSslKey::m_keyPassPhrase
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_10QQmlSslKey15m_keyPassPhrase(QQmlSslKey *self) {
+  return &self->m_keyPassPhrase;
+}
+
+//  writes the data member QByteArray QQmlSslKey::m_keyPassPhrase
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QQmlSslKey15m_keyPassPhrase(
+    QQmlSslKey *self,
+    const QByteArray *value) {
+  self->m_keyPassPhrase = *value;
+}
+
+//  reads the data member QSsl::KeyAlgorithm QQmlSslKey::m_keyAlgorithm
+extern "C" Q_DECL_EXPORT
+QSsl::KeyAlgorithm ritual_get_10QQmlSslKey14m_keyAlgorithm(
+    QQmlSslKey *self) {
+  return self->m_keyAlgorithm;
+}
+
+//  writes the data member QSsl::KeyAlgorithm QQmlSslKey::m_keyAlgorithm
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QQmlSslKey14m_keyAlgorithm(
+    QQmlSslKey *self,
+    QSsl::KeyAlgorithm value) {
+  self->m_keyAlgorithm = value;
+}
+
+//  reads the data member QSsl::EncodingFormat QQmlSslKey::m_keyFormat
+extern "C" Q_DECL_EXPORT
+QSsl::EncodingFormat ritual_get_10QQmlSslKey11m_keyFormat(QQmlSslKey *self) {
+  return self->m_keyFormat;
+}
+
+//  writes the data member QSsl::EncodingFormat QQmlSslKey::m_keyFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QQmlSslKey11m_keyFormat(
+    QQmlSslKey *self,
+    QSsl::EncodingFormat value) {
+  self->m_keyFormat = value;
+}
+
+//  reads the data member QSsl::KeyType QQmlSslKey::m_keyType
+extern "C" Q_DECL_EXPORT
+QSsl::KeyType ritual_get_10QQmlSslKey9m_keyType(QQmlSslKey *self) {
+  return self->m_keyType;
+}
+
+//  writes the data member QSsl::KeyType QQmlSslKey::m_keyType
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QQmlSslKey9m_keyType(
+    QQmlSslKey *self,
+    QSsl::KeyType value) {
+  self->m_keyType = value;
+}
+
+#endif  // QT_CONFIG(qml_ssl)

@@ -13,6 +13,13 @@
     "ritual_ZNK14PropertyPathId9storageIdE6QFlagsIN4QQSK9StateFlagEE": [
       "unsigned int", "address", "int"
     ],
-    "ritual_ZN14PropertyPathIdD1Ev": ["nothing", "address"]
+    "ritual_ZN14PropertyPathIdD1Ev": ["nothing", "address"],
+    "ritual_ZN14PropertyPathIdC1ERKS_": ["address", "address"],
+    "ritual_get_14PropertyPathId10m_property": ["int", "address"],
+    "ritual_set_14PropertyPathId10m_property": ["nothing", "address", "int"],
+    "ritual_get_14PropertyPathId12m_groupStart": ["unsigned int", "address"],
+    "ritual_set_14PropertyPathId12m_groupStart": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

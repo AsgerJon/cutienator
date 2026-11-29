@@ -34,6 +34,28 @@
     "ritual_ZN22QOpenGL2PEXVertexArray11addCentroidERK11QVectorPathi": [
       "nothing", "address", "address", "int"
     ],
-    "ritual_ZNK22QOpenGL2PEXVertexArray5stopsEv": ["address", "address"]
+    "ritual_ZNK22QOpenGL2PEXVertexArray5stopsEv": ["address", "address"],
+    "ritual_get_22QOpenGL2PEXVertexArray4maxX": ["float", "address"],
+    "ritual_set_22QOpenGL2PEXVertexArray4maxX": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_22QOpenGL2PEXVertexArray4maxY": ["float", "address"],
+    "ritual_set_22QOpenGL2PEXVertexArray4maxY": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_22QOpenGL2PEXVertexArray4minX": ["float", "address"],
+    "ritual_set_22QOpenGL2PEXVertexArray4minX": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_22QOpenGL2PEXVertexArray4minY": ["float", "address"],
+    "ritual_set_22QOpenGL2PEXVertexArray4minY": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_22QOpenGL2PEXVertexArray17boundingRectDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_22QOpenGL2PEXVertexArray17boundingRectDirty": [
+      "nothing", "address", "bool"
+    ]
   }
 }

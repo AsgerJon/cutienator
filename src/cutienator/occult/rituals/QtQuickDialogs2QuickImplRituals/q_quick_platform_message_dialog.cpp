@@ -375,3 +375,24 @@ void ritual_own_ZN27QQuickPlatformMessageDialog4hideEv(
     QQuickPlatformMessageDialog *self) {
   self->QQuickPlatformMessageDialog::hide();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickMessageDialogImpl *
+//      QQuickPlatformMessageDialog::m_dialog
+extern "C" Q_DECL_EXPORT
+QQuickMessageDialogImpl *ritual_get_27QQuickPlatformMessageDialog8m_dialog(
+    QQuickPlatformMessageDialog *self) {
+  return self->m_dialog;
+}
+
+//  writes the data member QQuickMessageDialogImpl *
+//      QQuickPlatformMessageDialog::m_dialog
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickPlatformMessageDialog8m_dialog(
+    QQuickPlatformMessageDialog *self,
+    QQuickMessageDialogImpl *value) {
+  self->m_dialog = value;
+}

@@ -15,12 +15,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QStringList
+from ..QtCore import QList, QStringList
 from . import QQmlJS, QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -51,20 +54,28 @@ class JSUnitGenerator(CuteMixin, metaclass=MetaCute):
   'registerGlobalGetterLookup', 'registerQmlContextPropertyGetterLookup',
   'lookupNameIndex', 'lookupName', 'registerRegExp', 'registerConstant',
   'constant', 'registerJSClass', 'jsClassSize', 'jsClassMember',
-  'registerTranslation', 'generateUnit'. It can be made from Python, in 1
-  way; see '__init__'.
+  'registerTranslation', 'generateUnit'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's
+  QV4::Compiler::JSUnitGenerator that Python can read are attributes, 9 in
+  all: 'stringTable', 'codeGeneratorName', 'module', 'lookups', 'regexps',
+  'constants', 'jsClassData', 'jsClassOffsets', 'translations'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'void QV4::Compiler::JSUnitGenerator::writeFunction(char *f, Context
-    *irFunction) const': names 'char', which has no cute class yet.
+    *irFunction) const': takes the address of numbers Qt writes, 'char', and
+    Python cannot know how many Qt writes there.
   - Qt's 'void QV4::Compiler::JSUnitGenerator::writeClass(char *f, const
-    Class &c)': names 'char', which has no cute class yet.
+    Class &c)': takes the address of numbers Qt writes, 'char', and Python
+    cannot know how many Qt writes there.
   - Qt's 'void QV4::Compiler::JSUnitGenerator::writeTemplateObject(char *f,
-    const TemplateObject &o)': names 'char', which has no cute class yet.
+    const TemplateObject &o)': takes the address of numbers Qt writes,
+    'char', and Python cannot know how many Qt writes there.
   - Qt's 'void QV4::Compiler::JSUnitGenerator::writeBlock(char *f, Context
-    *irBlock) const': names 'char', which has no cute class yet.
+    *irBlock) const': takes the address of numbers Qt writes, 'char', and
+    Python cannot know how many Qt writes there.
   - Qt's 'CompiledData::Unit
     QV4::Compiler::JSUnitGenerator::generateHeader(GeneratorOption option,
     quint32_le *functionOffsets, uint *jsClassDataOffset)': names
@@ -130,9 +141,10 @@ class JSUnitGenerator(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Compiler::JSUnitGenerator::MemberInfo yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QV4::Compiler::JSUnitGenerator::MemberInfo yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QV4::Compiler::JSUnitGenerator::MemberInfo that Python can read are
+    attributes, 2 in all: 'name', 'isAccessor'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -181,6 +193,14 @@ class JSUnitGenerator(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Compiler::JSUnitGenerator::MemberInfo,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    name = Field()
+    isAccessor = Field()
 
     #  Virtual Variables
 
@@ -188,9 +208,67 @@ class JSUnitGenerator(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QV4::Compiler::JSUnitGenerator::MemberInfo::name'.
+      """
+      #  reads the data member QString
+      #      QV4::Compiler::JSUnitGenerator::MemberInfo::name
+      return self.uglySide.call(
+          'ritual_get_3QV48Compiler15JSUnitGenerator10MemberInfo4name',
+      )
+
+    @isAccessor.GET
+    def _getIsAccessor(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QV4::Compiler::JSUnitGenerator::MemberInfo::isAccessor'.
+      """
+      #  reads the data member bool
+      #      QV4::Compiler::JSUnitGenerator::MemberInfo::isAccessor
+      return self.uglySide.call(
+          'ritual_get_3QV48Compiler15JSUnitGenerator10MemberInfo10isAccesso'
+          'r',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QV4::Compiler::JSUnitGenerator::MemberInfo::name'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('name', value, str)
+      #  writes the data member QString
+      #      QV4::Compiler::JSUnitGenerator::MemberInfo::name
+      self.uglySide.call(
+          'ritual_set_3QV48Compiler15JSUnitGenerator10MemberInfo4name',
+          value,
+      )
+
+    @isAccessor.SET
+    def _setIsAccessor(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QV4::Compiler::JSUnitGenerator::MemberInfo::isAccessor'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('isAccessor', value, bool)
+      #  writes the data member bool
+      #      QV4::Compiler::JSUnitGenerator::MemberInfo::isAccessor
+      self.uglySide.call(
+          'ritual_set_3QV48Compiler15JSUnitGenerator10MemberInfo10isAccesso'
+          'r',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -200,9 +278,61 @@ class JSUnitGenerator(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> MemberInfo:
+      """
+      Gives a new QV4::Compiler::JSUnitGenerator::MemberInfo made by Qt's
+      copy constructor: a C++ QV4::Compiler::JSUnitGenerator::MemberInfo of
+      its own, which Python owns, holding what this one holds.
+      """
+      return JSUnitGenerator.MemberInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> MemberInfo:
+      """As '__copy__': C++ copies a QV4::Compiler::JSUnitGenerator::MemberInfo whole."""
+      return JSUnitGenerator.MemberInfo(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Compiler::JSUnitGenerator::MemberInfo::MemberInfo()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-compiler-jsunitgenerator-memberinfo.html
+      """
+      #  QV4::Compiler::JSUnitGenerator::MemberInfo::MemberInfo()
+      self._noteCreation(JSUnitGenerator.MemberInfo, lambda: Rituals.call(
+          'ritual_ZN3QV48Compiler15JSUnitGenerator10MemberInfoC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: JSUnitGenerator.MemberInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Compiler::JSUnitGenerator::MemberInfo::MemberInfo(const
+      QV4::Compiler::JSUnitGenerator::MemberInfo &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-compiler-jsunitgenerator-memberinfo.html
+
+      Parameters
+      ----------
+
+      other : JSUnitGenerator.MemberInfo
+        Passed on as a value: Qt reads the C++
+        QV4::Compiler::JSUnitGenerator::MemberInfo, which stays Python's own.
+      """
+      #  QV4::Compiler::JSUnitGenerator::MemberInfo::MemberInfo(const
+      #      QV4::Compiler::JSUnitGenerator::MemberInfo &other)
+      self._noteCreation(JSUnitGenerator.MemberInfo, lambda: Rituals.call(
+          'ritual_ZN3QV48Compiler15JSUnitGenerator10MemberInfoC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -280,12 +410,163 @@ class JSUnitGenerator(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Compiler::JSUnitGenerator, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  stringTable = Field()
+  codeGeneratorName = Field()
+  module = Field()
+  lookups = Field()
+  regexps = Field()
+  constants = Field()
+  jsClassData = Field()
+  jsClassOffsets = Field()
+  translations = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @stringTable.GET
+  def _getStringTable(self) -> QV4.Compiler.StringTableGenerator:
+    """
+    Reads Qt's data member 'QV4::Compiler::StringTableGenerator
+    QV4::Compiler::JSUnitGenerator::stringTable' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QV4::Compiler::JSUnitGenerator. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member StringTableGenerator
+    #      QV4::Compiler::JSUnitGenerator::stringTable
+    address = self.uglySide.call(
+        'ritual_get_3QV48Compiler15JSUnitGenerator11stringTable',
+    )
+    return QV4.Compiler.StringTableGenerator._cuteInside(address, self)
+
+  @codeGeneratorName.GET
+  def _getCodeGeneratorName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QV4::Compiler::JSUnitGenerator::codeGeneratorName'.
+    """
+    #  reads the data member QString
+    #      QV4::Compiler::JSUnitGenerator::codeGeneratorName
+    return self.uglySide.call(
+        'ritual_get_3QV48Compiler15JSUnitGenerator17codeGeneratorName',
+    )
+
+  @module.GET
+  def _getModule(self) -> Optional[QV4.Compiler.Module]:
+    """
+    Reads Qt's data member 'QV4::Compiler::Module *
+    QV4::Compiler::JSUnitGenerator::module'.
+    """
+    #  reads the data member Module * QV4::Compiler::JSUnitGenerator::module
+    address = self.uglySide.call(
+        'ritual_get_3QV48Compiler15JSUnitGenerator6module',
+    )
+    return QV4.Compiler.Module._cuteAt(address)
+
+  @lookups.GET
+  def _getLookups(self) -> QList[QV4.CompiledData.Lookup]:
+    """
+    Reads Qt's data member 'QList<QV4::CompiledData::Lookup>
+    QV4::Compiler::JSUnitGenerator::lookups' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QV4::Compiler::JSUnitGenerator. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<CompiledData::Lookup>
+    #      QV4::Compiler::JSUnitGenerator::lookups
+    address = self.uglySide.call(
+        'ritual_get_3QV48Compiler15JSUnitGenerator7lookups',
+    )
+    return QList[QV4.CompiledData.Lookup]._cuteInside(address, self)
+
+  @regexps.GET
+  def _getRegexps(self) -> QList[QV4.CompiledData.RegExp]:
+    """
+    Reads Qt's data member 'QList<QV4::CompiledData::RegExp>
+    QV4::Compiler::JSUnitGenerator::regexps' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QV4::Compiler::JSUnitGenerator. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<CompiledData::RegExp>
+    #      QV4::Compiler::JSUnitGenerator::regexps
+    address = self.uglySide.call(
+        'ritual_get_3QV48Compiler15JSUnitGenerator7regexps',
+    )
+    return QList[QV4.CompiledData.RegExp]._cuteInside(address, self)
+
+  @constants.GET
+  def _getConstants(self) -> QList['quint64']:
+    """
+    Reads Qt's data member 'QList<QV4::ReturnedValue>
+    QV4::Compiler::JSUnitGenerator::constants' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QV4::Compiler::JSUnitGenerator. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<ReturnedValue>
+    #      QV4::Compiler::JSUnitGenerator::constants
+    address = self.uglySide.call(
+        'ritual_get_3QV48Compiler15JSUnitGenerator9constants',
+    )
+    return QList['quint64']._cuteInside(address, self)
+
+  @jsClassData.GET
+  def _getJsClassData(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QV4::Compiler::JSUnitGenerator::jsClassData' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QV4::Compiler::JSUnitGenerator. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray
+    #      QV4::Compiler::JSUnitGenerator::jsClassData
+    address = self.uglySide.call(
+        'ritual_get_3QV48Compiler15JSUnitGenerator11jsClassData',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @jsClassOffsets.GET
+  def _getJsClassOffsets(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int>
+    QV4::Compiler::JSUnitGenerator::jsClassOffsets' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QV4::Compiler::JSUnitGenerator. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<int>
+    #      QV4::Compiler::JSUnitGenerator::jsClassOffsets
+    address = self.uglySide.call(
+        'ritual_get_3QV48Compiler15JSUnitGenerator14jsClassOffsets',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @translations.GET
+  def _getTranslations(self) -> QList[QV4.CompiledData.TranslationData]:
+    """
+    Reads Qt's data member 'QList<QV4::CompiledData::TranslationData>
+    QV4::Compiler::JSUnitGenerator::translations' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QV4::Compiler::JSUnitGenerator. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<CompiledData::TranslationData>
+    #      QV4::Compiler::JSUnitGenerator::translations
+    address = self.uglySide.call(
+        'ritual_get_3QV48Compiler15JSUnitGenerator12translations',
+    )
+    return QList[QV4.CompiledData.TranslationData]._cuteInside(address, self)
 
   @overload(str)
   def getStringId(self, string: str) -> int:
@@ -479,6 +760,168 @@ class JSUnitGenerator(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @stringTable.SET
+  def _setStringTable(
+      self,
+      value: QV4.Compiler.StringTableGenerator,
+  ) -> None:
+    """
+    Writes Qt's data member 'QV4::Compiler::StringTableGenerator
+    QV4::Compiler::JSUnitGenerator::stringTable'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Compiler.StringTableGenerator):
+      raise TypeException(
+          'stringTable', value, QV4.Compiler.StringTableGenerator)
+    #  writes the data member StringTableGenerator
+    #      QV4::Compiler::JSUnitGenerator::stringTable
+    self.uglySide.call(
+        'ritual_set_3QV48Compiler15JSUnitGenerator11stringTable',
+        self._valueOf(value),
+    )
+
+  @codeGeneratorName.SET
+  def _setCodeGeneratorName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QV4::Compiler::JSUnitGenerator::codeGeneratorName'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('codeGeneratorName', value, str)
+    #  writes the data member QString
+    #      QV4::Compiler::JSUnitGenerator::codeGeneratorName
+    self.uglySide.call(
+        'ritual_set_3QV48Compiler15JSUnitGenerator17codeGeneratorName',
+        value,
+    )
+
+  @module.SET
+  def _setModule(self, value: QV4.Compiler.Module) -> None:
+    """
+    Writes Qt's data member 'QV4::Compiler::Module *
+    QV4::Compiler::JSUnitGenerator::module'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Compiler.Module, NoneType)):
+      raise TypeException('module', value, QV4.Compiler.Module, NoneType)
+    #  writes the data member Module * QV4::Compiler::JSUnitGenerator::module
+    self.uglySide.call(
+        'ritual_set_3QV48Compiler15JSUnitGenerator6module',
+        self._addressOf(value),
+    )
+
+  @lookups.SET
+  def _setLookups(self, value: QList[QV4.CompiledData.Lookup]) -> None:
+    """
+    Writes Qt's data member 'QList<QV4::CompiledData::Lookup>
+    QV4::Compiler::JSUnitGenerator::lookups'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QV4.CompiledData.Lookup](value)
+    if not isinstance(value, QList[QV4.CompiledData.Lookup]):
+      raise TypeException('lookups', value, QList[QV4.CompiledData.Lookup])
+    #  writes the data member QList<CompiledData::Lookup>
+    #      QV4::Compiler::JSUnitGenerator::lookups
+    self.uglySide.call(
+        'ritual_set_3QV48Compiler15JSUnitGenerator7lookups',
+        self._valueOf(value),
+    )
+
+  @regexps.SET
+  def _setRegexps(self, value: QList[QV4.CompiledData.RegExp]) -> None:
+    """
+    Writes Qt's data member 'QList<QV4::CompiledData::RegExp>
+    QV4::Compiler::JSUnitGenerator::regexps'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QV4.CompiledData.RegExp](value)
+    if not isinstance(value, QList[QV4.CompiledData.RegExp]):
+      raise TypeException('regexps', value, QList[QV4.CompiledData.RegExp])
+    #  writes the data member QList<CompiledData::RegExp>
+    #      QV4::Compiler::JSUnitGenerator::regexps
+    self.uglySide.call(
+        'ritual_set_3QV48Compiler15JSUnitGenerator7regexps',
+        self._valueOf(value),
+    )
+
+  @constants.SET
+  def _setConstants(self, value: QList['quint64']) -> None:
+    """
+    Writes Qt's data member 'QList<QV4::ReturnedValue>
+    QV4::Compiler::JSUnitGenerator::constants'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['quint64'](value)
+    if not isinstance(value, QList['quint64']):
+      raise TypeException('constants', value, QList['quint64'])
+    #  writes the data member QList<ReturnedValue>
+    #      QV4::Compiler::JSUnitGenerator::constants
+    self.uglySide.call(
+        'ritual_set_3QV48Compiler15JSUnitGenerator9constants',
+        self._valueOf(value),
+    )
+
+  @jsClassData.SET
+  def _setJsClassData(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QV4::Compiler::JSUnitGenerator::jsClassData'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('jsClassData', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QV4::Compiler::JSUnitGenerator::jsClassData
+    self.uglySide.call(
+        'ritual_set_3QV48Compiler15JSUnitGenerator11jsClassData',
+        self._valueOf(value),
+    )
+
+  @jsClassOffsets.SET
+  def _setJsClassOffsets(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int>
+    QV4::Compiler::JSUnitGenerator::jsClassOffsets'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('jsClassOffsets', value, QList[int])
+    #  writes the data member QList<int>
+    #      QV4::Compiler::JSUnitGenerator::jsClassOffsets
+    self.uglySide.call(
+        'ritual_set_3QV48Compiler15JSUnitGenerator14jsClassOffsets',
+        self._valueOf(value),
+    )
+
+  @translations.SET
+  def _setTranslations(
+      self,
+      value: QList[QV4.CompiledData.TranslationData],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QV4::CompiledData::TranslationData>
+    QV4::Compiler::JSUnitGenerator::translations'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QV4.CompiledData.TranslationData](value)
+    if not isinstance(value, QList[QV4.CompiledData.TranslationData]):
+      raise TypeException(
+          'translations', value, QList[QV4.CompiledData.TranslationData])
+    #  writes the data member QList<CompiledData::TranslationData>
+    #      QV4::Compiler::JSUnitGenerator::translations
+    self.uglySide.call(
+        'ritual_set_3QV48Compiler15JSUnitGenerator12translations',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -486,6 +929,18 @@ class JSUnitGenerator(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> JSUnitGenerator:
+    """
+    Gives a new QV4::Compiler::JSUnitGenerator made by Qt's copy constructor:
+    a C++ QV4::Compiler::JSUnitGenerator of its own, which Python owns,
+    holding what this one holds.
+    """
+    return JSUnitGenerator(self)
+
+  def __deepcopy__(self, memo: dict) -> JSUnitGenerator:
+    """As '__copy__': C++ copies a QV4::Compiler::JSUnitGenerator whole."""
+    return JSUnitGenerator(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -513,6 +968,31 @@ class JSUnitGenerator(CuteMixin, metaclass=MetaCute):
     self._noteCreation(JSUnitGenerator, lambda: Rituals.call(
         'ritual_ZN3QV48Compiler15JSUnitGeneratorC1EPNS0_6ModuleE',
         self._addressOf(module),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: JSUnitGenerator) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Compiler::JSUnitGenerator::JSUnitGenerator(const
+    QV4::Compiler::JSUnitGenerator &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compiler-jsunitgenerator.html#JSUnitGenerator
+
+    Parameters
+    ----------
+
+    other : JSUnitGenerator
+      Passed on as a value: Qt reads the C++ QV4::Compiler::JSUnitGenerator,
+      which stays Python's own.
+    """
+    #  QV4::Compiler::JSUnitGenerator::JSUnitGenerator(const
+    #      QV4::Compiler::JSUnitGenerator &other)
+    self._noteCreation(JSUnitGenerator, lambda: Rituals.call(
+        'ritual_ZN3QV48Compiler15JSUnitGeneratorC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -875,45 +1355,51 @@ class JSUnitGenerator(CuteMixin, metaclass=MetaCute):
   def writeBlock(*__, **_) -> Never:
     """
     Qt's 'void QV4::Compiler::JSUnitGenerator::writeBlock(char *f, Context
-    *irBlock) const': names 'char', which has no cute class yet.
+    *irBlock) const': takes the address of numbers Qt writes, 'char', and
+    Python cannot know how many Qt writes there.
     """
     raise NotImplementedError(
         "'QV4.Compiler.JSUnitGenerator.writeBlock' has no cute function "
         "yet. Qt's 'void QV4::Compiler::JSUnitGenerator::writeBlock(char "
-        "*f, Context *irBlock) const': names 'char', which has no cute "
-        "class yet.")
+        "*f, Context *irBlock) const': takes the address of numbers Qt "
+        "writes, 'char', and Python cannot know how many Qt writes there.")
 
   @staticmethod
   def writeClass(*__, **_) -> Never:
     """
     Qt's 'void QV4::Compiler::JSUnitGenerator::writeClass(char *f, const
-    Class &c)': names 'char', which has no cute class yet.
+    Class &c)': takes the address of numbers Qt writes, 'char', and Python
+    cannot know how many Qt writes there.
     """
     raise NotImplementedError(
         "'QV4.Compiler.JSUnitGenerator.writeClass' has no cute function "
         "yet. Qt's 'void QV4::Compiler::JSUnitGenerator::writeClass(char "
-        "*f, const Class &c)': names 'char', which has no cute class yet.")
+        "*f, const Class &c)': takes the address of numbers Qt writes, "
+        "'char', and Python cannot know how many Qt writes there.")
 
   @staticmethod
   def writeFunction(*__, **_) -> Never:
     """
     Qt's 'void QV4::Compiler::JSUnitGenerator::writeFunction(char *f, Context
-    *irFunction) const': names 'char', which has no cute class yet.
+    *irFunction) const': takes the address of numbers Qt writes, 'char', and
+    Python cannot know how many Qt writes there.
     """
     raise NotImplementedError(
         "'QV4.Compiler.JSUnitGenerator.writeFunction' has no cute function "
         "yet. Qt's 'void QV4::Compiler::JSUnitGenerator::writeFunction(char "
-        "*f, Context *irFunction) const': names 'char', which has no cute "
-        "class yet.")
+        "*f, Context *irFunction) const': takes the address of numbers Qt "
+        "writes, 'char', and Python cannot know how many Qt writes there.")
 
   @staticmethod
   def writeTemplateObject(*__, **_) -> Never:
     """
     Qt's 'void QV4::Compiler::JSUnitGenerator::writeTemplateObject(char *f,
-    const TemplateObject &o)': names 'char', which has no cute class yet.
+    const TemplateObject &o)': takes the address of numbers Qt writes,
+    'char', and Python cannot know how many Qt writes there.
     """
     raise NotImplementedError(
         "'QV4.Compiler.JSUnitGenerator.writeTemplateObject' has no cute "
         "function yet. Qt's 'void "
         "QV4::Compiler::JSUnitGenerator::writeTemplateObject(char *f, const "
-        "TemplateObject &o)': names 'char', which has no cute class yet.")
+        "TemplateObject &o)': takes the address of numbers Qt writes, "
+        "'char', and Python cannot know how many Qt writes there.")

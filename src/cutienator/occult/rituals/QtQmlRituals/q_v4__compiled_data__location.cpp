@@ -74,3 +74,15 @@ void ritual_ZN3QV412CompiledData8LocationD1Ev(
     QV4::CompiledData::Location *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::CompiledData::Location::Location(const QV4::CompiledData::Location
+//      &other)
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Location *ritual_ZN3QV412CompiledData8LocationC1ERKS1_(
+    const QV4::CompiledData::Location *other) {
+  return new QV4::CompiledData::Location(*other);
+}

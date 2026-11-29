@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -32,8 +36,8 @@ class QQmlValueTypeProvider(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQmlValueTypeProvider yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QQmlValueTypeProvider yet. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,7 +55,7 @@ class QQmlValueTypeProvider(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  6 of the 9 functions Qt declares: 6 Qt's library has no name for it, and
+  6 of the 11 functions Qt declares: 6 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -113,9 +117,59 @@ class QQmlValueTypeProvider(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlValueTypeProvider:
+    """
+    Gives a new QQmlValueTypeProvider made by Qt's copy constructor: a C++
+    QQmlValueTypeProvider of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQmlValueTypeProvider(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlValueTypeProvider:
+    """As '__copy__': C++ copies a QQmlValueTypeProvider whole."""
+    return QQmlValueTypeProvider(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlValueTypeProvider::QQmlValueTypeProvider()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlvaluetypeprovider.html#QQmlValueTypeProvider
+    """
+    #  QQmlValueTypeProvider::QQmlValueTypeProvider()
+    self._noteCreation(QQmlValueTypeProvider, lambda: Rituals.call(
+        'ritual_ZN21QQmlValueTypeProviderC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlValueTypeProvider) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlValueTypeProvider::QQmlValueTypeProvider(const QQmlValueTypeProvider
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlvaluetypeprovider.html#QQmlValueTypeProvider
+
+    Parameters
+    ----------
+
+    other : QQmlValueTypeProvider
+      Passed on as a value: Qt reads the C++ QQmlValueTypeProvider, which
+      stays Python's own.
+    """
+    #  QQmlValueTypeProvider::QQmlValueTypeProvider(const
+    #      QQmlValueTypeProvider &other)
+    self._noteCreation(QQmlValueTypeProvider, lambda: Rituals.call(
+        'ritual_ZN21QQmlValueTypeProviderC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

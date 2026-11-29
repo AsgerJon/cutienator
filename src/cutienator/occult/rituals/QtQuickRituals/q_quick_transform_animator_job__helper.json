@@ -14,6 +14,65 @@
     ],
     "ritual_ZN26QQuickTransformAnimatorJob6HelperD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN26QQuickTransformAnimatorJob6HelperC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_26QQuickTransformAnimatorJob6Helper3ref": ["int", "address"],
+    "ritual_set_26QQuickTransformAnimatorJob6Helper3ref": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QQuickTransformAnimatorJob6Helper4item": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickTransformAnimatorJob6Helper4item": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickTransformAnimatorJob6Helper4node": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickTransformAnimatorJob6Helper4node": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickTransformAnimatorJob6Helper2ox": ["float", "address"],
+    "ritual_set_26QQuickTransformAnimatorJob6Helper2ox": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_26QQuickTransformAnimatorJob6Helper2oy": ["float", "address"],
+    "ritual_set_26QQuickTransformAnimatorJob6Helper2oy": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_26QQuickTransformAnimatorJob6Helper2dx": ["float", "address"],
+    "ritual_set_26QQuickTransformAnimatorJob6Helper2dx": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_26QQuickTransformAnimatorJob6Helper2dy": ["float", "address"],
+    "ritual_set_26QQuickTransformAnimatorJob6Helper2dy": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_26QQuickTransformAnimatorJob6Helper5scale": [
+      "float", "address"
+    ],
+    "ritual_set_26QQuickTransformAnimatorJob6Helper5scale": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_26QQuickTransformAnimatorJob6Helper8rotation": [
+      "float", "address"
+    ],
+    "ritual_set_26QQuickTransformAnimatorJob6Helper8rotation": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_26QQuickTransformAnimatorJob6Helper9wasSynced": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_26QQuickTransformAnimatorJob6Helper9wasSynced": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_26QQuickTransformAnimatorJob6Helper10wasChanged": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_26QQuickTransformAnimatorJob6Helper10wasChanged": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

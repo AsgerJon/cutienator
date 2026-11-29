@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -41,7 +43,10 @@ class QRenderCaptureReplyPrivate(QObjectPrivate):
 
   Every function of Qt's Qt3DRender::QRenderCaptureReplyPrivate that has a
   ritual and that Python can call so far, 1 name in all: 'q_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QRenderCaptureReplyPrivate that Python can read are attributes,
+  3 in all: 'm_image', 'm_captureId', 'm_complete'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,6 +86,15 @@ class QRenderCaptureReplyPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QRenderCaptureReplyPrivate, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_image = Field()
+  m_captureId = Field()
+  m_complete = Field()
 
   #  Virtual Variables
 
@@ -88,9 +102,99 @@ class QRenderCaptureReplyPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_image.GET
+  def _getM_image(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage
+    Qt3DRender::QRenderCaptureReplyPrivate::m_image' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::QRenderCaptureReplyPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QImage
+    #      Qt3DRender::QRenderCaptureReplyPrivate::m_image
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender26QRenderCaptureReplyPrivate7m_image',
+    )
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
+
+  @m_captureId.GET
+  def _getM_captureId(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DRender::QRenderCaptureReplyPrivate::m_captureId'.
+    """
+    #  reads the data member int
+    #      Qt3DRender::QRenderCaptureReplyPrivate::m_captureId
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender26QRenderCaptureReplyPrivate11m_captureId',
+    )
+
+  @m_complete.GET
+  def _getM_complete(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::QRenderCaptureReplyPrivate::m_complete'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::QRenderCaptureReplyPrivate::m_complete
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender26QRenderCaptureReplyPrivate10m_complete',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_image.SET
+  def _setM_image(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage
+    Qt3DRender::QRenderCaptureReplyPrivate::m_image'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('m_image', value, QImage)
+    #  writes the data member QImage
+    #      Qt3DRender::QRenderCaptureReplyPrivate::m_image
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender26QRenderCaptureReplyPrivate7m_image',
+        self._valueOf(value),
+    )
+
+  @m_captureId.SET
+  def _setM_captureId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DRender::QRenderCaptureReplyPrivate::m_captureId'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_captureId', value, int)
+    #  writes the data member int
+    #      Qt3DRender::QRenderCaptureReplyPrivate::m_captureId
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender26QRenderCaptureReplyPrivate11m_captureId',
+        value,
+    )
+
+  @m_complete.SET
+  def _setM_complete(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::QRenderCaptureReplyPrivate::m_complete'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_complete', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::QRenderCaptureReplyPrivate::m_complete
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender26QRenderCaptureReplyPrivate10m_complete',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -8,6 +8,12 @@
     "ritual_ZN18QPageRangesPrivate14mergeIntervalsEv": [
       "nothing", "address"
     ],
-    "ritual_ZN18QPageRangesPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN18QPageRangesPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN18QPageRangesPrivateC1Ev": ["address"],
+    "ritual_ZN18QPageRangesPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_18QPageRangesPrivate9intervals": ["address", "address"],
+    "ritual_set_18QPageRangesPrivate9intervals": [
+      "nothing", "address", "address"
+    ]
   }
 }

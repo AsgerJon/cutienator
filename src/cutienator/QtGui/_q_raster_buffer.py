@@ -14,11 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import QImage
+from . import QImage, QPainter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -50,7 +53,11 @@ class QRasterBuffer(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QRasterBuffer that has a ritual and that Python can
   call so far, 7 names in all: 'init', 'prepare', 'width', 'height',
   'bytesPerLine', 'bytesPerPixel', 'colorizeBitmap'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's QRasterBuffer
+  that Python can read are attributes, 10 in all: 'monoDestinationWithClut',
+  'destColor0', 'destColor1', 'compositionMode', 'format', 'colorSpace',
+  'm_width', 'm_height', 'bytes_per_line', 'bytes_per_pixel'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,7 +68,7 @@ class QRasterBuffer(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 12 functions Qt declares: 2 takes or gives a type that cannot be
+  3 of the 13 functions Qt declares: 2 takes or gives a type that cannot be
   passed yet; 1 a template.
 
   What to expect
@@ -103,12 +110,119 @@ class QRasterBuffer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRasterBuffer, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  monoDestinationWithClut = Field()
+  destColor0 = Field()
+  destColor1 = Field()
+  compositionMode = Field()
+  format = Field()
+  colorSpace = Field()
+  m_width = Field()
+  m_height = Field()
+  bytes_per_line = Field()
+  bytes_per_pixel = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @monoDestinationWithClut.GET
+  def _getMonoDestinationWithClut(self) -> bool:
+    """
+    Reads Qt's data member 'bool QRasterBuffer::monoDestinationWithClut'.
+    """
+    #  reads the data member bool QRasterBuffer::monoDestinationWithClut
+    return self.uglySide.call(
+        'ritual_get_13QRasterBuffer23monoDestinationWithClut',
+    )
+
+  @destColor0.GET
+  def _getDestColor0(self) -> int:
+    """
+    Reads Qt's data member 'QRgb QRasterBuffer::destColor0'.
+    """
+    #  reads the data member QRgb QRasterBuffer::destColor0
+    return self.uglySide.call('ritual_get_13QRasterBuffer10destColor0')
+
+  @destColor1.GET
+  def _getDestColor1(self) -> int:
+    """
+    Reads Qt's data member 'QRgb QRasterBuffer::destColor1'.
+    """
+    #  reads the data member QRgb QRasterBuffer::destColor1
+    return self.uglySide.call('ritual_get_13QRasterBuffer10destColor1')
+
+  @compositionMode.GET
+  def _getCompositionMode(self) -> QPainter.CompositionMode:
+    """
+    Reads Qt's data member 'QPainter::CompositionMode
+    QRasterBuffer::compositionMode'.
+    """
+    #  reads the data member QPainter::CompositionMode
+    #      QRasterBuffer::compositionMode
+    return QPainter.CompositionMode(self.uglySide.call(
+        'ritual_get_13QRasterBuffer15compositionMode',
+    ))
+
+  @format.GET
+  def _getFormat(self) -> QImage.Format:
+    """
+    Reads Qt's data member 'QImage::Format QRasterBuffer::format'.
+    """
+    #  reads the data member QImage::Format QRasterBuffer::format
+    return QImage.Format(self.uglySide.call(
+        'ritual_get_13QRasterBuffer6format',
+    ))
+
+  @colorSpace.GET
+  def _getColorSpace(self) -> QColorSpace:
+    """
+    Reads Qt's data member 'QColorSpace QRasterBuffer::colorSpace' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QRasterBuffer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColorSpace QRasterBuffer::colorSpace
+    address = self.uglySide.call('ritual_get_13QRasterBuffer10colorSpace')
+    from . import QColorSpace
+    return QColorSpace._cuteInside(address, self)
+
+  @m_width.GET
+  def _getM_width(self) -> int:
+    """
+    Reads Qt's data member 'int QRasterBuffer::m_width'.
+    """
+    #  reads the data member int QRasterBuffer::m_width
+    return self.uglySide.call('ritual_get_13QRasterBuffer7m_width')
+
+  @m_height.GET
+  def _getM_height(self) -> int:
+    """
+    Reads Qt's data member 'int QRasterBuffer::m_height'.
+    """
+    #  reads the data member int QRasterBuffer::m_height
+    return self.uglySide.call('ritual_get_13QRasterBuffer8m_height')
+
+  @bytes_per_line.GET
+  def _getBytes_per_line(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QRasterBuffer::bytes_per_line'.
+    """
+    #  reads the data member qsizetype QRasterBuffer::bytes_per_line
+    return self.uglySide.call('ritual_get_13QRasterBuffer14bytes_per_line')
+
+  @bytes_per_pixel.GET
+  def _getBytes_per_pixel(self) -> int:
+    """
+    Reads Qt's data member 'int QRasterBuffer::bytes_per_pixel'.
+    """
+    #  reads the data member int QRasterBuffer::bytes_per_pixel
+    return self.uglySide.call('ritual_get_13QRasterBuffer15bytes_per_pixel')
 
   def width(self) -> int:
     """
@@ -150,6 +264,125 @@ class QRasterBuffer(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @monoDestinationWithClut.SET
+  def _setMonoDestinationWithClut(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QRasterBuffer::monoDestinationWithClut'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('monoDestinationWithClut', value, bool)
+    #  writes the data member bool QRasterBuffer::monoDestinationWithClut
+    self.uglySide.call(
+        'ritual_set_13QRasterBuffer23monoDestinationWithClut', value,
+    )
+
+  @destColor0.SET
+  def _setDestColor0(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QRgb QRasterBuffer::destColor0'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('destColor0', value, int)
+    #  writes the data member QRgb QRasterBuffer::destColor0
+    self.uglySide.call('ritual_set_13QRasterBuffer10destColor0', value)
+
+  @destColor1.SET
+  def _setDestColor1(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QRgb QRasterBuffer::destColor1'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('destColor1', value, int)
+    #  writes the data member QRgb QRasterBuffer::destColor1
+    self.uglySide.call('ritual_set_13QRasterBuffer10destColor1', value)
+
+  @compositionMode.SET
+  def _setCompositionMode(self, value: QPainter.CompositionMode) -> None:
+    """
+    Writes Qt's data member 'QPainter::CompositionMode
+    QRasterBuffer::compositionMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QPainter.CompositionMode):
+      raise TypeException('compositionMode', value, QPainter.CompositionMode)
+    #  writes the data member QPainter::CompositionMode
+    #      QRasterBuffer::compositionMode
+    self.uglySide.call(
+        'ritual_set_13QRasterBuffer15compositionMode', value.value,
+    )
+
+  @format.SET
+  def _setFormat(self, value: QImage.Format) -> None:
+    """
+    Writes Qt's data member 'QImage::Format QRasterBuffer::format'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QImage.Format):
+      raise TypeException('format', value, QImage.Format)
+    #  writes the data member QImage::Format QRasterBuffer::format
+    self.uglySide.call('ritual_set_13QRasterBuffer6format', value.value)
+
+  @colorSpace.SET
+  def _setColorSpace(self, value: QColorSpace) -> None:
+    """
+    Writes Qt's data member 'QColorSpace QRasterBuffer::colorSpace'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QColorSpace
+    if not isinstance(value, QColorSpace):
+      raise TypeException('colorSpace', value, QColorSpace)
+    #  writes the data member QColorSpace QRasterBuffer::colorSpace
+    self.uglySide.call(
+        'ritual_set_13QRasterBuffer10colorSpace', self._valueOf(value),
+    )
+
+  @m_width.SET
+  def _setM_width(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRasterBuffer::m_width'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_width', value, int)
+    #  writes the data member int QRasterBuffer::m_width
+    self.uglySide.call('ritual_set_13QRasterBuffer7m_width', value)
+
+  @m_height.SET
+  def _setM_height(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRasterBuffer::m_height'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_height', value, int)
+    #  writes the data member int QRasterBuffer::m_height
+    self.uglySide.call('ritual_set_13QRasterBuffer8m_height', value)
+
+  @bytes_per_line.SET
+  def _setBytes_per_line(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QRasterBuffer::bytes_per_line'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('bytes_per_line', value, int)
+    #  writes the data member qsizetype QRasterBuffer::bytes_per_line
+    self.uglySide.call('ritual_set_13QRasterBuffer14bytes_per_line', value)
+
+  @bytes_per_pixel.SET
+  def _setBytes_per_pixel(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRasterBuffer::bytes_per_pixel'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('bytes_per_pixel', value, int)
+    #  writes the data member int QRasterBuffer::bytes_per_pixel
+    self.uglySide.call('ritual_set_13QRasterBuffer15bytes_per_pixel', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -157,6 +390,17 @@ class QRasterBuffer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QRasterBuffer:
+    """
+    Gives a new QRasterBuffer made by Qt's copy constructor: a C++
+    QRasterBuffer of its own, which Python owns, holding what this one holds.
+    """
+    return QRasterBuffer(self)
+
+  def __deepcopy__(self, memo: dict) -> QRasterBuffer:
+    """As '__copy__': C++ copies a QRasterBuffer whole."""
+    return QRasterBuffer(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -173,6 +417,26 @@ class QRasterBuffer(CuteMixin, metaclass=MetaCute):
     #  QRasterBuffer::QRasterBuffer()
     self._noteCreation(QRasterBuffer, lambda: Rituals.call(
         'ritual_ZN13QRasterBufferC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRasterBuffer) -> None:
+    """
+    Notes what was given, for Qt's 'QRasterBuffer::QRasterBuffer(const
+    QRasterBuffer &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrasterbuffer.html#QRasterBuffer
+
+    Parameters
+    ----------
+
+    other : QRasterBuffer
+      Passed on as a value: Qt reads the C++ QRasterBuffer, which stays
+      Python's own.
+    """
+    #  QRasterBuffer::QRasterBuffer(const QRasterBuffer &other)
+    self._noteCreation(QRasterBuffer, lambda: Rituals.call(
+        'ritual_ZN13QRasterBufferC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -80,6 +80,76 @@
     "ritual_ZN23QWebSocketDataProcessor7timeoutEv": ["nothing", "address"],
     "ritual_take_QWebSocketDataProcessor": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_23QWebSocketDataProcessor14m_isFinalFrame": [
+      "bool", "address"
+    ],
+    "ritual_set_23QWebSocketDataProcessor14m_isFinalFrame": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QWebSocketDataProcessor14m_isFragmented": [
+      "bool", "address"
+    ],
+    "ritual_set_23QWebSocketDataProcessor14m_isFragmented": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QWebSocketDataProcessor8m_opCode": ["int", "address"],
+    "ritual_set_23QWebSocketDataProcessor8m_opCode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QWebSocketDataProcessor16m_isControlFrame": [
+      "bool", "address"
+    ],
+    "ritual_set_23QWebSocketDataProcessor16m_isControlFrame": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QWebSocketDataProcessor9m_hasMask": ["bool", "address"],
+    "ritual_set_23QWebSocketDataProcessor9m_hasMask": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QWebSocketDataProcessor6m_mask": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QWebSocketDataProcessor6m_mask": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QWebSocketDataProcessor15m_binaryMessage": [
+      "address", "address"
+    ],
+    "ritual_set_23QWebSocketDataProcessor15m_binaryMessage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QWebSocketDataProcessor13m_textMessage": [
+      "text", "address"
+    ],
+    "ritual_set_23QWebSocketDataProcessor13m_textMessage": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QWebSocketDataProcessor15m_payloadLength": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_23QWebSocketDataProcessor15m_payloadLength": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_23QWebSocketDataProcessor5frame": ["address", "address"],
+    "ritual_set_23QWebSocketDataProcessor5frame": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QWebSocketDataProcessor11m_waitTimer": [
+      "address", "address"
+    ],
+    "ritual_set_23QWebSocketDataProcessor11m_waitTimer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QWebSocketDataProcessor23m_maxAllowedMessageSize": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_23QWebSocketDataProcessor23m_maxAllowedMessageSize": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_23QWebSocketDataProcessor11m_hasFailed": ["bool", "address"],
+    "ritual_set_23QWebSocketDataProcessor11m_hasFailed": [
+      "nothing", "address", "bool"
     ]
   }
 }

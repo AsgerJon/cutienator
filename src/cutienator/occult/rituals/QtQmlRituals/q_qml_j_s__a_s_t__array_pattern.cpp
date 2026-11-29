@@ -315,3 +315,75 @@ bool ritual_own_ZN6QQmlJS3AST12ArrayPattern33convertLiteralToAssignmentPatternEP
       errorLocation,
       errorMessage);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member PatternElementList *
+//      QQmlJS::AST::ArrayPattern::elements
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::PatternElementList *ritual_get_6QQmlJS3AST12ArrayPattern8elements(
+    QQmlJS::AST::ArrayPattern *self) {
+  return self->elements;
+}
+
+//  writes the data member PatternElementList *
+//      QQmlJS::AST::ArrayPattern::elements
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST12ArrayPattern8elements(
+    QQmlJS::AST::ArrayPattern *self,
+    QQmlJS::AST::PatternElementList *value) {
+  self->elements = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ArrayPattern::lbracketToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST12ArrayPattern13lbracketToken(
+    QQmlJS::AST::ArrayPattern *self) {
+  return &self->lbracketToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ArrayPattern::lbracketToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST12ArrayPattern13lbracketToken(
+    QQmlJS::AST::ArrayPattern *self,
+    const QQmlJS::SourceLocation *value) {
+  self->lbracketToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ArrayPattern::commaToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST12ArrayPattern10commaToken(
+    QQmlJS::AST::ArrayPattern *self) {
+  return &self->commaToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ArrayPattern::commaToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST12ArrayPattern10commaToken(
+    QQmlJS::AST::ArrayPattern *self,
+    const QQmlJS::SourceLocation *value) {
+  self->commaToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ArrayPattern::rbracketToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST12ArrayPattern13rbracketToken(
+    QQmlJS::AST::ArrayPattern *self) {
+  return &self->rbracketToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ArrayPattern::rbracketToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST12ArrayPattern13rbracketToken(
+    QQmlJS::AST::ArrayPattern *self,
+    const QQmlJS::SourceLocation *value) {
+  self->rbracketToken = *value;
+}

@@ -37,8 +37,8 @@ class QMilankovicCalendar(QRomanCalendar):
 
   Every function of Qt's QMilankovicCalendar that has a ritual and that
   Python can call so far, 5 names in all: 'name', 'nameList', 'isLeapYear',
-  'dateToJulianDay', 'julianDayToDate'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'dateToJulianDay', 'julianDayToDate'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What to expect
   --------------
@@ -223,6 +223,21 @@ class QMilankovicCalendar(QRomanCalendar):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMilankovicCalendar::QMilankovicCalendar()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmilankoviccalendar.html#QMilankovicCalendar
+    """
+    #  QMilankovicCalendar::QMilankovicCalendar()
+    self._noteCreation(QMilankovicCalendar, lambda: Rituals.call(
+        'ritual_ZN19QMilankovicCalendarC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

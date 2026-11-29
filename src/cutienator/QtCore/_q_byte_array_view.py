@@ -12,6 +12,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -26,10 +28,6 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QChar = WAIT['QChar']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QByteArrayView(CuteMixin, metaclass=MetaCute):
@@ -52,15 +50,16 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
   'toFloat', 'toDouble', 'startsWith', 'endsWith', 'indexOf', 'contains',
   'lastIndexOf', 'count', 'compare', 'isValidUtf8', 'empty', 'max_size',
   'isNull', 'isEmpty', 'length', 'verify', '__eq__', '__ne__', '__lt__',
-  '__gt__', '__le__', '__ge__'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__gt__', '__le__', '__ge__'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QByteArrayView that Python can read
+  are attributes, 1 in all: 'm_size'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const storage_type *QByteArrayView::castHelper(const storage_type
-    *data)': names 'QByteArrayView::storage_type', which has no cute class
-    yet.
+    *data)': takes the address of numbers, 'QByteArrayView::storage_type',
+    whose size is not the same on every system.
   - Qt's 'QByteArrayView::QByteArrayView(std::nullptr_t a0)': takes in Python
     what 'QByteArrayView::QByteArrayView()' takes.
   - Qt's 'const_pointer QByteArrayView::data() const': gives 'value_type',
@@ -171,11 +170,13 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     char16_t &rhs)' takes.
   - Qt's 'QByteArrayView::~QByteArrayView()': the destructor: Python removes
     its C++ QByteArrayView by it, and has no other use for it.
+  - Qt's 'reads the data member const storage_type * QByteArrayView::m_data':
+    gives 'char', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  10 of the 122 functions Qt declares: 10 a template.
+  10 of the 123 functions Qt declares: 10 a template.
 
   What to expect
   --------------
@@ -201,9 +202,8 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  @overload(str, int)
-  @overload(NoneType, int)
-  def lengthHelperCharArray(data: Optional[str], size: int) -> int:
+  @overload(bytes)
+  def lengthHelperCharArray(data: bytes) -> int:
     """
     Calls Qt's 'qsizetype QByteArrayView::lengthHelperCharArray(const char
     *data, size_t size)'.
@@ -214,17 +214,15 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    size : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  qsizetype QByteArrayView::lengthHelperCharArray(const char *data,
     #      size_t size)
     return Rituals.call(
         'ritual_ZN14QByteArrayView21lengthHelperCharArrayEPKcm',
-        CuteMixin._bytesOf(data), size,
+        data, len(data),
     )
 
   @staticmethod
@@ -255,12 +253,26 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QByteArrayView, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_size = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_size.GET
+  def _getM_size(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QByteArrayView::m_size'.
+    """
+    #  reads the data member qsizetype QByteArrayView::m_size
+    return self.uglySide.call('ritual_get_14QByteArrayView6m_size')
 
   def toByteArray(self) -> QByteArray:
     """
@@ -1007,6 +1019,17 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_size.SET
+  def _setM_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QByteArrayView::m_size'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_size', value, int)
+    #  writes the data member qsizetype QByteArrayView::m_size
+    self.uglySide.call('ritual_set_14QByteArrayView6m_size', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1014,6 +1037,18 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QByteArrayView:
+    """
+    Gives a new QByteArrayView made by Qt's copy constructor: a C++
+    QByteArrayView of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QByteArrayView(self)
+
+  def __deepcopy__(self, memo: dict) -> QByteArrayView:
+    """As '__copy__': C++ copies a QByteArrayView whole."""
+    return QByteArrayView(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QByteArrayView) -> bool:
@@ -1444,6 +1479,26 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
         'ritual_ZN14QByteArrayViewC1Ev',
     ))
 
+  @overload(THIS)
+  def __init__(self, other: QByteArrayView) -> None:
+    """
+    Notes what was given, for Qt's 'QByteArrayView::QByteArrayView(const
+    QByteArrayView &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#QByteArrayView
+
+    Parameters
+    ----------
+
+    other : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+    """
+    #  QByteArrayView::QByteArrayView(const QByteArrayView &other)
+    self._noteCreation(QByteArrayView, lambda: Rituals.call(
+        'ritual_ZN14QByteArrayViewC1ERKS_', self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1608,16 +1663,17 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
   def castHelper(*__, **_) -> Never:
     """
     - Qt's 'const storage_type *QByteArrayView::castHelper(const storage_type
-      *data)': names 'QByteArrayView::storage_type', which has no cute class
-      yet.
+      *data)': takes the address of numbers, 'QByteArrayView::storage_type',
+      whose size is not the same on every system.
     - Qt's 'QByteArrayView::castHelper': a template: a pattern and no single
       function.
     """
     raise NotImplementedError(
         "'QByteArrayView.castHelper' has no cute function yet. Qt's 'const "
         "storage_type *QByteArrayView::castHelper(const storage_type "
-        "*data)': names 'QByteArrayView::storage_type', which has no cute "
-        "class yet. Qt's 'QByteArrayView::castHelper': a template: a "
+        "*data)': takes the address of numbers, "
+        "'QByteArrayView::storage_type', whose size is not the same on "
+        "every system. Qt's 'QByteArrayView::castHelper': a template: a "
         "pattern and no single function.")
 
   @staticmethod

@@ -2556,3 +2556,506 @@ void ritual_ZN17Scatter3DRenderer30selectionColorToSeriesAndIndexERK9QVector4DRi
     QAbstract3DSeries **series) {
   self->selectionColorToSeriesAndIndex(*color, *index, *series);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtDataVisualization/6.12.0/QtDataVisualization/private/scatterrenderitem_p.h>
+
+//  reads the data member ScatterRenderItem *
+//      Scatter3DRenderer::m_selectedItem
+extern "C" Q_DECL_EXPORT
+ScatterRenderItem *ritual_get_17Scatter3DRenderer14m_selectedItem(
+    Scatter3DRenderer *self) {
+  return self->m_selectedItem;
+}
+
+//  writes the data member ScatterRenderItem *
+//      Scatter3DRenderer::m_selectedItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer14m_selectedItem(
+    Scatter3DRenderer *self,
+    ScatterRenderItem *value) {
+  self->m_selectedItem = value;
+}
+
+//  reads the data member bool Scatter3DRenderer::m_updateLabels
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17Scatter3DRenderer14m_updateLabels(
+    Scatter3DRenderer *self) {
+  return self->m_updateLabels;
+}
+
+//  writes the data member bool Scatter3DRenderer::m_updateLabels
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer14m_updateLabels(
+    Scatter3DRenderer *self,
+    bool value) {
+  self->m_updateLabels = value;
+}
+
+//  reads the data member ShaderHelper * Scatter3DRenderer::m_dotShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_17Scatter3DRenderer11m_dotShader(
+    Scatter3DRenderer *self) {
+  return self->m_dotShader;
+}
+
+//  writes the data member ShaderHelper * Scatter3DRenderer::m_dotShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer11m_dotShader(
+    Scatter3DRenderer *self,
+    ShaderHelper *value) {
+  self->m_dotShader = value;
+}
+
+//  reads the data member ShaderHelper *
+//      Scatter3DRenderer::m_dotGradientShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_17Scatter3DRenderer19m_dotGradientShader(
+    Scatter3DRenderer *self) {
+  return self->m_dotGradientShader;
+}
+
+//  writes the data member ShaderHelper *
+//      Scatter3DRenderer::m_dotGradientShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer19m_dotGradientShader(
+    Scatter3DRenderer *self,
+    ShaderHelper *value) {
+  self->m_dotGradientShader = value;
+}
+
+//  reads the data member ShaderHelper *
+//      Scatter3DRenderer::m_staticSelectedItemGradientShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_17Scatter3DRenderer34m_staticSelectedItemGradientShader(
+    Scatter3DRenderer *self) {
+  return self->m_staticSelectedItemGradientShader;
+}
+
+//  writes the data member ShaderHelper *
+//      Scatter3DRenderer::m_staticSelectedItemGradientShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer34m_staticSelectedItemGradientShader(
+    Scatter3DRenderer *self,
+    ShaderHelper *value) {
+  self->m_staticSelectedItemGradientShader = value;
+}
+
+//  reads the data member ShaderHelper *
+//      Scatter3DRenderer::m_staticSelectedItemShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_17Scatter3DRenderer26m_staticSelectedItemShader(
+    Scatter3DRenderer *self) {
+  return self->m_staticSelectedItemShader;
+}
+
+//  writes the data member ShaderHelper *
+//      Scatter3DRenderer::m_staticSelectedItemShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer26m_staticSelectedItemShader(
+    Scatter3DRenderer *self,
+    ShaderHelper *value) {
+  self->m_staticSelectedItemShader = value;
+}
+
+//  reads the data member ShaderHelper * Scatter3DRenderer::m_pointShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_17Scatter3DRenderer13m_pointShader(
+    Scatter3DRenderer *self) {
+  return self->m_pointShader;
+}
+
+//  writes the data member ShaderHelper * Scatter3DRenderer::m_pointShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer13m_pointShader(
+    Scatter3DRenderer *self,
+    ShaderHelper *value) {
+  self->m_pointShader = value;
+}
+
+//  reads the data member ShaderHelper * Scatter3DRenderer::m_depthShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_17Scatter3DRenderer13m_depthShader(
+    Scatter3DRenderer *self) {
+  return self->m_depthShader;
+}
+
+//  writes the data member ShaderHelper * Scatter3DRenderer::m_depthShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer13m_depthShader(
+    Scatter3DRenderer *self,
+    ShaderHelper *value) {
+  self->m_depthShader = value;
+}
+
+//  reads the data member ShaderHelper * Scatter3DRenderer::m_selectionShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_17Scatter3DRenderer17m_selectionShader(
+    Scatter3DRenderer *self) {
+  return self->m_selectionShader;
+}
+
+//  writes the data member ShaderHelper *
+//      Scatter3DRenderer::m_selectionShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer17m_selectionShader(
+    Scatter3DRenderer *self,
+    ShaderHelper *value) {
+  self->m_selectionShader = value;
+}
+
+//  reads the data member ShaderHelper *
+//      Scatter3DRenderer::m_backgroundShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_17Scatter3DRenderer18m_backgroundShader(
+    Scatter3DRenderer *self) {
+  return self->m_backgroundShader;
+}
+
+//  writes the data member ShaderHelper *
+//      Scatter3DRenderer::m_backgroundShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer18m_backgroundShader(
+    Scatter3DRenderer *self,
+    ShaderHelper *value) {
+  self->m_backgroundShader = value;
+}
+
+//  reads the data member ShaderHelper *
+//      Scatter3DRenderer::m_staticGradientPointShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_17Scatter3DRenderer27m_staticGradientPointShader(
+    Scatter3DRenderer *self) {
+  return self->m_staticGradientPointShader;
+}
+
+//  writes the data member ShaderHelper *
+//      Scatter3DRenderer::m_staticGradientPointShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer27m_staticGradientPointShader(
+    Scatter3DRenderer *self,
+    ShaderHelper *value) {
+  self->m_staticGradientPointShader = value;
+}
+
+//  reads the data member GLuint Scatter3DRenderer::m_bgrTexture
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_17Scatter3DRenderer12m_bgrTexture(
+    Scatter3DRenderer *self) {
+  return self->m_bgrTexture;
+}
+
+//  writes the data member GLuint Scatter3DRenderer::m_bgrTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer12m_bgrTexture(
+    Scatter3DRenderer *self,
+    GLuint value) {
+  self->m_bgrTexture = value;
+}
+
+//  reads the data member GLuint Scatter3DRenderer::m_selectionTexture
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_17Scatter3DRenderer18m_selectionTexture(
+    Scatter3DRenderer *self) {
+  return self->m_selectionTexture;
+}
+
+//  writes the data member GLuint Scatter3DRenderer::m_selectionTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer18m_selectionTexture(
+    Scatter3DRenderer *self,
+    GLuint value) {
+  self->m_selectionTexture = value;
+}
+
+//  reads the data member GLuint Scatter3DRenderer::m_depthFrameBuffer
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_17Scatter3DRenderer18m_depthFrameBuffer(
+    Scatter3DRenderer *self) {
+  return self->m_depthFrameBuffer;
+}
+
+//  writes the data member GLuint Scatter3DRenderer::m_depthFrameBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer18m_depthFrameBuffer(
+    Scatter3DRenderer *self,
+    GLuint value) {
+  self->m_depthFrameBuffer = value;
+}
+
+//  reads the data member GLuint Scatter3DRenderer::m_selectionFrameBuffer
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_17Scatter3DRenderer22m_selectionFrameBuffer(
+    Scatter3DRenderer *self) {
+  return self->m_selectionFrameBuffer;
+}
+
+//  writes the data member GLuint Scatter3DRenderer::m_selectionFrameBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer22m_selectionFrameBuffer(
+    Scatter3DRenderer *self,
+    GLuint value) {
+  self->m_selectionFrameBuffer = value;
+}
+
+//  reads the data member GLuint Scatter3DRenderer::m_selectionDepthBuffer
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_17Scatter3DRenderer22m_selectionDepthBuffer(
+    Scatter3DRenderer *self) {
+  return self->m_selectionDepthBuffer;
+}
+
+//  writes the data member GLuint Scatter3DRenderer::m_selectionDepthBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer22m_selectionDepthBuffer(
+    Scatter3DRenderer *self,
+    GLuint value) {
+  self->m_selectionDepthBuffer = value;
+}
+
+//  reads the data member GLfloat Scatter3DRenderer::m_shadowQualityToShader
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_17Scatter3DRenderer23m_shadowQualityToShader(
+    Scatter3DRenderer *self) {
+  return self->m_shadowQualityToShader;
+}
+
+//  writes the data member GLfloat Scatter3DRenderer::m_shadowQualityToShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer23m_shadowQualityToShader(
+    Scatter3DRenderer *self,
+    GLfloat value) {
+  self->m_shadowQualityToShader = value;
+}
+
+//  reads the data member GLint Scatter3DRenderer::m_shadowQualityMultiplier
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_17Scatter3DRenderer25m_shadowQualityMultiplier(
+    Scatter3DRenderer *self) {
+  return self->m_shadowQualityMultiplier;
+}
+
+//  writes the data member GLint Scatter3DRenderer::m_shadowQualityMultiplier
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer25m_shadowQualityMultiplier(
+    Scatter3DRenderer *self,
+    GLint value) {
+  self->m_shadowQualityMultiplier = value;
+}
+
+//  reads the data member float Scatter3DRenderer::m_scaleX
+extern "C" Q_DECL_EXPORT
+float ritual_get_17Scatter3DRenderer8m_scaleX(Scatter3DRenderer *self) {
+  return self->m_scaleX;
+}
+
+//  writes the data member float Scatter3DRenderer::m_scaleX
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer8m_scaleX(
+    Scatter3DRenderer *self,
+    float value) {
+  self->m_scaleX = value;
+}
+
+//  reads the data member float Scatter3DRenderer::m_scaleY
+extern "C" Q_DECL_EXPORT
+float ritual_get_17Scatter3DRenderer8m_scaleY(Scatter3DRenderer *self) {
+  return self->m_scaleY;
+}
+
+//  writes the data member float Scatter3DRenderer::m_scaleY
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer8m_scaleY(
+    Scatter3DRenderer *self,
+    float value) {
+  self->m_scaleY = value;
+}
+
+//  reads the data member float Scatter3DRenderer::m_scaleZ
+extern "C" Q_DECL_EXPORT
+float ritual_get_17Scatter3DRenderer8m_scaleZ(Scatter3DRenderer *self) {
+  return self->m_scaleZ;
+}
+
+//  writes the data member float Scatter3DRenderer::m_scaleZ
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer8m_scaleZ(
+    Scatter3DRenderer *self,
+    float value) {
+  self->m_scaleZ = value;
+}
+
+//  reads the data member int Scatter3DRenderer::m_selectedItemIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_17Scatter3DRenderer19m_selectedItemIndex(
+    Scatter3DRenderer *self) {
+  return self->m_selectedItemIndex;
+}
+
+//  writes the data member int Scatter3DRenderer::m_selectedItemIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer19m_selectedItemIndex(
+    Scatter3DRenderer *self,
+    int value) {
+  self->m_selectedItemIndex = value;
+}
+
+//  reads the data member ScatterSeriesRenderCache *
+//      Scatter3DRenderer::m_selectedSeriesCache
+extern "C" Q_DECL_EXPORT
+ScatterSeriesRenderCache *ritual_get_17Scatter3DRenderer21m_selectedSeriesCache(
+    Scatter3DRenderer *self) {
+  return self->m_selectedSeriesCache;
+}
+
+//  writes the data member ScatterSeriesRenderCache *
+//      Scatter3DRenderer::m_selectedSeriesCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer21m_selectedSeriesCache(
+    Scatter3DRenderer *self,
+    ScatterSeriesRenderCache *value) {
+  self->m_selectedSeriesCache = value;
+}
+
+//  reads the data member ScatterSeriesRenderCache *
+//      Scatter3DRenderer::m_oldSelectedSeriesCache
+extern "C" Q_DECL_EXPORT
+ScatterSeriesRenderCache *ritual_get_17Scatter3DRenderer24m_oldSelectedSeriesCache(
+    Scatter3DRenderer *self) {
+  return self->m_oldSelectedSeriesCache;
+}
+
+//  writes the data member ScatterSeriesRenderCache *
+//      Scatter3DRenderer::m_oldSelectedSeriesCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer24m_oldSelectedSeriesCache(
+    Scatter3DRenderer *self,
+    ScatterSeriesRenderCache *value) {
+  self->m_oldSelectedSeriesCache = value;
+}
+
+//  reads the data member GLfloat Scatter3DRenderer::m_dotSizeScale
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_17Scatter3DRenderer14m_dotSizeScale(
+    Scatter3DRenderer *self) {
+  return self->m_dotSizeScale;
+}
+
+//  writes the data member GLfloat Scatter3DRenderer::m_dotSizeScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer14m_dotSizeScale(
+    Scatter3DRenderer *self,
+    GLfloat value) {
+  self->m_dotSizeScale = value;
+}
+
+//  reads the data member ScatterRenderItem
+//      Scatter3DRenderer::m_dummyRenderItem
+extern "C" Q_DECL_EXPORT
+ScatterRenderItem *ritual_get_17Scatter3DRenderer17m_dummyRenderItem(
+    Scatter3DRenderer *self) {
+  return &self->m_dummyRenderItem;
+}
+
+//  writes the data member ScatterRenderItem
+//      Scatter3DRenderer::m_dummyRenderItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer17m_dummyRenderItem(
+    Scatter3DRenderer *self,
+    const ScatterRenderItem *value) {
+  self->m_dummyRenderItem = *value;
+}
+
+//  reads the data member GLfloat Scatter3DRenderer::m_maxItemSize
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_17Scatter3DRenderer13m_maxItemSize(
+    Scatter3DRenderer *self) {
+  return self->m_maxItemSize;
+}
+
+//  writes the data member GLfloat Scatter3DRenderer::m_maxItemSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer13m_maxItemSize(
+    Scatter3DRenderer *self,
+    GLfloat value) {
+  self->m_maxItemSize = value;
+}
+
+//  reads the data member int Scatter3DRenderer::m_clickedIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_17Scatter3DRenderer14m_clickedIndex(Scatter3DRenderer *self) {
+  return self->m_clickedIndex;
+}
+
+//  writes the data member int Scatter3DRenderer::m_clickedIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer14m_clickedIndex(
+    Scatter3DRenderer *self,
+    int value) {
+  self->m_clickedIndex = value;
+}
+
+//  reads the data member bool Scatter3DRenderer::m_havePointSeries
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17Scatter3DRenderer17m_havePointSeries(
+    Scatter3DRenderer *self) {
+  return self->m_havePointSeries;
+}
+
+//  writes the data member bool Scatter3DRenderer::m_havePointSeries
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer17m_havePointSeries(
+    Scatter3DRenderer *self,
+    bool value) {
+  self->m_havePointSeries = value;
+}
+
+//  reads the data member bool Scatter3DRenderer::m_haveMeshSeries
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17Scatter3DRenderer16m_haveMeshSeries(
+    Scatter3DRenderer *self) {
+  return self->m_haveMeshSeries;
+}
+
+//  writes the data member bool Scatter3DRenderer::m_haveMeshSeries
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer16m_haveMeshSeries(
+    Scatter3DRenderer *self,
+    bool value) {
+  self->m_haveMeshSeries = value;
+}
+
+//  reads the data member bool
+//      Scatter3DRenderer::m_haveUniformColorMeshSeries
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17Scatter3DRenderer28m_haveUniformColorMeshSeries(
+    Scatter3DRenderer *self) {
+  return self->m_haveUniformColorMeshSeries;
+}
+
+//  writes the data member bool
+//      Scatter3DRenderer::m_haveUniformColorMeshSeries
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer28m_haveUniformColorMeshSeries(
+    Scatter3DRenderer *self,
+    bool value) {
+  self->m_haveUniformColorMeshSeries = value;
+}
+
+//  reads the data member bool Scatter3DRenderer::m_haveGradientMeshSeries
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17Scatter3DRenderer24m_haveGradientMeshSeries(
+    Scatter3DRenderer *self) {
+  return self->m_haveGradientMeshSeries;
+}
+
+//  writes the data member bool Scatter3DRenderer::m_haveGradientMeshSeries
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Scatter3DRenderer24m_haveGradientMeshSeries(
+    Scatter3DRenderer *self,
+    bool value) {
+  self->m_haveGradientMeshSeries = value;
+}

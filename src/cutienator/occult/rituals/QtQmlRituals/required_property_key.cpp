@@ -36,3 +36,45 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19RequiredPropertyKeyD1Ev(RequiredPropertyKey *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  RequiredPropertyKey::RequiredPropertyKey(const RequiredPropertyKey
+//      &other)
+extern "C" Q_DECL_EXPORT
+RequiredPropertyKey *ritual_ZN19RequiredPropertyKeyC1ERKS_(
+    const RequiredPropertyKey *other) {
+  return new RequiredPropertyKey(*other);
+}
+
+//  reads the data member const QObject * RequiredPropertyKey::object
+extern "C" Q_DECL_EXPORT
+const QObject *ritual_get_19RequiredPropertyKey6object(
+    RequiredPropertyKey *self) {
+  return self->object;
+}
+
+//  writes the data member const QObject * RequiredPropertyKey::object
+extern "C" Q_DECL_EXPORT
+void ritual_set_19RequiredPropertyKey6object(
+    RequiredPropertyKey *self,
+    const QObject *value) {
+  self->object = value;
+}
+
+//  reads the data member const QQmlPropertyData * RequiredPropertyKey::data
+extern "C" Q_DECL_EXPORT
+const QQmlPropertyData *ritual_get_19RequiredPropertyKey4data(
+    RequiredPropertyKey *self) {
+  return self->data;
+}
+
+//  writes the data member const QQmlPropertyData * RequiredPropertyKey::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_19RequiredPropertyKey4data(
+    RequiredPropertyKey *self,
+    const QQmlPropertyData *value) {
+  self->data = value;
+}

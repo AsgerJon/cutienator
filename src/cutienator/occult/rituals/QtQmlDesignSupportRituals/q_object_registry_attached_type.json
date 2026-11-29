@@ -48,6 +48,16 @@
     ],
     "ritual_own_ZN27QObjectRegistryAttachedType17componentCompleteEv": [
       "nothing", "address"
+    ],
+    "ritual_get_27QObjectRegistryAttachedType5m_key": ["text", "address"],
+    "ritual_set_27QObjectRegistryAttachedType5m_key": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_27QObjectRegistryAttachedType20m_qmlSetupInProgress": [
+      "bool", "address"
+    ],
+    "ritual_set_27QObjectRegistryAttachedType20m_qmlSetupInProgress": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -13,11 +13,12 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -39,9 +40,10 @@ class QMaterial(Qt3DCore.QComponent):
   -----------
 
   Every function of Qt's Qt3DRender::QMaterial that has a ritual and that
-  Python can call so far, 8 names in all: 'metaObject', 'tr', 'effect',
-  'addParameter', 'removeParameter', 'setEffect', 'effectChanged', 'd_func'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 9 names in all: 'metaObject', 'tr', 'effect',
+  'addParameter', 'removeParameter', 'parameters', 'setEffect',
+  'effectChanged', 'd_func'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,8 +54,6 @@ class QMaterial(Qt3DCore.QComponent):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QMaterial::~QMaterial()': the destructor: Python never
     removes a C++ Qt3DRender::QMaterial.
-  - Qt's 'QList<QParameter *> Qt3DRender::QMaterial::parameters() const':
-    gives a type Python has no way to take yet.
   - Qt's 'const QMaterialPrivate *Qt3DRender::QMaterial::d_func() const':
     takes in Python what 'QMaterialPrivate *Qt3DRender::QMaterial::d_func()'
     takes.
@@ -77,9 +77,6 @@ class QMaterial(Qt3DCore.QComponent):
   - Qt tells when it has removed the C++ Qt3DRender::QMaterial. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DRender::QMaterial that has no cute function yet,
-    'parameters', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -192,6 +189,26 @@ class QMaterial(Qt3DCore.QComponent):
     #  QEffect *Qt3DRender::QMaterial::effect() const
     address = self.uglySide.call('ritual_ZNK10Qt3DRender9QMaterial6effectEv')
     return Qt3DRender.QEffect._cuteAt(address)
+
+  def parameters(self) -> QList[Qt3DRender.QParameter]:
+    """
+    Calls Qt's 'QList<QParameter *> Qt3DRender::QMaterial::parameters()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qmaterial.html#parameters
+
+    Returns
+    -------
+
+    QList[Qt3DRender.QParameter]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QParameter *> Qt3DRender::QMaterial::parameters() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender9QMaterial10parametersEv',
+    )
+    return QList[Qt3DRender.QParameter]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -398,14 +415,3 @@ class QMaterial(Qt3DCore.QComponent):
     #  QMaterialPrivate *Qt3DRender::QMaterial::d_func()
     address = self.uglySide.call('ritual_ZN10Qt3DRender9QMaterial6d_funcEv')
     return Qt3DRender.QMaterialPrivate._cuteAt(address)
-
-  @staticmethod
-  def parameters(*__, **_) -> Never:
-    """
-    Qt's 'QList<QParameter *> Qt3DRender::QMaterial::parameters() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QMaterial.parameters' has no cute function yet. Qt's "
-        "'QList<QParameter *> Qt3DRender::QMaterial::parameters() const': "
-        "gives a type Python has no way to take yet.")

@@ -15,12 +15,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
-from . import QLayout, QLayoutItem, QTabWidget
+from ..QtCore import Qt, QList
+from . import QLayout, QLayoutItem, QMainWindow, QTabWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -71,7 +73,12 @@ class QMainWindowLayout(QLayout):
   'performPlatformWidgetDrag', 'timerEvent', 'updateGapIndicator',
   'tabChanged', 'tabMoved', 'tabifyWhileFloating', 'showTabBars'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QMainWindowLayout that Python can read
+  are attributes, 16 in all: 'layoutState', 'savedState', 'dockOptions',
+  'statusbar', '_documentMode', 'verticalTabsEnabled', 'sep', '_tabShape',
+  'szHint', 'minSize', 'currentGapPos', 'currentGapRect', 'pluggingWidget',
+  'isInApplyState', 'draggingWidget', 'isInRestoreState'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -174,12 +181,224 @@ class QMainWindowLayout(QLayout):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMainWindowLayout, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  layoutState = Field()
+  savedState = Field()
+  dockOptions = Field()
+  statusbar = Field()
+  _documentMode = Field()
+  verticalTabsEnabled = Field()
+  sep = Field()
+  _tabShape = Field()
+  szHint = Field()
+  minSize = Field()
+  currentGapPos = Field()
+  currentGapRect = Field()
+  pluggingWidget = Field()
+  isInApplyState = Field()
+  draggingWidget = Field()
+  isInRestoreState = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @layoutState.GET
+  def _getLayoutState(self) -> QMainWindowLayoutState:
+    """
+    Reads Qt's data member 'QMainWindowLayoutState
+    QMainWindowLayout::layoutState' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QMainWindowLayout. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMainWindowLayoutState
+    #      QMainWindowLayout::layoutState
+    address = self.uglySide.call(
+        'ritual_get_17QMainWindowLayout11layoutState',
+    )
+    from . import QMainWindowLayoutState
+    return QMainWindowLayoutState._cuteInside(address, self)
+
+  @savedState.GET
+  def _getSavedState(self) -> QMainWindowLayoutState:
+    """
+    Reads Qt's data member 'QMainWindowLayoutState
+    QMainWindowLayout::savedState' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QMainWindowLayout. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMainWindowLayoutState
+    #      QMainWindowLayout::savedState
+    address = self.uglySide.call(
+        'ritual_get_17QMainWindowLayout10savedState',
+    )
+    from . import QMainWindowLayoutState
+    return QMainWindowLayoutState._cuteInside(address, self)
+
+  @dockOptions.GET
+  def _getDockOptions(self) -> QMainWindow.DockOptions:
+    """
+    Reads Qt's data member 'QMainWindow::DockOptions
+    QMainWindowLayout::dockOptions'.
+    """
+    #  reads the data member QMainWindow::DockOptions
+    #      QMainWindowLayout::dockOptions
+    return QMainWindow.DockOptions(self.uglySide.call(
+        'ritual_get_17QMainWindowLayout11dockOptions',
+    ))
+
+  @statusbar.GET
+  def _getStatusbar(self) -> Optional[QLayoutItem]:
+    """
+    Reads Qt's data member 'QLayoutItem * QMainWindowLayout::statusbar'.
+    """
+    #  reads the data member QLayoutItem * QMainWindowLayout::statusbar
+    address = self.uglySide.call('ritual_get_17QMainWindowLayout9statusbar')
+    return QLayoutItem._cuteAt(address)
+
+  @_documentMode.GET
+  def _getDocumentMode(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMainWindowLayout::_documentMode'.
+    """
+    #  reads the data member bool QMainWindowLayout::_documentMode
+    return self.uglySide.call(
+        'ritual_get_17QMainWindowLayout13_documentMode',
+    )
+
+  @verticalTabsEnabled.GET
+  def _getVerticalTabsEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMainWindowLayout::verticalTabsEnabled'.
+    """
+    #  reads the data member bool QMainWindowLayout::verticalTabsEnabled
+    return self.uglySide.call(
+        'ritual_get_17QMainWindowLayout19verticalTabsEnabled',
+    )
+
+  @sep.GET
+  def _getSep(self) -> int:
+    """
+    Reads Qt's data member 'int QMainWindowLayout::sep'.
+    """
+    #  reads the data member int QMainWindowLayout::sep
+    return self.uglySide.call('ritual_get_17QMainWindowLayout3sep')
+
+  @_tabShape.GET
+  def _getTabShape(self) -> QTabWidget.TabShape:
+    """
+    Reads Qt's data member 'QTabWidget::TabShape
+    QMainWindowLayout::_tabShape'.
+    """
+    #  reads the data member QTabWidget::TabShape
+    #      QMainWindowLayout::_tabShape
+    return QTabWidget.TabShape(self.uglySide.call(
+        'ritual_get_17QMainWindowLayout9_tabShape',
+    ))
+
+  @szHint.GET
+  def _getSzHint(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QMainWindowLayout::szHint' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QMainWindowLayout. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSize QMainWindowLayout::szHint
+    address = self.uglySide.call('ritual_get_17QMainWindowLayout6szHint')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @minSize.GET
+  def _getMinSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QMainWindowLayout::minSize' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QMainWindowLayout. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSize QMainWindowLayout::minSize
+    address = self.uglySide.call('ritual_get_17QMainWindowLayout7minSize')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @currentGapPos.GET
+  def _getCurrentGapPos(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> QMainWindowLayout::currentGapPos' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QMainWindowLayout. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<int> QMainWindowLayout::currentGapPos
+    address = self.uglySide.call(
+        'ritual_get_17QMainWindowLayout13currentGapPos',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @currentGapRect.GET
+  def _getCurrentGapRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QMainWindowLayout::currentGapRect' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QMainWindowLayout. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRect QMainWindowLayout::currentGapRect
+    address = self.uglySide.call(
+        'ritual_get_17QMainWindowLayout14currentGapRect',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @pluggingWidget.GET
+  def _getPluggingWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget * QMainWindowLayout::pluggingWidget'.
+    """
+    #  reads the data member QWidget * QMainWindowLayout::pluggingWidget
+    address = self.uglySide.call(
+        'ritual_get_17QMainWindowLayout14pluggingWidget',
+    )
+    from . import QWidget
+    return QWidget._cuteAt(address)
+
+  @isInApplyState.GET
+  def _getIsInApplyState(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMainWindowLayout::isInApplyState'.
+    """
+    #  reads the data member bool QMainWindowLayout::isInApplyState
+    return self.uglySide.call(
+        'ritual_get_17QMainWindowLayout14isInApplyState',
+    )
+
+  @draggingWidget.GET
+  def _getDraggingWidget(self) -> Optional[QLayoutItem]:
+    """
+    Reads Qt's data member 'QLayoutItem * QMainWindowLayout::draggingWidget'.
+    """
+    #  reads the data member QLayoutItem * QMainWindowLayout::draggingWidget
+    address = self.uglySide.call(
+        'ritual_get_17QMainWindowLayout14draggingWidget',
+    )
+    return QLayoutItem._cuteAt(address)
+
+  @isInRestoreState.GET
+  def _getIsInRestoreState(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMainWindowLayout::isInRestoreState'.
+    """
+    #  reads the data member bool QMainWindowLayout::isInRestoreState
+    return self.uglySide.call(
+        'ritual_get_17QMainWindowLayout16isInRestoreState',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -462,6 +681,234 @@ class QMainWindowLayout(QLayout):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @layoutState.SET
+  def _setLayoutState(self, value: QMainWindowLayoutState) -> None:
+    """
+    Writes Qt's data member 'QMainWindowLayoutState
+    QMainWindowLayout::layoutState'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QMainWindowLayoutState
+    if not isinstance(value, QMainWindowLayoutState):
+      raise TypeException('layoutState', value, QMainWindowLayoutState)
+    #  writes the data member QMainWindowLayoutState
+    #      QMainWindowLayout::layoutState
+    self.uglySide.call(
+        'ritual_set_17QMainWindowLayout11layoutState', self._valueOf(value),
+    )
+
+  @savedState.SET
+  def _setSavedState(self, value: QMainWindowLayoutState) -> None:
+    """
+    Writes Qt's data member 'QMainWindowLayoutState
+    QMainWindowLayout::savedState'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QMainWindowLayoutState
+    if not isinstance(value, QMainWindowLayoutState):
+      raise TypeException('savedState', value, QMainWindowLayoutState)
+    #  writes the data member QMainWindowLayoutState
+    #      QMainWindowLayout::savedState
+    self.uglySide.call(
+        'ritual_set_17QMainWindowLayout10savedState', self._valueOf(value),
+    )
+
+  @dockOptions.SET
+  def _setDockOptions(self, value: QMainWindow.DockOptions) -> None:
+    """
+    Writes Qt's data member 'QMainWindow::DockOptions
+    QMainWindowLayout::dockOptions'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QMainWindow.DockOptions):
+      raise TypeException('dockOptions', value, QMainWindow.DockOptions)
+    #  writes the data member QMainWindow::DockOptions
+    #      QMainWindowLayout::dockOptions
+    self.uglySide.call(
+        'ritual_set_17QMainWindowLayout11dockOptions', value.value,
+    )
+
+  @statusbar.SET
+  def _setStatusbar(self, value: QLayoutItem) -> None:
+    """
+    Writes Qt's data member 'QLayoutItem * QMainWindowLayout::statusbar'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QLayoutItem, NoneType)):
+      raise TypeException('statusbar', value, QLayoutItem, NoneType)
+    #  writes the data member QLayoutItem * QMainWindowLayout::statusbar
+    self.uglySide.call(
+        'ritual_set_17QMainWindowLayout9statusbar',
+        self._addressOf(value, 'QLayoutItem'),
+    )
+
+  @_documentMode.SET
+  def _setDocumentMode(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMainWindowLayout::_documentMode'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('_documentMode', value, bool)
+    #  writes the data member bool QMainWindowLayout::_documentMode
+    self.uglySide.call(
+        'ritual_set_17QMainWindowLayout13_documentMode', value,
+    )
+
+  @verticalTabsEnabled.SET
+  def _setVerticalTabsEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMainWindowLayout::verticalTabsEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('verticalTabsEnabled', value, bool)
+    #  writes the data member bool QMainWindowLayout::verticalTabsEnabled
+    self.uglySide.call(
+        'ritual_set_17QMainWindowLayout19verticalTabsEnabled', value,
+    )
+
+  @sep.SET
+  def _setSep(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMainWindowLayout::sep'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('sep', value, int)
+    #  writes the data member int QMainWindowLayout::sep
+    self.uglySide.call('ritual_set_17QMainWindowLayout3sep', value)
+
+  @_tabShape.SET
+  def _setTabShape(self, value: QTabWidget.TabShape) -> None:
+    """
+    Writes Qt's data member 'QTabWidget::TabShape
+    QMainWindowLayout::_tabShape'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QTabWidget.TabShape):
+      raise TypeException('_tabShape', value, QTabWidget.TabShape)
+    #  writes the data member QTabWidget::TabShape
+    #      QMainWindowLayout::_tabShape
+    self.uglySide.call(
+        'ritual_set_17QMainWindowLayout9_tabShape', value.value,
+    )
+
+  @szHint.SET
+  def _setSzHint(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QMainWindowLayout::szHint'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('szHint', value, QSize)
+    #  writes the data member QSize QMainWindowLayout::szHint
+    self.uglySide.call(
+        'ritual_set_17QMainWindowLayout6szHint', self._valueOf(value),
+    )
+
+  @minSize.SET
+  def _setMinSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QMainWindowLayout::minSize'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('minSize', value, QSize)
+    #  writes the data member QSize QMainWindowLayout::minSize
+    self.uglySide.call(
+        'ritual_set_17QMainWindowLayout7minSize', self._valueOf(value),
+    )
+
+  @currentGapPos.SET
+  def _setCurrentGapPos(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int> QMainWindowLayout::currentGapPos'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('currentGapPos', value, QList[int])
+    #  writes the data member QList<int> QMainWindowLayout::currentGapPos
+    self.uglySide.call(
+        'ritual_set_17QMainWindowLayout13currentGapPos',
+        self._valueOf(value),
+    )
+
+  @currentGapRect.SET
+  def _setCurrentGapRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QMainWindowLayout::currentGapRect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('currentGapRect', value, QRect)
+    #  writes the data member QRect QMainWindowLayout::currentGapRect
+    self.uglySide.call(
+        'ritual_set_17QMainWindowLayout14currentGapRect',
+        self._valueOf(value),
+    )
+
+  @pluggingWidget.SET
+  def _setPluggingWidget(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget * QMainWindowLayout::pluggingWidget'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QWidget
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('pluggingWidget', value, QWidget, NoneType)
+    #  writes the data member QWidget * QMainWindowLayout::pluggingWidget
+    self.uglySide.call(
+        'ritual_set_17QMainWindowLayout14pluggingWidget',
+        self._addressOf(value),
+    )
+
+  @isInApplyState.SET
+  def _setIsInApplyState(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMainWindowLayout::isInApplyState'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isInApplyState', value, bool)
+    #  writes the data member bool QMainWindowLayout::isInApplyState
+    self.uglySide.call(
+        'ritual_set_17QMainWindowLayout14isInApplyState', value,
+    )
+
+  @draggingWidget.SET
+  def _setDraggingWidget(self, value: QLayoutItem) -> None:
+    """
+    Writes Qt's data member 'QLayoutItem *
+    QMainWindowLayout::draggingWidget'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QLayoutItem, NoneType)):
+      raise TypeException('draggingWidget', value, QLayoutItem, NoneType)
+    #  writes the data member QLayoutItem * QMainWindowLayout::draggingWidget
+    self.uglySide.call(
+        'ritual_set_17QMainWindowLayout14draggingWidget',
+        self._addressOf(value, 'QLayoutItem'),
+    )
+
+  @isInRestoreState.SET
+  def _setIsInRestoreState(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMainWindowLayout::isInRestoreState'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isInRestoreState', value, bool)
+    #  writes the data member bool QMainWindowLayout::isInRestoreState
+    self.uglySide.call(
+        'ritual_set_17QMainWindowLayout16isInRestoreState', value,
+    )
 
   @overload(QStatusBar)
   @overload(NoneType)

@@ -31,6 +31,30 @@
     "ritual_ZN18QXYSeriesAnimation12valueUpdatedERK8QVariant": [
       "nothing", "address", "address"
     ],
-    "ritual_take_QXYSeriesAnimation": ["bool", "address", "chars", "address"]
+    "ritual_take_QXYSeriesAnimation": ["bool", "address", "chars", "address"],
+    "ritual_get_18QXYSeriesAnimation23m_currentTransitionType": [
+      "int", "address"
+    ],
+    "ritual_set_18QXYSeriesAnimation23m_currentTransitionType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QXYSeriesAnimation24m_previousTransitionType": [
+      "int", "address"
+    ],
+    "ritual_set_18QXYSeriesAnimation24m_previousTransitionType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QXYSeriesAnimation18m_activePointIndex": ["int", "address"],
+    "ritual_set_18QXYSeriesAnimation18m_activePointIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QXYSeriesAnimation15m_newPointIndex": ["int", "address"],
+    "ritual_set_18QXYSeriesAnimation15m_newPointIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QXYSeriesAnimation10m_newPoint": ["address", "address"],
+    "ritual_set_18QXYSeriesAnimation10m_newPoint": [
+      "nothing", "address", "address"
+    ]
   }
 }

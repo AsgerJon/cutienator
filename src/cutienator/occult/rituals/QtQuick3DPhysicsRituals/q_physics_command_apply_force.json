@@ -8,6 +8,14 @@
     "ritual_ZN25QPhysicsCommandApplyForceD1Ev": ["nothing", "address"],
     "ritual_ZN25QPhysicsCommandApplyForce7executeERK17QDynamicRigidBodyRN5physx11PxRigidBodyE": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_25QPhysicsCommandApplyForce5force": ["address", "address"],
+    "ritual_set_25QPhysicsCommandApplyForce5force": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QPhysicsCommandApplyForce8position": ["address", "address"],
+    "ritual_set_25QPhysicsCommandApplyForce8position": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -14,12 +14,12 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -41,12 +41,12 @@ class QAnimationController(QObject):
   -----------
 
   Every function of Qt's Qt3DAnimation::QAnimationController that has a
-  ritual and that Python can call so far, 25 names in all: 'metaObject',
-  'tr', 'activeAnimationGroup', 'position', 'positionScale',
-  'positionOffset', 'entity', 'recursive', 'addAnimationGroup',
-  'removeAnimationGroup', 'getAnimationIndex', 'getGroup',
-  'setActiveAnimationGroup', 'setPosition', 'setPositionScale',
-  'setPositionOffset', 'setEntity', 'setRecursive',
+  ritual and that Python can call so far, 27 names in all: 'metaObject',
+  'tr', 'animationGroupList', 'activeAnimationGroup', 'position',
+  'positionScale', 'positionOffset', 'entity', 'recursive',
+  'setAnimationGroups', 'addAnimationGroup', 'removeAnimationGroup',
+  'getAnimationIndex', 'getGroup', 'setActiveAnimationGroup', 'setPosition',
+  'setPositionScale', 'setPositionOffset', 'setEntity', 'setRecursive',
   'activeAnimationGroupChanged', 'positionChanged', 'positionScaleChanged',
   'positionOffsetChanged', 'entityChanged', 'recursiveChanged', 'd_func'. It
   can be made from Python, in 1 way; see '__init__'.
@@ -59,12 +59,6 @@ class QAnimationController(QObject):
   - Qt's 'int
     Qt3DAnimation::QAnimationController::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QList<Qt3DAnimation::QAnimationGroup *>
-    Qt3DAnimation::QAnimationController::animationGroupList()': gives a type
-    Python has no way to take yet.
-  - Qt's 'void Qt3DAnimation::QAnimationController::setAnimationGroups(const
-    QList<Qt3DAnimation::QAnimationGroup *> &animationGroups)': names
-    'QList<Qt3DAnimation::QAnimationGroup *>', which has no cute class yet.
   - Qt's 'const QAnimationControllerPrivate
     *Qt3DAnimation::QAnimationController::d_func() const': takes in Python
     what 'QAnimationControllerPrivate
@@ -89,9 +83,6 @@ class QAnimationController(QObject):
   - Qt tells when it has removed the C++ Qt3DAnimation::QAnimationController.
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DAnimation::QAnimationController that has no cute
-    function yet, 'animationGroupList', 'setAnimationGroups', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -335,6 +326,35 @@ class QAnimationController(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QList[WAIT['Qt3DAnimation.QAnimationGroup']])
+  def setAnimationGroups(
+      self,
+      animationGroups: QList[Qt3DAnimation.QAnimationGroup],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DAnimation::QAnimationController::setAnimationGroups(const
+    QList<Qt3DAnimation::QAnimationGroup *> &animationGroups)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qanimationcontroller.html
+
+    Parameters
+    ----------
+
+    animationGroups : QList[Qt3DAnimation.QAnimationGroup]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DAnimation::QAnimationController::setAnimationGroups(const
+    #      QList<Qt3DAnimation::QAnimationGroup *> &animationGroups)
+    self.uglySide.call(
+        'ritual_ZN13Qt3DAnimation20QAnimationController18setAnimationGroups'
+        'ERK5QListIPNS_15QAnimationGroupEE',
+        self._valueOf(animationGroups),
+    )
+
   @overload(int)
   def setActiveAnimationGroup(self, index: int) -> None:
     """
@@ -528,6 +548,28 @@ class QAnimationController(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def animationGroupList(self) -> QList[Qt3DAnimation.QAnimationGroup]:
+    """
+    Calls Qt's 'QList<Qt3DAnimation::QAnimationGroup *>
+    Qt3DAnimation::QAnimationController::animationGroupList()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qanimationcontroller.html
+
+    Returns
+    -------
+
+    QList[Qt3DAnimation.QAnimationGroup]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Qt3DAnimation::QAnimationGroup *>
+    #      Qt3DAnimation::QAnimationController::animationGroupList()
+    address = self.uglySide.call(
+        'ritual_ZN13Qt3DAnimation20QAnimationController18animationGroupList'
+        'Ev',
+    )
+    return QList[Qt3DAnimation.QAnimationGroup]._cuteOwning(address)
 
   @overload(WAIT['Qt3DAnimation.QAnimationGroup'])
   @overload(NoneType)
@@ -749,31 +791,3 @@ class QAnimationController(QObject):
         'ritual_ZN13Qt3DAnimation20QAnimationController6d_funcEv',
     )
     return Qt3DAnimation.QAnimationControllerPrivate._cuteAt(address)
-
-  @staticmethod
-  def animationGroupList(*__, **_) -> Never:
-    """
-    Qt's 'QList<Qt3DAnimation::QAnimationGroup *>
-    Qt3DAnimation::QAnimationController::animationGroupList()': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QAnimationController.animationGroupList' has no "
-        "cute function yet. Qt's 'QList<Qt3DAnimation::QAnimationGroup *> "
-        "Qt3DAnimation::QAnimationController::animationGroupList()': gives "
-        "a type Python has no way to take yet.")
-
-  @staticmethod
-  def setAnimationGroups(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DAnimation::QAnimationController::setAnimationGroups(const
-    QList<Qt3DAnimation::QAnimationGroup *> &animationGroups)': names
-    'QList<Qt3DAnimation::QAnimationGroup *>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QAnimationController.setAnimationGroups' has no "
-        "cute function yet. Qt's 'void "
-        "Qt3DAnimation::QAnimationController::setAnimationGroups(const "
-        "QList<Qt3DAnimation::QAnimationGroup *> &animationGroups)': names "
-        "'QList<Qt3DAnimation::QAnimationGroup *>', which has no cute class "
-        "yet.")

@@ -75,3 +75,83 @@ bool ritual_take_QtGraphicsAnchorLayout_ParallelAnchorData(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+#include <QtWidgets/6.12.0/QtWidgets/private/qsimplex_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member AnchorData *
+//      QtGraphicsAnchorLayout::ParallelAnchorData::firstEdge
+extern "C" Q_DECL_EXPORT
+QtGraphicsAnchorLayout::AnchorData *ritual_get_22QtGraphicsAnchorLayout18ParallelAnchorData9firstEdge(
+    QtGraphicsAnchorLayout::ParallelAnchorData *self) {
+  return self->firstEdge;
+}
+
+//  writes the data member AnchorData *
+//      QtGraphicsAnchorLayout::ParallelAnchorData::firstEdge
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QtGraphicsAnchorLayout18ParallelAnchorData9firstEdge(
+    QtGraphicsAnchorLayout::ParallelAnchorData *self,
+    QtGraphicsAnchorLayout::AnchorData *value) {
+  self->firstEdge = value;
+}
+
+//  reads the data member AnchorData *
+//      QtGraphicsAnchorLayout::ParallelAnchorData::secondEdge
+extern "C" Q_DECL_EXPORT
+QtGraphicsAnchorLayout::AnchorData *ritual_get_22QtGraphicsAnchorLayout18ParallelAnchorData10secondEdge(
+    QtGraphicsAnchorLayout::ParallelAnchorData *self) {
+  return self->secondEdge;
+}
+
+//  writes the data member AnchorData *
+//      QtGraphicsAnchorLayout::ParallelAnchorData::secondEdge
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QtGraphicsAnchorLayout18ParallelAnchorData10secondEdge(
+    QtGraphicsAnchorLayout::ParallelAnchorData *self,
+    QtGraphicsAnchorLayout::AnchorData *value) {
+  self->secondEdge = value;
+}
+
+//  reads the data member QList<QSimplexConstraint *>
+//      QtGraphicsAnchorLayout::ParallelAnchorData::m_firstConstraints
+extern "C" Q_DECL_EXPORT
+QList<QSimplexConstraint *> *ritual_get_22QtGraphicsAnchorLayout18ParallelAnchorData18m_firstConstraints(
+    QtGraphicsAnchorLayout::ParallelAnchorData *self) {
+  return &self->m_firstConstraints;
+}
+
+//  writes the data member QList<QSimplexConstraint *>
+//      QtGraphicsAnchorLayout::ParallelAnchorData::m_firstConstraints
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QtGraphicsAnchorLayout18ParallelAnchorData18m_firstConstraints(
+    QtGraphicsAnchorLayout::ParallelAnchorData *self,
+    const QList<QSimplexConstraint *> *value) {
+  self->m_firstConstraints = *value;
+}
+
+//  reads the data member QList<QSimplexConstraint *>
+//      QtGraphicsAnchorLayout::ParallelAnchorData::m_secondConstraints
+extern "C" Q_DECL_EXPORT
+QList<QSimplexConstraint *> *ritual_get_22QtGraphicsAnchorLayout18ParallelAnchorData19m_secondConstraints(
+    QtGraphicsAnchorLayout::ParallelAnchorData *self) {
+  return &self->m_secondConstraints;
+}
+
+//  writes the data member QList<QSimplexConstraint *>
+//      QtGraphicsAnchorLayout::ParallelAnchorData::m_secondConstraints
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QtGraphicsAnchorLayout18ParallelAnchorData19m_secondConstraints(
+    QtGraphicsAnchorLayout::ParallelAnchorData *self,
+    const QList<QSimplexConstraint *> *value) {
+  self->m_secondConstraints = *value;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

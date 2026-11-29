@@ -9,6 +9,25 @@
     "ritual_ZN10Qt3DRender6Render9JointInfoC1EPNS0_5JointEi": [
       "address", "address", "int"
     ],
-    "ritual_ZN10Qt3DRender6Render9JointInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN10Qt3DRender6Render9JointInfoD1Ev": ["nothing", "address"],
+    "ritual_ZN10Qt3DRender6Render9JointInfoC1ERKS1_": ["address", "address"],
+    "ritual_get_10Qt3DRender6Render9JointInfo15inverseBindPose": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9JointInfo15inverseBindPose": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render9JointInfo10globalPose": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9JointInfo10globalPose": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render9JointInfo11parentIndex": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9JointInfo11parentIndex": [
+      "nothing", "address", "int"
+    ]
   }
 }

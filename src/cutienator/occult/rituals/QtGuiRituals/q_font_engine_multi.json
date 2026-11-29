@@ -181,6 +181,23 @@
     ],
     "ritual_own_ZN16QFontEngineMulti10loadEngineEi": [
       "address", "address", "int"
+    ],
+    "ritual_get_16QFontEngineMulti9m_engines": ["address", "address"],
+    "ritual_set_16QFontEngineMulti9m_engines": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QFontEngineMulti18m_fallbackFamilies": [
+      "address", "address"
+    ],
+    "ritual_set_16QFontEngineMulti18m_fallbackFamilies": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QFontEngineMulti8m_script": ["int", "address"],
+    "ritual_get_16QFontEngineMulti25m_fallbackFamiliesQueried": [
+      "bool", "address"
+    ],
+    "ritual_set_16QFontEngineMulti25m_fallbackFamiliesQueried": [
+      "nothing", "address", "bool"
     ]
   }
 }

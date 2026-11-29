@@ -13,6 +13,48 @@
     ],
     "ritual_ZN13Qt3DAnimation9Animation12GLTFImporter10BufferViewD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN13Qt3DAnimation9Animation12GLTFImporter10BufferViewC1ERKS2_": [
+      "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12GLTFImporter10BufferView10byteOffset": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12GLTFImporter10BufferView10byteOffset": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12GLTFImporter10BufferView10byteLength": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12GLTFImporter10BufferView10byteLength": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12GLTFImporter10BufferView11bufferIndex": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12GLTFImporter10BufferView11bufferIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12GLTFImporter10BufferView6target": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12GLTFImporter10BufferView6target": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_Qt3DAnimation__Animation__GLTFImporter__BufferView": [
+      "address"
+    ],
+    "ritual_list_add_Qt3DAnimation__Animation__GLTFImporter__BufferView": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Qt3DAnimation__Animation__GLTFImporter__BufferView": [
+      "long long", "address"
+    ],
+    "ritual_list_at_Qt3DAnimation__Animation__GLTFImporter__BufferView": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DAnimation__Animation__GLTFImporter__BufferView": [
+      "nothing", "address"
     ]
   }
 }

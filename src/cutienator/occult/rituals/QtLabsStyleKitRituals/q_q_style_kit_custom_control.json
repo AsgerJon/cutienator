@@ -17,6 +17,10 @@
     "ritual_ZNK23QQStyleKitCustomControl11controlTypeEv": ["int", "address"],
     "ritual_ZN23QQStyleKitCustomControl18controlTypeChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_23QQStyleKitCustomControl13m_controlType": ["int", "address"],
+    "ritual_set_23QQStyleKitCustomControl13m_controlType": [
+      "nothing", "address", "int"
     ]
   }
 }

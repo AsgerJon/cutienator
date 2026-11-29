@@ -6,6 +6,16 @@
   ],
   "sigils": {
     "ritual_ZeqRKN14QDBusSlotCache3KeyES2_": ["bool", "address", "address"],
-    "ritual_ZN14QDBusSlotCache3KeyD1Ev": ["nothing", "address"]
+    "ritual_ZN14QDBusSlotCache3KeyD1Ev": ["nothing", "address"],
+    "ritual_ZN14QDBusSlotCache3KeyC1Ev": ["address"],
+    "ritual_ZN14QDBusSlotCache3KeyC1ERKS0_": ["address", "address"],
+    "ritual_get_14QDBusSlotCache3Key19memberWithSignature": [
+      "text", "address"
+    ],
+    "ritual_set_14QDBusSlotCache3Key19memberWithSignature": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_14QDBusSlotCache3Key5flags": ["int", "address"],
+    "ritual_set_14QDBusSlotCache3Key5flags": ["nothing", "address", "int"]
   }
 }

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -53,7 +55,10 @@ class Buffer(Qt3DRender.Render.BackendNode):
   that Python can call so far, 10 names in all: 'cleanup',
   'syncFromFrontEnd', 'setManager', 'updateDataFromGPUToCPU', 'usage',
   'data', 'isDirty', 'access', 'unsetDirty', 'forceDataUpload'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::Buffer that Python can read are attributes, 5 in all:
+  'm_usage', 'm_data', 'm_bufferDirty', 'm_access', 'm_manager'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,12 +107,84 @@ class Buffer(Qt3DRender.Render.BackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::Buffer, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_usage = Field()
+  m_data = Field()
+  m_bufferDirty = Field()
+  m_access = Field()
+  m_manager = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_usage.GET
+  def _getM_usage(self) -> Qt3DCore.QBuffer.UsageType:
+    """
+    Reads Qt's data member 'Qt3DCore::QBuffer::UsageType
+    Qt3DRender::Render::Buffer::m_usage'.
+    """
+    #  reads the data member Qt3DCore::QBuffer::UsageType
+    #      Qt3DRender::Render::Buffer::m_usage
+    return Qt3DCore.QBuffer.UsageType(self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render6Buffer7m_usage',
+    ))
+
+  @m_data.GET
+  def _getM_data(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray Qt3DRender::Render::Buffer::m_data' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DRender::Render::Buffer. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QByteArray Qt3DRender::Render::Buffer::m_data
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render6Buffer6m_data',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_bufferDirty.GET
+  def _getM_bufferDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool Qt3DRender::Render::Buffer::m_bufferDirty'.
+    """
+    #  reads the data member bool Qt3DRender::Render::Buffer::m_bufferDirty
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render6Buffer13m_bufferDirty',
+    )
+
+  @m_access.GET
+  def _getM_access(self) -> Qt3DCore.QBuffer.AccessType:
+    """
+    Reads Qt's data member 'Qt3DCore::QBuffer::AccessType
+    Qt3DRender::Render::Buffer::m_access'.
+    """
+    #  reads the data member Qt3DCore::QBuffer::AccessType
+    #      Qt3DRender::Render::Buffer::m_access
+    return Qt3DCore.QBuffer.AccessType(self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render6Buffer8m_access',
+    ))
+
+  @m_manager.GET
+  def _getM_manager(self) -> Optional[Qt3DRender.Render.BufferManager]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::BufferManager *
+    Qt3DRender::Render::Buffer::m_manager'.
+    """
+    #  reads the data member BufferManager *
+    #      Qt3DRender::Render::Buffer::m_manager
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render6Buffer9m_manager',
+    )
+    return Qt3DRender.Render.BufferManager._cuteAt(address)
 
   def usage(self) -> Qt3DCore.QBuffer.UsageType:
     """
@@ -186,6 +263,80 @@ class Buffer(Qt3DRender.Render.BackendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_usage.SET
+  def _setM_usage(self, value: Qt3DCore.QBuffer.UsageType) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QBuffer::UsageType
+    Qt3DRender::Render::Buffer::m_usage'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QBuffer.UsageType):
+      raise TypeException('m_usage', value, Qt3DCore.QBuffer.UsageType)
+    #  writes the data member Qt3DCore::QBuffer::UsageType
+    #      Qt3DRender::Render::Buffer::m_usage
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render6Buffer7m_usage', value.value,
+    )
+
+  @m_data.SET
+  def _setM_data(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray Qt3DRender::Render::Buffer::m_data'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_data', value, QByteArray)
+    #  writes the data member QByteArray Qt3DRender::Render::Buffer::m_data
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render6Buffer6m_data', self._valueOf(value),
+    )
+
+  @m_bufferDirty.SET
+  def _setM_bufferDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Qt3DRender::Render::Buffer::m_bufferDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_bufferDirty', value, bool)
+    #  writes the data member bool Qt3DRender::Render::Buffer::m_bufferDirty
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render6Buffer13m_bufferDirty', value,
+    )
+
+  @m_access.SET
+  def _setM_access(self, value: Qt3DCore.QBuffer.AccessType) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QBuffer::AccessType
+    Qt3DRender::Render::Buffer::m_access'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QBuffer.AccessType):
+      raise TypeException('m_access', value, Qt3DCore.QBuffer.AccessType)
+    #  writes the data member Qt3DCore::QBuffer::AccessType
+    #      Qt3DRender::Render::Buffer::m_access
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render6Buffer8m_access', value.value,
+    )
+
+  @m_manager.SET
+  def _setM_manager(self, value: Qt3DRender.Render.BufferManager) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::BufferManager *
+    Qt3DRender::Render::Buffer::m_manager'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.BufferManager, NoneType)):
+      raise TypeException(
+          'm_manager', value, Qt3DRender.Render.BufferManager, NoneType)
+    #  writes the data member BufferManager *
+    #      Qt3DRender::Render::Buffer::m_manager
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render6Buffer9m_manager',
+        self._addressOf(value),
+    )
 
   @overload(WAIT['Qt3DRender.Render.BufferManager'])
   @overload(NoneType)

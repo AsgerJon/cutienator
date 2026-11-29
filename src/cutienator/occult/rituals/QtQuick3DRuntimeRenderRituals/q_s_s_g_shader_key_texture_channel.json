@@ -18,6 +18,7 @@
     "ritual_ZN27QSSGShaderKeyTextureChannel10fromStringERK10QByteArray11QSSGDataRefIjE": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_ZN27QSSGShaderKeyTextureChannelD1Ev": ["nothing", "address"]
+    "ritual_ZN27QSSGShaderKeyTextureChannelD1Ev": ["nothing", "address"],
+    "ritual_ZN27QSSGShaderKeyTextureChannelC1ERKS_": ["address", "address"]
   }
 }

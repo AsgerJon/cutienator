@@ -5,6 +5,18 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN26QPainterPathStrokerPrivateC1Ev": ["address"]
+    "ritual_ZN26QPainterPathStrokerPrivateC1Ev": ["address"],
+    "ritual_get_26QPainterPathStrokerPrivate11dashPattern": [
+      "address", "address"
+    ],
+    "ritual_set_26QPainterPathStrokerPrivate11dashPattern": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QPainterPathStrokerPrivate10dashOffset": [
+      "double", "address"
+    ],
+    "ritual_set_26QPainterPathStrokerPrivate10dashOffset": [
+      "nothing", "address", "double"
+    ]
   }
 }

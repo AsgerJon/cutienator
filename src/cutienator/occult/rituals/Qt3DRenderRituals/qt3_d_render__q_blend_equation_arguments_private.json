@@ -16,6 +16,36 @@
     ],
     "ritual_take_Qt3DRender_QBlendEquationArgumentsPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DRender30QBlendEquationArgumentsPrivate11m_sourceRgb": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender30QBlendEquationArgumentsPrivate11m_sourceRgb": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender30QBlendEquationArgumentsPrivate13m_sourceAlpha": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender30QBlendEquationArgumentsPrivate13m_sourceAlpha": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender30QBlendEquationArgumentsPrivate16m_destinationRgb": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender30QBlendEquationArgumentsPrivate16m_destinationRgb": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender30QBlendEquationArgumentsPrivate18m_destinationAlpha": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender30QBlendEquationArgumentsPrivate18m_destinationAlpha": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender30QBlendEquationArgumentsPrivate13m_bufferIndex": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender30QBlendEquationArgumentsPrivate13m_bufferIndex": [
+      "nothing", "address", "int"
     ]
   }
 }

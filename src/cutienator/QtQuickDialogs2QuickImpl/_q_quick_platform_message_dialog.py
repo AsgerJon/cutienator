@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class QQuickPlatformMessageDialog(QPlatformMessageDialogHelper):
   Every function of Qt's QQuickPlatformMessageDialog that has a ritual and
   that Python can call so far, 7 names in all: 'metaObject', 'tr', 'isValid',
   'exec', 'show', 'hide', 'dialog'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickPlatformMessageDialog that
+  Python can read are attributes, 1 in all: 'm_dialog'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -154,12 +158,32 @@ class QQuickPlatformMessageDialog(QPlatformMessageDialogHelper):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPlatformMessageDialog, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_dialog = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dialog.GET
+  def _getM_dialog(self) -> Optional[QQuickMessageDialogImpl]:
+    """
+    Reads Qt's data member 'QQuickMessageDialogImpl *
+    QQuickPlatformMessageDialog::m_dialog'.
+    """
+    #  reads the data member QQuickMessageDialogImpl *
+    #      QQuickPlatformMessageDialog::m_dialog
+    address = self.uglySide.call(
+        'ritual_get_27QQuickPlatformMessageDialog8m_dialog',
+    )
+    from . import QQuickMessageDialogImpl
+    return QQuickMessageDialogImpl._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -220,6 +244,24 @@ class QQuickPlatformMessageDialog(QPlatformMessageDialogHelper):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dialog.SET
+  def _setM_dialog(self, value: QQuickMessageDialogImpl) -> None:
+    """
+    Writes Qt's data member 'QQuickMessageDialogImpl *
+    QQuickPlatformMessageDialog::m_dialog'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickMessageDialogImpl
+    if not isinstance(value, (QQuickMessageDialogImpl, NoneType)):
+      raise TypeException(
+          'm_dialog', value, QQuickMessageDialogImpl, NoneType)
+    #  writes the data member QQuickMessageDialogImpl *
+    #      QQuickPlatformMessageDialog::m_dialog
+    self.uglySide.call(
+        'ritual_set_27QQuickPlatformMessageDialog8m_dialog',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -10,6 +10,16 @@
       "address", "int", "address"
     ],
     "ritual_ZNK15QWidgetItemDataeqERKS_": ["bool", "address", "address"],
-    "ritual_ZN15QWidgetItemDataD1Ev": ["nothing", "address"]
+    "ritual_ZN15QWidgetItemDataD1Ev": ["nothing", "address"],
+    "ritual_ZN15QWidgetItemDataC1ERKS_": ["address", "address"],
+    "ritual_get_15QWidgetItemData4role": ["int", "address"],
+    "ritual_set_15QWidgetItemData4role": ["nothing", "address", "int"],
+    "ritual_get_15QWidgetItemData5value": ["address", "address"],
+    "ritual_set_15QWidgetItemData5value": ["nothing", "address", "address"],
+    "ritual_list_make_QWidgetItemData": ["address"],
+    "ritual_list_add_QWidgetItemData": ["nothing", "address", "address"],
+    "ritual_list_size_QWidgetItemData": ["long long", "address"],
+    "ritual_list_at_QWidgetItemData": ["address", "address", "long long"],
+    "ritual_list_drop_QWidgetItemData": ["nothing", "address"]
   }
 }

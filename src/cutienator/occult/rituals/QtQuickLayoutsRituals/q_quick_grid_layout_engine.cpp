@@ -93,3 +93,15 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN22QQuickGridLayoutEngineD1Ev(QQuickGridLayoutEngine *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickGridLayoutEngine::QQuickGridLayoutEngine(const
+//      QQuickGridLayoutEngine &other)
+extern "C" Q_DECL_EXPORT
+QQuickGridLayoutEngine *ritual_ZN22QQuickGridLayoutEngineC1ERKS_(
+    const QQuickGridLayoutEngine *other) {
+  return new QQuickGridLayoutEngine(*other);
+}

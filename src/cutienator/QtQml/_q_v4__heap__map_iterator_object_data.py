@@ -15,7 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from . import QV4
 
 
 class MapIteratorObjectData(CuteMixin, metaclass=MetaCute):
@@ -31,9 +38,10 @@ class MapIteratorObjectData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::Heap::MapIteratorObjectData yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's QV4::Heap::MapIteratorObjectData yet. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QV4::Heap::MapIteratorObjectData that Python can read are attributes, 2 in
+  all: 'iterationKind', 'mapNextIndex'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,6 +87,13 @@ class MapIteratorObjectData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Heap::MapIteratorObjectData, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  iterationKind = Field()
+  mapNextIndex = Field()
 
   #  Virtual Variables
 
@@ -86,9 +101,69 @@ class MapIteratorObjectData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @iterationKind.GET
+  def _getIterationKind(self) -> QV4.IteratorKind:
+    """
+    Reads Qt's data member 'QV4::IteratorKind
+    QV4::Heap::MapIteratorObjectData::iterationKind'.
+    """
+    #  reads the data member IteratorKind
+    #      QV4::Heap::MapIteratorObjectData::iterationKind
+    return QV4.IteratorKind(self._callAs(
+        'QV4::Heap::MapIteratorObjectData',
+        'ritual_get_3QV44Heap21MapIteratorObjectData13iterationKind',
+    ))
+
+  @mapNextIndex.GET
+  def _getMapNextIndex(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QV4::Heap::MapIteratorObjectData::mapNextIndex'.
+    """
+    #  reads the data member quint32
+    #      QV4::Heap::MapIteratorObjectData::mapNextIndex
+    return self._callAs(
+        'QV4::Heap::MapIteratorObjectData',
+        'ritual_get_3QV44Heap21MapIteratorObjectData12mapNextIndex',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @iterationKind.SET
+  def _setIterationKind(self, value: QV4.IteratorKind) -> None:
+    """
+    Writes Qt's data member 'QV4::IteratorKind
+    QV4::Heap::MapIteratorObjectData::iterationKind'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.IteratorKind):
+      raise TypeException('iterationKind', value, QV4.IteratorKind)
+    #  writes the data member IteratorKind
+    #      QV4::Heap::MapIteratorObjectData::iterationKind
+    self._callAs(
+        'QV4::Heap::MapIteratorObjectData',
+        'ritual_set_3QV44Heap21MapIteratorObjectData13iterationKind',
+        value.value,
+    )
+
+  @mapNextIndex.SET
+  def _setMapNextIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QV4::Heap::MapIteratorObjectData::mapNextIndex'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('mapNextIndex', value, int)
+    #  writes the data member quint32
+    #      QV4::Heap::MapIteratorObjectData::mapNextIndex
+    self._callAs(
+        'QV4::Heap::MapIteratorObjectData',
+        'ritual_set_3QV44Heap21MapIteratorObjectData12mapNextIndex',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -98,9 +173,61 @@ class MapIteratorObjectData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> MapIteratorObjectData:
+    """
+    Gives a new QV4::Heap::MapIteratorObjectData made by Qt's copy
+    constructor: a C++ QV4::Heap::MapIteratorObjectData of its own, which
+    Python owns, holding what this one holds.
+    """
+    return MapIteratorObjectData(self)
+
+  def __deepcopy__(self, memo: dict) -> MapIteratorObjectData:
+    """As '__copy__': C++ copies a QV4::Heap::MapIteratorObjectData whole."""
+    return MapIteratorObjectData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::MapIteratorObjectData::MapIteratorObjectData()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-mapiteratorobjectdata.html
+    """
+    #  QV4::Heap::MapIteratorObjectData::MapIteratorObjectData()
+    self._noteCreation(MapIteratorObjectData, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap21MapIteratorObjectDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: MapIteratorObjectData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::MapIteratorObjectData::MapIteratorObjectData(const
+    QV4::Heap::MapIteratorObjectData &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-mapiteratorobjectdata.html
+
+    Parameters
+    ----------
+
+    other : MapIteratorObjectData
+      Passed on as a value: Qt reads the C++
+      QV4::Heap::MapIteratorObjectData, which stays Python's own.
+    """
+    #  QV4::Heap::MapIteratorObjectData::MapIteratorObjectData(const
+    #      QV4::Heap::MapIteratorObjectData &other)
+    self._noteCreation(MapIteratorObjectData, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap21MapIteratorObjectDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::MapIteratorObjectData'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

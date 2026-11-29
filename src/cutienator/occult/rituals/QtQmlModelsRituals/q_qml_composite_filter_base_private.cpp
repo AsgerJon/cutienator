@@ -29,3 +29,17 @@ const QQmlCompositeFilterBase *ritual_ZNK30QQmlCompositeFilterBasePrivate6q_func
 }
 
 #endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+
+//  QQmlCompositeFilterBasePrivate::QQmlCompositeFilterBasePrivate()
+extern "C" Q_DECL_EXPORT
+QQmlCompositeFilterBasePrivate *ritual_ZN30QQmlCompositeFilterBasePrivateC1Ev() {
+  return new QQmlCompositeFilterBasePrivate();
+}
+
+#endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)

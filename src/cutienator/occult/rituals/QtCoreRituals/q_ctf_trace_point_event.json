@@ -8,6 +8,14 @@
     "ritual_ZN19QCtfTracePointEventC1ERK22QCtfTracePointProviderRK7QStringS5_ib": [
       "address", "address", "text", "text", "int", "bool"
     ],
-    "ritual_ZN19QCtfTracePointEventD1Ev": ["nothing", "address"]
+    "ritual_ZN19QCtfTracePointEventD1Ev": ["nothing", "address"],
+    "ritual_ZN19QCtfTracePointEventC1ERKS_": ["address", "address"],
+    "ritual_get_19QCtfTracePointEvent8provider": ["address", "address"],
+    "ritual_get_19QCtfTracePointEvent9eventName": ["text", "address"],
+    "ritual_get_19QCtfTracePointEvent8metadata": ["text", "address"],
+    "ritual_get_19QCtfTracePointEvent4size": ["int", "address"],
+    "ritual_get_19QCtfTracePointEvent12variableSize": ["bool", "address"],
+    "ritual_get_19QCtfTracePointEvent1d": ["address", "address"],
+    "ritual_set_19QCtfTracePointEvent1d": ["nothing", "address", "address"]
   }
 }

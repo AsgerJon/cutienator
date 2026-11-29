@@ -13,7 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from . import Qt, QAbstractEventDispatcher, QEventLoop, QObject
+from . import Qt, QAbstractEventDispatcher, QEventLoop, QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -43,10 +43,10 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
   -----------
 
   Every function of Qt's QAbstractEventDispatcherV2 that has a ritual and
-  that Python can call so far, 7 names in all: 'metaObject', 'tr', 'd_func',
-  'unregisterTimer', 'processEventsWithDeadline', 'registerTimer',
-  'remainingTime'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  that Python can call so far, 9 names in all: 'metaObject', 'tr', 'd_func',
+  'unregisterTimer', 'timersForObject', 'processEventsWithDeadline',
+  'registerTimer', 'registeredTimers', 'remainingTime'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,14 +64,8 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
   - Qt's 'void QAbstractEventDispatcherV2::registerTimer(Qt::TimerId timerId,
     Duration interval, Qt::TimerType timerType, QObject *object)': takes a
     type Python has no way to hand over yet.
-  - Qt's 'QList<TimerInfoV2>
-    QAbstractEventDispatcherV2::timersForObject(QObject *object) const':
-    gives a type Python has no way to take yet.
   - Qt's 'Duration QAbstractEventDispatcherV2::remainingTime(Qt::TimerId
     timerId) const': gives a type Python has no way to take yet.
-  - Qt's 'QList<TimerInfo>
-    QAbstractEventDispatcherV2::registeredTimers(QObject *object) const':
-    gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -209,6 +203,74 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
     )
     from . import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  @overload(QObject)
+  @overload(NoneType)
+  def timersForObject(
+      self,
+      object: Optional[QObject],
+  ) -> QList[QAbstractEventDispatcher.TimerInfoV2]:
+    """
+    Calls Qt's 'QList<TimerInfoV2>
+    QAbstractEventDispatcherV2::timersForObject(QObject *object) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstracteventdispatcherv2.html#timersForObject
+
+    Parameters
+    ----------
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QList[QAbstractEventDispatcher.TimerInfoV2]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<TimerInfoV2> QAbstractEventDispatcherV2::timersForObject(QObject
+    #      *object) const
+    address = self.uglySide.call(
+        'ritual_ZNK26QAbstractEventDispatcherV215timersForObjectEP7QObject',
+        self._addressOf(object, 'QObject'),
+    )
+    return QList[QAbstractEventDispatcher.TimerInfoV2]._cuteOwning(address)
+
+  @overload(QObject)
+  @overload(NoneType)
+  def registeredTimers(
+      self,
+      object: Optional[QObject],
+  ) -> QList[QAbstractEventDispatcher.TimerInfo]:
+    """
+    Calls Qt's 'QList<TimerInfo>
+    QAbstractEventDispatcherV2::registeredTimers(QObject *object) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstracteventdispatcherv2.html#registeredTimers
+
+    Parameters
+    ----------
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QList[QAbstractEventDispatcher.TimerInfo]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<TimerInfo> QAbstractEventDispatcherV2::registeredTimers(QObject
+    #      *object) const
+    address = self.uglySide.call(
+        'ritual_ZNK26QAbstractEventDispatcherV216registeredTimersEP7QObject',
+        self._addressOf(object, 'QObject'),
+    )
+    return QList[QAbstractEventDispatcher.TimerInfo]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

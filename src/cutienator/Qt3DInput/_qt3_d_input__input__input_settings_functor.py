@@ -16,12 +16,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..Qt3DCore import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class InputSettingsFunctor(Qt3DCore.QBackendNodeMapper):
@@ -45,7 +51,9 @@ class InputSettingsFunctor(Qt3DCore.QBackendNodeMapper):
   Every function of Qt's Qt3DInput::Input::InputSettingsFunctor that has a
   ritual and that Python can call so far, 3 names in all: 'create', 'get',
   'destroy'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's
+  Qt3DInput::Input::InputSettingsFunctor that Python can read are attributes,
+  1 in all: 'm_handler'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,7 +66,7 @@ class InputSettingsFunctor(Qt3DCore.QBackendNodeMapper):
   What has no ritual
   ------------------
 
-  1 of the 5 functions Qt declares: 1 leans on 'Qt3DInput.
+  2 of the 6 functions Qt declares: 2 leans on 'Qt3DInput.
 
   What to expect
   --------------
@@ -101,12 +109,32 @@ class InputSettingsFunctor(Qt3DCore.QBackendNodeMapper):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::Input::InputSettingsFunctor, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_handler = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_handler.GET
+  def _getM_handler(self) -> Optional[Qt3DInput.Input.InputHandler]:
+    """
+    Reads Qt's data member 'Qt3DInput::Input::InputHandler *
+    Qt3DInput::Input::InputSettingsFunctor::m_handler'.
+    """
+    #  reads the data member InputHandler *
+    #      Qt3DInput::Input::InputSettingsFunctor::m_handler
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input20InputSettingsFunctor9m_handler',
+    )
+    return Qt3DInput.Input.InputHandler._cuteAt(address)
 
   @overload(WAIT['Qt3DCore.QNodeId'])
   def create(self, id: Qt3DCore.QNodeId) -> Optional[Qt3DCore.QBackendNode]:
@@ -183,6 +211,23 @@ class InputSettingsFunctor(Qt3DCore.QBackendNodeMapper):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_handler.SET
+  def _setM_handler(self, value: Qt3DInput.Input.InputHandler) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::Input::InputHandler *
+    Qt3DInput::Input::InputSettingsFunctor::m_handler'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.Input.InputHandler, NoneType)):
+      raise TypeException(
+          'm_handler', value, Qt3DInput.Input.InputHandler, NoneType)
+    #  writes the data member InputHandler *
+    #      Qt3DInput::Input::InputSettingsFunctor::m_handler
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input20InputSettingsFunctor9m_handler',
+        self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -198,17 +243,28 @@ class InputSettingsFunctor(Qt3DCore.QBackendNodeMapper):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'Qt3DInput::Input::InputSettingsFunctor::InputSettingsFunctor(
-    InputHandler *handler)': leans on
-    'Qt3DInput::Input::InputHandler::unregisterEventFilters()', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
+    - Qt's 'Qt3DInput::Input::InputSettingsFunctor::InputSettingsFunctor(
+      InputHandler *handler)': leans on
+      'Qt3DInput::Input::InputHandler::unregisterEventFilters()', which Qt's
+      source does not mark for use from outside Qt and has no code for that
+      could be taken.
+    - Qt's
+      'Qt3DInput::Input::InputSettingsFunctor::InputSettingsFunctor(const
+      Qt3DInput::Input::InputSettingsFunctor &other)': leans on
+      'Qt3DInput::Input::InputHandler::unregisterEventFilters()', which Qt's
+      source does not mark for use from outside Qt and has no code for that
+      could be taken.
     """
     raise NotImplementedError(
         "'Qt3DInput.Input.InputSettingsFunctor.__init__' has no cute "
         "function yet. Qt's "
         "'Qt3DInput::Input::InputSettingsFunctor::InputSettingsFunctor(Input"
         "Handler *handler)': leans on "
+        "'Qt3DInput::Input::InputHandler::unregisterEventFilters()', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken. Qt's "
+        "'Qt3DInput::Input::InputSettingsFunctor::InputSettingsFunctor(const"
+        " Qt3DInput::Input::InputSettingsFunctor &other)': leans on "
         "'Qt3DInput::Input::InputHandler::unregisterEventFilters()', which "
         "Qt's source does not mark for use from outside Qt and has no code "
         "for that could be taken.")

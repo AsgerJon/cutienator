@@ -919,3 +919,37 @@ void ritual_drop_QOpcUaClientImpl__QList_QOpcUaUserTokenPolicy_TokenType(
     QList<QOpcUaUserTokenPolicy::TokenType> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QOpcUaClient * QOpcUaClientImpl::m_client
+extern "C" Q_DECL_EXPORT
+QOpcUaClient *ritual_get_16QOpcUaClientImpl8m_client(
+    QOpcUaClientImpl *self) {
+  return self->m_client;
+}
+
+//  writes the data member QOpcUaClient * QOpcUaClientImpl::m_client
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QOpcUaClientImpl8m_client(
+    QOpcUaClientImpl *self,
+    QOpcUaClient *value) {
+  self->m_client = value;
+}
+
+//  reads the data member quint64 QOpcUaClientImpl::m_handleCounter
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_16QOpcUaClientImpl15m_handleCounter(
+    QOpcUaClientImpl *self) {
+  return self->m_handleCounter;
+}
+
+//  writes the data member quint64 QOpcUaClientImpl::m_handleCounter
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QOpcUaClientImpl15m_handleCounter(
+    QOpcUaClientImpl *self,
+    quint64 value) {
+  self->m_handleCounter = value;
+}

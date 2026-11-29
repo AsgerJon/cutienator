@@ -128,3 +128,24 @@ void ritual_drop_QSSGLightmapLoader__QList_std_pair_QString_QSSGLightmapIODataTa
     QList<std::pair<QString, QSSGLightmapIODataTag>> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member struct QSSGLightmapIOPrivate *
+//      QSSGLightmapLoader::d
+extern "C" Q_DECL_EXPORT
+struct QSSGLightmapIOPrivate *ritual_get_18QSSGLightmapLoader1d(
+    QSSGLightmapLoader *self) {
+  return self->d;
+}
+
+//  writes the data member struct QSSGLightmapIOPrivate *
+//      QSSGLightmapLoader::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGLightmapLoader1d(
+    QSSGLightmapLoader *self,
+    struct QSSGLightmapIOPrivate *value) {
+  self->d = value;
+}

@@ -1118,3 +1118,798 @@ const QXmlSimpleReader *ritual_ZNK23QXmlSimpleReaderPrivate6q_funcEv(
     const QXmlSimpleReaderPrivate *self) {
   return self->q_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qchar.h>
+
+//  reads the data member QString QXmlSimpleReaderPrivate::doctype
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QXmlSimpleReaderPrivate7doctype(
+    QXmlSimpleReaderPrivate *self) {
+  return new QString(self->doctype);
+}
+
+//  writes the data member QString QXmlSimpleReaderPrivate::doctype
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate7doctype(
+    QXmlSimpleReaderPrivate *self,
+    const QString *value) {
+  self->doctype = *value;
+}
+
+//  reads the data member QString QXmlSimpleReaderPrivate::xmlVersion
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QXmlSimpleReaderPrivate10xmlVersion(
+    QXmlSimpleReaderPrivate *self) {
+  return new QString(self->xmlVersion);
+}
+
+//  writes the data member QString QXmlSimpleReaderPrivate::xmlVersion
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate10xmlVersion(
+    QXmlSimpleReaderPrivate *self,
+    const QString *value) {
+  self->xmlVersion = *value;
+}
+
+//  reads the data member QString QXmlSimpleReaderPrivate::encoding
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QXmlSimpleReaderPrivate8encoding(
+    QXmlSimpleReaderPrivate *self) {
+  return new QString(self->encoding);
+}
+
+//  writes the data member QString QXmlSimpleReaderPrivate::encoding
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate8encoding(
+    QXmlSimpleReaderPrivate *self,
+    const QString *value) {
+  self->encoding = *value;
+}
+
+//  reads the data member Standalone QXmlSimpleReaderPrivate::standalone
+extern "C" Q_DECL_EXPORT
+QXmlSimpleReaderPrivate::Standalone ritual_get_23QXmlSimpleReaderPrivate10standalone(
+    QXmlSimpleReaderPrivate *self) {
+  return self->standalone;
+}
+
+//  writes the data member Standalone QXmlSimpleReaderPrivate::standalone
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate10standalone(
+    QXmlSimpleReaderPrivate *self,
+    QXmlSimpleReaderPrivate::Standalone value) {
+  self->standalone = value;
+}
+
+//  reads the data member QString QXmlSimpleReaderPrivate::publicId
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QXmlSimpleReaderPrivate8publicId(
+    QXmlSimpleReaderPrivate *self) {
+  return new QString(self->publicId);
+}
+
+//  writes the data member QString QXmlSimpleReaderPrivate::publicId
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate8publicId(
+    QXmlSimpleReaderPrivate *self,
+    const QString *value) {
+  self->publicId = *value;
+}
+
+//  reads the data member QString QXmlSimpleReaderPrivate::systemId
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QXmlSimpleReaderPrivate8systemId(
+    QXmlSimpleReaderPrivate *self) {
+  return new QString(self->systemId);
+}
+
+//  writes the data member QString QXmlSimpleReaderPrivate::systemId
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate8systemId(
+    QXmlSimpleReaderPrivate *self,
+    const QString *value) {
+  self->systemId = *value;
+}
+
+//  reads the data member QString QXmlSimpleReaderPrivate::thisPublicId
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QXmlSimpleReaderPrivate12thisPublicId(
+    QXmlSimpleReaderPrivate *self) {
+  return new QString(self->thisPublicId);
+}
+
+//  writes the data member QString QXmlSimpleReaderPrivate::thisPublicId
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate12thisPublicId(
+    QXmlSimpleReaderPrivate *self,
+    const QString *value) {
+  self->thisPublicId = *value;
+}
+
+//  reads the data member QString QXmlSimpleReaderPrivate::thisSystemId
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QXmlSimpleReaderPrivate12thisSystemId(
+    QXmlSimpleReaderPrivate *self) {
+  return new QString(self->thisSystemId);
+}
+
+//  writes the data member QString QXmlSimpleReaderPrivate::thisSystemId
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate12thisSystemId(
+    QXmlSimpleReaderPrivate *self,
+    const QString *value) {
+  self->thisSystemId = *value;
+}
+
+//  reads the data member QString QXmlSimpleReaderPrivate::attDeclEName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QXmlSimpleReaderPrivate12attDeclEName(
+    QXmlSimpleReaderPrivate *self) {
+  return new QString(self->attDeclEName);
+}
+
+//  writes the data member QString QXmlSimpleReaderPrivate::attDeclEName
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate12attDeclEName(
+    QXmlSimpleReaderPrivate *self,
+    const QString *value) {
+  self->attDeclEName = *value;
+}
+
+//  reads the data member QString QXmlSimpleReaderPrivate::attDeclAName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QXmlSimpleReaderPrivate12attDeclAName(
+    QXmlSimpleReaderPrivate *self) {
+  return new QString(self->attDeclAName);
+}
+
+//  writes the data member QString QXmlSimpleReaderPrivate::attDeclAName
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate12attDeclAName(
+    QXmlSimpleReaderPrivate *self,
+    const QString *value) {
+  self->attDeclAName = *value;
+}
+
+//  reads the data member bool QXmlSimpleReaderPrivate::useNamespaces
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QXmlSimpleReaderPrivate13useNamespaces(
+    QXmlSimpleReaderPrivate *self) {
+  return self->useNamespaces;
+}
+
+//  writes the data member bool QXmlSimpleReaderPrivate::useNamespaces
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate13useNamespaces(
+    QXmlSimpleReaderPrivate *self,
+    bool value) {
+  self->useNamespaces = value;
+}
+
+//  reads the data member bool QXmlSimpleReaderPrivate::useNamespacePrefixes
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QXmlSimpleReaderPrivate20useNamespacePrefixes(
+    QXmlSimpleReaderPrivate *self) {
+  return self->useNamespacePrefixes;
+}
+
+//  writes the data member bool QXmlSimpleReaderPrivate::useNamespacePrefixes
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate20useNamespacePrefixes(
+    QXmlSimpleReaderPrivate *self,
+    bool value) {
+  self->useNamespacePrefixes = value;
+}
+
+//  reads the data member bool
+//      QXmlSimpleReaderPrivate::reportWhitespaceCharData
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QXmlSimpleReaderPrivate24reportWhitespaceCharData(
+    QXmlSimpleReaderPrivate *self) {
+  return self->reportWhitespaceCharData;
+}
+
+//  writes the data member bool
+//      QXmlSimpleReaderPrivate::reportWhitespaceCharData
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate24reportWhitespaceCharData(
+    QXmlSimpleReaderPrivate *self,
+    bool value) {
+  self->reportWhitespaceCharData = value;
+}
+
+//  reads the data member bool QXmlSimpleReaderPrivate::reportEntities
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QXmlSimpleReaderPrivate14reportEntities(
+    QXmlSimpleReaderPrivate *self) {
+  return self->reportEntities;
+}
+
+//  writes the data member bool QXmlSimpleReaderPrivate::reportEntities
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate14reportEntities(
+    QXmlSimpleReaderPrivate *self,
+    bool value) {
+  self->reportEntities = value;
+}
+
+//  reads the data member QXmlAttributes QXmlSimpleReaderPrivate::attList
+extern "C" Q_DECL_EXPORT
+QXmlAttributes *ritual_get_23QXmlSimpleReaderPrivate7attList(
+    QXmlSimpleReaderPrivate *self) {
+  return &self->attList;
+}
+
+//  writes the data member QXmlAttributes QXmlSimpleReaderPrivate::attList
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate7attList(
+    QXmlSimpleReaderPrivate *self,
+    const QXmlAttributes *value) {
+  self->attList = *value;
+}
+
+//  reads the data member bool QXmlSimpleReaderPrivate::contentCharDataRead
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QXmlSimpleReaderPrivate19contentCharDataRead(
+    QXmlSimpleReaderPrivate *self) {
+  return self->contentCharDataRead;
+}
+
+//  writes the data member bool QXmlSimpleReaderPrivate::contentCharDataRead
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate19contentCharDataRead(
+    QXmlSimpleReaderPrivate *self,
+    bool value) {
+  self->contentCharDataRead = value;
+}
+
+//  reads the data member bool
+//      QXmlSimpleReaderPrivate::skipped_entity_in_content
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QXmlSimpleReaderPrivate25skipped_entity_in_content(
+    QXmlSimpleReaderPrivate *self) {
+  return self->skipped_entity_in_content;
+}
+
+//  writes the data member bool
+//      QXmlSimpleReaderPrivate::skipped_entity_in_content
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate25skipped_entity_in_content(
+    QXmlSimpleReaderPrivate *self,
+    bool value) {
+  self->skipped_entity_in_content = value;
+}
+
+//  reads the data member QString QXmlSimpleReaderPrivate::error
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QXmlSimpleReaderPrivate5error(
+    QXmlSimpleReaderPrivate *self) {
+  return new QString(self->error);
+}
+
+//  writes the data member QString QXmlSimpleReaderPrivate::error
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate5error(
+    QXmlSimpleReaderPrivate *self,
+    const QString *value) {
+  self->error = *value;
+}
+
+//  reads the data member bool QXmlSimpleReaderPrivate::parsePI_xmldecl
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QXmlSimpleReaderPrivate15parsePI_xmldecl(
+    QXmlSimpleReaderPrivate *self) {
+  return self->parsePI_xmldecl;
+}
+
+//  writes the data member bool QXmlSimpleReaderPrivate::parsePI_xmldecl
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate15parsePI_xmldecl(
+    QXmlSimpleReaderPrivate *self,
+    bool value) {
+  self->parsePI_xmldecl = value;
+}
+
+//  reads the data member bool QXmlSimpleReaderPrivate::parseName_useRef
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QXmlSimpleReaderPrivate16parseName_useRef(
+    QXmlSimpleReaderPrivate *self) {
+  return self->parseName_useRef;
+}
+
+//  writes the data member bool QXmlSimpleReaderPrivate::parseName_useRef
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate16parseName_useRef(
+    QXmlSimpleReaderPrivate *self,
+    bool value) {
+  self->parseName_useRef = value;
+}
+
+//  reads the data member bool
+//      QXmlSimpleReaderPrivate::parseReference_charDataRead
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QXmlSimpleReaderPrivate27parseReference_charDataRead(
+    QXmlSimpleReaderPrivate *self) {
+  return self->parseReference_charDataRead;
+}
+
+//  writes the data member bool
+//      QXmlSimpleReaderPrivate::parseReference_charDataRead
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate27parseReference_charDataRead(
+    QXmlSimpleReaderPrivate *self,
+    bool value) {
+  self->parseReference_charDataRead = value;
+}
+
+//  reads the data member EntityRecognitionContext
+//      QXmlSimpleReaderPrivate::parseReference_context
+extern "C" Q_DECL_EXPORT
+QXmlSimpleReaderPrivate::EntityRecognitionContext ritual_get_23QXmlSimpleReaderPrivate22parseReference_context(
+    QXmlSimpleReaderPrivate *self) {
+  return self->parseReference_context;
+}
+
+//  writes the data member EntityRecognitionContext
+//      QXmlSimpleReaderPrivate::parseReference_context
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate22parseReference_context(
+    QXmlSimpleReaderPrivate *self,
+    QXmlSimpleReaderPrivate::EntityRecognitionContext value) {
+  self->parseReference_context = value;
+}
+
+//  reads the data member bool
+//      QXmlSimpleReaderPrivate::parseExternalID_allowPublicID
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QXmlSimpleReaderPrivate29parseExternalID_allowPublicID(
+    QXmlSimpleReaderPrivate *self) {
+  return self->parseExternalID_allowPublicID;
+}
+
+//  writes the data member bool
+//      QXmlSimpleReaderPrivate::parseExternalID_allowPublicID
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate29parseExternalID_allowPublicID(
+    QXmlSimpleReaderPrivate *self,
+    bool value) {
+  self->parseExternalID_allowPublicID = value;
+}
+
+//  reads the data member EntityRecognitionContext
+//      QXmlSimpleReaderPrivate::parsePEReference_context
+extern "C" Q_DECL_EXPORT
+QXmlSimpleReaderPrivate::EntityRecognitionContext ritual_get_23QXmlSimpleReaderPrivate24parsePEReference_context(
+    QXmlSimpleReaderPrivate *self) {
+  return self->parsePEReference_context;
+}
+
+//  writes the data member EntityRecognitionContext
+//      QXmlSimpleReaderPrivate::parsePEReference_context
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate24parsePEReference_context(
+    QXmlSimpleReaderPrivate *self,
+    QXmlSimpleReaderPrivate::EntityRecognitionContext value) {
+  self->parsePEReference_context = value;
+}
+
+//  reads the data member QString QXmlSimpleReaderPrivate::parseString_s
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QXmlSimpleReaderPrivate13parseString_s(
+    QXmlSimpleReaderPrivate *self) {
+  return new QString(self->parseString_s);
+}
+
+//  writes the data member QString QXmlSimpleReaderPrivate::parseString_s
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate13parseString_s(
+    QXmlSimpleReaderPrivate *self,
+    const QString *value) {
+  self->parseString_s = *value;
+}
+
+//  reads the data member QStack<ParseState> *
+//      QXmlSimpleReaderPrivate::parseStack
+extern "C" Q_DECL_EXPORT
+QStack<QXmlSimpleReaderPrivate::ParseState> *ritual_get_23QXmlSimpleReaderPrivate10parseStack(
+    QXmlSimpleReaderPrivate *self) {
+  return self->parseStack;
+}
+
+//  writes the data member QStack<ParseState> *
+//      QXmlSimpleReaderPrivate::parseStack
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate10parseStack(
+    QXmlSimpleReaderPrivate *self,
+    QStack<QXmlSimpleReaderPrivate::ParseState> *value) {
+  self->parseStack = value;
+}
+
+//  reads the data member bool QXmlSimpleReaderPrivate::xmldecl_possible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QXmlSimpleReaderPrivate16xmldecl_possible(
+    QXmlSimpleReaderPrivate *self) {
+  return self->xmldecl_possible;
+}
+
+//  writes the data member bool QXmlSimpleReaderPrivate::xmldecl_possible
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate16xmldecl_possible(
+    QXmlSimpleReaderPrivate *self,
+    bool value) {
+  self->xmldecl_possible = value;
+}
+
+//  reads the data member bool QXmlSimpleReaderPrivate::doctype_read
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QXmlSimpleReaderPrivate12doctype_read(
+    QXmlSimpleReaderPrivate *self) {
+  return self->doctype_read;
+}
+
+//  writes the data member bool QXmlSimpleReaderPrivate::doctype_read
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate12doctype_read(
+    QXmlSimpleReaderPrivate *self,
+    bool value) {
+  self->doctype_read = value;
+}
+
+//  reads the data member bool QXmlSimpleReaderPrivate::startDTDwasReported
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QXmlSimpleReaderPrivate19startDTDwasReported(
+    QXmlSimpleReaderPrivate *self) {
+  return self->startDTDwasReported;
+}
+
+//  writes the data member bool QXmlSimpleReaderPrivate::startDTDwasReported
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate19startDTDwasReported(
+    QXmlSimpleReaderPrivate *self,
+    bool value) {
+  self->startDTDwasReported = value;
+}
+
+//  reads the data member signed char QXmlSimpleReaderPrivate::Done
+extern "C" Q_DECL_EXPORT
+signed char ritual_get_23QXmlSimpleReaderPrivate4Done(
+    QXmlSimpleReaderPrivate *self) {
+  return self->Done;
+}
+
+//  writes the data member signed char QXmlSimpleReaderPrivate::Done
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate4Done(
+    QXmlSimpleReaderPrivate *self,
+    signed char value) {
+  self->Done = value;
+}
+
+//  reads the data member QXmlContentHandler *
+//      QXmlSimpleReaderPrivate::contentHnd
+extern "C" Q_DECL_EXPORT
+QXmlContentHandler *ritual_get_23QXmlSimpleReaderPrivate10contentHnd(
+    QXmlSimpleReaderPrivate *self) {
+  return self->contentHnd;
+}
+
+//  writes the data member QXmlContentHandler *
+//      QXmlSimpleReaderPrivate::contentHnd
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate10contentHnd(
+    QXmlSimpleReaderPrivate *self,
+    QXmlContentHandler *value) {
+  self->contentHnd = value;
+}
+
+//  reads the data member QXmlErrorHandler *
+//      QXmlSimpleReaderPrivate::errorHnd
+extern "C" Q_DECL_EXPORT
+QXmlErrorHandler *ritual_get_23QXmlSimpleReaderPrivate8errorHnd(
+    QXmlSimpleReaderPrivate *self) {
+  return self->errorHnd;
+}
+
+//  writes the data member QXmlErrorHandler *
+//      QXmlSimpleReaderPrivate::errorHnd
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate8errorHnd(
+    QXmlSimpleReaderPrivate *self,
+    QXmlErrorHandler *value) {
+  self->errorHnd = value;
+}
+
+//  reads the data member QXmlDTDHandler * QXmlSimpleReaderPrivate::dtdHnd
+extern "C" Q_DECL_EXPORT
+QXmlDTDHandler *ritual_get_23QXmlSimpleReaderPrivate6dtdHnd(
+    QXmlSimpleReaderPrivate *self) {
+  return self->dtdHnd;
+}
+
+//  writes the data member QXmlDTDHandler * QXmlSimpleReaderPrivate::dtdHnd
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate6dtdHnd(
+    QXmlSimpleReaderPrivate *self,
+    QXmlDTDHandler *value) {
+  self->dtdHnd = value;
+}
+
+//  reads the data member QXmlEntityResolver *
+//      QXmlSimpleReaderPrivate::entityRes
+extern "C" Q_DECL_EXPORT
+QXmlEntityResolver *ritual_get_23QXmlSimpleReaderPrivate9entityRes(
+    QXmlSimpleReaderPrivate *self) {
+  return self->entityRes;
+}
+
+//  writes the data member QXmlEntityResolver *
+//      QXmlSimpleReaderPrivate::entityRes
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate9entityRes(
+    QXmlSimpleReaderPrivate *self,
+    QXmlEntityResolver *value) {
+  self->entityRes = value;
+}
+
+//  reads the data member QXmlLexicalHandler *
+//      QXmlSimpleReaderPrivate::lexicalHnd
+extern "C" Q_DECL_EXPORT
+QXmlLexicalHandler *ritual_get_23QXmlSimpleReaderPrivate10lexicalHnd(
+    QXmlSimpleReaderPrivate *self) {
+  return self->lexicalHnd;
+}
+
+//  writes the data member QXmlLexicalHandler *
+//      QXmlSimpleReaderPrivate::lexicalHnd
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate10lexicalHnd(
+    QXmlSimpleReaderPrivate *self,
+    QXmlLexicalHandler *value) {
+  self->lexicalHnd = value;
+}
+
+//  reads the data member QXmlDeclHandler * QXmlSimpleReaderPrivate::declHnd
+extern "C" Q_DECL_EXPORT
+QXmlDeclHandler *ritual_get_23QXmlSimpleReaderPrivate7declHnd(
+    QXmlSimpleReaderPrivate *self) {
+  return self->declHnd;
+}
+
+//  writes the data member QXmlDeclHandler * QXmlSimpleReaderPrivate::declHnd
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate7declHnd(
+    QXmlSimpleReaderPrivate *self,
+    QXmlDeclHandler *value) {
+  self->declHnd = value;
+}
+
+//  reads the data member QXmlInputSource *
+//      QXmlSimpleReaderPrivate::inputSource
+extern "C" Q_DECL_EXPORT
+QXmlInputSource *ritual_get_23QXmlSimpleReaderPrivate11inputSource(
+    QXmlSimpleReaderPrivate *self) {
+  return self->inputSource;
+}
+
+//  writes the data member QXmlInputSource *
+//      QXmlSimpleReaderPrivate::inputSource
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate11inputSource(
+    QXmlSimpleReaderPrivate *self,
+    QXmlInputSource *value) {
+  self->inputSource = value;
+}
+
+//  reads the data member QChar QXmlSimpleReaderPrivate::c
+extern "C" Q_DECL_EXPORT
+QChar *ritual_get_23QXmlSimpleReaderPrivate1c(
+    QXmlSimpleReaderPrivate *self) {
+  return &self->c;
+}
+
+//  writes the data member QChar QXmlSimpleReaderPrivate::c
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate1c(
+    QXmlSimpleReaderPrivate *self,
+    const QChar *value) {
+  self->c = *value;
+}
+
+//  reads the data member int QXmlSimpleReaderPrivate::lineNr
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QXmlSimpleReaderPrivate6lineNr(
+    QXmlSimpleReaderPrivate *self) {
+  return self->lineNr;
+}
+
+//  writes the data member int QXmlSimpleReaderPrivate::lineNr
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate6lineNr(
+    QXmlSimpleReaderPrivate *self,
+    int value) {
+  self->lineNr = value;
+}
+
+//  reads the data member int QXmlSimpleReaderPrivate::columnNr
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QXmlSimpleReaderPrivate8columnNr(
+    QXmlSimpleReaderPrivate *self) {
+  return self->columnNr;
+}
+
+//  writes the data member int QXmlSimpleReaderPrivate::columnNr
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate8columnNr(
+    QXmlSimpleReaderPrivate *self,
+    int value) {
+  self->columnNr = value;
+}
+
+//  reads the data member QString QXmlSimpleReaderPrivate::nameValue
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QXmlSimpleReaderPrivate9nameValue(
+    QXmlSimpleReaderPrivate *self) {
+  return new QString(self->nameValue);
+}
+
+//  writes the data member QString QXmlSimpleReaderPrivate::nameValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate9nameValue(
+    QXmlSimpleReaderPrivate *self,
+    const QString *value) {
+  self->nameValue = *value;
+}
+
+//  reads the data member int QXmlSimpleReaderPrivate::nameArrayPos
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QXmlSimpleReaderPrivate12nameArrayPos(
+    QXmlSimpleReaderPrivate *self) {
+  return self->nameArrayPos;
+}
+
+//  writes the data member int QXmlSimpleReaderPrivate::nameArrayPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate12nameArrayPos(
+    QXmlSimpleReaderPrivate *self,
+    int value) {
+  self->nameArrayPos = value;
+}
+
+//  reads the data member int QXmlSimpleReaderPrivate::nameValueLen
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QXmlSimpleReaderPrivate12nameValueLen(
+    QXmlSimpleReaderPrivate *self) {
+  return self->nameValueLen;
+}
+
+//  writes the data member int QXmlSimpleReaderPrivate::nameValueLen
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate12nameValueLen(
+    QXmlSimpleReaderPrivate *self,
+    int value) {
+  self->nameValueLen = value;
+}
+
+//  reads the data member QString QXmlSimpleReaderPrivate::refValue
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QXmlSimpleReaderPrivate8refValue(
+    QXmlSimpleReaderPrivate *self) {
+  return new QString(self->refValue);
+}
+
+//  writes the data member QString QXmlSimpleReaderPrivate::refValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate8refValue(
+    QXmlSimpleReaderPrivate *self,
+    const QString *value) {
+  self->refValue = *value;
+}
+
+//  reads the data member int QXmlSimpleReaderPrivate::refArrayPos
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QXmlSimpleReaderPrivate11refArrayPos(
+    QXmlSimpleReaderPrivate *self) {
+  return self->refArrayPos;
+}
+
+//  writes the data member int QXmlSimpleReaderPrivate::refArrayPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate11refArrayPos(
+    QXmlSimpleReaderPrivate *self,
+    int value) {
+  self->refArrayPos = value;
+}
+
+//  reads the data member int QXmlSimpleReaderPrivate::refValueLen
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QXmlSimpleReaderPrivate11refValueLen(
+    QXmlSimpleReaderPrivate *self) {
+  return self->refValueLen;
+}
+
+//  writes the data member int QXmlSimpleReaderPrivate::refValueLen
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate11refValueLen(
+    QXmlSimpleReaderPrivate *self,
+    int value) {
+  self->refValueLen = value;
+}
+
+//  reads the data member QString QXmlSimpleReaderPrivate::stringValue
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QXmlSimpleReaderPrivate11stringValue(
+    QXmlSimpleReaderPrivate *self) {
+  return new QString(self->stringValue);
+}
+
+//  writes the data member QString QXmlSimpleReaderPrivate::stringValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate11stringValue(
+    QXmlSimpleReaderPrivate *self,
+    const QString *value) {
+  self->stringValue = *value;
+}
+
+//  reads the data member int QXmlSimpleReaderPrivate::stringArrayPos
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QXmlSimpleReaderPrivate14stringArrayPos(
+    QXmlSimpleReaderPrivate *self) {
+  return self->stringArrayPos;
+}
+
+//  writes the data member int QXmlSimpleReaderPrivate::stringArrayPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate14stringArrayPos(
+    QXmlSimpleReaderPrivate *self,
+    int value) {
+  self->stringArrayPos = value;
+}
+
+//  reads the data member int QXmlSimpleReaderPrivate::stringValueLen
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QXmlSimpleReaderPrivate14stringValueLen(
+    QXmlSimpleReaderPrivate *self) {
+  return self->stringValueLen;
+}
+
+//  writes the data member int QXmlSimpleReaderPrivate::stringValueLen
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate14stringValueLen(
+    QXmlSimpleReaderPrivate *self,
+    int value) {
+  self->stringValueLen = value;
+}
+
+//  reads the data member QString QXmlSimpleReaderPrivate::emptyStr
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QXmlSimpleReaderPrivate8emptyStr(
+    QXmlSimpleReaderPrivate *self) {
+  return new QString(self->emptyStr);
+}
+
+//  writes the data member QString QXmlSimpleReaderPrivate::emptyStr
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate8emptyStr(
+    QXmlSimpleReaderPrivate *self,
+    const QString *value) {
+  self->emptyStr = *value;
+}
+
+//  reads the data member QXmlSimpleReader * QXmlSimpleReaderPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QXmlSimpleReader *ritual_get_23QXmlSimpleReaderPrivate5q_ptr(
+    QXmlSimpleReaderPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QXmlSimpleReader * QXmlSimpleReaderPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate5q_ptr(
+    QXmlSimpleReaderPrivate *self,
+    QXmlSimpleReader *value) {
+  self->q_ptr = value;
+}

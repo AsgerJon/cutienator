@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -41,7 +43,10 @@ class QAbstractServiceProviderPrivate(QObjectPrivate):
 
   Every function of Qt's Qt3DCore::QAbstractServiceProviderPrivate that has a
   ritual and that Python can call so far, 1 name in all: 'q_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DCore::QAbstractServiceProviderPrivate that Python can read are
+  attributes, 2 in all: 'm_type', 'm_description'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,6 +86,14 @@ class QAbstractServiceProviderPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::QAbstractServiceProviderPrivate, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_type = Field()
+  m_description = Field()
 
   #  Virtual Variables
 
@@ -88,9 +101,67 @@ class QAbstractServiceProviderPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_type.GET
+  def _getM_type(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DCore::QAbstractServiceProviderPrivate::m_type'.
+    """
+    #  reads the data member int
+    #      Qt3DCore::QAbstractServiceProviderPrivate::m_type
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore31QAbstractServiceProviderPrivate6m_type',
+    )
+
+  @m_description.GET
+  def _getM_description(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    Qt3DCore::QAbstractServiceProviderPrivate::m_description'.
+    """
+    #  reads the data member QString
+    #      Qt3DCore::QAbstractServiceProviderPrivate::m_description
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore31QAbstractServiceProviderPrivate13m_descripti'
+        'on',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.SET
+  def _setM_type(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DCore::QAbstractServiceProviderPrivate::m_type'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_type', value, int)
+    #  writes the data member int
+    #      Qt3DCore::QAbstractServiceProviderPrivate::m_type
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore31QAbstractServiceProviderPrivate6m_type',
+        value,
+    )
+
+  @m_description.SET
+  def _setM_description(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    Qt3DCore::QAbstractServiceProviderPrivate::m_description'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_description', value, str)
+    #  writes the data member QString
+    #      Qt3DCore::QAbstractServiceProviderPrivate::m_description
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore31QAbstractServiceProviderPrivate13m_descripti'
+        'on',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

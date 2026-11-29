@@ -15,14 +15,16 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -46,7 +48,22 @@ class ErrorObject(QV4.Heap.Object, QV4.Heap.ErrorObjectData):
   Every function of Qt's QV4::Heap::ErrorObject that has a ritual and that
   Python can call so far, 3 names in all: 'markObjects', 'init', 'destroy'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's QV4::Heap::ErrorObject that
+  Python can read are attributes, 1 in all: 'errorType'; see the section
+  'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'reads the data member StackTrace *
+    QV4::Heap::ErrorObject::stackTrace': gives 'QList<QV4::StackFrame>',
+    which has no cute class yet.
+
+  What has no ritual
+  ------------------
+
+  1 of the 6 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
 
   What to expect
   --------------
@@ -59,6 +76,9 @@ class ErrorObject(QV4.Heap.Object, QV4.Heap.ErrorObjectData):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::ErrorObject.
+  - Each name of Qt's QV4::Heap::ErrorObject that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QV4::Heap::ErrorObject, each a class in here
@@ -139,6 +159,12 @@ class ErrorObject(QV4.Heap.Object, QV4.Heap.ErrorObjectData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Heap::ErrorObject, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  errorType = Field()
 
   #  Virtual Variables
 
@@ -146,9 +172,34 @@ class ErrorObject(QV4.Heap.Object, QV4.Heap.ErrorObjectData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @errorType.GET
+  def _getErrorType(self) -> ErrorType:
+    """
+    Reads Qt's data member 'QV4::Heap::ErrorObject::ErrorType
+    QV4::Heap::ErrorObject::errorType'.
+    """
+    #  reads the data member ErrorType QV4::Heap::ErrorObject::errorType
+    return ErrorObject.ErrorType(self.uglySide.call(
+        'ritual_get_3QV44Heap11ErrorObject9errorType',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @errorType.SET
+  def _setErrorType(self, value: ErrorType) -> None:
+    """
+    Writes Qt's data member 'QV4::Heap::ErrorObject::ErrorType
+    QV4::Heap::ErrorObject::errorType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, ErrorObject.ErrorType):
+      raise TypeException('errorType', value, ErrorObject.ErrorType)
+    #  writes the data member ErrorType QV4::Heap::ErrorObject::errorType
+    self.uglySide.call(
+        'ritual_set_3QV44Heap11ErrorObject9errorType', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -161,6 +212,19 @@ class ErrorObject(QV4.Heap.Object, QV4.Heap.ErrorObjectData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::Heap::ErrorObject::ErrorObject()': the compiler refuses its
+    ritual as it would be written here: call to deleted function 'operator
+    new'.
+    """
+    raise NotImplementedError(
+        "'QV4.Heap.ErrorObject.__init__' has no cute function yet. Qt's "
+        "'QV4::Heap::ErrorObject::ErrorObject()': the compiler refuses its "
+        "ritual as it would be written here: call to deleted function "
+        "'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

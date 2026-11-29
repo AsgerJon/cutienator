@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -48,7 +51,9 @@ class QSGRenderNodePrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSGRenderNodePrivate that has a ritual and that
   Python can call so far, 1 name in all: 'get'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'. The data members of Qt's QSGRenderNodePrivate
+  that Python can read are attributes, 5 in all: 'm_matrix', 'm_clip_list',
+  'm_opacity', 'm_rt', 'm_localMatrix'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -124,6 +129,16 @@ class QSGRenderNodePrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGRenderNodePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_matrix = Field()
+  m_clip_list = Field()
+  m_opacity = Field()
+  m_rt = Field()
+  m_localMatrix = Field()
 
   #  Virtual Variables
 
@@ -131,9 +146,146 @@ class QSGRenderNodePrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_matrix.GET
+  def _getM_matrix(self) -> Optional[QMatrix4x4]:
+    """
+    Reads Qt's data member 'const QMatrix4x4 *
+    QSGRenderNodePrivate::m_matrix'.
+    """
+    #  reads the data member const QMatrix4x4 *
+    #      QSGRenderNodePrivate::m_matrix
+    address = self.uglySide.call(
+        'ritual_get_20QSGRenderNodePrivate8m_matrix',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteAt(address)
+
+  @m_clip_list.GET
+  def _getM_clip_list(self) -> Optional[QSGClipNode]:
+    """
+    Reads Qt's data member 'const QSGClipNode *
+    QSGRenderNodePrivate::m_clip_list'.
+    """
+    #  reads the data member const QSGClipNode *
+    #      QSGRenderNodePrivate::m_clip_list
+    address = self.uglySide.call(
+        'ritual_get_20QSGRenderNodePrivate11m_clip_list',
+    )
+    from . import QSGClipNode
+    return QSGClipNode._cuteAt(address)
+
+  @m_opacity.GET
+  def _getM_opacity(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSGRenderNodePrivate::m_opacity'.
+    """
+    #  reads the data member qreal QSGRenderNodePrivate::m_opacity
+    return self.uglySide.call('ritual_get_20QSGRenderNodePrivate9m_opacity')
+
+  @m_rt.GET
+  def _getM_rt(self) -> QSGRenderTarget:
+    """
+    Reads Qt's data member 'QSGRenderTarget QSGRenderNodePrivate::m_rt' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGRenderNodePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSGRenderTarget QSGRenderNodePrivate::m_rt
+    address = self.uglySide.call('ritual_get_20QSGRenderNodePrivate4m_rt')
+    from . import QSGRenderTarget
+    return QSGRenderTarget._cuteInside(address, self)
+
+  @m_localMatrix.GET
+  def _getM_localMatrix(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'QMatrix4x4 QSGRenderNodePrivate::m_localMatrix'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSGRenderNodePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QMatrix4x4 QSGRenderNodePrivate::m_localMatrix
+    address = self.uglySide.call(
+        'ritual_get_20QSGRenderNodePrivate13m_localMatrix',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_matrix.SET
+  def _setM_matrix(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'const QMatrix4x4 *
+    QSGRenderNodePrivate::m_matrix'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if not isinstance(value, (QMatrix4x4, NoneType)):
+      raise TypeException('m_matrix', value, QMatrix4x4, NoneType)
+    #  writes the data member const QMatrix4x4 *
+    #      QSGRenderNodePrivate::m_matrix
+    self.uglySide.call(
+        'ritual_set_20QSGRenderNodePrivate8m_matrix', self._addressOf(value),
+    )
+
+  @m_clip_list.SET
+  def _setM_clip_list(self, value: QSGClipNode) -> None:
+    """
+    Writes Qt's data member 'const QSGClipNode *
+    QSGRenderNodePrivate::m_clip_list'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSGClipNode
+    if not isinstance(value, (QSGClipNode, NoneType)):
+      raise TypeException('m_clip_list', value, QSGClipNode, NoneType)
+    #  writes the data member const QSGClipNode *
+    #      QSGRenderNodePrivate::m_clip_list
+    self.uglySide.call(
+        'ritual_set_20QSGRenderNodePrivate11m_clip_list',
+        self._addressOf(value),
+    )
+
+  @m_opacity.SET
+  def _setM_opacity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSGRenderNodePrivate::m_opacity'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_opacity', value, int, float)
+    #  writes the data member qreal QSGRenderNodePrivate::m_opacity
+    self.uglySide.call('ritual_set_20QSGRenderNodePrivate9m_opacity', value)
+
+  @m_rt.SET
+  def _setM_rt(self, value: QSGRenderTarget) -> None:
+    """
+    Writes Qt's data member 'QSGRenderTarget QSGRenderNodePrivate::m_rt'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSGRenderTarget
+    if not isinstance(value, QSGRenderTarget):
+      raise TypeException('m_rt', value, QSGRenderTarget)
+    #  writes the data member QSGRenderTarget QSGRenderNodePrivate::m_rt
+    self.uglySide.call(
+        'ritual_set_20QSGRenderNodePrivate4m_rt', self._valueOf(value),
+    )
+
+  @m_localMatrix.SET
+  def _setM_localMatrix(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'QMatrix4x4 QSGRenderNodePrivate::m_localMatrix'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if not isinstance(value, QMatrix4x4):
+      raise TypeException('m_localMatrix', value, QMatrix4x4)
+    #  writes the data member QMatrix4x4 QSGRenderNodePrivate::m_localMatrix
+    self.uglySide.call(
+        'ritual_set_20QSGRenderNodePrivate13m_localMatrix',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -142,6 +294,18 @@ class QSGRenderNodePrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSGRenderNodePrivate:
+    """
+    Gives a new QSGRenderNodePrivate made by Qt's copy constructor: a C++
+    QSGRenderNodePrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSGRenderNodePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QSGRenderNodePrivate:
+    """As '__copy__': C++ copies a QSGRenderNodePrivate whole."""
+    return QSGRenderNodePrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -160,6 +324,29 @@ class QSGRenderNodePrivate(CuteMixin, metaclass=MetaCute):
     #  QSGRenderNodePrivate::QSGRenderNodePrivate()
     self._noteCreation(QSGRenderNodePrivate, lambda: Rituals.call(
         'ritual_ZN20QSGRenderNodePrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSGRenderNodePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSGRenderNodePrivate::QSGRenderNodePrivate(const QSGRenderNodePrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgrendernodeprivate.html#QSGRenderNodePrivate
+
+    Parameters
+    ----------
+
+    other : QSGRenderNodePrivate
+      Passed on as a value: Qt reads the C++ QSGRenderNodePrivate, which
+      stays Python's own.
+    """
+    #  QSGRenderNodePrivate::QSGRenderNodePrivate(const QSGRenderNodePrivate
+    #      &other)
+    self._noteCreation(QSGRenderNodePrivate, lambda: Rituals.call(
+        'ritual_ZN20QSGRenderNodePrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

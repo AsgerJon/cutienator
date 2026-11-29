@@ -6,6 +6,41 @@
   ],
   "sigils": {
     "ritual_ZN15CandlestickDataC1Ev": ["address"],
-    "ritual_ZN15CandlestickDataD1Ev": ["nothing", "address"]
+    "ritual_ZN15CandlestickDataD1Ev": ["nothing", "address"],
+    "ritual_ZN15CandlestickDataC1ERKS_": ["address", "address"],
+    "ritual_get_15CandlestickData11m_timestamp": ["double", "address"],
+    "ritual_set_15CandlestickData11m_timestamp": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_15CandlestickData6m_open": ["double", "address"],
+    "ritual_set_15CandlestickData6m_open": ["nothing", "address", "double"],
+    "ritual_get_15CandlestickData6m_high": ["double", "address"],
+    "ritual_set_15CandlestickData6m_high": ["nothing", "address", "double"],
+    "ritual_get_15CandlestickData5m_low": ["double", "address"],
+    "ritual_set_15CandlestickData5m_low": ["nothing", "address", "double"],
+    "ritual_get_15CandlestickData7m_close": ["double", "address"],
+    "ritual_set_15CandlestickData7m_close": ["nothing", "address", "double"],
+    "ritual_get_15CandlestickData7m_index": ["int", "address"],
+    "ritual_set_15CandlestickData7m_index": ["nothing", "address", "int"],
+    "ritual_get_15CandlestickData6m_maxX": ["double", "address"],
+    "ritual_set_15CandlestickData6m_maxX": ["nothing", "address", "double"],
+    "ritual_get_15CandlestickData6m_minX": ["double", "address"],
+    "ritual_set_15CandlestickData6m_minX": ["nothing", "address", "double"],
+    "ritual_get_15CandlestickData6m_maxY": ["double", "address"],
+    "ritual_set_15CandlestickData6m_maxY": ["nothing", "address", "double"],
+    "ritual_get_15CandlestickData6m_minY": ["double", "address"],
+    "ritual_set_15CandlestickData6m_minY": ["nothing", "address", "double"],
+    "ritual_get_15CandlestickData8m_series": ["address", "address"],
+    "ritual_set_15CandlestickData8m_series": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15CandlestickData13m_seriesIndex": ["int", "address"],
+    "ritual_set_15CandlestickData13m_seriesIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15CandlestickData13m_seriesCount": ["int", "address"],
+    "ritual_set_15CandlestickData13m_seriesCount": [
+      "nothing", "address", "int"
+    ]
   }
 }

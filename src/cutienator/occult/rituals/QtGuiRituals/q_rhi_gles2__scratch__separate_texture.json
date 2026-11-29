@@ -7,6 +7,26 @@
   "sigils": {
     "ritual_ZN9QRhiGles27Scratch15SeparateTextureD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN9QRhiGles27Scratch15SeparateTextureC1Ev": ["address"],
+    "ritual_ZN9QRhiGles27Scratch15SeparateTextureC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_9QRhiGles27Scratch15SeparateTexture7texture": [
+      "address", "address"
+    ],
+    "ritual_set_9QRhiGles27Scratch15SeparateTexture7texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QRhiGles27Scratch15SeparateTexture7binding": [
+      "int", "address"
+    ],
+    "ritual_set_9QRhiGles27Scratch15SeparateTexture7binding": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9QRhiGles27Scratch15SeparateTexture4elem": ["int", "address"],
+    "ritual_set_9QRhiGles27Scratch15SeparateTexture4elem": [
+      "nothing", "address", "int"
     ]
   }
 }

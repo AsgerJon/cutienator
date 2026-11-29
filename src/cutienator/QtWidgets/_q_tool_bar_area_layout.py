@@ -15,17 +15,21 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QInternal
+from ..QtCore import QInternal, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
 
-  from ..QtCore import QDataStream, QRect, QSize
+  from ..QtCore import QDataStream, QPoint, QRect, QSize
   from . import QLayoutItem, QMainWindow, QStyleOptionToolBar, QToolBar
+  from . import QToolBarAreaLayoutItem, QWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -33,10 +37,12 @@ else:
   QDataStream = WAIT['QDataStream']
   QLayoutItem = WAIT['QLayoutItem']
   QMainWindow = WAIT['QMainWindow']
+  QPoint = WAIT['QPoint']
   QRect = WAIT['QRect']
   QSize = WAIT['QSize']
   QStyleOptionToolBar = WAIT['QStyleOptionToolBar']
   QToolBar = WAIT['QToolBar']
+  QWidget = WAIT['QWidget']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -56,12 +62,15 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QToolBarAreaLayout that has a ritual and that Python
-  can call so far, 19 names in all: 'minimumSize', 'rectHint', 'sizeHint',
+  can call so far, 27 names in all: 'minimumSize', 'rectHint', 'sizeHint',
   'itemAt', 'takeAt', 'deleteAllLayoutItems', 'insertToolBar',
   'removeToolBar', 'addToolBar', 'insertToolBarBreak', 'removeToolBarBreak',
   'addToolBarBreak', 'insertItem', 'toolBarBreak', 'getStyleOptionInfo',
-  'remove', 'clear', 'saveState', 'isEmpty'. It can be made from Python, in 1
-  way; see '__init__'.
+  'indexOf', 'gapIndex', 'currentGapIndex', 'insertGap', 'remove', 'clear',
+  'item', 'itemRect', 'plug', 'unplug', 'saveState', 'isEmpty'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QToolBarAreaLayout that Python can read are attributes, 3 in all: 'rect',
+  'mainWindow', 'visible'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,32 +78,13 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
   - Qt's 'std::optional<QInternal::DockPosition>
     QToolBarAreaLayout::findToolBar(const QToolBar *toolBar) const': gives a
     type Python has no way to take yet.
-  - Qt's 'QList<int> QToolBarAreaLayout::indexOf(QWidget *toolBar) const':
-    gives a type Python has no way to take yet.
-  - Qt's 'QList<int> QToolBarAreaLayout::gapIndex(const QPoint &pos) const':
-    gives a type Python has no way to take yet.
-  - Qt's 'QList<int> QToolBarAreaLayout::currentGapIndex() const': gives a
-    type Python has no way to take yet.
-  - Qt's 'bool QToolBarAreaLayout::insertGap(const QList<int> &path,
-    QLayoutItem *item)': names 'QList<int>', which has no cute class yet.
-  - Qt's 'void QToolBarAreaLayout::remove(const QList<int> &path)': names
-    'QList<int>', which has no cute class yet.
-  - Qt's 'QToolBarAreaLayoutItem *QToolBarAreaLayout::item(const QList<int>
-    &path)': names 'QList<int>', which has no cute class yet.
-  - Qt's 'QRect QToolBarAreaLayout::itemRect(const QList<int> &path) const':
-    names 'QList<int>', which has no cute class yet.
-  - Qt's 'QLayoutItem *QToolBarAreaLayout::plug(const QList<int> &path)':
-    names 'QList<int>', which has no cute class yet.
-  - Qt's 'QLayoutItem *QToolBarAreaLayout::unplug(const QList<int> &path,
-    QToolBarAreaLayout *other)': names 'QList<int>', which has no cute class
-    yet.
   - Qt's 'QToolBarAreaLayout::~QToolBarAreaLayout()': the destructor: Python
     removes its C++ QToolBarAreaLayout by it, and has no other use for it.
 
   What has no ritual
   ------------------
 
-  4 of the 36 functions Qt declares: 2 Qt's library has no name for it, and
+  4 of the 37 functions Qt declares: 2 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 2 leans on
   'QToolBarLayout.
 
@@ -111,10 +101,8 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
   - A function giving a QToolBarAreaLayout back gives a copy the ritual made
     for Python, in a new cute QToolBarAreaLayout.
   - Each name of Qt's QToolBarAreaLayout that has no cute function yet,
-    'apply', 'currentGapIndex', 'findToolBar', 'fitLayout', 'gapIndex',
-    'indexOf', 'insertGap', 'item', 'itemRect', 'moveToolBar', 'plug',
-    'restoreState', 'unplug', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'apply', 'findToolBar', 'fitLayout', 'moveToolBar', 'restoreState', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -145,12 +133,54 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QToolBarAreaLayout, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  rect = Field()
+  mainWindow = Field()
+  visible = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @rect.GET
+  def _getRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QToolBarAreaLayout::rect' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QToolBarAreaLayout. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRect QToolBarAreaLayout::rect
+    address = self.uglySide.call('ritual_get_18QToolBarAreaLayout4rect')
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @mainWindow.GET
+  def _getMainWindow(self) -> Optional[QMainWindow]:
+    """
+    Reads Qt's data member 'const QMainWindow *
+    QToolBarAreaLayout::mainWindow'.
+    """
+    #  reads the data member const QMainWindow *
+    #      QToolBarAreaLayout::mainWindow
+    address = self.uglySide.call(
+        'ritual_get_18QToolBarAreaLayout10mainWindow',
+    )
+    from . import QMainWindow
+    return QMainWindow._cuteAt(address)
+
+  @visible.GET
+  def _getVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QToolBarAreaLayout::visible'.
+    """
+    #  reads the data member bool QToolBarAreaLayout::visible
+    return self.uglySide.call('ritual_get_18QToolBarAreaLayout7visible')
 
   @overload(QSize)
   def minimumSize(self, centerMin: QSize) -> QSize:
@@ -289,6 +319,112 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
         self._addressOf(toolBar),
     )
 
+  @overload(QWidget)
+  @overload(NoneType)
+  def indexOf(self, toolBar: Optional[QWidget]) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QToolBarAreaLayout::indexOf(QWidget *toolBar)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtoolbararealayout.html#indexOf
+
+    Parameters
+    ----------
+
+    toolBar : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QToolBarAreaLayout::indexOf(QWidget *toolBar) const
+    address = self.uglySide.call(
+        'ritual_ZNK18QToolBarAreaLayout7indexOfEP7QWidget',
+        self._addressOf(toolBar),
+    )
+    return QList[int]._cuteOwning(address)
+
+  @overload(QPoint)
+  def gapIndex(self, pos: QPoint) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QToolBarAreaLayout::gapIndex(const QPoint &pos)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtoolbararealayout.html#gapIndex
+
+    Parameters
+    ----------
+
+    pos : QPoint
+      Passed on as a value: Qt reads the C++ QPoint, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QToolBarAreaLayout::gapIndex(const QPoint &pos) const
+    address = self.uglySide.call(
+        'ritual_ZNK18QToolBarAreaLayout8gapIndexERK6QPoint',
+        self._valueOf(pos),
+    )
+    return QList[int]._cuteOwning(address)
+
+  def currentGapIndex(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QToolBarAreaLayout::currentGapIndex() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtoolbararealayout.html#currentGapIndex
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QToolBarAreaLayout::currentGapIndex() const
+    address = self.uglySide.call(
+        'ritual_ZNK18QToolBarAreaLayout15currentGapIndexEv',
+    )
+    return QList[int]._cuteOwning(address)
+
+  @overload(QList[int])
+  def itemRect(self, path: QList[int]) -> QRect:
+    """
+    Calls Qt's 'QRect QToolBarAreaLayout::itemRect(const QList<int> &path)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtoolbararealayout.html#itemRect
+
+    Parameters
+    ----------
+
+    path : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    QRect
+      A new cute QRect around the copy Qt gave back. Python owns it.
+    """
+    #  QRect QToolBarAreaLayout::itemRect(const QList<int> &path) const
+    address = self.uglySide.call(
+        'ritual_ZNK18QToolBarAreaLayout8itemRectERK5QListIiE',
+        self._valueOf(path),
+    )
+    from ..QtCore import QRect
+    return QRect._cuteOwning(address)
+
   def isEmpty(self) -> bool:
     """
     Calls Qt's 'bool QToolBarAreaLayout::isEmpty() const'.
@@ -302,6 +438,48 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @rect.SET
+  def _setRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QToolBarAreaLayout::rect'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('rect', value, QRect)
+    #  writes the data member QRect QToolBarAreaLayout::rect
+    self.uglySide.call(
+        'ritual_set_18QToolBarAreaLayout4rect', self._valueOf(value),
+    )
+
+  @mainWindow.SET
+  def _setMainWindow(self, value: QMainWindow) -> None:
+    """
+    Writes Qt's data member 'const QMainWindow *
+    QToolBarAreaLayout::mainWindow'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QMainWindow
+    if not isinstance(value, (QMainWindow, NoneType)):
+      raise TypeException('mainWindow', value, QMainWindow, NoneType)
+    #  writes the data member const QMainWindow *
+    #      QToolBarAreaLayout::mainWindow
+    self.uglySide.call(
+        'ritual_set_18QToolBarAreaLayout10mainWindow',
+        self._addressOf(value),
+    )
+
+  @visible.SET
+  def _setVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QToolBarAreaLayout::visible'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('visible', value, bool)
+    #  writes the data member bool QToolBarAreaLayout::visible
+    self.uglySide.call('ritual_set_18QToolBarAreaLayout7visible', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -309,6 +487,18 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QToolBarAreaLayout:
+    """
+    Gives a new QToolBarAreaLayout made by Qt's copy constructor: a C++
+    QToolBarAreaLayout of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QToolBarAreaLayout(self)
+
+  def __deepcopy__(self, memo: dict) -> QToolBarAreaLayout:
+    """As '__copy__': C++ copies a QToolBarAreaLayout whole."""
+    return QToolBarAreaLayout(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -336,6 +526,29 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QToolBarAreaLayout, lambda: Rituals.call(
         'ritual_ZN18QToolBarAreaLayoutC1EPK11QMainWindow',
         self._addressOf(win),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QToolBarAreaLayout) -> None:
+    """
+    Notes what was given, for Qt's
+    'QToolBarAreaLayout::QToolBarAreaLayout(const QToolBarAreaLayout
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtoolbararealayout.html#QToolBarAreaLayout
+
+    Parameters
+    ----------
+
+    other : QToolBarAreaLayout
+      Passed on as a value: Qt reads the C++ QToolBarAreaLayout, which stays
+      Python's own.
+    """
+    #  QToolBarAreaLayout::QToolBarAreaLayout(const QToolBarAreaLayout
+    #      &other)
+    self._noteCreation(QToolBarAreaLayout, lambda: Rituals.call(
+        'ritual_ZN18QToolBarAreaLayoutC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -674,6 +887,55 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
         self._addressOf(option), self._addressOf(toolBar),
     )
 
+  @overload(QList[int], QLayoutItem)
+  @overload(QList[int], NoneType)
+  def insertGap(self, path: QList[int], item: Optional[QLayoutItem]) -> bool:
+    """
+    Calls Qt's 'bool QToolBarAreaLayout::insertGap(const QList<int> &path,
+    QLayoutItem *item)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtoolbararealayout.html#insertGap
+
+    Parameters
+    ----------
+
+    path : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    item : Optional[QLayoutItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QToolBarAreaLayout::insertGap(const QList<int> &path, QLayoutItem
+    #      *item)
+    return self.uglySide.call(
+        'ritual_ZN18QToolBarAreaLayout9insertGapERK5QListIiEP11QLayoutItem',
+        self._valueOf(path), self._addressOf(item, 'QLayoutItem'),
+    )
+
+  @overload(QList[int])
+  def remove(self, path: QList[int]) -> None:
+    """
+    Calls Qt's 'void QToolBarAreaLayout::remove(const QList<int> &path)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtoolbararealayout.html#remove
+
+    Parameters
+    ----------
+
+    path : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QToolBarAreaLayout::remove(const QList<int> &path)
+    self.uglySide.call(
+        'ritual_ZN18QToolBarAreaLayout6removeERK5QListIiE',
+        self._valueOf(path),
+    )
+
   @overload(QLayoutItem)
   @overload(NoneType)
   def remove(self, item: Optional[QLayoutItem]) -> None:
@@ -703,6 +965,110 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
     """
     #  void QToolBarAreaLayout::clear()
     self.uglySide.call('ritual_ZN18QToolBarAreaLayout5clearEv')
+
+  @overload(QList[int])
+  def item(self, path: QList[int]) -> Optional[QToolBarAreaLayoutItem]:
+    """
+    Calls Qt's 'QToolBarAreaLayoutItem *QToolBarAreaLayout::item(const
+    QList<int> &path)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtoolbararealayout.html#item
+
+    Parameters
+    ----------
+
+    path : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    Optional[QToolBarAreaLayoutItem]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QToolBarAreaLayoutItem *QToolBarAreaLayout::item(const QList<int>
+    #      &path)
+    address = self.uglySide.call(
+        'ritual_ZN18QToolBarAreaLayout4itemERK5QListIiE',
+        self._valueOf(path),
+    )
+    from . import QToolBarAreaLayoutItem
+    return QToolBarAreaLayoutItem._cuteAt(address)
+
+  @overload(QList[int])
+  def plug(self, path: QList[int]) -> Optional[QLayoutItem]:
+    """
+    Calls Qt's 'QLayoutItem *QToolBarAreaLayout::plug(const QList<int>
+    &path)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtoolbararealayout.html#plug
+
+    Parameters
+    ----------
+
+    path : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    Optional[QLayoutItem]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QLayoutItem *QToolBarAreaLayout::plug(const QList<int> &path)
+    address = self.uglySide.call(
+        'ritual_ZN18QToolBarAreaLayout4plugERK5QListIiE',
+        self._valueOf(path),
+    )
+    from . import QLayoutItem
+    return QLayoutItem._cuteAt(address)
+
+  @overload(QList[int], THIS)
+  @overload(QList[int], NoneType)
+  def unplug(
+      self,
+      path: QList[int],
+      other: Optional[QToolBarAreaLayout],
+  ) -> Optional[QLayoutItem]:
+    """
+    Calls Qt's 'QLayoutItem *QToolBarAreaLayout::unplug(const QList<int>
+    &path, QToolBarAreaLayout *other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtoolbararealayout.html#unplug
+
+    Parameters
+    ----------
+
+    path : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    other : Optional[QToolBarAreaLayout]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QLayoutItem]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QLayoutItem *QToolBarAreaLayout::unplug(const QList<int> &path,
+    #      QToolBarAreaLayout *other)
+    address = self.uglySide.call(
+        'ritual_ZN18QToolBarAreaLayout6unplugERK5QListIiEPS_',
+        self._valueOf(path), self._addressOf(other),
+    )
+    from . import QLayoutItem
+    return QLayoutItem._cuteAt(address)
 
   @overload(QDataStream)
   def saveState(self, stream: QDataStream) -> None:
@@ -741,17 +1107,6 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
         "'qt_mainwindow_layout'.")
 
   @staticmethod
-  def currentGapIndex(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QToolBarAreaLayout::currentGapIndex() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QToolBarAreaLayout.currentGapIndex' has no cute function yet. "
-        "Qt's 'QList<int> QToolBarAreaLayout::currentGapIndex() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
   def findToolBar(*__, **_) -> Never:
     """
     Qt's 'std::optional<QInternal::DockPosition>
@@ -779,62 +1134,6 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
         "taken.")
 
   @staticmethod
-  def gapIndex(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QToolBarAreaLayout::gapIndex(const QPoint &pos) const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QToolBarAreaLayout.gapIndex' has no cute function yet. Qt's "
-        "'QList<int> QToolBarAreaLayout::gapIndex(const QPoint &pos) "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def indexOf(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QToolBarAreaLayout::indexOf(QWidget *toolBar) const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QToolBarAreaLayout.indexOf' has no cute function yet. Qt's "
-        "'QList<int> QToolBarAreaLayout::indexOf(QWidget *toolBar) const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def insertGap(*__, **_) -> Never:
-    """
-    Qt's 'bool QToolBarAreaLayout::insertGap(const QList<int> &path,
-    QLayoutItem *item)': names 'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QToolBarAreaLayout.insertGap' has no cute function yet. Qt's "
-        "'bool QToolBarAreaLayout::insertGap(const QList<int> &path, "
-        "QLayoutItem *item)': names 'QList<int>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def item(*__, **_) -> Never:
-    """
-    Qt's 'QToolBarAreaLayoutItem *QToolBarAreaLayout::item(const QList<int>
-    &path)': names 'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QToolBarAreaLayout.item' has no cute function yet. Qt's "
-        "'QToolBarAreaLayoutItem *QToolBarAreaLayout::item(const QList<int> "
-        "&path)': names 'QList<int>', which has no cute class yet.")
-
-  @staticmethod
-  def itemRect(*__, **_) -> Never:
-    """
-    Qt's 'QRect QToolBarAreaLayout::itemRect(const QList<int> &path) const':
-    names 'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QToolBarAreaLayout.itemRect' has no cute function yet. Qt's "
-        "'QRect QToolBarAreaLayout::itemRect(const QList<int> &path) "
-        "const': names 'QList<int>', which has no cute class yet.")
-
-  @staticmethod
   def moveToolBar(*__, **_) -> Never:
     """
     Qt's 'void QToolBarAreaLayout::moveToolBar(QToolBar *toolbar, int pos)':
@@ -847,17 +1146,6 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
         "pos)': leans on 'QToolBarLayout::staticMetaObject', which Qt's "
         "source does not mark for use from outside Qt and has no code for "
         "that could be taken.")
-
-  @staticmethod
-  def plug(*__, **_) -> Never:
-    """
-    Qt's 'QLayoutItem *QToolBarAreaLayout::plug(const QList<int> &path)':
-    names 'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QToolBarAreaLayout.plug' has no cute function yet. Qt's "
-        "'QLayoutItem *QToolBarAreaLayout::plug(const QList<int> &path)': "
-        "names 'QList<int>', which has no cute class yet.")
 
   @staticmethod
   def restoreState(*__, **_) -> Never:
@@ -876,16 +1164,3 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
         "source does not compile apart from its file: unknown type name "
         "'StateMarkers'; did you mean "
         "'QMainWindowLayoutState::StateMarkers'?.")
-
-  @staticmethod
-  def unplug(*__, **_) -> Never:
-    """
-    Qt's 'QLayoutItem *QToolBarAreaLayout::unplug(const QList<int> &path,
-    QToolBarAreaLayout *other)': names 'QList<int>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QToolBarAreaLayout.unplug' has no cute function yet. Qt's "
-        "'QLayoutItem *QToolBarAreaLayout::unplug(const QList<int> &path, "
-        "QToolBarAreaLayout *other)': names 'QList<int>', which has no cute "
-        "class yet.")

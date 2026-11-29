@@ -23,11 +23,11 @@ class QSequentialAnimationGroupPrivate(metaclass=UnsupportedMeta):
   class raised RuntimeError: The compiler refuses the ritual file of
   'QSequentialAnimationGroupPrivate' as it would be written, for what no code
   taken from Qt's source is to blame: line 13: base class has incomplete
-  type; line 50: only virtual member functions can be marked 'override'; line
-  57: cannot initialize object parameter of type
+  type; line 51: only virtual member functions can be marked 'override'; line
+  58: cannot initialize object parameter of type
   'QSequentialAnimationGroupPrivate' with an expression of type
-  'CuteQSequentialAnimationGroupPrivate'; line 64: only virtual member
-  functions can be marked 'override'; line 71: cannot initialize object
+  'CuteQSequentialAnimationGroupPrivate'; line 65: only virtual member
+  functions can be marked 'override'; line 72: cannot initialize object
   parameter of type 'QSequentialAnimationGroupPrivate' with an expression of
   type 'CuteQSeq
   """

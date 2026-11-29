@@ -24,3 +24,79 @@ void ritual_ZN30QPropertyBindingSourceLocationD1Ev(
     QPropertyBindingSourceLocation *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPropertyBindingSourceLocation::QPropertyBindingSourceLocation(const
+//      QPropertyBindingSourceLocation &other)
+extern "C" Q_DECL_EXPORT
+QPropertyBindingSourceLocation *ritual_ZN30QPropertyBindingSourceLocationC1ERKS_(
+    const QPropertyBindingSourceLocation *other) {
+  return new QPropertyBindingSourceLocation(*other);
+}
+
+//  reads the data member const char *
+//      QPropertyBindingSourceLocation::fileName
+extern "C" Q_DECL_EXPORT
+const char *ritual_get_30QPropertyBindingSourceLocation8fileName(
+    QPropertyBindingSourceLocation *self) {
+  return self->fileName;
+}
+
+//  writes the data member const char *
+//      QPropertyBindingSourceLocation::fileName
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QPropertyBindingSourceLocation8fileName(
+    QPropertyBindingSourceLocation *self,
+    const char *value) {
+  self->fileName = value;
+}
+
+//  reads the data member const char *
+//      QPropertyBindingSourceLocation::functionName
+extern "C" Q_DECL_EXPORT
+const char *ritual_get_30QPropertyBindingSourceLocation12functionName(
+    QPropertyBindingSourceLocation *self) {
+  return self->functionName;
+}
+
+//  writes the data member const char *
+//      QPropertyBindingSourceLocation::functionName
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QPropertyBindingSourceLocation12functionName(
+    QPropertyBindingSourceLocation *self,
+    const char *value) {
+  self->functionName = value;
+}
+
+//  reads the data member quint32 QPropertyBindingSourceLocation::line
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_30QPropertyBindingSourceLocation4line(
+    QPropertyBindingSourceLocation *self) {
+  return self->line;
+}
+
+//  writes the data member quint32 QPropertyBindingSourceLocation::line
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QPropertyBindingSourceLocation4line(
+    QPropertyBindingSourceLocation *self,
+    quint32 value) {
+  self->line = value;
+}
+
+//  reads the data member quint32 QPropertyBindingSourceLocation::column
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_30QPropertyBindingSourceLocation6column(
+    QPropertyBindingSourceLocation *self) {
+  return self->column;
+}
+
+//  writes the data member quint32 QPropertyBindingSourceLocation::column
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QPropertyBindingSourceLocation6column(
+    QPropertyBindingSourceLocation *self,
+    quint32 value) {
+  self->column = value;
+}

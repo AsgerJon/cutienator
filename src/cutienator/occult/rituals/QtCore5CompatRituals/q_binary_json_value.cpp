@@ -122,3 +122,52 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QBinaryJsonValue__QBinaryJsonValue(QBinaryJsonValue *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString QBinaryJsonValue::stringData
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16QBinaryJsonValue10stringData(QBinaryJsonValue *self) {
+  return new QString(self->stringData);
+}
+
+//  writes the data member QString QBinaryJsonValue::stringData
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QBinaryJsonValue10stringData(
+    QBinaryJsonValue *self,
+    const QString *value) {
+  self->stringData = *value;
+}
+
+//  reads the data member QBinaryJsonPrivate::MutableData *
+//      QBinaryJsonValue::d
+extern "C" Q_DECL_EXPORT
+QBinaryJsonPrivate::MutableData *ritual_get_16QBinaryJsonValue1d(
+    QBinaryJsonValue *self) {
+  return self->d;
+}
+
+//  writes the data member QBinaryJsonPrivate::MutableData *
+//      QBinaryJsonValue::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QBinaryJsonValue1d(
+    QBinaryJsonValue *self,
+    QBinaryJsonPrivate::MutableData *value) {
+  self->d = value;
+}
+
+//  reads the data member QJsonValue::Type QBinaryJsonValue::t
+extern "C" Q_DECL_EXPORT
+QJsonValue::Type ritual_get_16QBinaryJsonValue1t(QBinaryJsonValue *self) {
+  return self->t;
+}
+
+//  writes the data member QJsonValue::Type QBinaryJsonValue::t
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QBinaryJsonValue1t(
+    QBinaryJsonValue *self,
+    QJsonValue::Type value) {
+  self->t = value;
+}

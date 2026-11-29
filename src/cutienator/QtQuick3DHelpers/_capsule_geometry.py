@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -54,7 +56,12 @@ class CapsuleGeometry(CuteMixin, metaclass=MetaCute):
   'enableUVChanged', 'longitudesChanged', 'latitudesChanged', 'ringsChanged',
   'heightChanged', 'diameterChanged', 'uvProfileChanged',
   'asynchronousChanged', 'statusChanged', 'scheduleGeometryUpdate'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  CapsuleGeometry that Python can read are attributes, 12 in all:
+  'm_enableNormals', 'm_enableUV', 'm_longitudes', 'm_latitudes', 'm_rings',
+  'm_height', 'm_diameter', 'm_uvProfile', 'm_asynchronous', 'm_status',
+  'm_geometryUpdateRequested', 'm_pendingAsyncUpdate'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -194,12 +201,137 @@ class CapsuleGeometry(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's CapsuleGeometry, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_enableNormals = Field()
+  m_enableUV = Field()
+  m_longitudes = Field()
+  m_latitudes = Field()
+  m_rings = Field()
+  m_height = Field()
+  m_diameter = Field()
+  m_uvProfile = Field()
+  m_asynchronous = Field()
+  m_status = Field()
+  m_geometryUpdateRequested = Field()
+  m_pendingAsyncUpdate = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_enableNormals.GET
+  def _getM_enableNormals(self) -> bool:
+    """
+    Reads Qt's data member 'bool CapsuleGeometry::m_enableNormals'.
+    """
+    #  reads the data member bool CapsuleGeometry::m_enableNormals
+    return self.uglySide.call(
+        'ritual_get_15CapsuleGeometry15m_enableNormals',
+    )
+
+  @m_enableUV.GET
+  def _getM_enableUV(self) -> bool:
+    """
+    Reads Qt's data member 'bool CapsuleGeometry::m_enableUV'.
+    """
+    #  reads the data member bool CapsuleGeometry::m_enableUV
+    return self.uglySide.call('ritual_get_15CapsuleGeometry10m_enableUV')
+
+  @m_longitudes.GET
+  def _getM_longitudes(self) -> int:
+    """
+    Reads Qt's data member 'int CapsuleGeometry::m_longitudes'.
+    """
+    #  reads the data member int CapsuleGeometry::m_longitudes
+    return self.uglySide.call('ritual_get_15CapsuleGeometry12m_longitudes')
+
+  @m_latitudes.GET
+  def _getM_latitudes(self) -> int:
+    """
+    Reads Qt's data member 'int CapsuleGeometry::m_latitudes'.
+    """
+    #  reads the data member int CapsuleGeometry::m_latitudes
+    return self.uglySide.call('ritual_get_15CapsuleGeometry11m_latitudes')
+
+  @m_rings.GET
+  def _getM_rings(self) -> int:
+    """
+    Reads Qt's data member 'int CapsuleGeometry::m_rings'.
+    """
+    #  reads the data member int CapsuleGeometry::m_rings
+    return self.uglySide.call('ritual_get_15CapsuleGeometry7m_rings')
+
+  @m_height.GET
+  def _getM_height(self) -> float:
+    """
+    Reads Qt's data member 'float CapsuleGeometry::m_height'.
+    """
+    #  reads the data member float CapsuleGeometry::m_height
+    return self.uglySide.call('ritual_get_15CapsuleGeometry8m_height')
+
+  @m_diameter.GET
+  def _getM_diameter(self) -> float:
+    """
+    Reads Qt's data member 'float CapsuleGeometry::m_diameter'.
+    """
+    #  reads the data member float CapsuleGeometry::m_diameter
+    return self.uglySide.call('ritual_get_15CapsuleGeometry10m_diameter')
+
+  @m_uvProfile.GET
+  def _getM_uvProfile(self) -> UVProfile:
+    """
+    Reads Qt's data member 'CapsuleGeometry::UVProfile
+    CapsuleGeometry::m_uvProfile'.
+    """
+    #  reads the data member UVProfile CapsuleGeometry::m_uvProfile
+    return CapsuleGeometry.UVProfile(self.uglySide.call(
+        'ritual_get_15CapsuleGeometry11m_uvProfile',
+    ))
+
+  @m_asynchronous.GET
+  def _getM_asynchronous(self) -> bool:
+    """
+    Reads Qt's data member 'bool CapsuleGeometry::m_asynchronous'.
+    """
+    #  reads the data member bool CapsuleGeometry::m_asynchronous
+    return self.uglySide.call('ritual_get_15CapsuleGeometry14m_asynchronous')
+
+  @m_status.GET
+  def _getM_status(self) -> Status:
+    """
+    Reads Qt's data member 'CapsuleGeometry::Status
+    CapsuleGeometry::m_status'.
+    """
+    #  reads the data member Status CapsuleGeometry::m_status
+    return CapsuleGeometry.Status(self.uglySide.call(
+        'ritual_get_15CapsuleGeometry8m_status',
+    ))
+
+  @m_geometryUpdateRequested.GET
+  def _getM_geometryUpdateRequested(self) -> bool:
+    """
+    Reads Qt's data member 'bool CapsuleGeometry::m_geometryUpdateRequested'.
+    """
+    #  reads the data member bool CapsuleGeometry::m_geometryUpdateRequested
+    return self.uglySide.call(
+        'ritual_get_15CapsuleGeometry25m_geometryUpdateRequested',
+    )
+
+  @m_pendingAsyncUpdate.GET
+  def _getM_pendingAsyncUpdate(self) -> bool:
+    """
+    Reads Qt's data member 'bool CapsuleGeometry::m_pendingAsyncUpdate'.
+    """
+    #  reads the data member bool CapsuleGeometry::m_pendingAsyncUpdate
+    return self.uglySide.call(
+        'ritual_get_15CapsuleGeometry20m_pendingAsyncUpdate',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -330,6 +462,149 @@ class CapsuleGeometry(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_enableNormals.SET
+  def _setM_enableNormals(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool CapsuleGeometry::m_enableNormals'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enableNormals', value, bool)
+    #  writes the data member bool CapsuleGeometry::m_enableNormals
+    self.uglySide.call(
+        'ritual_set_15CapsuleGeometry15m_enableNormals', value,
+    )
+
+  @m_enableUV.SET
+  def _setM_enableUV(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool CapsuleGeometry::m_enableUV'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enableUV', value, bool)
+    #  writes the data member bool CapsuleGeometry::m_enableUV
+    self.uglySide.call('ritual_set_15CapsuleGeometry10m_enableUV', value)
+
+  @m_longitudes.SET
+  def _setM_longitudes(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int CapsuleGeometry::m_longitudes'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_longitudes', value, int)
+    #  writes the data member int CapsuleGeometry::m_longitudes
+    self.uglySide.call('ritual_set_15CapsuleGeometry12m_longitudes', value)
+
+  @m_latitudes.SET
+  def _setM_latitudes(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int CapsuleGeometry::m_latitudes'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_latitudes', value, int)
+    #  writes the data member int CapsuleGeometry::m_latitudes
+    self.uglySide.call('ritual_set_15CapsuleGeometry11m_latitudes', value)
+
+  @m_rings.SET
+  def _setM_rings(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int CapsuleGeometry::m_rings'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_rings', value, int)
+    #  writes the data member int CapsuleGeometry::m_rings
+    self.uglySide.call('ritual_set_15CapsuleGeometry7m_rings', value)
+
+  @m_height.SET
+  def _setM_height(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float CapsuleGeometry::m_height'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_height', value, int, float)
+    #  writes the data member float CapsuleGeometry::m_height
+    self.uglySide.call('ritual_set_15CapsuleGeometry8m_height', value)
+
+  @m_diameter.SET
+  def _setM_diameter(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float CapsuleGeometry::m_diameter'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_diameter', value, int, float)
+    #  writes the data member float CapsuleGeometry::m_diameter
+    self.uglySide.call('ritual_set_15CapsuleGeometry10m_diameter', value)
+
+  @m_uvProfile.SET
+  def _setM_uvProfile(self, value: UVProfile) -> None:
+    """
+    Writes Qt's data member 'CapsuleGeometry::UVProfile
+    CapsuleGeometry::m_uvProfile'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, CapsuleGeometry.UVProfile):
+      raise TypeException('m_uvProfile', value, CapsuleGeometry.UVProfile)
+    #  writes the data member UVProfile CapsuleGeometry::m_uvProfile
+    self.uglySide.call(
+        'ritual_set_15CapsuleGeometry11m_uvProfile', value.value,
+    )
+
+  @m_asynchronous.SET
+  def _setM_asynchronous(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool CapsuleGeometry::m_asynchronous'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_asynchronous', value, bool)
+    #  writes the data member bool CapsuleGeometry::m_asynchronous
+    self.uglySide.call('ritual_set_15CapsuleGeometry14m_asynchronous', value)
+
+  @m_status.SET
+  def _setM_status(self, value: Status) -> None:
+    """
+    Writes Qt's data member 'CapsuleGeometry::Status
+    CapsuleGeometry::m_status'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, CapsuleGeometry.Status):
+      raise TypeException('m_status', value, CapsuleGeometry.Status)
+    #  writes the data member Status CapsuleGeometry::m_status
+    self.uglySide.call('ritual_set_15CapsuleGeometry8m_status', value.value)
+
+  @m_geometryUpdateRequested.SET
+  def _setM_geometryUpdateRequested(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    CapsuleGeometry::m_geometryUpdateRequested'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_geometryUpdateRequested', value, bool)
+    #  writes the data member bool CapsuleGeometry::m_geometryUpdateRequested
+    self.uglySide.call(
+        'ritual_set_15CapsuleGeometry25m_geometryUpdateRequested', value,
+    )
+
+  @m_pendingAsyncUpdate.SET
+  def _setM_pendingAsyncUpdate(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool CapsuleGeometry::m_pendingAsyncUpdate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pendingAsyncUpdate', value, bool)
+    #  writes the data member bool CapsuleGeometry::m_pendingAsyncUpdate
+    self.uglySide.call(
+        'ritual_set_15CapsuleGeometry20m_pendingAsyncUpdate', value,
+    )
 
   @overload(bool)
   def setEnableNormals(self, enable: bool) -> None:

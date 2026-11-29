@@ -13,3 +13,36 @@ void ritual_ZN9Qt3DInput20QAnalogAxisInputDataD1Ev(
     Qt3DInput::QAnalogAxisInputData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DInput::QAnalogAxisInputData::QAnalogAxisInputData()
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QAnalogAxisInputData *ritual_ZN9Qt3DInput20QAnalogAxisInputDataC1Ev() {
+  return new Qt3DInput::QAnalogAxisInputData();
+}
+
+//  Qt3DInput::QAnalogAxisInputData::QAnalogAxisInputData(const
+//      Qt3DInput::QAnalogAxisInputData &other)
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QAnalogAxisInputData *ritual_ZN9Qt3DInput20QAnalogAxisInputDataC1ERKS0_(
+    const Qt3DInput::QAnalogAxisInputData *other) {
+  return new Qt3DInput::QAnalogAxisInputData(*other);
+}
+
+//  reads the data member int Qt3DInput::QAnalogAxisInputData::axis
+extern "C" Q_DECL_EXPORT
+int ritual_get_9Qt3DInput20QAnalogAxisInputData4axis(
+    Qt3DInput::QAnalogAxisInputData *self) {
+  return self->axis;
+}
+
+//  writes the data member int Qt3DInput::QAnalogAxisInputData::axis
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput20QAnalogAxisInputData4axis(
+    Qt3DInput::QAnalogAxisInputData *self,
+    int value) {
+  self->axis = value;
+}

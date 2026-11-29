@@ -172,3 +172,41 @@ void ritual_drop_QAudioDevicePrivate__QAudioDeviceExpected_bool(
     QAudioDeviceExpected<bool> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const QByteArray QAudioDevicePrivate::id
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_19QAudioDevicePrivate2id(QAudioDevicePrivate *self) {
+  return new QByteArray(self->id);
+}
+
+//  reads the data member const QAudioDevice::Mode QAudioDevicePrivate::mode
+extern "C" Q_DECL_EXPORT
+QAudioDevice::Mode ritual_get_19QAudioDevicePrivate4mode(
+    QAudioDevicePrivate *self) {
+  return self->mode;
+}
+
+//  reads the data member const QString QAudioDevicePrivate::description
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QAudioDevicePrivate11description(
+    QAudioDevicePrivate *self) {
+  return new QString(self->description);
+}
+
+//  reads the data member bool QAudioDevicePrivate::isDefault
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QAudioDevicePrivate9isDefault(QAudioDevicePrivate *self) {
+  return self->isDefault;
+}
+
+//  writes the data member bool QAudioDevicePrivate::isDefault
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QAudioDevicePrivate9isDefault(
+    QAudioDevicePrivate *self,
+    bool value) {
+  self->isDefault = value;
+}

@@ -27,6 +27,18 @@
     ],
     "ritual_own_ZN28QGles2ShaderResourceBindings15updateResourcesE6QFlagsIN26QRhiShaderResourceBindings10UpdateFlagEE": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_28QGles2ShaderResourceBindings16hasDynamicOffset": [
+      "bool", "address"
+    ],
+    "ritual_set_28QGles2ShaderResourceBindings16hasDynamicOffset": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QGles2ShaderResourceBindings10generation": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QGles2ShaderResourceBindings10generation": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

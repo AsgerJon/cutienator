@@ -44,6 +44,16 @@
     ],
     "ritual_own_ZN24QMacPanGestureRecognizer10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_24QMacPanGestureRecognizer9_startPos": ["address", "address"],
+    "ritual_set_24QMacPanGestureRecognizer9_startPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QMacPanGestureRecognizer12_panCanceled": [
+      "bool", "address"
+    ],
+    "ritual_set_24QMacPanGestureRecognizer12_panCanceled": [
+      "nothing", "address", "bool"
     ]
   }
 }

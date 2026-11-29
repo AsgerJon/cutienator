@@ -6,6 +6,8 @@
     "ritual_ZN15QDBusLockerBase18reportThreadActionEiiP22QDBusConnectionPrivate": [
       "nothing", "int", "int", "address"
     ],
-    "ritual_ZN15QDBusLockerBaseD1Ev": ["nothing", "address"]
+    "ritual_ZN15QDBusLockerBaseD1Ev": ["nothing", "address"],
+    "ritual_ZN15QDBusLockerBaseC1Ev": ["address"],
+    "ritual_ZN15QDBusLockerBaseC1ERKS_": ["address", "address"]
   }
 }

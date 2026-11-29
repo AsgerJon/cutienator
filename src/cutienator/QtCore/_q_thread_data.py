@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,7 +47,10 @@ class QThreadData(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QThreadData that has a ritual and that Python can
   call so far, 5 names in all: 'get2', 'ref', 'hasEventDispatcher',
   'canWaitLocked', 'clearEvents'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QThreadData that Python can read are
+  attributes, 7 in all: '_ref', 'loopLevel', 'scopeLevel', 'quitNow',
+  'canWait', 'isAdopted', 'requiresCoreApplication'; see the section
+  'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -125,12 +130,86 @@ class QThreadData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QThreadData, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  _ref = Field()
+  loopLevel = Field()
+  scopeLevel = Field()
+  quitNow = Field()
+  canWait = Field()
+  isAdopted = Field()
+  requiresCoreApplication = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_ref.GET
+  def _getRef(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QThreadData::_ref' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QThreadData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QAtomicInt QThreadData::_ref
+    address = self.uglySide.call('ritual_get_11QThreadData4_ref')
+    from . import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @loopLevel.GET
+  def _getLoopLevel(self) -> int:
+    """
+    Reads Qt's data member 'int QThreadData::loopLevel'.
+    """
+    #  reads the data member int QThreadData::loopLevel
+    return self.uglySide.call('ritual_get_11QThreadData9loopLevel')
+
+  @scopeLevel.GET
+  def _getScopeLevel(self) -> int:
+    """
+    Reads Qt's data member 'int QThreadData::scopeLevel'.
+    """
+    #  reads the data member int QThreadData::scopeLevel
+    return self.uglySide.call('ritual_get_11QThreadData10scopeLevel')
+
+  @quitNow.GET
+  def _getQuitNow(self) -> bool:
+    """
+    Reads Qt's data member 'bool QThreadData::quitNow'.
+    """
+    #  reads the data member bool QThreadData::quitNow
+    return self.uglySide.call('ritual_get_11QThreadData7quitNow')
+
+  @canWait.GET
+  def _getCanWait(self) -> bool:
+    """
+    Reads Qt's data member 'bool QThreadData::canWait'.
+    """
+    #  reads the data member bool QThreadData::canWait
+    return self.uglySide.call('ritual_get_11QThreadData7canWait')
+
+  @isAdopted.GET
+  def _getIsAdopted(self) -> bool:
+    """
+    Reads Qt's data member 'bool QThreadData::isAdopted'.
+    """
+    #  reads the data member bool QThreadData::isAdopted
+    return self.uglySide.call('ritual_get_11QThreadData9isAdopted')
+
+  @requiresCoreApplication.GET
+  def _getRequiresCoreApplication(self) -> bool:
+    """
+    Reads Qt's data member 'bool QThreadData::requiresCoreApplication'.
+    """
+    #  reads the data member bool QThreadData::requiresCoreApplication
+    return self.uglySide.call(
+        'ritual_get_11QThreadData23requiresCoreApplication',
+    )
 
   def hasEventDispatcher(self) -> bool:
     """
@@ -147,6 +226,86 @@ class QThreadData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_ref.SET
+  def _setRef(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QThreadData::_ref'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('_ref', value, QAtomicInt)
+    #  writes the data member QAtomicInt QThreadData::_ref
+    self.uglySide.call('ritual_set_11QThreadData4_ref', self._valueOf(value))
+
+  @loopLevel.SET
+  def _setLoopLevel(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QThreadData::loopLevel'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('loopLevel', value, int)
+    #  writes the data member int QThreadData::loopLevel
+    self.uglySide.call('ritual_set_11QThreadData9loopLevel', value)
+
+  @scopeLevel.SET
+  def _setScopeLevel(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QThreadData::scopeLevel'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('scopeLevel', value, int)
+    #  writes the data member int QThreadData::scopeLevel
+    self.uglySide.call('ritual_set_11QThreadData10scopeLevel', value)
+
+  @quitNow.SET
+  def _setQuitNow(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QThreadData::quitNow'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('quitNow', value, bool)
+    #  writes the data member bool QThreadData::quitNow
+    self.uglySide.call('ritual_set_11QThreadData7quitNow', value)
+
+  @canWait.SET
+  def _setCanWait(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QThreadData::canWait'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('canWait', value, bool)
+    #  writes the data member bool QThreadData::canWait
+    self.uglySide.call('ritual_set_11QThreadData7canWait', value)
+
+  @isAdopted.SET
+  def _setIsAdopted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QThreadData::isAdopted'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isAdopted', value, bool)
+    #  writes the data member bool QThreadData::isAdopted
+    self.uglySide.call('ritual_set_11QThreadData9isAdopted', value)
+
+  @requiresCoreApplication.SET
+  def _setRequiresCoreApplication(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QThreadData::requiresCoreApplication'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('requiresCoreApplication', value, bool)
+    #  writes the data member bool QThreadData::requiresCoreApplication
+    self.uglySide.call(
+        'ritual_set_11QThreadData23requiresCoreApplication', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

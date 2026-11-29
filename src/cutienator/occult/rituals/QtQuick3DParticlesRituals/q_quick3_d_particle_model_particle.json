@@ -74,6 +74,18 @@
     ],
     "ritual_own_ZN29QQuick3DParticleModelParticle12setDepthBiasEf": [
       "nothing", "address", "float"
+    ],
+    "ritual_get_29QQuick3DParticleModelParticle15m_instanceTable": [
+      "address", "address"
+    ],
+    "ritual_set_29QQuick3DParticleModelParticle15m_instanceTable": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QQuick3DParticleModelParticle14m_initialScale": [
+      "address", "address"
+    ],
+    "ritual_set_29QQuick3DParticleModelParticle14m_initialScale": [
+      "nothing", "address", "address"
     ]
   }
 }

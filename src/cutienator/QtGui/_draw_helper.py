@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class DrawHelper(CuteMixin, metaclass=MetaCute):
@@ -29,14 +33,24 @@ class DrawHelper(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's DrawHelper yet. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  No function of Qt's DrawHelper yet. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'DrawHelper::~DrawHelper()': the destructor: Python removes its C++
     DrawHelper by it, and has no other use for it.
+  - Qt's 'reads the data member ProcessSpans DrawHelper::blendColor': gives a
+    type Python has no way to take yet.
+  - Qt's 'reads the data member BitmapBlitFunc DrawHelper::bitmapBlit': gives
+    a type Python has no way to take yet.
+  - Qt's 'reads the data member AlphamapBlitFunc DrawHelper::alphamapBlit':
+    gives a type Python has no way to take yet.
+  - Qt's 'reads the data member AlphaRGBBlitFunc DrawHelper::alphaRGBBlit':
+    gives a type Python has no way to take yet.
+  - Qt's 'reads the data member RectFillFunc DrawHelper::fillRect': gives a
+    type Python has no way to take yet.
 
   What to expect
   --------------
@@ -91,9 +105,53 @@ class DrawHelper(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> DrawHelper:
+    """
+    Gives a new DrawHelper made by Qt's copy constructor: a C++ DrawHelper of
+    its own, which Python owns, holding what this one holds.
+    """
+    return DrawHelper(self)
+
+  def __deepcopy__(self, memo: dict) -> DrawHelper:
+    """As '__copy__': C++ copies a DrawHelper whole."""
+    return DrawHelper(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'DrawHelper::DrawHelper()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/drawhelper.html#DrawHelper
+    """
+    #  DrawHelper::DrawHelper()
+    self._noteCreation(DrawHelper, lambda: Rituals.call(
+        'ritual_ZN10DrawHelperC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: DrawHelper) -> None:
+    """
+    Notes what was given, for Qt's 'DrawHelper::DrawHelper(const DrawHelper
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/drawhelper.html#DrawHelper
+
+    Parameters
+    ----------
+
+    other : DrawHelper
+      Passed on as a value: Qt reads the C++ DrawHelper, which stays Python's
+      own.
+    """
+    #  DrawHelper::DrawHelper(const DrawHelper &other)
+    self._noteCreation(DrawHelper, lambda: Rituals.call(
+        'ritual_ZN10DrawHelperC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

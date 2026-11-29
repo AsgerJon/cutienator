@@ -10,19 +10,15 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from . import QDataStream
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
-
-  from . import QDataStream
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QDataStream = WAIT['QDataStream']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -38,7 +34,9 @@ class StreamStateSaver(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QtPrivate::StreamStateSaver yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QtPrivate::StreamStateSaver that Python can read are attributes, 2 in all:
+  'stream', 'oldStatus'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,6 +79,13 @@ class StreamStateSaver(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtPrivate::StreamStateSaver, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  stream = Field()
+  oldStatus = Field()
 
   #  Virtual Variables
 
@@ -88,9 +93,65 @@ class StreamStateSaver(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @stream.GET
+  def _getStream(self) -> Optional[QDataStream]:
+    """
+    Reads Qt's data member 'QDataStream *
+    QtPrivate::StreamStateSaver::stream'.
+    """
+    #  reads the data member QDataStream *
+    #      QtPrivate::StreamStateSaver::stream
+    address = self.uglySide.call(
+        'ritual_get_9QtPrivate16StreamStateSaver6stream',
+    )
+    return QDataStream._cuteAt(address)
+
+  @oldStatus.GET
+  def _getOldStatus(self) -> QDataStream.Status:
+    """
+    Reads Qt's data member 'QDataStream::Status
+    QtPrivate::StreamStateSaver::oldStatus'.
+    """
+    #  reads the data member QDataStream::Status
+    #      QtPrivate::StreamStateSaver::oldStatus
+    return QDataStream.Status(self.uglySide.call(
+        'ritual_get_9QtPrivate16StreamStateSaver9oldStatus',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @stream.SET
+  def _setStream(self, value: QDataStream) -> None:
+    """
+    Writes Qt's data member 'QDataStream *
+    QtPrivate::StreamStateSaver::stream'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QDataStream, NoneType)):
+      raise TypeException('stream', value, QDataStream, NoneType)
+    #  writes the data member QDataStream *
+    #      QtPrivate::StreamStateSaver::stream
+    self.uglySide.call(
+        'ritual_set_9QtPrivate16StreamStateSaver6stream',
+        self._addressOf(value),
+    )
+
+  @oldStatus.SET
+  def _setOldStatus(self, value: QDataStream.Status) -> None:
+    """
+    Writes Qt's data member 'QDataStream::Status
+    QtPrivate::StreamStateSaver::oldStatus'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QDataStream.Status):
+      raise TypeException('oldStatus', value, QDataStream.Status)
+    #  writes the data member QDataStream::Status
+    #      QtPrivate::StreamStateSaver::oldStatus
+    self.uglySide.call(
+        'ritual_set_9QtPrivate16StreamStateSaver9oldStatus', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

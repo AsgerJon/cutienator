@@ -15,8 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -48,6 +51,9 @@ class QQuickLabsPlatformMenuBar(CuteMixin, metaclass=MetaCute):
   'addMenu', 'removeMenu', 'clear', 'menusChanged', 'windowChanged',
   'classBegin', 'componentComplete', 'findWindow'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QQuickLabsPlatformMenuBar that Python can read are
+  attributes, 5 in all: 'm_complete', 'm_window', 'm_data', 'm_menus',
+  'm_handle'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -128,12 +134,90 @@ class QQuickLabsPlatformMenuBar(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickLabsPlatformMenuBar, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_complete = Field()
+  m_window = Field()
+  m_data = Field()
+  m_menus = Field()
+  m_handle = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_complete.GET
+  def _getM_complete(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickLabsPlatformMenuBar::m_complete'.
+    """
+    #  reads the data member bool QQuickLabsPlatformMenuBar::m_complete
+    return self.uglySide.call(
+        'ritual_get_25QQuickLabsPlatformMenuBar10m_complete',
+    )
+
+  @m_window.GET
+  def _getM_window(self) -> Optional[QWindow]:
+    """
+    Reads Qt's data member 'QWindow * QQuickLabsPlatformMenuBar::m_window'.
+    """
+    #  reads the data member QWindow * QQuickLabsPlatformMenuBar::m_window
+    address = self.uglySide.call(
+        'ritual_get_25QQuickLabsPlatformMenuBar8m_window',
+    )
+    from ..QtGui import QWindow
+    return QWindow._cuteAt(address)
+
+  @m_data.GET
+  def _getM_data(self) -> QList[QObject]:
+    """
+    Reads Qt's data member 'QList<QObject *>
+    QQuickLabsPlatformMenuBar::m_data' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickLabsPlatformMenuBar. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QObject *>
+    #      QQuickLabsPlatformMenuBar::m_data
+    address = self.uglySide.call(
+        'ritual_get_25QQuickLabsPlatformMenuBar6m_data',
+    )
+    from ..QtCore import QObject
+    return QList[QObject]._cuteInside(address, self)
+
+  @m_menus.GET
+  def _getM_menus(self) -> QList[QQuickLabsPlatformMenu]:
+    """
+    Reads Qt's data member 'QList<QQuickLabsPlatformMenu *>
+    QQuickLabsPlatformMenuBar::m_menus' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickLabsPlatformMenuBar. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickLabsPlatformMenu *>
+    #      QQuickLabsPlatformMenuBar::m_menus
+    address = self.uglySide.call(
+        'ritual_get_25QQuickLabsPlatformMenuBar7m_menus',
+    )
+    from . import QQuickLabsPlatformMenu
+    return QList[QQuickLabsPlatformMenu]._cuteInside(address, self)
+
+  @m_handle.GET
+  def _getM_handle(self) -> Optional[QPlatformMenuBar]:
+    """
+    Reads Qt's data member 'QPlatformMenuBar *
+    QQuickLabsPlatformMenuBar::m_handle'.
+    """
+    #  reads the data member QPlatformMenuBar *
+    #      QQuickLabsPlatformMenuBar::m_handle
+    address = self.uglySide.call(
+        'ritual_get_25QQuickLabsPlatformMenuBar8m_handle',
+    )
+    from ..QtGui import QPlatformMenuBar
+    return QPlatformMenuBar._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -223,6 +307,89 @@ class QQuickLabsPlatformMenuBar(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_complete.SET
+  def _setM_complete(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickLabsPlatformMenuBar::m_complete'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_complete', value, bool)
+    #  writes the data member bool QQuickLabsPlatformMenuBar::m_complete
+    self.uglySide.call(
+        'ritual_set_25QQuickLabsPlatformMenuBar10m_complete', value,
+    )
+
+  @m_window.SET
+  def _setM_window(self, value: QWindow) -> None:
+    """
+    Writes Qt's data member 'QWindow * QQuickLabsPlatformMenuBar::m_window'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QWindow
+    if not isinstance(value, (QWindow, NoneType)):
+      raise TypeException('m_window', value, QWindow, NoneType)
+    #  writes the data member QWindow * QQuickLabsPlatformMenuBar::m_window
+    self.uglySide.call(
+        'ritual_set_25QQuickLabsPlatformMenuBar8m_window',
+        self._addressOf(value),
+    )
+
+  @m_data.SET
+  def _setM_data(self, value: QList[QObject]) -> None:
+    """
+    Writes Qt's data member 'QList<QObject *>
+    QQuickLabsPlatformMenuBar::m_data'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if isinstance(value, (list, tuple)):
+      value = QList[QObject](value)
+    if not isinstance(value, QList[QObject]):
+      raise TypeException('m_data', value, QList[QObject])
+    #  writes the data member QList<QObject *>
+    #      QQuickLabsPlatformMenuBar::m_data
+    self.uglySide.call(
+        'ritual_set_25QQuickLabsPlatformMenuBar6m_data',
+        self._valueOf(value),
+    )
+
+  @m_menus.SET
+  def _setM_menus(self, value: QList[QQuickLabsPlatformMenu]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickLabsPlatformMenu *>
+    QQuickLabsPlatformMenuBar::m_menus'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickLabsPlatformMenu
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickLabsPlatformMenu](value)
+    if not isinstance(value, QList[QQuickLabsPlatformMenu]):
+      raise TypeException('m_menus', value, QList[QQuickLabsPlatformMenu])
+    #  writes the data member QList<QQuickLabsPlatformMenu *>
+    #      QQuickLabsPlatformMenuBar::m_menus
+    self.uglySide.call(
+        'ritual_set_25QQuickLabsPlatformMenuBar7m_menus',
+        self._valueOf(value),
+    )
+
+  @m_handle.SET
+  def _setM_handle(self, value: QPlatformMenuBar) -> None:
+    """
+    Writes Qt's data member 'QPlatformMenuBar *
+    QQuickLabsPlatformMenuBar::m_handle'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtGui import QPlatformMenuBar
+    if not isinstance(value, (QPlatformMenuBar, NoneType)):
+      raise TypeException('m_handle', value, QPlatformMenuBar, NoneType)
+    #  writes the data member QPlatformMenuBar *
+    #      QQuickLabsPlatformMenuBar::m_handle
+    self.uglySide.call(
+        'ritual_set_25QQuickLabsPlatformMenuBar8m_handle',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

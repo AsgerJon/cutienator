@@ -15,9 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute
+from ..QtMultimedia import QAudioFormat
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -34,13 +36,22 @@ class QAmbisonicDecoder(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QAmbisonicDecoder that has a ritual and that Python
   can call so far, 4 names in all: 'hasValidConfig', 'nInputChannels',
   'nOutputChannels', 'outputSamples'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's QAmbisonicDecoder that Python can read are attributes, 4 in all:
+  'channelConfig', 'order', 'inputChannels', 'outputChannels'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QAmbisonicDecoder::~QAmbisonicDecoder()': the destructor: Python
     never removes a C++ QAmbisonicDecoder.
+  - Qt's 'reads the data member const QAmbisonicDecoderData *
+    QAmbisonicDecoder::decoderData': gives 'QAmbisonicDecoderData', which has
+    no cute class yet.
+  - Qt's 'reads the data member const float *
+    QAmbisonicDecoder::reverbFactors': gives 'float', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -97,12 +108,64 @@ class QAmbisonicDecoder(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAmbisonicDecoder, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  channelConfig = Field()
+  order = Field()
+  inputChannels = Field()
+  outputChannels = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @channelConfig.GET
+  def _getChannelConfig(self) -> QAudioFormat.ChannelConfig:
+    """
+    Reads Qt's data member 'QAudioFormat::ChannelConfig
+    QAmbisonicDecoder::channelConfig'.
+    """
+    #  reads the data member const QAudioFormat::ChannelConfig
+    #      QAmbisonicDecoder::channelConfig
+    return QAudioFormat.ChannelConfig(self.uglySide.call(
+        'ritual_get_17QAmbisonicDecoder13channelConfig',
+    ))
+
+  @order.GET
+  def _getOrder(self) -> AmbisonicOrder:
+    """
+    Reads Qt's data member 'QAmbisonicDecoder::AmbisonicOrder
+    QAmbisonicDecoder::order'.
+    """
+    #  reads the data member const AmbisonicOrder QAmbisonicDecoder::order
+    return QAmbisonicDecoder.AmbisonicOrder(self.uglySide.call(
+        'ritual_get_17QAmbisonicDecoder5order',
+    ))
+
+  @inputChannels.GET
+  def _getInputChannels(self) -> int:
+    """
+    Reads Qt's data member 'int QAmbisonicDecoder::inputChannels'.
+    """
+    #  reads the data member const int QAmbisonicDecoder::inputChannels
+    return self.uglySide.call(
+        'ritual_get_17QAmbisonicDecoder13inputChannels',
+    )
+
+  @outputChannels.GET
+  def _getOutputChannels(self) -> int:
+    """
+    Reads Qt's data member 'int QAmbisonicDecoder::outputChannels'.
+    """
+    #  reads the data member const int QAmbisonicDecoder::outputChannels
+    return self.uglySide.call(
+        'ritual_get_17QAmbisonicDecoder14outputChannels',
+    )
 
   def hasValidConfig(self) -> bool:
     """

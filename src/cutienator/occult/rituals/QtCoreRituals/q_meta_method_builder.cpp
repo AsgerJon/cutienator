@@ -171,3 +171,60 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QMetaMethodBuilderD1Ev(QMetaMethodBuilder *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QMetaMethodBuilder::QMetaMethodBuilder(const QMetaMethodBuilder &other)
+extern "C" Q_DECL_EXPORT
+QMetaMethodBuilder *ritual_ZN18QMetaMethodBuilderC1ERKS_(
+    const QMetaMethodBuilder *other) {
+  return new QMetaMethodBuilder(*other);
+}
+
+//  reads the data member const QMetaObjectBuilder *
+//      QMetaMethodBuilder::_mobj
+extern "C" Q_DECL_EXPORT
+const QMetaObjectBuilder *ritual_get_18QMetaMethodBuilder5_mobj(
+    QMetaMethodBuilder *self) {
+  return self->_mobj;
+}
+
+//  writes the data member const QMetaObjectBuilder *
+//      QMetaMethodBuilder::_mobj
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QMetaMethodBuilder5_mobj(
+    QMetaMethodBuilder *self,
+    const QMetaObjectBuilder *value) {
+  self->_mobj = value;
+}
+
+//  reads the data member int QMetaMethodBuilder::_index
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QMetaMethodBuilder6_index(QMetaMethodBuilder *self) {
+  return self->_index;
+}
+
+//  writes the data member int QMetaMethodBuilder::_index
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QMetaMethodBuilder6_index(
+    QMetaMethodBuilder *self,
+    int value) {
+  self->_index = value;
+}
+
+//  reads the data member QMetaMethod::MethodType QMetaMethodBuilder::_type
+extern "C" Q_DECL_EXPORT
+QMetaMethod::MethodType ritual_get_18QMetaMethodBuilder5_type(
+    QMetaMethodBuilder *self) {
+  return self->_type;
+}
+
+//  writes the data member QMetaMethod::MethodType QMetaMethodBuilder::_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QMetaMethodBuilder5_type(
+    QMetaMethodBuilder *self,
+    QMetaMethod::MethodType value) {
+  self->_type = value;
+}

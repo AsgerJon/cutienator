@@ -105,6 +105,66 @@
     ],
     "ritual_take_QQuick3DRandomInstancing": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_24QQuick3DRandomInstancing13m_randomCount": [
+      "int", "address"
+    ],
+    "ritual_set_24QQuick3DRandomInstancing13m_randomCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuick3DRandomInstancing12m_randomSeed": ["int", "address"],
+    "ritual_set_24QQuick3DRandomInstancing12m_randomSeed": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuick3DRandomInstancing7m_dirty": ["bool", "address"],
+    "ritual_set_24QQuick3DRandomInstancing7m_dirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuick3DRandomInstancing10m_gridMode": ["bool", "address"],
+    "ritual_set_24QQuick3DRandomInstancing10m_gridMode": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuick3DRandomInstancing14m_instanceData": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuick3DRandomInstancing14m_instanceData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuick3DRandomInstancing10m_position": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuick3DRandomInstancing10m_position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuick3DRandomInstancing7m_scale": ["address", "address"],
+    "ritual_set_24QQuick3DRandomInstancing7m_scale": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuick3DRandomInstancing10m_rotation": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuick3DRandomInstancing10m_rotation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuick3DRandomInstancing7m_color": ["address", "address"],
+    "ritual_set_24QQuick3DRandomInstancing7m_color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuick3DRandomInstancing12m_customData": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuick3DRandomInstancing12m_customData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuick3DRandomInstancing12m_colorModel": ["int", "address"],
+    "ritual_set_24QQuick3DRandomInstancing12m_colorModel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuick3DRandomInstancing13m_gridSpacing": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuick3DRandomInstancing13m_gridSpacing": [
+      "nothing", "address", "address"
     ]
   }
 }

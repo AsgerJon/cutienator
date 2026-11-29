@@ -7,6 +7,40 @@
   "sigils": {
     "ritual_ZN13Qt3DAnimation25QAbstractClipAnimatorDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN13Qt3DAnimation25QAbstractClipAnimatorDataC1Ev": ["address"],
+    "ritual_ZN13Qt3DAnimation25QAbstractClipAnimatorDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation25QAbstractClipAnimatorData8mapperId": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation25QAbstractClipAnimatorData8mapperId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation25QAbstractClipAnimatorData7clockId": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation25QAbstractClipAnimatorData7clockId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation25QAbstractClipAnimatorData7running": [
+      "bool", "address"
+    ],
+    "ritual_set_13Qt3DAnimation25QAbstractClipAnimatorData7running": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13Qt3DAnimation25QAbstractClipAnimatorData14normalizedTime": [
+      "float", "address"
+    ],
+    "ritual_set_13Qt3DAnimation25QAbstractClipAnimatorData14normalizedTime": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13Qt3DAnimation25QAbstractClipAnimatorData5loops": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation25QAbstractClipAnimatorData5loops": [
+      "nothing", "address", "int"
     ]
   }
 }

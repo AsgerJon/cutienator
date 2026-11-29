@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -70,7 +72,12 @@ class QDateTimeEditPrivate(QAbstractSpinBoxPrivate, QDateTimeParser):
   'updateArrow', 'calendarPopupEnabled', 'syncCalendarWidget',
   'isSeparatorKey', 'convertSections', 'convertToPublic',
   'positionCalendarPopup'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QDateTimeEditPrivate that Python can read are attributes, 13 in all:
+  'sections', 'cacheGuard', 'defaultDateFormat', 'defaultTimeFormat',
+  'defaultDateTimeFormat', 'unreversedFormat', 'conflictGuard',
+  'hasHadFocus', 'formatExplicitlySet', 'calendarPopup', 'arrowState',
+  'monthCalendar', 'timeZone'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -204,12 +211,180 @@ class QDateTimeEditPrivate(QAbstractSpinBoxPrivate, QDateTimeParser):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDateTimeEditPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  sections = Field()
+  cacheGuard = Field()
+  defaultDateFormat = Field()
+  defaultTimeFormat = Field()
+  defaultDateTimeFormat = Field()
+  unreversedFormat = Field()
+  conflictGuard = Field()
+  hasHadFocus = Field()
+  formatExplicitlySet = Field()
+  calendarPopup = Field()
+  arrowState = Field()
+  monthCalendar = Field()
+  timeZone = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sections.GET
+  def _getSections(self) -> QDateTimeEdit.Sections:
+    """
+    Reads Qt's data member 'QDateTimeEdit::Sections
+    QDateTimeEditPrivate::sections'.
+    """
+    #  reads the data member QDateTimeEdit::Sections
+    #      QDateTimeEditPrivate::sections
+    return QDateTimeEdit.Sections(self.uglySide.call(
+        'ritual_get_20QDateTimeEditPrivate8sections',
+    ))
+
+  @cacheGuard.GET
+  def _getCacheGuard(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDateTimeEditPrivate::cacheGuard'.
+    """
+    #  reads the data member bool QDateTimeEditPrivate::cacheGuard
+    return self.uglySide.call(
+        'ritual_get_20QDateTimeEditPrivate10cacheGuard',
+    )
+
+  @defaultDateFormat.GET
+  def _getDefaultDateFormat(self) -> str:
+    """
+    Reads Qt's data member 'QString QDateTimeEditPrivate::defaultDateFormat'.
+    """
+    #  reads the data member QString QDateTimeEditPrivate::defaultDateFormat
+    return self.uglySide.call(
+        'ritual_get_20QDateTimeEditPrivate17defaultDateFormat',
+    )
+
+  @defaultTimeFormat.GET
+  def _getDefaultTimeFormat(self) -> str:
+    """
+    Reads Qt's data member 'QString QDateTimeEditPrivate::defaultTimeFormat'.
+    """
+    #  reads the data member QString QDateTimeEditPrivate::defaultTimeFormat
+    return self.uglySide.call(
+        'ritual_get_20QDateTimeEditPrivate17defaultTimeFormat',
+    )
+
+  @defaultDateTimeFormat.GET
+  def _getDefaultDateTimeFormat(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QDateTimeEditPrivate::defaultDateTimeFormat'.
+    """
+    #  reads the data member QString
+    #      QDateTimeEditPrivate::defaultDateTimeFormat
+    return self.uglySide.call(
+        'ritual_get_20QDateTimeEditPrivate21defaultDateTimeFormat',
+    )
+
+  @unreversedFormat.GET
+  def _getUnreversedFormat(self) -> str:
+    """
+    Reads Qt's data member 'QString QDateTimeEditPrivate::unreversedFormat'.
+    """
+    #  reads the data member QString QDateTimeEditPrivate::unreversedFormat
+    return self.uglySide.call(
+        'ritual_get_20QDateTimeEditPrivate16unreversedFormat',
+    )
+
+  @conflictGuard.GET
+  def _getConflictGuard(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QDateTimeEditPrivate::conflictGuard' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QDateTimeEditPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVariant QDateTimeEditPrivate::conflictGuard
+    address = self.uglySide.call(
+        'ritual_get_20QDateTimeEditPrivate13conflictGuard',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @hasHadFocus.GET
+  def _getHasHadFocus(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDateTimeEditPrivate::hasHadFocus'.
+    """
+    #  reads the data member bool QDateTimeEditPrivate::hasHadFocus
+    return self.uglySide.call(
+        'ritual_get_20QDateTimeEditPrivate11hasHadFocus',
+    )
+
+  @formatExplicitlySet.GET
+  def _getFormatExplicitlySet(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDateTimeEditPrivate::formatExplicitlySet'.
+    """
+    #  reads the data member bool QDateTimeEditPrivate::formatExplicitlySet
+    return self.uglySide.call(
+        'ritual_get_20QDateTimeEditPrivate19formatExplicitlySet',
+    )
+
+  @calendarPopup.GET
+  def _getCalendarPopup(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDateTimeEditPrivate::calendarPopup'.
+    """
+    #  reads the data member bool QDateTimeEditPrivate::calendarPopup
+    return self.uglySide.call(
+        'ritual_get_20QDateTimeEditPrivate13calendarPopup',
+    )
+
+  @arrowState.GET
+  def _getArrowState(self) -> QStyle.StateFlag:
+    """
+    Reads Qt's data member 'QStyle::StateFlag
+    QDateTimeEditPrivate::arrowState'.
+    """
+    #  reads the data member QStyle::StateFlag
+    #      QDateTimeEditPrivate::arrowState
+    return QStyle.StateFlag(self.uglySide.call(
+        'ritual_get_20QDateTimeEditPrivate10arrowState',
+    ))
+
+  @monthCalendar.GET
+  def _getMonthCalendar(self) -> Optional[QCalendarPopup]:
+    """
+    Reads Qt's data member 'QCalendarPopup *
+    QDateTimeEditPrivate::monthCalendar'.
+    """
+    #  reads the data member QCalendarPopup *
+    #      QDateTimeEditPrivate::monthCalendar
+    address = self.uglySide.call(
+        'ritual_get_20QDateTimeEditPrivate13monthCalendar',
+    )
+    from . import QCalendarPopup
+    return QCalendarPopup._cuteAt(address)
+
+  @timeZone.GET
+  def _getTimeZone(self) -> QTimeZone:
+    """
+    Reads Qt's data member 'QTimeZone QDateTimeEditPrivate::timeZone' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QDateTimeEditPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QTimeZone QDateTimeEditPrivate::timeZone
+    address = self.uglySide.call(
+        'ritual_get_20QDateTimeEditPrivate8timeZone',
+    )
+    from ..QtCore import QTimeZone
+    return QTimeZone._cuteInside(address, self)
 
   @overload(QVariant)
   def textFromValue(self, f: QVariant) -> str:
@@ -660,6 +835,190 @@ class QDateTimeEditPrivate(QAbstractSpinBoxPrivate, QDateTimeParser):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sections.SET
+  def _setSections(self, value: QDateTimeEdit.Sections) -> None:
+    """
+    Writes Qt's data member 'QDateTimeEdit::Sections
+    QDateTimeEditPrivate::sections'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QDateTimeEdit.Sections):
+      raise TypeException('sections', value, QDateTimeEdit.Sections)
+    #  writes the data member QDateTimeEdit::Sections
+    #      QDateTimeEditPrivate::sections
+    self.uglySide.call(
+        'ritual_set_20QDateTimeEditPrivate8sections', value.value,
+    )
+
+  @cacheGuard.SET
+  def _setCacheGuard(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDateTimeEditPrivate::cacheGuard'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('cacheGuard', value, bool)
+    #  writes the data member bool QDateTimeEditPrivate::cacheGuard
+    self.uglySide.call(
+        'ritual_set_20QDateTimeEditPrivate10cacheGuard', value,
+    )
+
+  @defaultDateFormat.SET
+  def _setDefaultDateFormat(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QDateTimeEditPrivate::defaultDateFormat'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('defaultDateFormat', value, str)
+    #  writes the data member QString QDateTimeEditPrivate::defaultDateFormat
+    self.uglySide.call(
+        'ritual_set_20QDateTimeEditPrivate17defaultDateFormat', value,
+    )
+
+  @defaultTimeFormat.SET
+  def _setDefaultTimeFormat(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QDateTimeEditPrivate::defaultTimeFormat'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('defaultTimeFormat', value, str)
+    #  writes the data member QString QDateTimeEditPrivate::defaultTimeFormat
+    self.uglySide.call(
+        'ritual_set_20QDateTimeEditPrivate17defaultTimeFormat', value,
+    )
+
+  @defaultDateTimeFormat.SET
+  def _setDefaultDateTimeFormat(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QDateTimeEditPrivate::defaultDateTimeFormat'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('defaultDateTimeFormat', value, str)
+    #  writes the data member QString
+    #      QDateTimeEditPrivate::defaultDateTimeFormat
+    self.uglySide.call(
+        'ritual_set_20QDateTimeEditPrivate21defaultDateTimeFormat', value,
+    )
+
+  @unreversedFormat.SET
+  def _setUnreversedFormat(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDateTimeEditPrivate::unreversedFormat'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('unreversedFormat', value, str)
+    #  writes the data member QString QDateTimeEditPrivate::unreversedFormat
+    self.uglySide.call(
+        'ritual_set_20QDateTimeEditPrivate16unreversedFormat', value,
+    )
+
+  @conflictGuard.SET
+  def _setConflictGuard(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QDateTimeEditPrivate::conflictGuard'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('conflictGuard', value, QVariant)
+    #  writes the data member QVariant QDateTimeEditPrivate::conflictGuard
+    self.uglySide.call(
+        'ritual_set_20QDateTimeEditPrivate13conflictGuard',
+        self._valueOf(value),
+    )
+
+  @hasHadFocus.SET
+  def _setHasHadFocus(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDateTimeEditPrivate::hasHadFocus'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasHadFocus', value, bool)
+    #  writes the data member bool QDateTimeEditPrivate::hasHadFocus
+    self.uglySide.call(
+        'ritual_set_20QDateTimeEditPrivate11hasHadFocus', value,
+    )
+
+  @formatExplicitlySet.SET
+  def _setFormatExplicitlySet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDateTimeEditPrivate::formatExplicitlySet'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('formatExplicitlySet', value, bool)
+    #  writes the data member bool QDateTimeEditPrivate::formatExplicitlySet
+    self.uglySide.call(
+        'ritual_set_20QDateTimeEditPrivate19formatExplicitlySet', value,
+    )
+
+  @calendarPopup.SET
+  def _setCalendarPopup(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDateTimeEditPrivate::calendarPopup'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('calendarPopup', value, bool)
+    #  writes the data member bool QDateTimeEditPrivate::calendarPopup
+    self.uglySide.call(
+        'ritual_set_20QDateTimeEditPrivate13calendarPopup', value,
+    )
+
+  @arrowState.SET
+  def _setArrowState(self, value: QStyle.StateFlag) -> None:
+    """
+    Writes Qt's data member 'QStyle::StateFlag
+    QDateTimeEditPrivate::arrowState'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyle.StateFlag):
+      raise TypeException('arrowState', value, QStyle.StateFlag)
+    #  writes the data member QStyle::StateFlag
+    #      QDateTimeEditPrivate::arrowState
+    self.uglySide.call(
+        'ritual_set_20QDateTimeEditPrivate10arrowState', value.value,
+    )
+
+  @monthCalendar.SET
+  def _setMonthCalendar(self, value: QCalendarPopup) -> None:
+    """
+    Writes Qt's data member 'QCalendarPopup *
+    QDateTimeEditPrivate::monthCalendar'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QCalendarPopup
+    if not isinstance(value, (QCalendarPopup, NoneType)):
+      raise TypeException('monthCalendar', value, QCalendarPopup, NoneType)
+    #  writes the data member QCalendarPopup *
+    #      QDateTimeEditPrivate::monthCalendar
+    self.uglySide.call(
+        'ritual_set_20QDateTimeEditPrivate13monthCalendar',
+        self._addressOf(value),
+    )
+
+  @timeZone.SET
+  def _setTimeZone(self, value: QTimeZone) -> None:
+    """
+    Writes Qt's data member 'QTimeZone QDateTimeEditPrivate::timeZone'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QTimeZone
+    if not isinstance(value, QTimeZone):
+      raise TypeException('timeZone', value, QTimeZone)
+    #  writes the data member QTimeZone QDateTimeEditPrivate::timeZone
+    self.uglySide.call(
+        'ritual_set_20QDateTimeEditPrivate8timeZone', self._valueOf(value),
+    )
 
   @overload(QVariant, QVariant)
   def setRange(self, min: QVariant, max: QVariant) -> None:

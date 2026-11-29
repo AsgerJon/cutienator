@@ -20,3 +20,21 @@ void ritual_ZN27QLevelOfDetailSwitchForeignD1Ev(
     QLevelOfDetailSwitchForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QLevelOfDetailSwitchForeign::QLevelOfDetailSwitchForeign()
+extern "C" Q_DECL_EXPORT
+QLevelOfDetailSwitchForeign *ritual_ZN27QLevelOfDetailSwitchForeignC1Ev() {
+  return new QLevelOfDetailSwitchForeign();
+}
+
+//  QLevelOfDetailSwitchForeign::QLevelOfDetailSwitchForeign(const
+//      QLevelOfDetailSwitchForeign &other)
+extern "C" Q_DECL_EXPORT
+QLevelOfDetailSwitchForeign *ritual_ZN27QLevelOfDetailSwitchForeignC1ERKS_(
+    const QLevelOfDetailSwitchForeign *other) {
+  return new QLevelOfDetailSwitchForeign(*other);
+}

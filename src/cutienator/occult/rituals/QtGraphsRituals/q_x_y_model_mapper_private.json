@@ -59,6 +59,50 @@
     ],
     "ritual_ZN21QXYModelMapperPrivate15setValueToModelE11QModelIndexd": [
       "nothing", "address", "address", "double"
+    ],
+    "ritual_get_21QXYModelMapperPrivate8m_series": ["address", "address"],
+    "ritual_set_21QXYModelMapperPrivate8m_series": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QXYModelMapperPrivate7m_model": ["address", "address"],
+    "ritual_set_21QXYModelMapperPrivate7m_model": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QXYModelMapperPrivate7m_first": ["long long", "address"],
+    "ritual_set_21QXYModelMapperPrivate7m_first": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_21QXYModelMapperPrivate7m_count": ["long long", "address"],
+    "ritual_set_21QXYModelMapperPrivate7m_count": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_21QXYModelMapperPrivate13m_orientation": ["int", "address"],
+    "ritual_set_21QXYModelMapperPrivate13m_orientation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QXYModelMapperPrivate10m_xSection": [
+      "long long", "address"
+    ],
+    "ritual_set_21QXYModelMapperPrivate10m_xSection": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_21QXYModelMapperPrivate10m_ySection": [
+      "long long", "address"
+    ],
+    "ritual_set_21QXYModelMapperPrivate10m_ySection": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_21QXYModelMapperPrivate20m_seriesSignalsBlock": [
+      "bool", "address"
+    ],
+    "ritual_set_21QXYModelMapperPrivate20m_seriesSignalsBlock": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QXYModelMapperPrivate19m_modelSignalsBlock": [
+      "bool", "address"
+    ],
+    "ritual_set_21QXYModelMapperPrivate19m_modelSignalsBlock": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -560,3 +560,34 @@ void ritual_own_ZN28QSGSoftwareRenderListBuilder8endVisitEP13QSGRenderNode(
     QSGRenderNode *a0) {
   self->QSGSoftwareRenderListBuilder::endVisit(a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_sprite)
+//  QSGSoftwareRenderListBuilder::QSGSoftwareRenderListBuilder(const
+//      QSGSoftwareRenderListBuilder &other)
+extern "C" Q_DECL_EXPORT
+QSGSoftwareRenderListBuilder *ritual_ZN28QSGSoftwareRenderListBuilderC1ERKS_(
+    const QSGSoftwareRenderListBuilder *other) {
+  return new QSGSoftwareRenderListBuilder(*other);
+}
+#endif  // QT_CONFIG(quick_sprite)
+
+//  reads the data member QSGAbstractSoftwareRenderer *
+//      QSGSoftwareRenderListBuilder::m_renderer
+extern "C" Q_DECL_EXPORT
+QSGAbstractSoftwareRenderer *ritual_get_28QSGSoftwareRenderListBuilder10m_renderer(
+    QSGSoftwareRenderListBuilder *self) {
+  return self->m_renderer;
+}
+
+//  writes the data member QSGAbstractSoftwareRenderer *
+//      QSGSoftwareRenderListBuilder::m_renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSGSoftwareRenderListBuilder10m_renderer(
+    QSGSoftwareRenderListBuilder *self,
+    QSGAbstractSoftwareRenderer *value) {
+  self->m_renderer = value;
+}

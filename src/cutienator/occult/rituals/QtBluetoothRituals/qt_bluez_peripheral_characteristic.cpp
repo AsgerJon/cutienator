@@ -176,3 +176,131 @@ void ritual_drop_QtBluezPeripheralCharacteristic__InterfaceList(
 }
 
 #endif  // QT_CONFIG(bluez)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(bluez)
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member
+//      QtBluetoothPrivate::OrgBluezGattCharacteristic1Adaptor *
+//      QtBluezPeripheralCharacteristic::m_adaptor
+extern "C" Q_DECL_EXPORT
+QtBluetoothPrivate::OrgBluezGattCharacteristic1Adaptor *ritual_get_31QtBluezPeripheralCharacteristic9m_adaptor(
+    QtBluezPeripheralCharacteristic *self) {
+  return self->m_adaptor;
+}
+
+//  writes the data member
+//      QtBluetoothPrivate::OrgBluezGattCharacteristic1Adaptor *
+//      QtBluezPeripheralCharacteristic::m_adaptor
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QtBluezPeripheralCharacteristic9m_adaptor(
+    QtBluezPeripheralCharacteristic *self,
+    QtBluetoothPrivate::OrgBluezGattCharacteristic1Adaptor *value) {
+  self->m_adaptor = value;
+}
+
+//  reads the data member QString
+//      QtBluezPeripheralCharacteristic::m_servicePath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_31QtBluezPeripheralCharacteristic13m_servicePath(
+    QtBluezPeripheralCharacteristic *self) {
+  return new QString(self->m_servicePath);
+}
+
+//  writes the data member QString
+//      QtBluezPeripheralCharacteristic::m_servicePath
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QtBluezPeripheralCharacteristic13m_servicePath(
+    QtBluezPeripheralCharacteristic *self,
+    const QString *value) {
+  self->m_servicePath = *value;
+}
+
+//  reads the data member bool QtBluezPeripheralCharacteristic::m_notifying
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QtBluezPeripheralCharacteristic11m_notifying(
+    QtBluezPeripheralCharacteristic *self) {
+  return self->m_notifying;
+}
+
+//  writes the data member bool QtBluezPeripheralCharacteristic::m_notifying
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QtBluezPeripheralCharacteristic11m_notifying(
+    QtBluezPeripheralCharacteristic *self,
+    bool value) {
+  self->m_notifying = value;
+}
+
+//  reads the data member QByteArray QtBluezPeripheralCharacteristic::m_value
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_31QtBluezPeripheralCharacteristic7m_value(
+    QtBluezPeripheralCharacteristic *self) {
+  return &self->m_value;
+}
+
+//  writes the data member QByteArray
+//      QtBluezPeripheralCharacteristic::m_value
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QtBluezPeripheralCharacteristic7m_value(
+    QtBluezPeripheralCharacteristic *self,
+    const QByteArray *value) {
+  self->m_value = *value;
+}
+
+//  reads the data member QStringList
+//      QtBluezPeripheralCharacteristic::m_flags
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_31QtBluezPeripheralCharacteristic7m_flags(
+    QtBluezPeripheralCharacteristic *self) {
+  return &self->m_flags;
+}
+
+//  writes the data member QStringList
+//      QtBluezPeripheralCharacteristic::m_flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QtBluezPeripheralCharacteristic7m_flags(
+    QtBluezPeripheralCharacteristic *self,
+    const QList<QString> *value) {
+  self->m_flags = *value;
+}
+
+//  reads the data member int
+//      QtBluezPeripheralCharacteristic::m_minimumValueLength
+extern "C" Q_DECL_EXPORT
+int ritual_get_31QtBluezPeripheralCharacteristic20m_minimumValueLength(
+    QtBluezPeripheralCharacteristic *self) {
+  return self->m_minimumValueLength;
+}
+
+//  writes the data member int
+//      QtBluezPeripheralCharacteristic::m_minimumValueLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QtBluezPeripheralCharacteristic20m_minimumValueLength(
+    QtBluezPeripheralCharacteristic *self,
+    int value) {
+  self->m_minimumValueLength = value;
+}
+
+//  reads the data member int
+//      QtBluezPeripheralCharacteristic::m_maximumValueLength
+extern "C" Q_DECL_EXPORT
+int ritual_get_31QtBluezPeripheralCharacteristic20m_maximumValueLength(
+    QtBluezPeripheralCharacteristic *self) {
+  return self->m_maximumValueLength;
+}
+
+//  writes the data member int
+//      QtBluezPeripheralCharacteristic::m_maximumValueLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QtBluezPeripheralCharacteristic20m_maximumValueLength(
+    QtBluezPeripheralCharacteristic *self,
+    int value) {
+  self->m_maximumValueLength = value;
+}
+
+#endif  // QT_CONFIG(bluez)

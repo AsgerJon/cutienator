@@ -9,6 +9,11 @@
     "ritual_ZN10QFixedSizeC1E6QFixedS0_": ["address", "address", "address"],
     "ritual_ZNK10QFixedSize7toSizeFEv": ["address", "address"],
     "ritual_ZN10QFixedSize9fromSizeFERK6QSizeF": ["address", "address"],
-    "ritual_ZN10QFixedSizeD1Ev": ["nothing", "address"]
+    "ritual_ZN10QFixedSizeD1Ev": ["nothing", "address"],
+    "ritual_ZN10QFixedSizeC1ERKS_": ["address", "address"],
+    "ritual_get_10QFixedSize5width": ["address", "address"],
+    "ritual_set_10QFixedSize5width": ["nothing", "address", "address"],
+    "ritual_get_10QFixedSize6height": ["address", "address"],
+    "ritual_set_10QFixedSize6height": ["nothing", "address", "address"]
   }
 }

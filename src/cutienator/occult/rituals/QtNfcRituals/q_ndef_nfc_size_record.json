@@ -13,6 +13,7 @@
       "nothing", "address", "unsigned int"
     ],
     "ritual_ZNK18QNdefNfcSizeRecord4sizeEv": ["unsigned int", "address"],
-    "ritual_ZN18QNdefNfcSizeRecordD1Ev": ["nothing", "address"]
+    "ritual_ZN18QNdefNfcSizeRecordD1Ev": ["nothing", "address"],
+    "ritual_ZN18QNdefNfcSizeRecordC1ERKS_": ["address", "address"]
   }
 }

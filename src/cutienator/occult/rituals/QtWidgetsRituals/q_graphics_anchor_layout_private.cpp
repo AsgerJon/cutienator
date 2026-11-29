@@ -1340,3 +1340,89 @@ void ritual_ZN28QGraphicsAnchorLayoutPrivateD1Ev(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+#include <QtWidgets/6.12.0/QtWidgets/private/qgraphicslayout_p.h>
+#include <QtCore/qlist.h>
+
+//  QGraphicsAnchorLayoutPrivate::QGraphicsAnchorLayoutPrivate(const
+//      QGraphicsAnchorLayoutPrivate &other)
+extern "C" Q_DECL_EXPORT
+QGraphicsAnchorLayoutPrivate *ritual_ZN28QGraphicsAnchorLayoutPrivateC1ERKS_(
+    const QGraphicsAnchorLayoutPrivate *other) {
+  return new QGraphicsAnchorLayoutPrivate(*other);
+}
+
+//  reads the data member QList<QGraphicsLayoutItem *>
+//      QGraphicsAnchorLayoutPrivate::items
+extern "C" Q_DECL_EXPORT
+QList<QGraphicsLayoutItem *> *ritual_get_28QGraphicsAnchorLayoutPrivate5items(
+    QGraphicsAnchorLayoutPrivate *self) {
+  return &self->items;
+}
+
+//  writes the data member QList<QGraphicsLayoutItem *>
+//      QGraphicsAnchorLayoutPrivate::items
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QGraphicsAnchorLayoutPrivate5items(
+    QGraphicsAnchorLayoutPrivate *self,
+    const QList<QGraphicsLayoutItem *> *value) {
+  self->items = *value;
+}
+
+//  reads the data member uint
+//      QGraphicsAnchorLayoutPrivate::calculateGraphCacheDirty
+extern "C" Q_DECL_EXPORT
+uint ritual_get_28QGraphicsAnchorLayoutPrivate24calculateGraphCacheDirty(
+    QGraphicsAnchorLayoutPrivate *self) {
+  return self->calculateGraphCacheDirty;
+}
+
+//  writes the data member uint
+//      QGraphicsAnchorLayoutPrivate::calculateGraphCacheDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QGraphicsAnchorLayoutPrivate24calculateGraphCacheDirty(
+    QGraphicsAnchorLayoutPrivate *self,
+    uint value) {
+  self->calculateGraphCacheDirty = value;
+}
+
+//  reads the data member uint QGraphicsAnchorLayoutPrivate::styleInfoDirty
+extern "C" Q_DECL_EXPORT
+uint ritual_get_28QGraphicsAnchorLayoutPrivate14styleInfoDirty(
+    QGraphicsAnchorLayoutPrivate *self) {
+  return self->styleInfoDirty;
+}
+
+//  writes the data member uint QGraphicsAnchorLayoutPrivate::styleInfoDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QGraphicsAnchorLayoutPrivate14styleInfoDirty(
+    QGraphicsAnchorLayoutPrivate *self,
+    uint value) {
+  self->styleInfoDirty = value;
+}
+
+//  reads the data member QLayoutStyleInfo
+//      QGraphicsAnchorLayoutPrivate::cachedStyleInfo
+extern "C" Q_DECL_EXPORT
+QLayoutStyleInfo *ritual_get_28QGraphicsAnchorLayoutPrivate15cachedStyleInfo(
+    QGraphicsAnchorLayoutPrivate *self) {
+  return &self->cachedStyleInfo;
+}
+
+//  writes the data member QLayoutStyleInfo
+//      QGraphicsAnchorLayoutPrivate::cachedStyleInfo
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QGraphicsAnchorLayoutPrivate15cachedStyleInfo(
+    QGraphicsAnchorLayoutPrivate *self,
+    const QLayoutStyleInfo *value) {
+  self->cachedStyleInfo = *value;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

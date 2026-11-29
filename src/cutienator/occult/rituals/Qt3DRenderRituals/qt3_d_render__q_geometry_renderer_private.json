@@ -23,6 +23,78 @@
     ],
     "ritual_own_ZN10Qt3DRender24QGeometryRendererPrivate7setViewEPN8Qt3DCore13QGeometryViewE": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender24QGeometryRendererPrivate15m_instanceCount": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender24QGeometryRendererPrivate15m_instanceCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender24QGeometryRendererPrivate13m_vertexCount": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender24QGeometryRendererPrivate13m_vertexCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender24QGeometryRendererPrivate13m_indexOffset": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender24QGeometryRendererPrivate13m_indexOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender24QGeometryRendererPrivate15m_firstInstance": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender24QGeometryRendererPrivate15m_firstInstance": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender24QGeometryRendererPrivate13m_firstVertex": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender24QGeometryRendererPrivate13m_firstVertex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender24QGeometryRendererPrivate23m_indexBufferByteOffset": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender24QGeometryRendererPrivate23m_indexBufferByteOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender24QGeometryRendererPrivate19m_restartIndexValue": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender24QGeometryRendererPrivate19m_restartIndexValue": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender24QGeometryRendererPrivate18m_verticesPerPatch": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender24QGeometryRendererPrivate18m_verticesPerPatch": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender24QGeometryRendererPrivate18m_primitiveRestart": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender24QGeometryRendererPrivate18m_primitiveRestart": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender24QGeometryRendererPrivate10m_geometry": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender24QGeometryRendererPrivate10m_geometry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender24QGeometryRendererPrivate15m_primitiveType": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender24QGeometryRendererPrivate15m_primitiveType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender24QGeometryRendererPrivate11m_sortIndex": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DRender24QGeometryRendererPrivate11m_sortIndex": [
+      "nothing", "address", "float"
     ]
   }
 }

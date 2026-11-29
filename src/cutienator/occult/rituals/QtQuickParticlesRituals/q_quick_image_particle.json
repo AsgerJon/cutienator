@@ -268,6 +268,180 @@
     ],
     "ritual_ZN19QQuickImageParticle13initTexCoordsI13ColoredVertexEEvPT_i": [
       "nothing", "address", "address", "int"
+    ],
+    "ritual_get_19QQuickImageParticle7m_color": ["address", "address"],
+    "ritual_set_19QQuickImageParticle7m_color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickImageParticle17m_color_variation": [
+      "double", "address"
+    ],
+    "ritual_set_19QQuickImageParticle17m_color_variation": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QQuickImageParticle14m_outgoingNode": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickImageParticle14m_outgoingNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickImageParticle7m_nodes": ["address", "address"],
+    "ritual_set_19QQuickImageParticle7m_nodes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickImageParticle14m_lastIdxStart": ["int", "address"],
+    "ritual_set_19QQuickImageParticle14m_lastIdxStart": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QQuickImageParticle10m_material": ["address", "address"],
+    "ritual_set_19QQuickImageParticle10m_material": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickImageParticle16m_alphaVariation": [
+      "double", "address"
+    ],
+    "ritual_set_19QQuickImageParticle16m_alphaVariation": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QQuickImageParticle7m_alpha": ["double", "address"],
+    "ritual_set_19QQuickImageParticle7m_alpha": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QQuickImageParticle14m_redVariation": ["double", "address"],
+    "ritual_set_19QQuickImageParticle14m_redVariation": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QQuickImageParticle16m_greenVariation": [
+      "double", "address"
+    ],
+    "ritual_set_19QQuickImageParticle16m_greenVariation": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QQuickImageParticle15m_blueVariation": [
+      "double", "address"
+    ],
+    "ritual_set_19QQuickImageParticle15m_blueVariation": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QQuickImageParticle10m_rotation": ["double", "address"],
+    "ritual_set_19QQuickImageParticle10m_rotation": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QQuickImageParticle19m_rotationVariation": [
+      "double", "address"
+    ],
+    "ritual_set_19QQuickImageParticle19m_rotationVariation": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QQuickImageParticle18m_rotationVelocity": [
+      "double", "address"
+    ],
+    "ritual_set_19QQuickImageParticle18m_rotationVelocity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QQuickImageParticle27m_rotationVelocityVariation": [
+      "double", "address"
+    ],
+    "ritual_set_19QQuickImageParticle27m_rotationVelocityVariation": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QQuickImageParticle14m_autoRotation": ["bool", "address"],
+    "ritual_set_19QQuickImageParticle14m_autoRotation": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickImageParticle9m_xVector": ["address", "address"],
+    "ritual_set_19QQuickImageParticle9m_xVector": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickImageParticle9m_yVector": ["address", "address"],
+    "ritual_set_19QQuickImageParticle9m_yVector": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickImageParticle9m_sprites": ["address", "address"],
+    "ritual_set_19QQuickImageParticle9m_sprites": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickImageParticle14m_spriteEngine": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickImageParticle14m_spriteEngine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickImageParticle20m_spritesInterpolate": [
+      "bool", "address"
+    ],
+    "ritual_set_19QQuickImageParticle20m_spritesInterpolate": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickImageParticle15m_explicitColor": ["bool", "address"],
+    "ritual_set_19QQuickImageParticle15m_explicitColor": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickImageParticle18m_explicitRotation": [
+      "bool", "address"
+    ],
+    "ritual_set_19QQuickImageParticle18m_explicitRotation": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickImageParticle21m_explicitDeformation": [
+      "bool", "address"
+    ],
+    "ritual_set_19QQuickImageParticle21m_explicitDeformation": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickImageParticle19m_explicitAnimation": [
+      "bool", "address"
+    ],
+    "ritual_set_19QQuickImageParticle19m_explicitAnimation": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickImageParticle21m_bypassOptimizations": [
+      "bool", "address"
+    ],
+    "ritual_set_19QQuickImageParticle21m_bypassOptimizations": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickImageParticle9perfLevel": ["int", "address"],
+    "ritual_set_19QQuickImageParticle9perfLevel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QQuickImageParticle17m_targetPerfLevel": ["int", "address"],
+    "ritual_set_19QQuickImageParticle17m_targetPerfLevel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QQuickImageParticle11m_debugMode": ["bool", "address"],
+    "ritual_set_19QQuickImageParticle11m_debugMode": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickImageParticle13m_entryEffect": ["int", "address"],
+    "ritual_set_19QQuickImageParticle13m_entryEffect": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QQuickImageParticle8m_status": ["int", "address"],
+    "ritual_set_19QQuickImageParticle8m_status": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QQuickImageParticle21m_startedImageLoading": [
+      "int", "address"
+    ],
+    "ritual_set_19QQuickImageParticle21m_startedImageLoading": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QQuickImageParticle5m_rhi": ["address", "address"],
+    "ritual_set_19QQuickImageParticle5m_rhi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickImageParticle12m_apiChecked": ["bool", "address"],
+    "ritual_set_19QQuickImageParticle12m_apiChecked": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickImageParticle5m_dpr": ["double", "address"],
+    "ritual_set_19QQuickImageParticle5m_dpr": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QQuickImageParticle16m_previousActive": ["bool", "address"],
+    "ritual_set_19QQuickImageParticle16m_previousActive": [
+      "nothing", "address", "bool"
     ]
   }
 }

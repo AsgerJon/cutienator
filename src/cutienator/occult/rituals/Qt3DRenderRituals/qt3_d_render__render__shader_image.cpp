@@ -170,3 +170,103 @@ void ritual_own_ZN10Qt3DRender6Render11ShaderImage16syncFromFrontEndEPKN8Qt3DCor
       frontEnd,
       firstTime);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::ShaderImage::m_textureId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render11ShaderImage11m_textureId(
+    Qt3DRender::Render::ShaderImage *self) {
+  return &self->m_textureId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::ShaderImage::m_textureId
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render11ShaderImage11m_textureId(
+    Qt3DRender::Render::ShaderImage *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_textureId = *value;
+}
+
+//  reads the data member int Qt3DRender::Render::ShaderImage::m_mipLevel
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender6Render11ShaderImage10m_mipLevel(
+    Qt3DRender::Render::ShaderImage *self) {
+  return self->m_mipLevel;
+}
+
+//  writes the data member int Qt3DRender::Render::ShaderImage::m_mipLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render11ShaderImage10m_mipLevel(
+    Qt3DRender::Render::ShaderImage *self,
+    int value) {
+  self->m_mipLevel = value;
+}
+
+//  reads the data member int Qt3DRender::Render::ShaderImage::m_layer
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender6Render11ShaderImage7m_layer(
+    Qt3DRender::Render::ShaderImage *self) {
+  return self->m_layer;
+}
+
+//  writes the data member int Qt3DRender::Render::ShaderImage::m_layer
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render11ShaderImage7m_layer(
+    Qt3DRender::Render::ShaderImage *self,
+    int value) {
+  self->m_layer = value;
+}
+
+//  reads the data member bool Qt3DRender::Render::ShaderImage::m_layered
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render11ShaderImage9m_layered(
+    Qt3DRender::Render::ShaderImage *self) {
+  return self->m_layered;
+}
+
+//  writes the data member bool Qt3DRender::Render::ShaderImage::m_layered
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render11ShaderImage9m_layered(
+    Qt3DRender::Render::ShaderImage *self,
+    bool value) {
+  self->m_layered = value;
+}
+
+//  reads the data member QShaderImage::Access
+//      Qt3DRender::Render::ShaderImage::m_access
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderImage::Access ritual_get_10Qt3DRender6Render11ShaderImage8m_access(
+    Qt3DRender::Render::ShaderImage *self) {
+  return self->m_access;
+}
+
+//  writes the data member QShaderImage::Access
+//      Qt3DRender::Render::ShaderImage::m_access
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render11ShaderImage8m_access(
+    Qt3DRender::Render::ShaderImage *self,
+    Qt3DRender::QShaderImage::Access value) {
+  self->m_access = value;
+}
+
+//  reads the data member QShaderImage::ImageFormat
+//      Qt3DRender::Render::ShaderImage::m_format
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderImage::ImageFormat ritual_get_10Qt3DRender6Render11ShaderImage8m_format(
+    Qt3DRender::Render::ShaderImage *self) {
+  return self->m_format;
+}
+
+//  writes the data member QShaderImage::ImageFormat
+//      Qt3DRender::Render::ShaderImage::m_format
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render11ShaderImage8m_format(
+    Qt3DRender::Render::ShaderImage *self,
+    Qt3DRender::QShaderImage::ImageFormat value) {
+  self->m_format = value;
+}

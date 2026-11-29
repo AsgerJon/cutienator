@@ -81,3 +81,174 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QSSGShadowMapEntryD1Ev(QSSGShadowMapEntry *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qmatrix4x4.h>
+
+//  QSSGShadowMapEntry::QSSGShadowMapEntry(const QSSGShadowMapEntry &other)
+extern "C" Q_DECL_EXPORT
+QSSGShadowMapEntry *ritual_ZN18QSSGShadowMapEntryC1ERKS_(
+    const QSSGShadowMapEntry *other) {
+  return new QSSGShadowMapEntry(*other);
+}
+
+//  reads the data member quint32 QSSGShadowMapEntry::m_lightIndex
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_18QSSGShadowMapEntry12m_lightIndex(
+    QSSGShadowMapEntry *self) {
+  return self->m_lightIndex;
+}
+
+//  writes the data member quint32 QSSGShadowMapEntry::m_lightIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGShadowMapEntry12m_lightIndex(
+    QSSGShadowMapEntry *self,
+    quint32 value) {
+  self->m_lightIndex = value;
+}
+
+//  reads the data member quint32 QSSGShadowMapEntry::m_depthArrayIndex
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_18QSSGShadowMapEntry17m_depthArrayIndex(
+    QSSGShadowMapEntry *self) {
+  return self->m_depthArrayIndex;
+}
+
+//  writes the data member quint32 QSSGShadowMapEntry::m_depthArrayIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGShadowMapEntry17m_depthArrayIndex(
+    QSSGShadowMapEntry *self,
+    quint32 value) {
+  self->m_depthArrayIndex = value;
+}
+
+//  reads the data member QRhiTexture * QSSGShadowMapEntry::m_rhiDepthCube
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_18QSSGShadowMapEntry14m_rhiDepthCube(
+    QSSGShadowMapEntry *self) {
+  return self->m_rhiDepthCube;
+}
+
+//  writes the data member QRhiTexture * QSSGShadowMapEntry::m_rhiDepthCube
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGShadowMapEntry14m_rhiDepthCube(
+    QSSGShadowMapEntry *self,
+    QRhiTexture *value) {
+  self->m_rhiDepthCube = value;
+}
+
+//  reads the data member QRhiRenderBuffer *
+//      QSSGShadowMapEntry::m_rhiDepthStencilCube
+extern "C" Q_DECL_EXPORT
+QRhiRenderBuffer *ritual_get_18QSSGShadowMapEntry21m_rhiDepthStencilCube(
+    QSSGShadowMapEntry *self) {
+  return self->m_rhiDepthStencilCube;
+}
+
+//  writes the data member QRhiRenderBuffer *
+//      QSSGShadowMapEntry::m_rhiDepthStencilCube
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGShadowMapEntry21m_rhiDepthStencilCube(
+    QSSGShadowMapEntry *self,
+    QRhiRenderBuffer *value) {
+  self->m_rhiDepthStencilCube = value;
+}
+
+//  reads the data member QRhiRenderPassDescriptor *
+//      QSSGShadowMapEntry::m_rhiRenderPassDescCube
+extern "C" Q_DECL_EXPORT
+QRhiRenderPassDescriptor *ritual_get_18QSSGShadowMapEntry23m_rhiRenderPassDescCube(
+    QSSGShadowMapEntry *self) {
+  return self->m_rhiRenderPassDescCube;
+}
+
+//  writes the data member QRhiRenderPassDescriptor *
+//      QSSGShadowMapEntry::m_rhiRenderPassDescCube
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGShadowMapEntry23m_rhiRenderPassDescCube(
+    QSSGShadowMapEntry *self,
+    QRhiRenderPassDescriptor *value) {
+  self->m_rhiRenderPassDescCube = value;
+}
+
+//  reads the data member QRhiShaderResourceBindings *
+//      QSSGShadowMapEntry::m_cubeToAtlasFrontSrb
+extern "C" Q_DECL_EXPORT
+QRhiShaderResourceBindings *ritual_get_18QSSGShadowMapEntry21m_cubeToAtlasFrontSrb(
+    QSSGShadowMapEntry *self) {
+  return self->m_cubeToAtlasFrontSrb;
+}
+
+//  writes the data member QRhiShaderResourceBindings *
+//      QSSGShadowMapEntry::m_cubeToAtlasFrontSrb
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGShadowMapEntry21m_cubeToAtlasFrontSrb(
+    QSSGShadowMapEntry *self,
+    QRhiShaderResourceBindings *value) {
+  self->m_cubeToAtlasFrontSrb = value;
+}
+
+//  reads the data member QRhiShaderResourceBindings *
+//      QSSGShadowMapEntry::m_cubeToAtlasBackSrb
+extern "C" Q_DECL_EXPORT
+QRhiShaderResourceBindings *ritual_get_18QSSGShadowMapEntry20m_cubeToAtlasBackSrb(
+    QSSGShadowMapEntry *self) {
+  return self->m_cubeToAtlasBackSrb;
+}
+
+//  writes the data member QRhiShaderResourceBindings *
+//      QSSGShadowMapEntry::m_cubeToAtlasBackSrb
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGShadowMapEntry20m_cubeToAtlasBackSrb(
+    QSSGShadowMapEntry *self,
+    QRhiShaderResourceBindings *value) {
+  self->m_cubeToAtlasBackSrb = value;
+}
+
+//  reads the data member QMatrix4x4 QSSGShadowMapEntry::m_lightView
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_18QSSGShadowMapEntry11m_lightView(
+    QSSGShadowMapEntry *self) {
+  return &self->m_lightView;
+}
+
+//  writes the data member QMatrix4x4 QSSGShadowMapEntry::m_lightView
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGShadowMapEntry11m_lightView(
+    QSSGShadowMapEntry *self,
+    const QMatrix4x4 *value) {
+  self->m_lightView = *value;
+}
+
+//  reads the data member quint32 QSSGShadowMapEntry::m_csmNumSplits
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_18QSSGShadowMapEntry14m_csmNumSplits(
+    QSSGShadowMapEntry *self) {
+  return self->m_csmNumSplits;
+}
+
+//  writes the data member quint32 QSSGShadowMapEntry::m_csmNumSplits
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGShadowMapEntry14m_csmNumSplits(
+    QSSGShadowMapEntry *self,
+    quint32 value) {
+  self->m_csmNumSplits = value;
+}
+
+//  reads the data member float QSSGShadowMapEntry::m_shadowMapFar
+extern "C" Q_DECL_EXPORT
+float ritual_get_18QSSGShadowMapEntry14m_shadowMapFar(
+    QSSGShadowMapEntry *self) {
+  return self->m_shadowMapFar;
+}
+
+//  writes the data member float QSSGShadowMapEntry::m_shadowMapFar
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGShadowMapEntry14m_shadowMapFar(
+    QSSGShadowMapEntry *self,
+    float value) {
+  self->m_shadowMapFar = value;
+}

@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -62,7 +65,9 @@ class QObjectPrivate(QObjectData):
   'isDeclarativeSignalConnected', 'connectNotify', 'disconnectNotify',
   'reinitBindingStorageAfterThreadMove', 'writeToDebugStream',
   'getPropertyAdaptorSlotObject'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  of a function of another class that gives one back. The data members of
+  Qt's QObjectPrivate that Python can read are attributes, 1 in all:
+  'extraData'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -137,12 +142,24 @@ class QObjectPrivate(QObjectData):
 
     Every function of Qt's QObjectPrivate::Connection that has a ritual and
     that Python can call so far, 3 names in all: 'method', 'ref',
-    'freeSlotObject'. It can be made from Python, in 1 way; see '__init__'.
+    'freeSlotObject'. It can be made from Python, in 2 ways; see '__init__'.
+    The data members of Qt's QObjectPrivate::Connection that Python can read
+    are attributes, 10 in all: 'prevConnectionList', 'sender', 'ref_',
+    'method_offset', 'method_relative', 'signal_index', 'connectionType',
+    'isSlotObject', 'ownArgumentTypes', 'isSingleShot'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'reads the data member Connection **
+      QObjectPrivate::Connection::prev': gives a type Python has no way to
+      take yet.
 
     What has no ritual
     ------------------
 
-    2 of the 6 functions Qt declares: 1 Qt's library has no name for it, and
+    2 of the 7 functions Qt declares: 1 Qt's library has no name for it, and
     its code in Qt's source does not compile apart from its file; 1 leans on
     'QObjectPrivate.
 
@@ -179,12 +196,150 @@ class QObjectPrivate(QObjectData):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QObjectPrivate::Connection, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    prevConnectionList = Field()
+    sender = Field()
+    ref_ = Field()
+    method_offset = Field()
+    method_relative = Field()
+    signal_index = Field()
+    connectionType = Field()
+    isSlotObject = Field()
+    ownArgumentTypes = Field()
+    isSingleShot = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @prevConnectionList.GET
+    def _getPrevConnectionList(self) -> Optional[QObjectPrivate.Connection]:
+      """
+      Reads Qt's data member 'QObjectPrivate::Connection *
+      QObjectPrivate::Connection::prevConnectionList'.
+      """
+      #  reads the data member Connection *
+      #      QObjectPrivate::Connection::prevConnectionList
+      address = self.uglySide.call(
+          'ritual_get_14QObjectPrivate10Connection18prevConnectionList',
+      )
+      return QObjectPrivate.Connection._cuteAt(address)
+
+    @sender.GET
+    def _getSender(self) -> Optional[QObject]:
+      """
+      Reads Qt's data member 'QObject * QObjectPrivate::Connection::sender'.
+      """
+      #  reads the data member QObject * QObjectPrivate::Connection::sender
+      address = self.uglySide.call(
+          'ritual_get_14QObjectPrivate10Connection6sender',
+      )
+      from . import QObject
+      return QObject._cuteAt(address)
+
+    @ref_.GET
+    def _getRef_(self) -> QAtomicInt:
+      """
+      Reads Qt's data member 'QAtomicInt QObjectPrivate::Connection::ref_' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QObjectPrivate::Connection. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QAtomicInt QObjectPrivate::Connection::ref_
+      address = self.uglySide.call(
+          'ritual_get_14QObjectPrivate10Connection4ref_',
+      )
+      from . import QAtomicInt
+      return QAtomicInt._cuteInside(address, self)
+
+    @method_offset.GET
+    def _getMethod_offset(self) -> int:
+      """
+      Reads Qt's data member 'ushort
+      QObjectPrivate::Connection::method_offset'.
+      """
+      #  reads the data member ushort
+      #      QObjectPrivate::Connection::method_offset
+      return self.uglySide.call(
+          'ritual_get_14QObjectPrivate10Connection13method_offset',
+      )
+
+    @method_relative.GET
+    def _getMethod_relative(self) -> int:
+      """
+      Reads Qt's data member 'ushort
+      QObjectPrivate::Connection::method_relative'.
+      """
+      #  reads the data member ushort
+      #      QObjectPrivate::Connection::method_relative
+      return self.uglySide.call(
+          'ritual_get_14QObjectPrivate10Connection15method_relative',
+      )
+
+    @signal_index.GET
+    def _getSignal_index(self) -> int:
+      """
+      Reads Qt's data member 'int QObjectPrivate::Connection::signal_index'.
+      """
+      #  reads the data member int QObjectPrivate::Connection::signal_index
+      return self.uglySide.call(
+          'ritual_get_14QObjectPrivate10Connection12signal_index',
+      )
+
+    @connectionType.GET
+    def _getConnectionType(self) -> int:
+      """
+      Reads Qt's data member 'ushort
+      QObjectPrivate::Connection::connectionType'.
+      """
+      #  reads the data member ushort
+      #      QObjectPrivate::Connection::connectionType
+      return self.uglySide.call(
+          'ritual_get_14QObjectPrivate10Connection14connectionType',
+      )
+
+    @isSlotObject.GET
+    def _getIsSlotObject(self) -> int:
+      """
+      Reads Qt's data member 'ushort
+      QObjectPrivate::Connection::isSlotObject'.
+      """
+      #  reads the data member ushort
+      #      QObjectPrivate::Connection::isSlotObject
+      return self.uglySide.call(
+          'ritual_get_14QObjectPrivate10Connection12isSlotObject',
+      )
+
+    @ownArgumentTypes.GET
+    def _getOwnArgumentTypes(self) -> int:
+      """
+      Reads Qt's data member 'ushort
+      QObjectPrivate::Connection::ownArgumentTypes'.
+      """
+      #  reads the data member ushort
+      #      QObjectPrivate::Connection::ownArgumentTypes
+      return self.uglySide.call(
+          'ritual_get_14QObjectPrivate10Connection16ownArgumentTypes',
+      )
+
+    @isSingleShot.GET
+    def _getIsSingleShot(self) -> int:
+      """
+      Reads Qt's data member 'ushort
+      QObjectPrivate::Connection::isSingleShot'.
+      """
+      #  reads the data member ushort
+      #      QObjectPrivate::Connection::isSingleShot
+      return self.uglySide.call(
+          'ritual_get_14QObjectPrivate10Connection12isSingleShot',
+      )
 
     def method(self) -> int:
       """
@@ -201,6 +356,159 @@ class QObjectPrivate(QObjectData):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @prevConnectionList.SET
+    def _setPrevConnectionList(
+        self,
+        value: QObjectPrivate.Connection,
+    ) -> None:
+      """
+      Writes Qt's data member 'QObjectPrivate::Connection *
+      QObjectPrivate::Connection::prevConnectionList'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (QObjectPrivate.Connection, NoneType)):
+        raise TypeException(
+            'prevConnectionList', value, QObjectPrivate.Connection, NoneType)
+      #  writes the data member Connection *
+      #      QObjectPrivate::Connection::prevConnectionList
+      self.uglySide.call(
+          'ritual_set_14QObjectPrivate10Connection18prevConnectionList',
+          self._addressOf(value),
+      )
+
+    @sender.SET
+    def _setSender(self, value: QObject) -> None:
+      """
+      Writes Qt's data member 'QObject * QObjectPrivate::Connection::sender'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QObject
+      if not isinstance(value, (QObject, NoneType)):
+        raise TypeException('sender', value, QObject, NoneType)
+      #  writes the data member QObject * QObjectPrivate::Connection::sender
+      self.uglySide.call(
+          'ritual_set_14QObjectPrivate10Connection6sender',
+          self._addressOf(value, 'QObject'),
+      )
+
+    @ref_.SET
+    def _setRef_(self, value: QAtomicInt) -> None:
+      """
+      Writes Qt's data member 'QAtomicInt QObjectPrivate::Connection::ref_'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QAtomicInt
+      if not isinstance(value, QAtomicInt):
+        raise TypeException('ref_', value, QAtomicInt)
+      #  writes the data member QAtomicInt QObjectPrivate::Connection::ref_
+      self.uglySide.call(
+          'ritual_set_14QObjectPrivate10Connection4ref_',
+          self._valueOf(value),
+      )
+
+    @method_offset.SET
+    def _setMethod_offset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'ushort
+      QObjectPrivate::Connection::method_offset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('method_offset', value, int)
+      #  writes the data member ushort
+      #      QObjectPrivate::Connection::method_offset
+      self.uglySide.call(
+          'ritual_set_14QObjectPrivate10Connection13method_offset', value,
+      )
+
+    @method_relative.SET
+    def _setMethod_relative(self, value: int) -> None:
+      """
+      Writes Qt's data member 'ushort
+      QObjectPrivate::Connection::method_relative'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('method_relative', value, int)
+      #  writes the data member ushort
+      #      QObjectPrivate::Connection::method_relative
+      self.uglySide.call(
+          'ritual_set_14QObjectPrivate10Connection15method_relative', value,
+      )
+
+    @signal_index.SET
+    def _setSignal_index(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QObjectPrivate::Connection::signal_index'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('signal_index', value, int)
+      #  writes the data member int QObjectPrivate::Connection::signal_index
+      self.uglySide.call(
+          'ritual_set_14QObjectPrivate10Connection12signal_index', value,
+      )
+
+    @connectionType.SET
+    def _setConnectionType(self, value: int) -> None:
+      """
+      Writes Qt's data member 'ushort
+      QObjectPrivate::Connection::connectionType'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('connectionType', value, int)
+      #  writes the data member ushort
+      #      QObjectPrivate::Connection::connectionType
+      self.uglySide.call(
+          'ritual_set_14QObjectPrivate10Connection14connectionType', value,
+      )
+
+    @isSlotObject.SET
+    def _setIsSlotObject(self, value: int) -> None:
+      """
+      Writes Qt's data member 'ushort
+      QObjectPrivate::Connection::isSlotObject'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('isSlotObject', value, int)
+      #  writes the data member ushort
+      #      QObjectPrivate::Connection::isSlotObject
+      self.uglySide.call(
+          'ritual_set_14QObjectPrivate10Connection12isSlotObject', value,
+      )
+
+    @ownArgumentTypes.SET
+    def _setOwnArgumentTypes(self, value: int) -> None:
+      """
+      Writes Qt's data member 'ushort
+      QObjectPrivate::Connection::ownArgumentTypes'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('ownArgumentTypes', value, int)
+      #  writes the data member ushort
+      #      QObjectPrivate::Connection::ownArgumentTypes
+      self.uglySide.call(
+          'ritual_set_14QObjectPrivate10Connection16ownArgumentTypes', value,
+      )
+
+    @isSingleShot.SET
+    def _setIsSingleShot(self, value: int) -> None:
+      """
+      Writes Qt's data member 'ushort
+      QObjectPrivate::Connection::isSingleShot'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('isSingleShot', value, int)
+      #  writes the data member ushort
+      #      QObjectPrivate::Connection::isSingleShot
+      self.uglySide.call(
+          'ritual_set_14QObjectPrivate10Connection12isSingleShot', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -227,6 +535,30 @@ class QObjectPrivate(QObjectData):
       #  QObjectPrivate::Connection::Connection()
       self._noteCreation(QObjectPrivate.Connection, lambda: Rituals.call(
           'ritual_ZN14QObjectPrivate10ConnectionC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QObjectPrivate.Connection) -> None:
+      """
+      Notes what was given, for Qt's
+      'QObjectPrivate::Connection::Connection(const
+      QObjectPrivate::Connection &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qobjectprivate-connection.html#Connection
+
+      Parameters
+      ----------
+
+      other : QObjectPrivate.Connection
+        Passed on as a value: Qt reads the C++ QObjectPrivate::Connection,
+        which stays Python's own.
+      """
+      #  QObjectPrivate::Connection::Connection(const
+      #      QObjectPrivate::Connection &other)
+      self._noteCreation(QObjectPrivate.Connection, lambda: Rituals.call(
+          'ritual_ZN14QObjectPrivate10ConnectionC1ERKS0_',
+          self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -295,8 +627,10 @@ class QObjectPrivate(QObjectData):
 
     Every function of Qt's QObjectPrivate::ConnectionData that has a ritual
     and that Python can call so far, 2 names in all: 'resizeSignalVector',
-    'signalVectorCount'. None can be made from Python: one comes out of a
-    function of another class that gives one back.
+    'signalVectorCount'. It can be made from Python, in 1 way; see
+    '__init__'. The data members of Qt's QObjectPrivate::ConnectionData that
+    Python can read are attributes, 1 in all: 'ref'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -305,11 +639,19 @@ class QObjectPrivate(QObjectData):
       &QObjectPrivate::ConnectionData::connectionsForSignal(int signal)':
       gives 'QObjectPrivate::ConnectionList', which stands beside this class
       inside 'QObjectPrivate' and cannot be named from here.
+    - Qt's 'reads the data member Connection *
+      QObjectPrivate::ConnectionData::senders': gives
+      'QObjectPrivate::Connection', which stands beside this class inside
+      'QObjectPrivate' and cannot be named from here.
+    - Qt's 'reads the data member Sender *
+      QObjectPrivate::ConnectionData::currentSender': gives
+      'QObjectPrivate::Sender', which stands beside this class inside
+      'QObjectPrivate' and cannot be named from here.
 
     What has no ritual
     ------------------
 
-    5 of the 8 functions Qt declares: 3 leans on 'QObjectPrivate; 1 Qt's
+    5 of the 9 functions Qt declares: 3 leans on 'QObjectPrivate; 1 Qt's
     library has no name for it, and its code in Qt's source does not compile
     apart from its file; 1 leans on 'QThreadData.
 
@@ -361,12 +703,34 @@ class QObjectPrivate(QObjectData):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QObjectPrivate::ConnectionData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    ref = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @ref.GET
+    def _getRef(self) -> QAtomicInt:
+      """
+      Reads Qt's data member 'QAtomicInt QObjectPrivate::ConnectionData::ref'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QObjectPrivate::ConnectionData. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QAtomicInt QObjectPrivate::ConnectionData::ref
+      address = self.uglySide.call(
+          'ritual_get_14QObjectPrivate14ConnectionData3ref',
+      )
+      from . import QAtomicInt
+      return QAtomicInt._cuteInside(address, self)
 
     def signalVectorCount(self) -> int:
       """
@@ -385,6 +749,23 @@ class QObjectPrivate(QObjectData):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @ref.SET
+    def _setRef(self, value: QAtomicInt) -> None:
+      """
+      Writes Qt's data member 'QAtomicInt
+      QObjectPrivate::ConnectionData::ref'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QAtomicInt
+      if not isinstance(value, QAtomicInt):
+        raise TypeException('ref', value, QAtomicInt)
+      #  writes the data member QAtomicInt
+      #      QObjectPrivate::ConnectionData::ref
+      self.uglySide.call(
+          'ritual_set_14QObjectPrivate14ConnectionData3ref',
+          self._valueOf(value),
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -396,6 +777,21 @@ class QObjectPrivate(QObjectData):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QObjectPrivate::ConnectionData::ConnectionData()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qobjectprivate-connectiondata.html
+      """
+      #  QObjectPrivate::ConnectionData::ConnectionData()
+      self._noteCreation(QObjectPrivate.ConnectionData, lambda: Rituals.call(
+          'ritual_ZN14QObjectPrivate14ConnectionDataC1Ev',
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -538,9 +934,8 @@ class QObjectPrivate(QObjectData):
     What exists
     -----------
 
-    No function of Qt's QObjectPrivate::ConnectionList yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QObjectPrivate::ConnectionList yet. It can be made
+    from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -605,9 +1000,61 @@ class QObjectPrivate(QObjectData):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ConnectionList:
+      """
+      Gives a new QObjectPrivate::ConnectionList made by Qt's copy
+      constructor: a C++ QObjectPrivate::ConnectionList of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QObjectPrivate.ConnectionList(self)
+
+    def __deepcopy__(self, memo: dict) -> ConnectionList:
+      """As '__copy__': C++ copies a QObjectPrivate::ConnectionList whole."""
+      return QObjectPrivate.ConnectionList(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QObjectPrivate::ConnectionList::ConnectionList()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qobjectprivate-connectionlist.html
+      """
+      #  QObjectPrivate::ConnectionList::ConnectionList()
+      self._noteCreation(QObjectPrivate.ConnectionList, lambda: Rituals.call(
+          'ritual_ZN14QObjectPrivate14ConnectionListC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QObjectPrivate.ConnectionList) -> None:
+      """
+      Notes what was given, for Qt's
+      'QObjectPrivate::ConnectionList::ConnectionList(const
+      QObjectPrivate::ConnectionList &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qobjectprivate-connectionlist.html
+
+      Parameters
+      ----------
+
+      other : QObjectPrivate.ConnectionList
+        Passed on as a value: Qt reads the C++
+        QObjectPrivate::ConnectionList, which stays Python's own.
+      """
+      #  QObjectPrivate::ConnectionList::ConnectionList(const
+      #      QObjectPrivate::ConnectionList &other)
+      self._noteCreation(QObjectPrivate.ConnectionList, lambda: Rituals.call(
+          'ritual_ZN14QObjectPrivate14ConnectionListC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -643,9 +1090,8 @@ class QObjectPrivate(QObjectData):
     What exists
     -----------
 
-    No function of Qt's QObjectPrivate::ConnectionOrSignalVector yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QObjectPrivate::ConnectionOrSignalVector yet. It can
+    be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -714,9 +1160,67 @@ class QObjectPrivate(QObjectData):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ConnectionOrSignalVector:
+      """
+      Gives a new QObjectPrivate::ConnectionOrSignalVector made by Qt's copy
+      constructor: a C++ QObjectPrivate::ConnectionOrSignalVector of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QObjectPrivate.ConnectionOrSignalVector(self)
+
+    def __deepcopy__(self, memo: dict) -> ConnectionOrSignalVector:
+      """As '__copy__': C++ copies a QObjectPrivate::ConnectionOrSignalVector whole."""
+      return QObjectPrivate.ConnectionOrSignalVector(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QObjectPrivate::ConnectionOrSignalVector::ConnectionOrSignalVector()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qobjectprivate-connectionorsignalvector.html
+      """
+      #  QObjectPrivate::ConnectionOrSignalVector::ConnectionOrSignalVector()
+      self._noteCreation(
+          QObjectPrivate.ConnectionOrSignalVector, lambda: Rituals.call(
+              'ritual_ZN14QObjectPrivate24ConnectionOrSignalVectorC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QObjectPrivate.ConnectionOrSignalVector,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QObjectPrivate::ConnectionOrSignalVector::ConnectionOrSignalVector(
+      const QObjectPrivate::ConnectionOrSignalVector &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qobjectprivate-connectionorsignalvector.html
+
+      Parameters
+      ----------
+
+      other : QObjectPrivate.ConnectionOrSignalVector
+        Passed on as a value: Qt reads the C++
+        QObjectPrivate::ConnectionOrSignalVector, which stays Python's own.
+      """
+      #  QObjectPrivate::ConnectionOrSignalVector::
+      #      ConnectionOrSignalVector(const
+      #      QObjectPrivate::ConnectionOrSignalVector &other)
+      self._noteCreation(
+          QObjectPrivate.ConnectionOrSignalVector, lambda: Rituals.call(
+              'ritual_ZN14QObjectPrivate24ConnectionOrSignalVectorC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -754,7 +1258,9 @@ class QObjectPrivate(QObjectData):
     Every function of Qt's QObjectPrivate::ExtraData that has a ritual and
     that Python can call so far, 3 names in all: 'setObjectNameForwarder',
     'nameChangedForwarder', '_qt_property_objectName_offset'. It can be made
-    from Python, in 1 way; see '__init__'.
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QObjectPrivate::ExtraData that Python can read are attributes, 3 in all:
+    'propertyNames', 'propertyValues', 'parent'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -762,6 +1268,10 @@ class QObjectPrivate(QObjectData):
     - Qt's 'QObjectPrivate::ExtraData::~ExtraData()': the destructor: Python
       removes its C++ QObjectPrivate::ExtraData by it, and has no other use
       for it.
+    - Qt's 'reads the data member QList<Qt::TimerId>
+      QObjectPrivate::ExtraData::runningTimers': a list of the enum
+      'Qt::TimerId', which no class declares, so no class has the rituals of
+      its list.
 
     What to expect
     --------------
@@ -827,6 +1337,15 @@ class QObjectPrivate(QObjectData):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QObjectPrivate::ExtraData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    propertyNames = Field()
+    propertyValues = Field()
+    parent = Field()
 
     #  Virtual Variables
 
@@ -834,9 +1353,108 @@ class QObjectPrivate(QObjectData):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @propertyNames.GET
+    def _getPropertyNames(self) -> QList[QByteArray]:
+      """
+      Reads Qt's data member 'QList<QByteArray>
+      QObjectPrivate::ExtraData::propertyNames' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QObjectPrivate::ExtraData. It keeps this object alive while it is held.
+      """
+      #  reads the data member QList<QByteArray>
+      #      QObjectPrivate::ExtraData::propertyNames
+      address = self.uglySide.call(
+          'ritual_get_14QObjectPrivate9ExtraData13propertyNames',
+      )
+      from . import QByteArray
+      return QList[QByteArray]._cuteInside(address, self)
+
+    @propertyValues.GET
+    def _getPropertyValues(self) -> QList[QVariant]:
+      """
+      Reads Qt's data member 'QList<QVariant>
+      QObjectPrivate::ExtraData::propertyValues' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QObjectPrivate::ExtraData. It keeps this object alive while it is held.
+      """
+      #  reads the data member QList<QVariant>
+      #      QObjectPrivate::ExtraData::propertyValues
+      address = self.uglySide.call(
+          'ritual_get_14QObjectPrivate9ExtraData14propertyValues',
+      )
+      from . import QVariant
+      return QList[QVariant]._cuteInside(address, self)
+
+    @parent.GET
+    def _getParent(self) -> Optional[QObjectPrivate]:
+      """
+      Reads Qt's data member 'QObjectPrivate *
+      QObjectPrivate::ExtraData::parent'.
+      """
+      #  reads the data member QObjectPrivate *
+      #      QObjectPrivate::ExtraData::parent
+      address = self.uglySide.call(
+          'ritual_get_14QObjectPrivate9ExtraData6parent',
+      )
+      return QObjectPrivate._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @propertyNames.SET
+    def _setPropertyNames(self, value: QList[QByteArray]) -> None:
+      """
+      Writes Qt's data member 'QList<QByteArray>
+      QObjectPrivate::ExtraData::propertyNames'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QByteArray
+      if isinstance(value, (list, tuple)):
+        value = QList[QByteArray](value)
+      if not isinstance(value, QList[QByteArray]):
+        raise TypeException('propertyNames', value, QList[QByteArray])
+      #  writes the data member QList<QByteArray>
+      #      QObjectPrivate::ExtraData::propertyNames
+      self.uglySide.call(
+          'ritual_set_14QObjectPrivate9ExtraData13propertyNames',
+          self._valueOf(value),
+      )
+
+    @propertyValues.SET
+    def _setPropertyValues(self, value: QList[QVariant]) -> None:
+      """
+      Writes Qt's data member 'QList<QVariant>
+      QObjectPrivate::ExtraData::propertyValues'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QVariant
+      if isinstance(value, (list, tuple)):
+        value = QList[QVariant](value)
+      if not isinstance(value, QList[QVariant]):
+        raise TypeException('propertyValues', value, QList[QVariant])
+      #  writes the data member QList<QVariant>
+      #      QObjectPrivate::ExtraData::propertyValues
+      self.uglySide.call(
+          'ritual_set_14QObjectPrivate9ExtraData14propertyValues',
+          self._valueOf(value),
+      )
+
+    @parent.SET
+    def _setParent(self, value: QObjectPrivate) -> None:
+      """
+      Writes Qt's data member 'QObjectPrivate *
+      QObjectPrivate::ExtraData::parent'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      if not isinstance(value, (QObjectPrivate, NoneType)):
+        raise TypeException('parent', value, QObjectPrivate, NoneType)
+      #  writes the data member QObjectPrivate *
+      #      QObjectPrivate::ExtraData::parent
+      self.uglySide.call(
+          'ritual_set_14QObjectPrivate9ExtraData6parent',
+          self._addressOf(value, 'QObjectPrivate'),
+      )
 
     @overload(str)
     def setObjectNameForwarder(self, name: str) -> None:
@@ -870,6 +1488,18 @@ class QObjectPrivate(QObjectData):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ExtraData:
+      """
+      Gives a new QObjectPrivate::ExtraData made by Qt's copy constructor: a
+      C++ QObjectPrivate::ExtraData of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QObjectPrivate.ExtraData(self)
+
+    def __deepcopy__(self, memo: dict) -> ExtraData:
+      """As '__copy__': C++ copies a QObjectPrivate::ExtraData whole."""
+      return QObjectPrivate.ExtraData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -896,6 +1526,30 @@ class QObjectPrivate(QObjectData):
       self._noteCreation(QObjectPrivate.ExtraData, lambda: Rituals.call(
           'ritual_ZN14QObjectPrivate9ExtraDataC1EPS_',
           self._addressOf(ptr, 'QObjectPrivate'),
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QObjectPrivate.ExtraData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QObjectPrivate::ExtraData::ExtraData(const QObjectPrivate::ExtraData
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qobjectprivate-extradata.html#ExtraData
+
+      Parameters
+      ----------
+
+      other : QObjectPrivate.ExtraData
+        Passed on as a value: Qt reads the C++ QObjectPrivate::ExtraData,
+        which stays Python's own.
+      """
+      #  QObjectPrivate::ExtraData::ExtraData(const QObjectPrivate::ExtraData
+      #      &other)
+      self._noteCreation(QObjectPrivate.ExtraData, lambda: Rituals.call(
+          'ritual_ZN14QObjectPrivate9ExtraDataC1ERKS0_',
+          self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -954,9 +1608,10 @@ class QObjectPrivate(QObjectData):
     -----------
 
     Every function of Qt's QObjectPrivate::Sender that has a ritual and that
-    Python can call so far, 1 name in all: 'receiverDeleted'. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    Python can call so far, 1 name in all: 'receiverDeleted'. It can be made
+    from Python, in 1 way; see '__init__'. The data members of Qt's
+    QObjectPrivate::Sender that Python can read are attributes, 4 in all:
+    'previous', 'receiver', 'sender', 'signal'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -981,9 +1636,6 @@ class QObjectPrivate(QObjectData):
       there is as in C++.
     - A function giving a QObjectPrivate::Sender back gives a copy the ritual
       made for Python, in a new cute QObjectPrivate::Sender.
-    - Each name of Qt's QObjectPrivate::Sender that has no cute function yet,
-      '__init__', holds a function that raises 'NotImplementedError', and its
-      docstring says why.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1008,6 +1660,15 @@ class QObjectPrivate(QObjectData):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QObjectPrivate::Sender, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    previous = Field()
+    receiver = Field()
+    sender = Field()
+    signal = Field()
 
     #  Virtual Variables
 
@@ -1015,9 +1676,110 @@ class QObjectPrivate(QObjectData):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @previous.GET
+    def _getPrevious(self) -> Optional[QObjectPrivate.Sender]:
+      """
+      Reads Qt's data member 'QObjectPrivate::Sender *
+      QObjectPrivate::Sender::previous'.
+      """
+      #  reads the data member Sender * QObjectPrivate::Sender::previous
+      address = self.uglySide.call(
+          'ritual_get_14QObjectPrivate6Sender8previous',
+      )
+      return QObjectPrivate.Sender._cuteAt(address)
+
+    @receiver.GET
+    def _getReceiver(self) -> Optional[QObject]:
+      """
+      Reads Qt's data member 'QObject * QObjectPrivate::Sender::receiver'.
+      """
+      #  reads the data member QObject * QObjectPrivate::Sender::receiver
+      address = self.uglySide.call(
+          'ritual_get_14QObjectPrivate6Sender8receiver',
+      )
+      from . import QObject
+      return QObject._cuteAt(address)
+
+    @sender.GET
+    def _getSender(self) -> Optional[QObject]:
+      """
+      Reads Qt's data member 'QObject * QObjectPrivate::Sender::sender'.
+      """
+      #  reads the data member QObject * QObjectPrivate::Sender::sender
+      address = self.uglySide.call(
+          'ritual_get_14QObjectPrivate6Sender6sender',
+      )
+      from . import QObject
+      return QObject._cuteAt(address)
+
+    @signal.GET
+    def _getSignal(self) -> int:
+      """
+      Reads Qt's data member 'int QObjectPrivate::Sender::signal'.
+      """
+      #  reads the data member int QObjectPrivate::Sender::signal
+      return self.uglySide.call('ritual_get_14QObjectPrivate6Sender6signal')
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @previous.SET
+    def _setPrevious(self, value: QObjectPrivate.Sender) -> None:
+      """
+      Writes Qt's data member 'QObjectPrivate::Sender *
+      QObjectPrivate::Sender::previous'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      if not isinstance(value, (QObjectPrivate.Sender, NoneType)):
+        raise TypeException(
+            'previous', value, QObjectPrivate.Sender, NoneType)
+      #  writes the data member Sender * QObjectPrivate::Sender::previous
+      self.uglySide.call(
+          'ritual_set_14QObjectPrivate6Sender8previous',
+          self._addressOf(value),
+      )
+
+    @receiver.SET
+    def _setReceiver(self, value: QObject) -> None:
+      """
+      Writes Qt's data member 'QObject * QObjectPrivate::Sender::receiver'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QObject
+      if not isinstance(value, (QObject, NoneType)):
+        raise TypeException('receiver', value, QObject, NoneType)
+      #  writes the data member QObject * QObjectPrivate::Sender::receiver
+      self.uglySide.call(
+          'ritual_set_14QObjectPrivate6Sender8receiver',
+          self._addressOf(value, 'QObject'),
+      )
+
+    @sender.SET
+    def _setSender(self, value: QObject) -> None:
+      """
+      Writes Qt's data member 'QObject * QObjectPrivate::Sender::sender'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QObject
+      if not isinstance(value, (QObject, NoneType)):
+        raise TypeException('sender', value, QObject, NoneType)
+      #  writes the data member QObject * QObjectPrivate::Sender::sender
+      self.uglySide.call(
+          'ritual_set_14QObjectPrivate6Sender6sender',
+          self._addressOf(value, 'QObject'),
+      )
+
+    @signal.SET
+    def _setSignal(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QObjectPrivate::Sender::signal'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('signal', value, int)
+      #  writes the data member int QObjectPrivate::Sender::signal
+      self.uglySide.call('ritual_set_14QObjectPrivate6Sender6signal', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1027,24 +1789,42 @@ class QObjectPrivate(QObjectData):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Sender:
+      """
+      Gives a new QObjectPrivate::Sender made by Qt's copy constructor: a C++
+      QObjectPrivate::Sender of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QObjectPrivate.Sender(self)
+
+    def __deepcopy__(self, memo: dict) -> Sender:
+      """As '__copy__': C++ copies a QObjectPrivate::Sender whole."""
+      return QObjectPrivate.Sender(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def __init__(*__, **_) -> Never:
+    @overload(THIS)
+    def __init__(self, other: QObjectPrivate.Sender) -> None:
       """
-      Qt's 'QObjectPrivate::Sender::Sender(QObject *receiver, QObject
-      *sender, int signal, ConnectionData *receiverConnections)': names
-      'QObjectPrivate::ConnectionData', which stands beside this class inside
-      'QObjectPrivate' and cannot be named from here.
+      Notes what was given, for Qt's 'QObjectPrivate::Sender::Sender(const
+      QObjectPrivate::Sender &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qobjectprivate-sender.html#Sender
+
+      Parameters
+      ----------
+
+      other : QObjectPrivate.Sender
+        Passed on as a value: Qt reads the C++ QObjectPrivate::Sender, which
+        stays Python's own.
       """
-      raise NotImplementedError(
-          "'QObjectPrivate.Sender.__init__' has no cute function yet. Qt's "
-          "'QObjectPrivate::Sender::Sender(QObject *receiver, QObject "
-          "*sender, int signal, ConnectionData *receiverConnections)': "
-          "names 'QObjectPrivate::ConnectionData', which stands beside this "
-          "class inside 'QObjectPrivate' and cannot be named from here.")
+      #  QObjectPrivate::Sender::Sender(const QObjectPrivate::Sender &other)
+      self._noteCreation(QObjectPrivate.Sender, lambda: Rituals.call(
+          'ritual_ZN14QObjectPrivate6SenderC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1092,9 +1872,10 @@ class QObjectPrivate(QObjectData):
     -----------
 
     Every function of Qt's QObjectPrivate::SignalVector that has a ritual and
-    that Python can call so far, 1 name in all: 'count'. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    that Python can call so far, 1 name in all: 'count'. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QObjectPrivate::SignalVector that Python can read are attributes, 1 in
+    all: 'allocated'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1148,12 +1929,31 @@ class QObjectPrivate(QObjectData):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QObjectPrivate::SignalVector, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    allocated = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @allocated.GET
+    def _getAllocated(self) -> int:
+      """
+      Reads Qt's data member 'quintptr
+      QObjectPrivate::SignalVector::allocated'.
+      """
+      #  reads the data member quintptr
+      #      QObjectPrivate::SignalVector::allocated
+      return self.uglySide.call(
+          'ritual_get_14QObjectPrivate12SignalVector9allocated',
+      )
 
     def count(self) -> int:
       """
@@ -1171,6 +1971,21 @@ class QObjectPrivate(QObjectData):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @allocated.SET
+    def _setAllocated(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quintptr
+      QObjectPrivate::SignalVector::allocated'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('allocated', value, int)
+      #  writes the data member quintptr
+      #      QObjectPrivate::SignalVector::allocated
+      self.uglySide.call(
+          'ritual_set_14QObjectPrivate12SignalVector9allocated', value,
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1179,9 +1994,61 @@ class QObjectPrivate(QObjectData):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> SignalVector:
+      """
+      Gives a new QObjectPrivate::SignalVector made by Qt's copy constructor:
+      a C++ QObjectPrivate::SignalVector of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QObjectPrivate.SignalVector(self)
+
+    def __deepcopy__(self, memo: dict) -> SignalVector:
+      """As '__copy__': C++ copies a QObjectPrivate::SignalVector whole."""
+      return QObjectPrivate.SignalVector(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QObjectPrivate::SignalVector::SignalVector()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qobjectprivate-signalvector.html#SignalVector
+      """
+      #  QObjectPrivate::SignalVector::SignalVector()
+      self._noteCreation(QObjectPrivate.SignalVector, lambda: Rituals.call(
+          'ritual_ZN14QObjectPrivate12SignalVectorC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QObjectPrivate.SignalVector) -> None:
+      """
+      Notes what was given, for Qt's
+      'QObjectPrivate::SignalVector::SignalVector(const
+      QObjectPrivate::SignalVector &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qobjectprivate-signalvector.html#SignalVector
+
+      Parameters
+      ----------
+
+      other : QObjectPrivate.SignalVector
+        Passed on as a value: Qt reads the C++ QObjectPrivate::SignalVector,
+        which stays Python's own.
+      """
+      #  QObjectPrivate::SignalVector::SignalVector(const
+      #      QObjectPrivate::SignalVector &other)
+      self._noteCreation(QObjectPrivate.SignalVector, lambda: Rituals.call(
+          'ritual_ZN14QObjectPrivate12SignalVectorC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1237,7 +2104,9 @@ class QObjectPrivate(QObjectData):
     -----------
 
     No function of Qt's QObjectPrivate::TaggedSignalVector yet. It can be
-    made from Python, in 1 way; see '__init__'.
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QObjectPrivate::TaggedSignalVector that Python can read are attributes, 1
+    in all: 'c'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1302,6 +2171,13 @@ class QObjectPrivate(QObjectData):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QObjectPrivate::TaggedSignalVector, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    c = Field()
 
     #  Virtual Variables
 
@@ -1309,9 +2185,35 @@ class QObjectPrivate(QObjectData):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @c.GET
+    def _getC(self) -> int:
+      """
+      Reads Qt's data member 'quintptr
+      QObjectPrivate::TaggedSignalVector::c'.
+      """
+      #  reads the data member quintptr QObjectPrivate::TaggedSignalVector::c
+      return self.uglySide.call(
+          'ritual_get_14QObjectPrivate18TaggedSignalVector1c',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @c.SET
+    def _setC(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quintptr
+      QObjectPrivate::TaggedSignalVector::c'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('c', value, int)
+      #  writes the data member quintptr
+      #      QObjectPrivate::TaggedSignalVector::c
+      self.uglySide.call(
+          'ritual_set_14QObjectPrivate18TaggedSignalVector1c', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1320,6 +2222,18 @@ class QObjectPrivate(QObjectData):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> TaggedSignalVector:
+      """
+      Gives a new QObjectPrivate::TaggedSignalVector made by Qt's copy
+      constructor: a C++ QObjectPrivate::TaggedSignalVector of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QObjectPrivate.TaggedSignalVector(self)
+
+    def __deepcopy__(self, memo: dict) -> TaggedSignalVector:
+      """As '__copy__': C++ copies a QObjectPrivate::TaggedSignalVector whole."""
+      return QObjectPrivate.TaggedSignalVector(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1339,6 +2253,32 @@ class QObjectPrivate(QObjectData):
       self._noteCreation(
           QObjectPrivate.TaggedSignalVector, lambda: Rituals.call(
               'ritual_ZN14QObjectPrivate18TaggedSignalVectorC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QObjectPrivate.TaggedSignalVector) -> None:
+      """
+      Notes what was given, for Qt's
+      'QObjectPrivate::TaggedSignalVector::TaggedSignalVector(const
+      QObjectPrivate::TaggedSignalVector &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qobjectprivate-taggedsignalvector.html
+
+      Parameters
+      ----------
+
+      other : QObjectPrivate.TaggedSignalVector
+        Passed on as a value: Qt reads the C++
+        QObjectPrivate::TaggedSignalVector, which stays Python's own.
+      """
+      #  QObjectPrivate::TaggedSignalVector::TaggedSignalVector(const
+      #      QObjectPrivate::TaggedSignalVector &other)
+      self._noteCreation(
+          QObjectPrivate.TaggedSignalVector, lambda: Rituals.call(
+              'ritual_ZN14QObjectPrivate18TaggedSignalVectorC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1444,12 +2384,30 @@ class QObjectPrivate(QObjectData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QObjectPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  extraData = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @extraData.GET
+  def _getExtraData(self) -> Optional[ExtraData]:
+    """
+    Reads Qt's data member 'QObjectPrivate::ExtraData *
+    QObjectPrivate::extraData'.
+    """
+    #  reads the data member ExtraData * QObjectPrivate::extraData
+    address = self._callAs(
+        'QObjectPrivate', 'ritual_get_14QObjectPrivate9extraData',
+    )
+    return QObjectPrivate.ExtraData._cuteAt(address)
 
   @overload(str)
   @overload(NoneType)
@@ -1558,6 +2516,22 @@ class QObjectPrivate(QObjectData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @extraData.SET
+  def _setExtraData(self, value: ExtraData) -> None:
+    """
+    Writes Qt's data member 'QObjectPrivate::ExtraData *
+    QObjectPrivate::extraData'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, (QObjectPrivate.ExtraData, NoneType)):
+      raise TypeException(
+          'extraData', value, QObjectPrivate.ExtraData, NoneType)
+    #  writes the data member ExtraData * QObjectPrivate::extraData
+    self._callAs(
+        'QObjectPrivate', 'ritual_set_14QObjectPrivate9extraData',
+        self._addressOf(value),
+    )
 
   @overload(str)
   def setObjectNameWithoutBindings(self, name: str) -> None:

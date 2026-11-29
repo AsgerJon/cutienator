@@ -18,6 +18,7 @@ from worktoy.dispatch import overload
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtGui import QAccessible
 from ..QtQuick import QAccessibleQuickItem
 
@@ -50,15 +51,8 @@ class QAccessibleQuickControl(QAccessibleQuickItem):
   -----------
 
   Every function of Qt's QAccessibleQuickControl that has a ritual and that
-  Python can call so far, 2 names in all: 'attributeValue', 'control'. It can
-  be made from Python, in 1 way; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QList<QAccessible::Attribute>
-    QAccessibleQuickControl::attributeKeys() const': gives a type Python has
-    no way to take yet.
+  Python can call so far, 3 names in all: 'attributeKeys', 'attributeValue',
+  'control'. It can be made from Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -102,6 +96,27 @@ class QAccessibleQuickControl(QAccessibleQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def attributeKeys(self) -> QList[QAccessible.Attribute]:
+    """
+    Calls Qt's 'QList<QAccessible::Attribute>
+    QAccessibleQuickControl::attributeKeys() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessiblequickcontrol.html#attributeKeys
+
+    Returns
+    -------
+
+    QList[QAccessible.Attribute]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QAccessible::Attribute> QAccessibleQuickControl::attributeKeys()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK23QAccessibleQuickControl13attributeKeysEv',
+    )
+    return QList[QAccessible.Attribute]._cuteOwning(address)
 
   @overload(QAccessible.Attribute)
   def attributeValue(self, key: QAccessible.Attribute) -> QVariant:

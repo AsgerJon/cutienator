@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -24,6 +26,10 @@ from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QRenderSettingsPrivate(Qt3DCore.QComponentPrivate):
@@ -43,7 +49,10 @@ class QRenderSettingsPrivate(Qt3DCore.QComponentPrivate):
   '_q_onPickingMethodChanged', '_q_onPickResultModeChanged',
   '_q_onFaceOrientationPickingModeChanged',
   '_q_onWorldSpaceToleranceChanged', 'q_func'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QRenderSettingsPrivate that Python can read are attributes, 2
+  in all: 'm_activeFrameGraph', 'm_renderPolicy'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,6 +96,13 @@ class QRenderSettingsPrivate(Qt3DCore.QComponentPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QRenderSettingsPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_activeFrameGraph = Field()
+  m_renderPolicy = Field()
 
   #  Virtual Variables
 
@@ -94,9 +110,76 @@ class QRenderSettingsPrivate(Qt3DCore.QComponentPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_activeFrameGraph.GET
+  def _getM_activeFrameGraph(self) -> Optional[Qt3DRender.QFrameGraphNode]:
+    """
+    Reads Qt's data member 'Qt3DRender::QFrameGraphNode *
+    Qt3DRender::QRenderSettingsPrivate::m_activeFrameGraph'.
+    """
+    #  reads the data member QFrameGraphNode *
+    #      Qt3DRender::QRenderSettingsPrivate::m_activeFrameGraph
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender22QRenderSettingsPrivate18m_activeFrameGrap'
+        'h',
+    )
+    return Qt3DRender.QFrameGraphNode._cuteAt(address)
+
+  @m_renderPolicy.GET
+  def _getM_renderPolicy(self) -> Qt3DRender.QRenderSettings.RenderPolicy:
+    """
+    Reads Qt's data member 'Qt3DRender::QRenderSettings::RenderPolicy
+    Qt3DRender::QRenderSettingsPrivate::m_renderPolicy'.
+    """
+    #  reads the data member QRenderSettings::RenderPolicy
+    #      Qt3DRender::QRenderSettingsPrivate::m_renderPolicy
+    return Qt3DRender.QRenderSettings.RenderPolicy(self.uglySide.call(
+        'ritual_get_10Qt3DRender22QRenderSettingsPrivate14m_renderPolicy',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_activeFrameGraph.SET
+  def _setM_activeFrameGraph(
+      self,
+      value: Qt3DRender.QFrameGraphNode,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QFrameGraphNode *
+    Qt3DRender::QRenderSettingsPrivate::m_activeFrameGraph'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QFrameGraphNode, NoneType)):
+      raise TypeException(
+          'm_activeFrameGraph', value, Qt3DRender.QFrameGraphNode, NoneType)
+    #  writes the data member QFrameGraphNode *
+    #      Qt3DRender::QRenderSettingsPrivate::m_activeFrameGraph
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender22QRenderSettingsPrivate18m_activeFrameGrap'
+        'h',
+        self._addressOf(value),
+    )
+
+  @m_renderPolicy.SET
+  def _setM_renderPolicy(
+      self,
+      value: Qt3DRender.QRenderSettings.RenderPolicy,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QRenderSettings::RenderPolicy
+    Qt3DRender::QRenderSettingsPrivate::m_renderPolicy'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QRenderSettings.RenderPolicy):
+      raise TypeException(
+          'm_renderPolicy', value, Qt3DRender.QRenderSettings.RenderPolicy)
+    #  writes the data member QRenderSettings::RenderPolicy
+    #      Qt3DRender::QRenderSettingsPrivate::m_renderPolicy
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender22QRenderSettingsPrivate14m_renderPolicy',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

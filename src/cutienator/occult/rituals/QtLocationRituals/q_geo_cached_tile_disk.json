@@ -5,6 +5,20 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN18QGeoCachedTileDiskD1Ev": ["nothing", "address"]
+    "ritual_ZN18QGeoCachedTileDiskD1Ev": ["nothing", "address"],
+    "ritual_ZN18QGeoCachedTileDiskC1Ev": ["address"],
+    "ritual_ZN18QGeoCachedTileDiskC1ERKS_": ["address", "address"],
+    "ritual_get_18QGeoCachedTileDisk4spec": ["address", "address"],
+    "ritual_set_18QGeoCachedTileDisk4spec": ["nothing", "address", "address"],
+    "ritual_get_18QGeoCachedTileDisk8filename": ["text", "address"],
+    "ritual_set_18QGeoCachedTileDisk8filename": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QGeoCachedTileDisk6format": ["text", "address"],
+    "ritual_set_18QGeoCachedTileDisk6format": ["nothing", "address", "text"],
+    "ritual_get_18QGeoCachedTileDisk5cache": ["address", "address"],
+    "ritual_set_18QGeoCachedTileDisk5cache": [
+      "nothing", "address", "address"
+    ]
   }
 }

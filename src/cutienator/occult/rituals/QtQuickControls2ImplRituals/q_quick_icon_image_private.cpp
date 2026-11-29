@@ -402,3 +402,73 @@ bool ritual_own_ZN22QQuickIconImagePrivate22updateDevicePixelRatioEd(
   return self->QQuickIconImagePrivate::updateDevicePixelRatio(
       targetDevicePixelRatio);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QUrl QQuickIconImagePrivate::source
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_22QQuickIconImagePrivate6source(
+    QQuickIconImagePrivate *self) {
+  return &self->source;
+}
+
+//  reads the data member QColor QQuickIconImagePrivate::color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_22QQuickIconImagePrivate5color(
+    QQuickIconImagePrivate *self) {
+  return &self->color;
+}
+
+//  reads the data member QThemeIconInfo QQuickIconImagePrivate::icon
+extern "C" Q_DECL_EXPORT
+QThemeIconInfo *ritual_get_22QQuickIconImagePrivate4icon(
+    QQuickIconImagePrivate *self) {
+  return &self->icon;
+}
+
+//  reads the data member bool QQuickIconImagePrivate::updatingIcon
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickIconImagePrivate12updatingIcon(
+    QQuickIconImagePrivate *self) {
+  return self->updatingIcon;
+}
+
+//  writes the data member bool QQuickIconImagePrivate::updatingIcon
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickIconImagePrivate12updatingIcon(
+    QQuickIconImagePrivate *self,
+    bool value) {
+  self->updatingIcon = value;
+}
+
+//  reads the data member bool QQuickIconImagePrivate::isThemeIcon
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickIconImagePrivate11isThemeIcon(
+    QQuickIconImagePrivate *self) {
+  return self->isThemeIcon;
+}
+
+//  writes the data member bool QQuickIconImagePrivate::isThemeIcon
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickIconImagePrivate11isThemeIcon(
+    QQuickIconImagePrivate *self,
+    bool value) {
+  self->isThemeIcon = value;
+}
+
+//  reads the data member bool QQuickIconImagePrivate::updatingFillMode
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickIconImagePrivate16updatingFillMode(
+    QQuickIconImagePrivate *self) {
+  return self->updatingFillMode;
+}
+
+//  writes the data member bool QQuickIconImagePrivate::updatingFillMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickIconImagePrivate16updatingFillMode(
+    QQuickIconImagePrivate *self,
+    bool value) {
+  self->updatingFillMode = value;
+}

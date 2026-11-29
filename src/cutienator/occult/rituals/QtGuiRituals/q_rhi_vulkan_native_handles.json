@@ -5,6 +5,42 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN23QRhiVulkanNativeHandlesD1Ev": ["nothing", "address"]
+    "ritual_ZN23QRhiVulkanNativeHandlesD1Ev": ["nothing", "address"],
+    "ritual_ZN23QRhiVulkanNativeHandlesC1Ev": ["address"],
+    "ritual_ZN23QRhiVulkanNativeHandlesC1ERKS_": ["address", "address"],
+    "ritual_get_23QRhiVulkanNativeHandles7physDev": ["address", "address"],
+    "ritual_set_23QRhiVulkanNativeHandles7physDev": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QRhiVulkanNativeHandles3dev": ["address", "address"],
+    "ritual_set_23QRhiVulkanNativeHandles3dev": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QRhiVulkanNativeHandles17gfxQueueFamilyIdx": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QRhiVulkanNativeHandles17gfxQueueFamilyIdx": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QRhiVulkanNativeHandles11gfxQueueIdx": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QRhiVulkanNativeHandles11gfxQueueIdx": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QRhiVulkanNativeHandles13vmemAllocator": [
+      "address", "address"
+    ],
+    "ritual_set_23QRhiVulkanNativeHandles13vmemAllocator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QRhiVulkanNativeHandles8gfxQueue": ["address", "address"],
+    "ritual_set_23QRhiVulkanNativeHandles8gfxQueue": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QRhiVulkanNativeHandles4inst": ["address", "address"],
+    "ritual_set_23QRhiVulkanNativeHandles4inst": [
+      "nothing", "address", "address"
+    ]
   }
 }

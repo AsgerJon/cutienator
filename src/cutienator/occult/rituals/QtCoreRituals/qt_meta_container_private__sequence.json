@@ -93,6 +93,9 @@
     ],
     "ritual_ZN22QtMetaContainerPrivate8SequenceC2I5QListI8QVariantEEEPT_": [
       "address", "address"
+    ],
+    "ritual_ZN22QtMetaContainerPrivate8SequenceC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

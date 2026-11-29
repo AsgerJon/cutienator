@@ -14,7 +14,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSSGRhiRenderableTexture(CuteMixin, metaclass=MetaCute):
@@ -31,8 +44,10 @@ class QSSGRhiRenderableTexture(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSSGRhiRenderableTexture that has a ritual and that
   Python can call so far, 3 names in all: 'isValid', 'resetRenderTarget',
-  'reset'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'reset'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's QSSGRhiRenderableTexture that Python can read are
+  attributes, 5 in all: 'texture', 'depthStencil', 'depthTexture', 'rpDesc',
+  'rt'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,12 +92,88 @@ class QSSGRhiRenderableTexture(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRhiRenderableTexture, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  texture = Field()
+  depthStencil = Field()
+  depthTexture = Field()
+  rpDesc = Field()
+  rt = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @texture.GET
+  def _getTexture(self) -> Optional[QRhiTexture]:
+    """
+    Reads Qt's data member 'QRhiTexture * QSSGRhiRenderableTexture::texture'.
+    """
+    #  reads the data member QRhiTexture * QSSGRhiRenderableTexture::texture
+    address = self.uglySide.call(
+        'ritual_get_24QSSGRhiRenderableTexture7texture',
+    )
+    from ..QtGui import QRhiTexture
+    return QRhiTexture._cuteAt(address)
+
+  @depthStencil.GET
+  def _getDepthStencil(self) -> Optional[QRhiRenderBuffer]:
+    """
+    Reads Qt's data member 'QRhiRenderBuffer *
+    QSSGRhiRenderableTexture::depthStencil'.
+    """
+    #  reads the data member QRhiRenderBuffer *
+    #      QSSGRhiRenderableTexture::depthStencil
+    address = self.uglySide.call(
+        'ritual_get_24QSSGRhiRenderableTexture12depthStencil',
+    )
+    from ..QtGui import QRhiRenderBuffer
+    return QRhiRenderBuffer._cuteAt(address)
+
+  @depthTexture.GET
+  def _getDepthTexture(self) -> Optional[QRhiTexture]:
+    """
+    Reads Qt's data member 'QRhiTexture *
+    QSSGRhiRenderableTexture::depthTexture'.
+    """
+    #  reads the data member QRhiTexture *
+    #      QSSGRhiRenderableTexture::depthTexture
+    address = self.uglySide.call(
+        'ritual_get_24QSSGRhiRenderableTexture12depthTexture',
+    )
+    from ..QtGui import QRhiTexture
+    return QRhiTexture._cuteAt(address)
+
+  @rpDesc.GET
+  def _getRpDesc(self) -> Optional[QRhiRenderPassDescriptor]:
+    """
+    Reads Qt's data member 'QRhiRenderPassDescriptor *
+    QSSGRhiRenderableTexture::rpDesc'.
+    """
+    #  reads the data member QRhiRenderPassDescriptor *
+    #      QSSGRhiRenderableTexture::rpDesc
+    address = self.uglySide.call(
+        'ritual_get_24QSSGRhiRenderableTexture6rpDesc',
+    )
+    from ..QtGui import QRhiRenderPassDescriptor
+    return QRhiRenderPassDescriptor._cuteAt(address)
+
+  @rt.GET
+  def _getRt(self) -> Optional[QRhiTextureRenderTarget]:
+    """
+    Reads Qt's data member 'QRhiTextureRenderTarget *
+    QSSGRhiRenderableTexture::rt'.
+    """
+    #  reads the data member QRhiTextureRenderTarget *
+    #      QSSGRhiRenderableTexture::rt
+    address = self.uglySide.call('ritual_get_24QSSGRhiRenderableTexture2rt')
+    from ..QtGui import QRhiTextureRenderTarget
+    return QRhiTextureRenderTarget._cuteAt(address)
 
   def isValid(self) -> bool:
     """
@@ -100,6 +191,90 @@ class QSSGRhiRenderableTexture(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @texture.SET
+  def _setTexture(self, value: QRhiTexture) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture *
+    QSSGRhiRenderableTexture::texture'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiTexture
+    if not isinstance(value, (QRhiTexture, NoneType)):
+      raise TypeException('texture', value, QRhiTexture, NoneType)
+    #  writes the data member QRhiTexture * QSSGRhiRenderableTexture::texture
+    self.uglySide.call(
+        'ritual_set_24QSSGRhiRenderableTexture7texture',
+        self._addressOf(value),
+    )
+
+  @depthStencil.SET
+  def _setDepthStencil(self, value: QRhiRenderBuffer) -> None:
+    """
+    Writes Qt's data member 'QRhiRenderBuffer *
+    QSSGRhiRenderableTexture::depthStencil'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiRenderBuffer
+    if not isinstance(value, (QRhiRenderBuffer, NoneType)):
+      raise TypeException('depthStencil', value, QRhiRenderBuffer, NoneType)
+    #  writes the data member QRhiRenderBuffer *
+    #      QSSGRhiRenderableTexture::depthStencil
+    self.uglySide.call(
+        'ritual_set_24QSSGRhiRenderableTexture12depthStencil',
+        self._addressOf(value),
+    )
+
+  @depthTexture.SET
+  def _setDepthTexture(self, value: QRhiTexture) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture *
+    QSSGRhiRenderableTexture::depthTexture'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiTexture
+    if not isinstance(value, (QRhiTexture, NoneType)):
+      raise TypeException('depthTexture', value, QRhiTexture, NoneType)
+    #  writes the data member QRhiTexture *
+    #      QSSGRhiRenderableTexture::depthTexture
+    self.uglySide.call(
+        'ritual_set_24QSSGRhiRenderableTexture12depthTexture',
+        self._addressOf(value),
+    )
+
+  @rpDesc.SET
+  def _setRpDesc(self, value: QRhiRenderPassDescriptor) -> None:
+    """
+    Writes Qt's data member 'QRhiRenderPassDescriptor *
+    QSSGRhiRenderableTexture::rpDesc'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiRenderPassDescriptor
+    if not isinstance(value, (QRhiRenderPassDescriptor, NoneType)):
+      raise TypeException(
+          'rpDesc', value, QRhiRenderPassDescriptor, NoneType)
+    #  writes the data member QRhiRenderPassDescriptor *
+    #      QSSGRhiRenderableTexture::rpDesc
+    self.uglySide.call(
+        'ritual_set_24QSSGRhiRenderableTexture6rpDesc',
+        self._addressOf(value),
+    )
+
+  @rt.SET
+  def _setRt(self, value: QRhiTextureRenderTarget) -> None:
+    """
+    Writes Qt's data member 'QRhiTextureRenderTarget *
+    QSSGRhiRenderableTexture::rt'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiTextureRenderTarget
+    if not isinstance(value, (QRhiTextureRenderTarget, NoneType)):
+      raise TypeException('rt', value, QRhiTextureRenderTarget, NoneType)
+    #  writes the data member QRhiTextureRenderTarget *
+    #      QSSGRhiRenderableTexture::rt
+    self.uglySide.call(
+        'ritual_set_24QSSGRhiRenderableTexture2rt', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -108,9 +283,59 @@ class QSSGRhiRenderableTexture(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGRhiRenderableTexture:
+    """
+    Gives a new QSSGRhiRenderableTexture made by Qt's copy constructor: a C++
+    QSSGRhiRenderableTexture of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QSSGRhiRenderableTexture(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGRhiRenderableTexture:
+    """As '__copy__': C++ copies a QSSGRhiRenderableTexture whole."""
+    return QSSGRhiRenderableTexture(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGRhiRenderableTexture::QSSGRhiRenderableTexture()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhirenderabletexture.html
+    """
+    #  QSSGRhiRenderableTexture::QSSGRhiRenderableTexture()
+    self._noteCreation(QSSGRhiRenderableTexture, lambda: Rituals.call(
+        'ritual_ZN24QSSGRhiRenderableTextureC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGRhiRenderableTexture) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGRhiRenderableTexture::QSSGRhiRenderableTexture(const
+    QSSGRhiRenderableTexture &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhirenderabletexture.html
+
+    Parameters
+    ----------
+
+    other : QSSGRhiRenderableTexture
+      Passed on as a value: Qt reads the C++ QSSGRhiRenderableTexture, which
+      stays Python's own.
+    """
+    #  QSSGRhiRenderableTexture::QSSGRhiRenderableTexture(const
+    #      QSSGRhiRenderableTexture &other)
+    self._noteCreation(QSSGRhiRenderableTexture, lambda: Rituals.call(
+        'ritual_ZN24QSSGRhiRenderableTextureC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

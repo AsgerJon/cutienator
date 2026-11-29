@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 
@@ -29,6 +31,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QVector3D = WAIT['QVector3D']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuick3DAudioRoom(CuteMixin, metaclass=MetaCute):
@@ -50,7 +56,9 @@ class QQuick3DAudioRoom(CuteMixin, metaclass=MetaCute):
   'rotationChanged', 'wallsChanged', 'reflectionGainChanged',
   'reverbGainChanged', 'reverbTimeChanged', 'reverbBrightnessChanged',
   'updatePosition', 'updateRotation'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's QQuick3DAudioRoom that Python can read are attributes, 1 in all:
+  'm_room'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -143,12 +151,28 @@ class QQuick3DAudioRoom(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DAudioRoom, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_room = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_room.GET
+  def _getM_room(self) -> Optional[QAudioRoom]:
+    """
+    Reads Qt's data member 'QAudioRoom * QQuick3DAudioRoom::m_room'.
+    """
+    #  reads the data member QAudioRoom * QQuick3DAudioRoom::m_room
+    address = self.uglySide.call('ritual_get_17QQuick3DAudioRoom6m_room')
+    from ..QtSpatialAudio import QAudioRoom
+    return QAudioRoom._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -348,6 +372,20 @@ class QQuick3DAudioRoom(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_room.SET
+  def _setM_room(self, value: QAudioRoom) -> None:
+    """
+    Writes Qt's data member 'QAudioRoom * QQuick3DAudioRoom::m_room'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtSpatialAudio import QAudioRoom
+    if not isinstance(value, (QAudioRoom, NoneType)):
+      raise TypeException('m_room', value, QAudioRoom, NoneType)
+    #  writes the data member QAudioRoom * QQuick3DAudioRoom::m_room
+    self.uglySide.call(
+        'ritual_set_17QQuick3DAudioRoom6m_room', self._addressOf(value),
+    )
 
   @overload(QVector3D)
   def setDimensions(self, pos: QVector3D) -> None:

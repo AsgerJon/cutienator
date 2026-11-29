@@ -79,6 +79,30 @@
     ],
     "ritual_own_ZNK37QDeclarativePolylineMapItemPrivateCPU8containsERK7QPointF": [
       "bool", "address", "address"
+    ],
+    "ritual_get_37QDeclarativePolylineMapItemPrivateCPU18m_geopathProjected": [
+      "address", "address"
+    ],
+    "ritual_set_37QDeclarativePolylineMapItemPrivateCPU18m_geopathProjected": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_37QDeclarativePolylineMapItemPrivateCPU7m_shape": [
+      "address", "address"
+    ],
+    "ritual_set_37QDeclarativePolylineMapItemPrivateCPU7m_shape": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_37QDeclarativePolylineMapItemPrivateCPU11m_shapePath": [
+      "address", "address"
+    ],
+    "ritual_set_37QDeclarativePolylineMapItemPrivateCPU11m_shapePath": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_37QDeclarativePolylineMapItemPrivateCPU13m_painterPath": [
+      "address", "address"
+    ],
+    "ritual_set_37QDeclarativePolylineMapItemPrivateCPU13m_painterPath": [
+      "nothing", "address", "address"
     ]
   }
 }

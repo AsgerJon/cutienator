@@ -272,3 +272,41 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QSSGBounds3__QSSGBoxPoints(QSSGBoxPoints *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGBounds3::QSSGBounds3(const QSSGBounds3 &other)
+extern "C" Q_DECL_EXPORT
+QSSGBounds3 *ritual_ZN11QSSGBounds3C1ERKS_(const QSSGBounds3 *other) {
+  return new QSSGBounds3(*other);
+}
+
+//  reads the data member QVector3D QSSGBounds3::minimum
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_11QSSGBounds37minimum(QSSGBounds3 *self) {
+  return &self->minimum;
+}
+
+//  writes the data member QVector3D QSSGBounds3::minimum
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSSGBounds37minimum(
+    QSSGBounds3 *self,
+    const QVector3D *value) {
+  self->minimum = *value;
+}
+
+//  reads the data member QVector3D QSSGBounds3::maximum
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_11QSSGBounds37maximum(QSSGBounds3 *self) {
+  return &self->maximum;
+}
+
+//  writes the data member QVector3D QSSGBounds3::maximum
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSSGBounds37maximum(
+    QSSGBounds3 *self,
+    const QVector3D *value) {
+  self->maximum = *value;
+}

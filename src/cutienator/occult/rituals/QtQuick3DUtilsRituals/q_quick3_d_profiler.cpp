@@ -325,3 +325,61 @@ bool ritual_take_QQuick3DProfiler(
 }
 
 #endif  // !(!QT_CONFIG(qml_debug))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !(!QT_CONFIG(qml_debug))
+#include <QtCore/qlist.h>
+
+//  reads the data member QElapsedTimer QQuick3DProfiler::m_timer
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_16QQuick3DProfiler7m_timer(
+    QQuick3DProfiler *self) {
+  return &self->m_timer;
+}
+
+//  writes the data member QElapsedTimer QQuick3DProfiler::m_timer
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DProfiler7m_timer(
+    QQuick3DProfiler *self,
+    const QElapsedTimer *value) {
+  self->m_timer = *value;
+}
+
+//  reads the data member QVector<QQuick3DProfilerData>
+//      QQuick3DProfiler::m_data
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DProfilerData> *ritual_get_16QQuick3DProfiler6m_data(
+    QQuick3DProfiler *self) {
+  return &self->m_data;
+}
+
+//  writes the data member QVector<QQuick3DProfilerData>
+//      QQuick3DProfiler::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DProfiler6m_data(
+    QQuick3DProfiler *self,
+    const QList<QQuick3DProfilerData> *value) {
+  self->m_data = *value;
+}
+
+//  reads the data member QQuick3DProfilerSceneGraphData
+//      QQuick3DProfiler::m_sceneGraphData
+extern "C" Q_DECL_EXPORT
+QQuick3DProfilerSceneGraphData *ritual_get_16QQuick3DProfiler16m_sceneGraphData(
+    QQuick3DProfiler *self) {
+  return &self->m_sceneGraphData;
+}
+
+//  writes the data member QQuick3DProfilerSceneGraphData
+//      QQuick3DProfiler::m_sceneGraphData
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DProfiler16m_sceneGraphData(
+    QQuick3DProfiler *self,
+    const QQuick3DProfilerSceneGraphData *value) {
+  self->m_sceneGraphData = *value;
+}
+
+#endif  // !(!QT_CONFIG(qml_debug))

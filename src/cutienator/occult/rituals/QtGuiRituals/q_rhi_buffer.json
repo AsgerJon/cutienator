@@ -41,6 +41,12 @@
     ],
     "ritual_own_ZN10QRhiBuffer38fullDynamicBufferUpdateForCurrentFrameEPKvj": [
       "nothing", "address", "address", "unsigned int"
-    ]
+    ],
+    "ritual_get_10QRhiBuffer6m_type": ["int", "address"],
+    "ritual_set_10QRhiBuffer6m_type": ["nothing", "address", "int"],
+    "ritual_get_10QRhiBuffer7m_usage": ["int", "address"],
+    "ritual_set_10QRhiBuffer7m_usage": ["nothing", "address", "int"],
+    "ritual_get_10QRhiBuffer6m_size": ["unsigned int", "address"],
+    "ritual_set_10QRhiBuffer6m_size": ["nothing", "address", "unsigned int"]
   }
 }

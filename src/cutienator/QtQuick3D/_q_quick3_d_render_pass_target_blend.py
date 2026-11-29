@@ -17,7 +17,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute
 from ..occult import Rituals
@@ -39,7 +41,10 @@ class QQuick3DRenderPassTargetBlend(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQuick3DRenderPassTargetBlend that has a ritual and
   that Python can call so far, 2 names in all: '__eq__', 'toRhiTargetBlend'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  It can be made from Python, in 3 ways; see '__init__'. The data members of
+  Qt's QQuick3DRenderPassTargetBlend that Python can read are attributes, 8
+  in all: 'colorWrite', 'enable', 'srcColor', 'dstColor', 'opColor',
+  'srcAlpha', 'dstAlpha', 'opAlpha'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,7 +56,7 @@ class QQuick3DRenderPassTargetBlend(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 8 functions Qt declares: 3 not a gap.
+  3 of the 9 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -154,12 +159,119 @@ class QQuick3DRenderPassTargetBlend(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DRenderPassTargetBlend, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  colorWrite = Field()
+  enable = Field()
+  srcColor = Field()
+  dstColor = Field()
+  opColor = Field()
+  srcAlpha = Field()
+  dstAlpha = Field()
+  opAlpha = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @colorWrite.GET
+  def _getColorWrite(self) -> ColorMask:
+    """
+    Reads Qt's data member 'QQuick3DRenderPassTargetBlend::ColorMask
+    QQuick3DRenderPassTargetBlend::colorWrite'.
+    """
+    #  reads the data member ColorMask
+    #      QQuick3DRenderPassTargetBlend::colorWrite
+    return QQuick3DRenderPassTargetBlend.ColorMask(self.uglySide.call(
+        'ritual_get_29QQuick3DRenderPassTargetBlend10colorWrite',
+    ))
+
+  @enable.GET
+  def _getEnable(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DRenderPassTargetBlend::enable'.
+    """
+    #  reads the data member bool QQuick3DRenderPassTargetBlend::enable
+    return self.uglySide.call(
+        'ritual_get_29QQuick3DRenderPassTargetBlend6enable',
+    )
+
+  @srcColor.GET
+  def _getSrcColor(self) -> BlendFactor:
+    """
+    Reads Qt's data member 'QQuick3DRenderPassTargetBlend::BlendFactor
+    QQuick3DRenderPassTargetBlend::srcColor'.
+    """
+    #  reads the data member BlendFactor
+    #      QQuick3DRenderPassTargetBlend::srcColor
+    return QQuick3DRenderPassTargetBlend.BlendFactor(self.uglySide.call(
+        'ritual_get_29QQuick3DRenderPassTargetBlend8srcColor',
+    ))
+
+  @dstColor.GET
+  def _getDstColor(self) -> BlendFactor:
+    """
+    Reads Qt's data member 'QQuick3DRenderPassTargetBlend::BlendFactor
+    QQuick3DRenderPassTargetBlend::dstColor'.
+    """
+    #  reads the data member BlendFactor
+    #      QQuick3DRenderPassTargetBlend::dstColor
+    return QQuick3DRenderPassTargetBlend.BlendFactor(self.uglySide.call(
+        'ritual_get_29QQuick3DRenderPassTargetBlend8dstColor',
+    ))
+
+  @opColor.GET
+  def _getOpColor(self) -> BlendOperation:
+    """
+    Reads Qt's data member 'QQuick3DRenderPassTargetBlend::BlendOperation
+    QQuick3DRenderPassTargetBlend::opColor'.
+    """
+    #  reads the data member BlendOperation
+    #      QQuick3DRenderPassTargetBlend::opColor
+    return QQuick3DRenderPassTargetBlend.BlendOperation(self.uglySide.call(
+        'ritual_get_29QQuick3DRenderPassTargetBlend7opColor',
+    ))
+
+  @srcAlpha.GET
+  def _getSrcAlpha(self) -> BlendFactor:
+    """
+    Reads Qt's data member 'QQuick3DRenderPassTargetBlend::BlendFactor
+    QQuick3DRenderPassTargetBlend::srcAlpha'.
+    """
+    #  reads the data member BlendFactor
+    #      QQuick3DRenderPassTargetBlend::srcAlpha
+    return QQuick3DRenderPassTargetBlend.BlendFactor(self.uglySide.call(
+        'ritual_get_29QQuick3DRenderPassTargetBlend8srcAlpha',
+    ))
+
+  @dstAlpha.GET
+  def _getDstAlpha(self) -> BlendFactor:
+    """
+    Reads Qt's data member 'QQuick3DRenderPassTargetBlend::BlendFactor
+    QQuick3DRenderPassTargetBlend::dstAlpha'.
+    """
+    #  reads the data member BlendFactor
+    #      QQuick3DRenderPassTargetBlend::dstAlpha
+    return QQuick3DRenderPassTargetBlend.BlendFactor(self.uglySide.call(
+        'ritual_get_29QQuick3DRenderPassTargetBlend8dstAlpha',
+    ))
+
+  @opAlpha.GET
+  def _getOpAlpha(self) -> BlendOperation:
+    """
+    Reads Qt's data member 'QQuick3DRenderPassTargetBlend::BlendOperation
+    QQuick3DRenderPassTargetBlend::opAlpha'.
+    """
+    #  reads the data member BlendOperation
+    #      QQuick3DRenderPassTargetBlend::opAlpha
+    return QQuick3DRenderPassTargetBlend.BlendOperation(self.uglySide.call(
+        'ritual_get_29QQuick3DRenderPassTargetBlend7opAlpha',
+    ))
 
   def toRhiTargetBlend(self) -> QRhiGraphicsPipeline.TargetBlend:
     """
@@ -187,6 +299,132 @@ class QQuick3DRenderPassTargetBlend(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @colorWrite.SET
+  def _setColorWrite(self, value: ColorMask) -> None:
+    """
+    Writes Qt's data member 'QQuick3DRenderPassTargetBlend::ColorMask
+    QQuick3DRenderPassTargetBlend::colorWrite'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DRenderPassTargetBlend.ColorMask):
+      raise TypeException(
+          'colorWrite', value, QQuick3DRenderPassTargetBlend.ColorMask)
+    #  writes the data member ColorMask
+    #      QQuick3DRenderPassTargetBlend::colorWrite
+    self.uglySide.call(
+        'ritual_set_29QQuick3DRenderPassTargetBlend10colorWrite',
+        value.value,
+    )
+
+  @enable.SET
+  def _setEnable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DRenderPassTargetBlend::enable'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('enable', value, bool)
+    #  writes the data member bool QQuick3DRenderPassTargetBlend::enable
+    self.uglySide.call(
+        'ritual_set_29QQuick3DRenderPassTargetBlend6enable', value,
+    )
+
+  @srcColor.SET
+  def _setSrcColor(self, value: BlendFactor) -> None:
+    """
+    Writes Qt's data member 'QQuick3DRenderPassTargetBlend::BlendFactor
+    QQuick3DRenderPassTargetBlend::srcColor'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DRenderPassTargetBlend.BlendFactor):
+      raise TypeException(
+          'srcColor', value, QQuick3DRenderPassTargetBlend.BlendFactor)
+    #  writes the data member BlendFactor
+    #      QQuick3DRenderPassTargetBlend::srcColor
+    self.uglySide.call(
+        'ritual_set_29QQuick3DRenderPassTargetBlend8srcColor', value.value,
+    )
+
+  @dstColor.SET
+  def _setDstColor(self, value: BlendFactor) -> None:
+    """
+    Writes Qt's data member 'QQuick3DRenderPassTargetBlend::BlendFactor
+    QQuick3DRenderPassTargetBlend::dstColor'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DRenderPassTargetBlend.BlendFactor):
+      raise TypeException(
+          'dstColor', value, QQuick3DRenderPassTargetBlend.BlendFactor)
+    #  writes the data member BlendFactor
+    #      QQuick3DRenderPassTargetBlend::dstColor
+    self.uglySide.call(
+        'ritual_set_29QQuick3DRenderPassTargetBlend8dstColor', value.value,
+    )
+
+  @opColor.SET
+  def _setOpColor(self, value: BlendOperation) -> None:
+    """
+    Writes Qt's data member 'QQuick3DRenderPassTargetBlend::BlendOperation
+    QQuick3DRenderPassTargetBlend::opColor'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DRenderPassTargetBlend.BlendOperation):
+      raise TypeException(
+          'opColor', value, QQuick3DRenderPassTargetBlend.BlendOperation)
+    #  writes the data member BlendOperation
+    #      QQuick3DRenderPassTargetBlend::opColor
+    self.uglySide.call(
+        'ritual_set_29QQuick3DRenderPassTargetBlend7opColor', value.value,
+    )
+
+  @srcAlpha.SET
+  def _setSrcAlpha(self, value: BlendFactor) -> None:
+    """
+    Writes Qt's data member 'QQuick3DRenderPassTargetBlend::BlendFactor
+    QQuick3DRenderPassTargetBlend::srcAlpha'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DRenderPassTargetBlend.BlendFactor):
+      raise TypeException(
+          'srcAlpha', value, QQuick3DRenderPassTargetBlend.BlendFactor)
+    #  writes the data member BlendFactor
+    #      QQuick3DRenderPassTargetBlend::srcAlpha
+    self.uglySide.call(
+        'ritual_set_29QQuick3DRenderPassTargetBlend8srcAlpha', value.value,
+    )
+
+  @dstAlpha.SET
+  def _setDstAlpha(self, value: BlendFactor) -> None:
+    """
+    Writes Qt's data member 'QQuick3DRenderPassTargetBlend::BlendFactor
+    QQuick3DRenderPassTargetBlend::dstAlpha'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DRenderPassTargetBlend.BlendFactor):
+      raise TypeException(
+          'dstAlpha', value, QQuick3DRenderPassTargetBlend.BlendFactor)
+    #  writes the data member BlendFactor
+    #      QQuick3DRenderPassTargetBlend::dstAlpha
+    self.uglySide.call(
+        'ritual_set_29QQuick3DRenderPassTargetBlend8dstAlpha', value.value,
+    )
+
+  @opAlpha.SET
+  def _setOpAlpha(self, value: BlendOperation) -> None:
+    """
+    Writes Qt's data member 'QQuick3DRenderPassTargetBlend::BlendOperation
+    QQuick3DRenderPassTargetBlend::opAlpha'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DRenderPassTargetBlend.BlendOperation):
+      raise TypeException(
+          'opAlpha', value, QQuick3DRenderPassTargetBlend.BlendOperation)
+    #  writes the data member BlendOperation
+    #      QQuick3DRenderPassTargetBlend::opAlpha
+    self.uglySide.call(
+        'ritual_set_29QQuick3DRenderPassTargetBlend7opAlpha', value.value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -194,6 +432,18 @@ class QQuick3DRenderPassTargetBlend(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQuick3DRenderPassTargetBlend:
+    """
+    Gives a new QQuick3DRenderPassTargetBlend made by Qt's copy constructor:
+    a C++ QQuick3DRenderPassTargetBlend of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QQuick3DRenderPassTargetBlend(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuick3DRenderPassTargetBlend:
+    """As '__copy__': C++ copies a QQuick3DRenderPassTargetBlend whole."""
+    return QQuick3DRenderPassTargetBlend(self)
 
   @overload(THIS)
   def __eq__(self, other: QQuick3DRenderPassTargetBlend) -> bool:
@@ -270,6 +520,30 @@ class QQuick3DRenderPassTargetBlend(CuteMixin, metaclass=MetaCute):
         'ritual_ZN29QQuick3DRenderPassTargetBlendC1EN20QRhiGraphicsPipeline'
         '11TargetBlendE',
         self._valueOf(targetBlend),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuick3DRenderPassTargetBlend) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuick3DRenderPassTargetBlend::QQuick3DRenderPassTargetBlend(const
+    QQuick3DRenderPassTargetBlend &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3drenderpasstargetblend.html
+
+    Parameters
+    ----------
+
+    other : QQuick3DRenderPassTargetBlend
+      Passed on as a value: Qt reads the C++ QQuick3DRenderPassTargetBlend,
+      which stays Python's own.
+    """
+    #  QQuick3DRenderPassTargetBlend::QQuick3DRenderPassTargetBlend(const
+    #      QQuick3DRenderPassTargetBlend &other)
+    self._noteCreation(QQuick3DRenderPassTargetBlend, lambda: Rituals.call(
+        'ritual_ZN29QQuick3DRenderPassTargetBlendC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

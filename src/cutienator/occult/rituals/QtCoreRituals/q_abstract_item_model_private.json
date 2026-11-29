@@ -82,6 +82,10 @@
     ],
     "ritual_own_ZNK25QAbstractItemModelPrivate24executePendingOperationsEv": [
       "nothing", "address"
+    ],
+    "ritual_get_25QAbstractItemModelPrivate9resetting": ["bool", "address"],
+    "ritual_set_25QAbstractItemModelPrivate9resetting": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -50,9 +51,8 @@ class QQuickMaterialTheme(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQuickMaterialTheme that has a ritual and that
   Python can call so far, 4 names in all: 'initialize',
-  'registerSystemStyle', 'unregisterSystemStyle', 'updateTheme'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'registerSystemStyle', 'unregisterSystemStyle', 'updateTheme'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -202,9 +202,59 @@ class QQuickMaterialTheme(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickMaterialTheme:
+    """
+    Gives a new QQuickMaterialTheme made by Qt's copy constructor: a C++
+    QQuickMaterialTheme of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQuickMaterialTheme(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickMaterialTheme:
+    """As '__copy__': C++ copies a QQuickMaterialTheme whole."""
+    return QQuickMaterialTheme(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickMaterialTheme::QQuickMaterialTheme()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickmaterialtheme.html#QQuickMaterialTheme
+    """
+    #  QQuickMaterialTheme::QQuickMaterialTheme()
+    self._noteCreation(QQuickMaterialTheme, lambda: Rituals.call(
+        'ritual_ZN19QQuickMaterialThemeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickMaterialTheme) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickMaterialTheme::QQuickMaterialTheme(const QQuickMaterialTheme
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickmaterialtheme.html#QQuickMaterialTheme
+
+    Parameters
+    ----------
+
+    other : QQuickMaterialTheme
+      Passed on as a value: Qt reads the C++ QQuickMaterialTheme, which stays
+      Python's own.
+    """
+    #  QQuickMaterialTheme::QQuickMaterialTheme(const QQuickMaterialTheme
+    #      &other)
+    self._noteCreation(QQuickMaterialTheme, lambda: Rituals.call(
+        'ritual_ZN19QQuickMaterialThemeC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -95,3 +95,15 @@ void ritual_own_ZN24QModbusExceptionResponse15setFunctionCodeEN10QModbusPdu12Fun
     QModbusPdu::FunctionCode c) {
   self->QModbusExceptionResponse::setFunctionCode(c);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QModbusExceptionResponse::QModbusExceptionResponse(const
+//      QModbusExceptionResponse &other)
+extern "C" Q_DECL_EXPORT
+QModbusExceptionResponse *ritual_ZN24QModbusExceptionResponseC1ERKS_(
+    const QModbusExceptionResponse *other) {
+  return new CuteQModbusExceptionResponse(*other);
+}

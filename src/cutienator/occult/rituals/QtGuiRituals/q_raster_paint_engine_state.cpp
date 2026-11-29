@@ -136,3 +136,191 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN23QRasterPaintEngineStateD1Ev(QRasterPaintEngineState *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qpen.h>
+#include <QtGui/6.12.0/QtGui/private/qdrawhelper_p.h>
+#include <QtGui/qbrush.h>
+
+//  reads the data member QPen QRasterPaintEngineState::lastPen
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_23QRasterPaintEngineState7lastPen(
+    QRasterPaintEngineState *self) {
+  return &self->lastPen;
+}
+
+//  writes the data member QPen QRasterPaintEngineState::lastPen
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QRasterPaintEngineState7lastPen(
+    QRasterPaintEngineState *self,
+    const QPen *value) {
+  self->lastPen = *value;
+}
+
+//  reads the data member QSpanData QRasterPaintEngineState::penData
+extern "C" Q_DECL_EXPORT
+QSpanData *ritual_get_23QRasterPaintEngineState7penData(
+    QRasterPaintEngineState *self) {
+  return &self->penData;
+}
+
+//  writes the data member QSpanData QRasterPaintEngineState::penData
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QRasterPaintEngineState7penData(
+    QRasterPaintEngineState *self,
+    const QSpanData *value) {
+  self->penData = *value;
+}
+
+//  reads the data member QStrokerOps * QRasterPaintEngineState::stroker
+extern "C" Q_DECL_EXPORT
+QStrokerOps *ritual_get_23QRasterPaintEngineState7stroker(
+    QRasterPaintEngineState *self) {
+  return self->stroker;
+}
+
+//  writes the data member QStrokerOps * QRasterPaintEngineState::stroker
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QRasterPaintEngineState7stroker(
+    QRasterPaintEngineState *self,
+    QStrokerOps *value) {
+  self->stroker = value;
+}
+
+//  reads the data member uint QRasterPaintEngineState::strokeFlags
+extern "C" Q_DECL_EXPORT
+uint ritual_get_23QRasterPaintEngineState11strokeFlags(
+    QRasterPaintEngineState *self) {
+  return self->strokeFlags;
+}
+
+//  writes the data member uint QRasterPaintEngineState::strokeFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QRasterPaintEngineState11strokeFlags(
+    QRasterPaintEngineState *self,
+    uint value) {
+  self->strokeFlags = value;
+}
+
+//  reads the data member QBrush QRasterPaintEngineState::lastBrush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_23QRasterPaintEngineState9lastBrush(
+    QRasterPaintEngineState *self) {
+  return &self->lastBrush;
+}
+
+//  writes the data member QBrush QRasterPaintEngineState::lastBrush
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QRasterPaintEngineState9lastBrush(
+    QRasterPaintEngineState *self,
+    const QBrush *value) {
+  self->lastBrush = *value;
+}
+
+//  reads the data member QSpanData QRasterPaintEngineState::brushData
+extern "C" Q_DECL_EXPORT
+QSpanData *ritual_get_23QRasterPaintEngineState9brushData(
+    QRasterPaintEngineState *self) {
+  return &self->brushData;
+}
+
+//  writes the data member QSpanData QRasterPaintEngineState::brushData
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QRasterPaintEngineState9brushData(
+    QRasterPaintEngineState *self,
+    const QSpanData *value) {
+  self->brushData = *value;
+}
+
+//  reads the data member uint QRasterPaintEngineState::fillFlags
+extern "C" Q_DECL_EXPORT
+uint ritual_get_23QRasterPaintEngineState9fillFlags(
+    QRasterPaintEngineState *self) {
+  return self->fillFlags;
+}
+
+//  writes the data member uint QRasterPaintEngineState::fillFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QRasterPaintEngineState9fillFlags(
+    QRasterPaintEngineState *self,
+    uint value) {
+  self->fillFlags = value;
+}
+
+//  reads the data member uint QRasterPaintEngineState::pixmapFlags
+extern "C" Q_DECL_EXPORT
+uint ritual_get_23QRasterPaintEngineState11pixmapFlags(
+    QRasterPaintEngineState *self) {
+  return self->pixmapFlags;
+}
+
+//  writes the data member uint QRasterPaintEngineState::pixmapFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QRasterPaintEngineState11pixmapFlags(
+    QRasterPaintEngineState *self,
+    uint value) {
+  self->pixmapFlags = value;
+}
+
+//  reads the data member int QRasterPaintEngineState::intOpacity
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QRasterPaintEngineState10intOpacity(
+    QRasterPaintEngineState *self) {
+  return self->intOpacity;
+}
+
+//  writes the data member int QRasterPaintEngineState::intOpacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QRasterPaintEngineState10intOpacity(
+    QRasterPaintEngineState *self,
+    int value) {
+  self->intOpacity = value;
+}
+
+//  reads the data member qreal QRasterPaintEngineState::txscale
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_23QRasterPaintEngineState7txscale(
+    QRasterPaintEngineState *self) {
+  return self->txscale;
+}
+
+//  writes the data member qreal QRasterPaintEngineState::txscale
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QRasterPaintEngineState7txscale(
+    QRasterPaintEngineState *self,
+    qreal value) {
+  self->txscale = value;
+}
+
+//  reads the data member QClipData * QRasterPaintEngineState::clip
+extern "C" Q_DECL_EXPORT
+QClipData *ritual_get_23QRasterPaintEngineState4clip(
+    QRasterPaintEngineState *self) {
+  return self->clip;
+}
+
+//  writes the data member QClipData * QRasterPaintEngineState::clip
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QRasterPaintEngineState4clip(
+    QRasterPaintEngineState *self,
+    QClipData *value) {
+  self->clip = value;
+}
+
+//  reads the data member uint QRasterPaintEngineState::dirty
+extern "C" Q_DECL_EXPORT
+uint ritual_get_23QRasterPaintEngineState5dirty(
+    QRasterPaintEngineState *self) {
+  return self->dirty;
+}
+
+//  writes the data member uint QRasterPaintEngineState::dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QRasterPaintEngineState5dirty(
+    QRasterPaintEngineState *self,
+    uint value) {
+  self->dirty = value;
+}

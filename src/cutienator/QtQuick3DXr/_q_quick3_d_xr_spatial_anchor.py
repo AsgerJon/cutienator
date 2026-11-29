@@ -14,7 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
 from ..QtCore import QList, QObject
@@ -46,7 +48,12 @@ class QQuick3DXrSpatialAnchor(QObject):
   'positionChanged', 'rotationChanged', 'classificationChanged',
   'classificationStringChanged', 'has2DBoundsChanged', 'has3DBoundsChanged',
   'offset2DChanged', 'extent2DChanged', 'uuid'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QQuick3DXrSpatialAnchor that Python can read are
+  attributes, 12 in all: 'm_space', 'm_uuid', 'm_offset3D', 'm_extent3D',
+  'm_position', 'm_rotation', 'm_classification', 'm_classificationString',
+  'm_has2DBounds', 'm_has3DBounds', 'm_offset2D', 'm_extent2D'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -139,12 +146,190 @@ class QQuick3DXrSpatialAnchor(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DXrSpatialAnchor, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_space = Field()
+  m_uuid = Field()
+  m_offset3D = Field()
+  m_extent3D = Field()
+  m_position = Field()
+  m_rotation = Field()
+  m_classification = Field()
+  m_classificationString = Field()
+  m_has2DBounds = Field()
+  m_has3DBounds = Field()
+  m_offset2D = Field()
+  m_extent2D = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_space.GET
+  def _getM_space(self) -> QtQuick3DXr.XrSpaceId:
+    """
+    Reads Qt's data member 'QtQuick3DXr::XrSpaceId
+    QQuick3DXrSpatialAnchor::m_space'.
+    """
+    #  reads the data member QtQuick3DXr::XrSpaceId
+    #      QQuick3DXrSpatialAnchor::m_space
+    return QtQuick3DXr.XrSpaceId(self.uglySide.call(
+        'ritual_get_23QQuick3DXrSpatialAnchor7m_space',
+    ))
+
+  @m_uuid.GET
+  def _getM_uuid(self) -> QUuid:
+    """
+    Reads Qt's data member 'QUuid QQuick3DXrSpatialAnchor::m_uuid' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuick3DXrSpatialAnchor. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QUuid QQuick3DXrSpatialAnchor::m_uuid
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DXrSpatialAnchor6m_uuid',
+    )
+    from ..QtCore import QUuid
+    return QUuid._cuteInside(address, self)
+
+  @m_offset3D.GET
+  def _getM_offset3D(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuick3DXrSpatialAnchor::m_offset3D' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DXrSpatialAnchor. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVector3D QQuick3DXrSpatialAnchor::m_offset3D
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DXrSpatialAnchor10m_offset3D',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_extent3D.GET
+  def _getM_extent3D(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuick3DXrSpatialAnchor::m_extent3D' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DXrSpatialAnchor. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVector3D QQuick3DXrSpatialAnchor::m_extent3D
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DXrSpatialAnchor10m_extent3D',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_position.GET
+  def _getM_position(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuick3DXrSpatialAnchor::m_position' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DXrSpatialAnchor. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVector3D QQuick3DXrSpatialAnchor::m_position
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DXrSpatialAnchor10m_position',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_rotation.GET
+  def _getM_rotation(self) -> QQuaternion:
+    """
+    Reads Qt's data member 'QQuaternion QQuick3DXrSpatialAnchor::m_rotation'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DXrSpatialAnchor. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QQuaternion QQuick3DXrSpatialAnchor::m_rotation
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DXrSpatialAnchor10m_rotation',
+    )
+    from ..QtGui import QQuaternion
+    return QQuaternion._cuteInside(address, self)
+
+  @m_classification.GET
+  def _getM_classification(self) -> Classification:
+    """
+    Reads Qt's data member 'QQuick3DXrSpatialAnchor::Classification
+    QQuick3DXrSpatialAnchor::m_classification'.
+    """
+    #  reads the data member Classification
+    #      QQuick3DXrSpatialAnchor::m_classification
+    return QQuick3DXrSpatialAnchor.Classification(self.uglySide.call(
+        'ritual_get_23QQuick3DXrSpatialAnchor16m_classification',
+    ))
+
+  @m_classificationString.GET
+  def _getM_classificationString(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQuick3DXrSpatialAnchor::m_classificationString'.
+    """
+    #  reads the data member QString
+    #      QQuick3DXrSpatialAnchor::m_classificationString
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DXrSpatialAnchor22m_classificationString',
+    )
+
+  @m_has2DBounds.GET
+  def _getM_has2DBounds(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DXrSpatialAnchor::m_has2DBounds'.
+    """
+    #  reads the data member bool QQuick3DXrSpatialAnchor::m_has2DBounds
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DXrSpatialAnchor13m_has2DBounds',
+    )
+
+  @m_has3DBounds.GET
+  def _getM_has3DBounds(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DXrSpatialAnchor::m_has3DBounds'.
+    """
+    #  reads the data member bool QQuick3DXrSpatialAnchor::m_has3DBounds
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DXrSpatialAnchor13m_has3DBounds',
+    )
+
+  @m_offset2D.GET
+  def _getM_offset2D(self) -> QVector2D:
+    """
+    Reads Qt's data member 'QVector2D QQuick3DXrSpatialAnchor::m_offset2D' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DXrSpatialAnchor. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVector2D QQuick3DXrSpatialAnchor::m_offset2D
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DXrSpatialAnchor10m_offset2D',
+    )
+    from ..QtGui import QVector2D
+    return QVector2D._cuteInside(address, self)
+
+  @m_extent2D.GET
+  def _getM_extent2D(self) -> QVector2D:
+    """
+    Reads Qt's data member 'QVector2D QQuick3DXrSpatialAnchor::m_extent2D' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DXrSpatialAnchor. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVector2D QQuick3DXrSpatialAnchor::m_extent2D
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DXrSpatialAnchor10m_extent2D',
+    )
+    from ..QtGui import QVector2D
+    return QVector2D._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -412,6 +597,185 @@ class QQuick3DXrSpatialAnchor(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_space.SET
+  def _setM_space(self, value: QtQuick3DXr.XrSpaceId) -> None:
+    """
+    Writes Qt's data member 'QtQuick3DXr::XrSpaceId
+    QQuick3DXrSpatialAnchor::m_space'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QtQuick3DXr.XrSpaceId):
+      raise TypeException('m_space', value, QtQuick3DXr.XrSpaceId)
+    #  writes the data member QtQuick3DXr::XrSpaceId
+    #      QQuick3DXrSpatialAnchor::m_space
+    self.uglySide.call(
+        'ritual_set_23QQuick3DXrSpatialAnchor7m_space', value.value,
+    )
+
+  @m_uuid.SET
+  def _setM_uuid(self, value: QUuid) -> None:
+    """
+    Writes Qt's data member 'QUuid QQuick3DXrSpatialAnchor::m_uuid'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUuid
+    if not isinstance(value, QUuid):
+      raise TypeException('m_uuid', value, QUuid)
+    #  writes the data member QUuid QQuick3DXrSpatialAnchor::m_uuid
+    self.uglySide.call(
+        'ritual_set_23QQuick3DXrSpatialAnchor6m_uuid', self._valueOf(value),
+    )
+
+  @m_offset3D.SET
+  def _setM_offset3D(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QQuick3DXrSpatialAnchor::m_offset3D'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_offset3D', value, QVector3D)
+    #  writes the data member QVector3D QQuick3DXrSpatialAnchor::m_offset3D
+    self.uglySide.call(
+        'ritual_set_23QQuick3DXrSpatialAnchor10m_offset3D',
+        self._valueOf(value),
+    )
+
+  @m_extent3D.SET
+  def _setM_extent3D(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QQuick3DXrSpatialAnchor::m_extent3D'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_extent3D', value, QVector3D)
+    #  writes the data member QVector3D QQuick3DXrSpatialAnchor::m_extent3D
+    self.uglySide.call(
+        'ritual_set_23QQuick3DXrSpatialAnchor10m_extent3D',
+        self._valueOf(value),
+    )
+
+  @m_position.SET
+  def _setM_position(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QQuick3DXrSpatialAnchor::m_position'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_position', value, QVector3D)
+    #  writes the data member QVector3D QQuick3DXrSpatialAnchor::m_position
+    self.uglySide.call(
+        'ritual_set_23QQuick3DXrSpatialAnchor10m_position',
+        self._valueOf(value),
+    )
+
+  @m_rotation.SET
+  def _setM_rotation(self, value: QQuaternion) -> None:
+    """
+    Writes Qt's data member 'QQuaternion
+    QQuick3DXrSpatialAnchor::m_rotation'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtGui import QQuaternion
+    if not isinstance(value, QQuaternion):
+      raise TypeException('m_rotation', value, QQuaternion)
+    #  writes the data member QQuaternion QQuick3DXrSpatialAnchor::m_rotation
+    self.uglySide.call(
+        'ritual_set_23QQuick3DXrSpatialAnchor10m_rotation',
+        self._valueOf(value),
+    )
+
+  @m_classification.SET
+  def _setM_classification(self, value: Classification) -> None:
+    """
+    Writes Qt's data member 'QQuick3DXrSpatialAnchor::Classification
+    QQuick3DXrSpatialAnchor::m_classification'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DXrSpatialAnchor.Classification):
+      raise TypeException(
+          'm_classification', value, QQuick3DXrSpatialAnchor.Classification)
+    #  writes the data member Classification
+    #      QQuick3DXrSpatialAnchor::m_classification
+    self.uglySide.call(
+        'ritual_set_23QQuick3DXrSpatialAnchor16m_classification',
+        value.value,
+    )
+
+  @m_classificationString.SET
+  def _setM_classificationString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuick3DXrSpatialAnchor::m_classificationString'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_classificationString', value, str)
+    #  writes the data member QString
+    #      QQuick3DXrSpatialAnchor::m_classificationString
+    self.uglySide.call(
+        'ritual_set_23QQuick3DXrSpatialAnchor22m_classificationString',
+        value,
+    )
+
+  @m_has2DBounds.SET
+  def _setM_has2DBounds(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DXrSpatialAnchor::m_has2DBounds'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has2DBounds', value, bool)
+    #  writes the data member bool QQuick3DXrSpatialAnchor::m_has2DBounds
+    self.uglySide.call(
+        'ritual_set_23QQuick3DXrSpatialAnchor13m_has2DBounds', value,
+    )
+
+  @m_has3DBounds.SET
+  def _setM_has3DBounds(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DXrSpatialAnchor::m_has3DBounds'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has3DBounds', value, bool)
+    #  writes the data member bool QQuick3DXrSpatialAnchor::m_has3DBounds
+    self.uglySide.call(
+        'ritual_set_23QQuick3DXrSpatialAnchor13m_has3DBounds', value,
+    )
+
+  @m_offset2D.SET
+  def _setM_offset2D(self, value: QVector2D) -> None:
+    """
+    Writes Qt's data member 'QVector2D QQuick3DXrSpatialAnchor::m_offset2D'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector2D
+    if not isinstance(value, QVector2D):
+      raise TypeException('m_offset2D', value, QVector2D)
+    #  writes the data member QVector2D QQuick3DXrSpatialAnchor::m_offset2D
+    self.uglySide.call(
+        'ritual_set_23QQuick3DXrSpatialAnchor10m_offset2D',
+        self._valueOf(value),
+    )
+
+  @m_extent2D.SET
+  def _setM_extent2D(self, value: QVector2D) -> None:
+    """
+    Writes Qt's data member 'QVector2D QQuick3DXrSpatialAnchor::m_extent2D'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector2D
+    if not isinstance(value, QVector2D):
+      raise TypeException('m_extent2D', value, QVector2D)
+    #  writes the data member QVector2D QQuick3DXrSpatialAnchor::m_extent2D
+    self.uglySide.call(
+        'ritual_set_23QQuick3DXrSpatialAnchor10m_extent2D',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

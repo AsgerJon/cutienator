@@ -8,6 +8,45 @@
     "ritual_ZN4QCss11Declaration15DeclarationDataC1Ev": ["address"],
     "ritual_ZN4QCss11Declaration15DeclarationDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN4QCss11Declaration15DeclarationDataC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_4QCss11Declaration15DeclarationData8property": [
+      "text", "address"
+    ],
+    "ritual_set_4QCss11Declaration15DeclarationData8property": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_4QCss11Declaration15DeclarationData10propertyId": [
+      "int", "address"
+    ],
+    "ritual_set_4QCss11Declaration15DeclarationData10propertyId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QCss11Declaration15DeclarationData6values": [
+      "address", "address"
+    ],
+    "ritual_set_4QCss11Declaration15DeclarationData6values": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QCss11Declaration15DeclarationData6parsed": [
+      "address", "address"
+    ],
+    "ritual_set_4QCss11Declaration15DeclarationData6parsed": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QCss11Declaration15DeclarationData9important": [
+      "bool", "address"
+    ],
+    "ritual_set_4QCss11Declaration15DeclarationData9important": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_4QCss11Declaration15DeclarationData11inheritable": [
+      "bool", "address"
+    ],
+    "ritual_set_4QCss11Declaration15DeclarationData11inheritable": [
+      "nothing", "address", "bool"
     ]
   }
 }

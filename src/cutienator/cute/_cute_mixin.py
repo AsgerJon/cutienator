@@ -303,6 +303,11 @@ class CuteMixin(BaseObject):
   #  What makes the C++ object, noted by the '__init__' that was called
   #  and kept until the first use. None when nothing was noted.
   __creation_call__: Optional[Callable] = None
+  #  For an object that lives inside another, as a data member of a
+  #  struct read in place: the object it lives inside, held so that the
+  #  C++ object holding the member lives as long as this one. See
+  #  '_cuteInside'.
+  __held_inside__: Optional[Any] = None
   #  In a class of a program that wrote a function Qt calls itself: the
   #  function of C made for each, under its key. C++ holds the address
   #  of each alone, so they are kept for as long as the class lives.
@@ -957,6 +962,51 @@ class CuteMixin(BaseObject):
     ugly.setCuteSide(cuteSide)
     cuteSide.__ugly_side__ = ugly
     cuteSide._notePartAddresses(ugly)
+    return cuteSide
+
+  @classmethod
+  def _cuteInside(cls, address: int, holder: Any) -> Any:
+    """
+    Gives a new cute object standing for a C++ object that lives inside
+    another, as a data member of a struct that is a value of a class: a
+    cute function reading such a member in place ends with this:
+
+      address = self.uglySide.call(
+          'ritual_get_9QTextEdit14ExtraSelection6cursor')
+      return QTextCursor._cuteInside(address, self)
+
+    What comes back
+    ---------------
+
+    A new object of the class this is called on, standing for the member
+    itself: a change made through it is a change of the member, as in
+    C++. Its '__init__' does not run. Python does not own the C++ object,
+    which is part of the one it lives inside, and never removes it. The
+    new object holds 'holder', so the C++ object holding the member lives
+    as long as it is held. 'Ugly.at' does not find it by its address,
+    which may be the address of the holder itself.
+
+    Parameters
+    ----------
+
+    address : int
+      What the ritual gave back: where the member is.
+
+    holder : Any
+      The cute object the member is of.
+
+    Returns
+    -------
+
+    Any
+      The cute object.
+    """
+    cuteSide = cls.__new__(cls)
+    ugly = cls._createUgly()
+    ugly.setInnerAddress(address)
+    ugly.setCuteSide(cuteSide)
+    cuteSide.__ugly_side__ = ugly
+    cuteSide.__held_inside__ = holder
     return cuteSide
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

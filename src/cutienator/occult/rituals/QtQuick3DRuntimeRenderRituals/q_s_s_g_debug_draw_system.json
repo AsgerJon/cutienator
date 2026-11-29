@@ -42,6 +42,22 @@
     "ritual_ZN19QSSGDebugDrawSystem12debugNormalsER17QSSGBufferManagerRK16QSSGModelContextRK16QSSGRenderSubsetjf": [
       "nothing", "address", "address", "address", "address", "unsigned int",
       "float"
+    ],
+    "ritual_get_19QSSGDebugDrawSystem11m_indexSize": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QSSGDebugDrawSystem11m_indexSize": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QSSGDebugDrawSystem12m_pointsSize": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QSSGDebugDrawSystem12m_pointsSize": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QSSGDebugDrawSystem5modes": ["unsigned char", "address"],
+    "ritual_set_19QSSGDebugDrawSystem5modes": [
+      "nothing", "address", "unsigned char"
     ]
   }
 }

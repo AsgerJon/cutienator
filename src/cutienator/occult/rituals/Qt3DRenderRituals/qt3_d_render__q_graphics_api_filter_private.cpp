@@ -44,3 +44,24 @@ const Qt3DRender::QGraphicsApiFilter *ritual_ZNK10Qt3DRender25QGraphicsApiFilter
     const Qt3DRender::QGraphicsApiFilterPrivate *self) {
   return self->q_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member GraphicsApiFilterData
+//      Qt3DRender::QGraphicsApiFilterPrivate::m_data
+extern "C" Q_DECL_EXPORT
+Qt3DRender::GraphicsApiFilterData *ritual_get_10Qt3DRender25QGraphicsApiFilterPrivate6m_data(
+    Qt3DRender::QGraphicsApiFilterPrivate *self) {
+  return &self->m_data;
+}
+
+//  writes the data member GraphicsApiFilterData
+//      Qt3DRender::QGraphicsApiFilterPrivate::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender25QGraphicsApiFilterPrivate6m_data(
+    Qt3DRender::QGraphicsApiFilterPrivate *self,
+    const Qt3DRender::GraphicsApiFilterData *value) {
+  self->m_data = *value;
+}

@@ -11,8 +11,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 
@@ -32,8 +34,10 @@ class Lookup(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlPrivate::AOTLookupValidation::Lookup that has a
   ritual and that Python can call so far, 2 names in all: '__eq__', '__ne__'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QQmlPrivate::AOTLookupValidation::Lookup that Python can read are
+  attributes, 3 in all: 'base', 'member', 'enumName'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,6 +86,15 @@ class Lookup(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlPrivate::AOTLookupValidation::Lookup, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  base = Field()
+  member = Field()
+  enumName = Field()
 
   #  Virtual Variables
 
@@ -89,9 +102,97 @@ class Lookup(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @base.GET
+  def _getBase(self) -> QQmlPrivate.AOTLookupValidation.Type:
+    """
+    Reads Qt's data member 'QQmlPrivate::AOTLookupValidation::Type
+    QQmlPrivate::AOTLookupValidation::Lookup::base' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlPrivate::AOTLookupValidation::Lookup. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member Type
+    #      QQmlPrivate::AOTLookupValidation::Lookup::base
+    address = self.uglySide.call(
+        'ritual_get_11QQmlPrivate19AOTLookupValidation6Lookup4base',
+    )
+    return QQmlPrivate.AOTLookupValidation.Type._cuteInside(address, self)
+
+  @member.GET
+  def _getMember(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQmlPrivate::AOTLookupValidation::Lookup::member'.
+    """
+    #  reads the data member QString
+    #      QQmlPrivate::AOTLookupValidation::Lookup::member
+    return self.uglySide.call(
+        'ritual_get_11QQmlPrivate19AOTLookupValidation6Lookup6member',
+    )
+
+  @enumName.GET
+  def _getEnumName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQmlPrivate::AOTLookupValidation::Lookup::enumName'.
+    """
+    #  reads the data member QString
+    #      QQmlPrivate::AOTLookupValidation::Lookup::enumName
+    return self.uglySide.call(
+        'ritual_get_11QQmlPrivate19AOTLookupValidation6Lookup8enumName',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @base.SET
+  def _setBase(self, value: QQmlPrivate.AOTLookupValidation.Type) -> None:
+    """
+    Writes Qt's data member 'QQmlPrivate::AOTLookupValidation::Type
+    QQmlPrivate::AOTLookupValidation::Lookup::base'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlPrivate.AOTLookupValidation.Type):
+      raise TypeException(
+          'base', value, QQmlPrivate.AOTLookupValidation.Type)
+    #  writes the data member Type
+    #      QQmlPrivate::AOTLookupValidation::Lookup::base
+    self.uglySide.call(
+        'ritual_set_11QQmlPrivate19AOTLookupValidation6Lookup4base',
+        self._valueOf(value),
+    )
+
+  @member.SET
+  def _setMember(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQmlPrivate::AOTLookupValidation::Lookup::member'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('member', value, str)
+    #  writes the data member QString
+    #      QQmlPrivate::AOTLookupValidation::Lookup::member
+    self.uglySide.call(
+        'ritual_set_11QQmlPrivate19AOTLookupValidation6Lookup6member', value,
+    )
+
+  @enumName.SET
+  def _setEnumName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQmlPrivate::AOTLookupValidation::Lookup::enumName'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('enumName', value, str)
+    #  writes the data member QString
+    #      QQmlPrivate::AOTLookupValidation::Lookup::enumName
+    self.uglySide.call(
+        'ritual_set_11QQmlPrivate19AOTLookupValidation6Lookup8enumName',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -100,6 +201,18 @@ class Lookup(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> Lookup:
+    """
+    Gives a new QQmlPrivate::AOTLookupValidation::Lookup made by Qt's copy
+    constructor: a C++ QQmlPrivate::AOTLookupValidation::Lookup of its own,
+    which Python owns, holding what this one holds.
+    """
+    return Lookup(self)
+
+  def __deepcopy__(self, memo: dict) -> Lookup:
+    """As '__copy__': C++ copies a QQmlPrivate::AOTLookupValidation::Lookup whole."""
+    return Lookup(self)
 
   @overload(THIS)
   def __eq__(self, rhs: Lookup) -> bool:
@@ -164,6 +277,46 @@ class Lookup(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlPrivate::AOTLookupValidation::Lookup::Lookup()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-aotlookupvalidation-lookup.html#Lookup
+    """
+    #  QQmlPrivate::AOTLookupValidation::Lookup::Lookup()
+    self._noteCreation(Lookup, lambda: Rituals.call(
+        'ritual_ZN11QQmlPrivate19AOTLookupValidation6LookupC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Lookup) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlPrivate::AOTLookupValidation::Lookup::Lookup(const
+    QQmlPrivate::AOTLookupValidation::Lookup &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-aotlookupvalidation-lookup.html#Lookup
+
+    Parameters
+    ----------
+
+    other : Lookup
+      Passed on as a value: Qt reads the C++
+      QQmlPrivate::AOTLookupValidation::Lookup, which stays Python's own.
+    """
+    #  QQmlPrivate::AOTLookupValidation::Lookup::Lookup(const
+    #      QQmlPrivate::AOTLookupValidation::Lookup &other)
+    self._noteCreation(Lookup, lambda: Rituals.call(
+        'ritual_ZN11QQmlPrivate19AOTLookupValidation6LookupC1ERKS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

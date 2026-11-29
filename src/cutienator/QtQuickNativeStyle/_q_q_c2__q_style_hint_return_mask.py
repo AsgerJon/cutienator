@@ -15,8 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -36,7 +39,9 @@ class QStyleHintReturnMask(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QQC2::QStyleHintReturnMask yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQC2::QStyleHintReturnMask that Python can read are attributes, 1 in all:
+  'region'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,6 +106,12 @@ class QStyleHintReturnMask(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQC2::QStyleHintReturnMask, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  region = Field()
 
   #  Virtual Variables
 
@@ -108,9 +119,39 @@ class QStyleHintReturnMask(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @region.GET
+  def _getRegion(self) -> QRegion:
+    """
+    Reads Qt's data member 'QRegion QQC2::QStyleHintReturnMask::region' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQC2::QStyleHintReturnMask. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRegion QQC2::QStyleHintReturnMask::region
+    address = self.uglySide.call(
+        'ritual_get_4QQC220QStyleHintReturnMask6region',
+    )
+    from ..QtGui import QRegion
+    return QRegion._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @region.SET
+  def _setRegion(self, value: QRegion) -> None:
+    """
+    Writes Qt's data member 'QRegion QQC2::QStyleHintReturnMask::region'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRegion
+    if not isinstance(value, QRegion):
+      raise TypeException('region', value, QRegion)
+    #  writes the data member QRegion QQC2::QStyleHintReturnMask::region
+    self.uglySide.call(
+        'ritual_set_4QQC220QStyleHintReturnMask6region',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -119,6 +160,18 @@ class QStyleHintReturnMask(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStyleHintReturnMask:
+    """
+    Gives a new QQC2::QStyleHintReturnMask made by Qt's copy constructor: a
+    C++ QQC2::QStyleHintReturnMask of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QStyleHintReturnMask(self)
+
+  def __deepcopy__(self, memo: dict) -> QStyleHintReturnMask:
+    """As '__copy__': C++ copies a QQC2::QStyleHintReturnMask whole."""
+    return QStyleHintReturnMask(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -137,6 +190,29 @@ class QStyleHintReturnMask(CuteMixin, metaclass=MetaCute):
     #  QQC2::QStyleHintReturnMask::QStyleHintReturnMask()
     self._noteCreation(QStyleHintReturnMask, lambda: Rituals.call(
         'ritual_ZN4QQC220QStyleHintReturnMaskC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QStyleHintReturnMask) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQC2::QStyleHintReturnMask::QStyleHintReturnMask(const
+    QQC2::QStyleHintReturnMask &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqc2-qstylehintreturnmask.html
+
+    Parameters
+    ----------
+
+    other : QStyleHintReturnMask
+      Passed on as a value: Qt reads the C++ QQC2::QStyleHintReturnMask,
+      which stays Python's own.
+    """
+    #  QQC2::QStyleHintReturnMask::QStyleHintReturnMask(const
+    #      QQC2::QStyleHintReturnMask &other)
+    self._noteCreation(QStyleHintReturnMask, lambda: Rituals.call(
+        'ritual_ZN4QQC220QStyleHintReturnMaskC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

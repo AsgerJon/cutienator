@@ -276,3 +276,60 @@ void ritual_ZN25QProtobufDeserializerImpl29setUnexpectedEndOfStreamErrorEv(
     QProtobufDeserializerImpl *self) {
   self->setUnexpectedEndOfStreamError();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtProtobuf/6.12.0/QtProtobuf/private/qprotobufselfcheckiterator_p.h>
+
+//  reads the data member QProtobufSelfcheckIterator
+//      QProtobufDeserializerImpl::m_it
+extern "C" Q_DECL_EXPORT
+QProtobufSelfcheckIterator *ritual_get_25QProtobufDeserializerImpl4m_it(
+    QProtobufDeserializerImpl *self) {
+  return &self->m_it;
+}
+
+//  writes the data member QProtobufSelfcheckIterator
+//      QProtobufDeserializerImpl::m_it
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QProtobufDeserializerImpl4m_it(
+    QProtobufDeserializerImpl *self,
+    const QProtobufSelfcheckIterator *value) {
+  self->m_it = *value;
+}
+
+//  reads the data member QtProtobuf::WireTypes
+//      QProtobufDeserializerImpl::m_wireType
+extern "C" Q_DECL_EXPORT
+QtProtobuf::WireTypes ritual_get_25QProtobufDeserializerImpl10m_wireType(
+    QProtobufDeserializerImpl *self) {
+  return self->m_wireType;
+}
+
+//  writes the data member QtProtobuf::WireTypes
+//      QProtobufDeserializerImpl::m_wireType
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QProtobufDeserializerImpl10m_wireType(
+    QProtobufDeserializerImpl *self,
+    QtProtobuf::WireTypes value) {
+  self->m_wireType = value;
+}
+
+//  reads the data member QProtobufSerializerPrivate *
+//      QProtobufDeserializerImpl::m_parent
+extern "C" Q_DECL_EXPORT
+QProtobufSerializerPrivate *ritual_get_25QProtobufDeserializerImpl8m_parent(
+    QProtobufDeserializerImpl *self) {
+  return self->m_parent;
+}
+
+//  writes the data member QProtobufSerializerPrivate *
+//      QProtobufDeserializerImpl::m_parent
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QProtobufDeserializerImpl8m_parent(
+    QProtobufDeserializerImpl *self,
+    QProtobufSerializerPrivate *value) {
+  self->m_parent = value;
+}

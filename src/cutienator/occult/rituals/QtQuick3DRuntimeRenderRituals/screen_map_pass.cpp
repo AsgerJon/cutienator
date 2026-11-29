@@ -257,3 +257,103 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13ScreenMapPassD1Ev(ScreenMapPass *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendershadercache_p.h>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderableobjects_p.h>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrhicontext.h>
+#include <QtGui/qcolor.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QSSGRhiRenderableTexture *
+//      ScreenMapPass::rhiScreenTexture
+extern "C" Q_DECL_EXPORT
+QSSGRhiRenderableTexture *ritual_get_13ScreenMapPass16rhiScreenTexture(
+    ScreenMapPass *self) {
+  return self->rhiScreenTexture;
+}
+
+//  writes the data member QSSGRhiRenderableTexture *
+//      ScreenMapPass::rhiScreenTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_13ScreenMapPass16rhiScreenTexture(
+    ScreenMapPass *self,
+    QSSGRhiRenderableTexture *value) {
+  self->rhiScreenTexture = value;
+}
+
+//  reads the data member QSSGShaderFeatures ScreenMapPass::shaderFeatures
+extern "C" Q_DECL_EXPORT
+QSSGShaderFeatures *ritual_get_13ScreenMapPass14shaderFeatures(
+    ScreenMapPass *self) {
+  return &self->shaderFeatures;
+}
+
+//  writes the data member QSSGShaderFeatures ScreenMapPass::shaderFeatures
+extern "C" Q_DECL_EXPORT
+void ritual_set_13ScreenMapPass14shaderFeatures(
+    ScreenMapPass *self,
+    const QSSGShaderFeatures *value) {
+  self->shaderFeatures = *value;
+}
+
+//  reads the data member QSSGRenderableObjectList
+//      ScreenMapPass::sortedOpaqueObjects
+extern "C" Q_DECL_EXPORT
+QList<QSSGRenderableObjectHandle> *ritual_get_13ScreenMapPass19sortedOpaqueObjects(
+    ScreenMapPass *self) {
+  return &self->sortedOpaqueObjects;
+}
+
+//  writes the data member QSSGRenderableObjectList
+//      ScreenMapPass::sortedOpaqueObjects
+extern "C" Q_DECL_EXPORT
+void ritual_set_13ScreenMapPass19sortedOpaqueObjects(
+    ScreenMapPass *self,
+    const QList<QSSGRenderableObjectHandle> *value) {
+  self->sortedOpaqueObjects = *value;
+}
+
+//  reads the data member QSSGRhiGraphicsPipelineState ScreenMapPass::ps
+extern "C" Q_DECL_EXPORT
+QSSGRhiGraphicsPipelineState *ritual_get_13ScreenMapPass2ps(
+    ScreenMapPass *self) {
+  return &self->ps;
+}
+
+//  writes the data member QSSGRhiGraphicsPipelineState ScreenMapPass::ps
+extern "C" Q_DECL_EXPORT
+void ritual_set_13ScreenMapPass2ps(
+    ScreenMapPass *self,
+    const QSSGRhiGraphicsPipelineState *value) {
+  self->ps = *value;
+}
+
+//  reads the data member QColor ScreenMapPass::clearColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_13ScreenMapPass10clearColor(ScreenMapPass *self) {
+  return &self->clearColor;
+}
+
+//  writes the data member QColor ScreenMapPass::clearColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_13ScreenMapPass10clearColor(
+    ScreenMapPass *self,
+    const QColor *value) {
+  self->clearColor = *value;
+}
+
+//  reads the data member bool ScreenMapPass::wantsMips
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13ScreenMapPass9wantsMips(ScreenMapPass *self) {
+  return self->wantsMips;
+}
+
+//  writes the data member bool ScreenMapPass::wantsMips
+extern "C" Q_DECL_EXPORT
+void ritual_set_13ScreenMapPass9wantsMips(ScreenMapPass *self, bool value) {
+  self->wantsMips = value;
+}

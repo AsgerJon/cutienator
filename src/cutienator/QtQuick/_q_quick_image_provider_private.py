@@ -15,7 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from ..QtQml import QQmlImageProviderBase
 
 
 class QQuickImageProviderPrivate(CuteMixin, metaclass=MetaCute):
@@ -31,8 +38,10 @@ class QQuickImageProviderPrivate(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQuickImageProviderPrivate yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QQuickImageProviderPrivate yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQuickImageProviderPrivate that Python can read are attributes, 2 in all:
+  'flags', 'isProviderWithOptions'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,6 +86,13 @@ class QQuickImageProviderPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickImageProviderPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  flags = Field()
+  isProviderWithOptions = Field()
 
   #  Virtual Variables
 
@@ -84,9 +100,64 @@ class QQuickImageProviderPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @flags.GET
+  def _getFlags(self) -> QQmlImageProviderBase.Flags:
+    """
+    Reads Qt's data member 'QQuickImageProvider::Flags
+    QQuickImageProviderPrivate::flags'.
+    """
+    #  reads the data member QQuickImageProvider::Flags
+    #      QQuickImageProviderPrivate::flags
+    return QQmlImageProviderBase.Flags(self.uglySide.call(
+        'ritual_get_26QQuickImageProviderPrivate5flags',
+    ))
+
+  @isProviderWithOptions.GET
+  def _getIsProviderWithOptions(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickImageProviderPrivate::isProviderWithOptions'.
+    """
+    #  reads the data member bool
+    #      QQuickImageProviderPrivate::isProviderWithOptions
+    return self.uglySide.call(
+        'ritual_get_26QQuickImageProviderPrivate21isProviderWithOptions',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @flags.SET
+  def _setFlags(self, value: QQmlImageProviderBase.Flags) -> None:
+    """
+    Writes Qt's data member 'QQuickImageProvider::Flags
+    QQuickImageProviderPrivate::flags'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlImageProviderBase.Flags):
+      raise TypeException('flags', value, QQmlImageProviderBase.Flags)
+    #  writes the data member QQuickImageProvider::Flags
+    #      QQuickImageProviderPrivate::flags
+    self.uglySide.call(
+        'ritual_set_26QQuickImageProviderPrivate5flags', value.value,
+    )
+
+  @isProviderWithOptions.SET
+  def _setIsProviderWithOptions(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickImageProviderPrivate::isProviderWithOptions'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isProviderWithOptions', value, bool)
+    #  writes the data member bool
+    #      QQuickImageProviderPrivate::isProviderWithOptions
+    self.uglySide.call(
+        'ritual_set_26QQuickImageProviderPrivate21isProviderWithOptions',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,9 +167,59 @@ class QQuickImageProviderPrivate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickImageProviderPrivate:
+    """
+    Gives a new QQuickImageProviderPrivate made by Qt's copy constructor: a
+    C++ QQuickImageProviderPrivate of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QQuickImageProviderPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickImageProviderPrivate:
+    """As '__copy__': C++ copies a QQuickImageProviderPrivate whole."""
+    return QQuickImageProviderPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickImageProviderPrivate::QQuickImageProviderPrivate()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickimageproviderprivate.html
+    """
+    #  QQuickImageProviderPrivate::QQuickImageProviderPrivate()
+    self._noteCreation(QQuickImageProviderPrivate, lambda: Rituals.call(
+        'ritual_ZN26QQuickImageProviderPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickImageProviderPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickImageProviderPrivate::QQuickImageProviderPrivate(const
+    QQuickImageProviderPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickimageproviderprivate.html
+
+    Parameters
+    ----------
+
+    other : QQuickImageProviderPrivate
+      Passed on as a value: Qt reads the C++ QQuickImageProviderPrivate,
+      which stays Python's own.
+    """
+    #  QQuickImageProviderPrivate::QQuickImageProviderPrivate(const
+    #      QQuickImageProviderPrivate &other)
+    self._noteCreation(QQuickImageProviderPrivate, lambda: Rituals.call(
+        'ritual_ZN26QQuickImageProviderPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

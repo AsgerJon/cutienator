@@ -61,3 +61,28 @@ QVideoFrameFormat *ritual_own_ZNK17QImageVideoBuffer6formatEv(
     const QImageVideoBuffer *self) {
   return new QVideoFrameFormat(self->QImageVideoBuffer::format());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QImageVideoBuffer::QImageVideoBuffer(const QImageVideoBuffer &other)
+extern "C" Q_DECL_EXPORT
+QImageVideoBuffer *ritual_ZN17QImageVideoBufferC1ERKS_(
+    const QImageVideoBuffer *other) {
+  return new QImageVideoBuffer(*other);
+}
+
+//  reads the data member QImage QImageVideoBuffer::m_image
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_17QImageVideoBuffer7m_image(QImageVideoBuffer *self) {
+  return &self->m_image;
+}
+
+//  writes the data member QImage QImageVideoBuffer::m_image
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QImageVideoBuffer7m_image(
+    QImageVideoBuffer *self,
+    const QImage *value) {
+  self->m_image = *value;
+}

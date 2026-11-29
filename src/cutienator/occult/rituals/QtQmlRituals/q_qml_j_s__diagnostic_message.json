@@ -7,6 +7,29 @@
   "sigils": {
     "ritual_ZNK6QQmlJS17DiagnosticMessage7isErrorEv": ["bool", "address"],
     "ritual_ZNK6QQmlJS17DiagnosticMessage9isWarningEv": ["bool", "address"],
-    "ritual_ZN6QQmlJS17DiagnosticMessageD1Ev": ["nothing", "address"]
+    "ritual_ZN6QQmlJS17DiagnosticMessageD1Ev": ["nothing", "address"],
+    "ritual_ZN6QQmlJS17DiagnosticMessageC1Ev": ["address"],
+    "ritual_ZN6QQmlJS17DiagnosticMessageC1ERKS0_": ["address", "address"],
+    "ritual_get_6QQmlJS17DiagnosticMessage7message": ["text", "address"],
+    "ritual_set_6QQmlJS17DiagnosticMessage7message": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_6QQmlJS17DiagnosticMessage4type": ["int", "address"],
+    "ritual_set_6QQmlJS17DiagnosticMessage4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_6QQmlJS17DiagnosticMessage3loc": ["address", "address"],
+    "ritual_set_6QQmlJS17DiagnosticMessage3loc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QQmlJS__DiagnosticMessage": ["address"],
+    "ritual_list_add_QQmlJS__DiagnosticMessage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQmlJS__DiagnosticMessage": ["long long", "address"],
+    "ritual_list_at_QQmlJS__DiagnosticMessage": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQmlJS__DiagnosticMessage": ["nothing", "address"]
   }
 }

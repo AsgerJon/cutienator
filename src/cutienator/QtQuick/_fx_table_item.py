@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 from . import QQuickItemViewFxItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -53,8 +57,9 @@ class FxTableItem(QQuickItemViewFxItem):
 
   Every function of Qt's FxTableItem that has a ritual and that Python can
   call so far, 5 names in all: 'position', 'endPosition', 'size',
-  'sectionSize', 'contains'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'sectionSize', 'contains'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's FxTableItem that Python can read are
+  attributes, 1 in all: 'cell'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,12 +107,30 @@ class FxTableItem(QQuickItemViewFxItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's FxTableItem, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  cell = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @cell.GET
+  def _getCell(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint FxTableItem::cell' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    FxTableItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPoint FxTableItem::cell
+    address = self.uglySide.call('ritual_get_11FxTableItem4cell')
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
 
   def position(self) -> float:
     """
@@ -183,6 +206,18 @@ class FxTableItem(QQuickItemViewFxItem):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @cell.SET
+  def _setCell(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint FxTableItem::cell'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('cell', value, QPoint)
+    #  writes the data member QPoint FxTableItem::cell
+    self.uglySide.call('ritual_set_11FxTableItem4cell', self._valueOf(value))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -190,6 +225,17 @@ class FxTableItem(QQuickItemViewFxItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> FxTableItem:
+    """
+    Gives a new FxTableItem made by Qt's copy constructor: a C++ FxTableItem
+    of its own, which Python owns, holding what this one holds.
+    """
+    return FxTableItem(self)
+
+  def __deepcopy__(self, memo: dict) -> FxTableItem:
+    """As '__copy__': C++ copies a FxTableItem whole."""
+    return FxTableItem(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,6 +279,26 @@ class FxTableItem(QQuickItemViewFxItem):
         self._addressOf(item), self._addressOf(table), own,
     ))
 
+  @overload(THIS)
+  def __init__(self, other: FxTableItem) -> None:
+    """
+    Notes what was given, for Qt's 'FxTableItem::FxTableItem(const
+    FxTableItem &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/fxtableitem.html#FxTableItem
+
+    Parameters
+    ----------
+
+    other : FxTableItem
+      Passed on as a value: Qt reads the C++ FxTableItem, which stays
+      Python's own.
+    """
+    #  FxTableItem::FxTableItem(const FxTableItem &other)
+    self._noteCreation(FxTableItem, lambda: Rituals.call(
+        'ritual_ZN11FxTableItemC1ERKS_', self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -252,3 +318,19 @@ class FxTableItem(QQuickItemViewFxItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QHash<int, FxTableItem *>': the QHash from a number to FxTableItem,
+#  which 'QHash[int, FxTableItem]' gives. It is completed here, in the file
+#  of the class of its values.
+QHash.createKind(
+    int, FxTableItem, 'address',
+    make='ritual_map_make_QHash_int_FxTableItem_ptr',
+    put='ritual_map_put_QHash_int_FxTableItem_ptr',
+    size='ritual_map_size_QHash_int_FxTableItem_ptr',
+    key='ritual_map_key_QHash_int_FxTableItem_ptr',
+    value='ritual_map_value_QHash_int_FxTableItem_ptr',
+    has='ritual_map_has_QHash_int_FxTableItem_ptr',
+    get='ritual_map_get_QHash_int_FxTableItem_ptr',
+    drop='ritual_map_drop_QHash_int_FxTableItem_ptr',
+)

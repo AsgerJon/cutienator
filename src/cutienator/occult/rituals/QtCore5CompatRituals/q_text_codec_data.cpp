@@ -98,3 +98,33 @@ void ritual_ZN14QTextCodecDataD1Ev(QTextCodecData *self) {
 }
 
 #endif  // QT_CONFIG(textcodec)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(textcodec)
+
+//  QTextCodecData::QTextCodecData(const QTextCodecData &other)
+extern "C" Q_DECL_EXPORT
+QTextCodecData *ritual_ZN14QTextCodecDataC1ERKS_(
+    const QTextCodecData *other) {
+  return new QTextCodecData(*other);
+}
+
+//  reads the data member QList<QTextCodec *> QTextCodecData::allCodecs
+extern "C" Q_DECL_EXPORT
+QList<QTextCodec *> *ritual_get_14QTextCodecData9allCodecs(
+    QTextCodecData *self) {
+  return &self->allCodecs;
+}
+
+//  writes the data member QList<QTextCodec *> QTextCodecData::allCodecs
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTextCodecData9allCodecs(
+    QTextCodecData *self,
+    const QList<QTextCodec *> *value) {
+  self->allCodecs = *value;
+}
+
+#endif  // QT_CONFIG(textcodec)

@@ -1348,3 +1348,250 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20QQuickTextNodeEngineD1Ev(QQuickTextNodeEngine *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QQuickTextNodeEngine::QQuickTextNodeEngine(const QQuickTextNodeEngine
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQuickTextNodeEngine *ritual_ZN20QQuickTextNodeEngineC1ERKS_(
+    const QQuickTextNodeEngine *other) {
+  return new QQuickTextNodeEngine(*other);
+}
+
+//  reads the data member QColor QQuickTextNodeEngine::m_selectionColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_20QQuickTextNodeEngine16m_selectionColor(
+    QQuickTextNodeEngine *self) {
+  return &self->m_selectionColor;
+}
+
+//  writes the data member QColor QQuickTextNodeEngine::m_selectionColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine16m_selectionColor(
+    QQuickTextNodeEngine *self,
+    const QColor *value) {
+  self->m_selectionColor = *value;
+}
+
+//  reads the data member QColor QQuickTextNodeEngine::m_textColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_20QQuickTextNodeEngine11m_textColor(
+    QQuickTextNodeEngine *self) {
+  return &self->m_textColor;
+}
+
+//  writes the data member QColor QQuickTextNodeEngine::m_textColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine11m_textColor(
+    QQuickTextNodeEngine *self,
+    const QColor *value) {
+  self->m_textColor = *value;
+}
+
+//  reads the data member QColor QQuickTextNodeEngine::m_backgroundColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_20QQuickTextNodeEngine17m_backgroundColor(
+    QQuickTextNodeEngine *self) {
+  return &self->m_backgroundColor;
+}
+
+//  writes the data member QColor QQuickTextNodeEngine::m_backgroundColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine17m_backgroundColor(
+    QQuickTextNodeEngine *self,
+    const QColor *value) {
+  self->m_backgroundColor = *value;
+}
+
+//  reads the data member QColor QQuickTextNodeEngine::m_decorationColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_20QQuickTextNodeEngine17m_decorationColor(
+    QQuickTextNodeEngine *self) {
+  return &self->m_decorationColor;
+}
+
+//  writes the data member QColor QQuickTextNodeEngine::m_decorationColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine17m_decorationColor(
+    QQuickTextNodeEngine *self,
+    const QColor *value) {
+  self->m_decorationColor = *value;
+}
+
+//  reads the data member QColor QQuickTextNodeEngine::m_selectedTextColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_20QQuickTextNodeEngine19m_selectedTextColor(
+    QQuickTextNodeEngine *self) {
+  return &self->m_selectedTextColor;
+}
+
+//  writes the data member QColor QQuickTextNodeEngine::m_selectedTextColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine19m_selectedTextColor(
+    QQuickTextNodeEngine *self,
+    const QColor *value) {
+  self->m_selectedTextColor = *value;
+}
+
+//  reads the data member QColor QQuickTextNodeEngine::m_anchorColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_20QQuickTextNodeEngine13m_anchorColor(
+    QQuickTextNodeEngine *self) {
+  return &self->m_anchorColor;
+}
+
+//  writes the data member QColor QQuickTextNodeEngine::m_anchorColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine13m_anchorColor(
+    QQuickTextNodeEngine *self,
+    const QColor *value) {
+  self->m_anchorColor = *value;
+}
+
+//  reads the data member QPointF QQuickTextNodeEngine::m_position
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_20QQuickTextNodeEngine10m_position(
+    QQuickTextNodeEngine *self) {
+  return &self->m_position;
+}
+
+//  writes the data member QPointF QQuickTextNodeEngine::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine10m_position(
+    QQuickTextNodeEngine *self,
+    const QPointF *value) {
+  self->m_position = *value;
+}
+
+//  reads the data member QTextCharFormat::UnderlineStyle
+//      QQuickTextNodeEngine::m_underlineStyle
+extern "C" Q_DECL_EXPORT
+QTextCharFormat::UnderlineStyle ritual_get_20QQuickTextNodeEngine16m_underlineStyle(
+    QQuickTextNodeEngine *self) {
+  return self->m_underlineStyle;
+}
+
+//  writes the data member QTextCharFormat::UnderlineStyle
+//      QQuickTextNodeEngine::m_underlineStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine16m_underlineStyle(
+    QQuickTextNodeEngine *self,
+    QTextCharFormat::UnderlineStyle value) {
+  self->m_underlineStyle = value;
+}
+
+//  reads the data member QTextLine QQuickTextNodeEngine::m_currentLine
+extern "C" Q_DECL_EXPORT
+QTextLine *ritual_get_20QQuickTextNodeEngine13m_currentLine(
+    QQuickTextNodeEngine *self) {
+  return &self->m_currentLine;
+}
+
+//  writes the data member QTextLine QQuickTextNodeEngine::m_currentLine
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine13m_currentLine(
+    QQuickTextNodeEngine *self,
+    const QTextLine *value) {
+  self->m_currentLine = *value;
+}
+
+//  reads the data member Qt::LayoutDirection
+//      QQuickTextNodeEngine::m_currentTextDirection
+extern "C" Q_DECL_EXPORT
+Qt::LayoutDirection ritual_get_20QQuickTextNodeEngine22m_currentTextDirection(
+    QQuickTextNodeEngine *self) {
+  return self->m_currentTextDirection;
+}
+
+//  writes the data member Qt::LayoutDirection
+//      QQuickTextNodeEngine::m_currentTextDirection
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine22m_currentTextDirection(
+    QQuickTextNodeEngine *self,
+    Qt::LayoutDirection value) {
+  self->m_currentTextDirection = value;
+}
+
+//  reads the data member QList<QRectF>
+//      QQuickTextNodeEngine::m_selectionRects
+extern "C" Q_DECL_EXPORT
+QList<QRectF> *ritual_get_20QQuickTextNodeEngine16m_selectionRects(
+    QQuickTextNodeEngine *self) {
+  return &self->m_selectionRects;
+}
+
+//  writes the data member QList<QRectF>
+//      QQuickTextNodeEngine::m_selectionRects
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine16m_selectionRects(
+    QQuickTextNodeEngine *self,
+    const QList<QRectF> *value) {
+  self->m_selectionRects = *value;
+}
+
+//  reads the data member QList<BinaryTreeNode>
+//      QQuickTextNodeEngine::m_processedNodes
+extern "C" Q_DECL_EXPORT
+QList<QQuickTextNodeEngine::BinaryTreeNode> *ritual_get_20QQuickTextNodeEngine16m_processedNodes(
+    QQuickTextNodeEngine *self) {
+  return &self->m_processedNodes;
+}
+
+//  writes the data member QList<BinaryTreeNode>
+//      QQuickTextNodeEngine::m_processedNodes
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine16m_processedNodes(
+    QQuickTextNodeEngine *self,
+    const QList<QQuickTextNodeEngine::BinaryTreeNode> *value) {
+  self->m_processedNodes = *value;
+}
+
+//  reads the data member qreal QQuickTextNodeEngine::m_devicePixelRatio
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickTextNodeEngine18m_devicePixelRatio(
+    QQuickTextNodeEngine *self) {
+  return self->m_devicePixelRatio;
+}
+
+//  writes the data member qreal QQuickTextNodeEngine::m_devicePixelRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine18m_devicePixelRatio(
+    QQuickTextNodeEngine *self,
+    qreal value) {
+  self->m_devicePixelRatio = value;
+}
+
+//  reads the data member bool QQuickTextNodeEngine::m_hasSelection
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickTextNodeEngine14m_hasSelection(
+    QQuickTextNodeEngine *self) {
+  return self->m_hasSelection;
+}
+
+//  writes the data member bool QQuickTextNodeEngine::m_hasSelection
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine14m_hasSelection(
+    QQuickTextNodeEngine *self,
+    bool value) {
+  self->m_hasSelection = value;
+}
+
+//  reads the data member bool QQuickTextNodeEngine::m_hasContents
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickTextNodeEngine13m_hasContents(
+    QQuickTextNodeEngine *self) {
+  return self->m_hasContents;
+}
+
+//  writes the data member bool QQuickTextNodeEngine::m_hasContents
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine13m_hasContents(
+    QQuickTextNodeEngine *self,
+    bool value) {
+  self->m_hasContents = value;
+}

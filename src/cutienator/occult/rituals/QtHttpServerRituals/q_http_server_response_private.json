@@ -11,6 +11,19 @@
     "ritual_ZN26QHttpServerResponsePrivateC1EN20QHttpServerResponder10StatusCodeE": [
       "address", "address"
     ],
-    "ritual_ZN26QHttpServerResponsePrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN26QHttpServerResponsePrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN26QHttpServerResponsePrivateC1ERKS_": ["address", "address"],
+    "ritual_get_26QHttpServerResponsePrivate4data": ["address", "address"],
+    "ritual_set_26QHttpServerResponsePrivate4data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QHttpServerResponsePrivate10statusCode": ["int", "address"],
+    "ritual_set_26QHttpServerResponsePrivate10statusCode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QHttpServerResponsePrivate7headers": ["address", "address"],
+    "ritual_set_26QHttpServerResponsePrivate7headers": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -45,6 +45,253 @@
     ],
     "ritual_ZN15QSSGRenderLayer24ssaaMultiplierForQualityENS_9AAQualityE": [
       "float", "unsigned char"
-    ]
+    ],
+    "ritual_get_15QSSGRenderLayer8rootNode": ["address", "address"],
+    "ritual_set_15QSSGRenderLayer8rootNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderLayer11firstEffect": ["address", "address"],
+    "ritual_set_15QSSGRenderLayer11firstEffect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderLayer10renderData": ["address", "address"],
+    "ritual_set_15QSSGRenderLayer10renderData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderLayer16antialiasingMode": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_15QSSGRenderLayer16antialiasingMode": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QSSGRenderLayer19antialiasingQuality": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_15QSSGRenderLayer19antialiasingQuality": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QSSGRenderLayer20currentAndLastJitter": [
+      "address", "address"
+    ],
+    "ritual_set_15QSSGRenderLayer20currentAndLastJitter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderLayer10background": ["unsigned char", "address"],
+    "ritual_set_15QSSGRenderLayer10background": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QSSGRenderLayer10clearColor": ["address", "address"],
+    "ritual_set_15QSSGRenderLayer10clearColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderLayer17m_layerDirtyFlags": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_15QSSGRenderLayer17m_layerDirtyFlags": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QSSGRenderLayer9viewCount": ["unsigned char", "address"],
+    "ritual_set_15QSSGRenderLayer9viewCount": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QSSGRenderLayer10aoStrength": ["float", "address"],
+    "ritual_set_15QSSGRenderLayer10aoStrength": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderLayer10aoDistance": ["float", "address"],
+    "ritual_set_15QSSGRenderLayer10aoDistance": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderLayer10aoSoftness": ["float", "address"],
+    "ritual_set_15QSSGRenderLayer10aoSoftness": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderLayer6aoBias": ["float", "address"],
+    "ritual_set_15QSSGRenderLayer6aoBias": ["nothing", "address", "float"],
+    "ritual_get_15QSSGRenderLayer12aoSamplerate": ["int", "address"],
+    "ritual_set_15QSSGRenderLayer12aoSamplerate": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QSSGRenderLayer8aoDither": ["bool", "address"],
+    "ritual_set_15QSSGRenderLayer8aoDither": ["nothing", "address", "bool"],
+    "ritual_get_15QSSGRenderLayer9aoEnabled": ["bool", "address"],
+    "ritual_set_15QSSGRenderLayer9aoEnabled": ["nothing", "address", "bool"],
+    "ritual_get_15QSSGRenderLayer10lightProbe": ["address", "address"],
+    "ritual_set_15QSSGRenderLayer10lightProbe": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderLayer11skyMaterial": ["address", "address"],
+    "ritual_set_15QSSGRenderLayer11skyMaterial": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderLayer13skyBoxCubeMap": ["address", "address"],
+    "ritual_set_15QSSGRenderLayer13skyBoxCubeMap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderLayer14temporalAAMode": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_15QSSGRenderLayer14temporalAAMode": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QSSGRenderLayer18temporalAAStrength": ["float", "address"],
+    "ritual_set_15QSSGRenderLayer18temporalAAStrength": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderLayer14ssaaMultiplier": ["float", "address"],
+    "ritual_set_15QSSGRenderLayer14ssaaMultiplier": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderLayer17specularAAEnabled": ["bool", "address"],
+    "ritual_set_15QSSGRenderLayer17specularAAEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderLayer9oitMethod": ["unsigned char", "address"],
+    "ritual_set_15QSSGRenderLayer9oitMethod": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QSSGRenderLayer14oitMethodDirty": ["bool", "address"],
+    "ritual_set_15QSSGRenderLayer14oitMethodDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderLayer12oitNodeCount": ["int", "address"],
+    "ritual_set_15QSSGRenderLayer12oitNodeCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QSSGRenderLayer18temporalAAIsActive": ["bool", "address"],
+    "ritual_set_15QSSGRenderLayer18temporalAAIsActive": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderLayer21progressiveAAIsActive": [
+      "bool", "address"
+    ],
+    "ritual_set_15QSSGRenderLayer21progressiveAAIsActive": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderLayer15tempAAPassIndex": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QSSGRenderLayer15tempAAPassIndex": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QSSGRenderLayer15progAAPassIndex": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QSSGRenderLayer15progAAPassIndex": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QSSGRenderLayer15renderOverrides": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_15QSSGRenderLayer15renderOverrides": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QSSGRenderLayer11tonemapMode": ["unsigned char", "address"],
+    "ritual_set_15QSSGRenderLayer11tonemapMode": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QSSGRenderLayer10layerFlags": ["int", "address"],
+    "ritual_set_15QSSGRenderLayer10layerFlags": ["nothing", "address", "int"],
+    "ritual_get_15QSSGRenderLayer9skyBoxSrb": ["address", "address"],
+    "ritual_set_15QSSGRenderLayer9skyBoxSrb": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderLayer13skyBoxIsRgbe8": ["bool", "address"],
+    "ritual_set_15QSSGRenderLayer13skyBoxIsRgbe8": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderLayer12skyBoxIsSrgb": ["bool", "address"],
+    "ritual_set_15QSSGRenderLayer12skyBoxIsSrgb": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderLayer16skyboxBlurAmount": ["float", "address"],
+    "ritual_set_15QSSGRenderLayer16skyboxBlurAmount": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderLayer11gridEnabled": ["bool", "address"],
+    "ritual_set_15QSSGRenderLayer11gridEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderLayer9gridScale": ["float", "address"],
+    "ritual_set_15QSSGRenderLayer9gridScale": ["nothing", "address", "float"],
+    "ritual_get_15QSSGRenderLayer9gridFlags": ["unsigned int", "address"],
+    "ritual_set_15QSSGRenderLayer9gridFlags": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QSSGRenderLayer7gridSrb": ["address", "address"],
+    "ritual_set_15QSSGRenderLayer7gridSrb": ["nothing", "address", "address"],
+    "ritual_get_15QSSGRenderLayer11scissorRect": ["address", "address"],
+    "ritual_set_15QSSGRenderLayer11scissorRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderLayer15resourceLoaders": ["address", "address"],
+    "ritual_set_15QSSGRenderLayer15resourceLoaders": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderLayer9debugMode": ["unsigned char", "address"],
+    "ritual_set_15QSSGRenderLayer9debugMode": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QSSGRenderLayer13wireframeMode": ["bool", "address"],
+    "ritual_set_15QSSGRenderLayer13wireframeMode": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderLayer31drawDirectionalLightShadowBoxes": [
+      "bool", "address"
+    ],
+    "ritual_set_15QSSGRenderLayer31drawDirectionalLightShadowBoxes": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderLayer25drawPointLightShadowBoxes": [
+      "bool", "address"
+    ],
+    "ritual_set_15QSSGRenderLayer25drawPointLightShadowBoxes": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderLayer23drawShadowCastingBounds": [
+      "bool", "address"
+    ],
+    "ritual_set_15QSSGRenderLayer23drawShadowCastingBounds": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderLayer25drawShadowReceivingBounds": [
+      "bool", "address"
+    ],
+    "ritual_set_15QSSGRenderLayer25drawShadowReceivingBounds": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderLayer12drawCascades": ["bool", "address"],
+    "ritual_set_15QSSGRenderLayer12drawCascades": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderLayer28drawSceneCascadeIntersection": [
+      "bool", "address"
+    ],
+    "ritual_set_15QSSGRenderLayer28drawSceneCascadeIntersection": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderLayer25disableShadowCameraUpdate": [
+      "bool", "address"
+    ],
+    "ritual_set_15QSSGRenderLayer25disableShadowCameraUpdate": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderLayer17drawCulledObjects": ["bool", "address"],
+    "ritual_set_15QSSGRenderLayer17drawCulledObjects": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderLayer14lightmapSource": ["text", "address"],
+    "ritual_set_15QSSGRenderLayer14lightmapSource": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_15QSSGRenderLayer15importSceneNode": ["address", "address"],
+    "ritual_set_15QSSGRenderLayer15importSceneNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QSSGRenderLayer_ptr": ["address"],
+    "ritual_list_add_QSSGRenderLayer_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QSSGRenderLayer_ptr": ["long long", "address"],
+    "ritual_list_at_QSSGRenderLayer_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QSSGRenderLayer_ptr": ["nothing", "address"]
   }
 }

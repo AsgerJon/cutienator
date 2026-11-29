@@ -5,6 +5,8 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN19QQmlNumberExtensionD1Ev": ["nothing", "address"]
+    "ritual_ZN19QQmlNumberExtensionD1Ev": ["nothing", "address"],
+    "ritual_ZN19QQmlNumberExtensionC1Ev": ["address"],
+    "ritual_ZN19QQmlNumberExtensionC1ERKS_": ["address", "address"]
   }
 }

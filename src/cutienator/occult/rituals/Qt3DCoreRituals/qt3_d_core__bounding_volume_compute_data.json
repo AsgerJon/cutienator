@@ -16,6 +16,40 @@
     ],
     "ritual_ZN8Qt3DCore25BoundingVolumeComputeDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN8Qt3DCore25BoundingVolumeComputeDataC1Ev": ["address"],
+    "ritual_ZN8Qt3DCore25BoundingVolumeComputeDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_8Qt3DCore25BoundingVolumeComputeData6entity": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore25BoundingVolumeComputeData6entity": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore25BoundingVolumeComputeData8provider": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore25BoundingVolumeComputeData8provider": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore25BoundingVolumeComputeData17positionAttribute": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore25BoundingVolumeComputeData17positionAttribute": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore25BoundingVolumeComputeData14indexAttribute": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore25BoundingVolumeComputeData14indexAttribute": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore25BoundingVolumeComputeData11vertexCount": [
+      "int", "address"
+    ],
+    "ritual_set_8Qt3DCore25BoundingVolumeComputeData11vertexCount": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -32,8 +36,8 @@ class QQmlNumberExtension(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQmlNumberExtension yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QQmlNumberExtension yet. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,7 +49,7 @@ class QQmlNumberExtension(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 5 functions Qt declares: 3 Qt's library has no name for it, and
+  4 of the 7 functions Qt declares: 3 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 1 leans on
   'QQmlNumberExtension.
 
@@ -108,9 +112,59 @@ class QQmlNumberExtension(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlNumberExtension:
+    """
+    Gives a new QQmlNumberExtension made by Qt's copy constructor: a C++
+    QQmlNumberExtension of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlNumberExtension(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlNumberExtension:
+    """As '__copy__': C++ copies a QQmlNumberExtension whole."""
+    return QQmlNumberExtension(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlNumberExtension::QQmlNumberExtension()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlnumberextension.html#QQmlNumberExtension
+    """
+    #  QQmlNumberExtension::QQmlNumberExtension()
+    self._noteCreation(QQmlNumberExtension, lambda: Rituals.call(
+        'ritual_ZN19QQmlNumberExtensionC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlNumberExtension) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlNumberExtension::QQmlNumberExtension(const QQmlNumberExtension
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlnumberextension.html#QQmlNumberExtension
+
+    Parameters
+    ----------
+
+    other : QQmlNumberExtension
+      Passed on as a value: Qt reads the C++ QQmlNumberExtension, which stays
+      Python's own.
+    """
+    #  QQmlNumberExtension::QQmlNumberExtension(const QQmlNumberExtension
+    #      &other)
+    self._noteCreation(QQmlNumberExtension, lambda: Rituals.call(
+        'ritual_ZN19QQmlNumberExtensionC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -12,6 +12,36 @@
     "ritual_ZN26QSGAbstractRendererPrivate3getEPK19QSGAbstractRenderer": [
       "address", "address"
     ],
-    "ritual_ZN26QSGAbstractRendererPrivateC1Ev": ["address"]
+    "ritual_ZN26QSGAbstractRendererPrivateC1Ev": ["address"],
+    "ritual_get_26QSGAbstractRendererPrivate11m_root_node": [
+      "address", "address"
+    ],
+    "ritual_set_26QSGAbstractRendererPrivate11m_root_node": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QSGAbstractRendererPrivate13m_clear_color": [
+      "address", "address"
+    ],
+    "ritual_set_26QSGAbstractRendererPrivate13m_clear_color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QSGAbstractRendererPrivate13m_device_rect": [
+      "address", "address"
+    ],
+    "ritual_set_26QSGAbstractRendererPrivate13m_device_rect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QSGAbstractRendererPrivate15m_viewport_rect": [
+      "address", "address"
+    ],
+    "ritual_set_26QSGAbstractRendererPrivate15m_viewport_rect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QSGAbstractRendererPrivate17m_invertFrontFace": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_26QSGAbstractRendererPrivate17m_invertFrontFace": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

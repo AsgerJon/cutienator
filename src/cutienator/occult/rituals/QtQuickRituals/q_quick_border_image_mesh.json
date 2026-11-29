@@ -52,6 +52,26 @@
     ],
     "ritual_own_ZN21QQuickBorderImageMesh14updateGeometryEP11QSGGeometryiiRK6QRectFS4_": [
       "address", "address", "address", "int", "int", "address", "address"
+    ],
+    "ritual_get_21QQuickBorderImageMesh8m_border": ["address", "address"],
+    "ritual_set_21QQuickBorderImageMesh8m_border": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuickBorderImageMesh6m_size": ["address", "address"],
+    "ritual_set_21QQuickBorderImageMesh6m_size": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuickBorderImageMesh20m_horizontalTileMode": [
+      "int", "address"
+    ],
+    "ritual_set_21QQuickBorderImageMesh20m_horizontalTileMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QQuickBorderImageMesh18m_verticalTileMode": [
+      "int", "address"
+    ],
+    "ritual_set_21QQuickBorderImageMesh18m_verticalTileMode": [
+      "nothing", "address", "int"
     ]
   }
 }

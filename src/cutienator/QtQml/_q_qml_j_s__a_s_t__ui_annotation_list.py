@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -41,7 +43,9 @@ class UiAnnotationList(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::UiAnnotationList that has a ritual and
   that Python can call so far, 3 names in all: 'firstSourceLocation',
   'lastSourceLocation', 'finish'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQmlJS::AST::UiAnnotationList that
+  Python can read are attributes, 2 in all: 'next', 'annotation'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,12 +91,45 @@ class UiAnnotationList(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::UiAnnotationList, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  next = Field()
+  annotation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @next.GET
+  def _getNext(self) -> Optional[UiAnnotationList]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::UiAnnotationList *
+    QQmlJS::AST::UiAnnotationList::next'.
+    """
+    #  reads the data member UiAnnotationList *
+    #      QQmlJS::AST::UiAnnotationList::next
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST16UiAnnotationList4next',
+    )
+    return UiAnnotationList._cuteAt(address)
+
+  @annotation.GET
+  def _getAnnotation(self) -> Optional[QQmlJS.AST.UiAnnotation]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::UiAnnotation *
+    QQmlJS::AST::UiAnnotationList::annotation'.
+    """
+    #  reads the data member UiAnnotation *
+    #      QQmlJS::AST::UiAnnotationList::annotation
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST16UiAnnotationList10annotation',
+    )
+    return QQmlJS.AST.UiAnnotation._cuteAt(address)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -147,6 +184,39 @@ class UiAnnotationList(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @next.SET
+  def _setNext(self, value: UiAnnotationList) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::UiAnnotationList *
+    QQmlJS::AST::UiAnnotationList::next'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (UiAnnotationList, NoneType)):
+      raise TypeException('next', value, UiAnnotationList, NoneType)
+    #  writes the data member UiAnnotationList *
+    #      QQmlJS::AST::UiAnnotationList::next
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST16UiAnnotationList4next',
+        self._addressOf(value),
+    )
+
+  @annotation.SET
+  def _setAnnotation(self, value: QQmlJS.AST.UiAnnotation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::UiAnnotation *
+    QQmlJS::AST::UiAnnotationList::annotation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.UiAnnotation, NoneType)):
+      raise TypeException(
+          'annotation', value, QQmlJS.AST.UiAnnotation, NoneType)
+    #  writes the data member UiAnnotation *
+    #      QQmlJS::AST::UiAnnotationList::annotation
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST16UiAnnotationList10annotation',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -20,3 +20,72 @@ void ritual_ZN18qdesigner_internal14PromotionModel9ModelDataD1Ev(
     qdesigner_internal::PromotionModel::ModelData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  qdesigner_internal::PromotionModel::ModelData::ModelData()
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::PromotionModel::ModelData *ritual_ZN18qdesigner_internal14PromotionModel9ModelDataC1Ev() {
+  return new qdesigner_internal::PromotionModel::ModelData();
+}
+
+//  qdesigner_internal::PromotionModel::ModelData::ModelData(const
+//      qdesigner_internal::PromotionModel::ModelData &other)
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::PromotionModel::ModelData *ritual_ZN18qdesigner_internal14PromotionModel9ModelDataC1ERKS1_(
+    const qdesigner_internal::PromotionModel::ModelData *other) {
+  return new qdesigner_internal::PromotionModel::ModelData(*other);
+}
+
+//  reads the data member QDesignerWidgetDataBaseItemInterface *
+//      qdesigner_internal::PromotionModel::ModelData::baseItem
+extern "C" Q_DECL_EXPORT
+QDesignerWidgetDataBaseItemInterface *ritual_get_18qdesigner_internal14PromotionModel9ModelData8baseItem(
+    qdesigner_internal::PromotionModel::ModelData *self) {
+  return self->baseItem;
+}
+
+//  writes the data member QDesignerWidgetDataBaseItemInterface *
+//      qdesigner_internal::PromotionModel::ModelData::baseItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14PromotionModel9ModelData8baseItem(
+    qdesigner_internal::PromotionModel::ModelData *self,
+    QDesignerWidgetDataBaseItemInterface *value) {
+  self->baseItem = value;
+}
+
+//  reads the data member QDesignerWidgetDataBaseItemInterface *
+//      qdesigner_internal::PromotionModel::ModelData::promotedItem
+extern "C" Q_DECL_EXPORT
+QDesignerWidgetDataBaseItemInterface *ritual_get_18qdesigner_internal14PromotionModel9ModelData12promotedItem(
+    qdesigner_internal::PromotionModel::ModelData *self) {
+  return self->promotedItem;
+}
+
+//  writes the data member QDesignerWidgetDataBaseItemInterface *
+//      qdesigner_internal::PromotionModel::ModelData::promotedItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14PromotionModel9ModelData12promotedItem(
+    qdesigner_internal::PromotionModel::ModelData *self,
+    QDesignerWidgetDataBaseItemInterface *value) {
+  self->promotedItem = value;
+}
+
+//  reads the data member bool
+//      qdesigner_internal::PromotionModel::ModelData::referenced
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18qdesigner_internal14PromotionModel9ModelData10referenced(
+    qdesigner_internal::PromotionModel::ModelData *self) {
+  return self->referenced;
+}
+
+//  writes the data member bool
+//      qdesigner_internal::PromotionModel::ModelData::referenced
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14PromotionModel9ModelData10referenced(
+    qdesigner_internal::PromotionModel::ModelData *self,
+    bool value) {
+  self->referenced = value;
+}

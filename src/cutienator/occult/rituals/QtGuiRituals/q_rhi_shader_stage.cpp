@@ -88,3 +88,95 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15QRhiShaderStageD1Ev(QRhiShaderStage *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QRhiShaderStage::QRhiShaderStage(const QRhiShaderStage &other)
+extern "C" Q_DECL_EXPORT
+QRhiShaderStage *ritual_ZN15QRhiShaderStageC1ERKS_(
+    const QRhiShaderStage *other) {
+  return new QRhiShaderStage(*other);
+}
+
+//  reads the data member Type QRhiShaderStage::m_type
+extern "C" Q_DECL_EXPORT
+QRhiShaderStage::Type ritual_get_15QRhiShaderStage6m_type(
+    QRhiShaderStage *self) {
+  return self->m_type;
+}
+
+//  writes the data member Type QRhiShaderStage::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QRhiShaderStage6m_type(
+    QRhiShaderStage *self,
+    QRhiShaderStage::Type value) {
+  self->m_type = value;
+}
+
+//  reads the data member QShader QRhiShaderStage::m_shader
+extern "C" Q_DECL_EXPORT
+QShader *ritual_get_15QRhiShaderStage8m_shader(QRhiShaderStage *self) {
+  return &self->m_shader;
+}
+
+//  writes the data member QShader QRhiShaderStage::m_shader
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QRhiShaderStage8m_shader(
+    QRhiShaderStage *self,
+    const QShader *value) {
+  self->m_shader = *value;
+}
+
+//  reads the data member QShader::Variant QRhiShaderStage::m_shaderVariant
+extern "C" Q_DECL_EXPORT
+QShader::Variant ritual_get_15QRhiShaderStage15m_shaderVariant(
+    QRhiShaderStage *self) {
+  return self->m_shaderVariant;
+}
+
+//  writes the data member QShader::Variant QRhiShaderStage::m_shaderVariant
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QRhiShaderStage15m_shaderVariant(
+    QRhiShaderStage *self,
+    QShader::Variant value) {
+  self->m_shaderVariant = value;
+}
+
+//  QList<QRhiShaderStage>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QRhiShaderStage> *ritual_list_make_QRhiShaderStage() {
+  return new QList<QRhiShaderStage>();
+}
+
+//  void QList<QRhiShaderStage>::append(const QRhiShaderStage &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QRhiShaderStage(
+    QList<QRhiShaderStage> *self,
+    const QRhiShaderStage *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QRhiShaderStage>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QRhiShaderStage(
+    const QList<QRhiShaderStage> *self) {
+  return self->size();
+}
+
+//  const QRhiShaderStage &QList<QRhiShaderStage>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QRhiShaderStage *ritual_list_at_QRhiShaderStage(
+    const QList<QRhiShaderStage> *self,
+    long long index) {
+  return new QRhiShaderStage(self->at(index));
+}
+
+//  QList<QRhiShaderStage>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QRhiShaderStage(QList<QRhiShaderStage> *self) {
+  delete self;
+}

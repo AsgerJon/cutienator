@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -52,8 +55,10 @@ class QOpenGLContextVersionData(QOpenGLContextVersionFunctionHelper):
   -----------
 
   Every function of Qt's QOpenGLContextVersionData that has a ritual and that
-  Python can call so far, 1 name in all: 'forContext'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 1 name in all: 'forContext'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QOpenGLContextVersionData that Python can read are attributes, 1 in all:
+  'functionsStorage'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -133,6 +138,12 @@ class QOpenGLContextVersionData(QOpenGLContextVersionFunctionHelper):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpenGLContextVersionData, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  functionsStorage = Field()
 
   #  Virtual Variables
 
@@ -140,9 +151,46 @@ class QOpenGLContextVersionData(QOpenGLContextVersionFunctionHelper):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @functionsStorage.GET
+  def _getFunctionsStorage(self) -> QOpenGLVersionFunctionsStorage:
+    """
+    Reads Qt's data member 'QOpenGLVersionFunctionsStorage
+    QOpenGLContextVersionData::functionsStorage' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QOpenGLContextVersionData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QOpenGLVersionFunctionsStorage
+    #      QOpenGLContextVersionData::functionsStorage
+    address = self.uglySide.call(
+        'ritual_get_25QOpenGLContextVersionData16functionsStorage',
+    )
+    from . import QOpenGLVersionFunctionsStorage
+    return QOpenGLVersionFunctionsStorage._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @functionsStorage.SET
+  def _setFunctionsStorage(
+      self,
+      value: QOpenGLVersionFunctionsStorage,
+  ) -> None:
+    """
+    Writes Qt's data member 'QOpenGLVersionFunctionsStorage
+    QOpenGLContextVersionData::functionsStorage'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QOpenGLVersionFunctionsStorage
+    if not isinstance(value, QOpenGLVersionFunctionsStorage):
+      raise TypeException(
+          'functionsStorage', value, QOpenGLVersionFunctionsStorage)
+    #  writes the data member QOpenGLVersionFunctionsStorage
+    #      QOpenGLContextVersionData::functionsStorage
+    self.uglySide.call(
+        'ritual_set_25QOpenGLContextVersionData16functionsStorage',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,9 +200,59 @@ class QOpenGLContextVersionData(QOpenGLContextVersionFunctionHelper):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpenGLContextVersionData:
+    """
+    Gives a new QOpenGLContextVersionData made by Qt's copy constructor: a
+    C++ QOpenGLContextVersionData of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QOpenGLContextVersionData(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpenGLContextVersionData:
+    """As '__copy__': C++ copies a QOpenGLContextVersionData whole."""
+    return QOpenGLContextVersionData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QOpenGLContextVersionData::QOpenGLContextVersionData()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglcontextversiondata.html
+    """
+    #  QOpenGLContextVersionData::QOpenGLContextVersionData()
+    self._noteCreation(QOpenGLContextVersionData, lambda: Rituals.call(
+        'ritual_ZN25QOpenGLContextVersionDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QOpenGLContextVersionData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QOpenGLContextVersionData::QOpenGLContextVersionData(const
+    QOpenGLContextVersionData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglcontextversiondata.html
+
+    Parameters
+    ----------
+
+    other : QOpenGLContextVersionData
+      Passed on as a value: Qt reads the C++ QOpenGLContextVersionData, which
+      stays Python's own.
+    """
+    #  QOpenGLContextVersionData::QOpenGLContextVersionData(const
+    #      QOpenGLContextVersionData &other)
+    self._noteCreation(QOpenGLContextVersionData, lambda: Rituals.call(
+        'ritual_ZN25QOpenGLContextVersionDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

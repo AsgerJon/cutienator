@@ -72,3 +72,40 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN12QSystemErrorD1Ev(QSystemError *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSystemError::QSystemError(const QSystemError &other)
+extern "C" Q_DECL_EXPORT
+QSystemError *ritual_ZN12QSystemErrorC1ERKS_(const QSystemError *other) {
+  return new QSystemError(*other);
+}
+
+//  reads the data member int QSystemError::errorCode
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QSystemError9errorCode(QSystemError *self) {
+  return self->errorCode;
+}
+
+//  writes the data member int QSystemError::errorCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSystemError9errorCode(QSystemError *self, int value) {
+  self->errorCode = value;
+}
+
+//  reads the data member ErrorScope QSystemError::errorScope
+extern "C" Q_DECL_EXPORT
+QSystemError::ErrorScope ritual_get_12QSystemError10errorScope(
+    QSystemError *self) {
+  return self->errorScope;
+}
+
+//  writes the data member ErrorScope QSystemError::errorScope
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSystemError10errorScope(
+    QSystemError *self,
+    QSystemError::ErrorScope value) {
+  self->errorScope = value;
+}

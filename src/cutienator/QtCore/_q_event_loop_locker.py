@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -41,7 +43,8 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QEventLoopLocker that has a ritual and that Python
   can call so far, 1 name in all: 'swap'. It can be made from Python, in 3
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QEventLoopLocker that Python
+  can read are attributes, 1 in all: 'p'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,6 +99,12 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QEventLoopLocker, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  p = Field()
 
   #  Virtual Variables
 
@@ -103,9 +112,28 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @p.GET
+  def _getP(self) -> int:
+    """
+    Reads Qt's data member 'quintptr QEventLoopLocker::p'.
+    """
+    #  reads the data member quintptr QEventLoopLocker::p
+    return self.uglySide.call('ritual_get_16QEventLoopLocker1p')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @p.SET
+  def _setP(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quintptr QEventLoopLocker::p'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('p', value, int)
+    #  writes the data member quintptr QEventLoopLocker::p
+    self.uglySide.call('ritual_set_16QEventLoopLocker1p', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

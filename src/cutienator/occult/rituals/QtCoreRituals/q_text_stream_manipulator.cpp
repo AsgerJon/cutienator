@@ -58,3 +58,45 @@ QTextStreamManipulator *ritual_ZN22QTextStreamManipulatorC2EM11QTextStreamFv5QCh
   }
   qFatal("no member function named %s here", m);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qchar.h>
+
+//  QTextStreamManipulator::QTextStreamManipulator(const
+//      QTextStreamManipulator &other)
+extern "C" Q_DECL_EXPORT
+QTextStreamManipulator *ritual_ZN22QTextStreamManipulatorC1ERKS_(
+    const QTextStreamManipulator *other) {
+  return new QTextStreamManipulator(*other);
+}
+
+//  reads the data member int QTextStreamManipulator::arg
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QTextStreamManipulator3arg(QTextStreamManipulator *self) {
+  return self->arg;
+}
+
+//  writes the data member int QTextStreamManipulator::arg
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QTextStreamManipulator3arg(
+    QTextStreamManipulator *self,
+    int value) {
+  self->arg = value;
+}
+
+//  reads the data member QChar QTextStreamManipulator::ch
+extern "C" Q_DECL_EXPORT
+QChar *ritual_get_22QTextStreamManipulator2ch(QTextStreamManipulator *self) {
+  return &self->ch;
+}
+
+//  writes the data member QChar QTextStreamManipulator::ch
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QTextStreamManipulator2ch(
+    QTextStreamManipulator *self,
+    const QChar *value) {
+  self->ch = *value;
+}

@@ -49,6 +49,18 @@
     ],
     "ritual_own_ZN29QQuick3DParticleAbstractShape10classBeginEv": [
       "nothing", "address"
+    ],
+    "ritual_get_29QQuick3DParticleAbstractShape12m_parentNode": [
+      "address", "address"
+    ],
+    "ritual_set_29QQuick3DParticleAbstractShape12m_parentNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QQuick3DParticleAbstractShape8m_system": [
+      "address", "address"
+    ],
+    "ritual_set_29QQuick3DParticleAbstractShape8m_system": [
+      "nothing", "address", "address"
     ]
   }
 }

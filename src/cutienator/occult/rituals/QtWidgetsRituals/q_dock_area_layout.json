@@ -29,6 +29,31 @@
     "ritual_ZN15QDockAreaLayoutD1Ev": ["nothing", "address"],
     "ritual_drop_QDockAreaLayout__QList_int": ["nothing", "address"],
     "ritual_drop_QDockAreaLayout__QSet_QTabBar": ["nothing", "address"],
-    "ritual_drop_QDockAreaLayout__QSet_QWidget": ["nothing", "address"]
+    "ritual_drop_QDockAreaLayout__QSet_QWidget": ["nothing", "address"],
+    "ritual_ZN15QDockAreaLayoutC1ERKS_": ["address", "address"],
+    "ritual_get_15QDockAreaLayout4rect": ["address", "address"],
+    "ritual_set_15QDockAreaLayout4rect": ["nothing", "address", "address"],
+    "ritual_get_15QDockAreaLayout17centralWidgetItem": ["address", "address"],
+    "ritual_set_15QDockAreaLayout17centralWidgetItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QDockAreaLayout10mainWindow": ["address", "address"],
+    "ritual_set_15QDockAreaLayout10mainWindow": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QDockAreaLayout17centralWidgetRect": ["address", "address"],
+    "ritual_set_15QDockAreaLayout17centralWidgetRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QDockAreaLayout3sep": ["int", "address"],
+    "ritual_set_15QDockAreaLayout3sep": ["nothing", "address", "int"],
+    "ritual_get_15QDockAreaLayout19fallbackToSizeHints": ["bool", "address"],
+    "ritual_set_15QDockAreaLayout19fallbackToSizeHints": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QDockAreaLayout16separatorWidgets": ["address", "address"],
+    "ritual_set_15QDockAreaLayout16separatorWidgets": [
+      "nothing", "address", "address"
+    ]
   }
 }

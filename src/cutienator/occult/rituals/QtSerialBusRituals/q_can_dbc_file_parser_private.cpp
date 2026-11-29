@@ -911,3 +911,147 @@ void ritual_ZN24QCanDbcFileParserPrivateD1Ev(
     QCanDbcFileParserPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QCanDbcFileParserPrivate::QCanDbcFileParserPrivate()
+extern "C" Q_DECL_EXPORT
+QCanDbcFileParserPrivate *ritual_ZN24QCanDbcFileParserPrivateC1Ev() {
+  return new QCanDbcFileParserPrivate();
+}
+
+//  QCanDbcFileParserPrivate::QCanDbcFileParserPrivate(const
+//      QCanDbcFileParserPrivate &other)
+extern "C" Q_DECL_EXPORT
+QCanDbcFileParserPrivate *ritual_ZN24QCanDbcFileParserPrivateC1ERKS_(
+    const QCanDbcFileParserPrivate *other) {
+  return new QCanDbcFileParserPrivate(*other);
+}
+
+//  reads the data member QString QCanDbcFileParserPrivate::m_fileName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QCanDbcFileParserPrivate10m_fileName(
+    QCanDbcFileParserPrivate *self) {
+  return new QString(self->m_fileName);
+}
+
+//  writes the data member QString QCanDbcFileParserPrivate::m_fileName
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QCanDbcFileParserPrivate10m_fileName(
+    QCanDbcFileParserPrivate *self,
+    const QString *value) {
+  self->m_fileName = *value;
+}
+
+//  reads the data member QCanDbcFileParser::Error
+//      QCanDbcFileParserPrivate::m_error
+extern "C" Q_DECL_EXPORT
+QCanDbcFileParser::Error ritual_get_24QCanDbcFileParserPrivate7m_error(
+    QCanDbcFileParserPrivate *self) {
+  return self->m_error;
+}
+
+//  writes the data member QCanDbcFileParser::Error
+//      QCanDbcFileParserPrivate::m_error
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QCanDbcFileParserPrivate7m_error(
+    QCanDbcFileParserPrivate *self,
+    QCanDbcFileParser::Error value) {
+  self->m_error = value;
+}
+
+//  reads the data member QString QCanDbcFileParserPrivate::m_errorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QCanDbcFileParserPrivate13m_errorString(
+    QCanDbcFileParserPrivate *self) {
+  return new QString(self->m_errorString);
+}
+
+//  writes the data member QString QCanDbcFileParserPrivate::m_errorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QCanDbcFileParserPrivate13m_errorString(
+    QCanDbcFileParserPrivate *self,
+    const QString *value) {
+  self->m_errorString = *value;
+}
+
+//  reads the data member QStringList QCanDbcFileParserPrivate::m_warnings
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_24QCanDbcFileParserPrivate10m_warnings(
+    QCanDbcFileParserPrivate *self) {
+  return &self->m_warnings;
+}
+
+//  writes the data member QStringList QCanDbcFileParserPrivate::m_warnings
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QCanDbcFileParserPrivate10m_warnings(
+    QCanDbcFileParserPrivate *self,
+    const QList<QString> *value) {
+  self->m_warnings = *value;
+}
+
+//  reads the data member qsizetype QCanDbcFileParserPrivate::m_lineOffset
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_24QCanDbcFileParserPrivate12m_lineOffset(
+    QCanDbcFileParserPrivate *self) {
+  return self->m_lineOffset;
+}
+
+//  writes the data member qsizetype QCanDbcFileParserPrivate::m_lineOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QCanDbcFileParserPrivate12m_lineOffset(
+    QCanDbcFileParserPrivate *self,
+    qsizetype value) {
+  self->m_lineOffset = value;
+}
+
+//  reads the data member bool
+//      QCanDbcFileParserPrivate::m_isProcessingMessage
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QCanDbcFileParserPrivate21m_isProcessingMessage(
+    QCanDbcFileParserPrivate *self) {
+  return self->m_isProcessingMessage;
+}
+
+//  writes the data member bool
+//      QCanDbcFileParserPrivate::m_isProcessingMessage
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QCanDbcFileParserPrivate21m_isProcessingMessage(
+    QCanDbcFileParserPrivate *self,
+    bool value) {
+  self->m_isProcessingMessage = value;
+}
+
+//  reads the data member bool QCanDbcFileParserPrivate::m_seenExtraData
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QCanDbcFileParserPrivate15m_seenExtraData(
+    QCanDbcFileParserPrivate *self) {
+  return self->m_seenExtraData;
+}
+
+//  writes the data member bool QCanDbcFileParserPrivate::m_seenExtraData
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QCanDbcFileParserPrivate15m_seenExtraData(
+    QCanDbcFileParserPrivate *self,
+    bool value) {
+  self->m_seenExtraData = value;
+}
+
+//  reads the data member QCanMessageDescription
+//      QCanDbcFileParserPrivate::m_currentMessage
+extern "C" Q_DECL_EXPORT
+QCanMessageDescription *ritual_get_24QCanDbcFileParserPrivate16m_currentMessage(
+    QCanDbcFileParserPrivate *self) {
+  return &self->m_currentMessage;
+}
+
+//  writes the data member QCanMessageDescription
+//      QCanDbcFileParserPrivate::m_currentMessage
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QCanDbcFileParserPrivate16m_currentMessage(
+    QCanDbcFileParserPrivate *self,
+    const QCanMessageDescription *value) {
+  self->m_currentMessage = *value;
+}

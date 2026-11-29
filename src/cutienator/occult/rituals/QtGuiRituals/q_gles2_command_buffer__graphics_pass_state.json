@@ -10,6 +10,118 @@
     ],
     "ritual_ZN19QGles2CommandBuffer17GraphicsPassStateD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QGles2CommandBuffer17GraphicsPassStateC1Ev": ["address"],
+    "ritual_ZN19QGles2CommandBuffer17GraphicsPassStateC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState5valid": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState5valid": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState7scissor": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState7scissor": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState8cullFace": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState8cullFace": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState8cullMode": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState8cullMode": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState9frontFace": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState9frontFace": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState9depthTest": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState9depthTest": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState10depthWrite": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState10depthWrite": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState10depthClamp": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState10depthClamp": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState9depthFunc": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState9depthFunc": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState11stencilTest": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState11stencilTest": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState15stencilReadMask": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState15stencilReadMask": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState16stencilWriteMask": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState16stencilWriteMask": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState14polyOffsetFill": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState14polyOffsetFill": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState16polyOffsetFactor": [
+      "float", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState16polyOffsetFactor": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState15polyOffsetUnits": [
+      "float", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState15polyOffsetUnits": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState9lineWidth": [
+      "float", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState9lineWidth": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState7cpCount": [
+      "int", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState7cpCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState11polygonMode": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState11polygonMode": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

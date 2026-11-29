@@ -5,6 +5,14 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN16ProxyReplicaInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN16ProxyReplicaInfoD1Ev": ["nothing", "address"],
+    "ritual_ZN16ProxyReplicaInfoC1Ev": ["address"],
+    "ritual_ZN16ProxyReplicaInfoC1ERKS_": ["address", "address"],
+    "ritual_get_16ProxyReplicaInfo7replica": ["address", "address"],
+    "ritual_set_16ProxyReplicaInfo7replica": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16ProxyReplicaInfo9direction": ["int", "address"],
+    "ritual_set_16ProxyReplicaInfo9direction": ["nothing", "address", "int"]
   }
 }

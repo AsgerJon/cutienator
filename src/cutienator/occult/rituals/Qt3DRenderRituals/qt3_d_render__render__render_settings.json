@@ -35,6 +35,48 @@
     ],
     "ritual_own_ZN10Qt3DRender6Render14RenderSettings16syncFromFrontEndEPKN8Qt3DCore5QNodeEb": [
       "nothing", "address", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render14RenderSettings14m_renderPolicy": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render14RenderSettings14m_renderPolicy": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render14RenderSettings12m_pickMethod": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render14RenderSettings12m_pickMethod": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render14RenderSettings16m_pickResultMode": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render14RenderSettings16m_pickResultMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render14RenderSettings28m_faceOrientationPickingMode": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render14RenderSettings28m_faceOrientationPickingMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render14RenderSettings25m_pickWorldSpaceTolerance": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render14RenderSettings25m_pickWorldSpaceTolerance": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DRender6Render14RenderSettings18m_activeFrameGraph": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render14RenderSettings18m_activeFrameGraph": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render14RenderSettings14m_capabilities": [
+      "text", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render14RenderSettings14m_capabilities": [
+      "nothing", "address", "text"
     ]
   }
 }

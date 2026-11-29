@@ -26,6 +26,10 @@
     ],
     "ritual_ZN19QWebViewLoadingInfoC1ERK4QUrlNS_10LoadStatusERK7QString": [
       "address", "address", "int", "text"
+    ],
+    "ritual_get_19QWebViewLoadingInfo8m_status": ["int", "address"],
+    "ritual_set_19QWebViewLoadingInfo8m_status": [
+      "nothing", "address", "int"
     ]
   }
 }

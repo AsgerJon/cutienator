@@ -601,3 +601,23 @@ uint ritual_own_ZNK21QEmulationPaintEngine5flagsEv(
     const QEmulationPaintEngine *self) {
   return self->QEmulationPaintEngine::flags();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPaintEngineEx * QEmulationPaintEngine::real_engine
+extern "C" Q_DECL_EXPORT
+QPaintEngineEx *ritual_get_21QEmulationPaintEngine11real_engine(
+    QEmulationPaintEngine *self) {
+  return self->real_engine;
+}
+
+//  writes the data member QPaintEngineEx *
+//      QEmulationPaintEngine::real_engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QEmulationPaintEngine11real_engine(
+    QEmulationPaintEngine *self,
+    QPaintEngineEx *value) {
+  self->real_engine = value;
+}

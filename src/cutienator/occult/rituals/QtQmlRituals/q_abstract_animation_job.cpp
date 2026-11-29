@@ -595,3 +595,334 @@ void ritual_own_ZNK21QAbstractAnimationJob14debugAnimationE6QDebug(
 
 #endif  // QT_CONFIG(qml_animation)
 #endif  // QT_CONFIG(qml_animation)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_animation)
+#if QT_CONFIG(qml_animation)
+#include <QtQml/6.12.0/QtQml/private/qanimationjobutil_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member SelfDeletable
+//      QAbstractAnimationJob::m_selfDeletable
+extern "C" Q_DECL_EXPORT
+SelfDeletable *ritual_get_21QAbstractAnimationJob15m_selfDeletable(
+    QAbstractAnimationJob *self) {
+  return &self->m_selfDeletable;
+}
+
+//  writes the data member SelfDeletable
+//      QAbstractAnimationJob::m_selfDeletable
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAbstractAnimationJob15m_selfDeletable(
+    QAbstractAnimationJob *self,
+    const SelfDeletable *value) {
+  self->m_selfDeletable = *value;
+}
+
+//  reads the data member int QAbstractAnimationJob::m_loopCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QAbstractAnimationJob11m_loopCount(
+    QAbstractAnimationJob *self) {
+  return self->m_loopCount;
+}
+
+//  writes the data member int QAbstractAnimationJob::m_loopCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAbstractAnimationJob11m_loopCount(
+    QAbstractAnimationJob *self,
+    int value) {
+  self->m_loopCount = value;
+}
+
+//  reads the data member QAnimationGroupJob * QAbstractAnimationJob::m_group
+extern "C" Q_DECL_EXPORT
+QAnimationGroupJob *ritual_get_21QAbstractAnimationJob7m_group(
+    QAbstractAnimationJob *self) {
+  return self->m_group;
+}
+
+//  writes the data member QAnimationGroupJob *
+//      QAbstractAnimationJob::m_group
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAbstractAnimationJob7m_group(
+    QAbstractAnimationJob *self,
+    QAnimationGroupJob *value) {
+  self->m_group = value;
+}
+
+//  reads the data member QAbstractAnimationJob::Direction
+//      QAbstractAnimationJob::m_direction
+extern "C" Q_DECL_EXPORT
+QAbstractAnimationJob::Direction ritual_get_21QAbstractAnimationJob11m_direction(
+    QAbstractAnimationJob *self) {
+  return self->m_direction;
+}
+
+//  writes the data member QAbstractAnimationJob::Direction
+//      QAbstractAnimationJob::m_direction
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAbstractAnimationJob11m_direction(
+    QAbstractAnimationJob *self,
+    QAbstractAnimationJob::Direction value) {
+  self->m_direction = value;
+}
+
+//  reads the data member QAbstractAnimationJob::State
+//      QAbstractAnimationJob::m_state
+extern "C" Q_DECL_EXPORT
+QAbstractAnimationJob::State ritual_get_21QAbstractAnimationJob7m_state(
+    QAbstractAnimationJob *self) {
+  return self->m_state;
+}
+
+//  writes the data member QAbstractAnimationJob::State
+//      QAbstractAnimationJob::m_state
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAbstractAnimationJob7m_state(
+    QAbstractAnimationJob *self,
+    QAbstractAnimationJob::State value) {
+  self->m_state = value;
+}
+
+//  reads the data member int QAbstractAnimationJob::m_totalCurrentTime
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QAbstractAnimationJob18m_totalCurrentTime(
+    QAbstractAnimationJob *self) {
+  return self->m_totalCurrentTime;
+}
+
+//  writes the data member int QAbstractAnimationJob::m_totalCurrentTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAbstractAnimationJob18m_totalCurrentTime(
+    QAbstractAnimationJob *self,
+    int value) {
+  self->m_totalCurrentTime = value;
+}
+
+//  reads the data member int QAbstractAnimationJob::m_currentTime
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QAbstractAnimationJob13m_currentTime(
+    QAbstractAnimationJob *self) {
+  return self->m_currentTime;
+}
+
+//  writes the data member int QAbstractAnimationJob::m_currentTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAbstractAnimationJob13m_currentTime(
+    QAbstractAnimationJob *self,
+    int value) {
+  self->m_currentTime = value;
+}
+
+//  reads the data member int QAbstractAnimationJob::m_currentLoop
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QAbstractAnimationJob13m_currentLoop(
+    QAbstractAnimationJob *self) {
+  return self->m_currentLoop;
+}
+
+//  writes the data member int QAbstractAnimationJob::m_currentLoop
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAbstractAnimationJob13m_currentLoop(
+    QAbstractAnimationJob *self,
+    int value) {
+  self->m_currentLoop = value;
+}
+
+//  reads the data member int QAbstractAnimationJob::m_uncontrolledFinishTime
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QAbstractAnimationJob24m_uncontrolledFinishTime(
+    QAbstractAnimationJob *self) {
+  return self->m_uncontrolledFinishTime;
+}
+
+//  writes the data member int
+//      QAbstractAnimationJob::m_uncontrolledFinishTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAbstractAnimationJob24m_uncontrolledFinishTime(
+    QAbstractAnimationJob *self,
+    int value) {
+  self->m_uncontrolledFinishTime = value;
+}
+
+//  reads the data member int QAbstractAnimationJob::m_currentLoopStartTime
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QAbstractAnimationJob22m_currentLoopStartTime(
+    QAbstractAnimationJob *self) {
+  return self->m_currentLoopStartTime;
+}
+
+//  writes the data member int QAbstractAnimationJob::m_currentLoopStartTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAbstractAnimationJob22m_currentLoopStartTime(
+    QAbstractAnimationJob *self,
+    int value) {
+  self->m_currentLoopStartTime = value;
+}
+
+//  reads the data member QQmlAnimationTimer * QAbstractAnimationJob::m_timer
+extern "C" Q_DECL_EXPORT
+QQmlAnimationTimer *ritual_get_21QAbstractAnimationJob7m_timer(
+    QAbstractAnimationJob *self) {
+  return self->m_timer;
+}
+
+//  writes the data member QQmlAnimationTimer *
+//      QAbstractAnimationJob::m_timer
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAbstractAnimationJob7m_timer(
+    QAbstractAnimationJob *self,
+    QQmlAnimationTimer *value) {
+  self->m_timer = value;
+}
+
+//  reads the data member bool QAbstractAnimationJob::m_hasRegisteredTimer
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QAbstractAnimationJob20m_hasRegisteredTimer(
+    QAbstractAnimationJob *self) {
+  return self->m_hasRegisteredTimer;
+}
+
+//  writes the data member bool QAbstractAnimationJob::m_hasRegisteredTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAbstractAnimationJob20m_hasRegisteredTimer(
+    QAbstractAnimationJob *self,
+    bool value) {
+  self->m_hasRegisteredTimer = value;
+}
+
+//  reads the data member bool QAbstractAnimationJob::m_isPause
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QAbstractAnimationJob9m_isPause(
+    QAbstractAnimationJob *self) {
+  return self->m_isPause;
+}
+
+//  writes the data member bool QAbstractAnimationJob::m_isPause
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAbstractAnimationJob9m_isPause(
+    QAbstractAnimationJob *self,
+    bool value) {
+  self->m_isPause = value;
+}
+
+//  reads the data member bool QAbstractAnimationJob::m_isGroup
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QAbstractAnimationJob9m_isGroup(
+    QAbstractAnimationJob *self) {
+  return self->m_isGroup;
+}
+
+//  writes the data member bool QAbstractAnimationJob::m_isGroup
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAbstractAnimationJob9m_isGroup(
+    QAbstractAnimationJob *self,
+    bool value) {
+  self->m_isGroup = value;
+}
+
+//  reads the data member bool QAbstractAnimationJob::m_disableUserControl
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QAbstractAnimationJob20m_disableUserControl(
+    QAbstractAnimationJob *self) {
+  return self->m_disableUserControl;
+}
+
+//  writes the data member bool QAbstractAnimationJob::m_disableUserControl
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAbstractAnimationJob20m_disableUserControl(
+    QAbstractAnimationJob *self,
+    bool value) {
+  self->m_disableUserControl = value;
+}
+
+//  reads the data member bool
+//      QAbstractAnimationJob::m_hasCurrentTimeChangeListeners
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QAbstractAnimationJob31m_hasCurrentTimeChangeListeners(
+    QAbstractAnimationJob *self) {
+  return self->m_hasCurrentTimeChangeListeners;
+}
+
+//  writes the data member bool
+//      QAbstractAnimationJob::m_hasCurrentTimeChangeListeners
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAbstractAnimationJob31m_hasCurrentTimeChangeListeners(
+    QAbstractAnimationJob *self,
+    bool value) {
+  self->m_hasCurrentTimeChangeListeners = value;
+}
+
+//  reads the data member bool QAbstractAnimationJob::m_isRenderThreadJob
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QAbstractAnimationJob19m_isRenderThreadJob(
+    QAbstractAnimationJob *self) {
+  return self->m_isRenderThreadJob;
+}
+
+//  writes the data member bool QAbstractAnimationJob::m_isRenderThreadJob
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAbstractAnimationJob19m_isRenderThreadJob(
+    QAbstractAnimationJob *self,
+    bool value) {
+  self->m_isRenderThreadJob = value;
+}
+
+//  reads the data member bool QAbstractAnimationJob::m_isRenderThreadProxy
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QAbstractAnimationJob21m_isRenderThreadProxy(
+    QAbstractAnimationJob *self) {
+  return self->m_isRenderThreadProxy;
+}
+
+//  writes the data member bool QAbstractAnimationJob::m_isRenderThreadProxy
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAbstractAnimationJob21m_isRenderThreadProxy(
+    QAbstractAnimationJob *self,
+    bool value) {
+  self->m_isRenderThreadProxy = value;
+}
+
+//  QList<QAbstractAnimationJob *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QAbstractAnimationJob *> *ritual_list_make_QAbstractAnimationJob_ptr() {
+  return new QList<QAbstractAnimationJob *>();
+}
+
+//  void QList<QAbstractAnimationJob *>::append(const QAbstractAnimationJob *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QAbstractAnimationJob_ptr(
+    QList<QAbstractAnimationJob *> *self,
+    QAbstractAnimationJob *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QAbstractAnimationJob *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QAbstractAnimationJob_ptr(
+    const QList<QAbstractAnimationJob *> *self) {
+  return self->size();
+}
+
+//  const QAbstractAnimationJob * &QList<QAbstractAnimationJob
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QAbstractAnimationJob *ritual_list_at_QAbstractAnimationJob_ptr(
+    const QList<QAbstractAnimationJob *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QAbstractAnimationJob *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QAbstractAnimationJob_ptr(
+    QList<QAbstractAnimationJob *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(qml_animation)
+#endif  // QT_CONFIG(qml_animation)

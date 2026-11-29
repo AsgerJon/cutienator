@@ -142,3 +142,22 @@ QColor *ritual_own_ZNK23QSGDefaultRectangleNode5colorEv(
     const QSGDefaultRectangleNode *self) {
   return new QColor(self->QSGDefaultRectangleNode::color());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QColor QSGDefaultRectangleNode::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_23QSGDefaultRectangleNode7m_color(
+    QSGDefaultRectangleNode *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QSGDefaultRectangleNode::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSGDefaultRectangleNode7m_color(
+    QSGDefaultRectangleNode *self,
+    const QColor *value) {
+  self->m_color = *value;
+}

@@ -13,6 +13,23 @@
     ],
     "ritual_ZNK19QGeoTileSpecPrivateeqERKS_": ["bool", "address", "address"],
     "ritual_ZNK19QGeoTileSpecPrivateltERKS_": ["bool", "address", "address"],
-    "ritual_ZN19QGeoTileSpecPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN19QGeoTileSpecPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN19QGeoTileSpecPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_19QGeoTileSpecPrivate7plugin_": ["text", "address"],
+    "ritual_set_19QGeoTileSpecPrivate7plugin_": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QGeoTileSpecPrivate6mapId_": ["int", "address"],
+    "ritual_set_19QGeoTileSpecPrivate6mapId_": ["nothing", "address", "int"],
+    "ritual_get_19QGeoTileSpecPrivate5zoom_": ["int", "address"],
+    "ritual_set_19QGeoTileSpecPrivate5zoom_": ["nothing", "address", "int"],
+    "ritual_get_19QGeoTileSpecPrivate2x_": ["int", "address"],
+    "ritual_set_19QGeoTileSpecPrivate2x_": ["nothing", "address", "int"],
+    "ritual_get_19QGeoTileSpecPrivate2y_": ["int", "address"],
+    "ritual_set_19QGeoTileSpecPrivate2y_": ["nothing", "address", "int"],
+    "ritual_get_19QGeoTileSpecPrivate8version_": ["int", "address"],
+    "ritual_set_19QGeoTileSpecPrivate8version_": [
+      "nothing", "address", "int"
+    ]
   }
 }

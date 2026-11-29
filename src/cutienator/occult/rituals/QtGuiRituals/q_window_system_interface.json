@@ -368,6 +368,8 @@
     ],
     "ritual_ZN22QWindowSystemInterface35handleWindowDevicePixelRatioChangedINS_20AsynchronousDeliveryEEEvP7QWindow": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN22QWindowSystemInterfaceC1Ev": ["address"],
+    "ritual_ZN22QWindowSystemInterfaceC1ERKS_": ["address", "address"]
   }
 }

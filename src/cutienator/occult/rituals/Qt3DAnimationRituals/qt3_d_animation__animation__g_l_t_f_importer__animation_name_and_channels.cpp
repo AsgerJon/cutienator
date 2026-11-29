@@ -14,3 +14,65 @@ void ritual_ZN13Qt3DAnimation9Animation12GLTFImporter24AnimationNameAndChannelsD
     Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/fcurve_p.h>
+#include <QtCore/qlist.h>
+
+//  Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels::Animati
+//      onNameAndChannels()
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels *ritual_ZN13Qt3DAnimation9Animation12GLTFImporter24AnimationNameAndChannelsC1Ev() {
+  return new Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels();
+}
+
+//  Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels::Animati
+//      onNameAndChannels(const
+//      Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels
+//      &other)
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels *ritual_ZN13Qt3DAnimation9Animation12GLTFImporter24AnimationNameAndChannelsC1ERKS2_(
+    const Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels *other) {
+  return new Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels(
+      *other);
+}
+
+//  reads the data member QString
+//      Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels::nam
+//      e
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13Qt3DAnimation9Animation12GLTFImporter24AnimationNameAndChannels4name(
+    Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString
+//      Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels::nam
+//      e
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation12GLTFImporter24AnimationNameAndChannels4name(
+    Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member QVector<Qt3DAnimation::Animation::Channel> Qt3DAnim
+//      ation::Animation::GLTFImporter::AnimationNameAndChannels::channels
+extern "C" Q_DECL_EXPORT
+QList<Qt3DAnimation::Animation::Channel> *ritual_get_13Qt3DAnimation9Animation12GLTFImporter24AnimationNameAndChannels8channels(
+    Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels *self) {
+  return &self->channels;
+}
+
+//  writes the data member QVector<Qt3DAnimation::Animation::Channel> Qt3DAni
+//      mation::Animation::GLTFImporter::AnimationNameAndChannels::channels
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation12GLTFImporter24AnimationNameAndChannels8channels(
+    Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels *self,
+    const QList<Qt3DAnimation::Animation::Channel> *value) {
+  self->channels = *value;
+}

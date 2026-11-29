@@ -100,6 +100,56 @@
     "ritual_own_ZN10AxisTicker17componentCompleteEv": ["nothing", "address"],
     "ritual_own_ZN10AxisTicker14geometryChangeERK6QRectFS2_": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_get_10AxisTicker13m_iResolution": ["address", "address"],
+    "ritual_set_10AxisTicker13m_iResolution": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10AxisTicker11m_smoothing": ["double", "address"],
+    "ritual_set_10AxisTicker11m_smoothing": ["nothing", "address", "double"],
+    "ritual_get_10AxisTicker7m_origo": ["int", "address"],
+    "ritual_set_10AxisTicker7m_origo": ["nothing", "address", "int"],
+    "ritual_get_10AxisTicker17m_subTicksVisible": ["bool", "address"],
+    "ritual_set_10AxisTicker17m_subTicksVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10AxisTicker9m_spacing": ["double", "address"],
+    "ritual_set_10AxisTicker9m_spacing": ["nothing", "address", "double"],
+    "ritual_get_10AxisTicker14m_displacement": ["double", "address"],
+    "ritual_set_10AxisTicker14m_displacement": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_10AxisTicker14m_subTickColor": ["address", "address"],
+    "ritual_set_10AxisTicker14m_subTickColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10AxisTicker11m_tickColor": ["address", "address"],
+    "ritual_set_10AxisTicker11m_tickColor": ["nothing", "address", "address"],
+    "ritual_get_10AxisTicker18m_subTickLineWidth": ["double", "address"],
+    "ritual_set_10AxisTicker18m_subTickLineWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_10AxisTicker15m_tickLineWidth": ["double", "address"],
+    "ritual_set_10AxisTicker15m_tickLineWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_10AxisTicker14m_subTickScale": ["double", "address"],
+    "ritual_set_10AxisTicker14m_subTickScale": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_10AxisTicker15m_subTickLength": ["double", "address"],
+    "ritual_set_10AxisTicker15m_subTickLength": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_10AxisTicker14m_isHorizontal": ["bool", "address"],
+    "ritual_set_10AxisTicker14m_isHorizontal": ["nothing", "address", "bool"],
+    "ritual_get_10AxisTicker9m_flipped": ["bool", "address"],
+    "ritual_set_10AxisTicker9m_flipped": ["nothing", "address", "bool"],
+    "ritual_get_10AxisTicker15m_isLogarithmic": ["bool", "address"],
+    "ritual_set_10AxisTicker15m_isLogarithmic": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10AxisTicker6m_base": ["double", "address"],
+    "ritual_set_10AxisTicker6m_base": ["nothing", "address", "double"]
   }
 }

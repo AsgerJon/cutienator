@@ -16,6 +16,10 @@
     ],
     "ritual_own_ZN10Qt3DRender6Render13PolygonOffset16updatePropertiesEPKNS_12QRenderStateE": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render13PolygonOffsetC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender6Render13PolygonOffsetC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

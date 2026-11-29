@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -59,7 +62,9 @@ class QQmlLocaleValueType(CuteMixin, metaclass=MetaCute):
   'nativeCountryName', 'nativeTerritoryName', 'decimalPoint',
   'groupSeparator', 'percent', 'zeroDigit', 'negativeSign', 'positiveSign',
   'exponential', 'amText', 'pmText', 'numberOptions'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlLocaleValueType that Python can read are attributes, 1 in all:
+  'locale'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,7 +85,7 @@ class QQmlLocaleValueType(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 46 functions Qt declares: 3 not a gap; 2 Qt's library has no name
+  5 of the 47 functions Qt declares: 3 not a gap; 2 Qt's library has no name
   for it, and its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -128,12 +133,30 @@ class QQmlLocaleValueType(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlLocaleValueType, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  locale = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @locale.GET
+  def _getLocale(self) -> QLocale:
+    """
+    Reads Qt's data member 'QLocale QQmlLocaleValueType::locale' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQmlLocaleValueType. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QLocale QQmlLocaleValueType::locale
+    address = self.uglySide.call('ritual_get_19QQmlLocaleValueType6locale')
+    return QLocale._cuteInside(address, self)
 
   @overload()
   @overload(QLocale.CurrencySymbolFormat)
@@ -943,6 +966,19 @@ class QQmlLocaleValueType(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @locale.SET
+  def _setLocale(self, value: QLocale) -> None:
+    """
+    Writes Qt's data member 'QLocale QQmlLocaleValueType::locale'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QLocale):
+      raise TypeException('locale', value, QLocale)
+    #  writes the data member QLocale QQmlLocaleValueType::locale
+    self.uglySide.call(
+        'ritual_set_19QQmlLocaleValueType6locale', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -950,6 +986,18 @@ class QQmlLocaleValueType(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlLocaleValueType:
+    """
+    Gives a new QQmlLocaleValueType made by Qt's copy constructor: a C++
+    QQmlLocaleValueType of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlLocaleValueType(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlLocaleValueType:
+    """As '__copy__': C++ copies a QQmlLocaleValueType whole."""
+    return QQmlLocaleValueType(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -974,6 +1022,29 @@ class QQmlLocaleValueType(CuteMixin, metaclass=MetaCute):
     #  QQmlLocaleValueType::QQmlLocaleValueType(const QString &name)
     self._noteCreation(QQmlLocaleValueType, lambda: Rituals.call(
         'ritual_ZN19QQmlLocaleValueTypeC1ERK7QString', name,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlLocaleValueType) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlLocaleValueType::QQmlLocaleValueType(const QQmlLocaleValueType
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmllocalevaluetype.html#QQmlLocaleValueType
+
+    Parameters
+    ----------
+
+    other : QQmlLocaleValueType
+      Passed on as a value: Qt reads the C++ QQmlLocaleValueType, which stays
+      Python's own.
+    """
+    #  QQmlLocaleValueType::QQmlLocaleValueType(const QQmlLocaleValueType
+    #      &other)
+    self._noteCreation(QQmlLocaleValueType, lambda: Rituals.call(
+        'ritual_ZN19QQmlLocaleValueTypeC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -53,6 +55,9 @@ class DeclarativeBoxSet(QBoxSet):
   'setValues', 'brushFilename', 'setBrushFilename', 'append', 'clear', 'at',
   'setValue', 'changedValues', 'changedValue', 'brushFilenameChanged',
   'handleBrushChanged'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's DeclarativeBoxSet that Python can read are
+  attributes, 2 in all: 'm_brushFilename', 'm_brushImage'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -158,12 +163,44 @@ class DeclarativeBoxSet(QBoxSet):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DeclarativeBoxSet, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_brushFilename = Field()
+  m_brushImage = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_brushFilename.GET
+  def _getM_brushFilename(self) -> str:
+    """
+    Reads Qt's data member 'QString DeclarativeBoxSet::m_brushFilename'.
+    """
+    #  reads the data member QString DeclarativeBoxSet::m_brushFilename
+    return self.uglySide.call(
+        'ritual_get_17DeclarativeBoxSet15m_brushFilename',
+    )
+
+  @m_brushImage.GET
+  def _getM_brushImage(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage DeclarativeBoxSet::m_brushImage' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this DeclarativeBoxSet. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QImage DeclarativeBoxSet::m_brushImage
+    address = self.uglySide.call(
+        'ritual_get_17DeclarativeBoxSet12m_brushImage',
+    )
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -206,6 +243,33 @@ class DeclarativeBoxSet(QBoxSet):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_brushFilename.SET
+  def _setM_brushFilename(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DeclarativeBoxSet::m_brushFilename'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_brushFilename', value, str)
+    #  writes the data member QString DeclarativeBoxSet::m_brushFilename
+    self.uglySide.call(
+        'ritual_set_17DeclarativeBoxSet15m_brushFilename', value,
+    )
+
+  @m_brushImage.SET
+  def _setM_brushImage(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage DeclarativeBoxSet::m_brushImage'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('m_brushImage', value, QImage)
+    #  writes the data member QImage DeclarativeBoxSet::m_brushImage
+    self.uglySide.call(
+        'ritual_set_17DeclarativeBoxSet12m_brushImage', self._valueOf(value),
+    )
 
   @overload(QList[QVariant])
   def setValues(self, values: QList[QVariant]) -> None:

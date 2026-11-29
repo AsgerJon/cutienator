@@ -10,6 +10,10 @@
     ],
     "ritual_ZN3QV47Runtime29CreateUnmappedArgumentsObjectD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV47Runtime29CreateUnmappedArgumentsObjectC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime29CreateUnmappedArgumentsObjectC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

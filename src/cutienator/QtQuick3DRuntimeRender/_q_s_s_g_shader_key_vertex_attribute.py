@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -43,7 +44,7 @@ class QSSGShaderKeyVertexAttribute(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QSSGShaderKeyVertexAttribute yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -142,6 +143,18 @@ class QSSGShaderKeyVertexAttribute(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGShaderKeyVertexAttribute:
+    """
+    Gives a new QSSGShaderKeyVertexAttribute made by Qt's copy constructor: a
+    C++ QSSGShaderKeyVertexAttribute of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QSSGShaderKeyVertexAttribute(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGShaderKeyVertexAttribute:
+    """As '__copy__': C++ copies a QSSGShaderKeyVertexAttribute whole."""
+    return QSSGShaderKeyVertexAttribute(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -168,6 +181,30 @@ class QSSGShaderKeyVertexAttribute(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGShaderKeyVertexAttribute, lambda: Rituals.call(
         'ritual_ZN28QSSGShaderKeyVertexAttributeC1EPKc',
         self._bytesOf(inName),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGShaderKeyVertexAttribute) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGShaderKeyVertexAttribute::QSSGShaderKeyVertexAttribute(const
+    QSSGShaderKeyVertexAttribute &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshaderkeyvertexattribute.html
+
+    Parameters
+    ----------
+
+    other : QSSGShaderKeyVertexAttribute
+      Passed on as a value: Qt reads the C++ QSSGShaderKeyVertexAttribute,
+      which stays Python's own.
+    """
+    #  QSSGShaderKeyVertexAttribute::QSSGShaderKeyVertexAttribute(const
+    #      QSSGShaderKeyVertexAttribute &other)
+    self._noteCreation(QSSGShaderKeyVertexAttribute, lambda: Rituals.call(
+        'ritual_ZN28QSSGShaderKeyVertexAttributeC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -28,6 +28,16 @@
     ],
     "ritual_own_ZNK33QPlaceProposedSearchResultPrivate4typeEv": [
       "int", "address"
+    ],
+    "ritual_ZN33QPlaceProposedSearchResultPrivateC1Ev": ["address"],
+    "ritual_ZN33QPlaceProposedSearchResultPrivateC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_33QPlaceProposedSearchResultPrivate13searchRequest": [
+      "address", "address"
+    ],
+    "ritual_set_33QPlaceProposedSearchResultPrivate13searchRequest": [
+      "nothing", "address", "address"
     ]
   }
 }

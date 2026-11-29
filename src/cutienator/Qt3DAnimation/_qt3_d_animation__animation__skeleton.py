@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList, QStringList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DAnimation
 
@@ -55,6 +58,9 @@ class Skeleton(Qt3DAnimation.Animation.BackendNode):
   'syncFromFrontEnd', 'jointCount', 'jointName', 'setJointScale',
   'jointScale', 'setJointRotation', 'jointRotation', 'setJointTranslation',
   'jointTranslation'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's Qt3DAnimation::Animation::Skeleton that Python can
+  read are attributes, 2 in all: 'm_jointNames', 'm_jointLocalPoses'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,12 +101,51 @@ class Skeleton(Qt3DAnimation.Animation.BackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DAnimation::Animation::Skeleton, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_jointNames = Field()
+  m_jointLocalPoses = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_jointNames.GET
+  def _getM_jointNames(self) -> QStringList:
+    """
+    Reads Qt's data member 'QVector<QString>
+    Qt3DAnimation::Animation::Skeleton::m_jointNames' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DAnimation::Animation::Skeleton. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QVector<QString>
+    #      Qt3DAnimation::Animation::Skeleton::m_jointNames
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation8Skeleton12m_jointNames',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_jointLocalPoses.GET
+  def _getM_jointLocalPoses(self) -> QList[Qt3DCore.Sqt]:
+    """
+    Reads Qt's data member 'QVector<Qt3DCore::Sqt>
+    Qt3DAnimation::Animation::Skeleton::m_jointLocalPoses' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DAnimation::Animation::Skeleton. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QVector<Qt3DCore::Sqt>
+    #      Qt3DAnimation::Animation::Skeleton::m_jointLocalPoses
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation8Skeleton17m_jointLocalPoses',
+    )
+    return QList[Qt3DCore.Sqt]._cuteInside(address, self)
 
   def jointCount(self) -> int:
     """
@@ -236,6 +281,42 @@ class Skeleton(Qt3DAnimation.Animation.BackendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_jointNames.SET
+  def _setM_jointNames(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QVector<QString>
+    Qt3DAnimation::Animation::Skeleton::m_jointNames'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_jointNames', value, QStringList)
+    #  writes the data member QVector<QString>
+    #      Qt3DAnimation::Animation::Skeleton::m_jointNames
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation8Skeleton12m_jointNames',
+        self._valueOf(value),
+    )
+
+  @m_jointLocalPoses.SET
+  def _setM_jointLocalPoses(self, value: QList[Qt3DCore.Sqt]) -> None:
+    """
+    Writes Qt's data member 'QVector<Qt3DCore::Sqt>
+    Qt3DAnimation::Animation::Skeleton::m_jointLocalPoses'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.Sqt](value)
+    if not isinstance(value, QList[Qt3DCore.Sqt]):
+      raise TypeException('m_jointLocalPoses', value, QList[Qt3DCore.Sqt])
+    #  writes the data member QVector<Qt3DCore::Sqt>
+    #      Qt3DAnimation::Animation::Skeleton::m_jointLocalPoses
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation8Skeleton17m_jointLocalPoses',
+        self._valueOf(value),
+    )
 
   @overload(int, QVector3D)
   def setJointScale(self, jointIndex: int, scale: QVector3D) -> None:

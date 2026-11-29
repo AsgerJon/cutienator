@@ -14,10 +14,11 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtGui import QMatrix4x4, QQuaternion, QVector3D
@@ -46,11 +47,11 @@ class QJoint(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DCore::QJoint that has a ritual and that Python
-  can call so far, 30 names in all: 'metaObject', 'tr', 'scale', 'rotation',
+  can call so far, 31 names in all: 'metaObject', 'tr', 'scale', 'rotation',
   'translation', 'inverseBindMatrix', 'rotationX', 'rotationY', 'rotationZ',
-  'name', 'addChildJoint', 'removeChildJoint', 'setScale', 'setRotation',
-  'setTranslation', 'setInverseBindMatrix', 'setRotationX', 'setRotationY',
-  'setRotationZ', 'setName', 'setToIdentity', 'scaleChanged',
+  'name', 'addChildJoint', 'removeChildJoint', 'childJoints', 'setScale',
+  'setRotation', 'setTranslation', 'setInverseBindMatrix', 'setRotationX',
+  'setRotationY', 'setRotationZ', 'setName', 'setToIdentity', 'scaleChanged',
   'rotationChanged', 'translationChanged', 'inverseBindMatrixChanged',
   'rotationXChanged', 'rotationYChanged', 'rotationZChanged', 'nameChanged',
   'd_func'. It can be made from Python, in 1 way; see '__init__'.
@@ -64,8 +65,6 @@ class QJoint(Qt3DCore.QNode):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DCore::QJoint::~QJoint()': the destructor: Python never removes
     a C++ Qt3DCore::QJoint.
-  - Qt's 'QList<QJoint *> Qt3DCore::QJoint::childJoints() const': gives a
-    type Python has no way to take yet.
   - Qt's 'const QJointPrivate *Qt3DCore::QJoint::d_func() const': takes in
     Python what 'QJointPrivate *Qt3DCore::QJoint::d_func()' takes.
 
@@ -88,9 +87,6 @@ class QJoint(Qt3DCore.QNode):
   - Qt tells when it has removed the C++ Qt3DCore::QJoint. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DCore::QJoint that has no cute function yet,
-    'childJoints', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -295,6 +291,22 @@ class QJoint(Qt3DCore.QNode):
     """
     #  QString Qt3DCore::QJoint::name() const
     return self.uglySide.call('ritual_ZNK8Qt3DCore6QJoint4nameEv')
+
+  def childJoints(self) -> QList[QJoint]:
+    """
+    Calls Qt's 'QList<QJoint *> Qt3DCore::QJoint::childJoints() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qjoint.html#childJoints
+
+    Returns
+    -------
+
+    QList[QJoint]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QJoint *> Qt3DCore::QJoint::childJoints() const
+    address = self.uglySide.call('ritual_ZNK8Qt3DCore6QJoint11childJointsEv')
+    return QList[QJoint]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -742,13 +754,15 @@ class QJoint(Qt3DCore.QNode):
     address = self.uglySide.call('ritual_ZN8Qt3DCore6QJoint6d_funcEv')
     return Qt3DCore.QJointPrivate._cuteAt(address)
 
-  @staticmethod
-  def childJoints(*__, **_) -> Never:
-    """
-    Qt's 'QList<QJoint *> Qt3DCore::QJoint::childJoints() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.QJoint.childJoints' has no cute function yet. Qt's "
-        "'QList<QJoint *> Qt3DCore::QJoint::childJoints() const': gives a "
-        "type Python has no way to take yet.")
+
+#  Qt's 'QList<Qt3DCore::QJoint *>': the list of Qt3DCore::QJoint, which
+#  'QList[QJoint]' gives. It is made here, so that there is one as soon as
+#  there can be a Qt3DCore::QJoint.
+QList.createKind(
+    QJoint, 'address',
+    make='ritual_list_make_Qt3DCore__QJoint_ptr',
+    add='ritual_list_add_Qt3DCore__QJoint_ptr',
+    size='ritual_list_size_Qt3DCore__QJoint_ptr',
+    at='ritual_list_at_Qt3DCore__QJoint_ptr',
+    drop='ritual_list_drop_Qt3DCore__QJoint_ptr',
+)

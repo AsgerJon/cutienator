@@ -16,7 +16,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import WAIT
+from ..occult import Rituals
 from . import Qt3DRender
 
 
@@ -45,9 +51,11 @@ class TriangleCollisionGathererFunctor(Qt3DRender.Render.PickingUtils.AbstractCo
   -----------
 
   No function of Qt's
-  Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor yet.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor yet. It
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor
+  that Python can read are attributes, 2 in all: 'm_frontFaceRequested',
+  'm_backFaceRequested'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -110,6 +118,15 @@ class TriangleCollisionGathererFunctor(Qt3DRender.Render.PickingUtils.AbstractCo
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's
+  #  Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_frontFaceRequested = Field()
+  m_backFaceRequested = Field()
 
   #  Virtual Variables
 
@@ -117,9 +134,69 @@ class TriangleCollisionGathererFunctor(Qt3DRender.Render.PickingUtils.AbstractCo
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_frontFaceRequested.GET
+  def _getM_frontFaceRequested(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor::m_frontFaceRequested'.
+    """
+    #  reads the data member bool Qt3DRender::Render::PickingUtils::
+    #      TriangleCollisionGathererFunctor::m_frontFaceRequested
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12PickingUtils32TriangleCollisionGat'
+        'hererFunctor20m_frontFaceRequested',
+    )
+
+  @m_backFaceRequested.GET
+  def _getM_backFaceRequested(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor::m_backFaceRequested'.
+    """
+    #  reads the data member bool Qt3DRender::Render::PickingUtils::
+    #      TriangleCollisionGathererFunctor::m_backFaceRequested
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12PickingUtils32TriangleCollisionGat'
+        'hererFunctor19m_backFaceRequested',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_frontFaceRequested.SET
+  def _setM_frontFaceRequested(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor::m_frontFaceRequested'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_frontFaceRequested', value, bool)
+    #  writes the data member bool Qt3DRender::Render::PickingUtils::
+    #      TriangleCollisionGathererFunctor::m_frontFaceRequested
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12PickingUtils32TriangleCollisionGat'
+        'hererFunctor20m_frontFaceRequested',
+        value,
+    )
+
+  @m_backFaceRequested.SET
+  def _setM_backFaceRequested(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor::m_backFaceRequested'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_backFaceRequested', value, bool)
+    #  writes the data member bool Qt3DRender::Render::PickingUtils::
+    #      TriangleCollisionGathererFunctor::m_backFaceRequested
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12PickingUtils32TriangleCollisionGat'
+        'hererFunctor19m_backFaceRequested',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -129,9 +206,72 @@ class TriangleCollisionGathererFunctor(Qt3DRender.Render.PickingUtils.AbstractCo
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> TriangleCollisionGathererFunctor:
+    """
+    Gives a new
+    Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor made
+    by Qt's copy constructor: a C++
+    Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor of its
+    own, which Python owns, holding what this one holds.
+    """
+    return TriangleCollisionGathererFunctor(self)
+
+  def __deepcopy__(self, memo: dict) -> TriangleCollisionGathererFunctor:
+    """As '__copy__': C++ copies a Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor whole."""
+    return TriangleCollisionGathererFunctor(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor::
+    TriangleCollisionGathererFunctor()', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-pickingutils-trianglecollisiongathererfunctor.html
+    """
+    #  Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor::
+    #      TriangleCollisionGathererFunctor()
+    self._noteCreation(
+        TriangleCollisionGathererFunctor, lambda: Rituals.call(
+            'ritual_ZN10Qt3DRender6Render12PickingUtils32TriangleCollisionG'
+            'athererFunctorC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: TriangleCollisionGathererFunctor) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor::
+    TriangleCollisionGathererFunctor(const
+    Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-pickingutils-trianglecollisiongathererfunctor.html
+
+    Parameters
+    ----------
+
+    other : TriangleCollisionGathererFunctor
+      Passed on as a value: Qt reads the C++
+      Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor,
+      which stays Python's own.
+    """
+    #  Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor::
+    #      TriangleCollisionGathererFunctor(const
+    #      Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor
+    #      &other)
+    self._noteCreation(
+        TriangleCollisionGathererFunctor, lambda: Rituals.call(
+            'ritual_ZN10Qt3DRender6Render12PickingUtils32TriangleCollisionG'
+            'athererFunctorC1ERKS2_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

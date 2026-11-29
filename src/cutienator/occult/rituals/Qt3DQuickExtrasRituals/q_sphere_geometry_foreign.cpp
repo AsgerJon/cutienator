@@ -19,3 +19,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN22QSphereGeometryForeignD1Ev(QSphereGeometryForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSphereGeometryForeign::QSphereGeometryForeign()
+extern "C" Q_DECL_EXPORT
+QSphereGeometryForeign *ritual_ZN22QSphereGeometryForeignC1Ev() {
+  return new QSphereGeometryForeign();
+}
+
+//  QSphereGeometryForeign::QSphereGeometryForeign(const
+//      QSphereGeometryForeign &other)
+extern "C" Q_DECL_EXPORT
+QSphereGeometryForeign *ritual_ZN22QSphereGeometryForeignC1ERKS_(
+    const QSphereGeometryForeign *other) {
+  return new QSphereGeometryForeign(*other);
+}

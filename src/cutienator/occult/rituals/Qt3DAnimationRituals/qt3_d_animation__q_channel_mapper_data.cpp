@@ -13,3 +13,41 @@ void ritual_ZN13Qt3DAnimation18QChannelMapperDataD1Ev(
     Qt3DAnimation::QChannelMapperData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qnodeid.h>
+#include <QtCore/qlist.h>
+
+//  Qt3DAnimation::QChannelMapperData::QChannelMapperData()
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QChannelMapperData *ritual_ZN13Qt3DAnimation18QChannelMapperDataC1Ev() {
+  return new Qt3DAnimation::QChannelMapperData();
+}
+
+//  Qt3DAnimation::QChannelMapperData::QChannelMapperData(const
+//      Qt3DAnimation::QChannelMapperData &other)
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QChannelMapperData *ritual_ZN13Qt3DAnimation18QChannelMapperDataC1ERKS0_(
+    const Qt3DAnimation::QChannelMapperData *other) {
+  return new Qt3DAnimation::QChannelMapperData(*other);
+}
+
+//  reads the data member QList<Qt3DCore::QNodeId>
+//      Qt3DAnimation::QChannelMapperData::mappingIds
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_13Qt3DAnimation18QChannelMapperData10mappingIds(
+    Qt3DAnimation::QChannelMapperData *self) {
+  return &self->mappingIds;
+}
+
+//  writes the data member QList<Qt3DCore::QNodeId>
+//      Qt3DAnimation::QChannelMapperData::mappingIds
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation18QChannelMapperData10mappingIds(
+    Qt3DAnimation::QChannelMapperData *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->mappingIds = *value;
+}

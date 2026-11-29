@@ -203,3 +203,20 @@ QString *ritual_own_ZNK15QQmlGuiProvider10pluginNameEv(
     const QQmlGuiProvider *self) {
   return new QString(self->QQmlGuiProvider::pluginName());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlGuiProvider::QQmlGuiProvider()
+extern "C" Q_DECL_EXPORT
+QQmlGuiProvider *ritual_ZN15QQmlGuiProviderC1Ev() {
+  return new CuteQQmlGuiProvider();
+}
+
+//  QQmlGuiProvider::QQmlGuiProvider(const QQmlGuiProvider &other)
+extern "C" Q_DECL_EXPORT
+QQmlGuiProvider *ritual_ZN15QQmlGuiProviderC1ERKS_(
+    const QQmlGuiProvider *other) {
+  return new CuteQQmlGuiProvider(*other);
+}

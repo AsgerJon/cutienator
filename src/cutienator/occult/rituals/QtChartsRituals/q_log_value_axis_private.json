@@ -66,6 +66,30 @@
     ],
     "ritual_own_ZN20QLogValueAxisPrivate8setRangeERK8QVariantS2_": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_20QLogValueAxisPrivate5m_min": ["double", "address"],
+    "ritual_set_20QLogValueAxisPrivate5m_min": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QLogValueAxisPrivate5m_max": ["double", "address"],
+    "ritual_set_20QLogValueAxisPrivate5m_max": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QLogValueAxisPrivate6m_base": ["double", "address"],
+    "ritual_set_20QLogValueAxisPrivate6m_base": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QLogValueAxisPrivate11m_tickCount": ["int", "address"],
+    "ritual_set_20QLogValueAxisPrivate11m_tickCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QLogValueAxisPrivate16m_minorTickCount": ["int", "address"],
+    "ritual_set_20QLogValueAxisPrivate16m_minorTickCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QLogValueAxisPrivate13m_labelFormat": ["text", "address"],
+    "ritual_set_20QLogValueAxisPrivate13m_labelFormat": [
+      "nothing", "address", "text"
     ]
   }
 }

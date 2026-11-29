@@ -56,6 +56,40 @@
     ],
     "ritual_take_QQuickItemViewFxItem": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_20QQuickItemViewFxItem15m_selfDeletable": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickItemViewFxItem15m_selfDeletable": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickItemViewFxItem14changeListener": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickItemViewFxItem14changeListener": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickItemViewFxItem18transitionableItem": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickItemViewFxItem18transitionableItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickItemViewFxItem5index": ["int", "address"],
+    "ritual_set_20QQuickItemViewFxItem5index": ["nothing", "address", "int"],
+    "ritual_get_20QQuickItemViewFxItem7ownItem": ["bool", "address"],
+    "ritual_set_20QQuickItemViewFxItem7ownItem": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickItemViewFxItem22releaseAfterTransition": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQuickItemViewFxItem22releaseAfterTransition": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickItemViewFxItem9trackGeom": ["bool", "address"],
+    "ritual_set_20QQuickItemViewFxItem9trackGeom": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -10,6 +10,51 @@
     ],
     "ritual_ZN26QRemoteObjectInternalTypes9ClassDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN26QRemoteObjectInternalTypes9ClassDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_26QRemoteObjectInternalTypes9ClassData4type": [
+      "address", "address"
+    ],
+    "ritual_set_26QRemoteObjectInternalTypes9ClassData4type": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QRemoteObjectInternalTypes9ClassData10properties": [
+      "address", "address"
+    ],
+    "ritual_set_26QRemoteObjectInternalTypes9ClassData10properties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QRemoteObjectInternalTypes9ClassData8_signals": [
+      "address", "address"
+    ],
+    "ritual_set_26QRemoteObjectInternalTypes9ClassData8_signals": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QRemoteObjectInternalTypes9ClassData6_slots": [
+      "address", "address"
+    ],
+    "ritual_set_26QRemoteObjectInternalTypes9ClassData6_slots": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QRemoteObjectInternalTypes9ClassData5enums": [
+      "address", "address"
+    ],
+    "ritual_set_26QRemoteObjectInternalTypes9ClassData5enums": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QRemoteObjectInternalTypes9ClassData8isSource": [
+      "bool", "address"
+    ],
+    "ritual_set_26QRemoteObjectInternalTypes9ClassData8isSource": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QRemoteObjectInternalTypes9ClassData8baseMeta": [
+      "address", "address"
+    ],
+    "ritual_set_26QRemoteObjectInternalTypes9ClassData8baseMeta": [
+      "nothing", "address", "address"
     ]
   }
 }

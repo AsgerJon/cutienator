@@ -5,6 +5,57 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN18QShaderDescription12UniformBlockD1Ev": ["nothing", "address"]
+    "ritual_ZN18QShaderDescription12UniformBlockD1Ev": ["nothing", "address"],
+    "ritual_ZN18QShaderDescription12UniformBlockC1Ev": ["address"],
+    "ritual_ZN18QShaderDescription12UniformBlockC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_18QShaderDescription12UniformBlock9blockName": [
+      "address", "address"
+    ],
+    "ritual_set_18QShaderDescription12UniformBlock9blockName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QShaderDescription12UniformBlock10structName": [
+      "address", "address"
+    ],
+    "ritual_set_18QShaderDescription12UniformBlock10structName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QShaderDescription12UniformBlock4size": ["int", "address"],
+    "ritual_set_18QShaderDescription12UniformBlock4size": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QShaderDescription12UniformBlock7binding": [
+      "int", "address"
+    ],
+    "ritual_set_18QShaderDescription12UniformBlock7binding": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QShaderDescription12UniformBlock13descriptorSet": [
+      "int", "address"
+    ],
+    "ritual_set_18QShaderDescription12UniformBlock13descriptorSet": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QShaderDescription12UniformBlock7members": [
+      "address", "address"
+    ],
+    "ritual_set_18QShaderDescription12UniformBlock7members": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QShaderDescription__UniformBlock": ["address"],
+    "ritual_list_add_QShaderDescription__UniformBlock": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QShaderDescription__UniformBlock": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QShaderDescription__UniformBlock": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QShaderDescription__UniformBlock": [
+      "nothing", "address"
+    ]
   }
 }

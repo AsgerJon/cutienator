@@ -34,6 +34,60 @@
     "ritual_ZNK24QRemoteObjectNodePrivate6q_funcEv": ["address", "address"],
     "ritual_take_QRemoteObjectNodePrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_24QRemoteObjectNodePrivate15registryAddress": [
+      "address", "address"
+    ],
+    "ritual_set_24QRemoteObjectNodePrivate15registryAddress": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QRemoteObjectNodePrivate8registry": ["address", "address"],
+    "ritual_set_24QRemoteObjectNodePrivate8registry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QRemoteObjectNodePrivate13retryInterval": [
+      "int", "address"
+    ],
+    "ritual_set_24QRemoteObjectNodePrivate13retryInterval": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QRemoteObjectNodePrivate9lastError": ["int", "address"],
+    "ritual_set_24QRemoteObjectNodePrivate9lastError": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QRemoteObjectNodePrivate6rxName": ["text", "address"],
+    "ritual_set_24QRemoteObjectNodePrivate6rxName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QRemoteObjectNodePrivate9rxObjects": ["address", "address"],
+    "ritual_set_24QRemoteObjectNodePrivate9rxObjects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QRemoteObjectNodePrivate6rxArgs": ["address", "address"],
+    "ritual_set_24QRemoteObjectNodePrivate6rxArgs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QRemoteObjectNodePrivate7rxValue": ["address", "address"],
+    "ritual_set_24QRemoteObjectNodePrivate7rxValue": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QRemoteObjectNodePrivate14persistedStore": [
+      "address", "address"
+    ],
+    "ritual_set_24QRemoteObjectNodePrivate14persistedStore": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QRemoteObjectNodePrivate19m_heartbeatInterval": [
+      "int", "address"
+    ],
+    "ritual_set_24QRemoteObjectNodePrivate19m_heartbeatInterval": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QRemoteObjectNodePrivate18dynamicTypeManager": [
+      "address", "address"
+    ],
+    "ritual_set_24QRemoteObjectNodePrivate18dynamicTypeManager": [
+      "nothing", "address", "address"
     ]
   }
 }

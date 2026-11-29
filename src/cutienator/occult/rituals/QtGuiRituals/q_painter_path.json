@@ -202,6 +202,17 @@
     "ritual_list_add_QPainterPath": ["nothing", "address", "address"],
     "ritual_list_size_QPainterPath": ["long long", "address"],
     "ritual_list_at_QPainterPath": ["address", "address", "long long"],
-    "ritual_list_drop_QPainterPath": ["nothing", "address"]
+    "ritual_list_drop_QPainterPath": ["nothing", "address"],
+    "ritual_get_12QPainterPath5d_ptr": ["address", "address"],
+    "ritual_set_12QPainterPath5d_ptr": ["nothing", "address", "address"],
+    "ritual_list_make_QPainterPath__ElementType": ["address"],
+    "ritual_list_add_QPainterPath__ElementType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_size_QPainterPath__ElementType": ["long long", "address"],
+    "ritual_list_at_QPainterPath__ElementType": [
+      "int", "address", "long long"
+    ],
+    "ritual_list_drop_QPainterPath__ElementType": ["nothing", "address"]
   }
 }

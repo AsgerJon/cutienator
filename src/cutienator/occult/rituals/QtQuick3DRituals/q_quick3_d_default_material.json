@@ -296,6 +296,174 @@
     ],
     "ritual_own_ZN23QQuick3DDefaultMaterial10itemChangeEN14QQuick3DObject10ItemChangeERKNS0_14ItemChangeDataE": [
       "nothing", "address", "int", "address"
+    ],
+    "ritual_get_23QQuick3DDefaultMaterial10m_lighting": ["int", "address"],
+    "ritual_set_23QQuick3DDefaultMaterial10m_lighting": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQuick3DDefaultMaterial11m_blendMode": ["int", "address"],
+    "ritual_set_23QQuick3DDefaultMaterial11m_blendMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQuick3DDefaultMaterial14m_diffuseColor": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DDefaultMaterial14m_diffuseColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DDefaultMaterial12m_diffuseMap": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DDefaultMaterial12m_diffuseMap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DDefaultMaterial16m_emissiveFactor": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DDefaultMaterial16m_emissiveFactor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DDefaultMaterial13m_emissiveMap": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DDefaultMaterial13m_emissiveMap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DDefaultMaterial23m_specularReflectionMap": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DDefaultMaterial23m_specularReflectionMap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DDefaultMaterial13m_specularMap": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DDefaultMaterial13m_specularMap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DDefaultMaterial15m_specularModel": [
+      "int", "address"
+    ],
+    "ritual_set_23QQuick3DDefaultMaterial15m_specularModel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQuick3DDefaultMaterial14m_specularTint": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DDefaultMaterial14m_specularTint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DDefaultMaterial19m_indexOfRefraction": [
+      "float", "address"
+    ],
+    "ritual_set_23QQuick3DDefaultMaterial19m_indexOfRefraction": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_23QQuick3DDefaultMaterial14m_fresnelPower": [
+      "float", "address"
+    ],
+    "ritual_set_23QQuick3DDefaultMaterial14m_fresnelPower": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_23QQuick3DDefaultMaterial16m_specularAmount": [
+      "float", "address"
+    ],
+    "ritual_set_23QQuick3DDefaultMaterial16m_specularAmount": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_23QQuick3DDefaultMaterial19m_specularRoughness": [
+      "float", "address"
+    ],
+    "ritual_set_23QQuick3DDefaultMaterial19m_specularRoughness": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_23QQuick3DDefaultMaterial14m_roughnessMap": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DDefaultMaterial14m_roughnessMap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DDefaultMaterial9m_opacity": ["float", "address"],
+    "ritual_set_23QQuick3DDefaultMaterial9m_opacity": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_23QQuick3DDefaultMaterial12m_opacityMap": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DDefaultMaterial12m_opacityMap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DDefaultMaterial9m_bumpMap": ["address", "address"],
+    "ritual_set_23QQuick3DDefaultMaterial9m_bumpMap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DDefaultMaterial12m_bumpAmount": [
+      "float", "address"
+    ],
+    "ritual_set_23QQuick3DDefaultMaterial12m_bumpAmount": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_23QQuick3DDefaultMaterial11m_normalMap": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DDefaultMaterial11m_normalMap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DDefaultMaterial17m_translucencyMap": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DDefaultMaterial17m_translucencyMap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DDefaultMaterial20m_translucentFalloff": [
+      "float", "address"
+    ],
+    "ritual_set_23QQuick3DDefaultMaterial20m_translucentFalloff": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_23QQuick3DDefaultMaterial18m_diffuseLightWrap": [
+      "float", "address"
+    ],
+    "ritual_set_23QQuick3DDefaultMaterial18m_diffuseLightWrap": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_23QQuick3DDefaultMaterial21m_vertexColorsEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_23QQuick3DDefaultMaterial21m_vertexColorsEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QQuick3DDefaultMaterial18m_roughnessChannel": [
+      "int", "address"
+    ],
+    "ritual_set_23QQuick3DDefaultMaterial18m_roughnessChannel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQuick3DDefaultMaterial16m_opacityChannel": [
+      "int", "address"
+    ],
+    "ritual_set_23QQuick3DDefaultMaterial16m_opacityChannel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQuick3DDefaultMaterial21m_translucencyChannel": [
+      "int", "address"
+    ],
+    "ritual_set_23QQuick3DDefaultMaterial21m_translucencyChannel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQuick3DDefaultMaterial11m_pointSize": ["float", "address"],
+    "ritual_set_23QQuick3DDefaultMaterial11m_pointSize": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_23QQuick3DDefaultMaterial11m_lineWidth": ["float", "address"],
+    "ritual_set_23QQuick3DDefaultMaterial11m_lineWidth": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_23QQuick3DDefaultMaterial17m_dirtyAttributes": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QQuick3DDefaultMaterial17m_dirtyAttributes": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

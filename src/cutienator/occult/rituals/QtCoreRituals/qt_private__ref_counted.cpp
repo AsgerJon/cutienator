@@ -26,3 +26,34 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9QtPrivate10RefCountedD1Ev(QtPrivate::RefCounted *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtPrivate::RefCounted::RefCounted()
+extern "C" Q_DECL_EXPORT
+QtPrivate::RefCounted *ritual_ZN9QtPrivate10RefCountedC1Ev() {
+  return new QtPrivate::RefCounted();
+}
+
+//  QtPrivate::RefCounted::RefCounted(const QtPrivate::RefCounted &other)
+extern "C" Q_DECL_EXPORT
+QtPrivate::RefCounted *ritual_ZN9QtPrivate10RefCountedC1ERKS0_(
+    const QtPrivate::RefCounted *other) {
+  return new QtPrivate::RefCounted(*other);
+}
+
+//  reads the data member int QtPrivate::RefCounted::ref
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QtPrivate10RefCounted3ref(QtPrivate::RefCounted *self) {
+  return self->ref;
+}
+
+//  writes the data member int QtPrivate::RefCounted::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtPrivate10RefCounted3ref(
+    QtPrivate::RefCounted *self,
+    int value) {
+  self->ref = value;
+}

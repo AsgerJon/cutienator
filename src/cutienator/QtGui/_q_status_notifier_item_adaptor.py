@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..QtCore import QList
@@ -26,6 +28,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QMetaObject
   from . import QXdgDBusImageStruct, QXdgDBusToolTipStruct
   from ..QtDBus import QDBusObjectPath
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QStatusNotifierItemAdaptor(CuteMixin, metaclass=MetaCute):
@@ -44,7 +50,9 @@ class QStatusNotifierItemAdaptor(CuteMixin, metaclass=MetaCute):
   'Scroll', 'SecondaryActivate', 'NewAttentionIcon', 'NewIcon',
   'NewOverlayIcon', 'NewMenu', 'NewStatus', 'NewTitle', 'NewToolTip'. None
   can be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QStatusNotifierItemAdaptor that
+  Python can read are attributes, 1 in all: 'm_trayIcon'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,12 +113,32 @@ class QStatusNotifierItemAdaptor(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStatusNotifierItemAdaptor, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_trayIcon = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_trayIcon.GET
+  def _getM_trayIcon(self) -> Optional[QDBusTrayIcon]:
+    """
+    Reads Qt's data member 'QDBusTrayIcon *
+    QStatusNotifierItemAdaptor::m_trayIcon'.
+    """
+    #  reads the data member QDBusTrayIcon *
+    #      QStatusNotifierItemAdaptor::m_trayIcon
+    address = self.uglySide.call(
+        'ritual_get_26QStatusNotifierItemAdaptor10m_trayIcon',
+    )
+    from . import QDBusTrayIcon
+    return QDBusTrayIcon._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -357,6 +385,23 @@ class QStatusNotifierItemAdaptor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_trayIcon.SET
+  def _setM_trayIcon(self, value: QDBusTrayIcon) -> None:
+    """
+    Writes Qt's data member 'QDBusTrayIcon *
+    QStatusNotifierItemAdaptor::m_trayIcon'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QDBusTrayIcon
+    if not isinstance(value, (QDBusTrayIcon, NoneType)):
+      raise TypeException('m_trayIcon', value, QDBusTrayIcon, NoneType)
+    #  writes the data member QDBusTrayIcon *
+    #      QStatusNotifierItemAdaptor::m_trayIcon
+    self.uglySide.call(
+        'ritual_set_26QStatusNotifierItemAdaptor10m_trayIcon',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

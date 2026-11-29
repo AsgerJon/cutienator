@@ -31,6 +31,18 @@
     "ritual_own_ZN11QLottieRoot16updatePropertiesEi": [
       "nothing", "address", "int"
     ],
-    "ritual_own_ZNK11QLottieRoot9layerSizeEv": ["address", "address"]
+    "ritual_own_ZNK11QLottieRoot9layerSizeEv": ["address", "address"],
+    "ritual_get_11QLottieRoot17m_precompositions": ["address", "address"],
+    "ritual_set_11QLottieRoot17m_precompositions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QLottieRoot6m_size": ["address", "address"],
+    "ritual_set_11QLottieRoot6m_size": ["nothing", "address", "address"],
+    "ritual_get_11QLottieRoot11m_frameRate": ["int", "address"],
+    "ritual_set_11QLottieRoot11m_frameRate": ["nothing", "address", "int"],
+    "ritual_get_11QLottieRoot12m_startFrame": ["int", "address"],
+    "ritual_set_11QLottieRoot12m_startFrame": ["nothing", "address", "int"],
+    "ritual_get_11QLottieRoot10m_endFrame": ["int", "address"],
+    "ritual_set_11QLottieRoot10m_endFrame": ["nothing", "address", "int"]
   }
 }

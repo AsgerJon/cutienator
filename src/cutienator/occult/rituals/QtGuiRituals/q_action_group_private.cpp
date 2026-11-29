@@ -104,3 +104,75 @@ void ritual_own_ZN19QActionGroupPrivate10emitSignalENS_6SignalEP7QAction(
 
 #endif  // QT_CONFIG(action)
 #endif  // QT_CONFIG(action)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(action)
+#if QT_CONFIG(action)
+#include <QtGui/qaction.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QAction *> QActionGroupPrivate::actions
+extern "C" Q_DECL_EXPORT
+QList<QAction *> *ritual_get_19QActionGroupPrivate7actions(
+    QActionGroupPrivate *self) {
+  return &self->actions;
+}
+
+//  writes the data member QList<QAction *> QActionGroupPrivate::actions
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QActionGroupPrivate7actions(
+    QActionGroupPrivate *self,
+    const QList<QAction *> *value) {
+  self->actions = *value;
+}
+
+//  reads the data member uint QActionGroupPrivate::enabled
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QActionGroupPrivate7enabled(QActionGroupPrivate *self) {
+  return self->enabled;
+}
+
+//  writes the data member uint QActionGroupPrivate::enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QActionGroupPrivate7enabled(
+    QActionGroupPrivate *self,
+    uint value) {
+  self->enabled = value;
+}
+
+//  reads the data member uint QActionGroupPrivate::visible
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QActionGroupPrivate7visible(QActionGroupPrivate *self) {
+  return self->visible;
+}
+
+//  writes the data member uint QActionGroupPrivate::visible
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QActionGroupPrivate7visible(
+    QActionGroupPrivate *self,
+    uint value) {
+  self->visible = value;
+}
+
+//  reads the data member QActionGroup::ExclusionPolicy
+//      QActionGroupPrivate::exclusionPolicy
+extern "C" Q_DECL_EXPORT
+QActionGroup::ExclusionPolicy ritual_get_19QActionGroupPrivate15exclusionPolicy(
+    QActionGroupPrivate *self) {
+  return self->exclusionPolicy;
+}
+
+//  writes the data member QActionGroup::ExclusionPolicy
+//      QActionGroupPrivate::exclusionPolicy
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QActionGroupPrivate15exclusionPolicy(
+    QActionGroupPrivate *self,
+    QActionGroup::ExclusionPolicy value) {
+  self->exclusionPolicy = value;
+}
+
+#endif  // QT_CONFIG(action)
+#endif  // QT_CONFIG(action)

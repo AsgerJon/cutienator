@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -48,7 +50,10 @@ class QKeyEvent(QInputEvent):
   so far, 11 names in all: 'clone', 'key', 'matches', 'modifiers',
   'keyCombination', 'text', 'isAutoRepeat', 'count', 'nativeScanCode',
   'nativeVirtualKey', 'nativeModifiers'. It can be made from Python, in 3
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QKeyEvent that Python can
+  read are attributes, 7 in all: 'm_text', 'm_key', 'm_scanCode',
+  'm_virtualKey', 'm_nativeModifiers', 'm_count', 'm_autoRepeat'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,12 +106,80 @@ class QKeyEvent(QInputEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QKeyEvent, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_text = Field()
+  m_key = Field()
+  m_scanCode = Field()
+  m_virtualKey = Field()
+  m_nativeModifiers = Field()
+  m_count = Field()
+  m_autoRepeat = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_text.GET
+  def _getM_text(self) -> str:
+    """
+    Reads Qt's data member 'QString QKeyEvent::m_text'.
+    """
+    #  reads the data member QString QKeyEvent::m_text
+    return self.uglySide.call('ritual_get_9QKeyEvent6m_text')
+
+  @m_key.GET
+  def _getM_key(self) -> int:
+    """
+    Reads Qt's data member 'int QKeyEvent::m_key'.
+    """
+    #  reads the data member int QKeyEvent::m_key
+    return self.uglySide.call('ritual_get_9QKeyEvent5m_key')
+
+  @m_scanCode.GET
+  def _getM_scanCode(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QKeyEvent::m_scanCode'.
+    """
+    #  reads the data member quint32 QKeyEvent::m_scanCode
+    return self.uglySide.call('ritual_get_9QKeyEvent10m_scanCode')
+
+  @m_virtualKey.GET
+  def _getM_virtualKey(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QKeyEvent::m_virtualKey'.
+    """
+    #  reads the data member quint32 QKeyEvent::m_virtualKey
+    return self.uglySide.call('ritual_get_9QKeyEvent12m_virtualKey')
+
+  @m_nativeModifiers.GET
+  def _getM_nativeModifiers(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QKeyEvent::m_nativeModifiers'.
+    """
+    #  reads the data member quint32 QKeyEvent::m_nativeModifiers
+    return self.uglySide.call('ritual_get_9QKeyEvent17m_nativeModifiers')
+
+  @m_count.GET
+  def _getM_count(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QKeyEvent::m_count'.
+    """
+    #  reads the data member quint16 QKeyEvent::m_count
+    return self.uglySide.call('ritual_get_9QKeyEvent7m_count')
+
+  @m_autoRepeat.GET
+  def _getM_autoRepeat(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QKeyEvent::m_autoRepeat'.
+    """
+    #  reads the data member quint16 QKeyEvent::m_autoRepeat
+    return self.uglySide.call('ritual_get_9QKeyEvent12m_autoRepeat')
 
   def clone(self) -> Optional[QKeyEvent]:
     """
@@ -255,6 +328,83 @@ class QKeyEvent(QInputEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_text.SET
+  def _setM_text(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QKeyEvent::m_text'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_text', value, str)
+    #  writes the data member QString QKeyEvent::m_text
+    self.uglySide.call('ritual_set_9QKeyEvent6m_text', value)
+
+  @m_key.SET
+  def _setM_key(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QKeyEvent::m_key'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_key', value, int)
+    #  writes the data member int QKeyEvent::m_key
+    self.uglySide.call('ritual_set_9QKeyEvent5m_key', value)
+
+  @m_scanCode.SET
+  def _setM_scanCode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QKeyEvent::m_scanCode'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_scanCode', value, int)
+    #  writes the data member quint32 QKeyEvent::m_scanCode
+    self.uglySide.call('ritual_set_9QKeyEvent10m_scanCode', value)
+
+  @m_virtualKey.SET
+  def _setM_virtualKey(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QKeyEvent::m_virtualKey'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_virtualKey', value, int)
+    #  writes the data member quint32 QKeyEvent::m_virtualKey
+    self.uglySide.call('ritual_set_9QKeyEvent12m_virtualKey', value)
+
+  @m_nativeModifiers.SET
+  def _setM_nativeModifiers(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QKeyEvent::m_nativeModifiers'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_nativeModifiers', value, int)
+    #  writes the data member quint32 QKeyEvent::m_nativeModifiers
+    self.uglySide.call('ritual_set_9QKeyEvent17m_nativeModifiers', value)
+
+  @m_count.SET
+  def _setM_count(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QKeyEvent::m_count'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_count', value, int)
+    #  writes the data member quint16 QKeyEvent::m_count
+    self.uglySide.call('ritual_set_9QKeyEvent7m_count', value)
+
+  @m_autoRepeat.SET
+  def _setM_autoRepeat(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QKeyEvent::m_autoRepeat'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_autoRepeat', value, int)
+    #  writes the data member quint16 QKeyEvent::m_autoRepeat
+    self.uglySide.call('ritual_set_9QKeyEvent12m_autoRepeat', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

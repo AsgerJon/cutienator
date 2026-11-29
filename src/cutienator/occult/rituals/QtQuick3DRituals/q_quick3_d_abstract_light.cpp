@@ -710,3 +710,236 @@ void ritual_own_ZN21QQuick3DAbstractLight12markAllDirtyEv(
     QQuick3DAbstractLight *self) {
   static_cast<OwnQQuick3DAbstractLight *>(self)->OwnQQuick3DAbstractLight::markAllDirty();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member DirtyFlags QQuick3DAbstractLight::m_dirtyFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuick3DAbstractLight12m_dirtyFlags(
+    QQuick3DAbstractLight *self) {
+  return static_cast<int>(self->m_dirtyFlags.toInt());
+}
+
+//  writes the data member DirtyFlags QQuick3DAbstractLight::m_dirtyFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DAbstractLight12m_dirtyFlags(
+    QQuick3DAbstractLight *self,
+    int value) {
+  self->m_dirtyFlags = QFlags<QQuick3DAbstractLight::DirtyFlag>::fromInt(value);
+}
+
+//  reads the data member QColor QQuick3DAbstractLight::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_21QQuick3DAbstractLight7m_color(
+    QQuick3DAbstractLight *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QQuick3DAbstractLight::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DAbstractLight7m_color(
+    QQuick3DAbstractLight *self,
+    const QColor *value) {
+  self->m_color = *value;
+}
+
+//  reads the data member QColor QQuick3DAbstractLight::m_ambientColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_21QQuick3DAbstractLight14m_ambientColor(
+    QQuick3DAbstractLight *self) {
+  return &self->m_ambientColor;
+}
+
+//  writes the data member QColor QQuick3DAbstractLight::m_ambientColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DAbstractLight14m_ambientColor(
+    QQuick3DAbstractLight *self,
+    const QColor *value) {
+  self->m_ambientColor = *value;
+}
+
+//  reads the data member float QQuick3DAbstractLight::m_brightness
+extern "C" Q_DECL_EXPORT
+float ritual_get_21QQuick3DAbstractLight12m_brightness(
+    QQuick3DAbstractLight *self) {
+  return self->m_brightness;
+}
+
+//  writes the data member float QQuick3DAbstractLight::m_brightness
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DAbstractLight12m_brightness(
+    QQuick3DAbstractLight *self,
+    float value) {
+  self->m_brightness = value;
+}
+
+//  reads the data member QQuick3DNode * QQuick3DAbstractLight::m_scope
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_21QQuick3DAbstractLight7m_scope(
+    QQuick3DAbstractLight *self) {
+  return self->m_scope;
+}
+
+//  writes the data member QQuick3DNode * QQuick3DAbstractLight::m_scope
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DAbstractLight7m_scope(
+    QQuick3DAbstractLight *self,
+    QQuick3DNode *value) {
+  self->m_scope = value;
+}
+
+//  reads the data member bool QQuick3DAbstractLight::m_castsShadow
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DAbstractLight13m_castsShadow(
+    QQuick3DAbstractLight *self) {
+  return self->m_castsShadow;
+}
+
+//  writes the data member bool QQuick3DAbstractLight::m_castsShadow
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DAbstractLight13m_castsShadow(
+    QQuick3DAbstractLight *self,
+    bool value) {
+  self->m_castsShadow = value;
+}
+
+//  reads the data member float QQuick3DAbstractLight::m_shadowBias
+extern "C" Q_DECL_EXPORT
+float ritual_get_21QQuick3DAbstractLight12m_shadowBias(
+    QQuick3DAbstractLight *self) {
+  return self->m_shadowBias;
+}
+
+//  writes the data member float QQuick3DAbstractLight::m_shadowBias
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DAbstractLight12m_shadowBias(
+    QQuick3DAbstractLight *self,
+    float value) {
+  self->m_shadowBias = value;
+}
+
+//  reads the data member float QQuick3DAbstractLight::m_shadowFactor
+extern "C" Q_DECL_EXPORT
+float ritual_get_21QQuick3DAbstractLight14m_shadowFactor(
+    QQuick3DAbstractLight *self) {
+  return self->m_shadowFactor;
+}
+
+//  writes the data member float QQuick3DAbstractLight::m_shadowFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DAbstractLight14m_shadowFactor(
+    QQuick3DAbstractLight *self,
+    float value) {
+  self->m_shadowFactor = value;
+}
+
+//  reads the data member QSSGShadowMapQuality
+//      QQuick3DAbstractLight::m_shadowMapQuality
+extern "C" Q_DECL_EXPORT
+QQuick3DAbstractLight::QSSGShadowMapQuality ritual_get_21QQuick3DAbstractLight18m_shadowMapQuality(
+    QQuick3DAbstractLight *self) {
+  return self->m_shadowMapQuality;
+}
+
+//  writes the data member QSSGShadowMapQuality
+//      QQuick3DAbstractLight::m_shadowMapQuality
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DAbstractLight18m_shadowMapQuality(
+    QQuick3DAbstractLight *self,
+    QQuick3DAbstractLight::QSSGShadowMapQuality value) {
+  self->m_shadowMapQuality = value;
+}
+
+//  reads the data member QSSGSoftShadowQuality
+//      QQuick3DAbstractLight::m_softShadowQuality
+extern "C" Q_DECL_EXPORT
+QQuick3DAbstractLight::QSSGSoftShadowQuality ritual_get_21QQuick3DAbstractLight19m_softShadowQuality(
+    QQuick3DAbstractLight *self) {
+  return self->m_softShadowQuality;
+}
+
+//  writes the data member QSSGSoftShadowQuality
+//      QQuick3DAbstractLight::m_softShadowQuality
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DAbstractLight19m_softShadowQuality(
+    QQuick3DAbstractLight *self,
+    QQuick3DAbstractLight::QSSGSoftShadowQuality value) {
+  self->m_softShadowQuality = value;
+}
+
+//  reads the data member float QQuick3DAbstractLight::m_shadowMapFar
+extern "C" Q_DECL_EXPORT
+float ritual_get_21QQuick3DAbstractLight14m_shadowMapFar(
+    QQuick3DAbstractLight *self) {
+  return self->m_shadowMapFar;
+}
+
+//  writes the data member float QQuick3DAbstractLight::m_shadowMapFar
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DAbstractLight14m_shadowMapFar(
+    QQuick3DAbstractLight *self,
+    float value) {
+  self->m_shadowMapFar = value;
+}
+
+//  reads the data member float QQuick3DAbstractLight::m_shadowFilter
+extern "C" Q_DECL_EXPORT
+float ritual_get_21QQuick3DAbstractLight14m_shadowFilter(
+    QQuick3DAbstractLight *self) {
+  return self->m_shadowFilter;
+}
+
+//  writes the data member float QQuick3DAbstractLight::m_shadowFilter
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DAbstractLight14m_shadowFilter(
+    QQuick3DAbstractLight *self,
+    float value) {
+  self->m_shadowFilter = value;
+}
+
+//  reads the data member float QQuick3DAbstractLight::m_pcfFactor
+extern "C" Q_DECL_EXPORT
+float ritual_get_21QQuick3DAbstractLight11m_pcfFactor(
+    QQuick3DAbstractLight *self) {
+  return self->m_pcfFactor;
+}
+
+//  writes the data member float QQuick3DAbstractLight::m_pcfFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DAbstractLight11m_pcfFactor(
+    QQuick3DAbstractLight *self,
+    float value) {
+  self->m_pcfFactor = value;
+}
+
+//  reads the data member QSSGBakeMode QQuick3DAbstractLight::m_bakeMode
+extern "C" Q_DECL_EXPORT
+QQuick3DAbstractLight::QSSGBakeMode ritual_get_21QQuick3DAbstractLight10m_bakeMode(
+    QQuick3DAbstractLight *self) {
+  return self->m_bakeMode;
+}
+
+//  writes the data member QSSGBakeMode QQuick3DAbstractLight::m_bakeMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DAbstractLight10m_bakeMode(
+    QQuick3DAbstractLight *self,
+    QQuick3DAbstractLight::QSSGBakeMode value) {
+  self->m_bakeMode = value;
+}
+
+//  reads the data member bool QQuick3DAbstractLight::m_use32BitShadowmap
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DAbstractLight19m_use32BitShadowmap(
+    QQuick3DAbstractLight *self) {
+  return self->m_use32BitShadowmap;
+}
+
+//  writes the data member bool QQuick3DAbstractLight::m_use32BitShadowmap
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DAbstractLight19m_use32BitShadowmap(
+    QQuick3DAbstractLight *self,
+    bool value) {
+  self->m_use32BitShadowmap = value;
+}

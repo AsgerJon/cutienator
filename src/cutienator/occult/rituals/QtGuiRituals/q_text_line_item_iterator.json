@@ -17,6 +17,57 @@
     "ritual_ZNK21QTextLineItemIterator18isOutsideSelectionEv": [
       "bool", "address"
     ],
-    "ritual_ZN21QTextLineItemIteratorD1Ev": ["nothing", "address"]
+    "ritual_ZN21QTextLineItemIteratorD1Ev": ["nothing", "address"],
+    "ritual_ZN21QTextLineItemIteratorC1ERKS_": ["address", "address"],
+    "ritual_get_21QTextLineItemIterator3eng": ["address", "address"],
+    "ritual_set_21QTextLineItemIterator3eng": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QTextLineItemIterator1x": ["address", "address"],
+    "ritual_set_21QTextLineItemIterator1x": ["nothing", "address", "address"],
+    "ritual_get_21QTextLineItemIterator4line": ["address", "address"],
+    "ritual_get_21QTextLineItemIterator2si": ["address", "address"],
+    "ritual_set_21QTextLineItemIterator2si": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QTextLineItemIterator7lineNum": ["int", "address"],
+    "ritual_get_21QTextLineItemIterator7lineEnd": ["int", "address"],
+    "ritual_get_21QTextLineItemIterator9firstItem": ["int", "address"],
+    "ritual_get_21QTextLineItemIterator8lastItem": ["int", "address"],
+    "ritual_get_21QTextLineItemIterator6nItems": ["int", "address"],
+    "ritual_get_21QTextLineItemIterator11logicalItem": ["int", "address"],
+    "ritual_set_21QTextLineItemIterator11logicalItem": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QTextLineItemIterator4item": ["int", "address"],
+    "ritual_set_21QTextLineItemIterator4item": ["nothing", "address", "int"],
+    "ritual_get_21QTextLineItemIterator10itemLength": ["int", "address"],
+    "ritual_set_21QTextLineItemIterator10itemLength": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QTextLineItemIterator11glyphsStart": ["int", "address"],
+    "ritual_set_21QTextLineItemIterator11glyphsStart": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QTextLineItemIterator9glyphsEnd": ["int", "address"],
+    "ritual_set_21QTextLineItemIterator9glyphsEnd": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QTextLineItemIterator9itemStart": ["int", "address"],
+    "ritual_set_21QTextLineItemIterator9itemStart": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QTextLineItemIterator7itemEnd": ["int", "address"],
+    "ritual_set_21QTextLineItemIterator7itemEnd": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QTextLineItemIterator9itemWidth": ["address", "address"],
+    "ritual_set_21QTextLineItemIterator9itemWidth": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QTextLineItemIterator9selection": ["address", "address"],
+    "ritual_set_21QTextLineItemIterator9selection": [
+      "nothing", "address", "address"
+    ]
   }
 }

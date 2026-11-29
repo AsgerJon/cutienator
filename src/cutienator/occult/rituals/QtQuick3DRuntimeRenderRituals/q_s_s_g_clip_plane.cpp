@@ -66,3 +66,60 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13QSSGClipPlaneD1Ev(QSSGClipPlane *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGClipPlane::QSSGClipPlane()
+extern "C" Q_DECL_EXPORT
+QSSGClipPlane *ritual_ZN13QSSGClipPlaneC1Ev() {
+  return new QSSGClipPlane();
+}
+
+//  QSSGClipPlane::QSSGClipPlane(const QSSGClipPlane &other)
+extern "C" Q_DECL_EXPORT
+QSSGClipPlane *ritual_ZN13QSSGClipPlaneC1ERKS_(const QSSGClipPlane *other) {
+  return new QSSGClipPlane(*other);
+}
+
+//  reads the data member QVector3D QSSGClipPlane::normal
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_13QSSGClipPlane6normal(QSSGClipPlane *self) {
+  return &self->normal;
+}
+
+//  writes the data member QVector3D QSSGClipPlane::normal
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSSGClipPlane6normal(
+    QSSGClipPlane *self,
+    const QVector3D *value) {
+  self->normal = *value;
+}
+
+//  reads the data member float QSSGClipPlane::d
+extern "C" Q_DECL_EXPORT
+float ritual_get_13QSSGClipPlane1d(QSSGClipPlane *self) {
+  return self->d;
+}
+
+//  writes the data member float QSSGClipPlane::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSSGClipPlane1d(QSSGClipPlane *self, float value) {
+  self->d = value;
+}
+
+//  reads the data member BoxEdge QSSGClipPlane::mEdges
+extern "C" Q_DECL_EXPORT
+QSSGClipPlane::BoxEdge *ritual_get_13QSSGClipPlane6mEdges(
+    QSSGClipPlane *self) {
+  return &self->mEdges;
+}
+
+//  writes the data member BoxEdge QSSGClipPlane::mEdges
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSSGClipPlane6mEdges(
+    QSSGClipPlane *self,
+    const QSSGClipPlane::BoxEdge *value) {
+  self->mEdges = *value;
+}

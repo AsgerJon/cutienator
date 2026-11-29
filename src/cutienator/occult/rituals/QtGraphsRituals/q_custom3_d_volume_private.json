@@ -21,6 +21,108 @@
     ],
     "ritual_ZN22QCustom3DVolumePrivate20multipliedAlphaValueEi": [
       "int", "address", "int"
+    ],
+    "ritual_get_22QCustom3DVolumePrivate14m_textureWidth": ["int", "address"],
+    "ritual_set_22QCustom3DVolumePrivate14m_textureWidth": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QCustom3DVolumePrivate15m_textureHeight": [
+      "int", "address"
+    ],
+    "ritual_set_22QCustom3DVolumePrivate15m_textureHeight": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QCustom3DVolumePrivate14m_textureDepth": ["int", "address"],
+    "ritual_set_22QCustom3DVolumePrivate14m_textureDepth": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QCustom3DVolumePrivate13m_sliceIndexX": ["int", "address"],
+    "ritual_set_22QCustom3DVolumePrivate13m_sliceIndexX": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QCustom3DVolumePrivate13m_sliceIndexY": ["int", "address"],
+    "ritual_set_22QCustom3DVolumePrivate13m_sliceIndexY": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QCustom3DVolumePrivate13m_sliceIndexZ": ["int", "address"],
+    "ritual_set_22QCustom3DVolumePrivate13m_sliceIndexZ": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QCustom3DVolumePrivate15m_textureFormat": [
+      "int", "address"
+    ],
+    "ritual_set_22QCustom3DVolumePrivate15m_textureFormat": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QCustom3DVolumePrivate12m_colorTable": [
+      "address", "address"
+    ],
+    "ritual_set_22QCustom3DVolumePrivate12m_colorTable": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QCustom3DVolumePrivate13m_textureData": [
+      "address", "address"
+    ],
+    "ritual_set_22QCustom3DVolumePrivate13m_textureData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QCustom3DVolumePrivate17m_alphaMultiplier": [
+      "float", "address"
+    ],
+    "ritual_set_22QCustom3DVolumePrivate17m_alphaMultiplier": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_22QCustom3DVolumePrivate17m_preserveOpacity": [
+      "bool", "address"
+    ],
+    "ritual_set_22QCustom3DVolumePrivate17m_preserveOpacity": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QCustom3DVolumePrivate18m_useHighDefShader": [
+      "bool", "address"
+    ],
+    "ritual_set_22QCustom3DVolumePrivate18m_useHighDefShader": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QCustom3DVolumePrivate12m_drawSlices": ["bool", "address"],
+    "ritual_set_22QCustom3DVolumePrivate12m_drawSlices": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QCustom3DVolumePrivate17m_drawSliceFrames": [
+      "bool", "address"
+    ],
+    "ritual_set_22QCustom3DVolumePrivate17m_drawSliceFrames": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QCustom3DVolumePrivate17m_sliceFrameColor": [
+      "address", "address"
+    ],
+    "ritual_set_22QCustom3DVolumePrivate17m_sliceFrameColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QCustom3DVolumePrivate18m_sliceFrameWidths": [
+      "address", "address"
+    ],
+    "ritual_set_22QCustom3DVolumePrivate18m_sliceFrameWidths": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QCustom3DVolumePrivate16m_sliceFrameGaps": [
+      "address", "address"
+    ],
+    "ritual_set_22QCustom3DVolumePrivate16m_sliceFrameGaps": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QCustom3DVolumePrivate23m_sliceFrameThicknesses": [
+      "address", "address"
+    ],
+    "ritual_set_22QCustom3DVolumePrivate23m_sliceFrameThicknesses": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QCustom3DVolumePrivate17m_dirtyBitsVolume": [
+      "address", "address"
+    ],
+    "ritual_set_22QCustom3DVolumePrivate17m_dirtyBitsVolume": [
+      "nothing", "address", "address"
     ]
   }
 }

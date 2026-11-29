@@ -16,12 +16,14 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList, QStringList
 from ..QtQuick import QQuickItem
-from . import QtGraphs3D, QAbstract3DAxis, QGraphsTheme
+from . import QtGraphs3D, QAbstract3DAxis, QAbstract3DSeries, QGraphsTheme
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -32,8 +34,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QLinearGradient, QQuaternion, QVector2D, QVector3D
   from ..QtQml import QQmlComponent
   from ..QtQuick import QQuickWheelEvent, QQuickWindow
-  from . import Q3DScene, QAbstract3DSeries, QCategory3DAxis, QCustom3DItem
-  from . import QGraphsInputHandler, QValue3DAxis
+  from . import Q3DScene, QCategory3DAxis, QCustom3DItem, QGraphsInputHandler
+  from . import QValue3DAxis
   from ..QtQuick3D import QQuick3DCustomMaterial, QQuick3DDirectionalLight
   from ..QtQuick3D import QQuick3DModel, QQuick3DNode
   from ..QtQuick3D import QQuick3DPrincipledMaterial, QQuick3DRepeater
@@ -42,7 +44,6 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAbstract3DSeries = WAIT['QtGraphs:QAbstract3DSeries']
   QColor = WAIT['QColor']
   QCustom3DItem = WAIT['QtGraphs:QCustom3DItem']
   QEvent = WAIT['QEvent']
@@ -226,7 +227,47 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
   'updateCustomLabelsRotation', 'fontScaleFactor', 'labelAdjustment',
   'gridLineCountHelper', 'graphPosToAbsolute', 'updateSubViews',
   'updateCustomVolumes'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickGraphsItem that Python can read
+  are attributes, 131 in all: 'm_targetVisualizer', 'm_graphType', 'm_scene',
+  'm_axisX', 'm_axisY', 'm_axisZ', 'm_axes', 'm_isDataDirty',
+  'm_isCustomDataDirty', 'm_isCustomItemDirty', 'm_isSeriesVisualsDirty',
+  'm_renderPending', 'm_graphInitialized', 'm_isPolar',
+  'm_radialLabelOffset', 'm_polarRadius', 'm_userRotationRange',
+  'm_seriesList', 'm_changedSeriesList', 'm_customItems', 'm_clickedType',
+  'm_selectedLabelIndex', 'm_selectedCustomItemIndex', 'm_margin',
+  'm_cutoffMargin', 'm_qml', 'm_customView', 'm_parentNode',
+  'angularLineOffset', 'rotationOffset', 'm_gridGeometryModel',
+  'm_subgridGeometryModel', 'm_sliceGridGeometryModel', 'm_changeTracker',
+  'm_selectionMode', 'm_shadowQuality', 'm_useOrthoProjection',
+  'm_aspectRatio', 'm_horizontalAspectRatio', 'm_optimizationHint',
+  'm_locale', 'm_queriedGraphPosition', 'm_graphPositionQueryPending',
+  'm_graphNode', 'm_background', 'm_backgroundBB', 'm_backgroundScale',
+  'm_backgroundRotation', 'm_repeaterX', 'm_repeaterY', 'm_repeaterZ',
+  'm_titleLabelX', 'm_titleLabelY', 'm_titleLabelZ', 'm_itemLabel',
+  'm_sliceItemLabel', 'm_sliceView', 'm_sliceHorizontalLabelRepeater',
+  'm_sliceVerticalLabelRepeater', 'm_sliceHorizontalTitleLabel',
+  'm_sliceVerticalTitleLabel', 'm_cameraTarget', 'm_light', 'm_pCamera',
+  'm_oCamera', 'm_cachedGeometry', 'm_renderMode', 'm_transparencyTechnique',
+  'm_samples', 'm_windowSamples', 'm_initialisedSize', 'm_runningInDesigner',
+  'm_xFlipped', 'm_yFlipped', 'm_zFlipped', 'm_flipScales',
+  'm_horizontalFlipFactor', 'm_isFloorGridInRange',
+  'm_hasVerticalSegmentLine', 'm_scaleWithBackground',
+  'm_backgroundScaleMargin', 'm_rot', 'm_scale', 'm_translate',
+  'm_labelScale', 'm_gridOffset', 'm_lineWidthScaleFactor',
+  'm_lineLengthScaleFactor', 'm_labelMargin', 'm_itemSelected',
+  'm_sliceEnabled', 'm_sliceActivatedChanged', 'm_primarySubView',
+  'm_secondarySubView', 'm_gridUpdated', 'm_gridLineType',
+  'm_gridLineTypeDirty', 'm_validVolumeSlice', 'm_labelPosition',
+  'm_fontScaled', 'm_labelsNeedupdate', 'm_initialZoomLevel',
+  'm_sliceUseOrthoProjection', 'm_pendingCustomItemList', 'm_currentFps',
+  'm_measureFps', 'm_activePreset', 'm_xRotation', 'm_yRotation',
+  'm_minXRotation', 'm_maxXRotation', 'm_minYRotation', 'm_maxYRotation',
+  'm_wrapXRotation', 'm_wrapYRotation', 'm_zoomLevel', 'm_minZoomLevel',
+  'm_maxZoomLevel', 'm_lightColor', 'm_ambientLightStrength',
+  'm_lightStrength', 'm_shadowStrength', 'm_lightColorDirty',
+  'm_ambientLightStrengthDirty', 'm_lightStrengthDirty',
+  'm_shadowStrengthDirty', 'm_gridUpdate', 'm_requestedTarget',
+  'm_inputHandler', 'm_themes', 'm_activeTheme'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -931,12 +972,1640 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickGraphsItem, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_targetVisualizer = Field()
+  m_graphType = Field()
+  m_scene = Field()
+  m_axisX = Field()
+  m_axisY = Field()
+  m_axisZ = Field()
+  m_axes = Field()
+  m_isDataDirty = Field()
+  m_isCustomDataDirty = Field()
+  m_isCustomItemDirty = Field()
+  m_isSeriesVisualsDirty = Field()
+  m_renderPending = Field()
+  m_graphInitialized = Field()
+  m_isPolar = Field()
+  m_radialLabelOffset = Field()
+  m_polarRadius = Field()
+  m_userRotationRange = Field()
+  m_seriesList = Field()
+  m_changedSeriesList = Field()
+  m_customItems = Field()
+  m_clickedType = Field()
+  m_selectedLabelIndex = Field()
+  m_selectedCustomItemIndex = Field()
+  m_margin = Field()
+  m_cutoffMargin = Field()
+  m_qml = Field()
+  m_customView = Field()
+  m_parentNode = Field()
+  angularLineOffset = Field()
+  rotationOffset = Field()
+  m_gridGeometryModel = Field()
+  m_subgridGeometryModel = Field()
+  m_sliceGridGeometryModel = Field()
+  m_changeTracker = Field()
+  m_selectionMode = Field()
+  m_shadowQuality = Field()
+  m_useOrthoProjection = Field()
+  m_aspectRatio = Field()
+  m_horizontalAspectRatio = Field()
+  m_optimizationHint = Field()
+  m_locale = Field()
+  m_queriedGraphPosition = Field()
+  m_graphPositionQueryPending = Field()
+  m_graphNode = Field()
+  m_background = Field()
+  m_backgroundBB = Field()
+  m_backgroundScale = Field()
+  m_backgroundRotation = Field()
+  m_repeaterX = Field()
+  m_repeaterY = Field()
+  m_repeaterZ = Field()
+  m_titleLabelX = Field()
+  m_titleLabelY = Field()
+  m_titleLabelZ = Field()
+  m_itemLabel = Field()
+  m_sliceItemLabel = Field()
+  m_sliceView = Field()
+  m_sliceHorizontalLabelRepeater = Field()
+  m_sliceVerticalLabelRepeater = Field()
+  m_sliceHorizontalTitleLabel = Field()
+  m_sliceVerticalTitleLabel = Field()
+  m_cameraTarget = Field()
+  m_light = Field()
+  m_pCamera = Field()
+  m_oCamera = Field()
+  m_cachedGeometry = Field()
+  m_renderMode = Field()
+  m_transparencyTechnique = Field()
+  m_samples = Field()
+  m_windowSamples = Field()
+  m_initialisedSize = Field()
+  m_runningInDesigner = Field()
+  m_xFlipped = Field()
+  m_yFlipped = Field()
+  m_zFlipped = Field()
+  m_flipScales = Field()
+  m_horizontalFlipFactor = Field()
+  m_isFloorGridInRange = Field()
+  m_hasVerticalSegmentLine = Field()
+  m_scaleWithBackground = Field()
+  m_backgroundScaleMargin = Field()
+  m_rot = Field()
+  m_scale = Field()
+  m_translate = Field()
+  m_labelScale = Field()
+  m_gridOffset = Field()
+  m_lineWidthScaleFactor = Field()
+  m_lineLengthScaleFactor = Field()
+  m_labelMargin = Field()
+  m_itemSelected = Field()
+  m_sliceEnabled = Field()
+  m_sliceActivatedChanged = Field()
+  m_primarySubView = Field()
+  m_secondarySubView = Field()
+  m_gridUpdated = Field()
+  m_gridLineType = Field()
+  m_gridLineTypeDirty = Field()
+  m_validVolumeSlice = Field()
+  m_labelPosition = Field()
+  m_fontScaled = Field()
+  m_labelsNeedupdate = Field()
+  m_initialZoomLevel = Field()
+  m_sliceUseOrthoProjection = Field()
+  m_pendingCustomItemList = Field()
+  m_currentFps = Field()
+  m_measureFps = Field()
+  m_activePreset = Field()
+  m_xRotation = Field()
+  m_yRotation = Field()
+  m_minXRotation = Field()
+  m_maxXRotation = Field()
+  m_minYRotation = Field()
+  m_maxYRotation = Field()
+  m_wrapXRotation = Field()
+  m_wrapYRotation = Field()
+  m_zoomLevel = Field()
+  m_minZoomLevel = Field()
+  m_maxZoomLevel = Field()
+  m_lightColor = Field()
+  m_ambientLightStrength = Field()
+  m_lightStrength = Field()
+  m_shadowStrength = Field()
+  m_lightColorDirty = Field()
+  m_ambientLightStrengthDirty = Field()
+  m_lightStrengthDirty = Field()
+  m_shadowStrengthDirty = Field()
+  m_gridUpdate = Field()
+  m_requestedTarget = Field()
+  m_inputHandler = Field()
+  m_themes = Field()
+  m_activeTheme = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_targetVisualizer.GET
+  def _getM_targetVisualizer(self) -> Optional[QQuick3DModel]:
+    """
+    Reads Qt's data member 'QQuick3DModel *
+    QQuickGraphsItem::m_targetVisualizer'.
+    """
+    #  reads the data member QQuick3DModel *
+    #      QQuickGraphsItem::m_targetVisualizer
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem18m_targetVisualizer',
+    )
+    from ..QtQuick3D import QQuick3DModel
+    return QQuick3DModel._cuteAt(address)
+
+  @m_graphType.GET
+  def _getM_graphType(self) -> QAbstract3DSeries.SeriesType:
+    """
+    Reads Qt's data member 'QAbstract3DSeries::SeriesType
+    QQuickGraphsItem::m_graphType'.
+    """
+    #  reads the data member QAbstract3DSeries::SeriesType
+    #      QQuickGraphsItem::m_graphType
+    return QAbstract3DSeries.SeriesType(self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem11m_graphType',
+    ))
+
+  @m_scene.GET
+  def _getM_scene(self) -> Optional[Q3DScene]:
+    """
+    Reads Qt's data member 'Q3DScene * QQuickGraphsItem::m_scene'.
+    """
+    #  reads the data member Q3DScene * QQuickGraphsItem::m_scene
+    address = self.uglySide.call('ritual_get_16QQuickGraphsItem7m_scene')
+    from . import Q3DScene
+    return Q3DScene._cuteAt(address)
+
+  @m_axisX.GET
+  def _getM_axisX(self) -> Optional[QAbstract3DAxis]:
+    """
+    Reads Qt's data member 'QAbstract3DAxis * QQuickGraphsItem::m_axisX'.
+    """
+    #  reads the data member QAbstract3DAxis * QQuickGraphsItem::m_axisX
+    address = self.uglySide.call('ritual_get_16QQuickGraphsItem7m_axisX')
+    return QAbstract3DAxis._cuteAt(address)
+
+  @m_axisY.GET
+  def _getM_axisY(self) -> Optional[QAbstract3DAxis]:
+    """
+    Reads Qt's data member 'QAbstract3DAxis * QQuickGraphsItem::m_axisY'.
+    """
+    #  reads the data member QAbstract3DAxis * QQuickGraphsItem::m_axisY
+    address = self.uglySide.call('ritual_get_16QQuickGraphsItem7m_axisY')
+    return QAbstract3DAxis._cuteAt(address)
+
+  @m_axisZ.GET
+  def _getM_axisZ(self) -> Optional[QAbstract3DAxis]:
+    """
+    Reads Qt's data member 'QAbstract3DAxis * QQuickGraphsItem::m_axisZ'.
+    """
+    #  reads the data member QAbstract3DAxis * QQuickGraphsItem::m_axisZ
+    address = self.uglySide.call('ritual_get_16QQuickGraphsItem7m_axisZ')
+    return QAbstract3DAxis._cuteAt(address)
+
+  @m_axes.GET
+  def _getM_axes(self) -> QList[QAbstract3DAxis]:
+    """
+    Reads Qt's data member 'QList<QAbstract3DAxis *>
+    QQuickGraphsItem::m_axes' in place: what it gives stands for the member
+    itself, and a change made through it changes this QQuickGraphsItem. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QAbstract3DAxis *>
+    #      QQuickGraphsItem::m_axes
+    address = self.uglySide.call('ritual_get_16QQuickGraphsItem6m_axes')
+    return QList[QAbstract3DAxis]._cuteInside(address, self)
+
+  @m_isDataDirty.GET
+  def _getM_isDataDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsItem::m_isDataDirty'.
+    """
+    #  reads the data member bool QQuickGraphsItem::m_isDataDirty
+    return self.uglySide.call('ritual_get_16QQuickGraphsItem13m_isDataDirty')
+
+  @m_isCustomDataDirty.GET
+  def _getM_isCustomDataDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsItem::m_isCustomDataDirty'.
+    """
+    #  reads the data member bool QQuickGraphsItem::m_isCustomDataDirty
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem19m_isCustomDataDirty',
+    )
+
+  @m_isCustomItemDirty.GET
+  def _getM_isCustomItemDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsItem::m_isCustomItemDirty'.
+    """
+    #  reads the data member bool QQuickGraphsItem::m_isCustomItemDirty
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem19m_isCustomItemDirty',
+    )
+
+  @m_isSeriesVisualsDirty.GET
+  def _getM_isSeriesVisualsDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsItem::m_isSeriesVisualsDirty'.
+    """
+    #  reads the data member bool QQuickGraphsItem::m_isSeriesVisualsDirty
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem22m_isSeriesVisualsDirty',
+    )
+
+  @m_renderPending.GET
+  def _getM_renderPending(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsItem::m_renderPending'.
+    """
+    #  reads the data member bool QQuickGraphsItem::m_renderPending
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem15m_renderPending',
+    )
+
+  @m_graphInitialized.GET
+  def _getM_graphInitialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsItem::m_graphInitialized'.
+    """
+    #  reads the data member bool QQuickGraphsItem::m_graphInitialized
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem18m_graphInitialized',
+    )
+
+  @m_isPolar.GET
+  def _getM_isPolar(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsItem::m_isPolar'.
+    """
+    #  reads the data member bool QQuickGraphsItem::m_isPolar
+    return self.uglySide.call('ritual_get_16QQuickGraphsItem9m_isPolar')
+
+  @m_radialLabelOffset.GET
+  def _getM_radialLabelOffset(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsItem::m_radialLabelOffset'.
+    """
+    #  reads the data member float QQuickGraphsItem::m_radialLabelOffset
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem19m_radialLabelOffset',
+    )
+
+  @m_polarRadius.GET
+  def _getM_polarRadius(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsItem::m_polarRadius'.
+    """
+    #  reads the data member float QQuickGraphsItem::m_polarRadius
+    return self.uglySide.call('ritual_get_16QQuickGraphsItem13m_polarRadius')
+
+  @m_userRotationRange.GET
+  def _getM_userRotationRange(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsItem::m_userRotationRange'.
+    """
+    #  reads the data member bool QQuickGraphsItem::m_userRotationRange
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem19m_userRotationRange',
+    )
+
+  @m_seriesList.GET
+  def _getM_seriesList(self) -> QList[QAbstract3DSeries]:
+    """
+    Reads Qt's data member 'QList<QAbstract3DSeries *>
+    QQuickGraphsItem::m_seriesList' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickGraphsItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QAbstract3DSeries *>
+    #      QQuickGraphsItem::m_seriesList
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem12m_seriesList',
+    )
+    return QList[QAbstract3DSeries]._cuteInside(address, self)
+
+  @m_changedSeriesList.GET
+  def _getM_changedSeriesList(self) -> QList[QAbstract3DSeries]:
+    """
+    Reads Qt's data member 'QList<QAbstract3DSeries *>
+    QQuickGraphsItem::m_changedSeriesList' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickGraphsItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QAbstract3DSeries *>
+    #      QQuickGraphsItem::m_changedSeriesList
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem19m_changedSeriesList',
+    )
+    return QList[QAbstract3DSeries]._cuteInside(address, self)
+
+  @m_customItems.GET
+  def _getM_customItems(self) -> QList[QCustom3DItem]:
+    """
+    Reads Qt's data member 'QList<QCustom3DItem *>
+    QQuickGraphsItem::m_customItems' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickGraphsItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QCustom3DItem *>
+    #      QQuickGraphsItem::m_customItems
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem13m_customItems',
+    )
+    from . import QCustom3DItem
+    return QList[QCustom3DItem]._cuteInside(address, self)
+
+  @m_clickedType.GET
+  def _getM_clickedType(self) -> QtGraphs3D.ElementType:
+    """
+    Reads Qt's data member 'QtGraphs3D::ElementType
+    QQuickGraphsItem::m_clickedType'.
+    """
+    #  reads the data member QtGraphs3D::ElementType
+    #      QQuickGraphsItem::m_clickedType
+    return QtGraphs3D.ElementType(self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem13m_clickedType',
+    ))
+
+  @m_selectedLabelIndex.GET
+  def _getM_selectedLabelIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickGraphsItem::m_selectedLabelIndex'.
+    """
+    #  reads the data member int QQuickGraphsItem::m_selectedLabelIndex
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem20m_selectedLabelIndex',
+    )
+
+  @m_selectedCustomItemIndex.GET
+  def _getM_selectedCustomItemIndex(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype
+    QQuickGraphsItem::m_selectedCustomItemIndex'.
+    """
+    #  reads the data member qsizetype
+    #      QQuickGraphsItem::m_selectedCustomItemIndex
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem25m_selectedCustomItemIndex',
+    )
+
+  @m_margin.GET
+  def _getM_margin(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickGraphsItem::m_margin'.
+    """
+    #  reads the data member qreal QQuickGraphsItem::m_margin
+    return self.uglySide.call('ritual_get_16QQuickGraphsItem8m_margin')
+
+  @m_cutoffMargin.GET
+  def _getM_cutoffMargin(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickGraphsItem::m_cutoffMargin'.
+    """
+    #  reads the data member qreal QQuickGraphsItem::m_cutoffMargin
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem14m_cutoffMargin',
+    )
+
+  @m_qml.GET
+  def _getM_qml(self) -> Optional[QQuickGraphsItem]:
+    """
+    Reads Qt's data member 'QQuickGraphsItem * QQuickGraphsItem::m_qml'.
+    """
+    #  reads the data member QQuickGraphsItem * QQuickGraphsItem::m_qml
+    address = self.uglySide.call('ritual_get_16QQuickGraphsItem5m_qml')
+    return QQuickGraphsItem._cuteAt(address)
+
+  @m_customView.GET
+  def _getM_customView(self) -> Optional[QQuick3DViewport]:
+    """
+    Reads Qt's data member 'QQuick3DViewport *
+    QQuickGraphsItem::m_customView'.
+    """
+    #  reads the data member QQuick3DViewport *
+    #      QQuickGraphsItem::m_customView
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem12m_customView',
+    )
+    from ..QtQuick3D import QQuick3DViewport
+    return QQuick3DViewport._cuteAt(address)
+
+  @m_parentNode.GET
+  def _getM_parentNode(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QQuick3DNode * QQuickGraphsItem::m_parentNode'.
+    """
+    #  reads the data member QQuick3DNode * QQuickGraphsItem::m_parentNode
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem12m_parentNode',
+    )
+    from ..QtQuick3D import QQuick3DNode
+    return QQuick3DNode._cuteAt(address)
+
+  @angularLineOffset.GET
+  def _getAngularLineOffset(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsItem::angularLineOffset'.
+    """
+    #  reads the data member const float QQuickGraphsItem::angularLineOffset
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem17angularLineOffset',
+    )
+
+  @rotationOffset.GET
+  def _getRotationOffset(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsItem::rotationOffset'.
+    """
+    #  reads the data member const float QQuickGraphsItem::rotationOffset
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem14rotationOffset',
+    )
+
+  @m_gridGeometryModel.GET
+  def _getM_gridGeometryModel(self) -> Optional[QQuick3DModel]:
+    """
+    Reads Qt's data member 'QQuick3DModel *
+    QQuickGraphsItem::m_gridGeometryModel'.
+    """
+    #  reads the data member QQuick3DModel *
+    #      QQuickGraphsItem::m_gridGeometryModel
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem19m_gridGeometryModel',
+    )
+    from ..QtQuick3D import QQuick3DModel
+    return QQuick3DModel._cuteAt(address)
+
+  @m_subgridGeometryModel.GET
+  def _getM_subgridGeometryModel(self) -> Optional[QQuick3DModel]:
+    """
+    Reads Qt's data member 'QQuick3DModel *
+    QQuickGraphsItem::m_subgridGeometryModel'.
+    """
+    #  reads the data member QQuick3DModel *
+    #      QQuickGraphsItem::m_subgridGeometryModel
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem22m_subgridGeometryModel',
+    )
+    from ..QtQuick3D import QQuick3DModel
+    return QQuick3DModel._cuteAt(address)
+
+  @m_sliceGridGeometryModel.GET
+  def _getM_sliceGridGeometryModel(self) -> Optional[QQuick3DModel]:
+    """
+    Reads Qt's data member 'QQuick3DModel *
+    QQuickGraphsItem::m_sliceGridGeometryModel'.
+    """
+    #  reads the data member QQuick3DModel *
+    #      QQuickGraphsItem::m_sliceGridGeometryModel
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem24m_sliceGridGeometryModel',
+    )
+    from ..QtQuick3D import QQuick3DModel
+    return QQuick3DModel._cuteAt(address)
+
+  @m_changeTracker.GET
+  def _getM_changeTracker(self) -> Abstract3DChangeBitField:
+    """
+    Reads Qt's data member 'Abstract3DChangeBitField
+    QQuickGraphsItem::m_changeTracker' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickGraphsItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member Abstract3DChangeBitField
+    #      QQuickGraphsItem::m_changeTracker
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem15m_changeTracker',
+    )
+    from . import Abstract3DChangeBitField
+    return Abstract3DChangeBitField._cuteInside(address, self)
+
+  @m_selectionMode.GET
+  def _getM_selectionMode(self) -> QtGraphs3D.SelectionFlags:
+    """
+    Reads Qt's data member 'QtGraphs3D::SelectionFlags
+    QQuickGraphsItem::m_selectionMode'.
+    """
+    #  reads the data member QtGraphs3D::SelectionFlags
+    #      QQuickGraphsItem::m_selectionMode
+    return QtGraphs3D.SelectionFlags(self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem15m_selectionMode',
+    ))
+
+  @m_shadowQuality.GET
+  def _getM_shadowQuality(self) -> QtGraphs3D.ShadowQuality:
+    """
+    Reads Qt's data member 'QtGraphs3D::ShadowQuality
+    QQuickGraphsItem::m_shadowQuality'.
+    """
+    #  reads the data member QtGraphs3D::ShadowQuality
+    #      QQuickGraphsItem::m_shadowQuality
+    return QtGraphs3D.ShadowQuality(self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem15m_shadowQuality',
+    ))
+
+  @m_useOrthoProjection.GET
+  def _getM_useOrthoProjection(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsItem::m_useOrthoProjection'.
+    """
+    #  reads the data member bool QQuickGraphsItem::m_useOrthoProjection
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem20m_useOrthoProjection',
+    )
+
+  @m_aspectRatio.GET
+  def _getM_aspectRatio(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickGraphsItem::m_aspectRatio'.
+    """
+    #  reads the data member qreal QQuickGraphsItem::m_aspectRatio
+    return self.uglySide.call('ritual_get_16QQuickGraphsItem13m_aspectRatio')
+
+  @m_horizontalAspectRatio.GET
+  def _getM_horizontalAspectRatio(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickGraphsItem::m_horizontalAspectRatio'.
+    """
+    #  reads the data member qreal QQuickGraphsItem::m_horizontalAspectRatio
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem23m_horizontalAspectRatio',
+    )
+
+  @m_optimizationHint.GET
+  def _getM_optimizationHint(self) -> QtGraphs3D.OptimizationHint:
+    """
+    Reads Qt's data member 'QtGraphs3D::OptimizationHint
+    QQuickGraphsItem::m_optimizationHint'.
+    """
+    #  reads the data member QtGraphs3D::OptimizationHint
+    #      QQuickGraphsItem::m_optimizationHint
+    return QtGraphs3D.OptimizationHint(self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem18m_optimizationHint',
+    ))
+
+  @m_locale.GET
+  def _getM_locale(self) -> QLocale:
+    """
+    Reads Qt's data member 'QLocale QQuickGraphsItem::m_locale' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickGraphsItem. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QLocale QQuickGraphsItem::m_locale
+    address = self.uglySide.call('ritual_get_16QQuickGraphsItem8m_locale')
+    from ..QtCore import QLocale
+    return QLocale._cuteInside(address, self)
+
+  @m_queriedGraphPosition.GET
+  def _getM_queriedGraphPosition(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuickGraphsItem::m_queriedGraphPosition' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickGraphsItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D
+    #      QQuickGraphsItem::m_queriedGraphPosition
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem22m_queriedGraphPosition',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_graphPositionQueryPending.GET
+  def _getM_graphPositionQueryPending(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickGraphsItem::m_graphPositionQueryPending'.
+    """
+    #  reads the data member bool
+    #      QQuickGraphsItem::m_graphPositionQueryPending
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem27m_graphPositionQueryPending',
+    )
+
+  @m_graphNode.GET
+  def _getM_graphNode(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QQuick3DNode * QQuickGraphsItem::m_graphNode'.
+    """
+    #  reads the data member QQuick3DNode * QQuickGraphsItem::m_graphNode
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem11m_graphNode',
+    )
+    from ..QtQuick3D import QQuick3DNode
+    return QQuick3DNode._cuteAt(address)
+
+  @m_background.GET
+  def _getM_background(self) -> Optional[QQuick3DModel]:
+    """
+    Reads Qt's data member 'QQuick3DModel * QQuickGraphsItem::m_background'.
+    """
+    #  reads the data member QQuick3DModel * QQuickGraphsItem::m_background
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem12m_background',
+    )
+    from ..QtQuick3D import QQuick3DModel
+    return QQuick3DModel._cuteAt(address)
+
+  @m_backgroundBB.GET
+  def _getM_backgroundBB(self) -> Optional[QQuick3DModel]:
+    """
+    Reads Qt's data member 'QQuick3DModel *
+    QQuickGraphsItem::m_backgroundBB'.
+    """
+    #  reads the data member QQuick3DModel * QQuickGraphsItem::m_backgroundBB
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem14m_backgroundBB',
+    )
+    from ..QtQuick3D import QQuick3DModel
+    return QQuick3DModel._cuteAt(address)
+
+  @m_backgroundScale.GET
+  def _getM_backgroundScale(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QQuick3DNode *
+    QQuickGraphsItem::m_backgroundScale'.
+    """
+    #  reads the data member QQuick3DNode *
+    #      QQuickGraphsItem::m_backgroundScale
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem17m_backgroundScale',
+    )
+    from ..QtQuick3D import QQuick3DNode
+    return QQuick3DNode._cuteAt(address)
+
+  @m_backgroundRotation.GET
+  def _getM_backgroundRotation(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QQuick3DNode *
+    QQuickGraphsItem::m_backgroundRotation'.
+    """
+    #  reads the data member QQuick3DNode *
+    #      QQuickGraphsItem::m_backgroundRotation
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem20m_backgroundRotation',
+    )
+    from ..QtQuick3D import QQuick3DNode
+    return QQuick3DNode._cuteAt(address)
+
+  @m_repeaterX.GET
+  def _getM_repeaterX(self) -> Optional[QQuick3DRepeater]:
+    """
+    Reads Qt's data member 'QQuick3DRepeater *
+    QQuickGraphsItem::m_repeaterX'.
+    """
+    #  reads the data member QQuick3DRepeater * QQuickGraphsItem::m_repeaterX
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem11m_repeaterX',
+    )
+    from ..QtQuick3D import QQuick3DRepeater
+    return QQuick3DRepeater._cuteAt(address)
+
+  @m_repeaterY.GET
+  def _getM_repeaterY(self) -> Optional[QQuick3DRepeater]:
+    """
+    Reads Qt's data member 'QQuick3DRepeater *
+    QQuickGraphsItem::m_repeaterY'.
+    """
+    #  reads the data member QQuick3DRepeater * QQuickGraphsItem::m_repeaterY
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem11m_repeaterY',
+    )
+    from ..QtQuick3D import QQuick3DRepeater
+    return QQuick3DRepeater._cuteAt(address)
+
+  @m_repeaterZ.GET
+  def _getM_repeaterZ(self) -> Optional[QQuick3DRepeater]:
+    """
+    Reads Qt's data member 'QQuick3DRepeater *
+    QQuickGraphsItem::m_repeaterZ'.
+    """
+    #  reads the data member QQuick3DRepeater * QQuickGraphsItem::m_repeaterZ
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem11m_repeaterZ',
+    )
+    from ..QtQuick3D import QQuick3DRepeater
+    return QQuick3DRepeater._cuteAt(address)
+
+  @m_titleLabelX.GET
+  def _getM_titleLabelX(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QQuick3DNode * QQuickGraphsItem::m_titleLabelX'.
+    """
+    #  reads the data member QQuick3DNode * QQuickGraphsItem::m_titleLabelX
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem13m_titleLabelX',
+    )
+    from ..QtQuick3D import QQuick3DNode
+    return QQuick3DNode._cuteAt(address)
+
+  @m_titleLabelY.GET
+  def _getM_titleLabelY(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QQuick3DNode * QQuickGraphsItem::m_titleLabelY'.
+    """
+    #  reads the data member QQuick3DNode * QQuickGraphsItem::m_titleLabelY
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem13m_titleLabelY',
+    )
+    from ..QtQuick3D import QQuick3DNode
+    return QQuick3DNode._cuteAt(address)
+
+  @m_titleLabelZ.GET
+  def _getM_titleLabelZ(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QQuick3DNode * QQuickGraphsItem::m_titleLabelZ'.
+    """
+    #  reads the data member QQuick3DNode * QQuickGraphsItem::m_titleLabelZ
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem13m_titleLabelZ',
+    )
+    from ..QtQuick3D import QQuick3DNode
+    return QQuick3DNode._cuteAt(address)
+
+  @m_itemLabel.GET
+  def _getM_itemLabel(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem * QQuickGraphsItem::m_itemLabel'.
+    """
+    #  reads the data member QQuickItem * QQuickGraphsItem::m_itemLabel
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem11m_itemLabel',
+    )
+    return QQuickItem._cuteAt(address)
+
+  @m_sliceItemLabel.GET
+  def _getM_sliceItemLabel(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QQuick3DNode *
+    QQuickGraphsItem::m_sliceItemLabel'.
+    """
+    #  reads the data member QQuick3DNode *
+    #      QQuickGraphsItem::m_sliceItemLabel
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem16m_sliceItemLabel',
+    )
+    from ..QtQuick3D import QQuick3DNode
+    return QQuick3DNode._cuteAt(address)
+
+  @m_sliceView.GET
+  def _getM_sliceView(self) -> Optional[QQuick3DViewport]:
+    """
+    Reads Qt's data member 'QQuick3DViewport *
+    QQuickGraphsItem::m_sliceView'.
+    """
+    #  reads the data member QQuick3DViewport * QQuickGraphsItem::m_sliceView
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem11m_sliceView',
+    )
+    from ..QtQuick3D import QQuick3DViewport
+    return QQuick3DViewport._cuteAt(address)
+
+  @m_sliceHorizontalLabelRepeater.GET
+  def _getM_sliceHorizontalLabelRepeater(self) -> Optional[QQuick3DRepeater]:
+    """
+    Reads Qt's data member 'QQuick3DRepeater *
+    QQuickGraphsItem::m_sliceHorizontalLabelRepeater'.
+    """
+    #  reads the data member QQuick3DRepeater *
+    #      QQuickGraphsItem::m_sliceHorizontalLabelRepeater
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem30m_sliceHorizontalLabelRepeater',
+    )
+    from ..QtQuick3D import QQuick3DRepeater
+    return QQuick3DRepeater._cuteAt(address)
+
+  @m_sliceVerticalLabelRepeater.GET
+  def _getM_sliceVerticalLabelRepeater(self) -> Optional[QQuick3DRepeater]:
+    """
+    Reads Qt's data member 'QQuick3DRepeater *
+    QQuickGraphsItem::m_sliceVerticalLabelRepeater'.
+    """
+    #  reads the data member QQuick3DRepeater *
+    #      QQuickGraphsItem::m_sliceVerticalLabelRepeater
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem28m_sliceVerticalLabelRepeater',
+    )
+    from ..QtQuick3D import QQuick3DRepeater
+    return QQuick3DRepeater._cuteAt(address)
+
+  @m_sliceHorizontalTitleLabel.GET
+  def _getM_sliceHorizontalTitleLabel(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QQuick3DNode *
+    QQuickGraphsItem::m_sliceHorizontalTitleLabel'.
+    """
+    #  reads the data member QQuick3DNode *
+    #      QQuickGraphsItem::m_sliceHorizontalTitleLabel
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem27m_sliceHorizontalTitleLabel',
+    )
+    from ..QtQuick3D import QQuick3DNode
+    return QQuick3DNode._cuteAt(address)
+
+  @m_sliceVerticalTitleLabel.GET
+  def _getM_sliceVerticalTitleLabel(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QQuick3DNode *
+    QQuickGraphsItem::m_sliceVerticalTitleLabel'.
+    """
+    #  reads the data member QQuick3DNode *
+    #      QQuickGraphsItem::m_sliceVerticalTitleLabel
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem25m_sliceVerticalTitleLabel',
+    )
+    from ..QtQuick3D import QQuick3DNode
+    return QQuick3DNode._cuteAt(address)
+
+  @m_cameraTarget.GET
+  def _getM_cameraTarget(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QQuick3DNode * QQuickGraphsItem::m_cameraTarget'.
+    """
+    #  reads the data member QQuick3DNode * QQuickGraphsItem::m_cameraTarget
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem14m_cameraTarget',
+    )
+    from ..QtQuick3D import QQuick3DNode
+    return QQuick3DNode._cuteAt(address)
+
+  @m_light.GET
+  def _getM_light(self) -> Optional[QQuick3DDirectionalLight]:
+    """
+    Reads Qt's data member 'QQuick3DDirectionalLight *
+    QQuickGraphsItem::m_light'.
+    """
+    #  reads the data member QQuick3DDirectionalLight *
+    #      QQuickGraphsItem::m_light
+    address = self.uglySide.call('ritual_get_16QQuickGraphsItem7m_light')
+    from ..QtQuick3D import QQuick3DDirectionalLight
+    return QQuick3DDirectionalLight._cuteAt(address)
+
+  @m_pCamera.GET
+  def _getM_pCamera(self) -> Optional[QQuick3DPerspectiveCamera]:
+    """
+    Reads Qt's data member 'QQuick3DPerspectiveCamera *
+    QQuickGraphsItem::m_pCamera'.
+    """
+    #  reads the data member QQuick3DPerspectiveCamera *
+    #      QQuickGraphsItem::m_pCamera
+    address = self.uglySide.call('ritual_get_16QQuickGraphsItem9m_pCamera')
+    from ..QtQuick3D import QQuick3DPerspectiveCamera
+    return QQuick3DPerspectiveCamera._cuteAt(address)
+
+  @m_oCamera.GET
+  def _getM_oCamera(self) -> Optional[QQuick3DOrthographicCamera]:
+    """
+    Reads Qt's data member 'QQuick3DOrthographicCamera *
+    QQuickGraphsItem::m_oCamera'.
+    """
+    #  reads the data member QQuick3DOrthographicCamera *
+    #      QQuickGraphsItem::m_oCamera
+    address = self.uglySide.call('ritual_get_16QQuickGraphsItem9m_oCamera')
+    from ..QtQuick3D import QQuick3DOrthographicCamera
+    return QQuick3DOrthographicCamera._cuteAt(address)
+
+  @m_cachedGeometry.GET
+  def _getM_cachedGeometry(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QQuickGraphsItem::m_cachedGeometry' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickGraphsItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRectF QQuickGraphsItem::m_cachedGeometry
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem16m_cachedGeometry',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_renderMode.GET
+  def _getM_renderMode(self) -> QtGraphs3D.RenderingMode:
+    """
+    Reads Qt's data member 'QtGraphs3D::RenderingMode
+    QQuickGraphsItem::m_renderMode'.
+    """
+    #  reads the data member QtGraphs3D::RenderingMode
+    #      QQuickGraphsItem::m_renderMode
+    return QtGraphs3D.RenderingMode(self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem12m_renderMode',
+    ))
+
+  @m_transparencyTechnique.GET
+  def _getM_transparencyTechnique(self) -> QtGraphs3D.TransparencyTechnique:
+    """
+    Reads Qt's data member 'QtGraphs3D::TransparencyTechnique
+    QQuickGraphsItem::m_transparencyTechnique'.
+    """
+    #  reads the data member QtGraphs3D::TransparencyTechnique
+    #      QQuickGraphsItem::m_transparencyTechnique
+    return QtGraphs3D.TransparencyTechnique(self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem23m_transparencyTechnique',
+    ))
+
+  @m_samples.GET
+  def _getM_samples(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickGraphsItem::m_samples'.
+    """
+    #  reads the data member int QQuickGraphsItem::m_samples
+    return self.uglySide.call('ritual_get_16QQuickGraphsItem9m_samples')
+
+  @m_windowSamples.GET
+  def _getM_windowSamples(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickGraphsItem::m_windowSamples'.
+    """
+    #  reads the data member int QQuickGraphsItem::m_windowSamples
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem15m_windowSamples',
+    )
+
+  @m_initialisedSize.GET
+  def _getM_initialisedSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QQuickGraphsItem::m_initialisedSize' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickGraphsItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSize QQuickGraphsItem::m_initialisedSize
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem17m_initialisedSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_runningInDesigner.GET
+  def _getM_runningInDesigner(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsItem::m_runningInDesigner'.
+    """
+    #  reads the data member bool QQuickGraphsItem::m_runningInDesigner
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem19m_runningInDesigner',
+    )
+
+  @m_xFlipped.GET
+  def _getM_xFlipped(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsItem::m_xFlipped'.
+    """
+    #  reads the data member bool QQuickGraphsItem::m_xFlipped
+    return self.uglySide.call('ritual_get_16QQuickGraphsItem10m_xFlipped')
+
+  @m_yFlipped.GET
+  def _getM_yFlipped(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsItem::m_yFlipped'.
+    """
+    #  reads the data member bool QQuickGraphsItem::m_yFlipped
+    return self.uglySide.call('ritual_get_16QQuickGraphsItem10m_yFlipped')
+
+  @m_zFlipped.GET
+  def _getM_zFlipped(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsItem::m_zFlipped'.
+    """
+    #  reads the data member bool QQuickGraphsItem::m_zFlipped
+    return self.uglySide.call('ritual_get_16QQuickGraphsItem10m_zFlipped')
+
+  @m_flipScales.GET
+  def _getM_flipScales(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsItem::m_flipScales'.
+    """
+    #  reads the data member bool QQuickGraphsItem::m_flipScales
+    return self.uglySide.call('ritual_get_16QQuickGraphsItem12m_flipScales')
+
+  @m_horizontalFlipFactor.GET
+  def _getM_horizontalFlipFactor(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickGraphsItem::m_horizontalFlipFactor'.
+    """
+    #  reads the data member int QQuickGraphsItem::m_horizontalFlipFactor
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem22m_horizontalFlipFactor',
+    )
+
+  @m_isFloorGridInRange.GET
+  def _getM_isFloorGridInRange(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsItem::m_isFloorGridInRange'.
+    """
+    #  reads the data member bool QQuickGraphsItem::m_isFloorGridInRange
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem20m_isFloorGridInRange',
+    )
+
+  @m_hasVerticalSegmentLine.GET
+  def _getM_hasVerticalSegmentLine(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsItem::m_hasVerticalSegmentLine'.
+    """
+    #  reads the data member bool QQuickGraphsItem::m_hasVerticalSegmentLine
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem24m_hasVerticalSegmentLine',
+    )
+
+  @m_scaleWithBackground.GET
+  def _getM_scaleWithBackground(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuickGraphsItem::m_scaleWithBackground' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickGraphsItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D
+    #      QQuickGraphsItem::m_scaleWithBackground
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem21m_scaleWithBackground',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_backgroundScaleMargin.GET
+  def _getM_backgroundScaleMargin(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuickGraphsItem::m_backgroundScaleMargin' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickGraphsItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D
+    #      QQuickGraphsItem::m_backgroundScaleMargin
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem23m_backgroundScaleMargin',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_rot.GET
+  def _getM_rot(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuickGraphsItem::m_rot' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QQuickGraphsItem. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector3D QQuickGraphsItem::m_rot
+    address = self.uglySide.call('ritual_get_16QQuickGraphsItem5m_rot')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_scale.GET
+  def _getM_scale(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuickGraphsItem::m_scale' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickGraphsItem. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector3D QQuickGraphsItem::m_scale
+    address = self.uglySide.call('ritual_get_16QQuickGraphsItem7m_scale')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_translate.GET
+  def _getM_translate(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuickGraphsItem::m_translate' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickGraphsItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D QQuickGraphsItem::m_translate
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem11m_translate',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_labelScale.GET
+  def _getM_labelScale(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuickGraphsItem::m_labelScale' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickGraphsItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D QQuickGraphsItem::m_labelScale
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem12m_labelScale',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_gridOffset.GET
+  def _getM_gridOffset(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsItem::m_gridOffset'.
+    """
+    #  reads the data member float QQuickGraphsItem::m_gridOffset
+    return self.uglySide.call('ritual_get_16QQuickGraphsItem12m_gridOffset')
+
+  @m_lineWidthScaleFactor.GET
+  def _getM_lineWidthScaleFactor(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsItem::m_lineWidthScaleFactor'.
+    """
+    #  reads the data member float QQuickGraphsItem::m_lineWidthScaleFactor
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem22m_lineWidthScaleFactor',
+    )
+
+  @m_lineLengthScaleFactor.GET
+  def _getM_lineLengthScaleFactor(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsItem::m_lineLengthScaleFactor'.
+    """
+    #  reads the data member float QQuickGraphsItem::m_lineLengthScaleFactor
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem23m_lineLengthScaleFactor',
+    )
+
+  @m_labelMargin.GET
+  def _getM_labelMargin(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsItem::m_labelMargin'.
+    """
+    #  reads the data member float QQuickGraphsItem::m_labelMargin
+    return self.uglySide.call('ritual_get_16QQuickGraphsItem13m_labelMargin')
+
+  @m_itemSelected.GET
+  def _getM_itemSelected(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsItem::m_itemSelected'.
+    """
+    #  reads the data member bool QQuickGraphsItem::m_itemSelected
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem14m_itemSelected',
+    )
+
+  @m_sliceEnabled.GET
+  def _getM_sliceEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsItem::m_sliceEnabled'.
+    """
+    #  reads the data member bool QQuickGraphsItem::m_sliceEnabled
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem14m_sliceEnabled',
+    )
+
+  @m_sliceActivatedChanged.GET
+  def _getM_sliceActivatedChanged(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsItem::m_sliceActivatedChanged'.
+    """
+    #  reads the data member bool QQuickGraphsItem::m_sliceActivatedChanged
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem23m_sliceActivatedChanged',
+    )
+
+  @m_primarySubView.GET
+  def _getM_primarySubView(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QQuickGraphsItem::m_primarySubView' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickGraphsItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRect QQuickGraphsItem::m_primarySubView
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem16m_primarySubView',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @m_secondarySubView.GET
+  def _getM_secondarySubView(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QQuickGraphsItem::m_secondarySubView' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickGraphsItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRect QQuickGraphsItem::m_secondarySubView
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem18m_secondarySubView',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @m_gridUpdated.GET
+  def _getM_gridUpdated(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsItem::m_gridUpdated'.
+    """
+    #  reads the data member bool QQuickGraphsItem::m_gridUpdated
+    return self.uglySide.call('ritual_get_16QQuickGraphsItem13m_gridUpdated')
+
+  @m_gridLineType.GET
+  def _getM_gridLineType(self) -> QtGraphs3D.GridLineType:
+    """
+    Reads Qt's data member 'QtGraphs3D::GridLineType
+    QQuickGraphsItem::m_gridLineType'.
+    """
+    #  reads the data member QtGraphs3D::GridLineType
+    #      QQuickGraphsItem::m_gridLineType
+    return QtGraphs3D.GridLineType(self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem14m_gridLineType',
+    ))
+
+  @m_gridLineTypeDirty.GET
+  def _getM_gridLineTypeDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsItem::m_gridLineTypeDirty'.
+    """
+    #  reads the data member bool QQuickGraphsItem::m_gridLineTypeDirty
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem19m_gridLineTypeDirty',
+    )
+
+  @m_validVolumeSlice.GET
+  def _getM_validVolumeSlice(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsItem::m_validVolumeSlice'.
+    """
+    #  reads the data member bool QQuickGraphsItem::m_validVolumeSlice
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem18m_validVolumeSlice',
+    )
+
+  @m_labelPosition.GET
+  def _getM_labelPosition(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuickGraphsItem::m_labelPosition' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickGraphsItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D QQuickGraphsItem::m_labelPosition
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem15m_labelPosition',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_fontScaled.GET
+  def _getM_fontScaled(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuickGraphsItem::m_fontScaled' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickGraphsItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D QQuickGraphsItem::m_fontScaled
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem12m_fontScaled',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_labelsNeedupdate.GET
+  def _getM_labelsNeedupdate(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsItem::m_labelsNeedupdate'.
+    """
+    #  reads the data member bool QQuickGraphsItem::m_labelsNeedupdate
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem18m_labelsNeedupdate',
+    )
+
+  @m_initialZoomLevel.GET
+  def _getM_initialZoomLevel(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsItem::m_initialZoomLevel'.
+    """
+    #  reads the data member float QQuickGraphsItem::m_initialZoomLevel
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem18m_initialZoomLevel',
+    )
+
+  @m_sliceUseOrthoProjection.GET
+  def _getM_sliceUseOrthoProjection(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickGraphsItem::m_sliceUseOrthoProjection'.
+    """
+    #  reads the data member bool QQuickGraphsItem::m_sliceUseOrthoProjection
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem25m_sliceUseOrthoProjection',
+    )
+
+  @m_pendingCustomItemList.GET
+  def _getM_pendingCustomItemList(self) -> QList[QCustom3DItem]:
+    """
+    Reads Qt's data member 'QList<QCustom3DItem *>
+    QQuickGraphsItem::m_pendingCustomItemList' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickGraphsItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QCustom3DItem *>
+    #      QQuickGraphsItem::m_pendingCustomItemList
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem23m_pendingCustomItemList',
+    )
+    from . import QCustom3DItem
+    return QList[QCustom3DItem]._cuteInside(address, self)
+
+  @m_currentFps.GET
+  def _getM_currentFps(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickGraphsItem::m_currentFps'.
+    """
+    #  reads the data member int QQuickGraphsItem::m_currentFps
+    return self.uglySide.call('ritual_get_16QQuickGraphsItem12m_currentFps')
+
+  @m_measureFps.GET
+  def _getM_measureFps(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsItem::m_measureFps'.
+    """
+    #  reads the data member bool QQuickGraphsItem::m_measureFps
+    return self.uglySide.call('ritual_get_16QQuickGraphsItem12m_measureFps')
+
+  @m_activePreset.GET
+  def _getM_activePreset(self) -> QtGraphs3D.CameraPreset:
+    """
+    Reads Qt's data member 'QtGraphs3D::CameraPreset
+    QQuickGraphsItem::m_activePreset'.
+    """
+    #  reads the data member QtGraphs3D::CameraPreset
+    #      QQuickGraphsItem::m_activePreset
+    return QtGraphs3D.CameraPreset(self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem14m_activePreset',
+    ))
+
+  @m_xRotation.GET
+  def _getM_xRotation(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsItem::m_xRotation'.
+    """
+    #  reads the data member float QQuickGraphsItem::m_xRotation
+    return self.uglySide.call('ritual_get_16QQuickGraphsItem11m_xRotation')
+
+  @m_yRotation.GET
+  def _getM_yRotation(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsItem::m_yRotation'.
+    """
+    #  reads the data member float QQuickGraphsItem::m_yRotation
+    return self.uglySide.call('ritual_get_16QQuickGraphsItem11m_yRotation')
+
+  @m_minXRotation.GET
+  def _getM_minXRotation(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsItem::m_minXRotation'.
+    """
+    #  reads the data member float QQuickGraphsItem::m_minXRotation
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem14m_minXRotation',
+    )
+
+  @m_maxXRotation.GET
+  def _getM_maxXRotation(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsItem::m_maxXRotation'.
+    """
+    #  reads the data member float QQuickGraphsItem::m_maxXRotation
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem14m_maxXRotation',
+    )
+
+  @m_minYRotation.GET
+  def _getM_minYRotation(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsItem::m_minYRotation'.
+    """
+    #  reads the data member float QQuickGraphsItem::m_minYRotation
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem14m_minYRotation',
+    )
+
+  @m_maxYRotation.GET
+  def _getM_maxYRotation(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsItem::m_maxYRotation'.
+    """
+    #  reads the data member float QQuickGraphsItem::m_maxYRotation
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem14m_maxYRotation',
+    )
+
+  @m_wrapXRotation.GET
+  def _getM_wrapXRotation(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsItem::m_wrapXRotation'.
+    """
+    #  reads the data member bool QQuickGraphsItem::m_wrapXRotation
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem15m_wrapXRotation',
+    )
+
+  @m_wrapYRotation.GET
+  def _getM_wrapYRotation(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsItem::m_wrapYRotation'.
+    """
+    #  reads the data member bool QQuickGraphsItem::m_wrapYRotation
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem15m_wrapYRotation',
+    )
+
+  @m_zoomLevel.GET
+  def _getM_zoomLevel(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsItem::m_zoomLevel'.
+    """
+    #  reads the data member float QQuickGraphsItem::m_zoomLevel
+    return self.uglySide.call('ritual_get_16QQuickGraphsItem11m_zoomLevel')
+
+  @m_minZoomLevel.GET
+  def _getM_minZoomLevel(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsItem::m_minZoomLevel'.
+    """
+    #  reads the data member float QQuickGraphsItem::m_minZoomLevel
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem14m_minZoomLevel',
+    )
+
+  @m_maxZoomLevel.GET
+  def _getM_maxZoomLevel(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsItem::m_maxZoomLevel'.
+    """
+    #  reads the data member float QQuickGraphsItem::m_maxZoomLevel
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem14m_maxZoomLevel',
+    )
+
+  @m_lightColor.GET
+  def _getM_lightColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuickGraphsItem::m_lightColor' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickGraphsItem. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColor QQuickGraphsItem::m_lightColor
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem12m_lightColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_ambientLightStrength.GET
+  def _getM_ambientLightStrength(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsItem::m_ambientLightStrength'.
+    """
+    #  reads the data member float QQuickGraphsItem::m_ambientLightStrength
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem22m_ambientLightStrength',
+    )
+
+  @m_lightStrength.GET
+  def _getM_lightStrength(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsItem::m_lightStrength'.
+    """
+    #  reads the data member float QQuickGraphsItem::m_lightStrength
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem15m_lightStrength',
+    )
+
+  @m_shadowStrength.GET
+  def _getM_shadowStrength(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsItem::m_shadowStrength'.
+    """
+    #  reads the data member float QQuickGraphsItem::m_shadowStrength
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem16m_shadowStrength',
+    )
+
+  @m_lightColorDirty.GET
+  def _getM_lightColorDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsItem::m_lightColorDirty'.
+    """
+    #  reads the data member bool QQuickGraphsItem::m_lightColorDirty
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem17m_lightColorDirty',
+    )
+
+  @m_ambientLightStrengthDirty.GET
+  def _getM_ambientLightStrengthDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickGraphsItem::m_ambientLightStrengthDirty'.
+    """
+    #  reads the data member bool
+    #      QQuickGraphsItem::m_ambientLightStrengthDirty
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem27m_ambientLightStrengthDirty',
+    )
+
+  @m_lightStrengthDirty.GET
+  def _getM_lightStrengthDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsItem::m_lightStrengthDirty'.
+    """
+    #  reads the data member bool QQuickGraphsItem::m_lightStrengthDirty
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem20m_lightStrengthDirty',
+    )
+
+  @m_shadowStrengthDirty.GET
+  def _getM_shadowStrengthDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsItem::m_shadowStrengthDirty'.
+    """
+    #  reads the data member bool QQuickGraphsItem::m_shadowStrengthDirty
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem21m_shadowStrengthDirty',
+    )
+
+  @m_gridUpdate.GET
+  def _getM_gridUpdate(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsItem::m_gridUpdate'.
+    """
+    #  reads the data member bool QQuickGraphsItem::m_gridUpdate
+    return self.uglySide.call('ritual_get_16QQuickGraphsItem12m_gridUpdate')
+
+  @m_requestedTarget.GET
+  def _getM_requestedTarget(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuickGraphsItem::m_requestedTarget' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickGraphsItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D QQuickGraphsItem::m_requestedTarget
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem17m_requestedTarget',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_inputHandler.GET
+  def _getM_inputHandler(self) -> Optional[QGraphsInputHandler]:
+    """
+    Reads Qt's data member 'QGraphsInputHandler *
+    QQuickGraphsItem::m_inputHandler'.
+    """
+    #  reads the data member QGraphsInputHandler *
+    #      QQuickGraphsItem::m_inputHandler
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem14m_inputHandler',
+    )
+    from . import QGraphsInputHandler
+    return QGraphsInputHandler._cuteAt(address)
+
+  @m_themes.GET
+  def _getM_themes(self) -> QList[QGraphsTheme]:
+    """
+    Reads Qt's data member 'QList<QGraphsTheme *> QQuickGraphsItem::m_themes'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickGraphsItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QGraphsTheme *> QQuickGraphsItem::m_themes
+    address = self.uglySide.call('ritual_get_16QQuickGraphsItem8m_themes')
+    return QList[QGraphsTheme]._cuteInside(address, self)
+
+  @m_activeTheme.GET
+  def _getM_activeTheme(self) -> Optional[QGraphsTheme]:
+    """
+    Reads Qt's data member 'QGraphsTheme * QQuickGraphsItem::m_activeTheme'.
+    """
+    #  reads the data member QGraphsTheme * QQuickGraphsItem::m_activeTheme
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem13m_activeTheme',
+    )
+    return QGraphsTheme._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -2199,6 +3868,1861 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_targetVisualizer.SET
+  def _setM_targetVisualizer(self, value: QQuick3DModel) -> None:
+    """
+    Writes Qt's data member 'QQuick3DModel *
+    QQuickGraphsItem::m_targetVisualizer'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DModel
+    if not isinstance(value, (QQuick3DModel, NoneType)):
+      raise TypeException(
+          'm_targetVisualizer', value, QQuick3DModel, NoneType)
+    #  writes the data member QQuick3DModel *
+    #      QQuickGraphsItem::m_targetVisualizer
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem18m_targetVisualizer',
+        self._addressOf(value),
+    )
+
+  @m_graphType.SET
+  def _setM_graphType(self, value: QAbstract3DSeries.SeriesType) -> None:
+    """
+    Writes Qt's data member 'QAbstract3DSeries::SeriesType
+    QQuickGraphsItem::m_graphType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstract3DSeries.SeriesType):
+      raise TypeException('m_graphType', value, QAbstract3DSeries.SeriesType)
+    #  writes the data member QAbstract3DSeries::SeriesType
+    #      QQuickGraphsItem::m_graphType
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem11m_graphType', value.value,
+    )
+
+  @m_scene.SET
+  def _setM_scene(self, value: Q3DScene) -> None:
+    """
+    Writes Qt's data member 'Q3DScene * QQuickGraphsItem::m_scene'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import Q3DScene
+    if not isinstance(value, (Q3DScene, NoneType)):
+      raise TypeException('m_scene', value, Q3DScene, NoneType)
+    #  writes the data member Q3DScene * QQuickGraphsItem::m_scene
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem7m_scene', self._addressOf(value),
+    )
+
+  @m_axisX.SET
+  def _setM_axisX(self, value: QAbstract3DAxis) -> None:
+    """
+    Writes Qt's data member 'QAbstract3DAxis * QQuickGraphsItem::m_axisX'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QAbstract3DAxis, NoneType)):
+      raise TypeException('m_axisX', value, QAbstract3DAxis, NoneType)
+    #  writes the data member QAbstract3DAxis * QQuickGraphsItem::m_axisX
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem7m_axisX', self._addressOf(value),
+    )
+
+  @m_axisY.SET
+  def _setM_axisY(self, value: QAbstract3DAxis) -> None:
+    """
+    Writes Qt's data member 'QAbstract3DAxis * QQuickGraphsItem::m_axisY'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QAbstract3DAxis, NoneType)):
+      raise TypeException('m_axisY', value, QAbstract3DAxis, NoneType)
+    #  writes the data member QAbstract3DAxis * QQuickGraphsItem::m_axisY
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem7m_axisY', self._addressOf(value),
+    )
+
+  @m_axisZ.SET
+  def _setM_axisZ(self, value: QAbstract3DAxis) -> None:
+    """
+    Writes Qt's data member 'QAbstract3DAxis * QQuickGraphsItem::m_axisZ'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QAbstract3DAxis, NoneType)):
+      raise TypeException('m_axisZ', value, QAbstract3DAxis, NoneType)
+    #  writes the data member QAbstract3DAxis * QQuickGraphsItem::m_axisZ
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem7m_axisZ', self._addressOf(value),
+    )
+
+  @m_axes.SET
+  def _setM_axes(self, value: QList[QAbstract3DAxis]) -> None:
+    """
+    Writes Qt's data member 'QList<QAbstract3DAxis *>
+    QQuickGraphsItem::m_axes'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QAbstract3DAxis](value)
+    if not isinstance(value, QList[QAbstract3DAxis]):
+      raise TypeException('m_axes', value, QList[QAbstract3DAxis])
+    #  writes the data member QList<QAbstract3DAxis *>
+    #      QQuickGraphsItem::m_axes
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem6m_axes', self._valueOf(value),
+    )
+
+  @m_isDataDirty.SET
+  def _setM_isDataDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsItem::m_isDataDirty'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isDataDirty', value, bool)
+    #  writes the data member bool QQuickGraphsItem::m_isDataDirty
+    self.uglySide.call('ritual_set_16QQuickGraphsItem13m_isDataDirty', value)
+
+  @m_isCustomDataDirty.SET
+  def _setM_isCustomDataDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsItem::m_isCustomDataDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isCustomDataDirty', value, bool)
+    #  writes the data member bool QQuickGraphsItem::m_isCustomDataDirty
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem19m_isCustomDataDirty', value,
+    )
+
+  @m_isCustomItemDirty.SET
+  def _setM_isCustomItemDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsItem::m_isCustomItemDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isCustomItemDirty', value, bool)
+    #  writes the data member bool QQuickGraphsItem::m_isCustomItemDirty
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem19m_isCustomItemDirty', value,
+    )
+
+  @m_isSeriesVisualsDirty.SET
+  def _setM_isSeriesVisualsDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsItem::m_isSeriesVisualsDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isSeriesVisualsDirty', value, bool)
+    #  writes the data member bool QQuickGraphsItem::m_isSeriesVisualsDirty
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem22m_isSeriesVisualsDirty', value,
+    )
+
+  @m_renderPending.SET
+  def _setM_renderPending(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsItem::m_renderPending'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_renderPending', value, bool)
+    #  writes the data member bool QQuickGraphsItem::m_renderPending
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem15m_renderPending', value,
+    )
+
+  @m_graphInitialized.SET
+  def _setM_graphInitialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsItem::m_graphInitialized'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_graphInitialized', value, bool)
+    #  writes the data member bool QQuickGraphsItem::m_graphInitialized
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem18m_graphInitialized', value,
+    )
+
+  @m_isPolar.SET
+  def _setM_isPolar(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsItem::m_isPolar'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isPolar', value, bool)
+    #  writes the data member bool QQuickGraphsItem::m_isPolar
+    self.uglySide.call('ritual_set_16QQuickGraphsItem9m_isPolar', value)
+
+  @m_radialLabelOffset.SET
+  def _setM_radialLabelOffset(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsItem::m_radialLabelOffset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_radialLabelOffset', value, int, float)
+    #  writes the data member float QQuickGraphsItem::m_radialLabelOffset
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem19m_radialLabelOffset', value,
+    )
+
+  @m_polarRadius.SET
+  def _setM_polarRadius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsItem::m_polarRadius'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_polarRadius', value, int, float)
+    #  writes the data member float QQuickGraphsItem::m_polarRadius
+    self.uglySide.call('ritual_set_16QQuickGraphsItem13m_polarRadius', value)
+
+  @m_userRotationRange.SET
+  def _setM_userRotationRange(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsItem::m_userRotationRange'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_userRotationRange', value, bool)
+    #  writes the data member bool QQuickGraphsItem::m_userRotationRange
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem19m_userRotationRange', value,
+    )
+
+  @m_seriesList.SET
+  def _setM_seriesList(self, value: QList[QAbstract3DSeries]) -> None:
+    """
+    Writes Qt's data member 'QList<QAbstract3DSeries *>
+    QQuickGraphsItem::m_seriesList'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QAbstract3DSeries](value)
+    if not isinstance(value, QList[QAbstract3DSeries]):
+      raise TypeException('m_seriesList', value, QList[QAbstract3DSeries])
+    #  writes the data member QList<QAbstract3DSeries *>
+    #      QQuickGraphsItem::m_seriesList
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem12m_seriesList', self._valueOf(value),
+    )
+
+  @m_changedSeriesList.SET
+  def _setM_changedSeriesList(self, value: QList[QAbstract3DSeries]) -> None:
+    """
+    Writes Qt's data member 'QList<QAbstract3DSeries *>
+    QQuickGraphsItem::m_changedSeriesList'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QAbstract3DSeries](value)
+    if not isinstance(value, QList[QAbstract3DSeries]):
+      raise TypeException(
+          'm_changedSeriesList', value, QList[QAbstract3DSeries])
+    #  writes the data member QList<QAbstract3DSeries *>
+    #      QQuickGraphsItem::m_changedSeriesList
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem19m_changedSeriesList',
+        self._valueOf(value),
+    )
+
+  @m_customItems.SET
+  def _setM_customItems(self, value: QList[QCustom3DItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QCustom3DItem *>
+    QQuickGraphsItem::m_customItems'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QCustom3DItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QCustom3DItem](value)
+    if not isinstance(value, QList[QCustom3DItem]):
+      raise TypeException('m_customItems', value, QList[QCustom3DItem])
+    #  writes the data member QList<QCustom3DItem *>
+    #      QQuickGraphsItem::m_customItems
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem13m_customItems', self._valueOf(value),
+    )
+
+  @m_clickedType.SET
+  def _setM_clickedType(self, value: QtGraphs3D.ElementType) -> None:
+    """
+    Writes Qt's data member 'QtGraphs3D::ElementType
+    QQuickGraphsItem::m_clickedType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QtGraphs3D.ElementType):
+      raise TypeException('m_clickedType', value, QtGraphs3D.ElementType)
+    #  writes the data member QtGraphs3D::ElementType
+    #      QQuickGraphsItem::m_clickedType
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem13m_clickedType', value.value,
+    )
+
+  @m_selectedLabelIndex.SET
+  def _setM_selectedLabelIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickGraphsItem::m_selectedLabelIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_selectedLabelIndex', value, int)
+    #  writes the data member int QQuickGraphsItem::m_selectedLabelIndex
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem20m_selectedLabelIndex', value,
+    )
+
+  @m_selectedCustomItemIndex.SET
+  def _setM_selectedCustomItemIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype
+    QQuickGraphsItem::m_selectedCustomItemIndex'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_selectedCustomItemIndex', value, int)
+    #  writes the data member qsizetype
+    #      QQuickGraphsItem::m_selectedCustomItemIndex
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem25m_selectedCustomItemIndex', value,
+    )
+
+  @m_margin.SET
+  def _setM_margin(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickGraphsItem::m_margin'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_margin', value, int, float)
+    #  writes the data member qreal QQuickGraphsItem::m_margin
+    self.uglySide.call('ritual_set_16QQuickGraphsItem8m_margin', value)
+
+  @m_cutoffMargin.SET
+  def _setM_cutoffMargin(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickGraphsItem::m_cutoffMargin'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_cutoffMargin', value, int, float)
+    #  writes the data member qreal QQuickGraphsItem::m_cutoffMargin
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem14m_cutoffMargin', value,
+    )
+
+  @m_qml.SET
+  def _setM_qml(self, value: QQuickGraphsItem) -> None:
+    """
+    Writes Qt's data member 'QQuickGraphsItem * QQuickGraphsItem::m_qml'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuickGraphsItem, NoneType)):
+      raise TypeException('m_qml', value, QQuickGraphsItem, NoneType)
+    #  writes the data member QQuickGraphsItem * QQuickGraphsItem::m_qml
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem5m_qml', self._addressOf(value),
+    )
+
+  @m_customView.SET
+  def _setM_customView(self, value: QQuick3DViewport) -> None:
+    """
+    Writes Qt's data member 'QQuick3DViewport *
+    QQuickGraphsItem::m_customView'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DViewport
+    if not isinstance(value, (QQuick3DViewport, NoneType)):
+      raise TypeException('m_customView', value, QQuick3DViewport, NoneType)
+    #  writes the data member QQuick3DViewport *
+    #      QQuickGraphsItem::m_customView
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem12m_customView',
+        self._addressOf(value),
+    )
+
+  @m_parentNode.SET
+  def _setM_parentNode(self, value: QQuick3DNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DNode * QQuickGraphsItem::m_parentNode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DNode
+    if not isinstance(value, (QQuick3DNode, NoneType)):
+      raise TypeException('m_parentNode', value, QQuick3DNode, NoneType)
+    #  writes the data member QQuick3DNode * QQuickGraphsItem::m_parentNode
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem12m_parentNode',
+        self._addressOf(value),
+    )
+
+  @m_gridGeometryModel.SET
+  def _setM_gridGeometryModel(self, value: QQuick3DModel) -> None:
+    """
+    Writes Qt's data member 'QQuick3DModel *
+    QQuickGraphsItem::m_gridGeometryModel'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DModel
+    if not isinstance(value, (QQuick3DModel, NoneType)):
+      raise TypeException(
+          'm_gridGeometryModel', value, QQuick3DModel, NoneType)
+    #  writes the data member QQuick3DModel *
+    #      QQuickGraphsItem::m_gridGeometryModel
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem19m_gridGeometryModel',
+        self._addressOf(value),
+    )
+
+  @m_subgridGeometryModel.SET
+  def _setM_subgridGeometryModel(self, value: QQuick3DModel) -> None:
+    """
+    Writes Qt's data member 'QQuick3DModel *
+    QQuickGraphsItem::m_subgridGeometryModel'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DModel
+    if not isinstance(value, (QQuick3DModel, NoneType)):
+      raise TypeException(
+          'm_subgridGeometryModel', value, QQuick3DModel, NoneType)
+    #  writes the data member QQuick3DModel *
+    #      QQuickGraphsItem::m_subgridGeometryModel
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem22m_subgridGeometryModel',
+        self._addressOf(value),
+    )
+
+  @m_sliceGridGeometryModel.SET
+  def _setM_sliceGridGeometryModel(self, value: QQuick3DModel) -> None:
+    """
+    Writes Qt's data member 'QQuick3DModel *
+    QQuickGraphsItem::m_sliceGridGeometryModel'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DModel
+    if not isinstance(value, (QQuick3DModel, NoneType)):
+      raise TypeException(
+          'm_sliceGridGeometryModel', value, QQuick3DModel, NoneType)
+    #  writes the data member QQuick3DModel *
+    #      QQuickGraphsItem::m_sliceGridGeometryModel
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem24m_sliceGridGeometryModel',
+        self._addressOf(value),
+    )
+
+  @m_changeTracker.SET
+  def _setM_changeTracker(self, value: Abstract3DChangeBitField) -> None:
+    """
+    Writes Qt's data member 'Abstract3DChangeBitField
+    QQuickGraphsItem::m_changeTracker'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import Abstract3DChangeBitField
+    if not isinstance(value, Abstract3DChangeBitField):
+      raise TypeException('m_changeTracker', value, Abstract3DChangeBitField)
+    #  writes the data member Abstract3DChangeBitField
+    #      QQuickGraphsItem::m_changeTracker
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem15m_changeTracker',
+        self._valueOf(value),
+    )
+
+  @m_selectionMode.SET
+  def _setM_selectionMode(self, value: QtGraphs3D.SelectionFlags) -> None:
+    """
+    Writes Qt's data member 'QtGraphs3D::SelectionFlags
+    QQuickGraphsItem::m_selectionMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QtGraphs3D.SelectionFlags):
+      raise TypeException(
+          'm_selectionMode', value, QtGraphs3D.SelectionFlags)
+    #  writes the data member QtGraphs3D::SelectionFlags
+    #      QQuickGraphsItem::m_selectionMode
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem15m_selectionMode', value.value,
+    )
+
+  @m_shadowQuality.SET
+  def _setM_shadowQuality(self, value: QtGraphs3D.ShadowQuality) -> None:
+    """
+    Writes Qt's data member 'QtGraphs3D::ShadowQuality
+    QQuickGraphsItem::m_shadowQuality'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QtGraphs3D.ShadowQuality):
+      raise TypeException('m_shadowQuality', value, QtGraphs3D.ShadowQuality)
+    #  writes the data member QtGraphs3D::ShadowQuality
+    #      QQuickGraphsItem::m_shadowQuality
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem15m_shadowQuality', value.value,
+    )
+
+  @m_useOrthoProjection.SET
+  def _setM_useOrthoProjection(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsItem::m_useOrthoProjection'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_useOrthoProjection', value, bool)
+    #  writes the data member bool QQuickGraphsItem::m_useOrthoProjection
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem20m_useOrthoProjection', value,
+    )
+
+  @m_aspectRatio.SET
+  def _setM_aspectRatio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickGraphsItem::m_aspectRatio'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_aspectRatio', value, int, float)
+    #  writes the data member qreal QQuickGraphsItem::m_aspectRatio
+    self.uglySide.call('ritual_set_16QQuickGraphsItem13m_aspectRatio', value)
+
+  @m_horizontalAspectRatio.SET
+  def _setM_horizontalAspectRatio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickGraphsItem::m_horizontalAspectRatio'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_horizontalAspectRatio', value, int, float)
+    #  writes the data member qreal QQuickGraphsItem::m_horizontalAspectRatio
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem23m_horizontalAspectRatio', value,
+    )
+
+  @m_optimizationHint.SET
+  def _setM_optimizationHint(
+      self,
+      value: QtGraphs3D.OptimizationHint,
+  ) -> None:
+    """
+    Writes Qt's data member 'QtGraphs3D::OptimizationHint
+    QQuickGraphsItem::m_optimizationHint'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtGraphs3D.OptimizationHint):
+      raise TypeException(
+          'm_optimizationHint', value, QtGraphs3D.OptimizationHint)
+    #  writes the data member QtGraphs3D::OptimizationHint
+    #      QQuickGraphsItem::m_optimizationHint
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem18m_optimizationHint', value.value,
+    )
+
+  @m_locale.SET
+  def _setM_locale(self, value: QLocale) -> None:
+    """
+    Writes Qt's data member 'QLocale QQuickGraphsItem::m_locale'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QLocale
+    if not isinstance(value, QLocale):
+      raise TypeException('m_locale', value, QLocale)
+    #  writes the data member QLocale QQuickGraphsItem::m_locale
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem8m_locale', self._valueOf(value),
+    )
+
+  @m_queriedGraphPosition.SET
+  def _setM_queriedGraphPosition(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuickGraphsItem::m_queriedGraphPosition'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_queriedGraphPosition', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuickGraphsItem::m_queriedGraphPosition
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem22m_queriedGraphPosition',
+        self._valueOf(value),
+    )
+
+  @m_graphPositionQueryPending.SET
+  def _setM_graphPositionQueryPending(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickGraphsItem::m_graphPositionQueryPending'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_graphPositionQueryPending', value, bool)
+    #  writes the data member bool
+    #      QQuickGraphsItem::m_graphPositionQueryPending
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem27m_graphPositionQueryPending', value,
+    )
+
+  @m_graphNode.SET
+  def _setM_graphNode(self, value: QQuick3DNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DNode * QQuickGraphsItem::m_graphNode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DNode
+    if not isinstance(value, (QQuick3DNode, NoneType)):
+      raise TypeException('m_graphNode', value, QQuick3DNode, NoneType)
+    #  writes the data member QQuick3DNode * QQuickGraphsItem::m_graphNode
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem11m_graphNode', self._addressOf(value),
+    )
+
+  @m_background.SET
+  def _setM_background(self, value: QQuick3DModel) -> None:
+    """
+    Writes Qt's data member 'QQuick3DModel * QQuickGraphsItem::m_background'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DModel
+    if not isinstance(value, (QQuick3DModel, NoneType)):
+      raise TypeException('m_background', value, QQuick3DModel, NoneType)
+    #  writes the data member QQuick3DModel * QQuickGraphsItem::m_background
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem12m_background',
+        self._addressOf(value),
+    )
+
+  @m_backgroundBB.SET
+  def _setM_backgroundBB(self, value: QQuick3DModel) -> None:
+    """
+    Writes Qt's data member 'QQuick3DModel *
+    QQuickGraphsItem::m_backgroundBB'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DModel
+    if not isinstance(value, (QQuick3DModel, NoneType)):
+      raise TypeException('m_backgroundBB', value, QQuick3DModel, NoneType)
+    #  writes the data member QQuick3DModel *
+    #      QQuickGraphsItem::m_backgroundBB
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem14m_backgroundBB',
+        self._addressOf(value),
+    )
+
+  @m_backgroundScale.SET
+  def _setM_backgroundScale(self, value: QQuick3DNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DNode *
+    QQuickGraphsItem::m_backgroundScale'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DNode
+    if not isinstance(value, (QQuick3DNode, NoneType)):
+      raise TypeException('m_backgroundScale', value, QQuick3DNode, NoneType)
+    #  writes the data member QQuick3DNode *
+    #      QQuickGraphsItem::m_backgroundScale
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem17m_backgroundScale',
+        self._addressOf(value),
+    )
+
+  @m_backgroundRotation.SET
+  def _setM_backgroundRotation(self, value: QQuick3DNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DNode *
+    QQuickGraphsItem::m_backgroundRotation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DNode
+    if not isinstance(value, (QQuick3DNode, NoneType)):
+      raise TypeException(
+          'm_backgroundRotation', value, QQuick3DNode, NoneType)
+    #  writes the data member QQuick3DNode *
+    #      QQuickGraphsItem::m_backgroundRotation
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem20m_backgroundRotation',
+        self._addressOf(value),
+    )
+
+  @m_repeaterX.SET
+  def _setM_repeaterX(self, value: QQuick3DRepeater) -> None:
+    """
+    Writes Qt's data member 'QQuick3DRepeater *
+    QQuickGraphsItem::m_repeaterX'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DRepeater
+    if not isinstance(value, (QQuick3DRepeater, NoneType)):
+      raise TypeException('m_repeaterX', value, QQuick3DRepeater, NoneType)
+    #  writes the data member QQuick3DRepeater *
+    #      QQuickGraphsItem::m_repeaterX
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem11m_repeaterX', self._addressOf(value),
+    )
+
+  @m_repeaterY.SET
+  def _setM_repeaterY(self, value: QQuick3DRepeater) -> None:
+    """
+    Writes Qt's data member 'QQuick3DRepeater *
+    QQuickGraphsItem::m_repeaterY'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DRepeater
+    if not isinstance(value, (QQuick3DRepeater, NoneType)):
+      raise TypeException('m_repeaterY', value, QQuick3DRepeater, NoneType)
+    #  writes the data member QQuick3DRepeater *
+    #      QQuickGraphsItem::m_repeaterY
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem11m_repeaterY', self._addressOf(value),
+    )
+
+  @m_repeaterZ.SET
+  def _setM_repeaterZ(self, value: QQuick3DRepeater) -> None:
+    """
+    Writes Qt's data member 'QQuick3DRepeater *
+    QQuickGraphsItem::m_repeaterZ'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DRepeater
+    if not isinstance(value, (QQuick3DRepeater, NoneType)):
+      raise TypeException('m_repeaterZ', value, QQuick3DRepeater, NoneType)
+    #  writes the data member QQuick3DRepeater *
+    #      QQuickGraphsItem::m_repeaterZ
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem11m_repeaterZ', self._addressOf(value),
+    )
+
+  @m_titleLabelX.SET
+  def _setM_titleLabelX(self, value: QQuick3DNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DNode * QQuickGraphsItem::m_titleLabelX'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DNode
+    if not isinstance(value, (QQuick3DNode, NoneType)):
+      raise TypeException('m_titleLabelX', value, QQuick3DNode, NoneType)
+    #  writes the data member QQuick3DNode * QQuickGraphsItem::m_titleLabelX
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem13m_titleLabelX',
+        self._addressOf(value),
+    )
+
+  @m_titleLabelY.SET
+  def _setM_titleLabelY(self, value: QQuick3DNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DNode * QQuickGraphsItem::m_titleLabelY'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DNode
+    if not isinstance(value, (QQuick3DNode, NoneType)):
+      raise TypeException('m_titleLabelY', value, QQuick3DNode, NoneType)
+    #  writes the data member QQuick3DNode * QQuickGraphsItem::m_titleLabelY
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem13m_titleLabelY',
+        self._addressOf(value),
+    )
+
+  @m_titleLabelZ.SET
+  def _setM_titleLabelZ(self, value: QQuick3DNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DNode * QQuickGraphsItem::m_titleLabelZ'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DNode
+    if not isinstance(value, (QQuick3DNode, NoneType)):
+      raise TypeException('m_titleLabelZ', value, QQuick3DNode, NoneType)
+    #  writes the data member QQuick3DNode * QQuickGraphsItem::m_titleLabelZ
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem13m_titleLabelZ',
+        self._addressOf(value),
+    )
+
+  @m_itemLabel.SET
+  def _setM_itemLabel(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem * QQuickGraphsItem::m_itemLabel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('m_itemLabel', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem * QQuickGraphsItem::m_itemLabel
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem11m_itemLabel', self._addressOf(value),
+    )
+
+  @m_sliceItemLabel.SET
+  def _setM_sliceItemLabel(self, value: QQuick3DNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DNode *
+    QQuickGraphsItem::m_sliceItemLabel'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DNode
+    if not isinstance(value, (QQuick3DNode, NoneType)):
+      raise TypeException('m_sliceItemLabel', value, QQuick3DNode, NoneType)
+    #  writes the data member QQuick3DNode *
+    #      QQuickGraphsItem::m_sliceItemLabel
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem16m_sliceItemLabel',
+        self._addressOf(value),
+    )
+
+  @m_sliceView.SET
+  def _setM_sliceView(self, value: QQuick3DViewport) -> None:
+    """
+    Writes Qt's data member 'QQuick3DViewport *
+    QQuickGraphsItem::m_sliceView'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DViewport
+    if not isinstance(value, (QQuick3DViewport, NoneType)):
+      raise TypeException('m_sliceView', value, QQuick3DViewport, NoneType)
+    #  writes the data member QQuick3DViewport *
+    #      QQuickGraphsItem::m_sliceView
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem11m_sliceView', self._addressOf(value),
+    )
+
+  @m_sliceHorizontalLabelRepeater.SET
+  def _setM_sliceHorizontalLabelRepeater(
+      self,
+      value: QQuick3DRepeater,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuick3DRepeater *
+    QQuickGraphsItem::m_sliceHorizontalLabelRepeater'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DRepeater
+    if not isinstance(value, (QQuick3DRepeater, NoneType)):
+      raise TypeException(
+          'm_sliceHorizontalLabelRepeater', value, QQuick3DRepeater, NoneType)
+    #  writes the data member QQuick3DRepeater *
+    #      QQuickGraphsItem::m_sliceHorizontalLabelRepeater
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem30m_sliceHorizontalLabelRepeater',
+        self._addressOf(value),
+    )
+
+  @m_sliceVerticalLabelRepeater.SET
+  def _setM_sliceVerticalLabelRepeater(
+      self,
+      value: QQuick3DRepeater,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuick3DRepeater *
+    QQuickGraphsItem::m_sliceVerticalLabelRepeater'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DRepeater
+    if not isinstance(value, (QQuick3DRepeater, NoneType)):
+      raise TypeException(
+          'm_sliceVerticalLabelRepeater', value, QQuick3DRepeater, NoneType)
+    #  writes the data member QQuick3DRepeater *
+    #      QQuickGraphsItem::m_sliceVerticalLabelRepeater
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem28m_sliceVerticalLabelRepeater',
+        self._addressOf(value),
+    )
+
+  @m_sliceHorizontalTitleLabel.SET
+  def _setM_sliceHorizontalTitleLabel(self, value: QQuick3DNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DNode *
+    QQuickGraphsItem::m_sliceHorizontalTitleLabel'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DNode
+    if not isinstance(value, (QQuick3DNode, NoneType)):
+      raise TypeException(
+          'm_sliceHorizontalTitleLabel', value, QQuick3DNode, NoneType)
+    #  writes the data member QQuick3DNode *
+    #      QQuickGraphsItem::m_sliceHorizontalTitleLabel
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem27m_sliceHorizontalTitleLabel',
+        self._addressOf(value),
+    )
+
+  @m_sliceVerticalTitleLabel.SET
+  def _setM_sliceVerticalTitleLabel(self, value: QQuick3DNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DNode *
+    QQuickGraphsItem::m_sliceVerticalTitleLabel'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DNode
+    if not isinstance(value, (QQuick3DNode, NoneType)):
+      raise TypeException(
+          'm_sliceVerticalTitleLabel', value, QQuick3DNode, NoneType)
+    #  writes the data member QQuick3DNode *
+    #      QQuickGraphsItem::m_sliceVerticalTitleLabel
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem25m_sliceVerticalTitleLabel',
+        self._addressOf(value),
+    )
+
+  @m_cameraTarget.SET
+  def _setM_cameraTarget(self, value: QQuick3DNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DNode *
+    QQuickGraphsItem::m_cameraTarget'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DNode
+    if not isinstance(value, (QQuick3DNode, NoneType)):
+      raise TypeException('m_cameraTarget', value, QQuick3DNode, NoneType)
+    #  writes the data member QQuick3DNode * QQuickGraphsItem::m_cameraTarget
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem14m_cameraTarget',
+        self._addressOf(value),
+    )
+
+  @m_light.SET
+  def _setM_light(self, value: QQuick3DDirectionalLight) -> None:
+    """
+    Writes Qt's data member 'QQuick3DDirectionalLight *
+    QQuickGraphsItem::m_light'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DDirectionalLight
+    if not isinstance(value, (QQuick3DDirectionalLight, NoneType)):
+      raise TypeException(
+          'm_light', value, QQuick3DDirectionalLight, NoneType)
+    #  writes the data member QQuick3DDirectionalLight *
+    #      QQuickGraphsItem::m_light
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem7m_light', self._addressOf(value),
+    )
+
+  @m_pCamera.SET
+  def _setM_pCamera(self, value: QQuick3DPerspectiveCamera) -> None:
+    """
+    Writes Qt's data member 'QQuick3DPerspectiveCamera *
+    QQuickGraphsItem::m_pCamera'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DPerspectiveCamera
+    if not isinstance(value, (QQuick3DPerspectiveCamera, NoneType)):
+      raise TypeException(
+          'm_pCamera', value, QQuick3DPerspectiveCamera, NoneType)
+    #  writes the data member QQuick3DPerspectiveCamera *
+    #      QQuickGraphsItem::m_pCamera
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem9m_pCamera', self._addressOf(value),
+    )
+
+  @m_oCamera.SET
+  def _setM_oCamera(self, value: QQuick3DOrthographicCamera) -> None:
+    """
+    Writes Qt's data member 'QQuick3DOrthographicCamera *
+    QQuickGraphsItem::m_oCamera'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DOrthographicCamera
+    if not isinstance(value, (QQuick3DOrthographicCamera, NoneType)):
+      raise TypeException(
+          'm_oCamera', value, QQuick3DOrthographicCamera, NoneType)
+    #  writes the data member QQuick3DOrthographicCamera *
+    #      QQuickGraphsItem::m_oCamera
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem9m_oCamera', self._addressOf(value),
+    )
+
+  @m_cachedGeometry.SET
+  def _setM_cachedGeometry(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QQuickGraphsItem::m_cachedGeometry'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_cachedGeometry', value, QRectF)
+    #  writes the data member QRectF QQuickGraphsItem::m_cachedGeometry
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem16m_cachedGeometry',
+        self._valueOf(value),
+    )
+
+  @m_renderMode.SET
+  def _setM_renderMode(self, value: QtGraphs3D.RenderingMode) -> None:
+    """
+    Writes Qt's data member 'QtGraphs3D::RenderingMode
+    QQuickGraphsItem::m_renderMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QtGraphs3D.RenderingMode):
+      raise TypeException('m_renderMode', value, QtGraphs3D.RenderingMode)
+    #  writes the data member QtGraphs3D::RenderingMode
+    #      QQuickGraphsItem::m_renderMode
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem12m_renderMode', value.value,
+    )
+
+  @m_transparencyTechnique.SET
+  def _setM_transparencyTechnique(
+      self,
+      value: QtGraphs3D.TransparencyTechnique,
+  ) -> None:
+    """
+    Writes Qt's data member 'QtGraphs3D::TransparencyTechnique
+    QQuickGraphsItem::m_transparencyTechnique'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtGraphs3D.TransparencyTechnique):
+      raise TypeException(
+          'm_transparencyTechnique', value, QtGraphs3D.TransparencyTechnique)
+    #  writes the data member QtGraphs3D::TransparencyTechnique
+    #      QQuickGraphsItem::m_transparencyTechnique
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem23m_transparencyTechnique',
+        value.value,
+    )
+
+  @m_samples.SET
+  def _setM_samples(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickGraphsItem::m_samples'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_samples', value, int)
+    #  writes the data member int QQuickGraphsItem::m_samples
+    self.uglySide.call('ritual_set_16QQuickGraphsItem9m_samples', value)
+
+  @m_windowSamples.SET
+  def _setM_windowSamples(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickGraphsItem::m_windowSamples'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_windowSamples', value, int)
+    #  writes the data member int QQuickGraphsItem::m_windowSamples
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem15m_windowSamples', value,
+    )
+
+  @m_initialisedSize.SET
+  def _setM_initialisedSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QQuickGraphsItem::m_initialisedSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_initialisedSize', value, QSize)
+    #  writes the data member QSize QQuickGraphsItem::m_initialisedSize
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem17m_initialisedSize',
+        self._valueOf(value),
+    )
+
+  @m_runningInDesigner.SET
+  def _setM_runningInDesigner(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsItem::m_runningInDesigner'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_runningInDesigner', value, bool)
+    #  writes the data member bool QQuickGraphsItem::m_runningInDesigner
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem19m_runningInDesigner', value,
+    )
+
+  @m_xFlipped.SET
+  def _setM_xFlipped(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsItem::m_xFlipped'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_xFlipped', value, bool)
+    #  writes the data member bool QQuickGraphsItem::m_xFlipped
+    self.uglySide.call('ritual_set_16QQuickGraphsItem10m_xFlipped', value)
+
+  @m_yFlipped.SET
+  def _setM_yFlipped(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsItem::m_yFlipped'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_yFlipped', value, bool)
+    #  writes the data member bool QQuickGraphsItem::m_yFlipped
+    self.uglySide.call('ritual_set_16QQuickGraphsItem10m_yFlipped', value)
+
+  @m_zFlipped.SET
+  def _setM_zFlipped(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsItem::m_zFlipped'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_zFlipped', value, bool)
+    #  writes the data member bool QQuickGraphsItem::m_zFlipped
+    self.uglySide.call('ritual_set_16QQuickGraphsItem10m_zFlipped', value)
+
+  @m_flipScales.SET
+  def _setM_flipScales(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsItem::m_flipScales'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_flipScales', value, bool)
+    #  writes the data member bool QQuickGraphsItem::m_flipScales
+    self.uglySide.call('ritual_set_16QQuickGraphsItem12m_flipScales', value)
+
+  @m_horizontalFlipFactor.SET
+  def _setM_horizontalFlipFactor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickGraphsItem::m_horizontalFlipFactor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_horizontalFlipFactor', value, int)
+    #  writes the data member int QQuickGraphsItem::m_horizontalFlipFactor
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem22m_horizontalFlipFactor', value,
+    )
+
+  @m_isFloorGridInRange.SET
+  def _setM_isFloorGridInRange(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsItem::m_isFloorGridInRange'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isFloorGridInRange', value, bool)
+    #  writes the data member bool QQuickGraphsItem::m_isFloorGridInRange
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem20m_isFloorGridInRange', value,
+    )
+
+  @m_hasVerticalSegmentLine.SET
+  def _setM_hasVerticalSegmentLine(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickGraphsItem::m_hasVerticalSegmentLine'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasVerticalSegmentLine', value, bool)
+    #  writes the data member bool QQuickGraphsItem::m_hasVerticalSegmentLine
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem24m_hasVerticalSegmentLine', value,
+    )
+
+  @m_scaleWithBackground.SET
+  def _setM_scaleWithBackground(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuickGraphsItem::m_scaleWithBackground'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_scaleWithBackground', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuickGraphsItem::m_scaleWithBackground
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem21m_scaleWithBackground',
+        self._valueOf(value),
+    )
+
+  @m_backgroundScaleMargin.SET
+  def _setM_backgroundScaleMargin(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuickGraphsItem::m_backgroundScaleMargin'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_backgroundScaleMargin', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuickGraphsItem::m_backgroundScaleMargin
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem23m_backgroundScaleMargin',
+        self._valueOf(value),
+    )
+
+  @m_rot.SET
+  def _setM_rot(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QQuickGraphsItem::m_rot'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_rot', value, QVector3D)
+    #  writes the data member QVector3D QQuickGraphsItem::m_rot
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem5m_rot', self._valueOf(value),
+    )
+
+  @m_scale.SET
+  def _setM_scale(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QQuickGraphsItem::m_scale'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_scale', value, QVector3D)
+    #  writes the data member QVector3D QQuickGraphsItem::m_scale
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem7m_scale', self._valueOf(value),
+    )
+
+  @m_translate.SET
+  def _setM_translate(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QQuickGraphsItem::m_translate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_translate', value, QVector3D)
+    #  writes the data member QVector3D QQuickGraphsItem::m_translate
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem11m_translate', self._valueOf(value),
+    )
+
+  @m_labelScale.SET
+  def _setM_labelScale(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QQuickGraphsItem::m_labelScale'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_labelScale', value, QVector3D)
+    #  writes the data member QVector3D QQuickGraphsItem::m_labelScale
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem12m_labelScale', self._valueOf(value),
+    )
+
+  @m_gridOffset.SET
+  def _setM_gridOffset(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsItem::m_gridOffset'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_gridOffset', value, int, float)
+    #  writes the data member float QQuickGraphsItem::m_gridOffset
+    self.uglySide.call('ritual_set_16QQuickGraphsItem12m_gridOffset', value)
+
+  @m_lineWidthScaleFactor.SET
+  def _setM_lineWidthScaleFactor(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsItem::m_lineWidthScaleFactor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_lineWidthScaleFactor', value, int, float)
+    #  writes the data member float QQuickGraphsItem::m_lineWidthScaleFactor
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem22m_lineWidthScaleFactor', value,
+    )
+
+  @m_lineLengthScaleFactor.SET
+  def _setM_lineLengthScaleFactor(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuickGraphsItem::m_lineLengthScaleFactor'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_lineLengthScaleFactor', value, int, float)
+    #  writes the data member float QQuickGraphsItem::m_lineLengthScaleFactor
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem23m_lineLengthScaleFactor', value,
+    )
+
+  @m_labelMargin.SET
+  def _setM_labelMargin(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsItem::m_labelMargin'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_labelMargin', value, int, float)
+    #  writes the data member float QQuickGraphsItem::m_labelMargin
+    self.uglySide.call('ritual_set_16QQuickGraphsItem13m_labelMargin', value)
+
+  @m_itemSelected.SET
+  def _setM_itemSelected(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsItem::m_itemSelected'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_itemSelected', value, bool)
+    #  writes the data member bool QQuickGraphsItem::m_itemSelected
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem14m_itemSelected', value,
+    )
+
+  @m_sliceEnabled.SET
+  def _setM_sliceEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsItem::m_sliceEnabled'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_sliceEnabled', value, bool)
+    #  writes the data member bool QQuickGraphsItem::m_sliceEnabled
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem14m_sliceEnabled', value,
+    )
+
+  @m_sliceActivatedChanged.SET
+  def _setM_sliceActivatedChanged(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsItem::m_sliceActivatedChanged'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_sliceActivatedChanged', value, bool)
+    #  writes the data member bool QQuickGraphsItem::m_sliceActivatedChanged
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem23m_sliceActivatedChanged', value,
+    )
+
+  @m_primarySubView.SET
+  def _setM_primarySubView(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QQuickGraphsItem::m_primarySubView'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_primarySubView', value, QRect)
+    #  writes the data member QRect QQuickGraphsItem::m_primarySubView
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem16m_primarySubView',
+        self._valueOf(value),
+    )
+
+  @m_secondarySubView.SET
+  def _setM_secondarySubView(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QQuickGraphsItem::m_secondarySubView'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_secondarySubView', value, QRect)
+    #  writes the data member QRect QQuickGraphsItem::m_secondarySubView
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem18m_secondarySubView',
+        self._valueOf(value),
+    )
+
+  @m_gridUpdated.SET
+  def _setM_gridUpdated(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsItem::m_gridUpdated'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_gridUpdated', value, bool)
+    #  writes the data member bool QQuickGraphsItem::m_gridUpdated
+    self.uglySide.call('ritual_set_16QQuickGraphsItem13m_gridUpdated', value)
+
+  @m_gridLineType.SET
+  def _setM_gridLineType(self, value: QtGraphs3D.GridLineType) -> None:
+    """
+    Writes Qt's data member 'QtGraphs3D::GridLineType
+    QQuickGraphsItem::m_gridLineType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QtGraphs3D.GridLineType):
+      raise TypeException('m_gridLineType', value, QtGraphs3D.GridLineType)
+    #  writes the data member QtGraphs3D::GridLineType
+    #      QQuickGraphsItem::m_gridLineType
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem14m_gridLineType', value.value,
+    )
+
+  @m_gridLineTypeDirty.SET
+  def _setM_gridLineTypeDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsItem::m_gridLineTypeDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_gridLineTypeDirty', value, bool)
+    #  writes the data member bool QQuickGraphsItem::m_gridLineTypeDirty
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem19m_gridLineTypeDirty', value,
+    )
+
+  @m_validVolumeSlice.SET
+  def _setM_validVolumeSlice(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsItem::m_validVolumeSlice'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_validVolumeSlice', value, bool)
+    #  writes the data member bool QQuickGraphsItem::m_validVolumeSlice
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem18m_validVolumeSlice', value,
+    )
+
+  @m_labelPosition.SET
+  def _setM_labelPosition(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QQuickGraphsItem::m_labelPosition'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_labelPosition', value, QVector3D)
+    #  writes the data member QVector3D QQuickGraphsItem::m_labelPosition
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem15m_labelPosition',
+        self._valueOf(value),
+    )
+
+  @m_fontScaled.SET
+  def _setM_fontScaled(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QQuickGraphsItem::m_fontScaled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_fontScaled', value, QVector3D)
+    #  writes the data member QVector3D QQuickGraphsItem::m_fontScaled
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem12m_fontScaled', self._valueOf(value),
+    )
+
+  @m_labelsNeedupdate.SET
+  def _setM_labelsNeedupdate(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsItem::m_labelsNeedupdate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_labelsNeedupdate', value, bool)
+    #  writes the data member bool QQuickGraphsItem::m_labelsNeedupdate
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem18m_labelsNeedupdate', value,
+    )
+
+  @m_initialZoomLevel.SET
+  def _setM_initialZoomLevel(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsItem::m_initialZoomLevel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_initialZoomLevel', value, int, float)
+    #  writes the data member float QQuickGraphsItem::m_initialZoomLevel
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem18m_initialZoomLevel', value,
+    )
+
+  @m_sliceUseOrthoProjection.SET
+  def _setM_sliceUseOrthoProjection(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickGraphsItem::m_sliceUseOrthoProjection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_sliceUseOrthoProjection', value, bool)
+    #  writes the data member bool
+    #      QQuickGraphsItem::m_sliceUseOrthoProjection
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem25m_sliceUseOrthoProjection', value,
+    )
+
+  @m_pendingCustomItemList.SET
+  def _setM_pendingCustomItemList(self, value: QList[QCustom3DItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QCustom3DItem *>
+    QQuickGraphsItem::m_pendingCustomItemList'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QCustom3DItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QCustom3DItem](value)
+    if not isinstance(value, QList[QCustom3DItem]):
+      raise TypeException(
+          'm_pendingCustomItemList', value, QList[QCustom3DItem])
+    #  writes the data member QList<QCustom3DItem *>
+    #      QQuickGraphsItem::m_pendingCustomItemList
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem23m_pendingCustomItemList',
+        self._valueOf(value),
+    )
+
+  @m_currentFps.SET
+  def _setM_currentFps(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickGraphsItem::m_currentFps'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currentFps', value, int)
+    #  writes the data member int QQuickGraphsItem::m_currentFps
+    self.uglySide.call('ritual_set_16QQuickGraphsItem12m_currentFps', value)
+
+  @m_measureFps.SET
+  def _setM_measureFps(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsItem::m_measureFps'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_measureFps', value, bool)
+    #  writes the data member bool QQuickGraphsItem::m_measureFps
+    self.uglySide.call('ritual_set_16QQuickGraphsItem12m_measureFps', value)
+
+  @m_activePreset.SET
+  def _setM_activePreset(self, value: QtGraphs3D.CameraPreset) -> None:
+    """
+    Writes Qt's data member 'QtGraphs3D::CameraPreset
+    QQuickGraphsItem::m_activePreset'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QtGraphs3D.CameraPreset):
+      raise TypeException('m_activePreset', value, QtGraphs3D.CameraPreset)
+    #  writes the data member QtGraphs3D::CameraPreset
+    #      QQuickGraphsItem::m_activePreset
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem14m_activePreset', value.value,
+    )
+
+  @m_xRotation.SET
+  def _setM_xRotation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsItem::m_xRotation'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_xRotation', value, int, float)
+    #  writes the data member float QQuickGraphsItem::m_xRotation
+    self.uglySide.call('ritual_set_16QQuickGraphsItem11m_xRotation', value)
+
+  @m_yRotation.SET
+  def _setM_yRotation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsItem::m_yRotation'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_yRotation', value, int, float)
+    #  writes the data member float QQuickGraphsItem::m_yRotation
+    self.uglySide.call('ritual_set_16QQuickGraphsItem11m_yRotation', value)
+
+  @m_minXRotation.SET
+  def _setM_minXRotation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsItem::m_minXRotation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minXRotation', value, int, float)
+    #  writes the data member float QQuickGraphsItem::m_minXRotation
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem14m_minXRotation', value,
+    )
+
+  @m_maxXRotation.SET
+  def _setM_maxXRotation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsItem::m_maxXRotation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxXRotation', value, int, float)
+    #  writes the data member float QQuickGraphsItem::m_maxXRotation
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem14m_maxXRotation', value,
+    )
+
+  @m_minYRotation.SET
+  def _setM_minYRotation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsItem::m_minYRotation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minYRotation', value, int, float)
+    #  writes the data member float QQuickGraphsItem::m_minYRotation
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem14m_minYRotation', value,
+    )
+
+  @m_maxYRotation.SET
+  def _setM_maxYRotation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsItem::m_maxYRotation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxYRotation', value, int, float)
+    #  writes the data member float QQuickGraphsItem::m_maxYRotation
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem14m_maxYRotation', value,
+    )
+
+  @m_wrapXRotation.SET
+  def _setM_wrapXRotation(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsItem::m_wrapXRotation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_wrapXRotation', value, bool)
+    #  writes the data member bool QQuickGraphsItem::m_wrapXRotation
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem15m_wrapXRotation', value,
+    )
+
+  @m_wrapYRotation.SET
+  def _setM_wrapYRotation(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsItem::m_wrapYRotation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_wrapYRotation', value, bool)
+    #  writes the data member bool QQuickGraphsItem::m_wrapYRotation
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem15m_wrapYRotation', value,
+    )
+
+  @m_zoomLevel.SET
+  def _setM_zoomLevel(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsItem::m_zoomLevel'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_zoomLevel', value, int, float)
+    #  writes the data member float QQuickGraphsItem::m_zoomLevel
+    self.uglySide.call('ritual_set_16QQuickGraphsItem11m_zoomLevel', value)
+
+  @m_minZoomLevel.SET
+  def _setM_minZoomLevel(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsItem::m_minZoomLevel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minZoomLevel', value, int, float)
+    #  writes the data member float QQuickGraphsItem::m_minZoomLevel
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem14m_minZoomLevel', value,
+    )
+
+  @m_maxZoomLevel.SET
+  def _setM_maxZoomLevel(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsItem::m_maxZoomLevel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxZoomLevel', value, int, float)
+    #  writes the data member float QQuickGraphsItem::m_maxZoomLevel
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem14m_maxZoomLevel', value,
+    )
+
+  @m_lightColor.SET
+  def _setM_lightColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuickGraphsItem::m_lightColor'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_lightColor', value, QColor)
+    #  writes the data member QColor QQuickGraphsItem::m_lightColor
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem12m_lightColor', self._valueOf(value),
+    )
+
+  @m_ambientLightStrength.SET
+  def _setM_ambientLightStrength(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsItem::m_ambientLightStrength'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_ambientLightStrength', value, int, float)
+    #  writes the data member float QQuickGraphsItem::m_ambientLightStrength
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem22m_ambientLightStrength', value,
+    )
+
+  @m_lightStrength.SET
+  def _setM_lightStrength(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsItem::m_lightStrength'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_lightStrength', value, int, float)
+    #  writes the data member float QQuickGraphsItem::m_lightStrength
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem15m_lightStrength', value,
+    )
+
+  @m_shadowStrength.SET
+  def _setM_shadowStrength(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsItem::m_shadowStrength'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_shadowStrength', value, int, float)
+    #  writes the data member float QQuickGraphsItem::m_shadowStrength
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem16m_shadowStrength', value,
+    )
+
+  @m_lightColorDirty.SET
+  def _setM_lightColorDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsItem::m_lightColorDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_lightColorDirty', value, bool)
+    #  writes the data member bool QQuickGraphsItem::m_lightColorDirty
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem17m_lightColorDirty', value,
+    )
+
+  @m_ambientLightStrengthDirty.SET
+  def _setM_ambientLightStrengthDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickGraphsItem::m_ambientLightStrengthDirty'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_ambientLightStrengthDirty', value, bool)
+    #  writes the data member bool
+    #      QQuickGraphsItem::m_ambientLightStrengthDirty
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem27m_ambientLightStrengthDirty', value,
+    )
+
+  @m_lightStrengthDirty.SET
+  def _setM_lightStrengthDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsItem::m_lightStrengthDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_lightStrengthDirty', value, bool)
+    #  writes the data member bool QQuickGraphsItem::m_lightStrengthDirty
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem20m_lightStrengthDirty', value,
+    )
+
+  @m_shadowStrengthDirty.SET
+  def _setM_shadowStrengthDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsItem::m_shadowStrengthDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_shadowStrengthDirty', value, bool)
+    #  writes the data member bool QQuickGraphsItem::m_shadowStrengthDirty
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem21m_shadowStrengthDirty', value,
+    )
+
+  @m_gridUpdate.SET
+  def _setM_gridUpdate(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsItem::m_gridUpdate'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_gridUpdate', value, bool)
+    #  writes the data member bool QQuickGraphsItem::m_gridUpdate
+    self.uglySide.call('ritual_set_16QQuickGraphsItem12m_gridUpdate', value)
+
+  @m_requestedTarget.SET
+  def _setM_requestedTarget(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QQuickGraphsItem::m_requestedTarget'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_requestedTarget', value, QVector3D)
+    #  writes the data member QVector3D QQuickGraphsItem::m_requestedTarget
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem17m_requestedTarget',
+        self._valueOf(value),
+    )
+
+  @m_inputHandler.SET
+  def _setM_inputHandler(self, value: QGraphsInputHandler) -> None:
+    """
+    Writes Qt's data member 'QGraphsInputHandler *
+    QQuickGraphsItem::m_inputHandler'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGraphsInputHandler
+    if not isinstance(value, (QGraphsInputHandler, NoneType)):
+      raise TypeException(
+          'm_inputHandler', value, QGraphsInputHandler, NoneType)
+    #  writes the data member QGraphsInputHandler *
+    #      QQuickGraphsItem::m_inputHandler
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem14m_inputHandler',
+        self._addressOf(value),
+    )
+
+  @m_themes.SET
+  def _setM_themes(self, value: QList[QGraphsTheme]) -> None:
+    """
+    Writes Qt's data member 'QList<QGraphsTheme *>
+    QQuickGraphsItem::m_themes'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QGraphsTheme](value)
+    if not isinstance(value, QList[QGraphsTheme]):
+      raise TypeException('m_themes', value, QList[QGraphsTheme])
+    #  writes the data member QList<QGraphsTheme *>
+    #      QQuickGraphsItem::m_themes
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem8m_themes', self._valueOf(value),
+    )
+
+  @m_activeTheme.SET
+  def _setM_activeTheme(self, value: QGraphsTheme) -> None:
+    """
+    Writes Qt's data member 'QGraphsTheme * QQuickGraphsItem::m_activeTheme'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QGraphsTheme, NoneType)):
+      raise TypeException('m_activeTheme', value, QGraphsTheme, NoneType)
+    #  writes the data member QGraphsTheme * QQuickGraphsItem::m_activeTheme
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem13m_activeTheme',
+        self._addressOf(value),
+    )
 
   @overload(QVector3D)
   def setQueriedGraphPosition(self, position: QVector3D) -> None:
@@ -4531,7 +8055,6 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
     """
     #  QList<QAbstract3DSeries *> QQuickGraphsItem::seriesList()
     address = self.uglySide.call('ritual_ZN16QQuickGraphsItem10seriesListEv')
-    from . import QAbstract3DSeries
     return QList[QAbstract3DSeries]._cuteOwning(address)
 
   @overload(QAbstract3DAxis)

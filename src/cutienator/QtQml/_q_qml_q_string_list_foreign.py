@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QQmlQStringListForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QQmlQStringListForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQmlQStringListForeign yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QQmlQStringListForeign yet. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,7 +52,7 @@ class QQmlQStringListForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 7 functions Qt declares: 3 not a gap.
+  3 of the 9 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -105,9 +109,59 @@ class QQmlQStringListForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlQStringListForeign:
+    """
+    Gives a new QQmlQStringListForeign made by Qt's copy constructor: a C++
+    QQmlQStringListForeign of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQmlQStringListForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlQStringListForeign:
+    """As '__copy__': C++ copies a QQmlQStringListForeign whole."""
+    return QQmlQStringListForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlQStringListForeign::QQmlQStringListForeign()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlqstringlistforeign.html#QQmlQStringListForeign
+    """
+    #  QQmlQStringListForeign::QQmlQStringListForeign()
+    self._noteCreation(QQmlQStringListForeign, lambda: Rituals.call(
+        'ritual_ZN22QQmlQStringListForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlQStringListForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlQStringListForeign::QQmlQStringListForeign(const
+    QQmlQStringListForeign &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlqstringlistforeign.html#QQmlQStringListForeign
+
+    Parameters
+    ----------
+
+    other : QQmlQStringListForeign
+      Passed on as a value: Qt reads the C++ QQmlQStringListForeign, which
+      stays Python's own.
+    """
+    #  QQmlQStringListForeign::QQmlQStringListForeign(const
+    #      QQmlQStringListForeign &other)
+    self._noteCreation(QQmlQStringListForeign, lambda: Rituals.call(
+        'ritual_ZN22QQmlQStringListForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

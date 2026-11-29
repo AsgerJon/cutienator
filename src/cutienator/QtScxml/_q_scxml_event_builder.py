@@ -14,11 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import QScxmlExecutableContent
+from . import QScxmlEvent, QScxmlExecutableContent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -49,18 +52,32 @@ class QScxmlEventBuilder(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QScxmlEventBuilder that has a ritual and that Python
   can call so far, 2 names in all: 'init', 'submitError'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 4 ways; see '__init__'. The data members of Qt's
+  QScxmlEventBuilder that Python can read are attributes, 13 in all:
+  'stateMachine', 'instructionLocation', 'event', 'eventexpr', 'contents',
+  'contentExpr', 'eventType', 'id', 'idLocation', 'target', 'targetexpr',
+  'type', 'typeexpr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QScxmlEventBuilder::~QScxmlEventBuilder()': the destructor: Python
     removes its C++ QScxmlEventBuilder by it, and has no other use for it.
+  - Qt's 'reads the data member const
+    QScxmlExecutableContent::Array<QScxmlExecutableContent::ParameterInfo> *
+    QScxmlEventBuilder::params': gives
+    'QScxmlExecutableContent::Array<QScxmlExecutableContent::ParameterInfo>',
+    which has no cute class yet.
+  - Qt's 'reads the data member const
+    QScxmlExecutableContent::Array<QScxmlExecutableContent::StringId> *
+    QScxmlEventBuilder::namelist': gives
+    'QScxmlExecutableContent::Array<QScxmlExecutableContent::StringId>',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  6 of the 12 functions Qt declares: 3 leans on 'QScxmlEventBuilder; 2 Qt's
+  6 of the 13 functions Qt declares: 3 leans on 'QScxmlEventBuilder; 2 Qt's
   library has no name for it, and its code in Qt's source does not compile
   apart from its file; 1 cannot be called and cannot be called through the
   meta-object and cannot be copied.
@@ -104,6 +121,24 @@ class QScxmlEventBuilder(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QScxmlEventBuilder, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  stateMachine = Field()
+  instructionLocation = Field()
+  event = Field()
+  eventexpr = Field()
+  contents = Field()
+  contentExpr = Field()
+  eventType = Field()
+  id = Field()
+  idLocation = Field()
+  target = Field()
+  targetexpr = Field()
+  type = Field()
+  typeexpr = Field()
 
   #  Virtual Variables
 
@@ -111,9 +146,301 @@ class QScxmlEventBuilder(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @stateMachine.GET
+  def _getStateMachine(self) -> Optional[QScxmlStateMachine]:
+    """
+    Reads Qt's data member 'QScxmlStateMachine *
+    QScxmlEventBuilder::stateMachine'.
+    """
+    #  reads the data member QScxmlStateMachine *
+    #      QScxmlEventBuilder::stateMachine
+    address = self.uglySide.call(
+        'ritual_get_18QScxmlEventBuilder12stateMachine',
+    )
+    from . import QScxmlStateMachine
+    return QScxmlStateMachine._cuteAt(address)
+
+  @instructionLocation.GET
+  def _getInstructionLocation(self) -> int:
+    """
+    Reads Qt's data member 'QScxmlExecutableContent::StringId
+    QScxmlEventBuilder::instructionLocation'.
+    """
+    #  reads the data member QScxmlExecutableContent::StringId
+    #      QScxmlEventBuilder::instructionLocation
+    return self.uglySide.call(
+        'ritual_get_18QScxmlEventBuilder19instructionLocation',
+    )
+
+  @event.GET
+  def _getEvent(self) -> str:
+    """
+    Reads Qt's data member 'QString QScxmlEventBuilder::event'.
+    """
+    #  reads the data member QString QScxmlEventBuilder::event
+    return self.uglySide.call('ritual_get_18QScxmlEventBuilder5event')
+
+  @eventexpr.GET
+  def _getEventexpr(self) -> int:
+    """
+    Reads Qt's data member 'QScxmlExecutableContent::EvaluatorId
+    QScxmlEventBuilder::eventexpr'.
+    """
+    #  reads the data member QScxmlExecutableContent::EvaluatorId
+    #      QScxmlEventBuilder::eventexpr
+    return self.uglySide.call('ritual_get_18QScxmlEventBuilder9eventexpr')
+
+  @contents.GET
+  def _getContents(self) -> str:
+    """
+    Reads Qt's data member 'QString QScxmlEventBuilder::contents'.
+    """
+    #  reads the data member QString QScxmlEventBuilder::contents
+    return self.uglySide.call('ritual_get_18QScxmlEventBuilder8contents')
+
+  @contentExpr.GET
+  def _getContentExpr(self) -> int:
+    """
+    Reads Qt's data member 'QScxmlExecutableContent::EvaluatorId
+    QScxmlEventBuilder::contentExpr'.
+    """
+    #  reads the data member QScxmlExecutableContent::EvaluatorId
+    #      QScxmlEventBuilder::contentExpr
+    return self.uglySide.call('ritual_get_18QScxmlEventBuilder11contentExpr')
+
+  @eventType.GET
+  def _getEventType(self) -> QScxmlEvent.EventType:
+    """
+    Reads Qt's data member 'QScxmlEvent::EventType
+    QScxmlEventBuilder::eventType'.
+    """
+    #  reads the data member QScxmlEvent::EventType
+    #      QScxmlEventBuilder::eventType
+    return QScxmlEvent.EventType(self.uglySide.call(
+        'ritual_get_18QScxmlEventBuilder9eventType',
+    ))
+
+  @id.GET
+  def _getId(self) -> str:
+    """
+    Reads Qt's data member 'QString QScxmlEventBuilder::id'.
+    """
+    #  reads the data member QString QScxmlEventBuilder::id
+    return self.uglySide.call('ritual_get_18QScxmlEventBuilder2id')
+
+  @idLocation.GET
+  def _getIdLocation(self) -> str:
+    """
+    Reads Qt's data member 'QString QScxmlEventBuilder::idLocation'.
+    """
+    #  reads the data member QString QScxmlEventBuilder::idLocation
+    return self.uglySide.call('ritual_get_18QScxmlEventBuilder10idLocation')
+
+  @target.GET
+  def _getTarget(self) -> str:
+    """
+    Reads Qt's data member 'QString QScxmlEventBuilder::target'.
+    """
+    #  reads the data member QString QScxmlEventBuilder::target
+    return self.uglySide.call('ritual_get_18QScxmlEventBuilder6target')
+
+  @targetexpr.GET
+  def _getTargetexpr(self) -> int:
+    """
+    Reads Qt's data member 'QScxmlExecutableContent::EvaluatorId
+    QScxmlEventBuilder::targetexpr'.
+    """
+    #  reads the data member QScxmlExecutableContent::EvaluatorId
+    #      QScxmlEventBuilder::targetexpr
+    return self.uglySide.call('ritual_get_18QScxmlEventBuilder10targetexpr')
+
+  @type.GET
+  def _getType(self) -> str:
+    """
+    Reads Qt's data member 'QString QScxmlEventBuilder::type'.
+    """
+    #  reads the data member QString QScxmlEventBuilder::type
+    return self.uglySide.call('ritual_get_18QScxmlEventBuilder4type')
+
+  @typeexpr.GET
+  def _getTypeexpr(self) -> int:
+    """
+    Reads Qt's data member 'QScxmlExecutableContent::EvaluatorId
+    QScxmlEventBuilder::typeexpr'.
+    """
+    #  reads the data member QScxmlExecutableContent::EvaluatorId
+    #      QScxmlEventBuilder::typeexpr
+    return self.uglySide.call('ritual_get_18QScxmlEventBuilder8typeexpr')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @stateMachine.SET
+  def _setStateMachine(self, value: QScxmlStateMachine) -> None:
+    """
+    Writes Qt's data member 'QScxmlStateMachine *
+    QScxmlEventBuilder::stateMachine'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QScxmlStateMachine
+    if not isinstance(value, (QScxmlStateMachine, NoneType)):
+      raise TypeException(
+          'stateMachine', value, QScxmlStateMachine, NoneType)
+    #  writes the data member QScxmlStateMachine *
+    #      QScxmlEventBuilder::stateMachine
+    self.uglySide.call(
+        'ritual_set_18QScxmlEventBuilder12stateMachine',
+        self._addressOf(value),
+    )
+
+  @instructionLocation.SET
+  def _setInstructionLocation(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QScxmlExecutableContent::StringId
+    QScxmlEventBuilder::instructionLocation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('instructionLocation', value, int)
+    #  writes the data member QScxmlExecutableContent::StringId
+    #      QScxmlEventBuilder::instructionLocation
+    self.uglySide.call(
+        'ritual_set_18QScxmlEventBuilder19instructionLocation', value,
+    )
+
+  @event.SET
+  def _setEvent(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QScxmlEventBuilder::event'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('event', value, str)
+    #  writes the data member QString QScxmlEventBuilder::event
+    self.uglySide.call('ritual_set_18QScxmlEventBuilder5event', value)
+
+  @eventexpr.SET
+  def _setEventexpr(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QScxmlExecutableContent::EvaluatorId
+    QScxmlEventBuilder::eventexpr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('eventexpr', value, int)
+    #  writes the data member QScxmlExecutableContent::EvaluatorId
+    #      QScxmlEventBuilder::eventexpr
+    self.uglySide.call('ritual_set_18QScxmlEventBuilder9eventexpr', value)
+
+  @contents.SET
+  def _setContents(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QScxmlEventBuilder::contents'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('contents', value, str)
+    #  writes the data member QString QScxmlEventBuilder::contents
+    self.uglySide.call('ritual_set_18QScxmlEventBuilder8contents', value)
+
+  @contentExpr.SET
+  def _setContentExpr(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QScxmlExecutableContent::EvaluatorId
+    QScxmlEventBuilder::contentExpr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('contentExpr', value, int)
+    #  writes the data member QScxmlExecutableContent::EvaluatorId
+    #      QScxmlEventBuilder::contentExpr
+    self.uglySide.call('ritual_set_18QScxmlEventBuilder11contentExpr', value)
+
+  @eventType.SET
+  def _setEventType(self, value: QScxmlEvent.EventType) -> None:
+    """
+    Writes Qt's data member 'QScxmlEvent::EventType
+    QScxmlEventBuilder::eventType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QScxmlEvent.EventType):
+      raise TypeException('eventType', value, QScxmlEvent.EventType)
+    #  writes the data member QScxmlEvent::EventType
+    #      QScxmlEventBuilder::eventType
+    self.uglySide.call(
+        'ritual_set_18QScxmlEventBuilder9eventType', value.value,
+    )
+
+  @id.SET
+  def _setId(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QScxmlEventBuilder::id'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('id', value, str)
+    #  writes the data member QString QScxmlEventBuilder::id
+    self.uglySide.call('ritual_set_18QScxmlEventBuilder2id', value)
+
+  @idLocation.SET
+  def _setIdLocation(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QScxmlEventBuilder::idLocation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('idLocation', value, str)
+    #  writes the data member QString QScxmlEventBuilder::idLocation
+    self.uglySide.call('ritual_set_18QScxmlEventBuilder10idLocation', value)
+
+  @target.SET
+  def _setTarget(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QScxmlEventBuilder::target'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('target', value, str)
+    #  writes the data member QString QScxmlEventBuilder::target
+    self.uglySide.call('ritual_set_18QScxmlEventBuilder6target', value)
+
+  @targetexpr.SET
+  def _setTargetexpr(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QScxmlExecutableContent::EvaluatorId
+    QScxmlEventBuilder::targetexpr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('targetexpr', value, int)
+    #  writes the data member QScxmlExecutableContent::EvaluatorId
+    #      QScxmlEventBuilder::targetexpr
+    self.uglySide.call('ritual_set_18QScxmlEventBuilder10targetexpr', value)
+
+  @type.SET
+  def _setType(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QScxmlEventBuilder::type'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('type', value, str)
+    #  writes the data member QString QScxmlEventBuilder::type
+    self.uglySide.call('ritual_set_18QScxmlEventBuilder4type', value)
+
+  @typeexpr.SET
+  def _setTypeexpr(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QScxmlExecutableContent::EvaluatorId
+    QScxmlEventBuilder::typeexpr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('typeexpr', value, int)
+    #  writes the data member QScxmlExecutableContent::EvaluatorId
+    #      QScxmlEventBuilder::typeexpr
+    self.uglySide.call('ritual_set_18QScxmlEventBuilder8typeexpr', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -122,6 +449,18 @@ class QScxmlEventBuilder(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QScxmlEventBuilder:
+    """
+    Gives a new QScxmlEventBuilder made by Qt's copy constructor: a C++
+    QScxmlEventBuilder of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QScxmlEventBuilder(self)
+
+  def __deepcopy__(self, memo: dict) -> QScxmlEventBuilder:
+    """As '__copy__': C++ copies a QScxmlEventBuilder whole."""
+    return QScxmlEventBuilder(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -219,6 +558,29 @@ class QScxmlEventBuilder(CuteMixin, metaclass=MetaCute):
         'ritual_ZN18QScxmlEventBuilderC1EP18QScxmlStateMachineRKN23QScxmlEx'
         'ecutableContent4SendE',
         self._addressOf(stateMachine), self._valueOf(send),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QScxmlEventBuilder) -> None:
+    """
+    Notes what was given, for Qt's
+    'QScxmlEventBuilder::QScxmlEventBuilder(const QScxmlEventBuilder
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmleventbuilder.html#QScxmlEventBuilder
+
+    Parameters
+    ----------
+
+    other : QScxmlEventBuilder
+      Passed on as a value: Qt reads the C++ QScxmlEventBuilder, which stays
+      Python's own.
+    """
+    #  QScxmlEventBuilder::QScxmlEventBuilder(const QScxmlEventBuilder
+    #      &other)
+    self._noteCreation(QScxmlEventBuilder, lambda: Rituals.call(
+        'ritual_ZN18QScxmlEventBuilderC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

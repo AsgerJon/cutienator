@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QSGNinePatchNode
@@ -52,7 +54,9 @@ class QSGSoftwareNinePatchNode(QSGNinePatchNode):
   Python can call so far, 7 names in all: 'setTexture', 'setBounds',
   'setDevicePixelRatio', 'setPadding', 'update', 'bounds', 'isOpaque'. None
   can be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QSGSoftwareNinePatchNode that
+  Python can read are attributes, 4 in all: 'm_pixmap', 'm_bounds',
+  'm_pixelRatio', 'm_margins'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -93,12 +97,76 @@ class QSGSoftwareNinePatchNode(QSGNinePatchNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGSoftwareNinePatchNode, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_pixmap = Field()
+  m_bounds = Field()
+  m_pixelRatio = Field()
+  m_margins = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pixmap.GET
+  def _getM_pixmap(self) -> QPixmap:
+    """
+    Reads Qt's data member 'QPixmap QSGSoftwareNinePatchNode::m_pixmap' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGSoftwareNinePatchNode. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPixmap QSGSoftwareNinePatchNode::m_pixmap
+    address = self.uglySide.call(
+        'ritual_get_24QSGSoftwareNinePatchNode8m_pixmap',
+    )
+    from ..QtGui import QPixmap
+    return QPixmap._cuteInside(address, self)
+
+  @m_bounds.GET
+  def _getM_bounds(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QSGSoftwareNinePatchNode::m_bounds' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGSoftwareNinePatchNode. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRectF QSGSoftwareNinePatchNode::m_bounds
+    address = self.uglySide.call(
+        'ritual_get_24QSGSoftwareNinePatchNode8m_bounds',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_pixelRatio.GET
+  def _getM_pixelRatio(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSGSoftwareNinePatchNode::m_pixelRatio'.
+    """
+    #  reads the data member qreal QSGSoftwareNinePatchNode::m_pixelRatio
+    return self.uglySide.call(
+        'ritual_get_24QSGSoftwareNinePatchNode12m_pixelRatio',
+    )
+
+  @m_margins.GET
+  def _getM_margins(self) -> QMargins:
+    """
+    Reads Qt's data member 'QMargins QSGSoftwareNinePatchNode::m_margins' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGSoftwareNinePatchNode. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QMargins QSGSoftwareNinePatchNode::m_margins
+    address = self.uglySide.call(
+        'ritual_get_24QSGSoftwareNinePatchNode9m_margins',
+    )
+    from ..QtCore import QMargins
+    return QMargins._cuteInside(address, self)
 
   def bounds(self) -> QRectF:
     """
@@ -135,6 +203,64 @@ class QSGSoftwareNinePatchNode(QSGNinePatchNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pixmap.SET
+  def _setM_pixmap(self, value: QPixmap) -> None:
+    """
+    Writes Qt's data member 'QPixmap QSGSoftwareNinePatchNode::m_pixmap'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPixmap
+    if not isinstance(value, QPixmap):
+      raise TypeException('m_pixmap', value, QPixmap)
+    #  writes the data member QPixmap QSGSoftwareNinePatchNode::m_pixmap
+    self.uglySide.call(
+        'ritual_set_24QSGSoftwareNinePatchNode8m_pixmap',
+        self._valueOf(value),
+    )
+
+  @m_bounds.SET
+  def _setM_bounds(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QSGSoftwareNinePatchNode::m_bounds'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_bounds', value, QRectF)
+    #  writes the data member QRectF QSGSoftwareNinePatchNode::m_bounds
+    self.uglySide.call(
+        'ritual_set_24QSGSoftwareNinePatchNode8m_bounds',
+        self._valueOf(value),
+    )
+
+  @m_pixelRatio.SET
+  def _setM_pixelRatio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSGSoftwareNinePatchNode::m_pixelRatio'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_pixelRatio', value, int, float)
+    #  writes the data member qreal QSGSoftwareNinePatchNode::m_pixelRatio
+    self.uglySide.call(
+        'ritual_set_24QSGSoftwareNinePatchNode12m_pixelRatio', value,
+    )
+
+  @m_margins.SET
+  def _setM_margins(self, value: QMargins) -> None:
+    """
+    Writes Qt's data member 'QMargins QSGSoftwareNinePatchNode::m_margins'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMargins
+    if not isinstance(value, QMargins):
+      raise TypeException('m_margins', value, QMargins)
+    #  writes the data member QMargins QSGSoftwareNinePatchNode::m_margins
+    self.uglySide.call(
+        'ritual_set_24QSGSoftwareNinePatchNode9m_margins',
+        self._valueOf(value, 'QMargins'),
+    )
 
   @overload(QSGTexture)
   @overload(NoneType)

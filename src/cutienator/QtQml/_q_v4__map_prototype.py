@@ -37,7 +37,8 @@ class MapPrototype(QV4.WeakMapPrototype):
   What has no ritual
   ------------------
 
-  11 of the 11 functions Qt declares: 11 leans on 'QV4.
+  12 of the 12 functions Qt declares: 11 leans on 'QV4; 1 the compiler
+  refuses its ritual as it would be written here.
 
   What to expect
   --------------
@@ -51,9 +52,9 @@ class MapPrototype(QV4.WeakMapPrototype):
     is as in C++.
   - Python never removes the C++ QV4::MapPrototype.
   - Each name of Qt's QV4::MapPrototype that has no cute function yet,
-    'method_clear', 'method_entries', 'method_forEach', 'method_get_size',
-    'method_keys', 'method_values', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'method_clear', 'method_entries', 'method_forEach',
+    'method_get_size', 'method_keys', 'method_values', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -95,6 +96,19 @@ class MapPrototype(QV4.WeakMapPrototype):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::MapPrototype::MapPrototype()': the compiler refuses its ritual
+    as it would be written here: call to implicitly-deleted default
+    constructor of 'QV4::MapPrototype'.
+    """
+    raise NotImplementedError(
+        "'QV4.MapPrototype.__init__' has no cute function yet. Qt's "
+        "'QV4::MapPrototype::MapPrototype()': the compiler refuses its "
+        "ritual as it would be written here: call to implicitly-deleted "
+        "default constructor of 'QV4::MapPrototype'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

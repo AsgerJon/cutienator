@@ -227,3 +227,130 @@ void ritual_ZN22QTreeWidgetItemPrivateD1Ev(QTreeWidgetItemPrivate *self) {
 
 #endif  // QT_CONFIG(treewidget)
 #endif  // QT_CONFIG(treewidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(treewidget)
+#if QT_CONFIG(treewidget)
+#include <QtCore/qvariant.h>
+#include <QtCore/qlist.h>
+
+//  QTreeWidgetItemPrivate::QTreeWidgetItemPrivate(const
+//      QTreeWidgetItemPrivate &other)
+extern "C" Q_DECL_EXPORT
+QTreeWidgetItemPrivate *ritual_ZN22QTreeWidgetItemPrivateC1ERKS_(
+    const QTreeWidgetItemPrivate *other) {
+  return new QTreeWidgetItemPrivate(*other);
+}
+
+//  reads the data member QTreeWidgetItem * QTreeWidgetItemPrivate::q
+extern "C" Q_DECL_EXPORT
+QTreeWidgetItem *ritual_get_22QTreeWidgetItemPrivate1q(
+    QTreeWidgetItemPrivate *self) {
+  return self->q;
+}
+
+//  writes the data member QTreeWidgetItem * QTreeWidgetItemPrivate::q
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QTreeWidgetItemPrivate1q(
+    QTreeWidgetItemPrivate *self,
+    QTreeWidgetItem *value) {
+  self->q = value;
+}
+
+//  reads the data member QVariantList QTreeWidgetItemPrivate::display
+extern "C" Q_DECL_EXPORT
+QList<QVariant> *ritual_get_22QTreeWidgetItemPrivate7display(
+    QTreeWidgetItemPrivate *self) {
+  return &self->display;
+}
+
+//  writes the data member QVariantList QTreeWidgetItemPrivate::display
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QTreeWidgetItemPrivate7display(
+    QTreeWidgetItemPrivate *self,
+    const QList<QVariant> *value) {
+  self->display = *value;
+}
+
+//  reads the data member uint QTreeWidgetItemPrivate::disabled
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QTreeWidgetItemPrivate8disabled(
+    QTreeWidgetItemPrivate *self) {
+  return self->disabled;
+}
+
+//  writes the data member uint QTreeWidgetItemPrivate::disabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QTreeWidgetItemPrivate8disabled(
+    QTreeWidgetItemPrivate *self,
+    uint value) {
+  self->disabled = value;
+}
+
+//  reads the data member uint QTreeWidgetItemPrivate::selected
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QTreeWidgetItemPrivate8selected(
+    QTreeWidgetItemPrivate *self) {
+  return self->selected;
+}
+
+//  writes the data member uint QTreeWidgetItemPrivate::selected
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QTreeWidgetItemPrivate8selected(
+    QTreeWidgetItemPrivate *self,
+    uint value) {
+  self->selected = value;
+}
+
+//  reads the data member uint QTreeWidgetItemPrivate::hidden
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QTreeWidgetItemPrivate6hidden(
+    QTreeWidgetItemPrivate *self) {
+  return self->hidden;
+}
+
+//  writes the data member uint QTreeWidgetItemPrivate::hidden
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QTreeWidgetItemPrivate6hidden(
+    QTreeWidgetItemPrivate *self,
+    uint value) {
+  self->hidden = value;
+}
+
+//  reads the data member int QTreeWidgetItemPrivate::rowGuess
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QTreeWidgetItemPrivate8rowGuess(
+    QTreeWidgetItemPrivate *self) {
+  return self->rowGuess;
+}
+
+//  writes the data member int QTreeWidgetItemPrivate::rowGuess
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QTreeWidgetItemPrivate8rowGuess(
+    QTreeWidgetItemPrivate *self,
+    int value) {
+  self->rowGuess = value;
+}
+
+//  reads the data member QTreeWidgetItem::ChildIndicatorPolicy
+//      QTreeWidgetItemPrivate::policy
+extern "C" Q_DECL_EXPORT
+QTreeWidgetItem::ChildIndicatorPolicy ritual_get_22QTreeWidgetItemPrivate6policy(
+    QTreeWidgetItemPrivate *self) {
+  return self->policy;
+}
+
+//  writes the data member QTreeWidgetItem::ChildIndicatorPolicy
+//      QTreeWidgetItemPrivate::policy
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QTreeWidgetItemPrivate6policy(
+    QTreeWidgetItemPrivate *self,
+    QTreeWidgetItem::ChildIndicatorPolicy value) {
+  self->policy = value;
+}
+
+#endif  // QT_CONFIG(treewidget)
+#endif  // QT_CONFIG(treewidget)

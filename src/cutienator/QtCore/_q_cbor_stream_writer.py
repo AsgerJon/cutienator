@@ -371,10 +371,8 @@ class QCborStreamWriter(CuteMixin, metaclass=MetaCute):
     #  void QCborStreamWriter::append(bool b)
     self.uglySide.call('ritual_ZN17QCborStreamWriter6appendEb', b)
 
-  @overload(NoneType)
-  @overload(str, int)
-  @overload(NoneType, int)
-  def append(self, str: Optional[str], size: int = -1) -> None:
+  @overload(bytes)
+  def append(self, str: bytes) -> None:
     """
     Calls Qt's 'void QCborStreamWriter::append(const char *str, qsizetype
     size)'.
@@ -384,20 +382,17 @@ class QCborStreamWriter(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    str : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    size : int
-      Passed on as it is. May be left out, as in Qt: it is then -1.
+    str : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  void QCborStreamWriter::append(const char *str, qsizetype size)
     self.uglySide.call(
-        'ritual_ZN17QCborStreamWriter6appendEPKcx', self._bytesOf(str), size,
+        'ritual_ZN17QCborStreamWriter6appendEPKcx', str, len(str),
     )
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def appendByteString(self, data: Optional[str], len: int) -> None:
+  @overload(bytes)
+  def appendByteString(self, data: bytes) -> None:
     """
     Calls Qt's 'void QCborStreamWriter::appendByteString(const char *data,
     qsizetype len)'.
@@ -408,22 +403,19 @@ class QCborStreamWriter(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  void QCborStreamWriter::appendByteString(const char *data, qsizetype
     #      len)
     self.uglySide.call(
         'ritual_ZN17QCborStreamWriter16appendByteStringEPKcx',
-        self._bytesOf(data), len,
+        data, len(data),
     )
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def appendTextString(self, utf8: Optional[str], len: int) -> None:
+  @overload(bytes)
+  def appendTextString(self, utf8: bytes) -> None:
     """
     Calls Qt's 'void QCborStreamWriter::appendTextString(const char *utf8,
     qsizetype len)'.
@@ -434,17 +426,15 @@ class QCborStreamWriter(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    utf8 : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    utf8 : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  void QCborStreamWriter::appendTextString(const char *utf8, qsizetype
     #      len)
     self.uglySide.call(
         'ritual_ZN17QCborStreamWriter16appendTextStringEPKcx',
-        self._bytesOf(utf8), len,
+        utf8, len(utf8),
     )
 
   def appendNull(self) -> None:

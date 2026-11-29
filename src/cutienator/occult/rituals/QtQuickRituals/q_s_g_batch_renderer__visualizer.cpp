@@ -182,3 +182,40 @@ bool ritual_take_QSGBatchRenderer_Visualizer(
     void *call) {
   return static_cast<CuteQSGBatchRenderer_Visualizer *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Renderer * QSGBatchRenderer::Visualizer::m_renderer
+extern "C" Q_DECL_EXPORT
+QSGBatchRenderer::Renderer *ritual_get_16QSGBatchRenderer10Visualizer10m_renderer(
+    QSGBatchRenderer::Visualizer *self) {
+  return self->m_renderer;
+}
+
+//  writes the data member Renderer *
+//      QSGBatchRenderer::Visualizer::m_renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer10Visualizer10m_renderer(
+    QSGBatchRenderer::Visualizer *self,
+    QSGBatchRenderer::Renderer *value) {
+  self->m_renderer = value;
+}
+
+//  reads the data member VisualizeMode
+//      QSGBatchRenderer::Visualizer::m_visualizeMode
+extern "C" Q_DECL_EXPORT
+QSGBatchRenderer::Visualizer::VisualizeMode ritual_get_16QSGBatchRenderer10Visualizer15m_visualizeMode(
+    QSGBatchRenderer::Visualizer *self) {
+  return self->m_visualizeMode;
+}
+
+//  writes the data member VisualizeMode
+//      QSGBatchRenderer::Visualizer::m_visualizeMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer10Visualizer15m_visualizeMode(
+    QSGBatchRenderer::Visualizer *self,
+    QSGBatchRenderer::Visualizer::VisualizeMode value) {
+  self->m_visualizeMode = value;
+}

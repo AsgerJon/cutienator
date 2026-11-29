@@ -43,3 +43,47 @@ void ritual_ZN28QWebEngineHistoryItemPrivateD1Ev(
     QWebEngineHistoryItemPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWebEngineHistoryItemPrivate::QWebEngineHistoryItemPrivate(const
+//      QWebEngineHistoryItemPrivate &other)
+extern "C" Q_DECL_EXPORT
+QWebEngineHistoryItemPrivate *ritual_ZN28QWebEngineHistoryItemPrivateC1ERKS_(
+    const QWebEngineHistoryItemPrivate *other) {
+  return new QWebEngineHistoryItemPrivate(*other);
+}
+
+//  reads the data member QtWebEngineCore::WebContentsAdapterClient *
+//      QWebEngineHistoryItemPrivate::client
+extern "C" Q_DECL_EXPORT
+QtWebEngineCore::WebContentsAdapterClient *ritual_get_28QWebEngineHistoryItemPrivate6client(
+    QWebEngineHistoryItemPrivate *self) {
+  return self->client;
+}
+
+//  writes the data member QtWebEngineCore::WebContentsAdapterClient *
+//      QWebEngineHistoryItemPrivate::client
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QWebEngineHistoryItemPrivate6client(
+    QWebEngineHistoryItemPrivate *self,
+    QtWebEngineCore::WebContentsAdapterClient *value) {
+  self->client = value;
+}
+
+//  reads the data member int QWebEngineHistoryItemPrivate::index
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QWebEngineHistoryItemPrivate5index(
+    QWebEngineHistoryItemPrivate *self) {
+  return self->index;
+}
+
+//  writes the data member int QWebEngineHistoryItemPrivate::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QWebEngineHistoryItemPrivate5index(
+    QWebEngineHistoryItemPrivate *self,
+    int value) {
+  self->index = value;
+}

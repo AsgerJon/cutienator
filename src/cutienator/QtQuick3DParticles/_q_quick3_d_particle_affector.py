@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtQuick3D import QQuick3DNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -57,7 +60,10 @@ class QQuick3DParticleAffector(QQuick3DNode):
   'replaceParticle', 'removeLastParticle', 'setSystem', 'setEnabled',
   'update', 'systemChanged', 'enabledChanged', 'componentComplete',
   'prepareToAffect', 'affectParticle'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QQuick3DParticleAffector that
+  Python can read are attributes, 4 in all: 'm_particles',
+  'm_systemSharedParent', 'm_system', 'm_enabled'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -214,12 +220,74 @@ class QQuick3DParticleAffector(QQuick3DNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DParticleAffector, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_particles = Field()
+  m_systemSharedParent = Field()
+  m_system = Field()
+  m_enabled = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_particles.GET
+  def _getM_particles(self) -> QList[QQuick3DParticle]:
+    """
+    Reads Qt's data member 'QList<QQuick3DParticle *>
+    QQuick3DParticleAffector::m_particles' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuick3DParticleAffector. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuick3DParticle *>
+    #      QQuick3DParticleAffector::m_particles
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DParticleAffector11m_particles',
+    )
+    from . import QQuick3DParticle
+    return QList[QQuick3DParticle]._cuteInside(address, self)
+
+  @m_systemSharedParent.GET
+  def _getM_systemSharedParent(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QQuick3DNode *
+    QQuick3DParticleAffector::m_systemSharedParent'.
+    """
+    #  reads the data member QQuick3DNode *
+    #      QQuick3DParticleAffector::m_systemSharedParent
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DParticleAffector20m_systemSharedParent',
+    )
+    return QQuick3DNode._cuteAt(address)
+
+  @m_system.GET
+  def _getM_system(self) -> Optional[QQuick3DParticleSystem]:
+    """
+    Reads Qt's data member 'QQuick3DParticleSystem *
+    QQuick3DParticleAffector::m_system'.
+    """
+    #  reads the data member QQuick3DParticleSystem *
+    #      QQuick3DParticleAffector::m_system
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DParticleAffector8m_system',
+    )
+    from . import QQuick3DParticleSystem
+    return QQuick3DParticleSystem._cuteAt(address)
+
+  @m_enabled.GET
+  def _getM_enabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DParticleAffector::m_enabled'.
+    """
+    #  reads the data member bool QQuick3DParticleAffector::m_enabled
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DParticleAffector9m_enabled',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -322,6 +390,73 @@ class QQuick3DParticleAffector(QQuick3DNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_particles.SET
+  def _setM_particles(self, value: QList[QQuick3DParticle]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuick3DParticle *>
+    QQuick3DParticleAffector::m_particles'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DParticle
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DParticle](value)
+    if not isinstance(value, QList[QQuick3DParticle]):
+      raise TypeException('m_particles', value, QList[QQuick3DParticle])
+    #  writes the data member QList<QQuick3DParticle *>
+    #      QQuick3DParticleAffector::m_particles
+    self.uglySide.call(
+        'ritual_set_24QQuick3DParticleAffector11m_particles',
+        self._valueOf(value),
+    )
+
+  @m_systemSharedParent.SET
+  def _setM_systemSharedParent(self, value: QQuick3DNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DNode *
+    QQuick3DParticleAffector::m_systemSharedParent'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuick3DNode, NoneType)):
+      raise TypeException(
+          'm_systemSharedParent', value, QQuick3DNode, NoneType)
+    #  writes the data member QQuick3DNode *
+    #      QQuick3DParticleAffector::m_systemSharedParent
+    self.uglySide.call(
+        'ritual_set_24QQuick3DParticleAffector20m_systemSharedParent',
+        self._addressOf(value),
+    )
+
+  @m_system.SET
+  def _setM_system(self, value: QQuick3DParticleSystem) -> None:
+    """
+    Writes Qt's data member 'QQuick3DParticleSystem *
+    QQuick3DParticleAffector::m_system'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuick3DParticleSystem
+    if not isinstance(value, (QQuick3DParticleSystem, NoneType)):
+      raise TypeException(
+          'm_system', value, QQuick3DParticleSystem, NoneType)
+    #  writes the data member QQuick3DParticleSystem *
+    #      QQuick3DParticleAffector::m_system
+    self.uglySide.call(
+        'ritual_set_24QQuick3DParticleAffector8m_system',
+        self._addressOf(value),
+    )
+
+  @m_enabled.SET
+  def _setM_enabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DParticleAffector::m_enabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enabled', value, bool)
+    #  writes the data member bool QQuick3DParticleAffector::m_enabled
+    self.uglySide.call(
+        'ritual_set_24QQuick3DParticleAffector9m_enabled', value,
+    )
 
   @overload(QQuick3DParticleSystem)
   @overload(NoneType)
@@ -615,3 +750,17 @@ class QQuick3DParticleAffector(QQuick3DNode):
         "Qt's 'QQmlListProperty<QQuick3DParticle> "
         "QQuick3DParticleAffector::particles()': gives a type Python has no "
         "way to take yet.")
+
+
+#  Qt's 'QList<QQuick3DParticleAffector *>': the list of
+#  QQuick3DParticleAffector, which 'QList[QQuick3DParticleAffector]' gives.
+#  It is made here, so that there is one as soon as there can be a
+#  QQuick3DParticleAffector.
+QList.createKind(
+    QQuick3DParticleAffector, 'address',
+    make='ritual_list_make_QQuick3DParticleAffector_ptr',
+    add='ritual_list_add_QQuick3DParticleAffector_ptr',
+    size='ritual_list_size_QQuick3DParticleAffector_ptr',
+    at='ritual_list_at_QQuick3DParticleAffector_ptr',
+    drop='ritual_list_drop_QQuick3DParticleAffector_ptr',
+)

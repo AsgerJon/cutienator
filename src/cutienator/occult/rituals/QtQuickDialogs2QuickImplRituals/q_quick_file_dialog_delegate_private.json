@@ -38,6 +38,37 @@
     ],
     "ritual_own_ZNK31QQuickFileDialogDelegatePrivate14acceptKeyClickEN2Qt3KeyE": [
       "bool", "address", "int"
+    ],
+    "ritual_ZN31QQuickFileDialogDelegatePrivateC1Ev": ["address"],
+    "ritual_get_31QQuickFileDialogDelegatePrivate6dialog": [
+      "address", "address"
+    ],
+    "ritual_set_31QQuickFileDialogDelegatePrivate6dialog": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QQuickFileDialogDelegatePrivate10fileDialog": [
+      "address", "address"
+    ],
+    "ritual_set_31QQuickFileDialogDelegatePrivate10fileDialog": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QQuickFileDialogDelegatePrivate12folderDialog": [
+      "address", "address"
+    ],
+    "ritual_set_31QQuickFileDialogDelegatePrivate12folderDialog": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QQuickFileDialogDelegatePrivate10tapHandler": [
+      "address", "address"
+    ],
+    "ritual_set_31QQuickFileDialogDelegatePrivate10tapHandler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QQuickFileDialogDelegatePrivate4file": [
+      "address", "address"
+    ],
+    "ritual_set_31QQuickFileDialogDelegatePrivate4file": [
+      "nothing", "address", "address"
     ]
   }
 }

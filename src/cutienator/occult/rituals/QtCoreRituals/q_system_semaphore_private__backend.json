@@ -6,6 +6,24 @@
   ],
   "sigils": {
     "ritual_ZN23QSystemSemaphorePrivate7BackendC1Ev": ["address"],
-    "ritual_ZN23QSystemSemaphorePrivate7BackendD1Ev": ["nothing", "address"]
+    "ritual_ZN23QSystemSemaphorePrivate7BackendD1Ev": ["nothing", "address"],
+    "ritual_get_23QSystemSemaphorePrivate7Backend5posix": [
+      "address", "address"
+    ],
+    "ritual_set_23QSystemSemaphorePrivate7Backend5posix": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSystemSemaphorePrivate7Backend4sysv": [
+      "address", "address"
+    ],
+    "ritual_set_23QSystemSemaphorePrivate7Backend4sysv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSystemSemaphorePrivate7Backend5win32": [
+      "address", "address"
+    ],
+    "ritual_set_23QSystemSemaphorePrivate7Backend5win32": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -25,3 +25,56 @@ void ritual_ZN14QDBusSlotCache3KeyD1Ev(QDBusSlotCache::Key *self) {
 }
 
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_DBUS)
+#include <QtCore/qstring.h>
+
+//  QDBusSlotCache::Key::Key()
+extern "C" Q_DECL_EXPORT
+QDBusSlotCache::Key *ritual_ZN14QDBusSlotCache3KeyC1Ev() {
+  return new QDBusSlotCache::Key();
+}
+
+//  QDBusSlotCache::Key::Key(const QDBusSlotCache::Key &other)
+extern "C" Q_DECL_EXPORT
+QDBusSlotCache::Key *ritual_ZN14QDBusSlotCache3KeyC1ERKS0_(
+    const QDBusSlotCache::Key *other) {
+  return new QDBusSlotCache::Key(*other);
+}
+
+//  reads the data member QString QDBusSlotCache::Key::memberWithSignature
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QDBusSlotCache3Key19memberWithSignature(
+    QDBusSlotCache::Key *self) {
+  return new QString(self->memberWithSignature);
+}
+
+//  writes the data member QString QDBusSlotCache::Key::memberWithSignature
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QDBusSlotCache3Key19memberWithSignature(
+    QDBusSlotCache::Key *self,
+    const QString *value) {
+  self->memberWithSignature = *value;
+}
+
+//  reads the data member QDBusConnection::RegisterOptions
+//      QDBusSlotCache::Key::flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QDBusSlotCache3Key5flags(QDBusSlotCache::Key *self) {
+  return static_cast<int>(self->flags.toInt());
+}
+
+//  writes the data member QDBusConnection::RegisterOptions
+//      QDBusSlotCache::Key::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QDBusSlotCache3Key5flags(
+    QDBusSlotCache::Key *self,
+    int value) {
+  self->flags = QFlags<QDBusConnection::RegisterOption>::fromInt(value);
+}
+
+#endif  // !defined(QT_NO_DBUS)

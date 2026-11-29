@@ -60,6 +60,66 @@
     ],
     "ritual_own_ZN10Qt3DRender5Quick14Scene2DManager5eventEP6QEvent": [
       "bool", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender5Quick14Scene2DManager10m_rootItem": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender5Quick14Scene2DManager10m_rootItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender5Quick14Scene2DManager6m_item": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender5Quick14Scene2DManager6m_item": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender5Quick14Scene2DManager6m_priv": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender5Quick14Scene2DManager6m_priv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender5Quick14Scene2DManager4m_id": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender5Quick14Scene2DManager4m_id": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender5Quick14Scene2DManager14m_renderPolicy": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender5Quick14Scene2DManager14m_renderPolicy": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender5Quick14Scene2DManager11m_requested": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender5Quick14Scene2DManager11m_requested": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender5Quick14Scene2DManager13m_initialized": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender5Quick14Scene2DManager13m_initialized": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender5Quick14Scene2DManager21m_renderSyncRequested": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender5Quick14Scene2DManager21m_renderSyncRequested": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender5Quick14Scene2DManager20m_backendInitialized": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender5Quick14Scene2DManager20m_backendInitialized": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender5Quick14Scene2DManager14m_mouseEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender5Quick14Scene2DManager14m_mouseEnabled": [
+      "nothing", "address", "bool"
     ]
   }
 }

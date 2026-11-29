@@ -16,7 +16,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..QtCore import QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QObject, QVariant
   from . import QGeoAreaMonitorSource, QGeoPositionInfoSource
@@ -52,6 +52,13 @@ class QGeoPositionInfoSourceFactory(CuteMixin, metaclass=MetaCute):
   - Qt's 'QGeoPositionInfoSourceFactory::~QGeoPositionInfoSourceFactory()':
     the destructor: Python never removes a C++ QGeoPositionInfoSourceFactory.
 
+  What has no ritual
+  ------------------
+
+  1 of the 5 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -63,6 +70,9 @@ class QGeoPositionInfoSourceFactory(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGeoPositionInfoSourceFactory.
+  - Each name of Qt's QGeoPositionInfoSourceFactory that has no cute function
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -127,6 +137,20 @@ class QGeoPositionInfoSourceFactory(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QGeoPositionInfoSourceFactory::QGeoPositionInfoSourceFactory()':
+    the class is abstract, so C++ cannot make one, and the C++ class of ours
+    does not fill in every function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QGeoPositionInfoSourceFactory.__init__' has no cute function yet. "
+        "Qt's "
+        "'QGeoPositionInfoSourceFactory::QGeoPositionInfoSourceFactory()': "
+        "the class is abstract, so C++ cannot make one, and the C++ class "
+        "of ours does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

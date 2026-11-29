@@ -10,6 +10,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -34,9 +35,8 @@ class QContainerImplHelper(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtPrivate::QContainerImplHelper that has a ritual
-  and that Python can call so far, 1 name in all: 'mid'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  and that Python can call so far, 1 name in all: 'mid'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -150,9 +150,61 @@ class QContainerImplHelper(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QContainerImplHelper:
+    """
+    Gives a new QtPrivate::QContainerImplHelper made by Qt's copy
+    constructor: a C++ QtPrivate::QContainerImplHelper of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QContainerImplHelper(self)
+
+  def __deepcopy__(self, memo: dict) -> QContainerImplHelper:
+    """As '__copy__': C++ copies a QtPrivate::QContainerImplHelper whole."""
+    return QContainerImplHelper(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::QContainerImplHelper::QContainerImplHelper()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qcontainerimplhelper.html
+    """
+    #  QtPrivate::QContainerImplHelper::QContainerImplHelper()
+    self._noteCreation(QContainerImplHelper, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate20QContainerImplHelperC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QContainerImplHelper) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::QContainerImplHelper::QContainerImplHelper(const
+    QtPrivate::QContainerImplHelper &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qcontainerimplhelper.html
+
+    Parameters
+    ----------
+
+    other : QContainerImplHelper
+      Passed on as a value: Qt reads the C++ QtPrivate::QContainerImplHelper,
+      which stays Python's own.
+    """
+    #  QtPrivate::QContainerImplHelper::QContainerImplHelper(const
+    #      QtPrivate::QContainerImplHelper &other)
+    self._noteCreation(QContainerImplHelper, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate20QContainerImplHelperC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -60,3 +60,121 @@ qreal *ritual_ZN14QGridLayoutBox7q_sizesEi(
     int which) {
   return &(self->q_sizes(which));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QGridLayoutBox::QGridLayoutBox(const QGridLayoutBox &other)
+extern "C" Q_DECL_EXPORT
+QGridLayoutBox *ritual_ZN14QGridLayoutBoxC1ERKS_(
+    const QGridLayoutBox *other) {
+  return new QGridLayoutBox(*other);
+}
+
+//  reads the data member qreal QGridLayoutBox::q_minimumSize
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14QGridLayoutBox13q_minimumSize(QGridLayoutBox *self) {
+  return self->q_minimumSize;
+}
+
+//  writes the data member qreal QGridLayoutBox::q_minimumSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QGridLayoutBox13q_minimumSize(
+    QGridLayoutBox *self,
+    qreal value) {
+  self->q_minimumSize = value;
+}
+
+//  reads the data member qreal QGridLayoutBox::q_preferredSize
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14QGridLayoutBox15q_preferredSize(QGridLayoutBox *self) {
+  return self->q_preferredSize;
+}
+
+//  writes the data member qreal QGridLayoutBox::q_preferredSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QGridLayoutBox15q_preferredSize(
+    QGridLayoutBox *self,
+    qreal value) {
+  self->q_preferredSize = value;
+}
+
+//  reads the data member qreal QGridLayoutBox::q_maximumSize
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14QGridLayoutBox13q_maximumSize(QGridLayoutBox *self) {
+  return self->q_maximumSize;
+}
+
+//  writes the data member qreal QGridLayoutBox::q_maximumSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QGridLayoutBox13q_maximumSize(
+    QGridLayoutBox *self,
+    qreal value) {
+  self->q_maximumSize = value;
+}
+
+//  reads the data member qreal QGridLayoutBox::q_minimumDescent
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14QGridLayoutBox16q_minimumDescent(QGridLayoutBox *self) {
+  return self->q_minimumDescent;
+}
+
+//  writes the data member qreal QGridLayoutBox::q_minimumDescent
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QGridLayoutBox16q_minimumDescent(
+    QGridLayoutBox *self,
+    qreal value) {
+  self->q_minimumDescent = value;
+}
+
+//  reads the data member qreal QGridLayoutBox::q_minimumAscent
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14QGridLayoutBox15q_minimumAscent(QGridLayoutBox *self) {
+  return self->q_minimumAscent;
+}
+
+//  writes the data member qreal QGridLayoutBox::q_minimumAscent
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QGridLayoutBox15q_minimumAscent(
+    QGridLayoutBox *self,
+    qreal value) {
+  self->q_minimumAscent = value;
+}
+
+//  QList<QGridLayoutBox>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QGridLayoutBox> *ritual_list_make_QGridLayoutBox() {
+  return new QList<QGridLayoutBox>();
+}
+
+//  void QList<QGridLayoutBox>::append(const QGridLayoutBox &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QGridLayoutBox(
+    QList<QGridLayoutBox> *self,
+    const QGridLayoutBox *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QGridLayoutBox>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QGridLayoutBox(
+    const QList<QGridLayoutBox> *self) {
+  return self->size();
+}
+
+//  const QGridLayoutBox &QList<QGridLayoutBox>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QGridLayoutBox *ritual_list_at_QGridLayoutBox(
+    const QList<QGridLayoutBox> *self,
+    long long index) {
+  return new QGridLayoutBox(self->at(index));
+}
+
+//  QList<QGridLayoutBox>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QGridLayoutBox(QList<QGridLayoutBox> *self) {
+  delete self;
+}

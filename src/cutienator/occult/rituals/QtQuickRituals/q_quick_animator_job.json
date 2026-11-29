@@ -54,6 +54,38 @@
     "ritual_own_ZN17QQuickAnimatorJob6commitEv": ["nothing", "address"],
     "ritual_own_ZNK17QQuickAnimatorJob14debugAnimationE6QDebug": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickAnimatorJob12m_controller": ["address", "address"],
+    "ritual_set_17QQuickAnimatorJob12m_controller": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickAnimatorJob6m_from": ["double", "address"],
+    "ritual_set_17QQuickAnimatorJob6m_from": ["nothing", "address", "double"],
+    "ritual_get_17QQuickAnimatorJob4m_to": ["double", "address"],
+    "ritual_set_17QQuickAnimatorJob4m_to": ["nothing", "address", "double"],
+    "ritual_get_17QQuickAnimatorJob7m_value": ["double", "address"],
+    "ritual_set_17QQuickAnimatorJob7m_value": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_17QQuickAnimatorJob8m_easing": ["address", "address"],
+    "ritual_set_17QQuickAnimatorJob8m_easing": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickAnimatorJob10m_duration": ["int", "address"],
+    "ritual_set_17QQuickAnimatorJob10m_duration": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQuickAnimatorJob13m_isTransform": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17QQuickAnimatorJob13m_isTransform": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17QQuickAnimatorJob11m_isUniform": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17QQuickAnimatorJob11m_isUniform": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

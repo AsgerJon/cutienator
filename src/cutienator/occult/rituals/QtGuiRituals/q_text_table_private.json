@@ -20,6 +20,24 @@
     "ritual_take_QTextTablePrivate": ["bool", "address", "chars", "address"],
     "ritual_own_ZN17QTextTablePrivate15fragmentRemovedE5QCharj": [
       "nothing", "address", "address", "unsigned int"
+    ],
+    "ritual_get_17QTextTablePrivate5cells": ["address", "address"],
+    "ritual_set_17QTextTablePrivate5cells": ["nothing", "address", "address"],
+    "ritual_get_17QTextTablePrivate11cellIndices": ["address", "address"],
+    "ritual_set_17QTextTablePrivate11cellIndices": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QTextTablePrivate5nRows": ["int", "address"],
+    "ritual_set_17QTextTablePrivate5nRows": ["nothing", "address", "int"],
+    "ritual_get_17QTextTablePrivate5nCols": ["int", "address"],
+    "ritual_set_17QTextTablePrivate5nCols": ["nothing", "address", "int"],
+    "ritual_get_17QTextTablePrivate5dirty": ["bool", "address"],
+    "ritual_set_17QTextTablePrivate5dirty": ["nothing", "address", "bool"],
+    "ritual_get_17QTextTablePrivate20blockFragmentUpdates": [
+      "bool", "address"
+    ],
+    "ritual_set_17QTextTablePrivate20blockFragmentUpdates": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -74,3 +74,41 @@ QMetaType *ritual_ZNK3QV44Heap18QMetaObjectWrapper8metaTypeEv(
     const QV4::Heap::QMetaObjectWrapper *self) {
   return new QMetaType(self->metaType());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const QMetaObject *
+//      QV4::Heap::QMetaObjectWrapper::m_metaObject
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_get_3QV44Heap18QMetaObjectWrapper12m_metaObject(
+    QV4::Heap::QMetaObjectWrapper *self) {
+  return self->m_metaObject;
+}
+
+//  writes the data member const QMetaObject *
+//      QV4::Heap::QMetaObjectWrapper::m_metaObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap18QMetaObjectWrapper12m_metaObject(
+    QV4::Heap::QMetaObjectWrapper *self,
+    const QMetaObject *value) {
+  self->m_metaObject = value;
+}
+
+//  reads the data member const QQmlPropertyData *
+//      QV4::Heap::QMetaObjectWrapper::m_constructors
+extern "C" Q_DECL_EXPORT
+const QQmlPropertyData *ritual_get_3QV44Heap18QMetaObjectWrapper14m_constructors(
+    QV4::Heap::QMetaObjectWrapper *self) {
+  return self->m_constructors;
+}
+
+//  writes the data member const QQmlPropertyData *
+//      QV4::Heap::QMetaObjectWrapper::m_constructors
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap18QMetaObjectWrapper14m_constructors(
+    QV4::Heap::QMetaObjectWrapper *self,
+    const QQmlPropertyData *value) {
+  self->m_constructors = value;
+}

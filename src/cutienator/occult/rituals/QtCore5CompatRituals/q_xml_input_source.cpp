@@ -284,3 +284,29 @@ QString *ritual_own_ZN15QXmlInputSource11fromRawDataERK10QByteArrayb(
           *data,
           beginning));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QXmlInputSource::QXmlInputSource(const QXmlInputSource &other)
+extern "C" Q_DECL_EXPORT
+QXmlInputSource *ritual_ZN15QXmlInputSourceC1ERKS_(
+    const QXmlInputSource *other) {
+  return new CuteQXmlInputSource(*other);
+}
+
+//  reads the data member QXmlInputSourcePrivate * QXmlInputSource::d
+extern "C" Q_DECL_EXPORT
+QXmlInputSourcePrivate *ritual_get_15QXmlInputSource1d(
+    QXmlInputSource *self) {
+  return self->d;
+}
+
+//  writes the data member QXmlInputSourcePrivate * QXmlInputSource::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QXmlInputSource1d(
+    QXmlInputSource *self,
+    QXmlInputSourcePrivate *value) {
+  self->d = value;
+}

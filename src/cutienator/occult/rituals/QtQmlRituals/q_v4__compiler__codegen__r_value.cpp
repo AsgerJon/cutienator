@@ -197,3 +197,36 @@ void ritual_ZN3QV48Compiler7Codegen6RValueD1Ev(
     QV4::Compiler::Codegen::RValue *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Compiler::Codegen::RValue::RValue()
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::Codegen::RValue *ritual_ZN3QV48Compiler7Codegen6RValueC1Ev() {
+  return new QV4::Compiler::Codegen::RValue();
+}
+
+//  QV4::Compiler::Codegen::RValue::RValue(const
+//      QV4::Compiler::Codegen::RValue &other)
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::Codegen::RValue *ritual_ZN3QV48Compiler7Codegen6RValueC1ERKS2_(
+    const QV4::Compiler::Codegen::RValue *other) {
+  return new QV4::Compiler::Codegen::RValue(*other);
+}
+
+//  reads the data member Codegen * QV4::Compiler::Codegen::RValue::codegen
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::Codegen *ritual_get_3QV48Compiler7Codegen6RValue7codegen(
+    QV4::Compiler::Codegen::RValue *self) {
+  return self->codegen;
+}
+
+//  writes the data member Codegen * QV4::Compiler::Codegen::RValue::codegen
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen6RValue7codegen(
+    QV4::Compiler::Codegen::RValue *self,
+    QV4::Compiler::Codegen *value) {
+  self->codegen = value;
+}

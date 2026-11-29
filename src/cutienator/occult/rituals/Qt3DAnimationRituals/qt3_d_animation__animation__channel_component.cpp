@@ -141,3 +141,57 @@ void ritual_ZN13Qt3DAnimation9Animation16ChannelComponentD1Ev(
     Qt3DAnimation::Animation::ChannelComponent *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  Qt3DAnimation::Animation::ChannelComponent::ChannelComponent()
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::ChannelComponent *ritual_ZN13Qt3DAnimation9Animation16ChannelComponentC1Ev() {
+  return new Qt3DAnimation::Animation::ChannelComponent();
+}
+
+//  Qt3DAnimation::Animation::ChannelComponent::ChannelComponent(const
+//      Qt3DAnimation::Animation::ChannelComponent &other)
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::ChannelComponent *ritual_ZN13Qt3DAnimation9Animation16ChannelComponentC1ERKS1_(
+    const Qt3DAnimation::Animation::ChannelComponent *other) {
+  return new Qt3DAnimation::Animation::ChannelComponent(*other);
+}
+
+//  reads the data member QString
+//      Qt3DAnimation::Animation::ChannelComponent::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13Qt3DAnimation9Animation16ChannelComponent4name(
+    Qt3DAnimation::Animation::ChannelComponent *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString
+//      Qt3DAnimation::Animation::ChannelComponent::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation16ChannelComponent4name(
+    Qt3DAnimation::Animation::ChannelComponent *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member FCurve
+//      Qt3DAnimation::Animation::ChannelComponent::fcurve
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::FCurve *ritual_get_13Qt3DAnimation9Animation16ChannelComponent6fcurve(
+    Qt3DAnimation::Animation::ChannelComponent *self) {
+  return &self->fcurve;
+}
+
+//  writes the data member FCurve
+//      Qt3DAnimation::Animation::ChannelComponent::fcurve
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation16ChannelComponent6fcurve(
+    Qt3DAnimation::Animation::ChannelComponent *self,
+    const Qt3DAnimation::Animation::FCurve *value) {
+  self->fcurve = *value;
+}

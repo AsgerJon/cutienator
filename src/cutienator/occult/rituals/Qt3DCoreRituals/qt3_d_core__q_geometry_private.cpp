@@ -137,3 +137,89 @@ void ritual_own_ZN8Qt3DCore16QGeometryPrivate6updateEv(
     Qt3DCore::QGeometryPrivate *self) {
   self->Qt3DCore::QGeometryPrivate::update();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qattribute.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QAttribute *>
+//      Qt3DCore::QGeometryPrivate::m_attributes
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QAttribute *> *ritual_get_8Qt3DCore16QGeometryPrivate12m_attributes(
+    Qt3DCore::QGeometryPrivate *self) {
+  return &self->m_attributes;
+}
+
+//  writes the data member QList<QAttribute *>
+//      Qt3DCore::QGeometryPrivate::m_attributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore16QGeometryPrivate12m_attributes(
+    Qt3DCore::QGeometryPrivate *self,
+    const QList<Qt3DCore::QAttribute *> *value) {
+  self->m_attributes = *value;
+}
+
+//  reads the data member QAttribute *
+//      Qt3DCore::QGeometryPrivate::m_boundingVolumePositionAttribute
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAttribute *ritual_get_8Qt3DCore16QGeometryPrivate33m_boundingVolumePositionAttribute(
+    Qt3DCore::QGeometryPrivate *self) {
+  return self->m_boundingVolumePositionAttribute;
+}
+
+//  writes the data member QAttribute *
+//      Qt3DCore::QGeometryPrivate::m_boundingVolumePositionAttribute
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore16QGeometryPrivate33m_boundingVolumePositionAttribute(
+    Qt3DCore::QGeometryPrivate *self,
+    Qt3DCore::QAttribute *value) {
+  self->m_boundingVolumePositionAttribute = value;
+}
+
+//  reads the data member QVector3D Qt3DCore::QGeometryPrivate::m_minExtent
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_8Qt3DCore16QGeometryPrivate11m_minExtent(
+    Qt3DCore::QGeometryPrivate *self) {
+  return &self->m_minExtent;
+}
+
+//  writes the data member QVector3D Qt3DCore::QGeometryPrivate::m_minExtent
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore16QGeometryPrivate11m_minExtent(
+    Qt3DCore::QGeometryPrivate *self,
+    const QVector3D *value) {
+  self->m_minExtent = *value;
+}
+
+//  reads the data member QVector3D Qt3DCore::QGeometryPrivate::m_maxExtent
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_8Qt3DCore16QGeometryPrivate11m_maxExtent(
+    Qt3DCore::QGeometryPrivate *self) {
+  return &self->m_maxExtent;
+}
+
+//  writes the data member QVector3D Qt3DCore::QGeometryPrivate::m_maxExtent
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore16QGeometryPrivate11m_maxExtent(
+    Qt3DCore::QGeometryPrivate *self,
+    const QVector3D *value) {
+  self->m_maxExtent = *value;
+}
+
+//  reads the data member bool Qt3DCore::QGeometryPrivate::m_dirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8Qt3DCore16QGeometryPrivate7m_dirty(
+    Qt3DCore::QGeometryPrivate *self) {
+  return self->m_dirty;
+}
+
+//  writes the data member bool Qt3DCore::QGeometryPrivate::m_dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore16QGeometryPrivate7m_dirty(
+    Qt3DCore::QGeometryPrivate *self,
+    bool value) {
+  self->m_dirty = value;
+}

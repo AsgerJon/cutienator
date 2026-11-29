@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -51,7 +54,9 @@ class QRenderCapturePrivate(Qt3DRender.QFrameGraphNodePrivate):
   Every function of Qt's Qt3DRender::QRenderCapturePrivate that has a ritual
   and that Python can call so far, 5 names in all: 'createReply',
   'takeReply', 'setImage', 'replyDestroyed', 'q_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QRenderCapturePrivate that Python can read are attributes, 2 in
+  all: 'm_waitingReplies', 'm_pendingRequests'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,6 +102,13 @@ class QRenderCapturePrivate(Qt3DRender.QFrameGraphNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QRenderCapturePrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_waitingReplies = Field()
+  m_pendingRequests = Field()
 
   #  Virtual Variables
 
@@ -104,9 +116,85 @@ class QRenderCapturePrivate(Qt3DRender.QFrameGraphNodePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_waitingReplies.GET
+  def _getM_waitingReplies(self) -> QList[Qt3DRender.QRenderCaptureReply]:
+    """
+    Reads Qt's data member 'QList<Qt3DRender::QRenderCaptureReply *>
+    Qt3DRender::QRenderCapturePrivate::m_waitingReplies' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DRender::QRenderCapturePrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QRenderCaptureReply *>
+    #      Qt3DRender::QRenderCapturePrivate::m_waitingReplies
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender21QRenderCapturePrivate16m_waitingReplies',
+    )
+    return QList[Qt3DRender.QRenderCaptureReply]._cuteInside(address, self)
+
+  @m_pendingRequests.GET
+  def _getM_pendingRequests(self) -> QList[Qt3DRender.QRenderCaptureRequest]:
+    """
+    Reads Qt's data member 'QList<Qt3DRender::QRenderCaptureRequest>
+    Qt3DRender::QRenderCapturePrivate::m_pendingRequests' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DRender::QRenderCapturePrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QRenderCaptureRequest>
+    #      Qt3DRender::QRenderCapturePrivate::m_pendingRequests
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender21QRenderCapturePrivate17m_pendingRequests',
+    )
+    return QList[Qt3DRender.QRenderCaptureRequest]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_waitingReplies.SET
+  def _setM_waitingReplies(
+      self,
+      value: QList[Qt3DRender.QRenderCaptureReply],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DRender::QRenderCaptureReply *>
+    Qt3DRender::QRenderCapturePrivate::m_waitingReplies'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DRender.QRenderCaptureReply](value)
+    if not isinstance(value, QList[Qt3DRender.QRenderCaptureReply]):
+      raise TypeException(
+          'm_waitingReplies', value, QList[Qt3DRender.QRenderCaptureReply])
+    #  writes the data member QList<QRenderCaptureReply *>
+    #      Qt3DRender::QRenderCapturePrivate::m_waitingReplies
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender21QRenderCapturePrivate16m_waitingReplies',
+        self._valueOf(value),
+    )
+
+  @m_pendingRequests.SET
+  def _setM_pendingRequests(
+      self,
+      value: QList[Qt3DRender.QRenderCaptureRequest],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DRender::QRenderCaptureRequest>
+    Qt3DRender::QRenderCapturePrivate::m_pendingRequests'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DRender.QRenderCaptureRequest](value)
+    if not isinstance(value, QList[Qt3DRender.QRenderCaptureRequest]):
+      raise TypeException(
+          'm_pendingRequests', value, QList[Qt3DRender.QRenderCaptureRequest])
+    #  writes the data member QList<QRenderCaptureRequest>
+    #      Qt3DRender::QRenderCapturePrivate::m_pendingRequests
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender21QRenderCapturePrivate17m_pendingRequests',
+        self._valueOf(value),
+    )
 
   @overload(WAIT['Qt3DRender.QRenderCaptureReply'], QImage)
   @overload(NoneType, QImage)

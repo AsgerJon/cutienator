@@ -65,6 +65,30 @@
     ],
     "ritual_ZN25QQuickShapeRadialGradient18focalRadiusChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_25QQuickShapeRadialGradient13m_centerPoint": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickShapeRadialGradient13m_centerPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickShapeRadialGradient12m_focalPoint": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickShapeRadialGradient12m_focalPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickShapeRadialGradient14m_centerRadius": [
+      "double", "address"
+    ],
+    "ritual_set_25QQuickShapeRadialGradient14m_centerRadius": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QQuickShapeRadialGradient13m_focalRadius": [
+      "double", "address"
+    ],
+    "ritual_set_25QQuickShapeRadialGradient13m_focalRadius": [
+      "nothing", "address", "double"
     ]
   }
 }

@@ -13,6 +13,10 @@
     ],
     "ritual_ZN33ForeignWebEngineNavigationRequestD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN33ForeignWebEngineNavigationRequestC1Ev": ["address"],
+    "ritual_ZN33ForeignWebEngineNavigationRequestC1ERKS_": [
+      "address", "address"
     ]
   }
 }

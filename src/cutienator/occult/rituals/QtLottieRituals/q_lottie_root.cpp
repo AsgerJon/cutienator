@@ -270,3 +270,72 @@ extern "C" Q_DECL_EXPORT
 QSize *ritual_own_ZNK11QLottieRoot9layerSizeEv(const QLottieRoot *self) {
   return new QSize(self->QLottieRoot::layerSize());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QMap<QString, QLottiePrecomposition *>
+//      QLottieRoot::m_precompositions
+extern "C" Q_DECL_EXPORT
+QMap<QString, QLottiePrecomposition *> *ritual_get_11QLottieRoot17m_precompositions(
+    QLottieRoot *self) {
+  return &self->m_precompositions;
+}
+
+//  writes the data member QMap<QString, QLottiePrecomposition *>
+//      QLottieRoot::m_precompositions
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QLottieRoot17m_precompositions(
+    QLottieRoot *self,
+    const QMap<QString, QLottiePrecomposition *> *value) {
+  self->m_precompositions = *value;
+}
+
+//  reads the data member QSize QLottieRoot::m_size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_11QLottieRoot6m_size(QLottieRoot *self) {
+  return &self->m_size;
+}
+
+//  writes the data member QSize QLottieRoot::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QLottieRoot6m_size(QLottieRoot *self, const QSize *value) {
+  self->m_size = *value;
+}
+
+//  reads the data member int QLottieRoot::m_frameRate
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QLottieRoot11m_frameRate(QLottieRoot *self) {
+  return self->m_frameRate;
+}
+
+//  writes the data member int QLottieRoot::m_frameRate
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QLottieRoot11m_frameRate(QLottieRoot *self, int value) {
+  self->m_frameRate = value;
+}
+
+//  reads the data member int QLottieRoot::m_startFrame
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QLottieRoot12m_startFrame(QLottieRoot *self) {
+  return self->m_startFrame;
+}
+
+//  writes the data member int QLottieRoot::m_startFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QLottieRoot12m_startFrame(QLottieRoot *self, int value) {
+  self->m_startFrame = value;
+}
+
+//  reads the data member int QLottieRoot::m_endFrame
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QLottieRoot10m_endFrame(QLottieRoot *self) {
+  return self->m_endFrame;
+}
+
+//  writes the data member int QLottieRoot::m_endFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QLottieRoot10m_endFrame(QLottieRoot *self, int value) {
+  self->m_endFrame = value;
+}

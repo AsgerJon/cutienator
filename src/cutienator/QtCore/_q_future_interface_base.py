@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -64,7 +66,9 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
   'resultStoreBase', '__eq__', '__ne__', 'swap', 'isChainCanceled', 'refT',
   'derefT', 'reset', 'rethrowPossibleException', 'cleanContinuation',
   'runContinuation', 'setLaunchAsync', 'launchAsync', 'isRunningOrPending'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QFutureInterfaceBase that Python can read are attributes, 1 in all:
+  'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -167,12 +171,30 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFutureInterfaceBase, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QFutureInterfaceBasePrivate]:
+    """
+    Reads Qt's data member 'QFutureInterfaceBasePrivate *
+    QFutureInterfaceBase::d'.
+    """
+    #  reads the data member QFutureInterfaceBasePrivate *
+    #      QFutureInterfaceBase::d
+    address = self.uglySide.call('ritual_get_20QFutureInterfaceBase1d')
+    from . import QFutureInterfaceBasePrivate
+    return QFutureInterfaceBasePrivate._cuteAt(address)
 
   def threadPool(self) -> Optional[QThreadPool]:
     """
@@ -521,6 +543,22 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d.SET
+  def _setD(self, value: QFutureInterfaceBasePrivate) -> None:
+    """
+    Writes Qt's data member 'QFutureInterfaceBasePrivate *
+    QFutureInterfaceBase::d'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QFutureInterfaceBasePrivate
+    if not isinstance(value, (QFutureInterfaceBasePrivate, NoneType)):
+      raise TypeException('d', value, QFutureInterfaceBasePrivate, NoneType)
+    #  writes the data member QFutureInterfaceBasePrivate *
+    #      QFutureInterfaceBase::d
+    self.uglySide.call(
+        'ritual_set_20QFutureInterfaceBase1d', self._addressOf(value),
+    )
+
   @overload(QRunnable)
   @overload(NoneType)
   def setRunnable(self, runnable: Optional[QRunnable]) -> None:
@@ -781,6 +819,18 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QFutureInterfaceBase:
+    """
+    Gives a new QFutureInterfaceBase made by Qt's copy constructor: a C++
+    QFutureInterfaceBase of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QFutureInterfaceBase(self)
+
+  def __deepcopy__(self, memo: dict) -> QFutureInterfaceBase:
+    """As '__copy__': C++ copies a QFutureInterfaceBase whole."""
+    return QFutureInterfaceBase(self)
 
   @overload(THIS)
   def __eq__(self, other: QFutureInterfaceBase) -> bool:

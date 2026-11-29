@@ -290,3 +290,42 @@ void ritual_drop_QDragManager__QPointer_QDrag(QPointer<QDrag> *self) {
 
 #endif  // QT_CONFIG(draganddrop)
 #endif  // QT_CONFIG(draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(draganddrop)
+#if QT_CONFIG(draganddrop)
+
+//  reads the data member QObject * QDragManager::m_currentDropTarget
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_12QDragManager19m_currentDropTarget(QDragManager *self) {
+  return self->m_currentDropTarget;
+}
+
+//  writes the data member QObject * QDragManager::m_currentDropTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QDragManager19m_currentDropTarget(
+    QDragManager *self,
+    QObject *value) {
+  self->m_currentDropTarget = value;
+}
+
+//  reads the data member QPlatformDrag * QDragManager::m_platformDrag
+extern "C" Q_DECL_EXPORT
+QPlatformDrag *ritual_get_12QDragManager14m_platformDrag(
+    QDragManager *self) {
+  return self->m_platformDrag;
+}
+
+//  writes the data member QPlatformDrag * QDragManager::m_platformDrag
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QDragManager14m_platformDrag(
+    QDragManager *self,
+    QPlatformDrag *value) {
+  self->m_platformDrag = value;
+}
+
+#endif  // QT_CONFIG(draganddrop)
+#endif  // QT_CONFIG(draganddrop)

@@ -363,3 +363,102 @@ bool ritual_take_QSplitterHandlePrivate(
 
 #endif  // QT_CONFIG(splitter)
 #endif  // QT_CONFIG(splitter)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(splitter)
+#if QT_CONFIG(splitter)
+
+//  reads the data member QSplitter * QSplitterHandlePrivate::s
+extern "C" Q_DECL_EXPORT
+QSplitter *ritual_get_22QSplitterHandlePrivate1s(
+    QSplitterHandlePrivate *self) {
+  return self->s;
+}
+
+//  writes the data member QSplitter * QSplitterHandlePrivate::s
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSplitterHandlePrivate1s(
+    QSplitterHandlePrivate *self,
+    QSplitter *value) {
+  self->s = value;
+}
+
+//  reads the data member Qt::Orientation QSplitterHandlePrivate::orient
+extern "C" Q_DECL_EXPORT
+Qt::Orientation ritual_get_22QSplitterHandlePrivate6orient(
+    QSplitterHandlePrivate *self) {
+  return self->orient;
+}
+
+//  writes the data member Qt::Orientation QSplitterHandlePrivate::orient
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSplitterHandlePrivate6orient(
+    QSplitterHandlePrivate *self,
+    Qt::Orientation value) {
+  self->orient = value;
+}
+
+//  reads the data member int QSplitterHandlePrivate::mouseOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QSplitterHandlePrivate11mouseOffset(
+    QSplitterHandlePrivate *self) {
+  return self->mouseOffset;
+}
+
+//  writes the data member int QSplitterHandlePrivate::mouseOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSplitterHandlePrivate11mouseOffset(
+    QSplitterHandlePrivate *self,
+    int value) {
+  self->mouseOffset = value;
+}
+
+//  reads the data member bool QSplitterHandlePrivate::opaq
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QSplitterHandlePrivate4opaq(QSplitterHandlePrivate *self) {
+  return self->opaq;
+}
+
+//  writes the data member bool QSplitterHandlePrivate::opaq
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSplitterHandlePrivate4opaq(
+    QSplitterHandlePrivate *self,
+    bool value) {
+  self->opaq = value;
+}
+
+//  reads the data member bool QSplitterHandlePrivate::hover
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QSplitterHandlePrivate5hover(
+    QSplitterHandlePrivate *self) {
+  return self->hover;
+}
+
+//  writes the data member bool QSplitterHandlePrivate::hover
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSplitterHandlePrivate5hover(
+    QSplitterHandlePrivate *self,
+    bool value) {
+  self->hover = value;
+}
+
+//  reads the data member bool QSplitterHandlePrivate::pressed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QSplitterHandlePrivate7pressed(
+    QSplitterHandlePrivate *self) {
+  return self->pressed;
+}
+
+//  writes the data member bool QSplitterHandlePrivate::pressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSplitterHandlePrivate7pressed(
+    QSplitterHandlePrivate *self,
+    bool value) {
+  self->pressed = value;
+}
+
+#endif  // QT_CONFIG(splitter)
+#endif  // QT_CONFIG(splitter)

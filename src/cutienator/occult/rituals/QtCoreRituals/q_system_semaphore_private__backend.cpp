@@ -24,3 +24,62 @@ void ritual_ZN23QSystemSemaphorePrivate7BackendD1Ev(
 }
 
 #endif  // QT_CONFIG(systemsemaphore)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(systemsemaphore)
+
+//  reads the data member QSystemSemaphorePosix
+//      QSystemSemaphorePrivate::Backend::posix
+extern "C" Q_DECL_EXPORT
+QSystemSemaphorePosix *ritual_get_23QSystemSemaphorePrivate7Backend5posix(
+    QSystemSemaphorePrivate::Backend *self) {
+  return &self->posix;
+}
+
+//  writes the data member QSystemSemaphorePosix
+//      QSystemSemaphorePrivate::Backend::posix
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSystemSemaphorePrivate7Backend5posix(
+    QSystemSemaphorePrivate::Backend *self,
+    const QSystemSemaphorePosix *value) {
+  self->posix = *value;
+}
+
+//  reads the data member QSystemSemaphoreSystemV
+//      QSystemSemaphorePrivate::Backend::sysv
+extern "C" Q_DECL_EXPORT
+QSystemSemaphoreSystemV *ritual_get_23QSystemSemaphorePrivate7Backend4sysv(
+    QSystemSemaphorePrivate::Backend *self) {
+  return &self->sysv;
+}
+
+//  writes the data member QSystemSemaphoreSystemV
+//      QSystemSemaphorePrivate::Backend::sysv
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSystemSemaphorePrivate7Backend4sysv(
+    QSystemSemaphorePrivate::Backend *self,
+    const QSystemSemaphoreSystemV *value) {
+  self->sysv = *value;
+}
+
+//  reads the data member QSystemSemaphoreWin32
+//      QSystemSemaphorePrivate::Backend::win32
+extern "C" Q_DECL_EXPORT
+QSystemSemaphoreWin32 *ritual_get_23QSystemSemaphorePrivate7Backend5win32(
+    QSystemSemaphorePrivate::Backend *self) {
+  return &self->win32;
+}
+
+//  writes the data member QSystemSemaphoreWin32
+//      QSystemSemaphorePrivate::Backend::win32
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSystemSemaphorePrivate7Backend5win32(
+    QSystemSemaphorePrivate::Backend *self,
+    const QSystemSemaphoreWin32 *value) {
+  self->win32 = *value;
+}
+
+#endif  // QT_CONFIG(systemsemaphore)

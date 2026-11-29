@@ -8,6 +8,11 @@
     "ritual_ZN18QQmlProfilerHelperC1EP12QQmlProfiler": [
       "address", "address"
     ],
-    "ritual_ZN18QQmlProfilerHelperD1Ev": ["nothing", "address"]
+    "ritual_ZN18QQmlProfilerHelperD1Ev": ["nothing", "address"],
+    "ritual_ZN18QQmlProfilerHelperC1ERKS_": ["address", "address"],
+    "ritual_get_18QQmlProfilerHelper8profiler": ["address", "address"],
+    "ritual_set_18QQmlProfilerHelper8profiler": [
+      "nothing", "address", "address"
+    ]
   }
 }

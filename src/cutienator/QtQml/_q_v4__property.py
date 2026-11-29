@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,7 +42,9 @@ class Property(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QV4::Property that has a ritual and that Python can
   call so far, 10 names in all: 'fullyPopulated', 'completed', 'isSubset',
   'merge', 'getter', 'setter', 'setGetter', 'setSetter', 'copy',
-  'isCompatible'. It can be made from Python, in 2 ways; see '__init__'.
+  'isCompatible'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QV4::Property that Python can read are attributes, 2
+  in all: 'value', 'set'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -77,12 +81,41 @@ class Property(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Property, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  value = Field()
+  set = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @value.GET
+  def _getValue(self) -> QV4.Value:
+    """
+    Reads Qt's data member 'QV4::Value QV4::Property::value' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QV4::Property. It keeps this object alive while it is held.
+    """
+    #  reads the data member Value QV4::Property::value
+    address = self.uglySide.call('ritual_get_3QV48Property5value')
+    return QV4.Value._cuteInside(address, self)
+
+  @set.GET
+  def _getSet(self) -> QV4.Value:
+    """
+    Reads Qt's data member 'QV4::Value QV4::Property::set' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QV4::Property. It keeps this object alive while it is held.
+    """
+    #  reads the data member Value QV4::Property::set
+    address = self.uglySide.call('ritual_get_3QV48Property3set')
+    return QV4.Value._cuteInside(address, self)
 
   @overload(
       WAIT['QV4.PropertyAttributes'], THIS, WAIT['QV4.PropertyAttributes'],
@@ -207,6 +240,30 @@ class Property(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @value.SET
+  def _setValue(self, value: QV4.Value) -> None:
+    """
+    Writes Qt's data member 'QV4::Value QV4::Property::value'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Value):
+      raise TypeException('value', value, QV4.Value)
+    #  writes the data member Value QV4::Property::value
+    self.uglySide.call(
+        'ritual_set_3QV48Property5value', self._valueOf(value),
+    )
+
+  @set.SET
+  def _setSet(self, value: QV4.Value) -> None:
+    """
+    Writes Qt's data member 'QV4::Value QV4::Property::set'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Value):
+      raise TypeException('set', value, QV4.Value)
+    #  writes the data member Value QV4::Property::set
+    self.uglySide.call('ritual_set_3QV48Property3set', self._valueOf(value))
 
   @overload(WAIT['QV4.FunctionObject'])
   @overload(NoneType)

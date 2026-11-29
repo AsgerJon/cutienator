@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class Vector3b(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,9 @@ class Vector3b(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Vector3b yet. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  No function of Qt's Vector3b yet. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's Vector3b that Python can read are
+  attributes, 3 in all: 'x', 'y', 'z'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,6 +79,14 @@ class Vector3b(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Vector3b, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  x = Field()
+  y = Field()
+  z = Field()
 
   #  Virtual Variables
 
@@ -79,9 +94,66 @@ class Vector3b(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @x.GET
+  def _getX(self) -> int:
+    """
+    Reads Qt's data member 'qint8 Vector3b::x'.
+    """
+    #  reads the data member qint8 Vector3b::x
+    return self.uglySide.call('ritual_get_8Vector3b1x')
+
+  @y.GET
+  def _getY(self) -> int:
+    """
+    Reads Qt's data member 'qint8 Vector3b::y'.
+    """
+    #  reads the data member qint8 Vector3b::y
+    return self.uglySide.call('ritual_get_8Vector3b1y')
+
+  @z.GET
+  def _getZ(self) -> int:
+    """
+    Reads Qt's data member 'qint8 Vector3b::z'.
+    """
+    #  reads the data member qint8 Vector3b::z
+    return self.uglySide.call('ritual_get_8Vector3b1z')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @x.SET
+  def _setX(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint8 Vector3b::x'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('x', value, int)
+    #  writes the data member qint8 Vector3b::x
+    self.uglySide.call('ritual_set_8Vector3b1x', value)
+
+  @y.SET
+  def _setY(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint8 Vector3b::y'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('y', value, int)
+    #  writes the data member qint8 Vector3b::y
+    self.uglySide.call('ritual_set_8Vector3b1y', value)
+
+  @z.SET
+  def _setZ(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint8 Vector3b::z'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('z', value, int)
+    #  writes the data member qint8 Vector3b::z
+    self.uglySide.call('ritual_set_8Vector3b1z', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -91,9 +163,53 @@ class Vector3b(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Vector3b:
+    """
+    Gives a new Vector3b made by Qt's copy constructor: a C++ Vector3b of its
+    own, which Python owns, holding what this one holds.
+    """
+    return Vector3b(self)
+
+  def __deepcopy__(self, memo: dict) -> Vector3b:
+    """As '__copy__': C++ copies a Vector3b whole."""
+    return Vector3b(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'Vector3b::Vector3b()', which is called at
+    the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/vector3b.html#Vector3b
+    """
+    #  Vector3b::Vector3b()
+    self._noteCreation(Vector3b, lambda: Rituals.call(
+        'ritual_ZN8Vector3bC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Vector3b) -> None:
+    """
+    Notes what was given, for Qt's 'Vector3b::Vector3b(const Vector3b
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/vector3b.html#Vector3b
+
+    Parameters
+    ----------
+
+    other : Vector3b
+      Passed on as a value: Qt reads the C++ Vector3b, which stays Python's
+      own.
+    """
+    #  Vector3b::Vector3b(const Vector3b &other)
+    self._noteCreation(Vector3b, lambda: Rituals.call(
+        'ritual_ZN8Vector3bC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

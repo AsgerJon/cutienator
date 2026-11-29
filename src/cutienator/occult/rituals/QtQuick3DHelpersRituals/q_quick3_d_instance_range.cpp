@@ -436,3 +436,52 @@ QSSGRenderGraphObject *ritual_own_ZN21QQuick3DInstanceRange17updateSpatialNodeEP
   return static_cast<OwnQQuick3DInstanceRange *>(self)->OwnQQuick3DInstanceRange::updateSpatialNode(
       a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QVariant QQuick3DInstanceRange::m_from
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_21QQuick3DInstanceRange6m_from(
+    QQuick3DInstanceRange *self) {
+  return &self->m_from;
+}
+
+//  writes the data member QVariant QQuick3DInstanceRange::m_from
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DInstanceRange6m_from(
+    QQuick3DInstanceRange *self,
+    const QVariant *value) {
+  self->m_from = *value;
+}
+
+//  reads the data member QVariant QQuick3DInstanceRange::m_to
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_21QQuick3DInstanceRange4m_to(
+    QQuick3DInstanceRange *self) {
+  return &self->m_to;
+}
+
+//  writes the data member QVariant QQuick3DInstanceRange::m_to
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DInstanceRange4m_to(
+    QQuick3DInstanceRange *self,
+    const QVariant *value) {
+  self->m_to = *value;
+}
+
+//  reads the data member bool QQuick3DInstanceRange::m_proportional
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DInstanceRange14m_proportional(
+    QQuick3DInstanceRange *self) {
+  return self->m_proportional;
+}
+
+//  writes the data member bool QQuick3DInstanceRange::m_proportional
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DInstanceRange14m_proportional(
+    QQuick3DInstanceRange *self,
+    bool value) {
+  self->m_proportional = value;
+}

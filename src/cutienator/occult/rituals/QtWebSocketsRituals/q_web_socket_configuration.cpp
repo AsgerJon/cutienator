@@ -70,3 +70,107 @@ extern "C" Q_DECL_EXPORT
 QWebSocketConfiguration *ritual_ZN23QWebSocketConfigurationC1Ev() {
   return new QWebSocketConfiguration();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtNetwork/qsslconfiguration.h>
+#include <QtNetwork/qsslerror.h>
+#include <QtNetwork/qnetworkproxy.h>
+#include <QtCore/qlist.h>
+
+#if !defined(QT_NO_SSL)
+//  reads the data member QSslConfiguration
+//      QWebSocketConfiguration::m_sslConfiguration
+extern "C" Q_DECL_EXPORT
+QSslConfiguration *ritual_get_23QWebSocketConfiguration18m_sslConfiguration(
+    QWebSocketConfiguration *self) {
+  return &self->m_sslConfiguration;
+}
+#endif  // !defined(QT_NO_SSL)
+
+#if !defined(QT_NO_SSL)
+//  writes the data member QSslConfiguration
+//      QWebSocketConfiguration::m_sslConfiguration
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QWebSocketConfiguration18m_sslConfiguration(
+    QWebSocketConfiguration *self,
+    const QSslConfiguration *value) {
+  self->m_sslConfiguration = *value;
+}
+#endif  // !defined(QT_NO_SSL)
+
+#if !defined(QT_NO_SSL)
+//  reads the data member QList<QSslError>
+//      QWebSocketConfiguration::m_ignoredSslErrors
+extern "C" Q_DECL_EXPORT
+QList<QSslError> *ritual_get_23QWebSocketConfiguration18m_ignoredSslErrors(
+    QWebSocketConfiguration *self) {
+  return &self->m_ignoredSslErrors;
+}
+#endif  // !defined(QT_NO_SSL)
+
+#if !defined(QT_NO_SSL)
+//  writes the data member QList<QSslError>
+//      QWebSocketConfiguration::m_ignoredSslErrors
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QWebSocketConfiguration18m_ignoredSslErrors(
+    QWebSocketConfiguration *self,
+    const QList<QSslError> *value) {
+  self->m_ignoredSslErrors = *value;
+}
+#endif  // !defined(QT_NO_SSL)
+
+#if !defined(QT_NO_SSL)
+//  reads the data member bool QWebSocketConfiguration::m_ignoreSslErrors
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QWebSocketConfiguration17m_ignoreSslErrors(
+    QWebSocketConfiguration *self) {
+  return self->m_ignoreSslErrors;
+}
+#endif  // !defined(QT_NO_SSL)
+
+#if !defined(QT_NO_SSL)
+//  writes the data member bool QWebSocketConfiguration::m_ignoreSslErrors
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QWebSocketConfiguration17m_ignoreSslErrors(
+    QWebSocketConfiguration *self,
+    bool value) {
+  self->m_ignoreSslErrors = value;
+}
+#endif  // !defined(QT_NO_SSL)
+
+#if !defined(QT_NO_NETWORKPROXY)
+//  reads the data member QNetworkProxy QWebSocketConfiguration::m_proxy
+extern "C" Q_DECL_EXPORT
+QNetworkProxy *ritual_get_23QWebSocketConfiguration7m_proxy(
+    QWebSocketConfiguration *self) {
+  return &self->m_proxy;
+}
+#endif  // !defined(QT_NO_NETWORKPROXY)
+
+#if !defined(QT_NO_NETWORKPROXY)
+//  writes the data member QNetworkProxy QWebSocketConfiguration::m_proxy
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QWebSocketConfiguration7m_proxy(
+    QWebSocketConfiguration *self,
+    const QNetworkProxy *value) {
+  self->m_proxy = *value;
+}
+#endif  // !defined(QT_NO_NETWORKPROXY)
+
+//  reads the data member QTcpSocket * QWebSocketConfiguration::m_pSocket
+extern "C" Q_DECL_EXPORT
+QTcpSocket *ritual_get_23QWebSocketConfiguration9m_pSocket(
+    QWebSocketConfiguration *self) {
+  return self->m_pSocket;
+}
+
+//  writes the data member QTcpSocket * QWebSocketConfiguration::m_pSocket
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QWebSocketConfiguration9m_pSocket(
+    QWebSocketConfiguration *self,
+    QTcpSocket *value) {
+  self->m_pSocket = value;
+}

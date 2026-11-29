@@ -486,3 +486,21 @@ void ritual_list_drop_QQuickGraphsColor_ptr(
     QList<QQuickGraphsColor *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QColor QQuickGraphsColor::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_17QQuickGraphsColor7m_color(QQuickGraphsColor *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QQuickGraphsColor::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickGraphsColor7m_color(
+    QQuickGraphsColor *self,
+    const QColor *value) {
+  self->m_color = *value;
+}

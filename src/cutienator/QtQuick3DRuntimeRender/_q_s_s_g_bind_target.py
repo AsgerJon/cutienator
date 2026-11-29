@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -49,7 +51,9 @@ class QSSGBindTarget(QSSGCommand):
 
   Every function of Qt's QSSGBindTarget that has a ritual and that Python can
   call so far, 1 name in all: 'addDebug'. It can be made from Python, in 2
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QSSGBindTarget that Python
+  can read are attributes, 1 in all: 'm_outputFormat'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,6 +97,12 @@ class QSSGBindTarget(QSSGCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGBindTarget, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_outputFormat = Field()
 
   #  Virtual Variables
 
@@ -100,9 +110,41 @@ class QSSGBindTarget(QSSGCommand):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_outputFormat.GET
+  def _getM_outputFormat(self) -> QSSGRenderTextureFormat:
+    """
+    Reads Qt's data member 'QSSGRenderTextureFormat
+    QSSGBindTarget::m_outputFormat' in place: what it gives stands for the
+    member itself, and a change made through it changes this QSSGBindTarget.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGRenderTextureFormat
+    #      QSSGBindTarget::m_outputFormat
+    address = self.uglySide.call(
+        'ritual_get_14QSSGBindTarget14m_outputFormat',
+    )
+    from ..QtQuick3DUtils import QSSGRenderTextureFormat
+    return QSSGRenderTextureFormat._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_outputFormat.SET
+  def _setM_outputFormat(self, value: QSSGRenderTextureFormat) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderTextureFormat
+    QSSGBindTarget::m_outputFormat'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick3DUtils import QSSGRenderTextureFormat
+    if not isinstance(value, QSSGRenderTextureFormat):
+      raise TypeException('m_outputFormat', value, QSSGRenderTextureFormat)
+    #  writes the data member QSSGRenderTextureFormat
+    #      QSSGBindTarget::m_outputFormat
+    self.uglySide.call(
+        'ritual_set_14QSSGBindTarget14m_outputFormat', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -111,6 +153,18 @@ class QSSGBindTarget(QSSGCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSSGBindTarget:
+    """
+    Gives a new QSSGBindTarget made by Qt's copy constructor: a C++
+    QSSGBindTarget of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSSGBindTarget(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGBindTarget:
+    """As '__copy__': C++ copies a QSSGBindTarget whole."""
+    return QSSGBindTarget(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

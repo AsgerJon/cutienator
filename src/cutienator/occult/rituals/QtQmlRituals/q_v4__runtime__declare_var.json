@@ -8,6 +8,8 @@
     "ritual_ZN3QV47Runtime10DeclareVar4callEPNS_15ExecutionEngineEji": [
       "nothing", "address", "unsigned int", "int"
     ],
-    "ritual_ZN3QV47Runtime10DeclareVarD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV47Runtime10DeclareVarD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV47Runtime10DeclareVarC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime10DeclareVarC1ERKS1_": ["address", "address"]
   }
 }

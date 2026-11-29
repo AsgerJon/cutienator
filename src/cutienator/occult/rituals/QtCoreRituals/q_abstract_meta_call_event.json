@@ -16,6 +16,18 @@
     "ritual_ZNK22QAbstractMetaCallEvent8signalIdEv": ["int", "address"],
     "ritual_take_QAbstractMetaCallEvent": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_22QAbstractMetaCallEvent9signalId_": ["int", "address"],
+    "ritual_set_22QAbstractMetaCallEvent9signalId_": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QAbstractMetaCallEvent7sender_": ["address", "address"],
+    "ritual_set_22QAbstractMetaCallEvent7sender_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QAbstractMetaCallEvent5latch": ["address", "address"],
+    "ritual_set_22QAbstractMetaCallEvent5latch": [
+      "nothing", "address", "address"
     ]
   }
 }

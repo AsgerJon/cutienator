@@ -49,6 +49,12 @@
     ],
     "ritual_ZN10Qt3DRender6Render21PlatformSurfaceFilter10setSurfaceI17QOffscreenSurfaceEEvPT_": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render21PlatformSurfaceFilter9m_surface": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render21PlatformSurfaceFilter9m_surface": [
+      "nothing", "address", "address"
     ]
   }
 }

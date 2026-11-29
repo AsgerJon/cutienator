@@ -338,3 +338,58 @@ bool ritual_own_ZNK38QDeclarativeRectangleMapItemPrivateCPU8containsERK7QPointF(
     const QPointF *point) {
   return self->QDeclarativeRectangleMapItemPrivateCPU::contains(*point);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickShape *
+//      QDeclarativeRectangleMapItemPrivateCPU::m_shape
+extern "C" Q_DECL_EXPORT
+QQuickShape *ritual_get_38QDeclarativeRectangleMapItemPrivateCPU7m_shape(
+    QDeclarativeRectangleMapItemPrivateCPU *self) {
+  return self->m_shape;
+}
+
+//  writes the data member QQuickShape *
+//      QDeclarativeRectangleMapItemPrivateCPU::m_shape
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QDeclarativeRectangleMapItemPrivateCPU7m_shape(
+    QDeclarativeRectangleMapItemPrivateCPU *self,
+    QQuickShape *value) {
+  self->m_shape = value;
+}
+
+//  reads the data member QQuickShapePath *
+//      QDeclarativeRectangleMapItemPrivateCPU::m_shapePath
+extern "C" Q_DECL_EXPORT
+QQuickShapePath *ritual_get_38QDeclarativeRectangleMapItemPrivateCPU11m_shapePath(
+    QDeclarativeRectangleMapItemPrivateCPU *self) {
+  return self->m_shapePath;
+}
+
+//  writes the data member QQuickShapePath *
+//      QDeclarativeRectangleMapItemPrivateCPU::m_shapePath
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QDeclarativeRectangleMapItemPrivateCPU11m_shapePath(
+    QDeclarativeRectangleMapItemPrivateCPU *self,
+    QQuickShapePath *value) {
+  self->m_shapePath = value;
+}
+
+//  reads the data member QDeclarativeGeoMapPainterPath *
+//      QDeclarativeRectangleMapItemPrivateCPU::m_painterPath
+extern "C" Q_DECL_EXPORT
+QDeclarativeGeoMapPainterPath *ritual_get_38QDeclarativeRectangleMapItemPrivateCPU13m_painterPath(
+    QDeclarativeRectangleMapItemPrivateCPU *self) {
+  return self->m_painterPath;
+}
+
+//  writes the data member QDeclarativeGeoMapPainterPath *
+//      QDeclarativeRectangleMapItemPrivateCPU::m_painterPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QDeclarativeRectangleMapItemPrivateCPU13m_painterPath(
+    QDeclarativeRectangleMapItemPrivateCPU *self,
+    QDeclarativeGeoMapPainterPath *value) {
+  self->m_painterPath = value;
+}

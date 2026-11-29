@@ -11,6 +11,8 @@
     "ritual_ZN22QCameraSelectorForeign21qt_qmlMarker_extendedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN22QCameraSelectorForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN22QCameraSelectorForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN22QCameraSelectorForeignC1Ev": ["address"],
+    "ritual_ZN22QCameraSelectorForeignC1ERKS_": ["address", "address"]
   }
 }

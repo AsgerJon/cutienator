@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -48,7 +50,9 @@ class QQuickFontDialogImplPrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQuickFontDialogImplPrivate that has a ritual and
   that Python can call so far, 4 names in all: 'q_func', 'get',
   'handleAccept', 'handleClick'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickFontDialogImplPrivate that
+  Python can read are attributes, 1 in all: 'currentFont'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -137,6 +141,12 @@ class QQuickFontDialogImplPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickFontDialogImplPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  currentFont = Field()
 
   #  Virtual Variables
 
@@ -144,9 +154,39 @@ class QQuickFontDialogImplPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @currentFont.GET
+  def _getCurrentFont(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont QQuickFontDialogImplPrivate::currentFont'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickFontDialogImplPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QFont QQuickFontDialogImplPrivate::currentFont
+    address = self.uglySide.call(
+        'ritual_get_27QQuickFontDialogImplPrivate11currentFont',
+    )
+    from ..QtGui import QFont
+    return QFont._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @currentFont.SET
+  def _setCurrentFont(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont QQuickFontDialogImplPrivate::currentFont'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('currentFont', value, QFont)
+    #  writes the data member QFont QQuickFontDialogImplPrivate::currentFont
+    self.uglySide.call(
+        'ritual_set_27QQuickFontDialogImplPrivate11currentFont',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

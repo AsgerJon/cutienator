@@ -102,6 +102,18 @@ class QFileSystemWatcherPathKey(QString):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QFileSystemWatcherPathKey:
+    """
+    Gives a new QFileSystemWatcherPathKey made by Qt's copy constructor: a
+    C++ QFileSystemWatcherPathKey of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QFileSystemWatcherPathKey(self)
+
+  def __deepcopy__(self, memo: dict) -> QFileSystemWatcherPathKey:
+    """As '__copy__': C++ copies a QFileSystemWatcherPathKey whole."""
+    return QFileSystemWatcherPathKey(self)
+
   @overload(THIS)
   def __eq__(self, other: QFileSystemWatcherPathKey) -> bool:
     """

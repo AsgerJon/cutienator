@@ -14,3 +14,41 @@ void ritual_ZN9Qt3DInput32QAbstractPhysicalDeviceProxyDataD1Ev(
     Qt3DInput::QAbstractPhysicalDeviceProxyData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  Qt3DInput::QAbstractPhysicalDeviceProxyData::QAbstractPhysicalDeviceProxy
+//      Data()
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QAbstractPhysicalDeviceProxyData *ritual_ZN9Qt3DInput32QAbstractPhysicalDeviceProxyDataC1Ev() {
+  return new Qt3DInput::QAbstractPhysicalDeviceProxyData();
+}
+
+//  Qt3DInput::QAbstractPhysicalDeviceProxyData::QAbstractPhysicalDeviceProxy
+//      Data(const Qt3DInput::QAbstractPhysicalDeviceProxyData &other)
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QAbstractPhysicalDeviceProxyData *ritual_ZN9Qt3DInput32QAbstractPhysicalDeviceProxyDataC1ERKS0_(
+    const Qt3DInput::QAbstractPhysicalDeviceProxyData *other) {
+  return new Qt3DInput::QAbstractPhysicalDeviceProxyData(*other);
+}
+
+//  reads the data member QString
+//      Qt3DInput::QAbstractPhysicalDeviceProxyData::deviceName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9Qt3DInput32QAbstractPhysicalDeviceProxyData10deviceName(
+    Qt3DInput::QAbstractPhysicalDeviceProxyData *self) {
+  return new QString(self->deviceName);
+}
+
+//  writes the data member QString
+//      Qt3DInput::QAbstractPhysicalDeviceProxyData::deviceName
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput32QAbstractPhysicalDeviceProxyData10deviceName(
+    Qt3DInput::QAbstractPhysicalDeviceProxyData *self,
+    const QString *value) {
+  self->deviceName = *value;
+}

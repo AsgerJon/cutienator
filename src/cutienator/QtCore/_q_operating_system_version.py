@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -35,7 +36,7 @@ class QOperatingSystemVersion(QOperatingSystemVersionUnexported):
 
   Every function of Qt's QOperatingSystemVersion that has a ritual and that
   Python can call so far, 3 names in all: 'current', 'currentType', 'type'.
-  It can be made from Python, in 3 ways; see '__init__'.
+  It can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -184,9 +185,44 @@ class QOperatingSystemVersion(QOperatingSystemVersionUnexported):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOperatingSystemVersion:
+    """
+    Gives a new QOperatingSystemVersion made by Qt's copy constructor: a C++
+    QOperatingSystemVersion of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QOperatingSystemVersion(self)
+
+  def __deepcopy__(self, memo: dict) -> QOperatingSystemVersion:
+    """As '__copy__': C++ copies a QOperatingSystemVersion whole."""
+    return QOperatingSystemVersion(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, other: QOperatingSystemVersion) -> None:
+    """
+    Notes what was given, for Qt's
+    'QOperatingSystemVersion::QOperatingSystemVersion(const
+    QOperatingSystemVersion &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qoperatingsystemversion.html
+
+    Parameters
+    ----------
+
+    other : QOperatingSystemVersion
+      Passed on as a value: Qt reads the C++ QOperatingSystemVersion, which
+      stays Python's own.
+    """
+    #  QOperatingSystemVersion::QOperatingSystemVersion(const
+    #      QOperatingSystemVersion &other)
+    self._noteCreation(QOperatingSystemVersion, lambda: Rituals.call(
+        'ritual_ZN23QOperatingSystemVersionC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(QOperatingSystemVersionBase)
   def __init__(self, osversion: QOperatingSystemVersionBase) -> None:

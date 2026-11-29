@@ -265,3 +265,41 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST17DebuggerStatement18lastSource
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::DebuggerStatement::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::DebuggerStatement::debuggerToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST17DebuggerStatement13debuggerToken(
+    QQmlJS::AST::DebuggerStatement *self) {
+  return &self->debuggerToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::DebuggerStatement::debuggerToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17DebuggerStatement13debuggerToken(
+    QQmlJS::AST::DebuggerStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->debuggerToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::DebuggerStatement::semicolonToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST17DebuggerStatement14semicolonToken(
+    QQmlJS::AST::DebuggerStatement *self) {
+  return &self->semicolonToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::DebuggerStatement::semicolonToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17DebuggerStatement14semicolonToken(
+    QQmlJS::AST::DebuggerStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->semicolonToken = *value;
+}

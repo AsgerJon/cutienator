@@ -96,3 +96,32 @@ void ritual_ZN28ObjectInCreationGCAnchorListD1Ev(
     ObjectInCreationGCAnchorList *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  ObjectInCreationGCAnchorList::ObjectInCreationGCAnchorList(const
+//      ObjectInCreationGCAnchorList &other)
+extern "C" Q_DECL_EXPORT
+ObjectInCreationGCAnchorList *ritual_ZN28ObjectInCreationGCAnchorListC1ERKS_(
+    const ObjectInCreationGCAnchorList *other) {
+  return new ObjectInCreationGCAnchorList(*other);
+}
+
+//  reads the data member const QV4::Scope *
+//      ObjectInCreationGCAnchorList::allocationScope
+extern "C" Q_DECL_EXPORT
+const QV4::Scope *ritual_get_28ObjectInCreationGCAnchorList15allocationScope(
+    ObjectInCreationGCAnchorList *self) {
+  return self->allocationScope;
+}
+
+//  writes the data member const QV4::Scope *
+//      ObjectInCreationGCAnchorList::allocationScope
+extern "C" Q_DECL_EXPORT
+void ritual_set_28ObjectInCreationGCAnchorList15allocationScope(
+    ObjectInCreationGCAnchorList *self,
+    const QV4::Scope *value) {
+  self->allocationScope = value;
+}

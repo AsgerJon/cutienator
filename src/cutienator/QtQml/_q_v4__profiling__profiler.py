@@ -16,10 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -51,7 +53,10 @@ class Profiler(QObject):
   Every function of Qt's QV4::Profiling::Profiler that has a ritual and that
   Python can call so far, 8 names in all: 'metaObject', 'tr', 'trackAlloc',
   'trackDealloc', 'stopProfiling', 'startProfiling', 'reportData',
-  'setTimer'. It can be made from Python, in 1 way; see '__init__'.
+  'setTimer'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QV4::Profiling::Profiler that Python can read are
+  attributes, 5 in all: 'featuresEnabled', 'm_engine', 'm_timer', 'm_data',
+  'm_memory_data'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -109,7 +114,9 @@ class Profiler(QObject):
 
     Every function of Qt's QV4::Profiling::Profiler::SentMarker that has a
     ritual and that Python can call so far, 2 names in all: 'setFunction',
-    'isValid'. It can be made from Python, in 2 ways; see '__init__'.
+    'isValid'. It can be made from Python, in 2 ways; see '__init__'. The
+    data members of Qt's QV4::Profiling::Profiler::SentMarker that Python can
+    read are attributes, 1 in all: 'm_function'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -159,12 +166,32 @@ class Profiler(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Profiling::Profiler::SentMarker, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    m_function = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_function.GET
+    def _getM_function(self) -> Optional[QV4.Function]:
+      """
+      Reads Qt's data member 'QV4::Function *
+      QV4::Profiling::Profiler::SentMarker::m_function'.
+      """
+      #  reads the data member Function *
+      #      QV4::Profiling::Profiler::SentMarker::m_function
+      address = self.uglySide.call(
+          'ritual_get_3QV49Profiling8Profiler10SentMarker10m_function',
+      )
+      return QV4.Function._cuteAt(address)
 
     def isValid(self) -> bool:
       """
@@ -182,6 +209,22 @@ class Profiler(QObject):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_function.SET
+    def _setM_function(self, value: QV4.Function) -> None:
+      """
+      Writes Qt's data member 'QV4::Function *
+      QV4::Profiling::Profiler::SentMarker::m_function'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (QV4.Function, NoneType)):
+        raise TypeException('m_function', value, QV4.Function, NoneType)
+      #  writes the data member Function *
+      #      QV4::Profiling::Profiler::SentMarker::m_function
+      self.uglySide.call(
+          'ritual_set_3QV49Profiling8Profiler10SentMarker10m_function',
+          self._addressOf(value),
+      )
 
     @overload(WAIT['QV4.Function'])
     @overload(NoneType)
@@ -215,6 +258,18 @@ class Profiler(QObject):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> SentMarker:
+      """
+      Gives a new QV4::Profiling::Profiler::SentMarker made by Qt's copy
+      constructor: a C++ QV4::Profiling::Profiler::SentMarker of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Profiler.SentMarker(self)
+
+    def __deepcopy__(self, memo: dict) -> SentMarker:
+      """As '__copy__': C++ copies a QV4::Profiling::Profiler::SentMarker whole."""
+      return Profiler.SentMarker(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -346,12 +401,92 @@ class Profiler(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Profiling::Profiler, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  featuresEnabled = Field()
+  m_engine = Field()
+  m_timer = Field()
+  m_data = Field()
+  m_memory_data = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @featuresEnabled.GET
+  def _getFeaturesEnabled(self) -> int:
+    """
+    Reads Qt's data member 'quint64
+    QV4::Profiling::Profiler::featuresEnabled'.
+    """
+    #  reads the data member quint64
+    #      QV4::Profiling::Profiler::featuresEnabled
+    return self.uglySide.call(
+        'ritual_get_3QV49Profiling8Profiler15featuresEnabled',
+    )
+
+  @m_engine.GET
+  def _getM_engine(self) -> Optional[QV4.ExecutionEngine]:
+    """
+    Reads Qt's data member 'QV4::ExecutionEngine *
+    QV4::Profiling::Profiler::m_engine'.
+    """
+    #  reads the data member QV4::ExecutionEngine *
+    #      QV4::Profiling::Profiler::m_engine
+    address = self.uglySide.call(
+        'ritual_get_3QV49Profiling8Profiler8m_engine',
+    )
+    return QV4.ExecutionEngine._cuteAt(address)
+
+  @m_timer.GET
+  def _getM_timer(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer QV4::Profiling::Profiler::m_timer'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QV4::Profiling::Profiler. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QElapsedTimer QV4::Profiling::Profiler::m_timer
+    address = self.uglySide.call(
+        'ritual_get_3QV49Profiling8Profiler7m_timer',
+    )
+    from ..QtCore import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
+
+  @m_data.GET
+  def _getM_data(self) -> QList[QV4.Profiling.FunctionCall]:
+    """
+    Reads Qt's data member 'QList<QV4::Profiling::FunctionCall>
+    QV4::Profiling::Profiler::m_data' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Profiling::Profiler. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<FunctionCall>
+    #      QV4::Profiling::Profiler::m_data
+    address = self.uglySide.call('ritual_get_3QV49Profiling8Profiler6m_data')
+    return QList[QV4.Profiling.FunctionCall]._cuteInside(address, self)
+
+  @m_memory_data.GET
+  def _getM_memory_data(
+      self,
+  ) -> QList[QV4.Profiling.MemoryAllocationProperties]:
+    """
+    Reads Qt's data member 'QList<QV4::Profiling::MemoryAllocationProperties>
+    QV4::Profiling::Profiler::m_memory_data' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QV4::Profiling::Profiler. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<MemoryAllocationProperties>
+    #      QV4::Profiling::Profiler::m_memory_data
+    address = self.uglySide.call(
+        'ritual_get_3QV49Profiling8Profiler13m_memory_data',
+    )
+    return QList[QV4.Profiling.MemoryAllocationProperties]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -378,6 +513,92 @@ class Profiler(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @featuresEnabled.SET
+  def _setFeaturesEnabled(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64
+    QV4::Profiling::Profiler::featuresEnabled'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('featuresEnabled', value, int)
+    #  writes the data member quint64
+    #      QV4::Profiling::Profiler::featuresEnabled
+    self.uglySide.call(
+        'ritual_set_3QV49Profiling8Profiler15featuresEnabled', value,
+    )
+
+  @m_engine.SET
+  def _setM_engine(self, value: QV4.ExecutionEngine) -> None:
+    """
+    Writes Qt's data member 'QV4::ExecutionEngine *
+    QV4::Profiling::Profiler::m_engine'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.ExecutionEngine, NoneType)):
+      raise TypeException('m_engine', value, QV4.ExecutionEngine, NoneType)
+    #  writes the data member QV4::ExecutionEngine *
+    #      QV4::Profiling::Profiler::m_engine
+    self.uglySide.call(
+        'ritual_set_3QV49Profiling8Profiler8m_engine',
+        self._addressOf(value),
+    )
+
+  @m_timer.SET
+  def _setM_timer(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer
+    QV4::Profiling::Profiler::m_timer'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException('m_timer', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer QV4::Profiling::Profiler::m_timer
+    self.uglySide.call(
+        'ritual_set_3QV49Profiling8Profiler7m_timer', self._valueOf(value),
+    )
+
+  @m_data.SET
+  def _setM_data(self, value: QList[QV4.Profiling.FunctionCall]) -> None:
+    """
+    Writes Qt's data member 'QList<QV4::Profiling::FunctionCall>
+    QV4::Profiling::Profiler::m_data'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QV4.Profiling.FunctionCall](value)
+    if not isinstance(value, QList[QV4.Profiling.FunctionCall]):
+      raise TypeException('m_data', value, QList[QV4.Profiling.FunctionCall])
+    #  writes the data member QList<FunctionCall>
+    #      QV4::Profiling::Profiler::m_data
+    self.uglySide.call(
+        'ritual_set_3QV49Profiling8Profiler6m_data', self._valueOf(value),
+    )
+
+  @m_memory_data.SET
+  def _setM_memory_data(
+      self,
+      value: QList[QV4.Profiling.MemoryAllocationProperties],
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QList<QV4::Profiling::MemoryAllocationProperties>
+    QV4::Profiling::Profiler::m_memory_data'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QV4.Profiling.MemoryAllocationProperties](value)
+    if not isinstance(value, QList[QV4.Profiling.MemoryAllocationProperties]):
+      raise TypeException(
+          'm_memory_data', value, QList[QV4.Profiling.MemoryAllocationProperties])
+    #  writes the data member QList<MemoryAllocationProperties>
+    #      QV4::Profiling::Profiler::m_memory_data
+    self.uglySide.call(
+        'ritual_set_3QV49Profiling8Profiler13m_memory_data',
+        self._valueOf(value),
+    )
 
   @overload(QElapsedTimer)
   def setTimer(self, timer: QElapsedTimer) -> None:

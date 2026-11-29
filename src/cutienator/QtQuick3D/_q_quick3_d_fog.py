@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -58,9 +60,13 @@ class QQuick3DFog(QObject):
   'enabledChanged', 'colorChanged', 'densityChanged', 'depthEnabledChanged',
   'depthNearChanged', 'depthFarChanged', 'depthCurveChanged',
   'heightEnabledChanged', 'leastIntenseYChanged', 'mostIntenseYChanged',
-  'heightCurveChanged', 'transmitEnabledChanged', 'transmitCurveChanged'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  'heightCurveChanged', 'transmitEnabledChanged', 'transmitCurveChanged'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DFog that Python can read are attributes, 13 in all: 'm_enabled',
+  'm_color', 'm_density', 'm_depthEnabled', 'm_depthNear', 'm_depthFar',
+  'm_depthCurve', 'm_heightEnabled', 'm_leastIntenseY', 'm_mostIntenseY',
+  'm_heightCurve', 'm_transmitEnabled', 'm_transmitCurve'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,7 +79,7 @@ class QQuick3DFog(QObject):
   What has no ritual
   ------------------
 
-  2 of the 46 functions Qt declares: 2 not a gap.
+  2 of the 47 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -151,12 +157,138 @@ class QQuick3DFog(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DFog, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_enabled = Field()
+  m_color = Field()
+  m_density = Field()
+  m_depthEnabled = Field()
+  m_depthNear = Field()
+  m_depthFar = Field()
+  m_depthCurve = Field()
+  m_heightEnabled = Field()
+  m_leastIntenseY = Field()
+  m_mostIntenseY = Field()
+  m_heightCurve = Field()
+  m_transmitEnabled = Field()
+  m_transmitCurve = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_enabled.GET
+  def _getM_enabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DFog::m_enabled'.
+    """
+    #  reads the data member bool QQuick3DFog::m_enabled
+    return self.uglySide.call('ritual_get_11QQuick3DFog9m_enabled')
+
+  @m_color.GET
+  def _getM_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuick3DFog::m_color' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuick3DFog. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor QQuick3DFog::m_color
+    address = self.uglySide.call('ritual_get_11QQuick3DFog7m_color')
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_density.GET
+  def _getM_density(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DFog::m_density'.
+    """
+    #  reads the data member float QQuick3DFog::m_density
+    return self.uglySide.call('ritual_get_11QQuick3DFog9m_density')
+
+  @m_depthEnabled.GET
+  def _getM_depthEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DFog::m_depthEnabled'.
+    """
+    #  reads the data member bool QQuick3DFog::m_depthEnabled
+    return self.uglySide.call('ritual_get_11QQuick3DFog14m_depthEnabled')
+
+  @m_depthNear.GET
+  def _getM_depthNear(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DFog::m_depthNear'.
+    """
+    #  reads the data member float QQuick3DFog::m_depthNear
+    return self.uglySide.call('ritual_get_11QQuick3DFog11m_depthNear')
+
+  @m_depthFar.GET
+  def _getM_depthFar(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DFog::m_depthFar'.
+    """
+    #  reads the data member float QQuick3DFog::m_depthFar
+    return self.uglySide.call('ritual_get_11QQuick3DFog10m_depthFar')
+
+  @m_depthCurve.GET
+  def _getM_depthCurve(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DFog::m_depthCurve'.
+    """
+    #  reads the data member float QQuick3DFog::m_depthCurve
+    return self.uglySide.call('ritual_get_11QQuick3DFog12m_depthCurve')
+
+  @m_heightEnabled.GET
+  def _getM_heightEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DFog::m_heightEnabled'.
+    """
+    #  reads the data member bool QQuick3DFog::m_heightEnabled
+    return self.uglySide.call('ritual_get_11QQuick3DFog15m_heightEnabled')
+
+  @m_leastIntenseY.GET
+  def _getM_leastIntenseY(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DFog::m_leastIntenseY'.
+    """
+    #  reads the data member float QQuick3DFog::m_leastIntenseY
+    return self.uglySide.call('ritual_get_11QQuick3DFog15m_leastIntenseY')
+
+  @m_mostIntenseY.GET
+  def _getM_mostIntenseY(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DFog::m_mostIntenseY'.
+    """
+    #  reads the data member float QQuick3DFog::m_mostIntenseY
+    return self.uglySide.call('ritual_get_11QQuick3DFog14m_mostIntenseY')
+
+  @m_heightCurve.GET
+  def _getM_heightCurve(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DFog::m_heightCurve'.
+    """
+    #  reads the data member float QQuick3DFog::m_heightCurve
+    return self.uglySide.call('ritual_get_11QQuick3DFog13m_heightCurve')
+
+  @m_transmitEnabled.GET
+  def _getM_transmitEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DFog::m_transmitEnabled'.
+    """
+    #  reads the data member bool QQuick3DFog::m_transmitEnabled
+    return self.uglySide.call('ritual_get_11QQuick3DFog17m_transmitEnabled')
+
+  @m_transmitCurve.GET
+  def _getM_transmitCurve(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DFog::m_transmitCurve'.
+    """
+    #  reads the data member float QQuick3DFog::m_transmitCurve
+    return self.uglySide.call('ritual_get_11QQuick3DFog15m_transmitCurve')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -304,6 +436,152 @@ class QQuick3DFog(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_enabled.SET
+  def _setM_enabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DFog::m_enabled'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enabled', value, bool)
+    #  writes the data member bool QQuick3DFog::m_enabled
+    self.uglySide.call('ritual_set_11QQuick3DFog9m_enabled', value)
+
+  @m_color.SET
+  def _setM_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuick3DFog::m_color'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_color', value, QColor)
+    #  writes the data member QColor QQuick3DFog::m_color
+    self.uglySide.call(
+        'ritual_set_11QQuick3DFog7m_color', self._valueOf(value),
+    )
+
+  @m_density.SET
+  def _setM_density(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DFog::m_density'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_density', value, int, float)
+    #  writes the data member float QQuick3DFog::m_density
+    self.uglySide.call('ritual_set_11QQuick3DFog9m_density', value)
+
+  @m_depthEnabled.SET
+  def _setM_depthEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DFog::m_depthEnabled'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_depthEnabled', value, bool)
+    #  writes the data member bool QQuick3DFog::m_depthEnabled
+    self.uglySide.call('ritual_set_11QQuick3DFog14m_depthEnabled', value)
+
+  @m_depthNear.SET
+  def _setM_depthNear(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DFog::m_depthNear'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_depthNear', value, int, float)
+    #  writes the data member float QQuick3DFog::m_depthNear
+    self.uglySide.call('ritual_set_11QQuick3DFog11m_depthNear', value)
+
+  @m_depthFar.SET
+  def _setM_depthFar(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DFog::m_depthFar'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_depthFar', value, int, float)
+    #  writes the data member float QQuick3DFog::m_depthFar
+    self.uglySide.call('ritual_set_11QQuick3DFog10m_depthFar', value)
+
+  @m_depthCurve.SET
+  def _setM_depthCurve(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DFog::m_depthCurve'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_depthCurve', value, int, float)
+    #  writes the data member float QQuick3DFog::m_depthCurve
+    self.uglySide.call('ritual_set_11QQuick3DFog12m_depthCurve', value)
+
+  @m_heightEnabled.SET
+  def _setM_heightEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DFog::m_heightEnabled'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_heightEnabled', value, bool)
+    #  writes the data member bool QQuick3DFog::m_heightEnabled
+    self.uglySide.call('ritual_set_11QQuick3DFog15m_heightEnabled', value)
+
+  @m_leastIntenseY.SET
+  def _setM_leastIntenseY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DFog::m_leastIntenseY'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_leastIntenseY', value, int, float)
+    #  writes the data member float QQuick3DFog::m_leastIntenseY
+    self.uglySide.call('ritual_set_11QQuick3DFog15m_leastIntenseY', value)
+
+  @m_mostIntenseY.SET
+  def _setM_mostIntenseY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DFog::m_mostIntenseY'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_mostIntenseY', value, int, float)
+    #  writes the data member float QQuick3DFog::m_mostIntenseY
+    self.uglySide.call('ritual_set_11QQuick3DFog14m_mostIntenseY', value)
+
+  @m_heightCurve.SET
+  def _setM_heightCurve(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DFog::m_heightCurve'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_heightCurve', value, int, float)
+    #  writes the data member float QQuick3DFog::m_heightCurve
+    self.uglySide.call('ritual_set_11QQuick3DFog13m_heightCurve', value)
+
+  @m_transmitEnabled.SET
+  def _setM_transmitEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DFog::m_transmitEnabled'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_transmitEnabled', value, bool)
+    #  writes the data member bool QQuick3DFog::m_transmitEnabled
+    self.uglySide.call('ritual_set_11QQuick3DFog17m_transmitEnabled', value)
+
+  @m_transmitCurve.SET
+  def _setM_transmitCurve(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DFog::m_transmitCurve'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_transmitCurve', value, int, float)
+    #  writes the data member float QQuick3DFog::m_transmitCurve
+    self.uglySide.call('ritual_set_11QQuick3DFog15m_transmitCurve', value)
 
   @overload(bool)
   def setEnabled(self, newEnabled: bool) -> None:
@@ -547,6 +825,19 @@ class QQuick3DFog(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQuick3DFog::QQuick3DFog()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquick3dfog.html#QQuick3DFog
+    """
+    #  QQuick3DFog::QQuick3DFog()
+    self._noteCreation(QQuick3DFog, lambda: Rituals.call(
+        'ritual_ZN11QQuick3DFogC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

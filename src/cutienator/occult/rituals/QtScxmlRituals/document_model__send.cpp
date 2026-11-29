@@ -256,3 +256,211 @@ void ritual_own_ZN13DocumentModel4Send6acceptEPNS_11NodeVisitorE(
     DocumentModel::NodeVisitor *visitor) {
   self->DocumentModel::Send::accept(visitor);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString DocumentModel::Send::event
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel4Send5event(DocumentModel::Send *self) {
+  return new QString(self->event);
+}
+
+//  writes the data member QString DocumentModel::Send::event
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel4Send5event(
+    DocumentModel::Send *self,
+    const QString *value) {
+  self->event = *value;
+}
+
+//  reads the data member QString DocumentModel::Send::eventexpr
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel4Send9eventexpr(
+    DocumentModel::Send *self) {
+  return new QString(self->eventexpr);
+}
+
+//  writes the data member QString DocumentModel::Send::eventexpr
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel4Send9eventexpr(
+    DocumentModel::Send *self,
+    const QString *value) {
+  self->eventexpr = *value;
+}
+
+//  reads the data member QString DocumentModel::Send::type
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel4Send4type(DocumentModel::Send *self) {
+  return new QString(self->type);
+}
+
+//  writes the data member QString DocumentModel::Send::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel4Send4type(
+    DocumentModel::Send *self,
+    const QString *value) {
+  self->type = *value;
+}
+
+//  reads the data member QString DocumentModel::Send::typeexpr
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel4Send8typeexpr(
+    DocumentModel::Send *self) {
+  return new QString(self->typeexpr);
+}
+
+//  writes the data member QString DocumentModel::Send::typeexpr
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel4Send8typeexpr(
+    DocumentModel::Send *self,
+    const QString *value) {
+  self->typeexpr = *value;
+}
+
+//  reads the data member QString DocumentModel::Send::target
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel4Send6target(DocumentModel::Send *self) {
+  return new QString(self->target);
+}
+
+//  writes the data member QString DocumentModel::Send::target
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel4Send6target(
+    DocumentModel::Send *self,
+    const QString *value) {
+  self->target = *value;
+}
+
+//  reads the data member QString DocumentModel::Send::targetexpr
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel4Send10targetexpr(
+    DocumentModel::Send *self) {
+  return new QString(self->targetexpr);
+}
+
+//  writes the data member QString DocumentModel::Send::targetexpr
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel4Send10targetexpr(
+    DocumentModel::Send *self,
+    const QString *value) {
+  self->targetexpr = *value;
+}
+
+//  reads the data member QString DocumentModel::Send::id
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel4Send2id(DocumentModel::Send *self) {
+  return new QString(self->id);
+}
+
+//  writes the data member QString DocumentModel::Send::id
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel4Send2id(
+    DocumentModel::Send *self,
+    const QString *value) {
+  self->id = *value;
+}
+
+//  reads the data member QString DocumentModel::Send::idLocation
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel4Send10idLocation(
+    DocumentModel::Send *self) {
+  return new QString(self->idLocation);
+}
+
+//  writes the data member QString DocumentModel::Send::idLocation
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel4Send10idLocation(
+    DocumentModel::Send *self,
+    const QString *value) {
+  self->idLocation = *value;
+}
+
+//  reads the data member QString DocumentModel::Send::delay
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel4Send5delay(DocumentModel::Send *self) {
+  return new QString(self->delay);
+}
+
+//  writes the data member QString DocumentModel::Send::delay
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel4Send5delay(
+    DocumentModel::Send *self,
+    const QString *value) {
+  self->delay = *value;
+}
+
+//  reads the data member QString DocumentModel::Send::delayexpr
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel4Send9delayexpr(
+    DocumentModel::Send *self) {
+  return new QString(self->delayexpr);
+}
+
+//  writes the data member QString DocumentModel::Send::delayexpr
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel4Send9delayexpr(
+    DocumentModel::Send *self,
+    const QString *value) {
+  self->delayexpr = *value;
+}
+
+//  reads the data member QStringList DocumentModel::Send::namelist
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_13DocumentModel4Send8namelist(
+    DocumentModel::Send *self) {
+  return &self->namelist;
+}
+
+//  writes the data member QStringList DocumentModel::Send::namelist
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel4Send8namelist(
+    DocumentModel::Send *self,
+    const QList<QString> *value) {
+  self->namelist = *value;
+}
+
+//  reads the data member QList<Param *> DocumentModel::Send::params
+extern "C" Q_DECL_EXPORT
+QList<DocumentModel::Param *> *ritual_get_13DocumentModel4Send6params(
+    DocumentModel::Send *self) {
+  return &self->params;
+}
+
+//  writes the data member QList<Param *> DocumentModel::Send::params
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel4Send6params(
+    DocumentModel::Send *self,
+    const QList<DocumentModel::Param *> *value) {
+  self->params = *value;
+}
+
+//  reads the data member QString DocumentModel::Send::content
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel4Send7content(DocumentModel::Send *self) {
+  return new QString(self->content);
+}
+
+//  writes the data member QString DocumentModel::Send::content
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel4Send7content(
+    DocumentModel::Send *self,
+    const QString *value) {
+  self->content = *value;
+}
+
+//  reads the data member QString DocumentModel::Send::contentexpr
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel4Send11contentexpr(
+    DocumentModel::Send *self) {
+  return new QString(self->contentexpr);
+}
+
+//  writes the data member QString DocumentModel::Send::contentexpr
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel4Send11contentexpr(
+    DocumentModel::Send *self,
+    const QString *value) {
+  self->contentexpr = *value;
+}

@@ -401,3 +401,104 @@ void ritual_own_ZN25QSpatialAudioSoundPrivate17updateRoomEffectsEv(
     QSpatialAudioSoundPrivate *self) {
   self->QSpatialAudioSoundPrivate::updateRoomEffects();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const int QSpatialAudioSoundPrivate::nchannels
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QSpatialAudioSoundPrivate9nchannels(
+    QSpatialAudioSoundPrivate *self) {
+  return self->nchannels;
+}
+
+//  reads the data member QAudioEngine *const
+//      QSpatialAudioSoundPrivate::engine
+extern "C" Q_DECL_EXPORT
+QAudioEngine *ritual_get_25QSpatialAudioSoundPrivate6engine(
+    QSpatialAudioSoundPrivate *self) {
+  return self->engine;
+}
+
+//  reads the data member const int QSpatialAudioSoundPrivate::sourceId
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QSpatialAudioSoundPrivate8sourceId(
+    QSpatialAudioSoundPrivate *self) {
+  return self->sourceId;
+}
+
+//  reads the data member State QSpatialAudioSoundPrivate::m_state
+extern "C" Q_DECL_EXPORT
+QSpatialAudioSoundPrivate::State ritual_get_25QSpatialAudioSoundPrivate7m_state(
+    QSpatialAudioSoundPrivate *self) {
+  return self->m_state;
+}
+
+//  writes the data member State QSpatialAudioSoundPrivate::m_state
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSpatialAudioSoundPrivate7m_state(
+    QSpatialAudioSoundPrivate *self,
+    QSpatialAudioSoundPrivate::State value) {
+  self->m_state = value;
+}
+
+//  reads the data member bool QSpatialAudioSoundPrivate::m_autoPlay
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QSpatialAudioSoundPrivate10m_autoPlay(
+    QSpatialAudioSoundPrivate *self) {
+  return self->m_autoPlay;
+}
+
+//  writes the data member bool QSpatialAudioSoundPrivate::m_autoPlay
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSpatialAudioSoundPrivate10m_autoPlay(
+    QSpatialAudioSoundPrivate *self,
+    bool value) {
+  self->m_autoPlay = value;
+}
+
+//  reads the data member float QSpatialAudioSoundPrivate::m_volume
+extern "C" Q_DECL_EXPORT
+float ritual_get_25QSpatialAudioSoundPrivate8m_volume(
+    QSpatialAudioSoundPrivate *self) {
+  return self->m_volume;
+}
+
+//  writes the data member float QSpatialAudioSoundPrivate::m_volume
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSpatialAudioSoundPrivate8m_volume(
+    QSpatialAudioSoundPrivate *self,
+    float value) {
+  self->m_volume = value;
+}
+
+//  reads the data member int QSpatialAudioSoundPrivate::m_loops
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QSpatialAudioSoundPrivate7m_loops(
+    QSpatialAudioSoundPrivate *self) {
+  return self->m_loops;
+}
+
+//  writes the data member int QSpatialAudioSoundPrivate::m_loops
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSpatialAudioSoundPrivate7m_loops(
+    QSpatialAudioSoundPrivate *self,
+    int value) {
+  self->m_loops = value;
+}
+
+//  reads the data member QUrl QSpatialAudioSoundPrivate::m_url
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_25QSpatialAudioSoundPrivate5m_url(
+    QSpatialAudioSoundPrivate *self) {
+  return &self->m_url;
+}
+
+//  writes the data member QUrl QSpatialAudioSoundPrivate::m_url
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSpatialAudioSoundPrivate5m_url(
+    QSpatialAudioSoundPrivate *self,
+    const QUrl *value) {
+  self->m_url = *value;
+}

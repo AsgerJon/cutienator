@@ -21,3 +21,45 @@ void ritual_ZN13DocumentModel11XmlLocationD1Ev(
     DocumentModel::XmlLocation *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  DocumentModel::XmlLocation::XmlLocation(const DocumentModel::XmlLocation
+//      &other)
+extern "C" Q_DECL_EXPORT
+DocumentModel::XmlLocation *ritual_ZN13DocumentModel11XmlLocationC1ERKS0_(
+    const DocumentModel::XmlLocation *other) {
+  return new DocumentModel::XmlLocation(*other);
+}
+
+//  reads the data member int DocumentModel::XmlLocation::line
+extern "C" Q_DECL_EXPORT
+int ritual_get_13DocumentModel11XmlLocation4line(
+    DocumentModel::XmlLocation *self) {
+  return self->line;
+}
+
+//  writes the data member int DocumentModel::XmlLocation::line
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel11XmlLocation4line(
+    DocumentModel::XmlLocation *self,
+    int value) {
+  self->line = value;
+}
+
+//  reads the data member int DocumentModel::XmlLocation::column
+extern "C" Q_DECL_EXPORT
+int ritual_get_13DocumentModel11XmlLocation6column(
+    DocumentModel::XmlLocation *self) {
+  return self->column;
+}
+
+//  writes the data member int DocumentModel::XmlLocation::column
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel11XmlLocation6column(
+    DocumentModel::XmlLocation *self,
+    int value) {
+  self->column = value;
+}

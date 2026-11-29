@@ -37,6 +37,8 @@
     "ritual_ZN25QQuickColorSpaceValueType8setGammaEf": [
       "nothing", "address", "float"
     ],
-    "ritual_ZN25QQuickColorSpaceValueTypeD1Ev": ["nothing", "address"]
+    "ritual_ZN25QQuickColorSpaceValueTypeD1Ev": ["nothing", "address"],
+    "ritual_ZN25QQuickColorSpaceValueTypeC1Ev": ["address"],
+    "ritual_ZN25QQuickColorSpaceValueTypeC1ERKS_": ["address", "address"]
   }
 }

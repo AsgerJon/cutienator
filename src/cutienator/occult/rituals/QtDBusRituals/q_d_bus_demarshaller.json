@@ -5,6 +5,10 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN17QDBusDemarshaller5closeEv": ["nothing", "address"]
+    "ritual_ZN17QDBusDemarshaller5closeEv": ["nothing", "address"],
+    "ritual_get_17QDBusDemarshaller6parent": ["address", "address"],
+    "ritual_set_17QDBusDemarshaller6parent": [
+      "nothing", "address", "address"
+    ]
   }
 }

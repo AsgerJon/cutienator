@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,6 +51,9 @@ class QOpenGLMultiGroupSharedResource(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QOpenGLMultiGroupSharedResource that has a ritual
   and that Python can call so far, 4 names in all: 'insert', 'cleanup',
   'value', 'resources'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QOpenGLMultiGroupSharedResource that Python can
+  read are attributes, 2 in all: 'active', 'm_groups'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,12 +98,53 @@ class QOpenGLMultiGroupSharedResource(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpenGLMultiGroupSharedResource, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  active = Field()
+  m_groups = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @active.GET
+  def _getActive(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt
+    QOpenGLMultiGroupSharedResource::active' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QOpenGLMultiGroupSharedResource. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QAtomicInt
+    #      QOpenGLMultiGroupSharedResource::active
+    address = self.uglySide.call(
+        'ritual_get_31QOpenGLMultiGroupSharedResource6active',
+    )
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @m_groups.GET
+  def _getM_groups(self) -> QList[QOpenGLContextGroup]:
+    """
+    Reads Qt's data member 'QList<QOpenGLContextGroup *>
+    QOpenGLMultiGroupSharedResource::m_groups' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QOpenGLMultiGroupSharedResource. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QOpenGLContextGroup *>
+    #      QOpenGLMultiGroupSharedResource::m_groups
+    address = self.uglySide.call(
+        'ritual_get_31QOpenGLMultiGroupSharedResource8m_groups',
+    )
+    from . import QOpenGLContextGroup
+    return QList[QOpenGLContextGroup]._cuteInside(address, self)
 
   def resources(self) -> QList[QOpenGLSharedResource]:
     """
@@ -125,6 +171,42 @@ class QOpenGLMultiGroupSharedResource(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @active.SET
+  def _setActive(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt
+    QOpenGLMultiGroupSharedResource::active'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('active', value, QAtomicInt)
+    #  writes the data member QAtomicInt
+    #      QOpenGLMultiGroupSharedResource::active
+    self.uglySide.call(
+        'ritual_set_31QOpenGLMultiGroupSharedResource6active',
+        self._valueOf(value),
+    )
+
+  @m_groups.SET
+  def _setM_groups(self, value: QList[QOpenGLContextGroup]) -> None:
+    """
+    Writes Qt's data member 'QList<QOpenGLContextGroup *>
+    QOpenGLMultiGroupSharedResource::m_groups'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QOpenGLContextGroup
+    if isinstance(value, (list, tuple)):
+      value = QList[QOpenGLContextGroup](value)
+    if not isinstance(value, QList[QOpenGLContextGroup]):
+      raise TypeException('m_groups', value, QList[QOpenGLContextGroup])
+    #  writes the data member QList<QOpenGLContextGroup *>
+    #      QOpenGLMultiGroupSharedResource::m_groups
+    self.uglySide.call(
+        'ritual_set_31QOpenGLMultiGroupSharedResource8m_groups',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

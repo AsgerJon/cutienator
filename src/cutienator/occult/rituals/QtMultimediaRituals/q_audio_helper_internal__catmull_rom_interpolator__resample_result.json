@@ -7,6 +7,12 @@
   "sigils": {
     "ritual_ZN20QAudioHelperInternal22CatmullRomInterpolator14ResampleResultD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN20QAudioHelperInternal22CatmullRomInterpolator14ResampleResultC1Ev": [
+      "address"
+    ],
+    "ritual_ZN20QAudioHelperInternal22CatmullRomInterpolator14ResampleResultC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

@@ -13,3 +13,57 @@ void ritual_ZN39QSSGShaderParticleMaterialKeyProperties11InitVisitorD1Ev(
     QSSGShaderParticleMaterialKeyProperties::InitVisitor *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGShaderParticleMaterialKeyProperties::InitVisitor::InitVisitor()
+extern "C" Q_DECL_EXPORT
+QSSGShaderParticleMaterialKeyProperties::InitVisitor *ritual_ZN39QSSGShaderParticleMaterialKeyProperties11InitVisitorC1Ev() {
+  return new QSSGShaderParticleMaterialKeyProperties::InitVisitor();
+}
+
+//  QSSGShaderParticleMaterialKeyProperties::InitVisitor::InitVisitor(const
+//      QSSGShaderParticleMaterialKeyProperties::InitVisitor &other)
+extern "C" Q_DECL_EXPORT
+QSSGShaderParticleMaterialKeyProperties::InitVisitor *ritual_ZN39QSSGShaderParticleMaterialKeyProperties11InitVisitorC1ERKS0_(
+    const QSSGShaderParticleMaterialKeyProperties::InitVisitor *other) {
+  return new QSSGShaderParticleMaterialKeyProperties::InitVisitor(*other);
+}
+
+//  reads the data member OffsetVisitor
+//      QSSGShaderParticleMaterialKeyProperties::InitVisitor::offsetVisitor
+extern "C" Q_DECL_EXPORT
+QSSGShaderParticleMaterialKeyProperties::OffsetVisitor *ritual_get_39QSSGShaderParticleMaterialKeyProperties11InitVisitor13offsetVisitor(
+    QSSGShaderParticleMaterialKeyProperties::InitVisitor *self) {
+  return &self->offsetVisitor;
+}
+
+//  writes the data member OffsetVisitor
+//      QSSGShaderParticleMaterialKeyProperties::InitVisitor::offsetVisitor
+extern "C" Q_DECL_EXPORT
+void ritual_set_39QSSGShaderParticleMaterialKeyProperties11InitVisitor13offsetVisitor(
+    QSSGShaderParticleMaterialKeyProperties::InitVisitor *self,
+    const QSSGShaderParticleMaterialKeyProperties::OffsetVisitor *value) {
+  self->offsetVisitor = *value;
+}
+
+//  reads the data member StringSizeVisitor
+//      QSSGShaderParticleMaterialKeyProperties::InitVisitor::stringSizeVisit
+//      or
+extern "C" Q_DECL_EXPORT
+QSSGShaderParticleMaterialKeyProperties::StringSizeVisitor *ritual_get_39QSSGShaderParticleMaterialKeyProperties11InitVisitor17stringSizeVisitor(
+    QSSGShaderParticleMaterialKeyProperties::InitVisitor *self) {
+  return &self->stringSizeVisitor;
+}
+
+//  writes the data member StringSizeVisitor
+//      QSSGShaderParticleMaterialKeyProperties::InitVisitor::stringSizeVisit
+//      or
+extern "C" Q_DECL_EXPORT
+void ritual_set_39QSSGShaderParticleMaterialKeyProperties11InitVisitor17stringSizeVisitor(
+    QSSGShaderParticleMaterialKeyProperties::InitVisitor *self,
+    const QSSGShaderParticleMaterialKeyProperties::StringSizeVisitor *value) {
+  self->stringSizeVisitor = *value;
+}

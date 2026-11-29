@@ -1878,3 +1878,109 @@ void ritual_own_ZN10QWellArray10paintEventEP11QPaintEvent(
 
 #endif  // QT_CONFIG(colordialog)
 #endif  // QT_CONFIG(colordialog)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(colordialog)
+#if QT_CONFIG(colordialog)
+
+//  reads the data member int QWellArray::nrows
+extern "C" Q_DECL_EXPORT
+int ritual_get_10QWellArray5nrows(QWellArray *self) {
+  return self->nrows;
+}
+
+//  writes the data member int QWellArray::nrows
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QWellArray5nrows(QWellArray *self, int value) {
+  self->nrows = value;
+}
+
+//  reads the data member int QWellArray::ncols
+extern "C" Q_DECL_EXPORT
+int ritual_get_10QWellArray5ncols(QWellArray *self) {
+  return self->ncols;
+}
+
+//  writes the data member int QWellArray::ncols
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QWellArray5ncols(QWellArray *self, int value) {
+  self->ncols = value;
+}
+
+//  reads the data member int QWellArray::cellw
+extern "C" Q_DECL_EXPORT
+int ritual_get_10QWellArray5cellw(QWellArray *self) {
+  return self->cellw;
+}
+
+//  writes the data member int QWellArray::cellw
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QWellArray5cellw(QWellArray *self, int value) {
+  self->cellw = value;
+}
+
+//  reads the data member int QWellArray::cellh
+extern "C" Q_DECL_EXPORT
+int ritual_get_10QWellArray5cellh(QWellArray *self) {
+  return self->cellh;
+}
+
+//  writes the data member int QWellArray::cellh
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QWellArray5cellh(QWellArray *self, int value) {
+  self->cellh = value;
+}
+
+//  reads the data member int QWellArray::curRow
+extern "C" Q_DECL_EXPORT
+int ritual_get_10QWellArray6curRow(QWellArray *self) {
+  return self->curRow;
+}
+
+//  writes the data member int QWellArray::curRow
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QWellArray6curRow(QWellArray *self, int value) {
+  self->curRow = value;
+}
+
+//  reads the data member int QWellArray::curCol
+extern "C" Q_DECL_EXPORT
+int ritual_get_10QWellArray6curCol(QWellArray *self) {
+  return self->curCol;
+}
+
+//  writes the data member int QWellArray::curCol
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QWellArray6curCol(QWellArray *self, int value) {
+  self->curCol = value;
+}
+
+//  reads the data member int QWellArray::selRow
+extern "C" Q_DECL_EXPORT
+int ritual_get_10QWellArray6selRow(QWellArray *self) {
+  return self->selRow;
+}
+
+//  writes the data member int QWellArray::selRow
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QWellArray6selRow(QWellArray *self, int value) {
+  self->selRow = value;
+}
+
+//  reads the data member int QWellArray::selCol
+extern "C" Q_DECL_EXPORT
+int ritual_get_10QWellArray6selCol(QWellArray *self) {
+  return self->selCol;
+}
+
+//  writes the data member int QWellArray::selCol
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QWellArray6selCol(QWellArray *self, int value) {
+  self->selCol = value;
+}
+
+#endif  // QT_CONFIG(colordialog)
+#endif  // QT_CONFIG(colordialog)

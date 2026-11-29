@@ -14,11 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import QDynamicMetaObjectData, QMetaObject
+from ..QtCore import QDynamicMetaObjectData, QHash, QMetaObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -53,8 +56,10 @@ class QQmlValueType(QDynamicMetaObjectData):
 
   Every function of Qt's QQmlValueType that has a ritual and that Python can
   call so far, 4 names in all: 'metaType', 'staticMetaObject',
-  'toDynamicMetaObject', 'objectDestroyed'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'toDynamicMetaObject', 'objectDestroyed'. It can be made from Python, in 3
+  ways; see '__init__'. The data members of Qt's QQmlValueType that Python
+  can read are attributes, 3 in all: 'm_metaType', 'm_staticMetaObject',
+  'm_dynamicMetaObject'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -116,12 +121,57 @@ class QQmlValueType(QDynamicMetaObjectData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlValueType, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_metaType = Field()
+  m_staticMetaObject = Field()
+  m_dynamicMetaObject = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_metaType.GET
+  def _getM_metaType(self) -> QMetaType:
+    """
+    Reads Qt's data member 'QMetaType QQmlValueType::m_metaType' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQmlValueType. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaType QQmlValueType::m_metaType
+    address = self.uglySide.call('ritual_get_13QQmlValueType10m_metaType')
+    from ..QtCore import QMetaType
+    return QMetaType._cuteInside(address, self)
+
+  @m_staticMetaObject.GET
+  def _getM_staticMetaObject(self) -> Optional[QMetaObject]:
+    """
+    Reads Qt's data member 'const QMetaObject *
+    QQmlValueType::m_staticMetaObject'.
+    """
+    #  reads the data member const QMetaObject *
+    #      QQmlValueType::m_staticMetaObject
+    address = self.uglySide.call(
+        'ritual_get_13QQmlValueType18m_staticMetaObject',
+    )
+    return QMetaObject._cuteAt(address)
+
+  @m_dynamicMetaObject.GET
+  def _getM_dynamicMetaObject(self) -> Optional[QMetaObject]:
+    """
+    Reads Qt's data member 'QMetaObject *
+    QQmlValueType::m_dynamicMetaObject'.
+    """
+    #  reads the data member QMetaObject * QQmlValueType::m_dynamicMetaObject
+    address = self.uglySide.call(
+        'ritual_get_13QQmlValueType19m_dynamicMetaObject',
+    )
+    return QMetaObject._cuteAt(address)
 
   def metaType(self) -> QMetaType:
     """
@@ -164,6 +214,53 @@ class QQmlValueType(QDynamicMetaObjectData):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_metaType.SET
+  def _setM_metaType(self, value: QMetaType) -> None:
+    """
+    Writes Qt's data member 'QMetaType QQmlValueType::m_metaType'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMetaType
+    if not isinstance(value, QMetaType):
+      raise TypeException('m_metaType', value, QMetaType)
+    #  writes the data member QMetaType QQmlValueType::m_metaType
+    self.uglySide.call(
+        'ritual_set_13QQmlValueType10m_metaType', self._valueOf(value),
+    )
+
+  @m_staticMetaObject.SET
+  def _setM_staticMetaObject(self, value: QMetaObject) -> None:
+    """
+    Writes Qt's data member 'const QMetaObject *
+    QQmlValueType::m_staticMetaObject'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QMetaObject, NoneType)):
+      raise TypeException('m_staticMetaObject', value, QMetaObject, NoneType)
+    #  writes the data member const QMetaObject *
+    #      QQmlValueType::m_staticMetaObject
+    self.uglySide.call(
+        'ritual_set_13QQmlValueType18m_staticMetaObject',
+        self._addressOf(value, 'QMetaObject'),
+    )
+
+  @m_dynamicMetaObject.SET
+  def _setM_dynamicMetaObject(self, value: QMetaObject) -> None:
+    """
+    Writes Qt's data member 'QMetaObject *
+    QQmlValueType::m_dynamicMetaObject'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QMetaObject, NoneType)):
+      raise TypeException(
+          'm_dynamicMetaObject', value, QMetaObject, NoneType)
+    #  writes the data member QMetaObject *
+    #      QQmlValueType::m_dynamicMetaObject
+    self.uglySide.call(
+        'ritual_set_13QQmlValueType19m_dynamicMetaObject',
+        self._addressOf(value, 'QMetaObject'),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -171,6 +268,17 @@ class QQmlValueType(QDynamicMetaObjectData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlValueType:
+    """
+    Gives a new QQmlValueType made by Qt's copy constructor: a C++
+    QQmlValueType of its own, which Python owns, holding what this one holds.
+    """
+    return QQmlValueType(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlValueType:
+    """As '__copy__': C++ copies a QQmlValueType whole."""
+    return QQmlValueType(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -220,6 +328,26 @@ class QQmlValueType(QDynamicMetaObjectData):
         'ritual_ZN13QQmlValueTypeC1E9QMetaTypePK11QMetaObject',
         self._valueOf(type), self._addressOf(staticMetaObject,
         'QMetaObject'),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlValueType) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlValueType::QQmlValueType(const
+    QQmlValueType &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlvaluetype.html#QQmlValueType
+
+    Parameters
+    ----------
+
+    other : QQmlValueType
+      Passed on as a value: Qt reads the C++ QQmlValueType, which stays
+      Python's own.
+    """
+    #  QQmlValueType::QQmlValueType(const QQmlValueType &other)
+    self._noteCreation(QQmlValueType, lambda: Rituals.call(
+        'ritual_ZN13QQmlValueTypeC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -340,3 +468,19 @@ class QQmlValueType(QDynamicMetaObjectData):
         "'QQmlValueType.destruct' has no cute function yet. Qt's 'void "
         "QQmlValueType::destruct(void *gadgetPtr) const': names 'void', "
         "which has no cute class yet.")
+
+
+#  Qt's 'QHash<int, QQmlValueType *>': the QHash from a number to
+#  QQmlValueType, which 'QHash[int, QQmlValueType]' gives. It is completed
+#  here, in the file of the class of its values.
+QHash.createKind(
+    int, QQmlValueType, 'address',
+    make='ritual_map_make_QHash_int_QQmlValueType_ptr',
+    put='ritual_map_put_QHash_int_QQmlValueType_ptr',
+    size='ritual_map_size_QHash_int_QQmlValueType_ptr',
+    key='ritual_map_key_QHash_int_QQmlValueType_ptr',
+    value='ritual_map_value_QHash_int_QQmlValueType_ptr',
+    has='ritual_map_has_QHash_int_QQmlValueType_ptr',
+    get='ritual_map_get_QHash_int_QQmlValueType_ptr',
+    drop='ritual_map_drop_QHash_int_QQmlValueType_ptr',
+)

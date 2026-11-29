@@ -409,6 +409,17 @@ class QJsonValueRef(QJsonValueConstRef):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QJsonValueRef:
+    """
+    Gives a new QJsonValueRef made by Qt's copy constructor: a C++
+    QJsonValueRef of its own, which Python owns, holding what this one holds.
+    """
+    return QJsonValueRef(self)
+
+  def __deepcopy__(self, memo: dict) -> QJsonValueRef:
+    """As '__copy__': C++ copies a QJsonValueRef whole."""
+    return QJsonValueRef(self)
+
   @overload(str)
   def __getitem__(self, key: str) -> QJsonValue:
     """

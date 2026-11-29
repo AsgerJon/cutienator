@@ -53,6 +53,9 @@
     ],
     "ritual_ZNK9QtPrivate23QIOOperationDataStorage8getValueI10QByteArrayEET_v": [
       "address", "address"
+    ],
+    "ritual_ZN9QtPrivate23QIOOperationDataStorageC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

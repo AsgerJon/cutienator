@@ -13,6 +13,35 @@
     ],
     "ritual_ZNK4QQC219QCommonStylePrivate9tabLayoutEPKNS_15QStyleOptionTabEP5QRectS5_": [
       "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_ZN4QQC219QCommonStylePrivateC1Ev": ["address"],
+    "ritual_get_4QQC219QCommonStylePrivate14decorationRect": [
+      "address", "address"
+    ],
+    "ritual_set_4QQC219QCommonStylePrivate14decorationRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QQC219QCommonStylePrivate11displayRect": [
+      "address", "address"
+    ],
+    "ritual_set_4QQC219QCommonStylePrivate11displayRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QQC219QCommonStylePrivate9checkRect": ["address", "address"],
+    "ritual_set_4QQC219QCommonStylePrivate9checkRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QQC219QCommonStylePrivate12cachedOption": [
+      "address", "address"
+    ],
+    "ritual_set_4QQC219QCommonStylePrivate12cachedOption": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QQC219QCommonStylePrivate21tabBarcloseButtonIcon": [
+      "address", "address"
+    ],
+    "ritual_set_4QQC219QCommonStylePrivate21tabBarcloseButtonIcon": [
+      "nothing", "address", "address"
     ]
   }
 }

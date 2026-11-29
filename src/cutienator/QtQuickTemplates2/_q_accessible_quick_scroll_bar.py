@@ -18,6 +18,7 @@ from worktoy.dispatch import overload
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtGui import QAccessible
 from . import QAccessibleQuickControl
 
@@ -51,17 +52,10 @@ class QAccessibleQuickScrollBar(QAccessibleQuickControl):
   -----------
 
   Every function of Qt's QAccessibleQuickScrollBar that has a ritual and that
-  Python can call so far, 10 names in all: 'attributeValue', 'currentValue',
-  'setCurrentValue', 'maximumValue', 'minimumValue', 'minimumStepSize',
-  'scrollBar', 'maximumPositionValue', 'normalizeValue', 'denormalizeValue'.
-  It can be made from Python, in 1 way; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QList<QAccessible::Attribute>
-    QAccessibleQuickScrollBar::attributeKeys() const': gives a type Python
-    has no way to take yet.
+  Python can call so far, 11 names in all: 'attributeKeys', 'attributeValue',
+  'currentValue', 'setCurrentValue', 'maximumValue', 'minimumValue',
+  'minimumStepSize', 'scrollBar', 'maximumPositionValue', 'normalizeValue',
+  'denormalizeValue'. It can be made from Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -105,6 +99,27 @@ class QAccessibleQuickScrollBar(QAccessibleQuickControl):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def attributeKeys(self) -> QList[QAccessible.Attribute]:
+    """
+    Calls Qt's 'QList<QAccessible::Attribute>
+    QAccessibleQuickScrollBar::attributeKeys() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessiblequickscrollbar.html#attributeKeys
+
+    Returns
+    -------
+
+    QList[QAccessible.Attribute]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QAccessible::Attribute>
+    #      QAccessibleQuickScrollBar::attributeKeys() const
+    address = self.uglySide.call(
+        'ritual_ZNK25QAccessibleQuickScrollBar13attributeKeysEv',
+    )
+    return QList[QAccessible.Attribute]._cuteOwning(address)
 
   @overload(QAccessible.Attribute)
   def attributeValue(self, key: QAccessible.Attribute) -> QVariant:

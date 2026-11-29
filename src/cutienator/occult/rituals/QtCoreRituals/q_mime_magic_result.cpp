@@ -25,3 +25,55 @@ void ritual_ZN16QMimeMagicResultD1Ev(QMimeMagicResult *self) {
 
 #endif  // QT_CONFIG(mimetype)
 #endif  // QT_CONFIG(mimetype)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(mimetype)
+#if QT_CONFIG(mimetype)
+#include <QtCore/qstring.h>
+
+//  QMimeMagicResult::QMimeMagicResult()
+extern "C" Q_DECL_EXPORT
+QMimeMagicResult *ritual_ZN16QMimeMagicResultC1Ev() {
+  return new QMimeMagicResult();
+}
+
+//  QMimeMagicResult::QMimeMagicResult(const QMimeMagicResult &other)
+extern "C" Q_DECL_EXPORT
+QMimeMagicResult *ritual_ZN16QMimeMagicResultC1ERKS_(
+    const QMimeMagicResult *other) {
+  return new QMimeMagicResult(*other);
+}
+
+//  reads the data member QString QMimeMagicResult::candidate
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16QMimeMagicResult9candidate(QMimeMagicResult *self) {
+  return new QString(self->candidate);
+}
+
+//  writes the data member QString QMimeMagicResult::candidate
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMimeMagicResult9candidate(
+    QMimeMagicResult *self,
+    const QString *value) {
+  self->candidate = *value;
+}
+
+//  reads the data member int QMimeMagicResult::accuracy
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QMimeMagicResult8accuracy(QMimeMagicResult *self) {
+  return self->accuracy;
+}
+
+//  writes the data member int QMimeMagicResult::accuracy
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMimeMagicResult8accuracy(
+    QMimeMagicResult *self,
+    int value) {
+  self->accuracy = value;
+}
+
+#endif  // QT_CONFIG(mimetype)
+#endif  // QT_CONFIG(mimetype)

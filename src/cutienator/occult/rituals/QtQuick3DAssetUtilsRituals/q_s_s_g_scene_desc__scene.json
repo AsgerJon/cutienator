@@ -7,6 +7,30 @@
   "sigils": {
     "ritual_ZN13QSSGSceneDesc5Scene5resetEv": ["nothing", "address"],
     "ritual_ZN13QSSGSceneDesc5Scene7cleanupEv": ["nothing", "address"],
-    "ritual_ZN13QSSGSceneDesc5SceneD1Ev": ["nothing", "address"]
+    "ritual_ZN13QSSGSceneDesc5SceneD1Ev": ["nothing", "address"],
+    "ritual_ZN13QSSGSceneDesc5SceneC1Ev": ["address"],
+    "ritual_ZN13QSSGSceneDesc5SceneC1ERKS0_": ["address", "address"],
+    "ritual_get_13QSSGSceneDesc5Scene4root": ["address", "address"],
+    "ritual_set_13QSSGSceneDesc5Scene4root": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QSSGSceneDesc5Scene2id": ["text", "address"],
+    "ritual_set_13QSSGSceneDesc5Scene2id": ["nothing", "address", "text"],
+    "ritual_get_13QSSGSceneDesc5Scene11meshStorage": ["address", "address"],
+    "ritual_set_13QSSGSceneDesc5Scene11meshStorage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QSSGSceneDesc5Scene10animations": ["address", "address"],
+    "ritual_set_13QSSGSceneDesc5Scene10animations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QSSGSceneDesc5Scene9sourceDir": ["text", "address"],
+    "ritual_set_13QSSGSceneDesc5Scene9sourceDir": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13QSSGSceneDesc5Scene6nodeId": ["unsigned short", "address"],
+    "ritual_set_13QSSGSceneDesc5Scene6nodeId": [
+      "nothing", "address", "unsigned short"
+    ]
   }
 }

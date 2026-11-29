@@ -207,3 +207,26 @@ void ritual_ZN17QSqlQueryModelSqlD1Ev(QSqlQueryModelSql *self) {
 
 #endif  // QT_CONFIG(sqlmodel)
 #endif  // QT_CONFIG(sqlmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(sqlmodel)
+#if QT_CONFIG(sqlmodel)
+
+//  QSqlQueryModelSql::QSqlQueryModelSql()
+extern "C" Q_DECL_EXPORT
+QSqlQueryModelSql *ritual_ZN17QSqlQueryModelSqlC1Ev() {
+  return new QSqlQueryModelSql();
+}
+
+//  QSqlQueryModelSql::QSqlQueryModelSql(const QSqlQueryModelSql &other)
+extern "C" Q_DECL_EXPORT
+QSqlQueryModelSql *ritual_ZN17QSqlQueryModelSqlC1ERKS_(
+    const QSqlQueryModelSql *other) {
+  return new QSqlQueryModelSql(*other);
+}
+
+#endif  // QT_CONFIG(sqlmodel)
+#endif  // QT_CONFIG(sqlmodel)

@@ -13,3 +13,40 @@ void ritual_ZN13Qt3DAnimation19QClipBlendValueDataD1Ev(
     Qt3DAnimation::QClipBlendValueData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qnodeid.h>
+
+//  Qt3DAnimation::QClipBlendValueData::QClipBlendValueData()
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QClipBlendValueData *ritual_ZN13Qt3DAnimation19QClipBlendValueDataC1Ev() {
+  return new Qt3DAnimation::QClipBlendValueData();
+}
+
+//  Qt3DAnimation::QClipBlendValueData::QClipBlendValueData(const
+//      Qt3DAnimation::QClipBlendValueData &other)
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QClipBlendValueData *ritual_ZN13Qt3DAnimation19QClipBlendValueDataC1ERKS0_(
+    const Qt3DAnimation::QClipBlendValueData *other) {
+  return new Qt3DAnimation::QClipBlendValueData(*other);
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DAnimation::QClipBlendValueData::clipId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_13Qt3DAnimation19QClipBlendValueData6clipId(
+    Qt3DAnimation::QClipBlendValueData *self) {
+  return &self->clipId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DAnimation::QClipBlendValueData::clipId
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation19QClipBlendValueData6clipId(
+    Qt3DAnimation::QClipBlendValueData *self,
+    const Qt3DCore::QNodeId *value) {
+  self->clipId = *value;
+}

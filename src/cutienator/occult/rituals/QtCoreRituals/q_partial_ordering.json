@@ -73,6 +73,11 @@
       "address", "signed char"
     ],
     "ritual_ZNK16QPartialOrdering9isOrderedEv": ["bool", "address"],
-    "ritual_ZN16QPartialOrderingD1Ev": ["nothing", "address"]
+    "ritual_ZN16QPartialOrderingD1Ev": ["nothing", "address"],
+    "ritual_ZN16QPartialOrderingC1ERKS_": ["address", "address"],
+    "ritual_get_16QPartialOrdering7m_order": ["signed char", "address"],
+    "ritual_set_16QPartialOrdering7m_order": [
+      "nothing", "address", "signed char"
+    ]
   }
 }

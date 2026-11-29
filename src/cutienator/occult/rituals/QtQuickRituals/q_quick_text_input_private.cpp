@@ -1343,3 +1343,1141 @@ qreal ritual_own_ZNK22QQuickTextInputPrivate16getImplicitWidthEv(
     const QQuickTextInputPrivate *self) {
   return self->QQuickTextInputPrivate::getImplicitWidth();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qelapsedtimer.h>
+#include <QtCore/qsize.h>
+#include <QtGui/qfont.h>
+#include <QtGui/qcolor.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QElapsedTimer
+//      QQuickTextInputPrivate::tripleClickTimer
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_22QQuickTextInputPrivate16tripleClickTimer(
+    QQuickTextInputPrivate *self) {
+  return &self->tripleClickTimer;
+}
+
+//  writes the data member QElapsedTimer
+//      QQuickTextInputPrivate::tripleClickTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate16tripleClickTimer(
+    QQuickTextInputPrivate *self,
+    const QElapsedTimer *value) {
+  self->tripleClickTimer = *value;
+}
+
+//  reads the data member QSizeF QQuickTextInputPrivate::contentSize
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_22QQuickTextInputPrivate11contentSize(
+    QQuickTextInputPrivate *self) {
+  return &self->contentSize;
+}
+
+//  writes the data member QSizeF QQuickTextInputPrivate::contentSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate11contentSize(
+    QQuickTextInputPrivate *self,
+    const QSizeF *value) {
+  self->contentSize = *value;
+}
+
+//  reads the data member QPointF QQuickTextInputPrivate::pressPos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_22QQuickTextInputPrivate8pressPos(
+    QQuickTextInputPrivate *self) {
+  return &self->pressPos;
+}
+
+//  writes the data member QPointF QQuickTextInputPrivate::pressPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate8pressPos(
+    QQuickTextInputPrivate *self,
+    const QPointF *value) {
+  self->pressPos = *value;
+}
+
+//  reads the data member QPointF
+//      QQuickTextInputPrivate::tripleClickStartPoint
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_22QQuickTextInputPrivate21tripleClickStartPoint(
+    QQuickTextInputPrivate *self) {
+  return &self->tripleClickStartPoint;
+}
+
+//  writes the data member QPointF
+//      QQuickTextInputPrivate::tripleClickStartPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate21tripleClickStartPoint(
+    QQuickTextInputPrivate *self,
+    const QPointF *value) {
+  self->tripleClickStartPoint = *value;
+}
+
+//  reads the data member qreal QQuickTextInputPrivate::hscroll
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickTextInputPrivate7hscroll(
+    QQuickTextInputPrivate *self) {
+  return self->hscroll;
+}
+
+//  writes the data member qreal QQuickTextInputPrivate::hscroll
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate7hscroll(
+    QQuickTextInputPrivate *self,
+    qreal value) {
+  self->hscroll = value;
+}
+
+//  reads the data member qreal QQuickTextInputPrivate::vscroll
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickTextInputPrivate7vscroll(
+    QQuickTextInputPrivate *self) {
+  return self->vscroll;
+}
+
+//  writes the data member qreal QQuickTextInputPrivate::vscroll
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate7vscroll(
+    QQuickTextInputPrivate *self,
+    qreal value) {
+  self->vscroll = value;
+}
+
+//  reads the data member QString QQuickTextInputPrivate::m_text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QQuickTextInputPrivate6m_text(
+    QQuickTextInputPrivate *self) {
+  return new QString(self->m_text);
+}
+
+//  writes the data member QString QQuickTextInputPrivate::m_text
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate6m_text(
+    QQuickTextInputPrivate *self,
+    const QString *value) {
+  self->m_text = *value;
+}
+
+//  reads the data member QString QQuickTextInputPrivate::m_inputMask
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QQuickTextInputPrivate11m_inputMask(
+    QQuickTextInputPrivate *self) {
+  return new QString(self->m_inputMask);
+}
+
+//  writes the data member QString QQuickTextInputPrivate::m_inputMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate11m_inputMask(
+    QQuickTextInputPrivate *self,
+    const QString *value) {
+  self->m_inputMask = *value;
+}
+
+//  reads the data member QString QQuickTextInputPrivate::m_cancelText
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QQuickTextInputPrivate12m_cancelText(
+    QQuickTextInputPrivate *self) {
+  return new QString(self->m_cancelText);
+}
+
+//  writes the data member QString QQuickTextInputPrivate::m_cancelText
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate12m_cancelText(
+    QQuickTextInputPrivate *self,
+    const QString *value) {
+  self->m_cancelText = *value;
+}
+
+//  reads the data member QFont QQuickTextInputPrivate::font
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_22QQuickTextInputPrivate4font(
+    QQuickTextInputPrivate *self) {
+  return &self->font;
+}
+
+//  writes the data member QFont QQuickTextInputPrivate::font
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate4font(
+    QQuickTextInputPrivate *self,
+    const QFont *value) {
+  self->font = *value;
+}
+
+//  reads the data member QFont QQuickTextInputPrivate::sourceFont
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_22QQuickTextInputPrivate10sourceFont(
+    QQuickTextInputPrivate *self) {
+  return &self->sourceFont;
+}
+
+//  writes the data member QFont QQuickTextInputPrivate::sourceFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate10sourceFont(
+    QQuickTextInputPrivate *self,
+    const QFont *value) {
+  self->sourceFont = *value;
+}
+
+//  reads the data member QQuickItem * QQuickTextInputPrivate::cursorItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_22QQuickTextInputPrivate10cursorItem(
+    QQuickTextInputPrivate *self) {
+  return self->cursorItem;
+}
+
+//  writes the data member QQuickItem * QQuickTextInputPrivate::cursorItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate10cursorItem(
+    QQuickTextInputPrivate *self,
+    QQuickItem *value) {
+  self->cursorItem = value;
+}
+
+//  reads the data member QSGInternalTextNode *
+//      QQuickTextInputPrivate::textNode
+extern "C" Q_DECL_EXPORT
+QSGInternalTextNode *ritual_get_22QQuickTextInputPrivate8textNode(
+    QQuickTextInputPrivate *self) {
+  return self->textNode;
+}
+
+//  writes the data member QSGInternalTextNode *
+//      QQuickTextInputPrivate::textNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate8textNode(
+    QQuickTextInputPrivate *self,
+    QSGInternalTextNode *value) {
+  self->textNode = value;
+}
+
+//  reads the data member QInputControl *
+//      QQuickTextInputPrivate::m_inputControl
+extern "C" Q_DECL_EXPORT
+QInputControl *ritual_get_22QQuickTextInputPrivate14m_inputControl(
+    QQuickTextInputPrivate *self) {
+  return self->m_inputControl;
+}
+
+//  writes the data member QInputControl *
+//      QQuickTextInputPrivate::m_inputControl
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate14m_inputControl(
+    QQuickTextInputPrivate *self,
+    QInputControl *value) {
+  self->m_inputControl = value;
+}
+
+//  reads the data member QList<int> QQuickTextInputPrivate::m_transactions
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_22QQuickTextInputPrivate14m_transactions(
+    QQuickTextInputPrivate *self) {
+  return &self->m_transactions;
+}
+
+//  writes the data member QList<int> QQuickTextInputPrivate::m_transactions
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate14m_transactions(
+    QQuickTextInputPrivate *self,
+    const QList<int> *value) {
+  self->m_transactions = *value;
+}
+
+//  reads the data member QList<Command> QQuickTextInputPrivate::m_history
+extern "C" Q_DECL_EXPORT
+QList<QQuickTextInputPrivate::Command> *ritual_get_22QQuickTextInputPrivate9m_history(
+    QQuickTextInputPrivate *self) {
+  return &self->m_history;
+}
+
+//  writes the data member QList<Command> QQuickTextInputPrivate::m_history
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate9m_history(
+    QQuickTextInputPrivate *self,
+    const QList<QQuickTextInputPrivate::Command> *value) {
+  self->m_history = *value;
+}
+
+//  reads the data member QColor QQuickTextInputPrivate::color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_22QQuickTextInputPrivate5color(
+    QQuickTextInputPrivate *self) {
+  return &self->color;
+}
+
+//  writes the data member QColor QQuickTextInputPrivate::color
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate5color(
+    QQuickTextInputPrivate *self,
+    const QColor *value) {
+  self->color = *value;
+}
+
+//  reads the data member QColor QQuickTextInputPrivate::selectionColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_22QQuickTextInputPrivate14selectionColor(
+    QQuickTextInputPrivate *self) {
+  return &self->selectionColor;
+}
+
+//  writes the data member QColor QQuickTextInputPrivate::selectionColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate14selectionColor(
+    QQuickTextInputPrivate *self,
+    const QColor *value) {
+  self->selectionColor = *value;
+}
+
+//  reads the data member QColor QQuickTextInputPrivate::selectedTextColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_22QQuickTextInputPrivate17selectedTextColor(
+    QQuickTextInputPrivate *self) {
+  return &self->selectedTextColor;
+}
+
+//  writes the data member QColor QQuickTextInputPrivate::selectedTextColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate17selectedTextColor(
+    QQuickTextInputPrivate *self,
+    const QColor *value) {
+  self->selectedTextColor = *value;
+}
+
+//  reads the data member int QQuickTextInputPrivate::lastSelectionStart
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTextInputPrivate18lastSelectionStart(
+    QQuickTextInputPrivate *self) {
+  return self->lastSelectionStart;
+}
+
+//  writes the data member int QQuickTextInputPrivate::lastSelectionStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate18lastSelectionStart(
+    QQuickTextInputPrivate *self,
+    int value) {
+  self->lastSelectionStart = value;
+}
+
+//  reads the data member int QQuickTextInputPrivate::lastSelectionEnd
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTextInputPrivate16lastSelectionEnd(
+    QQuickTextInputPrivate *self) {
+  return self->lastSelectionEnd;
+}
+
+//  writes the data member int QQuickTextInputPrivate::lastSelectionEnd
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate16lastSelectionEnd(
+    QQuickTextInputPrivate *self,
+    int value) {
+  self->lastSelectionEnd = value;
+}
+
+//  reads the data member int QQuickTextInputPrivate::m_cursor
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTextInputPrivate8m_cursor(
+    QQuickTextInputPrivate *self) {
+  return self->m_cursor;
+}
+
+//  writes the data member int QQuickTextInputPrivate::m_cursor
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate8m_cursor(
+    QQuickTextInputPrivate *self,
+    int value) {
+  self->m_cursor = value;
+}
+
+#if QT_CONFIG(im)
+//  reads the data member int QQuickTextInputPrivate::m_preeditCursor
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTextInputPrivate15m_preeditCursor(
+    QQuickTextInputPrivate *self) {
+  return self->m_preeditCursor;
+}
+#endif  // QT_CONFIG(im)
+
+#if QT_CONFIG(im)
+//  writes the data member int QQuickTextInputPrivate::m_preeditCursor
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate15m_preeditCursor(
+    QQuickTextInputPrivate *self,
+    int value) {
+  self->m_preeditCursor = value;
+}
+#endif  // QT_CONFIG(im)
+
+#if QT_CONFIG(im)
+//  reads the data member int QQuickTextInputPrivate::m_undoPreeditState
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTextInputPrivate18m_undoPreeditState(
+    QQuickTextInputPrivate *self) {
+  return self->m_undoPreeditState;
+}
+#endif  // QT_CONFIG(im)
+
+#if QT_CONFIG(im)
+//  writes the data member int QQuickTextInputPrivate::m_undoPreeditState
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate18m_undoPreeditState(
+    QQuickTextInputPrivate *self,
+    int value) {
+  self->m_undoPreeditState = value;
+}
+#endif  // QT_CONFIG(im)
+
+//  reads the data member bool QQuickTextInputPrivate::m_blinkEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate14m_blinkEnabled(
+    QQuickTextInputPrivate *self) {
+  return self->m_blinkEnabled;
+}
+
+//  writes the data member bool QQuickTextInputPrivate::m_blinkEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate14m_blinkEnabled(
+    QQuickTextInputPrivate *self,
+    bool value) {
+  self->m_blinkEnabled = value;
+}
+
+//  reads the data member int QQuickTextInputPrivate::m_blinkTimer
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTextInputPrivate12m_blinkTimer(
+    QQuickTextInputPrivate *self) {
+  return self->m_blinkTimer;
+}
+
+//  writes the data member int QQuickTextInputPrivate::m_blinkTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate12m_blinkTimer(
+    QQuickTextInputPrivate *self,
+    int value) {
+  self->m_blinkTimer = value;
+}
+
+//  reads the data member int QQuickTextInputPrivate::m_maxLength
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTextInputPrivate11m_maxLength(
+    QQuickTextInputPrivate *self) {
+  return self->m_maxLength;
+}
+
+//  writes the data member int QQuickTextInputPrivate::m_maxLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate11m_maxLength(
+    QQuickTextInputPrivate *self,
+    int value) {
+  self->m_maxLength = value;
+}
+
+//  reads the data member int QQuickTextInputPrivate::m_lastCursorPos
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTextInputPrivate15m_lastCursorPos(
+    QQuickTextInputPrivate *self) {
+  return self->m_lastCursorPos;
+}
+
+//  writes the data member int QQuickTextInputPrivate::m_lastCursorPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate15m_lastCursorPos(
+    QQuickTextInputPrivate *self,
+    int value) {
+  self->m_lastCursorPos = value;
+}
+
+//  reads the data member int QQuickTextInputPrivate::m_undoState
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTextInputPrivate11m_undoState(
+    QQuickTextInputPrivate *self) {
+  return self->m_undoState;
+}
+
+//  writes the data member int QQuickTextInputPrivate::m_undoState
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate11m_undoState(
+    QQuickTextInputPrivate *self,
+    int value) {
+  self->m_undoState = value;
+}
+
+//  reads the data member int QQuickTextInputPrivate::m_selstart
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTextInputPrivate10m_selstart(
+    QQuickTextInputPrivate *self) {
+  return self->m_selstart;
+}
+
+//  writes the data member int QQuickTextInputPrivate::m_selstart
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate10m_selstart(
+    QQuickTextInputPrivate *self,
+    int value) {
+  self->m_selstart = value;
+}
+
+//  reads the data member int QQuickTextInputPrivate::m_selend
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTextInputPrivate8m_selend(
+    QQuickTextInputPrivate *self) {
+  return self->m_selend;
+}
+
+//  writes the data member int QQuickTextInputPrivate::m_selend
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate8m_selend(
+    QQuickTextInputPrivate *self,
+    int value) {
+  self->m_selend = value;
+}
+
+#if QT_CONFIG(im)
+//  reads the data member Qt::InputMethodHints
+//      QQuickTextInputPrivate::inputMethodHints
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTextInputPrivate16inputMethodHints(
+    QQuickTextInputPrivate *self) {
+  return static_cast<int>(self->inputMethodHints.toInt());
+}
+#endif  // QT_CONFIG(im)
+
+#if QT_CONFIG(im)
+//  writes the data member Qt::InputMethodHints
+//      QQuickTextInputPrivate::inputMethodHints
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate16inputMethodHints(
+    QQuickTextInputPrivate *self,
+    int value) {
+  self->inputMethodHints = QFlags<Qt::InputMethodHint>::fromInt(value);
+}
+#endif  // QT_CONFIG(im)
+
+//  reads the data member QQuickTextInput::HAlignment
+//      QQuickTextInputPrivate::hAlign
+extern "C" Q_DECL_EXPORT
+QQuickTextInput::HAlignment ritual_get_22QQuickTextInputPrivate6hAlign(
+    QQuickTextInputPrivate *self) {
+  return self->hAlign;
+}
+
+//  writes the data member QQuickTextInput::HAlignment
+//      QQuickTextInputPrivate::hAlign
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate6hAlign(
+    QQuickTextInputPrivate *self,
+    QQuickTextInput::HAlignment value) {
+  self->hAlign = value;
+}
+
+//  reads the data member QQuickTextInput::VAlignment
+//      QQuickTextInputPrivate::vAlign
+extern "C" Q_DECL_EXPORT
+QQuickTextInput::VAlignment ritual_get_22QQuickTextInputPrivate6vAlign(
+    QQuickTextInputPrivate *self) {
+  return self->vAlign;
+}
+
+//  writes the data member QQuickTextInput::VAlignment
+//      QQuickTextInputPrivate::vAlign
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate6vAlign(
+    QQuickTextInputPrivate *self,
+    QQuickTextInput::VAlignment value) {
+  self->vAlign = value;
+}
+
+//  reads the data member QQuickTextInput::WrapMode
+//      QQuickTextInputPrivate::wrapMode
+extern "C" Q_DECL_EXPORT
+QQuickTextInput::WrapMode ritual_get_22QQuickTextInputPrivate8wrapMode(
+    QQuickTextInputPrivate *self) {
+  return self->wrapMode;
+}
+
+//  writes the data member QQuickTextInput::WrapMode
+//      QQuickTextInputPrivate::wrapMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate8wrapMode(
+    QQuickTextInputPrivate *self,
+    QQuickTextInput::WrapMode value) {
+  self->wrapMode = value;
+}
+
+//  reads the data member QQuickTextInput::EchoMode
+//      QQuickTextInputPrivate::m_echoMode
+extern "C" Q_DECL_EXPORT
+QQuickTextInput::EchoMode ritual_get_22QQuickTextInputPrivate10m_echoMode(
+    QQuickTextInputPrivate *self) {
+  return self->m_echoMode;
+}
+
+//  writes the data member QQuickTextInput::EchoMode
+//      QQuickTextInputPrivate::m_echoMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate10m_echoMode(
+    QQuickTextInputPrivate *self,
+    QQuickTextInput::EchoMode value) {
+  self->m_echoMode = value;
+}
+
+//  reads the data member QQuickTextInput::RenderType
+//      QQuickTextInputPrivate::renderType
+extern "C" Q_DECL_EXPORT
+QQuickTextInput::RenderType ritual_get_22QQuickTextInputPrivate10renderType(
+    QQuickTextInputPrivate *self) {
+  return self->renderType;
+}
+
+//  writes the data member QQuickTextInput::RenderType
+//      QQuickTextInputPrivate::renderType
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate10renderType(
+    QQuickTextInputPrivate *self,
+    QQuickTextInput::RenderType value) {
+  self->renderType = value;
+}
+
+//  reads the data member UpdateType QQuickTextInputPrivate::updateType
+extern "C" Q_DECL_EXPORT
+QQuickTextInputPrivate::UpdateType ritual_get_22QQuickTextInputPrivate10updateType(
+    QQuickTextInputPrivate *self) {
+  return self->updateType;
+}
+
+//  writes the data member UpdateType QQuickTextInputPrivate::updateType
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate10updateType(
+    QQuickTextInputPrivate *self,
+    QQuickTextInputPrivate::UpdateType value) {
+  self->updateType = value;
+}
+
+//  reads the data member QQuickTextInput::SelectionMode
+//      QQuickTextInputPrivate::mouseSelectionMode
+extern "C" Q_DECL_EXPORT
+QQuickTextInput::SelectionMode ritual_get_22QQuickTextInputPrivate18mouseSelectionMode(
+    QQuickTextInputPrivate *self) {
+  return self->mouseSelectionMode;
+}
+
+//  writes the data member QQuickTextInput::SelectionMode
+//      QQuickTextInputPrivate::mouseSelectionMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate18mouseSelectionMode(
+    QQuickTextInputPrivate *self,
+    QQuickTextInput::SelectionMode value) {
+  self->mouseSelectionMode = value;
+}
+
+//  reads the data member Qt::LayoutDirection
+//      QQuickTextInputPrivate::m_layoutDirection
+extern "C" Q_DECL_EXPORT
+Qt::LayoutDirection ritual_get_22QQuickTextInputPrivate17m_layoutDirection(
+    QQuickTextInputPrivate *self) {
+  return self->m_layoutDirection;
+}
+
+//  writes the data member Qt::LayoutDirection
+//      QQuickTextInputPrivate::m_layoutDirection
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate17m_layoutDirection(
+    QQuickTextInputPrivate *self,
+    Qt::LayoutDirection value) {
+  self->m_layoutDirection = value;
+}
+
+//  reads the data member QChar QQuickTextInputPrivate::m_blank
+extern "C" Q_DECL_EXPORT
+QChar *ritual_get_22QQuickTextInputPrivate7m_blank(
+    QQuickTextInputPrivate *self) {
+  return &self->m_blank;
+}
+
+//  writes the data member QChar QQuickTextInputPrivate::m_blank
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate7m_blank(
+    QQuickTextInputPrivate *self,
+    const QChar *value) {
+  self->m_blank = *value;
+}
+
+//  reads the data member QChar QQuickTextInputPrivate::m_passwordCharacter
+extern "C" Q_DECL_EXPORT
+QChar *ritual_get_22QQuickTextInputPrivate19m_passwordCharacter(
+    QQuickTextInputPrivate *self) {
+  return &self->m_passwordCharacter;
+}
+
+//  writes the data member QChar QQuickTextInputPrivate::m_passwordCharacter
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate19m_passwordCharacter(
+    QQuickTextInputPrivate *self,
+    const QChar *value) {
+  self->m_passwordCharacter = *value;
+}
+
+//  reads the data member int QQuickTextInputPrivate::m_passwordMaskDelay
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTextInputPrivate19m_passwordMaskDelay(
+    QQuickTextInputPrivate *self) {
+  return self->m_passwordMaskDelay;
+}
+
+//  writes the data member int QQuickTextInputPrivate::m_passwordMaskDelay
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate19m_passwordMaskDelay(
+    QQuickTextInputPrivate *self,
+    int value) {
+  self->m_passwordMaskDelay = value;
+}
+
+//  reads the data member bool QQuickTextInputPrivate::focusOnPress
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate12focusOnPress(
+    QQuickTextInputPrivate *self) {
+  return self->focusOnPress;
+}
+
+//  writes the data member bool QQuickTextInputPrivate::focusOnPress
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate12focusOnPress(
+    QQuickTextInputPrivate *self,
+    bool value) {
+  self->focusOnPress = value;
+}
+
+//  reads the data member bool QQuickTextInputPrivate::cursorVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate13cursorVisible(
+    QQuickTextInputPrivate *self) {
+  return self->cursorVisible;
+}
+
+//  writes the data member bool QQuickTextInputPrivate::cursorVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate13cursorVisible(
+    QQuickTextInputPrivate *self,
+    bool value) {
+  self->cursorVisible = value;
+}
+
+//  reads the data member bool QQuickTextInputPrivate::cursorPending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate13cursorPending(
+    QQuickTextInputPrivate *self) {
+  return self->cursorPending;
+}
+
+//  writes the data member bool QQuickTextInputPrivate::cursorPending
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate13cursorPending(
+    QQuickTextInputPrivate *self,
+    bool value) {
+  self->cursorPending = value;
+}
+
+//  reads the data member bool QQuickTextInputPrivate::autoScroll
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate10autoScroll(
+    QQuickTextInputPrivate *self) {
+  return self->autoScroll;
+}
+
+//  writes the data member bool QQuickTextInputPrivate::autoScroll
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate10autoScroll(
+    QQuickTextInputPrivate *self,
+    bool value) {
+  self->autoScroll = value;
+}
+
+//  reads the data member bool QQuickTextInputPrivate::selectByMouse
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate13selectByMouse(
+    QQuickTextInputPrivate *self) {
+  return self->selectByMouse;
+}
+
+//  writes the data member bool QQuickTextInputPrivate::selectByMouse
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate13selectByMouse(
+    QQuickTextInputPrivate *self,
+    bool value) {
+  self->selectByMouse = value;
+}
+
+//  reads the data member bool QQuickTextInputPrivate::canPaste
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate8canPaste(
+    QQuickTextInputPrivate *self) {
+  return self->canPaste;
+}
+
+//  writes the data member bool QQuickTextInputPrivate::canPaste
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate8canPaste(
+    QQuickTextInputPrivate *self,
+    bool value) {
+  self->canPaste = value;
+}
+
+//  reads the data member bool QQuickTextInputPrivate::canPasteValid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate13canPasteValid(
+    QQuickTextInputPrivate *self) {
+  return self->canPasteValid;
+}
+
+//  writes the data member bool QQuickTextInputPrivate::canPasteValid
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate13canPasteValid(
+    QQuickTextInputPrivate *self,
+    bool value) {
+  self->canPasteValid = value;
+}
+
+//  reads the data member bool QQuickTextInputPrivate::canUndo
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate7canUndo(
+    QQuickTextInputPrivate *self) {
+  return self->canUndo;
+}
+
+//  writes the data member bool QQuickTextInputPrivate::canUndo
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate7canUndo(
+    QQuickTextInputPrivate *self,
+    bool value) {
+  self->canUndo = value;
+}
+
+//  reads the data member bool QQuickTextInputPrivate::canRedo
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate7canRedo(
+    QQuickTextInputPrivate *self) {
+  return self->canRedo;
+}
+
+//  writes the data member bool QQuickTextInputPrivate::canRedo
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate7canRedo(
+    QQuickTextInputPrivate *self,
+    bool value) {
+  self->canRedo = value;
+}
+
+//  reads the data member bool QQuickTextInputPrivate::hAlignImplicit
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate14hAlignImplicit(
+    QQuickTextInputPrivate *self) {
+  return self->hAlignImplicit;
+}
+
+//  writes the data member bool QQuickTextInputPrivate::hAlignImplicit
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate14hAlignImplicit(
+    QQuickTextInputPrivate *self,
+    bool value) {
+  self->hAlignImplicit = value;
+}
+
+//  reads the data member bool QQuickTextInputPrivate::selectPressed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate13selectPressed(
+    QQuickTextInputPrivate *self) {
+  return self->selectPressed;
+}
+
+//  writes the data member bool QQuickTextInputPrivate::selectPressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate13selectPressed(
+    QQuickTextInputPrivate *self,
+    bool value) {
+  self->selectPressed = value;
+}
+
+//  reads the data member bool
+//      QQuickTextInputPrivate::hadSelectionOnMousePress
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate24hadSelectionOnMousePress(
+    QQuickTextInputPrivate *self) {
+  return self->hadSelectionOnMousePress;
+}
+
+//  writes the data member bool
+//      QQuickTextInputPrivate::hadSelectionOnMousePress
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate24hadSelectionOnMousePress(
+    QQuickTextInputPrivate *self,
+    bool value) {
+  self->hadSelectionOnMousePress = value;
+}
+
+//  reads the data member bool QQuickTextInputPrivate::textLayoutDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate15textLayoutDirty(
+    QQuickTextInputPrivate *self) {
+  return self->textLayoutDirty;
+}
+
+//  writes the data member bool QQuickTextInputPrivate::textLayoutDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate15textLayoutDirty(
+    QQuickTextInputPrivate *self,
+    bool value) {
+  self->textLayoutDirty = value;
+}
+
+//  reads the data member bool QQuickTextInputPrivate::persistentSelection
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate19persistentSelection(
+    QQuickTextInputPrivate *self) {
+  return self->persistentSelection;
+}
+
+//  writes the data member bool QQuickTextInputPrivate::persistentSelection
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate19persistentSelection(
+    QQuickTextInputPrivate *self,
+    bool value) {
+  self->persistentSelection = value;
+}
+
+//  reads the data member bool QQuickTextInputPrivate::hasImState
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate10hasImState(
+    QQuickTextInputPrivate *self) {
+  return self->hasImState;
+}
+
+//  writes the data member bool QQuickTextInputPrivate::hasImState
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate10hasImState(
+    QQuickTextInputPrivate *self,
+    bool value) {
+  self->hasImState = value;
+}
+
+//  reads the data member bool QQuickTextInputPrivate::m_separator
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate11m_separator(
+    QQuickTextInputPrivate *self) {
+  return self->m_separator;
+}
+
+//  writes the data member bool QQuickTextInputPrivate::m_separator
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate11m_separator(
+    QQuickTextInputPrivate *self,
+    bool value) {
+  self->m_separator = value;
+}
+
+//  reads the data member bool QQuickTextInputPrivate::m_readOnly
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate10m_readOnly(
+    QQuickTextInputPrivate *self) {
+  return self->m_readOnly;
+}
+
+//  writes the data member bool QQuickTextInputPrivate::m_readOnly
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate10m_readOnly(
+    QQuickTextInputPrivate *self,
+    bool value) {
+  self->m_readOnly = value;
+}
+
+//  reads the data member bool QQuickTextInputPrivate::m_textDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate11m_textDirty(
+    QQuickTextInputPrivate *self) {
+  return self->m_textDirty;
+}
+
+//  writes the data member bool QQuickTextInputPrivate::m_textDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate11m_textDirty(
+    QQuickTextInputPrivate *self,
+    bool value) {
+  self->m_textDirty = value;
+}
+
+#if QT_CONFIG(im)
+//  reads the data member bool QQuickTextInputPrivate::m_preeditDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate14m_preeditDirty(
+    QQuickTextInputPrivate *self) {
+  return self->m_preeditDirty;
+}
+#endif  // QT_CONFIG(im)
+
+#if QT_CONFIG(im)
+//  writes the data member bool QQuickTextInputPrivate::m_preeditDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate14m_preeditDirty(
+    QQuickTextInputPrivate *self,
+    bool value) {
+  self->m_preeditDirty = value;
+}
+#endif  // QT_CONFIG(im)
+
+//  reads the data member bool QQuickTextInputPrivate::m_selDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate10m_selDirty(
+    QQuickTextInputPrivate *self) {
+  return self->m_selDirty;
+}
+
+//  writes the data member bool QQuickTextInputPrivate::m_selDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate10m_selDirty(
+    QQuickTextInputPrivate *self,
+    bool value) {
+  self->m_selDirty = value;
+}
+
+//  reads the data member bool QQuickTextInputPrivate::m_validInput
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate12m_validInput(
+    QQuickTextInputPrivate *self) {
+  return self->m_validInput;
+}
+
+//  writes the data member bool QQuickTextInputPrivate::m_validInput
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate12m_validInput(
+    QQuickTextInputPrivate *self,
+    bool value) {
+  self->m_validInput = value;
+}
+
+//  reads the data member bool QQuickTextInputPrivate::m_acceptableInput
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate17m_acceptableInput(
+    QQuickTextInputPrivate *self) {
+  return self->m_acceptableInput;
+}
+
+//  writes the data member bool QQuickTextInputPrivate::m_acceptableInput
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate17m_acceptableInput(
+    QQuickTextInputPrivate *self,
+    bool value) {
+  self->m_acceptableInput = value;
+}
+
+//  reads the data member bool QQuickTextInputPrivate::m_blinkStatus
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate13m_blinkStatus(
+    QQuickTextInputPrivate *self) {
+  return self->m_blinkStatus;
+}
+
+//  writes the data member bool QQuickTextInputPrivate::m_blinkStatus
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate13m_blinkStatus(
+    QQuickTextInputPrivate *self,
+    bool value) {
+  self->m_blinkStatus = value;
+}
+
+//  reads the data member bool QQuickTextInputPrivate::m_passwordEchoEditing
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate21m_passwordEchoEditing(
+    QQuickTextInputPrivate *self) {
+  return self->m_passwordEchoEditing;
+}
+
+//  writes the data member bool QQuickTextInputPrivate::m_passwordEchoEditing
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate21m_passwordEchoEditing(
+    QQuickTextInputPrivate *self,
+    bool value) {
+  self->m_passwordEchoEditing = value;
+}
+
+//  reads the data member bool QQuickTextInputPrivate::inLayout
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate8inLayout(
+    QQuickTextInputPrivate *self) {
+  return self->inLayout;
+}
+
+//  writes the data member bool QQuickTextInputPrivate::inLayout
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate8inLayout(
+    QQuickTextInputPrivate *self,
+    bool value) {
+  self->inLayout = value;
+}
+
+//  reads the data member bool QQuickTextInputPrivate::requireImplicitWidth
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate20requireImplicitWidth(
+    QQuickTextInputPrivate *self) {
+  return self->requireImplicitWidth;
+}
+
+//  writes the data member bool QQuickTextInputPrivate::requireImplicitWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate20requireImplicitWidth(
+    QQuickTextInputPrivate *self,
+    bool value) {
+  self->requireImplicitWidth = value;
+}
+
+//  reads the data member bool QQuickTextInputPrivate::overwriteMode
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate13overwriteMode(
+    QQuickTextInputPrivate *self) {
+  return self->overwriteMode;
+}
+
+//  writes the data member bool QQuickTextInputPrivate::overwriteMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate13overwriteMode(
+    QQuickTextInputPrivate *self,
+    bool value) {
+  self->overwriteMode = value;
+}
+
+//  reads the data member bool
+//      QQuickTextInputPrivate::containsUnscalableGlyphs
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate24containsUnscalableGlyphs(
+    QQuickTextInputPrivate *self) {
+  return self->containsUnscalableGlyphs;
+}
+
+//  writes the data member bool
+//      QQuickTextInputPrivate::containsUnscalableGlyphs
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate24containsUnscalableGlyphs(
+    QQuickTextInputPrivate *self,
+    bool value) {
+  self->containsUnscalableGlyphs = value;
+}
+
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+//  reads the data member bool QQuickTextInputPrivate::selectByTouchDrag
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate17selectByTouchDrag(
+    QQuickTextInputPrivate *self) {
+  return self->selectByTouchDrag;
+}
+#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+//  writes the data member bool QQuickTextInputPrivate::selectByTouchDrag
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate17selectByTouchDrag(
+    QQuickTextInputPrivate *self,
+    bool value) {
+  self->selectByTouchDrag = value;
+}
+#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)

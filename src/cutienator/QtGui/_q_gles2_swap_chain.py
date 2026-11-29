@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -55,7 +57,9 @@ class QGles2SwapChain(QRhiSwapChain):
   'currentFrameRenderTarget', 'surfacePixelSize', 'isFormatSupported',
   'newCompatibleRenderPassDescriptor', 'createOrResize',
   'initSwapChainRenderTarget'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QGles2SwapChain that Python can read
+  are attributes, 4 in all: 'surface', 'pixelSize', 'timestamps',
+  'currentTimestampPairIndex'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,6 +108,15 @@ class QGles2SwapChain(QRhiSwapChain):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGles2SwapChain, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  surface = Field()
+  pixelSize = Field()
+  timestamps = Field()
+  currentTimestampPairIndex = Field()
 
   #  Virtual Variables
 
@@ -111,9 +124,114 @@ class QGles2SwapChain(QRhiSwapChain):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @surface.GET
+  def _getSurface(self) -> Optional[QSurface]:
+    """
+    Reads Qt's data member 'QSurface * QGles2SwapChain::surface'.
+    """
+    #  reads the data member QSurface * QGles2SwapChain::surface
+    address = self.uglySide.call('ritual_get_15QGles2SwapChain7surface')
+    from . import QSurface
+    return QSurface._cuteAt(address)
+
+  @pixelSize.GET
+  def _getPixelSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QGles2SwapChain::pixelSize' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QGles2SwapChain. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSize QGles2SwapChain::pixelSize
+    address = self.uglySide.call('ritual_get_15QGles2SwapChain9pixelSize')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @timestamps.GET
+  def _getTimestamps(self) -> QGles2SwapChainTimestamps:
+    """
+    Reads Qt's data member 'QGles2SwapChainTimestamps
+    QGles2SwapChain::timestamps' in place: what it gives stands for the
+    member itself, and a change made through it changes this QGles2SwapChain.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QGles2SwapChainTimestamps
+    #      QGles2SwapChain::timestamps
+    address = self.uglySide.call('ritual_get_15QGles2SwapChain10timestamps')
+    from . import QGles2SwapChainTimestamps
+    return QGles2SwapChainTimestamps._cuteInside(address, self)
+
+  @currentTimestampPairIndex.GET
+  def _getCurrentTimestampPairIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QGles2SwapChain::currentTimestampPairIndex'.
+    """
+    #  reads the data member int QGles2SwapChain::currentTimestampPairIndex
+    return self.uglySide.call(
+        'ritual_get_15QGles2SwapChain25currentTimestampPairIndex',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @surface.SET
+  def _setSurface(self, value: QSurface) -> None:
+    """
+    Writes Qt's data member 'QSurface * QGles2SwapChain::surface'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSurface
+    if not isinstance(value, (QSurface, NoneType)):
+      raise TypeException('surface', value, QSurface, NoneType)
+    #  writes the data member QSurface * QGles2SwapChain::surface
+    self.uglySide.call(
+        'ritual_set_15QGles2SwapChain7surface',
+        self._addressOf(value, 'QSurface'),
+    )
+
+  @pixelSize.SET
+  def _setPixelSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QGles2SwapChain::pixelSize'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('pixelSize', value, QSize)
+    #  writes the data member QSize QGles2SwapChain::pixelSize
+    self.uglySide.call(
+        'ritual_set_15QGles2SwapChain9pixelSize', self._valueOf(value),
+    )
+
+  @timestamps.SET
+  def _setTimestamps(self, value: QGles2SwapChainTimestamps) -> None:
+    """
+    Writes Qt's data member 'QGles2SwapChainTimestamps
+    QGles2SwapChain::timestamps'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGles2SwapChainTimestamps
+    if not isinstance(value, QGles2SwapChainTimestamps):
+      raise TypeException('timestamps', value, QGles2SwapChainTimestamps)
+    #  writes the data member QGles2SwapChainTimestamps
+    #      QGles2SwapChain::timestamps
+    self.uglySide.call(
+        'ritual_set_15QGles2SwapChain10timestamps', self._valueOf(value),
+    )
+
+  @currentTimestampPairIndex.SET
+  def _setCurrentTimestampPairIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGles2SwapChain::currentTimestampPairIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentTimestampPairIndex', value, int)
+    #  writes the data member int QGles2SwapChain::currentTimestampPairIndex
+    self.uglySide.call(
+        'ritual_set_15QGles2SwapChain25currentTimestampPairIndex', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

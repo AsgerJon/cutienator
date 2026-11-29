@@ -90,3 +90,24 @@ bool ritual_take_Qt3DCore_QCoreSettingsPrivate(
     void *call) {
   return static_cast<CuteQt3DCore_QCoreSettingsPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool
+//      Qt3DCore::QCoreSettingsPrivate::m_boundingVolumesEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8Qt3DCore20QCoreSettingsPrivate24m_boundingVolumesEnabled(
+    Qt3DCore::QCoreSettingsPrivate *self) {
+  return self->m_boundingVolumesEnabled;
+}
+
+//  writes the data member bool
+//      Qt3DCore::QCoreSettingsPrivate::m_boundingVolumesEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore20QCoreSettingsPrivate24m_boundingVolumesEnabled(
+    Qt3DCore::QCoreSettingsPrivate *self,
+    bool value) {
+  self->m_boundingVolumesEnabled = value;
+}

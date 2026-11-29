@@ -18,6 +18,7 @@
     "ritual_ZN22QQuickGridLayoutEngine16setStretchFactorEP10QQuickItemiN2Qt11OrientationE": [
       "nothing", "address", "address", "int", "int"
     ],
-    "ritual_ZN22QQuickGridLayoutEngineD1Ev": ["nothing", "address"]
+    "ritual_ZN22QQuickGridLayoutEngineD1Ev": ["nothing", "address"],
+    "ritual_ZN22QQuickGridLayoutEngineC1ERKS_": ["address", "address"]
   }
 }

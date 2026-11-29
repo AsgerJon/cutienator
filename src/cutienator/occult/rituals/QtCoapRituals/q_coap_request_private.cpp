@@ -224,3 +224,50 @@ bool ritual_take_QCoapRequestPrivate(
     void *call) {
   return static_cast<CuteQCoapRequestPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QUrl QCoapRequestPrivate::uri
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_19QCoapRequestPrivate3uri(QCoapRequestPrivate *self) {
+  return &self->uri;
+}
+
+//  writes the data member QUrl QCoapRequestPrivate::uri
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QCoapRequestPrivate3uri(
+    QCoapRequestPrivate *self,
+    const QUrl *value) {
+  self->uri = *value;
+}
+
+//  reads the data member QUrl QCoapRequestPrivate::proxyUri
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_19QCoapRequestPrivate8proxyUri(QCoapRequestPrivate *self) {
+  return &self->proxyUri;
+}
+
+//  writes the data member QUrl QCoapRequestPrivate::proxyUri
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QCoapRequestPrivate8proxyUri(
+    QCoapRequestPrivate *self,
+    const QUrl *value) {
+  self->proxyUri = *value;
+}
+
+//  reads the data member QtCoap::Method QCoapRequestPrivate::method
+extern "C" Q_DECL_EXPORT
+QtCoap::Method ritual_get_19QCoapRequestPrivate6method(
+    QCoapRequestPrivate *self) {
+  return self->method;
+}
+
+//  writes the data member QtCoap::Method QCoapRequestPrivate::method
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QCoapRequestPrivate6method(
+    QCoapRequestPrivate *self,
+    QtCoap::Method value) {
+  self->method = value;
+}

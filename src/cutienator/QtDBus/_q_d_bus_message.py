@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -29,6 +31,10 @@ else:
   #  see 'WAIT'.
   QDBusMessagePrivate = WAIT['QDBusMessagePrivate']
   QVariant = WAIT['QVariant']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QDBusMessage(CuteMixin, metaclass=MetaCute):
@@ -51,7 +57,8 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
   'isDelayedReply', 'setAutoStartService', 'autoStartService',
   'setInteractiveAuthorizationAllowed', 'isInteractiveAuthorizationAllowed',
   'setArguments', 'arguments', '__lshift__'. It can be made from Python, in 3
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QDBusMessage that Python can
+  read are attributes, 1 in all: 'd_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -334,12 +341,28 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDBusMessage, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[QDBusMessagePrivate]:
+    """
+    Reads Qt's data member 'QDBusMessagePrivate * QDBusMessage::d_ptr'.
+    """
+    #  reads the data member QDBusMessagePrivate * QDBusMessage::d_ptr
+    address = self.uglySide.call('ritual_get_12QDBusMessage5d_ptr')
+    from . import QDBusMessagePrivate
+    return QDBusMessagePrivate._cuteAt(address)
 
   @overload(QList[QVariant])
   def createReply(self, arguments: QList[QVariant]) -> QDBusMessage:
@@ -681,6 +704,20 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d_ptr.SET
+  def _setD_ptr(self, value: QDBusMessagePrivate) -> None:
+    """
+    Writes Qt's data member 'QDBusMessagePrivate * QDBusMessage::d_ptr'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QDBusMessagePrivate
+    if not isinstance(value, (QDBusMessagePrivate, NoneType)):
+      raise TypeException('d_ptr', value, QDBusMessagePrivate, NoneType)
+    #  writes the data member QDBusMessagePrivate * QDBusMessage::d_ptr
+    self.uglySide.call(
+        'ritual_set_12QDBusMessage5d_ptr', self._addressOf(value),
+    )
+
   @overload(bool)
   def setDelayedReply(self, enable: bool) -> None:
     """
@@ -766,6 +803,17 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QDBusMessage:
+    """
+    Gives a new QDBusMessage made by Qt's copy constructor: a C++
+    QDBusMessage of its own, which Python owns, holding what this one holds.
+    """
+    return QDBusMessage(self)
+
+  def __deepcopy__(self, memo: dict) -> QDBusMessage:
+    """As '__copy__': C++ copies a QDBusMessage whole."""
+    return QDBusMessage(self)
 
   @overload(QVariant)
   def __lshift__(self, arg: QVariant) -> Optional[QDBusMessage]:

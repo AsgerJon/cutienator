@@ -32,3 +32,21 @@ void ritual_ZN26QQuick3DRenderLayerHelpersD1Ev(
     QQuick3DRenderLayerHelpers *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuick3DRenderLayerHelpers::QQuick3DRenderLayerHelpers()
+extern "C" Q_DECL_EXPORT
+QQuick3DRenderLayerHelpers *ritual_ZN26QQuick3DRenderLayerHelpersC1Ev() {
+  return new QQuick3DRenderLayerHelpers();
+}
+
+//  QQuick3DRenderLayerHelpers::QQuick3DRenderLayerHelpers(const
+//      QQuick3DRenderLayerHelpers &other)
+extern "C" Q_DECL_EXPORT
+QQuick3DRenderLayerHelpers *ritual_ZN26QQuick3DRenderLayerHelpersC1ERKS_(
+    const QQuick3DRenderLayerHelpers *other) {
+  return new QQuick3DRenderLayerHelpers(*other);
+}

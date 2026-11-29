@@ -14,12 +14,12 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QAbstractAnimation, QObject
+from ..QtCore import QAbstractAnimation, QList, QObject
 from ..Qt3DRender import Qt3DRender
 from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -41,11 +41,13 @@ class QVertexBlendAnimation(QAbstractAnimation):
   -----------
 
   Every function of Qt's Qt3DAnimation::QVertexBlendAnimation that has a
-  ritual and that Python can call so far, 14 names in all: 'metaObject',
-  'tr', 'interpolator', 'target', 'targetName', 'addMorphTarget',
-  'removeMorphTarget', 'setTarget', 'setTargetName', 'interpolatorChanged',
-  'targetChanged', 'targetNameChanged', 'updateAnimation', 'd_func'. It can
-  be made from Python, in 1 way; see '__init__'.
+  ritual and that Python can call so far, 19 names in all: 'metaObject',
+  'tr', 'targetPositions', 'interpolator', 'target', 'targetName',
+  'setMorphTargets', 'addMorphTarget', 'removeMorphTarget',
+  'morphTargetList', 'setTargetPositions', 'setTarget', 'setTargetName',
+  'targetPositionsChanged', 'interpolatorChanged', 'targetChanged',
+  'targetNameChanged', 'updateAnimation', 'd_func'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,22 +57,6 @@ class QVertexBlendAnimation(QAbstractAnimation):
   - Qt's 'int
     Qt3DAnimation::QVertexBlendAnimation::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QList<float>
-    Qt3DAnimation::QVertexBlendAnimation::targetPositions() const': gives a
-    type Python has no way to take yet.
-  - Qt's 'void Qt3DAnimation::QVertexBlendAnimation::setMorphTargets(const
-    QList<Qt3DAnimation::QMorphTarget *> &targets)': names
-    'QList<Qt3DAnimation::QMorphTarget *>', which has no cute class yet.
-  - Qt's 'QList<Qt3DAnimation::QMorphTarget *>
-    Qt3DAnimation::QVertexBlendAnimation::morphTargetList()': gives a type
-    Python has no way to take yet.
-  - Qt's 'void Qt3DAnimation::QVertexBlendAnimation::setTargetPositions(const
-    QList<float> &targetPositions)': names 'QList<float>', which has no cute
-    class yet.
-  - Qt's 'void
-    Qt3DAnimation::QVertexBlendAnimation::targetPositionsChanged(const
-    QList<float> &targetPositions)': names 'QList<float>', which has no cute
-    class yet.
   - Qt's 'const QVertexBlendAnimationPrivate
     *Qt3DAnimation::QVertexBlendAnimation::d_func() const': takes in Python
     what 'QVertexBlendAnimationPrivate
@@ -96,10 +82,6 @@ class QVertexBlendAnimation(QAbstractAnimation):
     Qt3DAnimation::QVertexBlendAnimation. Every call on the cute object, and
     every use of it as an argument, then raises 'RuntimeError', and nothing
     reaches C++.
-  - Each name of Qt's Qt3DAnimation::QVertexBlendAnimation that has no cute
-    function yet, 'morphTargetList', 'setMorphTargets', 'setTargetPositions',
-    'targetPositions', 'targetPositionsChanged', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -194,6 +176,28 @@ class QVertexBlendAnimation(QAbstractAnimation):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  def targetPositions(self) -> QList['float']:
+    """
+    Calls Qt's 'QList<float>
+    Qt3DAnimation::QVertexBlendAnimation::targetPositions() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qvertexblendanimation.html
+
+    Returns
+    -------
+
+    QList['float']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<float> Qt3DAnimation::QVertexBlendAnimation::targetPositions()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK13Qt3DAnimation21QVertexBlendAnimation15targetPositionsE'
+        'v',
+    )
+    return QList['float']._cuteOwning(address)
+
   def interpolator(self) -> float:
     """
     Calls Qt's 'float Qt3DAnimation::QVertexBlendAnimation::interpolator()
@@ -251,6 +255,61 @@ class QVertexBlendAnimation(QAbstractAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QList[WAIT['Qt3DAnimation.QMorphTarget']])
+  def setMorphTargets(
+      self,
+      targets: QList[Qt3DAnimation.QMorphTarget],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DAnimation::QVertexBlendAnimation::setMorphTargets(const
+    QList<Qt3DAnimation::QMorphTarget *> &targets)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qvertexblendanimation.html
+
+    Parameters
+    ----------
+
+    targets : QList[Qt3DAnimation.QMorphTarget]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DAnimation::QVertexBlendAnimation::setMorphTargets(const
+    #      QList<Qt3DAnimation::QMorphTarget *> &targets)
+    self.uglySide.call(
+        'ritual_ZN13Qt3DAnimation21QVertexBlendAnimation15setMorphTargetsER'
+        'K5QListIPNS_12QMorphTargetEE',
+        self._valueOf(targets),
+    )
+
+  @overload(QList['float'])
+  def setTargetPositions(self, targetPositions: QList['float']) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DAnimation::QVertexBlendAnimation::setTargetPositions(const
+    QList<float> &targetPositions)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qvertexblendanimation.html
+
+    Parameters
+    ----------
+
+    targetPositions : QList['float']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DAnimation::QVertexBlendAnimation::setTargetPositions(const
+    #      QList<float> &targetPositions)
+    self.uglySide.call(
+        'ritual_ZN13Qt3DAnimation21QVertexBlendAnimation18setTargetPosition'
+        'sERK5QListIfE',
+        self._valueOf(targetPositions),
+    )
 
   @overload(WAIT['Qt3DRender.QGeometryRenderer'])
   @overload(NoneType)
@@ -420,6 +479,54 @@ class QVertexBlendAnimation(QAbstractAnimation):
         self._addressOf(target),
     )
 
+  def morphTargetList(self) -> QList[Qt3DAnimation.QMorphTarget]:
+    """
+    Calls Qt's 'QList<Qt3DAnimation::QMorphTarget *>
+    Qt3DAnimation::QVertexBlendAnimation::morphTargetList()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qvertexblendanimation.html
+
+    Returns
+    -------
+
+    QList[Qt3DAnimation.QMorphTarget]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Qt3DAnimation::QMorphTarget *>
+    #      Qt3DAnimation::QVertexBlendAnimation::morphTargetList()
+    address = self.uglySide.call(
+        'ritual_ZN13Qt3DAnimation21QVertexBlendAnimation15morphTargetListEv',
+    )
+    return QList[Qt3DAnimation.QMorphTarget]._cuteOwning(address)
+
+  @overload(QList['float'])
+  def targetPositionsChanged(self, targetPositions: QList['float']) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DAnimation::QVertexBlendAnimation::targetPositionsChanged(const
+    QList<float> &targetPositions)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qvertexblendanimation.html
+
+    Parameters
+    ----------
+
+    targetPositions : QList['float']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void
+    #      Qt3DAnimation::QVertexBlendAnimation::targetPositionsChanged(const
+    #      QList<float> &targetPositions)
+    self.uglySide.call(
+        'ritual_ZN13Qt3DAnimation21QVertexBlendAnimation22targetPositionsCh'
+        'angedERK5QListIfE',
+        self._valueOf(targetPositions),
+    )
+
   @overload(float)
   def interpolatorChanged(self, interpolator: float) -> None:
     """
@@ -540,73 +647,3 @@ class QVertexBlendAnimation(QAbstractAnimation):
         'ritual_ZN13Qt3DAnimation21QVertexBlendAnimation6d_funcEv',
     )
     return Qt3DAnimation.QVertexBlendAnimationPrivate._cuteAt(address)
-
-  @staticmethod
-  def morphTargetList(*__, **_) -> Never:
-    """
-    Qt's 'QList<Qt3DAnimation::QMorphTarget *>
-    Qt3DAnimation::QVertexBlendAnimation::morphTargetList()': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QVertexBlendAnimation.morphTargetList' has no cute "
-        "function yet. Qt's 'QList<Qt3DAnimation::QMorphTarget *> "
-        "Qt3DAnimation::QVertexBlendAnimation::morphTargetList()': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def setMorphTargets(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DAnimation::QVertexBlendAnimation::setMorphTargets(const
-    QList<Qt3DAnimation::QMorphTarget *> &targets)': names
-    'QList<Qt3DAnimation::QMorphTarget *>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QVertexBlendAnimation.setMorphTargets' has no cute "
-        "function yet. Qt's 'void "
-        "Qt3DAnimation::QVertexBlendAnimation::setMorphTargets(const "
-        "QList<Qt3DAnimation::QMorphTarget *> &targets)': names "
-        "'QList<Qt3DAnimation::QMorphTarget *>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def setTargetPositions(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DAnimation::QVertexBlendAnimation::setTargetPositions(const
-    QList<float> &targetPositions)': names 'QList<float>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QVertexBlendAnimation.setTargetPositions' has no "
-        "cute function yet. Qt's 'void "
-        "Qt3DAnimation::QVertexBlendAnimation::setTargetPositions(const "
-        "QList<float> &targetPositions)': names 'QList<float>', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def targetPositions(*__, **_) -> Never:
-    """
-    Qt's 'QList<float>
-    Qt3DAnimation::QVertexBlendAnimation::targetPositions() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QVertexBlendAnimation.targetPositions' has no cute "
-        "function yet. Qt's 'QList<float> "
-        "Qt3DAnimation::QVertexBlendAnimation::targetPositions() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def targetPositionsChanged(*__, **_) -> Never:
-    """
-    Qt's 'void
-    Qt3DAnimation::QVertexBlendAnimation::targetPositionsChanged(const
-    QList<float> &targetPositions)': names 'QList<float>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QVertexBlendAnimation.targetPositionsChanged' has "
-        "no cute function yet. Qt's 'void "
-        "Qt3DAnimation::QVertexBlendAnimation::targetPositionsChanged(const "
-        "QList<float> &targetPositions)': names 'QList<float>', which has "
-        "no cute class yet.")

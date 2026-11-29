@@ -1346,3 +1346,218 @@ void ritual_drop_QQmlXmlListModel__QQmlListProperty_QQmlXmlListModelRole(
     QQmlListProperty<QQmlXmlListModelRole> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+#if QT_CONFIG(qml_network)
+//  reads the data member QNetworkReply * QQmlXmlListModel::m_reply
+extern "C" Q_DECL_EXPORT
+QNetworkReply *ritual_get_16QQmlXmlListModel7m_reply(
+    QQmlXmlListModel *self) {
+  return self->m_reply;
+}
+#endif  // QT_CONFIG(qml_network)
+
+#if QT_CONFIG(qml_network)
+//  writes the data member QNetworkReply * QQmlXmlListModel::m_reply
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlXmlListModel7m_reply(
+    QQmlXmlListModel *self,
+    QNetworkReply *value) {
+  self->m_reply = value;
+}
+#endif  // QT_CONFIG(qml_network)
+
+//  reads the data member int QQmlXmlListModel::m_size
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQmlXmlListModel6m_size(QQmlXmlListModel *self) {
+  return self->m_size;
+}
+
+//  writes the data member int QQmlXmlListModel::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlXmlListModel6m_size(
+    QQmlXmlListModel *self,
+    int value) {
+  self->m_size = value;
+}
+
+//  reads the data member QUrl QQmlXmlListModel::m_source
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_16QQmlXmlListModel8m_source(QQmlXmlListModel *self) {
+  return &self->m_source;
+}
+
+//  writes the data member QUrl QQmlXmlListModel::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlXmlListModel8m_source(
+    QQmlXmlListModel *self,
+    const QUrl *value) {
+  self->m_source = *value;
+}
+
+//  reads the data member QString QQmlXmlListModel::m_query
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16QQmlXmlListModel7m_query(QQmlXmlListModel *self) {
+  return new QString(self->m_query);
+}
+
+//  writes the data member QString QQmlXmlListModel::m_query
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlXmlListModel7m_query(
+    QQmlXmlListModel *self,
+    const QString *value) {
+  self->m_query = *value;
+}
+
+//  reads the data member QStringList QQmlXmlListModel::m_roleNames
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_16QQmlXmlListModel11m_roleNames(
+    QQmlXmlListModel *self) {
+  return &self->m_roleNames;
+}
+
+//  writes the data member QStringList QQmlXmlListModel::m_roleNames
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlXmlListModel11m_roleNames(
+    QQmlXmlListModel *self,
+    const QList<QString> *value) {
+  self->m_roleNames = *value;
+}
+
+//  reads the data member QList<int> QQmlXmlListModel::m_roles
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_16QQmlXmlListModel7m_roles(QQmlXmlListModel *self) {
+  return &self->m_roles;
+}
+
+//  writes the data member QList<int> QQmlXmlListModel::m_roles
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlXmlListModel7m_roles(
+    QQmlXmlListModel *self,
+    const QList<int> *value) {
+  self->m_roles = *value;
+}
+
+//  reads the data member QList<QQmlXmlListModelRole *>
+//      QQmlXmlListModel::m_roleObjects
+extern "C" Q_DECL_EXPORT
+QList<QQmlXmlListModelRole *> *ritual_get_16QQmlXmlListModel13m_roleObjects(
+    QQmlXmlListModel *self) {
+  return &self->m_roleObjects;
+}
+
+//  writes the data member QList<QQmlXmlListModelRole *>
+//      QQmlXmlListModel::m_roleObjects
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlXmlListModel13m_roleObjects(
+    QQmlXmlListModel *self,
+    const QList<QQmlXmlListModelRole *> *value) {
+  self->m_roleObjects = *value;
+}
+
+//  reads the data member bool QQmlXmlListModel::m_isComponentComplete
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQmlXmlListModel21m_isComponentComplete(
+    QQmlXmlListModel *self) {
+  return self->m_isComponentComplete;
+}
+
+//  writes the data member bool QQmlXmlListModel::m_isComponentComplete
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlXmlListModel21m_isComponentComplete(
+    QQmlXmlListModel *self,
+    bool value) {
+  self->m_isComponentComplete = value;
+}
+
+//  reads the data member Status QQmlXmlListModel::m_status
+extern "C" Q_DECL_EXPORT
+QQmlXmlListModel::Status ritual_get_16QQmlXmlListModel8m_status(
+    QQmlXmlListModel *self) {
+  return self->m_status;
+}
+
+//  writes the data member Status QQmlXmlListModel::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlXmlListModel8m_status(
+    QQmlXmlListModel *self,
+    QQmlXmlListModel::Status value) {
+  self->m_status = value;
+}
+
+//  reads the data member QString QQmlXmlListModel::m_errorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16QQmlXmlListModel13m_errorString(
+    QQmlXmlListModel *self) {
+  return new QString(self->m_errorString);
+}
+
+//  writes the data member QString QQmlXmlListModel::m_errorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlXmlListModel13m_errorString(
+    QQmlXmlListModel *self,
+    const QString *value) {
+  self->m_errorString = *value;
+}
+
+//  reads the data member qreal QQmlXmlListModel::m_progress
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QQmlXmlListModel10m_progress(QQmlXmlListModel *self) {
+  return self->m_progress;
+}
+
+//  writes the data member qreal QQmlXmlListModel::m_progress
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlXmlListModel10m_progress(
+    QQmlXmlListModel *self,
+    qreal value) {
+  self->m_progress = value;
+}
+
+//  reads the data member int QQmlXmlListModel::m_queryId
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQmlXmlListModel9m_queryId(QQmlXmlListModel *self) {
+  return self->m_queryId;
+}
+
+//  writes the data member int QQmlXmlListModel::m_queryId
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlXmlListModel9m_queryId(
+    QQmlXmlListModel *self,
+    int value) {
+  self->m_queryId = value;
+}
+
+//  reads the data member int QQmlXmlListModel::m_nextQueryIdGenerator
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQmlXmlListModel22m_nextQueryIdGenerator(
+    QQmlXmlListModel *self) {
+  return self->m_nextQueryIdGenerator;
+}
+
+//  writes the data member int QQmlXmlListModel::m_nextQueryIdGenerator
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlXmlListModel22m_nextQueryIdGenerator(
+    QQmlXmlListModel *self,
+    int value) {
+  self->m_nextQueryIdGenerator = value;
+}
+
+//  reads the data member int QQmlXmlListModel::m_highestRole
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQmlXmlListModel13m_highestRole(QQmlXmlListModel *self) {
+  return self->m_highestRole;
+}
+
+//  writes the data member int QQmlXmlListModel::m_highestRole
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlXmlListModel13m_highestRole(
+    QQmlXmlListModel *self,
+    int value) {
+  self->m_highestRole = value;
+}

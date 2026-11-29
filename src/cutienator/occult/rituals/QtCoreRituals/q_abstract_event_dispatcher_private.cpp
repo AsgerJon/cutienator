@@ -71,3 +71,42 @@ const QAbstractEventDispatcherPrivate *ritual_ZN31QAbstractEventDispatcherPrivat
     const QAbstractEventDispatcher *o) {
   return QAbstractEventDispatcherPrivate::get(o);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qabstractnativeeventfilter.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QAbstractNativeEventFilter *>
+//      QAbstractEventDispatcherPrivate::eventFilters
+extern "C" Q_DECL_EXPORT
+QList<QAbstractNativeEventFilter *> *ritual_get_31QAbstractEventDispatcherPrivate12eventFilters(
+    QAbstractEventDispatcherPrivate *self) {
+  return &self->eventFilters;
+}
+
+//  writes the data member QList<QAbstractNativeEventFilter *>
+//      QAbstractEventDispatcherPrivate::eventFilters
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QAbstractEventDispatcherPrivate12eventFilters(
+    QAbstractEventDispatcherPrivate *self,
+    const QList<QAbstractNativeEventFilter *> *value) {
+  self->eventFilters = *value;
+}
+
+//  reads the data member bool QAbstractEventDispatcherPrivate::isV2
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QAbstractEventDispatcherPrivate4isV2(
+    QAbstractEventDispatcherPrivate *self) {
+  return self->isV2;
+}
+
+//  writes the data member bool QAbstractEventDispatcherPrivate::isV2
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QAbstractEventDispatcherPrivate4isV2(
+    QAbstractEventDispatcherPrivate *self,
+    bool value) {
+  self->isV2 = value;
+}

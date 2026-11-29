@@ -5,6 +5,21 @@
     ", Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN26QQuickParticleDataHeapNodeD1Ev": ["nothing", "address"]
+    "ritual_ZN26QQuickParticleDataHeapNodeD1Ev": ["nothing", "address"],
+    "ritual_ZN26QQuickParticleDataHeapNodeC1Ev": ["address"],
+    "ritual_ZN26QQuickParticleDataHeapNodeC1ERKS_": ["address", "address"],
+    "ritual_get_26QQuickParticleDataHeapNode4time": ["int", "address"],
+    "ritual_set_26QQuickParticleDataHeapNode4time": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QQuickParticleDataHeapNode": ["address"],
+    "ritual_list_add_QQuickParticleDataHeapNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuickParticleDataHeapNode": ["long long", "address"],
+    "ritual_list_at_QQuickParticleDataHeapNode": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuickParticleDataHeapNode": ["nothing", "address"]
   }
 }

@@ -254,3 +254,54 @@ void ritual_drop_QShader__QShader_SeparateToCombinedImageSamplerMappingList(
     QShader::SeparateToCombinedImageSamplerMappingList *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QShaderPrivate * QShader::d
+extern "C" Q_DECL_EXPORT
+QShaderPrivate *ritual_get_7QShader1d(QShader *self) {
+  return self->d;
+}
+
+//  writes the data member QShaderPrivate * QShader::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QShader1d(QShader *self, QShaderPrivate *value) {
+  self->d = value;
+}
+
+//  QList<QShader::Variant>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QShader::Variant> *ritual_list_make_QShader__Variant() {
+  return new QList<QShader::Variant>();
+}
+
+//  void QList<QShader::Variant>::append(const QShader::Variant &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QShader__Variant(
+    QList<QShader::Variant> *self,
+    QShader::Variant element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QShader::Variant>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QShader__Variant(
+    const QList<QShader::Variant> *self) {
+  return self->size();
+}
+
+//  const QShader::Variant &QList<QShader::Variant>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QShader::Variant ritual_list_at_QShader__Variant(
+    const QList<QShader::Variant> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QShader::Variant>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QShader__Variant(QList<QShader::Variant> *self) {
+  delete self;
+}

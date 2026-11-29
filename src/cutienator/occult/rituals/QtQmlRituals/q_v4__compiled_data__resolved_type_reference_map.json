@@ -10,6 +10,10 @@
     ],
     "ritual_ZN3QV412CompiledData24ResolvedTypeReferenceMapD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV412CompiledData24ResolvedTypeReferenceMapC1Ev": ["address"],
+    "ritual_ZN3QV412CompiledData24ResolvedTypeReferenceMapC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

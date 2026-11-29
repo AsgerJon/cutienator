@@ -191,3 +191,47 @@ void ritual_drop_Qt3DRender_QTextureDataUpdate__Qt3DRender_QTextureImageDataPtr(
     Qt3DRender::QTextureImageDataPtr *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<Qt3DRender::QTextureDataUpdate>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QTextureDataUpdate> *ritual_list_make_Qt3DRender__QTextureDataUpdate() {
+  return new QList<Qt3DRender::QTextureDataUpdate>();
+}
+
+//  void QList<Qt3DRender::QTextureDataUpdate>::append(const
+//      Qt3DRender::QTextureDataUpdate &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DRender__QTextureDataUpdate(
+    QList<Qt3DRender::QTextureDataUpdate> *self,
+    const Qt3DRender::QTextureDataUpdate *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<Qt3DRender::QTextureDataUpdate>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DRender__QTextureDataUpdate(
+    const QList<Qt3DRender::QTextureDataUpdate> *self) {
+  return self->size();
+}
+
+//  const Qt3DRender::QTextureDataUpdate
+//      &QList<Qt3DRender::QTextureDataUpdate>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTextureDataUpdate *ritual_list_at_Qt3DRender__QTextureDataUpdate(
+    const QList<Qt3DRender::QTextureDataUpdate> *self,
+    long long index) {
+  return new Qt3DRender::QTextureDataUpdate(self->at(index));
+}
+
+//  QList<Qt3DRender::QTextureDataUpdate>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DRender__QTextureDataUpdate(
+    QList<Qt3DRender::QTextureDataUpdate> *self) {
+  delete self;
+}

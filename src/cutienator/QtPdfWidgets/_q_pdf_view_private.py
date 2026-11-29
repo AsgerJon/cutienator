@@ -14,11 +14,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash, QList, QMetaObject
 from ..QtPdf import QPdfDocument
+from . import QPdfView
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -26,13 +31,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QPointF, QRect, QSize
   from ..QtGui import QImage, QTransform
   from ..QtPdf import QPdfLink
-  from . import QPdfView
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QImage = WAIT['QImage']
-  QPdfView = WAIT['QPdfView']
   QPointF = WAIT['QPointF']
   QRect = WAIT['QRect']
   QSize = WAIT['QSize']
@@ -57,7 +60,13 @@ class QPdfViewPrivate(CuteMixin, metaclass=MetaCute):
   'invalidateDocumentLayout', 'invalidatePageCache', 'yPositionForPage',
   'pagePosition', 'screenScaleTransform', 'calculateDocumentLayout',
   'updateDocumentLayout'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QPdfViewPrivate that Python can read
+  are attributes, 17 in all: 'q_ptr', 'm_pageNavigator', 'm_pageRenderer',
+  'm_pageMode', 'm_zoomMode', 'm_zoomFactor', 'm_currentSearchResultIndex',
+  'm_pageSpacing', 'm_documentMargins', 'm_blockPageScrolling',
+  'm_documentStatusChangedConnection', 'm_viewport', 'm_pageCache',
+  'm_cachedPagesLRU', 'm_pageCacheLimit', 'm_documentLayout',
+  'm_screenResolution'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,9 +112,10 @@ class QPdfViewPrivate(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QPdfViewPrivate::DocumentLayout yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QPdfViewPrivate::DocumentLayout yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QPdfViewPrivate::DocumentLayout that Python can read are attributes, 1 in
+    all: 'documentSize'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -151,6 +161,13 @@ class QPdfViewPrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QPdfViewPrivate::DocumentLayout, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    documentSize = Field()
 
     #  Virtual Variables
 
@@ -158,9 +175,43 @@ class QPdfViewPrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @documentSize.GET
+    def _getDocumentSize(self) -> QSize:
+      """
+      Reads Qt's data member 'QSize
+      QPdfViewPrivate::DocumentLayout::documentSize' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QPdfViewPrivate::DocumentLayout. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QSize
+      #      QPdfViewPrivate::DocumentLayout::documentSize
+      address = self.uglySide.call(
+          'ritual_get_15QPdfViewPrivate14DocumentLayout12documentSize',
+      )
+      from ..QtCore import QSize
+      return QSize._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @documentSize.SET
+    def _setDocumentSize(self, value: QSize) -> None:
+      """
+      Writes Qt's data member 'QSize
+      QPdfViewPrivate::DocumentLayout::documentSize'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QSize
+      if not isinstance(value, QSize):
+        raise TypeException('documentSize', value, QSize)
+      #  writes the data member QSize
+      #      QPdfViewPrivate::DocumentLayout::documentSize
+      self.uglySide.call(
+          'ritual_set_15QPdfViewPrivate14DocumentLayout12documentSize',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -170,9 +221,63 @@ class QPdfViewPrivate(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> DocumentLayout:
+      """
+      Gives a new QPdfViewPrivate::DocumentLayout made by Qt's copy
+      constructor: a C++ QPdfViewPrivate::DocumentLayout of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QPdfViewPrivate.DocumentLayout(self)
+
+    def __deepcopy__(self, memo: dict) -> DocumentLayout:
+      """As '__copy__': C++ copies a QPdfViewPrivate::DocumentLayout whole."""
+      return QPdfViewPrivate.DocumentLayout(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QPdfViewPrivate::DocumentLayout::DocumentLayout()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qpdfviewprivate-documentlayout.html
+      """
+      #  QPdfViewPrivate::DocumentLayout::DocumentLayout()
+      self._noteCreation(
+          QPdfViewPrivate.DocumentLayout, lambda: Rituals.call(
+              'ritual_ZN15QPdfViewPrivate14DocumentLayoutC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QPdfViewPrivate.DocumentLayout) -> None:
+      """
+      Notes what was given, for Qt's
+      'QPdfViewPrivate::DocumentLayout::DocumentLayout(const
+      QPdfViewPrivate::DocumentLayout &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qpdfviewprivate-documentlayout.html
+
+      Parameters
+      ----------
+
+      other : QPdfViewPrivate.DocumentLayout
+        Passed on as a value: Qt reads the C++
+        QPdfViewPrivate::DocumentLayout, which stays Python's own.
+      """
+      #  QPdfViewPrivate::DocumentLayout::DocumentLayout(const
+      #      QPdfViewPrivate::DocumentLayout &other)
+      self._noteCreation(
+          QPdfViewPrivate.DocumentLayout, lambda: Rituals.call(
+              'ritual_ZN15QPdfViewPrivate14DocumentLayoutC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -217,12 +322,231 @@ class QPdfViewPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPdfViewPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
+  m_pageNavigator = Field()
+  m_pageRenderer = Field()
+  m_pageMode = Field()
+  m_zoomMode = Field()
+  m_zoomFactor = Field()
+  m_currentSearchResultIndex = Field()
+  m_pageSpacing = Field()
+  m_documentMargins = Field()
+  m_blockPageScrolling = Field()
+  m_documentStatusChangedConnection = Field()
+  m_viewport = Field()
+  m_pageCache = Field()
+  m_cachedPagesLRU = Field()
+  m_pageCacheLimit = Field()
+  m_documentLayout = Field()
+  m_screenResolution = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QPdfView]:
+    """
+    Reads Qt's data member 'QPdfView * QPdfViewPrivate::q_ptr'.
+    """
+    #  reads the data member QPdfView * QPdfViewPrivate::q_ptr
+    address = self.uglySide.call('ritual_get_15QPdfViewPrivate5q_ptr')
+    return QPdfView._cuteAt(address)
+
+  @m_pageNavigator.GET
+  def _getM_pageNavigator(self) -> Optional[QPdfPageNavigator]:
+    """
+    Reads Qt's data member 'QPdfPageNavigator *
+    QPdfViewPrivate::m_pageNavigator'.
+    """
+    #  reads the data member QPdfPageNavigator *
+    #      QPdfViewPrivate::m_pageNavigator
+    address = self.uglySide.call(
+        'ritual_get_15QPdfViewPrivate15m_pageNavigator',
+    )
+    from ..QtPdf import QPdfPageNavigator
+    return QPdfPageNavigator._cuteAt(address)
+
+  @m_pageRenderer.GET
+  def _getM_pageRenderer(self) -> Optional[QPdfPageRenderer]:
+    """
+    Reads Qt's data member 'QPdfPageRenderer *
+    QPdfViewPrivate::m_pageRenderer'.
+    """
+    #  reads the data member QPdfPageRenderer *
+    #      QPdfViewPrivate::m_pageRenderer
+    address = self.uglySide.call(
+        'ritual_get_15QPdfViewPrivate14m_pageRenderer',
+    )
+    from ..QtPdf import QPdfPageRenderer
+    return QPdfPageRenderer._cuteAt(address)
+
+  @m_pageMode.GET
+  def _getM_pageMode(self) -> QPdfView.PageMode:
+    """
+    Reads Qt's data member 'QPdfView::PageMode QPdfViewPrivate::m_pageMode'.
+    """
+    #  reads the data member QPdfView::PageMode QPdfViewPrivate::m_pageMode
+    return QPdfView.PageMode(self.uglySide.call(
+        'ritual_get_15QPdfViewPrivate10m_pageMode',
+    ))
+
+  @m_zoomMode.GET
+  def _getM_zoomMode(self) -> QPdfView.ZoomMode:
+    """
+    Reads Qt's data member 'QPdfView::ZoomMode QPdfViewPrivate::m_zoomMode'.
+    """
+    #  reads the data member QPdfView::ZoomMode QPdfViewPrivate::m_zoomMode
+    return QPdfView.ZoomMode(self.uglySide.call(
+        'ritual_get_15QPdfViewPrivate10m_zoomMode',
+    ))
+
+  @m_zoomFactor.GET
+  def _getM_zoomFactor(self) -> float:
+    """
+    Reads Qt's data member 'qreal QPdfViewPrivate::m_zoomFactor'.
+    """
+    #  reads the data member qreal QPdfViewPrivate::m_zoomFactor
+    return self.uglySide.call('ritual_get_15QPdfViewPrivate12m_zoomFactor')
+
+  @m_currentSearchResultIndex.GET
+  def _getM_currentSearchResultIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QPdfViewPrivate::m_currentSearchResultIndex'.
+    """
+    #  reads the data member int QPdfViewPrivate::m_currentSearchResultIndex
+    return self.uglySide.call(
+        'ritual_get_15QPdfViewPrivate26m_currentSearchResultIndex',
+    )
+
+  @m_pageSpacing.GET
+  def _getM_pageSpacing(self) -> int:
+    """
+    Reads Qt's data member 'int QPdfViewPrivate::m_pageSpacing'.
+    """
+    #  reads the data member int QPdfViewPrivate::m_pageSpacing
+    return self.uglySide.call('ritual_get_15QPdfViewPrivate13m_pageSpacing')
+
+  @m_documentMargins.GET
+  def _getM_documentMargins(self) -> QMargins:
+    """
+    Reads Qt's data member 'QMargins QPdfViewPrivate::m_documentMargins' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPdfViewPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QMargins QPdfViewPrivate::m_documentMargins
+    address = self.uglySide.call(
+        'ritual_get_15QPdfViewPrivate17m_documentMargins',
+    )
+    from ..QtCore import QMargins
+    return QMargins._cuteInside(address, self)
+
+  @m_blockPageScrolling.GET
+  def _getM_blockPageScrolling(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPdfViewPrivate::m_blockPageScrolling'.
+    """
+    #  reads the data member bool QPdfViewPrivate::m_blockPageScrolling
+    return self.uglySide.call(
+        'ritual_get_15QPdfViewPrivate20m_blockPageScrolling',
+    )
+
+  @m_documentStatusChangedConnection.GET
+  def _getM_documentStatusChangedConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QPdfViewPrivate::m_documentStatusChangedConnection' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QPdfViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QPdfViewPrivate::m_documentStatusChangedConnection
+    address = self.uglySide.call(
+        'ritual_get_15QPdfViewPrivate33m_documentStatusChangedConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @m_viewport.GET
+  def _getM_viewport(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QPdfViewPrivate::m_viewport' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QPdfViewPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRect QPdfViewPrivate::m_viewport
+    address = self.uglySide.call('ritual_get_15QPdfViewPrivate10m_viewport')
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @m_pageCache.GET
+  def _getM_pageCache(self) -> QHash[int, QImage]:
+    """
+    Reads Qt's data member 'QHash<int, QImage> QPdfViewPrivate::m_pageCache'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QPdfViewPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QHash<int, QImage> QPdfViewPrivate::m_pageCache
+    address = self.uglySide.call('ritual_get_15QPdfViewPrivate11m_pageCache')
+    from ..QtGui import QImage
+    return QHash[int, QImage]._cuteInside(address, self)
+
+  @m_cachedPagesLRU.GET
+  def _getM_cachedPagesLRU(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> QPdfViewPrivate::m_cachedPagesLRU' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPdfViewPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<int> QPdfViewPrivate::m_cachedPagesLRU
+    address = self.uglySide.call(
+        'ritual_get_15QPdfViewPrivate16m_cachedPagesLRU',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @m_pageCacheLimit.GET
+  def _getM_pageCacheLimit(self) -> int:
+    """
+    Reads Qt's data member 'int QPdfViewPrivate::m_pageCacheLimit'.
+    """
+    #  reads the data member int QPdfViewPrivate::m_pageCacheLimit
+    return self.uglySide.call(
+        'ritual_get_15QPdfViewPrivate16m_pageCacheLimit',
+    )
+
+  @m_documentLayout.GET
+  def _getM_documentLayout(self) -> DocumentLayout:
+    """
+    Reads Qt's data member 'QPdfViewPrivate::DocumentLayout
+    QPdfViewPrivate::m_documentLayout' in place: what it gives stands for the
+    member itself, and a change made through it changes this QPdfViewPrivate.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member DocumentLayout QPdfViewPrivate::m_documentLayout
+    address = self.uglySide.call(
+        'ritual_get_15QPdfViewPrivate16m_documentLayout',
+    )
+    return QPdfViewPrivate.DocumentLayout._cuteInside(address, self)
+
+  @m_screenResolution.GET
+  def _getM_screenResolution(self) -> float:
+    """
+    Reads Qt's data member 'qreal QPdfViewPrivate::m_screenResolution'.
+    """
+    #  reads the data member qreal QPdfViewPrivate::m_screenResolution
+    return self.uglySide.call(
+        'ritual_get_15QPdfViewPrivate18m_screenResolution',
+    )
 
   @overload(int)
   def yPositionForPage(self, page: int) -> float:
@@ -295,6 +619,255 @@ class QPdfViewPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QPdfView) -> None:
+    """
+    Writes Qt's data member 'QPdfView * QPdfViewPrivate::q_ptr'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QPdfView, NoneType)):
+      raise TypeException('q_ptr', value, QPdfView, NoneType)
+    #  writes the data member QPdfView * QPdfViewPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_15QPdfViewPrivate5q_ptr', self._addressOf(value),
+    )
+
+  @m_pageNavigator.SET
+  def _setM_pageNavigator(self, value: QPdfPageNavigator) -> None:
+    """
+    Writes Qt's data member 'QPdfPageNavigator *
+    QPdfViewPrivate::m_pageNavigator'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtPdf import QPdfPageNavigator
+    if not isinstance(value, (QPdfPageNavigator, NoneType)):
+      raise TypeException(
+          'm_pageNavigator', value, QPdfPageNavigator, NoneType)
+    #  writes the data member QPdfPageNavigator *
+    #      QPdfViewPrivate::m_pageNavigator
+    self.uglySide.call(
+        'ritual_set_15QPdfViewPrivate15m_pageNavigator',
+        self._addressOf(value),
+    )
+
+  @m_pageRenderer.SET
+  def _setM_pageRenderer(self, value: QPdfPageRenderer) -> None:
+    """
+    Writes Qt's data member 'QPdfPageRenderer *
+    QPdfViewPrivate::m_pageRenderer'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtPdf import QPdfPageRenderer
+    if not isinstance(value, (QPdfPageRenderer, NoneType)):
+      raise TypeException(
+          'm_pageRenderer', value, QPdfPageRenderer, NoneType)
+    #  writes the data member QPdfPageRenderer *
+    #      QPdfViewPrivate::m_pageRenderer
+    self.uglySide.call(
+        'ritual_set_15QPdfViewPrivate14m_pageRenderer',
+        self._addressOf(value),
+    )
+
+  @m_pageMode.SET
+  def _setM_pageMode(self, value: QPdfView.PageMode) -> None:
+    """
+    Writes Qt's data member 'QPdfView::PageMode QPdfViewPrivate::m_pageMode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QPdfView.PageMode):
+      raise TypeException('m_pageMode', value, QPdfView.PageMode)
+    #  writes the data member QPdfView::PageMode QPdfViewPrivate::m_pageMode
+    self.uglySide.call(
+        'ritual_set_15QPdfViewPrivate10m_pageMode', value.value,
+    )
+
+  @m_zoomMode.SET
+  def _setM_zoomMode(self, value: QPdfView.ZoomMode) -> None:
+    """
+    Writes Qt's data member 'QPdfView::ZoomMode QPdfViewPrivate::m_zoomMode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QPdfView.ZoomMode):
+      raise TypeException('m_zoomMode', value, QPdfView.ZoomMode)
+    #  writes the data member QPdfView::ZoomMode QPdfViewPrivate::m_zoomMode
+    self.uglySide.call(
+        'ritual_set_15QPdfViewPrivate10m_zoomMode', value.value,
+    )
+
+  @m_zoomFactor.SET
+  def _setM_zoomFactor(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QPdfViewPrivate::m_zoomFactor'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_zoomFactor', value, int, float)
+    #  writes the data member qreal QPdfViewPrivate::m_zoomFactor
+    self.uglySide.call('ritual_set_15QPdfViewPrivate12m_zoomFactor', value)
+
+  @m_currentSearchResultIndex.SET
+  def _setM_currentSearchResultIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QPdfViewPrivate::m_currentSearchResultIndex'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currentSearchResultIndex', value, int)
+    #  writes the data member int QPdfViewPrivate::m_currentSearchResultIndex
+    self.uglySide.call(
+        'ritual_set_15QPdfViewPrivate26m_currentSearchResultIndex', value,
+    )
+
+  @m_pageSpacing.SET
+  def _setM_pageSpacing(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPdfViewPrivate::m_pageSpacing'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_pageSpacing', value, int)
+    #  writes the data member int QPdfViewPrivate::m_pageSpacing
+    self.uglySide.call('ritual_set_15QPdfViewPrivate13m_pageSpacing', value)
+
+  @m_documentMargins.SET
+  def _setM_documentMargins(self, value: QMargins) -> None:
+    """
+    Writes Qt's data member 'QMargins QPdfViewPrivate::m_documentMargins'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMargins
+    if not isinstance(value, QMargins):
+      raise TypeException('m_documentMargins', value, QMargins)
+    #  writes the data member QMargins QPdfViewPrivate::m_documentMargins
+    self.uglySide.call(
+        'ritual_set_15QPdfViewPrivate17m_documentMargins',
+        self._valueOf(value, 'QMargins'),
+    )
+
+  @m_blockPageScrolling.SET
+  def _setM_blockPageScrolling(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPdfViewPrivate::m_blockPageScrolling'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_blockPageScrolling', value, bool)
+    #  writes the data member bool QPdfViewPrivate::m_blockPageScrolling
+    self.uglySide.call(
+        'ritual_set_15QPdfViewPrivate20m_blockPageScrolling', value,
+    )
+
+  @m_documentStatusChangedConnection.SET
+  def _setM_documentStatusChangedConnection(
+      self,
+      value: QMetaObject.Connection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QPdfViewPrivate::m_documentStatusChangedConnection'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_documentStatusChangedConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QPdfViewPrivate::m_documentStatusChangedConnection
+    self.uglySide.call(
+        'ritual_set_15QPdfViewPrivate33m_documentStatusChangedConnection',
+        self._valueOf(value),
+    )
+
+  @m_viewport.SET
+  def _setM_viewport(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QPdfViewPrivate::m_viewport'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_viewport', value, QRect)
+    #  writes the data member QRect QPdfViewPrivate::m_viewport
+    self.uglySide.call(
+        'ritual_set_15QPdfViewPrivate10m_viewport', self._valueOf(value),
+    )
+
+  @m_pageCache.SET
+  def _setM_pageCache(self, value: QHash[int, QImage]) -> None:
+    """
+    Writes Qt's data member 'QHash<int, QImage>
+    QPdfViewPrivate::m_pageCache'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if isinstance(value, (list, tuple)):
+      value = QHash[int, QImage](value)
+    if not isinstance(value, QHash[int, QImage]):
+      raise TypeException('m_pageCache', value, QHash[int, QImage])
+    #  writes the data member QHash<int, QImage> QPdfViewPrivate::m_pageCache
+    self.uglySide.call(
+        'ritual_set_15QPdfViewPrivate11m_pageCache', self._valueOf(value),
+    )
+
+  @m_cachedPagesLRU.SET
+  def _setM_cachedPagesLRU(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int> QPdfViewPrivate::m_cachedPagesLRU'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('m_cachedPagesLRU', value, QList[int])
+    #  writes the data member QList<int> QPdfViewPrivate::m_cachedPagesLRU
+    self.uglySide.call(
+        'ritual_set_15QPdfViewPrivate16m_cachedPagesLRU',
+        self._valueOf(value),
+    )
+
+  @m_pageCacheLimit.SET
+  def _setM_pageCacheLimit(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPdfViewPrivate::m_pageCacheLimit'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_pageCacheLimit', value, int)
+    #  writes the data member int QPdfViewPrivate::m_pageCacheLimit
+    self.uglySide.call(
+        'ritual_set_15QPdfViewPrivate16m_pageCacheLimit', value,
+    )
+
+  @m_documentLayout.SET
+  def _setM_documentLayout(self, value: DocumentLayout) -> None:
+    """
+    Writes Qt's data member 'QPdfViewPrivate::DocumentLayout
+    QPdfViewPrivate::m_documentLayout'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QPdfViewPrivate.DocumentLayout):
+      raise TypeException(
+          'm_documentLayout', value, QPdfViewPrivate.DocumentLayout)
+    #  writes the data member DocumentLayout
+    #      QPdfViewPrivate::m_documentLayout
+    self.uglySide.call(
+        'ritual_set_15QPdfViewPrivate16m_documentLayout',
+        self._valueOf(value),
+    )
+
+  @m_screenResolution.SET
+  def _setM_screenResolution(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QPdfViewPrivate::m_screenResolution'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_screenResolution', value, int, float)
+    #  writes the data member qreal QPdfViewPrivate::m_screenResolution
+    self.uglySide.call(
+        'ritual_set_15QPdfViewPrivate18m_screenResolution', value,
+    )
 
   @overload(QRect)
   def setViewport(self, viewport: QRect) -> None:
@@ -384,7 +957,6 @@ class QPdfViewPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QPdfView *QPdfViewPrivate::q_func()
     address = self.uglySide.call('ritual_ZN15QPdfViewPrivate6q_funcEv')
-    from . import QPdfView
     return QPdfView._cuteAt(address)
 
   def init(self) -> None:

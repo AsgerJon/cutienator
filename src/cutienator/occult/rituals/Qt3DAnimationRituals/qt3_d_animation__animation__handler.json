@@ -65,6 +65,12 @@
     ],
     "ritual_drop_Qt3DAnimation_Animation_Handler__std_vector_Qt3DCore_QAspectJobPtr": [
       "nothing", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation7Handler16m_simulationTime": [
+      "long long", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation7Handler16m_simulationTime": [
+      "nothing", "address", "long long"
     ]
   }
 }

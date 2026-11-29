@@ -31,3 +31,201 @@ void ritual_ZN12PieSliceDataD1Ev(PieSliceData *self) {
 }
 
 #endif  // QT_CONFIG(charts_pie_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_pie_chart)
+#include <QtCore/qstring.h>
+#include <QtCore/qpoint.h>
+
+//  PieSliceData::PieSliceData(const PieSliceData &other)
+extern "C" Q_DECL_EXPORT
+PieSliceData *ritual_ZN12PieSliceDataC1ERKS_(const PieSliceData *other) {
+  return new PieSliceData(*other);
+}
+
+//  reads the data member qreal PieSliceData::m_value
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12PieSliceData7m_value(PieSliceData *self) {
+  return self->m_value;
+}
+
+//  writes the data member qreal PieSliceData::m_value
+extern "C" Q_DECL_EXPORT
+void ritual_set_12PieSliceData7m_value(PieSliceData *self, qreal value) {
+  self->m_value = value;
+}
+
+//  reads the data member bool PieSliceData::m_isExploded
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12PieSliceData12m_isExploded(PieSliceData *self) {
+  return self->m_isExploded;
+}
+
+//  writes the data member bool PieSliceData::m_isExploded
+extern "C" Q_DECL_EXPORT
+void ritual_set_12PieSliceData12m_isExploded(
+    PieSliceData *self,
+    bool value) {
+  self->m_isExploded = value;
+}
+
+//  reads the data member qreal PieSliceData::m_explodeDistanceFactor
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12PieSliceData23m_explodeDistanceFactor(
+    PieSliceData *self) {
+  return self->m_explodeDistanceFactor;
+}
+
+//  writes the data member qreal PieSliceData::m_explodeDistanceFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_12PieSliceData23m_explodeDistanceFactor(
+    PieSliceData *self,
+    qreal value) {
+  self->m_explodeDistanceFactor = value;
+}
+
+//  reads the data member bool PieSliceData::m_isLabelVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12PieSliceData16m_isLabelVisible(PieSliceData *self) {
+  return self->m_isLabelVisible;
+}
+
+//  writes the data member bool PieSliceData::m_isLabelVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_12PieSliceData16m_isLabelVisible(
+    PieSliceData *self,
+    bool value) {
+  self->m_isLabelVisible = value;
+}
+
+//  reads the data member QString PieSliceData::m_labelText
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_12PieSliceData11m_labelText(PieSliceData *self) {
+  return new QString(self->m_labelText);
+}
+
+//  writes the data member QString PieSliceData::m_labelText
+extern "C" Q_DECL_EXPORT
+void ritual_set_12PieSliceData11m_labelText(
+    PieSliceData *self,
+    const QString *value) {
+  self->m_labelText = *value;
+}
+
+//  reads the data member QPieSlice::LabelPosition
+//      PieSliceData::m_labelPosition
+extern "C" Q_DECL_EXPORT
+QPieSlice::LabelPosition ritual_get_12PieSliceData15m_labelPosition(
+    PieSliceData *self) {
+  return self->m_labelPosition;
+}
+
+//  writes the data member QPieSlice::LabelPosition
+//      PieSliceData::m_labelPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_12PieSliceData15m_labelPosition(
+    PieSliceData *self,
+    QPieSlice::LabelPosition value) {
+  self->m_labelPosition = value;
+}
+
+//  reads the data member qreal PieSliceData::m_labelArmLengthFactor
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12PieSliceData22m_labelArmLengthFactor(PieSliceData *self) {
+  return self->m_labelArmLengthFactor;
+}
+
+//  writes the data member qreal PieSliceData::m_labelArmLengthFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_12PieSliceData22m_labelArmLengthFactor(
+    PieSliceData *self,
+    qreal value) {
+  self->m_labelArmLengthFactor = value;
+}
+
+//  reads the data member qreal PieSliceData::m_percentage
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12PieSliceData12m_percentage(PieSliceData *self) {
+  return self->m_percentage;
+}
+
+//  writes the data member qreal PieSliceData::m_percentage
+extern "C" Q_DECL_EXPORT
+void ritual_set_12PieSliceData12m_percentage(
+    PieSliceData *self,
+    qreal value) {
+  self->m_percentage = value;
+}
+
+//  reads the data member QPointF PieSliceData::m_center
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_12PieSliceData8m_center(PieSliceData *self) {
+  return &self->m_center;
+}
+
+//  writes the data member QPointF PieSliceData::m_center
+extern "C" Q_DECL_EXPORT
+void ritual_set_12PieSliceData8m_center(
+    PieSliceData *self,
+    const QPointF *value) {
+  self->m_center = *value;
+}
+
+//  reads the data member qreal PieSliceData::m_radius
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12PieSliceData8m_radius(PieSliceData *self) {
+  return self->m_radius;
+}
+
+//  writes the data member qreal PieSliceData::m_radius
+extern "C" Q_DECL_EXPORT
+void ritual_set_12PieSliceData8m_radius(PieSliceData *self, qreal value) {
+  self->m_radius = value;
+}
+
+//  reads the data member qreal PieSliceData::m_startAngle
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12PieSliceData12m_startAngle(PieSliceData *self) {
+  return self->m_startAngle;
+}
+
+//  writes the data member qreal PieSliceData::m_startAngle
+extern "C" Q_DECL_EXPORT
+void ritual_set_12PieSliceData12m_startAngle(
+    PieSliceData *self,
+    qreal value) {
+  self->m_startAngle = value;
+}
+
+//  reads the data member qreal PieSliceData::m_angleSpan
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12PieSliceData11m_angleSpan(PieSliceData *self) {
+  return self->m_angleSpan;
+}
+
+//  writes the data member qreal PieSliceData::m_angleSpan
+extern "C" Q_DECL_EXPORT
+void ritual_set_12PieSliceData11m_angleSpan(
+    PieSliceData *self,
+    qreal value) {
+  self->m_angleSpan = value;
+}
+
+//  reads the data member qreal PieSliceData::m_holeRadius
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12PieSliceData12m_holeRadius(PieSliceData *self) {
+  return self->m_holeRadius;
+}
+
+//  writes the data member qreal PieSliceData::m_holeRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_12PieSliceData12m_holeRadius(
+    PieSliceData *self,
+    qreal value) {
+  self->m_holeRadius = value;
+}
+
+#endif  // QT_CONFIG(charts_pie_chart)

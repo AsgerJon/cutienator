@@ -5,6 +5,36 @@
     "lost."
   ],
   "sigils": {
-    "ritual_ZN9QRhiStatsD1Ev": ["nothing", "address"]
+    "ritual_ZN9QRhiStatsD1Ev": ["nothing", "address"],
+    "ritual_ZN9QRhiStatsC1Ev": ["address"],
+    "ritual_ZN9QRhiStatsC1ERKS_": ["address", "address"],
+    "ritual_get_9QRhiStats25totalPipelineCreationTime": [
+      "long long", "address"
+    ],
+    "ritual_set_9QRhiStats25totalPipelineCreationTime": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_9QRhiStats10blockCount": ["unsigned int", "address"],
+    "ritual_set_9QRhiStats10blockCount": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiStats10allocCount": ["unsigned int", "address"],
+    "ritual_set_9QRhiStats10allocCount": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiStats9usedBytes": ["unsigned long long", "address"],
+    "ritual_set_9QRhiStats9usedBytes": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_9QRhiStats11unusedBytes": ["unsigned long long", "address"],
+    "ritual_set_9QRhiStats11unusedBytes": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_9QRhiStats15totalUsageBytes": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_9QRhiStats15totalUsageBytes": [
+      "nothing", "address", "unsigned long long"
+    ]
   }
 }

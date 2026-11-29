@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -41,7 +43,9 @@ class UiPragmaValueList(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::UiPragmaValueList that has a ritual and
   that Python can call so far, 3 names in all: 'firstSourceLocation',
   'lastSourceLocation', 'finish'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQmlJS::AST::UiPragmaValueList that
+  Python can read are attributes, 3 in all: 'value', 'next', 'location'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,12 +92,61 @@ class UiPragmaValueList(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::UiPragmaValueList, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  value = Field()
+  next = Field()
+  location = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @value.GET
+  def _getValue(self) -> str:
+    """
+    Reads Qt's data member 'QStringView
+    QQmlJS::AST::UiPragmaValueList::value'.
+    """
+    #  reads the data member QStringView
+    #      QQmlJS::AST::UiPragmaValueList::value
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS3AST17UiPragmaValueList5value',
+    )
+
+  @next.GET
+  def _getNext(self) -> Optional[UiPragmaValueList]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::UiPragmaValueList *
+    QQmlJS::AST::UiPragmaValueList::next'.
+    """
+    #  reads the data member UiPragmaValueList *
+    #      QQmlJS::AST::UiPragmaValueList::next
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST17UiPragmaValueList4next',
+    )
+    return UiPragmaValueList._cuteAt(address)
+
+  @location.GET
+  def _getLocation(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPragmaValueList::location' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::UiPragmaValueList. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiPragmaValueList::location
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST17UiPragmaValueList8location',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -149,6 +202,53 @@ class UiPragmaValueList(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @value.SET
+  def _setValue(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QStringView
+    QQmlJS::AST::UiPragmaValueList::value'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('value', value, str)
+    #  writes the data member QStringView
+    #      QQmlJS::AST::UiPragmaValueList::value
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST17UiPragmaValueList5value', value,
+    )
+
+  @next.SET
+  def _setNext(self, value: UiPragmaValueList) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::UiPragmaValueList *
+    QQmlJS::AST::UiPragmaValueList::next'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (UiPragmaValueList, NoneType)):
+      raise TypeException('next', value, UiPragmaValueList, NoneType)
+    #  writes the data member UiPragmaValueList *
+    #      QQmlJS::AST::UiPragmaValueList::next
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST17UiPragmaValueList4next',
+        self._addressOf(value),
+    )
+
+  @location.SET
+  def _setLocation(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPragmaValueList::location'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('location', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiPragmaValueList::location
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST17UiPragmaValueList8location',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

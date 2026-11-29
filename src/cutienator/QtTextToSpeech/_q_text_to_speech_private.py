@@ -15,9 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
-from ..QtCore import QObjectPrivate
+from ..QtCore import QMetaObject, QObjectPrivate
 from . import QTextToSpeech
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -42,7 +44,11 @@ class QTextToSpeechPrivate(QObjectPrivate):
   Every function of Qt's QTextToSpeechPrivate that has a ritual and that
   Python can call so far, 3 names in all: 'q_func', 'updateState',
   'disconnectSynthesizeFunctor'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QTextToSpeechPrivate that Python can
+  read are attributes, 11 in all: 'q_ptr', 'm_plugin', 'm_providerName',
+  'm_metaData', 'm_state', 'm_synthesizeConnection', 'm_utteranceCounter',
+  'm_currentUtterance', 'm_storedPitch', 'm_storedVolume', 'm_storedRate';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,6 +57,9 @@ class QTextToSpeechPrivate(QObjectPrivate):
     in Python what 'QTextToSpeech *QTextToSpeechPrivate::q_func()' takes.
   - Qt's 'QTextToSpeechPrivate::~QTextToSpeechPrivate()': the destructor:
     Python never removes a C++ QTextToSpeechPrivate.
+  - Qt's 'reads the data member QtPrivate::QSlotObjectBase *
+    QTextToSpeechPrivate::m_slotObject': gives 'QtPrivate::QSlotObjectBase',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -99,6 +108,22 @@ class QTextToSpeechPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTextToSpeechPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
+  m_plugin = Field()
+  m_providerName = Field()
+  m_metaData = Field()
+  m_state = Field()
+  m_synthesizeConnection = Field()
+  m_utteranceCounter = Field()
+  m_currentUtterance = Field()
+  m_storedPitch = Field()
+  m_storedVolume = Field()
+  m_storedRate = Field()
 
   #  Virtual Variables
 
@@ -106,9 +131,299 @@ class QTextToSpeechPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QTextToSpeech]:
+    """
+    Reads Qt's data member 'QTextToSpeech * QTextToSpeechPrivate::q_ptr'.
+    """
+    #  reads the data member QTextToSpeech * QTextToSpeechPrivate::q_ptr
+    address = self.uglySide.call('ritual_get_20QTextToSpeechPrivate5q_ptr')
+    return QTextToSpeech._cuteAt(address)
+
+  @m_plugin.GET
+  def _getM_plugin(self) -> Optional[QTextToSpeechPlugin]:
+    """
+    Reads Qt's data member 'QTextToSpeechPlugin *
+    QTextToSpeechPrivate::m_plugin'.
+    """
+    #  reads the data member QTextToSpeechPlugin *
+    #      QTextToSpeechPrivate::m_plugin
+    address = self.uglySide.call(
+        'ritual_get_20QTextToSpeechPrivate8m_plugin',
+    )
+    from . import QTextToSpeechPlugin
+    return QTextToSpeechPlugin._cuteAt(address)
+
+  @m_providerName.GET
+  def _getM_providerName(self) -> str:
+    """
+    Reads Qt's data member 'QString QTextToSpeechPrivate::m_providerName'.
+    """
+    #  reads the data member QString QTextToSpeechPrivate::m_providerName
+    return self.uglySide.call(
+        'ritual_get_20QTextToSpeechPrivate14m_providerName',
+    )
+
+  @m_metaData.GET
+  def _getM_metaData(self) -> QCborMap:
+    """
+    Reads Qt's data member 'QCborMap QTextToSpeechPrivate::m_metaData' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QTextToSpeechPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QCborMap QTextToSpeechPrivate::m_metaData
+    address = self.uglySide.call(
+        'ritual_get_20QTextToSpeechPrivate10m_metaData',
+    )
+    from ..QtCore import QCborMap
+    return QCborMap._cuteInside(address, self)
+
+  @m_state.GET
+  def _getM_state(self) -> QTextToSpeech.State:
+    """
+    Reads Qt's data member 'QTextToSpeech::State
+    QTextToSpeechPrivate::m_state'.
+    """
+    #  reads the data member QTextToSpeech::State
+    #      QTextToSpeechPrivate::m_state
+    return QTextToSpeech.State(self.uglySide.call(
+        'ritual_get_20QTextToSpeechPrivate7m_state',
+    ))
+
+  @m_synthesizeConnection.GET
+  def _getM_synthesizeConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QTextToSpeechPrivate::m_synthesizeConnection' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QTextToSpeechPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QTextToSpeechPrivate::m_synthesizeConnection
+    address = self.uglySide.call(
+        'ritual_get_20QTextToSpeechPrivate22m_synthesizeConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @m_utteranceCounter.GET
+  def _getM_utteranceCounter(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype
+    QTextToSpeechPrivate::m_utteranceCounter'.
+    """
+    #  reads the data member qsizetype
+    #      QTextToSpeechPrivate::m_utteranceCounter
+    return self.uglySide.call(
+        'ritual_get_20QTextToSpeechPrivate18m_utteranceCounter',
+    )
+
+  @m_currentUtterance.GET
+  def _getM_currentUtterance(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype
+    QTextToSpeechPrivate::m_currentUtterance'.
+    """
+    #  reads the data member qsizetype
+    #      QTextToSpeechPrivate::m_currentUtterance
+    return self.uglySide.call(
+        'ritual_get_20QTextToSpeechPrivate18m_currentUtterance',
+    )
+
+  @m_storedPitch.GET
+  def _getM_storedPitch(self) -> float:
+    """
+    Reads Qt's data member 'double QTextToSpeechPrivate::m_storedPitch'.
+    """
+    #  reads the data member double QTextToSpeechPrivate::m_storedPitch
+    return self.uglySide.call(
+        'ritual_get_20QTextToSpeechPrivate13m_storedPitch',
+    )
+
+  @m_storedVolume.GET
+  def _getM_storedVolume(self) -> float:
+    """
+    Reads Qt's data member 'double QTextToSpeechPrivate::m_storedVolume'.
+    """
+    #  reads the data member double QTextToSpeechPrivate::m_storedVolume
+    return self.uglySide.call(
+        'ritual_get_20QTextToSpeechPrivate14m_storedVolume',
+    )
+
+  @m_storedRate.GET
+  def _getM_storedRate(self) -> float:
+    """
+    Reads Qt's data member 'double QTextToSpeechPrivate::m_storedRate'.
+    """
+    #  reads the data member double QTextToSpeechPrivate::m_storedRate
+    return self.uglySide.call(
+        'ritual_get_20QTextToSpeechPrivate12m_storedRate',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QTextToSpeech) -> None:
+    """
+    Writes Qt's data member 'QTextToSpeech * QTextToSpeechPrivate::q_ptr'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QTextToSpeech, NoneType)):
+      raise TypeException('q_ptr', value, QTextToSpeech, NoneType)
+    #  writes the data member QTextToSpeech * QTextToSpeechPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_20QTextToSpeechPrivate5q_ptr', self._addressOf(value),
+    )
+
+  @m_plugin.SET
+  def _setM_plugin(self, value: QTextToSpeechPlugin) -> None:
+    """
+    Writes Qt's data member 'QTextToSpeechPlugin *
+    QTextToSpeechPrivate::m_plugin'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QTextToSpeechPlugin
+    if not isinstance(value, (QTextToSpeechPlugin, NoneType)):
+      raise TypeException('m_plugin', value, QTextToSpeechPlugin, NoneType)
+    #  writes the data member QTextToSpeechPlugin *
+    #      QTextToSpeechPrivate::m_plugin
+    self.uglySide.call(
+        'ritual_set_20QTextToSpeechPrivate8m_plugin', self._addressOf(value),
+    )
+
+  @m_providerName.SET
+  def _setM_providerName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QTextToSpeechPrivate::m_providerName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_providerName', value, str)
+    #  writes the data member QString QTextToSpeechPrivate::m_providerName
+    self.uglySide.call(
+        'ritual_set_20QTextToSpeechPrivate14m_providerName', value,
+    )
+
+  @m_metaData.SET
+  def _setM_metaData(self, value: QCborMap) -> None:
+    """
+    Writes Qt's data member 'QCborMap QTextToSpeechPrivate::m_metaData'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QCborMap
+    if not isinstance(value, QCborMap):
+      raise TypeException('m_metaData', value, QCborMap)
+    #  writes the data member QCborMap QTextToSpeechPrivate::m_metaData
+    self.uglySide.call(
+        'ritual_set_20QTextToSpeechPrivate10m_metaData',
+        self._valueOf(value),
+    )
+
+  @m_state.SET
+  def _setM_state(self, value: QTextToSpeech.State) -> None:
+    """
+    Writes Qt's data member 'QTextToSpeech::State
+    QTextToSpeechPrivate::m_state'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QTextToSpeech.State):
+      raise TypeException('m_state', value, QTextToSpeech.State)
+    #  writes the data member QTextToSpeech::State
+    #      QTextToSpeechPrivate::m_state
+    self.uglySide.call(
+        'ritual_set_20QTextToSpeechPrivate7m_state', value.value,
+    )
+
+  @m_synthesizeConnection.SET
+  def _setM_synthesizeConnection(
+      self,
+      value: QMetaObject.Connection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QTextToSpeechPrivate::m_synthesizeConnection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_synthesizeConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QTextToSpeechPrivate::m_synthesizeConnection
+    self.uglySide.call(
+        'ritual_set_20QTextToSpeechPrivate22m_synthesizeConnection',
+        self._valueOf(value),
+    )
+
+  @m_utteranceCounter.SET
+  def _setM_utteranceCounter(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype
+    QTextToSpeechPrivate::m_utteranceCounter'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_utteranceCounter', value, int)
+    #  writes the data member qsizetype
+    #      QTextToSpeechPrivate::m_utteranceCounter
+    self.uglySide.call(
+        'ritual_set_20QTextToSpeechPrivate18m_utteranceCounter', value,
+    )
+
+  @m_currentUtterance.SET
+  def _setM_currentUtterance(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype
+    QTextToSpeechPrivate::m_currentUtterance'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currentUtterance', value, int)
+    #  writes the data member qsizetype
+    #      QTextToSpeechPrivate::m_currentUtterance
+    self.uglySide.call(
+        'ritual_set_20QTextToSpeechPrivate18m_currentUtterance', value,
+    )
+
+  @m_storedPitch.SET
+  def _setM_storedPitch(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double QTextToSpeechPrivate::m_storedPitch'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_storedPitch', value, int, float)
+    #  writes the data member double QTextToSpeechPrivate::m_storedPitch
+    self.uglySide.call(
+        'ritual_set_20QTextToSpeechPrivate13m_storedPitch', value,
+    )
+
+  @m_storedVolume.SET
+  def _setM_storedVolume(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double QTextToSpeechPrivate::m_storedVolume'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_storedVolume', value, int, float)
+    #  writes the data member double QTextToSpeechPrivate::m_storedVolume
+    self.uglySide.call(
+        'ritual_set_20QTextToSpeechPrivate14m_storedVolume', value,
+    )
+
+  @m_storedRate.SET
+  def _setM_storedRate(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double QTextToSpeechPrivate::m_storedRate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_storedRate', value, int, float)
+    #  writes the data member double QTextToSpeechPrivate::m_storedRate
+    self.uglySide.call(
+        'ritual_set_20QTextToSpeechPrivate12m_storedRate', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -110,3 +110,77 @@ bool ritual_take_Qt3DRender_QRenderPassPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QRenderPassPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QFilterKey *>
+//      Qt3DRender::QRenderPassPrivate::m_filterKeyList
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QFilterKey *> *ritual_get_10Qt3DRender18QRenderPassPrivate15m_filterKeyList(
+    Qt3DRender::QRenderPassPrivate *self) {
+  return &self->m_filterKeyList;
+}
+
+//  writes the data member QList<QFilterKey *>
+//      Qt3DRender::QRenderPassPrivate::m_filterKeyList
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender18QRenderPassPrivate15m_filterKeyList(
+    Qt3DRender::QRenderPassPrivate *self,
+    const QList<Qt3DRender::QFilterKey *> *value) {
+  self->m_filterKeyList = *value;
+}
+
+//  reads the data member QList<QRenderState *>
+//      Qt3DRender::QRenderPassPrivate::m_renderStates
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QRenderState *> *ritual_get_10Qt3DRender18QRenderPassPrivate14m_renderStates(
+    Qt3DRender::QRenderPassPrivate *self) {
+  return &self->m_renderStates;
+}
+
+//  writes the data member QList<QRenderState *>
+//      Qt3DRender::QRenderPassPrivate::m_renderStates
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender18QRenderPassPrivate14m_renderStates(
+    Qt3DRender::QRenderPassPrivate *self,
+    const QList<Qt3DRender::QRenderState *> *value) {
+  self->m_renderStates = *value;
+}
+
+//  reads the data member QList<QParameter *>
+//      Qt3DRender::QRenderPassPrivate::m_parameters
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QParameter *> *ritual_get_10Qt3DRender18QRenderPassPrivate12m_parameters(
+    Qt3DRender::QRenderPassPrivate *self) {
+  return &self->m_parameters;
+}
+
+//  writes the data member QList<QParameter *>
+//      Qt3DRender::QRenderPassPrivate::m_parameters
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender18QRenderPassPrivate12m_parameters(
+    Qt3DRender::QRenderPassPrivate *self,
+    const QList<Qt3DRender::QParameter *> *value) {
+  self->m_parameters = *value;
+}
+
+//  reads the data member QShaderProgram *
+//      Qt3DRender::QRenderPassPrivate::m_shader
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgram *ritual_get_10Qt3DRender18QRenderPassPrivate8m_shader(
+    Qt3DRender::QRenderPassPrivate *self) {
+  return self->m_shader;
+}
+
+//  writes the data member QShaderProgram *
+//      Qt3DRender::QRenderPassPrivate::m_shader
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender18QRenderPassPrivate8m_shader(
+    Qt3DRender::QRenderPassPrivate *self,
+    Qt3DRender::QShaderProgram *value) {
+  self->m_shader = value;
+}

@@ -20,6 +20,10 @@
     "ritual_ZN6QQmlJS22QQmlJSAotCompilerStats8addEntryERK7QStringRKNS_13AotStatsEntryE": [
       "nothing", "text", "address"
     ],
-    "ritual_ZN6QQmlJS22QQmlJSAotCompilerStatsD1Ev": ["nothing", "address"]
+    "ritual_ZN6QQmlJS22QQmlJSAotCompilerStatsD1Ev": ["nothing", "address"],
+    "ritual_ZN6QQmlJS22QQmlJSAotCompilerStatsC1Ev": ["address"],
+    "ritual_ZN6QQmlJS22QQmlJSAotCompilerStatsC1ERKS0_": [
+      "address", "address"
+    ]
   }
 }

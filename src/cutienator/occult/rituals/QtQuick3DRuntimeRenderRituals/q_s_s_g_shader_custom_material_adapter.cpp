@@ -528,3 +528,23 @@ void ritual_ZN31QSSGShaderCustomMaterialAdapterD1Ev(
     QSSGShaderCustomMaterialAdapter *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGShaderCustomMaterialAdapter::QSSGShaderCustomMaterialAdapter(const
+//      QSSGShaderCustomMaterialAdapter &other)
+extern "C" Q_DECL_EXPORT
+QSSGShaderCustomMaterialAdapter *ritual_ZN31QSSGShaderCustomMaterialAdapterC1ERKS_(
+    const QSSGShaderCustomMaterialAdapter *other) {
+  return new QSSGShaderCustomMaterialAdapter(*other);
+}
+
+//  reads the data member const QSSGRenderCustomMaterial &
+//      QSSGShaderCustomMaterialAdapter::m_material
+extern "C" Q_DECL_EXPORT
+const QSSGRenderCustomMaterial *ritual_get_31QSSGShaderCustomMaterialAdapter10m_material(
+    QSSGShaderCustomMaterialAdapter *self) {
+  return &(self->m_material);
+}

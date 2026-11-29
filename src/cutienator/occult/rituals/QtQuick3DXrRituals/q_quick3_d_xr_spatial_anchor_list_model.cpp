@@ -522,3 +522,41 @@ bool ritual_ZNK32QQuick3DXrSpatialAnchorListModel19matchesAnchorFilterEP23QQuick
     QQuick3DXrSpatialAnchor *anchor) {
   return self->matchesAnchorFilter(anchor);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member FilterMode
+//      QQuick3DXrSpatialAnchorListModel::m_filterMode
+extern "C" Q_DECL_EXPORT
+QQuick3DXrSpatialAnchorListModel::FilterMode ritual_get_32QQuick3DXrSpatialAnchorListModel12m_filterMode(
+    QQuick3DXrSpatialAnchorListModel *self) {
+  return self->m_filterMode;
+}
+
+//  writes the data member FilterMode
+//      QQuick3DXrSpatialAnchorListModel::m_filterMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuick3DXrSpatialAnchorListModel12m_filterMode(
+    QQuick3DXrSpatialAnchorListModel *self,
+    QQuick3DXrSpatialAnchorListModel::FilterMode value) {
+  self->m_filterMode = value;
+}
+
+//  reads the data member ClassificationFlags
+//      QQuick3DXrSpatialAnchorListModel::m_classFilter
+extern "C" Q_DECL_EXPORT
+int ritual_get_32QQuick3DXrSpatialAnchorListModel13m_classFilter(
+    QQuick3DXrSpatialAnchorListModel *self) {
+  return static_cast<int>(self->m_classFilter.toInt());
+}
+
+//  writes the data member ClassificationFlags
+//      QQuick3DXrSpatialAnchorListModel::m_classFilter
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuick3DXrSpatialAnchorListModel13m_classFilter(
+    QQuick3DXrSpatialAnchorListModel *self,
+    int value) {
+  self->m_classFilter = QFlags<QQuick3DXrSpatialAnchorListModel::ClassificationFlag>::fromInt(value);
+}

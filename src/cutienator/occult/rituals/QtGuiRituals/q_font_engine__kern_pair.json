@@ -8,6 +8,27 @@
     "ritual_ZNK11QFontEngine8KernPairltERKS0_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN11QFontEngine8KernPairD1Ev": ["nothing", "address"]
+    "ritual_ZN11QFontEngine8KernPairD1Ev": ["nothing", "address"],
+    "ritual_ZN11QFontEngine8KernPairC1Ev": ["address"],
+    "ritual_ZN11QFontEngine8KernPairC1ERKS0_": ["address", "address"],
+    "ritual_get_11QFontEngine8KernPair10left_right": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_11QFontEngine8KernPair10left_right": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QFontEngine8KernPair6adjust": ["address", "address"],
+    "ritual_set_11QFontEngine8KernPair6adjust": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QFontEngine__KernPair": ["address"],
+    "ritual_list_add_QFontEngine__KernPair": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QFontEngine__KernPair": ["long long", "address"],
+    "ritual_list_at_QFontEngine__KernPair": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QFontEngine__KernPair": ["nothing", "address"]
   }
 }

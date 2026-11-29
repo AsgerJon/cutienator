@@ -14,11 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -50,8 +53,10 @@ class QToolBarAreaLayoutItem(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QToolBarAreaLayoutItem that has a ritual and that
   Python can call so far, 6 names in all: 'skip', 'minimumSize', 'sizeHint',
-  'realSizeHint', 'resize', 'extendSize'. It can be made from Python, in 1
-  way; see '__init__'.
+  'realSizeHint', 'resize', 'extendSize'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QToolBarAreaLayoutItem that
+  Python can read are attributes, 5 in all: 'widgetItem', 'pos', 'size',
+  'preferredSize', 'gap'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,12 +107,69 @@ class QToolBarAreaLayoutItem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QToolBarAreaLayoutItem, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  widgetItem = Field()
+  pos = Field()
+  size = Field()
+  preferredSize = Field()
+  gap = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @widgetItem.GET
+  def _getWidgetItem(self) -> Optional[QLayoutItem]:
+    """
+    Reads Qt's data member 'QLayoutItem *
+    QToolBarAreaLayoutItem::widgetItem'.
+    """
+    #  reads the data member QLayoutItem * QToolBarAreaLayoutItem::widgetItem
+    address = self.uglySide.call(
+        'ritual_get_22QToolBarAreaLayoutItem10widgetItem',
+    )
+    from . import QLayoutItem
+    return QLayoutItem._cuteAt(address)
+
+  @pos.GET
+  def _getPos(self) -> int:
+    """
+    Reads Qt's data member 'int QToolBarAreaLayoutItem::pos'.
+    """
+    #  reads the data member int QToolBarAreaLayoutItem::pos
+    return self.uglySide.call('ritual_get_22QToolBarAreaLayoutItem3pos')
+
+  @size.GET
+  def _getSize(self) -> int:
+    """
+    Reads Qt's data member 'int QToolBarAreaLayoutItem::size'.
+    """
+    #  reads the data member int QToolBarAreaLayoutItem::size
+    return self.uglySide.call('ritual_get_22QToolBarAreaLayoutItem4size')
+
+  @preferredSize.GET
+  def _getPreferredSize(self) -> int:
+    """
+    Reads Qt's data member 'int QToolBarAreaLayoutItem::preferredSize'.
+    """
+    #  reads the data member int QToolBarAreaLayoutItem::preferredSize
+    return self.uglySide.call(
+        'ritual_get_22QToolBarAreaLayoutItem13preferredSize',
+    )
+
+  @gap.GET
+  def _getGap(self) -> bool:
+    """
+    Reads Qt's data member 'bool QToolBarAreaLayoutItem::gap'.
+    """
+    #  reads the data member bool QToolBarAreaLayoutItem::gap
+    return self.uglySide.call('ritual_get_22QToolBarAreaLayoutItem3gap')
 
   def skip(self) -> bool:
     """
@@ -182,6 +244,69 @@ class QToolBarAreaLayoutItem(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @widgetItem.SET
+  def _setWidgetItem(self, value: QLayoutItem) -> None:
+    """
+    Writes Qt's data member 'QLayoutItem *
+    QToolBarAreaLayoutItem::widgetItem'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QLayoutItem
+    if not isinstance(value, (QLayoutItem, NoneType)):
+      raise TypeException('widgetItem', value, QLayoutItem, NoneType)
+    #  writes the data member QLayoutItem *
+    #      QToolBarAreaLayoutItem::widgetItem
+    self.uglySide.call(
+        'ritual_set_22QToolBarAreaLayoutItem10widgetItem',
+        self._addressOf(value, 'QLayoutItem'),
+    )
+
+  @pos.SET
+  def _setPos(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QToolBarAreaLayoutItem::pos'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pos', value, int)
+    #  writes the data member int QToolBarAreaLayoutItem::pos
+    self.uglySide.call('ritual_set_22QToolBarAreaLayoutItem3pos', value)
+
+  @size.SET
+  def _setSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QToolBarAreaLayoutItem::size'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('size', value, int)
+    #  writes the data member int QToolBarAreaLayoutItem::size
+    self.uglySide.call('ritual_set_22QToolBarAreaLayoutItem4size', value)
+
+  @preferredSize.SET
+  def _setPreferredSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QToolBarAreaLayoutItem::preferredSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('preferredSize', value, int)
+    #  writes the data member int QToolBarAreaLayoutItem::preferredSize
+    self.uglySide.call(
+        'ritual_set_22QToolBarAreaLayoutItem13preferredSize', value,
+    )
+
+  @gap.SET
+  def _setGap(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QToolBarAreaLayoutItem::gap'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('gap', value, bool)
+    #  writes the data member bool QToolBarAreaLayoutItem::gap
+    self.uglySide.call('ritual_set_22QToolBarAreaLayoutItem3gap', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -189,6 +314,18 @@ class QToolBarAreaLayoutItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QToolBarAreaLayoutItem:
+    """
+    Gives a new QToolBarAreaLayoutItem made by Qt's copy constructor: a C++
+    QToolBarAreaLayoutItem of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QToolBarAreaLayoutItem(self)
+
+  def __deepcopy__(self, memo: dict) -> QToolBarAreaLayoutItem:
+    """As '__copy__': C++ copies a QToolBarAreaLayoutItem whole."""
+    return QToolBarAreaLayoutItem(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -217,6 +354,29 @@ class QToolBarAreaLayoutItem(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QToolBarAreaLayoutItem, lambda: Rituals.call(
         'ritual_ZN22QToolBarAreaLayoutItemC1EP11QLayoutItem',
         self._addressOf(item, 'QLayoutItem'),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QToolBarAreaLayoutItem) -> None:
+    """
+    Notes what was given, for Qt's
+    'QToolBarAreaLayoutItem::QToolBarAreaLayoutItem(const
+    QToolBarAreaLayoutItem &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtoolbararealayoutitem.html#QToolBarAreaLayoutItem
+
+    Parameters
+    ----------
+
+    other : QToolBarAreaLayoutItem
+      Passed on as a value: Qt reads the C++ QToolBarAreaLayoutItem, which
+      stays Python's own.
+    """
+    #  QToolBarAreaLayoutItem::QToolBarAreaLayoutItem(const
+    #      QToolBarAreaLayoutItem &other)
+    self._noteCreation(QToolBarAreaLayoutItem, lambda: Rituals.call(
+        'ritual_ZN22QToolBarAreaLayoutItemC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -285,3 +445,16 @@ class QToolBarAreaLayoutItem(CuteMixin, metaclass=MetaCute):
         'ritual_ZN22QToolBarAreaLayoutItem10extendSizeEN2Qt11OrientationEi',
         o.value, extent,
     )
+
+
+#  Qt's 'QList<QToolBarAreaLayoutItem>': the list of QToolBarAreaLayoutItem,
+#  which 'QList[QToolBarAreaLayoutItem]' gives. It is made here, so that
+#  there is one as soon as there can be a QToolBarAreaLayoutItem.
+QList.createKind(
+    QToolBarAreaLayoutItem, 'value',
+    make='ritual_list_make_QToolBarAreaLayoutItem',
+    add='ritual_list_add_QToolBarAreaLayoutItem',
+    size='ritual_list_size_QToolBarAreaLayoutItem',
+    at='ritual_list_at_QToolBarAreaLayoutItem',
+    drop='ritual_list_drop_QToolBarAreaLayoutItem',
+)

@@ -13,6 +13,12 @@
     ],
     "ritual_own_ZN27QQuickEyeDropperEventFilter11eventFilterEP7QObjectP6QEvent": [
       "bool", "address", "address", "address"
+    ],
+    "ritual_get_27QQuickEyeDropperEventFilter14m_lastPosition": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickEyeDropperEventFilter14m_lastPosition": [
+      "nothing", "address", "address"
     ]
   }
 }

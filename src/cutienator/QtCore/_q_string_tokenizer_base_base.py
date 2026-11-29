@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -25,7 +27,9 @@ class QStringTokenizerBaseBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QStringTokenizerBaseBase yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QStringTokenizerBaseBase that Python can read are attributes, 2 in all:
+  'm_sb', 'm_cs'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,6 +67,13 @@ class QStringTokenizerBaseBase(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStringTokenizerBaseBase, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_sb = Field()
+  m_cs = Field()
 
   #  Virtual Variables
 
@@ -70,9 +81,62 @@ class QStringTokenizerBaseBase(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_sb.GET
+  def _getM_sb(self) -> Qt.SplitBehavior:
+    """
+    Reads Qt's data member 'Qt::SplitBehavior
+    QStringTokenizerBaseBase::m_sb'.
+    """
+    #  reads the data member Qt::SplitBehavior QStringTokenizerBaseBase::m_sb
+    return Qt.SplitBehavior(self.uglySide.call(
+        'ritual_get_24QStringTokenizerBaseBase4m_sb',
+    ))
+
+  @m_cs.GET
+  def _getM_cs(self) -> Qt.CaseSensitivity:
+    """
+    Reads Qt's data member 'Qt::CaseSensitivity
+    QStringTokenizerBaseBase::m_cs'.
+    """
+    #  reads the data member Qt::CaseSensitivity
+    #      QStringTokenizerBaseBase::m_cs
+    return Qt.CaseSensitivity(self.uglySide.call(
+        'ritual_get_24QStringTokenizerBaseBase4m_cs',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sb.SET
+  def _setM_sb(self, value: Qt.SplitBehavior) -> None:
+    """
+    Writes Qt's data member 'Qt::SplitBehavior
+    QStringTokenizerBaseBase::m_sb'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.SplitBehavior):
+      raise TypeException('m_sb', value, Qt.SplitBehavior)
+    #  writes the data member Qt::SplitBehavior
+    #      QStringTokenizerBaseBase::m_sb
+    self.uglySide.call(
+        'ritual_set_24QStringTokenizerBaseBase4m_sb', value.value,
+    )
+
+  @m_cs.SET
+  def _setM_cs(self, value: Qt.CaseSensitivity) -> None:
+    """
+    Writes Qt's data member 'Qt::CaseSensitivity
+    QStringTokenizerBaseBase::m_cs'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.CaseSensitivity):
+      raise TypeException('m_cs', value, Qt.CaseSensitivity)
+    #  writes the data member Qt::CaseSensitivity
+    #      QStringTokenizerBaseBase::m_cs
+    self.uglySide.call(
+        'ritual_set_24QStringTokenizerBaseBase4m_cs', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

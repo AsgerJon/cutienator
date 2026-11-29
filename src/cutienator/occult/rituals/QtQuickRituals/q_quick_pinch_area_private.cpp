@@ -400,3 +400,357 @@ bool ritual_take_QQuickPinchAreaPrivate(
     void *call) {
   return static_cast<CuteQQuickPinchAreaPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qpoint.h>
+#include <QtGui/qeventpoint.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member bool QQuickPinchAreaPrivate::enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickPinchAreaPrivate7enabled(
+    QQuickPinchAreaPrivate *self) {
+  return self->enabled;
+}
+
+//  writes the data member bool QQuickPinchAreaPrivate::enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPinchAreaPrivate7enabled(
+    QQuickPinchAreaPrivate *self,
+    bool value) {
+  self->enabled = value;
+}
+
+//  reads the data member bool QQuickPinchAreaPrivate::inPinch
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickPinchAreaPrivate7inPinch(
+    QQuickPinchAreaPrivate *self) {
+  return self->inPinch;
+}
+
+//  writes the data member bool QQuickPinchAreaPrivate::inPinch
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPinchAreaPrivate7inPinch(
+    QQuickPinchAreaPrivate *self,
+    bool value) {
+  self->inPinch = value;
+}
+
+//  reads the data member bool QQuickPinchAreaPrivate::pinchRejected
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickPinchAreaPrivate13pinchRejected(
+    QQuickPinchAreaPrivate *self) {
+  return self->pinchRejected;
+}
+
+//  writes the data member bool QQuickPinchAreaPrivate::pinchRejected
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPinchAreaPrivate13pinchRejected(
+    QQuickPinchAreaPrivate *self,
+    bool value) {
+  self->pinchRejected = value;
+}
+
+//  reads the data member bool QQuickPinchAreaPrivate::pinchActivated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickPinchAreaPrivate14pinchActivated(
+    QQuickPinchAreaPrivate *self) {
+  return self->pinchActivated;
+}
+
+//  writes the data member bool QQuickPinchAreaPrivate::pinchActivated
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPinchAreaPrivate14pinchActivated(
+    QQuickPinchAreaPrivate *self,
+    bool value) {
+  self->pinchActivated = value;
+}
+
+//  reads the data member bool QQuickPinchAreaPrivate::initPinch
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickPinchAreaPrivate9initPinch(
+    QQuickPinchAreaPrivate *self) {
+  return self->initPinch;
+}
+
+//  writes the data member bool QQuickPinchAreaPrivate::initPinch
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPinchAreaPrivate9initPinch(
+    QQuickPinchAreaPrivate *self,
+    bool value) {
+  self->initPinch = value;
+}
+
+//  reads the data member int QQuickPinchAreaPrivate::id1
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickPinchAreaPrivate3id1(QQuickPinchAreaPrivate *self) {
+  return self->id1;
+}
+
+//  writes the data member int QQuickPinchAreaPrivate::id1
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPinchAreaPrivate3id1(
+    QQuickPinchAreaPrivate *self,
+    int value) {
+  self->id1 = value;
+}
+
+//  reads the data member QQuickPinch * QQuickPinchAreaPrivate::pinch
+extern "C" Q_DECL_EXPORT
+QQuickPinch *ritual_get_22QQuickPinchAreaPrivate5pinch(
+    QQuickPinchAreaPrivate *self) {
+  return self->pinch;
+}
+
+//  writes the data member QQuickPinch * QQuickPinchAreaPrivate::pinch
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPinchAreaPrivate5pinch(
+    QQuickPinchAreaPrivate *self,
+    QQuickPinch *value) {
+  self->pinch = value;
+}
+
+//  reads the data member QPointF QQuickPinchAreaPrivate::sceneStartPoint1
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_22QQuickPinchAreaPrivate16sceneStartPoint1(
+    QQuickPinchAreaPrivate *self) {
+  return &self->sceneStartPoint1;
+}
+
+//  writes the data member QPointF QQuickPinchAreaPrivate::sceneStartPoint1
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPinchAreaPrivate16sceneStartPoint1(
+    QQuickPinchAreaPrivate *self,
+    const QPointF *value) {
+  self->sceneStartPoint1 = *value;
+}
+
+//  reads the data member QPointF QQuickPinchAreaPrivate::sceneStartPoint2
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_22QQuickPinchAreaPrivate16sceneStartPoint2(
+    QQuickPinchAreaPrivate *self) {
+  return &self->sceneStartPoint2;
+}
+
+//  writes the data member QPointF QQuickPinchAreaPrivate::sceneStartPoint2
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPinchAreaPrivate16sceneStartPoint2(
+    QQuickPinchAreaPrivate *self,
+    const QPointF *value) {
+  self->sceneStartPoint2 = *value;
+}
+
+//  reads the data member QPointF QQuickPinchAreaPrivate::lastPoint1
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_22QQuickPinchAreaPrivate10lastPoint1(
+    QQuickPinchAreaPrivate *self) {
+  return &self->lastPoint1;
+}
+
+//  writes the data member QPointF QQuickPinchAreaPrivate::lastPoint1
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPinchAreaPrivate10lastPoint1(
+    QQuickPinchAreaPrivate *self,
+    const QPointF *value) {
+  self->lastPoint1 = *value;
+}
+
+//  reads the data member QPointF QQuickPinchAreaPrivate::lastPoint2
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_22QQuickPinchAreaPrivate10lastPoint2(
+    QQuickPinchAreaPrivate *self) {
+  return &self->lastPoint2;
+}
+
+//  writes the data member QPointF QQuickPinchAreaPrivate::lastPoint2
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPinchAreaPrivate10lastPoint2(
+    QQuickPinchAreaPrivate *self,
+    const QPointF *value) {
+  self->lastPoint2 = *value;
+}
+
+//  reads the data member qreal QQuickPinchAreaPrivate::pinchStartDist
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickPinchAreaPrivate14pinchStartDist(
+    QQuickPinchAreaPrivate *self) {
+  return self->pinchStartDist;
+}
+
+//  writes the data member qreal QQuickPinchAreaPrivate::pinchStartDist
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPinchAreaPrivate14pinchStartDist(
+    QQuickPinchAreaPrivate *self,
+    qreal value) {
+  self->pinchStartDist = value;
+}
+
+//  reads the data member qreal QQuickPinchAreaPrivate::pinchStartScale
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickPinchAreaPrivate15pinchStartScale(
+    QQuickPinchAreaPrivate *self) {
+  return self->pinchStartScale;
+}
+
+//  writes the data member qreal QQuickPinchAreaPrivate::pinchStartScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPinchAreaPrivate15pinchStartScale(
+    QQuickPinchAreaPrivate *self,
+    qreal value) {
+  self->pinchStartScale = value;
+}
+
+//  reads the data member qreal QQuickPinchAreaPrivate::pinchLastScale
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickPinchAreaPrivate14pinchLastScale(
+    QQuickPinchAreaPrivate *self) {
+  return self->pinchLastScale;
+}
+
+//  writes the data member qreal QQuickPinchAreaPrivate::pinchLastScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPinchAreaPrivate14pinchLastScale(
+    QQuickPinchAreaPrivate *self,
+    qreal value) {
+  self->pinchLastScale = value;
+}
+
+//  reads the data member qreal QQuickPinchAreaPrivate::pinchStartRotation
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickPinchAreaPrivate18pinchStartRotation(
+    QQuickPinchAreaPrivate *self) {
+  return self->pinchStartRotation;
+}
+
+//  writes the data member qreal QQuickPinchAreaPrivate::pinchStartRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPinchAreaPrivate18pinchStartRotation(
+    QQuickPinchAreaPrivate *self,
+    qreal value) {
+  self->pinchStartRotation = value;
+}
+
+//  reads the data member qreal QQuickPinchAreaPrivate::pinchStartAngle
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickPinchAreaPrivate15pinchStartAngle(
+    QQuickPinchAreaPrivate *self) {
+  return self->pinchStartAngle;
+}
+
+//  writes the data member qreal QQuickPinchAreaPrivate::pinchStartAngle
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPinchAreaPrivate15pinchStartAngle(
+    QQuickPinchAreaPrivate *self,
+    qreal value) {
+  self->pinchStartAngle = value;
+}
+
+//  reads the data member qreal QQuickPinchAreaPrivate::pinchLastAngle
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickPinchAreaPrivate14pinchLastAngle(
+    QQuickPinchAreaPrivate *self) {
+  return self->pinchLastAngle;
+}
+
+//  writes the data member qreal QQuickPinchAreaPrivate::pinchLastAngle
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPinchAreaPrivate14pinchLastAngle(
+    QQuickPinchAreaPrivate *self,
+    qreal value) {
+  self->pinchLastAngle = value;
+}
+
+//  reads the data member qreal QQuickPinchAreaPrivate::pinchRotation
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickPinchAreaPrivate13pinchRotation(
+    QQuickPinchAreaPrivate *self) {
+  return self->pinchRotation;
+}
+
+//  writes the data member qreal QQuickPinchAreaPrivate::pinchRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPinchAreaPrivate13pinchRotation(
+    QQuickPinchAreaPrivate *self,
+    qreal value) {
+  self->pinchRotation = value;
+}
+
+//  reads the data member QPointF QQuickPinchAreaPrivate::sceneStartCenter
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_22QQuickPinchAreaPrivate16sceneStartCenter(
+    QQuickPinchAreaPrivate *self) {
+  return &self->sceneStartCenter;
+}
+
+//  writes the data member QPointF QQuickPinchAreaPrivate::sceneStartCenter
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPinchAreaPrivate16sceneStartCenter(
+    QQuickPinchAreaPrivate *self,
+    const QPointF *value) {
+  self->sceneStartCenter = *value;
+}
+
+//  reads the data member QPointF QQuickPinchAreaPrivate::pinchStartCenter
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_22QQuickPinchAreaPrivate16pinchStartCenter(
+    QQuickPinchAreaPrivate *self) {
+  return &self->pinchStartCenter;
+}
+
+//  writes the data member QPointF QQuickPinchAreaPrivate::pinchStartCenter
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPinchAreaPrivate16pinchStartCenter(
+    QQuickPinchAreaPrivate *self,
+    const QPointF *value) {
+  self->pinchStartCenter = *value;
+}
+
+//  reads the data member QPointF QQuickPinchAreaPrivate::sceneLastCenter
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_22QQuickPinchAreaPrivate15sceneLastCenter(
+    QQuickPinchAreaPrivate *self) {
+  return &self->sceneLastCenter;
+}
+
+//  writes the data member QPointF QQuickPinchAreaPrivate::sceneLastCenter
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPinchAreaPrivate15sceneLastCenter(
+    QQuickPinchAreaPrivate *self,
+    const QPointF *value) {
+  self->sceneLastCenter = *value;
+}
+
+//  reads the data member QPointF QQuickPinchAreaPrivate::pinchStartPos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_22QQuickPinchAreaPrivate13pinchStartPos(
+    QQuickPinchAreaPrivate *self) {
+  return &self->pinchStartPos;
+}
+
+//  writes the data member QPointF QQuickPinchAreaPrivate::pinchStartPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPinchAreaPrivate13pinchStartPos(
+    QQuickPinchAreaPrivate *self,
+    const QPointF *value) {
+  self->pinchStartPos = *value;
+}
+
+//  reads the data member QList<QEventPoint>
+//      QQuickPinchAreaPrivate::touchPoints
+extern "C" Q_DECL_EXPORT
+QList<QEventPoint> *ritual_get_22QQuickPinchAreaPrivate11touchPoints(
+    QQuickPinchAreaPrivate *self) {
+  return &self->touchPoints;
+}
+
+//  writes the data member QList<QEventPoint>
+//      QQuickPinchAreaPrivate::touchPoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPinchAreaPrivate11touchPoints(
+    QQuickPinchAreaPrivate *self,
+    const QList<QEventPoint> *value) {
+  self->touchPoints = *value;
+}

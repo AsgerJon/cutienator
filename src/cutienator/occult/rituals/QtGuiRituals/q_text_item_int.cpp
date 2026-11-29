@@ -180,3 +180,185 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN12QTextItemIntD1Ev(QTextItemInt *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/6.12.0/QtGui/private/qfixed_p.h>
+
+//  QTextItemInt::QTextItemInt(const QTextItemInt &other)
+extern "C" Q_DECL_EXPORT
+QTextItemInt *ritual_ZN12QTextItemIntC1ERKS_(const QTextItemInt *other) {
+  return new QTextItemInt(*other);
+}
+
+//  reads the data member QFixed QTextItemInt::descent
+extern "C" Q_DECL_EXPORT
+QFixed *ritual_get_12QTextItemInt7descent(QTextItemInt *self) {
+  return &self->descent;
+}
+
+//  writes the data member QFixed QTextItemInt::descent
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QTextItemInt7descent(
+    QTextItemInt *self,
+    const QFixed *value) {
+  self->descent = *value;
+}
+
+//  reads the data member QFixed QTextItemInt::ascent
+extern "C" Q_DECL_EXPORT
+QFixed *ritual_get_12QTextItemInt6ascent(QTextItemInt *self) {
+  return &self->ascent;
+}
+
+//  writes the data member QFixed QTextItemInt::ascent
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QTextItemInt6ascent(
+    QTextItemInt *self,
+    const QFixed *value) {
+  self->ascent = *value;
+}
+
+//  reads the data member QFixed QTextItemInt::width
+extern "C" Q_DECL_EXPORT
+QFixed *ritual_get_12QTextItemInt5width(QTextItemInt *self) {
+  return &self->width;
+}
+
+//  writes the data member QFixed QTextItemInt::width
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QTextItemInt5width(
+    QTextItemInt *self,
+    const QFixed *value) {
+  self->width = *value;
+}
+
+//  reads the data member RenderFlags QTextItemInt::flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QTextItemInt5flags(QTextItemInt *self) {
+  return static_cast<int>(self->flags.toInt());
+}
+
+//  writes the data member RenderFlags QTextItemInt::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QTextItemInt5flags(QTextItemInt *self, int value) {
+  self->flags = QFlags<QTextItem::RenderFlag>::fromInt(value);
+}
+
+//  reads the data member bool QTextItemInt::justified
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QTextItemInt9justified(QTextItemInt *self) {
+  return self->justified;
+}
+
+//  writes the data member bool QTextItemInt::justified
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QTextItemInt9justified(QTextItemInt *self, bool value) {
+  self->justified = value;
+}
+
+//  reads the data member QTextCharFormat::UnderlineStyle
+//      QTextItemInt::underlineStyle
+extern "C" Q_DECL_EXPORT
+QTextCharFormat::UnderlineStyle ritual_get_12QTextItemInt14underlineStyle(
+    QTextItemInt *self) {
+  return self->underlineStyle;
+}
+
+//  writes the data member QTextCharFormat::UnderlineStyle
+//      QTextItemInt::underlineStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QTextItemInt14underlineStyle(
+    QTextItemInt *self,
+    QTextCharFormat::UnderlineStyle value) {
+  self->underlineStyle = value;
+}
+
+//  reads the data member const QTextCharFormat QTextItemInt::charFormat
+extern "C" Q_DECL_EXPORT
+QTextCharFormat *ritual_get_12QTextItemInt10charFormat(QTextItemInt *self) {
+  return new QTextCharFormat(self->charFormat);
+}
+
+//  reads the data member int QTextItemInt::num_chars
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QTextItemInt9num_chars(QTextItemInt *self) {
+  return self->num_chars;
+}
+
+//  writes the data member int QTextItemInt::num_chars
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QTextItemInt9num_chars(QTextItemInt *self, int value) {
+  self->num_chars = value;
+}
+
+//  reads the data member const QChar * QTextItemInt::chars
+extern "C" Q_DECL_EXPORT
+const QChar *ritual_get_12QTextItemInt5chars(QTextItemInt *self) {
+  return self->chars;
+}
+
+//  writes the data member const QChar * QTextItemInt::chars
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QTextItemInt5chars(
+    QTextItemInt *self,
+    const QChar *value) {
+  self->chars = value;
+}
+
+//  reads the data member const unsigned short * QTextItemInt::logClusters
+extern "C" Q_DECL_EXPORT
+const unsigned short *ritual_get_12QTextItemInt11logClusters(
+    QTextItemInt *self) {
+  return self->logClusters;
+}
+
+//  writes the data member const unsigned short * QTextItemInt::logClusters
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QTextItemInt11logClusters(
+    QTextItemInt *self,
+    const unsigned short *value) {
+  self->logClusters = value;
+}
+
+//  reads the data member const QFont * QTextItemInt::f
+extern "C" Q_DECL_EXPORT
+const QFont *ritual_get_12QTextItemInt1f(QTextItemInt *self) {
+  return self->f;
+}
+
+//  writes the data member const QFont * QTextItemInt::f
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QTextItemInt1f(QTextItemInt *self, const QFont *value) {
+  self->f = value;
+}
+
+//  reads the data member QGlyphLayout QTextItemInt::glyphs
+extern "C" Q_DECL_EXPORT
+QGlyphLayout *ritual_get_12QTextItemInt6glyphs(QTextItemInt *self) {
+  return &self->glyphs;
+}
+
+//  writes the data member QGlyphLayout QTextItemInt::glyphs
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QTextItemInt6glyphs(
+    QTextItemInt *self,
+    const QGlyphLayout *value) {
+  self->glyphs = *value;
+}
+
+//  reads the data member QFontEngine * QTextItemInt::fontEngine
+extern "C" Q_DECL_EXPORT
+QFontEngine *ritual_get_12QTextItemInt10fontEngine(QTextItemInt *self) {
+  return self->fontEngine;
+}
+
+//  writes the data member QFontEngine * QTextItemInt::fontEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QTextItemInt10fontEngine(
+    QTextItemInt *self,
+    QFontEngine *value) {
+  self->fontEngine = value;
+}

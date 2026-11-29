@@ -14,3 +14,75 @@ void ritual_ZN38QSSGCustomMaterialVariableSubstitutionD1Ev(
     QSSGCustomMaterialVariableSubstitution *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearrayview.h>
+
+//  QSSGCustomMaterialVariableSubstitution::QSSGCustomMaterialVariableSubstit
+//      ution()
+extern "C" Q_DECL_EXPORT
+QSSGCustomMaterialVariableSubstitution *ritual_ZN38QSSGCustomMaterialVariableSubstitutionC1Ev() {
+  return new QSSGCustomMaterialVariableSubstitution();
+}
+
+//  QSSGCustomMaterialVariableSubstitution::QSSGCustomMaterialVariableSubstit
+//      ution(const QSSGCustomMaterialVariableSubstitution &other)
+extern "C" Q_DECL_EXPORT
+QSSGCustomMaterialVariableSubstitution *ritual_ZN38QSSGCustomMaterialVariableSubstitutionC1ERKS_(
+    const QSSGCustomMaterialVariableSubstitution *other) {
+  return new QSSGCustomMaterialVariableSubstitution(*other);
+}
+
+//  reads the data member QByteArrayView
+//      QSSGCustomMaterialVariableSubstitution::builtin
+extern "C" Q_DECL_EXPORT
+QByteArrayView *ritual_get_38QSSGCustomMaterialVariableSubstitution7builtin(
+    QSSGCustomMaterialVariableSubstitution *self) {
+  return &self->builtin;
+}
+
+//  writes the data member QByteArrayView
+//      QSSGCustomMaterialVariableSubstitution::builtin
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QSSGCustomMaterialVariableSubstitution7builtin(
+    QSSGCustomMaterialVariableSubstitution *self,
+    const QByteArrayView *value) {
+  self->builtin = *value;
+}
+
+//  reads the data member QByteArrayView
+//      QSSGCustomMaterialVariableSubstitution::actualName
+extern "C" Q_DECL_EXPORT
+QByteArrayView *ritual_get_38QSSGCustomMaterialVariableSubstitution10actualName(
+    QSSGCustomMaterialVariableSubstitution *self) {
+  return &self->actualName;
+}
+
+//  writes the data member QByteArrayView
+//      QSSGCustomMaterialVariableSubstitution::actualName
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QSSGCustomMaterialVariableSubstitution10actualName(
+    QSSGCustomMaterialVariableSubstitution *self,
+    const QByteArrayView *value) {
+  self->actualName = *value;
+}
+
+//  reads the data member bool
+//      QSSGCustomMaterialVariableSubstitution::multiViewDependent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_38QSSGCustomMaterialVariableSubstitution18multiViewDependent(
+    QSSGCustomMaterialVariableSubstitution *self) {
+  return self->multiViewDependent;
+}
+
+//  writes the data member bool
+//      QSSGCustomMaterialVariableSubstitution::multiViewDependent
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QSSGCustomMaterialVariableSubstitution18multiViewDependent(
+    QSSGCustomMaterialVariableSubstitution *self,
+    bool value) {
+  self->multiViewDependent = value;
+}

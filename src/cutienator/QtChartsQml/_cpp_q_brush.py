@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class CppQBrush(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class CppQBrush(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's CppQBrush yet. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  No function of Qt's CppQBrush yet. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,7 +51,7 @@ class CppQBrush(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 7 functions Qt declares: 3 not a gap.
+  3 of the 9 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -102,9 +106,53 @@ class CppQBrush(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> CppQBrush:
+    """
+    Gives a new CppQBrush made by Qt's copy constructor: a C++ CppQBrush of
+    its own, which Python owns, holding what this one holds.
+    """
+    return CppQBrush(self)
+
+  def __deepcopy__(self, memo: dict) -> CppQBrush:
+    """As '__copy__': C++ copies a CppQBrush whole."""
+    return CppQBrush(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'CppQBrush::CppQBrush()', which is called
+    at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/cppqbrush.html#CppQBrush
+    """
+    #  CppQBrush::CppQBrush()
+    self._noteCreation(CppQBrush, lambda: Rituals.call(
+        'ritual_ZN9CppQBrushC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: CppQBrush) -> None:
+    """
+    Notes what was given, for Qt's 'CppQBrush::CppQBrush(const CppQBrush
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/cppqbrush.html#CppQBrush
+
+    Parameters
+    ----------
+
+    other : CppQBrush
+      Passed on as a value: Qt reads the C++ CppQBrush, which stays Python's
+      own.
+    """
+    #  CppQBrush::CppQBrush(const CppQBrush &other)
+    self._noteCreation(CppQBrush, lambda: Rituals.call(
+        'ritual_ZN9CppQBrushC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

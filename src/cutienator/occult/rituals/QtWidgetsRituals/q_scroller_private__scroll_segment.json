@@ -5,6 +5,56 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN16QScrollerPrivate13ScrollSegmentD1Ev": ["nothing", "address"]
+    "ritual_ZN16QScrollerPrivate13ScrollSegmentD1Ev": ["nothing", "address"],
+    "ritual_ZN16QScrollerPrivate13ScrollSegmentC1Ev": ["address"],
+    "ritual_ZN16QScrollerPrivate13ScrollSegmentC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_16QScrollerPrivate13ScrollSegment9startTime": [
+      "long long", "address"
+    ],
+    "ritual_set_16QScrollerPrivate13ScrollSegment9startTime": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_16QScrollerPrivate13ScrollSegment9deltaTime": [
+      "long long", "address"
+    ],
+    "ritual_set_16QScrollerPrivate13ScrollSegment9deltaTime": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_16QScrollerPrivate13ScrollSegment8startPos": [
+      "double", "address"
+    ],
+    "ritual_set_16QScrollerPrivate13ScrollSegment8startPos": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_16QScrollerPrivate13ScrollSegment8deltaPos": [
+      "double", "address"
+    ],
+    "ritual_set_16QScrollerPrivate13ScrollSegment8deltaPos": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_16QScrollerPrivate13ScrollSegment5curve": [
+      "address", "address"
+    ],
+    "ritual_set_16QScrollerPrivate13ScrollSegment5curve": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QScrollerPrivate13ScrollSegment12stopProgress": [
+      "double", "address"
+    ],
+    "ritual_set_16QScrollerPrivate13ScrollSegment12stopProgress": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_16QScrollerPrivate13ScrollSegment7stopPos": [
+      "double", "address"
+    ],
+    "ritual_set_16QScrollerPrivate13ScrollSegment7stopPos": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_16QScrollerPrivate13ScrollSegment4type": ["int", "address"],
+    "ritual_set_16QScrollerPrivate13ScrollSegment4type": [
+      "nothing", "address", "int"
+    ]
   }
 }

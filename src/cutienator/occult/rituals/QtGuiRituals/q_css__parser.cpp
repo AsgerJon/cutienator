@@ -509,3 +509,86 @@ void ritual_ZN4QCss6ParserD1Ev(QCss::Parser *self) {
 
 #endif  // !defined(QT_NO_CSSPARSER)
 #endif  // QT_CONFIG(cssparser)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(cssparser)
+#if !defined(QT_NO_CSSPARSER)
+#include <QtCore/qlist.h>
+
+//  QCss::Parser::Parser(const QCss::Parser &other)
+extern "C" Q_DECL_EXPORT
+QCss::Parser *ritual_ZN4QCss6ParserC1ERKS0_(const QCss::Parser *other) {
+  return new QCss::Parser(*other);
+}
+
+//  reads the data member QList<Symbol> QCss::Parser::symbols
+extern "C" Q_DECL_EXPORT
+QList<QCss::Symbol> *ritual_get_4QCss6Parser7symbols(QCss::Parser *self) {
+  return &self->symbols;
+}
+
+//  writes the data member QList<Symbol> QCss::Parser::symbols
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QCss6Parser7symbols(
+    QCss::Parser *self,
+    const QList<QCss::Symbol> *value) {
+  self->symbols = *value;
+}
+
+//  reads the data member int QCss::Parser::index
+extern "C" Q_DECL_EXPORT
+int ritual_get_4QCss6Parser5index(QCss::Parser *self) {
+  return self->index;
+}
+
+//  writes the data member int QCss::Parser::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QCss6Parser5index(QCss::Parser *self, int value) {
+  self->index = value;
+}
+
+//  reads the data member int QCss::Parser::errorIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_4QCss6Parser10errorIndex(QCss::Parser *self) {
+  return self->errorIndex;
+}
+
+//  writes the data member int QCss::Parser::errorIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QCss6Parser10errorIndex(QCss::Parser *self, int value) {
+  self->errorIndex = value;
+}
+
+//  reads the data member bool QCss::Parser::hasEscapeSequences
+extern "C" Q_DECL_EXPORT
+bool ritual_get_4QCss6Parser18hasEscapeSequences(QCss::Parser *self) {
+  return self->hasEscapeSequences;
+}
+
+//  writes the data member bool QCss::Parser::hasEscapeSequences
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QCss6Parser18hasEscapeSequences(
+    QCss::Parser *self,
+    bool value) {
+  self->hasEscapeSequences = value;
+}
+
+//  reads the data member QString QCss::Parser::sourcePath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_4QCss6Parser10sourcePath(QCss::Parser *self) {
+  return new QString(self->sourcePath);
+}
+
+//  writes the data member QString QCss::Parser::sourcePath
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QCss6Parser10sourcePath(
+    QCss::Parser *self,
+    const QString *value) {
+  self->sourcePath = *value;
+}
+
+#endif  // !defined(QT_NO_CSSPARSER)
+#endif  // QT_CONFIG(cssparser)

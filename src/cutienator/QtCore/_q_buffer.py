@@ -59,8 +59,9 @@ class QBuffer(QIODevice):
     QBuffer.
   - Qt's 'const QByteArray &QBuffer::buffer() const': takes in Python what
     'QByteArray &QBuffer::buffer()' takes.
-  - Qt's 'qint64 QBuffer::readData(char *data, qint64 maxlen)': names 'char',
-    which has no cute class yet.
+  - Qt's 'qint64 QBuffer::readData(char *data, qint64 maxlen)': takes the
+    address of numbers Qt writes, 'char', and Python cannot know how many Qt
+    writes there.
   - Qt's 'QBufferPrivate *QBuffer::d_func()': gives 'QBufferPrivate', which
     has no cute class yet.
   - Qt's 'const QBufferPrivate *QBuffer::d_func() const': gives
@@ -289,9 +290,8 @@ class QBuffer(QIODevice):
         'ritual_ZN7QBuffer7setDataERK10QByteArray', self._valueOf(data),
     )
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def setData(self, data: Optional[str], len: int) -> None:
+  @overload(bytes)
+  def setData(self, data: bytes) -> None:
     """
     Calls Qt's 'void QBuffer::setData(const char *data, qsizetype len)'.
 
@@ -300,16 +300,12 @@ class QBuffer(QIODevice):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  void QBuffer::setData(const char *data, qsizetype len)
-    self.uglySide.call(
-        'ritual_ZN7QBuffer7setDataEPKcx', self._bytesOf(data), len,
-    )
+    self.uglySide.call('ritual_ZN7QBuffer7setDataEPKcx', data, len(data))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -509,9 +505,8 @@ class QBuffer(QIODevice):
       ritual = 'ritual_own_ZN7QBuffer16disconnectNotifyERK11QMetaMethod'
     self.uglySide.call(ritual, self._valueOf(signal))
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def writeData(self, data: Optional[str], len: int) -> int:
+  @overload(bytes)
+  def writeData(self, data: bytes) -> int:
     """
     Calls Qt's 'qint64 QBuffer::writeData(const char *data, qint64 len)'.
 
@@ -520,13 +515,11 @@ class QBuffer(QIODevice):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  qint64 QBuffer::writeData(const char *data, qint64 len)
     return self.uglySide.call(
-        'ritual_ZN7QBuffer9writeDataEPKcx', self._bytesOf(data), len,
+        'ritual_ZN7QBuffer9writeDataEPKcx', data, len(data),
     )

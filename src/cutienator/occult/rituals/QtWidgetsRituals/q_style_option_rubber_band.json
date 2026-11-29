@@ -10,6 +10,14 @@
       "address", "address", "address"
     ],
     "ritual_ZN22QStyleOptionRubberBandC1Ei": ["address", "int"],
-    "ritual_ZN22QStyleOptionRubberBandD1Ev": ["nothing", "address"]
+    "ritual_ZN22QStyleOptionRubberBandD1Ev": ["nothing", "address"],
+    "ritual_get_22QStyleOptionRubberBand5shape": ["int", "address"],
+    "ritual_set_22QStyleOptionRubberBand5shape": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QStyleOptionRubberBand6opaque": ["bool", "address"],
+    "ritual_set_22QStyleOptionRubberBand6opaque": [
+      "nothing", "address", "bool"
+    ]
   }
 }

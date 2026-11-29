@@ -16,13 +16,20 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
+from ..cute import WAIT
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QUrl
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QTextureFromSourceGenerator(Qt3DRender.QTextureGenerator):
@@ -49,7 +56,10 @@ class QTextureFromSourceGenerator(Qt3DRender.QTextureGenerator):
   Every function of Qt's Qt3DRender::QTextureFromSourceGenerator that has a
   ritual and that Python can call so far, 5 names in all: '__eq__', 'status',
   'id', 'url', 'isMirrored'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  Qt3DRender::QTextureFromSourceGenerator that Python can read are
+  attributes, 7 in all: 'm_url', 'm_status', 'm_mirrored', 'm_sourceData',
+  'm_texture', 'm_engine', 'm_format'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -110,12 +120,124 @@ class QTextureFromSourceGenerator(Qt3DRender.QTextureGenerator):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QTextureFromSourceGenerator, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_url = Field()
+  m_status = Field()
+  m_mirrored = Field()
+  m_sourceData = Field()
+  m_texture = Field()
+  m_engine = Field()
+  m_format = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_url.GET
+  def _getM_url(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl
+    Qt3DRender::QTextureFromSourceGenerator::m_url' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::QTextureFromSourceGenerator. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QUrl
+    #      Qt3DRender::QTextureFromSourceGenerator::m_url
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender27QTextureFromSourceGenerator5m_url',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_status.GET
+  def _getM_status(self) -> Qt3DRender.QAbstractTexture.Status:
+    """
+    Reads Qt's data member 'Qt3DRender::QAbstractTexture::Status
+    Qt3DRender::QTextureFromSourceGenerator::m_status'.
+    """
+    #  reads the data member QAbstractTexture::Status
+    #      Qt3DRender::QTextureFromSourceGenerator::m_status
+    return Qt3DRender.QAbstractTexture.Status(self.uglySide.call(
+        'ritual_get_10Qt3DRender27QTextureFromSourceGenerator8m_status',
+    ))
+
+  @m_mirrored.GET
+  def _getM_mirrored(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::QTextureFromSourceGenerator::m_mirrored'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::QTextureFromSourceGenerator::m_mirrored
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender27QTextureFromSourceGenerator10m_mirrored',
+    )
+
+  @m_sourceData.GET
+  def _getM_sourceData(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    Qt3DRender::QTextureFromSourceGenerator::m_sourceData' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DRender::QTextureFromSourceGenerator. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArray
+    #      Qt3DRender::QTextureFromSourceGenerator::m_sourceData
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender27QTextureFromSourceGenerator12m_sourceData',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_texture.GET
+  def _getM_texture(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::QTextureFromSourceGenerator::m_texture' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DRender::QTextureFromSourceGenerator. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DRender::QTextureFromSourceGenerator::m_texture
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender27QTextureFromSourceGenerator9m_texture',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_engine.GET
+  def _getM_engine(self) -> Optional[Qt3DCore.QAspectEngine]:
+    """
+    Reads Qt's data member 'Qt3DCore::QAspectEngine *
+    Qt3DRender::QTextureFromSourceGenerator::m_engine'.
+    """
+    #  reads the data member Qt3DCore::QAspectEngine *
+    #      Qt3DRender::QTextureFromSourceGenerator::m_engine
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender27QTextureFromSourceGenerator8m_engine',
+    )
+    return Qt3DCore.QAspectEngine._cuteAt(address)
+
+  @m_format.GET
+  def _getM_format(self) -> Qt3DRender.QAbstractTexture.TextureFormat:
+    """
+    Reads Qt's data member 'Qt3DRender::QAbstractTexture::TextureFormat
+    Qt3DRender::QTextureFromSourceGenerator::m_format'.
+    """
+    #  reads the data member QAbstractTexture::TextureFormat
+    #      Qt3DRender::QTextureFromSourceGenerator::m_format
+    return Qt3DRender.QAbstractTexture.TextureFormat(self.uglySide.call(
+        'ritual_get_10Qt3DRender27QTextureFromSourceGenerator8m_format',
+    ))
 
   def status(self) -> Qt3DRender.QAbstractTexture.Status:
     """
@@ -188,6 +310,126 @@ class QTextureFromSourceGenerator(Qt3DRender.QTextureGenerator):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_url.SET
+  def _setM_url(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl
+    Qt3DRender::QTextureFromSourceGenerator::m_url'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_url', value, QUrl)
+    #  writes the data member QUrl
+    #      Qt3DRender::QTextureFromSourceGenerator::m_url
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender27QTextureFromSourceGenerator5m_url',
+        self._valueOf(value),
+    )
+
+  @m_status.SET
+  def _setM_status(self, value: Qt3DRender.QAbstractTexture.Status) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QAbstractTexture::Status
+    Qt3DRender::QTextureFromSourceGenerator::m_status'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QAbstractTexture.Status):
+      raise TypeException(
+          'm_status', value, Qt3DRender.QAbstractTexture.Status)
+    #  writes the data member QAbstractTexture::Status
+    #      Qt3DRender::QTextureFromSourceGenerator::m_status
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender27QTextureFromSourceGenerator8m_status',
+        value.value,
+    )
+
+  @m_mirrored.SET
+  def _setM_mirrored(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::QTextureFromSourceGenerator::m_mirrored'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_mirrored', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::QTextureFromSourceGenerator::m_mirrored
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender27QTextureFromSourceGenerator10m_mirrored',
+        value,
+    )
+
+  @m_sourceData.SET
+  def _setM_sourceData(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    Qt3DRender::QTextureFromSourceGenerator::m_sourceData'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_sourceData', value, QByteArray)
+    #  writes the data member QByteArray
+    #      Qt3DRender::QTextureFromSourceGenerator::m_sourceData
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender27QTextureFromSourceGenerator12m_sourceData',
+        self._valueOf(value),
+    )
+
+  @m_texture.SET
+  def _setM_texture(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::QTextureFromSourceGenerator::m_texture'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_texture', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DRender::QTextureFromSourceGenerator::m_texture
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender27QTextureFromSourceGenerator9m_texture',
+        self._valueOf(value),
+    )
+
+  @m_engine.SET
+  def _setM_engine(self, value: Qt3DCore.QAspectEngine) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QAspectEngine *
+    Qt3DRender::QTextureFromSourceGenerator::m_engine'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QAspectEngine, NoneType)):
+      raise TypeException(
+          'm_engine', value, Qt3DCore.QAspectEngine, NoneType)
+    #  writes the data member Qt3DCore::QAspectEngine *
+    #      Qt3DRender::QTextureFromSourceGenerator::m_engine
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender27QTextureFromSourceGenerator8m_engine',
+        self._addressOf(value),
+    )
+
+  @m_format.SET
+  def _setM_format(
+      self,
+      value: Qt3DRender.QAbstractTexture.TextureFormat,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QAbstractTexture::TextureFormat
+    Qt3DRender::QTextureFromSourceGenerator::m_format'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QAbstractTexture.TextureFormat):
+      raise TypeException(
+          'm_format', value, Qt3DRender.QAbstractTexture.TextureFormat)
+    #  writes the data member QAbstractTexture::TextureFormat
+    #      Qt3DRender::QTextureFromSourceGenerator::m_format
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender27QTextureFromSourceGenerator8m_format',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

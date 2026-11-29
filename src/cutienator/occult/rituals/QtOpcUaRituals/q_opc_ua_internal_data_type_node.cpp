@@ -368,3 +368,97 @@ void ritual_ZN26QOpcUaInternalDataTypeNode14handleFinishedEb(
     bool success) {
   self->handleFinished(success);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QVariant QOpcUaInternalDataTypeNode::m_definition
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_26QOpcUaInternalDataTypeNode12m_definition(
+    QOpcUaInternalDataTypeNode *self) {
+  return &self->m_definition;
+}
+
+//  writes the data member QVariant QOpcUaInternalDataTypeNode::m_definition
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QOpcUaInternalDataTypeNode12m_definition(
+    QOpcUaInternalDataTypeNode *self,
+    const QVariant *value) {
+  self->m_definition = *value;
+}
+
+//  reads the data member bool QOpcUaInternalDataTypeNode::m_isAbstract
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QOpcUaInternalDataTypeNode12m_isAbstract(
+    QOpcUaInternalDataTypeNode *self) {
+  return self->m_isAbstract;
+}
+
+//  writes the data member bool QOpcUaInternalDataTypeNode::m_isAbstract
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QOpcUaInternalDataTypeNode12m_isAbstract(
+    QOpcUaInternalDataTypeNode *self,
+    bool value) {
+  self->m_isAbstract = value;
+}
+
+//  reads the data member QString QOpcUaInternalDataTypeNode::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_26QOpcUaInternalDataTypeNode6m_name(
+    QOpcUaInternalDataTypeNode *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString QOpcUaInternalDataTypeNode::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QOpcUaInternalDataTypeNode6m_name(
+    QOpcUaInternalDataTypeNode *self,
+    const QString *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member QString QOpcUaInternalDataTypeNode::m_nodeId
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_26QOpcUaInternalDataTypeNode8m_nodeId(
+    QOpcUaInternalDataTypeNode *self) {
+  return new QString(self->m_nodeId);
+}
+
+//  writes the data member QString QOpcUaInternalDataTypeNode::m_nodeId
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QOpcUaInternalDataTypeNode8m_nodeId(
+    QOpcUaInternalDataTypeNode *self,
+    const QString *value) {
+  self->m_nodeId = *value;
+}
+
+//  reads the data member size_t QOpcUaInternalDataTypeNode::m_finishedCount
+extern "C" Q_DECL_EXPORT
+size_t ritual_get_26QOpcUaInternalDataTypeNode15m_finishedCount(
+    QOpcUaInternalDataTypeNode *self) {
+  return self->m_finishedCount;
+}
+
+//  writes the data member size_t QOpcUaInternalDataTypeNode::m_finishedCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QOpcUaInternalDataTypeNode15m_finishedCount(
+    QOpcUaInternalDataTypeNode *self,
+    size_t value) {
+  self->m_finishedCount = value;
+}
+
+//  reads the data member bool QOpcUaInternalDataTypeNode::m_hasError
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QOpcUaInternalDataTypeNode10m_hasError(
+    QOpcUaInternalDataTypeNode *self) {
+  return self->m_hasError;
+}
+
+//  writes the data member bool QOpcUaInternalDataTypeNode::m_hasError
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QOpcUaInternalDataTypeNode10m_hasError(
+    QOpcUaInternalDataTypeNode *self,
+    bool value) {
+  self->m_hasError = value;
+}

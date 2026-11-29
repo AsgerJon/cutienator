@@ -16,11 +16,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from ..QtQml import QQmlParserStatus
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -84,7 +86,13 @@ class QDeclarativePlace(QObject, QQmlParserStatus):
   'pluginReady', 'cleanupDeletedCategories', 'synchronizeCategories',
   'pullExtendedAttributes', 'synchronizeContacts', 'primarySignalsEmission',
   'primaryValue', 'manager'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QDeclarativePlace that Python can read
+  are attributes, 19 in all: 'm_categories', 'm_location', 'm_reviewModel',
+  'm_imageModel', 'm_editorialModel', 'm_extendedAttributes',
+  'm_contactDetails', 'm_src', 'm_reply', 'm_plugin', 'm_complete',
+  'm_prevPrimaryPhone', 'm_prevPrimaryEmail', 'm_prevPrimaryFax',
+  'm_prevPrimaryWebsite', 'm_favorite', 'm_status', 'm_errorString',
+  'm_categoriesToBeDeleted'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -239,12 +247,276 @@ class QDeclarativePlace(QObject, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativePlace, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_categories = Field()
+  m_location = Field()
+  m_reviewModel = Field()
+  m_imageModel = Field()
+  m_editorialModel = Field()
+  m_extendedAttributes = Field()
+  m_contactDetails = Field()
+  m_src = Field()
+  m_reply = Field()
+  m_plugin = Field()
+  m_complete = Field()
+  m_prevPrimaryPhone = Field()
+  m_prevPrimaryEmail = Field()
+  m_prevPrimaryFax = Field()
+  m_prevPrimaryWebsite = Field()
+  m_favorite = Field()
+  m_status = Field()
+  m_errorString = Field()
+  m_categoriesToBeDeleted = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_categories.GET
+  def _getM_categories(self) -> QList[QDeclarativeCategory]:
+    """
+    Reads Qt's data member 'QList<QDeclarativeCategory *>
+    QDeclarativePlace::m_categories' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QDeclarativePlace. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QDeclarativeCategory *>
+    #      QDeclarativePlace::m_categories
+    address = self.uglySide.call(
+        'ritual_get_17QDeclarativePlace12m_categories',
+    )
+    from . import QDeclarativeCategory
+    return QList[QDeclarativeCategory]._cuteInside(address, self)
+
+  @m_location.GET
+  def _getM_location(self) -> Optional[QDeclarativeGeoLocation]:
+    """
+    Reads Qt's data member 'QDeclarativeGeoLocation *
+    QDeclarativePlace::m_location'.
+    """
+    #  reads the data member QDeclarativeGeoLocation *
+    #      QDeclarativePlace::m_location
+    address = self.uglySide.call(
+        'ritual_get_17QDeclarativePlace10m_location',
+    )
+    from ..QtPositioningQuick import QDeclarativeGeoLocation
+    return QDeclarativeGeoLocation._cuteAt(address)
+
+  @m_reviewModel.GET
+  def _getM_reviewModel(self) -> Optional[QDeclarativePlaceReviewModel]:
+    """
+    Reads Qt's data member 'QDeclarativePlaceReviewModel *
+    QDeclarativePlace::m_reviewModel'.
+    """
+    #  reads the data member QDeclarativePlaceReviewModel *
+    #      QDeclarativePlace::m_reviewModel
+    address = self.uglySide.call(
+        'ritual_get_17QDeclarativePlace13m_reviewModel',
+    )
+    from . import QDeclarativePlaceReviewModel
+    return QDeclarativePlaceReviewModel._cuteAt(address)
+
+  @m_imageModel.GET
+  def _getM_imageModel(self) -> Optional[QDeclarativePlaceImageModel]:
+    """
+    Reads Qt's data member 'QDeclarativePlaceImageModel *
+    QDeclarativePlace::m_imageModel'.
+    """
+    #  reads the data member QDeclarativePlaceImageModel *
+    #      QDeclarativePlace::m_imageModel
+    address = self.uglySide.call(
+        'ritual_get_17QDeclarativePlace12m_imageModel',
+    )
+    from . import QDeclarativePlaceImageModel
+    return QDeclarativePlaceImageModel._cuteAt(address)
+
+  @m_editorialModel.GET
+  def _getM_editorialModel(
+      self,
+  ) -> Optional[QDeclarativePlaceEditorialModel]:
+    """
+    Reads Qt's data member 'QDeclarativePlaceEditorialModel *
+    QDeclarativePlace::m_editorialModel'.
+    """
+    #  reads the data member QDeclarativePlaceEditorialModel *
+    #      QDeclarativePlace::m_editorialModel
+    address = self.uglySide.call(
+        'ritual_get_17QDeclarativePlace16m_editorialModel',
+    )
+    from . import QDeclarativePlaceEditorialModel
+    return QDeclarativePlaceEditorialModel._cuteAt(address)
+
+  @m_extendedAttributes.GET
+  def _getM_extendedAttributes(self) -> Optional[QQmlPropertyMap]:
+    """
+    Reads Qt's data member 'QQmlPropertyMap *
+    QDeclarativePlace::m_extendedAttributes'.
+    """
+    #  reads the data member QQmlPropertyMap *
+    #      QDeclarativePlace::m_extendedAttributes
+    address = self.uglySide.call(
+        'ritual_get_17QDeclarativePlace20m_extendedAttributes',
+    )
+    from ..QtQml import QQmlPropertyMap
+    return QQmlPropertyMap._cuteAt(address)
+
+  @m_contactDetails.GET
+  def _getM_contactDetails(self) -> Optional[QDeclarativeContactDetails]:
+    """
+    Reads Qt's data member 'QDeclarativeContactDetails *
+    QDeclarativePlace::m_contactDetails'.
+    """
+    #  reads the data member QDeclarativeContactDetails *
+    #      QDeclarativePlace::m_contactDetails
+    address = self.uglySide.call(
+        'ritual_get_17QDeclarativePlace16m_contactDetails',
+    )
+    from . import QDeclarativeContactDetails
+    return QDeclarativeContactDetails._cuteAt(address)
+
+  @m_src.GET
+  def _getM_src(self) -> QPlace:
+    """
+    Reads Qt's data member 'QPlace QDeclarativePlace::m_src' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QDeclarativePlace. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPlace QDeclarativePlace::m_src
+    address = self.uglySide.call('ritual_get_17QDeclarativePlace5m_src')
+    from . import QPlace
+    return QPlace._cuteInside(address, self)
+
+  @m_reply.GET
+  def _getM_reply(self) -> Optional[QPlaceReply]:
+    """
+    Reads Qt's data member 'QPlaceReply * QDeclarativePlace::m_reply'.
+    """
+    #  reads the data member QPlaceReply * QDeclarativePlace::m_reply
+    address = self.uglySide.call('ritual_get_17QDeclarativePlace7m_reply')
+    from . import QPlaceReply
+    return QPlaceReply._cuteAt(address)
+
+  @m_plugin.GET
+  def _getM_plugin(self) -> Optional[QDeclarativeGeoServiceProvider]:
+    """
+    Reads Qt's data member 'QDeclarativeGeoServiceProvider *
+    QDeclarativePlace::m_plugin'.
+    """
+    #  reads the data member QDeclarativeGeoServiceProvider *
+    #      QDeclarativePlace::m_plugin
+    address = self.uglySide.call('ritual_get_17QDeclarativePlace8m_plugin')
+    from . import QDeclarativeGeoServiceProvider
+    return QDeclarativeGeoServiceProvider._cuteAt(address)
+
+  @m_complete.GET
+  def _getM_complete(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDeclarativePlace::m_complete'.
+    """
+    #  reads the data member bool QDeclarativePlace::m_complete
+    return self.uglySide.call('ritual_get_17QDeclarativePlace10m_complete')
+
+  @m_prevPrimaryPhone.GET
+  def _getM_prevPrimaryPhone(self) -> str:
+    """
+    Reads Qt's data member 'QString QDeclarativePlace::m_prevPrimaryPhone'.
+    """
+    #  reads the data member QString QDeclarativePlace::m_prevPrimaryPhone
+    return self.uglySide.call(
+        'ritual_get_17QDeclarativePlace18m_prevPrimaryPhone',
+    )
+
+  @m_prevPrimaryEmail.GET
+  def _getM_prevPrimaryEmail(self) -> str:
+    """
+    Reads Qt's data member 'QString QDeclarativePlace::m_prevPrimaryEmail'.
+    """
+    #  reads the data member QString QDeclarativePlace::m_prevPrimaryEmail
+    return self.uglySide.call(
+        'ritual_get_17QDeclarativePlace18m_prevPrimaryEmail',
+    )
+
+  @m_prevPrimaryFax.GET
+  def _getM_prevPrimaryFax(self) -> str:
+    """
+    Reads Qt's data member 'QString QDeclarativePlace::m_prevPrimaryFax'.
+    """
+    #  reads the data member QString QDeclarativePlace::m_prevPrimaryFax
+    return self.uglySide.call(
+        'ritual_get_17QDeclarativePlace16m_prevPrimaryFax',
+    )
+
+  @m_prevPrimaryWebsite.GET
+  def _getM_prevPrimaryWebsite(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QDeclarativePlace::m_prevPrimaryWebsite' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QDeclarativePlace. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QUrl QDeclarativePlace::m_prevPrimaryWebsite
+    address = self.uglySide.call(
+        'ritual_get_17QDeclarativePlace20m_prevPrimaryWebsite',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_favorite.GET
+  def _getM_favorite(self) -> Optional[QDeclarativePlace]:
+    """
+    Reads Qt's data member 'QDeclarativePlace *
+    QDeclarativePlace::m_favorite'.
+    """
+    #  reads the data member QDeclarativePlace *
+    #      QDeclarativePlace::m_favorite
+    address = self.uglySide.call(
+        'ritual_get_17QDeclarativePlace10m_favorite',
+    )
+    return QDeclarativePlace._cuteAt(address)
+
+  @m_status.GET
+  def _getM_status(self) -> Status:
+    """
+    Reads Qt's data member 'QDeclarativePlace::Status
+    QDeclarativePlace::m_status'.
+    """
+    #  reads the data member Status QDeclarativePlace::m_status
+    return QDeclarativePlace.Status(self.uglySide.call(
+        'ritual_get_17QDeclarativePlace8m_status',
+    ))
+
+  @m_errorString.GET
+  def _getM_errorString(self) -> str:
+    """
+    Reads Qt's data member 'QString QDeclarativePlace::m_errorString'.
+    """
+    #  reads the data member QString QDeclarativePlace::m_errorString
+    return self.uglySide.call(
+        'ritual_get_17QDeclarativePlace13m_errorString',
+    )
+
+  @m_categoriesToBeDeleted.GET
+  def _getM_categoriesToBeDeleted(self) -> QList[QDeclarativeCategory]:
+    """
+    Reads Qt's data member 'QList<QDeclarativeCategory *>
+    QDeclarativePlace::m_categoriesToBeDeleted' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QDeclarativePlace. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QDeclarativeCategory *>
+    #      QDeclarativePlace::m_categoriesToBeDeleted
+    address = self.uglySide.call(
+        'ritual_get_17QDeclarativePlace23m_categoriesToBeDeleted',
+    )
+    from . import QDeclarativeCategory
+    return QList[QDeclarativeCategory]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -644,6 +916,309 @@ class QDeclarativePlace(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_categories.SET
+  def _setM_categories(self, value: QList[QDeclarativeCategory]) -> None:
+    """
+    Writes Qt's data member 'QList<QDeclarativeCategory *>
+    QDeclarativePlace::m_categories'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QDeclarativeCategory
+    if isinstance(value, (list, tuple)):
+      value = QList[QDeclarativeCategory](value)
+    if not isinstance(value, QList[QDeclarativeCategory]):
+      raise TypeException('m_categories', value, QList[QDeclarativeCategory])
+    #  writes the data member QList<QDeclarativeCategory *>
+    #      QDeclarativePlace::m_categories
+    self.uglySide.call(
+        'ritual_set_17QDeclarativePlace12m_categories', self._valueOf(value),
+    )
+
+  @m_location.SET
+  def _setM_location(self, value: QDeclarativeGeoLocation) -> None:
+    """
+    Writes Qt's data member 'QDeclarativeGeoLocation *
+    QDeclarativePlace::m_location'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtPositioningQuick import QDeclarativeGeoLocation
+    if not isinstance(value, (QDeclarativeGeoLocation, NoneType)):
+      raise TypeException(
+          'm_location', value, QDeclarativeGeoLocation, NoneType)
+    #  writes the data member QDeclarativeGeoLocation *
+    #      QDeclarativePlace::m_location
+    self.uglySide.call(
+        'ritual_set_17QDeclarativePlace10m_location', self._addressOf(value),
+    )
+
+  @m_reviewModel.SET
+  def _setM_reviewModel(self, value: QDeclarativePlaceReviewModel) -> None:
+    """
+    Writes Qt's data member 'QDeclarativePlaceReviewModel *
+    QDeclarativePlace::m_reviewModel'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QDeclarativePlaceReviewModel
+    if not isinstance(value, (QDeclarativePlaceReviewModel, NoneType)):
+      raise TypeException(
+          'm_reviewModel', value, QDeclarativePlaceReviewModel, NoneType)
+    #  writes the data member QDeclarativePlaceReviewModel *
+    #      QDeclarativePlace::m_reviewModel
+    self.uglySide.call(
+        'ritual_set_17QDeclarativePlace13m_reviewModel',
+        self._addressOf(value),
+    )
+
+  @m_imageModel.SET
+  def _setM_imageModel(self, value: QDeclarativePlaceImageModel) -> None:
+    """
+    Writes Qt's data member 'QDeclarativePlaceImageModel *
+    QDeclarativePlace::m_imageModel'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QDeclarativePlaceImageModel
+    if not isinstance(value, (QDeclarativePlaceImageModel, NoneType)):
+      raise TypeException(
+          'm_imageModel', value, QDeclarativePlaceImageModel, NoneType)
+    #  writes the data member QDeclarativePlaceImageModel *
+    #      QDeclarativePlace::m_imageModel
+    self.uglySide.call(
+        'ritual_set_17QDeclarativePlace12m_imageModel',
+        self._addressOf(value),
+    )
+
+  @m_editorialModel.SET
+  def _setM_editorialModel(
+      self,
+      value: QDeclarativePlaceEditorialModel,
+  ) -> None:
+    """
+    Writes Qt's data member 'QDeclarativePlaceEditorialModel *
+    QDeclarativePlace::m_editorialModel'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QDeclarativePlaceEditorialModel
+    if not isinstance(value, (QDeclarativePlaceEditorialModel, NoneType)):
+      raise TypeException(
+          'm_editorialModel', value, QDeclarativePlaceEditorialModel, NoneType)
+    #  writes the data member QDeclarativePlaceEditorialModel *
+    #      QDeclarativePlace::m_editorialModel
+    self.uglySide.call(
+        'ritual_set_17QDeclarativePlace16m_editorialModel',
+        self._addressOf(value),
+    )
+
+  @m_extendedAttributes.SET
+  def _setM_extendedAttributes(self, value: QQmlPropertyMap) -> None:
+    """
+    Writes Qt's data member 'QQmlPropertyMap *
+    QDeclarativePlace::m_extendedAttributes'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlPropertyMap
+    if not isinstance(value, (QQmlPropertyMap, NoneType)):
+      raise TypeException(
+          'm_extendedAttributes', value, QQmlPropertyMap, NoneType)
+    #  writes the data member QQmlPropertyMap *
+    #      QDeclarativePlace::m_extendedAttributes
+    self.uglySide.call(
+        'ritual_set_17QDeclarativePlace20m_extendedAttributes',
+        self._addressOf(value),
+    )
+
+  @m_contactDetails.SET
+  def _setM_contactDetails(self, value: QDeclarativeContactDetails) -> None:
+    """
+    Writes Qt's data member 'QDeclarativeContactDetails *
+    QDeclarativePlace::m_contactDetails'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QDeclarativeContactDetails
+    if not isinstance(value, (QDeclarativeContactDetails, NoneType)):
+      raise TypeException(
+          'm_contactDetails', value, QDeclarativeContactDetails, NoneType)
+    #  writes the data member QDeclarativeContactDetails *
+    #      QDeclarativePlace::m_contactDetails
+    self.uglySide.call(
+        'ritual_set_17QDeclarativePlace16m_contactDetails',
+        self._addressOf(value),
+    )
+
+  @m_src.SET
+  def _setM_src(self, value: QPlace) -> None:
+    """
+    Writes Qt's data member 'QPlace QDeclarativePlace::m_src'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QPlace
+    if not isinstance(value, QPlace):
+      raise TypeException('m_src', value, QPlace)
+    #  writes the data member QPlace QDeclarativePlace::m_src
+    self.uglySide.call(
+        'ritual_set_17QDeclarativePlace5m_src', self._valueOf(value),
+    )
+
+  @m_reply.SET
+  def _setM_reply(self, value: QPlaceReply) -> None:
+    """
+    Writes Qt's data member 'QPlaceReply * QDeclarativePlace::m_reply'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPlaceReply
+    if not isinstance(value, (QPlaceReply, NoneType)):
+      raise TypeException('m_reply', value, QPlaceReply, NoneType)
+    #  writes the data member QPlaceReply * QDeclarativePlace::m_reply
+    self.uglySide.call(
+        'ritual_set_17QDeclarativePlace7m_reply', self._addressOf(value),
+    )
+
+  @m_plugin.SET
+  def _setM_plugin(self, value: QDeclarativeGeoServiceProvider) -> None:
+    """
+    Writes Qt's data member 'QDeclarativeGeoServiceProvider *
+    QDeclarativePlace::m_plugin'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QDeclarativeGeoServiceProvider
+    if not isinstance(value, (QDeclarativeGeoServiceProvider, NoneType)):
+      raise TypeException(
+          'm_plugin', value, QDeclarativeGeoServiceProvider, NoneType)
+    #  writes the data member QDeclarativeGeoServiceProvider *
+    #      QDeclarativePlace::m_plugin
+    self.uglySide.call(
+        'ritual_set_17QDeclarativePlace8m_plugin', self._addressOf(value),
+    )
+
+  @m_complete.SET
+  def _setM_complete(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDeclarativePlace::m_complete'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_complete', value, bool)
+    #  writes the data member bool QDeclarativePlace::m_complete
+    self.uglySide.call('ritual_set_17QDeclarativePlace10m_complete', value)
+
+  @m_prevPrimaryPhone.SET
+  def _setM_prevPrimaryPhone(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDeclarativePlace::m_prevPrimaryPhone'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_prevPrimaryPhone', value, str)
+    #  writes the data member QString QDeclarativePlace::m_prevPrimaryPhone
+    self.uglySide.call(
+        'ritual_set_17QDeclarativePlace18m_prevPrimaryPhone', value,
+    )
+
+  @m_prevPrimaryEmail.SET
+  def _setM_prevPrimaryEmail(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDeclarativePlace::m_prevPrimaryEmail'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_prevPrimaryEmail', value, str)
+    #  writes the data member QString QDeclarativePlace::m_prevPrimaryEmail
+    self.uglySide.call(
+        'ritual_set_17QDeclarativePlace18m_prevPrimaryEmail', value,
+    )
+
+  @m_prevPrimaryFax.SET
+  def _setM_prevPrimaryFax(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDeclarativePlace::m_prevPrimaryFax'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_prevPrimaryFax', value, str)
+    #  writes the data member QString QDeclarativePlace::m_prevPrimaryFax
+    self.uglySide.call(
+        'ritual_set_17QDeclarativePlace16m_prevPrimaryFax', value,
+    )
+
+  @m_prevPrimaryWebsite.SET
+  def _setM_prevPrimaryWebsite(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QDeclarativePlace::m_prevPrimaryWebsite'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_prevPrimaryWebsite', value, QUrl)
+    #  writes the data member QUrl QDeclarativePlace::m_prevPrimaryWebsite
+    self.uglySide.call(
+        'ritual_set_17QDeclarativePlace20m_prevPrimaryWebsite',
+        self._valueOf(value),
+    )
+
+  @m_favorite.SET
+  def _setM_favorite(self, value: QDeclarativePlace) -> None:
+    """
+    Writes Qt's data member 'QDeclarativePlace *
+    QDeclarativePlace::m_favorite'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QDeclarativePlace, NoneType)):
+      raise TypeException('m_favorite', value, QDeclarativePlace, NoneType)
+    #  writes the data member QDeclarativePlace *
+    #      QDeclarativePlace::m_favorite
+    self.uglySide.call(
+        'ritual_set_17QDeclarativePlace10m_favorite', self._addressOf(value),
+    )
+
+  @m_status.SET
+  def _setM_status(self, value: Status) -> None:
+    """
+    Writes Qt's data member 'QDeclarativePlace::Status
+    QDeclarativePlace::m_status'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QDeclarativePlace.Status):
+      raise TypeException('m_status', value, QDeclarativePlace.Status)
+    #  writes the data member Status QDeclarativePlace::m_status
+    self.uglySide.call(
+        'ritual_set_17QDeclarativePlace8m_status', value.value,
+    )
+
+  @m_errorString.SET
+  def _setM_errorString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDeclarativePlace::m_errorString'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_errorString', value, str)
+    #  writes the data member QString QDeclarativePlace::m_errorString
+    self.uglySide.call(
+        'ritual_set_17QDeclarativePlace13m_errorString', value,
+    )
+
+  @m_categoriesToBeDeleted.SET
+  def _setM_categoriesToBeDeleted(
+      self,
+      value: QList[QDeclarativeCategory],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QDeclarativeCategory *>
+    QDeclarativePlace::m_categoriesToBeDeleted'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QDeclarativeCategory
+    if isinstance(value, (list, tuple)):
+      value = QList[QDeclarativeCategory](value)
+    if not isinstance(value, QList[QDeclarativeCategory]):
+      raise TypeException(
+          'm_categoriesToBeDeleted', value, QList[QDeclarativeCategory])
+    #  writes the data member QList<QDeclarativeCategory *>
+    #      QDeclarativePlace::m_categoriesToBeDeleted
+    self.uglySide.call(
+        'ritual_set_17QDeclarativePlace23m_categoriesToBeDeleted',
+        self._valueOf(value),
+    )
 
   @overload(QDeclarativeGeoServiceProvider)
   @overload(NoneType)
@@ -1606,3 +2181,16 @@ class QDeclarativePlace(QObject, QQmlParserStatus):
         "QDeclarativePlace::category_count(QQmlListProperty<QDeclarativeCate"
         "gory> *prop)': names 'QQmlListProperty<QDeclarativeCategory>', "
         "which has no cute class yet.")
+
+
+#  Qt's 'QList<QDeclarativePlace *>': the list of QDeclarativePlace, which
+#  'QList[QDeclarativePlace]' gives. It is made here, so that there is one as
+#  soon as there can be a QDeclarativePlace.
+QList.createKind(
+    QDeclarativePlace, 'address',
+    make='ritual_list_make_QDeclarativePlace_ptr',
+    add='ritual_list_add_QDeclarativePlace_ptr',
+    size='ritual_list_size_QDeclarativePlace_ptr',
+    at='ritual_list_at_QDeclarativePlace_ptr',
+    drop='ritual_list_drop_QDeclarativePlace_ptr',
+)

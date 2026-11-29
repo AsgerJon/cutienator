@@ -15,7 +15,10 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -76,7 +79,10 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
   'postReadElementSend', 'postReadElementCancel', 'postReadElementInvoke',
   'postReadElementFinalize', 'readElement', 'resetDocument',
   'currentStateUp', 'flushInstruction', 'hasPrevious'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QScxmlCompilerPrivate that Python can read are attributes, 6 in all:
+  'm_fileName', 'm_currentState', 'm_defaultLoader', 'm_loader', 'm_reader',
+  'm_errors'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -125,7 +131,7 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QScxmlCompilerPrivate::DefaultLoader yet. It can be
-    made from Python, in 1 way; see '__init__'.
+    made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -194,6 +200,18 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> DefaultLoader:
+      """
+      Gives a new QScxmlCompilerPrivate::DefaultLoader made by Qt's copy
+      constructor: a C++ QScxmlCompilerPrivate::DefaultLoader of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QScxmlCompilerPrivate.DefaultLoader(self)
+
+    def __deepcopy__(self, memo: dict) -> DefaultLoader:
+      """As '__copy__': C++ copies a QScxmlCompilerPrivate::DefaultLoader whole."""
+      return QScxmlCompilerPrivate.DefaultLoader(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -212,6 +230,32 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QScxmlCompilerPrivate.DefaultLoader, lambda: Rituals.call(
               'ritual_ZN21QScxmlCompilerPrivate13DefaultLoaderC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QScxmlCompilerPrivate.DefaultLoader) -> None:
+      """
+      Notes what was given, for Qt's
+      'QScxmlCompilerPrivate::DefaultLoader::DefaultLoader(const
+      QScxmlCompilerPrivate::DefaultLoader &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qscxmlcompilerprivate-defaultloader.html
+
+      Parameters
+      ----------
+
+      other : QScxmlCompilerPrivate.DefaultLoader
+        Passed on as a value: Qt reads the C++
+        QScxmlCompilerPrivate::DefaultLoader, which stays Python's own.
+      """
+      #  QScxmlCompilerPrivate::DefaultLoader::DefaultLoader(const
+      #      QScxmlCompilerPrivate::DefaultLoader &other)
+      self._noteCreation(
+          QScxmlCompilerPrivate.DefaultLoader, lambda: Rituals.call(
+              'ritual_ZN21QScxmlCompilerPrivate13DefaultLoaderC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -291,12 +335,104 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QScxmlCompilerPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_fileName = Field()
+  m_currentState = Field()
+  m_defaultLoader = Field()
+  m_loader = Field()
+  m_reader = Field()
+  m_errors = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fileName.GET
+  def _getM_fileName(self) -> str:
+    """
+    Reads Qt's data member 'QString QScxmlCompilerPrivate::m_fileName'.
+    """
+    #  reads the data member QString QScxmlCompilerPrivate::m_fileName
+    return self.uglySide.call(
+        'ritual_get_21QScxmlCompilerPrivate10m_fileName',
+    )
+
+  @m_currentState.GET
+  def _getM_currentState(self) -> Optional[DocumentModel.StateContainer]:
+    """
+    Reads Qt's data member 'DocumentModel::StateContainer *
+    QScxmlCompilerPrivate::m_currentState'.
+    """
+    #  reads the data member DocumentModel::StateContainer *
+    #      QScxmlCompilerPrivate::m_currentState
+    address = self.uglySide.call(
+        'ritual_get_21QScxmlCompilerPrivate14m_currentState',
+    )
+    return DocumentModel.StateContainer._cuteAt(address)
+
+  @m_defaultLoader.GET
+  def _getM_defaultLoader(self) -> DefaultLoader:
+    """
+    Reads Qt's data member 'QScxmlCompilerPrivate::DefaultLoader
+    QScxmlCompilerPrivate::m_defaultLoader' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QScxmlCompilerPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member DefaultLoader
+    #      QScxmlCompilerPrivate::m_defaultLoader
+    address = self.uglySide.call(
+        'ritual_get_21QScxmlCompilerPrivate15m_defaultLoader',
+    )
+    return QScxmlCompilerPrivate.DefaultLoader._cuteInside(address, self)
+
+  @m_loader.GET
+  def _getM_loader(self) -> Optional[QScxmlCompiler.Loader]:
+    """
+    Reads Qt's data member 'QScxmlCompiler::Loader *
+    QScxmlCompilerPrivate::m_loader'.
+    """
+    #  reads the data member QScxmlCompiler::Loader *
+    #      QScxmlCompilerPrivate::m_loader
+    address = self.uglySide.call(
+        'ritual_get_21QScxmlCompilerPrivate8m_loader',
+    )
+    return QScxmlCompiler.Loader._cuteAt(address)
+
+  @m_reader.GET
+  def _getM_reader(self) -> Optional[QXmlStreamReader]:
+    """
+    Reads Qt's data member 'QXmlStreamReader *
+    QScxmlCompilerPrivate::m_reader'.
+    """
+    #  reads the data member QXmlStreamReader *
+    #      QScxmlCompilerPrivate::m_reader
+    address = self.uglySide.call(
+        'ritual_get_21QScxmlCompilerPrivate8m_reader',
+    )
+    from ..QtCore import QXmlStreamReader
+    return QXmlStreamReader._cuteAt(address)
+
+  @m_errors.GET
+  def _getM_errors(self) -> QList[QScxmlError]:
+    """
+    Reads Qt's data member 'QList<QScxmlError>
+    QScxmlCompilerPrivate::m_errors' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QScxmlCompilerPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QScxmlError>
+    #      QScxmlCompilerPrivate::m_errors
+    address = self.uglySide.call(
+        'ritual_get_21QScxmlCompilerPrivate8m_errors',
+    )
+    from . import QScxmlError
+    return QList[QScxmlError]._cuteInside(address, self)
 
   def scxmlDocument(self) -> Optional[DocumentModel.ScxmlDocument]:
     """
@@ -456,6 +592,104 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fileName.SET
+  def _setM_fileName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QScxmlCompilerPrivate::m_fileName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_fileName', value, str)
+    #  writes the data member QString QScxmlCompilerPrivate::m_fileName
+    self.uglySide.call(
+        'ritual_set_21QScxmlCompilerPrivate10m_fileName', value,
+    )
+
+  @m_currentState.SET
+  def _setM_currentState(self, value: DocumentModel.StateContainer) -> None:
+    """
+    Writes Qt's data member 'DocumentModel::StateContainer *
+    QScxmlCompilerPrivate::m_currentState'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (DocumentModel.StateContainer, NoneType)):
+      raise TypeException(
+          'm_currentState', value, DocumentModel.StateContainer, NoneType)
+    #  writes the data member DocumentModel::StateContainer *
+    #      QScxmlCompilerPrivate::m_currentState
+    self.uglySide.call(
+        'ritual_set_21QScxmlCompilerPrivate14m_currentState',
+        self._addressOf(value),
+    )
+
+  @m_defaultLoader.SET
+  def _setM_defaultLoader(self, value: DefaultLoader) -> None:
+    """
+    Writes Qt's data member 'QScxmlCompilerPrivate::DefaultLoader
+    QScxmlCompilerPrivate::m_defaultLoader'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QScxmlCompilerPrivate.DefaultLoader):
+      raise TypeException(
+          'm_defaultLoader', value, QScxmlCompilerPrivate.DefaultLoader)
+    #  writes the data member DefaultLoader
+    #      QScxmlCompilerPrivate::m_defaultLoader
+    self.uglySide.call(
+        'ritual_set_21QScxmlCompilerPrivate15m_defaultLoader',
+        self._valueOf(value),
+    )
+
+  @m_loader.SET
+  def _setM_loader(self, value: QScxmlCompiler.Loader) -> None:
+    """
+    Writes Qt's data member 'QScxmlCompiler::Loader *
+    QScxmlCompilerPrivate::m_loader'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QScxmlCompiler.Loader, NoneType)):
+      raise TypeException('m_loader', value, QScxmlCompiler.Loader, NoneType)
+    #  writes the data member QScxmlCompiler::Loader *
+    #      QScxmlCompilerPrivate::m_loader
+    self.uglySide.call(
+        'ritual_set_21QScxmlCompilerPrivate8m_loader',
+        self._addressOf(value),
+    )
+
+  @m_reader.SET
+  def _setM_reader(self, value: QXmlStreamReader) -> None:
+    """
+    Writes Qt's data member 'QXmlStreamReader *
+    QScxmlCompilerPrivate::m_reader'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QXmlStreamReader
+    if not isinstance(value, (QXmlStreamReader, NoneType)):
+      raise TypeException('m_reader', value, QXmlStreamReader, NoneType)
+    #  writes the data member QXmlStreamReader *
+    #      QScxmlCompilerPrivate::m_reader
+    self.uglySide.call(
+        'ritual_set_21QScxmlCompilerPrivate8m_reader',
+        self._addressOf(value),
+    )
+
+  @m_errors.SET
+  def _setM_errors(self, value: QList[QScxmlError]) -> None:
+    """
+    Writes Qt's data member 'QList<QScxmlError>
+    QScxmlCompilerPrivate::m_errors'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QScxmlError
+    if isinstance(value, (list, tuple)):
+      value = QList[QScxmlError](value)
+    if not isinstance(value, QList[QScxmlError]):
+      raise TypeException('m_errors', value, QList[QScxmlError])
+    #  writes the data member QList<QScxmlError>
+    #      QScxmlCompilerPrivate::m_errors
+    self.uglySide.call(
+        'ritual_set_21QScxmlCompilerPrivate8m_errors', self._valueOf(value),
+    )
 
   @overload(str)
   def setFileName(self, fileName: str) -> None:

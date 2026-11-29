@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QSGRhiAtlasTexture, QSGTexture
@@ -53,7 +55,10 @@ class Texture(QSGRhiAtlasTexture.TextureBase):
   'setHasAlphaChannel', 'hasAlphaChannel', 'hasMipmaps',
   'normalizedTextureSubRect', 'atlasSubRect', 'atlasSubRectWithoutPadding',
   'removedFromAtlas', 'releaseImage', 'image'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QSGRhiAtlasTexture::Texture that Python can read are
+  attributes, 4 in all: 'm_texture_coords_rect', 'm_image',
+  'm_nonatlas_texture', 'm_has_alpha'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -112,12 +117,77 @@ class Texture(QSGRhiAtlasTexture.TextureBase):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGRhiAtlasTexture::Texture, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_texture_coords_rect = Field()
+  m_image = Field()
+  m_nonatlas_texture = Field()
+  m_has_alpha = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_texture_coords_rect.GET
+  def _getM_texture_coords_rect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF
+    QSGRhiAtlasTexture::Texture::m_texture_coords_rect' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSGRhiAtlasTexture::Texture. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRectF
+    #      QSGRhiAtlasTexture::Texture::m_texture_coords_rect
+    address = self.uglySide.call(
+        'ritual_get_18QSGRhiAtlasTexture7Texture21m_texture_coords_rect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_image.GET
+  def _getM_image(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage QSGRhiAtlasTexture::Texture::m_image' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGRhiAtlasTexture::Texture. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QImage QSGRhiAtlasTexture::Texture::m_image
+    address = self.uglySide.call(
+        'ritual_get_18QSGRhiAtlasTexture7Texture7m_image',
+    )
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
+
+  @m_nonatlas_texture.GET
+  def _getM_nonatlas_texture(self) -> Optional[QSGPlainTexture]:
+    """
+    Reads Qt's data member 'QSGPlainTexture *
+    QSGRhiAtlasTexture::Texture::m_nonatlas_texture'.
+    """
+    #  reads the data member QSGPlainTexture *
+    #      QSGRhiAtlasTexture::Texture::m_nonatlas_texture
+    address = self.uglySide.call(
+        'ritual_get_18QSGRhiAtlasTexture7Texture18m_nonatlas_texture',
+    )
+    from . import QSGPlainTexture
+    return QSGPlainTexture._cuteAt(address)
+
+  @m_has_alpha.GET
+  def _getM_has_alpha(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGRhiAtlasTexture::Texture::m_has_alpha'.
+    """
+    #  reads the data member bool QSGRhiAtlasTexture::Texture::m_has_alpha
+    return self.uglySide.call(
+        'ritual_get_18QSGRhiAtlasTexture7Texture11m_has_alpha',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -319,6 +389,69 @@ class Texture(QSGRhiAtlasTexture.TextureBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_texture_coords_rect.SET
+  def _setM_texture_coords_rect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF
+    QSGRhiAtlasTexture::Texture::m_texture_coords_rect'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_texture_coords_rect', value, QRectF)
+    #  writes the data member QRectF
+    #      QSGRhiAtlasTexture::Texture::m_texture_coords_rect
+    self.uglySide.call(
+        'ritual_set_18QSGRhiAtlasTexture7Texture21m_texture_coords_rect',
+        self._valueOf(value),
+    )
+
+  @m_image.SET
+  def _setM_image(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage QSGRhiAtlasTexture::Texture::m_image'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('m_image', value, QImage)
+    #  writes the data member QImage QSGRhiAtlasTexture::Texture::m_image
+    self.uglySide.call(
+        'ritual_set_18QSGRhiAtlasTexture7Texture7m_image',
+        self._valueOf(value),
+    )
+
+  @m_nonatlas_texture.SET
+  def _setM_nonatlas_texture(self, value: QSGPlainTexture) -> None:
+    """
+    Writes Qt's data member 'QSGPlainTexture *
+    QSGRhiAtlasTexture::Texture::m_nonatlas_texture'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QSGPlainTexture
+    if not isinstance(value, (QSGPlainTexture, NoneType)):
+      raise TypeException(
+          'm_nonatlas_texture', value, QSGPlainTexture, NoneType)
+    #  writes the data member QSGPlainTexture *
+    #      QSGRhiAtlasTexture::Texture::m_nonatlas_texture
+    self.uglySide.call(
+        'ritual_set_18QSGRhiAtlasTexture7Texture18m_nonatlas_texture',
+        self._addressOf(value),
+    )
+
+  @m_has_alpha.SET
+  def _setM_has_alpha(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSGRhiAtlasTexture::Texture::m_has_alpha'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_alpha', value, bool)
+    #  writes the data member bool QSGRhiAtlasTexture::Texture::m_has_alpha
+    self.uglySide.call(
+        'ritual_set_18QSGRhiAtlasTexture7Texture11m_has_alpha', value,
+    )
 
   @overload(bool)
   def setHasAlphaChannel(self, alpha: bool) -> None:

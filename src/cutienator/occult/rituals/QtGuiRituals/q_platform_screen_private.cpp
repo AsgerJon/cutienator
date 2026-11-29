@@ -12,3 +12,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN22QPlatformScreenPrivateD1Ev(QPlatformScreenPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPlatformScreenPrivate::QPlatformScreenPrivate()
+extern "C" Q_DECL_EXPORT
+QPlatformScreenPrivate *ritual_ZN22QPlatformScreenPrivateC1Ev() {
+  return new QPlatformScreenPrivate();
+}
+
+//  QPlatformScreenPrivate::QPlatformScreenPrivate(const
+//      QPlatformScreenPrivate &other)
+extern "C" Q_DECL_EXPORT
+QPlatformScreenPrivate *ritual_ZN22QPlatformScreenPrivateC1ERKS_(
+    const QPlatformScreenPrivate *other) {
+  return new QPlatformScreenPrivate(*other);
+}

@@ -139,3 +139,22 @@ void ritual_ZN3QV412PropertyHash6detachEbi(
     int classSize) {
   self->detach(grow, classSize);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member PropertyHashData * QV4::PropertyHash::d
+extern "C" Q_DECL_EXPORT
+QV4::PropertyHashData *ritual_get_3QV412PropertyHash1d(
+    QV4::PropertyHash *self) {
+  return self->d;
+}
+
+//  writes the data member PropertyHashData * QV4::PropertyHash::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412PropertyHash1d(
+    QV4::PropertyHash *self,
+    QV4::PropertyHashData *value) {
+  self->d = value;
+}

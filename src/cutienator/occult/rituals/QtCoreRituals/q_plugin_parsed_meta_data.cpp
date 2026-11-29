@@ -253,3 +253,30 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN21QPluginParsedMetaDataD1Ev(QPluginParsedMetaData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPluginParsedMetaData::QPluginParsedMetaData(const QPluginParsedMetaData
+//      &other)
+extern "C" Q_DECL_EXPORT
+QPluginParsedMetaData *ritual_ZN21QPluginParsedMetaDataC1ERKS_(
+    const QPluginParsedMetaData *other) {
+  return new QPluginParsedMetaData(*other);
+}
+
+//  reads the data member QCborValue QPluginParsedMetaData::data
+extern "C" Q_DECL_EXPORT
+QCborValue *ritual_get_21QPluginParsedMetaData4data(
+    QPluginParsedMetaData *self) {
+  return &self->data;
+}
+
+//  writes the data member QCborValue QPluginParsedMetaData::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPluginParsedMetaData4data(
+    QPluginParsedMetaData *self,
+    const QCborValue *value) {
+  self->data = *value;
+}

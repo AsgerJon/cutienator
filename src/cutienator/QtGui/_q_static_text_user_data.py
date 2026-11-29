@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -34,7 +37,9 @@ class QStaticTextUserData(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QStaticTextUserData yet. It can be made from Python, in
-  1 way; see '__init__'.
+  2 ways; see '__init__'. The data members of Qt's QStaticTextUserData that
+  Python can read are attributes, 2 in all: 'ref', 'type'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,6 +102,13 @@ class QStaticTextUserData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStaticTextUserData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  ref = Field()
+  type = Field()
 
   #  Virtual Variables
 
@@ -104,9 +116,59 @@ class QStaticTextUserData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @ref.GET
+  def _getRef(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QStaticTextUserData::ref' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QStaticTextUserData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QAtomicInt QStaticTextUserData::ref
+    address = self.uglySide.call('ritual_get_19QStaticTextUserData3ref')
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @type.GET
+  def _getType(self) -> Type:
+    """
+    Reads Qt's data member 'QStaticTextUserData::Type
+    QStaticTextUserData::type'.
+    """
+    #  reads the data member Type QStaticTextUserData::type
+    return QStaticTextUserData.Type(self.uglySide.call(
+        'ritual_get_19QStaticTextUserData4type',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ref.SET
+  def _setRef(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QStaticTextUserData::ref'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('ref', value, QAtomicInt)
+    #  writes the data member QAtomicInt QStaticTextUserData::ref
+    self.uglySide.call(
+        'ritual_set_19QStaticTextUserData3ref', self._valueOf(value),
+    )
+
+  @type.SET
+  def _setType(self, value: Type) -> None:
+    """
+    Writes Qt's data member 'QStaticTextUserData::Type
+    QStaticTextUserData::type'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QStaticTextUserData.Type):
+      raise TypeException('type', value, QStaticTextUserData.Type)
+    #  writes the data member Type QStaticTextUserData::type
+    self.uglySide.call('ritual_set_19QStaticTextUserData4type', value.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -115,6 +177,18 @@ class QStaticTextUserData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStaticTextUserData:
+    """
+    Gives a new QStaticTextUserData made by Qt's copy constructor: a C++
+    QStaticTextUserData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QStaticTextUserData(self)
+
+  def __deepcopy__(self, memo: dict) -> QStaticTextUserData:
+    """As '__copy__': C++ copies a QStaticTextUserData whole."""
+    return QStaticTextUserData(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -139,6 +213,29 @@ class QStaticTextUserData(CuteMixin, metaclass=MetaCute):
     #  QStaticTextUserData::QStaticTextUserData(Type t)
     self._noteCreation(QStaticTextUserData, lambda: Rituals.call(
         'ritual_ZN19QStaticTextUserDataC1ENS_4TypeE', t.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QStaticTextUserData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QStaticTextUserData::QStaticTextUserData(const QStaticTextUserData
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qstatictextuserdata.html#QStaticTextUserData
+
+    Parameters
+    ----------
+
+    other : QStaticTextUserData
+      Passed on as a value: Qt reads the C++ QStaticTextUserData, which stays
+      Python's own.
+    """
+    #  QStaticTextUserData::QStaticTextUserData(const QStaticTextUserData
+    #      &other)
+    self._noteCreation(QStaticTextUserData, lambda: Rituals.call(
+        'ritual_ZN19QStaticTextUserDataC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

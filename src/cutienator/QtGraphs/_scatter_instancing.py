@@ -16,13 +16,15 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtCore import QByteArray, QMetaObject
   from . import DataItemHolder
@@ -46,11 +48,15 @@ class ScatterInstancing(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's ScatterInstancing that has a ritual and that Python
-  can call so far, 13 names in all: 'metaObject', 'tr', 'dataArray',
+  can call so far, 15 names in all: 'metaObject', 'tr', 'dataArray',
   'setDataArray', 'hideDataItem', 'unhidePreviousDataItem', 'resetVisibilty',
-  'markDataDirty', 'rangeGradient', 'setRangeGradient', 'setTransparency',
-  'isDirty', 'getInstanceBuffer'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'customData', 'setCustomData', 'markDataDirty', 'rangeGradient',
+  'setRangeGradient', 'setTransparency', 'isDirty', 'getInstanceBuffer'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  ScatterInstancing that Python can read are attributes, 7 in all:
+  'm_instanceData', 'm_dataArray', 'm_customData', 'm_instanceCount',
+  'm_dirty', 'm_rangeGradient', 'm_previousHideIndex'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,10 +65,6 @@ class ScatterInstancing(CuteMixin, metaclass=MetaCute):
     own inner workings.
   - Qt's 'int ScatterInstancing::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QList<float> &ScatterInstancing::customData() const': gives
-    'QList<float>', which has no cute class yet.
-  - Qt's 'void ScatterInstancing::setCustomData(const QList<float>
-    &newCustomData)': names 'QList<float>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -83,9 +85,6 @@ class ScatterInstancing(CuteMixin, metaclass=MetaCute):
   - Qt tells when it has removed the C++ ScatterInstancing. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's ScatterInstancing that has no cute function yet,
-    'customData', 'setCustomData', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -148,12 +147,108 @@ class ScatterInstancing(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ScatterInstancing, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_instanceData = Field()
+  m_dataArray = Field()
+  m_customData = Field()
+  m_instanceCount = Field()
+  m_dirty = Field()
+  m_rangeGradient = Field()
+  m_previousHideIndex = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_instanceData.GET
+  def _getM_instanceData(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray ScatterInstancing::m_instanceData' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this ScatterInstancing. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArray ScatterInstancing::m_instanceData
+    address = self.uglySide.call(
+        'ritual_get_17ScatterInstancing14m_instanceData',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_dataArray.GET
+  def _getM_dataArray(self) -> QList[DataItemHolder]:
+    """
+    Reads Qt's data member 'QList<DataItemHolder>
+    ScatterInstancing::m_dataArray' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    ScatterInstancing. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<DataItemHolder>
+    #      ScatterInstancing::m_dataArray
+    address = self.uglySide.call(
+        'ritual_get_17ScatterInstancing11m_dataArray',
+    )
+    from . import DataItemHolder
+    return QList[DataItemHolder]._cuteInside(address, self)
+
+  @m_customData.GET
+  def _getM_customData(self) -> QList['float']:
+    """
+    Reads Qt's data member 'QList<float> ScatterInstancing::m_customData' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this ScatterInstancing. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<float> ScatterInstancing::m_customData
+    address = self.uglySide.call(
+        'ritual_get_17ScatterInstancing12m_customData',
+    )
+    return QList['float']._cuteInside(address, self)
+
+  @m_instanceCount.GET
+  def _getM_instanceCount(self) -> int:
+    """
+    Reads Qt's data member 'int ScatterInstancing::m_instanceCount'.
+    """
+    #  reads the data member int ScatterInstancing::m_instanceCount
+    return self.uglySide.call(
+        'ritual_get_17ScatterInstancing15m_instanceCount',
+    )
+
+  @m_dirty.GET
+  def _getM_dirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool ScatterInstancing::m_dirty'.
+    """
+    #  reads the data member bool ScatterInstancing::m_dirty
+    return self.uglySide.call('ritual_get_17ScatterInstancing7m_dirty')
+
+  @m_rangeGradient.GET
+  def _getM_rangeGradient(self) -> bool:
+    """
+    Reads Qt's data member 'bool ScatterInstancing::m_rangeGradient'.
+    """
+    #  reads the data member bool ScatterInstancing::m_rangeGradient
+    return self.uglySide.call(
+        'ritual_get_17ScatterInstancing15m_rangeGradient',
+    )
+
+  @m_previousHideIndex.GET
+  def _getM_previousHideIndex(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype
+    ScatterInstancing::m_previousHideIndex'.
+    """
+    #  reads the data member qsizetype ScatterInstancing::m_previousHideIndex
+    return self.uglySide.call(
+        'ritual_get_17ScatterInstancing19m_previousHideIndex',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -193,6 +288,24 @@ class ScatterInstancing(CuteMixin, metaclass=MetaCute):
     from . import DataItemHolder
     return QList[DataItemHolder]._cuteOwning(address)
 
+  def customData(self) -> QList['float']:
+    """
+    Calls Qt's 'const QList<float> &ScatterInstancing::customData() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/scatterinstancing.html#customData
+
+    Returns
+    -------
+
+    QList['float']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  const QList<float> &ScatterInstancing::customData() const
+    address = self.uglySide.call(
+        'ritual_ZNK17ScatterInstancing10customDataEv',
+    )
+    return QList['float']._cuteOwning(address)
+
   def rangeGradient(self) -> bool:
     """
     Calls Qt's 'bool ScatterInstancing::rangeGradient() const'.
@@ -218,6 +331,106 @@ class ScatterInstancing(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_instanceData.SET
+  def _setM_instanceData(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray ScatterInstancing::m_instanceData'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_instanceData', value, QByteArray)
+    #  writes the data member QByteArray ScatterInstancing::m_instanceData
+    self.uglySide.call(
+        'ritual_set_17ScatterInstancing14m_instanceData',
+        self._valueOf(value),
+    )
+
+  @m_dataArray.SET
+  def _setM_dataArray(self, value: QList[DataItemHolder]) -> None:
+    """
+    Writes Qt's data member 'QList<DataItemHolder>
+    ScatterInstancing::m_dataArray'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import DataItemHolder
+    if isinstance(value, (list, tuple)):
+      value = QList[DataItemHolder](value)
+    if not isinstance(value, QList[DataItemHolder]):
+      raise TypeException('m_dataArray', value, QList[DataItemHolder])
+    #  writes the data member QList<DataItemHolder>
+    #      ScatterInstancing::m_dataArray
+    self.uglySide.call(
+        'ritual_set_17ScatterInstancing11m_dataArray', self._valueOf(value),
+    )
+
+  @m_customData.SET
+  def _setM_customData(self, value: QList['float']) -> None:
+    """
+    Writes Qt's data member 'QList<float> ScatterInstancing::m_customData'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['float'](value)
+    if not isinstance(value, QList['float']):
+      raise TypeException('m_customData', value, QList['float'])
+    #  writes the data member QList<float> ScatterInstancing::m_customData
+    self.uglySide.call(
+        'ritual_set_17ScatterInstancing12m_customData', self._valueOf(value),
+    )
+
+  @m_instanceCount.SET
+  def _setM_instanceCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int ScatterInstancing::m_instanceCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_instanceCount', value, int)
+    #  writes the data member int ScatterInstancing::m_instanceCount
+    self.uglySide.call(
+        'ritual_set_17ScatterInstancing15m_instanceCount', value,
+    )
+
+  @m_dirty.SET
+  def _setM_dirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool ScatterInstancing::m_dirty'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dirty', value, bool)
+    #  writes the data member bool ScatterInstancing::m_dirty
+    self.uglySide.call('ritual_set_17ScatterInstancing7m_dirty', value)
+
+  @m_rangeGradient.SET
+  def _setM_rangeGradient(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool ScatterInstancing::m_rangeGradient'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_rangeGradient', value, bool)
+    #  writes the data member bool ScatterInstancing::m_rangeGradient
+    self.uglySide.call(
+        'ritual_set_17ScatterInstancing15m_rangeGradient', value,
+    )
+
+  @m_previousHideIndex.SET
+  def _setM_previousHideIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype
+    ScatterInstancing::m_previousHideIndex'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_previousHideIndex', value, int)
+    #  writes the data member qsizetype
+    #      ScatterInstancing::m_previousHideIndex
+    self.uglySide.call(
+        'ritual_set_17ScatterInstancing19m_previousHideIndex', value,
+    )
+
   @overload(QList[DataItemHolder])
   def setDataArray(self, newDataArray: QList[DataItemHolder]) -> None:
     """
@@ -241,6 +454,30 @@ class ScatterInstancing(CuteMixin, metaclass=MetaCute):
         'ritual_ZN17ScatterInstancing12setDataArrayERK5QListI14DataItemHold'
         'erE',
         self._valueOf(newDataArray),
+    )
+
+  @overload(QList['float'])
+  def setCustomData(self, newCustomData: QList['float']) -> None:
+    """
+    Calls Qt's 'void ScatterInstancing::setCustomData(const QList<float>
+    &newCustomData)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/scatterinstancing.html#setCustomData
+
+    Parameters
+    ----------
+
+    newCustomData : QList['float']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void ScatterInstancing::setCustomData(const QList<float>
+    #      &newCustomData)
+    self.uglySide.call(
+        'ritual_ZN17ScatterInstancing13setCustomDataERK5QListIfE',
+        self._valueOf(newCustomData),
     )
 
   @overload(bool)
@@ -401,26 +638,3 @@ class ScatterInstancing(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QByteArray
     given = QByteArray._cuteOwning(address)
     return given, instanceCount.value
-
-  @staticmethod
-  def customData(*__, **_) -> Never:
-    """
-    Qt's 'const QList<float> &ScatterInstancing::customData() const': gives
-    'QList<float>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'ScatterInstancing.customData' has no cute function yet. Qt's "
-        "'const QList<float> &ScatterInstancing::customData() const': gives "
-        "'QList<float>', which has no cute class yet.")
-
-  @staticmethod
-  def setCustomData(*__, **_) -> Never:
-    """
-    Qt's 'void ScatterInstancing::setCustomData(const QList<float>
-    &newCustomData)': names 'QList<float>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'ScatterInstancing.setCustomData' has no cute function yet. Qt's "
-        "'void ScatterInstancing::setCustomData(const QList<float> "
-        "&newCustomData)': names 'QList<float>', which has no cute class "
-        "yet.")

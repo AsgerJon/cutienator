@@ -13,6 +13,21 @@
     "ritual_ZN12QtFontFamily7foundryERK7QStringb": [
       "address", "address", "text", "bool"
     ],
-    "ritual_ZN12QtFontFamily15ensurePopulatedEv": ["bool", "address"]
+    "ritual_ZN12QtFontFamily15ensurePopulatedEv": ["bool", "address"],
+    "ritual_ZN12QtFontFamilyC1ERKS_": ["address", "address"],
+    "ritual_get_12QtFontFamily9populated": ["bool", "address"],
+    "ritual_set_12QtFontFamily9populated": ["nothing", "address", "bool"],
+    "ritual_get_12QtFontFamily10fixedPitch": ["bool", "address"],
+    "ritual_set_12QtFontFamily10fixedPitch": ["nothing", "address", "bool"],
+    "ritual_get_12QtFontFamily9colorFont": ["bool", "address"],
+    "ritual_set_12QtFontFamily9colorFont": ["nothing", "address", "bool"],
+    "ritual_get_12QtFontFamily4name": ["text", "address"],
+    "ritual_set_12QtFontFamily4name": ["nothing", "address", "text"],
+    "ritual_get_12QtFontFamily7aliases": ["address", "address"],
+    "ritual_set_12QtFontFamily7aliases": ["nothing", "address", "address"],
+    "ritual_get_12QtFontFamily5count": ["int", "address"],
+    "ritual_set_12QtFontFamily5count": ["nothing", "address", "int"],
+    "ritual_get_12QtFontFamily9foundries": ["address", "address"],
+    "ritual_set_12QtFontFamily9foundries": ["nothing", "address", "address"]
   }
 }

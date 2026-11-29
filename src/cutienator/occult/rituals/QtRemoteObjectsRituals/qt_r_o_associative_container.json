@@ -12,6 +12,39 @@
     "ritual_ZN24QtROAssociativeContainer8setTypesERK10QByteArrayS2_": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_ZN24QtROAssociativeContainerD1Ev": ["nothing", "address"]
+    "ritual_ZN24QtROAssociativeContainerD1Ev": ["nothing", "address"],
+    "ritual_ZN24QtROAssociativeContainerC1ERKS_": ["address", "address"],
+    "ritual_get_24QtROAssociativeContainer9m_keyType": ["address", "address"],
+    "ritual_set_24QtROAssociativeContainer9m_keyType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QtROAssociativeContainer11m_valueType": [
+      "address", "address"
+    ],
+    "ritual_set_24QtROAssociativeContainer11m_valueType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QtROAssociativeContainer10m_typeName": [
+      "address", "address"
+    ],
+    "ritual_set_24QtROAssociativeContainer10m_typeName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QtROAssociativeContainer13m_keyTypeName": [
+      "address", "address"
+    ],
+    "ritual_set_24QtROAssociativeContainer13m_keyTypeName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QtROAssociativeContainer15m_valueTypeName": [
+      "address", "address"
+    ],
+    "ritual_set_24QtROAssociativeContainer15m_valueTypeName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QtROAssociativeContainer6m_keys": ["address", "address"],
+    "ritual_set_24QtROAssociativeContainer6m_keys": [
+      "nothing", "address", "address"
+    ]
   }
 }

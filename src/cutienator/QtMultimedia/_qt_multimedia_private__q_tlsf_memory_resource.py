@@ -15,6 +15,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+
 from ..cute import CuteMixin, MetaCute
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -32,7 +34,9 @@ class QTlsfMemoryResource(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QtMultimediaPrivate::QTlsfMemoryResource yet. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's
+  QtMultimediaPrivate::QTlsfMemoryResource that Python can read are
+  attributes, 1 in all: 'm_allocationSize'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -43,6 +47,15 @@ class QTlsfMemoryResource(CuteMixin, metaclass=MetaCute):
   - Qt's 'QtMultimediaPrivate::QTlsfMemoryResource::~QTlsfMemoryResource()':
     the destructor: Python never removes a C++
     QtMultimediaPrivate::QTlsfMemoryResource.
+  - Qt's 'reads the data member QtPrivate::tlsf_t
+    QtMultimediaPrivate::QTlsfMemoryResource::m_tlsf': gives 'void', which
+    has no cute class yet.
+  - Qt's 'reads the data member std::byte *
+    QtMultimediaPrivate::QTlsfMemoryResource::m_buffer': gives 'std::byte',
+    which has no cute class yet.
+  - Qt's 'reads the data member pmr::memory_resource *
+    QtMultimediaPrivate::QTlsfMemoryResource::m_upstream': gives
+    'std::pmr::memory_resource', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -108,12 +121,32 @@ class QTlsfMemoryResource(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtMultimediaPrivate::QTlsfMemoryResource, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_allocationSize = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_allocationSize.GET
+  def _getM_allocationSize(self) -> int:
+    """
+    Reads Qt's data member 'size_t
+    QtMultimediaPrivate::QTlsfMemoryResource::m_allocationSize'.
+    """
+    #  reads the data member const size_t
+    #      QtMultimediaPrivate::QTlsfMemoryResource::m_allocationSize
+    return self.uglySide.call(
+        'ritual_get_19QtMultimediaPrivate19QTlsfMemoryResource16m_allocatio'
+        'nSize',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -13,3 +13,21 @@ void ritual_ZN14QObjectPrivate24ConnectionOrSignalVectorD1Ev(
     QObjectPrivate::ConnectionOrSignalVector *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QObjectPrivate::ConnectionOrSignalVector::ConnectionOrSignalVector()
+extern "C" Q_DECL_EXPORT
+QObjectPrivate::ConnectionOrSignalVector *ritual_ZN14QObjectPrivate24ConnectionOrSignalVectorC1Ev() {
+  return new QObjectPrivate::ConnectionOrSignalVector();
+}
+
+//  QObjectPrivate::ConnectionOrSignalVector::ConnectionOrSignalVector(const
+//      QObjectPrivate::ConnectionOrSignalVector &other)
+extern "C" Q_DECL_EXPORT
+QObjectPrivate::ConnectionOrSignalVector *ritual_ZN14QObjectPrivate24ConnectionOrSignalVectorC1ERKS0_(
+    const QObjectPrivate::ConnectionOrSignalVector *other) {
+  return new QObjectPrivate::ConnectionOrSignalVector(*other);
+}

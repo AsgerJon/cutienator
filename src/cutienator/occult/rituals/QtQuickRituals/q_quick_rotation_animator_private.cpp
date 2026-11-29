@@ -135,3 +135,24 @@ bool ritual_take_QQuickRotationAnimatorPrivate(
     void *call) {
   return static_cast<CuteQQuickRotationAnimatorPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickRotationAnimator::RotationDirection
+//      QQuickRotationAnimatorPrivate::direction
+extern "C" Q_DECL_EXPORT
+QQuickRotationAnimator::RotationDirection ritual_get_29QQuickRotationAnimatorPrivate9direction(
+    QQuickRotationAnimatorPrivate *self) {
+  return self->direction;
+}
+
+//  writes the data member QQuickRotationAnimator::RotationDirection
+//      QQuickRotationAnimatorPrivate::direction
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuickRotationAnimatorPrivate9direction(
+    QQuickRotationAnimatorPrivate *self,
+    QQuickRotationAnimator::RotationDirection value) {
+  self->direction = value;
+}

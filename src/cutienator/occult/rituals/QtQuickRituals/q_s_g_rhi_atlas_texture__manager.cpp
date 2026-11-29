@@ -387,3 +387,87 @@ bool ritual_take_QSGRhiAtlasTexture_Manager(
     void *call) {
   return static_cast<CuteQSGRhiAtlasTexture_Manager *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qsize.h>
+
+//  reads the data member QSGDefaultRenderContext *
+//      QSGRhiAtlasTexture::Manager::m_rc
+extern "C" Q_DECL_EXPORT
+QSGDefaultRenderContext *ritual_get_18QSGRhiAtlasTexture7Manager4m_rc(
+    QSGRhiAtlasTexture::Manager *self) {
+  return self->m_rc;
+}
+
+//  writes the data member QSGDefaultRenderContext *
+//      QSGRhiAtlasTexture::Manager::m_rc
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSGRhiAtlasTexture7Manager4m_rc(
+    QSGRhiAtlasTexture::Manager *self,
+    QSGDefaultRenderContext *value) {
+  self->m_rc = value;
+}
+
+//  reads the data member QRhi * QSGRhiAtlasTexture::Manager::m_rhi
+extern "C" Q_DECL_EXPORT
+QRhi *ritual_get_18QSGRhiAtlasTexture7Manager5m_rhi(
+    QSGRhiAtlasTexture::Manager *self) {
+  return self->m_rhi;
+}
+
+//  writes the data member QRhi * QSGRhiAtlasTexture::Manager::m_rhi
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSGRhiAtlasTexture7Manager5m_rhi(
+    QSGRhiAtlasTexture::Manager *self,
+    QRhi *value) {
+  self->m_rhi = value;
+}
+
+//  reads the data member Atlas * QSGRhiAtlasTexture::Manager::m_atlas
+extern "C" Q_DECL_EXPORT
+QSGRhiAtlasTexture::Atlas *ritual_get_18QSGRhiAtlasTexture7Manager7m_atlas(
+    QSGRhiAtlasTexture::Manager *self) {
+  return self->m_atlas;
+}
+
+//  writes the data member Atlas * QSGRhiAtlasTexture::Manager::m_atlas
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSGRhiAtlasTexture7Manager7m_atlas(
+    QSGRhiAtlasTexture::Manager *self,
+    QSGRhiAtlasTexture::Atlas *value) {
+  self->m_atlas = value;
+}
+
+//  reads the data member QSize QSGRhiAtlasTexture::Manager::m_atlas_size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_18QSGRhiAtlasTexture7Manager12m_atlas_size(
+    QSGRhiAtlasTexture::Manager *self) {
+  return &self->m_atlas_size;
+}
+
+//  writes the data member QSize QSGRhiAtlasTexture::Manager::m_atlas_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSGRhiAtlasTexture7Manager12m_atlas_size(
+    QSGRhiAtlasTexture::Manager *self,
+    const QSize *value) {
+  self->m_atlas_size = *value;
+}
+
+//  reads the data member int QSGRhiAtlasTexture::Manager::m_atlas_size_limit
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QSGRhiAtlasTexture7Manager18m_atlas_size_limit(
+    QSGRhiAtlasTexture::Manager *self) {
+  return self->m_atlas_size_limit;
+}
+
+//  writes the data member int
+//      QSGRhiAtlasTexture::Manager::m_atlas_size_limit
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSGRhiAtlasTexture7Manager18m_atlas_size_limit(
+    QSGRhiAtlasTexture::Manager *self,
+    int value) {
+  self->m_atlas_size_limit = value;
+}

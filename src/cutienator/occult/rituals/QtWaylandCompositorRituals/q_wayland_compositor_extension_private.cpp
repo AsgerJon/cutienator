@@ -37,3 +37,41 @@ QWaylandCompositorExtensionPrivate *ritual_ZN34QWaylandCompositorExtensionPrivat
     QWaylandCompositorExtension *extension) {
   return QWaylandCompositorExtensionPrivate::get(extension);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QWaylandObject *
+//      QWaylandCompositorExtensionPrivate::extension_container
+extern "C" Q_DECL_EXPORT
+QWaylandObject *ritual_get_34QWaylandCompositorExtensionPrivate19extension_container(
+    QWaylandCompositorExtensionPrivate *self) {
+  return self->extension_container;
+}
+
+//  writes the data member QWaylandObject *
+//      QWaylandCompositorExtensionPrivate::extension_container
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QWaylandCompositorExtensionPrivate19extension_container(
+    QWaylandCompositorExtensionPrivate *self,
+    QWaylandObject *value) {
+  self->extension_container = value;
+}
+
+//  reads the data member bool
+//      QWaylandCompositorExtensionPrivate::initialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_34QWaylandCompositorExtensionPrivate11initialized(
+    QWaylandCompositorExtensionPrivate *self) {
+  return self->initialized;
+}
+
+//  writes the data member bool
+//      QWaylandCompositorExtensionPrivate::initialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QWaylandCompositorExtensionPrivate11initialized(
+    QWaylandCompositorExtensionPrivate *self,
+    bool value) {
+  self->initialized = value;
+}

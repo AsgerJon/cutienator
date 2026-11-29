@@ -7,6 +7,18 @@
   "sigils": {
     "ritual_ZN38QSSGShaderDefaultMaterialKeyProperties17StringSizeVisitorD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN38QSSGShaderDefaultMaterialKeyProperties17StringSizeVisitorC1Ev": [
+      "address"
+    ],
+    "ritual_ZN38QSSGShaderDefaultMaterialKeyProperties17StringSizeVisitorC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties17StringSizeVisitor4size": [
+      "long long", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties17StringSizeVisitor4size": [
+      "nothing", "address", "long long"
     ]
   }
 }

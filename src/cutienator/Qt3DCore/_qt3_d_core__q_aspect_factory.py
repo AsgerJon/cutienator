@@ -222,6 +222,18 @@ class QAspectFactory(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QAspectFactory:
+    """
+    Gives a new Qt3DCore::QAspectFactory made by Qt's copy constructor: a C++
+    Qt3DCore::QAspectFactory of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QAspectFactory(self)
+
+  def __deepcopy__(self, memo: dict) -> QAspectFactory:
+    """As '__copy__': C++ copies a Qt3DCore::QAspectFactory whole."""
+    return QAspectFactory(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

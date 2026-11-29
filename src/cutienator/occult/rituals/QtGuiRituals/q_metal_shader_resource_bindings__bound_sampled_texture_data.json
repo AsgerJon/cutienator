@@ -7,6 +7,18 @@
   "sigils": {
     "ritual_ZN28QMetalShaderResourceBindings23BoundSampledTextureDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN28QMetalShaderResourceBindings23BoundSampledTextureDataC1Ev": [
+      "address"
+    ],
+    "ritual_ZN28QMetalShaderResourceBindings23BoundSampledTextureDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_28QMetalShaderResourceBindings23BoundSampledTextureData5count": [
+      "int", "address"
+    ],
+    "ritual_set_28QMetalShaderResourceBindings23BoundSampledTextureData5count": [
+      "nothing", "address", "int"
     ]
   }
 }

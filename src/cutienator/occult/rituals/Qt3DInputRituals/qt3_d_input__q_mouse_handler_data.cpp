@@ -13,3 +13,40 @@ void ritual_ZN9Qt3DInput17QMouseHandlerDataD1Ev(
     Qt3DInput::QMouseHandlerData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qnodeid.h>
+
+//  Qt3DInput::QMouseHandlerData::QMouseHandlerData()
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QMouseHandlerData *ritual_ZN9Qt3DInput17QMouseHandlerDataC1Ev() {
+  return new Qt3DInput::QMouseHandlerData();
+}
+
+//  Qt3DInput::QMouseHandlerData::QMouseHandlerData(const
+//      Qt3DInput::QMouseHandlerData &other)
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QMouseHandlerData *ritual_ZN9Qt3DInput17QMouseHandlerDataC1ERKS0_(
+    const Qt3DInput::QMouseHandlerData *other) {
+  return new Qt3DInput::QMouseHandlerData(*other);
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DInput::QMouseHandlerData::mouseDeviceId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_9Qt3DInput17QMouseHandlerData13mouseDeviceId(
+    Qt3DInput::QMouseHandlerData *self) {
+  return &self->mouseDeviceId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DInput::QMouseHandlerData::mouseDeviceId
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput17QMouseHandlerData13mouseDeviceId(
+    Qt3DInput::QMouseHandlerData *self,
+    const Qt3DCore::QNodeId *value) {
+  self->mouseDeviceId = *value;
+}

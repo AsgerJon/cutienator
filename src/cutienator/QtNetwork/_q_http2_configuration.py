@@ -326,6 +326,18 @@ class QHttp2Configuration(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QHttp2Configuration:
+    """
+    Gives a new QHttp2Configuration made by Qt's copy constructor: a C++
+    QHttp2Configuration of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QHttp2Configuration(self)
+
+  def __deepcopy__(self, memo: dict) -> QHttp2Configuration:
+    """As '__copy__': C++ copies a QHttp2Configuration whole."""
+    return QHttp2Configuration(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QHttp2Configuration) -> bool:
     """

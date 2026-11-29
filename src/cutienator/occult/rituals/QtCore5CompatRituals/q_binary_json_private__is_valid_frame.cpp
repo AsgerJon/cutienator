@@ -21,3 +21,46 @@ void ritual_ZN18QBinaryJsonPrivate12IsValidFrameD1Ev(
     QBinaryJsonPrivate::IsValidFrame *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QBinaryJsonPrivate::IsValidFrame::IsValidFrame(const
+//      QBinaryJsonPrivate::IsValidFrame &other)
+extern "C" Q_DECL_EXPORT
+QBinaryJsonPrivate::IsValidFrame *ritual_ZN18QBinaryJsonPrivate12IsValidFrameC1ERKS0_(
+    const QBinaryJsonPrivate::IsValidFrame *other) {
+  return new QBinaryJsonPrivate::IsValidFrame(*other);
+}
+
+//  reads the data member const Base * QBinaryJsonPrivate::IsValidFrame::base
+extern "C" Q_DECL_EXPORT
+const QBinaryJsonPrivate::Base *ritual_get_18QBinaryJsonPrivate12IsValidFrame4base(
+    QBinaryJsonPrivate::IsValidFrame *self) {
+  return self->base;
+}
+
+//  writes the data member const Base *
+//      QBinaryJsonPrivate::IsValidFrame::base
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QBinaryJsonPrivate12IsValidFrame4base(
+    QBinaryJsonPrivate::IsValidFrame *self,
+    const QBinaryJsonPrivate::Base *value) {
+  self->base = value;
+}
+
+//  reads the data member uint QBinaryJsonPrivate::IsValidFrame::size
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18QBinaryJsonPrivate12IsValidFrame4size(
+    QBinaryJsonPrivate::IsValidFrame *self) {
+  return self->size;
+}
+
+//  writes the data member uint QBinaryJsonPrivate::IsValidFrame::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QBinaryJsonPrivate12IsValidFrame4size(
+    QBinaryJsonPrivate::IsValidFrame *self,
+    uint value) {
+  self->size = value;
+}

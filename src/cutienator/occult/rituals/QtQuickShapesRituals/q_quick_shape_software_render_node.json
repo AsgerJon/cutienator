@@ -39,6 +39,18 @@
     ],
     "ritual_own_ZNK29QQuickShapeSoftwareRenderNode4rectEv": [
       "address", "address"
+    ],
+    "ritual_get_29QQuickShapeSoftwareRenderNode6m_item": [
+      "address", "address"
+    ],
+    "ritual_set_29QQuickShapeSoftwareRenderNode6m_item": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QQuickShapeSoftwareRenderNode14m_boundingRect": [
+      "address", "address"
+    ],
+    "ritual_set_29QQuickShapeSoftwareRenderNode14m_boundingRect": [
+      "nothing", "address", "address"
     ]
   }
 }

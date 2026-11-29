@@ -1025,3 +1025,27 @@ QSSGCommand *ritual_own_ZN40QQuick3DShaderUtilsPipelineStateOverride12cloneComma
     QQuick3DShaderUtilsPipelineStateOverride *self) {
   return self->QQuick3DShaderUtilsPipelineStateOverride::cloneCommand();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendercommands_p.h>
+
+//  reads the data member QSSGPipelineStateOverrideCommand
+//      QQuick3DShaderUtilsPipelineStateOverride::command
+extern "C" Q_DECL_EXPORT
+QSSGPipelineStateOverrideCommand *ritual_get_40QQuick3DShaderUtilsPipelineStateOverride7command(
+    QQuick3DShaderUtilsPipelineStateOverride *self) {
+  return &self->command;
+}
+
+//  writes the data member QSSGPipelineStateOverrideCommand
+//      QQuick3DShaderUtilsPipelineStateOverride::command
+extern "C" Q_DECL_EXPORT
+void ritual_set_40QQuick3DShaderUtilsPipelineStateOverride7command(
+    QQuick3DShaderUtilsPipelineStateOverride *self,
+    const QSSGPipelineStateOverrideCommand *value) {
+  self->command = *value;
+}

@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from . import QQuickSinglePointHandler
@@ -53,7 +55,9 @@ class QQuickTableViewPointerHandler(QQuickSinglePointHandler):
   Every function of Qt's QQuickTableViewPointerHandler that has a ritual and
   that Python can call so far, 3 names in all: 'metaObject', 'state',
   'wantsEventPoint'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQuickTableViewPointerHandler that Python can read are attributes, 1 in
+  all: 'm_state'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -126,12 +130,29 @@ class QQuickTableViewPointerHandler(QQuickSinglePointHandler):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTableViewPointerHandler, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_state = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_state.GET
+  def _getM_state(self) -> State:
+    """
+    Reads Qt's data member 'QQuickTableViewPointerHandler::State
+    QQuickTableViewPointerHandler::m_state'.
+    """
+    #  reads the data member State QQuickTableViewPointerHandler::m_state
+    return QQuickTableViewPointerHandler.State(self.uglySide.call(
+        'ritual_get_29QQuickTableViewPointerHandler7m_state',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -158,6 +179,21 @@ class QQuickTableViewPointerHandler(QQuickSinglePointHandler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_state.SET
+  def _setM_state(self, value: State) -> None:
+    """
+    Writes Qt's data member 'QQuickTableViewPointerHandler::State
+    QQuickTableViewPointerHandler::m_state'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickTableViewPointerHandler.State):
+      raise TypeException(
+          'm_state', value, QQuickTableViewPointerHandler.State)
+    #  writes the data member State QQuickTableViewPointerHandler::m_state
+    self.uglySide.call(
+        'ritual_set_29QQuickTableViewPointerHandler7m_state', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -30,3 +30,55 @@ void ritual_ZN19QDtlsClientVerifier19GeneratorParametersD1Ev(
 
 #endif  // QT_CONFIG(dtls)
 #endif  // QT_CONFIG(dtls) && QT_CONFIG(ssl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(dtls) && QT_CONFIG(ssl)
+#if QT_CONFIG(dtls)
+
+//  QDtlsClientVerifier::GeneratorParameters::GeneratorParameters(const
+//      QDtlsClientVerifier::GeneratorParameters &other)
+extern "C" Q_DECL_EXPORT
+QDtlsClientVerifier::GeneratorParameters *ritual_ZN19QDtlsClientVerifier19GeneratorParametersC1ERKS0_(
+    const QDtlsClientVerifier::GeneratorParameters *other) {
+  return new QDtlsClientVerifier::GeneratorParameters(*other);
+}
+
+//  reads the data member QCryptographicHash::Algorithm
+//      QDtlsClientVerifier::GeneratorParameters::hash
+extern "C" Q_DECL_EXPORT
+QCryptographicHash::Algorithm ritual_get_19QDtlsClientVerifier19GeneratorParameters4hash(
+    QDtlsClientVerifier::GeneratorParameters *self) {
+  return self->hash;
+}
+
+//  writes the data member QCryptographicHash::Algorithm
+//      QDtlsClientVerifier::GeneratorParameters::hash
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDtlsClientVerifier19GeneratorParameters4hash(
+    QDtlsClientVerifier::GeneratorParameters *self,
+    QCryptographicHash::Algorithm value) {
+  self->hash = value;
+}
+
+//  reads the data member QByteArray
+//      QDtlsClientVerifier::GeneratorParameters::secret
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_19QDtlsClientVerifier19GeneratorParameters6secret(
+    QDtlsClientVerifier::GeneratorParameters *self) {
+  return &self->secret;
+}
+
+//  writes the data member QByteArray
+//      QDtlsClientVerifier::GeneratorParameters::secret
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDtlsClientVerifier19GeneratorParameters6secret(
+    QDtlsClientVerifier::GeneratorParameters *self,
+    const QByteArray *value) {
+  self->secret = *value;
+}
+
+#endif  // QT_CONFIG(dtls)
+#endif  // QT_CONFIG(dtls) && QT_CONFIG(ssl)

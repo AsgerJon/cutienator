@@ -41,3 +41,103 @@ QSSGParticlesRenderable *ritual_ZN23QSSGParticlesRenderableC1E25QSSGRenderableOb
       inOpacity,
       *inShaderKey);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSSGRenderer * QSSGParticlesRenderable::renderer
+extern "C" Q_DECL_EXPORT
+QSSGRenderer *ritual_get_23QSSGParticlesRenderable8renderer(
+    QSSGParticlesRenderable *self) {
+  return self->renderer;
+}
+
+//  writes the data member QSSGRenderer * QSSGParticlesRenderable::renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSSGParticlesRenderable8renderer(
+    QSSGParticlesRenderable *self,
+    QSSGRenderer *value) {
+  self->renderer = value;
+}
+
+//  reads the data member const QSSGRenderParticles &
+//      QSSGParticlesRenderable::particles
+extern "C" Q_DECL_EXPORT
+const QSSGRenderParticles *ritual_get_23QSSGParticlesRenderable9particles(
+    QSSGParticlesRenderable *self) {
+  return &(self->particles);
+}
+
+//  reads the data member QSSGRenderableImage *
+//      QSSGParticlesRenderable::firstImage
+extern "C" Q_DECL_EXPORT
+QSSGRenderableImage *ritual_get_23QSSGParticlesRenderable10firstImage(
+    QSSGParticlesRenderable *self) {
+  return self->firstImage;
+}
+
+//  writes the data member QSSGRenderableImage *
+//      QSSGParticlesRenderable::firstImage
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSSGParticlesRenderable10firstImage(
+    QSSGParticlesRenderable *self,
+    QSSGRenderableImage *value) {
+  self->firstImage = value;
+}
+
+//  reads the data member QSSGRenderableImage *
+//      QSSGParticlesRenderable::colorTable
+extern "C" Q_DECL_EXPORT
+QSSGRenderableImage *ritual_get_23QSSGParticlesRenderable10colorTable(
+    QSSGParticlesRenderable *self) {
+  return self->colorTable;
+}
+
+//  writes the data member QSSGRenderableImage *
+//      QSSGParticlesRenderable::colorTable
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSSGParticlesRenderable10colorTable(
+    QSSGParticlesRenderable *self,
+    QSSGRenderableImage *value) {
+  self->colorTable = value;
+}
+
+//  reads the data member const QSSGShaderLightListView &
+//      QSSGParticlesRenderable::lights
+extern "C" Q_DECL_EXPORT
+const QSSGShaderLightListView *ritual_get_23QSSGParticlesRenderable6lights(
+    QSSGParticlesRenderable *self) {
+  return &(self->lights);
+}
+
+//  reads the data member QMatrix4x4 QSSGParticlesRenderable::globalTransform
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_23QSSGParticlesRenderable15globalTransform(
+    QSSGParticlesRenderable *self) {
+  return &self->globalTransform;
+}
+
+//  writes the data member QMatrix4x4
+//      QSSGParticlesRenderable::globalTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSSGParticlesRenderable15globalTransform(
+    QSSGParticlesRenderable *self,
+    const QMatrix4x4 *value) {
+  self->globalTransform = *value;
+}
+
+//  reads the data member float QSSGParticlesRenderable::opacity
+extern "C" Q_DECL_EXPORT
+float ritual_get_23QSSGParticlesRenderable7opacity(
+    QSSGParticlesRenderable *self) {
+  return self->opacity;
+}
+
+//  writes the data member float QSSGParticlesRenderable::opacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSSGParticlesRenderable7opacity(
+    QSSGParticlesRenderable *self,
+    float value) {
+  self->opacity = value;
+}

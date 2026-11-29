@@ -264,3 +264,41 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST16DeleteExpression18lastSourceL
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::DeleteExpression::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ExpressionNode *
+//      QQmlJS::AST::DeleteExpression::expression
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ExpressionNode *ritual_get_6QQmlJS3AST16DeleteExpression10expression(
+    QQmlJS::AST::DeleteExpression *self) {
+  return self->expression;
+}
+
+//  writes the data member ExpressionNode *
+//      QQmlJS::AST::DeleteExpression::expression
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16DeleteExpression10expression(
+    QQmlJS::AST::DeleteExpression *self,
+    QQmlJS::AST::ExpressionNode *value) {
+  self->expression = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::DeleteExpression::deleteToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST16DeleteExpression11deleteToken(
+    QQmlJS::AST::DeleteExpression *self) {
+  return &self->deleteToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::DeleteExpression::deleteToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16DeleteExpression11deleteToken(
+    QQmlJS::AST::DeleteExpression *self,
+    const QQmlJS::SourceLocation *value) {
+  self->deleteToken = *value;
+}

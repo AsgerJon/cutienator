@@ -355,6 +355,18 @@ class QOpcUaAddReferenceItem(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaAddReferenceItem:
+    """
+    Gives a new QOpcUaAddReferenceItem made by Qt's copy constructor: a C++
+    QOpcUaAddReferenceItem of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QOpcUaAddReferenceItem(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaAddReferenceItem:
+    """As '__copy__': C++ copies a QOpcUaAddReferenceItem whole."""
+    return QOpcUaAddReferenceItem(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

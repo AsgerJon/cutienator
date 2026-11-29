@@ -7,6 +7,22 @@
   "sigils": {
     "ritual_ZN10Qt3DRender6Render23RenderPassParameterDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render23RenderPassParameterDataC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender6Render23RenderPassParameterDataC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render23RenderPassParameterData4pass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render23RenderPassParameterData4pass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render23RenderPassParameterData13parameterInfo": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render23RenderPassParameterData13parameterInfo": [
+      "nothing", "address", "address"
     ]
   }
 }

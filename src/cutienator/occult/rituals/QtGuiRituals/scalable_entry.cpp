@@ -79,3 +79,42 @@ void ritual_ZN13ScalableEntryD1Ev(ScalableEntry *self) {
 }
 
 #endif  // !defined(QT_NO_ICON)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_ICON)
+#include <QtGui/qicon.h>
+
+#if !defined(QT_NO_ICON)
+//  ScalableEntry::ScalableEntry()
+extern "C" Q_DECL_EXPORT
+ScalableEntry *ritual_ZN13ScalableEntryC1Ev() {
+  return new ScalableEntry();
+}
+#endif  // !defined(QT_NO_ICON)
+
+#if !defined(QT_NO_ICON)
+//  ScalableEntry::ScalableEntry(const ScalableEntry &other)
+extern "C" Q_DECL_EXPORT
+ScalableEntry *ritual_ZN13ScalableEntryC1ERKS_(const ScalableEntry *other) {
+  return new ScalableEntry(*other);
+}
+#endif  // !defined(QT_NO_ICON)
+
+//  reads the data member QIcon ScalableEntry::svgIcon
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_13ScalableEntry7svgIcon(ScalableEntry *self) {
+  return &self->svgIcon;
+}
+
+//  writes the data member QIcon ScalableEntry::svgIcon
+extern "C" Q_DECL_EXPORT
+void ritual_set_13ScalableEntry7svgIcon(
+    ScalableEntry *self,
+    const QIcon *value) {
+  self->svgIcon = *value;
+}
+
+#endif  // !defined(QT_NO_ICON)

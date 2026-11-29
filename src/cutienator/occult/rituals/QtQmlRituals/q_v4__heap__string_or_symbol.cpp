@@ -35,3 +35,54 @@ unsigned int ritual_ZNK3QV44Heap14StringOrSymbol9hashValueEv(
     const QV4::Heap::StringOrSymbol *self) {
   return self->hashValue();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qv4propertykey_p.h>
+
+//  reads the data member PropertyKey QV4::Heap::StringOrSymbol::identifier
+extern "C" Q_DECL_EXPORT
+QV4::PropertyKey *ritual_get_3QV44Heap14StringOrSymbol10identifier(
+    QV4::Heap::StringOrSymbol *self) {
+  return &self->identifier;
+}
+
+//  writes the data member PropertyKey QV4::Heap::StringOrSymbol::identifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap14StringOrSymbol10identifier(
+    QV4::Heap::StringOrSymbol *self,
+    const QV4::PropertyKey *value) {
+  self->identifier = *value;
+}
+
+//  reads the data member uint QV4::Heap::StringOrSymbol::subtype
+extern "C" Q_DECL_EXPORT
+uint ritual_get_3QV44Heap14StringOrSymbol7subtype(
+    QV4::Heap::StringOrSymbol *self) {
+  return self->subtype;
+}
+
+//  writes the data member uint QV4::Heap::StringOrSymbol::subtype
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap14StringOrSymbol7subtype(
+    QV4::Heap::StringOrSymbol *self,
+    uint value) {
+  self->subtype = value;
+}
+
+//  reads the data member uint QV4::Heap::StringOrSymbol::stringHash
+extern "C" Q_DECL_EXPORT
+uint ritual_get_3QV44Heap14StringOrSymbol10stringHash(
+    QV4::Heap::StringOrSymbol *self) {
+  return self->stringHash;
+}
+
+//  writes the data member uint QV4::Heap::StringOrSymbol::stringHash
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap14StringOrSymbol10stringHash(
+    QV4::Heap::StringOrSymbol *self,
+    uint value) {
+  self->stringHash = value;
+}

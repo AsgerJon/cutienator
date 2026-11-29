@@ -23,6 +23,8 @@
     "ritual_ZN3QV415GlobalFunctions15method_unescapeEPKNS_14FunctionObjectEPKNS_5ValueES6_i": [
       "unsigned long long", "address", "address", "address", "int"
     ],
-    "ritual_ZN3QV415GlobalFunctionsD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV415GlobalFunctionsD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV415GlobalFunctionsC1Ev": ["address"],
+    "ritual_ZN3QV415GlobalFunctionsC1ERKS0_": ["address", "address"]
   }
 }

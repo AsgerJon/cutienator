@@ -401,3 +401,88 @@ bool ritual_take_QQuickLayoutPrivate(
     void *call) {
   return static_cast<CuteQQuickLayoutPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member unsigned int QQuickLayoutPrivate::m_dirty
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_19QQuickLayoutPrivate7m_dirty(
+    QQuickLayoutPrivate *self) {
+  return self->m_dirty;
+}
+
+//  writes the data member unsigned int QQuickLayoutPrivate::m_dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickLayoutPrivate7m_dirty(
+    QQuickLayoutPrivate *self,
+    unsigned int value) {
+  self->m_dirty = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickLayoutPrivate::m_dirtyArrangement
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_19QQuickLayoutPrivate18m_dirtyArrangement(
+    QQuickLayoutPrivate *self) {
+  return self->m_dirtyArrangement;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutPrivate::m_dirtyArrangement
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickLayoutPrivate18m_dirtyArrangement(
+    QQuickLayoutPrivate *self,
+    unsigned int value) {
+  self->m_dirtyArrangement = value;
+}
+
+//  reads the data member unsigned int QQuickLayoutPrivate::m_isReady
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_19QQuickLayoutPrivate9m_isReady(
+    QQuickLayoutPrivate *self) {
+  return self->m_isReady;
+}
+
+//  writes the data member unsigned int QQuickLayoutPrivate::m_isReady
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickLayoutPrivate9m_isReady(
+    QQuickLayoutPrivate *self,
+    unsigned int value) {
+  self->m_isReady = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickLayoutPrivate::m_disableRearrange
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_19QQuickLayoutPrivate18m_disableRearrange(
+    QQuickLayoutPrivate *self) {
+  return self->m_disableRearrange;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutPrivate::m_disableRearrange
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickLayoutPrivate18m_disableRearrange(
+    QQuickLayoutPrivate *self,
+    unsigned int value) {
+  self->m_disableRearrange = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickLayoutPrivate::m_hasItemChangeListeners
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_19QQuickLayoutPrivate24m_hasItemChangeListeners(
+    QQuickLayoutPrivate *self) {
+  return self->m_hasItemChangeListeners;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutPrivate::m_hasItemChangeListeners
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickLayoutPrivate24m_hasItemChangeListeners(
+    QQuickLayoutPrivate *self,
+    unsigned int value) {
+  self->m_hasItemChangeListeners = value;
+}

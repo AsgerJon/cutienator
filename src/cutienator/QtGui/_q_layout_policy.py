@@ -40,7 +40,7 @@ class QLayoutPolicy(CuteMixin, metaclass=MetaCute):
   'setControlType', 'expandingDirections', 'setHeightForWidth',
   'hasHeightForWidth', 'setWidthForHeight', 'hasWidthForHeight', '__eq__',
   '__ne__', 'horizontalStretch', 'verticalStretch', 'setHorizontalStretch',
-  'setVerticalStretch', 'transpose'. It can be made from Python, in 3 ways;
+  'setVerticalStretch', 'transpose'. It can be made from Python, in 4 ways;
   see '__init__'.
 
   What has a ritual and is left out, and why
@@ -52,7 +52,7 @@ class QLayoutPolicy(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 27 functions Qt declares: 3 not a gap; 2 cannot be called and
+  5 of the 28 functions Qt declares: 3 not a gap; 2 cannot be called and
   cannot be called through the meta-object and cannot be copied.
 
   What to expect
@@ -408,6 +408,17 @@ class QLayoutPolicy(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QLayoutPolicy:
+    """
+    Gives a new QLayoutPolicy made by Qt's copy constructor: a C++
+    QLayoutPolicy of its own, which Python owns, holding what this one holds.
+    """
+    return QLayoutPolicy(self)
+
+  def __deepcopy__(self, memo: dict) -> QLayoutPolicy:
+    """As '__copy__': C++ copies a QLayoutPolicy whole."""
+    return QLayoutPolicy(self)
+
   @overload(THIS)
   def __eq__(self, s: QLayoutPolicy) -> bool:
     """
@@ -536,6 +547,26 @@ class QLayoutPolicy(CuteMixin, metaclass=MetaCute):
     #  QLayoutPolicy::QLayoutPolicy(int i)
     self._noteCreation(QLayoutPolicy, lambda: Rituals.call(
         'ritual_ZN13QLayoutPolicyC1Ei', i,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QLayoutPolicy) -> None:
+    """
+    Notes what was given, for Qt's 'QLayoutPolicy::QLayoutPolicy(const
+    QLayoutPolicy &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlayoutpolicy.html#QLayoutPolicy
+
+    Parameters
+    ----------
+
+    other : QLayoutPolicy
+      Passed on as a value: Qt reads the C++ QLayoutPolicy, which stays
+      Python's own.
+    """
+    #  QLayoutPolicy::QLayoutPolicy(const QLayoutPolicy &other)
+    self._noteCreation(QLayoutPolicy, lambda: Rituals.call(
+        'ritual_ZN13QLayoutPolicyC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

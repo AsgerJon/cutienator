@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QIODeviceBase
@@ -53,13 +55,17 @@ class QBluetoothSocketPrivateBluezDBus(QBluetoothSocketBasePrivate):
   and that Python can call so far, 7 names in all: 'connectToServiceHelper',
   'ensureNativeSocket', 'writeData', 'setSocketDescriptor', 'bytesAvailable',
   'canReadLine', 'bytesToWrite'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  of a function of another class that gives one back. The data members of
+  Qt's QBluetoothSocketPrivateBluezDBus that Python can read are attributes,
+  6 in all: 'profileManager', 'profileContext', 'remoteDevicePath',
+  'profileUuid', 'profilePath', 'localSocket'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'qint64 QBluetoothSocketPrivateBluezDBus::readData(char *data,
-    qint64 maxSize)': names 'char', which has no cute class yet.
+    qint64 maxSize)': takes the address of numbers Qt writes, 'char', and
+    Python cannot know how many Qt writes there.
 
   What has no ritual
   ------------------
@@ -109,12 +115,104 @@ class QBluetoothSocketPrivateBluezDBus(QBluetoothSocketBasePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBluetoothSocketPrivateBluezDBus, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  profileManager = Field()
+  profileContext = Field()
+  remoteDevicePath = Field()
+  profileUuid = Field()
+  profilePath = Field()
+  localSocket = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @profileManager.GET
+  def _getProfileManager(
+      self,
+  ) -> Optional[QtBluetoothPrivate.OrgBluezProfileManager1Interface]:
+    """
+    Reads Qt's data member
+    'QtBluetoothPrivate::OrgBluezProfileManager1Interface *
+    QBluetoothSocketPrivateBluezDBus::profileManager'.
+    """
+    #  reads the data member
+    #      QtBluetoothPrivate::OrgBluezProfileManager1Interface *
+    #      QBluetoothSocketPrivateBluezDBus::profileManager
+    address = self.uglySide.call(
+        'ritual_get_32QBluetoothSocketPrivateBluezDBus14profileManager',
+    )
+    return QtBluetoothPrivate.OrgBluezProfileManager1Interface._cuteAt(address)
+
+  @profileContext.GET
+  def _getProfileContext(self) -> Optional[OrgBluezProfile1ContextInterface]:
+    """
+    Reads Qt's data member 'OrgBluezProfile1ContextInterface *
+    QBluetoothSocketPrivateBluezDBus::profileContext'.
+    """
+    #  reads the data member OrgBluezProfile1ContextInterface *
+    #      QBluetoothSocketPrivateBluezDBus::profileContext
+    address = self.uglySide.call(
+        'ritual_get_32QBluetoothSocketPrivateBluezDBus14profileContext',
+    )
+    from . import OrgBluezProfile1ContextInterface
+    return OrgBluezProfile1ContextInterface._cuteAt(address)
+
+  @remoteDevicePath.GET
+  def _getRemoteDevicePath(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QBluetoothSocketPrivateBluezDBus::remoteDevicePath'.
+    """
+    #  reads the data member QString
+    #      QBluetoothSocketPrivateBluezDBus::remoteDevicePath
+    return self.uglySide.call(
+        'ritual_get_32QBluetoothSocketPrivateBluezDBus16remoteDevicePath',
+    )
+
+  @profileUuid.GET
+  def _getProfileUuid(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QBluetoothSocketPrivateBluezDBus::profileUuid'.
+    """
+    #  reads the data member QString
+    #      QBluetoothSocketPrivateBluezDBus::profileUuid
+    return self.uglySide.call(
+        'ritual_get_32QBluetoothSocketPrivateBluezDBus11profileUuid',
+    )
+
+  @profilePath.GET
+  def _getProfilePath(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QBluetoothSocketPrivateBluezDBus::profilePath'.
+    """
+    #  reads the data member QString
+    #      QBluetoothSocketPrivateBluezDBus::profilePath
+    return self.uglySide.call(
+        'ritual_get_32QBluetoothSocketPrivateBluezDBus11profilePath',
+    )
+
+  @localSocket.GET
+  def _getLocalSocket(self) -> Optional[QLocalSocket]:
+    """
+    Reads Qt's data member 'QLocalSocket *
+    QBluetoothSocketPrivateBluezDBus::localSocket'.
+    """
+    #  reads the data member QLocalSocket *
+    #      QBluetoothSocketPrivateBluezDBus::localSocket
+    address = self.uglySide.call(
+        'ritual_get_32QBluetoothSocketPrivateBluezDBus11localSocket',
+    )
+    from ..QtNetwork import QLocalSocket
+    return QLocalSocket._cuteAt(address)
 
   def bytesAvailable(self) -> int:
     """
@@ -157,6 +255,112 @@ class QBluetoothSocketPrivateBluezDBus(QBluetoothSocketBasePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @profileManager.SET
+  def _setProfileManager(
+      self,
+      value: QtBluetoothPrivate.OrgBluezProfileManager1Interface,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QtBluetoothPrivate::OrgBluezProfileManager1Interface *
+    QBluetoothSocketPrivateBluezDBus::profileManager'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtBluetoothPrivate.OrgBluezProfileManager1Interface, NoneType)):
+      raise TypeException(
+          'profileManager', value, QtBluetoothPrivate.OrgBluezProfileManager1Interface, NoneType)
+    #  writes the data member
+    #      QtBluetoothPrivate::OrgBluezProfileManager1Interface *
+    #      QBluetoothSocketPrivateBluezDBus::profileManager
+    self.uglySide.call(
+        'ritual_set_32QBluetoothSocketPrivateBluezDBus14profileManager',
+        self._addressOf(value),
+    )
+
+  @profileContext.SET
+  def _setProfileContext(
+      self,
+      value: OrgBluezProfile1ContextInterface,
+  ) -> None:
+    """
+    Writes Qt's data member 'OrgBluezProfile1ContextInterface *
+    QBluetoothSocketPrivateBluezDBus::profileContext'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import OrgBluezProfile1ContextInterface
+    if not isinstance(value, (OrgBluezProfile1ContextInterface, NoneType)):
+      raise TypeException(
+          'profileContext', value, OrgBluezProfile1ContextInterface, NoneType)
+    #  writes the data member OrgBluezProfile1ContextInterface *
+    #      QBluetoothSocketPrivateBluezDBus::profileContext
+    self.uglySide.call(
+        'ritual_set_32QBluetoothSocketPrivateBluezDBus14profileContext',
+        self._addressOf(value),
+    )
+
+  @remoteDevicePath.SET
+  def _setRemoteDevicePath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QBluetoothSocketPrivateBluezDBus::remoteDevicePath'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('remoteDevicePath', value, str)
+    #  writes the data member QString
+    #      QBluetoothSocketPrivateBluezDBus::remoteDevicePath
+    self.uglySide.call(
+        'ritual_set_32QBluetoothSocketPrivateBluezDBus16remoteDevicePath',
+        value,
+    )
+
+  @profileUuid.SET
+  def _setProfileUuid(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QBluetoothSocketPrivateBluezDBus::profileUuid'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('profileUuid', value, str)
+    #  writes the data member QString
+    #      QBluetoothSocketPrivateBluezDBus::profileUuid
+    self.uglySide.call(
+        'ritual_set_32QBluetoothSocketPrivateBluezDBus11profileUuid', value,
+    )
+
+  @profilePath.SET
+  def _setProfilePath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QBluetoothSocketPrivateBluezDBus::profilePath'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('profilePath', value, str)
+    #  writes the data member QString
+    #      QBluetoothSocketPrivateBluezDBus::profilePath
+    self.uglySide.call(
+        'ritual_set_32QBluetoothSocketPrivateBluezDBus11profilePath', value,
+    )
+
+  @localSocket.SET
+  def _setLocalSocket(self, value: QLocalSocket) -> None:
+    """
+    Writes Qt's data member 'QLocalSocket *
+    QBluetoothSocketPrivateBluezDBus::localSocket'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QLocalSocket
+    if not isinstance(value, (QLocalSocket, NoneType)):
+      raise TypeException('localSocket', value, QLocalSocket, NoneType)
+    #  writes the data member QLocalSocket *
+    #      QBluetoothSocketPrivateBluezDBus::localSocket
+    self.uglySide.call(
+        'ritual_set_32QBluetoothSocketPrivateBluezDBus11localSocket',
+        self._addressOf(value),
+    )
 
   @overload(int, QBluetoothServiceInfo.Protocol)
   @overload(
@@ -322,9 +526,8 @@ class QBluetoothSocketPrivateBluezDBus(QBluetoothSocketBasePrivate):
         type.value,
     )
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def writeData(self, data: Optional[str], maxSize: int) -> int:
+  @overload(bytes)
+  def writeData(self, data: bytes) -> int:
     """
     Calls Qt's 'qint64 QBluetoothSocketPrivateBluezDBus::writeData(const char
     *data, qint64 maxSize)'.
@@ -335,17 +538,15 @@ class QBluetoothSocketPrivateBluezDBus(QBluetoothSocketBasePrivate):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    maxSize : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  qint64 QBluetoothSocketPrivateBluezDBus::writeData(const char *data,
     #      qint64 maxSize)
     return self.uglySide.call(
         'ritual_ZN32QBluetoothSocketPrivateBluezDBus9writeDataEPKcx',
-        self._bytesOf(data), maxSize,
+        data, len(data),
     )
 
   @staticmethod

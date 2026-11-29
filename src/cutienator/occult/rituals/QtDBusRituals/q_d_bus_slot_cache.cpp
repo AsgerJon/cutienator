@@ -25,3 +25,24 @@ void ritual_ZN14QDBusSlotCacheD1Ev(QDBusSlotCache *self) {
 }
 
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_DBUS)
+
+//  QDBusSlotCache::QDBusSlotCache()
+extern "C" Q_DECL_EXPORT
+QDBusSlotCache *ritual_ZN14QDBusSlotCacheC1Ev() {
+  return new QDBusSlotCache();
+}
+
+//  QDBusSlotCache::QDBusSlotCache(const QDBusSlotCache &other)
+extern "C" Q_DECL_EXPORT
+QDBusSlotCache *ritual_ZN14QDBusSlotCacheC1ERKS_(
+    const QDBusSlotCache *other) {
+  return new QDBusSlotCache(*other);
+}
+
+#endif  // !defined(QT_NO_DBUS)

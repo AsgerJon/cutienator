@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QItemSelectionModelForeign(CuteMixin, metaclass=MetaCute):
@@ -31,8 +35,8 @@ class QItemSelectionModelForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QItemSelectionModelForeign yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QItemSelectionModelForeign yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,7 +50,7 @@ class QItemSelectionModelForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -103,9 +107,59 @@ class QItemSelectionModelForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QItemSelectionModelForeign:
+    """
+    Gives a new QItemSelectionModelForeign made by Qt's copy constructor: a
+    C++ QItemSelectionModelForeign of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QItemSelectionModelForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QItemSelectionModelForeign:
+    """As '__copy__': C++ copies a QItemSelectionModelForeign whole."""
+    return QItemSelectionModelForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QItemSelectionModelForeign::QItemSelectionModelForeign()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qitemselectionmodelforeign.html
+    """
+    #  QItemSelectionModelForeign::QItemSelectionModelForeign()
+    self._noteCreation(QItemSelectionModelForeign, lambda: Rituals.call(
+        'ritual_ZN26QItemSelectionModelForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QItemSelectionModelForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QItemSelectionModelForeign::QItemSelectionModelForeign(const
+    QItemSelectionModelForeign &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qitemselectionmodelforeign.html
+
+    Parameters
+    ----------
+
+    other : QItemSelectionModelForeign
+      Passed on as a value: Qt reads the C++ QItemSelectionModelForeign,
+      which stays Python's own.
+    """
+    #  QItemSelectionModelForeign::QItemSelectionModelForeign(const
+    #      QItemSelectionModelForeign &other)
+    self._noteCreation(QItemSelectionModelForeign, lambda: Rituals.call(
+        'ritual_ZN26QItemSelectionModelForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -233,3 +233,52 @@ void ritual_own_ZN22QQuickBasicProgressBar10itemChangeEN10QQuickItem10ItemChange
       change,
       *data);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal QQuickBasicProgressBar::m_progress
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickBasicProgressBar10m_progress(
+    QQuickBasicProgressBar *self) {
+  return self->m_progress;
+}
+
+//  writes the data member qreal QQuickBasicProgressBar::m_progress
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickBasicProgressBar10m_progress(
+    QQuickBasicProgressBar *self,
+    qreal value) {
+  self->m_progress = value;
+}
+
+//  reads the data member bool QQuickBasicProgressBar::m_indeterminate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickBasicProgressBar15m_indeterminate(
+    QQuickBasicProgressBar *self) {
+  return self->m_indeterminate;
+}
+
+//  writes the data member bool QQuickBasicProgressBar::m_indeterminate
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickBasicProgressBar15m_indeterminate(
+    QQuickBasicProgressBar *self,
+    bool value) {
+  self->m_indeterminate = value;
+}
+
+//  reads the data member QColor QQuickBasicProgressBar::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_22QQuickBasicProgressBar7m_color(
+    QQuickBasicProgressBar *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QQuickBasicProgressBar::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickBasicProgressBar7m_color(
+    QQuickBasicProgressBar *self,
+    const QColor *value) {
+  self->m_color = *value;
+}

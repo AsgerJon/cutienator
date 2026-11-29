@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN3QV44Moth5Instr19instr_IteratorCloseD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV44Moth5Instr19instr_IteratorCloseC1Ev": ["address"],
+    "ritual_ZN3QV44Moth5Instr19instr_IteratorCloseC1ERKS2_": [
+      "address", "address"
     ]
   }
 }

@@ -6,6 +6,54 @@
   "sigils": {
     "ritual_ZN11QQmlPrivate39RegisterSequentialContainerAndRevisionsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN11QQmlPrivate39RegisterSequentialContainerAndRevisionsC1Ev": [
+      "address"
+    ],
+    "ritual_ZN11QQmlPrivate39RegisterSequentialContainerAndRevisionsC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate39RegisterSequentialContainerAndRevisions13structVersion": [
+      "int", "address"
+    ],
+    "ritual_set_11QQmlPrivate39RegisterSequentialContainerAndRevisions13structVersion": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QQmlPrivate39RegisterSequentialContainerAndRevisions3uri": [
+      "chars", "address"
+    ],
+    "ritual_set_11QQmlPrivate39RegisterSequentialContainerAndRevisions3uri": [
+      "nothing", "address", "chars"
+    ],
+    "ritual_get_11QQmlPrivate39RegisterSequentialContainerAndRevisions7version": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate39RegisterSequentialContainerAndRevisions7version": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate39RegisterSequentialContainerAndRevisions19classInfoMetaObject": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate39RegisterSequentialContainerAndRevisions19classInfoMetaObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate39RegisterSequentialContainerAndRevisions6typeId": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate39RegisterSequentialContainerAndRevisions6typeId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate39RegisterSequentialContainerAndRevisions12metaSequence": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate39RegisterSequentialContainerAndRevisions12metaSequence": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate39RegisterSequentialContainerAndRevisions10qmlTypeIds": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate39RegisterSequentialContainerAndRevisions10qmlTypeIds": [
+      "nothing", "address", "address"
     ]
   }
 }

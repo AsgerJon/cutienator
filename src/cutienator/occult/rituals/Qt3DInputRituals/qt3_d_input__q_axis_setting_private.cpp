@@ -68,3 +68,56 @@ bool ritual_take_Qt3DInput_QAxisSettingPrivate(
     void *call) {
   return static_cast<CuteQt3DInput_QAxisSettingPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member float
+//      Qt3DInput::QAxisSettingPrivate::m_deadZoneRadius
+extern "C" Q_DECL_EXPORT
+float ritual_get_9Qt3DInput19QAxisSettingPrivate16m_deadZoneRadius(
+    Qt3DInput::QAxisSettingPrivate *self) {
+  return self->m_deadZoneRadius;
+}
+
+//  writes the data member float
+//      Qt3DInput::QAxisSettingPrivate::m_deadZoneRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput19QAxisSettingPrivate16m_deadZoneRadius(
+    Qt3DInput::QAxisSettingPrivate *self,
+    float value) {
+  self->m_deadZoneRadius = value;
+}
+
+//  reads the data member QList<int> Qt3DInput::QAxisSettingPrivate::m_axes
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_9Qt3DInput19QAxisSettingPrivate6m_axes(
+    Qt3DInput::QAxisSettingPrivate *self) {
+  return &self->m_axes;
+}
+
+//  writes the data member QList<int> Qt3DInput::QAxisSettingPrivate::m_axes
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput19QAxisSettingPrivate6m_axes(
+    Qt3DInput::QAxisSettingPrivate *self,
+    const QList<int> *value) {
+  self->m_axes = *value;
+}
+
+//  reads the data member bool Qt3DInput::QAxisSettingPrivate::m_smooth
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9Qt3DInput19QAxisSettingPrivate8m_smooth(
+    Qt3DInput::QAxisSettingPrivate *self) {
+  return self->m_smooth;
+}
+
+//  writes the data member bool Qt3DInput::QAxisSettingPrivate::m_smooth
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput19QAxisSettingPrivate8m_smooth(
+    Qt3DInput::QAxisSettingPrivate *self,
+    bool value) {
+  self->m_smooth = value;
+}

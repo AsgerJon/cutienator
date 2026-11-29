@@ -13,3 +13,38 @@ void ritual_ZN16QQmlJSScopesById11IdWithScopeD1Ev(
     QQmlJSScopesById::IdWithScope *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  QQmlJSScopesById::IdWithScope::IdWithScope()
+extern "C" Q_DECL_EXPORT
+QQmlJSScopesById::IdWithScope *ritual_ZN16QQmlJSScopesById11IdWithScopeC1Ev() {
+  return new QQmlJSScopesById::IdWithScope();
+}
+
+//  QQmlJSScopesById::IdWithScope::IdWithScope(const
+//      QQmlJSScopesById::IdWithScope &other)
+extern "C" Q_DECL_EXPORT
+QQmlJSScopesById::IdWithScope *ritual_ZN16QQmlJSScopesById11IdWithScopeC1ERKS0_(
+    const QQmlJSScopesById::IdWithScope *other) {
+  return new QQmlJSScopesById::IdWithScope(*other);
+}
+
+//  reads the data member QString QQmlJSScopesById::IdWithScope::id
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16QQmlJSScopesById11IdWithScope2id(
+    QQmlJSScopesById::IdWithScope *self) {
+  return new QString(self->id);
+}
+
+//  writes the data member QString QQmlJSScopesById::IdWithScope::id
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlJSScopesById11IdWithScope2id(
+    QQmlJSScopesById::IdWithScope *self,
+    const QString *value) {
+  self->id = *value;
+}

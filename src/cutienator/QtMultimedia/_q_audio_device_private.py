@@ -16,11 +16,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QSharedData
-from . import QAudioDevice
+from ..QtCore import QList, QSharedData
+from . import QAudioDevice, QAudioFormat
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -46,7 +48,9 @@ class QAudioDevicePrivate(QSharedData):
 
   Every function of Qt's QAudioDevicePrivate that has a ritual and that
   Python can call so far, 1 name in all: 'handle'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QAudioDevicePrivate that Python can read are attributes, 4 in all: 'id',
+  'mode', 'description', 'isDefault'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -125,9 +129,13 @@ class QAudioDevicePrivate(QSharedData):
     -----------
 
     Every function of Qt's QAudioDevicePrivate::AudioDeviceFormat that has a
-    ritual and that Python can call so far, 1 name in all: '__eq__'. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    ritual and that Python can call so far, 1 name in all: '__eq__'. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QAudioDevicePrivate::AudioDeviceFormat that Python can read are
+    attributes, 7 in all: 'preferredFormat', 'minimumSampleRate',
+    'maximumSampleRate', 'minimumChannelCount', 'maximumChannelCount',
+    'supportedSampleFormats', 'channelConfiguration'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -176,6 +184,19 @@ class QAudioDevicePrivate(QSharedData):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QAudioDevicePrivate::AudioDeviceFormat, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    preferredFormat = Field()
+    minimumSampleRate = Field()
+    maximumSampleRate = Field()
+    minimumChannelCount = Field()
+    maximumChannelCount = Field()
+    supportedSampleFormats = Field()
+    channelConfiguration = Field()
 
     #  Virtual Variables
 
@@ -183,9 +204,237 @@ class QAudioDevicePrivate(QSharedData):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @preferredFormat.GET
+    def _getPreferredFormat(self) -> QAudioFormat:
+      """
+      Reads Qt's data member 'QAudioFormat
+      QAudioDevicePrivate::AudioDeviceFormat::preferredFormat' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QAudioDevicePrivate::AudioDeviceFormat. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QAudioFormat
+      #      QAudioDevicePrivate::AudioDeviceFormat::preferredFormat
+      address = self.uglySide.call(
+          'ritual_get_19QAudioDevicePrivate17AudioDeviceFormat15preferredFo'
+          'rmat',
+      )
+      return QAudioFormat._cuteInside(address, self)
+
+    @minimumSampleRate.GET
+    def _getMinimumSampleRate(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QAudioDevicePrivate::AudioDeviceFormat::minimumSampleRate'.
+      """
+      #  reads the data member int
+      #      QAudioDevicePrivate::AudioDeviceFormat::minimumSampleRate
+      return self.uglySide.call(
+          'ritual_get_19QAudioDevicePrivate17AudioDeviceFormat17minimumSamp'
+          'leRate',
+      )
+
+    @maximumSampleRate.GET
+    def _getMaximumSampleRate(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QAudioDevicePrivate::AudioDeviceFormat::maximumSampleRate'.
+      """
+      #  reads the data member int
+      #      QAudioDevicePrivate::AudioDeviceFormat::maximumSampleRate
+      return self.uglySide.call(
+          'ritual_get_19QAudioDevicePrivate17AudioDeviceFormat17maximumSamp'
+          'leRate',
+      )
+
+    @minimumChannelCount.GET
+    def _getMinimumChannelCount(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QAudioDevicePrivate::AudioDeviceFormat::minimumChannelCount'.
+      """
+      #  reads the data member int
+      #      QAudioDevicePrivate::AudioDeviceFormat::minimumChannelCount
+      return self.uglySide.call(
+          'ritual_get_19QAudioDevicePrivate17AudioDeviceFormat19minimumChan'
+          'nelCount',
+      )
+
+    @maximumChannelCount.GET
+    def _getMaximumChannelCount(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QAudioDevicePrivate::AudioDeviceFormat::maximumChannelCount'.
+      """
+      #  reads the data member int
+      #      QAudioDevicePrivate::AudioDeviceFormat::maximumChannelCount
+      return self.uglySide.call(
+          'ritual_get_19QAudioDevicePrivate17AudioDeviceFormat19maximumChan'
+          'nelCount',
+      )
+
+    @supportedSampleFormats.GET
+    def _getSupportedSampleFormats(self) -> QList[QAudioFormat.SampleFormat]:
+      """
+      Reads Qt's data member 'QList<QAudioFormat::SampleFormat>
+      QAudioDevicePrivate::AudioDeviceFormat::supportedSampleFormats' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QAudioDevicePrivate::AudioDeviceFormat. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member QList<QAudioFormat::SampleFormat>
+      #      QAudioDevicePrivate::AudioDeviceFormat::supportedSampleFormats
+      address = self.uglySide.call(
+          'ritual_get_19QAudioDevicePrivate17AudioDeviceFormat22supportedSa'
+          'mpleFormats',
+      )
+      return QList[QAudioFormat.SampleFormat]._cuteInside(address, self)
+
+    @channelConfiguration.GET
+    def _getChannelConfiguration(self) -> QAudioFormat.ChannelConfig:
+      """
+      Reads Qt's data member 'QAudioFormat::ChannelConfig
+      QAudioDevicePrivate::AudioDeviceFormat::channelConfiguration'.
+      """
+      #  reads the data member QAudioFormat::ChannelConfig
+      #      QAudioDevicePrivate::AudioDeviceFormat::channelConfiguration
+      return QAudioFormat.ChannelConfig(self.uglySide.call(
+          'ritual_get_19QAudioDevicePrivate17AudioDeviceFormat20channelConf'
+          'iguration',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @preferredFormat.SET
+    def _setPreferredFormat(self, value: QAudioFormat) -> None:
+      """
+      Writes Qt's data member 'QAudioFormat
+      QAudioDevicePrivate::AudioDeviceFormat::preferredFormat'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QAudioFormat):
+        raise TypeException('preferredFormat', value, QAudioFormat)
+      #  writes the data member QAudioFormat
+      #      QAudioDevicePrivate::AudioDeviceFormat::preferredFormat
+      self.uglySide.call(
+          'ritual_set_19QAudioDevicePrivate17AudioDeviceFormat15preferredFo'
+          'rmat',
+          self._valueOf(value),
+      )
+
+    @minimumSampleRate.SET
+    def _setMinimumSampleRate(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QAudioDevicePrivate::AudioDeviceFormat::minimumSampleRate'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('minimumSampleRate', value, int)
+      #  writes the data member int
+      #      QAudioDevicePrivate::AudioDeviceFormat::minimumSampleRate
+      self.uglySide.call(
+          'ritual_set_19QAudioDevicePrivate17AudioDeviceFormat17minimumSamp'
+          'leRate',
+          value,
+      )
+
+    @maximumSampleRate.SET
+    def _setMaximumSampleRate(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QAudioDevicePrivate::AudioDeviceFormat::maximumSampleRate'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('maximumSampleRate', value, int)
+      #  writes the data member int
+      #      QAudioDevicePrivate::AudioDeviceFormat::maximumSampleRate
+      self.uglySide.call(
+          'ritual_set_19QAudioDevicePrivate17AudioDeviceFormat17maximumSamp'
+          'leRate',
+          value,
+      )
+
+    @minimumChannelCount.SET
+    def _setMinimumChannelCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QAudioDevicePrivate::AudioDeviceFormat::minimumChannelCount'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('minimumChannelCount', value, int)
+      #  writes the data member int
+      #      QAudioDevicePrivate::AudioDeviceFormat::minimumChannelCount
+      self.uglySide.call(
+          'ritual_set_19QAudioDevicePrivate17AudioDeviceFormat19minimumChan'
+          'nelCount',
+          value,
+      )
+
+    @maximumChannelCount.SET
+    def _setMaximumChannelCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QAudioDevicePrivate::AudioDeviceFormat::maximumChannelCount'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('maximumChannelCount', value, int)
+      #  writes the data member int
+      #      QAudioDevicePrivate::AudioDeviceFormat::maximumChannelCount
+      self.uglySide.call(
+          'ritual_set_19QAudioDevicePrivate17AudioDeviceFormat19maximumChan'
+          'nelCount',
+          value,
+      )
+
+    @supportedSampleFormats.SET
+    def _setSupportedSampleFormats(
+        self,
+        value: QList[QAudioFormat.SampleFormat],
+    ) -> None:
+      """
+      Writes Qt's data member 'QList<QAudioFormat::SampleFormat>
+      QAudioDevicePrivate::AudioDeviceFormat::supportedSampleFormats'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList[QAudioFormat.SampleFormat](value)
+      if not isinstance(value, QList[QAudioFormat.SampleFormat]):
+        raise TypeException(
+            'supportedSampleFormats', value, QList[QAudioFormat.SampleFormat])
+      #  writes the data member QList<QAudioFormat::SampleFormat>
+      #      QAudioDevicePrivate::AudioDeviceFormat::supportedSampleFormats
+      self.uglySide.call(
+          'ritual_set_19QAudioDevicePrivate17AudioDeviceFormat22supportedSa'
+          'mpleFormats',
+          self._valueOf(value),
+      )
+
+    @channelConfiguration.SET
+    def _setChannelConfiguration(
+        self,
+        value: QAudioFormat.ChannelConfig,
+    ) -> None:
+      """
+      Writes Qt's data member 'QAudioFormat::ChannelConfig
+      QAudioDevicePrivate::AudioDeviceFormat::channelConfiguration'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QAudioFormat.ChannelConfig):
+        raise TypeException(
+            'channelConfiguration', value, QAudioFormat.ChannelConfig)
+      #  writes the data member QAudioFormat::ChannelConfig
+      #      QAudioDevicePrivate::AudioDeviceFormat::channelConfiguration
+      self.uglySide.call(
+          'ritual_set_19QAudioDevicePrivate17AudioDeviceFormat20channelConf'
+          'iguration',
+          value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -194,6 +443,18 @@ class QAudioDevicePrivate(QSharedData):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> AudioDeviceFormat:
+      """
+      Gives a new QAudioDevicePrivate::AudioDeviceFormat made by Qt's copy
+      constructor: a C++ QAudioDevicePrivate::AudioDeviceFormat of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QAudioDevicePrivate.AudioDeviceFormat(self)
+
+    def __deepcopy__(self, memo: dict) -> AudioDeviceFormat:
+      """As '__copy__': C++ copies a QAudioDevicePrivate::AudioDeviceFormat whole."""
+      return QAudioDevicePrivate.AudioDeviceFormat(self)
 
     @overload(THIS)
     def __eq__(self, rhs: QAudioDevicePrivate.AudioDeviceFormat) -> bool:
@@ -230,6 +491,48 @@ class QAudioDevicePrivate(QSharedData):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QAudioDevicePrivate::AudioDeviceFormat::AudioDeviceFormat()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qaudiodeviceprivate-audiodeviceformat.html
+      """
+      #  QAudioDevicePrivate::AudioDeviceFormat::AudioDeviceFormat()
+      self._noteCreation(
+          QAudioDevicePrivate.AudioDeviceFormat, lambda: Rituals.call(
+              'ritual_ZN19QAudioDevicePrivate17AudioDeviceFormatC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QAudioDevicePrivate.AudioDeviceFormat) -> None:
+      """
+      Notes what was given, for Qt's
+      'QAudioDevicePrivate::AudioDeviceFormat::AudioDeviceFormat(const
+      QAudioDevicePrivate::AudioDeviceFormat &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qaudiodeviceprivate-audiodeviceformat.html
+
+      Parameters
+      ----------
+
+      other : QAudioDevicePrivate.AudioDeviceFormat
+        Passed on as a value: Qt reads the C++
+        QAudioDevicePrivate::AudioDeviceFormat, which stays Python's own.
+      """
+      #  QAudioDevicePrivate::AudioDeviceFormat::AudioDeviceFormat(const
+      #      QAudioDevicePrivate::AudioDeviceFormat &other)
+      self._noteCreation(
+          QAudioDevicePrivate.AudioDeviceFormat, lambda: Rituals.call(
+              'ritual_ZN19QAudioDevicePrivate17AudioDeviceFormatC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -299,6 +602,15 @@ class QAudioDevicePrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAudioDevicePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  id = Field()
+  mode = Field()
+  description = Field()
+  isDefault = Field()
 
   #  Virtual Variables
 
@@ -306,9 +618,59 @@ class QAudioDevicePrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @id.GET
+  def _getId(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QAudioDevicePrivate::id'.
+    """
+    #  reads the data member const QByteArray QAudioDevicePrivate::id
+    address = self.uglySide.call('ritual_get_19QAudioDevicePrivate2id')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
+
+  @mode.GET
+  def _getMode(self) -> QAudioDevice.Mode:
+    """
+    Reads Qt's data member 'QAudioDevice::Mode QAudioDevicePrivate::mode'.
+    """
+    #  reads the data member const QAudioDevice::Mode
+    #      QAudioDevicePrivate::mode
+    return QAudioDevice.Mode(self.uglySide.call(
+        'ritual_get_19QAudioDevicePrivate4mode',
+    ))
+
+  @description.GET
+  def _getDescription(self) -> str:
+    """
+    Reads Qt's data member 'QString QAudioDevicePrivate::description'.
+    """
+    #  reads the data member const QString QAudioDevicePrivate::description
+    return self.uglySide.call(
+        'ritual_get_19QAudioDevicePrivate11description',
+    )
+
+  @isDefault.GET
+  def _getIsDefault(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAudioDevicePrivate::isDefault'.
+    """
+    #  reads the data member bool QAudioDevicePrivate::isDefault
+    return self.uglySide.call('ritual_get_19QAudioDevicePrivate9isDefault')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @isDefault.SET
+  def _setIsDefault(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAudioDevicePrivate::isDefault'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isDefault', value, bool)
+    #  writes the data member bool QAudioDevicePrivate::isDefault
+    self.uglySide.call('ritual_set_19QAudioDevicePrivate9isDefault', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

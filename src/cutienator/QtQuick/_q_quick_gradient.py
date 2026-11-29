@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
@@ -45,7 +47,9 @@ class QQuickGradient(QObject):
   Every function of Qt's QQuickGradient that has a ritual and that Python can
   call so far, 8 names in all: 'metaObject', 'tr', 'qmlExtendedNamespace',
   'orientation', 'setOrientation', 'updated', 'orientationChanged',
-  'doUpdate'. It can be made from Python, in 1 way; see '__init__'.
+  'doUpdate'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QQuickGradient that Python can read are attributes, 2 in
+  all: 'm_stops', 'm_orientation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -192,12 +196,44 @@ class QQuickGradient(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickGradient, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_stops = Field()
+  m_orientation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_stops.GET
+  def _getM_stops(self) -> QList[QQuickGradientStop]:
+    """
+    Reads Qt's data member 'QList<QQuickGradientStop *>
+    QQuickGradient::m_stops' in place: what it gives stands for the member
+    itself, and a change made through it changes this QQuickGradient. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickGradientStop *>
+    #      QQuickGradient::m_stops
+    address = self.uglySide.call('ritual_get_14QQuickGradient7m_stops')
+    from . import QQuickGradientStop
+    return QList[QQuickGradientStop]._cuteInside(address, self)
+
+  @m_orientation.GET
+  def _getM_orientation(self) -> Orientation:
+    """
+    Reads Qt's data member 'QQuickGradient::Orientation
+    QQuickGradient::m_orientation'.
+    """
+    #  reads the data member Orientation QQuickGradient::m_orientation
+    return QQuickGradient.Orientation(self.uglySide.call(
+        'ritual_get_14QQuickGradient13m_orientation',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -239,6 +275,38 @@ class QQuickGradient(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_stops.SET
+  def _setM_stops(self, value: QList[QQuickGradientStop]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickGradientStop *>
+    QQuickGradient::m_stops'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QQuickGradientStop
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickGradientStop](value)
+    if not isinstance(value, QList[QQuickGradientStop]):
+      raise TypeException('m_stops', value, QList[QQuickGradientStop])
+    #  writes the data member QList<QQuickGradientStop *>
+    #      QQuickGradient::m_stops
+    self.uglySide.call(
+        'ritual_set_14QQuickGradient7m_stops', self._valueOf(value),
+    )
+
+  @m_orientation.SET
+  def _setM_orientation(self, value: Orientation) -> None:
+    """
+    Writes Qt's data member 'QQuickGradient::Orientation
+    QQuickGradient::m_orientation'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickGradient.Orientation):
+      raise TypeException('m_orientation', value, QQuickGradient.Orientation)
+    #  writes the data member Orientation QQuickGradient::m_orientation
+    self.uglySide.call(
+        'ritual_set_14QQuickGradient13m_orientation', value.value,
+    )
 
   @overload(Orientation)
   def setOrientation(self, orientation: Orientation) -> None:

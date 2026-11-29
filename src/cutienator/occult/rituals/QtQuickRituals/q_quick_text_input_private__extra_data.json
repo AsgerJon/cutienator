@@ -6,6 +6,69 @@
   ],
   "sigils": {
     "ritual_ZN22QQuickTextInputPrivate9ExtraDataC1Ev": ["address"],
-    "ritual_ZN22QQuickTextInputPrivate9ExtraDataD1Ev": ["nothing", "address"]
+    "ritual_ZN22QQuickTextInputPrivate9ExtraDataD1Ev": ["nothing", "address"],
+    "ritual_ZN22QQuickTextInputPrivate9ExtraDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_22QQuickTextInputPrivate9ExtraData7padding": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickTextInputPrivate9ExtraData7padding": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickTextInputPrivate9ExtraData10topPadding": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickTextInputPrivate9ExtraData10topPadding": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickTextInputPrivate9ExtraData11leftPadding": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickTextInputPrivate9ExtraData11leftPadding": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickTextInputPrivate9ExtraData12rightPadding": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickTextInputPrivate9ExtraData12rightPadding": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickTextInputPrivate9ExtraData13bottomPadding": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickTextInputPrivate9ExtraData13bottomPadding": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickTextInputPrivate9ExtraData18explicitTopPadding": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickTextInputPrivate9ExtraData18explicitTopPadding": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickTextInputPrivate9ExtraData19explicitLeftPadding": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickTextInputPrivate9ExtraData19explicitLeftPadding": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickTextInputPrivate9ExtraData20explicitRightPadding": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickTextInputPrivate9ExtraData20explicitRightPadding": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickTextInputPrivate9ExtraData21explicitBottomPadding": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickTextInputPrivate9ExtraData21explicitBottomPadding": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickTextInputPrivate9ExtraData14implicitResize": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickTextInputPrivate9ExtraData14implicitResize": [
+      "nothing", "address", "bool"
+    ]
   }
 }

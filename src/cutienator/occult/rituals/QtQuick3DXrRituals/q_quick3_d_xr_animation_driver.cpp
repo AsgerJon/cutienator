@@ -111,3 +111,37 @@ void ritual_own_ZN25QQuick3DXrAnimationDriver5startEv(
     QQuick3DXrAnimationDriver *self) {
   static_cast<OwnQQuick3DXrAnimationDriver *>(self)->OwnQQuick3DXrAnimationDriver::start();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QQuick3DXrAnimationDriver::m_step
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QQuick3DXrAnimationDriver6m_step(
+    QQuick3DXrAnimationDriver *self) {
+  return self->m_step;
+}
+
+//  writes the data member int QQuick3DXrAnimationDriver::m_step
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DXrAnimationDriver6m_step(
+    QQuick3DXrAnimationDriver *self,
+    int value) {
+  self->m_step = value;
+}
+
+//  reads the data member qint64 QQuick3DXrAnimationDriver::m_elapsed
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_25QQuick3DXrAnimationDriver9m_elapsed(
+    QQuick3DXrAnimationDriver *self) {
+  return self->m_elapsed;
+}
+
+//  writes the data member qint64 QQuick3DXrAnimationDriver::m_elapsed
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DXrAnimationDriver9m_elapsed(
+    QQuick3DXrAnimationDriver *self,
+    qint64 value) {
+  self->m_elapsed = value;
+}

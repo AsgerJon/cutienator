@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -47,7 +49,8 @@ class QnxClientIo(QtROClientIoDevice):
   call so far, 9 names in all: 'metaObject', 'tr', 'connection',
   'connectToServer', 'isOpen', 'onError', 'onStateChanged', 'doClose',
   'doDisconnectFromServer'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QnxClientIo that Python can read are
+  attributes, 1 in all: 'm_socket'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -140,12 +143,28 @@ class QnxClientIo(QtROClientIoDevice):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QnxClientIo, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_socket = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_socket.GET
+  def _getM_socket(self) -> Optional[QQnxNativeIo]:
+    """
+    Reads Qt's data member 'QQnxNativeIo * QnxClientIo::m_socket'.
+    """
+    #  reads the data member QQnxNativeIo * QnxClientIo::m_socket
+    address = self.uglySide.call('ritual_get_11QnxClientIo8m_socket')
+    from . import QQnxNativeIo
+    return QQnxNativeIo._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -195,6 +214,20 @@ class QnxClientIo(QtROClientIoDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_socket.SET
+  def _setM_socket(self, value: QQnxNativeIo) -> None:
+    """
+    Writes Qt's data member 'QQnxNativeIo * QnxClientIo::m_socket'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQnxNativeIo
+    if not isinstance(value, (QQnxNativeIo, NoneType)):
+      raise TypeException('m_socket', value, QQnxNativeIo, NoneType)
+    #  writes the data member QQnxNativeIo * QnxClientIo::m_socket
+    self.uglySide.call(
+        'ritual_set_11QnxClientIo8m_socket', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

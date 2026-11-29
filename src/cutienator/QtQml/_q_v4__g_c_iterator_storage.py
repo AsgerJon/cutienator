@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+
 from ..cute import CuteMixin, MetaCute
+from . import QV4
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
 
 
 class GCIteratorStorage(CuteMixin, metaclass=MetaCute):
@@ -27,11 +33,13 @@ class GCIteratorStorage(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QV4::GCIteratorStorage yet. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QV4::GCIteratorStorage that Python can read are
+  attributes, 1 in all: 'it'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
 
-  1 of the 1 functions Qt declares: 1 leans on 'QV4.
+  3 of the 3 functions Qt declares: 3 leans on 'QV4.
 
   What to expect
   --------------
@@ -44,6 +52,9 @@ class GCIteratorStorage(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::GCIteratorStorage.
+  - Each name of Qt's QV4::GCIteratorStorage that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -63,12 +74,31 @@ class GCIteratorStorage(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::GCIteratorStorage, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  it = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @it.GET
+  def _getIt(self) -> QV4.PersistentValueStorage.Iterator:
+    """
+    Reads Qt's data member 'QV4::PersistentValueStorage::Iterator
+    QV4::GCIteratorStorage::it' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::GCIteratorStorage.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member PersistentValueStorage::Iterator
+    #      QV4::GCIteratorStorage::it
+    address = self.uglySide.call('ritual_get_3QV417GCIteratorStorage2it')
+    return QV4.PersistentValueStorage.Iterator._cuteInside(address, self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -85,6 +115,31 @@ class GCIteratorStorage(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    - Qt's 'QV4::GCIteratorStorage::GCIteratorStorage()': leans on
+      'QV4::PersistentValueStorage::Iterator::Iterator(void*, int)', which
+      Qt's source does not mark for use from outside Qt and has no code for
+      that could be taken.
+    - Qt's 'QV4::GCIteratorStorage::GCIteratorStorage(const
+      QV4::GCIteratorStorage &other)': leans on
+      'QV4::PersistentValueStorage::Iterator::Iterator(QV4::
+      PersistentValueStorage::Iterator const&)', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
+    """
+    raise NotImplementedError(
+        "'QV4.GCIteratorStorage.__init__' has no cute function yet. Qt's "
+        "'QV4::GCIteratorStorage::GCIteratorStorage()': leans on "
+        "'QV4::PersistentValueStorage::Iterator::Iterator(void*, int)', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken. Qt's "
+        "'QV4::GCIteratorStorage::GCIteratorStorage(const "
+        "QV4::GCIteratorStorage &other)': leans on "
+        "'QV4::PersistentValueStorage::Iterator::Iterator(QV4::PersistentVal"
+        "ueStorage::Iterator const&)', which Qt's source does not mark for "
+        "use from outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -330,3 +330,15 @@ void ritual_own_ZN15QLottieRepeater16updatePropertiesEi(
     int frame) {
   self->QLottieRepeater::updateProperties(frame);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QLottieRepeaterTransform
+//      QLottieRepeater::m_transform
+extern "C" Q_DECL_EXPORT
+QLottieRepeaterTransform *ritual_get_15QLottieRepeater11m_transform(
+    QLottieRepeater *self) {
+  return &self->m_transform;
+}

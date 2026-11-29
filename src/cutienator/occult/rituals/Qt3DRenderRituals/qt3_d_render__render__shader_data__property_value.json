@@ -7,6 +7,42 @@
   "sigils": {
     "ritual_ZN10Qt3DRender6Render10ShaderData13PropertyValueD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render10ShaderData13PropertyValueC1Ev": [
+      "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render10ShaderData13PropertyValueC1ERKS2_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render10ShaderData13PropertyValue5value": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render10ShaderData13PropertyValue5value": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render10ShaderData13PropertyValue6isNode": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render10ShaderData13PropertyValue6isNode": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render10ShaderData13PropertyValue7isArray": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render10ShaderData13PropertyValue7isArray": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render10ShaderData13PropertyValue13isTransformed": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render10ShaderData13PropertyValue13isTransformed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render10ShaderData13PropertyValue23transformedPropertyName": [
+      "text", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render10ShaderData13PropertyValue23transformedPropertyName": [
+      "nothing", "address", "text"
     ]
   }
 }

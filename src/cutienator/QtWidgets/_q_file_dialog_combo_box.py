@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -50,7 +52,9 @@ class QFileDialogComboBox(QComboBox):
   Every function of Qt's QFileDialogComboBox that has a ritual and that
   Python can call so far, 4 names in all: 'showPopup', 'setHistory',
   'history', 'paintEvent'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QFileDialogComboBox that Python can
+  read are attributes, 3 in all: 'urlModel', 'd_ptr', 'm_history'; see the
+  section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -99,12 +103,54 @@ class QFileDialogComboBox(QComboBox):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFileDialogComboBox, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  urlModel = Field()
+  d_ptr = Field()
+  m_history = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @urlModel.GET
+  def _getUrlModel(self) -> Optional[QUrlModel]:
+    """
+    Reads Qt's data member 'QUrlModel * QFileDialogComboBox::urlModel'.
+    """
+    #  reads the data member QUrlModel * QFileDialogComboBox::urlModel
+    address = self.uglySide.call('ritual_get_19QFileDialogComboBox8urlModel')
+    from . import QUrlModel
+    return QUrlModel._cuteAt(address)
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[QFileDialogPrivate]:
+    """
+    Reads Qt's data member 'QFileDialogPrivate * QFileDialogComboBox::d_ptr'.
+    """
+    #  reads the data member QFileDialogPrivate * QFileDialogComboBox::d_ptr
+    address = self.uglySide.call('ritual_get_19QFileDialogComboBox5d_ptr')
+    from . import QFileDialogPrivate
+    return QFileDialogPrivate._cuteAt(address)
+
+  @m_history.GET
+  def _getM_history(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QFileDialogComboBox::m_history' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QFileDialogComboBox. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QStringList QFileDialogComboBox::m_history
+    address = self.uglySide.call(
+        'ritual_get_19QFileDialogComboBox9m_history',
+    )
+    return QStringList._cuteInside(address, self)
 
   def history(self) -> QStringList:
     """
@@ -125,6 +171,50 @@ class QFileDialogComboBox(QComboBox):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @urlModel.SET
+  def _setUrlModel(self, value: QUrlModel) -> None:
+    """
+    Writes Qt's data member 'QUrlModel * QFileDialogComboBox::urlModel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QUrlModel
+    if not isinstance(value, (QUrlModel, NoneType)):
+      raise TypeException('urlModel', value, QUrlModel, NoneType)
+    #  writes the data member QUrlModel * QFileDialogComboBox::urlModel
+    self.uglySide.call(
+        'ritual_set_19QFileDialogComboBox8urlModel', self._addressOf(value),
+    )
+
+  @d_ptr.SET
+  def _setD_ptr(self, value: QFileDialogPrivate) -> None:
+    """
+    Writes Qt's data member 'QFileDialogPrivate *
+    QFileDialogComboBox::d_ptr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QFileDialogPrivate
+    if not isinstance(value, (QFileDialogPrivate, NoneType)):
+      raise TypeException('d_ptr', value, QFileDialogPrivate, NoneType)
+    #  writes the data member QFileDialogPrivate * QFileDialogComboBox::d_ptr
+    self.uglySide.call(
+        'ritual_set_19QFileDialogComboBox5d_ptr', self._addressOf(value),
+    )
+
+  @m_history.SET
+  def _setM_history(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QFileDialogComboBox::m_history'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_history', value, QStringList)
+    #  writes the data member QStringList QFileDialogComboBox::m_history
+    self.uglySide.call(
+        'ritual_set_19QFileDialogComboBox9m_history', self._valueOf(value),
+    )
 
   @overload(QStringList)
   def setHistory(self, paths: QStringList) -> None:

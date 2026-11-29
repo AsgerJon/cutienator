@@ -248,3 +248,174 @@ void ritual_drop_Qt3DRender_Render_Skeleton__QVector_QMatrix4x4(
     QVector<QMatrix4x4> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qmatrix4x4.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QVector<QMatrix4x4>
+//      Qt3DRender::Render::Skeleton::m_skinningPalette
+extern "C" Q_DECL_EXPORT
+QList<QMatrix4x4> *ritual_get_10Qt3DRender6Render8Skeleton17m_skinningPalette(
+    Qt3DRender::Render::Skeleton *self) {
+  return &self->m_skinningPalette;
+}
+
+//  writes the data member QVector<QMatrix4x4>
+//      Qt3DRender::Render::Skeleton::m_skinningPalette
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render8Skeleton17m_skinningPalette(
+    Qt3DRender::Render::Skeleton *self,
+    const QList<QMatrix4x4> *value) {
+  self->m_skinningPalette = *value;
+}
+
+//  reads the data member QUrl Qt3DRender::Render::Skeleton::m_source
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_10Qt3DRender6Render8Skeleton8m_source(
+    Qt3DRender::Render::Skeleton *self) {
+  return &self->m_source;
+}
+
+//  writes the data member QUrl Qt3DRender::Render::Skeleton::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render8Skeleton8m_source(
+    Qt3DRender::Render::Skeleton *self,
+    const QUrl *value) {
+  self->m_source = *value;
+}
+
+//  reads the data member Qt3DCore::QSkeletonLoader::Status
+//      Qt3DRender::Render::Skeleton::m_status
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QSkeletonLoader::Status ritual_get_10Qt3DRender6Render8Skeleton8m_status(
+    Qt3DRender::Render::Skeleton *self) {
+  return self->m_status;
+}
+
+//  writes the data member Qt3DCore::QSkeletonLoader::Status
+//      Qt3DRender::Render::Skeleton::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render8Skeleton8m_status(
+    Qt3DRender::Render::Skeleton *self,
+    Qt3DCore::QSkeletonLoader::Status value) {
+  self->m_status = value;
+}
+
+//  reads the data member bool Qt3DRender::Render::Skeleton::m_createJoints
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render8Skeleton14m_createJoints(
+    Qt3DRender::Render::Skeleton *self) {
+  return self->m_createJoints;
+}
+
+//  writes the data member bool Qt3DRender::Render::Skeleton::m_createJoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render8Skeleton14m_createJoints(
+    Qt3DRender::Render::Skeleton *self,
+    bool value) {
+  self->m_createJoints = value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::Skeleton::m_rootJointId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render8Skeleton13m_rootJointId(
+    Qt3DRender::Render::Skeleton *self) {
+  return &self->m_rootJointId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::Skeleton::m_rootJointId
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render8Skeleton13m_rootJointId(
+    Qt3DRender::Render::Skeleton *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_rootJointId = *value;
+}
+
+//  reads the data member SkeletonDataType
+//      Qt3DRender::Render::Skeleton::m_dataType
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::Skeleton::SkeletonDataType ritual_get_10Qt3DRender6Render8Skeleton10m_dataType(
+    Qt3DRender::Render::Skeleton *self) {
+  return self->m_dataType;
+}
+
+//  writes the data member SkeletonDataType
+//      Qt3DRender::Render::Skeleton::m_dataType
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render8Skeleton10m_dataType(
+    Qt3DRender::Render::Skeleton *self,
+    Qt3DRender::Render::Skeleton::SkeletonDataType value) {
+  self->m_dataType = value;
+}
+
+//  reads the data member QString Qt3DRender::Render::Skeleton::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_10Qt3DRender6Render8Skeleton6m_name(
+    Qt3DRender::Render::Skeleton *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString Qt3DRender::Render::Skeleton::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render8Skeleton6m_name(
+    Qt3DRender::Render::Skeleton *self,
+    const QString *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member SkeletonData
+//      Qt3DRender::Render::Skeleton::m_skeletonData
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::SkeletonData *ritual_get_10Qt3DRender6Render8Skeleton14m_skeletonData(
+    Qt3DRender::Render::Skeleton *self) {
+  return &self->m_skeletonData;
+}
+
+//  writes the data member SkeletonData
+//      Qt3DRender::Render::Skeleton::m_skeletonData
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render8Skeleton14m_skeletonData(
+    Qt3DRender::Render::Skeleton *self,
+    const Qt3DRender::Render::SkeletonData *value) {
+  self->m_skeletonData = *value;
+}
+
+//  reads the data member SkeletonManager *
+//      Qt3DRender::Render::Skeleton::m_skeletonManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::SkeletonManager *ritual_get_10Qt3DRender6Render8Skeleton17m_skeletonManager(
+    Qt3DRender::Render::Skeleton *self) {
+  return self->m_skeletonManager;
+}
+
+//  writes the data member SkeletonManager *
+//      Qt3DRender::Render::Skeleton::m_skeletonManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render8Skeleton17m_skeletonManager(
+    Qt3DRender::Render::Skeleton *self,
+    Qt3DRender::Render::SkeletonManager *value) {
+  self->m_skeletonManager = value;
+}
+
+//  reads the data member JointManager *
+//      Qt3DRender::Render::Skeleton::m_jointManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::JointManager *ritual_get_10Qt3DRender6Render8Skeleton14m_jointManager(
+    Qt3DRender::Render::Skeleton *self) {
+  return self->m_jointManager;
+}
+
+//  writes the data member JointManager *
+//      Qt3DRender::Render::Skeleton::m_jointManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render8Skeleton14m_jointManager(
+    Qt3DRender::Render::Skeleton *self,
+    Qt3DRender::Render::JointManager *value) {
+  self->m_jointManager = value;
+}

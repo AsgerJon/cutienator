@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -57,7 +59,11 @@ class QQuick3DRuntimeLoader(CuteMixin, metaclass=MetaCute):
   'setInstancing', 'query', 'queryAll', 'sourceChanged', 'statusChanged',
   'errorStringChanged', 'boundsChanged', 'instancingChanged',
   'updateSpatialNode', 'calculateBounds', 'loadSource', 'updateModels'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DRuntimeLoader that Python can read are attributes, 8 in all:
+  'm_assetId', 'm_source', 'm_status', 'm_errorString', 'm_boundsDirty',
+  'm_bounds', 'm_instancing', 'm_instancingChanged'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -218,12 +224,118 @@ class QQuick3DRuntimeLoader(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DRuntimeLoader, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_assetId = Field()
+  m_source = Field()
+  m_status = Field()
+  m_errorString = Field()
+  m_boundsDirty = Field()
+  m_bounds = Field()
+  m_instancing = Field()
+  m_instancingChanged = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_assetId.GET
+  def _getM_assetId(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuick3DRuntimeLoader::m_assetId'.
+    """
+    #  reads the data member QString QQuick3DRuntimeLoader::m_assetId
+    return self.uglySide.call('ritual_get_21QQuick3DRuntimeLoader9m_assetId')
+
+  @m_source.GET
+  def _getM_source(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuick3DRuntimeLoader::m_source' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuick3DRuntimeLoader. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QUrl QQuick3DRuntimeLoader::m_source
+    address = self.uglySide.call(
+        'ritual_get_21QQuick3DRuntimeLoader8m_source',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_status.GET
+  def _getM_status(self) -> Status:
+    """
+    Reads Qt's data member 'QQuick3DRuntimeLoader::Status
+    QQuick3DRuntimeLoader::m_status'.
+    """
+    #  reads the data member Status QQuick3DRuntimeLoader::m_status
+    return QQuick3DRuntimeLoader.Status(self.uglySide.call(
+        'ritual_get_21QQuick3DRuntimeLoader8m_status',
+    ))
+
+  @m_errorString.GET
+  def _getM_errorString(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuick3DRuntimeLoader::m_errorString'.
+    """
+    #  reads the data member QString QQuick3DRuntimeLoader::m_errorString
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DRuntimeLoader13m_errorString',
+    )
+
+  @m_boundsDirty.GET
+  def _getM_boundsDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DRuntimeLoader::m_boundsDirty'.
+    """
+    #  reads the data member bool QQuick3DRuntimeLoader::m_boundsDirty
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DRuntimeLoader13m_boundsDirty',
+    )
+
+  @m_bounds.GET
+  def _getM_bounds(self) -> QQuick3DBounds3:
+    """
+    Reads Qt's data member 'QQuick3DBounds3 QQuick3DRuntimeLoader::m_bounds'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DRuntimeLoader. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QQuick3DBounds3 QQuick3DRuntimeLoader::m_bounds
+    address = self.uglySide.call(
+        'ritual_get_21QQuick3DRuntimeLoader8m_bounds',
+    )
+    from ..QtQuick3D import QQuick3DBounds3
+    return QQuick3DBounds3._cuteInside(address, self)
+
+  @m_instancing.GET
+  def _getM_instancing(self) -> Optional[QQuick3DInstancing]:
+    """
+    Reads Qt's data member 'QQuick3DInstancing *
+    QQuick3DRuntimeLoader::m_instancing'.
+    """
+    #  reads the data member QQuick3DInstancing *
+    #      QQuick3DRuntimeLoader::m_instancing
+    address = self.uglySide.call(
+        'ritual_get_21QQuick3DRuntimeLoader12m_instancing',
+    )
+    from ..QtQuick3D import QQuick3DInstancing
+    return QQuick3DInstancing._cuteAt(address)
+
+  @m_instancingChanged.GET
+  def _getM_instancingChanged(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DRuntimeLoader::m_instancingChanged'.
+    """
+    #  reads the data member bool QQuick3DRuntimeLoader::m_instancingChanged
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DRuntimeLoader19m_instancingChanged',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -407,6 +519,118 @@ class QQuick3DRuntimeLoader(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_assetId.SET
+  def _setM_assetId(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuick3DRuntimeLoader::m_assetId'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_assetId', value, str)
+    #  writes the data member QString QQuick3DRuntimeLoader::m_assetId
+    self.uglySide.call('ritual_set_21QQuick3DRuntimeLoader9m_assetId', value)
+
+  @m_source.SET
+  def _setM_source(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuick3DRuntimeLoader::m_source'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_source', value, QUrl)
+    #  writes the data member QUrl QQuick3DRuntimeLoader::m_source
+    self.uglySide.call(
+        'ritual_set_21QQuick3DRuntimeLoader8m_source', self._valueOf(value),
+    )
+
+  @m_status.SET
+  def _setM_status(self, value: Status) -> None:
+    """
+    Writes Qt's data member 'QQuick3DRuntimeLoader::Status
+    QQuick3DRuntimeLoader::m_status'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DRuntimeLoader.Status):
+      raise TypeException('m_status', value, QQuick3DRuntimeLoader.Status)
+    #  writes the data member Status QQuick3DRuntimeLoader::m_status
+    self.uglySide.call(
+        'ritual_set_21QQuick3DRuntimeLoader8m_status', value.value,
+    )
+
+  @m_errorString.SET
+  def _setM_errorString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuick3DRuntimeLoader::m_errorString'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_errorString', value, str)
+    #  writes the data member QString QQuick3DRuntimeLoader::m_errorString
+    self.uglySide.call(
+        'ritual_set_21QQuick3DRuntimeLoader13m_errorString', value,
+    )
+
+  @m_boundsDirty.SET
+  def _setM_boundsDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DRuntimeLoader::m_boundsDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_boundsDirty', value, bool)
+    #  writes the data member bool QQuick3DRuntimeLoader::m_boundsDirty
+    self.uglySide.call(
+        'ritual_set_21QQuick3DRuntimeLoader13m_boundsDirty', value,
+    )
+
+  @m_bounds.SET
+  def _setM_bounds(self, value: QQuick3DBounds3) -> None:
+    """
+    Writes Qt's data member 'QQuick3DBounds3
+    QQuick3DRuntimeLoader::m_bounds'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DBounds3
+    if not isinstance(value, QQuick3DBounds3):
+      raise TypeException('m_bounds', value, QQuick3DBounds3)
+    #  writes the data member QQuick3DBounds3 QQuick3DRuntimeLoader::m_bounds
+    self.uglySide.call(
+        'ritual_set_21QQuick3DRuntimeLoader8m_bounds', self._valueOf(value),
+    )
+
+  @m_instancing.SET
+  def _setM_instancing(self, value: QQuick3DInstancing) -> None:
+    """
+    Writes Qt's data member 'QQuick3DInstancing *
+    QQuick3DRuntimeLoader::m_instancing'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DInstancing
+    if not isinstance(value, (QQuick3DInstancing, NoneType)):
+      raise TypeException(
+          'm_instancing', value, QQuick3DInstancing, NoneType)
+    #  writes the data member QQuick3DInstancing *
+    #      QQuick3DRuntimeLoader::m_instancing
+    self.uglySide.call(
+        'ritual_set_21QQuick3DRuntimeLoader12m_instancing',
+        self._addressOf(value),
+    )
+
+  @m_instancingChanged.SET
+  def _setM_instancingChanged(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DRuntimeLoader::m_instancingChanged'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_instancingChanged', value, bool)
+    #  writes the data member bool QQuick3DRuntimeLoader::m_instancingChanged
+    self.uglySide.call(
+        'ritual_set_21QQuick3DRuntimeLoader19m_instancingChanged', value,
+    )
 
   @overload(QUrl)
   def setSource(self, newSource: QUrl) -> None:

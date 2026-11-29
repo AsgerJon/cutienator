@@ -37,6 +37,8 @@
     "ritual_ZNK3QV411ScopedValueptEv": ["address", "address"],
     "ritual_ZN3QV411ScopedValuecvPNS_5ValueEEv": ["address", "address"],
     "ritual_ZNK3QV411ScopedValuecvRKNS_5ValueEEv": ["address", "address"],
-    "ritual_ZN3QV411ScopedValueD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV411ScopedValueD1Ev": ["nothing", "address"],
+    "ritual_get_3QV411ScopedValue3ptr": ["address", "address"],
+    "ritual_set_3QV411ScopedValue3ptr": ["nothing", "address", "address"]
   }
 }

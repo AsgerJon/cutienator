@@ -1242,3 +1242,123 @@ bool ritual_own_ZN21QQuickTextAreaPrivate24setLastFocusChangeReasonEN2Qt11FocusR
     Qt::FocusReason reason) {
   return self->QQuickTextAreaPrivate::setLastFocusChangeReason(reason);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtGui/qcolor.h>
+
+#if QT_CONFIG(quicktemplates2_hover)
+//  reads the data member bool QQuickTextAreaPrivate::hovered
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickTextAreaPrivate7hovered(
+    QQuickTextAreaPrivate *self) {
+  return self->hovered;
+}
+#endif  // QT_CONFIG(quicktemplates2_hover)
+
+#if QT_CONFIG(quicktemplates2_hover)
+//  writes the data member bool QQuickTextAreaPrivate::hovered
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextAreaPrivate7hovered(
+    QQuickTextAreaPrivate *self,
+    bool value) {
+  self->hovered = value;
+}
+#endif  // QT_CONFIG(quicktemplates2_hover)
+
+#if QT_CONFIG(quicktemplates2_hover)
+//  reads the data member bool QQuickTextAreaPrivate::explicitHoverEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickTextAreaPrivate20explicitHoverEnabled(
+    QQuickTextAreaPrivate *self) {
+  return self->explicitHoverEnabled;
+}
+#endif  // QT_CONFIG(quicktemplates2_hover)
+
+#if QT_CONFIG(quicktemplates2_hover)
+//  writes the data member bool QQuickTextAreaPrivate::explicitHoverEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextAreaPrivate20explicitHoverEnabled(
+    QQuickTextAreaPrivate *self,
+    bool value) {
+  self->explicitHoverEnabled = value;
+}
+#endif  // QT_CONFIG(quicktemplates2_hover)
+
+//  reads the data member bool QQuickTextAreaPrivate::initialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickTextAreaPrivate11initialized(
+    QQuickTextAreaPrivate *self) {
+  return self->initialized;
+}
+
+//  writes the data member bool QQuickTextAreaPrivate::initialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextAreaPrivate11initialized(
+    QQuickTextAreaPrivate *self,
+    bool value) {
+  self->initialized = value;
+}
+
+//  reads the data member bool QQuickTextAreaPrivate::resizingBackground
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickTextAreaPrivate18resizingBackground(
+    QQuickTextAreaPrivate *self) {
+  return self->resizingBackground;
+}
+
+//  writes the data member bool QQuickTextAreaPrivate::resizingBackground
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextAreaPrivate18resizingBackground(
+    QQuickTextAreaPrivate *self,
+    bool value) {
+  self->resizingBackground = value;
+}
+
+//  reads the data member QString QQuickTextAreaPrivate::placeholder
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QQuickTextAreaPrivate11placeholder(
+    QQuickTextAreaPrivate *self) {
+  return new QString(self->placeholder);
+}
+
+//  writes the data member QString QQuickTextAreaPrivate::placeholder
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextAreaPrivate11placeholder(
+    QQuickTextAreaPrivate *self,
+    const QString *value) {
+  self->placeholder = *value;
+}
+
+//  reads the data member QColor QQuickTextAreaPrivate::placeholderColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_21QQuickTextAreaPrivate16placeholderColor(
+    QQuickTextAreaPrivate *self) {
+  return &self->placeholderColor;
+}
+
+//  writes the data member QColor QQuickTextAreaPrivate::placeholderColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextAreaPrivate16placeholderColor(
+    QQuickTextAreaPrivate *self,
+    const QColor *value) {
+  self->placeholderColor = *value;
+}
+
+//  reads the data member QQuickFlickable * QQuickTextAreaPrivate::flickable
+extern "C" Q_DECL_EXPORT
+QQuickFlickable *ritual_get_21QQuickTextAreaPrivate9flickable(
+    QQuickTextAreaPrivate *self) {
+  return self->flickable;
+}
+
+//  writes the data member QQuickFlickable * QQuickTextAreaPrivate::flickable
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextAreaPrivate9flickable(
+    QQuickTextAreaPrivate *self,
+    QQuickFlickable *value) {
+  self->flickable = value;
+}

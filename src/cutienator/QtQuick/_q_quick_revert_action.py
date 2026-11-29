@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -49,7 +53,9 @@ class QQuickRevertAction(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QQuickRevertAction yet. It can be made from Python, in
-  3 ways; see '__init__'.
+  4 ways; see '__init__'. The data members of Qt's QQuickRevertAction that
+  Python can read are attributes, 2 in all: 'property', 'event'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,6 +105,13 @@ class QQuickRevertAction(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickRevertAction, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  property = Field()
+  event = Field()
 
   #  Virtual Variables
 
@@ -106,9 +119,65 @@ class QQuickRevertAction(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @property.GET
+  def _getProperty(self) -> QQmlProperty:
+    """
+    Reads Qt's data member 'QQmlProperty QQuickRevertAction::property' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickRevertAction. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QQmlProperty QQuickRevertAction::property
+    address = self.uglySide.call('ritual_get_18QQuickRevertAction8property')
+    from ..QtQml import QQmlProperty
+    return QQmlProperty._cuteInside(address, self)
+
+  @event.GET
+  def _getEvent(self) -> Optional[QQuickStateActionEvent]:
+    """
+    Reads Qt's data member 'QQuickStateActionEvent *
+    QQuickRevertAction::event'.
+    """
+    #  reads the data member QQuickStateActionEvent *
+    #      QQuickRevertAction::event
+    address = self.uglySide.call('ritual_get_18QQuickRevertAction5event')
+    from . import QQuickStateActionEvent
+    return QQuickStateActionEvent._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @property.SET
+  def _setProperty(self, value: QQmlProperty) -> None:
+    """
+    Writes Qt's data member 'QQmlProperty QQuickRevertAction::property'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlProperty
+    if not isinstance(value, QQmlProperty):
+      raise TypeException('property', value, QQmlProperty)
+    #  writes the data member QQmlProperty QQuickRevertAction::property
+    self.uglySide.call(
+        'ritual_set_18QQuickRevertAction8property', self._valueOf(value),
+    )
+
+  @event.SET
+  def _setEvent(self, value: QQuickStateActionEvent) -> None:
+    """
+    Writes Qt's data member 'QQuickStateActionEvent *
+    QQuickRevertAction::event'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QQuickStateActionEvent
+    if not isinstance(value, (QQuickStateActionEvent, NoneType)):
+      raise TypeException('event', value, QQuickStateActionEvent, NoneType)
+    #  writes the data member QQuickStateActionEvent *
+    #      QQuickRevertAction::event
+    self.uglySide.call(
+        'ritual_set_18QQuickRevertAction5event',
+        self._addressOf(value, 'QQuickStateActionEvent'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -117,6 +186,18 @@ class QQuickRevertAction(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQuickRevertAction:
+    """
+    Gives a new QQuickRevertAction made by Qt's copy constructor: a C++
+    QQuickRevertAction of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQuickRevertAction(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickRevertAction:
+    """As '__copy__': C++ copies a QQuickRevertAction whole."""
+    return QQuickRevertAction(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -184,6 +265,29 @@ class QQuickRevertAction(CuteMixin, metaclass=MetaCute):
         self._addressOf(e, 'QQuickStateActionEvent'),
     ))
 
+  @overload(THIS)
+  def __init__(self, other: QQuickRevertAction) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickRevertAction::QQuickRevertAction(const QQuickRevertAction
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickrevertaction.html#QQuickRevertAction
+
+    Parameters
+    ----------
+
+    other : QQuickRevertAction
+      Passed on as a value: Qt reads the C++ QQuickRevertAction, which stays
+      Python's own.
+    """
+    #  QQuickRevertAction::QQuickRevertAction(const QQuickRevertAction
+    #      &other)
+    self._noteCreation(QQuickRevertAction, lambda: Rituals.call(
+        'ritual_ZN18QQuickRevertActionC1ERKS_', self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -203,3 +307,16 @@ class QQuickRevertAction(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QQuickRevertAction>': the list of QQuickRevertAction, which
+#  'QList[QQuickRevertAction]' gives. It is made here, so that there is one
+#  as soon as there can be a QQuickRevertAction.
+QList.createKind(
+    QQuickRevertAction, 'value',
+    make='ritual_list_make_QQuickRevertAction',
+    add='ritual_list_add_QQuickRevertAction',
+    size='ritual_list_size_QQuickRevertAction',
+    at='ritual_list_at_QQuickRevertAction',
+    drop='ritual_list_drop_QQuickRevertAction',
+)

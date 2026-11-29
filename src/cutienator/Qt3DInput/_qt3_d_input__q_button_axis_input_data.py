@@ -15,6 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..occult import Rituals
+from ..QtCore import QList
 from . import Qt3DInput
 
 
@@ -35,9 +42,11 @@ class QButtonAxisInputData(Qt3DInput.QAbstractAxisInputData):
   What exists
   -----------
 
-  No function of Qt's Qt3DInput::QButtonAxisInputData yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's Qt3DInput::QButtonAxisInputData yet. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DInput::QButtonAxisInputData that Python can read are attributes, 4 in
+  all: 'buttons', 'scale', 'acceleration', 'deceleration'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,6 +91,15 @@ class QButtonAxisInputData(Qt3DInput.QAbstractAxisInputData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::QButtonAxisInputData, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  buttons = Field()
+  scale = Field()
+  acceleration = Field()
+  deceleration = Field()
 
   #  Virtual Variables
 
@@ -89,9 +107,120 @@ class QButtonAxisInputData(Qt3DInput.QAbstractAxisInputData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @buttons.GET
+  def _getButtons(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int>
+    Qt3DInput::QButtonAxisInputData::buttons' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DInput::QButtonAxisInputData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<int>
+    #      Qt3DInput::QButtonAxisInputData::buttons
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput20QButtonAxisInputData7buttons',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @scale.GET
+  def _getScale(self) -> float:
+    """
+    Reads Qt's data member 'float Qt3DInput::QButtonAxisInputData::scale'.
+    """
+    #  reads the data member float Qt3DInput::QButtonAxisInputData::scale
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput20QButtonAxisInputData5scale',
+    )
+
+  @acceleration.GET
+  def _getAcceleration(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DInput::QButtonAxisInputData::acceleration'.
+    """
+    #  reads the data member float
+    #      Qt3DInput::QButtonAxisInputData::acceleration
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput20QButtonAxisInputData12acceleration',
+    )
+
+  @deceleration.GET
+  def _getDeceleration(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DInput::QButtonAxisInputData::deceleration'.
+    """
+    #  reads the data member float
+    #      Qt3DInput::QButtonAxisInputData::deceleration
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput20QButtonAxisInputData12deceleration',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @buttons.SET
+  def _setButtons(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int>
+    Qt3DInput::QButtonAxisInputData::buttons'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('buttons', value, QList[int])
+    #  writes the data member QList<int>
+    #      Qt3DInput::QButtonAxisInputData::buttons
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput20QButtonAxisInputData7buttons',
+        self._valueOf(value),
+    )
+
+  @scale.SET
+  def _setScale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Qt3DInput::QButtonAxisInputData::scale'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('scale', value, int, float)
+    #  writes the data member float Qt3DInput::QButtonAxisInputData::scale
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput20QButtonAxisInputData5scale', value,
+    )
+
+  @acceleration.SET
+  def _setAcceleration(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DInput::QButtonAxisInputData::acceleration'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('acceleration', value, int, float)
+    #  writes the data member float
+    #      Qt3DInput::QButtonAxisInputData::acceleration
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput20QButtonAxisInputData12acceleration', value,
+    )
+
+  @deceleration.SET
+  def _setDeceleration(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DInput::QButtonAxisInputData::deceleration'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('deceleration', value, int, float)
+    #  writes the data member float
+    #      Qt3DInput::QButtonAxisInputData::deceleration
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput20QButtonAxisInputData12deceleration', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -101,9 +230,61 @@ class QButtonAxisInputData(Qt3DInput.QAbstractAxisInputData):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QButtonAxisInputData:
+    """
+    Gives a new Qt3DInput::QButtonAxisInputData made by Qt's copy
+    constructor: a C++ Qt3DInput::QButtonAxisInputData of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QButtonAxisInputData(self)
+
+  def __deepcopy__(self, memo: dict) -> QButtonAxisInputData:
+    """As '__copy__': C++ copies a Qt3DInput::QButtonAxisInputData whole."""
+    return QButtonAxisInputData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::QButtonAxisInputData::QButtonAxisInputData()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qbuttonaxisinputdata.html
+    """
+    #  Qt3DInput::QButtonAxisInputData::QButtonAxisInputData()
+    self._noteCreation(QButtonAxisInputData, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput20QButtonAxisInputDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QButtonAxisInputData) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::QButtonAxisInputData::QButtonAxisInputData(const
+    Qt3DInput::QButtonAxisInputData &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qbuttonaxisinputdata.html
+
+    Parameters
+    ----------
+
+    other : QButtonAxisInputData
+      Passed on as a value: Qt reads the C++ Qt3DInput::QButtonAxisInputData,
+      which stays Python's own.
+    """
+    #  Qt3DInput::QButtonAxisInputData::QButtonAxisInputData(const
+    #      Qt3DInput::QButtonAxisInputData &other)
+    self._noteCreation(QButtonAxisInputData, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput20QButtonAxisInputDataC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

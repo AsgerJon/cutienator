@@ -428,3 +428,328 @@ void ritual_ZN3QV48Compiler7Codegen9ReferenceD1Ev(
     QV4::Compiler::Codegen::Reference *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qqmljssourcelocation_p.h>
+
+//  reads the data member QString QV4::Compiler::Codegen::Reference::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_3QV48Compiler7Codegen9Reference4name(
+    QV4::Compiler::Codegen::Reference *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString QV4::Compiler::Codegen::Reference::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen9Reference4name(
+    QV4::Compiler::Codegen::Reference *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member Codegen *
+//      QV4::Compiler::Codegen::Reference::codegen
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::Codegen *ritual_get_3QV48Compiler7Codegen9Reference7codegen(
+    QV4::Compiler::Codegen::Reference *self) {
+  return self->codegen;
+}
+
+//  writes the data member Codegen *
+//      QV4::Compiler::Codegen::Reference::codegen
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen9Reference7codegen(
+    QV4::Compiler::Codegen::Reference *self,
+    QV4::Compiler::Codegen *value) {
+  self->codegen = value;
+}
+
+//  reads the data member quint32
+//      QV4::Compiler::Codegen::Reference::isArgOrEval
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_3QV48Compiler7Codegen9Reference11isArgOrEval(
+    QV4::Compiler::Codegen::Reference *self) {
+  return self->isArgOrEval;
+}
+
+//  writes the data member quint32
+//      QV4::Compiler::Codegen::Reference::isArgOrEval
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen9Reference11isArgOrEval(
+    QV4::Compiler::Codegen::Reference *self,
+    quint32 value) {
+  self->isArgOrEval = value;
+}
+
+//  reads the data member quint32
+//      QV4::Compiler::Codegen::Reference::isReadonly
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_3QV48Compiler7Codegen9Reference10isReadonly(
+    QV4::Compiler::Codegen::Reference *self) {
+  return self->isReadonly;
+}
+
+//  writes the data member quint32
+//      QV4::Compiler::Codegen::Reference::isReadonly
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen9Reference10isReadonly(
+    QV4::Compiler::Codegen::Reference *self,
+    quint32 value) {
+  self->isReadonly = value;
+}
+
+//  reads the data member quint32
+//      QV4::Compiler::Codegen::Reference::isReferenceToConst
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_3QV48Compiler7Codegen9Reference18isReferenceToConst(
+    QV4::Compiler::Codegen::Reference *self) {
+  return self->isReferenceToConst;
+}
+
+//  writes the data member quint32
+//      QV4::Compiler::Codegen::Reference::isReferenceToConst
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen9Reference18isReferenceToConst(
+    QV4::Compiler::Codegen::Reference *self,
+    quint32 value) {
+  self->isReferenceToConst = value;
+}
+
+//  reads the data member quint32
+//      QV4::Compiler::Codegen::Reference::requiresTDZCheck
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_3QV48Compiler7Codegen9Reference16requiresTDZCheck(
+    QV4::Compiler::Codegen::Reference *self) {
+  return self->requiresTDZCheck;
+}
+
+//  writes the data member quint32
+//      QV4::Compiler::Codegen::Reference::requiresTDZCheck
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen9Reference16requiresTDZCheck(
+    QV4::Compiler::Codegen::Reference *self,
+    quint32 value) {
+  self->requiresTDZCheck = value;
+}
+
+//  reads the data member quint32
+//      QV4::Compiler::Codegen::Reference::subscriptRequiresTDZCheck
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_3QV48Compiler7Codegen9Reference25subscriptRequiresTDZCheck(
+    QV4::Compiler::Codegen::Reference *self) {
+  return self->subscriptRequiresTDZCheck;
+}
+
+//  writes the data member quint32
+//      QV4::Compiler::Codegen::Reference::subscriptRequiresTDZCheck
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen9Reference25subscriptRequiresTDZCheck(
+    QV4::Compiler::Codegen::Reference *self,
+    quint32 value) {
+  self->subscriptRequiresTDZCheck = value;
+}
+
+//  reads the data member quint32
+//      QV4::Compiler::Codegen::Reference::stackSlotIsLocalOrArgument
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_3QV48Compiler7Codegen9Reference26stackSlotIsLocalOrArgument(
+    QV4::Compiler::Codegen::Reference *self) {
+  return self->stackSlotIsLocalOrArgument;
+}
+
+//  writes the data member quint32
+//      QV4::Compiler::Codegen::Reference::stackSlotIsLocalOrArgument
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen9Reference26stackSlotIsLocalOrArgument(
+    QV4::Compiler::Codegen::Reference *self,
+    quint32 value) {
+  self->stackSlotIsLocalOrArgument = value;
+}
+
+//  reads the data member quint32
+//      QV4::Compiler::Codegen::Reference::isVolatile
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_3QV48Compiler7Codegen9Reference10isVolatile(
+    QV4::Compiler::Codegen::Reference *self) {
+  return self->isVolatile;
+}
+
+//  writes the data member quint32
+//      QV4::Compiler::Codegen::Reference::isVolatile
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen9Reference10isVolatile(
+    QV4::Compiler::Codegen::Reference *self,
+    quint32 value) {
+  self->isVolatile = value;
+}
+
+//  reads the data member quint32 QV4::Compiler::Codegen::Reference::global
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_3QV48Compiler7Codegen9Reference6global(
+    QV4::Compiler::Codegen::Reference *self) {
+  return self->global;
+}
+
+//  writes the data member quint32 QV4::Compiler::Codegen::Reference::global
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen9Reference6global(
+    QV4::Compiler::Codegen::Reference *self,
+    quint32 value) {
+  self->global = value;
+}
+
+//  reads the data member quint32
+//      QV4::Compiler::Codegen::Reference::qmlGlobal
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_3QV48Compiler7Codegen9Reference9qmlGlobal(
+    QV4::Compiler::Codegen::Reference *self) {
+  return self->qmlGlobal;
+}
+
+//  writes the data member quint32
+//      QV4::Compiler::Codegen::Reference::qmlGlobal
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen9Reference9qmlGlobal(
+    QV4::Compiler::Codegen::Reference *self,
+    quint32 value) {
+  self->qmlGlobal = value;
+}
+
+//  reads the data member quint32
+//      QV4::Compiler::Codegen::Reference::throwsReferenceError
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_3QV48Compiler7Codegen9Reference20throwsReferenceError(
+    QV4::Compiler::Codegen::Reference *self) {
+  return self->throwsReferenceError;
+}
+
+//  writes the data member quint32
+//      QV4::Compiler::Codegen::Reference::throwsReferenceError
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen9Reference20throwsReferenceError(
+    QV4::Compiler::Codegen::Reference *self,
+    quint32 value) {
+  self->throwsReferenceError = value;
+}
+
+//  reads the data member quint32
+//      QV4::Compiler::Codegen::Reference::subscriptLoadedForCall
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_3QV48Compiler7Codegen9Reference22subscriptLoadedForCall(
+    QV4::Compiler::Codegen::Reference *self) {
+  return self->subscriptLoadedForCall;
+}
+
+//  writes the data member quint32
+//      QV4::Compiler::Codegen::Reference::subscriptLoadedForCall
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen9Reference22subscriptLoadedForCall(
+    QV4::Compiler::Codegen::Reference *self,
+    quint32 value) {
+  self->subscriptLoadedForCall = value;
+}
+
+//  reads the data member quint32
+//      QV4::Compiler::Codegen::Reference::isOptional
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_3QV48Compiler7Codegen9Reference10isOptional(
+    QV4::Compiler::Codegen::Reference *self) {
+  return self->isOptional;
+}
+
+//  writes the data member quint32
+//      QV4::Compiler::Codegen::Reference::isOptional
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen9Reference10isOptional(
+    QV4::Compiler::Codegen::Reference *self,
+    quint32 value) {
+  self->isOptional = value;
+}
+
+//  reads the data member quint32
+//      QV4::Compiler::Codegen::Reference::hasSavedCallBaseSlot
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_3QV48Compiler7Codegen9Reference20hasSavedCallBaseSlot(
+    QV4::Compiler::Codegen::Reference *self) {
+  return self->hasSavedCallBaseSlot;
+}
+
+//  writes the data member quint32
+//      QV4::Compiler::Codegen::Reference::hasSavedCallBaseSlot
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen9Reference20hasSavedCallBaseSlot(
+    QV4::Compiler::Codegen::Reference *self,
+    quint32 value) {
+  self->hasSavedCallBaseSlot = value;
+}
+
+//  reads the data member QQmlJS::SourceLocation
+//      QV4::Compiler::Codegen::Reference::sourceLocation
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_3QV48Compiler7Codegen9Reference14sourceLocation(
+    QV4::Compiler::Codegen::Reference *self) {
+  return &self->sourceLocation;
+}
+
+//  writes the data member QQmlJS::SourceLocation
+//      QV4::Compiler::Codegen::Reference::sourceLocation
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen9Reference14sourceLocation(
+    QV4::Compiler::Codegen::Reference *self,
+    const QQmlJS::SourceLocation *value) {
+  self->sourceLocation = *value;
+}
+
+//  reads the data member std::vector<Moth::BytecodeGenerator::Jump> *
+//      QV4::Compiler::Codegen::Reference::optionalChainJumpsToPatch
+extern "C" Q_DECL_EXPORT
+std::vector<QV4::Moth::BytecodeGenerator::Jump> *ritual_get_3QV48Compiler7Codegen9Reference25optionalChainJumpsToPatch(
+    QV4::Compiler::Codegen::Reference *self) {
+  return self->optionalChainJumpsToPatch;
+}
+
+//  writes the data member std::vector<Moth::BytecodeGenerator::Jump> *
+//      QV4::Compiler::Codegen::Reference::optionalChainJumpsToPatch
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen9Reference25optionalChainJumpsToPatch(
+    QV4::Compiler::Codegen::Reference *self,
+    std::vector<QV4::Moth::BytecodeGenerator::Jump> *value) {
+  self->optionalChainJumpsToPatch = value;
+}
+
+//  reads the data member int
+//      QV4::Compiler::Codegen::Reference::savedCallBaseSlot
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV48Compiler7Codegen9Reference17savedCallBaseSlot(
+    QV4::Compiler::Codegen::Reference *self) {
+  return self->savedCallBaseSlot;
+}
+
+//  writes the data member int
+//      QV4::Compiler::Codegen::Reference::savedCallBaseSlot
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen9Reference17savedCallBaseSlot(
+    QV4::Compiler::Codegen::Reference *self,
+    int value) {
+  self->savedCallBaseSlot = value;
+}
+
+//  reads the data member int
+//      QV4::Compiler::Codegen::Reference::savedCallPropertyNameIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV48Compiler7Codegen9Reference26savedCallPropertyNameIndex(
+    QV4::Compiler::Codegen::Reference *self) {
+  return self->savedCallPropertyNameIndex;
+}
+
+//  writes the data member int
+//      QV4::Compiler::Codegen::Reference::savedCallPropertyNameIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen9Reference26savedCallPropertyNameIndex(
+    QV4::Compiler::Codegen::Reference *self,
+    int value) {
+  self->savedCallPropertyNameIndex = value;
+}

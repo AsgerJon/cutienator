@@ -37,6 +37,11 @@
     "ritual_ZN14QSvgCssHandler17createStepsEasingERKN13QSvgCssValues10StepValuesE": [
       "address", "address"
     ],
-    "ritual_drop_QSvgCssHandler__QSvgCssEasingPtr": ["nothing", "address"]
+    "ritual_drop_QSvgCssHandler__QSvgCssEasingPtr": ["nothing", "address"],
+    "ritual_ZN14QSvgCssHandlerC1ERKS_": ["address", "address"],
+    "ritual_get_14QSvgCssHandler10m_selector": ["address", "address"],
+    "ritual_set_14QSvgCssHandler10m_selector": [
+      "nothing", "address", "address"
+    ]
   }
 }

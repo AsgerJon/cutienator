@@ -131,3 +131,82 @@ void ritual_list_drop_QQuickTimelineAnimation_ptr(
     QList<QQuickTimelineAnimation *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQuickTimelineAnimation::m_pinpong
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QQuickTimelineAnimation9m_pinpong(
+    QQuickTimelineAnimation *self) {
+  return self->m_pinpong;
+}
+
+//  writes the data member bool QQuickTimelineAnimation::m_pinpong
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickTimelineAnimation9m_pinpong(
+    QQuickTimelineAnimation *self,
+    bool value) {
+  self->m_pinpong = value;
+}
+
+//  reads the data member bool QQuickTimelineAnimation::m_reversed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QQuickTimelineAnimation10m_reversed(
+    QQuickTimelineAnimation *self) {
+  return self->m_reversed;
+}
+
+//  writes the data member bool QQuickTimelineAnimation::m_reversed
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickTimelineAnimation10m_reversed(
+    QQuickTimelineAnimation *self,
+    bool value) {
+  self->m_reversed = value;
+}
+
+//  reads the data member bool QQuickTimelineAnimation::m_originalStart
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QQuickTimelineAnimation15m_originalStart(
+    QQuickTimelineAnimation *self) {
+  return self->m_originalStart;
+}
+
+//  writes the data member bool QQuickTimelineAnimation::m_originalStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickTimelineAnimation15m_originalStart(
+    QQuickTimelineAnimation *self,
+    bool value) {
+  self->m_originalStart = value;
+}
+
+//  reads the data member int QQuickTimelineAnimation::m_currentLoop
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QQuickTimelineAnimation13m_currentLoop(
+    QQuickTimelineAnimation *self) {
+  return self->m_currentLoop;
+}
+
+//  writes the data member int QQuickTimelineAnimation::m_currentLoop
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickTimelineAnimation13m_currentLoop(
+    QQuickTimelineAnimation *self,
+    int value) {
+  self->m_currentLoop = value;
+}
+
+//  reads the data member int QQuickTimelineAnimation::m_originalLoop
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QQuickTimelineAnimation14m_originalLoop(
+    QQuickTimelineAnimation *self) {
+  return self->m_originalLoop;
+}
+
+//  writes the data member int QQuickTimelineAnimation::m_originalLoop
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickTimelineAnimation14m_originalLoop(
+    QQuickTimelineAnimation *self,
+    int value) {
+  self->m_originalLoop = value;
+}

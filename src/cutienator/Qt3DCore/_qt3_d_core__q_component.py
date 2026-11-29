@@ -13,10 +13,11 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -37,9 +38,10 @@ class QComponent(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DCore::QComponent that has a ritual and that
-  Python can call so far, 8 names in all: 'metaObject', 'tr', 'isShareable',
-  'setShareable', 'shareableChanged', 'addedToEntity', 'removedFromEntity',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 9 names in all: 'metaObject', 'tr', 'isShareable',
+  'entities', 'setShareable', 'shareableChanged', 'addedToEntity',
+  'removedFromEntity', 'd_func'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,8 +52,6 @@ class QComponent(Qt3DCore.QNode):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DCore::QComponent::~QComponent()': the destructor: Python never
     removes a C++ Qt3DCore::QComponent.
-  - Qt's 'QList<QEntity *> Qt3DCore::QComponent::entities() const': gives a
-    type Python has no way to take yet.
   - Qt's 'const QComponentPrivate *Qt3DCore::QComponent::d_func() const':
     takes in Python what 'QComponentPrivate *Qt3DCore::QComponent::d_func()'
     takes.
@@ -75,9 +75,6 @@ class QComponent(Qt3DCore.QNode):
   - Qt tells when it has removed the C++ Qt3DCore::QComponent. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DCore::QComponent that has no cute function yet,
-    'entities', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -184,6 +181,24 @@ class QComponent(Qt3DCore.QNode):
     return self.uglySide.call(
         'ritual_ZNK8Qt3DCore10QComponent11isShareableEv',
     )
+
+  def entities(self) -> QList[Qt3DCore.QEntity]:
+    """
+    Calls Qt's 'QList<QEntity *> Qt3DCore::QComponent::entities() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qcomponent.html#entities
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QEntity]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QEntity *> Qt3DCore::QComponent::entities() const
+    address = self.uglySide.call(
+        'ritual_ZNK8Qt3DCore10QComponent8entitiesEv',
+    )
+    return QList[Qt3DCore.QEntity]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -380,13 +395,15 @@ class QComponent(Qt3DCore.QNode):
     address = self.uglySide.call('ritual_ZN8Qt3DCore10QComponent6d_funcEv')
     return Qt3DCore.QComponentPrivate._cuteAt(address)
 
-  @staticmethod
-  def entities(*__, **_) -> Never:
-    """
-    Qt's 'QList<QEntity *> Qt3DCore::QComponent::entities() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.QComponent.entities' has no cute function yet. Qt's "
-        "'QList<QEntity *> Qt3DCore::QComponent::entities() const': gives a "
-        "type Python has no way to take yet.")
+
+#  Qt's 'QList<Qt3DCore::QComponent *>': the list of Qt3DCore::QComponent,
+#  which 'QList[QComponent]' gives. It is made here, so that there is one as
+#  soon as there can be a Qt3DCore::QComponent.
+QList.createKind(
+    QComponent, 'address',
+    make='ritual_list_make_Qt3DCore__QComponent_ptr',
+    add='ritual_list_add_Qt3DCore__QComponent_ptr',
+    size='ritual_list_size_Qt3DCore__QComponent_ptr',
+    at='ritual_list_at_Qt3DCore__QComponent_ptr',
+    drop='ritual_list_drop_Qt3DCore__QComponent_ptr',
+)

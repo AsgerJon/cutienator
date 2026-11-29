@@ -37,6 +37,12 @@
     ],
     "ritual_own_ZNK27QToolBoxWidgetPropertySheet9isEnabledEi": [
       "bool", "address", "int"
+    ],
+    "ritual_get_27QToolBoxWidgetPropertySheet9m_toolBox": [
+      "address", "address"
+    ],
+    "ritual_set_27QToolBoxWidgetPropertySheet9m_toolBox": [
+      "nothing", "address", "address"
     ]
   }
 }

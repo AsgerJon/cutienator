@@ -41,6 +41,30 @@
     ],
     "ritual_own_ZNK9Qt3DInput5Input14KeyboardDevice15isButtonPressedEi": [
       "bool", "address", "int"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice14m_inputHandler": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice14m_inputHandler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice16m_keyboardInputs": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice16m_keyboardInputs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice15m_lastRequester": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice15m_lastRequester": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice18m_currentFocusItem": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice18m_currentFocusItem": [
+      "nothing", "address", "address"
     ]
   }
 }

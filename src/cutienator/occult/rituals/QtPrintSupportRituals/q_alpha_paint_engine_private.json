@@ -32,6 +32,123 @@
     ],
     "ritual_take_QAlphaPaintEnginePrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN24QAlphaPaintEnginePrivateC1ERKS_": ["address", "address"],
+    "ritual_get_24QAlphaPaintEnginePrivate6m_pass": ["int", "address"],
+    "ritual_set_24QAlphaPaintEnginePrivate6m_pass": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QAlphaPaintEnginePrivate5m_pic": ["address", "address"],
+    "ritual_set_24QAlphaPaintEnginePrivate5m_pic": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAlphaPaintEnginePrivate11m_picengine": [
+      "address", "address"
+    ],
+    "ritual_set_24QAlphaPaintEnginePrivate11m_picengine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAlphaPaintEnginePrivate12m_picpainter": [
+      "address", "address"
+    ],
+    "ritual_set_24QAlphaPaintEnginePrivate12m_picpainter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAlphaPaintEnginePrivate11m_savedcaps": ["int", "address"],
+    "ritual_set_24QAlphaPaintEnginePrivate11m_savedcaps": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QAlphaPaintEnginePrivate6m_pdev": ["address", "address"],
+    "ritual_set_24QAlphaPaintEnginePrivate6m_pdev": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAlphaPaintEnginePrivate10m_alphargn": [
+      "address", "address"
+    ],
+    "ritual_set_24QAlphaPaintEnginePrivate10m_alphargn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAlphaPaintEnginePrivate9m_cliprgn": ["address", "address"],
+    "ritual_set_24QAlphaPaintEnginePrivate9m_cliprgn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAlphaPaintEnginePrivate16m_cachedDirtyRgn": [
+      "address", "address"
+    ],
+    "ritual_set_24QAlphaPaintEnginePrivate16m_cachedDirtyRgn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAlphaPaintEnginePrivate21m_numberOfCachedRects": [
+      "int", "address"
+    ],
+    "ritual_set_24QAlphaPaintEnginePrivate21m_numberOfCachedRects": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QAlphaPaintEnginePrivate12m_dirtyRects": [
+      "address", "address"
+    ],
+    "ritual_set_24QAlphaPaintEnginePrivate12m_dirtyRects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAlphaPaintEnginePrivate10m_hasalpha": ["bool", "address"],
+    "ritual_set_24QAlphaPaintEnginePrivate10m_hasalpha": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAlphaPaintEnginePrivate10m_alphaPen": ["bool", "address"],
+    "ritual_set_24QAlphaPaintEnginePrivate10m_alphaPen": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAlphaPaintEnginePrivate12m_alphaBrush": [
+      "bool", "address"
+    ],
+    "ritual_set_24QAlphaPaintEnginePrivate12m_alphaBrush": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAlphaPaintEnginePrivate14m_alphaOpacity": [
+      "bool", "address"
+    ],
+    "ritual_set_24QAlphaPaintEnginePrivate14m_alphaOpacity": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAlphaPaintEnginePrivate13m_advancedPen": [
+      "bool", "address"
+    ],
+    "ritual_set_24QAlphaPaintEnginePrivate13m_advancedPen": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAlphaPaintEnginePrivate15m_advancedBrush": [
+      "bool", "address"
+    ],
+    "ritual_set_24QAlphaPaintEnginePrivate15m_advancedBrush": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAlphaPaintEnginePrivate18m_complexTransform": [
+      "bool", "address"
+    ],
+    "ritual_set_24QAlphaPaintEnginePrivate18m_complexTransform": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAlphaPaintEnginePrivate29m_emulateProjectiveTransforms": [
+      "bool", "address"
+    ],
+    "ritual_set_24QAlphaPaintEnginePrivate29m_emulateProjectiveTransforms": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAlphaPaintEnginePrivate14m_continueCall": [
+      "bool", "address"
+    ],
+    "ritual_set_24QAlphaPaintEnginePrivate14m_continueCall": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAlphaPaintEnginePrivate11m_transform": [
+      "address", "address"
+    ],
+    "ritual_set_24QAlphaPaintEnginePrivate11m_transform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAlphaPaintEnginePrivate5m_pen": ["address", "address"],
+    "ritual_set_24QAlphaPaintEnginePrivate5m_pen": [
+      "nothing", "address", "address"
     ]
   }
 }

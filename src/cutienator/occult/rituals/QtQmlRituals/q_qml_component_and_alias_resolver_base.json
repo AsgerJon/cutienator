@@ -10,6 +10,10 @@
     ],
     "ritual_ZN33QQmlComponentAndAliasResolverBaseD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN33QQmlComponentAndAliasResolverBaseC1Ev": ["address"],
+    "ritual_ZN33QQmlComponentAndAliasResolverBaseC1ERKS_": [
+      "address", "address"
     ]
   }
 }

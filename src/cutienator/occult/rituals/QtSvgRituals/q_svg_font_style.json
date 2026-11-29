@@ -30,6 +30,53 @@
     "ritual_ZN13QSvgFontStyle9setWeightEi": ["nothing", "address", "int"],
     "ritual_ZNK13QSvgFontStyle5qfontEv": ["address", "address"],
     "ritual_take_QSvgFontStyle": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK13QSvgFontStyle4typeEv": ["unsigned char", "address"]
+    "ritual_own_ZNK13QSvgFontStyle4typeEv": ["unsigned char", "address"],
+    "ritual_ZN13QSvgFontStyleC1ERKS_": ["address", "address"],
+    "ritual_get_13QSvgFontStyle7m_qfont": ["address", "address"],
+    "ritual_set_13QSvgFontStyle7m_qfont": ["nothing", "address", "address"],
+    "ritual_get_13QSvgFontStyle8m_weight": ["int", "address"],
+    "ritual_set_13QSvgFontStyle8m_weight": ["nothing", "address", "int"],
+    "ritual_get_13QSvgFontStyle12m_textAnchor": ["int", "address"],
+    "ritual_set_13QSvgFontStyle12m_textAnchor": ["nothing", "address", "int"],
+    "ritual_get_13QSvgFontStyle12m_oldSvgFont": ["address", "address"],
+    "ritual_set_13QSvgFontStyle12m_oldSvgFont": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QSvgFontStyle10m_oldQFont": ["address", "address"],
+    "ritual_set_13QSvgFontStyle10m_oldQFont": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QSvgFontStyle15m_oldTextAnchor": ["int", "address"],
+    "ritual_set_13QSvgFontStyle15m_oldTextAnchor": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13QSvgFontStyle11m_oldWeight": ["int", "address"],
+    "ritual_set_13QSvgFontStyle11m_oldWeight": ["nothing", "address", "int"],
+    "ritual_get_13QSvgFontStyle11m_familySet": ["unsigned int", "address"],
+    "ritual_set_13QSvgFontStyle11m_familySet": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QSvgFontStyle9m_sizeSet": ["unsigned int", "address"],
+    "ritual_set_13QSvgFontStyle9m_sizeSet": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QSvgFontStyle10m_styleSet": ["unsigned int", "address"],
+    "ritual_set_13QSvgFontStyle10m_styleSet": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QSvgFontStyle12m_variantSet": ["unsigned int", "address"],
+    "ritual_set_13QSvgFontStyle12m_variantSet": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QSvgFontStyle11m_weightSet": ["unsigned int", "address"],
+    "ritual_set_13QSvgFontStyle11m_weightSet": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QSvgFontStyle15m_textAnchorSet": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_13QSvgFontStyle15m_textAnchorSet": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

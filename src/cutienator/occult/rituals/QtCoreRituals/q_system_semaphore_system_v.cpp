@@ -274,3 +274,121 @@ void ritual_drop_QSystemSemaphoreSystemV__key_t(key_t *self) {
 #endif  // QT_CONFIG(sysv_sem)
 
 #endif  // QT_CONFIG(systemsemaphore)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(systemsemaphore)
+#include <QtCore/qbytearray.h>
+
+//  QSystemSemaphoreSystemV::QSystemSemaphoreSystemV()
+extern "C" Q_DECL_EXPORT
+QSystemSemaphoreSystemV *ritual_ZN23QSystemSemaphoreSystemVC1Ev() {
+  return new QSystemSemaphoreSystemV();
+}
+
+//  QSystemSemaphoreSystemV::QSystemSemaphoreSystemV(const
+//      QSystemSemaphoreSystemV &other)
+extern "C" Q_DECL_EXPORT
+QSystemSemaphoreSystemV *ritual_ZN23QSystemSemaphoreSystemVC1ERKS_(
+    const QSystemSemaphoreSystemV *other) {
+  return new QSystemSemaphoreSystemV(*other);
+}
+
+#if QT_CONFIG(sysv_sem)
+//  reads the data member QByteArray QSystemSemaphoreSystemV::nativeKeyFile
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_23QSystemSemaphoreSystemV13nativeKeyFile(
+    QSystemSemaphoreSystemV *self) {
+  return &self->nativeKeyFile;
+}
+#endif  // QT_CONFIG(sysv_sem)
+
+#if QT_CONFIG(sysv_sem)
+//  writes the data member QByteArray QSystemSemaphoreSystemV::nativeKeyFile
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSystemSemaphoreSystemV13nativeKeyFile(
+    QSystemSemaphoreSystemV *self,
+    const QByteArray *value) {
+  self->nativeKeyFile = *value;
+}
+#endif  // QT_CONFIG(sysv_sem)
+
+#if QT_CONFIG(sysv_sem)
+//  reads the data member key_t QSystemSemaphoreSystemV::unix_key
+extern "C" Q_DECL_EXPORT
+key_t ritual_get_23QSystemSemaphoreSystemV8unix_key(
+    QSystemSemaphoreSystemV *self) {
+  return self->unix_key;
+}
+#endif  // QT_CONFIG(sysv_sem)
+
+#if QT_CONFIG(sysv_sem)
+//  writes the data member key_t QSystemSemaphoreSystemV::unix_key
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSystemSemaphoreSystemV8unix_key(
+    QSystemSemaphoreSystemV *self,
+    key_t value) {
+  self->unix_key = value;
+}
+#endif  // QT_CONFIG(sysv_sem)
+
+#if QT_CONFIG(sysv_sem)
+//  reads the data member int QSystemSemaphoreSystemV::semaphore
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QSystemSemaphoreSystemV9semaphore(
+    QSystemSemaphoreSystemV *self) {
+  return self->semaphore;
+}
+#endif  // QT_CONFIG(sysv_sem)
+
+#if QT_CONFIG(sysv_sem)
+//  writes the data member int QSystemSemaphoreSystemV::semaphore
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSystemSemaphoreSystemV9semaphore(
+    QSystemSemaphoreSystemV *self,
+    int value) {
+  self->semaphore = value;
+}
+#endif  // QT_CONFIG(sysv_sem)
+
+#if QT_CONFIG(sysv_sem)
+//  reads the data member bool QSystemSemaphoreSystemV::createdFile
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QSystemSemaphoreSystemV11createdFile(
+    QSystemSemaphoreSystemV *self) {
+  return self->createdFile;
+}
+#endif  // QT_CONFIG(sysv_sem)
+
+#if QT_CONFIG(sysv_sem)
+//  writes the data member bool QSystemSemaphoreSystemV::createdFile
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSystemSemaphoreSystemV11createdFile(
+    QSystemSemaphoreSystemV *self,
+    bool value) {
+  self->createdFile = value;
+}
+#endif  // QT_CONFIG(sysv_sem)
+
+#if QT_CONFIG(sysv_sem)
+//  reads the data member bool QSystemSemaphoreSystemV::createdSemaphore
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QSystemSemaphoreSystemV16createdSemaphore(
+    QSystemSemaphoreSystemV *self) {
+  return self->createdSemaphore;
+}
+#endif  // QT_CONFIG(sysv_sem)
+
+#if QT_CONFIG(sysv_sem)
+//  writes the data member bool QSystemSemaphoreSystemV::createdSemaphore
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSystemSemaphoreSystemV16createdSemaphore(
+    QSystemSemaphoreSystemV *self,
+    bool value) {
+  self->createdSemaphore = value;
+}
+#endif  // QT_CONFIG(sysv_sem)
+
+#endif  // QT_CONFIG(systemsemaphore)

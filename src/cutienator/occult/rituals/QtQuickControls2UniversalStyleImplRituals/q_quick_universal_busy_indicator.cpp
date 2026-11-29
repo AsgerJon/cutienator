@@ -199,3 +199,52 @@ void ritual_own_ZN28QQuickUniversalBusyIndicator10itemChangeEN10QQuickItem10Item
       change,
       *data);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QQuickUniversalBusyIndicator::m_count
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QQuickUniversalBusyIndicator7m_count(
+    QQuickUniversalBusyIndicator *self) {
+  return self->m_count;
+}
+
+//  writes the data member int QQuickUniversalBusyIndicator::m_count
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickUniversalBusyIndicator7m_count(
+    QQuickUniversalBusyIndicator *self,
+    int value) {
+  self->m_count = value;
+}
+
+//  reads the data member int QQuickUniversalBusyIndicator::m_elapsed
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QQuickUniversalBusyIndicator9m_elapsed(
+    QQuickUniversalBusyIndicator *self) {
+  return self->m_elapsed;
+}
+
+//  writes the data member int QQuickUniversalBusyIndicator::m_elapsed
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickUniversalBusyIndicator9m_elapsed(
+    QQuickUniversalBusyIndicator *self,
+    int value) {
+  self->m_elapsed = value;
+}
+
+//  reads the data member QColor QQuickUniversalBusyIndicator::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_28QQuickUniversalBusyIndicator7m_color(
+    QQuickUniversalBusyIndicator *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QQuickUniversalBusyIndicator::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickUniversalBusyIndicator7m_color(
+    QQuickUniversalBusyIndicator *self,
+    const QColor *value) {
+  self->m_color = *value;
+}

@@ -18,6 +18,11 @@
     "ritual_ZNK15QSvgCompOpStyle4typeEv": ["unsigned char", "address"],
     "ritual_ZNK15QSvgCompOpStyle6compOpEv": ["address", "address"],
     "ritual_take_QSvgCompOpStyle": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK15QSvgCompOpStyle4typeEv": ["unsigned char", "address"]
+    "ritual_own_ZNK15QSvgCompOpStyle4typeEv": ["unsigned char", "address"],
+    "ritual_ZN15QSvgCompOpStyleC1ERKS_": ["address", "address"],
+    "ritual_get_15QSvgCompOpStyle6m_mode": ["int", "address"],
+    "ritual_set_15QSvgCompOpStyle6m_mode": ["nothing", "address", "int"],
+    "ritual_get_15QSvgCompOpStyle9m_oldMode": ["int", "address"],
+    "ritual_set_15QSvgCompOpStyle9m_oldMode": ["nothing", "address", "int"]
   }
 }

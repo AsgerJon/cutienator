@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -62,7 +63,9 @@ class QPieSlice(QObject):
   'labelFontChanged', 'percentageChanged', 'startAngleChanged',
   'angleSpanChanged', 'colorChanged', 'borderColorChanged',
   'borderWidthChanged', 'labelColorChanged', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's QPieSlice that
+  Python can read are attributes, 1 in all: 'd_ptr'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -176,12 +179,28 @@ class QPieSlice(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPieSlice, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[QPieSlicePrivate]:
+    """
+    Reads Qt's data member 'QPieSlicePrivate * QPieSlice::d_ptr'.
+    """
+    #  reads the data member QPieSlicePrivate *const QPieSlice::d_ptr
+    address = self.uglySide.call('ritual_get_9QPieSlice5d_ptr')
+    from . import QPieSlicePrivate
+    return QPieSlicePrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

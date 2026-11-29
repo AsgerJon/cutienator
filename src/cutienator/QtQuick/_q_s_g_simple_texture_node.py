@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteFlags, WAIT
 from ..occult import Rituals
@@ -46,7 +48,9 @@ class QSGSimpleTextureNode(QSGGeometryNode):
   'setSourceRect', 'sourceRect', 'setTexture', 'texture', 'setFiltering',
   'filtering', 'setTextureCoordinatesTransform',
   'textureCoordinatesTransform', 'setOwnsTexture', 'ownsTexture'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSGSimpleTextureNode that Python can read are attributes, 1 in all:
+  'm_rect'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -112,12 +116,33 @@ class QSGSimpleTextureNode(QSGGeometryNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGSimpleTextureNode, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_rect = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rect.GET
+  def _getM_rect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QSGSimpleTextureNode::m_rect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSGSimpleTextureNode. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRectF QSGSimpleTextureNode::m_rect
+    address = self._callAs(
+        'QSGSimpleTextureNode', 'ritual_get_20QSGSimpleTextureNode6m_rect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
 
   def rect(self) -> QRectF:
     """
@@ -237,6 +262,21 @@ class QSGSimpleTextureNode(QSGGeometryNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rect.SET
+  def _setM_rect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QSGSimpleTextureNode::m_rect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_rect', value, QRectF)
+    #  writes the data member QRectF QSGSimpleTextureNode::m_rect
+    self._callAs(
+        'QSGSimpleTextureNode', 'ritual_set_20QSGSimpleTextureNode6m_rect',
+        self._valueOf(value),
+    )
 
   @overload(QRectF)
   def setRect(self, rect: QRectF) -> None:

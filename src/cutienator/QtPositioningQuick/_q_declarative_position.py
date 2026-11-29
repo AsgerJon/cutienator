@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -87,7 +89,9 @@ class QDeclarativePosition(QObject):
   '_qt_property_m_computedMagneticVariationValid_offset',
   '_qt_property_m_computedDirectionAccuracy_offset',
   '_qt_property_m_computedDirectionAccuracyValid_offset'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QDeclarativePosition that Python can read are attributes, 1 in all:
+  'm_info'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -545,12 +549,31 @@ class QDeclarativePosition(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativePosition, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_info = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_info.GET
+  def _getM_info(self) -> QGeoPositionInfo:
+    """
+    Reads Qt's data member 'QGeoPositionInfo QDeclarativePosition::m_info' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QDeclarativePosition. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QGeoPositionInfo QDeclarativePosition::m_info
+    address = self.uglySide.call('ritual_get_20QDeclarativePosition6m_info')
+    from ..QtPositioning import QGeoPositionInfo
+    return QGeoPositionInfo._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -1123,6 +1146,20 @@ class QDeclarativePosition(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_info.SET
+  def _setM_info(self, value: QGeoPositionInfo) -> None:
+    """
+    Writes Qt's data member 'QGeoPositionInfo QDeclarativePosition::m_info'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QGeoPositionInfo
+    if not isinstance(value, QGeoPositionInfo):
+      raise TypeException('m_info', value, QGeoPositionInfo)
+    #  writes the data member QGeoPositionInfo QDeclarativePosition::m_info
+    self.uglySide.call(
+        'ritual_set_20QDeclarativePosition6m_info', self._valueOf(value),
+    )
 
   @overload(QGeoPositionInfo)
   def setPosition(self, info: QGeoPositionInfo) -> None:

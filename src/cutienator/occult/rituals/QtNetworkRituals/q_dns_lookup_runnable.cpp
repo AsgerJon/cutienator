@@ -103,3 +103,89 @@ QString *ritual_ZN18QDnsLookupRunnable11decodeLabelI13QLatin1StringEE7QStringT_(
 
 #endif  // QT_CONFIG(dnslookup)
 #endif  // QT_CONFIG(dnslookup)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(dnslookup)
+#if QT_CONFIG(dnslookup)
+#include <QtCore/qbytearray.h>
+#include <QtNetwork/qhostaddress.h>
+
+//  reads the data member EncodedLabel QDnsLookupRunnable::requestName
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_18QDnsLookupRunnable11requestName(
+    QDnsLookupRunnable *self) {
+  return &self->requestName;
+}
+
+//  writes the data member EncodedLabel QDnsLookupRunnable::requestName
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDnsLookupRunnable11requestName(
+    QDnsLookupRunnable *self,
+    const QByteArray *value) {
+  self->requestName = *value;
+}
+
+//  reads the data member QHostAddress QDnsLookupRunnable::nameserver
+extern "C" Q_DECL_EXPORT
+QHostAddress *ritual_get_18QDnsLookupRunnable10nameserver(
+    QDnsLookupRunnable *self) {
+  return &self->nameserver;
+}
+
+//  writes the data member QHostAddress QDnsLookupRunnable::nameserver
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDnsLookupRunnable10nameserver(
+    QDnsLookupRunnable *self,
+    const QHostAddress *value) {
+  self->nameserver = *value;
+}
+
+//  reads the data member QDnsLookup::Type QDnsLookupRunnable::requestType
+extern "C" Q_DECL_EXPORT
+QDnsLookup::Type ritual_get_18QDnsLookupRunnable11requestType(
+    QDnsLookupRunnable *self) {
+  return self->requestType;
+}
+
+//  writes the data member QDnsLookup::Type QDnsLookupRunnable::requestType
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDnsLookupRunnable11requestType(
+    QDnsLookupRunnable *self,
+    QDnsLookup::Type value) {
+  self->requestType = value;
+}
+
+//  reads the data member quint16 QDnsLookupRunnable::port
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_18QDnsLookupRunnable4port(QDnsLookupRunnable *self) {
+  return self->port;
+}
+
+//  writes the data member quint16 QDnsLookupRunnable::port
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDnsLookupRunnable4port(
+    QDnsLookupRunnable *self,
+    quint16 value) {
+  self->port = value;
+}
+
+//  reads the data member QDnsLookup::Protocol QDnsLookupRunnable::protocol
+extern "C" Q_DECL_EXPORT
+QDnsLookup::Protocol ritual_get_18QDnsLookupRunnable8protocol(
+    QDnsLookupRunnable *self) {
+  return self->protocol;
+}
+
+//  writes the data member QDnsLookup::Protocol QDnsLookupRunnable::protocol
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDnsLookupRunnable8protocol(
+    QDnsLookupRunnable *self,
+    QDnsLookup::Protocol value) {
+  self->protocol = value;
+}
+
+#endif  // QT_CONFIG(dnslookup)
+#endif  // QT_CONFIG(dnslookup)

@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QDnsRecordPrivate
@@ -39,7 +42,9 @@ class QDnsHostAddressRecordPrivate(QDnsRecordPrivate):
   -----------
 
   No function of Qt's QDnsHostAddressRecordPrivate yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QDnsHostAddressRecordPrivate that Python can read are attributes, 1 in all:
+  'value'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,6 +89,12 @@ class QDnsHostAddressRecordPrivate(QDnsRecordPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDnsHostAddressRecordPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  value = Field()
 
   #  Virtual Variables
 
@@ -91,9 +102,41 @@ class QDnsHostAddressRecordPrivate(QDnsRecordPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @value.GET
+  def _getValue(self) -> QHostAddress:
+    """
+    Reads Qt's data member 'QHostAddress QDnsHostAddressRecordPrivate::value'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QDnsHostAddressRecordPrivate. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QHostAddress QDnsHostAddressRecordPrivate::value
+    address = self.uglySide.call(
+        'ritual_get_28QDnsHostAddressRecordPrivate5value',
+    )
+    from . import QHostAddress
+    return QHostAddress._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @value.SET
+  def _setValue(self, value: QHostAddress) -> None:
+    """
+    Writes Qt's data member 'QHostAddress
+    QDnsHostAddressRecordPrivate::value'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QHostAddress
+    if not isinstance(value, QHostAddress):
+      raise TypeException('value', value, QHostAddress)
+    #  writes the data member QHostAddress
+    #      QDnsHostAddressRecordPrivate::value
+    self.uglySide.call(
+        'ritual_set_28QDnsHostAddressRecordPrivate5value',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -102,6 +145,18 @@ class QDnsHostAddressRecordPrivate(QDnsRecordPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QDnsHostAddressRecordPrivate:
+    """
+    Gives a new QDnsHostAddressRecordPrivate made by Qt's copy constructor: a
+    C++ QDnsHostAddressRecordPrivate of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QDnsHostAddressRecordPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QDnsHostAddressRecordPrivate:
+    """As '__copy__': C++ copies a QDnsHostAddressRecordPrivate whole."""
+    return QDnsHostAddressRecordPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -120,6 +175,30 @@ class QDnsHostAddressRecordPrivate(QDnsRecordPrivate):
     #  QDnsHostAddressRecordPrivate::QDnsHostAddressRecordPrivate()
     self._noteCreation(QDnsHostAddressRecordPrivate, lambda: Rituals.call(
         'ritual_ZN28QDnsHostAddressRecordPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDnsHostAddressRecordPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QDnsHostAddressRecordPrivate::QDnsHostAddressRecordPrivate(const
+    QDnsHostAddressRecordPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdnshostaddressrecordprivate.html
+
+    Parameters
+    ----------
+
+    other : QDnsHostAddressRecordPrivate
+      Passed on as a value: Qt reads the C++ QDnsHostAddressRecordPrivate,
+      which stays Python's own.
+    """
+    #  QDnsHostAddressRecordPrivate::QDnsHostAddressRecordPrivate(const
+    #      QDnsHostAddressRecordPrivate &other)
+    self._noteCreation(QDnsHostAddressRecordPrivate, lambda: Rituals.call(
+        'ritual_ZN28QDnsHostAddressRecordPrivateC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

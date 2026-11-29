@@ -356,3 +356,13 @@ bool ritual_take_QSGGuiThreadShaderEffectManager(
     void *call) {
   return static_cast<CuteQSGGuiThreadShaderEffectManager *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGGuiThreadShaderEffectManager::QSGGuiThreadShaderEffectManager()
+extern "C" Q_DECL_EXPORT
+QSGGuiThreadShaderEffectManager *ritual_ZN31QSGGuiThreadShaderEffectManagerC1Ev() {
+  return new CuteQSGGuiThreadShaderEffectManager();
+}

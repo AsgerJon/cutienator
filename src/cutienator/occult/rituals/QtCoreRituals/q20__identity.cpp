@@ -55,3 +55,23 @@ QVariant * ritual_ZNK3q208identityclIR8QVariantEEOT_S5_(
 }
 
 #endif  // !(defined(__cpp_lib_ranges))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !(defined(__cpp_lib_ranges))
+
+//  q20::identity::identity()
+extern "C" Q_DECL_EXPORT
+q20::identity *ritual_ZN3q208identityC1Ev() {
+  return new q20::identity();
+}
+
+//  q20::identity::identity(const q20::identity &other)
+extern "C" Q_DECL_EXPORT
+q20::identity *ritual_ZN3q208identityC1ERKS0_(const q20::identity *other) {
+  return new q20::identity(*other);
+}
+
+#endif  // !(defined(__cpp_lib_ranges))

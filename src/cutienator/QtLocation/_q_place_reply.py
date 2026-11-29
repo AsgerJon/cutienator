@@ -10,7 +10,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -47,7 +49,8 @@ class QPlaceReply(QObject):
   call so far, 13 names in all: 'metaObject', 'tr', 'isFinished', 'type',
   'errorString', 'error', 'abort', 'finished', 'contentUpdated', 'aborted',
   'errorOccurred', 'setFinished', 'setError'. It can be made from Python, in
-  2 ways; see '__init__'.
+  2 ways; see '__init__'. The data members of Qt's QPlaceReply that Python
+  can read are attributes, 1 in all: 'd_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -194,12 +197,28 @@ class QPlaceReply(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlaceReply, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[QPlaceReplyPrivate]:
+    """
+    Reads Qt's data member 'QPlaceReplyPrivate * QPlaceReply::d_ptr'.
+    """
+    #  reads the data member QPlaceReplyPrivate * QPlaceReply::d_ptr
+    address = self.uglySide.call('ritual_get_11QPlaceReply5d_ptr')
+    from . import QPlaceReplyPrivate
+    return QPlaceReplyPrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -283,6 +302,20 @@ class QPlaceReply(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.SET
+  def _setD_ptr(self, value: QPlaceReplyPrivate) -> None:
+    """
+    Writes Qt's data member 'QPlaceReplyPrivate * QPlaceReply::d_ptr'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPlaceReplyPrivate
+    if not isinstance(value, (QPlaceReplyPrivate, NoneType)):
+      raise TypeException('d_ptr', value, QPlaceReplyPrivate, NoneType)
+    #  writes the data member QPlaceReplyPrivate * QPlaceReply::d_ptr
+    self.uglySide.call(
+        'ritual_set_11QPlaceReply5d_ptr', self._addressOf(value),
+    )
 
   @overload(bool)
   def setFinished(self, finished: bool) -> None:

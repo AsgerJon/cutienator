@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,7 +48,10 @@ class QQuickShapeTextureFillRhiShader(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQuickShapeTextureFillRhiShader that has a ritual
   and that Python can call so far, 1 name in all: 'updateUniformData'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickShapeTextureFillRhiShader that Python can read are attributes, 3 in
+  all: 'm_fillTransform', 'm_boundsOffset', 'm_boundsSize'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,6 +98,14 @@ class QQuickShapeTextureFillRhiShader(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickShapeTextureFillRhiShader, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_fillTransform = Field()
+  m_boundsOffset = Field()
+  m_boundsSize = Field()
 
   #  Virtual Variables
 
@@ -100,9 +113,111 @@ class QQuickShapeTextureFillRhiShader(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_fillTransform.GET
+  def _getM_fillTransform(self) -> QSGTransform:
+    """
+    Reads Qt's data member 'QSGTransform
+    QQuickShapeTextureFillRhiShader::m_fillTransform' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickShapeTextureFillRhiShader. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSGTransform
+    #      QQuickShapeTextureFillRhiShader::m_fillTransform
+    address = self.uglySide.call(
+        'ritual_get_31QQuickShapeTextureFillRhiShader15m_fillTransform',
+    )
+    from ..QtQuick import QSGTransform
+    return QSGTransform._cuteInside(address, self)
+
+  @m_boundsOffset.GET
+  def _getM_boundsOffset(self) -> QVector2D:
+    """
+    Reads Qt's data member 'QVector2D
+    QQuickShapeTextureFillRhiShader::m_boundsOffset' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickShapeTextureFillRhiShader. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector2D
+    #      QQuickShapeTextureFillRhiShader::m_boundsOffset
+    address = self.uglySide.call(
+        'ritual_get_31QQuickShapeTextureFillRhiShader14m_boundsOffset',
+    )
+    from ..QtGui import QVector2D
+    return QVector2D._cuteInside(address, self)
+
+  @m_boundsSize.GET
+  def _getM_boundsSize(self) -> QVector2D:
+    """
+    Reads Qt's data member 'QVector2D
+    QQuickShapeTextureFillRhiShader::m_boundsSize' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickShapeTextureFillRhiShader. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector2D
+    #      QQuickShapeTextureFillRhiShader::m_boundsSize
+    address = self.uglySide.call(
+        'ritual_get_31QQuickShapeTextureFillRhiShader12m_boundsSize',
+    )
+    from ..QtGui import QVector2D
+    return QVector2D._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fillTransform.SET
+  def _setM_fillTransform(self, value: QSGTransform) -> None:
+    """
+    Writes Qt's data member 'QSGTransform
+    QQuickShapeTextureFillRhiShader::m_fillTransform'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QSGTransform
+    if not isinstance(value, QSGTransform):
+      raise TypeException('m_fillTransform', value, QSGTransform)
+    #  writes the data member QSGTransform
+    #      QQuickShapeTextureFillRhiShader::m_fillTransform
+    self.uglySide.call(
+        'ritual_set_31QQuickShapeTextureFillRhiShader15m_fillTransform',
+        self._valueOf(value),
+    )
+
+  @m_boundsOffset.SET
+  def _setM_boundsOffset(self, value: QVector2D) -> None:
+    """
+    Writes Qt's data member 'QVector2D
+    QQuickShapeTextureFillRhiShader::m_boundsOffset'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector2D
+    if not isinstance(value, QVector2D):
+      raise TypeException('m_boundsOffset', value, QVector2D)
+    #  writes the data member QVector2D
+    #      QQuickShapeTextureFillRhiShader::m_boundsOffset
+    self.uglySide.call(
+        'ritual_set_31QQuickShapeTextureFillRhiShader14m_boundsOffset',
+        self._valueOf(value),
+    )
+
+  @m_boundsSize.SET
+  def _setM_boundsSize(self, value: QVector2D) -> None:
+    """
+    Writes Qt's data member 'QVector2D
+    QQuickShapeTextureFillRhiShader::m_boundsSize'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector2D
+    if not isinstance(value, QVector2D):
+      raise TypeException('m_boundsSize', value, QVector2D)
+    #  writes the data member QVector2D
+    #      QQuickShapeTextureFillRhiShader::m_boundsSize
+    self.uglySide.call(
+        'ritual_set_31QQuickShapeTextureFillRhiShader12m_boundsSize',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

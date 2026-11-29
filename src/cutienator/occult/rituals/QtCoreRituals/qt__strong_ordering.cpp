@@ -217,3 +217,31 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN2Qt15strong_orderingD1Ev(Qt::strong_ordering *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt::strong_ordering::strong_ordering(const Qt::strong_ordering &other)
+extern "C" Q_DECL_EXPORT
+Qt::strong_ordering *ritual_ZN2Qt15strong_orderingC1ERKS0_(
+    const Qt::strong_ordering *other) {
+  return new Qt::strong_ordering(*other);
+}
+
+//  reads the data member QtPrivate::CompareUnderlyingType
+//      Qt::strong_ordering::m_order
+extern "C" Q_DECL_EXPORT
+QtPrivate::CompareUnderlyingType ritual_get_2Qt15strong_ordering7m_order(
+    Qt::strong_ordering *self) {
+  return self->m_order;
+}
+
+//  writes the data member QtPrivate::CompareUnderlyingType
+//      Qt::strong_ordering::m_order
+extern "C" Q_DECL_EXPORT
+void ritual_set_2Qt15strong_ordering7m_order(
+    Qt::strong_ordering *self,
+    QtPrivate::CompareUnderlyingType value) {
+  self->m_order = value;
+}

@@ -14,6 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import QObjectPrivate
@@ -21,6 +25,10 @@ from . import QQC2
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QStylePrivate(QObjectPrivate):
@@ -36,8 +44,9 @@ class QStylePrivate(QObjectPrivate):
 
   Every function of Qt's QQC2::QStylePrivate that has a ritual and that
   Python can call so far, 2 names in all: 'q_func', 'useFullScreenForPopup'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QQC2::QStylePrivate that Python can read are attributes, 2 in all:
+  'layoutSpacingIndex', 'proxyStyle'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,6 +97,13 @@ class QStylePrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQC2::QStylePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  layoutSpacingIndex = Field()
+  proxyStyle = Field()
 
   #  Virtual Variables
 
@@ -95,9 +111,57 @@ class QStylePrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @layoutSpacingIndex.GET
+  def _getLayoutSpacingIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQC2::QStylePrivate::layoutSpacingIndex'.
+    """
+    #  reads the data member int QQC2::QStylePrivate::layoutSpacingIndex
+    return self.uglySide.call(
+        'ritual_get_4QQC213QStylePrivate18layoutSpacingIndex',
+    )
+
+  @proxyStyle.GET
+  def _getProxyStyle(self) -> Optional[QQC2.QStyle]:
+    """
+    Reads Qt's data member 'QQC2::QStyle * QQC2::QStylePrivate::proxyStyle'.
+    """
+    #  reads the data member QStyle * QQC2::QStylePrivate::proxyStyle
+    address = self.uglySide.call(
+        'ritual_get_4QQC213QStylePrivate10proxyStyle',
+    )
+    return QQC2.QStyle._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @layoutSpacingIndex.SET
+  def _setLayoutSpacingIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQC2::QStylePrivate::layoutSpacingIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('layoutSpacingIndex', value, int)
+    #  writes the data member int QQC2::QStylePrivate::layoutSpacingIndex
+    self.uglySide.call(
+        'ritual_set_4QQC213QStylePrivate18layoutSpacingIndex', value,
+    )
+
+  @proxyStyle.SET
+  def _setProxyStyle(self, value: QQC2.QStyle) -> None:
+    """
+    Writes Qt's data member 'QQC2::QStyle * QQC2::QStylePrivate::proxyStyle'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQC2.QStyle, NoneType)):
+      raise TypeException('proxyStyle', value, QQC2.QStyle, NoneType)
+    #  writes the data member QStyle * QQC2::QStylePrivate::proxyStyle
+    self.uglySide.call(
+        'ritual_set_4QQC213QStylePrivate10proxyStyle',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -110,6 +174,20 @@ class QStylePrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQC2::QStylePrivate::QStylePrivate()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqc2-qstyleprivate.html#QStylePrivate
+    """
+    #  QQC2::QStylePrivate::QStylePrivate()
+    self._noteCreation(QStylePrivate, lambda: Rituals.call(
+        'ritual_ZN4QQC213QStylePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

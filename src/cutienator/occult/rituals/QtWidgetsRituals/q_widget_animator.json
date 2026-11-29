@@ -18,6 +18,12 @@
     "ritual_ZN15QWidgetAnimatorC1EP17QMainWindowLayout": [
       "address", "address"
     ],
-    "ritual_ZNK15QWidgetAnimator9animatingEv": ["bool", "address"]
+    "ritual_ZNK15QWidgetAnimator9animatingEv": ["bool", "address"],
+    "ritual_get_15QWidgetAnimator18m_mainWindowLayout": [
+      "address", "address"
+    ],
+    "ritual_set_15QWidgetAnimator18m_mainWindowLayout": [
+      "nothing", "address", "address"
+    ]
   }
 }

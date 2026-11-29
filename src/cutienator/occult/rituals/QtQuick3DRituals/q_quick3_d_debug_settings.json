@@ -107,6 +107,64 @@
       "nothing", "address"
     ],
     "ritual_ZN21QQuick3DDebugSettings7changedEv": ["nothing", "address"],
-    "ritual_ZN21QQuick3DDebugSettings6updateEv": ["nothing", "address"]
+    "ritual_ZN21QQuick3DDebugSettings6updateEv": ["nothing", "address"],
+    "ritual_get_21QQuick3DDebugSettings18m_materialOverride": [
+      "int", "address"
+    ],
+    "ritual_set_21QQuick3DDebugSettings18m_materialOverride": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QQuick3DDebugSettings18m_wireframeEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuick3DDebugSettings18m_wireframeEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuick3DDebugSettings33m_drawDirectionalLightShadowBoxes": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuick3DDebugSettings33m_drawDirectionalLightShadowBoxes": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuick3DDebugSettings27m_drawPointLightShadowBoxes": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuick3DDebugSettings27m_drawPointLightShadowBoxes": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuick3DDebugSettings25m_drawShadowCastingBounds": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuick3DDebugSettings25m_drawShadowCastingBounds": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuick3DDebugSettings27m_drawShadowReceivingBounds": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuick3DDebugSettings27m_drawShadowReceivingBounds": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuick3DDebugSettings14m_drawCascades": ["bool", "address"],
+    "ritual_set_21QQuick3DDebugSettings14m_drawCascades": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuick3DDebugSettings30m_drawSceneCascadeIntersection": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuick3DDebugSettings30m_drawSceneCascadeIntersection": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuick3DDebugSettings27m_disableShadowCameraUpdate": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuick3DDebugSettings27m_disableShadowCameraUpdate": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuick3DDebugSettings19m_drawCulledObjects": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuick3DDebugSettings19m_drawCulledObjects": [
+      "nothing", "address", "bool"
+    ]
   }
 }

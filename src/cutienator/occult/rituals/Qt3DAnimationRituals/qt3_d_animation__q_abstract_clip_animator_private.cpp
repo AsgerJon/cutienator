@@ -153,3 +153,92 @@ bool ritual_own_ZNK13Qt3DAnimation28QAbstractClipAnimatorPrivate7canPlayEv(
     const Qt3DAnimation::QAbstractClipAnimatorPrivate *self) {
   return self->Qt3DAnimation::QAbstractClipAnimatorPrivate::canPlay();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt3DAnimation::QChannelMapper *
+//      Qt3DAnimation::QAbstractClipAnimatorPrivate::m_mapper
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QChannelMapper *ritual_get_13Qt3DAnimation28QAbstractClipAnimatorPrivate8m_mapper(
+    Qt3DAnimation::QAbstractClipAnimatorPrivate *self) {
+  return self->m_mapper;
+}
+
+//  writes the data member Qt3DAnimation::QChannelMapper *
+//      Qt3DAnimation::QAbstractClipAnimatorPrivate::m_mapper
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation28QAbstractClipAnimatorPrivate8m_mapper(
+    Qt3DAnimation::QAbstractClipAnimatorPrivate *self,
+    Qt3DAnimation::QChannelMapper *value) {
+  self->m_mapper = value;
+}
+
+//  reads the data member Qt3DAnimation::QClock *
+//      Qt3DAnimation::QAbstractClipAnimatorPrivate::m_clock
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QClock *ritual_get_13Qt3DAnimation28QAbstractClipAnimatorPrivate7m_clock(
+    Qt3DAnimation::QAbstractClipAnimatorPrivate *self) {
+  return self->m_clock;
+}
+
+//  writes the data member Qt3DAnimation::QClock *
+//      Qt3DAnimation::QAbstractClipAnimatorPrivate::m_clock
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation28QAbstractClipAnimatorPrivate7m_clock(
+    Qt3DAnimation::QAbstractClipAnimatorPrivate *self,
+    Qt3DAnimation::QClock *value) {
+  self->m_clock = value;
+}
+
+//  reads the data member bool
+//      Qt3DAnimation::QAbstractClipAnimatorPrivate::m_running
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13Qt3DAnimation28QAbstractClipAnimatorPrivate9m_running(
+    Qt3DAnimation::QAbstractClipAnimatorPrivate *self) {
+  return self->m_running;
+}
+
+//  writes the data member bool
+//      Qt3DAnimation::QAbstractClipAnimatorPrivate::m_running
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation28QAbstractClipAnimatorPrivate9m_running(
+    Qt3DAnimation::QAbstractClipAnimatorPrivate *self,
+    bool value) {
+  self->m_running = value;
+}
+
+//  reads the data member int
+//      Qt3DAnimation::QAbstractClipAnimatorPrivate::m_loops
+extern "C" Q_DECL_EXPORT
+int ritual_get_13Qt3DAnimation28QAbstractClipAnimatorPrivate7m_loops(
+    Qt3DAnimation::QAbstractClipAnimatorPrivate *self) {
+  return self->m_loops;
+}
+
+//  writes the data member int
+//      Qt3DAnimation::QAbstractClipAnimatorPrivate::m_loops
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation28QAbstractClipAnimatorPrivate7m_loops(
+    Qt3DAnimation::QAbstractClipAnimatorPrivate *self,
+    int value) {
+  self->m_loops = value;
+}
+
+//  reads the data member float
+//      Qt3DAnimation::QAbstractClipAnimatorPrivate::m_normalizedTime
+extern "C" Q_DECL_EXPORT
+float ritual_get_13Qt3DAnimation28QAbstractClipAnimatorPrivate16m_normalizedTime(
+    Qt3DAnimation::QAbstractClipAnimatorPrivate *self) {
+  return self->m_normalizedTime;
+}
+
+//  writes the data member float
+//      Qt3DAnimation::QAbstractClipAnimatorPrivate::m_normalizedTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation28QAbstractClipAnimatorPrivate16m_normalizedTime(
+    Qt3DAnimation::QAbstractClipAnimatorPrivate *self,
+    float value) {
+  self->m_normalizedTime = value;
+}

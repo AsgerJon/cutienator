@@ -124,3 +124,28 @@ bool ritual_take_QModbusTcpServerPrivate(
     void *call) {
   return static_cast<CuteQModbusTcpServerPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QModbusTcpServerPrivate::QModbusTcpServerPrivate()
+extern "C" Q_DECL_EXPORT
+QModbusTcpServerPrivate *ritual_ZN23QModbusTcpServerPrivateC1Ev() {
+  return new CuteQModbusTcpServerPrivate();
+}
+
+//  reads the data member QTcpServer * QModbusTcpServerPrivate::m_tcpServer
+extern "C" Q_DECL_EXPORT
+QTcpServer *ritual_get_23QModbusTcpServerPrivate11m_tcpServer(
+    QModbusTcpServerPrivate *self) {
+  return self->m_tcpServer;
+}
+
+//  writes the data member QTcpServer * QModbusTcpServerPrivate::m_tcpServer
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QModbusTcpServerPrivate11m_tcpServer(
+    QModbusTcpServerPrivate *self,
+    QTcpServer *value) {
+  self->m_tcpServer = value;
+}

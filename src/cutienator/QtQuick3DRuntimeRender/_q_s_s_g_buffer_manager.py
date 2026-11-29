@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -81,7 +84,12 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
   'setCurrentlyLightmapBaking', 'clear', 'meshBufferUpdateBatch',
   'loadPrimitive', 'loadRenderMesh', 'createRenderMesh',
   'createEnvironmentMap', 'releaseMesh', 'releaseImage', 'validateLightmap'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QSSGBufferManager that Python can read are attributes, 10 in all:
+  'm_contextInterface', 'meshBufferUpdates', 'frameCleanupIndex',
+  'frameResetIndex', 'currentLayer', 'stats', 'lightmapSource',
+  'lightmapFileValid', 'lightmapSourceDirty', 'currentlyLightmapBaking'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -193,9 +201,10 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QSSGBufferManager::CustomImageCacheKey yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QSSGBufferManager::CustomImageCacheKey yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSSGBufferManager::CustomImageCacheKey that Python can read are
+    attributes, 2 in all: 'data', 'pixelSize'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -204,6 +213,9 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
       the destructor: Python removes its C++
       QSSGBufferManager::CustomImageCacheKey by it, and has no other use for
       it.
+    - Qt's 'reads the data member MipMode
+      QSSGBufferManager::CustomImageCacheKey::mipMode': gives the enum
+      'QSSGBufferManager::MipMode', whose class cannot be named here.
 
     What to expect
     --------------
@@ -244,6 +256,14 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGBufferManager::CustomImageCacheKey, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    data = Field()
+    pixelSize = Field()
 
     #  Virtual Variables
 
@@ -251,9 +271,74 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @data.GET
+    def _getData(self) -> Optional[QSSGRenderTextureData]:
+      """
+      Reads Qt's data member 'QSSGRenderTextureData *
+      QSSGBufferManager::CustomImageCacheKey::data'.
+      """
+      #  reads the data member QSSGRenderTextureData *
+      #      QSSGBufferManager::CustomImageCacheKey::data
+      address = self.uglySide.call(
+          'ritual_get_17QSSGBufferManager19CustomImageCacheKey4data',
+      )
+      from . import QSSGRenderTextureData
+      return QSSGRenderTextureData._cuteAt(address)
+
+    @pixelSize.GET
+    def _getPixelSize(self) -> QSize:
+      """
+      Reads Qt's data member 'QSize
+      QSSGBufferManager::CustomImageCacheKey::pixelSize' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QSSGBufferManager::CustomImageCacheKey. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QSize
+      #      QSSGBufferManager::CustomImageCacheKey::pixelSize
+      address = self.uglySide.call(
+          'ritual_get_17QSSGBufferManager19CustomImageCacheKey9pixelSize',
+      )
+      from ..QtCore import QSize
+      return QSize._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @data.SET
+    def _setData(self, value: QSSGRenderTextureData) -> None:
+      """
+      Writes Qt's data member 'QSSGRenderTextureData *
+      QSSGBufferManager::CustomImageCacheKey::data'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QSSGRenderTextureData
+      if not isinstance(value, (QSSGRenderTextureData, NoneType)):
+        raise TypeException('data', value, QSSGRenderTextureData, NoneType)
+      #  writes the data member QSSGRenderTextureData *
+      #      QSSGBufferManager::CustomImageCacheKey::data
+      self.uglySide.call(
+          'ritual_set_17QSSGBufferManager19CustomImageCacheKey4data',
+          self._addressOf(value),
+      )
+
+    @pixelSize.SET
+    def _setPixelSize(self, value: QSize) -> None:
+      """
+      Writes Qt's data member 'QSize
+      QSSGBufferManager::CustomImageCacheKey::pixelSize'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QSize
+      if not isinstance(value, QSize):
+        raise TypeException('pixelSize', value, QSize)
+      #  writes the data member QSize
+      #      QSSGBufferManager::CustomImageCacheKey::pixelSize
+      self.uglySide.call(
+          'ritual_set_17QSSGBufferManager19CustomImageCacheKey9pixelSize',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -263,9 +348,63 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> CustomImageCacheKey:
+      """
+      Gives a new QSSGBufferManager::CustomImageCacheKey made by Qt's copy
+      constructor: a C++ QSSGBufferManager::CustomImageCacheKey of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QSSGBufferManager.CustomImageCacheKey(self)
+
+    def __deepcopy__(self, memo: dict) -> CustomImageCacheKey:
+      """As '__copy__': C++ copies a QSSGBufferManager::CustomImageCacheKey whole."""
+      return QSSGBufferManager.CustomImageCacheKey(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGBufferManager::CustomImageCacheKey::CustomImageCacheKey()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgbuffermanager-customimagecachekey.html
+      """
+      #  QSSGBufferManager::CustomImageCacheKey::CustomImageCacheKey()
+      self._noteCreation(
+          QSSGBufferManager.CustomImageCacheKey, lambda: Rituals.call(
+              'ritual_ZN17QSSGBufferManager19CustomImageCacheKeyC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QSSGBufferManager.CustomImageCacheKey) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGBufferManager::CustomImageCacheKey::CustomImageCacheKey(const
+      QSSGBufferManager::CustomImageCacheKey &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgbuffermanager-customimagecachekey.html
+
+      Parameters
+      ----------
+
+      other : QSSGBufferManager.CustomImageCacheKey
+        Passed on as a value: Qt reads the C++
+        QSSGBufferManager::CustomImageCacheKey, which stays Python's own.
+      """
+      #  QSSGBufferManager::CustomImageCacheKey::CustomImageCacheKey(const
+      #      QSSGBufferManager::CustomImageCacheKey &other)
+      self._noteCreation(
+          QSSGBufferManager.CustomImageCacheKey, lambda: Rituals.call(
+              'ritual_ZN17QSSGBufferManager19CustomImageCacheKeyC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -300,9 +439,10 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QSSGBufferManager::ImageCacheKey yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QSSGBufferManager::ImageCacheKey yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSSGBufferManager::ImageCacheKey that Python can read are attributes, 4
+    in all: 'path', 'mipMode', 'type', 'key'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -348,6 +488,16 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGBufferManager::ImageCacheKey, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    path = Field()
+    mipMode = Field()
+    type = Field()
+    key = Field()
 
     #  Virtual Variables
 
@@ -355,9 +505,114 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @path.GET
+    def _getPath(self) -> QSSGRenderPath:
+      """
+      Reads Qt's data member 'QSSGRenderPath
+      QSSGBufferManager::ImageCacheKey::path' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QSSGBufferManager::ImageCacheKey. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QSSGRenderPath
+      #      QSSGBufferManager::ImageCacheKey::path
+      address = self.uglySide.call(
+          'ritual_get_17QSSGBufferManager13ImageCacheKey4path',
+      )
+      from . import QSSGRenderPath
+      return QSSGRenderPath._cuteInside(address, self)
+
+    @mipMode.GET
+    def _getMipMode(self) -> int:
+      """
+      Reads Qt's data member 'int QSSGBufferManager::ImageCacheKey::mipMode'.
+      """
+      #  reads the data member int QSSGBufferManager::ImageCacheKey::mipMode
+      return self.uglySide.call(
+          'ritual_get_17QSSGBufferManager13ImageCacheKey7mipMode',
+      )
+
+    @type.GET
+    def _getType(self) -> int:
+      """
+      Reads Qt's data member 'int QSSGBufferManager::ImageCacheKey::type'.
+      """
+      #  reads the data member int QSSGBufferManager::ImageCacheKey::type
+      return self.uglySide.call(
+          'ritual_get_17QSSGBufferManager13ImageCacheKey4type',
+      )
+
+    @key.GET
+    def _getKey(self) -> str:
+      """
+      Reads Qt's data member 'QString QSSGBufferManager::ImageCacheKey::key'.
+      """
+      #  reads the data member QString QSSGBufferManager::ImageCacheKey::key
+      return self.uglySide.call(
+          'ritual_get_17QSSGBufferManager13ImageCacheKey3key',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @path.SET
+    def _setPath(self, value: QSSGRenderPath) -> None:
+      """
+      Writes Qt's data member 'QSSGRenderPath
+      QSSGBufferManager::ImageCacheKey::path'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QSSGRenderPath
+      if not isinstance(value, QSSGRenderPath):
+        raise TypeException('path', value, QSSGRenderPath)
+      #  writes the data member QSSGRenderPath
+      #      QSSGBufferManager::ImageCacheKey::path
+      self.uglySide.call(
+          'ritual_set_17QSSGBufferManager13ImageCacheKey4path',
+          self._valueOf(value),
+      )
+
+    @mipMode.SET
+    def _setMipMode(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QSSGBufferManager::ImageCacheKey::mipMode'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('mipMode', value, int)
+      #  writes the data member int QSSGBufferManager::ImageCacheKey::mipMode
+      self.uglySide.call(
+          'ritual_set_17QSSGBufferManager13ImageCacheKey7mipMode', value,
+      )
+
+    @type.SET
+    def _setType(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QSSGBufferManager::ImageCacheKey::type'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('type', value, int)
+      #  writes the data member int QSSGBufferManager::ImageCacheKey::type
+      self.uglySide.call(
+          'ritual_set_17QSSGBufferManager13ImageCacheKey4type', value,
+      )
+
+    @key.SET
+    def _setKey(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QSSGBufferManager::ImageCacheKey::key'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('key', value, str)
+      #  writes the data member QString QSSGBufferManager::ImageCacheKey::key
+      self.uglySide.call(
+          'ritual_set_17QSSGBufferManager13ImageCacheKey3key', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -367,9 +622,63 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ImageCacheKey:
+      """
+      Gives a new QSSGBufferManager::ImageCacheKey made by Qt's copy
+      constructor: a C++ QSSGBufferManager::ImageCacheKey of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QSSGBufferManager.ImageCacheKey(self)
+
+    def __deepcopy__(self, memo: dict) -> ImageCacheKey:
+      """As '__copy__': C++ copies a QSSGBufferManager::ImageCacheKey whole."""
+      return QSSGBufferManager.ImageCacheKey(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGBufferManager::ImageCacheKey::ImageCacheKey()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgbuffermanager-imagecachekey.html
+      """
+      #  QSSGBufferManager::ImageCacheKey::ImageCacheKey()
+      self._noteCreation(
+          QSSGBufferManager.ImageCacheKey, lambda: Rituals.call(
+              'ritual_ZN17QSSGBufferManager13ImageCacheKeyC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QSSGBufferManager.ImageCacheKey) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGBufferManager::ImageCacheKey::ImageCacheKey(const
+      QSSGBufferManager::ImageCacheKey &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgbuffermanager-imagecachekey.html
+
+      Parameters
+      ----------
+
+      other : QSSGBufferManager.ImageCacheKey
+        Passed on as a value: Qt reads the C++
+        QSSGBufferManager::ImageCacheKey, which stays Python's own.
+      """
+      #  QSSGBufferManager::ImageCacheKey::ImageCacheKey(const
+      #      QSSGBufferManager::ImageCacheKey &other)
+      self._noteCreation(
+          QSSGBufferManager.ImageCacheKey, lambda: Rituals.call(
+              'ritual_ZN17QSSGBufferManager13ImageCacheKeyC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -404,9 +713,10 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QSSGBufferManager::ImageData yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QSSGBufferManager::ImageData yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSSGBufferManager::ImageData that Python can read are attributes, 2 in
+    all: 'renderImageTexture', 'version'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -451,6 +761,14 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGBufferManager::ImageData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    renderImageTexture = Field()
+    version = Field()
 
     #  Virtual Variables
 
@@ -458,9 +776,70 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @renderImageTexture.GET
+    def _getRenderImageTexture(self) -> QSSGRenderImageTexture:
+      """
+      Reads Qt's data member 'QSSGRenderImageTexture
+      QSSGBufferManager::ImageData::renderImageTexture' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QSSGBufferManager::ImageData. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QSSGRenderImageTexture
+      #      QSSGBufferManager::ImageData::renderImageTexture
+      address = self.uglySide.call(
+          'ritual_get_17QSSGBufferManager9ImageData18renderImageTexture',
+      )
+      from . import QSSGRenderImageTexture
+      return QSSGRenderImageTexture._cuteInside(address, self)
+
+    @version.GET
+    def _getVersion(self) -> int:
+      """
+      Reads Qt's data member 'uint32_t
+      QSSGBufferManager::ImageData::version'.
+      """
+      #  reads the data member uint32_t QSSGBufferManager::ImageData::version
+      return self.uglySide.call(
+          'ritual_get_17QSSGBufferManager9ImageData7version',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @renderImageTexture.SET
+    def _setRenderImageTexture(self, value: QSSGRenderImageTexture) -> None:
+      """
+      Writes Qt's data member 'QSSGRenderImageTexture
+      QSSGBufferManager::ImageData::renderImageTexture'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from . import QSSGRenderImageTexture
+      if not isinstance(value, QSSGRenderImageTexture):
+        raise TypeException(
+            'renderImageTexture', value, QSSGRenderImageTexture)
+      #  writes the data member QSSGRenderImageTexture
+      #      QSSGBufferManager::ImageData::renderImageTexture
+      self.uglySide.call(
+          'ritual_set_17QSSGBufferManager9ImageData18renderImageTexture',
+          self._valueOf(value),
+      )
+
+    @version.SET
+    def _setVersion(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint32_t
+      QSSGBufferManager::ImageData::version'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('version', value, int)
+      #  writes the data member uint32_t
+      #      QSSGBufferManager::ImageData::version
+      self.uglySide.call(
+          'ritual_set_17QSSGBufferManager9ImageData7version', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -470,9 +849,61 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ImageData:
+      """
+      Gives a new QSSGBufferManager::ImageData made by Qt's copy constructor:
+      a C++ QSSGBufferManager::ImageData of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QSSGBufferManager.ImageData(self)
+
+    def __deepcopy__(self, memo: dict) -> ImageData:
+      """As '__copy__': C++ copies a QSSGBufferManager::ImageData whole."""
+      return QSSGBufferManager.ImageData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGBufferManager::ImageData::ImageData()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgbuffermanager-imagedata.html#ImageData
+      """
+      #  QSSGBufferManager::ImageData::ImageData()
+      self._noteCreation(QSSGBufferManager.ImageData, lambda: Rituals.call(
+          'ritual_ZN17QSSGBufferManager9ImageDataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QSSGBufferManager.ImageData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGBufferManager::ImageData::ImageData(const
+      QSSGBufferManager::ImageData &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgbuffermanager-imagedata.html#ImageData
+
+      Parameters
+      ----------
+
+      other : QSSGBufferManager.ImageData
+        Passed on as a value: Qt reads the C++ QSSGBufferManager::ImageData,
+        which stays Python's own.
+      """
+      #  QSSGBufferManager::ImageData::ImageData(const
+      #      QSSGBufferManager::ImageData &other)
+      self._noteCreation(QSSGBufferManager.ImageData, lambda: Rituals.call(
+          'ritual_ZN17QSSGBufferManager9ImageDataC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -507,9 +938,10 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QSSGBufferManager::MemoryStats yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QSSGBufferManager::MemoryStats yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSSGBufferManager::MemoryStats that Python can read are attributes, 2 in
+    all: 'meshDataSize', 'imageDataSize'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -555,6 +987,14 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGBufferManager::MemoryStats, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    meshDataSize = Field()
+    imageDataSize = Field()
 
     #  Virtual Variables
 
@@ -562,9 +1002,64 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @meshDataSize.GET
+    def _getMeshDataSize(self) -> int:
+      """
+      Reads Qt's data member 'quint64
+      QSSGBufferManager::MemoryStats::meshDataSize'.
+      """
+      #  reads the data member quint64
+      #      QSSGBufferManager::MemoryStats::meshDataSize
+      return self.uglySide.call(
+          'ritual_get_17QSSGBufferManager11MemoryStats12meshDataSize',
+      )
+
+    @imageDataSize.GET
+    def _getImageDataSize(self) -> int:
+      """
+      Reads Qt's data member 'quint64
+      QSSGBufferManager::MemoryStats::imageDataSize'.
+      """
+      #  reads the data member quint64
+      #      QSSGBufferManager::MemoryStats::imageDataSize
+      return self.uglySide.call(
+          'ritual_get_17QSSGBufferManager11MemoryStats13imageDataSize',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @meshDataSize.SET
+    def _setMeshDataSize(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64
+      QSSGBufferManager::MemoryStats::meshDataSize'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('meshDataSize', value, int)
+      #  writes the data member quint64
+      #      QSSGBufferManager::MemoryStats::meshDataSize
+      self.uglySide.call(
+          'ritual_set_17QSSGBufferManager11MemoryStats12meshDataSize', value,
+      )
+
+    @imageDataSize.SET
+    def _setImageDataSize(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64
+      QSSGBufferManager::MemoryStats::imageDataSize'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('imageDataSize', value, int)
+      #  writes the data member quint64
+      #      QSSGBufferManager::MemoryStats::imageDataSize
+      self.uglySide.call(
+          'ritual_set_17QSSGBufferManager11MemoryStats13imageDataSize',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -574,9 +1069,61 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> MemoryStats:
+      """
+      Gives a new QSSGBufferManager::MemoryStats made by Qt's copy
+      constructor: a C++ QSSGBufferManager::MemoryStats of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QSSGBufferManager.MemoryStats(self)
+
+    def __deepcopy__(self, memo: dict) -> MemoryStats:
+      """As '__copy__': C++ copies a QSSGBufferManager::MemoryStats whole."""
+      return QSSGBufferManager.MemoryStats(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGBufferManager::MemoryStats::MemoryStats()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgbuffermanager-memorystats.html#MemoryStats
+      """
+      #  QSSGBufferManager::MemoryStats::MemoryStats()
+      self._noteCreation(QSSGBufferManager.MemoryStats, lambda: Rituals.call(
+          'ritual_ZN17QSSGBufferManager11MemoryStatsC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QSSGBufferManager.MemoryStats) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGBufferManager::MemoryStats::MemoryStats(const
+      QSSGBufferManager::MemoryStats &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgbuffermanager-memorystats.html#MemoryStats
+
+      Parameters
+      ----------
+
+      other : QSSGBufferManager.MemoryStats
+        Passed on as a value: Qt reads the C++
+        QSSGBufferManager::MemoryStats, which stays Python's own.
+      """
+      #  QSSGBufferManager::MemoryStats::MemoryStats(const
+      #      QSSGBufferManager::MemoryStats &other)
+      self._noteCreation(QSSGBufferManager.MemoryStats, lambda: Rituals.call(
+          'ritual_ZN17QSSGBufferManager11MemoryStatsC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -611,9 +1158,10 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QSSGBufferManager::MeshData yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QSSGBufferManager::MeshData yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSSGBufferManager::MeshData that Python can read are attributes, 3 in
+    all: 'mesh', 'generationId', 'options'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -658,6 +1206,15 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGBufferManager::MeshData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    mesh = Field()
+    generationId = Field()
+    options = Field()
 
     #  Virtual Variables
 
@@ -665,9 +1222,101 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @mesh.GET
+    def _getMesh(self) -> Optional[QSSGRenderMesh]:
+      """
+      Reads Qt's data member 'QSSGRenderMesh *
+      QSSGBufferManager::MeshData::mesh'.
+      """
+      #  reads the data member QSSGRenderMesh *
+      #      QSSGBufferManager::MeshData::mesh
+      address = self.uglySide.call(
+          'ritual_get_17QSSGBufferManager8MeshData4mesh',
+      )
+      from . import QSSGRenderMesh
+      return QSSGRenderMesh._cuteAt(address)
+
+    @generationId.GET
+    def _getGenerationId(self) -> int:
+      """
+      Reads Qt's data member 'uint32_t
+      QSSGBufferManager::MeshData::generationId'.
+      """
+      #  reads the data member uint32_t
+      #      QSSGBufferManager::MeshData::generationId
+      return self.uglySide.call(
+          'ritual_get_17QSSGBufferManager8MeshData12generationId',
+      )
+
+    @options.GET
+    def _getOptions(self) -> QSSGMeshProcessingOptions:
+      """
+      Reads Qt's data member 'QSSGMeshProcessingOptions
+      QSSGBufferManager::MeshData::options' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QSSGBufferManager::MeshData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QSSGMeshProcessingOptions
+      #      QSSGBufferManager::MeshData::options
+      address = self.uglySide.call(
+          'ritual_get_17QSSGBufferManager8MeshData7options',
+      )
+      from . import QSSGMeshProcessingOptions
+      return QSSGMeshProcessingOptions._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @mesh.SET
+    def _setMesh(self, value: QSSGRenderMesh) -> None:
+      """
+      Writes Qt's data member 'QSSGRenderMesh *
+      QSSGBufferManager::MeshData::mesh'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from . import QSSGRenderMesh
+      if not isinstance(value, (QSSGRenderMesh, NoneType)):
+        raise TypeException('mesh', value, QSSGRenderMesh, NoneType)
+      #  writes the data member QSSGRenderMesh *
+      #      QSSGBufferManager::MeshData::mesh
+      self.uglySide.call(
+          'ritual_set_17QSSGBufferManager8MeshData4mesh',
+          self._addressOf(value),
+      )
+
+    @generationId.SET
+    def _setGenerationId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint32_t
+      QSSGBufferManager::MeshData::generationId'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('generationId', value, int)
+      #  writes the data member uint32_t
+      #      QSSGBufferManager::MeshData::generationId
+      self.uglySide.call(
+          'ritual_set_17QSSGBufferManager8MeshData12generationId', value,
+      )
+
+    @options.SET
+    def _setOptions(self, value: QSSGMeshProcessingOptions) -> None:
+      """
+      Writes Qt's data member 'QSSGMeshProcessingOptions
+      QSSGBufferManager::MeshData::options'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QSSGMeshProcessingOptions
+      if not isinstance(value, QSSGMeshProcessingOptions):
+        raise TypeException('options', value, QSSGMeshProcessingOptions)
+      #  writes the data member QSSGMeshProcessingOptions
+      #      QSSGBufferManager::MeshData::options
+      self.uglySide.call(
+          'ritual_set_17QSSGBufferManager8MeshData7options',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -677,9 +1326,60 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> MeshData:
+      """
+      Gives a new QSSGBufferManager::MeshData made by Qt's copy constructor:
+      a C++ QSSGBufferManager::MeshData of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QSSGBufferManager.MeshData(self)
+
+    def __deepcopy__(self, memo: dict) -> MeshData:
+      """As '__copy__': C++ copies a QSSGBufferManager::MeshData whole."""
+      return QSSGBufferManager.MeshData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGBufferManager::MeshData::MeshData()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgbuffermanager-meshdata.html#MeshData
+      """
+      #  QSSGBufferManager::MeshData::MeshData()
+      self._noteCreation(QSSGBufferManager.MeshData, lambda: Rituals.call(
+          'ritual_ZN17QSSGBufferManager8MeshDataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QSSGBufferManager.MeshData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGBufferManager::MeshData::MeshData(const
+      QSSGBufferManager::MeshData &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgbuffermanager-meshdata.html#MeshData
+
+      Parameters
+      ----------
+
+      other : QSSGBufferManager.MeshData
+        Passed on as a value: Qt reads the C++ QSSGBufferManager::MeshData,
+        which stays Python's own.
+      """
+      #  QSSGBufferManager::MeshData::MeshData(const
+      #      QSSGBufferManager::MeshData &other)
+      self._noteCreation(QSSGBufferManager.MeshData, lambda: Rituals.call(
+          'ritual_ZN17QSSGBufferManager8MeshDataC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -926,12 +1626,141 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGBufferManager, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_contextInterface = Field()
+  meshBufferUpdates = Field()
+  frameCleanupIndex = Field()
+  frameResetIndex = Field()
+  currentLayer = Field()
+  stats = Field()
+  lightmapSource = Field()
+  lightmapFileValid = Field()
+  lightmapSourceDirty = Field()
+  currentlyLightmapBaking = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_contextInterface.GET
+  def _getM_contextInterface(self) -> Optional[QSSGRenderContextInterface]:
+    """
+    Reads Qt's data member 'QSSGRenderContextInterface *
+    QSSGBufferManager::m_contextInterface'.
+    """
+    #  reads the data member QSSGRenderContextInterface *
+    #      QSSGBufferManager::m_contextInterface
+    address = self.uglySide.call(
+        'ritual_get_17QSSGBufferManager18m_contextInterface',
+    )
+    from . import QSSGRenderContextInterface
+    return QSSGRenderContextInterface._cuteAt(address)
+
+  @meshBufferUpdates.GET
+  def _getMeshBufferUpdates(self) -> Optional[QRhiResourceUpdateBatch]:
+    """
+    Reads Qt's data member 'QRhiResourceUpdateBatch *
+    QSSGBufferManager::meshBufferUpdates'.
+    """
+    #  reads the data member QRhiResourceUpdateBatch *
+    #      QSSGBufferManager::meshBufferUpdates
+    address = self.uglySide.call(
+        'ritual_get_17QSSGBufferManager17meshBufferUpdates',
+    )
+    from ..QtGui import QRhiResourceUpdateBatch
+    return QRhiResourceUpdateBatch._cuteAt(address)
+
+  @frameCleanupIndex.GET
+  def _getFrameCleanupIndex(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QSSGBufferManager::frameCleanupIndex'.
+    """
+    #  reads the data member quint32 QSSGBufferManager::frameCleanupIndex
+    return self.uglySide.call(
+        'ritual_get_17QSSGBufferManager17frameCleanupIndex',
+    )
+
+  @frameResetIndex.GET
+  def _getFrameResetIndex(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QSSGBufferManager::frameResetIndex'.
+    """
+    #  reads the data member quint32 QSSGBufferManager::frameResetIndex
+    return self.uglySide.call(
+        'ritual_get_17QSSGBufferManager15frameResetIndex',
+    )
+
+  @currentLayer.GET
+  def _getCurrentLayer(self) -> Optional[QSSGRenderLayer]:
+    """
+    Reads Qt's data member 'QSSGRenderLayer *
+    QSSGBufferManager::currentLayer'.
+    """
+    #  reads the data member QSSGRenderLayer *
+    #      QSSGBufferManager::currentLayer
+    address = self.uglySide.call(
+        'ritual_get_17QSSGBufferManager12currentLayer',
+    )
+    from . import QSSGRenderLayer
+    return QSSGRenderLayer._cuteAt(address)
+
+  @stats.GET
+  def _getStats(self) -> MemoryStats:
+    """
+    Reads Qt's data member 'QSSGBufferManager::MemoryStats
+    QSSGBufferManager::stats' in place: what it gives stands for the member
+    itself, and a change made through it changes this QSSGBufferManager. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member MemoryStats QSSGBufferManager::stats
+    address = self.uglySide.call('ritual_get_17QSSGBufferManager5stats')
+    return QSSGBufferManager.MemoryStats._cuteInside(address, self)
+
+  @lightmapSource.GET
+  def _getLightmapSource(self) -> str:
+    """
+    Reads Qt's data member 'QString QSSGBufferManager::lightmapSource'.
+    """
+    #  reads the data member QString QSSGBufferManager::lightmapSource
+    return self.uglySide.call(
+        'ritual_get_17QSSGBufferManager14lightmapSource',
+    )
+
+  @lightmapFileValid.GET
+  def _getLightmapFileValid(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSSGBufferManager::lightmapFileValid'.
+    """
+    #  reads the data member bool QSSGBufferManager::lightmapFileValid
+    return self.uglySide.call(
+        'ritual_get_17QSSGBufferManager17lightmapFileValid',
+    )
+
+  @lightmapSourceDirty.GET
+  def _getLightmapSourceDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSSGBufferManager::lightmapSourceDirty'.
+    """
+    #  reads the data member bool QSSGBufferManager::lightmapSourceDirty
+    return self.uglySide.call(
+        'ritual_get_17QSSGBufferManager19lightmapSourceDirty',
+    )
+
+  @currentlyLightmapBaking.GET
+  def _getCurrentlyLightmapBaking(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSSGBufferManager::currentlyLightmapBaking'.
+    """
+    #  reads the data member bool QSSGBufferManager::currentlyLightmapBaking
+    return self.uglySide.call(
+        'ritual_get_17QSSGBufferManager23currentlyLightmapBaking',
+    )
 
   @overload(QSSGRenderModel, str)
   def getMeshForPicking(
@@ -976,6 +1805,155 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_contextInterface.SET
+  def _setM_contextInterface(
+      self,
+      value: QSSGRenderContextInterface,
+  ) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderContextInterface *
+    QSSGBufferManager::m_contextInterface'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSSGRenderContextInterface
+    if not isinstance(value, (QSSGRenderContextInterface, NoneType)):
+      raise TypeException(
+          'm_contextInterface', value, QSSGRenderContextInterface, NoneType)
+    #  writes the data member QSSGRenderContextInterface *
+    #      QSSGBufferManager::m_contextInterface
+    self.uglySide.call(
+        'ritual_set_17QSSGBufferManager18m_contextInterface',
+        self._addressOf(value),
+    )
+
+  @meshBufferUpdates.SET
+  def _setMeshBufferUpdates(self, value: QRhiResourceUpdateBatch) -> None:
+    """
+    Writes Qt's data member 'QRhiResourceUpdateBatch *
+    QSSGBufferManager::meshBufferUpdates'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiResourceUpdateBatch
+    if not isinstance(value, (QRhiResourceUpdateBatch, NoneType)):
+      raise TypeException(
+          'meshBufferUpdates', value, QRhiResourceUpdateBatch, NoneType)
+    #  writes the data member QRhiResourceUpdateBatch *
+    #      QSSGBufferManager::meshBufferUpdates
+    self.uglySide.call(
+        'ritual_set_17QSSGBufferManager17meshBufferUpdates',
+        self._addressOf(value),
+    )
+
+  @frameCleanupIndex.SET
+  def _setFrameCleanupIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QSSGBufferManager::frameCleanupIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('frameCleanupIndex', value, int)
+    #  writes the data member quint32 QSSGBufferManager::frameCleanupIndex
+    self.uglySide.call(
+        'ritual_set_17QSSGBufferManager17frameCleanupIndex', value,
+    )
+
+  @frameResetIndex.SET
+  def _setFrameResetIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QSSGBufferManager::frameResetIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('frameResetIndex', value, int)
+    #  writes the data member quint32 QSSGBufferManager::frameResetIndex
+    self.uglySide.call(
+        'ritual_set_17QSSGBufferManager15frameResetIndex', value,
+    )
+
+  @currentLayer.SET
+  def _setCurrentLayer(self, value: QSSGRenderLayer) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderLayer *
+    QSSGBufferManager::currentLayer'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSSGRenderLayer
+    if not isinstance(value, (QSSGRenderLayer, NoneType)):
+      raise TypeException('currentLayer', value, QSSGRenderLayer, NoneType)
+    #  writes the data member QSSGRenderLayer *
+    #      QSSGBufferManager::currentLayer
+    self.uglySide.call(
+        'ritual_set_17QSSGBufferManager12currentLayer',
+        self._addressOf(value),
+    )
+
+  @stats.SET
+  def _setStats(self, value: MemoryStats) -> None:
+    """
+    Writes Qt's data member 'QSSGBufferManager::MemoryStats
+    QSSGBufferManager::stats'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QSSGBufferManager.MemoryStats):
+      raise TypeException('stats', value, QSSGBufferManager.MemoryStats)
+    #  writes the data member MemoryStats QSSGBufferManager::stats
+    self.uglySide.call(
+        'ritual_set_17QSSGBufferManager5stats', self._valueOf(value),
+    )
+
+  @lightmapSource.SET
+  def _setLightmapSource(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSSGBufferManager::lightmapSource'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('lightmapSource', value, str)
+    #  writes the data member QString QSSGBufferManager::lightmapSource
+    self.uglySide.call(
+        'ritual_set_17QSSGBufferManager14lightmapSource', value,
+    )
+
+  @lightmapFileValid.SET
+  def _setLightmapFileValid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSSGBufferManager::lightmapFileValid'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('lightmapFileValid', value, bool)
+    #  writes the data member bool QSSGBufferManager::lightmapFileValid
+    self.uglySide.call(
+        'ritual_set_17QSSGBufferManager17lightmapFileValid', value,
+    )
+
+  @lightmapSourceDirty.SET
+  def _setLightmapSourceDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSSGBufferManager::lightmapSourceDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('lightmapSourceDirty', value, bool)
+    #  writes the data member bool QSSGBufferManager::lightmapSourceDirty
+    self.uglySide.call(
+        'ritual_set_17QSSGBufferManager19lightmapSourceDirty', value,
+    )
+
+  @currentlyLightmapBaking.SET
+  def _setCurrentlyLightmapBaking(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSSGBufferManager::currentlyLightmapBaking'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('currentlyLightmapBaking', value, bool)
+    #  writes the data member bool QSSGBufferManager::currentlyLightmapBaking
+    self.uglySide.call(
+        'ritual_set_17QSSGBufferManager23currentlyLightmapBaking', value,
+    )
 
   @overload(QSSGRenderContextInterface)
   @overload(NoneType)

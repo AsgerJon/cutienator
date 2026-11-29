@@ -512,3 +512,274 @@ bool ritual_take_SurfaceSeriesRenderCache(
     void *call) {
   return static_cast<CuteSurfaceSeriesRenderCache *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool SurfaceSeriesRenderCache::m_surfaceVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24SurfaceSeriesRenderCache16m_surfaceVisible(
+    SurfaceSeriesRenderCache *self) {
+  return self->m_surfaceVisible;
+}
+
+//  writes the data member bool SurfaceSeriesRenderCache::m_surfaceVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_24SurfaceSeriesRenderCache16m_surfaceVisible(
+    SurfaceSeriesRenderCache *self,
+    bool value) {
+  self->m_surfaceVisible = value;
+}
+
+//  reads the data member bool SurfaceSeriesRenderCache::m_surfaceGridVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24SurfaceSeriesRenderCache20m_surfaceGridVisible(
+    SurfaceSeriesRenderCache *self) {
+  return self->m_surfaceGridVisible;
+}
+
+//  writes the data member bool
+//      SurfaceSeriesRenderCache::m_surfaceGridVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_24SurfaceSeriesRenderCache20m_surfaceGridVisible(
+    SurfaceSeriesRenderCache *self,
+    bool value) {
+  self->m_surfaceGridVisible = value;
+}
+
+//  reads the data member bool SurfaceSeriesRenderCache::m_surfaceFlatShading
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24SurfaceSeriesRenderCache20m_surfaceFlatShading(
+    SurfaceSeriesRenderCache *self) {
+  return self->m_surfaceFlatShading;
+}
+
+//  writes the data member bool
+//      SurfaceSeriesRenderCache::m_surfaceFlatShading
+extern "C" Q_DECL_EXPORT
+void ritual_set_24SurfaceSeriesRenderCache20m_surfaceFlatShading(
+    SurfaceSeriesRenderCache *self,
+    bool value) {
+  self->m_surfaceFlatShading = value;
+}
+
+//  reads the data member SurfaceObject *
+//      SurfaceSeriesRenderCache::m_surfaceObj
+extern "C" Q_DECL_EXPORT
+SurfaceObject *ritual_get_24SurfaceSeriesRenderCache12m_surfaceObj(
+    SurfaceSeriesRenderCache *self) {
+  return self->m_surfaceObj;
+}
+
+//  writes the data member SurfaceObject *
+//      SurfaceSeriesRenderCache::m_surfaceObj
+extern "C" Q_DECL_EXPORT
+void ritual_set_24SurfaceSeriesRenderCache12m_surfaceObj(
+    SurfaceSeriesRenderCache *self,
+    SurfaceObject *value) {
+  self->m_surfaceObj = value;
+}
+
+//  reads the data member SurfaceObject *
+//      SurfaceSeriesRenderCache::m_sliceSurfaceObj
+extern "C" Q_DECL_EXPORT
+SurfaceObject *ritual_get_24SurfaceSeriesRenderCache17m_sliceSurfaceObj(
+    SurfaceSeriesRenderCache *self) {
+  return self->m_sliceSurfaceObj;
+}
+
+//  writes the data member SurfaceObject *
+//      SurfaceSeriesRenderCache::m_sliceSurfaceObj
+extern "C" Q_DECL_EXPORT
+void ritual_set_24SurfaceSeriesRenderCache17m_sliceSurfaceObj(
+    SurfaceSeriesRenderCache *self,
+    SurfaceObject *value) {
+  self->m_sliceSurfaceObj = value;
+}
+
+//  reads the data member QRect SurfaceSeriesRenderCache::m_sampleSpace
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_24SurfaceSeriesRenderCache13m_sampleSpace(
+    SurfaceSeriesRenderCache *self) {
+  return &self->m_sampleSpace;
+}
+
+//  writes the data member QRect SurfaceSeriesRenderCache::m_sampleSpace
+extern "C" Q_DECL_EXPORT
+void ritual_set_24SurfaceSeriesRenderCache13m_sampleSpace(
+    SurfaceSeriesRenderCache *self,
+    const QRect *value) {
+  self->m_sampleSpace = *value;
+}
+
+//  reads the data member GLuint SurfaceSeriesRenderCache::m_selectionTexture
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_24SurfaceSeriesRenderCache18m_selectionTexture(
+    SurfaceSeriesRenderCache *self) {
+  return self->m_selectionTexture;
+}
+
+//  writes the data member GLuint
+//      SurfaceSeriesRenderCache::m_selectionTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_24SurfaceSeriesRenderCache18m_selectionTexture(
+    SurfaceSeriesRenderCache *self,
+    GLuint value) {
+  self->m_selectionTexture = value;
+}
+
+//  reads the data member uint SurfaceSeriesRenderCache::m_selectionIdStart
+extern "C" Q_DECL_EXPORT
+uint ritual_get_24SurfaceSeriesRenderCache18m_selectionIdStart(
+    SurfaceSeriesRenderCache *self) {
+  return self->m_selectionIdStart;
+}
+
+//  writes the data member uint SurfaceSeriesRenderCache::m_selectionIdStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_24SurfaceSeriesRenderCache18m_selectionIdStart(
+    SurfaceSeriesRenderCache *self,
+    uint value) {
+  self->m_selectionIdStart = value;
+}
+
+//  reads the data member uint SurfaceSeriesRenderCache::m_selectionIdEnd
+extern "C" Q_DECL_EXPORT
+uint ritual_get_24SurfaceSeriesRenderCache16m_selectionIdEnd(
+    SurfaceSeriesRenderCache *self) {
+  return self->m_selectionIdEnd;
+}
+
+//  writes the data member uint SurfaceSeriesRenderCache::m_selectionIdEnd
+extern "C" Q_DECL_EXPORT
+void ritual_set_24SurfaceSeriesRenderCache16m_selectionIdEnd(
+    SurfaceSeriesRenderCache *self,
+    uint value) {
+  self->m_selectionIdEnd = value;
+}
+
+//  reads the data member bool SurfaceSeriesRenderCache::m_flatChangeAllowed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24SurfaceSeriesRenderCache19m_flatChangeAllowed(
+    SurfaceSeriesRenderCache *self) {
+  return self->m_flatChangeAllowed;
+}
+
+//  writes the data member bool SurfaceSeriesRenderCache::m_flatChangeAllowed
+extern "C" Q_DECL_EXPORT
+void ritual_set_24SurfaceSeriesRenderCache19m_flatChangeAllowed(
+    SurfaceSeriesRenderCache *self,
+    bool value) {
+  self->m_flatChangeAllowed = value;
+}
+
+//  reads the data member bool SurfaceSeriesRenderCache::m_flatStatusDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24SurfaceSeriesRenderCache17m_flatStatusDirty(
+    SurfaceSeriesRenderCache *self) {
+  return self->m_flatStatusDirty;
+}
+
+//  writes the data member bool SurfaceSeriesRenderCache::m_flatStatusDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_24SurfaceSeriesRenderCache17m_flatStatusDirty(
+    SurfaceSeriesRenderCache *self,
+    bool value) {
+  self->m_flatStatusDirty = value;
+}
+
+//  reads the data member QMatrix4x4 SurfaceSeriesRenderCache::m_MVPMatrix
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_24SurfaceSeriesRenderCache11m_MVPMatrix(
+    SurfaceSeriesRenderCache *self) {
+  return &self->m_MVPMatrix;
+}
+
+//  writes the data member QMatrix4x4 SurfaceSeriesRenderCache::m_MVPMatrix
+extern "C" Q_DECL_EXPORT
+void ritual_set_24SurfaceSeriesRenderCache11m_MVPMatrix(
+    SurfaceSeriesRenderCache *self,
+    const QMatrix4x4 *value) {
+  self->m_MVPMatrix = *value;
+}
+
+//  reads the data member SelectionPointer *
+//      SurfaceSeriesRenderCache::m_sliceSelectionPointer
+extern "C" Q_DECL_EXPORT
+SelectionPointer *ritual_get_24SurfaceSeriesRenderCache23m_sliceSelectionPointer(
+    SurfaceSeriesRenderCache *self) {
+  return self->m_sliceSelectionPointer;
+}
+
+//  writes the data member SelectionPointer *
+//      SurfaceSeriesRenderCache::m_sliceSelectionPointer
+extern "C" Q_DECL_EXPORT
+void ritual_set_24SurfaceSeriesRenderCache23m_sliceSelectionPointer(
+    SurfaceSeriesRenderCache *self,
+    SelectionPointer *value) {
+  self->m_sliceSelectionPointer = value;
+}
+
+//  reads the data member SelectionPointer *
+//      SurfaceSeriesRenderCache::m_mainSelectionPointer
+extern "C" Q_DECL_EXPORT
+SelectionPointer *ritual_get_24SurfaceSeriesRenderCache22m_mainSelectionPointer(
+    SurfaceSeriesRenderCache *self) {
+  return self->m_mainSelectionPointer;
+}
+
+//  writes the data member SelectionPointer *
+//      SurfaceSeriesRenderCache::m_mainSelectionPointer
+extern "C" Q_DECL_EXPORT
+void ritual_set_24SurfaceSeriesRenderCache22m_mainSelectionPointer(
+    SurfaceSeriesRenderCache *self,
+    SelectionPointer *value) {
+  self->m_mainSelectionPointer = value;
+}
+
+//  reads the data member bool SurfaceSeriesRenderCache::m_slicePointerActive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24SurfaceSeriesRenderCache20m_slicePointerActive(
+    SurfaceSeriesRenderCache *self) {
+  return self->m_slicePointerActive;
+}
+
+//  writes the data member bool
+//      SurfaceSeriesRenderCache::m_slicePointerActive
+extern "C" Q_DECL_EXPORT
+void ritual_set_24SurfaceSeriesRenderCache20m_slicePointerActive(
+    SurfaceSeriesRenderCache *self,
+    bool value) {
+  self->m_slicePointerActive = value;
+}
+
+//  reads the data member bool SurfaceSeriesRenderCache::m_mainPointerActive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24SurfaceSeriesRenderCache19m_mainPointerActive(
+    SurfaceSeriesRenderCache *self) {
+  return self->m_mainPointerActive;
+}
+
+//  writes the data member bool SurfaceSeriesRenderCache::m_mainPointerActive
+extern "C" Q_DECL_EXPORT
+void ritual_set_24SurfaceSeriesRenderCache19m_mainPointerActive(
+    SurfaceSeriesRenderCache *self,
+    bool value) {
+  self->m_mainPointerActive = value;
+}
+
+//  reads the data member GLuint SurfaceSeriesRenderCache::m_surfaceTexture
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_24SurfaceSeriesRenderCache16m_surfaceTexture(
+    SurfaceSeriesRenderCache *self) {
+  return self->m_surfaceTexture;
+}
+
+//  writes the data member GLuint SurfaceSeriesRenderCache::m_surfaceTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_24SurfaceSeriesRenderCache16m_surfaceTexture(
+    SurfaceSeriesRenderCache *self,
+    GLuint value) {
+  self->m_surfaceTexture = value;
+}

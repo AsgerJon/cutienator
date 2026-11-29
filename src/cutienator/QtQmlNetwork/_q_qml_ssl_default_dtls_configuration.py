@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -39,7 +40,7 @@ class QQmlSslDefaultDtlsConfiguration(QQmlSslConfiguration):
   -----------
 
   No function of Qt's QQmlSslDefaultDtlsConfiguration yet. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,7 +53,7 @@ class QQmlSslDefaultDtlsConfiguration(QQmlSslConfiguration):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 6 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -109,6 +110,18 @@ class QQmlSslDefaultDtlsConfiguration(QQmlSslConfiguration):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlSslDefaultDtlsConfiguration:
+    """
+    Gives a new QQmlSslDefaultDtlsConfiguration made by Qt's copy
+    constructor: a C++ QQmlSslDefaultDtlsConfiguration of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QQmlSslDefaultDtlsConfiguration(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlSslDefaultDtlsConfiguration:
+    """As '__copy__': C++ copies a QQmlSslDefaultDtlsConfiguration whole."""
+    return QQmlSslDefaultDtlsConfiguration(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -126,6 +139,31 @@ class QQmlSslDefaultDtlsConfiguration(QQmlSslConfiguration):
     #  QQmlSslDefaultDtlsConfiguration::QQmlSslDefaultDtlsConfiguration()
     self._noteCreation(QQmlSslDefaultDtlsConfiguration, lambda: Rituals.call(
         'ritual_ZN31QQmlSslDefaultDtlsConfigurationC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlSslDefaultDtlsConfiguration) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlSslDefaultDtlsConfiguration::QQmlSslDefaultDtlsConfiguration(const
+    QQmlSslDefaultDtlsConfiguration &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlssldefaultdtlsconfiguration.html
+
+    Parameters
+    ----------
+
+    other : QQmlSslDefaultDtlsConfiguration
+      Passed on as a value: Qt reads the C++ QQmlSslDefaultDtlsConfiguration,
+      which stays Python's own.
+    """
+    #  QQmlSslDefaultDtlsConfiguration::QQmlSslDefaultDtlsConfiguration(const
+    #      QQmlSslDefaultDtlsConfiguration &other)
+    self._noteCreation(QQmlSslDefaultDtlsConfiguration, lambda: Rituals.call(
+        'ritual_ZN31QQmlSslDefaultDtlsConfigurationC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -32,3 +32,32 @@ QAbstractGrpcChannelPrivate *ritual_ZN27QAbstractGrpcChannelPrivate3getEP20QAbst
     QAbstractGrpcChannel *ch) {
   return QAbstractGrpcChannelPrivate::get(ch);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const Qt::HANDLE
+//      QAbstractGrpcChannelPrivate::threadId
+extern "C" Q_DECL_EXPORT
+Qt::HANDLE ritual_get_27QAbstractGrpcChannelPrivate8threadId(
+    QAbstractGrpcChannelPrivate *self) {
+  return self->threadId;
+}
+
+//  reads the data member QGrpcChannelOptions
+//      QAbstractGrpcChannelPrivate::channelOptions
+extern "C" Q_DECL_EXPORT
+QGrpcChannelOptions *ritual_get_27QAbstractGrpcChannelPrivate14channelOptions(
+    QAbstractGrpcChannelPrivate *self) {
+  return &self->channelOptions;
+}
+
+//  writes the data member QGrpcChannelOptions
+//      QAbstractGrpcChannelPrivate::channelOptions
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QAbstractGrpcChannelPrivate14channelOptions(
+    QAbstractGrpcChannelPrivate *self,
+    const QGrpcChannelOptions *value) {
+  self->channelOptions = *value;
+}

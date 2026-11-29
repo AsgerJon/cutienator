@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -54,13 +57,17 @@ class QQmlDelayedError(CuteMixin, metaclass=MetaCute):
   can call so far, 9 names in all: 'addError', 'removeError', 'isValid',
   'error', 'clearError', 'setErrorLocation', 'setErrorDescription',
   'setErrorObject', 'catchJavaScriptException'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'. The data members of Qt's QQmlDelayedError that
+  Python can read are attributes, 2 in all: 'm_error', 'nextError'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQmlDelayedError::~QQmlDelayedError()': the destructor: Python
     removes its C++ QQmlDelayedError by it, and has no other use for it.
+  - Qt's 'reads the data member QQmlDelayedError **
+    QQmlDelayedError::prevError': gives a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -98,12 +105,41 @@ class QQmlDelayedError(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlDelayedError, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_error = Field()
+  nextError = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_error.GET
+  def _getM_error(self) -> QQmlError:
+    """
+    Reads Qt's data member 'QQmlError QQmlDelayedError::m_error' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQmlDelayedError. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QQmlError QQmlDelayedError::m_error
+    address = self.uglySide.call('ritual_get_16QQmlDelayedError7m_error')
+    from . import QQmlError
+    return QQmlError._cuteInside(address, self)
+
+  @nextError.GET
+  def _getNextError(self) -> Optional[QQmlDelayedError]:
+    """
+    Reads Qt's data member 'QQmlDelayedError * QQmlDelayedError::nextError'.
+    """
+    #  reads the data member QQmlDelayedError * QQmlDelayedError::nextError
+    address = self.uglySide.call('ritual_get_16QQmlDelayedError9nextError')
+    return QQmlDelayedError._cuteAt(address)
 
   def isValid(self) -> bool:
     """
@@ -134,6 +170,33 @@ class QQmlDelayedError(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_error.SET
+  def _setM_error(self, value: QQmlError) -> None:
+    """
+    Writes Qt's data member 'QQmlError QQmlDelayedError::m_error'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlError
+    if not isinstance(value, QQmlError):
+      raise TypeException('m_error', value, QQmlError)
+    #  writes the data member QQmlError QQmlDelayedError::m_error
+    self.uglySide.call(
+        'ritual_set_16QQmlDelayedError7m_error', self._valueOf(value),
+    )
+
+  @nextError.SET
+  def _setNextError(self, value: QQmlDelayedError) -> None:
+    """
+    Writes Qt's data member 'QQmlDelayedError * QQmlDelayedError::nextError'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlDelayedError, NoneType)):
+      raise TypeException('nextError', value, QQmlDelayedError, NoneType)
+    #  writes the data member QQmlDelayedError * QQmlDelayedError::nextError
+    self.uglySide.call(
+        'ritual_set_16QQmlDelayedError9nextError', self._addressOf(value),
+    )
 
   @overload(QQmlSourceLocation)
   def setErrorLocation(self, sourceLocation: QQmlSourceLocation) -> None:
@@ -210,6 +273,18 @@ class QQmlDelayedError(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlDelayedError:
+    """
+    Gives a new QQmlDelayedError made by Qt's copy constructor: a C++
+    QQmlDelayedError of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlDelayedError(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlDelayedError:
+    """As '__copy__': C++ copies a QQmlDelayedError whole."""
+    return QQmlDelayedError(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -226,6 +301,27 @@ class QQmlDelayedError(CuteMixin, metaclass=MetaCute):
     #  QQmlDelayedError::QQmlDelayedError()
     self._noteCreation(QQmlDelayedError, lambda: Rituals.call(
         'ritual_ZN16QQmlDelayedErrorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlDelayedError) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlDelayedError::QQmlDelayedError(const
+    QQmlDelayedError &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldelayederror.html#QQmlDelayedError
+
+    Parameters
+    ----------
+
+    other : QQmlDelayedError
+      Passed on as a value: Qt reads the C++ QQmlDelayedError, which stays
+      Python's own.
+    """
+    #  QQmlDelayedError::QQmlDelayedError(const QQmlDelayedError &other)
+    self._noteCreation(QQmlDelayedError, lambda: Rituals.call(
+        'ritual_ZN16QQmlDelayedErrorC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

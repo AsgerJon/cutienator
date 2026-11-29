@@ -652,3 +652,117 @@ bool ritual_take_QAbstract3DGraphPrivate(
     void *call) {
   return static_cast<CuteQAbstract3DGraphPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QAbstract3DGraph * QAbstract3DGraphPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QAbstract3DGraph *ritual_get_23QAbstract3DGraphPrivate5q_ptr(
+    QAbstract3DGraphPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QAbstract3DGraph * QAbstract3DGraphPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstract3DGraphPrivate5q_ptr(
+    QAbstract3DGraphPrivate *self,
+    QAbstract3DGraph *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member bool QAbstract3DGraphPrivate::m_updatePending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QAbstract3DGraphPrivate15m_updatePending(
+    QAbstract3DGraphPrivate *self) {
+  return self->m_updatePending;
+}
+
+//  writes the data member bool QAbstract3DGraphPrivate::m_updatePending
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstract3DGraphPrivate15m_updatePending(
+    QAbstract3DGraphPrivate *self,
+    bool value) {
+  self->m_updatePending = value;
+}
+
+//  reads the data member QOpenGLContext * QAbstract3DGraphPrivate::m_context
+extern "C" Q_DECL_EXPORT
+QOpenGLContext *ritual_get_23QAbstract3DGraphPrivate9m_context(
+    QAbstract3DGraphPrivate *self) {
+  return self->m_context;
+}
+
+//  writes the data member QOpenGLContext *
+//      QAbstract3DGraphPrivate::m_context
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstract3DGraphPrivate9m_context(
+    QAbstract3DGraphPrivate *self,
+    QOpenGLContext *value) {
+  self->m_context = value;
+}
+
+//  reads the data member Abstract3DController *
+//      QAbstract3DGraphPrivate::m_visualController
+extern "C" Q_DECL_EXPORT
+Abstract3DController *ritual_get_23QAbstract3DGraphPrivate18m_visualController(
+    QAbstract3DGraphPrivate *self) {
+  return self->m_visualController;
+}
+
+//  writes the data member Abstract3DController *
+//      QAbstract3DGraphPrivate::m_visualController
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstract3DGraphPrivate18m_visualController(
+    QAbstract3DGraphPrivate *self,
+    Abstract3DController *value) {
+  self->m_visualController = value;
+}
+
+//  reads the data member float QAbstract3DGraphPrivate::m_devicePixelRatio
+extern "C" Q_DECL_EXPORT
+float ritual_get_23QAbstract3DGraphPrivate18m_devicePixelRatio(
+    QAbstract3DGraphPrivate *self) {
+  return self->m_devicePixelRatio;
+}
+
+//  writes the data member float QAbstract3DGraphPrivate::m_devicePixelRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstract3DGraphPrivate18m_devicePixelRatio(
+    QAbstract3DGraphPrivate *self,
+    float value) {
+  self->m_devicePixelRatio = value;
+}
+
+//  reads the data member QOffscreenSurface *
+//      QAbstract3DGraphPrivate::m_offscreenSurface
+extern "C" Q_DECL_EXPORT
+QOffscreenSurface *ritual_get_23QAbstract3DGraphPrivate18m_offscreenSurface(
+    QAbstract3DGraphPrivate *self) {
+  return self->m_offscreenSurface;
+}
+
+//  writes the data member QOffscreenSurface *
+//      QAbstract3DGraphPrivate::m_offscreenSurface
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstract3DGraphPrivate18m_offscreenSurface(
+    QAbstract3DGraphPrivate *self,
+    QOffscreenSurface *value) {
+  self->m_offscreenSurface = value;
+}
+
+//  reads the data member bool QAbstract3DGraphPrivate::m_initialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QAbstract3DGraphPrivate13m_initialized(
+    QAbstract3DGraphPrivate *self) {
+  return self->m_initialized;
+}
+
+//  writes the data member bool QAbstract3DGraphPrivate::m_initialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstract3DGraphPrivate13m_initialized(
+    QAbstract3DGraphPrivate *self,
+    bool value) {
+  self->m_initialized = value;
+}

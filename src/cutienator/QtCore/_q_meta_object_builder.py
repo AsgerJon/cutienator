@@ -77,6 +77,9 @@ class QMetaObjectBuilder(CuteMixin, metaclass=MetaCute):
     QMetaObjectBuilder::setStaticMetacallFunction(QMetaObjectBuilder::
     StaticMetacallFunction value)': takes a type Python has no way to hand
     over yet.
+  - Qt's 'reads the data member QMetaObjectBuilderPrivate *
+    QMetaObjectBuilder::d': gives 'QMetaObjectBuilderPrivate', which has no
+    cute class yet.
 
   What has no ritual
   ------------------

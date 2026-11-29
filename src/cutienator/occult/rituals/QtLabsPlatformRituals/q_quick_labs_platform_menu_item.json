@@ -126,6 +126,97 @@
     ],
     "ritual_own_ZN26QQuickLabsPlatformMenuItem10classBeginEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_26QQuickLabsPlatformMenuItem10m_complete": [
+      "bool", "address"
+    ],
+    "ritual_set_26QQuickLabsPlatformMenuItem10m_complete": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QQuickLabsPlatformMenuItem9m_enabled": ["bool", "address"],
+    "ritual_set_26QQuickLabsPlatformMenuItem9m_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QQuickLabsPlatformMenuItem9m_visible": ["bool", "address"],
+    "ritual_set_26QQuickLabsPlatformMenuItem9m_visible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QQuickLabsPlatformMenuItem11m_separator": [
+      "bool", "address"
+    ],
+    "ritual_set_26QQuickLabsPlatformMenuItem11m_separator": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QQuickLabsPlatformMenuItem11m_checkable": [
+      "bool", "address"
+    ],
+    "ritual_set_26QQuickLabsPlatformMenuItem11m_checkable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QQuickLabsPlatformMenuItem9m_checked": ["bool", "address"],
+    "ritual_set_26QQuickLabsPlatformMenuItem9m_checked": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QQuickLabsPlatformMenuItem6m_role": ["int", "address"],
+    "ritual_set_26QQuickLabsPlatformMenuItem6m_role": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QQuickLabsPlatformMenuItem6m_text": ["text", "address"],
+    "ritual_set_26QQuickLabsPlatformMenuItem6m_text": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_26QQuickLabsPlatformMenuItem10m_shortcut": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickLabsPlatformMenuItem10m_shortcut": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickLabsPlatformMenuItem6m_font": ["address", "address"],
+    "ritual_set_26QQuickLabsPlatformMenuItem6m_font": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickLabsPlatformMenuItem6m_menu": ["address", "address"],
+    "ritual_set_26QQuickLabsPlatformMenuItem6m_menu": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickLabsPlatformMenuItem9m_subMenu": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickLabsPlatformMenuItem9m_subMenu": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickLabsPlatformMenuItem7m_group": ["address", "address"],
+    "ritual_set_26QQuickLabsPlatformMenuItem7m_group": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickLabsPlatformMenuItem12m_iconLoader": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickLabsPlatformMenuItem12m_iconLoader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickLabsPlatformMenuItem8m_handle": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickLabsPlatformMenuItem8m_handle": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickLabsPlatformMenuItem12m_shortcutId": [
+      "int", "address"
+    ],
+    "ritual_set_26QQuickLabsPlatformMenuItem12m_shortcutId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QQuickLabsPlatformMenuItem_ptr": ["address"],
+    "ritual_list_add_QQuickLabsPlatformMenuItem_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuickLabsPlatformMenuItem_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQuickLabsPlatformMenuItem_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuickLabsPlatformMenuItem_ptr": ["nothing", "address"]
   }
 }

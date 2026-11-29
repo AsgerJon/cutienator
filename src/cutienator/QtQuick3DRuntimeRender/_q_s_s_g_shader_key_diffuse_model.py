@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -40,7 +41,7 @@ class QSSGShaderKeyDiffuseModel(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QSSGShaderKeyDiffuseModel yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -121,6 +122,18 @@ class QSSGShaderKeyDiffuseModel(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGShaderKeyDiffuseModel:
+    """
+    Gives a new QSSGShaderKeyDiffuseModel made by Qt's copy constructor: a
+    C++ QSSGShaderKeyDiffuseModel of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QSSGShaderKeyDiffuseModel(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGShaderKeyDiffuseModel:
+    """As '__copy__': C++ copies a QSSGShaderKeyDiffuseModel whole."""
+    return QSSGShaderKeyDiffuseModel(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -146,6 +159,29 @@ class QSSGShaderKeyDiffuseModel(CuteMixin, metaclass=MetaCute):
     #      *inName)
     self._noteCreation(QSSGShaderKeyDiffuseModel, lambda: Rituals.call(
         'ritual_ZN25QSSGShaderKeyDiffuseModelC1EPKc', self._bytesOf(inName),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGShaderKeyDiffuseModel) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGShaderKeyDiffuseModel::QSSGShaderKeyDiffuseModel(const
+    QSSGShaderKeyDiffuseModel &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshaderkeydiffusemodel.html
+
+    Parameters
+    ----------
+
+    other : QSSGShaderKeyDiffuseModel
+      Passed on as a value: Qt reads the C++ QSSGShaderKeyDiffuseModel, which
+      stays Python's own.
+    """
+    #  QSSGShaderKeyDiffuseModel::QSSGShaderKeyDiffuseModel(const
+    #      QSSGShaderKeyDiffuseModel &other)
+    self._noteCreation(QSSGShaderKeyDiffuseModel, lambda: Rituals.call(
+        'ritual_ZN25QSSGShaderKeyDiffuseModelC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

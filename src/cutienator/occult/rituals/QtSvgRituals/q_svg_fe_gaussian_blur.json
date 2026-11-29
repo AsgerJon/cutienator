@@ -23,6 +23,20 @@
     "ritual_take_QSvgFeGaussianBlur": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_own_ZNK18QSvgFeGaussianBlur4typeEv": ["int", "address"]
+    "ritual_own_ZNK18QSvgFeGaussianBlur4typeEv": ["int", "address"],
+    "ritual_get_18QSvgFeGaussianBlur15m_stdDeviationX": ["double", "address"],
+    "ritual_set_18QSvgFeGaussianBlur15m_stdDeviationX": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QSvgFeGaussianBlur15m_stdDeviationY": ["double", "address"],
+    "ritual_set_18QSvgFeGaussianBlur15m_stdDeviationY": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QSvgFeGaussianBlur10m_edgemode": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_18QSvgFeGaussianBlur10m_edgemode": [
+      "nothing", "address", "unsigned char"
+    ]
   }
 }

@@ -99,3 +99,47 @@ bool ritual_take_QSGClipNode(
     void *call) {
   return static_cast<CuteQSGClipNode *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member uint QSGClipNode::m_is_rectangular
+extern "C" Q_DECL_EXPORT
+uint ritual_get_11QSGClipNode16m_is_rectangular(QSGClipNode *self) {
+  return self->m_is_rectangular;
+}
+
+//  writes the data member uint QSGClipNode::m_is_rectangular
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGClipNode16m_is_rectangular(
+    QSGClipNode *self,
+    uint value) {
+  self->m_is_rectangular = value;
+}
+
+//  reads the data member uint QSGClipNode::m_reserved
+extern "C" Q_DECL_EXPORT
+uint ritual_get_11QSGClipNode10m_reserved(QSGClipNode *self) {
+  return self->m_reserved;
+}
+
+//  writes the data member uint QSGClipNode::m_reserved
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGClipNode10m_reserved(QSGClipNode *self, uint value) {
+  self->m_reserved = value;
+}
+
+//  reads the data member QRectF QSGClipNode::m_clip_rect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_11QSGClipNode11m_clip_rect(QSGClipNode *self) {
+  return &self->m_clip_rect;
+}
+
+//  writes the data member QRectF QSGClipNode::m_clip_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGClipNode11m_clip_rect(
+    QSGClipNode *self,
+    const QRectF *value) {
+  self->m_clip_rect = *value;
+}

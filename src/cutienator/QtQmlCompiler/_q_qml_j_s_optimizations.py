@@ -15,8 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..QtCore import QList
 from ..QtQml import QV4
 from . import QQmlJSCompilePass
 
@@ -44,7 +47,9 @@ class QQmlJSOptimizations(QQmlJSCompilePass):
   'populateBasicBlocks', 'populateReaderLocationsTrackedTypes',
   'populateReaderLocationsReadersAndConversions', 'adjustTypes',
   'removeDeadStoresUntilStable'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  of a function of another class that gives one back. The data members of
+  Qt's QQmlJSOptimizations that Python can read are attributes, 1 in all:
+  'm_objectAndArrayDefinitions'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -115,6 +120,12 @@ class QQmlJSOptimizations(QQmlJSCompilePass):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJSOptimizations, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_objectAndArrayDefinitions = Field()
 
   #  Virtual Variables
 
@@ -122,9 +133,49 @@ class QQmlJSOptimizations(QQmlJSCompilePass):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_objectAndArrayDefinitions.GET
+  def _getM_objectAndArrayDefinitions(
+      self,
+  ) -> QList[QQmlJSCompilePass.ObjectOrArrayDefinition]:
+    """
+    Reads Qt's data member 'QList<QQmlJSCompilePass::ObjectOrArrayDefinition>
+    QQmlJSOptimizations::m_objectAndArrayDefinitions' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJSOptimizations. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<ObjectOrArrayDefinition>
+    #      QQmlJSOptimizations::m_objectAndArrayDefinitions
+    address = self.uglySide.call(
+        'ritual_get_19QQmlJSOptimizations27m_objectAndArrayDefinitions',
+    )
+    return QList[QQmlJSCompilePass.ObjectOrArrayDefinition]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_objectAndArrayDefinitions.SET
+  def _setM_objectAndArrayDefinitions(
+      self,
+      value: QList[QQmlJSCompilePass.ObjectOrArrayDefinition],
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QList<QQmlJSCompilePass::ObjectOrArrayDefinition>
+    QQmlJSOptimizations::m_objectAndArrayDefinitions'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlJSCompilePass.ObjectOrArrayDefinition](value)
+    if not isinstance(value, QList[QQmlJSCompilePass.ObjectOrArrayDefinition]):
+      raise TypeException(
+          'm_objectAndArrayDefinitions', value, QList[QQmlJSCompilePass.ObjectOrArrayDefinition])
+    #  writes the data member QList<ObjectOrArrayDefinition>
+    #      QQmlJSOptimizations::m_objectAndArrayDefinitions
+    self.uglySide.call(
+        'ritual_set_19QQmlJSOptimizations27m_objectAndArrayDefinitions',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

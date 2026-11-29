@@ -16,6 +16,18 @@
     ],
     "ritual_own_ZN12QMenuPrivate19ScrollerTearOffItem10paintEventEP11QPaintEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_12QMenuPrivate19ScrollerTearOffItem11menuPrivate": [
+      "address", "address"
+    ],
+    "ritual_set_12QMenuPrivate19ScrollerTearOffItem11menuPrivate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QMenuPrivate19ScrollerTearOffItem10scrollType": [
+      "int", "address"
+    ],
+    "ritual_set_12QMenuPrivate19ScrollerTearOffItem10scrollType": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -47,7 +48,7 @@ class QIOOperationDataStorage(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QtPrivate::QIOOperationDataStorage that has a ritual
   and that Python can call so far, 5 names in all: 'isEmpty',
   'containsReadSpans', 'containsWriteSpans', 'containsByteArray',
-  'getByteArray'. It can be made from Python, in 2 ways; see '__init__'.
+  'getByteArray'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,7 +87,7 @@ class QIOOperationDataStorage(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 17 functions Qt declares: 1 a template.
+  1 of the 18 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -199,6 +200,18 @@ class QIOOperationDataStorage(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QIOOperationDataStorage:
+    """
+    Gives a new QtPrivate::QIOOperationDataStorage made by Qt's copy
+    constructor: a C++ QtPrivate::QIOOperationDataStorage of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QIOOperationDataStorage(self)
+
+  def __deepcopy__(self, memo: dict) -> QIOOperationDataStorage:
+    """As '__copy__': C++ copies a QtPrivate::QIOOperationDataStorage whole."""
+    return QIOOperationDataStorage(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -240,6 +253,31 @@ class QIOOperationDataStorage(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QIOOperationDataStorage, lambda: Rituals.call(
         'ritual_ZN9QtPrivate23QIOOperationDataStorageC1ERK10QByteArray',
         self._valueOf(a),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QIOOperationDataStorage) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::QIOOperationDataStorage::QIOOperationDataStorage(const
+    QtPrivate::QIOOperationDataStorage &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qiooperationdatastorage.html
+
+    Parameters
+    ----------
+
+    other : QIOOperationDataStorage
+      Passed on as a value: Qt reads the C++
+      QtPrivate::QIOOperationDataStorage, which stays Python's own.
+    """
+    #  QtPrivate::QIOOperationDataStorage::QIOOperationDataStorage(const
+    #      QtPrivate::QIOOperationDataStorage &other)
+    self._noteCreation(QIOOperationDataStorage, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate23QIOOperationDataStorageC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

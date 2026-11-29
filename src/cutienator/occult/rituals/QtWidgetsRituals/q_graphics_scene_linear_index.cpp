@@ -144,3 +144,45 @@ void ritual_own_ZN25QGraphicsSceneLinearIndex10removeItemEP13QGraphicsItem(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  reads the data member QList<QGraphicsItem *>
+//      QGraphicsSceneLinearIndex::m_items
+extern "C" Q_DECL_EXPORT
+QList<QGraphicsItem *> *ritual_get_25QGraphicsSceneLinearIndex7m_items(
+    QGraphicsSceneLinearIndex *self) {
+  return &self->m_items;
+}
+
+//  writes the data member QList<QGraphicsItem *>
+//      QGraphicsSceneLinearIndex::m_items
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGraphicsSceneLinearIndex7m_items(
+    QGraphicsSceneLinearIndex *self,
+    const QList<QGraphicsItem *> *value) {
+  self->m_items = *value;
+}
+
+//  reads the data member int QGraphicsSceneLinearIndex::m_numSortedElements
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QGraphicsSceneLinearIndex19m_numSortedElements(
+    QGraphicsSceneLinearIndex *self) {
+  return self->m_numSortedElements;
+}
+
+//  writes the data member int QGraphicsSceneLinearIndex::m_numSortedElements
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGraphicsSceneLinearIndex19m_numSortedElements(
+    QGraphicsSceneLinearIndex *self,
+    int value) {
+  self->m_numSortedElements = value;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

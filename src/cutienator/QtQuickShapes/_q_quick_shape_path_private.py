@@ -15,22 +15,23 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from . import QQuickShapePath
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QDebug
-  from . import QQuickShapePath
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDebug = WAIT['QDebug']
-  QQuickShapePath = WAIT['QQuickShapePath']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -48,7 +49,9 @@ class QQuickShapePathPrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQuickShapePathPrivate that has a ritual and that
   Python can call so far, 6 names in all: 'q_func', '_q_fillGradientChanged',
   '_q_strokeGradientChanged', '_q_fillItemDestroyed', 'writeToDebugStream',
-  'get'. It can be made from Python, in 1 way; see '__init__'.
+  'get'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QQuickShapePathPrivate that Python can read are attributes,
+  3 in all: 'dirty', 'sfp', 'pathHints'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -151,6 +154,14 @@ class QQuickShapePathPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickShapePathPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  dirty = Field()
+  sfp = Field()
+  pathHints = Field()
 
   #  Virtual Variables
 
@@ -158,9 +169,85 @@ class QQuickShapePathPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @dirty.GET
+  def _getDirty(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickShapePathPrivate::dirty'.
+    """
+    #  reads the data member int QQuickShapePathPrivate::dirty
+    return self.uglySide.call('ritual_get_22QQuickShapePathPrivate5dirty')
+
+  @sfp.GET
+  def _getSfp(self) -> QQuickShapeStrokeFillParams:
+    """
+    Reads Qt's data member 'QQuickShapeStrokeFillParams
+    QQuickShapePathPrivate::sfp' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickShapePathPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQuickShapeStrokeFillParams
+    #      QQuickShapePathPrivate::sfp
+    address = self.uglySide.call('ritual_get_22QQuickShapePathPrivate3sfp')
+    from . import QQuickShapeStrokeFillParams
+    return QQuickShapeStrokeFillParams._cuteInside(address, self)
+
+  @pathHints.GET
+  def _getPathHints(self) -> QQuickShapePath.PathHints:
+    """
+    Reads Qt's data member 'QQuickShapePath::PathHints
+    QQuickShapePathPrivate::pathHints'.
+    """
+    #  reads the data member QQuickShapePath::PathHints
+    #      QQuickShapePathPrivate::pathHints
+    return QQuickShapePath.PathHints(self.uglySide.call(
+        'ritual_get_22QQuickShapePathPrivate9pathHints',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @dirty.SET
+  def _setDirty(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickShapePathPrivate::dirty'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('dirty', value, int)
+    #  writes the data member int QQuickShapePathPrivate::dirty
+    self.uglySide.call('ritual_set_22QQuickShapePathPrivate5dirty', value)
+
+  @sfp.SET
+  def _setSfp(self, value: QQuickShapeStrokeFillParams) -> None:
+    """
+    Writes Qt's data member 'QQuickShapeStrokeFillParams
+    QQuickShapePathPrivate::sfp'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickShapeStrokeFillParams
+    if not isinstance(value, QQuickShapeStrokeFillParams):
+      raise TypeException('sfp', value, QQuickShapeStrokeFillParams)
+    #  writes the data member QQuickShapeStrokeFillParams
+    #      QQuickShapePathPrivate::sfp
+    self.uglySide.call(
+        'ritual_set_22QQuickShapePathPrivate3sfp', self._valueOf(value),
+    )
+
+  @pathHints.SET
+  def _setPathHints(self, value: QQuickShapePath.PathHints) -> None:
+    """
+    Writes Qt's data member 'QQuickShapePath::PathHints
+    QQuickShapePathPrivate::pathHints'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickShapePath.PathHints):
+      raise TypeException('pathHints', value, QQuickShapePath.PathHints)
+    #  writes the data member QQuickShapePath::PathHints
+    #      QQuickShapePathPrivate::pathHints
+    self.uglySide.call(
+        'ritual_set_22QQuickShapePathPrivate9pathHints', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -226,7 +313,6 @@ class QQuickShapePathPrivate(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(
         'ritual_ZN22QQuickShapePathPrivate6q_funcEv',
     )
-    from . import QQuickShapePath
     return QQuickShapePath._cuteAt(address)
 
   def _q_fillGradientChanged(self) -> None:

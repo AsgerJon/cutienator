@@ -232,6 +232,34 @@
     ],
     "ritual_ZN21QScxmlCompilerPrivate7currentEv": ["address", "address"],
     "ritual_ZN21QScxmlCompilerPrivate8previousEv": ["address", "address"],
-    "ritual_ZNK21QScxmlCompilerPrivate11hasPreviousEv": ["bool", "address"]
+    "ritual_ZNK21QScxmlCompilerPrivate11hasPreviousEv": ["bool", "address"],
+    "ritual_get_21QScxmlCompilerPrivate10m_fileName": ["text", "address"],
+    "ritual_set_21QScxmlCompilerPrivate10m_fileName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_21QScxmlCompilerPrivate14m_currentState": [
+      "address", "address"
+    ],
+    "ritual_set_21QScxmlCompilerPrivate14m_currentState": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QScxmlCompilerPrivate15m_defaultLoader": [
+      "address", "address"
+    ],
+    "ritual_set_21QScxmlCompilerPrivate15m_defaultLoader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QScxmlCompilerPrivate8m_loader": ["address", "address"],
+    "ritual_set_21QScxmlCompilerPrivate8m_loader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QScxmlCompilerPrivate8m_reader": ["address", "address"],
+    "ritual_set_21QScxmlCompilerPrivate8m_reader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QScxmlCompilerPrivate8m_errors": ["address", "address"],
+    "ritual_set_21QScxmlCompilerPrivate8m_errors": [
+      "nothing", "address", "address"
+    ]
   }
 }

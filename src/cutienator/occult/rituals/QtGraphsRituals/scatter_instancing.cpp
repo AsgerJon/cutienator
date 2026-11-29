@@ -151,3 +151,117 @@ QByteArray *ritual_ZN17ScatterInstancing17getInstanceBufferEPi(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))
+
+//  reads the data member QByteArray ScatterInstancing::m_instanceData
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_17ScatterInstancing14m_instanceData(
+    ScatterInstancing *self) {
+  return &self->m_instanceData;
+}
+
+//  writes the data member QByteArray ScatterInstancing::m_instanceData
+extern "C" Q_DECL_EXPORT
+void ritual_set_17ScatterInstancing14m_instanceData(
+    ScatterInstancing *self,
+    const QByteArray *value) {
+  self->m_instanceData = *value;
+}
+
+//  reads the data member QList<DataItemHolder>
+//      ScatterInstancing::m_dataArray
+extern "C" Q_DECL_EXPORT
+QList<DataItemHolder> *ritual_get_17ScatterInstancing11m_dataArray(
+    ScatterInstancing *self) {
+  return &self->m_dataArray;
+}
+
+//  writes the data member QList<DataItemHolder>
+//      ScatterInstancing::m_dataArray
+extern "C" Q_DECL_EXPORT
+void ritual_set_17ScatterInstancing11m_dataArray(
+    ScatterInstancing *self,
+    const QList<DataItemHolder> *value) {
+  self->m_dataArray = *value;
+}
+
+//  reads the data member QList<float> ScatterInstancing::m_customData
+extern "C" Q_DECL_EXPORT
+QList<float> *ritual_get_17ScatterInstancing12m_customData(
+    ScatterInstancing *self) {
+  return &self->m_customData;
+}
+
+//  writes the data member QList<float> ScatterInstancing::m_customData
+extern "C" Q_DECL_EXPORT
+void ritual_set_17ScatterInstancing12m_customData(
+    ScatterInstancing *self,
+    const QList<float> *value) {
+  self->m_customData = *value;
+}
+
+//  reads the data member int ScatterInstancing::m_instanceCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_17ScatterInstancing15m_instanceCount(
+    ScatterInstancing *self) {
+  return self->m_instanceCount;
+}
+
+//  writes the data member int ScatterInstancing::m_instanceCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_17ScatterInstancing15m_instanceCount(
+    ScatterInstancing *self,
+    int value) {
+  self->m_instanceCount = value;
+}
+
+//  reads the data member bool ScatterInstancing::m_dirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17ScatterInstancing7m_dirty(ScatterInstancing *self) {
+  return self->m_dirty;
+}
+
+//  writes the data member bool ScatterInstancing::m_dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_17ScatterInstancing7m_dirty(
+    ScatterInstancing *self,
+    bool value) {
+  self->m_dirty = value;
+}
+
+//  reads the data member bool ScatterInstancing::m_rangeGradient
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17ScatterInstancing15m_rangeGradient(
+    ScatterInstancing *self) {
+  return self->m_rangeGradient;
+}
+
+//  writes the data member bool ScatterInstancing::m_rangeGradient
+extern "C" Q_DECL_EXPORT
+void ritual_set_17ScatterInstancing15m_rangeGradient(
+    ScatterInstancing *self,
+    bool value) {
+  self->m_rangeGradient = value;
+}
+
+//  reads the data member qsizetype ScatterInstancing::m_previousHideIndex
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_17ScatterInstancing19m_previousHideIndex(
+    ScatterInstancing *self) {
+  return self->m_previousHideIndex;
+}
+
+//  writes the data member qsizetype ScatterInstancing::m_previousHideIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_17ScatterInstancing19m_previousHideIndex(
+    ScatterInstancing *self,
+    qsizetype value) {
+  self->m_previousHideIndex = value;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))

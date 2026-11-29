@@ -34,6 +34,10 @@
     "ritual_own_ZN17TimeoutTransition17componentCompleteEv": [
       "nothing", "address"
     ],
-    "ritual_drop_TimeoutTransition__QBindable_int": ["nothing", "address"]
+    "ritual_drop_TimeoutTransition__QBindable_int": ["nothing", "address"],
+    "ritual_get_17TimeoutTransition7m_timer": ["address", "address"],
+    "ritual_set_17TimeoutTransition7m_timer": [
+      "nothing", "address", "address"
+    ]
   }
 }

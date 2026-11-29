@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 
 class QArmatureData(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,10 @@ class QArmatureData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DCore::QArmatureData yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's Qt3DCore::QArmatureData yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DCore::QArmatureData that Python can read are attributes, 1 in all:
+  'skeletonId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +83,12 @@ class QArmatureData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::QArmatureData, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  skeletonId = Field()
 
   #  Virtual Variables
 
@@ -82,9 +96,38 @@ class QArmatureData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @skeletonId.GET
+  def _getSkeletonId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DCore::QArmatureData::skeletonId' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    Qt3DCore::QArmatureData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QNodeId Qt3DCore::QArmatureData::skeletonId
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore13QArmatureData10skeletonId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @skeletonId.SET
+  def _setSkeletonId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DCore::QArmatureData::skeletonId'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('skeletonId', value, Qt3DCore.QNodeId)
+    #  writes the data member QNodeId Qt3DCore::QArmatureData::skeletonId
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore13QArmatureData10skeletonId',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,9 +137,59 @@ class QArmatureData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QArmatureData:
+    """
+    Gives a new Qt3DCore::QArmatureData made by Qt's copy constructor: a C++
+    Qt3DCore::QArmatureData of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QArmatureData(self)
+
+  def __deepcopy__(self, memo: dict) -> QArmatureData:
+    """As '__copy__': C++ copies a Qt3DCore::QArmatureData whole."""
+    return QArmatureData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::QArmatureData::QArmatureData()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qarmaturedata.html#QArmatureData
+    """
+    #  Qt3DCore::QArmatureData::QArmatureData()
+    self._noteCreation(QArmatureData, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore13QArmatureDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QArmatureData) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::QArmatureData::QArmatureData(const Qt3DCore::QArmatureData
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qarmaturedata.html#QArmatureData
+
+    Parameters
+    ----------
+
+    other : QArmatureData
+      Passed on as a value: Qt reads the C++ Qt3DCore::QArmatureData, which
+      stays Python's own.
+    """
+    #  Qt3DCore::QArmatureData::QArmatureData(const Qt3DCore::QArmatureData
+    #      &other)
+    self._noteCreation(QArmatureData, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore13QArmatureDataC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

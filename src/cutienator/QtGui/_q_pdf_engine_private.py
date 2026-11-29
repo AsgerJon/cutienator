@@ -16,9 +16,12 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QPaintEnginePrivate, QPdfEngine
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -73,7 +76,17 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
   'writeDestsRoot', 'writeAttachmentRoot', 'writeNamesRoot', 'writeFonts',
   'embedFont', 'calcUserUnit', 'writePage', 'addXrefEntry', 'printString',
   'write', 'writeCompressed'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QPdfEnginePrivate that Python can read
+  are attributes, 42 in all: 'currentObject', 'currentPage', 'brushOrigin',
+  'brush', 'pen', 'clips', 'clipEnabled', 'allClipped', 'hasPen', 'hasBrush',
+  'simplePen', 'needsTransform', 'opacity', 'pdfVersion', 'colorModel',
+  'pdev', 'outDevice', 'ownsDevice', 'outputFileName', 'title', 'creator',
+  'author', 'documentId', 'embedFonts', 'resolution', 'outputIntent',
+  'm_pageLayout', 'xrefPositions', 'stream', 'streampos', 'pageRoot',
+  'namesRoot', 'destsRoot', 'attachmentsRoot', 'catalog', 'info',
+  'graphicsState', 'patternColorSpaceRGB', 'patternColorSpaceGrayscale',
+  'patternColorSpaceCMYK', 'pages', 'xmpDocumentMetadata'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -137,12 +150,491 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPdfEnginePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  currentObject = Field()
+  currentPage = Field()
+  brushOrigin = Field()
+  brush = Field()
+  pen = Field()
+  clips = Field()
+  clipEnabled = Field()
+  allClipped = Field()
+  hasPen = Field()
+  hasBrush = Field()
+  simplePen = Field()
+  needsTransform = Field()
+  opacity = Field()
+  pdfVersion = Field()
+  colorModel = Field()
+  pdev = Field()
+  outDevice = Field()
+  ownsDevice = Field()
+  outputFileName = Field()
+  title = Field()
+  creator = Field()
+  author = Field()
+  documentId = Field()
+  embedFonts = Field()
+  resolution = Field()
+  outputIntent = Field()
+  m_pageLayout = Field()
+  xrefPositions = Field()
+  stream = Field()
+  streampos = Field()
+  pageRoot = Field()
+  namesRoot = Field()
+  destsRoot = Field()
+  attachmentsRoot = Field()
+  catalog = Field()
+  info = Field()
+  graphicsState = Field()
+  patternColorSpaceRGB = Field()
+  patternColorSpaceGrayscale = Field()
+  patternColorSpaceCMYK = Field()
+  pages = Field()
+  xmpDocumentMetadata = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @currentObject.GET
+  def _getCurrentObject(self) -> int:
+    """
+    Reads Qt's data member 'int QPdfEnginePrivate::currentObject'.
+    """
+    #  reads the data member int QPdfEnginePrivate::currentObject
+    return self.uglySide.call(
+        'ritual_get_17QPdfEnginePrivate13currentObject',
+    )
+
+  @currentPage.GET
+  def _getCurrentPage(self) -> Optional[QPdfPage]:
+    """
+    Reads Qt's data member 'QPdfPage * QPdfEnginePrivate::currentPage'.
+    """
+    #  reads the data member QPdfPage * QPdfEnginePrivate::currentPage
+    address = self.uglySide.call(
+        'ritual_get_17QPdfEnginePrivate11currentPage',
+    )
+    from . import QPdfPage
+    return QPdfPage._cuteAt(address)
+
+  @brushOrigin.GET
+  def _getBrushOrigin(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QPdfEnginePrivate::brushOrigin' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QPdfEnginePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPointF QPdfEnginePrivate::brushOrigin
+    address = self.uglySide.call(
+        'ritual_get_17QPdfEnginePrivate11brushOrigin',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @brush.GET
+  def _getBrush(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush QPdfEnginePrivate::brush' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QPdfEnginePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QBrush QPdfEnginePrivate::brush
+    address = self.uglySide.call('ritual_get_17QPdfEnginePrivate5brush')
+    from . import QBrush
+    return QBrush._cuteInside(address, self)
+
+  @pen.GET
+  def _getPen(self) -> QPen:
+    """
+    Reads Qt's data member 'QPen QPdfEnginePrivate::pen' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QPdfEnginePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPen QPdfEnginePrivate::pen
+    address = self.uglySide.call('ritual_get_17QPdfEnginePrivate3pen')
+    from . import QPen
+    return QPen._cuteInside(address, self)
+
+  @clips.GET
+  def _getClips(self) -> QList[QPainterPath]:
+    """
+    Reads Qt's data member 'QList<QPainterPath> QPdfEnginePrivate::clips' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPdfEnginePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QPainterPath> QPdfEnginePrivate::clips
+    address = self.uglySide.call('ritual_get_17QPdfEnginePrivate5clips')
+    from . import QPainterPath
+    return QList[QPainterPath]._cuteInside(address, self)
+
+  @clipEnabled.GET
+  def _getClipEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPdfEnginePrivate::clipEnabled'.
+    """
+    #  reads the data member bool QPdfEnginePrivate::clipEnabled
+    return self.uglySide.call('ritual_get_17QPdfEnginePrivate11clipEnabled')
+
+  @allClipped.GET
+  def _getAllClipped(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPdfEnginePrivate::allClipped'.
+    """
+    #  reads the data member bool QPdfEnginePrivate::allClipped
+    return self.uglySide.call('ritual_get_17QPdfEnginePrivate10allClipped')
+
+  @hasPen.GET
+  def _getHasPen(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPdfEnginePrivate::hasPen'.
+    """
+    #  reads the data member bool QPdfEnginePrivate::hasPen
+    return self.uglySide.call('ritual_get_17QPdfEnginePrivate6hasPen')
+
+  @hasBrush.GET
+  def _getHasBrush(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPdfEnginePrivate::hasBrush'.
+    """
+    #  reads the data member bool QPdfEnginePrivate::hasBrush
+    return self.uglySide.call('ritual_get_17QPdfEnginePrivate8hasBrush')
+
+  @simplePen.GET
+  def _getSimplePen(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPdfEnginePrivate::simplePen'.
+    """
+    #  reads the data member bool QPdfEnginePrivate::simplePen
+    return self.uglySide.call('ritual_get_17QPdfEnginePrivate9simplePen')
+
+  @needsTransform.GET
+  def _getNeedsTransform(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPdfEnginePrivate::needsTransform'.
+    """
+    #  reads the data member bool QPdfEnginePrivate::needsTransform
+    return self.uglySide.call(
+        'ritual_get_17QPdfEnginePrivate14needsTransform',
+    )
+
+  @opacity.GET
+  def _getOpacity(self) -> float:
+    """
+    Reads Qt's data member 'qreal QPdfEnginePrivate::opacity'.
+    """
+    #  reads the data member qreal QPdfEnginePrivate::opacity
+    return self.uglySide.call('ritual_get_17QPdfEnginePrivate7opacity')
+
+  @pdfVersion.GET
+  def _getPdfVersion(self) -> QPdfEngine.PdfVersion:
+    """
+    Reads Qt's data member 'QPdfEngine::PdfVersion
+    QPdfEnginePrivate::pdfVersion'.
+    """
+    #  reads the data member QPdfEngine::PdfVersion
+    #      QPdfEnginePrivate::pdfVersion
+    return QPdfEngine.PdfVersion(self.uglySide.call(
+        'ritual_get_17QPdfEnginePrivate10pdfVersion',
+    ))
+
+  @colorModel.GET
+  def _getColorModel(self) -> QPdfEngine.ColorModel:
+    """
+    Reads Qt's data member 'QPdfEngine::ColorModel
+    QPdfEnginePrivate::colorModel'.
+    """
+    #  reads the data member QPdfEngine::ColorModel
+    #      QPdfEnginePrivate::colorModel
+    return QPdfEngine.ColorModel(self.uglySide.call(
+        'ritual_get_17QPdfEnginePrivate10colorModel',
+    ))
+
+  @pdev.GET
+  def _getPdev(self) -> Optional[QPaintDevice]:
+    """
+    Reads Qt's data member 'QPaintDevice * QPdfEnginePrivate::pdev'.
+    """
+    #  reads the data member QPaintDevice * QPdfEnginePrivate::pdev
+    address = self.uglySide.call('ritual_get_17QPdfEnginePrivate4pdev')
+    from . import QPaintDevice
+    return QPaintDevice._cuteAt(address)
+
+  @outDevice.GET
+  def _getOutDevice(self) -> Optional[QIODevice]:
+    """
+    Reads Qt's data member 'QIODevice * QPdfEnginePrivate::outDevice'.
+    """
+    #  reads the data member QIODevice * QPdfEnginePrivate::outDevice
+    address = self.uglySide.call('ritual_get_17QPdfEnginePrivate9outDevice')
+    from ..QtCore import QIODevice
+    return QIODevice._cuteAt(address)
+
+  @ownsDevice.GET
+  def _getOwnsDevice(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPdfEnginePrivate::ownsDevice'.
+    """
+    #  reads the data member bool QPdfEnginePrivate::ownsDevice
+    return self.uglySide.call('ritual_get_17QPdfEnginePrivate10ownsDevice')
+
+  @outputFileName.GET
+  def _getOutputFileName(self) -> str:
+    """
+    Reads Qt's data member 'QString QPdfEnginePrivate::outputFileName'.
+    """
+    #  reads the data member QString QPdfEnginePrivate::outputFileName
+    return self.uglySide.call(
+        'ritual_get_17QPdfEnginePrivate14outputFileName',
+    )
+
+  @title.GET
+  def _getTitle(self) -> str:
+    """
+    Reads Qt's data member 'QString QPdfEnginePrivate::title'.
+    """
+    #  reads the data member QString QPdfEnginePrivate::title
+    return self.uglySide.call('ritual_get_17QPdfEnginePrivate5title')
+
+  @creator.GET
+  def _getCreator(self) -> str:
+    """
+    Reads Qt's data member 'QString QPdfEnginePrivate::creator'.
+    """
+    #  reads the data member QString QPdfEnginePrivate::creator
+    return self.uglySide.call('ritual_get_17QPdfEnginePrivate7creator')
+
+  @author.GET
+  def _getAuthor(self) -> str:
+    """
+    Reads Qt's data member 'QString QPdfEnginePrivate::author'.
+    """
+    #  reads the data member QString QPdfEnginePrivate::author
+    return self.uglySide.call('ritual_get_17QPdfEnginePrivate6author')
+
+  @documentId.GET
+  def _getDocumentId(self) -> QUuid:
+    """
+    Reads Qt's data member 'QUuid QPdfEnginePrivate::documentId' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QPdfEnginePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QUuid QPdfEnginePrivate::documentId
+    address = self.uglySide.call(
+        'ritual_get_17QPdfEnginePrivate10documentId',
+    )
+    from ..QtCore import QUuid
+    return QUuid._cuteInside(address, self)
+
+  @embedFonts.GET
+  def _getEmbedFonts(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPdfEnginePrivate::embedFonts'.
+    """
+    #  reads the data member bool QPdfEnginePrivate::embedFonts
+    return self.uglySide.call('ritual_get_17QPdfEnginePrivate10embedFonts')
+
+  @resolution.GET
+  def _getResolution(self) -> int:
+    """
+    Reads Qt's data member 'int QPdfEnginePrivate::resolution'.
+    """
+    #  reads the data member int QPdfEnginePrivate::resolution
+    return self.uglySide.call('ritual_get_17QPdfEnginePrivate10resolution')
+
+  @outputIntent.GET
+  def _getOutputIntent(self) -> QPdfOutputIntent:
+    """
+    Reads Qt's data member 'QPdfOutputIntent QPdfEnginePrivate::outputIntent'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QPdfEnginePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPdfOutputIntent QPdfEnginePrivate::outputIntent
+    address = self.uglySide.call(
+        'ritual_get_17QPdfEnginePrivate12outputIntent',
+    )
+    from . import QPdfOutputIntent
+    return QPdfOutputIntent._cuteInside(address, self)
+
+  @m_pageLayout.GET
+  def _getM_pageLayout(self) -> QPageLayout:
+    """
+    Reads Qt's data member 'QPageLayout QPdfEnginePrivate::m_pageLayout' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPdfEnginePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPageLayout QPdfEnginePrivate::m_pageLayout
+    address = self.uglySide.call(
+        'ritual_get_17QPdfEnginePrivate12m_pageLayout',
+    )
+    from . import QPageLayout
+    return QPageLayout._cuteInside(address, self)
+
+  @xrefPositions.GET
+  def _getXrefPositions(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> QPdfEnginePrivate::xrefPositions' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPdfEnginePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<int> QPdfEnginePrivate::xrefPositions
+    address = self.uglySide.call(
+        'ritual_get_17QPdfEnginePrivate13xrefPositions',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @stream.GET
+  def _getStream(self) -> Optional[QDataStream]:
+    """
+    Reads Qt's data member 'QDataStream * QPdfEnginePrivate::stream'.
+    """
+    #  reads the data member QDataStream * QPdfEnginePrivate::stream
+    address = self.uglySide.call('ritual_get_17QPdfEnginePrivate6stream')
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
+  @streampos.GET
+  def _getStreampos(self) -> int:
+    """
+    Reads Qt's data member 'int QPdfEnginePrivate::streampos'.
+    """
+    #  reads the data member int QPdfEnginePrivate::streampos
+    return self.uglySide.call('ritual_get_17QPdfEnginePrivate9streampos')
+
+  @pageRoot.GET
+  def _getPageRoot(self) -> int:
+    """
+    Reads Qt's data member 'int QPdfEnginePrivate::pageRoot'.
+    """
+    #  reads the data member int QPdfEnginePrivate::pageRoot
+    return self.uglySide.call('ritual_get_17QPdfEnginePrivate8pageRoot')
+
+  @namesRoot.GET
+  def _getNamesRoot(self) -> int:
+    """
+    Reads Qt's data member 'int QPdfEnginePrivate::namesRoot'.
+    """
+    #  reads the data member int QPdfEnginePrivate::namesRoot
+    return self.uglySide.call('ritual_get_17QPdfEnginePrivate9namesRoot')
+
+  @destsRoot.GET
+  def _getDestsRoot(self) -> int:
+    """
+    Reads Qt's data member 'int QPdfEnginePrivate::destsRoot'.
+    """
+    #  reads the data member int QPdfEnginePrivate::destsRoot
+    return self.uglySide.call('ritual_get_17QPdfEnginePrivate9destsRoot')
+
+  @attachmentsRoot.GET
+  def _getAttachmentsRoot(self) -> int:
+    """
+    Reads Qt's data member 'int QPdfEnginePrivate::attachmentsRoot'.
+    """
+    #  reads the data member int QPdfEnginePrivate::attachmentsRoot
+    return self.uglySide.call(
+        'ritual_get_17QPdfEnginePrivate15attachmentsRoot',
+    )
+
+  @catalog.GET
+  def _getCatalog(self) -> int:
+    """
+    Reads Qt's data member 'int QPdfEnginePrivate::catalog'.
+    """
+    #  reads the data member int QPdfEnginePrivate::catalog
+    return self.uglySide.call('ritual_get_17QPdfEnginePrivate7catalog')
+
+  @info.GET
+  def _getInfo(self) -> int:
+    """
+    Reads Qt's data member 'int QPdfEnginePrivate::info'.
+    """
+    #  reads the data member int QPdfEnginePrivate::info
+    return self.uglySide.call('ritual_get_17QPdfEnginePrivate4info')
+
+  @graphicsState.GET
+  def _getGraphicsState(self) -> int:
+    """
+    Reads Qt's data member 'int QPdfEnginePrivate::graphicsState'.
+    """
+    #  reads the data member int QPdfEnginePrivate::graphicsState
+    return self.uglySide.call(
+        'ritual_get_17QPdfEnginePrivate13graphicsState',
+    )
+
+  @patternColorSpaceRGB.GET
+  def _getPatternColorSpaceRGB(self) -> int:
+    """
+    Reads Qt's data member 'int QPdfEnginePrivate::patternColorSpaceRGB'.
+    """
+    #  reads the data member int QPdfEnginePrivate::patternColorSpaceRGB
+    return self.uglySide.call(
+        'ritual_get_17QPdfEnginePrivate20patternColorSpaceRGB',
+    )
+
+  @patternColorSpaceGrayscale.GET
+  def _getPatternColorSpaceGrayscale(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QPdfEnginePrivate::patternColorSpaceGrayscale'.
+    """
+    #  reads the data member int
+    #      QPdfEnginePrivate::patternColorSpaceGrayscale
+    return self.uglySide.call(
+        'ritual_get_17QPdfEnginePrivate26patternColorSpaceGrayscale',
+    )
+
+  @patternColorSpaceCMYK.GET
+  def _getPatternColorSpaceCMYK(self) -> int:
+    """
+    Reads Qt's data member 'int QPdfEnginePrivate::patternColorSpaceCMYK'.
+    """
+    #  reads the data member int QPdfEnginePrivate::patternColorSpaceCMYK
+    return self.uglySide.call(
+        'ritual_get_17QPdfEnginePrivate21patternColorSpaceCMYK',
+    )
+
+  @pages.GET
+  def _getPages(self) -> QList['quint32']:
+    """
+    Reads Qt's data member 'QList<uint> QPdfEnginePrivate::pages' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QPdfEnginePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<uint> QPdfEnginePrivate::pages
+    address = self.uglySide.call('ritual_get_17QPdfEnginePrivate5pages')
+    return QList['quint32']._cuteInside(address, self)
+
+  @xmpDocumentMetadata.GET
+  def _getXmpDocumentMetadata(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QPdfEnginePrivate::xmpDocumentMetadata' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QPdfEnginePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QPdfEnginePrivate::xmpDocumentMetadata
+    address = self.uglySide.call(
+        'ritual_get_17QPdfEnginePrivate19xmpDocumentMetadata',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
 
   def pageMatrix(self) -> QTransform:
     """
@@ -209,6 +701,549 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @currentObject.SET
+  def _setCurrentObject(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPdfEnginePrivate::currentObject'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentObject', value, int)
+    #  writes the data member int QPdfEnginePrivate::currentObject
+    self.uglySide.call(
+        'ritual_set_17QPdfEnginePrivate13currentObject', value,
+    )
+
+  @currentPage.SET
+  def _setCurrentPage(self, value: QPdfPage) -> None:
+    """
+    Writes Qt's data member 'QPdfPage * QPdfEnginePrivate::currentPage'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPdfPage
+    if not isinstance(value, (QPdfPage, NoneType)):
+      raise TypeException('currentPage', value, QPdfPage, NoneType)
+    #  writes the data member QPdfPage * QPdfEnginePrivate::currentPage
+    self.uglySide.call(
+        'ritual_set_17QPdfEnginePrivate11currentPage',
+        self._addressOf(value),
+    )
+
+  @brushOrigin.SET
+  def _setBrushOrigin(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QPdfEnginePrivate::brushOrigin'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('brushOrigin', value, QPointF)
+    #  writes the data member QPointF QPdfEnginePrivate::brushOrigin
+    self.uglySide.call(
+        'ritual_set_17QPdfEnginePrivate11brushOrigin',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @brush.SET
+  def _setBrush(self, value: QBrush) -> None:
+    """
+    Writes Qt's data member 'QBrush QPdfEnginePrivate::brush'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QBrush
+    if not isinstance(value, QBrush):
+      raise TypeException('brush', value, QBrush)
+    #  writes the data member QBrush QPdfEnginePrivate::brush
+    self.uglySide.call(
+        'ritual_set_17QPdfEnginePrivate5brush', self._valueOf(value),
+    )
+
+  @pen.SET
+  def _setPen(self, value: QPen) -> None:
+    """
+    Writes Qt's data member 'QPen QPdfEnginePrivate::pen'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QPen
+    if not isinstance(value, QPen):
+      raise TypeException('pen', value, QPen)
+    #  writes the data member QPen QPdfEnginePrivate::pen
+    self.uglySide.call(
+        'ritual_set_17QPdfEnginePrivate3pen', self._valueOf(value),
+    )
+
+  @clips.SET
+  def _setClips(self, value: QList[QPainterPath]) -> None:
+    """
+    Writes Qt's data member 'QList<QPainterPath> QPdfEnginePrivate::clips'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPainterPath
+    if isinstance(value, (list, tuple)):
+      value = QList[QPainterPath](value)
+    if not isinstance(value, QList[QPainterPath]):
+      raise TypeException('clips', value, QList[QPainterPath])
+    #  writes the data member QList<QPainterPath> QPdfEnginePrivate::clips
+    self.uglySide.call(
+        'ritual_set_17QPdfEnginePrivate5clips', self._valueOf(value),
+    )
+
+  @clipEnabled.SET
+  def _setClipEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPdfEnginePrivate::clipEnabled'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('clipEnabled', value, bool)
+    #  writes the data member bool QPdfEnginePrivate::clipEnabled
+    self.uglySide.call('ritual_set_17QPdfEnginePrivate11clipEnabled', value)
+
+  @allClipped.SET
+  def _setAllClipped(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPdfEnginePrivate::allClipped'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('allClipped', value, bool)
+    #  writes the data member bool QPdfEnginePrivate::allClipped
+    self.uglySide.call('ritual_set_17QPdfEnginePrivate10allClipped', value)
+
+  @hasPen.SET
+  def _setHasPen(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPdfEnginePrivate::hasPen'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasPen', value, bool)
+    #  writes the data member bool QPdfEnginePrivate::hasPen
+    self.uglySide.call('ritual_set_17QPdfEnginePrivate6hasPen', value)
+
+  @hasBrush.SET
+  def _setHasBrush(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPdfEnginePrivate::hasBrush'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasBrush', value, bool)
+    #  writes the data member bool QPdfEnginePrivate::hasBrush
+    self.uglySide.call('ritual_set_17QPdfEnginePrivate8hasBrush', value)
+
+  @simplePen.SET
+  def _setSimplePen(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPdfEnginePrivate::simplePen'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('simplePen', value, bool)
+    #  writes the data member bool QPdfEnginePrivate::simplePen
+    self.uglySide.call('ritual_set_17QPdfEnginePrivate9simplePen', value)
+
+  @needsTransform.SET
+  def _setNeedsTransform(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPdfEnginePrivate::needsTransform'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('needsTransform', value, bool)
+    #  writes the data member bool QPdfEnginePrivate::needsTransform
+    self.uglySide.call(
+        'ritual_set_17QPdfEnginePrivate14needsTransform', value,
+    )
+
+  @opacity.SET
+  def _setOpacity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QPdfEnginePrivate::opacity'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('opacity', value, int, float)
+    #  writes the data member qreal QPdfEnginePrivate::opacity
+    self.uglySide.call('ritual_set_17QPdfEnginePrivate7opacity', value)
+
+  @pdfVersion.SET
+  def _setPdfVersion(self, value: QPdfEngine.PdfVersion) -> None:
+    """
+    Writes Qt's data member 'QPdfEngine::PdfVersion
+    QPdfEnginePrivate::pdfVersion'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QPdfEngine.PdfVersion):
+      raise TypeException('pdfVersion', value, QPdfEngine.PdfVersion)
+    #  writes the data member QPdfEngine::PdfVersion
+    #      QPdfEnginePrivate::pdfVersion
+    self.uglySide.call(
+        'ritual_set_17QPdfEnginePrivate10pdfVersion', value.value,
+    )
+
+  @colorModel.SET
+  def _setColorModel(self, value: QPdfEngine.ColorModel) -> None:
+    """
+    Writes Qt's data member 'QPdfEngine::ColorModel
+    QPdfEnginePrivate::colorModel'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QPdfEngine.ColorModel):
+      raise TypeException('colorModel', value, QPdfEngine.ColorModel)
+    #  writes the data member QPdfEngine::ColorModel
+    #      QPdfEnginePrivate::colorModel
+    self.uglySide.call(
+        'ritual_set_17QPdfEnginePrivate10colorModel', value.value,
+    )
+
+  @pdev.SET
+  def _setPdev(self, value: QPaintDevice) -> None:
+    """
+    Writes Qt's data member 'QPaintDevice * QPdfEnginePrivate::pdev'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPaintDevice
+    if not isinstance(value, (QPaintDevice, NoneType)):
+      raise TypeException('pdev', value, QPaintDevice, NoneType)
+    #  writes the data member QPaintDevice * QPdfEnginePrivate::pdev
+    self.uglySide.call(
+        'ritual_set_17QPdfEnginePrivate4pdev',
+        self._addressOf(value, 'QPaintDevice'),
+    )
+
+  @outDevice.SET
+  def _setOutDevice(self, value: QIODevice) -> None:
+    """
+    Writes Qt's data member 'QIODevice * QPdfEnginePrivate::outDevice'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QIODevice
+    if not isinstance(value, (QIODevice, NoneType)):
+      raise TypeException('outDevice', value, QIODevice, NoneType)
+    #  writes the data member QIODevice * QPdfEnginePrivate::outDevice
+    self.uglySide.call(
+        'ritual_set_17QPdfEnginePrivate9outDevice', self._addressOf(value),
+    )
+
+  @ownsDevice.SET
+  def _setOwnsDevice(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPdfEnginePrivate::ownsDevice'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('ownsDevice', value, bool)
+    #  writes the data member bool QPdfEnginePrivate::ownsDevice
+    self.uglySide.call('ritual_set_17QPdfEnginePrivate10ownsDevice', value)
+
+  @outputFileName.SET
+  def _setOutputFileName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QPdfEnginePrivate::outputFileName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('outputFileName', value, str)
+    #  writes the data member QString QPdfEnginePrivate::outputFileName
+    self.uglySide.call(
+        'ritual_set_17QPdfEnginePrivate14outputFileName', value,
+    )
+
+  @title.SET
+  def _setTitle(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QPdfEnginePrivate::title'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('title', value, str)
+    #  writes the data member QString QPdfEnginePrivate::title
+    self.uglySide.call('ritual_set_17QPdfEnginePrivate5title', value)
+
+  @creator.SET
+  def _setCreator(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QPdfEnginePrivate::creator'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('creator', value, str)
+    #  writes the data member QString QPdfEnginePrivate::creator
+    self.uglySide.call('ritual_set_17QPdfEnginePrivate7creator', value)
+
+  @author.SET
+  def _setAuthor(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QPdfEnginePrivate::author'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('author', value, str)
+    #  writes the data member QString QPdfEnginePrivate::author
+    self.uglySide.call('ritual_set_17QPdfEnginePrivate6author', value)
+
+  @documentId.SET
+  def _setDocumentId(self, value: QUuid) -> None:
+    """
+    Writes Qt's data member 'QUuid QPdfEnginePrivate::documentId'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUuid
+    if not isinstance(value, QUuid):
+      raise TypeException('documentId', value, QUuid)
+    #  writes the data member QUuid QPdfEnginePrivate::documentId
+    self.uglySide.call(
+        'ritual_set_17QPdfEnginePrivate10documentId', self._valueOf(value),
+    )
+
+  @embedFonts.SET
+  def _setEmbedFonts(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPdfEnginePrivate::embedFonts'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('embedFonts', value, bool)
+    #  writes the data member bool QPdfEnginePrivate::embedFonts
+    self.uglySide.call('ritual_set_17QPdfEnginePrivate10embedFonts', value)
+
+  @resolution.SET
+  def _setResolution(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPdfEnginePrivate::resolution'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('resolution', value, int)
+    #  writes the data member int QPdfEnginePrivate::resolution
+    self.uglySide.call('ritual_set_17QPdfEnginePrivate10resolution', value)
+
+  @outputIntent.SET
+  def _setOutputIntent(self, value: QPdfOutputIntent) -> None:
+    """
+    Writes Qt's data member 'QPdfOutputIntent
+    QPdfEnginePrivate::outputIntent'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QPdfOutputIntent
+    if not isinstance(value, QPdfOutputIntent):
+      raise TypeException('outputIntent', value, QPdfOutputIntent)
+    #  writes the data member QPdfOutputIntent
+    #      QPdfEnginePrivate::outputIntent
+    self.uglySide.call(
+        'ritual_set_17QPdfEnginePrivate12outputIntent', self._valueOf(value),
+    )
+
+  @m_pageLayout.SET
+  def _setM_pageLayout(self, value: QPageLayout) -> None:
+    """
+    Writes Qt's data member 'QPageLayout QPdfEnginePrivate::m_pageLayout'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPageLayout
+    if not isinstance(value, QPageLayout):
+      raise TypeException('m_pageLayout', value, QPageLayout)
+    #  writes the data member QPageLayout QPdfEnginePrivate::m_pageLayout
+    self.uglySide.call(
+        'ritual_set_17QPdfEnginePrivate12m_pageLayout', self._valueOf(value),
+    )
+
+  @xrefPositions.SET
+  def _setXrefPositions(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int> QPdfEnginePrivate::xrefPositions'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('xrefPositions', value, QList[int])
+    #  writes the data member QList<int> QPdfEnginePrivate::xrefPositions
+    self.uglySide.call(
+        'ritual_set_17QPdfEnginePrivate13xrefPositions',
+        self._valueOf(value),
+    )
+
+  @stream.SET
+  def _setStream(self, value: QDataStream) -> None:
+    """
+    Writes Qt's data member 'QDataStream * QPdfEnginePrivate::stream'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QDataStream
+    if not isinstance(value, (QDataStream, NoneType)):
+      raise TypeException('stream', value, QDataStream, NoneType)
+    #  writes the data member QDataStream * QPdfEnginePrivate::stream
+    self.uglySide.call(
+        'ritual_set_17QPdfEnginePrivate6stream', self._addressOf(value),
+    )
+
+  @streampos.SET
+  def _setStreampos(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPdfEnginePrivate::streampos'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('streampos', value, int)
+    #  writes the data member int QPdfEnginePrivate::streampos
+    self.uglySide.call('ritual_set_17QPdfEnginePrivate9streampos', value)
+
+  @pageRoot.SET
+  def _setPageRoot(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPdfEnginePrivate::pageRoot'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pageRoot', value, int)
+    #  writes the data member int QPdfEnginePrivate::pageRoot
+    self.uglySide.call('ritual_set_17QPdfEnginePrivate8pageRoot', value)
+
+  @namesRoot.SET
+  def _setNamesRoot(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPdfEnginePrivate::namesRoot'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('namesRoot', value, int)
+    #  writes the data member int QPdfEnginePrivate::namesRoot
+    self.uglySide.call('ritual_set_17QPdfEnginePrivate9namesRoot', value)
+
+  @destsRoot.SET
+  def _setDestsRoot(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPdfEnginePrivate::destsRoot'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('destsRoot', value, int)
+    #  writes the data member int QPdfEnginePrivate::destsRoot
+    self.uglySide.call('ritual_set_17QPdfEnginePrivate9destsRoot', value)
+
+  @attachmentsRoot.SET
+  def _setAttachmentsRoot(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPdfEnginePrivate::attachmentsRoot'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('attachmentsRoot', value, int)
+    #  writes the data member int QPdfEnginePrivate::attachmentsRoot
+    self.uglySide.call(
+        'ritual_set_17QPdfEnginePrivate15attachmentsRoot', value,
+    )
+
+  @catalog.SET
+  def _setCatalog(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPdfEnginePrivate::catalog'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('catalog', value, int)
+    #  writes the data member int QPdfEnginePrivate::catalog
+    self.uglySide.call('ritual_set_17QPdfEnginePrivate7catalog', value)
+
+  @info.SET
+  def _setInfo(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPdfEnginePrivate::info'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('info', value, int)
+    #  writes the data member int QPdfEnginePrivate::info
+    self.uglySide.call('ritual_set_17QPdfEnginePrivate4info', value)
+
+  @graphicsState.SET
+  def _setGraphicsState(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPdfEnginePrivate::graphicsState'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('graphicsState', value, int)
+    #  writes the data member int QPdfEnginePrivate::graphicsState
+    self.uglySide.call(
+        'ritual_set_17QPdfEnginePrivate13graphicsState', value,
+    )
+
+  @patternColorSpaceRGB.SET
+  def _setPatternColorSpaceRGB(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPdfEnginePrivate::patternColorSpaceRGB'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('patternColorSpaceRGB', value, int)
+    #  writes the data member int QPdfEnginePrivate::patternColorSpaceRGB
+    self.uglySide.call(
+        'ritual_set_17QPdfEnginePrivate20patternColorSpaceRGB', value,
+    )
+
+  @patternColorSpaceGrayscale.SET
+  def _setPatternColorSpaceGrayscale(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QPdfEnginePrivate::patternColorSpaceGrayscale'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('patternColorSpaceGrayscale', value, int)
+    #  writes the data member int
+    #      QPdfEnginePrivate::patternColorSpaceGrayscale
+    self.uglySide.call(
+        'ritual_set_17QPdfEnginePrivate26patternColorSpaceGrayscale', value,
+    )
+
+  @patternColorSpaceCMYK.SET
+  def _setPatternColorSpaceCMYK(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPdfEnginePrivate::patternColorSpaceCMYK'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('patternColorSpaceCMYK', value, int)
+    #  writes the data member int QPdfEnginePrivate::patternColorSpaceCMYK
+    self.uglySide.call(
+        'ritual_set_17QPdfEnginePrivate21patternColorSpaceCMYK', value,
+    )
+
+  @pages.SET
+  def _setPages(self, value: QList['quint32']) -> None:
+    """
+    Writes Qt's data member 'QList<uint> QPdfEnginePrivate::pages'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['quint32'](value)
+    if not isinstance(value, QList['quint32']):
+      raise TypeException('pages', value, QList['quint32'])
+    #  writes the data member QList<uint> QPdfEnginePrivate::pages
+    self.uglySide.call(
+        'ritual_set_17QPdfEnginePrivate5pages', self._valueOf(value),
+    )
+
+  @xmpDocumentMetadata.SET
+  def _setXmpDocumentMetadata(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QPdfEnginePrivate::xmpDocumentMetadata'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('xmpDocumentMetadata', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QPdfEnginePrivate::xmpDocumentMetadata
+    self.uglySide.call(
+        'ritual_set_17QPdfEnginePrivate19xmpDocumentMetadata',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -791,9 +1826,8 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
         self._valueOf(data),
     )
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def writeCompressed(self, src: Optional[str], len: int) -> int:
+  @overload(bytes)
+  def writeCompressed(self, src: bytes) -> int:
     """
     Calls Qt's 'int QPdfEnginePrivate::writeCompressed(const char *src, int
     len)'.
@@ -804,16 +1838,13 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
     Parameters
     ----------
 
-    src : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    src : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  int QPdfEnginePrivate::writeCompressed(const char *src, int len)
     return self.uglySide.call(
-        'ritual_ZN17QPdfEnginePrivate15writeCompressedEPKci',
-        self._bytesOf(src), len,
+        'ritual_ZN17QPdfEnginePrivate15writeCompressedEPKci', src, len(src),
     )
 
   @overload(QByteArray)

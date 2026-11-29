@@ -14,6 +14,18 @@
       "nothing", "address", "address"
     ],
     "ritual_ZNK11QSGClipNode8clipRectEv": ["address", "address"],
-    "ritual_take_QSGClipNode": ["bool", "address", "chars", "address"]
+    "ritual_take_QSGClipNode": ["bool", "address", "chars", "address"],
+    "ritual_get_11QSGClipNode16m_is_rectangular": ["unsigned int", "address"],
+    "ritual_set_11QSGClipNode16m_is_rectangular": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QSGClipNode10m_reserved": ["unsigned int", "address"],
+    "ritual_set_11QSGClipNode10m_reserved": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QSGClipNode11m_clip_rect": ["address", "address"],
+    "ritual_set_11QSGClipNode11m_clip_rect": [
+      "nothing", "address", "address"
+    ]
   }
 }

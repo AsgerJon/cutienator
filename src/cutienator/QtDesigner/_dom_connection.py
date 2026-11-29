@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -55,6 +57,9 @@ class DomConnection(CuteMixin, metaclass=MetaCute):
   'setElementSlot', 'hasElementSlot', 'clearElementSlot', 'elementHints',
   'takeElementHints', 'setElementHints', 'hasElementHints',
   'clearElementHints'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's DomConnection that Python can read are attributes,
+  6 in all: 'm_children', 'm_sender', 'm_signal', 'm_receiver', 'm_slot',
+  'm_hints'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,12 +102,73 @@ class DomConnection(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomConnection, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_children = Field()
+  m_sender = Field()
+  m_signal = Field()
+  m_receiver = Field()
+  m_slot = Field()
+  m_hints = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.GET
+  def _getM_children(self) -> int:
+    """
+    Reads Qt's data member 'uint DomConnection::m_children'.
+    """
+    #  reads the data member uint DomConnection::m_children
+    return self.uglySide.call('ritual_get_13DomConnection10m_children')
+
+  @m_sender.GET
+  def _getM_sender(self) -> str:
+    """
+    Reads Qt's data member 'QString DomConnection::m_sender'.
+    """
+    #  reads the data member QString DomConnection::m_sender
+    return self.uglySide.call('ritual_get_13DomConnection8m_sender')
+
+  @m_signal.GET
+  def _getM_signal(self) -> str:
+    """
+    Reads Qt's data member 'QString DomConnection::m_signal'.
+    """
+    #  reads the data member QString DomConnection::m_signal
+    return self.uglySide.call('ritual_get_13DomConnection8m_signal')
+
+  @m_receiver.GET
+  def _getM_receiver(self) -> str:
+    """
+    Reads Qt's data member 'QString DomConnection::m_receiver'.
+    """
+    #  reads the data member QString DomConnection::m_receiver
+    return self.uglySide.call('ritual_get_13DomConnection10m_receiver')
+
+  @m_slot.GET
+  def _getM_slot(self) -> str:
+    """
+    Reads Qt's data member 'QString DomConnection::m_slot'.
+    """
+    #  reads the data member QString DomConnection::m_slot
+    return self.uglySide.call('ritual_get_13DomConnection6m_slot')
+
+  @m_hints.GET
+  def _getM_hints(self) -> Optional[DomConnectionHints]:
+    """
+    Reads Qt's data member 'DomConnectionHints * DomConnection::m_hints'.
+    """
+    #  reads the data member DomConnectionHints * DomConnection::m_hints
+    address = self.uglySide.call('ritual_get_13DomConnection7m_hints')
+    from . import DomConnectionHints
+    return DomConnectionHints._cuteAt(address)
 
   def elementSender(self) -> str:
     """
@@ -239,6 +305,75 @@ class DomConnection(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.SET
+  def _setM_children(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint DomConnection::m_children'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_children', value, int)
+    #  writes the data member uint DomConnection::m_children
+    self.uglySide.call('ritual_set_13DomConnection10m_children', value)
+
+  @m_sender.SET
+  def _setM_sender(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomConnection::m_sender'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_sender', value, str)
+    #  writes the data member QString DomConnection::m_sender
+    self.uglySide.call('ritual_set_13DomConnection8m_sender', value)
+
+  @m_signal.SET
+  def _setM_signal(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomConnection::m_signal'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_signal', value, str)
+    #  writes the data member QString DomConnection::m_signal
+    self.uglySide.call('ritual_set_13DomConnection8m_signal', value)
+
+  @m_receiver.SET
+  def _setM_receiver(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomConnection::m_receiver'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_receiver', value, str)
+    #  writes the data member QString DomConnection::m_receiver
+    self.uglySide.call('ritual_set_13DomConnection10m_receiver', value)
+
+  @m_slot.SET
+  def _setM_slot(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomConnection::m_slot'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_slot', value, str)
+    #  writes the data member QString DomConnection::m_slot
+    self.uglySide.call('ritual_set_13DomConnection6m_slot', value)
+
+  @m_hints.SET
+  def _setM_hints(self, value: DomConnectionHints) -> None:
+    """
+    Writes Qt's data member 'DomConnectionHints * DomConnection::m_hints'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomConnectionHints
+    if not isinstance(value, (DomConnectionHints, NoneType)):
+      raise TypeException('m_hints', value, DomConnectionHints, NoneType)
+    #  writes the data member DomConnectionHints * DomConnection::m_hints
+    self.uglySide.call(
+        'ritual_set_13DomConnection7m_hints', self._addressOf(value),
+    )
 
   @overload(str)
   def setElementSender(self, a: str) -> None:

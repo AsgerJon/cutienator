@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import qdesigner_internal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -54,7 +57,10 @@ class ReparentWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
 
   Every function of Qt's qdesigner_internal::ReparentWidgetCommand that has a
   ritual and that Python can call so far, 3 names in all: 'init', 'redo',
-  'undo'. It can be made from Python, in 1 way; see '__init__'.
+  'undo'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's qdesigner_internal::ReparentWidgetCommand that Python can
+  read are attributes, 4 in all: 'm_oldPos', 'm_newPos', 'm_oldParentList',
+  'm_oldParentZOrder'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -86,6 +92,16 @@ class ReparentWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::ReparentWidgetCommand, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_oldPos = Field()
+  m_newPos = Field()
+  m_oldParentList = Field()
+  m_oldParentZOrder = Field()
 
   #  Virtual Variables
 
@@ -93,9 +109,153 @@ class ReparentWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_oldPos.GET
+  def _getM_oldPos(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint
+    qdesigner_internal::ReparentWidgetCommand::m_oldPos' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this qdesigner_internal::ReparentWidgetCommand. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPoint
+    #      qdesigner_internal::ReparentWidgetCommand::m_oldPos
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal21ReparentWidgetCommand8m_oldPos',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_newPos.GET
+  def _getM_newPos(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint
+    qdesigner_internal::ReparentWidgetCommand::m_newPos' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this qdesigner_internal::ReparentWidgetCommand. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPoint
+    #      qdesigner_internal::ReparentWidgetCommand::m_newPos
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal21ReparentWidgetCommand8m_newPos',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_oldParentList.GET
+  def _getM_oldParentList(self) -> QList[QWidget]:
+    """
+    Reads Qt's data member 'QWidgetList
+    qdesigner_internal::ReparentWidgetCommand::m_oldParentList' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this qdesigner_internal::ReparentWidgetCommand. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QWidgetList
+    #      qdesigner_internal::ReparentWidgetCommand::m_oldParentList
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal21ReparentWidgetCommand15m_oldParen'
+        'tList',
+    )
+    from ..QtWidgets import QWidget
+    return QList[QWidget]._cuteInside(address, self)
+
+  @m_oldParentZOrder.GET
+  def _getM_oldParentZOrder(self) -> QList[QWidget]:
+    """
+    Reads Qt's data member 'QWidgetList
+    qdesigner_internal::ReparentWidgetCommand::m_oldParentZOrder' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this qdesigner_internal::ReparentWidgetCommand. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QWidgetList
+    #      qdesigner_internal::ReparentWidgetCommand::m_oldParentZOrder
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal21ReparentWidgetCommand17m_oldParen'
+        'tZOrder',
+    )
+    from ..QtWidgets import QWidget
+    return QList[QWidget]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_oldPos.SET
+  def _setM_oldPos(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    qdesigner_internal::ReparentWidgetCommand::m_oldPos'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_oldPos', value, QPoint)
+    #  writes the data member QPoint
+    #      qdesigner_internal::ReparentWidgetCommand::m_oldPos
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal21ReparentWidgetCommand8m_oldPos',
+        self._valueOf(value),
+    )
+
+  @m_newPos.SET
+  def _setM_newPos(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    qdesigner_internal::ReparentWidgetCommand::m_newPos'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_newPos', value, QPoint)
+    #  writes the data member QPoint
+    #      qdesigner_internal::ReparentWidgetCommand::m_newPos
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal21ReparentWidgetCommand8m_newPos',
+        self._valueOf(value),
+    )
+
+  @m_oldParentList.SET
+  def _setM_oldParentList(self, value: QList[QWidget]) -> None:
+    """
+    Writes Qt's data member 'QWidgetList
+    qdesigner_internal::ReparentWidgetCommand::m_oldParentList'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QWidget
+    if isinstance(value, (list, tuple)):
+      value = QList[QWidget](value)
+    if not isinstance(value, QList[QWidget]):
+      raise TypeException('m_oldParentList', value, QList[QWidget])
+    #  writes the data member QWidgetList
+    #      qdesigner_internal::ReparentWidgetCommand::m_oldParentList
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal21ReparentWidgetCommand15m_oldParen'
+        'tList',
+        self._valueOf(value),
+    )
+
+  @m_oldParentZOrder.SET
+  def _setM_oldParentZOrder(self, value: QList[QWidget]) -> None:
+    """
+    Writes Qt's data member 'QWidgetList
+    qdesigner_internal::ReparentWidgetCommand::m_oldParentZOrder'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QWidget
+    if isinstance(value, (list, tuple)):
+      value = QList[QWidget](value)
+    if not isinstance(value, QList[QWidget]):
+      raise TypeException('m_oldParentZOrder', value, QList[QWidget])
+    #  writes the data member QWidgetList
+    #      qdesigner_internal::ReparentWidgetCommand::m_oldParentZOrder
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal21ReparentWidgetCommand17m_oldParen'
+        'tZOrder',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

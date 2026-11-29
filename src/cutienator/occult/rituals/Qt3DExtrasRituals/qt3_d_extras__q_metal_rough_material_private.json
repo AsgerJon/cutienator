@@ -26,6 +26,144 @@
     ],
     "ritual_take_Qt3DExtras_QMetalRoughMaterialPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate20m_baseColorParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate20m_baseColorParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate20m_metalnessParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate20m_metalnessParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate20m_roughnessParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate20m_roughnessParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate23m_baseColorMapParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate23m_baseColorMapParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate23m_metalnessMapParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate23m_metalnessMapParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate23m_roughnessMapParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate23m_roughnessMapParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate30m_ambientOcclusionMapParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate30m_ambientOcclusionMapParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate20m_normalMapParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate20m_normalMapParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate23m_textureScaleParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate23m_textureScaleParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate18m_metalRoughEffect": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate18m_metalRoughEffect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate24m_metalRoughGL3Technique": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate24m_metalRoughGL3Technique": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate25m_metalRoughGL3RenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate25m_metalRoughGL3RenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate21m_metalRoughGL3Shader": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate21m_metalRoughGL3Shader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate28m_metalRoughGL3ShaderBuilder": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate28m_metalRoughGL3ShaderBuilder": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate24m_metalRoughES3Technique": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate24m_metalRoughES3Technique": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate25m_metalRoughES3RenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate25m_metalRoughES3RenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate21m_metalRoughES3Shader": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate21m_metalRoughES3Shader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate28m_metalRoughES3ShaderBuilder": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate28m_metalRoughES3ShaderBuilder": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate24m_metalRoughRHITechnique": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate24m_metalRoughRHITechnique": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate25m_metalRoughRHIRenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate25m_metalRoughRHIRenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate21m_metalRoughRHIShader": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate21m_metalRoughRHIShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate28m_metalRoughRHIShaderBuilder": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate28m_metalRoughRHIShaderBuilder": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QMetalRoughMaterialPrivate11m_filterKey": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QMetalRoughMaterialPrivate11m_filterKey": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -282,3 +282,56 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST16ClassElementList18lastSourceL
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::ClassElementList::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQmlJS::AST::ClassElementList::isStatic
+extern "C" Q_DECL_EXPORT
+bool ritual_get_6QQmlJS3AST16ClassElementList8isStatic(
+    QQmlJS::AST::ClassElementList *self) {
+  return self->isStatic;
+}
+
+//  writes the data member bool QQmlJS::AST::ClassElementList::isStatic
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16ClassElementList8isStatic(
+    QQmlJS::AST::ClassElementList *self,
+    bool value) {
+  self->isStatic = value;
+}
+
+//  reads the data member ClassElementList *
+//      QQmlJS::AST::ClassElementList::next
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ClassElementList *ritual_get_6QQmlJS3AST16ClassElementList4next(
+    QQmlJS::AST::ClassElementList *self) {
+  return self->next;
+}
+
+//  writes the data member ClassElementList *
+//      QQmlJS::AST::ClassElementList::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16ClassElementList4next(
+    QQmlJS::AST::ClassElementList *self,
+    QQmlJS::AST::ClassElementList *value) {
+  self->next = value;
+}
+
+//  reads the data member PatternProperty *
+//      QQmlJS::AST::ClassElementList::property
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::PatternProperty *ritual_get_6QQmlJS3AST16ClassElementList8property(
+    QQmlJS::AST::ClassElementList *self) {
+  return self->property;
+}
+
+//  writes the data member PatternProperty *
+//      QQmlJS::AST::ClassElementList::property
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16ClassElementList8property(
+    QQmlJS::AST::ClassElementList *self,
+    QQmlJS::AST::PatternProperty *value) {
+  self->property = value;
+}

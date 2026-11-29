@@ -25,3 +25,108 @@ void ritual_ZN11QQmlPrivate19AOTLookupValidation4TypeD1Ev(
     QQmlPrivate::AOTLookupValidation::Type *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  QQmlPrivate::AOTLookupValidation::Type::Type()
+extern "C" Q_DECL_EXPORT
+QQmlPrivate::AOTLookupValidation::Type *ritual_ZN11QQmlPrivate19AOTLookupValidation4TypeC1Ev() {
+  return new QQmlPrivate::AOTLookupValidation::Type();
+}
+
+//  QQmlPrivate::AOTLookupValidation::Type::Type(const
+//      QQmlPrivate::AOTLookupValidation::Type &other)
+extern "C" Q_DECL_EXPORT
+QQmlPrivate::AOTLookupValidation::Type *ritual_ZN11QQmlPrivate19AOTLookupValidation4TypeC1ERKS1_(
+    const QQmlPrivate::AOTLookupValidation::Type *other) {
+  return new QQmlPrivate::AOTLookupValidation::Type(*other);
+}
+
+//  reads the data member QString
+//      QQmlPrivate::AOTLookupValidation::Type::module
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_11QQmlPrivate19AOTLookupValidation4Type6module(
+    QQmlPrivate::AOTLookupValidation::Type *self) {
+  return new QString(self->module);
+}
+
+//  writes the data member QString
+//      QQmlPrivate::AOTLookupValidation::Type::module
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlPrivate19AOTLookupValidation4Type6module(
+    QQmlPrivate::AOTLookupValidation::Type *self,
+    const QString *value) {
+  self->module = *value;
+}
+
+//  reads the data member QString
+//      QQmlPrivate::AOTLookupValidation::Type::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_11QQmlPrivate19AOTLookupValidation4Type4name(
+    QQmlPrivate::AOTLookupValidation::Type *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString
+//      QQmlPrivate::AOTLookupValidation::Type::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlPrivate19AOTLookupValidation4Type4name(
+    QQmlPrivate::AOTLookupValidation::Type *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member QString
+//      QQmlPrivate::AOTLookupValidation::Type::icNameOrExtensionTypeName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_11QQmlPrivate19AOTLookupValidation4Type25icNameOrExtensionTypeName(
+    QQmlPrivate::AOTLookupValidation::Type *self) {
+  return new QString(self->icNameOrExtensionTypeName);
+}
+
+//  writes the data member QString
+//      QQmlPrivate::AOTLookupValidation::Type::icNameOrExtensionTypeName
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlPrivate19AOTLookupValidation4Type25icNameOrExtensionTypeName(
+    QQmlPrivate::AOTLookupValidation::Type *self,
+    const QString *value) {
+  self->icNameOrExtensionTypeName = *value;
+}
+
+//  reads the data member IsComposite
+//      QQmlPrivate::AOTLookupValidation::Type::isComposite
+extern "C" Q_DECL_EXPORT
+QQmlPrivate::AOTLookupValidation::IsComposite ritual_get_11QQmlPrivate19AOTLookupValidation4Type11isComposite(
+    QQmlPrivate::AOTLookupValidation::Type *self) {
+  return self->isComposite;
+}
+
+//  writes the data member IsComposite
+//      QQmlPrivate::AOTLookupValidation::Type::isComposite
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlPrivate19AOTLookupValidation4Type11isComposite(
+    QQmlPrivate::AOTLookupValidation::Type *self,
+    QQmlPrivate::AOTLookupValidation::IsComposite value) {
+  self->isComposite = value;
+}
+
+//  reads the data member IsIC
+//      QQmlPrivate::AOTLookupValidation::Type::isInlineComponent
+extern "C" Q_DECL_EXPORT
+QQmlPrivate::AOTLookupValidation::IsIC ritual_get_11QQmlPrivate19AOTLookupValidation4Type17isInlineComponent(
+    QQmlPrivate::AOTLookupValidation::Type *self) {
+  return self->isInlineComponent;
+}
+
+//  writes the data member IsIC
+//      QQmlPrivate::AOTLookupValidation::Type::isInlineComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlPrivate19AOTLookupValidation4Type17isInlineComponent(
+    QQmlPrivate::AOTLookupValidation::Type *self,
+    QQmlPrivate::AOTLookupValidation::IsIC value) {
+  self->isInlineComponent = value;
+}

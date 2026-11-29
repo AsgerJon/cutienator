@@ -427,3 +427,50 @@ QQmlImportInstance * ritual_ZN11QQmlImports20addImportToNamespaceILNS_9IsLibrary
   return QQmlImports::addImportToNamespace<QQmlImports::IsLibrary::Yes>(
       nameSpace, *uri, *url, *version, precedence);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QUrl QQmlImports::m_baseUrl
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_11QQmlImports9m_baseUrl(QQmlImports *self) {
+  return &self->m_baseUrl;
+}
+
+//  writes the data member QUrl QQmlImports::m_baseUrl
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlImports9m_baseUrl(
+    QQmlImports *self,
+    const QUrl *value) {
+  self->m_baseUrl = *value;
+}
+
+//  reads the data member QString QQmlImports::m_base
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_11QQmlImports6m_base(QQmlImports *self) {
+  return new QString(self->m_base);
+}
+
+//  writes the data member QString QQmlImports::m_base
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlImports6m_base(
+    QQmlImports *self,
+    const QString *value) {
+  self->m_base = *value;
+}
+
+//  reads the data member QQmlImportNamespace QQmlImports::m_unqualifiedset
+extern "C" Q_DECL_EXPORT
+QQmlImportNamespace *ritual_get_11QQmlImports16m_unqualifiedset(
+    QQmlImports *self) {
+  return &self->m_unqualifiedset;
+}
+
+//  writes the data member QQmlImportNamespace QQmlImports::m_unqualifiedset
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlImports16m_unqualifiedset(
+    QQmlImports *self,
+    const QQmlImportNamespace *value) {
+  self->m_unqualifiedset = *value;
+}

@@ -14,6 +14,39 @@
     "ritual_ZN19QQuick3DPhysicsMesh5derefEv": ["int", "address"],
     "ritual_drop_QQuick3DPhysicsMesh__QPair_QVector3D_QVector3D": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QQuick3DPhysicsMeshC1ERKS_": ["address", "address"],
+    "ritual_get_19QQuick3DPhysicsMesh10m_meshPath": ["text", "address"],
+    "ritual_set_19QQuick3DPhysicsMesh10m_meshPath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QQuick3DPhysicsMesh14m_meshGeometry": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuick3DPhysicsMesh14m_meshGeometry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuick3DPhysicsMesh9m_ssgMesh": ["address", "address"],
+    "ritual_set_19QQuick3DPhysicsMesh9m_ssgMesh": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuick3DPhysicsMesh11m_posOffset": ["int", "address"],
+    "ritual_set_19QQuick3DPhysicsMesh11m_posOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QQuick3DPhysicsMesh12m_convexMesh": ["address", "address"],
+    "ritual_set_19QQuick3DPhysicsMesh12m_convexMesh": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuick3DPhysicsMesh14m_triangleMesh": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuick3DPhysicsMesh14m_triangleMesh": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuick3DPhysicsMesh8refCount": ["int", "address"],
+    "ritual_set_19QQuick3DPhysicsMesh8refCount": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QIcon
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -45,7 +49,9 @@ class QPixmapIconEngineEntry(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QPixmapIconEngineEntry yet. It can be made from Python,
-  in 4 ways; see '__init__'.
+  in 5 ways; see '__init__'. The data members of Qt's QPixmapIconEngineEntry
+  that Python can read are attributes, 5 in all: 'pixmap', 'fileName',
+  'size', 'mode', 'state'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,6 +96,16 @@ class QPixmapIconEngineEntry(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPixmapIconEngineEntry, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  pixmap = Field()
+  fileName = Field()
+  size = Field()
+  mode = Field()
+  state = Field()
 
   #  Virtual Variables
 
@@ -97,9 +113,130 @@ class QPixmapIconEngineEntry(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @pixmap.GET
+  def _getPixmap(self) -> QPixmap:
+    """
+    Reads Qt's data member 'QPixmap QPixmapIconEngineEntry::pixmap' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QPixmapIconEngineEntry. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QPixmap QPixmapIconEngineEntry::pixmap
+    address = self.uglySide.call(
+        'ritual_get_22QPixmapIconEngineEntry6pixmap',
+    )
+    from . import QPixmap
+    return QPixmap._cuteInside(address, self)
+
+  @fileName.GET
+  def _getFileName(self) -> str:
+    """
+    Reads Qt's data member 'QString QPixmapIconEngineEntry::fileName'.
+    """
+    #  reads the data member QString QPixmapIconEngineEntry::fileName
+    return self.uglySide.call('ritual_get_22QPixmapIconEngineEntry8fileName')
+
+  @size.GET
+  def _getSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QPixmapIconEngineEntry::size' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QPixmapIconEngineEntry. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QSize QPixmapIconEngineEntry::size
+    address = self.uglySide.call('ritual_get_22QPixmapIconEngineEntry4size')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @mode.GET
+  def _getMode(self) -> QIcon.Mode:
+    """
+    Reads Qt's data member 'QIcon::Mode QPixmapIconEngineEntry::mode'.
+    """
+    #  reads the data member QIcon::Mode QPixmapIconEngineEntry::mode
+    return QIcon.Mode(self.uglySide.call(
+        'ritual_get_22QPixmapIconEngineEntry4mode',
+    ))
+
+  @state.GET
+  def _getState(self) -> QIcon.State:
+    """
+    Reads Qt's data member 'QIcon::State QPixmapIconEngineEntry::state'.
+    """
+    #  reads the data member QIcon::State QPixmapIconEngineEntry::state
+    return QIcon.State(self.uglySide.call(
+        'ritual_get_22QPixmapIconEngineEntry5state',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @pixmap.SET
+  def _setPixmap(self, value: QPixmap) -> None:
+    """
+    Writes Qt's data member 'QPixmap QPixmapIconEngineEntry::pixmap'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPixmap
+    if not isinstance(value, QPixmap):
+      raise TypeException('pixmap', value, QPixmap)
+    #  writes the data member QPixmap QPixmapIconEngineEntry::pixmap
+    self.uglySide.call(
+        'ritual_set_22QPixmapIconEngineEntry6pixmap', self._valueOf(value),
+    )
+
+  @fileName.SET
+  def _setFileName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QPixmapIconEngineEntry::fileName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('fileName', value, str)
+    #  writes the data member QString QPixmapIconEngineEntry::fileName
+    self.uglySide.call('ritual_set_22QPixmapIconEngineEntry8fileName', value)
+
+  @size.SET
+  def _setSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QPixmapIconEngineEntry::size'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('size', value, QSize)
+    #  writes the data member QSize QPixmapIconEngineEntry::size
+    self.uglySide.call(
+        'ritual_set_22QPixmapIconEngineEntry4size', self._valueOf(value),
+    )
+
+  @mode.SET
+  def _setMode(self, value: QIcon.Mode) -> None:
+    """
+    Writes Qt's data member 'QIcon::Mode QPixmapIconEngineEntry::mode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QIcon.Mode):
+      raise TypeException('mode', value, QIcon.Mode)
+    #  writes the data member QIcon::Mode QPixmapIconEngineEntry::mode
+    self.uglySide.call(
+        'ritual_set_22QPixmapIconEngineEntry4mode', value.value,
+    )
+
+  @state.SET
+  def _setState(self, value: QIcon.State) -> None:
+    """
+    Writes Qt's data member 'QIcon::State QPixmapIconEngineEntry::state'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QIcon.State):
+      raise TypeException('state', value, QIcon.State)
+    #  writes the data member QIcon::State QPixmapIconEngineEntry::state
+    self.uglySide.call(
+        'ritual_set_22QPixmapIconEngineEntry5state', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -108,6 +245,18 @@ class QPixmapIconEngineEntry(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPixmapIconEngineEntry:
+    """
+    Gives a new QPixmapIconEngineEntry made by Qt's copy constructor: a C++
+    QPixmapIconEngineEntry of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QPixmapIconEngineEntry(self)
+
+  def __deepcopy__(self, memo: dict) -> QPixmapIconEngineEntry:
+    """As '__copy__': C++ copies a QPixmapIconEngineEntry whole."""
+    return QPixmapIconEngineEntry(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -240,6 +389,29 @@ class QPixmapIconEngineEntry(CuteMixin, metaclass=MetaCute):
         file, self._valueOf(image), m.value, s.value,
     ))
 
+  @overload(THIS)
+  def __init__(self, other: QPixmapIconEngineEntry) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPixmapIconEngineEntry::QPixmapIconEngineEntry(const
+    QPixmapIconEngineEntry &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpixmapiconengineentry.html#QPixmapIconEngineEntry
+
+    Parameters
+    ----------
+
+    other : QPixmapIconEngineEntry
+      Passed on as a value: Qt reads the C++ QPixmapIconEngineEntry, which
+      stays Python's own.
+    """
+    #  QPixmapIconEngineEntry::QPixmapIconEngineEntry(const
+    #      QPixmapIconEngineEntry &other)
+    self._noteCreation(QPixmapIconEngineEntry, lambda: Rituals.call(
+        'ritual_ZN22QPixmapIconEngineEntryC1ERKS_', self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -259,3 +431,16 @@ class QPixmapIconEngineEntry(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QPixmapIconEngineEntry>': the list of QPixmapIconEngineEntry,
+#  which 'QList[QPixmapIconEngineEntry]' gives. It is made here, so that
+#  there is one as soon as there can be a QPixmapIconEngineEntry.
+QList.createKind(
+    QPixmapIconEngineEntry, 'value',
+    make='ritual_list_make_QPixmapIconEngineEntry',
+    add='ritual_list_add_QPixmapIconEngineEntry',
+    size='ritual_list_size_QPixmapIconEngineEntry',
+    at='ritual_list_at_QPixmapIconEngineEntry',
+    drop='ritual_list_drop_QPixmapIconEngineEntry',
+)

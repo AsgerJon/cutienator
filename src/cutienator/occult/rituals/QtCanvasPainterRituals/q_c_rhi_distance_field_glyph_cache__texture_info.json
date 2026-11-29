@@ -13,6 +13,52 @@
     ],
     "ritual_ZN28QCRhiDistanceFieldGlyphCache11TextureInfoD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN28QCRhiDistanceFieldGlyphCache11TextureInfoC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_28QCRhiDistanceFieldGlyphCache11TextureInfo7texture": [
+      "address", "address"
+    ],
+    "ritual_set_28QCRhiDistanceFieldGlyphCache11TextureInfo7texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QCRhiDistanceFieldGlyphCache11TextureInfo4size": [
+      "address", "address"
+    ],
+    "ritual_set_28QCRhiDistanceFieldGlyphCache11TextureInfo4size": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QCRhiDistanceFieldGlyphCache11TextureInfo13allocatedArea": [
+      "address", "address"
+    ],
+    "ritual_set_28QCRhiDistanceFieldGlyphCache11TextureInfo13allocatedArea": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QCRhiDistanceFieldGlyphCache11TextureInfo5image": [
+      "address", "address"
+    ],
+    "ritual_set_28QCRhiDistanceFieldGlyphCache11TextureInfo5image": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QCRhiDistanceFieldGlyphCache11TextureInfo7padding": [
+      "int", "address"
+    ],
+    "ritual_set_28QCRhiDistanceFieldGlyphCache11TextureInfo7padding": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QCRhiDistanceFieldGlyphCache__TextureInfo": ["address"],
+    "ritual_list_add_QCRhiDistanceFieldGlyphCache__TextureInfo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QCRhiDistanceFieldGlyphCache__TextureInfo": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QCRhiDistanceFieldGlyphCache__TextureInfo": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QCRhiDistanceFieldGlyphCache__TextureInfo": [
+      "nothing", "address"
     ]
   }
 }

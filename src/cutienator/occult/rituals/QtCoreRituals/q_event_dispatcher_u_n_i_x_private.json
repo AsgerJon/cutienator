@@ -24,6 +24,42 @@
     ],
     "ritual_ZN27QEventDispatcherUNIXPrivate24setSocketNotifierPendingEP15QSocketNotifier": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_27QEventDispatcherUNIXPrivate10threadPipe": [
+      "address", "address"
+    ],
+    "ritual_set_27QEventDispatcherUNIXPrivate10threadPipe": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QEventDispatcherUNIXPrivate15socketNotifiers": [
+      "address", "address"
+    ],
+    "ritual_set_27QEventDispatcherUNIXPrivate15socketNotifiers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QEventDispatcherUNIXPrivate16pendingNotifiers": [
+      "address", "address"
+    ],
+    "ritual_set_27QEventDispatcherUNIXPrivate16pendingNotifiers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QEventDispatcherUNIXPrivate9timerList": [
+      "address", "address"
+    ],
+    "ritual_set_27QEventDispatcherUNIXPrivate9timerList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QEventDispatcherUNIXPrivate9interrupt": [
+      "address", "address"
+    ],
+    "ritual_set_27QEventDispatcherUNIXPrivate9interrupt": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QEventDispatcherUNIXPrivate31wakeUpCalledDuringProcessEvents": [
+      "address", "address"
+    ],
+    "ritual_set_27QEventDispatcherUNIXPrivate31wakeUpCalledDuringProcessEvents": [
+      "nothing", "address", "address"
     ]
   }
 }

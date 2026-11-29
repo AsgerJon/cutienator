@@ -15,6 +15,13 @@
     ],
     "ritual_own_ZNK25QQuickItemDelegatePrivate14defaultPaletteEv": [
       "address", "address"
+    ],
+    "ritual_ZN25QQuickItemDelegatePrivateC1Ev": ["address"],
+    "ritual_get_25QQuickItemDelegatePrivate11highlighted": [
+      "bool", "address"
+    ],
+    "ritual_set_25QQuickItemDelegatePrivate11highlighted": [
+      "nothing", "address", "bool"
     ]
   }
 }

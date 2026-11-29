@@ -935,3 +935,239 @@ void ritual_drop_QQuickShaderEffectPrivate__std_optional_int(
 
 #endif  // QT_CONFIG(quick_shadereffect)
 #endif  // QT_CONFIG(quick_shadereffect)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_shadereffect)
+#if QT_CONFIG(quick_shadereffect)
+#include <QtCore/qsize.h>
+#include <QtCore/qobjectdefs.h>
+
+//  reads the data member bool QQuickShaderEffectPrivate::inDestructor
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuickShaderEffectPrivate12inDestructor(
+    QQuickShaderEffectPrivate *self) {
+  return self->inDestructor;
+}
+
+//  writes the data member bool QQuickShaderEffectPrivate::inDestructor
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickShaderEffectPrivate12inDestructor(
+    QQuickShaderEffectPrivate *self,
+    bool value) {
+  self->inDestructor = value;
+}
+
+//  reads the data member const QMetaObject *
+//      QQuickShaderEffectPrivate::m_itemMetaObject
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_get_25QQuickShaderEffectPrivate16m_itemMetaObject(
+    QQuickShaderEffectPrivate *self) {
+  return self->m_itemMetaObject;
+}
+
+//  writes the data member const QMetaObject *
+//      QQuickShaderEffectPrivate::m_itemMetaObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickShaderEffectPrivate16m_itemMetaObject(
+    QQuickShaderEffectPrivate *self,
+    const QMetaObject *value) {
+  self->m_itemMetaObject = value;
+}
+
+//  reads the data member QSize QQuickShaderEffectPrivate::m_meshResolution
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_25QQuickShaderEffectPrivate16m_meshResolution(
+    QQuickShaderEffectPrivate *self) {
+  return &self->m_meshResolution;
+}
+
+//  writes the data member QSize QQuickShaderEffectPrivate::m_meshResolution
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickShaderEffectPrivate16m_meshResolution(
+    QQuickShaderEffectPrivate *self,
+    const QSize *value) {
+  self->m_meshResolution = *value;
+}
+
+//  reads the data member QQuickShaderEffectMesh *
+//      QQuickShaderEffectPrivate::m_mesh
+extern "C" Q_DECL_EXPORT
+QQuickShaderEffectMesh *ritual_get_25QQuickShaderEffectPrivate6m_mesh(
+    QQuickShaderEffectPrivate *self) {
+  return self->m_mesh;
+}
+
+//  writes the data member QQuickShaderEffectMesh *
+//      QQuickShaderEffectPrivate::m_mesh
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickShaderEffectPrivate6m_mesh(
+    QQuickShaderEffectPrivate *self,
+    QQuickShaderEffectMesh *value) {
+  self->m_mesh = value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QQuickShaderEffectPrivate::m_meshConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_25QQuickShaderEffectPrivate16m_meshConnection(
+    QQuickShaderEffectPrivate *self) {
+  return &self->m_meshConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QQuickShaderEffectPrivate::m_meshConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickShaderEffectPrivate16m_meshConnection(
+    QQuickShaderEffectPrivate *self,
+    const QMetaObject::Connection *value) {
+  self->m_meshConnection = *value;
+}
+
+//  reads the data member QQuickShaderEffect::CullMode
+//      QQuickShaderEffectPrivate::m_cullMode
+extern "C" Q_DECL_EXPORT
+QQuickShaderEffect::CullMode ritual_get_25QQuickShaderEffectPrivate10m_cullMode(
+    QQuickShaderEffectPrivate *self) {
+  return self->m_cullMode;
+}
+
+//  writes the data member QQuickShaderEffect::CullMode
+//      QQuickShaderEffectPrivate::m_cullMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickShaderEffectPrivate10m_cullMode(
+    QQuickShaderEffectPrivate *self,
+    QQuickShaderEffect::CullMode value) {
+  self->m_cullMode = value;
+}
+
+//  reads the data member bool QQuickShaderEffectPrivate::m_blending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuickShaderEffectPrivate10m_blending(
+    QQuickShaderEffectPrivate *self) {
+  return self->m_blending;
+}
+
+//  writes the data member bool QQuickShaderEffectPrivate::m_blending
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickShaderEffectPrivate10m_blending(
+    QQuickShaderEffectPrivate *self,
+    bool value) {
+  self->m_blending = value;
+}
+
+//  reads the data member bool
+//      QQuickShaderEffectPrivate::m_supportsAtlasTextures
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuickShaderEffectPrivate23m_supportsAtlasTextures(
+    QQuickShaderEffectPrivate *self) {
+  return self->m_supportsAtlasTextures;
+}
+
+//  writes the data member bool
+//      QQuickShaderEffectPrivate::m_supportsAtlasTextures
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickShaderEffectPrivate23m_supportsAtlasTextures(
+    QQuickShaderEffectPrivate *self,
+    bool value) {
+  self->m_supportsAtlasTextures = value;
+}
+
+//  reads the data member QSGGuiThreadShaderEffectManager *
+//      QQuickShaderEffectPrivate::m_mgr
+extern "C" Q_DECL_EXPORT
+QSGGuiThreadShaderEffectManager *ritual_get_25QQuickShaderEffectPrivate5m_mgr(
+    QQuickShaderEffectPrivate *self) {
+  return self->m_mgr;
+}
+
+//  writes the data member QSGGuiThreadShaderEffectManager *
+//      QQuickShaderEffectPrivate::m_mgr
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickShaderEffectPrivate5m_mgr(
+    QQuickShaderEffectPrivate *self,
+    QSGGuiThreadShaderEffectManager *value) {
+  self->m_mgr = value;
+}
+
+//  reads the data member QUrl QQuickShaderEffectPrivate::m_fragShader
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_25QQuickShaderEffectPrivate12m_fragShader(
+    QQuickShaderEffectPrivate *self) {
+  return &self->m_fragShader;
+}
+
+//  writes the data member QUrl QQuickShaderEffectPrivate::m_fragShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickShaderEffectPrivate12m_fragShader(
+    QQuickShaderEffectPrivate *self,
+    const QUrl *value) {
+  self->m_fragShader = *value;
+}
+
+//  reads the data member bool QQuickShaderEffectPrivate::m_fragNeedsUpdate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuickShaderEffectPrivate17m_fragNeedsUpdate(
+    QQuickShaderEffectPrivate *self) {
+  return self->m_fragNeedsUpdate;
+}
+
+//  writes the data member bool QQuickShaderEffectPrivate::m_fragNeedsUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickShaderEffectPrivate17m_fragNeedsUpdate(
+    QQuickShaderEffectPrivate *self,
+    bool value) {
+  self->m_fragNeedsUpdate = value;
+}
+
+//  reads the data member QUrl QQuickShaderEffectPrivate::m_vertShader
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_25QQuickShaderEffectPrivate12m_vertShader(
+    QQuickShaderEffectPrivate *self) {
+  return &self->m_vertShader;
+}
+
+//  writes the data member QUrl QQuickShaderEffectPrivate::m_vertShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickShaderEffectPrivate12m_vertShader(
+    QQuickShaderEffectPrivate *self,
+    const QUrl *value) {
+  self->m_vertShader = *value;
+}
+
+//  reads the data member bool QQuickShaderEffectPrivate::m_vertNeedsUpdate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuickShaderEffectPrivate17m_vertNeedsUpdate(
+    QQuickShaderEffectPrivate *self) {
+  return self->m_vertNeedsUpdate;
+}
+
+//  writes the data member bool QQuickShaderEffectPrivate::m_vertNeedsUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickShaderEffectPrivate17m_vertNeedsUpdate(
+    QQuickShaderEffectPrivate *self,
+    bool value) {
+  self->m_vertNeedsUpdate = value;
+}
+
+//  reads the data member QSGShaderEffectNode::DirtyShaderFlags
+//      QQuickShaderEffectPrivate::m_dirty
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QQuickShaderEffectPrivate7m_dirty(
+    QQuickShaderEffectPrivate *self) {
+  return static_cast<int>(self->m_dirty.toInt());
+}
+
+//  writes the data member QSGShaderEffectNode::DirtyShaderFlags
+//      QQuickShaderEffectPrivate::m_dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickShaderEffectPrivate7m_dirty(
+    QQuickShaderEffectPrivate *self,
+    int value) {
+  self->m_dirty = QFlags<QSGShaderEffectNode::DirtyShaderFlag>::fromInt(value);
+}
+
+#endif  // QT_CONFIG(quick_shadereffect)
+#endif  // QT_CONFIG(quick_shadereffect)

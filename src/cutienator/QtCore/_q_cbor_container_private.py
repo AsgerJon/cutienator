@@ -17,11 +17,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from . import QCborValue, QSharedData, QtCbor
+from . import QCborValue, QList, QSharedData, QtCbor
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -56,6 +58,8 @@ class QCborContainerPrivate(QSharedData):
   'appendUtf8String', 'appendNonAsciiString', 'byteArrayAt', 'stringAt',
   'anyStringViewAt', 'resetValue', 'makeValue', 'valueAt',
   'elementFromValue'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QCborContainerPrivate that Python can read are
+  attributes, 2 in all: 'data', 'elements'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -110,13 +114,11 @@ class QCborContainerPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  @overload(QByteArray, int, str, int)
-  @overload(QByteArray, int, NoneType, int)
+  @overload(QByteArray, int, bytes)
   def addByteDataImpl(
       target: QByteArray,
       targetUsed: int,
-      block: Optional[str],
-      len: int,
+      block: bytes,
   ) -> Tuple[int, int]:
     """
     Calls Qt's 'qptrdiff QCborContainerPrivate::addByteDataImpl(QByteArray
@@ -137,11 +139,9 @@ class QCborContainerPrivate(QSharedData):
       Qt reads it and may change it: the number as Qt left it is given back
       after the result.
 
-    block : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    block : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
 
     Returns
     -------
@@ -156,8 +156,8 @@ class QCborContainerPrivate(QSharedData):
     given = Rituals.call(
         'ritual_ZN21QCborContainerPrivate15addByteDataImplER10QByteArrayRxP'
         'Kcx',
-        CuteMixin._addressOf(target), ctypes.addressof(targetUsed),
-        CuteMixin._bytesOf(block), len,
+        CuteMixin._addressOf(target), ctypes.addressof(targetUsed), block,
+        len(block),
     )
     return given, targetUsed.value
 
@@ -279,12 +279,47 @@ class QCborContainerPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCborContainerPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  data = Field()
+  elements = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @data.GET
+  def _getData(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QCborContainerPrivate::data' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QCborContainerPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QByteArray QCborContainerPrivate::data
+    address = self.uglySide.call('ritual_get_21QCborContainerPrivate4data')
+    from . import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @elements.GET
+  def _getElements(self) -> QList[QtCbor.Element]:
+    """
+    Reads Qt's data member 'QList<QtCbor::Element>
+    QCborContainerPrivate::elements' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QCborContainerPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QtCbor::Element>
+    #      QCborContainerPrivate::elements
+    address = self.uglySide.call(
+        'ritual_get_21QCborContainerPrivate8elements',
+    )
+    return QList[QtCbor.Element]._cuteInside(address, self)
 
   @overload(WAIT['QtCbor.Element'])
   def byteData(self, e: QtCbor.Element) -> Optional[QtCbor.ByteData]:
@@ -496,6 +531,37 @@ class QCborContainerPrivate(QSharedData):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @data.SET
+  def _setData(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QCborContainerPrivate::data'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('data', value, QByteArray)
+    #  writes the data member QByteArray QCborContainerPrivate::data
+    self.uglySide.call(
+        'ritual_set_21QCborContainerPrivate4data', self._valueOf(value),
+    )
+
+  @elements.SET
+  def _setElements(self, value: QList[QtCbor.Element]) -> None:
+    """
+    Writes Qt's data member 'QList<QtCbor::Element>
+    QCborContainerPrivate::elements'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QtCbor.Element](value)
+    if not isinstance(value, QList[QtCbor.Element]):
+      raise TypeException('elements', value, QList[QtCbor.Element])
+    #  writes the data member QList<QtCbor::Element>
+    #      QCborContainerPrivate::elements
+    self.uglySide.call(
+        'ritual_set_21QCborContainerPrivate8elements', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -566,9 +632,8 @@ class QCborContainerPrivate(QSharedData):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def addByteData(self, block: Optional[str], len: int) -> int:
+  @overload(bytes)
+  def addByteData(self, block: bytes) -> int:
     """
     Calls Qt's 'qptrdiff QCborContainerPrivate::addByteData(const char
     *block, qsizetype len)'.
@@ -579,17 +644,15 @@ class QCborContainerPrivate(QSharedData):
     Parameters
     ----------
 
-    block : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    block : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  qptrdiff QCborContainerPrivate::addByteData(const char *block,
     #      qsizetype len)
     return self.uglySide.call(
         'ritual_ZN21QCborContainerPrivate11addByteDataEPKcx',
-        self._bytesOf(block), len,
+        block, len(block),
     )
 
   @overload(WAIT['QtCbor.Undefined'])
@@ -648,14 +711,11 @@ class QCborContainerPrivate(QSharedData):
         self._valueOf(s),
     )
 
-  @overload(str, int, QCborValue.Type)
-  @overload(NoneType, int, QCborValue.Type)
-  @overload(str, int, QCborValue.Type, QtCbor.Element.ValueFlags)
-  @overload(NoneType, int, QCborValue.Type, QtCbor.Element.ValueFlags)
+  @overload(bytes, QCborValue.Type)
+  @overload(bytes, QCborValue.Type, QtCbor.Element.ValueFlags)
   def appendByteData(
       self,
-      data: Optional[str],
-      len: int,
+      data: bytes,
       type: QCborValue.Type,
       extraFlags: QtCbor.Element.ValueFlags = QtCbor.Element.ValueFlags(),
   ) -> None:
@@ -670,11 +730,9 @@ class QCborContainerPrivate(QSharedData):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
 
     type : QCborValue.Type
       Passed on as its number.
@@ -689,12 +747,11 @@ class QCborContainerPrivate(QSharedData):
     self.uglySide.call(
         'ritual_ZN21QCborContainerPrivate14appendByteDataEPKcxN10QCborValue'
         '4TypeE6QFlagsIN6QtCbor7Element9ValueFlagEE',
-        self._bytesOf(data), len, type.value, extraFlags.value,
+        data, len(data), type.value, extraFlags.value,
     )
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def appendAsciiString(self, str: Optional[str], len: int) -> None:
+  @overload(bytes)
+  def appendAsciiString(self, str: bytes) -> None:
     """
     Calls Qt's 'void QCborContainerPrivate::appendAsciiString(const char
     *str, qsizetype len)'.
@@ -705,22 +762,19 @@ class QCborContainerPrivate(QSharedData):
     Parameters
     ----------
 
-    str : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    str : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  void QCborContainerPrivate::appendAsciiString(const char *str,
     #      qsizetype len)
     self.uglySide.call(
         'ritual_ZN21QCborContainerPrivate17appendAsciiStringEPKcx',
-        self._bytesOf(str), len,
+        str, len(str),
     )
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def appendUtf8String(self, str: Optional[str], len: int) -> None:
+  @overload(bytes)
+  def appendUtf8String(self, str: bytes) -> None:
     """
     Calls Qt's 'void QCborContainerPrivate::appendUtf8String(const char *str,
     qsizetype len)'.
@@ -731,17 +785,15 @@ class QCborContainerPrivate(QSharedData):
     Parameters
     ----------
 
-    str : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    str : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  void QCborContainerPrivate::appendUtf8String(const char *str,
     #      qsizetype len)
     self.uglySide.call(
         'ritual_ZN21QCborContainerPrivate16appendUtf8StringEPKcx',
-        self._bytesOf(str), len,
+        str, len(str),
     )
 
   @overload(str)

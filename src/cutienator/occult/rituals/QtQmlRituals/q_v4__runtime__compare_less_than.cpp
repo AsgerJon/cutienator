@@ -23,3 +23,21 @@ void ritual_ZN3QV47Runtime15CompareLessThanD1Ev(
     QV4::Runtime::CompareLessThan *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Runtime::CompareLessThan::CompareLessThan()
+extern "C" Q_DECL_EXPORT
+QV4::Runtime::CompareLessThan *ritual_ZN3QV47Runtime15CompareLessThanC1Ev() {
+  return new QV4::Runtime::CompareLessThan();
+}
+
+//  QV4::Runtime::CompareLessThan::CompareLessThan(const
+//      QV4::Runtime::CompareLessThan &other)
+extern "C" Q_DECL_EXPORT
+QV4::Runtime::CompareLessThan *ritual_ZN3QV47Runtime15CompareLessThanC1ERKS1_(
+    const QV4::Runtime::CompareLessThan *other) {
+  return new QV4::Runtime::CompareLessThan(*other);
+}

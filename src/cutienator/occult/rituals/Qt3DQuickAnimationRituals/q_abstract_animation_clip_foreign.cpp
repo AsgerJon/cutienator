@@ -27,3 +27,21 @@ void ritual_ZN29QAbstractAnimationClipForeignD1Ev(
     QAbstractAnimationClipForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QAbstractAnimationClipForeign::QAbstractAnimationClipForeign()
+extern "C" Q_DECL_EXPORT
+QAbstractAnimationClipForeign *ritual_ZN29QAbstractAnimationClipForeignC1Ev() {
+  return new QAbstractAnimationClipForeign();
+}
+
+//  QAbstractAnimationClipForeign::QAbstractAnimationClipForeign(const
+//      QAbstractAnimationClipForeign &other)
+extern "C" Q_DECL_EXPORT
+QAbstractAnimationClipForeign *ritual_ZN29QAbstractAnimationClipForeignC1ERKS_(
+    const QAbstractAnimationClipForeign *other) {
+  return new QAbstractAnimationClipForeign(*other);
+}

@@ -29,3 +29,74 @@ void ritual_ZN28QSSGGraphicsPipelineStateKeyD1Ev(
     QSSGGraphicsPipelineStateKey *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QSSGGraphicsPipelineStateKey::QSSGGraphicsPipelineStateKey()
+extern "C" Q_DECL_EXPORT
+QSSGGraphicsPipelineStateKey *ritual_ZN28QSSGGraphicsPipelineStateKeyC1Ev() {
+  return new QSSGGraphicsPipelineStateKey();
+}
+
+//  QSSGGraphicsPipelineStateKey::QSSGGraphicsPipelineStateKey(const
+//      QSSGGraphicsPipelineStateKey &other)
+extern "C" Q_DECL_EXPORT
+QSSGGraphicsPipelineStateKey *ritual_ZN28QSSGGraphicsPipelineStateKeyC1ERKS_(
+    const QSSGGraphicsPipelineStateKey *other) {
+  return new QSSGGraphicsPipelineStateKey(*other);
+}
+
+//  reads the data member QSSGRhiGraphicsPipelineState
+//      QSSGGraphicsPipelineStateKey::state
+extern "C" Q_DECL_EXPORT
+QSSGRhiGraphicsPipelineState *ritual_get_28QSSGGraphicsPipelineStateKey5state(
+    QSSGGraphicsPipelineStateKey *self) {
+  return &self->state;
+}
+
+//  writes the data member QSSGRhiGraphicsPipelineState
+//      QSSGGraphicsPipelineStateKey::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSSGGraphicsPipelineStateKey5state(
+    QSSGGraphicsPipelineStateKey *self,
+    const QSSGRhiGraphicsPipelineState *value) {
+  self->state = *value;
+}
+
+//  reads the data member QVector<quint32>
+//      QSSGGraphicsPipelineStateKey::renderTargetDescription
+extern "C" Q_DECL_EXPORT
+QList<unsigned int> *ritual_get_28QSSGGraphicsPipelineStateKey23renderTargetDescription(
+    QSSGGraphicsPipelineStateKey *self) {
+  return &self->renderTargetDescription;
+}
+
+//  writes the data member QVector<quint32>
+//      QSSGGraphicsPipelineStateKey::renderTargetDescription
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSSGGraphicsPipelineStateKey23renderTargetDescription(
+    QSSGGraphicsPipelineStateKey *self,
+    const QList<unsigned int> *value) {
+  self->renderTargetDescription = *value;
+}
+
+//  reads the data member QVector<quint32>
+//      QSSGGraphicsPipelineStateKey::srbLayoutDescription
+extern "C" Q_DECL_EXPORT
+QList<unsigned int> *ritual_get_28QSSGGraphicsPipelineStateKey20srbLayoutDescription(
+    QSSGGraphicsPipelineStateKey *self) {
+  return &self->srbLayoutDescription;
+}
+
+//  writes the data member QVector<quint32>
+//      QSSGGraphicsPipelineStateKey::srbLayoutDescription
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSSGGraphicsPipelineStateKey20srbLayoutDescription(
+    QSSGGraphicsPipelineStateKey *self,
+    const QList<unsigned int> *value) {
+  self->srbLayoutDescription = *value;
+}

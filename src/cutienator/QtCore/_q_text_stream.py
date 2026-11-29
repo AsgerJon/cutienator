@@ -99,8 +99,9 @@ class QTextStream(QIODeviceBase):
     taking a number or text to change.
   - Qt's 'QTextStream &QTextStream::operator>>(QString &s)': an operator
     taking a number or text to change.
-  - Qt's 'QTextStream &QTextStream::operator>>(char *c)': names 'char', which
-    has no cute class yet.
+  - Qt's 'QTextStream &QTextStream::operator>>(char *c)': takes the address
+    of numbers Qt writes, 'char', and Python cannot know how many Qt writes
+    there.
   - Qt's 'QTextStream &QTextStream::operator<<(char ch)': takes a single
     letter as C has it.
   - Qt's 'QTextStream &QTextStream::operator<<(short i)': takes in Python

@@ -292,6 +292,18 @@ class QOpcUaRelativePathElement(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaRelativePathElement:
+    """
+    Gives a new QOpcUaRelativePathElement made by Qt's copy constructor: a
+    C++ QOpcUaRelativePathElement of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QOpcUaRelativePathElement(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaRelativePathElement:
+    """As '__copy__': C++ copies a QOpcUaRelativePathElement whole."""
+    return QOpcUaRelativePathElement(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaRelativePathElement) -> bool:
     """

@@ -247,3 +247,37 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9QTextLineD1Ev(QTextLine *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTextLine::QTextLine(const QTextLine &other)
+extern "C" Q_DECL_EXPORT
+QTextLine *ritual_ZN9QTextLineC1ERKS_(const QTextLine *other) {
+  return new QTextLine(*other);
+}
+
+//  reads the data member int QTextLine::index
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QTextLine5index(QTextLine *self) {
+  return self->index;
+}
+
+//  writes the data member int QTextLine::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QTextLine5index(QTextLine *self, int value) {
+  self->index = value;
+}
+
+//  reads the data member QTextEngine * QTextLine::eng
+extern "C" Q_DECL_EXPORT
+QTextEngine *ritual_get_9QTextLine3eng(QTextLine *self) {
+  return self->eng;
+}
+
+//  writes the data member QTextEngine * QTextLine::eng
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QTextLine3eng(QTextLine *self, QTextEngine *value) {
+  self->eng = value;
+}

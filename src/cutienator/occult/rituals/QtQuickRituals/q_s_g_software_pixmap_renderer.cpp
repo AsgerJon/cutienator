@@ -417,3 +417,22 @@ bool ritual_take_QSGSoftwarePixmapRenderer(
     void *call) {
   return static_cast<CuteQSGSoftwarePixmapRenderer *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRect QSGSoftwarePixmapRenderer::m_projectionRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_25QSGSoftwarePixmapRenderer16m_projectionRect(
+    QSGSoftwarePixmapRenderer *self) {
+  return &self->m_projectionRect;
+}
+
+//  writes the data member QRect QSGSoftwarePixmapRenderer::m_projectionRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGSoftwarePixmapRenderer16m_projectionRect(
+    QSGSoftwarePixmapRenderer *self,
+    const QRect *value) {
+  self->m_projectionRect = *value;
+}

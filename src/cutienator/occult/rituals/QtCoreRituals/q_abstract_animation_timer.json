@@ -30,6 +30,27 @@
     ],
     "ritual_take_QAbstractAnimationTimer": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_get_23QAbstractAnimationTimer12isRegistered": ["bool", "address"],
+    "ritual_set_23QAbstractAnimationTimer12isRegistered": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QAbstractAnimationTimer8isPaused": ["bool", "address"],
+    "ritual_set_23QAbstractAnimationTimer8isPaused": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QAbstractAnimationTimer13pauseDuration": ["int", "address"],
+    "ritual_set_23QAbstractAnimationTimer13pauseDuration": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QAbstractAnimationTimer_ptr": ["address"],
+    "ritual_list_add_QAbstractAnimationTimer_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QAbstractAnimationTimer_ptr": ["long long", "address"],
+    "ritual_list_at_QAbstractAnimationTimer_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QAbstractAnimationTimer_ptr": ["nothing", "address"]
   }
 }

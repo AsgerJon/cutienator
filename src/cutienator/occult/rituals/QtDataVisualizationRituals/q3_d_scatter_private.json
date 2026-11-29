@@ -36,6 +36,10 @@
     ],
     "ritual_own_ZN17Q3DScatterPrivate18handleAxisZChangedEP15QAbstract3DAxis": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_17Q3DScatterPrivate8m_shared": ["address", "address"],
+    "ritual_set_17Q3DScatterPrivate8m_shared": [
+      "nothing", "address", "address"
     ]
   }
 }

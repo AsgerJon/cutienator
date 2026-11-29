@@ -154,3 +154,56 @@ void ritual_drop_QMediaMetaData__QList_QMediaMetaData_Key(
     QList<QMediaMetaData::Key> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QMediaMetaData::QMediaMetaData()
+extern "C" Q_DECL_EXPORT
+QMediaMetaData *ritual_ZN14QMediaMetaDataC1Ev() {
+  return new QMediaMetaData();
+}
+
+//  QMediaMetaData::QMediaMetaData(const QMediaMetaData &other)
+extern "C" Q_DECL_EXPORT
+QMediaMetaData *ritual_ZN14QMediaMetaDataC1ERKS_(
+    const QMediaMetaData *other) {
+  return new QMediaMetaData(*other);
+}
+
+//  QList<QMediaMetaData::Key>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QMediaMetaData::Key> *ritual_list_make_QMediaMetaData__Key() {
+  return new QList<QMediaMetaData::Key>();
+}
+
+//  void QList<QMediaMetaData::Key>::append(const QMediaMetaData::Key &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QMediaMetaData__Key(
+    QList<QMediaMetaData::Key> *self,
+    QMediaMetaData::Key element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QMediaMetaData::Key>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QMediaMetaData__Key(
+    const QList<QMediaMetaData::Key> *self) {
+  return self->size();
+}
+
+//  const QMediaMetaData::Key &QList<QMediaMetaData::Key>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QMediaMetaData::Key ritual_list_at_QMediaMetaData__Key(
+    const QList<QMediaMetaData::Key> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QMediaMetaData::Key>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QMediaMetaData__Key(QList<QMediaMetaData::Key> *self) {
+  delete self;
+}

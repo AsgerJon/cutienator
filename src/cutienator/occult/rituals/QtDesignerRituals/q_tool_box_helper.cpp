@@ -135,3 +135,98 @@ bool ritual_own_ZN14QToolBoxHelper11eventFilterEP7QObjectP6QEvent(
     QEvent *event) {
   return self->QToolBoxHelper::eventFilter(watched, event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QToolBox * QToolBoxHelper::m_toolbox
+extern "C" Q_DECL_EXPORT
+QToolBox *ritual_get_14QToolBoxHelper9m_toolbox(QToolBoxHelper *self) {
+  return self->m_toolbox;
+}
+
+//  writes the data member QToolBox * QToolBoxHelper::m_toolbox
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QToolBoxHelper9m_toolbox(
+    QToolBoxHelper *self,
+    QToolBox *value) {
+  self->m_toolbox = value;
+}
+
+//  reads the data member QAction * QToolBoxHelper::m_actionDeletePage
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_14QToolBoxHelper18m_actionDeletePage(
+    QToolBoxHelper *self) {
+  return self->m_actionDeletePage;
+}
+
+//  writes the data member QAction * QToolBoxHelper::m_actionDeletePage
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QToolBoxHelper18m_actionDeletePage(
+    QToolBoxHelper *self,
+    QAction *value) {
+  self->m_actionDeletePage = value;
+}
+
+//  reads the data member QAction * QToolBoxHelper::m_actionInsertPage
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_14QToolBoxHelper18m_actionInsertPage(
+    QToolBoxHelper *self) {
+  return self->m_actionInsertPage;
+}
+
+//  writes the data member QAction * QToolBoxHelper::m_actionInsertPage
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QToolBoxHelper18m_actionInsertPage(
+    QToolBoxHelper *self,
+    QAction *value) {
+  self->m_actionInsertPage = value;
+}
+
+//  reads the data member QAction * QToolBoxHelper::m_actionInsertPageAfter
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_14QToolBoxHelper23m_actionInsertPageAfter(
+    QToolBoxHelper *self) {
+  return self->m_actionInsertPageAfter;
+}
+
+//  writes the data member QAction * QToolBoxHelper::m_actionInsertPageAfter
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QToolBoxHelper23m_actionInsertPageAfter(
+    QToolBoxHelper *self,
+    QAction *value) {
+  self->m_actionInsertPageAfter = value;
+}
+
+//  reads the data member QAction * QToolBoxHelper::m_actionChangePageOrder
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_14QToolBoxHelper23m_actionChangePageOrder(
+    QToolBoxHelper *self) {
+  return self->m_actionChangePageOrder;
+}
+
+//  writes the data member QAction * QToolBoxHelper::m_actionChangePageOrder
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QToolBoxHelper23m_actionChangePageOrder(
+    QToolBoxHelper *self,
+    QAction *value) {
+  self->m_actionChangePageOrder = value;
+}
+
+//  reads the data member qdesigner_internal::PromotionTaskMenu *
+//      QToolBoxHelper::m_pagePromotionTaskMenu
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::PromotionTaskMenu *ritual_get_14QToolBoxHelper23m_pagePromotionTaskMenu(
+    QToolBoxHelper *self) {
+  return self->m_pagePromotionTaskMenu;
+}
+
+//  writes the data member qdesigner_internal::PromotionTaskMenu *
+//      QToolBoxHelper::m_pagePromotionTaskMenu
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QToolBoxHelper23m_pagePromotionTaskMenu(
+    QToolBoxHelper *self,
+    qdesigner_internal::PromotionTaskMenu *value) {
+  self->m_pagePromotionTaskMenu = value;
+}

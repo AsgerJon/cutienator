@@ -21,6 +21,14 @@
     "ritual_take_ChartBackground": ["bool", "address", "chars", "address"],
     "ritual_own_ZN15ChartBackground5paintEP8QPainterPK24QStyleOptionGraphicsItemP7QWidget": [
       "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_get_15ChartBackground10m_diameter": ["double", "address"],
+    "ritual_set_15ChartBackground10m_diameter": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_15ChartBackground12m_dropShadow": ["address", "address"],
+    "ritual_set_15ChartBackground12m_dropShadow": [
+      "nothing", "address", "address"
     ]
   }
 }

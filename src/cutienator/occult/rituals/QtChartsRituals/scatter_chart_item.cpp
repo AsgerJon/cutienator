@@ -307,3 +307,218 @@ void ritual_own_ZN16ScatterChartItem21mouseDoubleClickEventEP24QGraphicsSceneMou
 }
 
 #endif  // QT_CONFIG(charts_scatter_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_scatter_chart)
+#include <QtGui/qfont.h>
+#include <QtGui/qcolor.h>
+#include <QtCore/qpoint.h>
+
+//  reads the data member QScatterSeries * ScatterChartItem::m_series
+extern "C" Q_DECL_EXPORT
+QScatterSeries *ritual_get_16ScatterChartItem8m_series(
+    ScatterChartItem *self) {
+  return self->m_series;
+}
+
+//  writes the data member QScatterSeries * ScatterChartItem::m_series
+extern "C" Q_DECL_EXPORT
+void ritual_set_16ScatterChartItem8m_series(
+    ScatterChartItem *self,
+    QScatterSeries *value) {
+  self->m_series = value;
+}
+
+//  reads the data member bool ScatterChartItem::m_visible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16ScatterChartItem9m_visible(ScatterChartItem *self) {
+  return self->m_visible;
+}
+
+//  writes the data member bool ScatterChartItem::m_visible
+extern "C" Q_DECL_EXPORT
+void ritual_set_16ScatterChartItem9m_visible(
+    ScatterChartItem *self,
+    bool value) {
+  self->m_visible = value;
+}
+
+//  reads the data member int ScatterChartItem::m_markerShape
+extern "C" Q_DECL_EXPORT
+int ritual_get_16ScatterChartItem13m_markerShape(ScatterChartItem *self) {
+  return self->m_markerShape;
+}
+
+//  writes the data member int ScatterChartItem::m_markerShape
+extern "C" Q_DECL_EXPORT
+void ritual_set_16ScatterChartItem13m_markerShape(
+    ScatterChartItem *self,
+    int value) {
+  self->m_markerShape = value;
+}
+
+//  reads the data member QRectF ScatterChartItem::m_rect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_16ScatterChartItem6m_rect(ScatterChartItem *self) {
+  return &self->m_rect;
+}
+
+//  writes the data member QRectF ScatterChartItem::m_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_16ScatterChartItem6m_rect(
+    ScatterChartItem *self,
+    const QRectF *value) {
+  self->m_rect = *value;
+}
+
+//  reads the data member bool ScatterChartItem::m_pointsVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16ScatterChartItem15m_pointsVisible(ScatterChartItem *self) {
+  return self->m_pointsVisible;
+}
+
+//  writes the data member bool ScatterChartItem::m_pointsVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_16ScatterChartItem15m_pointsVisible(
+    ScatterChartItem *self,
+    bool value) {
+  self->m_pointsVisible = value;
+}
+
+//  reads the data member bool ScatterChartItem::m_pointLabelsVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16ScatterChartItem20m_pointLabelsVisible(
+    ScatterChartItem *self) {
+  return self->m_pointLabelsVisible;
+}
+
+//  writes the data member bool ScatterChartItem::m_pointLabelsVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_16ScatterChartItem20m_pointLabelsVisible(
+    ScatterChartItem *self,
+    bool value) {
+  self->m_pointLabelsVisible = value;
+}
+
+//  reads the data member qreal ScatterChartItem::m_markerSize
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16ScatterChartItem12m_markerSize(ScatterChartItem *self) {
+  return self->m_markerSize;
+}
+
+//  writes the data member qreal ScatterChartItem::m_markerSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_16ScatterChartItem12m_markerSize(
+    ScatterChartItem *self,
+    qreal value) {
+  self->m_markerSize = value;
+}
+
+//  reads the data member QString ScatterChartItem::m_pointLabelsFormat
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16ScatterChartItem19m_pointLabelsFormat(
+    ScatterChartItem *self) {
+  return new QString(self->m_pointLabelsFormat);
+}
+
+//  writes the data member QString ScatterChartItem::m_pointLabelsFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_16ScatterChartItem19m_pointLabelsFormat(
+    ScatterChartItem *self,
+    const QString *value) {
+  self->m_pointLabelsFormat = *value;
+}
+
+//  reads the data member QFont ScatterChartItem::m_pointLabelsFont
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_16ScatterChartItem17m_pointLabelsFont(
+    ScatterChartItem *self) {
+  return &self->m_pointLabelsFont;
+}
+
+//  writes the data member QFont ScatterChartItem::m_pointLabelsFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_16ScatterChartItem17m_pointLabelsFont(
+    ScatterChartItem *self,
+    const QFont *value) {
+  self->m_pointLabelsFont = *value;
+}
+
+//  reads the data member QColor ScatterChartItem::m_pointLabelsColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_16ScatterChartItem18m_pointLabelsColor(
+    ScatterChartItem *self) {
+  return &self->m_pointLabelsColor;
+}
+
+//  writes the data member QColor ScatterChartItem::m_pointLabelsColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_16ScatterChartItem18m_pointLabelsColor(
+    ScatterChartItem *self,
+    const QColor *value) {
+  self->m_pointLabelsColor = *value;
+}
+
+//  reads the data member bool ScatterChartItem::m_pointLabelsClipping
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16ScatterChartItem21m_pointLabelsClipping(
+    ScatterChartItem *self) {
+  return self->m_pointLabelsClipping;
+}
+
+//  writes the data member bool ScatterChartItem::m_pointLabelsClipping
+extern "C" Q_DECL_EXPORT
+void ritual_set_16ScatterChartItem21m_pointLabelsClipping(
+    ScatterChartItem *self,
+    bool value) {
+  self->m_pointLabelsClipping = value;
+}
+
+//  reads the data member QPointF ScatterChartItem::m_lastHoveredPoint
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_16ScatterChartItem18m_lastHoveredPoint(
+    ScatterChartItem *self) {
+  return &self->m_lastHoveredPoint;
+}
+
+//  writes the data member QPointF ScatterChartItem::m_lastHoveredPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_16ScatterChartItem18m_lastHoveredPoint(
+    ScatterChartItem *self,
+    const QPointF *value) {
+  self->m_lastHoveredPoint = *value;
+}
+
+//  reads the data member QPointF ScatterChartItem::m_lastMousePos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_16ScatterChartItem14m_lastMousePos(
+    ScatterChartItem *self) {
+  return &self->m_lastMousePos;
+}
+
+//  writes the data member QPointF ScatterChartItem::m_lastMousePos
+extern "C" Q_DECL_EXPORT
+void ritual_set_16ScatterChartItem14m_lastMousePos(
+    ScatterChartItem *self,
+    const QPointF *value) {
+  self->m_lastMousePos = *value;
+}
+
+//  reads the data member bool ScatterChartItem::m_mousePressed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16ScatterChartItem14m_mousePressed(ScatterChartItem *self) {
+  return self->m_mousePressed;
+}
+
+//  writes the data member bool ScatterChartItem::m_mousePressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_16ScatterChartItem14m_mousePressed(
+    ScatterChartItem *self,
+    bool value) {
+  self->m_mousePressed = value;
+}
+
+#endif  // QT_CONFIG(charts_scatter_chart)

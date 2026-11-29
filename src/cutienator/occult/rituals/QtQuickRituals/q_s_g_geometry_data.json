@@ -23,6 +23,8 @@
     ],
     "ritual_ZN15QSGGeometryData19clearDirtyIndexDataEPK11QSGGeometry": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN15QSGGeometryDataC1Ev": ["address"],
+    "ritual_ZN15QSGGeometryDataC1ERKS_": ["address", "address"]
   }
 }

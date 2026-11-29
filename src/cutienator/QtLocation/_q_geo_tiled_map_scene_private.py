@@ -16,10 +16,12 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import QObjectPrivate
+from ..QtCore import QList, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -52,7 +54,13 @@ class QGeoTiledMapScenePrivate(QObjectPrivate):
   Every function of Qt's QGeoTiledMapScenePrivate that has a ritual and that
   Python can call so far, 4 names in all: 'q_func', 'buildGeometry',
   'setupCamera', 'isTiltedOrRotated'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QGeoTiledMapScenePrivate that
+  Python can read are attributes, 19 in all: 'm_screenSize', 'm_tileSize',
+  'm_cameraData', 'm_visibleArea', 'm_cameraUp', 'm_cameraEye',
+  'm_cameraCenter', 'm_projectionMatrix', 'm_scaleFactor', 'm_intZoomLevel',
+  'm_sideLength', 'm_updatedTextures', 'm_minTileX', 'm_minTileY',
+  'm_maxTileX', 'm_maxTileY', 'm_tileXWrapsBelow', 'm_linearScaling',
+  'm_dropTextures'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,12 +115,272 @@ class QGeoTiledMapScenePrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoTiledMapScenePrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_screenSize = Field()
+  m_tileSize = Field()
+  m_cameraData = Field()
+  m_visibleArea = Field()
+  m_cameraUp = Field()
+  m_cameraEye = Field()
+  m_cameraCenter = Field()
+  m_projectionMatrix = Field()
+  m_scaleFactor = Field()
+  m_intZoomLevel = Field()
+  m_sideLength = Field()
+  m_updatedTextures = Field()
+  m_minTileX = Field()
+  m_minTileY = Field()
+  m_maxTileX = Field()
+  m_maxTileY = Field()
+  m_tileXWrapsBelow = Field()
+  m_linearScaling = Field()
+  m_dropTextures = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_screenSize.GET
+  def _getM_screenSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QGeoTiledMapScenePrivate::m_screenSize' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGeoTiledMapScenePrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QSize QGeoTiledMapScenePrivate::m_screenSize
+    address = self.uglySide.call(
+        'ritual_get_24QGeoTiledMapScenePrivate12m_screenSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_tileSize.GET
+  def _getM_tileSize(self) -> int:
+    """
+    Reads Qt's data member 'int QGeoTiledMapScenePrivate::m_tileSize'.
+    """
+    #  reads the data member int QGeoTiledMapScenePrivate::m_tileSize
+    return self.uglySide.call(
+        'ritual_get_24QGeoTiledMapScenePrivate10m_tileSize',
+    )
+
+  @m_cameraData.GET
+  def _getM_cameraData(self) -> QGeoCameraData:
+    """
+    Reads Qt's data member 'QGeoCameraData
+    QGeoTiledMapScenePrivate::m_cameraData' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QGeoTiledMapScenePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QGeoCameraData
+    #      QGeoTiledMapScenePrivate::m_cameraData
+    address = self.uglySide.call(
+        'ritual_get_24QGeoTiledMapScenePrivate12m_cameraData',
+    )
+    from . import QGeoCameraData
+    return QGeoCameraData._cuteInside(address, self)
+
+  @m_visibleArea.GET
+  def _getM_visibleArea(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QGeoTiledMapScenePrivate::m_visibleArea'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QGeoTiledMapScenePrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRectF QGeoTiledMapScenePrivate::m_visibleArea
+    address = self.uglySide.call(
+        'ritual_get_24QGeoTiledMapScenePrivate13m_visibleArea',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_cameraUp.GET
+  def _getM_cameraUp(self) -> QDoubleVector3D:
+    """
+    Reads Qt's data member 'QDoubleVector3D
+    QGeoTiledMapScenePrivate::m_cameraUp' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QGeoTiledMapScenePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QDoubleVector3D
+    #      QGeoTiledMapScenePrivate::m_cameraUp
+    address = self.uglySide.call(
+        'ritual_get_24QGeoTiledMapScenePrivate10m_cameraUp',
+    )
+    from ..QtPositioning import QDoubleVector3D
+    return QDoubleVector3D._cuteInside(address, self)
+
+  @m_cameraEye.GET
+  def _getM_cameraEye(self) -> QDoubleVector3D:
+    """
+    Reads Qt's data member 'QDoubleVector3D
+    QGeoTiledMapScenePrivate::m_cameraEye' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QGeoTiledMapScenePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QDoubleVector3D
+    #      QGeoTiledMapScenePrivate::m_cameraEye
+    address = self.uglySide.call(
+        'ritual_get_24QGeoTiledMapScenePrivate11m_cameraEye',
+    )
+    from ..QtPositioning import QDoubleVector3D
+    return QDoubleVector3D._cuteInside(address, self)
+
+  @m_cameraCenter.GET
+  def _getM_cameraCenter(self) -> QDoubleVector3D:
+    """
+    Reads Qt's data member 'QDoubleVector3D
+    QGeoTiledMapScenePrivate::m_cameraCenter' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QGeoTiledMapScenePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QDoubleVector3D
+    #      QGeoTiledMapScenePrivate::m_cameraCenter
+    address = self.uglySide.call(
+        'ritual_get_24QGeoTiledMapScenePrivate14m_cameraCenter',
+    )
+    from ..QtPositioning import QDoubleVector3D
+    return QDoubleVector3D._cuteInside(address, self)
+
+  @m_projectionMatrix.GET
+  def _getM_projectionMatrix(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'QMatrix4x4
+    QGeoTiledMapScenePrivate::m_projectionMatrix' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QGeoTiledMapScenePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMatrix4x4
+    #      QGeoTiledMapScenePrivate::m_projectionMatrix
+    address = self.uglySide.call(
+        'ritual_get_24QGeoTiledMapScenePrivate18m_projectionMatrix',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteInside(address, self)
+
+  @m_scaleFactor.GET
+  def _getM_scaleFactor(self) -> float:
+    """
+    Reads Qt's data member 'double QGeoTiledMapScenePrivate::m_scaleFactor'.
+    """
+    #  reads the data member double QGeoTiledMapScenePrivate::m_scaleFactor
+    return self.uglySide.call(
+        'ritual_get_24QGeoTiledMapScenePrivate13m_scaleFactor',
+    )
+
+  @m_intZoomLevel.GET
+  def _getM_intZoomLevel(self) -> int:
+    """
+    Reads Qt's data member 'int QGeoTiledMapScenePrivate::m_intZoomLevel'.
+    """
+    #  reads the data member int QGeoTiledMapScenePrivate::m_intZoomLevel
+    return self.uglySide.call(
+        'ritual_get_24QGeoTiledMapScenePrivate14m_intZoomLevel',
+    )
+
+  @m_sideLength.GET
+  def _getM_sideLength(self) -> int:
+    """
+    Reads Qt's data member 'int QGeoTiledMapScenePrivate::m_sideLength'.
+    """
+    #  reads the data member int QGeoTiledMapScenePrivate::m_sideLength
+    return self.uglySide.call(
+        'ritual_get_24QGeoTiledMapScenePrivate12m_sideLength',
+    )
+
+  @m_updatedTextures.GET
+  def _getM_updatedTextures(self) -> QList[QGeoTileSpec]:
+    """
+    Reads Qt's data member 'QList<QGeoTileSpec>
+    QGeoTiledMapScenePrivate::m_updatedTextures' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QGeoTiledMapScenePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QGeoTileSpec>
+    #      QGeoTiledMapScenePrivate::m_updatedTextures
+    address = self.uglySide.call(
+        'ritual_get_24QGeoTiledMapScenePrivate17m_updatedTextures',
+    )
+    from . import QGeoTileSpec
+    return QList[QGeoTileSpec]._cuteInside(address, self)
+
+  @m_minTileX.GET
+  def _getM_minTileX(self) -> int:
+    """
+    Reads Qt's data member 'int QGeoTiledMapScenePrivate::m_minTileX'.
+    """
+    #  reads the data member int QGeoTiledMapScenePrivate::m_minTileX
+    return self.uglySide.call(
+        'ritual_get_24QGeoTiledMapScenePrivate10m_minTileX',
+    )
+
+  @m_minTileY.GET
+  def _getM_minTileY(self) -> int:
+    """
+    Reads Qt's data member 'int QGeoTiledMapScenePrivate::m_minTileY'.
+    """
+    #  reads the data member int QGeoTiledMapScenePrivate::m_minTileY
+    return self.uglySide.call(
+        'ritual_get_24QGeoTiledMapScenePrivate10m_minTileY',
+    )
+
+  @m_maxTileX.GET
+  def _getM_maxTileX(self) -> int:
+    """
+    Reads Qt's data member 'int QGeoTiledMapScenePrivate::m_maxTileX'.
+    """
+    #  reads the data member int QGeoTiledMapScenePrivate::m_maxTileX
+    return self.uglySide.call(
+        'ritual_get_24QGeoTiledMapScenePrivate10m_maxTileX',
+    )
+
+  @m_maxTileY.GET
+  def _getM_maxTileY(self) -> int:
+    """
+    Reads Qt's data member 'int QGeoTiledMapScenePrivate::m_maxTileY'.
+    """
+    #  reads the data member int QGeoTiledMapScenePrivate::m_maxTileY
+    return self.uglySide.call(
+        'ritual_get_24QGeoTiledMapScenePrivate10m_maxTileY',
+    )
+
+  @m_tileXWrapsBelow.GET
+  def _getM_tileXWrapsBelow(self) -> int:
+    """
+    Reads Qt's data member 'int QGeoTiledMapScenePrivate::m_tileXWrapsBelow'.
+    """
+    #  reads the data member int QGeoTiledMapScenePrivate::m_tileXWrapsBelow
+    return self.uglySide.call(
+        'ritual_get_24QGeoTiledMapScenePrivate17m_tileXWrapsBelow',
+    )
+
+  @m_linearScaling.GET
+  def _getM_linearScaling(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGeoTiledMapScenePrivate::m_linearScaling'.
+    """
+    #  reads the data member bool QGeoTiledMapScenePrivate::m_linearScaling
+    return self.uglySide.call(
+        'ritual_get_24QGeoTiledMapScenePrivate15m_linearScaling',
+    )
+
+  @m_dropTextures.GET
+  def _getM_dropTextures(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGeoTiledMapScenePrivate::m_dropTextures'.
+    """
+    #  reads the data member bool QGeoTiledMapScenePrivate::m_dropTextures
+    return self.uglySide.call(
+        'ritual_get_24QGeoTiledMapScenePrivate14m_dropTextures',
+    )
 
   def isTiltedOrRotated(self) -> bool:
     """
@@ -129,6 +397,284 @@ class QGeoTiledMapScenePrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_screenSize.SET
+  def _setM_screenSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QGeoTiledMapScenePrivate::m_screenSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_screenSize', value, QSize)
+    #  writes the data member QSize QGeoTiledMapScenePrivate::m_screenSize
+    self.uglySide.call(
+        'ritual_set_24QGeoTiledMapScenePrivate12m_screenSize',
+        self._valueOf(value),
+    )
+
+  @m_tileSize.SET
+  def _setM_tileSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGeoTiledMapScenePrivate::m_tileSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_tileSize', value, int)
+    #  writes the data member int QGeoTiledMapScenePrivate::m_tileSize
+    self.uglySide.call(
+        'ritual_set_24QGeoTiledMapScenePrivate10m_tileSize', value,
+    )
+
+  @m_cameraData.SET
+  def _setM_cameraData(self, value: QGeoCameraData) -> None:
+    """
+    Writes Qt's data member 'QGeoCameraData
+    QGeoTiledMapScenePrivate::m_cameraData'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QGeoCameraData
+    if not isinstance(value, QGeoCameraData):
+      raise TypeException('m_cameraData', value, QGeoCameraData)
+    #  writes the data member QGeoCameraData
+    #      QGeoTiledMapScenePrivate::m_cameraData
+    self.uglySide.call(
+        'ritual_set_24QGeoTiledMapScenePrivate12m_cameraData',
+        self._valueOf(value),
+    )
+
+  @m_visibleArea.SET
+  def _setM_visibleArea(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QGeoTiledMapScenePrivate::m_visibleArea'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_visibleArea', value, QRectF)
+    #  writes the data member QRectF QGeoTiledMapScenePrivate::m_visibleArea
+    self.uglySide.call(
+        'ritual_set_24QGeoTiledMapScenePrivate13m_visibleArea',
+        self._valueOf(value),
+    )
+
+  @m_cameraUp.SET
+  def _setM_cameraUp(self, value: QDoubleVector3D) -> None:
+    """
+    Writes Qt's data member 'QDoubleVector3D
+    QGeoTiledMapScenePrivate::m_cameraUp'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QDoubleVector3D
+    if not isinstance(value, QDoubleVector3D):
+      raise TypeException('m_cameraUp', value, QDoubleVector3D)
+    #  writes the data member QDoubleVector3D
+    #      QGeoTiledMapScenePrivate::m_cameraUp
+    self.uglySide.call(
+        'ritual_set_24QGeoTiledMapScenePrivate10m_cameraUp',
+        self._valueOf(value),
+    )
+
+  @m_cameraEye.SET
+  def _setM_cameraEye(self, value: QDoubleVector3D) -> None:
+    """
+    Writes Qt's data member 'QDoubleVector3D
+    QGeoTiledMapScenePrivate::m_cameraEye'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QDoubleVector3D
+    if not isinstance(value, QDoubleVector3D):
+      raise TypeException('m_cameraEye', value, QDoubleVector3D)
+    #  writes the data member QDoubleVector3D
+    #      QGeoTiledMapScenePrivate::m_cameraEye
+    self.uglySide.call(
+        'ritual_set_24QGeoTiledMapScenePrivate11m_cameraEye',
+        self._valueOf(value),
+    )
+
+  @m_cameraCenter.SET
+  def _setM_cameraCenter(self, value: QDoubleVector3D) -> None:
+    """
+    Writes Qt's data member 'QDoubleVector3D
+    QGeoTiledMapScenePrivate::m_cameraCenter'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QDoubleVector3D
+    if not isinstance(value, QDoubleVector3D):
+      raise TypeException('m_cameraCenter', value, QDoubleVector3D)
+    #  writes the data member QDoubleVector3D
+    #      QGeoTiledMapScenePrivate::m_cameraCenter
+    self.uglySide.call(
+        'ritual_set_24QGeoTiledMapScenePrivate14m_cameraCenter',
+        self._valueOf(value),
+    )
+
+  @m_projectionMatrix.SET
+  def _setM_projectionMatrix(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'QMatrix4x4
+    QGeoTiledMapScenePrivate::m_projectionMatrix'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if not isinstance(value, QMatrix4x4):
+      raise TypeException('m_projectionMatrix', value, QMatrix4x4)
+    #  writes the data member QMatrix4x4
+    #      QGeoTiledMapScenePrivate::m_projectionMatrix
+    self.uglySide.call(
+        'ritual_set_24QGeoTiledMapScenePrivate18m_projectionMatrix',
+        self._valueOf(value),
+    )
+
+  @m_scaleFactor.SET
+  def _setM_scaleFactor(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double QGeoTiledMapScenePrivate::m_scaleFactor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_scaleFactor', value, int, float)
+    #  writes the data member double QGeoTiledMapScenePrivate::m_scaleFactor
+    self.uglySide.call(
+        'ritual_set_24QGeoTiledMapScenePrivate13m_scaleFactor', value,
+    )
+
+  @m_intZoomLevel.SET
+  def _setM_intZoomLevel(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGeoTiledMapScenePrivate::m_intZoomLevel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_intZoomLevel', value, int)
+    #  writes the data member int QGeoTiledMapScenePrivate::m_intZoomLevel
+    self.uglySide.call(
+        'ritual_set_24QGeoTiledMapScenePrivate14m_intZoomLevel', value,
+    )
+
+  @m_sideLength.SET
+  def _setM_sideLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGeoTiledMapScenePrivate::m_sideLength'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_sideLength', value, int)
+    #  writes the data member int QGeoTiledMapScenePrivate::m_sideLength
+    self.uglySide.call(
+        'ritual_set_24QGeoTiledMapScenePrivate12m_sideLength', value,
+    )
+
+  @m_updatedTextures.SET
+  def _setM_updatedTextures(self, value: QList[QGeoTileSpec]) -> None:
+    """
+    Writes Qt's data member 'QList<QGeoTileSpec>
+    QGeoTiledMapScenePrivate::m_updatedTextures'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QGeoTileSpec
+    if isinstance(value, (list, tuple)):
+      value = QList[QGeoTileSpec](value)
+    if not isinstance(value, QList[QGeoTileSpec]):
+      raise TypeException('m_updatedTextures', value, QList[QGeoTileSpec])
+    #  writes the data member QList<QGeoTileSpec>
+    #      QGeoTiledMapScenePrivate::m_updatedTextures
+    self.uglySide.call(
+        'ritual_set_24QGeoTiledMapScenePrivate17m_updatedTextures',
+        self._valueOf(value),
+    )
+
+  @m_minTileX.SET
+  def _setM_minTileX(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGeoTiledMapScenePrivate::m_minTileX'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_minTileX', value, int)
+    #  writes the data member int QGeoTiledMapScenePrivate::m_minTileX
+    self.uglySide.call(
+        'ritual_set_24QGeoTiledMapScenePrivate10m_minTileX', value,
+    )
+
+  @m_minTileY.SET
+  def _setM_minTileY(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGeoTiledMapScenePrivate::m_minTileY'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_minTileY', value, int)
+    #  writes the data member int QGeoTiledMapScenePrivate::m_minTileY
+    self.uglySide.call(
+        'ritual_set_24QGeoTiledMapScenePrivate10m_minTileY', value,
+    )
+
+  @m_maxTileX.SET
+  def _setM_maxTileX(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGeoTiledMapScenePrivate::m_maxTileX'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_maxTileX', value, int)
+    #  writes the data member int QGeoTiledMapScenePrivate::m_maxTileX
+    self.uglySide.call(
+        'ritual_set_24QGeoTiledMapScenePrivate10m_maxTileX', value,
+    )
+
+  @m_maxTileY.SET
+  def _setM_maxTileY(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGeoTiledMapScenePrivate::m_maxTileY'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_maxTileY', value, int)
+    #  writes the data member int QGeoTiledMapScenePrivate::m_maxTileY
+    self.uglySide.call(
+        'ritual_set_24QGeoTiledMapScenePrivate10m_maxTileY', value,
+    )
+
+  @m_tileXWrapsBelow.SET
+  def _setM_tileXWrapsBelow(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QGeoTiledMapScenePrivate::m_tileXWrapsBelow'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_tileXWrapsBelow', value, int)
+    #  writes the data member int QGeoTiledMapScenePrivate::m_tileXWrapsBelow
+    self.uglySide.call(
+        'ritual_set_24QGeoTiledMapScenePrivate17m_tileXWrapsBelow', value,
+    )
+
+  @m_linearScaling.SET
+  def _setM_linearScaling(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGeoTiledMapScenePrivate::m_linearScaling'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_linearScaling', value, bool)
+    #  writes the data member bool QGeoTiledMapScenePrivate::m_linearScaling
+    self.uglySide.call(
+        'ritual_set_24QGeoTiledMapScenePrivate15m_linearScaling', value,
+    )
+
+  @m_dropTextures.SET
+  def _setM_dropTextures(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGeoTiledMapScenePrivate::m_dropTextures'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dropTextures', value, bool)
+    #  writes the data member bool QGeoTiledMapScenePrivate::m_dropTextures
+    self.uglySide.call(
+        'ritual_set_24QGeoTiledMapScenePrivate14m_dropTextures', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

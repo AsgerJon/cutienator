@@ -98,3 +98,312 @@ bool ritual_ZNK24QGeoTiledMapScenePrivate17isTiltedOrRotatedEv(
     const QGeoTiledMapScenePrivate *self) {
   return self->isTiltedOrRotated();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qsize.h>
+#include <QtLocation/6.12.0/QtLocation/private/qgeocameradata_p.h>
+#include <QtCore/qrect.h>
+#include <QtPositioning/QtPositioning>
+#include <QtPositioning/6.12.0/QtPositioning/private/qdoublevector3d_p.h>
+#include <QtGui/qmatrix4x4.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QSize QGeoTiledMapScenePrivate::m_screenSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_24QGeoTiledMapScenePrivate12m_screenSize(
+    QGeoTiledMapScenePrivate *self) {
+  return &self->m_screenSize;
+}
+
+//  writes the data member QSize QGeoTiledMapScenePrivate::m_screenSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGeoTiledMapScenePrivate12m_screenSize(
+    QGeoTiledMapScenePrivate *self,
+    const QSize *value) {
+  self->m_screenSize = *value;
+}
+
+//  reads the data member int QGeoTiledMapScenePrivate::m_tileSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QGeoTiledMapScenePrivate10m_tileSize(
+    QGeoTiledMapScenePrivate *self) {
+  return self->m_tileSize;
+}
+
+//  writes the data member int QGeoTiledMapScenePrivate::m_tileSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGeoTiledMapScenePrivate10m_tileSize(
+    QGeoTiledMapScenePrivate *self,
+    int value) {
+  self->m_tileSize = value;
+}
+
+//  reads the data member QGeoCameraData
+//      QGeoTiledMapScenePrivate::m_cameraData
+extern "C" Q_DECL_EXPORT
+QGeoCameraData *ritual_get_24QGeoTiledMapScenePrivate12m_cameraData(
+    QGeoTiledMapScenePrivate *self) {
+  return &self->m_cameraData;
+}
+
+//  writes the data member QGeoCameraData
+//      QGeoTiledMapScenePrivate::m_cameraData
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGeoTiledMapScenePrivate12m_cameraData(
+    QGeoTiledMapScenePrivate *self,
+    const QGeoCameraData *value) {
+  self->m_cameraData = *value;
+}
+
+//  reads the data member QRectF QGeoTiledMapScenePrivate::m_visibleArea
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_24QGeoTiledMapScenePrivate13m_visibleArea(
+    QGeoTiledMapScenePrivate *self) {
+  return &self->m_visibleArea;
+}
+
+//  writes the data member QRectF QGeoTiledMapScenePrivate::m_visibleArea
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGeoTiledMapScenePrivate13m_visibleArea(
+    QGeoTiledMapScenePrivate *self,
+    const QRectF *value) {
+  self->m_visibleArea = *value;
+}
+
+//  reads the data member QDoubleVector3D
+//      QGeoTiledMapScenePrivate::m_cameraUp
+extern "C" Q_DECL_EXPORT
+QDoubleVector3D *ritual_get_24QGeoTiledMapScenePrivate10m_cameraUp(
+    QGeoTiledMapScenePrivate *self) {
+  return &self->m_cameraUp;
+}
+
+//  writes the data member QDoubleVector3D
+//      QGeoTiledMapScenePrivate::m_cameraUp
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGeoTiledMapScenePrivate10m_cameraUp(
+    QGeoTiledMapScenePrivate *self,
+    const QDoubleVector3D *value) {
+  self->m_cameraUp = *value;
+}
+
+//  reads the data member QDoubleVector3D
+//      QGeoTiledMapScenePrivate::m_cameraEye
+extern "C" Q_DECL_EXPORT
+QDoubleVector3D *ritual_get_24QGeoTiledMapScenePrivate11m_cameraEye(
+    QGeoTiledMapScenePrivate *self) {
+  return &self->m_cameraEye;
+}
+
+//  writes the data member QDoubleVector3D
+//      QGeoTiledMapScenePrivate::m_cameraEye
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGeoTiledMapScenePrivate11m_cameraEye(
+    QGeoTiledMapScenePrivate *self,
+    const QDoubleVector3D *value) {
+  self->m_cameraEye = *value;
+}
+
+//  reads the data member QDoubleVector3D
+//      QGeoTiledMapScenePrivate::m_cameraCenter
+extern "C" Q_DECL_EXPORT
+QDoubleVector3D *ritual_get_24QGeoTiledMapScenePrivate14m_cameraCenter(
+    QGeoTiledMapScenePrivate *self) {
+  return &self->m_cameraCenter;
+}
+
+//  writes the data member QDoubleVector3D
+//      QGeoTiledMapScenePrivate::m_cameraCenter
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGeoTiledMapScenePrivate14m_cameraCenter(
+    QGeoTiledMapScenePrivate *self,
+    const QDoubleVector3D *value) {
+  self->m_cameraCenter = *value;
+}
+
+//  reads the data member QMatrix4x4
+//      QGeoTiledMapScenePrivate::m_projectionMatrix
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_24QGeoTiledMapScenePrivate18m_projectionMatrix(
+    QGeoTiledMapScenePrivate *self) {
+  return &self->m_projectionMatrix;
+}
+
+//  writes the data member QMatrix4x4
+//      QGeoTiledMapScenePrivate::m_projectionMatrix
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGeoTiledMapScenePrivate18m_projectionMatrix(
+    QGeoTiledMapScenePrivate *self,
+    const QMatrix4x4 *value) {
+  self->m_projectionMatrix = *value;
+}
+
+//  reads the data member double QGeoTiledMapScenePrivate::m_scaleFactor
+extern "C" Q_DECL_EXPORT
+double ritual_get_24QGeoTiledMapScenePrivate13m_scaleFactor(
+    QGeoTiledMapScenePrivate *self) {
+  return self->m_scaleFactor;
+}
+
+//  writes the data member double QGeoTiledMapScenePrivate::m_scaleFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGeoTiledMapScenePrivate13m_scaleFactor(
+    QGeoTiledMapScenePrivate *self,
+    double value) {
+  self->m_scaleFactor = value;
+}
+
+//  reads the data member int QGeoTiledMapScenePrivate::m_intZoomLevel
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QGeoTiledMapScenePrivate14m_intZoomLevel(
+    QGeoTiledMapScenePrivate *self) {
+  return self->m_intZoomLevel;
+}
+
+//  writes the data member int QGeoTiledMapScenePrivate::m_intZoomLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGeoTiledMapScenePrivate14m_intZoomLevel(
+    QGeoTiledMapScenePrivate *self,
+    int value) {
+  self->m_intZoomLevel = value;
+}
+
+//  reads the data member int QGeoTiledMapScenePrivate::m_sideLength
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QGeoTiledMapScenePrivate12m_sideLength(
+    QGeoTiledMapScenePrivate *self) {
+  return self->m_sideLength;
+}
+
+//  writes the data member int QGeoTiledMapScenePrivate::m_sideLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGeoTiledMapScenePrivate12m_sideLength(
+    QGeoTiledMapScenePrivate *self,
+    int value) {
+  self->m_sideLength = value;
+}
+
+//  reads the data member QList<QGeoTileSpec>
+//      QGeoTiledMapScenePrivate::m_updatedTextures
+extern "C" Q_DECL_EXPORT
+QList<QGeoTileSpec> *ritual_get_24QGeoTiledMapScenePrivate17m_updatedTextures(
+    QGeoTiledMapScenePrivate *self) {
+  return &self->m_updatedTextures;
+}
+
+//  writes the data member QList<QGeoTileSpec>
+//      QGeoTiledMapScenePrivate::m_updatedTextures
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGeoTiledMapScenePrivate17m_updatedTextures(
+    QGeoTiledMapScenePrivate *self,
+    const QList<QGeoTileSpec> *value) {
+  self->m_updatedTextures = *value;
+}
+
+//  reads the data member int QGeoTiledMapScenePrivate::m_minTileX
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QGeoTiledMapScenePrivate10m_minTileX(
+    QGeoTiledMapScenePrivate *self) {
+  return self->m_minTileX;
+}
+
+//  writes the data member int QGeoTiledMapScenePrivate::m_minTileX
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGeoTiledMapScenePrivate10m_minTileX(
+    QGeoTiledMapScenePrivate *self,
+    int value) {
+  self->m_minTileX = value;
+}
+
+//  reads the data member int QGeoTiledMapScenePrivate::m_minTileY
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QGeoTiledMapScenePrivate10m_minTileY(
+    QGeoTiledMapScenePrivate *self) {
+  return self->m_minTileY;
+}
+
+//  writes the data member int QGeoTiledMapScenePrivate::m_minTileY
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGeoTiledMapScenePrivate10m_minTileY(
+    QGeoTiledMapScenePrivate *self,
+    int value) {
+  self->m_minTileY = value;
+}
+
+//  reads the data member int QGeoTiledMapScenePrivate::m_maxTileX
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QGeoTiledMapScenePrivate10m_maxTileX(
+    QGeoTiledMapScenePrivate *self) {
+  return self->m_maxTileX;
+}
+
+//  writes the data member int QGeoTiledMapScenePrivate::m_maxTileX
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGeoTiledMapScenePrivate10m_maxTileX(
+    QGeoTiledMapScenePrivate *self,
+    int value) {
+  self->m_maxTileX = value;
+}
+
+//  reads the data member int QGeoTiledMapScenePrivate::m_maxTileY
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QGeoTiledMapScenePrivate10m_maxTileY(
+    QGeoTiledMapScenePrivate *self) {
+  return self->m_maxTileY;
+}
+
+//  writes the data member int QGeoTiledMapScenePrivate::m_maxTileY
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGeoTiledMapScenePrivate10m_maxTileY(
+    QGeoTiledMapScenePrivate *self,
+    int value) {
+  self->m_maxTileY = value;
+}
+
+//  reads the data member int QGeoTiledMapScenePrivate::m_tileXWrapsBelow
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QGeoTiledMapScenePrivate17m_tileXWrapsBelow(
+    QGeoTiledMapScenePrivate *self) {
+  return self->m_tileXWrapsBelow;
+}
+
+//  writes the data member int QGeoTiledMapScenePrivate::m_tileXWrapsBelow
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGeoTiledMapScenePrivate17m_tileXWrapsBelow(
+    QGeoTiledMapScenePrivate *self,
+    int value) {
+  self->m_tileXWrapsBelow = value;
+}
+
+//  reads the data member bool QGeoTiledMapScenePrivate::m_linearScaling
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QGeoTiledMapScenePrivate15m_linearScaling(
+    QGeoTiledMapScenePrivate *self) {
+  return self->m_linearScaling;
+}
+
+//  writes the data member bool QGeoTiledMapScenePrivate::m_linearScaling
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGeoTiledMapScenePrivate15m_linearScaling(
+    QGeoTiledMapScenePrivate *self,
+    bool value) {
+  self->m_linearScaling = value;
+}
+
+//  reads the data member bool QGeoTiledMapScenePrivate::m_dropTextures
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QGeoTiledMapScenePrivate14m_dropTextures(
+    QGeoTiledMapScenePrivate *self) {
+  return self->m_dropTextures;
+}
+
+//  writes the data member bool QGeoTiledMapScenePrivate::m_dropTextures
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGeoTiledMapScenePrivate14m_dropTextures(
+    QGeoTiledMapScenePrivate *self,
+    bool value) {
+  self->m_dropTextures = value;
+}

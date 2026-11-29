@@ -48,3 +48,44 @@ QUrl *ritual_ZNK24QWebEngineHistoryPrivate21urlOrImageProviderUrlERK4QUrl(
     const QUrl *url) {
   return new QUrl(self->urlOrImageProviderUrl(*url));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtWebEngineCore/qwebenginehistory.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QtWebEngineCore::WebContentsAdapterClient *
+//      QWebEngineHistoryPrivate::client
+extern "C" Q_DECL_EXPORT
+QtWebEngineCore::WebContentsAdapterClient *ritual_get_24QWebEngineHistoryPrivate6client(
+    QWebEngineHistoryPrivate *self) {
+  return self->client;
+}
+
+//  writes the data member QtWebEngineCore::WebContentsAdapterClient *
+//      QWebEngineHistoryPrivate::client
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QWebEngineHistoryPrivate6client(
+    QWebEngineHistoryPrivate *self,
+    QtWebEngineCore::WebContentsAdapterClient *value) {
+  self->client = value;
+}
+
+//  reads the data member QList<QWebEngineHistoryItem>
+//      QWebEngineHistoryPrivate::items
+extern "C" Q_DECL_EXPORT
+QList<QWebEngineHistoryItem> *ritual_get_24QWebEngineHistoryPrivate5items(
+    QWebEngineHistoryPrivate *self) {
+  return &self->items;
+}
+
+//  writes the data member QList<QWebEngineHistoryItem>
+//      QWebEngineHistoryPrivate::items
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QWebEngineHistoryPrivate5items(
+    QWebEngineHistoryPrivate *self,
+    const QList<QWebEngineHistoryItem> *value) {
+  self->items = *value;
+}

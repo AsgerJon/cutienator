@@ -8,6 +8,24 @@
     "ritual_ZNK18QDBusIntrospection9InterfaceeqERKS0_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN18QDBusIntrospection9InterfaceD1Ev": ["nothing", "address"]
+    "ritual_ZN18QDBusIntrospection9InterfaceD1Ev": ["nothing", "address"],
+    "ritual_ZN18QDBusIntrospection9InterfaceC1Ev": ["address"],
+    "ritual_ZN18QDBusIntrospection9InterfaceC1ERKS0_": ["address", "address"],
+    "ritual_get_18QDBusIntrospection9Interface8location": [
+      "address", "address"
+    ],
+    "ritual_set_18QDBusIntrospection9Interface8location": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QDBusIntrospection9Interface4name": ["text", "address"],
+    "ritual_set_18QDBusIntrospection9Interface4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QDBusIntrospection9Interface13introspection": [
+      "text", "address"
+    ],
+    "ritual_set_18QDBusIntrospection9Interface13introspection": [
+      "nothing", "address", "text"
+    ]
   }
 }

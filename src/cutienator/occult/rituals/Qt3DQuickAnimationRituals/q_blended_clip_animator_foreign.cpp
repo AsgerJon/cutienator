@@ -20,3 +20,21 @@ void ritual_ZN27QBlendedClipAnimatorForeignD1Ev(
     QBlendedClipAnimatorForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QBlendedClipAnimatorForeign::QBlendedClipAnimatorForeign()
+extern "C" Q_DECL_EXPORT
+QBlendedClipAnimatorForeign *ritual_ZN27QBlendedClipAnimatorForeignC1Ev() {
+  return new QBlendedClipAnimatorForeign();
+}
+
+//  QBlendedClipAnimatorForeign::QBlendedClipAnimatorForeign(const
+//      QBlendedClipAnimatorForeign &other)
+extern "C" Q_DECL_EXPORT
+QBlendedClipAnimatorForeign *ritual_ZN27QBlendedClipAnimatorForeignC1ERKS_(
+    const QBlendedClipAnimatorForeign *other) {
+  return new QBlendedClipAnimatorForeign(*other);
+}

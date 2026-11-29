@@ -208,3 +208,24 @@ int ritual_ZNK30QNmeaSatelliteSimulationReader14updateIntervalEv(
     const QNmeaSatelliteSimulationReader *self) {
   return self->updateInterval();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int
+//      QNmeaSatelliteSimulationReader::m_updateInterval
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QNmeaSatelliteSimulationReader16m_updateInterval(
+    QNmeaSatelliteSimulationReader *self) {
+  return self->m_updateInterval;
+}
+
+//  writes the data member int
+//      QNmeaSatelliteSimulationReader::m_updateInterval
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QNmeaSatelliteSimulationReader16m_updateInterval(
+    QNmeaSatelliteSimulationReader *self,
+    int value) {
+  self->m_updateInterval = value;
+}

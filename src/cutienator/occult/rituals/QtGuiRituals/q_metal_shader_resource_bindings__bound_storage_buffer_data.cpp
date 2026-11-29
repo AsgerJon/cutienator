@@ -19,3 +19,61 @@ void ritual_ZN28QMetalShaderResourceBindings22BoundStorageBufferDataD1Ev(
 }
 
 #endif  // QT_CONFIG(metal)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(metal)
+
+//  QMetalShaderResourceBindings::BoundStorageBufferData::BoundStorageBufferD
+//      ata()
+extern "C" Q_DECL_EXPORT
+QMetalShaderResourceBindings::BoundStorageBufferData *ritual_ZN28QMetalShaderResourceBindings22BoundStorageBufferDataC1Ev() {
+  return new QMetalShaderResourceBindings::BoundStorageBufferData();
+}
+
+//  QMetalShaderResourceBindings::BoundStorageBufferData::BoundStorageBufferD
+//      ata(const QMetalShaderResourceBindings::BoundStorageBufferData
+//      &other)
+extern "C" Q_DECL_EXPORT
+QMetalShaderResourceBindings::BoundStorageBufferData *ritual_ZN28QMetalShaderResourceBindings22BoundStorageBufferDataC1ERKS0_(
+    const QMetalShaderResourceBindings::BoundStorageBufferData *other) {
+  return new QMetalShaderResourceBindings::BoundStorageBufferData(*other);
+}
+
+//  reads the data member quint64
+//      QMetalShaderResourceBindings::BoundStorageBufferData::id
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_28QMetalShaderResourceBindings22BoundStorageBufferData2id(
+    QMetalShaderResourceBindings::BoundStorageBufferData *self) {
+  return self->id;
+}
+
+//  writes the data member quint64
+//      QMetalShaderResourceBindings::BoundStorageBufferData::id
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QMetalShaderResourceBindings22BoundStorageBufferData2id(
+    QMetalShaderResourceBindings::BoundStorageBufferData *self,
+    quint64 value) {
+  self->id = value;
+}
+
+//  reads the data member uint
+//      QMetalShaderResourceBindings::BoundStorageBufferData::generation
+extern "C" Q_DECL_EXPORT
+uint ritual_get_28QMetalShaderResourceBindings22BoundStorageBufferData10generation(
+    QMetalShaderResourceBindings::BoundStorageBufferData *self) {
+  return self->generation;
+}
+
+//  writes the data member uint
+//      QMetalShaderResourceBindings::BoundStorageBufferData::generation
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QMetalShaderResourceBindings22BoundStorageBufferData10generation(
+    QMetalShaderResourceBindings::BoundStorageBufferData *self,
+    uint value) {
+  self->generation = value;
+}
+
+#endif  // QT_CONFIG(metal)

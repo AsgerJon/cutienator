@@ -11,6 +11,10 @@
     "ritual_ZN32ForeignWebEngineWebAuthUxRequest24qt_qmlMarker_uncreatableEv": [
       "nothing", "address"
     ],
-    "ritual_ZN32ForeignWebEngineWebAuthUxRequestD1Ev": ["nothing", "address"]
+    "ritual_ZN32ForeignWebEngineWebAuthUxRequestD1Ev": ["nothing", "address"],
+    "ritual_ZN32ForeignWebEngineWebAuthUxRequestC1Ev": ["address"],
+    "ritual_ZN32ForeignWebEngineWebAuthUxRequestC1ERKS_": [
+      "address", "address"
+    ]
   }
 }

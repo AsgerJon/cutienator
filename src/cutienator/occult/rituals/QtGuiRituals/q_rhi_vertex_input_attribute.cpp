@@ -128,3 +128,90 @@ void ritual_ZN24QRhiVertexInputAttributeD1Ev(
     QRhiVertexInputAttribute *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRhiVertexInputAttribute::QRhiVertexInputAttribute(const
+//      QRhiVertexInputAttribute &other)
+extern "C" Q_DECL_EXPORT
+QRhiVertexInputAttribute *ritual_ZN24QRhiVertexInputAttributeC1ERKS_(
+    const QRhiVertexInputAttribute *other) {
+  return new QRhiVertexInputAttribute(*other);
+}
+
+//  reads the data member int QRhiVertexInputAttribute::m_binding
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QRhiVertexInputAttribute9m_binding(
+    QRhiVertexInputAttribute *self) {
+  return self->m_binding;
+}
+
+//  writes the data member int QRhiVertexInputAttribute::m_binding
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QRhiVertexInputAttribute9m_binding(
+    QRhiVertexInputAttribute *self,
+    int value) {
+  self->m_binding = value;
+}
+
+//  reads the data member int QRhiVertexInputAttribute::m_location
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QRhiVertexInputAttribute10m_location(
+    QRhiVertexInputAttribute *self) {
+  return self->m_location;
+}
+
+//  writes the data member int QRhiVertexInputAttribute::m_location
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QRhiVertexInputAttribute10m_location(
+    QRhiVertexInputAttribute *self,
+    int value) {
+  self->m_location = value;
+}
+
+//  reads the data member Format QRhiVertexInputAttribute::m_format
+extern "C" Q_DECL_EXPORT
+QRhiVertexInputAttribute::Format ritual_get_24QRhiVertexInputAttribute8m_format(
+    QRhiVertexInputAttribute *self) {
+  return self->m_format;
+}
+
+//  writes the data member Format QRhiVertexInputAttribute::m_format
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QRhiVertexInputAttribute8m_format(
+    QRhiVertexInputAttribute *self,
+    QRhiVertexInputAttribute::Format value) {
+  self->m_format = value;
+}
+
+//  reads the data member quint32 QRhiVertexInputAttribute::m_offset
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_24QRhiVertexInputAttribute8m_offset(
+    QRhiVertexInputAttribute *self) {
+  return self->m_offset;
+}
+
+//  writes the data member quint32 QRhiVertexInputAttribute::m_offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QRhiVertexInputAttribute8m_offset(
+    QRhiVertexInputAttribute *self,
+    quint32 value) {
+  self->m_offset = value;
+}
+
+//  reads the data member int QRhiVertexInputAttribute::m_matrixSlice
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QRhiVertexInputAttribute13m_matrixSlice(
+    QRhiVertexInputAttribute *self) {
+  return self->m_matrixSlice;
+}
+
+//  writes the data member int QRhiVertexInputAttribute::m_matrixSlice
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QRhiVertexInputAttribute13m_matrixSlice(
+    QRhiVertexInputAttribute *self,
+    int value) {
+  self->m_matrixSlice = value;
+}

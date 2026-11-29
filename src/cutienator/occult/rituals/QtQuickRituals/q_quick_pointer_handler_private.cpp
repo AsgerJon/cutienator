@@ -202,3 +202,225 @@ bool ritual_ZNK27QQuickPointerHandlerPrivate17dragOverThresholdI11QEventPointEEb
   return self->dragOverThreshold<QEventPoint>(
       d, static_cast<Qt::Axis>(axis), *p);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPointerEvent *
+//      QQuickPointerHandlerPrivate::currentEvent
+extern "C" Q_DECL_EXPORT
+QPointerEvent *ritual_get_27QQuickPointerHandlerPrivate12currentEvent(
+    QQuickPointerHandlerPrivate *self) {
+  return self->currentEvent;
+}
+
+//  writes the data member QPointerEvent *
+//      QQuickPointerHandlerPrivate::currentEvent
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickPointerHandlerPrivate12currentEvent(
+    QQuickPointerHandlerPrivate *self,
+    QPointerEvent *value) {
+  self->currentEvent = value;
+}
+
+//  reads the data member QQuickItem * QQuickPointerHandlerPrivate::target
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_27QQuickPointerHandlerPrivate6target(
+    QQuickPointerHandlerPrivate *self) {
+  return self->target;
+}
+
+//  writes the data member QQuickItem * QQuickPointerHandlerPrivate::target
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickPointerHandlerPrivate6target(
+    QQuickPointerHandlerPrivate *self,
+    QQuickItem *value) {
+  self->target = value;
+}
+
+//  reads the data member qreal QQuickPointerHandlerPrivate::m_margin
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_27QQuickPointerHandlerPrivate8m_margin(
+    QQuickPointerHandlerPrivate *self) {
+  return self->m_margin;
+}
+
+//  writes the data member qreal QQuickPointerHandlerPrivate::m_margin
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickPointerHandlerPrivate8m_margin(
+    QQuickPointerHandlerPrivate *self,
+    qreal value) {
+  self->m_margin = value;
+}
+
+//  reads the data member quint64 QQuickPointerHandlerPrivate::lastEventTime
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_27QQuickPointerHandlerPrivate13lastEventTime(
+    QQuickPointerHandlerPrivate *self) {
+  return self->lastEventTime;
+}
+
+//  writes the data member quint64 QQuickPointerHandlerPrivate::lastEventTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickPointerHandlerPrivate13lastEventTime(
+    QQuickPointerHandlerPrivate *self,
+    quint64 value) {
+  self->lastEventTime = value;
+}
+
+//  reads the data member qint16 QQuickPointerHandlerPrivate::dragThreshold
+extern "C" Q_DECL_EXPORT
+qint16 ritual_get_27QQuickPointerHandlerPrivate13dragThreshold(
+    QQuickPointerHandlerPrivate *self) {
+  return self->dragThreshold;
+}
+
+//  writes the data member qint16 QQuickPointerHandlerPrivate::dragThreshold
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickPointerHandlerPrivate13dragThreshold(
+    QQuickPointerHandlerPrivate *self,
+    qint16 value) {
+  self->dragThreshold = value;
+}
+
+//  reads the data member uint8_t
+//      QQuickPointerHandlerPrivate::grabPermissions
+extern "C" Q_DECL_EXPORT
+uint8_t ritual_get_27QQuickPointerHandlerPrivate15grabPermissions(
+    QQuickPointerHandlerPrivate *self) {
+  return self->grabPermissions;
+}
+
+//  writes the data member uint8_t
+//      QQuickPointerHandlerPrivate::grabPermissions
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickPointerHandlerPrivate15grabPermissions(
+    QQuickPointerHandlerPrivate *self,
+    uint8_t value) {
+  self->grabPermissions = value;
+}
+
+//  reads the data member Qt::CursorShape
+//      QQuickPointerHandlerPrivate::cursorShape
+extern "C" Q_DECL_EXPORT
+Qt::CursorShape ritual_get_27QQuickPointerHandlerPrivate11cursorShape(
+    QQuickPointerHandlerPrivate *self) {
+  return self->cursorShape;
+}
+
+//  writes the data member Qt::CursorShape
+//      QQuickPointerHandlerPrivate::cursorShape
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickPointerHandlerPrivate11cursorShape(
+    QQuickPointerHandlerPrivate *self,
+    Qt::CursorShape value) {
+  self->cursorShape = value;
+}
+
+//  reads the data member bool QQuickPointerHandlerPrivate::enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickPointerHandlerPrivate7enabled(
+    QQuickPointerHandlerPrivate *self) {
+  return self->enabled;
+}
+
+//  writes the data member bool QQuickPointerHandlerPrivate::enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickPointerHandlerPrivate7enabled(
+    QQuickPointerHandlerPrivate *self,
+    bool value) {
+  self->enabled = value;
+}
+
+//  reads the data member bool QQuickPointerHandlerPrivate::active
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickPointerHandlerPrivate6active(
+    QQuickPointerHandlerPrivate *self) {
+  return self->active;
+}
+
+//  writes the data member bool QQuickPointerHandlerPrivate::active
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickPointerHandlerPrivate6active(
+    QQuickPointerHandlerPrivate *self,
+    bool value) {
+  self->active = value;
+}
+
+//  reads the data member bool
+//      QQuickPointerHandlerPrivate::targetExplicitlySet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickPointerHandlerPrivate19targetExplicitlySet(
+    QQuickPointerHandlerPrivate *self) {
+  return self->targetExplicitlySet;
+}
+
+//  writes the data member bool
+//      QQuickPointerHandlerPrivate::targetExplicitlySet
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickPointerHandlerPrivate19targetExplicitlySet(
+    QQuickPointerHandlerPrivate *self,
+    bool value) {
+  self->targetExplicitlySet = value;
+}
+
+//  reads the data member bool QQuickPointerHandlerPrivate::hadKeepMouseGrab
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickPointerHandlerPrivate16hadKeepMouseGrab(
+    QQuickPointerHandlerPrivate *self) {
+  return self->hadKeepMouseGrab;
+}
+
+//  writes the data member bool QQuickPointerHandlerPrivate::hadKeepMouseGrab
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickPointerHandlerPrivate16hadKeepMouseGrab(
+    QQuickPointerHandlerPrivate *self,
+    bool value) {
+  self->hadKeepMouseGrab = value;
+}
+
+//  reads the data member bool QQuickPointerHandlerPrivate::hadKeepTouchGrab
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickPointerHandlerPrivate16hadKeepTouchGrab(
+    QQuickPointerHandlerPrivate *self) {
+  return self->hadKeepTouchGrab;
+}
+
+//  writes the data member bool QQuickPointerHandlerPrivate::hadKeepTouchGrab
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickPointerHandlerPrivate16hadKeepTouchGrab(
+    QQuickPointerHandlerPrivate *self,
+    bool value) {
+  self->hadKeepTouchGrab = value;
+}
+
+//  reads the data member bool QQuickPointerHandlerPrivate::cursorSet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickPointerHandlerPrivate9cursorSet(
+    QQuickPointerHandlerPrivate *self) {
+  return self->cursorSet;
+}
+
+//  writes the data member bool QQuickPointerHandlerPrivate::cursorSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickPointerHandlerPrivate9cursorSet(
+    QQuickPointerHandlerPrivate *self,
+    bool value) {
+  self->cursorSet = value;
+}
+
+//  reads the data member bool QQuickPointerHandlerPrivate::cursorDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickPointerHandlerPrivate11cursorDirty(
+    QQuickPointerHandlerPrivate *self) {
+  return self->cursorDirty;
+}
+
+//  writes the data member bool QQuickPointerHandlerPrivate::cursorDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickPointerHandlerPrivate11cursorDirty(
+    QQuickPointerHandlerPrivate *self,
+    bool value) {
+  self->cursorDirty = value;
+}

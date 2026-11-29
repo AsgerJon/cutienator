@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -46,7 +48,10 @@ class ComputeCommand(Qt3DRender.Render.BackendNode):
   and that Python can call so far, 10 names in all: 'cleanup',
   'syncFromFrontEnd', 'x', 'y', 'z', 'frameCount', 'runType',
   'updateFrameCount', 'hasReachedFrameCount', 'resetHasReachedFrameCount'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::ComputeCommand that Python can read are attributes, 3
+  in all: 'm_frameCount', 'm_runType', 'm_hasReachedFrameCount'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,12 +95,57 @@ class ComputeCommand(Qt3DRender.Render.BackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::ComputeCommand, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_frameCount = Field()
+  m_runType = Field()
+  m_hasReachedFrameCount = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_frameCount.GET
+  def _getM_frameCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DRender::Render::ComputeCommand::m_frameCount'.
+    """
+    #  reads the data member int
+    #      Qt3DRender::Render::ComputeCommand::m_frameCount
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render14ComputeCommand12m_frameCount',
+    )
+
+  @m_runType.GET
+  def _getM_runType(self) -> Qt3DRender.QComputeCommand.RunType:
+    """
+    Reads Qt's data member 'Qt3DRender::QComputeCommand::RunType
+    Qt3DRender::Render::ComputeCommand::m_runType'.
+    """
+    #  reads the data member QComputeCommand::RunType
+    #      Qt3DRender::Render::ComputeCommand::m_runType
+    return Qt3DRender.QComputeCommand.RunType(self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render14ComputeCommand9m_runType',
+    ))
+
+  @m_hasReachedFrameCount.GET
+  def _getM_hasReachedFrameCount(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Render::ComputeCommand::m_hasReachedFrameCount'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::Render::ComputeCommand::m_hasReachedFrameCount
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render14ComputeCommand22m_hasReachedFrameC'
+        'ount',
+    )
 
   def x(self) -> int:
     """
@@ -184,6 +234,56 @@ class ComputeCommand(Qt3DRender.Render.BackendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_frameCount.SET
+  def _setM_frameCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DRender::Render::ComputeCommand::m_frameCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_frameCount', value, int)
+    #  writes the data member int
+    #      Qt3DRender::Render::ComputeCommand::m_frameCount
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render14ComputeCommand12m_frameCount',
+        value,
+    )
+
+  @m_runType.SET
+  def _setM_runType(self, value: Qt3DRender.QComputeCommand.RunType) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QComputeCommand::RunType
+    Qt3DRender::Render::ComputeCommand::m_runType'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QComputeCommand.RunType):
+      raise TypeException(
+          'm_runType', value, Qt3DRender.QComputeCommand.RunType)
+    #  writes the data member QComputeCommand::RunType
+    #      Qt3DRender::Render::ComputeCommand::m_runType
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render14ComputeCommand9m_runType',
+        value.value,
+    )
+
+  @m_hasReachedFrameCount.SET
+  def _setM_hasReachedFrameCount(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Render::ComputeCommand::m_hasReachedFrameCount'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasReachedFrameCount', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::Render::ComputeCommand::m_hasReachedFrameCount
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render14ComputeCommand22m_hasReachedFrameC'
+        'ount',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

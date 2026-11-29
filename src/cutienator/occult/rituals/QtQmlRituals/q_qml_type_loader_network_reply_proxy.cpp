@@ -296,3 +296,29 @@ void ritual_ZN31QQmlTypeLoaderNetworkReplyProxy14manualFinishedEP13QNetworkReply
 
 #endif  // QT_CONFIG(qml_network)
 #endif  // QT_CONFIG(qml_network)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_network)
+#if QT_CONFIG(qml_network)
+
+//  reads the data member QQmlTypeLoader * QQmlTypeLoaderNetworkReplyProxy::l
+extern "C" Q_DECL_EXPORT
+QQmlTypeLoader *ritual_get_31QQmlTypeLoaderNetworkReplyProxy1l(
+    QQmlTypeLoaderNetworkReplyProxy *self) {
+  return self->l;
+}
+
+//  writes the data member QQmlTypeLoader *
+//      QQmlTypeLoaderNetworkReplyProxy::l
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQmlTypeLoaderNetworkReplyProxy1l(
+    QQmlTypeLoaderNetworkReplyProxy *self,
+    QQmlTypeLoader *value) {
+  self->l = value;
+}
+
+#endif  // QT_CONFIG(qml_network)
+#endif  // QT_CONFIG(qml_network)

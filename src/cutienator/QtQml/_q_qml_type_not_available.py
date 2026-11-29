@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QMetaObject
 
@@ -45,8 +45,10 @@ class QQmlTypeNotAvailable(QObject):
   What has no ritual
   ------------------
 
-  3 of the 7 functions Qt declares: 2 not a gap; 1 leans on
-  'QQmlTypeNotAvailable.
+  4 of the 8 functions Qt declares: 2 not a gap; 1 leans on
+  'QQmlTypeNotAvailable; 1 leans on 'vtable for QQmlTypeNotAvailable', which
+  Qt's source does not mark for use from outside Qt and has no code for that
+  could be taken.
 
   What to expect
   --------------
@@ -62,6 +64,9 @@ class QQmlTypeNotAvailable(QObject):
   - Qt tells when it has removed the C++ QQmlTypeNotAvailable. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
+  - Each name of Qt's QQmlTypeNotAvailable that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -124,6 +129,19 @@ class QQmlTypeNotAvailable(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QQmlTypeNotAvailable::QQmlTypeNotAvailable()': leans on 'vtable for
+    QQmlTypeNotAvailable', which Qt's source does not mark for use from
+    outside Qt and has no code for that could be taken.
+    """
+    raise NotImplementedError(
+        "'QQmlTypeNotAvailable.__init__' has no cute function yet. Qt's "
+        "'QQmlTypeNotAvailable::QQmlTypeNotAvailable()': leans on 'vtable "
+        "for QQmlTypeNotAvailable', which Qt's source does not mark for use "
+        "from outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

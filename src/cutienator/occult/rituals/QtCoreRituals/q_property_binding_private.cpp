@@ -347,3 +347,198 @@ void ritual_ZN23QPropertyBindingPrivate20destroyAndFreeMemoryEPS_(
     QPropertyBindingPrivate *priv) {
   QPropertyBindingPrivate::destroyAndFreeMemory(priv);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QPropertyBindingPrivate::updating
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QPropertyBindingPrivate8updating(
+    QPropertyBindingPrivate *self) {
+  return self->updating;
+}
+
+//  writes the data member bool QPropertyBindingPrivate::updating
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPropertyBindingPrivate8updating(
+    QPropertyBindingPrivate *self,
+    bool value) {
+  self->updating = value;
+}
+
+//  reads the data member bool QPropertyBindingPrivate::hasStaticObserver
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QPropertyBindingPrivate17hasStaticObserver(
+    QPropertyBindingPrivate *self) {
+  return self->hasStaticObserver;
+}
+
+//  writes the data member bool QPropertyBindingPrivate::hasStaticObserver
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPropertyBindingPrivate17hasStaticObserver(
+    QPropertyBindingPrivate *self,
+    bool value) {
+  self->hasStaticObserver = value;
+}
+
+//  reads the data member bool QPropertyBindingPrivate::pendingNotify
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QPropertyBindingPrivate13pendingNotify(
+    QPropertyBindingPrivate *self) {
+  return self->pendingNotify;
+}
+
+//  writes the data member bool QPropertyBindingPrivate::pendingNotify
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPropertyBindingPrivate13pendingNotify(
+    QPropertyBindingPrivate *self,
+    bool value) {
+  self->pendingNotify = value;
+}
+
+//  reads the data member bool QPropertyBindingPrivate::hasBindingWrapper
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QPropertyBindingPrivate17hasBindingWrapper(
+    QPropertyBindingPrivate *self) {
+  return self->hasBindingWrapper;
+}
+
+//  writes the data member bool QPropertyBindingPrivate::hasBindingWrapper
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPropertyBindingPrivate17hasBindingWrapper(
+    QPropertyBindingPrivate *self,
+    bool value) {
+  self->hasBindingWrapper = value;
+}
+
+//  reads the data member bool QPropertyBindingPrivate::isQQmlPropertyBinding
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QPropertyBindingPrivate21isQQmlPropertyBinding(
+    QPropertyBindingPrivate *self) {
+  return self->isQQmlPropertyBinding;
+}
+
+//  writes the data member bool
+//      QPropertyBindingPrivate::isQQmlPropertyBinding
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPropertyBindingPrivate21isQQmlPropertyBinding(
+    QPropertyBindingPrivate *self,
+    bool value) {
+  self->isQQmlPropertyBinding = value;
+}
+
+//  reads the data member bool QPropertyBindingPrivate::m_sticky
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QPropertyBindingPrivate8m_sticky(
+    QPropertyBindingPrivate *self) {
+  return self->m_sticky;
+}
+
+//  writes the data member bool QPropertyBindingPrivate::m_sticky
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPropertyBindingPrivate8m_sticky(
+    QPropertyBindingPrivate *self,
+    bool value) {
+  self->m_sticky = value;
+}
+
+//  reads the data member const QtPrivate::BindingFunctionVTable *
+//      QPropertyBindingPrivate::vtable
+extern "C" Q_DECL_EXPORT
+const QtPrivate::BindingFunctionVTable *ritual_get_23QPropertyBindingPrivate6vtable(
+    QPropertyBindingPrivate *self) {
+  return self->vtable;
+}
+
+//  writes the data member const QtPrivate::BindingFunctionVTable *
+//      QPropertyBindingPrivate::vtable
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPropertyBindingPrivate6vtable(
+    QPropertyBindingPrivate *self,
+    const QtPrivate::BindingFunctionVTable *value) {
+  self->vtable = value;
+}
+
+//  reads the data member QPropertyObserverPointer
+//      QPropertyBindingPrivate::firstObserver
+extern "C" Q_DECL_EXPORT
+QPropertyObserverPointer *ritual_get_23QPropertyBindingPrivate13firstObserver(
+    QPropertyBindingPrivate *self) {
+  return &self->firstObserver;
+}
+
+//  writes the data member QPropertyObserverPointer
+//      QPropertyBindingPrivate::firstObserver
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPropertyBindingPrivate13firstObserver(
+    QPropertyBindingPrivate *self,
+    const QPropertyObserverPointer *value) {
+  self->firstObserver = *value;
+}
+
+//  reads the data member QUntypedPropertyData *
+//      QPropertyBindingPrivate::propertyDataPtr
+extern "C" Q_DECL_EXPORT
+QUntypedPropertyData *ritual_get_23QPropertyBindingPrivate15propertyDataPtr(
+    QPropertyBindingPrivate *self) {
+  return self->propertyDataPtr;
+}
+
+//  writes the data member QUntypedPropertyData *
+//      QPropertyBindingPrivate::propertyDataPtr
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPropertyBindingPrivate15propertyDataPtr(
+    QPropertyBindingPrivate *self,
+    QUntypedPropertyData *value) {
+  self->propertyDataPtr = value;
+}
+
+//  reads the data member QPropertyBindingError
+//      QPropertyBindingPrivate::m_error
+extern "C" Q_DECL_EXPORT
+QPropertyBindingError *ritual_get_23QPropertyBindingPrivate7m_error(
+    QPropertyBindingPrivate *self) {
+  return &self->m_error;
+}
+
+//  writes the data member QPropertyBindingError
+//      QPropertyBindingPrivate::m_error
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPropertyBindingPrivate7m_error(
+    QPropertyBindingPrivate *self,
+    const QPropertyBindingError *value) {
+  self->m_error = *value;
+}
+
+//  reads the data member QMetaType QPropertyBindingPrivate::metaType
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_get_23QPropertyBindingPrivate8metaType(
+    QPropertyBindingPrivate *self) {
+  return &self->metaType;
+}
+
+//  writes the data member QMetaType QPropertyBindingPrivate::metaType
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPropertyBindingPrivate8metaType(
+    QPropertyBindingPrivate *self,
+    const QMetaType *value) {
+  self->metaType = *value;
+}
+
+//  reads the data member size_t
+//      QPropertyBindingPrivate::dependencyObserverCount
+extern "C" Q_DECL_EXPORT
+size_t ritual_get_23QPropertyBindingPrivate23dependencyObserverCount(
+    QPropertyBindingPrivate *self) {
+  return self->dependencyObserverCount;
+}
+
+//  writes the data member size_t
+//      QPropertyBindingPrivate::dependencyObserverCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPropertyBindingPrivate23dependencyObserverCount(
+    QPropertyBindingPrivate *self,
+    size_t value) {
+  self->dependencyObserverCount = value;
+}

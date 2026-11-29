@@ -10,9 +10,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from . import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -29,6 +32,8 @@ class QRunnable(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QRunnable that has a ritual and that Python can call
   so far, 4 names in all: 'run', 'autoDelete', 'setAutoDelete',
   'warnNullCallable'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QRunnable that Python can read are attributes, 1
+  in all: 'm_autoDelete'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,12 +113,26 @@ class QRunnable(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRunnable, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_autoDelete = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_autoDelete.GET
+  def _getM_autoDelete(self) -> bool:
+    """
+    Reads Qt's data member 'bool QRunnable::m_autoDelete'.
+    """
+    #  reads the data member bool QRunnable::m_autoDelete
+    return self._callAs('QRunnable', 'ritual_get_9QRunnable12m_autoDelete')
 
   def autoDelete(self) -> bool:
     """
@@ -127,6 +146,17 @@ class QRunnable(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_autoDelete.SET
+  def _setM_autoDelete(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QRunnable::m_autoDelete'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_autoDelete', value, bool)
+    #  writes the data member bool QRunnable::m_autoDelete
+    self._callAs('QRunnable', 'ritual_set_9QRunnable12m_autoDelete', value)
 
   @overload(bool)
   def setAutoDelete(self, autoDelete: bool) -> None:
@@ -208,3 +238,16 @@ class QRunnable(CuteMixin, metaclass=MetaCute):
     raise NotImplementedError(
         "'QRunnable.create' has no cute function yet. Qt's "
         "'QRunnable::create': a template: a pattern and no single function.")
+
+
+#  Qt's 'QList<QRunnable *>': the list of QRunnable, which 'QList[QRunnable]'
+#  gives. It is made here, so that there is one as soon as there can be a
+#  QRunnable.
+QList.createKind(
+    QRunnable, 'address',
+    make='ritual_list_make_QRunnable_ptr',
+    add='ritual_list_add_QRunnable_ptr',
+    size='ritual_list_size_QRunnable_ptr',
+    at='ritual_list_at_QRunnable_ptr',
+    drop='ritual_list_drop_QRunnable_ptr',
+)

@@ -22,6 +22,7 @@
     "ritual_ZNK18QQmlPointValueType1yEv": ["int", "address"],
     "ritual_ZN18QQmlPointValueType4setXEi": ["nothing", "address", "int"],
     "ritual_ZN18QQmlPointValueType4setYEi": ["nothing", "address", "int"],
-    "ritual_ZN18QQmlPointValueTypeD1Ev": ["nothing", "address"]
+    "ritual_ZN18QQmlPointValueTypeD1Ev": ["nothing", "address"],
+    "ritual_ZN18QQmlPointValueTypeC1ERKS_": ["address", "address"]
   }
 }

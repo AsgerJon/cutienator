@@ -51,3 +51,53 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19VideoTransformationD1Ev(VideoTransformation *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  VideoTransformation::VideoTransformation()
+extern "C" Q_DECL_EXPORT
+VideoTransformation *ritual_ZN19VideoTransformationC1Ev() {
+  return new VideoTransformation();
+}
+
+//  VideoTransformation::VideoTransformation(const VideoTransformation
+//      &other)
+extern "C" Q_DECL_EXPORT
+VideoTransformation *ritual_ZN19VideoTransformationC1ERKS_(
+    const VideoTransformation *other) {
+  return new VideoTransformation(*other);
+}
+
+//  reads the data member QtVideo::Rotation VideoTransformation::rotation
+extern "C" Q_DECL_EXPORT
+QtVideo::Rotation ritual_get_19VideoTransformation8rotation(
+    VideoTransformation *self) {
+  return self->rotation;
+}
+
+//  writes the data member QtVideo::Rotation VideoTransformation::rotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_19VideoTransformation8rotation(
+    VideoTransformation *self,
+    QtVideo::Rotation value) {
+  self->rotation = value;
+}
+
+//  reads the data member bool
+//      VideoTransformation::mirroredHorizontallyAfterRotation
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19VideoTransformation33mirroredHorizontallyAfterRotation(
+    VideoTransformation *self) {
+  return self->mirroredHorizontallyAfterRotation;
+}
+
+//  writes the data member bool
+//      VideoTransformation::mirroredHorizontallyAfterRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_19VideoTransformation33mirroredHorizontallyAfterRotation(
+    VideoTransformation *self,
+    bool value) {
+  self->mirroredHorizontallyAfterRotation = value;
+}

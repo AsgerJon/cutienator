@@ -35,3 +35,21 @@ void ritual_ZN10Qt3DRender6Render11StringToIntD1Ev(
     Qt3DRender::Render::StringToInt *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::Render::StringToInt::StringToInt()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::StringToInt *ritual_ZN10Qt3DRender6Render11StringToIntC1Ev() {
+  return new Qt3DRender::Render::StringToInt();
+}
+
+//  Qt3DRender::Render::StringToInt::StringToInt(const
+//      Qt3DRender::Render::StringToInt &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::StringToInt *ritual_ZN10Qt3DRender6Render11StringToIntC1ERKS1_(
+    const Qt3DRender::Render::StringToInt *other) {
+  return new Qt3DRender::Render::StringToInt(*other);
+}

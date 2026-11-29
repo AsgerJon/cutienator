@@ -229,3 +229,32 @@ void ritual_drop_Qt3DExtras_QDistanceFieldGlyphCache__QList_Qt3DExtras_QDistance
     QList<Qt3DExtras::QDistanceFieldGlyphCache::Glyph> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DExtras::QDistanceFieldGlyphCache::QDistanceFieldGlyphCache(const
+//      Qt3DExtras::QDistanceFieldGlyphCache &other)
+extern "C" Q_DECL_EXPORT
+Qt3DExtras::QDistanceFieldGlyphCache *ritual_ZN10Qt3DExtras24QDistanceFieldGlyphCacheC1ERKS0_(
+    const Qt3DExtras::QDistanceFieldGlyphCache *other) {
+  return new Qt3DExtras::QDistanceFieldGlyphCache(*other);
+}
+
+//  reads the data member Qt3DCore::QNode *
+//      Qt3DExtras::QDistanceFieldGlyphCache::m_rootNode
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNode *ritual_get_10Qt3DExtras24QDistanceFieldGlyphCache10m_rootNode(
+    Qt3DExtras::QDistanceFieldGlyphCache *self) {
+  return self->m_rootNode;
+}
+
+//  writes the data member Qt3DCore::QNode *
+//      Qt3DExtras::QDistanceFieldGlyphCache::m_rootNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras24QDistanceFieldGlyphCache10m_rootNode(
+    Qt3DExtras::QDistanceFieldGlyphCache *self,
+    Qt3DCore::QNode *value) {
+  self->m_rootNode = value;
+}

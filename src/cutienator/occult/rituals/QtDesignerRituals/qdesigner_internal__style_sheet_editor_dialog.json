@@ -70,6 +70,66 @@
     ],
     "ritual_own_ZN18qdesigner_internal22StyleSheetEditorDialog13keyPressEventEP9QKeyEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal22StyleSheetEditorDialog11m_buttonBox": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal22StyleSheetEditorDialog11m_buttonBox": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal22StyleSheetEditorDialog8m_editor": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal22StyleSheetEditorDialog8m_editor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal22StyleSheetEditorDialog12m_findWidget": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal22StyleSheetEditorDialog12m_findWidget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal22StyleSheetEditorDialog15m_validityLabel": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal22StyleSheetEditorDialog15m_validityLabel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal22StyleSheetEditorDialog6m_core": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal22StyleSheetEditorDialog6m_core": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal22StyleSheetEditorDialog19m_addResourceAction": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal22StyleSheetEditorDialog19m_addResourceAction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal22StyleSheetEditorDialog19m_addGradientAction": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal22StyleSheetEditorDialog19m_addGradientAction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal22StyleSheetEditorDialog16m_addColorAction": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal22StyleSheetEditorDialog16m_addColorAction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal22StyleSheetEditorDialog15m_addFontAction": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal22StyleSheetEditorDialog15m_addFontAction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal22StyleSheetEditorDialog12m_findAction": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal22StyleSheetEditorDialog12m_findAction": [
+      "nothing", "address", "address"
     ]
   }
 }

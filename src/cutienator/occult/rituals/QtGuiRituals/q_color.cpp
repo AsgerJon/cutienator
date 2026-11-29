@@ -841,3 +841,25 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QColor(QList<QColor> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QColor::QColor(const QColor &other)
+extern "C" Q_DECL_EXPORT
+QColor *ritual_ZN6QColorC1ERKS_(const QColor *other) {
+  return new QColor(*other);
+}
+
+//  reads the data member Spec QColor::cspec
+extern "C" Q_DECL_EXPORT
+QColor::Spec ritual_get_6QColor5cspec(QColor *self) {
+  return self->cspec;
+}
+
+//  writes the data member Spec QColor::cspec
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QColor5cspec(QColor *self, QColor::Spec value) {
+  self->cspec = value;
+}

@@ -33,6 +33,16 @@
     ],
     "ritual_ZN22QQuickEnterKeyAttached11typeChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_22QQuickEnterKeyAttached11itemPrivate": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickEnterKeyAttached11itemPrivate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickEnterKeyAttached7keyType": ["int", "address"],
+    "ritual_set_22QQuickEnterKeyAttached7keyType": [
+      "nothing", "address", "int"
     ]
   }
 }

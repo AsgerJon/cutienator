@@ -126,3 +126,278 @@ void ritual_drop_QSSGRenderSkyMaterial__QSSGRhiShaderPipelinePtr(
     QSSGRhiShaderPipelinePtr *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DUtils/QtQuick3DUtils>
+#include <QtQuick3DUtils/6.12.0/QtQuick3DUtils/private/qssgrenderbasetypes_p.h>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrhicontext_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member int QSSGRenderSkyMaterial::radianceMapSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QSSGRenderSkyMaterial15radianceMapSize(
+    QSSGRenderSkyMaterial *self) {
+  return self->radianceMapSize;
+}
+
+//  writes the data member int QSSGRenderSkyMaterial::radianceMapSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRenderSkyMaterial15radianceMapSize(
+    QSSGRenderSkyMaterial *self,
+    int value) {
+  self->radianceMapSize = value;
+}
+
+//  reads the data member int QSSGRenderSkyMaterial::iblSampleCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QSSGRenderSkyMaterial14iblSampleCount(
+    QSSGRenderSkyMaterial *self) {
+  return self->iblSampleCount;
+}
+
+//  writes the data member int QSSGRenderSkyMaterial::iblSampleCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRenderSkyMaterial14iblSampleCount(
+    QSSGRenderSkyMaterial *self,
+    int value) {
+  self->iblSampleCount = value;
+}
+
+//  reads the data member int QSSGRenderSkyMaterial::iblSamplesPerFrame
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QSSGRenderSkyMaterial18iblSamplesPerFrame(
+    QSSGRenderSkyMaterial *self) {
+  return self->iblSamplesPerFrame;
+}
+
+//  writes the data member int QSSGRenderSkyMaterial::iblSamplesPerFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRenderSkyMaterial18iblSamplesPerFrame(
+    QSSGRenderSkyMaterial *self,
+    int value) {
+  self->iblSamplesPerFrame = value;
+}
+
+//  reads the data member int QSSGRenderSkyMaterial::iblRenderFrames
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QSSGRenderSkyMaterial15iblRenderFrames(
+    QSSGRenderSkyMaterial *self) {
+  return self->iblRenderFrames;
+}
+
+//  writes the data member int QSSGRenderSkyMaterial::iblRenderFrames
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRenderSkyMaterial15iblRenderFrames(
+    QSSGRenderSkyMaterial *self,
+    int value) {
+  self->iblRenderFrames = value;
+}
+
+//  reads the data member SkyboxMode QSSGRenderSkyMaterial::skyboxMode
+extern "C" Q_DECL_EXPORT
+QSSGRenderSkyMaterial::SkyboxMode ritual_get_21QSSGRenderSkyMaterial10skyboxMode(
+    QSSGRenderSkyMaterial *self) {
+  return self->skyboxMode;
+}
+
+//  writes the data member SkyboxMode QSSGRenderSkyMaterial::skyboxMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRenderSkyMaterial10skyboxMode(
+    QSSGRenderSkyMaterial *self,
+    QSSGRenderSkyMaterial::SkyboxMode value) {
+  self->skyboxMode = value;
+}
+
+//  reads the data member bool QSSGRenderSkyMaterial::wantsMoreFrames
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QSSGRenderSkyMaterial15wantsMoreFrames(
+    QSSGRenderSkyMaterial *self) {
+  return self->wantsMoreFrames;
+}
+
+//  writes the data member bool QSSGRenderSkyMaterial::wantsMoreFrames
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRenderSkyMaterial15wantsMoreFrames(
+    QSSGRenderSkyMaterial *self,
+    bool value) {
+  self->wantsMoreFrames = value;
+}
+
+//  reads the data member bool QSSGRenderSkyMaterial::enableIBL
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QSSGRenderSkyMaterial9enableIBL(
+    QSSGRenderSkyMaterial *self) {
+  return self->enableIBL;
+}
+
+//  writes the data member bool QSSGRenderSkyMaterial::enableIBL
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRenderSkyMaterial9enableIBL(
+    QSSGRenderSkyMaterial *self,
+    bool value) {
+  self->enableIBL = value;
+}
+
+//  reads the data member QList<QSSGBaseTypeProperty>
+//      QSSGRenderSkyMaterial::propertyUniforms
+extern "C" Q_DECL_EXPORT
+QList<QSSGBaseTypeProperty> *ritual_get_21QSSGRenderSkyMaterial16propertyUniforms(
+    QSSGRenderSkyMaterial *self) {
+  return &self->propertyUniforms;
+}
+
+//  writes the data member QList<QSSGBaseTypeProperty>
+//      QSSGRenderSkyMaterial::propertyUniforms
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRenderSkyMaterial16propertyUniforms(
+    QSSGRenderSkyMaterial *self,
+    const QList<QSSGBaseTypeProperty> *value) {
+  self->propertyUniforms = *value;
+}
+
+//  reads the data member QByteArray
+//      QSSGRenderSkyMaterial::fragmentShaderSource
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_21QSSGRenderSkyMaterial20fragmentShaderSource(
+    QSSGRenderSkyMaterial *self) {
+  return &self->fragmentShaderSource;
+}
+
+//  writes the data member QByteArray
+//      QSSGRenderSkyMaterial::fragmentShaderSource
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRenderSkyMaterial20fragmentShaderSource(
+    QSSGRenderSkyMaterial *self,
+    const QByteArray *value) {
+  self->fragmentShaderSource = *value;
+}
+
+//  reads the data member QByteArray QSSGRenderSkyMaterial::shaderPathKey
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_21QSSGRenderSkyMaterial13shaderPathKey(
+    QSSGRenderSkyMaterial *self) {
+  return &self->shaderPathKey;
+}
+
+//  writes the data member QByteArray QSSGRenderSkyMaterial::shaderPathKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRenderSkyMaterial13shaderPathKey(
+    QSSGRenderSkyMaterial *self,
+    const QByteArray *value) {
+  self->shaderPathKey = *value;
+}
+
+//  reads the data member bool QSSGRenderSkyMaterial::isDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QSSGRenderSkyMaterial7isDirty(
+    QSSGRenderSkyMaterial *self) {
+  return self->isDirty;
+}
+
+//  writes the data member bool QSSGRenderSkyMaterial::isDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRenderSkyMaterial7isDirty(
+    QSSGRenderSkyMaterial *self,
+    bool value) {
+  self->isDirty = value;
+}
+
+//  reads the data member bool QSSGRenderSkyMaterial::isFragmentShaderDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QSSGRenderSkyMaterial21isFragmentShaderDirty(
+    QSSGRenderSkyMaterial *self) {
+  return self->isFragmentShaderDirty;
+}
+
+//  writes the data member bool QSSGRenderSkyMaterial::isFragmentShaderDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRenderSkyMaterial21isFragmentShaderDirty(
+    QSSGRenderSkyMaterial *self,
+    bool value) {
+  self->isFragmentShaderDirty = value;
+}
+
+//  reads the data member bool QSSGRenderSkyMaterial::isBackgroundShaderDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QSSGRenderSkyMaterial23isBackgroundShaderDirty(
+    QSSGRenderSkyMaterial *self) {
+  return self->isBackgroundShaderDirty;
+}
+
+//  writes the data member bool
+//      QSSGRenderSkyMaterial::isBackgroundShaderDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRenderSkyMaterial23isBackgroundShaderDirty(
+    QSSGRenderSkyMaterial *self,
+    bool value) {
+  self->isBackgroundShaderDirty = value;
+}
+
+//  reads the data member QSSGRhiShaderResourceBindingList
+//      QSSGRenderSkyMaterial::bindings
+extern "C" Q_DECL_EXPORT
+QSSGRhiShaderResourceBindingList *ritual_get_21QSSGRenderSkyMaterial8bindings(
+    QSSGRenderSkyMaterial *self) {
+  return &self->bindings;
+}
+
+//  writes the data member QSSGRhiShaderResourceBindingList
+//      QSSGRenderSkyMaterial::bindings
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRenderSkyMaterial8bindings(
+    QSSGRenderSkyMaterial *self,
+    const QSSGRhiShaderResourceBindingList *value) {
+  self->bindings = *value;
+}
+
+//  reads the data member QSSGRhiShaderResourceBindingList
+//      QSSGRenderSkyMaterial::backgroundBindings
+extern "C" Q_DECL_EXPORT
+QSSGRhiShaderResourceBindingList *ritual_get_21QSSGRenderSkyMaterial18backgroundBindings(
+    QSSGRenderSkyMaterial *self) {
+  return &self->backgroundBindings;
+}
+
+//  writes the data member QSSGRhiShaderResourceBindingList
+//      QSSGRenderSkyMaterial::backgroundBindings
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRenderSkyMaterial18backgroundBindings(
+    QSSGRenderSkyMaterial *self,
+    const QSSGRhiShaderResourceBindingList *value) {
+  self->backgroundBindings = *value;
+}
+
+//  reads the data member quint32
+//      QSSGRenderSkyMaterial::m_backgroundTonemapKey
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_21QSSGRenderSkyMaterial22m_backgroundTonemapKey(
+    QSSGRenderSkyMaterial *self) {
+  return self->m_backgroundTonemapKey;
+}
+
+//  writes the data member quint32
+//      QSSGRenderSkyMaterial::m_backgroundTonemapKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRenderSkyMaterial22m_backgroundTonemapKey(
+    QSSGRenderSkyMaterial *self,
+    quint32 value) {
+  self->m_backgroundTonemapKey = value;
+}
+
+//  reads the data member int QSSGRenderSkyMaterial::m_backgroundViewCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QSSGRenderSkyMaterial21m_backgroundViewCount(
+    QSSGRenderSkyMaterial *self) {
+  return self->m_backgroundViewCount;
+}
+
+//  writes the data member int QSSGRenderSkyMaterial::m_backgroundViewCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRenderSkyMaterial21m_backgroundViewCount(
+    QSSGRenderSkyMaterial *self,
+    int value) {
+  self->m_backgroundViewCount = value;
+}

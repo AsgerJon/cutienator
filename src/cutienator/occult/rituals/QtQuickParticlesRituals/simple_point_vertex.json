@@ -5,6 +5,30 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN17SimplePointVertexD1Ev": ["nothing", "address"]
+    "ritual_ZN17SimplePointVertexD1Ev": ["nothing", "address"],
+    "ritual_ZN17SimplePointVertexC1Ev": ["address"],
+    "ritual_ZN17SimplePointVertexC1ERKS_": ["address", "address"],
+    "ritual_get_17SimplePointVertex1x": ["float", "address"],
+    "ritual_set_17SimplePointVertex1x": ["nothing", "address", "float"],
+    "ritual_get_17SimplePointVertex1y": ["float", "address"],
+    "ritual_set_17SimplePointVertex1y": ["nothing", "address", "float"],
+    "ritual_get_17SimplePointVertex1t": ["float", "address"],
+    "ritual_set_17SimplePointVertex1t": ["nothing", "address", "float"],
+    "ritual_get_17SimplePointVertex8lifeSpan": ["float", "address"],
+    "ritual_set_17SimplePointVertex8lifeSpan": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_17SimplePointVertex4size": ["float", "address"],
+    "ritual_set_17SimplePointVertex4size": ["nothing", "address", "float"],
+    "ritual_get_17SimplePointVertex7endSize": ["float", "address"],
+    "ritual_set_17SimplePointVertex7endSize": ["nothing", "address", "float"],
+    "ritual_get_17SimplePointVertex2vx": ["float", "address"],
+    "ritual_set_17SimplePointVertex2vx": ["nothing", "address", "float"],
+    "ritual_get_17SimplePointVertex2vy": ["float", "address"],
+    "ritual_set_17SimplePointVertex2vy": ["nothing", "address", "float"],
+    "ritual_get_17SimplePointVertex2ax": ["float", "address"],
+    "ritual_set_17SimplePointVertex2ax": ["nothing", "address", "float"],
+    "ritual_get_17SimplePointVertex2ay": ["float", "address"],
+    "ritual_set_17SimplePointVertex2ay": ["nothing", "address", "float"]
   }
 }

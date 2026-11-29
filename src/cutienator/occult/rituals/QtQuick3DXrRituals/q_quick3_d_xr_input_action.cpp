@@ -645,3 +645,150 @@ void ritual_drop_QQuick3DXrInputAction__QList_QQuick3DXrInputAction_Action(
     QList<QQuick3DXrInputAction::Action> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString QQuick3DXrInputAction::m_actionName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QQuick3DXrInputAction12m_actionName(
+    QQuick3DXrInputAction *self) {
+  return new QString(self->m_actionName);
+}
+
+//  writes the data member QString QQuick3DXrInputAction::m_actionName
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DXrInputAction12m_actionName(
+    QQuick3DXrInputAction *self,
+    const QString *value) {
+  self->m_actionName = *value;
+}
+
+//  reads the data member float QQuick3DXrInputAction::m_value
+extern "C" Q_DECL_EXPORT
+float ritual_get_21QQuick3DXrInputAction7m_value(
+    QQuick3DXrInputAction *self) {
+  return self->m_value;
+}
+
+//  writes the data member float QQuick3DXrInputAction::m_value
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DXrInputAction7m_value(
+    QQuick3DXrInputAction *self,
+    float value) {
+  self->m_value = value;
+}
+
+//  reads the data member bool QQuick3DXrInputAction::m_pressed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DXrInputAction9m_pressed(
+    QQuick3DXrInputAction *self) {
+  return self->m_pressed;
+}
+
+//  writes the data member bool QQuick3DXrInputAction::m_pressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DXrInputAction9m_pressed(
+    QQuick3DXrInputAction *self,
+    bool value) {
+  self->m_pressed = value;
+}
+
+//  reads the data member bool QQuick3DXrInputAction::m_componentComplete
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DXrInputAction19m_componentComplete(
+    QQuick3DXrInputAction *self) {
+  return self->m_componentComplete;
+}
+
+//  writes the data member bool QQuick3DXrInputAction::m_componentComplete
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DXrInputAction19m_componentComplete(
+    QQuick3DXrInputAction *self,
+    bool value) {
+  self->m_componentComplete = value;
+}
+
+//  reads the data member bool QQuick3DXrInputAction::m_enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DXrInputAction9m_enabled(
+    QQuick3DXrInputAction *self) {
+  return self->m_enabled;
+}
+
+//  writes the data member bool QQuick3DXrInputAction::m_enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DXrInputAction9m_enabled(
+    QQuick3DXrInputAction *self,
+    bool value) {
+  self->m_enabled = value;
+}
+
+//  reads the data member Controller QQuick3DXrInputAction::m_controller
+extern "C" Q_DECL_EXPORT
+QQuick3DXrInputAction::Controller ritual_get_21QQuick3DXrInputAction12m_controller(
+    QQuick3DXrInputAction *self) {
+  return self->m_controller;
+}
+
+//  writes the data member Controller QQuick3DXrInputAction::m_controller
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DXrInputAction12m_controller(
+    QQuick3DXrInputAction *self,
+    QQuick3DXrInputAction::Controller value) {
+  self->m_controller = value;
+}
+
+//  reads the data member QList<Action> QQuick3DXrInputAction::m_actionIds
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DXrInputAction::Action> *ritual_get_21QQuick3DXrInputAction11m_actionIds(
+    QQuick3DXrInputAction *self) {
+  return &self->m_actionIds;
+}
+
+//  writes the data member QList<Action> QQuick3DXrInputAction::m_actionIds
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DXrInputAction11m_actionIds(
+    QQuick3DXrInputAction *self,
+    const QList<QQuick3DXrInputAction::Action> *value) {
+  self->m_actionIds = *value;
+}
+
+//  QList<QQuick3DXrInputAction::Action>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DXrInputAction::Action> *ritual_list_make_QQuick3DXrInputAction__Action() {
+  return new QList<QQuick3DXrInputAction::Action>();
+}
+
+//  void QList<QQuick3DXrInputAction::Action>::append(const
+//      QQuick3DXrInputAction::Action &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuick3DXrInputAction__Action(
+    QList<QQuick3DXrInputAction::Action> *self,
+    QQuick3DXrInputAction::Action element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuick3DXrInputAction::Action>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuick3DXrInputAction__Action(
+    const QList<QQuick3DXrInputAction::Action> *self) {
+  return self->size();
+}
+
+//  const QQuick3DXrInputAction::Action
+//      &QList<QQuick3DXrInputAction::Action>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuick3DXrInputAction::Action ritual_list_at_QQuick3DXrInputAction__Action(
+    const QList<QQuick3DXrInputAction::Action> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuick3DXrInputAction::Action>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuick3DXrInputAction__Action(
+    QList<QQuick3DXrInputAction::Action> *self) {
+  delete self;
+}

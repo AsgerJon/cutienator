@@ -269,3 +269,199 @@ bool ritual_ZNK26QGraphicsLayoutItemPrivate17hasWidthForHeightEv(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+#include <QtWidgets/qsizepolicy.h>
+#include <QtCore/qrect.h>
+
+//  QGraphicsLayoutItemPrivate::QGraphicsLayoutItemPrivate(const
+//      QGraphicsLayoutItemPrivate &other)
+extern "C" Q_DECL_EXPORT
+QGraphicsLayoutItemPrivate *ritual_ZN26QGraphicsLayoutItemPrivateC1ERKS_(
+    const QGraphicsLayoutItemPrivate *other) {
+  return new QGraphicsLayoutItemPrivate(*other);
+}
+
+//  reads the data member QSizePolicy QGraphicsLayoutItemPrivate::sizePolicy
+extern "C" Q_DECL_EXPORT
+QSizePolicy *ritual_get_26QGraphicsLayoutItemPrivate10sizePolicy(
+    QGraphicsLayoutItemPrivate *self) {
+  return &self->sizePolicy;
+}
+
+//  writes the data member QSizePolicy QGraphicsLayoutItemPrivate::sizePolicy
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGraphicsLayoutItemPrivate10sizePolicy(
+    QGraphicsLayoutItemPrivate *self,
+    const QSizePolicy *value) {
+  self->sizePolicy = *value;
+}
+
+//  reads the data member QGraphicsLayoutItem *
+//      QGraphicsLayoutItemPrivate::parent
+extern "C" Q_DECL_EXPORT
+QGraphicsLayoutItem *ritual_get_26QGraphicsLayoutItemPrivate6parent(
+    QGraphicsLayoutItemPrivate *self) {
+  return self->parent;
+}
+
+//  writes the data member QGraphicsLayoutItem *
+//      QGraphicsLayoutItemPrivate::parent
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGraphicsLayoutItemPrivate6parent(
+    QGraphicsLayoutItemPrivate *self,
+    QGraphicsLayoutItem *value) {
+  self->parent = value;
+}
+
+//  reads the data member QSizeF * QGraphicsLayoutItemPrivate::userSizeHints
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_26QGraphicsLayoutItemPrivate13userSizeHints(
+    QGraphicsLayoutItemPrivate *self) {
+  return self->userSizeHints;
+}
+
+//  writes the data member QSizeF * QGraphicsLayoutItemPrivate::userSizeHints
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGraphicsLayoutItemPrivate13userSizeHints(
+    QGraphicsLayoutItemPrivate *self,
+    QSizeF *value) {
+  self->userSizeHints = value;
+}
+
+//  reads the data member QSizeF QGraphicsLayoutItemPrivate::cachedConstraint
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_26QGraphicsLayoutItemPrivate16cachedConstraint(
+    QGraphicsLayoutItemPrivate *self) {
+  return &self->cachedConstraint;
+}
+
+//  writes the data member QSizeF
+//      QGraphicsLayoutItemPrivate::cachedConstraint
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGraphicsLayoutItemPrivate16cachedConstraint(
+    QGraphicsLayoutItemPrivate *self,
+    const QSizeF *value) {
+  self->cachedConstraint = *value;
+}
+
+//  reads the data member quint32
+//      QGraphicsLayoutItemPrivate::sizeHintCacheDirty
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_26QGraphicsLayoutItemPrivate18sizeHintCacheDirty(
+    QGraphicsLayoutItemPrivate *self) {
+  return self->sizeHintCacheDirty;
+}
+
+//  writes the data member quint32
+//      QGraphicsLayoutItemPrivate::sizeHintCacheDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGraphicsLayoutItemPrivate18sizeHintCacheDirty(
+    QGraphicsLayoutItemPrivate *self,
+    quint32 value) {
+  self->sizeHintCacheDirty = value;
+}
+
+//  reads the data member quint32
+//      QGraphicsLayoutItemPrivate::sizeHintWithConstraintCacheDirty
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_26QGraphicsLayoutItemPrivate32sizeHintWithConstraintCacheDirty(
+    QGraphicsLayoutItemPrivate *self) {
+  return self->sizeHintWithConstraintCacheDirty;
+}
+
+//  writes the data member quint32
+//      QGraphicsLayoutItemPrivate::sizeHintWithConstraintCacheDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGraphicsLayoutItemPrivate32sizeHintWithConstraintCacheDirty(
+    QGraphicsLayoutItemPrivate *self,
+    quint32 value) {
+  self->sizeHintWithConstraintCacheDirty = value;
+}
+
+//  reads the data member quint32 QGraphicsLayoutItemPrivate::isLayout
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_26QGraphicsLayoutItemPrivate8isLayout(
+    QGraphicsLayoutItemPrivate *self) {
+  return self->isLayout;
+}
+
+//  writes the data member quint32 QGraphicsLayoutItemPrivate::isLayout
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGraphicsLayoutItemPrivate8isLayout(
+    QGraphicsLayoutItemPrivate *self,
+    quint32 value) {
+  self->isLayout = value;
+}
+
+//  reads the data member quint32 QGraphicsLayoutItemPrivate::ownedByLayout
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_26QGraphicsLayoutItemPrivate13ownedByLayout(
+    QGraphicsLayoutItemPrivate *self) {
+  return self->ownedByLayout;
+}
+
+//  writes the data member quint32 QGraphicsLayoutItemPrivate::ownedByLayout
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGraphicsLayoutItemPrivate13ownedByLayout(
+    QGraphicsLayoutItemPrivate *self,
+    quint32 value) {
+  self->ownedByLayout = value;
+}
+
+//  reads the data member QGraphicsLayoutItem *
+//      QGraphicsLayoutItemPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QGraphicsLayoutItem *ritual_get_26QGraphicsLayoutItemPrivate5q_ptr(
+    QGraphicsLayoutItemPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QGraphicsLayoutItem *
+//      QGraphicsLayoutItemPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGraphicsLayoutItemPrivate5q_ptr(
+    QGraphicsLayoutItemPrivate *self,
+    QGraphicsLayoutItem *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member QRectF QGraphicsLayoutItemPrivate::geom
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_26QGraphicsLayoutItemPrivate4geom(
+    QGraphicsLayoutItemPrivate *self) {
+  return &self->geom;
+}
+
+//  writes the data member QRectF QGraphicsLayoutItemPrivate::geom
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGraphicsLayoutItemPrivate4geom(
+    QGraphicsLayoutItemPrivate *self,
+    const QRectF *value) {
+  self->geom = *value;
+}
+
+//  reads the data member QGraphicsItem *
+//      QGraphicsLayoutItemPrivate::graphicsItem
+extern "C" Q_DECL_EXPORT
+QGraphicsItem *ritual_get_26QGraphicsLayoutItemPrivate12graphicsItem(
+    QGraphicsLayoutItemPrivate *self) {
+  return self->graphicsItem;
+}
+
+//  writes the data member QGraphicsItem *
+//      QGraphicsLayoutItemPrivate::graphicsItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGraphicsLayoutItemPrivate12graphicsItem(
+    QGraphicsLayoutItemPrivate *self,
+    QGraphicsItem *value) {
+  self->graphicsItem = value;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

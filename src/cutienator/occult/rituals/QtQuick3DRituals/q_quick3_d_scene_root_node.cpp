@@ -348,3 +348,22 @@ bool ritual_take_QQuick3DSceneRootNode(
     void *call) {
   return static_cast<CuteQQuick3DSceneRootNode *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuick3DViewport * QQuick3DSceneRootNode::m_view3D
+extern "C" Q_DECL_EXPORT
+QQuick3DViewport *ritual_get_21QQuick3DSceneRootNode8m_view3D(
+    QQuick3DSceneRootNode *self) {
+  return self->m_view3D;
+}
+
+//  writes the data member QQuick3DViewport * QQuick3DSceneRootNode::m_view3D
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRootNode8m_view3D(
+    QQuick3DSceneRootNode *self,
+    QQuick3DViewport *value) {
+  self->m_view3D = value;
+}

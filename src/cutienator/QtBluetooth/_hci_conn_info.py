@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class hci_conn_info(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,10 @@ class hci_conn_info(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's hci_conn_info yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's hci_conn_info yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's hci_conn_info that Python
+  can read are attributes, 5 in all: 'handle', 'type', 'out', 'state',
+  'link_mode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,6 +82,16 @@ class hci_conn_info(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's hci_conn_info, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  handle = Field()
+  type = Field()
+  out = Field()
+  state = Field()
+  link_mode = Field()
 
   #  Virtual Variables
 
@@ -81,9 +99,104 @@ class hci_conn_info(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @handle.GET
+  def _getHandle(self) -> int:
+    """
+    Reads Qt's data member 'quint16 hci_conn_info::handle'.
+    """
+    #  reads the data member quint16 hci_conn_info::handle
+    return self.uglySide.call('ritual_get_13hci_conn_info6handle')
+
+  @type.GET
+  def _getType(self) -> int:
+    """
+    Reads Qt's data member 'quint8 hci_conn_info::type'.
+    """
+    #  reads the data member quint8 hci_conn_info::type
+    return self.uglySide.call('ritual_get_13hci_conn_info4type')
+
+  @out.GET
+  def _getOut(self) -> int:
+    """
+    Reads Qt's data member 'quint8 hci_conn_info::out'.
+    """
+    #  reads the data member quint8 hci_conn_info::out
+    return self.uglySide.call('ritual_get_13hci_conn_info3out')
+
+  @state.GET
+  def _getState(self) -> int:
+    """
+    Reads Qt's data member 'quint16 hci_conn_info::state'.
+    """
+    #  reads the data member quint16 hci_conn_info::state
+    return self.uglySide.call('ritual_get_13hci_conn_info5state')
+
+  @link_mode.GET
+  def _getLink_mode(self) -> int:
+    """
+    Reads Qt's data member 'quint32 hci_conn_info::link_mode'.
+    """
+    #  reads the data member quint32 hci_conn_info::link_mode
+    return self.uglySide.call('ritual_get_13hci_conn_info9link_mode')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @handle.SET
+  def _setHandle(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 hci_conn_info::handle'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('handle', value, int)
+    #  writes the data member quint16 hci_conn_info::handle
+    self.uglySide.call('ritual_set_13hci_conn_info6handle', value)
+
+  @type.SET
+  def _setType(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 hci_conn_info::type'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('type', value, int)
+    #  writes the data member quint8 hci_conn_info::type
+    self.uglySide.call('ritual_set_13hci_conn_info4type', value)
+
+  @out.SET
+  def _setOut(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 hci_conn_info::out'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('out', value, int)
+    #  writes the data member quint8 hci_conn_info::out
+    self.uglySide.call('ritual_set_13hci_conn_info3out', value)
+
+  @state.SET
+  def _setState(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 hci_conn_info::state'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('state', value, int)
+    #  writes the data member quint16 hci_conn_info::state
+    self.uglySide.call('ritual_set_13hci_conn_info5state', value)
+
+  @link_mode.SET
+  def _setLink_mode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 hci_conn_info::link_mode'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('link_mode', value, int)
+    #  writes the data member quint32 hci_conn_info::link_mode
+    self.uglySide.call('ritual_set_13hci_conn_info9link_mode', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -93,9 +206,53 @@ class hci_conn_info(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> hci_conn_info:
+    """
+    Gives a new hci_conn_info made by Qt's copy constructor: a C++
+    hci_conn_info of its own, which Python owns, holding what this one holds.
+    """
+    return hci_conn_info(self)
+
+  def __deepcopy__(self, memo: dict) -> hci_conn_info:
+    """As '__copy__': C++ copies a hci_conn_info whole."""
+    return hci_conn_info(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'hci_conn_info::hci_conn_info()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/hci_conn_info.html#hci_conn_info
+    """
+    #  hci_conn_info::hci_conn_info()
+    self._noteCreation(hci_conn_info, lambda: Rituals.call(
+        'ritual_ZN13hci_conn_infoC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: hci_conn_info) -> None:
+    """
+    Notes what was given, for Qt's 'hci_conn_info::hci_conn_info(const
+    hci_conn_info &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/hci_conn_info.html#hci_conn_info
+
+    Parameters
+    ----------
+
+    other : hci_conn_info
+      Passed on as a value: Qt reads the C++ hci_conn_info, which stays
+      Python's own.
+    """
+    #  hci_conn_info::hci_conn_info(const hci_conn_info &other)
+    self._noteCreation(hci_conn_info, lambda: Rituals.call(
+        'ritual_ZN13hci_conn_infoC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -19,13 +19,6 @@ from worktoy.dispatch import overload
 from ..occult import Rituals
 from . import QAbstractSocket, QTcpSocket
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
-
 
 class QLocalUnixSocket(QTcpSocket):
   """
@@ -47,7 +40,8 @@ class QLocalUnixSocket(QTcpSocket):
   ------------------------------------------
 
   - Qt's 'qint64 QLocalUnixSocket::readData(char *data, qint64 maxSize)':
-    names 'char', which has no cute class yet.
+    takes the address of numbers Qt writes, 'char', and Python cannot know
+    how many Qt writes there.
 
   What to expect
   --------------
@@ -210,9 +204,8 @@ class QLocalUnixSocket(QTcpSocket):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def writeData(self, data: Optional[str], maxSize: int) -> int:
+  @overload(bytes)
+  def writeData(self, data: bytes) -> int:
     """
     Calls Qt's 'qint64 QLocalUnixSocket::writeData(const char *data, qint64
     maxSize)'.
@@ -222,14 +215,11 @@ class QLocalUnixSocket(QTcpSocket):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    maxSize : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  qint64 QLocalUnixSocket::writeData(const char *data, qint64 maxSize)
     return self.uglySide.call(
-        'ritual_ZN16QLocalUnixSocket9writeDataEPKcx',
-        self._bytesOf(data), maxSize,
+        'ritual_ZN16QLocalUnixSocket9writeDataEPKcx', data, len(data),
     )

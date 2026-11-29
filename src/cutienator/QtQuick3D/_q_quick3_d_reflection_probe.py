@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -66,7 +68,12 @@ class QQuick3DReflectionProbe(QQuick3DNode):
   'updateSpatialNode', 'markAllDirty', 'itemChange',
   'mapToReflectionResolution', 'findSceneView', 'createDebugView',
   'updateDebugView', 'updateSceneManager'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QQuick3DReflectionProbe that
+  Python can read are attributes, 13 in all: 'm_quality', 'm_clearColor',
+  'm_refreshMode', 'm_parallaxCorrection', 'm_boxSize', 'm_timeSlicing',
+  'm_debugView', 'm_debugViewGeometry', 'm_debugViewModel',
+  'm_debugViewMaterial', 'm_boxOffset', 'm_sceneView', 'm_texture'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,6 +84,9 @@ class QQuick3DReflectionProbe(QQuick3DNode):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuick3DReflectionProbe::~QQuick3DReflectionProbe()': the
     destructor: Python never removes a C++ QQuick3DReflectionProbe.
+  - Qt's 'reads the data member DirtyFlags
+    QQuick3DReflectionProbe::m_dirtyFlags': gives the enum
+    'QQuick3DReflectionProbe::DirtyFlag', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -202,12 +212,203 @@ class QQuick3DReflectionProbe(QQuick3DNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DReflectionProbe, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_quality = Field()
+  m_clearColor = Field()
+  m_refreshMode = Field()
+  m_parallaxCorrection = Field()
+  m_boxSize = Field()
+  m_timeSlicing = Field()
+  m_debugView = Field()
+  m_debugViewGeometry = Field()
+  m_debugViewModel = Field()
+  m_debugViewMaterial = Field()
+  m_boxOffset = Field()
+  m_sceneView = Field()
+  m_texture = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_quality.GET
+  def _getM_quality(self) -> ReflectionQuality:
+    """
+    Reads Qt's data member 'QQuick3DReflectionProbe::ReflectionQuality
+    QQuick3DReflectionProbe::m_quality'.
+    """
+    #  reads the data member ReflectionQuality
+    #      QQuick3DReflectionProbe::m_quality
+    return QQuick3DReflectionProbe.ReflectionQuality(self.uglySide.call(
+        'ritual_get_23QQuick3DReflectionProbe9m_quality',
+    ))
+
+  @m_clearColor.GET
+  def _getM_clearColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuick3DReflectionProbe::m_clearColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DReflectionProbe. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QColor QQuick3DReflectionProbe::m_clearColor
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DReflectionProbe12m_clearColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_refreshMode.GET
+  def _getM_refreshMode(self) -> ReflectionRefreshMode:
+    """
+    Reads Qt's data member 'QQuick3DReflectionProbe::ReflectionRefreshMode
+    QQuick3DReflectionProbe::m_refreshMode'.
+    """
+    #  reads the data member ReflectionRefreshMode
+    #      QQuick3DReflectionProbe::m_refreshMode
+    return QQuick3DReflectionProbe.ReflectionRefreshMode(self.uglySide.call(
+        'ritual_get_23QQuick3DReflectionProbe13m_refreshMode',
+    ))
+
+  @m_parallaxCorrection.GET
+  def _getM_parallaxCorrection(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DReflectionProbe::m_parallaxCorrection'.
+    """
+    #  reads the data member bool
+    #      QQuick3DReflectionProbe::m_parallaxCorrection
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DReflectionProbe20m_parallaxCorrection',
+    )
+
+  @m_boxSize.GET
+  def _getM_boxSize(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuick3DReflectionProbe::m_boxSize' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DReflectionProbe. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVector3D QQuick3DReflectionProbe::m_boxSize
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DReflectionProbe9m_boxSize',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_timeSlicing.GET
+  def _getM_timeSlicing(self) -> ReflectionTimeSlicing:
+    """
+    Reads Qt's data member 'QQuick3DReflectionProbe::ReflectionTimeSlicing
+    QQuick3DReflectionProbe::m_timeSlicing'.
+    """
+    #  reads the data member ReflectionTimeSlicing
+    #      QQuick3DReflectionProbe::m_timeSlicing
+    return QQuick3DReflectionProbe.ReflectionTimeSlicing(self.uglySide.call(
+        'ritual_get_23QQuick3DReflectionProbe13m_timeSlicing',
+    ))
+
+  @m_debugView.GET
+  def _getM_debugView(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DReflectionProbe::m_debugView'.
+    """
+    #  reads the data member bool QQuick3DReflectionProbe::m_debugView
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DReflectionProbe11m_debugView',
+    )
+
+  @m_debugViewGeometry.GET
+  def _getM_debugViewGeometry(self) -> Optional[QQuick3DGeometry]:
+    """
+    Reads Qt's data member 'QQuick3DGeometry *
+    QQuick3DReflectionProbe::m_debugViewGeometry'.
+    """
+    #  reads the data member QQuick3DGeometry *
+    #      QQuick3DReflectionProbe::m_debugViewGeometry
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DReflectionProbe19m_debugViewGeometry',
+    )
+    from . import QQuick3DGeometry
+    return QQuick3DGeometry._cuteAt(address)
+
+  @m_debugViewModel.GET
+  def _getM_debugViewModel(self) -> Optional[QQuick3DModel]:
+    """
+    Reads Qt's data member 'QQuick3DModel *
+    QQuick3DReflectionProbe::m_debugViewModel'.
+    """
+    #  reads the data member QQuick3DModel *
+    #      QQuick3DReflectionProbe::m_debugViewModel
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DReflectionProbe16m_debugViewModel',
+    )
+    from . import QQuick3DModel
+    return QQuick3DModel._cuteAt(address)
+
+  @m_debugViewMaterial.GET
+  def _getM_debugViewMaterial(self) -> Optional[QQuick3DDefaultMaterial]:
+    """
+    Reads Qt's data member 'QQuick3DDefaultMaterial *
+    QQuick3DReflectionProbe::m_debugViewMaterial'.
+    """
+    #  reads the data member QQuick3DDefaultMaterial *
+    #      QQuick3DReflectionProbe::m_debugViewMaterial
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DReflectionProbe19m_debugViewMaterial',
+    )
+    from . import QQuick3DDefaultMaterial
+    return QQuick3DDefaultMaterial._cuteAt(address)
+
+  @m_boxOffset.GET
+  def _getM_boxOffset(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuick3DReflectionProbe::m_boxOffset'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DReflectionProbe. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVector3D QQuick3DReflectionProbe::m_boxOffset
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DReflectionProbe11m_boxOffset',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_sceneView.GET
+  def _getM_sceneView(self) -> Optional[QQuick3DViewport]:
+    """
+    Reads Qt's data member 'QQuick3DViewport *
+    QQuick3DReflectionProbe::m_sceneView'.
+    """
+    #  reads the data member QQuick3DViewport *
+    #      QQuick3DReflectionProbe::m_sceneView
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DReflectionProbe11m_sceneView',
+    )
+    from . import QQuick3DViewport
+    return QQuick3DViewport._cuteAt(address)
+
+  @m_texture.GET
+  def _getM_texture(self) -> Optional[QQuick3DCubeMapTexture]:
+    """
+    Reads Qt's data member 'QQuick3DCubeMapTexture *
+    QQuick3DReflectionProbe::m_texture'.
+    """
+    #  reads the data member QQuick3DCubeMapTexture *
+    #      QQuick3DReflectionProbe::m_texture
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DReflectionProbe9m_texture',
+    )
+    from . import QQuick3DCubeMapTexture
+    return QQuick3DCubeMapTexture._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -402,6 +603,215 @@ class QQuick3DReflectionProbe(QQuick3DNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_quality.SET
+  def _setM_quality(self, value: ReflectionQuality) -> None:
+    """
+    Writes Qt's data member 'QQuick3DReflectionProbe::ReflectionQuality
+    QQuick3DReflectionProbe::m_quality'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DReflectionProbe.ReflectionQuality):
+      raise TypeException(
+          'm_quality', value, QQuick3DReflectionProbe.ReflectionQuality)
+    #  writes the data member ReflectionQuality
+    #      QQuick3DReflectionProbe::m_quality
+    self.uglySide.call(
+        'ritual_set_23QQuick3DReflectionProbe9m_quality', value.value,
+    )
+
+  @m_clearColor.SET
+  def _setM_clearColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuick3DReflectionProbe::m_clearColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_clearColor', value, QColor)
+    #  writes the data member QColor QQuick3DReflectionProbe::m_clearColor
+    self.uglySide.call(
+        'ritual_set_23QQuick3DReflectionProbe12m_clearColor',
+        self._valueOf(value),
+    )
+
+  @m_refreshMode.SET
+  def _setM_refreshMode(self, value: ReflectionRefreshMode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DReflectionProbe::ReflectionRefreshMode
+    QQuick3DReflectionProbe::m_refreshMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DReflectionProbe.ReflectionRefreshMode):
+      raise TypeException(
+          'm_refreshMode', value, QQuick3DReflectionProbe.ReflectionRefreshMode)
+    #  writes the data member ReflectionRefreshMode
+    #      QQuick3DReflectionProbe::m_refreshMode
+    self.uglySide.call(
+        'ritual_set_23QQuick3DReflectionProbe13m_refreshMode', value.value,
+    )
+
+  @m_parallaxCorrection.SET
+  def _setM_parallaxCorrection(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DReflectionProbe::m_parallaxCorrection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_parallaxCorrection', value, bool)
+    #  writes the data member bool
+    #      QQuick3DReflectionProbe::m_parallaxCorrection
+    self.uglySide.call(
+        'ritual_set_23QQuick3DReflectionProbe20m_parallaxCorrection', value,
+    )
+
+  @m_boxSize.SET
+  def _setM_boxSize(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QQuick3DReflectionProbe::m_boxSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_boxSize', value, QVector3D)
+    #  writes the data member QVector3D QQuick3DReflectionProbe::m_boxSize
+    self.uglySide.call(
+        'ritual_set_23QQuick3DReflectionProbe9m_boxSize',
+        self._valueOf(value),
+    )
+
+  @m_timeSlicing.SET
+  def _setM_timeSlicing(self, value: ReflectionTimeSlicing) -> None:
+    """
+    Writes Qt's data member 'QQuick3DReflectionProbe::ReflectionTimeSlicing
+    QQuick3DReflectionProbe::m_timeSlicing'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DReflectionProbe.ReflectionTimeSlicing):
+      raise TypeException(
+          'm_timeSlicing', value, QQuick3DReflectionProbe.ReflectionTimeSlicing)
+    #  writes the data member ReflectionTimeSlicing
+    #      QQuick3DReflectionProbe::m_timeSlicing
+    self.uglySide.call(
+        'ritual_set_23QQuick3DReflectionProbe13m_timeSlicing', value.value,
+    )
+
+  @m_debugView.SET
+  def _setM_debugView(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DReflectionProbe::m_debugView'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_debugView', value, bool)
+    #  writes the data member bool QQuick3DReflectionProbe::m_debugView
+    self.uglySide.call(
+        'ritual_set_23QQuick3DReflectionProbe11m_debugView', value,
+    )
+
+  @m_debugViewGeometry.SET
+  def _setM_debugViewGeometry(self, value: QQuick3DGeometry) -> None:
+    """
+    Writes Qt's data member 'QQuick3DGeometry *
+    QQuick3DReflectionProbe::m_debugViewGeometry'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DGeometry
+    if not isinstance(value, (QQuick3DGeometry, NoneType)):
+      raise TypeException(
+          'm_debugViewGeometry', value, QQuick3DGeometry, NoneType)
+    #  writes the data member QQuick3DGeometry *
+    #      QQuick3DReflectionProbe::m_debugViewGeometry
+    self.uglySide.call(
+        'ritual_set_23QQuick3DReflectionProbe19m_debugViewGeometry',
+        self._addressOf(value),
+    )
+
+  @m_debugViewModel.SET
+  def _setM_debugViewModel(self, value: QQuick3DModel) -> None:
+    """
+    Writes Qt's data member 'QQuick3DModel *
+    QQuick3DReflectionProbe::m_debugViewModel'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DModel
+    if not isinstance(value, (QQuick3DModel, NoneType)):
+      raise TypeException('m_debugViewModel', value, QQuick3DModel, NoneType)
+    #  writes the data member QQuick3DModel *
+    #      QQuick3DReflectionProbe::m_debugViewModel
+    self.uglySide.call(
+        'ritual_set_23QQuick3DReflectionProbe16m_debugViewModel',
+        self._addressOf(value),
+    )
+
+  @m_debugViewMaterial.SET
+  def _setM_debugViewMaterial(self, value: QQuick3DDefaultMaterial) -> None:
+    """
+    Writes Qt's data member 'QQuick3DDefaultMaterial *
+    QQuick3DReflectionProbe::m_debugViewMaterial'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DDefaultMaterial
+    if not isinstance(value, (QQuick3DDefaultMaterial, NoneType)):
+      raise TypeException(
+          'm_debugViewMaterial', value, QQuick3DDefaultMaterial, NoneType)
+    #  writes the data member QQuick3DDefaultMaterial *
+    #      QQuick3DReflectionProbe::m_debugViewMaterial
+    self.uglySide.call(
+        'ritual_set_23QQuick3DReflectionProbe19m_debugViewMaterial',
+        self._addressOf(value),
+    )
+
+  @m_boxOffset.SET
+  def _setM_boxOffset(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QQuick3DReflectionProbe::m_boxOffset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_boxOffset', value, QVector3D)
+    #  writes the data member QVector3D QQuick3DReflectionProbe::m_boxOffset
+    self.uglySide.call(
+        'ritual_set_23QQuick3DReflectionProbe11m_boxOffset',
+        self._valueOf(value),
+    )
+
+  @m_sceneView.SET
+  def _setM_sceneView(self, value: QQuick3DViewport) -> None:
+    """
+    Writes Qt's data member 'QQuick3DViewport *
+    QQuick3DReflectionProbe::m_sceneView'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuick3DViewport
+    if not isinstance(value, (QQuick3DViewport, NoneType)):
+      raise TypeException('m_sceneView', value, QQuick3DViewport, NoneType)
+    #  writes the data member QQuick3DViewport *
+    #      QQuick3DReflectionProbe::m_sceneView
+    self.uglySide.call(
+        'ritual_set_23QQuick3DReflectionProbe11m_sceneView',
+        self._addressOf(value),
+    )
+
+  @m_texture.SET
+  def _setM_texture(self, value: QQuick3DCubeMapTexture) -> None:
+    """
+    Writes Qt's data member 'QQuick3DCubeMapTexture *
+    QQuick3DReflectionProbe::m_texture'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuick3DCubeMapTexture
+    if not isinstance(value, (QQuick3DCubeMapTexture, NoneType)):
+      raise TypeException(
+          'm_texture', value, QQuick3DCubeMapTexture, NoneType)
+    #  writes the data member QQuick3DCubeMapTexture *
+    #      QQuick3DReflectionProbe::m_texture
+    self.uglySide.call(
+        'ritual_set_23QQuick3DReflectionProbe9m_texture',
+        self._addressOf(value),
+    )
 
   @overload(ReflectionQuality)
   def setQuality(self, reflectionQuality: ReflectionQuality) -> None:

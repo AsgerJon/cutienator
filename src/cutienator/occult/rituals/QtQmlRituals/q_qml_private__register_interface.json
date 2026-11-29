@@ -4,6 +4,42 @@
     "QtQml/qqmlprivate.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN11QQmlPrivate17RegisterInterfaceD1Ev": ["nothing", "address"]
+    "ritual_ZN11QQmlPrivate17RegisterInterfaceD1Ev": ["nothing", "address"],
+    "ritual_ZN11QQmlPrivate17RegisterInterfaceC1Ev": ["address"],
+    "ritual_ZN11QQmlPrivate17RegisterInterfaceC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate17RegisterInterface13structVersion": [
+      "int", "address"
+    ],
+    "ritual_set_11QQmlPrivate17RegisterInterface13structVersion": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QQmlPrivate17RegisterInterface6typeId": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate17RegisterInterface6typeId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate17RegisterInterface6listId": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate17RegisterInterface6listId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate17RegisterInterface3iid": ["chars", "address"],
+    "ritual_set_11QQmlPrivate17RegisterInterface3iid": [
+      "nothing", "address", "chars"
+    ],
+    "ritual_get_11QQmlPrivate17RegisterInterface3uri": ["chars", "address"],
+    "ritual_set_11QQmlPrivate17RegisterInterface3uri": [
+      "nothing", "address", "chars"
+    ],
+    "ritual_get_11QQmlPrivate17RegisterInterface7version": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate17RegisterInterface7version": [
+      "nothing", "address", "address"
+    ]
   }
 }

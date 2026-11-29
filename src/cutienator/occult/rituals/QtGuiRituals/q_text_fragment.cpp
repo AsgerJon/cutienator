@@ -121,3 +121,46 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13QTextFragmentD1Ev(QTextFragment *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const QTextDocumentPrivate * QTextFragment::p
+extern "C" Q_DECL_EXPORT
+const QTextDocumentPrivate *ritual_get_13QTextFragment1p(
+    QTextFragment *self) {
+  return self->p;
+}
+
+//  writes the data member const QTextDocumentPrivate * QTextFragment::p
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QTextFragment1p(
+    QTextFragment *self,
+    const QTextDocumentPrivate *value) {
+  self->p = value;
+}
+
+//  reads the data member int QTextFragment::n
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QTextFragment1n(QTextFragment *self) {
+  return self->n;
+}
+
+//  writes the data member int QTextFragment::n
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QTextFragment1n(QTextFragment *self, int value) {
+  self->n = value;
+}
+
+//  reads the data member int QTextFragment::ne
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QTextFragment2ne(QTextFragment *self) {
+  return self->ne;
+}
+
+//  writes the data member int QTextFragment::ne
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QTextFragment2ne(QTextFragment *self, int value) {
+  self->ne = value;
+}

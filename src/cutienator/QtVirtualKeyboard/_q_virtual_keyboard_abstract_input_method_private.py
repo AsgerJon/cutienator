@@ -16,9 +16,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtCore import QObjectPrivate
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QVirtualKeyboardAbstractInputMethodPrivate(QObjectPrivate):
@@ -35,7 +44,9 @@ class QVirtualKeyboardAbstractInputMethodPrivate(QObjectPrivate):
   -----------
 
   No function of Qt's QVirtualKeyboardAbstractInputMethodPrivate yet. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QVirtualKeyboardAbstractInputMethodPrivate that Python can read are
+  attributes, 1 in all: 'inputEngine'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -67,6 +78,13 @@ class QVirtualKeyboardAbstractInputMethodPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QVirtualKeyboardAbstractInputMethodPrivate,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  inputEngine = Field()
 
   #  Virtual Variables
 
@@ -74,9 +92,43 @@ class QVirtualKeyboardAbstractInputMethodPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @inputEngine.GET
+  def _getInputEngine(self) -> Optional[QVirtualKeyboardInputEngine]:
+    """
+    Reads Qt's data member 'QVirtualKeyboardInputEngine *
+    QVirtualKeyboardAbstractInputMethodPrivate::inputEngine'.
+    """
+    #  reads the data member QVirtualKeyboardInputEngine *
+    #      QVirtualKeyboardAbstractInputMethodPrivate::inputEngine
+    address = self.uglySide.call(
+        'ritual_get_42QVirtualKeyboardAbstractInputMethodPrivate11inputEngi'
+        'ne',
+    )
+    from . import QVirtualKeyboardInputEngine
+    return QVirtualKeyboardInputEngine._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @inputEngine.SET
+  def _setInputEngine(self, value: QVirtualKeyboardInputEngine) -> None:
+    """
+    Writes Qt's data member 'QVirtualKeyboardInputEngine *
+    QVirtualKeyboardAbstractInputMethodPrivate::inputEngine'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QVirtualKeyboardInputEngine
+    if not isinstance(value, (QVirtualKeyboardInputEngine, NoneType)):
+      raise TypeException(
+          'inputEngine', value, QVirtualKeyboardInputEngine, NoneType)
+    #  writes the data member QVirtualKeyboardInputEngine *
+    #      QVirtualKeyboardAbstractInputMethodPrivate::inputEngine
+    self.uglySide.call(
+        'ritual_set_42QVirtualKeyboardAbstractInputMethodPrivate11inputEngi'
+        'ne',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

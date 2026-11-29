@@ -100,3 +100,41 @@ void ritual_ZN19QQuickPathAttribute12valueChangedEv(
 
 #endif  // QT_CONFIG(quick_path)
 #endif  // QT_CONFIG(quick_path)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_path)
+#if QT_CONFIG(quick_path)
+
+//  reads the data member QString QQuickPathAttribute::_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QQuickPathAttribute5_name(QQuickPathAttribute *self) {
+  return new QString(self->_name);
+}
+
+//  writes the data member QString QQuickPathAttribute::_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickPathAttribute5_name(
+    QQuickPathAttribute *self,
+    const QString *value) {
+  self->_name = *value;
+}
+
+//  reads the data member qreal QQuickPathAttribute::_value
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QQuickPathAttribute6_value(QQuickPathAttribute *self) {
+  return self->_value;
+}
+
+//  writes the data member qreal QQuickPathAttribute::_value
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickPathAttribute6_value(
+    QQuickPathAttribute *self,
+    qreal value) {
+  self->_value = value;
+}
+
+#endif  // QT_CONFIG(quick_path)
+#endif  // QT_CONFIG(quick_path)

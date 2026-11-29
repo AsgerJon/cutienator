@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -58,7 +60,8 @@ class QLottieFill(QLottieShape):
   Every function of Qt's QLottieFill that has a ritual and that Python can
   call so far, 7 names in all: 'clone', 'updateProperties', 'render',
   'parse', 'color', 'opacity', 'fillRule'. It can be made from Python, in 2
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QLottieFill that Python can
+  read are attributes, 1 in all: 'm_fillRule'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -119,12 +122,28 @@ class QLottieFill(QLottieShape):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLottieFill, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_fillRule = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fillRule.GET
+  def _getM_fillRule(self) -> Qt.FillRule:
+    """
+    Reads Qt's data member 'Qt::FillRule QLottieFill::m_fillRule'.
+    """
+    #  reads the data member Qt::FillRule QLottieFill::m_fillRule
+    return Qt.FillRule(self.uglySide.call(
+        'ritual_get_11QLottieFill10m_fillRule',
+    ))
 
   def clone(self) -> Optional[QLottieBase]:
     """
@@ -195,6 +214,17 @@ class QLottieFill(QLottieShape):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_fillRule.SET
+  def _setM_fillRule(self, value: Qt.FillRule) -> None:
+    """
+    Writes Qt's data member 'Qt::FillRule QLottieFill::m_fillRule'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.FillRule):
+      raise TypeException('m_fillRule', value, Qt.FillRule)
+    #  writes the data member Qt::FillRule QLottieFill::m_fillRule
+    self.uglySide.call('ritual_set_11QLottieFill10m_fillRule', value.value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -202,6 +232,17 @@ class QLottieFill(QLottieShape):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QLottieFill:
+    """
+    Gives a new QLottieFill made by Qt's copy constructor: a C++ QLottieFill
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QLottieFill(self)
+
+  def __deepcopy__(self, memo: dict) -> QLottieFill:
+    """As '__copy__': C++ copies a QLottieFill whole."""
+    return QLottieFill(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

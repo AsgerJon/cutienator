@@ -59,6 +59,27 @@
     "ritual_ZNK18qdesigner_internal4Grid9snapValueEii": [
       "int", "address", "int", "int"
     ],
-    "ritual_ZN18qdesigner_internal4GridD1Ev": ["nothing", "address"]
+    "ritual_ZN18qdesigner_internal4GridD1Ev": ["nothing", "address"],
+    "ritual_ZN18qdesigner_internal4GridC1ERKS0_": ["address", "address"],
+    "ritual_get_18qdesigner_internal4Grid9m_visible": ["bool", "address"],
+    "ritual_set_18qdesigner_internal4Grid9m_visible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18qdesigner_internal4Grid7m_snapX": ["bool", "address"],
+    "ritual_set_18qdesigner_internal4Grid7m_snapX": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18qdesigner_internal4Grid7m_snapY": ["bool", "address"],
+    "ritual_set_18qdesigner_internal4Grid7m_snapY": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18qdesigner_internal4Grid8m_deltaX": ["int", "address"],
+    "ritual_set_18qdesigner_internal4Grid8m_deltaX": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18qdesigner_internal4Grid8m_deltaY": ["int", "address"],
+    "ritual_set_18qdesigner_internal4Grid8m_deltaY": [
+      "nothing", "address", "int"
+    ]
   }
 }

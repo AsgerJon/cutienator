@@ -188,6 +188,18 @@ class QAnimationClipData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QAnimationClipData:
+    """
+    Gives a new Qt3DAnimation::QAnimationClipData made by Qt's copy
+    constructor: a C++ Qt3DAnimation::QAnimationClipData of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QAnimationClipData(self)
+
+  def __deepcopy__(self, memo: dict) -> QAnimationClipData:
+    """As '__copy__': C++ copies a Qt3DAnimation::QAnimationClipData whole."""
+    return QAnimationClipData(self)
+
   @overload(THIS)
   def __eq__(self, a1: QAnimationClipData) -> bool:
     """

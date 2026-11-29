@@ -12,10 +12,14 @@ QV4::Moth::Instr binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -37,23 +41,52 @@ class Instr(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::Moth::Instr that has a ritual and that Python
-  can call so far, 5 names in all: 'wideInstructionType',
-  'narrowInstructionType', 'isWide', 'isNarrow', 'encodedLength'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  can call so far, 6 names in all: 'wideInstructionType',
+  'narrowInstructionType', 'isWide', 'isNarrow', 'encodedLength', 'unpack'.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QV4::Moth::Instr that Python can read are attributes, 134 in all:
+  'Nop', 'Ret', 'LoadConst', 'LoadZero', 'LoadTrue', 'LoadFalse', 'LoadNull',
+  'LoadUndefined', 'LoadInt', 'LoadRuntimeString', 'MoveConst', 'LoadReg',
+  'StoreReg', 'MoveReg', 'LoadImport', 'LoadLocal', 'StoreLocal',
+  'LoadScopedLocal', 'StoreScopedLocal', 'MoveRegExp', 'LoadClosure',
+  'LoadName', 'LoadGlobalLookup', 'LoadQmlContextPropertyLookup',
+  'StoreNameSloppy', 'StoreNameStrict', 'LoadElement', 'StoreElement',
+  'LoadProperty', 'LoadOptionalProperty', 'GetLookup', 'GetOptionalLookup',
+  'StoreProperty', 'SetLookup', 'LoadSuperProperty', 'StoreSuperProperty',
+  'ConvertThisToObject', 'ToObject', 'Jump', 'JumpTrue', 'JumpFalse',
+  'JumpNoException', 'JumpNotUndefined', 'CheckException', 'CmpEqNull',
+  'CmpNeNull', 'CmpEqInt', 'CmpNeInt', 'CmpEq', 'CmpNe', 'CmpGt', 'CmpGe',
+  'CmpLt', 'CmpLe', 'CmpStrictEqual', 'CmpStrictNotEqual', 'CmpIn',
+  'CmpInstanceOf', 'UNot', 'UPlus', 'UMinus', 'UCompl', 'Increment',
+  'Decrement', 'Add', 'BitAnd', 'BitOr', 'BitXor', 'UShr', 'Shr', 'Shl',
+  'BitAndConst', 'BitOrConst', 'BitXorConst', 'UShrConst', 'ShrConst',
+  'ShlConst', 'Exp', 'Mul', 'Div', 'Mod', 'Sub', 'As', 'CallValue',
+  'CallWithReceiver', 'CallProperty', 'CallPropertyLookup', 'CallName',
+  'CallPossiblyDirectEval', 'CallGlobalLookup',
+  'CallQmlContextPropertyLookup', 'CallWithSpread', 'Construct',
+  'ConstructWithSpread', 'SetUnwindHandler', 'UnwindDispatch',
+  'UnwindToLabel', 'DeadTemporalZoneCheck', 'ThrowException', 'GetException',
+  'SetException', 'CreateCallContext', 'PushCatchContext', 'PushWithContext',
+  'PushBlockContext', 'CloneBlockContext', 'PopContext', 'GetIterator',
+  'IteratorNext', 'IteratorClose', 'DestructureRestElement',
+  'DeleteProperty', 'DeleteName', 'TypeofName', 'TypeofValue', 'DeclareVar',
+  'DefineArray', 'DefineObjectLiteral', 'CreateMappedArgumentsObject',
+  'CreateUnmappedArgumentsObject', 'CreateRestParameter', 'Yield',
+  'YieldStar', 'Resume', 'IteratorNextForYieldStar', 'CreateClass',
+  'LoadSuperConstructor', 'PushScriptContext', 'PopScriptContext',
+  'InitializeBlockDeadTemporalZone', 'ThrowOnNullOrUndefined',
+  'GetTemplateObject', 'TailCall', 'Debug'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'Type QV4::Moth::Instr::unpack(const uchar *c)': names 'uchar',
-    which has no cute class yet.
   - Qt's 'QV4::Moth::Instr::~Instr()': the destructor: Python removes its C++
     QV4::Moth::Instr by it, and has no other use for it.
 
   What has no ritual
   ------------------
 
-  1 of the 8 functions Qt declares: 1 takes or gives a type that cannot be
+  1 of the 10 functions Qt declares: 1 takes or gives a type that cannot be
   passed yet.
 
   What to expect
@@ -69,8 +102,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
   - A function giving a QV4::Moth::Instr back gives a copy the ritual made
     for Python, in a new cute QV4::Moth::Instr.
   - Each name of Qt's QV4::Moth::Instr that has no cute function yet, 'pack',
-    'unpack', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QV4::Moth::Instr, each a class in here as in
@@ -368,9 +401,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_Add yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_Add yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_Add that Python can read are attributes, 1 in
+    all: 'lhs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -415,6 +449,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_Add, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    lhs = Field()
 
     #  Virtual Variables
 
@@ -422,9 +463,28 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @lhs.GET
+    def _getLhs(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_Add::lhs'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_Add::lhs
+      return self.uglySide.call('ritual_get_3QV44Moth5Instr9instr_Add3lhs')
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @lhs.SET
+    def _setLhs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_Add::lhs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('lhs', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_Add::lhs
+      self.uglySide.call('ritual_set_3QV44Moth5Instr9instr_Add3lhs', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -434,9 +494,59 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_Add:
+      """
+      Gives a new QV4::Moth::Instr::instr_Add made by Qt's copy constructor:
+      a C++ QV4::Moth::Instr::instr_Add of its own, which Python owns,
+      holding what this one holds.
+      """
+      return Instr.instr_Add(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_Add:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_Add whole."""
+      return Instr.instr_Add(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Add::instr_Add()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_add.html#instr_Add
+      """
+      #  QV4::Moth::Instr::instr_Add::instr_Add()
+      self._noteCreation(Instr.instr_Add, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr9instr_AddC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_Add) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Add::instr_Add(const
+      QV4::Moth::Instr::instr_Add &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_add.html#instr_Add
+
+      Parameters
+      ----------
+
+      other : Instr.instr_Add
+        Passed on as a value: Qt reads the C++ QV4::Moth::Instr::instr_Add,
+        which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_Add::instr_Add(const
+      #      QV4::Moth::Instr::instr_Add &other)
+      self._noteCreation(Instr.instr_Add, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr9instr_AddC1ERKS2_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -471,8 +581,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_As yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_As yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_As that Python can read are attributes, 1 in all:
+    'lhs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -517,6 +629,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_As, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    lhs = Field()
 
     #  Virtual Variables
 
@@ -524,9 +643,28 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @lhs.GET
+    def _getLhs(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_As::lhs'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_As::lhs
+      return self.uglySide.call('ritual_get_3QV44Moth5Instr8instr_As3lhs')
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @lhs.SET
+    def _setLhs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_As::lhs'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('lhs', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_As::lhs
+      self.uglySide.call('ritual_set_3QV44Moth5Instr8instr_As3lhs', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -536,9 +674,59 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_As:
+      """
+      Gives a new QV4::Moth::Instr::instr_As made by Qt's copy constructor: a
+      C++ QV4::Moth::Instr::instr_As of its own, which Python owns, holding
+      what this one holds.
+      """
+      return Instr.instr_As(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_As:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_As whole."""
+      return Instr.instr_As(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_As::instr_As()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_as.html#instr_As
+      """
+      #  QV4::Moth::Instr::instr_As::instr_As()
+      self._noteCreation(Instr.instr_As, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr8instr_AsC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_As) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_As::instr_As(const QV4::Moth::Instr::instr_As
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_as.html#instr_As
+
+      Parameters
+      ----------
+
+      other : Instr.instr_As
+        Passed on as a value: Qt reads the C++ QV4::Moth::Instr::instr_As,
+        which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_As::instr_As(const
+      #      QV4::Moth::Instr::instr_As &other)
+      self._noteCreation(Instr.instr_As, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr8instr_AsC1ERKS2_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -573,9 +761,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_BitAnd yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_BitAnd yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_BitAnd that Python can read are attributes, 1 in
+    all: 'lhs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -621,6 +810,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_BitAnd, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    lhs = Field()
 
     #  Virtual Variables
 
@@ -628,9 +824,32 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @lhs.GET
+    def _getLhs(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_BitAnd::lhs'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_BitAnd::lhs
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr12instr_BitAnd3lhs',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @lhs.SET
+    def _setLhs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_BitAnd::lhs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('lhs', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_BitAnd::lhs
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr12instr_BitAnd3lhs', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -640,9 +859,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_BitAnd:
+      """
+      Gives a new QV4::Moth::Instr::instr_BitAnd made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_BitAnd of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_BitAnd(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_BitAnd:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_BitAnd whole."""
+      return Instr.instr_BitAnd(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_BitAnd::instr_BitAnd()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_bitand.html#instr_BitAnd
+      """
+      #  QV4::Moth::Instr::instr_BitAnd::instr_BitAnd()
+      self._noteCreation(Instr.instr_BitAnd, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr12instr_BitAndC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_BitAnd) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_BitAnd::instr_BitAnd(const
+      QV4::Moth::Instr::instr_BitAnd &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_bitand.html#instr_BitAnd
+
+      Parameters
+      ----------
+
+      other : Instr.instr_BitAnd
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_BitAnd, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_BitAnd::instr_BitAnd(const
+      #      QV4::Moth::Instr::instr_BitAnd &other)
+      self._noteCreation(Instr.instr_BitAnd, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr12instr_BitAndC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -677,9 +948,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_BitAndConst yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_BitAndConst yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_BitAndConst that Python can read are attributes,
+    1 in all: 'rhs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -725,6 +997,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_BitAndConst, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    rhs = Field()
 
     #  Virtual Variables
 
@@ -732,9 +1011,32 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @rhs.GET
+    def _getRhs(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_BitAndConst::rhs'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_BitAndConst::rhs
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr17instr_BitAndConst3rhs',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @rhs.SET
+    def _setRhs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_BitAndConst::rhs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('rhs', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_BitAndConst::rhs
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr17instr_BitAndConst3rhs', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -744,9 +1046,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_BitAndConst:
+      """
+      Gives a new QV4::Moth::Instr::instr_BitAndConst made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_BitAndConst of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_BitAndConst(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_BitAndConst:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_BitAndConst whole."""
+      return Instr.instr_BitAndConst(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_BitAndConst::instr_BitAndConst()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_bitandconst.html
+      """
+      #  QV4::Moth::Instr::instr_BitAndConst::instr_BitAndConst()
+      self._noteCreation(Instr.instr_BitAndConst, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr17instr_BitAndConstC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_BitAndConst) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_BitAndConst::instr_BitAndConst(const
+      QV4::Moth::Instr::instr_BitAndConst &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_bitandconst.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_BitAndConst
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_BitAndConst, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_BitAndConst::instr_BitAndConst(const
+      #      QV4::Moth::Instr::instr_BitAndConst &other)
+      self._noteCreation(Instr.instr_BitAndConst, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr17instr_BitAndConstC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -781,9 +1135,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_BitOr yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_BitOr yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_BitOr that Python can read are attributes, 1 in
+    all: 'lhs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -828,6 +1183,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_BitOr, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    lhs = Field()
 
     #  Virtual Variables
 
@@ -835,9 +1197,32 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @lhs.GET
+    def _getLhs(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_BitOr::lhs'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_BitOr::lhs
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr11instr_BitOr3lhs',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @lhs.SET
+    def _setLhs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_BitOr::lhs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('lhs', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_BitOr::lhs
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr11instr_BitOr3lhs', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -847,9 +1232,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_BitOr:
+      """
+      Gives a new QV4::Moth::Instr::instr_BitOr made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_BitOr of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_BitOr(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_BitOr:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_BitOr whole."""
+      return Instr.instr_BitOr(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_BitOr::instr_BitOr()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_bitor.html#instr_BitOr
+      """
+      #  QV4::Moth::Instr::instr_BitOr::instr_BitOr()
+      self._noteCreation(Instr.instr_BitOr, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr11instr_BitOrC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_BitOr) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_BitOr::instr_BitOr(const
+      QV4::Moth::Instr::instr_BitOr &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_bitor.html#instr_BitOr
+
+      Parameters
+      ----------
+
+      other : Instr.instr_BitOr
+        Passed on as a value: Qt reads the C++ QV4::Moth::Instr::instr_BitOr,
+        which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_BitOr::instr_BitOr(const
+      #      QV4::Moth::Instr::instr_BitOr &other)
+      self._noteCreation(Instr.instr_BitOr, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr11instr_BitOrC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -884,9 +1321,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_BitOrConst yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_BitOrConst yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_BitOrConst that Python can read are attributes, 1
+    in all: 'rhs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -932,6 +1370,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_BitOrConst, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    rhs = Field()
 
     #  Virtual Variables
 
@@ -939,9 +1384,32 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @rhs.GET
+    def _getRhs(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_BitOrConst::rhs'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_BitOrConst::rhs
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr16instr_BitOrConst3rhs',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @rhs.SET
+    def _setRhs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_BitOrConst::rhs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('rhs', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_BitOrConst::rhs
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr16instr_BitOrConst3rhs', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -951,9 +1419,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_BitOrConst:
+      """
+      Gives a new QV4::Moth::Instr::instr_BitOrConst made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_BitOrConst of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_BitOrConst(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_BitOrConst:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_BitOrConst whole."""
+      return Instr.instr_BitOrConst(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_BitOrConst::instr_BitOrConst()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_bitorconst.html
+      """
+      #  QV4::Moth::Instr::instr_BitOrConst::instr_BitOrConst()
+      self._noteCreation(Instr.instr_BitOrConst, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr16instr_BitOrConstC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_BitOrConst) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_BitOrConst::instr_BitOrConst(const
+      QV4::Moth::Instr::instr_BitOrConst &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_bitorconst.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_BitOrConst
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_BitOrConst, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_BitOrConst::instr_BitOrConst(const
+      #      QV4::Moth::Instr::instr_BitOrConst &other)
+      self._noteCreation(Instr.instr_BitOrConst, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr16instr_BitOrConstC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -988,9 +1508,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_BitXor yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_BitXor yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_BitXor that Python can read are attributes, 1 in
+    all: 'lhs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1036,6 +1557,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_BitXor, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    lhs = Field()
 
     #  Virtual Variables
 
@@ -1043,9 +1571,32 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @lhs.GET
+    def _getLhs(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_BitXor::lhs'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_BitXor::lhs
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr12instr_BitXor3lhs',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @lhs.SET
+    def _setLhs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_BitXor::lhs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('lhs', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_BitXor::lhs
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr12instr_BitXor3lhs', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1055,9 +1606,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_BitXor:
+      """
+      Gives a new QV4::Moth::Instr::instr_BitXor made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_BitXor of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_BitXor(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_BitXor:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_BitXor whole."""
+      return Instr.instr_BitXor(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_BitXor::instr_BitXor()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_bitxor.html#instr_BitXor
+      """
+      #  QV4::Moth::Instr::instr_BitXor::instr_BitXor()
+      self._noteCreation(Instr.instr_BitXor, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr12instr_BitXorC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_BitXor) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_BitXor::instr_BitXor(const
+      QV4::Moth::Instr::instr_BitXor &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_bitxor.html#instr_BitXor
+
+      Parameters
+      ----------
+
+      other : Instr.instr_BitXor
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_BitXor, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_BitXor::instr_BitXor(const
+      #      QV4::Moth::Instr::instr_BitXor &other)
+      self._noteCreation(Instr.instr_BitXor, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr12instr_BitXorC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1092,9 +1695,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_BitXorConst yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_BitXorConst yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_BitXorConst that Python can read are attributes,
+    1 in all: 'rhs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1140,6 +1744,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_BitXorConst, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    rhs = Field()
 
     #  Virtual Variables
 
@@ -1147,9 +1758,32 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @rhs.GET
+    def _getRhs(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_BitXorConst::rhs'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_BitXorConst::rhs
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr17instr_BitXorConst3rhs',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @rhs.SET
+    def _setRhs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_BitXorConst::rhs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('rhs', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_BitXorConst::rhs
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr17instr_BitXorConst3rhs', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1159,9 +1793,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_BitXorConst:
+      """
+      Gives a new QV4::Moth::Instr::instr_BitXorConst made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_BitXorConst of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_BitXorConst(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_BitXorConst:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_BitXorConst whole."""
+      return Instr.instr_BitXorConst(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_BitXorConst::instr_BitXorConst()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_bitxorconst.html
+      """
+      #  QV4::Moth::Instr::instr_BitXorConst::instr_BitXorConst()
+      self._noteCreation(Instr.instr_BitXorConst, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr17instr_BitXorConstC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_BitXorConst) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_BitXorConst::instr_BitXorConst(const
+      QV4::Moth::Instr::instr_BitXorConst &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_bitxorconst.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_BitXorConst
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_BitXorConst, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_BitXorConst::instr_BitXorConst(const
+      #      QV4::Moth::Instr::instr_BitXorConst &other)
+      self._noteCreation(Instr.instr_BitXorConst, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr17instr_BitXorConstC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1197,9 +1883,11 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_CallGlobalLookup yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_CallGlobalLookup yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_CallGlobalLookup that Python can read are
+    attributes, 3 in all: 'index', 'argc', 'argv'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1249,6 +1937,15 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_CallGlobalLookup,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    index = Field()
+    argc = Field()
+    argv = Field()
 
     #  Virtual Variables
 
@@ -1256,9 +1953,90 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_CallGlobalLookup::index'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_CallGlobalLookup::index
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr22instr_CallGlobalLookup5index',
+      )
+
+    @argc.GET
+    def _getArgc(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_CallGlobalLookup::argc'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_CallGlobalLookup::argc
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr22instr_CallGlobalLookup4argc',
+      )
+
+    @argv.GET
+    def _getArgv(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_CallGlobalLookup::argv'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_CallGlobalLookup::argv
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr22instr_CallGlobalLookup4argv',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_CallGlobalLookup::index'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_CallGlobalLookup::index
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr22instr_CallGlobalLookup5index', value,
+      )
+
+    @argc.SET
+    def _setArgc(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_CallGlobalLookup::argc'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('argc', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_CallGlobalLookup::argc
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr22instr_CallGlobalLookup4argc', value,
+      )
+
+    @argv.SET
+    def _setArgv(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_CallGlobalLookup::argv'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('argv', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_CallGlobalLookup::argv
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr22instr_CallGlobalLookup4argv', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1268,9 +2046,62 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_CallGlobalLookup:
+      """
+      Gives a new QV4::Moth::Instr::instr_CallGlobalLookup made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_CallGlobalLookup of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_CallGlobalLookup(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_CallGlobalLookup:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_CallGlobalLookup whole."""
+      return Instr.instr_CallGlobalLookup(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CallGlobalLookup::instr_CallGlobalLookup()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_callgloballookup.html
+      """
+      #  QV4::Moth::Instr::instr_CallGlobalLookup::instr_CallGlobalLookup()
+      self._noteCreation(Instr.instr_CallGlobalLookup, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr22instr_CallGlobalLookupC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_CallGlobalLookup) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CallGlobalLookup::instr_CallGlobalLookup(const
+      QV4::Moth::Instr::instr_CallGlobalLookup &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_callgloballookup.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_CallGlobalLookup
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_CallGlobalLookup, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_CallGlobalLookup::
+      #      instr_CallGlobalLookup(const
+      #      QV4::Moth::Instr::instr_CallGlobalLookup &other)
+      self._noteCreation(Instr.instr_CallGlobalLookup, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr22instr_CallGlobalLookupC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1305,9 +2136,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_CallName yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_CallName yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_CallName that Python can read are attributes, 3
+    in all: 'name', 'argc', 'argv'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1353,6 +2185,15 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_CallName, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    name = Field()
+    argc = Field()
+    argv = Field()
 
     #  Virtual Variables
 
@@ -1360,9 +2201,78 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_CallName::name'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_CallName::name
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr14instr_CallName4name',
+      )
+
+    @argc.GET
+    def _getArgc(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_CallName::argc'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_CallName::argc
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr14instr_CallName4argc',
+      )
+
+    @argv.GET
+    def _getArgv(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_CallName::argv'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_CallName::argv
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr14instr_CallName4argv',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_CallName::name'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('name', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_CallName::name
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr14instr_CallName4name', value,
+      )
+
+    @argc.SET
+    def _setArgc(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_CallName::argc'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('argc', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_CallName::argc
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr14instr_CallName4argc', value,
+      )
+
+    @argv.SET
+    def _setArgv(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_CallName::argv'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('argv', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_CallName::argv
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr14instr_CallName4argv', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1372,9 +2282,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_CallName:
+      """
+      Gives a new QV4::Moth::Instr::instr_CallName made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_CallName of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_CallName(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_CallName:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_CallName whole."""
+      return Instr.instr_CallName(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CallName::instr_CallName()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_callname.html
+      """
+      #  QV4::Moth::Instr::instr_CallName::instr_CallName()
+      self._noteCreation(Instr.instr_CallName, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr14instr_CallNameC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_CallName) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CallName::instr_CallName(const
+      QV4::Moth::Instr::instr_CallName &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_callname.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_CallName
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_CallName, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_CallName::instr_CallName(const
+      #      QV4::Moth::Instr::instr_CallName &other)
+      self._noteCreation(Instr.instr_CallName, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr14instr_CallNameC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1411,8 +2373,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QV4::Moth::Instr::instr_CallPossiblyDirectEval yet.
-    None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    It can be made from Python, in 2 ways; see '__init__'. The data members
+    of Qt's QV4::Moth::Instr::instr_CallPossiblyDirectEval that Python can
+    read are attributes, 2 in all: 'argc', 'argv'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1462,6 +2426,14 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QV4::Moth::Instr::instr_CallPossiblyDirectEval, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    argc = Field()
+    argv = Field()
 
     #  Virtual Variables
 
@@ -1469,9 +2441,65 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @argc.GET
+    def _getArgc(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_CallPossiblyDirectEval::argc'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_CallPossiblyDirectEval::argc
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr28instr_CallPossiblyDirectEval4argc',
+      )
+
+    @argv.GET
+    def _getArgv(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_CallPossiblyDirectEval::argv'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_CallPossiblyDirectEval::argv
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr28instr_CallPossiblyDirectEval4argv',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @argc.SET
+    def _setArgc(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_CallPossiblyDirectEval::argc'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('argc', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_CallPossiblyDirectEval::argc
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr28instr_CallPossiblyDirectEval4argc',
+          value,
+      )
+
+    @argv.SET
+    def _setArgv(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_CallPossiblyDirectEval::argv'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('argv', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_CallPossiblyDirectEval::argv
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr28instr_CallPossiblyDirectEval4argv',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1481,9 +2509,68 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_CallPossiblyDirectEval:
+      """
+      Gives a new QV4::Moth::Instr::instr_CallPossiblyDirectEval made by Qt's
+      copy constructor: a C++ QV4::Moth::Instr::instr_CallPossiblyDirectEval
+      of its own, which Python owns, holding what this one holds.
+      """
+      return Instr.instr_CallPossiblyDirectEval(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_CallPossiblyDirectEval:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_CallPossiblyDirectEval whole."""
+      return Instr.instr_CallPossiblyDirectEval(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CallPossiblyDirectEval::
+      instr_CallPossiblyDirectEval()', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_callpossiblydirecteval.html
+      """
+      #  QV4::Moth::Instr::instr_CallPossiblyDirectEval::
+      #      instr_CallPossiblyDirectEval()
+      self._noteCreation(
+          Instr.instr_CallPossiblyDirectEval, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr28instr_CallPossiblyDirectEvalC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_CallPossiblyDirectEval) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CallPossiblyDirectEval::
+      instr_CallPossiblyDirectEval(const
+      QV4::Moth::Instr::instr_CallPossiblyDirectEval &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_callpossiblydirecteval.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_CallPossiblyDirectEval
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_CallPossiblyDirectEval, which stays Python's
+        own.
+      """
+      #  QV4::Moth::Instr::instr_CallPossiblyDirectEval::
+      #      instr_CallPossiblyDirectEval(const
+      #      QV4::Moth::Instr::instr_CallPossiblyDirectEval &other)
+      self._noteCreation(
+          Instr.instr_CallPossiblyDirectEval, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr28instr_CallPossiblyDirectEvalC1ERKS'
+              '2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1519,9 +2606,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_CallProperty yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_CallProperty yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_CallProperty that Python can read are attributes,
+    4 in all: 'name', 'base', 'argc', 'argv'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1568,6 +2656,16 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_CallProperty, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    name = Field()
+    base = Field()
+    argc = Field()
+    argv = Field()
 
     #  Virtual Variables
 
@@ -1575,9 +2673,113 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_CallProperty::name'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_CallProperty::name
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr18instr_CallProperty4name',
+      )
+
+    @base.GET
+    def _getBase(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_CallProperty::base'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_CallProperty::base
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr18instr_CallProperty4base',
+      )
+
+    @argc.GET
+    def _getArgc(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_CallProperty::argc'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_CallProperty::argc
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr18instr_CallProperty4argc',
+      )
+
+    @argv.GET
+    def _getArgv(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_CallProperty::argv'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_CallProperty::argv
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr18instr_CallProperty4argv',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_CallProperty::name'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('name', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_CallProperty::name
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr18instr_CallProperty4name', value,
+      )
+
+    @base.SET
+    def _setBase(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_CallProperty::base'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('base', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_CallProperty::base
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr18instr_CallProperty4base', value,
+      )
+
+    @argc.SET
+    def _setArgc(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_CallProperty::argc'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('argc', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_CallProperty::argc
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr18instr_CallProperty4argc', value,
+      )
+
+    @argv.SET
+    def _setArgv(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_CallProperty::argv'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('argv', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_CallProperty::argv
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr18instr_CallProperty4argv', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1587,9 +2789,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_CallProperty:
+      """
+      Gives a new QV4::Moth::Instr::instr_CallProperty made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_CallProperty of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_CallProperty(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_CallProperty:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_CallProperty whole."""
+      return Instr.instr_CallProperty(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CallProperty::instr_CallProperty()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_callproperty.html
+      """
+      #  QV4::Moth::Instr::instr_CallProperty::instr_CallProperty()
+      self._noteCreation(Instr.instr_CallProperty, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr18instr_CallPropertyC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_CallProperty) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CallProperty::instr_CallProperty(const
+      QV4::Moth::Instr::instr_CallProperty &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_callproperty.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_CallProperty
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_CallProperty, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_CallProperty::instr_CallProperty(const
+      #      QV4::Moth::Instr::instr_CallProperty &other)
+      self._noteCreation(Instr.instr_CallProperty, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr18instr_CallPropertyC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1625,9 +2879,11 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_CallPropertyLookup yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_CallPropertyLookup yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QV4::Moth::Instr::instr_CallPropertyLookup that Python can read are
+    attributes, 4 in all: 'lookupIndex', 'base', 'argc', 'argv'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1677,6 +2933,16 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_CallPropertyLookup,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    lookupIndex = Field()
+    base = Field()
+    argc = Field()
+    argv = Field()
 
     #  Virtual Variables
 
@@ -1684,9 +2950,120 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @lookupIndex.GET
+    def _getLookupIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_CallPropertyLookup::lookupIndex'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_CallPropertyLookup::lookupIndex
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr24instr_CallPropertyLookup11lookupInde'
+          'x',
+      )
+
+    @base.GET
+    def _getBase(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_CallPropertyLookup::base'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_CallPropertyLookup::base
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr24instr_CallPropertyLookup4base',
+      )
+
+    @argc.GET
+    def _getArgc(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_CallPropertyLookup::argc'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_CallPropertyLookup::argc
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr24instr_CallPropertyLookup4argc',
+      )
+
+    @argv.GET
+    def _getArgv(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_CallPropertyLookup::argv'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_CallPropertyLookup::argv
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr24instr_CallPropertyLookup4argv',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @lookupIndex.SET
+    def _setLookupIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_CallPropertyLookup::lookupIndex'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('lookupIndex', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_CallPropertyLookup::lookupIndex
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr24instr_CallPropertyLookup11lookupInde'
+          'x',
+          value,
+      )
+
+    @base.SET
+    def _setBase(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_CallPropertyLookup::base'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('base', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_CallPropertyLookup::base
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr24instr_CallPropertyLookup4base', value,
+      )
+
+    @argc.SET
+    def _setArgc(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_CallPropertyLookup::argc'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('argc', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_CallPropertyLookup::argc
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr24instr_CallPropertyLookup4argc', value,
+      )
+
+    @argv.SET
+    def _setArgv(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_CallPropertyLookup::argv'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('argv', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_CallPropertyLookup::argv
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr24instr_CallPropertyLookup4argv', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1696,9 +3073,65 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_CallPropertyLookup:
+      """
+      Gives a new QV4::Moth::Instr::instr_CallPropertyLookup made by Qt's
+      copy constructor: a C++ QV4::Moth::Instr::instr_CallPropertyLookup of
+      its own, which Python owns, holding what this one holds.
+      """
+      return Instr.instr_CallPropertyLookup(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_CallPropertyLookup:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_CallPropertyLookup whole."""
+      return Instr.instr_CallPropertyLookup(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CallPropertyLookup::instr_CallPropertyLookup(
+      )', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_callpropertylookup.html
+      """
+      #  QV4::Moth::Instr::instr_CallPropertyLookup::
+      #      instr_CallPropertyLookup()
+      self._noteCreation(
+          Instr.instr_CallPropertyLookup, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr24instr_CallPropertyLookupC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_CallPropertyLookup) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CallPropertyLookup::instr_CallPropertyLookup(
+      const QV4::Moth::Instr::instr_CallPropertyLookup &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_callpropertylookup.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_CallPropertyLookup
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_CallPropertyLookup, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_CallPropertyLookup::
+      #      instr_CallPropertyLookup(const
+      #      QV4::Moth::Instr::instr_CallPropertyLookup &other)
+      self._noteCreation(
+          Instr.instr_CallPropertyLookup, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr24instr_CallPropertyLookupC1ERKS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1737,8 +3170,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QV4::Moth::Instr::instr_CallQmlContextPropertyLookup
-    yet. None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    yet. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QV4::Moth::Instr::instr_CallQmlContextPropertyLookup that
+    Python can read are attributes, 3 in all: 'index', 'argc', 'argv'; see
+    the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1789,6 +3224,16 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QV4::Moth::Instr::instr_CallQmlContextPropertyLookup, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    index = Field()
+    argc = Field()
+    argv = Field()
 
     #  Virtual Variables
 
@@ -1796,9 +3241,99 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_CallQmlContextPropertyLookup::index'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_CallQmlContextPropertyLookup::index
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr34instr_CallQmlContextPropertyLookup5i'
+          'ndex',
+      )
+
+    @argc.GET
+    def _getArgc(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_CallQmlContextPropertyLookup::argc'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_CallQmlContextPropertyLookup::argc
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr34instr_CallQmlContextPropertyLookup4a'
+          'rgc',
+      )
+
+    @argv.GET
+    def _getArgv(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_CallQmlContextPropertyLookup::argv'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_CallQmlContextPropertyLookup::argv
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr34instr_CallQmlContextPropertyLookup4a'
+          'rgv',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_CallQmlContextPropertyLookup::index'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_CallQmlContextPropertyLookup::index
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr34instr_CallQmlContextPropertyLookup5i'
+          'ndex',
+          value,
+      )
+
+    @argc.SET
+    def _setArgc(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_CallQmlContextPropertyLookup::argc'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('argc', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_CallQmlContextPropertyLookup::argc
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr34instr_CallQmlContextPropertyLookup4a'
+          'rgc',
+          value,
+      )
+
+    @argv.SET
+    def _setArgv(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_CallQmlContextPropertyLookup::argv'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('argv', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_CallQmlContextPropertyLookup::argv
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr34instr_CallQmlContextPropertyLookup4a'
+          'rgv',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1808,9 +3343,74 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_CallQmlContextPropertyLookup:
+      """
+      Gives a new QV4::Moth::Instr::instr_CallQmlContextPropertyLookup made
+      by Qt's copy constructor: a C++
+      QV4::Moth::Instr::instr_CallQmlContextPropertyLookup of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_CallQmlContextPropertyLookup(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_CallQmlContextPropertyLookup:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_CallQmlContextPropertyLookup whole."""
+      return Instr.instr_CallQmlContextPropertyLookup(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CallQmlContextPropertyLookup::
+      instr_CallQmlContextPropertyLookup()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_callqmlcontextpropertylookup.html
+      """
+      #  QV4::Moth::Instr::instr_CallQmlContextPropertyLookup::
+      #      instr_CallQmlContextPropertyLookup()
+      self._noteCreation(
+          Instr.instr_CallQmlContextPropertyLookup, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr34instr_CallQmlContextPropertyLookup'
+              'C1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: Instr.instr_CallQmlContextPropertyLookup,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CallQmlContextPropertyLookup::
+      instr_CallQmlContextPropertyLookup(const
+      QV4::Moth::Instr::instr_CallQmlContextPropertyLookup &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_callqmlcontextpropertylookup.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_CallQmlContextPropertyLookup
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_CallQmlContextPropertyLookup, which stays
+        Python's own.
+      """
+      #  QV4::Moth::Instr::instr_CallQmlContextPropertyLookup::
+      #      instr_CallQmlContextPropertyLookup(const
+      #      QV4::Moth::Instr::instr_CallQmlContextPropertyLookup &other)
+      self._noteCreation(
+          Instr.instr_CallQmlContextPropertyLookup, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr34instr_CallQmlContextPropertyLookup'
+              'C1ERKS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1845,9 +3445,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_CallValue yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_CallValue yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_CallValue that Python can read are attributes, 3
+    in all: 'name', 'argc', 'argv'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1893,6 +3494,15 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_CallValue, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    name = Field()
+    argc = Field()
+    argv = Field()
 
     #  Virtual Variables
 
@@ -1900,9 +3510,78 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_CallValue::name'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_CallValue::name
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr15instr_CallValue4name',
+      )
+
+    @argc.GET
+    def _getArgc(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_CallValue::argc'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_CallValue::argc
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr15instr_CallValue4argc',
+      )
+
+    @argv.GET
+    def _getArgv(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_CallValue::argv'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_CallValue::argv
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr15instr_CallValue4argv',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_CallValue::name'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('name', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_CallValue::name
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr15instr_CallValue4name', value,
+      )
+
+    @argc.SET
+    def _setArgc(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_CallValue::argc'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('argc', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_CallValue::argc
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr15instr_CallValue4argc', value,
+      )
+
+    @argv.SET
+    def _setArgv(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_CallValue::argv'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('argv', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_CallValue::argv
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr15instr_CallValue4argv', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1912,9 +3591,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_CallValue:
+      """
+      Gives a new QV4::Moth::Instr::instr_CallValue made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_CallValue of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_CallValue(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_CallValue:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_CallValue whole."""
+      return Instr.instr_CallValue(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CallValue::instr_CallValue()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_callvalue.html
+      """
+      #  QV4::Moth::Instr::instr_CallValue::instr_CallValue()
+      self._noteCreation(Instr.instr_CallValue, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr15instr_CallValueC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_CallValue) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CallValue::instr_CallValue(const
+      QV4::Moth::Instr::instr_CallValue &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_callvalue.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_CallValue
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_CallValue, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_CallValue::instr_CallValue(const
+      #      QV4::Moth::Instr::instr_CallValue &other)
+      self._noteCreation(Instr.instr_CallValue, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr15instr_CallValueC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1950,9 +3681,11 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_CallWithReceiver yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_CallWithReceiver yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_CallWithReceiver that Python can read are
+    attributes, 4 in all: 'name', 'thisObject', 'argc', 'argv'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -2002,6 +3735,16 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_CallWithReceiver,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    name = Field()
+    thisObject = Field()
+    argc = Field()
+    argv = Field()
 
     #  Virtual Variables
 
@@ -2009,9 +3752,118 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_CallWithReceiver::name'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_CallWithReceiver::name
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr22instr_CallWithReceiver4name',
+      )
+
+    @thisObject.GET
+    def _getThisObject(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_CallWithReceiver::thisObject'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_CallWithReceiver::thisObject
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr22instr_CallWithReceiver10thisObject',
+      )
+
+    @argc.GET
+    def _getArgc(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_CallWithReceiver::argc'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_CallWithReceiver::argc
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr22instr_CallWithReceiver4argc',
+      )
+
+    @argv.GET
+    def _getArgv(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_CallWithReceiver::argv'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_CallWithReceiver::argv
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr22instr_CallWithReceiver4argv',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_CallWithReceiver::name'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('name', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_CallWithReceiver::name
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr22instr_CallWithReceiver4name', value,
+      )
+
+    @thisObject.SET
+    def _setThisObject(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_CallWithReceiver::thisObject'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('thisObject', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_CallWithReceiver::thisObject
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr22instr_CallWithReceiver10thisObject',
+          value,
+      )
+
+    @argc.SET
+    def _setArgc(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_CallWithReceiver::argc'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('argc', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_CallWithReceiver::argc
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr22instr_CallWithReceiver4argc', value,
+      )
+
+    @argv.SET
+    def _setArgv(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_CallWithReceiver::argv'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('argv', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_CallWithReceiver::argv
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr22instr_CallWithReceiver4argv', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2021,9 +3873,62 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_CallWithReceiver:
+      """
+      Gives a new QV4::Moth::Instr::instr_CallWithReceiver made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_CallWithReceiver of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_CallWithReceiver(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_CallWithReceiver:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_CallWithReceiver whole."""
+      return Instr.instr_CallWithReceiver(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CallWithReceiver::instr_CallWithReceiver()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_callwithreceiver.html
+      """
+      #  QV4::Moth::Instr::instr_CallWithReceiver::instr_CallWithReceiver()
+      self._noteCreation(Instr.instr_CallWithReceiver, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr22instr_CallWithReceiverC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_CallWithReceiver) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CallWithReceiver::instr_CallWithReceiver(const
+      QV4::Moth::Instr::instr_CallWithReceiver &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_callwithreceiver.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_CallWithReceiver
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_CallWithReceiver, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_CallWithReceiver::
+      #      instr_CallWithReceiver(const
+      #      QV4::Moth::Instr::instr_CallWithReceiver &other)
+      self._noteCreation(Instr.instr_CallWithReceiver, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr22instr_CallWithReceiverC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2059,9 +3964,11 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_CallWithSpread yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_CallWithSpread yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_CallWithSpread that Python can read are
+    attributes, 4 in all: 'func', 'thisObject', 'argc', 'argv'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -2109,6 +4016,16 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_CallWithSpread, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    func = Field()
+    thisObject = Field()
+    argc = Field()
+    argv = Field()
 
     #  Virtual Variables
 
@@ -2116,9 +4033,118 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @func.GET
+    def _getFunc(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_CallWithSpread::func'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_CallWithSpread::func
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr20instr_CallWithSpread4func',
+      )
+
+    @thisObject.GET
+    def _getThisObject(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_CallWithSpread::thisObject'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_CallWithSpread::thisObject
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr20instr_CallWithSpread10thisObject',
+      )
+
+    @argc.GET
+    def _getArgc(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_CallWithSpread::argc'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_CallWithSpread::argc
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr20instr_CallWithSpread4argc',
+      )
+
+    @argv.GET
+    def _getArgv(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_CallWithSpread::argv'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_CallWithSpread::argv
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr20instr_CallWithSpread4argv',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @func.SET
+    def _setFunc(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_CallWithSpread::func'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('func', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_CallWithSpread::func
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr20instr_CallWithSpread4func', value,
+      )
+
+    @thisObject.SET
+    def _setThisObject(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_CallWithSpread::thisObject'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('thisObject', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_CallWithSpread::thisObject
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr20instr_CallWithSpread10thisObject',
+          value,
+      )
+
+    @argc.SET
+    def _setArgc(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_CallWithSpread::argc'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('argc', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_CallWithSpread::argc
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr20instr_CallWithSpread4argc', value,
+      )
+
+    @argv.SET
+    def _setArgv(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_CallWithSpread::argv'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('argv', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_CallWithSpread::argv
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr20instr_CallWithSpread4argv', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2128,9 +4154,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_CallWithSpread:
+      """
+      Gives a new QV4::Moth::Instr::instr_CallWithSpread made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_CallWithSpread of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_CallWithSpread(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_CallWithSpread:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_CallWithSpread whole."""
+      return Instr.instr_CallWithSpread(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CallWithSpread::instr_CallWithSpread()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_callwithspread.html
+      """
+      #  QV4::Moth::Instr::instr_CallWithSpread::instr_CallWithSpread()
+      self._noteCreation(Instr.instr_CallWithSpread, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr20instr_CallWithSpreadC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_CallWithSpread) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CallWithSpread::instr_CallWithSpread(const
+      QV4::Moth::Instr::instr_CallWithSpread &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_callwithspread.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_CallWithSpread
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_CallWithSpread, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_CallWithSpread::instr_CallWithSpread(const
+      #      QV4::Moth::Instr::instr_CallWithSpread &other)
+      self._noteCreation(Instr.instr_CallWithSpread, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr20instr_CallWithSpreadC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2166,9 +4244,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_CheckException yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_CheckException yet. It can be
+    made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -2235,9 +4312,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_CheckException:
+      """
+      Gives a new QV4::Moth::Instr::instr_CheckException made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_CheckException of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_CheckException(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_CheckException:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_CheckException whole."""
+      return Instr.instr_CheckException(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CheckException::instr_CheckException()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_checkexception.html
+      """
+      #  QV4::Moth::Instr::instr_CheckException::instr_CheckException()
+      self._noteCreation(Instr.instr_CheckException, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr20instr_CheckExceptionC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_CheckException) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CheckException::instr_CheckException(const
+      QV4::Moth::Instr::instr_CheckException &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_checkexception.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_CheckException
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_CheckException, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_CheckException::instr_CheckException(const
+      #      QV4::Moth::Instr::instr_CheckException &other)
+      self._noteCreation(Instr.instr_CheckException, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr20instr_CheckExceptionC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2273,9 +4402,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_CloneBlockContext yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_CloneBlockContext yet. It can
+    be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -2344,9 +4472,62 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_CloneBlockContext:
+      """
+      Gives a new QV4::Moth::Instr::instr_CloneBlockContext made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_CloneBlockContext of its
+      own, which Python owns, holding what this one holds.
+      """
+      return Instr.instr_CloneBlockContext(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_CloneBlockContext:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_CloneBlockContext whole."""
+      return Instr.instr_CloneBlockContext(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CloneBlockContext::instr_CloneBlockContext()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_cloneblockcontext.html
+      """
+      #  QV4::Moth::Instr::instr_CloneBlockContext::instr_CloneBlockContext()
+      self._noteCreation(Instr.instr_CloneBlockContext, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr23instr_CloneBlockContextC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_CloneBlockContext) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CloneBlockContext::instr_CloneBlockContext(
+      const QV4::Moth::Instr::instr_CloneBlockContext &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_cloneblockcontext.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_CloneBlockContext
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_CloneBlockContext, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_CloneBlockContext::
+      #      instr_CloneBlockContext(const
+      #      QV4::Moth::Instr::instr_CloneBlockContext &other)
+      self._noteCreation(Instr.instr_CloneBlockContext, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr23instr_CloneBlockContextC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2381,9 +4562,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_CmpEq yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_CmpEq yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_CmpEq that Python can read are attributes, 1 in
+    all: 'lhs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -2428,6 +4610,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_CmpEq, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    lhs = Field()
 
     #  Virtual Variables
 
@@ -2435,9 +4624,32 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @lhs.GET
+    def _getLhs(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_CmpEq::lhs'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_CmpEq::lhs
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr11instr_CmpEq3lhs',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @lhs.SET
+    def _setLhs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_CmpEq::lhs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('lhs', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_CmpEq::lhs
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr11instr_CmpEq3lhs', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2447,9 +4659,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_CmpEq:
+      """
+      Gives a new QV4::Moth::Instr::instr_CmpEq made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_CmpEq of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_CmpEq(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_CmpEq:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_CmpEq whole."""
+      return Instr.instr_CmpEq(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CmpEq::instr_CmpEq()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_cmpeq.html#instr_CmpEq
+      """
+      #  QV4::Moth::Instr::instr_CmpEq::instr_CmpEq()
+      self._noteCreation(Instr.instr_CmpEq, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr11instr_CmpEqC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_CmpEq) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CmpEq::instr_CmpEq(const
+      QV4::Moth::Instr::instr_CmpEq &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_cmpeq.html#instr_CmpEq
+
+      Parameters
+      ----------
+
+      other : Instr.instr_CmpEq
+        Passed on as a value: Qt reads the C++ QV4::Moth::Instr::instr_CmpEq,
+        which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_CmpEq::instr_CmpEq(const
+      #      QV4::Moth::Instr::instr_CmpEq &other)
+      self._noteCreation(Instr.instr_CmpEq, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr11instr_CmpEqC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2484,9 +4748,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_CmpEqInt yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_CmpEqInt yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_CmpEqInt that Python can read are attributes, 1
+    in all: 'lhs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -2532,6 +4797,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_CmpEqInt, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    lhs = Field()
 
     #  Virtual Variables
 
@@ -2539,9 +4811,32 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @lhs.GET
+    def _getLhs(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_CmpEqInt::lhs'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_CmpEqInt::lhs
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr14instr_CmpEqInt3lhs',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @lhs.SET
+    def _setLhs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_CmpEqInt::lhs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('lhs', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_CmpEqInt::lhs
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr14instr_CmpEqInt3lhs', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2551,9 +4846,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_CmpEqInt:
+      """
+      Gives a new QV4::Moth::Instr::instr_CmpEqInt made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_CmpEqInt of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_CmpEqInt(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_CmpEqInt:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_CmpEqInt whole."""
+      return Instr.instr_CmpEqInt(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CmpEqInt::instr_CmpEqInt()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_cmpeqint.html
+      """
+      #  QV4::Moth::Instr::instr_CmpEqInt::instr_CmpEqInt()
+      self._noteCreation(Instr.instr_CmpEqInt, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr14instr_CmpEqIntC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_CmpEqInt) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CmpEqInt::instr_CmpEqInt(const
+      QV4::Moth::Instr::instr_CmpEqInt &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_cmpeqint.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_CmpEqInt
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_CmpEqInt, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_CmpEqInt::instr_CmpEqInt(const
+      #      QV4::Moth::Instr::instr_CmpEqInt &other)
+      self._noteCreation(Instr.instr_CmpEqInt, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr14instr_CmpEqIntC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2588,9 +4935,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_CmpEqNull yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_CmpEqNull yet. It can be made
+    from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -2655,9 +5001,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_CmpEqNull:
+      """
+      Gives a new QV4::Moth::Instr::instr_CmpEqNull made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_CmpEqNull of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_CmpEqNull(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_CmpEqNull:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_CmpEqNull whole."""
+      return Instr.instr_CmpEqNull(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CmpEqNull::instr_CmpEqNull()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_cmpeqnull.html
+      """
+      #  QV4::Moth::Instr::instr_CmpEqNull::instr_CmpEqNull()
+      self._noteCreation(Instr.instr_CmpEqNull, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr15instr_CmpEqNullC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_CmpEqNull) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CmpEqNull::instr_CmpEqNull(const
+      QV4::Moth::Instr::instr_CmpEqNull &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_cmpeqnull.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_CmpEqNull
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_CmpEqNull, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_CmpEqNull::instr_CmpEqNull(const
+      #      QV4::Moth::Instr::instr_CmpEqNull &other)
+      self._noteCreation(Instr.instr_CmpEqNull, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr15instr_CmpEqNullC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2692,9 +5090,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_CmpGe yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_CmpGe yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_CmpGe that Python can read are attributes, 1 in
+    all: 'lhs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -2739,6 +5138,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_CmpGe, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    lhs = Field()
 
     #  Virtual Variables
 
@@ -2746,9 +5152,32 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @lhs.GET
+    def _getLhs(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_CmpGe::lhs'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_CmpGe::lhs
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr11instr_CmpGe3lhs',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @lhs.SET
+    def _setLhs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_CmpGe::lhs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('lhs', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_CmpGe::lhs
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr11instr_CmpGe3lhs', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2758,9 +5187,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_CmpGe:
+      """
+      Gives a new QV4::Moth::Instr::instr_CmpGe made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_CmpGe of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_CmpGe(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_CmpGe:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_CmpGe whole."""
+      return Instr.instr_CmpGe(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CmpGe::instr_CmpGe()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_cmpge.html#instr_CmpGe
+      """
+      #  QV4::Moth::Instr::instr_CmpGe::instr_CmpGe()
+      self._noteCreation(Instr.instr_CmpGe, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr11instr_CmpGeC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_CmpGe) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CmpGe::instr_CmpGe(const
+      QV4::Moth::Instr::instr_CmpGe &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_cmpge.html#instr_CmpGe
+
+      Parameters
+      ----------
+
+      other : Instr.instr_CmpGe
+        Passed on as a value: Qt reads the C++ QV4::Moth::Instr::instr_CmpGe,
+        which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_CmpGe::instr_CmpGe(const
+      #      QV4::Moth::Instr::instr_CmpGe &other)
+      self._noteCreation(Instr.instr_CmpGe, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr11instr_CmpGeC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2795,9 +5276,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_CmpGt yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_CmpGt yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_CmpGt that Python can read are attributes, 1 in
+    all: 'lhs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -2842,6 +5324,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_CmpGt, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    lhs = Field()
 
     #  Virtual Variables
 
@@ -2849,9 +5338,32 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @lhs.GET
+    def _getLhs(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_CmpGt::lhs'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_CmpGt::lhs
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr11instr_CmpGt3lhs',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @lhs.SET
+    def _setLhs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_CmpGt::lhs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('lhs', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_CmpGt::lhs
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr11instr_CmpGt3lhs', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2861,9 +5373,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_CmpGt:
+      """
+      Gives a new QV4::Moth::Instr::instr_CmpGt made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_CmpGt of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_CmpGt(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_CmpGt:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_CmpGt whole."""
+      return Instr.instr_CmpGt(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CmpGt::instr_CmpGt()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_cmpgt.html#instr_CmpGt
+      """
+      #  QV4::Moth::Instr::instr_CmpGt::instr_CmpGt()
+      self._noteCreation(Instr.instr_CmpGt, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr11instr_CmpGtC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_CmpGt) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CmpGt::instr_CmpGt(const
+      QV4::Moth::Instr::instr_CmpGt &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_cmpgt.html#instr_CmpGt
+
+      Parameters
+      ----------
+
+      other : Instr.instr_CmpGt
+        Passed on as a value: Qt reads the C++ QV4::Moth::Instr::instr_CmpGt,
+        which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_CmpGt::instr_CmpGt(const
+      #      QV4::Moth::Instr::instr_CmpGt &other)
+      self._noteCreation(Instr.instr_CmpGt, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr11instr_CmpGtC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2898,9 +5462,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_CmpIn yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_CmpIn yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_CmpIn that Python can read are attributes, 1 in
+    all: 'lhs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -2945,6 +5510,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_CmpIn, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    lhs = Field()
 
     #  Virtual Variables
 
@@ -2952,9 +5524,32 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @lhs.GET
+    def _getLhs(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_CmpIn::lhs'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_CmpIn::lhs
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr11instr_CmpIn3lhs',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @lhs.SET
+    def _setLhs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_CmpIn::lhs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('lhs', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_CmpIn::lhs
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr11instr_CmpIn3lhs', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2964,9 +5559,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_CmpIn:
+      """
+      Gives a new QV4::Moth::Instr::instr_CmpIn made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_CmpIn of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_CmpIn(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_CmpIn:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_CmpIn whole."""
+      return Instr.instr_CmpIn(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CmpIn::instr_CmpIn()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_cmpin.html#instr_CmpIn
+      """
+      #  QV4::Moth::Instr::instr_CmpIn::instr_CmpIn()
+      self._noteCreation(Instr.instr_CmpIn, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr11instr_CmpInC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_CmpIn) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CmpIn::instr_CmpIn(const
+      QV4::Moth::Instr::instr_CmpIn &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_cmpin.html#instr_CmpIn
+
+      Parameters
+      ----------
+
+      other : Instr.instr_CmpIn
+        Passed on as a value: Qt reads the C++ QV4::Moth::Instr::instr_CmpIn,
+        which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_CmpIn::instr_CmpIn(const
+      #      QV4::Moth::Instr::instr_CmpIn &other)
+      self._noteCreation(Instr.instr_CmpIn, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr11instr_CmpInC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3002,9 +5649,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_CmpInstanceOf yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_CmpInstanceOf yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_CmpInstanceOf that Python can read are
+    attributes, 1 in all: 'lhs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -3052,6 +5700,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_CmpInstanceOf, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    lhs = Field()
 
     #  Virtual Variables
 
@@ -3059,9 +5714,35 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @lhs.GET
+    def _getLhs(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_CmpInstanceOf::lhs'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_CmpInstanceOf::lhs
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr19instr_CmpInstanceOf3lhs',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @lhs.SET
+    def _setLhs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_CmpInstanceOf::lhs'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('lhs', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_CmpInstanceOf::lhs
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr19instr_CmpInstanceOf3lhs', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3071,9 +5752,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_CmpInstanceOf:
+      """
+      Gives a new QV4::Moth::Instr::instr_CmpInstanceOf made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_CmpInstanceOf of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_CmpInstanceOf(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_CmpInstanceOf:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_CmpInstanceOf whole."""
+      return Instr.instr_CmpInstanceOf(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CmpInstanceOf::instr_CmpInstanceOf()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_cmpinstanceof.html
+      """
+      #  QV4::Moth::Instr::instr_CmpInstanceOf::instr_CmpInstanceOf()
+      self._noteCreation(Instr.instr_CmpInstanceOf, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr19instr_CmpInstanceOfC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_CmpInstanceOf) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CmpInstanceOf::instr_CmpInstanceOf(const
+      QV4::Moth::Instr::instr_CmpInstanceOf &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_cmpinstanceof.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_CmpInstanceOf
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_CmpInstanceOf, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_CmpInstanceOf::instr_CmpInstanceOf(const
+      #      QV4::Moth::Instr::instr_CmpInstanceOf &other)
+      self._noteCreation(Instr.instr_CmpInstanceOf, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr19instr_CmpInstanceOfC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3108,9 +5841,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_CmpLe yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_CmpLe yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_CmpLe that Python can read are attributes, 1 in
+    all: 'lhs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -3155,6 +5889,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_CmpLe, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    lhs = Field()
 
     #  Virtual Variables
 
@@ -3162,9 +5903,32 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @lhs.GET
+    def _getLhs(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_CmpLe::lhs'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_CmpLe::lhs
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr11instr_CmpLe3lhs',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @lhs.SET
+    def _setLhs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_CmpLe::lhs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('lhs', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_CmpLe::lhs
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr11instr_CmpLe3lhs', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3174,9 +5938,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_CmpLe:
+      """
+      Gives a new QV4::Moth::Instr::instr_CmpLe made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_CmpLe of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_CmpLe(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_CmpLe:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_CmpLe whole."""
+      return Instr.instr_CmpLe(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CmpLe::instr_CmpLe()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_cmple.html#instr_CmpLe
+      """
+      #  QV4::Moth::Instr::instr_CmpLe::instr_CmpLe()
+      self._noteCreation(Instr.instr_CmpLe, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr11instr_CmpLeC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_CmpLe) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CmpLe::instr_CmpLe(const
+      QV4::Moth::Instr::instr_CmpLe &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_cmple.html#instr_CmpLe
+
+      Parameters
+      ----------
+
+      other : Instr.instr_CmpLe
+        Passed on as a value: Qt reads the C++ QV4::Moth::Instr::instr_CmpLe,
+        which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_CmpLe::instr_CmpLe(const
+      #      QV4::Moth::Instr::instr_CmpLe &other)
+      self._noteCreation(Instr.instr_CmpLe, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr11instr_CmpLeC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3211,9 +6027,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_CmpLt yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_CmpLt yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_CmpLt that Python can read are attributes, 1 in
+    all: 'lhs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -3258,6 +6075,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_CmpLt, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    lhs = Field()
 
     #  Virtual Variables
 
@@ -3265,9 +6089,32 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @lhs.GET
+    def _getLhs(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_CmpLt::lhs'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_CmpLt::lhs
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr11instr_CmpLt3lhs',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @lhs.SET
+    def _setLhs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_CmpLt::lhs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('lhs', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_CmpLt::lhs
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr11instr_CmpLt3lhs', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3277,9 +6124,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_CmpLt:
+      """
+      Gives a new QV4::Moth::Instr::instr_CmpLt made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_CmpLt of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_CmpLt(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_CmpLt:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_CmpLt whole."""
+      return Instr.instr_CmpLt(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CmpLt::instr_CmpLt()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_cmplt.html#instr_CmpLt
+      """
+      #  QV4::Moth::Instr::instr_CmpLt::instr_CmpLt()
+      self._noteCreation(Instr.instr_CmpLt, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr11instr_CmpLtC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_CmpLt) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CmpLt::instr_CmpLt(const
+      QV4::Moth::Instr::instr_CmpLt &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_cmplt.html#instr_CmpLt
+
+      Parameters
+      ----------
+
+      other : Instr.instr_CmpLt
+        Passed on as a value: Qt reads the C++ QV4::Moth::Instr::instr_CmpLt,
+        which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_CmpLt::instr_CmpLt(const
+      #      QV4::Moth::Instr::instr_CmpLt &other)
+      self._noteCreation(Instr.instr_CmpLt, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr11instr_CmpLtC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3314,9 +6213,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_CmpNe yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_CmpNe yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_CmpNe that Python can read are attributes, 1 in
+    all: 'lhs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -3361,6 +6261,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_CmpNe, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    lhs = Field()
 
     #  Virtual Variables
 
@@ -3368,9 +6275,32 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @lhs.GET
+    def _getLhs(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_CmpNe::lhs'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_CmpNe::lhs
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr11instr_CmpNe3lhs',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @lhs.SET
+    def _setLhs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_CmpNe::lhs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('lhs', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_CmpNe::lhs
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr11instr_CmpNe3lhs', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3380,9 +6310,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_CmpNe:
+      """
+      Gives a new QV4::Moth::Instr::instr_CmpNe made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_CmpNe of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_CmpNe(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_CmpNe:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_CmpNe whole."""
+      return Instr.instr_CmpNe(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CmpNe::instr_CmpNe()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_cmpne.html#instr_CmpNe
+      """
+      #  QV4::Moth::Instr::instr_CmpNe::instr_CmpNe()
+      self._noteCreation(Instr.instr_CmpNe, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr11instr_CmpNeC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_CmpNe) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CmpNe::instr_CmpNe(const
+      QV4::Moth::Instr::instr_CmpNe &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_cmpne.html#instr_CmpNe
+
+      Parameters
+      ----------
+
+      other : Instr.instr_CmpNe
+        Passed on as a value: Qt reads the C++ QV4::Moth::Instr::instr_CmpNe,
+        which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_CmpNe::instr_CmpNe(const
+      #      QV4::Moth::Instr::instr_CmpNe &other)
+      self._noteCreation(Instr.instr_CmpNe, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr11instr_CmpNeC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3417,9 +6399,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_CmpNeInt yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_CmpNeInt yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_CmpNeInt that Python can read are attributes, 1
+    in all: 'lhs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -3465,6 +6448,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_CmpNeInt, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    lhs = Field()
 
     #  Virtual Variables
 
@@ -3472,9 +6462,32 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @lhs.GET
+    def _getLhs(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_CmpNeInt::lhs'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_CmpNeInt::lhs
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr14instr_CmpNeInt3lhs',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @lhs.SET
+    def _setLhs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_CmpNeInt::lhs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('lhs', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_CmpNeInt::lhs
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr14instr_CmpNeInt3lhs', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3484,9 +6497,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_CmpNeInt:
+      """
+      Gives a new QV4::Moth::Instr::instr_CmpNeInt made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_CmpNeInt of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_CmpNeInt(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_CmpNeInt:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_CmpNeInt whole."""
+      return Instr.instr_CmpNeInt(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CmpNeInt::instr_CmpNeInt()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_cmpneint.html
+      """
+      #  QV4::Moth::Instr::instr_CmpNeInt::instr_CmpNeInt()
+      self._noteCreation(Instr.instr_CmpNeInt, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr14instr_CmpNeIntC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_CmpNeInt) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CmpNeInt::instr_CmpNeInt(const
+      QV4::Moth::Instr::instr_CmpNeInt &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_cmpneint.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_CmpNeInt
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_CmpNeInt, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_CmpNeInt::instr_CmpNeInt(const
+      #      QV4::Moth::Instr::instr_CmpNeInt &other)
+      self._noteCreation(Instr.instr_CmpNeInt, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr14instr_CmpNeIntC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3521,9 +6586,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_CmpNeNull yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_CmpNeNull yet. It can be made
+    from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -3588,9 +6652,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_CmpNeNull:
+      """
+      Gives a new QV4::Moth::Instr::instr_CmpNeNull made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_CmpNeNull of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_CmpNeNull(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_CmpNeNull:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_CmpNeNull whole."""
+      return Instr.instr_CmpNeNull(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CmpNeNull::instr_CmpNeNull()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_cmpnenull.html
+      """
+      #  QV4::Moth::Instr::instr_CmpNeNull::instr_CmpNeNull()
+      self._noteCreation(Instr.instr_CmpNeNull, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr15instr_CmpNeNullC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_CmpNeNull) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CmpNeNull::instr_CmpNeNull(const
+      QV4::Moth::Instr::instr_CmpNeNull &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_cmpnenull.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_CmpNeNull
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_CmpNeNull, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_CmpNeNull::instr_CmpNeNull(const
+      #      QV4::Moth::Instr::instr_CmpNeNull &other)
+      self._noteCreation(Instr.instr_CmpNeNull, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr15instr_CmpNeNullC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3626,9 +6742,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_CmpStrictEqual yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_CmpStrictEqual yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_CmpStrictEqual that Python can read are
+    attributes, 1 in all: 'lhs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -3676,6 +6793,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_CmpStrictEqual, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    lhs = Field()
 
     #  Virtual Variables
 
@@ -3683,9 +6807,36 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @lhs.GET
+    def _getLhs(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_CmpStrictEqual::lhs'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_CmpStrictEqual::lhs
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr20instr_CmpStrictEqual3lhs',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @lhs.SET
+    def _setLhs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_CmpStrictEqual::lhs'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('lhs', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_CmpStrictEqual::lhs
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr20instr_CmpStrictEqual3lhs', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3695,9 +6846,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_CmpStrictEqual:
+      """
+      Gives a new QV4::Moth::Instr::instr_CmpStrictEqual made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_CmpStrictEqual of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_CmpStrictEqual(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_CmpStrictEqual:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_CmpStrictEqual whole."""
+      return Instr.instr_CmpStrictEqual(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CmpStrictEqual::instr_CmpStrictEqual()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_cmpstrictequal.html
+      """
+      #  QV4::Moth::Instr::instr_CmpStrictEqual::instr_CmpStrictEqual()
+      self._noteCreation(Instr.instr_CmpStrictEqual, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr20instr_CmpStrictEqualC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_CmpStrictEqual) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CmpStrictEqual::instr_CmpStrictEqual(const
+      QV4::Moth::Instr::instr_CmpStrictEqual &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_cmpstrictequal.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_CmpStrictEqual
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_CmpStrictEqual, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_CmpStrictEqual::instr_CmpStrictEqual(const
+      #      QV4::Moth::Instr::instr_CmpStrictEqual &other)
+      self._noteCreation(Instr.instr_CmpStrictEqual, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr20instr_CmpStrictEqualC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3733,9 +6936,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_CmpStrictNotEqual yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_CmpStrictNotEqual yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_CmpStrictNotEqual that Python can read are
+    attributes, 1 in all: 'lhs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -3785,6 +6989,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_CmpStrictNotEqual,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    lhs = Field()
 
     #  Virtual Variables
 
@@ -3792,9 +7003,36 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @lhs.GET
+    def _getLhs(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_CmpStrictNotEqual::lhs'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_CmpStrictNotEqual::lhs
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr23instr_CmpStrictNotEqual3lhs',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @lhs.SET
+    def _setLhs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_CmpStrictNotEqual::lhs'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('lhs', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_CmpStrictNotEqual::lhs
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr23instr_CmpStrictNotEqual3lhs', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3804,9 +7042,62 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_CmpStrictNotEqual:
+      """
+      Gives a new QV4::Moth::Instr::instr_CmpStrictNotEqual made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_CmpStrictNotEqual of its
+      own, which Python owns, holding what this one holds.
+      """
+      return Instr.instr_CmpStrictNotEqual(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_CmpStrictNotEqual:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_CmpStrictNotEqual whole."""
+      return Instr.instr_CmpStrictNotEqual(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CmpStrictNotEqual::instr_CmpStrictNotEqual()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_cmpstrictnotequal.html
+      """
+      #  QV4::Moth::Instr::instr_CmpStrictNotEqual::instr_CmpStrictNotEqual()
+      self._noteCreation(Instr.instr_CmpStrictNotEqual, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr23instr_CmpStrictNotEqualC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_CmpStrictNotEqual) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CmpStrictNotEqual::instr_CmpStrictNotEqual(
+      const QV4::Moth::Instr::instr_CmpStrictNotEqual &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_cmpstrictnotequal.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_CmpStrictNotEqual
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_CmpStrictNotEqual, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_CmpStrictNotEqual::
+      #      instr_CmpStrictNotEqual(const
+      #      QV4::Moth::Instr::instr_CmpStrictNotEqual &other)
+      self._noteCreation(Instr.instr_CmpStrictNotEqual, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr23instr_CmpStrictNotEqualC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3841,9 +7132,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_Construct yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_Construct yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_Construct that Python can read are attributes, 3
+    in all: 'func', 'argc', 'argv'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -3889,6 +7181,15 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_Construct, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    func = Field()
+    argc = Field()
+    argv = Field()
 
     #  Virtual Variables
 
@@ -3896,9 +7197,78 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @func.GET
+    def _getFunc(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_Construct::func'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_Construct::func
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr15instr_Construct4func',
+      )
+
+    @argc.GET
+    def _getArgc(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_Construct::argc'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_Construct::argc
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr15instr_Construct4argc',
+      )
+
+    @argv.GET
+    def _getArgv(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_Construct::argv'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_Construct::argv
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr15instr_Construct4argv',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @func.SET
+    def _setFunc(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_Construct::func'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('func', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_Construct::func
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr15instr_Construct4func', value,
+      )
+
+    @argc.SET
+    def _setArgc(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_Construct::argc'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('argc', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_Construct::argc
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr15instr_Construct4argc', value,
+      )
+
+    @argv.SET
+    def _setArgv(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_Construct::argv'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('argv', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_Construct::argv
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr15instr_Construct4argv', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3908,9 +7278,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_Construct:
+      """
+      Gives a new QV4::Moth::Instr::instr_Construct made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_Construct of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_Construct(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_Construct:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_Construct whole."""
+      return Instr.instr_Construct(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Construct::instr_Construct()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_construct.html
+      """
+      #  QV4::Moth::Instr::instr_Construct::instr_Construct()
+      self._noteCreation(Instr.instr_Construct, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr15instr_ConstructC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_Construct) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Construct::instr_Construct(const
+      QV4::Moth::Instr::instr_Construct &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_construct.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_Construct
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_Construct, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_Construct::instr_Construct(const
+      #      QV4::Moth::Instr::instr_Construct &other)
+      self._noteCreation(Instr.instr_Construct, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr15instr_ConstructC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3946,9 +7368,11 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_ConstructWithSpread yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_ConstructWithSpread yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QV4::Moth::Instr::instr_ConstructWithSpread that Python can read are
+    attributes, 3 in all: 'func', 'argc', 'argv'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -3997,6 +7421,15 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_ConstructWithSpread,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    func = Field()
+    argc = Field()
+    argv = Field()
 
     #  Virtual Variables
 
@@ -4004,9 +7437,93 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @func.GET
+    def _getFunc(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_ConstructWithSpread::func'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_ConstructWithSpread::func
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr25instr_ConstructWithSpread4func',
+      )
+
+    @argc.GET
+    def _getArgc(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_ConstructWithSpread::argc'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_ConstructWithSpread::argc
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr25instr_ConstructWithSpread4argc',
+      )
+
+    @argv.GET
+    def _getArgv(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_ConstructWithSpread::argv'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_ConstructWithSpread::argv
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr25instr_ConstructWithSpread4argv',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @func.SET
+    def _setFunc(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_ConstructWithSpread::func'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('func', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_ConstructWithSpread::func
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr25instr_ConstructWithSpread4func',
+          value,
+      )
+
+    @argc.SET
+    def _setArgc(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_ConstructWithSpread::argc'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('argc', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_ConstructWithSpread::argc
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr25instr_ConstructWithSpread4argc',
+          value,
+      )
+
+    @argv.SET
+    def _setArgv(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_ConstructWithSpread::argv'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('argv', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_ConstructWithSpread::argv
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr25instr_ConstructWithSpread4argv',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4016,9 +7533,67 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_ConstructWithSpread:
+      """
+      Gives a new QV4::Moth::Instr::instr_ConstructWithSpread made by Qt's
+      copy constructor: a C++ QV4::Moth::Instr::instr_ConstructWithSpread of
+      its own, which Python owns, holding what this one holds.
+      """
+      return Instr.instr_ConstructWithSpread(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_ConstructWithSpread:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_ConstructWithSpread whole."""
+      return Instr.instr_ConstructWithSpread(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_ConstructWithSpread::
+      instr_ConstructWithSpread()', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_constructwithspread.html
+      """
+      #  QV4::Moth::Instr::instr_ConstructWithSpread::
+      #      instr_ConstructWithSpread()
+      self._noteCreation(
+          Instr.instr_ConstructWithSpread, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr25instr_ConstructWithSpreadC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_ConstructWithSpread) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_ConstructWithSpread::
+      instr_ConstructWithSpread(const
+      QV4::Moth::Instr::instr_ConstructWithSpread &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_constructwithspread.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_ConstructWithSpread
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_ConstructWithSpread, which stays Python's
+        own.
+      """
+      #  QV4::Moth::Instr::instr_ConstructWithSpread::
+      #      instr_ConstructWithSpread(const
+      #      QV4::Moth::Instr::instr_ConstructWithSpread &other)
+      self._noteCreation(
+          Instr.instr_ConstructWithSpread, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr25instr_ConstructWithSpreadC1ERKS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4054,9 +7629,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_ConvertThisToObject yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_ConvertThisToObject yet. It
+    can be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -4124,9 +7698,67 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_ConvertThisToObject:
+      """
+      Gives a new QV4::Moth::Instr::instr_ConvertThisToObject made by Qt's
+      copy constructor: a C++ QV4::Moth::Instr::instr_ConvertThisToObject of
+      its own, which Python owns, holding what this one holds.
+      """
+      return Instr.instr_ConvertThisToObject(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_ConvertThisToObject:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_ConvertThisToObject whole."""
+      return Instr.instr_ConvertThisToObject(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_ConvertThisToObject::
+      instr_ConvertThisToObject()', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_convertthistoobject.html
+      """
+      #  QV4::Moth::Instr::instr_ConvertThisToObject::
+      #      instr_ConvertThisToObject()
+      self._noteCreation(
+          Instr.instr_ConvertThisToObject, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr25instr_ConvertThisToObjectC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_ConvertThisToObject) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_ConvertThisToObject::
+      instr_ConvertThisToObject(const
+      QV4::Moth::Instr::instr_ConvertThisToObject &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_convertthistoobject.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_ConvertThisToObject
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_ConvertThisToObject, which stays Python's
+        own.
+      """
+      #  QV4::Moth::Instr::instr_ConvertThisToObject::
+      #      instr_ConvertThisToObject(const
+      #      QV4::Moth::Instr::instr_ConvertThisToObject &other)
+      self._noteCreation(
+          Instr.instr_ConvertThisToObject, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr25instr_ConvertThisToObjectC1ERKS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4162,9 +7794,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_CreateCallContext yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_CreateCallContext yet. It can
+    be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -4233,9 +7864,62 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_CreateCallContext:
+      """
+      Gives a new QV4::Moth::Instr::instr_CreateCallContext made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_CreateCallContext of its
+      own, which Python owns, holding what this one holds.
+      """
+      return Instr.instr_CreateCallContext(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_CreateCallContext:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_CreateCallContext whole."""
+      return Instr.instr_CreateCallContext(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CreateCallContext::instr_CreateCallContext()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_createcallcontext.html
+      """
+      #  QV4::Moth::Instr::instr_CreateCallContext::instr_CreateCallContext()
+      self._noteCreation(Instr.instr_CreateCallContext, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr23instr_CreateCallContextC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_CreateCallContext) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CreateCallContext::instr_CreateCallContext(
+      const QV4::Moth::Instr::instr_CreateCallContext &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_createcallcontext.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_CreateCallContext
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_CreateCallContext, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_CreateCallContext::
+      #      instr_CreateCallContext(const
+      #      QV4::Moth::Instr::instr_CreateCallContext &other)
+      self._noteCreation(Instr.instr_CreateCallContext, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr23instr_CreateCallContextC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4270,9 +7954,11 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_CreateClass yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_CreateClass yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_CreateClass that Python can read are attributes,
+    3 in all: 'classIndex', 'heritage', 'computedNames'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -4318,6 +8004,15 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_CreateClass, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    classIndex = Field()
+    heritage = Field()
+    computedNames = Field()
 
     #  Virtual Variables
 
@@ -4325,9 +8020,91 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @classIndex.GET
+    def _getClassIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_CreateClass::classIndex'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_CreateClass::classIndex
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr17instr_CreateClass10classIndex',
+      )
+
+    @heritage.GET
+    def _getHeritage(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_CreateClass::heritage'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_CreateClass::heritage
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr17instr_CreateClass8heritage',
+      )
+
+    @computedNames.GET
+    def _getComputedNames(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_CreateClass::computedNames'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_CreateClass::computedNames
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr17instr_CreateClass13computedNames',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @classIndex.SET
+    def _setClassIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_CreateClass::classIndex'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('classIndex', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_CreateClass::classIndex
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr17instr_CreateClass10classIndex', value,
+      )
+
+    @heritage.SET
+    def _setHeritage(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_CreateClass::heritage'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('heritage', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_CreateClass::heritage
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr17instr_CreateClass8heritage', value,
+      )
+
+    @computedNames.SET
+    def _setComputedNames(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_CreateClass::computedNames'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('computedNames', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_CreateClass::computedNames
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr17instr_CreateClass13computedNames',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4337,9 +8114,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_CreateClass:
+      """
+      Gives a new QV4::Moth::Instr::instr_CreateClass made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_CreateClass of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_CreateClass(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_CreateClass:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_CreateClass whole."""
+      return Instr.instr_CreateClass(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CreateClass::instr_CreateClass()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_createclass.html
+      """
+      #  QV4::Moth::Instr::instr_CreateClass::instr_CreateClass()
+      self._noteCreation(Instr.instr_CreateClass, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr17instr_CreateClassC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_CreateClass) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CreateClass::instr_CreateClass(const
+      QV4::Moth::Instr::instr_CreateClass &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_createclass.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_CreateClass
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_CreateClass, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_CreateClass::instr_CreateClass(const
+      #      QV4::Moth::Instr::instr_CreateClass &other)
+      self._noteCreation(Instr.instr_CreateClass, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr17instr_CreateClassC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4377,8 +8206,7 @@ class Instr(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QV4::Moth::Instr::instr_CreateMappedArgumentsObject
-    yet. None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    yet. It can be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -4447,9 +8275,73 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_CreateMappedArgumentsObject:
+      """
+      Gives a new QV4::Moth::Instr::instr_CreateMappedArgumentsObject made by
+      Qt's copy constructor: a C++
+      QV4::Moth::Instr::instr_CreateMappedArgumentsObject of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_CreateMappedArgumentsObject(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_CreateMappedArgumentsObject:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_CreateMappedArgumentsObject whole."""
+      return Instr.instr_CreateMappedArgumentsObject(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CreateMappedArgumentsObject::
+      instr_CreateMappedArgumentsObject()', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_createmappedargumentsobject.html
+      """
+      #  QV4::Moth::Instr::instr_CreateMappedArgumentsObject::
+      #      instr_CreateMappedArgumentsObject()
+      self._noteCreation(
+          Instr.instr_CreateMappedArgumentsObject, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr33instr_CreateMappedArgumentsObjectC'
+              '1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: Instr.instr_CreateMappedArgumentsObject,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CreateMappedArgumentsObject::
+      instr_CreateMappedArgumentsObject(const
+      QV4::Moth::Instr::instr_CreateMappedArgumentsObject &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_createmappedargumentsobject.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_CreateMappedArgumentsObject
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_CreateMappedArgumentsObject, which stays
+        Python's own.
+      """
+      #  QV4::Moth::Instr::instr_CreateMappedArgumentsObject::
+      #      instr_CreateMappedArgumentsObject(const
+      #      QV4::Moth::Instr::instr_CreateMappedArgumentsObject &other)
+      self._noteCreation(
+          Instr.instr_CreateMappedArgumentsObject, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr33instr_CreateMappedArgumentsObjectC'
+              '1ERKS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4485,9 +8377,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_CreateRestParameter yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_CreateRestParameter yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QV4::Moth::Instr::instr_CreateRestParameter that Python can read are
+    attributes, 1 in all: 'argIndex'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -4536,6 +8429,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_CreateRestParameter,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    argIndex = Field()
 
     #  Virtual Variables
 
@@ -4543,9 +8443,37 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @argIndex.GET
+    def _getArgIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_CreateRestParameter::argIndex'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_CreateRestParameter::argIndex
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr25instr_CreateRestParameter8argIndex',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @argIndex.SET
+    def _setArgIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_CreateRestParameter::argIndex'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('argIndex', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_CreateRestParameter::argIndex
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr25instr_CreateRestParameter8argIndex',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4555,9 +8483,67 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_CreateRestParameter:
+      """
+      Gives a new QV4::Moth::Instr::instr_CreateRestParameter made by Qt's
+      copy constructor: a C++ QV4::Moth::Instr::instr_CreateRestParameter of
+      its own, which Python owns, holding what this one holds.
+      """
+      return Instr.instr_CreateRestParameter(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_CreateRestParameter:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_CreateRestParameter whole."""
+      return Instr.instr_CreateRestParameter(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CreateRestParameter::
+      instr_CreateRestParameter()', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_createrestparameter.html
+      """
+      #  QV4::Moth::Instr::instr_CreateRestParameter::
+      #      instr_CreateRestParameter()
+      self._noteCreation(
+          Instr.instr_CreateRestParameter, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr25instr_CreateRestParameterC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_CreateRestParameter) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CreateRestParameter::
+      instr_CreateRestParameter(const
+      QV4::Moth::Instr::instr_CreateRestParameter &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_createrestparameter.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_CreateRestParameter
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_CreateRestParameter, which stays Python's
+        own.
+      """
+      #  QV4::Moth::Instr::instr_CreateRestParameter::
+      #      instr_CreateRestParameter(const
+      #      QV4::Moth::Instr::instr_CreateRestParameter &other)
+      self._noteCreation(
+          Instr.instr_CreateRestParameter, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr25instr_CreateRestParameterC1ERKS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4596,8 +8582,7 @@ class Instr(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QV4::Moth::Instr::instr_CreateUnmappedArgumentsObject
-    yet. None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    yet. It can be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -4667,9 +8652,74 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_CreateUnmappedArgumentsObject:
+      """
+      Gives a new QV4::Moth::Instr::instr_CreateUnmappedArgumentsObject made
+      by Qt's copy constructor: a C++
+      QV4::Moth::Instr::instr_CreateUnmappedArgumentsObject of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_CreateUnmappedArgumentsObject(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_CreateUnmappedArgumentsObject:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_CreateUnmappedArgumentsObject whole."""
+      return Instr.instr_CreateUnmappedArgumentsObject(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CreateUnmappedArgumentsObject::
+      instr_CreateUnmappedArgumentsObject()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_createunmappedargumentsobject.html
+      """
+      #  QV4::Moth::Instr::instr_CreateUnmappedArgumentsObject::
+      #      instr_CreateUnmappedArgumentsObject()
+      self._noteCreation(
+          Instr.instr_CreateUnmappedArgumentsObject, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr35instr_CreateUnmappedArgumentsObjec'
+              'tC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: Instr.instr_CreateUnmappedArgumentsObject,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_CreateUnmappedArgumentsObject::
+      instr_CreateUnmappedArgumentsObject(const
+      QV4::Moth::Instr::instr_CreateUnmappedArgumentsObject &other)', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_createunmappedargumentsobject.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_CreateUnmappedArgumentsObject
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_CreateUnmappedArgumentsObject, which stays
+        Python's own.
+      """
+      #  QV4::Moth::Instr::instr_CreateUnmappedArgumentsObject::
+      #      instr_CreateUnmappedArgumentsObject(const
+      #      QV4::Moth::Instr::instr_CreateUnmappedArgumentsObject &other)
+      self._noteCreation(
+          Instr.instr_CreateUnmappedArgumentsObject, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr35instr_CreateUnmappedArgumentsObjec'
+              'tC1ERKS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4705,9 +8755,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_DeadTemporalZoneCheck yet.
-    None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_DeadTemporalZoneCheck yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QV4::Moth::Instr::instr_DeadTemporalZoneCheck that Python can read
+    are attributes, 1 in all: 'name'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -4756,6 +8807,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QV4::Moth::Instr::instr_DeadTemporalZoneCheck, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    name = Field()
 
     #  Virtual Variables
 
@@ -4763,9 +8821,37 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_DeadTemporalZoneCheck::name'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_DeadTemporalZoneCheck::name
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr27instr_DeadTemporalZoneCheck4name',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_DeadTemporalZoneCheck::name'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('name', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_DeadTemporalZoneCheck::name
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr27instr_DeadTemporalZoneCheck4name',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4775,9 +8861,68 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_DeadTemporalZoneCheck:
+      """
+      Gives a new QV4::Moth::Instr::instr_DeadTemporalZoneCheck made by Qt's
+      copy constructor: a C++ QV4::Moth::Instr::instr_DeadTemporalZoneCheck
+      of its own, which Python owns, holding what this one holds.
+      """
+      return Instr.instr_DeadTemporalZoneCheck(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_DeadTemporalZoneCheck:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_DeadTemporalZoneCheck whole."""
+      return Instr.instr_DeadTemporalZoneCheck(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_DeadTemporalZoneCheck::
+      instr_DeadTemporalZoneCheck()', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_deadtemporalzonecheck.html
+      """
+      #  QV4::Moth::Instr::instr_DeadTemporalZoneCheck::
+      #      instr_DeadTemporalZoneCheck()
+      self._noteCreation(
+          Instr.instr_DeadTemporalZoneCheck, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr27instr_DeadTemporalZoneCheckC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_DeadTemporalZoneCheck) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_DeadTemporalZoneCheck::
+      instr_DeadTemporalZoneCheck(const
+      QV4::Moth::Instr::instr_DeadTemporalZoneCheck &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_deadtemporalzonecheck.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_DeadTemporalZoneCheck
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_DeadTemporalZoneCheck, which stays Python's
+        own.
+      """
+      #  QV4::Moth::Instr::instr_DeadTemporalZoneCheck::
+      #      instr_DeadTemporalZoneCheck(const
+      #      QV4::Moth::Instr::instr_DeadTemporalZoneCheck &other)
+      self._noteCreation(
+          Instr.instr_DeadTemporalZoneCheck, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr27instr_DeadTemporalZoneCheckC1ERKS2'
+              '_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4812,9 +8957,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_Debug yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_Debug yet. It can be made
+    from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -4878,9 +9022,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_Debug:
+      """
+      Gives a new QV4::Moth::Instr::instr_Debug made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_Debug of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_Debug(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_Debug:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_Debug whole."""
+      return Instr.instr_Debug(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Debug::instr_Debug()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_debug.html#instr_Debug
+      """
+      #  QV4::Moth::Instr::instr_Debug::instr_Debug()
+      self._noteCreation(Instr.instr_Debug, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr11instr_DebugC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_Debug) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Debug::instr_Debug(const
+      QV4::Moth::Instr::instr_Debug &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_debug.html#instr_Debug
+
+      Parameters
+      ----------
+
+      other : Instr.instr_Debug
+        Passed on as a value: Qt reads the C++ QV4::Moth::Instr::instr_Debug,
+        which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_Debug::instr_Debug(const
+      #      QV4::Moth::Instr::instr_Debug &other)
+      self._noteCreation(Instr.instr_Debug, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr11instr_DebugC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4915,9 +9111,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_DeclareVar yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_DeclareVar yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_DeclareVar that Python can read are attributes, 2
+    in all: 'varName', 'isDeletable'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -4963,6 +9160,14 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_DeclareVar, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    varName = Field()
+    isDeletable = Field()
 
     #  Virtual Variables
 
@@ -4970,9 +9175,63 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @varName.GET
+    def _getVarName(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_DeclareVar::varName'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_DeclareVar::varName
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr16instr_DeclareVar7varName',
+      )
+
+    @isDeletable.GET
+    def _getIsDeletable(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_DeclareVar::isDeletable'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_DeclareVar::isDeletable
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr16instr_DeclareVar11isDeletable',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @varName.SET
+    def _setVarName(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_DeclareVar::varName'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('varName', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_DeclareVar::varName
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr16instr_DeclareVar7varName', value,
+      )
+
+    @isDeletable.SET
+    def _setIsDeletable(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_DeclareVar::isDeletable'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('isDeletable', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_DeclareVar::isDeletable
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr16instr_DeclareVar11isDeletable', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4982,9 +9241,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_DeclareVar:
+      """
+      Gives a new QV4::Moth::Instr::instr_DeclareVar made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_DeclareVar of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_DeclareVar(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_DeclareVar:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_DeclareVar whole."""
+      return Instr.instr_DeclareVar(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_DeclareVar::instr_DeclareVar()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_declarevar.html
+      """
+      #  QV4::Moth::Instr::instr_DeclareVar::instr_DeclareVar()
+      self._noteCreation(Instr.instr_DeclareVar, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr16instr_DeclareVarC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_DeclareVar) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_DeclareVar::instr_DeclareVar(const
+      QV4::Moth::Instr::instr_DeclareVar &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_declarevar.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_DeclareVar
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_DeclareVar, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_DeclareVar::instr_DeclareVar(const
+      #      QV4::Moth::Instr::instr_DeclareVar &other)
+      self._noteCreation(Instr.instr_DeclareVar, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr16instr_DeclareVarC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5019,9 +9330,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_Decrement yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_Decrement yet. It can be made
+    from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -5086,9 +9396,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_Decrement:
+      """
+      Gives a new QV4::Moth::Instr::instr_Decrement made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_Decrement of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_Decrement(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_Decrement:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_Decrement whole."""
+      return Instr.instr_Decrement(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Decrement::instr_Decrement()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_decrement.html
+      """
+      #  QV4::Moth::Instr::instr_Decrement::instr_Decrement()
+      self._noteCreation(Instr.instr_Decrement, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr15instr_DecrementC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_Decrement) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Decrement::instr_Decrement(const
+      QV4::Moth::Instr::instr_Decrement &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_decrement.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_Decrement
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_Decrement, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_Decrement::instr_Decrement(const
+      #      QV4::Moth::Instr::instr_Decrement &other)
+      self._noteCreation(Instr.instr_Decrement, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr15instr_DecrementC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5123,9 +9485,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_DefineArray yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_DefineArray yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_DefineArray that Python can read are attributes,
+    2 in all: 'argc', 'args'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -5171,6 +9534,14 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_DefineArray, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    argc = Field()
+    args = Field()
 
     #  Virtual Variables
 
@@ -5178,9 +9549,57 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @argc.GET
+    def _getArgc(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_DefineArray::argc'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_DefineArray::argc
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr17instr_DefineArray4argc',
+      )
+
+    @args.GET
+    def _getArgs(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_DefineArray::args'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_DefineArray::args
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr17instr_DefineArray4args',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @argc.SET
+    def _setArgc(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_DefineArray::argc'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('argc', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_DefineArray::argc
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr17instr_DefineArray4argc', value,
+      )
+
+    @args.SET
+    def _setArgs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_DefineArray::args'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('args', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_DefineArray::args
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr17instr_DefineArray4args', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5190,9 +9609,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_DefineArray:
+      """
+      Gives a new QV4::Moth::Instr::instr_DefineArray made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_DefineArray of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_DefineArray(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_DefineArray:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_DefineArray whole."""
+      return Instr.instr_DefineArray(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_DefineArray::instr_DefineArray()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_definearray.html
+      """
+      #  QV4::Moth::Instr::instr_DefineArray::instr_DefineArray()
+      self._noteCreation(Instr.instr_DefineArray, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr17instr_DefineArrayC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_DefineArray) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_DefineArray::instr_DefineArray(const
+      QV4::Moth::Instr::instr_DefineArray &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_definearray.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_DefineArray
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_DefineArray, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_DefineArray::instr_DefineArray(const
+      #      QV4::Moth::Instr::instr_DefineArray &other)
+      self._noteCreation(Instr.instr_DefineArray, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr17instr_DefineArrayC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5228,9 +9699,11 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_DefineObjectLiteral yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_DefineObjectLiteral yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QV4::Moth::Instr::instr_DefineObjectLiteral that Python can read are
+    attributes, 3 in all: 'internalClassId', 'argc', 'args'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -5279,6 +9752,15 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_DefineObjectLiteral,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    internalClassId = Field()
+    argc = Field()
+    args = Field()
 
     #  Virtual Variables
 
@@ -5286,9 +9768,95 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @internalClassId.GET
+    def _getInternalClassId(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_DefineObjectLiteral::internalClassId'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_DefineObjectLiteral::internalClassId
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr25instr_DefineObjectLiteral15internalC'
+          'lassId',
+      )
+
+    @argc.GET
+    def _getArgc(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_DefineObjectLiteral::argc'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_DefineObjectLiteral::argc
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr25instr_DefineObjectLiteral4argc',
+      )
+
+    @args.GET
+    def _getArgs(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_DefineObjectLiteral::args'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_DefineObjectLiteral::args
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr25instr_DefineObjectLiteral4args',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @internalClassId.SET
+    def _setInternalClassId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_DefineObjectLiteral::internalClassId'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('internalClassId', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_DefineObjectLiteral::internalClassId
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr25instr_DefineObjectLiteral15internalC'
+          'lassId',
+          value,
+      )
+
+    @argc.SET
+    def _setArgc(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_DefineObjectLiteral::argc'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('argc', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_DefineObjectLiteral::argc
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr25instr_DefineObjectLiteral4argc',
+          value,
+      )
+
+    @args.SET
+    def _setArgs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_DefineObjectLiteral::args'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('args', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_DefineObjectLiteral::args
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr25instr_DefineObjectLiteral4args',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5298,9 +9866,67 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_DefineObjectLiteral:
+      """
+      Gives a new QV4::Moth::Instr::instr_DefineObjectLiteral made by Qt's
+      copy constructor: a C++ QV4::Moth::Instr::instr_DefineObjectLiteral of
+      its own, which Python owns, holding what this one holds.
+      """
+      return Instr.instr_DefineObjectLiteral(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_DefineObjectLiteral:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_DefineObjectLiteral whole."""
+      return Instr.instr_DefineObjectLiteral(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_DefineObjectLiteral::
+      instr_DefineObjectLiteral()', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_defineobjectliteral.html
+      """
+      #  QV4::Moth::Instr::instr_DefineObjectLiteral::
+      #      instr_DefineObjectLiteral()
+      self._noteCreation(
+          Instr.instr_DefineObjectLiteral, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr25instr_DefineObjectLiteralC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_DefineObjectLiteral) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_DefineObjectLiteral::
+      instr_DefineObjectLiteral(const
+      QV4::Moth::Instr::instr_DefineObjectLiteral &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_defineobjectliteral.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_DefineObjectLiteral
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_DefineObjectLiteral, which stays Python's
+        own.
+      """
+      #  QV4::Moth::Instr::instr_DefineObjectLiteral::
+      #      instr_DefineObjectLiteral(const
+      #      QV4::Moth::Instr::instr_DefineObjectLiteral &other)
+      self._noteCreation(
+          Instr.instr_DefineObjectLiteral, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr25instr_DefineObjectLiteralC1ERKS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5335,9 +9961,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_DeleteName yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_DeleteName yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_DeleteName that Python can read are attributes, 1
+    in all: 'name'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -5383,6 +10010,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_DeleteName, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    name = Field()
 
     #  Virtual Variables
 
@@ -5390,9 +10024,32 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_DeleteName::name'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_DeleteName::name
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr16instr_DeleteName4name',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_DeleteName::name'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('name', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_DeleteName::name
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr16instr_DeleteName4name', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5402,9 +10059,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_DeleteName:
+      """
+      Gives a new QV4::Moth::Instr::instr_DeleteName made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_DeleteName of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_DeleteName(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_DeleteName:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_DeleteName whole."""
+      return Instr.instr_DeleteName(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_DeleteName::instr_DeleteName()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_deletename.html
+      """
+      #  QV4::Moth::Instr::instr_DeleteName::instr_DeleteName()
+      self._noteCreation(Instr.instr_DeleteName, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr16instr_DeleteNameC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_DeleteName) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_DeleteName::instr_DeleteName(const
+      QV4::Moth::Instr::instr_DeleteName &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_deletename.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_DeleteName
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_DeleteName, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_DeleteName::instr_DeleteName(const
+      #      QV4::Moth::Instr::instr_DeleteName &other)
+      self._noteCreation(Instr.instr_DeleteName, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr16instr_DeleteNameC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5440,9 +10149,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_DeleteProperty yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_DeleteProperty yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_DeleteProperty that Python can read are
+    attributes, 2 in all: 'base', 'index'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -5490,6 +10200,14 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_DeleteProperty, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    base = Field()
+    index = Field()
 
     #  Virtual Variables
 
@@ -5497,9 +10215,63 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @base.GET
+    def _getBase(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_DeleteProperty::base'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_DeleteProperty::base
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr20instr_DeleteProperty4base',
+      )
+
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_DeleteProperty::index'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_DeleteProperty::index
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr20instr_DeleteProperty5index',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @base.SET
+    def _setBase(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_DeleteProperty::base'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('base', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_DeleteProperty::base
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr20instr_DeleteProperty4base', value,
+      )
+
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_DeleteProperty::index'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_DeleteProperty::index
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr20instr_DeleteProperty5index', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5509,9 +10281,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_DeleteProperty:
+      """
+      Gives a new QV4::Moth::Instr::instr_DeleteProperty made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_DeleteProperty of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_DeleteProperty(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_DeleteProperty:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_DeleteProperty whole."""
+      return Instr.instr_DeleteProperty(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_DeleteProperty::instr_DeleteProperty()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_deleteproperty.html
+      """
+      #  QV4::Moth::Instr::instr_DeleteProperty::instr_DeleteProperty()
+      self._noteCreation(Instr.instr_DeleteProperty, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr20instr_DeletePropertyC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_DeleteProperty) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_DeleteProperty::instr_DeleteProperty(const
+      QV4::Moth::Instr::instr_DeleteProperty &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_deleteproperty.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_DeleteProperty
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_DeleteProperty, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_DeleteProperty::instr_DeleteProperty(const
+      #      QV4::Moth::Instr::instr_DeleteProperty &other)
+      self._noteCreation(Instr.instr_DeleteProperty, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr20instr_DeletePropertyC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5548,8 +10372,7 @@ class Instr(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QV4::Moth::Instr::instr_DestructureRestElement yet.
-    None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    It can be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -5618,9 +10441,68 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_DestructureRestElement:
+      """
+      Gives a new QV4::Moth::Instr::instr_DestructureRestElement made by Qt's
+      copy constructor: a C++ QV4::Moth::Instr::instr_DestructureRestElement
+      of its own, which Python owns, holding what this one holds.
+      """
+      return Instr.instr_DestructureRestElement(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_DestructureRestElement:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_DestructureRestElement whole."""
+      return Instr.instr_DestructureRestElement(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_DestructureRestElement::
+      instr_DestructureRestElement()', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_destructurerestelement.html
+      """
+      #  QV4::Moth::Instr::instr_DestructureRestElement::
+      #      instr_DestructureRestElement()
+      self._noteCreation(
+          Instr.instr_DestructureRestElement, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr28instr_DestructureRestElementC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_DestructureRestElement) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_DestructureRestElement::
+      instr_DestructureRestElement(const
+      QV4::Moth::Instr::instr_DestructureRestElement &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_destructurerestelement.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_DestructureRestElement
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_DestructureRestElement, which stays Python's
+        own.
+      """
+      #  QV4::Moth::Instr::instr_DestructureRestElement::
+      #      instr_DestructureRestElement(const
+      #      QV4::Moth::Instr::instr_DestructureRestElement &other)
+      self._noteCreation(
+          Instr.instr_DestructureRestElement, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr28instr_DestructureRestElementC1ERKS'
+              '2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5655,9 +10537,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_Div yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_Div yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_Div that Python can read are attributes, 1 in
+    all: 'lhs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -5702,6 +10585,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_Div, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    lhs = Field()
 
     #  Virtual Variables
 
@@ -5709,9 +10599,28 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @lhs.GET
+    def _getLhs(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_Div::lhs'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_Div::lhs
+      return self.uglySide.call('ritual_get_3QV44Moth5Instr9instr_Div3lhs')
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @lhs.SET
+    def _setLhs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_Div::lhs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('lhs', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_Div::lhs
+      self.uglySide.call('ritual_set_3QV44Moth5Instr9instr_Div3lhs', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5721,9 +10630,59 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_Div:
+      """
+      Gives a new QV4::Moth::Instr::instr_Div made by Qt's copy constructor:
+      a C++ QV4::Moth::Instr::instr_Div of its own, which Python owns,
+      holding what this one holds.
+      """
+      return Instr.instr_Div(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_Div:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_Div whole."""
+      return Instr.instr_Div(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Div::instr_Div()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_div.html#instr_Div
+      """
+      #  QV4::Moth::Instr::instr_Div::instr_Div()
+      self._noteCreation(Instr.instr_Div, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr9instr_DivC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_Div) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Div::instr_Div(const
+      QV4::Moth::Instr::instr_Div &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_div.html#instr_Div
+
+      Parameters
+      ----------
+
+      other : Instr.instr_Div
+        Passed on as a value: Qt reads the C++ QV4::Moth::Instr::instr_Div,
+        which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_Div::instr_Div(const
+      #      QV4::Moth::Instr::instr_Div &other)
+      self._noteCreation(Instr.instr_Div, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr9instr_DivC1ERKS2_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5758,9 +10717,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_Exp yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_Exp yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_Exp that Python can read are attributes, 1 in
+    all: 'lhs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -5805,6 +10765,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_Exp, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    lhs = Field()
 
     #  Virtual Variables
 
@@ -5812,9 +10779,28 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @lhs.GET
+    def _getLhs(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_Exp::lhs'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_Exp::lhs
+      return self.uglySide.call('ritual_get_3QV44Moth5Instr9instr_Exp3lhs')
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @lhs.SET
+    def _setLhs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_Exp::lhs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('lhs', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_Exp::lhs
+      self.uglySide.call('ritual_set_3QV44Moth5Instr9instr_Exp3lhs', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5824,9 +10810,59 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_Exp:
+      """
+      Gives a new QV4::Moth::Instr::instr_Exp made by Qt's copy constructor:
+      a C++ QV4::Moth::Instr::instr_Exp of its own, which Python owns,
+      holding what this one holds.
+      """
+      return Instr.instr_Exp(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_Exp:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_Exp whole."""
+      return Instr.instr_Exp(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Exp::instr_Exp()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_exp.html#instr_Exp
+      """
+      #  QV4::Moth::Instr::instr_Exp::instr_Exp()
+      self._noteCreation(Instr.instr_Exp, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr9instr_ExpC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_Exp) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Exp::instr_Exp(const
+      QV4::Moth::Instr::instr_Exp &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_exp.html#instr_Exp
+
+      Parameters
+      ----------
+
+      other : Instr.instr_Exp
+        Passed on as a value: Qt reads the C++ QV4::Moth::Instr::instr_Exp,
+        which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_Exp::instr_Exp(const
+      #      QV4::Moth::Instr::instr_Exp &other)
+      self._noteCreation(Instr.instr_Exp, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr9instr_ExpC1ERKS2_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5862,9 +10898,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_GetException yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_GetException yet. It can be
+    made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -5930,9 +10965,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_GetException:
+      """
+      Gives a new QV4::Moth::Instr::instr_GetException made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_GetException of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_GetException(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_GetException:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_GetException whole."""
+      return Instr.instr_GetException(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_GetException::instr_GetException()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_getexception.html
+      """
+      #  QV4::Moth::Instr::instr_GetException::instr_GetException()
+      self._noteCreation(Instr.instr_GetException, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr18instr_GetExceptionC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_GetException) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_GetException::instr_GetException(const
+      QV4::Moth::Instr::instr_GetException &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_getexception.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_GetException
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_GetException, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_GetException::instr_GetException(const
+      #      QV4::Moth::Instr::instr_GetException &other)
+      self._noteCreation(Instr.instr_GetException, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr18instr_GetExceptionC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5967,9 +11054,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_GetIterator yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_GetIterator yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_GetIterator that Python can read are attributes,
+    1 in all: 'iterator'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -6015,6 +11103,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_GetIterator, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    iterator = Field()
 
     #  Virtual Variables
 
@@ -6022,9 +11117,36 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @iterator.GET
+    def _getIterator(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_GetIterator::iterator'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_GetIterator::iterator
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr17instr_GetIterator8iterator',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @iterator.SET
+    def _setIterator(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_GetIterator::iterator'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('iterator', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_GetIterator::iterator
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr17instr_GetIterator8iterator', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6034,9 +11156,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_GetIterator:
+      """
+      Gives a new QV4::Moth::Instr::instr_GetIterator made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_GetIterator of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_GetIterator(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_GetIterator:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_GetIterator whole."""
+      return Instr.instr_GetIterator(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_GetIterator::instr_GetIterator()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_getiterator.html
+      """
+      #  QV4::Moth::Instr::instr_GetIterator::instr_GetIterator()
+      self._noteCreation(Instr.instr_GetIterator, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr17instr_GetIteratorC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_GetIterator) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_GetIterator::instr_GetIterator(const
+      QV4::Moth::Instr::instr_GetIterator &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_getiterator.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_GetIterator
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_GetIterator, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_GetIterator::instr_GetIterator(const
+      #      QV4::Moth::Instr::instr_GetIterator &other)
+      self._noteCreation(Instr.instr_GetIterator, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr17instr_GetIteratorC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6071,9 +11245,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_GetLookup yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_GetLookup yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_GetLookup that Python can read are attributes, 1
+    in all: 'index'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -6119,6 +11294,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_GetLookup, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    index = Field()
 
     #  Virtual Variables
 
@@ -6126,9 +11308,32 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_GetLookup::index'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_GetLookup::index
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr15instr_GetLookup5index',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_GetLookup::index'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_GetLookup::index
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr15instr_GetLookup5index', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6138,9 +11343,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_GetLookup:
+      """
+      Gives a new QV4::Moth::Instr::instr_GetLookup made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_GetLookup of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_GetLookup(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_GetLookup:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_GetLookup whole."""
+      return Instr.instr_GetLookup(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_GetLookup::instr_GetLookup()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_getlookup.html
+      """
+      #  QV4::Moth::Instr::instr_GetLookup::instr_GetLookup()
+      self._noteCreation(Instr.instr_GetLookup, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr15instr_GetLookupC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_GetLookup) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_GetLookup::instr_GetLookup(const
+      QV4::Moth::Instr::instr_GetLookup &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_getlookup.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_GetLookup
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_GetLookup, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_GetLookup::instr_GetLookup(const
+      #      QV4::Moth::Instr::instr_GetLookup &other)
+      self._noteCreation(Instr.instr_GetLookup, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr15instr_GetLookupC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6176,9 +11433,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_GetOptionalLookup yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_GetOptionalLookup yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_GetOptionalLookup that Python can read are
+    attributes, 2 in all: 'index', 'offset'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -6228,6 +11486,14 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_GetOptionalLookup,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    index = Field()
+    offset = Field()
 
     #  Virtual Variables
 
@@ -6235,9 +11501,64 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_GetOptionalLookup::index'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_GetOptionalLookup::index
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr23instr_GetOptionalLookup5index',
+      )
+
+    @offset.GET
+    def _getOffset(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_GetOptionalLookup::offset'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_GetOptionalLookup::offset
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr23instr_GetOptionalLookup6offset',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_GetOptionalLookup::index'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_GetOptionalLookup::index
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr23instr_GetOptionalLookup5index', value,
+      )
+
+    @offset.SET
+    def _setOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_GetOptionalLookup::offset'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('offset', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_GetOptionalLookup::offset
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr23instr_GetOptionalLookup6offset',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6247,9 +11568,62 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_GetOptionalLookup:
+      """
+      Gives a new QV4::Moth::Instr::instr_GetOptionalLookup made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_GetOptionalLookup of its
+      own, which Python owns, holding what this one holds.
+      """
+      return Instr.instr_GetOptionalLookup(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_GetOptionalLookup:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_GetOptionalLookup whole."""
+      return Instr.instr_GetOptionalLookup(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_GetOptionalLookup::instr_GetOptionalLookup()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_getoptionallookup.html
+      """
+      #  QV4::Moth::Instr::instr_GetOptionalLookup::instr_GetOptionalLookup()
+      self._noteCreation(Instr.instr_GetOptionalLookup, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr23instr_GetOptionalLookupC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_GetOptionalLookup) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_GetOptionalLookup::instr_GetOptionalLookup(
+      const QV4::Moth::Instr::instr_GetOptionalLookup &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_getoptionallookup.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_GetOptionalLookup
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_GetOptionalLookup, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_GetOptionalLookup::
+      #      instr_GetOptionalLookup(const
+      #      QV4::Moth::Instr::instr_GetOptionalLookup &other)
+      self._noteCreation(Instr.instr_GetOptionalLookup, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr23instr_GetOptionalLookupC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6285,9 +11659,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_GetTemplateObject yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_GetTemplateObject yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_GetTemplateObject that Python can read are
+    attributes, 1 in all: 'index'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -6337,6 +11712,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_GetTemplateObject,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    index = Field()
 
     #  Virtual Variables
 
@@ -6344,9 +11726,36 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_GetTemplateObject::index'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_GetTemplateObject::index
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr23instr_GetTemplateObject5index',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_GetTemplateObject::index'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_GetTemplateObject::index
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr23instr_GetTemplateObject5index', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6356,9 +11765,62 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_GetTemplateObject:
+      """
+      Gives a new QV4::Moth::Instr::instr_GetTemplateObject made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_GetTemplateObject of its
+      own, which Python owns, holding what this one holds.
+      """
+      return Instr.instr_GetTemplateObject(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_GetTemplateObject:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_GetTemplateObject whole."""
+      return Instr.instr_GetTemplateObject(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_GetTemplateObject::instr_GetTemplateObject()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_gettemplateobject.html
+      """
+      #  QV4::Moth::Instr::instr_GetTemplateObject::instr_GetTemplateObject()
+      self._noteCreation(Instr.instr_GetTemplateObject, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr23instr_GetTemplateObjectC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_GetTemplateObject) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_GetTemplateObject::instr_GetTemplateObject(
+      const QV4::Moth::Instr::instr_GetTemplateObject &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_gettemplateobject.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_GetTemplateObject
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_GetTemplateObject, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_GetTemplateObject::
+      #      instr_GetTemplateObject(const
+      #      QV4::Moth::Instr::instr_GetTemplateObject &other)
+      self._noteCreation(Instr.instr_GetTemplateObject, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr23instr_GetTemplateObjectC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6393,9 +11855,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_Increment yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_Increment yet. It can be made
+    from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -6460,9 +11921,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_Increment:
+      """
+      Gives a new QV4::Moth::Instr::instr_Increment made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_Increment of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_Increment(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_Increment:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_Increment whole."""
+      return Instr.instr_Increment(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Increment::instr_Increment()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_increment.html
+      """
+      #  QV4::Moth::Instr::instr_Increment::instr_Increment()
+      self._noteCreation(Instr.instr_Increment, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr15instr_IncrementC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_Increment) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Increment::instr_Increment(const
+      QV4::Moth::Instr::instr_Increment &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_increment.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_Increment
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_Increment, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_Increment::instr_Increment(const
+      #      QV4::Moth::Instr::instr_Increment &other)
+      self._noteCreation(Instr.instr_Increment, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr15instr_IncrementC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6501,9 +12014,11 @@ class Instr(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's
-    QV4::Moth::Instr::instr_InitializeBlockDeadTemporalZone yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    QV4::Moth::Instr::instr_InitializeBlockDeadTemporalZone yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_InitializeBlockDeadTemporalZone that Python can
+    read are attributes, 2 in all: 'firstReg', 'count'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -6554,6 +12069,15 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QV4::Moth::Instr::instr_InitializeBlockDeadTemporalZone, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    firstReg = Field()
+    count = Field()
 
     #  Virtual Variables
 
@@ -6561,9 +12085,71 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @firstReg.GET
+    def _getFirstReg(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_InitializeBlockDeadTemporalZone::firstReg'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_InitializeBlockDeadTemporalZone::
+      #      firstReg
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr37instr_InitializeBlockDeadTemporalZon'
+          'e8firstReg',
+      )
+
+    @count.GET
+    def _getCount(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_InitializeBlockDeadTemporalZone::count'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_InitializeBlockDeadTemporalZone::count
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr37instr_InitializeBlockDeadTemporalZon'
+          'e5count',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @firstReg.SET
+    def _setFirstReg(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_InitializeBlockDeadTemporalZone::firstReg'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('firstReg', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_InitializeBlockDeadTemporalZone::
+      #      firstReg
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr37instr_InitializeBlockDeadTemporalZon'
+          'e8firstReg',
+          value,
+      )
+
+    @count.SET
+    def _setCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_InitializeBlockDeadTemporalZone::count'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('count', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_InitializeBlockDeadTemporalZone::count
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr37instr_InitializeBlockDeadTemporalZon'
+          'e5count',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6573,9 +12159,74 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_InitializeBlockDeadTemporalZone:
+      """
+      Gives a new QV4::Moth::Instr::instr_InitializeBlockDeadTemporalZone
+      made by Qt's copy constructor: a C++
+      QV4::Moth::Instr::instr_InitializeBlockDeadTemporalZone of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_InitializeBlockDeadTemporalZone(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_InitializeBlockDeadTemporalZone:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_InitializeBlockDeadTemporalZone whole."""
+      return Instr.instr_InitializeBlockDeadTemporalZone(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_InitializeBlockDeadTemporalZone::
+      instr_InitializeBlockDeadTemporalZone()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_initializeblockdeadtemporalzone.html
+      """
+      #  QV4::Moth::Instr::instr_InitializeBlockDeadTemporalZone::
+      #      instr_InitializeBlockDeadTemporalZone()
+      self._noteCreation(
+          Instr.instr_InitializeBlockDeadTemporalZone, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr37instr_InitializeBlockDeadTemporalZ'
+              'oneC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: Instr.instr_InitializeBlockDeadTemporalZone,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_InitializeBlockDeadTemporalZone::
+      instr_InitializeBlockDeadTemporalZone(const
+      QV4::Moth::Instr::instr_InitializeBlockDeadTemporalZone &other)', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_initializeblockdeadtemporalzone.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_InitializeBlockDeadTemporalZone
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_InitializeBlockDeadTemporalZone, which stays
+        Python's own.
+      """
+      #  QV4::Moth::Instr::instr_InitializeBlockDeadTemporalZone::
+      #      instr_InitializeBlockDeadTemporalZone(const
+      #      QV4::Moth::Instr::instr_InitializeBlockDeadTemporalZone &other)
+      self._noteCreation(
+          Instr.instr_InitializeBlockDeadTemporalZone, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr37instr_InitializeBlockDeadTemporalZ'
+              'oneC1ERKS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6611,9 +12262,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_IteratorClose yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_IteratorClose yet. It can be
+    made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -6680,9 +12330,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_IteratorClose:
+      """
+      Gives a new QV4::Moth::Instr::instr_IteratorClose made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_IteratorClose of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_IteratorClose(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_IteratorClose:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_IteratorClose whole."""
+      return Instr.instr_IteratorClose(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_IteratorClose::instr_IteratorClose()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_iteratorclose.html
+      """
+      #  QV4::Moth::Instr::instr_IteratorClose::instr_IteratorClose()
+      self._noteCreation(Instr.instr_IteratorClose, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr19instr_IteratorCloseC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_IteratorClose) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_IteratorClose::instr_IteratorClose(const
+      QV4::Moth::Instr::instr_IteratorClose &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_iteratorclose.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_IteratorClose
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_IteratorClose, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_IteratorClose::instr_IteratorClose(const
+      #      QV4::Moth::Instr::instr_IteratorClose &other)
+      self._noteCreation(Instr.instr_IteratorClose, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr19instr_IteratorCloseC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6718,9 +12420,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_IteratorNext yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_IteratorNext yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_IteratorNext that Python can read are attributes,
+    2 in all: 'value', 'offset'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -6767,6 +12470,14 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_IteratorNext, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    value = Field()
+    offset = Field()
 
     #  Virtual Variables
 
@@ -6774,9 +12485,63 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @value.GET
+    def _getValue(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_IteratorNext::value'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_IteratorNext::value
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr18instr_IteratorNext5value',
+      )
+
+    @offset.GET
+    def _getOffset(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_IteratorNext::offset'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_IteratorNext::offset
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr18instr_IteratorNext6offset',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @value.SET
+    def _setValue(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_IteratorNext::value'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('value', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_IteratorNext::value
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr18instr_IteratorNext5value', value,
+      )
+
+    @offset.SET
+    def _setOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_IteratorNext::offset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('offset', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_IteratorNext::offset
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr18instr_IteratorNext6offset', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6786,9 +12551,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_IteratorNext:
+      """
+      Gives a new QV4::Moth::Instr::instr_IteratorNext made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_IteratorNext of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_IteratorNext(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_IteratorNext:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_IteratorNext whole."""
+      return Instr.instr_IteratorNext(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_IteratorNext::instr_IteratorNext()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_iteratornext.html
+      """
+      #  QV4::Moth::Instr::instr_IteratorNext::instr_IteratorNext()
+      self._noteCreation(Instr.instr_IteratorNext, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr18instr_IteratorNextC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_IteratorNext) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_IteratorNext::instr_IteratorNext(const
+      QV4::Moth::Instr::instr_IteratorNext &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_iteratornext.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_IteratorNext
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_IteratorNext, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_IteratorNext::instr_IteratorNext(const
+      #      QV4::Moth::Instr::instr_IteratorNext &other)
+      self._noteCreation(Instr.instr_IteratorNext, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr18instr_IteratorNextC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6825,8 +12642,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QV4::Moth::Instr::instr_IteratorNextForYieldStar yet.
-    None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    It can be made from Python, in 2 ways; see '__init__'. The data members
+    of Qt's QV4::Moth::Instr::instr_IteratorNextForYieldStar that Python can
+    read are attributes, 3 in all: 'iterator', 'object', 'offset'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -6876,6 +12695,16 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QV4::Moth::Instr::instr_IteratorNextForYieldStar, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    iterator = Field()
+    object = Field()
+    offset = Field()
 
     #  Virtual Variables
 
@@ -6883,9 +12712,99 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @iterator.GET
+    def _getIterator(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_IteratorNextForYieldStar::iterator'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_IteratorNextForYieldStar::iterator
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr30instr_IteratorNextForYieldStar8itera'
+          'tor',
+      )
+
+    @object.GET
+    def _getObject(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_IteratorNextForYieldStar::object'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_IteratorNextForYieldStar::object
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr30instr_IteratorNextForYieldStar6objec'
+          't',
+      )
+
+    @offset.GET
+    def _getOffset(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_IteratorNextForYieldStar::offset'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_IteratorNextForYieldStar::offset
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr30instr_IteratorNextForYieldStar6offse'
+          't',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @iterator.SET
+    def _setIterator(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_IteratorNextForYieldStar::iterator'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('iterator', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_IteratorNextForYieldStar::iterator
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr30instr_IteratorNextForYieldStar8itera'
+          'tor',
+          value,
+      )
+
+    @object.SET
+    def _setObject(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_IteratorNextForYieldStar::object'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('object', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_IteratorNextForYieldStar::object
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr30instr_IteratorNextForYieldStar6objec'
+          't',
+          value,
+      )
+
+    @offset.SET
+    def _setOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_IteratorNextForYieldStar::offset'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('offset', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_IteratorNextForYieldStar::offset
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr30instr_IteratorNextForYieldStar6offse'
+          't',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6895,9 +12814,69 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_IteratorNextForYieldStar:
+      """
+      Gives a new QV4::Moth::Instr::instr_IteratorNextForYieldStar made by
+      Qt's copy constructor: a C++
+      QV4::Moth::Instr::instr_IteratorNextForYieldStar of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_IteratorNextForYieldStar(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_IteratorNextForYieldStar:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_IteratorNextForYieldStar whole."""
+      return Instr.instr_IteratorNextForYieldStar(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_IteratorNextForYieldStar::
+      instr_IteratorNextForYieldStar()', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_iteratornextforyieldstar.html
+      """
+      #  QV4::Moth::Instr::instr_IteratorNextForYieldStar::
+      #      instr_IteratorNextForYieldStar()
+      self._noteCreation(
+          Instr.instr_IteratorNextForYieldStar, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr30instr_IteratorNextForYieldStarC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_IteratorNextForYieldStar) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_IteratorNextForYieldStar::
+      instr_IteratorNextForYieldStar(const
+      QV4::Moth::Instr::instr_IteratorNextForYieldStar &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_iteratornextforyieldstar.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_IteratorNextForYieldStar
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_IteratorNextForYieldStar, which stays
+        Python's own.
+      """
+      #  QV4::Moth::Instr::instr_IteratorNextForYieldStar::
+      #      instr_IteratorNextForYieldStar(const
+      #      QV4::Moth::Instr::instr_IteratorNextForYieldStar &other)
+      self._noteCreation(
+          Instr.instr_IteratorNextForYieldStar, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr30instr_IteratorNextForYieldStarC1ER'
+              'KS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6932,9 +12911,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_Jump yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_Jump yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_Jump that Python can read are attributes, 1 in
+    all: 'offset'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -6979,6 +12959,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_Jump, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    offset = Field()
 
     #  Virtual Variables
 
@@ -6986,9 +12973,32 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @offset.GET
+    def _getOffset(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_Jump::offset'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_Jump::offset
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr10instr_Jump6offset',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @offset.SET
+    def _setOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_Jump::offset'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('offset', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_Jump::offset
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr10instr_Jump6offset', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6998,9 +13008,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_Jump:
+      """
+      Gives a new QV4::Moth::Instr::instr_Jump made by Qt's copy constructor:
+      a C++ QV4::Moth::Instr::instr_Jump of its own, which Python owns,
+      holding what this one holds.
+      """
+      return Instr.instr_Jump(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_Jump:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_Jump whole."""
+      return Instr.instr_Jump(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Jump::instr_Jump()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_jump.html#instr_Jump
+      """
+      #  QV4::Moth::Instr::instr_Jump::instr_Jump()
+      self._noteCreation(Instr.instr_Jump, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr10instr_JumpC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_Jump) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Jump::instr_Jump(const
+      QV4::Moth::Instr::instr_Jump &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_jump.html#instr_Jump
+
+      Parameters
+      ----------
+
+      other : Instr.instr_Jump
+        Passed on as a value: Qt reads the C++ QV4::Moth::Instr::instr_Jump,
+        which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_Jump::instr_Jump(const
+      #      QV4::Moth::Instr::instr_Jump &other)
+      self._noteCreation(Instr.instr_Jump, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr10instr_JumpC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7035,9 +13097,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_JumpFalse yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_JumpFalse yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_JumpFalse that Python can read are attributes, 1
+    in all: 'offset'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -7083,6 +13146,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_JumpFalse, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    offset = Field()
 
     #  Virtual Variables
 
@@ -7090,9 +13160,33 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @offset.GET
+    def _getOffset(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_JumpFalse::offset'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_JumpFalse::offset
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr15instr_JumpFalse6offset',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @offset.SET
+    def _setOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_JumpFalse::offset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('offset', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_JumpFalse::offset
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr15instr_JumpFalse6offset', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7102,9 +13196,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_JumpFalse:
+      """
+      Gives a new QV4::Moth::Instr::instr_JumpFalse made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_JumpFalse of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_JumpFalse(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_JumpFalse:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_JumpFalse whole."""
+      return Instr.instr_JumpFalse(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_JumpFalse::instr_JumpFalse()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_jumpfalse.html
+      """
+      #  QV4::Moth::Instr::instr_JumpFalse::instr_JumpFalse()
+      self._noteCreation(Instr.instr_JumpFalse, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr15instr_JumpFalseC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_JumpFalse) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_JumpFalse::instr_JumpFalse(const
+      QV4::Moth::Instr::instr_JumpFalse &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_jumpfalse.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_JumpFalse
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_JumpFalse, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_JumpFalse::instr_JumpFalse(const
+      #      QV4::Moth::Instr::instr_JumpFalse &other)
+      self._noteCreation(Instr.instr_JumpFalse, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr15instr_JumpFalseC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7140,9 +13286,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_JumpNoException yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_JumpNoException yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_JumpNoException that Python can read are
+    attributes, 1 in all: 'offset'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -7191,6 +13338,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_JumpNoException, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    offset = Field()
 
     #  Virtual Variables
 
@@ -7198,9 +13352,36 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @offset.GET
+    def _getOffset(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_JumpNoException::offset'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_JumpNoException::offset
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr21instr_JumpNoException6offset',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @offset.SET
+    def _setOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_JumpNoException::offset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('offset', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_JumpNoException::offset
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr21instr_JumpNoException6offset', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7210,9 +13391,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_JumpNoException:
+      """
+      Gives a new QV4::Moth::Instr::instr_JumpNoException made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_JumpNoException of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_JumpNoException(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_JumpNoException:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_JumpNoException whole."""
+      return Instr.instr_JumpNoException(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_JumpNoException::instr_JumpNoException()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_jumpnoexception.html
+      """
+      #  QV4::Moth::Instr::instr_JumpNoException::instr_JumpNoException()
+      self._noteCreation(Instr.instr_JumpNoException, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr21instr_JumpNoExceptionC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_JumpNoException) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_JumpNoException::instr_JumpNoException(const
+      QV4::Moth::Instr::instr_JumpNoException &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_jumpnoexception.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_JumpNoException
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_JumpNoException, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_JumpNoException::instr_JumpNoException(const
+      #      QV4::Moth::Instr::instr_JumpNoException &other)
+      self._noteCreation(Instr.instr_JumpNoException, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr21instr_JumpNoExceptionC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7248,9 +13481,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_JumpNotUndefined yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_JumpNotUndefined yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_JumpNotUndefined that Python can read are
+    attributes, 1 in all: 'offset'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -7300,6 +13534,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_JumpNotUndefined,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    offset = Field()
 
     #  Virtual Variables
 
@@ -7307,9 +13548,36 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @offset.GET
+    def _getOffset(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_JumpNotUndefined::offset'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_JumpNotUndefined::offset
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr22instr_JumpNotUndefined6offset',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @offset.SET
+    def _setOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_JumpNotUndefined::offset'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('offset', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_JumpNotUndefined::offset
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr22instr_JumpNotUndefined6offset', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7319,9 +13587,62 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_JumpNotUndefined:
+      """
+      Gives a new QV4::Moth::Instr::instr_JumpNotUndefined made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_JumpNotUndefined of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_JumpNotUndefined(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_JumpNotUndefined:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_JumpNotUndefined whole."""
+      return Instr.instr_JumpNotUndefined(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_JumpNotUndefined::instr_JumpNotUndefined()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_jumpnotundefined.html
+      """
+      #  QV4::Moth::Instr::instr_JumpNotUndefined::instr_JumpNotUndefined()
+      self._noteCreation(Instr.instr_JumpNotUndefined, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr22instr_JumpNotUndefinedC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_JumpNotUndefined) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_JumpNotUndefined::instr_JumpNotUndefined(const
+      QV4::Moth::Instr::instr_JumpNotUndefined &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_jumpnotundefined.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_JumpNotUndefined
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_JumpNotUndefined, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_JumpNotUndefined::
+      #      instr_JumpNotUndefined(const
+      #      QV4::Moth::Instr::instr_JumpNotUndefined &other)
+      self._noteCreation(Instr.instr_JumpNotUndefined, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr22instr_JumpNotUndefinedC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7356,9 +13677,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_JumpTrue yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_JumpTrue yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_JumpTrue that Python can read are attributes, 1
+    in all: 'offset'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -7404,6 +13726,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_JumpTrue, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    offset = Field()
 
     #  Virtual Variables
 
@@ -7411,9 +13740,32 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @offset.GET
+    def _getOffset(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_JumpTrue::offset'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_JumpTrue::offset
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr14instr_JumpTrue6offset',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @offset.SET
+    def _setOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_JumpTrue::offset'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('offset', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_JumpTrue::offset
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr14instr_JumpTrue6offset', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7423,9 +13775,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_JumpTrue:
+      """
+      Gives a new QV4::Moth::Instr::instr_JumpTrue made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_JumpTrue of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_JumpTrue(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_JumpTrue:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_JumpTrue whole."""
+      return Instr.instr_JumpTrue(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_JumpTrue::instr_JumpTrue()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_jumptrue.html
+      """
+      #  QV4::Moth::Instr::instr_JumpTrue::instr_JumpTrue()
+      self._noteCreation(Instr.instr_JumpTrue, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr14instr_JumpTrueC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_JumpTrue) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_JumpTrue::instr_JumpTrue(const
+      QV4::Moth::Instr::instr_JumpTrue &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_jumptrue.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_JumpTrue
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_JumpTrue, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_JumpTrue::instr_JumpTrue(const
+      #      QV4::Moth::Instr::instr_JumpTrue &other)
+      self._noteCreation(Instr.instr_JumpTrue, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr14instr_JumpTrueC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7460,9 +13864,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_LoadClosure yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_LoadClosure yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_LoadClosure that Python can read are attributes,
+    1 in all: 'value'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -7508,6 +13913,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_LoadClosure, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    value = Field()
 
     #  Virtual Variables
 
@@ -7515,9 +13927,35 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @value.GET
+    def _getValue(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_LoadClosure::value'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_LoadClosure::value
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr17instr_LoadClosure5value',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @value.SET
+    def _setValue(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_LoadClosure::value'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('value', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_LoadClosure::value
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr17instr_LoadClosure5value', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7527,9 +13965,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_LoadClosure:
+      """
+      Gives a new QV4::Moth::Instr::instr_LoadClosure made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_LoadClosure of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_LoadClosure(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_LoadClosure:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_LoadClosure whole."""
+      return Instr.instr_LoadClosure(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadClosure::instr_LoadClosure()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadclosure.html
+      """
+      #  QV4::Moth::Instr::instr_LoadClosure::instr_LoadClosure()
+      self._noteCreation(Instr.instr_LoadClosure, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr17instr_LoadClosureC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_LoadClosure) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadClosure::instr_LoadClosure(const
+      QV4::Moth::Instr::instr_LoadClosure &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadclosure.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_LoadClosure
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_LoadClosure, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_LoadClosure::instr_LoadClosure(const
+      #      QV4::Moth::Instr::instr_LoadClosure &other)
+      self._noteCreation(Instr.instr_LoadClosure, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr17instr_LoadClosureC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7564,9 +14054,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_LoadConst yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_LoadConst yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_LoadConst that Python can read are attributes, 1
+    in all: 'index'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -7612,6 +14103,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_LoadConst, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    index = Field()
 
     #  Virtual Variables
 
@@ -7619,9 +14117,32 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_LoadConst::index'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_LoadConst::index
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr15instr_LoadConst5index',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_LoadConst::index'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_LoadConst::index
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr15instr_LoadConst5index', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7631,9 +14152,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_LoadConst:
+      """
+      Gives a new QV4::Moth::Instr::instr_LoadConst made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_LoadConst of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_LoadConst(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_LoadConst:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_LoadConst whole."""
+      return Instr.instr_LoadConst(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadConst::instr_LoadConst()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadconst.html
+      """
+      #  QV4::Moth::Instr::instr_LoadConst::instr_LoadConst()
+      self._noteCreation(Instr.instr_LoadConst, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr15instr_LoadConstC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_LoadConst) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadConst::instr_LoadConst(const
+      QV4::Moth::Instr::instr_LoadConst &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadconst.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_LoadConst
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_LoadConst, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_LoadConst::instr_LoadConst(const
+      #      QV4::Moth::Instr::instr_LoadConst &other)
+      self._noteCreation(Instr.instr_LoadConst, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr15instr_LoadConstC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7668,9 +14241,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_LoadElement yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_LoadElement yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_LoadElement that Python can read are attributes,
+    1 in all: 'base'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -7716,6 +14290,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_LoadElement, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    base = Field()
 
     #  Virtual Variables
 
@@ -7723,9 +14304,33 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @base.GET
+    def _getBase(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_LoadElement::base'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_LoadElement::base
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr17instr_LoadElement4base',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @base.SET
+    def _setBase(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_LoadElement::base'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('base', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_LoadElement::base
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr17instr_LoadElement4base', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7735,9 +14340,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_LoadElement:
+      """
+      Gives a new QV4::Moth::Instr::instr_LoadElement made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_LoadElement of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_LoadElement(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_LoadElement:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_LoadElement whole."""
+      return Instr.instr_LoadElement(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadElement::instr_LoadElement()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadelement.html
+      """
+      #  QV4::Moth::Instr::instr_LoadElement::instr_LoadElement()
+      self._noteCreation(Instr.instr_LoadElement, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr17instr_LoadElementC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_LoadElement) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadElement::instr_LoadElement(const
+      QV4::Moth::Instr::instr_LoadElement &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadelement.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_LoadElement
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_LoadElement, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_LoadElement::instr_LoadElement(const
+      #      QV4::Moth::Instr::instr_LoadElement &other)
+      self._noteCreation(Instr.instr_LoadElement, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr17instr_LoadElementC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7772,9 +14429,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_LoadFalse yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_LoadFalse yet. It can be made
+    from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -7839,9 +14495,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_LoadFalse:
+      """
+      Gives a new QV4::Moth::Instr::instr_LoadFalse made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_LoadFalse of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_LoadFalse(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_LoadFalse:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_LoadFalse whole."""
+      return Instr.instr_LoadFalse(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadFalse::instr_LoadFalse()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadfalse.html
+      """
+      #  QV4::Moth::Instr::instr_LoadFalse::instr_LoadFalse()
+      self._noteCreation(Instr.instr_LoadFalse, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr15instr_LoadFalseC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_LoadFalse) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadFalse::instr_LoadFalse(const
+      QV4::Moth::Instr::instr_LoadFalse &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadfalse.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_LoadFalse
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_LoadFalse, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_LoadFalse::instr_LoadFalse(const
+      #      QV4::Moth::Instr::instr_LoadFalse &other)
+      self._noteCreation(Instr.instr_LoadFalse, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr15instr_LoadFalseC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7877,9 +14585,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_LoadGlobalLookup yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_LoadGlobalLookup yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_LoadGlobalLookup that Python can read are
+    attributes, 1 in all: 'index'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -7929,6 +14638,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_LoadGlobalLookup,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    index = Field()
 
     #  Virtual Variables
 
@@ -7936,9 +14652,36 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_LoadGlobalLookup::index'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_LoadGlobalLookup::index
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr22instr_LoadGlobalLookup5index',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_LoadGlobalLookup::index'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_LoadGlobalLookup::index
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr22instr_LoadGlobalLookup5index', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7948,9 +14691,62 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_LoadGlobalLookup:
+      """
+      Gives a new QV4::Moth::Instr::instr_LoadGlobalLookup made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_LoadGlobalLookup of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_LoadGlobalLookup(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_LoadGlobalLookup:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_LoadGlobalLookup whole."""
+      return Instr.instr_LoadGlobalLookup(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadGlobalLookup::instr_LoadGlobalLookup()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadgloballookup.html
+      """
+      #  QV4::Moth::Instr::instr_LoadGlobalLookup::instr_LoadGlobalLookup()
+      self._noteCreation(Instr.instr_LoadGlobalLookup, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr22instr_LoadGlobalLookupC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_LoadGlobalLookup) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadGlobalLookup::instr_LoadGlobalLookup(const
+      QV4::Moth::Instr::instr_LoadGlobalLookup &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadgloballookup.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_LoadGlobalLookup
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_LoadGlobalLookup, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_LoadGlobalLookup::
+      #      instr_LoadGlobalLookup(const
+      #      QV4::Moth::Instr::instr_LoadGlobalLookup &other)
+      self._noteCreation(Instr.instr_LoadGlobalLookup, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr22instr_LoadGlobalLookupC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7985,9 +14781,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_LoadImport yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_LoadImport yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_LoadImport that Python can read are attributes, 1
+    in all: 'index'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -8033,6 +14830,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_LoadImport, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    index = Field()
 
     #  Virtual Variables
 
@@ -8040,9 +14844,33 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_LoadImport::index'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_LoadImport::index
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr16instr_LoadImport5index',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_LoadImport::index'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_LoadImport::index
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr16instr_LoadImport5index', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8052,9 +14880,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_LoadImport:
+      """
+      Gives a new QV4::Moth::Instr::instr_LoadImport made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_LoadImport of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_LoadImport(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_LoadImport:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_LoadImport whole."""
+      return Instr.instr_LoadImport(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadImport::instr_LoadImport()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadimport.html
+      """
+      #  QV4::Moth::Instr::instr_LoadImport::instr_LoadImport()
+      self._noteCreation(Instr.instr_LoadImport, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr16instr_LoadImportC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_LoadImport) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadImport::instr_LoadImport(const
+      QV4::Moth::Instr::instr_LoadImport &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadimport.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_LoadImport
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_LoadImport, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_LoadImport::instr_LoadImport(const
+      #      QV4::Moth::Instr::instr_LoadImport &other)
+      self._noteCreation(Instr.instr_LoadImport, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr16instr_LoadImportC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8089,9 +14969,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_LoadInt yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_LoadInt yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_LoadInt that Python can read are attributes, 1 in
+    all: 'value'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -8137,6 +15018,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_LoadInt, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    value = Field()
 
     #  Virtual Variables
 
@@ -8144,9 +15032,32 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @value.GET
+    def _getValue(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_LoadInt::value'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_LoadInt::value
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr13instr_LoadInt5value',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @value.SET
+    def _setValue(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_LoadInt::value'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('value', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_LoadInt::value
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr13instr_LoadInt5value', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8156,9 +15067,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_LoadInt:
+      """
+      Gives a new QV4::Moth::Instr::instr_LoadInt made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_LoadInt of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_LoadInt(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_LoadInt:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_LoadInt whole."""
+      return Instr.instr_LoadInt(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadInt::instr_LoadInt()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadint.html#instr_LoadInt
+      """
+      #  QV4::Moth::Instr::instr_LoadInt::instr_LoadInt()
+      self._noteCreation(Instr.instr_LoadInt, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr13instr_LoadIntC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_LoadInt) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadInt::instr_LoadInt(const
+      QV4::Moth::Instr::instr_LoadInt &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadint.html#instr_LoadInt
+
+      Parameters
+      ----------
+
+      other : Instr.instr_LoadInt
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_LoadInt, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_LoadInt::instr_LoadInt(const
+      #      QV4::Moth::Instr::instr_LoadInt &other)
+      self._noteCreation(Instr.instr_LoadInt, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr13instr_LoadIntC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8193,9 +15156,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_LoadLocal yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_LoadLocal yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_LoadLocal that Python can read are attributes, 1
+    in all: 'index'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -8241,6 +15205,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_LoadLocal, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    index = Field()
 
     #  Virtual Variables
 
@@ -8248,9 +15219,32 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_LoadLocal::index'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_LoadLocal::index
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr15instr_LoadLocal5index',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_LoadLocal::index'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_LoadLocal::index
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr15instr_LoadLocal5index', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8260,9 +15254,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_LoadLocal:
+      """
+      Gives a new QV4::Moth::Instr::instr_LoadLocal made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_LoadLocal of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_LoadLocal(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_LoadLocal:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_LoadLocal whole."""
+      return Instr.instr_LoadLocal(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadLocal::instr_LoadLocal()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadlocal.html
+      """
+      #  QV4::Moth::Instr::instr_LoadLocal::instr_LoadLocal()
+      self._noteCreation(Instr.instr_LoadLocal, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr15instr_LoadLocalC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_LoadLocal) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadLocal::instr_LoadLocal(const
+      QV4::Moth::Instr::instr_LoadLocal &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadlocal.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_LoadLocal
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_LoadLocal, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_LoadLocal::instr_LoadLocal(const
+      #      QV4::Moth::Instr::instr_LoadLocal &other)
+      self._noteCreation(Instr.instr_LoadLocal, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr15instr_LoadLocalC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8297,9 +15343,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_LoadName yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_LoadName yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_LoadName that Python can read are attributes, 1
+    in all: 'name'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -8345,6 +15392,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_LoadName, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    name = Field()
 
     #  Virtual Variables
 
@@ -8352,9 +15406,32 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_LoadName::name'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_LoadName::name
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr14instr_LoadName4name',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_LoadName::name'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('name', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_LoadName::name
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr14instr_LoadName4name', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8364,9 +15441,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_LoadName:
+      """
+      Gives a new QV4::Moth::Instr::instr_LoadName made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_LoadName of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_LoadName(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_LoadName:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_LoadName whole."""
+      return Instr.instr_LoadName(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadName::instr_LoadName()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadname.html
+      """
+      #  QV4::Moth::Instr::instr_LoadName::instr_LoadName()
+      self._noteCreation(Instr.instr_LoadName, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr14instr_LoadNameC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_LoadName) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadName::instr_LoadName(const
+      QV4::Moth::Instr::instr_LoadName &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadname.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_LoadName
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_LoadName, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_LoadName::instr_LoadName(const
+      #      QV4::Moth::Instr::instr_LoadName &other)
+      self._noteCreation(Instr.instr_LoadName, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr14instr_LoadNameC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8401,9 +15530,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_LoadNull yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_LoadNull yet. It can be made
+    from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -8468,9 +15596,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_LoadNull:
+      """
+      Gives a new QV4::Moth::Instr::instr_LoadNull made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_LoadNull of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_LoadNull(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_LoadNull:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_LoadNull whole."""
+      return Instr.instr_LoadNull(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadNull::instr_LoadNull()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadnull.html
+      """
+      #  QV4::Moth::Instr::instr_LoadNull::instr_LoadNull()
+      self._noteCreation(Instr.instr_LoadNull, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr14instr_LoadNullC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_LoadNull) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadNull::instr_LoadNull(const
+      QV4::Moth::Instr::instr_LoadNull &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadnull.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_LoadNull
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_LoadNull, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_LoadNull::instr_LoadNull(const
+      #      QV4::Moth::Instr::instr_LoadNull &other)
+      self._noteCreation(Instr.instr_LoadNull, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr14instr_LoadNullC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8506,9 +15686,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_LoadOptionalProperty yet.
-    None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_LoadOptionalProperty yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QV4::Moth::Instr::instr_LoadOptionalProperty that Python can read
+    are attributes, 2 in all: 'name', 'offset'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -8557,6 +15738,14 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_LoadOptionalProperty,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    name = Field()
+    offset = Field()
 
     #  Virtual Variables
 
@@ -8564,9 +15753,65 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_LoadOptionalProperty::name'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_LoadOptionalProperty::name
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr26instr_LoadOptionalProperty4name',
+      )
+
+    @offset.GET
+    def _getOffset(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_LoadOptionalProperty::offset'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_LoadOptionalProperty::offset
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr26instr_LoadOptionalProperty6offset',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_LoadOptionalProperty::name'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('name', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_LoadOptionalProperty::name
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr26instr_LoadOptionalProperty4name',
+          value,
+      )
+
+    @offset.SET
+    def _setOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_LoadOptionalProperty::offset'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('offset', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_LoadOptionalProperty::offset
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr26instr_LoadOptionalProperty6offset',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8576,9 +15821,67 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_LoadOptionalProperty:
+      """
+      Gives a new QV4::Moth::Instr::instr_LoadOptionalProperty made by Qt's
+      copy constructor: a C++ QV4::Moth::Instr::instr_LoadOptionalProperty of
+      its own, which Python owns, holding what this one holds.
+      """
+      return Instr.instr_LoadOptionalProperty(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_LoadOptionalProperty:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_LoadOptionalProperty whole."""
+      return Instr.instr_LoadOptionalProperty(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadOptionalProperty::
+      instr_LoadOptionalProperty()', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadoptionalproperty.html
+      """
+      #  QV4::Moth::Instr::instr_LoadOptionalProperty::
+      #      instr_LoadOptionalProperty()
+      self._noteCreation(
+          Instr.instr_LoadOptionalProperty, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr26instr_LoadOptionalPropertyC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_LoadOptionalProperty) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadOptionalProperty::
+      instr_LoadOptionalProperty(const
+      QV4::Moth::Instr::instr_LoadOptionalProperty &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadoptionalproperty.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_LoadOptionalProperty
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_LoadOptionalProperty, which stays Python's
+        own.
+      """
+      #  QV4::Moth::Instr::instr_LoadOptionalProperty::
+      #      instr_LoadOptionalProperty(const
+      #      QV4::Moth::Instr::instr_LoadOptionalProperty &other)
+      self._noteCreation(
+          Instr.instr_LoadOptionalProperty, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr26instr_LoadOptionalPropertyC1ERKS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8614,9 +15917,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_LoadProperty yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_LoadProperty yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_LoadProperty that Python can read are attributes,
+    1 in all: 'name'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -8663,6 +15967,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_LoadProperty, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    name = Field()
 
     #  Virtual Variables
 
@@ -8670,9 +15981,35 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_LoadProperty::name'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_LoadProperty::name
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr18instr_LoadProperty4name',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_LoadProperty::name'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('name', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_LoadProperty::name
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr18instr_LoadProperty4name', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8682,9 +16019,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_LoadProperty:
+      """
+      Gives a new QV4::Moth::Instr::instr_LoadProperty made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_LoadProperty of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_LoadProperty(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_LoadProperty:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_LoadProperty whole."""
+      return Instr.instr_LoadProperty(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadProperty::instr_LoadProperty()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadproperty.html
+      """
+      #  QV4::Moth::Instr::instr_LoadProperty::instr_LoadProperty()
+      self._noteCreation(Instr.instr_LoadProperty, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr18instr_LoadPropertyC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_LoadProperty) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadProperty::instr_LoadProperty(const
+      QV4::Moth::Instr::instr_LoadProperty &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadproperty.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_LoadProperty
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_LoadProperty, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_LoadProperty::instr_LoadProperty(const
+      #      QV4::Moth::Instr::instr_LoadProperty &other)
+      self._noteCreation(Instr.instr_LoadProperty, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr18instr_LoadPropertyC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8723,8 +16112,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QV4::Moth::Instr::instr_LoadQmlContextPropertyLookup
-    yet. None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    yet. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QV4::Moth::Instr::instr_LoadQmlContextPropertyLookup that
+    Python can read are attributes, 1 in all: 'index'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -8775,6 +16166,14 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QV4::Moth::Instr::instr_LoadQmlContextPropertyLookup, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    index = Field()
 
     #  Virtual Variables
 
@@ -8782,9 +16181,39 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_LoadQmlContextPropertyLookup::index'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_LoadQmlContextPropertyLookup::index
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr34instr_LoadQmlContextPropertyLookup5i'
+          'ndex',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_LoadQmlContextPropertyLookup::index'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_LoadQmlContextPropertyLookup::index
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr34instr_LoadQmlContextPropertyLookup5i'
+          'ndex',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8794,9 +16223,74 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_LoadQmlContextPropertyLookup:
+      """
+      Gives a new QV4::Moth::Instr::instr_LoadQmlContextPropertyLookup made
+      by Qt's copy constructor: a C++
+      QV4::Moth::Instr::instr_LoadQmlContextPropertyLookup of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_LoadQmlContextPropertyLookup(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_LoadQmlContextPropertyLookup:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_LoadQmlContextPropertyLookup whole."""
+      return Instr.instr_LoadQmlContextPropertyLookup(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadQmlContextPropertyLookup::
+      instr_LoadQmlContextPropertyLookup()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadqmlcontextpropertylookup.html
+      """
+      #  QV4::Moth::Instr::instr_LoadQmlContextPropertyLookup::
+      #      instr_LoadQmlContextPropertyLookup()
+      self._noteCreation(
+          Instr.instr_LoadQmlContextPropertyLookup, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr34instr_LoadQmlContextPropertyLookup'
+              'C1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: Instr.instr_LoadQmlContextPropertyLookup,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadQmlContextPropertyLookup::
+      instr_LoadQmlContextPropertyLookup(const
+      QV4::Moth::Instr::instr_LoadQmlContextPropertyLookup &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadqmlcontextpropertylookup.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_LoadQmlContextPropertyLookup
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_LoadQmlContextPropertyLookup, which stays
+        Python's own.
+      """
+      #  QV4::Moth::Instr::instr_LoadQmlContextPropertyLookup::
+      #      instr_LoadQmlContextPropertyLookup(const
+      #      QV4::Moth::Instr::instr_LoadQmlContextPropertyLookup &other)
+      self._noteCreation(
+          Instr.instr_LoadQmlContextPropertyLookup, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr34instr_LoadQmlContextPropertyLookup'
+              'C1ERKS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8831,9 +16325,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_LoadReg yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_LoadReg yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_LoadReg that Python can read are attributes, 1 in
+    all: 'reg'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -8879,6 +16374,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_LoadReg, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    reg = Field()
 
     #  Virtual Variables
 
@@ -8886,9 +16388,32 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @reg.GET
+    def _getReg(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_LoadReg::reg'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_LoadReg::reg
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr13instr_LoadReg3reg',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @reg.SET
+    def _setReg(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_LoadReg::reg'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('reg', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_LoadReg::reg
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr13instr_LoadReg3reg', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8898,9 +16423,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_LoadReg:
+      """
+      Gives a new QV4::Moth::Instr::instr_LoadReg made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_LoadReg of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_LoadReg(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_LoadReg:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_LoadReg whole."""
+      return Instr.instr_LoadReg(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadReg::instr_LoadReg()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadreg.html#instr_LoadReg
+      """
+      #  QV4::Moth::Instr::instr_LoadReg::instr_LoadReg()
+      self._noteCreation(Instr.instr_LoadReg, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr13instr_LoadRegC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_LoadReg) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadReg::instr_LoadReg(const
+      QV4::Moth::Instr::instr_LoadReg &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadreg.html#instr_LoadReg
+
+      Parameters
+      ----------
+
+      other : Instr.instr_LoadReg
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_LoadReg, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_LoadReg::instr_LoadReg(const
+      #      QV4::Moth::Instr::instr_LoadReg &other)
+      self._noteCreation(Instr.instr_LoadReg, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr13instr_LoadRegC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8936,9 +16513,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_LoadRuntimeString yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_LoadRuntimeString yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_LoadRuntimeString that Python can read are
+    attributes, 1 in all: 'stringId'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -8988,6 +16566,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_LoadRuntimeString,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    stringId = Field()
 
     #  Virtual Variables
 
@@ -8995,9 +16580,37 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @stringId.GET
+    def _getStringId(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_LoadRuntimeString::stringId'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_LoadRuntimeString::stringId
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr23instr_LoadRuntimeString8stringId',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @stringId.SET
+    def _setStringId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_LoadRuntimeString::stringId'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('stringId', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_LoadRuntimeString::stringId
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr23instr_LoadRuntimeString8stringId',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9007,9 +16620,62 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_LoadRuntimeString:
+      """
+      Gives a new QV4::Moth::Instr::instr_LoadRuntimeString made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_LoadRuntimeString of its
+      own, which Python owns, holding what this one holds.
+      """
+      return Instr.instr_LoadRuntimeString(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_LoadRuntimeString:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_LoadRuntimeString whole."""
+      return Instr.instr_LoadRuntimeString(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadRuntimeString::instr_LoadRuntimeString()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadruntimestring.html
+      """
+      #  QV4::Moth::Instr::instr_LoadRuntimeString::instr_LoadRuntimeString()
+      self._noteCreation(Instr.instr_LoadRuntimeString, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr23instr_LoadRuntimeStringC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_LoadRuntimeString) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadRuntimeString::instr_LoadRuntimeString(
+      const QV4::Moth::Instr::instr_LoadRuntimeString &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadruntimestring.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_LoadRuntimeString
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_LoadRuntimeString, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_LoadRuntimeString::
+      #      instr_LoadRuntimeString(const
+      #      QV4::Moth::Instr::instr_LoadRuntimeString &other)
+      self._noteCreation(Instr.instr_LoadRuntimeString, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr23instr_LoadRuntimeStringC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9045,9 +16711,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_LoadScopedLocal yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_LoadScopedLocal yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_LoadScopedLocal that Python can read are
+    attributes, 2 in all: 'scope', 'index'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -9096,6 +16763,14 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_LoadScopedLocal, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    scope = Field()
+    index = Field()
 
     #  Virtual Variables
 
@@ -9103,9 +16778,63 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @scope.GET
+    def _getScope(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_LoadScopedLocal::scope'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_LoadScopedLocal::scope
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr21instr_LoadScopedLocal5scope',
+      )
+
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_LoadScopedLocal::index'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_LoadScopedLocal::index
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr21instr_LoadScopedLocal5index',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @scope.SET
+    def _setScope(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_LoadScopedLocal::scope'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('scope', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_LoadScopedLocal::scope
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr21instr_LoadScopedLocal5scope', value,
+      )
+
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_LoadScopedLocal::index'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_LoadScopedLocal::index
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr21instr_LoadScopedLocal5index', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9115,9 +16844,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_LoadScopedLocal:
+      """
+      Gives a new QV4::Moth::Instr::instr_LoadScopedLocal made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_LoadScopedLocal of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_LoadScopedLocal(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_LoadScopedLocal:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_LoadScopedLocal whole."""
+      return Instr.instr_LoadScopedLocal(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadScopedLocal::instr_LoadScopedLocal()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadscopedlocal.html
+      """
+      #  QV4::Moth::Instr::instr_LoadScopedLocal::instr_LoadScopedLocal()
+      self._noteCreation(Instr.instr_LoadScopedLocal, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr21instr_LoadScopedLocalC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_LoadScopedLocal) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadScopedLocal::instr_LoadScopedLocal(const
+      QV4::Moth::Instr::instr_LoadScopedLocal &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadscopedlocal.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_LoadScopedLocal
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_LoadScopedLocal, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_LoadScopedLocal::instr_LoadScopedLocal(const
+      #      QV4::Moth::Instr::instr_LoadScopedLocal &other)
+      self._noteCreation(Instr.instr_LoadScopedLocal, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr21instr_LoadScopedLocalC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9153,9 +16934,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_LoadSuperConstructor yet.
-    None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_LoadSuperConstructor yet. It
+    can be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -9223,9 +17003,67 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_LoadSuperConstructor:
+      """
+      Gives a new QV4::Moth::Instr::instr_LoadSuperConstructor made by Qt's
+      copy constructor: a C++ QV4::Moth::Instr::instr_LoadSuperConstructor of
+      its own, which Python owns, holding what this one holds.
+      """
+      return Instr.instr_LoadSuperConstructor(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_LoadSuperConstructor:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_LoadSuperConstructor whole."""
+      return Instr.instr_LoadSuperConstructor(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadSuperConstructor::
+      instr_LoadSuperConstructor()', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadsuperconstructor.html
+      """
+      #  QV4::Moth::Instr::instr_LoadSuperConstructor::
+      #      instr_LoadSuperConstructor()
+      self._noteCreation(
+          Instr.instr_LoadSuperConstructor, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr26instr_LoadSuperConstructorC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_LoadSuperConstructor) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadSuperConstructor::
+      instr_LoadSuperConstructor(const
+      QV4::Moth::Instr::instr_LoadSuperConstructor &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadsuperconstructor.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_LoadSuperConstructor
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_LoadSuperConstructor, which stays Python's
+        own.
+      """
+      #  QV4::Moth::Instr::instr_LoadSuperConstructor::
+      #      instr_LoadSuperConstructor(const
+      #      QV4::Moth::Instr::instr_LoadSuperConstructor &other)
+      self._noteCreation(
+          Instr.instr_LoadSuperConstructor, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr26instr_LoadSuperConstructorC1ERKS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9261,9 +17099,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_LoadSuperProperty yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_LoadSuperProperty yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_LoadSuperProperty that Python can read are
+    attributes, 1 in all: 'property'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -9313,6 +17152,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_LoadSuperProperty,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    property = Field()
 
     #  Virtual Variables
 
@@ -9320,9 +17166,37 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @property.GET
+    def _getProperty(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_LoadSuperProperty::property'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_LoadSuperProperty::property
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr23instr_LoadSuperProperty8property',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @property.SET
+    def _setProperty(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_LoadSuperProperty::property'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('property', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_LoadSuperProperty::property
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr23instr_LoadSuperProperty8property',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9332,9 +17206,62 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_LoadSuperProperty:
+      """
+      Gives a new QV4::Moth::Instr::instr_LoadSuperProperty made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_LoadSuperProperty of its
+      own, which Python owns, holding what this one holds.
+      """
+      return Instr.instr_LoadSuperProperty(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_LoadSuperProperty:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_LoadSuperProperty whole."""
+      return Instr.instr_LoadSuperProperty(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadSuperProperty::instr_LoadSuperProperty()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadsuperproperty.html
+      """
+      #  QV4::Moth::Instr::instr_LoadSuperProperty::instr_LoadSuperProperty()
+      self._noteCreation(Instr.instr_LoadSuperProperty, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr23instr_LoadSuperPropertyC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_LoadSuperProperty) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadSuperProperty::instr_LoadSuperProperty(
+      const QV4::Moth::Instr::instr_LoadSuperProperty &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadsuperproperty.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_LoadSuperProperty
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_LoadSuperProperty, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_LoadSuperProperty::
+      #      instr_LoadSuperProperty(const
+      #      QV4::Moth::Instr::instr_LoadSuperProperty &other)
+      self._noteCreation(Instr.instr_LoadSuperProperty, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr23instr_LoadSuperPropertyC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9369,9 +17296,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_LoadTrue yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_LoadTrue yet. It can be made
+    from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -9436,9 +17362,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_LoadTrue:
+      """
+      Gives a new QV4::Moth::Instr::instr_LoadTrue made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_LoadTrue of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_LoadTrue(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_LoadTrue:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_LoadTrue whole."""
+      return Instr.instr_LoadTrue(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadTrue::instr_LoadTrue()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadtrue.html
+      """
+      #  QV4::Moth::Instr::instr_LoadTrue::instr_LoadTrue()
+      self._noteCreation(Instr.instr_LoadTrue, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr14instr_LoadTrueC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_LoadTrue) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadTrue::instr_LoadTrue(const
+      QV4::Moth::Instr::instr_LoadTrue &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadtrue.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_LoadTrue
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_LoadTrue, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_LoadTrue::instr_LoadTrue(const
+      #      QV4::Moth::Instr::instr_LoadTrue &other)
+      self._noteCreation(Instr.instr_LoadTrue, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr14instr_LoadTrueC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9474,9 +17452,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_LoadUndefined yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_LoadUndefined yet. It can be
+    made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -9543,9 +17520,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_LoadUndefined:
+      """
+      Gives a new QV4::Moth::Instr::instr_LoadUndefined made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_LoadUndefined of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_LoadUndefined(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_LoadUndefined:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_LoadUndefined whole."""
+      return Instr.instr_LoadUndefined(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadUndefined::instr_LoadUndefined()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadundefined.html
+      """
+      #  QV4::Moth::Instr::instr_LoadUndefined::instr_LoadUndefined()
+      self._noteCreation(Instr.instr_LoadUndefined, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr19instr_LoadUndefinedC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_LoadUndefined) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadUndefined::instr_LoadUndefined(const
+      QV4::Moth::Instr::instr_LoadUndefined &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadundefined.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_LoadUndefined
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_LoadUndefined, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_LoadUndefined::instr_LoadUndefined(const
+      #      QV4::Moth::Instr::instr_LoadUndefined &other)
+      self._noteCreation(Instr.instr_LoadUndefined, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr19instr_LoadUndefinedC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9580,9 +17609,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_LoadZero yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_LoadZero yet. It can be made
+    from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -9647,9 +17675,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_LoadZero:
+      """
+      Gives a new QV4::Moth::Instr::instr_LoadZero made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_LoadZero of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_LoadZero(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_LoadZero:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_LoadZero whole."""
+      return Instr.instr_LoadZero(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadZero::instr_LoadZero()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadzero.html
+      """
+      #  QV4::Moth::Instr::instr_LoadZero::instr_LoadZero()
+      self._noteCreation(Instr.instr_LoadZero, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr14instr_LoadZeroC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_LoadZero) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_LoadZero::instr_LoadZero(const
+      QV4::Moth::Instr::instr_LoadZero &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_loadzero.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_LoadZero
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_LoadZero, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_LoadZero::instr_LoadZero(const
+      #      QV4::Moth::Instr::instr_LoadZero &other)
+      self._noteCreation(Instr.instr_LoadZero, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr14instr_LoadZeroC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9684,9 +17764,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_Mod yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_Mod yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_Mod that Python can read are attributes, 1 in
+    all: 'lhs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -9731,6 +17812,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_Mod, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    lhs = Field()
 
     #  Virtual Variables
 
@@ -9738,9 +17826,28 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @lhs.GET
+    def _getLhs(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_Mod::lhs'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_Mod::lhs
+      return self.uglySide.call('ritual_get_3QV44Moth5Instr9instr_Mod3lhs')
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @lhs.SET
+    def _setLhs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_Mod::lhs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('lhs', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_Mod::lhs
+      self.uglySide.call('ritual_set_3QV44Moth5Instr9instr_Mod3lhs', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9750,9 +17857,59 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_Mod:
+      """
+      Gives a new QV4::Moth::Instr::instr_Mod made by Qt's copy constructor:
+      a C++ QV4::Moth::Instr::instr_Mod of its own, which Python owns,
+      holding what this one holds.
+      """
+      return Instr.instr_Mod(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_Mod:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_Mod whole."""
+      return Instr.instr_Mod(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Mod::instr_Mod()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_mod.html#instr_Mod
+      """
+      #  QV4::Moth::Instr::instr_Mod::instr_Mod()
+      self._noteCreation(Instr.instr_Mod, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr9instr_ModC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_Mod) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Mod::instr_Mod(const
+      QV4::Moth::Instr::instr_Mod &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_mod.html#instr_Mod
+
+      Parameters
+      ----------
+
+      other : Instr.instr_Mod
+        Passed on as a value: Qt reads the C++ QV4::Moth::Instr::instr_Mod,
+        which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_Mod::instr_Mod(const
+      #      QV4::Moth::Instr::instr_Mod &other)
+      self._noteCreation(Instr.instr_Mod, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr9instr_ModC1ERKS2_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9787,9 +17944,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_MoveConst yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_MoveConst yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_MoveConst that Python can read are attributes, 2
+    in all: 'constIndex', 'destTemp'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -9835,6 +17993,14 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_MoveConst, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    constIndex = Field()
+    destTemp = Field()
 
     #  Virtual Variables
 
@@ -9842,9 +18008,63 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @constIndex.GET
+    def _getConstIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_MoveConst::constIndex'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_MoveConst::constIndex
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr15instr_MoveConst10constIndex',
+      )
+
+    @destTemp.GET
+    def _getDestTemp(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_MoveConst::destTemp'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_MoveConst::destTemp
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr15instr_MoveConst8destTemp',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @constIndex.SET
+    def _setConstIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_MoveConst::constIndex'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('constIndex', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_MoveConst::constIndex
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr15instr_MoveConst10constIndex', value,
+      )
+
+    @destTemp.SET
+    def _setDestTemp(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_MoveConst::destTemp'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('destTemp', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_MoveConst::destTemp
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr15instr_MoveConst8destTemp', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9854,9 +18074,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_MoveConst:
+      """
+      Gives a new QV4::Moth::Instr::instr_MoveConst made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_MoveConst of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_MoveConst(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_MoveConst:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_MoveConst whole."""
+      return Instr.instr_MoveConst(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_MoveConst::instr_MoveConst()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_moveconst.html
+      """
+      #  QV4::Moth::Instr::instr_MoveConst::instr_MoveConst()
+      self._noteCreation(Instr.instr_MoveConst, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr15instr_MoveConstC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_MoveConst) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_MoveConst::instr_MoveConst(const
+      QV4::Moth::Instr::instr_MoveConst &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_moveconst.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_MoveConst
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_MoveConst, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_MoveConst::instr_MoveConst(const
+      #      QV4::Moth::Instr::instr_MoveConst &other)
+      self._noteCreation(Instr.instr_MoveConst, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr15instr_MoveConstC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9891,9 +18163,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_MoveReg yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_MoveReg yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_MoveReg that Python can read are attributes, 2 in
+    all: 'srcReg', 'destReg'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -9939,6 +18212,14 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_MoveReg, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    srcReg = Field()
+    destReg = Field()
 
     #  Virtual Variables
 
@@ -9946,9 +18227,55 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @srcReg.GET
+    def _getSrcReg(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_MoveReg::srcReg'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_MoveReg::srcReg
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr13instr_MoveReg6srcReg',
+      )
+
+    @destReg.GET
+    def _getDestReg(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_MoveReg::destReg'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_MoveReg::destReg
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr13instr_MoveReg7destReg',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @srcReg.SET
+    def _setSrcReg(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_MoveReg::srcReg'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('srcReg', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_MoveReg::srcReg
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr13instr_MoveReg6srcReg', value,
+      )
+
+    @destReg.SET
+    def _setDestReg(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_MoveReg::destReg'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('destReg', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_MoveReg::destReg
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr13instr_MoveReg7destReg', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9958,9 +18285,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_MoveReg:
+      """
+      Gives a new QV4::Moth::Instr::instr_MoveReg made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_MoveReg of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_MoveReg(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_MoveReg:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_MoveReg whole."""
+      return Instr.instr_MoveReg(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_MoveReg::instr_MoveReg()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_movereg.html#instr_MoveReg
+      """
+      #  QV4::Moth::Instr::instr_MoveReg::instr_MoveReg()
+      self._noteCreation(Instr.instr_MoveReg, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr13instr_MoveRegC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_MoveReg) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_MoveReg::instr_MoveReg(const
+      QV4::Moth::Instr::instr_MoveReg &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_movereg.html#instr_MoveReg
+
+      Parameters
+      ----------
+
+      other : Instr.instr_MoveReg
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_MoveReg, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_MoveReg::instr_MoveReg(const
+      #      QV4::Moth::Instr::instr_MoveReg &other)
+      self._noteCreation(Instr.instr_MoveReg, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr13instr_MoveRegC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9995,9 +18374,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_MoveRegExp yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_MoveRegExp yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_MoveRegExp that Python can read are attributes, 2
+    in all: 'regExpId', 'destReg'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -10043,6 +18423,14 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_MoveRegExp, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    regExpId = Field()
+    destReg = Field()
 
     #  Virtual Variables
 
@@ -10050,9 +18438,63 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @regExpId.GET
+    def _getRegExpId(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_MoveRegExp::regExpId'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_MoveRegExp::regExpId
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr16instr_MoveRegExp8regExpId',
+      )
+
+    @destReg.GET
+    def _getDestReg(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_MoveRegExp::destReg'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_MoveRegExp::destReg
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr16instr_MoveRegExp7destReg',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @regExpId.SET
+    def _setRegExpId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_MoveRegExp::regExpId'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('regExpId', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_MoveRegExp::regExpId
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr16instr_MoveRegExp8regExpId', value,
+      )
+
+    @destReg.SET
+    def _setDestReg(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_MoveRegExp::destReg'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('destReg', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_MoveRegExp::destReg
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr16instr_MoveRegExp7destReg', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10062,9 +18504,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_MoveRegExp:
+      """
+      Gives a new QV4::Moth::Instr::instr_MoveRegExp made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_MoveRegExp of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_MoveRegExp(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_MoveRegExp:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_MoveRegExp whole."""
+      return Instr.instr_MoveRegExp(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_MoveRegExp::instr_MoveRegExp()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_moveregexp.html
+      """
+      #  QV4::Moth::Instr::instr_MoveRegExp::instr_MoveRegExp()
+      self._noteCreation(Instr.instr_MoveRegExp, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr16instr_MoveRegExpC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_MoveRegExp) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_MoveRegExp::instr_MoveRegExp(const
+      QV4::Moth::Instr::instr_MoveRegExp &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_moveregexp.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_MoveRegExp
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_MoveRegExp, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_MoveRegExp::instr_MoveRegExp(const
+      #      QV4::Moth::Instr::instr_MoveRegExp &other)
+      self._noteCreation(Instr.instr_MoveRegExp, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr16instr_MoveRegExpC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10099,9 +18593,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_Mul yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_Mul yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_Mul that Python can read are attributes, 1 in
+    all: 'lhs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -10146,6 +18641,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_Mul, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    lhs = Field()
 
     #  Virtual Variables
 
@@ -10153,9 +18655,28 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @lhs.GET
+    def _getLhs(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_Mul::lhs'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_Mul::lhs
+      return self.uglySide.call('ritual_get_3QV44Moth5Instr9instr_Mul3lhs')
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @lhs.SET
+    def _setLhs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_Mul::lhs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('lhs', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_Mul::lhs
+      self.uglySide.call('ritual_set_3QV44Moth5Instr9instr_Mul3lhs', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10165,9 +18686,59 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_Mul:
+      """
+      Gives a new QV4::Moth::Instr::instr_Mul made by Qt's copy constructor:
+      a C++ QV4::Moth::Instr::instr_Mul of its own, which Python owns,
+      holding what this one holds.
+      """
+      return Instr.instr_Mul(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_Mul:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_Mul whole."""
+      return Instr.instr_Mul(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Mul::instr_Mul()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_mul.html#instr_Mul
+      """
+      #  QV4::Moth::Instr::instr_Mul::instr_Mul()
+      self._noteCreation(Instr.instr_Mul, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr9instr_MulC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_Mul) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Mul::instr_Mul(const
+      QV4::Moth::Instr::instr_Mul &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_mul.html#instr_Mul
+
+      Parameters
+      ----------
+
+      other : Instr.instr_Mul
+        Passed on as a value: Qt reads the C++ QV4::Moth::Instr::instr_Mul,
+        which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_Mul::instr_Mul(const
+      #      QV4::Moth::Instr::instr_Mul &other)
+      self._noteCreation(Instr.instr_Mul, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr9instr_MulC1ERKS2_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10202,9 +18773,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_Nop yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_Nop yet. It can be made from
+    Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -10268,9 +18838,59 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_Nop:
+      """
+      Gives a new QV4::Moth::Instr::instr_Nop made by Qt's copy constructor:
+      a C++ QV4::Moth::Instr::instr_Nop of its own, which Python owns,
+      holding what this one holds.
+      """
+      return Instr.instr_Nop(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_Nop:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_Nop whole."""
+      return Instr.instr_Nop(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Nop::instr_Nop()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_nop.html#instr_Nop
+      """
+      #  QV4::Moth::Instr::instr_Nop::instr_Nop()
+      self._noteCreation(Instr.instr_Nop, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr9instr_NopC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_Nop) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Nop::instr_Nop(const
+      QV4::Moth::Instr::instr_Nop &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_nop.html#instr_Nop
+
+      Parameters
+      ----------
+
+      other : Instr.instr_Nop
+        Passed on as a value: Qt reads the C++ QV4::Moth::Instr::instr_Nop,
+        which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_Nop::instr_Nop(const
+      #      QV4::Moth::Instr::instr_Nop &other)
+      self._noteCreation(Instr.instr_Nop, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr9instr_NopC1ERKS2_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10305,9 +18925,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_PopContext yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_PopContext yet. It can be
+    made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -10372,9 +18991,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_PopContext:
+      """
+      Gives a new QV4::Moth::Instr::instr_PopContext made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_PopContext of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_PopContext(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_PopContext:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_PopContext whole."""
+      return Instr.instr_PopContext(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_PopContext::instr_PopContext()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_popcontext.html
+      """
+      #  QV4::Moth::Instr::instr_PopContext::instr_PopContext()
+      self._noteCreation(Instr.instr_PopContext, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr16instr_PopContextC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_PopContext) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_PopContext::instr_PopContext(const
+      QV4::Moth::Instr::instr_PopContext &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_popcontext.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_PopContext
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_PopContext, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_PopContext::instr_PopContext(const
+      #      QV4::Moth::Instr::instr_PopContext &other)
+      self._noteCreation(Instr.instr_PopContext, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr16instr_PopContextC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10410,9 +19081,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_PopScriptContext yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_PopScriptContext yet. It can
+    be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -10481,9 +19151,62 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_PopScriptContext:
+      """
+      Gives a new QV4::Moth::Instr::instr_PopScriptContext made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_PopScriptContext of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_PopScriptContext(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_PopScriptContext:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_PopScriptContext whole."""
+      return Instr.instr_PopScriptContext(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_PopScriptContext::instr_PopScriptContext()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_popscriptcontext.html
+      """
+      #  QV4::Moth::Instr::instr_PopScriptContext::instr_PopScriptContext()
+      self._noteCreation(Instr.instr_PopScriptContext, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr22instr_PopScriptContextC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_PopScriptContext) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_PopScriptContext::instr_PopScriptContext(const
+      QV4::Moth::Instr::instr_PopScriptContext &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_popscriptcontext.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_PopScriptContext
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_PopScriptContext, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_PopScriptContext::
+      #      instr_PopScriptContext(const
+      #      QV4::Moth::Instr::instr_PopScriptContext &other)
+      self._noteCreation(Instr.instr_PopScriptContext, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr22instr_PopScriptContextC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10519,9 +19242,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_PushBlockContext yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_PushBlockContext yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_PushBlockContext that Python can read are
+    attributes, 1 in all: 'index'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -10571,6 +19295,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_PushBlockContext,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    index = Field()
 
     #  Virtual Variables
 
@@ -10578,9 +19309,36 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_PushBlockContext::index'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_PushBlockContext::index
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr22instr_PushBlockContext5index',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_PushBlockContext::index'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_PushBlockContext::index
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr22instr_PushBlockContext5index', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10590,9 +19348,62 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_PushBlockContext:
+      """
+      Gives a new QV4::Moth::Instr::instr_PushBlockContext made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_PushBlockContext of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_PushBlockContext(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_PushBlockContext:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_PushBlockContext whole."""
+      return Instr.instr_PushBlockContext(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_PushBlockContext::instr_PushBlockContext()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_pushblockcontext.html
+      """
+      #  QV4::Moth::Instr::instr_PushBlockContext::instr_PushBlockContext()
+      self._noteCreation(Instr.instr_PushBlockContext, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr22instr_PushBlockContextC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_PushBlockContext) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_PushBlockContext::instr_PushBlockContext(const
+      QV4::Moth::Instr::instr_PushBlockContext &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_pushblockcontext.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_PushBlockContext
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_PushBlockContext, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_PushBlockContext::
+      #      instr_PushBlockContext(const
+      #      QV4::Moth::Instr::instr_PushBlockContext &other)
+      self._noteCreation(Instr.instr_PushBlockContext, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr22instr_PushBlockContextC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10628,9 +19439,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_PushCatchContext yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_PushCatchContext yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_PushCatchContext that Python can read are
+    attributes, 2 in all: 'index', 'name'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -10680,6 +19492,14 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_PushCatchContext,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    index = Field()
+    name = Field()
 
     #  Virtual Variables
 
@@ -10687,9 +19507,63 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_PushCatchContext::index'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_PushCatchContext::index
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr22instr_PushCatchContext5index',
+      )
+
+    @name.GET
+    def _getName(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_PushCatchContext::name'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_PushCatchContext::name
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr22instr_PushCatchContext4name',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_PushCatchContext::index'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_PushCatchContext::index
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr22instr_PushCatchContext5index', value,
+      )
+
+    @name.SET
+    def _setName(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_PushCatchContext::name'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('name', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_PushCatchContext::name
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr22instr_PushCatchContext4name', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10699,9 +19573,62 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_PushCatchContext:
+      """
+      Gives a new QV4::Moth::Instr::instr_PushCatchContext made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_PushCatchContext of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_PushCatchContext(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_PushCatchContext:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_PushCatchContext whole."""
+      return Instr.instr_PushCatchContext(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_PushCatchContext::instr_PushCatchContext()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_pushcatchcontext.html
+      """
+      #  QV4::Moth::Instr::instr_PushCatchContext::instr_PushCatchContext()
+      self._noteCreation(Instr.instr_PushCatchContext, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr22instr_PushCatchContextC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_PushCatchContext) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_PushCatchContext::instr_PushCatchContext(const
+      QV4::Moth::Instr::instr_PushCatchContext &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_pushcatchcontext.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_PushCatchContext
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_PushCatchContext, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_PushCatchContext::
+      #      instr_PushCatchContext(const
+      #      QV4::Moth::Instr::instr_PushCatchContext &other)
+      self._noteCreation(Instr.instr_PushCatchContext, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr22instr_PushCatchContextC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10737,9 +19664,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_PushScriptContext yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_PushScriptContext yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_PushScriptContext that Python can read are
+    attributes, 1 in all: 'index'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -10789,6 +19717,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_PushScriptContext,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    index = Field()
 
     #  Virtual Variables
 
@@ -10796,9 +19731,36 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_PushScriptContext::index'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_PushScriptContext::index
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr23instr_PushScriptContext5index',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_PushScriptContext::index'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_PushScriptContext::index
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr23instr_PushScriptContext5index', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10808,9 +19770,62 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_PushScriptContext:
+      """
+      Gives a new QV4::Moth::Instr::instr_PushScriptContext made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_PushScriptContext of its
+      own, which Python owns, holding what this one holds.
+      """
+      return Instr.instr_PushScriptContext(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_PushScriptContext:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_PushScriptContext whole."""
+      return Instr.instr_PushScriptContext(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_PushScriptContext::instr_PushScriptContext()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_pushscriptcontext.html
+      """
+      #  QV4::Moth::Instr::instr_PushScriptContext::instr_PushScriptContext()
+      self._noteCreation(Instr.instr_PushScriptContext, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr23instr_PushScriptContextC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_PushScriptContext) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_PushScriptContext::instr_PushScriptContext(
+      const QV4::Moth::Instr::instr_PushScriptContext &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_pushscriptcontext.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_PushScriptContext
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_PushScriptContext, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_PushScriptContext::
+      #      instr_PushScriptContext(const
+      #      QV4::Moth::Instr::instr_PushScriptContext &other)
+      self._noteCreation(Instr.instr_PushScriptContext, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr23instr_PushScriptContextC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10846,9 +19861,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_PushWithContext yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_PushWithContext yet. It can
+    be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -10916,9 +19930,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_PushWithContext:
+      """
+      Gives a new QV4::Moth::Instr::instr_PushWithContext made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_PushWithContext of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_PushWithContext(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_PushWithContext:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_PushWithContext whole."""
+      return Instr.instr_PushWithContext(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_PushWithContext::instr_PushWithContext()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_pushwithcontext.html
+      """
+      #  QV4::Moth::Instr::instr_PushWithContext::instr_PushWithContext()
+      self._noteCreation(Instr.instr_PushWithContext, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr21instr_PushWithContextC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_PushWithContext) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_PushWithContext::instr_PushWithContext(const
+      QV4::Moth::Instr::instr_PushWithContext &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_pushwithcontext.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_PushWithContext
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_PushWithContext, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_PushWithContext::instr_PushWithContext(const
+      #      QV4::Moth::Instr::instr_PushWithContext &other)
+      self._noteCreation(Instr.instr_PushWithContext, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr21instr_PushWithContextC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10953,9 +20019,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_Resume yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_Resume yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_Resume that Python can read are attributes, 1 in
+    all: 'offset'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -11001,6 +20068,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_Resume, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    offset = Field()
 
     #  Virtual Variables
 
@@ -11008,9 +20082,32 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @offset.GET
+    def _getOffset(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_Resume::offset'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_Resume::offset
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr12instr_Resume6offset',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @offset.SET
+    def _setOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_Resume::offset'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('offset', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_Resume::offset
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr12instr_Resume6offset', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11020,9 +20117,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_Resume:
+      """
+      Gives a new QV4::Moth::Instr::instr_Resume made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_Resume of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_Resume(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_Resume:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_Resume whole."""
+      return Instr.instr_Resume(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Resume::instr_Resume()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_resume.html#instr_Resume
+      """
+      #  QV4::Moth::Instr::instr_Resume::instr_Resume()
+      self._noteCreation(Instr.instr_Resume, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr12instr_ResumeC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_Resume) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Resume::instr_Resume(const
+      QV4::Moth::Instr::instr_Resume &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_resume.html#instr_Resume
+
+      Parameters
+      ----------
+
+      other : Instr.instr_Resume
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_Resume, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_Resume::instr_Resume(const
+      #      QV4::Moth::Instr::instr_Resume &other)
+      self._noteCreation(Instr.instr_Resume, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr12instr_ResumeC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11057,9 +20206,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_Ret yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_Ret yet. It can be made from
+    Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -11123,9 +20271,59 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_Ret:
+      """
+      Gives a new QV4::Moth::Instr::instr_Ret made by Qt's copy constructor:
+      a C++ QV4::Moth::Instr::instr_Ret of its own, which Python owns,
+      holding what this one holds.
+      """
+      return Instr.instr_Ret(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_Ret:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_Ret whole."""
+      return Instr.instr_Ret(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Ret::instr_Ret()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_ret.html#instr_Ret
+      """
+      #  QV4::Moth::Instr::instr_Ret::instr_Ret()
+      self._noteCreation(Instr.instr_Ret, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr9instr_RetC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_Ret) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Ret::instr_Ret(const
+      QV4::Moth::Instr::instr_Ret &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_ret.html#instr_Ret
+
+      Parameters
+      ----------
+
+      other : Instr.instr_Ret
+        Passed on as a value: Qt reads the C++ QV4::Moth::Instr::instr_Ret,
+        which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_Ret::instr_Ret(const
+      #      QV4::Moth::Instr::instr_Ret &other)
+      self._noteCreation(Instr.instr_Ret, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr9instr_RetC1ERKS2_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11161,9 +20359,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_SetException yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_SetException yet. It can be
+    made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -11229,9 +20426,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_SetException:
+      """
+      Gives a new QV4::Moth::Instr::instr_SetException made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_SetException of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_SetException(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_SetException:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_SetException whole."""
+      return Instr.instr_SetException(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_SetException::instr_SetException()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_setexception.html
+      """
+      #  QV4::Moth::Instr::instr_SetException::instr_SetException()
+      self._noteCreation(Instr.instr_SetException, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr18instr_SetExceptionC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_SetException) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_SetException::instr_SetException(const
+      QV4::Moth::Instr::instr_SetException &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_setexception.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_SetException
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_SetException, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_SetException::instr_SetException(const
+      #      QV4::Moth::Instr::instr_SetException &other)
+      self._noteCreation(Instr.instr_SetException, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr18instr_SetExceptionC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11266,9 +20515,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_SetLookup yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_SetLookup yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_SetLookup that Python can read are attributes, 2
+    in all: 'index', 'base'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -11314,6 +20564,14 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_SetLookup, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    index = Field()
+    base = Field()
 
     #  Virtual Variables
 
@@ -11321,9 +20579,55 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_SetLookup::index'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_SetLookup::index
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr15instr_SetLookup5index',
+      )
+
+    @base.GET
+    def _getBase(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_SetLookup::base'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_SetLookup::base
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr15instr_SetLookup4base',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_SetLookup::index'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_SetLookup::index
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr15instr_SetLookup5index', value,
+      )
+
+    @base.SET
+    def _setBase(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_SetLookup::base'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('base', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_SetLookup::base
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr15instr_SetLookup4base', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11333,9 +20637,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_SetLookup:
+      """
+      Gives a new QV4::Moth::Instr::instr_SetLookup made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_SetLookup of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_SetLookup(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_SetLookup:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_SetLookup whole."""
+      return Instr.instr_SetLookup(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_SetLookup::instr_SetLookup()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_setlookup.html
+      """
+      #  QV4::Moth::Instr::instr_SetLookup::instr_SetLookup()
+      self._noteCreation(Instr.instr_SetLookup, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr15instr_SetLookupC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_SetLookup) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_SetLookup::instr_SetLookup(const
+      QV4::Moth::Instr::instr_SetLookup &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_setlookup.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_SetLookup
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_SetLookup, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_SetLookup::instr_SetLookup(const
+      #      QV4::Moth::Instr::instr_SetLookup &other)
+      self._noteCreation(Instr.instr_SetLookup, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr15instr_SetLookupC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11371,9 +20727,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_SetUnwindHandler yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_SetUnwindHandler yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_SetUnwindHandler that Python can read are
+    attributes, 1 in all: 'offset'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -11423,6 +20780,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_SetUnwindHandler,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    offset = Field()
 
     #  Virtual Variables
 
@@ -11430,9 +20794,36 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @offset.GET
+    def _getOffset(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_SetUnwindHandler::offset'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_SetUnwindHandler::offset
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr22instr_SetUnwindHandler6offset',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @offset.SET
+    def _setOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_SetUnwindHandler::offset'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('offset', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_SetUnwindHandler::offset
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr22instr_SetUnwindHandler6offset', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11442,9 +20833,62 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_SetUnwindHandler:
+      """
+      Gives a new QV4::Moth::Instr::instr_SetUnwindHandler made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_SetUnwindHandler of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_SetUnwindHandler(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_SetUnwindHandler:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_SetUnwindHandler whole."""
+      return Instr.instr_SetUnwindHandler(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_SetUnwindHandler::instr_SetUnwindHandler()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_setunwindhandler.html
+      """
+      #  QV4::Moth::Instr::instr_SetUnwindHandler::instr_SetUnwindHandler()
+      self._noteCreation(Instr.instr_SetUnwindHandler, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr22instr_SetUnwindHandlerC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_SetUnwindHandler) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_SetUnwindHandler::instr_SetUnwindHandler(const
+      QV4::Moth::Instr::instr_SetUnwindHandler &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_setunwindhandler.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_SetUnwindHandler
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_SetUnwindHandler, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_SetUnwindHandler::
+      #      instr_SetUnwindHandler(const
+      #      QV4::Moth::Instr::instr_SetUnwindHandler &other)
+      self._noteCreation(Instr.instr_SetUnwindHandler, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr22instr_SetUnwindHandlerC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11479,9 +20923,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_Shl yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_Shl yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_Shl that Python can read are attributes, 1 in
+    all: 'lhs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -11526,6 +20971,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_Shl, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    lhs = Field()
 
     #  Virtual Variables
 
@@ -11533,9 +20985,28 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @lhs.GET
+    def _getLhs(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_Shl::lhs'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_Shl::lhs
+      return self.uglySide.call('ritual_get_3QV44Moth5Instr9instr_Shl3lhs')
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @lhs.SET
+    def _setLhs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_Shl::lhs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('lhs', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_Shl::lhs
+      self.uglySide.call('ritual_set_3QV44Moth5Instr9instr_Shl3lhs', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11545,9 +21016,59 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_Shl:
+      """
+      Gives a new QV4::Moth::Instr::instr_Shl made by Qt's copy constructor:
+      a C++ QV4::Moth::Instr::instr_Shl of its own, which Python owns,
+      holding what this one holds.
+      """
+      return Instr.instr_Shl(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_Shl:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_Shl whole."""
+      return Instr.instr_Shl(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Shl::instr_Shl()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_shl.html#instr_Shl
+      """
+      #  QV4::Moth::Instr::instr_Shl::instr_Shl()
+      self._noteCreation(Instr.instr_Shl, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr9instr_ShlC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_Shl) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Shl::instr_Shl(const
+      QV4::Moth::Instr::instr_Shl &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_shl.html#instr_Shl
+
+      Parameters
+      ----------
+
+      other : Instr.instr_Shl
+        Passed on as a value: Qt reads the C++ QV4::Moth::Instr::instr_Shl,
+        which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_Shl::instr_Shl(const
+      #      QV4::Moth::Instr::instr_Shl &other)
+      self._noteCreation(Instr.instr_Shl, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr9instr_ShlC1ERKS2_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11582,9 +21103,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_ShlConst yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_ShlConst yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_ShlConst that Python can read are attributes, 1
+    in all: 'rhs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -11630,6 +21152,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_ShlConst, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    rhs = Field()
 
     #  Virtual Variables
 
@@ -11637,9 +21166,32 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @rhs.GET
+    def _getRhs(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_ShlConst::rhs'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_ShlConst::rhs
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr14instr_ShlConst3rhs',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @rhs.SET
+    def _setRhs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_ShlConst::rhs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('rhs', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_ShlConst::rhs
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr14instr_ShlConst3rhs', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11649,9 +21201,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_ShlConst:
+      """
+      Gives a new QV4::Moth::Instr::instr_ShlConst made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_ShlConst of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_ShlConst(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_ShlConst:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_ShlConst whole."""
+      return Instr.instr_ShlConst(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_ShlConst::instr_ShlConst()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_shlconst.html
+      """
+      #  QV4::Moth::Instr::instr_ShlConst::instr_ShlConst()
+      self._noteCreation(Instr.instr_ShlConst, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr14instr_ShlConstC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_ShlConst) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_ShlConst::instr_ShlConst(const
+      QV4::Moth::Instr::instr_ShlConst &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_shlconst.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_ShlConst
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_ShlConst, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_ShlConst::instr_ShlConst(const
+      #      QV4::Moth::Instr::instr_ShlConst &other)
+      self._noteCreation(Instr.instr_ShlConst, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr14instr_ShlConstC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11686,9 +21290,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_Shr yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_Shr yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_Shr that Python can read are attributes, 1 in
+    all: 'lhs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -11733,6 +21338,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_Shr, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    lhs = Field()
 
     #  Virtual Variables
 
@@ -11740,9 +21352,28 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @lhs.GET
+    def _getLhs(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_Shr::lhs'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_Shr::lhs
+      return self.uglySide.call('ritual_get_3QV44Moth5Instr9instr_Shr3lhs')
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @lhs.SET
+    def _setLhs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_Shr::lhs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('lhs', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_Shr::lhs
+      self.uglySide.call('ritual_set_3QV44Moth5Instr9instr_Shr3lhs', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11752,9 +21383,59 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_Shr:
+      """
+      Gives a new QV4::Moth::Instr::instr_Shr made by Qt's copy constructor:
+      a C++ QV4::Moth::Instr::instr_Shr of its own, which Python owns,
+      holding what this one holds.
+      """
+      return Instr.instr_Shr(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_Shr:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_Shr whole."""
+      return Instr.instr_Shr(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Shr::instr_Shr()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_shr.html#instr_Shr
+      """
+      #  QV4::Moth::Instr::instr_Shr::instr_Shr()
+      self._noteCreation(Instr.instr_Shr, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr9instr_ShrC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_Shr) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Shr::instr_Shr(const
+      QV4::Moth::Instr::instr_Shr &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_shr.html#instr_Shr
+
+      Parameters
+      ----------
+
+      other : Instr.instr_Shr
+        Passed on as a value: Qt reads the C++ QV4::Moth::Instr::instr_Shr,
+        which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_Shr::instr_Shr(const
+      #      QV4::Moth::Instr::instr_Shr &other)
+      self._noteCreation(Instr.instr_Shr, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr9instr_ShrC1ERKS2_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11789,9 +21470,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_ShrConst yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_ShrConst yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_ShrConst that Python can read are attributes, 1
+    in all: 'rhs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -11837,6 +21519,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_ShrConst, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    rhs = Field()
 
     #  Virtual Variables
 
@@ -11844,9 +21533,32 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @rhs.GET
+    def _getRhs(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_ShrConst::rhs'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_ShrConst::rhs
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr14instr_ShrConst3rhs',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @rhs.SET
+    def _setRhs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_ShrConst::rhs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('rhs', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_ShrConst::rhs
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr14instr_ShrConst3rhs', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11856,9 +21568,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_ShrConst:
+      """
+      Gives a new QV4::Moth::Instr::instr_ShrConst made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_ShrConst of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_ShrConst(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_ShrConst:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_ShrConst whole."""
+      return Instr.instr_ShrConst(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_ShrConst::instr_ShrConst()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_shrconst.html
+      """
+      #  QV4::Moth::Instr::instr_ShrConst::instr_ShrConst()
+      self._noteCreation(Instr.instr_ShrConst, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr14instr_ShrConstC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_ShrConst) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_ShrConst::instr_ShrConst(const
+      QV4::Moth::Instr::instr_ShrConst &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_shrconst.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_ShrConst
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_ShrConst, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_ShrConst::instr_ShrConst(const
+      #      QV4::Moth::Instr::instr_ShrConst &other)
+      self._noteCreation(Instr.instr_ShrConst, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr14instr_ShrConstC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11894,9 +21658,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_StoreElement yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_StoreElement yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_StoreElement that Python can read are attributes,
+    2 in all: 'base', 'index'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -11943,6 +21708,14 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_StoreElement, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    base = Field()
+    index = Field()
 
     #  Virtual Variables
 
@@ -11950,9 +21723,62 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @base.GET
+    def _getBase(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_StoreElement::base'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_StoreElement::base
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr18instr_StoreElement4base',
+      )
+
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_StoreElement::index'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_StoreElement::index
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr18instr_StoreElement5index',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @base.SET
+    def _setBase(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_StoreElement::base'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('base', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_StoreElement::base
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr18instr_StoreElement4base', value,
+      )
+
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_StoreElement::index'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_StoreElement::index
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr18instr_StoreElement5index', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11962,9 +21788,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_StoreElement:
+      """
+      Gives a new QV4::Moth::Instr::instr_StoreElement made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_StoreElement of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_StoreElement(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_StoreElement:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_StoreElement whole."""
+      return Instr.instr_StoreElement(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_StoreElement::instr_StoreElement()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_storeelement.html
+      """
+      #  QV4::Moth::Instr::instr_StoreElement::instr_StoreElement()
+      self._noteCreation(Instr.instr_StoreElement, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr18instr_StoreElementC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_StoreElement) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_StoreElement::instr_StoreElement(const
+      QV4::Moth::Instr::instr_StoreElement &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_storeelement.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_StoreElement
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_StoreElement, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_StoreElement::instr_StoreElement(const
+      #      QV4::Moth::Instr::instr_StoreElement &other)
+      self._noteCreation(Instr.instr_StoreElement, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr18instr_StoreElementC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11999,9 +21877,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_StoreLocal yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_StoreLocal yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_StoreLocal that Python can read are attributes, 1
+    in all: 'index'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -12047,6 +21926,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_StoreLocal, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    index = Field()
 
     #  Virtual Variables
 
@@ -12054,9 +21940,33 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_StoreLocal::index'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_StoreLocal::index
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr16instr_StoreLocal5index',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_StoreLocal::index'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_StoreLocal::index
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr16instr_StoreLocal5index', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12066,9 +21976,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_StoreLocal:
+      """
+      Gives a new QV4::Moth::Instr::instr_StoreLocal made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_StoreLocal of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_StoreLocal(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_StoreLocal:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_StoreLocal whole."""
+      return Instr.instr_StoreLocal(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_StoreLocal::instr_StoreLocal()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_storelocal.html
+      """
+      #  QV4::Moth::Instr::instr_StoreLocal::instr_StoreLocal()
+      self._noteCreation(Instr.instr_StoreLocal, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr16instr_StoreLocalC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_StoreLocal) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_StoreLocal::instr_StoreLocal(const
+      QV4::Moth::Instr::instr_StoreLocal &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_storelocal.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_StoreLocal
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_StoreLocal, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_StoreLocal::instr_StoreLocal(const
+      #      QV4::Moth::Instr::instr_StoreLocal &other)
+      self._noteCreation(Instr.instr_StoreLocal, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr16instr_StoreLocalC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12104,9 +22066,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_StoreNameSloppy yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_StoreNameSloppy yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_StoreNameSloppy that Python can read are
+    attributes, 1 in all: 'name'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -12155,6 +22118,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_StoreNameSloppy, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    name = Field()
 
     #  Virtual Variables
 
@@ -12162,9 +22132,36 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_StoreNameSloppy::name'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_StoreNameSloppy::name
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr21instr_StoreNameSloppy4name',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_StoreNameSloppy::name'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('name', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_StoreNameSloppy::name
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr21instr_StoreNameSloppy4name', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12174,9 +22171,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_StoreNameSloppy:
+      """
+      Gives a new QV4::Moth::Instr::instr_StoreNameSloppy made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_StoreNameSloppy of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_StoreNameSloppy(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_StoreNameSloppy:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_StoreNameSloppy whole."""
+      return Instr.instr_StoreNameSloppy(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_StoreNameSloppy::instr_StoreNameSloppy()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_storenamesloppy.html
+      """
+      #  QV4::Moth::Instr::instr_StoreNameSloppy::instr_StoreNameSloppy()
+      self._noteCreation(Instr.instr_StoreNameSloppy, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr21instr_StoreNameSloppyC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_StoreNameSloppy) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_StoreNameSloppy::instr_StoreNameSloppy(const
+      QV4::Moth::Instr::instr_StoreNameSloppy &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_storenamesloppy.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_StoreNameSloppy
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_StoreNameSloppy, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_StoreNameSloppy::instr_StoreNameSloppy(const
+      #      QV4::Moth::Instr::instr_StoreNameSloppy &other)
+      self._noteCreation(Instr.instr_StoreNameSloppy, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr21instr_StoreNameSloppyC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12212,9 +22261,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_StoreNameStrict yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_StoreNameStrict yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_StoreNameStrict that Python can read are
+    attributes, 1 in all: 'name'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -12263,6 +22313,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_StoreNameStrict, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    name = Field()
 
     #  Virtual Variables
 
@@ -12270,9 +22327,36 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_StoreNameStrict::name'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_StoreNameStrict::name
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr21instr_StoreNameStrict4name',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_StoreNameStrict::name'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('name', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_StoreNameStrict::name
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr21instr_StoreNameStrict4name', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12282,9 +22366,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_StoreNameStrict:
+      """
+      Gives a new QV4::Moth::Instr::instr_StoreNameStrict made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_StoreNameStrict of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_StoreNameStrict(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_StoreNameStrict:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_StoreNameStrict whole."""
+      return Instr.instr_StoreNameStrict(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_StoreNameStrict::instr_StoreNameStrict()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_storenamestrict.html
+      """
+      #  QV4::Moth::Instr::instr_StoreNameStrict::instr_StoreNameStrict()
+      self._noteCreation(Instr.instr_StoreNameStrict, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr21instr_StoreNameStrictC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_StoreNameStrict) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_StoreNameStrict::instr_StoreNameStrict(const
+      QV4::Moth::Instr::instr_StoreNameStrict &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_storenamestrict.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_StoreNameStrict
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_StoreNameStrict, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_StoreNameStrict::instr_StoreNameStrict(const
+      #      QV4::Moth::Instr::instr_StoreNameStrict &other)
+      self._noteCreation(Instr.instr_StoreNameStrict, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr21instr_StoreNameStrictC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12320,9 +22456,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_StoreProperty yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_StoreProperty yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_StoreProperty that Python can read are
+    attributes, 2 in all: 'name', 'base'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -12370,6 +22507,14 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_StoreProperty, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    name = Field()
+    base = Field()
 
     #  Virtual Variables
 
@@ -12377,9 +22522,63 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_StoreProperty::name'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_StoreProperty::name
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr19instr_StoreProperty4name',
+      )
+
+    @base.GET
+    def _getBase(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_StoreProperty::base'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_StoreProperty::base
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr19instr_StoreProperty4base',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_StoreProperty::name'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('name', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_StoreProperty::name
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr19instr_StoreProperty4name', value,
+      )
+
+    @base.SET
+    def _setBase(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_StoreProperty::base'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('base', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_StoreProperty::base
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr19instr_StoreProperty4base', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12389,9 +22588,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_StoreProperty:
+      """
+      Gives a new QV4::Moth::Instr::instr_StoreProperty made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_StoreProperty of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_StoreProperty(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_StoreProperty:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_StoreProperty whole."""
+      return Instr.instr_StoreProperty(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_StoreProperty::instr_StoreProperty()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_storeproperty.html
+      """
+      #  QV4::Moth::Instr::instr_StoreProperty::instr_StoreProperty()
+      self._noteCreation(Instr.instr_StoreProperty, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr19instr_StorePropertyC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_StoreProperty) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_StoreProperty::instr_StoreProperty(const
+      QV4::Moth::Instr::instr_StoreProperty &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_storeproperty.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_StoreProperty
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_StoreProperty, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_StoreProperty::instr_StoreProperty(const
+      #      QV4::Moth::Instr::instr_StoreProperty &other)
+      self._noteCreation(Instr.instr_StoreProperty, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr19instr_StorePropertyC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12426,9 +22677,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_StoreReg yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_StoreReg yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_StoreReg that Python can read are attributes, 1
+    in all: 'reg'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -12474,6 +22726,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_StoreReg, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    reg = Field()
 
     #  Virtual Variables
 
@@ -12481,9 +22740,32 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @reg.GET
+    def _getReg(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_StoreReg::reg'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_StoreReg::reg
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr14instr_StoreReg3reg',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @reg.SET
+    def _setReg(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_StoreReg::reg'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('reg', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_StoreReg::reg
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr14instr_StoreReg3reg', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12493,9 +22775,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_StoreReg:
+      """
+      Gives a new QV4::Moth::Instr::instr_StoreReg made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_StoreReg of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_StoreReg(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_StoreReg:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_StoreReg whole."""
+      return Instr.instr_StoreReg(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_StoreReg::instr_StoreReg()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_storereg.html
+      """
+      #  QV4::Moth::Instr::instr_StoreReg::instr_StoreReg()
+      self._noteCreation(Instr.instr_StoreReg, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr14instr_StoreRegC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_StoreReg) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_StoreReg::instr_StoreReg(const
+      QV4::Moth::Instr::instr_StoreReg &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_storereg.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_StoreReg
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_StoreReg, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_StoreReg::instr_StoreReg(const
+      #      QV4::Moth::Instr::instr_StoreReg &other)
+      self._noteCreation(Instr.instr_StoreReg, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr14instr_StoreRegC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12531,9 +22865,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_StoreScopedLocal yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_StoreScopedLocal yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_StoreScopedLocal that Python can read are
+    attributes, 2 in all: 'scope', 'index'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -12583,6 +22918,14 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_StoreScopedLocal,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    scope = Field()
+    index = Field()
 
     #  Virtual Variables
 
@@ -12590,9 +22933,63 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @scope.GET
+    def _getScope(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_StoreScopedLocal::scope'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_StoreScopedLocal::scope
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr22instr_StoreScopedLocal5scope',
+      )
+
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_StoreScopedLocal::index'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_StoreScopedLocal::index
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr22instr_StoreScopedLocal5index',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @scope.SET
+    def _setScope(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_StoreScopedLocal::scope'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('scope', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_StoreScopedLocal::scope
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr22instr_StoreScopedLocal5scope', value,
+      )
+
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_StoreScopedLocal::index'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_StoreScopedLocal::index
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr22instr_StoreScopedLocal5index', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12602,9 +22999,62 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_StoreScopedLocal:
+      """
+      Gives a new QV4::Moth::Instr::instr_StoreScopedLocal made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_StoreScopedLocal of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_StoreScopedLocal(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_StoreScopedLocal:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_StoreScopedLocal whole."""
+      return Instr.instr_StoreScopedLocal(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_StoreScopedLocal::instr_StoreScopedLocal()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_storescopedlocal.html
+      """
+      #  QV4::Moth::Instr::instr_StoreScopedLocal::instr_StoreScopedLocal()
+      self._noteCreation(Instr.instr_StoreScopedLocal, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr22instr_StoreScopedLocalC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_StoreScopedLocal) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_StoreScopedLocal::instr_StoreScopedLocal(const
+      QV4::Moth::Instr::instr_StoreScopedLocal &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_storescopedlocal.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_StoreScopedLocal
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_StoreScopedLocal, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_StoreScopedLocal::
+      #      instr_StoreScopedLocal(const
+      #      QV4::Moth::Instr::instr_StoreScopedLocal &other)
+      self._noteCreation(Instr.instr_StoreScopedLocal, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr22instr_StoreScopedLocalC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12640,9 +23090,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_StoreSuperProperty yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_StoreSuperProperty yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QV4::Moth::Instr::instr_StoreSuperProperty that Python can read are
+    attributes, 1 in all: 'property'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -12692,6 +23143,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_StoreSuperProperty,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    property = Field()
 
     #  Virtual Variables
 
@@ -12699,9 +23157,37 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @property.GET
+    def _getProperty(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_StoreSuperProperty::property'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_StoreSuperProperty::property
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr24instr_StoreSuperProperty8property',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @property.SET
+    def _setProperty(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_StoreSuperProperty::property'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('property', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_StoreSuperProperty::property
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr24instr_StoreSuperProperty8property',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12711,9 +23197,65 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_StoreSuperProperty:
+      """
+      Gives a new QV4::Moth::Instr::instr_StoreSuperProperty made by Qt's
+      copy constructor: a C++ QV4::Moth::Instr::instr_StoreSuperProperty of
+      its own, which Python owns, holding what this one holds.
+      """
+      return Instr.instr_StoreSuperProperty(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_StoreSuperProperty:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_StoreSuperProperty whole."""
+      return Instr.instr_StoreSuperProperty(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_StoreSuperProperty::instr_StoreSuperProperty(
+      )', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_storesuperproperty.html
+      """
+      #  QV4::Moth::Instr::instr_StoreSuperProperty::
+      #      instr_StoreSuperProperty()
+      self._noteCreation(
+          Instr.instr_StoreSuperProperty, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr24instr_StoreSuperPropertyC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_StoreSuperProperty) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_StoreSuperProperty::instr_StoreSuperProperty(
+      const QV4::Moth::Instr::instr_StoreSuperProperty &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_storesuperproperty.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_StoreSuperProperty
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_StoreSuperProperty, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_StoreSuperProperty::
+      #      instr_StoreSuperProperty(const
+      #      QV4::Moth::Instr::instr_StoreSuperProperty &other)
+      self._noteCreation(
+          Instr.instr_StoreSuperProperty, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr24instr_StoreSuperPropertyC1ERKS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12748,9 +23290,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_Sub yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_Sub yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_Sub that Python can read are attributes, 1 in
+    all: 'lhs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -12795,6 +23338,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_Sub, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    lhs = Field()
 
     #  Virtual Variables
 
@@ -12802,9 +23352,28 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @lhs.GET
+    def _getLhs(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_Sub::lhs'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_Sub::lhs
+      return self.uglySide.call('ritual_get_3QV44Moth5Instr9instr_Sub3lhs')
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @lhs.SET
+    def _setLhs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_Sub::lhs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('lhs', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_Sub::lhs
+      self.uglySide.call('ritual_set_3QV44Moth5Instr9instr_Sub3lhs', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12814,9 +23383,59 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_Sub:
+      """
+      Gives a new QV4::Moth::Instr::instr_Sub made by Qt's copy constructor:
+      a C++ QV4::Moth::Instr::instr_Sub of its own, which Python owns,
+      holding what this one holds.
+      """
+      return Instr.instr_Sub(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_Sub:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_Sub whole."""
+      return Instr.instr_Sub(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Sub::instr_Sub()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_sub.html#instr_Sub
+      """
+      #  QV4::Moth::Instr::instr_Sub::instr_Sub()
+      self._noteCreation(Instr.instr_Sub, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr9instr_SubC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_Sub) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Sub::instr_Sub(const
+      QV4::Moth::Instr::instr_Sub &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_sub.html#instr_Sub
+
+      Parameters
+      ----------
+
+      other : Instr.instr_Sub
+        Passed on as a value: Qt reads the C++ QV4::Moth::Instr::instr_Sub,
+        which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_Sub::instr_Sub(const
+      #      QV4::Moth::Instr::instr_Sub &other)
+      self._noteCreation(Instr.instr_Sub, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr9instr_SubC1ERKS2_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12851,9 +23470,11 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_TailCall yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_TailCall yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_TailCall that Python can read are attributes, 4
+    in all: 'func', 'thisObject', 'argc', 'argv'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -12899,6 +23520,16 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_TailCall, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    func = Field()
+    thisObject = Field()
+    argc = Field()
+    argv = Field()
 
     #  Virtual Variables
 
@@ -12906,9 +23537,105 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @func.GET
+    def _getFunc(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_TailCall::func'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_TailCall::func
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr14instr_TailCall4func',
+      )
+
+    @thisObject.GET
+    def _getThisObject(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_TailCall::thisObject'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_TailCall::thisObject
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr14instr_TailCall10thisObject',
+      )
+
+    @argc.GET
+    def _getArgc(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_TailCall::argc'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_TailCall::argc
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr14instr_TailCall4argc',
+      )
+
+    @argv.GET
+    def _getArgv(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_TailCall::argv'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_TailCall::argv
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr14instr_TailCall4argv',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @func.SET
+    def _setFunc(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_TailCall::func'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('func', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_TailCall::func
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr14instr_TailCall4func', value,
+      )
+
+    @thisObject.SET
+    def _setThisObject(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_TailCall::thisObject'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('thisObject', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_TailCall::thisObject
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr14instr_TailCall10thisObject', value,
+      )
+
+    @argc.SET
+    def _setArgc(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_TailCall::argc'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('argc', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_TailCall::argc
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr14instr_TailCall4argc', value,
+      )
+
+    @argv.SET
+    def _setArgv(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_TailCall::argv'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('argv', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_TailCall::argv
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr14instr_TailCall4argv', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12918,9 +23645,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_TailCall:
+      """
+      Gives a new QV4::Moth::Instr::instr_TailCall made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_TailCall of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_TailCall(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_TailCall:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_TailCall whole."""
+      return Instr.instr_TailCall(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_TailCall::instr_TailCall()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_tailcall.html
+      """
+      #  QV4::Moth::Instr::instr_TailCall::instr_TailCall()
+      self._noteCreation(Instr.instr_TailCall, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr14instr_TailCallC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_TailCall) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_TailCall::instr_TailCall(const
+      QV4::Moth::Instr::instr_TailCall &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_tailcall.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_TailCall
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_TailCall, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_TailCall::instr_TailCall(const
+      #      QV4::Moth::Instr::instr_TailCall &other)
+      self._noteCreation(Instr.instr_TailCall, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr14instr_TailCallC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12956,9 +23735,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_ThrowException yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_ThrowException yet. It can be
+    made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -13025,9 +23803,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_ThrowException:
+      """
+      Gives a new QV4::Moth::Instr::instr_ThrowException made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_ThrowException of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_ThrowException(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_ThrowException:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_ThrowException whole."""
+      return Instr.instr_ThrowException(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_ThrowException::instr_ThrowException()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_throwexception.html
+      """
+      #  QV4::Moth::Instr::instr_ThrowException::instr_ThrowException()
+      self._noteCreation(Instr.instr_ThrowException, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr20instr_ThrowExceptionC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_ThrowException) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_ThrowException::instr_ThrowException(const
+      QV4::Moth::Instr::instr_ThrowException &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_throwexception.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_ThrowException
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_ThrowException, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_ThrowException::instr_ThrowException(const
+      #      QV4::Moth::Instr::instr_ThrowException &other)
+      self._noteCreation(Instr.instr_ThrowException, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr20instr_ThrowExceptionC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -13064,8 +23894,7 @@ class Instr(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QV4::Moth::Instr::instr_ThrowOnNullOrUndefined yet.
-    None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    It can be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -13134,9 +23963,68 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_ThrowOnNullOrUndefined:
+      """
+      Gives a new QV4::Moth::Instr::instr_ThrowOnNullOrUndefined made by Qt's
+      copy constructor: a C++ QV4::Moth::Instr::instr_ThrowOnNullOrUndefined
+      of its own, which Python owns, holding what this one holds.
+      """
+      return Instr.instr_ThrowOnNullOrUndefined(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_ThrowOnNullOrUndefined:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_ThrowOnNullOrUndefined whole."""
+      return Instr.instr_ThrowOnNullOrUndefined(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_ThrowOnNullOrUndefined::
+      instr_ThrowOnNullOrUndefined()', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_throwonnullorundefined.html
+      """
+      #  QV4::Moth::Instr::instr_ThrowOnNullOrUndefined::
+      #      instr_ThrowOnNullOrUndefined()
+      self._noteCreation(
+          Instr.instr_ThrowOnNullOrUndefined, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr28instr_ThrowOnNullOrUndefinedC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_ThrowOnNullOrUndefined) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_ThrowOnNullOrUndefined::
+      instr_ThrowOnNullOrUndefined(const
+      QV4::Moth::Instr::instr_ThrowOnNullOrUndefined &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_throwonnullorundefined.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_ThrowOnNullOrUndefined
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_ThrowOnNullOrUndefined, which stays Python's
+        own.
+      """
+      #  QV4::Moth::Instr::instr_ThrowOnNullOrUndefined::
+      #      instr_ThrowOnNullOrUndefined(const
+      #      QV4::Moth::Instr::instr_ThrowOnNullOrUndefined &other)
+      self._noteCreation(
+          Instr.instr_ThrowOnNullOrUndefined, lambda: Rituals.call(
+              'ritual_ZN3QV44Moth5Instr28instr_ThrowOnNullOrUndefinedC1ERKS'
+              '2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -13171,9 +24059,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_ToObject yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_ToObject yet. It can be made
+    from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -13238,9 +24125,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_ToObject:
+      """
+      Gives a new QV4::Moth::Instr::instr_ToObject made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_ToObject of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_ToObject(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_ToObject:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_ToObject whole."""
+      return Instr.instr_ToObject(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_ToObject::instr_ToObject()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_toobject.html
+      """
+      #  QV4::Moth::Instr::instr_ToObject::instr_ToObject()
+      self._noteCreation(Instr.instr_ToObject, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr14instr_ToObjectC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_ToObject) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_ToObject::instr_ToObject(const
+      QV4::Moth::Instr::instr_ToObject &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_toobject.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_ToObject
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_ToObject, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_ToObject::instr_ToObject(const
+      #      QV4::Moth::Instr::instr_ToObject &other)
+      self._noteCreation(Instr.instr_ToObject, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr14instr_ToObjectC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -13275,9 +24214,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_TypeofName yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_TypeofName yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_TypeofName that Python can read are attributes, 1
+    in all: 'name'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -13323,6 +24263,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_TypeofName, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    name = Field()
 
     #  Virtual Variables
 
@@ -13330,9 +24277,32 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_TypeofName::name'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_TypeofName::name
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr16instr_TypeofName4name',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_TypeofName::name'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('name', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_TypeofName::name
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr16instr_TypeofName4name', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -13342,9 +24312,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_TypeofName:
+      """
+      Gives a new QV4::Moth::Instr::instr_TypeofName made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_TypeofName of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_TypeofName(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_TypeofName:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_TypeofName whole."""
+      return Instr.instr_TypeofName(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_TypeofName::instr_TypeofName()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_typeofname.html
+      """
+      #  QV4::Moth::Instr::instr_TypeofName::instr_TypeofName()
+      self._noteCreation(Instr.instr_TypeofName, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr16instr_TypeofNameC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_TypeofName) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_TypeofName::instr_TypeofName(const
+      QV4::Moth::Instr::instr_TypeofName &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_typeofname.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_TypeofName
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_TypeofName, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_TypeofName::instr_TypeofName(const
+      #      QV4::Moth::Instr::instr_TypeofName &other)
+      self._noteCreation(Instr.instr_TypeofName, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr16instr_TypeofNameC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -13379,9 +24401,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_TypeofValue yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_TypeofValue yet. It can be
+    made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -13446,9 +24467,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_TypeofValue:
+      """
+      Gives a new QV4::Moth::Instr::instr_TypeofValue made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_TypeofValue of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_TypeofValue(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_TypeofValue:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_TypeofValue whole."""
+      return Instr.instr_TypeofValue(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_TypeofValue::instr_TypeofValue()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_typeofvalue.html
+      """
+      #  QV4::Moth::Instr::instr_TypeofValue::instr_TypeofValue()
+      self._noteCreation(Instr.instr_TypeofValue, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr17instr_TypeofValueC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_TypeofValue) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_TypeofValue::instr_TypeofValue(const
+      QV4::Moth::Instr::instr_TypeofValue &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_typeofvalue.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_TypeofValue
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_TypeofValue, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_TypeofValue::instr_TypeofValue(const
+      #      QV4::Moth::Instr::instr_TypeofValue &other)
+      self._noteCreation(Instr.instr_TypeofValue, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr17instr_TypeofValueC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -13483,9 +24556,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_UCompl yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_UCompl yet. It can be made
+    from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -13550,9 +24622,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_UCompl:
+      """
+      Gives a new QV4::Moth::Instr::instr_UCompl made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_UCompl of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_UCompl(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_UCompl:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_UCompl whole."""
+      return Instr.instr_UCompl(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_UCompl::instr_UCompl()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_ucompl.html#instr_UCompl
+      """
+      #  QV4::Moth::Instr::instr_UCompl::instr_UCompl()
+      self._noteCreation(Instr.instr_UCompl, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr12instr_UComplC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_UCompl) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_UCompl::instr_UCompl(const
+      QV4::Moth::Instr::instr_UCompl &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_ucompl.html#instr_UCompl
+
+      Parameters
+      ----------
+
+      other : Instr.instr_UCompl
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_UCompl, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_UCompl::instr_UCompl(const
+      #      QV4::Moth::Instr::instr_UCompl &other)
+      self._noteCreation(Instr.instr_UCompl, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr12instr_UComplC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -13587,9 +24711,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_UMinus yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_UMinus yet. It can be made
+    from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -13654,9 +24777,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_UMinus:
+      """
+      Gives a new QV4::Moth::Instr::instr_UMinus made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_UMinus of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_UMinus(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_UMinus:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_UMinus whole."""
+      return Instr.instr_UMinus(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_UMinus::instr_UMinus()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_uminus.html#instr_UMinus
+      """
+      #  QV4::Moth::Instr::instr_UMinus::instr_UMinus()
+      self._noteCreation(Instr.instr_UMinus, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr12instr_UMinusC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_UMinus) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_UMinus::instr_UMinus(const
+      QV4::Moth::Instr::instr_UMinus &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_uminus.html#instr_UMinus
+
+      Parameters
+      ----------
+
+      other : Instr.instr_UMinus
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_UMinus, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_UMinus::instr_UMinus(const
+      #      QV4::Moth::Instr::instr_UMinus &other)
+      self._noteCreation(Instr.instr_UMinus, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr12instr_UMinusC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -13691,9 +24866,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_UNot yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_UNot yet. It can be made from
+    Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -13757,9 +24931,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_UNot:
+      """
+      Gives a new QV4::Moth::Instr::instr_UNot made by Qt's copy constructor:
+      a C++ QV4::Moth::Instr::instr_UNot of its own, which Python owns,
+      holding what this one holds.
+      """
+      return Instr.instr_UNot(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_UNot:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_UNot whole."""
+      return Instr.instr_UNot(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_UNot::instr_UNot()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_unot.html#instr_UNot
+      """
+      #  QV4::Moth::Instr::instr_UNot::instr_UNot()
+      self._noteCreation(Instr.instr_UNot, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr10instr_UNotC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_UNot) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_UNot::instr_UNot(const
+      QV4::Moth::Instr::instr_UNot &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_unot.html#instr_UNot
+
+      Parameters
+      ----------
+
+      other : Instr.instr_UNot
+        Passed on as a value: Qt reads the C++ QV4::Moth::Instr::instr_UNot,
+        which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_UNot::instr_UNot(const
+      #      QV4::Moth::Instr::instr_UNot &other)
+      self._noteCreation(Instr.instr_UNot, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr10instr_UNotC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -13794,9 +25020,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_UPlus yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_UPlus yet. It can be made
+    from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -13860,9 +25085,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_UPlus:
+      """
+      Gives a new QV4::Moth::Instr::instr_UPlus made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_UPlus of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_UPlus(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_UPlus:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_UPlus whole."""
+      return Instr.instr_UPlus(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_UPlus::instr_UPlus()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_uplus.html#instr_UPlus
+      """
+      #  QV4::Moth::Instr::instr_UPlus::instr_UPlus()
+      self._noteCreation(Instr.instr_UPlus, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr11instr_UPlusC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_UPlus) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_UPlus::instr_UPlus(const
+      QV4::Moth::Instr::instr_UPlus &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_uplus.html#instr_UPlus
+
+      Parameters
+      ----------
+
+      other : Instr.instr_UPlus
+        Passed on as a value: Qt reads the C++ QV4::Moth::Instr::instr_UPlus,
+        which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_UPlus::instr_UPlus(const
+      #      QV4::Moth::Instr::instr_UPlus &other)
+      self._noteCreation(Instr.instr_UPlus, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr11instr_UPlusC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -13897,9 +25174,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_UShr yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_UShr yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_UShr that Python can read are attributes, 1 in
+    all: 'lhs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -13944,6 +25222,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_UShr, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    lhs = Field()
 
     #  Virtual Variables
 
@@ -13951,9 +25236,28 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @lhs.GET
+    def _getLhs(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_UShr::lhs'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_UShr::lhs
+      return self.uglySide.call('ritual_get_3QV44Moth5Instr10instr_UShr3lhs')
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @lhs.SET
+    def _setLhs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_UShr::lhs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('lhs', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_UShr::lhs
+      self.uglySide.call('ritual_set_3QV44Moth5Instr10instr_UShr3lhs', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -13963,9 +25267,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_UShr:
+      """
+      Gives a new QV4::Moth::Instr::instr_UShr made by Qt's copy constructor:
+      a C++ QV4::Moth::Instr::instr_UShr of its own, which Python owns,
+      holding what this one holds.
+      """
+      return Instr.instr_UShr(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_UShr:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_UShr whole."""
+      return Instr.instr_UShr(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_UShr::instr_UShr()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_ushr.html#instr_UShr
+      """
+      #  QV4::Moth::Instr::instr_UShr::instr_UShr()
+      self._noteCreation(Instr.instr_UShr, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr10instr_UShrC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_UShr) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_UShr::instr_UShr(const
+      QV4::Moth::Instr::instr_UShr &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_ushr.html#instr_UShr
+
+      Parameters
+      ----------
+
+      other : Instr.instr_UShr
+        Passed on as a value: Qt reads the C++ QV4::Moth::Instr::instr_UShr,
+        which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_UShr::instr_UShr(const
+      #      QV4::Moth::Instr::instr_UShr &other)
+      self._noteCreation(Instr.instr_UShr, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr10instr_UShrC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -14000,9 +25356,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_UShrConst yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_UShrConst yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_UShrConst that Python can read are attributes, 1
+    in all: 'rhs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -14048,6 +25405,13 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_UShrConst, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    rhs = Field()
 
     #  Virtual Variables
 
@@ -14055,9 +25419,32 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @rhs.GET
+    def _getRhs(self) -> int:
+      """
+      Reads Qt's data member 'int QV4::Moth::Instr::instr_UShrConst::rhs'.
+      """
+      #  reads the data member int QV4::Moth::Instr::instr_UShrConst::rhs
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr15instr_UShrConst3rhs',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @rhs.SET
+    def _setRhs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QV4::Moth::Instr::instr_UShrConst::rhs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('rhs', value, int)
+      #  writes the data member int QV4::Moth::Instr::instr_UShrConst::rhs
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr15instr_UShrConst3rhs', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -14067,9 +25454,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_UShrConst:
+      """
+      Gives a new QV4::Moth::Instr::instr_UShrConst made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_UShrConst of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_UShrConst(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_UShrConst:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_UShrConst whole."""
+      return Instr.instr_UShrConst(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_UShrConst::instr_UShrConst()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_ushrconst.html
+      """
+      #  QV4::Moth::Instr::instr_UShrConst::instr_UShrConst()
+      self._noteCreation(Instr.instr_UShrConst, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr15instr_UShrConstC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_UShrConst) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_UShrConst::instr_UShrConst(const
+      QV4::Moth::Instr::instr_UShrConst &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_ushrconst.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_UShrConst
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_UShrConst, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_UShrConst::instr_UShrConst(const
+      #      QV4::Moth::Instr::instr_UShrConst &other)
+      self._noteCreation(Instr.instr_UShrConst, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr15instr_UShrConstC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -14105,9 +25544,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_UnwindDispatch yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_UnwindDispatch yet. It can be
+    made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -14174,9 +25612,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_UnwindDispatch:
+      """
+      Gives a new QV4::Moth::Instr::instr_UnwindDispatch made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_UnwindDispatch of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_UnwindDispatch(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_UnwindDispatch:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_UnwindDispatch whole."""
+      return Instr.instr_UnwindDispatch(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_UnwindDispatch::instr_UnwindDispatch()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_unwinddispatch.html
+      """
+      #  QV4::Moth::Instr::instr_UnwindDispatch::instr_UnwindDispatch()
+      self._noteCreation(Instr.instr_UnwindDispatch, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr20instr_UnwindDispatchC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_UnwindDispatch) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_UnwindDispatch::instr_UnwindDispatch(const
+      QV4::Moth::Instr::instr_UnwindDispatch &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_unwinddispatch.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_UnwindDispatch
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_UnwindDispatch, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_UnwindDispatch::instr_UnwindDispatch(const
+      #      QV4::Moth::Instr::instr_UnwindDispatch &other)
+      self._noteCreation(Instr.instr_UnwindDispatch, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr20instr_UnwindDispatchC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -14212,9 +25702,10 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_UnwindToLabel yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QV4::Moth::Instr::instr_UnwindToLabel yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Moth::Instr::instr_UnwindToLabel that Python can read are
+    attributes, 2 in all: 'level', 'offset'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -14262,6 +25753,14 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Moth::Instr::instr_UnwindToLabel, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    level = Field()
+    offset = Field()
 
     #  Virtual Variables
 
@@ -14269,9 +25768,63 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @level.GET
+    def _getLevel(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_UnwindToLabel::level'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_UnwindToLabel::level
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr19instr_UnwindToLabel5level',
+      )
+
+    @offset.GET
+    def _getOffset(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Moth::Instr::instr_UnwindToLabel::offset'.
+      """
+      #  reads the data member int
+      #      QV4::Moth::Instr::instr_UnwindToLabel::offset
+      return self.uglySide.call(
+          'ritual_get_3QV44Moth5Instr19instr_UnwindToLabel6offset',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @level.SET
+    def _setLevel(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_UnwindToLabel::level'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('level', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_UnwindToLabel::level
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr19instr_UnwindToLabel5level', value,
+      )
+
+    @offset.SET
+    def _setOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Moth::Instr::instr_UnwindToLabel::offset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('offset', value, int)
+      #  writes the data member int
+      #      QV4::Moth::Instr::instr_UnwindToLabel::offset
+      self.uglySide.call(
+          'ritual_set_3QV44Moth5Instr19instr_UnwindToLabel6offset', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -14281,9 +25834,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_UnwindToLabel:
+      """
+      Gives a new QV4::Moth::Instr::instr_UnwindToLabel made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_UnwindToLabel of its own,
+      which Python owns, holding what this one holds.
+      """
+      return Instr.instr_UnwindToLabel(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_UnwindToLabel:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_UnwindToLabel whole."""
+      return Instr.instr_UnwindToLabel(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_UnwindToLabel::instr_UnwindToLabel()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_unwindtolabel.html
+      """
+      #  QV4::Moth::Instr::instr_UnwindToLabel::instr_UnwindToLabel()
+      self._noteCreation(Instr.instr_UnwindToLabel, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr19instr_UnwindToLabelC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_UnwindToLabel) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_UnwindToLabel::instr_UnwindToLabel(const
+      QV4::Moth::Instr::instr_UnwindToLabel &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_unwindtolabel.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_UnwindToLabel
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_UnwindToLabel, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_UnwindToLabel::instr_UnwindToLabel(const
+      #      QV4::Moth::Instr::instr_UnwindToLabel &other)
+      self._noteCreation(Instr.instr_UnwindToLabel, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr19instr_UnwindToLabelC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -14318,9 +25923,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_Yield yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Moth::Instr::instr_Yield yet. It can be made
+    from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -14384,9 +25988,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_Yield:
+      """
+      Gives a new QV4::Moth::Instr::instr_Yield made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_Yield of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_Yield(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_Yield:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_Yield whole."""
+      return Instr.instr_Yield(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Yield::instr_Yield()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_yield.html#instr_Yield
+      """
+      #  QV4::Moth::Instr::instr_Yield::instr_Yield()
+      self._noteCreation(Instr.instr_Yield, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr11instr_YieldC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_Yield) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_Yield::instr_Yield(const
+      QV4::Moth::Instr::instr_Yield &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_yield.html#instr_Yield
+
+      Parameters
+      ----------
+
+      other : Instr.instr_Yield
+        Passed on as a value: Qt reads the C++ QV4::Moth::Instr::instr_Yield,
+        which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_Yield::instr_Yield(const
+      #      QV4::Moth::Instr::instr_Yield &other)
+      self._noteCreation(Instr.instr_Yield, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr11instr_YieldC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -14421,9 +26077,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Moth::Instr::instr_YieldStar yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Moth::Instr::instr_YieldStar yet. It can be made
+    from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -14488,9 +26143,61 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> instr_YieldStar:
+      """
+      Gives a new QV4::Moth::Instr::instr_YieldStar made by Qt's copy
+      constructor: a C++ QV4::Moth::Instr::instr_YieldStar of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Instr.instr_YieldStar(self)
+
+    def __deepcopy__(self, memo: dict) -> instr_YieldStar:
+      """As '__copy__': C++ copies a QV4::Moth::Instr::instr_YieldStar whole."""
+      return Instr.instr_YieldStar(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_YieldStar::instr_YieldStar()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_yieldstar.html
+      """
+      #  QV4::Moth::Instr::instr_YieldStar::instr_YieldStar()
+      self._noteCreation(Instr.instr_YieldStar, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr15instr_YieldStarC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Instr.instr_YieldStar) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Moth::Instr::instr_YieldStar::instr_YieldStar(const
+      QV4::Moth::Instr::instr_YieldStar &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-moth-instr-instr_yieldstar.html
+
+      Parameters
+      ----------
+
+      other : Instr.instr_YieldStar
+        Passed on as a value: Qt reads the C++
+        QV4::Moth::Instr::instr_YieldStar, which stays Python's own.
+      """
+      #  QV4::Moth::Instr::instr_YieldStar::instr_YieldStar(const
+      #      QV4::Moth::Instr::instr_YieldStar &other)
+      self._noteCreation(Instr.instr_YieldStar, lambda: Rituals.call(
+          'ritual_ZN3QV44Moth5Instr15instr_YieldStarC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -14628,6 +26335,34 @@ class Instr(CuteMixin, metaclass=MetaCute):
         'ritual_ZN3QV44Moth5Instr13encodedLengthENS1_4TypeE', t.value,
     )
 
+  @staticmethod
+  @overload(list)
+  def unpack(c: list) -> Type:
+    """
+    Calls Qt's 'Type QV4::Moth::Instr::unpack(const uchar *c)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-moth-instr.html#unpack
+
+    Parameters
+    ----------
+
+    c : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    Returns
+    -------
+
+    Type
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'Type(number)' gives.
+    """
+    #  Type QV4::Moth::Instr::unpack(const uchar *c)
+    c = (ctypes.c_ubyte * len(c))(*c)
+    return Instr.Type(Rituals.call(
+        'ritual_ZN3QV44Moth5Instr6unpackEPKh', ctypes.addressof(c),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -14646,6 +26381,145 @@ class Instr(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Moth::Instr, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  Nop = Field()
+  Ret = Field()
+  LoadConst = Field()
+  LoadZero = Field()
+  LoadTrue = Field()
+  LoadFalse = Field()
+  LoadNull = Field()
+  LoadUndefined = Field()
+  LoadInt = Field()
+  LoadRuntimeString = Field()
+  MoveConst = Field()
+  LoadReg = Field()
+  StoreReg = Field()
+  MoveReg = Field()
+  LoadImport = Field()
+  LoadLocal = Field()
+  StoreLocal = Field()
+  LoadScopedLocal = Field()
+  StoreScopedLocal = Field()
+  MoveRegExp = Field()
+  LoadClosure = Field()
+  LoadName = Field()
+  LoadGlobalLookup = Field()
+  LoadQmlContextPropertyLookup = Field()
+  StoreNameSloppy = Field()
+  StoreNameStrict = Field()
+  LoadElement = Field()
+  StoreElement = Field()
+  LoadProperty = Field()
+  LoadOptionalProperty = Field()
+  GetLookup = Field()
+  GetOptionalLookup = Field()
+  StoreProperty = Field()
+  SetLookup = Field()
+  LoadSuperProperty = Field()
+  StoreSuperProperty = Field()
+  ConvertThisToObject = Field()
+  ToObject = Field()
+  Jump = Field()
+  JumpTrue = Field()
+  JumpFalse = Field()
+  JumpNoException = Field()
+  JumpNotUndefined = Field()
+  CheckException = Field()
+  CmpEqNull = Field()
+  CmpNeNull = Field()
+  CmpEqInt = Field()
+  CmpNeInt = Field()
+  CmpEq = Field()
+  CmpNe = Field()
+  CmpGt = Field()
+  CmpGe = Field()
+  CmpLt = Field()
+  CmpLe = Field()
+  CmpStrictEqual = Field()
+  CmpStrictNotEqual = Field()
+  CmpIn = Field()
+  CmpInstanceOf = Field()
+  UNot = Field()
+  UPlus = Field()
+  UMinus = Field()
+  UCompl = Field()
+  Increment = Field()
+  Decrement = Field()
+  Add = Field()
+  BitAnd = Field()
+  BitOr = Field()
+  BitXor = Field()
+  UShr = Field()
+  Shr = Field()
+  Shl = Field()
+  BitAndConst = Field()
+  BitOrConst = Field()
+  BitXorConst = Field()
+  UShrConst = Field()
+  ShrConst = Field()
+  ShlConst = Field()
+  Exp = Field()
+  Mul = Field()
+  Div = Field()
+  Mod = Field()
+  Sub = Field()
+  As = Field()
+  CallValue = Field()
+  CallWithReceiver = Field()
+  CallProperty = Field()
+  CallPropertyLookup = Field()
+  CallName = Field()
+  CallPossiblyDirectEval = Field()
+  CallGlobalLookup = Field()
+  CallQmlContextPropertyLookup = Field()
+  CallWithSpread = Field()
+  Construct = Field()
+  ConstructWithSpread = Field()
+  SetUnwindHandler = Field()
+  UnwindDispatch = Field()
+  UnwindToLabel = Field()
+  DeadTemporalZoneCheck = Field()
+  ThrowException = Field()
+  GetException = Field()
+  SetException = Field()
+  CreateCallContext = Field()
+  PushCatchContext = Field()
+  PushWithContext = Field()
+  PushBlockContext = Field()
+  CloneBlockContext = Field()
+  PopContext = Field()
+  GetIterator = Field()
+  IteratorNext = Field()
+  IteratorClose = Field()
+  DestructureRestElement = Field()
+  DeleteProperty = Field()
+  DeleteName = Field()
+  TypeofName = Field()
+  TypeofValue = Field()
+  DeclareVar = Field()
+  DefineArray = Field()
+  DefineObjectLiteral = Field()
+  CreateMappedArgumentsObject = Field()
+  CreateUnmappedArgumentsObject = Field()
+  CreateRestParameter = Field()
+  Yield = Field()
+  YieldStar = Field()
+  Resume = Field()
+  IteratorNextForYieldStar = Field()
+  CreateClass = Field()
+  LoadSuperConstructor = Field()
+  PushScriptContext = Field()
+  PopScriptContext = Field()
+  InitializeBlockDeadTemporalZone = Field()
+  ThrowOnNullOrUndefined = Field()
+  GetTemplateObject = Field()
+  TailCall = Field()
+  Debug = Field()
 
   #  Virtual Variables
 
@@ -14653,9 +26527,3864 @@ class Instr(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @Nop.GET
+  def _getNop(self) -> instr_Nop:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_Nop
+    QV4::Moth::Instr::Nop' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_Nop QV4::Moth::Instr::Nop
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr3Nop')
+    return QV4.Moth.Instr.instr_Nop._cuteInside(address, self)
+
+  @Ret.GET
+  def _getRet(self) -> instr_Ret:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_Ret
+    QV4::Moth::Instr::Ret' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_Ret QV4::Moth::Instr::Ret
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr3Ret')
+    return QV4.Moth.Instr.instr_Ret._cuteInside(address, self)
+
+  @LoadConst.GET
+  def _getLoadConst(self) -> instr_LoadConst:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_LoadConst
+    QV4::Moth::Instr::LoadConst' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_LoadConst QV4::Moth::Instr::LoadConst
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr9LoadConst')
+    return QV4.Moth.Instr.instr_LoadConst._cuteInside(address, self)
+
+  @LoadZero.GET
+  def _getLoadZero(self) -> instr_LoadZero:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_LoadZero
+    QV4::Moth::Instr::LoadZero' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_LoadZero QV4::Moth::Instr::LoadZero
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr8LoadZero')
+    return QV4.Moth.Instr.instr_LoadZero._cuteInside(address, self)
+
+  @LoadTrue.GET
+  def _getLoadTrue(self) -> instr_LoadTrue:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_LoadTrue
+    QV4::Moth::Instr::LoadTrue' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_LoadTrue QV4::Moth::Instr::LoadTrue
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr8LoadTrue')
+    return QV4.Moth.Instr.instr_LoadTrue._cuteInside(address, self)
+
+  @LoadFalse.GET
+  def _getLoadFalse(self) -> instr_LoadFalse:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_LoadFalse
+    QV4::Moth::Instr::LoadFalse' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_LoadFalse QV4::Moth::Instr::LoadFalse
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr9LoadFalse')
+    return QV4.Moth.Instr.instr_LoadFalse._cuteInside(address, self)
+
+  @LoadNull.GET
+  def _getLoadNull(self) -> instr_LoadNull:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_LoadNull
+    QV4::Moth::Instr::LoadNull' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_LoadNull QV4::Moth::Instr::LoadNull
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr8LoadNull')
+    return QV4.Moth.Instr.instr_LoadNull._cuteInside(address, self)
+
+  @LoadUndefined.GET
+  def _getLoadUndefined(self) -> instr_LoadUndefined:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_LoadUndefined
+    QV4::Moth::Instr::LoadUndefined' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_LoadUndefined
+    #      QV4::Moth::Instr::LoadUndefined
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr13LoadUndefined')
+    return QV4.Moth.Instr.instr_LoadUndefined._cuteInside(address, self)
+
+  @LoadInt.GET
+  def _getLoadInt(self) -> instr_LoadInt:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_LoadInt
+    QV4::Moth::Instr::LoadInt' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_LoadInt QV4::Moth::Instr::LoadInt
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr7LoadInt')
+    return QV4.Moth.Instr.instr_LoadInt._cuteInside(address, self)
+
+  @LoadRuntimeString.GET
+  def _getLoadRuntimeString(self) -> instr_LoadRuntimeString:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_LoadRuntimeString
+    QV4::Moth::Instr::LoadRuntimeString' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_LoadRuntimeString
+    #      QV4::Moth::Instr::LoadRuntimeString
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr17LoadRuntimeString',
+    )
+    return QV4.Moth.Instr.instr_LoadRuntimeString._cuteInside(address, self)
+
+  @MoveConst.GET
+  def _getMoveConst(self) -> instr_MoveConst:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_MoveConst
+    QV4::Moth::Instr::MoveConst' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_MoveConst QV4::Moth::Instr::MoveConst
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr9MoveConst')
+    return QV4.Moth.Instr.instr_MoveConst._cuteInside(address, self)
+
+  @LoadReg.GET
+  def _getLoadReg(self) -> instr_LoadReg:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_LoadReg
+    QV4::Moth::Instr::LoadReg' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_LoadReg QV4::Moth::Instr::LoadReg
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr7LoadReg')
+    return QV4.Moth.Instr.instr_LoadReg._cuteInside(address, self)
+
+  @StoreReg.GET
+  def _getStoreReg(self) -> instr_StoreReg:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_StoreReg
+    QV4::Moth::Instr::StoreReg' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_StoreReg QV4::Moth::Instr::StoreReg
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr8StoreReg')
+    return QV4.Moth.Instr.instr_StoreReg._cuteInside(address, self)
+
+  @MoveReg.GET
+  def _getMoveReg(self) -> instr_MoveReg:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_MoveReg
+    QV4::Moth::Instr::MoveReg' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_MoveReg QV4::Moth::Instr::MoveReg
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr7MoveReg')
+    return QV4.Moth.Instr.instr_MoveReg._cuteInside(address, self)
+
+  @LoadImport.GET
+  def _getLoadImport(self) -> instr_LoadImport:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_LoadImport
+    QV4::Moth::Instr::LoadImport' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_LoadImport QV4::Moth::Instr::LoadImport
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr10LoadImport')
+    return QV4.Moth.Instr.instr_LoadImport._cuteInside(address, self)
+
+  @LoadLocal.GET
+  def _getLoadLocal(self) -> instr_LoadLocal:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_LoadLocal
+    QV4::Moth::Instr::LoadLocal' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_LoadLocal QV4::Moth::Instr::LoadLocal
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr9LoadLocal')
+    return QV4.Moth.Instr.instr_LoadLocal._cuteInside(address, self)
+
+  @StoreLocal.GET
+  def _getStoreLocal(self) -> instr_StoreLocal:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_StoreLocal
+    QV4::Moth::Instr::StoreLocal' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_StoreLocal QV4::Moth::Instr::StoreLocal
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr10StoreLocal')
+    return QV4.Moth.Instr.instr_StoreLocal._cuteInside(address, self)
+
+  @LoadScopedLocal.GET
+  def _getLoadScopedLocal(self) -> instr_LoadScopedLocal:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_LoadScopedLocal
+    QV4::Moth::Instr::LoadScopedLocal' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_LoadScopedLocal
+    #      QV4::Moth::Instr::LoadScopedLocal
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr15LoadScopedLocal',
+    )
+    return QV4.Moth.Instr.instr_LoadScopedLocal._cuteInside(address, self)
+
+  @StoreScopedLocal.GET
+  def _getStoreScopedLocal(self) -> instr_StoreScopedLocal:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_StoreScopedLocal
+    QV4::Moth::Instr::StoreScopedLocal' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_StoreScopedLocal
+    #      QV4::Moth::Instr::StoreScopedLocal
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr16StoreScopedLocal',
+    )
+    return QV4.Moth.Instr.instr_StoreScopedLocal._cuteInside(address, self)
+
+  @MoveRegExp.GET
+  def _getMoveRegExp(self) -> instr_MoveRegExp:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_MoveRegExp
+    QV4::Moth::Instr::MoveRegExp' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_MoveRegExp QV4::Moth::Instr::MoveRegExp
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr10MoveRegExp')
+    return QV4.Moth.Instr.instr_MoveRegExp._cuteInside(address, self)
+
+  @LoadClosure.GET
+  def _getLoadClosure(self) -> instr_LoadClosure:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_LoadClosure
+    QV4::Moth::Instr::LoadClosure' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_LoadClosure QV4::Moth::Instr::LoadClosure
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr11LoadClosure')
+    return QV4.Moth.Instr.instr_LoadClosure._cuteInside(address, self)
+
+  @LoadName.GET
+  def _getLoadName(self) -> instr_LoadName:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_LoadName
+    QV4::Moth::Instr::LoadName' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_LoadName QV4::Moth::Instr::LoadName
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr8LoadName')
+    return QV4.Moth.Instr.instr_LoadName._cuteInside(address, self)
+
+  @LoadGlobalLookup.GET
+  def _getLoadGlobalLookup(self) -> instr_LoadGlobalLookup:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_LoadGlobalLookup
+    QV4::Moth::Instr::LoadGlobalLookup' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_LoadGlobalLookup
+    #      QV4::Moth::Instr::LoadGlobalLookup
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr16LoadGlobalLookup',
+    )
+    return QV4.Moth.Instr.instr_LoadGlobalLookup._cuteInside(address, self)
+
+  @LoadQmlContextPropertyLookup.GET
+  def _getLoadQmlContextPropertyLookup(
+      self,
+  ) -> instr_LoadQmlContextPropertyLookup:
+    """
+    Reads Qt's data member
+    'QV4::Moth::Instr::instr_LoadQmlContextPropertyLookup
+    QV4::Moth::Instr::LoadQmlContextPropertyLookup' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_LoadQmlContextPropertyLookup
+    #      QV4::Moth::Instr::LoadQmlContextPropertyLookup
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr28LoadQmlContextPropertyLookup',
+    )
+    return QV4.Moth.Instr.instr_LoadQmlContextPropertyLookup._cuteInside(address, self)
+
+  @StoreNameSloppy.GET
+  def _getStoreNameSloppy(self) -> instr_StoreNameSloppy:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_StoreNameSloppy
+    QV4::Moth::Instr::StoreNameSloppy' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_StoreNameSloppy
+    #      QV4::Moth::Instr::StoreNameSloppy
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr15StoreNameSloppy',
+    )
+    return QV4.Moth.Instr.instr_StoreNameSloppy._cuteInside(address, self)
+
+  @StoreNameStrict.GET
+  def _getStoreNameStrict(self) -> instr_StoreNameStrict:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_StoreNameStrict
+    QV4::Moth::Instr::StoreNameStrict' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_StoreNameStrict
+    #      QV4::Moth::Instr::StoreNameStrict
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr15StoreNameStrict',
+    )
+    return QV4.Moth.Instr.instr_StoreNameStrict._cuteInside(address, self)
+
+  @LoadElement.GET
+  def _getLoadElement(self) -> instr_LoadElement:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_LoadElement
+    QV4::Moth::Instr::LoadElement' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_LoadElement QV4::Moth::Instr::LoadElement
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr11LoadElement')
+    return QV4.Moth.Instr.instr_LoadElement._cuteInside(address, self)
+
+  @StoreElement.GET
+  def _getStoreElement(self) -> instr_StoreElement:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_StoreElement
+    QV4::Moth::Instr::StoreElement' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_StoreElement
+    #      QV4::Moth::Instr::StoreElement
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr12StoreElement')
+    return QV4.Moth.Instr.instr_StoreElement._cuteInside(address, self)
+
+  @LoadProperty.GET
+  def _getLoadProperty(self) -> instr_LoadProperty:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_LoadProperty
+    QV4::Moth::Instr::LoadProperty' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_LoadProperty
+    #      QV4::Moth::Instr::LoadProperty
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr12LoadProperty')
+    return QV4.Moth.Instr.instr_LoadProperty._cuteInside(address, self)
+
+  @LoadOptionalProperty.GET
+  def _getLoadOptionalProperty(self) -> instr_LoadOptionalProperty:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_LoadOptionalProperty
+    QV4::Moth::Instr::LoadOptionalProperty' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_LoadOptionalProperty
+    #      QV4::Moth::Instr::LoadOptionalProperty
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr20LoadOptionalProperty',
+    )
+    return QV4.Moth.Instr.instr_LoadOptionalProperty._cuteInside(address, self)
+
+  @GetLookup.GET
+  def _getGetLookup(self) -> instr_GetLookup:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_GetLookup
+    QV4::Moth::Instr::GetLookup' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_GetLookup QV4::Moth::Instr::GetLookup
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr9GetLookup')
+    return QV4.Moth.Instr.instr_GetLookup._cuteInside(address, self)
+
+  @GetOptionalLookup.GET
+  def _getGetOptionalLookup(self) -> instr_GetOptionalLookup:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_GetOptionalLookup
+    QV4::Moth::Instr::GetOptionalLookup' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_GetOptionalLookup
+    #      QV4::Moth::Instr::GetOptionalLookup
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr17GetOptionalLookup',
+    )
+    return QV4.Moth.Instr.instr_GetOptionalLookup._cuteInside(address, self)
+
+  @StoreProperty.GET
+  def _getStoreProperty(self) -> instr_StoreProperty:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_StoreProperty
+    QV4::Moth::Instr::StoreProperty' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_StoreProperty
+    #      QV4::Moth::Instr::StoreProperty
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr13StoreProperty')
+    return QV4.Moth.Instr.instr_StoreProperty._cuteInside(address, self)
+
+  @SetLookup.GET
+  def _getSetLookup(self) -> instr_SetLookup:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_SetLookup
+    QV4::Moth::Instr::SetLookup' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_SetLookup QV4::Moth::Instr::SetLookup
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr9SetLookup')
+    return QV4.Moth.Instr.instr_SetLookup._cuteInside(address, self)
+
+  @LoadSuperProperty.GET
+  def _getLoadSuperProperty(self) -> instr_LoadSuperProperty:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_LoadSuperProperty
+    QV4::Moth::Instr::LoadSuperProperty' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_LoadSuperProperty
+    #      QV4::Moth::Instr::LoadSuperProperty
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr17LoadSuperProperty',
+    )
+    return QV4.Moth.Instr.instr_LoadSuperProperty._cuteInside(address, self)
+
+  @StoreSuperProperty.GET
+  def _getStoreSuperProperty(self) -> instr_StoreSuperProperty:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_StoreSuperProperty
+    QV4::Moth::Instr::StoreSuperProperty' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_StoreSuperProperty
+    #      QV4::Moth::Instr::StoreSuperProperty
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr18StoreSuperProperty',
+    )
+    return QV4.Moth.Instr.instr_StoreSuperProperty._cuteInside(address, self)
+
+  @ConvertThisToObject.GET
+  def _getConvertThisToObject(self) -> instr_ConvertThisToObject:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_ConvertThisToObject
+    QV4::Moth::Instr::ConvertThisToObject' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_ConvertThisToObject
+    #      QV4::Moth::Instr::ConvertThisToObject
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr19ConvertThisToObject',
+    )
+    return QV4.Moth.Instr.instr_ConvertThisToObject._cuteInside(address, self)
+
+  @ToObject.GET
+  def _getToObject(self) -> instr_ToObject:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_ToObject
+    QV4::Moth::Instr::ToObject' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_ToObject QV4::Moth::Instr::ToObject
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr8ToObject')
+    return QV4.Moth.Instr.instr_ToObject._cuteInside(address, self)
+
+  @Jump.GET
+  def _getJump(self) -> instr_Jump:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_Jump
+    QV4::Moth::Instr::Jump' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_Jump QV4::Moth::Instr::Jump
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr4Jump')
+    return QV4.Moth.Instr.instr_Jump._cuteInside(address, self)
+
+  @JumpTrue.GET
+  def _getJumpTrue(self) -> instr_JumpTrue:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_JumpTrue
+    QV4::Moth::Instr::JumpTrue' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_JumpTrue QV4::Moth::Instr::JumpTrue
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr8JumpTrue')
+    return QV4.Moth.Instr.instr_JumpTrue._cuteInside(address, self)
+
+  @JumpFalse.GET
+  def _getJumpFalse(self) -> instr_JumpFalse:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_JumpFalse
+    QV4::Moth::Instr::JumpFalse' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_JumpFalse QV4::Moth::Instr::JumpFalse
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr9JumpFalse')
+    return QV4.Moth.Instr.instr_JumpFalse._cuteInside(address, self)
+
+  @JumpNoException.GET
+  def _getJumpNoException(self) -> instr_JumpNoException:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_JumpNoException
+    QV4::Moth::Instr::JumpNoException' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_JumpNoException
+    #      QV4::Moth::Instr::JumpNoException
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr15JumpNoException',
+    )
+    return QV4.Moth.Instr.instr_JumpNoException._cuteInside(address, self)
+
+  @JumpNotUndefined.GET
+  def _getJumpNotUndefined(self) -> instr_JumpNotUndefined:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_JumpNotUndefined
+    QV4::Moth::Instr::JumpNotUndefined' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_JumpNotUndefined
+    #      QV4::Moth::Instr::JumpNotUndefined
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr16JumpNotUndefined',
+    )
+    return QV4.Moth.Instr.instr_JumpNotUndefined._cuteInside(address, self)
+
+  @CheckException.GET
+  def _getCheckException(self) -> instr_CheckException:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_CheckException
+    QV4::Moth::Instr::CheckException' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_CheckException
+    #      QV4::Moth::Instr::CheckException
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr14CheckException',
+    )
+    return QV4.Moth.Instr.instr_CheckException._cuteInside(address, self)
+
+  @CmpEqNull.GET
+  def _getCmpEqNull(self) -> instr_CmpEqNull:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_CmpEqNull
+    QV4::Moth::Instr::CmpEqNull' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_CmpEqNull QV4::Moth::Instr::CmpEqNull
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr9CmpEqNull')
+    return QV4.Moth.Instr.instr_CmpEqNull._cuteInside(address, self)
+
+  @CmpNeNull.GET
+  def _getCmpNeNull(self) -> instr_CmpNeNull:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_CmpNeNull
+    QV4::Moth::Instr::CmpNeNull' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_CmpNeNull QV4::Moth::Instr::CmpNeNull
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr9CmpNeNull')
+    return QV4.Moth.Instr.instr_CmpNeNull._cuteInside(address, self)
+
+  @CmpEqInt.GET
+  def _getCmpEqInt(self) -> instr_CmpEqInt:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_CmpEqInt
+    QV4::Moth::Instr::CmpEqInt' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_CmpEqInt QV4::Moth::Instr::CmpEqInt
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr8CmpEqInt')
+    return QV4.Moth.Instr.instr_CmpEqInt._cuteInside(address, self)
+
+  @CmpNeInt.GET
+  def _getCmpNeInt(self) -> instr_CmpNeInt:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_CmpNeInt
+    QV4::Moth::Instr::CmpNeInt' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_CmpNeInt QV4::Moth::Instr::CmpNeInt
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr8CmpNeInt')
+    return QV4.Moth.Instr.instr_CmpNeInt._cuteInside(address, self)
+
+  @CmpEq.GET
+  def _getCmpEq(self) -> instr_CmpEq:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_CmpEq
+    QV4::Moth::Instr::CmpEq' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_CmpEq QV4::Moth::Instr::CmpEq
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr5CmpEq')
+    return QV4.Moth.Instr.instr_CmpEq._cuteInside(address, self)
+
+  @CmpNe.GET
+  def _getCmpNe(self) -> instr_CmpNe:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_CmpNe
+    QV4::Moth::Instr::CmpNe' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_CmpNe QV4::Moth::Instr::CmpNe
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr5CmpNe')
+    return QV4.Moth.Instr.instr_CmpNe._cuteInside(address, self)
+
+  @CmpGt.GET
+  def _getCmpGt(self) -> instr_CmpGt:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_CmpGt
+    QV4::Moth::Instr::CmpGt' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_CmpGt QV4::Moth::Instr::CmpGt
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr5CmpGt')
+    return QV4.Moth.Instr.instr_CmpGt._cuteInside(address, self)
+
+  @CmpGe.GET
+  def _getCmpGe(self) -> instr_CmpGe:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_CmpGe
+    QV4::Moth::Instr::CmpGe' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_CmpGe QV4::Moth::Instr::CmpGe
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr5CmpGe')
+    return QV4.Moth.Instr.instr_CmpGe._cuteInside(address, self)
+
+  @CmpLt.GET
+  def _getCmpLt(self) -> instr_CmpLt:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_CmpLt
+    QV4::Moth::Instr::CmpLt' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_CmpLt QV4::Moth::Instr::CmpLt
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr5CmpLt')
+    return QV4.Moth.Instr.instr_CmpLt._cuteInside(address, self)
+
+  @CmpLe.GET
+  def _getCmpLe(self) -> instr_CmpLe:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_CmpLe
+    QV4::Moth::Instr::CmpLe' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_CmpLe QV4::Moth::Instr::CmpLe
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr5CmpLe')
+    return QV4.Moth.Instr.instr_CmpLe._cuteInside(address, self)
+
+  @CmpStrictEqual.GET
+  def _getCmpStrictEqual(self) -> instr_CmpStrictEqual:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_CmpStrictEqual
+    QV4::Moth::Instr::CmpStrictEqual' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_CmpStrictEqual
+    #      QV4::Moth::Instr::CmpStrictEqual
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr14CmpStrictEqual',
+    )
+    return QV4.Moth.Instr.instr_CmpStrictEqual._cuteInside(address, self)
+
+  @CmpStrictNotEqual.GET
+  def _getCmpStrictNotEqual(self) -> instr_CmpStrictNotEqual:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_CmpStrictNotEqual
+    QV4::Moth::Instr::CmpStrictNotEqual' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_CmpStrictNotEqual
+    #      QV4::Moth::Instr::CmpStrictNotEqual
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr17CmpStrictNotEqual',
+    )
+    return QV4.Moth.Instr.instr_CmpStrictNotEqual._cuteInside(address, self)
+
+  @CmpIn.GET
+  def _getCmpIn(self) -> instr_CmpIn:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_CmpIn
+    QV4::Moth::Instr::CmpIn' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_CmpIn QV4::Moth::Instr::CmpIn
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr5CmpIn')
+    return QV4.Moth.Instr.instr_CmpIn._cuteInside(address, self)
+
+  @CmpInstanceOf.GET
+  def _getCmpInstanceOf(self) -> instr_CmpInstanceOf:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_CmpInstanceOf
+    QV4::Moth::Instr::CmpInstanceOf' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_CmpInstanceOf
+    #      QV4::Moth::Instr::CmpInstanceOf
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr13CmpInstanceOf')
+    return QV4.Moth.Instr.instr_CmpInstanceOf._cuteInside(address, self)
+
+  @UNot.GET
+  def _getUNot(self) -> instr_UNot:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_UNot
+    QV4::Moth::Instr::UNot' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_UNot QV4::Moth::Instr::UNot
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr4UNot')
+    return QV4.Moth.Instr.instr_UNot._cuteInside(address, self)
+
+  @UPlus.GET
+  def _getUPlus(self) -> instr_UPlus:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_UPlus
+    QV4::Moth::Instr::UPlus' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_UPlus QV4::Moth::Instr::UPlus
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr5UPlus')
+    return QV4.Moth.Instr.instr_UPlus._cuteInside(address, self)
+
+  @UMinus.GET
+  def _getUMinus(self) -> instr_UMinus:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_UMinus
+    QV4::Moth::Instr::UMinus' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_UMinus QV4::Moth::Instr::UMinus
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr6UMinus')
+    return QV4.Moth.Instr.instr_UMinus._cuteInside(address, self)
+
+  @UCompl.GET
+  def _getUCompl(self) -> instr_UCompl:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_UCompl
+    QV4::Moth::Instr::UCompl' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_UCompl QV4::Moth::Instr::UCompl
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr6UCompl')
+    return QV4.Moth.Instr.instr_UCompl._cuteInside(address, self)
+
+  @Increment.GET
+  def _getIncrement(self) -> instr_Increment:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_Increment
+    QV4::Moth::Instr::Increment' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_Increment QV4::Moth::Instr::Increment
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr9Increment')
+    return QV4.Moth.Instr.instr_Increment._cuteInside(address, self)
+
+  @Decrement.GET
+  def _getDecrement(self) -> instr_Decrement:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_Decrement
+    QV4::Moth::Instr::Decrement' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_Decrement QV4::Moth::Instr::Decrement
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr9Decrement')
+    return QV4.Moth.Instr.instr_Decrement._cuteInside(address, self)
+
+  @Add.GET
+  def _getAdd(self) -> instr_Add:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_Add
+    QV4::Moth::Instr::Add' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_Add QV4::Moth::Instr::Add
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr3Add')
+    return QV4.Moth.Instr.instr_Add._cuteInside(address, self)
+
+  @BitAnd.GET
+  def _getBitAnd(self) -> instr_BitAnd:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_BitAnd
+    QV4::Moth::Instr::BitAnd' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_BitAnd QV4::Moth::Instr::BitAnd
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr6BitAnd')
+    return QV4.Moth.Instr.instr_BitAnd._cuteInside(address, self)
+
+  @BitOr.GET
+  def _getBitOr(self) -> instr_BitOr:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_BitOr
+    QV4::Moth::Instr::BitOr' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_BitOr QV4::Moth::Instr::BitOr
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr5BitOr')
+    return QV4.Moth.Instr.instr_BitOr._cuteInside(address, self)
+
+  @BitXor.GET
+  def _getBitXor(self) -> instr_BitXor:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_BitXor
+    QV4::Moth::Instr::BitXor' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_BitXor QV4::Moth::Instr::BitXor
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr6BitXor')
+    return QV4.Moth.Instr.instr_BitXor._cuteInside(address, self)
+
+  @UShr.GET
+  def _getUShr(self) -> instr_UShr:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_UShr
+    QV4::Moth::Instr::UShr' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_UShr QV4::Moth::Instr::UShr
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr4UShr')
+    return QV4.Moth.Instr.instr_UShr._cuteInside(address, self)
+
+  @Shr.GET
+  def _getShr(self) -> instr_Shr:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_Shr
+    QV4::Moth::Instr::Shr' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_Shr QV4::Moth::Instr::Shr
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr3Shr')
+    return QV4.Moth.Instr.instr_Shr._cuteInside(address, self)
+
+  @Shl.GET
+  def _getShl(self) -> instr_Shl:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_Shl
+    QV4::Moth::Instr::Shl' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_Shl QV4::Moth::Instr::Shl
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr3Shl')
+    return QV4.Moth.Instr.instr_Shl._cuteInside(address, self)
+
+  @BitAndConst.GET
+  def _getBitAndConst(self) -> instr_BitAndConst:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_BitAndConst
+    QV4::Moth::Instr::BitAndConst' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_BitAndConst QV4::Moth::Instr::BitAndConst
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr11BitAndConst')
+    return QV4.Moth.Instr.instr_BitAndConst._cuteInside(address, self)
+
+  @BitOrConst.GET
+  def _getBitOrConst(self) -> instr_BitOrConst:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_BitOrConst
+    QV4::Moth::Instr::BitOrConst' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_BitOrConst QV4::Moth::Instr::BitOrConst
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr10BitOrConst')
+    return QV4.Moth.Instr.instr_BitOrConst._cuteInside(address, self)
+
+  @BitXorConst.GET
+  def _getBitXorConst(self) -> instr_BitXorConst:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_BitXorConst
+    QV4::Moth::Instr::BitXorConst' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_BitXorConst QV4::Moth::Instr::BitXorConst
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr11BitXorConst')
+    return QV4.Moth.Instr.instr_BitXorConst._cuteInside(address, self)
+
+  @UShrConst.GET
+  def _getUShrConst(self) -> instr_UShrConst:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_UShrConst
+    QV4::Moth::Instr::UShrConst' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_UShrConst QV4::Moth::Instr::UShrConst
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr9UShrConst')
+    return QV4.Moth.Instr.instr_UShrConst._cuteInside(address, self)
+
+  @ShrConst.GET
+  def _getShrConst(self) -> instr_ShrConst:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_ShrConst
+    QV4::Moth::Instr::ShrConst' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_ShrConst QV4::Moth::Instr::ShrConst
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr8ShrConst')
+    return QV4.Moth.Instr.instr_ShrConst._cuteInside(address, self)
+
+  @ShlConst.GET
+  def _getShlConst(self) -> instr_ShlConst:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_ShlConst
+    QV4::Moth::Instr::ShlConst' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_ShlConst QV4::Moth::Instr::ShlConst
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr8ShlConst')
+    return QV4.Moth.Instr.instr_ShlConst._cuteInside(address, self)
+
+  @Exp.GET
+  def _getExp(self) -> instr_Exp:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_Exp
+    QV4::Moth::Instr::Exp' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_Exp QV4::Moth::Instr::Exp
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr3Exp')
+    return QV4.Moth.Instr.instr_Exp._cuteInside(address, self)
+
+  @Mul.GET
+  def _getMul(self) -> instr_Mul:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_Mul
+    QV4::Moth::Instr::Mul' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_Mul QV4::Moth::Instr::Mul
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr3Mul')
+    return QV4.Moth.Instr.instr_Mul._cuteInside(address, self)
+
+  @Div.GET
+  def _getDiv(self) -> instr_Div:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_Div
+    QV4::Moth::Instr::Div' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_Div QV4::Moth::Instr::Div
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr3Div')
+    return QV4.Moth.Instr.instr_Div._cuteInside(address, self)
+
+  @Mod.GET
+  def _getMod(self) -> instr_Mod:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_Mod
+    QV4::Moth::Instr::Mod' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_Mod QV4::Moth::Instr::Mod
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr3Mod')
+    return QV4.Moth.Instr.instr_Mod._cuteInside(address, self)
+
+  @Sub.GET
+  def _getSub(self) -> instr_Sub:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_Sub
+    QV4::Moth::Instr::Sub' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_Sub QV4::Moth::Instr::Sub
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr3Sub')
+    return QV4.Moth.Instr.instr_Sub._cuteInside(address, self)
+
+  @As.GET
+  def _getAs(self) -> instr_As:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_As QV4::Moth::Instr::As'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QV4::Moth::Instr. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member instr_As QV4::Moth::Instr::As
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr2As')
+    return QV4.Moth.Instr.instr_As._cuteInside(address, self)
+
+  @CallValue.GET
+  def _getCallValue(self) -> instr_CallValue:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_CallValue
+    QV4::Moth::Instr::CallValue' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_CallValue QV4::Moth::Instr::CallValue
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr9CallValue')
+    return QV4.Moth.Instr.instr_CallValue._cuteInside(address, self)
+
+  @CallWithReceiver.GET
+  def _getCallWithReceiver(self) -> instr_CallWithReceiver:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_CallWithReceiver
+    QV4::Moth::Instr::CallWithReceiver' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_CallWithReceiver
+    #      QV4::Moth::Instr::CallWithReceiver
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr16CallWithReceiver',
+    )
+    return QV4.Moth.Instr.instr_CallWithReceiver._cuteInside(address, self)
+
+  @CallProperty.GET
+  def _getCallProperty(self) -> instr_CallProperty:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_CallProperty
+    QV4::Moth::Instr::CallProperty' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_CallProperty
+    #      QV4::Moth::Instr::CallProperty
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr12CallProperty')
+    return QV4.Moth.Instr.instr_CallProperty._cuteInside(address, self)
+
+  @CallPropertyLookup.GET
+  def _getCallPropertyLookup(self) -> instr_CallPropertyLookup:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_CallPropertyLookup
+    QV4::Moth::Instr::CallPropertyLookup' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_CallPropertyLookup
+    #      QV4::Moth::Instr::CallPropertyLookup
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr18CallPropertyLookup',
+    )
+    return QV4.Moth.Instr.instr_CallPropertyLookup._cuteInside(address, self)
+
+  @CallName.GET
+  def _getCallName(self) -> instr_CallName:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_CallName
+    QV4::Moth::Instr::CallName' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_CallName QV4::Moth::Instr::CallName
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr8CallName')
+    return QV4.Moth.Instr.instr_CallName._cuteInside(address, self)
+
+  @CallPossiblyDirectEval.GET
+  def _getCallPossiblyDirectEval(self) -> instr_CallPossiblyDirectEval:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_CallPossiblyDirectEval
+    QV4::Moth::Instr::CallPossiblyDirectEval' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_CallPossiblyDirectEval
+    #      QV4::Moth::Instr::CallPossiblyDirectEval
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr22CallPossiblyDirectEval',
+    )
+    return QV4.Moth.Instr.instr_CallPossiblyDirectEval._cuteInside(address, self)
+
+  @CallGlobalLookup.GET
+  def _getCallGlobalLookup(self) -> instr_CallGlobalLookup:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_CallGlobalLookup
+    QV4::Moth::Instr::CallGlobalLookup' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_CallGlobalLookup
+    #      QV4::Moth::Instr::CallGlobalLookup
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr16CallGlobalLookup',
+    )
+    return QV4.Moth.Instr.instr_CallGlobalLookup._cuteInside(address, self)
+
+  @CallQmlContextPropertyLookup.GET
+  def _getCallQmlContextPropertyLookup(
+      self,
+  ) -> instr_CallQmlContextPropertyLookup:
+    """
+    Reads Qt's data member
+    'QV4::Moth::Instr::instr_CallQmlContextPropertyLookup
+    QV4::Moth::Instr::CallQmlContextPropertyLookup' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_CallQmlContextPropertyLookup
+    #      QV4::Moth::Instr::CallQmlContextPropertyLookup
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr28CallQmlContextPropertyLookup',
+    )
+    return QV4.Moth.Instr.instr_CallQmlContextPropertyLookup._cuteInside(address, self)
+
+  @CallWithSpread.GET
+  def _getCallWithSpread(self) -> instr_CallWithSpread:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_CallWithSpread
+    QV4::Moth::Instr::CallWithSpread' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_CallWithSpread
+    #      QV4::Moth::Instr::CallWithSpread
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr14CallWithSpread',
+    )
+    return QV4.Moth.Instr.instr_CallWithSpread._cuteInside(address, self)
+
+  @Construct.GET
+  def _getConstruct(self) -> instr_Construct:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_Construct
+    QV4::Moth::Instr::Construct' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_Construct QV4::Moth::Instr::Construct
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr9Construct')
+    return QV4.Moth.Instr.instr_Construct._cuteInside(address, self)
+
+  @ConstructWithSpread.GET
+  def _getConstructWithSpread(self) -> instr_ConstructWithSpread:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_ConstructWithSpread
+    QV4::Moth::Instr::ConstructWithSpread' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_ConstructWithSpread
+    #      QV4::Moth::Instr::ConstructWithSpread
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr19ConstructWithSpread',
+    )
+    return QV4.Moth.Instr.instr_ConstructWithSpread._cuteInside(address, self)
+
+  @SetUnwindHandler.GET
+  def _getSetUnwindHandler(self) -> instr_SetUnwindHandler:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_SetUnwindHandler
+    QV4::Moth::Instr::SetUnwindHandler' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_SetUnwindHandler
+    #      QV4::Moth::Instr::SetUnwindHandler
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr16SetUnwindHandler',
+    )
+    return QV4.Moth.Instr.instr_SetUnwindHandler._cuteInside(address, self)
+
+  @UnwindDispatch.GET
+  def _getUnwindDispatch(self) -> instr_UnwindDispatch:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_UnwindDispatch
+    QV4::Moth::Instr::UnwindDispatch' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_UnwindDispatch
+    #      QV4::Moth::Instr::UnwindDispatch
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr14UnwindDispatch',
+    )
+    return QV4.Moth.Instr.instr_UnwindDispatch._cuteInside(address, self)
+
+  @UnwindToLabel.GET
+  def _getUnwindToLabel(self) -> instr_UnwindToLabel:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_UnwindToLabel
+    QV4::Moth::Instr::UnwindToLabel' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_UnwindToLabel
+    #      QV4::Moth::Instr::UnwindToLabel
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr13UnwindToLabel')
+    return QV4.Moth.Instr.instr_UnwindToLabel._cuteInside(address, self)
+
+  @DeadTemporalZoneCheck.GET
+  def _getDeadTemporalZoneCheck(self) -> instr_DeadTemporalZoneCheck:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_DeadTemporalZoneCheck
+    QV4::Moth::Instr::DeadTemporalZoneCheck' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_DeadTemporalZoneCheck
+    #      QV4::Moth::Instr::DeadTemporalZoneCheck
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr21DeadTemporalZoneCheck',
+    )
+    return QV4.Moth.Instr.instr_DeadTemporalZoneCheck._cuteInside(address, self)
+
+  @ThrowException.GET
+  def _getThrowException(self) -> instr_ThrowException:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_ThrowException
+    QV4::Moth::Instr::ThrowException' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_ThrowException
+    #      QV4::Moth::Instr::ThrowException
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr14ThrowException',
+    )
+    return QV4.Moth.Instr.instr_ThrowException._cuteInside(address, self)
+
+  @GetException.GET
+  def _getGetException(self) -> instr_GetException:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_GetException
+    QV4::Moth::Instr::GetException' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_GetException
+    #      QV4::Moth::Instr::GetException
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr12GetException')
+    return QV4.Moth.Instr.instr_GetException._cuteInside(address, self)
+
+  @SetException.GET
+  def _getSetException(self) -> instr_SetException:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_SetException
+    QV4::Moth::Instr::SetException' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_SetException
+    #      QV4::Moth::Instr::SetException
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr12SetException')
+    return QV4.Moth.Instr.instr_SetException._cuteInside(address, self)
+
+  @CreateCallContext.GET
+  def _getCreateCallContext(self) -> instr_CreateCallContext:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_CreateCallContext
+    QV4::Moth::Instr::CreateCallContext' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_CreateCallContext
+    #      QV4::Moth::Instr::CreateCallContext
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr17CreateCallContext',
+    )
+    return QV4.Moth.Instr.instr_CreateCallContext._cuteInside(address, self)
+
+  @PushCatchContext.GET
+  def _getPushCatchContext(self) -> instr_PushCatchContext:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_PushCatchContext
+    QV4::Moth::Instr::PushCatchContext' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_PushCatchContext
+    #      QV4::Moth::Instr::PushCatchContext
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr16PushCatchContext',
+    )
+    return QV4.Moth.Instr.instr_PushCatchContext._cuteInside(address, self)
+
+  @PushWithContext.GET
+  def _getPushWithContext(self) -> instr_PushWithContext:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_PushWithContext
+    QV4::Moth::Instr::PushWithContext' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_PushWithContext
+    #      QV4::Moth::Instr::PushWithContext
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr15PushWithContext',
+    )
+    return QV4.Moth.Instr.instr_PushWithContext._cuteInside(address, self)
+
+  @PushBlockContext.GET
+  def _getPushBlockContext(self) -> instr_PushBlockContext:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_PushBlockContext
+    QV4::Moth::Instr::PushBlockContext' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_PushBlockContext
+    #      QV4::Moth::Instr::PushBlockContext
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr16PushBlockContext',
+    )
+    return QV4.Moth.Instr.instr_PushBlockContext._cuteInside(address, self)
+
+  @CloneBlockContext.GET
+  def _getCloneBlockContext(self) -> instr_CloneBlockContext:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_CloneBlockContext
+    QV4::Moth::Instr::CloneBlockContext' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_CloneBlockContext
+    #      QV4::Moth::Instr::CloneBlockContext
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr17CloneBlockContext',
+    )
+    return QV4.Moth.Instr.instr_CloneBlockContext._cuteInside(address, self)
+
+  @PopContext.GET
+  def _getPopContext(self) -> instr_PopContext:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_PopContext
+    QV4::Moth::Instr::PopContext' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_PopContext QV4::Moth::Instr::PopContext
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr10PopContext')
+    return QV4.Moth.Instr.instr_PopContext._cuteInside(address, self)
+
+  @GetIterator.GET
+  def _getGetIterator(self) -> instr_GetIterator:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_GetIterator
+    QV4::Moth::Instr::GetIterator' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_GetIterator QV4::Moth::Instr::GetIterator
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr11GetIterator')
+    return QV4.Moth.Instr.instr_GetIterator._cuteInside(address, self)
+
+  @IteratorNext.GET
+  def _getIteratorNext(self) -> instr_IteratorNext:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_IteratorNext
+    QV4::Moth::Instr::IteratorNext' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_IteratorNext
+    #      QV4::Moth::Instr::IteratorNext
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr12IteratorNext')
+    return QV4.Moth.Instr.instr_IteratorNext._cuteInside(address, self)
+
+  @IteratorClose.GET
+  def _getIteratorClose(self) -> instr_IteratorClose:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_IteratorClose
+    QV4::Moth::Instr::IteratorClose' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_IteratorClose
+    #      QV4::Moth::Instr::IteratorClose
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr13IteratorClose')
+    return QV4.Moth.Instr.instr_IteratorClose._cuteInside(address, self)
+
+  @DestructureRestElement.GET
+  def _getDestructureRestElement(self) -> instr_DestructureRestElement:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_DestructureRestElement
+    QV4::Moth::Instr::DestructureRestElement' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_DestructureRestElement
+    #      QV4::Moth::Instr::DestructureRestElement
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr22DestructureRestElement',
+    )
+    return QV4.Moth.Instr.instr_DestructureRestElement._cuteInside(address, self)
+
+  @DeleteProperty.GET
+  def _getDeleteProperty(self) -> instr_DeleteProperty:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_DeleteProperty
+    QV4::Moth::Instr::DeleteProperty' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_DeleteProperty
+    #      QV4::Moth::Instr::DeleteProperty
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr14DeleteProperty',
+    )
+    return QV4.Moth.Instr.instr_DeleteProperty._cuteInside(address, self)
+
+  @DeleteName.GET
+  def _getDeleteName(self) -> instr_DeleteName:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_DeleteName
+    QV4::Moth::Instr::DeleteName' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_DeleteName QV4::Moth::Instr::DeleteName
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr10DeleteName')
+    return QV4.Moth.Instr.instr_DeleteName._cuteInside(address, self)
+
+  @TypeofName.GET
+  def _getTypeofName(self) -> instr_TypeofName:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_TypeofName
+    QV4::Moth::Instr::TypeofName' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_TypeofName QV4::Moth::Instr::TypeofName
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr10TypeofName')
+    return QV4.Moth.Instr.instr_TypeofName._cuteInside(address, self)
+
+  @TypeofValue.GET
+  def _getTypeofValue(self) -> instr_TypeofValue:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_TypeofValue
+    QV4::Moth::Instr::TypeofValue' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_TypeofValue QV4::Moth::Instr::TypeofValue
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr11TypeofValue')
+    return QV4.Moth.Instr.instr_TypeofValue._cuteInside(address, self)
+
+  @DeclareVar.GET
+  def _getDeclareVar(self) -> instr_DeclareVar:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_DeclareVar
+    QV4::Moth::Instr::DeclareVar' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_DeclareVar QV4::Moth::Instr::DeclareVar
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr10DeclareVar')
+    return QV4.Moth.Instr.instr_DeclareVar._cuteInside(address, self)
+
+  @DefineArray.GET
+  def _getDefineArray(self) -> instr_DefineArray:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_DefineArray
+    QV4::Moth::Instr::DefineArray' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_DefineArray QV4::Moth::Instr::DefineArray
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr11DefineArray')
+    return QV4.Moth.Instr.instr_DefineArray._cuteInside(address, self)
+
+  @DefineObjectLiteral.GET
+  def _getDefineObjectLiteral(self) -> instr_DefineObjectLiteral:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_DefineObjectLiteral
+    QV4::Moth::Instr::DefineObjectLiteral' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_DefineObjectLiteral
+    #      QV4::Moth::Instr::DefineObjectLiteral
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr19DefineObjectLiteral',
+    )
+    return QV4.Moth.Instr.instr_DefineObjectLiteral._cuteInside(address, self)
+
+  @CreateMappedArgumentsObject.GET
+  def _getCreateMappedArgumentsObject(
+      self,
+  ) -> instr_CreateMappedArgumentsObject:
+    """
+    Reads Qt's data member
+    'QV4::Moth::Instr::instr_CreateMappedArgumentsObject
+    QV4::Moth::Instr::CreateMappedArgumentsObject' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_CreateMappedArgumentsObject
+    #      QV4::Moth::Instr::CreateMappedArgumentsObject
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr27CreateMappedArgumentsObject',
+    )
+    return QV4.Moth.Instr.instr_CreateMappedArgumentsObject._cuteInside(address, self)
+
+  @CreateUnmappedArgumentsObject.GET
+  def _getCreateUnmappedArgumentsObject(
+      self,
+  ) -> instr_CreateUnmappedArgumentsObject:
+    """
+    Reads Qt's data member
+    'QV4::Moth::Instr::instr_CreateUnmappedArgumentsObject
+    QV4::Moth::Instr::CreateUnmappedArgumentsObject' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_CreateUnmappedArgumentsObject
+    #      QV4::Moth::Instr::CreateUnmappedArgumentsObject
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr29CreateUnmappedArgumentsObject',
+    )
+    return QV4.Moth.Instr.instr_CreateUnmappedArgumentsObject._cuteInside(address, self)
+
+  @CreateRestParameter.GET
+  def _getCreateRestParameter(self) -> instr_CreateRestParameter:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_CreateRestParameter
+    QV4::Moth::Instr::CreateRestParameter' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_CreateRestParameter
+    #      QV4::Moth::Instr::CreateRestParameter
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr19CreateRestParameter',
+    )
+    return QV4.Moth.Instr.instr_CreateRestParameter._cuteInside(address, self)
+
+  @Yield.GET
+  def _getYield(self) -> instr_Yield:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_Yield
+    QV4::Moth::Instr::Yield' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_Yield QV4::Moth::Instr::Yield
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr5Yield')
+    return QV4.Moth.Instr.instr_Yield._cuteInside(address, self)
+
+  @YieldStar.GET
+  def _getYieldStar(self) -> instr_YieldStar:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_YieldStar
+    QV4::Moth::Instr::YieldStar' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_YieldStar QV4::Moth::Instr::YieldStar
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr9YieldStar')
+    return QV4.Moth.Instr.instr_YieldStar._cuteInside(address, self)
+
+  @Resume.GET
+  def _getResume(self) -> instr_Resume:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_Resume
+    QV4::Moth::Instr::Resume' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_Resume QV4::Moth::Instr::Resume
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr6Resume')
+    return QV4.Moth.Instr.instr_Resume._cuteInside(address, self)
+
+  @IteratorNextForYieldStar.GET
+  def _getIteratorNextForYieldStar(self) -> instr_IteratorNextForYieldStar:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_IteratorNextForYieldStar
+    QV4::Moth::Instr::IteratorNextForYieldStar' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_IteratorNextForYieldStar
+    #      QV4::Moth::Instr::IteratorNextForYieldStar
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr24IteratorNextForYieldStar',
+    )
+    return QV4.Moth.Instr.instr_IteratorNextForYieldStar._cuteInside(address, self)
+
+  @CreateClass.GET
+  def _getCreateClass(self) -> instr_CreateClass:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_CreateClass
+    QV4::Moth::Instr::CreateClass' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_CreateClass QV4::Moth::Instr::CreateClass
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr11CreateClass')
+    return QV4.Moth.Instr.instr_CreateClass._cuteInside(address, self)
+
+  @LoadSuperConstructor.GET
+  def _getLoadSuperConstructor(self) -> instr_LoadSuperConstructor:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_LoadSuperConstructor
+    QV4::Moth::Instr::LoadSuperConstructor' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_LoadSuperConstructor
+    #      QV4::Moth::Instr::LoadSuperConstructor
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr20LoadSuperConstructor',
+    )
+    return QV4.Moth.Instr.instr_LoadSuperConstructor._cuteInside(address, self)
+
+  @PushScriptContext.GET
+  def _getPushScriptContext(self) -> instr_PushScriptContext:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_PushScriptContext
+    QV4::Moth::Instr::PushScriptContext' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_PushScriptContext
+    #      QV4::Moth::Instr::PushScriptContext
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr17PushScriptContext',
+    )
+    return QV4.Moth.Instr.instr_PushScriptContext._cuteInside(address, self)
+
+  @PopScriptContext.GET
+  def _getPopScriptContext(self) -> instr_PopScriptContext:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_PopScriptContext
+    QV4::Moth::Instr::PopScriptContext' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_PopScriptContext
+    #      QV4::Moth::Instr::PopScriptContext
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr16PopScriptContext',
+    )
+    return QV4.Moth.Instr.instr_PopScriptContext._cuteInside(address, self)
+
+  @InitializeBlockDeadTemporalZone.GET
+  def _getInitializeBlockDeadTemporalZone(
+      self,
+  ) -> instr_InitializeBlockDeadTemporalZone:
+    """
+    Reads Qt's data member
+    'QV4::Moth::Instr::instr_InitializeBlockDeadTemporalZone
+    QV4::Moth::Instr::InitializeBlockDeadTemporalZone' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_InitializeBlockDeadTemporalZone
+    #      QV4::Moth::Instr::InitializeBlockDeadTemporalZone
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr31InitializeBlockDeadTemporalZone',
+    )
+    return QV4.Moth.Instr.instr_InitializeBlockDeadTemporalZone._cuteInside(address, self)
+
+  @ThrowOnNullOrUndefined.GET
+  def _getThrowOnNullOrUndefined(self) -> instr_ThrowOnNullOrUndefined:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_ThrowOnNullOrUndefined
+    QV4::Moth::Instr::ThrowOnNullOrUndefined' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_ThrowOnNullOrUndefined
+    #      QV4::Moth::Instr::ThrowOnNullOrUndefined
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr22ThrowOnNullOrUndefined',
+    )
+    return QV4.Moth.Instr.instr_ThrowOnNullOrUndefined._cuteInside(address, self)
+
+  @GetTemplateObject.GET
+  def _getGetTemplateObject(self) -> instr_GetTemplateObject:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_GetTemplateObject
+    QV4::Moth::Instr::GetTemplateObject' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::Moth::Instr. It keeps this object alive while it is held.
+    """
+    #  reads the data member instr_GetTemplateObject
+    #      QV4::Moth::Instr::GetTemplateObject
+    address = self.uglySide.call(
+        'ritual_get_3QV44Moth5Instr17GetTemplateObject',
+    )
+    return QV4.Moth.Instr.instr_GetTemplateObject._cuteInside(address, self)
+
+  @TailCall.GET
+  def _getTailCall(self) -> instr_TailCall:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_TailCall
+    QV4::Moth::Instr::TailCall' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_TailCall QV4::Moth::Instr::TailCall
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr8TailCall')
+    return QV4.Moth.Instr.instr_TailCall._cuteInside(address, self)
+
+  @Debug.GET
+  def _getDebug(self) -> instr_Debug:
+    """
+    Reads Qt's data member 'QV4::Moth::Instr::instr_Debug
+    QV4::Moth::Instr::Debug' in place: what it gives stands for the member
+    itself, and a change made through it changes this QV4::Moth::Instr. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member instr_Debug QV4::Moth::Instr::Debug
+    address = self.uglySide.call('ritual_get_3QV44Moth5Instr5Debug')
+    return QV4.Moth.Instr.instr_Debug._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @Nop.SET
+  def _setNop(self, value: instr_Nop) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_Nop
+    QV4::Moth::Instr::Nop'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_Nop):
+      raise TypeException('Nop', value, QV4.Moth.Instr.instr_Nop)
+    #  writes the data member instr_Nop QV4::Moth::Instr::Nop
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr3Nop', self._valueOf(value),
+    )
+
+  @Ret.SET
+  def _setRet(self, value: instr_Ret) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_Ret
+    QV4::Moth::Instr::Ret'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_Ret):
+      raise TypeException('Ret', value, QV4.Moth.Instr.instr_Ret)
+    #  writes the data member instr_Ret QV4::Moth::Instr::Ret
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr3Ret', self._valueOf(value),
+    )
+
+  @LoadConst.SET
+  def _setLoadConst(self, value: instr_LoadConst) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_LoadConst
+    QV4::Moth::Instr::LoadConst'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_LoadConst):
+      raise TypeException('LoadConst', value, QV4.Moth.Instr.instr_LoadConst)
+    #  writes the data member instr_LoadConst QV4::Moth::Instr::LoadConst
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr9LoadConst', self._valueOf(value),
+    )
+
+  @LoadZero.SET
+  def _setLoadZero(self, value: instr_LoadZero) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_LoadZero
+    QV4::Moth::Instr::LoadZero'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_LoadZero):
+      raise TypeException('LoadZero', value, QV4.Moth.Instr.instr_LoadZero)
+    #  writes the data member instr_LoadZero QV4::Moth::Instr::LoadZero
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr8LoadZero', self._valueOf(value),
+    )
+
+  @LoadTrue.SET
+  def _setLoadTrue(self, value: instr_LoadTrue) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_LoadTrue
+    QV4::Moth::Instr::LoadTrue'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_LoadTrue):
+      raise TypeException('LoadTrue', value, QV4.Moth.Instr.instr_LoadTrue)
+    #  writes the data member instr_LoadTrue QV4::Moth::Instr::LoadTrue
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr8LoadTrue', self._valueOf(value),
+    )
+
+  @LoadFalse.SET
+  def _setLoadFalse(self, value: instr_LoadFalse) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_LoadFalse
+    QV4::Moth::Instr::LoadFalse'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_LoadFalse):
+      raise TypeException('LoadFalse', value, QV4.Moth.Instr.instr_LoadFalse)
+    #  writes the data member instr_LoadFalse QV4::Moth::Instr::LoadFalse
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr9LoadFalse', self._valueOf(value),
+    )
+
+  @LoadNull.SET
+  def _setLoadNull(self, value: instr_LoadNull) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_LoadNull
+    QV4::Moth::Instr::LoadNull'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_LoadNull):
+      raise TypeException('LoadNull', value, QV4.Moth.Instr.instr_LoadNull)
+    #  writes the data member instr_LoadNull QV4::Moth::Instr::LoadNull
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr8LoadNull', self._valueOf(value),
+    )
+
+  @LoadUndefined.SET
+  def _setLoadUndefined(self, value: instr_LoadUndefined) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_LoadUndefined
+    QV4::Moth::Instr::LoadUndefined'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_LoadUndefined):
+      raise TypeException(
+          'LoadUndefined', value, QV4.Moth.Instr.instr_LoadUndefined)
+    #  writes the data member instr_LoadUndefined
+    #      QV4::Moth::Instr::LoadUndefined
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr13LoadUndefined', self._valueOf(value),
+    )
+
+  @LoadInt.SET
+  def _setLoadInt(self, value: instr_LoadInt) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_LoadInt
+    QV4::Moth::Instr::LoadInt'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_LoadInt):
+      raise TypeException('LoadInt', value, QV4.Moth.Instr.instr_LoadInt)
+    #  writes the data member instr_LoadInt QV4::Moth::Instr::LoadInt
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr7LoadInt', self._valueOf(value),
+    )
+
+  @LoadRuntimeString.SET
+  def _setLoadRuntimeString(self, value: instr_LoadRuntimeString) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_LoadRuntimeString
+    QV4::Moth::Instr::LoadRuntimeString'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_LoadRuntimeString):
+      raise TypeException(
+          'LoadRuntimeString', value, QV4.Moth.Instr.instr_LoadRuntimeString)
+    #  writes the data member instr_LoadRuntimeString
+    #      QV4::Moth::Instr::LoadRuntimeString
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr17LoadRuntimeString',
+        self._valueOf(value),
+    )
+
+  @MoveConst.SET
+  def _setMoveConst(self, value: instr_MoveConst) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_MoveConst
+    QV4::Moth::Instr::MoveConst'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_MoveConst):
+      raise TypeException('MoveConst', value, QV4.Moth.Instr.instr_MoveConst)
+    #  writes the data member instr_MoveConst QV4::Moth::Instr::MoveConst
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr9MoveConst', self._valueOf(value),
+    )
+
+  @LoadReg.SET
+  def _setLoadReg(self, value: instr_LoadReg) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_LoadReg
+    QV4::Moth::Instr::LoadReg'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_LoadReg):
+      raise TypeException('LoadReg', value, QV4.Moth.Instr.instr_LoadReg)
+    #  writes the data member instr_LoadReg QV4::Moth::Instr::LoadReg
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr7LoadReg', self._valueOf(value),
+    )
+
+  @StoreReg.SET
+  def _setStoreReg(self, value: instr_StoreReg) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_StoreReg
+    QV4::Moth::Instr::StoreReg'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_StoreReg):
+      raise TypeException('StoreReg', value, QV4.Moth.Instr.instr_StoreReg)
+    #  writes the data member instr_StoreReg QV4::Moth::Instr::StoreReg
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr8StoreReg', self._valueOf(value),
+    )
+
+  @MoveReg.SET
+  def _setMoveReg(self, value: instr_MoveReg) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_MoveReg
+    QV4::Moth::Instr::MoveReg'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_MoveReg):
+      raise TypeException('MoveReg', value, QV4.Moth.Instr.instr_MoveReg)
+    #  writes the data member instr_MoveReg QV4::Moth::Instr::MoveReg
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr7MoveReg', self._valueOf(value),
+    )
+
+  @LoadImport.SET
+  def _setLoadImport(self, value: instr_LoadImport) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_LoadImport
+    QV4::Moth::Instr::LoadImport'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_LoadImport):
+      raise TypeException(
+          'LoadImport', value, QV4.Moth.Instr.instr_LoadImport)
+    #  writes the data member instr_LoadImport QV4::Moth::Instr::LoadImport
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr10LoadImport', self._valueOf(value),
+    )
+
+  @LoadLocal.SET
+  def _setLoadLocal(self, value: instr_LoadLocal) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_LoadLocal
+    QV4::Moth::Instr::LoadLocal'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_LoadLocal):
+      raise TypeException('LoadLocal', value, QV4.Moth.Instr.instr_LoadLocal)
+    #  writes the data member instr_LoadLocal QV4::Moth::Instr::LoadLocal
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr9LoadLocal', self._valueOf(value),
+    )
+
+  @StoreLocal.SET
+  def _setStoreLocal(self, value: instr_StoreLocal) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_StoreLocal
+    QV4::Moth::Instr::StoreLocal'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_StoreLocal):
+      raise TypeException(
+          'StoreLocal', value, QV4.Moth.Instr.instr_StoreLocal)
+    #  writes the data member instr_StoreLocal QV4::Moth::Instr::StoreLocal
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr10StoreLocal', self._valueOf(value),
+    )
+
+  @LoadScopedLocal.SET
+  def _setLoadScopedLocal(self, value: instr_LoadScopedLocal) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_LoadScopedLocal
+    QV4::Moth::Instr::LoadScopedLocal'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_LoadScopedLocal):
+      raise TypeException(
+          'LoadScopedLocal', value, QV4.Moth.Instr.instr_LoadScopedLocal)
+    #  writes the data member instr_LoadScopedLocal
+    #      QV4::Moth::Instr::LoadScopedLocal
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr15LoadScopedLocal', self._valueOf(value),
+    )
+
+  @StoreScopedLocal.SET
+  def _setStoreScopedLocal(self, value: instr_StoreScopedLocal) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_StoreScopedLocal
+    QV4::Moth::Instr::StoreScopedLocal'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_StoreScopedLocal):
+      raise TypeException(
+          'StoreScopedLocal', value, QV4.Moth.Instr.instr_StoreScopedLocal)
+    #  writes the data member instr_StoreScopedLocal
+    #      QV4::Moth::Instr::StoreScopedLocal
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr16StoreScopedLocal', self._valueOf(value),
+    )
+
+  @MoveRegExp.SET
+  def _setMoveRegExp(self, value: instr_MoveRegExp) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_MoveRegExp
+    QV4::Moth::Instr::MoveRegExp'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_MoveRegExp):
+      raise TypeException(
+          'MoveRegExp', value, QV4.Moth.Instr.instr_MoveRegExp)
+    #  writes the data member instr_MoveRegExp QV4::Moth::Instr::MoveRegExp
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr10MoveRegExp', self._valueOf(value),
+    )
+
+  @LoadClosure.SET
+  def _setLoadClosure(self, value: instr_LoadClosure) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_LoadClosure
+    QV4::Moth::Instr::LoadClosure'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_LoadClosure):
+      raise TypeException(
+          'LoadClosure', value, QV4.Moth.Instr.instr_LoadClosure)
+    #  writes the data member instr_LoadClosure QV4::Moth::Instr::LoadClosure
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr11LoadClosure', self._valueOf(value),
+    )
+
+  @LoadName.SET
+  def _setLoadName(self, value: instr_LoadName) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_LoadName
+    QV4::Moth::Instr::LoadName'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_LoadName):
+      raise TypeException('LoadName', value, QV4.Moth.Instr.instr_LoadName)
+    #  writes the data member instr_LoadName QV4::Moth::Instr::LoadName
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr8LoadName', self._valueOf(value),
+    )
+
+  @LoadGlobalLookup.SET
+  def _setLoadGlobalLookup(self, value: instr_LoadGlobalLookup) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_LoadGlobalLookup
+    QV4::Moth::Instr::LoadGlobalLookup'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_LoadGlobalLookup):
+      raise TypeException(
+          'LoadGlobalLookup', value, QV4.Moth.Instr.instr_LoadGlobalLookup)
+    #  writes the data member instr_LoadGlobalLookup
+    #      QV4::Moth::Instr::LoadGlobalLookup
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr16LoadGlobalLookup', self._valueOf(value),
+    )
+
+  @LoadQmlContextPropertyLookup.SET
+  def _setLoadQmlContextPropertyLookup(
+      self,
+      value: instr_LoadQmlContextPropertyLookup,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QV4::Moth::Instr::instr_LoadQmlContextPropertyLookup
+    QV4::Moth::Instr::LoadQmlContextPropertyLookup'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_LoadQmlContextPropertyLookup):
+      raise TypeException(
+          'LoadQmlContextPropertyLookup', value, QV4.Moth.Instr.instr_LoadQmlContextPropertyLookup)
+    #  writes the data member instr_LoadQmlContextPropertyLookup
+    #      QV4::Moth::Instr::LoadQmlContextPropertyLookup
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr28LoadQmlContextPropertyLookup',
+        self._valueOf(value),
+    )
+
+  @StoreNameSloppy.SET
+  def _setStoreNameSloppy(self, value: instr_StoreNameSloppy) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_StoreNameSloppy
+    QV4::Moth::Instr::StoreNameSloppy'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_StoreNameSloppy):
+      raise TypeException(
+          'StoreNameSloppy', value, QV4.Moth.Instr.instr_StoreNameSloppy)
+    #  writes the data member instr_StoreNameSloppy
+    #      QV4::Moth::Instr::StoreNameSloppy
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr15StoreNameSloppy', self._valueOf(value),
+    )
+
+  @StoreNameStrict.SET
+  def _setStoreNameStrict(self, value: instr_StoreNameStrict) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_StoreNameStrict
+    QV4::Moth::Instr::StoreNameStrict'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_StoreNameStrict):
+      raise TypeException(
+          'StoreNameStrict', value, QV4.Moth.Instr.instr_StoreNameStrict)
+    #  writes the data member instr_StoreNameStrict
+    #      QV4::Moth::Instr::StoreNameStrict
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr15StoreNameStrict', self._valueOf(value),
+    )
+
+  @LoadElement.SET
+  def _setLoadElement(self, value: instr_LoadElement) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_LoadElement
+    QV4::Moth::Instr::LoadElement'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_LoadElement):
+      raise TypeException(
+          'LoadElement', value, QV4.Moth.Instr.instr_LoadElement)
+    #  writes the data member instr_LoadElement QV4::Moth::Instr::LoadElement
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr11LoadElement', self._valueOf(value),
+    )
+
+  @StoreElement.SET
+  def _setStoreElement(self, value: instr_StoreElement) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_StoreElement
+    QV4::Moth::Instr::StoreElement'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_StoreElement):
+      raise TypeException(
+          'StoreElement', value, QV4.Moth.Instr.instr_StoreElement)
+    #  writes the data member instr_StoreElement
+    #      QV4::Moth::Instr::StoreElement
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr12StoreElement', self._valueOf(value),
+    )
+
+  @LoadProperty.SET
+  def _setLoadProperty(self, value: instr_LoadProperty) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_LoadProperty
+    QV4::Moth::Instr::LoadProperty'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_LoadProperty):
+      raise TypeException(
+          'LoadProperty', value, QV4.Moth.Instr.instr_LoadProperty)
+    #  writes the data member instr_LoadProperty
+    #      QV4::Moth::Instr::LoadProperty
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr12LoadProperty', self._valueOf(value),
+    )
+
+  @LoadOptionalProperty.SET
+  def _setLoadOptionalProperty(
+      self,
+      value: instr_LoadOptionalProperty,
+  ) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_LoadOptionalProperty
+    QV4::Moth::Instr::LoadOptionalProperty'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_LoadOptionalProperty):
+      raise TypeException(
+          'LoadOptionalProperty', value, QV4.Moth.Instr.instr_LoadOptionalProperty)
+    #  writes the data member instr_LoadOptionalProperty
+    #      QV4::Moth::Instr::LoadOptionalProperty
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr20LoadOptionalProperty',
+        self._valueOf(value),
+    )
+
+  @GetLookup.SET
+  def _setGetLookup(self, value: instr_GetLookup) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_GetLookup
+    QV4::Moth::Instr::GetLookup'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_GetLookup):
+      raise TypeException('GetLookup', value, QV4.Moth.Instr.instr_GetLookup)
+    #  writes the data member instr_GetLookup QV4::Moth::Instr::GetLookup
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr9GetLookup', self._valueOf(value),
+    )
+
+  @GetOptionalLookup.SET
+  def _setGetOptionalLookup(self, value: instr_GetOptionalLookup) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_GetOptionalLookup
+    QV4::Moth::Instr::GetOptionalLookup'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_GetOptionalLookup):
+      raise TypeException(
+          'GetOptionalLookup', value, QV4.Moth.Instr.instr_GetOptionalLookup)
+    #  writes the data member instr_GetOptionalLookup
+    #      QV4::Moth::Instr::GetOptionalLookup
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr17GetOptionalLookup',
+        self._valueOf(value),
+    )
+
+  @StoreProperty.SET
+  def _setStoreProperty(self, value: instr_StoreProperty) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_StoreProperty
+    QV4::Moth::Instr::StoreProperty'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_StoreProperty):
+      raise TypeException(
+          'StoreProperty', value, QV4.Moth.Instr.instr_StoreProperty)
+    #  writes the data member instr_StoreProperty
+    #      QV4::Moth::Instr::StoreProperty
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr13StoreProperty', self._valueOf(value),
+    )
+
+  @SetLookup.SET
+  def _setSetLookup(self, value: instr_SetLookup) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_SetLookup
+    QV4::Moth::Instr::SetLookup'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_SetLookup):
+      raise TypeException('SetLookup', value, QV4.Moth.Instr.instr_SetLookup)
+    #  writes the data member instr_SetLookup QV4::Moth::Instr::SetLookup
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr9SetLookup', self._valueOf(value),
+    )
+
+  @LoadSuperProperty.SET
+  def _setLoadSuperProperty(self, value: instr_LoadSuperProperty) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_LoadSuperProperty
+    QV4::Moth::Instr::LoadSuperProperty'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_LoadSuperProperty):
+      raise TypeException(
+          'LoadSuperProperty', value, QV4.Moth.Instr.instr_LoadSuperProperty)
+    #  writes the data member instr_LoadSuperProperty
+    #      QV4::Moth::Instr::LoadSuperProperty
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr17LoadSuperProperty',
+        self._valueOf(value),
+    )
+
+  @StoreSuperProperty.SET
+  def _setStoreSuperProperty(self, value: instr_StoreSuperProperty) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_StoreSuperProperty
+    QV4::Moth::Instr::StoreSuperProperty'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_StoreSuperProperty):
+      raise TypeException(
+          'StoreSuperProperty', value, QV4.Moth.Instr.instr_StoreSuperProperty)
+    #  writes the data member instr_StoreSuperProperty
+    #      QV4::Moth::Instr::StoreSuperProperty
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr18StoreSuperProperty',
+        self._valueOf(value),
+    )
+
+  @ConvertThisToObject.SET
+  def _setConvertThisToObject(
+      self,
+      value: instr_ConvertThisToObject,
+  ) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_ConvertThisToObject
+    QV4::Moth::Instr::ConvertThisToObject'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_ConvertThisToObject):
+      raise TypeException(
+          'ConvertThisToObject', value, QV4.Moth.Instr.instr_ConvertThisToObject)
+    #  writes the data member instr_ConvertThisToObject
+    #      QV4::Moth::Instr::ConvertThisToObject
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr19ConvertThisToObject',
+        self._valueOf(value),
+    )
+
+  @ToObject.SET
+  def _setToObject(self, value: instr_ToObject) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_ToObject
+    QV4::Moth::Instr::ToObject'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_ToObject):
+      raise TypeException('ToObject', value, QV4.Moth.Instr.instr_ToObject)
+    #  writes the data member instr_ToObject QV4::Moth::Instr::ToObject
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr8ToObject', self._valueOf(value),
+    )
+
+  @Jump.SET
+  def _setJump(self, value: instr_Jump) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_Jump
+    QV4::Moth::Instr::Jump'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_Jump):
+      raise TypeException('Jump', value, QV4.Moth.Instr.instr_Jump)
+    #  writes the data member instr_Jump QV4::Moth::Instr::Jump
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr4Jump', self._valueOf(value),
+    )
+
+  @JumpTrue.SET
+  def _setJumpTrue(self, value: instr_JumpTrue) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_JumpTrue
+    QV4::Moth::Instr::JumpTrue'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_JumpTrue):
+      raise TypeException('JumpTrue', value, QV4.Moth.Instr.instr_JumpTrue)
+    #  writes the data member instr_JumpTrue QV4::Moth::Instr::JumpTrue
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr8JumpTrue', self._valueOf(value),
+    )
+
+  @JumpFalse.SET
+  def _setJumpFalse(self, value: instr_JumpFalse) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_JumpFalse
+    QV4::Moth::Instr::JumpFalse'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_JumpFalse):
+      raise TypeException('JumpFalse', value, QV4.Moth.Instr.instr_JumpFalse)
+    #  writes the data member instr_JumpFalse QV4::Moth::Instr::JumpFalse
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr9JumpFalse', self._valueOf(value),
+    )
+
+  @JumpNoException.SET
+  def _setJumpNoException(self, value: instr_JumpNoException) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_JumpNoException
+    QV4::Moth::Instr::JumpNoException'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_JumpNoException):
+      raise TypeException(
+          'JumpNoException', value, QV4.Moth.Instr.instr_JumpNoException)
+    #  writes the data member instr_JumpNoException
+    #      QV4::Moth::Instr::JumpNoException
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr15JumpNoException', self._valueOf(value),
+    )
+
+  @JumpNotUndefined.SET
+  def _setJumpNotUndefined(self, value: instr_JumpNotUndefined) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_JumpNotUndefined
+    QV4::Moth::Instr::JumpNotUndefined'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_JumpNotUndefined):
+      raise TypeException(
+          'JumpNotUndefined', value, QV4.Moth.Instr.instr_JumpNotUndefined)
+    #  writes the data member instr_JumpNotUndefined
+    #      QV4::Moth::Instr::JumpNotUndefined
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr16JumpNotUndefined', self._valueOf(value),
+    )
+
+  @CheckException.SET
+  def _setCheckException(self, value: instr_CheckException) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_CheckException
+    QV4::Moth::Instr::CheckException'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_CheckException):
+      raise TypeException(
+          'CheckException', value, QV4.Moth.Instr.instr_CheckException)
+    #  writes the data member instr_CheckException
+    #      QV4::Moth::Instr::CheckException
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr14CheckException', self._valueOf(value),
+    )
+
+  @CmpEqNull.SET
+  def _setCmpEqNull(self, value: instr_CmpEqNull) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_CmpEqNull
+    QV4::Moth::Instr::CmpEqNull'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_CmpEqNull):
+      raise TypeException('CmpEqNull', value, QV4.Moth.Instr.instr_CmpEqNull)
+    #  writes the data member instr_CmpEqNull QV4::Moth::Instr::CmpEqNull
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr9CmpEqNull', self._valueOf(value),
+    )
+
+  @CmpNeNull.SET
+  def _setCmpNeNull(self, value: instr_CmpNeNull) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_CmpNeNull
+    QV4::Moth::Instr::CmpNeNull'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_CmpNeNull):
+      raise TypeException('CmpNeNull', value, QV4.Moth.Instr.instr_CmpNeNull)
+    #  writes the data member instr_CmpNeNull QV4::Moth::Instr::CmpNeNull
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr9CmpNeNull', self._valueOf(value),
+    )
+
+  @CmpEqInt.SET
+  def _setCmpEqInt(self, value: instr_CmpEqInt) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_CmpEqInt
+    QV4::Moth::Instr::CmpEqInt'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_CmpEqInt):
+      raise TypeException('CmpEqInt', value, QV4.Moth.Instr.instr_CmpEqInt)
+    #  writes the data member instr_CmpEqInt QV4::Moth::Instr::CmpEqInt
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr8CmpEqInt', self._valueOf(value),
+    )
+
+  @CmpNeInt.SET
+  def _setCmpNeInt(self, value: instr_CmpNeInt) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_CmpNeInt
+    QV4::Moth::Instr::CmpNeInt'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_CmpNeInt):
+      raise TypeException('CmpNeInt', value, QV4.Moth.Instr.instr_CmpNeInt)
+    #  writes the data member instr_CmpNeInt QV4::Moth::Instr::CmpNeInt
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr8CmpNeInt', self._valueOf(value),
+    )
+
+  @CmpEq.SET
+  def _setCmpEq(self, value: instr_CmpEq) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_CmpEq
+    QV4::Moth::Instr::CmpEq'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_CmpEq):
+      raise TypeException('CmpEq', value, QV4.Moth.Instr.instr_CmpEq)
+    #  writes the data member instr_CmpEq QV4::Moth::Instr::CmpEq
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr5CmpEq', self._valueOf(value),
+    )
+
+  @CmpNe.SET
+  def _setCmpNe(self, value: instr_CmpNe) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_CmpNe
+    QV4::Moth::Instr::CmpNe'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_CmpNe):
+      raise TypeException('CmpNe', value, QV4.Moth.Instr.instr_CmpNe)
+    #  writes the data member instr_CmpNe QV4::Moth::Instr::CmpNe
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr5CmpNe', self._valueOf(value),
+    )
+
+  @CmpGt.SET
+  def _setCmpGt(self, value: instr_CmpGt) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_CmpGt
+    QV4::Moth::Instr::CmpGt'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_CmpGt):
+      raise TypeException('CmpGt', value, QV4.Moth.Instr.instr_CmpGt)
+    #  writes the data member instr_CmpGt QV4::Moth::Instr::CmpGt
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr5CmpGt', self._valueOf(value),
+    )
+
+  @CmpGe.SET
+  def _setCmpGe(self, value: instr_CmpGe) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_CmpGe
+    QV4::Moth::Instr::CmpGe'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_CmpGe):
+      raise TypeException('CmpGe', value, QV4.Moth.Instr.instr_CmpGe)
+    #  writes the data member instr_CmpGe QV4::Moth::Instr::CmpGe
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr5CmpGe', self._valueOf(value),
+    )
+
+  @CmpLt.SET
+  def _setCmpLt(self, value: instr_CmpLt) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_CmpLt
+    QV4::Moth::Instr::CmpLt'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_CmpLt):
+      raise TypeException('CmpLt', value, QV4.Moth.Instr.instr_CmpLt)
+    #  writes the data member instr_CmpLt QV4::Moth::Instr::CmpLt
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr5CmpLt', self._valueOf(value),
+    )
+
+  @CmpLe.SET
+  def _setCmpLe(self, value: instr_CmpLe) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_CmpLe
+    QV4::Moth::Instr::CmpLe'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_CmpLe):
+      raise TypeException('CmpLe', value, QV4.Moth.Instr.instr_CmpLe)
+    #  writes the data member instr_CmpLe QV4::Moth::Instr::CmpLe
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr5CmpLe', self._valueOf(value),
+    )
+
+  @CmpStrictEqual.SET
+  def _setCmpStrictEqual(self, value: instr_CmpStrictEqual) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_CmpStrictEqual
+    QV4::Moth::Instr::CmpStrictEqual'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_CmpStrictEqual):
+      raise TypeException(
+          'CmpStrictEqual', value, QV4.Moth.Instr.instr_CmpStrictEqual)
+    #  writes the data member instr_CmpStrictEqual
+    #      QV4::Moth::Instr::CmpStrictEqual
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr14CmpStrictEqual', self._valueOf(value),
+    )
+
+  @CmpStrictNotEqual.SET
+  def _setCmpStrictNotEqual(self, value: instr_CmpStrictNotEqual) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_CmpStrictNotEqual
+    QV4::Moth::Instr::CmpStrictNotEqual'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_CmpStrictNotEqual):
+      raise TypeException(
+          'CmpStrictNotEqual', value, QV4.Moth.Instr.instr_CmpStrictNotEqual)
+    #  writes the data member instr_CmpStrictNotEqual
+    #      QV4::Moth::Instr::CmpStrictNotEqual
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr17CmpStrictNotEqual',
+        self._valueOf(value),
+    )
+
+  @CmpIn.SET
+  def _setCmpIn(self, value: instr_CmpIn) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_CmpIn
+    QV4::Moth::Instr::CmpIn'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_CmpIn):
+      raise TypeException('CmpIn', value, QV4.Moth.Instr.instr_CmpIn)
+    #  writes the data member instr_CmpIn QV4::Moth::Instr::CmpIn
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr5CmpIn', self._valueOf(value),
+    )
+
+  @CmpInstanceOf.SET
+  def _setCmpInstanceOf(self, value: instr_CmpInstanceOf) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_CmpInstanceOf
+    QV4::Moth::Instr::CmpInstanceOf'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_CmpInstanceOf):
+      raise TypeException(
+          'CmpInstanceOf', value, QV4.Moth.Instr.instr_CmpInstanceOf)
+    #  writes the data member instr_CmpInstanceOf
+    #      QV4::Moth::Instr::CmpInstanceOf
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr13CmpInstanceOf', self._valueOf(value),
+    )
+
+  @UNot.SET
+  def _setUNot(self, value: instr_UNot) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_UNot
+    QV4::Moth::Instr::UNot'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_UNot):
+      raise TypeException('UNot', value, QV4.Moth.Instr.instr_UNot)
+    #  writes the data member instr_UNot QV4::Moth::Instr::UNot
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr4UNot', self._valueOf(value),
+    )
+
+  @UPlus.SET
+  def _setUPlus(self, value: instr_UPlus) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_UPlus
+    QV4::Moth::Instr::UPlus'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_UPlus):
+      raise TypeException('UPlus', value, QV4.Moth.Instr.instr_UPlus)
+    #  writes the data member instr_UPlus QV4::Moth::Instr::UPlus
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr5UPlus', self._valueOf(value),
+    )
+
+  @UMinus.SET
+  def _setUMinus(self, value: instr_UMinus) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_UMinus
+    QV4::Moth::Instr::UMinus'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_UMinus):
+      raise TypeException('UMinus', value, QV4.Moth.Instr.instr_UMinus)
+    #  writes the data member instr_UMinus QV4::Moth::Instr::UMinus
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr6UMinus', self._valueOf(value),
+    )
+
+  @UCompl.SET
+  def _setUCompl(self, value: instr_UCompl) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_UCompl
+    QV4::Moth::Instr::UCompl'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_UCompl):
+      raise TypeException('UCompl', value, QV4.Moth.Instr.instr_UCompl)
+    #  writes the data member instr_UCompl QV4::Moth::Instr::UCompl
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr6UCompl', self._valueOf(value),
+    )
+
+  @Increment.SET
+  def _setIncrement(self, value: instr_Increment) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_Increment
+    QV4::Moth::Instr::Increment'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_Increment):
+      raise TypeException('Increment', value, QV4.Moth.Instr.instr_Increment)
+    #  writes the data member instr_Increment QV4::Moth::Instr::Increment
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr9Increment', self._valueOf(value),
+    )
+
+  @Decrement.SET
+  def _setDecrement(self, value: instr_Decrement) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_Decrement
+    QV4::Moth::Instr::Decrement'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_Decrement):
+      raise TypeException('Decrement', value, QV4.Moth.Instr.instr_Decrement)
+    #  writes the data member instr_Decrement QV4::Moth::Instr::Decrement
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr9Decrement', self._valueOf(value),
+    )
+
+  @Add.SET
+  def _setAdd(self, value: instr_Add) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_Add
+    QV4::Moth::Instr::Add'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_Add):
+      raise TypeException('Add', value, QV4.Moth.Instr.instr_Add)
+    #  writes the data member instr_Add QV4::Moth::Instr::Add
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr3Add', self._valueOf(value),
+    )
+
+  @BitAnd.SET
+  def _setBitAnd(self, value: instr_BitAnd) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_BitAnd
+    QV4::Moth::Instr::BitAnd'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_BitAnd):
+      raise TypeException('BitAnd', value, QV4.Moth.Instr.instr_BitAnd)
+    #  writes the data member instr_BitAnd QV4::Moth::Instr::BitAnd
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr6BitAnd', self._valueOf(value),
+    )
+
+  @BitOr.SET
+  def _setBitOr(self, value: instr_BitOr) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_BitOr
+    QV4::Moth::Instr::BitOr'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_BitOr):
+      raise TypeException('BitOr', value, QV4.Moth.Instr.instr_BitOr)
+    #  writes the data member instr_BitOr QV4::Moth::Instr::BitOr
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr5BitOr', self._valueOf(value),
+    )
+
+  @BitXor.SET
+  def _setBitXor(self, value: instr_BitXor) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_BitXor
+    QV4::Moth::Instr::BitXor'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_BitXor):
+      raise TypeException('BitXor', value, QV4.Moth.Instr.instr_BitXor)
+    #  writes the data member instr_BitXor QV4::Moth::Instr::BitXor
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr6BitXor', self._valueOf(value),
+    )
+
+  @UShr.SET
+  def _setUShr(self, value: instr_UShr) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_UShr
+    QV4::Moth::Instr::UShr'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_UShr):
+      raise TypeException('UShr', value, QV4.Moth.Instr.instr_UShr)
+    #  writes the data member instr_UShr QV4::Moth::Instr::UShr
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr4UShr', self._valueOf(value),
+    )
+
+  @Shr.SET
+  def _setShr(self, value: instr_Shr) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_Shr
+    QV4::Moth::Instr::Shr'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_Shr):
+      raise TypeException('Shr', value, QV4.Moth.Instr.instr_Shr)
+    #  writes the data member instr_Shr QV4::Moth::Instr::Shr
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr3Shr', self._valueOf(value),
+    )
+
+  @Shl.SET
+  def _setShl(self, value: instr_Shl) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_Shl
+    QV4::Moth::Instr::Shl'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_Shl):
+      raise TypeException('Shl', value, QV4.Moth.Instr.instr_Shl)
+    #  writes the data member instr_Shl QV4::Moth::Instr::Shl
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr3Shl', self._valueOf(value),
+    )
+
+  @BitAndConst.SET
+  def _setBitAndConst(self, value: instr_BitAndConst) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_BitAndConst
+    QV4::Moth::Instr::BitAndConst'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_BitAndConst):
+      raise TypeException(
+          'BitAndConst', value, QV4.Moth.Instr.instr_BitAndConst)
+    #  writes the data member instr_BitAndConst QV4::Moth::Instr::BitAndConst
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr11BitAndConst', self._valueOf(value),
+    )
+
+  @BitOrConst.SET
+  def _setBitOrConst(self, value: instr_BitOrConst) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_BitOrConst
+    QV4::Moth::Instr::BitOrConst'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_BitOrConst):
+      raise TypeException(
+          'BitOrConst', value, QV4.Moth.Instr.instr_BitOrConst)
+    #  writes the data member instr_BitOrConst QV4::Moth::Instr::BitOrConst
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr10BitOrConst', self._valueOf(value),
+    )
+
+  @BitXorConst.SET
+  def _setBitXorConst(self, value: instr_BitXorConst) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_BitXorConst
+    QV4::Moth::Instr::BitXorConst'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_BitXorConst):
+      raise TypeException(
+          'BitXorConst', value, QV4.Moth.Instr.instr_BitXorConst)
+    #  writes the data member instr_BitXorConst QV4::Moth::Instr::BitXorConst
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr11BitXorConst', self._valueOf(value),
+    )
+
+  @UShrConst.SET
+  def _setUShrConst(self, value: instr_UShrConst) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_UShrConst
+    QV4::Moth::Instr::UShrConst'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_UShrConst):
+      raise TypeException('UShrConst', value, QV4.Moth.Instr.instr_UShrConst)
+    #  writes the data member instr_UShrConst QV4::Moth::Instr::UShrConst
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr9UShrConst', self._valueOf(value),
+    )
+
+  @ShrConst.SET
+  def _setShrConst(self, value: instr_ShrConst) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_ShrConst
+    QV4::Moth::Instr::ShrConst'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_ShrConst):
+      raise TypeException('ShrConst', value, QV4.Moth.Instr.instr_ShrConst)
+    #  writes the data member instr_ShrConst QV4::Moth::Instr::ShrConst
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr8ShrConst', self._valueOf(value),
+    )
+
+  @ShlConst.SET
+  def _setShlConst(self, value: instr_ShlConst) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_ShlConst
+    QV4::Moth::Instr::ShlConst'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_ShlConst):
+      raise TypeException('ShlConst', value, QV4.Moth.Instr.instr_ShlConst)
+    #  writes the data member instr_ShlConst QV4::Moth::Instr::ShlConst
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr8ShlConst', self._valueOf(value),
+    )
+
+  @Exp.SET
+  def _setExp(self, value: instr_Exp) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_Exp
+    QV4::Moth::Instr::Exp'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_Exp):
+      raise TypeException('Exp', value, QV4.Moth.Instr.instr_Exp)
+    #  writes the data member instr_Exp QV4::Moth::Instr::Exp
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr3Exp', self._valueOf(value),
+    )
+
+  @Mul.SET
+  def _setMul(self, value: instr_Mul) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_Mul
+    QV4::Moth::Instr::Mul'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_Mul):
+      raise TypeException('Mul', value, QV4.Moth.Instr.instr_Mul)
+    #  writes the data member instr_Mul QV4::Moth::Instr::Mul
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr3Mul', self._valueOf(value),
+    )
+
+  @Div.SET
+  def _setDiv(self, value: instr_Div) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_Div
+    QV4::Moth::Instr::Div'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_Div):
+      raise TypeException('Div', value, QV4.Moth.Instr.instr_Div)
+    #  writes the data member instr_Div QV4::Moth::Instr::Div
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr3Div', self._valueOf(value),
+    )
+
+  @Mod.SET
+  def _setMod(self, value: instr_Mod) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_Mod
+    QV4::Moth::Instr::Mod'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_Mod):
+      raise TypeException('Mod', value, QV4.Moth.Instr.instr_Mod)
+    #  writes the data member instr_Mod QV4::Moth::Instr::Mod
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr3Mod', self._valueOf(value),
+    )
+
+  @Sub.SET
+  def _setSub(self, value: instr_Sub) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_Sub
+    QV4::Moth::Instr::Sub'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_Sub):
+      raise TypeException('Sub', value, QV4.Moth.Instr.instr_Sub)
+    #  writes the data member instr_Sub QV4::Moth::Instr::Sub
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr3Sub', self._valueOf(value),
+    )
+
+  @As.SET
+  def _setAs(self, value: instr_As) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_As
+    QV4::Moth::Instr::As'. Anything but what the member holds is refused with
+    'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_As):
+      raise TypeException('As', value, QV4.Moth.Instr.instr_As)
+    #  writes the data member instr_As QV4::Moth::Instr::As
+    self.uglySide.call('ritual_set_3QV44Moth5Instr2As', self._valueOf(value))
+
+  @CallValue.SET
+  def _setCallValue(self, value: instr_CallValue) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_CallValue
+    QV4::Moth::Instr::CallValue'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_CallValue):
+      raise TypeException('CallValue', value, QV4.Moth.Instr.instr_CallValue)
+    #  writes the data member instr_CallValue QV4::Moth::Instr::CallValue
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr9CallValue', self._valueOf(value),
+    )
+
+  @CallWithReceiver.SET
+  def _setCallWithReceiver(self, value: instr_CallWithReceiver) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_CallWithReceiver
+    QV4::Moth::Instr::CallWithReceiver'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_CallWithReceiver):
+      raise TypeException(
+          'CallWithReceiver', value, QV4.Moth.Instr.instr_CallWithReceiver)
+    #  writes the data member instr_CallWithReceiver
+    #      QV4::Moth::Instr::CallWithReceiver
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr16CallWithReceiver', self._valueOf(value),
+    )
+
+  @CallProperty.SET
+  def _setCallProperty(self, value: instr_CallProperty) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_CallProperty
+    QV4::Moth::Instr::CallProperty'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_CallProperty):
+      raise TypeException(
+          'CallProperty', value, QV4.Moth.Instr.instr_CallProperty)
+    #  writes the data member instr_CallProperty
+    #      QV4::Moth::Instr::CallProperty
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr12CallProperty', self._valueOf(value),
+    )
+
+  @CallPropertyLookup.SET
+  def _setCallPropertyLookup(self, value: instr_CallPropertyLookup) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_CallPropertyLookup
+    QV4::Moth::Instr::CallPropertyLookup'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_CallPropertyLookup):
+      raise TypeException(
+          'CallPropertyLookup', value, QV4.Moth.Instr.instr_CallPropertyLookup)
+    #  writes the data member instr_CallPropertyLookup
+    #      QV4::Moth::Instr::CallPropertyLookup
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr18CallPropertyLookup',
+        self._valueOf(value),
+    )
+
+  @CallName.SET
+  def _setCallName(self, value: instr_CallName) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_CallName
+    QV4::Moth::Instr::CallName'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_CallName):
+      raise TypeException('CallName', value, QV4.Moth.Instr.instr_CallName)
+    #  writes the data member instr_CallName QV4::Moth::Instr::CallName
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr8CallName', self._valueOf(value),
+    )
+
+  @CallPossiblyDirectEval.SET
+  def _setCallPossiblyDirectEval(
+      self,
+      value: instr_CallPossiblyDirectEval,
+  ) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_CallPossiblyDirectEval
+    QV4::Moth::Instr::CallPossiblyDirectEval'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_CallPossiblyDirectEval):
+      raise TypeException(
+          'CallPossiblyDirectEval', value, QV4.Moth.Instr.instr_CallPossiblyDirectEval)
+    #  writes the data member instr_CallPossiblyDirectEval
+    #      QV4::Moth::Instr::CallPossiblyDirectEval
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr22CallPossiblyDirectEval',
+        self._valueOf(value),
+    )
+
+  @CallGlobalLookup.SET
+  def _setCallGlobalLookup(self, value: instr_CallGlobalLookup) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_CallGlobalLookup
+    QV4::Moth::Instr::CallGlobalLookup'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_CallGlobalLookup):
+      raise TypeException(
+          'CallGlobalLookup', value, QV4.Moth.Instr.instr_CallGlobalLookup)
+    #  writes the data member instr_CallGlobalLookup
+    #      QV4::Moth::Instr::CallGlobalLookup
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr16CallGlobalLookup', self._valueOf(value),
+    )
+
+  @CallQmlContextPropertyLookup.SET
+  def _setCallQmlContextPropertyLookup(
+      self,
+      value: instr_CallQmlContextPropertyLookup,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QV4::Moth::Instr::instr_CallQmlContextPropertyLookup
+    QV4::Moth::Instr::CallQmlContextPropertyLookup'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_CallQmlContextPropertyLookup):
+      raise TypeException(
+          'CallQmlContextPropertyLookup', value, QV4.Moth.Instr.instr_CallQmlContextPropertyLookup)
+    #  writes the data member instr_CallQmlContextPropertyLookup
+    #      QV4::Moth::Instr::CallQmlContextPropertyLookup
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr28CallQmlContextPropertyLookup',
+        self._valueOf(value),
+    )
+
+  @CallWithSpread.SET
+  def _setCallWithSpread(self, value: instr_CallWithSpread) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_CallWithSpread
+    QV4::Moth::Instr::CallWithSpread'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_CallWithSpread):
+      raise TypeException(
+          'CallWithSpread', value, QV4.Moth.Instr.instr_CallWithSpread)
+    #  writes the data member instr_CallWithSpread
+    #      QV4::Moth::Instr::CallWithSpread
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr14CallWithSpread', self._valueOf(value),
+    )
+
+  @Construct.SET
+  def _setConstruct(self, value: instr_Construct) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_Construct
+    QV4::Moth::Instr::Construct'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_Construct):
+      raise TypeException('Construct', value, QV4.Moth.Instr.instr_Construct)
+    #  writes the data member instr_Construct QV4::Moth::Instr::Construct
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr9Construct', self._valueOf(value),
+    )
+
+  @ConstructWithSpread.SET
+  def _setConstructWithSpread(
+      self,
+      value: instr_ConstructWithSpread,
+  ) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_ConstructWithSpread
+    QV4::Moth::Instr::ConstructWithSpread'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_ConstructWithSpread):
+      raise TypeException(
+          'ConstructWithSpread', value, QV4.Moth.Instr.instr_ConstructWithSpread)
+    #  writes the data member instr_ConstructWithSpread
+    #      QV4::Moth::Instr::ConstructWithSpread
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr19ConstructWithSpread',
+        self._valueOf(value),
+    )
+
+  @SetUnwindHandler.SET
+  def _setSetUnwindHandler(self, value: instr_SetUnwindHandler) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_SetUnwindHandler
+    QV4::Moth::Instr::SetUnwindHandler'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_SetUnwindHandler):
+      raise TypeException(
+          'SetUnwindHandler', value, QV4.Moth.Instr.instr_SetUnwindHandler)
+    #  writes the data member instr_SetUnwindHandler
+    #      QV4::Moth::Instr::SetUnwindHandler
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr16SetUnwindHandler', self._valueOf(value),
+    )
+
+  @UnwindDispatch.SET
+  def _setUnwindDispatch(self, value: instr_UnwindDispatch) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_UnwindDispatch
+    QV4::Moth::Instr::UnwindDispatch'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_UnwindDispatch):
+      raise TypeException(
+          'UnwindDispatch', value, QV4.Moth.Instr.instr_UnwindDispatch)
+    #  writes the data member instr_UnwindDispatch
+    #      QV4::Moth::Instr::UnwindDispatch
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr14UnwindDispatch', self._valueOf(value),
+    )
+
+  @UnwindToLabel.SET
+  def _setUnwindToLabel(self, value: instr_UnwindToLabel) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_UnwindToLabel
+    QV4::Moth::Instr::UnwindToLabel'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_UnwindToLabel):
+      raise TypeException(
+          'UnwindToLabel', value, QV4.Moth.Instr.instr_UnwindToLabel)
+    #  writes the data member instr_UnwindToLabel
+    #      QV4::Moth::Instr::UnwindToLabel
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr13UnwindToLabel', self._valueOf(value),
+    )
+
+  @DeadTemporalZoneCheck.SET
+  def _setDeadTemporalZoneCheck(
+      self,
+      value: instr_DeadTemporalZoneCheck,
+  ) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_DeadTemporalZoneCheck
+    QV4::Moth::Instr::DeadTemporalZoneCheck'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_DeadTemporalZoneCheck):
+      raise TypeException(
+          'DeadTemporalZoneCheck', value, QV4.Moth.Instr.instr_DeadTemporalZoneCheck)
+    #  writes the data member instr_DeadTemporalZoneCheck
+    #      QV4::Moth::Instr::DeadTemporalZoneCheck
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr21DeadTemporalZoneCheck',
+        self._valueOf(value),
+    )
+
+  @ThrowException.SET
+  def _setThrowException(self, value: instr_ThrowException) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_ThrowException
+    QV4::Moth::Instr::ThrowException'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_ThrowException):
+      raise TypeException(
+          'ThrowException', value, QV4.Moth.Instr.instr_ThrowException)
+    #  writes the data member instr_ThrowException
+    #      QV4::Moth::Instr::ThrowException
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr14ThrowException', self._valueOf(value),
+    )
+
+  @GetException.SET
+  def _setGetException(self, value: instr_GetException) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_GetException
+    QV4::Moth::Instr::GetException'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_GetException):
+      raise TypeException(
+          'GetException', value, QV4.Moth.Instr.instr_GetException)
+    #  writes the data member instr_GetException
+    #      QV4::Moth::Instr::GetException
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr12GetException', self._valueOf(value),
+    )
+
+  @SetException.SET
+  def _setSetException(self, value: instr_SetException) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_SetException
+    QV4::Moth::Instr::SetException'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_SetException):
+      raise TypeException(
+          'SetException', value, QV4.Moth.Instr.instr_SetException)
+    #  writes the data member instr_SetException
+    #      QV4::Moth::Instr::SetException
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr12SetException', self._valueOf(value),
+    )
+
+  @CreateCallContext.SET
+  def _setCreateCallContext(self, value: instr_CreateCallContext) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_CreateCallContext
+    QV4::Moth::Instr::CreateCallContext'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_CreateCallContext):
+      raise TypeException(
+          'CreateCallContext', value, QV4.Moth.Instr.instr_CreateCallContext)
+    #  writes the data member instr_CreateCallContext
+    #      QV4::Moth::Instr::CreateCallContext
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr17CreateCallContext',
+        self._valueOf(value),
+    )
+
+  @PushCatchContext.SET
+  def _setPushCatchContext(self, value: instr_PushCatchContext) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_PushCatchContext
+    QV4::Moth::Instr::PushCatchContext'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_PushCatchContext):
+      raise TypeException(
+          'PushCatchContext', value, QV4.Moth.Instr.instr_PushCatchContext)
+    #  writes the data member instr_PushCatchContext
+    #      QV4::Moth::Instr::PushCatchContext
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr16PushCatchContext', self._valueOf(value),
+    )
+
+  @PushWithContext.SET
+  def _setPushWithContext(self, value: instr_PushWithContext) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_PushWithContext
+    QV4::Moth::Instr::PushWithContext'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_PushWithContext):
+      raise TypeException(
+          'PushWithContext', value, QV4.Moth.Instr.instr_PushWithContext)
+    #  writes the data member instr_PushWithContext
+    #      QV4::Moth::Instr::PushWithContext
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr15PushWithContext', self._valueOf(value),
+    )
+
+  @PushBlockContext.SET
+  def _setPushBlockContext(self, value: instr_PushBlockContext) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_PushBlockContext
+    QV4::Moth::Instr::PushBlockContext'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_PushBlockContext):
+      raise TypeException(
+          'PushBlockContext', value, QV4.Moth.Instr.instr_PushBlockContext)
+    #  writes the data member instr_PushBlockContext
+    #      QV4::Moth::Instr::PushBlockContext
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr16PushBlockContext', self._valueOf(value),
+    )
+
+  @CloneBlockContext.SET
+  def _setCloneBlockContext(self, value: instr_CloneBlockContext) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_CloneBlockContext
+    QV4::Moth::Instr::CloneBlockContext'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_CloneBlockContext):
+      raise TypeException(
+          'CloneBlockContext', value, QV4.Moth.Instr.instr_CloneBlockContext)
+    #  writes the data member instr_CloneBlockContext
+    #      QV4::Moth::Instr::CloneBlockContext
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr17CloneBlockContext',
+        self._valueOf(value),
+    )
+
+  @PopContext.SET
+  def _setPopContext(self, value: instr_PopContext) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_PopContext
+    QV4::Moth::Instr::PopContext'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_PopContext):
+      raise TypeException(
+          'PopContext', value, QV4.Moth.Instr.instr_PopContext)
+    #  writes the data member instr_PopContext QV4::Moth::Instr::PopContext
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr10PopContext', self._valueOf(value),
+    )
+
+  @GetIterator.SET
+  def _setGetIterator(self, value: instr_GetIterator) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_GetIterator
+    QV4::Moth::Instr::GetIterator'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_GetIterator):
+      raise TypeException(
+          'GetIterator', value, QV4.Moth.Instr.instr_GetIterator)
+    #  writes the data member instr_GetIterator QV4::Moth::Instr::GetIterator
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr11GetIterator', self._valueOf(value),
+    )
+
+  @IteratorNext.SET
+  def _setIteratorNext(self, value: instr_IteratorNext) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_IteratorNext
+    QV4::Moth::Instr::IteratorNext'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_IteratorNext):
+      raise TypeException(
+          'IteratorNext', value, QV4.Moth.Instr.instr_IteratorNext)
+    #  writes the data member instr_IteratorNext
+    #      QV4::Moth::Instr::IteratorNext
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr12IteratorNext', self._valueOf(value),
+    )
+
+  @IteratorClose.SET
+  def _setIteratorClose(self, value: instr_IteratorClose) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_IteratorClose
+    QV4::Moth::Instr::IteratorClose'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_IteratorClose):
+      raise TypeException(
+          'IteratorClose', value, QV4.Moth.Instr.instr_IteratorClose)
+    #  writes the data member instr_IteratorClose
+    #      QV4::Moth::Instr::IteratorClose
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr13IteratorClose', self._valueOf(value),
+    )
+
+  @DestructureRestElement.SET
+  def _setDestructureRestElement(
+      self,
+      value: instr_DestructureRestElement,
+  ) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_DestructureRestElement
+    QV4::Moth::Instr::DestructureRestElement'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_DestructureRestElement):
+      raise TypeException(
+          'DestructureRestElement', value, QV4.Moth.Instr.instr_DestructureRestElement)
+    #  writes the data member instr_DestructureRestElement
+    #      QV4::Moth::Instr::DestructureRestElement
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr22DestructureRestElement',
+        self._valueOf(value),
+    )
+
+  @DeleteProperty.SET
+  def _setDeleteProperty(self, value: instr_DeleteProperty) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_DeleteProperty
+    QV4::Moth::Instr::DeleteProperty'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_DeleteProperty):
+      raise TypeException(
+          'DeleteProperty', value, QV4.Moth.Instr.instr_DeleteProperty)
+    #  writes the data member instr_DeleteProperty
+    #      QV4::Moth::Instr::DeleteProperty
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr14DeleteProperty', self._valueOf(value),
+    )
+
+  @DeleteName.SET
+  def _setDeleteName(self, value: instr_DeleteName) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_DeleteName
+    QV4::Moth::Instr::DeleteName'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_DeleteName):
+      raise TypeException(
+          'DeleteName', value, QV4.Moth.Instr.instr_DeleteName)
+    #  writes the data member instr_DeleteName QV4::Moth::Instr::DeleteName
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr10DeleteName', self._valueOf(value),
+    )
+
+  @TypeofName.SET
+  def _setTypeofName(self, value: instr_TypeofName) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_TypeofName
+    QV4::Moth::Instr::TypeofName'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_TypeofName):
+      raise TypeException(
+          'TypeofName', value, QV4.Moth.Instr.instr_TypeofName)
+    #  writes the data member instr_TypeofName QV4::Moth::Instr::TypeofName
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr10TypeofName', self._valueOf(value),
+    )
+
+  @TypeofValue.SET
+  def _setTypeofValue(self, value: instr_TypeofValue) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_TypeofValue
+    QV4::Moth::Instr::TypeofValue'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_TypeofValue):
+      raise TypeException(
+          'TypeofValue', value, QV4.Moth.Instr.instr_TypeofValue)
+    #  writes the data member instr_TypeofValue QV4::Moth::Instr::TypeofValue
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr11TypeofValue', self._valueOf(value),
+    )
+
+  @DeclareVar.SET
+  def _setDeclareVar(self, value: instr_DeclareVar) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_DeclareVar
+    QV4::Moth::Instr::DeclareVar'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_DeclareVar):
+      raise TypeException(
+          'DeclareVar', value, QV4.Moth.Instr.instr_DeclareVar)
+    #  writes the data member instr_DeclareVar QV4::Moth::Instr::DeclareVar
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr10DeclareVar', self._valueOf(value),
+    )
+
+  @DefineArray.SET
+  def _setDefineArray(self, value: instr_DefineArray) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_DefineArray
+    QV4::Moth::Instr::DefineArray'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_DefineArray):
+      raise TypeException(
+          'DefineArray', value, QV4.Moth.Instr.instr_DefineArray)
+    #  writes the data member instr_DefineArray QV4::Moth::Instr::DefineArray
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr11DefineArray', self._valueOf(value),
+    )
+
+  @DefineObjectLiteral.SET
+  def _setDefineObjectLiteral(
+      self,
+      value: instr_DefineObjectLiteral,
+  ) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_DefineObjectLiteral
+    QV4::Moth::Instr::DefineObjectLiteral'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_DefineObjectLiteral):
+      raise TypeException(
+          'DefineObjectLiteral', value, QV4.Moth.Instr.instr_DefineObjectLiteral)
+    #  writes the data member instr_DefineObjectLiteral
+    #      QV4::Moth::Instr::DefineObjectLiteral
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr19DefineObjectLiteral',
+        self._valueOf(value),
+    )
+
+  @CreateMappedArgumentsObject.SET
+  def _setCreateMappedArgumentsObject(
+      self,
+      value: instr_CreateMappedArgumentsObject,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QV4::Moth::Instr::instr_CreateMappedArgumentsObject
+    QV4::Moth::Instr::CreateMappedArgumentsObject'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_CreateMappedArgumentsObject):
+      raise TypeException(
+          'CreateMappedArgumentsObject', value, QV4.Moth.Instr.instr_CreateMappedArgumentsObject)
+    #  writes the data member instr_CreateMappedArgumentsObject
+    #      QV4::Moth::Instr::CreateMappedArgumentsObject
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr27CreateMappedArgumentsObject',
+        self._valueOf(value),
+    )
+
+  @CreateUnmappedArgumentsObject.SET
+  def _setCreateUnmappedArgumentsObject(
+      self,
+      value: instr_CreateUnmappedArgumentsObject,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QV4::Moth::Instr::instr_CreateUnmappedArgumentsObject
+    QV4::Moth::Instr::CreateUnmappedArgumentsObject'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_CreateUnmappedArgumentsObject):
+      raise TypeException(
+          'CreateUnmappedArgumentsObject', value, QV4.Moth.Instr.instr_CreateUnmappedArgumentsObject)
+    #  writes the data member instr_CreateUnmappedArgumentsObject
+    #      QV4::Moth::Instr::CreateUnmappedArgumentsObject
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr29CreateUnmappedArgumentsObject',
+        self._valueOf(value),
+    )
+
+  @CreateRestParameter.SET
+  def _setCreateRestParameter(
+      self,
+      value: instr_CreateRestParameter,
+  ) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_CreateRestParameter
+    QV4::Moth::Instr::CreateRestParameter'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_CreateRestParameter):
+      raise TypeException(
+          'CreateRestParameter', value, QV4.Moth.Instr.instr_CreateRestParameter)
+    #  writes the data member instr_CreateRestParameter
+    #      QV4::Moth::Instr::CreateRestParameter
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr19CreateRestParameter',
+        self._valueOf(value),
+    )
+
+  @Yield.SET
+  def _setYield(self, value: instr_Yield) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_Yield
+    QV4::Moth::Instr::Yield'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_Yield):
+      raise TypeException('Yield', value, QV4.Moth.Instr.instr_Yield)
+    #  writes the data member instr_Yield QV4::Moth::Instr::Yield
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr5Yield', self._valueOf(value),
+    )
+
+  @YieldStar.SET
+  def _setYieldStar(self, value: instr_YieldStar) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_YieldStar
+    QV4::Moth::Instr::YieldStar'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_YieldStar):
+      raise TypeException('YieldStar', value, QV4.Moth.Instr.instr_YieldStar)
+    #  writes the data member instr_YieldStar QV4::Moth::Instr::YieldStar
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr9YieldStar', self._valueOf(value),
+    )
+
+  @Resume.SET
+  def _setResume(self, value: instr_Resume) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_Resume
+    QV4::Moth::Instr::Resume'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_Resume):
+      raise TypeException('Resume', value, QV4.Moth.Instr.instr_Resume)
+    #  writes the data member instr_Resume QV4::Moth::Instr::Resume
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr6Resume', self._valueOf(value),
+    )
+
+  @IteratorNextForYieldStar.SET
+  def _setIteratorNextForYieldStar(
+      self,
+      value: instr_IteratorNextForYieldStar,
+  ) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_IteratorNextForYieldStar
+    QV4::Moth::Instr::IteratorNextForYieldStar'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_IteratorNextForYieldStar):
+      raise TypeException(
+          'IteratorNextForYieldStar', value, QV4.Moth.Instr.instr_IteratorNextForYieldStar)
+    #  writes the data member instr_IteratorNextForYieldStar
+    #      QV4::Moth::Instr::IteratorNextForYieldStar
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr24IteratorNextForYieldStar',
+        self._valueOf(value),
+    )
+
+  @CreateClass.SET
+  def _setCreateClass(self, value: instr_CreateClass) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_CreateClass
+    QV4::Moth::Instr::CreateClass'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_CreateClass):
+      raise TypeException(
+          'CreateClass', value, QV4.Moth.Instr.instr_CreateClass)
+    #  writes the data member instr_CreateClass QV4::Moth::Instr::CreateClass
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr11CreateClass', self._valueOf(value),
+    )
+
+  @LoadSuperConstructor.SET
+  def _setLoadSuperConstructor(
+      self,
+      value: instr_LoadSuperConstructor,
+  ) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_LoadSuperConstructor
+    QV4::Moth::Instr::LoadSuperConstructor'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_LoadSuperConstructor):
+      raise TypeException(
+          'LoadSuperConstructor', value, QV4.Moth.Instr.instr_LoadSuperConstructor)
+    #  writes the data member instr_LoadSuperConstructor
+    #      QV4::Moth::Instr::LoadSuperConstructor
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr20LoadSuperConstructor',
+        self._valueOf(value),
+    )
+
+  @PushScriptContext.SET
+  def _setPushScriptContext(self, value: instr_PushScriptContext) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_PushScriptContext
+    QV4::Moth::Instr::PushScriptContext'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_PushScriptContext):
+      raise TypeException(
+          'PushScriptContext', value, QV4.Moth.Instr.instr_PushScriptContext)
+    #  writes the data member instr_PushScriptContext
+    #      QV4::Moth::Instr::PushScriptContext
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr17PushScriptContext',
+        self._valueOf(value),
+    )
+
+  @PopScriptContext.SET
+  def _setPopScriptContext(self, value: instr_PopScriptContext) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_PopScriptContext
+    QV4::Moth::Instr::PopScriptContext'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_PopScriptContext):
+      raise TypeException(
+          'PopScriptContext', value, QV4.Moth.Instr.instr_PopScriptContext)
+    #  writes the data member instr_PopScriptContext
+    #      QV4::Moth::Instr::PopScriptContext
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr16PopScriptContext', self._valueOf(value),
+    )
+
+  @InitializeBlockDeadTemporalZone.SET
+  def _setInitializeBlockDeadTemporalZone(
+      self,
+      value: instr_InitializeBlockDeadTemporalZone,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QV4::Moth::Instr::instr_InitializeBlockDeadTemporalZone
+    QV4::Moth::Instr::InitializeBlockDeadTemporalZone'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_InitializeBlockDeadTemporalZone):
+      raise TypeException(
+          'InitializeBlockDeadTemporalZone', value, QV4.Moth.Instr.instr_InitializeBlockDeadTemporalZone)
+    #  writes the data member instr_InitializeBlockDeadTemporalZone
+    #      QV4::Moth::Instr::InitializeBlockDeadTemporalZone
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr31InitializeBlockDeadTemporalZone',
+        self._valueOf(value),
+    )
+
+  @ThrowOnNullOrUndefined.SET
+  def _setThrowOnNullOrUndefined(
+      self,
+      value: instr_ThrowOnNullOrUndefined,
+  ) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_ThrowOnNullOrUndefined
+    QV4::Moth::Instr::ThrowOnNullOrUndefined'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_ThrowOnNullOrUndefined):
+      raise TypeException(
+          'ThrowOnNullOrUndefined', value, QV4.Moth.Instr.instr_ThrowOnNullOrUndefined)
+    #  writes the data member instr_ThrowOnNullOrUndefined
+    #      QV4::Moth::Instr::ThrowOnNullOrUndefined
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr22ThrowOnNullOrUndefined',
+        self._valueOf(value),
+    )
+
+  @GetTemplateObject.SET
+  def _setGetTemplateObject(self, value: instr_GetTemplateObject) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_GetTemplateObject
+    QV4::Moth::Instr::GetTemplateObject'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_GetTemplateObject):
+      raise TypeException(
+          'GetTemplateObject', value, QV4.Moth.Instr.instr_GetTemplateObject)
+    #  writes the data member instr_GetTemplateObject
+    #      QV4::Moth::Instr::GetTemplateObject
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr17GetTemplateObject',
+        self._valueOf(value),
+    )
+
+  @TailCall.SET
+  def _setTailCall(self, value: instr_TailCall) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_TailCall
+    QV4::Moth::Instr::TailCall'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_TailCall):
+      raise TypeException('TailCall', value, QV4.Moth.Instr.instr_TailCall)
+    #  writes the data member instr_TailCall QV4::Moth::Instr::TailCall
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr8TailCall', self._valueOf(value),
+    )
+
+  @Debug.SET
+  def _setDebug(self, value: instr_Debug) -> None:
+    """
+    Writes Qt's data member 'QV4::Moth::Instr::instr_Debug
+    QV4::Moth::Instr::Debug'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Moth.Instr.instr_Debug):
+      raise TypeException('Debug', value, QV4.Moth.Instr.instr_Debug)
+    #  writes the data member instr_Debug QV4::Moth::Instr::Debug
+    self.uglySide.call(
+        'ritual_set_3QV44Moth5Instr5Debug', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -14665,9 +30394,54 @@ class Instr(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Instr:
+    """
+    Gives a new QV4::Moth::Instr made by Qt's copy constructor: a C++
+    QV4::Moth::Instr of its own, which Python owns, holding what this one
+    holds.
+    """
+    return Instr(self)
+
+  def __deepcopy__(self, memo: dict) -> Instr:
+    """As '__copy__': C++ copies a QV4::Moth::Instr whole."""
+    return Instr(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::Moth::Instr::Instr()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-moth-instr.html#Instr
+    """
+    #  QV4::Moth::Instr::Instr()
+    self._noteCreation(Instr, lambda: Rituals.call(
+        'ritual_ZN3QV44Moth5InstrC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Instr) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::Moth::Instr::Instr(const
+    QV4::Moth::Instr &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-moth-instr.html#Instr
+
+    Parameters
+    ----------
+
+    other : Instr
+      Passed on as a value: Qt reads the C++ QV4::Moth::Instr, which stays
+      Python's own.
+    """
+    #  QV4::Moth::Instr::Instr(const QV4::Moth::Instr &other)
+    self._noteCreation(Instr, lambda: Rituals.call(
+        'ritual_ZN3QV44Moth5InstrC1ERKS1_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -14699,14 +30473,3 @@ class Instr(CuteMixin, metaclass=MetaCute):
         "'QV4.Moth.Instr.pack' has no cute function yet. Qt's 'uchar "
         "*QV4::Moth::Instr::pack(uchar *c, Type t)': takes or gives a type "
         "that cannot be passed yet: uchar *.")
-
-  @staticmethod
-  def unpack(*__, **_) -> Never:
-    """
-    Qt's 'Type QV4::Moth::Instr::unpack(const uchar *c)': names 'uchar',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Moth.Instr.unpack' has no cute function yet. Qt's 'Type "
-        "QV4::Moth::Instr::unpack(const uchar *c)': names 'uchar', which "
-        "has no cute class yet.")

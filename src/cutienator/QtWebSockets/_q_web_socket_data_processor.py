@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -30,6 +32,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QWebSocketDataProcessor(QObject):
@@ -51,6 +57,11 @@ class QWebSocketDataProcessor(QObject):
   'textFrameReceived', 'binaryFrameReceived', 'textMessageReceived',
   'binaryMessageReceived', 'errorEncountered', 'clear'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QWebSocketDataProcessor that Python can read are
+  attributes, 13 in all: 'm_isFinalFrame', 'm_isFragmented', 'm_opCode',
+  'm_isControlFrame', 'm_hasMask', 'm_mask', 'm_binaryMessage',
+  'm_textMessage', 'm_payloadLength', 'frame', 'm_waitTimer',
+  'm_maxAllowedMessageSize', 'm_hasFailed'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -139,12 +150,178 @@ class QWebSocketDataProcessor(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWebSocketDataProcessor, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_isFinalFrame = Field()
+  m_isFragmented = Field()
+  m_opCode = Field()
+  m_isControlFrame = Field()
+  m_hasMask = Field()
+  m_mask = Field()
+  m_binaryMessage = Field()
+  m_textMessage = Field()
+  m_payloadLength = Field()
+  frame = Field()
+  m_waitTimer = Field()
+  m_maxAllowedMessageSize = Field()
+  m_hasFailed = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_isFinalFrame.GET
+  def _getM_isFinalFrame(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWebSocketDataProcessor::m_isFinalFrame'.
+    """
+    #  reads the data member bool QWebSocketDataProcessor::m_isFinalFrame
+    return self.uglySide.call(
+        'ritual_get_23QWebSocketDataProcessor14m_isFinalFrame',
+    )
+
+  @m_isFragmented.GET
+  def _getM_isFragmented(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWebSocketDataProcessor::m_isFragmented'.
+    """
+    #  reads the data member bool QWebSocketDataProcessor::m_isFragmented
+    return self.uglySide.call(
+        'ritual_get_23QWebSocketDataProcessor14m_isFragmented',
+    )
+
+  @m_opCode.GET
+  def _getM_opCode(self) -> QWebSocketProtocol.OpCode:
+    """
+    Reads Qt's data member 'QWebSocketProtocol::OpCode
+    QWebSocketDataProcessor::m_opCode'.
+    """
+    #  reads the data member QWebSocketProtocol::OpCode
+    #      QWebSocketDataProcessor::m_opCode
+    return QWebSocketProtocol.OpCode(self.uglySide.call(
+        'ritual_get_23QWebSocketDataProcessor8m_opCode',
+    ))
+
+  @m_isControlFrame.GET
+  def _getM_isControlFrame(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWebSocketDataProcessor::m_isControlFrame'.
+    """
+    #  reads the data member bool QWebSocketDataProcessor::m_isControlFrame
+    return self.uglySide.call(
+        'ritual_get_23QWebSocketDataProcessor16m_isControlFrame',
+    )
+
+  @m_hasMask.GET
+  def _getM_hasMask(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWebSocketDataProcessor::m_hasMask'.
+    """
+    #  reads the data member bool QWebSocketDataProcessor::m_hasMask
+    return self.uglySide.call(
+        'ritual_get_23QWebSocketDataProcessor9m_hasMask',
+    )
+
+  @m_mask.GET
+  def _getM_mask(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QWebSocketDataProcessor::m_mask'.
+    """
+    #  reads the data member quint32 QWebSocketDataProcessor::m_mask
+    return self.uglySide.call('ritual_get_23QWebSocketDataProcessor6m_mask')
+
+  @m_binaryMessage.GET
+  def _getM_binaryMessage(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QWebSocketDataProcessor::m_binaryMessage' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QWebSocketDataProcessor. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QWebSocketDataProcessor::m_binaryMessage
+    address = self.uglySide.call(
+        'ritual_get_23QWebSocketDataProcessor15m_binaryMessage',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_textMessage.GET
+  def _getM_textMessage(self) -> str:
+    """
+    Reads Qt's data member 'QString QWebSocketDataProcessor::m_textMessage'.
+    """
+    #  reads the data member QString QWebSocketDataProcessor::m_textMessage
+    return self.uglySide.call(
+        'ritual_get_23QWebSocketDataProcessor13m_textMessage',
+    )
+
+  @m_payloadLength.GET
+  def _getM_payloadLength(self) -> int:
+    """
+    Reads Qt's data member 'quint64
+    QWebSocketDataProcessor::m_payloadLength'.
+    """
+    #  reads the data member quint64 QWebSocketDataProcessor::m_payloadLength
+    return self.uglySide.call(
+        'ritual_get_23QWebSocketDataProcessor15m_payloadLength',
+    )
+
+  @frame.GET
+  def _getFrame(self) -> QWebSocketFrame:
+    """
+    Reads Qt's data member 'QWebSocketFrame QWebSocketDataProcessor::frame'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QWebSocketDataProcessor. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QWebSocketFrame QWebSocketDataProcessor::frame
+    address = self.uglySide.call(
+        'ritual_get_23QWebSocketDataProcessor5frame',
+    )
+    from . import QWebSocketFrame
+    return QWebSocketFrame._cuteInside(address, self)
+
+  @m_waitTimer.GET
+  def _getM_waitTimer(self) -> Optional[QChronoTimer]:
+    """
+    Reads Qt's data member 'QChronoTimer *
+    QWebSocketDataProcessor::m_waitTimer'.
+    """
+    #  reads the data member QChronoTimer *
+    #      QWebSocketDataProcessor::m_waitTimer
+    address = self.uglySide.call(
+        'ritual_get_23QWebSocketDataProcessor11m_waitTimer',
+    )
+    from ..QtCore import QChronoTimer
+    return QChronoTimer._cuteAt(address)
+
+  @m_maxAllowedMessageSize.GET
+  def _getM_maxAllowedMessageSize(self) -> int:
+    """
+    Reads Qt's data member 'quint64
+    QWebSocketDataProcessor::m_maxAllowedMessageSize'.
+    """
+    #  reads the data member quint64
+    #      QWebSocketDataProcessor::m_maxAllowedMessageSize
+    return self.uglySide.call(
+        'ritual_get_23QWebSocketDataProcessor23m_maxAllowedMessageSize',
+    )
+
+  @m_hasFailed.GET
+  def _getM_hasFailed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWebSocketDataProcessor::m_hasFailed'.
+    """
+    #  reads the data member bool QWebSocketDataProcessor::m_hasFailed
+    return self.uglySide.call(
+        'ritual_get_23QWebSocketDataProcessor11m_hasFailed',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -197,6 +374,189 @@ class QWebSocketDataProcessor(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_isFinalFrame.SET
+  def _setM_isFinalFrame(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWebSocketDataProcessor::m_isFinalFrame'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isFinalFrame', value, bool)
+    #  writes the data member bool QWebSocketDataProcessor::m_isFinalFrame
+    self.uglySide.call(
+        'ritual_set_23QWebSocketDataProcessor14m_isFinalFrame', value,
+    )
+
+  @m_isFragmented.SET
+  def _setM_isFragmented(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWebSocketDataProcessor::m_isFragmented'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isFragmented', value, bool)
+    #  writes the data member bool QWebSocketDataProcessor::m_isFragmented
+    self.uglySide.call(
+        'ritual_set_23QWebSocketDataProcessor14m_isFragmented', value,
+    )
+
+  @m_opCode.SET
+  def _setM_opCode(self, value: QWebSocketProtocol.OpCode) -> None:
+    """
+    Writes Qt's data member 'QWebSocketProtocol::OpCode
+    QWebSocketDataProcessor::m_opCode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QWebSocketProtocol.OpCode):
+      raise TypeException('m_opCode', value, QWebSocketProtocol.OpCode)
+    #  writes the data member QWebSocketProtocol::OpCode
+    #      QWebSocketDataProcessor::m_opCode
+    self.uglySide.call(
+        'ritual_set_23QWebSocketDataProcessor8m_opCode', value.value,
+    )
+
+  @m_isControlFrame.SET
+  def _setM_isControlFrame(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWebSocketDataProcessor::m_isControlFrame'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isControlFrame', value, bool)
+    #  writes the data member bool QWebSocketDataProcessor::m_isControlFrame
+    self.uglySide.call(
+        'ritual_set_23QWebSocketDataProcessor16m_isControlFrame', value,
+    )
+
+  @m_hasMask.SET
+  def _setM_hasMask(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWebSocketDataProcessor::m_hasMask'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasMask', value, bool)
+    #  writes the data member bool QWebSocketDataProcessor::m_hasMask
+    self.uglySide.call(
+        'ritual_set_23QWebSocketDataProcessor9m_hasMask', value,
+    )
+
+  @m_mask.SET
+  def _setM_mask(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QWebSocketDataProcessor::m_mask'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_mask', value, int)
+    #  writes the data member quint32 QWebSocketDataProcessor::m_mask
+    self.uglySide.call('ritual_set_23QWebSocketDataProcessor6m_mask', value)
+
+  @m_binaryMessage.SET
+  def _setM_binaryMessage(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QWebSocketDataProcessor::m_binaryMessage'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_binaryMessage', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QWebSocketDataProcessor::m_binaryMessage
+    self.uglySide.call(
+        'ritual_set_23QWebSocketDataProcessor15m_binaryMessage',
+        self._valueOf(value),
+    )
+
+  @m_textMessage.SET
+  def _setM_textMessage(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QWebSocketDataProcessor::m_textMessage'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_textMessage', value, str)
+    #  writes the data member QString QWebSocketDataProcessor::m_textMessage
+    self.uglySide.call(
+        'ritual_set_23QWebSocketDataProcessor13m_textMessage', value,
+    )
+
+  @m_payloadLength.SET
+  def _setM_payloadLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64
+    QWebSocketDataProcessor::m_payloadLength'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_payloadLength', value, int)
+    #  writes the data member quint64
+    #      QWebSocketDataProcessor::m_payloadLength
+    self.uglySide.call(
+        'ritual_set_23QWebSocketDataProcessor15m_payloadLength', value,
+    )
+
+  @frame.SET
+  def _setFrame(self, value: QWebSocketFrame) -> None:
+    """
+    Writes Qt's data member 'QWebSocketFrame QWebSocketDataProcessor::frame'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QWebSocketFrame
+    if not isinstance(value, QWebSocketFrame):
+      raise TypeException('frame', value, QWebSocketFrame)
+    #  writes the data member QWebSocketFrame QWebSocketDataProcessor::frame
+    self.uglySide.call(
+        'ritual_set_23QWebSocketDataProcessor5frame', self._valueOf(value),
+    )
+
+  @m_waitTimer.SET
+  def _setM_waitTimer(self, value: QChronoTimer) -> None:
+    """
+    Writes Qt's data member 'QChronoTimer *
+    QWebSocketDataProcessor::m_waitTimer'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QChronoTimer
+    if not isinstance(value, (QChronoTimer, NoneType)):
+      raise TypeException('m_waitTimer', value, QChronoTimer, NoneType)
+    #  writes the data member QChronoTimer *
+    #      QWebSocketDataProcessor::m_waitTimer
+    self.uglySide.call(
+        'ritual_set_23QWebSocketDataProcessor11m_waitTimer',
+        self._addressOf(value),
+    )
+
+  @m_maxAllowedMessageSize.SET
+  def _setM_maxAllowedMessageSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64
+    QWebSocketDataProcessor::m_maxAllowedMessageSize'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_maxAllowedMessageSize', value, int)
+    #  writes the data member quint64
+    #      QWebSocketDataProcessor::m_maxAllowedMessageSize
+    self.uglySide.call(
+        'ritual_set_23QWebSocketDataProcessor23m_maxAllowedMessageSize',
+        value,
+    )
+
+  @m_hasFailed.SET
+  def _setM_hasFailed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWebSocketDataProcessor::m_hasFailed'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasFailed', value, bool)
+    #  writes the data member bool QWebSocketDataProcessor::m_hasFailed
+    self.uglySide.call(
+        'ritual_set_23QWebSocketDataProcessor11m_hasFailed', value,
+    )
 
   @overload(int)
   def setMaxAllowedFrameSize(self, maxAllowedFrameSize: int) -> None:

@@ -47,7 +47,8 @@ class PromisePrototype(QV4.Object):
   What has no ritual
   ------------------
 
-  2 of the 3 functions Qt declares: 2 leans on 'QV4.
+  3 of the 4 functions Qt declares: 2 leans on 'QV4; 1 the compiler refuses
+  its ritual as it would be written here.
 
   What to expect
   --------------
@@ -61,7 +62,7 @@ class PromisePrototype(QV4.Object):
     is as in C++.
   - Python never removes the C++ QV4::PromisePrototype.
   - Each name of Qt's QV4::PromisePrototype that has no cute function yet,
-    'init', 'method_then', holds a function that raises
+    '__init__', 'init', 'method_then', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -154,6 +155,19 @@ class PromisePrototype(QV4.Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::PromisePrototype::PromisePrototype()': the compiler refuses
+    its ritual as it would be written here: call to implicitly-deleted
+    default constructor of 'QV4::PromisePrototype'.
+    """
+    raise NotImplementedError(
+        "'QV4.PromisePrototype.__init__' has no cute function yet. Qt's "
+        "'QV4::PromisePrototype::PromisePrototype()': the compiler refuses "
+        "its ritual as it would be written here: call to implicitly-deleted "
+        "default constructor of 'QV4::PromisePrototype'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

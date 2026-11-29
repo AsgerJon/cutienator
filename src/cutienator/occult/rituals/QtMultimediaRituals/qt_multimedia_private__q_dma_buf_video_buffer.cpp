@@ -96,3 +96,60 @@ void ritual_drop_QtMultimediaPrivate_QDmaBufVideoBuffer__QVideoFrameTexturesUPtr
 }
 
 #endif  // QT_CONFIG(linux_dmabuf)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(linux_dmabuf)
+
+//  QtMultimediaPrivate::QDmaBufVideoBuffer::QDmaBufVideoBuffer(const
+//      QtMultimediaPrivate::QDmaBufVideoBuffer &other)
+extern "C" Q_DECL_EXPORT
+QtMultimediaPrivate::QDmaBufVideoBuffer *ritual_ZN19QtMultimediaPrivate18QDmaBufVideoBufferC1ERKS0_(
+    const QtMultimediaPrivate::QDmaBufVideoBuffer *other) {
+  return new QtMultimediaPrivate::QDmaBufVideoBuffer(*other);
+}
+
+//  reads the data member const QVideoFrameFormat::PixelFormat
+//      QtMultimediaPrivate::QDmaBufVideoBuffer::m_format
+extern "C" Q_DECL_EXPORT
+QVideoFrameFormat::PixelFormat ritual_get_19QtMultimediaPrivate18QDmaBufVideoBuffer8m_format(
+    QtMultimediaPrivate::QDmaBufVideoBuffer *self) {
+  return self->m_format;
+}
+
+//  reads the data member const QSize
+//      QtMultimediaPrivate::QDmaBufVideoBuffer::m_size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_19QtMultimediaPrivate18QDmaBufVideoBuffer6m_size(
+    QtMultimediaPrivate::QDmaBufVideoBuffer *self) {
+  return new QSize(self->m_size);
+}
+
+//  reads the data member const int
+//      QtMultimediaPrivate::QDmaBufVideoBuffer::m_planeCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QtMultimediaPrivate18QDmaBufVideoBuffer12m_planeCount(
+    QtMultimediaPrivate::QDmaBufVideoBuffer *self) {
+  return self->m_planeCount;
+}
+
+//  reads the data member QVideoFrame::MapMode
+//      QtMultimediaPrivate::QDmaBufVideoBuffer::m_mapMode
+extern "C" Q_DECL_EXPORT
+QVideoFrame::MapMode ritual_get_19QtMultimediaPrivate18QDmaBufVideoBuffer9m_mapMode(
+    QtMultimediaPrivate::QDmaBufVideoBuffer *self) {
+  return self->m_mapMode;
+}
+
+//  writes the data member QVideoFrame::MapMode
+//      QtMultimediaPrivate::QDmaBufVideoBuffer::m_mapMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtMultimediaPrivate18QDmaBufVideoBuffer9m_mapMode(
+    QtMultimediaPrivate::QDmaBufVideoBuffer *self,
+    QVideoFrame::MapMode value) {
+  self->m_mapMode = value;
+}
+
+#endif  // QT_CONFIG(linux_dmabuf)

@@ -9,6 +9,26 @@
     "ritual_ZNK21QWaylandKeymapPrivate6q_funcEv": ["address", "address"],
     "ritual_ZN21QWaylandKeymapPrivateC1ERK7QStringS2_S2_S2_S2_": [
       "address", "text", "text", "text", "text", "text"
+    ],
+    "ritual_get_21QWaylandKeymapPrivate8m_layout": ["text", "address"],
+    "ritual_set_21QWaylandKeymapPrivate8m_layout": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_21QWaylandKeymapPrivate9m_variant": ["text", "address"],
+    "ritual_set_21QWaylandKeymapPrivate9m_variant": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_21QWaylandKeymapPrivate9m_options": ["text", "address"],
+    "ritual_set_21QWaylandKeymapPrivate9m_options": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_21QWaylandKeymapPrivate7m_rules": ["text", "address"],
+    "ritual_set_21QWaylandKeymapPrivate7m_rules": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_21QWaylandKeymapPrivate7m_model": ["text", "address"],
+    "ritual_set_21QWaylandKeymapPrivate7m_model": [
+      "nothing", "address", "text"
     ]
   }
 }

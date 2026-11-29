@@ -5,6 +5,19 @@
     "odelreplica_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN13RequestedDataD1Ev": ["nothing", "address"]
+    "ritual_ZN13RequestedDataD1Ev": ["nothing", "address"],
+    "ritual_ZN13RequestedDataC1Ev": ["address"],
+    "ritual_ZN13RequestedDataC1ERKS_": ["address", "address"],
+    "ritual_get_13RequestedData5start": ["address", "address"],
+    "ritual_set_13RequestedData5start": ["nothing", "address", "address"],
+    "ritual_get_13RequestedData3end": ["address", "address"],
+    "ritual_set_13RequestedData3end": ["nothing", "address", "address"],
+    "ritual_get_13RequestedData5roles": ["address", "address"],
+    "ritual_set_13RequestedData5roles": ["nothing", "address", "address"],
+    "ritual_list_make_RequestedData": ["address"],
+    "ritual_list_add_RequestedData": ["nothing", "address", "address"],
+    "ritual_list_size_RequestedData": ["long long", "address"],
+    "ritual_list_at_RequestedData": ["address", "address", "long long"],
+    "ritual_list_drop_RequestedData": ["nothing", "address"]
   }
 }

@@ -25,6 +25,7 @@
     ],
     "ritual_own_ZN39QSGLoQSubPixelDistanceFieldTextMaterial8setColorERK6QColor": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN39QSGLoQSubPixelDistanceFieldTextMaterialC1Ev": ["address"]
   }
 }

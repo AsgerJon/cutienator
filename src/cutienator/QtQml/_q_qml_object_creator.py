@@ -15,11 +15,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import QQmlData, QV4
+from ..QtCore import QList
+from . import QQmlData, QQmlPropertyCache, QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -62,7 +65,13 @@ class QQmlObjectCreator(CuteMixin, metaclass=MetaCute):
   'setPropertyValue', 'setupFunctions', 'stringAt', 'recordError',
   'registerObjectWithContextById', 'currentQmlContext', 'resolvedType',
   'registerPostHocRequiredProperties'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QQmlObjectCreator that Python can read are attributes, 19
+  in all: 'errors', 'engine', 'v4', 'm_inlineComponentName', 'qmlUnit',
+  'propertyCaches', 'topLevelCreator', 'isContextObject', 'incubator',
+  '_qobject', '_scopeObject', '_bindingTarget', '_valueTypeProperty',
+  '_compiledObjectIndex', '_compiledObject', '_ddata', '_propertyCache',
+  '_vmeMetaObject', '_qmlContext'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -230,12 +239,257 @@ class QQmlObjectCreator(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlObjectCreator, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  errors = Field()
+  engine = Field()
+  v4 = Field()
+  m_inlineComponentName = Field()
+  qmlUnit = Field()
+  propertyCaches = Field()
+  topLevelCreator = Field()
+  isContextObject = Field()
+  incubator = Field()
+  _qobject = Field()
+  _scopeObject = Field()
+  _bindingTarget = Field()
+  _valueTypeProperty = Field()
+  _compiledObjectIndex = Field()
+  _compiledObject = Field()
+  _ddata = Field()
+  _propertyCache = Field()
+  _vmeMetaObject = Field()
+  _qmlContext = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @errors.GET
+  def _getErrors(self) -> QList[QQmlError]:
+    """
+    Reads Qt's data member 'QList<QQmlError> QQmlObjectCreator::errors' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlObjectCreator. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QQmlError> QQmlObjectCreator::errors
+    address = self.uglySide.call('ritual_get_17QQmlObjectCreator6errors')
+    from . import QQmlError
+    return QList[QQmlError]._cuteInside(address, self)
+
+  @engine.GET
+  def _getEngine(self) -> Optional[QQmlEngine]:
+    """
+    Reads Qt's data member 'QQmlEngine * QQmlObjectCreator::engine'.
+    """
+    #  reads the data member QQmlEngine * QQmlObjectCreator::engine
+    address = self.uglySide.call('ritual_get_17QQmlObjectCreator6engine')
+    from . import QQmlEngine
+    return QQmlEngine._cuteAt(address)
+
+  @v4.GET
+  def _getV4(self) -> Optional[QV4.ExecutionEngine]:
+    """
+    Reads Qt's data member 'QV4::ExecutionEngine * QQmlObjectCreator::v4'.
+    """
+    #  reads the data member QV4::ExecutionEngine * QQmlObjectCreator::v4
+    address = self.uglySide.call('ritual_get_17QQmlObjectCreator2v4')
+    return QV4.ExecutionEngine._cuteAt(address)
+
+  @m_inlineComponentName.GET
+  def _getM_inlineComponentName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQmlObjectCreator::m_inlineComponentName'.
+    """
+    #  reads the data member QString QQmlObjectCreator::m_inlineComponentName
+    return self.uglySide.call(
+        'ritual_get_17QQmlObjectCreator21m_inlineComponentName',
+    )
+
+  @qmlUnit.GET
+  def _getQmlUnit(self) -> Optional[QV4.CompiledData.Unit]:
+    """
+    Reads Qt's data member 'const QV4::CompiledData::Unit *
+    QQmlObjectCreator::qmlUnit'.
+    """
+    #  reads the data member const QV4::CompiledData::Unit *
+    #      QQmlObjectCreator::qmlUnit
+    address = self.uglySide.call('ritual_get_17QQmlObjectCreator7qmlUnit')
+    return QV4.CompiledData.Unit._cuteAt(address)
+
+  @propertyCaches.GET
+  def _getPropertyCaches(self) -> Optional[QQmlPropertyCacheVector]:
+    """
+    Reads Qt's data member 'const QQmlPropertyCacheVector *
+    QQmlObjectCreator::propertyCaches'.
+    """
+    #  reads the data member const QQmlPropertyCacheVector *
+    #      QQmlObjectCreator::propertyCaches
+    address = self.uglySide.call(
+        'ritual_get_17QQmlObjectCreator14propertyCaches',
+    )
+    from . import QQmlPropertyCacheVector
+    return QQmlPropertyCacheVector._cuteAt(address)
+
+  @topLevelCreator.GET
+  def _getTopLevelCreator(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlObjectCreator::topLevelCreator'.
+    """
+    #  reads the data member bool QQmlObjectCreator::topLevelCreator
+    return self.uglySide.call(
+        'ritual_get_17QQmlObjectCreator15topLevelCreator',
+    )
+
+  @isContextObject.GET
+  def _getIsContextObject(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlObjectCreator::isContextObject'.
+    """
+    #  reads the data member bool QQmlObjectCreator::isContextObject
+    return self.uglySide.call(
+        'ritual_get_17QQmlObjectCreator15isContextObject',
+    )
+
+  @incubator.GET
+  def _getIncubator(self) -> Optional[QQmlIncubatorPrivate]:
+    """
+    Reads Qt's data member 'QQmlIncubatorPrivate *
+    QQmlObjectCreator::incubator'.
+    """
+    #  reads the data member QQmlIncubatorPrivate *
+    #      QQmlObjectCreator::incubator
+    address = self.uglySide.call('ritual_get_17QQmlObjectCreator9incubator')
+    from . import QQmlIncubatorPrivate
+    return QQmlIncubatorPrivate._cuteAt(address)
+
+  @_qobject.GET
+  def _getQobject(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject * QQmlObjectCreator::_qobject'.
+    """
+    #  reads the data member QObject * QQmlObjectCreator::_qobject
+    address = self.uglySide.call('ritual_get_17QQmlObjectCreator8_qobject')
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @_scopeObject.GET
+  def _getScopeObject(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject * QQmlObjectCreator::_scopeObject'.
+    """
+    #  reads the data member QObject * QQmlObjectCreator::_scopeObject
+    address = self.uglySide.call(
+        'ritual_get_17QQmlObjectCreator12_scopeObject',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @_bindingTarget.GET
+  def _getBindingTarget(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject * QQmlObjectCreator::_bindingTarget'.
+    """
+    #  reads the data member QObject * QQmlObjectCreator::_bindingTarget
+    address = self.uglySide.call(
+        'ritual_get_17QQmlObjectCreator14_bindingTarget',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @_valueTypeProperty.GET
+  def _getValueTypeProperty(self) -> Optional[QQmlPropertyData]:
+    """
+    Reads Qt's data member 'const QQmlPropertyData *
+    QQmlObjectCreator::_valueTypeProperty'.
+    """
+    #  reads the data member const QQmlPropertyData *
+    #      QQmlObjectCreator::_valueTypeProperty
+    address = self.uglySide.call(
+        'ritual_get_17QQmlObjectCreator18_valueTypeProperty',
+    )
+    from . import QQmlPropertyData
+    return QQmlPropertyData._cuteAt(address)
+
+  @_compiledObjectIndex.GET
+  def _getCompiledObjectIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlObjectCreator::_compiledObjectIndex'.
+    """
+    #  reads the data member int QQmlObjectCreator::_compiledObjectIndex
+    return self.uglySide.call(
+        'ritual_get_17QQmlObjectCreator20_compiledObjectIndex',
+    )
+
+  @_compiledObject.GET
+  def _getCompiledObject(self) -> Optional[QV4.CompiledData.Object]:
+    """
+    Reads Qt's data member 'const QV4::CompiledData::Object *
+    QQmlObjectCreator::_compiledObject'.
+    """
+    #  reads the data member const QV4::CompiledData::Object *
+    #      QQmlObjectCreator::_compiledObject
+    address = self.uglySide.call(
+        'ritual_get_17QQmlObjectCreator15_compiledObject',
+    )
+    return QV4.CompiledData.Object._cuteAt(address)
+
+  @_ddata.GET
+  def _getDdata(self) -> Optional[QQmlData]:
+    """
+    Reads Qt's data member 'QQmlData * QQmlObjectCreator::_ddata'.
+    """
+    #  reads the data member QQmlData * QQmlObjectCreator::_ddata
+    address = self.uglySide.call('ritual_get_17QQmlObjectCreator6_ddata')
+    return QQmlData._cuteAt(address)
+
+  @_propertyCache.GET
+  def _getPropertyCache(self) -> QQmlPropertyCache.ConstPtr:
+    """
+    Reads Qt's data member 'QQmlPropertyCache::ConstPtr
+    QQmlObjectCreator::_propertyCache' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlObjectCreator. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlPropertyCache::ConstPtr
+    #      QQmlObjectCreator::_propertyCache
+    address = self.uglySide.call(
+        'ritual_get_17QQmlObjectCreator14_propertyCache',
+    )
+    return QQmlPropertyCache.ConstPtr._cuteInside(address, self)
+
+  @_vmeMetaObject.GET
+  def _getVmeMetaObject(self) -> Optional[QQmlVMEMetaObject]:
+    """
+    Reads Qt's data member 'QQmlVMEMetaObject *
+    QQmlObjectCreator::_vmeMetaObject'.
+    """
+    #  reads the data member QQmlVMEMetaObject *
+    #      QQmlObjectCreator::_vmeMetaObject
+    address = self.uglySide.call(
+        'ritual_get_17QQmlObjectCreator14_vmeMetaObject',
+    )
+    from . import QQmlVMEMetaObject
+    return QQmlVMEMetaObject._cuteAt(address)
+
+  @_qmlContext.GET
+  def _getQmlContext(self) -> Optional[QV4.QmlContext]:
+    """
+    Reads Qt's data member 'QV4::QmlContext *
+    QQmlObjectCreator::_qmlContext'.
+    """
+    #  reads the data member QV4::QmlContext * QQmlObjectCreator::_qmlContext
+    address = self.uglySide.call(
+        'ritual_get_17QQmlObjectCreator11_qmlContext',
+    )
+    return QV4.QmlContext._cuteAt(address)
 
   def componentHadTopLevelRequiredProperties(self) -> bool:
     """
@@ -307,6 +561,296 @@ class QQmlObjectCreator(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @errors.SET
+  def _setErrors(self, value: QList[QQmlError]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlError> QQmlObjectCreator::errors'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlError
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlError](value)
+    if not isinstance(value, QList[QQmlError]):
+      raise TypeException('errors', value, QList[QQmlError])
+    #  writes the data member QList<QQmlError> QQmlObjectCreator::errors
+    self.uglySide.call(
+        'ritual_set_17QQmlObjectCreator6errors', self._valueOf(value),
+    )
+
+  @engine.SET
+  def _setEngine(self, value: QQmlEngine) -> None:
+    """
+    Writes Qt's data member 'QQmlEngine * QQmlObjectCreator::engine'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlEngine
+    if not isinstance(value, (QQmlEngine, NoneType)):
+      raise TypeException('engine', value, QQmlEngine, NoneType)
+    #  writes the data member QQmlEngine * QQmlObjectCreator::engine
+    self.uglySide.call(
+        'ritual_set_17QQmlObjectCreator6engine', self._addressOf(value),
+    )
+
+  @v4.SET
+  def _setV4(self, value: QV4.ExecutionEngine) -> None:
+    """
+    Writes Qt's data member 'QV4::ExecutionEngine * QQmlObjectCreator::v4'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.ExecutionEngine, NoneType)):
+      raise TypeException('v4', value, QV4.ExecutionEngine, NoneType)
+    #  writes the data member QV4::ExecutionEngine * QQmlObjectCreator::v4
+    self.uglySide.call(
+        'ritual_set_17QQmlObjectCreator2v4', self._addressOf(value),
+    )
+
+  @m_inlineComponentName.SET
+  def _setM_inlineComponentName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQmlObjectCreator::m_inlineComponentName'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_inlineComponentName', value, str)
+    #  writes the data member QString
+    #      QQmlObjectCreator::m_inlineComponentName
+    self.uglySide.call(
+        'ritual_set_17QQmlObjectCreator21m_inlineComponentName', value,
+    )
+
+  @qmlUnit.SET
+  def _setQmlUnit(self, value: QV4.CompiledData.Unit) -> None:
+    """
+    Writes Qt's data member 'const QV4::CompiledData::Unit *
+    QQmlObjectCreator::qmlUnit'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.CompiledData.Unit, NoneType)):
+      raise TypeException('qmlUnit', value, QV4.CompiledData.Unit, NoneType)
+    #  writes the data member const QV4::CompiledData::Unit *
+    #      QQmlObjectCreator::qmlUnit
+    self.uglySide.call(
+        'ritual_set_17QQmlObjectCreator7qmlUnit', self._addressOf(value),
+    )
+
+  @propertyCaches.SET
+  def _setPropertyCaches(self, value: QQmlPropertyCacheVector) -> None:
+    """
+    Writes Qt's data member 'const QQmlPropertyCacheVector *
+    QQmlObjectCreator::propertyCaches'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlPropertyCacheVector
+    if not isinstance(value, (QQmlPropertyCacheVector, NoneType)):
+      raise TypeException(
+          'propertyCaches', value, QQmlPropertyCacheVector, NoneType)
+    #  writes the data member const QQmlPropertyCacheVector *
+    #      QQmlObjectCreator::propertyCaches
+    self.uglySide.call(
+        'ritual_set_17QQmlObjectCreator14propertyCaches',
+        self._addressOf(value),
+    )
+
+  @topLevelCreator.SET
+  def _setTopLevelCreator(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlObjectCreator::topLevelCreator'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('topLevelCreator', value, bool)
+    #  writes the data member bool QQmlObjectCreator::topLevelCreator
+    self.uglySide.call(
+        'ritual_set_17QQmlObjectCreator15topLevelCreator', value,
+    )
+
+  @isContextObject.SET
+  def _setIsContextObject(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlObjectCreator::isContextObject'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isContextObject', value, bool)
+    #  writes the data member bool QQmlObjectCreator::isContextObject
+    self.uglySide.call(
+        'ritual_set_17QQmlObjectCreator15isContextObject', value,
+    )
+
+  @incubator.SET
+  def _setIncubator(self, value: QQmlIncubatorPrivate) -> None:
+    """
+    Writes Qt's data member 'QQmlIncubatorPrivate *
+    QQmlObjectCreator::incubator'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlIncubatorPrivate
+    if not isinstance(value, (QQmlIncubatorPrivate, NoneType)):
+      raise TypeException('incubator', value, QQmlIncubatorPrivate, NoneType)
+    #  writes the data member QQmlIncubatorPrivate *
+    #      QQmlObjectCreator::incubator
+    self.uglySide.call(
+        'ritual_set_17QQmlObjectCreator9incubator', self._addressOf(value),
+    )
+
+  @_qobject.SET
+  def _setQobject(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject * QQmlObjectCreator::_qobject'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('_qobject', value, QObject, NoneType)
+    #  writes the data member QObject * QQmlObjectCreator::_qobject
+    self.uglySide.call(
+        'ritual_set_17QQmlObjectCreator8_qobject',
+        self._addressOf(value, 'QObject'),
+    )
+
+  @_scopeObject.SET
+  def _setScopeObject(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject * QQmlObjectCreator::_scopeObject'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('_scopeObject', value, QObject, NoneType)
+    #  writes the data member QObject * QQmlObjectCreator::_scopeObject
+    self.uglySide.call(
+        'ritual_set_17QQmlObjectCreator12_scopeObject',
+        self._addressOf(value, 'QObject'),
+    )
+
+  @_bindingTarget.SET
+  def _setBindingTarget(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject * QQmlObjectCreator::_bindingTarget'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('_bindingTarget', value, QObject, NoneType)
+    #  writes the data member QObject * QQmlObjectCreator::_bindingTarget
+    self.uglySide.call(
+        'ritual_set_17QQmlObjectCreator14_bindingTarget',
+        self._addressOf(value, 'QObject'),
+    )
+
+  @_valueTypeProperty.SET
+  def _setValueTypeProperty(self, value: QQmlPropertyData) -> None:
+    """
+    Writes Qt's data member 'const QQmlPropertyData *
+    QQmlObjectCreator::_valueTypeProperty'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQmlPropertyData
+    if not isinstance(value, (QQmlPropertyData, NoneType)):
+      raise TypeException(
+          '_valueTypeProperty', value, QQmlPropertyData, NoneType)
+    #  writes the data member const QQmlPropertyData *
+    #      QQmlObjectCreator::_valueTypeProperty
+    self.uglySide.call(
+        'ritual_set_17QQmlObjectCreator18_valueTypeProperty',
+        self._addressOf(value),
+    )
+
+  @_compiledObjectIndex.SET
+  def _setCompiledObjectIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlObjectCreator::_compiledObjectIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('_compiledObjectIndex', value, int)
+    #  writes the data member int QQmlObjectCreator::_compiledObjectIndex
+    self.uglySide.call(
+        'ritual_set_17QQmlObjectCreator20_compiledObjectIndex', value,
+    )
+
+  @_compiledObject.SET
+  def _setCompiledObject(self, value: QV4.CompiledData.Object) -> None:
+    """
+    Writes Qt's data member 'const QV4::CompiledData::Object *
+    QQmlObjectCreator::_compiledObject'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.CompiledData.Object, NoneType)):
+      raise TypeException(
+          '_compiledObject', value, QV4.CompiledData.Object, NoneType)
+    #  writes the data member const QV4::CompiledData::Object *
+    #      QQmlObjectCreator::_compiledObject
+    self.uglySide.call(
+        'ritual_set_17QQmlObjectCreator15_compiledObject',
+        self._addressOf(value),
+    )
+
+  @_ddata.SET
+  def _setDdata(self, value: QQmlData) -> None:
+    """
+    Writes Qt's data member 'QQmlData * QQmlObjectCreator::_ddata'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlData, NoneType)):
+      raise TypeException('_ddata', value, QQmlData, NoneType)
+    #  writes the data member QQmlData * QQmlObjectCreator::_ddata
+    self.uglySide.call(
+        'ritual_set_17QQmlObjectCreator6_ddata', self._addressOf(value),
+    )
+
+  @_propertyCache.SET
+  def _setPropertyCache(self, value: QQmlPropertyCache.ConstPtr) -> None:
+    """
+    Writes Qt's data member 'QQmlPropertyCache::ConstPtr
+    QQmlObjectCreator::_propertyCache'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlPropertyCache.ConstPtr):
+      raise TypeException(
+          '_propertyCache', value, QQmlPropertyCache.ConstPtr)
+    #  writes the data member QQmlPropertyCache::ConstPtr
+    #      QQmlObjectCreator::_propertyCache
+    self.uglySide.call(
+        'ritual_set_17QQmlObjectCreator14_propertyCache',
+        self._valueOf(value),
+    )
+
+  @_vmeMetaObject.SET
+  def _setVmeMetaObject(self, value: QQmlVMEMetaObject) -> None:
+    """
+    Writes Qt's data member 'QQmlVMEMetaObject *
+    QQmlObjectCreator::_vmeMetaObject'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlVMEMetaObject
+    if not isinstance(value, (QQmlVMEMetaObject, NoneType)):
+      raise TypeException(
+          '_vmeMetaObject', value, QQmlVMEMetaObject, NoneType)
+    #  writes the data member QQmlVMEMetaObject *
+    #      QQmlObjectCreator::_vmeMetaObject
+    self.uglySide.call(
+        'ritual_set_17QQmlObjectCreator14_vmeMetaObject',
+        self._addressOf(value),
+    )
+
+  @_qmlContext.SET
+  def _setQmlContext(self, value: QV4.QmlContext) -> None:
+    """
+    Writes Qt's data member 'QV4::QmlContext *
+    QQmlObjectCreator::_qmlContext'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.QmlContext, NoneType)):
+      raise TypeException('_qmlContext', value, QV4.QmlContext, NoneType)
+    #  writes the data member QV4::QmlContext *
+    #      QQmlObjectCreator::_qmlContext
+    self.uglySide.call(
+        'ritual_set_17QQmlObjectCreator11_qmlContext',
+        self._addressOf(value),
+    )
 
   @overload(QQmlPropertyData, WAIT['QV4.CompiledData.Binding'])
   @overload(QQmlPropertyData, NoneType)

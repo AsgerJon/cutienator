@@ -12,6 +12,17 @@
     "ritual_ZNK13QSSGRhiBuffer6bufferEv": ["address", "address"],
     "ritual_ZNK13QSSGRhiBuffer6strideEv": ["unsigned int", "address"],
     "ritual_ZNK13QSSGRhiBuffer11numVerticesEv": ["unsigned int", "address"],
-    "ritual_ZNK13QSSGRhiBuffer11indexFormatEv": ["int", "address"]
+    "ritual_ZNK13QSSGRhiBuffer11indexFormatEv": ["int", "address"],
+    "ritual_get_13QSSGRhiBuffer9m_context": ["address", "address"],
+    "ritual_get_13QSSGRhiBuffer8m_buffer": ["address", "address"],
+    "ritual_set_13QSSGRhiBuffer8m_buffer": ["nothing", "address", "address"],
+    "ritual_get_13QSSGRhiBuffer8m_stride": ["unsigned int", "address"],
+    "ritual_set_13QSSGRhiBuffer8m_stride": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QSSGRhiBuffer13m_indexFormat": ["int", "address"],
+    "ritual_set_13QSSGRhiBuffer13m_indexFormat": [
+      "nothing", "address", "int"
+    ]
   }
 }

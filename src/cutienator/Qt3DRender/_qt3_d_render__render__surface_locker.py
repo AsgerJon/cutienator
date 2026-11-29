@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -50,7 +53,9 @@ class SurfaceLocker(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's Qt3DRender::Render::SurfaceLocker that has a ritual
   and that Python can call so far, 1 name in all: 'isSurfaceValid'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::SurfaceLocker that Python can read are attributes, 1 in
+  all: 'm_surface'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,12 +101,32 @@ class SurfaceLocker(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::SurfaceLocker, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_surface = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_surface.GET
+  def _getM_surface(self) -> Optional[QSurface]:
+    """
+    Reads Qt's data member 'QSurface *
+    Qt3DRender::Render::SurfaceLocker::m_surface'.
+    """
+    #  reads the data member QSurface *
+    #      Qt3DRender::Render::SurfaceLocker::m_surface
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render13SurfaceLocker9m_surface',
+    )
+    from ..QtGui import QSurface
+    return QSurface._cuteAt(address)
 
   def isSurfaceValid(self) -> bool:
     """
@@ -120,6 +145,23 @@ class SurfaceLocker(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_surface.SET
+  def _setM_surface(self, value: QSurface) -> None:
+    """
+    Writes Qt's data member 'QSurface *
+    Qt3DRender::Render::SurfaceLocker::m_surface'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QSurface
+    if not isinstance(value, (QSurface, NoneType)):
+      raise TypeException('m_surface', value, QSurface, NoneType)
+    #  writes the data member QSurface *
+    #      Qt3DRender::Render::SurfaceLocker::m_surface
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render13SurfaceLocker9m_surface',
+        self._addressOf(value, 'QSurface'),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -127,6 +169,18 @@ class SurfaceLocker(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> SurfaceLocker:
+    """
+    Gives a new Qt3DRender::Render::SurfaceLocker made by Qt's copy
+    constructor: a C++ Qt3DRender::Render::SurfaceLocker of its own, which
+    Python owns, holding what this one holds.
+    """
+    return SurfaceLocker(self)
+
+  def __deepcopy__(self, memo: dict) -> SurfaceLocker:
+    """As '__copy__': C++ copies a Qt3DRender::Render::SurfaceLocker whole."""
+    return SurfaceLocker(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -154,6 +208,31 @@ class SurfaceLocker(CuteMixin, metaclass=MetaCute):
     self._noteCreation(SurfaceLocker, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender6Render13SurfaceLockerC1EP8QSurface',
         self._addressOf(surface, 'QSurface'),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: SurfaceLocker) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::SurfaceLocker::SurfaceLocker(const
+    Qt3DRender::Render::SurfaceLocker &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-surfacelocker.html#SurfaceLocker
+
+    Parameters
+    ----------
+
+    other : SurfaceLocker
+      Passed on as a value: Qt reads the C++
+      Qt3DRender::Render::SurfaceLocker, which stays Python's own.
+    """
+    #  Qt3DRender::Render::SurfaceLocker::SurfaceLocker(const
+    #      Qt3DRender::Render::SurfaceLocker &other)
+    self._noteCreation(SurfaceLocker, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render13SurfaceLockerC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

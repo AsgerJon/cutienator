@@ -124,3 +124,49 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QHashedCStringRefD1Ev(QHashedCStringRef *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const char * QHashedCStringRef::m_data
+extern "C" Q_DECL_EXPORT
+const char *ritual_get_17QHashedCStringRef6m_data(QHashedCStringRef *self) {
+  return self->m_data;
+}
+
+//  writes the data member const char * QHashedCStringRef::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHashedCStringRef6m_data(
+    QHashedCStringRef *self,
+    const char *value) {
+  self->m_data = value;
+}
+
+//  reads the data member int QHashedCStringRef::m_length
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QHashedCStringRef8m_length(QHashedCStringRef *self) {
+  return self->m_length;
+}
+
+//  writes the data member int QHashedCStringRef::m_length
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHashedCStringRef8m_length(
+    QHashedCStringRef *self,
+    int value) {
+  self->m_length = value;
+}
+
+//  reads the data member quint32 QHashedCStringRef::m_hash
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QHashedCStringRef6m_hash(QHashedCStringRef *self) {
+  return self->m_hash;
+}
+
+//  writes the data member quint32 QHashedCStringRef::m_hash
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHashedCStringRef6m_hash(
+    QHashedCStringRef *self,
+    quint32 value) {
+  self->m_hash = value;
+}

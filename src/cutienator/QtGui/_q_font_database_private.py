@@ -14,13 +14,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QStringList
-from . import QtFontStyle
+from ..QtCore import QList, QStringList
+from . import QFont, QtFontStyle
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -59,7 +62,9 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
   'addApplicationFallbackFontFamily', 'instance', 'parseFontName',
   'resolveFontFamilyAlias', 'findFont', 'load', 'ensureFontDatabase',
   'invalidate', 'loadSingleEngine', 'loadEngine'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QFontDatabasePrivate
+  that Python can read are attributes, 3 in all: 'count', 'populated',
+  'applicationFonts'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +80,9 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
     &foundry_name, QtFontStyle::Key styleKey, int pixelSize, char pitch,
     QtFontDesc *desc, const QString &styleName)': takes a single letter as C
     has it.
+  - Qt's 'reads the data member QtFontFamily **
+    QFontDatabasePrivate::families': gives a type Python has no way to take
+    yet.
 
   What to expect
   --------------
@@ -135,8 +143,10 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QFontDatabasePrivate::ApplicationFont that has a
     ritual and that Python can call so far, 2 names in all: 'isNull',
-    'isPopulated'. None can be made from Python: one comes out of a function
-    of another class that gives one back.
+    'isPopulated'. It can be made from Python, in 2 ways; see '__init__'. The
+    data members of Qt's QFontDatabasePrivate::ApplicationFont that Python
+    can read are attributes, 3 in all: 'fileName', 'data', 'properties'; see
+    the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -180,8 +190,10 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
       -----------
 
       No function of Qt's QFontDatabasePrivate::ApplicationFont::Properties
-      yet. None can be made from Python: one comes out of a function of
-      another class that gives one back.
+      yet. It can be made from Python, in 2 ways; see '__init__'. The data
+      members of Qt's QFontDatabasePrivate::ApplicationFont::Properties that
+      Python can read are attributes, 5 in all: 'familyName', 'styleName',
+      'weight', 'style', 'stretch'; see the section 'NAMESPACE'.
 
       What has a ritual and is left out, and why
       ------------------------------------------
@@ -232,6 +244,18 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
       #  Private Variables
 
       #  Public Variables
+      #  The data members of Qt's
+      #  QFontDatabasePrivate::ApplicationFont::Properties, each read and
+      #  written by rituals of its own. A member that is a value of a class
+      #  is read in place: what reading it gives stands for the member
+      #  itself, so a change made through it changes this object, as in C++.
+      #  One that cannot be changed has no function writing it, and writing
+      #  it is refused.
+      familyName = Field()
+      styleName = Field()
+      weight = Field()
+      style = Field()
+      stretch = Field()
 
       #  Virtual Variables
 
@@ -239,9 +263,159 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
       #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+      @familyName.GET
+      def _getFamilyName(self) -> str:
+        """
+        Reads Qt's data member 'QString
+        QFontDatabasePrivate::ApplicationFont::Properties::familyName'.
+        """
+        #  reads the data member QString
+        #      QFontDatabasePrivate::ApplicationFont::Properties::familyName
+        return self.uglySide.call(
+            'ritual_get_20QFontDatabasePrivate15ApplicationFont10Properties'
+            '10familyName',
+        )
+
+      @styleName.GET
+      def _getStyleName(self) -> str:
+        """
+        Reads Qt's data member 'QString
+        QFontDatabasePrivate::ApplicationFont::Properties::styleName'.
+        """
+        #  reads the data member QString
+        #      QFontDatabasePrivate::ApplicationFont::Properties::styleName
+        return self.uglySide.call(
+            'ritual_get_20QFontDatabasePrivate15ApplicationFont10Properties'
+            '9styleName',
+        )
+
+      @weight.GET
+      def _getWeight(self) -> int:
+        """
+        Reads Qt's data member 'int
+        QFontDatabasePrivate::ApplicationFont::Properties::weight'.
+        """
+        #  reads the data member int
+        #      QFontDatabasePrivate::ApplicationFont::Properties::weight
+        return self.uglySide.call(
+            'ritual_get_20QFontDatabasePrivate15ApplicationFont10Properties'
+            '6weight',
+        )
+
+      @style.GET
+      def _getStyle(self) -> QFont.Style:
+        """
+        Reads Qt's data member 'QFont::Style
+        QFontDatabasePrivate::ApplicationFont::Properties::style'.
+        """
+        #  reads the data member QFont::Style
+        #      QFontDatabasePrivate::ApplicationFont::Properties::style
+        return QFont.Style(self.uglySide.call(
+            'ritual_get_20QFontDatabasePrivate15ApplicationFont10Properties'
+            '5style',
+        ))
+
+      @stretch.GET
+      def _getStretch(self) -> int:
+        """
+        Reads Qt's data member 'int
+        QFontDatabasePrivate::ApplicationFont::Properties::stretch'.
+        """
+        #  reads the data member int
+        #      QFontDatabasePrivate::ApplicationFont::Properties::stretch
+        return self.uglySide.call(
+            'ritual_get_20QFontDatabasePrivate15ApplicationFont10Properties'
+            '7stretch',
+        )
+
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+      @familyName.SET
+      def _setFamilyName(self, value: str) -> None:
+        """
+        Writes Qt's data member 'QString
+        QFontDatabasePrivate::ApplicationFont::Properties::familyName'.
+        Anything but what the member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, str):
+          raise TypeException('familyName', value, str)
+        #  writes the data member QString
+        #      QFontDatabasePrivate::ApplicationFont::Properties::familyName
+        self.uglySide.call(
+            'ritual_set_20QFontDatabasePrivate15ApplicationFont10Properties'
+            '10familyName',
+            value,
+        )
+
+      @styleName.SET
+      def _setStyleName(self, value: str) -> None:
+        """
+        Writes Qt's data member 'QString
+        QFontDatabasePrivate::ApplicationFont::Properties::styleName'.
+        Anything but what the member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, str):
+          raise TypeException('styleName', value, str)
+        #  writes the data member QString
+        #      QFontDatabasePrivate::ApplicationFont::Properties::styleName
+        self.uglySide.call(
+            'ritual_set_20QFontDatabasePrivate15ApplicationFont10Properties'
+            '9styleName',
+            value,
+        )
+
+      @weight.SET
+      def _setWeight(self, value: int) -> None:
+        """
+        Writes Qt's data member 'int
+        QFontDatabasePrivate::ApplicationFont::Properties::weight'. Anything
+        but what the member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, int):
+          raise TypeException('weight', value, int)
+        #  writes the data member int
+        #      QFontDatabasePrivate::ApplicationFont::Properties::weight
+        self.uglySide.call(
+            'ritual_set_20QFontDatabasePrivate15ApplicationFont10Properties'
+            '6weight',
+            value,
+        )
+
+      @style.SET
+      def _setStyle(self, value: QFont.Style) -> None:
+        """
+        Writes Qt's data member 'QFont::Style
+        QFontDatabasePrivate::ApplicationFont::Properties::style'. Anything
+        but what the member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, QFont.Style):
+          raise TypeException('style', value, QFont.Style)
+        #  writes the data member QFont::Style
+        #      QFontDatabasePrivate::ApplicationFont::Properties::style
+        self.uglySide.call(
+            'ritual_set_20QFontDatabasePrivate15ApplicationFont10Properties'
+            '5style',
+            value.value,
+        )
+
+      @stretch.SET
+      def _setStretch(self, value: int) -> None:
+        """
+        Writes Qt's data member 'int
+        QFontDatabasePrivate::ApplicationFont::Properties::stretch'. Anything
+        but what the member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, int):
+          raise TypeException('stretch', value, int)
+        #  writes the data member int
+        #      QFontDatabasePrivate::ApplicationFont::Properties::stretch
+        self.uglySide.call(
+            'ritual_set_20QFontDatabasePrivate15ApplicationFont10Properties'
+            '7stretch',
+            value,
+        )
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -251,9 +425,71 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
       #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+      def __copy__(self) -> Properties:
+        """
+        Gives a new QFontDatabasePrivate::ApplicationFont::Properties made by
+        Qt's copy constructor: a C++
+        QFontDatabasePrivate::ApplicationFont::Properties of its own, which
+        Python owns, holding what this one holds.
+        """
+        return QFontDatabasePrivate.ApplicationFont.Properties(self)
+
+      def __deepcopy__(self, memo: dict) -> Properties:
+        """As '__copy__': C++ copies a QFontDatabasePrivate::ApplicationFont::Properties whole."""
+        return QFontDatabasePrivate.ApplicationFont.Properties(self)
+
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+      @overload()
+      def __init__(self) -> None:
+        """
+        Notes what was given, for Qt's
+        'QFontDatabasePrivate::ApplicationFont::Properties::Properties()',
+        which is called at the first use.
+
+        Qt's own words:
+        https://doc.qt.io/qt-6/qfontdatabaseprivate-applicationfont-properties.html
+        """
+        #  QFontDatabasePrivate::ApplicationFont::Properties::Properties()
+        self._noteCreation(
+            QFontDatabasePrivate.ApplicationFont.Properties, lambda: Rituals.call(
+                'ritual_ZN20QFontDatabasePrivate15ApplicationFont10Properti'
+                'esC1Ev',
+            ))
+
+      @overload(THIS)
+      def __init__(
+          self,
+          other: QFontDatabasePrivate.ApplicationFont.Properties,
+      ) -> None:
+        """
+        Notes what was given, for Qt's
+        'QFontDatabasePrivate::ApplicationFont::Properties::Properties(const
+        QFontDatabasePrivate::ApplicationFont::Properties &other)', which is
+        called at the first use.
+
+        Qt's own words:
+        https://doc.qt.io/qt-6/qfontdatabaseprivate-applicationfont-properties.html
+
+        Parameters
+        ----------
+
+        other : QFontDatabasePrivate.ApplicationFont.Properties
+          Passed on as a value: Qt reads the C++
+          QFontDatabasePrivate::ApplicationFont::Properties, which stays
+          Python's own.
+        """
+        #  QFontDatabasePrivate::ApplicationFont::Properties::Properties(
+        #      const QFontDatabasePrivate::ApplicationFont::Properties
+        #      &other)
+        self._noteCreation(
+            QFontDatabasePrivate.ApplicationFont.Properties, lambda: Rituals.call(
+                'ritual_ZN20QFontDatabasePrivate15ApplicationFont10Properti'
+                'esC1ERKS1_',
+                self._valueOf(other),
+            ))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -274,6 +510,20 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Qt's 'QList<QFontDatabasePrivate::ApplicationFont::Properties>': the
+    #  list of QFontDatabasePrivate::ApplicationFont::Properties, which
+    #  'QList[Properties]' gives. It is made here, so that there is one as
+    #  soon as there can be a
+    #  QFontDatabasePrivate::ApplicationFont::Properties.
+    QList.createKind(
+        Properties, 'value',
+        make='ritual_list_make_QFontDatabasePrivate__ApplicationFont__Properties',
+        add='ritual_list_add_QFontDatabasePrivate__ApplicationFont__Properties',
+        size='ritual_list_size_QFontDatabasePrivate__ApplicationFont__Properties',
+        at='ritual_list_at_QFontDatabasePrivate__ApplicationFont__Properties',
+        drop='ritual_list_drop_QFontDatabasePrivate__ApplicationFont__Properties',
+    )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -299,12 +549,67 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QFontDatabasePrivate::ApplicationFont, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    fileName = Field()
+    data = Field()
+    properties = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @fileName.GET
+    def _getFileName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QFontDatabasePrivate::ApplicationFont::fileName'.
+      """
+      #  reads the data member QString
+      #      QFontDatabasePrivate::ApplicationFont::fileName
+      return self.uglySide.call(
+          'ritual_get_20QFontDatabasePrivate15ApplicationFont8fileName',
+      )
+
+    @data.GET
+    def _getData(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QFontDatabasePrivate::ApplicationFont::data' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QFontDatabasePrivate::ApplicationFont. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QByteArray
+      #      QFontDatabasePrivate::ApplicationFont::data
+      address = self.uglySide.call(
+          'ritual_get_20QFontDatabasePrivate15ApplicationFont4data',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @properties.GET
+    def _getProperties(self) -> QList[Properties]:
+      """
+      Reads Qt's data member
+      'QList<QFontDatabasePrivate::ApplicationFont::Properties>
+      QFontDatabasePrivate::ApplicationFont::properties' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QFontDatabasePrivate::ApplicationFont. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QList<Properties>
+      #      QFontDatabasePrivate::ApplicationFont::properties
+      address = self.uglySide.call(
+          'ritual_get_20QFontDatabasePrivate15ApplicationFont10properties',
+      )
+      return QList[QFontDatabasePrivate.ApplicationFont.Properties]._cuteInside(address, self)
 
     def isNull(self) -> bool:
       """
@@ -336,6 +641,59 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @fileName.SET
+    def _setFileName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QFontDatabasePrivate::ApplicationFont::fileName'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('fileName', value, str)
+      #  writes the data member QString
+      #      QFontDatabasePrivate::ApplicationFont::fileName
+      self.uglySide.call(
+          'ritual_set_20QFontDatabasePrivate15ApplicationFont8fileName',
+          value,
+      )
+
+    @data.SET
+    def _setData(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QFontDatabasePrivate::ApplicationFont::data'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('data', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QFontDatabasePrivate::ApplicationFont::data
+      self.uglySide.call(
+          'ritual_set_20QFontDatabasePrivate15ApplicationFont4data',
+          self._valueOf(value),
+      )
+
+    @properties.SET
+    def _setProperties(self, value: QList[Properties]) -> None:
+      """
+      Writes Qt's data member
+      'QList<QFontDatabasePrivate::ApplicationFont::Properties>
+      QFontDatabasePrivate::ApplicationFont::properties'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList[QFontDatabasePrivate.ApplicationFont.Properties](value)
+      if not isinstance(value, QList[QFontDatabasePrivate.ApplicationFont.Properties]):
+        raise TypeException(
+            'properties', value, QList[QFontDatabasePrivate.ApplicationFont.Properties])
+      #  writes the data member QList<Properties>
+      #      QFontDatabasePrivate::ApplicationFont::properties
+      self.uglySide.call(
+          'ritual_set_20QFontDatabasePrivate15ApplicationFont10properties',
+          self._valueOf(value),
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -344,9 +702,63 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ApplicationFont:
+      """
+      Gives a new QFontDatabasePrivate::ApplicationFont made by Qt's copy
+      constructor: a C++ QFontDatabasePrivate::ApplicationFont of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QFontDatabasePrivate.ApplicationFont(self)
+
+    def __deepcopy__(self, memo: dict) -> ApplicationFont:
+      """As '__copy__': C++ copies a QFontDatabasePrivate::ApplicationFont whole."""
+      return QFontDatabasePrivate.ApplicationFont(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QFontDatabasePrivate::ApplicationFont::ApplicationFont()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qfontdatabaseprivate-applicationfont.html
+      """
+      #  QFontDatabasePrivate::ApplicationFont::ApplicationFont()
+      self._noteCreation(
+          QFontDatabasePrivate.ApplicationFont, lambda: Rituals.call(
+              'ritual_ZN20QFontDatabasePrivate15ApplicationFontC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QFontDatabasePrivate.ApplicationFont) -> None:
+      """
+      Notes what was given, for Qt's
+      'QFontDatabasePrivate::ApplicationFont::ApplicationFont(const
+      QFontDatabasePrivate::ApplicationFont &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qfontdatabaseprivate-applicationfont.html
+
+      Parameters
+      ----------
+
+      other : QFontDatabasePrivate.ApplicationFont
+        Passed on as a value: Qt reads the C++
+        QFontDatabasePrivate::ApplicationFont, which stays Python's own.
+      """
+      #  QFontDatabasePrivate::ApplicationFont::ApplicationFont(const
+      #      QFontDatabasePrivate::ApplicationFont &other)
+      self._noteCreation(
+          QFontDatabasePrivate.ApplicationFont, lambda: Rituals.call(
+              'ritual_ZN20QFontDatabasePrivate15ApplicationFontC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -367,6 +779,19 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QFontDatabasePrivate::ApplicationFont>': the list of
+  #  QFontDatabasePrivate::ApplicationFont, which 'QList[ApplicationFont]'
+  #  gives. It is made here, so that there is one as soon as there can be a
+  #  QFontDatabasePrivate::ApplicationFont.
+  QList.createKind(
+      ApplicationFont, 'value',
+      make='ritual_list_make_QFontDatabasePrivate__ApplicationFont',
+      add='ritual_list_add_QFontDatabasePrivate__ApplicationFont',
+      size='ritual_list_size_QFontDatabasePrivate__ApplicationFont',
+      at='ritual_list_at_QFontDatabasePrivate__ApplicationFont',
+      drop='ritual_list_drop_QFontDatabasePrivate__ApplicationFont',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -729,6 +1154,14 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFontDatabasePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  count = Field()
+  populated = Field()
+  applicationFonts = Field()
 
   #  Virtual Variables
 
@@ -736,9 +1169,81 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @count.GET
+  def _getCount(self) -> int:
+    """
+    Reads Qt's data member 'int QFontDatabasePrivate::count'.
+    """
+    #  reads the data member int QFontDatabasePrivate::count
+    return self.uglySide.call('ritual_get_20QFontDatabasePrivate5count')
+
+  @populated.GET
+  def _getPopulated(self) -> bool:
+    """
+    Reads Qt's data member 'bool QFontDatabasePrivate::populated'.
+    """
+    #  reads the data member bool QFontDatabasePrivate::populated
+    return self.uglySide.call('ritual_get_20QFontDatabasePrivate9populated')
+
+  @applicationFonts.GET
+  def _getApplicationFonts(self) -> QList[ApplicationFont]:
+    """
+    Reads Qt's data member 'QList<QFontDatabasePrivate::ApplicationFont>
+    QFontDatabasePrivate::applicationFonts' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QFontDatabasePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<ApplicationFont>
+    #      QFontDatabasePrivate::applicationFonts
+    address = self.uglySide.call(
+        'ritual_get_20QFontDatabasePrivate16applicationFonts',
+    )
+    return QList[QFontDatabasePrivate.ApplicationFont]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @count.SET
+  def _setCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QFontDatabasePrivate::count'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('count', value, int)
+    #  writes the data member int QFontDatabasePrivate::count
+    self.uglySide.call('ritual_set_20QFontDatabasePrivate5count', value)
+
+  @populated.SET
+  def _setPopulated(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QFontDatabasePrivate::populated'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('populated', value, bool)
+    #  writes the data member bool QFontDatabasePrivate::populated
+    self.uglySide.call('ritual_set_20QFontDatabasePrivate9populated', value)
+
+  @applicationFonts.SET
+  def _setApplicationFonts(self, value: QList[ApplicationFont]) -> None:
+    """
+    Writes Qt's data member 'QList<QFontDatabasePrivate::ApplicationFont>
+    QFontDatabasePrivate::applicationFonts'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QFontDatabasePrivate.ApplicationFont](value)
+    if not isinstance(value, QList[QFontDatabasePrivate.ApplicationFont]):
+      raise TypeException(
+          'applicationFonts', value, QList[QFontDatabasePrivate.ApplicationFont])
+    #  writes the data member QList<ApplicationFont>
+    #      QFontDatabasePrivate::applicationFonts
+    self.uglySide.call(
+        'ritual_set_20QFontDatabasePrivate16applicationFonts',
+        self._valueOf(value),
+    )
 
   @overload(ExtendedScript, QStringList)
   def setApplicationFallbackFontFamilies(

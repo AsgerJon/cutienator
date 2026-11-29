@@ -32,6 +32,19 @@
     "ritual_ZN20QExtendedInformationD1Ev": ["nothing", "address"],
     "ritual_drop_QExtendedInformation__QFile_Permissions": [
       "nothing", "address"
+    ],
+    "ritual_ZN20QExtendedInformationC1ERKS_": ["address", "address"],
+    "ritual_get_20QExtendedInformation11displayType": ["text", "address"],
+    "ritual_set_20QExtendedInformation11displayType": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QExtendedInformation4icon": ["address", "address"],
+    "ritual_set_20QExtendedInformation4icon": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QExtendedInformation9mFileInfo": ["address", "address"],
+    "ritual_set_20QExtendedInformation9mFileInfo": [
+      "nothing", "address", "address"
     ]
   }
 }

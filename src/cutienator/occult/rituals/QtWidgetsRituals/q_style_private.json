@@ -9,6 +9,13 @@
     "ritual_ZNK13QStylePrivate6q_funcEv": ["address", "address"],
     "ritual_ZN13QStylePrivate3getEP6QStyle": ["address", "address"],
     "ritual_ZN13QStylePrivate3getEPK6QStyle": ["address", "address"],
-    "ritual_ZN13QStylePrivate21useFullScreenForPopupEv": ["bool"]
+    "ritual_ZN13QStylePrivate21useFullScreenForPopupEv": ["bool"],
+    "ritual_ZN13QStylePrivateC1Ev": ["address"],
+    "ritual_get_13QStylePrivate10proxyStyle": ["address", "address"],
+    "ritual_set_13QStylePrivate10proxyStyle": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QStylePrivate4name": ["text", "address"],
+    "ritual_set_13QStylePrivate4name": ["nothing", "address", "text"]
   }
 }

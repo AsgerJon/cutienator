@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QSize
@@ -38,7 +41,9 @@ class LabelItem(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's LabelItem that has a ritual and that Python can call
   so far, 5 names in all: 'setSize', 'size', 'setTextureId', 'textureId',
-  'clear'. It can be made from Python, in 1 way; see '__init__'.
+  'clear'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's LabelItem that Python can read are attributes, 2 in all:
+  'm_size', 'm_textureId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,12 +85,39 @@ class LabelItem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's LabelItem, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_size = Field()
+  m_textureId = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_size.GET
+  def _getM_size(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize LabelItem::m_size' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    LabelItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize LabelItem::m_size
+    address = self.uglySide.call('ritual_get_9LabelItem6m_size')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_textureId.GET
+  def _getM_textureId(self) -> int:
+    """
+    Reads Qt's data member 'GLuint LabelItem::m_textureId'.
+    """
+    #  reads the data member GLuint LabelItem::m_textureId
+    return self.uglySide.call('ritual_get_9LabelItem11m_textureId')
 
   def size(self) -> QSize:
     """
@@ -116,6 +148,29 @@ class LabelItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_size.SET
+  def _setM_size(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize LabelItem::m_size'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_size', value, QSize)
+    #  writes the data member QSize LabelItem::m_size
+    self.uglySide.call('ritual_set_9LabelItem6m_size', self._valueOf(value))
+
+  @m_textureId.SET
+  def _setM_textureId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint LabelItem::m_textureId'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_textureId', value, int)
+    #  writes the data member GLuint LabelItem::m_textureId
+    self.uglySide.call('ritual_set_9LabelItem11m_textureId', value)
 
   @overload(QSize)
   def setSize(self, size: QSize) -> None:
@@ -204,3 +259,16 @@ class LabelItem(CuteMixin, metaclass=MetaCute):
     """
     #  void LabelItem::clear()
     self.uglySide.call('ritual_ZN9LabelItem5clearEv')
+
+
+#  Qt's 'QList<LabelItem *>': the list of LabelItem, which 'QList[LabelItem]'
+#  gives. It is made here, so that there is one as soon as there can be a
+#  LabelItem.
+QList.createKind(
+    LabelItem, 'address',
+    make='ritual_list_make_LabelItem_ptr',
+    add='ritual_list_add_LabelItem_ptr',
+    size='ritual_list_size_LabelItem_ptr',
+    at='ritual_list_at_LabelItem_ptr',
+    drop='ritual_list_drop_LabelItem_ptr',
+)

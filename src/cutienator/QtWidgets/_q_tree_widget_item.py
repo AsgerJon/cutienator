@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -67,7 +69,9 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
   'addChildren', 'insertChildren', 'takeChildren', 'type', 'sortChildren',
   'emitDataChanged', 'childrenCheckState', 'itemChanged',
   'executePendingSort', 'treeModel'. It can be made from Python, in 8 ways;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QTreeWidgetItem that Python can
+  read are attributes, 6 in all: 'rtti', 'view', 'd', 'par', 'children',
+  'itemFlags'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -189,12 +193,83 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTreeWidgetItem, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  rtti = Field()
+  view = Field()
+  d = Field()
+  par = Field()
+  children = Field()
+  itemFlags = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @rtti.GET
+  def _getRtti(self) -> int:
+    """
+    Reads Qt's data member 'int QTreeWidgetItem::rtti'.
+    """
+    #  reads the data member int QTreeWidgetItem::rtti
+    return self.uglySide.call('ritual_get_15QTreeWidgetItem4rtti')
+
+  @view.GET
+  def _getView(self) -> Optional[QTreeWidget]:
+    """
+    Reads Qt's data member 'QTreeWidget * QTreeWidgetItem::view'.
+    """
+    #  reads the data member QTreeWidget * QTreeWidgetItem::view
+    address = self.uglySide.call('ritual_get_15QTreeWidgetItem4view')
+    from . import QTreeWidget
+    return QTreeWidget._cuteAt(address)
+
+  @d.GET
+  def _getD(self) -> Optional[QTreeWidgetItemPrivate]:
+    """
+    Reads Qt's data member 'QTreeWidgetItemPrivate * QTreeWidgetItem::d'.
+    """
+    #  reads the data member QTreeWidgetItemPrivate * QTreeWidgetItem::d
+    address = self.uglySide.call('ritual_get_15QTreeWidgetItem1d')
+    from . import QTreeWidgetItemPrivate
+    return QTreeWidgetItemPrivate._cuteAt(address)
+
+  @par.GET
+  def _getPar(self) -> Optional[QTreeWidgetItem]:
+    """
+    Reads Qt's data member 'QTreeWidgetItem * QTreeWidgetItem::par'.
+    """
+    #  reads the data member QTreeWidgetItem * QTreeWidgetItem::par
+    address = self.uglySide.call('ritual_get_15QTreeWidgetItem3par')
+    return QTreeWidgetItem._cuteAt(address)
+
+  @children.GET
+  def _getChildren(self) -> QList[QTreeWidgetItem]:
+    """
+    Reads Qt's data member 'QList<QTreeWidgetItem *>
+    QTreeWidgetItem::children' in place: what it gives stands for the member
+    itself, and a change made through it changes this QTreeWidgetItem. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QTreeWidgetItem *>
+    #      QTreeWidgetItem::children
+    address = self.uglySide.call('ritual_get_15QTreeWidgetItem8children')
+    return QList[QTreeWidgetItem]._cuteInside(address, self)
+
+  @itemFlags.GET
+  def _getItemFlags(self) -> Qt.ItemFlags:
+    """
+    Reads Qt's data member 'Qt::ItemFlags QTreeWidgetItem::itemFlags'.
+    """
+    #  reads the data member Qt::ItemFlags QTreeWidgetItem::itemFlags
+    return Qt.ItemFlags(self.uglySide.call(
+        'ritual_get_15QTreeWidgetItem9itemFlags',
+    ))
 
   def clone(self) -> Optional[QTreeWidgetItem]:
     """
@@ -778,6 +853,86 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @rtti.SET
+  def _setRtti(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTreeWidgetItem::rtti'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('rtti', value, int)
+    #  writes the data member int QTreeWidgetItem::rtti
+    self.uglySide.call('ritual_set_15QTreeWidgetItem4rtti', value)
+
+  @view.SET
+  def _setView(self, value: QTreeWidget) -> None:
+    """
+    Writes Qt's data member 'QTreeWidget * QTreeWidgetItem::view'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QTreeWidget
+    if not isinstance(value, (QTreeWidget, NoneType)):
+      raise TypeException('view', value, QTreeWidget, NoneType)
+    #  writes the data member QTreeWidget * QTreeWidgetItem::view
+    self.uglySide.call(
+        'ritual_set_15QTreeWidgetItem4view', self._addressOf(value),
+    )
+
+  @d.SET
+  def _setD(self, value: QTreeWidgetItemPrivate) -> None:
+    """
+    Writes Qt's data member 'QTreeWidgetItemPrivate * QTreeWidgetItem::d'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QTreeWidgetItemPrivate
+    if not isinstance(value, (QTreeWidgetItemPrivate, NoneType)):
+      raise TypeException('d', value, QTreeWidgetItemPrivate, NoneType)
+    #  writes the data member QTreeWidgetItemPrivate * QTreeWidgetItem::d
+    self.uglySide.call(
+        'ritual_set_15QTreeWidgetItem1d', self._addressOf(value),
+    )
+
+  @par.SET
+  def _setPar(self, value: QTreeWidgetItem) -> None:
+    """
+    Writes Qt's data member 'QTreeWidgetItem * QTreeWidgetItem::par'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QTreeWidgetItem, NoneType)):
+      raise TypeException('par', value, QTreeWidgetItem, NoneType)
+    #  writes the data member QTreeWidgetItem * QTreeWidgetItem::par
+    self.uglySide.call(
+        'ritual_set_15QTreeWidgetItem3par', self._addressOf(value),
+    )
+
+  @children.SET
+  def _setChildren(self, value: QList[QTreeWidgetItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QTreeWidgetItem *>
+    QTreeWidgetItem::children'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QTreeWidgetItem](value)
+    if not isinstance(value, QList[QTreeWidgetItem]):
+      raise TypeException('children', value, QList[QTreeWidgetItem])
+    #  writes the data member QList<QTreeWidgetItem *>
+    #      QTreeWidgetItem::children
+    self.uglySide.call(
+        'ritual_set_15QTreeWidgetItem8children', self._valueOf(value),
+    )
+
+  @itemFlags.SET
+  def _setItemFlags(self, value: Qt.ItemFlags) -> None:
+    """
+    Writes Qt's data member 'Qt::ItemFlags QTreeWidgetItem::itemFlags'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.ItemFlags):
+      raise TypeException('itemFlags', value, Qt.ItemFlags)
+    #  writes the data member Qt::ItemFlags QTreeWidgetItem::itemFlags
+    self.uglySide.call('ritual_set_15QTreeWidgetItem9itemFlags', value.value)
 
   @overload(bool)
   def setSelected(self, select: bool) -> None:

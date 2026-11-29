@@ -15,6 +15,7 @@
     "ritual_ZNK19QSSGClippingFrustum14intersectsWithERK9QVector3Df": [
       "bool", "address", "address", "float"
     ],
-    "ritual_ZN19QSSGClippingFrustumD1Ev": ["nothing", "address"]
+    "ritual_ZN19QSSGClippingFrustumD1Ev": ["nothing", "address"],
+    "ritual_ZN19QSSGClippingFrustumC1ERKS_": ["address", "address"]
   }
 }

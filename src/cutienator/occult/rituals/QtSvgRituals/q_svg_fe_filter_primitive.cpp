@@ -267,3 +267,52 @@ bool ritual_own_ZNK21QSvgFeFilterPrimitive19requiresSourceAlphaEv(
     const QSvgFeFilterPrimitive *self) {
   return self->QSvgFeFilterPrimitive::requiresSourceAlpha();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString QSvgFeFilterPrimitive::m_input
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QSvgFeFilterPrimitive7m_input(
+    QSvgFeFilterPrimitive *self) {
+  return new QString(self->m_input);
+}
+
+//  writes the data member QString QSvgFeFilterPrimitive::m_input
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSvgFeFilterPrimitive7m_input(
+    QSvgFeFilterPrimitive *self,
+    const QString *value) {
+  self->m_input = *value;
+}
+
+//  reads the data member QString QSvgFeFilterPrimitive::m_result
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QSvgFeFilterPrimitive8m_result(
+    QSvgFeFilterPrimitive *self) {
+  return new QString(self->m_result);
+}
+
+//  writes the data member QString QSvgFeFilterPrimitive::m_result
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSvgFeFilterPrimitive8m_result(
+    QSvgFeFilterPrimitive *self,
+    const QString *value) {
+  self->m_result = *value;
+}
+
+//  reads the data member QSvgRectF QSvgFeFilterPrimitive::m_rect
+extern "C" Q_DECL_EXPORT
+QSvgRectF *ritual_get_21QSvgFeFilterPrimitive6m_rect(
+    QSvgFeFilterPrimitive *self) {
+  return &self->m_rect;
+}
+
+//  writes the data member QSvgRectF QSvgFeFilterPrimitive::m_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSvgFeFilterPrimitive6m_rect(
+    QSvgFeFilterPrimitive *self,
+    const QSvgRectF *value) {
+  self->m_rect = *value;
+}

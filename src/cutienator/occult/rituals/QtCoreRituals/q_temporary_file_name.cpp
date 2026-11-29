@@ -12,3 +12,60 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QTemporaryFileNameD1Ev(QTemporaryFileName *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+
+//  QTemporaryFileName::QTemporaryFileName(const QTemporaryFileName &other)
+extern "C" Q_DECL_EXPORT
+QTemporaryFileName *ritual_ZN18QTemporaryFileNameC1ERKS_(
+    const QTemporaryFileName *other) {
+  return new QTemporaryFileName(*other);
+}
+
+//  reads the data member QFileSystemEntry::NativePath
+//      QTemporaryFileName::path
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_18QTemporaryFileName4path(QTemporaryFileName *self) {
+  return &self->path;
+}
+
+//  writes the data member QFileSystemEntry::NativePath
+//      QTemporaryFileName::path
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTemporaryFileName4path(
+    QTemporaryFileName *self,
+    const QByteArray *value) {
+  self->path = *value;
+}
+
+//  reads the data member qsizetype QTemporaryFileName::pos
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_18QTemporaryFileName3pos(QTemporaryFileName *self) {
+  return self->pos;
+}
+
+//  writes the data member qsizetype QTemporaryFileName::pos
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTemporaryFileName3pos(
+    QTemporaryFileName *self,
+    qsizetype value) {
+  self->pos = value;
+}
+
+//  reads the data member qsizetype QTemporaryFileName::length
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_18QTemporaryFileName6length(QTemporaryFileName *self) {
+  return self->length;
+}
+
+//  writes the data member qsizetype QTemporaryFileName::length
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTemporaryFileName6length(
+    QTemporaryFileName *self,
+    qsizetype value) {
+  self->length = value;
+}

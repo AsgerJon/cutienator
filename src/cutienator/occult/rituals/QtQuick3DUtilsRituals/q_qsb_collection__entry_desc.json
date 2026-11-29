@@ -11,6 +11,26 @@
     "ritual_ZN14QQsbCollection9EntryDesc11generateShaERK10QByteArrayRK4QMapIS1_bE": [
       "address", "address", "address"
     ],
-    "ritual_ZN14QQsbCollection9EntryDescD1Ev": ["nothing", "address"]
+    "ritual_ZN14QQsbCollection9EntryDescD1Ev": ["nothing", "address"],
+    "ritual_ZN14QQsbCollection9EntryDescC1Ev": ["address"],
+    "ritual_ZN14QQsbCollection9EntryDescC1ERKS0_": ["address", "address"],
+    "ritual_get_14QQsbCollection9EntryDesc11materialKey": [
+      "address", "address"
+    ],
+    "ritual_set_14QQsbCollection9EntryDesc11materialKey": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQsbCollection9EntryDesc10vertShader": [
+      "address", "address"
+    ],
+    "ritual_set_14QQsbCollection9EntryDesc10vertShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQsbCollection9EntryDesc10fragShader": [
+      "address", "address"
+    ],
+    "ritual_set_14QQsbCollection9EntryDesc10fragShader": [
+      "nothing", "address", "address"
+    ]
   }
 }

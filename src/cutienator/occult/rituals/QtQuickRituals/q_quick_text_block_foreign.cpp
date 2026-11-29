@@ -33,3 +33,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN22QQuickTextBlockForeignD1Ev(QQuickTextBlockForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickTextBlockForeign::QQuickTextBlockForeign()
+extern "C" Q_DECL_EXPORT
+QQuickTextBlockForeign *ritual_ZN22QQuickTextBlockForeignC1Ev() {
+  return new QQuickTextBlockForeign();
+}
+
+//  QQuickTextBlockForeign::QQuickTextBlockForeign(const
+//      QQuickTextBlockForeign &other)
+extern "C" Q_DECL_EXPORT
+QQuickTextBlockForeign *ritual_ZN22QQuickTextBlockForeignC1ERKS_(
+    const QQuickTextBlockForeign *other) {
+  return new QQuickTextBlockForeign(*other);
+}

@@ -95,3 +95,32 @@ QUrl *ritual_own_ZN27QQmlFileSelectorInterceptor9interceptERK4QUrlN26QQmlAbstrac
           *path,
           type));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlFileSelectorInterceptor::QQmlFileSelectorInterceptor(const
+//      QQmlFileSelectorInterceptor &other)
+extern "C" Q_DECL_EXPORT
+QQmlFileSelectorInterceptor *ritual_ZN27QQmlFileSelectorInterceptorC1ERKS_(
+    const QQmlFileSelectorInterceptor *other) {
+  return new CuteQQmlFileSelectorInterceptor(*other);
+}
+
+//  reads the data member QQmlFileSelectorPrivate *
+//      QQmlFileSelectorInterceptor::d
+extern "C" Q_DECL_EXPORT
+QQmlFileSelectorPrivate *ritual_get_27QQmlFileSelectorInterceptor1d(
+    QQmlFileSelectorInterceptor *self) {
+  return self->d;
+}
+
+//  writes the data member QQmlFileSelectorPrivate *
+//      QQmlFileSelectorInterceptor::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQmlFileSelectorInterceptor1d(
+    QQmlFileSelectorInterceptor *self,
+    QQmlFileSelectorPrivate *value) {
+  self->d = value;
+}

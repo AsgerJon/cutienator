@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtGui import QSurface
@@ -61,7 +63,9 @@ class QSGSoftwareThreadedRenderLoop(QSGRenderLoop):
   'windowSurfaceType', 'interleaveIncubation', 'flags', 'event',
   'onAnimationStarted', 'onAnimationStopped', 'startOrStopAnimationTimer'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's QSGSoftwareThreadedRenderLoop
+  that Python can read are attributes, 4 in all: 'm_sg', 'm_anim',
+  'animationTimer', 'lockedForSync'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -124,12 +128,73 @@ class QSGSoftwareThreadedRenderLoop(QSGRenderLoop):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGSoftwareThreadedRenderLoop, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_sg = Field()
+  m_anim = Field()
+  animationTimer = Field()
+  lockedForSync = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sg.GET
+  def _getM_sg(self) -> Optional[QSGSoftwareContext]:
+    """
+    Reads Qt's data member 'QSGSoftwareContext *
+    QSGSoftwareThreadedRenderLoop::m_sg'.
+    """
+    #  reads the data member QSGSoftwareContext *
+    #      QSGSoftwareThreadedRenderLoop::m_sg
+    address = self.uglySide.call(
+        'ritual_get_29QSGSoftwareThreadedRenderLoop4m_sg',
+    )
+    from . import QSGSoftwareContext
+    return QSGSoftwareContext._cuteAt(address)
+
+  @m_anim.GET
+  def _getM_anim(self) -> Optional[QAnimationDriver]:
+    """
+    Reads Qt's data member 'QAnimationDriver *
+    QSGSoftwareThreadedRenderLoop::m_anim'.
+    """
+    #  reads the data member QAnimationDriver *
+    #      QSGSoftwareThreadedRenderLoop::m_anim
+    address = self.uglySide.call(
+        'ritual_get_29QSGSoftwareThreadedRenderLoop6m_anim',
+    )
+    from ..QtCore import QAnimationDriver
+    return QAnimationDriver._cuteAt(address)
+
+  @animationTimer.GET
+  def _getAnimationTimer(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QSGSoftwareThreadedRenderLoop::animationTimer'.
+    """
+    #  reads the data member int
+    #      QSGSoftwareThreadedRenderLoop::animationTimer
+    return self.uglySide.call(
+        'ritual_get_29QSGSoftwareThreadedRenderLoop14animationTimer',
+    )
+
+  @lockedForSync.GET
+  def _getLockedForSync(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSGSoftwareThreadedRenderLoop::lockedForSync'.
+    """
+    #  reads the data member bool
+    #      QSGSoftwareThreadedRenderLoop::lockedForSync
+    return self.uglySide.call(
+        'ritual_get_29QSGSoftwareThreadedRenderLoop13lockedForSync',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -303,6 +368,70 @@ class QSGSoftwareThreadedRenderLoop(QSGRenderLoop):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sg.SET
+  def _setM_sg(self, value: QSGSoftwareContext) -> None:
+    """
+    Writes Qt's data member 'QSGSoftwareContext *
+    QSGSoftwareThreadedRenderLoop::m_sg'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSGSoftwareContext
+    if not isinstance(value, (QSGSoftwareContext, NoneType)):
+      raise TypeException('m_sg', value, QSGSoftwareContext, NoneType)
+    #  writes the data member QSGSoftwareContext *
+    #      QSGSoftwareThreadedRenderLoop::m_sg
+    self.uglySide.call(
+        'ritual_set_29QSGSoftwareThreadedRenderLoop4m_sg',
+        self._addressOf(value),
+    )
+
+  @m_anim.SET
+  def _setM_anim(self, value: QAnimationDriver) -> None:
+    """
+    Writes Qt's data member 'QAnimationDriver *
+    QSGSoftwareThreadedRenderLoop::m_anim'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QAnimationDriver
+    if not isinstance(value, (QAnimationDriver, NoneType)):
+      raise TypeException('m_anim', value, QAnimationDriver, NoneType)
+    #  writes the data member QAnimationDriver *
+    #      QSGSoftwareThreadedRenderLoop::m_anim
+    self.uglySide.call(
+        'ritual_set_29QSGSoftwareThreadedRenderLoop6m_anim',
+        self._addressOf(value),
+    )
+
+  @animationTimer.SET
+  def _setAnimationTimer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QSGSoftwareThreadedRenderLoop::animationTimer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('animationTimer', value, int)
+    #  writes the data member int
+    #      QSGSoftwareThreadedRenderLoop::animationTimer
+    self.uglySide.call(
+        'ritual_set_29QSGSoftwareThreadedRenderLoop14animationTimer', value,
+    )
+
+  @lockedForSync.SET
+  def _setLockedForSync(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSGSoftwareThreadedRenderLoop::lockedForSync'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('lockedForSync', value, bool)
+    #  writes the data member bool
+    #      QSGSoftwareThreadedRenderLoop::lockedForSync
+    self.uglySide.call(
+        'ritual_set_29QSGSoftwareThreadedRenderLoop13lockedForSync', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

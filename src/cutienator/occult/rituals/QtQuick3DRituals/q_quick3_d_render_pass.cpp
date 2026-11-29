@@ -426,3 +426,181 @@ void ritual_drop_QQuick3DRenderPass__QQmlListProperty_QQuick3DShaderUtilsRenderC
     QQmlListProperty<QQuick3DShaderUtilsRenderCommand> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dshaderutils_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member quint32 QQuick3DRenderPass::m_dirtyAttributes
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_18QQuick3DRenderPass17m_dirtyAttributes(
+    QQuick3DRenderPass *self) {
+  return self->m_dirtyAttributes;
+}
+
+//  writes the data member quint32 QQuick3DRenderPass::m_dirtyAttributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuick3DRenderPass17m_dirtyAttributes(
+    QQuick3DRenderPass *self,
+    quint32 value) {
+  self->m_dirtyAttributes = value;
+}
+
+//  reads the data member QVector<QQuick3DShaderUtilsRenderCommand *>
+//      QQuick3DRenderPass::m_commands
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DShaderUtilsRenderCommand *> *ritual_get_18QQuick3DRenderPass10m_commands(
+    QQuick3DRenderPass *self) {
+  return &self->m_commands;
+}
+
+//  writes the data member QVector<QQuick3DShaderUtilsRenderCommand *>
+//      QQuick3DRenderPass::m_commands
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuick3DRenderPass10m_commands(
+    QQuick3DRenderPass *self,
+    const QList<QQuick3DShaderUtilsRenderCommand *> *value) {
+  self->m_commands = *value;
+}
+
+//  reads the data member QColor QQuick3DRenderPass::m_clearColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_18QQuick3DRenderPass12m_clearColor(
+    QQuick3DRenderPass *self) {
+  return &self->m_clearColor;
+}
+
+//  writes the data member QColor QQuick3DRenderPass::m_clearColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuick3DRenderPass12m_clearColor(
+    QQuick3DRenderPass *self,
+    const QColor *value) {
+  self->m_clearColor = *value;
+}
+
+//  reads the data member MaterialModes QQuick3DRenderPass::m_materialMode
+extern "C" Q_DECL_EXPORT
+QQuick3DRenderPass::MaterialModes ritual_get_18QQuick3DRenderPass14m_materialMode(
+    QQuick3DRenderPass *self) {
+  return self->m_materialMode;
+}
+
+//  writes the data member MaterialModes QQuick3DRenderPass::m_materialMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuick3DRenderPass14m_materialMode(
+    QQuick3DRenderPass *self,
+    QQuick3DRenderPass::MaterialModes value) {
+  self->m_materialMode = value;
+}
+
+//  reads the data member QQuick3DMaterial *
+//      QQuick3DRenderPass::m_overrideMaterial
+extern "C" Q_DECL_EXPORT
+QQuick3DMaterial *ritual_get_18QQuick3DRenderPass18m_overrideMaterial(
+    QQuick3DRenderPass *self) {
+  return self->m_overrideMaterial;
+}
+
+//  writes the data member QQuick3DMaterial *
+//      QQuick3DRenderPass::m_overrideMaterial
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuick3DRenderPass18m_overrideMaterial(
+    QQuick3DRenderPass *self,
+    QQuick3DMaterial *value) {
+  self->m_overrideMaterial = value;
+}
+
+//  reads the data member bool QQuick3DRenderPass::m_overrideMaterialRefed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuick3DRenderPass23m_overrideMaterialRefed(
+    QQuick3DRenderPass *self) {
+  return self->m_overrideMaterialRefed;
+}
+
+//  writes the data member bool QQuick3DRenderPass::m_overrideMaterialRefed
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuick3DRenderPass23m_overrideMaterialRefed(
+    QQuick3DRenderPass *self,
+    bool value) {
+  self->m_overrideMaterialRefed = value;
+}
+
+//  reads the data member QUrl QQuick3DRenderPass::m_augmentShader
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_18QQuick3DRenderPass15m_augmentShader(
+    QQuick3DRenderPass *self) {
+  return &self->m_augmentShader;
+}
+
+//  writes the data member QUrl QQuick3DRenderPass::m_augmentShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuick3DRenderPass15m_augmentShader(
+    QQuick3DRenderPass *self,
+    const QUrl *value) {
+  self->m_augmentShader = *value;
+}
+
+//  reads the data member PassMode QQuick3DRenderPass::m_passMode
+extern "C" Q_DECL_EXPORT
+QQuick3DRenderPass::PassMode ritual_get_18QQuick3DRenderPass10m_passMode(
+    QQuick3DRenderPass *self) {
+  return self->m_passMode;
+}
+
+//  writes the data member PassMode QQuick3DRenderPass::m_passMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuick3DRenderPass10m_passMode(
+    QQuick3DRenderPass *self,
+    QQuick3DRenderPass::PassMode value) {
+  self->m_passMode = value;
+}
+
+//  reads the data member float QQuick3DRenderPass::m_depthClearValue
+extern "C" Q_DECL_EXPORT
+float ritual_get_18QQuick3DRenderPass17m_depthClearValue(
+    QQuick3DRenderPass *self) {
+  return self->m_depthClearValue;
+}
+
+//  writes the data member float QQuick3DRenderPass::m_depthClearValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuick3DRenderPass17m_depthClearValue(
+    QQuick3DRenderPass *self,
+    float value) {
+  self->m_depthClearValue = value;
+}
+
+//  reads the data member quint32 QQuick3DRenderPass::m_stencilClearValue
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_18QQuick3DRenderPass19m_stencilClearValue(
+    QQuick3DRenderPass *self) {
+  return self->m_stencilClearValue;
+}
+
+//  writes the data member quint32 QQuick3DRenderPass::m_stencilClearValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuick3DRenderPass19m_stencilClearValue(
+    QQuick3DRenderPass *self,
+    quint32 value) {
+  self->m_stencilClearValue = value;
+}
+
+//  reads the data member RenderTargetFlags
+//      QQuick3DRenderPass::m_renderTargetFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQuick3DRenderPass19m_renderTargetFlags(
+    QQuick3DRenderPass *self) {
+  return static_cast<int>(self->m_renderTargetFlags.toInt());
+}
+
+//  writes the data member RenderTargetFlags
+//      QQuick3DRenderPass::m_renderTargetFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuick3DRenderPass19m_renderTargetFlags(
+    QQuick3DRenderPass *self,
+    int value) {
+  self->m_renderTargetFlags = QFlags<QQuick3DRenderPass::RenderTargetFlag>::fromInt(value);
+}

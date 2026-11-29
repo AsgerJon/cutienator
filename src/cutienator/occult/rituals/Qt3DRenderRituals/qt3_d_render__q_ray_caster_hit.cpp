@@ -146,3 +146,47 @@ void ritual_ZNK10Qt3DRender13QRayCasterHit9setEntityEPN8Qt3DCore7QEntityE(
     Qt3DCore::QEntity *entity) {
   self->setEntity(entity);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<Qt3DRender::QRayCasterHit>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QRayCasterHit> *ritual_list_make_Qt3DRender__QRayCasterHit() {
+  return new QList<Qt3DRender::QRayCasterHit>();
+}
+
+//  void QList<Qt3DRender::QRayCasterHit>::append(const
+//      Qt3DRender::QRayCasterHit &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DRender__QRayCasterHit(
+    QList<Qt3DRender::QRayCasterHit> *self,
+    const Qt3DRender::QRayCasterHit *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<Qt3DRender::QRayCasterHit>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DRender__QRayCasterHit(
+    const QList<Qt3DRender::QRayCasterHit> *self) {
+  return self->size();
+}
+
+//  const Qt3DRender::QRayCasterHit
+//      &QList<Qt3DRender::QRayCasterHit>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRayCasterHit *ritual_list_at_Qt3DRender__QRayCasterHit(
+    const QList<Qt3DRender::QRayCasterHit> *self,
+    long long index) {
+  return new Qt3DRender::QRayCasterHit(self->at(index));
+}
+
+//  QList<Qt3DRender::QRayCasterHit>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DRender__QRayCasterHit(
+    QList<Qt3DRender::QRayCasterHit> *self) {
+  delete self;
+}

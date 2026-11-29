@@ -17,13 +17,16 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQmlSA
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QQmlJSDocumentEdit
 else:
@@ -51,9 +54,12 @@ class DocumentEditPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlSA::DocumentEditPrivate that has a ritual and
-  that Python can call so far, 6 names in all: 'q_func', 'filename',
-  'location', 'replacement', 'documentEdit', 'createQQmlSADocumentEdit'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  that Python can call so far, 7 names in all: 'q_func', 'filename',
+  'location', 'replacement', 'documentEdit', 'documentEdits',
+  'createQQmlSADocumentEdit'. It can be made from Python, in 3 ways; see
+  '__init__'. The data members of Qt's QQmlSA::DocumentEditPrivate that
+  Python can read are attributes, 2 in all: 'm_documentEdit', 'q_ptr'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,10 +73,6 @@ class DocumentEditPrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlSA::DocumentEditPrivate::~DocumentEditPrivate()': the
     destructor: Python removes its C++ QQmlSA::DocumentEditPrivate by it, and
     has no other use for it.
-  - Qt's 'QList<QQmlJSDocumentEdit>
-    QQmlSA::DocumentEditPrivate::documentEdits(const QList<DocumentEdit>
-    &edits)': names 'QList<QQmlSA::DocumentEdit>', which has no cute class
-    yet.
 
   What to expect
   --------------
@@ -84,9 +86,6 @@ class DocumentEditPrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQmlSA::DocumentEditPrivate back gives a copy the
     ritual made for Python, in a new cute QQmlSA::DocumentEditPrivate.
-  - Each name of Qt's QQmlSA::DocumentEditPrivate that has no cute function
-    yet, 'documentEdits', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -126,6 +125,44 @@ class DocumentEditPrivate(CuteMixin, metaclass=MetaCute):
     )
     from . import QQmlJSDocumentEdit
     return QQmlJSDocumentEdit._cuteOwning(address)
+
+  @staticmethod
+  @overload(QList[WAIT['QQmlSA.DocumentEdit']])
+  def documentEdits(
+      edits: QList[QQmlSA.DocumentEdit],
+  ) -> QList[QQmlJSDocumentEdit]:
+    """
+    Calls Qt's 'QList<QQmlJSDocumentEdit>
+    QQmlSA::DocumentEditPrivate::documentEdits(const QList<DocumentEdit>
+    &edits)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsa-documenteditprivate.html#documentEdits
+
+    Parameters
+    ----------
+
+    edits : QList[QQmlSA.DocumentEdit]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    QList[QQmlJSDocumentEdit]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QQmlJSDocumentEdit>
+    #      QQmlSA::DocumentEditPrivate::documentEdits(const
+    #      QList<DocumentEdit> &edits)
+    address = Rituals.call(
+        'ritual_ZN6QQmlSA19DocumentEditPrivate13documentEditsERK5QListINS_1'
+        '2DocumentEditEE',
+        CuteMixin._valueOf(edits),
+    )
+    from . import QQmlJSDocumentEdit
+    return QList[QQmlJSDocumentEdit]._cuteOwning(address)
 
   @staticmethod
   @overload(QQmlJSDocumentEdit)
@@ -182,12 +219,48 @@ class DocumentEditPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlSA::DocumentEditPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_documentEdit = Field()
+  q_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_documentEdit.GET
+  def _getM_documentEdit(self) -> QQmlJSDocumentEdit:
+    """
+    Reads Qt's data member 'QQmlJSDocumentEdit
+    QQmlSA::DocumentEditPrivate::m_documentEdit' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlSA::DocumentEditPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlJSDocumentEdit
+    #      QQmlSA::DocumentEditPrivate::m_documentEdit
+    address = self.uglySide.call(
+        'ritual_get_6QQmlSA19DocumentEditPrivate14m_documentEdit',
+    )
+    from . import QQmlJSDocumentEdit
+    return QQmlJSDocumentEdit._cuteInside(address, self)
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QQmlSA.DocumentEdit]:
+    """
+    Reads Qt's data member 'QQmlSA::DocumentEdit *
+    QQmlSA::DocumentEditPrivate::q_ptr'.
+    """
+    #  reads the data member QQmlSA::DocumentEdit *
+    #      QQmlSA::DocumentEditPrivate::q_ptr
+    address = self.uglySide.call(
+        'ritual_get_6QQmlSA19DocumentEditPrivate5q_ptr',
+    )
+    return QQmlSA.DocumentEdit._cuteAt(address)
 
   def filename(self) -> str:
     """
@@ -250,6 +323,39 @@ class DocumentEditPrivate(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_documentEdit.SET
+  def _setM_documentEdit(self, value: QQmlJSDocumentEdit) -> None:
+    """
+    Writes Qt's data member 'QQmlJSDocumentEdit
+    QQmlSA::DocumentEditPrivate::m_documentEdit'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQmlJSDocumentEdit
+    if not isinstance(value, QQmlJSDocumentEdit):
+      raise TypeException('m_documentEdit', value, QQmlJSDocumentEdit)
+    #  writes the data member QQmlJSDocumentEdit
+    #      QQmlSA::DocumentEditPrivate::m_documentEdit
+    self.uglySide.call(
+        'ritual_set_6QQmlSA19DocumentEditPrivate14m_documentEdit',
+        self._valueOf(value),
+    )
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QQmlSA.DocumentEdit) -> None:
+    """
+    Writes Qt's data member 'QQmlSA::DocumentEdit *
+    QQmlSA::DocumentEditPrivate::q_ptr'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlSA.DocumentEdit, NoneType)):
+      raise TypeException('q_ptr', value, QQmlSA.DocumentEdit, NoneType)
+    #  writes the data member QQmlSA::DocumentEdit *
+    #      QQmlSA::DocumentEditPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_6QQmlSA19DocumentEditPrivate5q_ptr',
+        self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -257,6 +363,18 @@ class DocumentEditPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> DocumentEditPrivate:
+    """
+    Gives a new QQmlSA::DocumentEditPrivate made by Qt's copy constructor: a
+    C++ QQmlSA::DocumentEditPrivate of its own, which Python owns, holding
+    what this one holds.
+    """
+    return DocumentEditPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> DocumentEditPrivate:
+    """As '__copy__': C++ copies a QQmlSA::DocumentEditPrivate whole."""
+    return DocumentEditPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -342,6 +460,30 @@ class DocumentEditPrivate(CuteMixin, metaclass=MetaCute):
         self._addressOf(iface), self._valueOf(other),
     ))
 
+  @overload(THIS)
+  def __init__(self, other: DocumentEditPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlSA::DocumentEditPrivate::DocumentEditPrivate(const
+    QQmlSA::DocumentEditPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsa-documenteditprivate.html
+
+    Parameters
+    ----------
+
+    other : DocumentEditPrivate
+      Passed on as a value: Qt reads the C++ QQmlSA::DocumentEditPrivate,
+      which stays Python's own.
+    """
+    #  QQmlSA::DocumentEditPrivate::DocumentEditPrivate(const
+    #      QQmlSA::DocumentEditPrivate &other)
+    self._noteCreation(DocumentEditPrivate, lambda: Rituals.call(
+        'ritual_ZN6QQmlSA19DocumentEditPrivateC1ERKS0_',
+        self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -381,18 +523,3 @@ class DocumentEditPrivate(CuteMixin, metaclass=MetaCute):
         'ritual_ZN6QQmlSA19DocumentEditPrivate6q_funcEv',
     )
     return QQmlSA.DocumentEdit._cuteAt(address)
-
-  @staticmethod
-  def documentEdits(*__, **_) -> Never:
-    """
-    Qt's 'QList<QQmlJSDocumentEdit>
-    QQmlSA::DocumentEditPrivate::documentEdits(const QList<DocumentEdit>
-    &edits)': names 'QList<QQmlSA::DocumentEdit>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQmlSA.DocumentEditPrivate.documentEdits' has no cute function "
-        "yet. Qt's 'QList<QQmlJSDocumentEdit> "
-        "QQmlSA::DocumentEditPrivate::documentEdits(const "
-        "QList<DocumentEdit> &edits)': names 'QList<QQmlSA::DocumentEdit>', "
-        "which has no cute class yet.")

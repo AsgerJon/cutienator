@@ -199,3 +199,24 @@ QDebug *ritual_Zls6QDebugRK27QQuickGraphicsConfiguration(
   return new QDebug(operator<<(*dbg, *config));
 }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickGraphicsConfigurationPrivate *
+//      QQuickGraphicsConfiguration::d
+extern "C" Q_DECL_EXPORT
+QQuickGraphicsConfigurationPrivate *ritual_get_27QQuickGraphicsConfiguration1d(
+    QQuickGraphicsConfiguration *self) {
+  return self->d;
+}
+
+//  writes the data member QQuickGraphicsConfigurationPrivate *
+//      QQuickGraphicsConfiguration::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickGraphicsConfiguration1d(
+    QQuickGraphicsConfiguration *self,
+    QQuickGraphicsConfigurationPrivate *value) {
+  self->d = value;
+}

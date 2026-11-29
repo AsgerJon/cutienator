@@ -510,3 +510,263 @@ void ritual_ZNK17QGridLayoutEngine16ensureGeometriesERK6QSizeFPK24QAbstractLayou
     const QAbstractLayoutStyleInfo *styleInfo) {
   self->ensureGeometries(*size, styleInfo);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QGridLayoutEngine::QGridLayoutEngine(const QGridLayoutEngine &other)
+extern "C" Q_DECL_EXPORT
+QGridLayoutEngine *ritual_ZN17QGridLayoutEngineC1ERKS_(
+    const QGridLayoutEngine *other) {
+  return new QGridLayoutEngine(*other);
+}
+
+//  reads the data member QList<QGridLayoutItem *> QGridLayoutEngine::q_items
+extern "C" Q_DECL_EXPORT
+QList<QGridLayoutItem *> *ritual_get_17QGridLayoutEngine7q_items(
+    QGridLayoutEngine *self) {
+  return &self->q_items;
+}
+
+//  writes the data member QList<QGridLayoutItem *>
+//      QGridLayoutEngine::q_items
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGridLayoutEngine7q_items(
+    QGridLayoutEngine *self,
+    const QList<QGridLayoutItem *> *value) {
+  self->q_items = *value;
+}
+
+//  reads the data member QList<QGridLayoutItem *> QGridLayoutEngine::q_grid
+extern "C" Q_DECL_EXPORT
+QList<QGridLayoutItem *> *ritual_get_17QGridLayoutEngine6q_grid(
+    QGridLayoutEngine *self) {
+  return &self->q_grid;
+}
+
+//  writes the data member QList<QGridLayoutItem *> QGridLayoutEngine::q_grid
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGridLayoutEngine6q_grid(
+    QGridLayoutEngine *self,
+    const QList<QGridLayoutItem *> *value) {
+  self->q_grid = *value;
+}
+
+//  reads the data member Qt::LayoutDirection
+//      QGridLayoutEngine::m_visualDirection
+extern "C" Q_DECL_EXPORT
+Qt::LayoutDirection ritual_get_17QGridLayoutEngine17m_visualDirection(
+    QGridLayoutEngine *self) {
+  return self->m_visualDirection;
+}
+
+//  writes the data member Qt::LayoutDirection
+//      QGridLayoutEngine::m_visualDirection
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGridLayoutEngine17m_visualDirection(
+    QGridLayoutEngine *self,
+    Qt::LayoutDirection value) {
+  self->m_visualDirection = value;
+}
+
+//  reads the data member Qt::Alignment QGridLayoutEngine::m_defaultAlignment
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QGridLayoutEngine18m_defaultAlignment(
+    QGridLayoutEngine *self) {
+  return static_cast<int>(self->m_defaultAlignment.toInt());
+}
+
+//  writes the data member Qt::Alignment
+//      QGridLayoutEngine::m_defaultAlignment
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGridLayoutEngine18m_defaultAlignment(
+    QGridLayoutEngine *self,
+    int value) {
+  self->m_defaultAlignment = QFlags<Qt::AlignmentFlag>::fromInt(value);
+}
+
+//  reads the data member unsigned int QGridLayoutEngine::m_snapToPixelGrid
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_17QGridLayoutEngine17m_snapToPixelGrid(
+    QGridLayoutEngine *self) {
+  return self->m_snapToPixelGrid;
+}
+
+//  writes the data member unsigned int QGridLayoutEngine::m_snapToPixelGrid
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGridLayoutEngine17m_snapToPixelGrid(
+    QGridLayoutEngine *self,
+    unsigned int value) {
+  self->m_snapToPixelGrid = value;
+}
+
+//  reads the data member unsigned int QGridLayoutEngine::m_uniformCellWidths
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_17QGridLayoutEngine19m_uniformCellWidths(
+    QGridLayoutEngine *self) {
+  return self->m_uniformCellWidths;
+}
+
+//  writes the data member unsigned int
+//      QGridLayoutEngine::m_uniformCellWidths
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGridLayoutEngine19m_uniformCellWidths(
+    QGridLayoutEngine *self,
+    unsigned int value) {
+  self->m_uniformCellWidths = value;
+}
+
+//  reads the data member unsigned int
+//      QGridLayoutEngine::m_uniformCellHeights
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_17QGridLayoutEngine20m_uniformCellHeights(
+    QGridLayoutEngine *self) {
+  return self->m_uniformCellHeights;
+}
+
+//  writes the data member unsigned int
+//      QGridLayoutEngine::m_uniformCellHeights
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGridLayoutEngine20m_uniformCellHeights(
+    QGridLayoutEngine *self,
+    unsigned int value) {
+  self->m_uniformCellHeights = value;
+}
+
+//  reads the data member quint8
+//      QGridLayoutEngine::q_cachedConstraintOrientation
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_17QGridLayoutEngine29q_cachedConstraintOrientation(
+    QGridLayoutEngine *self) {
+  return self->q_cachedConstraintOrientation;
+}
+
+//  writes the data member quint8
+//      QGridLayoutEngine::q_cachedConstraintOrientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGridLayoutEngine29q_cachedConstraintOrientation(
+    QGridLayoutEngine *self,
+    quint8 value) {
+  self->q_cachedConstraintOrientation = value;
+}
+
+//  reads the data member QGridLayoutRowData QGridLayoutEngine::q_columnData
+extern "C" Q_DECL_EXPORT
+QGridLayoutRowData *ritual_get_17QGridLayoutEngine12q_columnData(
+    QGridLayoutEngine *self) {
+  return &self->q_columnData;
+}
+
+//  writes the data member QGridLayoutRowData QGridLayoutEngine::q_columnData
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGridLayoutEngine12q_columnData(
+    QGridLayoutEngine *self,
+    const QGridLayoutRowData *value) {
+  self->q_columnData = *value;
+}
+
+//  reads the data member QGridLayoutRowData QGridLayoutEngine::q_rowData
+extern "C" Q_DECL_EXPORT
+QGridLayoutRowData *ritual_get_17QGridLayoutEngine9q_rowData(
+    QGridLayoutEngine *self) {
+  return &self->q_rowData;
+}
+
+//  writes the data member QGridLayoutRowData QGridLayoutEngine::q_rowData
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGridLayoutEngine9q_rowData(
+    QGridLayoutEngine *self,
+    const QGridLayoutRowData *value) {
+  self->q_rowData = *value;
+}
+
+//  reads the data member QSizeF QGridLayoutEngine::q_cachedSize
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_17QGridLayoutEngine12q_cachedSize(
+    QGridLayoutEngine *self) {
+  return &self->q_cachedSize;
+}
+
+//  writes the data member QSizeF QGridLayoutEngine::q_cachedSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGridLayoutEngine12q_cachedSize(
+    QGridLayoutEngine *self,
+    const QSizeF *value) {
+  self->q_cachedSize = *value;
+}
+
+//  reads the data member QList<qreal> QGridLayoutEngine::q_xx
+extern "C" Q_DECL_EXPORT
+QList<double> *ritual_get_17QGridLayoutEngine4q_xx(QGridLayoutEngine *self) {
+  return &self->q_xx;
+}
+
+//  writes the data member QList<qreal> QGridLayoutEngine::q_xx
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGridLayoutEngine4q_xx(
+    QGridLayoutEngine *self,
+    const QList<double> *value) {
+  self->q_xx = *value;
+}
+
+//  reads the data member QList<qreal> QGridLayoutEngine::q_yy
+extern "C" Q_DECL_EXPORT
+QList<double> *ritual_get_17QGridLayoutEngine4q_yy(QGridLayoutEngine *self) {
+  return &self->q_yy;
+}
+
+//  writes the data member QList<qreal> QGridLayoutEngine::q_yy
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGridLayoutEngine4q_yy(
+    QGridLayoutEngine *self,
+    const QList<double> *value) {
+  self->q_yy = *value;
+}
+
+//  reads the data member QList<qreal> QGridLayoutEngine::q_widths
+extern "C" Q_DECL_EXPORT
+QList<double> *ritual_get_17QGridLayoutEngine8q_widths(
+    QGridLayoutEngine *self) {
+  return &self->q_widths;
+}
+
+//  writes the data member QList<qreal> QGridLayoutEngine::q_widths
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGridLayoutEngine8q_widths(
+    QGridLayoutEngine *self,
+    const QList<double> *value) {
+  self->q_widths = *value;
+}
+
+//  reads the data member QList<qreal> QGridLayoutEngine::q_heights
+extern "C" Q_DECL_EXPORT
+QList<double> *ritual_get_17QGridLayoutEngine9q_heights(
+    QGridLayoutEngine *self) {
+  return &self->q_heights;
+}
+
+//  writes the data member QList<qreal> QGridLayoutEngine::q_heights
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGridLayoutEngine9q_heights(
+    QGridLayoutEngine *self,
+    const QList<double> *value) {
+  self->q_heights = *value;
+}
+
+//  reads the data member QList<qreal> QGridLayoutEngine::q_descents
+extern "C" Q_DECL_EXPORT
+QList<double> *ritual_get_17QGridLayoutEngine10q_descents(
+    QGridLayoutEngine *self) {
+  return &self->q_descents;
+}
+
+//  writes the data member QList<qreal> QGridLayoutEngine::q_descents
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGridLayoutEngine10q_descents(
+    QGridLayoutEngine *self,
+    const QList<double> *value) {
+  self->q_descents = *value;
+}

@@ -6,6 +6,95 @@
   ],
   "sigils": {
     "ritual_ZN27QQuickShapeStrokeFillParamsC1Ev": ["address"],
-    "ritual_ZN27QQuickShapeStrokeFillParamsD1Ev": ["nothing", "address"]
+    "ritual_ZN27QQuickShapeStrokeFillParamsD1Ev": ["nothing", "address"],
+    "ritual_ZN27QQuickShapeStrokeFillParamsC1ERKS_": ["address", "address"],
+    "ritual_get_27QQuickShapeStrokeFillParams11strokeColor": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickShapeStrokeFillParams11strokeColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickShapeStrokeFillParams11strokeWidth": [
+      "double", "address"
+    ],
+    "ritual_set_27QQuickShapeStrokeFillParams11strokeWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_27QQuickShapeStrokeFillParams9fillColor": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickShapeStrokeFillParams9fillColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickShapeStrokeFillParams8fillRule": ["int", "address"],
+    "ritual_set_27QQuickShapeStrokeFillParams8fillRule": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickShapeStrokeFillParams9joinStyle": ["int", "address"],
+    "ritual_set_27QQuickShapeStrokeFillParams9joinStyle": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickShapeStrokeFillParams10miterLimit": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickShapeStrokeFillParams10miterLimit": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickShapeStrokeFillParams8capStyle": ["int", "address"],
+    "ritual_set_27QQuickShapeStrokeFillParams8capStyle": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickShapeStrokeFillParams11strokeStyle": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickShapeStrokeFillParams11strokeStyle": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickShapeStrokeFillParams14cosmeticStroke": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickShapeStrokeFillParams14cosmeticStroke": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickShapeStrokeFillParams10dashOffset": [
+      "double", "address"
+    ],
+    "ritual_set_27QQuickShapeStrokeFillParams10dashOffset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_27QQuickShapeStrokeFillParams11dashPattern": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickShapeStrokeFillParams11dashPattern": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickShapeStrokeFillParams12fillGradient": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickShapeStrokeFillParams12fillGradient": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickShapeStrokeFillParams14strokeGradient": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickShapeStrokeFillParams14strokeGradient": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickShapeStrokeFillParams13fillTransform": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickShapeStrokeFillParams13fillTransform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickShapeStrokeFillParams8fillItem": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickShapeStrokeFillParams8fillItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickShapeStrokeFillParams4trim": ["address", "address"],
+    "ritual_set_27QQuickShapeStrokeFillParams4trim": [
+      "nothing", "address", "address"
+    ]
   }
 }

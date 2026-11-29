@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -46,7 +47,7 @@ class QTextTableFormat(QTextFrameFormat):
   'clearColumnWidthConstraints', 'cellSpacing', 'setCellSpacing',
   'cellPadding', 'setCellPadding', 'setAlignment', 'alignment',
   'setHeaderRowCount', 'headerRowCount', 'setBorderCollapse',
-  'borderCollapse'. It can be made from Python, in 2 ways; see '__init__'.
+  'borderCollapse'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -349,6 +350,18 @@ class QTextTableFormat(QTextFrameFormat):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QTextTableFormat:
+    """
+    Gives a new QTextTableFormat made by Qt's copy constructor: a C++
+    QTextTableFormat of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QTextTableFormat(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextTableFormat:
+    """As '__copy__': C++ copies a QTextTableFormat whole."""
+    return QTextTableFormat(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -365,6 +378,27 @@ class QTextTableFormat(QTextFrameFormat):
     #  QTextTableFormat::QTextTableFormat()
     self._noteCreation(QTextTableFormat, lambda: Rituals.call(
         'ritual_ZN16QTextTableFormatC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTextTableFormat) -> None:
+    """
+    Notes what was given, for Qt's 'QTextTableFormat::QTextTableFormat(const
+    QTextTableFormat &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtexttableformat.html#QTextTableFormat
+
+    Parameters
+    ----------
+
+    other : QTextTableFormat
+      Passed on as a value: Qt reads the C++ QTextTableFormat, which stays
+      Python's own.
+    """
+    #  QTextTableFormat::QTextTableFormat(const QTextTableFormat &other)
+    self._noteCreation(QTextTableFormat, lambda: Rituals.call(
+        'ritual_ZN16QTextTableFormatC1ERKS_', self._valueOf(other),
     ))
 
   @overload(QTextFormat)

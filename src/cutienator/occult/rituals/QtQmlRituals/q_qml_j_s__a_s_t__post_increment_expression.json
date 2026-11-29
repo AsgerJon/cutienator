@@ -28,6 +28,18 @@
     ],
     "ritual_own_ZNK6QQmlJS3AST23PostIncrementExpression18lastSourceLocationEv": [
       "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST23PostIncrementExpression4base": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST23PostIncrementExpression4base": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST23PostIncrementExpression14incrementToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST23PostIncrementExpression14incrementToken": [
+      "nothing", "address", "address"
     ]
   }
 }

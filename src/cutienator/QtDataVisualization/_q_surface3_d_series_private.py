@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QAbstract3DSeriesPrivate, QSurface3DSeries
@@ -57,7 +59,10 @@ class QSurface3DSeriesPrivate(QAbstract3DSeriesPrivate):
   'connectControllerAndProxy', 'createItemLabel', 'setSelectedPoint',
   'setFlatShadingEnabled', 'setDrawMode', 'setTexture', 'setWireframeColor',
   'qptr'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's
+  QSurface3DSeriesPrivate that Python can read are attributes, 6 in all:
+  'm_selectedPoint', 'm_flatShadingEnabled', 'm_drawMode', 'm_texture',
+  'm_textureFile', 'm_wireframeColor'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -118,12 +123,102 @@ class QSurface3DSeriesPrivate(QAbstract3DSeriesPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSurface3DSeriesPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_selectedPoint = Field()
+  m_flatShadingEnabled = Field()
+  m_drawMode = Field()
+  m_texture = Field()
+  m_textureFile = Field()
+  m_wireframeColor = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_selectedPoint.GET
+  def _getM_selectedPoint(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QSurface3DSeriesPrivate::m_selectedPoint'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSurface3DSeriesPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPoint QSurface3DSeriesPrivate::m_selectedPoint
+    address = self.uglySide.call(
+        'ritual_get_23QSurface3DSeriesPrivate15m_selectedPoint',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_flatShadingEnabled.GET
+  def _getM_flatShadingEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSurface3DSeriesPrivate::m_flatShadingEnabled'.
+    """
+    #  reads the data member bool
+    #      QSurface3DSeriesPrivate::m_flatShadingEnabled
+    return self.uglySide.call(
+        'ritual_get_23QSurface3DSeriesPrivate20m_flatShadingEnabled',
+    )
+
+  @m_drawMode.GET
+  def _getM_drawMode(self) -> QSurface3DSeries.DrawFlags:
+    """
+    Reads Qt's data member 'QSurface3DSeries::DrawFlags
+    QSurface3DSeriesPrivate::m_drawMode'.
+    """
+    #  reads the data member QSurface3DSeries::DrawFlags
+    #      QSurface3DSeriesPrivate::m_drawMode
+    return QSurface3DSeries.DrawFlags(self.uglySide.call(
+        'ritual_get_23QSurface3DSeriesPrivate10m_drawMode',
+    ))
+
+  @m_texture.GET
+  def _getM_texture(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage QSurface3DSeriesPrivate::m_texture' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSurface3DSeriesPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QImage QSurface3DSeriesPrivate::m_texture
+    address = self.uglySide.call(
+        'ritual_get_23QSurface3DSeriesPrivate9m_texture',
+    )
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
+
+  @m_textureFile.GET
+  def _getM_textureFile(self) -> str:
+    """
+    Reads Qt's data member 'QString QSurface3DSeriesPrivate::m_textureFile'.
+    """
+    #  reads the data member QString QSurface3DSeriesPrivate::m_textureFile
+    return self.uglySide.call(
+        'ritual_get_23QSurface3DSeriesPrivate13m_textureFile',
+    )
+
+  @m_wireframeColor.GET
+  def _getM_wireframeColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QSurface3DSeriesPrivate::m_wireframeColor'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSurface3DSeriesPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QColor QSurface3DSeriesPrivate::m_wireframeColor
+    address = self.uglySide.call(
+        'ritual_get_23QSurface3DSeriesPrivate16m_wireframeColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -150,6 +245,97 @@ class QSurface3DSeriesPrivate(QAbstract3DSeriesPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_selectedPoint.SET
+  def _setM_selectedPoint(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    QSurface3DSeriesPrivate::m_selectedPoint'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_selectedPoint', value, QPoint)
+    #  writes the data member QPoint QSurface3DSeriesPrivate::m_selectedPoint
+    self.uglySide.call(
+        'ritual_set_23QSurface3DSeriesPrivate15m_selectedPoint',
+        self._valueOf(value),
+    )
+
+  @m_flatShadingEnabled.SET
+  def _setM_flatShadingEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSurface3DSeriesPrivate::m_flatShadingEnabled'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_flatShadingEnabled', value, bool)
+    #  writes the data member bool
+    #      QSurface3DSeriesPrivate::m_flatShadingEnabled
+    self.uglySide.call(
+        'ritual_set_23QSurface3DSeriesPrivate20m_flatShadingEnabled', value,
+    )
+
+  @m_drawMode.SET
+  def _setM_drawMode(self, value: QSurface3DSeries.DrawFlags) -> None:
+    """
+    Writes Qt's data member 'QSurface3DSeries::DrawFlags
+    QSurface3DSeriesPrivate::m_drawMode'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSurface3DSeries.DrawFlags):
+      raise TypeException('m_drawMode', value, QSurface3DSeries.DrawFlags)
+    #  writes the data member QSurface3DSeries::DrawFlags
+    #      QSurface3DSeriesPrivate::m_drawMode
+    self.uglySide.call(
+        'ritual_set_23QSurface3DSeriesPrivate10m_drawMode', value.value,
+    )
+
+  @m_texture.SET
+  def _setM_texture(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage QSurface3DSeriesPrivate::m_texture'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('m_texture', value, QImage)
+    #  writes the data member QImage QSurface3DSeriesPrivate::m_texture
+    self.uglySide.call(
+        'ritual_set_23QSurface3DSeriesPrivate9m_texture',
+        self._valueOf(value),
+    )
+
+  @m_textureFile.SET
+  def _setM_textureFile(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSurface3DSeriesPrivate::m_textureFile'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_textureFile', value, str)
+    #  writes the data member QString QSurface3DSeriesPrivate::m_textureFile
+    self.uglySide.call(
+        'ritual_set_23QSurface3DSeriesPrivate13m_textureFile', value,
+    )
+
+  @m_wireframeColor.SET
+  def _setM_wireframeColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QSurface3DSeriesPrivate::m_wireframeColor'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_wireframeColor', value, QColor)
+    #  writes the data member QColor
+    #      QSurface3DSeriesPrivate::m_wireframeColor
+    self.uglySide.call(
+        'ritual_set_23QSurface3DSeriesPrivate16m_wireframeColor',
+        self._valueOf(value),
+    )
 
   @overload(QAbstractDataProxy)
   @overload(NoneType)

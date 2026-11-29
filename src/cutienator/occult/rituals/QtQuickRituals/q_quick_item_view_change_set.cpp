@@ -70,3 +70,113 @@ void ritual_ZN23QQuickItemViewChangeSetD1Ev(QQuickItemViewChangeSet *self) {
 
 #endif  // QT_CONFIG(quick_itemview)
 #endif  // QT_CONFIG(quick_itemview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_itemview)
+#if QT_CONFIG(quick_itemview)
+
+//  QQuickItemViewChangeSet::QQuickItemViewChangeSet(const
+//      QQuickItemViewChangeSet &other)
+extern "C" Q_DECL_EXPORT
+QQuickItemViewChangeSet *ritual_ZN23QQuickItemViewChangeSetC1ERKS_(
+    const QQuickItemViewChangeSet *other) {
+  return new QQuickItemViewChangeSet(*other);
+}
+
+//  reads the data member int QQuickItemViewChangeSet::itemCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QQuickItemViewChangeSet9itemCount(
+    QQuickItemViewChangeSet *self) {
+  return self->itemCount;
+}
+
+//  writes the data member int QQuickItemViewChangeSet::itemCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickItemViewChangeSet9itemCount(
+    QQuickItemViewChangeSet *self,
+    int value) {
+  self->itemCount = value;
+}
+
+//  reads the data member int QQuickItemViewChangeSet::newCurrentIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QQuickItemViewChangeSet15newCurrentIndex(
+    QQuickItemViewChangeSet *self) {
+  return self->newCurrentIndex;
+}
+
+//  writes the data member int QQuickItemViewChangeSet::newCurrentIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickItemViewChangeSet15newCurrentIndex(
+    QQuickItemViewChangeSet *self,
+    int value) {
+  self->newCurrentIndex = value;
+}
+
+//  reads the data member QQmlChangeSet
+//      QQuickItemViewChangeSet::pendingChanges
+extern "C" Q_DECL_EXPORT
+QQmlChangeSet *ritual_get_23QQuickItemViewChangeSet14pendingChanges(
+    QQuickItemViewChangeSet *self) {
+  return &self->pendingChanges;
+}
+
+//  writes the data member QQmlChangeSet
+//      QQuickItemViewChangeSet::pendingChanges
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickItemViewChangeSet14pendingChanges(
+    QQuickItemViewChangeSet *self,
+    const QQmlChangeSet *value) {
+  self->pendingChanges = *value;
+}
+
+//  reads the data member bool QQuickItemViewChangeSet::active
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QQuickItemViewChangeSet6active(
+    QQuickItemViewChangeSet *self) {
+  return self->active;
+}
+
+//  writes the data member bool QQuickItemViewChangeSet::active
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickItemViewChangeSet6active(
+    QQuickItemViewChangeSet *self,
+    bool value) {
+  self->active = value;
+}
+
+//  reads the data member bool QQuickItemViewChangeSet::currentChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QQuickItemViewChangeSet14currentChanged(
+    QQuickItemViewChangeSet *self) {
+  return self->currentChanged;
+}
+
+//  writes the data member bool QQuickItemViewChangeSet::currentChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickItemViewChangeSet14currentChanged(
+    QQuickItemViewChangeSet *self,
+    bool value) {
+  self->currentChanged = value;
+}
+
+//  reads the data member bool QQuickItemViewChangeSet::currentRemoved
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QQuickItemViewChangeSet14currentRemoved(
+    QQuickItemViewChangeSet *self) {
+  return self->currentRemoved;
+}
+
+//  writes the data member bool QQuickItemViewChangeSet::currentRemoved
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickItemViewChangeSet14currentRemoved(
+    QQuickItemViewChangeSet *self,
+    bool value) {
+  self->currentRemoved = value;
+}
+
+#endif  // QT_CONFIG(quick_itemview)
+#endif  // QT_CONFIG(quick_itemview)

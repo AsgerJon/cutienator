@@ -188,3 +188,45 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QSvgTspan_ptr(QList<QSvgTspan *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString QSvgTspan::m_text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9QSvgTspan6m_text(QSvgTspan *self) {
+  return new QString(self->m_text);
+}
+
+//  writes the data member QString QSvgTspan::m_text
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QSvgTspan6m_text(QSvgTspan *self, const QString *value) {
+  self->m_text = *value;
+}
+
+//  reads the data member QSvgText::WhitespaceMode QSvgTspan::m_mode
+extern "C" Q_DECL_EXPORT
+QSvgText::WhitespaceMode ritual_get_9QSvgTspan6m_mode(QSvgTspan *self) {
+  return self->m_mode;
+}
+
+//  writes the data member QSvgText::WhitespaceMode QSvgTspan::m_mode
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QSvgTspan6m_mode(
+    QSvgTspan *self,
+    QSvgText::WhitespaceMode value) {
+  self->m_mode = value;
+}
+
+//  reads the data member bool QSvgTspan::m_isTspan
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9QSvgTspan9m_isTspan(QSvgTspan *self) {
+  return self->m_isTspan;
+}
+
+//  writes the data member bool QSvgTspan::m_isTspan
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QSvgTspan9m_isTspan(QSvgTspan *self, bool value) {
+  self->m_isTspan = value;
+}

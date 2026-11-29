@@ -11,6 +11,8 @@
     "ritual_ZN24QSignalTransitionForeign24qt_qmlMarker_uncreatableEv": [
       "nothing", "address"
     ],
-    "ritual_ZN24QSignalTransitionForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN24QSignalTransitionForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN24QSignalTransitionForeignC1Ev": ["address"],
+    "ritual_ZN24QSignalTransitionForeignC1ERKS_": ["address", "address"]
   }
 }

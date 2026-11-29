@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,7 +42,9 @@ class CaseClauses(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::CaseClauses that has a ritual and that
   Python can call so far, 3 names in all: 'firstSourceLocation',
   'lastSourceLocation', 'finish'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQmlJS::AST::CaseClauses that Python
+  can read are attributes, 2 in all: 'clause', 'next'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,12 +90,41 @@ class CaseClauses(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::CaseClauses, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  clause = Field()
+  next = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @clause.GET
+  def _getClause(self) -> Optional[QQmlJS.AST.CaseClause]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::CaseClause *
+    QQmlJS::AST::CaseClauses::clause'.
+    """
+    #  reads the data member CaseClause * QQmlJS::AST::CaseClauses::clause
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST11CaseClauses6clause',
+    )
+    return QQmlJS.AST.CaseClause._cuteAt(address)
+
+  @next.GET
+  def _getNext(self) -> Optional[CaseClauses]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::CaseClauses *
+    QQmlJS::AST::CaseClauses::next'.
+    """
+    #  reads the data member CaseClauses * QQmlJS::AST::CaseClauses::next
+    address = self.uglySide.call('ritual_get_6QQmlJS3AST11CaseClauses4next')
+    return CaseClauses._cuteAt(address)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -141,6 +174,34 @@ class CaseClauses(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @clause.SET
+  def _setClause(self, value: QQmlJS.AST.CaseClause) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::CaseClause *
+    QQmlJS::AST::CaseClauses::clause'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.CaseClause, NoneType)):
+      raise TypeException('clause', value, QQmlJS.AST.CaseClause, NoneType)
+    #  writes the data member CaseClause * QQmlJS::AST::CaseClauses::clause
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST11CaseClauses6clause', self._addressOf(value),
+    )
+
+  @next.SET
+  def _setNext(self, value: CaseClauses) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::CaseClauses *
+    QQmlJS::AST::CaseClauses::next'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (CaseClauses, NoneType)):
+      raise TypeException('next', value, CaseClauses, NoneType)
+    #  writes the data member CaseClauses * QQmlJS::AST::CaseClauses::next
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST11CaseClauses4next', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

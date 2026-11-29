@@ -10,7 +10,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QScroller(QObject):
   'pixelPerMeter', 'scrollerProperties', 'setSnapPositionsX',
   'setSnapPositionsY', 'setScrollerProperties', 'scrollTo', 'ensureVisible',
   'resendPrepareEvent', 'stateChanged', 'scrollerPropertiesChanged',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'd_func'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QScroller that Python can read are attributes, 1 in all:
+  'd_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,10 +67,6 @@ class QScroller(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'const QScroller *QScroller::scroller(const QObject *target)': takes
     in Python what 'QScroller *QScroller::scroller(QObject *target)' takes.
-  - Qt's 'void QScroller::setSnapPositionsX(const QList<qreal> &positions)':
-    names 'QList<qreal>', which has no cute class yet.
-  - Qt's 'void QScroller::setSnapPositionsY(const QList<qreal> &positions)':
-    names 'QList<qreal>', which has no cute class yet.
   - Qt's 'QScroller::~QScroller()': the destructor: Python never removes a
     C++ QScroller.
   - Qt's 'const QScrollerPrivate *QScroller::d_func() const': takes in Python
@@ -349,12 +349,28 @@ class QScroller(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QScroller, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[QScrollerPrivate]:
+    """
+    Reads Qt's data member 'QScrollerPrivate * QScroller::d_ptr'.
+    """
+    #  reads the data member QScrollerPrivate * QScroller::d_ptr
+    address = self.uglySide.call('ritual_get_9QScroller5d_ptr')
+    from . import QScrollerPrivate
+    return QScrollerPrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -484,6 +500,40 @@ class QScroller(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d_ptr.SET
+  def _setD_ptr(self, value: QScrollerPrivate) -> None:
+    """
+    Writes Qt's data member 'QScrollerPrivate * QScroller::d_ptr'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QScrollerPrivate
+    if not isinstance(value, (QScrollerPrivate, NoneType)):
+      raise TypeException('d_ptr', value, QScrollerPrivate, NoneType)
+    #  writes the data member QScrollerPrivate * QScroller::d_ptr
+    self.uglySide.call('ritual_set_9QScroller5d_ptr', self._addressOf(value))
+
+  @overload(QList[float])
+  def setSnapPositionsX(self, positions: QList[float]) -> None:
+    """
+    Calls Qt's 'void QScroller::setSnapPositionsX(const QList<qreal>
+    &positions)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qscroller.html#setSnapPositionsX
+
+    Parameters
+    ----------
+
+    positions : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QScroller::setSnapPositionsX(const QList<qreal> &positions)
+    self.uglySide.call(
+        'ritual_ZN9QScroller17setSnapPositionsXERK5QListIdE',
+        self._valueOf(positions),
+    )
+
   @overload(float, float)
   def setSnapPositionsX(self, first: float, interval: float) -> None:
     """
@@ -504,6 +554,28 @@ class QScroller(QObject):
     #  void QScroller::setSnapPositionsX(qreal first, qreal interval)
     self.uglySide.call(
         'ritual_ZN9QScroller17setSnapPositionsXEdd', first, interval,
+    )
+
+  @overload(QList[float])
+  def setSnapPositionsY(self, positions: QList[float]) -> None:
+    """
+    Calls Qt's 'void QScroller::setSnapPositionsY(const QList<qreal>
+    &positions)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qscroller.html#setSnapPositionsY
+
+    Parameters
+    ----------
+
+    positions : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QScroller::setSnapPositionsY(const QList<qreal> &positions)
+    self.uglySide.call(
+        'ritual_ZN9QScroller17setSnapPositionsYERK5QListIdE',
+        self._valueOf(positions),
     )
 
   @overload(float, float)

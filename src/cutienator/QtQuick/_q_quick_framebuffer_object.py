@@ -114,6 +114,9 @@ class QQuickFramebufferObject(QQuickItem):
 
     - Qt's 'QQuickFramebufferObject::Renderer::~Renderer()': the destructor:
       Python never removes a C++ QQuickFramebufferObject::Renderer.
+    - Qt's 'reads the data member void *
+      QQuickFramebufferObject::Renderer::data': gives 'void', which has no
+      cute class yet.
 
     What to expect
     --------------

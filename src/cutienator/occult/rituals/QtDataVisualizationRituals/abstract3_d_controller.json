@@ -592,6 +592,198 @@
     ],
     "ritual_own_ZN20Abstract3DController31startRecordingRemovesAndInsertsEv": [
       "nothing", "address"
+    ],
+    "ritual_get_20Abstract3DController15m_changeTracker": [
+      "address", "address"
+    ],
+    "ritual_set_20Abstract3DController15m_changeTracker": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20Abstract3DController14m_themeManager": [
+      "address", "address"
+    ],
+    "ritual_set_20Abstract3DController14m_themeManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20Abstract3DController15m_selectionMode": ["int", "address"],
+    "ritual_set_20Abstract3DController15m_selectionMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20Abstract3DController15m_shadowQuality": ["int", "address"],
+    "ritual_set_20Abstract3DController15m_shadowQuality": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20Abstract3DController20m_useOrthoProjection": [
+      "bool", "address"
+    ],
+    "ritual_set_20Abstract3DController20m_useOrthoProjection": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20Abstract3DController13m_aspectRatio": ["double", "address"],
+    "ritual_set_20Abstract3DController13m_aspectRatio": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20Abstract3DController23m_horizontalAspectRatio": [
+      "double", "address"
+    ],
+    "ritual_set_20Abstract3DController23m_horizontalAspectRatio": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20Abstract3DController19m_optimizationHints": [
+      "int", "address"
+    ],
+    "ritual_set_20Abstract3DController19m_optimizationHints": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20Abstract3DController19m_reflectionEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_20Abstract3DController19m_reflectionEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20Abstract3DController14m_reflectivity": [
+      "double", "address"
+    ],
+    "ritual_set_20Abstract3DController14m_reflectivity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20Abstract3DController8m_locale": ["address", "address"],
+    "ritual_set_20Abstract3DController8m_locale": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20Abstract3DController22m_queriedGraphPosition": [
+      "address", "address"
+    ],
+    "ritual_set_20Abstract3DController22m_queriedGraphPosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20Abstract3DController7m_scene": ["address", "address"],
+    "ritual_set_20Abstract3DController7m_scene": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20Abstract3DController15m_inputHandlers": [
+      "address", "address"
+    ],
+    "ritual_set_20Abstract3DController15m_inputHandlers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20Abstract3DController20m_activeInputHandler": [
+      "address", "address"
+    ],
+    "ritual_set_20Abstract3DController20m_activeInputHandler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20Abstract3DController7m_axisX": ["address", "address"],
+    "ritual_set_20Abstract3DController7m_axisX": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20Abstract3DController7m_axisY": ["address", "address"],
+    "ritual_set_20Abstract3DController7m_axisY": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20Abstract3DController7m_axisZ": ["address", "address"],
+    "ritual_set_20Abstract3DController7m_axisZ": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20Abstract3DController6m_axes": ["address", "address"],
+    "ritual_set_20Abstract3DController6m_axes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20Abstract3DController10m_renderer": ["address", "address"],
+    "ritual_set_20Abstract3DController10m_renderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20Abstract3DController13m_isDataDirty": ["bool", "address"],
+    "ritual_set_20Abstract3DController13m_isDataDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20Abstract3DController19m_isCustomDataDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_20Abstract3DController19m_isCustomDataDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20Abstract3DController19m_isCustomItemDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_20Abstract3DController19m_isCustomItemDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20Abstract3DController22m_isSeriesVisualsDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_20Abstract3DController22m_isSeriesVisualsDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20Abstract3DController15m_renderPending": ["bool", "address"],
+    "ritual_set_20Abstract3DController15m_renderPending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20Abstract3DController9m_isPolar": ["bool", "address"],
+    "ritual_set_20Abstract3DController9m_isPolar": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20Abstract3DController19m_radialLabelOffset": [
+      "float", "address"
+    ],
+    "ritual_set_20Abstract3DController19m_radialLabelOffset": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_20Abstract3DController12m_seriesList": ["address", "address"],
+    "ritual_set_20Abstract3DController12m_seriesList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20Abstract3DController12m_measureFps": ["bool", "address"],
+    "ritual_set_20Abstract3DController12m_measureFps": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20Abstract3DController12m_frameTimer": ["address", "address"],
+    "ritual_set_20Abstract3DController12m_frameTimer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20Abstract3DController11m_numFrames": ["int", "address"],
+    "ritual_set_20Abstract3DController11m_numFrames": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20Abstract3DController12m_currentFps": ["double", "address"],
+    "ritual_set_20Abstract3DController12m_currentFps": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20Abstract3DController19m_changedSeriesList": [
+      "address", "address"
+    ],
+    "ritual_set_20Abstract3DController19m_changedSeriesList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20Abstract3DController13m_customItems": [
+      "address", "address"
+    ],
+    "ritual_set_20Abstract3DController13m_customItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20Abstract3DController13m_clickedType": ["int", "address"],
+    "ritual_set_20Abstract3DController13m_clickedType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20Abstract3DController20m_selectedLabelIndex": [
+      "int", "address"
+    ],
+    "ritual_set_20Abstract3DController20m_selectedLabelIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20Abstract3DController25m_selectedCustomItemIndex": [
+      "int", "address"
+    ],
+    "ritual_set_20Abstract3DController25m_selectedCustomItemIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20Abstract3DController8m_margin": ["double", "address"],
+    "ritual_set_20Abstract3DController8m_margin": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20Abstract3DController5m_qml": ["address", "address"],
+    "ritual_set_20Abstract3DController5m_qml": [
+      "nothing", "address", "address"
     ]
   }
 }

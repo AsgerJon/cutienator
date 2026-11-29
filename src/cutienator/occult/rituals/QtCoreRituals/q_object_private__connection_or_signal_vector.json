@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN14QObjectPrivate24ConnectionOrSignalVectorD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN14QObjectPrivate24ConnectionOrSignalVectorC1Ev": ["address"],
+    "ritual_ZN14QObjectPrivate24ConnectionOrSignalVectorC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

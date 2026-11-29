@@ -73,3 +73,98 @@ void ritual_ZN26QOpenGLContextGroupPrivate22deletePendingResourcesEP14QOpenGLCon
 
 #endif  // !defined(QT_NO_OPENGL)
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+#if !defined(QT_NO_OPENGL)
+#include <QtCore/qatomic.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QOpenGLContext *
+//      QOpenGLContextGroupPrivate::m_context
+extern "C" Q_DECL_EXPORT
+QOpenGLContext *ritual_get_26QOpenGLContextGroupPrivate9m_context(
+    QOpenGLContextGroupPrivate *self) {
+  return self->m_context;
+}
+
+//  writes the data member QOpenGLContext *
+//      QOpenGLContextGroupPrivate::m_context
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QOpenGLContextGroupPrivate9m_context(
+    QOpenGLContextGroupPrivate *self,
+    QOpenGLContext *value) {
+  self->m_context = value;
+}
+
+//  reads the data member QList<QOpenGLContext *>
+//      QOpenGLContextGroupPrivate::m_shares
+extern "C" Q_DECL_EXPORT
+QList<QOpenGLContext *> *ritual_get_26QOpenGLContextGroupPrivate8m_shares(
+    QOpenGLContextGroupPrivate *self) {
+  return &self->m_shares;
+}
+
+//  writes the data member QList<QOpenGLContext *>
+//      QOpenGLContextGroupPrivate::m_shares
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QOpenGLContextGroupPrivate8m_shares(
+    QOpenGLContextGroupPrivate *self,
+    const QList<QOpenGLContext *> *value) {
+  self->m_shares = *value;
+}
+
+//  reads the data member QAtomicInt QOpenGLContextGroupPrivate::m_refs
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_26QOpenGLContextGroupPrivate6m_refs(
+    QOpenGLContextGroupPrivate *self) {
+  return &self->m_refs;
+}
+
+//  writes the data member QAtomicInt QOpenGLContextGroupPrivate::m_refs
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QOpenGLContextGroupPrivate6m_refs(
+    QOpenGLContextGroupPrivate *self,
+    const QAtomicInt *value) {
+  self->m_refs = *value;
+}
+
+//  reads the data member QList<QOpenGLSharedResource *>
+//      QOpenGLContextGroupPrivate::m_sharedResources
+extern "C" Q_DECL_EXPORT
+QList<QOpenGLSharedResource *> *ritual_get_26QOpenGLContextGroupPrivate17m_sharedResources(
+    QOpenGLContextGroupPrivate *self) {
+  return &self->m_sharedResources;
+}
+
+//  writes the data member QList<QOpenGLSharedResource *>
+//      QOpenGLContextGroupPrivate::m_sharedResources
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QOpenGLContextGroupPrivate17m_sharedResources(
+    QOpenGLContextGroupPrivate *self,
+    const QList<QOpenGLSharedResource *> *value) {
+  self->m_sharedResources = *value;
+}
+
+//  reads the data member QList<QOpenGLSharedResource *>
+//      QOpenGLContextGroupPrivate::m_pendingDeletion
+extern "C" Q_DECL_EXPORT
+QList<QOpenGLSharedResource *> *ritual_get_26QOpenGLContextGroupPrivate17m_pendingDeletion(
+    QOpenGLContextGroupPrivate *self) {
+  return &self->m_pendingDeletion;
+}
+
+//  writes the data member QList<QOpenGLSharedResource *>
+//      QOpenGLContextGroupPrivate::m_pendingDeletion
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QOpenGLContextGroupPrivate17m_pendingDeletion(
+    QOpenGLContextGroupPrivate *self,
+    const QList<QOpenGLSharedResource *> *value) {
+  self->m_pendingDeletion = *value;
+}
+
+#endif  // !defined(QT_NO_OPENGL)
+#endif  // QT_CONFIG(opengl)

@@ -8,6 +8,8 @@
     "ritual_ZN18QSpriteGridForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN18QSpriteGridForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN18QSpriteGridForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN18QSpriteGridForeignC1Ev": ["address"],
+    "ritual_ZN18QSpriteGridForeignC1ERKS_": ["address", "address"]
   }
 }

@@ -10,6 +10,27 @@
     ],
     "ritual_ZN16QLineEditPrivate15SideWidgetEntryD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN16QLineEditPrivate15SideWidgetEntryC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_16QLineEditPrivate15SideWidgetEntry6widget": [
+      "address", "address"
+    ],
+    "ritual_set_16QLineEditPrivate15SideWidgetEntry6widget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QLineEditPrivate15SideWidgetEntry6action": [
+      "address", "address"
+    ],
+    "ritual_set_16QLineEditPrivate15SideWidgetEntry6action": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QLineEditPrivate15SideWidgetEntry5flags": [
+      "int", "address"
+    ],
+    "ritual_set_16QLineEditPrivate15SideWidgetEntry5flags": [
+      "nothing", "address", "int"
     ]
   }
 }

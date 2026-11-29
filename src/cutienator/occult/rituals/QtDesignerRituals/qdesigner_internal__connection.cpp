@@ -405,3 +405,246 @@ void ritual_own_ZN18qdesigner_internal10Connection7removedEv(
     qdesigner_internal::Connection *self) {
   self->qdesigner_internal::Connection::removed();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qpolygon.h>
+#include <QtCore/qlist.h>
+
+//  qdesigner_internal::Connection::Connection(const
+//      qdesigner_internal::Connection &other)
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::Connection *ritual_ZN18qdesigner_internal10ConnectionC1ERKS0_(
+    const qdesigner_internal::Connection *other) {
+  return new Cuteqdesigner_internal_Connection(*other);
+}
+
+//  reads the data member QPoint qdesigner_internal::Connection::m_source_pos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_18qdesigner_internal10Connection12m_source_pos(
+    qdesigner_internal::Connection *self) {
+  return &self->m_source_pos;
+}
+
+//  writes the data member QPoint
+//      qdesigner_internal::Connection::m_source_pos
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal10Connection12m_source_pos(
+    qdesigner_internal::Connection *self,
+    const QPoint *value) {
+  self->m_source_pos = *value;
+}
+
+//  reads the data member QPoint qdesigner_internal::Connection::m_target_pos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_18qdesigner_internal10Connection12m_target_pos(
+    qdesigner_internal::Connection *self) {
+  return &self->m_target_pos;
+}
+
+//  writes the data member QPoint
+//      qdesigner_internal::Connection::m_target_pos
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal10Connection12m_target_pos(
+    qdesigner_internal::Connection *self,
+    const QPoint *value) {
+  self->m_target_pos = *value;
+}
+
+//  reads the data member QObject * qdesigner_internal::Connection::m_source
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_18qdesigner_internal10Connection8m_source(
+    qdesigner_internal::Connection *self) {
+  return self->m_source;
+}
+
+//  writes the data member QObject * qdesigner_internal::Connection::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal10Connection8m_source(
+    qdesigner_internal::Connection *self,
+    QObject *value) {
+  self->m_source = value;
+}
+
+//  reads the data member QObject * qdesigner_internal::Connection::m_target
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_18qdesigner_internal10Connection8m_target(
+    qdesigner_internal::Connection *self) {
+  return self->m_target;
+}
+
+//  writes the data member QObject * qdesigner_internal::Connection::m_target
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal10Connection8m_target(
+    qdesigner_internal::Connection *self,
+    QObject *value) {
+  self->m_target = value;
+}
+
+//  reads the data member QList<QPoint>
+//      qdesigner_internal::Connection::m_knee_list
+extern "C" Q_DECL_EXPORT
+QList<QPoint> *ritual_get_18qdesigner_internal10Connection11m_knee_list(
+    qdesigner_internal::Connection *self) {
+  return &self->m_knee_list;
+}
+
+//  writes the data member QList<QPoint>
+//      qdesigner_internal::Connection::m_knee_list
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal10Connection11m_knee_list(
+    qdesigner_internal::Connection *self,
+    const QList<QPoint> *value) {
+  self->m_knee_list = *value;
+}
+
+//  reads the data member QPolygonF
+//      qdesigner_internal::Connection::m_arrow_head
+extern "C" Q_DECL_EXPORT
+QPolygonF *ritual_get_18qdesigner_internal10Connection12m_arrow_head(
+    qdesigner_internal::Connection *self) {
+  return &self->m_arrow_head;
+}
+
+//  writes the data member QPolygonF
+//      qdesigner_internal::Connection::m_arrow_head
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal10Connection12m_arrow_head(
+    qdesigner_internal::Connection *self,
+    const QPolygonF *value) {
+  self->m_arrow_head = *value;
+}
+
+//  reads the data member ConnectionEdit *
+//      qdesigner_internal::Connection::m_edit
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::ConnectionEdit *ritual_get_18qdesigner_internal10Connection6m_edit(
+    qdesigner_internal::Connection *self) {
+  return self->m_edit;
+}
+
+//  writes the data member ConnectionEdit *
+//      qdesigner_internal::Connection::m_edit
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal10Connection6m_edit(
+    qdesigner_internal::Connection *self,
+    qdesigner_internal::ConnectionEdit *value) {
+  self->m_edit = value;
+}
+
+//  reads the data member QString
+//      qdesigner_internal::Connection::m_source_label
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal10Connection14m_source_label(
+    qdesigner_internal::Connection *self) {
+  return new QString(self->m_source_label);
+}
+
+//  writes the data member QString
+//      qdesigner_internal::Connection::m_source_label
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal10Connection14m_source_label(
+    qdesigner_internal::Connection *self,
+    const QString *value) {
+  self->m_source_label = *value;
+}
+
+//  reads the data member QString
+//      qdesigner_internal::Connection::m_target_label
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal10Connection14m_target_label(
+    qdesigner_internal::Connection *self) {
+  return new QString(self->m_target_label);
+}
+
+//  writes the data member QString
+//      qdesigner_internal::Connection::m_target_label
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal10Connection14m_target_label(
+    qdesigner_internal::Connection *self,
+    const QString *value) {
+  self->m_target_label = *value;
+}
+
+//  reads the data member QPixmap
+//      qdesigner_internal::Connection::m_source_label_pm
+extern "C" Q_DECL_EXPORT
+QPixmap *ritual_get_18qdesigner_internal10Connection17m_source_label_pm(
+    qdesigner_internal::Connection *self) {
+  return &self->m_source_label_pm;
+}
+
+//  writes the data member QPixmap
+//      qdesigner_internal::Connection::m_source_label_pm
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal10Connection17m_source_label_pm(
+    qdesigner_internal::Connection *self,
+    const QPixmap *value) {
+  self->m_source_label_pm = *value;
+}
+
+//  reads the data member QPixmap
+//      qdesigner_internal::Connection::m_target_label_pm
+extern "C" Q_DECL_EXPORT
+QPixmap *ritual_get_18qdesigner_internal10Connection17m_target_label_pm(
+    qdesigner_internal::Connection *self) {
+  return &self->m_target_label_pm;
+}
+
+//  writes the data member QPixmap
+//      qdesigner_internal::Connection::m_target_label_pm
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal10Connection17m_target_label_pm(
+    qdesigner_internal::Connection *self,
+    const QPixmap *value) {
+  self->m_target_label_pm = *value;
+}
+
+//  reads the data member QRect qdesigner_internal::Connection::m_source_rect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_18qdesigner_internal10Connection13m_source_rect(
+    qdesigner_internal::Connection *self) {
+  return &self->m_source_rect;
+}
+
+//  writes the data member QRect
+//      qdesigner_internal::Connection::m_source_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal10Connection13m_source_rect(
+    qdesigner_internal::Connection *self,
+    const QRect *value) {
+  self->m_source_rect = *value;
+}
+
+//  reads the data member QRect qdesigner_internal::Connection::m_target_rect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_18qdesigner_internal10Connection13m_target_rect(
+    qdesigner_internal::Connection *self) {
+  return &self->m_target_rect;
+}
+
+//  writes the data member QRect
+//      qdesigner_internal::Connection::m_target_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal10Connection13m_target_rect(
+    qdesigner_internal::Connection *self,
+    const QRect *value) {
+  self->m_target_rect = *value;
+}
+
+//  reads the data member bool qdesigner_internal::Connection::m_visible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18qdesigner_internal10Connection9m_visible(
+    qdesigner_internal::Connection *self) {
+  return self->m_visible;
+}
+
+//  writes the data member bool qdesigner_internal::Connection::m_visible
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal10Connection9m_visible(
+    qdesigner_internal::Connection *self,
+    bool value) {
+  self->m_visible = value;
+}

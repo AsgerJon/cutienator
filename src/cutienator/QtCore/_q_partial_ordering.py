@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -31,8 +33,9 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QPartialOrdering that has a ritual and that Python
   can call so far, 7 names in all: '__eq__', '__ne__', '__lt__', '__le__',
-  '__gt__', '__ge__', 'isOrdered'. It can be made from Python, in 5 ways; see
-  '__init__'.
+  '__gt__', '__ge__', 'isOrdered'. It can be made from Python, in 6 ways; see
+  '__init__'. The data members of Qt's QPartialOrdering that Python can read
+  are attributes, 1 in all: 'm_order'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -116,12 +119,28 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPartialOrdering, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_order = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_order.GET
+  def _getM_order(self) -> int:
+    """
+    Reads Qt's data member 'QtPrivate::CompareUnderlyingType
+    QPartialOrdering::m_order'.
+    """
+    #  reads the data member QtPrivate::CompareUnderlyingType
+    #      QPartialOrdering::m_order
+    return self.uglySide.call('ritual_get_16QPartialOrdering7m_order')
 
   def isOrdered(self) -> bool:
     """
@@ -136,6 +155,19 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_order.SET
+  def _setM_order(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QtPrivate::CompareUnderlyingType
+    QPartialOrdering::m_order'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_order', value, int)
+    #  writes the data member QtPrivate::CompareUnderlyingType
+    #      QPartialOrdering::m_order
+    self.uglySide.call('ritual_set_16QPartialOrdering7m_order', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,6 +175,18 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPartialOrdering:
+    """
+    Gives a new QPartialOrdering made by Qt's copy constructor: a C++
+    QPartialOrdering of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QPartialOrdering(self)
+
+  def __deepcopy__(self, memo: dict) -> QPartialOrdering:
+    """As '__copy__': C++ copies a QPartialOrdering whole."""
+    return QPartialOrdering(self)
 
   @overload(WAIT['QtPrivate.CompareAgainstLiteralZero'])
   def __eq__(self, a1: QtPrivate.CompareAgainstLiteralZero) -> bool:
@@ -533,6 +577,27 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QPartialOrdering, lambda: Rituals.call(
         'ritual_ZN16QPartialOrderingC1EN9QtPrivate18LegacyUncomparableE',
         order.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPartialOrdering) -> None:
+    """
+    Notes what was given, for Qt's 'QPartialOrdering::QPartialOrdering(const
+    QPartialOrdering &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpartialordering.html#QPartialOrdering
+
+    Parameters
+    ----------
+
+    other : QPartialOrdering
+      Passed on as a value: Qt reads the C++ QPartialOrdering, which stays
+      Python's own.
+    """
+    #  QPartialOrdering::QPartialOrdering(const QPartialOrdering &other)
+    self._noteCreation(QPartialOrdering, lambda: Rituals.call(
+        'ritual_ZN16QPartialOrderingC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -21,7 +21,7 @@ from ..cute import CuteFlags, WAIT
 from ..QtCore import QFactoryInterface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtGui import QImage
   from . import QQuickTextureFactory, QSGContext, QSGRenderLoop
@@ -50,6 +50,13 @@ class QSGContextFactoryInterface(QFactoryInterface):
   from Python: one comes out of a function of another class that gives one
   back.
 
+  What has no ritual
+  ------------------
+
+  1 of the 5 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -61,6 +68,9 @@ class QSGContextFactoryInterface(QFactoryInterface):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSGContextFactoryInterface.
+  - Each name of Qt's QSGContextFactoryInterface that has no cute function
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QSGContextFactoryInterface, each a class in
@@ -216,6 +226,19 @@ class QSGContextFactoryInterface(QFactoryInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QSGContextFactoryInterface::QSGContextFactoryInterface()': the
+    class is abstract, so C++ cannot make one, and the C++ class of ours does
+    not fill in every function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QSGContextFactoryInterface.__init__' has no cute function yet. "
+        "Qt's 'QSGContextFactoryInterface::QSGContextFactoryInterface()': "
+        "the class is abstract, so C++ cannot make one, and the C++ class "
+        "of ours does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -5,5 +5,60 @@
     "made here are lost."
   ],
   "sigils": {
+    "ritual_ZN7QWExtraC1Ev": ["address"],
+    "ritual_get_7QWExtra9glContext": ["address", "address"],
+    "ritual_set_7QWExtra9glContext": ["nothing", "address", "address"],
+    "ritual_get_7QWExtra11proxyWidget": ["address", "address"],
+    "ritual_set_7QWExtra11proxyWidget": ["nothing", "address", "address"],
+    "ritual_get_7QWExtra4mask": ["address", "address"],
+    "ritual_set_7QWExtra4mask": ["nothing", "address", "address"],
+    "ritual_get_7QWExtra10styleSheet": ["text", "address"],
+    "ritual_set_7QWExtra10styleSheet": ["nothing", "address", "text"],
+    "ritual_get_7QWExtra4minw": ["int", "address"],
+    "ritual_set_7QWExtra4minw": ["nothing", "address", "int"],
+    "ritual_get_7QWExtra4minh": ["int", "address"],
+    "ritual_set_7QWExtra4minh": ["nothing", "address", "int"],
+    "ritual_get_7QWExtra4maxw": ["int", "address"],
+    "ritual_set_7QWExtra4maxw": ["nothing", "address", "int"],
+    "ritual_get_7QWExtra4maxh": ["int", "address"],
+    "ritual_set_7QWExtra4maxh": ["nothing", "address", "int"],
+    "ritual_get_7QWExtra10customDpiX": ["unsigned short", "address"],
+    "ritual_set_7QWExtra10customDpiX": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_7QWExtra10customDpiY": ["unsigned short", "address"],
+    "ritual_set_7QWExtra10customDpiY": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_7QWExtra18staticContentsSize": ["address", "address"],
+    "ritual_set_7QWExtra18staticContentsSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_7QWExtra15explicitMinSize": ["unsigned int", "address"],
+    "ritual_set_7QWExtra15explicitMinSize": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_7QWExtra15explicitMaxSize": ["unsigned int", "address"],
+    "ritual_set_7QWExtra15explicitMaxSize": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_7QWExtra18autoFillBackground": ["unsigned int", "address"],
+    "ritual_set_7QWExtra18autoFillBackground": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_7QWExtra20nativeChildrenForced": ["unsigned int", "address"],
+    "ritual_set_7QWExtra20nativeChildrenForced": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_7QWExtra19inRenderWithPainter": ["unsigned int", "address"],
+    "ritual_set_7QWExtra19inRenderWithPainter": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_7QWExtra7hasMask": ["unsigned int", "address"],
+    "ritual_set_7QWExtra7hasMask": ["nothing", "address", "unsigned int"],
+    "ritual_get_7QWExtra18hasWindowContainer": ["unsigned int", "address"],
+    "ritual_set_7QWExtra18hasWindowContainer": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

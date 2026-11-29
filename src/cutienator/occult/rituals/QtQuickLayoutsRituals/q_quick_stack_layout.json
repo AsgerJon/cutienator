@@ -107,6 +107,10 @@
     "ritual_own_ZNK17QQuickStackLayout9itemCountEv": ["int", "address"],
     "ritual_own_ZN17QQuickStackLayout23itemSiblingOrderChangedEP10QQuickItem": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickStackLayout7m_items": ["address", "address"],
+    "ritual_set_17QQuickStackLayout7m_items": [
+      "nothing", "address", "address"
     ]
   }
 }

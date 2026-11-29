@@ -23,6 +23,7 @@
     "ritual_ZN18QQmlSizeFValueType9setHeightEd": [
       "nothing", "address", "double"
     ],
-    "ritual_ZN18QQmlSizeFValueTypeD1Ev": ["nothing", "address"]
+    "ritual_ZN18QQmlSizeFValueTypeD1Ev": ["nothing", "address"],
+    "ritual_ZN18QQmlSizeFValueTypeC1ERKS_": ["address", "address"]
   }
 }

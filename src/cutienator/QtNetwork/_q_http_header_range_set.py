@@ -130,6 +130,18 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QHttpHeaderRangeSet:
+    """
+    Gives a new QHttpHeaderRangeSet made by Qt's copy constructor: a C++
+    QHttpHeaderRangeSet of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QHttpHeaderRangeSet(self)
+
+  def __deepcopy__(self, memo: dict) -> QHttpHeaderRangeSet:
+    """As '__copy__': C++ copies a QHttpHeaderRangeSet whole."""
+    return QHttpHeaderRangeSet(self)
+
   @overload(QDebug)
   def __rlshift__(self, debug: QDebug) -> QDebug:
     """

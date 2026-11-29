@@ -382,3 +382,24 @@ bool ritual_take_QBluetoothDeviceDiscoveryAgent(
     void *call) {
   return static_cast<CuteQBluetoothDeviceDiscoveryAgent *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QBluetoothDeviceDiscoveryAgentPrivate *
+//      QBluetoothDeviceDiscoveryAgent::d_ptr
+extern "C" Q_DECL_EXPORT
+QBluetoothDeviceDiscoveryAgentPrivate *ritual_get_30QBluetoothDeviceDiscoveryAgent5d_ptr(
+    QBluetoothDeviceDiscoveryAgent *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QBluetoothDeviceDiscoveryAgentPrivate *
+//      QBluetoothDeviceDiscoveryAgent::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QBluetoothDeviceDiscoveryAgent5d_ptr(
+    QBluetoothDeviceDiscoveryAgent *self,
+    QBluetoothDeviceDiscoveryAgentPrivate *value) {
+  self->d_ptr = value;
+}

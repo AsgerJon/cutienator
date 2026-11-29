@@ -23,6 +23,18 @@
     ],
     "ritual_drop_Qt3DRender_Render_LayerFilterNode__Qt3DCore_QNodeIdVector": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render15LayerFilterNode10m_layerIds": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render15LayerFilterNode10m_layerIds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render15LayerFilterNode12m_filterMode": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render15LayerFilterNode12m_filterMode": [
+      "nothing", "address", "int"
     ]
   }
 }

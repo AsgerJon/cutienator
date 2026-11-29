@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QPixmapStyleDescriptor(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,10 @@ class QPixmapStyleDescriptor(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QPixmapStyleDescriptor yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QPixmapStyleDescriptor yet. It can be made from Python,
+  in 2 ways; see '__init__'. The data members of Qt's QPixmapStyleDescriptor
+  that Python can read are attributes, 4 in all: 'fileName', 'size',
+  'margins', 'tileRules'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +83,15 @@ class QPixmapStyleDescriptor(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPixmapStyleDescriptor, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  fileName = Field()
+  size = Field()
+  margins = Field()
+  tileRules = Field()
 
   #  Virtual Variables
 
@@ -82,9 +99,115 @@ class QPixmapStyleDescriptor(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @fileName.GET
+  def _getFileName(self) -> str:
+    """
+    Reads Qt's data member 'QString QPixmapStyleDescriptor::fileName'.
+    """
+    #  reads the data member QString QPixmapStyleDescriptor::fileName
+    return self.uglySide.call('ritual_get_22QPixmapStyleDescriptor8fileName')
+
+  @size.GET
+  def _getSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QPixmapStyleDescriptor::size' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QPixmapStyleDescriptor. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QSize QPixmapStyleDescriptor::size
+    address = self.uglySide.call('ritual_get_22QPixmapStyleDescriptor4size')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @margins.GET
+  def _getMargins(self) -> QMargins:
+    """
+    Reads Qt's data member 'QMargins QPixmapStyleDescriptor::margins' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPixmapStyleDescriptor. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QMargins QPixmapStyleDescriptor::margins
+    address = self.uglySide.call(
+        'ritual_get_22QPixmapStyleDescriptor7margins',
+    )
+    from ..QtCore import QMargins
+    return QMargins._cuteInside(address, self)
+
+  @tileRules.GET
+  def _getTileRules(self) -> QTileRules:
+    """
+    Reads Qt's data member 'QTileRules QPixmapStyleDescriptor::tileRules' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPixmapStyleDescriptor. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QTileRules QPixmapStyleDescriptor::tileRules
+    address = self.uglySide.call(
+        'ritual_get_22QPixmapStyleDescriptor9tileRules',
+    )
+    from . import QTileRules
+    return QTileRules._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @fileName.SET
+  def _setFileName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QPixmapStyleDescriptor::fileName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('fileName', value, str)
+    #  writes the data member QString QPixmapStyleDescriptor::fileName
+    self.uglySide.call('ritual_set_22QPixmapStyleDescriptor8fileName', value)
+
+  @size.SET
+  def _setSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QPixmapStyleDescriptor::size'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('size', value, QSize)
+    #  writes the data member QSize QPixmapStyleDescriptor::size
+    self.uglySide.call(
+        'ritual_set_22QPixmapStyleDescriptor4size', self._valueOf(value),
+    )
+
+  @margins.SET
+  def _setMargins(self, value: QMargins) -> None:
+    """
+    Writes Qt's data member 'QMargins QPixmapStyleDescriptor::margins'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMargins
+    if not isinstance(value, QMargins):
+      raise TypeException('margins', value, QMargins)
+    #  writes the data member QMargins QPixmapStyleDescriptor::margins
+    self.uglySide.call(
+        'ritual_set_22QPixmapStyleDescriptor7margins',
+        self._valueOf(value, 'QMargins'),
+    )
+
+  @tileRules.SET
+  def _setTileRules(self, value: QTileRules) -> None:
+    """
+    Writes Qt's data member 'QTileRules QPixmapStyleDescriptor::tileRules'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QTileRules
+    if not isinstance(value, QTileRules):
+      raise TypeException('tileRules', value, QTileRules)
+    #  writes the data member QTileRules QPixmapStyleDescriptor::tileRules
+    self.uglySide.call(
+        'ritual_set_22QPixmapStyleDescriptor9tileRules',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,9 +217,59 @@ class QPixmapStyleDescriptor(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPixmapStyleDescriptor:
+    """
+    Gives a new QPixmapStyleDescriptor made by Qt's copy constructor: a C++
+    QPixmapStyleDescriptor of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QPixmapStyleDescriptor(self)
+
+  def __deepcopy__(self, memo: dict) -> QPixmapStyleDescriptor:
+    """As '__copy__': C++ copies a QPixmapStyleDescriptor whole."""
+    return QPixmapStyleDescriptor(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPixmapStyleDescriptor::QPixmapStyleDescriptor()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpixmapstyledescriptor.html#QPixmapStyleDescriptor
+    """
+    #  QPixmapStyleDescriptor::QPixmapStyleDescriptor()
+    self._noteCreation(QPixmapStyleDescriptor, lambda: Rituals.call(
+        'ritual_ZN22QPixmapStyleDescriptorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPixmapStyleDescriptor) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPixmapStyleDescriptor::QPixmapStyleDescriptor(const
+    QPixmapStyleDescriptor &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpixmapstyledescriptor.html#QPixmapStyleDescriptor
+
+    Parameters
+    ----------
+
+    other : QPixmapStyleDescriptor
+      Passed on as a value: Qt reads the C++ QPixmapStyleDescriptor, which
+      stays Python's own.
+    """
+    #  QPixmapStyleDescriptor::QPixmapStyleDescriptor(const
+    #      QPixmapStyleDescriptor &other)
+    self._noteCreation(QPixmapStyleDescriptor, lambda: Rituals.call(
+        'ritual_ZN22QPixmapStyleDescriptorC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

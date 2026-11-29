@@ -175,3 +175,148 @@ const Qt3DAnimation::QVertexBlendAnimation *ritual_ZNK13Qt3DAnimation28QVertexBl
     const Qt3DAnimation::QVertexBlendAnimationPrivate *self) {
   return self->q_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DAnimation/qmorphtarget.h>
+#include <QtCore/qstring.h>
+#include <QtCore/qobjectdefs.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<float>
+//      Qt3DAnimation::QVertexBlendAnimationPrivate::m_targetPositions
+extern "C" Q_DECL_EXPORT
+QList<float> *ritual_get_13Qt3DAnimation28QVertexBlendAnimationPrivate17m_targetPositions(
+    Qt3DAnimation::QVertexBlendAnimationPrivate *self) {
+  return &self->m_targetPositions;
+}
+
+//  writes the data member QList<float>
+//      Qt3DAnimation::QVertexBlendAnimationPrivate::m_targetPositions
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation28QVertexBlendAnimationPrivate17m_targetPositions(
+    Qt3DAnimation::QVertexBlendAnimationPrivate *self,
+    const QList<float> *value) {
+  self->m_targetPositions = *value;
+}
+
+//  reads the data member QList<Qt3DAnimation::QMorphTarget *>
+//      Qt3DAnimation::QVertexBlendAnimationPrivate::m_morphTargets
+extern "C" Q_DECL_EXPORT
+QList<Qt3DAnimation::QMorphTarget *> *ritual_get_13Qt3DAnimation28QVertexBlendAnimationPrivate14m_morphTargets(
+    Qt3DAnimation::QVertexBlendAnimationPrivate *self) {
+  return &self->m_morphTargets;
+}
+
+//  writes the data member QList<Qt3DAnimation::QMorphTarget *>
+//      Qt3DAnimation::QVertexBlendAnimationPrivate::m_morphTargets
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation28QVertexBlendAnimationPrivate14m_morphTargets(
+    Qt3DAnimation::QVertexBlendAnimationPrivate *self,
+    const QList<Qt3DAnimation::QMorphTarget *> *value) {
+  self->m_morphTargets = *value;
+}
+
+//  reads the data member float
+//      Qt3DAnimation::QVertexBlendAnimationPrivate::m_interpolator
+extern "C" Q_DECL_EXPORT
+float ritual_get_13Qt3DAnimation28QVertexBlendAnimationPrivate14m_interpolator(
+    Qt3DAnimation::QVertexBlendAnimationPrivate *self) {
+  return self->m_interpolator;
+}
+
+//  writes the data member float
+//      Qt3DAnimation::QVertexBlendAnimationPrivate::m_interpolator
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation28QVertexBlendAnimationPrivate14m_interpolator(
+    Qt3DAnimation::QVertexBlendAnimationPrivate *self,
+    float value) {
+  self->m_interpolator = value;
+}
+
+//  reads the data member Qt3DRender::QGeometryRenderer *
+//      Qt3DAnimation::QVertexBlendAnimationPrivate::m_target
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QGeometryRenderer *ritual_get_13Qt3DAnimation28QVertexBlendAnimationPrivate8m_target(
+    Qt3DAnimation::QVertexBlendAnimationPrivate *self) {
+  return self->m_target;
+}
+
+//  writes the data member Qt3DRender::QGeometryRenderer *
+//      Qt3DAnimation::QVertexBlendAnimationPrivate::m_target
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation28QVertexBlendAnimationPrivate8m_target(
+    Qt3DAnimation::QVertexBlendAnimationPrivate *self,
+    Qt3DRender::QGeometryRenderer *value) {
+  self->m_target = value;
+}
+
+//  reads the data member QString
+//      Qt3DAnimation::QVertexBlendAnimationPrivate::m_targetName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13Qt3DAnimation28QVertexBlendAnimationPrivate12m_targetName(
+    Qt3DAnimation::QVertexBlendAnimationPrivate *self) {
+  return new QString(self->m_targetName);
+}
+
+//  writes the data member QString
+//      Qt3DAnimation::QVertexBlendAnimationPrivate::m_targetName
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation28QVertexBlendAnimationPrivate12m_targetName(
+    Qt3DAnimation::QVertexBlendAnimationPrivate *self,
+    const QString *value) {
+  self->m_targetName = *value;
+}
+
+//  reads the data member QMorphTarget *
+//      Qt3DAnimation::QVertexBlendAnimationPrivate::m_currentBase
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QMorphTarget *ritual_get_13Qt3DAnimation28QVertexBlendAnimationPrivate13m_currentBase(
+    Qt3DAnimation::QVertexBlendAnimationPrivate *self) {
+  return self->m_currentBase;
+}
+
+//  writes the data member QMorphTarget *
+//      Qt3DAnimation::QVertexBlendAnimationPrivate::m_currentBase
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation28QVertexBlendAnimationPrivate13m_currentBase(
+    Qt3DAnimation::QVertexBlendAnimationPrivate *self,
+    Qt3DAnimation::QMorphTarget *value) {
+  self->m_currentBase = value;
+}
+
+//  reads the data member QMorphTarget *
+//      Qt3DAnimation::QVertexBlendAnimationPrivate::m_currentTarget
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QMorphTarget *ritual_get_13Qt3DAnimation28QVertexBlendAnimationPrivate15m_currentTarget(
+    Qt3DAnimation::QVertexBlendAnimationPrivate *self) {
+  return self->m_currentTarget;
+}
+
+//  writes the data member QMorphTarget *
+//      Qt3DAnimation::QVertexBlendAnimationPrivate::m_currentTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation28QVertexBlendAnimationPrivate15m_currentTarget(
+    Qt3DAnimation::QVertexBlendAnimationPrivate *self,
+    Qt3DAnimation::QMorphTarget *value) {
+  self->m_currentTarget = value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      Qt3DAnimation::QVertexBlendAnimationPrivate::m_positionConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_13Qt3DAnimation28QVertexBlendAnimationPrivate20m_positionConnection(
+    Qt3DAnimation::QVertexBlendAnimationPrivate *self) {
+  return &self->m_positionConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      Qt3DAnimation::QVertexBlendAnimationPrivate::m_positionConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation28QVertexBlendAnimationPrivate20m_positionConnection(
+    Qt3DAnimation::QVertexBlendAnimationPrivate *self,
+    const QMetaObject::Connection *value) {
+  self->m_positionConnection = *value;
+}

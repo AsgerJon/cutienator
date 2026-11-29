@@ -5,6 +5,34 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN13QSpiMatchRuleD1Ev": ["nothing", "address"]
+    "ritual_ZN13QSpiMatchRuleD1Ev": ["nothing", "address"],
+    "ritual_ZN13QSpiMatchRuleC1Ev": ["address"],
+    "ritual_ZN13QSpiMatchRuleC1ERKS_": ["address", "address"],
+    "ritual_get_13QSpiMatchRule6states": ["address", "address"],
+    "ritual_set_13QSpiMatchRule6states": ["nothing", "address", "address"],
+    "ritual_get_13QSpiMatchRule14stateMatchType": ["int", "address"],
+    "ritual_set_13QSpiMatchRule14stateMatchType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13QSpiMatchRule18attributeMatchType": ["int", "address"],
+    "ritual_set_13QSpiMatchRule18attributeMatchType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13QSpiMatchRule5roles": ["address", "address"],
+    "ritual_set_13QSpiMatchRule5roles": ["nothing", "address", "address"],
+    "ritual_get_13QSpiMatchRule13roleMatchType": ["int", "address"],
+    "ritual_set_13QSpiMatchRule13roleMatchType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13QSpiMatchRule10interfaces": ["address", "address"],
+    "ritual_set_13QSpiMatchRule10interfaces": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QSpiMatchRule18interfaceMatchType": ["int", "address"],
+    "ritual_set_13QSpiMatchRule18interfaceMatchType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13QSpiMatchRule6invert": ["bool", "address"],
+    "ritual_set_13QSpiMatchRule6invert": ["nothing", "address", "bool"]
   }
 }

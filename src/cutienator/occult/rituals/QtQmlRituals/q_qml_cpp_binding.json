@@ -20,6 +20,8 @@
       "nothing", "address", "address", "address", "address", "address",
       "int", "text", "int"
     ],
-    "ritual_ZN14QQmlCppBindingD1Ev": ["nothing", "address"]
+    "ritual_ZN14QQmlCppBindingD1Ev": ["nothing", "address"],
+    "ritual_ZN14QQmlCppBindingC1Ev": ["address"],
+    "ritual_ZN14QQmlCppBindingC1ERKS_": ["address", "address"]
   }
 }

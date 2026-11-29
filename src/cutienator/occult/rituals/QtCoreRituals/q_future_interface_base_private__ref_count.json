@@ -28,6 +28,21 @@
     ],
     "ritual_ZN27QFutureInterfaceBasePrivate8RefCountD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN27QFutureInterfaceBasePrivate8RefCountC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_27QFutureInterfaceBasePrivate8RefCount10m_refCount": [
+      "address", "address"
+    ],
+    "ritual_set_27QFutureInterfaceBasePrivate8RefCount10m_refCount": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QFutureInterfaceBasePrivate8RefCount11m_refCountT": [
+      "address", "address"
+    ],
+    "ritual_set_27QFutureInterfaceBasePrivate8RefCount11m_refCountT": [
+      "nothing", "address", "address"
     ]
   }
 }

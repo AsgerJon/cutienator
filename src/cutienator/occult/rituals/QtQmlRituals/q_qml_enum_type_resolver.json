@@ -26,6 +26,15 @@
     "ritual_ZNK20QQmlEnumTypeResolver12evaluateEnumERK7QString11QStringViewS3_Pb": [
       "int", "address", "text", "text", "text", "address"
     ],
-    "ritual_ZN20QQmlEnumTypeResolverD1Ev": ["nothing", "address"]
+    "ritual_ZN20QQmlEnumTypeResolverD1Ev": ["nothing", "address"],
+    "ritual_ZN20QQmlEnumTypeResolverC1ERKS_": ["address", "address"],
+    "ritual_get_20QQmlEnumTypeResolver10qmlObjects": ["address", "address"],
+    "ritual_get_20QQmlEnumTypeResolver14propertyCaches": [
+      "address", "address"
+    ],
+    "ritual_get_20QQmlEnumTypeResolver7imports": ["address", "address"],
+    "ritual_set_20QQmlEnumTypeResolver7imports": [
+      "nothing", "address", "address"
+    ]
   }
 }

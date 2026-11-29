@@ -351,3 +351,39 @@ bool ritual_take_QQuick3DShaderUtilsShader(
     void *call) {
   return static_cast<CuteQQuick3DShaderUtilsShader *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qurl.h>
+
+//  reads the data member QUrl QQuick3DShaderUtilsShader::shader
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_25QQuick3DShaderUtilsShader6shader(
+    QQuick3DShaderUtilsShader *self) {
+  return &self->shader;
+}
+
+//  writes the data member QUrl QQuick3DShaderUtilsShader::shader
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DShaderUtilsShader6shader(
+    QQuick3DShaderUtilsShader *self,
+    const QUrl *value) {
+  self->shader = *value;
+}
+
+//  reads the data member Stage QQuick3DShaderUtilsShader::stage
+extern "C" Q_DECL_EXPORT
+QQuick3DShaderUtilsShader::Stage ritual_get_25QQuick3DShaderUtilsShader5stage(
+    QQuick3DShaderUtilsShader *self) {
+  return self->stage;
+}
+
+//  writes the data member Stage QQuick3DShaderUtilsShader::stage
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DShaderUtilsShader5stage(
+    QQuick3DShaderUtilsShader *self,
+    QQuick3DShaderUtilsShader::Stage value) {
+  self->stage = value;
+}

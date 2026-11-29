@@ -14,7 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..QtCore import QSharedData
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..occult import Rituals
+from ..QtCore import QList, QSharedData
+from . import QPageRanges
 
 
 class QPageRangesPrivate(QSharedData):
@@ -33,8 +40,10 @@ class QPageRangesPrivate(QSharedData):
   -----------
 
   Every function of Qt's QPageRangesPrivate that has a ritual and that Python
-  can call so far, 1 name in all: 'mergeIntervals'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  can call so far, 1 name in all: 'mergeIntervals'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QPageRangesPrivate that Python can read are attributes, 1 in all:
+  'intervals'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +87,12 @@ class QPageRangesPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPageRangesPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  intervals = Field()
 
   #  Virtual Variables
 
@@ -85,9 +100,39 @@ class QPageRangesPrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @intervals.GET
+  def _getIntervals(self) -> QList[QPageRanges.Range]:
+    """
+    Reads Qt's data member 'QList<QPageRanges::Range>
+    QPageRangesPrivate::intervals' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QPageRangesPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QPageRanges::Range>
+    #      QPageRangesPrivate::intervals
+    address = self.uglySide.call('ritual_get_18QPageRangesPrivate9intervals')
+    return QList[QPageRanges.Range]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @intervals.SET
+  def _setIntervals(self, value: QList[QPageRanges.Range]) -> None:
+    """
+    Writes Qt's data member 'QList<QPageRanges::Range>
+    QPageRangesPrivate::intervals'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QPageRanges.Range](value)
+    if not isinstance(value, QList[QPageRanges.Range]):
+      raise TypeException('intervals', value, QList[QPageRanges.Range])
+    #  writes the data member QList<QPageRanges::Range>
+    #      QPageRangesPrivate::intervals
+    self.uglySide.call(
+        'ritual_set_18QPageRangesPrivate9intervals', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,9 +142,59 @@ class QPageRangesPrivate(QSharedData):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPageRangesPrivate:
+    """
+    Gives a new QPageRangesPrivate made by Qt's copy constructor: a C++
+    QPageRangesPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QPageRangesPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QPageRangesPrivate:
+    """As '__copy__': C++ copies a QPageRangesPrivate whole."""
+    return QPageRangesPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPageRangesPrivate::QPageRangesPrivate()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpagerangesprivate.html#QPageRangesPrivate
+    """
+    #  QPageRangesPrivate::QPageRangesPrivate()
+    self._noteCreation(QPageRangesPrivate, lambda: Rituals.call(
+        'ritual_ZN18QPageRangesPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPageRangesPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPageRangesPrivate::QPageRangesPrivate(const QPageRangesPrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpagerangesprivate.html#QPageRangesPrivate
+
+    Parameters
+    ----------
+
+    other : QPageRangesPrivate
+      Passed on as a value: Qt reads the C++ QPageRangesPrivate, which stays
+      Python's own.
+    """
+    #  QPageRangesPrivate::QPageRangesPrivate(const QPageRangesPrivate
+    #      &other)
+    self._noteCreation(QPageRangesPrivate, lambda: Rituals.call(
+        'ritual_ZN18QPageRangesPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -37,8 +40,11 @@ class ResultStoreBase(CuteMixin, metaclass=MetaCute):
   'filterMode', 'begin', 'end', 'hasNextResult', 'resultAt', 'contains',
   'count', 'insertResultItem', 'insertResultItemIfValid',
   'containsValidResultItem', 'syncPendingResults', 'syncResultCount',
-  'updateInsertIndex', 'addCanceledResult'. It can be made from Python, in 1
-  way; see '__init__'.
+  'updateInsertIndex', 'addCanceledResult'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QtPrivate::ResultStoreBase
+  that Python can read are attributes, 4 in all: 'insertIndex',
+  'resultCount', 'm_filterMode', 'filteredResults'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,7 +61,7 @@ class ResultStoreBase(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  8 of the 27 functions Qt declares: 8 a template.
+  8 of the 28 functions Qt declares: 8 a template.
 
   What to expect
   --------------
@@ -97,12 +103,61 @@ class ResultStoreBase(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtPrivate::ResultStoreBase, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  insertIndex = Field()
+  resultCount = Field()
+  m_filterMode = Field()
+  filteredResults = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @insertIndex.GET
+  def _getInsertIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QtPrivate::ResultStoreBase::insertIndex'.
+    """
+    #  reads the data member int QtPrivate::ResultStoreBase::insertIndex
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate15ResultStoreBase11insertIndex',
+    )
+
+  @resultCount.GET
+  def _getResultCount(self) -> int:
+    """
+    Reads Qt's data member 'int QtPrivate::ResultStoreBase::resultCount'.
+    """
+    #  reads the data member int QtPrivate::ResultStoreBase::resultCount
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate15ResultStoreBase11resultCount',
+    )
+
+  @m_filterMode.GET
+  def _getM_filterMode(self) -> bool:
+    """
+    Reads Qt's data member 'bool QtPrivate::ResultStoreBase::m_filterMode'.
+    """
+    #  reads the data member bool QtPrivate::ResultStoreBase::m_filterMode
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate15ResultStoreBase12m_filterMode',
+    )
+
+  @filteredResults.GET
+  def _getFilteredResults(self) -> int:
+    """
+    Reads Qt's data member 'int QtPrivate::ResultStoreBase::filteredResults'.
+    """
+    #  reads the data member int QtPrivate::ResultStoreBase::filteredResults
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate15ResultStoreBase15filteredResults',
+    )
 
   def filterMode(self) -> bool:
     """
@@ -254,6 +309,59 @@ class ResultStoreBase(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @insertIndex.SET
+  def _setInsertIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QtPrivate::ResultStoreBase::insertIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('insertIndex', value, int)
+    #  writes the data member int QtPrivate::ResultStoreBase::insertIndex
+    self.uglySide.call(
+        'ritual_set_9QtPrivate15ResultStoreBase11insertIndex', value,
+    )
+
+  @resultCount.SET
+  def _setResultCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QtPrivate::ResultStoreBase::resultCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('resultCount', value, int)
+    #  writes the data member int QtPrivate::ResultStoreBase::resultCount
+    self.uglySide.call(
+        'ritual_set_9QtPrivate15ResultStoreBase11resultCount', value,
+    )
+
+  @m_filterMode.SET
+  def _setM_filterMode(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QtPrivate::ResultStoreBase::m_filterMode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_filterMode', value, bool)
+    #  writes the data member bool QtPrivate::ResultStoreBase::m_filterMode
+    self.uglySide.call(
+        'ritual_set_9QtPrivate15ResultStoreBase12m_filterMode', value,
+    )
+
+  @filteredResults.SET
+  def _setFilteredResults(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QtPrivate::ResultStoreBase::filteredResults'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('filteredResults', value, int)
+    #  writes the data member int QtPrivate::ResultStoreBase::filteredResults
+    self.uglySide.call(
+        'ritual_set_9QtPrivate15ResultStoreBase15filteredResults', value,
+    )
+
   @overload(bool)
   def setFilterMode(self, enable: bool) -> None:
     """
@@ -281,6 +389,18 @@ class ResultStoreBase(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ResultStoreBase:
+    """
+    Gives a new QtPrivate::ResultStoreBase made by Qt's copy constructor: a
+    C++ QtPrivate::ResultStoreBase of its own, which Python owns, holding
+    what this one holds.
+    """
+    return ResultStoreBase(self)
+
+  def __deepcopy__(self, memo: dict) -> ResultStoreBase:
+    """As '__copy__': C++ copies a QtPrivate::ResultStoreBase whole."""
+    return ResultStoreBase(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -298,6 +418,29 @@ class ResultStoreBase(CuteMixin, metaclass=MetaCute):
     #  QtPrivate::ResultStoreBase::ResultStoreBase()
     self._noteCreation(ResultStoreBase, lambda: Rituals.call(
         'ritual_ZN9QtPrivate15ResultStoreBaseC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ResultStoreBase) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::ResultStoreBase::ResultStoreBase(const
+    QtPrivate::ResultStoreBase &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-resultstorebase.html#ResultStoreBase
+
+    Parameters
+    ----------
+
+    other : ResultStoreBase
+      Passed on as a value: Qt reads the C++ QtPrivate::ResultStoreBase,
+      which stays Python's own.
+    """
+    #  QtPrivate::ResultStoreBase::ResultStoreBase(const
+    #      QtPrivate::ResultStoreBase &other)
+    self._noteCreation(ResultStoreBase, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate15ResultStoreBaseC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

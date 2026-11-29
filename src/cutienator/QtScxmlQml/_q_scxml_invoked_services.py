@@ -15,16 +15,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QMap, QObject
+from ..QtCore import QList, QMap, QMetaObject, QObject
 from ..QtQml import QQmlParserStatus
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QMetaObject, QVariant
+  from ..QtCore import QVariant
   from ..QtScxml import QScxmlStateMachine
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -56,7 +58,9 @@ class QScxmlInvokedServices(QObject, QQmlParserStatus):
   'stateMachineChanged', 'classBegin', 'componentComplete',
   'childrenActualCalculation', '_qt_property_m_stateMachine_offset',
   '_qt_property_m_children_offset'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QScxmlInvokedServices that Python can
+  read are attributes, 2 in all: 'm_serviceConnection', 'm_qmlChildren'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -201,12 +205,49 @@ class QScxmlInvokedServices(QObject, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QScxmlInvokedServices, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_serviceConnection = Field()
+  m_qmlChildren = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_serviceConnection.GET
+  def _getM_serviceConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QScxmlInvokedServices::m_serviceConnection' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QScxmlInvokedServices. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QScxmlInvokedServices::m_serviceConnection
+    address = self.uglySide.call(
+        'ritual_get_21QScxmlInvokedServices19m_serviceConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @m_qmlChildren.GET
+  def _getM_qmlChildren(self) -> QList[QObject]:
+    """
+    Reads Qt's data member 'QList<QObject *>
+    QScxmlInvokedServices::m_qmlChildren' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QScxmlInvokedServices. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QObject *>
+    #      QScxmlInvokedServices::m_qmlChildren
+    address = self.uglySide.call(
+        'ritual_get_21QScxmlInvokedServices13m_qmlChildren',
+    )
+    return QList[QObject]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -227,7 +268,6 @@ class QScxmlInvokedServices(QObject, QQmlParserStatus):
     address = self.uglySide.call(
         'ritual_ZNK21QScxmlInvokedServices10metaObjectEv',
     )
-    from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
   def stateMachine(self) -> Optional[QScxmlStateMachine]:
@@ -276,6 +316,41 @@ class QScxmlInvokedServices(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_serviceConnection.SET
+  def _setM_serviceConnection(self, value: QMetaObject.Connection) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QScxmlInvokedServices::m_serviceConnection'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_serviceConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QScxmlInvokedServices::m_serviceConnection
+    self.uglySide.call(
+        'ritual_set_21QScxmlInvokedServices19m_serviceConnection',
+        self._valueOf(value),
+    )
+
+  @m_qmlChildren.SET
+  def _setM_qmlChildren(self, value: QList[QObject]) -> None:
+    """
+    Writes Qt's data member 'QList<QObject *>
+    QScxmlInvokedServices::m_qmlChildren'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QObject](value)
+    if not isinstance(value, QList[QObject]):
+      raise TypeException('m_qmlChildren', value, QList[QObject])
+    #  writes the data member QList<QObject *>
+    #      QScxmlInvokedServices::m_qmlChildren
+    self.uglySide.call(
+        'ritual_set_21QScxmlInvokedServices13m_qmlChildren',
+        self._valueOf(value),
+    )
 
   @overload(QScxmlStateMachine)
   @overload(NoneType)

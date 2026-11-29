@@ -1348,6 +1348,17 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDateTime:
+    """
+    Gives a new QDateTime made by Qt's copy constructor: a C++ QDateTime of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QDateTime(self)
+
+  def __deepcopy__(self, memo: dict) -> QDateTime:
+    """As '__copy__': C++ copies a QDateTime whole."""
+    return QDateTime(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QDateTime) -> bool:
     """

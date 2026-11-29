@@ -67,6 +67,13 @@ class QGStreamerInterface(CuteMixin, metaclass=MetaCute):
     *buffer, const GstVideoInfoDmaDrm &videoInfo)': names 'GstBuffer', which
     has no cute class yet.
 
+  What has no ritual
+  ------------------
+
+  1 of the 12 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -79,8 +86,8 @@ class QGStreamerInterface(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QGStreamerInterface.
   - Each name of Qt's QGStreamerInterface that has no cute function yet,
-    'createFrameFromGstBuffer', 'gstBuffer', 'gstPipeline', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'createFrameFromGstBuffer', 'gstBuffer', 'gstPipeline', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -200,6 +207,19 @@ class QGStreamerInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QGStreamerInterface::QGStreamerInterface()': the class is abstract,
+    so C++ cannot make one, and the C++ class of ours does not fill in every
+    function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QGStreamerInterface.__init__' has no cute function yet. Qt's "
+        "'QGStreamerInterface::QGStreamerInterface()': the class is "
+        "abstract, so C++ cannot make one, and the C++ class of ours does "
+        "not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

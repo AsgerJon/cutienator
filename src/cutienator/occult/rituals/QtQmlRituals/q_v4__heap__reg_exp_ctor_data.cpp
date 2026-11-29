@@ -13,3 +13,51 @@ void ritual_ZN3QV44Heap14RegExpCtorDataD1Ev(
     QV4::Heap::RegExpCtorData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Heap::RegExpCtorData::RegExpCtorData()
+extern "C" Q_DECL_EXPORT
+QV4::Heap::RegExpCtorData *ritual_ZN3QV44Heap14RegExpCtorDataC1Ev() {
+  return new QV4::Heap::RegExpCtorData();
+}
+
+//  QV4::Heap::RegExpCtorData::RegExpCtorData(const QV4::Heap::RegExpCtorData
+//      &other)
+extern "C" Q_DECL_EXPORT
+QV4::Heap::RegExpCtorData *ritual_ZN3QV44Heap14RegExpCtorDataC1ERKS1_(
+    const QV4::Heap::RegExpCtorData *other) {
+  return new QV4::Heap::RegExpCtorData(*other);
+}
+
+//  reads the data member int QV4::Heap::RegExpCtorData::lastMatchStart
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Heap14RegExpCtorData14lastMatchStart(
+    QV4::Heap::RegExpCtorData *self) {
+  return self->lastMatchStart;
+}
+
+//  writes the data member int QV4::Heap::RegExpCtorData::lastMatchStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap14RegExpCtorData14lastMatchStart(
+    QV4::Heap::RegExpCtorData *self,
+    int value) {
+  self->lastMatchStart = value;
+}
+
+//  reads the data member int QV4::Heap::RegExpCtorData::lastMatchEnd
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Heap14RegExpCtorData12lastMatchEnd(
+    QV4::Heap::RegExpCtorData *self) {
+  return self->lastMatchEnd;
+}
+
+//  writes the data member int QV4::Heap::RegExpCtorData::lastMatchEnd
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap14RegExpCtorData12lastMatchEnd(
+    QV4::Heap::RegExpCtorData *self,
+    int value) {
+  self->lastMatchEnd = value;
+}

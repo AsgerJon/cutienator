@@ -58,3 +58,52 @@ bool ritual_take_QQmlFinalizerHook(
     void *call) {
   return static_cast<CuteQQmlFinalizerHook *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QQmlFinalizerHook::QQmlFinalizerHook()
+extern "C" Q_DECL_EXPORT
+QQmlFinalizerHook *ritual_ZN17QQmlFinalizerHookC1Ev() {
+  return new CuteQQmlFinalizerHook();
+}
+
+//  QList<QQmlFinalizerHook *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlFinalizerHook *> *ritual_list_make_QQmlFinalizerHook_ptr() {
+  return new QList<QQmlFinalizerHook *>();
+}
+
+//  void QList<QQmlFinalizerHook *>::append(const QQmlFinalizerHook * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlFinalizerHook_ptr(
+    QList<QQmlFinalizerHook *> *self,
+    QQmlFinalizerHook *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQmlFinalizerHook *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlFinalizerHook_ptr(
+    const QList<QQmlFinalizerHook *> *self) {
+  return self->size();
+}
+
+//  const QQmlFinalizerHook * &QList<QQmlFinalizerHook *>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QQmlFinalizerHook *ritual_list_at_QQmlFinalizerHook_ptr(
+    const QList<QQmlFinalizerHook *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQmlFinalizerHook *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlFinalizerHook_ptr(
+    QList<QQmlFinalizerHook *> *self) {
+  delete self;
+}

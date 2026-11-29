@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,7 +48,9 @@ class QAbstractProtocolHandler(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QAbstractProtocolHandler that has a ritual and that
   Python can call so far, 5 names in all: '_q_receiveReply', '_q_readyRead',
   'sendRequest', 'tryRemoveReply', 'setReply'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's QAbstractProtocolHandler
+  that Python can read are attributes, 4 in all: 'm_channel', 'm_reply',
+  'm_socket', 'm_connection'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -125,6 +129,15 @@ class QAbstractProtocolHandler(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractProtocolHandler, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_channel = Field()
+  m_reply = Field()
+  m_socket = Field()
+  m_connection = Field()
 
   #  Virtual Variables
 
@@ -132,9 +145,139 @@ class QAbstractProtocolHandler(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_channel.GET
+  def _getM_channel(self) -> Optional[QHttpNetworkConnectionChannel]:
+    """
+    Reads Qt's data member 'QHttpNetworkConnectionChannel *
+    QAbstractProtocolHandler::m_channel'.
+    """
+    #  reads the data member QHttpNetworkConnectionChannel *
+    #      QAbstractProtocolHandler::m_channel
+    address = self._callAs(
+        'QAbstractProtocolHandler',
+        'ritual_get_24QAbstractProtocolHandler9m_channel',
+    )
+    from . import QHttpNetworkConnectionChannel
+    return QHttpNetworkConnectionChannel._cuteAt(address)
+
+  @m_reply.GET
+  def _getM_reply(self) -> Optional[QHttpNetworkReply]:
+    """
+    Reads Qt's data member 'QHttpNetworkReply *
+    QAbstractProtocolHandler::m_reply'.
+    """
+    #  reads the data member QHttpNetworkReply *
+    #      QAbstractProtocolHandler::m_reply
+    address = self._callAs(
+        'QAbstractProtocolHandler',
+        'ritual_get_24QAbstractProtocolHandler7m_reply',
+    )
+    from . import QHttpNetworkReply
+    return QHttpNetworkReply._cuteAt(address)
+
+  @m_socket.GET
+  def _getM_socket(self) -> Optional[QIODevice]:
+    """
+    Reads Qt's data member 'QIODevice * QAbstractProtocolHandler::m_socket'.
+    """
+    #  reads the data member QIODevice * QAbstractProtocolHandler::m_socket
+    address = self._callAs(
+        'QAbstractProtocolHandler',
+        'ritual_get_24QAbstractProtocolHandler8m_socket',
+    )
+    from ..QtCore import QIODevice
+    return QIODevice._cuteAt(address)
+
+  @m_connection.GET
+  def _getM_connection(self) -> Optional[QHttpNetworkConnection]:
+    """
+    Reads Qt's data member 'QHttpNetworkConnection *
+    QAbstractProtocolHandler::m_connection'.
+    """
+    #  reads the data member QHttpNetworkConnection *
+    #      QAbstractProtocolHandler::m_connection
+    address = self._callAs(
+        'QAbstractProtocolHandler',
+        'ritual_get_24QAbstractProtocolHandler12m_connection',
+    )
+    from . import QHttpNetworkConnection
+    return QHttpNetworkConnection._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_channel.SET
+  def _setM_channel(self, value: QHttpNetworkConnectionChannel) -> None:
+    """
+    Writes Qt's data member 'QHttpNetworkConnectionChannel *
+    QAbstractProtocolHandler::m_channel'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QHttpNetworkConnectionChannel
+    if not isinstance(value, (QHttpNetworkConnectionChannel, NoneType)):
+      raise TypeException(
+          'm_channel', value, QHttpNetworkConnectionChannel, NoneType)
+    #  writes the data member QHttpNetworkConnectionChannel *
+    #      QAbstractProtocolHandler::m_channel
+    self._callAs(
+        'QAbstractProtocolHandler',
+        'ritual_set_24QAbstractProtocolHandler9m_channel',
+        self._addressOf(value),
+    )
+
+  @m_reply.SET
+  def _setM_reply(self, value: QHttpNetworkReply) -> None:
+    """
+    Writes Qt's data member 'QHttpNetworkReply *
+    QAbstractProtocolHandler::m_reply'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QHttpNetworkReply
+    if not isinstance(value, (QHttpNetworkReply, NoneType)):
+      raise TypeException('m_reply', value, QHttpNetworkReply, NoneType)
+    #  writes the data member QHttpNetworkReply *
+    #      QAbstractProtocolHandler::m_reply
+    self._callAs(
+        'QAbstractProtocolHandler',
+        'ritual_set_24QAbstractProtocolHandler7m_reply',
+        self._addressOf(value),
+    )
+
+  @m_socket.SET
+  def _setM_socket(self, value: QIODevice) -> None:
+    """
+    Writes Qt's data member 'QIODevice * QAbstractProtocolHandler::m_socket'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QIODevice
+    if not isinstance(value, (QIODevice, NoneType)):
+      raise TypeException('m_socket', value, QIODevice, NoneType)
+    #  writes the data member QIODevice * QAbstractProtocolHandler::m_socket
+    self._callAs(
+        'QAbstractProtocolHandler',
+        'ritual_set_24QAbstractProtocolHandler8m_socket',
+        self._addressOf(value),
+    )
+
+  @m_connection.SET
+  def _setM_connection(self, value: QHttpNetworkConnection) -> None:
+    """
+    Writes Qt's data member 'QHttpNetworkConnection *
+    QAbstractProtocolHandler::m_connection'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QHttpNetworkConnection
+    if not isinstance(value, (QHttpNetworkConnection, NoneType)):
+      raise TypeException(
+          'm_connection', value, QHttpNetworkConnection, NoneType)
+    #  writes the data member QHttpNetworkConnection *
+    #      QAbstractProtocolHandler::m_connection
+    self._callAs(
+        'QAbstractProtocolHandler',
+        'ritual_set_24QAbstractProtocolHandler12m_connection',
+        self._addressOf(value),
+    )
 
   @overload(QHttpNetworkReply)
   @overload(NoneType)

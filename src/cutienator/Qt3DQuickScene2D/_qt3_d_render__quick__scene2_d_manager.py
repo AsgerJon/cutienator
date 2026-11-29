@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObject
+from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -54,7 +57,11 @@ class Scene2DManager(QObject):
   'requestRender', 'requestRenderSync', 'doRenderSync', 'startIfInitialized',
   'stopAndClean', 'updateSizes', 'setItem', 'event', 'cleanup'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's Qt3DRender::Quick::Scene2DManager that
+  Python can read are attributes, 10 in all: 'm_rootItem', 'm_item',
+  'm_priv', 'm_id', 'm_renderPolicy', 'm_requested', 'm_initialized',
+  'm_renderSyncRequested', 'm_backendInitialized', 'm_mouseEnabled'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -113,12 +120,158 @@ class Scene2DManager(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Quick::Scene2DManager, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_rootItem = Field()
+  m_item = Field()
+  m_priv = Field()
+  m_id = Field()
+  m_renderPolicy = Field()
+  m_requested = Field()
+  m_initialized = Field()
+  m_renderSyncRequested = Field()
+  m_backendInitialized = Field()
+  m_mouseEnabled = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rootItem.GET
+  def _getM_rootItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem *
+    Qt3DRender::Quick::Scene2DManager::m_rootItem'.
+    """
+    #  reads the data member QQuickItem *
+    #      Qt3DRender::Quick::Scene2DManager::m_rootItem
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender5Quick14Scene2DManager10m_rootItem',
+    )
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @m_item.GET
+  def _getM_item(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem *
+    Qt3DRender::Quick::Scene2DManager::m_item'.
+    """
+    #  reads the data member QQuickItem *
+    #      Qt3DRender::Quick::Scene2DManager::m_item
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender5Quick14Scene2DManager6m_item',
+    )
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @m_priv.GET
+  def _getM_priv(self) -> Optional[Qt3DRender.Quick.QScene2DPrivate]:
+    """
+    Reads Qt's data member 'Qt3DRender::Quick::QScene2DPrivate *
+    Qt3DRender::Quick::Scene2DManager::m_priv'.
+    """
+    #  reads the data member QScene2DPrivate *
+    #      Qt3DRender::Quick::Scene2DManager::m_priv
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender5Quick14Scene2DManager6m_priv',
+    )
+    return Qt3DRender.Quick.QScene2DPrivate._cuteAt(address)
+
+  @m_id.GET
+  def _getM_id(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Quick::Scene2DManager::m_id' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DRender::Quick::Scene2DManager. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Quick::Scene2DManager::m_id
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender5Quick14Scene2DManager4m_id',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_renderPolicy.GET
+  def _getM_renderPolicy(self) -> Qt3DRender.Quick.QScene2D.RenderPolicy:
+    """
+    Reads Qt's data member 'Qt3DRender::Quick::QScene2D::RenderPolicy
+    Qt3DRender::Quick::Scene2DManager::m_renderPolicy'.
+    """
+    #  reads the data member QScene2D::RenderPolicy
+    #      Qt3DRender::Quick::Scene2DManager::m_renderPolicy
+    return Qt3DRender.Quick.QScene2D.RenderPolicy(self.uglySide.call(
+        'ritual_get_10Qt3DRender5Quick14Scene2DManager14m_renderPolicy',
+    ))
+
+  @m_requested.GET
+  def _getM_requested(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Quick::Scene2DManager::m_requested'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::Quick::Scene2DManager::m_requested
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender5Quick14Scene2DManager11m_requested',
+    )
+
+  @m_initialized.GET
+  def _getM_initialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Quick::Scene2DManager::m_initialized'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::Quick::Scene2DManager::m_initialized
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender5Quick14Scene2DManager13m_initialized',
+    )
+
+  @m_renderSyncRequested.GET
+  def _getM_renderSyncRequested(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Quick::Scene2DManager::m_renderSyncRequested'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::Quick::Scene2DManager::m_renderSyncRequested
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender5Quick14Scene2DManager21m_renderSyncRequest'
+        'ed',
+    )
+
+  @m_backendInitialized.GET
+  def _getM_backendInitialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Quick::Scene2DManager::m_backendInitialized'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::Quick::Scene2DManager::m_backendInitialized
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender5Quick14Scene2DManager20m_backendInitialize'
+        'd',
+    )
+
+  @m_mouseEnabled.GET
+  def _getM_mouseEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Quick::Scene2DManager::m_mouseEnabled'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::Quick::Scene2DManager::m_mouseEnabled
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender5Quick14Scene2DManager14m_mouseEnabled',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -146,6 +299,174 @@ class Scene2DManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rootItem.SET
+  def _setM_rootItem(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem *
+    Qt3DRender::Quick::Scene2DManager::m_rootItem'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('m_rootItem', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem *
+    #      Qt3DRender::Quick::Scene2DManager::m_rootItem
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender5Quick14Scene2DManager10m_rootItem',
+        self._addressOf(value),
+    )
+
+  @m_item.SET
+  def _setM_item(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem *
+    Qt3DRender::Quick::Scene2DManager::m_item'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('m_item', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem *
+    #      Qt3DRender::Quick::Scene2DManager::m_item
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender5Quick14Scene2DManager6m_item',
+        self._addressOf(value),
+    )
+
+  @m_priv.SET
+  def _setM_priv(self, value: Qt3DRender.Quick.QScene2DPrivate) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Quick::QScene2DPrivate *
+    Qt3DRender::Quick::Scene2DManager::m_priv'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Quick.QScene2DPrivate, NoneType)):
+      raise TypeException(
+          'm_priv', value, Qt3DRender.Quick.QScene2DPrivate, NoneType)
+    #  writes the data member QScene2DPrivate *
+    #      Qt3DRender::Quick::Scene2DManager::m_priv
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender5Quick14Scene2DManager6m_priv',
+        self._addressOf(value),
+    )
+
+  @m_id.SET
+  def _setM_id(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Quick::Scene2DManager::m_id'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_id', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Quick::Scene2DManager::m_id
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender5Quick14Scene2DManager4m_id',
+        self._valueOf(value),
+    )
+
+  @m_renderPolicy.SET
+  def _setM_renderPolicy(
+      self,
+      value: Qt3DRender.Quick.QScene2D.RenderPolicy,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Quick::QScene2D::RenderPolicy
+    Qt3DRender::Quick::Scene2DManager::m_renderPolicy'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.Quick.QScene2D.RenderPolicy):
+      raise TypeException(
+          'm_renderPolicy', value, Qt3DRender.Quick.QScene2D.RenderPolicy)
+    #  writes the data member QScene2D::RenderPolicy
+    #      Qt3DRender::Quick::Scene2DManager::m_renderPolicy
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender5Quick14Scene2DManager14m_renderPolicy',
+        value.value,
+    )
+
+  @m_requested.SET
+  def _setM_requested(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Quick::Scene2DManager::m_requested'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_requested', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::Quick::Scene2DManager::m_requested
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender5Quick14Scene2DManager11m_requested', value,
+    )
+
+  @m_initialized.SET
+  def _setM_initialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Quick::Scene2DManager::m_initialized'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_initialized', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::Quick::Scene2DManager::m_initialized
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender5Quick14Scene2DManager13m_initialized',
+        value,
+    )
+
+  @m_renderSyncRequested.SET
+  def _setM_renderSyncRequested(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Quick::Scene2DManager::m_renderSyncRequested'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_renderSyncRequested', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::Quick::Scene2DManager::m_renderSyncRequested
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender5Quick14Scene2DManager21m_renderSyncRequest'
+        'ed',
+        value,
+    )
+
+  @m_backendInitialized.SET
+  def _setM_backendInitialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Quick::Scene2DManager::m_backendInitialized'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_backendInitialized', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::Quick::Scene2DManager::m_backendInitialized
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender5Quick14Scene2DManager20m_backendInitialize'
+        'd',
+        value,
+    )
+
+  @m_mouseEnabled.SET
+  def _setM_mouseEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Quick::Scene2DManager::m_mouseEnabled'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_mouseEnabled', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::Quick::Scene2DManager::m_mouseEnabled
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender5Quick14Scene2DManager14m_mouseEnabled',
+        value,
+    )
 
   @overload(QQuickItem)
   @overload(NoneType)

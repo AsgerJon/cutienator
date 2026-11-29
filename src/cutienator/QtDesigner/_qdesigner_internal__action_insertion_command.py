@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -56,7 +58,10 @@ class ActionInsertionCommand(qdesigner_internal.QDesignerFormWindowCommand):
 
   Every function of Qt's qdesigner_internal::ActionInsertionCommand that has
   a ritual and that Python can call so far, 1 name in all: 'init'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  qdesigner_internal::ActionInsertionCommand that Python can read are
+  attributes, 4 in all: 'm_parentWidget', 'm_action', 'm_beforeAction',
+  'm_update'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -97,6 +102,16 @@ class ActionInsertionCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::ActionInsertionCommand,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_parentWidget = Field()
+  m_action = Field()
+  m_beforeAction = Field()
+  m_update = Field()
 
   #  Virtual Variables
 
@@ -104,9 +119,134 @@ class ActionInsertionCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_parentWidget.GET
+  def _getM_parentWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget *
+    qdesigner_internal::ActionInsertionCommand::m_parentWidget'.
+    """
+    #  reads the data member QWidget *
+    #      qdesigner_internal::ActionInsertionCommand::m_parentWidget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal22ActionInsertionCommand14m_parentW'
+        'idget',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
+  @m_action.GET
+  def _getM_action(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    qdesigner_internal::ActionInsertionCommand::m_action'.
+    """
+    #  reads the data member QAction *
+    #      qdesigner_internal::ActionInsertionCommand::m_action
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal22ActionInsertionCommand8m_action',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_beforeAction.GET
+  def _getM_beforeAction(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    qdesigner_internal::ActionInsertionCommand::m_beforeAction'.
+    """
+    #  reads the data member QAction *
+    #      qdesigner_internal::ActionInsertionCommand::m_beforeAction
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal22ActionInsertionCommand14m_beforeA'
+        'ction',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_update.GET
+  def _getM_update(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    qdesigner_internal::ActionInsertionCommand::m_update'.
+    """
+    #  reads the data member bool
+    #      qdesigner_internal::ActionInsertionCommand::m_update
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal22ActionInsertionCommand8m_update',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_parentWidget.SET
+  def _setM_parentWidget(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget *
+    qdesigner_internal::ActionInsertionCommand::m_parentWidget'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QWidget
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('m_parentWidget', value, QWidget, NoneType)
+    #  writes the data member QWidget *
+    #      qdesigner_internal::ActionInsertionCommand::m_parentWidget
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal22ActionInsertionCommand14m_parentW'
+        'idget',
+        self._addressOf(value),
+    )
+
+  @m_action.SET
+  def _setM_action(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    qdesigner_internal::ActionInsertionCommand::m_action'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_action', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      qdesigner_internal::ActionInsertionCommand::m_action
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal22ActionInsertionCommand8m_action',
+        self._addressOf(value),
+    )
+
+  @m_beforeAction.SET
+  def _setM_beforeAction(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    qdesigner_internal::ActionInsertionCommand::m_beforeAction'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_beforeAction', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      qdesigner_internal::ActionInsertionCommand::m_beforeAction
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal22ActionInsertionCommand14m_beforeA'
+        'ction',
+        self._addressOf(value),
+    )
+
+  @m_update.SET
+  def _setM_update(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    qdesigner_internal::ActionInsertionCommand::m_update'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_update', value, bool)
+    #  writes the data member bool
+    #      qdesigner_internal::ActionInsertionCommand::m_update
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal22ActionInsertionCommand8m_update',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -560,3 +560,24 @@ qint64 ritual_own_ZNK38QNonContiguousByteDeviceRingBufferImpl3posEv(
     const QNonContiguousByteDeviceRingBufferImpl *self) {
   return self->QNonContiguousByteDeviceRingBufferImpl::pos();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qint64
+//      QNonContiguousByteDeviceRingBufferImpl::currentPosition
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_38QNonContiguousByteDeviceRingBufferImpl15currentPosition(
+    QNonContiguousByteDeviceRingBufferImpl *self) {
+  return self->currentPosition;
+}
+
+//  writes the data member qint64
+//      QNonContiguousByteDeviceRingBufferImpl::currentPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QNonContiguousByteDeviceRingBufferImpl15currentPosition(
+    QNonContiguousByteDeviceRingBufferImpl *self,
+    qint64 value) {
+  self->currentPosition = value;
+}

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -48,7 +50,9 @@ class QQuickShapeSoftwareRenderNode(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQuickShapeSoftwareRenderNode that has a ritual and
   that Python can call so far, 5 names in all: 'render', 'releaseResources',
   'changedStates', 'flags', 'rect'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickShapeSoftwareRenderNode that
+  Python can read are attributes, 2 in all: 'm_item', 'm_boundingRect'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,12 +102,50 @@ class QQuickShapeSoftwareRenderNode(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickShapeSoftwareRenderNode, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_item = Field()
+  m_boundingRect = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_item.GET
+  def _getM_item(self) -> Optional[QQuickShape]:
+    """
+    Reads Qt's data member 'QQuickShape *
+    QQuickShapeSoftwareRenderNode::m_item'.
+    """
+    #  reads the data member QQuickShape *
+    #      QQuickShapeSoftwareRenderNode::m_item
+    address = self.uglySide.call(
+        'ritual_get_29QQuickShapeSoftwareRenderNode6m_item',
+    )
+    from . import QQuickShape
+    return QQuickShape._cuteAt(address)
+
+  @m_boundingRect.GET
+  def _getM_boundingRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF
+    QQuickShapeSoftwareRenderNode::m_boundingRect' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickShapeSoftwareRenderNode. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRectF
+    #      QQuickShapeSoftwareRenderNode::m_boundingRect
+    address = self.uglySide.call(
+        'ritual_get_29QQuickShapeSoftwareRenderNode14m_boundingRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
 
   def changedStates(self) -> QSGRenderNode.StateFlags:
     """
@@ -169,6 +211,40 @@ class QQuickShapeSoftwareRenderNode(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_item.SET
+  def _setM_item(self, value: QQuickShape) -> None:
+    """
+    Writes Qt's data member 'QQuickShape *
+    QQuickShapeSoftwareRenderNode::m_item'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickShape
+    if not isinstance(value, (QQuickShape, NoneType)):
+      raise TypeException('m_item', value, QQuickShape, NoneType)
+    #  writes the data member QQuickShape *
+    #      QQuickShapeSoftwareRenderNode::m_item
+    self.uglySide.call(
+        'ritual_set_29QQuickShapeSoftwareRenderNode6m_item',
+        self._addressOf(value),
+    )
+
+  @m_boundingRect.SET
+  def _setM_boundingRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF
+    QQuickShapeSoftwareRenderNode::m_boundingRect'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_boundingRect', value, QRectF)
+    #  writes the data member QRectF
+    #      QQuickShapeSoftwareRenderNode::m_boundingRect
+    self.uglySide.call(
+        'ritual_set_29QQuickShapeSoftwareRenderNode14m_boundingRect',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

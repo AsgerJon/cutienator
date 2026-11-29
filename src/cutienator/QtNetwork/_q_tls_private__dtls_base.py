@@ -17,6 +17,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from . import QDtlsClientVerifier
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -41,8 +42,8 @@ class DtlsBase(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QTlsPrivate::DtlsBase that has a ritual and that
   Python can call so far, 6 names in all: 'errorString', 'clearDtlsError',
   'setConfiguration', 'configuration', 'setCookieGeneratorParameters',
-  'cookieGeneratorParameters'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  'cookieGeneratorParameters'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -289,6 +290,19 @@ class DtlsBase(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QTlsPrivate::DtlsBase::DtlsBase()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtlsprivate-dtlsbase.html#DtlsBase
+    """
+    #  QTlsPrivate::DtlsBase::DtlsBase()
+    self._noteCreation(DtlsBase, lambda: Rituals.call(
+        'ritual_ZN11QTlsPrivate8DtlsBaseC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

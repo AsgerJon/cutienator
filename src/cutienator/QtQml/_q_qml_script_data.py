@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -32,7 +34,9 @@ class QQmlScriptData(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QQmlScriptData yet. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QQmlScriptData that Python
+  can read are attributes, 2 in all: 'url', 'urlString'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,6 +88,13 @@ class QQmlScriptData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlScriptData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  url = Field()
+  urlString = Field()
 
   #  Virtual Variables
 
@@ -91,9 +102,54 @@ class QQmlScriptData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @url.GET
+  def _getUrl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQmlScriptData::url' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlScriptData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QUrl QQmlScriptData::url
+    address = self.uglySide.call('ritual_get_14QQmlScriptData3url')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @urlString.GET
+  def _getUrlString(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlScriptData::urlString'.
+    """
+    #  reads the data member QString QQmlScriptData::urlString
+    return self.uglySide.call('ritual_get_14QQmlScriptData9urlString')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @url.SET
+  def _setUrl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQmlScriptData::url'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('url', value, QUrl)
+    #  writes the data member QUrl QQmlScriptData::url
+    self.uglySide.call(
+        'ritual_set_14QQmlScriptData3url', self._valueOf(value),
+    )
+
+  @urlString.SET
+  def _setUrlString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlScriptData::urlString'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('urlString', value, str)
+    #  writes the data member QString QQmlScriptData::urlString
+    self.uglySide.call('ritual_set_14QQmlScriptData9urlString', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

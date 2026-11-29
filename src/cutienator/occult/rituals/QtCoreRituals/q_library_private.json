@@ -12,6 +12,34 @@
     "ritual_ZN15QLibraryPrivateD1Ev": ["nothing", "address"],
     "ritual_ZN15QLibraryPrivate14mergeLoadHintsE6QFlagsIN8QLibrary8LoadHintEE": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_15QLibraryPrivate8fileName": ["text", "address"],
+    "ritual_get_15QLibraryPrivate11fullVersion": ["text", "address"],
+    "ritual_get_15QLibraryPrivate8metaData": ["address", "address"],
+    "ritual_set_15QLibraryPrivate8metaData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QLibraryPrivate11errorString": ["text", "address"],
+    "ritual_set_15QLibraryPrivate11errorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_15QLibraryPrivate17qualifiedFileName": ["text", "address"],
+    "ritual_set_15QLibraryPrivate17qualifiedFileName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_15QLibraryPrivate12loadHintsInt": ["address", "address"],
+    "ritual_set_15QLibraryPrivate12loadHintsInt": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QLibraryPrivate15libraryRefCount": ["address", "address"],
+    "ritual_set_15QLibraryPrivate15libraryRefCount": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QLibraryPrivate18libraryUnloadCount": [
+      "address", "address"
+    ],
+    "ritual_set_15QLibraryPrivate18libraryUnloadCount": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -233,3 +233,118 @@ void ritual_drop_QQmlJSCompilePass_State__QQmlJSCompilePass_VirtualRegisters(
     QQmlJSCompilePass::VirtualRegisters *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlJSCompilePass::State::State()
+extern "C" Q_DECL_EXPORT
+QQmlJSCompilePass::State *ritual_ZN17QQmlJSCompilePass5StateC1Ev() {
+  return new QQmlJSCompilePass::State();
+}
+
+//  QQmlJSCompilePass::State::State(const QQmlJSCompilePass::State &other)
+extern "C" Q_DECL_EXPORT
+QQmlJSCompilePass::State *ritual_ZN17QQmlJSCompilePass5StateC1ERKS0_(
+    const QQmlJSCompilePass::State *other) {
+  return new QQmlJSCompilePass::State(*other);
+}
+
+//  reads the data member QQmlJSRegisterContent
+//      QQmlJSCompilePass::State::m_changedRegister
+extern "C" Q_DECL_EXPORT
+QQmlJSRegisterContent *ritual_get_17QQmlJSCompilePass5State17m_changedRegister(
+    QQmlJSCompilePass::State *self) {
+  return &self->m_changedRegister;
+}
+
+//  writes the data member QQmlJSRegisterContent
+//      QQmlJSCompilePass::State::m_changedRegister
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlJSCompilePass5State17m_changedRegister(
+    QQmlJSCompilePass::State *self,
+    const QQmlJSRegisterContent *value) {
+  self->m_changedRegister = *value;
+}
+
+//  reads the data member int
+//      QQmlJSCompilePass::State::m_changedRegisterIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QQmlJSCompilePass5State22m_changedRegisterIndex(
+    QQmlJSCompilePass::State *self) {
+  return self->m_changedRegisterIndex;
+}
+
+//  writes the data member int
+//      QQmlJSCompilePass::State::m_changedRegisterIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlJSCompilePass5State22m_changedRegisterIndex(
+    QQmlJSCompilePass::State *self,
+    int value) {
+  self->m_changedRegisterIndex = value;
+}
+
+//  reads the data member bool
+//      QQmlJSCompilePass::State::m_hasInternalSideEffects
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQmlJSCompilePass5State24m_hasInternalSideEffects(
+    QQmlJSCompilePass::State *self) {
+  return self->m_hasInternalSideEffects;
+}
+
+//  writes the data member bool
+//      QQmlJSCompilePass::State::m_hasInternalSideEffects
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlJSCompilePass5State24m_hasInternalSideEffects(
+    QQmlJSCompilePass::State *self,
+    bool value) {
+  self->m_hasInternalSideEffects = value;
+}
+
+//  reads the data member bool
+//      QQmlJSCompilePass::State::m_hasExternalSideEffects
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQmlJSCompilePass5State24m_hasExternalSideEffects(
+    QQmlJSCompilePass::State *self) {
+  return self->m_hasExternalSideEffects;
+}
+
+//  writes the data member bool
+//      QQmlJSCompilePass::State::m_hasExternalSideEffects
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlJSCompilePass5State24m_hasExternalSideEffects(
+    QQmlJSCompilePass::State *self,
+    bool value) {
+  self->m_hasExternalSideEffects = value;
+}
+
+//  reads the data member bool QQmlJSCompilePass::State::m_isRename
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQmlJSCompilePass5State10m_isRename(
+    QQmlJSCompilePass::State *self) {
+  return self->m_isRename;
+}
+
+//  writes the data member bool QQmlJSCompilePass::State::m_isRename
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlJSCompilePass5State10m_isRename(
+    QQmlJSCompilePass::State *self,
+    bool value) {
+  self->m_isRename = value;
+}
+
+//  reads the data member bool QQmlJSCompilePass::State::m_isShadowable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQmlJSCompilePass5State14m_isShadowable(
+    QQmlJSCompilePass::State *self) {
+  return self->m_isShadowable;
+}
+
+//  writes the data member bool QQmlJSCompilePass::State::m_isShadowable
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlJSCompilePass5State14m_isShadowable(
+    QQmlJSCompilePass::State *self,
+    bool value) {
+  self->m_isShadowable = value;
+}

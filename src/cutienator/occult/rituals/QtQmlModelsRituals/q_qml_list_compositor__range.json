@@ -22,6 +22,33 @@
     ],
     "ritual_ZNK18QQmlListCompositor5Range7prependEv": ["bool", "address"],
     "ritual_ZNK18QQmlListCompositor5Range6appendEv": ["bool", "address"],
-    "ritual_ZN18QQmlListCompositor5RangeD1Ev": ["nothing", "address"]
+    "ritual_ZN18QQmlListCompositor5RangeD1Ev": ["nothing", "address"],
+    "ritual_ZN18QQmlListCompositor5RangeC1ERKS0_": ["address", "address"],
+    "ritual_get_18QQmlListCompositor5Range4next": ["address", "address"],
+    "ritual_set_18QQmlListCompositor5Range4next": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQmlListCompositor5Range8previous": ["address", "address"],
+    "ritual_set_18QQmlListCompositor5Range8previous": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQmlListCompositor5Range4list": ["address", "address"],
+    "ritual_set_18QQmlListCompositor5Range4list": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQmlListCompositor5Range5index": ["int", "address"],
+    "ritual_set_18QQmlListCompositor5Range5index": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQmlListCompositor5Range5count": ["int", "address"],
+    "ritual_set_18QQmlListCompositor5Range5count": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQmlListCompositor5Range5flags": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QQmlListCompositor5Range5flags": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

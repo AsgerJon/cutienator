@@ -135,6 +135,12 @@
     ],
     "ritual_drop_QPlatformMediaCaptureSession__std_vector_QPlatformVideoSource": [
       "nothing", "address"
+    ],
+    "ritual_get_28QPlatformMediaCaptureSession9m_session": [
+      "address", "address"
+    ],
+    "ritual_set_28QPlatformMediaCaptureSession9m_session": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -5,6 +5,130 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN20QQuickControlPrivate9ExtraDataD1Ev": ["nothing", "address"]
+    "ritual_ZN20QQuickControlPrivate9ExtraDataD1Ev": ["nothing", "address"],
+    "ritual_ZN20QQuickControlPrivate9ExtraDataC1Ev": ["address"],
+    "ritual_ZN20QQuickControlPrivate9ExtraDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_20QQuickControlPrivate9ExtraData13hasTopPadding": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQuickControlPrivate9ExtraData13hasTopPadding": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickControlPrivate9ExtraData14hasLeftPadding": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQuickControlPrivate9ExtraData14hasLeftPadding": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickControlPrivate9ExtraData15hasRightPadding": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQuickControlPrivate9ExtraData15hasRightPadding": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickControlPrivate9ExtraData16hasBottomPadding": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQuickControlPrivate9ExtraData16hasBottomPadding": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickControlPrivate9ExtraData17hasBaselineOffset": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQuickControlPrivate9ExtraData17hasBaselineOffset": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickControlPrivate9ExtraData11hasTopInset": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQuickControlPrivate9ExtraData11hasTopInset": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickControlPrivate9ExtraData12hasLeftInset": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQuickControlPrivate9ExtraData12hasLeftInset": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickControlPrivate9ExtraData13hasRightInset": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQuickControlPrivate9ExtraData13hasRightInset": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickControlPrivate9ExtraData14hasBottomInset": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQuickControlPrivate9ExtraData14hasBottomInset": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickControlPrivate9ExtraData18hasBackgroundWidth": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQuickControlPrivate9ExtraData18hasBackgroundWidth": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickControlPrivate9ExtraData19hasBackgroundHeight": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQuickControlPrivate9ExtraData19hasBackgroundHeight": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickControlPrivate9ExtraData10topPadding": [
+      "double", "address"
+    ],
+    "ritual_set_20QQuickControlPrivate9ExtraData10topPadding": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QQuickControlPrivate9ExtraData11leftPadding": [
+      "double", "address"
+    ],
+    "ritual_set_20QQuickControlPrivate9ExtraData11leftPadding": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QQuickControlPrivate9ExtraData12rightPadding": [
+      "double", "address"
+    ],
+    "ritual_set_20QQuickControlPrivate9ExtraData12rightPadding": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QQuickControlPrivate9ExtraData13bottomPadding": [
+      "double", "address"
+    ],
+    "ritual_set_20QQuickControlPrivate9ExtraData13bottomPadding": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QQuickControlPrivate9ExtraData8topInset": [
+      "double", "address"
+    ],
+    "ritual_set_20QQuickControlPrivate9ExtraData8topInset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QQuickControlPrivate9ExtraData9leftInset": [
+      "double", "address"
+    ],
+    "ritual_set_20QQuickControlPrivate9ExtraData9leftInset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QQuickControlPrivate9ExtraData10rightInset": [
+      "double", "address"
+    ],
+    "ritual_set_20QQuickControlPrivate9ExtraData10rightInset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QQuickControlPrivate9ExtraData11bottomInset": [
+      "double", "address"
+    ],
+    "ritual_set_20QQuickControlPrivate9ExtraData11bottomInset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QQuickControlPrivate9ExtraData13requestedFont": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickControlPrivate9ExtraData13requestedFont": [
+      "nothing", "address", "address"
+    ]
   }
 }

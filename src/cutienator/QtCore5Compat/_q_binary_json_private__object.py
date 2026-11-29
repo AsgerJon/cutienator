@@ -16,9 +16,11 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QBinaryJsonPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -43,9 +45,8 @@ class Object(QBinaryJsonPrivate.Base):
   -----------
 
   Every function of Qt's QBinaryJsonPrivate::Object that has a ritual and
-  that Python can call so far, 2 names in all: 'entryAt', 'indexOf'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  that Python can call so far, 2 names in all: 'entryAt', 'indexOf'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,7 +61,7 @@ class Object(QBinaryJsonPrivate.Base):
   What has no ritual
   ------------------
 
-  1 of the 5 functions Qt declares: 1 leans on 'QBinaryJsonPrivate.
+  1 of the 7 functions Qt declares: 1 leans on 'QBinaryJsonPrivate.
 
   What to expect
   --------------
@@ -178,9 +179,57 @@ class Object(QBinaryJsonPrivate.Base):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Object:
+    """
+    Gives a new QBinaryJsonPrivate::Object made by Qt's copy constructor: a
+    C++ QBinaryJsonPrivate::Object of its own, which Python owns, holding
+    what this one holds.
+    """
+    return Object(self)
+
+  def __deepcopy__(self, memo: dict) -> Object:
+    """As '__copy__': C++ copies a QBinaryJsonPrivate::Object whole."""
+    return Object(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QBinaryJsonPrivate::Object::Object()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbinaryjsonprivate-object.html#Object
+    """
+    #  QBinaryJsonPrivate::Object::Object()
+    self._noteCreation(Object, lambda: Rituals.call(
+        'ritual_ZN18QBinaryJsonPrivate6ObjectC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Object) -> None:
+    """
+    Notes what was given, for Qt's 'QBinaryJsonPrivate::Object::Object(const
+    QBinaryJsonPrivate::Object &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbinaryjsonprivate-object.html#Object
+
+    Parameters
+    ----------
+
+    other : Object
+      Passed on as a value: Qt reads the C++ QBinaryJsonPrivate::Object,
+      which stays Python's own.
+    """
+    #  QBinaryJsonPrivate::Object::Object(const QBinaryJsonPrivate::Object
+    #      &other)
+    self._noteCreation(Object, lambda: Rituals.call(
+        'ritual_ZN18QBinaryJsonPrivate6ObjectC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

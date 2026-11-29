@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class CppQVPieModelMapper(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class CppQVPieModelMapper(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's CppQVPieModelMapper yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's CppQVPieModelMapper yet. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,7 +48,7 @@ class CppQVPieModelMapper(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -101,9 +105,59 @@ class CppQVPieModelMapper(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> CppQVPieModelMapper:
+    """
+    Gives a new CppQVPieModelMapper made by Qt's copy constructor: a C++
+    CppQVPieModelMapper of its own, which Python owns, holding what this one
+    holds.
+    """
+    return CppQVPieModelMapper(self)
+
+  def __deepcopy__(self, memo: dict) -> CppQVPieModelMapper:
+    """As '__copy__': C++ copies a CppQVPieModelMapper whole."""
+    return CppQVPieModelMapper(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'CppQVPieModelMapper::CppQVPieModelMapper()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/cppqvpiemodelmapper.html#CppQVPieModelMapper
+    """
+    #  CppQVPieModelMapper::CppQVPieModelMapper()
+    self._noteCreation(CppQVPieModelMapper, lambda: Rituals.call(
+        'ritual_ZN19CppQVPieModelMapperC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: CppQVPieModelMapper) -> None:
+    """
+    Notes what was given, for Qt's
+    'CppQVPieModelMapper::CppQVPieModelMapper(const CppQVPieModelMapper
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/cppqvpiemodelmapper.html#CppQVPieModelMapper
+
+    Parameters
+    ----------
+
+    other : CppQVPieModelMapper
+      Passed on as a value: Qt reads the C++ CppQVPieModelMapper, which stays
+      Python's own.
+    """
+    #  CppQVPieModelMapper::CppQVPieModelMapper(const CppQVPieModelMapper
+    #      &other)
+    self._noteCreation(CppQVPieModelMapper, lambda: Rituals.call(
+        'ritual_ZN19CppQVPieModelMapperC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

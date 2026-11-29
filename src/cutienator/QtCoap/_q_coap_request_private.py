@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -47,7 +49,9 @@ class QCoapRequestPrivate(QCoapMessagePrivate):
   Every function of Qt's QCoapRequestPrivate that has a ritual and that
   Python can call so far, 4 names in all: 'clone', 'setUrl', 'adjustUrl',
   'createRequest'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  of another class that gives one back. The data members of Qt's
+  QCoapRequestPrivate that Python can read are attributes, 3 in all: 'uri',
+  'proxyUri', 'method'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -144,12 +148,55 @@ class QCoapRequestPrivate(QCoapMessagePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCoapRequestPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  uri = Field()
+  proxyUri = Field()
+  method = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @uri.GET
+  def _getUri(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QCoapRequestPrivate::uri' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QCoapRequestPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QUrl QCoapRequestPrivate::uri
+    address = self.uglySide.call('ritual_get_19QCoapRequestPrivate3uri')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @proxyUri.GET
+  def _getProxyUri(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QCoapRequestPrivate::proxyUri' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QCoapRequestPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QUrl QCoapRequestPrivate::proxyUri
+    address = self.uglySide.call('ritual_get_19QCoapRequestPrivate8proxyUri')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @method.GET
+  def _getMethod(self) -> QtCoap.Method:
+    """
+    Reads Qt's data member 'QtCoap::Method QCoapRequestPrivate::method'.
+    """
+    #  reads the data member QtCoap::Method QCoapRequestPrivate::method
+    return QtCoap.Method(self.uglySide.call(
+        'ritual_get_19QCoapRequestPrivate6method',
+    ))
 
   def clone(self) -> Optional[QCoapRequestPrivate]:
     """
@@ -171,6 +218,47 @@ class QCoapRequestPrivate(QCoapMessagePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @uri.SET
+  def _setUri(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QCoapRequestPrivate::uri'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('uri', value, QUrl)
+    #  writes the data member QUrl QCoapRequestPrivate::uri
+    self.uglySide.call(
+        'ritual_set_19QCoapRequestPrivate3uri', self._valueOf(value),
+    )
+
+  @proxyUri.SET
+  def _setProxyUri(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QCoapRequestPrivate::proxyUri'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('proxyUri', value, QUrl)
+    #  writes the data member QUrl QCoapRequestPrivate::proxyUri
+    self.uglySide.call(
+        'ritual_set_19QCoapRequestPrivate8proxyUri', self._valueOf(value),
+    )
+
+  @method.SET
+  def _setMethod(self, value: QtCoap.Method) -> None:
+    """
+    Writes Qt's data member 'QtCoap::Method QCoapRequestPrivate::method'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtCoap.Method):
+      raise TypeException('method', value, QtCoap.Method)
+    #  writes the data member QtCoap::Method QCoapRequestPrivate::method
+    self.uglySide.call(
+        'ritual_set_19QCoapRequestPrivate6method', value.value,
+    )
 
   @overload(QUrl)
   def setUrl(self, url: QUrl) -> None:

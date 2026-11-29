@@ -17,8 +17,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from ..QtCore import QList
 
 
 class TemplateObject(CuteMixin, metaclass=MetaCute):
@@ -35,8 +39,10 @@ class TemplateObject(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::Compiler::TemplateObject that has a ritual and
-  that Python can call so far, 1 name in all: '__eq__'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  that Python can call so far, 1 name in all: '__eq__'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QV4::Compiler::TemplateObject that Python can read are attributes, 2 in
+  all: 'strings', 'rawStrings'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,6 +87,13 @@ class TemplateObject(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Compiler::TemplateObject, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  strings = Field()
+  rawStrings = Field()
 
   #  Virtual Variables
 
@@ -88,9 +101,77 @@ class TemplateObject(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @strings.GET
+  def _getStrings(self) -> QList['quint32']:
+    """
+    Reads Qt's data member 'QList<uint>
+    QV4::Compiler::TemplateObject::strings' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QV4::Compiler::TemplateObject. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<uint>
+    #      QV4::Compiler::TemplateObject::strings
+    address = self.uglySide.call(
+        'ritual_get_3QV48Compiler14TemplateObject7strings',
+    )
+    return QList['quint32']._cuteInside(address, self)
+
+  @rawStrings.GET
+  def _getRawStrings(self) -> QList['quint32']:
+    """
+    Reads Qt's data member 'QList<uint>
+    QV4::Compiler::TemplateObject::rawStrings' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QV4::Compiler::TemplateObject. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<uint>
+    #      QV4::Compiler::TemplateObject::rawStrings
+    address = self.uglySide.call(
+        'ritual_get_3QV48Compiler14TemplateObject10rawStrings',
+    )
+    return QList['quint32']._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @strings.SET
+  def _setStrings(self, value: QList['quint32']) -> None:
+    """
+    Writes Qt's data member 'QList<uint>
+    QV4::Compiler::TemplateObject::strings'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['quint32'](value)
+    if not isinstance(value, QList['quint32']):
+      raise TypeException('strings', value, QList['quint32'])
+    #  writes the data member QList<uint>
+    #      QV4::Compiler::TemplateObject::strings
+    self.uglySide.call(
+        'ritual_set_3QV48Compiler14TemplateObject7strings',
+        self._valueOf(value),
+    )
+
+  @rawStrings.SET
+  def _setRawStrings(self, value: QList['quint32']) -> None:
+    """
+    Writes Qt's data member 'QList<uint>
+    QV4::Compiler::TemplateObject::rawStrings'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['quint32'](value)
+    if not isinstance(value, QList['quint32']):
+      raise TypeException('rawStrings', value, QList['quint32'])
+    #  writes the data member QList<uint>
+    #      QV4::Compiler::TemplateObject::rawStrings
+    self.uglySide.call(
+        'ritual_set_3QV48Compiler14TemplateObject10rawStrings',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -99,6 +180,18 @@ class TemplateObject(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> TemplateObject:
+    """
+    Gives a new QV4::Compiler::TemplateObject made by Qt's copy constructor:
+    a C++ QV4::Compiler::TemplateObject of its own, which Python owns,
+    holding what this one holds.
+    """
+    return TemplateObject(self)
+
+  def __deepcopy__(self, memo: dict) -> TemplateObject:
+    """As '__copy__': C++ copies a QV4::Compiler::TemplateObject whole."""
+    return TemplateObject(self)
 
   @overload(THIS)
   def __eq__(self, other: TemplateObject) -> bool:
@@ -136,6 +229,45 @@ class TemplateObject(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Compiler::TemplateObject::TemplateObject()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compiler-templateobject.html#TemplateObject
+    """
+    #  QV4::Compiler::TemplateObject::TemplateObject()
+    self._noteCreation(TemplateObject, lambda: Rituals.call(
+        'ritual_ZN3QV48Compiler14TemplateObjectC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: TemplateObject) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Compiler::TemplateObject::TemplateObject(const
+    QV4::Compiler::TemplateObject &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compiler-templateobject.html#TemplateObject
+
+    Parameters
+    ----------
+
+    other : TemplateObject
+      Passed on as a value: Qt reads the C++ QV4::Compiler::TemplateObject,
+      which stays Python's own.
+    """
+    #  QV4::Compiler::TemplateObject::TemplateObject(const
+    #      QV4::Compiler::TemplateObject &other)
+    self._noteCreation(TemplateObject, lambda: Rituals.call(
+        'ritual_ZN3QV48Compiler14TemplateObjectC1ERKS1_',
+        self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -155,3 +287,17 @@ class TemplateObject(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QV4::Compiler::TemplateObject>': the list of
+#  QV4::Compiler::TemplateObject, which 'QList[TemplateObject]' gives. It is
+#  made here, so that there is one as soon as there can be a
+#  QV4::Compiler::TemplateObject.
+QList.createKind(
+    TemplateObject, 'value',
+    make='ritual_list_make_QV4__Compiler__TemplateObject',
+    add='ritual_list_add_QV4__Compiler__TemplateObject',
+    size='ritual_list_size_QV4__Compiler__TemplateObject',
+    at='ritual_list_at_QV4__Compiler__TemplateObject',
+    drop='ritual_list_drop_QV4__Compiler__TemplateObject',
+)

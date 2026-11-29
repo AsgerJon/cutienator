@@ -22,6 +22,18 @@
     ],
     "ritual_own_ZN10Qt3DExtras37QNormalDiffuseMapAlphaMaterialPrivate4initEv": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DExtras37QNormalDiffuseMapAlphaMaterialPrivate15m_alphaCoverage": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras37QNormalDiffuseMapAlphaMaterialPrivate15m_alphaCoverage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras37QNormalDiffuseMapAlphaMaterialPrivate11m_depthTest": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras37QNormalDiffuseMapAlphaMaterialPrivate11m_depthTest": [
+      "nothing", "address", "address"
     ]
   }
 }

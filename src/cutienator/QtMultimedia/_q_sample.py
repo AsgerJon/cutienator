@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -53,8 +56,10 @@ class QSample(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSample that has a ritual and that Python can call
   so far, 7 names in all: 'state', 'data', 'format', 'frameCount',
-  'setError', 'setData', 'clearParent'. It can be made from Python, in 3
-  ways; see '__init__'.
+  'setError', 'setData', 'clearParent'. It can be made from Python, in 4
+  ways; see '__init__'. The data members of Qt's QSample that Python can read
+  are attributes, 5 in all: 'm_parent', 'm_soundData', 'm_audioFormat',
+  'm_url', 'm_state'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -114,12 +119,74 @@ class QSample(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSample, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_parent = Field()
+  m_soundData = Field()
+  m_audioFormat = Field()
+  m_url = Field()
+  m_state = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_parent.GET
+  def _getM_parent(self) -> Optional[QSampleCache]:
+    """
+    Reads Qt's data member 'QSampleCache * QSample::m_parent'.
+    """
+    #  reads the data member QSampleCache * QSample::m_parent
+    address = self.uglySide.call('ritual_get_7QSample8m_parent')
+    from . import QSampleCache
+    return QSampleCache._cuteAt(address)
+
+  @m_soundData.GET
+  def _getM_soundData(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QSample::m_soundData' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QSample. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray QSample::m_soundData
+    address = self.uglySide.call('ritual_get_7QSample11m_soundData')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_audioFormat.GET
+  def _getM_audioFormat(self) -> QAudioFormat:
+    """
+    Reads Qt's data member 'QAudioFormat QSample::m_audioFormat' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSample. It keeps this object alive while it is held.
+    """
+    #  reads the data member QAudioFormat QSample::m_audioFormat
+    address = self.uglySide.call('ritual_get_7QSample13m_audioFormat')
+    from . import QAudioFormat
+    return QAudioFormat._cuteInside(address, self)
+
+  @m_url.GET
+  def _getM_url(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QSample::m_url'.
+    """
+    #  reads the data member const QUrl QSample::m_url
+    address = self.uglySide.call('ritual_get_7QSample5m_url')
+    from ..QtCore import QUrl
+    return QUrl._cuteOwning(address)
+
+  @m_state.GET
+  def _getM_state(self) -> State:
+    """
+    Reads Qt's data member 'QSample::State QSample::m_state'.
+    """
+    #  reads the data member State QSample::m_state
+    return QSample.State(self.uglySide.call('ritual_get_7QSample7m_state'))
 
   def state(self) -> State:
     """
@@ -184,6 +251,59 @@ class QSample(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_parent.SET
+  def _setM_parent(self, value: QSampleCache) -> None:
+    """
+    Writes Qt's data member 'QSampleCache * QSample::m_parent'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QSampleCache
+    if not isinstance(value, (QSampleCache, NoneType)):
+      raise TypeException('m_parent', value, QSampleCache, NoneType)
+    #  writes the data member QSampleCache * QSample::m_parent
+    self.uglySide.call(
+        'ritual_set_7QSample8m_parent', self._addressOf(value),
+    )
+
+  @m_soundData.SET
+  def _setM_soundData(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QSample::m_soundData'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_soundData', value, QByteArray)
+    #  writes the data member QByteArray QSample::m_soundData
+    self.uglySide.call(
+        'ritual_set_7QSample11m_soundData', self._valueOf(value),
+    )
+
+  @m_audioFormat.SET
+  def _setM_audioFormat(self, value: QAudioFormat) -> None:
+    """
+    Writes Qt's data member 'QAudioFormat QSample::m_audioFormat'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAudioFormat
+    if not isinstance(value, QAudioFormat):
+      raise TypeException('m_audioFormat', value, QAudioFormat)
+    #  writes the data member QAudioFormat QSample::m_audioFormat
+    self.uglySide.call(
+        'ritual_set_7QSample13m_audioFormat', self._valueOf(value),
+    )
+
+  @m_state.SET
+  def _setM_state(self, value: State) -> None:
+    """
+    Writes Qt's data member 'QSample::State QSample::m_state'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSample.State):
+      raise TypeException('m_state', value, QSample.State)
+    #  writes the data member State QSample::m_state
+    self.uglySide.call('ritual_set_7QSample7m_state', value.value)
+
   def setError(self) -> None:
     """
     Calls Qt's 'void QSample::setError()'.
@@ -224,6 +344,17 @@ class QSample(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSample:
+    """
+    Gives a new QSample made by Qt's copy constructor: a C++ QSample of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QSample(self)
+
+  def __deepcopy__(self, memo: dict) -> QSample:
+    """As '__copy__': C++ copies a QSample whole."""
+    return QSample(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -290,6 +421,26 @@ class QSample(CuteMixin, metaclass=MetaCute):
     #  QSample::QSample()
     self._noteCreation(QSample, lambda: Rituals.call(
         'ritual_ZN7QSampleC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSample) -> None:
+    """
+    Notes what was given, for Qt's 'QSample::QSample(const QSample &other)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsample.html#QSample
+
+    Parameters
+    ----------
+
+    other : QSample
+      Passed on as a value: Qt reads the C++ QSample, which stays Python's
+      own.
+    """
+    #  QSample::QSample(const QSample &other)
+    self._noteCreation(QSample, lambda: Rituals.call(
+        'ritual_ZN7QSampleC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

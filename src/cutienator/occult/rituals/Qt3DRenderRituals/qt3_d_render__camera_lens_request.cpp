@@ -20,3 +20,74 @@ void ritual_ZN10Qt3DRender17CameraLensRequestD1Ev(
     Qt3DRender::CameraLensRequest *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qnodeid.h>
+
+//  Qt3DRender::CameraLensRequest::CameraLensRequest()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::CameraLensRequest *ritual_ZN10Qt3DRender17CameraLensRequestC1Ev() {
+  return new Qt3DRender::CameraLensRequest();
+}
+
+//  Qt3DRender::CameraLensRequest::CameraLensRequest(const
+//      Qt3DRender::CameraLensRequest &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::CameraLensRequest *ritual_ZN10Qt3DRender17CameraLensRequestC1ERKS0_(
+    const Qt3DRender::CameraLensRequest *other) {
+  return new Qt3DRender::CameraLensRequest(*other);
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::CameraLensRequest::requestId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender17CameraLensRequest9requestId(
+    Qt3DRender::CameraLensRequest *self) {
+  return &self->requestId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::CameraLensRequest::requestId
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17CameraLensRequest9requestId(
+    Qt3DRender::CameraLensRequest *self,
+    const Qt3DCore::QNodeId *value) {
+  self->requestId = *value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::CameraLensRequest::cameraId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender17CameraLensRequest8cameraId(
+    Qt3DRender::CameraLensRequest *self) {
+  return &self->cameraId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::CameraLensRequest::cameraId
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17CameraLensRequest8cameraId(
+    Qt3DRender::CameraLensRequest *self,
+    const Qt3DCore::QNodeId *value) {
+  self->cameraId = *value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::CameraLensRequest::entityId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender17CameraLensRequest8entityId(
+    Qt3DRender::CameraLensRequest *self) {
+  return &self->entityId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::CameraLensRequest::entityId
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17CameraLensRequest8entityId(
+    Qt3DRender::CameraLensRequest *self,
+    const Qt3DCore::QNodeId *value) {
+  self->entityId = *value;
+}

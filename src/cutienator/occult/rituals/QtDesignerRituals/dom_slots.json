@@ -20,6 +20,14 @@
     "ritual_ZNK8DomSlots11elementSlotEv": ["address", "address"],
     "ritual_ZN8DomSlots14setElementSlotERK5QListI7QStringE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_8DomSlots10m_children": ["unsigned int", "address"],
+    "ritual_set_8DomSlots10m_children": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_8DomSlots8m_signal": ["address", "address"],
+    "ritual_set_8DomSlots8m_signal": ["nothing", "address", "address"],
+    "ritual_get_8DomSlots6m_slot": ["address", "address"],
+    "ritual_set_8DomSlots6m_slot": ["nothing", "address", "address"]
   }
 }

@@ -458,6 +458,18 @@ class QMqttConnectionProperties(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMqttConnectionProperties:
+    """
+    Gives a new QMqttConnectionProperties made by Qt's copy constructor: a
+    C++ QMqttConnectionProperties of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QMqttConnectionProperties(self)
+
+  def __deepcopy__(self, memo: dict) -> QMqttConnectionProperties:
+    """As '__copy__': C++ copies a QMqttConnectionProperties whole."""
+    return QMqttConnectionProperties(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

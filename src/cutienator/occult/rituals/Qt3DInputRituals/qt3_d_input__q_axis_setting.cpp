@@ -319,3 +319,45 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_Qt3DInput_QAxisSetting__QList_int(QList<int> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QList<Qt3DInput::QAxisSetting *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DInput::QAxisSetting *> *ritual_list_make_Qt3DInput__QAxisSetting_ptr() {
+  return new QList<Qt3DInput::QAxisSetting *>();
+}
+
+//  void QList<Qt3DInput::QAxisSetting *>::append(const
+//      Qt3DInput::QAxisSetting * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DInput__QAxisSetting_ptr(
+    QList<Qt3DInput::QAxisSetting *> *self,
+    Qt3DInput::QAxisSetting *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<Qt3DInput::QAxisSetting *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DInput__QAxisSetting_ptr(
+    const QList<Qt3DInput::QAxisSetting *> *self) {
+  return self->size();
+}
+
+//  const Qt3DInput::QAxisSetting * &QList<Qt3DInput::QAxisSetting
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QAxisSetting *ritual_list_at_Qt3DInput__QAxisSetting_ptr(
+    const QList<Qt3DInput::QAxisSetting *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<Qt3DInput::QAxisSetting *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DInput__QAxisSetting_ptr(
+    QList<Qt3DInput::QAxisSetting *> *self) {
+  delete self;
+}

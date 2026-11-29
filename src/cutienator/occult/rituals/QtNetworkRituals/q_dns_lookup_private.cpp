@@ -98,3 +98,57 @@ const QDnsLookup *ritual_ZNK17QDnsLookupPrivate6q_funcEv(
 
 #endif  // QT_CONFIG(dnslookup)
 #endif  // QT_CONFIG(dnslookup)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(dnslookup)
+#if QT_CONFIG(dnslookup)
+
+//  reads the data member QDnsLookupReply QDnsLookupPrivate::reply
+extern "C" Q_DECL_EXPORT
+QDnsLookupReply *ritual_get_17QDnsLookupPrivate5reply(
+    QDnsLookupPrivate *self) {
+  return &self->reply;
+}
+
+//  writes the data member QDnsLookupReply QDnsLookupPrivate::reply
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDnsLookupPrivate5reply(
+    QDnsLookupPrivate *self,
+    const QDnsLookupReply *value) {
+  self->reply = *value;
+}
+
+//  reads the data member QDnsLookupRunnable * QDnsLookupPrivate::runnable
+extern "C" Q_DECL_EXPORT
+QDnsLookupRunnable *ritual_get_17QDnsLookupPrivate8runnable(
+    QDnsLookupPrivate *self) {
+  return self->runnable;
+}
+
+//  writes the data member QDnsLookupRunnable * QDnsLookupPrivate::runnable
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDnsLookupPrivate8runnable(
+    QDnsLookupPrivate *self,
+    QDnsLookupRunnable *value) {
+  self->runnable = value;
+}
+
+//  reads the data member bool QDnsLookupPrivate::isFinished
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QDnsLookupPrivate10isFinished(QDnsLookupPrivate *self) {
+  return self->isFinished;
+}
+
+//  writes the data member bool QDnsLookupPrivate::isFinished
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDnsLookupPrivate10isFinished(
+    QDnsLookupPrivate *self,
+    bool value) {
+  self->isFinished = value;
+}
+
+#endif  // QT_CONFIG(dnslookup)
+#endif  // QT_CONFIG(dnslookup)

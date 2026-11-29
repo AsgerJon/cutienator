@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..QtCore import QList
@@ -33,6 +35,10 @@ else:
   QDBusMenuItemKeys = WAIT['QDBusMenuItemKeys']
   QDBusVariant = WAIT['QDBusVariant']
 
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
+
 
 class QDBusMenuAdaptor(CuteMixin, metaclass=MetaCute):
   """
@@ -46,7 +52,9 @@ class QDBusMenuAdaptor(CuteMixin, metaclass=MetaCute):
   can call so far, 9 names in all: 'metaObject', 'status', 'textDirection',
   'version', 'Event', 'GetProperty', 'ItemActivationRequested',
   'ItemsPropertiesUpdated', 'LayoutUpdated'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QDBusMenuAdaptor that Python can read are attributes, 1 in
+  all: 'm_topLevelMenu'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -110,12 +118,32 @@ class QDBusMenuAdaptor(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDBusMenuAdaptor, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_topLevelMenu = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_topLevelMenu.GET
+  def _getM_topLevelMenu(self) -> Optional[QDBusPlatformMenu]:
+    """
+    Reads Qt's data member 'QDBusPlatformMenu *
+    QDBusMenuAdaptor::m_topLevelMenu'.
+    """
+    #  reads the data member QDBusPlatformMenu *
+    #      QDBusMenuAdaptor::m_topLevelMenu
+    address = self.uglySide.call(
+        'ritual_get_16QDBusMenuAdaptor14m_topLevelMenu',
+    )
+    from . import QDBusPlatformMenu
+    return QDBusPlatformMenu._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -182,6 +210,24 @@ class QDBusMenuAdaptor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_topLevelMenu.SET
+  def _setM_topLevelMenu(self, value: QDBusPlatformMenu) -> None:
+    """
+    Writes Qt's data member 'QDBusPlatformMenu *
+    QDBusMenuAdaptor::m_topLevelMenu'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QDBusPlatformMenu
+    if not isinstance(value, (QDBusPlatformMenu, NoneType)):
+      raise TypeException(
+          'm_topLevelMenu', value, QDBusPlatformMenu, NoneType)
+    #  writes the data member QDBusPlatformMenu *
+    #      QDBusMenuAdaptor::m_topLevelMenu
+    self.uglySide.call(
+        'ritual_set_16QDBusMenuAdaptor14m_topLevelMenu',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

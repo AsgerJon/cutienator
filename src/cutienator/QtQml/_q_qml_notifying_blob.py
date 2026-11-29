@@ -14,9 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -37,7 +42,9 @@ class QQmlNotifyingBlob(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlNotifyingBlob that has a ritual and that Python
   can call so far, 4 names in all: 'registerCallback', 'unregisterCallback',
   'completed', 'downloadProgressChanged'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QQmlNotifyingBlob that Python can read are attributes, 1 in
+  all: 'm_callbacks'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -79,9 +86,8 @@ class QQmlNotifyingBlob(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QQmlNotifyingBlob::Callback that has a ritual and
-    that Python can call so far, 2 names in all: 'ready', 'progress'. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    that Python can call so far, 2 names in all: 'ready', 'progress'. It can
+    be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -178,9 +184,60 @@ class QQmlNotifyingBlob(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Callback:
+      """
+      Gives a new QQmlNotifyingBlob::Callback made by Qt's copy constructor:
+      a C++ QQmlNotifyingBlob::Callback of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QQmlNotifyingBlob.Callback(self)
+
+    def __deepcopy__(self, memo: dict) -> Callback:
+      """As '__copy__': C++ copies a QQmlNotifyingBlob::Callback whole."""
+      return QQmlNotifyingBlob.Callback(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlNotifyingBlob::Callback::Callback()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlnotifyingblob-callback.html#Callback
+      """
+      #  QQmlNotifyingBlob::Callback::Callback()
+      self._noteCreation(QQmlNotifyingBlob.Callback, lambda: Rituals.call(
+          'ritual_ZN17QQmlNotifyingBlob8CallbackC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlNotifyingBlob.Callback) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlNotifyingBlob::Callback::Callback(const
+      QQmlNotifyingBlob::Callback &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlnotifyingblob-callback.html#Callback
+
+      Parameters
+      ----------
+
+      other : QQmlNotifyingBlob.Callback
+        Passed on as a value: Qt reads the C++ QQmlNotifyingBlob::Callback,
+        which stays Python's own.
+      """
+      #  QQmlNotifyingBlob::Callback::Callback(const
+      #      QQmlNotifyingBlob::Callback &other)
+      self._noteCreation(QQmlNotifyingBlob.Callback, lambda: Rituals.call(
+          'ritual_ZN17QQmlNotifyingBlob8CallbackC1ERKS0_',
+          self._valueOf(other, 'QQmlNotifyingBlob::Callback'),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -257,6 +314,19 @@ class QQmlNotifyingBlob(CuteMixin, metaclass=MetaCute):
           'QQmlNotifyingBlob::Callback', ritual, self._addressOf(a0), a1,
       )
 
+  #  Qt's 'QList<QQmlNotifyingBlob::Callback *>': the list of
+  #  QQmlNotifyingBlob::Callback, which 'QList[Callback]' gives. It is made
+  #  here, so that there is one as soon as there can be a
+  #  QQmlNotifyingBlob::Callback.
+  QList.createKind(
+      Callback, 'address',
+      make='ritual_list_make_QQmlNotifyingBlob__Callback_ptr',
+      add='ritual_list_add_QQmlNotifyingBlob__Callback_ptr',
+      size='ritual_list_size_QQmlNotifyingBlob__Callback_ptr',
+      at='ritual_list_at_QQmlNotifyingBlob__Callback_ptr',
+      drop='ritual_list_drop_QQmlNotifyingBlob__Callback_ptr',
+  )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -274,6 +344,12 @@ class QQmlNotifyingBlob(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlNotifyingBlob, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_callbacks = Field()
 
   #  Virtual Variables
 
@@ -281,9 +357,41 @@ class QQmlNotifyingBlob(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_callbacks.GET
+  def _getM_callbacks(self) -> QList[Callback]:
+    """
+    Reads Qt's data member 'QList<QQmlNotifyingBlob::Callback *>
+    QQmlNotifyingBlob::m_callbacks' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlNotifyingBlob. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<Callback *> QQmlNotifyingBlob::m_callbacks
+    address = self.uglySide.call(
+        'ritual_get_17QQmlNotifyingBlob11m_callbacks',
+    )
+    return QList[QQmlNotifyingBlob.Callback]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_callbacks.SET
+  def _setM_callbacks(self, value: QList[Callback]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlNotifyingBlob::Callback *>
+    QQmlNotifyingBlob::m_callbacks'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlNotifyingBlob.Callback](value)
+    if not isinstance(value, QList[QQmlNotifyingBlob.Callback]):
+      raise TypeException(
+          'm_callbacks', value, QList[QQmlNotifyingBlob.Callback])
+    #  writes the data member QList<Callback *>
+    #      QQmlNotifyingBlob::m_callbacks
+    self.uglySide.call(
+        'ritual_set_17QQmlNotifyingBlob11m_callbacks', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

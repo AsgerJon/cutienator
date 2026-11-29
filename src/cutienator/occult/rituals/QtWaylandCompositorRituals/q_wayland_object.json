@@ -33,6 +33,10 @@
     "ritual_ZN14QWaylandObjectC1ER14QObjectPrivateP7QObject": [
       "address", "address", "address"
     ],
-    "ritual_take_QWaylandObject": ["bool", "address", "chars", "address"]
+    "ritual_take_QWaylandObject": ["bool", "address", "chars", "address"],
+    "ritual_get_14QWaylandObject16extension_vector": ["address", "address"],
+    "ritual_set_14QWaylandObject16extension_vector": [
+      "nothing", "address", "address"
+    ]
   }
 }

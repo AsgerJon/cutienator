@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -58,7 +60,10 @@ class QPhysicsJoint(QObject):
   'positionAChanged', 'positionBChanged', 'orientationAChanged',
   'orientationBChanged', 'setJointProperties', 'onBodyDestroyed'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QPhysicsJoint that Python can read are
+  attributes, 8 in all: 'm_bodyA', 'm_bodyB', 'm_positionA', 'm_positionB',
+  'm_orientationA', 'm_orientationB', 'm_needsRebuild', 'm_dirtyProperties';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,6 +82,8 @@ class QPhysicsJoint(QObject):
     *actorA, physx::PxRigidActor *actorB, const physx::PxTransform &trfA,
     const physx::PxTransform &trfB)': names 'physx::PxRigidActor', which has
     no cute class yet.
+  - Qt's 'reads the data member physx::PxJoint * QPhysicsJoint::m_joint':
+    gives 'physx::PxJoint', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -194,12 +201,117 @@ class QPhysicsJoint(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPhysicsJoint, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_bodyA = Field()
+  m_bodyB = Field()
+  m_positionA = Field()
+  m_positionB = Field()
+  m_orientationA = Field()
+  m_orientationB = Field()
+  m_needsRebuild = Field()
+  m_dirtyProperties = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_bodyA.GET
+  def _getM_bodyA(self) -> Optional[QAbstractPhysicsBody]:
+    """
+    Reads Qt's data member 'QAbstractPhysicsBody * QPhysicsJoint::m_bodyA'.
+    """
+    #  reads the data member QAbstractPhysicsBody * QPhysicsJoint::m_bodyA
+    address = self.uglySide.call('ritual_get_13QPhysicsJoint7m_bodyA')
+    from . import QAbstractPhysicsBody
+    return QAbstractPhysicsBody._cuteAt(address)
+
+  @m_bodyB.GET
+  def _getM_bodyB(self) -> Optional[QAbstractPhysicsBody]:
+    """
+    Reads Qt's data member 'QAbstractPhysicsBody * QPhysicsJoint::m_bodyB'.
+    """
+    #  reads the data member QAbstractPhysicsBody * QPhysicsJoint::m_bodyB
+    address = self.uglySide.call('ritual_get_13QPhysicsJoint7m_bodyB')
+    from . import QAbstractPhysicsBody
+    return QAbstractPhysicsBody._cuteAt(address)
+
+  @m_positionA.GET
+  def _getM_positionA(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QPhysicsJoint::m_positionA' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QPhysicsJoint. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D QPhysicsJoint::m_positionA
+    address = self.uglySide.call('ritual_get_13QPhysicsJoint11m_positionA')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_positionB.GET
+  def _getM_positionB(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QPhysicsJoint::m_positionB' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QPhysicsJoint. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D QPhysicsJoint::m_positionB
+    address = self.uglySide.call('ritual_get_13QPhysicsJoint11m_positionB')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_orientationA.GET
+  def _getM_orientationA(self) -> QQuaternion:
+    """
+    Reads Qt's data member 'QQuaternion QPhysicsJoint::m_orientationA' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPhysicsJoint. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QQuaternion QPhysicsJoint::m_orientationA
+    address = self.uglySide.call(
+        'ritual_get_13QPhysicsJoint14m_orientationA',
+    )
+    from ..QtGui import QQuaternion
+    return QQuaternion._cuteInside(address, self)
+
+  @m_orientationB.GET
+  def _getM_orientationB(self) -> QQuaternion:
+    """
+    Reads Qt's data member 'QQuaternion QPhysicsJoint::m_orientationB' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPhysicsJoint. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QQuaternion QPhysicsJoint::m_orientationB
+    address = self.uglySide.call(
+        'ritual_get_13QPhysicsJoint14m_orientationB',
+    )
+    from ..QtGui import QQuaternion
+    return QQuaternion._cuteInside(address, self)
+
+  @m_needsRebuild.GET
+  def _getM_needsRebuild(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPhysicsJoint::m_needsRebuild'.
+    """
+    #  reads the data member bool QPhysicsJoint::m_needsRebuild
+    return self.uglySide.call('ritual_get_13QPhysicsJoint14m_needsRebuild')
+
+  @m_dirtyProperties.GET
+  def _getM_dirtyProperties(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPhysicsJoint::m_dirtyProperties'.
+    """
+    #  reads the data member bool QPhysicsJoint::m_dirtyProperties
+    return self.uglySide.call(
+        'ritual_get_13QPhysicsJoint17m_dirtyProperties',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -326,6 +438,114 @@ class QPhysicsJoint(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_bodyA.SET
+  def _setM_bodyA(self, value: QAbstractPhysicsBody) -> None:
+    """
+    Writes Qt's data member 'QAbstractPhysicsBody * QPhysicsJoint::m_bodyA'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAbstractPhysicsBody
+    if not isinstance(value, (QAbstractPhysicsBody, NoneType)):
+      raise TypeException('m_bodyA', value, QAbstractPhysicsBody, NoneType)
+    #  writes the data member QAbstractPhysicsBody * QPhysicsJoint::m_bodyA
+    self.uglySide.call(
+        'ritual_set_13QPhysicsJoint7m_bodyA', self._addressOf(value),
+    )
+
+  @m_bodyB.SET
+  def _setM_bodyB(self, value: QAbstractPhysicsBody) -> None:
+    """
+    Writes Qt's data member 'QAbstractPhysicsBody * QPhysicsJoint::m_bodyB'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAbstractPhysicsBody
+    if not isinstance(value, (QAbstractPhysicsBody, NoneType)):
+      raise TypeException('m_bodyB', value, QAbstractPhysicsBody, NoneType)
+    #  writes the data member QAbstractPhysicsBody * QPhysicsJoint::m_bodyB
+    self.uglySide.call(
+        'ritual_set_13QPhysicsJoint7m_bodyB', self._addressOf(value),
+    )
+
+  @m_positionA.SET
+  def _setM_positionA(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QPhysicsJoint::m_positionA'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_positionA', value, QVector3D)
+    #  writes the data member QVector3D QPhysicsJoint::m_positionA
+    self.uglySide.call(
+        'ritual_set_13QPhysicsJoint11m_positionA', self._valueOf(value),
+    )
+
+  @m_positionB.SET
+  def _setM_positionB(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QPhysicsJoint::m_positionB'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_positionB', value, QVector3D)
+    #  writes the data member QVector3D QPhysicsJoint::m_positionB
+    self.uglySide.call(
+        'ritual_set_13QPhysicsJoint11m_positionB', self._valueOf(value),
+    )
+
+  @m_orientationA.SET
+  def _setM_orientationA(self, value: QQuaternion) -> None:
+    """
+    Writes Qt's data member 'QQuaternion QPhysicsJoint::m_orientationA'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QQuaternion
+    if not isinstance(value, QQuaternion):
+      raise TypeException('m_orientationA', value, QQuaternion)
+    #  writes the data member QQuaternion QPhysicsJoint::m_orientationA
+    self.uglySide.call(
+        'ritual_set_13QPhysicsJoint14m_orientationA', self._valueOf(value),
+    )
+
+  @m_orientationB.SET
+  def _setM_orientationB(self, value: QQuaternion) -> None:
+    """
+    Writes Qt's data member 'QQuaternion QPhysicsJoint::m_orientationB'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QQuaternion
+    if not isinstance(value, QQuaternion):
+      raise TypeException('m_orientationB', value, QQuaternion)
+    #  writes the data member QQuaternion QPhysicsJoint::m_orientationB
+    self.uglySide.call(
+        'ritual_set_13QPhysicsJoint14m_orientationB', self._valueOf(value),
+    )
+
+  @m_needsRebuild.SET
+  def _setM_needsRebuild(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPhysicsJoint::m_needsRebuild'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_needsRebuild', value, bool)
+    #  writes the data member bool QPhysicsJoint::m_needsRebuild
+    self.uglySide.call('ritual_set_13QPhysicsJoint14m_needsRebuild', value)
+
+  @m_dirtyProperties.SET
+  def _setM_dirtyProperties(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPhysicsJoint::m_dirtyProperties'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dirtyProperties', value, bool)
+    #  writes the data member bool QPhysicsJoint::m_dirtyProperties
+    self.uglySide.call(
+        'ritual_set_13QPhysicsJoint17m_dirtyProperties', value,
+    )
 
   @overload(QAbstractPhysicsBody)
   @overload(NoneType)
@@ -627,3 +847,16 @@ class QPhysicsJoint(QObject):
         "'QPhysicsJoint.getPhysXBackend' has no cute function yet. Qt's "
         "'physx::PxJoint *QPhysicsJoint::getPhysXBackend() const': gives "
         "'physx::PxJoint', which has no cute class yet.")
+
+
+#  Qt's 'QList<QPhysicsJoint *>': the list of QPhysicsJoint, which
+#  'QList[QPhysicsJoint]' gives. It is made here, so that there is one as
+#  soon as there can be a QPhysicsJoint.
+QList.createKind(
+    QPhysicsJoint, 'address',
+    make='ritual_list_make_QPhysicsJoint_ptr',
+    add='ritual_list_add_QPhysicsJoint_ptr',
+    size='ritual_list_size_QPhysicsJoint_ptr',
+    at='ritual_list_at_QPhysicsJoint_ptr',
+    drop='ritual_list_drop_QPhysicsJoint_ptr',
+)

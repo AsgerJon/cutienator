@@ -57,6 +57,83 @@
     ],
     "ritual_drop_QAbstractOAuth2Private__QSet_QByteArray": [
       "nothing", "address"
+    ],
+    "ritual_get_22QAbstractOAuth2Private25clientIdentifierSharedKey": [
+      "text", "address"
+    ],
+    "ritual_set_22QAbstractOAuth2Private25clientIdentifierSharedKey": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QAbstractOAuth2Private5state": ["text", "address"],
+    "ritual_set_22QAbstractOAuth2Private5state": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QAbstractOAuth2Private9userAgent": ["text", "address"],
+    "ritual_set_22QAbstractOAuth2Private9userAgent": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QAbstractOAuth2Private12responseType": ["text", "address"],
+    "ritual_set_22QAbstractOAuth2Private12responseType": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QAbstractOAuth2Private12bearerFormat": ["text", "address"],
+    "ritual_get_22QAbstractOAuth2Private12expiresAtUtc": [
+      "address", "address"
+    ],
+    "ritual_set_22QAbstractOAuth2Private12expiresAtUtc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QAbstractOAuth2Private12refreshToken": ["text", "address"],
+    "ritual_set_22QAbstractOAuth2Private12refreshToken": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QAbstractOAuth2Private15refreshLeadTime": [
+      "long long", "address"
+    ],
+    "ritual_set_22QAbstractOAuth2Private15refreshLeadTime": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_22QAbstractOAuth2Private11legacyScope": ["text", "address"],
+    "ritual_set_22QAbstractOAuth2Private11legacyScope": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QAbstractOAuth2Private23legacyScopeWasSetByUser": [
+      "bool", "address"
+    ],
+    "ritual_set_22QAbstractOAuth2Private23legacyScopeWasSetByUser": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QAbstractOAuth2Private11autoRefresh": ["bool", "address"],
+    "ritual_set_22QAbstractOAuth2Private11autoRefresh": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QAbstractOAuth2Private9nonceMode": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_22QAbstractOAuth2Private9nonceMode": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_22QAbstractOAuth2Private5nonce": ["text", "address"],
+    "ritual_set_22QAbstractOAuth2Private5nonce": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QAbstractOAuth2Private7idToken": ["text", "address"],
+    "ritual_set_22QAbstractOAuth2Private7idToken": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QAbstractOAuth2Private9tokenType": ["text", "address"],
+    "ritual_set_22QAbstractOAuth2Private9tokenType": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QAbstractOAuth2Private8tokenUrl": ["address", "address"],
+    "ritual_set_22QAbstractOAuth2Private8tokenUrl": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QAbstractOAuth2Private13tokenLifetime": [
+      "long long", "address"
+    ],
+    "ritual_set_22QAbstractOAuth2Private13tokenLifetime": [
+      "nothing", "address", "long long"
     ]
   }
 }

@@ -4,6 +4,8 @@
     "QtCore/qutf8stringview.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN9QtPrivate9wrap_charD1Ev": ["nothing", "address"]
+    "ritual_ZN9QtPrivate9wrap_charD1Ev": ["nothing", "address"],
+    "ritual_ZN9QtPrivate9wrap_charC1Ev": ["address"],
+    "ritual_ZN9QtPrivate9wrap_charC1ERKS0_": ["address", "address"]
   }
 }

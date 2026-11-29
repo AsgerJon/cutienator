@@ -22,6 +22,23 @@
     "ritual_ZN13QChartPrivate8isZoomedEv": ["bool", "address"],
     "ritual_ZN13QChartPrivate6scrollEdd": [
       "nothing", "address", "double", "double"
-    ]
+    ],
+    "ritual_ZN13QChartPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_13QChartPrivate5q_ptr": ["address", "address"],
+    "ritual_set_13QChartPrivate5q_ptr": ["nothing", "address", "address"],
+    "ritual_get_13QChartPrivate8m_legend": ["address", "address"],
+    "ritual_set_13QChartPrivate8m_legend": ["nothing", "address", "address"],
+    "ritual_get_13QChartPrivate9m_dataset": ["address", "address"],
+    "ritual_set_13QChartPrivate9m_dataset": ["nothing", "address", "address"],
+    "ritual_get_13QChartPrivate11m_presenter": ["address", "address"],
+    "ritual_set_13QChartPrivate11m_presenter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QChartPrivate14m_themeManager": ["address", "address"],
+    "ritual_set_13QChartPrivate14m_themeManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QChartPrivate6m_type": ["int", "address"],
+    "ritual_set_13QChartPrivate6m_type": ["nothing", "address", "int"]
   }
 }

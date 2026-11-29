@@ -12,6 +12,29 @@
     "ritual_ZNK25QAbstractItemModelPrivate6Change7isValidEv": [
       "bool", "address"
     ],
-    "ritual_ZN25QAbstractItemModelPrivate6ChangeD1Ev": ["nothing", "address"]
+    "ritual_ZN25QAbstractItemModelPrivate6ChangeD1Ev": ["nothing", "address"],
+    "ritual_ZN25QAbstractItemModelPrivate6ChangeC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_25QAbstractItemModelPrivate6Change6parent": [
+      "address", "address"
+    ],
+    "ritual_set_25QAbstractItemModelPrivate6Change6parent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QAbstractItemModelPrivate6Change5first": ["int", "address"],
+    "ritual_set_25QAbstractItemModelPrivate6Change5first": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QAbstractItemModelPrivate6Change4last": ["int", "address"],
+    "ritual_set_25QAbstractItemModelPrivate6Change4last": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QAbstractItemModelPrivate6Change11needsAdjust": [
+      "bool", "address"
+    ],
+    "ritual_set_25QAbstractItemModelPrivate6Change11needsAdjust": [
+      "nothing", "address", "bool"
+    ]
   }
 }

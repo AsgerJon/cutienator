@@ -12,3 +12,67 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN7QCColorD1Ev(QCColor *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QCColor::QCColor()
+extern "C" Q_DECL_EXPORT
+QCColor *ritual_ZN7QCColorC1Ev() {
+  return new QCColor();
+}
+
+//  QCColor::QCColor(const QCColor &other)
+extern "C" Q_DECL_EXPORT
+QCColor *ritual_ZN7QCColorC1ERKS_(const QCColor *other) {
+  return new QCColor(*other);
+}
+
+//  reads the data member float QCColor::r
+extern "C" Q_DECL_EXPORT
+float ritual_get_7QCColor1r(QCColor *self) {
+  return self->r;
+}
+
+//  writes the data member float QCColor::r
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QCColor1r(QCColor *self, float value) {
+  self->r = value;
+}
+
+//  reads the data member float QCColor::g
+extern "C" Q_DECL_EXPORT
+float ritual_get_7QCColor1g(QCColor *self) {
+  return self->g;
+}
+
+//  writes the data member float QCColor::g
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QCColor1g(QCColor *self, float value) {
+  self->g = value;
+}
+
+//  reads the data member float QCColor::b
+extern "C" Q_DECL_EXPORT
+float ritual_get_7QCColor1b(QCColor *self) {
+  return self->b;
+}
+
+//  writes the data member float QCColor::b
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QCColor1b(QCColor *self, float value) {
+  self->b = value;
+}
+
+//  reads the data member float QCColor::a
+extern "C" Q_DECL_EXPORT
+float ritual_get_7QCColor1a(QCColor *self) {
+  return self->a;
+}
+
+//  writes the data member float QCColor::a
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QCColor1a(QCColor *self, float value) {
+  self->a = value;
+}

@@ -13,6 +13,12 @@
     ],
     "ritual_own_ZN36QBackingStoreRhiSupportWindowWatcher11eventFilterEP7QObjectP6QEvent": [
       "bool", "address", "address", "address"
+    ],
+    "ritual_get_36QBackingStoreRhiSupportWindowWatcher12m_rhiSupport": [
+      "address", "address"
+    ],
+    "ritual_set_36QBackingStoreRhiSupportWindowWatcher12m_rhiSupport": [
+      "nothing", "address", "address"
     ]
   }
 }

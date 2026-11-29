@@ -5,6 +5,40 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN19QVideoTextureHelper11UniformDataD1Ev": ["nothing", "address"]
+    "ritual_ZN19QVideoTextureHelper11UniformDataD1Ev": ["nothing", "address"],
+    "ritual_ZN19QVideoTextureHelper11UniformDataC1Ev": ["address"],
+    "ritual_ZN19QVideoTextureHelper11UniformDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_19QVideoTextureHelper11UniformData7opacity": [
+      "float", "address"
+    ],
+    "ritual_set_19QVideoTextureHelper11UniformData7opacity": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QVideoTextureHelper11UniformData5width": [
+      "float", "address"
+    ],
+    "ritual_set_19QVideoTextureHelper11UniformData5width": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QVideoTextureHelper11UniformData14masteringWhite": [
+      "float", "address"
+    ],
+    "ritual_set_19QVideoTextureHelper11UniformData14masteringWhite": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QVideoTextureHelper11UniformData6maxLum": [
+      "float", "address"
+    ],
+    "ritual_set_19QVideoTextureHelper11UniformData6maxLum": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QVideoTextureHelper11UniformData15redOrAlphaIndex": [
+      "int", "address"
+    ],
+    "ritual_set_19QVideoTextureHelper11UniformData15redOrAlphaIndex": [
+      "nothing", "address", "int"
+    ]
   }
 }

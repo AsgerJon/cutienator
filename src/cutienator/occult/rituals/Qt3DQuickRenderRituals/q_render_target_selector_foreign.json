@@ -8,6 +8,8 @@
     "ritual_ZN28QRenderTargetSelectorForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN28QRenderTargetSelectorForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN28QRenderTargetSelectorForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN28QRenderTargetSelectorForeignC1Ev": ["address"],
+    "ritual_ZN28QRenderTargetSelectorForeignC1ERKS_": ["address", "address"]
   }
 }

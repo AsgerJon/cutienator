@@ -7,6 +7,8 @@
   "sigils": {
     "ritual_ZN17QXmlStreamGrammarD1Ev": ["nothing", "address"],
     "ritual_ZN17QXmlStreamGrammar9nt_actionEii": ["int", "int", "int"],
-    "ritual_ZN17QXmlStreamGrammar8t_actionEii": ["int", "int", "int"]
+    "ritual_ZN17QXmlStreamGrammar8t_actionEii": ["int", "int", "int"],
+    "ritual_ZN17QXmlStreamGrammarC1Ev": ["address"],
+    "ritual_ZN17QXmlStreamGrammarC1ERKS_": ["address", "address"]
   }
 }

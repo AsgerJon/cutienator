@@ -7,6 +7,16 @@
   "sigils": {
     "ritual_ZN33QRhiVulkanRenderPassNativeHandlesD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN33QRhiVulkanRenderPassNativeHandlesC1Ev": ["address"],
+    "ritual_ZN33QRhiVulkanRenderPassNativeHandlesC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_33QRhiVulkanRenderPassNativeHandles10renderPass": [
+      "address", "address"
+    ],
+    "ritual_set_33QRhiVulkanRenderPassNativeHandles10renderPass": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -14,6 +14,8 @@
     "ritual_ZN22QQmlNetworkInformation6createEP10QQmlEngineP9QJSEngine": [
       "address", "address", "address"
     ],
-    "ritual_ZN22QQmlNetworkInformationD1Ev": ["nothing", "address"]
+    "ritual_ZN22QQmlNetworkInformationD1Ev": ["nothing", "address"],
+    "ritual_ZN22QQmlNetworkInformationC1Ev": ["address"],
+    "ritual_ZN22QQmlNetworkInformationC1ERKS_": ["address", "address"]
   }
 }

@@ -10,7 +10,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
@@ -47,7 +49,10 @@ class QRhiSampler(QRhiResource):
   'minFilter', 'setMinFilter', 'mipmapMode', 'setMipmapMode', 'addressU',
   'setAddressU', 'addressV', 'setAddressV', 'addressW', 'setAddressW',
   'textureCompareOp', 'setTextureCompareOp', 'create'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's QRhiSampler that
+  Python can read are attributes, 7 in all: 'm_magFilter', 'm_minFilter',
+  'm_mipmapMode', 'm_addressU', 'm_addressV', 'm_addressW', 'm_compareOp';
+  see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -132,12 +137,97 @@ class QRhiSampler(QRhiResource):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiSampler, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_magFilter = Field()
+  m_minFilter = Field()
+  m_mipmapMode = Field()
+  m_addressU = Field()
+  m_addressV = Field()
+  m_addressW = Field()
+  m_compareOp = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_magFilter.GET
+  def _getM_magFilter(self) -> Filter:
+    """
+    Reads Qt's data member 'QRhiSampler::Filter QRhiSampler::m_magFilter'.
+    """
+    #  reads the data member Filter QRhiSampler::m_magFilter
+    return QRhiSampler.Filter(self.uglySide.call(
+        'ritual_get_11QRhiSampler11m_magFilter',
+    ))
+
+  @m_minFilter.GET
+  def _getM_minFilter(self) -> Filter:
+    """
+    Reads Qt's data member 'QRhiSampler::Filter QRhiSampler::m_minFilter'.
+    """
+    #  reads the data member Filter QRhiSampler::m_minFilter
+    return QRhiSampler.Filter(self.uglySide.call(
+        'ritual_get_11QRhiSampler11m_minFilter',
+    ))
+
+  @m_mipmapMode.GET
+  def _getM_mipmapMode(self) -> Filter:
+    """
+    Reads Qt's data member 'QRhiSampler::Filter QRhiSampler::m_mipmapMode'.
+    """
+    #  reads the data member Filter QRhiSampler::m_mipmapMode
+    return QRhiSampler.Filter(self.uglySide.call(
+        'ritual_get_11QRhiSampler12m_mipmapMode',
+    ))
+
+  @m_addressU.GET
+  def _getM_addressU(self) -> AddressMode:
+    """
+    Reads Qt's data member 'QRhiSampler::AddressMode
+    QRhiSampler::m_addressU'.
+    """
+    #  reads the data member AddressMode QRhiSampler::m_addressU
+    return QRhiSampler.AddressMode(self.uglySide.call(
+        'ritual_get_11QRhiSampler10m_addressU',
+    ))
+
+  @m_addressV.GET
+  def _getM_addressV(self) -> AddressMode:
+    """
+    Reads Qt's data member 'QRhiSampler::AddressMode
+    QRhiSampler::m_addressV'.
+    """
+    #  reads the data member AddressMode QRhiSampler::m_addressV
+    return QRhiSampler.AddressMode(self.uglySide.call(
+        'ritual_get_11QRhiSampler10m_addressV',
+    ))
+
+  @m_addressW.GET
+  def _getM_addressW(self) -> AddressMode:
+    """
+    Reads Qt's data member 'QRhiSampler::AddressMode
+    QRhiSampler::m_addressW'.
+    """
+    #  reads the data member AddressMode QRhiSampler::m_addressW
+    return QRhiSampler.AddressMode(self.uglySide.call(
+        'ritual_get_11QRhiSampler10m_addressW',
+    ))
+
+  @m_compareOp.GET
+  def _getM_compareOp(self) -> CompareOp:
+    """
+    Reads Qt's data member 'QRhiSampler::CompareOp QRhiSampler::m_compareOp'.
+    """
+    #  reads the data member CompareOp QRhiSampler::m_compareOp
+    return QRhiSampler.CompareOp(self.uglySide.call(
+        'ritual_get_11QRhiSampler11m_compareOp',
+    ))
 
   def resourceType(self) -> QRhiResource.Type:
     """
@@ -291,6 +381,87 @@ class QRhiSampler(QRhiResource):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_magFilter.SET
+  def _setM_magFilter(self, value: Filter) -> None:
+    """
+    Writes Qt's data member 'QRhiSampler::Filter QRhiSampler::m_magFilter'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiSampler.Filter):
+      raise TypeException('m_magFilter', value, QRhiSampler.Filter)
+    #  writes the data member Filter QRhiSampler::m_magFilter
+    self.uglySide.call('ritual_set_11QRhiSampler11m_magFilter', value.value)
+
+  @m_minFilter.SET
+  def _setM_minFilter(self, value: Filter) -> None:
+    """
+    Writes Qt's data member 'QRhiSampler::Filter QRhiSampler::m_minFilter'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiSampler.Filter):
+      raise TypeException('m_minFilter', value, QRhiSampler.Filter)
+    #  writes the data member Filter QRhiSampler::m_minFilter
+    self.uglySide.call('ritual_set_11QRhiSampler11m_minFilter', value.value)
+
+  @m_mipmapMode.SET
+  def _setM_mipmapMode(self, value: Filter) -> None:
+    """
+    Writes Qt's data member 'QRhiSampler::Filter QRhiSampler::m_mipmapMode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiSampler.Filter):
+      raise TypeException('m_mipmapMode', value, QRhiSampler.Filter)
+    #  writes the data member Filter QRhiSampler::m_mipmapMode
+    self.uglySide.call('ritual_set_11QRhiSampler12m_mipmapMode', value.value)
+
+  @m_addressU.SET
+  def _setM_addressU(self, value: AddressMode) -> None:
+    """
+    Writes Qt's data member 'QRhiSampler::AddressMode
+    QRhiSampler::m_addressU'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QRhiSampler.AddressMode):
+      raise TypeException('m_addressU', value, QRhiSampler.AddressMode)
+    #  writes the data member AddressMode QRhiSampler::m_addressU
+    self.uglySide.call('ritual_set_11QRhiSampler10m_addressU', value.value)
+
+  @m_addressV.SET
+  def _setM_addressV(self, value: AddressMode) -> None:
+    """
+    Writes Qt's data member 'QRhiSampler::AddressMode
+    QRhiSampler::m_addressV'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QRhiSampler.AddressMode):
+      raise TypeException('m_addressV', value, QRhiSampler.AddressMode)
+    #  writes the data member AddressMode QRhiSampler::m_addressV
+    self.uglySide.call('ritual_set_11QRhiSampler10m_addressV', value.value)
+
+  @m_addressW.SET
+  def _setM_addressW(self, value: AddressMode) -> None:
+    """
+    Writes Qt's data member 'QRhiSampler::AddressMode
+    QRhiSampler::m_addressW'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QRhiSampler.AddressMode):
+      raise TypeException('m_addressW', value, QRhiSampler.AddressMode)
+    #  writes the data member AddressMode QRhiSampler::m_addressW
+    self.uglySide.call('ritual_set_11QRhiSampler10m_addressW', value.value)
+
+  @m_compareOp.SET
+  def _setM_compareOp(self, value: CompareOp) -> None:
+    """
+    Writes Qt's data member 'QRhiSampler::CompareOp
+    QRhiSampler::m_compareOp'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QRhiSampler.CompareOp):
+      raise TypeException('m_compareOp', value, QRhiSampler.CompareOp)
+    #  writes the data member CompareOp QRhiSampler::m_compareOp
+    self.uglySide.call('ritual_set_11QRhiSampler11m_compareOp', value.value)
 
   @overload(Filter)
   def setMagFilter(self, f: Filter) -> None:

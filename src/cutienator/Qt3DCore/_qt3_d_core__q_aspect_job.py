@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -33,7 +35,9 @@ class QAspectJob(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's Qt3DCore::QAspectJob that has a ritual and that
   Python can call so far, 4 names in all: 'run', 'postFrame', 'isRequired',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  'd_func'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's Qt3DCore::QAspectJob that Python can read are attributes, 1
+  in all: 'd_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -120,6 +124,12 @@ class QAspectJob(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::QAspectJob, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
@@ -127,9 +137,34 @@ class QAspectJob(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[Qt3DCore.QAspectJobPrivate]:
+    """
+    Reads Qt's data member 'Qt3DCore::QAspectJobPrivate *
+    Qt3DCore::QAspectJob::d_ptr'.
+    """
+    #  reads the data member QAspectJobPrivate * Qt3DCore::QAspectJob::d_ptr
+    address = self.uglySide.call('ritual_get_8Qt3DCore10QAspectJob5d_ptr')
+    return Qt3DCore.QAspectJobPrivate._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.SET
+  def _setD_ptr(self, value: Qt3DCore.QAspectJobPrivate) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QAspectJobPrivate *
+    Qt3DCore::QAspectJob::d_ptr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QAspectJobPrivate, NoneType)):
+      raise TypeException(
+          'd_ptr', value, Qt3DCore.QAspectJobPrivate, NoneType)
+    #  writes the data member QAspectJobPrivate * Qt3DCore::QAspectJob::d_ptr
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore10QAspectJob5d_ptr', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

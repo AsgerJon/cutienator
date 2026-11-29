@@ -5,6 +5,64 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN14QQuick3DXrView10TouchStateD1Ev": ["nothing", "address"]
+    "ritual_ZN14QQuick3DXrView10TouchStateD1Ev": ["nothing", "address"],
+    "ritual_ZN14QQuick3DXrView10TouchStateC1Ev": ["address"],
+    "ritual_ZN14QQuick3DXrView10TouchStateC1ERKS0_": ["address", "address"],
+    "ritual_get_14QQuick3DXrView10TouchState7pointId": ["int", "address"],
+    "ritual_set_14QQuick3DXrView10TouchState7pointId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QQuick3DXrView10TouchState7grabbed": ["bool", "address"],
+    "ritual_set_14QQuick3DXrView10TouchState7grabbed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14QQuick3DXrView10TouchState7pressed": ["bool", "address"],
+    "ritual_set_14QQuick3DXrView10TouchState7pressed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14QQuick3DXrView10TouchState13touchDistance": [
+      "double", "address"
+    ],
+    "ritual_set_14QQuick3DXrView10TouchState13touchDistance": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_14QQuick3DXrView10TouchState10touchDepth": [
+      "double", "address"
+    ],
+    "ritual_set_14QQuick3DXrView10TouchState10touchDepth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_14QQuick3DXrView10TouchState9cursorPos": [
+      "address", "address"
+    ],
+    "ritual_set_14QQuick3DXrView10TouchState9cursorPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQuick3DXrView10TouchState8previous": [
+      "address", "address"
+    ],
+    "ritual_set_14QQuick3DXrView10TouchState8previous": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQuick3DXrView10TouchState5timer": ["address", "address"],
+    "ritual_set_14QQuick3DXrView10TouchState5timer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQuick3DXrView10TouchState12surfacePoint": [
+      "address", "address"
+    ],
+    "ritual_set_14QQuick3DXrView10TouchState12surfacePoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQuick3DXrView10TouchState6normal": ["address", "address"],
+    "ritual_set_14QQuick3DXrView10TouchState6normal": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQuick3DXrView10TouchState10uvPosition": [
+      "address", "address"
+    ],
+    "ritual_set_14QQuick3DXrView10TouchState10uvPosition": [
+      "nothing", "address", "address"
+    ]
   }
 }

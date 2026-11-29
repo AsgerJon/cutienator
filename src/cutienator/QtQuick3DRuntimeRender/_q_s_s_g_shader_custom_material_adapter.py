@@ -15,10 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QSSGRenderDefaultMaterial, QSSGShaderCache
 from . import QSSGShaderMaterialAdapter
 
@@ -75,7 +79,9 @@ class QSSGShaderCustomMaterialAdapter(QSSGShaderMaterialAdapter):
   'transmissionFactor', 'thicknessFactor', 'attenuationDistance',
   'attenuationColor', 'isUnshaded', 'hasCustomShaderSnippet',
   'customShaderSnippet', 'hasCustomShaderFunction', 'usesSharedVariables'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QSSGShaderCustomMaterialAdapter that Python can read are attributes, 1
+  in all: 'm_material'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,8 +89,8 @@ class QSSGShaderCustomMaterialAdapter(QSSGShaderMaterialAdapter):
   - Qt's 'void
     QSSGShaderCustomMaterialAdapter::setCustomPropertyUniforms(char
     *ubufData, QSSGRhiShaderPipeline &shaderPipeline, const
-    QSSGRenderContextInterface &context)': names 'char', which has no cute
-    class yet.
+    QSSGRenderContextInterface &context)': takes the address of numbers Qt
+    writes, 'char', and Python cannot know how many Qt writes there.
   - Qt's 'void QSSGShaderCustomMaterialAdapter::beginPrepareCustomShader(
     CustomShaderPrepWorkData *workData, ShaderCodeAndMetaData
     *codeAndMetaData, const QByteArray &shaderCode,
@@ -144,9 +150,11 @@ class QSSGShaderCustomMaterialAdapter(QSSGShaderMaterialAdapter):
     -----------
 
     No function of Qt's
-    QSSGShaderCustomMaterialAdapter::CustomShaderPrepWorkData yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    QSSGShaderCustomMaterialAdapter::CustomShaderPrepWorkData yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSSGShaderCustomMaterialAdapter::CustomShaderPrepWorkData that Python can
+    read are attributes, 2 in all: 'inputs', 'outputs'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -197,6 +205,15 @@ class QSSGShaderCustomMaterialAdapter(QSSGShaderMaterialAdapter):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QSSGShaderCustomMaterialAdapter::CustomShaderPrepWorkData, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    inputs = Field()
+    outputs = Field()
 
     #  Virtual Variables
 
@@ -204,9 +221,91 @@ class QSSGShaderCustomMaterialAdapter(QSSGShaderMaterialAdapter):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @inputs.GET
+    def _getInputs(self) -> QList[QByteArray]:
+      """
+      Reads Qt's data member 'QByteArrayList
+      QSSGShaderCustomMaterialAdapter::CustomShaderPrepWorkData::inputs' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this
+      QSSGShaderCustomMaterialAdapter::CustomShaderPrepWorkData. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member QByteArrayList
+      #      QSSGShaderCustomMaterialAdapter::CustomShaderPrepWorkData::
+      #      inputs
+      address = self.uglySide.call(
+          'ritual_get_31QSSGShaderCustomMaterialAdapter24CustomShaderPrepWo'
+          'rkData6inputs',
+      )
+      from ..QtCore import QByteArray
+      return QList[QByteArray]._cuteInside(address, self)
+
+    @outputs.GET
+    def _getOutputs(self) -> QList[QByteArray]:
+      """
+      Reads Qt's data member 'QByteArrayList
+      QSSGShaderCustomMaterialAdapter::CustomShaderPrepWorkData::outputs' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this
+      QSSGShaderCustomMaterialAdapter::CustomShaderPrepWorkData. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member QByteArrayList
+      #      QSSGShaderCustomMaterialAdapter::CustomShaderPrepWorkData::
+      #      outputs
+      address = self.uglySide.call(
+          'ritual_get_31QSSGShaderCustomMaterialAdapter24CustomShaderPrepWo'
+          'rkData7outputs',
+      )
+      from ..QtCore import QByteArray
+      return QList[QByteArray]._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @inputs.SET
+    def _setInputs(self, value: QList[QByteArray]) -> None:
+      """
+      Writes Qt's data member 'QByteArrayList
+      QSSGShaderCustomMaterialAdapter::CustomShaderPrepWorkData::inputs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if isinstance(value, (list, tuple)):
+        value = QList[QByteArray](value)
+      if not isinstance(value, QList[QByteArray]):
+        raise TypeException('inputs', value, QList[QByteArray])
+      #  writes the data member QByteArrayList
+      #      QSSGShaderCustomMaterialAdapter::CustomShaderPrepWorkData::
+      #      inputs
+      self.uglySide.call(
+          'ritual_set_31QSSGShaderCustomMaterialAdapter24CustomShaderPrepWo'
+          'rkData6inputs',
+          self._valueOf(value),
+      )
+
+    @outputs.SET
+    def _setOutputs(self, value: QList[QByteArray]) -> None:
+      """
+      Writes Qt's data member 'QByteArrayList
+      QSSGShaderCustomMaterialAdapter::CustomShaderPrepWorkData::outputs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if isinstance(value, (list, tuple)):
+        value = QList[QByteArray](value)
+      if not isinstance(value, QList[QByteArray]):
+        raise TypeException('outputs', value, QList[QByteArray])
+      #  writes the data member QByteArrayList
+      #      QSSGShaderCustomMaterialAdapter::CustomShaderPrepWorkData::
+      #      outputs
+      self.uglySide.call(
+          'ritual_set_31QSSGShaderCustomMaterialAdapter24CustomShaderPrepWo'
+          'rkData7outputs',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -216,9 +315,74 @@ class QSSGShaderCustomMaterialAdapter(QSSGShaderMaterialAdapter):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> CustomShaderPrepWorkData:
+      """
+      Gives a new QSSGShaderCustomMaterialAdapter::CustomShaderPrepWorkData
+      made by Qt's copy constructor: a C++
+      QSSGShaderCustomMaterialAdapter::CustomShaderPrepWorkData of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QSSGShaderCustomMaterialAdapter.CustomShaderPrepWorkData(self)
+
+    def __deepcopy__(self, memo: dict) -> CustomShaderPrepWorkData:
+      """As '__copy__': C++ copies a QSSGShaderCustomMaterialAdapter::CustomShaderPrepWorkData whole."""
+      return QSSGShaderCustomMaterialAdapter.CustomShaderPrepWorkData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGShaderCustomMaterialAdapter::CustomShaderPrepWorkData::
+      CustomShaderPrepWorkData()', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgshadercustommaterialadapter-customshaderprepworkdata.html
+      """
+      #  QSSGShaderCustomMaterialAdapter::CustomShaderPrepWorkData::
+      #      CustomShaderPrepWorkData()
+      self._noteCreation(
+          QSSGShaderCustomMaterialAdapter.CustomShaderPrepWorkData, lambda: Rituals.call(
+              'ritual_ZN31QSSGShaderCustomMaterialAdapter24CustomShaderPrep'
+              'WorkDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QSSGShaderCustomMaterialAdapter.CustomShaderPrepWorkData,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGShaderCustomMaterialAdapter::CustomShaderPrepWorkData::
+      CustomShaderPrepWorkData(const
+      QSSGShaderCustomMaterialAdapter::CustomShaderPrepWorkData &other)',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgshadercustommaterialadapter-customshaderprepworkdata.html
+
+      Parameters
+      ----------
+
+      other : QSSGShaderCustomMaterialAdapter.CustomShaderPrepWorkData
+        Passed on as a value: Qt reads the C++
+        QSSGShaderCustomMaterialAdapter::CustomShaderPrepWorkData, which
+        stays Python's own.
+      """
+      #  QSSGShaderCustomMaterialAdapter::CustomShaderPrepWorkData::
+      #      CustomShaderPrepWorkData(const
+      #      QSSGShaderCustomMaterialAdapter::CustomShaderPrepWorkData
+      #      &other)
+      self._noteCreation(
+          QSSGShaderCustomMaterialAdapter.CustomShaderPrepWorkData, lambda: Rituals.call(
+              'ritual_ZN31QSSGShaderCustomMaterialAdapter24CustomShaderPrep'
+              'WorkDataC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -269,12 +433,32 @@ class QSSGShaderCustomMaterialAdapter(QSSGShaderMaterialAdapter):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGShaderCustomMaterialAdapter, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_material = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_material.GET
+  def _getM_material(self) -> Optional[QSSGRenderCustomMaterial]:
+    """
+    Reads Qt's data member 'const QSSGRenderCustomMaterial &
+    QSSGShaderCustomMaterialAdapter::m_material'.
+    """
+    #  reads the data member const QSSGRenderCustomMaterial &
+    #      QSSGShaderCustomMaterialAdapter::m_material
+    address = self.uglySide.call(
+        'ritual_get_31QSSGShaderCustomMaterialAdapter10m_material',
+    )
+    from . import QSSGRenderCustomMaterial
+    return QSSGRenderCustomMaterial._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -287,6 +471,18 @@ class QSSGShaderCustomMaterialAdapter(QSSGShaderMaterialAdapter):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSSGShaderCustomMaterialAdapter:
+    """
+    Gives a new QSSGShaderCustomMaterialAdapter made by Qt's copy
+    constructor: a C++ QSSGShaderCustomMaterialAdapter of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QSSGShaderCustomMaterialAdapter(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGShaderCustomMaterialAdapter:
+    """As '__copy__': C++ copies a QSSGShaderCustomMaterialAdapter whole."""
+    return QSSGShaderCustomMaterialAdapter(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -315,6 +511,31 @@ class QSSGShaderCustomMaterialAdapter(QSSGShaderMaterialAdapter):
         'ritual_ZN31QSSGShaderCustomMaterialAdapterC1ERK24QSSGRenderCustomM'
         'aterial',
         self._addressOf(material),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGShaderCustomMaterialAdapter) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGShaderCustomMaterialAdapter::QSSGShaderCustomMaterialAdapter(const
+    QSSGShaderCustomMaterialAdapter &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshadercustommaterialadapter.html
+
+    Parameters
+    ----------
+
+    other : QSSGShaderCustomMaterialAdapter
+      Passed on as a value: Qt reads the C++ QSSGShaderCustomMaterialAdapter,
+      which stays Python's own.
+    """
+    #  QSSGShaderCustomMaterialAdapter::QSSGShaderCustomMaterialAdapter(const
+    #      QSSGShaderCustomMaterialAdapter &other)
+    self._noteCreation(QSSGShaderCustomMaterialAdapter, lambda: Rituals.call(
+        'ritual_ZN31QSSGShaderCustomMaterialAdapterC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

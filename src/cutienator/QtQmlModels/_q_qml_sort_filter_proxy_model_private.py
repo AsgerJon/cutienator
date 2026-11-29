@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import Qt, QAbstractItemModel, QAbstractProxyModelPrivate
@@ -35,6 +37,10 @@ else:
   QModelIndex = WAIT['QModelIndex']
   QPersistentModelIndex = WAIT['QPersistentModelIndex']
 
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
+
 
 class QQmlSortFilterProxyModelPrivate(QAbstractProxyModelPrivate, QSortFilterProxyModelHelper):
   """
@@ -52,13 +58,14 @@ class QQmlSortFilterProxyModelPrivate(QAbstractProxyModelPrivate, QSortFilterPro
   -----------
 
   Every function of Qt's QQmlSortFilterProxyModelPrivate that has a ritual
-  and that Python can call so far, 40 names in all: 'q_func',
-  'recursiveParentAcceptsRow', 'recursiveChildAcceptsRow',
-  'updatePrimaryColumn', 'findPrimarySortColumn',
-  'changePersistentIndexList', 'beginInsertRows', 'beginInsertColumns',
-  'endInsertRows', 'endInsertColumns', 'beginRemoveRows',
-  'beginRemoveColumns', 'endRemoveRows', 'endRemoveColumns',
-  'beginResetModel', 'endResetModel', '_q_sourceHeaderDataChanged',
+  and that Python can call so far, 43 names in all: 'q_func',
+  'containRoleForRecursiveFilter', 'recursiveParentAcceptsRow',
+  'recursiveChildAcceptsRow', 'needsReorder', 'updatePrimaryColumn',
+  'findPrimarySortColumn', 'changePersistentIndexList', 'beginInsertRows',
+  'beginInsertColumns', 'endInsertRows', 'endInsertColumns',
+  'beginRemoveRows', 'beginRemoveColumns', 'endRemoveRows',
+  'endRemoveColumns', 'beginResetModel', 'endResetModel',
+  '_q_sourceDataChanged', '_q_sourceHeaderDataChanged',
   '_q_sourceAboutToBeReset', '_q_sourceReset', '_q_clearMapping',
   '_q_sourceLayoutAboutToBeChanged', '_q_sourceLayoutChanged',
   '_q_sourceRowsAboutToBeInserted', '_q_sourceRowsInserted',
@@ -70,7 +77,12 @@ class QQmlSortFilterProxyModelPrivate(QAbstractProxyModelPrivate, QSortFilterPro
   'filterAcceptsRowInternal', 'filterAcceptsRow',
   'filterAcceptsColumnInternal', 'filterAcceptsColumn', 'lessThan'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QQmlSortFilterProxyModelPrivate
+  that Python can read are attributes, 13 in all: 'm_lastTopSource',
+  'm_itemsBeingRemoved', 'm_completeInsert', 'm_savedLayoutChangeParents',
+  'm_componentCompleted', 'm_filters', 'm_sorters', 'm_dynamicSortFilter',
+  'm_recursiveFiltering', 'm_autoAcceptChildRows', 'm_primarySortColumn',
+  'm_proxySortColumn', 'm_sortOrder'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,22 +91,11 @@ class QQmlSortFilterProxyModelPrivate(QAbstractProxyModelPrivate, QSortFilterPro
     *QQmlSortFilterProxyModelPrivate::q_func() const': takes in Python what
     'QQmlSortFilterProxyModel *QQmlSortFilterProxyModelPrivate::q_func()'
     takes.
-  - Qt's 'bool
-    QQmlSortFilterProxyModelPrivate::containRoleForRecursiveFilter(const
-    QList<int> &roles) const': names 'QList<int>', which has no cute class
-    yet.
   - Qt's 'QList<std::pair<int, QList<int>>>
     QQmlSortFilterProxyModelPrivate::proxy_intervals_for_source_items_to_add(
     const QList<int> &proxy_to_source, const QList<int> &source_items, const
     QModelIndex &source_parent, QSortFilterProxyModelHelper::Direction
-    direction) const': names 'QList<int>', which has no cute class yet.
-  - Qt's 'bool QQmlSortFilterProxyModelPrivate::needsReorder(const QList<int>
-    &source_rows, const QModelIndex &source_parent) const': names
-    'QList<int>', which has no cute class yet.
-  - Qt's 'void QQmlSortFilterProxyModelPrivate::_q_sourceDataChanged(const
-    QModelIndex &source_top_left, const QModelIndex &source_bottom_right,
-    const QList<int> &roles)': names 'QList<int>', which has no cute class
-    yet.
+    direction) const': gives a type Python has no way to take yet.
   - Qt's 'QModelIndex QQmlSortFilterProxyModelPrivate::createIndex(int row,
     int column, QHash<QtPrivate::QModelIndexWrapper,
     QSortFilterProxyModelHelper::Mapping *>::const_iterator it) const': takes
@@ -106,7 +107,8 @@ class QQmlSortFilterProxyModelPrivate(QAbstractProxyModelPrivate, QSortFilterPro
   What has no ritual
   ------------------
 
-  1 of the 48 functions Qt declares: 1 leans on 'QQmlSorterCompositor.
+  2 of the 49 functions Qt declares: 1 leans on 'non-virtual thunk to
+  QQmlSortFilterProxyModelPrivate; 1 leans on 'QQmlSorterCompositor.
 
   What to expect
   --------------
@@ -120,8 +122,7 @@ class QQmlSortFilterProxyModelPrivate(QAbstractProxyModelPrivate, QSortFilterPro
     is as in C++.
   - Python never removes the C++ QQmlSortFilterProxyModelPrivate.
   - Each name of Qt's QQmlSortFilterProxyModelPrivate that has no cute
-    function yet, '_q_sourceDataChanged', 'containRoleForRecursiveFilter',
-    'init', 'needsReorder', holds a function that raises
+    function yet, '__init__', 'init', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -169,12 +170,233 @@ class QQmlSortFilterProxyModelPrivate(QAbstractProxyModelPrivate, QSortFilterPro
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlSortFilterProxyModelPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_lastTopSource = Field()
+  m_itemsBeingRemoved = Field()
+  m_completeInsert = Field()
+  m_savedLayoutChangeParents = Field()
+  m_componentCompleted = Field()
+  m_filters = Field()
+  m_sorters = Field()
+  m_dynamicSortFilter = Field()
+  m_recursiveFiltering = Field()
+  m_autoAcceptChildRows = Field()
+  m_primarySortColumn = Field()
+  m_proxySortColumn = Field()
+  m_sortOrder = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_lastTopSource.GET
+  def _getM_lastTopSource(self) -> QModelIndex:
+    """
+    Reads Qt's data member 'QModelIndex
+    QQmlSortFilterProxyModelPrivate::m_lastTopSource' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlSortFilterProxyModelPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QModelIndex
+    #      QQmlSortFilterProxyModelPrivate::m_lastTopSource
+    address = self.uglySide.call(
+        'ritual_get_31QQmlSortFilterProxyModelPrivate15m_lastTopSource',
+    )
+    from ..QtCore import QModelIndex
+    return QModelIndex._cuteInside(address, self)
+
+  @m_itemsBeingRemoved.GET
+  def _getM_itemsBeingRemoved(self) -> QRowsRemoval:
+    """
+    Reads Qt's data member 'QRowsRemoval
+    QQmlSortFilterProxyModelPrivate::m_itemsBeingRemoved' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQmlSortFilterProxyModelPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QRowsRemoval
+    #      QQmlSortFilterProxyModelPrivate::m_itemsBeingRemoved
+    address = self.uglySide.call(
+        'ritual_get_31QQmlSortFilterProxyModelPrivate19m_itemsBeingRemoved',
+    )
+    from . import QRowsRemoval
+    return QRowsRemoval._cuteInside(address, self)
+
+  @m_completeInsert.GET
+  def _getM_completeInsert(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQmlSortFilterProxyModelPrivate::m_completeInsert'.
+    """
+    #  reads the data member bool
+    #      QQmlSortFilterProxyModelPrivate::m_completeInsert
+    return self.uglySide.call(
+        'ritual_get_31QQmlSortFilterProxyModelPrivate16m_completeInsert',
+    )
+
+  @m_savedLayoutChangeParents.GET
+  def _getM_savedLayoutChangeParents(self) -> QList[QPersistentModelIndex]:
+    """
+    Reads Qt's data member 'QList<QPersistentModelIndex>
+    QQmlSortFilterProxyModelPrivate::m_savedLayoutChangeParents' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQmlSortFilterProxyModelPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QPersistentModelIndex>
+    #      QQmlSortFilterProxyModelPrivate::m_savedLayoutChangeParents
+    address = self.uglySide.call(
+        'ritual_get_31QQmlSortFilterProxyModelPrivate26m_savedLayoutChangeP'
+        'arents',
+    )
+    from ..QtCore import QPersistentModelIndex
+    return QList[QPersistentModelIndex]._cuteInside(address, self)
+
+  @m_componentCompleted.GET
+  def _getM_componentCompleted(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQmlSortFilterProxyModelPrivate::m_componentCompleted'.
+    """
+    #  reads the data member bool
+    #      QQmlSortFilterProxyModelPrivate::m_componentCompleted
+    return self.uglySide.call(
+        'ritual_get_31QQmlSortFilterProxyModelPrivate20m_componentCompleted',
+    )
+
+  @m_filters.GET
+  def _getM_filters(self) -> Optional[QQmlFilterCompositor]:
+    """
+    Reads Qt's data member 'QQmlFilterCompositor *
+    QQmlSortFilterProxyModelPrivate::m_filters'.
+    """
+    #  reads the data member QQmlFilterCompositor *
+    #      QQmlSortFilterProxyModelPrivate::m_filters
+    address = self.uglySide.call(
+        'ritual_get_31QQmlSortFilterProxyModelPrivate9m_filters',
+    )
+    from . import QQmlFilterCompositor
+    return QQmlFilterCompositor._cuteAt(address)
+
+  @m_sorters.GET
+  def _getM_sorters(self) -> Optional[QQmlSorterCompositor]:
+    """
+    Reads Qt's data member 'QQmlSorterCompositor *
+    QQmlSortFilterProxyModelPrivate::m_sorters'.
+    """
+    #  reads the data member QQmlSorterCompositor *
+    #      QQmlSortFilterProxyModelPrivate::m_sorters
+    address = self.uglySide.call(
+        'ritual_get_31QQmlSortFilterProxyModelPrivate9m_sorters',
+    )
+    from . import QQmlSorterCompositor
+    return QQmlSorterCompositor._cuteAt(address)
+
+  @m_dynamicSortFilter.GET
+  def _getM_dynamicSortFilter(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQmlSortFilterProxyModelPrivate::m_dynamicSortFilter'.
+    """
+    #  reads the data member bool
+    #      QQmlSortFilterProxyModelPrivate::m_dynamicSortFilter
+    return self.uglySide.call(
+        'ritual_get_31QQmlSortFilterProxyModelPrivate19m_dynamicSortFilter',
+    )
+
+  @m_recursiveFiltering.GET
+  def _getM_recursiveFiltering(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQmlSortFilterProxyModelPrivate::m_recursiveFiltering'.
+    """
+    #  reads the data member bool
+    #      QQmlSortFilterProxyModelPrivate::m_recursiveFiltering
+    return self.uglySide.call(
+        'ritual_get_31QQmlSortFilterProxyModelPrivate20m_recursiveFiltering',
+    )
+
+  @m_autoAcceptChildRows.GET
+  def _getM_autoAcceptChildRows(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQmlSortFilterProxyModelPrivate::m_autoAcceptChildRows'.
+    """
+    #  reads the data member bool
+    #      QQmlSortFilterProxyModelPrivate::m_autoAcceptChildRows
+    return self.uglySide.call(
+        'ritual_get_31QQmlSortFilterProxyModelPrivate21m_autoAcceptChildRow'
+        's',
+    )
+
+  @m_primarySortColumn.GET
+  def _getM_primarySortColumn(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQmlSortFilterProxyModelPrivate::m_primarySortColumn'.
+    """
+    #  reads the data member int
+    #      QQmlSortFilterProxyModelPrivate::m_primarySortColumn
+    return self.uglySide.call(
+        'ritual_get_31QQmlSortFilterProxyModelPrivate19m_primarySortColumn',
+    )
+
+  @m_proxySortColumn.GET
+  def _getM_proxySortColumn(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQmlSortFilterProxyModelPrivate::m_proxySortColumn'.
+    """
+    #  reads the data member int
+    #      QQmlSortFilterProxyModelPrivate::m_proxySortColumn
+    return self.uglySide.call(
+        'ritual_get_31QQmlSortFilterProxyModelPrivate17m_proxySortColumn',
+    )
+
+  @m_sortOrder.GET
+  def _getM_sortOrder(self) -> Qt.SortOrder:
+    """
+    Reads Qt's data member 'Qt::SortOrder
+    QQmlSortFilterProxyModelPrivate::m_sortOrder'.
+    """
+    #  reads the data member Qt::SortOrder
+    #      QQmlSortFilterProxyModelPrivate::m_sortOrder
+    return Qt.SortOrder(self.uglySide.call(
+        'ritual_get_31QQmlSortFilterProxyModelPrivate11m_sortOrder',
+    ))
+
+  @overload(QList[int])
+  def containRoleForRecursiveFilter(self, roles: QList[int]) -> bool:
+    """
+    Calls Qt's 'bool
+    QQmlSortFilterProxyModelPrivate::containRoleForRecursiveFilter(const
+    QList<int> &roles) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsortfilterproxymodelprivate.html
+
+    Parameters
+    ----------
+
+    roles : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  bool QQmlSortFilterProxyModelPrivate::containRoleForRecursiveFilter(
+    #      const QList<int> &roles) const
+    return self.uglySide.call(
+        'ritual_ZNK31QQmlSortFilterProxyModelPrivate29containRoleForRecursi'
+        'veFilterERK5QListIiE',
+        self._valueOf(roles),
+    )
 
   @overload(QModelIndex)
   def recursiveParentAcceptsRow(self, source_parent: QModelIndex) -> bool:
@@ -231,6 +453,39 @@ class QQmlSortFilterProxyModelPrivate(QAbstractProxyModelPrivate, QSortFilterPro
         'ritual_ZNK31QQmlSortFilterProxyModelPrivate24recursiveChildAccepts'
         'RowEiRK11QModelIndex',
         source_row, self._valueOf(source_parent),
+    )
+
+  @overload(QList[int], QModelIndex)
+  def needsReorder(
+      self,
+      source_rows: QList[int],
+      source_parent: QModelIndex,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QQmlSortFilterProxyModelPrivate::needsReorder(const
+    QList<int> &source_rows, const QModelIndex &source_parent) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsortfilterproxymodelprivate.html#needsReorder
+
+    Parameters
+    ----------
+
+    source_rows : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    source_parent : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+    """
+    #  bool QQmlSortFilterProxyModelPrivate::needsReorder(const QList<int>
+    #      &source_rows, const QModelIndex &source_parent) const
+    return self.uglySide.call(
+        'ritual_ZNK31QQmlSortFilterProxyModelPrivate12needsReorderERK5QList'
+        'IiERK11QModelIndex',
+        self._valueOf(source_rows), self._valueOf(source_parent),
     )
 
   def findPrimarySortColumn(self) -> int:
@@ -457,6 +712,227 @@ class QQmlSortFilterProxyModelPrivate(QAbstractProxyModelPrivate, QSortFilterPro
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_lastTopSource.SET
+  def _setM_lastTopSource(self, value: QModelIndex) -> None:
+    """
+    Writes Qt's data member 'QModelIndex
+    QQmlSortFilterProxyModelPrivate::m_lastTopSource'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QModelIndex
+    if not isinstance(value, QModelIndex):
+      raise TypeException('m_lastTopSource', value, QModelIndex)
+    #  writes the data member QModelIndex
+    #      QQmlSortFilterProxyModelPrivate::m_lastTopSource
+    self.uglySide.call(
+        'ritual_set_31QQmlSortFilterProxyModelPrivate15m_lastTopSource',
+        self._valueOf(value),
+    )
+
+  @m_itemsBeingRemoved.SET
+  def _setM_itemsBeingRemoved(self, value: QRowsRemoval) -> None:
+    """
+    Writes Qt's data member 'QRowsRemoval
+    QQmlSortFilterProxyModelPrivate::m_itemsBeingRemoved'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QRowsRemoval
+    if not isinstance(value, QRowsRemoval):
+      raise TypeException('m_itemsBeingRemoved', value, QRowsRemoval)
+    #  writes the data member QRowsRemoval
+    #      QQmlSortFilterProxyModelPrivate::m_itemsBeingRemoved
+    self.uglySide.call(
+        'ritual_set_31QQmlSortFilterProxyModelPrivate19m_itemsBeingRemoved',
+        self._valueOf(value),
+    )
+
+  @m_completeInsert.SET
+  def _setM_completeInsert(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlSortFilterProxyModelPrivate::m_completeInsert'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_completeInsert', value, bool)
+    #  writes the data member bool
+    #      QQmlSortFilterProxyModelPrivate::m_completeInsert
+    self.uglySide.call(
+        'ritual_set_31QQmlSortFilterProxyModelPrivate16m_completeInsert',
+        value,
+    )
+
+  @m_savedLayoutChangeParents.SET
+  def _setM_savedLayoutChangeParents(
+      self,
+      value: QList[QPersistentModelIndex],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QPersistentModelIndex>
+    QQmlSortFilterProxyModelPrivate::m_savedLayoutChangeParents'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPersistentModelIndex
+    if isinstance(value, (list, tuple)):
+      value = QList[QPersistentModelIndex](value)
+    if not isinstance(value, QList[QPersistentModelIndex]):
+      raise TypeException(
+          'm_savedLayoutChangeParents', value, QList[QPersistentModelIndex])
+    #  writes the data member QList<QPersistentModelIndex>
+    #      QQmlSortFilterProxyModelPrivate::m_savedLayoutChangeParents
+    self.uglySide.call(
+        'ritual_set_31QQmlSortFilterProxyModelPrivate26m_savedLayoutChangeP'
+        'arents',
+        self._valueOf(value),
+    )
+
+  @m_componentCompleted.SET
+  def _setM_componentCompleted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlSortFilterProxyModelPrivate::m_componentCompleted'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_componentCompleted', value, bool)
+    #  writes the data member bool
+    #      QQmlSortFilterProxyModelPrivate::m_componentCompleted
+    self.uglySide.call(
+        'ritual_set_31QQmlSortFilterProxyModelPrivate20m_componentCompleted',
+        value,
+    )
+
+  @m_filters.SET
+  def _setM_filters(self, value: QQmlFilterCompositor) -> None:
+    """
+    Writes Qt's data member 'QQmlFilterCompositor *
+    QQmlSortFilterProxyModelPrivate::m_filters'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQmlFilterCompositor
+    if not isinstance(value, (QQmlFilterCompositor, NoneType)):
+      raise TypeException('m_filters', value, QQmlFilterCompositor, NoneType)
+    #  writes the data member QQmlFilterCompositor *
+    #      QQmlSortFilterProxyModelPrivate::m_filters
+    self.uglySide.call(
+        'ritual_set_31QQmlSortFilterProxyModelPrivate9m_filters',
+        self._addressOf(value),
+    )
+
+  @m_sorters.SET
+  def _setM_sorters(self, value: QQmlSorterCompositor) -> None:
+    """
+    Writes Qt's data member 'QQmlSorterCompositor *
+    QQmlSortFilterProxyModelPrivate::m_sorters'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQmlSorterCompositor
+    if not isinstance(value, (QQmlSorterCompositor, NoneType)):
+      raise TypeException('m_sorters', value, QQmlSorterCompositor, NoneType)
+    #  writes the data member QQmlSorterCompositor *
+    #      QQmlSortFilterProxyModelPrivate::m_sorters
+    self.uglySide.call(
+        'ritual_set_31QQmlSortFilterProxyModelPrivate9m_sorters',
+        self._addressOf(value),
+    )
+
+  @m_dynamicSortFilter.SET
+  def _setM_dynamicSortFilter(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlSortFilterProxyModelPrivate::m_dynamicSortFilter'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dynamicSortFilter', value, bool)
+    #  writes the data member bool
+    #      QQmlSortFilterProxyModelPrivate::m_dynamicSortFilter
+    self.uglySide.call(
+        'ritual_set_31QQmlSortFilterProxyModelPrivate19m_dynamicSortFilter',
+        value,
+    )
+
+  @m_recursiveFiltering.SET
+  def _setM_recursiveFiltering(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlSortFilterProxyModelPrivate::m_recursiveFiltering'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_recursiveFiltering', value, bool)
+    #  writes the data member bool
+    #      QQmlSortFilterProxyModelPrivate::m_recursiveFiltering
+    self.uglySide.call(
+        'ritual_set_31QQmlSortFilterProxyModelPrivate20m_recursiveFiltering',
+        value,
+    )
+
+  @m_autoAcceptChildRows.SET
+  def _setM_autoAcceptChildRows(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlSortFilterProxyModelPrivate::m_autoAcceptChildRows'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_autoAcceptChildRows', value, bool)
+    #  writes the data member bool
+    #      QQmlSortFilterProxyModelPrivate::m_autoAcceptChildRows
+    self.uglySide.call(
+        'ritual_set_31QQmlSortFilterProxyModelPrivate21m_autoAcceptChildRow'
+        's',
+        value,
+    )
+
+  @m_primarySortColumn.SET
+  def _setM_primarySortColumn(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQmlSortFilterProxyModelPrivate::m_primarySortColumn'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_primarySortColumn', value, int)
+    #  writes the data member int
+    #      QQmlSortFilterProxyModelPrivate::m_primarySortColumn
+    self.uglySide.call(
+        'ritual_set_31QQmlSortFilterProxyModelPrivate19m_primarySortColumn',
+        value,
+    )
+
+  @m_proxySortColumn.SET
+  def _setM_proxySortColumn(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQmlSortFilterProxyModelPrivate::m_proxySortColumn'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_proxySortColumn', value, int)
+    #  writes the data member int
+    #      QQmlSortFilterProxyModelPrivate::m_proxySortColumn
+    self.uglySide.call(
+        'ritual_set_31QQmlSortFilterProxyModelPrivate17m_proxySortColumn',
+        value,
+    )
+
+  @m_sortOrder.SET
+  def _setM_sortOrder(self, value: Qt.SortOrder) -> None:
+    """
+    Writes Qt's data member 'Qt::SortOrder
+    QQmlSortFilterProxyModelPrivate::m_sortOrder'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.SortOrder):
+      raise TypeException('m_sortOrder', value, Qt.SortOrder)
+    #  writes the data member Qt::SortOrder
+    #      QQmlSortFilterProxyModelPrivate::m_sortOrder
+    self.uglySide.call(
+        'ritual_set_31QQmlSortFilterProxyModelPrivate11m_sortOrder',
+        value.value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -468,6 +944,27 @@ class QQmlSortFilterProxyModelPrivate(QAbstractProxyModelPrivate, QSortFilterPro
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's
+    'QQmlSortFilterProxyModelPrivate::QQmlSortFilterProxyModelPrivate()':
+    leans on 'non-virtual thunk to
+    QQmlSortFilterProxyModelPrivate::changePersistentIndexList(
+    QList<QModelIndex> const&, QList<QModelIndex> const&)', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
+    """
+    raise NotImplementedError(
+        "'QQmlSortFilterProxyModelPrivate.__init__' has no cute function "
+        "yet. Qt's "
+        "'QQmlSortFilterProxyModelPrivate::QQmlSortFilterProxyModelPrivate()"
+        "': leans on 'non-virtual thunk to "
+        "QQmlSortFilterProxyModelPrivate::changePersistentIndexList(QList<QM"
+        "odelIndex> const&, QList<QModelIndex> const&)', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -798,6 +1295,48 @@ class QQmlSortFilterProxyModelPrivate(QAbstractProxyModelPrivate, QSortFilterPro
       ritual = (
           'ritual_own_ZN31QQmlSortFilterProxyModelPrivate13endResetModelEv')
     self.uglySide.call(ritual)
+
+  @overload(QModelIndex, QModelIndex, QList[int])
+  def _q_sourceDataChanged(
+      self,
+      source_top_left: QModelIndex,
+      source_bottom_right: QModelIndex,
+      roles: QList[int],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQmlSortFilterProxyModelPrivate::_q_sourceDataChanged(const QModelIndex
+    &source_top_left, const QModelIndex &source_bottom_right, const
+    QList<int> &roles)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsortfilterproxymodelprivate.html
+
+    Parameters
+    ----------
+
+    source_top_left : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    source_bottom_right : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    roles : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QQmlSortFilterProxyModelPrivate::_q_sourceDataChanged(const
+    #      QModelIndex &source_top_left, const QModelIndex
+    #      &source_bottom_right, const QList<int> &roles)
+    self.uglySide.call(
+        'ritual_ZN31QQmlSortFilterProxyModelPrivate20_q_sourceDataChangedER'
+        'K11QModelIndexS2_RK5QListIiE',
+        self._valueOf(source_top_left), self._valueOf(source_bottom_right),
+        self._valueOf(roles),
+    )
 
   @overload(Qt.Orientation, int, int)
   def _q_sourceHeaderDataChanged(
@@ -1432,37 +1971,6 @@ class QQmlSortFilterProxyModelPrivate(QAbstractProxyModelPrivate, QSortFilterPro
     )
 
   @staticmethod
-  def _q_sourceDataChanged(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlSortFilterProxyModelPrivate::_q_sourceDataChanged(const
-    QModelIndex &source_top_left, const QModelIndex &source_bottom_right,
-    const QList<int> &roles)': names 'QList<int>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQmlSortFilterProxyModelPrivate._q_sourceDataChanged' has no cute "
-        "function yet. Qt's 'void "
-        "QQmlSortFilterProxyModelPrivate::_q_sourceDataChanged(const "
-        "QModelIndex &source_top_left, const QModelIndex "
-        "&source_bottom_right, const QList<int> &roles)': names "
-        "'QList<int>', which has no cute class yet.")
-
-  @staticmethod
-  def containRoleForRecursiveFilter(*__, **_) -> Never:
-    """
-    Qt's 'bool
-    QQmlSortFilterProxyModelPrivate::containRoleForRecursiveFilter(const
-    QList<int> &roles) const': names 'QList<int>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQmlSortFilterProxyModelPrivate.containRoleForRecursiveFilter' "
-        "has no cute function yet. Qt's 'bool "
-        "QQmlSortFilterProxyModelPrivate::containRoleForRecursiveFilter(cons"
-        "t QList<int> &roles) const': names 'QList<int>', which has no cute "
-        "class yet.")
-
-  @staticmethod
   def init(*__, **_) -> Never:
     """
     Qt's 'void QQmlSortFilterProxyModelPrivate::init()': leans on
@@ -1475,17 +1983,3 @@ class QQmlSortFilterProxyModelPrivate(QAbstractProxyModelPrivate, QSortFilterPro
         "'QQmlSorterCompositor::staticMetaObject', which Qt's source does "
         "not mark for use from outside Qt and has no code for that could be "
         "taken.")
-
-  @staticmethod
-  def needsReorder(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlSortFilterProxyModelPrivate::needsReorder(const QList<int>
-    &source_rows, const QModelIndex &source_parent) const': names
-    'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlSortFilterProxyModelPrivate.needsReorder' has no cute "
-        "function yet. Qt's 'bool "
-        "QQmlSortFilterProxyModelPrivate::needsReorder(const QList<int> "
-        "&source_rows, const QModelIndex &source_parent) const': names "
-        "'QList<int>', which has no cute class yet.")

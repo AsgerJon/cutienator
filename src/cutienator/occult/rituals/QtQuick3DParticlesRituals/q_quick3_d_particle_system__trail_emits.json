@@ -7,6 +7,22 @@
   "sigils": {
     "ritual_ZN22QQuick3DParticleSystem10TrailEmitsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN22QQuick3DParticleSystem10TrailEmitsC1Ev": ["address"],
+    "ritual_ZN22QQuick3DParticleSystem10TrailEmitsC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_22QQuick3DParticleSystem10TrailEmits7emitter": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuick3DParticleSystem10TrailEmits7emitter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuick3DParticleSystem10TrailEmits6amount": [
+      "int", "address"
+    ],
+    "ritual_set_22QQuick3DParticleSystem10TrailEmits6amount": [
+      "nothing", "address", "int"
     ]
   }
 }

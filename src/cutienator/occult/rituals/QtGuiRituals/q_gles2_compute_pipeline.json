@@ -11,6 +11,32 @@
     "ritual_take_QGles2ComputePipeline": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_own_ZN21QGles2ComputePipeline7destroyEv": ["nothing", "address"]
+    "ritual_own_ZN21QGles2ComputePipeline7destroyEv": ["nothing", "address"],
+    "ritual_get_21QGles2ComputePipeline7program": ["unsigned int", "address"],
+    "ritual_set_21QGles2ComputePipeline7program": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QGles2ComputePipeline10currentSrb": ["address", "address"],
+    "ritual_set_21QGles2ComputePipeline10currentSrb": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGles2ComputePipeline20currentSrbGeneration": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QGles2ComputePipeline20currentSrbGeneration": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QGles2ComputePipeline17lastUsedInFrameNo": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QGles2ComputePipeline17lastUsedInFrameNo": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QGles2ComputePipeline10generation": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QGles2ComputePipeline10generation": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
@@ -47,7 +48,7 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
   'appRootWindow', 'appScreen', 'appTime', 'appUserTime', 'setAppTime',
   'setAppUserTime', 'getTimestamp', 'nextStartupId', 'setNextStartupId',
   'isCompositingManagerRunning', 'generatePeekerId', 'removePeekerId'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -357,6 +358,17 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QX11Info:
+    """
+    Gives a new QX11Info made by Qt's copy constructor: a C++ QX11Info of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QX11Info(self)
+
+  def __deepcopy__(self, memo: dict) -> QX11Info:
+    """As '__copy__': C++ copies a QX11Info whole."""
+    return QX11Info(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -372,6 +384,26 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
     #  QX11Info::QX11Info()
     self._noteCreation(QX11Info, lambda: Rituals.call(
         'ritual_ZN8QX11InfoC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QX11Info) -> None:
+    """
+    Notes what was given, for Qt's 'QX11Info::QX11Info(const QX11Info
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qx11info.html#QX11Info
+
+    Parameters
+    ----------
+
+    other : QX11Info
+      Passed on as a value: Qt reads the C++ QX11Info, which stays Python's
+      own.
+    """
+    #  QX11Info::QX11Info(const QX11Info &other)
+    self._noteCreation(QX11Info, lambda: Rituals.call(
+        'ritual_ZN8QX11InfoC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

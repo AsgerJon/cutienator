@@ -5,6 +5,16 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN12ParserStatusD1Ev": ["nothing", "address"]
+    "ritual_ZN12ParserStatusD1Ev": ["nothing", "address"],
+    "ritual_ZN12ParserStatusC1Ev": ["address"],
+    "ritual_ZN12ParserStatusC1ERKS_": ["address", "address"],
+    "ritual_get_12ParserStatus11objectIndex": ["size_t", "address"],
+    "ritual_set_12ParserStatus11objectIndex": [
+      "nothing", "address", "size_t"
+    ],
+    "ritual_get_12ParserStatus16parserStatusCast": ["int", "address"],
+    "ritual_set_12ParserStatus16parserStatusCast": [
+      "nothing", "address", "int"
+    ]
   }
 }

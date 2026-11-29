@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -45,7 +47,10 @@ class QAbstractAnimationPrivate(QObjectPrivate):
   'emitDirectionChanged', '_qt_property_direction_offset', 'setCurrentTime',
   '_qt_property_totalCurrentTime_offset', '_qt_property_loopCount_offset',
   'emitCurrentLoopChanged', '_qt_property_currentLoop_offset', 'q_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QAbstractAnimationPrivate that Python can read are attributes, 6 in all:
+  'currentTime', 'deleteWhenStopped', 'hasRegisteredTimer', 'isPause',
+  'isGroup', 'group'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -195,6 +200,17 @@ class QAbstractAnimationPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractAnimationPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  currentTime = Field()
+  deleteWhenStopped = Field()
+  hasRegisteredTimer = Field()
+  isPause = Field()
+  isGroup = Field()
+  group = Field()
 
   #  Virtual Variables
 
@@ -202,9 +218,163 @@ class QAbstractAnimationPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @currentTime.GET
+  def _getCurrentTime(self) -> int:
+    """
+    Reads Qt's data member 'int QAbstractAnimationPrivate::currentTime'.
+    """
+    #  reads the data member int QAbstractAnimationPrivate::currentTime
+    return self.uglySide.call(
+        'ritual_get_25QAbstractAnimationPrivate11currentTime',
+    )
+
+  @deleteWhenStopped.GET
+  def _getDeleteWhenStopped(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstractAnimationPrivate::deleteWhenStopped'.
+    """
+    #  reads the data member bool
+    #      QAbstractAnimationPrivate::deleteWhenStopped
+    return self.uglySide.call(
+        'ritual_get_25QAbstractAnimationPrivate17deleteWhenStopped',
+    )
+
+  @hasRegisteredTimer.GET
+  def _getHasRegisteredTimer(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstractAnimationPrivate::hasRegisteredTimer'.
+    """
+    #  reads the data member bool
+    #      QAbstractAnimationPrivate::hasRegisteredTimer
+    return self.uglySide.call(
+        'ritual_get_25QAbstractAnimationPrivate18hasRegisteredTimer',
+    )
+
+  @isPause.GET
+  def _getIsPause(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractAnimationPrivate::isPause'.
+    """
+    #  reads the data member bool QAbstractAnimationPrivate::isPause
+    return self.uglySide.call(
+        'ritual_get_25QAbstractAnimationPrivate7isPause',
+    )
+
+  @isGroup.GET
+  def _getIsGroup(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractAnimationPrivate::isGroup'.
+    """
+    #  reads the data member bool QAbstractAnimationPrivate::isGroup
+    return self.uglySide.call(
+        'ritual_get_25QAbstractAnimationPrivate7isGroup',
+    )
+
+  @group.GET
+  def _getGroup(self) -> Optional[QAnimationGroup]:
+    """
+    Reads Qt's data member 'QAnimationGroup *
+    QAbstractAnimationPrivate::group'.
+    """
+    #  reads the data member QAnimationGroup *
+    #      QAbstractAnimationPrivate::group
+    address = self.uglySide.call(
+        'ritual_get_25QAbstractAnimationPrivate5group',
+    )
+    from . import QAnimationGroup
+    return QAnimationGroup._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @currentTime.SET
+  def _setCurrentTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAbstractAnimationPrivate::currentTime'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentTime', value, int)
+    #  writes the data member int QAbstractAnimationPrivate::currentTime
+    self.uglySide.call(
+        'ritual_set_25QAbstractAnimationPrivate11currentTime', value,
+    )
+
+  @deleteWhenStopped.SET
+  def _setDeleteWhenStopped(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractAnimationPrivate::deleteWhenStopped'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('deleteWhenStopped', value, bool)
+    #  writes the data member bool
+    #      QAbstractAnimationPrivate::deleteWhenStopped
+    self.uglySide.call(
+        'ritual_set_25QAbstractAnimationPrivate17deleteWhenStopped', value,
+    )
+
+  @hasRegisteredTimer.SET
+  def _setHasRegisteredTimer(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractAnimationPrivate::hasRegisteredTimer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasRegisteredTimer', value, bool)
+    #  writes the data member bool
+    #      QAbstractAnimationPrivate::hasRegisteredTimer
+    self.uglySide.call(
+        'ritual_set_25QAbstractAnimationPrivate18hasRegisteredTimer', value,
+    )
+
+  @isPause.SET
+  def _setIsPause(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractAnimationPrivate::isPause'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isPause', value, bool)
+    #  writes the data member bool QAbstractAnimationPrivate::isPause
+    self.uglySide.call(
+        'ritual_set_25QAbstractAnimationPrivate7isPause', value,
+    )
+
+  @isGroup.SET
+  def _setIsGroup(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractAnimationPrivate::isGroup'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isGroup', value, bool)
+    #  writes the data member bool QAbstractAnimationPrivate::isGroup
+    self.uglySide.call(
+        'ritual_set_25QAbstractAnimationPrivate7isGroup', value,
+    )
+
+  @group.SET
+  def _setGroup(self, value: QAnimationGroup) -> None:
+    """
+    Writes Qt's data member 'QAnimationGroup *
+    QAbstractAnimationPrivate::group'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QAnimationGroup
+    if not isinstance(value, (QAnimationGroup, NoneType)):
+      raise TypeException('group', value, QAnimationGroup, NoneType)
+    #  writes the data member QAnimationGroup *
+    #      QAbstractAnimationPrivate::group
+    self.uglySide.call(
+        'ritual_set_25QAbstractAnimationPrivate5group',
+        self._addressOf(value),
+    )
 
   @overload(QAbstractAnimation.State)
   def setState(self, state: QAbstractAnimation.State) -> None:

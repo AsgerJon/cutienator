@@ -10,6 +10,10 @@
     ],
     "ritual_ZN35ForeignWebEngineDesktopMediaRequestD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN35ForeignWebEngineDesktopMediaRequestC1Ev": ["address"],
+    "ritual_ZN35ForeignWebEngineDesktopMediaRequestC1ERKS_": [
+      "address", "address"
     ]
   }
 }

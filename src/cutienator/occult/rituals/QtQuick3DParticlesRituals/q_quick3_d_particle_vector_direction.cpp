@@ -141,3 +141,56 @@ QVector3D *ritual_own_ZN31QQuick3DParticleVectorDirection6sampleERK20QQuick3DPar
     const QQuick3DParticleData *d) {
   return new QVector3D(self->QQuick3DParticleVectorDirection::sample(*d));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QVector3D
+//      QQuick3DParticleVectorDirection::m_direction
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_31QQuick3DParticleVectorDirection11m_direction(
+    QQuick3DParticleVectorDirection *self) {
+  return &self->m_direction;
+}
+
+//  writes the data member QVector3D
+//      QQuick3DParticleVectorDirection::m_direction
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuick3DParticleVectorDirection11m_direction(
+    QQuick3DParticleVectorDirection *self,
+    const QVector3D *value) {
+  self->m_direction = *value;
+}
+
+//  reads the data member QVector3D
+//      QQuick3DParticleVectorDirection::m_directionVariation
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_31QQuick3DParticleVectorDirection20m_directionVariation(
+    QQuick3DParticleVectorDirection *self) {
+  return &self->m_directionVariation;
+}
+
+//  writes the data member QVector3D
+//      QQuick3DParticleVectorDirection::m_directionVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuick3DParticleVectorDirection20m_directionVariation(
+    QQuick3DParticleVectorDirection *self,
+    const QVector3D *value) {
+  self->m_directionVariation = *value;
+}
+
+//  reads the data member bool QQuick3DParticleVectorDirection::m_normalized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QQuick3DParticleVectorDirection12m_normalized(
+    QQuick3DParticleVectorDirection *self) {
+  return self->m_normalized;
+}
+
+//  writes the data member bool QQuick3DParticleVectorDirection::m_normalized
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuick3DParticleVectorDirection12m_normalized(
+    QQuick3DParticleVectorDirection *self,
+    bool value) {
+  self->m_normalized = value;
+}

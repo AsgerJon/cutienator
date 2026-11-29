@@ -34,3 +34,27 @@ void ritual_ZN25QFileDialogOptionsForeignD1Ev(
 
 #endif  // QT_CONFIG(quicktemplates2_container)
 #endif  // QT_CONFIG(quicktemplates2_container)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quicktemplates2_container)
+#if QT_CONFIG(quicktemplates2_container)
+
+//  QFileDialogOptionsForeign::QFileDialogOptionsForeign()
+extern "C" Q_DECL_EXPORT
+QFileDialogOptionsForeign *ritual_ZN25QFileDialogOptionsForeignC1Ev() {
+  return new QFileDialogOptionsForeign();
+}
+
+//  QFileDialogOptionsForeign::QFileDialogOptionsForeign(const
+//      QFileDialogOptionsForeign &other)
+extern "C" Q_DECL_EXPORT
+QFileDialogOptionsForeign *ritual_ZN25QFileDialogOptionsForeignC1ERKS_(
+    const QFileDialogOptionsForeign *other) {
+  return new QFileDialogOptionsForeign(*other);
+}
+
+#endif  // QT_CONFIG(quicktemplates2_container)
+#endif  // QT_CONFIG(quicktemplates2_container)

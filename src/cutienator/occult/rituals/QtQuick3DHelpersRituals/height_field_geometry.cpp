@@ -123,3 +123,67 @@ void ritual_ZN19HeightFieldGeometry10updateDataEv(
     HeightFieldGeometry *self) {
   self->updateData();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QVector3D HeightFieldGeometry::m_extents
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_19HeightFieldGeometry9m_extents(
+    HeightFieldGeometry *self) {
+  return &self->m_extents;
+}
+
+//  writes the data member QVector3D HeightFieldGeometry::m_extents
+extern "C" Q_DECL_EXPORT
+void ritual_set_19HeightFieldGeometry9m_extents(
+    HeightFieldGeometry *self,
+    const QVector3D *value) {
+  self->m_extents = *value;
+}
+
+//  reads the data member QUrl HeightFieldGeometry::m_heightMapSource
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_19HeightFieldGeometry17m_heightMapSource(
+    HeightFieldGeometry *self) {
+  return &self->m_heightMapSource;
+}
+
+//  writes the data member QUrl HeightFieldGeometry::m_heightMapSource
+extern "C" Q_DECL_EXPORT
+void ritual_set_19HeightFieldGeometry17m_heightMapSource(
+    HeightFieldGeometry *self,
+    const QUrl *value) {
+  self->m_heightMapSource = *value;
+}
+
+//  reads the data member bool HeightFieldGeometry::m_smoothShading
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19HeightFieldGeometry15m_smoothShading(
+    HeightFieldGeometry *self) {
+  return self->m_smoothShading;
+}
+
+//  writes the data member bool HeightFieldGeometry::m_smoothShading
+extern "C" Q_DECL_EXPORT
+void ritual_set_19HeightFieldGeometry15m_smoothShading(
+    HeightFieldGeometry *self,
+    bool value) {
+  self->m_smoothShading = value;
+}
+
+//  reads the data member bool HeightFieldGeometry::m_extentsSetExplicitly
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19HeightFieldGeometry22m_extentsSetExplicitly(
+    HeightFieldGeometry *self) {
+  return self->m_extentsSetExplicitly;
+}
+
+//  writes the data member bool HeightFieldGeometry::m_extentsSetExplicitly
+extern "C" Q_DECL_EXPORT
+void ritual_set_19HeightFieldGeometry22m_extentsSetExplicitly(
+    HeightFieldGeometry *self,
+    bool value) {
+  self->m_extentsSetExplicitly = value;
+}

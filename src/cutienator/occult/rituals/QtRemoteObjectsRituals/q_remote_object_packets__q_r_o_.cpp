@@ -154,3 +154,109 @@ void ritual_ZN20QRemoteObjectPackets4QRO_D1Ev(
     QRemoteObjectPackets::QRO_ *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtCore/qbytearray.h>
+
+//  QRemoteObjectPackets::QRO_::QRO_(const QRemoteObjectPackets::QRO_ &other)
+extern "C" Q_DECL_EXPORT
+QRemoteObjectPackets::QRO_ *ritual_ZN20QRemoteObjectPackets4QRO_C1ERKS0_(
+    const QRemoteObjectPackets::QRO_ *other) {
+  return new QRemoteObjectPackets::QRO_(*other);
+}
+
+//  reads the data member QString QRemoteObjectPackets::QRO_::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QRemoteObjectPackets4QRO_4name(
+    QRemoteObjectPackets::QRO_ *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString QRemoteObjectPackets::QRO_::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRemoteObjectPackets4QRO_4name(
+    QRemoteObjectPackets::QRO_ *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member QString QRemoteObjectPackets::QRO_::typeName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QRemoteObjectPackets4QRO_8typeName(
+    QRemoteObjectPackets::QRO_ *self) {
+  return new QString(self->typeName);
+}
+
+//  writes the data member QString QRemoteObjectPackets::QRO_::typeName
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRemoteObjectPackets4QRO_8typeName(
+    QRemoteObjectPackets::QRO_ *self,
+    const QString *value) {
+  self->typeName = *value;
+}
+
+//  reads the data member ObjectType QRemoteObjectPackets::QRO_::type
+extern "C" Q_DECL_EXPORT
+QRemoteObjectPackets::ObjectType ritual_get_20QRemoteObjectPackets4QRO_4type(
+    QRemoteObjectPackets::QRO_ *self) {
+  return self->type;
+}
+
+//  writes the data member ObjectType QRemoteObjectPackets::QRO_::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRemoteObjectPackets4QRO_4type(
+    QRemoteObjectPackets::QRO_ *self,
+    QRemoteObjectPackets::ObjectType value) {
+  self->type = value;
+}
+
+//  reads the data member bool QRemoteObjectPackets::QRO_::isNull
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QRemoteObjectPackets4QRO_6isNull(
+    QRemoteObjectPackets::QRO_ *self) {
+  return self->isNull;
+}
+
+//  writes the data member bool QRemoteObjectPackets::QRO_::isNull
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRemoteObjectPackets4QRO_6isNull(
+    QRemoteObjectPackets::QRO_ *self,
+    bool value) {
+  self->isNull = value;
+}
+
+//  reads the data member QByteArray
+//      QRemoteObjectPackets::QRO_::classDefinition
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_20QRemoteObjectPackets4QRO_15classDefinition(
+    QRemoteObjectPackets::QRO_ *self) {
+  return &self->classDefinition;
+}
+
+//  writes the data member QByteArray
+//      QRemoteObjectPackets::QRO_::classDefinition
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRemoteObjectPackets4QRO_15classDefinition(
+    QRemoteObjectPackets::QRO_ *self,
+    const QByteArray *value) {
+  self->classDefinition = *value;
+}
+
+//  reads the data member QByteArray QRemoteObjectPackets::QRO_::parameters
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_20QRemoteObjectPackets4QRO_10parameters(
+    QRemoteObjectPackets::QRO_ *self) {
+  return &self->parameters;
+}
+
+//  writes the data member QByteArray QRemoteObjectPackets::QRO_::parameters
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRemoteObjectPackets4QRO_10parameters(
+    QRemoteObjectPackets::QRO_ *self,
+    const QByteArray *value) {
+  self->parameters = *value;
+}

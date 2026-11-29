@@ -18,6 +18,21 @@
     "ritual_ZNK25QGeoProjectionWebMercator5Plane7isValidEv": [
       "bool", "address"
     ],
-    "ritual_ZN25QGeoProjectionWebMercator5PlaneD1Ev": ["nothing", "address"]
+    "ritual_ZN25QGeoProjectionWebMercator5PlaneD1Ev": ["nothing", "address"],
+    "ritual_ZN25QGeoProjectionWebMercator5PlaneC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator5Plane7m_point": [
+      "address", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator5Plane7m_point": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator5Plane8m_normal": [
+      "address", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator5Plane8m_normal": [
+      "nothing", "address", "address"
+    ]
   }
 }

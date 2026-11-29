@@ -124,3 +124,36 @@ void ritual_own_ZN16QQuickColorImage12pixmapChangeEv(
     QQuickColorImage *self) {
   static_cast<OwnQQuickColorImage *>(self)->OwnQQuickColorImage::pixmapChange();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QColor QQuickColorImage::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_16QQuickColorImage7m_color(QQuickColorImage *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QQuickColorImage::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickColorImage7m_color(
+    QQuickColorImage *self,
+    const QColor *value) {
+  self->m_color = *value;
+}
+
+//  reads the data member QColor QQuickColorImage::m_defaultColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_16QQuickColorImage14m_defaultColor(
+    QQuickColorImage *self) {
+  return &self->m_defaultColor;
+}
+
+//  writes the data member QColor QQuickColorImage::m_defaultColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickColorImage14m_defaultColor(
+    QQuickColorImage *self,
+    const QColor *value) {
+  self->m_defaultColor = *value;
+}

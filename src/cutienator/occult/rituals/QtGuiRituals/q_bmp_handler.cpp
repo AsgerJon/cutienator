@@ -242,3 +242,72 @@ bool ritual_own_ZNK11QBmpHandler14supportsOptionEN15QImageIOHandler11ImageOption
 #endif  // !defined(QT_NO_IMAGEFORMAT_BMP)
 
 #endif  // !defined(QT_NO_IMAGEFORMAT_BMP)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_IMAGEFORMAT_BMP)
+
+//  reads the data member const InternalFormat QBmpHandler::m_format
+extern "C" Q_DECL_EXPORT
+QBmpHandler::InternalFormat ritual_get_11QBmpHandler8m_format(
+    QBmpHandler *self) {
+  return self->m_format;
+}
+
+//  reads the data member State QBmpHandler::state
+extern "C" Q_DECL_EXPORT
+QBmpHandler::State ritual_get_11QBmpHandler5state(QBmpHandler *self) {
+  return self->state;
+}
+
+//  writes the data member State QBmpHandler::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QBmpHandler5state(
+    QBmpHandler *self,
+    QBmpHandler::State value) {
+  self->state = value;
+}
+
+//  reads the data member BMP_FILEHDR QBmpHandler::fileHeader
+extern "C" Q_DECL_EXPORT
+BMP_FILEHDR *ritual_get_11QBmpHandler10fileHeader(QBmpHandler *self) {
+  return &self->fileHeader;
+}
+
+//  writes the data member BMP_FILEHDR QBmpHandler::fileHeader
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QBmpHandler10fileHeader(
+    QBmpHandler *self,
+    const BMP_FILEHDR *value) {
+  self->fileHeader = *value;
+}
+
+//  reads the data member BMP_INFOHDR QBmpHandler::infoHeader
+extern "C" Q_DECL_EXPORT
+BMP_INFOHDR *ritual_get_11QBmpHandler10infoHeader(QBmpHandler *self) {
+  return &self->infoHeader;
+}
+
+//  writes the data member BMP_INFOHDR QBmpHandler::infoHeader
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QBmpHandler10infoHeader(
+    QBmpHandler *self,
+    const BMP_INFOHDR *value) {
+  self->infoHeader = *value;
+}
+
+//  reads the data member qint64 QBmpHandler::startpos
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_11QBmpHandler8startpos(QBmpHandler *self) {
+  return self->startpos;
+}
+
+//  writes the data member qint64 QBmpHandler::startpos
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QBmpHandler8startpos(QBmpHandler *self, qint64 value) {
+  self->startpos = value;
+}
+
+#endif  // !defined(QT_NO_IMAGEFORMAT_BMP)

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..QtCore import QStringList
@@ -38,7 +40,9 @@ class QQuickLabsPlatformFileNameFilter(CuteMixin, metaclass=MetaCute):
   and that Python can call so far, 8 names in all: 'metaObject', 'index',
   'name', 'extensions', 'nameChanged', 'extensionsChanged', 'nameFilters',
   'nameFilter'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's
+  QQuickLabsPlatformFileNameFilter that Python can read are attributes, 3 in
+  all: 'm_index', 'm_name', 'm_extensions'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,12 +106,57 @@ class QQuickLabsPlatformFileNameFilter(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickLabsPlatformFileNameFilter, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_index = Field()
+  m_name = Field()
+  m_extensions = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_index.GET
+  def _getM_index(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickLabsPlatformFileNameFilter::m_index'.
+    """
+    #  reads the data member int QQuickLabsPlatformFileNameFilter::m_index
+    return self.uglySide.call(
+        'ritual_get_32QQuickLabsPlatformFileNameFilter7m_index',
+    )
+
+  @m_name.GET
+  def _getM_name(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQuickLabsPlatformFileNameFilter::m_name'.
+    """
+    #  reads the data member QString QQuickLabsPlatformFileNameFilter::m_name
+    return self.uglySide.call(
+        'ritual_get_32QQuickLabsPlatformFileNameFilter6m_name',
+    )
+
+  @m_extensions.GET
+  def _getM_extensions(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QQuickLabsPlatformFileNameFilter::m_extensions' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickLabsPlatformFileNameFilter. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QStringList
+    #      QQuickLabsPlatformFileNameFilter::m_extensions
+    address = self.uglySide.call(
+        'ritual_get_32QQuickLabsPlatformFileNameFilter12m_extensions',
+    )
+    return QStringList._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -231,6 +280,52 @@ class QQuickLabsPlatformFileNameFilter(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_index.SET
+  def _setM_index(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickLabsPlatformFileNameFilter::m_index'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_index', value, int)
+    #  writes the data member int QQuickLabsPlatformFileNameFilter::m_index
+    self.uglySide.call(
+        'ritual_set_32QQuickLabsPlatformFileNameFilter7m_index', value,
+    )
+
+  @m_name.SET
+  def _setM_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuickLabsPlatformFileNameFilter::m_name'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_name', value, str)
+    #  writes the data member QString
+    #      QQuickLabsPlatformFileNameFilter::m_name
+    self.uglySide.call(
+        'ritual_set_32QQuickLabsPlatformFileNameFilter6m_name', value,
+    )
+
+  @m_extensions.SET
+  def _setM_extensions(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QQuickLabsPlatformFileNameFilter::m_extensions'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_extensions', value, QStringList)
+    #  writes the data member QStringList
+    #      QQuickLabsPlatformFileNameFilter::m_extensions
+    self.uglySide.call(
+        'ritual_set_32QQuickLabsPlatformFileNameFilter12m_extensions',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

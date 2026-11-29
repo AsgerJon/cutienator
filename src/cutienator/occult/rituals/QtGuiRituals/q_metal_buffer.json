@@ -14,6 +14,16 @@
     "ritual_ZN12QMetalBuffer41endFullDynamicBufferUpdateForCurrentFrameEv": [
       "nothing", "address"
     ],
-    "ritual_take_QMetalBuffer": ["bool", "address", "chars", "address"]
+    "ritual_take_QMetalBuffer": ["bool", "address", "chars", "address"],
+    "ritual_get_12QMetalBuffer1d": ["address", "address"],
+    "ritual_set_12QMetalBuffer1d": ["nothing", "address", "address"],
+    "ritual_get_12QMetalBuffer10generation": ["unsigned int", "address"],
+    "ritual_set_12QMetalBuffer10generation": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_12QMetalBuffer19lastActiveFrameSlot": ["int", "address"],
+    "ritual_set_12QMetalBuffer19lastActiveFrameSlot": [
+      "nothing", "address", "int"
+    ]
   }
 }

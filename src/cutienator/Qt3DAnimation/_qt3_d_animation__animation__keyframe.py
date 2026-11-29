@@ -17,8 +17,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from ..QtCore import QList
+from . import Qt3DAnimation
 
 
 class Keyframe(CuteMixin, metaclass=MetaCute):
@@ -35,9 +40,11 @@ class Keyframe(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DAnimation::Animation::Keyframe that has a ritual
-  and that Python can call so far, 1 name in all: '__eq__'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  and that Python can call so far, 1 name in all: '__eq__'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DAnimation::Animation::Keyframe that Python can read are attributes, 4
+  in all: 'value', 'leftControlPoint', 'rightControlPoint', 'interpolation';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +90,15 @@ class Keyframe(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DAnimation::Animation::Keyframe, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  value = Field()
+  leftControlPoint = Field()
+  rightControlPoint = Field()
+  interpolation = Field()
 
   #  Virtual Variables
 
@@ -90,9 +106,133 @@ class Keyframe(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @value.GET
+  def _getValue(self) -> float:
+    """
+    Reads Qt's data member 'float Qt3DAnimation::Animation::Keyframe::value'.
+    """
+    #  reads the data member float Qt3DAnimation::Animation::Keyframe::value
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation8Keyframe5value',
+    )
+
+  @leftControlPoint.GET
+  def _getLeftControlPoint(self) -> QVector2D:
+    """
+    Reads Qt's data member 'QVector2D
+    Qt3DAnimation::Animation::Keyframe::leftControlPoint' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DAnimation::Animation::Keyframe. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QVector2D
+    #      Qt3DAnimation::Animation::Keyframe::leftControlPoint
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation8Keyframe16leftControlPoint',
+    )
+    from ..QtGui import QVector2D
+    return QVector2D._cuteInside(address, self)
+
+  @rightControlPoint.GET
+  def _getRightControlPoint(self) -> QVector2D:
+    """
+    Reads Qt's data member 'QVector2D
+    Qt3DAnimation::Animation::Keyframe::rightControlPoint' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DAnimation::Animation::Keyframe. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QVector2D
+    #      Qt3DAnimation::Animation::Keyframe::rightControlPoint
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation8Keyframe17rightControlPoint',
+    )
+    from ..QtGui import QVector2D
+    return QVector2D._cuteInside(address, self)
+
+  @interpolation.GET
+  def _getInterpolation(self) -> Qt3DAnimation.QKeyFrame.InterpolationType:
+    """
+    Reads Qt's data member 'Qt3DAnimation::QKeyFrame::InterpolationType
+    Qt3DAnimation::Animation::Keyframe::interpolation'.
+    """
+    #  reads the data member QKeyFrame::InterpolationType
+    #      Qt3DAnimation::Animation::Keyframe::interpolation
+    return Qt3DAnimation.QKeyFrame.InterpolationType(self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation8Keyframe13interpolation',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @value.SET
+  def _setValue(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DAnimation::Animation::Keyframe::value'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('value', value, int, float)
+    #  writes the data member float Qt3DAnimation::Animation::Keyframe::value
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation8Keyframe5value', value,
+    )
+
+  @leftControlPoint.SET
+  def _setLeftControlPoint(self, value: QVector2D) -> None:
+    """
+    Writes Qt's data member 'QVector2D
+    Qt3DAnimation::Animation::Keyframe::leftControlPoint'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector2D
+    if not isinstance(value, QVector2D):
+      raise TypeException('leftControlPoint', value, QVector2D)
+    #  writes the data member QVector2D
+    #      Qt3DAnimation::Animation::Keyframe::leftControlPoint
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation8Keyframe16leftControlPoint',
+        self._valueOf(value),
+    )
+
+  @rightControlPoint.SET
+  def _setRightControlPoint(self, value: QVector2D) -> None:
+    """
+    Writes Qt's data member 'QVector2D
+    Qt3DAnimation::Animation::Keyframe::rightControlPoint'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector2D
+    if not isinstance(value, QVector2D):
+      raise TypeException('rightControlPoint', value, QVector2D)
+    #  writes the data member QVector2D
+    #      Qt3DAnimation::Animation::Keyframe::rightControlPoint
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation8Keyframe17rightControlPoint',
+        self._valueOf(value),
+    )
+
+  @interpolation.SET
+  def _setInterpolation(
+      self,
+      value: Qt3DAnimation.QKeyFrame.InterpolationType,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DAnimation::QKeyFrame::InterpolationType
+    Qt3DAnimation::Animation::Keyframe::interpolation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DAnimation.QKeyFrame.InterpolationType):
+      raise TypeException(
+          'interpolation', value, Qt3DAnimation.QKeyFrame.InterpolationType)
+    #  writes the data member QKeyFrame::InterpolationType
+    #      Qt3DAnimation::Animation::Keyframe::interpolation
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation8Keyframe13interpolation',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -101,6 +241,18 @@ class Keyframe(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> Keyframe:
+    """
+    Gives a new Qt3DAnimation::Animation::Keyframe made by Qt's copy
+    constructor: a C++ Qt3DAnimation::Animation::Keyframe of its own, which
+    Python owns, holding what this one holds.
+    """
+    return Keyframe(self)
+
+  def __deepcopy__(self, memo: dict) -> Keyframe:
+    """As '__copy__': C++ copies a Qt3DAnimation::Animation::Keyframe whole."""
+    return Keyframe(self)
 
   @overload(THIS)
   def __eq__(self, rhs: Keyframe) -> bool:
@@ -138,6 +290,46 @@ class Keyframe(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DAnimation::Animation::Keyframe::Keyframe()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-keyframe.html#Keyframe
+    """
+    #  Qt3DAnimation::Animation::Keyframe::Keyframe()
+    self._noteCreation(Keyframe, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation9Animation8KeyframeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Keyframe) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DAnimation::Animation::Keyframe::Keyframe(const
+    Qt3DAnimation::Animation::Keyframe &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-keyframe.html#Keyframe
+
+    Parameters
+    ----------
+
+    other : Keyframe
+      Passed on as a value: Qt reads the C++
+      Qt3DAnimation::Animation::Keyframe, which stays Python's own.
+    """
+    #  Qt3DAnimation::Animation::Keyframe::Keyframe(const
+    #      Qt3DAnimation::Animation::Keyframe &other)
+    self._noteCreation(Keyframe, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation9Animation8KeyframeC1ERKS1_',
+        self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -157,3 +349,17 @@ class Keyframe(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<Qt3DAnimation::Animation::Keyframe>': the list of
+#  Qt3DAnimation::Animation::Keyframe, which 'QList[Keyframe]' gives. It is
+#  made here, so that there is one as soon as there can be a
+#  Qt3DAnimation::Animation::Keyframe.
+QList.createKind(
+    Keyframe, 'value',
+    make='ritual_list_make_Qt3DAnimation__Animation__Keyframe',
+    add='ritual_list_add_Qt3DAnimation__Animation__Keyframe',
+    size='ritual_list_size_Qt3DAnimation__Animation__Keyframe',
+    at='ritual_list_at_Qt3DAnimation__Animation__Keyframe',
+    drop='ritual_list_drop_Qt3DAnimation__Animation__Keyframe',
+)

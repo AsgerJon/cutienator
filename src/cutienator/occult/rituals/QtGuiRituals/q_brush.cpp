@@ -359,3 +359,39 @@ extern "C" Q_DECL_EXPORT
 QBrush::DataPtr *ritual_ZN6QBrush8data_ptrEv(QBrush *self) {
   return &(self->data_ptr());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<QBrush>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QBrush> *ritual_list_make_QBrush() {
+  return new QList<QBrush>();
+}
+
+//  void QList<QBrush>::append(const QBrush &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QBrush(QList<QBrush> *self, const QBrush *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QBrush>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QBrush(const QList<QBrush> *self) {
+  return self->size();
+}
+
+//  const QBrush &QList<QBrush>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_list_at_QBrush(const QList<QBrush> *self, long long index) {
+  return new QBrush(self->at(index));
+}
+
+//  QList<QBrush>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QBrush(QList<QBrush> *self) {
+  delete self;
+}

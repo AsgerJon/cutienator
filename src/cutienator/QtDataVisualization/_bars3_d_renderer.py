@@ -15,12 +15,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
-from . import Abstract3DController, Abstract3DRenderer, QAbstract3DAxis
-from . import QAbstract3DGraph, QAbstract3DSeries
+from . import Abstract3DController, Abstract3DRenderer, Bars3DController
+from . import QAbstract3DAxis, QAbstract3DGraph, QAbstract3DSeries
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -62,23 +64,40 @@ class Bars3DRenderer(Abstract3DRenderer):
   -----------
 
   Every function of Qt's Bars3DRenderer that has a ritual and that Python can
-  call so far, 47 names in all: 'metaObject', 'tr', 'updateData',
-  'updateSeries', 'createNewCache', 'updateScene', 'render',
-  'convertPositionToTranslation', 'updateAspectRatio', 'updateFloorLevel',
-  'updateMargin', 'contextCleanup', 'initializeOpenGL', 'fixCameraTarget',
-  'getVisibleItemBounds', 'updateMultiSeriesScaling', 'updateBarSpecs',
-  'updateBarSeriesMargin', 'updateSlicingActive', 'updateSelectedBar',
-  'clickedPosition', 'resetClickedStatus', 'updateAxisRange',
-  'updateAxisReversed', 'initShaders', 'initGradientShaders',
-  'updateShadowQuality', 'updateTextures', 'fixMeshFileName',
-  'drawSlicedScene', 'drawScene', 'drawLabels', 'drawBackground',
-  'drawGridLines', 'loadBackgroundMesh', 'initSelectionShader',
-  'initBackgroundShaders', 'initSelectionBuffer', 'initDepthShader',
-  'updateDepthBuffer', 'calculateSceneScalingFactors',
+  call so far, 49 names in all: 'metaObject', 'tr', 'updateData',
+  'updateSeries', 'createNewCache', 'updateRows', 'updateItems',
+  'updateScene', 'render', 'convertPositionToTranslation',
+  'updateAspectRatio', 'updateFloorLevel', 'updateMargin', 'contextCleanup',
+  'initializeOpenGL', 'fixCameraTarget', 'getVisibleItemBounds',
+  'updateMultiSeriesScaling', 'updateBarSpecs', 'updateBarSeriesMargin',
+  'updateSlicingActive', 'updateSelectedBar', 'clickedPosition',
+  'resetClickedStatus', 'updateAxisRange', 'updateAxisReversed',
+  'initShaders', 'initGradientShaders', 'updateShadowQuality',
+  'updateTextures', 'fixMeshFileName', 'drawSlicedScene', 'drawScene',
+  'drawLabels', 'drawBackground', 'drawGridLines', 'loadBackgroundMesh',
+  'initSelectionShader', 'initBackgroundShaders', 'initSelectionBuffer',
+  'initDepthShader', 'updateDepthBuffer', 'calculateSceneScalingFactors',
   'calculateHeightAdjustment', 'calculateSeriesStartPosition', 'isSelected',
   'selectionColorToArrayPosition', 'selectionColorToSeries',
   'updateRenderItem'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  Bars3DRenderer that Python can read are attributes, 50 in all:
+  'm_cachedBarThickness', 'm_cachedBarSpacing', 'm_cachedIsSlicingActivated',
+  'm_cachedRowCount', 'm_cachedColumnCount', 'm_cachedBarSeriesMargin',
+  'm_selectedBar', 'm_sliceCache', 'm_sliceTitleItem', 'm_updateLabels',
+  'm_barShader', 'm_barGradientShader', 'm_depthShader', 'm_selectionShader',
+  'm_backgroundShader', 'm_bgrTexture', 'm_selectionTexture',
+  'm_depthFrameBuffer', 'm_selectionFrameBuffer', 'm_selectionDepthBuffer',
+  'm_shadowQualityToShader', 'm_shadowQualityMultiplier',
+  'm_heightNormalizer', 'm_gradientFraction', 'm_backgroundAdjustment',
+  'm_rowWidth', 'm_columnDepth', 'm_maxDimension', 'm_scaleX', 'm_scaleZ',
+  'm_scaleFactor', 'm_maxSceneSize', 'm_visualSelectedBarPos',
+  'm_selectedBarPos', 'm_selectedSeriesCache', 'm_dummyBarRenderItem',
+  'm_noZeroInRange', 'm_seriesScaleX', 'm_seriesScaleZ', 'm_seriesStep',
+  'm_seriesStart', 'm_clickedPosition', 'm_keepSeriesUniform',
+  'm_haveUniformColorSeries', 'm_haveGradientSeries', 'm_zeroPosition',
+  'm_xScaleFactor', 'm_zScaleFactor', 'm_floorLevel', 'm_actualFloorLevel';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,12 +108,6 @@ class Bars3DRenderer(Abstract3DRenderer):
     **a2)': one of Qt's own inner workings.
   - Qt's 'Bars3DRenderer::~Bars3DRenderer()': the destructor: Python never
     removes a C++ Bars3DRenderer.
-  - Qt's 'void Bars3DRenderer::updateRows(const
-    QList<Bars3DController::ChangeRow> &rows)': names
-    'QList<Bars3DController::ChangeRow>', which has no cute class yet.
-  - Qt's 'void Bars3DRenderer::updateItems(const
-    QList<Bars3DController::ChangeItem> &items)': names
-    'QList<Bars3DController::ChangeItem>', which has no cute class yet.
   - Qt's 'bool Bars3DRenderer::drawBars(BarRenderItem **selectedBar, const
     QMatrix4x4 &depthProjectionViewMatrix, const QMatrix4x4
     &projectionViewMatrix, const QMatrix4x4 &viewMatrix, GLint startRow,
@@ -126,9 +139,8 @@ class Bars3DRenderer(Abstract3DRenderer):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's Bars3DRenderer that has no cute function yet,
-    '__init__', 'drawBars', 'updateItems', 'updateRenderRow', 'updateRows',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    '__init__', 'drawBars', 'updateRenderRow', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -196,12 +208,590 @@ class Bars3DRenderer(Abstract3DRenderer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Bars3DRenderer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_cachedBarThickness = Field()
+  m_cachedBarSpacing = Field()
+  m_cachedIsSlicingActivated = Field()
+  m_cachedRowCount = Field()
+  m_cachedColumnCount = Field()
+  m_cachedBarSeriesMargin = Field()
+  m_selectedBar = Field()
+  m_sliceCache = Field()
+  m_sliceTitleItem = Field()
+  m_updateLabels = Field()
+  m_barShader = Field()
+  m_barGradientShader = Field()
+  m_depthShader = Field()
+  m_selectionShader = Field()
+  m_backgroundShader = Field()
+  m_bgrTexture = Field()
+  m_selectionTexture = Field()
+  m_depthFrameBuffer = Field()
+  m_selectionFrameBuffer = Field()
+  m_selectionDepthBuffer = Field()
+  m_shadowQualityToShader = Field()
+  m_shadowQualityMultiplier = Field()
+  m_heightNormalizer = Field()
+  m_gradientFraction = Field()
+  m_backgroundAdjustment = Field()
+  m_rowWidth = Field()
+  m_columnDepth = Field()
+  m_maxDimension = Field()
+  m_scaleX = Field()
+  m_scaleZ = Field()
+  m_scaleFactor = Field()
+  m_maxSceneSize = Field()
+  m_visualSelectedBarPos = Field()
+  m_selectedBarPos = Field()
+  m_selectedSeriesCache = Field()
+  m_dummyBarRenderItem = Field()
+  m_noZeroInRange = Field()
+  m_seriesScaleX = Field()
+  m_seriesScaleZ = Field()
+  m_seriesStep = Field()
+  m_seriesStart = Field()
+  m_clickedPosition = Field()
+  m_keepSeriesUniform = Field()
+  m_haveUniformColorSeries = Field()
+  m_haveGradientSeries = Field()
+  m_zeroPosition = Field()
+  m_xScaleFactor = Field()
+  m_zScaleFactor = Field()
+  m_floorLevel = Field()
+  m_actualFloorLevel = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cachedBarThickness.GET
+  def _getM_cachedBarThickness(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF Bars3DRenderer::m_cachedBarThickness' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Bars3DRenderer. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QSizeF Bars3DRenderer::m_cachedBarThickness
+    address = self.uglySide.call(
+        'ritual_get_14Bars3DRenderer20m_cachedBarThickness',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
+
+  @m_cachedBarSpacing.GET
+  def _getM_cachedBarSpacing(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF Bars3DRenderer::m_cachedBarSpacing' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Bars3DRenderer. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QSizeF Bars3DRenderer::m_cachedBarSpacing
+    address = self.uglySide.call(
+        'ritual_get_14Bars3DRenderer18m_cachedBarSpacing',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
+
+  @m_cachedIsSlicingActivated.GET
+  def _getM_cachedIsSlicingActivated(self) -> bool:
+    """
+    Reads Qt's data member 'bool Bars3DRenderer::m_cachedIsSlicingActivated'.
+    """
+    #  reads the data member bool Bars3DRenderer::m_cachedIsSlicingActivated
+    return self.uglySide.call(
+        'ritual_get_14Bars3DRenderer26m_cachedIsSlicingActivated',
+    )
+
+  @m_cachedRowCount.GET
+  def _getM_cachedRowCount(self) -> int:
+    """
+    Reads Qt's data member 'int Bars3DRenderer::m_cachedRowCount'.
+    """
+    #  reads the data member int Bars3DRenderer::m_cachedRowCount
+    return self.uglySide.call(
+        'ritual_get_14Bars3DRenderer16m_cachedRowCount',
+    )
+
+  @m_cachedColumnCount.GET
+  def _getM_cachedColumnCount(self) -> int:
+    """
+    Reads Qt's data member 'int Bars3DRenderer::m_cachedColumnCount'.
+    """
+    #  reads the data member int Bars3DRenderer::m_cachedColumnCount
+    return self.uglySide.call(
+        'ritual_get_14Bars3DRenderer19m_cachedColumnCount',
+    )
+
+  @m_cachedBarSeriesMargin.GET
+  def _getM_cachedBarSeriesMargin(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF Bars3DRenderer::m_cachedBarSeriesMargin'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this Bars3DRenderer. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QSizeF Bars3DRenderer::m_cachedBarSeriesMargin
+    address = self.uglySide.call(
+        'ritual_get_14Bars3DRenderer23m_cachedBarSeriesMargin',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
+
+  @m_selectedBar.GET
+  def _getM_selectedBar(self) -> Optional[BarRenderItem]:
+    """
+    Reads Qt's data member 'BarRenderItem * Bars3DRenderer::m_selectedBar'.
+    """
+    #  reads the data member BarRenderItem * Bars3DRenderer::m_selectedBar
+    address = self.uglySide.call(
+        'ritual_get_14Bars3DRenderer13m_selectedBar',
+    )
+    from . import BarRenderItem
+    return BarRenderItem._cuteAt(address)
+
+  @m_sliceCache.GET
+  def _getM_sliceCache(self) -> Optional[AxisRenderCache]:
+    """
+    Reads Qt's data member 'AxisRenderCache * Bars3DRenderer::m_sliceCache'.
+    """
+    #  reads the data member AxisRenderCache * Bars3DRenderer::m_sliceCache
+    address = self.uglySide.call('ritual_get_14Bars3DRenderer12m_sliceCache')
+    from . import AxisRenderCache
+    return AxisRenderCache._cuteAt(address)
+
+  @m_sliceTitleItem.GET
+  def _getM_sliceTitleItem(self) -> Optional[LabelItem]:
+    """
+    Reads Qt's data member 'const LabelItem *
+    Bars3DRenderer::m_sliceTitleItem'.
+    """
+    #  reads the data member const LabelItem *
+    #      Bars3DRenderer::m_sliceTitleItem
+    address = self.uglySide.call(
+        'ritual_get_14Bars3DRenderer16m_sliceTitleItem',
+    )
+    from . import LabelItem
+    return LabelItem._cuteAt(address)
+
+  @m_updateLabels.GET
+  def _getM_updateLabels(self) -> bool:
+    """
+    Reads Qt's data member 'bool Bars3DRenderer::m_updateLabels'.
+    """
+    #  reads the data member bool Bars3DRenderer::m_updateLabels
+    return self.uglySide.call('ritual_get_14Bars3DRenderer14m_updateLabels')
+
+  @m_barShader.GET
+  def _getM_barShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper * Bars3DRenderer::m_barShader'.
+    """
+    #  reads the data member ShaderHelper * Bars3DRenderer::m_barShader
+    address = self.uglySide.call('ritual_get_14Bars3DRenderer11m_barShader')
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_barGradientShader.GET
+  def _getM_barGradientShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper *
+    Bars3DRenderer::m_barGradientShader'.
+    """
+    #  reads the data member ShaderHelper *
+    #      Bars3DRenderer::m_barGradientShader
+    address = self.uglySide.call(
+        'ritual_get_14Bars3DRenderer19m_barGradientShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_depthShader.GET
+  def _getM_depthShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper * Bars3DRenderer::m_depthShader'.
+    """
+    #  reads the data member ShaderHelper * Bars3DRenderer::m_depthShader
+    address = self.uglySide.call(
+        'ritual_get_14Bars3DRenderer13m_depthShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_selectionShader.GET
+  def _getM_selectionShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper *
+    Bars3DRenderer::m_selectionShader'.
+    """
+    #  reads the data member ShaderHelper * Bars3DRenderer::m_selectionShader
+    address = self.uglySide.call(
+        'ritual_get_14Bars3DRenderer17m_selectionShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_backgroundShader.GET
+  def _getM_backgroundShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper *
+    Bars3DRenderer::m_backgroundShader'.
+    """
+    #  reads the data member ShaderHelper *
+    #      Bars3DRenderer::m_backgroundShader
+    address = self.uglySide.call(
+        'ritual_get_14Bars3DRenderer18m_backgroundShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_bgrTexture.GET
+  def _getM_bgrTexture(self) -> int:
+    """
+    Reads Qt's data member 'GLuint Bars3DRenderer::m_bgrTexture'.
+    """
+    #  reads the data member GLuint Bars3DRenderer::m_bgrTexture
+    return self.uglySide.call('ritual_get_14Bars3DRenderer12m_bgrTexture')
+
+  @m_selectionTexture.GET
+  def _getM_selectionTexture(self) -> int:
+    """
+    Reads Qt's data member 'GLuint Bars3DRenderer::m_selectionTexture'.
+    """
+    #  reads the data member GLuint Bars3DRenderer::m_selectionTexture
+    return self.uglySide.call(
+        'ritual_get_14Bars3DRenderer18m_selectionTexture',
+    )
+
+  @m_depthFrameBuffer.GET
+  def _getM_depthFrameBuffer(self) -> int:
+    """
+    Reads Qt's data member 'GLuint Bars3DRenderer::m_depthFrameBuffer'.
+    """
+    #  reads the data member GLuint Bars3DRenderer::m_depthFrameBuffer
+    return self.uglySide.call(
+        'ritual_get_14Bars3DRenderer18m_depthFrameBuffer',
+    )
+
+  @m_selectionFrameBuffer.GET
+  def _getM_selectionFrameBuffer(self) -> int:
+    """
+    Reads Qt's data member 'GLuint Bars3DRenderer::m_selectionFrameBuffer'.
+    """
+    #  reads the data member GLuint Bars3DRenderer::m_selectionFrameBuffer
+    return self.uglySide.call(
+        'ritual_get_14Bars3DRenderer22m_selectionFrameBuffer',
+    )
+
+  @m_selectionDepthBuffer.GET
+  def _getM_selectionDepthBuffer(self) -> int:
+    """
+    Reads Qt's data member 'GLuint Bars3DRenderer::m_selectionDepthBuffer'.
+    """
+    #  reads the data member GLuint Bars3DRenderer::m_selectionDepthBuffer
+    return self.uglySide.call(
+        'ritual_get_14Bars3DRenderer22m_selectionDepthBuffer',
+    )
+
+  @m_shadowQualityToShader.GET
+  def _getM_shadowQualityToShader(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat Bars3DRenderer::m_shadowQualityToShader'.
+    """
+    #  reads the data member GLfloat Bars3DRenderer::m_shadowQualityToShader
+    return self.uglySide.call(
+        'ritual_get_14Bars3DRenderer23m_shadowQualityToShader',
+    )
+
+  @m_shadowQualityMultiplier.GET
+  def _getM_shadowQualityMultiplier(self) -> int:
+    """
+    Reads Qt's data member 'GLint Bars3DRenderer::m_shadowQualityMultiplier'.
+    """
+    #  reads the data member GLint Bars3DRenderer::m_shadowQualityMultiplier
+    return self.uglySide.call(
+        'ritual_get_14Bars3DRenderer25m_shadowQualityMultiplier',
+    )
+
+  @m_heightNormalizer.GET
+  def _getM_heightNormalizer(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat Bars3DRenderer::m_heightNormalizer'.
+    """
+    #  reads the data member GLfloat Bars3DRenderer::m_heightNormalizer
+    return self.uglySide.call(
+        'ritual_get_14Bars3DRenderer18m_heightNormalizer',
+    )
+
+  @m_gradientFraction.GET
+  def _getM_gradientFraction(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat Bars3DRenderer::m_gradientFraction'.
+    """
+    #  reads the data member GLfloat Bars3DRenderer::m_gradientFraction
+    return self.uglySide.call(
+        'ritual_get_14Bars3DRenderer18m_gradientFraction',
+    )
+
+  @m_backgroundAdjustment.GET
+  def _getM_backgroundAdjustment(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat Bars3DRenderer::m_backgroundAdjustment'.
+    """
+    #  reads the data member GLfloat Bars3DRenderer::m_backgroundAdjustment
+    return self.uglySide.call(
+        'ritual_get_14Bars3DRenderer22m_backgroundAdjustment',
+    )
+
+  @m_rowWidth.GET
+  def _getM_rowWidth(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat Bars3DRenderer::m_rowWidth'.
+    """
+    #  reads the data member GLfloat Bars3DRenderer::m_rowWidth
+    return self.uglySide.call('ritual_get_14Bars3DRenderer10m_rowWidth')
+
+  @m_columnDepth.GET
+  def _getM_columnDepth(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat Bars3DRenderer::m_columnDepth'.
+    """
+    #  reads the data member GLfloat Bars3DRenderer::m_columnDepth
+    return self.uglySide.call('ritual_get_14Bars3DRenderer13m_columnDepth')
+
+  @m_maxDimension.GET
+  def _getM_maxDimension(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat Bars3DRenderer::m_maxDimension'.
+    """
+    #  reads the data member GLfloat Bars3DRenderer::m_maxDimension
+    return self.uglySide.call('ritual_get_14Bars3DRenderer14m_maxDimension')
+
+  @m_scaleX.GET
+  def _getM_scaleX(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat Bars3DRenderer::m_scaleX'.
+    """
+    #  reads the data member GLfloat Bars3DRenderer::m_scaleX
+    return self.uglySide.call('ritual_get_14Bars3DRenderer8m_scaleX')
+
+  @m_scaleZ.GET
+  def _getM_scaleZ(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat Bars3DRenderer::m_scaleZ'.
+    """
+    #  reads the data member GLfloat Bars3DRenderer::m_scaleZ
+    return self.uglySide.call('ritual_get_14Bars3DRenderer8m_scaleZ')
+
+  @m_scaleFactor.GET
+  def _getM_scaleFactor(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat Bars3DRenderer::m_scaleFactor'.
+    """
+    #  reads the data member GLfloat Bars3DRenderer::m_scaleFactor
+    return self.uglySide.call('ritual_get_14Bars3DRenderer13m_scaleFactor')
+
+  @m_maxSceneSize.GET
+  def _getM_maxSceneSize(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat Bars3DRenderer::m_maxSceneSize'.
+    """
+    #  reads the data member GLfloat Bars3DRenderer::m_maxSceneSize
+    return self.uglySide.call('ritual_get_14Bars3DRenderer14m_maxSceneSize')
+
+  @m_visualSelectedBarPos.GET
+  def _getM_visualSelectedBarPos(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint Bars3DRenderer::m_visualSelectedBarPos' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Bars3DRenderer. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QPoint Bars3DRenderer::m_visualSelectedBarPos
+    address = self.uglySide.call(
+        'ritual_get_14Bars3DRenderer22m_visualSelectedBarPos',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_selectedBarPos.GET
+  def _getM_selectedBarPos(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint Bars3DRenderer::m_selectedBarPos' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Bars3DRenderer. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QPoint Bars3DRenderer::m_selectedBarPos
+    address = self.uglySide.call(
+        'ritual_get_14Bars3DRenderer16m_selectedBarPos',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_selectedSeriesCache.GET
+  def _getM_selectedSeriesCache(self) -> Optional[BarSeriesRenderCache]:
+    """
+    Reads Qt's data member 'BarSeriesRenderCache *
+    Bars3DRenderer::m_selectedSeriesCache'.
+    """
+    #  reads the data member BarSeriesRenderCache *
+    #      Bars3DRenderer::m_selectedSeriesCache
+    address = self.uglySide.call(
+        'ritual_get_14Bars3DRenderer21m_selectedSeriesCache',
+    )
+    from . import BarSeriesRenderCache
+    return BarSeriesRenderCache._cuteAt(address)
+
+  @m_dummyBarRenderItem.GET
+  def _getM_dummyBarRenderItem(self) -> BarRenderItem:
+    """
+    Reads Qt's data member 'BarRenderItem
+    Bars3DRenderer::m_dummyBarRenderItem' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    Bars3DRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member BarRenderItem
+    #      Bars3DRenderer::m_dummyBarRenderItem
+    address = self.uglySide.call(
+        'ritual_get_14Bars3DRenderer20m_dummyBarRenderItem',
+    )
+    from . import BarRenderItem
+    return BarRenderItem._cuteInside(address, self)
+
+  @m_noZeroInRange.GET
+  def _getM_noZeroInRange(self) -> bool:
+    """
+    Reads Qt's data member 'bool Bars3DRenderer::m_noZeroInRange'.
+    """
+    #  reads the data member bool Bars3DRenderer::m_noZeroInRange
+    return self.uglySide.call('ritual_get_14Bars3DRenderer15m_noZeroInRange')
+
+  @m_seriesScaleX.GET
+  def _getM_seriesScaleX(self) -> float:
+    """
+    Reads Qt's data member 'float Bars3DRenderer::m_seriesScaleX'.
+    """
+    #  reads the data member float Bars3DRenderer::m_seriesScaleX
+    return self.uglySide.call('ritual_get_14Bars3DRenderer14m_seriesScaleX')
+
+  @m_seriesScaleZ.GET
+  def _getM_seriesScaleZ(self) -> float:
+    """
+    Reads Qt's data member 'float Bars3DRenderer::m_seriesScaleZ'.
+    """
+    #  reads the data member float Bars3DRenderer::m_seriesScaleZ
+    return self.uglySide.call('ritual_get_14Bars3DRenderer14m_seriesScaleZ')
+
+  @m_seriesStep.GET
+  def _getM_seriesStep(self) -> float:
+    """
+    Reads Qt's data member 'float Bars3DRenderer::m_seriesStep'.
+    """
+    #  reads the data member float Bars3DRenderer::m_seriesStep
+    return self.uglySide.call('ritual_get_14Bars3DRenderer12m_seriesStep')
+
+  @m_seriesStart.GET
+  def _getM_seriesStart(self) -> float:
+    """
+    Reads Qt's data member 'float Bars3DRenderer::m_seriesStart'.
+    """
+    #  reads the data member float Bars3DRenderer::m_seriesStart
+    return self.uglySide.call('ritual_get_14Bars3DRenderer13m_seriesStart')
+
+  @m_clickedPosition.GET
+  def _getM_clickedPosition(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint Bars3DRenderer::m_clickedPosition' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Bars3DRenderer. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QPoint Bars3DRenderer::m_clickedPosition
+    address = self.uglySide.call(
+        'ritual_get_14Bars3DRenderer17m_clickedPosition',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_keepSeriesUniform.GET
+  def _getM_keepSeriesUniform(self) -> bool:
+    """
+    Reads Qt's data member 'bool Bars3DRenderer::m_keepSeriesUniform'.
+    """
+    #  reads the data member bool Bars3DRenderer::m_keepSeriesUniform
+    return self.uglySide.call(
+        'ritual_get_14Bars3DRenderer19m_keepSeriesUniform',
+    )
+
+  @m_haveUniformColorSeries.GET
+  def _getM_haveUniformColorSeries(self) -> bool:
+    """
+    Reads Qt's data member 'bool Bars3DRenderer::m_haveUniformColorSeries'.
+    """
+    #  reads the data member bool Bars3DRenderer::m_haveUniformColorSeries
+    return self.uglySide.call(
+        'ritual_get_14Bars3DRenderer24m_haveUniformColorSeries',
+    )
+
+  @m_haveGradientSeries.GET
+  def _getM_haveGradientSeries(self) -> bool:
+    """
+    Reads Qt's data member 'bool Bars3DRenderer::m_haveGradientSeries'.
+    """
+    #  reads the data member bool Bars3DRenderer::m_haveGradientSeries
+    return self.uglySide.call(
+        'ritual_get_14Bars3DRenderer20m_haveGradientSeries',
+    )
+
+  @m_zeroPosition.GET
+  def _getM_zeroPosition(self) -> float:
+    """
+    Reads Qt's data member 'float Bars3DRenderer::m_zeroPosition'.
+    """
+    #  reads the data member float Bars3DRenderer::m_zeroPosition
+    return self.uglySide.call('ritual_get_14Bars3DRenderer14m_zeroPosition')
+
+  @m_xScaleFactor.GET
+  def _getM_xScaleFactor(self) -> float:
+    """
+    Reads Qt's data member 'float Bars3DRenderer::m_xScaleFactor'.
+    """
+    #  reads the data member float Bars3DRenderer::m_xScaleFactor
+    return self.uglySide.call('ritual_get_14Bars3DRenderer14m_xScaleFactor')
+
+  @m_zScaleFactor.GET
+  def _getM_zScaleFactor(self) -> float:
+    """
+    Reads Qt's data member 'float Bars3DRenderer::m_zScaleFactor'.
+    """
+    #  reads the data member float Bars3DRenderer::m_zScaleFactor
+    return self.uglySide.call('ritual_get_14Bars3DRenderer14m_zScaleFactor')
+
+  @m_floorLevel.GET
+  def _getM_floorLevel(self) -> float:
+    """
+    Reads Qt's data member 'float Bars3DRenderer::m_floorLevel'.
+    """
+    #  reads the data member float Bars3DRenderer::m_floorLevel
+    return self.uglySide.call('ritual_get_14Bars3DRenderer12m_floorLevel')
+
+  @m_actualFloorLevel.GET
+  def _getM_actualFloorLevel(self) -> float:
+    """
+    Reads Qt's data member 'float Bars3DRenderer::m_actualFloorLevel'.
+    """
+    #  reads the data member float Bars3DRenderer::m_actualFloorLevel
+    return self.uglySide.call(
+        'ritual_get_14Bars3DRenderer18m_actualFloorLevel',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -244,6 +834,666 @@ class Bars3DRenderer(Abstract3DRenderer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cachedBarThickness.SET
+  def _setM_cachedBarThickness(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF Bars3DRenderer::m_cachedBarThickness'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('m_cachedBarThickness', value, QSizeF)
+    #  writes the data member QSizeF Bars3DRenderer::m_cachedBarThickness
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer20m_cachedBarThickness',
+        self._valueOf(value),
+    )
+
+  @m_cachedBarSpacing.SET
+  def _setM_cachedBarSpacing(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF Bars3DRenderer::m_cachedBarSpacing'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('m_cachedBarSpacing', value, QSizeF)
+    #  writes the data member QSizeF Bars3DRenderer::m_cachedBarSpacing
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer18m_cachedBarSpacing',
+        self._valueOf(value),
+    )
+
+  @m_cachedIsSlicingActivated.SET
+  def _setM_cachedIsSlicingActivated(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Bars3DRenderer::m_cachedIsSlicingActivated'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_cachedIsSlicingActivated', value, bool)
+    #  writes the data member bool Bars3DRenderer::m_cachedIsSlicingActivated
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer26m_cachedIsSlicingActivated', value,
+    )
+
+  @m_cachedRowCount.SET
+  def _setM_cachedRowCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int Bars3DRenderer::m_cachedRowCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_cachedRowCount', value, int)
+    #  writes the data member int Bars3DRenderer::m_cachedRowCount
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer16m_cachedRowCount', value,
+    )
+
+  @m_cachedColumnCount.SET
+  def _setM_cachedColumnCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int Bars3DRenderer::m_cachedColumnCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_cachedColumnCount', value, int)
+    #  writes the data member int Bars3DRenderer::m_cachedColumnCount
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer19m_cachedColumnCount', value,
+    )
+
+  @m_cachedBarSeriesMargin.SET
+  def _setM_cachedBarSeriesMargin(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF Bars3DRenderer::m_cachedBarSeriesMargin'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('m_cachedBarSeriesMargin', value, QSizeF)
+    #  writes the data member QSizeF Bars3DRenderer::m_cachedBarSeriesMargin
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer23m_cachedBarSeriesMargin',
+        self._valueOf(value),
+    )
+
+  @m_selectedBar.SET
+  def _setM_selectedBar(self, value: BarRenderItem) -> None:
+    """
+    Writes Qt's data member 'BarRenderItem * Bars3DRenderer::m_selectedBar'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import BarRenderItem
+    if not isinstance(value, (BarRenderItem, NoneType)):
+      raise TypeException('m_selectedBar', value, BarRenderItem, NoneType)
+    #  writes the data member BarRenderItem * Bars3DRenderer::m_selectedBar
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer13m_selectedBar', self._addressOf(value),
+    )
+
+  @m_sliceCache.SET
+  def _setM_sliceCache(self, value: AxisRenderCache) -> None:
+    """
+    Writes Qt's data member 'AxisRenderCache * Bars3DRenderer::m_sliceCache'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import AxisRenderCache
+    if not isinstance(value, (AxisRenderCache, NoneType)):
+      raise TypeException('m_sliceCache', value, AxisRenderCache, NoneType)
+    #  writes the data member AxisRenderCache * Bars3DRenderer::m_sliceCache
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer12m_sliceCache', self._addressOf(value),
+    )
+
+  @m_sliceTitleItem.SET
+  def _setM_sliceTitleItem(self, value: LabelItem) -> None:
+    """
+    Writes Qt's data member 'const LabelItem *
+    Bars3DRenderer::m_sliceTitleItem'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import LabelItem
+    if not isinstance(value, (LabelItem, NoneType)):
+      raise TypeException('m_sliceTitleItem', value, LabelItem, NoneType)
+    #  writes the data member const LabelItem *
+    #      Bars3DRenderer::m_sliceTitleItem
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer16m_sliceTitleItem',
+        self._addressOf(value),
+    )
+
+  @m_updateLabels.SET
+  def _setM_updateLabels(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Bars3DRenderer::m_updateLabels'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_updateLabels', value, bool)
+    #  writes the data member bool Bars3DRenderer::m_updateLabels
+    self.uglySide.call('ritual_set_14Bars3DRenderer14m_updateLabels', value)
+
+  @m_barShader.SET
+  def _setM_barShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper * Bars3DRenderer::m_barShader'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException('m_barShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper * Bars3DRenderer::m_barShader
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer11m_barShader', self._addressOf(value),
+    )
+
+  @m_barGradientShader.SET
+  def _setM_barGradientShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper *
+    Bars3DRenderer::m_barGradientShader'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException(
+          'm_barGradientShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper *
+    #      Bars3DRenderer::m_barGradientShader
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer19m_barGradientShader',
+        self._addressOf(value),
+    )
+
+  @m_depthShader.SET
+  def _setM_depthShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper * Bars3DRenderer::m_depthShader'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException('m_depthShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper * Bars3DRenderer::m_depthShader
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer13m_depthShader', self._addressOf(value),
+    )
+
+  @m_selectionShader.SET
+  def _setM_selectionShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper *
+    Bars3DRenderer::m_selectionShader'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException('m_selectionShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper *
+    #      Bars3DRenderer::m_selectionShader
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer17m_selectionShader',
+        self._addressOf(value),
+    )
+
+  @m_backgroundShader.SET
+  def _setM_backgroundShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper *
+    Bars3DRenderer::m_backgroundShader'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException(
+          'm_backgroundShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper *
+    #      Bars3DRenderer::m_backgroundShader
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer18m_backgroundShader',
+        self._addressOf(value),
+    )
+
+  @m_bgrTexture.SET
+  def _setM_bgrTexture(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint Bars3DRenderer::m_bgrTexture'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_bgrTexture', value, int)
+    #  writes the data member GLuint Bars3DRenderer::m_bgrTexture
+    self.uglySide.call('ritual_set_14Bars3DRenderer12m_bgrTexture', value)
+
+  @m_selectionTexture.SET
+  def _setM_selectionTexture(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint Bars3DRenderer::m_selectionTexture'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_selectionTexture', value, int)
+    #  writes the data member GLuint Bars3DRenderer::m_selectionTexture
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer18m_selectionTexture', value,
+    )
+
+  @m_depthFrameBuffer.SET
+  def _setM_depthFrameBuffer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint Bars3DRenderer::m_depthFrameBuffer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_depthFrameBuffer', value, int)
+    #  writes the data member GLuint Bars3DRenderer::m_depthFrameBuffer
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer18m_depthFrameBuffer', value,
+    )
+
+  @m_selectionFrameBuffer.SET
+  def _setM_selectionFrameBuffer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint Bars3DRenderer::m_selectionFrameBuffer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_selectionFrameBuffer', value, int)
+    #  writes the data member GLuint Bars3DRenderer::m_selectionFrameBuffer
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer22m_selectionFrameBuffer', value,
+    )
+
+  @m_selectionDepthBuffer.SET
+  def _setM_selectionDepthBuffer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint Bars3DRenderer::m_selectionDepthBuffer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_selectionDepthBuffer', value, int)
+    #  writes the data member GLuint Bars3DRenderer::m_selectionDepthBuffer
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer22m_selectionDepthBuffer', value,
+    )
+
+  @m_shadowQualityToShader.SET
+  def _setM_shadowQualityToShader(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat
+    Bars3DRenderer::m_shadowQualityToShader'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_shadowQualityToShader', value, int, float)
+    #  writes the data member GLfloat Bars3DRenderer::m_shadowQualityToShader
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer23m_shadowQualityToShader', value,
+    )
+
+  @m_shadowQualityMultiplier.SET
+  def _setM_shadowQualityMultiplier(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLint
+    Bars3DRenderer::m_shadowQualityMultiplier'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_shadowQualityMultiplier', value, int)
+    #  writes the data member GLint Bars3DRenderer::m_shadowQualityMultiplier
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer25m_shadowQualityMultiplier', value,
+    )
+
+  @m_heightNormalizer.SET
+  def _setM_heightNormalizer(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat Bars3DRenderer::m_heightNormalizer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_heightNormalizer', value, int, float)
+    #  writes the data member GLfloat Bars3DRenderer::m_heightNormalizer
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer18m_heightNormalizer', value,
+    )
+
+  @m_gradientFraction.SET
+  def _setM_gradientFraction(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat Bars3DRenderer::m_gradientFraction'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_gradientFraction', value, int, float)
+    #  writes the data member GLfloat Bars3DRenderer::m_gradientFraction
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer18m_gradientFraction', value,
+    )
+
+  @m_backgroundAdjustment.SET
+  def _setM_backgroundAdjustment(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat Bars3DRenderer::m_backgroundAdjustment'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_backgroundAdjustment', value, int, float)
+    #  writes the data member GLfloat Bars3DRenderer::m_backgroundAdjustment
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer22m_backgroundAdjustment', value,
+    )
+
+  @m_rowWidth.SET
+  def _setM_rowWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat Bars3DRenderer::m_rowWidth'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_rowWidth', value, int, float)
+    #  writes the data member GLfloat Bars3DRenderer::m_rowWidth
+    self.uglySide.call('ritual_set_14Bars3DRenderer10m_rowWidth', value)
+
+  @m_columnDepth.SET
+  def _setM_columnDepth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat Bars3DRenderer::m_columnDepth'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_columnDepth', value, int, float)
+    #  writes the data member GLfloat Bars3DRenderer::m_columnDepth
+    self.uglySide.call('ritual_set_14Bars3DRenderer13m_columnDepth', value)
+
+  @m_maxDimension.SET
+  def _setM_maxDimension(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat Bars3DRenderer::m_maxDimension'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxDimension', value, int, float)
+    #  writes the data member GLfloat Bars3DRenderer::m_maxDimension
+    self.uglySide.call('ritual_set_14Bars3DRenderer14m_maxDimension', value)
+
+  @m_scaleX.SET
+  def _setM_scaleX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat Bars3DRenderer::m_scaleX'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_scaleX', value, int, float)
+    #  writes the data member GLfloat Bars3DRenderer::m_scaleX
+    self.uglySide.call('ritual_set_14Bars3DRenderer8m_scaleX', value)
+
+  @m_scaleZ.SET
+  def _setM_scaleZ(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat Bars3DRenderer::m_scaleZ'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_scaleZ', value, int, float)
+    #  writes the data member GLfloat Bars3DRenderer::m_scaleZ
+    self.uglySide.call('ritual_set_14Bars3DRenderer8m_scaleZ', value)
+
+  @m_scaleFactor.SET
+  def _setM_scaleFactor(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat Bars3DRenderer::m_scaleFactor'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_scaleFactor', value, int, float)
+    #  writes the data member GLfloat Bars3DRenderer::m_scaleFactor
+    self.uglySide.call('ritual_set_14Bars3DRenderer13m_scaleFactor', value)
+
+  @m_maxSceneSize.SET
+  def _setM_maxSceneSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat Bars3DRenderer::m_maxSceneSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxSceneSize', value, int, float)
+    #  writes the data member GLfloat Bars3DRenderer::m_maxSceneSize
+    self.uglySide.call('ritual_set_14Bars3DRenderer14m_maxSceneSize', value)
+
+  @m_visualSelectedBarPos.SET
+  def _setM_visualSelectedBarPos(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint Bars3DRenderer::m_visualSelectedBarPos'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_visualSelectedBarPos', value, QPoint)
+    #  writes the data member QPoint Bars3DRenderer::m_visualSelectedBarPos
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer22m_visualSelectedBarPos',
+        self._valueOf(value),
+    )
+
+  @m_selectedBarPos.SET
+  def _setM_selectedBarPos(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint Bars3DRenderer::m_selectedBarPos'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_selectedBarPos', value, QPoint)
+    #  writes the data member QPoint Bars3DRenderer::m_selectedBarPos
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer16m_selectedBarPos',
+        self._valueOf(value),
+    )
+
+  @m_selectedSeriesCache.SET
+  def _setM_selectedSeriesCache(self, value: BarSeriesRenderCache) -> None:
+    """
+    Writes Qt's data member 'BarSeriesRenderCache *
+    Bars3DRenderer::m_selectedSeriesCache'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import BarSeriesRenderCache
+    if not isinstance(value, (BarSeriesRenderCache, NoneType)):
+      raise TypeException(
+          'm_selectedSeriesCache', value, BarSeriesRenderCache, NoneType)
+    #  writes the data member BarSeriesRenderCache *
+    #      Bars3DRenderer::m_selectedSeriesCache
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer21m_selectedSeriesCache',
+        self._addressOf(value),
+    )
+
+  @m_dummyBarRenderItem.SET
+  def _setM_dummyBarRenderItem(self, value: BarRenderItem) -> None:
+    """
+    Writes Qt's data member 'BarRenderItem
+    Bars3DRenderer::m_dummyBarRenderItem'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import BarRenderItem
+    if not isinstance(value, BarRenderItem):
+      raise TypeException('m_dummyBarRenderItem', value, BarRenderItem)
+    #  writes the data member BarRenderItem
+    #      Bars3DRenderer::m_dummyBarRenderItem
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer20m_dummyBarRenderItem',
+        self._valueOf(value),
+    )
+
+  @m_noZeroInRange.SET
+  def _setM_noZeroInRange(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Bars3DRenderer::m_noZeroInRange'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_noZeroInRange', value, bool)
+    #  writes the data member bool Bars3DRenderer::m_noZeroInRange
+    self.uglySide.call('ritual_set_14Bars3DRenderer15m_noZeroInRange', value)
+
+  @m_seriesScaleX.SET
+  def _setM_seriesScaleX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Bars3DRenderer::m_seriesScaleX'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_seriesScaleX', value, int, float)
+    #  writes the data member float Bars3DRenderer::m_seriesScaleX
+    self.uglySide.call('ritual_set_14Bars3DRenderer14m_seriesScaleX', value)
+
+  @m_seriesScaleZ.SET
+  def _setM_seriesScaleZ(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Bars3DRenderer::m_seriesScaleZ'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_seriesScaleZ', value, int, float)
+    #  writes the data member float Bars3DRenderer::m_seriesScaleZ
+    self.uglySide.call('ritual_set_14Bars3DRenderer14m_seriesScaleZ', value)
+
+  @m_seriesStep.SET
+  def _setM_seriesStep(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Bars3DRenderer::m_seriesStep'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_seriesStep', value, int, float)
+    #  writes the data member float Bars3DRenderer::m_seriesStep
+    self.uglySide.call('ritual_set_14Bars3DRenderer12m_seriesStep', value)
+
+  @m_seriesStart.SET
+  def _setM_seriesStart(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Bars3DRenderer::m_seriesStart'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_seriesStart', value, int, float)
+    #  writes the data member float Bars3DRenderer::m_seriesStart
+    self.uglySide.call('ritual_set_14Bars3DRenderer13m_seriesStart', value)
+
+  @m_clickedPosition.SET
+  def _setM_clickedPosition(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint Bars3DRenderer::m_clickedPosition'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_clickedPosition', value, QPoint)
+    #  writes the data member QPoint Bars3DRenderer::m_clickedPosition
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer17m_clickedPosition',
+        self._valueOf(value),
+    )
+
+  @m_keepSeriesUniform.SET
+  def _setM_keepSeriesUniform(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Bars3DRenderer::m_keepSeriesUniform'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_keepSeriesUniform', value, bool)
+    #  writes the data member bool Bars3DRenderer::m_keepSeriesUniform
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer19m_keepSeriesUniform', value,
+    )
+
+  @m_haveUniformColorSeries.SET
+  def _setM_haveUniformColorSeries(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Bars3DRenderer::m_haveUniformColorSeries'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_haveUniformColorSeries', value, bool)
+    #  writes the data member bool Bars3DRenderer::m_haveUniformColorSeries
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer24m_haveUniformColorSeries', value,
+    )
+
+  @m_haveGradientSeries.SET
+  def _setM_haveGradientSeries(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Bars3DRenderer::m_haveGradientSeries'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_haveGradientSeries', value, bool)
+    #  writes the data member bool Bars3DRenderer::m_haveGradientSeries
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer20m_haveGradientSeries', value,
+    )
+
+  @m_zeroPosition.SET
+  def _setM_zeroPosition(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Bars3DRenderer::m_zeroPosition'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_zeroPosition', value, int, float)
+    #  writes the data member float Bars3DRenderer::m_zeroPosition
+    self.uglySide.call('ritual_set_14Bars3DRenderer14m_zeroPosition', value)
+
+  @m_xScaleFactor.SET
+  def _setM_xScaleFactor(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Bars3DRenderer::m_xScaleFactor'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_xScaleFactor', value, int, float)
+    #  writes the data member float Bars3DRenderer::m_xScaleFactor
+    self.uglySide.call('ritual_set_14Bars3DRenderer14m_xScaleFactor', value)
+
+  @m_zScaleFactor.SET
+  def _setM_zScaleFactor(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Bars3DRenderer::m_zScaleFactor'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_zScaleFactor', value, int, float)
+    #  writes the data member float Bars3DRenderer::m_zScaleFactor
+    self.uglySide.call('ritual_set_14Bars3DRenderer14m_zScaleFactor', value)
+
+  @m_floorLevel.SET
+  def _setM_floorLevel(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Bars3DRenderer::m_floorLevel'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_floorLevel', value, int, float)
+    #  writes the data member float Bars3DRenderer::m_floorLevel
+    self.uglySide.call('ritual_set_14Bars3DRenderer12m_floorLevel', value)
+
+  @m_actualFloorLevel.SET
+  def _setM_actualFloorLevel(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Bars3DRenderer::m_actualFloorLevel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_actualFloorLevel', value, int, float)
+    #  writes the data member float Bars3DRenderer::m_actualFloorLevel
+    self.uglySide.call(
+        'ritual_set_14Bars3DRenderer18m_actualFloorLevel', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -363,6 +1613,54 @@ class Bars3DRenderer(Abstract3DRenderer):
     address = self.uglySide.call(ritual, self._addressOf(series))
     from . import SeriesRenderCache
     return SeriesRenderCache._cuteAt(address)
+
+  @overload(QList[Bars3DController.ChangeRow])
+  def updateRows(self, rows: QList[Bars3DController.ChangeRow]) -> None:
+    """
+    Calls Qt's 'void Bars3DRenderer::updateRows(const
+    QList<Bars3DController::ChangeRow> &rows)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/bars3drenderer.html#updateRows
+
+    Parameters
+    ----------
+
+    rows : QList[Bars3DController.ChangeRow]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Bars3DRenderer::updateRows(const
+    #      QList<Bars3DController::ChangeRow> &rows)
+    self.uglySide.call(
+        'ritual_ZN14Bars3DRenderer10updateRowsERK5QListIN16Bars3DController'
+        '9ChangeRowEE',
+        self._valueOf(rows),
+    )
+
+  @overload(QList[Bars3DController.ChangeItem])
+  def updateItems(self, items: QList[Bars3DController.ChangeItem]) -> None:
+    """
+    Calls Qt's 'void Bars3DRenderer::updateItems(const
+    QList<Bars3DController::ChangeItem> &items)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/bars3drenderer.html#updateItems
+
+    Parameters
+    ----------
+
+    items : QList[Bars3DController.ChangeItem]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Bars3DRenderer::updateItems(const
+    #      QList<Bars3DController::ChangeItem> &items)
+    self.uglySide.call(
+        'ritual_ZN14Bars3DRenderer11updateItemsERK5QListIN16Bars3DControlle'
+        'r10ChangeItemEE',
+        self._valueOf(items),
+    )
 
   @overload(Q3DScene)
   @overload(NoneType)
@@ -1385,20 +2683,6 @@ class Bars3DRenderer(Abstract3DRenderer):
         "has no way to hand over yet.")
 
   @staticmethod
-  def updateItems(*__, **_) -> Never:
-    """
-    Qt's 'void Bars3DRenderer::updateItems(const
-    QList<Bars3DController::ChangeItem> &items)': names
-    'QList<Bars3DController::ChangeItem>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Bars3DRenderer.updateItems' has no cute function yet. Qt's 'void "
-        "Bars3DRenderer::updateItems(const "
-        "QList<Bars3DController::ChangeItem> &items)': names "
-        "'QList<Bars3DController::ChangeItem>', which has no cute class yet."
-    )
-
-  @staticmethod
   def updateRenderRow(*__, **_) -> Never:
     """
     Qt's 'void Bars3DRenderer::updateRenderRow(const QBarDataRow *dataRow,
@@ -1410,16 +2694,3 @@ class Bars3DRenderer(Abstract3DRenderer):
         "'void Bars3DRenderer::updateRenderRow(const QBarDataRow *dataRow, "
         "BarRenderItemRow &renderRow)': names 'QBarDataRow', which has no "
         "cute class yet.")
-
-  @staticmethod
-  def updateRows(*__, **_) -> Never:
-    """
-    Qt's 'void Bars3DRenderer::updateRows(const
-    QList<Bars3DController::ChangeRow> &rows)': names
-    'QList<Bars3DController::ChangeRow>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Bars3DRenderer.updateRows' has no cute function yet. Qt's 'void "
-        "Bars3DRenderer::updateRows(const "
-        "QList<Bars3DController::ChangeRow> &rows)': names "
-        "'QList<Bars3DController::ChangeRow>', which has no cute class yet.")

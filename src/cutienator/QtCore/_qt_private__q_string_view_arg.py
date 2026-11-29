@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QtPrivate
@@ -32,7 +35,9 @@ class QStringViewArg(QtPrivate.ArgBase):
   -----------
 
   No function of Qt's QtPrivate::QStringViewArg yet. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QtPrivate::QStringViewArg that Python can read are attributes, 1 in all:
+  'string'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,6 +82,12 @@ class QStringViewArg(QtPrivate.ArgBase):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtPrivate::QStringViewArg, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  string = Field()
 
   #  Virtual Variables
 
@@ -84,9 +95,28 @@ class QStringViewArg(QtPrivate.ArgBase):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @string.GET
+  def _getString(self) -> str:
+    """
+    Reads Qt's data member 'QStringView QtPrivate::QStringViewArg::string'.
+    """
+    #  reads the data member QStringView QtPrivate::QStringViewArg::string
+    return self.uglySide.call('ritual_get_9QtPrivate14QStringViewArg6string')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @string.SET
+  def _setString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QStringView QtPrivate::QStringViewArg::string'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('string', value, str)
+    #  writes the data member QStringView QtPrivate::QStringViewArg::string
+    self.uglySide.call('ritual_set_9QtPrivate14QStringViewArg6string', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -95,6 +125,18 @@ class QStringViewArg(QtPrivate.ArgBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStringViewArg:
+    """
+    Gives a new QtPrivate::QStringViewArg made by Qt's copy constructor: a
+    C++ QtPrivate::QStringViewArg of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QStringViewArg(self)
+
+  def __deepcopy__(self, memo: dict) -> QStringViewArg:
+    """As '__copy__': C++ copies a QtPrivate::QStringViewArg whole."""
+    return QStringViewArg(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -134,6 +176,29 @@ class QStringViewArg(QtPrivate.ArgBase):
     #  QtPrivate::QStringViewArg::QStringViewArg(QStringView v)
     self._noteCreation(QStringViewArg, lambda: Rituals.call(
         'ritual_ZN9QtPrivate14QStringViewArgC1E11QStringView', v,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QStringViewArg) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::QStringViewArg::QStringViewArg(const
+    QtPrivate::QStringViewArg &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qstringviewarg.html#QStringViewArg
+
+    Parameters
+    ----------
+
+    other : QStringViewArg
+      Passed on as a value: Qt reads the C++ QtPrivate::QStringViewArg, which
+      stays Python's own.
+    """
+    #  QtPrivate::QStringViewArg::QStringViewArg(const
+    #      QtPrivate::QStringViewArg &other)
+    self._noteCreation(QStringViewArg, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate14QStringViewArgC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

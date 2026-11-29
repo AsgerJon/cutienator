@@ -7,6 +7,34 @@
   "sigils": {
     "ritual_ZN26QQuickShapeGenericRenderer8Color4ubD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN26QQuickShapeGenericRenderer8Color4ubC1Ev": ["address"],
+    "ritual_ZN26QQuickShapeGenericRenderer8Color4ubC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_26QQuickShapeGenericRenderer8Color4ub1r": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_26QQuickShapeGenericRenderer8Color4ub1r": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_26QQuickShapeGenericRenderer8Color4ub1g": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_26QQuickShapeGenericRenderer8Color4ub1g": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_26QQuickShapeGenericRenderer8Color4ub1b": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_26QQuickShapeGenericRenderer8Color4ub1b": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_26QQuickShapeGenericRenderer8Color4ub1a": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_26QQuickShapeGenericRenderer8Color4ub1a": [
+      "nothing", "address", "unsigned char"
     ]
   }
 }

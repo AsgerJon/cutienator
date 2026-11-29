@@ -45,3 +45,13 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13QGeoPathEagerD1Ev(QGeoPathEager *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QGeoPathEager::QGeoPathEager(const QGeoPathEager &other)
+extern "C" Q_DECL_EXPORT
+QGeoPathEager *ritual_ZN13QGeoPathEagerC1ERKS_(const QGeoPathEager *other) {
+  return new QGeoPathEager(*other);
+}

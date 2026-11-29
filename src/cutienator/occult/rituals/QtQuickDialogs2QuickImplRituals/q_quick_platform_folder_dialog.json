@@ -86,6 +86,12 @@
     ],
     "ritual_own_ZN26QQuickPlatformFolderDialog4hideEv": [
       "nothing", "address"
+    ],
+    "ritual_get_26QQuickPlatformFolderDialog8m_dialog": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickPlatformFolderDialog8m_dialog": [
+      "nothing", "address", "address"
     ]
   }
 }

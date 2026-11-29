@@ -75,6 +75,8 @@
     "ritual_ZN18QMutableEventPoint9setTargetER11QEventPointP7QObject": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN18QMutableEventPointD1Ev": ["nothing", "address"]
+    "ritual_ZN18QMutableEventPointD1Ev": ["nothing", "address"],
+    "ritual_ZN18QMutableEventPointC1Ev": ["address"],
+    "ritual_ZN18QMutableEventPointC1ERKS_": ["address", "address"]
   }
 }

@@ -16,10 +16,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..QtCore import QObject
+from ..QtQuick import QSGGradientCache
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -54,7 +57,10 @@ class QQuickShapeGenericStrokeFillNode(QObject):
   and that Python can call so far, 5 names in all: 'metaObject',
   'activateMaterial', 'preprocess', 'handleTextureChanged',
   'handleTextureProviderDestroyed'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's QQuickShapeGenericStrokeFillNode that Python can read are attributes,
+  3 in all: 'm_gradient', 'm_fillTextureProvider', 'm_fillTransform'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -124,12 +130,68 @@ class QQuickShapeGenericStrokeFillNode(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickShapeGenericStrokeFillNode, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_gradient = Field()
+  m_fillTextureProvider = Field()
+  m_fillTransform = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_gradient.GET
+  def _getM_gradient(self) -> QSGGradientCache.GradientDesc:
+    """
+    Reads Qt's data member 'QSGGradientCache::GradientDesc
+    QQuickShapeGenericStrokeFillNode::m_gradient' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickShapeGenericStrokeFillNode. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSGGradientCache::GradientDesc
+    #      QQuickShapeGenericStrokeFillNode::m_gradient
+    address = self.uglySide.call(
+        'ritual_get_32QQuickShapeGenericStrokeFillNode10m_gradient',
+    )
+    return QSGGradientCache.GradientDesc._cuteInside(address, self)
+
+  @m_fillTextureProvider.GET
+  def _getM_fillTextureProvider(self) -> Optional[QSGTextureProvider]:
+    """
+    Reads Qt's data member 'QSGTextureProvider *
+    QQuickShapeGenericStrokeFillNode::m_fillTextureProvider'.
+    """
+    #  reads the data member QSGTextureProvider *
+    #      QQuickShapeGenericStrokeFillNode::m_fillTextureProvider
+    address = self.uglySide.call(
+        'ritual_get_32QQuickShapeGenericStrokeFillNode21m_fillTextureProvid'
+        'er',
+    )
+    from ..QtQuick import QSGTextureProvider
+    return QSGTextureProvider._cuteAt(address)
+
+  @m_fillTransform.GET
+  def _getM_fillTransform(self) -> QSGTransform:
+    """
+    Reads Qt's data member 'QSGTransform
+    QQuickShapeGenericStrokeFillNode::m_fillTransform' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuickShapeGenericStrokeFillNode. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QSGTransform
+    #      QQuickShapeGenericStrokeFillNode::m_fillTransform
+    address = self.uglySide.call(
+        'ritual_get_32QQuickShapeGenericStrokeFillNode15m_fillTransform',
+    )
+    from ..QtQuick import QSGTransform
+    return QSGTransform._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -157,6 +219,58 @@ class QQuickShapeGenericStrokeFillNode(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_gradient.SET
+  def _setM_gradient(self, value: QSGGradientCache.GradientDesc) -> None:
+    """
+    Writes Qt's data member 'QSGGradientCache::GradientDesc
+    QQuickShapeGenericStrokeFillNode::m_gradient'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGGradientCache.GradientDesc):
+      raise TypeException('m_gradient', value, QSGGradientCache.GradientDesc)
+    #  writes the data member QSGGradientCache::GradientDesc
+    #      QQuickShapeGenericStrokeFillNode::m_gradient
+    self.uglySide.call(
+        'ritual_set_32QQuickShapeGenericStrokeFillNode10m_gradient',
+        self._valueOf(value),
+    )
+
+  @m_fillTextureProvider.SET
+  def _setM_fillTextureProvider(self, value: QSGTextureProvider) -> None:
+    """
+    Writes Qt's data member 'QSGTextureProvider *
+    QQuickShapeGenericStrokeFillNode::m_fillTextureProvider'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QSGTextureProvider
+    if not isinstance(value, (QSGTextureProvider, NoneType)):
+      raise TypeException(
+          'm_fillTextureProvider', value, QSGTextureProvider, NoneType)
+    #  writes the data member QSGTextureProvider *
+    #      QQuickShapeGenericStrokeFillNode::m_fillTextureProvider
+    self.uglySide.call(
+        'ritual_set_32QQuickShapeGenericStrokeFillNode21m_fillTextureProvid'
+        'er',
+        self._addressOf(value),
+    )
+
+  @m_fillTransform.SET
+  def _setM_fillTransform(self, value: QSGTransform) -> None:
+    """
+    Writes Qt's data member 'QSGTransform
+    QQuickShapeGenericStrokeFillNode::m_fillTransform'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QSGTransform
+    if not isinstance(value, QSGTransform):
+      raise TypeException('m_fillTransform', value, QSGTransform)
+    #  writes the data member QSGTransform
+    #      QQuickShapeGenericStrokeFillNode::m_fillTransform
+    self.uglySide.call(
+        'ritual_set_32QQuickShapeGenericStrokeFillNode15m_fillTransform',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

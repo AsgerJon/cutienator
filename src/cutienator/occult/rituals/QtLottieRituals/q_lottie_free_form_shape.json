@@ -61,6 +61,10 @@
     ],
     "ritual_drop_QLottieFreeFormShape__QLottieProperty2D_QPointF": [
       "nothing", "address"
+    ],
+    "ritual_get_20QLottieFreeFormShape11m_vertexMap": ["address", "address"],
+    "ritual_set_20QLottieFreeFormShape11m_vertexMap": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -39,7 +41,10 @@ class ImportClause(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::ImportClause that has a ritual and that
   Python can call so far, 2 names in all: 'firstSourceLocation',
   'lastSourceLocation'. It can be made from Python, in 5 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQmlJS::AST::ImportClause that Python
+  can read are attributes, 4 in all: 'importedDefaultBindingToken',
+  'importedDefaultBinding', 'nameSpaceImport', 'namedImports'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,12 +90,75 @@ class ImportClause(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::ImportClause, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  importedDefaultBindingToken = Field()
+  importedDefaultBinding = Field()
+  nameSpaceImport = Field()
+  namedImports = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @importedDefaultBindingToken.GET
+  def _getImportedDefaultBindingToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ImportClause::importedDefaultBindingToken' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQmlJS::AST::ImportClause. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ImportClause::importedDefaultBindingToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST12ImportClause27importedDefaultBindingToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @importedDefaultBinding.GET
+  def _getImportedDefaultBinding(self) -> str:
+    """
+    Reads Qt's data member 'QStringView
+    QQmlJS::AST::ImportClause::importedDefaultBinding'.
+    """
+    #  reads the data member QStringView
+    #      QQmlJS::AST::ImportClause::importedDefaultBinding
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS3AST12ImportClause22importedDefaultBinding',
+    )
+
+  @nameSpaceImport.GET
+  def _getNameSpaceImport(self) -> Optional[QQmlJS.AST.NameSpaceImport]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::NameSpaceImport *
+    QQmlJS::AST::ImportClause::nameSpaceImport'.
+    """
+    #  reads the data member NameSpaceImport *
+    #      QQmlJS::AST::ImportClause::nameSpaceImport
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST12ImportClause15nameSpaceImport',
+    )
+    return QQmlJS.AST.NameSpaceImport._cuteAt(address)
+
+  @namedImports.GET
+  def _getNamedImports(self) -> Optional[QQmlJS.AST.NamedImports]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::NamedImports *
+    QQmlJS::AST::ImportClause::namedImports'.
+    """
+    #  reads the data member NamedImports *
+    #      QQmlJS::AST::ImportClause::namedImports
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST12ImportClause12namedImports',
+    )
+    return QQmlJS.AST.NamedImports._cuteAt(address)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -141,6 +209,76 @@ class ImportClause(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @importedDefaultBindingToken.SET
+  def _setImportedDefaultBindingToken(
+      self,
+      value: QQmlJS.SourceLocation,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ImportClause::importedDefaultBindingToken'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException(
+          'importedDefaultBindingToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ImportClause::importedDefaultBindingToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST12ImportClause27importedDefaultBindingToken',
+        self._valueOf(value),
+    )
+
+  @importedDefaultBinding.SET
+  def _setImportedDefaultBinding(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QStringView
+    QQmlJS::AST::ImportClause::importedDefaultBinding'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('importedDefaultBinding', value, str)
+    #  writes the data member QStringView
+    #      QQmlJS::AST::ImportClause::importedDefaultBinding
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST12ImportClause22importedDefaultBinding',
+        value,
+    )
+
+  @nameSpaceImport.SET
+  def _setNameSpaceImport(self, value: QQmlJS.AST.NameSpaceImport) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::NameSpaceImport *
+    QQmlJS::AST::ImportClause::nameSpaceImport'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.NameSpaceImport, NoneType)):
+      raise TypeException(
+          'nameSpaceImport', value, QQmlJS.AST.NameSpaceImport, NoneType)
+    #  writes the data member NameSpaceImport *
+    #      QQmlJS::AST::ImportClause::nameSpaceImport
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST12ImportClause15nameSpaceImport',
+        self._addressOf(value),
+    )
+
+  @namedImports.SET
+  def _setNamedImports(self, value: QQmlJS.AST.NamedImports) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::NamedImports *
+    QQmlJS::AST::ImportClause::namedImports'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.NamedImports, NoneType)):
+      raise TypeException(
+          'namedImports', value, QQmlJS.AST.NamedImports, NoneType)
+    #  writes the data member NamedImports *
+    #      QQmlJS::AST::ImportClause::namedImports
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST12ImportClause12namedImports',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

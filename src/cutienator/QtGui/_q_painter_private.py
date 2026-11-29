@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -51,7 +54,11 @@ class QPainterPrivate(CuteMixin, metaclass=MetaCute):
   'drawOpaqueBackground', 'updateMatrix', 'updateInvMatrix', 'get',
   'viewTransform', 'effectiveDevicePixelRatio', 'hidpiScaleTransform',
   'attachPainterPrivate', 'detachPainterPrivate', 'initFrom'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QPainterPrivate that Python can read are attributes, 10 in all: 'q_ptr',
+  'invMatrix', 'txinv', 'inDestructor', 'refcount', 'device',
+  'original_device', 'helper_device', 'extended', 'colorBrush'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -120,9 +127,8 @@ class QPainterPrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QPainterPrivate::QPaintEngineDestructor that has a
-    ritual and that Python can call so far, 1 name in all: '__call__'. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    ritual and that Python can call so far, 1 name in all: '__call__'. It can
+    be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -197,6 +203,18 @@ class QPainterPrivate(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> QPaintEngineDestructor:
+      """
+      Gives a new QPainterPrivate::QPaintEngineDestructor made by Qt's copy
+      constructor: a C++ QPainterPrivate::QPaintEngineDestructor of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QPainterPrivate.QPaintEngineDestructor(self)
+
+    def __deepcopy__(self, memo: dict) -> QPaintEngineDestructor:
+      """As '__copy__': C++ copies a QPainterPrivate::QPaintEngineDestructor whole."""
+      return QPainterPrivate.QPaintEngineDestructor(self)
+
     @overload(QPaintEngine)
     @overload(NoneType)
     def __call__(self, pe: Optional[QPaintEngine]) -> None:
@@ -227,6 +245,51 @@ class QPainterPrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QPainterPrivate::QPaintEngineDestructor::QPaintEngineDestructor()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qpainterprivate-qpaintenginedestructor.html
+      """
+      #  QPainterPrivate::QPaintEngineDestructor::QPaintEngineDestructor()
+      self._noteCreation(
+          QPainterPrivate.QPaintEngineDestructor, lambda: Rituals.call(
+              'ritual_ZN15QPainterPrivate22QPaintEngineDestructorC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QPainterPrivate.QPaintEngineDestructor,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QPainterPrivate::QPaintEngineDestructor::QPaintEngineDestructor(const
+      QPainterPrivate::QPaintEngineDestructor &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qpainterprivate-qpaintenginedestructor.html
+
+      Parameters
+      ----------
+
+      other : QPainterPrivate.QPaintEngineDestructor
+        Passed on as a value: Qt reads the C++
+        QPainterPrivate::QPaintEngineDestructor, which stays Python's own.
+      """
+      #  QPainterPrivate::QPaintEngineDestructor::QPaintEngineDestructor(
+      #      const QPainterPrivate::QPaintEngineDestructor &other)
+      self._noteCreation(
+          QPainterPrivate.QPaintEngineDestructor, lambda: Rituals.call(
+              'ritual_ZN15QPainterPrivate22QPaintEngineDestructorC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -330,12 +393,131 @@ class QPainterPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPainterPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
+  invMatrix = Field()
+  txinv = Field()
+  inDestructor = Field()
+  refcount = Field()
+  device = Field()
+  original_device = Field()
+  helper_device = Field()
+  extended = Field()
+  colorBrush = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QPainter]:
+    """
+    Reads Qt's data member 'QPainter * QPainterPrivate::q_ptr'.
+    """
+    #  reads the data member QPainter * QPainterPrivate::q_ptr
+    address = self.uglySide.call('ritual_get_15QPainterPrivate5q_ptr')
+    from . import QPainter
+    return QPainter._cuteAt(address)
+
+  @invMatrix.GET
+  def _getInvMatrix(self) -> QTransform:
+    """
+    Reads Qt's data member 'QTransform QPainterPrivate::invMatrix' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QPainterPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QTransform QPainterPrivate::invMatrix
+    address = self.uglySide.call('ritual_get_15QPainterPrivate9invMatrix')
+    from . import QTransform
+    return QTransform._cuteInside(address, self)
+
+  @txinv.GET
+  def _getTxinv(self) -> int:
+    """
+    Reads Qt's data member 'uint QPainterPrivate::txinv'.
+    """
+    #  reads the data member uint QPainterPrivate::txinv
+    return self.uglySide.call('ritual_get_15QPainterPrivate5txinv')
+
+  @inDestructor.GET
+  def _getInDestructor(self) -> int:
+    """
+    Reads Qt's data member 'uint QPainterPrivate::inDestructor'.
+    """
+    #  reads the data member uint QPainterPrivate::inDestructor
+    return self.uglySide.call('ritual_get_15QPainterPrivate12inDestructor')
+
+  @refcount.GET
+  def _getRefcount(self) -> int:
+    """
+    Reads Qt's data member 'uint QPainterPrivate::refcount'.
+    """
+    #  reads the data member uint QPainterPrivate::refcount
+    return self.uglySide.call('ritual_get_15QPainterPrivate8refcount')
+
+  @device.GET
+  def _getDevice(self) -> Optional[QPaintDevice]:
+    """
+    Reads Qt's data member 'QPaintDevice * QPainterPrivate::device'.
+    """
+    #  reads the data member QPaintDevice * QPainterPrivate::device
+    address = self.uglySide.call('ritual_get_15QPainterPrivate6device')
+    from . import QPaintDevice
+    return QPaintDevice._cuteAt(address)
+
+  @original_device.GET
+  def _getOriginal_device(self) -> Optional[QPaintDevice]:
+    """
+    Reads Qt's data member 'QPaintDevice * QPainterPrivate::original_device'.
+    """
+    #  reads the data member QPaintDevice * QPainterPrivate::original_device
+    address = self.uglySide.call(
+        'ritual_get_15QPainterPrivate15original_device',
+    )
+    from . import QPaintDevice
+    return QPaintDevice._cuteAt(address)
+
+  @helper_device.GET
+  def _getHelper_device(self) -> Optional[QPaintDevice]:
+    """
+    Reads Qt's data member 'QPaintDevice * QPainterPrivate::helper_device'.
+    """
+    #  reads the data member QPaintDevice * QPainterPrivate::helper_device
+    address = self.uglySide.call(
+        'ritual_get_15QPainterPrivate13helper_device',
+    )
+    from . import QPaintDevice
+    return QPaintDevice._cuteAt(address)
+
+  @extended.GET
+  def _getExtended(self) -> Optional[QPaintEngineEx]:
+    """
+    Reads Qt's data member 'QPaintEngineEx * QPainterPrivate::extended'.
+    """
+    #  reads the data member QPaintEngineEx * QPainterPrivate::extended
+    address = self.uglySide.call('ritual_get_15QPainterPrivate8extended')
+    from . import QPaintEngineEx
+    return QPaintEngineEx._cuteAt(address)
+
+  @colorBrush.GET
+  def _getColorBrush(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush QPainterPrivate::colorBrush' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QPainterPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QBrush QPainterPrivate::colorBrush
+    address = self.uglySide.call('ritual_get_15QPainterPrivate10colorBrush')
+    from . import QBrush
+    return QBrush._cuteInside(address, self)
 
   def fakeState(self) -> Optional[QPainterDummyState]:
     """
@@ -409,6 +591,141 @@ class QPainterPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QPainter) -> None:
+    """
+    Writes Qt's data member 'QPainter * QPainterPrivate::q_ptr'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QPainter
+    if not isinstance(value, (QPainter, NoneType)):
+      raise TypeException('q_ptr', value, QPainter, NoneType)
+    #  writes the data member QPainter * QPainterPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_15QPainterPrivate5q_ptr', self._addressOf(value),
+    )
+
+  @invMatrix.SET
+  def _setInvMatrix(self, value: QTransform) -> None:
+    """
+    Writes Qt's data member 'QTransform QPainterPrivate::invMatrix'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QTransform
+    if not isinstance(value, QTransform):
+      raise TypeException('invMatrix', value, QTransform)
+    #  writes the data member QTransform QPainterPrivate::invMatrix
+    self.uglySide.call(
+        'ritual_set_15QPainterPrivate9invMatrix', self._valueOf(value),
+    )
+
+  @txinv.SET
+  def _setTxinv(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QPainterPrivate::txinv'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('txinv', value, int)
+    #  writes the data member uint QPainterPrivate::txinv
+    self.uglySide.call('ritual_set_15QPainterPrivate5txinv', value)
+
+  @inDestructor.SET
+  def _setInDestructor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QPainterPrivate::inDestructor'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('inDestructor', value, int)
+    #  writes the data member uint QPainterPrivate::inDestructor
+    self.uglySide.call('ritual_set_15QPainterPrivate12inDestructor', value)
+
+  @refcount.SET
+  def _setRefcount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QPainterPrivate::refcount'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('refcount', value, int)
+    #  writes the data member uint QPainterPrivate::refcount
+    self.uglySide.call('ritual_set_15QPainterPrivate8refcount', value)
+
+  @device.SET
+  def _setDevice(self, value: QPaintDevice) -> None:
+    """
+    Writes Qt's data member 'QPaintDevice * QPainterPrivate::device'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPaintDevice
+    if not isinstance(value, (QPaintDevice, NoneType)):
+      raise TypeException('device', value, QPaintDevice, NoneType)
+    #  writes the data member QPaintDevice * QPainterPrivate::device
+    self.uglySide.call(
+        'ritual_set_15QPainterPrivate6device',
+        self._addressOf(value, 'QPaintDevice'),
+    )
+
+  @original_device.SET
+  def _setOriginal_device(self, value: QPaintDevice) -> None:
+    """
+    Writes Qt's data member 'QPaintDevice *
+    QPainterPrivate::original_device'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QPaintDevice
+    if not isinstance(value, (QPaintDevice, NoneType)):
+      raise TypeException('original_device', value, QPaintDevice, NoneType)
+    #  writes the data member QPaintDevice * QPainterPrivate::original_device
+    self.uglySide.call(
+        'ritual_set_15QPainterPrivate15original_device',
+        self._addressOf(value, 'QPaintDevice'),
+    )
+
+  @helper_device.SET
+  def _setHelper_device(self, value: QPaintDevice) -> None:
+    """
+    Writes Qt's data member 'QPaintDevice * QPainterPrivate::helper_device'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPaintDevice
+    if not isinstance(value, (QPaintDevice, NoneType)):
+      raise TypeException('helper_device', value, QPaintDevice, NoneType)
+    #  writes the data member QPaintDevice * QPainterPrivate::helper_device
+    self.uglySide.call(
+        'ritual_set_15QPainterPrivate13helper_device',
+        self._addressOf(value, 'QPaintDevice'),
+    )
+
+  @extended.SET
+  def _setExtended(self, value: QPaintEngineEx) -> None:
+    """
+    Writes Qt's data member 'QPaintEngineEx * QPainterPrivate::extended'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPaintEngineEx
+    if not isinstance(value, (QPaintEngineEx, NoneType)):
+      raise TypeException('extended', value, QPaintEngineEx, NoneType)
+    #  writes the data member QPaintEngineEx * QPainterPrivate::extended
+    self.uglySide.call(
+        'ritual_set_15QPainterPrivate8extended', self._addressOf(value),
+    )
+
+  @colorBrush.SET
+  def _setColorBrush(self, value: QBrush) -> None:
+    """
+    Writes Qt's data member 'QBrush QPainterPrivate::colorBrush'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QBrush
+    if not isinstance(value, QBrush):
+      raise TypeException('colorBrush', value, QBrush)
+    #  writes the data member QBrush QPainterPrivate::colorBrush
+    self.uglySide.call(
+        'ritual_set_15QPainterPrivate10colorBrush', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

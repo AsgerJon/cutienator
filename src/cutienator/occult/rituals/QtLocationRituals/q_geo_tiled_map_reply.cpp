@@ -390,3 +390,23 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN17QGeoTiledMapReply5abortEv(QGeoTiledMapReply *self) {
   self->QGeoTiledMapReply::abort();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QGeoTiledMapReplyPrivate * QGeoTiledMapReply::d_ptr
+extern "C" Q_DECL_EXPORT
+QGeoTiledMapReplyPrivate *ritual_get_17QGeoTiledMapReply5d_ptr(
+    QGeoTiledMapReply *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QGeoTiledMapReplyPrivate *
+//      QGeoTiledMapReply::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGeoTiledMapReply5d_ptr(
+    QGeoTiledMapReply *self,
+    QGeoTiledMapReplyPrivate *value) {
+  self->d_ptr = value;
+}

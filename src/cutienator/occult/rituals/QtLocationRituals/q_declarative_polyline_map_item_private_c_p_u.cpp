@@ -380,3 +380,79 @@ bool ritual_own_ZNK37QDeclarativePolylineMapItemPrivateCPU8containsERK7QPointF(
     const QPointF *point) {
   return self->QDeclarativePolylineMapItemPrivateCPU::contains(*point);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtPositioning/QtPositioning>
+#include <QtPositioning/6.12.0/QtPositioning/private/qdoublevector2d_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QDoubleVector2D>
+//      QDeclarativePolylineMapItemPrivateCPU::m_geopathProjected
+extern "C" Q_DECL_EXPORT
+QList<QDoubleVector2D> *ritual_get_37QDeclarativePolylineMapItemPrivateCPU18m_geopathProjected(
+    QDeclarativePolylineMapItemPrivateCPU *self) {
+  return &self->m_geopathProjected;
+}
+
+//  writes the data member QList<QDoubleVector2D>
+//      QDeclarativePolylineMapItemPrivateCPU::m_geopathProjected
+extern "C" Q_DECL_EXPORT
+void ritual_set_37QDeclarativePolylineMapItemPrivateCPU18m_geopathProjected(
+    QDeclarativePolylineMapItemPrivateCPU *self,
+    const QList<QDoubleVector2D> *value) {
+  self->m_geopathProjected = *value;
+}
+
+//  reads the data member QQuickShape *
+//      QDeclarativePolylineMapItemPrivateCPU::m_shape
+extern "C" Q_DECL_EXPORT
+QQuickShape *ritual_get_37QDeclarativePolylineMapItemPrivateCPU7m_shape(
+    QDeclarativePolylineMapItemPrivateCPU *self) {
+  return self->m_shape;
+}
+
+//  writes the data member QQuickShape *
+//      QDeclarativePolylineMapItemPrivateCPU::m_shape
+extern "C" Q_DECL_EXPORT
+void ritual_set_37QDeclarativePolylineMapItemPrivateCPU7m_shape(
+    QDeclarativePolylineMapItemPrivateCPU *self,
+    QQuickShape *value) {
+  self->m_shape = value;
+}
+
+//  reads the data member QQuickShapePath *
+//      QDeclarativePolylineMapItemPrivateCPU::m_shapePath
+extern "C" Q_DECL_EXPORT
+QQuickShapePath *ritual_get_37QDeclarativePolylineMapItemPrivateCPU11m_shapePath(
+    QDeclarativePolylineMapItemPrivateCPU *self) {
+  return self->m_shapePath;
+}
+
+//  writes the data member QQuickShapePath *
+//      QDeclarativePolylineMapItemPrivateCPU::m_shapePath
+extern "C" Q_DECL_EXPORT
+void ritual_set_37QDeclarativePolylineMapItemPrivateCPU11m_shapePath(
+    QDeclarativePolylineMapItemPrivateCPU *self,
+    QQuickShapePath *value) {
+  self->m_shapePath = value;
+}
+
+//  reads the data member QDeclarativeGeoMapPainterPath *
+//      QDeclarativePolylineMapItemPrivateCPU::m_painterPath
+extern "C" Q_DECL_EXPORT
+QDeclarativeGeoMapPainterPath *ritual_get_37QDeclarativePolylineMapItemPrivateCPU13m_painterPath(
+    QDeclarativePolylineMapItemPrivateCPU *self) {
+  return self->m_painterPath;
+}
+
+//  writes the data member QDeclarativeGeoMapPainterPath *
+//      QDeclarativePolylineMapItemPrivateCPU::m_painterPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_37QDeclarativePolylineMapItemPrivateCPU13m_painterPath(
+    QDeclarativePolylineMapItemPrivateCPU *self,
+    QDeclarativeGeoMapPainterPath *value) {
+  self->m_painterPath = value;
+}

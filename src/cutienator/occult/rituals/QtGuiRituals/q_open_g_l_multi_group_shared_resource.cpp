@@ -64,3 +64,47 @@ QList<QOpenGLSharedResource *> *ritual_ZNK31QOpenGLMultiGroupSharedResource9reso
 
 #endif  // !defined(QT_NO_OPENGL)
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+#if !defined(QT_NO_OPENGL)
+#include <QtCore/qatomic.h>
+#include <QtGui/qopenglcontext.h>
+
+//  reads the data member QAtomicInt QOpenGLMultiGroupSharedResource::active
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_31QOpenGLMultiGroupSharedResource6active(
+    QOpenGLMultiGroupSharedResource *self) {
+  return &self->active;
+}
+
+//  writes the data member QAtomicInt QOpenGLMultiGroupSharedResource::active
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QOpenGLMultiGroupSharedResource6active(
+    QOpenGLMultiGroupSharedResource *self,
+    const QAtomicInt *value) {
+  self->active = *value;
+}
+
+//  reads the data member QList<QOpenGLContextGroup *>
+//      QOpenGLMultiGroupSharedResource::m_groups
+extern "C" Q_DECL_EXPORT
+QList<QOpenGLContextGroup *> *ritual_get_31QOpenGLMultiGroupSharedResource8m_groups(
+    QOpenGLMultiGroupSharedResource *self) {
+  return &self->m_groups;
+}
+
+//  writes the data member QList<QOpenGLContextGroup *>
+//      QOpenGLMultiGroupSharedResource::m_groups
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QOpenGLMultiGroupSharedResource8m_groups(
+    QOpenGLMultiGroupSharedResource *self,
+    const QList<QOpenGLContextGroup *> *value) {
+  self->m_groups = *value;
+}
+
+#endif  // !defined(QT_NO_OPENGL)
+#endif  // QT_CONFIG(opengl)

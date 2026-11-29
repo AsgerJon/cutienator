@@ -105,6 +105,15 @@
     ],
     "ritual_own_ZN18QQuickShaderEffect10itemChangeEN10QQuickItem10ItemChangeERKNS0_14ItemChangeDataE": [
       "nothing", "address", "int", "address"
-    ]
+    ],
+    "ritual_list_make_QQuickShaderEffect_ptr": ["address"],
+    "ritual_list_add_QQuickShaderEffect_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuickShaderEffect_ptr": ["long long", "address"],
+    "ritual_list_at_QQuickShaderEffect_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuickShaderEffect_ptr": ["nothing", "address"]
   }
 }

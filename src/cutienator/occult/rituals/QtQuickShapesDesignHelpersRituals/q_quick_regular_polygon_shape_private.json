@@ -33,6 +33,24 @@
     ],
     "ritual_take_QQuickRegularPolygonShapePrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_32QQuickRegularPolygonShapePrivate12cornerRadius": [
+      "double", "address"
+    ],
+    "ritual_set_32QQuickRegularPolygonShapePrivate12cornerRadius": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_32QQuickRegularPolygonShapePrivate9sideCount": [
+      "int", "address"
+    ],
+    "ritual_set_32QQuickRegularPolygonShapePrivate9sideCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_32QQuickRegularPolygonShapePrivate4path": [
+      "address", "address"
+    ],
+    "ritual_set_32QQuickRegularPolygonShapePrivate4path": [
+      "nothing", "address", "address"
     ]
   }
 }

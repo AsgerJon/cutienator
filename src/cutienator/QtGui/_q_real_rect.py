@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QRealRect(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,9 @@ class QRealRect(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QRealRect yet. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  No function of Qt's QRealRect yet. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's QRealRect that Python can read are
+  attributes, 4 in all: 'x1', 'y1', 'x2', 'y2'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,6 +79,15 @@ class QRealRect(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRealRect, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  x1 = Field()
+  y1 = Field()
+  x2 = Field()
+  y2 = Field()
 
   #  Virtual Variables
 
@@ -79,9 +95,85 @@ class QRealRect(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @x1.GET
+  def _getX1(self) -> float:
+    """
+    Reads Qt's data member 'qreal QRealRect::x1'.
+    """
+    #  reads the data member qreal QRealRect::x1
+    return self.uglySide.call('ritual_get_9QRealRect2x1')
+
+  @y1.GET
+  def _getY1(self) -> float:
+    """
+    Reads Qt's data member 'qreal QRealRect::y1'.
+    """
+    #  reads the data member qreal QRealRect::y1
+    return self.uglySide.call('ritual_get_9QRealRect2y1')
+
+  @x2.GET
+  def _getX2(self) -> float:
+    """
+    Reads Qt's data member 'qreal QRealRect::x2'.
+    """
+    #  reads the data member qreal QRealRect::x2
+    return self.uglySide.call('ritual_get_9QRealRect2x2')
+
+  @y2.GET
+  def _getY2(self) -> float:
+    """
+    Reads Qt's data member 'qreal QRealRect::y2'.
+    """
+    #  reads the data member qreal QRealRect::y2
+    return self.uglySide.call('ritual_get_9QRealRect2y2')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @x1.SET
+  def _setX1(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QRealRect::x1'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('x1', value, int, float)
+    #  writes the data member qreal QRealRect::x1
+    self.uglySide.call('ritual_set_9QRealRect2x1', value)
+
+  @y1.SET
+  def _setY1(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QRealRect::y1'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('y1', value, int, float)
+    #  writes the data member qreal QRealRect::y1
+    self.uglySide.call('ritual_set_9QRealRect2y1', value)
+
+  @x2.SET
+  def _setX2(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QRealRect::x2'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('x2', value, int, float)
+    #  writes the data member qreal QRealRect::x2
+    self.uglySide.call('ritual_set_9QRealRect2x2', value)
+
+  @y2.SET
+  def _setY2(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QRealRect::y2'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('y2', value, int, float)
+    #  writes the data member qreal QRealRect::y2
+    self.uglySide.call('ritual_set_9QRealRect2y2', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -91,9 +183,53 @@ class QRealRect(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRealRect:
+    """
+    Gives a new QRealRect made by Qt's copy constructor: a C++ QRealRect of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QRealRect(self)
+
+  def __deepcopy__(self, memo: dict) -> QRealRect:
+    """As '__copy__': C++ copies a QRealRect whole."""
+    return QRealRect(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QRealRect::QRealRect()', which is called
+    at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrealrect.html#QRealRect
+    """
+    #  QRealRect::QRealRect()
+    self._noteCreation(QRealRect, lambda: Rituals.call(
+        'ritual_ZN9QRealRectC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRealRect) -> None:
+    """
+    Notes what was given, for Qt's 'QRealRect::QRealRect(const QRealRect
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrealrect.html#QRealRect
+
+    Parameters
+    ----------
+
+    other : QRealRect
+      Passed on as a value: Qt reads the C++ QRealRect, which stays Python's
+      own.
+    """
+    #  QRealRect::QRealRect(const QRealRect &other)
+    self._noteCreation(QRealRect, lambda: Rituals.call(
+        'ritual_ZN9QRealRectC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

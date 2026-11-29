@@ -8,6 +8,8 @@
     "ritual_ZN23QSkeletonMappingForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN23QSkeletonMappingForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN23QSkeletonMappingForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN23QSkeletonMappingForeignC1Ev": ["address"],
+    "ritual_ZN23QSkeletonMappingForeignC1ERKS_": ["address", "address"]
   }
 }

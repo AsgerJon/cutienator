@@ -153,6 +153,17 @@ class QNdefMessage(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QNdefMessage:
+    """
+    Gives a new QNdefMessage made by Qt's copy constructor: a C++
+    QNdefMessage of its own, which Python owns, holding what this one holds.
+    """
+    return QNdefMessage(self)
+
+  def __deepcopy__(self, memo: dict) -> QNdefMessage:
+    """As '__copy__': C++ copies a QNdefMessage whole."""
+    return QNdefMessage(self)
+
   @overload(THIS)
   def __eq__(self, other: QNdefMessage) -> bool:
     """

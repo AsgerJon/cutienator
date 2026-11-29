@@ -14,9 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
+from ..QtCore import QList
 from . import QSSGRenderPass
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -46,8 +51,9 @@ class UserExtensionPass(QSSGRenderPass):
 
   Every function of Qt's UserExtensionPass that has a ritual and that Python
   can call so far, 5 names in all: 'renderPrep', 'renderPass', 'passType',
-  'resetForFrame', 'hasData'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  'resetForFrame', 'hasData'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's UserExtensionPass that Python can read
+  are attributes, 1 in all: 'extensions'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,12 +97,34 @@ class UserExtensionPass(QSSGRenderPass):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's UserExtensionPass, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  extensions = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @extensions.GET
+  def _getExtensions(self) -> QList[QSSGRenderExtension]:
+    """
+    Reads Qt's data member 'QList<QSSGRenderExtension *>
+    UserExtensionPass::extensions' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    UserExtensionPass. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QSSGRenderExtension *>
+    #      UserExtensionPass::extensions
+    address = self.uglySide.call(
+        'ritual_get_17UserExtensionPass10extensions',
+    )
+    from . import QSSGRenderExtension
+    return QList[QSSGRenderExtension]._cuteInside(address, self)
 
   def passType(self) -> QSSGRenderPass.Type:
     """
@@ -130,6 +158,24 @@ class UserExtensionPass(QSSGRenderPass):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @extensions.SET
+  def _setExtensions(self, value: QList[QSSGRenderExtension]) -> None:
+    """
+    Writes Qt's data member 'QList<QSSGRenderExtension *>
+    UserExtensionPass::extensions'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSSGRenderExtension
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGRenderExtension](value)
+    if not isinstance(value, QList[QSSGRenderExtension]):
+      raise TypeException('extensions', value, QList[QSSGRenderExtension])
+    #  writes the data member QList<QSSGRenderExtension *>
+    #      UserExtensionPass::extensions
+    self.uglySide.call(
+        'ritual_set_17UserExtensionPass10extensions', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -138,9 +184,57 @@ class UserExtensionPass(QSSGRenderPass):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> UserExtensionPass:
+    """
+    Gives a new UserExtensionPass made by Qt's copy constructor: a C++
+    UserExtensionPass of its own, which Python owns, holding what this one
+    holds.
+    """
+    return UserExtensionPass(self)
+
+  def __deepcopy__(self, memo: dict) -> UserExtensionPass:
+    """As '__copy__': C++ copies a UserExtensionPass whole."""
+    return UserExtensionPass(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'UserExtensionPass::UserExtensionPass()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/userextensionpass.html#UserExtensionPass
+    """
+    #  UserExtensionPass::UserExtensionPass()
+    self._noteCreation(UserExtensionPass, lambda: Rituals.call(
+        'ritual_ZN17UserExtensionPassC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: UserExtensionPass) -> None:
+    """
+    Notes what was given, for Qt's
+    'UserExtensionPass::UserExtensionPass(const UserExtensionPass &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/userextensionpass.html#UserExtensionPass
+
+    Parameters
+    ----------
+
+    other : UserExtensionPass
+      Passed on as a value: Qt reads the C++ UserExtensionPass, which stays
+      Python's own.
+    """
+    #  UserExtensionPass::UserExtensionPass(const UserExtensionPass &other)
+    self._noteCreation(UserExtensionPass, lambda: Rituals.call(
+        'ritual_ZN17UserExtensionPassC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,6 +15,52 @@
     ],
     "ritual_take_Qt3DRender_QCameraPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DRender14QCameraPrivate10m_position": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender14QCameraPrivate10m_position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender14QCameraPrivate12m_viewCenter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender14QCameraPrivate12m_viewCenter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender14QCameraPrivate10m_upVector": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender14QCameraPrivate10m_upVector": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender14QCameraPrivate16m_cameraToCenter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender14QCameraPrivate16m_cameraToCenter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender14QCameraPrivate17m_viewMatrixDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender14QCameraPrivate17m_viewMatrixDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender14QCameraPrivate6m_lens": ["address", "address"],
+    "ritual_set_10Qt3DRender14QCameraPrivate6m_lens": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender14QCameraPrivate11m_transform": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender14QCameraPrivate11m_transform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender14QCameraPrivate12m_viewMatrix": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender14QCameraPrivate12m_viewMatrix": [
+      "nothing", "address", "address"
     ]
   }
 }

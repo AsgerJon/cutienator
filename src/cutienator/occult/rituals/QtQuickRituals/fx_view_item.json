@@ -8,6 +8,15 @@
     "ritual_ZN10FxViewItemC1EP10QQuickItemP14QQuickItemViewbP22QQuickItemViewAttached": [
       "address", "address", "address", "bool", "address"
     ],
-    "ritual_take_FxViewItem": ["bool", "address", "chars", "address"]
+    "ritual_take_FxViewItem": ["bool", "address", "chars", "address"],
+    "ritual_get_10FxViewItem4view": ["address", "address"],
+    "ritual_set_10FxViewItem4view": ["nothing", "address", "address"],
+    "ritual_get_10FxViewItem8attached": ["address", "address"],
+    "ritual_set_10FxViewItem8attached": ["nothing", "address", "address"],
+    "ritual_list_make_FxViewItem_ptr": ["address"],
+    "ritual_list_add_FxViewItem_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_FxViewItem_ptr": ["long long", "address"],
+    "ritual_list_at_FxViewItem_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_FxViewItem_ptr": ["nothing", "address"]
   }
 }

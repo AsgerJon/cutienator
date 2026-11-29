@@ -339,3 +339,41 @@ bool ritual_take_QDBusAdaptorConnector(
 }
 
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_DBUS)
+
+//  reads the data member AdaptorMap QDBusAdaptorConnector::adaptors
+extern "C" Q_DECL_EXPORT
+QList<QDBusAdaptorConnector::AdaptorData> *ritual_get_21QDBusAdaptorConnector8adaptors(
+    QDBusAdaptorConnector *self) {
+  return &self->adaptors;
+}
+
+//  writes the data member AdaptorMap QDBusAdaptorConnector::adaptors
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QDBusAdaptorConnector8adaptors(
+    QDBusAdaptorConnector *self,
+    const QList<QDBusAdaptorConnector::AdaptorData> *value) {
+  self->adaptors = *value;
+}
+
+//  reads the data member bool QDBusAdaptorConnector::waitingForPolish
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QDBusAdaptorConnector16waitingForPolish(
+    QDBusAdaptorConnector *self) {
+  return self->waitingForPolish;
+}
+
+//  writes the data member bool QDBusAdaptorConnector::waitingForPolish
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QDBusAdaptorConnector16waitingForPolish(
+    QDBusAdaptorConnector *self,
+    bool value) {
+  self->waitingForPolish = value;
+}
+
+#endif  // !defined(QT_NO_DBUS)

@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class PushPromise(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,10 @@ class PushPromise(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Http2::PushPromise yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's Http2::PushPromise yet. It can be made from Python, in
+  2 ways; see '__init__'. The data members of Qt's Http2::PushPromise that
+  Python can read are attributes, 1 in all: 'reservedID'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,6 +82,12 @@ class PushPromise(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Http2::PushPromise, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  reservedID = Field()
 
   #  Virtual Variables
 
@@ -81,9 +95,28 @@ class PushPromise(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @reservedID.GET
+  def _getReservedID(self) -> int:
+    """
+    Reads Qt's data member 'quint32 Http2::PushPromise::reservedID'.
+    """
+    #  reads the data member quint32 Http2::PushPromise::reservedID
+    return self.uglySide.call('ritual_get_5Http211PushPromise10reservedID')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @reservedID.SET
+  def _setReservedID(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 Http2::PushPromise::reservedID'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('reservedID', value, int)
+    #  writes the data member quint32 Http2::PushPromise::reservedID
+    self.uglySide.call('ritual_set_5Http211PushPromise10reservedID', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -93,9 +126,54 @@ class PushPromise(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> PushPromise:
+    """
+    Gives a new Http2::PushPromise made by Qt's copy constructor: a C++
+    Http2::PushPromise of its own, which Python owns, holding what this one
+    holds.
+    """
+    return PushPromise(self)
+
+  def __deepcopy__(self, memo: dict) -> PushPromise:
+    """As '__copy__': C++ copies a Http2::PushPromise whole."""
+    return PushPromise(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'Http2::PushPromise::PushPromise()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/http2-pushpromise.html#PushPromise
+    """
+    #  Http2::PushPromise::PushPromise()
+    self._noteCreation(PushPromise, lambda: Rituals.call(
+        'ritual_ZN5Http211PushPromiseC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: PushPromise) -> None:
+    """
+    Notes what was given, for Qt's 'Http2::PushPromise::PushPromise(const
+    Http2::PushPromise &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/http2-pushpromise.html#PushPromise
+
+    Parameters
+    ----------
+
+    other : PushPromise
+      Passed on as a value: Qt reads the C++ Http2::PushPromise, which stays
+      Python's own.
+    """
+    #  Http2::PushPromise::PushPromise(const Http2::PushPromise &other)
+    self._noteCreation(PushPromise, lambda: Rituals.call(
+        'ritual_ZN5Http211PushPromiseC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -12,6 +12,14 @@
     "ritual_ZN12QMenuPrivate10DelayState5startEiP7QAction": [
       "nothing", "address", "int", "address"
     ],
-    "ritual_ZN12QMenuPrivate10DelayState4stopEv": ["nothing", "address"]
+    "ritual_ZN12QMenuPrivate10DelayState4stopEv": ["nothing", "address"],
+    "ritual_get_12QMenuPrivate10DelayState6parent": ["address", "address"],
+    "ritual_set_12QMenuPrivate10DelayState6parent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QMenuPrivate10DelayState6action": ["address", "address"],
+    "ritual_set_12QMenuPrivate10DelayState6action": [
+      "nothing", "address", "address"
+    ]
   }
 }

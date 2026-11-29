@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class QAccessibleTableHeaderCell(QAccessibleInterface):
   that Python can call so far, 13 names in all: 'object', 'role', 'state',
   'rect', 'isValid', 'childAt', 'childCount', 'indexOfChild', 'text',
   'setText', 'parent', 'child', 'headerView'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's QAccessibleTableHeaderCell
+  that Python can read are attributes, 2 in all: 'index', 'orientation'; see
+  the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -86,12 +90,41 @@ class QAccessibleTableHeaderCell(QAccessibleInterface):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAccessibleTableHeaderCell, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  index = Field()
+  orientation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @index.GET
+  def _getIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QAccessibleTableHeaderCell::index'.
+    """
+    #  reads the data member int QAccessibleTableHeaderCell::index
+    return self.uglySide.call(
+        'ritual_get_26QAccessibleTableHeaderCell5index',
+    )
+
+  @orientation.GET
+  def _getOrientation(self) -> Qt.Orientation:
+    """
+    Reads Qt's data member 'Qt::Orientation
+    QAccessibleTableHeaderCell::orientation'.
+    """
+    #  reads the data member Qt::Orientation
+    #      QAccessibleTableHeaderCell::orientation
+    return Qt.Orientation(self.uglySide.call(
+        'ritual_get_26QAccessibleTableHeaderCell11orientation',
+    ))
 
   def object(self) -> Optional[QObject]:
     """
@@ -374,6 +407,34 @@ class QAccessibleTableHeaderCell(QAccessibleInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @index.SET
+  def _setIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAccessibleTableHeaderCell::index'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('index', value, int)
+    #  writes the data member int QAccessibleTableHeaderCell::index
+    self.uglySide.call(
+        'ritual_set_26QAccessibleTableHeaderCell5index', value,
+    )
+
+  @orientation.SET
+  def _setOrientation(self, value: Qt.Orientation) -> None:
+    """
+    Writes Qt's data member 'Qt::Orientation
+    QAccessibleTableHeaderCell::orientation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Orientation):
+      raise TypeException('orientation', value, Qt.Orientation)
+    #  writes the data member Qt::Orientation
+    #      QAccessibleTableHeaderCell::orientation
+    self.uglySide.call(
+        'ritual_set_26QAccessibleTableHeaderCell11orientation', value.value,
+    )
 
   @overload(QAccessible.Text, str)
   def setText(self, t: QAccessible.Text, text: str) -> None:

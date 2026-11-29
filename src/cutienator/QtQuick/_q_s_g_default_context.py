@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -67,7 +69,10 @@ class QSGDefaultContext(QSGContext, QSGRendererInterface):
   'createShaderEffectNode', 'setDistanceFieldEnabled',
   'isDistanceFieldEnabled', 'processTextRenderType', 'graphicsApi',
   'shaderType', 'shaderCompilationType', 'shaderSourceType'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSGDefaultContext that Python can read are attributes, 3 in all:
+  'm_antialiasingMethod', 'm_distanceFieldDisabled',
+  'm_distanceFieldAntialiasingDecided'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -130,12 +135,54 @@ class QSGDefaultContext(QSGContext, QSGRendererInterface):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGDefaultContext, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_antialiasingMethod = Field()
+  m_distanceFieldDisabled = Field()
+  m_distanceFieldAntialiasingDecided = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_antialiasingMethod.GET
+  def _getM_antialiasingMethod(self) -> QSGContext.AntialiasingMethod:
+    """
+    Reads Qt's data member 'QSGContext::AntialiasingMethod
+    QSGDefaultContext::m_antialiasingMethod'.
+    """
+    #  reads the data member QSGContext::AntialiasingMethod
+    #      QSGDefaultContext::m_antialiasingMethod
+    return QSGContext.AntialiasingMethod(self.uglySide.call(
+        'ritual_get_17QSGDefaultContext20m_antialiasingMethod',
+    ))
+
+  @m_distanceFieldDisabled.GET
+  def _getM_distanceFieldDisabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGDefaultContext::m_distanceFieldDisabled'.
+    """
+    #  reads the data member bool QSGDefaultContext::m_distanceFieldDisabled
+    return self.uglySide.call(
+        'ritual_get_17QSGDefaultContext23m_distanceFieldDisabled',
+    )
+
+  @m_distanceFieldAntialiasingDecided.GET
+  def _getM_distanceFieldAntialiasingDecided(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSGDefaultContext::m_distanceFieldAntialiasingDecided'.
+    """
+    #  reads the data member bool
+    #      QSGDefaultContext::m_distanceFieldAntialiasingDecided
+    return self.uglySide.call(
+        'ritual_get_17QSGDefaultContext34m_distanceFieldAntialiasingDecided',
+    )
 
   def defaultSurfaceFormat(self) -> QSurfaceFormat:
     """
@@ -259,6 +306,55 @@ class QSGDefaultContext(QSGContext, QSGRendererInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_antialiasingMethod.SET
+  def _setM_antialiasingMethod(
+      self,
+      value: QSGContext.AntialiasingMethod,
+  ) -> None:
+    """
+    Writes Qt's data member 'QSGContext::AntialiasingMethod
+    QSGDefaultContext::m_antialiasingMethod'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGContext.AntialiasingMethod):
+      raise TypeException(
+          'm_antialiasingMethod', value, QSGContext.AntialiasingMethod)
+    #  writes the data member QSGContext::AntialiasingMethod
+    #      QSGDefaultContext::m_antialiasingMethod
+    self.uglySide.call(
+        'ritual_set_17QSGDefaultContext20m_antialiasingMethod', value.value,
+    )
+
+  @m_distanceFieldDisabled.SET
+  def _setM_distanceFieldDisabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSGDefaultContext::m_distanceFieldDisabled'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_distanceFieldDisabled', value, bool)
+    #  writes the data member bool QSGDefaultContext::m_distanceFieldDisabled
+    self.uglySide.call(
+        'ritual_set_17QSGDefaultContext23m_distanceFieldDisabled', value,
+    )
+
+  @m_distanceFieldAntialiasingDecided.SET
+  def _setM_distanceFieldAntialiasingDecided(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSGDefaultContext::m_distanceFieldAntialiasingDecided'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_distanceFieldAntialiasingDecided', value, bool)
+    #  writes the data member bool
+    #      QSGDefaultContext::m_distanceFieldAntialiasingDecided
+    self.uglySide.call(
+        'ritual_set_17QSGDefaultContext34m_distanceFieldAntialiasingDecided',
+        value,
+    )
 
   @overload(bool)
   def setDistanceFieldEnabled(self, enabled: bool) -> None:

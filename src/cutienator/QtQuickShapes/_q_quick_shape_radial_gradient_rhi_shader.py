@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,7 +48,10 @@ class QQuickShapeRadialGradientRhiShader(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQuickShapeRadialGradientRhiShader that has a ritual
   and that Python can call so far, 1 name in all: 'updateUniformData'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickShapeRadialGradientRhiShader that Python can read are attributes, 5
+  in all: 'm_fillTransform', 'm_focalPoint', 'm_focalToCenter',
+  'm_centerRadius', 'm_focalRadius'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,6 +99,16 @@ class QQuickShapeRadialGradientRhiShader(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickShapeRadialGradientRhiShader, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_fillTransform = Field()
+  m_focalPoint = Field()
+  m_focalToCenter = Field()
+  m_centerRadius = Field()
+  m_focalRadius = Field()
 
   #  Virtual Variables
 
@@ -101,9 +116,167 @@ class QQuickShapeRadialGradientRhiShader(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_fillTransform.GET
+  def _getM_fillTransform(self) -> QSGTransform:
+    """
+    Reads Qt's data member 'QSGTransform
+    QQuickShapeRadialGradientRhiShader::m_fillTransform' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuickShapeRadialGradientRhiShader. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QSGTransform
+    #      QQuickShapeRadialGradientRhiShader::m_fillTransform
+    address = self.uglySide.call(
+        'ritual_get_34QQuickShapeRadialGradientRhiShader15m_fillTransform',
+    )
+    from ..QtQuick import QSGTransform
+    return QSGTransform._cuteInside(address, self)
+
+  @m_focalPoint.GET
+  def _getM_focalPoint(self) -> QVector2D:
+    """
+    Reads Qt's data member 'QVector2D
+    QQuickShapeRadialGradientRhiShader::m_focalPoint' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickShapeRadialGradientRhiShader. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QVector2D
+    #      QQuickShapeRadialGradientRhiShader::m_focalPoint
+    address = self.uglySide.call(
+        'ritual_get_34QQuickShapeRadialGradientRhiShader12m_focalPoint',
+    )
+    from ..QtGui import QVector2D
+    return QVector2D._cuteInside(address, self)
+
+  @m_focalToCenter.GET
+  def _getM_focalToCenter(self) -> QVector2D:
+    """
+    Reads Qt's data member 'QVector2D
+    QQuickShapeRadialGradientRhiShader::m_focalToCenter' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuickShapeRadialGradientRhiShader. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QVector2D
+    #      QQuickShapeRadialGradientRhiShader::m_focalToCenter
+    address = self.uglySide.call(
+        'ritual_get_34QQuickShapeRadialGradientRhiShader15m_focalToCenter',
+    )
+    from ..QtGui import QVector2D
+    return QVector2D._cuteInside(address, self)
+
+  @m_centerRadius.GET
+  def _getM_centerRadius(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuickShapeRadialGradientRhiShader::m_centerRadius'.
+    """
+    #  reads the data member float
+    #      QQuickShapeRadialGradientRhiShader::m_centerRadius
+    return self.uglySide.call(
+        'ritual_get_34QQuickShapeRadialGradientRhiShader14m_centerRadius',
+    )
+
+  @m_focalRadius.GET
+  def _getM_focalRadius(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuickShapeRadialGradientRhiShader::m_focalRadius'.
+    """
+    #  reads the data member float
+    #      QQuickShapeRadialGradientRhiShader::m_focalRadius
+    return self.uglySide.call(
+        'ritual_get_34QQuickShapeRadialGradientRhiShader13m_focalRadius',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fillTransform.SET
+  def _setM_fillTransform(self, value: QSGTransform) -> None:
+    """
+    Writes Qt's data member 'QSGTransform
+    QQuickShapeRadialGradientRhiShader::m_fillTransform'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QSGTransform
+    if not isinstance(value, QSGTransform):
+      raise TypeException('m_fillTransform', value, QSGTransform)
+    #  writes the data member QSGTransform
+    #      QQuickShapeRadialGradientRhiShader::m_fillTransform
+    self.uglySide.call(
+        'ritual_set_34QQuickShapeRadialGradientRhiShader15m_fillTransform',
+        self._valueOf(value),
+    )
+
+  @m_focalPoint.SET
+  def _setM_focalPoint(self, value: QVector2D) -> None:
+    """
+    Writes Qt's data member 'QVector2D
+    QQuickShapeRadialGradientRhiShader::m_focalPoint'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector2D
+    if not isinstance(value, QVector2D):
+      raise TypeException('m_focalPoint', value, QVector2D)
+    #  writes the data member QVector2D
+    #      QQuickShapeRadialGradientRhiShader::m_focalPoint
+    self.uglySide.call(
+        'ritual_set_34QQuickShapeRadialGradientRhiShader12m_focalPoint',
+        self._valueOf(value),
+    )
+
+  @m_focalToCenter.SET
+  def _setM_focalToCenter(self, value: QVector2D) -> None:
+    """
+    Writes Qt's data member 'QVector2D
+    QQuickShapeRadialGradientRhiShader::m_focalToCenter'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector2D
+    if not isinstance(value, QVector2D):
+      raise TypeException('m_focalToCenter', value, QVector2D)
+    #  writes the data member QVector2D
+    #      QQuickShapeRadialGradientRhiShader::m_focalToCenter
+    self.uglySide.call(
+        'ritual_set_34QQuickShapeRadialGradientRhiShader15m_focalToCenter',
+        self._valueOf(value),
+    )
+
+  @m_centerRadius.SET
+  def _setM_centerRadius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuickShapeRadialGradientRhiShader::m_centerRadius'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_centerRadius', value, int, float)
+    #  writes the data member float
+    #      QQuickShapeRadialGradientRhiShader::m_centerRadius
+    self.uglySide.call(
+        'ritual_set_34QQuickShapeRadialGradientRhiShader14m_centerRadius',
+        value,
+    )
+
+  @m_focalRadius.SET
+  def _setM_focalRadius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuickShapeRadialGradientRhiShader::m_focalRadius'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_focalRadius', value, int, float)
+    #  writes the data member float
+    #      QQuickShapeRadialGradientRhiShader::m_focalRadius
+    self.uglySide.call(
+        'ritual_set_34QQuickShapeRadialGradientRhiShader13m_focalRadius',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

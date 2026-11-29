@@ -76,3 +76,92 @@ bool ritual_take_Qt3DRender_QComputeCommandPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QComputeCommandPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int
+//      Qt3DRender::QComputeCommandPrivate::m_workGroupX
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender22QComputeCommandPrivate12m_workGroupX(
+    Qt3DRender::QComputeCommandPrivate *self) {
+  return self->m_workGroupX;
+}
+
+//  writes the data member int
+//      Qt3DRender::QComputeCommandPrivate::m_workGroupX
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender22QComputeCommandPrivate12m_workGroupX(
+    Qt3DRender::QComputeCommandPrivate *self,
+    int value) {
+  self->m_workGroupX = value;
+}
+
+//  reads the data member int
+//      Qt3DRender::QComputeCommandPrivate::m_workGroupY
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender22QComputeCommandPrivate12m_workGroupY(
+    Qt3DRender::QComputeCommandPrivate *self) {
+  return self->m_workGroupY;
+}
+
+//  writes the data member int
+//      Qt3DRender::QComputeCommandPrivate::m_workGroupY
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender22QComputeCommandPrivate12m_workGroupY(
+    Qt3DRender::QComputeCommandPrivate *self,
+    int value) {
+  self->m_workGroupY = value;
+}
+
+//  reads the data member int
+//      Qt3DRender::QComputeCommandPrivate::m_workGroupZ
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender22QComputeCommandPrivate12m_workGroupZ(
+    Qt3DRender::QComputeCommandPrivate *self) {
+  return self->m_workGroupZ;
+}
+
+//  writes the data member int
+//      Qt3DRender::QComputeCommandPrivate::m_workGroupZ
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender22QComputeCommandPrivate12m_workGroupZ(
+    Qt3DRender::QComputeCommandPrivate *self,
+    int value) {
+  self->m_workGroupZ = value;
+}
+
+//  reads the data member QComputeCommand::RunType
+//      Qt3DRender::QComputeCommandPrivate::m_runType
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QComputeCommand::RunType ritual_get_10Qt3DRender22QComputeCommandPrivate9m_runType(
+    Qt3DRender::QComputeCommandPrivate *self) {
+  return self->m_runType;
+}
+
+//  writes the data member QComputeCommand::RunType
+//      Qt3DRender::QComputeCommandPrivate::m_runType
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender22QComputeCommandPrivate9m_runType(
+    Qt3DRender::QComputeCommandPrivate *self,
+    Qt3DRender::QComputeCommand::RunType value) {
+  self->m_runType = value;
+}
+
+//  reads the data member int
+//      Qt3DRender::QComputeCommandPrivate::m_frameCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender22QComputeCommandPrivate12m_frameCount(
+    Qt3DRender::QComputeCommandPrivate *self) {
+  return self->m_frameCount;
+}
+
+//  writes the data member int
+//      Qt3DRender::QComputeCommandPrivate::m_frameCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender22QComputeCommandPrivate12m_frameCount(
+    Qt3DRender::QComputeCommandPrivate *self,
+    int value) {
+  self->m_frameCount = value;
+}

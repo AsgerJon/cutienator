@@ -10,6 +10,34 @@
     ],
     "ritual_ZN16QSGBatchRenderer24GraphicsPipelineStateKeyD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN16QSGBatchRenderer24GraphicsPipelineStateKeyC1Ev": ["address"],
+    "ritual_ZN16QSGBatchRenderer24GraphicsPipelineStateKeyC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer24GraphicsPipelineStateKey5state": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer24GraphicsPipelineStateKey5state": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer24GraphicsPipelineStateKey3sms": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer24GraphicsPipelineStateKey3sms": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer24GraphicsPipelineStateKey23renderTargetDescription": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer24GraphicsPipelineStateKey23renderTargetDescription": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer24GraphicsPipelineStateKey20srbLayoutDescription": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer24GraphicsPipelineStateKey20srbLayoutDescription": [
+      "nothing", "address", "address"
     ]
   }
 }

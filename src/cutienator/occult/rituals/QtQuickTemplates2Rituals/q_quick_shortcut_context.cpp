@@ -21,3 +21,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN21QQuickShortcutContextD1Ev(QQuickShortcutContext *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickShortcutContext::QQuickShortcutContext()
+extern "C" Q_DECL_EXPORT
+QQuickShortcutContext *ritual_ZN21QQuickShortcutContextC1Ev() {
+  return new QQuickShortcutContext();
+}
+
+//  QQuickShortcutContext::QQuickShortcutContext(const QQuickShortcutContext
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQuickShortcutContext *ritual_ZN21QQuickShortcutContextC1ERKS_(
+    const QQuickShortcutContext *other) {
+  return new QQuickShortcutContext(*other);
+}

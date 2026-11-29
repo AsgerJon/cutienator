@@ -216,3 +216,66 @@ void ritual_ZN13Qt3DAnimation9Animation20ClipBlendNodeVisitorD1Ev(
     Qt3DAnimation::Animation::ClipBlendNodeVisitor *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DAnimation::Animation::ClipBlendNodeVisitor::ClipBlendNodeVisitor(cons
+//      t Qt3DAnimation::Animation::ClipBlendNodeVisitor &other)
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::ClipBlendNodeVisitor *ritual_ZN13Qt3DAnimation9Animation20ClipBlendNodeVisitorC1ERKS1_(
+    const Qt3DAnimation::Animation::ClipBlendNodeVisitor *other) {
+  return new Qt3DAnimation::Animation::ClipBlendNodeVisitor(*other);
+}
+
+//  reads the data member ClipBlendNodeManager *
+//      Qt3DAnimation::Animation::ClipBlendNodeVisitor::m_manager
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::ClipBlendNodeManager *ritual_get_13Qt3DAnimation9Animation20ClipBlendNodeVisitor9m_manager(
+    Qt3DAnimation::Animation::ClipBlendNodeVisitor *self) {
+  return self->m_manager;
+}
+
+//  writes the data member ClipBlendNodeManager *
+//      Qt3DAnimation::Animation::ClipBlendNodeVisitor::m_manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation20ClipBlendNodeVisitor9m_manager(
+    Qt3DAnimation::Animation::ClipBlendNodeVisitor *self,
+    Qt3DAnimation::Animation::ClipBlendNodeManager *value) {
+  self->m_manager = value;
+}
+
+//  reads the data member TraversalOrder
+//      Qt3DAnimation::Animation::ClipBlendNodeVisitor::m_order
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::ClipBlendNodeVisitor::TraversalOrder ritual_get_13Qt3DAnimation9Animation20ClipBlendNodeVisitor7m_order(
+    Qt3DAnimation::Animation::ClipBlendNodeVisitor *self) {
+  return self->m_order;
+}
+
+//  writes the data member TraversalOrder
+//      Qt3DAnimation::Animation::ClipBlendNodeVisitor::m_order
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation20ClipBlendNodeVisitor7m_order(
+    Qt3DAnimation::Animation::ClipBlendNodeVisitor *self,
+    Qt3DAnimation::Animation::ClipBlendNodeVisitor::TraversalOrder value) {
+  self->m_order = value;
+}
+
+//  reads the data member NodeFilter
+//      Qt3DAnimation::Animation::ClipBlendNodeVisitor::m_filter
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::ClipBlendNodeVisitor::NodeFilter ritual_get_13Qt3DAnimation9Animation20ClipBlendNodeVisitor8m_filter(
+    Qt3DAnimation::Animation::ClipBlendNodeVisitor *self) {
+  return self->m_filter;
+}
+
+//  writes the data member NodeFilter
+//      Qt3DAnimation::Animation::ClipBlendNodeVisitor::m_filter
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation20ClipBlendNodeVisitor8m_filter(
+    Qt3DAnimation::Animation::ClipBlendNodeVisitor *self,
+    Qt3DAnimation::Animation::ClipBlendNodeVisitor::NodeFilter value) {
+  self->m_filter = value;
+}

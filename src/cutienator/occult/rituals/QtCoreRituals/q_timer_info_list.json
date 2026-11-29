@@ -48,6 +48,13 @@
     ],
     "ritual_drop_QTimerInfoList__std_chrono_steady_clock_time_point": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN14QTimerInfoListC1ERKS_": ["address", "address"],
+    "ritual_get_14QTimerInfoList14firstTimerInfo": ["address", "address"],
+    "ritual_set_14QTimerInfoList14firstTimerInfo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QTimerInfoList6timers": ["address", "address"],
+    "ritual_set_14QTimerInfoList6timers": ["nothing", "address", "address"]
   }
 }

@@ -42,6 +42,50 @@
     ],
     "ritual_ZNK12QFontPrivate15hasVariableAxisEN5QFont3TagEf": [
       "bool", "address", "address", "float"
-    ]
+    ],
+    "ritual_get_12QFontPrivate3ref": ["address", "address"],
+    "ritual_set_12QFontPrivate3ref": ["nothing", "address", "address"],
+    "ritual_get_12QFontPrivate7request": ["address", "address"],
+    "ritual_set_12QFontPrivate7request": ["nothing", "address", "address"],
+    "ritual_get_12QFontPrivate10engineData": ["address", "address"],
+    "ritual_set_12QFontPrivate10engineData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QFontPrivate3dpi": ["int", "address"],
+    "ritual_set_12QFontPrivate3dpi": ["nothing", "address", "int"],
+    "ritual_get_12QFontPrivate9underline": ["unsigned int", "address"],
+    "ritual_set_12QFontPrivate9underline": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_12QFontPrivate8overline": ["unsigned int", "address"],
+    "ritual_set_12QFontPrivate8overline": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_12QFontPrivate9strikeOut": ["unsigned int", "address"],
+    "ritual_set_12QFontPrivate9strikeOut": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_12QFontPrivate7kerning": ["unsigned int", "address"],
+    "ritual_set_12QFontPrivate7kerning": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_12QFontPrivate7capital": ["unsigned int", "address"],
+    "ritual_set_12QFontPrivate7capital": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_12QFontPrivate23letterSpacingIsAbsolute": ["bool", "address"],
+    "ritual_set_12QFontPrivate23letterSpacingIsAbsolute": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QFontPrivate13letterSpacing": ["address", "address"],
+    "ritual_set_12QFontPrivate13letterSpacing": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QFontPrivate11wordSpacing": ["address", "address"],
+    "ritual_set_12QFontPrivate11wordSpacing": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QFontPrivate6scFont": ["address", "address"],
+    "ritual_set_12QFontPrivate6scFont": ["nothing", "address", "address"]
   }
 }

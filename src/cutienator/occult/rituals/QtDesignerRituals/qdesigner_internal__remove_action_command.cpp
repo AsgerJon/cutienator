@@ -50,3 +50,43 @@ void ritual_own_ZN18qdesigner_internal19RemoveActionCommand4undoEv(
     qdesigner_internal::RemoveActionCommand *self) {
   self->qdesigner_internal::RemoveActionCommand::undo();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QAction *
+//      qdesigner_internal::RemoveActionCommand::m_action
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18qdesigner_internal19RemoveActionCommand8m_action(
+    qdesigner_internal::RemoveActionCommand *self) {
+  return self->m_action;
+}
+
+//  writes the data member QAction *
+//      qdesigner_internal::RemoveActionCommand::m_action
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal19RemoveActionCommand8m_action(
+    qdesigner_internal::RemoveActionCommand *self,
+    QAction *value) {
+  self->m_action = value;
+}
+
+//  reads the data member ActionData
+//      qdesigner_internal::RemoveActionCommand::m_actionData
+extern "C" Q_DECL_EXPORT
+QList<qdesigner_internal::RemoveActionCommand::ActionDataItem> *ritual_get_18qdesigner_internal19RemoveActionCommand12m_actionData(
+    qdesigner_internal::RemoveActionCommand *self) {
+  return &self->m_actionData;
+}
+
+//  writes the data member ActionData
+//      qdesigner_internal::RemoveActionCommand::m_actionData
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal19RemoveActionCommand12m_actionData(
+    qdesigner_internal::RemoveActionCommand *self,
+    const QList<qdesigner_internal::RemoveActionCommand::ActionDataItem> *value) {
+  self->m_actionData = *value;
+}

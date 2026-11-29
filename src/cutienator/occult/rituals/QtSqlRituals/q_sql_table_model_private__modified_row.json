@@ -46,6 +46,39 @@
     ],
     "ritual_ZN21QSqlTableModelPrivate11ModifiedRowD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN21QSqlTableModelPrivate11ModifiedRowC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_21QSqlTableModelPrivate11ModifiedRow4m_op": [
+      "int", "address"
+    ],
+    "ritual_set_21QSqlTableModelPrivate11ModifiedRow4m_op": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSqlTableModelPrivate11ModifiedRow5m_rec": [
+      "address", "address"
+    ],
+    "ritual_set_21QSqlTableModelPrivate11ModifiedRow5m_rec": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSqlTableModelPrivate11ModifiedRow11m_db_values": [
+      "address", "address"
+    ],
+    "ritual_set_21QSqlTableModelPrivate11ModifiedRow11m_db_values": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSqlTableModelPrivate11ModifiedRow11m_submitted": [
+      "bool", "address"
+    ],
+    "ritual_set_21QSqlTableModelPrivate11ModifiedRow11m_submitted": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QSqlTableModelPrivate11ModifiedRow8m_insert": [
+      "bool", "address"
+    ],
+    "ritual_set_21QSqlTableModelPrivate11ModifiedRow8m_insert": [
+      "nothing", "address", "bool"
     ]
   }
 }

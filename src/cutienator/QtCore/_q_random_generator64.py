@@ -7,8 +7,10 @@ QRandomGenerator64 binding of the Qt C++
 #  QtCore/qrandom.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -36,24 +38,20 @@ class QRandomGenerator64(QRandomGenerator):
   Every function of Qt's QRandomGenerator64 that has a ritual and that Python
   can call so far, 8 names in all: 'generate', '__call__', 'discard', 'min',
   'max', 'system', 'global_', 'securelySeeded'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QRandomGenerator64::QRandomGenerator64(const quint32 *seedBuffer,
-    qsizetype len)': names 'quint32', which has no cute class yet.
   - Qt's 'QRandomGenerator64::QRandomGenerator64(std::seed_seq &sseq)': names
     'std::seed_seq', which has no cute class yet.
-  - Qt's 'QRandomGenerator64::QRandomGenerator64(const quint32 *begin, const
-    quint32 *end)': names 'quint32', which has no cute class yet.
   - Qt's 'QRandomGenerator64::~QRandomGenerator64()': the destructor: Python
     removes its C++ QRandomGenerator64 by it, and has no other use for it.
 
   What has no ritual
   ------------------
 
-  2 of the 16 functions Qt declares: 1 a template; 1 leans on
+  2 of the 17 functions Qt declares: 1 a template; 1 leans on
   'QRandomGenerator.
 
   What to expect
@@ -192,6 +190,18 @@ class QRandomGenerator64(QRandomGenerator):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRandomGenerator64:
+    """
+    Gives a new QRandomGenerator64 made by Qt's copy constructor: a C++
+    QRandomGenerator64 of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QRandomGenerator64(self)
+
+  def __deepcopy__(self, memo: dict) -> QRandomGenerator64:
+    """As '__copy__': C++ copies a QRandomGenerator64 whole."""
+    return QRandomGenerator64(self)
+
   def __call__(self) -> int:
     """
     Calls Qt's 'result_type QRandomGenerator64::operator()()'.
@@ -225,6 +235,87 @@ class QRandomGenerator64(QRandomGenerator):
     #  QRandomGenerator64::QRandomGenerator64(quint32 seedValue)
     self._noteCreation(QRandomGenerator64, lambda: Rituals.call(
         'ritual_ZN18QRandomGenerator64C1Ej', seedValue,
+    ))
+
+  @overload(list, int)
+  def __init__(self, seedBuffer: list, len: int) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRandomGenerator64::QRandomGenerator64(const quint32 *seedBuffer,
+    qsizetype len)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrandomgenerator64.html#QRandomGenerator64
+
+    Parameters
+    ----------
+
+    seedBuffer : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    len : int
+      Passed on as it is.
+    """
+    #  QRandomGenerator64::QRandomGenerator64(const quint32 *seedBuffer,
+    #      qsizetype len)
+    seedBuffer = (ctypes.c_uint * len(seedBuffer))(*seedBuffer)
+    self._noteCreation(QRandomGenerator64, lambda: Rituals.call(
+        'ritual_ZN18QRandomGenerator64C1EPKjx',
+        ctypes.addressof(seedBuffer), len,
+    ))
+
+  @overload(list, list)
+  def __init__(self, begin: list, end: list) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRandomGenerator64::QRandomGenerator64(const quint32 *begin, const
+    quint32 *end)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrandomgenerator64.html#QRandomGenerator64
+
+    Parameters
+    ----------
+
+    begin : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    end : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  QRandomGenerator64::QRandomGenerator64(const quint32 *begin, const
+    #      quint32 *end)
+    begin = (ctypes.c_uint * len(begin))(*begin)
+    end = (ctypes.c_uint * len(end))(*end)
+    self._noteCreation(QRandomGenerator64, lambda: Rituals.call(
+        'ritual_ZN18QRandomGenerator64C1EPKjS1_',
+        ctypes.addressof(begin), ctypes.addressof(end),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRandomGenerator64) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRandomGenerator64::QRandomGenerator64(const QRandomGenerator64
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrandomgenerator64.html#QRandomGenerator64
+
+    Parameters
+    ----------
+
+    other : QRandomGenerator64
+      Passed on as a value: Qt reads the C++ QRandomGenerator64, which stays
+      Python's own.
+    """
+    #  QRandomGenerator64::QRandomGenerator64(const QRandomGenerator64
+    #      &other)
+    self._noteCreation(QRandomGenerator64, lambda: Rituals.call(
+        'ritual_ZN18QRandomGenerator64C1ERKS_', self._valueOf(other),
     ))
 
   @overload(QRandomGenerator)

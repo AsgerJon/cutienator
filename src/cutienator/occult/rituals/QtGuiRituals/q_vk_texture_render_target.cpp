@@ -398,3 +398,88 @@ int ritual_own_ZNK22QVkTextureRenderTarget11sampleCountEv(
 }
 
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(vulkan)
+
+//  reads the data member QVkRenderTargetData QVkTextureRenderTarget::d
+extern "C" Q_DECL_EXPORT
+QVkRenderTargetData *ritual_get_22QVkTextureRenderTarget1d(
+    QVkTextureRenderTarget *self) {
+  return &self->d;
+}
+
+//  writes the data member QVkRenderTargetData QVkTextureRenderTarget::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QVkTextureRenderTarget1d(
+    QVkTextureRenderTarget *self,
+    const QVkRenderTargetData *value) {
+  self->d = *value;
+}
+
+//  reads the data member VkImageView QVkTextureRenderTarget::dsv
+extern "C" Q_DECL_EXPORT
+VkImageView ritual_get_22QVkTextureRenderTarget3dsv(
+    QVkTextureRenderTarget *self) {
+  return self->dsv;
+}
+
+//  writes the data member VkImageView QVkTextureRenderTarget::dsv
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QVkTextureRenderTarget3dsv(
+    QVkTextureRenderTarget *self,
+    VkImageView value) {
+  self->dsv = value;
+}
+
+//  reads the data member VkImageView QVkTextureRenderTarget::resdsv
+extern "C" Q_DECL_EXPORT
+VkImageView ritual_get_22QVkTextureRenderTarget6resdsv(
+    QVkTextureRenderTarget *self) {
+  return self->resdsv;
+}
+
+//  writes the data member VkImageView QVkTextureRenderTarget::resdsv
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QVkTextureRenderTarget6resdsv(
+    QVkTextureRenderTarget *self,
+    VkImageView value) {
+  self->resdsv = value;
+}
+
+//  reads the data member VkImageView
+//      QVkTextureRenderTarget::shadingRateMapView
+extern "C" Q_DECL_EXPORT
+VkImageView ritual_get_22QVkTextureRenderTarget18shadingRateMapView(
+    QVkTextureRenderTarget *self) {
+  return self->shadingRateMapView;
+}
+
+//  writes the data member VkImageView
+//      QVkTextureRenderTarget::shadingRateMapView
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QVkTextureRenderTarget18shadingRateMapView(
+    QVkTextureRenderTarget *self,
+    VkImageView value) {
+  self->shadingRateMapView = value;
+}
+
+//  reads the data member int QVkTextureRenderTarget::lastActiveFrameSlot
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QVkTextureRenderTarget19lastActiveFrameSlot(
+    QVkTextureRenderTarget *self) {
+  return self->lastActiveFrameSlot;
+}
+
+//  writes the data member int QVkTextureRenderTarget::lastActiveFrameSlot
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QVkTextureRenderTarget19lastActiveFrameSlot(
+    QVkTextureRenderTarget *self,
+    int value) {
+  self->lastActiveFrameSlot = value;
+}
+
+#endif  // QT_CONFIG(vulkan)

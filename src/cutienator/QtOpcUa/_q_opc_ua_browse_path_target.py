@@ -202,6 +202,18 @@ class QOpcUaBrowsePathTarget(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaBrowsePathTarget:
+    """
+    Gives a new QOpcUaBrowsePathTarget made by Qt's copy constructor: a C++
+    QOpcUaBrowsePathTarget of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QOpcUaBrowsePathTarget(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaBrowsePathTarget:
+    """As '__copy__': C++ copies a QOpcUaBrowsePathTarget whole."""
+    return QOpcUaBrowsePathTarget(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaBrowsePathTarget) -> bool:
     """

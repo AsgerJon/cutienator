@@ -77,3 +77,47 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9DomHeader22clearAttributeLocationEv(DomHeader *self) {
   self->clearAttributeLocation();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString DomHeader::m_text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9DomHeader6m_text(DomHeader *self) {
+  return new QString(self->m_text);
+}
+
+//  writes the data member QString DomHeader::m_text
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomHeader6m_text(DomHeader *self, const QString *value) {
+  self->m_text = *value;
+}
+
+//  reads the data member QString DomHeader::m_attr_location
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9DomHeader15m_attr_location(DomHeader *self) {
+  return new QString(self->m_attr_location);
+}
+
+//  writes the data member QString DomHeader::m_attr_location
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomHeader15m_attr_location(
+    DomHeader *self,
+    const QString *value) {
+  self->m_attr_location = *value;
+}
+
+//  reads the data member bool DomHeader::m_has_attr_location
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9DomHeader19m_has_attr_location(DomHeader *self) {
+  return self->m_has_attr_location;
+}
+
+//  writes the data member bool DomHeader::m_has_attr_location
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomHeader19m_has_attr_location(
+    DomHeader *self,
+    bool value) {
+  self->m_has_attr_location = value;
+}

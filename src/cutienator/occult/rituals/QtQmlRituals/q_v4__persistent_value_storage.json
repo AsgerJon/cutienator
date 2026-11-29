@@ -29,6 +29,23 @@
     ],
     "ritual_ZN3QV422PersistentValueStorage8freePageEPv": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV422PersistentValueStorageC1ERKS0_": ["address", "address"],
+    "ritual_get_3QV422PersistentValueStorage6engine": ["address", "address"],
+    "ritual_set_3QV422PersistentValueStorage6engine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV422PersistentValueStorage9firstPage": [
+      "address", "address"
+    ],
+    "ritual_set_3QV422PersistentValueStorage9firstPage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV422PersistentValueStorage12freePageHint": [
+      "address", "address"
+    ],
+    "ritual_set_3QV422PersistentValueStorage12freePageHint": [
+      "nothing", "address", "address"
     ]
   }
 }

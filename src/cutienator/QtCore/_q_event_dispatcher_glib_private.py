@@ -15,6 +15,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QAbstractEventDispatcherPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -36,7 +39,9 @@ class QEventDispatcherGlibPrivate(QAbstractEventDispatcherPrivate):
   Every function of Qt's QEventDispatcherGlibPrivate that has a ritual and
   that Python can call so far, 1 name in all:
   'runTimersOnceWithNormalPriority'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's QEventDispatcherGlibPrivate that Python can read are attributes, 1 in
+  all: 'wakeUpCalled'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,6 +51,21 @@ class QEventDispatcherGlibPrivate(QAbstractEventDispatcherPrivate):
     *context)': names 'GMainContext', which has no cute class yet.
   - Qt's 'QEventDispatcherGlibPrivate::~QEventDispatcherGlibPrivate()': the
     destructor: Python never removes a C++ QEventDispatcherGlibPrivate.
+  - Qt's 'reads the data member GMainContext *
+    QEventDispatcherGlibPrivate::mainContext': gives 'struct _GMainContext',
+    which has no cute class yet.
+  - Qt's 'reads the data member GPostEventSource *
+    QEventDispatcherGlibPrivate::postEventSource': gives 'GPostEventSource',
+    which has no cute class yet.
+  - Qt's 'reads the data member GSocketNotifierSource *
+    QEventDispatcherGlibPrivate::socketNotifierSource': gives
+    'GSocketNotifierSource', which has no cute class yet.
+  - Qt's 'reads the data member GTimerSource *
+    QEventDispatcherGlibPrivate::timerSource': gives 'GTimerSource', which
+    has no cute class yet.
+  - Qt's 'reads the data member GIdleTimerSource *
+    QEventDispatcherGlibPrivate::idleTimerSource': gives 'GIdleTimerSource',
+    which has no cute class yet.
 
   What to expect
   --------------
@@ -80,6 +100,12 @@ class QEventDispatcherGlibPrivate(QAbstractEventDispatcherPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QEventDispatcherGlibPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  wakeUpCalled = Field()
 
   #  Virtual Variables
 
@@ -87,9 +113,32 @@ class QEventDispatcherGlibPrivate(QAbstractEventDispatcherPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @wakeUpCalled.GET
+  def _getWakeUpCalled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QEventDispatcherGlibPrivate::wakeUpCalled'.
+    """
+    #  reads the data member bool QEventDispatcherGlibPrivate::wakeUpCalled
+    return self.uglySide.call(
+        'ritual_get_27QEventDispatcherGlibPrivate12wakeUpCalled',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @wakeUpCalled.SET
+  def _setWakeUpCalled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QEventDispatcherGlibPrivate::wakeUpCalled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('wakeUpCalled', value, bool)
+    #  writes the data member bool QEventDispatcherGlibPrivate::wakeUpCalled
+    self.uglySide.call(
+        'ritual_set_27QEventDispatcherGlibPrivate12wakeUpCalled', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

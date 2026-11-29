@@ -19,6 +19,15 @@
     "ritual_own_ZN18QMemoryVideoBuffer3mapEN11QVideoFrame7MapModeE": [
       "address", "address", "int"
     ],
-    "ritual_own_ZNK18QMemoryVideoBuffer6formatEv": ["address", "address"]
+    "ritual_own_ZNK18QMemoryVideoBuffer6formatEv": ["address", "address"],
+    "ritual_ZN18QMemoryVideoBufferC1ERKS_": ["address", "address"],
+    "ritual_get_18QMemoryVideoBuffer14m_bytesPerLine": ["int", "address"],
+    "ritual_set_18QMemoryVideoBuffer14m_bytesPerLine": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QMemoryVideoBuffer6m_data": ["address", "address"],
+    "ritual_set_18QMemoryVideoBuffer6m_data": [
+      "nothing", "address", "address"
+    ]
   }
 }

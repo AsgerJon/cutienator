@@ -238,3 +238,174 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QCanBusFrame(QList<QCanBusFrame> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QCanBusFrame::QCanBusFrame(const QCanBusFrame &other)
+extern "C" Q_DECL_EXPORT
+QCanBusFrame *ritual_ZN12QCanBusFrameC1ERKS_(const QCanBusFrame *other) {
+  return new QCanBusFrame(*other);
+}
+
+//  reads the data member quint32 QCanBusFrame::canId
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_12QCanBusFrame5canId(QCanBusFrame *self) {
+  return self->canId;
+}
+
+//  writes the data member quint32 QCanBusFrame::canId
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QCanBusFrame5canId(QCanBusFrame *self, quint32 value) {
+  self->canId = value;
+}
+
+//  reads the data member quint8 QCanBusFrame::format
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_12QCanBusFrame6format(QCanBusFrame *self) {
+  return self->format;
+}
+
+//  writes the data member quint8 QCanBusFrame::format
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QCanBusFrame6format(QCanBusFrame *self, quint8 value) {
+  self->format = value;
+}
+
+//  reads the data member quint8 QCanBusFrame::isExtendedFrame
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_12QCanBusFrame15isExtendedFrame(QCanBusFrame *self) {
+  return self->isExtendedFrame;
+}
+
+//  writes the data member quint8 QCanBusFrame::isExtendedFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QCanBusFrame15isExtendedFrame(
+    QCanBusFrame *self,
+    quint8 value) {
+  self->isExtendedFrame = value;
+}
+
+//  reads the data member quint8 QCanBusFrame::version
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_12QCanBusFrame7version(QCanBusFrame *self) {
+  return self->version;
+}
+
+//  writes the data member quint8 QCanBusFrame::version
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QCanBusFrame7version(QCanBusFrame *self, quint8 value) {
+  self->version = value;
+}
+
+//  reads the data member quint8 QCanBusFrame::isValidFrameId
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_12QCanBusFrame14isValidFrameId(QCanBusFrame *self) {
+  return self->isValidFrameId;
+}
+
+//  writes the data member quint8 QCanBusFrame::isValidFrameId
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QCanBusFrame14isValidFrameId(
+    QCanBusFrame *self,
+    quint8 value) {
+  self->isValidFrameId = value;
+}
+
+//  reads the data member quint8 QCanBusFrame::isFlexibleDataRate
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_12QCanBusFrame18isFlexibleDataRate(QCanBusFrame *self) {
+  return self->isFlexibleDataRate;
+}
+
+//  writes the data member quint8 QCanBusFrame::isFlexibleDataRate
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QCanBusFrame18isFlexibleDataRate(
+    QCanBusFrame *self,
+    quint8 value) {
+  self->isFlexibleDataRate = value;
+}
+
+//  reads the data member quint8 QCanBusFrame::isBitrateSwitch
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_12QCanBusFrame15isBitrateSwitch(QCanBusFrame *self) {
+  return self->isBitrateSwitch;
+}
+
+//  writes the data member quint8 QCanBusFrame::isBitrateSwitch
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QCanBusFrame15isBitrateSwitch(
+    QCanBusFrame *self,
+    quint8 value) {
+  self->isBitrateSwitch = value;
+}
+
+//  reads the data member quint8 QCanBusFrame::isErrorStateIndicator
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_12QCanBusFrame21isErrorStateIndicator(QCanBusFrame *self) {
+  return self->isErrorStateIndicator;
+}
+
+//  writes the data member quint8 QCanBusFrame::isErrorStateIndicator
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QCanBusFrame21isErrorStateIndicator(
+    QCanBusFrame *self,
+    quint8 value) {
+  self->isErrorStateIndicator = value;
+}
+
+//  reads the data member quint8 QCanBusFrame::isLocalEcho
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_12QCanBusFrame11isLocalEcho(QCanBusFrame *self) {
+  return self->isLocalEcho;
+}
+
+//  writes the data member quint8 QCanBusFrame::isLocalEcho
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QCanBusFrame11isLocalEcho(
+    QCanBusFrame *self,
+    quint8 value) {
+  self->isLocalEcho = value;
+}
+
+//  reads the data member quint8 QCanBusFrame::reserved0
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_12QCanBusFrame9reserved0(QCanBusFrame *self) {
+  return self->reserved0;
+}
+
+//  writes the data member quint8 QCanBusFrame::reserved0
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QCanBusFrame9reserved0(QCanBusFrame *self, quint8 value) {
+  self->reserved0 = value;
+}
+
+//  reads the data member QByteArray QCanBusFrame::load
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_12QCanBusFrame4load(QCanBusFrame *self) {
+  return &self->load;
+}
+
+//  writes the data member QByteArray QCanBusFrame::load
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QCanBusFrame4load(
+    QCanBusFrame *self,
+    const QByteArray *value) {
+  self->load = *value;
+}
+
+//  reads the data member TimeStamp QCanBusFrame::stamp
+extern "C" Q_DECL_EXPORT
+QCanBusFrame::TimeStamp *ritual_get_12QCanBusFrame5stamp(
+    QCanBusFrame *self) {
+  return &self->stamp;
+}
+
+//  writes the data member TimeStamp QCanBusFrame::stamp
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QCanBusFrame5stamp(
+    QCanBusFrame *self,
+    const QCanBusFrame::TimeStamp *value) {
+  self->stamp = *value;
+}

@@ -68,3 +68,54 @@ bool ritual_take_Qt3DRender_QClipPlanePrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QClipPlanePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qvectornd.h>
+
+//  reads the data member int Qt3DRender::QClipPlanePrivate::m_planeIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender17QClipPlanePrivate12m_planeIndex(
+    Qt3DRender::QClipPlanePrivate *self) {
+  return self->m_planeIndex;
+}
+
+//  writes the data member int Qt3DRender::QClipPlanePrivate::m_planeIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17QClipPlanePrivate12m_planeIndex(
+    Qt3DRender::QClipPlanePrivate *self,
+    int value) {
+  self->m_planeIndex = value;
+}
+
+//  reads the data member QVector3D Qt3DRender::QClipPlanePrivate::m_normal
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_10Qt3DRender17QClipPlanePrivate8m_normal(
+    Qt3DRender::QClipPlanePrivate *self) {
+  return &self->m_normal;
+}
+
+//  writes the data member QVector3D Qt3DRender::QClipPlanePrivate::m_normal
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17QClipPlanePrivate8m_normal(
+    Qt3DRender::QClipPlanePrivate *self,
+    const QVector3D *value) {
+  self->m_normal = *value;
+}
+
+//  reads the data member float Qt3DRender::QClipPlanePrivate::m_distance
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DRender17QClipPlanePrivate10m_distance(
+    Qt3DRender::QClipPlanePrivate *self) {
+  return self->m_distance;
+}
+
+//  writes the data member float Qt3DRender::QClipPlanePrivate::m_distance
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17QClipPlanePrivate10m_distance(
+    Qt3DRender::QClipPlanePrivate *self,
+    float value) {
+  self->m_distance = value;
+}

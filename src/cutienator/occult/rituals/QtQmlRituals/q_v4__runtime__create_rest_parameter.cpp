@@ -22,3 +22,21 @@ void ritual_ZN3QV47Runtime19CreateRestParameterD1Ev(
     QV4::Runtime::CreateRestParameter *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Runtime::CreateRestParameter::CreateRestParameter()
+extern "C" Q_DECL_EXPORT
+QV4::Runtime::CreateRestParameter *ritual_ZN3QV47Runtime19CreateRestParameterC1Ev() {
+  return new QV4::Runtime::CreateRestParameter();
+}
+
+//  QV4::Runtime::CreateRestParameter::CreateRestParameter(const
+//      QV4::Runtime::CreateRestParameter &other)
+extern "C" Q_DECL_EXPORT
+QV4::Runtime::CreateRestParameter *ritual_ZN3QV47Runtime19CreateRestParameterC1ERKS1_(
+    const QV4::Runtime::CreateRestParameter *other) {
+  return new QV4::Runtime::CreateRestParameter(*other);
+}

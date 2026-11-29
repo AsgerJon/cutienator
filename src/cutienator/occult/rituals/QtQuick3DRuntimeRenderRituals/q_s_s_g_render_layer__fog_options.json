@@ -5,6 +5,78 @@
     "yer_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN15QSSGRenderLayer10FogOptionsD1Ev": ["nothing", "address"]
+    "ritual_ZN15QSSGRenderLayer10FogOptionsD1Ev": ["nothing", "address"],
+    "ritual_ZN15QSSGRenderLayer10FogOptionsC1Ev": ["address"],
+    "ritual_ZN15QSSGRenderLayer10FogOptionsC1ERKS0_": ["address", "address"],
+    "ritual_get_15QSSGRenderLayer10FogOptions7enabled": ["bool", "address"],
+    "ritual_set_15QSSGRenderLayer10FogOptions7enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderLayer10FogOptions5color": ["address", "address"],
+    "ritual_set_15QSSGRenderLayer10FogOptions5color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderLayer10FogOptions7density": ["float", "address"],
+    "ritual_set_15QSSGRenderLayer10FogOptions7density": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderLayer10FogOptions12depthEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_15QSSGRenderLayer10FogOptions12depthEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderLayer10FogOptions10depthBegin": [
+      "float", "address"
+    ],
+    "ritual_set_15QSSGRenderLayer10FogOptions10depthBegin": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderLayer10FogOptions8depthEnd": ["float", "address"],
+    "ritual_set_15QSSGRenderLayer10FogOptions8depthEnd": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderLayer10FogOptions10depthCurve": [
+      "float", "address"
+    ],
+    "ritual_set_15QSSGRenderLayer10FogOptions10depthCurve": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderLayer10FogOptions13heightEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_15QSSGRenderLayer10FogOptions13heightEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderLayer10FogOptions9heightMin": [
+      "float", "address"
+    ],
+    "ritual_set_15QSSGRenderLayer10FogOptions9heightMin": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderLayer10FogOptions9heightMax": [
+      "float", "address"
+    ],
+    "ritual_set_15QSSGRenderLayer10FogOptions9heightMax": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderLayer10FogOptions11heightCurve": [
+      "float", "address"
+    ],
+    "ritual_set_15QSSGRenderLayer10FogOptions11heightCurve": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderLayer10FogOptions15transmitEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_15QSSGRenderLayer10FogOptions15transmitEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderLayer10FogOptions13transmitCurve": [
+      "float", "address"
+    ],
+    "ritual_set_15QSSGRenderLayer10FogOptions13transmitCurve": [
+      "nothing", "address", "float"
+    ]
   }
 }

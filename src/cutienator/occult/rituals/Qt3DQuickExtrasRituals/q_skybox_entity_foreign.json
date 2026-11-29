@@ -8,6 +8,8 @@
     "ritual_ZN20QSkyboxEntityForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN20QSkyboxEntityForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN20QSkyboxEntityForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN20QSkyboxEntityForeignC1Ev": ["address"],
+    "ritual_ZN20QSkyboxEntityForeignC1ERKS_": ["address", "address"]
   }
 }

@@ -38,3 +38,25 @@ void ritual_ZN4QCss7ScannerD1Ev(QCss::Scanner *self) {
 
 #endif  // !defined(QT_NO_CSSPARSER)
 #endif  // QT_CONFIG(cssparser)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(cssparser)
+#if !defined(QT_NO_CSSPARSER)
+
+//  QCss::Scanner::Scanner()
+extern "C" Q_DECL_EXPORT
+QCss::Scanner *ritual_ZN4QCss7ScannerC1Ev() {
+  return new QCss::Scanner();
+}
+
+//  QCss::Scanner::Scanner(const QCss::Scanner &other)
+extern "C" Q_DECL_EXPORT
+QCss::Scanner *ritual_ZN4QCss7ScannerC1ERKS0_(const QCss::Scanner *other) {
+  return new QCss::Scanner(*other);
+}
+
+#endif  // !defined(QT_NO_CSSPARSER)
+#endif  // QT_CONFIG(cssparser)

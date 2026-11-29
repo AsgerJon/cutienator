@@ -85,3 +85,135 @@ void ritual_ZN18qdesigner_internal10ActionDataD1Ev(
     qdesigner_internal::ActionData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtDesigner/6.12.0/QtDesigner/private/qdesigner_utils_p.h>
+
+//  qdesigner_internal::ActionData::ActionData()
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::ActionData *ritual_ZN18qdesigner_internal10ActionDataC1Ev() {
+  return new qdesigner_internal::ActionData();
+}
+
+//  qdesigner_internal::ActionData::ActionData(const
+//      qdesigner_internal::ActionData &other)
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::ActionData *ritual_ZN18qdesigner_internal10ActionDataC1ERKS0_(
+    const qdesigner_internal::ActionData *other) {
+  return new qdesigner_internal::ActionData(*other);
+}
+
+//  reads the data member QString qdesigner_internal::ActionData::text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal10ActionData4text(
+    qdesigner_internal::ActionData *self) {
+  return new QString(self->text);
+}
+
+//  writes the data member QString qdesigner_internal::ActionData::text
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal10ActionData4text(
+    qdesigner_internal::ActionData *self,
+    const QString *value) {
+  self->text = *value;
+}
+
+//  reads the data member QString qdesigner_internal::ActionData::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal10ActionData4name(
+    qdesigner_internal::ActionData *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString qdesigner_internal::ActionData::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal10ActionData4name(
+    qdesigner_internal::ActionData *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member QString qdesigner_internal::ActionData::toolTip
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal10ActionData7toolTip(
+    qdesigner_internal::ActionData *self) {
+  return new QString(self->toolTip);
+}
+
+//  writes the data member QString qdesigner_internal::ActionData::toolTip
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal10ActionData7toolTip(
+    qdesigner_internal::ActionData *self,
+    const QString *value) {
+  self->toolTip = *value;
+}
+
+//  reads the data member PropertySheetIconValue
+//      qdesigner_internal::ActionData::icon
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::PropertySheetIconValue *ritual_get_18qdesigner_internal10ActionData4icon(
+    qdesigner_internal::ActionData *self) {
+  return &self->icon;
+}
+
+//  writes the data member PropertySheetIconValue
+//      qdesigner_internal::ActionData::icon
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal10ActionData4icon(
+    qdesigner_internal::ActionData *self,
+    const qdesigner_internal::PropertySheetIconValue *value) {
+  self->icon = *value;
+}
+
+//  reads the data member bool qdesigner_internal::ActionData::checkable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18qdesigner_internal10ActionData9checkable(
+    qdesigner_internal::ActionData *self) {
+  return self->checkable;
+}
+
+//  writes the data member bool qdesigner_internal::ActionData::checkable
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal10ActionData9checkable(
+    qdesigner_internal::ActionData *self,
+    bool value) {
+  self->checkable = value;
+}
+
+//  reads the data member PropertySheetKeySequenceValue
+//      qdesigner_internal::ActionData::keysequence
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::PropertySheetKeySequenceValue *ritual_get_18qdesigner_internal10ActionData11keysequence(
+    qdesigner_internal::ActionData *self) {
+  return &self->keysequence;
+}
+
+//  writes the data member PropertySheetKeySequenceValue
+//      qdesigner_internal::ActionData::keysequence
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal10ActionData11keysequence(
+    qdesigner_internal::ActionData *self,
+    const qdesigner_internal::PropertySheetKeySequenceValue *value) {
+  self->keysequence = *value;
+}
+
+//  reads the data member PropertySheetFlagValue
+//      qdesigner_internal::ActionData::menuRole
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::PropertySheetFlagValue *ritual_get_18qdesigner_internal10ActionData8menuRole(
+    qdesigner_internal::ActionData *self) {
+  return &self->menuRole;
+}
+
+//  writes the data member PropertySheetFlagValue
+//      qdesigner_internal::ActionData::menuRole
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal10ActionData8menuRole(
+    qdesigner_internal::ActionData *self,
+    const qdesigner_internal::PropertySheetFlagValue *value) {
+  self->menuRole = *value;
+}

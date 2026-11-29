@@ -25,3 +25,13 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15QPalettePrivate4DataD1Ev(QPalettePrivate::Data *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const int QPalettePrivate::Data::ser_no
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QPalettePrivate4Data6ser_no(QPalettePrivate::Data *self) {
+  return self->ser_no;
+}

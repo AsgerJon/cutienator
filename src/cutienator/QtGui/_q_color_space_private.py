@@ -16,10 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QSharedData
+from ..QtCore import QList, QSharedData
 from . import QColorSpace
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -50,31 +52,23 @@ class QColorSpacePrivate(QSharedData):
   -----------
 
   Every function of Qt's QColorSpacePrivate that has a ritual and that Python
-  can call so far, 8 names in all: 'get', 'isValid', 'initialize',
-  'setTransferFunction', 'identifyColorSpace', 'transformationToXYZ',
+  can call so far, 10 names in all: 'get', 'isValid', 'initialize',
+  'setTransferFunction', 'identifyColorSpace', 'setTransferFunctionTable',
+  'setTransferFunctionTables', 'transformationToXYZ',
   'isThreeComponentMatrix', 'clearElementListProcessingForEdit'. It can be
-  made from Python, in 6 ways; see '__init__'.
+  made from Python, in 8 ways; see '__init__'. The data members of Qt's
+  QColorSpacePrivate that Python can read are attributes, 13 in all:
+  'namedColorSpace', 'primaries', 'transferFunction', 'transformModel',
+  'colorModel', 'gamma', 'whitePoint', 'toXyz', 'chad', 'isPcsLab',
+  'description', 'userDescription', 'iccProfile'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QColorSpacePrivate::QColorSpacePrivate(QColorSpace::Primaries
-    primaries, const QList<uint16_t> &transferFunctionTable)': names
-    'QList<uint16_t>', which has no cute class yet.
-  - Qt's 'QColorSpacePrivate::QColorSpacePrivate(QPointF whitePoint, const
-    QList<uint16_t> &transferFunctionTable)': names 'QList<uint16_t>', which
-    has no cute class yet.
   - Qt's 'QColorSpacePrivate *QColorSpacePrivate::get(QColorSpace
     &colorSpace)': takes in Python what 'const QColorSpacePrivate
     *QColorSpacePrivate::get(const QColorSpace &colorSpace)' takes.
-  - Qt's 'void QColorSpacePrivate::setTransferFunctionTable(const
-    QList<uint16_t> &transferFunctionTable)': names 'QList<uint16_t>', which
-    has no cute class yet.
-  - Qt's 'void QColorSpacePrivate::setTransferFunctionTables(const
-    QList<uint16_t> &redTransferFunctionTable, const QList<uint16_t>
-    &greenTransferFunctionTable, const QList<uint16_t>
-    &blueTransferFunctionTable)': names 'QList<uint16_t>', which has no cute
-    class yet.
   - Qt's 'QColorSpacePrivate::~QColorSpacePrivate()': the destructor: Python
     removes its C++ QColorSpacePrivate by it, and has no other use for it.
 
@@ -98,8 +92,7 @@ class QColorSpacePrivate(QSharedData):
   - A function giving a QColorSpacePrivate back gives a copy the ritual made
     for Python, in a new cute QColorSpacePrivate.
   - Each name of Qt's QColorSpacePrivate that has no cute function yet,
-    'equals', 'setToXyzMatrix', 'setTransferFunctionTable',
-    'setTransferFunctionTables', 'transformationToColorSpace', holds a
+    'equals', 'setToXyzMatrix', 'transformationToColorSpace', holds a
     function that raises 'NotImplementedError', and its docstring says why.
   """
 
@@ -119,7 +112,9 @@ class QColorSpacePrivate(QSharedData):
     -----------
 
     No function of Qt's QColorSpacePrivate::LUT yet. It can be made from
-    Python, in 2 ways; see '__init__'.
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QColorSpacePrivate::LUT that Python can read are attributes, 1 in all:
+    'generated'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -169,6 +164,13 @@ class QColorSpacePrivate(QSharedData):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QColorSpacePrivate::LUT, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    generated = Field()
 
     #  Virtual Variables
 
@@ -176,9 +178,40 @@ class QColorSpacePrivate(QSharedData):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @generated.GET
+    def _getGenerated(self) -> QAtomicInt:
+      """
+      Reads Qt's data member 'QAtomicInt QColorSpacePrivate::LUT::generated'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QColorSpacePrivate::LUT. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QAtomicInt QColorSpacePrivate::LUT::generated
+      address = self.uglySide.call(
+          'ritual_get_18QColorSpacePrivate3LUT9generated',
+      )
+      from ..QtCore import QAtomicInt
+      return QAtomicInt._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @generated.SET
+    def _setGenerated(self, value: QAtomicInt) -> None:
+      """
+      Writes Qt's data member 'QAtomicInt
+      QColorSpacePrivate::LUT::generated'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from ..QtCore import QAtomicInt
+      if not isinstance(value, QAtomicInt):
+        raise TypeException('generated', value, QAtomicInt)
+      #  writes the data member QAtomicInt QColorSpacePrivate::LUT::generated
+      self.uglySide.call(
+          'ritual_set_18QColorSpacePrivate3LUT9generated',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -187,6 +220,18 @@ class QColorSpacePrivate(QSharedData):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> LUT:
+      """
+      Gives a new QColorSpacePrivate::LUT made by Qt's copy constructor: a
+      C++ QColorSpacePrivate::LUT of its own, which Python owns, holding what
+      this one holds.
+      """
+      return QColorSpacePrivate.LUT(self)
+
+    def __deepcopy__(self, memo: dict) -> LUT:
+      """As '__copy__': C++ copies a QColorSpacePrivate::LUT whole."""
+      return QColorSpacePrivate.LUT(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,9 +303,8 @@ class QColorSpacePrivate(QSharedData):
     What exists
     -----------
 
-    No function of Qt's QColorSpacePrivate::TransferElement yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QColorSpacePrivate::TransferElement yet. It can be
+    made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -325,9 +369,63 @@ class QColorSpacePrivate(QSharedData):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> TransferElement:
+      """
+      Gives a new QColorSpacePrivate::TransferElement made by Qt's copy
+      constructor: a C++ QColorSpacePrivate::TransferElement of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QColorSpacePrivate.TransferElement(self)
+
+    def __deepcopy__(self, memo: dict) -> TransferElement:
+      """As '__copy__': C++ copies a QColorSpacePrivate::TransferElement whole."""
+      return QColorSpacePrivate.TransferElement(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QColorSpacePrivate::TransferElement::TransferElement()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qcolorspaceprivate-transferelement.html
+      """
+      #  QColorSpacePrivate::TransferElement::TransferElement()
+      self._noteCreation(
+          QColorSpacePrivate.TransferElement, lambda: Rituals.call(
+              'ritual_ZN18QColorSpacePrivate15TransferElementC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QColorSpacePrivate.TransferElement) -> None:
+      """
+      Notes what was given, for Qt's
+      'QColorSpacePrivate::TransferElement::TransferElement(const
+      QColorSpacePrivate::TransferElement &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qcolorspaceprivate-transferelement.html
+
+      Parameters
+      ----------
+
+      other : QColorSpacePrivate.TransferElement
+        Passed on as a value: Qt reads the C++
+        QColorSpacePrivate::TransferElement, which stays Python's own.
+      """
+      #  QColorSpacePrivate::TransferElement::TransferElement(const
+      #      QColorSpacePrivate::TransferElement &other)
+      self._noteCreation(
+          QColorSpacePrivate.TransferElement, lambda: Rituals.call(
+              'ritual_ZN18QColorSpacePrivate15TransferElementC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -408,12 +506,180 @@ class QColorSpacePrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QColorSpacePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  namedColorSpace = Field()
+  primaries = Field()
+  transferFunction = Field()
+  transformModel = Field()
+  colorModel = Field()
+  gamma = Field()
+  whitePoint = Field()
+  toXyz = Field()
+  chad = Field()
+  isPcsLab = Field()
+  description = Field()
+  userDescription = Field()
+  iccProfile = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @namedColorSpace.GET
+  def _getNamedColorSpace(self) -> QColorSpace.NamedColorSpace:
+    """
+    Reads Qt's data member 'QColorSpace::NamedColorSpace
+    QColorSpacePrivate::namedColorSpace'.
+    """
+    #  reads the data member QColorSpace::NamedColorSpace
+    #      QColorSpacePrivate::namedColorSpace
+    return QColorSpace.NamedColorSpace(self.uglySide.call(
+        'ritual_get_18QColorSpacePrivate15namedColorSpace',
+    ))
+
+  @primaries.GET
+  def _getPrimaries(self) -> QColorSpace.Primaries:
+    """
+    Reads Qt's data member 'QColorSpace::Primaries
+    QColorSpacePrivate::primaries'.
+    """
+    #  reads the data member QColorSpace::Primaries
+    #      QColorSpacePrivate::primaries
+    return QColorSpace.Primaries(self.uglySide.call(
+        'ritual_get_18QColorSpacePrivate9primaries',
+    ))
+
+  @transferFunction.GET
+  def _getTransferFunction(self) -> QColorSpace.TransferFunction:
+    """
+    Reads Qt's data member 'QColorSpace::TransferFunction
+    QColorSpacePrivate::transferFunction'.
+    """
+    #  reads the data member QColorSpace::TransferFunction
+    #      QColorSpacePrivate::transferFunction
+    return QColorSpace.TransferFunction(self.uglySide.call(
+        'ritual_get_18QColorSpacePrivate16transferFunction',
+    ))
+
+  @transformModel.GET
+  def _getTransformModel(self) -> QColorSpace.TransformModel:
+    """
+    Reads Qt's data member 'QColorSpace::TransformModel
+    QColorSpacePrivate::transformModel'.
+    """
+    #  reads the data member QColorSpace::TransformModel
+    #      QColorSpacePrivate::transformModel
+    return QColorSpace.TransformModel(self.uglySide.call(
+        'ritual_get_18QColorSpacePrivate14transformModel',
+    ))
+
+  @colorModel.GET
+  def _getColorModel(self) -> QColorSpace.ColorModel:
+    """
+    Reads Qt's data member 'QColorSpace::ColorModel
+    QColorSpacePrivate::colorModel'.
+    """
+    #  reads the data member QColorSpace::ColorModel
+    #      QColorSpacePrivate::colorModel
+    return QColorSpace.ColorModel(self.uglySide.call(
+        'ritual_get_18QColorSpacePrivate10colorModel',
+    ))
+
+  @gamma.GET
+  def _getGamma(self) -> float:
+    """
+    Reads Qt's data member 'float QColorSpacePrivate::gamma'.
+    """
+    #  reads the data member float QColorSpacePrivate::gamma
+    return self.uglySide.call('ritual_get_18QColorSpacePrivate5gamma')
+
+  @whitePoint.GET
+  def _getWhitePoint(self) -> QColorVector:
+    """
+    Reads Qt's data member 'QColorVector QColorSpacePrivate::whitePoint' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QColorSpacePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColorVector QColorSpacePrivate::whitePoint
+    address = self.uglySide.call(
+        'ritual_get_18QColorSpacePrivate10whitePoint',
+    )
+    from . import QColorVector
+    return QColorVector._cuteInside(address, self)
+
+  @toXyz.GET
+  def _getToXyz(self) -> QColorMatrix:
+    """
+    Reads Qt's data member 'QColorMatrix QColorSpacePrivate::toXyz' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QColorSpacePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColorMatrix QColorSpacePrivate::toXyz
+    address = self.uglySide.call('ritual_get_18QColorSpacePrivate5toXyz')
+    from . import QColorMatrix
+    return QColorMatrix._cuteInside(address, self)
+
+  @chad.GET
+  def _getChad(self) -> QColorMatrix:
+    """
+    Reads Qt's data member 'QColorMatrix QColorSpacePrivate::chad' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QColorSpacePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColorMatrix QColorSpacePrivate::chad
+    address = self.uglySide.call('ritual_get_18QColorSpacePrivate4chad')
+    from . import QColorMatrix
+    return QColorMatrix._cuteInside(address, self)
+
+  @isPcsLab.GET
+  def _getIsPcsLab(self) -> bool:
+    """
+    Reads Qt's data member 'bool QColorSpacePrivate::isPcsLab'.
+    """
+    #  reads the data member bool QColorSpacePrivate::isPcsLab
+    return self.uglySide.call('ritual_get_18QColorSpacePrivate8isPcsLab')
+
+  @description.GET
+  def _getDescription(self) -> str:
+    """
+    Reads Qt's data member 'QString QColorSpacePrivate::description'.
+    """
+    #  reads the data member QString QColorSpacePrivate::description
+    return self.uglySide.call('ritual_get_18QColorSpacePrivate11description')
+
+  @userDescription.GET
+  def _getUserDescription(self) -> str:
+    """
+    Reads Qt's data member 'QString QColorSpacePrivate::userDescription'.
+    """
+    #  reads the data member QString QColorSpacePrivate::userDescription
+    return self.uglySide.call(
+        'ritual_get_18QColorSpacePrivate15userDescription',
+    )
+
+  @iccProfile.GET
+  def _getIccProfile(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QColorSpacePrivate::iccProfile' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QColorSpacePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArray QColorSpacePrivate::iccProfile
+    address = self.uglySide.call(
+        'ritual_get_18QColorSpacePrivate10iccProfile',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
 
   def isValid(self) -> bool:
     """
@@ -462,6 +728,189 @@ class QColorSpacePrivate(QSharedData):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @namedColorSpace.SET
+  def _setNamedColorSpace(self, value: QColorSpace.NamedColorSpace) -> None:
+    """
+    Writes Qt's data member 'QColorSpace::NamedColorSpace
+    QColorSpacePrivate::namedColorSpace'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QColorSpace.NamedColorSpace):
+      raise TypeException(
+          'namedColorSpace', value, QColorSpace.NamedColorSpace)
+    #  writes the data member QColorSpace::NamedColorSpace
+    #      QColorSpacePrivate::namedColorSpace
+    self.uglySide.call(
+        'ritual_set_18QColorSpacePrivate15namedColorSpace', value.value,
+    )
+
+  @primaries.SET
+  def _setPrimaries(self, value: QColorSpace.Primaries) -> None:
+    """
+    Writes Qt's data member 'QColorSpace::Primaries
+    QColorSpacePrivate::primaries'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QColorSpace.Primaries):
+      raise TypeException('primaries', value, QColorSpace.Primaries)
+    #  writes the data member QColorSpace::Primaries
+    #      QColorSpacePrivate::primaries
+    self.uglySide.call(
+        'ritual_set_18QColorSpacePrivate9primaries', value.value,
+    )
+
+  @transferFunction.SET
+  def _setTransferFunction(
+      self,
+      value: QColorSpace.TransferFunction,
+  ) -> None:
+    """
+    Writes Qt's data member 'QColorSpace::TransferFunction
+    QColorSpacePrivate::transferFunction'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QColorSpace.TransferFunction):
+      raise TypeException(
+          'transferFunction', value, QColorSpace.TransferFunction)
+    #  writes the data member QColorSpace::TransferFunction
+    #      QColorSpacePrivate::transferFunction
+    self.uglySide.call(
+        'ritual_set_18QColorSpacePrivate16transferFunction', value.value,
+    )
+
+  @transformModel.SET
+  def _setTransformModel(self, value: QColorSpace.TransformModel) -> None:
+    """
+    Writes Qt's data member 'QColorSpace::TransformModel
+    QColorSpacePrivate::transformModel'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QColorSpace.TransformModel):
+      raise TypeException(
+          'transformModel', value, QColorSpace.TransformModel)
+    #  writes the data member QColorSpace::TransformModel
+    #      QColorSpacePrivate::transformModel
+    self.uglySide.call(
+        'ritual_set_18QColorSpacePrivate14transformModel', value.value,
+    )
+
+  @colorModel.SET
+  def _setColorModel(self, value: QColorSpace.ColorModel) -> None:
+    """
+    Writes Qt's data member 'QColorSpace::ColorModel
+    QColorSpacePrivate::colorModel'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QColorSpace.ColorModel):
+      raise TypeException('colorModel', value, QColorSpace.ColorModel)
+    #  writes the data member QColorSpace::ColorModel
+    #      QColorSpacePrivate::colorModel
+    self.uglySide.call(
+        'ritual_set_18QColorSpacePrivate10colorModel', value.value,
+    )
+
+  @gamma.SET
+  def _setGamma(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QColorSpacePrivate::gamma'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('gamma', value, int, float)
+    #  writes the data member float QColorSpacePrivate::gamma
+    self.uglySide.call('ritual_set_18QColorSpacePrivate5gamma', value)
+
+  @whitePoint.SET
+  def _setWhitePoint(self, value: QColorVector) -> None:
+    """
+    Writes Qt's data member 'QColorVector QColorSpacePrivate::whitePoint'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QColorVector
+    if not isinstance(value, QColorVector):
+      raise TypeException('whitePoint', value, QColorVector)
+    #  writes the data member QColorVector QColorSpacePrivate::whitePoint
+    self.uglySide.call(
+        'ritual_set_18QColorSpacePrivate10whitePoint', self._valueOf(value),
+    )
+
+  @toXyz.SET
+  def _setToXyz(self, value: QColorMatrix) -> None:
+    """
+    Writes Qt's data member 'QColorMatrix QColorSpacePrivate::toXyz'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QColorMatrix
+    if not isinstance(value, QColorMatrix):
+      raise TypeException('toXyz', value, QColorMatrix)
+    #  writes the data member QColorMatrix QColorSpacePrivate::toXyz
+    self.uglySide.call(
+        'ritual_set_18QColorSpacePrivate5toXyz', self._valueOf(value),
+    )
+
+  @chad.SET
+  def _setChad(self, value: QColorMatrix) -> None:
+    """
+    Writes Qt's data member 'QColorMatrix QColorSpacePrivate::chad'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QColorMatrix
+    if not isinstance(value, QColorMatrix):
+      raise TypeException('chad', value, QColorMatrix)
+    #  writes the data member QColorMatrix QColorSpacePrivate::chad
+    self.uglySide.call(
+        'ritual_set_18QColorSpacePrivate4chad', self._valueOf(value),
+    )
+
+  @isPcsLab.SET
+  def _setIsPcsLab(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QColorSpacePrivate::isPcsLab'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isPcsLab', value, bool)
+    #  writes the data member bool QColorSpacePrivate::isPcsLab
+    self.uglySide.call('ritual_set_18QColorSpacePrivate8isPcsLab', value)
+
+  @description.SET
+  def _setDescription(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QColorSpacePrivate::description'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('description', value, str)
+    #  writes the data member QString QColorSpacePrivate::description
+    self.uglySide.call('ritual_set_18QColorSpacePrivate11description', value)
+
+  @userDescription.SET
+  def _setUserDescription(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QColorSpacePrivate::userDescription'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('userDescription', value, str)
+    #  writes the data member QString QColorSpacePrivate::userDescription
+    self.uglySide.call(
+        'ritual_set_18QColorSpacePrivate15userDescription', value,
+    )
+
+  @iccProfile.SET
+  def _setIccProfile(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QColorSpacePrivate::iccProfile'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('iccProfile', value, QByteArray)
+    #  writes the data member QByteArray QColorSpacePrivate::iccProfile
+    self.uglySide.call(
+        'ritual_set_18QColorSpacePrivate10iccProfile', self._valueOf(value),
+    )
+
   def setTransferFunction(self) -> None:
     """
     Calls Qt's 'void QColorSpacePrivate::setTransferFunction()'.
@@ -474,6 +923,80 @@ class QColorSpacePrivate(QSharedData):
         'ritual_ZN18QColorSpacePrivate19setTransferFunctionEv',
     )
 
+  @overload(QList['quint16'])
+  def setTransferFunctionTable(
+      self,
+      transferFunctionTable: QList['quint16'],
+  ) -> None:
+    """
+    Calls Qt's 'void QColorSpacePrivate::setTransferFunctionTable(const
+    QList<uint16_t> &transferFunctionTable)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcolorspaceprivate.html#setTransferFunctionTable
+
+    Parameters
+    ----------
+
+    transferFunctionTable : QList['quint16']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QColorSpacePrivate::setTransferFunctionTable(const
+    #      QList<uint16_t> &transferFunctionTable)
+    self.uglySide.call(
+        'ritual_ZN18QColorSpacePrivate24setTransferFunctionTableERK5QListIt'
+        'E',
+        self._valueOf(transferFunctionTable),
+    )
+
+  @overload(QList['quint16'], QList['quint16'], QList['quint16'])
+  def setTransferFunctionTables(
+      self,
+      redTransferFunctionTable: QList['quint16'],
+      greenTransferFunctionTable: QList['quint16'],
+      blueTransferFunctionTable: QList['quint16'],
+  ) -> None:
+    """
+    Calls Qt's 'void QColorSpacePrivate::setTransferFunctionTables(const
+    QList<uint16_t> &redTransferFunctionTable, const QList<uint16_t>
+    &greenTransferFunctionTable, const QList<uint16_t>
+    &blueTransferFunctionTable)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcolorspaceprivate.html#setTransferFunctionTables
+
+    Parameters
+    ----------
+
+    redTransferFunctionTable : QList['quint16']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    greenTransferFunctionTable : QList['quint16']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    blueTransferFunctionTable : QList['quint16']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QColorSpacePrivate::setTransferFunctionTables(const
+    #      QList<uint16_t> &redTransferFunctionTable, const QList<uint16_t>
+    #      &greenTransferFunctionTable, const QList<uint16_t>
+    #      &blueTransferFunctionTable)
+    self.uglySide.call(
+        'ritual_ZN18QColorSpacePrivate25setTransferFunctionTablesERK5QListI'
+        'tES3_S3_',
+        self._valueOf(redTransferFunctionTable),
+        self._valueOf(greenTransferFunctionTable),
+        self._valueOf(blueTransferFunctionTable),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -481,6 +1004,18 @@ class QColorSpacePrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QColorSpacePrivate:
+    """
+    Gives a new QColorSpacePrivate made by Qt's copy constructor: a C++
+    QColorSpacePrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QColorSpacePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QColorSpacePrivate:
+    """As '__copy__': C++ copies a QColorSpacePrivate whole."""
+    return QColorSpacePrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -561,6 +1096,40 @@ class QColorSpacePrivate(QSharedData):
         primaries.value, transferFunction.value, gamma,
     ))
 
+  @overload(QColorSpace.Primaries, QList['quint16'])
+  def __init__(
+      self,
+      primaries: QColorSpace.Primaries,
+      transferFunctionTable: QList['quint16'],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QColorSpacePrivate::QColorSpacePrivate(QColorSpace::Primaries primaries,
+    const QList<uint16_t> &transferFunctionTable)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcolorspaceprivate.html#QColorSpacePrivate
+
+    Parameters
+    ----------
+
+    primaries : QColorSpace.Primaries
+      Passed on as its number.
+
+    transferFunctionTable : QList['quint16']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  QColorSpacePrivate::QColorSpacePrivate(QColorSpace::Primaries
+    #      primaries, const QList<uint16_t> &transferFunctionTable)
+    self._noteCreation(QColorSpacePrivate, lambda: Rituals.call(
+        'ritual_ZN18QColorSpacePrivateC1EN11QColorSpace9PrimariesERK5QListI'
+        'tE',
+        primaries.value, self._valueOf(transferFunctionTable),
+    ))
+
   @overload(QColorSpace.PrimaryPoints, QColorSpace.TransferFunction, float)
   def __init__(
       self,
@@ -634,6 +1203,41 @@ class QColorSpacePrivate(QSharedData):
         'ritual_ZN18QColorSpacePrivateC1E7QPointFN11QColorSpace16TransferFu'
         'nctionEf',
         self._valueOf(whitePoint, 'QPointF'), transferFunction.value, gamma,
+    ))
+
+  @overload(QPointF, QList['quint16'])
+  def __init__(
+      self,
+      whitePoint: QPointF,
+      transferFunctionTable: QList['quint16'],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QColorSpacePrivate::QColorSpacePrivate(QPointF whitePoint, const
+    QList<uint16_t> &transferFunctionTable)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcolorspaceprivate.html#QColorSpacePrivate
+
+    Parameters
+    ----------
+
+    whitePoint : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    transferFunctionTable : QList['quint16']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  QColorSpacePrivate::QColorSpacePrivate(QPointF whitePoint, const
+    #      QList<uint16_t> &transferFunctionTable)
+    self._noteCreation(QColorSpacePrivate, lambda: Rituals.call(
+        'ritual_ZN18QColorSpacePrivateC1E7QPointFRK5QListItE',
+        self._valueOf(whitePoint, 'QPointF'),
+        self._valueOf(transferFunctionTable),
     ))
 
   @overload(THIS)
@@ -741,37 +1345,6 @@ class QColorSpacePrivate(QSharedData):
         "from its file: use of undeclared identifier "
         "'qColorSpacePrimaryPointsToXyzMatrix'; did you mean "
         "'qColorSpacePrimaryPointsAreValid'?.")
-
-  @staticmethod
-  def setTransferFunctionTable(*__, **_) -> Never:
-    """
-    Qt's 'void QColorSpacePrivate::setTransferFunctionTable(const
-    QList<uint16_t> &transferFunctionTable)': names 'QList<uint16_t>', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QColorSpacePrivate.setTransferFunctionTable' has no cute function "
-        "yet. Qt's 'void QColorSpacePrivate::setTransferFunctionTable(const "
-        "QList<uint16_t> &transferFunctionTable)': names 'QList<uint16_t>', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def setTransferFunctionTables(*__, **_) -> Never:
-    """
-    Qt's 'void QColorSpacePrivate::setTransferFunctionTables(const
-    QList<uint16_t> &redTransferFunctionTable, const QList<uint16_t>
-    &greenTransferFunctionTable, const QList<uint16_t>
-    &blueTransferFunctionTable)': names 'QList<uint16_t>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QColorSpacePrivate.setTransferFunctionTables' has no cute "
-        "function yet. Qt's 'void "
-        "QColorSpacePrivate::setTransferFunctionTables(const "
-        "QList<uint16_t> &redTransferFunctionTable, const QList<uint16_t> "
-        "&greenTransferFunctionTable, const QList<uint16_t> "
-        "&blueTransferFunctionTable)': names 'QList<uint16_t>', which has "
-        "no cute class yet.")
 
   @staticmethod
   def transformationToColorSpace(*__, **_) -> Never:

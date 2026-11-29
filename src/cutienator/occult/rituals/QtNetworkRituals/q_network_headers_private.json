@@ -54,6 +54,14 @@
     ],
     "ritual_drop_QNetworkHeadersPrivate__QNetworkHeadersPrivate_RawHeadersList": [
       "nothing", "address"
+    ],
+    "ritual_ZN22QNetworkHeadersPrivateC1Ev": ["address"],
+    "ritual_ZN22QNetworkHeadersPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_22QNetworkHeadersPrivate11httpHeaders": [
+      "address", "address"
+    ],
+    "ritual_set_22QNetworkHeadersPrivate11httpHeaders": [
+      "nothing", "address", "address"
     ]
   }
 }

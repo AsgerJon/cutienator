@@ -14,9 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -50,9 +52,8 @@ class QQmlGuiProvider(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlGuiProvider that has a ritual and that Python
   can call so far, 6 names in all: 'application', 'inputMethod',
-  'styleHints', 'fontFamilies', 'openUrlExternally', 'pluginName'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  'styleHints', 'fontFamilies', 'openUrlExternally', 'pluginName'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -184,9 +185,56 @@ class QQmlGuiProvider(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlGuiProvider:
+    """
+    Gives a new QQmlGuiProvider made by Qt's copy constructor: a C++
+    QQmlGuiProvider of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlGuiProvider(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlGuiProvider:
+    """As '__copy__': C++ copies a QQmlGuiProvider whole."""
+    return QQmlGuiProvider(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlGuiProvider::QQmlGuiProvider()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlguiprovider.html#QQmlGuiProvider
+    """
+    #  QQmlGuiProvider::QQmlGuiProvider()
+    self._noteCreation(QQmlGuiProvider, lambda: Rituals.call(
+        'ritual_ZN15QQmlGuiProviderC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlGuiProvider) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlGuiProvider::QQmlGuiProvider(const
+    QQmlGuiProvider &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlguiprovider.html#QQmlGuiProvider
+
+    Parameters
+    ----------
+
+    other : QQmlGuiProvider
+      Passed on as a value: Qt reads the C++ QQmlGuiProvider, which stays
+      Python's own.
+    """
+    #  QQmlGuiProvider::QQmlGuiProvider(const QQmlGuiProvider &other)
+    self._noteCreation(QQmlGuiProvider, lambda: Rituals.call(
+        'ritual_ZN15QQmlGuiProviderC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

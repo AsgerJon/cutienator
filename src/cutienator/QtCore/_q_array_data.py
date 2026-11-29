@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute
 from ..occult import Rituals
@@ -35,8 +37,9 @@ class QArrayData(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QArrayData that has a ritual and that Python can
   call so far, 8 names in all: 'allocatedCapacity', 'constAllocatedCapacity',
   'ref', 'deref', 'isShared', 'needsDetach', 'detachCapacity', 'deallocate'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QArrayData that Python can read are attributes, 2 in all: 'flags',
+  'alloc'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -153,12 +156,37 @@ class QArrayData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QArrayData, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  flags = Field()
+  alloc = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @flags.GET
+  def _getFlags(self) -> ArrayOptions:
+    """
+    Reads Qt's data member 'QArrayData::ArrayOptions QArrayData::flags'.
+    """
+    #  reads the data member ArrayOptions QArrayData::flags
+    return QArrayData.ArrayOptions(self.uglySide.call(
+        'ritual_get_10QArrayData5flags',
+    ))
+
+  @alloc.GET
+  def _getAlloc(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QArrayData::alloc'.
+    """
+    #  reads the data member qsizetype QArrayData::alloc
+    return self.uglySide.call('ritual_get_10QArrayData5alloc')
 
   def constAllocatedCapacity(self) -> int:
     """
@@ -204,6 +232,28 @@ class QArrayData(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @flags.SET
+  def _setFlags(self, value: ArrayOptions) -> None:
+    """
+    Writes Qt's data member 'QArrayData::ArrayOptions QArrayData::flags'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QArrayData.ArrayOptions):
+      raise TypeException('flags', value, QArrayData.ArrayOptions)
+    #  writes the data member ArrayOptions QArrayData::flags
+    self.uglySide.call('ritual_set_10QArrayData5flags', value.value)
+
+  @alloc.SET
+  def _setAlloc(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QArrayData::alloc'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('alloc', value, int)
+    #  writes the data member qsizetype QArrayData::alloc
+    self.uglySide.call('ritual_set_10QArrayData5alloc', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -215,6 +265,19 @@ class QArrayData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QArrayData::QArrayData()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qarraydata.html#QArrayData
+    """
+    #  QArrayData::QArrayData()
+    self._noteCreation(QArrayData, lambda: Rituals.call(
+        'ritual_ZN10QArrayDataC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

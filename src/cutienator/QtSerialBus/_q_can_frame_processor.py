@@ -9,12 +9,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QStringList
+from ..QtCore import QList, QMap, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -106,9 +109,10 @@ class QCanFrameProcessor(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QCanFrameProcessor::ParseResult yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QCanFrameProcessor::ParseResult yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QCanFrameProcessor::ParseResult that Python can read are attributes, 1 in
+    all: 'signalValues'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -116,6 +120,9 @@ class QCanFrameProcessor(CuteMixin, metaclass=MetaCute):
     - Qt's 'QCanFrameProcessor::ParseResult::~ParseResult()': the destructor:
       Python removes its C++ QCanFrameProcessor::ParseResult by it, and has
       no other use for it.
+    - Qt's 'reads the data member QtCanBus::UniqueId
+      QCanFrameProcessor::ParseResult::uniqueId': gives the enum
+      'QtCanBus::UniqueId', whose class cannot be named here.
 
     What to expect
     --------------
@@ -154,6 +161,13 @@ class QCanFrameProcessor(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QCanFrameProcessor::ParseResult, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    signalValues = Field()
 
     #  Virtual Variables
 
@@ -161,9 +175,45 @@ class QCanFrameProcessor(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @signalValues.GET
+    def _getSignalValues(self) -> QMap[str, QVariant]:
+      """
+      Reads Qt's data member 'QVariantMap
+      QCanFrameProcessor::ParseResult::signalValues' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QCanFrameProcessor::ParseResult. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QVariantMap
+      #      QCanFrameProcessor::ParseResult::signalValues
+      address = self.uglySide.call(
+          'ritual_get_18QCanFrameProcessor11ParseResult12signalValues',
+      )
+      from ..QtCore import QVariant
+      return QMap[str, QVariant]._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @signalValues.SET
+    def _setSignalValues(self, value: QMap[str, QVariant]) -> None:
+      """
+      Writes Qt's data member 'QVariantMap
+      QCanFrameProcessor::ParseResult::signalValues'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QVariant
+      if isinstance(value, (list, tuple)):
+        value = QMap[str, QVariant](value)
+      if not isinstance(value, QMap[str, QVariant]):
+        raise TypeException('signalValues', value, QMap[str, QVariant])
+      #  writes the data member QVariantMap
+      #      QCanFrameProcessor::ParseResult::signalValues
+      self.uglySide.call(
+          'ritual_set_18QCanFrameProcessor11ParseResult12signalValues',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -173,9 +223,63 @@ class QCanFrameProcessor(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ParseResult:
+      """
+      Gives a new QCanFrameProcessor::ParseResult made by Qt's copy
+      constructor: a C++ QCanFrameProcessor::ParseResult of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QCanFrameProcessor.ParseResult(self)
+
+    def __deepcopy__(self, memo: dict) -> ParseResult:
+      """As '__copy__': C++ copies a QCanFrameProcessor::ParseResult whole."""
+      return QCanFrameProcessor.ParseResult(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QCanFrameProcessor::ParseResult::ParseResult()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qcanframeprocessor-parseresult.html#ParseResult
+      """
+      #  QCanFrameProcessor::ParseResult::ParseResult()
+      self._noteCreation(
+          QCanFrameProcessor.ParseResult, lambda: Rituals.call(
+              'ritual_ZN18QCanFrameProcessor11ParseResultC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QCanFrameProcessor.ParseResult) -> None:
+      """
+      Notes what was given, for Qt's
+      'QCanFrameProcessor::ParseResult::ParseResult(const
+      QCanFrameProcessor::ParseResult &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qcanframeprocessor-parseresult.html#ParseResult
+
+      Parameters
+      ----------
+
+      other : QCanFrameProcessor.ParseResult
+        Passed on as a value: Qt reads the C++
+        QCanFrameProcessor::ParseResult, which stays Python's own.
+      """
+      #  QCanFrameProcessor::ParseResult::ParseResult(const
+      #      QCanFrameProcessor::ParseResult &other)
+      self._noteCreation(
+          QCanFrameProcessor.ParseResult, lambda: Rituals.call(
+              'ritual_ZN18QCanFrameProcessor11ParseResultC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

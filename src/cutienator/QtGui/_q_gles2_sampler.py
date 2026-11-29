@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QRhiSampler
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -34,6 +37,8 @@ class QGles2Sampler(QRhiSampler):
   Every function of Qt's QGles2Sampler that has a ritual and that Python can
   call so far, 2 names in all: 'destroy', 'create'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QGles2Sampler that Python can read are attributes,
+  2 in all: 'd', 'generation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,6 +89,13 @@ class QGles2Sampler(QRhiSampler):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGles2Sampler, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
+  generation = Field()
 
   #  Virtual Variables
 
@@ -91,9 +103,52 @@ class QGles2Sampler(QRhiSampler):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d.GET
+  def _getD(self) -> QGles2SamplerData:
+    """
+    Reads Qt's data member 'QGles2SamplerData QGles2Sampler::d' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QGles2Sampler. It keeps this object alive while it is held.
+    """
+    #  reads the data member QGles2SamplerData QGles2Sampler::d
+    address = self.uglySide.call('ritual_get_13QGles2Sampler1d')
+    from . import QGles2SamplerData
+    return QGles2SamplerData._cuteInside(address, self)
+
+  @generation.GET
+  def _getGeneration(self) -> int:
+    """
+    Reads Qt's data member 'uint QGles2Sampler::generation'.
+    """
+    #  reads the data member uint QGles2Sampler::generation
+    return self.uglySide.call('ritual_get_13QGles2Sampler10generation')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.SET
+  def _setD(self, value: QGles2SamplerData) -> None:
+    """
+    Writes Qt's data member 'QGles2SamplerData QGles2Sampler::d'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QGles2SamplerData
+    if not isinstance(value, QGles2SamplerData):
+      raise TypeException('d', value, QGles2SamplerData)
+    #  writes the data member QGles2SamplerData QGles2Sampler::d
+    self.uglySide.call('ritual_set_13QGles2Sampler1d', self._valueOf(value))
+
+  @generation.SET
+  def _setGeneration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QGles2Sampler::generation'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('generation', value, int)
+    #  writes the data member uint QGles2Sampler::generation
+    self.uglySide.call('ritual_set_13QGles2Sampler10generation', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

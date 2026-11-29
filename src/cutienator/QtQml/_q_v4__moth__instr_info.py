@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -34,8 +35,8 @@ class InstrInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::Moth::InstrInfo that has a ritual and that
-  Python can call so far, 1 name in all: 'size'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 1 name in all: 'size'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -117,9 +118,54 @@ class InstrInfo(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> InstrInfo:
+    """
+    Gives a new QV4::Moth::InstrInfo made by Qt's copy constructor: a C++
+    QV4::Moth::InstrInfo of its own, which Python owns, holding what this one
+    holds.
+    """
+    return InstrInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> InstrInfo:
+    """As '__copy__': C++ copies a QV4::Moth::InstrInfo whole."""
+    return InstrInfo(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::Moth::InstrInfo::InstrInfo()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-moth-instrinfo.html#InstrInfo
+    """
+    #  QV4::Moth::InstrInfo::InstrInfo()
+    self._noteCreation(InstrInfo, lambda: Rituals.call(
+        'ritual_ZN3QV44Moth9InstrInfoC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: InstrInfo) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::Moth::InstrInfo::InstrInfo(const
+    QV4::Moth::InstrInfo &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-moth-instrinfo.html#InstrInfo
+
+    Parameters
+    ----------
+
+    other : InstrInfo
+      Passed on as a value: Qt reads the C++ QV4::Moth::InstrInfo, which
+      stays Python's own.
+    """
+    #  QV4::Moth::InstrInfo::InstrInfo(const QV4::Moth::InstrInfo &other)
+    self._noteCreation(InstrInfo, lambda: Rituals.call(
+        'ritual_ZN3QV44Moth9InstrInfoC1ERKS1_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

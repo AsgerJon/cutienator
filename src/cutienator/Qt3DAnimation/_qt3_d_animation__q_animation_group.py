@@ -13,11 +13,11 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -38,10 +38,11 @@ class QAnimationGroup(QObject):
   -----------
 
   Every function of Qt's Qt3DAnimation::QAnimationGroup that has a ritual and
-  that Python can call so far, 13 names in all: 'metaObject', 'tr', 'name',
-  'position', 'duration', 'addAnimation', 'removeAnimation', 'setName',
-  'setPosition', 'nameChanged', 'positionChanged', 'durationChanged',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  that Python can call so far, 15 names in all: 'metaObject', 'tr', 'name',
+  'animationList', 'position', 'duration', 'setAnimations', 'addAnimation',
+  'removeAnimation', 'setName', 'setPosition', 'nameChanged',
+  'positionChanged', 'durationChanged', 'd_func'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,13 +51,6 @@ class QAnimationGroup(QObject):
     one of Qt's own inner workings.
   - Qt's 'int Qt3DAnimation::QAnimationGroup::qt_metacall(QMetaObject::Call
     a0, int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QList<Qt3DAnimation::QAbstractAnimation *>
-    Qt3DAnimation::QAnimationGroup::animationList()': gives a type Python has
-    no way to take yet.
-  - Qt's 'void Qt3DAnimation::QAnimationGroup::setAnimations(const
-    QList<Qt3DAnimation::QAbstractAnimation *> &animations)': names
-    'QList<Qt3DAnimation::QAbstractAnimation *>', which has no cute class
-    yet.
   - Qt's 'const QAnimationGroupPrivate
     *Qt3DAnimation::QAnimationGroup::d_func() const': takes in Python what
     'QAnimationGroupPrivate *Qt3DAnimation::QAnimationGroup::d_func()' takes.
@@ -80,9 +74,6 @@ class QAnimationGroup(QObject):
   - Qt tells when it has removed the C++ Qt3DAnimation::QAnimationGroup.
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DAnimation::QAnimationGroup that has no cute
-    function yet, 'animationList', 'setAnimations', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -222,6 +213,34 @@ class QAnimationGroup(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QList[WAIT['Qt3DAnimation.QAbstractAnimation']])
+  def setAnimations(
+      self,
+      animations: QList[Qt3DAnimation.QAbstractAnimation],
+  ) -> None:
+    """
+    Calls Qt's 'void Qt3DAnimation::QAnimationGroup::setAnimations(const
+    QList<Qt3DAnimation::QAbstractAnimation *> &animations)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qanimationgroup.html#setAnimations
+
+    Parameters
+    ----------
+
+    animations : QList[Qt3DAnimation.QAbstractAnimation]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DAnimation::QAnimationGroup::setAnimations(const
+    #      QList<Qt3DAnimation::QAbstractAnimation *> &animations)
+    self.uglySide.call(
+        'ritual_ZN13Qt3DAnimation15QAnimationGroup13setAnimationsERK5QListI'
+        'PNS_18QAbstractAnimationEE',
+        self._valueOf(animations),
+    )
+
   @overload(str)
   def setName(self, name: str) -> None:
     """
@@ -318,6 +337,27 @@ class QAnimationGroup(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def animationList(self) -> QList[Qt3DAnimation.QAbstractAnimation]:
+    """
+    Calls Qt's 'QList<Qt3DAnimation::QAbstractAnimation *>
+    Qt3DAnimation::QAnimationGroup::animationList()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qanimationgroup.html#animationList
+
+    Returns
+    -------
+
+    QList[Qt3DAnimation.QAbstractAnimation]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Qt3DAnimation::QAbstractAnimation *>
+    #      Qt3DAnimation::QAnimationGroup::animationList()
+    address = self.uglySide.call(
+        'ritual_ZN13Qt3DAnimation15QAnimationGroup13animationListEv',
+    )
+    return QList[Qt3DAnimation.QAbstractAnimation]._cuteOwning(address)
 
   @overload(WAIT['Qt3DAnimation.QAbstractAnimation'])
   @overload(NoneType)
@@ -461,31 +501,16 @@ class QAnimationGroup(QObject):
     )
     return Qt3DAnimation.QAnimationGroupPrivate._cuteAt(address)
 
-  @staticmethod
-  def animationList(*__, **_) -> Never:
-    """
-    Qt's 'QList<Qt3DAnimation::QAbstractAnimation *>
-    Qt3DAnimation::QAnimationGroup::animationList()': gives a type Python has
-    no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QAnimationGroup.animationList' has no cute function "
-        "yet. Qt's 'QList<Qt3DAnimation::QAbstractAnimation *> "
-        "Qt3DAnimation::QAnimationGroup::animationList()': gives a type "
-        "Python has no way to take yet.")
 
-  @staticmethod
-  def setAnimations(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DAnimation::QAnimationGroup::setAnimations(const
-    QList<Qt3DAnimation::QAbstractAnimation *> &animations)': names
-    'QList<Qt3DAnimation::QAbstractAnimation *>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QAnimationGroup.setAnimations' has no cute function "
-        "yet. Qt's 'void "
-        "Qt3DAnimation::QAnimationGroup::setAnimations(const "
-        "QList<Qt3DAnimation::QAbstractAnimation *> &animations)': names "
-        "'QList<Qt3DAnimation::QAbstractAnimation *>', which has no cute "
-        "class yet.")
+#  Qt's 'QList<Qt3DAnimation::QAnimationGroup *>': the list of
+#  Qt3DAnimation::QAnimationGroup, which 'QList[QAnimationGroup]' gives. It
+#  is made here, so that there is one as soon as there can be a
+#  Qt3DAnimation::QAnimationGroup.
+QList.createKind(
+    QAnimationGroup, 'address',
+    make='ritual_list_make_Qt3DAnimation__QAnimationGroup_ptr',
+    add='ritual_list_add_Qt3DAnimation__QAnimationGroup_ptr',
+    size='ritual_list_size_Qt3DAnimation__QAnimationGroup_ptr',
+    at='ritual_list_at_Qt3DAnimation__QAnimationGroup_ptr',
+    drop='ritual_list_drop_Qt3DAnimation__QAnimationGroup_ptr',
+)

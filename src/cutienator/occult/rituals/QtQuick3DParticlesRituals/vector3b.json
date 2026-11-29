@@ -5,6 +5,14 @@
     "_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN8Vector3bD1Ev": ["nothing", "address"]
+    "ritual_ZN8Vector3bD1Ev": ["nothing", "address"],
+    "ritual_ZN8Vector3bC1Ev": ["address"],
+    "ritual_ZN8Vector3bC1ERKS_": ["address", "address"],
+    "ritual_get_8Vector3b1x": ["signed char", "address"],
+    "ritual_set_8Vector3b1x": ["nothing", "address", "signed char"],
+    "ritual_get_8Vector3b1y": ["signed char", "address"],
+    "ritual_set_8Vector3b1y": ["nothing", "address", "signed char"],
+    "ritual_get_8Vector3b1z": ["signed char", "address"],
+    "ritual_set_8Vector3b1z": ["nothing", "address", "signed char"]
   }
 }

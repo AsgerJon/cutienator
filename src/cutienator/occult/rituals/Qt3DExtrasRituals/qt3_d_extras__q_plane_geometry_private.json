@@ -23,6 +23,72 @@
     ],
     "ritual_take_Qt3DExtras_QPlaneGeometryPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DExtras21QPlaneGeometryPrivate7m_width": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DExtras21QPlaneGeometryPrivate7m_width": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DExtras21QPlaneGeometryPrivate8m_height": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DExtras21QPlaneGeometryPrivate8m_height": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DExtras21QPlaneGeometryPrivate16m_meshResolution": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras21QPlaneGeometryPrivate16m_meshResolution": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras21QPlaneGeometryPrivate10m_mirrored": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DExtras21QPlaneGeometryPrivate10m_mirrored": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DExtras21QPlaneGeometryPrivate19m_positionAttribute": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras21QPlaneGeometryPrivate19m_positionAttribute": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras21QPlaneGeometryPrivate17m_normalAttribute": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras21QPlaneGeometryPrivate17m_normalAttribute": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras21QPlaneGeometryPrivate19m_texCoordAttribute": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras21QPlaneGeometryPrivate19m_texCoordAttribute": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras21QPlaneGeometryPrivate18m_tangentAttribute": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras21QPlaneGeometryPrivate18m_tangentAttribute": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras21QPlaneGeometryPrivate16m_indexAttribute": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras21QPlaneGeometryPrivate16m_indexAttribute": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras21QPlaneGeometryPrivate14m_vertexBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras21QPlaneGeometryPrivate14m_vertexBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras21QPlaneGeometryPrivate13m_indexBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras21QPlaneGeometryPrivate13m_indexBuffer": [
+      "nothing", "address", "address"
     ]
   }
 }

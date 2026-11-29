@@ -197,6 +197,222 @@
     "ritual_ZN18QHeaderViewPrivate25updateSectionsBeforeAfterEi": [
       "nothing", "address", "int"
     ],
-    "ritual_take_QHeaderViewPrivate": ["bool", "address", "chars", "address"]
+    "ritual_take_QHeaderViewPrivate": ["bool", "address", "chars", "address"],
+    "ritual_get_18QHeaderViewPrivate12headerOffset": ["int", "address"],
+    "ritual_set_18QHeaderViewPrivate12headerOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QHeaderViewPrivate11orientation": ["int", "address"],
+    "ritual_set_18QHeaderViewPrivate11orientation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QHeaderViewPrivate18sortIndicatorOrder": ["int", "address"],
+    "ritual_set_18QHeaderViewPrivate18sortIndicatorOrder": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QHeaderViewPrivate20sortIndicatorSection": [
+      "int", "address"
+    ],
+    "ritual_set_18QHeaderViewPrivate20sortIndicatorSection": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QHeaderViewPrivate18sortIndicatorShown": [
+      "bool", "address"
+    ],
+    "ritual_set_18QHeaderViewPrivate18sortIndicatorShown": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QHeaderViewPrivate22sortIndicatorClearable": [
+      "bool", "address"
+    ],
+    "ritual_set_18QHeaderViewPrivate22sortIndicatorClearable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QHeaderViewPrivate13visualIndices": ["address", "address"],
+    "ritual_set_18QHeaderViewPrivate13visualIndices": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QHeaderViewPrivate14logicalIndices": ["address", "address"],
+    "ritual_set_18QHeaderViewPrivate14logicalIndices": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QHeaderViewPrivate15sectionSelected": [
+      "address", "address"
+    ],
+    "ritual_set_18QHeaderViewPrivate15sectionSelected": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QHeaderViewPrivate14cachedSizeHint": ["address", "address"],
+    "ritual_set_18QHeaderViewPrivate14cachedSizeHint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QHeaderViewPrivate21firstCascadingSection": [
+      "int", "address"
+    ],
+    "ritual_set_18QHeaderViewPrivate21firstCascadingSection": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QHeaderViewPrivate20lastCascadingSection": [
+      "int", "address"
+    ],
+    "ritual_set_18QHeaderViewPrivate20lastCascadingSection": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QHeaderViewPrivate7lastPos": ["int", "address"],
+    "ritual_set_18QHeaderViewPrivate7lastPos": ["nothing", "address", "int"],
+    "ritual_get_18QHeaderViewPrivate8firstPos": ["int", "address"],
+    "ritual_set_18QHeaderViewPrivate8firstPos": ["nothing", "address", "int"],
+    "ritual_get_18QHeaderViewPrivate12originalSize": ["int", "address"],
+    "ritual_set_18QHeaderViewPrivate12originalSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QHeaderViewPrivate7section": ["int", "address"],
+    "ritual_set_18QHeaderViewPrivate7section": ["nothing", "address", "int"],
+    "ritual_get_18QHeaderViewPrivate6target": ["int", "address"],
+    "ritual_set_18QHeaderViewPrivate6target": ["nothing", "address", "int"],
+    "ritual_get_18QHeaderViewPrivate12firstPressed": ["int", "address"],
+    "ritual_set_18QHeaderViewPrivate12firstPressed": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QHeaderViewPrivate7pressed": ["int", "address"],
+    "ritual_set_18QHeaderViewPrivate7pressed": ["nothing", "address", "int"],
+    "ritual_get_18QHeaderViewPrivate5hover": ["int", "address"],
+    "ritual_set_18QHeaderViewPrivate5hover": ["nothing", "address", "int"],
+    "ritual_get_18QHeaderViewPrivate6length": ["int", "address"],
+    "ritual_set_18QHeaderViewPrivate6length": ["nothing", "address", "int"],
+    "ritual_get_18QHeaderViewPrivate30preventCursorChangeInSetOffset": [
+      "bool", "address"
+    ],
+    "ritual_set_18QHeaderViewPrivate30preventCursorChangeInSetOffset": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QHeaderViewPrivate15movableSections": ["bool", "address"],
+    "ritual_set_18QHeaderViewPrivate15movableSections": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QHeaderViewPrivate17clickableSections": ["bool", "address"],
+    "ritual_set_18QHeaderViewPrivate17clickableSections": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QHeaderViewPrivate17highlightSelected": ["bool", "address"],
+    "ritual_set_18QHeaderViewPrivate17highlightSelected": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QHeaderViewPrivate18stretchLastSection": [
+      "bool", "address"
+    ],
+    "ritual_set_18QHeaderViewPrivate18stretchLastSection": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QHeaderViewPrivate17cascadingResizing": ["bool", "address"],
+    "ritual_set_18QHeaderViewPrivate17cascadingResizing": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QHeaderViewPrivate20resizeRecursionBlock": [
+      "bool", "address"
+    ],
+    "ritual_set_18QHeaderViewPrivate20resizeRecursionBlock": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QHeaderViewPrivate23allowUserMoveOfSection0": [
+      "bool", "address"
+    ],
+    "ritual_set_18QHeaderViewPrivate23allowUserMoveOfSection0": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QHeaderViewPrivate24customDefaultSectionSize": [
+      "bool", "address"
+    ],
+    "ritual_set_18QHeaderViewPrivate24customDefaultSectionSize": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QHeaderViewPrivate15stretchSections": ["int", "address"],
+    "ritual_set_18QHeaderViewPrivate15stretchSections": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QHeaderViewPrivate16contentsSections": ["int", "address"],
+    "ritual_set_18QHeaderViewPrivate16contentsSections": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QHeaderViewPrivate18defaultSectionSize": ["int", "address"],
+    "ritual_set_18QHeaderViewPrivate18defaultSectionSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QHeaderViewPrivate21oldDefaultSectionSize": [
+      "int", "address"
+    ],
+    "ritual_set_18QHeaderViewPrivate21oldDefaultSectionSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QHeaderViewPrivate18minimumSectionSize": ["int", "address"],
+    "ritual_set_18QHeaderViewPrivate18minimumSectionSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QHeaderViewPrivate18maximumSectionSize": ["int", "address"],
+    "ritual_set_18QHeaderViewPrivate18maximumSectionSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QHeaderViewPrivate15lastSectionSize": ["int", "address"],
+    "ritual_set_18QHeaderViewPrivate15lastSectionSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QHeaderViewPrivate21lastSectionLogicalIdx": [
+      "int", "address"
+    ],
+    "ritual_set_18QHeaderViewPrivate21lastSectionLogicalIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QHeaderViewPrivate22sectionIndicatorOffset": [
+      "int", "address"
+    ],
+    "ritual_set_18QHeaderViewPrivate22sectionIndicatorOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QHeaderViewPrivate16defaultAlignment": ["int", "address"],
+    "ritual_set_18QHeaderViewPrivate16defaultAlignment": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QHeaderViewPrivate16sectionIndicator": [
+      "address", "address"
+    ],
+    "ritual_set_18QHeaderViewPrivate16sectionIndicator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QHeaderViewPrivate16globalResizeMode": ["int", "address"],
+    "ritual_set_18QHeaderViewPrivate16globalResizeMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QHeaderViewPrivate21sectionStartposRecalc": [
+      "bool", "address"
+    ],
+    "ritual_set_18QHeaderViewPrivate21sectionStartposRecalc": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QHeaderViewPrivate23resizeContentsPrecision": [
+      "int", "address"
+    ],
+    "ritual_set_18QHeaderViewPrivate23resizeContentsPrecision": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QHeaderViewPrivate12sectionItems": ["address", "address"],
+    "ritual_set_18QHeaderViewPrivate12sectionItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QHeaderViewPrivate10headerMode": ["int", "address"],
+    "ritual_set_18QHeaderViewPrivate10headerMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QHeaderViewPrivate25countInNoSectionItemsMode": [
+      "long long", "address"
+    ],
+    "ritual_set_18QHeaderViewPrivate25countInNoSectionItemsMode": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_18QHeaderViewPrivate30layoutChangePersistentSections": [
+      "address", "address"
+    ],
+    "ritual_set_18QHeaderViewPrivate30layoutChangePersistentSections": [
+      "nothing", "address", "address"
+    ]
   }
 }

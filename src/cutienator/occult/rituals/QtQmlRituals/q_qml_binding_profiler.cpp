@@ -26,3 +26,19 @@ void ritual_ZN19QQmlBindingProfilerD1Ev(QQmlBindingProfiler *self) {
 }
 
 #endif  // !(!QT_CONFIG(qml_debug))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !(!QT_CONFIG(qml_debug))
+
+//  QQmlBindingProfiler::QQmlBindingProfiler(const QQmlBindingProfiler
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlBindingProfiler *ritual_ZN19QQmlBindingProfilerC1ERKS_(
+    const QQmlBindingProfiler *other) {
+  return new QQmlBindingProfiler(*other);
+}
+
+#endif  // !(!QT_CONFIG(qml_debug))

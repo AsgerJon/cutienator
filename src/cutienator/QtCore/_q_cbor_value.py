@@ -7,11 +7,14 @@ QCborValue binding of the Qt C++
 #  QtCore/qcborvalue.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -69,7 +72,9 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
   'compare', 'fromVariant', 'toVariant', 'fromJsonValue', 'toJsonValue',
   'fromCbor', 'toCbor', 'toDiagnosticNotation', '__eq__', '__ne__', '__lt__',
   '__gt__', '__le__', '__ge__', 'dispose', 'value_helper', 'fp_helper',
-  'isTag_helper'. It can be made from Python, in 16 ways; see '__init__'.
+  'isTag_helper'. It can be made from Python, in 16 ways; see '__init__'. The
+  data members of Qt's QCborValue that Python can read are attributes, 3 in
+  all: 'n', 'container', 't'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -116,8 +121,6 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
   - Qt's 'QCborValueRef QCborValue::operator[](const QString &key)': takes in
     Python what 'const QCborValue QCborValue::operator[](const QString &key)
     const' takes.
-  - Qt's 'QCborValue QCborValue::fromCbor(const quint8 *data, qsizetype len,
-    QCborParserError *error)': names 'quint8', which has no cute class yet.
   - Qt's 'Type QCborValue::type_helper(QCborSimpleType st)': names the enum
     'QCborSimpleType', whose class cannot be named here.
 
@@ -324,15 +327,11 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     return QCborValue._cuteOwning(address)
 
   @staticmethod
-  @overload(str, int)
-  @overload(NoneType, int)
-  @overload(str, int, QCborParserError)
-  @overload(str, int, NoneType)
-  @overload(NoneType, int, QCborParserError)
-  @overload(NoneType, int, NoneType)
+  @overload(bytes)
+  @overload(bytes, QCborParserError)
+  @overload(bytes, NoneType)
   def fromCbor(
-      data: Optional[str],
-      len: int,
+      data: bytes,
       error: Optional[QCborParserError] = None,
   ) -> QCborValue:
     """
@@ -344,11 +343,9 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
 
     error : Optional[QCborParserError]
       Passed on as the address of its C++ object. None is passed on as no
@@ -364,7 +361,51 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     #      QCborParserError *error)
     address = Rituals.call(
         'ritual_ZN10QCborValue8fromCborEPKcxP16QCborParserError',
-        CuteMixin._bytesOf(data), len, CuteMixin._addressOf(error),
+        data, len(data), CuteMixin._addressOf(error),
+    )
+    return QCborValue._cuteOwning(address)
+
+  @staticmethod
+  @overload(list, int)
+  @overload(list, int, QCborParserError)
+  @overload(list, int, NoneType)
+  def fromCbor(
+      data: list,
+      len: int,
+      error: Optional[QCborParserError] = None,
+  ) -> QCborValue:
+    """
+    Calls Qt's 'QCborValue QCborValue::fromCbor(const quint8 *data, qsizetype
+    len, QCborParserError *error)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborvalue.html#fromCbor
+
+    Parameters
+    ----------
+
+    data : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    len : int
+      Passed on as it is.
+
+    error : Optional[QCborParserError]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    QCborValue
+      A new cute QCborValue around the copy Qt gave back. Python owns it.
+    """
+    #  QCborValue QCborValue::fromCbor(const quint8 *data, qsizetype len,
+    #      QCborParserError *error)
+    data = (ctypes.c_ubyte * len(data))(*data)
+    address = Rituals.call(
+        'ritual_ZN10QCborValue8fromCborEPKhxP16QCborParserError',
+        ctypes.addressof(data), len, CuteMixin._addressOf(error),
     )
     return QCborValue._cuteOwning(address)
 
@@ -413,12 +454,46 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCborValue, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  n = Field()
+  container = Field()
+  t = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @n.GET
+  def _getN(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QCborValue::n'.
+    """
+    #  reads the data member qint64 QCborValue::n
+    return self.uglySide.call('ritual_get_10QCborValue1n')
+
+  @container.GET
+  def _getContainer(self) -> Optional[QCborContainerPrivate]:
+    """
+    Reads Qt's data member 'QCborContainerPrivate * QCborValue::container'.
+    """
+    #  reads the data member QCborContainerPrivate * QCborValue::container
+    address = self.uglySide.call('ritual_get_10QCborValue9container')
+    from . import QCborContainerPrivate
+    return QCborContainerPrivate._cuteAt(address)
+
+  @t.GET
+  def _getT(self) -> Type:
+    """
+    Reads Qt's data member 'QCborValue::Type QCborValue::t'.
+    """
+    #  reads the data member Type QCborValue::t
+    return QCborValue.Type(self.uglySide.call('ritual_get_10QCborValue1t'))
 
   def type(self) -> Type:
     """
@@ -1203,6 +1278,43 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @n.SET
+  def _setN(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QCborValue::n'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('n', value, int)
+    #  writes the data member qint64 QCborValue::n
+    self.uglySide.call('ritual_set_10QCborValue1n', value)
+
+  @container.SET
+  def _setContainer(self, value: QCborContainerPrivate) -> None:
+    """
+    Writes Qt's data member 'QCborContainerPrivate * QCborValue::container'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QCborContainerPrivate
+    if not isinstance(value, (QCborContainerPrivate, NoneType)):
+      raise TypeException(
+          'container', value, QCborContainerPrivate, NoneType)
+    #  writes the data member QCborContainerPrivate * QCborValue::container
+    self.uglySide.call(
+        'ritual_set_10QCborValue9container', self._addressOf(value),
+    )
+
+  @t.SET
+  def _setT(self, value: Type) -> None:
+    """
+    Writes Qt's data member 'QCborValue::Type QCborValue::t'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QCborValue.Type):
+      raise TypeException('t', value, QCborValue.Type)
+    #  writes the data member Type QCborValue::t
+    self.uglySide.call('ritual_set_10QCborValue1t', value.value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1210,6 +1322,17 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QCborValue:
+    """
+    Gives a new QCborValue made by Qt's copy constructor: a C++ QCborValue of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QCborValue(self)
+
+  def __deepcopy__(self, memo: dict) -> QCborValue:
+    """As '__copy__': C++ copies a QCborValue whole."""
+    return QCborValue(self)
 
   @overload(str)
   def __getitem__(self, key: str) -> QCborValue:

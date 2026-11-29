@@ -15,6 +15,11 @@
     "ritual_ZNK15QQmlCompilePass12resolvedTypeEi": [
       "address", "address", "int"
     ],
-    "ritual_ZN15QQmlCompilePassD1Ev": ["nothing", "address"]
+    "ritual_ZN15QQmlCompilePassD1Ev": ["nothing", "address"],
+    "ritual_ZN15QQmlCompilePassC1ERKS_": ["address", "address"],
+    "ritual_get_15QQmlCompilePass8compiler": ["address", "address"],
+    "ritual_set_15QQmlCompilePass8compiler": [
+      "nothing", "address", "address"
+    ]
   }
 }

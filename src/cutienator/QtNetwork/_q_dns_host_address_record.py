@@ -148,6 +148,18 @@ class QDnsHostAddressRecord(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDnsHostAddressRecord:
+    """
+    Gives a new QDnsHostAddressRecord made by Qt's copy constructor: a C++
+    QDnsHostAddressRecord of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QDnsHostAddressRecord(self)
+
+  def __deepcopy__(self, memo: dict) -> QDnsHostAddressRecord:
+    """As '__copy__': C++ copies a QDnsHostAddressRecord whole."""
+    return QDnsHostAddressRecord(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

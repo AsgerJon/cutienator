@@ -110,3 +110,81 @@ void ritual_ZN3QV48Compiler20StringTableGeneratorD1Ev(
     QV4::Compiler::StringTableGenerator *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Compiler::StringTableGenerator::StringTableGenerator(const
+//      QV4::Compiler::StringTableGenerator &other)
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::StringTableGenerator *ritual_ZN3QV48Compiler20StringTableGeneratorC1ERKS1_(
+    const QV4::Compiler::StringTableGenerator *other) {
+  return new QV4::Compiler::StringTableGenerator(*other);
+}
+
+//  reads the data member QStringList
+//      QV4::Compiler::StringTableGenerator::strings
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_3QV48Compiler20StringTableGenerator7strings(
+    QV4::Compiler::StringTableGenerator *self) {
+  return &self->strings;
+}
+
+//  writes the data member QStringList
+//      QV4::Compiler::StringTableGenerator::strings
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler20StringTableGenerator7strings(
+    QV4::Compiler::StringTableGenerator *self,
+    const QList<QString> *value) {
+  self->strings = *value;
+}
+
+//  reads the data member uint
+//      QV4::Compiler::StringTableGenerator::stringDataSize
+extern "C" Q_DECL_EXPORT
+uint ritual_get_3QV48Compiler20StringTableGenerator14stringDataSize(
+    QV4::Compiler::StringTableGenerator *self) {
+  return self->stringDataSize;
+}
+
+//  writes the data member uint
+//      QV4::Compiler::StringTableGenerator::stringDataSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler20StringTableGenerator14stringDataSize(
+    QV4::Compiler::StringTableGenerator *self,
+    uint value) {
+  self->stringDataSize = value;
+}
+
+//  reads the data member uint
+//      QV4::Compiler::StringTableGenerator::backingUnitTableSize
+extern "C" Q_DECL_EXPORT
+uint ritual_get_3QV48Compiler20StringTableGenerator20backingUnitTableSize(
+    QV4::Compiler::StringTableGenerator *self) {
+  return self->backingUnitTableSize;
+}
+
+//  writes the data member uint
+//      QV4::Compiler::StringTableGenerator::backingUnitTableSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler20StringTableGenerator20backingUnitTableSize(
+    QV4::Compiler::StringTableGenerator *self,
+    uint value) {
+  self->backingUnitTableSize = value;
+}
+
+//  reads the data member bool QV4::Compiler::StringTableGenerator::frozen
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV48Compiler20StringTableGenerator6frozen(
+    QV4::Compiler::StringTableGenerator *self) {
+  return self->frozen;
+}
+
+//  writes the data member bool QV4::Compiler::StringTableGenerator::frozen
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler20StringTableGenerator6frozen(
+    QV4::Compiler::StringTableGenerator *self,
+    bool value) {
+  self->frozen = value;
+}

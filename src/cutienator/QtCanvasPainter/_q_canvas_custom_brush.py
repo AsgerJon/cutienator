@@ -337,6 +337,18 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCanvasCustomBrush:
+    """
+    Gives a new QCanvasCustomBrush made by Qt's copy constructor: a C++
+    QCanvasCustomBrush of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QCanvasCustomBrush(self)
+
+  def __deepcopy__(self, memo: dict) -> QCanvasCustomBrush:
+    """As '__copy__': C++ copies a QCanvasCustomBrush whole."""
+    return QCanvasCustomBrush(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QCanvasCustomBrush) -> bool:
     """

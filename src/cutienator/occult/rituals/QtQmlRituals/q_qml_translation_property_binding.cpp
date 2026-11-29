@@ -69,3 +69,21 @@ void ritual_drop_QQmlTranslationPropertyBinding__QQmlRefPointer_QV4_ExecutableCo
     QQmlRefPointer<QV4::ExecutableCompilationUnit> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlTranslationPropertyBinding::QQmlTranslationPropertyBinding()
+extern "C" Q_DECL_EXPORT
+QQmlTranslationPropertyBinding *ritual_ZN30QQmlTranslationPropertyBindingC1Ev() {
+  return new QQmlTranslationPropertyBinding();
+}
+
+//  QQmlTranslationPropertyBinding::QQmlTranslationPropertyBinding(const
+//      QQmlTranslationPropertyBinding &other)
+extern "C" Q_DECL_EXPORT
+QQmlTranslationPropertyBinding *ritual_ZN30QQmlTranslationPropertyBindingC1ERKS_(
+    const QQmlTranslationPropertyBinding *other) {
+  return new QQmlTranslationPropertyBinding(*other);
+}

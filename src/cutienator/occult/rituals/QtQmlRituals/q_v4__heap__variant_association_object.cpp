@@ -173,3 +173,24 @@ void ritual_ZN3QV44Heap24VariantAssociationObject21createElementWrappersI5QHashI
     const QHash<QString, QVariant> *association) {
   self->createElementWrappers<QHash<QString, QVariant>>(*association);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member AssociationType
+//      QV4::Heap::VariantAssociationObject::m_type
+extern "C" Q_DECL_EXPORT
+QV4::Heap::VariantAssociationObject::AssociationType ritual_get_3QV44Heap24VariantAssociationObject6m_type(
+    QV4::Heap::VariantAssociationObject *self) {
+  return self->m_type;
+}
+
+//  writes the data member AssociationType
+//      QV4::Heap::VariantAssociationObject::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap24VariantAssociationObject6m_type(
+    QV4::Heap::VariantAssociationObject *self,
+    QV4::Heap::VariantAssociationObject::AssociationType value) {
+  self->m_type = value;
+}

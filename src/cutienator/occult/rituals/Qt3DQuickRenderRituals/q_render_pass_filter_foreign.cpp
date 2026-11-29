@@ -27,3 +27,21 @@ void ritual_ZN24QRenderPassFilterForeignD1Ev(
     QRenderPassFilterForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRenderPassFilterForeign::QRenderPassFilterForeign()
+extern "C" Q_DECL_EXPORT
+QRenderPassFilterForeign *ritual_ZN24QRenderPassFilterForeignC1Ev() {
+  return new QRenderPassFilterForeign();
+}
+
+//  QRenderPassFilterForeign::QRenderPassFilterForeign(const
+//      QRenderPassFilterForeign &other)
+extern "C" Q_DECL_EXPORT
+QRenderPassFilterForeign *ritual_ZN24QRenderPassFilterForeignC1ERKS_(
+    const QRenderPassFilterForeign *other) {
+  return new QRenderPassFilterForeign(*other);
+}

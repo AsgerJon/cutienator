@@ -113,3 +113,22 @@ QDynamicPropertyChangeEvent *ritual_own_ZNK27QDynamicPropertyChangeEvent5cloneEv
     const QDynamicPropertyChangeEvent *self) {
   return self->QDynamicPropertyChangeEvent::clone();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QByteArray QDynamicPropertyChangeEvent::n
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_27QDynamicPropertyChangeEvent1n(
+    QDynamicPropertyChangeEvent *self) {
+  return &self->n;
+}
+
+//  writes the data member QByteArray QDynamicPropertyChangeEvent::n
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDynamicPropertyChangeEvent1n(
+    QDynamicPropertyChangeEvent *self,
+    const QByteArray *value) {
+  self->n = *value;
+}

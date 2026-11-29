@@ -15,10 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from . import QWebEngineWebAuthUxRequest
 
 
 class QWebEngineWebAuthUxRequestPrivate(CuteMixin, metaclass=MetaCute):
@@ -34,9 +38,10 @@ class QWebEngineWebAuthUxRequestPrivate(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QWebEngineWebAuthUxRequestPrivate yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's QWebEngineWebAuthUxRequestPrivate yet. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QWebEngineWebAuthUxRequestPrivate that Python can read are attributes, 1 in
+  all: 'm_currentState'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,6 +55,11 @@ class QWebEngineWebAuthUxRequestPrivate(CuteMixin, metaclass=MetaCute):
     'QWebEngineWebAuthUxRequestPrivate::~QWebEngineWebAuthUxRequestPrivate(
     )': the destructor: Python removes its C++
     QWebEngineWebAuthUxRequestPrivate by it, and has no other use for it.
+  - Qt's 'reads the data member
+    QtWebEngineCore::AuthenticatorRequestDialogController *
+    QWebEngineWebAuthUxRequestPrivate::webAuthDialogController': gives
+    'QtWebEngineCore::AuthenticatorRequestDialogController', which has no
+    cute class yet.
 
   What to expect
   --------------
@@ -64,9 +74,6 @@ class QWebEngineWebAuthUxRequestPrivate(CuteMixin, metaclass=MetaCute):
   - A function giving a QWebEngineWebAuthUxRequestPrivate back gives a copy
     the ritual made for Python, in a new cute
     QWebEngineWebAuthUxRequestPrivate.
-  - Each name of Qt's QWebEngineWebAuthUxRequestPrivate that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -91,6 +98,12 @@ class QWebEngineWebAuthUxRequestPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWebEngineWebAuthUxRequestPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_currentState = Field()
 
   #  Virtual Variables
 
@@ -98,9 +111,41 @@ class QWebEngineWebAuthUxRequestPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_currentState.GET
+  def _getM_currentState(self) -> QWebEngineWebAuthUxRequest.WebAuthUxState:
+    """
+    Reads Qt's data member 'QWebEngineWebAuthUxRequest::WebAuthUxState
+    QWebEngineWebAuthUxRequestPrivate::m_currentState'.
+    """
+    #  reads the data member QWebEngineWebAuthUxRequest::WebAuthUxState
+    #      QWebEngineWebAuthUxRequestPrivate::m_currentState
+    return QWebEngineWebAuthUxRequest.WebAuthUxState(self.uglySide.call(
+        'ritual_get_33QWebEngineWebAuthUxRequestPrivate14m_currentState',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_currentState.SET
+  def _setM_currentState(
+      self,
+      value: QWebEngineWebAuthUxRequest.WebAuthUxState,
+  ) -> None:
+    """
+    Writes Qt's data member 'QWebEngineWebAuthUxRequest::WebAuthUxState
+    QWebEngineWebAuthUxRequestPrivate::m_currentState'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QWebEngineWebAuthUxRequest.WebAuthUxState):
+      raise TypeException(
+          'm_currentState', value, QWebEngineWebAuthUxRequest.WebAuthUxState)
+    #  writes the data member QWebEngineWebAuthUxRequest::WebAuthUxState
+    #      QWebEngineWebAuthUxRequestPrivate::m_currentState
+    self.uglySide.call(
+        'ritual_set_33QWebEngineWebAuthUxRequestPrivate14m_currentState',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -110,27 +155,48 @@ class QWebEngineWebAuthUxRequestPrivate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWebEngineWebAuthUxRequestPrivate:
+    """
+    Gives a new QWebEngineWebAuthUxRequestPrivate made by Qt's copy
+    constructor: a C++ QWebEngineWebAuthUxRequestPrivate of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QWebEngineWebAuthUxRequestPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QWebEngineWebAuthUxRequestPrivate:
+    """As '__copy__': C++ copies a QWebEngineWebAuthUxRequestPrivate whole."""
+    return QWebEngineWebAuthUxRequestPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QWebEngineWebAuthUxRequestPrivate) -> None:
     """
-    Qt's
+    Notes what was given, for Qt's
     'QWebEngineWebAuthUxRequestPrivate::QWebEngineWebAuthUxRequestPrivate(
-    QtWebEngineCore::AuthenticatorRequestDialogController *controller)':
-    names 'QtWebEngineCore::AuthenticatorRequestDialogController', which has
-    no cute class yet.
+    const QWebEngineWebAuthUxRequestPrivate &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebenginewebauthuxrequestprivate.html
+
+    Parameters
+    ----------
+
+    other : QWebEngineWebAuthUxRequestPrivate
+      Passed on as a value: Qt reads the C++
+      QWebEngineWebAuthUxRequestPrivate, which stays Python's own.
     """
-    raise NotImplementedError(
-        "'QWebEngineWebAuthUxRequestPrivate.__init__' has no cute function "
-        "yet. Qt's "
-        "'QWebEngineWebAuthUxRequestPrivate::QWebEngineWebAuthUxRequestPriva"
-        "te(QtWebEngineCore::AuthenticatorRequestDialogController "
-        "*controller)': names "
-        "'QtWebEngineCore::AuthenticatorRequestDialogController', which has "
-        "no cute class yet.")
+    #  QWebEngineWebAuthUxRequestPrivate::
+    #      QWebEngineWebAuthUxRequestPrivate(const
+    #      QWebEngineWebAuthUxRequestPrivate &other)
+    self._noteCreation(
+        QWebEngineWebAuthUxRequestPrivate, lambda: Rituals.call(
+            'ritual_ZN33QWebEngineWebAuthUxRequestPrivateC1ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -31,6 +31,8 @@
     "ritual_own_ZNK17QToolBarSeparator8sizeHintEv": ["address", "address"],
     "ritual_own_ZN17QToolBarSeparator10paintEventEP11QPaintEvent": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_17QToolBarSeparator6orient": ["int", "address"],
+    "ritual_set_17QToolBarSeparator6orient": ["nothing", "address", "int"]
   }
 }

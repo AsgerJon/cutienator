@@ -1142,3 +1142,273 @@ void ritual_drop_QSGInternalTextNode__std_pair_int_int(
     std::pair<int, int> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick/qsgtexture.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QSGInternalRectangleNode *
+//      QSGInternalTextNode::m_cursorNode
+extern "C" Q_DECL_EXPORT
+QSGInternalRectangleNode *ritual_get_19QSGInternalTextNode12m_cursorNode(
+    QSGInternalTextNode *self) {
+  return self->m_cursorNode;
+}
+
+//  writes the data member QSGInternalRectangleNode *
+//      QSGInternalTextNode::m_cursorNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGInternalTextNode12m_cursorNode(
+    QSGInternalTextNode *self,
+    QSGInternalRectangleNode *value) {
+  self->m_cursorNode = value;
+}
+
+//  reads the data member QList<QSGTexture *> QSGInternalTextNode::m_textures
+extern "C" Q_DECL_EXPORT
+QList<QSGTexture *> *ritual_get_19QSGInternalTextNode10m_textures(
+    QSGInternalTextNode *self) {
+  return &self->m_textures;
+}
+
+//  writes the data member QList<QSGTexture *>
+//      QSGInternalTextNode::m_textures
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGInternalTextNode10m_textures(
+    QSGInternalTextNode *self,
+    const QList<QSGTexture *> *value) {
+  self->m_textures = *value;
+}
+
+//  reads the data member QSGRenderContext *
+//      QSGInternalTextNode::m_renderContext
+extern "C" Q_DECL_EXPORT
+QSGRenderContext *ritual_get_19QSGInternalTextNode15m_renderContext(
+    QSGInternalTextNode *self) {
+  return self->m_renderContext;
+}
+
+//  writes the data member QSGRenderContext *
+//      QSGInternalTextNode::m_renderContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGInternalTextNode15m_renderContext(
+    QSGInternalTextNode *self,
+    QSGRenderContext *value) {
+  self->m_renderContext = value;
+}
+
+//  reads the data member RenderType QSGInternalTextNode::m_renderType
+extern "C" Q_DECL_EXPORT
+QSGTextNode::RenderType ritual_get_19QSGInternalTextNode12m_renderType(
+    QSGInternalTextNode *self) {
+  return self->m_renderType;
+}
+
+//  writes the data member RenderType QSGInternalTextNode::m_renderType
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGInternalTextNode12m_renderType(
+    QSGInternalTextNode *self,
+    QSGTextNode::RenderType value) {
+  self->m_renderType = value;
+}
+
+//  reads the data member TextStyle QSGInternalTextNode::m_textStyle
+extern "C" Q_DECL_EXPORT
+QSGTextNode::TextStyle ritual_get_19QSGInternalTextNode11m_textStyle(
+    QSGInternalTextNode *self) {
+  return self->m_textStyle;
+}
+
+//  writes the data member TextStyle QSGInternalTextNode::m_textStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGInternalTextNode11m_textStyle(
+    QSGInternalTextNode *self,
+    QSGTextNode::TextStyle value) {
+  self->m_textStyle = value;
+}
+
+//  reads the data member QRectF QSGInternalTextNode::m_viewport
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_19QSGInternalTextNode10m_viewport(
+    QSGInternalTextNode *self) {
+  return &self->m_viewport;
+}
+
+//  writes the data member QRectF QSGInternalTextNode::m_viewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGInternalTextNode10m_viewport(
+    QSGInternalTextNode *self,
+    const QRectF *value) {
+  self->m_viewport = *value;
+}
+
+//  reads the data member QColor QSGInternalTextNode::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_19QSGInternalTextNode7m_color(QSGInternalTextNode *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QSGInternalTextNode::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGInternalTextNode7m_color(
+    QSGInternalTextNode *self,
+    const QColor *value) {
+  self->m_color = *value;
+}
+
+//  reads the data member QColor QSGInternalTextNode::m_styleColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_19QSGInternalTextNode12m_styleColor(
+    QSGInternalTextNode *self) {
+  return &self->m_styleColor;
+}
+
+//  writes the data member QColor QSGInternalTextNode::m_styleColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGInternalTextNode12m_styleColor(
+    QSGInternalTextNode *self,
+    const QColor *value) {
+  self->m_styleColor = *value;
+}
+
+//  reads the data member QColor QSGInternalTextNode::m_linkColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_19QSGInternalTextNode11m_linkColor(
+    QSGInternalTextNode *self) {
+  return &self->m_linkColor;
+}
+
+//  writes the data member QColor QSGInternalTextNode::m_linkColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGInternalTextNode11m_linkColor(
+    QSGInternalTextNode *self,
+    const QColor *value) {
+  self->m_linkColor = *value;
+}
+
+//  reads the data member QColor QSGInternalTextNode::m_selectionColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_19QSGInternalTextNode16m_selectionColor(
+    QSGInternalTextNode *self) {
+  return &self->m_selectionColor;
+}
+
+//  writes the data member QColor QSGInternalTextNode::m_selectionColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGInternalTextNode16m_selectionColor(
+    QSGInternalTextNode *self,
+    const QColor *value) {
+  self->m_selectionColor = *value;
+}
+
+//  reads the data member QColor QSGInternalTextNode::m_selectionTextColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_19QSGInternalTextNode20m_selectionTextColor(
+    QSGInternalTextNode *self) {
+  return &self->m_selectionTextColor;
+}
+
+//  writes the data member QColor QSGInternalTextNode::m_selectionTextColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGInternalTextNode20m_selectionTextColor(
+    QSGInternalTextNode *self,
+    const QColor *value) {
+  self->m_selectionTextColor = *value;
+}
+
+//  reads the data member QSGTexture::Filtering
+//      QSGInternalTextNode::m_filtering
+extern "C" Q_DECL_EXPORT
+QSGTexture::Filtering ritual_get_19QSGInternalTextNode11m_filtering(
+    QSGInternalTextNode *self) {
+  return self->m_filtering;
+}
+
+//  writes the data member QSGTexture::Filtering
+//      QSGInternalTextNode::m_filtering
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGInternalTextNode11m_filtering(
+    QSGInternalTextNode *self,
+    QSGTexture::Filtering value) {
+  self->m_filtering = value;
+}
+
+//  reads the data member int QSGInternalTextNode::m_renderTypeQuality
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QSGInternalTextNode19m_renderTypeQuality(
+    QSGInternalTextNode *self) {
+  return self->m_renderTypeQuality;
+}
+
+//  writes the data member int QSGInternalTextNode::m_renderTypeQuality
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGInternalTextNode19m_renderTypeQuality(
+    QSGInternalTextNode *self,
+    int value) {
+  self->m_renderTypeQuality = value;
+}
+
+//  reads the data member int QSGInternalTextNode::m_firstLineInViewport
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QSGInternalTextNode21m_firstLineInViewport(
+    QSGInternalTextNode *self) {
+  return self->m_firstLineInViewport;
+}
+
+//  writes the data member int QSGInternalTextNode::m_firstLineInViewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGInternalTextNode21m_firstLineInViewport(
+    QSGInternalTextNode *self,
+    int value) {
+  self->m_firstLineInViewport = value;
+}
+
+//  reads the data member int QSGInternalTextNode::m_firstLinePastViewport
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QSGInternalTextNode23m_firstLinePastViewport(
+    QSGInternalTextNode *self) {
+  return self->m_firstLinePastViewport;
+}
+
+//  writes the data member int QSGInternalTextNode::m_firstLinePastViewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGInternalTextNode23m_firstLinePastViewport(
+    QSGInternalTextNode *self,
+    int value) {
+  self->m_firstLinePastViewport = value;
+}
+
+//  reads the data member bool
+//      QSGInternalTextNode::m_containsUnscalableGlyphs
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QSGInternalTextNode26m_containsUnscalableGlyphs(
+    QSGInternalTextNode *self) {
+  return self->m_containsUnscalableGlyphs;
+}
+
+//  writes the data member bool
+//      QSGInternalTextNode::m_containsUnscalableGlyphs
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGInternalTextNode26m_containsUnscalableGlyphs(
+    QSGInternalTextNode *self,
+    bool value) {
+  self->m_containsUnscalableGlyphs = value;
+}
+
+//  reads the data member qreal QSGInternalTextNode::m_devicePixelRatio
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QSGInternalTextNode18m_devicePixelRatio(
+    QSGInternalTextNode *self) {
+  return self->m_devicePixelRatio;
+}
+
+//  writes the data member qreal QSGInternalTextNode::m_devicePixelRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGInternalTextNode18m_devicePixelRatio(
+    QSGInternalTextNode *self,
+    qreal value) {
+  self->m_devicePixelRatio = value;
+}

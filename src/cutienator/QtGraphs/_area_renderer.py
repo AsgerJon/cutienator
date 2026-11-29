@@ -15,9 +15,14 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
 from ..QtQuick import QQuickItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -25,12 +30,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from . import QAbstractSeries, QAreaSeries
+  from ..QtCanvasPainter import QCanvasPainter
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAbstractSeries = WAIT['QtGraphs:QAbstractSeries']
   QAreaSeries = WAIT['QtGraphs:QAreaSeries']
+  QCanvasPainter = WAIT['QCanvasPainter']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,11 +56,15 @@ class AreaRenderer(QQuickItem):
   -----------
 
   Every function of Qt's AreaRenderer that has a ritual and that Python can
-  call so far, 7 names in all: 'metaObject', 'resetShapePathCount',
-  'synchronizeData', 'updateSeries', 'seriesAboutToBeRemoved',
-  'calculateRenderCoordinates', 'calculateAxisCoordinates'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  call so far, 8 names in all: 'metaObject', 'resetShapePathCount',
+  'paintSnapshot', 'synchronizeData', 'updateSeries',
+  'seriesAboutToBeRemoved', 'calculateRenderCoordinates',
+  'calculateAxisCoordinates'. None can be made from Python: one comes out of
+  a function of another class that gives one back. The data members of Qt's
+  AreaRenderer that Python can read are attributes, 10 in all: 'm_graph',
+  'm_currentShapePathIndex', 'm_areaPaintSnapshot', 'm_maxVertical',
+  'm_maxHorizontal', 'm_verticalOffset', 'm_horizontalOffset', 'm_areaWidth',
+  'm_areaHeight', 'm_tapHandler'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,11 +75,6 @@ class AreaRenderer(QQuickItem):
     **a2)': one of Qt's own inner workings.
   - Qt's 'AreaRenderer::~AreaRenderer()': the destructor: Python never
     removes a C++ AreaRenderer.
-  - Qt's 'PaintSnapshot AreaRenderer::paintSnapshot() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'void AreaRenderer::paintSnapshot(const PaintSnapshot &snapshot,
-    QCanvasPainter *p)': names 'AreaRenderer::PaintSnapshot', which has no
-    cute class yet.
   - Qt's 'void AreaRenderer::afterUpdate(QList<QAbstractSeries *>
     &cleanupSeries)': names 'QList<QAbstractSeries *>', which has no cute
     class yet.
@@ -99,8 +105,8 @@ class AreaRenderer(QQuickItem):
   - Each name of Qt's AreaRenderer that has no cute function yet, '__init__',
     'afterPolish', 'afterUpdate', 'getSeriesStyle', 'handleHoverMove',
     'handlePolish', 'onDoubleTapped', 'onPressedChanged', 'onSingleTapped',
-    'paintSnapshot', 'pointInArea', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'pointInArea', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The classes Qt writes inside AreaRenderer, each a class in here as in
@@ -119,9 +125,11 @@ class AreaRenderer(QQuickItem):
     What exists
     -----------
 
-    No function of Qt's AreaRenderer::AreaPaintData yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's AreaRenderer::AreaPaintData yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    AreaRenderer::AreaPaintData that Python can read are attributes, 5 in
+    all: 'gradient', 'painterPath', 'resolvedBorderWidth',
+    'resolvedBorderColor', 'resolvedColor'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -166,6 +174,17 @@ class AreaRenderer(QQuickItem):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's AreaRenderer::AreaPaintData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    gradient = Field()
+    painterPath = Field()
+    resolvedBorderWidth = Field()
+    resolvedBorderColor = Field()
+    resolvedColor = Field()
 
     #  Virtual Variables
 
@@ -173,9 +192,173 @@ class AreaRenderer(QQuickItem):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @gradient.GET
+    def _getGradient(self) -> QGradient:
+      """
+      Reads Qt's data member 'QGradient
+      AreaRenderer::AreaPaintData::gradient' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      AreaRenderer::AreaPaintData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QGradient
+      #      AreaRenderer::AreaPaintData::gradient
+      address = self.uglySide.call(
+          'ritual_get_12AreaRenderer13AreaPaintData8gradient',
+      )
+      from ..QtGui import QGradient
+      return QGradient._cuteInside(address, self)
+
+    @painterPath.GET
+    def _getPainterPath(self) -> QPainterPath:
+      """
+      Reads Qt's data member 'QPainterPath
+      AreaRenderer::AreaPaintData::painterPath' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      AreaRenderer::AreaPaintData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QPainterPath
+      #      AreaRenderer::AreaPaintData::painterPath
+      address = self.uglySide.call(
+          'ritual_get_12AreaRenderer13AreaPaintData11painterPath',
+      )
+      from ..QtGui import QPainterPath
+      return QPainterPath._cuteInside(address, self)
+
+    @resolvedBorderWidth.GET
+    def _getResolvedBorderWidth(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      AreaRenderer::AreaPaintData::resolvedBorderWidth'.
+      """
+      #  reads the data member qreal
+      #      AreaRenderer::AreaPaintData::resolvedBorderWidth
+      return self.uglySide.call(
+          'ritual_get_12AreaRenderer13AreaPaintData19resolvedBorderWidth',
+      )
+
+    @resolvedBorderColor.GET
+    def _getResolvedBorderColor(self) -> QColor:
+      """
+      Reads Qt's data member 'QColor
+      AreaRenderer::AreaPaintData::resolvedBorderColor' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this AreaRenderer::AreaPaintData. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QColor
+      #      AreaRenderer::AreaPaintData::resolvedBorderColor
+      address = self.uglySide.call(
+          'ritual_get_12AreaRenderer13AreaPaintData19resolvedBorderColor',
+      )
+      from ..QtGui import QColor
+      return QColor._cuteInside(address, self)
+
+    @resolvedColor.GET
+    def _getResolvedColor(self) -> QColor:
+      """
+      Reads Qt's data member 'QColor
+      AreaRenderer::AreaPaintData::resolvedColor' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      AreaRenderer::AreaPaintData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QColor
+      #      AreaRenderer::AreaPaintData::resolvedColor
+      address = self.uglySide.call(
+          'ritual_get_12AreaRenderer13AreaPaintData13resolvedColor',
+      )
+      from ..QtGui import QColor
+      return QColor._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @gradient.SET
+    def _setGradient(self, value: QGradient) -> None:
+      """
+      Writes Qt's data member 'QGradient
+      AreaRenderer::AreaPaintData::gradient'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QGradient
+      if not isinstance(value, QGradient):
+        raise TypeException('gradient', value, QGradient)
+      #  writes the data member QGradient
+      #      AreaRenderer::AreaPaintData::gradient
+      self.uglySide.call(
+          'ritual_set_12AreaRenderer13AreaPaintData8gradient',
+          self._valueOf(value),
+      )
+
+    @painterPath.SET
+    def _setPainterPath(self, value: QPainterPath) -> None:
+      """
+      Writes Qt's data member 'QPainterPath
+      AreaRenderer::AreaPaintData::painterPath'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QPainterPath
+      if not isinstance(value, QPainterPath):
+        raise TypeException('painterPath', value, QPainterPath)
+      #  writes the data member QPainterPath
+      #      AreaRenderer::AreaPaintData::painterPath
+      self.uglySide.call(
+          'ritual_set_12AreaRenderer13AreaPaintData11painterPath',
+          self._valueOf(value),
+      )
+
+    @resolvedBorderWidth.SET
+    def _setResolvedBorderWidth(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      AreaRenderer::AreaPaintData::resolvedBorderWidth'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('resolvedBorderWidth', value, int, float)
+      #  writes the data member qreal
+      #      AreaRenderer::AreaPaintData::resolvedBorderWidth
+      self.uglySide.call(
+          'ritual_set_12AreaRenderer13AreaPaintData19resolvedBorderWidth',
+          value,
+      )
+
+    @resolvedBorderColor.SET
+    def _setResolvedBorderColor(self, value: QColor) -> None:
+      """
+      Writes Qt's data member 'QColor
+      AreaRenderer::AreaPaintData::resolvedBorderColor'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QColor
+      if not isinstance(value, QColor):
+        raise TypeException('resolvedBorderColor', value, QColor)
+      #  writes the data member QColor
+      #      AreaRenderer::AreaPaintData::resolvedBorderColor
+      self.uglySide.call(
+          'ritual_set_12AreaRenderer13AreaPaintData19resolvedBorderColor',
+          self._valueOf(value),
+      )
+
+    @resolvedColor.SET
+    def _setResolvedColor(self, value: QColor) -> None:
+      """
+      Writes Qt's data member 'QColor
+      AreaRenderer::AreaPaintData::resolvedColor'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QColor
+      if not isinstance(value, QColor):
+        raise TypeException('resolvedColor', value, QColor)
+      #  writes the data member QColor
+      #      AreaRenderer::AreaPaintData::resolvedColor
+      self.uglySide.call(
+          'ritual_set_12AreaRenderer13AreaPaintData13resolvedColor',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -185,9 +368,60 @@ class AreaRenderer(QQuickItem):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> AreaPaintData:
+      """
+      Gives a new AreaRenderer::AreaPaintData made by Qt's copy constructor:
+      a C++ AreaRenderer::AreaPaintData of its own, which Python owns,
+      holding what this one holds.
+      """
+      return AreaRenderer.AreaPaintData(self)
+
+    def __deepcopy__(self, memo: dict) -> AreaPaintData:
+      """As '__copy__': C++ copies a AreaRenderer::AreaPaintData whole."""
+      return AreaRenderer.AreaPaintData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'AreaRenderer::AreaPaintData::AreaPaintData()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/arearenderer-areapaintdata.html#AreaPaintData
+      """
+      #  AreaRenderer::AreaPaintData::AreaPaintData()
+      self._noteCreation(AreaRenderer.AreaPaintData, lambda: Rituals.call(
+          'ritual_ZN12AreaRenderer13AreaPaintDataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: AreaRenderer.AreaPaintData) -> None:
+      """
+      Notes what was given, for Qt's
+      'AreaRenderer::AreaPaintData::AreaPaintData(const
+      AreaRenderer::AreaPaintData &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/arearenderer-areapaintdata.html#AreaPaintData
+
+      Parameters
+      ----------
+
+      other : AreaRenderer.AreaPaintData
+        Passed on as a value: Qt reads the C++ AreaRenderer::AreaPaintData,
+        which stays Python's own.
+      """
+      #  AreaRenderer::AreaPaintData::AreaPaintData(const
+      #      AreaRenderer::AreaPaintData &other)
+      self._noteCreation(AreaRenderer.AreaPaintData, lambda: Rituals.call(
+          'ritual_ZN12AreaRenderer13AreaPaintDataC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -231,12 +465,121 @@ class AreaRenderer(QQuickItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's AreaRenderer, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_graph = Field()
+  m_currentShapePathIndex = Field()
+  m_areaPaintSnapshot = Field()
+  m_maxVertical = Field()
+  m_maxHorizontal = Field()
+  m_verticalOffset = Field()
+  m_horizontalOffset = Field()
+  m_areaWidth = Field()
+  m_areaHeight = Field()
+  m_tapHandler = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_graph.GET
+  def _getM_graph(self) -> Optional[QGraphsView]:
+    """
+    Reads Qt's data member 'QGraphsView * AreaRenderer::m_graph'.
+    """
+    #  reads the data member QGraphsView * AreaRenderer::m_graph
+    address = self.uglySide.call('ritual_get_12AreaRenderer7m_graph')
+    from . import QGraphsView
+    return QGraphsView._cuteAt(address)
+
+  @m_currentShapePathIndex.GET
+  def _getM_currentShapePathIndex(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype AreaRenderer::m_currentShapePathIndex'.
+    """
+    #  reads the data member qsizetype AreaRenderer::m_currentShapePathIndex
+    return self.uglySide.call(
+        'ritual_get_12AreaRenderer23m_currentShapePathIndex',
+    )
+
+  @m_areaPaintSnapshot.GET
+  def _getM_areaPaintSnapshot(self) -> QList[AreaPaintData]:
+    """
+    Reads Qt's data member 'AreaRenderer::PaintSnapshot
+    AreaRenderer::m_areaPaintSnapshot' in place: what it gives stands for the
+    member itself, and a change made through it changes this AreaRenderer. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member PaintSnapshot AreaRenderer::m_areaPaintSnapshot
+    address = self.uglySide.call(
+        'ritual_get_12AreaRenderer19m_areaPaintSnapshot',
+    )
+    return QList[AreaRenderer.AreaPaintData]._cuteInside(address, self)
+
+  @m_maxVertical.GET
+  def _getM_maxVertical(self) -> float:
+    """
+    Reads Qt's data member 'qreal AreaRenderer::m_maxVertical'.
+    """
+    #  reads the data member qreal AreaRenderer::m_maxVertical
+    return self.uglySide.call('ritual_get_12AreaRenderer13m_maxVertical')
+
+  @m_maxHorizontal.GET
+  def _getM_maxHorizontal(self) -> float:
+    """
+    Reads Qt's data member 'qreal AreaRenderer::m_maxHorizontal'.
+    """
+    #  reads the data member qreal AreaRenderer::m_maxHorizontal
+    return self.uglySide.call('ritual_get_12AreaRenderer15m_maxHorizontal')
+
+  @m_verticalOffset.GET
+  def _getM_verticalOffset(self) -> float:
+    """
+    Reads Qt's data member 'qreal AreaRenderer::m_verticalOffset'.
+    """
+    #  reads the data member qreal AreaRenderer::m_verticalOffset
+    return self.uglySide.call('ritual_get_12AreaRenderer16m_verticalOffset')
+
+  @m_horizontalOffset.GET
+  def _getM_horizontalOffset(self) -> float:
+    """
+    Reads Qt's data member 'qreal AreaRenderer::m_horizontalOffset'.
+    """
+    #  reads the data member qreal AreaRenderer::m_horizontalOffset
+    return self.uglySide.call(
+        'ritual_get_12AreaRenderer18m_horizontalOffset',
+    )
+
+  @m_areaWidth.GET
+  def _getM_areaWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal AreaRenderer::m_areaWidth'.
+    """
+    #  reads the data member qreal AreaRenderer::m_areaWidth
+    return self.uglySide.call('ritual_get_12AreaRenderer11m_areaWidth')
+
+  @m_areaHeight.GET
+  def _getM_areaHeight(self) -> float:
+    """
+    Reads Qt's data member 'qreal AreaRenderer::m_areaHeight'.
+    """
+    #  reads the data member qreal AreaRenderer::m_areaHeight
+    return self.uglySide.call('ritual_get_12AreaRenderer12m_areaHeight')
+
+  @m_tapHandler.GET
+  def _getM_tapHandler(self) -> Optional[QQuickTapHandler]:
+    """
+    Reads Qt's data member 'QQuickTapHandler * AreaRenderer::m_tapHandler'.
+    """
+    #  reads the data member QQuickTapHandler * AreaRenderer::m_tapHandler
+    address = self.uglySide.call('ritual_get_12AreaRenderer12m_tapHandler')
+    from ..QtQuick import QQuickTapHandler
+    return QQuickTapHandler._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -256,9 +599,187 @@ class AreaRenderer(QQuickItem):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @overload()
+  def paintSnapshot(self) -> QList[AreaPaintData]:
+    """
+    Calls Qt's 'PaintSnapshot AreaRenderer::paintSnapshot() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/arearenderer.html#paintSnapshot
+
+    Returns
+    -------
+
+    QList[AreaPaintData]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  PaintSnapshot AreaRenderer::paintSnapshot() const
+    address = self.uglySide.call('ritual_ZNK12AreaRenderer13paintSnapshotEv')
+    return QList[AreaRenderer.AreaPaintData]._cuteOwning(address)
+
+  @staticmethod
+  @overload(QList[AreaPaintData], QCanvasPainter)
+  @overload(QList[AreaPaintData], NoneType)
+  def paintSnapshot(
+      snapshot: QList[AreaPaintData],
+      p: Optional[QCanvasPainter],
+  ) -> None:
+    """
+    Calls Qt's 'void AreaRenderer::paintSnapshot(const PaintSnapshot
+    &snapshot, QCanvasPainter *p)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/arearenderer.html#paintSnapshot
+
+    Parameters
+    ----------
+
+    snapshot : QList[AreaPaintData]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    p : Optional[QCanvasPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void AreaRenderer::paintSnapshot(const PaintSnapshot &snapshot,
+    #      QCanvasPainter *p)
+    Rituals.call(
+        'ritual_ZN12AreaRenderer13paintSnapshotERK5QListINS_13AreaPaintData'
+        'EEP14QCanvasPainter',
+        CuteMixin._valueOf(snapshot), CuteMixin._addressOf(p),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_graph.SET
+  def _setM_graph(self, value: QGraphsView) -> None:
+    """
+    Writes Qt's data member 'QGraphsView * AreaRenderer::m_graph'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QGraphsView
+    if not isinstance(value, (QGraphsView, NoneType)):
+      raise TypeException('m_graph', value, QGraphsView, NoneType)
+    #  writes the data member QGraphsView * AreaRenderer::m_graph
+    self.uglySide.call(
+        'ritual_set_12AreaRenderer7m_graph', self._addressOf(value),
+    )
+
+  @m_currentShapePathIndex.SET
+  def _setM_currentShapePathIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype
+    AreaRenderer::m_currentShapePathIndex'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currentShapePathIndex', value, int)
+    #  writes the data member qsizetype AreaRenderer::m_currentShapePathIndex
+    self.uglySide.call(
+        'ritual_set_12AreaRenderer23m_currentShapePathIndex', value,
+    )
+
+  @m_areaPaintSnapshot.SET
+  def _setM_areaPaintSnapshot(self, value: QList[AreaPaintData]) -> None:
+    """
+    Writes Qt's data member 'AreaRenderer::PaintSnapshot
+    AreaRenderer::m_areaPaintSnapshot'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[AreaRenderer.AreaPaintData](value)
+    if not isinstance(value, QList[AreaRenderer.AreaPaintData]):
+      raise TypeException(
+          'm_areaPaintSnapshot', value, QList[AreaRenderer.AreaPaintData])
+    #  writes the data member PaintSnapshot AreaRenderer::m_areaPaintSnapshot
+    self.uglySide.call(
+        'ritual_set_12AreaRenderer19m_areaPaintSnapshot',
+        self._valueOf(value),
+    )
+
+  @m_maxVertical.SET
+  def _setM_maxVertical(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AreaRenderer::m_maxVertical'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxVertical', value, int, float)
+    #  writes the data member qreal AreaRenderer::m_maxVertical
+    self.uglySide.call('ritual_set_12AreaRenderer13m_maxVertical', value)
+
+  @m_maxHorizontal.SET
+  def _setM_maxHorizontal(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AreaRenderer::m_maxHorizontal'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxHorizontal', value, int, float)
+    #  writes the data member qreal AreaRenderer::m_maxHorizontal
+    self.uglySide.call('ritual_set_12AreaRenderer15m_maxHorizontal', value)
+
+  @m_verticalOffset.SET
+  def _setM_verticalOffset(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AreaRenderer::m_verticalOffset'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_verticalOffset', value, int, float)
+    #  writes the data member qreal AreaRenderer::m_verticalOffset
+    self.uglySide.call('ritual_set_12AreaRenderer16m_verticalOffset', value)
+
+  @m_horizontalOffset.SET
+  def _setM_horizontalOffset(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AreaRenderer::m_horizontalOffset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_horizontalOffset', value, int, float)
+    #  writes the data member qreal AreaRenderer::m_horizontalOffset
+    self.uglySide.call(
+        'ritual_set_12AreaRenderer18m_horizontalOffset', value,
+    )
+
+  @m_areaWidth.SET
+  def _setM_areaWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AreaRenderer::m_areaWidth'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_areaWidth', value, int, float)
+    #  writes the data member qreal AreaRenderer::m_areaWidth
+    self.uglySide.call('ritual_set_12AreaRenderer11m_areaWidth', value)
+
+  @m_areaHeight.SET
+  def _setM_areaHeight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AreaRenderer::m_areaHeight'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_areaHeight', value, int, float)
+    #  writes the data member qreal AreaRenderer::m_areaHeight
+    self.uglySide.call('ritual_set_12AreaRenderer12m_areaHeight', value)
+
+  @m_tapHandler.SET
+  def _setM_tapHandler(self, value: QQuickTapHandler) -> None:
+    """
+    Writes Qt's data member 'QQuickTapHandler * AreaRenderer::m_tapHandler'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickTapHandler
+    if not isinstance(value, (QQuickTapHandler, NoneType)):
+      raise TypeException('m_tapHandler', value, QQuickTapHandler, NoneType)
+    #  writes the data member QQuickTapHandler * AreaRenderer::m_tapHandler
+    self.uglySide.call(
+        'ritual_set_12AreaRenderer12m_tapHandler', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -582,23 +1103,6 @@ class AreaRenderer(QQuickItem):
         "'AreaRenderer::pointInArea(QPoint, QAreaSeries*) const', which "
         "Qt's source does not mark for use from outside Qt and has no code "
         "for that could be taken.")
-
-  @staticmethod
-  def paintSnapshot(*__, **_) -> Never:
-    """
-    - Qt's 'PaintSnapshot AreaRenderer::paintSnapshot() const': gives a type
-      Python has no way to take yet.
-    - Qt's 'void AreaRenderer::paintSnapshot(const PaintSnapshot &snapshot,
-      QCanvasPainter *p)': names 'AreaRenderer::PaintSnapshot', which has no
-      cute class yet.
-    """
-    raise NotImplementedError(
-        "'AreaRenderer.paintSnapshot' has no cute function yet. Qt's "
-        "'PaintSnapshot AreaRenderer::paintSnapshot() const': gives a type "
-        "Python has no way to take yet. Qt's 'void "
-        "AreaRenderer::paintSnapshot(const PaintSnapshot &snapshot, "
-        "QCanvasPainter *p)': names 'AreaRenderer::PaintSnapshot', which "
-        "has no cute class yet.")
 
   @staticmethod
   def pointInArea(*__, **_) -> Never:

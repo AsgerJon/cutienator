@@ -44,7 +44,7 @@ class QModbusRequest(QModbusPdu):
 
   Every function of Qt's QModbusRequest that has a ritual and that Python can
   call so far, 2 names in all: 'minimumDataSize', 'calculateDataSize'. It can
-  be made from Python, in 3 ways; see '__init__'.
+  be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,7 +57,7 @@ class QModbusRequest(QModbusPdu):
   What has no ritual
   ------------------
 
-  1 of the 8 functions Qt declares: 1 a template.
+  1 of the 9 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -174,6 +174,18 @@ class QModbusRequest(QModbusPdu):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QModbusRequest:
+    """
+    Gives a new QModbusRequest made by Qt's copy constructor: a C++
+    QModbusRequest of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QModbusRequest(self)
+
+  def __deepcopy__(self, memo: dict) -> QModbusRequest:
+    """As '__copy__': C++ copies a QModbusRequest whole."""
+    return QModbusRequest(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -189,6 +201,26 @@ class QModbusRequest(QModbusPdu):
     #  QModbusRequest::QModbusRequest()
     self._noteCreation(QModbusRequest, lambda: Rituals.call(
         'ritual_ZN14QModbusRequestC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QModbusRequest) -> None:
+    """
+    Notes what was given, for Qt's 'QModbusRequest::QModbusRequest(const
+    QModbusRequest &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmodbusrequest.html#QModbusRequest
+
+    Parameters
+    ----------
+
+    other : QModbusRequest
+      Passed on as a value: Qt reads the C++ QModbusRequest, which stays
+      Python's own.
+    """
+    #  QModbusRequest::QModbusRequest(const QModbusRequest &other)
+    self._noteCreation(QModbusRequest, lambda: Rituals.call(
+        'ritual_ZN14QModbusRequestC1ERKS_', self._valueOf(other),
     ))
 
   @overload(QModbusPdu)

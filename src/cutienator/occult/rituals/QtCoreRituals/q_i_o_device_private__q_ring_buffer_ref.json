@@ -84,6 +84,15 @@
     "ritual_ZNK16QIODevicePrivate14QRingBufferRef11canReadLineEv": [
       "bool", "address"
     ],
-    "ritual_ZN16QIODevicePrivate14QRingBufferRefD1Ev": ["nothing", "address"]
+    "ritual_ZN16QIODevicePrivate14QRingBufferRefD1Ev": ["nothing", "address"],
+    "ritual_ZN16QIODevicePrivate14QRingBufferRefC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_16QIODevicePrivate14QRingBufferRef5m_buf": [
+      "address", "address"
+    ],
+    "ritual_set_16QIODevicePrivate14QRingBufferRef5m_buf": [
+      "nothing", "address", "address"
+    ]
   }
 }

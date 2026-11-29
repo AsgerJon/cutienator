@@ -13,10 +13,11 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtGui import QVector3D
@@ -43,7 +44,7 @@ class QGeometry(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DCore::QGeometry that has a ritual and that
-  Python can call so far, 12 names in all: 'metaObject', 'tr',
+  Python can call so far, 13 names in all: 'metaObject', 'tr', 'attributes',
   'addAttribute', 'removeAttribute', 'boundingVolumePositionAttribute',
   'minExtent', 'maxExtent', 'setBoundingVolumePositionAttribute',
   'boundingVolumePositionAttributeChanged', 'minExtentChanged',
@@ -59,8 +60,6 @@ class QGeometry(Qt3DCore.QNode):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DCore::QGeometry::~QGeometry()': the destructor: Python never
     removes a C++ Qt3DCore::QGeometry.
-  - Qt's 'QList<QAttribute *> Qt3DCore::QGeometry::attributes() const': gives
-    a type Python has no way to take yet.
   - Qt's 'const QGeometryPrivate *Qt3DCore::QGeometry::d_func() const': takes
     in Python what 'QGeometryPrivate *Qt3DCore::QGeometry::d_func()' takes.
 
@@ -83,9 +82,6 @@ class QGeometry(Qt3DCore.QNode):
   - Qt tells when it has removed the C++ Qt3DCore::QGeometry. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DCore::QGeometry that has no cute function yet,
-    'attributes', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -179,6 +175,24 @@ class QGeometry(Qt3DCore.QNode):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def attributes(self) -> QList[Qt3DCore.QAttribute]:
+    """
+    Calls Qt's 'QList<QAttribute *> Qt3DCore::QGeometry::attributes() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qgeometry.html#attributes
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QAttribute]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QAttribute *> Qt3DCore::QGeometry::attributes() const
+    address = self.uglySide.call(
+        'ritual_ZNK8Qt3DCore9QGeometry10attributesEv',
+    )
+    return QList[Qt3DCore.QAttribute]._cuteOwning(address)
 
   def boundingVolumePositionAttribute(self) -> Optional[Qt3DCore.QAttribute]:
     """
@@ -499,14 +513,3 @@ class QGeometry(Qt3DCore.QNode):
     #  QGeometryPrivate *Qt3DCore::QGeometry::d_func()
     address = self.uglySide.call('ritual_ZN8Qt3DCore9QGeometry6d_funcEv')
     return Qt3DCore.QGeometryPrivate._cuteAt(address)
-
-  @staticmethod
-  def attributes(*__, **_) -> Never:
-    """
-    Qt's 'QList<QAttribute *> Qt3DCore::QGeometry::attributes() const': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.QGeometry.attributes' has no cute function yet. Qt's "
-        "'QList<QAttribute *> Qt3DCore::QGeometry::attributes() const': "
-        "gives a type Python has no way to take yet.")

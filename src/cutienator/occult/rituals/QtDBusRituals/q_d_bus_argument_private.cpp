@@ -111,3 +111,73 @@ QDBusArgumentPrivate *ritual_ZN20QDBusArgumentPrivate1dER13QDBusArgument(
 }
 
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_DBUS)
+
+//  reads the data member DBusMessage * QDBusArgumentPrivate::message
+extern "C" Q_DECL_EXPORT
+DBusMessage *ritual_get_20QDBusArgumentPrivate7message(
+    QDBusArgumentPrivate *self) {
+  return self->message;
+}
+
+//  writes the data member DBusMessage * QDBusArgumentPrivate::message
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDBusArgumentPrivate7message(
+    QDBusArgumentPrivate *self,
+    DBusMessage *value) {
+  self->message = value;
+}
+
+//  reads the data member QAtomicInt QDBusArgumentPrivate::ref
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_20QDBusArgumentPrivate3ref(
+    QDBusArgumentPrivate *self) {
+  return &self->ref;
+}
+
+//  writes the data member QAtomicInt QDBusArgumentPrivate::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDBusArgumentPrivate3ref(
+    QDBusArgumentPrivate *self,
+    const QAtomicInt *value) {
+  self->ref = *value;
+}
+
+//  reads the data member QDBusConnection::ConnectionCapabilities
+//      QDBusArgumentPrivate::capabilities
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QDBusArgumentPrivate12capabilities(
+    QDBusArgumentPrivate *self) {
+  return static_cast<int>(self->capabilities.toInt());
+}
+
+//  writes the data member QDBusConnection::ConnectionCapabilities
+//      QDBusArgumentPrivate::capabilities
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDBusArgumentPrivate12capabilities(
+    QDBusArgumentPrivate *self,
+    int value) {
+  self->capabilities = QFlags<QDBusConnection::ConnectionCapability>::fromInt(value);
+}
+
+//  reads the data member Direction QDBusArgumentPrivate::direction
+extern "C" Q_DECL_EXPORT
+QDBusArgumentPrivate::Direction ritual_get_20QDBusArgumentPrivate9direction(
+    QDBusArgumentPrivate *self) {
+  return self->direction;
+}
+
+//  writes the data member Direction QDBusArgumentPrivate::direction
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDBusArgumentPrivate9direction(
+    QDBusArgumentPrivate *self,
+    QDBusArgumentPrivate::Direction value) {
+  self->direction = value;
+}
+
+#endif  // !defined(QT_NO_DBUS)

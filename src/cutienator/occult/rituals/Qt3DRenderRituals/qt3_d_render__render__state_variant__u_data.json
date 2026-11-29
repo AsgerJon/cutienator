@@ -14,6 +14,132 @@
     ],
     "ritual_ZN10Qt3DRender6Render12StateVariant6u_DataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12StateVariant6u_Data22blendEquationArguments": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12StateVariant6u_Data22blendEquationArguments": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12StateVariant6u_Data13blendEquation": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12StateVariant6u_Data13blendEquation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12StateVariant6u_Data9alphaFunc": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12StateVariant6u_Data9alphaFunc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12StateVariant6u_Data11msaaEnabled": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12StateVariant6u_Data11msaaEnabled": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12StateVariant6u_Data10depthRange": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12StateVariant6u_Data10depthRange": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12StateVariant6u_Data9depthTest": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12StateVariant6u_Data9depthTest": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12StateVariant6u_Data11noDepthMask": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12StateVariant6u_Data11noDepthMask": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12StateVariant6u_Data8cullFace": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12StateVariant6u_Data8cullFace": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12StateVariant6u_Data9frontFace": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12StateVariant6u_Data9frontFace": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12StateVariant6u_Data9dithering": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12StateVariant6u_Data9dithering": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12StateVariant6u_Data11scissorTest": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12StateVariant6u_Data11scissorTest": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12StateVariant6u_Data11stencilTest": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12StateVariant6u_Data11stencilTest": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12StateVariant6u_Data13alphaCoverage": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12StateVariant6u_Data13alphaCoverage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12StateVariant6u_Data9pointSize": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12StateVariant6u_Data9pointSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12StateVariant6u_Data13polygonOffset": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12StateVariant6u_Data13polygonOffset": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12StateVariant6u_Data9colorMask": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12StateVariant6u_Data9colorMask": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12StateVariant6u_Data9clipPlane": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12StateVariant6u_Data9clipPlane": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12StateVariant6u_Data15seamlessCubemap": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12StateVariant6u_Data15seamlessCubemap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12StateVariant6u_Data9stencilOp": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12StateVariant6u_Data9stencilOp": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12StateVariant6u_Data11stencilMask": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12StateVariant6u_Data11stencilMask": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12StateVariant6u_Data9lineWidth": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12StateVariant6u_Data9lineWidth": [
+      "nothing", "address", "address"
     ]
   }
 }

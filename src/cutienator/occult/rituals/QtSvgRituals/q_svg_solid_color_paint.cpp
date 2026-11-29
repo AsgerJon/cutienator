@@ -93,3 +93,54 @@ QSvgPaintServer::Type ritual_own_ZNK19QSvgSolidColorPaint4typeEv(
     const QSvgSolidColorPaint *self) {
   return self->QSvgSolidColorPaint::type();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qpen.h>
+
+//  reads the data member QColor QSvgSolidColorPaint::m_solidColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_19QSvgSolidColorPaint12m_solidColor(
+    QSvgSolidColorPaint *self) {
+  return &self->m_solidColor;
+}
+
+//  writes the data member QColor QSvgSolidColorPaint::m_solidColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSvgSolidColorPaint12m_solidColor(
+    QSvgSolidColorPaint *self,
+    const QColor *value) {
+  self->m_solidColor = *value;
+}
+
+//  reads the data member QBrush QSvgSolidColorPaint::m_oldFill
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_19QSvgSolidColorPaint9m_oldFill(
+    QSvgSolidColorPaint *self) {
+  return &self->m_oldFill;
+}
+
+//  writes the data member QBrush QSvgSolidColorPaint::m_oldFill
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSvgSolidColorPaint9m_oldFill(
+    QSvgSolidColorPaint *self,
+    const QBrush *value) {
+  self->m_oldFill = *value;
+}
+
+//  reads the data member QPen QSvgSolidColorPaint::m_oldStroke
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_19QSvgSolidColorPaint11m_oldStroke(
+    QSvgSolidColorPaint *self) {
+  return &self->m_oldStroke;
+}
+
+//  writes the data member QPen QSvgSolidColorPaint::m_oldStroke
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSvgSolidColorPaint11m_oldStroke(
+    QSvgSolidColorPaint *self,
+    const QPen *value) {
+  self->m_oldStroke = *value;
+}

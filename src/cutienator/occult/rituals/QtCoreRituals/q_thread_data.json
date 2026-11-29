@@ -10,6 +10,22 @@
     "ritual_ZN11QThreadData3refEv": ["nothing", "address"],
     "ritual_ZNK11QThreadData18hasEventDispatcherEv": ["bool", "address"],
     "ritual_ZN11QThreadData13canWaitLockedEv": ["bool", "address"],
-    "ritual_ZN11QThreadData11clearEventsEv": ["nothing", "address"]
+    "ritual_ZN11QThreadData11clearEventsEv": ["nothing", "address"],
+    "ritual_get_11QThreadData4_ref": ["address", "address"],
+    "ritual_set_11QThreadData4_ref": ["nothing", "address", "address"],
+    "ritual_get_11QThreadData9loopLevel": ["int", "address"],
+    "ritual_set_11QThreadData9loopLevel": ["nothing", "address", "int"],
+    "ritual_get_11QThreadData10scopeLevel": ["int", "address"],
+    "ritual_set_11QThreadData10scopeLevel": ["nothing", "address", "int"],
+    "ritual_get_11QThreadData7quitNow": ["bool", "address"],
+    "ritual_set_11QThreadData7quitNow": ["nothing", "address", "bool"],
+    "ritual_get_11QThreadData7canWait": ["bool", "address"],
+    "ritual_set_11QThreadData7canWait": ["nothing", "address", "bool"],
+    "ritual_get_11QThreadData9isAdopted": ["bool", "address"],
+    "ritual_set_11QThreadData9isAdopted": ["nothing", "address", "bool"],
+    "ritual_get_11QThreadData23requiresCoreApplication": ["bool", "address"],
+    "ritual_set_11QThreadData23requiresCoreApplication": [
+      "nothing", "address", "bool"
+    ]
   }
 }

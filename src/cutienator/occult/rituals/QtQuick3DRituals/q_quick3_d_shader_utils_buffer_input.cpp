@@ -448,3 +448,52 @@ QQuick3DShaderUtilsBuffer *ritual_own_ZNK30QQuick3DShaderUtilsBufferInput8buffer
     int idx) {
   return self->QQuick3DShaderUtilsBufferInput::bufferAt(idx);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendercommands_p.h>
+
+//  reads the data member QSSGApplyBufferValue
+//      QQuick3DShaderUtilsBufferInput::command
+extern "C" Q_DECL_EXPORT
+QSSGApplyBufferValue *ritual_get_30QQuick3DShaderUtilsBufferInput7command(
+    QQuick3DShaderUtilsBufferInput *self) {
+  return &self->command;
+}
+
+//  writes the data member QSSGApplyBufferValue
+//      QQuick3DShaderUtilsBufferInput::command
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DShaderUtilsBufferInput7command(
+    QQuick3DShaderUtilsBufferInput *self,
+    const QSSGApplyBufferValue *value) {
+  self->command = *value;
+}
+
+//  reads the data member QByteArray &
+//      QQuick3DShaderUtilsBufferInput::sampler
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_30QQuick3DShaderUtilsBufferInput7sampler(
+    QQuick3DShaderUtilsBufferInput *self) {
+  return &(self->sampler);
+}
+
+//  reads the data member QQuick3DShaderUtilsBuffer *
+//      QQuick3DShaderUtilsBufferInput::m_buffer
+extern "C" Q_DECL_EXPORT
+QQuick3DShaderUtilsBuffer *ritual_get_30QQuick3DShaderUtilsBufferInput8m_buffer(
+    QQuick3DShaderUtilsBufferInput *self) {
+  return self->m_buffer;
+}
+
+//  writes the data member QQuick3DShaderUtilsBuffer *
+//      QQuick3DShaderUtilsBufferInput::m_buffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DShaderUtilsBufferInput8m_buffer(
+    QQuick3DShaderUtilsBufferInput *self,
+    QQuick3DShaderUtilsBuffer *value) {
+  self->m_buffer = value;
+}

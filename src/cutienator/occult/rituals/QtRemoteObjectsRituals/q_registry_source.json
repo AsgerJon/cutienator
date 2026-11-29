@@ -33,6 +33,10 @@
     "ritual_ZN15QRegistrySource12removeServerERK4QUrl": [
       "nothing", "address", "address"
     ],
-    "ritual_take_QRegistrySource": ["bool", "address", "chars", "address"]
+    "ritual_take_QRegistrySource": ["bool", "address", "chars", "address"],
+    "ritual_get_15QRegistrySource17m_sourceLocations": ["address", "address"],
+    "ritual_set_15QRegistrySource17m_sourceLocations": [
+      "nothing", "address", "address"
+    ]
   }
 }

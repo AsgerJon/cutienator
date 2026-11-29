@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -57,7 +59,9 @@ class QFileInfoGatherer(QThread):
   'list', 'fetchExtendedInformation', 'updateFile', 'setResolveSymlinks',
   'setIconProvider', 'driveAdded', 'driveRemoved', 'event', 'run',
   'getFileInfos', 'createWatcher'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QFileInfoGatherer that Python can read
+  are attributes, 3 in all: 'm_watcher', 'm_iconProvider', 'm_watching'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -165,12 +169,54 @@ class QFileInfoGatherer(QThread):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFileInfoGatherer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_watcher = Field()
+  m_iconProvider = Field()
+  m_watching = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_watcher.GET
+  def _getM_watcher(self) -> Optional[QFileSystemWatcher]:
+    """
+    Reads Qt's data member 'QFileSystemWatcher *
+    QFileInfoGatherer::m_watcher'.
+    """
+    #  reads the data member QFileSystemWatcher *
+    #      QFileInfoGatherer::m_watcher
+    address = self.uglySide.call('ritual_get_17QFileInfoGatherer9m_watcher')
+    from ..QtCore import QFileSystemWatcher
+    return QFileSystemWatcher._cuteAt(address)
+
+  @m_iconProvider.GET
+  def _getM_iconProvider(self) -> Optional[QAbstractFileIconProvider]:
+    """
+    Reads Qt's data member 'QAbstractFileIconProvider *
+    QFileInfoGatherer::m_iconProvider'.
+    """
+    #  reads the data member QAbstractFileIconProvider *
+    #      QFileInfoGatherer::m_iconProvider
+    address = self.uglySide.call(
+        'ritual_get_17QFileInfoGatherer14m_iconProvider',
+    )
+    from . import QAbstractFileIconProvider
+    return QAbstractFileIconProvider._cuteAt(address)
+
+  @m_watching.GET
+  def _getM_watching(self) -> bool:
+    """
+    Reads Qt's data member 'bool QFileInfoGatherer::m_watching'.
+    """
+    #  reads the data member bool QFileInfoGatherer::m_watching
+    return self.uglySide.call('ritual_get_17QFileInfoGatherer10m_watching')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -307,6 +353,51 @@ class QFileInfoGatherer(QThread):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_watcher.SET
+  def _setM_watcher(self, value: QFileSystemWatcher) -> None:
+    """
+    Writes Qt's data member 'QFileSystemWatcher *
+    QFileInfoGatherer::m_watcher'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QFileSystemWatcher
+    if not isinstance(value, (QFileSystemWatcher, NoneType)):
+      raise TypeException('m_watcher', value, QFileSystemWatcher, NoneType)
+    #  writes the data member QFileSystemWatcher *
+    #      QFileInfoGatherer::m_watcher
+    self.uglySide.call(
+        'ritual_set_17QFileInfoGatherer9m_watcher', self._addressOf(value),
+    )
+
+  @m_iconProvider.SET
+  def _setM_iconProvider(self, value: QAbstractFileIconProvider) -> None:
+    """
+    Writes Qt's data member 'QAbstractFileIconProvider *
+    QFileInfoGatherer::m_iconProvider'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QAbstractFileIconProvider
+    if not isinstance(value, (QAbstractFileIconProvider, NoneType)):
+      raise TypeException(
+          'm_iconProvider', value, QAbstractFileIconProvider, NoneType)
+    #  writes the data member QAbstractFileIconProvider *
+    #      QFileInfoGatherer::m_iconProvider
+    self.uglySide.call(
+        'ritual_set_17QFileInfoGatherer14m_iconProvider',
+        self._addressOf(value),
+    )
+
+  @m_watching.SET
+  def _setM_watching(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QFileInfoGatherer::m_watching'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_watching', value, bool)
+    #  writes the data member bool QFileInfoGatherer::m_watching
+    self.uglySide.call('ritual_set_17QFileInfoGatherer10m_watching', value)
 
   @overload(bool)
   def setWatching(self, v: bool) -> None:

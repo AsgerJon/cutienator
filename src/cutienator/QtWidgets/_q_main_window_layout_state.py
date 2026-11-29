@@ -15,10 +15,14 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -50,8 +54,10 @@ class QMainWindowLayoutState(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QMainWindowLayoutState that has a ritual and that
   Python can call so far, 7 names in all: 'deleteCentralWidgetItem',
   'itemAt', 'contains', 'setCentralWidget', 'centralWidget', 'clear',
-  'isValid'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'isValid'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QMainWindowLayoutState that Python can read are attributes,
+  4 in all: 'rect', 'mainWindow', 'toolBarAreaLayout', 'dockAreaLayout'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,7 +69,7 @@ class QMainWindowLayoutState(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  24 of the 32 functions Qt declares: 5 leans on 'QDockWidgetGroupWindow; 4
+  24 of the 33 functions Qt declares: 5 leans on 'QDockWidgetGroupWindow; 4
   cannot be called and cannot be called through the meta-object and cannot be
   copied; 4 leans on 'QDockAreaLayoutItem; 3 leans on 'QDockAreaLayout; 3
   leans on 'QSize QDockAreaLayout; 2 leans on 'QToolBarAreaLayout; 1 Qt's
@@ -86,11 +92,11 @@ class QMainWindowLayoutState(CuteMixin, metaclass=MetaCute):
   - A function giving a QMainWindowLayoutState back gives a copy the ritual
     made for Python, in a new cute QMainWindowLayoutState.
   - Each name of Qt's QMainWindowLayoutState that has no cute function yet,
-    '__init__', 'apply', 'checkFormat', 'deleteAllLayoutItems', 'fitLayout',
-    'fits', 'gapIndex', 'gapRect', 'indexOf', 'insertGap', 'item',
-    'itemRect', 'minimumSize', 'plug', 'remove', 'restoreState', 'saveState',
-    'sizeHint', 'takeAt', 'unplug', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'apply', 'checkFormat', 'deleteAllLayoutItems', 'fitLayout', 'fits',
+    'gapIndex', 'gapRect', 'indexOf', 'insertGap', 'item', 'itemRect',
+    'minimumSize', 'plug', 'remove', 'restoreState', 'saveState', 'sizeHint',
+    'takeAt', 'unplug', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QMainWindowLayoutState, each a class in here
@@ -133,12 +139,79 @@ class QMainWindowLayoutState(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMainWindowLayoutState, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  rect = Field()
+  mainWindow = Field()
+  toolBarAreaLayout = Field()
+  dockAreaLayout = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @rect.GET
+  def _getRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QMainWindowLayoutState::rect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QMainWindowLayoutState. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QRect QMainWindowLayoutState::rect
+    address = self.uglySide.call('ritual_get_22QMainWindowLayoutState4rect')
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @mainWindow.GET
+  def _getMainWindow(self) -> Optional[QMainWindow]:
+    """
+    Reads Qt's data member 'QMainWindow *
+    QMainWindowLayoutState::mainWindow'.
+    """
+    #  reads the data member QMainWindow * QMainWindowLayoutState::mainWindow
+    address = self.uglySide.call(
+        'ritual_get_22QMainWindowLayoutState10mainWindow',
+    )
+    from . import QMainWindow
+    return QMainWindow._cuteAt(address)
+
+  @toolBarAreaLayout.GET
+  def _getToolBarAreaLayout(self) -> QToolBarAreaLayout:
+    """
+    Reads Qt's data member 'QToolBarAreaLayout
+    QMainWindowLayoutState::toolBarAreaLayout' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QMainWindowLayoutState. It keeps this object alive while it is held.
+    """
+    #  reads the data member QToolBarAreaLayout
+    #      QMainWindowLayoutState::toolBarAreaLayout
+    address = self.uglySide.call(
+        'ritual_get_22QMainWindowLayoutState17toolBarAreaLayout',
+    )
+    from . import QToolBarAreaLayout
+    return QToolBarAreaLayout._cuteInside(address, self)
+
+  @dockAreaLayout.GET
+  def _getDockAreaLayout(self) -> QDockAreaLayout:
+    """
+    Reads Qt's data member 'QDockAreaLayout
+    QMainWindowLayoutState::dockAreaLayout' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QMainWindowLayoutState. It keeps this object alive while it is held.
+    """
+    #  reads the data member QDockAreaLayout
+    #      QMainWindowLayoutState::dockAreaLayout
+    address = self.uglySide.call(
+        'ritual_get_22QMainWindowLayoutState14dockAreaLayout',
+    )
+    from . import QDockAreaLayout
+    return QDockAreaLayout._cuteInside(address, self)
 
   @overload(int)
   def itemAt(self, index: int) -> Tuple[Optional[QLayoutItem], int]:
@@ -229,6 +302,71 @@ class QMainWindowLayoutState(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @rect.SET
+  def _setRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QMainWindowLayoutState::rect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('rect', value, QRect)
+    #  writes the data member QRect QMainWindowLayoutState::rect
+    self.uglySide.call(
+        'ritual_set_22QMainWindowLayoutState4rect', self._valueOf(value),
+    )
+
+  @mainWindow.SET
+  def _setMainWindow(self, value: QMainWindow) -> None:
+    """
+    Writes Qt's data member 'QMainWindow *
+    QMainWindowLayoutState::mainWindow'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QMainWindow
+    if not isinstance(value, (QMainWindow, NoneType)):
+      raise TypeException('mainWindow', value, QMainWindow, NoneType)
+    #  writes the data member QMainWindow *
+    #      QMainWindowLayoutState::mainWindow
+    self.uglySide.call(
+        'ritual_set_22QMainWindowLayoutState10mainWindow',
+        self._addressOf(value),
+    )
+
+  @toolBarAreaLayout.SET
+  def _setToolBarAreaLayout(self, value: QToolBarAreaLayout) -> None:
+    """
+    Writes Qt's data member 'QToolBarAreaLayout
+    QMainWindowLayoutState::toolBarAreaLayout'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QToolBarAreaLayout
+    if not isinstance(value, QToolBarAreaLayout):
+      raise TypeException('toolBarAreaLayout', value, QToolBarAreaLayout)
+    #  writes the data member QToolBarAreaLayout
+    #      QMainWindowLayoutState::toolBarAreaLayout
+    self.uglySide.call(
+        'ritual_set_22QMainWindowLayoutState17toolBarAreaLayout',
+        self._valueOf(value),
+    )
+
+  @dockAreaLayout.SET
+  def _setDockAreaLayout(self, value: QDockAreaLayout) -> None:
+    """
+    Writes Qt's data member 'QDockAreaLayout
+    QMainWindowLayoutState::dockAreaLayout'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QDockAreaLayout
+    if not isinstance(value, QDockAreaLayout):
+      raise TypeException('dockAreaLayout', value, QDockAreaLayout)
+    #  writes the data member QDockAreaLayout
+    #      QMainWindowLayoutState::dockAreaLayout
+    self.uglySide.call(
+        'ritual_set_22QMainWindowLayoutState14dockAreaLayout',
+        self._valueOf(value),
+    )
+
   @overload(QWidget)
   @overload(NoneType)
   def setCentralWidget(self, widget: Optional[QWidget]) -> None:
@@ -260,31 +398,44 @@ class QMainWindowLayoutState(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMainWindowLayoutState:
+    """
+    Gives a new QMainWindowLayoutState made by Qt's copy constructor: a C++
+    QMainWindowLayoutState of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QMainWindowLayoutState(self)
+
+  def __deepcopy__(self, memo: dict) -> QMainWindowLayoutState:
+    """As '__copy__': C++ copies a QMainWindowLayoutState whole."""
+    return QMainWindowLayoutState(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QMainWindowLayoutState) -> None:
     """
-    Qt's 'QMainWindowLayoutState::QMainWindowLayoutState(QMainWindow *win)':
-    cannot be called and cannot be called through the meta-object and cannot
-    be copied: no header file has its code, Qt's source does not mark it or
-    its class for use from outside Qt or writes it 'inline' or nowhere, and
-    it is no signal, slot or invokable function giving back nothing, of a
-    class built on QObject, and Qt's source has no code for it that could be
-    told from the rest.
+    Notes what was given, for Qt's
+    'QMainWindowLayoutState::QMainWindowLayoutState(const
+    QMainWindowLayoutState &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmainwindowlayoutstate.html#QMainWindowLayoutState
+
+    Parameters
+    ----------
+
+    other : QMainWindowLayoutState
+      Passed on as a value: Qt reads the C++ QMainWindowLayoutState, which
+      stays Python's own.
     """
-    raise NotImplementedError(
-        "'QMainWindowLayoutState.__init__' has no cute function yet. Qt's "
-        "'QMainWindowLayoutState::QMainWindowLayoutState(QMainWindow "
-        "*win)': cannot be called and cannot be called through the "
-        "meta-object and cannot be copied: no header file has its code, "
-        "Qt's source does not mark it or its class for use from outside Qt "
-        "or writes it 'inline' or nowhere, and it is no signal, slot or "
-        "invokable function giving back nothing, of a class built on "
-        "QObject, and Qt's source has no code for it that could be told "
-        "from the rest.")
+    #  QMainWindowLayoutState::QMainWindowLayoutState(const
+    #      QMainWindowLayoutState &other)
+    self._noteCreation(QMainWindowLayoutState, lambda: Rituals.call(
+        'ritual_ZN22QMainWindowLayoutStateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

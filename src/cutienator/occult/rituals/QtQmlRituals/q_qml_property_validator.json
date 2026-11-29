@@ -38,6 +38,27 @@
     "ritual_ZNK21QQmlPropertyValidator12resolvedTypeEi": [
       "address", "address", "int"
     ],
-    "ritual_ZN21QQmlPropertyValidatorD1Ev": ["nothing", "address"]
+    "ritual_ZN21QQmlPropertyValidatorD1Ev": ["nothing", "address"],
+    "ritual_ZN21QQmlPropertyValidatorC1ERKS_": ["address", "address"],
+    "ritual_get_21QQmlPropertyValidator12m_typeLoader": [
+      "address", "address"
+    ],
+    "ritual_set_21QQmlPropertyValidator12m_typeLoader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQmlPropertyValidator7imports": ["address", "address"],
+    "ritual_set_21QQmlPropertyValidator7imports": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQmlPropertyValidator7qmlUnit": ["address", "address"],
+    "ritual_set_21QQmlPropertyValidator7qmlUnit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQmlPropertyValidator14propertyCaches": [
+      "address", "address"
+    ],
+    "ritual_get_21QQmlPropertyValidator28bindingPropertyDataPerObject": [
+      "address", "address"
+    ]
   }
 }

@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,7 +46,10 @@ class QRegularExpressionMatchIteratorRangeBasedForIterator(CuteMixin, metaclass=
   Every function of Qt's
   QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator that has a
   ritual and that Python can call so far, 2 names in all: '__eq__', '__ne__'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  It can be made from Python, in 3 ways; see '__init__'. The data members of
+  Qt's QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator that
+  Python can read are attributes, 3 in all: 'm_matchIterator',
+  'm_currentMatch', 'm_atEnd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -120,6 +125,16 @@ class QRegularExpressionMatchIteratorRangeBasedForIterator(CuteMixin, metaclass=
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's
+  #  QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_matchIterator = Field()
+  m_currentMatch = Field()
+  m_atEnd = Field()
 
   #  Virtual Variables
 
@@ -127,9 +142,123 @@ class QRegularExpressionMatchIteratorRangeBasedForIterator(CuteMixin, metaclass=
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_matchIterator.GET
+  def _getM_matchIterator(self) -> QRegularExpressionMatchIterator:
+    """
+    Reads Qt's data member 'QRegularExpressionMatchIterator
+    QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator::m_matchIterator'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this
+    QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QRegularExpressionMatchIterator
+    #      QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator::
+    #      m_matchIterator
+    address = self.uglySide.call(
+        'ritual_get_9QtPrivate52QRegularExpressionMatchIteratorRangeBasedFo'
+        'rIterator15m_matchIterator',
+    )
+    from . import QRegularExpressionMatchIterator
+    return QRegularExpressionMatchIterator._cuteInside(address, self)
+
+  @m_currentMatch.GET
+  def _getM_currentMatch(self) -> QRegularExpressionMatch:
+    """
+    Reads Qt's data member 'QRegularExpressionMatch
+    QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator::m_currentMatch'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this
+    QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QRegularExpressionMatch
+    #      QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator::
+    #      m_currentMatch
+    address = self.uglySide.call(
+        'ritual_get_9QtPrivate52QRegularExpressionMatchIteratorRangeBasedFo'
+        'rIterator14m_currentMatch',
+    )
+    from . import QRegularExpressionMatch
+    return QRegularExpressionMatch._cuteInside(address, self)
+
+  @m_atEnd.GET
+  def _getM_atEnd(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator::m_atEnd'.
+    """
+    #  reads the data member bool
+    #      QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator::
+    #      m_atEnd
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate52QRegularExpressionMatchIteratorRangeBasedFo'
+        'rIterator7m_atEnd',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_matchIterator.SET
+  def _setM_matchIterator(
+      self,
+      value: QRegularExpressionMatchIterator,
+  ) -> None:
+    """
+    Writes Qt's data member 'QRegularExpressionMatchIterator
+    QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator::m_matchIterator'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QRegularExpressionMatchIterator
+    if not isinstance(value, QRegularExpressionMatchIterator):
+      raise TypeException(
+          'm_matchIterator', value, QRegularExpressionMatchIterator)
+    #  writes the data member QRegularExpressionMatchIterator
+    #      QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator::
+    #      m_matchIterator
+    self.uglySide.call(
+        'ritual_set_9QtPrivate52QRegularExpressionMatchIteratorRangeBasedFo'
+        'rIterator15m_matchIterator',
+        self._valueOf(value),
+    )
+
+  @m_currentMatch.SET
+  def _setM_currentMatch(self, value: QRegularExpressionMatch) -> None:
+    """
+    Writes Qt's data member 'QRegularExpressionMatch
+    QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator::m_currentMatch'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QRegularExpressionMatch
+    if not isinstance(value, QRegularExpressionMatch):
+      raise TypeException('m_currentMatch', value, QRegularExpressionMatch)
+    #  writes the data member QRegularExpressionMatch
+    #      QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator::
+    #      m_currentMatch
+    self.uglySide.call(
+        'ritual_set_9QtPrivate52QRegularExpressionMatchIteratorRangeBasedFo'
+        'rIterator14m_currentMatch',
+        self._valueOf(value),
+    )
+
+  @m_atEnd.SET
+  def _setM_atEnd(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator::m_atEnd'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_atEnd', value, bool)
+    #  writes the data member bool
+    #      QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator::
+    #      m_atEnd
+    self.uglySide.call(
+        'ritual_set_9QtPrivate52QRegularExpressionMatchIteratorRangeBasedFo'
+        'rIterator7m_atEnd',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -138,6 +267,20 @@ class QRegularExpressionMatchIteratorRangeBasedForIterator(CuteMixin, metaclass=
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QRegularExpressionMatchIteratorRangeBasedForIterator:
+    """
+    Gives a new
+    QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator made by
+    Qt's copy constructor: a C++
+    QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QRegularExpressionMatchIteratorRangeBasedForIterator(self)
+
+  def __deepcopy__(self, memo: dict) -> QRegularExpressionMatchIteratorRangeBasedForIterator:
+    """As '__copy__': C++ copies a QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator whole."""
+    return QRegularExpressionMatchIteratorRangeBasedForIterator(self)
 
   @overload(THIS)
   def __eq__(
@@ -333,6 +476,40 @@ class QRegularExpressionMatchIteratorRangeBasedForIterator(CuteMixin, metaclass=
             'ritual_ZN9QtPrivate52QRegularExpressionMatchIteratorRangeBased'
             'ForIteratorC1ERK31QRegularExpressionMatchIterator',
             self._valueOf(iterator),
+        ))
+
+  @overload(THIS)
+  def __init__(
+      self,
+      other: QRegularExpressionMatchIteratorRangeBasedForIterator,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator::
+    QRegularExpressionMatchIteratorRangeBasedForIterator(const
+    QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qregularexpressionmatchiteratorrangebasedforiterator.html
+
+    Parameters
+    ----------
+
+    other : QRegularExpressionMatchIteratorRangeBasedForIterator
+      Passed on as a value: Qt reads the C++
+      QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator, which
+      stays Python's own.
+    """
+    #  QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator::
+    #      QRegularExpressionMatchIteratorRangeBasedForIterator(const
+    #      QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator
+    #      &other)
+    self._noteCreation(
+        QRegularExpressionMatchIteratorRangeBasedForIterator, lambda: Rituals.call(
+            'ritual_ZN9QtPrivate52QRegularExpressionMatchIteratorRangeBased'
+            'ForIteratorC1ERKS0_',
+            self._valueOf(other),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

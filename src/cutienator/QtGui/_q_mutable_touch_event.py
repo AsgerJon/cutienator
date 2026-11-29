@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
@@ -56,7 +57,7 @@ class QMutableTouchEvent(QTouchEvent):
 
   Every function of Qt's QMutableTouchEvent that has a ritual and that Python
   can call so far, 2 names in all: 'setTarget', 'addPoint'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -174,6 +175,18 @@ class QMutableTouchEvent(QTouchEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMutableTouchEvent:
+    """
+    Gives a new QMutableTouchEvent made by Qt's copy constructor: a C++
+    QMutableTouchEvent of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QMutableTouchEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QMutableTouchEvent:
+    """As '__copy__': C++ copies a QMutableTouchEvent whole."""
+    return QMutableTouchEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -224,6 +237,29 @@ class QMutableTouchEvent(QTouchEvent):
         'QFlagsIN2Qt16KeyboardModifierEERK5QListI11QEventPointE',
         eventType.value, self._addressOf(device), modifiers.value,
         self._valueOf(touchPoints),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMutableTouchEvent) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMutableTouchEvent::QMutableTouchEvent(const QMutableTouchEvent
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmutabletouchevent.html#QMutableTouchEvent
+
+    Parameters
+    ----------
+
+    other : QMutableTouchEvent
+      Passed on as a value: Qt reads the C++ QMutableTouchEvent, which stays
+      Python's own.
+    """
+    #  QMutableTouchEvent::QMutableTouchEvent(const QMutableTouchEvent
+    #      &other)
+    self._noteCreation(QMutableTouchEvent, lambda: Rituals.call(
+        'ritual_ZN18QMutableTouchEventC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

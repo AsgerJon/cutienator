@@ -14,9 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -40,8 +44,10 @@ class PropertyIndex(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::PropertyIndex that has a ritual and that Python
-  can call so far, 2 names in all: 'set', 'isNull'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  can call so far, 2 names in all: 'set', 'isNull'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QV4::PropertyIndex that Python can read are attributes, 2 in all: 'base',
+  'slot'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,12 +95,37 @@ class PropertyIndex(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::PropertyIndex, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  base = Field()
+  slot = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @base.GET
+  def _getBase(self) -> Optional[QV4.Heap.Base]:
+    """
+    Reads Qt's data member 'QV4::Heap::Base * QV4::PropertyIndex::base'.
+    """
+    #  reads the data member Heap::Base * QV4::PropertyIndex::base
+    address = self.uglySide.call('ritual_get_3QV413PropertyIndex4base')
+    return QV4.Heap.Base._cuteAt(address)
+
+  @slot.GET
+  def _getSlot(self) -> Optional[QV4.Value]:
+    """
+    Reads Qt's data member 'QV4::Value * QV4::PropertyIndex::slot'.
+    """
+    #  reads the data member Value * QV4::PropertyIndex::slot
+    address = self.uglySide.call('ritual_get_3QV413PropertyIndex4slot')
+    return QV4.Value._cuteAt(address)
 
   def isNull(self) -> bool:
     """
@@ -109,6 +140,32 @@ class PropertyIndex(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @base.SET
+  def _setBase(self, value: QV4.Heap.Base) -> None:
+    """
+    Writes Qt's data member 'QV4::Heap::Base * QV4::PropertyIndex::base'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Heap.Base, NoneType)):
+      raise TypeException('base', value, QV4.Heap.Base, NoneType)
+    #  writes the data member Heap::Base * QV4::PropertyIndex::base
+    self.uglySide.call(
+        'ritual_set_3QV413PropertyIndex4base', self._addressOf(value),
+    )
+
+  @slot.SET
+  def _setSlot(self, value: QV4.Value) -> None:
+    """
+    Writes Qt's data member 'QV4::Value * QV4::PropertyIndex::slot'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Value, NoneType)):
+      raise TypeException('slot', value, QV4.Value, NoneType)
+    #  writes the data member Value * QV4::PropertyIndex::slot
+    self.uglySide.call(
+        'ritual_set_3QV413PropertyIndex4slot', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -117,9 +174,56 @@ class PropertyIndex(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> PropertyIndex:
+    """
+    Gives a new QV4::PropertyIndex made by Qt's copy constructor: a C++
+    QV4::PropertyIndex of its own, which Python owns, holding what this one
+    holds.
+    """
+    return PropertyIndex(self)
+
+  def __deepcopy__(self, memo: dict) -> PropertyIndex:
+    """As '__copy__': C++ copies a QV4::PropertyIndex whole."""
+    return PropertyIndex(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::PropertyIndex::PropertyIndex()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-propertyindex.html#PropertyIndex
+    """
+    #  QV4::PropertyIndex::PropertyIndex()
+    self._noteCreation(PropertyIndex, lambda: Rituals.call(
+        'ritual_ZN3QV413PropertyIndexC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: PropertyIndex) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::PropertyIndex::PropertyIndex(const
+    QV4::PropertyIndex &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-propertyindex.html#PropertyIndex
+
+    Parameters
+    ----------
+
+    other : PropertyIndex
+      Passed on as a value: Qt reads the C++ QV4::PropertyIndex, which stays
+      Python's own.
+    """
+    #  QV4::PropertyIndex::PropertyIndex(const QV4::PropertyIndex &other)
+    self._noteCreation(PropertyIndex, lambda: Rituals.call(
+        'ritual_ZN3QV413PropertyIndexC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

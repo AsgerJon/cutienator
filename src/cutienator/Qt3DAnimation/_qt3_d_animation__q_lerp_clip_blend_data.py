@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 
 class QLerpClipBlendData(CuteMixin, metaclass=MetaCute):
@@ -31,9 +37,11 @@ class QLerpClipBlendData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DAnimation::QLerpClipBlendData yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's Qt3DAnimation::QLerpClipBlendData yet. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DAnimation::QLerpClipBlendData that Python can read are attributes, 3 in
+  all: 'startClipId', 'endClipId', 'blendFactor'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,6 +87,14 @@ class QLerpClipBlendData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DAnimation::QLerpClipBlendData, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  startClipId = Field()
+  endClipId = Field()
+  blendFactor = Field()
 
   #  Virtual Variables
 
@@ -86,9 +102,100 @@ class QLerpClipBlendData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @startClipId.GET
+  def _getStartClipId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::QLerpClipBlendData::startClipId' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DAnimation::QLerpClipBlendData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::QLerpClipBlendData::startClipId
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation18QLerpClipBlendData11startClipId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @endClipId.GET
+  def _getEndClipId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::QLerpClipBlendData::endClipId' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DAnimation::QLerpClipBlendData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::QLerpClipBlendData::endClipId
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation18QLerpClipBlendData9endClipId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @blendFactor.GET
+  def _getBlendFactor(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DAnimation::QLerpClipBlendData::blendFactor'.
+    """
+    #  reads the data member float
+    #      Qt3DAnimation::QLerpClipBlendData::blendFactor
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation18QLerpClipBlendData11blendFactor',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @startClipId.SET
+  def _setStartClipId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::QLerpClipBlendData::startClipId'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('startClipId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::QLerpClipBlendData::startClipId
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation18QLerpClipBlendData11startClipId',
+        self._valueOf(value),
+    )
+
+  @endClipId.SET
+  def _setEndClipId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::QLerpClipBlendData::endClipId'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('endClipId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::QLerpClipBlendData::endClipId
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation18QLerpClipBlendData9endClipId',
+        self._valueOf(value),
+    )
+
+  @blendFactor.SET
+  def _setBlendFactor(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DAnimation::QLerpClipBlendData::blendFactor'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('blendFactor', value, int, float)
+    #  writes the data member float
+    #      Qt3DAnimation::QLerpClipBlendData::blendFactor
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation18QLerpClipBlendData11blendFactor', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -98,9 +205,61 @@ class QLerpClipBlendData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QLerpClipBlendData:
+    """
+    Gives a new Qt3DAnimation::QLerpClipBlendData made by Qt's copy
+    constructor: a C++ Qt3DAnimation::QLerpClipBlendData of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QLerpClipBlendData(self)
+
+  def __deepcopy__(self, memo: dict) -> QLerpClipBlendData:
+    """As '__copy__': C++ copies a Qt3DAnimation::QLerpClipBlendData whole."""
+    return QLerpClipBlendData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DAnimation::QLerpClipBlendData::QLerpClipBlendData()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qlerpclipblenddata.html
+    """
+    #  Qt3DAnimation::QLerpClipBlendData::QLerpClipBlendData()
+    self._noteCreation(QLerpClipBlendData, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation18QLerpClipBlendDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QLerpClipBlendData) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DAnimation::QLerpClipBlendData::QLerpClipBlendData(const
+    Qt3DAnimation::QLerpClipBlendData &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qlerpclipblenddata.html
+
+    Parameters
+    ----------
+
+    other : QLerpClipBlendData
+      Passed on as a value: Qt reads the C++
+      Qt3DAnimation::QLerpClipBlendData, which stays Python's own.
+    """
+    #  Qt3DAnimation::QLerpClipBlendData::QLerpClipBlendData(const
+    #      Qt3DAnimation::QLerpClipBlendData &other)
+    self._noteCreation(QLerpClipBlendData, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation18QLerpClipBlendDataC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

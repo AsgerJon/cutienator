@@ -322,6 +322,19 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     ProtocolInfo = Kee[int](175)
     ProtocolQuery = Kee[int](176)
 
+  #  Qt's 'QList<QHttpHeaders::WellKnownHeader>': the list of
+  #  QHttpHeaders::WellKnownHeader, which 'QList[WellKnownHeader]' gives. It
+  #  is made here, so that there is one as soon as there can be a
+  #  QHttpHeaders::WellKnownHeader.
+  QList.createKind(
+      WellKnownHeader, 'enum',
+      make='ritual_list_make_QHttpHeaders__WellKnownHeader',
+      add='ritual_list_add_QHttpHeaders__WellKnownHeader',
+      size='ritual_list_size_QHttpHeaders__WellKnownHeader',
+      at='ritual_list_at_QHttpHeaders__WellKnownHeader',
+      drop='ritual_list_drop_QHttpHeaders__WellKnownHeader',
+  )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -765,6 +778,17 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QHttpHeaders:
+    """
+    Gives a new QHttpHeaders made by Qt's copy constructor: a C++
+    QHttpHeaders of its own, which Python owns, holding what this one holds.
+    """
+    return QHttpHeaders(self)
+
+  def __deepcopy__(self, memo: dict) -> QHttpHeaders:
+    """As '__copy__': C++ copies a QHttpHeaders whole."""
+    return QHttpHeaders(self)
 
   @overload(QDebug)
   def __rlshift__(self, debug: QDebug) -> QDebug:

@@ -16,7 +16,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute
 from ..occult import Rituals
@@ -35,7 +37,10 @@ class QStyleOptionFrame(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QQC2::QStyleOptionFrame yet. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QQC2::QStyleOptionFrame that Python can read are attributes, 4 in all:
+  'lineWidth', 'midLineWidth', 'features', 'frameShape'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -145,6 +150,15 @@ class QStyleOptionFrame(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQC2::QStyleOptionFrame, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  lineWidth = Field()
+  midLineWidth = Field()
+  features = Field()
+  frameShape = Field()
 
   #  Virtual Variables
 
@@ -152,9 +166,105 @@ class QStyleOptionFrame(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @lineWidth.GET
+  def _getLineWidth(self) -> int:
+    """
+    Reads Qt's data member 'int QQC2::QStyleOptionFrame::lineWidth'.
+    """
+    #  reads the data member int QQC2::QStyleOptionFrame::lineWidth
+    return self.uglySide.call(
+        'ritual_get_4QQC217QStyleOptionFrame9lineWidth',
+    )
+
+  @midLineWidth.GET
+  def _getMidLineWidth(self) -> int:
+    """
+    Reads Qt's data member 'int QQC2::QStyleOptionFrame::midLineWidth'.
+    """
+    #  reads the data member int QQC2::QStyleOptionFrame::midLineWidth
+    return self.uglySide.call(
+        'ritual_get_4QQC217QStyleOptionFrame12midLineWidth',
+    )
+
+  @features.GET
+  def _getFeatures(self) -> FrameFeatures:
+    """
+    Reads Qt's data member 'QQC2::QStyleOptionFrame::FrameFeatures
+    QQC2::QStyleOptionFrame::features'.
+    """
+    #  reads the data member FrameFeatures QQC2::QStyleOptionFrame::features
+    return QStyleOptionFrame.FrameFeatures(self.uglySide.call(
+        'ritual_get_4QQC217QStyleOptionFrame8features',
+    ))
+
+  @frameShape.GET
+  def _getFrameShape(self) -> Shape:
+    """
+    Reads Qt's data member 'QQC2::QStyleOptionFrame::Shape
+    QQC2::QStyleOptionFrame::frameShape'.
+    """
+    #  reads the data member Shape QQC2::QStyleOptionFrame::frameShape
+    return QStyleOptionFrame.Shape(self.uglySide.call(
+        'ritual_get_4QQC217QStyleOptionFrame10frameShape',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @lineWidth.SET
+  def _setLineWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQC2::QStyleOptionFrame::lineWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lineWidth', value, int)
+    #  writes the data member int QQC2::QStyleOptionFrame::lineWidth
+    self.uglySide.call(
+        'ritual_set_4QQC217QStyleOptionFrame9lineWidth', value,
+    )
+
+  @midLineWidth.SET
+  def _setMidLineWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQC2::QStyleOptionFrame::midLineWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('midLineWidth', value, int)
+    #  writes the data member int QQC2::QStyleOptionFrame::midLineWidth
+    self.uglySide.call(
+        'ritual_set_4QQC217QStyleOptionFrame12midLineWidth', value,
+    )
+
+  @features.SET
+  def _setFeatures(self, value: FrameFeatures) -> None:
+    """
+    Writes Qt's data member 'QQC2::QStyleOptionFrame::FrameFeatures
+    QQC2::QStyleOptionFrame::features'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyleOptionFrame.FrameFeatures):
+      raise TypeException('features', value, QStyleOptionFrame.FrameFeatures)
+    #  writes the data member FrameFeatures QQC2::QStyleOptionFrame::features
+    self.uglySide.call(
+        'ritual_set_4QQC217QStyleOptionFrame8features', value.value,
+    )
+
+  @frameShape.SET
+  def _setFrameShape(self, value: Shape) -> None:
+    """
+    Writes Qt's data member 'QQC2::QStyleOptionFrame::Shape
+    QQC2::QStyleOptionFrame::frameShape'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyleOptionFrame.Shape):
+      raise TypeException('frameShape', value, QStyleOptionFrame.Shape)
+    #  writes the data member Shape QQC2::QStyleOptionFrame::frameShape
+    self.uglySide.call(
+        'ritual_set_4QQC217QStyleOptionFrame10frameShape', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -163,6 +273,18 @@ class QStyleOptionFrame(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStyleOptionFrame:
+    """
+    Gives a new QQC2::QStyleOptionFrame made by Qt's copy constructor: a C++
+    QQC2::QStyleOptionFrame of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QStyleOptionFrame(self)
+
+  def __deepcopy__(self, memo: dict) -> QStyleOptionFrame:
+    """As '__copy__': C++ copies a QQC2::QStyleOptionFrame whole."""
+    return QStyleOptionFrame(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

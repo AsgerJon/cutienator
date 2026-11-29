@@ -30,6 +30,27 @@
     ],
     "ritual_own_ZN19QQmlProxyMetaObject15objectDestroyedEP7QObject": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN19QQmlProxyMetaObjectC1ERKS_": ["address", "address"],
+    "ritual_get_19QQmlProxyMetaObject11metaObjects": ["address", "address"],
+    "ritual_set_19QQmlProxyMetaObject11metaObjects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQmlProxyMetaObject7proxies": ["address", "address"],
+    "ritual_set_19QQmlProxyMetaObject7proxies": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQmlProxyMetaObject6parent": ["address", "address"],
+    "ritual_set_19QQmlProxyMetaObject6parent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQmlProxyMetaObject10metaObject": ["address", "address"],
+    "ritual_set_19QQmlProxyMetaObject10metaObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQmlProxyMetaObject6object": ["address", "address"],
+    "ritual_set_19QQmlProxyMetaObject6object": [
+      "nothing", "address", "address"
     ]
   }
 }

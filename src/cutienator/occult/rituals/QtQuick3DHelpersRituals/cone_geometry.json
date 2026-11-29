@@ -58,6 +58,34 @@
     "ritual_take_ConeGeometry": ["bool", "address", "chars", "address"],
     "ritual_drop_ConeGeometry__ConeGeometry_GeometryData": [
       "nothing", "address"
+    ],
+    "ritual_get_12ConeGeometry11m_topRadius": ["float", "address"],
+    "ritual_set_12ConeGeometry11m_topRadius": ["nothing", "address", "float"],
+    "ritual_get_12ConeGeometry14m_bottomRadius": ["float", "address"],
+    "ritual_set_12ConeGeometry14m_bottomRadius": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_12ConeGeometry8m_length": ["float", "address"],
+    "ritual_set_12ConeGeometry8m_length": ["nothing", "address", "float"],
+    "ritual_get_12ConeGeometry7m_rings": ["int", "address"],
+    "ritual_set_12ConeGeometry7m_rings": ["nothing", "address", "int"],
+    "ritual_get_12ConeGeometry10m_segments": ["int", "address"],
+    "ritual_set_12ConeGeometry10m_segments": ["nothing", "address", "int"],
+    "ritual_get_12ConeGeometry14m_asynchronous": ["bool", "address"],
+    "ritual_set_12ConeGeometry14m_asynchronous": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12ConeGeometry8m_status": ["int", "address"],
+    "ritual_set_12ConeGeometry8m_status": ["nothing", "address", "int"],
+    "ritual_get_12ConeGeometry25m_geometryUpdateRequested": [
+      "bool", "address"
+    ],
+    "ritual_set_12ConeGeometry25m_geometryUpdateRequested": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12ConeGeometry20m_pendingAsyncUpdate": ["bool", "address"],
+    "ritual_set_12ConeGeometry20m_pendingAsyncUpdate": [
+      "nothing", "address", "bool"
     ]
   }
 }

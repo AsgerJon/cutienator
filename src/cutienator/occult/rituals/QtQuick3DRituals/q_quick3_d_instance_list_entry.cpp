@@ -509,3 +509,154 @@ QSSGRenderGraphObject *ritual_own_ZN25QQuick3DInstanceListEntry17updateSpatialNo
   return static_cast<OwnQQuick3DInstanceListEntry *>(self)->OwnQQuick3DInstanceListEntry::updateSpatialNode(
       a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QVector3D QQuick3DInstanceListEntry::m_position
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_25QQuick3DInstanceListEntry10m_position(
+    QQuick3DInstanceListEntry *self) {
+  return &self->m_position;
+}
+
+//  writes the data member QVector3D QQuick3DInstanceListEntry::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DInstanceListEntry10m_position(
+    QQuick3DInstanceListEntry *self,
+    const QVector3D *value) {
+  self->m_position = *value;
+}
+
+//  reads the data member QVector3D QQuick3DInstanceListEntry::m_scale
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_25QQuick3DInstanceListEntry7m_scale(
+    QQuick3DInstanceListEntry *self) {
+  return &self->m_scale;
+}
+
+//  writes the data member QVector3D QQuick3DInstanceListEntry::m_scale
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DInstanceListEntry7m_scale(
+    QQuick3DInstanceListEntry *self,
+    const QVector3D *value) {
+  self->m_scale = *value;
+}
+
+//  reads the data member QVector3D
+//      QQuick3DInstanceListEntry::m_eulerRotation
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_25QQuick3DInstanceListEntry15m_eulerRotation(
+    QQuick3DInstanceListEntry *self) {
+  return &self->m_eulerRotation;
+}
+
+//  writes the data member QVector3D
+//      QQuick3DInstanceListEntry::m_eulerRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DInstanceListEntry15m_eulerRotation(
+    QQuick3DInstanceListEntry *self,
+    const QVector3D *value) {
+  self->m_eulerRotation = *value;
+}
+
+//  reads the data member QQuaternion QQuick3DInstanceListEntry::m_rotation
+extern "C" Q_DECL_EXPORT
+QQuaternion *ritual_get_25QQuick3DInstanceListEntry10m_rotation(
+    QQuick3DInstanceListEntry *self) {
+  return &self->m_rotation;
+}
+
+//  writes the data member QQuaternion QQuick3DInstanceListEntry::m_rotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DInstanceListEntry10m_rotation(
+    QQuick3DInstanceListEntry *self,
+    const QQuaternion *value) {
+  self->m_rotation = *value;
+}
+
+//  reads the data member QColor QQuick3DInstanceListEntry::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_25QQuick3DInstanceListEntry7m_color(
+    QQuick3DInstanceListEntry *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QQuick3DInstanceListEntry::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DInstanceListEntry7m_color(
+    QQuick3DInstanceListEntry *self,
+    const QColor *value) {
+  self->m_color = *value;
+}
+
+//  reads the data member QVector4D QQuick3DInstanceListEntry::m_customData
+extern "C" Q_DECL_EXPORT
+QVector4D *ritual_get_25QQuick3DInstanceListEntry12m_customData(
+    QQuick3DInstanceListEntry *self) {
+  return &self->m_customData;
+}
+
+//  writes the data member QVector4D QQuick3DInstanceListEntry::m_customData
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DInstanceListEntry12m_customData(
+    QQuick3DInstanceListEntry *self,
+    const QVector4D *value) {
+  self->m_customData = *value;
+}
+
+//  reads the data member bool QQuick3DInstanceListEntry::m_useEulerRotation
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuick3DInstanceListEntry18m_useEulerRotation(
+    QQuick3DInstanceListEntry *self) {
+  return self->m_useEulerRotation;
+}
+
+//  writes the data member bool QQuick3DInstanceListEntry::m_useEulerRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DInstanceListEntry18m_useEulerRotation(
+    QQuick3DInstanceListEntry *self,
+    bool value) {
+  self->m_useEulerRotation = value;
+}
+
+//  QList<QQuick3DInstanceListEntry *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DInstanceListEntry *> *ritual_list_make_QQuick3DInstanceListEntry_ptr() {
+  return new QList<QQuick3DInstanceListEntry *>();
+}
+
+//  void QList<QQuick3DInstanceListEntry *>::append(const
+//      QQuick3DInstanceListEntry * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuick3DInstanceListEntry_ptr(
+    QList<QQuick3DInstanceListEntry *> *self,
+    QQuick3DInstanceListEntry *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuick3DInstanceListEntry *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuick3DInstanceListEntry_ptr(
+    const QList<QQuick3DInstanceListEntry *> *self) {
+  return self->size();
+}
+
+//  const QQuick3DInstanceListEntry * &QList<QQuick3DInstanceListEntry
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuick3DInstanceListEntry *ritual_list_at_QQuick3DInstanceListEntry_ptr(
+    const QList<QQuick3DInstanceListEntry *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuick3DInstanceListEntry *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuick3DInstanceListEntry_ptr(
+    QList<QQuick3DInstanceListEntry *> *self) {
+  delete self;
+}

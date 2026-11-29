@@ -624,3 +624,44 @@ bool ritual_own_ZNK12QWaylandSeat7isOwnerEP11QInputEvent(
     QInputEvent *inputEvent) {
   return self->QWaylandSeat::isOwner(inputEvent);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<QWaylandSeat *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QWaylandSeat *> *ritual_list_make_QWaylandSeat_ptr() {
+  return new QList<QWaylandSeat *>();
+}
+
+//  void QList<QWaylandSeat *>::append(const QWaylandSeat * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QWaylandSeat_ptr(
+    QList<QWaylandSeat *> *self,
+    QWaylandSeat *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QWaylandSeat *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QWaylandSeat_ptr(
+    const QList<QWaylandSeat *> *self) {
+  return self->size();
+}
+
+//  const QWaylandSeat * &QList<QWaylandSeat *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QWaylandSeat *ritual_list_at_QWaylandSeat_ptr(
+    const QList<QWaylandSeat *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QWaylandSeat *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QWaylandSeat_ptr(QList<QWaylandSeat *> *self) {
+  delete self;
+}

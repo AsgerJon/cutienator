@@ -28,6 +28,7 @@
       "bool", "address", "chars", "address"
     ],
     "ritual_own_ZN20QSocks5Authenticator8methodIdEv": ["char", "address"],
-    "ritual_own_ZN20QSocks5Authenticator11errorStringEv": ["text", "address"]
+    "ritual_own_ZN20QSocks5Authenticator11errorStringEv": ["text", "address"],
+    "ritual_ZN20QSocks5AuthenticatorC1ERKS_": ["address", "address"]
   }
 }

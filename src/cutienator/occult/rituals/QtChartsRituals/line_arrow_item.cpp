@@ -71,3 +71,36 @@ QPainterPath *ritual_own_ZNK13LineArrowItem5shapeEv(
   return new QPainterPath(
       static_cast<const OwnLineArrowItem *>(self)->OwnLineArrowItem::shape());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ChartAxisElement * LineArrowItem::m_axis
+extern "C" Q_DECL_EXPORT
+ChartAxisElement *ritual_get_13LineArrowItem6m_axis(LineArrowItem *self) {
+  return self->m_axis;
+}
+
+//  writes the data member ChartAxisElement * LineArrowItem::m_axis
+extern "C" Q_DECL_EXPORT
+void ritual_set_13LineArrowItem6m_axis(
+    LineArrowItem *self,
+    ChartAxisElement *value) {
+  self->m_axis = value;
+}
+
+//  reads the data member Qt::Orientation LineArrowItem::m_axisOrientation
+extern "C" Q_DECL_EXPORT
+Qt::Orientation ritual_get_13LineArrowItem17m_axisOrientation(
+    LineArrowItem *self) {
+  return self->m_axisOrientation;
+}
+
+//  writes the data member Qt::Orientation LineArrowItem::m_axisOrientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_13LineArrowItem17m_axisOrientation(
+    LineArrowItem *self,
+    Qt::Orientation value) {
+  self->m_axisOrientation = value;
+}

@@ -14,13 +14,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
 from . import QGradient, QPainter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QRect, QRectF
   from . import QColor, QImage, QPainterPath, QTransform
@@ -34,6 +39,10 @@ else:
   QRect = WAIT['QRect']
   QRectF = WAIT['QRectF']
   QTransform = WAIT['QTransform']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QColrPaintGraphRenderer(CuteMixin, metaclass=MetaCute):
@@ -53,8 +62,11 @@ class QColrPaintGraphRenderer(CuteMixin, metaclass=MetaCute):
   'currentTransform', 'currentPath', 'save', 'restore', 'appendPath',
   'setPath', 'prependTransform', 'setSolidColor', 'setCompositionMode',
   'drawCurrentPath', 'drawImage', 'setClip', 'beginCalculateBoundingBox',
-  'beginRender', 'endRender', 'isRendering'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  'beginRender', 'endRender', 'isRendering'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QColrPaintGraphRenderer that
+  Python can read are attributes, 7 in all: 'm_image', 'm_painter',
+  'm_currentTransform', 'm_boundingRect', 'm_currentPath', 'm_oldPaths',
+  'm_oldTransforms'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -112,12 +124,129 @@ class QColrPaintGraphRenderer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QColrPaintGraphRenderer, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_image = Field()
+  m_painter = Field()
+  m_currentTransform = Field()
+  m_boundingRect = Field()
+  m_currentPath = Field()
+  m_oldPaths = Field()
+  m_oldTransforms = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_image.GET
+  def _getM_image(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage QColrPaintGraphRenderer::m_image' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QColrPaintGraphRenderer. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QImage QColrPaintGraphRenderer::m_image
+    address = self.uglySide.call(
+        'ritual_get_23QColrPaintGraphRenderer7m_image',
+    )
+    from . import QImage
+    return QImage._cuteInside(address, self)
+
+  @m_painter.GET
+  def _getM_painter(self) -> Optional[QPainter]:
+    """
+    Reads Qt's data member 'QPainter * QColrPaintGraphRenderer::m_painter'.
+    """
+    #  reads the data member QPainter * QColrPaintGraphRenderer::m_painter
+    address = self.uglySide.call(
+        'ritual_get_23QColrPaintGraphRenderer9m_painter',
+    )
+    return QPainter._cuteAt(address)
+
+  @m_currentTransform.GET
+  def _getM_currentTransform(self) -> QTransform:
+    """
+    Reads Qt's data member 'QTransform
+    QColrPaintGraphRenderer::m_currentTransform' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QColrPaintGraphRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QTransform
+    #      QColrPaintGraphRenderer::m_currentTransform
+    address = self.uglySide.call(
+        'ritual_get_23QColrPaintGraphRenderer18m_currentTransform',
+    )
+    from . import QTransform
+    return QTransform._cuteInside(address, self)
+
+  @m_boundingRect.GET
+  def _getM_boundingRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QColrPaintGraphRenderer::m_boundingRect'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QColrPaintGraphRenderer. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRectF QColrPaintGraphRenderer::m_boundingRect
+    address = self.uglySide.call(
+        'ritual_get_23QColrPaintGraphRenderer14m_boundingRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_currentPath.GET
+  def _getM_currentPath(self) -> QPainterPath:
+    """
+    Reads Qt's data member 'QPainterPath
+    QColrPaintGraphRenderer::m_currentPath' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QColrPaintGraphRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPainterPath
+    #      QColrPaintGraphRenderer::m_currentPath
+    address = self.uglySide.call(
+        'ritual_get_23QColrPaintGraphRenderer13m_currentPath',
+    )
+    from . import QPainterPath
+    return QPainterPath._cuteInside(address, self)
+
+  @m_oldPaths.GET
+  def _getM_oldPaths(self) -> QList[QPainterPath]:
+    """
+    Reads Qt's data member 'QList<QPainterPath>
+    QColrPaintGraphRenderer::m_oldPaths' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QColrPaintGraphRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QPainterPath>
+    #      QColrPaintGraphRenderer::m_oldPaths
+    address = self.uglySide.call(
+        'ritual_get_23QColrPaintGraphRenderer10m_oldPaths',
+    )
+    from . import QPainterPath
+    return QList[QPainterPath]._cuteInside(address, self)
+
+  @m_oldTransforms.GET
+  def _getM_oldTransforms(self) -> QList[QTransform]:
+    """
+    Reads Qt's data member 'QList<QTransform>
+    QColrPaintGraphRenderer::m_oldTransforms' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QColrPaintGraphRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QTransform>
+    #      QColrPaintGraphRenderer::m_oldTransforms
+    address = self.uglySide.call(
+        'ritual_get_23QColrPaintGraphRenderer15m_oldTransforms',
+    )
+    from . import QTransform
+    return QList[QTransform]._cuteInside(address, self)
 
   def boundingRect(self) -> QRectF:
     """
@@ -195,6 +324,121 @@ class QColrPaintGraphRenderer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_image.SET
+  def _setM_image(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage QColrPaintGraphRenderer::m_image'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('m_image', value, QImage)
+    #  writes the data member QImage QColrPaintGraphRenderer::m_image
+    self.uglySide.call(
+        'ritual_set_23QColrPaintGraphRenderer7m_image', self._valueOf(value),
+    )
+
+  @m_painter.SET
+  def _setM_painter(self, value: QPainter) -> None:
+    """
+    Writes Qt's data member 'QPainter * QColrPaintGraphRenderer::m_painter'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QPainter, NoneType)):
+      raise TypeException('m_painter', value, QPainter, NoneType)
+    #  writes the data member QPainter * QColrPaintGraphRenderer::m_painter
+    self.uglySide.call(
+        'ritual_set_23QColrPaintGraphRenderer9m_painter',
+        self._addressOf(value),
+    )
+
+  @m_currentTransform.SET
+  def _setM_currentTransform(self, value: QTransform) -> None:
+    """
+    Writes Qt's data member 'QTransform
+    QColrPaintGraphRenderer::m_currentTransform'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QTransform
+    if not isinstance(value, QTransform):
+      raise TypeException('m_currentTransform', value, QTransform)
+    #  writes the data member QTransform
+    #      QColrPaintGraphRenderer::m_currentTransform
+    self.uglySide.call(
+        'ritual_set_23QColrPaintGraphRenderer18m_currentTransform',
+        self._valueOf(value),
+    )
+
+  @m_boundingRect.SET
+  def _setM_boundingRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QColrPaintGraphRenderer::m_boundingRect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_boundingRect', value, QRectF)
+    #  writes the data member QRectF QColrPaintGraphRenderer::m_boundingRect
+    self.uglySide.call(
+        'ritual_set_23QColrPaintGraphRenderer14m_boundingRect',
+        self._valueOf(value),
+    )
+
+  @m_currentPath.SET
+  def _setM_currentPath(self, value: QPainterPath) -> None:
+    """
+    Writes Qt's data member 'QPainterPath
+    QColrPaintGraphRenderer::m_currentPath'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QPainterPath
+    if not isinstance(value, QPainterPath):
+      raise TypeException('m_currentPath', value, QPainterPath)
+    #  writes the data member QPainterPath
+    #      QColrPaintGraphRenderer::m_currentPath
+    self.uglySide.call(
+        'ritual_set_23QColrPaintGraphRenderer13m_currentPath',
+        self._valueOf(value),
+    )
+
+  @m_oldPaths.SET
+  def _setM_oldPaths(self, value: QList[QPainterPath]) -> None:
+    """
+    Writes Qt's data member 'QList<QPainterPath>
+    QColrPaintGraphRenderer::m_oldPaths'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QPainterPath
+    if isinstance(value, (list, tuple)):
+      value = QList[QPainterPath](value)
+    if not isinstance(value, QList[QPainterPath]):
+      raise TypeException('m_oldPaths', value, QList[QPainterPath])
+    #  writes the data member QList<QPainterPath>
+    #      QColrPaintGraphRenderer::m_oldPaths
+    self.uglySide.call(
+        'ritual_set_23QColrPaintGraphRenderer10m_oldPaths',
+        self._valueOf(value),
+    )
+
+  @m_oldTransforms.SET
+  def _setM_oldTransforms(self, value: QList[QTransform]) -> None:
+    """
+    Writes Qt's data member 'QList<QTransform>
+    QColrPaintGraphRenderer::m_oldTransforms'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QTransform
+    if isinstance(value, (list, tuple)):
+      value = QList[QTransform](value)
+    if not isinstance(value, QList[QTransform]):
+      raise TypeException('m_oldTransforms', value, QList[QTransform])
+    #  writes the data member QList<QTransform>
+    #      QColrPaintGraphRenderer::m_oldTransforms
+    self.uglySide.call(
+        'ritual_set_23QColrPaintGraphRenderer15m_oldTransforms',
+        self._valueOf(value),
+    )
 
   @overload(QRectF)
   def setBoundingRect(self, boundingRect: QRectF) -> None:
@@ -313,9 +557,59 @@ class QColrPaintGraphRenderer(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QColrPaintGraphRenderer:
+    """
+    Gives a new QColrPaintGraphRenderer made by Qt's copy constructor: a C++
+    QColrPaintGraphRenderer of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QColrPaintGraphRenderer(self)
+
+  def __deepcopy__(self, memo: dict) -> QColrPaintGraphRenderer:
+    """As '__copy__': C++ copies a QColrPaintGraphRenderer whole."""
+    return QColrPaintGraphRenderer(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QColrPaintGraphRenderer::QColrPaintGraphRenderer()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcolrpaintgraphrenderer.html
+    """
+    #  QColrPaintGraphRenderer::QColrPaintGraphRenderer()
+    self._noteCreation(QColrPaintGraphRenderer, lambda: Rituals.call(
+        'ritual_ZN23QColrPaintGraphRendererC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QColrPaintGraphRenderer) -> None:
+    """
+    Notes what was given, for Qt's
+    'QColrPaintGraphRenderer::QColrPaintGraphRenderer(const
+    QColrPaintGraphRenderer &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcolrpaintgraphrenderer.html
+
+    Parameters
+    ----------
+
+    other : QColrPaintGraphRenderer
+      Passed on as a value: Qt reads the C++ QColrPaintGraphRenderer, which
+      stays Python's own.
+    """
+    #  QColrPaintGraphRenderer::QColrPaintGraphRenderer(const
+    #      QColrPaintGraphRenderer &other)
+    self._noteCreation(QColrPaintGraphRenderer, lambda: Rituals.call(
+        'ritual_ZN23QColrPaintGraphRendererC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

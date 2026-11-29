@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -53,7 +55,12 @@ class QQuickPinchEvent(QObject):
   'setPreviousAngle', 'rotation', 'point1', 'setPoint1', 'startPoint1',
   'setStartPoint1', 'point2', 'setPoint2', 'startPoint2', 'setStartPoint2',
   'pointCount', 'setPointCount', 'accepted', 'setAccepted'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickPinchEvent that Python can read are attributes, 14 in all:
+  'm_center', 'm_startCenter', 'm_lastCenter', 'm_scale', 'm_lastScale',
+  'm_angle', 'm_lastAngle', 'm_rotation', 'm_point1', 'm_point2',
+  'm_startPoint1', 'm_startPoint2', 'm_pointCount', 'm_accepted'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -146,12 +153,186 @@ class QQuickPinchEvent(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPinchEvent, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_center = Field()
+  m_startCenter = Field()
+  m_lastCenter = Field()
+  m_scale = Field()
+  m_lastScale = Field()
+  m_angle = Field()
+  m_lastAngle = Field()
+  m_rotation = Field()
+  m_point1 = Field()
+  m_point2 = Field()
+  m_startPoint1 = Field()
+  m_startPoint2 = Field()
+  m_pointCount = Field()
+  m_accepted = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_center.GET
+  def _getM_center(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickPinchEvent::m_center' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickPinchEvent. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPointF QQuickPinchEvent::m_center
+    address = self.uglySide.call('ritual_get_16QQuickPinchEvent8m_center')
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_startCenter.GET
+  def _getM_startCenter(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickPinchEvent::m_startCenter' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickPinchEvent. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPointF QQuickPinchEvent::m_startCenter
+    address = self.uglySide.call(
+        'ritual_get_16QQuickPinchEvent13m_startCenter',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_lastCenter.GET
+  def _getM_lastCenter(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickPinchEvent::m_lastCenter' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickPinchEvent. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPointF QQuickPinchEvent::m_lastCenter
+    address = self.uglySide.call(
+        'ritual_get_16QQuickPinchEvent12m_lastCenter',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_scale.GET
+  def _getM_scale(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPinchEvent::m_scale'.
+    """
+    #  reads the data member qreal QQuickPinchEvent::m_scale
+    return self.uglySide.call('ritual_get_16QQuickPinchEvent7m_scale')
+
+  @m_lastScale.GET
+  def _getM_lastScale(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPinchEvent::m_lastScale'.
+    """
+    #  reads the data member qreal QQuickPinchEvent::m_lastScale
+    return self.uglySide.call('ritual_get_16QQuickPinchEvent11m_lastScale')
+
+  @m_angle.GET
+  def _getM_angle(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPinchEvent::m_angle'.
+    """
+    #  reads the data member qreal QQuickPinchEvent::m_angle
+    return self.uglySide.call('ritual_get_16QQuickPinchEvent7m_angle')
+
+  @m_lastAngle.GET
+  def _getM_lastAngle(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPinchEvent::m_lastAngle'.
+    """
+    #  reads the data member qreal QQuickPinchEvent::m_lastAngle
+    return self.uglySide.call('ritual_get_16QQuickPinchEvent11m_lastAngle')
+
+  @m_rotation.GET
+  def _getM_rotation(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPinchEvent::m_rotation'.
+    """
+    #  reads the data member qreal QQuickPinchEvent::m_rotation
+    return self.uglySide.call('ritual_get_16QQuickPinchEvent10m_rotation')
+
+  @m_point1.GET
+  def _getM_point1(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickPinchEvent::m_point1' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickPinchEvent. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPointF QQuickPinchEvent::m_point1
+    address = self.uglySide.call('ritual_get_16QQuickPinchEvent8m_point1')
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_point2.GET
+  def _getM_point2(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickPinchEvent::m_point2' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickPinchEvent. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPointF QQuickPinchEvent::m_point2
+    address = self.uglySide.call('ritual_get_16QQuickPinchEvent8m_point2')
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_startPoint1.GET
+  def _getM_startPoint1(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickPinchEvent::m_startPoint1' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickPinchEvent. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPointF QQuickPinchEvent::m_startPoint1
+    address = self.uglySide.call(
+        'ritual_get_16QQuickPinchEvent13m_startPoint1',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_startPoint2.GET
+  def _getM_startPoint2(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickPinchEvent::m_startPoint2' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickPinchEvent. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPointF QQuickPinchEvent::m_startPoint2
+    address = self.uglySide.call(
+        'ritual_get_16QQuickPinchEvent13m_startPoint2',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_pointCount.GET
+  def _getM_pointCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickPinchEvent::m_pointCount'.
+    """
+    #  reads the data member int QQuickPinchEvent::m_pointCount
+    return self.uglySide.call('ritual_get_16QQuickPinchEvent12m_pointCount')
+
+  @m_accepted.GET
+  def _getM_accepted(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPinchEvent::m_accepted'.
+    """
+    #  reads the data member bool QQuickPinchEvent::m_accepted
+    return self.uglySide.call('ritual_get_16QQuickPinchEvent10m_accepted')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -373,6 +554,188 @@ class QQuickPinchEvent(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_center.SET
+  def _setM_center(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QQuickPinchEvent::m_center'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_center', value, QPointF)
+    #  writes the data member QPointF QQuickPinchEvent::m_center
+    self.uglySide.call(
+        'ritual_set_16QQuickPinchEvent8m_center',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_startCenter.SET
+  def _setM_startCenter(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QQuickPinchEvent::m_startCenter'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_startCenter', value, QPointF)
+    #  writes the data member QPointF QQuickPinchEvent::m_startCenter
+    self.uglySide.call(
+        'ritual_set_16QQuickPinchEvent13m_startCenter',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_lastCenter.SET
+  def _setM_lastCenter(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QQuickPinchEvent::m_lastCenter'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_lastCenter', value, QPointF)
+    #  writes the data member QPointF QQuickPinchEvent::m_lastCenter
+    self.uglySide.call(
+        'ritual_set_16QQuickPinchEvent12m_lastCenter',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_scale.SET
+  def _setM_scale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPinchEvent::m_scale'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_scale', value, int, float)
+    #  writes the data member qreal QQuickPinchEvent::m_scale
+    self.uglySide.call('ritual_set_16QQuickPinchEvent7m_scale', value)
+
+  @m_lastScale.SET
+  def _setM_lastScale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPinchEvent::m_lastScale'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_lastScale', value, int, float)
+    #  writes the data member qreal QQuickPinchEvent::m_lastScale
+    self.uglySide.call('ritual_set_16QQuickPinchEvent11m_lastScale', value)
+
+  @m_angle.SET
+  def _setM_angle(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPinchEvent::m_angle'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_angle', value, int, float)
+    #  writes the data member qreal QQuickPinchEvent::m_angle
+    self.uglySide.call('ritual_set_16QQuickPinchEvent7m_angle', value)
+
+  @m_lastAngle.SET
+  def _setM_lastAngle(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPinchEvent::m_lastAngle'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_lastAngle', value, int, float)
+    #  writes the data member qreal QQuickPinchEvent::m_lastAngle
+    self.uglySide.call('ritual_set_16QQuickPinchEvent11m_lastAngle', value)
+
+  @m_rotation.SET
+  def _setM_rotation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPinchEvent::m_rotation'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_rotation', value, int, float)
+    #  writes the data member qreal QQuickPinchEvent::m_rotation
+    self.uglySide.call('ritual_set_16QQuickPinchEvent10m_rotation', value)
+
+  @m_point1.SET
+  def _setM_point1(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QQuickPinchEvent::m_point1'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_point1', value, QPointF)
+    #  writes the data member QPointF QQuickPinchEvent::m_point1
+    self.uglySide.call(
+        'ritual_set_16QQuickPinchEvent8m_point1',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_point2.SET
+  def _setM_point2(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QQuickPinchEvent::m_point2'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_point2', value, QPointF)
+    #  writes the data member QPointF QQuickPinchEvent::m_point2
+    self.uglySide.call(
+        'ritual_set_16QQuickPinchEvent8m_point2',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_startPoint1.SET
+  def _setM_startPoint1(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QQuickPinchEvent::m_startPoint1'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_startPoint1', value, QPointF)
+    #  writes the data member QPointF QQuickPinchEvent::m_startPoint1
+    self.uglySide.call(
+        'ritual_set_16QQuickPinchEvent13m_startPoint1',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_startPoint2.SET
+  def _setM_startPoint2(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QQuickPinchEvent::m_startPoint2'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_startPoint2', value, QPointF)
+    #  writes the data member QPointF QQuickPinchEvent::m_startPoint2
+    self.uglySide.call(
+        'ritual_set_16QQuickPinchEvent13m_startPoint2',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_pointCount.SET
+  def _setM_pointCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickPinchEvent::m_pointCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_pointCount', value, int)
+    #  writes the data member int QQuickPinchEvent::m_pointCount
+    self.uglySide.call('ritual_set_16QQuickPinchEvent12m_pointCount', value)
+
+  @m_accepted.SET
+  def _setM_accepted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPinchEvent::m_accepted'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_accepted', value, bool)
+    #  writes the data member bool QQuickPinchEvent::m_accepted
+    self.uglySide.call('ritual_set_16QQuickPinchEvent10m_accepted', value)
 
   @overload(QPointF)
   def setStartCenter(self, c: QPointF) -> None:

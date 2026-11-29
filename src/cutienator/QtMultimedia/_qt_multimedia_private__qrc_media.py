@@ -15,7 +15,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QrcMedia(CuteMixin, metaclass=MetaCute):
@@ -26,9 +31,10 @@ class QrcMedia(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtMultimediaPrivate::QrcMedia yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's QtMultimediaPrivate::QrcMedia yet. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QtMultimediaPrivate::QrcMedia that Python can read are attributes, 1 in
+  all: 'url'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -60,6 +66,12 @@ class QrcMedia(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtMultimediaPrivate::QrcMedia, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  url = Field()
 
   #  Virtual Variables
 
@@ -67,9 +79,39 @@ class QrcMedia(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @url.GET
+  def _getUrl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QtMultimediaPrivate::QrcMedia::url' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QtMultimediaPrivate::QrcMedia. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QUrl QtMultimediaPrivate::QrcMedia::url
+    address = self.uglySide.call(
+        'ritual_get_19QtMultimediaPrivate8QrcMedia3url',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @url.SET
+  def _setUrl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QtMultimediaPrivate::QrcMedia::url'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('url', value, QUrl)
+    #  writes the data member QUrl QtMultimediaPrivate::QrcMedia::url
+    self.uglySide.call(
+        'ritual_set_19QtMultimediaPrivate8QrcMedia3url',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -82,6 +124,21 @@ class QrcMedia(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::QrcMedia::QrcMedia()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-qrcmedia.html#QrcMedia
+    """
+    #  QtMultimediaPrivate::QrcMedia::QrcMedia()
+    self._noteCreation(QrcMedia, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate8QrcMediaC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

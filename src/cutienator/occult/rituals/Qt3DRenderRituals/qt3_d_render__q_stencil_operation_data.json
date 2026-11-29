@@ -7,6 +7,22 @@
   "sigils": {
     "ritual_ZN10Qt3DRender21QStencilOperationDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender21QStencilOperationDataC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender21QStencilOperationDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender21QStencilOperationData5front": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender21QStencilOperationData5front": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender21QStencilOperationData4back": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender21QStencilOperationData4back": [
+      "nothing", "address", "address"
     ]
   }
 }

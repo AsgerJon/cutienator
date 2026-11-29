@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -55,11 +57,13 @@ class ChartThemeManager(QObject):
   -----------
 
   Every function of Qt's ChartThemeManager that has a ritual and that Python
-  can call so far, 14 names in all: 'metaObject', 'tr', 'setTheme', 'theme',
+  can call so far, 15 names in all: 'metaObject', 'tr', 'setTheme', 'theme',
   'decorateChart', 'decorateLegend', 'updateSeries',
-  'generateSeriesGradients', 'colorAt', 'seriesCount', 'handleSeriesAdded',
-  'handleSeriesRemoved', 'handleAxisAdded', 'handleAxisRemoved'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'generateSeriesGradients', 'colorAt', 'createIndexKey', 'seriesCount',
+  'handleSeriesAdded', 'handleSeriesRemoved', 'handleAxisAdded',
+  'handleAxisRemoved'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's ChartThemeManager that Python can read are
+  attributes, 2 in all: 'm_axisList', 'm_chart'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,8 +74,6 @@ class ChartThemeManager(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QHash<QAbstractSeries *, int> ChartThemeManager::seriesMap()
     const': gives a type Python has no way to take yet.
-  - Qt's 'int ChartThemeManager::createIndexKey(const QList<int> &keys)
-    const': names 'QList<int>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -93,8 +95,8 @@ class ChartThemeManager(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's ChartThemeManager that has no cute function yet,
-    'createIndexKey', 'seriesMap', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'seriesMap', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside ChartThemeManager, each a class in here as in
@@ -282,12 +284,44 @@ class ChartThemeManager(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ChartThemeManager, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_axisList = Field()
+  m_chart = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_axisList.GET
+  def _getM_axisList(self) -> QList[QAbstractAxis]:
+    """
+    Reads Qt's data member 'QList<QAbstractAxis *>
+    ChartThemeManager::m_axisList' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    ChartThemeManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QAbstractAxis *>
+    #      ChartThemeManager::m_axisList
+    address = self.uglySide.call(
+        'ritual_get_17ChartThemeManager10m_axisList',
+    )
+    from . import QAbstractAxis
+    return QList[QAbstractAxis]._cuteInside(address, self)
+
+  @m_chart.GET
+  def _getM_chart(self) -> Optional[QChart]:
+    """
+    Reads Qt's data member 'QChart * ChartThemeManager::m_chart'.
+    """
+    #  reads the data member QChart * ChartThemeManager::m_chart
+    address = self.uglySide.call('ritual_get_17ChartThemeManager7m_chart')
+    return QChart._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -327,6 +361,29 @@ class ChartThemeManager(QObject):
     from . import ChartTheme
     return ChartTheme._cuteAt(address)
 
+  @overload(QList[int])
+  def createIndexKey(self, keys: QList[int]) -> int:
+    """
+    Calls Qt's 'int ChartThemeManager::createIndexKey(const QList<int> &keys)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/chartthememanager.html#createIndexKey
+
+    Parameters
+    ----------
+
+    keys : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  int ChartThemeManager::createIndexKey(const QList<int> &keys) const
+    return self.uglySide.call(
+        'ritual_ZNK17ChartThemeManager14createIndexKeyERK5QListIiE',
+        self._valueOf(keys),
+    )
+
   @overload(QAbstractSeries.SeriesType)
   def seriesCount(self, type: QAbstractSeries.SeriesType) -> int:
     """
@@ -352,6 +409,37 @@ class ChartThemeManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_axisList.SET
+  def _setM_axisList(self, value: QList[QAbstractAxis]) -> None:
+    """
+    Writes Qt's data member 'QList<QAbstractAxis *>
+    ChartThemeManager::m_axisList'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QAbstractAxis
+    if isinstance(value, (list, tuple)):
+      value = QList[QAbstractAxis](value)
+    if not isinstance(value, QList[QAbstractAxis]):
+      raise TypeException('m_axisList', value, QList[QAbstractAxis])
+    #  writes the data member QList<QAbstractAxis *>
+    #      ChartThemeManager::m_axisList
+    self.uglySide.call(
+        'ritual_set_17ChartThemeManager10m_axisList', self._valueOf(value),
+    )
+
+  @m_chart.SET
+  def _setM_chart(self, value: QChart) -> None:
+    """
+    Writes Qt's data member 'QChart * ChartThemeManager::m_chart'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QChart, NoneType)):
+      raise TypeException('m_chart', value, QChart, NoneType)
+    #  writes the data member QChart * ChartThemeManager::m_chart
+    self.uglySide.call(
+        'ritual_set_17ChartThemeManager7m_chart', self._addressOf(value),
+    )
 
   @overload(QChart.ChartTheme)
   def setTheme(self, theme: QChart.ChartTheme) -> None:
@@ -611,17 +699,6 @@ class ChartThemeManager(QObject):
         'ritual_ZN17ChartThemeManager17handleAxisRemovedEP13QAbstractAxis',
         self._addressOf(axis),
     )
-
-  @staticmethod
-  def createIndexKey(*__, **_) -> Never:
-    """
-    Qt's 'int ChartThemeManager::createIndexKey(const QList<int> &keys)
-    const': names 'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'ChartThemeManager.createIndexKey' has no cute function yet. Qt's "
-        "'int ChartThemeManager::createIndexKey(const QList<int> &keys) "
-        "const': names 'QList<int>', which has no cute class yet.")
 
   @staticmethod
   def seriesMap(*__, **_) -> Never:

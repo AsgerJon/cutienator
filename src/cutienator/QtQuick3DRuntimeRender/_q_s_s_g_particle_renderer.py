@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -53,8 +54,8 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSSGParticleRenderer that has a ritual and that
   Python can call so far, 3 names in all: 'prepareParticlesForModel',
-  'particleShaderFeatures', 'setShaderCacheEnabled'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'particleShaderFeatures', 'setShaderCacheEnabled'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,12 +63,13 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QSSGParticleRenderer::updateUniformsForParticles(const
     QSSGLayerRenderData &inData, QSSGRhiShaderPipeline &shaderPipeline,
     QSSGRhiContext *rhiCtx, char *ubufData, QSSGParticlesRenderable
-    &renderable, const QSSGRenderCameraList &cameras)': names 'char', which
-    has no cute class yet.
+    &renderable, const QSSGRenderCameraList &cameras)': takes the address of
+    numbers Qt writes, 'char', and Python cannot know how many Qt writes
+    there.
   - Qt's 'void QSSGParticleRenderer::updateUniformsForParticleModel(
     QSSGRhiShaderPipeline &shaderPipeline, char *ubufData, const
-    QSSGRenderModel *model, quint32 offset)': names 'char', which has no cute
-    class yet.
+    QSSGRenderModel *model, quint32 offset)': takes the address of numbers Qt
+    writes, 'char', and Python cannot know how many Qt writes there.
   - Qt's 'QSSGRhiShaderPipelinePtr
     QSSGParticleRenderer::getShaderPipelineParticles(QSSGRenderer &renderer,
     QSSGParticlesRenderable &inRenderable, const QSSGShaderFeatures
@@ -277,9 +279,59 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGParticleRenderer:
+    """
+    Gives a new QSSGParticleRenderer made by Qt's copy constructor: a C++
+    QSSGParticleRenderer of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSSGParticleRenderer(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGParticleRenderer:
+    """As '__copy__': C++ copies a QSSGParticleRenderer whole."""
+    return QSSGParticleRenderer(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGParticleRenderer::QSSGParticleRenderer()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgparticlerenderer.html#QSSGParticleRenderer
+    """
+    #  QSSGParticleRenderer::QSSGParticleRenderer()
+    self._noteCreation(QSSGParticleRenderer, lambda: Rituals.call(
+        'ritual_ZN20QSSGParticleRendererC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGParticleRenderer) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGParticleRenderer::QSSGParticleRenderer(const QSSGParticleRenderer
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgparticlerenderer.html#QSSGParticleRenderer
+
+    Parameters
+    ----------
+
+    other : QSSGParticleRenderer
+      Passed on as a value: Qt reads the C++ QSSGParticleRenderer, which
+      stays Python's own.
+    """
+    #  QSSGParticleRenderer::QSSGParticleRenderer(const QSSGParticleRenderer
+    #      &other)
+    self._noteCreation(QSSGParticleRenderer, lambda: Rituals.call(
+        'ritual_ZN20QSSGParticleRendererC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -384,16 +436,16 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QSSGParticleRenderer::updateUniformsForParticleModel(
     QSSGRhiShaderPipeline &shaderPipeline, char *ubufData, const
-    QSSGRenderModel *model, quint32 offset)': names 'char', which has no cute
-    class yet.
+    QSSGRenderModel *model, quint32 offset)': takes the address of numbers Qt
+    writes, 'char', and Python cannot know how many Qt writes there.
     """
     raise NotImplementedError(
         "'QSSGParticleRenderer.updateUniformsForParticleModel' has no cute "
         "function yet. Qt's 'void "
         "QSSGParticleRenderer::updateUniformsForParticleModel(QSSGRhiShaderP"
         "ipeline &shaderPipeline, char *ubufData, const QSSGRenderModel "
-        "*model, quint32 offset)': names 'char', which has no cute class "
-        "yet.")
+        "*model, quint32 offset)': takes the address of numbers Qt writes, "
+        "'char', and Python cannot know how many Qt writes there.")
 
   @staticmethod
   def updateUniformsForParticles(*__, **_) -> Never:
@@ -401,8 +453,9 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
     Qt's 'void QSSGParticleRenderer::updateUniformsForParticles(const
     QSSGLayerRenderData &inData, QSSGRhiShaderPipeline &shaderPipeline,
     QSSGRhiContext *rhiCtx, char *ubufData, QSSGParticlesRenderable
-    &renderable, const QSSGRenderCameraList &cameras)': names 'char', which
-    has no cute class yet.
+    &renderable, const QSSGRenderCameraList &cameras)': takes the address of
+    numbers Qt writes, 'char', and Python cannot know how many Qt writes
+    there.
     """
     raise NotImplementedError(
         "'QSSGParticleRenderer.updateUniformsForParticles' has no cute "
@@ -411,4 +464,5 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
         "QSSGLayerRenderData &inData, QSSGRhiShaderPipeline "
         "&shaderPipeline, QSSGRhiContext *rhiCtx, char *ubufData, "
         "QSSGParticlesRenderable &renderable, const QSSGRenderCameraList "
-        "&cameras)': names 'char', which has no cute class yet.")
+        "&cameras)': takes the address of numbers Qt writes, 'char', and "
+        "Python cannot know how many Qt writes there.")

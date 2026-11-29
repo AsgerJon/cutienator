@@ -268,3 +268,41 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST19ExpressionStatement18lastSour
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::ExpressionStatement::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ExpressionNode *
+//      QQmlJS::AST::ExpressionStatement::expression
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ExpressionNode *ritual_get_6QQmlJS3AST19ExpressionStatement10expression(
+    QQmlJS::AST::ExpressionStatement *self) {
+  return self->expression;
+}
+
+//  writes the data member ExpressionNode *
+//      QQmlJS::AST::ExpressionStatement::expression
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST19ExpressionStatement10expression(
+    QQmlJS::AST::ExpressionStatement *self,
+    QQmlJS::AST::ExpressionNode *value) {
+  self->expression = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ExpressionStatement::semicolonToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST19ExpressionStatement14semicolonToken(
+    QQmlJS::AST::ExpressionStatement *self) {
+  return &self->semicolonToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ExpressionStatement::semicolonToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST19ExpressionStatement14semicolonToken(
+    QQmlJS::AST::ExpressionStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->semicolonToken = *value;
+}

@@ -9,6 +9,15 @@
     "ritual_ZN21QSGDepthStencilBufferC1EP16QRhiRenderBuffer": [
       "address", "address"
     ],
-    "ritual_ZN21QSGDepthStencilBufferD1Ev": ["nothing", "address"]
+    "ritual_ZN21QSGDepthStencilBufferD1Ev": ["nothing", "address"],
+    "ritual_ZN21QSGDepthStencilBufferC1ERKS_": ["address", "address"],
+    "ritual_get_21QSGDepthStencilBuffer2ds": ["address", "address"],
+    "ritual_set_21QSGDepthStencilBuffer2ds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSGDepthStencilBuffer2rc": ["address", "address"],
+    "ritual_set_21QSGDepthStencilBuffer2rc": [
+      "nothing", "address", "address"
+    ]
   }
 }

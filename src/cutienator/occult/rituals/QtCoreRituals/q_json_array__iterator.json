@@ -91,6 +91,10 @@
     "ritual_ZgeRKN10QJsonArray14const_iteratorERKNS_8iteratorE": [
       "bool", "address", "address"
     ],
-    "ritual_ZN10QJsonArray8iteratorD1Ev": ["nothing", "address"]
+    "ritual_ZN10QJsonArray8iteratorD1Ev": ["nothing", "address"],
+    "ritual_get_10QJsonArray8iterator4item": ["address", "address"],
+    "ritual_set_10QJsonArray8iterator4item": [
+      "nothing", "address", "address"
+    ]
   }
 }

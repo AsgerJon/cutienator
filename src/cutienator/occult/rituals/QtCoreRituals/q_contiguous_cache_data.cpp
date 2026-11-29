@@ -17,3 +17,73 @@ void ritual_ZN20QContiguousCacheData8freeDataEPS_(
     QContiguousCacheData *data) {
   QContiguousCacheData::freeData(data);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QContiguousCacheData::QContiguousCacheData()
+extern "C" Q_DECL_EXPORT
+QContiguousCacheData *ritual_ZN20QContiguousCacheDataC1Ev() {
+  return new QContiguousCacheData();
+}
+
+//  reads the data member qsizetype QContiguousCacheData::alloc
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_20QContiguousCacheData5alloc(
+    QContiguousCacheData *self) {
+  return self->alloc;
+}
+
+//  writes the data member qsizetype QContiguousCacheData::alloc
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QContiguousCacheData5alloc(
+    QContiguousCacheData *self,
+    qsizetype value) {
+  self->alloc = value;
+}
+
+//  reads the data member qsizetype QContiguousCacheData::count
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_20QContiguousCacheData5count(
+    QContiguousCacheData *self) {
+  return self->count;
+}
+
+//  writes the data member qsizetype QContiguousCacheData::count
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QContiguousCacheData5count(
+    QContiguousCacheData *self,
+    qsizetype value) {
+  self->count = value;
+}
+
+//  reads the data member qsizetype QContiguousCacheData::start
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_20QContiguousCacheData5start(
+    QContiguousCacheData *self) {
+  return self->start;
+}
+
+//  writes the data member qsizetype QContiguousCacheData::start
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QContiguousCacheData5start(
+    QContiguousCacheData *self,
+    qsizetype value) {
+  self->start = value;
+}
+
+//  reads the data member qsizetype QContiguousCacheData::offset
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_20QContiguousCacheData6offset(
+    QContiguousCacheData *self) {
+  return self->offset;
+}
+
+//  writes the data member qsizetype QContiguousCacheData::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QContiguousCacheData6offset(
+    QContiguousCacheData *self,
+    qsizetype value) {
+  self->offset = value;
+}

@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -37,7 +40,9 @@ class PropertySheetFlagValue(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's qdesigner_internal::PropertySheetFlagValue yet. It can
-  be made from Python, in 2 ways; see '__init__'.
+  be made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  qdesigner_internal::PropertySheetFlagValue that Python can read are
+  attributes, 2 in all: 'value', 'metaFlags'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,6 +92,14 @@ class PropertySheetFlagValue(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::PropertySheetFlagValue,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  value = Field()
+  metaFlags = Field()
 
   #  Virtual Variables
 
@@ -94,9 +107,73 @@ class PropertySheetFlagValue(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @value.GET
+  def _getValue(self) -> int:
+    """
+    Reads Qt's data member 'int
+    qdesigner_internal::PropertySheetFlagValue::value'.
+    """
+    #  reads the data member int
+    #      qdesigner_internal::PropertySheetFlagValue::value
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal22PropertySheetFlagValue5value',
+    )
+
+  @metaFlags.GET
+  def _getMetaFlags(self) -> qdesigner_internal.DesignerMetaFlags:
+    """
+    Reads Qt's data member 'qdesigner_internal::DesignerMetaFlags
+    qdesigner_internal::PropertySheetFlagValue::metaFlags' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this qdesigner_internal::PropertySheetFlagValue. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member DesignerMetaFlags
+    #      qdesigner_internal::PropertySheetFlagValue::metaFlags
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal22PropertySheetFlagValue9metaFlags',
+    )
+    return qdesigner_internal.DesignerMetaFlags._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @value.SET
+  def _setValue(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    qdesigner_internal::PropertySheetFlagValue::value'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('value', value, int)
+    #  writes the data member int
+    #      qdesigner_internal::PropertySheetFlagValue::value
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal22PropertySheetFlagValue5value',
+        value,
+    )
+
+  @metaFlags.SET
+  def _setMetaFlags(
+      self,
+      value: qdesigner_internal.DesignerMetaFlags,
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::DesignerMetaFlags
+    qdesigner_internal::PropertySheetFlagValue::metaFlags'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, qdesigner_internal.DesignerMetaFlags):
+      raise TypeException(
+          'metaFlags', value, qdesigner_internal.DesignerMetaFlags)
+    #  writes the data member DesignerMetaFlags
+    #      qdesigner_internal::PropertySheetFlagValue::metaFlags
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal22PropertySheetFlagValue9metaFlags',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -105,6 +182,18 @@ class PropertySheetFlagValue(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> PropertySheetFlagValue:
+    """
+    Gives a new qdesigner_internal::PropertySheetFlagValue made by Qt's copy
+    constructor: a C++ qdesigner_internal::PropertySheetFlagValue of its own,
+    which Python owns, holding what this one holds.
+    """
+    return PropertySheetFlagValue(self)
+
+  def __deepcopy__(self, memo: dict) -> PropertySheetFlagValue:
+    """As '__copy__': C++ copies a qdesigner_internal::PropertySheetFlagValue whole."""
+    return PropertySheetFlagValue(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -155,6 +244,32 @@ class PropertySheetFlagValue(CuteMixin, metaclass=MetaCute):
     #  qdesigner_internal::PropertySheetFlagValue::PropertySheetFlagValue()
     self._noteCreation(PropertySheetFlagValue, lambda: Rituals.call(
         'ritual_ZN18qdesigner_internal22PropertySheetFlagValueC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: PropertySheetFlagValue) -> None:
+    """
+    Notes what was given, for Qt's
+    'qdesigner_internal::PropertySheetFlagValue::PropertySheetFlagValue(const
+    qdesigner_internal::PropertySheetFlagValue &other)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-propertysheetflagvalue.html
+
+    Parameters
+    ----------
+
+    other : PropertySheetFlagValue
+      Passed on as a value: Qt reads the C++
+      qdesigner_internal::PropertySheetFlagValue, which stays Python's own.
+    """
+    #  qdesigner_internal::PropertySheetFlagValue::
+    #      PropertySheetFlagValue(const
+    #      qdesigner_internal::PropertySheetFlagValue &other)
+    self._noteCreation(PropertySheetFlagValue, lambda: Rituals.call(
+        'ritual_ZN18qdesigner_internal22PropertySheetFlagValueC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

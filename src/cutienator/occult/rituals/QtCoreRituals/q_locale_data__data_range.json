@@ -29,6 +29,16 @@
     "ritual_ZNK11QLocaleData9DataRange9listEntryEPKDsx": [
       "address", "address", "address", "long long"
     ],
-    "ritual_ZN11QLocaleData9DataRangeD1Ev": ["nothing", "address"]
+    "ritual_ZN11QLocaleData9DataRangeD1Ev": ["nothing", "address"],
+    "ritual_ZN11QLocaleData9DataRangeC1Ev": ["address"],
+    "ritual_ZN11QLocaleData9DataRangeC1ERKS0_": ["address", "address"],
+    "ritual_get_11QLocaleData9DataRange6offset": ["unsigned int", "address"],
+    "ritual_set_11QLocaleData9DataRange6offset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QLocaleData9DataRange4size": ["unsigned int", "address"],
+    "ritual_set_11QLocaleData9DataRange4size": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

@@ -69,3 +69,91 @@ void ritual_ZN13QOpenGLConfig3GpuD1Ev(QOpenGLConfig::Gpu *self) {
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+
+//  QOpenGLConfig::Gpu::Gpu(const QOpenGLConfig::Gpu &other)
+extern "C" Q_DECL_EXPORT
+QOpenGLConfig::Gpu *ritual_ZN13QOpenGLConfig3GpuC1ERKS0_(
+    const QOpenGLConfig::Gpu *other) {
+  return new QOpenGLConfig::Gpu(*other);
+}
+
+//  reads the data member uint QOpenGLConfig::Gpu::vendorId
+extern "C" Q_DECL_EXPORT
+uint ritual_get_13QOpenGLConfig3Gpu8vendorId(QOpenGLConfig::Gpu *self) {
+  return self->vendorId;
+}
+
+//  writes the data member uint QOpenGLConfig::Gpu::vendorId
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QOpenGLConfig3Gpu8vendorId(
+    QOpenGLConfig::Gpu *self,
+    uint value) {
+  self->vendorId = value;
+}
+
+//  reads the data member uint QOpenGLConfig::Gpu::deviceId
+extern "C" Q_DECL_EXPORT
+uint ritual_get_13QOpenGLConfig3Gpu8deviceId(QOpenGLConfig::Gpu *self) {
+  return self->deviceId;
+}
+
+//  writes the data member uint QOpenGLConfig::Gpu::deviceId
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QOpenGLConfig3Gpu8deviceId(
+    QOpenGLConfig::Gpu *self,
+    uint value) {
+  self->deviceId = value;
+}
+
+//  reads the data member QVersionNumber QOpenGLConfig::Gpu::driverVersion
+extern "C" Q_DECL_EXPORT
+QVersionNumber *ritual_get_13QOpenGLConfig3Gpu13driverVersion(
+    QOpenGLConfig::Gpu *self) {
+  return &self->driverVersion;
+}
+
+//  writes the data member QVersionNumber QOpenGLConfig::Gpu::driverVersion
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QOpenGLConfig3Gpu13driverVersion(
+    QOpenGLConfig::Gpu *self,
+    const QVersionNumber *value) {
+  self->driverVersion = *value;
+}
+
+//  reads the data member QByteArray QOpenGLConfig::Gpu::driverDescription
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_13QOpenGLConfig3Gpu17driverDescription(
+    QOpenGLConfig::Gpu *self) {
+  return &self->driverDescription;
+}
+
+//  writes the data member QByteArray QOpenGLConfig::Gpu::driverDescription
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QOpenGLConfig3Gpu17driverDescription(
+    QOpenGLConfig::Gpu *self,
+    const QByteArray *value) {
+  self->driverDescription = *value;
+}
+
+//  reads the data member QByteArray QOpenGLConfig::Gpu::glVendor
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_13QOpenGLConfig3Gpu8glVendor(
+    QOpenGLConfig::Gpu *self) {
+  return &self->glVendor;
+}
+
+//  writes the data member QByteArray QOpenGLConfig::Gpu::glVendor
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QOpenGLConfig3Gpu8glVendor(
+    QOpenGLConfig::Gpu *self,
+    const QByteArray *value) {
+  self->glVendor = *value;
+}
+
+#endif  // QT_CONFIG(opengl)

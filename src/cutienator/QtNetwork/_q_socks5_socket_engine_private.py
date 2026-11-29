@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
 from ..occult import Rituals
@@ -42,7 +44,14 @@ class QSocks5SocketEnginePrivate(QAbstractSocketEnginePrivate):
 
   Every function of Qt's QSocks5SocketEnginePrivate that has a ritual and
   that Python can call so far, 1 name in all: 'q_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QSocks5SocketEnginePrivate that Python can read are attributes, 14 in all:
+  'socks5State', 'mode', 'proxyInfo', 'readNotificationEnabled',
+  'writeNotificationEnabled', 'exceptNotificationEnabled',
+  'socketDescriptor', 'peerName', 'receivedHeaderFragment',
+  'readNotificationActivated', 'writeNotificationActivated',
+  'readNotificationPending', 'writeNotificationPending',
+  'connectionNotificationPending'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,6 +61,18 @@ class QSocks5SocketEnginePrivate(QAbstractSocketEnginePrivate):
     *QSocks5SocketEnginePrivate::q_func()' takes.
   - Qt's 'QSocks5SocketEnginePrivate::~QSocks5SocketEnginePrivate()': the
     destructor: Python never removes a C++ QSocks5SocketEnginePrivate.
+  - Qt's 'reads the data member QSocks5Data *
+    QSocks5SocketEnginePrivate::data': gives 'QSocks5Data', which has no cute
+    class yet.
+  - Qt's 'reads the data member QSocks5ConnectData *
+    QSocks5SocketEnginePrivate::connectData': gives 'QSocks5ConnectData',
+    which has no cute class yet.
+  - Qt's 'reads the data member QSocks5UdpAssociateData *
+    QSocks5SocketEnginePrivate::udpData': gives 'QSocks5UdpAssociateData',
+    which has no cute class yet.
+  - Qt's 'reads the data member QSocks5BindData *
+    QSocks5SocketEnginePrivate::bindData': gives 'QSocks5BindData', which has
+    no cute class yet.
 
   What has no ritual
   ------------------
@@ -155,6 +176,25 @@ class QSocks5SocketEnginePrivate(QAbstractSocketEnginePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSocks5SocketEnginePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  socks5State = Field()
+  mode = Field()
+  proxyInfo = Field()
+  readNotificationEnabled = Field()
+  writeNotificationEnabled = Field()
+  exceptNotificationEnabled = Field()
+  socketDescriptor = Field()
+  peerName = Field()
+  receivedHeaderFragment = Field()
+  readNotificationActivated = Field()
+  writeNotificationActivated = Field()
+  readNotificationPending = Field()
+  writeNotificationPending = Field()
+  connectionNotificationPending = Field()
 
   #  Virtual Variables
 
@@ -162,9 +202,408 @@ class QSocks5SocketEnginePrivate(QAbstractSocketEnginePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @socks5State.GET
+  def _getSocks5State(self) -> Socks5State:
+    """
+    Reads Qt's data member 'QSocks5SocketEnginePrivate::Socks5State
+    QSocks5SocketEnginePrivate::socks5State'.
+    """
+    #  reads the data member Socks5State
+    #      QSocks5SocketEnginePrivate::socks5State
+    return QSocks5SocketEnginePrivate.Socks5State(self.uglySide.call(
+        'ritual_get_26QSocks5SocketEnginePrivate11socks5State',
+    ))
+
+  @mode.GET
+  def _getMode(self) -> Socks5Mode:
+    """
+    Reads Qt's data member 'QSocks5SocketEnginePrivate::Socks5Mode
+    QSocks5SocketEnginePrivate::mode'.
+    """
+    #  reads the data member Socks5Mode QSocks5SocketEnginePrivate::mode
+    return QSocks5SocketEnginePrivate.Socks5Mode(self.uglySide.call(
+        'ritual_get_26QSocks5SocketEnginePrivate4mode',
+    ))
+
+  @proxyInfo.GET
+  def _getProxyInfo(self) -> QNetworkProxy:
+    """
+    Reads Qt's data member 'QNetworkProxy
+    QSocks5SocketEnginePrivate::proxyInfo' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSocks5SocketEnginePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QNetworkProxy
+    #      QSocks5SocketEnginePrivate::proxyInfo
+    address = self.uglySide.call(
+        'ritual_get_26QSocks5SocketEnginePrivate9proxyInfo',
+    )
+    from . import QNetworkProxy
+    return QNetworkProxy._cuteInside(address, self)
+
+  @readNotificationEnabled.GET
+  def _getReadNotificationEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSocks5SocketEnginePrivate::readNotificationEnabled'.
+    """
+    #  reads the data member bool
+    #      QSocks5SocketEnginePrivate::readNotificationEnabled
+    return self.uglySide.call(
+        'ritual_get_26QSocks5SocketEnginePrivate23readNotificationEnabled',
+    )
+
+  @writeNotificationEnabled.GET
+  def _getWriteNotificationEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSocks5SocketEnginePrivate::writeNotificationEnabled'.
+    """
+    #  reads the data member bool
+    #      QSocks5SocketEnginePrivate::writeNotificationEnabled
+    return self.uglySide.call(
+        'ritual_get_26QSocks5SocketEnginePrivate24writeNotificationEnabled',
+    )
+
+  @exceptNotificationEnabled.GET
+  def _getExceptNotificationEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSocks5SocketEnginePrivate::exceptNotificationEnabled'.
+    """
+    #  reads the data member bool
+    #      QSocks5SocketEnginePrivate::exceptNotificationEnabled
+    return self.uglySide.call(
+        'ritual_get_26QSocks5SocketEnginePrivate25exceptNotificationEnabled',
+    )
+
+  @socketDescriptor.GET
+  def _getSocketDescriptor(self) -> int:
+    """
+    Reads Qt's data member 'qintptr
+    QSocks5SocketEnginePrivate::socketDescriptor'.
+    """
+    #  reads the data member qintptr
+    #      QSocks5SocketEnginePrivate::socketDescriptor
+    return self.uglySide.call(
+        'ritual_get_26QSocks5SocketEnginePrivate16socketDescriptor',
+    )
+
+  @peerName.GET
+  def _getPeerName(self) -> str:
+    """
+    Reads Qt's data member 'QString QSocks5SocketEnginePrivate::peerName'.
+    """
+    #  reads the data member QString QSocks5SocketEnginePrivate::peerName
+    return self.uglySide.call(
+        'ritual_get_26QSocks5SocketEnginePrivate8peerName',
+    )
+
+  @receivedHeaderFragment.GET
+  def _getReceivedHeaderFragment(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QSocks5SocketEnginePrivate::receivedHeaderFragment' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSocks5SocketEnginePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray
+    #      QSocks5SocketEnginePrivate::receivedHeaderFragment
+    address = self.uglySide.call(
+        'ritual_get_26QSocks5SocketEnginePrivate22receivedHeaderFragment',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @readNotificationActivated.GET
+  def _getReadNotificationActivated(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSocks5SocketEnginePrivate::readNotificationActivated'.
+    """
+    #  reads the data member bool
+    #      QSocks5SocketEnginePrivate::readNotificationActivated
+    return self.uglySide.call(
+        'ritual_get_26QSocks5SocketEnginePrivate25readNotificationActivated',
+    )
+
+  @writeNotificationActivated.GET
+  def _getWriteNotificationActivated(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSocks5SocketEnginePrivate::writeNotificationActivated'.
+    """
+    #  reads the data member bool
+    #      QSocks5SocketEnginePrivate::writeNotificationActivated
+    return self.uglySide.call(
+        'ritual_get_26QSocks5SocketEnginePrivate26writeNotificationActivate'
+        'd',
+    )
+
+  @readNotificationPending.GET
+  def _getReadNotificationPending(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSocks5SocketEnginePrivate::readNotificationPending'.
+    """
+    #  reads the data member bool
+    #      QSocks5SocketEnginePrivate::readNotificationPending
+    return self.uglySide.call(
+        'ritual_get_26QSocks5SocketEnginePrivate23readNotificationPending',
+    )
+
+  @writeNotificationPending.GET
+  def _getWriteNotificationPending(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSocks5SocketEnginePrivate::writeNotificationPending'.
+    """
+    #  reads the data member bool
+    #      QSocks5SocketEnginePrivate::writeNotificationPending
+    return self.uglySide.call(
+        'ritual_get_26QSocks5SocketEnginePrivate24writeNotificationPending',
+    )
+
+  @connectionNotificationPending.GET
+  def _getConnectionNotificationPending(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSocks5SocketEnginePrivate::connectionNotificationPending'.
+    """
+    #  reads the data member bool
+    #      QSocks5SocketEnginePrivate::connectionNotificationPending
+    return self.uglySide.call(
+        'ritual_get_26QSocks5SocketEnginePrivate29connectionNotificationPen'
+        'ding',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @socks5State.SET
+  def _setSocks5State(self, value: Socks5State) -> None:
+    """
+    Writes Qt's data member 'QSocks5SocketEnginePrivate::Socks5State
+    QSocks5SocketEnginePrivate::socks5State'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSocks5SocketEnginePrivate.Socks5State):
+      raise TypeException(
+          'socks5State', value, QSocks5SocketEnginePrivate.Socks5State)
+    #  writes the data member Socks5State
+    #      QSocks5SocketEnginePrivate::socks5State
+    self.uglySide.call(
+        'ritual_set_26QSocks5SocketEnginePrivate11socks5State', value.value,
+    )
+
+  @mode.SET
+  def _setMode(self, value: Socks5Mode) -> None:
+    """
+    Writes Qt's data member 'QSocks5SocketEnginePrivate::Socks5Mode
+    QSocks5SocketEnginePrivate::mode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSocks5SocketEnginePrivate.Socks5Mode):
+      raise TypeException(
+          'mode', value, QSocks5SocketEnginePrivate.Socks5Mode)
+    #  writes the data member Socks5Mode QSocks5SocketEnginePrivate::mode
+    self.uglySide.call(
+        'ritual_set_26QSocks5SocketEnginePrivate4mode', value.value,
+    )
+
+  @proxyInfo.SET
+  def _setProxyInfo(self, value: QNetworkProxy) -> None:
+    """
+    Writes Qt's data member 'QNetworkProxy
+    QSocks5SocketEnginePrivate::proxyInfo'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QNetworkProxy
+    if not isinstance(value, QNetworkProxy):
+      raise TypeException('proxyInfo', value, QNetworkProxy)
+    #  writes the data member QNetworkProxy
+    #      QSocks5SocketEnginePrivate::proxyInfo
+    self.uglySide.call(
+        'ritual_set_26QSocks5SocketEnginePrivate9proxyInfo',
+        self._valueOf(value),
+    )
+
+  @readNotificationEnabled.SET
+  def _setReadNotificationEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSocks5SocketEnginePrivate::readNotificationEnabled'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('readNotificationEnabled', value, bool)
+    #  writes the data member bool
+    #      QSocks5SocketEnginePrivate::readNotificationEnabled
+    self.uglySide.call(
+        'ritual_set_26QSocks5SocketEnginePrivate23readNotificationEnabled',
+        value,
+    )
+
+  @writeNotificationEnabled.SET
+  def _setWriteNotificationEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSocks5SocketEnginePrivate::writeNotificationEnabled'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('writeNotificationEnabled', value, bool)
+    #  writes the data member bool
+    #      QSocks5SocketEnginePrivate::writeNotificationEnabled
+    self.uglySide.call(
+        'ritual_set_26QSocks5SocketEnginePrivate24writeNotificationEnabled',
+        value,
+    )
+
+  @exceptNotificationEnabled.SET
+  def _setExceptNotificationEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSocks5SocketEnginePrivate::exceptNotificationEnabled'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('exceptNotificationEnabled', value, bool)
+    #  writes the data member bool
+    #      QSocks5SocketEnginePrivate::exceptNotificationEnabled
+    self.uglySide.call(
+        'ritual_set_26QSocks5SocketEnginePrivate25exceptNotificationEnabled',
+        value,
+    )
+
+  @socketDescriptor.SET
+  def _setSocketDescriptor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qintptr
+    QSocks5SocketEnginePrivate::socketDescriptor'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('socketDescriptor', value, int)
+    #  writes the data member qintptr
+    #      QSocks5SocketEnginePrivate::socketDescriptor
+    self.uglySide.call(
+        'ritual_set_26QSocks5SocketEnginePrivate16socketDescriptor', value,
+    )
+
+  @peerName.SET
+  def _setPeerName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSocks5SocketEnginePrivate::peerName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('peerName', value, str)
+    #  writes the data member QString QSocks5SocketEnginePrivate::peerName
+    self.uglySide.call(
+        'ritual_set_26QSocks5SocketEnginePrivate8peerName', value,
+    )
+
+  @receivedHeaderFragment.SET
+  def _setReceivedHeaderFragment(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QSocks5SocketEnginePrivate::receivedHeaderFragment'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('receivedHeaderFragment', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QSocks5SocketEnginePrivate::receivedHeaderFragment
+    self.uglySide.call(
+        'ritual_set_26QSocks5SocketEnginePrivate22receivedHeaderFragment',
+        self._valueOf(value),
+    )
+
+  @readNotificationActivated.SET
+  def _setReadNotificationActivated(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSocks5SocketEnginePrivate::readNotificationActivated'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('readNotificationActivated', value, bool)
+    #  writes the data member bool
+    #      QSocks5SocketEnginePrivate::readNotificationActivated
+    self.uglySide.call(
+        'ritual_set_26QSocks5SocketEnginePrivate25readNotificationActivated',
+        value,
+    )
+
+  @writeNotificationActivated.SET
+  def _setWriteNotificationActivated(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSocks5SocketEnginePrivate::writeNotificationActivated'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('writeNotificationActivated', value, bool)
+    #  writes the data member bool
+    #      QSocks5SocketEnginePrivate::writeNotificationActivated
+    self.uglySide.call(
+        'ritual_set_26QSocks5SocketEnginePrivate26writeNotificationActivate'
+        'd',
+        value,
+    )
+
+  @readNotificationPending.SET
+  def _setReadNotificationPending(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSocks5SocketEnginePrivate::readNotificationPending'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('readNotificationPending', value, bool)
+    #  writes the data member bool
+    #      QSocks5SocketEnginePrivate::readNotificationPending
+    self.uglySide.call(
+        'ritual_set_26QSocks5SocketEnginePrivate23readNotificationPending',
+        value,
+    )
+
+  @writeNotificationPending.SET
+  def _setWriteNotificationPending(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSocks5SocketEnginePrivate::writeNotificationPending'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('writeNotificationPending', value, bool)
+    #  writes the data member bool
+    #      QSocks5SocketEnginePrivate::writeNotificationPending
+    self.uglySide.call(
+        'ritual_set_26QSocks5SocketEnginePrivate24writeNotificationPending',
+        value,
+    )
+
+  @connectionNotificationPending.SET
+  def _setConnectionNotificationPending(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSocks5SocketEnginePrivate::connectionNotificationPending'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('connectionNotificationPending', value, bool)
+    #  writes the data member bool
+    #      QSocks5SocketEnginePrivate::connectionNotificationPending
+    self.uglySide.call(
+        'ritual_set_26QSocks5SocketEnginePrivate29connectionNotificationPen'
+        'ding',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

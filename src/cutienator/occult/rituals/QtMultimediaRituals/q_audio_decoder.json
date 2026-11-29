@@ -60,6 +60,8 @@
     ],
     "ritual_ZN13QAudioDecoder6d_funcEv": ["address", "address"],
     "ritual_ZNK13QAudioDecoder6d_funcEv": ["address", "address"],
-    "ritual_take_QAudioDecoder": ["bool", "address", "chars", "address"]
+    "ritual_take_QAudioDecoder": ["bool", "address", "chars", "address"],
+    "ritual_get_13QAudioDecoder6unused": ["address", "address"],
+    "ritual_set_13QAudioDecoder6unused": ["nothing", "address", "address"]
   }
 }

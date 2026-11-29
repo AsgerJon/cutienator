@@ -24,3 +24,49 @@ void ritual_ZN10Qt3DRender11QShaderNode4RuleD1Ev(
     Qt3DRender::QShaderNode::Rule *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::QShaderNode::Rule::Rule(const Qt3DRender::QShaderNode::Rule
+//      &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderNode::Rule *ritual_ZN10Qt3DRender11QShaderNode4RuleC1ERKS1_(
+    const Qt3DRender::QShaderNode::Rule *other) {
+  return new Qt3DRender::QShaderNode::Rule(*other);
+}
+
+//  reads the data member QByteArray
+//      Qt3DRender::QShaderNode::Rule::substitution
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_10Qt3DRender11QShaderNode4Rule12substitution(
+    Qt3DRender::QShaderNode::Rule *self) {
+  return &self->substitution;
+}
+
+//  writes the data member QByteArray
+//      Qt3DRender::QShaderNode::Rule::substitution
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender11QShaderNode4Rule12substitution(
+    Qt3DRender::QShaderNode::Rule *self,
+    const QByteArray *value) {
+  self->substitution = *value;
+}
+
+//  reads the data member QByteArrayList
+//      Qt3DRender::QShaderNode::Rule::headerSnippets
+extern "C" Q_DECL_EXPORT
+QList<QByteArray> *ritual_get_10Qt3DRender11QShaderNode4Rule14headerSnippets(
+    Qt3DRender::QShaderNode::Rule *self) {
+  return &self->headerSnippets;
+}
+
+//  writes the data member QByteArrayList
+//      Qt3DRender::QShaderNode::Rule::headerSnippets
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender11QShaderNode4Rule14headerSnippets(
+    Qt3DRender::QShaderNode::Rule *self,
+    const QList<QByteArray> *value) {
+  self->headerSnippets = *value;
+}

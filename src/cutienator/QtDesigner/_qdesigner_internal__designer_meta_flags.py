@@ -16,6 +16,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -41,7 +42,7 @@ class DesignerMetaFlags(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's qdesigner_internal::DesignerMetaFlags that has a
   ritual and that Python can call so far, 3 names in all: 'flags',
-  'messageParseFailed', 'parseFlags'. It can be made from Python, in 2 ways;
+  'messageParseFailed', 'parseFlags'. It can be made from Python, in 3 ways;
   see '__init__'.
 
   What has a ritual and is left out, and why
@@ -54,7 +55,7 @@ class DesignerMetaFlags(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 7 functions Qt declares: 1 the compiler refuses its ritual as it
+  1 of the 8 functions Qt declares: 1 the compiler refuses its ritual as it
   would be written here.
 
   What to expect
@@ -206,6 +207,18 @@ class DesignerMetaFlags(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> DesignerMetaFlags:
+    """
+    Gives a new qdesigner_internal::DesignerMetaFlags made by Qt's copy
+    constructor: a C++ qdesigner_internal::DesignerMetaFlags of its own,
+    which Python owns, holding what this one holds.
+    """
+    return DesignerMetaFlags(self)
+
+  def __deepcopy__(self, memo: dict) -> DesignerMetaFlags:
+    """As '__copy__': C++ copies a qdesigner_internal::DesignerMetaFlags whole."""
+    return DesignerMetaFlags(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,6 +267,31 @@ class DesignerMetaFlags(CuteMixin, metaclass=MetaCute):
     #  qdesigner_internal::DesignerMetaFlags::DesignerMetaFlags()
     self._noteCreation(DesignerMetaFlags, lambda: Rituals.call(
         'ritual_ZN18qdesigner_internal17DesignerMetaFlagsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: DesignerMetaFlags) -> None:
+    """
+    Notes what was given, for Qt's
+    'qdesigner_internal::DesignerMetaFlags::DesignerMetaFlags(const
+    qdesigner_internal::DesignerMetaFlags &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-designermetaflags.html
+
+    Parameters
+    ----------
+
+    other : DesignerMetaFlags
+      Passed on as a value: Qt reads the C++
+      qdesigner_internal::DesignerMetaFlags, which stays Python's own.
+    """
+    #  qdesigner_internal::DesignerMetaFlags::DesignerMetaFlags(const
+    #      qdesigner_internal::DesignerMetaFlags &other)
+    self._noteCreation(DesignerMetaFlags, lambda: Rituals.call(
+        'ritual_ZN18qdesigner_internal17DesignerMetaFlagsC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

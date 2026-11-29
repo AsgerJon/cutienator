@@ -204,3 +204,77 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QDashStroker__QList_qfixed(QList<qfixed> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QStroker * QDashStroker::m_stroker
+extern "C" Q_DECL_EXPORT
+QStroker *ritual_get_12QDashStroker9m_stroker(QDashStroker *self) {
+  return self->m_stroker;
+}
+
+//  writes the data member QStroker * QDashStroker::m_stroker
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QDashStroker9m_stroker(
+    QDashStroker *self,
+    QStroker *value) {
+  self->m_stroker = value;
+}
+
+//  reads the data member QList<qfixed> QDashStroker::m_dashPattern
+extern "C" Q_DECL_EXPORT
+QList<double> *ritual_get_12QDashStroker13m_dashPattern(QDashStroker *self) {
+  return &self->m_dashPattern;
+}
+
+//  writes the data member QList<qfixed> QDashStroker::m_dashPattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QDashStroker13m_dashPattern(
+    QDashStroker *self,
+    const QList<double> *value) {
+  self->m_dashPattern = *value;
+}
+
+//  reads the data member qreal QDashStroker::m_dashOffset
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12QDashStroker12m_dashOffset(QDashStroker *self) {
+  return self->m_dashOffset;
+}
+
+//  writes the data member qreal QDashStroker::m_dashOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QDashStroker12m_dashOffset(
+    QDashStroker *self,
+    qreal value) {
+  self->m_dashOffset = value;
+}
+
+//  reads the data member qreal QDashStroker::m_stroke_width
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12QDashStroker14m_stroke_width(QDashStroker *self) {
+  return self->m_stroke_width;
+}
+
+//  writes the data member qreal QDashStroker::m_stroke_width
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QDashStroker14m_stroke_width(
+    QDashStroker *self,
+    qreal value) {
+  self->m_stroke_width = value;
+}
+
+//  reads the data member qreal QDashStroker::m_miter_limit
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12QDashStroker13m_miter_limit(QDashStroker *self) {
+  return self->m_miter_limit;
+}
+
+//  writes the data member qreal QDashStroker::m_miter_limit
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QDashStroker13m_miter_limit(
+    QDashStroker *self,
+    qreal value) {
+  self->m_miter_limit = value;
+}

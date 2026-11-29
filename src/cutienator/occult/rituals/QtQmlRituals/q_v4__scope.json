@@ -25,6 +25,10 @@
       "address", "address", "int"
     ],
     "ritual_ZNK3QV45Scope12hasExceptionEv": ["bool", "address"],
-    "ritual_ZNK3QV45Scope5allocEi": ["address", "address", "int"]
+    "ritual_ZNK3QV45Scope5allocEi": ["address", "address", "int"],
+    "ritual_get_3QV45Scope6engine": ["address", "address"],
+    "ritual_set_3QV45Scope6engine": ["nothing", "address", "address"],
+    "ritual_get_3QV45Scope4mark": ["address", "address"],
+    "ritual_set_3QV45Scope4mark": ["nothing", "address", "address"]
   }
 }

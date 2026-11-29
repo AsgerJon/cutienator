@@ -448,3 +448,180 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QFileSystemMetaDataD1Ev(QFileSystemMetaData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/QFile>
+#include <QtCore/QDateTime>
+
+//  QFileSystemMetaData::QFileSystemMetaData(const QFileSystemMetaData
+//      &other)
+extern "C" Q_DECL_EXPORT
+QFileSystemMetaData *ritual_ZN19QFileSystemMetaDataC1ERKS_(
+    const QFileSystemMetaData *other) {
+  return new QFileSystemMetaData(*other);
+}
+
+//  reads the data member MetaDataFlags QFileSystemMetaData::knownFlagsMask
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QFileSystemMetaData14knownFlagsMask(
+    QFileSystemMetaData *self) {
+  return static_cast<int>(self->knownFlagsMask.toInt());
+}
+
+//  writes the data member MetaDataFlags QFileSystemMetaData::knownFlagsMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QFileSystemMetaData14knownFlagsMask(
+    QFileSystemMetaData *self,
+    int value) {
+  self->knownFlagsMask = QFlags<QFileSystemMetaData::MetaDataFlag>::fromInt(value);
+}
+
+//  reads the data member MetaDataFlags QFileSystemMetaData::entryFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QFileSystemMetaData10entryFlags(QFileSystemMetaData *self) {
+  return static_cast<int>(self->entryFlags.toInt());
+}
+
+//  writes the data member MetaDataFlags QFileSystemMetaData::entryFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QFileSystemMetaData10entryFlags(
+    QFileSystemMetaData *self,
+    int value) {
+  self->entryFlags = QFlags<QFileSystemMetaData::MetaDataFlag>::fromInt(value);
+}
+
+//  reads the data member qint64 QFileSystemMetaData::size_
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_19QFileSystemMetaData5size_(QFileSystemMetaData *self) {
+  return self->size_;
+}
+
+//  writes the data member qint64 QFileSystemMetaData::size_
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QFileSystemMetaData5size_(
+    QFileSystemMetaData *self,
+    qint64 value) {
+  self->size_ = value;
+}
+
+#if !(defined(Q_OS_WIN))
+//  reads the data member qint64 QFileSystemMetaData::accessTime_
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_19QFileSystemMetaData11accessTime_(
+    QFileSystemMetaData *self) {
+  return self->accessTime_;
+}
+#endif  // !(defined(Q_OS_WIN))
+
+#if !(defined(Q_OS_WIN))
+//  writes the data member qint64 QFileSystemMetaData::accessTime_
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QFileSystemMetaData11accessTime_(
+    QFileSystemMetaData *self,
+    qint64 value) {
+  self->accessTime_ = value;
+}
+#endif  // !(defined(Q_OS_WIN))
+
+#if !(defined(Q_OS_WIN))
+//  reads the data member qint64 QFileSystemMetaData::birthTime_
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_19QFileSystemMetaData10birthTime_(
+    QFileSystemMetaData *self) {
+  return self->birthTime_;
+}
+#endif  // !(defined(Q_OS_WIN))
+
+#if !(defined(Q_OS_WIN))
+//  writes the data member qint64 QFileSystemMetaData::birthTime_
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QFileSystemMetaData10birthTime_(
+    QFileSystemMetaData *self,
+    qint64 value) {
+  self->birthTime_ = value;
+}
+#endif  // !(defined(Q_OS_WIN))
+
+#if !(defined(Q_OS_WIN))
+//  reads the data member qint64 QFileSystemMetaData::metadataChangeTime_
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_19QFileSystemMetaData19metadataChangeTime_(
+    QFileSystemMetaData *self) {
+  return self->metadataChangeTime_;
+}
+#endif  // !(defined(Q_OS_WIN))
+
+#if !(defined(Q_OS_WIN))
+//  writes the data member qint64 QFileSystemMetaData::metadataChangeTime_
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QFileSystemMetaData19metadataChangeTime_(
+    QFileSystemMetaData *self,
+    qint64 value) {
+  self->metadataChangeTime_ = value;
+}
+#endif  // !(defined(Q_OS_WIN))
+
+#if !(defined(Q_OS_WIN))
+//  reads the data member qint64 QFileSystemMetaData::modificationTime_
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_19QFileSystemMetaData17modificationTime_(
+    QFileSystemMetaData *self) {
+  return self->modificationTime_;
+}
+#endif  // !(defined(Q_OS_WIN))
+
+#if !(defined(Q_OS_WIN))
+//  writes the data member qint64 QFileSystemMetaData::modificationTime_
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QFileSystemMetaData17modificationTime_(
+    QFileSystemMetaData *self,
+    qint64 value) {
+  self->modificationTime_ = value;
+}
+#endif  // !(defined(Q_OS_WIN))
+
+#if !(defined(Q_OS_WIN))
+//  reads the data member uint QFileSystemMetaData::userId_
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QFileSystemMetaData7userId_(QFileSystemMetaData *self) {
+  return self->userId_;
+}
+#endif  // !(defined(Q_OS_WIN))
+
+#if !(defined(Q_OS_WIN))
+//  writes the data member uint QFileSystemMetaData::userId_
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QFileSystemMetaData7userId_(
+    QFileSystemMetaData *self,
+    uint value) {
+  self->userId_ = value;
+}
+#endif  // !(defined(Q_OS_WIN))
+
+#if !(defined(Q_OS_WIN))
+//  reads the data member uint QFileSystemMetaData::groupId_
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QFileSystemMetaData8groupId_(QFileSystemMetaData *self) {
+  return self->groupId_;
+}
+#endif  // !(defined(Q_OS_WIN))
+
+#if !(defined(Q_OS_WIN))
+//  writes the data member uint QFileSystemMetaData::groupId_
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QFileSystemMetaData8groupId_(
+    QFileSystemMetaData *self,
+    uint value) {
+  self->groupId_ = value;
+}
+#endif  // !(defined(Q_OS_WIN))
+
+//  a QFile::Permissions a ritual of QFileSystemMetaData gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QFileSystemMetaData__QFile_Permissions(
+    QFile::Permissions *self) {
+  delete self;
+}

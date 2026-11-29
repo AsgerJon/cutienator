@@ -31,3 +31,31 @@ void ritual_ZN11QEditorInfoD1Ev(QEditorInfo *self) {
 
 #endif  // QT_CONFIG(itemviews)
 #endif  // QT_CONFIG(itemviews)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+
+//  QEditorInfo::QEditorInfo(const QEditorInfo &other)
+extern "C" Q_DECL_EXPORT
+QEditorInfo *ritual_ZN11QEditorInfoC1ERKS_(const QEditorInfo *other) {
+  return new QEditorInfo(*other);
+}
+
+//  reads the data member bool QEditorInfo::isStatic
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11QEditorInfo8isStatic(QEditorInfo *self) {
+  return self->isStatic;
+}
+
+//  writes the data member bool QEditorInfo::isStatic
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QEditorInfo8isStatic(QEditorInfo *self, bool value) {
+  self->isStatic = value;
+}
+
+#endif  // QT_CONFIG(itemviews)
+#endif  // QT_CONFIG(itemviews)

@@ -30,3 +30,19 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9CppQBrushD1Ev(CppQBrush *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  CppQBrush::CppQBrush()
+extern "C" Q_DECL_EXPORT
+CppQBrush *ritual_ZN9CppQBrushC1Ev() {
+  return new CppQBrush();
+}
+
+//  CppQBrush::CppQBrush(const CppQBrush &other)
+extern "C" Q_DECL_EXPORT
+CppQBrush *ritual_ZN9CppQBrushC1ERKS_(const CppQBrush *other) {
+  return new CppQBrush(*other);
+}

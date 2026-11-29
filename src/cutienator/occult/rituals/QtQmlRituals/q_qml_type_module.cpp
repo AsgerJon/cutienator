@@ -205,3 +205,65 @@ QQmlType *ritual_ZN14QQmlTypeModule8findTypeEPK5QListIP15QQmlTypePrivateE13QType
     const QTypeRevision *version) {
   return new QQmlType(QQmlTypeModule::findType(types, *version));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qatomic.h>
+
+//  reads the data member const QString QQmlTypeModule::m_module
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QQmlTypeModule8m_module(QQmlTypeModule *self) {
+  return new QString(self->m_module);
+}
+
+//  reads the data member const quint8 QQmlTypeModule::m_majorVersion
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_14QQmlTypeModule14m_majorVersion(QQmlTypeModule *self) {
+  return self->m_majorVersion;
+}
+
+//  reads the data member QAtomicInt QQmlTypeModule::m_minMinorVersion
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_14QQmlTypeModule17m_minMinorVersion(
+    QQmlTypeModule *self) {
+  return &self->m_minMinorVersion;
+}
+
+//  writes the data member QAtomicInt QQmlTypeModule::m_minMinorVersion
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlTypeModule17m_minMinorVersion(
+    QQmlTypeModule *self,
+    const QAtomicInt *value) {
+  self->m_minMinorVersion = *value;
+}
+
+//  reads the data member QAtomicInt QQmlTypeModule::m_maxMinorVersion
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_14QQmlTypeModule17m_maxMinorVersion(
+    QQmlTypeModule *self) {
+  return &self->m_maxMinorVersion;
+}
+
+//  writes the data member QAtomicInt QQmlTypeModule::m_maxMinorVersion
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlTypeModule17m_maxMinorVersion(
+    QQmlTypeModule *self,
+    const QAtomicInt *value) {
+  self->m_maxMinorVersion = *value;
+}
+
+//  reads the data member QAtomicInt QQmlTypeModule::m_lockLevel
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_14QQmlTypeModule11m_lockLevel(QQmlTypeModule *self) {
+  return &self->m_lockLevel;
+}
+
+//  writes the data member QAtomicInt QQmlTypeModule::m_lockLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlTypeModule11m_lockLevel(
+    QQmlTypeModule *self,
+    const QAtomicInt *value) {
+  self->m_lockLevel = *value;
+}

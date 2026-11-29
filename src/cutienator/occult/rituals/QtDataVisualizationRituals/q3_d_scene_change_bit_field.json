@@ -6,6 +6,69 @@
   ],
   "sigils": {
     "ritual_ZN22Q3DSceneChangeBitFieldC1Ev": ["address"],
-    "ritual_ZN22Q3DSceneChangeBitFieldD1Ev": ["nothing", "address"]
+    "ritual_ZN22Q3DSceneChangeBitFieldD1Ev": ["nothing", "address"],
+    "ritual_ZN22Q3DSceneChangeBitFieldC1ERKS_": ["address", "address"],
+    "ritual_get_22Q3DSceneChangeBitField15viewportChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_22Q3DSceneChangeBitField15viewportChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22Q3DSceneChangeBitField25primarySubViewportChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_22Q3DSceneChangeBitField25primarySubViewportChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22Q3DSceneChangeBitField27secondarySubViewportChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_22Q3DSceneChangeBitField27secondarySubViewportChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22Q3DSceneChangeBitField23subViewportOrderChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_22Q3DSceneChangeBitField23subViewportOrderChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22Q3DSceneChangeBitField13cameraChanged": ["bool", "address"],
+    "ritual_set_22Q3DSceneChangeBitField13cameraChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22Q3DSceneChangeBitField12lightChanged": ["bool", "address"],
+    "ritual_set_22Q3DSceneChangeBitField12lightChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22Q3DSceneChangeBitField23slicingActivatedChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_22Q3DSceneChangeBitField23slicingActivatedChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22Q3DSceneChangeBitField23devicePixelRatioChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_22Q3DSceneChangeBitField23devicePixelRatioChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22Q3DSceneChangeBitField29selectionQueryPositionChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_22Q3DSceneChangeBitField29selectionQueryPositionChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22Q3DSceneChangeBitField33graphPositionQueryPositionChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_22Q3DSceneChangeBitField33graphPositionQueryPositionChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22Q3DSceneChangeBitField17windowSizeChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_22Q3DSceneChangeBitField17windowSizeChanged": [
+      "nothing", "address", "bool"
+    ]
   }
 }

@@ -16,6 +16,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -40,7 +41,9 @@ class ConstData(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QBinaryJsonPrivate::ConstData that has a ritual and
   that Python can call so far, 1 name in all: 'toJsonDocument'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QBinaryJsonPrivate::ConstData that Python can read are attributes, 1 in
+  all: 'alloc'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -81,12 +84,28 @@ class ConstData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBinaryJsonPrivate::ConstData, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  alloc = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @alloc.GET
+  def _getAlloc(self) -> int:
+    """
+    Reads Qt's data member 'uint QBinaryJsonPrivate::ConstData::alloc'.
+    """
+    #  reads the data member const uint QBinaryJsonPrivate::ConstData::alloc
+    return self.uglySide.call(
+        'ritual_get_18QBinaryJsonPrivate9ConstData5alloc',
+    )
 
   def toJsonDocument(self) -> QJsonDocument:
     """

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import Qt3DRender
@@ -34,7 +36,10 @@ class QDispatchComputePrivate(Qt3DRender.QFrameGraphNodePrivate):
   -----------
 
   No function of Qt's Qt3DRender::QDispatchComputePrivate yet. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QDispatchComputePrivate that Python can read are attributes, 3
+  in all: 'm_workGroupX', 'm_workGroupY', 'm_workGroupZ'; see the section
+  'NAMESPACE'.
 
   What to expect
   --------------
@@ -71,6 +76,14 @@ class QDispatchComputePrivate(Qt3DRender.QFrameGraphNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QDispatchComputePrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_workGroupX = Field()
+  m_workGroupY = Field()
+  m_workGroupZ = Field()
 
   #  Virtual Variables
 
@@ -78,9 +91,93 @@ class QDispatchComputePrivate(Qt3DRender.QFrameGraphNodePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_workGroupX.GET
+  def _getM_workGroupX(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DRender::QDispatchComputePrivate::m_workGroupX'.
+    """
+    #  reads the data member int
+    #      Qt3DRender::QDispatchComputePrivate::m_workGroupX
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender23QDispatchComputePrivate12m_workGroupX',
+    )
+
+  @m_workGroupY.GET
+  def _getM_workGroupY(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DRender::QDispatchComputePrivate::m_workGroupY'.
+    """
+    #  reads the data member int
+    #      Qt3DRender::QDispatchComputePrivate::m_workGroupY
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender23QDispatchComputePrivate12m_workGroupY',
+    )
+
+  @m_workGroupZ.GET
+  def _getM_workGroupZ(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DRender::QDispatchComputePrivate::m_workGroupZ'.
+    """
+    #  reads the data member int
+    #      Qt3DRender::QDispatchComputePrivate::m_workGroupZ
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender23QDispatchComputePrivate12m_workGroupZ',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_workGroupX.SET
+  def _setM_workGroupX(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DRender::QDispatchComputePrivate::m_workGroupX'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_workGroupX', value, int)
+    #  writes the data member int
+    #      Qt3DRender::QDispatchComputePrivate::m_workGroupX
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender23QDispatchComputePrivate12m_workGroupX',
+        value,
+    )
+
+  @m_workGroupY.SET
+  def _setM_workGroupY(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DRender::QDispatchComputePrivate::m_workGroupY'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_workGroupY', value, int)
+    #  writes the data member int
+    #      Qt3DRender::QDispatchComputePrivate::m_workGroupY
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender23QDispatchComputePrivate12m_workGroupY',
+        value,
+    )
+
+  @m_workGroupZ.SET
+  def _setM_workGroupZ(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DRender::QDispatchComputePrivate::m_workGroupZ'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_workGroupZ', value, int)
+    #  writes the data member int
+    #      Qt3DRender::QDispatchComputePrivate::m_workGroupZ
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender23QDispatchComputePrivate12m_workGroupZ',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -59,6 +59,8 @@
     ],
     "ritual_ZN15QUtf8BaseTraits12advanceUtf16ERPKDsx": [
       "nothing", "address", "long long"
-    ]
+    ],
+    "ritual_ZN15QUtf8BaseTraitsC1Ev": ["address"],
+    "ritual_ZN15QUtf8BaseTraitsC1ERKS_": ["address", "address"]
   }
 }

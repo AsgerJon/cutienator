@@ -183,3 +183,163 @@ bool ritual_take_Qt3DExtras_QExtrudedTextGeometryPrivate(
     void *call) {
   return static_cast<CuteQt3DExtras_QExtrudedTextGeometryPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtGui/qfont.h>
+
+//  reads the data member QString
+//      Qt3DExtras::QExtrudedTextGeometryPrivate::m_text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_10Qt3DExtras28QExtrudedTextGeometryPrivate6m_text(
+    Qt3DExtras::QExtrudedTextGeometryPrivate *self) {
+  return new QString(self->m_text);
+}
+
+//  writes the data member QString
+//      Qt3DExtras::QExtrudedTextGeometryPrivate::m_text
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras28QExtrudedTextGeometryPrivate6m_text(
+    Qt3DExtras::QExtrudedTextGeometryPrivate *self,
+    const QString *value) {
+  self->m_text = *value;
+}
+
+//  reads the data member QFont
+//      Qt3DExtras::QExtrudedTextGeometryPrivate::m_font
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_10Qt3DExtras28QExtrudedTextGeometryPrivate6m_font(
+    Qt3DExtras::QExtrudedTextGeometryPrivate *self) {
+  return &self->m_font;
+}
+
+//  writes the data member QFont
+//      Qt3DExtras::QExtrudedTextGeometryPrivate::m_font
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras28QExtrudedTextGeometryPrivate6m_font(
+    Qt3DExtras::QExtrudedTextGeometryPrivate *self,
+    const QFont *value) {
+  self->m_font = *value;
+}
+
+//  reads the data member float
+//      Qt3DExtras::QExtrudedTextGeometryPrivate::m_depth
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DExtras28QExtrudedTextGeometryPrivate7m_depth(
+    Qt3DExtras::QExtrudedTextGeometryPrivate *self) {
+  return self->m_depth;
+}
+
+//  writes the data member float
+//      Qt3DExtras::QExtrudedTextGeometryPrivate::m_depth
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras28QExtrudedTextGeometryPrivate7m_depth(
+    Qt3DExtras::QExtrudedTextGeometryPrivate *self,
+    float value) {
+  self->m_depth = value;
+}
+
+//  reads the data member float
+//      Qt3DExtras::QExtrudedTextGeometryPrivate::m_edgeSplitAngle
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DExtras28QExtrudedTextGeometryPrivate16m_edgeSplitAngle(
+    Qt3DExtras::QExtrudedTextGeometryPrivate *self) {
+  return self->m_edgeSplitAngle;
+}
+
+//  writes the data member float
+//      Qt3DExtras::QExtrudedTextGeometryPrivate::m_edgeSplitAngle
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras28QExtrudedTextGeometryPrivate16m_edgeSplitAngle(
+    Qt3DExtras::QExtrudedTextGeometryPrivate *self,
+    float value) {
+  self->m_edgeSplitAngle = value;
+}
+
+//  reads the data member Qt3DCore::QAttribute *
+//      Qt3DExtras::QExtrudedTextGeometryPrivate::m_positionAttribute
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAttribute *ritual_get_10Qt3DExtras28QExtrudedTextGeometryPrivate19m_positionAttribute(
+    Qt3DExtras::QExtrudedTextGeometryPrivate *self) {
+  return self->m_positionAttribute;
+}
+
+//  writes the data member Qt3DCore::QAttribute *
+//      Qt3DExtras::QExtrudedTextGeometryPrivate::m_positionAttribute
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras28QExtrudedTextGeometryPrivate19m_positionAttribute(
+    Qt3DExtras::QExtrudedTextGeometryPrivate *self,
+    Qt3DCore::QAttribute *value) {
+  self->m_positionAttribute = value;
+}
+
+//  reads the data member Qt3DCore::QAttribute *
+//      Qt3DExtras::QExtrudedTextGeometryPrivate::m_normalAttribute
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAttribute *ritual_get_10Qt3DExtras28QExtrudedTextGeometryPrivate17m_normalAttribute(
+    Qt3DExtras::QExtrudedTextGeometryPrivate *self) {
+  return self->m_normalAttribute;
+}
+
+//  writes the data member Qt3DCore::QAttribute *
+//      Qt3DExtras::QExtrudedTextGeometryPrivate::m_normalAttribute
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras28QExtrudedTextGeometryPrivate17m_normalAttribute(
+    Qt3DExtras::QExtrudedTextGeometryPrivate *self,
+    Qt3DCore::QAttribute *value) {
+  self->m_normalAttribute = value;
+}
+
+//  reads the data member Qt3DCore::QAttribute *
+//      Qt3DExtras::QExtrudedTextGeometryPrivate::m_indexAttribute
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAttribute *ritual_get_10Qt3DExtras28QExtrudedTextGeometryPrivate16m_indexAttribute(
+    Qt3DExtras::QExtrudedTextGeometryPrivate *self) {
+  return self->m_indexAttribute;
+}
+
+//  writes the data member Qt3DCore::QAttribute *
+//      Qt3DExtras::QExtrudedTextGeometryPrivate::m_indexAttribute
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras28QExtrudedTextGeometryPrivate16m_indexAttribute(
+    Qt3DExtras::QExtrudedTextGeometryPrivate *self,
+    Qt3DCore::QAttribute *value) {
+  self->m_indexAttribute = value;
+}
+
+//  reads the data member Qt3DCore::QBuffer *
+//      Qt3DExtras::QExtrudedTextGeometryPrivate::m_vertexBuffer
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QBuffer *ritual_get_10Qt3DExtras28QExtrudedTextGeometryPrivate14m_vertexBuffer(
+    Qt3DExtras::QExtrudedTextGeometryPrivate *self) {
+  return self->m_vertexBuffer;
+}
+
+//  writes the data member Qt3DCore::QBuffer *
+//      Qt3DExtras::QExtrudedTextGeometryPrivate::m_vertexBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras28QExtrudedTextGeometryPrivate14m_vertexBuffer(
+    Qt3DExtras::QExtrudedTextGeometryPrivate *self,
+    Qt3DCore::QBuffer *value) {
+  self->m_vertexBuffer = value;
+}
+
+//  reads the data member Qt3DCore::QBuffer *
+//      Qt3DExtras::QExtrudedTextGeometryPrivate::m_indexBuffer
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QBuffer *ritual_get_10Qt3DExtras28QExtrudedTextGeometryPrivate13m_indexBuffer(
+    Qt3DExtras::QExtrudedTextGeometryPrivate *self) {
+  return self->m_indexBuffer;
+}
+
+//  writes the data member Qt3DCore::QBuffer *
+//      Qt3DExtras::QExtrudedTextGeometryPrivate::m_indexBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras28QExtrudedTextGeometryPrivate13m_indexBuffer(
+    Qt3DExtras::QExtrudedTextGeometryPrivate *self,
+    Qt3DCore::QBuffer *value) {
+  self->m_indexBuffer = value;
+}

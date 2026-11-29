@@ -206,3 +206,41 @@ bool ritual_own_ZNK9QtWayland12ServerBuffer11isYInvertedEv(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+
+//  reads the data member QSize QtWayland::ServerBuffer::m_size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_9QtWayland12ServerBuffer6m_size(
+    QtWayland::ServerBuffer *self) {
+  return &self->m_size;
+}
+
+//  writes the data member QSize QtWayland::ServerBuffer::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtWayland12ServerBuffer6m_size(
+    QtWayland::ServerBuffer *self,
+    const QSize *value) {
+  self->m_size = *value;
+}
+
+//  reads the data member Format QtWayland::ServerBuffer::m_format
+extern "C" Q_DECL_EXPORT
+QtWayland::ServerBuffer::Format ritual_get_9QtWayland12ServerBuffer8m_format(
+    QtWayland::ServerBuffer *self) {
+  return self->m_format;
+}
+
+//  writes the data member Format QtWayland::ServerBuffer::m_format
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtWayland12ServerBuffer8m_format(
+    QtWayland::ServerBuffer *self,
+    QtWayland::ServerBuffer::Format value) {
+  self->m_format = value;
+}
+
+#endif  // QT_CONFIG(opengl)

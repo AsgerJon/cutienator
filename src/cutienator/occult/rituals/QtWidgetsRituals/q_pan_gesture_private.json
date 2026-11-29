@@ -19,6 +19,34 @@
     ],
     "ritual_ZN18QPanGesturePrivate19setVerticalVelocityEd": [
       "nothing", "address", "double"
+    ],
+    "ritual_get_18QPanGesturePrivate10lastOffset": ["address", "address"],
+    "ritual_set_18QPanGesturePrivate10lastOffset": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QPanGesturePrivate6offset": ["address", "address"],
+    "ritual_set_18QPanGesturePrivate6offset": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QPanGesturePrivate13startPosition": ["address", "address"],
+    "ritual_set_18QPanGesturePrivate13startPosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QPanGesturePrivate12acceleration": ["double", "address"],
+    "ritual_set_18QPanGesturePrivate12acceleration": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QPanGesturePrivate9xVelocity": ["double", "address"],
+    "ritual_set_18QPanGesturePrivate9xVelocity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QPanGesturePrivate9yVelocity": ["double", "address"],
+    "ritual_set_18QPanGesturePrivate9yVelocity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QPanGesturePrivate10pointCount": ["int", "address"],
+    "ritual_set_18QPanGesturePrivate10pointCount": [
+      "nothing", "address", "int"
     ]
   }
 }

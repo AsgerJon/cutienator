@@ -12,6 +12,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -43,7 +45,9 @@ class QProtobufLazyMessagePointerBase(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QtProtobufPrivate::QProtobufLazyMessagePointerBase
   that has a ritual and that Python can call so far, 4 names in all:
   'message', 'setMessage', 'swap', '__bool__'. It can be made from Python, in
-  2 ways; see '__init__'.
+  2 ways; see '__init__'. The data members of Qt's
+  QtProtobufPrivate::QProtobufLazyMessagePointerBase that Python can read are
+  attributes, 1 in all: 'm_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,12 +100,34 @@ class QProtobufLazyMessagePointerBase(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's
+  #  QtProtobufPrivate::QProtobufLazyMessagePointerBase, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_ptr.GET
+  def _getM_ptr(self) -> Optional[QProtobufMessage]:
+    """
+    Reads Qt's data member 'QProtobufMessage *
+    QtProtobufPrivate::QProtobufLazyMessagePointerBase::m_ptr'.
+    """
+    #  reads the data member QProtobufMessage *
+    #      QtProtobufPrivate::QProtobufLazyMessagePointerBase::m_ptr
+    address = self.uglySide.call(
+        'ritual_get_17QtProtobufPrivate31QProtobufLazyMessagePointerBase5m_'
+        'ptr',
+    )
+    from . import QProtobufMessage
+    return QProtobufMessage._cuteAt(address)
 
   def message(self) -> Optional[QProtobufMessage]:
     """
@@ -131,6 +157,24 @@ class QProtobufLazyMessagePointerBase(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_ptr.SET
+  def _setM_ptr(self, value: QProtobufMessage) -> None:
+    """
+    Writes Qt's data member 'QProtobufMessage *
+    QtProtobufPrivate::QProtobufLazyMessagePointerBase::m_ptr'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QProtobufMessage
+    if not isinstance(value, (QProtobufMessage, NoneType)):
+      raise TypeException('m_ptr', value, QProtobufMessage, NoneType)
+    #  writes the data member QProtobufMessage *
+    #      QtProtobufPrivate::QProtobufLazyMessagePointerBase::m_ptr
+    self.uglySide.call(
+        'ritual_set_17QtProtobufPrivate31QProtobufLazyMessagePointerBase5m_'
+        'ptr',
+        self._addressOf(value),
+    )
 
   @overload(QProtobufMessage)
   @overload(NoneType)

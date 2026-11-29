@@ -5,6 +5,14 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN10QSpiActionD1Ev": ["nothing", "address"]
+    "ritual_ZN10QSpiActionD1Ev": ["nothing", "address"],
+    "ritual_ZN10QSpiActionC1Ev": ["address"],
+    "ritual_ZN10QSpiActionC1ERKS_": ["address", "address"],
+    "ritual_get_10QSpiAction4name": ["text", "address"],
+    "ritual_set_10QSpiAction4name": ["nothing", "address", "text"],
+    "ritual_get_10QSpiAction11description": ["text", "address"],
+    "ritual_set_10QSpiAction11description": ["nothing", "address", "text"],
+    "ritual_get_10QSpiAction10keyBinding": ["text", "address"],
+    "ritual_set_10QSpiAction10keyBinding": ["nothing", "address", "text"]
   }
 }

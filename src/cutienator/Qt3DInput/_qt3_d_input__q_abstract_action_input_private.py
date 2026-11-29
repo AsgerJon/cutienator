@@ -15,6 +15,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
 
 
@@ -31,9 +34,8 @@ class QAbstractActionInputPrivate(Qt3DCore.QNodePrivate):
   What exists
   -----------
 
-  No function of Qt's Qt3DInput::QAbstractActionInputPrivate yet. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  No function of Qt's Qt3DInput::QAbstractActionInputPrivate yet. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -87,6 +89,21 @@ class QAbstractActionInputPrivate(Qt3DCore.QNodePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::QAbstractActionInputPrivate::QAbstractActionInputPrivate()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qabstractactioninputprivate.html
+    """
+    #  Qt3DInput::QAbstractActionInputPrivate::QAbstractActionInputPrivate()
+    self._noteCreation(QAbstractActionInputPrivate, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput27QAbstractActionInputPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

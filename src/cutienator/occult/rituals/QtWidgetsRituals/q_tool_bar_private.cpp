@@ -868,3 +868,174 @@ bool ritual_take_QToolBarPrivate(
 
 #endif  // QT_CONFIG(toolbar)
 #endif  // QT_CONFIG(toolbar)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(toolbar)
+#if QT_CONFIG(toolbar)
+
+//  reads the data member bool QToolBarPrivate::explicitIconSize
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QToolBarPrivate16explicitIconSize(QToolBarPrivate *self) {
+  return self->explicitIconSize;
+}
+
+//  writes the data member bool QToolBarPrivate::explicitIconSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QToolBarPrivate16explicitIconSize(
+    QToolBarPrivate *self,
+    bool value) {
+  self->explicitIconSize = value;
+}
+
+//  reads the data member bool QToolBarPrivate::explicitToolButtonStyle
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QToolBarPrivate23explicitToolButtonStyle(
+    QToolBarPrivate *self) {
+  return self->explicitToolButtonStyle;
+}
+
+//  writes the data member bool QToolBarPrivate::explicitToolButtonStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QToolBarPrivate23explicitToolButtonStyle(
+    QToolBarPrivate *self,
+    bool value) {
+  self->explicitToolButtonStyle = value;
+}
+
+//  reads the data member bool QToolBarPrivate::movable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QToolBarPrivate7movable(QToolBarPrivate *self) {
+  return self->movable;
+}
+
+//  writes the data member bool QToolBarPrivate::movable
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QToolBarPrivate7movable(
+    QToolBarPrivate *self,
+    bool value) {
+  self->movable = value;
+}
+
+//  reads the data member bool QToolBarPrivate::floatable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QToolBarPrivate9floatable(QToolBarPrivate *self) {
+  return self->floatable;
+}
+
+//  writes the data member bool QToolBarPrivate::floatable
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QToolBarPrivate9floatable(
+    QToolBarPrivate *self,
+    bool value) {
+  self->floatable = value;
+}
+
+//  reads the data member Qt::ToolBarAreas QToolBarPrivate::allowedAreas
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QToolBarPrivate12allowedAreas(QToolBarPrivate *self) {
+  return static_cast<int>(self->allowedAreas.toInt());
+}
+
+//  writes the data member Qt::ToolBarAreas QToolBarPrivate::allowedAreas
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QToolBarPrivate12allowedAreas(
+    QToolBarPrivate *self,
+    int value) {
+  self->allowedAreas = QFlags<Qt::ToolBarArea>::fromInt(value);
+}
+
+//  reads the data member Qt::Orientation QToolBarPrivate::orientation
+extern "C" Q_DECL_EXPORT
+Qt::Orientation ritual_get_15QToolBarPrivate11orientation(
+    QToolBarPrivate *self) {
+  return self->orientation;
+}
+
+//  writes the data member Qt::Orientation QToolBarPrivate::orientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QToolBarPrivate11orientation(
+    QToolBarPrivate *self,
+    Qt::Orientation value) {
+  self->orientation = value;
+}
+
+//  reads the data member Qt::ToolButtonStyle
+//      QToolBarPrivate::toolButtonStyle
+extern "C" Q_DECL_EXPORT
+Qt::ToolButtonStyle ritual_get_15QToolBarPrivate15toolButtonStyle(
+    QToolBarPrivate *self) {
+  return self->toolButtonStyle;
+}
+
+//  writes the data member Qt::ToolButtonStyle
+//      QToolBarPrivate::toolButtonStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QToolBarPrivate15toolButtonStyle(
+    QToolBarPrivate *self,
+    Qt::ToolButtonStyle value) {
+  self->toolButtonStyle = value;
+}
+
+//  reads the data member QSize QToolBarPrivate::iconSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_15QToolBarPrivate8iconSize(QToolBarPrivate *self) {
+  return &self->iconSize;
+}
+
+//  writes the data member QSize QToolBarPrivate::iconSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QToolBarPrivate8iconSize(
+    QToolBarPrivate *self,
+    const QSize *value) {
+  self->iconSize = *value;
+}
+
+//  reads the data member QAction * QToolBarPrivate::toggleViewAction
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_15QToolBarPrivate16toggleViewAction(
+    QToolBarPrivate *self) {
+  return self->toggleViewAction;
+}
+
+//  writes the data member QAction * QToolBarPrivate::toggleViewAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QToolBarPrivate16toggleViewAction(
+    QToolBarPrivate *self,
+    QAction *value) {
+  self->toggleViewAction = value;
+}
+
+//  reads the data member QToolBarLayout * QToolBarPrivate::layout
+extern "C" Q_DECL_EXPORT
+QToolBarLayout *ritual_get_15QToolBarPrivate6layout(QToolBarPrivate *self) {
+  return self->layout;
+}
+
+//  writes the data member QToolBarLayout * QToolBarPrivate::layout
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QToolBarPrivate6layout(
+    QToolBarPrivate *self,
+    QToolBarLayout *value) {
+  self->layout = value;
+}
+
+//  reads the data member DragState * QToolBarPrivate::state
+extern "C" Q_DECL_EXPORT
+QToolBarPrivate::DragState *ritual_get_15QToolBarPrivate5state(
+    QToolBarPrivate *self) {
+  return self->state;
+}
+
+//  writes the data member DragState * QToolBarPrivate::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QToolBarPrivate5state(
+    QToolBarPrivate *self,
+    QToolBarPrivate::DragState *value) {
+  self->state = value;
+}
+
+#endif  // QT_CONFIG(toolbar)
+#endif  // QT_CONFIG(toolbar)

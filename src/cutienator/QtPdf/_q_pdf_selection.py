@@ -210,6 +210,17 @@ class QPdfSelection(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPdfSelection:
+    """
+    Gives a new QPdfSelection made by Qt's copy constructor: a C++
+    QPdfSelection of its own, which Python owns, holding what this one holds.
+    """
+    return QPdfSelection(self)
+
+  def __deepcopy__(self, memo: dict) -> QPdfSelection:
+    """As '__copy__': C++ copies a QPdfSelection whole."""
+    return QPdfSelection(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

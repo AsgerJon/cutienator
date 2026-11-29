@@ -21,3 +21,62 @@ void ritual_ZN29QHttpNetworkConnectionPrivate19ParseRedirectResultD1Ev(
 
 #endif  // QT_CONFIG(http)
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http)
+#if QT_CONFIG(http)
+#include <QtCore/qurl.h>
+
+//  QHttpNetworkConnectionPrivate::ParseRedirectResult::ParseRedirectResult()
+extern "C" Q_DECL_EXPORT
+QHttpNetworkConnectionPrivate::ParseRedirectResult *ritual_ZN29QHttpNetworkConnectionPrivate19ParseRedirectResultC1Ev() {
+  return new QHttpNetworkConnectionPrivate::ParseRedirectResult();
+}
+
+//  QHttpNetworkConnectionPrivate::ParseRedirectResult::ParseRedirectResult(c
+//      onst QHttpNetworkConnectionPrivate::ParseRedirectResult &other)
+extern "C" Q_DECL_EXPORT
+QHttpNetworkConnectionPrivate::ParseRedirectResult *ritual_ZN29QHttpNetworkConnectionPrivate19ParseRedirectResultC1ERKS0_(
+    const QHttpNetworkConnectionPrivate::ParseRedirectResult *other) {
+  return new QHttpNetworkConnectionPrivate::ParseRedirectResult(*other);
+}
+
+//  reads the data member QUrl
+//      QHttpNetworkConnectionPrivate::ParseRedirectResult::redirectUrl
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_29QHttpNetworkConnectionPrivate19ParseRedirectResult11redirectUrl(
+    QHttpNetworkConnectionPrivate::ParseRedirectResult *self) {
+  return &self->redirectUrl;
+}
+
+//  writes the data member QUrl
+//      QHttpNetworkConnectionPrivate::ParseRedirectResult::redirectUrl
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionPrivate19ParseRedirectResult11redirectUrl(
+    QHttpNetworkConnectionPrivate::ParseRedirectResult *self,
+    const QUrl *value) {
+  self->redirectUrl = *value;
+}
+
+//  reads the data member QNetworkReply::NetworkError
+//      QHttpNetworkConnectionPrivate::ParseRedirectResult::errorCode
+extern "C" Q_DECL_EXPORT
+QNetworkReply::NetworkError ritual_get_29QHttpNetworkConnectionPrivate19ParseRedirectResult9errorCode(
+    QHttpNetworkConnectionPrivate::ParseRedirectResult *self) {
+  return self->errorCode;
+}
+
+//  writes the data member QNetworkReply::NetworkError
+//      QHttpNetworkConnectionPrivate::ParseRedirectResult::errorCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionPrivate19ParseRedirectResult9errorCode(
+    QHttpNetworkConnectionPrivate::ParseRedirectResult *self,
+    QNetworkReply::NetworkError value) {
+  self->errorCode = value;
+}
+
+#endif  // QT_CONFIG(http)
+#endif  // QT_CONFIG(http)

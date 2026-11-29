@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,7 +42,9 @@ class ExportsList(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::ExportsList that has a ritual and that
   Python can call so far, 3 names in all: 'finish', 'firstSourceLocation',
   'lastSourceLocation'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQmlJS::AST::ExportsList that Python
+  can read are attributes, 2 in all: 'exportSpecifier', 'next'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,12 +90,42 @@ class ExportsList(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::ExportsList, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  exportSpecifier = Field()
+  next = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @exportSpecifier.GET
+  def _getExportSpecifier(self) -> Optional[QQmlJS.AST.ExportSpecifier]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::ExportSpecifier *
+    QQmlJS::AST::ExportsList::exportSpecifier'.
+    """
+    #  reads the data member ExportSpecifier *
+    #      QQmlJS::AST::ExportsList::exportSpecifier
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST11ExportsList15exportSpecifier',
+    )
+    return QQmlJS.AST.ExportSpecifier._cuteAt(address)
+
+  @next.GET
+  def _getNext(self) -> Optional[ExportsList]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::ExportsList *
+    QQmlJS::AST::ExportsList::next'.
+    """
+    #  reads the data member ExportsList * QQmlJS::AST::ExportsList::next
+    address = self.uglySide.call('ritual_get_6QQmlJS3AST11ExportsList4next')
+    return ExportsList._cuteAt(address)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -141,6 +175,37 @@ class ExportsList(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @exportSpecifier.SET
+  def _setExportSpecifier(self, value: QQmlJS.AST.ExportSpecifier) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::ExportSpecifier *
+    QQmlJS::AST::ExportsList::exportSpecifier'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.ExportSpecifier, NoneType)):
+      raise TypeException(
+          'exportSpecifier', value, QQmlJS.AST.ExportSpecifier, NoneType)
+    #  writes the data member ExportSpecifier *
+    #      QQmlJS::AST::ExportsList::exportSpecifier
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST11ExportsList15exportSpecifier',
+        self._addressOf(value),
+    )
+
+  @next.SET
+  def _setNext(self, value: ExportsList) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::ExportsList *
+    QQmlJS::AST::ExportsList::next'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (ExportsList, NoneType)):
+      raise TypeException('next', value, ExportsList, NoneType)
+    #  writes the data member ExportsList * QQmlJS::AST::ExportsList::next
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST11ExportsList4next', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

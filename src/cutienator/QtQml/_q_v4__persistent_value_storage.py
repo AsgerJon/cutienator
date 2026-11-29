@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,7 +48,9 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QV4::PersistentValueStorage that has a ritual and
   that Python can call so far, 6 names in all: 'allocate', 'free', 'mark',
   'clearFreePageHint', 'getEngine', 'freeUnchecked'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QV4::PersistentValueStorage that Python can read are attributes, 1 in all:
+  'engine'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,11 +60,17 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
     has no other use for it.
   - Qt's 'void QV4::PersistentValueStorage::freePage(void *page)': names
     'void', which has no cute class yet.
+  - Qt's 'reads the data member void *
+    QV4::PersistentValueStorage::firstPage': gives 'void', which has no cute
+    class yet.
+  - Qt's 'reads the data member void *
+    QV4::PersistentValueStorage::freePageHint': gives 'void', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
 
-  2 of the 11 functions Qt declares: 2 leans on 'QV4.
+  2 of the 12 functions Qt declares: 2 leans on 'QV4.
 
   What to expect
   --------------
@@ -94,7 +104,16 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
     Every function of Qt's QV4::PersistentValueStorage::Iterator that has a
     ritual and that Python can call so far, 1 name in all: '__ne__'. None can
     be made from Python: one comes out of a function of another class that
-    gives one back.
+    gives one back. The data members of Qt's
+    QV4::PersistentValueStorage::Iterator that Python can read are
+    attributes, 1 in all: 'index'; see the section 'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'reads the data member void *
+      QV4::PersistentValueStorage::Iterator::p': gives 'void', which has no
+      cute class yet.
 
     What has no ritual
     ------------------
@@ -135,6 +154,13 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::PersistentValueStorage::Iterator, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    index = Field()
 
     #  Virtual Variables
 
@@ -142,9 +168,36 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::PersistentValueStorage::Iterator::index'.
+      """
+      #  reads the data member int
+      #      QV4::PersistentValueStorage::Iterator::index
+      return self.uglySide.call(
+          'ritual_get_3QV422PersistentValueStorage8Iterator5index',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::PersistentValueStorage::Iterator::index'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member int
+      #      QV4::PersistentValueStorage::Iterator::index
+      self.uglySide.call(
+          'ritual_set_3QV422PersistentValueStorage8Iterator5index', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -342,6 +395,12 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::PersistentValueStorage, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  engine = Field()
 
   #  Virtual Variables
 
@@ -349,9 +408,38 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @engine.GET
+  def _getEngine(self) -> Optional[QV4.ExecutionEngine]:
+    """
+    Reads Qt's data member 'QV4::ExecutionEngine *
+    QV4::PersistentValueStorage::engine'.
+    """
+    #  reads the data member ExecutionEngine *
+    #      QV4::PersistentValueStorage::engine
+    address = self.uglySide.call(
+        'ritual_get_3QV422PersistentValueStorage6engine',
+    )
+    return QV4.ExecutionEngine._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @engine.SET
+  def _setEngine(self, value: QV4.ExecutionEngine) -> None:
+    """
+    Writes Qt's data member 'QV4::ExecutionEngine *
+    QV4::PersistentValueStorage::engine'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.ExecutionEngine, NoneType)):
+      raise TypeException('engine', value, QV4.ExecutionEngine, NoneType)
+    #  writes the data member ExecutionEngine *
+    #      QV4::PersistentValueStorage::engine
+    self.uglySide.call(
+        'ritual_set_3QV422PersistentValueStorage6engine',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -360,6 +448,18 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> PersistentValueStorage:
+    """
+    Gives a new QV4::PersistentValueStorage made by Qt's copy constructor: a
+    C++ QV4::PersistentValueStorage of its own, which Python owns, holding
+    what this one holds.
+    """
+    return PersistentValueStorage(self)
+
+  def __deepcopy__(self, memo: dict) -> PersistentValueStorage:
+    """As '__copy__': C++ copies a QV4::PersistentValueStorage whole."""
+    return PersistentValueStorage(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -388,6 +488,30 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
     self._noteCreation(PersistentValueStorage, lambda: Rituals.call(
         'ritual_ZN3QV422PersistentValueStorageC1EPNS_15ExecutionEngineE',
         self._addressOf(engine),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: PersistentValueStorage) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::PersistentValueStorage::PersistentValueStorage(const
+    QV4::PersistentValueStorage &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-persistentvaluestorage.html
+
+    Parameters
+    ----------
+
+    other : PersistentValueStorage
+      Passed on as a value: Qt reads the C++ QV4::PersistentValueStorage,
+      which stays Python's own.
+    """
+    #  QV4::PersistentValueStorage::PersistentValueStorage(const
+    #      QV4::PersistentValueStorage &other)
+    self._noteCreation(PersistentValueStorage, lambda: Rituals.call(
+        'ritual_ZN3QV422PersistentValueStorageC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

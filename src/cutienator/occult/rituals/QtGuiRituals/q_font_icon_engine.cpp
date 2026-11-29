@@ -564,3 +564,73 @@ glyph_t ritual_own_ZNK15QFontIconEngine5glyphEv(
 }
 
 #endif  // !defined(QT_NO_ICON)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_ICON)
+
+//  QFontIconEngine::QFontIconEngine(const QFontIconEngine &other)
+extern "C" Q_DECL_EXPORT
+QFontIconEngine *ritual_ZN15QFontIconEngineC1ERKS_(
+    const QFontIconEngine *other) {
+  return new CuteQFontIconEngine(*other);
+}
+
+//  reads the data member const QString QFontIconEngine::m_iconName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15QFontIconEngine10m_iconName(QFontIconEngine *self) {
+  return new QString(self->m_iconName);
+}
+
+//  reads the data member const QFont QFontIconEngine::m_iconFont
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_15QFontIconEngine10m_iconFont(QFontIconEngine *self) {
+  return new QFont(self->m_iconFont);
+}
+
+//  reads the data member QPixmap QFontIconEngine::m_pixmap
+extern "C" Q_DECL_EXPORT
+QPixmap *ritual_get_15QFontIconEngine8m_pixmap(QFontIconEngine *self) {
+  return &self->m_pixmap;
+}
+
+//  writes the data member QPixmap QFontIconEngine::m_pixmap
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QFontIconEngine8m_pixmap(
+    QFontIconEngine *self,
+    const QPixmap *value) {
+  self->m_pixmap = *value;
+}
+
+//  reads the data member quint64 QFontIconEngine::m_pixmapCacheKey
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_15QFontIconEngine16m_pixmapCacheKey(
+    QFontIconEngine *self) {
+  return self->m_pixmapCacheKey;
+}
+
+//  writes the data member quint64 QFontIconEngine::m_pixmapCacheKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QFontIconEngine16m_pixmapCacheKey(
+    QFontIconEngine *self,
+    quint64 value) {
+  self->m_pixmapCacheKey = value;
+}
+
+//  reads the data member glyph_t QFontIconEngine::m_glyph
+extern "C" Q_DECL_EXPORT
+glyph_t ritual_get_15QFontIconEngine7m_glyph(QFontIconEngine *self) {
+  return self->m_glyph;
+}
+
+//  writes the data member glyph_t QFontIconEngine::m_glyph
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QFontIconEngine7m_glyph(
+    QFontIconEngine *self,
+    glyph_t value) {
+  self->m_glyph = value;
+}
+
+#endif  // !defined(QT_NO_ICON)

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -55,7 +57,9 @@ class QDeclarativeRouteMapItem(QDeclarativePolylineMapItem):
   Every function of Qt's QDeclarativeRouteMapItem that has a ritual and that
   Python can call so far, 7 names in all: 'metaObject', 'tr', 'route',
   'setRoute', 'routeChanged', 'updateRoutePath', 'setPath'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QDeclarativeRouteMapItem that Python can read are attributes, 1 in all:
+  'route_'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -154,12 +158,33 @@ class QDeclarativeRouteMapItem(QDeclarativePolylineMapItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativeRouteMapItem, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  route_ = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @route_.GET
+  def _getRoute_(self) -> QGeoRoute:
+    """
+    Reads Qt's data member 'QGeoRoute QDeclarativeRouteMapItem::route_' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QDeclarativeRouteMapItem. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QGeoRoute QDeclarativeRouteMapItem::route_
+    address = self.uglySide.call(
+        'ritual_get_24QDeclarativeRouteMapItem6route_',
+    )
+    from . import QGeoRoute
+    return QGeoRoute._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -206,6 +231,20 @@ class QDeclarativeRouteMapItem(QDeclarativePolylineMapItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @route_.SET
+  def _setRoute_(self, value: QGeoRoute) -> None:
+    """
+    Writes Qt's data member 'QGeoRoute QDeclarativeRouteMapItem::route_'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QGeoRoute
+    if not isinstance(value, QGeoRoute):
+      raise TypeException('route_', value, QGeoRoute)
+    #  writes the data member QGeoRoute QDeclarativeRouteMapItem::route_
+    self.uglySide.call(
+        'ritual_set_24QDeclarativeRouteMapItem6route_', self._valueOf(value),
+    )
 
   @overload(QGeoRoute)
   def setRoute(self, route: QGeoRoute) -> None:

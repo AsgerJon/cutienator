@@ -82,6 +82,36 @@
     ],
     "ritual_take_QDeclarativeGeoServiceProviderRequirements": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_42QDeclarativeGeoServiceProviderRequirements8mapping_": [
+      "int", "address"
+    ],
+    "ritual_set_42QDeclarativeGeoServiceProviderRequirements8mapping_": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_42QDeclarativeGeoServiceProviderRequirements8routing_": [
+      "int", "address"
+    ],
+    "ritual_set_42QDeclarativeGeoServiceProviderRequirements8routing_": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_42QDeclarativeGeoServiceProviderRequirements10geocoding_": [
+      "int", "address"
+    ],
+    "ritual_set_42QDeclarativeGeoServiceProviderRequirements10geocoding_": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_42QDeclarativeGeoServiceProviderRequirements7places_": [
+      "int", "address"
+    ],
+    "ritual_set_42QDeclarativeGeoServiceProviderRequirements7places_": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_42QDeclarativeGeoServiceProviderRequirements11navigation_": [
+      "int", "address"
+    ],
+    "ritual_set_42QDeclarativeGeoServiceProviderRequirements11navigation_": [
+      "nothing", "address", "int"
     ]
   }
 }

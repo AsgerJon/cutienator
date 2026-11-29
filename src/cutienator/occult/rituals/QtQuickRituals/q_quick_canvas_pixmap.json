@@ -14,6 +14,14 @@
     "ritual_ZNK18QQuickCanvasPixmap5widthEv": ["double", "address"],
     "ritual_ZNK18QQuickCanvasPixmap6heightEv": ["double", "address"],
     "ritual_ZNK18QQuickCanvasPixmap7isValidEv": ["bool", "address"],
-    "ritual_ZNK18QQuickCanvasPixmap6pixmapEv": ["address", "address"]
+    "ritual_ZNK18QQuickCanvasPixmap6pixmapEv": ["address", "address"],
+    "ritual_get_18QQuickCanvasPixmap8m_pixmap": ["address", "address"],
+    "ritual_set_18QQuickCanvasPixmap8m_pixmap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickCanvasPixmap7m_image": ["address", "address"],
+    "ritual_set_18QQuickCanvasPixmap7m_image": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -28,3 +28,75 @@ void ritual_ZN16QSGBatchRenderer7DrawSetD1Ev(
     QSGBatchRenderer::DrawSet *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGBatchRenderer::DrawSet::DrawSet(const QSGBatchRenderer::DrawSet
+//      &other)
+extern "C" Q_DECL_EXPORT
+QSGBatchRenderer::DrawSet *ritual_ZN16QSGBatchRenderer7DrawSetC1ERKS0_(
+    const QSGBatchRenderer::DrawSet *other) {
+  return new QSGBatchRenderer::DrawSet(*other);
+}
+
+//  reads the data member int QSGBatchRenderer::DrawSet::vertices
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QSGBatchRenderer7DrawSet8vertices(
+    QSGBatchRenderer::DrawSet *self) {
+  return self->vertices;
+}
+
+//  writes the data member int QSGBatchRenderer::DrawSet::vertices
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer7DrawSet8vertices(
+    QSGBatchRenderer::DrawSet *self,
+    int value) {
+  self->vertices = value;
+}
+
+//  reads the data member int QSGBatchRenderer::DrawSet::zorders
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QSGBatchRenderer7DrawSet7zorders(
+    QSGBatchRenderer::DrawSet *self) {
+  return self->zorders;
+}
+
+//  writes the data member int QSGBatchRenderer::DrawSet::zorders
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer7DrawSet7zorders(
+    QSGBatchRenderer::DrawSet *self,
+    int value) {
+  self->zorders = value;
+}
+
+//  reads the data member int QSGBatchRenderer::DrawSet::indices
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QSGBatchRenderer7DrawSet7indices(
+    QSGBatchRenderer::DrawSet *self) {
+  return self->indices;
+}
+
+//  writes the data member int QSGBatchRenderer::DrawSet::indices
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer7DrawSet7indices(
+    QSGBatchRenderer::DrawSet *self,
+    int value) {
+  self->indices = value;
+}
+
+//  reads the data member int QSGBatchRenderer::DrawSet::indexCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QSGBatchRenderer7DrawSet10indexCount(
+    QSGBatchRenderer::DrawSet *self) {
+  return self->indexCount;
+}
+
+//  writes the data member int QSGBatchRenderer::DrawSet::indexCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer7DrawSet10indexCount(
+    QSGBatchRenderer::DrawSet *self,
+    int value) {
+  self->indexCount = value;
+}

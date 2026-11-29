@@ -318,3 +318,14 @@ QMetaAssociation * ritual_ZN16QMetaAssociation13fromContainerI4QMapI7QStringiEEE
   return new QMetaAssociation(
       QMetaAssociation::fromContainer<QMap<QString, int>>());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QMetaAssociation::QMetaAssociation(const QMetaAssociation &other)
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_ZN16QMetaAssociationC1ERKS_(
+    const QMetaAssociation *other) {
+  return new QMetaAssociation(*other);
+}

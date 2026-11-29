@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -45,7 +47,9 @@ class RenderStateNode(Qt3DRender.Render.BackendNode):
   Every function of Qt's Qt3DRender::Render::RenderStateNode that has a
   ritual and that Python can call so far, 4 names in all: 'syncFromFrontEnd',
   'type', 'impl', 'cleanup'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's Qt3DRender::Render::RenderStateNode
+  that Python can read are attributes, 1 in all: 'm_impl'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,12 +93,34 @@ class RenderStateNode(Qt3DRender.Render.BackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::RenderStateNode, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_impl = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_impl.GET
+  def _getM_impl(self) -> Qt3DRender.Render.StateVariant:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::StateVariant
+    Qt3DRender::Render::RenderStateNode::m_impl' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::RenderStateNode. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member StateVariant
+    #      Qt3DRender::Render::RenderStateNode::m_impl
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render15RenderStateNode6m_impl',
+    )
+    return Qt3DRender.Render.StateVariant._cuteInside(address, self)
 
   def type(self) -> Qt3DRender.Render.StateMask:
     """
@@ -140,6 +166,22 @@ class RenderStateNode(Qt3DRender.Render.BackendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_impl.SET
+  def _setM_impl(self, value: Qt3DRender.Render.StateVariant) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::StateVariant
+    Qt3DRender::Render::RenderStateNode::m_impl'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.Render.StateVariant):
+      raise TypeException('m_impl', value, Qt3DRender.Render.StateVariant)
+    #  writes the data member StateVariant
+    #      Qt3DRender::Render::RenderStateNode::m_impl
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render15RenderStateNode6m_impl',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

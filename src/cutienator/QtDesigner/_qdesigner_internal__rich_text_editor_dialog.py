@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -57,7 +59,10 @@ class RichTextEditorDialog(QDialog):
   ritual and that Python can call so far, 9 names in all: 'metaObject', 'tr',
   'showDialog', 'setDefaultFont', 'setText', 'text', 'tabIndexChanged',
   'richTextChanged', 'sourceChanged'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's
+  qdesigner_internal::RichTextEditorDialog that Python can read are
+  attributes, 4 in all: 'm_text_edit', 'm_tab_widget', 'm_core',
+  'm_initialTab'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,6 +75,10 @@ class RichTextEditorDialog(QDialog):
   - Qt's 'qdesigner_internal::RichTextEditorDialog::~RichTextEditorDialog()':
     the destructor: Python never removes a C++
     qdesigner_internal::RichTextEditorDialog.
+  - Qt's 'reads the data member State
+    qdesigner_internal::RichTextEditorDialog::m_state': gives the enum
+    'qdesigner_internal::RichTextEditorDialog::State', whose class cannot be
+    named here.
 
   What has no ritual
   ------------------
@@ -160,12 +169,78 @@ class RichTextEditorDialog(QDialog):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::RichTextEditorDialog, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_text_edit = Field()
+  m_tab_widget = Field()
+  m_core = Field()
+  m_initialTab = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_text_edit.GET
+  def _getM_text_edit(self) -> Optional[QTextEdit]:
+    """
+    Reads Qt's data member 'QTextEdit *
+    qdesigner_internal::RichTextEditorDialog::m_text_edit'.
+    """
+    #  reads the data member QTextEdit *
+    #      qdesigner_internal::RichTextEditorDialog::m_text_edit
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal20RichTextEditorDialog11m_text_edit',
+    )
+    from ..QtWidgets import QTextEdit
+    return QTextEdit._cuteAt(address)
+
+  @m_tab_widget.GET
+  def _getM_tab_widget(self) -> Optional[QTabWidget]:
+    """
+    Reads Qt's data member 'QTabWidget *
+    qdesigner_internal::RichTextEditorDialog::m_tab_widget'.
+    """
+    #  reads the data member QTabWidget *
+    #      qdesigner_internal::RichTextEditorDialog::m_tab_widget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal20RichTextEditorDialog12m_tab_widge'
+        't',
+    )
+    from ..QtWidgets import QTabWidget
+    return QTabWidget._cuteAt(address)
+
+  @m_core.GET
+  def _getM_core(self) -> Optional[QDesignerFormEditorInterface]:
+    """
+    Reads Qt's data member 'QDesignerFormEditorInterface *
+    qdesigner_internal::RichTextEditorDialog::m_core'.
+    """
+    #  reads the data member QDesignerFormEditorInterface *
+    #      qdesigner_internal::RichTextEditorDialog::m_core
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal20RichTextEditorDialog6m_core',
+    )
+    from . import QDesignerFormEditorInterface
+    return QDesignerFormEditorInterface._cuteAt(address)
+
+  @m_initialTab.GET
+  def _getM_initialTab(self) -> int:
+    """
+    Reads Qt's data member 'int
+    qdesigner_internal::RichTextEditorDialog::m_initialTab'.
+    """
+    #  reads the data member int
+    #      qdesigner_internal::RichTextEditorDialog::m_initialTab
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal20RichTextEditorDialog12m_initialTa'
+        'b',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -225,6 +300,76 @@ class RichTextEditorDialog(QDialog):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_text_edit.SET
+  def _setM_text_edit(self, value: QTextEdit) -> None:
+    """
+    Writes Qt's data member 'QTextEdit *
+    qdesigner_internal::RichTextEditorDialog::m_text_edit'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QTextEdit
+    if not isinstance(value, (QTextEdit, NoneType)):
+      raise TypeException('m_text_edit', value, QTextEdit, NoneType)
+    #  writes the data member QTextEdit *
+    #      qdesigner_internal::RichTextEditorDialog::m_text_edit
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal20RichTextEditorDialog11m_text_edit',
+        self._addressOf(value),
+    )
+
+  @m_tab_widget.SET
+  def _setM_tab_widget(self, value: QTabWidget) -> None:
+    """
+    Writes Qt's data member 'QTabWidget *
+    qdesigner_internal::RichTextEditorDialog::m_tab_widget'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QTabWidget
+    if not isinstance(value, (QTabWidget, NoneType)):
+      raise TypeException('m_tab_widget', value, QTabWidget, NoneType)
+    #  writes the data member QTabWidget *
+    #      qdesigner_internal::RichTextEditorDialog::m_tab_widget
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal20RichTextEditorDialog12m_tab_widge'
+        't',
+        self._addressOf(value),
+    )
+
+  @m_core.SET
+  def _setM_core(self, value: QDesignerFormEditorInterface) -> None:
+    """
+    Writes Qt's data member 'QDesignerFormEditorInterface *
+    qdesigner_internal::RichTextEditorDialog::m_core'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QDesignerFormEditorInterface
+    if not isinstance(value, (QDesignerFormEditorInterface, NoneType)):
+      raise TypeException(
+          'm_core', value, QDesignerFormEditorInterface, NoneType)
+    #  writes the data member QDesignerFormEditorInterface *
+    #      qdesigner_internal::RichTextEditorDialog::m_core
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal20RichTextEditorDialog6m_core',
+        self._addressOf(value),
+    )
+
+  @m_initialTab.SET
+  def _setM_initialTab(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    qdesigner_internal::RichTextEditorDialog::m_initialTab'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_initialTab', value, int)
+    #  writes the data member int
+    #      qdesigner_internal::RichTextEditorDialog::m_initialTab
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal20RichTextEditorDialog12m_initialTa'
+        'b',
+        value,
+    )
 
   @overload(QFont)
   def setDefaultFont(self, font: QFont) -> None:

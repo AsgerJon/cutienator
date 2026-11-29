@@ -8,6 +8,8 @@
     "ritual_ZN23QSeamlessCubemapForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN23QSeamlessCubemapForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN23QSeamlessCubemapForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN23QSeamlessCubemapForeignC1Ev": ["address"],
+    "ritual_ZN23QSeamlessCubemapForeignC1ERKS_": ["address", "address"]
   }
 }

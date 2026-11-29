@@ -31,6 +31,8 @@
     "ritual_ZN19QLibraryInfoPrivate7qtPathsEN12QLibraryInfo11LibraryPathE": [
       "address", "int"
     ],
-    "ritual_ZN19QLibraryInfoPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN19QLibraryInfoPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN19QLibraryInfoPrivateC1Ev": ["address"],
+    "ritual_ZN19QLibraryInfoPrivateC1ERKS_": ["address", "address"]
   }
 }

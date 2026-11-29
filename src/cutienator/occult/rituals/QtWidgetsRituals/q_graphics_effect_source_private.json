@@ -60,6 +60,30 @@
     ],
     "ritual_take_QGraphicsEffectSourcePrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_28QGraphicsEffectSourcePrivate14m_cachedSystem": [
+      "int", "address"
+    ],
+    "ritual_set_28QGraphicsEffectSourcePrivate14m_cachedSystem": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QGraphicsEffectSourcePrivate12m_cachedMode": [
+      "int", "address"
+    ],
+    "ritual_set_28QGraphicsEffectSourcePrivate12m_cachedMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QGraphicsEffectSourcePrivate14m_cachedOffset": [
+      "address", "address"
+    ],
+    "ritual_set_28QGraphicsEffectSourcePrivate14m_cachedOffset": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QGraphicsEffectSourcePrivate10m_cacheKey": [
+      "address", "address"
+    ],
+    "ritual_set_28QGraphicsEffectSourcePrivate10m_cacheKey": [
+      "nothing", "address", "address"
     ]
   }
 }

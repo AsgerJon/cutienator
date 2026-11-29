@@ -292,3 +292,133 @@ bool ritual_take_QBoxSetPrivate(
 }
 
 #endif  // QT_CONFIG(charts_boxplot_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_boxplot_chart)
+#include <QtGui/qpen.h>
+#include <QtGui/qbrush.h>
+#include <QtGui/qfont.h>
+
+//  reads the data member const QBoxSet * QBoxSetPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+const QBoxSet *ritual_get_14QBoxSetPrivate5q_ptr(QBoxSetPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member const QBoxSet * QBoxSetPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QBoxSetPrivate5q_ptr(
+    QBoxSetPrivate *self,
+    const QBoxSet *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member QString QBoxSetPrivate::m_label
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QBoxSetPrivate7m_label(QBoxSetPrivate *self) {
+  return new QString(self->m_label);
+}
+
+//  writes the data member QString QBoxSetPrivate::m_label
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QBoxSetPrivate7m_label(
+    QBoxSetPrivate *self,
+    const QString *value) {
+  self->m_label = *value;
+}
+
+//  reads the data member const int QBoxSetPrivate::m_valuesCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QBoxSetPrivate13m_valuesCount(QBoxSetPrivate *self) {
+  return self->m_valuesCount;
+}
+
+//  reads the data member int QBoxSetPrivate::m_appendCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QBoxSetPrivate13m_appendCount(QBoxSetPrivate *self) {
+  return self->m_appendCount;
+}
+
+//  writes the data member int QBoxSetPrivate::m_appendCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QBoxSetPrivate13m_appendCount(
+    QBoxSetPrivate *self,
+    int value) {
+  self->m_appendCount = value;
+}
+
+//  reads the data member QPen QBoxSetPrivate::m_pen
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_14QBoxSetPrivate5m_pen(QBoxSetPrivate *self) {
+  return &self->m_pen;
+}
+
+//  writes the data member QPen QBoxSetPrivate::m_pen
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QBoxSetPrivate5m_pen(
+    QBoxSetPrivate *self,
+    const QPen *value) {
+  self->m_pen = *value;
+}
+
+//  reads the data member QBrush QBoxSetPrivate::m_brush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_14QBoxSetPrivate7m_brush(QBoxSetPrivate *self) {
+  return &self->m_brush;
+}
+
+//  writes the data member QBrush QBoxSetPrivate::m_brush
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QBoxSetPrivate7m_brush(
+    QBoxSetPrivate *self,
+    const QBrush *value) {
+  self->m_brush = *value;
+}
+
+//  reads the data member QBrush QBoxSetPrivate::m_labelBrush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_14QBoxSetPrivate12m_labelBrush(QBoxSetPrivate *self) {
+  return &self->m_labelBrush;
+}
+
+//  writes the data member QBrush QBoxSetPrivate::m_labelBrush
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QBoxSetPrivate12m_labelBrush(
+    QBoxSetPrivate *self,
+    const QBrush *value) {
+  self->m_labelBrush = *value;
+}
+
+//  reads the data member QFont QBoxSetPrivate::m_labelFont
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_14QBoxSetPrivate11m_labelFont(QBoxSetPrivate *self) {
+  return &self->m_labelFont;
+}
+
+//  writes the data member QFont QBoxSetPrivate::m_labelFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QBoxSetPrivate11m_labelFont(
+    QBoxSetPrivate *self,
+    const QFont *value) {
+  self->m_labelFont = *value;
+}
+
+//  reads the data member QBoxPlotSeriesPrivate * QBoxSetPrivate::m_series
+extern "C" Q_DECL_EXPORT
+QBoxPlotSeriesPrivate *ritual_get_14QBoxSetPrivate8m_series(
+    QBoxSetPrivate *self) {
+  return self->m_series;
+}
+
+//  writes the data member QBoxPlotSeriesPrivate * QBoxSetPrivate::m_series
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QBoxSetPrivate8m_series(
+    QBoxSetPrivate *self,
+    QBoxPlotSeriesPrivate *value) {
+  self->m_series = value;
+}
+
+#endif  // QT_CONFIG(charts_boxplot_chart)

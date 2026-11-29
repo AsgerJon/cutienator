@@ -955,6 +955,18 @@ class QNetworkRequest(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QNetworkRequest:
+    """
+    Gives a new QNetworkRequest made by Qt's copy constructor: a C++
+    QNetworkRequest of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QNetworkRequest(self)
+
+  def __deepcopy__(self, memo: dict) -> QNetworkRequest:
+    """As '__copy__': C++ copies a QNetworkRequest whole."""
+    return QNetworkRequest(self)
+
   @overload(THIS)
   def __eq__(self, other: QNetworkRequest) -> bool:
     """

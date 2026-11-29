@@ -418,3 +418,627 @@ Qt3DRender::Render::Material * ritual_ZN10Qt3DRender6Render12NodeManagers4dataIN
     const Qt3DCore::QHandle<Qt3DRender::Render::Material> *handle) {
   return self->data<Qt3DRender::Render::Material, Qt3DRender::Render::MaterialManager, Qt3DCore::QHandle<Qt3DRender::Render::Material>>(*handle);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::Render::NodeManagers::NodeManagers(const
+//      Qt3DRender::Render::NodeManagers &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::NodeManagers *ritual_ZN10Qt3DRender6Render12NodeManagersC1ERKS1_(
+    const Qt3DRender::Render::NodeManagers *other) {
+  return new Qt3DRender::Render::NodeManagers(*other);
+}
+
+//  reads the data member CameraManager *
+//      Qt3DRender::Render::NodeManagers::m_cameraManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::CameraManager *ritual_get_10Qt3DRender6Render12NodeManagers15m_cameraManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_cameraManager;
+}
+
+//  writes the data member CameraManager *
+//      Qt3DRender::Render::NodeManagers::m_cameraManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers15m_cameraManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::CameraManager *value) {
+  self->m_cameraManager = value;
+}
+
+//  reads the data member EntityManager *
+//      Qt3DRender::Render::NodeManagers::m_renderNodesManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::EntityManager *ritual_get_10Qt3DRender6Render12NodeManagers20m_renderNodesManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_renderNodesManager;
+}
+
+//  writes the data member EntityManager *
+//      Qt3DRender::Render::NodeManagers::m_renderNodesManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers20m_renderNodesManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::EntityManager *value) {
+  self->m_renderNodesManager = value;
+}
+
+//  reads the data member MaterialManager *
+//      Qt3DRender::Render::NodeManagers::m_materialManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::MaterialManager *ritual_get_10Qt3DRender6Render12NodeManagers17m_materialManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_materialManager;
+}
+
+//  writes the data member MaterialManager *
+//      Qt3DRender::Render::NodeManagers::m_materialManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers17m_materialManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::MaterialManager *value) {
+  self->m_materialManager = value;
+}
+
+//  reads the data member MatrixManager *
+//      Qt3DRender::Render::NodeManagers::m_worldMatrixManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::MatrixManager *ritual_get_10Qt3DRender6Render12NodeManagers20m_worldMatrixManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_worldMatrixManager;
+}
+
+//  writes the data member MatrixManager *
+//      Qt3DRender::Render::NodeManagers::m_worldMatrixManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers20m_worldMatrixManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::MatrixManager *value) {
+  self->m_worldMatrixManager = value;
+}
+
+//  reads the data member ShaderManager *
+//      Qt3DRender::Render::NodeManagers::m_shaderManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::ShaderManager *ritual_get_10Qt3DRender6Render12NodeManagers15m_shaderManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_shaderManager;
+}
+
+//  writes the data member ShaderManager *
+//      Qt3DRender::Render::NodeManagers::m_shaderManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers15m_shaderManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::ShaderManager *value) {
+  self->m_shaderManager = value;
+}
+
+//  reads the data member ShaderBuilderManager *
+//      Qt3DRender::Render::NodeManagers::m_shaderBuilderManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::ShaderBuilderManager *ritual_get_10Qt3DRender6Render12NodeManagers22m_shaderBuilderManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_shaderBuilderManager;
+}
+
+//  writes the data member ShaderBuilderManager *
+//      Qt3DRender::Render::NodeManagers::m_shaderBuilderManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers22m_shaderBuilderManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::ShaderBuilderManager *value) {
+  self->m_shaderBuilderManager = value;
+}
+
+//  reads the data member TechniqueManager *
+//      Qt3DRender::Render::NodeManagers::m_techniqueManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::TechniqueManager *ritual_get_10Qt3DRender6Render12NodeManagers18m_techniqueManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_techniqueManager;
+}
+
+//  writes the data member TechniqueManager *
+//      Qt3DRender::Render::NodeManagers::m_techniqueManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers18m_techniqueManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::TechniqueManager *value) {
+  self->m_techniqueManager = value;
+}
+
+//  reads the data member EffectManager *
+//      Qt3DRender::Render::NodeManagers::m_effectManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::EffectManager *ritual_get_10Qt3DRender6Render12NodeManagers15m_effectManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_effectManager;
+}
+
+//  writes the data member EffectManager *
+//      Qt3DRender::Render::NodeManagers::m_effectManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers15m_effectManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::EffectManager *value) {
+  self->m_effectManager = value;
+}
+
+//  reads the data member RenderPassManager *
+//      Qt3DRender::Render::NodeManagers::m_renderPassManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::RenderPassManager *ritual_get_10Qt3DRender6Render12NodeManagers19m_renderPassManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_renderPassManager;
+}
+
+//  writes the data member RenderPassManager *
+//      Qt3DRender::Render::NodeManagers::m_renderPassManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers19m_renderPassManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::RenderPassManager *value) {
+  self->m_renderPassManager = value;
+}
+
+//  reads the data member TextureManager *
+//      Qt3DRender::Render::NodeManagers::m_textureManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::TextureManager *ritual_get_10Qt3DRender6Render12NodeManagers16m_textureManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_textureManager;
+}
+
+//  writes the data member TextureManager *
+//      Qt3DRender::Render::NodeManagers::m_textureManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers16m_textureManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::TextureManager *value) {
+  self->m_textureManager = value;
+}
+
+//  reads the data member TextureImageManager *
+//      Qt3DRender::Render::NodeManagers::m_textureImageManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::TextureImageManager *ritual_get_10Qt3DRender6Render12NodeManagers21m_textureImageManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_textureImageManager;
+}
+
+//  writes the data member TextureImageManager *
+//      Qt3DRender::Render::NodeManagers::m_textureImageManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers21m_textureImageManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::TextureImageManager *value) {
+  self->m_textureImageManager = value;
+}
+
+//  reads the data member LayerManager *
+//      Qt3DRender::Render::NodeManagers::m_layerManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::LayerManager *ritual_get_10Qt3DRender6Render12NodeManagers14m_layerManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_layerManager;
+}
+
+//  writes the data member LayerManager *
+//      Qt3DRender::Render::NodeManagers::m_layerManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers14m_layerManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::LayerManager *value) {
+  self->m_layerManager = value;
+}
+
+//  reads the data member LevelOfDetailManager *
+//      Qt3DRender::Render::NodeManagers::m_levelOfDetailManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::LevelOfDetailManager *ritual_get_10Qt3DRender6Render12NodeManagers22m_levelOfDetailManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_levelOfDetailManager;
+}
+
+//  writes the data member LevelOfDetailManager *
+//      Qt3DRender::Render::NodeManagers::m_levelOfDetailManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers22m_levelOfDetailManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::LevelOfDetailManager *value) {
+  self->m_levelOfDetailManager = value;
+}
+
+//  reads the data member FilterKeyManager *
+//      Qt3DRender::Render::NodeManagers::m_filterKeyManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::FilterKeyManager *ritual_get_10Qt3DRender6Render12NodeManagers18m_filterKeyManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_filterKeyManager;
+}
+
+//  writes the data member FilterKeyManager *
+//      Qt3DRender::Render::NodeManagers::m_filterKeyManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers18m_filterKeyManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::FilterKeyManager *value) {
+  self->m_filterKeyManager = value;
+}
+
+//  reads the data member FrameGraphManager *
+//      Qt3DRender::Render::NodeManagers::m_frameGraphManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::FrameGraphManager *ritual_get_10Qt3DRender6Render12NodeManagers19m_frameGraphManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_frameGraphManager;
+}
+
+//  writes the data member FrameGraphManager *
+//      Qt3DRender::Render::NodeManagers::m_frameGraphManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers19m_frameGraphManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::FrameGraphManager *value) {
+  self->m_frameGraphManager = value;
+}
+
+//  reads the data member TransformManager *
+//      Qt3DRender::Render::NodeManagers::m_transformManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::TransformManager *ritual_get_10Qt3DRender6Render12NodeManagers18m_transformManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_transformManager;
+}
+
+//  writes the data member TransformManager *
+//      Qt3DRender::Render::NodeManagers::m_transformManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers18m_transformManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::TransformManager *value) {
+  self->m_transformManager = value;
+}
+
+//  reads the data member RenderTargetManager *
+//      Qt3DRender::Render::NodeManagers::m_renderTargetManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::RenderTargetManager *ritual_get_10Qt3DRender6Render12NodeManagers21m_renderTargetManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_renderTargetManager;
+}
+
+//  writes the data member RenderTargetManager *
+//      Qt3DRender::Render::NodeManagers::m_renderTargetManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers21m_renderTargetManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::RenderTargetManager *value) {
+  self->m_renderTargetManager = value;
+}
+
+//  reads the data member SceneManager *
+//      Qt3DRender::Render::NodeManagers::m_sceneManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::SceneManager *ritual_get_10Qt3DRender6Render12NodeManagers14m_sceneManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_sceneManager;
+}
+
+//  writes the data member SceneManager *
+//      Qt3DRender::Render::NodeManagers::m_sceneManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers14m_sceneManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::SceneManager *value) {
+  self->m_sceneManager = value;
+}
+
+//  reads the data member AttachmentManager *
+//      Qt3DRender::Render::NodeManagers::m_attachmentManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::AttachmentManager *ritual_get_10Qt3DRender6Render12NodeManagers19m_attachmentManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_attachmentManager;
+}
+
+//  writes the data member AttachmentManager *
+//      Qt3DRender::Render::NodeManagers::m_attachmentManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers19m_attachmentManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::AttachmentManager *value) {
+  self->m_attachmentManager = value;
+}
+
+//  reads the data member ParameterManager *
+//      Qt3DRender::Render::NodeManagers::m_parameterManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::ParameterManager *ritual_get_10Qt3DRender6Render12NodeManagers18m_parameterManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_parameterManager;
+}
+
+//  writes the data member ParameterManager *
+//      Qt3DRender::Render::NodeManagers::m_parameterManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers18m_parameterManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::ParameterManager *value) {
+  self->m_parameterManager = value;
+}
+
+//  reads the data member ShaderDataManager *
+//      Qt3DRender::Render::NodeManagers::m_shaderDataManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::ShaderDataManager *ritual_get_10Qt3DRender6Render12NodeManagers19m_shaderDataManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_shaderDataManager;
+}
+
+//  writes the data member ShaderDataManager *
+//      Qt3DRender::Render::NodeManagers::m_shaderDataManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers19m_shaderDataManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::ShaderDataManager *value) {
+  self->m_shaderDataManager = value;
+}
+
+//  reads the data member BufferManager *
+//      Qt3DRender::Render::NodeManagers::m_bufferManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::BufferManager *ritual_get_10Qt3DRender6Render12NodeManagers15m_bufferManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_bufferManager;
+}
+
+//  writes the data member BufferManager *
+//      Qt3DRender::Render::NodeManagers::m_bufferManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers15m_bufferManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::BufferManager *value) {
+  self->m_bufferManager = value;
+}
+
+//  reads the data member AttributeManager *
+//      Qt3DRender::Render::NodeManagers::m_attributeManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::AttributeManager *ritual_get_10Qt3DRender6Render12NodeManagers18m_attributeManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_attributeManager;
+}
+
+//  writes the data member AttributeManager *
+//      Qt3DRender::Render::NodeManagers::m_attributeManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers18m_attributeManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::AttributeManager *value) {
+  self->m_attributeManager = value;
+}
+
+//  reads the data member GeometryManager *
+//      Qt3DRender::Render::NodeManagers::m_geometryManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::GeometryManager *ritual_get_10Qt3DRender6Render12NodeManagers17m_geometryManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_geometryManager;
+}
+
+//  writes the data member GeometryManager *
+//      Qt3DRender::Render::NodeManagers::m_geometryManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers17m_geometryManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::GeometryManager *value) {
+  self->m_geometryManager = value;
+}
+
+//  reads the data member GeometryRendererManager *
+//      Qt3DRender::Render::NodeManagers::m_geometryRendererManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::GeometryRendererManager *ritual_get_10Qt3DRender6Render12NodeManagers25m_geometryRendererManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_geometryRendererManager;
+}
+
+//  writes the data member GeometryRendererManager *
+//      Qt3DRender::Render::NodeManagers::m_geometryRendererManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers25m_geometryRendererManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::GeometryRendererManager *value) {
+  self->m_geometryRendererManager = value;
+}
+
+//  reads the data member ObjectPickerManager *
+//      Qt3DRender::Render::NodeManagers::m_objectPickerManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::ObjectPickerManager *ritual_get_10Qt3DRender6Render12NodeManagers21m_objectPickerManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_objectPickerManager;
+}
+
+//  writes the data member ObjectPickerManager *
+//      Qt3DRender::Render::NodeManagers::m_objectPickerManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers21m_objectPickerManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::ObjectPickerManager *value) {
+  self->m_objectPickerManager = value;
+}
+
+//  reads the data member RayCasterManager *
+//      Qt3DRender::Render::NodeManagers::m_rayCasterManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::RayCasterManager *ritual_get_10Qt3DRender6Render12NodeManagers18m_rayCasterManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_rayCasterManager;
+}
+
+//  writes the data member RayCasterManager *
+//      Qt3DRender::Render::NodeManagers::m_rayCasterManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers18m_rayCasterManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::RayCasterManager *value) {
+  self->m_rayCasterManager = value;
+}
+
+//  reads the data member LightManager *
+//      Qt3DRender::Render::NodeManagers::m_lightManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::LightManager *ritual_get_10Qt3DRender6Render12NodeManagers14m_lightManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_lightManager;
+}
+
+//  writes the data member LightManager *
+//      Qt3DRender::Render::NodeManagers::m_lightManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers14m_lightManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::LightManager *value) {
+  self->m_lightManager = value;
+}
+
+//  reads the data member EnvironmentLightManager *
+//      Qt3DRender::Render::NodeManagers::m_environmentLightManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::EnvironmentLightManager *ritual_get_10Qt3DRender6Render12NodeManagers25m_environmentLightManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_environmentLightManager;
+}
+
+//  writes the data member EnvironmentLightManager *
+//      Qt3DRender::Render::NodeManagers::m_environmentLightManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers25m_environmentLightManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::EnvironmentLightManager *value) {
+  self->m_environmentLightManager = value;
+}
+
+//  reads the data member ComputeCommandManager *
+//      Qt3DRender::Render::NodeManagers::m_computeJobManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::ComputeCommandManager *ritual_get_10Qt3DRender6Render12NodeManagers19m_computeJobManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_computeJobManager;
+}
+
+//  writes the data member ComputeCommandManager *
+//      Qt3DRender::Render::NodeManagers::m_computeJobManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers19m_computeJobManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::ComputeCommandManager *value) {
+  self->m_computeJobManager = value;
+}
+
+//  reads the data member RenderStateManager *
+//      Qt3DRender::Render::NodeManagers::m_renderStateManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::RenderStateManager *ritual_get_10Qt3DRender6Render12NodeManagers20m_renderStateManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_renderStateManager;
+}
+
+//  writes the data member RenderStateManager *
+//      Qt3DRender::Render::NodeManagers::m_renderStateManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers20m_renderStateManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::RenderStateManager *value) {
+  self->m_renderStateManager = value;
+}
+
+//  reads the data member ArmatureManager *
+//      Qt3DRender::Render::NodeManagers::m_armatureManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::ArmatureManager *ritual_get_10Qt3DRender6Render12NodeManagers17m_armatureManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_armatureManager;
+}
+
+//  writes the data member ArmatureManager *
+//      Qt3DRender::Render::NodeManagers::m_armatureManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers17m_armatureManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::ArmatureManager *value) {
+  self->m_armatureManager = value;
+}
+
+//  reads the data member SkeletonManager *
+//      Qt3DRender::Render::NodeManagers::m_skeletonManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::SkeletonManager *ritual_get_10Qt3DRender6Render12NodeManagers17m_skeletonManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_skeletonManager;
+}
+
+//  writes the data member SkeletonManager *
+//      Qt3DRender::Render::NodeManagers::m_skeletonManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers17m_skeletonManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::SkeletonManager *value) {
+  self->m_skeletonManager = value;
+}
+
+//  reads the data member JointManager *
+//      Qt3DRender::Render::NodeManagers::m_jointManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::JointManager *ritual_get_10Qt3DRender6Render12NodeManagers14m_jointManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_jointManager;
+}
+
+//  writes the data member JointManager *
+//      Qt3DRender::Render::NodeManagers::m_jointManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers14m_jointManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::JointManager *value) {
+  self->m_jointManager = value;
+}
+
+//  reads the data member ShaderImageManager *
+//      Qt3DRender::Render::NodeManagers::m_shaderImageManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::ShaderImageManager *ritual_get_10Qt3DRender6Render12NodeManagers20m_shaderImageManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_shaderImageManager;
+}
+
+//  writes the data member ShaderImageManager *
+//      Qt3DRender::Render::NodeManagers::m_shaderImageManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers20m_shaderImageManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::ShaderImageManager *value) {
+  self->m_shaderImageManager = value;
+}
+
+//  reads the data member PickingProxyManager *
+//      Qt3DRender::Render::NodeManagers::m_pickingProxyManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::PickingProxyManager *ritual_get_10Qt3DRender6Render12NodeManagers21m_pickingProxyManager(
+    Qt3DRender::Render::NodeManagers *self) {
+  return self->m_pickingProxyManager;
+}
+
+//  writes the data member PickingProxyManager *
+//      Qt3DRender::Render::NodeManagers::m_pickingProxyManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12NodeManagers21m_pickingProxyManager(
+    Qt3DRender::Render::NodeManagers *self,
+    Qt3DRender::Render::PickingProxyManager *value) {
+  self->m_pickingProxyManager = value;
+}

@@ -25,6 +25,24 @@
     ],
     "ritual_own_ZN18qdesigner_internal25ChangeListContentsCommand4undoEv": [
       "nothing", "address"
+    ],
+    "ritual_get_18qdesigner_internal25ChangeListContentsCommand15m_oldItemsState": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal25ChangeListContentsCommand15m_oldItemsState": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal25ChangeListContentsCommand15m_newItemsState": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal25ChangeListContentsCommand15m_newItemsState": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal25ChangeListContentsCommand11m_iconCache": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal25ChangeListContentsCommand11m_iconCache": [
+      "nothing", "address", "address"
     ]
   }
 }

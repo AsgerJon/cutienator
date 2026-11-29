@@ -34,6 +34,74 @@
     "ritual_ZNK20QAbstractAxisPrivate6q_funcEv": ["address", "address"],
     "ritual_take_QAbstractAxisPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_20QAbstractAxisPrivate7m_graph": ["address", "address"],
+    "ritual_set_20QAbstractAxisPrivate7m_graph": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QAbstractAxisPrivate9m_visible": ["bool", "address"],
+    "ritual_set_20QAbstractAxisPrivate9m_visible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QAbstractAxisPrivate13m_lineVisible": ["bool", "address"],
+    "ritual_set_20QAbstractAxisPrivate13m_lineVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QAbstractAxisPrivate13m_gridVisible": ["bool", "address"],
+    "ritual_set_20QAbstractAxisPrivate13m_gridVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QAbstractAxisPrivate16m_subGridVisible": [
+      "bool", "address"
+    ],
+    "ritual_set_20QAbstractAxisPrivate16m_subGridVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QAbstractAxisPrivate15m_labelsVisible": ["bool", "address"],
+    "ritual_set_20QAbstractAxisPrivate15m_labelsVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QAbstractAxisPrivate13m_labelsAngle": ["double", "address"],
+    "ritual_set_20QAbstractAxisPrivate13m_labelsAngle": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QAbstractAxisPrivate15m_labelDelegate": [
+      "address", "address"
+    ],
+    "ritual_set_20QAbstractAxisPrivate15m_labelDelegate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QAbstractAxisPrivate14m_titleVisible": ["bool", "address"],
+    "ritual_set_20QAbstractAxisPrivate14m_titleVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QAbstractAxisPrivate12m_titleColor": ["address", "address"],
+    "ritual_set_20QAbstractAxisPrivate12m_titleColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QAbstractAxisPrivate11m_titleFont": ["address", "address"],
+    "ritual_set_20QAbstractAxisPrivate11m_titleFont": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QAbstractAxisPrivate7m_title": ["text", "address"],
+    "ritual_set_20QAbstractAxisPrivate7m_title": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QAbstractAxisPrivate11m_alignment": ["int", "address"],
+    "ritual_set_20QAbstractAxisPrivate11m_alignment": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QAbstractAxisPrivate11m_textElide": ["int", "address"],
+    "ritual_set_20QAbstractAxisPrivate11m_textElide": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QAbstractAxisPrivate10m_subColor": ["address", "address"],
+    "ritual_set_20QAbstractAxisPrivate10m_subColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QAbstractAxisPrivate7m_color": ["address", "address"],
+    "ritual_set_20QAbstractAxisPrivate7m_color": [
+      "nothing", "address", "address"
     ]
   }
 }

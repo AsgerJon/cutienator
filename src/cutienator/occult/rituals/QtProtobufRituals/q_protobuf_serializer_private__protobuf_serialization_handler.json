@@ -7,6 +7,42 @@
   "sigils": {
     "ritual_ZN26QProtobufSerializerPrivate28ProtobufSerializationHandlerD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN26QProtobufSerializerPrivate28ProtobufSerializationHandlerC1Ev": [
+      "address"
+    ],
+    "ritual_ZN26QProtobufSerializerPrivate28ProtobufSerializationHandlerC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_26QProtobufSerializerPrivate28ProtobufSerializationHandler8metaType": [
+      "address", "address"
+    ],
+    "ritual_set_26QProtobufSerializerPrivate28ProtobufSerializationHandler8metaType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QProtobufSerializerPrivate28ProtobufSerializationHandler10serializer": [
+      "address", "address"
+    ],
+    "ritual_set_26QProtobufSerializerPrivate28ProtobufSerializationHandler10serializer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QProtobufSerializerPrivate28ProtobufSerializationHandler12deserializer": [
+      "address", "address"
+    ],
+    "ritual_set_26QProtobufSerializerPrivate28ProtobufSerializationHandler12deserializer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QProtobufSerializerPrivate28ProtobufSerializationHandler9isPresent": [
+      "address", "address"
+    ],
+    "ritual_set_26QProtobufSerializerPrivate28ProtobufSerializationHandler9isPresent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QProtobufSerializerPrivate28ProtobufSerializationHandler8wireType": [
+      "int", "address"
+    ],
+    "ritual_set_26QProtobufSerializerPrivate28ProtobufSerializationHandler8wireType": [
+      "nothing", "address", "int"
     ]
   }
 }

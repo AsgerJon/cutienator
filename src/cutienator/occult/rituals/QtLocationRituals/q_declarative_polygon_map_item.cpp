@@ -1201,3 +1201,55 @@ void ritual_own_ZN26QDeclarativePolygonMapItem12updatePolishEv(
     QDeclarativePolygonMapItem *self) {
   static_cast<OwnQDeclarativePolygonMapItem *>(self)->OwnQDeclarativePolygonMapItem::updatePolish();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtPositioning/qgeopolygon.h>
+
+//  reads the data member QGeoPolygon QDeclarativePolygonMapItem::m_geopoly
+extern "C" Q_DECL_EXPORT
+QGeoPolygon *ritual_get_26QDeclarativePolygonMapItem9m_geopoly(
+    QDeclarativePolygonMapItem *self) {
+  return &self->m_geopoly;
+}
+
+//  writes the data member QGeoPolygon QDeclarativePolygonMapItem::m_geopoly
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativePolygonMapItem9m_geopoly(
+    QDeclarativePolygonMapItem *self,
+    const QGeoPolygon *value) {
+  self->m_geopoly = *value;
+}
+
+//  reads the data member QColor QDeclarativePolygonMapItem::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_26QDeclarativePolygonMapItem7m_color(
+    QDeclarativePolygonMapItem *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QDeclarativePolygonMapItem::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativePolygonMapItem7m_color(
+    QDeclarativePolygonMapItem *self,
+    const QColor *value) {
+  self->m_color = *value;
+}
+
+//  reads the data member bool QDeclarativePolygonMapItem::m_updatingGeometry
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QDeclarativePolygonMapItem18m_updatingGeometry(
+    QDeclarativePolygonMapItem *self) {
+  return self->m_updatingGeometry;
+}
+
+//  writes the data member bool
+//      QDeclarativePolygonMapItem::m_updatingGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativePolygonMapItem18m_updatingGeometry(
+    QDeclarativePolygonMapItem *self,
+    bool value) {
+  self->m_updatingGeometry = value;
+}

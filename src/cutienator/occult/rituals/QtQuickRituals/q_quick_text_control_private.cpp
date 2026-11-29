@@ -355,3 +355,552 @@ void ritual_ZN24QQuickTextControlPrivate13cancelPreeditEv(
 }
 #endif  // !defined(QT_NO_TEXTCONTROL)
 #endif  // QT_CONFIG(im)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qtextcursor.h>
+#include <QtCore/qstring.h>
+#include <QtGui/qtextobject.h>
+
+//  reads the data member QPointF QQuickTextControlPrivate::tripleClickPoint
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_24QQuickTextControlPrivate16tripleClickPoint(
+    QQuickTextControlPrivate *self) {
+  return &self->tripleClickPoint;
+}
+
+//  writes the data member QPointF QQuickTextControlPrivate::tripleClickPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate16tripleClickPoint(
+    QQuickTextControlPrivate *self,
+    const QPointF *value) {
+  self->tripleClickPoint = *value;
+}
+
+//  reads the data member QPointF QQuickTextControlPrivate::mousePressPos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_24QQuickTextControlPrivate13mousePressPos(
+    QQuickTextControlPrivate *self) {
+  return &self->mousePressPos;
+}
+
+//  writes the data member QPointF QQuickTextControlPrivate::mousePressPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate13mousePressPos(
+    QQuickTextControlPrivate *self,
+    const QPointF *value) {
+  self->mousePressPos = *value;
+}
+
+//  reads the data member QTextCharFormat
+//      QQuickTextControlPrivate::lastCharFormat
+extern "C" Q_DECL_EXPORT
+QTextCharFormat *ritual_get_24QQuickTextControlPrivate14lastCharFormat(
+    QQuickTextControlPrivate *self) {
+  return &self->lastCharFormat;
+}
+
+//  writes the data member QTextCharFormat
+//      QQuickTextControlPrivate::lastCharFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate14lastCharFormat(
+    QQuickTextControlPrivate *self,
+    const QTextCharFormat *value) {
+  self->lastCharFormat = *value;
+}
+
+//  reads the data member QTextDocument * QQuickTextControlPrivate::doc
+extern "C" Q_DECL_EXPORT
+QTextDocument *ritual_get_24QQuickTextControlPrivate3doc(
+    QQuickTextControlPrivate *self) {
+  return self->doc;
+}
+
+//  writes the data member QTextDocument * QQuickTextControlPrivate::doc
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate3doc(
+    QQuickTextControlPrivate *self,
+    QTextDocument *value) {
+  self->doc = value;
+}
+
+//  reads the data member QTextCursor QQuickTextControlPrivate::cursor
+extern "C" Q_DECL_EXPORT
+QTextCursor *ritual_get_24QQuickTextControlPrivate6cursor(
+    QQuickTextControlPrivate *self) {
+  return &self->cursor;
+}
+
+//  writes the data member QTextCursor QQuickTextControlPrivate::cursor
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate6cursor(
+    QQuickTextControlPrivate *self,
+    const QTextCursor *value) {
+  self->cursor = *value;
+}
+
+//  reads the data member QTextCursor
+//      QQuickTextControlPrivate::selectedWordOnDoubleClick
+extern "C" Q_DECL_EXPORT
+QTextCursor *ritual_get_24QQuickTextControlPrivate25selectedWordOnDoubleClick(
+    QQuickTextControlPrivate *self) {
+  return &self->selectedWordOnDoubleClick;
+}
+
+//  writes the data member QTextCursor
+//      QQuickTextControlPrivate::selectedWordOnDoubleClick
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate25selectedWordOnDoubleClick(
+    QQuickTextControlPrivate *self,
+    const QTextCursor *value) {
+  self->selectedWordOnDoubleClick = *value;
+}
+
+//  reads the data member QTextCursor
+//      QQuickTextControlPrivate::selectedBlockOnTripleClick
+extern "C" Q_DECL_EXPORT
+QTextCursor *ritual_get_24QQuickTextControlPrivate26selectedBlockOnTripleClick(
+    QQuickTextControlPrivate *self) {
+  return &self->selectedBlockOnTripleClick;
+}
+
+//  writes the data member QTextCursor
+//      QQuickTextControlPrivate::selectedBlockOnTripleClick
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate26selectedBlockOnTripleClick(
+    QQuickTextControlPrivate *self,
+    const QTextCursor *value) {
+  self->selectedBlockOnTripleClick = *value;
+}
+
+//  reads the data member QString
+//      QQuickTextControlPrivate::anchorOnMousePress
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QQuickTextControlPrivate18anchorOnMousePress(
+    QQuickTextControlPrivate *self) {
+  return new QString(self->anchorOnMousePress);
+}
+
+//  writes the data member QString
+//      QQuickTextControlPrivate::anchorOnMousePress
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate18anchorOnMousePress(
+    QQuickTextControlPrivate *self,
+    const QString *value) {
+  self->anchorOnMousePress = *value;
+}
+
+//  reads the data member QString QQuickTextControlPrivate::linkToCopy
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QQuickTextControlPrivate10linkToCopy(
+    QQuickTextControlPrivate *self) {
+  return new QString(self->linkToCopy);
+}
+
+//  writes the data member QString QQuickTextControlPrivate::linkToCopy
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate10linkToCopy(
+    QQuickTextControlPrivate *self,
+    const QString *value) {
+  self->linkToCopy = *value;
+}
+
+//  reads the data member QString QQuickTextControlPrivate::hoveredLink
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QQuickTextControlPrivate11hoveredLink(
+    QQuickTextControlPrivate *self) {
+  return new QString(self->hoveredLink);
+}
+
+//  writes the data member QString QQuickTextControlPrivate::hoveredLink
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate11hoveredLink(
+    QQuickTextControlPrivate *self,
+    const QString *value) {
+  self->hoveredLink = *value;
+}
+
+//  reads the data member QTextBlock
+//      QQuickTextControlPrivate::blockWithMarkerUnderMousePress
+extern "C" Q_DECL_EXPORT
+QTextBlock *ritual_get_24QQuickTextControlPrivate30blockWithMarkerUnderMousePress(
+    QQuickTextControlPrivate *self) {
+  return &self->blockWithMarkerUnderMousePress;
+}
+
+//  writes the data member QTextBlock
+//      QQuickTextControlPrivate::blockWithMarkerUnderMousePress
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate30blockWithMarkerUnderMousePress(
+    QQuickTextControlPrivate *self,
+    const QTextBlock *value) {
+  self->blockWithMarkerUnderMousePress = *value;
+}
+
+//  reads the data member ulong
+//      QQuickTextControlPrivate::timestampAtLastDoubleClick
+extern "C" Q_DECL_EXPORT
+ulong ritual_get_24QQuickTextControlPrivate26timestampAtLastDoubleClick(
+    QQuickTextControlPrivate *self) {
+  return self->timestampAtLastDoubleClick;
+}
+
+//  writes the data member ulong
+//      QQuickTextControlPrivate::timestampAtLastDoubleClick
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate26timestampAtLastDoubleClick(
+    QQuickTextControlPrivate *self,
+    ulong value) {
+  self->timestampAtLastDoubleClick = value;
+}
+
+#if QT_CONFIG(im)
+//  reads the data member int QQuickTextControlPrivate::preeditCursor
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QQuickTextControlPrivate13preeditCursor(
+    QQuickTextControlPrivate *self) {
+  return self->preeditCursor;
+}
+#endif  // QT_CONFIG(im)
+
+#if QT_CONFIG(im)
+//  writes the data member int QQuickTextControlPrivate::preeditCursor
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate13preeditCursor(
+    QQuickTextControlPrivate *self,
+    int value) {
+  self->preeditCursor = value;
+}
+#endif  // QT_CONFIG(im)
+
+//  reads the data member Qt::TextInteractionFlags
+//      QQuickTextControlPrivate::interactionFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QQuickTextControlPrivate16interactionFlags(
+    QQuickTextControlPrivate *self) {
+  return static_cast<int>(self->interactionFlags.toInt());
+}
+
+//  writes the data member Qt::TextInteractionFlags
+//      QQuickTextControlPrivate::interactionFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate16interactionFlags(
+    QQuickTextControlPrivate *self,
+    int value) {
+  self->interactionFlags = QFlags<Qt::TextInteractionFlag>::fromInt(value);
+}
+
+//  reads the data member bool QQuickTextControlPrivate::cursorOn
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickTextControlPrivate8cursorOn(
+    QQuickTextControlPrivate *self) {
+  return self->cursorOn;
+}
+
+//  writes the data member bool QQuickTextControlPrivate::cursorOn
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate8cursorOn(
+    QQuickTextControlPrivate *self,
+    bool value) {
+  self->cursorOn = value;
+}
+
+//  reads the data member bool
+//      QQuickTextControlPrivate::cursorIsFocusIndicator
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickTextControlPrivate22cursorIsFocusIndicator(
+    QQuickTextControlPrivate *self) {
+  return self->cursorIsFocusIndicator;
+}
+
+//  writes the data member bool
+//      QQuickTextControlPrivate::cursorIsFocusIndicator
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate22cursorIsFocusIndicator(
+    QQuickTextControlPrivate *self,
+    bool value) {
+  self->cursorIsFocusIndicator = value;
+}
+
+//  reads the data member bool QQuickTextControlPrivate::mousePressed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickTextControlPrivate12mousePressed(
+    QQuickTextControlPrivate *self) {
+  return self->mousePressed;
+}
+
+//  writes the data member bool QQuickTextControlPrivate::mousePressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate12mousePressed(
+    QQuickTextControlPrivate *self,
+    bool value) {
+  self->mousePressed = value;
+}
+
+//  reads the data member bool QQuickTextControlPrivate::lastSelectionState
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickTextControlPrivate18lastSelectionState(
+    QQuickTextControlPrivate *self) {
+  return self->lastSelectionState;
+}
+
+//  writes the data member bool QQuickTextControlPrivate::lastSelectionState
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate18lastSelectionState(
+    QQuickTextControlPrivate *self,
+    bool value) {
+  self->lastSelectionState = value;
+}
+
+//  reads the data member bool
+//      QQuickTextControlPrivate::ignoreAutomaticScrollbarAdjustement
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickTextControlPrivate35ignoreAutomaticScrollbarAdjustement(
+    QQuickTextControlPrivate *self) {
+  return self->ignoreAutomaticScrollbarAdjustement;
+}
+
+//  writes the data member bool
+//      QQuickTextControlPrivate::ignoreAutomaticScrollbarAdjustement
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate35ignoreAutomaticScrollbarAdjustement(
+    QQuickTextControlPrivate *self,
+    bool value) {
+  self->ignoreAutomaticScrollbarAdjustement = value;
+}
+
+//  reads the data member bool QQuickTextControlPrivate::overwriteMode
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickTextControlPrivate13overwriteMode(
+    QQuickTextControlPrivate *self) {
+  return self->overwriteMode;
+}
+
+//  writes the data member bool QQuickTextControlPrivate::overwriteMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate13overwriteMode(
+    QQuickTextControlPrivate *self,
+    bool value) {
+  self->overwriteMode = value;
+}
+
+//  reads the data member bool QQuickTextControlPrivate::acceptRichText
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickTextControlPrivate14acceptRichText(
+    QQuickTextControlPrivate *self) {
+  return self->acceptRichText;
+}
+
+//  writes the data member bool QQuickTextControlPrivate::acceptRichText
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate14acceptRichText(
+    QQuickTextControlPrivate *self,
+    bool value) {
+  self->acceptRichText = value;
+}
+
+//  reads the data member bool QQuickTextControlPrivate::cursorVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickTextControlPrivate13cursorVisible(
+    QQuickTextControlPrivate *self) {
+  return self->cursorVisible;
+}
+
+//  writes the data member bool QQuickTextControlPrivate::cursorVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate13cursorVisible(
+    QQuickTextControlPrivate *self,
+    bool value) {
+  self->cursorVisible = value;
+}
+
+//  reads the data member bool
+//      QQuickTextControlPrivate::cursorBlinkingEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickTextControlPrivate21cursorBlinkingEnabled(
+    QQuickTextControlPrivate *self) {
+  return self->cursorBlinkingEnabled;
+}
+
+//  writes the data member bool
+//      QQuickTextControlPrivate::cursorBlinkingEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate21cursorBlinkingEnabled(
+    QQuickTextControlPrivate *self,
+    bool value) {
+  self->cursorBlinkingEnabled = value;
+}
+
+//  reads the data member bool QQuickTextControlPrivate::hasFocus
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickTextControlPrivate8hasFocus(
+    QQuickTextControlPrivate *self) {
+  return self->hasFocus;
+}
+
+//  writes the data member bool QQuickTextControlPrivate::hasFocus
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate8hasFocus(
+    QQuickTextControlPrivate *self,
+    bool value) {
+  self->hasFocus = value;
+}
+
+//  reads the data member bool
+//      QQuickTextControlPrivate::hadSelectionOnMousePress
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickTextControlPrivate24hadSelectionOnMousePress(
+    QQuickTextControlPrivate *self) {
+  return self->hadSelectionOnMousePress;
+}
+
+//  writes the data member bool
+//      QQuickTextControlPrivate::hadSelectionOnMousePress
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate24hadSelectionOnMousePress(
+    QQuickTextControlPrivate *self,
+    bool value) {
+  self->hadSelectionOnMousePress = value;
+}
+
+//  reads the data member bool QQuickTextControlPrivate::wordSelectionEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickTextControlPrivate20wordSelectionEnabled(
+    QQuickTextControlPrivate *self) {
+  return self->wordSelectionEnabled;
+}
+
+//  writes the data member bool
+//      QQuickTextControlPrivate::wordSelectionEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate20wordSelectionEnabled(
+    QQuickTextControlPrivate *self,
+    bool value) {
+  self->wordSelectionEnabled = value;
+}
+
+//  reads the data member bool QQuickTextControlPrivate::hasImState
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickTextControlPrivate10hasImState(
+    QQuickTextControlPrivate *self) {
+  return self->hasImState;
+}
+
+//  writes the data member bool QQuickTextControlPrivate::hasImState
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate10hasImState(
+    QQuickTextControlPrivate *self,
+    bool value) {
+  self->hasImState = value;
+}
+
+//  reads the data member bool
+//      QQuickTextControlPrivate::cursorRectangleChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickTextControlPrivate22cursorRectangleChanged(
+    QQuickTextControlPrivate *self) {
+  return self->cursorRectangleChanged;
+}
+
+//  writes the data member bool
+//      QQuickTextControlPrivate::cursorRectangleChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate22cursorRectangleChanged(
+    QQuickTextControlPrivate *self,
+    bool value) {
+  self->cursorRectangleChanged = value;
+}
+
+//  reads the data member bool QQuickTextControlPrivate::hoveredMarker
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickTextControlPrivate13hoveredMarker(
+    QQuickTextControlPrivate *self) {
+  return self->hoveredMarker;
+}
+
+//  writes the data member bool QQuickTextControlPrivate::hoveredMarker
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate13hoveredMarker(
+    QQuickTextControlPrivate *self,
+    bool value) {
+  self->hoveredMarker = value;
+}
+
+//  reads the data member bool QQuickTextControlPrivate::selectByTouchDrag
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickTextControlPrivate17selectByTouchDrag(
+    QQuickTextControlPrivate *self) {
+  return self->selectByTouchDrag;
+}
+
+//  writes the data member bool QQuickTextControlPrivate::selectByTouchDrag
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate17selectByTouchDrag(
+    QQuickTextControlPrivate *self,
+    bool value) {
+  self->selectByTouchDrag = value;
+}
+
+//  reads the data member bool
+//      QQuickTextControlPrivate::imSelectionAfterPress
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickTextControlPrivate21imSelectionAfterPress(
+    QQuickTextControlPrivate *self) {
+  return self->imSelectionAfterPress;
+}
+
+//  writes the data member bool
+//      QQuickTextControlPrivate::imSelectionAfterPress
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate21imSelectionAfterPress(
+    QQuickTextControlPrivate *self,
+    bool value) {
+  self->imSelectionAfterPress = value;
+}
+
+//  reads the data member bool QQuickTextControlPrivate::beingEdited
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickTextControlPrivate11beingEdited(
+    QQuickTextControlPrivate *self) {
+  return self->beingEdited;
+}
+
+//  writes the data member bool QQuickTextControlPrivate::beingEdited
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate11beingEdited(
+    QQuickTextControlPrivate *self,
+    bool value) {
+  self->beingEdited = value;
+}
+
+//  reads the data member int QQuickTextControlPrivate::lastSelectionStart
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QQuickTextControlPrivate18lastSelectionStart(
+    QQuickTextControlPrivate *self) {
+  return self->lastSelectionStart;
+}
+
+//  writes the data member int QQuickTextControlPrivate::lastSelectionStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate18lastSelectionStart(
+    QQuickTextControlPrivate *self,
+    int value) {
+  self->lastSelectionStart = value;
+}
+
+//  reads the data member int QQuickTextControlPrivate::lastSelectionEnd
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QQuickTextControlPrivate16lastSelectionEnd(
+    QQuickTextControlPrivate *self) {
+  return self->lastSelectionEnd;
+}
+
+//  writes the data member int QQuickTextControlPrivate::lastSelectionEnd
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTextControlPrivate16lastSelectionEnd(
+    QQuickTextControlPrivate *self,
+    int value) {
+  self->lastSelectionEnd = value;
+}

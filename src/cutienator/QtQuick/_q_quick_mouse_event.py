@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -50,7 +52,10 @@ class QQuickMouseEvent(QObject):
   can call so far, 18 names in all: 'metaObject', 'tr', 'reset', 'x', 'y',
   'button', 'buttons', 'modifiers', 'source', 'wasHeld', 'isClick', 'setX',
   'setY', 'setPosition', 'setSource', 'isAccepted', 'setAccepted', 'flags'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QQuickMouseEvent that Python can read are attributes, 10 in all: '_x',
+  '_y', '_button', '_buttons', '_modifiers', '_source', '_wasHeld',
+  '_isClick', '_accepted', '_flags'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -143,12 +148,119 @@ class QQuickMouseEvent(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickMouseEvent, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _x = Field()
+  _y = Field()
+  _button = Field()
+  _buttons = Field()
+  _modifiers = Field()
+  _source = Field()
+  _wasHeld = Field()
+  _isClick = Field()
+  _accepted = Field()
+  _flags = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_x.GET
+  def _getX(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickMouseEvent::_x'.
+    """
+    #  reads the data member qreal QQuickMouseEvent::_x
+    return self.uglySide.call('ritual_get_16QQuickMouseEvent2_x')
+
+  @_y.GET
+  def _getY(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickMouseEvent::_y'.
+    """
+    #  reads the data member qreal QQuickMouseEvent::_y
+    return self.uglySide.call('ritual_get_16QQuickMouseEvent2_y')
+
+  @_button.GET
+  def _getButton(self) -> Qt.MouseButton:
+    """
+    Reads Qt's data member 'Qt::MouseButton QQuickMouseEvent::_button'.
+    """
+    #  reads the data member Qt::MouseButton QQuickMouseEvent::_button
+    return Qt.MouseButton(self.uglySide.call(
+        'ritual_get_16QQuickMouseEvent7_button',
+    ))
+
+  @_buttons.GET
+  def _getButtons(self) -> Qt.MouseButtons:
+    """
+    Reads Qt's data member 'Qt::MouseButtons QQuickMouseEvent::_buttons'.
+    """
+    #  reads the data member Qt::MouseButtons QQuickMouseEvent::_buttons
+    return Qt.MouseButtons(self.uglySide.call(
+        'ritual_get_16QQuickMouseEvent8_buttons',
+    ))
+
+  @_modifiers.GET
+  def _getModifiers(self) -> Qt.KeyboardModifiers:
+    """
+    Reads Qt's data member 'Qt::KeyboardModifiers
+    QQuickMouseEvent::_modifiers'.
+    """
+    #  reads the data member Qt::KeyboardModifiers
+    #      QQuickMouseEvent::_modifiers
+    return Qt.KeyboardModifiers(self.uglySide.call(
+        'ritual_get_16QQuickMouseEvent10_modifiers',
+    ))
+
+  @_source.GET
+  def _getSource(self) -> Qt.MouseEventSource:
+    """
+    Reads Qt's data member 'Qt::MouseEventSource QQuickMouseEvent::_source'.
+    """
+    #  reads the data member Qt::MouseEventSource QQuickMouseEvent::_source
+    return Qt.MouseEventSource(self.uglySide.call(
+        'ritual_get_16QQuickMouseEvent7_source',
+    ))
+
+  @_wasHeld.GET
+  def _getWasHeld(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickMouseEvent::_wasHeld'.
+    """
+    #  reads the data member bool QQuickMouseEvent::_wasHeld
+    return self.uglySide.call('ritual_get_16QQuickMouseEvent8_wasHeld')
+
+  @_isClick.GET
+  def _getIsClick(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickMouseEvent::_isClick'.
+    """
+    #  reads the data member bool QQuickMouseEvent::_isClick
+    return self.uglySide.call('ritual_get_16QQuickMouseEvent8_isClick')
+
+  @_accepted.GET
+  def _getAccepted(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickMouseEvent::_accepted'.
+    """
+    #  reads the data member bool QQuickMouseEvent::_accepted
+    return self.uglySide.call('ritual_get_16QQuickMouseEvent9_accepted')
+
+  @_flags.GET
+  def _getFlags(self) -> Qt.MouseEventFlags:
+    """
+    Reads Qt's data member 'Qt::MouseEventFlags QQuickMouseEvent::_flags'.
+    """
+    #  reads the data member Qt::MouseEventFlags QQuickMouseEvent::_flags
+    return Qt.MouseEventFlags(self.uglySide.call(
+        'ritual_get_16QQuickMouseEvent6_flags',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -254,6 +366,120 @@ class QQuickMouseEvent(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_x.SET
+  def _setX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickMouseEvent::_x'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_x', value, int, float)
+    #  writes the data member qreal QQuickMouseEvent::_x
+    self.uglySide.call('ritual_set_16QQuickMouseEvent2_x', value)
+
+  @_y.SET
+  def _setY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickMouseEvent::_y'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_y', value, int, float)
+    #  writes the data member qreal QQuickMouseEvent::_y
+    self.uglySide.call('ritual_set_16QQuickMouseEvent2_y', value)
+
+  @_button.SET
+  def _setButton(self, value: Qt.MouseButton) -> None:
+    """
+    Writes Qt's data member 'Qt::MouseButton QQuickMouseEvent::_button'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.MouseButton):
+      raise TypeException('_button', value, Qt.MouseButton)
+    #  writes the data member Qt::MouseButton QQuickMouseEvent::_button
+    self.uglySide.call('ritual_set_16QQuickMouseEvent7_button', value.value)
+
+  @_buttons.SET
+  def _setButtons(self, value: Qt.MouseButtons) -> None:
+    """
+    Writes Qt's data member 'Qt::MouseButtons QQuickMouseEvent::_buttons'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.MouseButtons):
+      raise TypeException('_buttons', value, Qt.MouseButtons)
+    #  writes the data member Qt::MouseButtons QQuickMouseEvent::_buttons
+    self.uglySide.call('ritual_set_16QQuickMouseEvent8_buttons', value.value)
+
+  @_modifiers.SET
+  def _setModifiers(self, value: Qt.KeyboardModifiers) -> None:
+    """
+    Writes Qt's data member 'Qt::KeyboardModifiers
+    QQuickMouseEvent::_modifiers'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.KeyboardModifiers):
+      raise TypeException('_modifiers', value, Qt.KeyboardModifiers)
+    #  writes the data member Qt::KeyboardModifiers
+    #      QQuickMouseEvent::_modifiers
+    self.uglySide.call(
+        'ritual_set_16QQuickMouseEvent10_modifiers', value.value,
+    )
+
+  @_source.SET
+  def _setSource(self, value: Qt.MouseEventSource) -> None:
+    """
+    Writes Qt's data member 'Qt::MouseEventSource QQuickMouseEvent::_source'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.MouseEventSource):
+      raise TypeException('_source', value, Qt.MouseEventSource)
+    #  writes the data member Qt::MouseEventSource QQuickMouseEvent::_source
+    self.uglySide.call('ritual_set_16QQuickMouseEvent7_source', value.value)
+
+  @_wasHeld.SET
+  def _setWasHeld(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickMouseEvent::_wasHeld'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('_wasHeld', value, bool)
+    #  writes the data member bool QQuickMouseEvent::_wasHeld
+    self.uglySide.call('ritual_set_16QQuickMouseEvent8_wasHeld', value)
+
+  @_isClick.SET
+  def _setIsClick(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickMouseEvent::_isClick'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('_isClick', value, bool)
+    #  writes the data member bool QQuickMouseEvent::_isClick
+    self.uglySide.call('ritual_set_16QQuickMouseEvent8_isClick', value)
+
+  @_accepted.SET
+  def _setAccepted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickMouseEvent::_accepted'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('_accepted', value, bool)
+    #  writes the data member bool QQuickMouseEvent::_accepted
+    self.uglySide.call('ritual_set_16QQuickMouseEvent9_accepted', value)
+
+  @_flags.SET
+  def _setFlags(self, value: Qt.MouseEventFlags) -> None:
+    """
+    Writes Qt's data member 'Qt::MouseEventFlags QQuickMouseEvent::_flags'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.MouseEventFlags):
+      raise TypeException('_flags', value, Qt.MouseEventFlags)
+    #  writes the data member Qt::MouseEventFlags QQuickMouseEvent::_flags
+    self.uglySide.call('ritual_set_16QQuickMouseEvent6_flags', value.value)
 
   @overload(float)
   def setX(self, x: float) -> None:

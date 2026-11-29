@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -32,8 +35,9 @@ class JobId(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DCore::JobId yet. It can be made from Python, in 2
-  ways; see '__init__'.
+  No function of Qt's Qt3DCore::JobId yet. It can be made from Python, in 3
+  ways; see '__init__'. The data members of Qt's Qt3DCore::JobId that Python
+  can read are attributes, 1 in all: 'id'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,6 +81,12 @@ class JobId(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::JobId, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  id = Field()
 
   #  Virtual Variables
 
@@ -84,9 +94,28 @@ class JobId(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @id.GET
+  def _getId(self) -> int:
+    """
+    Reads Qt's data member 'quint64 Qt3DCore::JobId::id'.
+    """
+    #  reads the data member quint64 Qt3DCore::JobId::id
+    return self.uglySide.call('ritual_get_8Qt3DCore5JobId2id')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @id.SET
+  def _setId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64 Qt3DCore::JobId::id'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('id', value, int)
+    #  writes the data member quint64 Qt3DCore::JobId::id
+    self.uglySide.call('ritual_set_8Qt3DCore5JobId2id', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -95,6 +124,18 @@ class JobId(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> JobId:
+    """
+    Gives a new Qt3DCore::JobId made by Qt's copy constructor: a C++
+    Qt3DCore::JobId of its own, which Python owns, holding what this one
+    holds.
+    """
+    return JobId(self)
+
+  def __deepcopy__(self, memo: dict) -> JobId:
+    """As '__copy__': C++ copies a Qt3DCore::JobId whole."""
+    return JobId(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -133,6 +174,26 @@ class JobId(CuteMixin, metaclass=MetaCute):
     #  Qt3DCore::JobId::JobId(quint32 t, quint32 i)
     self._noteCreation(JobId, lambda: Rituals.call(
         'ritual_ZN8Qt3DCore5JobIdC1Ejj', t, i,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: JobId) -> None:
+    """
+    Notes what was given, for Qt's 'Qt3DCore::JobId::JobId(const
+    Qt3DCore::JobId &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-jobid.html#JobId
+
+    Parameters
+    ----------
+
+    other : JobId
+      Passed on as a value: Qt reads the C++ Qt3DCore::JobId, which stays
+      Python's own.
+    """
+    #  Qt3DCore::JobId::JobId(const Qt3DCore::JobId &other)
+    self._noteCreation(JobId, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore5JobIdC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

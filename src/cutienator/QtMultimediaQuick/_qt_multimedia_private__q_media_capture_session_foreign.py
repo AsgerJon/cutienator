@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QMediaCaptureSessionForeign(CuteMixin, metaclass=MetaCute):
@@ -33,8 +37,7 @@ class QMediaCaptureSessionForeign(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QtMultimediaPrivate::QMediaCaptureSessionForeign yet.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,7 +53,7 @@ class QMediaCaptureSessionForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -111,9 +114,66 @@ class QMediaCaptureSessionForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMediaCaptureSessionForeign:
+    """
+    Gives a new QtMultimediaPrivate::QMediaCaptureSessionForeign made by Qt's
+    copy constructor: a C++ QtMultimediaPrivate::QMediaCaptureSessionForeign
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QMediaCaptureSessionForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QMediaCaptureSessionForeign:
+    """As '__copy__': C++ copies a QtMultimediaPrivate::QMediaCaptureSessionForeign whole."""
+    return QMediaCaptureSessionForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::QMediaCaptureSessionForeign::
+    QMediaCaptureSessionForeign()', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-qmediacapturesessionforeign.html
+    """
+    #  QtMultimediaPrivate::QMediaCaptureSessionForeign::
+    #      QMediaCaptureSessionForeign()
+    self._noteCreation(QMediaCaptureSessionForeign, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate27QMediaCaptureSessionForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMediaCaptureSessionForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::QMediaCaptureSessionForeign::
+    QMediaCaptureSessionForeign(const
+    QtMultimediaPrivate::QMediaCaptureSessionForeign &other)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-qmediacapturesessionforeign.html
+
+    Parameters
+    ----------
+
+    other : QMediaCaptureSessionForeign
+      Passed on as a value: Qt reads the C++
+      QtMultimediaPrivate::QMediaCaptureSessionForeign, which stays Python's
+      own.
+    """
+    #  QtMultimediaPrivate::QMediaCaptureSessionForeign::
+    #      QMediaCaptureSessionForeign(const
+    #      QtMultimediaPrivate::QMediaCaptureSessionForeign &other)
+    self._noteCreation(QMediaCaptureSessionForeign, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate27QMediaCaptureSessionForeignC1ERKS0'
+        '_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

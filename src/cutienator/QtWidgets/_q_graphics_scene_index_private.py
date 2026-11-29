@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -54,7 +56,8 @@ class QGraphicsSceneIndexPrivate(QObjectPrivate):
   Every function of Qt's QGraphicsSceneIndexPrivate that has a ritual and
   that Python can call so far, 3 names in all: 'q_func', 'init',
   'itemCollidesWithPath'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QGraphicsSceneIndexPrivate that Python
+  can read are attributes, 1 in all: 'scene'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -156,6 +159,12 @@ class QGraphicsSceneIndexPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGraphicsSceneIndexPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  scene = Field()
 
   #  Virtual Variables
 
@@ -163,9 +172,40 @@ class QGraphicsSceneIndexPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @scene.GET
+  def _getScene(self) -> Optional[QGraphicsScene]:
+    """
+    Reads Qt's data member 'QGraphicsScene *
+    QGraphicsSceneIndexPrivate::scene'.
+    """
+    #  reads the data member QGraphicsScene *
+    #      QGraphicsSceneIndexPrivate::scene
+    address = self.uglySide.call(
+        'ritual_get_26QGraphicsSceneIndexPrivate5scene',
+    )
+    from . import QGraphicsScene
+    return QGraphicsScene._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @scene.SET
+  def _setScene(self, value: QGraphicsScene) -> None:
+    """
+    Writes Qt's data member 'QGraphicsScene *
+    QGraphicsSceneIndexPrivate::scene'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGraphicsScene
+    if not isinstance(value, (QGraphicsScene, NoneType)):
+      raise TypeException('scene', value, QGraphicsScene, NoneType)
+    #  writes the data member QGraphicsScene *
+    #      QGraphicsSceneIndexPrivate::scene
+    self.uglySide.call(
+        'ritual_set_26QGraphicsSceneIndexPrivate5scene',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

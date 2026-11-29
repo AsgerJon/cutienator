@@ -92,6 +92,16 @@
     "ritual_drop_QFontDatabase__QList_int": ["nothing", "address"],
     "ritual_drop_QFontDatabase__QList_QFontDatabase_WritingSystem": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN13QFontDatabaseC1ERKS_": ["address", "address"],
+    "ritual_list_make_QFontDatabase__WritingSystem": ["address"],
+    "ritual_list_add_QFontDatabase__WritingSystem": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_size_QFontDatabase__WritingSystem": ["long long", "address"],
+    "ritual_list_at_QFontDatabase__WritingSystem": [
+      "int", "address", "long long"
+    ],
+    "ritual_list_drop_QFontDatabase__WritingSystem": ["nothing", "address"]
   }
 }

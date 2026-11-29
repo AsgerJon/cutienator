@@ -32,6 +32,42 @@
     ],
     "ritual_ZN19QInputDevicePrivate3getEPK12QInputDevice": [
       "address", "address"
+    ],
+    "ritual_get_19QInputDevicePrivate4name": ["text", "address"],
+    "ritual_set_19QInputDevicePrivate4name": ["nothing", "address", "text"],
+    "ritual_get_19QInputDevicePrivate8seatName": ["text", "address"],
+    "ritual_set_19QInputDevicePrivate8seatName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QInputDevicePrivate5busId": ["text", "address"],
+    "ritual_set_19QInputDevicePrivate5busId": ["nothing", "address", "text"],
+    "ritual_get_19QInputDevicePrivate24availableVirtualGeometry": [
+      "address", "address"
+    ],
+    "ritual_set_19QInputDevicePrivate24availableVirtualGeometry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QInputDevicePrivate7qqExtra": ["address", "address"],
+    "ritual_set_19QInputDevicePrivate7qqExtra": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QInputDevicePrivate8systemId": ["long long", "address"],
+    "ritual_set_19QInputDevicePrivate8systemId": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_19QInputDevicePrivate12capabilities": ["int", "address"],
+    "ritual_set_19QInputDevicePrivate12capabilities": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QInputDevicePrivate10deviceType": ["int", "address"],
+    "ritual_set_19QInputDevicePrivate10deviceType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QInputDevicePrivate18pointingDeviceType": [
+      "bool", "address"
+    ],
+    "ritual_set_19QInputDevicePrivate18pointingDeviceType": [
+      "nothing", "address", "bool"
     ]
   }
 }

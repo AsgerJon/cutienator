@@ -151,3 +151,53 @@ QRhiResource::Type ritual_own_ZNK19QRhiComputePipeline12resourceTypeEv(
     const QRhiComputePipeline *self) {
   return self->QRhiComputePipeline::resourceType();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Flags QRhiComputePipeline::m_flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QRhiComputePipeline7m_flags(QRhiComputePipeline *self) {
+  return static_cast<int>(self->m_flags.toInt());
+}
+
+//  writes the data member Flags QRhiComputePipeline::m_flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QRhiComputePipeline7m_flags(
+    QRhiComputePipeline *self,
+    int value) {
+  self->m_flags = QFlags<QRhiComputePipeline::Flag>::fromInt(value);
+}
+
+//  reads the data member QRhiShaderStage QRhiComputePipeline::m_shaderStage
+extern "C" Q_DECL_EXPORT
+QRhiShaderStage *ritual_get_19QRhiComputePipeline13m_shaderStage(
+    QRhiComputePipeline *self) {
+  return &self->m_shaderStage;
+}
+
+//  writes the data member QRhiShaderStage QRhiComputePipeline::m_shaderStage
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QRhiComputePipeline13m_shaderStage(
+    QRhiComputePipeline *self,
+    const QRhiShaderStage *value) {
+  self->m_shaderStage = *value;
+}
+
+//  reads the data member QRhiShaderResourceBindings *
+//      QRhiComputePipeline::m_shaderResourceBindings
+extern "C" Q_DECL_EXPORT
+QRhiShaderResourceBindings *ritual_get_19QRhiComputePipeline24m_shaderResourceBindings(
+    QRhiComputePipeline *self) {
+  return self->m_shaderResourceBindings;
+}
+
+//  writes the data member QRhiShaderResourceBindings *
+//      QRhiComputePipeline::m_shaderResourceBindings
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QRhiComputePipeline24m_shaderResourceBindings(
+    QRhiComputePipeline *self,
+    QRhiShaderResourceBindings *value) {
+  self->m_shaderResourceBindings = value;
+}

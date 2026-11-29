@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -57,7 +59,9 @@ class QCanvasCustomBrushPrivate(QCanvasBrushPrivate):
   Every function of Qt's QCanvasCustomBrushPrivate that has a ritual and that
   Python can call so far, 6 names in all: 'clone', 'equals', 'createPaint',
   'get', 'create', 'getFromCanvasBrush'. It can be made from Python, in 2
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QCanvasCustomBrushPrivate
+  that Python can read are attributes, 4 in all: 'fragmentShader',
+  'vertexShader', 'timeRunning', 'time'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -109,9 +113,12 @@ class QCanvasCustomBrushPrivate(QCanvasBrushPrivate):
     What exists
     -----------
 
-    No function of Qt's QCanvasCustomBrushPrivate::CommonUniforms yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QCanvasCustomBrushPrivate::CommonUniforms yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QCanvasCustomBrushPrivate::CommonUniforms that Python can read are
+    attributes, 12 in all: 'alphaMult', 'strokeThr', 'fontAlphaMin',
+    'fontAlphaMax', 'texType', 'type', 'globalAlpha', 'unusedInt', 'iTime',
+    'alphaIsRed', 'unused1', 'unused3'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -160,6 +167,24 @@ class QCanvasCustomBrushPrivate(QCanvasBrushPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QCanvasCustomBrushPrivate::CommonUniforms,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    alphaMult = Field()
+    strokeThr = Field()
+    fontAlphaMin = Field()
+    fontAlphaMax = Field()
+    texType = Field()
+    type = Field()
+    globalAlpha = Field()
+    unusedInt = Field()
+    iTime = Field()
+    alphaIsRed = Field()
+    unused1 = Field()
+    unused3 = Field()
 
     #  Virtual Variables
 
@@ -167,9 +192,353 @@ class QCanvasCustomBrushPrivate(QCanvasBrushPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @alphaMult.GET
+    def _getAlphaMult(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QCanvasCustomBrushPrivate::CommonUniforms::alphaMult'.
+      """
+      #  reads the data member float
+      #      QCanvasCustomBrushPrivate::CommonUniforms::alphaMult
+      return self.uglySide.call(
+          'ritual_get_25QCanvasCustomBrushPrivate14CommonUniforms9alphaMult',
+      )
+
+    @strokeThr.GET
+    def _getStrokeThr(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QCanvasCustomBrushPrivate::CommonUniforms::strokeThr'.
+      """
+      #  reads the data member float
+      #      QCanvasCustomBrushPrivate::CommonUniforms::strokeThr
+      return self.uglySide.call(
+          'ritual_get_25QCanvasCustomBrushPrivate14CommonUniforms9strokeThr',
+      )
+
+    @fontAlphaMin.GET
+    def _getFontAlphaMin(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QCanvasCustomBrushPrivate::CommonUniforms::fontAlphaMin'.
+      """
+      #  reads the data member float
+      #      QCanvasCustomBrushPrivate::CommonUniforms::fontAlphaMin
+      return self.uglySide.call(
+          'ritual_get_25QCanvasCustomBrushPrivate14CommonUniforms12fontAlph'
+          'aMin',
+      )
+
+    @fontAlphaMax.GET
+    def _getFontAlphaMax(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QCanvasCustomBrushPrivate::CommonUniforms::fontAlphaMax'.
+      """
+      #  reads the data member float
+      #      QCanvasCustomBrushPrivate::CommonUniforms::fontAlphaMax
+      return self.uglySide.call(
+          'ritual_get_25QCanvasCustomBrushPrivate14CommonUniforms12fontAlph'
+          'aMax',
+      )
+
+    @texType.GET
+    def _getTexType(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QCanvasCustomBrushPrivate::CommonUniforms::texType'.
+      """
+      #  reads the data member int
+      #      QCanvasCustomBrushPrivate::CommonUniforms::texType
+      return self.uglySide.call(
+          'ritual_get_25QCanvasCustomBrushPrivate14CommonUniforms7texType',
+      )
+
+    @type.GET
+    def _getType(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QCanvasCustomBrushPrivate::CommonUniforms::type'.
+      """
+      #  reads the data member int
+      #      QCanvasCustomBrushPrivate::CommonUniforms::type
+      return self.uglySide.call(
+          'ritual_get_25QCanvasCustomBrushPrivate14CommonUniforms4type',
+      )
+
+    @globalAlpha.GET
+    def _getGlobalAlpha(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QCanvasCustomBrushPrivate::CommonUniforms::globalAlpha'.
+      """
+      #  reads the data member float
+      #      QCanvasCustomBrushPrivate::CommonUniforms::globalAlpha
+      return self.uglySide.call(
+          'ritual_get_25QCanvasCustomBrushPrivate14CommonUniforms11globalAl'
+          'pha',
+      )
+
+    @unusedInt.GET
+    def _getUnusedInt(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QCanvasCustomBrushPrivate::CommonUniforms::unusedInt'.
+      """
+      #  reads the data member int
+      #      QCanvasCustomBrushPrivate::CommonUniforms::unusedInt
+      return self.uglySide.call(
+          'ritual_get_25QCanvasCustomBrushPrivate14CommonUniforms9unusedInt',
+      )
+
+    @iTime.GET
+    def _getITime(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QCanvasCustomBrushPrivate::CommonUniforms::iTime'.
+      """
+      #  reads the data member float
+      #      QCanvasCustomBrushPrivate::CommonUniforms::iTime
+      return self.uglySide.call(
+          'ritual_get_25QCanvasCustomBrushPrivate14CommonUniforms5iTime',
+      )
+
+    @alphaIsRed.GET
+    def _getAlphaIsRed(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QCanvasCustomBrushPrivate::CommonUniforms::alphaIsRed'.
+      """
+      #  reads the data member int
+      #      QCanvasCustomBrushPrivate::CommonUniforms::alphaIsRed
+      return self.uglySide.call(
+          'ritual_get_25QCanvasCustomBrushPrivate14CommonUniforms10alphaIsR'
+          'ed',
+      )
+
+    @unused1.GET
+    def _getUnused1(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QCanvasCustomBrushPrivate::CommonUniforms::unused1'.
+      """
+      #  reads the data member int
+      #      QCanvasCustomBrushPrivate::CommonUniforms::unused1
+      return self.uglySide.call(
+          'ritual_get_25QCanvasCustomBrushPrivate14CommonUniforms7unused1',
+      )
+
+    @unused3.GET
+    def _getUnused3(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QCanvasCustomBrushPrivate::CommonUniforms::unused3'.
+      """
+      #  reads the data member float
+      #      QCanvasCustomBrushPrivate::CommonUniforms::unused3
+      return self.uglySide.call(
+          'ritual_get_25QCanvasCustomBrushPrivate14CommonUniforms7unused3',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @alphaMult.SET
+    def _setAlphaMult(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QCanvasCustomBrushPrivate::CommonUniforms::alphaMult'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('alphaMult', value, int, float)
+      #  writes the data member float
+      #      QCanvasCustomBrushPrivate::CommonUniforms::alphaMult
+      self.uglySide.call(
+          'ritual_set_25QCanvasCustomBrushPrivate14CommonUniforms9alphaMult',
+          value,
+      )
+
+    @strokeThr.SET
+    def _setStrokeThr(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QCanvasCustomBrushPrivate::CommonUniforms::strokeThr'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('strokeThr', value, int, float)
+      #  writes the data member float
+      #      QCanvasCustomBrushPrivate::CommonUniforms::strokeThr
+      self.uglySide.call(
+          'ritual_set_25QCanvasCustomBrushPrivate14CommonUniforms9strokeThr',
+          value,
+      )
+
+    @fontAlphaMin.SET
+    def _setFontAlphaMin(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QCanvasCustomBrushPrivate::CommonUniforms::fontAlphaMin'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('fontAlphaMin', value, int, float)
+      #  writes the data member float
+      #      QCanvasCustomBrushPrivate::CommonUniforms::fontAlphaMin
+      self.uglySide.call(
+          'ritual_set_25QCanvasCustomBrushPrivate14CommonUniforms12fontAlph'
+          'aMin',
+          value,
+      )
+
+    @fontAlphaMax.SET
+    def _setFontAlphaMax(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QCanvasCustomBrushPrivate::CommonUniforms::fontAlphaMax'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('fontAlphaMax', value, int, float)
+      #  writes the data member float
+      #      QCanvasCustomBrushPrivate::CommonUniforms::fontAlphaMax
+      self.uglySide.call(
+          'ritual_set_25QCanvasCustomBrushPrivate14CommonUniforms12fontAlph'
+          'aMax',
+          value,
+      )
+
+    @texType.SET
+    def _setTexType(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QCanvasCustomBrushPrivate::CommonUniforms::texType'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('texType', value, int)
+      #  writes the data member int
+      #      QCanvasCustomBrushPrivate::CommonUniforms::texType
+      self.uglySide.call(
+          'ritual_set_25QCanvasCustomBrushPrivate14CommonUniforms7texType',
+          value,
+      )
+
+    @type.SET
+    def _setType(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QCanvasCustomBrushPrivate::CommonUniforms::type'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('type', value, int)
+      #  writes the data member int
+      #      QCanvasCustomBrushPrivate::CommonUniforms::type
+      self.uglySide.call(
+          'ritual_set_25QCanvasCustomBrushPrivate14CommonUniforms4type',
+          value,
+      )
+
+    @globalAlpha.SET
+    def _setGlobalAlpha(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QCanvasCustomBrushPrivate::CommonUniforms::globalAlpha'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('globalAlpha', value, int, float)
+      #  writes the data member float
+      #      QCanvasCustomBrushPrivate::CommonUniforms::globalAlpha
+      self.uglySide.call(
+          'ritual_set_25QCanvasCustomBrushPrivate14CommonUniforms11globalAl'
+          'pha',
+          value,
+      )
+
+    @unusedInt.SET
+    def _setUnusedInt(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QCanvasCustomBrushPrivate::CommonUniforms::unusedInt'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('unusedInt', value, int)
+      #  writes the data member int
+      #      QCanvasCustomBrushPrivate::CommonUniforms::unusedInt
+      self.uglySide.call(
+          'ritual_set_25QCanvasCustomBrushPrivate14CommonUniforms9unusedInt',
+          value,
+      )
+
+    @iTime.SET
+    def _setITime(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QCanvasCustomBrushPrivate::CommonUniforms::iTime'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('iTime', value, int, float)
+      #  writes the data member float
+      #      QCanvasCustomBrushPrivate::CommonUniforms::iTime
+      self.uglySide.call(
+          'ritual_set_25QCanvasCustomBrushPrivate14CommonUniforms5iTime',
+          value,
+      )
+
+    @alphaIsRed.SET
+    def _setAlphaIsRed(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QCanvasCustomBrushPrivate::CommonUniforms::alphaIsRed'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('alphaIsRed', value, int)
+      #  writes the data member int
+      #      QCanvasCustomBrushPrivate::CommonUniforms::alphaIsRed
+      self.uglySide.call(
+          'ritual_set_25QCanvasCustomBrushPrivate14CommonUniforms10alphaIsR'
+          'ed',
+          value,
+      )
+
+    @unused1.SET
+    def _setUnused1(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QCanvasCustomBrushPrivate::CommonUniforms::unused1'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('unused1', value, int)
+      #  writes the data member int
+      #      QCanvasCustomBrushPrivate::CommonUniforms::unused1
+      self.uglySide.call(
+          'ritual_set_25QCanvasCustomBrushPrivate14CommonUniforms7unused1',
+          value,
+      )
+
+    @unused3.SET
+    def _setUnused3(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QCanvasCustomBrushPrivate::CommonUniforms::unused3'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('unused3', value, int, float)
+      #  writes the data member float
+      #      QCanvasCustomBrushPrivate::CommonUniforms::unused3
+      self.uglySide.call(
+          'ritual_set_25QCanvasCustomBrushPrivate14CommonUniforms7unused3',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -179,9 +548,66 @@ class QCanvasCustomBrushPrivate(QCanvasBrushPrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> CommonUniforms:
+      """
+      Gives a new QCanvasCustomBrushPrivate::CommonUniforms made by Qt's copy
+      constructor: a C++ QCanvasCustomBrushPrivate::CommonUniforms of its
+      own, which Python owns, holding what this one holds.
+      """
+      return QCanvasCustomBrushPrivate.CommonUniforms(self)
+
+    def __deepcopy__(self, memo: dict) -> CommonUniforms:
+      """As '__copy__': C++ copies a QCanvasCustomBrushPrivate::CommonUniforms whole."""
+      return QCanvasCustomBrushPrivate.CommonUniforms(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QCanvasCustomBrushPrivate::CommonUniforms::CommonUniforms()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qcanvascustombrushprivate-commonuniforms.html
+      """
+      #  QCanvasCustomBrushPrivate::CommonUniforms::CommonUniforms()
+      self._noteCreation(
+          QCanvasCustomBrushPrivate.CommonUniforms, lambda: Rituals.call(
+              'ritual_ZN25QCanvasCustomBrushPrivate14CommonUniformsC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QCanvasCustomBrushPrivate.CommonUniforms,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QCanvasCustomBrushPrivate::CommonUniforms::CommonUniforms(const
+      QCanvasCustomBrushPrivate::CommonUniforms &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qcanvascustombrushprivate-commonuniforms.html
+
+      Parameters
+      ----------
+
+      other : QCanvasCustomBrushPrivate.CommonUniforms
+        Passed on as a value: Qt reads the C++
+        QCanvasCustomBrushPrivate::CommonUniforms, which stays Python's own.
+      """
+      #  QCanvasCustomBrushPrivate::CommonUniforms::CommonUniforms(const
+      #      QCanvasCustomBrushPrivate::CommonUniforms &other)
+      self._noteCreation(
+          QCanvasCustomBrushPrivate.CommonUniforms, lambda: Rituals.call(
+              'ritual_ZN25QCanvasCustomBrushPrivate14CommonUniformsC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -333,12 +759,70 @@ class QCanvasCustomBrushPrivate(QCanvasBrushPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCanvasCustomBrushPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  fragmentShader = Field()
+  vertexShader = Field()
+  timeRunning = Field()
+  time = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @fragmentShader.GET
+  def _getFragmentShader(self) -> QShader:
+    """
+    Reads Qt's data member 'QShader
+    QCanvasCustomBrushPrivate::fragmentShader' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QCanvasCustomBrushPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QShader
+    #      QCanvasCustomBrushPrivate::fragmentShader
+    address = self.uglySide.call(
+        'ritual_get_25QCanvasCustomBrushPrivate14fragmentShader',
+    )
+    from ..QtGui import QShader
+    return QShader._cuteInside(address, self)
+
+  @vertexShader.GET
+  def _getVertexShader(self) -> QShader:
+    """
+    Reads Qt's data member 'QShader QCanvasCustomBrushPrivate::vertexShader'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QCanvasCustomBrushPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QShader QCanvasCustomBrushPrivate::vertexShader
+    address = self.uglySide.call(
+        'ritual_get_25QCanvasCustomBrushPrivate12vertexShader',
+    )
+    from ..QtGui import QShader
+    return QShader._cuteInside(address, self)
+
+  @timeRunning.GET
+  def _getTimeRunning(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCanvasCustomBrushPrivate::timeRunning'.
+    """
+    #  reads the data member bool QCanvasCustomBrushPrivate::timeRunning
+    return self.uglySide.call(
+        'ritual_get_25QCanvasCustomBrushPrivate11timeRunning',
+    )
+
+  @time.GET
+  def _getTime(self) -> float:
+    """
+    Reads Qt's data member 'float QCanvasCustomBrushPrivate::time'.
+    """
+    #  reads the data member float QCanvasCustomBrushPrivate::time
+    return self.uglySide.call('ritual_get_25QCanvasCustomBrushPrivate4time')
 
   @overload(QCanvasBrushPrivate)
   def equals(self, other: QCanvasBrushPrivate) -> bool:
@@ -404,6 +888,63 @@ class QCanvasCustomBrushPrivate(QCanvasBrushPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @fragmentShader.SET
+  def _setFragmentShader(self, value: QShader) -> None:
+    """
+    Writes Qt's data member 'QShader
+    QCanvasCustomBrushPrivate::fragmentShader'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QShader
+    if not isinstance(value, QShader):
+      raise TypeException('fragmentShader', value, QShader)
+    #  writes the data member QShader
+    #      QCanvasCustomBrushPrivate::fragmentShader
+    self.uglySide.call(
+        'ritual_set_25QCanvasCustomBrushPrivate14fragmentShader',
+        self._valueOf(value),
+    )
+
+  @vertexShader.SET
+  def _setVertexShader(self, value: QShader) -> None:
+    """
+    Writes Qt's data member 'QShader
+    QCanvasCustomBrushPrivate::vertexShader'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QShader
+    if not isinstance(value, QShader):
+      raise TypeException('vertexShader', value, QShader)
+    #  writes the data member QShader QCanvasCustomBrushPrivate::vertexShader
+    self.uglySide.call(
+        'ritual_set_25QCanvasCustomBrushPrivate12vertexShader',
+        self._valueOf(value),
+    )
+
+  @timeRunning.SET
+  def _setTimeRunning(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCanvasCustomBrushPrivate::timeRunning'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('timeRunning', value, bool)
+    #  writes the data member bool QCanvasCustomBrushPrivate::timeRunning
+    self.uglySide.call(
+        'ritual_set_25QCanvasCustomBrushPrivate11timeRunning', value,
+    )
+
+  @time.SET
+  def _setTime(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QCanvasCustomBrushPrivate::time'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('time', value, int, float)
+    #  writes the data member float QCanvasCustomBrushPrivate::time
+    self.uglySide.call('ritual_set_25QCanvasCustomBrushPrivate4time', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -411,6 +952,18 @@ class QCanvasCustomBrushPrivate(QCanvasBrushPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QCanvasCustomBrushPrivate:
+    """
+    Gives a new QCanvasCustomBrushPrivate made by Qt's copy constructor: a
+    C++ QCanvasCustomBrushPrivate of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QCanvasCustomBrushPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QCanvasCustomBrushPrivate:
+    """As '__copy__': C++ copies a QCanvasCustomBrushPrivate whole."""
+    return QCanvasCustomBrushPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

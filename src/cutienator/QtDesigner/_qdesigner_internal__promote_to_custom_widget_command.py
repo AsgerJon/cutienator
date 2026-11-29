@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -53,7 +55,9 @@ class PromoteToCustomWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand
   Every function of Qt's qdesigner_internal::PromoteToCustomWidgetCommand
   that has a ritual and that Python can call so far, 3 names in all: 'redo',
   'undo', 'updateSelection'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's
+  qdesigner_internal::PromoteToCustomWidgetCommand that Python can read are
+  attributes, 1 in all: 'm_customClassName'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,6 +102,13 @@ class PromoteToCustomWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's
+  #  qdesigner_internal::PromoteToCustomWidgetCommand, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_customClassName = Field()
 
   #  Virtual Variables
 
@@ -105,9 +116,41 @@ class PromoteToCustomWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_customClassName.GET
+  def _getM_customClassName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    qdesigner_internal::PromoteToCustomWidgetCommand::m_customClassName'.
+    """
+    #  reads the data member QString
+    #      qdesigner_internal::PromoteToCustomWidgetCommand::
+    #      m_customClassName
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal28PromoteToCustomWidgetCommand17m_c'
+        'ustomClassName',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_customClassName.SET
+  def _setM_customClassName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    qdesigner_internal::PromoteToCustomWidgetCommand::m_customClassName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_customClassName', value, str)
+    #  writes the data member QString
+    #      qdesigner_internal::PromoteToCustomWidgetCommand::
+    #      m_customClassName
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal28PromoteToCustomWidgetCommand17m_c'
+        'ustomClassName',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

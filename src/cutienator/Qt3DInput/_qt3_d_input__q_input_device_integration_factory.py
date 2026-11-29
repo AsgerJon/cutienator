@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -35,9 +39,8 @@ class QInputDeviceIntegrationFactory(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DInput::QInputDeviceIntegrationFactory yet. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  No function of Qt's Qt3DInput::QInputDeviceIntegrationFactory yet. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,7 +53,7 @@ class QInputDeviceIntegrationFactory(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 3 functions Qt declares: 2 Qt's library has no name for it, and
+  2 of the 5 functions Qt declares: 2 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -114,9 +117,64 @@ class QInputDeviceIntegrationFactory(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QInputDeviceIntegrationFactory:
+    """
+    Gives a new Qt3DInput::QInputDeviceIntegrationFactory made by Qt's copy
+    constructor: a C++ Qt3DInput::QInputDeviceIntegrationFactory of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QInputDeviceIntegrationFactory(self)
+
+  def __deepcopy__(self, memo: dict) -> QInputDeviceIntegrationFactory:
+    """As '__copy__': C++ copies a Qt3DInput::QInputDeviceIntegrationFactory whole."""
+    return QInputDeviceIntegrationFactory(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::QInputDeviceIntegrationFactory::
+    QInputDeviceIntegrationFactory()', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qinputdeviceintegrationfactory.html
+    """
+    #  Qt3DInput::QInputDeviceIntegrationFactory::
+    #      QInputDeviceIntegrationFactory()
+    self._noteCreation(QInputDeviceIntegrationFactory, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput30QInputDeviceIntegrationFactoryC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QInputDeviceIntegrationFactory) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::QInputDeviceIntegrationFactory::
+    QInputDeviceIntegrationFactory(const
+    Qt3DInput::QInputDeviceIntegrationFactory &other)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qinputdeviceintegrationfactory.html
+
+    Parameters
+    ----------
+
+    other : QInputDeviceIntegrationFactory
+      Passed on as a value: Qt reads the C++
+      Qt3DInput::QInputDeviceIntegrationFactory, which stays Python's own.
+    """
+    #  Qt3DInput::QInputDeviceIntegrationFactory::
+    #      QInputDeviceIntegrationFactory(const
+    #      Qt3DInput::QInputDeviceIntegrationFactory &other)
+    self._noteCreation(QInputDeviceIntegrationFactory, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput30QInputDeviceIntegrationFactoryC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

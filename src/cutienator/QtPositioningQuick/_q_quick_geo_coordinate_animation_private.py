@@ -39,9 +39,8 @@ class QQuickGeoCoordinateAnimationPrivate(QQuickPropertyAnimationPrivate):
 
   Every function of Qt's QQuickGeoCoordinateAnimationPrivate that has a
   ritual and that Python can call so far, 4 names in all: 'q_func',
-  'setDirection', 'directionChanged', '_qt_property_m_direction_offset'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  'setDirection', 'directionChanged', '_qt_property_m_direction_offset'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -150,6 +149,22 @@ class QQuickGeoCoordinateAnimationPrivate(QQuickPropertyAnimationPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQuickGeoCoordinateAnimationPrivate::
+    QQuickGeoCoordinateAnimationPrivate()', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgeocoordinateanimationprivate.html
+    """
+    #  QQuickGeoCoordinateAnimationPrivate::
+    #      QQuickGeoCoordinateAnimationPrivate()
+    self._noteCreation(
+        QQuickGeoCoordinateAnimationPrivate, lambda: Rituals.call(
+            'ritual_ZN35QQuickGeoCoordinateAnimationPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -131,3 +131,79 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_DomButtonGroup_ptr(QList<DomButtonGroup *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString DomButtonGroup::m_attr_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14DomButtonGroup11m_attr_name(DomButtonGroup *self) {
+  return new QString(self->m_attr_name);
+}
+
+//  writes the data member QString DomButtonGroup::m_attr_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_14DomButtonGroup11m_attr_name(
+    DomButtonGroup *self,
+    const QString *value) {
+  self->m_attr_name = *value;
+}
+
+//  reads the data member bool DomButtonGroup::m_has_attr_name
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14DomButtonGroup15m_has_attr_name(DomButtonGroup *self) {
+  return self->m_has_attr_name;
+}
+
+//  writes the data member bool DomButtonGroup::m_has_attr_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_14DomButtonGroup15m_has_attr_name(
+    DomButtonGroup *self,
+    bool value) {
+  self->m_has_attr_name = value;
+}
+
+//  reads the data member uint DomButtonGroup::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14DomButtonGroup10m_children(DomButtonGroup *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomButtonGroup::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_14DomButtonGroup10m_children(
+    DomButtonGroup *self,
+    uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member QList<DomProperty *> DomButtonGroup::m_property
+extern "C" Q_DECL_EXPORT
+QList<DomProperty *> *ritual_get_14DomButtonGroup10m_property(
+    DomButtonGroup *self) {
+  return &self->m_property;
+}
+
+//  writes the data member QList<DomProperty *> DomButtonGroup::m_property
+extern "C" Q_DECL_EXPORT
+void ritual_set_14DomButtonGroup10m_property(
+    DomButtonGroup *self,
+    const QList<DomProperty *> *value) {
+  self->m_property = *value;
+}
+
+//  reads the data member QList<DomProperty *> DomButtonGroup::m_attribute
+extern "C" Q_DECL_EXPORT
+QList<DomProperty *> *ritual_get_14DomButtonGroup11m_attribute(
+    DomButtonGroup *self) {
+  return &self->m_attribute;
+}
+
+//  writes the data member QList<DomProperty *> DomButtonGroup::m_attribute
+extern "C" Q_DECL_EXPORT
+void ritual_set_14DomButtonGroup11m_attribute(
+    DomButtonGroup *self,
+    const QList<DomProperty *> *value) {
+  self->m_attribute = *value;
+}

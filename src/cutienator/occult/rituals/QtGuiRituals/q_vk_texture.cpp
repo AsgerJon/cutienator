@@ -284,3 +284,118 @@ void ritual_own_ZN10QVkTexture15setNativeLayoutEi(
 }
 
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(vulkan)
+
+//  reads the data member VkImage QVkTexture::image
+extern "C" Q_DECL_EXPORT
+VkImage ritual_get_10QVkTexture5image(QVkTexture *self) {
+  return self->image;
+}
+
+//  writes the data member VkImage QVkTexture::image
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QVkTexture5image(QVkTexture *self, VkImage value) {
+  self->image = value;
+}
+
+//  reads the data member VkImageView QVkTexture::imageView
+extern "C" Q_DECL_EXPORT
+VkImageView ritual_get_10QVkTexture9imageView(QVkTexture *self) {
+  return self->imageView;
+}
+
+//  writes the data member VkImageView QVkTexture::imageView
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QVkTexture9imageView(QVkTexture *self, VkImageView value) {
+  self->imageView = value;
+}
+
+//  reads the data member QVkAlloc QVkTexture::imageAlloc
+extern "C" Q_DECL_EXPORT
+QVkAlloc ritual_get_10QVkTexture10imageAlloc(QVkTexture *self) {
+  return self->imageAlloc;
+}
+
+//  writes the data member QVkAlloc QVkTexture::imageAlloc
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QVkTexture10imageAlloc(QVkTexture *self, QVkAlloc value) {
+  self->imageAlloc = value;
+}
+
+//  reads the data member bool QVkTexture::owns
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10QVkTexture4owns(QVkTexture *self) {
+  return self->owns;
+}
+
+//  writes the data member bool QVkTexture::owns
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QVkTexture4owns(QVkTexture *self, bool value) {
+  self->owns = value;
+}
+
+//  reads the data member UsageState QVkTexture::usageState
+extern "C" Q_DECL_EXPORT
+QVkTexture::UsageState *ritual_get_10QVkTexture10usageState(
+    QVkTexture *self) {
+  return &self->usageState;
+}
+
+//  writes the data member UsageState QVkTexture::usageState
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QVkTexture10usageState(
+    QVkTexture *self,
+    const QVkTexture::UsageState *value) {
+  self->usageState = *value;
+}
+
+//  reads the data member uint QVkTexture::mipLevelCount
+extern "C" Q_DECL_EXPORT
+uint ritual_get_10QVkTexture13mipLevelCount(QVkTexture *self) {
+  return self->mipLevelCount;
+}
+
+//  writes the data member uint QVkTexture::mipLevelCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QVkTexture13mipLevelCount(QVkTexture *self, uint value) {
+  self->mipLevelCount = value;
+}
+
+//  reads the data member int QVkTexture::lastActiveFrameSlot
+extern "C" Q_DECL_EXPORT
+int ritual_get_10QVkTexture19lastActiveFrameSlot(QVkTexture *self) {
+  return self->lastActiveFrameSlot;
+}
+
+//  writes the data member int QVkTexture::lastActiveFrameSlot
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QVkTexture19lastActiveFrameSlot(
+    QVkTexture *self,
+    int value) {
+  self->lastActiveFrameSlot = value;
+}
+
+//  reads the data member uint QVkTexture::generation
+extern "C" Q_DECL_EXPORT
+uint ritual_get_10QVkTexture10generation(QVkTexture *self) {
+  return self->generation;
+}
+
+//  writes the data member uint QVkTexture::generation
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QVkTexture10generation(QVkTexture *self, uint value) {
+  self->generation = value;
+}
+
+//  a VkImageView a ritual of QVkTexture gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QVkTexture__VkImageView(VkImageView *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(vulkan)

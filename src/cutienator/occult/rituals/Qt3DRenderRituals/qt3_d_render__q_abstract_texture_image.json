@@ -64,6 +64,19 @@
     ],
     "ritual_drop_Qt3DRender_QAbstractTextureImage__Qt3DRender_QTextureImageDataGeneratorPtr": [
       "nothing", "address"
+    ],
+    "ritual_list_make_Qt3DRender__QAbstractTextureImage_ptr": ["address"],
+    "ritual_list_add_Qt3DRender__QAbstractTextureImage_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Qt3DRender__QAbstractTextureImage_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_Qt3DRender__QAbstractTextureImage_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DRender__QAbstractTextureImage_ptr": [
+      "nothing", "address"
     ]
   }
 }

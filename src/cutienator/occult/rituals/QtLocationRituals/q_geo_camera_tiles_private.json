@@ -41,6 +41,68 @@
     ],
     "ritual_drop_QGeoCameraTilesPrivate__QSet_QGeoTileSpec": [
       "nothing", "address"
+    ],
+    "ritual_ZN22QGeoCameraTilesPrivateC1Ev": ["address"],
+    "ritual_ZN22QGeoCameraTilesPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_22QGeoCameraTilesPrivate14m_pluginString": [
+      "text", "address"
+    ],
+    "ritual_set_22QGeoCameraTilesPrivate14m_pluginString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QGeoCameraTilesPrivate9m_mapType": ["address", "address"],
+    "ritual_set_22QGeoCameraTilesPrivate9m_mapType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QGeoCameraTilesPrivate12m_mapVersion": ["int", "address"],
+    "ritual_set_22QGeoCameraTilesPrivate12m_mapVersion": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QGeoCameraTilesPrivate8m_camera": ["address", "address"],
+    "ritual_set_22QGeoCameraTilesPrivate8m_camera": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QGeoCameraTilesPrivate12m_screenSize": [
+      "address", "address"
+    ],
+    "ritual_set_22QGeoCameraTilesPrivate12m_screenSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QGeoCameraTilesPrivate13m_visibleArea": [
+      "address", "address"
+    ],
+    "ritual_set_22QGeoCameraTilesPrivate13m_visibleArea": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QGeoCameraTilesPrivate10m_tileSize": ["int", "address"],
+    "ritual_set_22QGeoCameraTilesPrivate10m_tileSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QGeoCameraTilesPrivate14m_intZoomLevel": ["int", "address"],
+    "ritual_set_22QGeoCameraTilesPrivate14m_intZoomLevel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QGeoCameraTilesPrivate12m_sideLength": ["int", "address"],
+    "ritual_set_22QGeoCameraTilesPrivate12m_sideLength": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QGeoCameraTilesPrivate15m_dirtyGeometry": [
+      "bool", "address"
+    ],
+    "ritual_set_22QGeoCameraTilesPrivate15m_dirtyGeometry": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QGeoCameraTilesPrivate15m_dirtyMetadata": [
+      "bool", "address"
+    ],
+    "ritual_set_22QGeoCameraTilesPrivate15m_dirtyMetadata": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QGeoCameraTilesPrivate15m_viewExpansion": [
+      "double", "address"
+    ],
+    "ritual_set_22QGeoCameraTilesPrivate15m_viewExpansion": [
+      "nothing", "address", "double"
     ]
   }
 }

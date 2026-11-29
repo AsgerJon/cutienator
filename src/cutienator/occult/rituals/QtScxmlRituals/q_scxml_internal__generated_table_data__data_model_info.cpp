@@ -13,3 +13,21 @@ void ritual_ZN14QScxmlInternal18GeneratedTableData13DataModelInfoD1Ev(
     QScxmlInternal::GeneratedTableData::DataModelInfo *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QScxmlInternal::GeneratedTableData::DataModelInfo::DataModelInfo()
+extern "C" Q_DECL_EXPORT
+QScxmlInternal::GeneratedTableData::DataModelInfo *ritual_ZN14QScxmlInternal18GeneratedTableData13DataModelInfoC1Ev() {
+  return new QScxmlInternal::GeneratedTableData::DataModelInfo();
+}
+
+//  QScxmlInternal::GeneratedTableData::DataModelInfo::DataModelInfo(const
+//      QScxmlInternal::GeneratedTableData::DataModelInfo &other)
+extern "C" Q_DECL_EXPORT
+QScxmlInternal::GeneratedTableData::DataModelInfo *ritual_ZN14QScxmlInternal18GeneratedTableData13DataModelInfoC1ERKS1_(
+    const QScxmlInternal::GeneratedTableData::DataModelInfo *other) {
+  return new QScxmlInternal::GeneratedTableData::DataModelInfo(*other);
+}

@@ -279,6 +279,17 @@ class QHstsPolicy(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QHstsPolicy:
+    """
+    Gives a new QHstsPolicy made by Qt's copy constructor: a C++ QHstsPolicy
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QHstsPolicy(self)
+
+  def __deepcopy__(self, memo: dict) -> QHstsPolicy:
+    """As '__copy__': C++ copies a QHstsPolicy whole."""
+    return QHstsPolicy(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QHstsPolicy) -> bool:
     """

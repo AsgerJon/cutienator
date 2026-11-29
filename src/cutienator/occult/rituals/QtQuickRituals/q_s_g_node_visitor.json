@@ -65,6 +65,8 @@
     ],
     "ritual_own_ZN14QSGNodeVisitor13visitChildrenEP7QSGNode": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN14QSGNodeVisitorC1Ev": ["address"],
+    "ritual_ZN14QSGNodeVisitorC1ERKS_": ["address", "address"]
   }
 }

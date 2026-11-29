@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -56,7 +58,10 @@ class QFontCache(QObject):
   'findEngineData', 'insertEngineData', 'findEngine',
   'updateHitCountAndTimeStamp', 'insertEngine', 'increaseCost',
   'decreaseCost', 'timerEvent', 'decreaseCache'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QFontCache that Python
+  can read are attributes, 6 in all: 'total_cost', 'max_cost',
+  'current_timestamp', 'fast', 'autoClean', 'm_id'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,7 +99,9 @@ class QFontCache(QObject):
     -----------
 
     No function of Qt's QFontCache::Engine yet. It can be made from Python,
-    in 2 ways; see '__init__'.
+    in 3 ways; see '__init__'. The data members of Qt's QFontCache::Engine
+    that Python can read are attributes, 3 in all: 'data', 'timestamp',
+    'hits'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -150,6 +157,14 @@ class QFontCache(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QFontCache::Engine, each read and written by
+    #  rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    data = Field()
+    timestamp = Field()
+    hits = Field()
 
     #  Virtual Variables
 
@@ -157,9 +172,71 @@ class QFontCache(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @data.GET
+    def _getData(self) -> Optional[QFontEngine]:
+      """
+      Reads Qt's data member 'QFontEngine * QFontCache::Engine::data'.
+      """
+      #  reads the data member QFontEngine * QFontCache::Engine::data
+      address = self.uglySide.call('ritual_get_10QFontCache6Engine4data')
+      from . import QFontEngine
+      return QFontEngine._cuteAt(address)
+
+    @timestamp.GET
+    def _getTimestamp(self) -> int:
+      """
+      Reads Qt's data member 'uint QFontCache::Engine::timestamp'.
+      """
+      #  reads the data member uint QFontCache::Engine::timestamp
+      return self.uglySide.call('ritual_get_10QFontCache6Engine9timestamp')
+
+    @hits.GET
+    def _getHits(self) -> int:
+      """
+      Reads Qt's data member 'uint QFontCache::Engine::hits'.
+      """
+      #  reads the data member uint QFontCache::Engine::hits
+      return self.uglySide.call('ritual_get_10QFontCache6Engine4hits')
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @data.SET
+    def _setData(self, value: QFontEngine) -> None:
+      """
+      Writes Qt's data member 'QFontEngine * QFontCache::Engine::data'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QFontEngine
+      if not isinstance(value, (QFontEngine, NoneType)):
+        raise TypeException('data', value, QFontEngine, NoneType)
+      #  writes the data member QFontEngine * QFontCache::Engine::data
+      self.uglySide.call(
+          'ritual_set_10QFontCache6Engine4data', self._addressOf(value),
+      )
+
+    @timestamp.SET
+    def _setTimestamp(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QFontCache::Engine::timestamp'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('timestamp', value, int)
+      #  writes the data member uint QFontCache::Engine::timestamp
+      self.uglySide.call('ritual_set_10QFontCache6Engine9timestamp', value)
+
+    @hits.SET
+    def _setHits(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QFontCache::Engine::hits'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('hits', value, int)
+      #  writes the data member uint QFontCache::Engine::hits
+      self.uglySide.call('ritual_set_10QFontCache6Engine4hits', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -168,6 +245,18 @@ class QFontCache(QObject):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Engine:
+      """
+      Gives a new QFontCache::Engine made by Qt's copy constructor: a C++
+      QFontCache::Engine of its own, which Python owns, holding what this one
+      holds.
+      """
+      return QFontCache.Engine(self)
+
+    def __deepcopy__(self, memo: dict) -> Engine:
+      """As '__copy__': C++ copies a QFontCache::Engine whole."""
+      return QFontCache.Engine(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -208,6 +297,26 @@ class QFontCache(QObject):
           self._addressOf(d),
       ))
 
+    @overload(THIS)
+    def __init__(self, other: QFontCache.Engine) -> None:
+      """
+      Notes what was given, for Qt's 'QFontCache::Engine::Engine(const
+      QFontCache::Engine &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qfontcache-engine.html#Engine
+
+      Parameters
+      ----------
+
+      other : QFontCache.Engine
+        Passed on as a value: Qt reads the C++ QFontCache::Engine, which
+        stays Python's own.
+      """
+      #  QFontCache::Engine::Engine(const QFontCache::Engine &other)
+      self._noteCreation(QFontCache.Engine, lambda: Rituals.call(
+          'ritual_ZN10QFontCache6EngineC1ERKS0_', self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -242,7 +351,9 @@ class QFontCache(QObject):
 
     Every function of Qt's QFontCache::Key that has a ritual and that Python
     can call so far, 2 names in all: '__lt__', '__eq__'. It can be made from
-    Python, in 2 ways; see '__init__'.
+    Python, in 3 ways; see '__init__'. The data members of Qt's
+    QFontCache::Key that Python can read are attributes, 3 in all: 'def_',
+    'script', 'multi'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -292,6 +403,14 @@ class QFontCache(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QFontCache::Key, each read and written by
+    #  rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    def_ = Field()
+    script = Field()
+    multi = Field()
 
     #  Virtual Variables
 
@@ -299,9 +418,74 @@ class QFontCache(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @def_.GET
+    def _getDef_(self) -> QFontDef:
+      """
+      Reads Qt's data member 'QFontDef QFontCache::Key::def' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QFontCache::Key. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QFontDef QFontCache::Key::def
+      address = self.uglySide.call('ritual_get_10QFontCache3Key3def')
+      from . import QFontDef
+      return QFontDef._cuteInside(address, self)
+
+    @script.GET
+    def _getScript(self) -> int:
+      """
+      Reads Qt's data member 'uchar QFontCache::Key::script'.
+      """
+      #  reads the data member uchar QFontCache::Key::script
+      return self.uglySide.call('ritual_get_10QFontCache3Key6script')
+
+    @multi.GET
+    def _getMulti(self) -> int:
+      """
+      Reads Qt's data member 'uchar QFontCache::Key::multi'.
+      """
+      #  reads the data member uchar QFontCache::Key::multi
+      return self.uglySide.call('ritual_get_10QFontCache3Key5multi')
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @def_.SET
+    def _setDef_(self, value: QFontDef) -> None:
+      """
+      Writes Qt's data member 'QFontDef QFontCache::Key::def'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from . import QFontDef
+      if not isinstance(value, QFontDef):
+        raise TypeException('def_', value, QFontDef)
+      #  writes the data member QFontDef QFontCache::Key::def
+      self.uglySide.call(
+          'ritual_set_10QFontCache3Key3def', self._valueOf(value),
+      )
+
+    @script.SET
+    def _setScript(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uchar QFontCache::Key::script'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('script', value, int)
+      #  writes the data member uchar QFontCache::Key::script
+      self.uglySide.call('ritual_set_10QFontCache3Key6script', value)
+
+    @multi.SET
+    def _setMulti(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uchar QFontCache::Key::multi'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('multi', value, int)
+      #  writes the data member uchar QFontCache::Key::multi
+      self.uglySide.call('ritual_set_10QFontCache3Key5multi', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -310,6 +494,18 @@ class QFontCache(QObject):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Key:
+      """
+      Gives a new QFontCache::Key made by Qt's copy constructor: a C++
+      QFontCache::Key of its own, which Python owns, holding what this one
+      holds.
+      """
+      return QFontCache.Key(self)
+
+    def __deepcopy__(self, memo: dict) -> Key:
+      """As '__copy__': C++ copies a QFontCache::Key whole."""
+      return QFontCache.Key(self)
 
     @overload(THIS)
     def __lt__(self, other: QFontCache.Key) -> bool:
@@ -412,6 +608,26 @@ class QFontCache(QObject):
           self._valueOf(d), c, m,
       ))
 
+    @overload(THIS)
+    def __init__(self, other: QFontCache.Key) -> None:
+      """
+      Notes what was given, for Qt's 'QFontCache::Key::Key(const
+      QFontCache::Key &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qfontcache-key.html#Key
+
+      Parameters
+      ----------
+
+      other : QFontCache.Key
+        Passed on as a value: Qt reads the C++ QFontCache::Key, which stays
+        Python's own.
+      """
+      #  QFontCache::Key::Key(const QFontCache::Key &other)
+      self._noteCreation(QFontCache.Key, lambda: Rituals.call(
+          'ritual_ZN10QFontCache3KeyC1ERKS0_', self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -482,12 +698,71 @@ class QFontCache(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFontCache, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  total_cost = Field()
+  max_cost = Field()
+  current_timestamp = Field()
+  fast = Field()
+  autoClean = Field()
+  m_id = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @total_cost.GET
+  def _getTotal_cost(self) -> int:
+    """
+    Reads Qt's data member 'uint QFontCache::total_cost'.
+    """
+    #  reads the data member uint QFontCache::total_cost
+    return self.uglySide.call('ritual_get_10QFontCache10total_cost')
+
+  @max_cost.GET
+  def _getMax_cost(self) -> int:
+    """
+    Reads Qt's data member 'uint QFontCache::max_cost'.
+    """
+    #  reads the data member uint QFontCache::max_cost
+    return self.uglySide.call('ritual_get_10QFontCache8max_cost')
+
+  @current_timestamp.GET
+  def _getCurrent_timestamp(self) -> int:
+    """
+    Reads Qt's data member 'uint QFontCache::current_timestamp'.
+    """
+    #  reads the data member uint QFontCache::current_timestamp
+    return self.uglySide.call('ritual_get_10QFontCache17current_timestamp')
+
+  @fast.GET
+  def _getFast(self) -> bool:
+    """
+    Reads Qt's data member 'bool QFontCache::fast'.
+    """
+    #  reads the data member bool QFontCache::fast
+    return self.uglySide.call('ritual_get_10QFontCache4fast')
+
+  @autoClean.GET
+  def _getAutoClean(self) -> bool:
+    """
+    Reads Qt's data member 'bool QFontCache::autoClean'.
+    """
+    #  reads the data member const bool QFontCache::autoClean
+    return self.uglySide.call('ritual_get_10QFontCache9autoClean')
+
+  @m_id.GET
+  def _getM_id(self) -> int:
+    """
+    Reads Qt's data member 'int QFontCache::m_id'.
+    """
+    #  reads the data member const int QFontCache::m_id
+    return self.uglySide.call('ritual_get_10QFontCache4m_id')
 
   def id(self) -> int:
     """
@@ -531,6 +806,50 @@ class QFontCache(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @total_cost.SET
+  def _setTotal_cost(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QFontCache::total_cost'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('total_cost', value, int)
+    #  writes the data member uint QFontCache::total_cost
+    self.uglySide.call('ritual_set_10QFontCache10total_cost', value)
+
+  @max_cost.SET
+  def _setMax_cost(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QFontCache::max_cost'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('max_cost', value, int)
+    #  writes the data member uint QFontCache::max_cost
+    self.uglySide.call('ritual_set_10QFontCache8max_cost', value)
+
+  @current_timestamp.SET
+  def _setCurrent_timestamp(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QFontCache::current_timestamp'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('current_timestamp', value, int)
+    #  writes the data member uint QFontCache::current_timestamp
+    self.uglySide.call('ritual_set_10QFontCache17current_timestamp', value)
+
+  @fast.SET
+  def _setFast(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QFontCache::fast'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('fast', value, bool)
+    #  writes the data member bool QFontCache::fast
+    self.uglySide.call('ritual_set_10QFontCache4fast', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -42,7 +44,9 @@ class Cancel(DocumentModel.Instruction):
 
   Every function of Qt's DocumentModel::Cancel that has a ritual and that
   Python can call so far, 1 name in all: 'accept'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  DocumentModel::Cancel that Python can read are attributes, 2 in all:
+  'sendid', 'sendidexpr'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -85,6 +89,13 @@ class Cancel(DocumentModel.Instruction):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DocumentModel::Cancel, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  sendid = Field()
+  sendidexpr = Field()
 
   #  Virtual Variables
 
@@ -92,9 +103,51 @@ class Cancel(DocumentModel.Instruction):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @sendid.GET
+  def _getSendid(self) -> str:
+    """
+    Reads Qt's data member 'QString DocumentModel::Cancel::sendid'.
+    """
+    #  reads the data member QString DocumentModel::Cancel::sendid
+    return self.uglySide.call('ritual_get_13DocumentModel6Cancel6sendid')
+
+  @sendidexpr.GET
+  def _getSendidexpr(self) -> str:
+    """
+    Reads Qt's data member 'QString DocumentModel::Cancel::sendidexpr'.
+    """
+    #  reads the data member QString DocumentModel::Cancel::sendidexpr
+    return self.uglySide.call(
+        'ritual_get_13DocumentModel6Cancel10sendidexpr',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sendid.SET
+  def _setSendid(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DocumentModel::Cancel::sendid'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('sendid', value, str)
+    #  writes the data member QString DocumentModel::Cancel::sendid
+    self.uglySide.call('ritual_set_13DocumentModel6Cancel6sendid', value)
+
+  @sendidexpr.SET
+  def _setSendidexpr(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DocumentModel::Cancel::sendidexpr'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('sendidexpr', value, str)
+    #  writes the data member QString DocumentModel::Cancel::sendidexpr
+    self.uglySide.call(
+        'ritual_set_13DocumentModel6Cancel10sendidexpr', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

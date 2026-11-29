@@ -339,3 +339,56 @@ void ritual_own_ZN19QQmlLoggingCategory17componentCompleteEv(
     QQmlLoggingCategory *self) {
   self->QQmlLoggingCategory::componentComplete();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+
+//  reads the data member QByteArray QQmlLoggingCategory::m_name
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_19QQmlLoggingCategory6m_name(
+    QQmlLoggingCategory *self) {
+  return &self->m_name;
+}
+
+//  writes the data member QByteArray QQmlLoggingCategory::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlLoggingCategory6m_name(
+    QQmlLoggingCategory *self,
+    const QByteArray *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member DefaultLogLevel
+//      QQmlLoggingCategory::m_defaultLogLevel
+extern "C" Q_DECL_EXPORT
+QQmlLoggingCategory::DefaultLogLevel ritual_get_19QQmlLoggingCategory17m_defaultLogLevel(
+    QQmlLoggingCategory *self) {
+  return self->m_defaultLogLevel;
+}
+
+//  writes the data member DefaultLogLevel
+//      QQmlLoggingCategory::m_defaultLogLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlLoggingCategory17m_defaultLogLevel(
+    QQmlLoggingCategory *self,
+    QQmlLoggingCategory::DefaultLogLevel value) {
+  self->m_defaultLogLevel = value;
+}
+
+//  reads the data member bool QQmlLoggingCategory::m_initialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQmlLoggingCategory13m_initialized(
+    QQmlLoggingCategory *self) {
+  return self->m_initialized;
+}
+
+//  writes the data member bool QQmlLoggingCategory::m_initialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlLoggingCategory13m_initialized(
+    QQmlLoggingCategory *self,
+    bool value) {
+  self->m_initialized = value;
+}

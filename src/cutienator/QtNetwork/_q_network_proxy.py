@@ -614,6 +614,17 @@ class QNetworkProxy(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QNetworkProxy:
+    """
+    Gives a new QNetworkProxy made by Qt's copy constructor: a C++
+    QNetworkProxy of its own, which Python owns, holding what this one holds.
+    """
+    return QNetworkProxy(self)
+
+  def __deepcopy__(self, memo: dict) -> QNetworkProxy:
+    """As '__copy__': C++ copies a QNetworkProxy whole."""
+    return QNetworkProxy(self)
+
   @overload(THIS)
   def __eq__(self, other: QNetworkProxy) -> bool:
     """

@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -29,7 +33,9 @@ class QSSGRenderMesh(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QSSGRenderMesh yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QSSGRenderMesh that Python can read are attributes, 2 in
+  all: 'subsets', 'lightmapSizeHint'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -37,6 +43,10 @@ class QSSGRenderMesh(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSSGRenderMesh::QSSGRenderMesh(QSSGRenderDrawMode inDrawMode,
     QSSGRenderWinding inWinding)': names the enum 'QSSGRenderDrawMode', whose
     class cannot be named here.
+  - Qt's 'reads the data member QSSGRenderDrawMode QSSGRenderMesh::drawMode':
+    gives the enum 'QSSGRenderDrawMode', whose class cannot be named here.
+  - Qt's 'reads the data member QSSGRenderWinding QSSGRenderMesh::winding':
+    gives the enum 'QSSGRenderWinding', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -76,6 +86,13 @@ class QSSGRenderMesh(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRenderMesh, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  subsets = Field()
+  lightmapSizeHint = Field()
 
   #  Virtual Variables
 
@@ -83,9 +100,70 @@ class QSSGRenderMesh(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @subsets.GET
+  def _getSubsets(self) -> QList[QSSGRenderSubset]:
+    """
+    Reads Qt's data member 'QVector<QSSGRenderSubset>
+    QSSGRenderMesh::subsets' in place: what it gives stands for the member
+    itself, and a change made through it changes this QSSGRenderMesh. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QSSGRenderSubset>
+    #      QSSGRenderMesh::subsets
+    address = self.uglySide.call('ritual_get_14QSSGRenderMesh7subsets')
+    from . import QSSGRenderSubset
+    return QList[QSSGRenderSubset]._cuteInside(address, self)
+
+  @lightmapSizeHint.GET
+  def _getLightmapSizeHint(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QSSGRenderMesh::lightmapSizeHint' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSSGRenderMesh. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize QSSGRenderMesh::lightmapSizeHint
+    address = self.uglySide.call(
+        'ritual_get_14QSSGRenderMesh16lightmapSizeHint',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @subsets.SET
+  def _setSubsets(self, value: QList[QSSGRenderSubset]) -> None:
+    """
+    Writes Qt's data member 'QVector<QSSGRenderSubset>
+    QSSGRenderMesh::subsets'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QSSGRenderSubset
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGRenderSubset](value)
+    if not isinstance(value, QList[QSSGRenderSubset]):
+      raise TypeException('subsets', value, QList[QSSGRenderSubset])
+    #  writes the data member QVector<QSSGRenderSubset>
+    #      QSSGRenderMesh::subsets
+    self.uglySide.call(
+        'ritual_set_14QSSGRenderMesh7subsets', self._valueOf(value),
+    )
+
+  @lightmapSizeHint.SET
+  def _setLightmapSizeHint(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QSSGRenderMesh::lightmapSizeHint'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('lightmapSizeHint', value, QSize)
+    #  writes the data member QSize QSSGRenderMesh::lightmapSizeHint
+    self.uglySide.call(
+        'ritual_set_14QSSGRenderMesh16lightmapSizeHint',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

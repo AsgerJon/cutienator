@@ -26,3 +26,70 @@ void ritual_ZN22QDBusConnectionPrivate7WatcherD1Ev(
 
 #endif  // !defined(QT_BOOTSTRAPPED)
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_DBUS)
+#if !defined(QT_BOOTSTRAPPED)
+
+//  QDBusConnectionPrivate::Watcher::Watcher(const
+//      QDBusConnectionPrivate::Watcher &other)
+extern "C" Q_DECL_EXPORT
+QDBusConnectionPrivate::Watcher *ritual_ZN22QDBusConnectionPrivate7WatcherC1ERKS0_(
+    const QDBusConnectionPrivate::Watcher *other) {
+  return new QDBusConnectionPrivate::Watcher(*other);
+}
+
+//  reads the data member DBusWatch * QDBusConnectionPrivate::Watcher::watch
+extern "C" Q_DECL_EXPORT
+DBusWatch *ritual_get_22QDBusConnectionPrivate7Watcher5watch(
+    QDBusConnectionPrivate::Watcher *self) {
+  return self->watch;
+}
+
+//  writes the data member DBusWatch * QDBusConnectionPrivate::Watcher::watch
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDBusConnectionPrivate7Watcher5watch(
+    QDBusConnectionPrivate::Watcher *self,
+    DBusWatch *value) {
+  self->watch = value;
+}
+
+//  reads the data member QSocketNotifier *
+//      QDBusConnectionPrivate::Watcher::read
+extern "C" Q_DECL_EXPORT
+QSocketNotifier *ritual_get_22QDBusConnectionPrivate7Watcher4read(
+    QDBusConnectionPrivate::Watcher *self) {
+  return self->read;
+}
+
+//  writes the data member QSocketNotifier *
+//      QDBusConnectionPrivate::Watcher::read
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDBusConnectionPrivate7Watcher4read(
+    QDBusConnectionPrivate::Watcher *self,
+    QSocketNotifier *value) {
+  self->read = value;
+}
+
+//  reads the data member QSocketNotifier *
+//      QDBusConnectionPrivate::Watcher::write
+extern "C" Q_DECL_EXPORT
+QSocketNotifier *ritual_get_22QDBusConnectionPrivate7Watcher5write(
+    QDBusConnectionPrivate::Watcher *self) {
+  return self->write;
+}
+
+//  writes the data member QSocketNotifier *
+//      QDBusConnectionPrivate::Watcher::write
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDBusConnectionPrivate7Watcher5write(
+    QDBusConnectionPrivate::Watcher *self,
+    QSocketNotifier *value) {
+  self->write = value;
+}
+
+#endif  // !defined(QT_BOOTSTRAPPED)
+#endif  // !defined(QT_NO_DBUS)

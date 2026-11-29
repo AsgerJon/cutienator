@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QQmlScriptStringForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QQmlScriptStringForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQmlScriptStringForeign yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QQmlScriptStringForeign yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,7 +50,7 @@ class QQmlScriptStringForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 6 functions Qt declares: 3 not a gap.
+  3 of the 8 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -103,9 +107,59 @@ class QQmlScriptStringForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlScriptStringForeign:
+    """
+    Gives a new QQmlScriptStringForeign made by Qt's copy constructor: a C++
+    QQmlScriptStringForeign of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQmlScriptStringForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlScriptStringForeign:
+    """As '__copy__': C++ copies a QQmlScriptStringForeign whole."""
+    return QQmlScriptStringForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlScriptStringForeign::QQmlScriptStringForeign()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlscriptstringforeign.html
+    """
+    #  QQmlScriptStringForeign::QQmlScriptStringForeign()
+    self._noteCreation(QQmlScriptStringForeign, lambda: Rituals.call(
+        'ritual_ZN23QQmlScriptStringForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlScriptStringForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlScriptStringForeign::QQmlScriptStringForeign(const
+    QQmlScriptStringForeign &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlscriptstringforeign.html
+
+    Parameters
+    ----------
+
+    other : QQmlScriptStringForeign
+      Passed on as a value: Qt reads the C++ QQmlScriptStringForeign, which
+      stays Python's own.
+    """
+    #  QQmlScriptStringForeign::QQmlScriptStringForeign(const
+    #      QQmlScriptStringForeign &other)
+    self._noteCreation(QQmlScriptStringForeign, lambda: Rituals.call(
+        'ritual_ZN23QQmlScriptStringForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

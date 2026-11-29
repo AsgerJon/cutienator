@@ -76,3 +76,22 @@ void ritual_own_ZN29QQuickWindowQObjectCleanupJob3runEv(
     QQuickWindowQObjectCleanupJob *self) {
   self->QQuickWindowQObjectCleanupJob::run();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QObject * QQuickWindowQObjectCleanupJob::object
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_29QQuickWindowQObjectCleanupJob6object(
+    QQuickWindowQObjectCleanupJob *self) {
+  return self->object;
+}
+
+//  writes the data member QObject * QQuickWindowQObjectCleanupJob::object
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuickWindowQObjectCleanupJob6object(
+    QQuickWindowQObjectCleanupJob *self,
+    QObject *value) {
+  self->object = value;
+}

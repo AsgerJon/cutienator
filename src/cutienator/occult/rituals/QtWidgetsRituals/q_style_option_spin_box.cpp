@@ -40,3 +40,59 @@ void ritual_ZN19QStyleOptionSpinBoxD1Ev(QStyleOptionSpinBox *self) {
 }
 
 #endif  // QT_CONFIG(spinbox)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(spinbox)
+
+//  reads the data member QAbstractSpinBox::ButtonSymbols
+//      QStyleOptionSpinBox::buttonSymbols
+extern "C" Q_DECL_EXPORT
+QAbstractSpinBox::ButtonSymbols ritual_get_19QStyleOptionSpinBox13buttonSymbols(
+    QStyleOptionSpinBox *self) {
+  return self->buttonSymbols;
+}
+
+//  writes the data member QAbstractSpinBox::ButtonSymbols
+//      QStyleOptionSpinBox::buttonSymbols
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QStyleOptionSpinBox13buttonSymbols(
+    QStyleOptionSpinBox *self,
+    QAbstractSpinBox::ButtonSymbols value) {
+  self->buttonSymbols = value;
+}
+
+//  reads the data member QAbstractSpinBox::StepEnabled
+//      QStyleOptionSpinBox::stepEnabled
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QStyleOptionSpinBox11stepEnabled(
+    QStyleOptionSpinBox *self) {
+  return static_cast<int>(self->stepEnabled.toInt());
+}
+
+//  writes the data member QAbstractSpinBox::StepEnabled
+//      QStyleOptionSpinBox::stepEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QStyleOptionSpinBox11stepEnabled(
+    QStyleOptionSpinBox *self,
+    int value) {
+  self->stepEnabled = QFlags<QAbstractSpinBox::StepEnabledFlag>::fromInt(value);
+}
+
+//  reads the data member bool QStyleOptionSpinBox::frame
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QStyleOptionSpinBox5frame(QStyleOptionSpinBox *self) {
+  return self->frame;
+}
+
+//  writes the data member bool QStyleOptionSpinBox::frame
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QStyleOptionSpinBox5frame(
+    QStyleOptionSpinBox *self,
+    bool value) {
+  self->frame = value;
+}
+
+#endif  // QT_CONFIG(spinbox)

@@ -273,3 +273,83 @@ void ritual_own_ZN26QGraphicsFrameCaptureMetal11openCaptureEv(
 }
 
 #endif  // (QT_CONFIG(graphicsframecapture)) && (defined(Q_OS_IOS) || defined(Q_OS_MACOS))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphicsframecapture)) && (defined(Q_OS_IOS) || defined(Q_OS_MACOS))
+
+//  QGraphicsFrameCaptureMetal::QGraphicsFrameCaptureMetal(const
+//      QGraphicsFrameCaptureMetal &other)
+extern "C" Q_DECL_EXPORT
+QGraphicsFrameCaptureMetal *ritual_ZN26QGraphicsFrameCaptureMetalC1ERKS_(
+    const QGraphicsFrameCaptureMetal *other) {
+  return new CuteQGraphicsFrameCaptureMetal(*other);
+}
+
+//  reads the data member MTLCaptureManager *
+//      QGraphicsFrameCaptureMetal::m_captureManager
+extern "C" Q_DECL_EXPORT
+MTLCaptureManager *ritual_get_26QGraphicsFrameCaptureMetal16m_captureManager(
+    QGraphicsFrameCaptureMetal *self) {
+  return self->m_captureManager;
+}
+
+//  writes the data member MTLCaptureManager *
+//      QGraphicsFrameCaptureMetal::m_captureManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGraphicsFrameCaptureMetal16m_captureManager(
+    QGraphicsFrameCaptureMetal *self,
+    MTLCaptureManager *value) {
+  self->m_captureManager = value;
+}
+
+//  reads the data member MTLCaptureDescriptor *
+//      QGraphicsFrameCaptureMetal::m_captureDescriptor
+extern "C" Q_DECL_EXPORT
+MTLCaptureDescriptor *ritual_get_26QGraphicsFrameCaptureMetal19m_captureDescriptor(
+    QGraphicsFrameCaptureMetal *self) {
+  return self->m_captureDescriptor;
+}
+
+//  writes the data member MTLCaptureDescriptor *
+//      QGraphicsFrameCaptureMetal::m_captureDescriptor
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGraphicsFrameCaptureMetal19m_captureDescriptor(
+    QGraphicsFrameCaptureMetal *self,
+    MTLCaptureDescriptor *value) {
+  self->m_captureDescriptor = value;
+}
+
+//  reads the data member NSURL * QGraphicsFrameCaptureMetal::m_traceURL
+extern "C" Q_DECL_EXPORT
+NSURL *ritual_get_26QGraphicsFrameCaptureMetal10m_traceURL(
+    QGraphicsFrameCaptureMetal *self) {
+  return self->m_traceURL;
+}
+
+//  writes the data member NSURL * QGraphicsFrameCaptureMetal::m_traceURL
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGraphicsFrameCaptureMetal10m_traceURL(
+    QGraphicsFrameCaptureMetal *self,
+    NSURL *value) {
+  self->m_traceURL = value;
+}
+
+//  reads the data member bool QGraphicsFrameCaptureMetal::m_initialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QGraphicsFrameCaptureMetal13m_initialized(
+    QGraphicsFrameCaptureMetal *self) {
+  return self->m_initialized;
+}
+
+//  writes the data member bool QGraphicsFrameCaptureMetal::m_initialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGraphicsFrameCaptureMetal13m_initialized(
+    QGraphicsFrameCaptureMetal *self,
+    bool value) {
+  self->m_initialized = value;
+}
+
+#endif  // (QT_CONFIG(graphicsframecapture)) && (defined(Q_OS_IOS) || defined(Q_OS_MACOS))

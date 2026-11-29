@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObject
@@ -55,6 +57,9 @@ class AutofillPopupWidget(QFrame):
   ritual and that Python can call so far, 4 names in all: 'metaObject',
   'eventFilter', 'keyPressEvent', 'keyReleaseEvent'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QtWebEngineWidgetUI::AutofillPopupWidget that
+  Python can read are attributes, 2 in all: 'm_webEngineView', 'm_listView';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,6 +72,9 @@ class AutofillPopupWidget(QFrame):
   - Qt's 'QtWebEngineWidgetUI::AutofillPopupWidget::~AutofillPopupWidget()':
     the destructor: Python never removes a C++
     QtWebEngineWidgetUI::AutofillPopupWidget.
+  - Qt's 'reads the data member QtWebEngineCore::AutofillPopupController *
+    QtWebEngineWidgetUI::AutofillPopupWidget::m_controller': gives
+    'QtWebEngineCore::AutofillPopupController', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -117,12 +125,49 @@ class AutofillPopupWidget(QFrame):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtWebEngineWidgetUI::AutofillPopupWidget, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_webEngineView = Field()
+  m_listView = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_webEngineView.GET
+  def _getM_webEngineView(self) -> Optional[QWebEngineView]:
+    """
+    Reads Qt's data member 'QWebEngineView *
+    QtWebEngineWidgetUI::AutofillPopupWidget::m_webEngineView'.
+    """
+    #  reads the data member QWebEngineView *
+    #      QtWebEngineWidgetUI::AutofillPopupWidget::m_webEngineView
+    address = self.uglySide.call(
+        'ritual_get_19QtWebEngineWidgetUI19AutofillPopupWidget15m_webEngine'
+        'View',
+    )
+    from . import QWebEngineView
+    return QWebEngineView._cuteAt(address)
+
+  @m_listView.GET
+  def _getM_listView(self) -> Optional[QListView]:
+    """
+    Reads Qt's data member 'QListView *
+    QtWebEngineWidgetUI::AutofillPopupWidget::m_listView'.
+    """
+    #  reads the data member QListView *
+    #      QtWebEngineWidgetUI::AutofillPopupWidget::m_listView
+    address = self.uglySide.call(
+        'ritual_get_19QtWebEngineWidgetUI19AutofillPopupWidget10m_listView',
+    )
+    from ..QtWidgets import QListView
+    return QListView._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -150,6 +195,41 @@ class AutofillPopupWidget(QFrame):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_webEngineView.SET
+  def _setM_webEngineView(self, value: QWebEngineView) -> None:
+    """
+    Writes Qt's data member 'QWebEngineView *
+    QtWebEngineWidgetUI::AutofillPopupWidget::m_webEngineView'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QWebEngineView
+    if not isinstance(value, (QWebEngineView, NoneType)):
+      raise TypeException('m_webEngineView', value, QWebEngineView, NoneType)
+    #  writes the data member QWebEngineView *
+    #      QtWebEngineWidgetUI::AutofillPopupWidget::m_webEngineView
+    self.uglySide.call(
+        'ritual_set_19QtWebEngineWidgetUI19AutofillPopupWidget15m_webEngine'
+        'View',
+        self._addressOf(value),
+    )
+
+  @m_listView.SET
+  def _setM_listView(self, value: QListView) -> None:
+    """
+    Writes Qt's data member 'QListView *
+    QtWebEngineWidgetUI::AutofillPopupWidget::m_listView'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QListView
+    if not isinstance(value, (QListView, NoneType)):
+      raise TypeException('m_listView', value, QListView, NoneType)
+    #  writes the data member QListView *
+    #      QtWebEngineWidgetUI::AutofillPopupWidget::m_listView
+    self.uglySide.call(
+        'ritual_set_19QtWebEngineWidgetUI19AutofillPopupWidget10m_listView',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

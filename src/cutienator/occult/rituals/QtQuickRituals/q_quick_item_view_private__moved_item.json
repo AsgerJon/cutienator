@@ -8,6 +8,21 @@
     "ritual_ZN21QQuickItemViewPrivate9MovedItemC1EP10FxViewItemN13QQmlChangeSet7MoveKeyE": [
       "address", "address", "address"
     ],
-    "ritual_ZN21QQuickItemViewPrivate9MovedItemD1Ev": ["nothing", "address"]
+    "ritual_ZN21QQuickItemViewPrivate9MovedItemD1Ev": ["nothing", "address"],
+    "ritual_ZN21QQuickItemViewPrivate9MovedItemC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_21QQuickItemViewPrivate9MovedItem4item": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuickItemViewPrivate9MovedItem4item": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuickItemViewPrivate9MovedItem7moveKey": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuickItemViewPrivate9MovedItem7moveKey": [
+      "nothing", "address", "address"
+    ]
   }
 }

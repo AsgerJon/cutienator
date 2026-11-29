@@ -19,3 +19,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15QQmlCharForeignD1Ev(QQmlCharForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlCharForeign::QQmlCharForeign()
+extern "C" Q_DECL_EXPORT
+QQmlCharForeign *ritual_ZN15QQmlCharForeignC1Ev() {
+  return new QQmlCharForeign();
+}
+
+//  QQmlCharForeign::QQmlCharForeign(const QQmlCharForeign &other)
+extern "C" Q_DECL_EXPORT
+QQmlCharForeign *ritual_ZN15QQmlCharForeignC1ERKS_(
+    const QQmlCharForeign *other) {
+  return new QQmlCharForeign(*other);
+}

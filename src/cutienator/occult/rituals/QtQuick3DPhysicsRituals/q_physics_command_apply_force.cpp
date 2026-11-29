@@ -46,3 +46,39 @@ void ritual_ZN25QPhysicsCommandApplyForce7executeERK17QDynamicRigidBodyRN5physx1
     physx::PxRigidBody *body) {
   self->execute(*rigidBody, *body);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qvectornd.h>
+
+//  reads the data member QVector3D QPhysicsCommandApplyForce::force
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_25QPhysicsCommandApplyForce5force(
+    QPhysicsCommandApplyForce *self) {
+  return &self->force;
+}
+
+//  writes the data member QVector3D QPhysicsCommandApplyForce::force
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QPhysicsCommandApplyForce5force(
+    QPhysicsCommandApplyForce *self,
+    const QVector3D *value) {
+  self->force = *value;
+}
+
+//  reads the data member QVector3D QPhysicsCommandApplyForce::position
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_25QPhysicsCommandApplyForce8position(
+    QPhysicsCommandApplyForce *self) {
+  return &self->position;
+}
+
+//  writes the data member QVector3D QPhysicsCommandApplyForce::position
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QPhysicsCommandApplyForce8position(
+    QPhysicsCommandApplyForce *self,
+    const QVector3D *value) {
+  self->position = *value;
+}

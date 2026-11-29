@@ -14,10 +14,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from ..QtCore import QList
+from . import QPainterPath
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QVectorPath
 
@@ -31,15 +39,10 @@ class QVectorPathConverter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QVectorPathConverter that has a ritual and that
-  Python can call so far, 1 name in all: 'vectorPath'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QVectorPathConverter::QVectorPathConverter(const
-    QList<QPainterPath::Element> &path, bool hasWindingFill, bool convex)':
-    names 'QList<QPainterPath::Element>', which has no cute class yet.
+  Python can call so far, 1 name in all: 'vectorPath'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QVectorPathConverter that Python can read are attributes, 1 in all:
+  'pathData'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -57,9 +60,6 @@ class QVectorPathConverter(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QVectorPathConverter.
-  - Each name of Qt's QVectorPathConverter that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The classes Qt writes inside QVectorPathConverter, each a class in here
@@ -79,16 +79,14 @@ class QVectorPathConverter(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QVectorPathConverter::QVectorPathData yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QVectorPathConverter::QVectorPathData yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QVectorPathConverter::QVectorPathData that Python can read are
+    attributes, 1 in all: 'flags'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'QVectorPathConverter::QVectorPathData::QVectorPathData(const
-      QList<QPainterPath::Element> &path, bool hasWindingFill, bool convex)':
-      names 'QList<QPainterPath::Element>', which has no cute class yet.
     - Qt's 'QVectorPathConverter::QVectorPathData::~QVectorPathData()': the
       destructor: Python removes its C++
       QVectorPathConverter::QVectorPathData by it, and has no other use for
@@ -107,9 +105,6 @@ class QVectorPathConverter(CuteMixin, metaclass=MetaCute):
     - A function giving a QVectorPathConverter::QVectorPathData back gives a
       copy the ritual made for Python, in a new cute
       QVectorPathConverter::QVectorPathData.
-    - Each name of Qt's QVectorPathConverter::QVectorPathData that has no
-      cute function yet, '__init__', holds a function that raises
-      'NotImplementedError', and its docstring says why.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -136,6 +131,13 @@ class QVectorPathConverter(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QVectorPathConverter::QVectorPathData, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    flags = Field()
 
     #  Virtual Variables
 
@@ -143,9 +145,36 @@ class QVectorPathConverter(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @flags.GET
+    def _getFlags(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QVectorPathConverter::QVectorPathData::flags'.
+      """
+      #  reads the data member uint
+      #      QVectorPathConverter::QVectorPathData::flags
+      return self.uglySide.call(
+          'ritual_get_20QVectorPathConverter15QVectorPathData5flags',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @flags.SET
+    def _setFlags(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QVectorPathConverter::QVectorPathData::flags'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('flags', value, int)
+      #  writes the data member uint
+      #      QVectorPathConverter::QVectorPathData::flags
+      self.uglySide.call(
+          'ritual_set_20QVectorPathConverter15QVectorPathData5flags', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -155,24 +184,87 @@ class QVectorPathConverter(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> QVectorPathData:
+      """
+      Gives a new QVectorPathConverter::QVectorPathData made by Qt's copy
+      constructor: a C++ QVectorPathConverter::QVectorPathData of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QVectorPathConverter.QVectorPathData(self)
+
+    def __deepcopy__(self, memo: dict) -> QVectorPathData:
+      """As '__copy__': C++ copies a QVectorPathConverter::QVectorPathData whole."""
+      return QVectorPathConverter.QVectorPathData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def __init__(*__, **_) -> Never:
+    @overload(QList[QPainterPath.Element], bool, bool)
+    def __init__(
+        self,
+        path: QList[QPainterPath.Element],
+        hasWindingFill: bool,
+        convex: bool,
+    ) -> None:
       """
-      Qt's 'QVectorPathConverter::QVectorPathData::QVectorPathData(const
-      QList<QPainterPath::Element> &path, bool hasWindingFill, bool convex)':
-      names 'QList<QPainterPath::Element>', which has no cute class yet.
+      Notes what was given, for Qt's
+      'QVectorPathConverter::QVectorPathData::QVectorPathData(const
+      QList<QPainterPath::Element> &path, bool hasWindingFill, bool convex)',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qvectorpathconverter-qvectorpathdata.html
+
+      Parameters
+      ----------
+
+      path : QList[QPainterPath.Element]
+        Passed on as a list of Qt: Qt reads the C++ list, which stays
+        Python's own. A list or tuple of Python is made into one first, and
+        refused when an element does not fit.
+
+      hasWindingFill : bool
+        Passed on as it is.
+
+      convex : bool
+        Passed on as it is.
       """
-      raise NotImplementedError(
-          "'QVectorPathConverter.QVectorPathData.__init__' has no cute "
-          "function yet. Qt's "
-          "'QVectorPathConverter::QVectorPathData::QVectorPathData(const "
-          "QList<QPainterPath::Element> &path, bool hasWindingFill, bool "
-          "convex)': names 'QList<QPainterPath::Element>', which has no "
-          "cute class yet.")
+      #  QVectorPathConverter::QVectorPathData::QVectorPathData(const
+      #      QList<QPainterPath::Element> &path, bool hasWindingFill, bool
+      #      convex)
+      self._noteCreation(
+          QVectorPathConverter.QVectorPathData, lambda: Rituals.call(
+              'ritual_ZN20QVectorPathConverter15QVectorPathDataC1ERK5QListI'
+              'N12QPainterPath7ElementEEbb',
+              self._valueOf(path), hasWindingFill, convex,
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QVectorPathConverter.QVectorPathData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QVectorPathConverter::QVectorPathData::QVectorPathData(const
+      QVectorPathConverter::QVectorPathData &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qvectorpathconverter-qvectorpathdata.html
+
+      Parameters
+      ----------
+
+      other : QVectorPathConverter.QVectorPathData
+        Passed on as a value: Qt reads the C++
+        QVectorPathConverter::QVectorPathData, which stays Python's own.
+      """
+      #  QVectorPathConverter::QVectorPathData::QVectorPathData(const
+      #      QVectorPathConverter::QVectorPathData &other)
+      self._noteCreation(
+          QVectorPathConverter.QVectorPathData, lambda: Rituals.call(
+              'ritual_ZN20QVectorPathConverter15QVectorPathDataC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -211,6 +303,12 @@ class QVectorPathConverter(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QVectorPathConverter, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  pathData = Field()
 
   #  Virtual Variables
 
@@ -218,9 +316,38 @@ class QVectorPathConverter(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @pathData.GET
+  def _getPathData(self) -> QVectorPathData:
+    """
+    Reads Qt's data member 'QVectorPathConverter::QVectorPathData
+    QVectorPathConverter::pathData' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QVectorPathConverter. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVectorPathData QVectorPathConverter::pathData
+    address = self.uglySide.call(
+        'ritual_get_20QVectorPathConverter8pathData',
+    )
+    return QVectorPathConverter.QVectorPathData._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @pathData.SET
+  def _setPathData(self, value: QVectorPathData) -> None:
+    """
+    Writes Qt's data member 'QVectorPathConverter::QVectorPathData
+    QVectorPathConverter::pathData'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QVectorPathConverter.QVectorPathData):
+      raise TypeException(
+          'pathData', value, QVectorPathConverter.QVectorPathData)
+    #  writes the data member QVectorPathData QVectorPathConverter::pathData
+    self.uglySide.call(
+        'ritual_set_20QVectorPathConverter8pathData', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -234,19 +361,44 @@ class QVectorPathConverter(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QList[QPainterPath.Element], bool, bool)
+  def __init__(
+      self,
+      path: QList[QPainterPath.Element],
+      hasWindingFill: bool,
+      convex: bool,
+  ) -> None:
     """
-    Qt's 'QVectorPathConverter::QVectorPathConverter(const
-    QList<QPainterPath::Element> &path, bool hasWindingFill, bool convex)':
-    names 'QList<QPainterPath::Element>', which has no cute class yet.
+    Notes what was given, for Qt's
+    'QVectorPathConverter::QVectorPathConverter(const
+    QList<QPainterPath::Element> &path, bool hasWindingFill, bool convex)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvectorpathconverter.html#QVectorPathConverter
+
+    Parameters
+    ----------
+
+    path : QList[QPainterPath.Element]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    hasWindingFill : bool
+      Passed on as it is.
+
+    convex : bool
+      Passed on as it is.
     """
-    raise NotImplementedError(
-        "'QVectorPathConverter.__init__' has no cute function yet. Qt's "
-        "'QVectorPathConverter::QVectorPathConverter(const "
-        "QList<QPainterPath::Element> &path, bool hasWindingFill, bool "
-        "convex)': names 'QList<QPainterPath::Element>', which has no cute "
-        "class yet.")
+    #  QVectorPathConverter::QVectorPathConverter(const
+    #      QList<QPainterPath::Element> &path, bool hasWindingFill, bool
+    #      convex)
+    self._noteCreation(QVectorPathConverter, lambda: Rituals.call(
+        'ritual_ZN20QVectorPathConverterC1ERK5QListIN12QPainterPath7Element'
+        'EEbb',
+        self._valueOf(path), hasWindingFill, convex,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

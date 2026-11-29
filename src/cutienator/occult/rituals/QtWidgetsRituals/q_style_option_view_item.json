@@ -10,6 +10,78 @@
       "address", "address", "address"
     ],
     "ritual_ZN20QStyleOptionViewItemC1Ei": ["address", "int"],
-    "ritual_ZN20QStyleOptionViewItemD1Ev": ["nothing", "address"]
+    "ritual_ZN20QStyleOptionViewItemD1Ev": ["nothing", "address"],
+    "ritual_get_20QStyleOptionViewItem16displayAlignment": ["int", "address"],
+    "ritual_set_20QStyleOptionViewItem16displayAlignment": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QStyleOptionViewItem19decorationAlignment": [
+      "int", "address"
+    ],
+    "ritual_set_20QStyleOptionViewItem19decorationAlignment": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QStyleOptionViewItem13textElideMode": ["int", "address"],
+    "ritual_set_20QStyleOptionViewItem13textElideMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QStyleOptionViewItem18decorationPosition": [
+      "int", "address"
+    ],
+    "ritual_set_20QStyleOptionViewItem18decorationPosition": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QStyleOptionViewItem14decorationSize": [
+      "address", "address"
+    ],
+    "ritual_set_20QStyleOptionViewItem14decorationSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QStyleOptionViewItem4font": ["address", "address"],
+    "ritual_set_20QStyleOptionViewItem4font": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QStyleOptionViewItem22showDecorationSelected": [
+      "bool", "address"
+    ],
+    "ritual_set_20QStyleOptionViewItem22showDecorationSelected": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QStyleOptionViewItem8features": ["int", "address"],
+    "ritual_set_20QStyleOptionViewItem8features": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QStyleOptionViewItem6locale": ["address", "address"],
+    "ritual_set_20QStyleOptionViewItem6locale": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QStyleOptionViewItem6widget": ["address", "address"],
+    "ritual_set_20QStyleOptionViewItem6widget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QStyleOptionViewItem5index": ["address", "address"],
+    "ritual_set_20QStyleOptionViewItem5index": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QStyleOptionViewItem10checkState": ["int", "address"],
+    "ritual_set_20QStyleOptionViewItem10checkState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QStyleOptionViewItem4icon": ["address", "address"],
+    "ritual_set_20QStyleOptionViewItem4icon": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QStyleOptionViewItem4text": ["text", "address"],
+    "ritual_set_20QStyleOptionViewItem4text": ["nothing", "address", "text"],
+    "ritual_get_20QStyleOptionViewItem16viewItemPosition": ["int", "address"],
+    "ritual_set_20QStyleOptionViewItem16viewItemPosition": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QStyleOptionViewItem15backgroundBrush": [
+      "address", "address"
+    ],
+    "ritual_set_20QStyleOptionViewItem15backgroundBrush": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -15,9 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QGraphicsFrameCapturePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -49,14 +53,28 @@ class QGraphicsFrameCaptureMetal(QGraphicsFrameCapturePrivate):
 
   Every function of Qt's QGraphicsFrameCaptureMetal that has a ritual and
   that Python can call so far, 6 names in all: 'setRhi', 'startCaptureFrame',
-  'endCaptureFrame', 'initialized', 'isCapturing', 'openCapture'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'endCaptureFrame', 'initialized', 'isCapturing', 'openCapture'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QGraphicsFrameCaptureMetal that Python can read are attributes, 1 in all:
+  'm_initialized'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'reads the data member MTLCaptureManager *
+    QGraphicsFrameCaptureMetal::m_captureManager': gives 'MTLCaptureManager',
+    which has no cute class yet.
+  - Qt's 'reads the data member MTLCaptureDescriptor *
+    QGraphicsFrameCaptureMetal::m_captureDescriptor': gives
+    'MTLCaptureDescriptor', which has no cute class yet.
+  - Qt's 'reads the data member NSURL *
+    QGraphicsFrameCaptureMetal::m_traceURL': gives 'NSURL', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
 
-  3 of the 9 functions Qt declares: 3 cannot be called and cannot be called
+  3 of the 10 functions Qt declares: 3 cannot be called and cannot be called
   through the meta-object and cannot be copied.
 
   What to expect
@@ -71,7 +89,7 @@ class QGraphicsFrameCaptureMetal(QGraphicsFrameCapturePrivate):
     is as in C++.
   - Python never removes the C++ QGraphicsFrameCaptureMetal.
   - Each name of Qt's QGraphicsFrameCaptureMetal that has no cute function
-    yet, '__init__', 'updateCaptureFileName', holds a function that raises
+    yet, 'updateCaptureFileName', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -97,12 +115,28 @@ class QGraphicsFrameCaptureMetal(QGraphicsFrameCapturePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGraphicsFrameCaptureMetal, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_initialized = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_initialized.GET
+  def _getM_initialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGraphicsFrameCaptureMetal::m_initialized'.
+    """
+    #  reads the data member bool QGraphicsFrameCaptureMetal::m_initialized
+    return self.uglySide.call(
+        'ritual_get_26QGraphicsFrameCaptureMetal13m_initialized',
+    )
 
   def initialized(self) -> bool:
     """
@@ -133,6 +167,19 @@ class QGraphicsFrameCaptureMetal(QGraphicsFrameCapturePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_initialized.SET
+  def _setM_initialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGraphicsFrameCaptureMetal::m_initialized'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_initialized', value, bool)
+    #  writes the data member bool QGraphicsFrameCaptureMetal::m_initialized
+    self.uglySide.call(
+        'ritual_set_26QGraphicsFrameCaptureMetal13m_initialized', value,
+    )
 
   @overload(QRhi)
   @overload(NoneType)
@@ -168,26 +215,28 @@ class QGraphicsFrameCaptureMetal(QGraphicsFrameCapturePrivate):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QGraphicsFrameCaptureMetal) -> None:
     """
-    Qt's 'QGraphicsFrameCaptureMetal::QGraphicsFrameCaptureMetal()': cannot
-    be called and cannot be called through the meta-object and cannot be
-    copied: no header file has its code, Qt's source does not mark it or its
-    class for use from outside Qt or writes it 'inline' or nowhere, and it is
-    no signal, slot or invokable function giving back nothing, of a class
-    built on QObject, and Qt's source has no code for it that could be told
-    from the rest.
+    Notes what was given, for Qt's
+    'QGraphicsFrameCaptureMetal::QGraphicsFrameCaptureMetal(const
+    QGraphicsFrameCaptureMetal &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsframecapturemetal.html
+
+    Parameters
+    ----------
+
+    other : QGraphicsFrameCaptureMetal
+      Passed on as a value: Qt reads the C++ QGraphicsFrameCaptureMetal,
+      which stays Python's own.
     """
-    raise NotImplementedError(
-        "'QGraphicsFrameCaptureMetal.__init__' has no cute function yet. "
-        "Qt's 'QGraphicsFrameCaptureMetal::QGraphicsFrameCaptureMetal()': "
-        "cannot be called and cannot be called through the meta-object and "
-        "cannot be copied: no header file has its code, Qt's source does "
-        "not mark it or its class for use from outside Qt or writes it "
-        "'inline' or nowhere, and it is no signal, slot or invokable "
-        "function giving back nothing, of a class built on QObject, and "
-        "Qt's source has no code for it that could be told from the rest.")
+    #  QGraphicsFrameCaptureMetal::QGraphicsFrameCaptureMetal(const
+    #      QGraphicsFrameCaptureMetal &other)
+    self._noteCreation(QGraphicsFrameCaptureMetal, lambda: Rituals.call(
+        'ritual_ZN26QGraphicsFrameCaptureMetalC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -49,7 +51,9 @@ class QAbstractDataProxyPrivate(QObjectPrivate):
 
   Every function of Qt's QAbstractDataProxyPrivate that has a ritual and that
   Python can call so far, 3 names in all: 'q_func', 'series', 'setSeries'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QAbstractDataProxyPrivate that Python can read are attributes, 2 in all:
+  'm_type', 'm_series'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -117,12 +121,45 @@ class QAbstractDataProxyPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractDataProxyPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_type = Field()
+  m_series = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.GET
+  def _getM_type(self) -> QAbstractDataProxy.DataType:
+    """
+    Reads Qt's data member 'QAbstractDataProxy::DataType
+    QAbstractDataProxyPrivate::m_type'.
+    """
+    #  reads the data member QAbstractDataProxy::DataType
+    #      QAbstractDataProxyPrivate::m_type
+    return QAbstractDataProxy.DataType(self.uglySide.call(
+        'ritual_get_25QAbstractDataProxyPrivate6m_type',
+    ))
+
+  @m_series.GET
+  def _getM_series(self) -> Optional[QAbstract3DSeries]:
+    """
+    Reads Qt's data member 'QAbstract3DSeries *
+    QAbstractDataProxyPrivate::m_series'.
+    """
+    #  reads the data member QAbstract3DSeries *
+    #      QAbstractDataProxyPrivate::m_series
+    address = self.uglySide.call(
+        'ritual_get_25QAbstractDataProxyPrivate8m_series',
+    )
+    from . import QAbstract3DSeries
+    return QAbstract3DSeries._cuteAt(address)
 
   def series(self) -> Optional[QAbstract3DSeries]:
     """
@@ -149,6 +186,38 @@ class QAbstractDataProxyPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.SET
+  def _setM_type(self, value: QAbstractDataProxy.DataType) -> None:
+    """
+    Writes Qt's data member 'QAbstractDataProxy::DataType
+    QAbstractDataProxyPrivate::m_type'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractDataProxy.DataType):
+      raise TypeException('m_type', value, QAbstractDataProxy.DataType)
+    #  writes the data member QAbstractDataProxy::DataType
+    #      QAbstractDataProxyPrivate::m_type
+    self.uglySide.call(
+        'ritual_set_25QAbstractDataProxyPrivate6m_type', value.value,
+    )
+
+  @m_series.SET
+  def _setM_series(self, value: QAbstract3DSeries) -> None:
+    """
+    Writes Qt's data member 'QAbstract3DSeries *
+    QAbstractDataProxyPrivate::m_series'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QAbstract3DSeries
+    if not isinstance(value, (QAbstract3DSeries, NoneType)):
+      raise TypeException('m_series', value, QAbstract3DSeries, NoneType)
+    #  writes the data member QAbstract3DSeries *
+    #      QAbstractDataProxyPrivate::m_series
+    self.uglySide.call(
+        'ritual_set_25QAbstractDataProxyPrivate8m_series',
+        self._addressOf(value),
+    )
 
   @overload(QAbstract3DSeries)
   @overload(NoneType)

@@ -159,6 +159,72 @@
     "ritual_own_ZNK20QDateTimeEditPrivate6localeEv": ["address", "address"],
     "ritual_own_ZNK20QDateTimeEditPrivate14cursorPositionEv": [
       "int", "address"
+    ],
+    "ritual_get_20QDateTimeEditPrivate8sections": ["int", "address"],
+    "ritual_set_20QDateTimeEditPrivate8sections": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QDateTimeEditPrivate10cacheGuard": ["bool", "address"],
+    "ritual_set_20QDateTimeEditPrivate10cacheGuard": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QDateTimeEditPrivate17defaultDateFormat": [
+      "text", "address"
+    ],
+    "ritual_set_20QDateTimeEditPrivate17defaultDateFormat": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QDateTimeEditPrivate17defaultTimeFormat": [
+      "text", "address"
+    ],
+    "ritual_set_20QDateTimeEditPrivate17defaultTimeFormat": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QDateTimeEditPrivate21defaultDateTimeFormat": [
+      "text", "address"
+    ],
+    "ritual_set_20QDateTimeEditPrivate21defaultDateTimeFormat": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QDateTimeEditPrivate16unreversedFormat": [
+      "text", "address"
+    ],
+    "ritual_set_20QDateTimeEditPrivate16unreversedFormat": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QDateTimeEditPrivate13conflictGuard": [
+      "address", "address"
+    ],
+    "ritual_set_20QDateTimeEditPrivate13conflictGuard": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QDateTimeEditPrivate11hasHadFocus": ["bool", "address"],
+    "ritual_set_20QDateTimeEditPrivate11hasHadFocus": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QDateTimeEditPrivate19formatExplicitlySet": [
+      "bool", "address"
+    ],
+    "ritual_set_20QDateTimeEditPrivate19formatExplicitlySet": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QDateTimeEditPrivate13calendarPopup": ["bool", "address"],
+    "ritual_set_20QDateTimeEditPrivate13calendarPopup": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QDateTimeEditPrivate10arrowState": ["int", "address"],
+    "ritual_set_20QDateTimeEditPrivate10arrowState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QDateTimeEditPrivate13monthCalendar": [
+      "address", "address"
+    ],
+    "ritual_set_20QDateTimeEditPrivate13monthCalendar": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QDateTimeEditPrivate8timeZone": ["address", "address"],
+    "ritual_set_20QDateTimeEditPrivate8timeZone": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -558,3 +558,28 @@ bool ritual_take_QQuickDropAreaDrag(
 
 #endif  // QT_CONFIG(quick_draganddrop)
 #endif  // QT_CONFIG(quick_draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_draganddrop)
+#if QT_CONFIG(quick_draganddrop)
+
+//  reads the data member QQuickDropAreaPrivate * QQuickDropAreaDrag::d
+extern "C" Q_DECL_EXPORT
+QQuickDropAreaPrivate *ritual_get_18QQuickDropAreaDrag1d(
+    QQuickDropAreaDrag *self) {
+  return self->d;
+}
+
+//  writes the data member QQuickDropAreaPrivate * QQuickDropAreaDrag::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickDropAreaDrag1d(
+    QQuickDropAreaDrag *self,
+    QQuickDropAreaPrivate *value) {
+  self->d = value;
+}
+
+#endif  // QT_CONFIG(quick_draganddrop)
+#endif  // QT_CONFIG(quick_draganddrop)

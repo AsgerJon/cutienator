@@ -147,3 +147,62 @@ bool ritual_take_QWidgetActionPrivate(
 
 #endif  // QT_CONFIG(action)
 #endif  // QT_CONFIG(action)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(action)
+#if QT_CONFIG(action)
+#include <QtWidgets/qwidget.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QWidget *>
+//      QWidgetActionPrivate::createdWidgets
+extern "C" Q_DECL_EXPORT
+QList<QWidget *> *ritual_get_20QWidgetActionPrivate14createdWidgets(
+    QWidgetActionPrivate *self) {
+  return &self->createdWidgets;
+}
+
+//  writes the data member QList<QWidget *>
+//      QWidgetActionPrivate::createdWidgets
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QWidgetActionPrivate14createdWidgets(
+    QWidgetActionPrivate *self,
+    const QList<QWidget *> *value) {
+  self->createdWidgets = *value;
+}
+
+//  reads the data member uint QWidgetActionPrivate::defaultWidgetInUse
+extern "C" Q_DECL_EXPORT
+uint ritual_get_20QWidgetActionPrivate18defaultWidgetInUse(
+    QWidgetActionPrivate *self) {
+  return self->defaultWidgetInUse;
+}
+
+//  writes the data member uint QWidgetActionPrivate::defaultWidgetInUse
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QWidgetActionPrivate18defaultWidgetInUse(
+    QWidgetActionPrivate *self,
+    uint value) {
+  self->defaultWidgetInUse = value;
+}
+
+//  reads the data member uint QWidgetActionPrivate::autoCreated
+extern "C" Q_DECL_EXPORT
+uint ritual_get_20QWidgetActionPrivate11autoCreated(
+    QWidgetActionPrivate *self) {
+  return self->autoCreated;
+}
+
+//  writes the data member uint QWidgetActionPrivate::autoCreated
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QWidgetActionPrivate11autoCreated(
+    QWidgetActionPrivate *self,
+    uint value) {
+  self->autoCreated = value;
+}
+
+#endif  // QT_CONFIG(action)
+#endif  // QT_CONFIG(action)

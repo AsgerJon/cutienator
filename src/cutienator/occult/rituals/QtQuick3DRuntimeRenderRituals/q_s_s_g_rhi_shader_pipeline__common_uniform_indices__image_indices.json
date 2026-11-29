@@ -7,6 +7,24 @@
   "sigils": {
     "ritual_ZN21QSSGRhiShaderPipeline20CommonUniformIndices12ImageIndicesD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN21QSSGRhiShaderPipeline20CommonUniformIndices12ImageIndicesC1Ev": [
+      "address"
+    ],
+    "ritual_ZN21QSSGRhiShaderPipeline20CommonUniformIndices12ImageIndicesC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices12ImageIndices26imageRotationsUniformIndex": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices12ImageIndices26imageRotationsUniformIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices12ImageIndices24imageOffsetsUniformIndex": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices12ImageIndices24imageOffsetsUniformIndex": [
+      "nothing", "address", "int"
     ]
   }
 }

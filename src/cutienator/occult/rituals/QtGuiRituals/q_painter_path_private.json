@@ -43,6 +43,52 @@
     "ritual_ZN19QPainterPathPrivate18appendElementRangeEP12QPainterPathii": [
       "nothing", "address", "address", "int", "int"
     ],
-    "ritual_ZN19QPainterPathPrivate10vectorPathEv": ["address", "address"]
+    "ritual_ZN19QPainterPathPrivate10vectorPathEv": ["address", "address"],
+    "ritual_get_19QPainterPathPrivate8elements": ["address", "address"],
+    "ritual_set_19QPainterPathPrivate8elements": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QPainterPathPrivate12m_runLengths": ["address", "address"],
+    "ritual_set_19QPainterPathPrivate12m_runLengths": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QPainterPathPrivate6bounds": ["address", "address"],
+    "ritual_set_19QPainterPathPrivate6bounds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QPainterPathPrivate13controlBounds": ["address", "address"],
+    "ritual_set_19QPainterPathPrivate13controlBounds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QPainterPathPrivate6cStart": ["int", "address"],
+    "ritual_set_19QPainterPathPrivate6cStart": ["nothing", "address", "int"],
+    "ritual_get_19QPainterPathPrivate14require_moveTo": ["bool", "address"],
+    "ritual_set_19QPainterPathPrivate14require_moveTo": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QPainterPathPrivate11dirtyBounds": ["bool", "address"],
+    "ritual_set_19QPainterPathPrivate11dirtyBounds": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QPainterPathPrivate18dirtyControlBounds": [
+      "bool", "address"
+    ],
+    "ritual_set_19QPainterPathPrivate18dirtyControlBounds": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QPainterPathPrivate15dirtyRunLengths": ["bool", "address"],
+    "ritual_set_19QPainterPathPrivate15dirtyRunLengths": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QPainterPathPrivate6convex": ["bool", "address"],
+    "ritual_set_19QPainterPathPrivate6convex": ["nothing", "address", "bool"],
+    "ritual_get_19QPainterPathPrivate14hasWindingFill": ["bool", "address"],
+    "ritual_set_19QPainterPathPrivate14hasWindingFill": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QPainterPathPrivate12cacheEnabled": ["bool", "address"],
+    "ritual_set_19QPainterPathPrivate12cacheEnabled": [
+      "nothing", "address", "bool"
+    ]
   }
 }

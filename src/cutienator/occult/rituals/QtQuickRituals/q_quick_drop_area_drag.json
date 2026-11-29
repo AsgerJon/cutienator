@@ -27,6 +27,8 @@
       "nothing", "address"
     ],
     "ritual_ZN18QQuickDropAreaDrag13sourceChangedEv": ["nothing", "address"],
-    "ritual_take_QQuickDropAreaDrag": ["bool", "address", "chars", "address"]
+    "ritual_take_QQuickDropAreaDrag": ["bool", "address", "chars", "address"],
+    "ritual_get_18QQuickDropAreaDrag1d": ["address", "address"],
+    "ritual_set_18QQuickDropAreaDrag1d": ["nothing", "address", "address"]
   }
 }

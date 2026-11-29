@@ -342,3 +342,49 @@ bool ritual_take_ChartThemeManager(
     void *call) {
   return static_cast<CuteChartThemeManager *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCharts/qabstractaxis.h>
+#include <QtCore/QHash>
+#include <QtCharts/QAbstractSeries>
+
+//  reads the data member QList<QAbstractAxis *>
+//      ChartThemeManager::m_axisList
+extern "C" Q_DECL_EXPORT
+QList<QAbstractAxis *> *ritual_get_17ChartThemeManager10m_axisList(
+    ChartThemeManager *self) {
+  return &self->m_axisList;
+}
+
+//  writes the data member QList<QAbstractAxis *>
+//      ChartThemeManager::m_axisList
+extern "C" Q_DECL_EXPORT
+void ritual_set_17ChartThemeManager10m_axisList(
+    ChartThemeManager *self,
+    const QList<QAbstractAxis *> *value) {
+  self->m_axisList = *value;
+}
+
+//  reads the data member QChart * ChartThemeManager::m_chart
+extern "C" Q_DECL_EXPORT
+QChart *ritual_get_17ChartThemeManager7m_chart(ChartThemeManager *self) {
+  return self->m_chart;
+}
+
+//  writes the data member QChart * ChartThemeManager::m_chart
+extern "C" Q_DECL_EXPORT
+void ritual_set_17ChartThemeManager7m_chart(
+    ChartThemeManager *self,
+    QChart *value) {
+  self->m_chart = value;
+}
+
+//  a QHash<QAbstractSeries *, int> a ritual of ChartThemeManager gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_ChartThemeManager__QHash_QAbstractSeries_int(
+    QHash<QAbstractSeries *, int> *self) {
+  delete self;
+}

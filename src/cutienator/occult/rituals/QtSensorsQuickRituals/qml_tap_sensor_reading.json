@@ -54,6 +54,10 @@
     "ritual_drop_QmlTapSensorReading__QBindable_QTapReading_TapDirection": [
       "nothing", "address"
     ],
-    "ritual_drop_QmlTapSensorReading__QBindable_bool": ["nothing", "address"]
+    "ritual_drop_QmlTapSensorReading__QBindable_bool": ["nothing", "address"],
+    "ritual_get_19QmlTapSensorReading8m_sensor": ["address", "address"],
+    "ritual_set_19QmlTapSensorReading8m_sensor": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -23,3 +23,14 @@ const QQuickMessageDialogImplAttached *ritual_ZNK38QQuickMessageDialogImplAttach
     const QQuickMessageDialogImplAttachedPrivate *self) {
   return self->q_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickMessageDialogImplAttachedPrivate::QQuickMessageDialogImplAttachedPr
+//      ivate()
+extern "C" Q_DECL_EXPORT
+QQuickMessageDialogImplAttachedPrivate *ritual_ZN38QQuickMessageDialogImplAttachedPrivateC1Ev() {
+  return new QQuickMessageDialogImplAttachedPrivate();
+}

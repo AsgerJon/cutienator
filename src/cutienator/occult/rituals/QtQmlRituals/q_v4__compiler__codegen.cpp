@@ -2434,3 +2434,369 @@ void ritual_drop_QV4_Compiler_Codegen__QV4_Compiler_Codegen_Result(
     QV4::Compiler::Codegen::Result *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member VolatileMemoryLocations
+//      QV4::Compiler::Codegen::_volatileMemoryLocations
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::Codegen::VolatileMemoryLocations *ritual_get_3QV48Compiler7Codegen24_volatileMemoryLocations(
+    QV4::Compiler::Codegen *self) {
+  return &self->_volatileMemoryLocations;
+}
+
+//  writes the data member VolatileMemoryLocations
+//      QV4::Compiler::Codegen::_volatileMemoryLocations
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen24_volatileMemoryLocations(
+    QV4::Compiler::Codegen *self,
+    const QV4::Compiler::Codegen::VolatileMemoryLocations *value) {
+  self->_volatileMemoryLocations = *value;
+}
+
+//  reads the data member Module * QV4::Compiler::Codegen::_module
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::Module *ritual_get_3QV48Compiler7Codegen7_module(
+    QV4::Compiler::Codegen *self) {
+  return self->_module;
+}
+
+//  writes the data member Module * QV4::Compiler::Codegen::_module
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen7_module(
+    QV4::Compiler::Codegen *self,
+    QV4::Compiler::Module *value) {
+  self->_module = value;
+}
+
+//  reads the data member int QV4::Compiler::Codegen::_returnAddress
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV48Compiler7Codegen14_returnAddress(
+    QV4::Compiler::Codegen *self) {
+  return self->_returnAddress;
+}
+
+//  writes the data member int QV4::Compiler::Codegen::_returnAddress
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen14_returnAddress(
+    QV4::Compiler::Codegen *self,
+    int value) {
+  self->_returnAddress = value;
+}
+
+//  reads the data member Context * QV4::Compiler::Codegen::_context
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::Context *ritual_get_3QV48Compiler7Codegen8_context(
+    QV4::Compiler::Codegen *self) {
+  return self->_context;
+}
+
+//  writes the data member Context * QV4::Compiler::Codegen::_context
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen8_context(
+    QV4::Compiler::Codegen *self,
+    QV4::Compiler::Context *value) {
+  self->_context = value;
+}
+
+//  reads the data member Context * QV4::Compiler::Codegen::_functionContext
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::Context *ritual_get_3QV48Compiler7Codegen16_functionContext(
+    QV4::Compiler::Codegen *self) {
+  return self->_functionContext;
+}
+
+//  writes the data member Context * QV4::Compiler::Codegen::_functionContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen16_functionContext(
+    QV4::Compiler::Codegen *self,
+    QV4::Compiler::Context *value) {
+  self->_functionContext = value;
+}
+
+//  reads the data member QQmlJS::AST::LabelledStatement *
+//      QV4::Compiler::Codegen::_labelledStatement
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::LabelledStatement *ritual_get_3QV48Compiler7Codegen18_labelledStatement(
+    QV4::Compiler::Codegen *self) {
+  return self->_labelledStatement;
+}
+
+//  writes the data member QQmlJS::AST::LabelledStatement *
+//      QV4::Compiler::Codegen::_labelledStatement
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen18_labelledStatement(
+    QV4::Compiler::Codegen *self,
+    QQmlJS::AST::LabelledStatement *value) {
+  self->_labelledStatement = value;
+}
+
+//  reads the data member QV4::Compiler::JSUnitGenerator *
+//      QV4::Compiler::Codegen::jsUnitGenerator
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::JSUnitGenerator *ritual_get_3QV48Compiler7Codegen15jsUnitGenerator(
+    QV4::Compiler::Codegen *self) {
+  return self->jsUnitGenerator;
+}
+
+//  writes the data member QV4::Compiler::JSUnitGenerator *
+//      QV4::Compiler::Codegen::jsUnitGenerator
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen15jsUnitGenerator(
+    QV4::Compiler::Codegen *self,
+    QV4::Compiler::JSUnitGenerator *value) {
+  self->jsUnitGenerator = value;
+}
+
+//  reads the data member BytecodeGenerator *
+//      QV4::Compiler::Codegen::bytecodeGenerator
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::Codegen::BytecodeGenerator *ritual_get_3QV48Compiler7Codegen17bytecodeGenerator(
+    QV4::Compiler::Codegen *self) {
+  return self->bytecodeGenerator;
+}
+
+//  writes the data member BytecodeGenerator *
+//      QV4::Compiler::Codegen::bytecodeGenerator
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen17bytecodeGenerator(
+    QV4::Compiler::Codegen *self,
+    QV4::Compiler::Codegen::BytecodeGenerator *value) {
+  self->bytecodeGenerator = value;
+}
+
+//  reads the data member Moth::BytecodeGenerator::Label *
+//      QV4::Compiler::Codegen::_returnLabel
+extern "C" Q_DECL_EXPORT
+QV4::Moth::BytecodeGenerator::Label *ritual_get_3QV48Compiler7Codegen12_returnLabel(
+    QV4::Compiler::Codegen *self) {
+  return self->_returnLabel;
+}
+
+//  writes the data member Moth::BytecodeGenerator::Label *
+//      QV4::Compiler::Codegen::_returnLabel
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen12_returnLabel(
+    QV4::Compiler::Codegen *self,
+    QV4::Moth::BytecodeGenerator::Label *value) {
+  self->_returnLabel = value;
+}
+
+//  reads the data member bool QV4::Compiler::Codegen::_strictMode
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV48Compiler7Codegen11_strictMode(
+    QV4::Compiler::Codegen *self) {
+  return self->_strictMode;
+}
+
+//  writes the data member bool QV4::Compiler::Codegen::_strictMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen11_strictMode(
+    QV4::Compiler::Codegen *self,
+    bool value) {
+  self->_strictMode = value;
+}
+
+//  reads the data member bool QV4::Compiler::Codegen::useFastLookups
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV48Compiler7Codegen14useFastLookups(
+    QV4::Compiler::Codegen *self) {
+  return self->useFastLookups;
+}
+
+//  writes the data member bool QV4::Compiler::Codegen::useFastLookups
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen14useFastLookups(
+    QV4::Compiler::Codegen *self,
+    bool value) {
+  self->useFastLookups = value;
+}
+
+//  reads the data member bool QV4::Compiler::Codegen::requiresReturnValue
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV48Compiler7Codegen19requiresReturnValue(
+    QV4::Compiler::Codegen *self) {
+  return self->requiresReturnValue;
+}
+
+//  writes the data member bool QV4::Compiler::Codegen::requiresReturnValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen19requiresReturnValue(
+    QV4::Compiler::Codegen *self,
+    bool value) {
+  self->requiresReturnValue = value;
+}
+
+//  reads the data member bool QV4::Compiler::Codegen::insideSwitch
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV48Compiler7Codegen12insideSwitch(
+    QV4::Compiler::Codegen *self) {
+  return self->insideSwitch;
+}
+
+//  writes the data member bool QV4::Compiler::Codegen::insideSwitch
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen12insideSwitch(
+    QV4::Compiler::Codegen *self,
+    bool value) {
+  self->insideSwitch = value;
+}
+
+//  reads the data member bool QV4::Compiler::Codegen::inFormalParameterList
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV48Compiler7Codegen21inFormalParameterList(
+    QV4::Compiler::Codegen *self) {
+  return self->inFormalParameterList;
+}
+
+//  writes the data member bool QV4::Compiler::Codegen::inFormalParameterList
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen21inFormalParameterList(
+    QV4::Compiler::Codegen *self,
+    bool value) {
+  self->inFormalParameterList = value;
+}
+
+//  reads the data member bool QV4::Compiler::Codegen::functionEndsWithReturn
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV48Compiler7Codegen22functionEndsWithReturn(
+    QV4::Compiler::Codegen *self) {
+  return self->functionEndsWithReturn;
+}
+
+//  writes the data member bool
+//      QV4::Compiler::Codegen::functionEndsWithReturn
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen22functionEndsWithReturn(
+    QV4::Compiler::Codegen *self,
+    bool value) {
+  self->functionEndsWithReturn = value;
+}
+
+//  reads the data member bool QV4::Compiler::Codegen::_tailCallsAreAllowed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV48Compiler7Codegen20_tailCallsAreAllowed(
+    QV4::Compiler::Codegen *self) {
+  return self->_tailCallsAreAllowed;
+}
+
+//  writes the data member bool QV4::Compiler::Codegen::_tailCallsAreAllowed
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen20_tailCallsAreAllowed(
+    QV4::Compiler::Codegen *self,
+    bool value) {
+  self->_tailCallsAreAllowed = value;
+}
+
+//  reads the data member bool QV4::Compiler::Codegen::storeSourceLocations
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV48Compiler7Codegen20storeSourceLocations(
+    QV4::Compiler::Codegen *self) {
+  return self->storeSourceLocations;
+}
+
+//  writes the data member bool QV4::Compiler::Codegen::storeSourceLocations
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen20storeSourceLocations(
+    QV4::Compiler::Codegen *self,
+    bool value) {
+  self->storeSourceLocations = value;
+}
+
+//  reads the data member OptionalChainStates *
+//      QV4::Compiler::Codegen::m_optionalChainsStates
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::Codegen::OptionalChainStates *ritual_get_3QV48Compiler7Codegen22m_optionalChainsStates(
+    QV4::Compiler::Codegen *self) {
+  return self->m_optionalChainsStates;
+}
+
+//  writes the data member OptionalChainStates *
+//      QV4::Compiler::Codegen::m_optionalChainsStates
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen22m_optionalChainsStates(
+    QV4::Compiler::Codegen *self,
+    QV4::Compiler::Codegen::OptionalChainStates *value) {
+  self->m_optionalChainsStates = value;
+}
+
+//  reads the data member ControlFlow * QV4::Compiler::Codegen::controlFlow
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::ControlFlow *ritual_get_3QV48Compiler7Codegen11controlFlow(
+    QV4::Compiler::Codegen *self) {
+  return self->controlFlow;
+}
+
+//  writes the data member ControlFlow * QV4::Compiler::Codegen::controlFlow
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen11controlFlow(
+    QV4::Compiler::Codegen *self,
+    QV4::Compiler::ControlFlow *value) {
+  self->controlFlow = value;
+}
+
+//  reads the data member bool QV4::Compiler::Codegen::_fileNameIsUrl
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV48Compiler7Codegen14_fileNameIsUrl(
+    QV4::Compiler::Codegen *self) {
+  return self->_fileNameIsUrl;
+}
+
+//  writes the data member bool QV4::Compiler::Codegen::_fileNameIsUrl
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen14_fileNameIsUrl(
+    QV4::Compiler::Codegen *self,
+    bool value) {
+  self->_fileNameIsUrl = value;
+}
+
+//  reads the data member ErrorType QV4::Compiler::Codegen::_errorType
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::Codegen::ErrorType ritual_get_3QV48Compiler7Codegen10_errorType(
+    QV4::Compiler::Codegen *self) {
+  return self->_errorType;
+}
+
+//  writes the data member ErrorType QV4::Compiler::Codegen::_errorType
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen10_errorType(
+    QV4::Compiler::Codegen *self,
+    QV4::Compiler::Codegen::ErrorType value) {
+  self->_errorType = value;
+}
+
+//  reads the data member QQmlJS::DiagnosticMessage
+//      QV4::Compiler::Codegen::_error
+extern "C" Q_DECL_EXPORT
+QQmlJS::DiagnosticMessage *ritual_get_3QV48Compiler7Codegen6_error(
+    QV4::Compiler::Codegen *self) {
+  return &self->_error;
+}
+
+//  writes the data member QQmlJS::DiagnosticMessage
+//      QV4::Compiler::Codegen::_error
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen6_error(
+    QV4::Compiler::Codegen *self,
+    const QQmlJS::DiagnosticMessage *value) {
+  self->_error = *value;
+}
+
+//  reads the data member CodegenWarningInterface *
+//      QV4::Compiler::Codegen::_interface
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::CodegenWarningInterface *ritual_get_3QV48Compiler7Codegen10_interface(
+    QV4::Compiler::Codegen *self) {
+  return self->_interface;
+}
+
+//  writes the data member CodegenWarningInterface *
+//      QV4::Compiler::Codegen::_interface
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen10_interface(
+    QV4::Compiler::Codegen *self,
+    QV4::Compiler::CodegenWarningInterface *value) {
+  self->_interface = value;
+}

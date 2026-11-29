@@ -1113,3 +1113,180 @@ void ritual_own_ZN19BarItemModelHandler12resolveModelEv(
     BarItemModelHandler *self) {
   static_cast<OwnBarItemModelHandler *>(self)->OwnBarItemModelHandler::resolveModel();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qregularexpression.h>
+
+//  reads the data member QItemModelBarDataProxy *
+//      BarItemModelHandler::m_proxy
+extern "C" Q_DECL_EXPORT
+QItemModelBarDataProxy *ritual_get_19BarItemModelHandler7m_proxy(
+    BarItemModelHandler *self) {
+  return self->m_proxy;
+}
+
+//  writes the data member QItemModelBarDataProxy *
+//      BarItemModelHandler::m_proxy
+extern "C" Q_DECL_EXPORT
+void ritual_set_19BarItemModelHandler7m_proxy(
+    BarItemModelHandler *self,
+    QItemModelBarDataProxy *value) {
+  self->m_proxy = value;
+}
+
+//  reads the data member QBarDataArray * BarItemModelHandler::m_proxyArray
+extern "C" Q_DECL_EXPORT
+QBarDataArray *ritual_get_19BarItemModelHandler12m_proxyArray(
+    BarItemModelHandler *self) {
+  return self->m_proxyArray;
+}
+
+//  writes the data member QBarDataArray * BarItemModelHandler::m_proxyArray
+extern "C" Q_DECL_EXPORT
+void ritual_set_19BarItemModelHandler12m_proxyArray(
+    BarItemModelHandler *self,
+    QBarDataArray *value) {
+  self->m_proxyArray = value;
+}
+
+//  reads the data member int BarItemModelHandler::m_columnCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_19BarItemModelHandler13m_columnCount(
+    BarItemModelHandler *self) {
+  return self->m_columnCount;
+}
+
+//  writes the data member int BarItemModelHandler::m_columnCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_19BarItemModelHandler13m_columnCount(
+    BarItemModelHandler *self,
+    int value) {
+  self->m_columnCount = value;
+}
+
+//  reads the data member int BarItemModelHandler::m_valueRole
+extern "C" Q_DECL_EXPORT
+int ritual_get_19BarItemModelHandler11m_valueRole(
+    BarItemModelHandler *self) {
+  return self->m_valueRole;
+}
+
+//  writes the data member int BarItemModelHandler::m_valueRole
+extern "C" Q_DECL_EXPORT
+void ritual_set_19BarItemModelHandler11m_valueRole(
+    BarItemModelHandler *self,
+    int value) {
+  self->m_valueRole = value;
+}
+
+//  reads the data member int BarItemModelHandler::m_rotationRole
+extern "C" Q_DECL_EXPORT
+int ritual_get_19BarItemModelHandler14m_rotationRole(
+    BarItemModelHandler *self) {
+  return self->m_rotationRole;
+}
+
+//  writes the data member int BarItemModelHandler::m_rotationRole
+extern "C" Q_DECL_EXPORT
+void ritual_set_19BarItemModelHandler14m_rotationRole(
+    BarItemModelHandler *self,
+    int value) {
+  self->m_rotationRole = value;
+}
+
+//  reads the data member QRegularExpression
+//      BarItemModelHandler::m_valuePattern
+extern "C" Q_DECL_EXPORT
+QRegularExpression *ritual_get_19BarItemModelHandler14m_valuePattern(
+    BarItemModelHandler *self) {
+  return &self->m_valuePattern;
+}
+
+//  writes the data member QRegularExpression
+//      BarItemModelHandler::m_valuePattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_19BarItemModelHandler14m_valuePattern(
+    BarItemModelHandler *self,
+    const QRegularExpression *value) {
+  self->m_valuePattern = *value;
+}
+
+//  reads the data member QRegularExpression
+//      BarItemModelHandler::m_rotationPattern
+extern "C" Q_DECL_EXPORT
+QRegularExpression *ritual_get_19BarItemModelHandler17m_rotationPattern(
+    BarItemModelHandler *self) {
+  return &self->m_rotationPattern;
+}
+
+//  writes the data member QRegularExpression
+//      BarItemModelHandler::m_rotationPattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_19BarItemModelHandler17m_rotationPattern(
+    BarItemModelHandler *self,
+    const QRegularExpression *value) {
+  self->m_rotationPattern = *value;
+}
+
+//  reads the data member QString BarItemModelHandler::m_valueReplace
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19BarItemModelHandler14m_valueReplace(
+    BarItemModelHandler *self) {
+  return new QString(self->m_valueReplace);
+}
+
+//  writes the data member QString BarItemModelHandler::m_valueReplace
+extern "C" Q_DECL_EXPORT
+void ritual_set_19BarItemModelHandler14m_valueReplace(
+    BarItemModelHandler *self,
+    const QString *value) {
+  self->m_valueReplace = *value;
+}
+
+//  reads the data member QString BarItemModelHandler::m_rotationReplace
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19BarItemModelHandler17m_rotationReplace(
+    BarItemModelHandler *self) {
+  return new QString(self->m_rotationReplace);
+}
+
+//  writes the data member QString BarItemModelHandler::m_rotationReplace
+extern "C" Q_DECL_EXPORT
+void ritual_set_19BarItemModelHandler17m_rotationReplace(
+    BarItemModelHandler *self,
+    const QString *value) {
+  self->m_rotationReplace = *value;
+}
+
+//  reads the data member bool BarItemModelHandler::m_haveValuePattern
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19BarItemModelHandler18m_haveValuePattern(
+    BarItemModelHandler *self) {
+  return self->m_haveValuePattern;
+}
+
+//  writes the data member bool BarItemModelHandler::m_haveValuePattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_19BarItemModelHandler18m_haveValuePattern(
+    BarItemModelHandler *self,
+    bool value) {
+  self->m_haveValuePattern = value;
+}
+
+//  reads the data member bool BarItemModelHandler::m_haveRotationPattern
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19BarItemModelHandler21m_haveRotationPattern(
+    BarItemModelHandler *self) {
+  return self->m_haveRotationPattern;
+}
+
+//  writes the data member bool BarItemModelHandler::m_haveRotationPattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_19BarItemModelHandler21m_haveRotationPattern(
+    BarItemModelHandler *self,
+    bool value) {
+  self->m_haveRotationPattern = value;
+}

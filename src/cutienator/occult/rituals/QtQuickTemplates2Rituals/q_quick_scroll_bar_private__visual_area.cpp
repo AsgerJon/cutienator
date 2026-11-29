@@ -21,3 +21,45 @@ void ritual_ZN22QQuickScrollBarPrivate10VisualAreaD1Ev(
     QQuickScrollBarPrivate::VisualArea *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickScrollBarPrivate::VisualArea::VisualArea(const
+//      QQuickScrollBarPrivate::VisualArea &other)
+extern "C" Q_DECL_EXPORT
+QQuickScrollBarPrivate::VisualArea *ritual_ZN22QQuickScrollBarPrivate10VisualAreaC1ERKS0_(
+    const QQuickScrollBarPrivate::VisualArea *other) {
+  return new QQuickScrollBarPrivate::VisualArea(*other);
+}
+
+//  reads the data member qreal QQuickScrollBarPrivate::VisualArea::position
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickScrollBarPrivate10VisualArea8position(
+    QQuickScrollBarPrivate::VisualArea *self) {
+  return self->position;
+}
+
+//  writes the data member qreal QQuickScrollBarPrivate::VisualArea::position
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickScrollBarPrivate10VisualArea8position(
+    QQuickScrollBarPrivate::VisualArea *self,
+    qreal value) {
+  self->position = value;
+}
+
+//  reads the data member qreal QQuickScrollBarPrivate::VisualArea::size
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickScrollBarPrivate10VisualArea4size(
+    QQuickScrollBarPrivate::VisualArea *self) {
+  return self->size;
+}
+
+//  writes the data member qreal QQuickScrollBarPrivate::VisualArea::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickScrollBarPrivate10VisualArea4size(
+    QQuickScrollBarPrivate::VisualArea *self,
+    qreal value) {
+  self->size = value;
+}

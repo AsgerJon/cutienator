@@ -46,7 +46,7 @@ class QLocale(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLocale that has a ritual and that Python can call
-  so far, 71 names in all: 'swap', 'language', 'script', 'country', 'name',
+  so far, 72 names in all: 'swap', 'language', 'script', 'country', 'name',
   'bcp47Name', 'nativeLanguageName', 'nativeTerritoryName',
   'nativeCountryName', 'toShort', 'toUShort', 'toInt', 'toUInt', 'toLong',
   'toULong', 'toLongLong', 'toULongLong', 'toFloat', 'toDouble', 'toString',
@@ -60,9 +60,9 @@ class QLocale(CuteMixin, metaclass=MetaCute):
   'territoryToCode', 'countryToCode', 'codeToCountry', 'scriptToCode',
   'codeToScript', 'languageToString', 'territoryToString', 'countryToString',
   'scriptToString', 'setDefault', 'c', 'system', 'matchingLocales',
-  'setNumberOptions', 'numberOptions', 'quoteString', 'createSeparatedList',
-  'equals', '__eq__', '__ne__'. It can be made from Python, in 6 ways; see
-  '__init__'.
+  'countriesForLanguage', 'setNumberOptions', 'numberOptions', 'quoteString',
+  'createSeparatedList', 'equals', '__eq__', '__ne__'. It can be made from
+  Python, in 6 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -161,8 +161,9 @@ class QLocale(CuteMixin, metaclass=MetaCute):
   - Qt's 'QString QLocale::toString(const QDateTime &dateTime, QStringView
     format) const': takes in Python what 'QString QLocale::toString(const
     QDateTime &dateTime, const QString &format) const' takes.
-  - Qt's 'QList<Qt::DayOfWeek> QLocale::weekdays() const': gives a type
-    Python has no way to take yet.
+  - Qt's 'QList<Qt::DayOfWeek> QLocale::weekdays() const': gives a list of
+    the enum 'Qt::DayOfWeek', which no class declares, so no class has the
+    rituals of its list.
   - Qt's 'QString QLocale::toCurrencyString(qulonglong a0, const QString
     &symbol) const': takes in Python what 'QString
     QLocale::toCurrencyString(qlonglong a0, const QString &symbol) const'
@@ -185,8 +186,6 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     precision) const' takes.
   - Qt's 'Territory QLocale::codeToTerritory(QStringView territoryCode)':
     gives a type Python has no way to take yet.
-  - Qt's 'QList<Country> QLocale::countriesForLanguage(Language lang)': gives
-    a type Python has no way to take yet.
   - Qt's 'QString QLocale::quoteString(QStringView str, QuotationStyle style)
     const': takes in Python what 'QString QLocale::quoteString(const QString
     &str, QuotationStyle style) const' takes.
@@ -216,8 +215,8 @@ class QLocale(CuteMixin, metaclass=MetaCute):
   - A function giving a QLocale back gives a copy the ritual made for Python,
     in a new cute QLocale.
   - Each name of Qt's QLocale that has no cute function yet,
-    'codeToTerritory', 'countriesForLanguage', 'territory', 'weekdays', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    'codeToTerritory', 'territory', 'weekdays', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QLocale, each a class in here as in C++, and
@@ -1154,6 +1153,18 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     Dash = Kee[int](45)
     Underscore = Kee[int](95)
 
+  #  Qt's 'QList<QLocale::Country>': the list of QLocale::Country, which
+  #  'QList[Country]' gives. It is made here, so that there is one as soon as
+  #  there can be a QLocale::Country.
+  QList.createKind(
+      Country, 'enum',
+      make='ritual_list_make_QLocale__Country',
+      add='ritual_list_add_QLocale__Country',
+      size='ritual_list_size_QLocale__Country',
+      at='ritual_list_at_QLocale__Country',
+      drop='ritual_list_drop_QLocale__Country',
+  )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1553,6 +1564,32 @@ class QLocale(CuteMixin, metaclass=MetaCute):
         language.value, script.value, territory.value,
     )
     return QList[QLocale]._cuteOwning(address)
+
+  @staticmethod
+  @overload(Language)
+  def countriesForLanguage(lang: Language) -> QList[Country]:
+    """
+    Calls Qt's 'QList<Country> QLocale::countriesForLanguage(Language lang)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocale.html#countriesForLanguage
+
+    Parameters
+    ----------
+
+    lang : Language
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QList[Country]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Country> QLocale::countriesForLanguage(Language lang)
+    address = Rituals.call(
+        'ritual_ZN7QLocale20countriesForLanguageENS_8LanguageE', lang.value,
+    )
+    return QList[QLocale.Country]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3588,6 +3625,17 @@ class QLocale(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QLocale:
+    """
+    Gives a new QLocale made by Qt's copy constructor: a C++ QLocale of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QLocale(self)
+
+  def __deepcopy__(self, memo: dict) -> QLocale:
+    """As '__copy__': C++ copies a QLocale whole."""
+    return QLocale(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QLocale) -> bool:
     """
@@ -3830,17 +3878,6 @@ class QLocale(CuteMixin, metaclass=MetaCute):
         "gives a type Python has no way to take yet.")
 
   @staticmethod
-  def countriesForLanguage(*__, **_) -> Never:
-    """
-    Qt's 'QList<Country> QLocale::countriesForLanguage(Language lang)': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QLocale.countriesForLanguage' has no cute function yet. Qt's "
-        "'QList<Country> QLocale::countriesForLanguage(Language lang)': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
   def territory(*__, **_) -> Never:
     """
     Qt's 'Territory QLocale::territory() const': gives a type Python has no
@@ -3854,13 +3891,15 @@ class QLocale(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def weekdays(*__, **_) -> Never:
     """
-    Qt's 'QList<Qt::DayOfWeek> QLocale::weekdays() const': gives a type
-    Python has no way to take yet.
+    Qt's 'QList<Qt::DayOfWeek> QLocale::weekdays() const': gives a list of
+    the enum 'Qt::DayOfWeek', which no class declares, so no class has the
+    rituals of its list.
     """
     raise NotImplementedError(
         "'QLocale.weekdays' has no cute function yet. Qt's "
-        "'QList<Qt::DayOfWeek> QLocale::weekdays() const': gives a type "
-        "Python has no way to take yet.")
+        "'QList<Qt::DayOfWeek> QLocale::weekdays() const': gives a list of "
+        "the enum 'Qt::DayOfWeek', which no class declares, so no class has "
+        "the rituals of its list.")
 
 
 #  Qt's 'QList<QLocale>': the list of QLocale, which 'QList[QLocale]' gives.

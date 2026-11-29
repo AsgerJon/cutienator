@@ -8,6 +8,8 @@
     "ritual_ZN22QOpenGLTextureUploader12textureImageEjRK6QImage6QFlagsINS_10BindOptionEE5QSize": [
       "long long", "unsigned int", "address", "int", "address"
     ],
-    "ritual_ZN22QOpenGLTextureUploaderD1Ev": ["nothing", "address"]
+    "ritual_ZN22QOpenGLTextureUploaderD1Ev": ["nothing", "address"],
+    "ritual_ZN22QOpenGLTextureUploaderC1Ev": ["address"],
+    "ritual_ZN22QOpenGLTextureUploaderC1ERKS_": ["address", "address"]
   }
 }

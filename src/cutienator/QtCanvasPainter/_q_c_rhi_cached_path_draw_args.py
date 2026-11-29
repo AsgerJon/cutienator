@@ -14,7 +14,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QCRhiCachedPathDrawArgs(CuteMixin, metaclass=MetaCute):
@@ -29,8 +42,10 @@ class QCRhiCachedPathDrawArgs(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QCRhiCachedPathDrawArgs yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QCRhiCachedPathDrawArgs yet. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QCRhiCachedPathDrawArgs that Python can read are attributes, 3 in all:
+  'canvasPath', 'pathGroup', 'pathTransform'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -38,6 +53,12 @@ class QCRhiCachedPathDrawArgs(CuteMixin, metaclass=MetaCute):
   - Qt's 'QCRhiCachedPathDrawArgs::~QCRhiCachedPathDrawArgs()': the
     destructor: Python removes its C++ QCRhiCachedPathDrawArgs by it, and has
     no other use for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 3 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
 
   What to expect
   --------------
@@ -75,6 +96,14 @@ class QCRhiCachedPathDrawArgs(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCRhiCachedPathDrawArgs, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  canvasPath = Field()
+  pathGroup = Field()
+  pathTransform = Field()
 
   #  Virtual Variables
 
@@ -82,9 +111,77 @@ class QCRhiCachedPathDrawArgs(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @canvasPath.GET
+  def _getCanvasPath(self) -> Optional[QCanvasPath]:
+    """
+    Reads Qt's data member 'QCanvasPath *
+    QCRhiCachedPathDrawArgs::canvasPath'.
+    """
+    #  reads the data member QCanvasPath *
+    #      QCRhiCachedPathDrawArgs::canvasPath
+    address = self.uglySide.call(
+        'ritual_get_23QCRhiCachedPathDrawArgs10canvasPath',
+    )
+    from . import QCanvasPath
+    return QCanvasPath._cuteAt(address)
+
+  @pathGroup.GET
+  def _getPathGroup(self) -> int:
+    """
+    Reads Qt's data member 'int QCRhiCachedPathDrawArgs::pathGroup'.
+    """
+    #  reads the data member int QCRhiCachedPathDrawArgs::pathGroup
+    return self.uglySide.call(
+        'ritual_get_23QCRhiCachedPathDrawArgs9pathGroup',
+    )
+
+  @pathTransform.GET
+  def _getPathTransform(self) -> QTransform:
+    """
+    Reads Qt's data member 'const QTransform &
+    QCRhiCachedPathDrawArgs::pathTransform'.
+    """
+    #  reads the data member const QTransform &
+    #      QCRhiCachedPathDrawArgs::pathTransform
+    address = self.uglySide.call(
+        'ritual_get_23QCRhiCachedPathDrawArgs13pathTransform',
+    )
+    from ..QtGui import QTransform
+    return QTransform._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @canvasPath.SET
+  def _setCanvasPath(self, value: QCanvasPath) -> None:
+    """
+    Writes Qt's data member 'QCanvasPath *
+    QCRhiCachedPathDrawArgs::canvasPath'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QCanvasPath
+    if not isinstance(value, (QCanvasPath, NoneType)):
+      raise TypeException('canvasPath', value, QCanvasPath, NoneType)
+    #  writes the data member QCanvasPath *
+    #      QCRhiCachedPathDrawArgs::canvasPath
+    self.uglySide.call(
+        'ritual_set_23QCRhiCachedPathDrawArgs10canvasPath',
+        self._addressOf(value),
+    )
+
+  @pathGroup.SET
+  def _setPathGroup(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCRhiCachedPathDrawArgs::pathGroup'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pathGroup', value, int)
+    #  writes the data member int QCRhiCachedPathDrawArgs::pathGroup
+    self.uglySide.call(
+        'ritual_set_23QCRhiCachedPathDrawArgs9pathGroup', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,9 +191,44 @@ class QCRhiCachedPathDrawArgs(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCRhiCachedPathDrawArgs:
+    """
+    Gives a new QCRhiCachedPathDrawArgs made by Qt's copy constructor: a C++
+    QCRhiCachedPathDrawArgs of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QCRhiCachedPathDrawArgs(self)
+
+  def __deepcopy__(self, memo: dict) -> QCRhiCachedPathDrawArgs:
+    """As '__copy__': C++ copies a QCRhiCachedPathDrawArgs whole."""
+    return QCRhiCachedPathDrawArgs(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, other: QCRhiCachedPathDrawArgs) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCRhiCachedPathDrawArgs::QCRhiCachedPathDrawArgs(const
+    QCRhiCachedPathDrawArgs &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcrhicachedpathdrawargs.html
+
+    Parameters
+    ----------
+
+    other : QCRhiCachedPathDrawArgs
+      Passed on as a value: Qt reads the C++ QCRhiCachedPathDrawArgs, which
+      stays Python's own.
+    """
+    #  QCRhiCachedPathDrawArgs::QCRhiCachedPathDrawArgs(const
+    #      QCRhiCachedPathDrawArgs &other)
+    self._noteCreation(QCRhiCachedPathDrawArgs, lambda: Rituals.call(
+        'ritual_ZN23QCRhiCachedPathDrawArgsC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -11,6 +11,274 @@
     "ritual_ZN19QGraphsThemePrivateC1Ev": ["address"],
     "ritual_ZN19QGraphsThemePrivateD1Ev": ["nothing", "address"],
     "ritual_ZN19QGraphsThemePrivate6q_funcEv": ["address", "address"],
-    "ritual_ZNK19QGraphsThemePrivate6q_funcEv": ["address", "address"]
+    "ritual_ZNK19QGraphsThemePrivate6q_funcEv": ["address", "address"],
+    "ritual_get_19QGraphsThemePrivate11m_dirtyBits": ["address", "address"],
+    "ritual_set_19QGraphsThemePrivate11m_dirtyBits": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate21m_autoColorConnection": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate21m_autoColorConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate12m_themeDirty": ["bool", "address"],
+    "ritual_set_19QGraphsThemePrivate12m_themeDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGraphsThemePrivate13m_colorScheme": ["int", "address"],
+    "ritual_set_19QGraphsThemePrivate13m_colorScheme": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QGraphsThemePrivate7m_theme": ["int", "address"],
+    "ritual_set_19QGraphsThemePrivate7m_theme": ["nothing", "address", "int"],
+    "ritual_get_19QGraphsThemePrivate12m_colorStyle": ["int", "address"],
+    "ritual_set_19QGraphsThemePrivate12m_colorStyle": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QGraphsThemePrivate15m_themeChildren": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate15m_themeChildren": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate25m_plotAreaBackgroundColor": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate25m_plotAreaBackgroundColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate30m_plotAreaBackgroundThemeColor": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate30m_plotAreaBackgroundThemeColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate22m_backgroundVisibility": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate22m_backgroundVisibility": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGraphsThemePrivate16m_gridVisibility": ["bool", "address"],
+    "ritual_set_19QGraphsThemePrivate16m_gridVisibility": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGraphsThemePrivate17m_backgroundColor": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate17m_backgroundColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate22m_backgroundThemeColor": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate22m_backgroundThemeColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate30m_plotAreaBackgroundVisibility": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate30m_plotAreaBackgroundVisibility": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGraphsThemePrivate18m_labelsVisibility": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate18m_labelsVisibility": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGraphsThemePrivate22m_labelBackgroundColor": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate22m_labelBackgroundColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate27m_labelBackgroundThemeColor": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate27m_labelBackgroundThemeColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate16m_labelTextColor": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate16m_labelTextColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate21m_labelTextThemeColor": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate21m_labelTextThemeColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate27m_labelBackgroundVisibility": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate27m_labelBackgroundVisibility": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGraphsThemePrivate23m_labelBorderVisibility": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate23m_labelBorderVisibility": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGraphsThemePrivate22m_singleHighlightColor": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate22m_singleHighlightColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate27m_singleHighlightThemeColor": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate27m_singleHighlightThemeColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate21m_multiHighlightColor": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate21m_multiHighlightColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate26m_multiHighlightThemeColor": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate26m_multiHighlightThemeColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate24m_multiHighlightGradient": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate24m_multiHighlightGradient": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate29m_multiHighlightThemeGradient": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate29m_multiHighlightThemeGradient": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate25m_singleHighlightGradient": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate25m_singleHighlightGradient": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate30m_singleHighlightThemeGradient": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate30m_singleHighlightThemeGradient": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate11m_labelFont": ["address", "address"],
+    "ritual_set_19QGraphsThemePrivate11m_labelFont": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate14m_seriesColors": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate14m_seriesColors": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate19m_seriesThemeColors": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate19m_seriesThemeColors": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate14m_borderColors": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate14m_borderColors": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate19m_borderThemeColors": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate19m_borderThemeColors": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate13m_borderWidth": ["double", "address"],
+    "ritual_set_19QGraphsThemePrivate13m_borderWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QGraphsThemePrivate17m_seriesGradients": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate17m_seriesGradients": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate22m_seriesThemeGradients": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate22m_seriesThemeGradients": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate8m_colors": ["address", "address"],
+    "ritual_set_19QGraphsThemePrivate8m_colors": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate11m_gradients": ["address", "address"],
+    "ritual_set_19QGraphsThemePrivate11m_gradients": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate23m_singleHLQuickGradient": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate23m_singleHLQuickGradient": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate22m_multiHLQuickGradient": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate22m_multiHLQuickGradient": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate16m_axisXLabelFont": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate16m_axisXLabelFont": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate16m_axisYLabelFont": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate16m_axisYLabelFont": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate16m_axisZLabelFont": [
+      "address", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate16m_axisZLabelFont": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate6m_grid": ["address", "address"],
+    "ritual_set_19QGraphsThemePrivate6m_grid": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate7m_axisX": ["address", "address"],
+    "ritual_set_19QGraphsThemePrivate7m_axisX": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate7m_axisY": ["address", "address"],
+    "ritual_set_19QGraphsThemePrivate7m_axisY": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate7m_axisZ": ["address", "address"],
+    "ritual_set_19QGraphsThemePrivate7m_axisZ": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGraphsThemePrivate13m_dummyColors": ["bool", "address"],
+    "ritual_set_19QGraphsThemePrivate13m_dummyColors": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGraphsThemePrivate19m_componentComplete": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGraphsThemePrivate19m_componentComplete": [
+      "nothing", "address", "bool"
+    ]
   }
 }

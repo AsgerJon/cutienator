@@ -27,6 +27,8 @@
     "ritual_ZN27QSSGRenderImageTextureFlags21setPreMultipliedAlphaEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZN27QSSGRenderImageTextureFlagsD1Ev": ["nothing", "address"]
+    "ritual_ZN27QSSGRenderImageTextureFlagsD1Ev": ["nothing", "address"],
+    "ritual_ZN27QSSGRenderImageTextureFlagsC1Ev": ["address"],
+    "ritual_ZN27QSSGRenderImageTextureFlagsC1ERKS_": ["address", "address"]
   }
 }

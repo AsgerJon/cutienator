@@ -45,3 +45,85 @@ void ritual_ZN20QStringConverterBase5State5resetEv(
     QStringConverterBase::State *self) {
   self->reset();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Flags QStringConverterBase::State::flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QStringConverterBase5State5flags(
+    QStringConverterBase::State *self) {
+  return static_cast<int>(self->flags.toInt());
+}
+
+//  writes the data member Flags QStringConverterBase::State::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QStringConverterBase5State5flags(
+    QStringConverterBase::State *self,
+    int value) {
+  self->flags = QFlags<QStringConverterBase::Flag>::fromInt(value);
+}
+
+//  reads the data member int QStringConverterBase::State::internalState
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QStringConverterBase5State13internalState(
+    QStringConverterBase::State *self) {
+  return self->internalState;
+}
+
+//  writes the data member int QStringConverterBase::State::internalState
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QStringConverterBase5State13internalState(
+    QStringConverterBase::State *self,
+    int value) {
+  self->internalState = value;
+}
+
+//  reads the data member qsizetype
+//      QStringConverterBase::State::remainingChars
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_20QStringConverterBase5State14remainingChars(
+    QStringConverterBase::State *self) {
+  return self->remainingChars;
+}
+
+//  writes the data member qsizetype
+//      QStringConverterBase::State::remainingChars
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QStringConverterBase5State14remainingChars(
+    QStringConverterBase::State *self,
+    qsizetype value) {
+  self->remainingChars = value;
+}
+
+//  reads the data member qsizetype QStringConverterBase::State::invalidChars
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_20QStringConverterBase5State12invalidChars(
+    QStringConverterBase::State *self) {
+  return self->invalidChars;
+}
+
+//  writes the data member qsizetype
+//      QStringConverterBase::State::invalidChars
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QStringConverterBase5State12invalidChars(
+    QStringConverterBase::State *self,
+    qsizetype value) {
+  self->invalidChars = value;
+}
+
+//  reads the data member ClearDataFn QStringConverterBase::State::clearFn
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QStringConverterBase5State7clearFn(
+    QStringConverterBase::State *self) {
+  return reinterpret_cast<void *>(self->clearFn);
+}
+
+//  writes the data member ClearDataFn QStringConverterBase::State::clearFn
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QStringConverterBase5State7clearFn(
+    QStringConverterBase::State *self,
+    void *value) {
+  self->clearFn = reinterpret_cast<QStringConverterBase::State::ClearDataFn>(value);
+}

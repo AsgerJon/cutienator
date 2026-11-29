@@ -200,3 +200,109 @@ quintptr ritual_ZN21QReadWriteLockPrivate13describeStateEPv(void *dd) {
 
 #endif  // QT_CONFIG(thread)
 #endif  // QT_CONFIG(thread)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(thread)
+#if QT_CONFIG(thread)
+
+//  reads the data member int QReadWriteLockPrivate::readerCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QReadWriteLockPrivate11readerCount(
+    QReadWriteLockPrivate *self) {
+  return self->readerCount;
+}
+
+//  writes the data member int QReadWriteLockPrivate::readerCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QReadWriteLockPrivate11readerCount(
+    QReadWriteLockPrivate *self,
+    int value) {
+  self->readerCount = value;
+}
+
+//  reads the data member int QReadWriteLockPrivate::writerCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QReadWriteLockPrivate11writerCount(
+    QReadWriteLockPrivate *self) {
+  return self->writerCount;
+}
+
+//  writes the data member int QReadWriteLockPrivate::writerCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QReadWriteLockPrivate11writerCount(
+    QReadWriteLockPrivate *self,
+    int value) {
+  self->writerCount = value;
+}
+
+//  reads the data member int QReadWriteLockPrivate::waitingReaders
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QReadWriteLockPrivate14waitingReaders(
+    QReadWriteLockPrivate *self) {
+  return self->waitingReaders;
+}
+
+//  writes the data member int QReadWriteLockPrivate::waitingReaders
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QReadWriteLockPrivate14waitingReaders(
+    QReadWriteLockPrivate *self,
+    int value) {
+  self->waitingReaders = value;
+}
+
+//  reads the data member int QReadWriteLockPrivate::waitingWriters
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QReadWriteLockPrivate14waitingWriters(
+    QReadWriteLockPrivate *self) {
+  return self->waitingWriters;
+}
+
+//  writes the data member int QReadWriteLockPrivate::waitingWriters
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QReadWriteLockPrivate14waitingWriters(
+    QReadWriteLockPrivate *self,
+    int value) {
+  self->waitingWriters = value;
+}
+
+//  reads the data member const bool QReadWriteLockPrivate::recursive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QReadWriteLockPrivate9recursive(
+    QReadWriteLockPrivate *self) {
+  return self->recursive;
+}
+
+//  reads the data member int QReadWriteLockPrivate::id
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QReadWriteLockPrivate2id(QReadWriteLockPrivate *self) {
+  return self->id;
+}
+
+//  writes the data member int QReadWriteLockPrivate::id
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QReadWriteLockPrivate2id(
+    QReadWriteLockPrivate *self,
+    int value) {
+  self->id = value;
+}
+
+//  reads the data member Qt::HANDLE QReadWriteLockPrivate::currentWriter
+extern "C" Q_DECL_EXPORT
+Qt::HANDLE ritual_get_21QReadWriteLockPrivate13currentWriter(
+    QReadWriteLockPrivate *self) {
+  return self->currentWriter;
+}
+
+//  writes the data member Qt::HANDLE QReadWriteLockPrivate::currentWriter
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QReadWriteLockPrivate13currentWriter(
+    QReadWriteLockPrivate *self,
+    Qt::HANDLE value) {
+  self->currentWriter = value;
+}
+
+#endif  // QT_CONFIG(thread)
+#endif  // QT_CONFIG(thread)

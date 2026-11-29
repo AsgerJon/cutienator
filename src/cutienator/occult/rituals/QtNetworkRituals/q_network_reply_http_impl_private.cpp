@@ -1155,3 +1155,486 @@ bool ritual_take_QNetworkReplyHttpImplPrivate(
 
 #endif  // QT_CONFIG(http)
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http)
+#if QT_CONFIG(http)
+#include <QtNetwork/6.12.0/QtNetwork/private/qhttpnetworkrequest_p.h>
+#include <QtNetwork/qnetworkproxy.h>
+
+//  reads the data member QNetworkAccessManager *
+//      QNetworkReplyHttpImplPrivate::manager
+extern "C" Q_DECL_EXPORT
+QNetworkAccessManager *ritual_get_28QNetworkReplyHttpImplPrivate7manager(
+    QNetworkReplyHttpImplPrivate *self) {
+  return self->manager;
+}
+
+//  writes the data member QNetworkAccessManager *
+//      QNetworkReplyHttpImplPrivate::manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkReplyHttpImplPrivate7manager(
+    QNetworkReplyHttpImplPrivate *self,
+    QNetworkAccessManager *value) {
+  self->manager = value;
+}
+
+//  reads the data member QNetworkAccessManagerPrivate *
+//      QNetworkReplyHttpImplPrivate::managerPrivate
+extern "C" Q_DECL_EXPORT
+QNetworkAccessManagerPrivate *ritual_get_28QNetworkReplyHttpImplPrivate14managerPrivate(
+    QNetworkReplyHttpImplPrivate *self) {
+  return self->managerPrivate;
+}
+
+//  writes the data member QNetworkAccessManagerPrivate *
+//      QNetworkReplyHttpImplPrivate::managerPrivate
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkReplyHttpImplPrivate14managerPrivate(
+    QNetworkReplyHttpImplPrivate *self,
+    QNetworkAccessManagerPrivate *value) {
+  self->managerPrivate = value;
+}
+
+//  reads the data member QHttpNetworkRequest
+//      QNetworkReplyHttpImplPrivate::httpRequest
+extern "C" Q_DECL_EXPORT
+QHttpNetworkRequest *ritual_get_28QNetworkReplyHttpImplPrivate11httpRequest(
+    QNetworkReplyHttpImplPrivate *self) {
+  return &self->httpRequest;
+}
+
+//  writes the data member QHttpNetworkRequest
+//      QNetworkReplyHttpImplPrivate::httpRequest
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkReplyHttpImplPrivate11httpRequest(
+    QNetworkReplyHttpImplPrivate *self,
+    const QHttpNetworkRequest *value) {
+  self->httpRequest = *value;
+}
+
+//  reads the data member bool QNetworkReplyHttpImplPrivate::synchronous
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QNetworkReplyHttpImplPrivate11synchronous(
+    QNetworkReplyHttpImplPrivate *self) {
+  return self->synchronous;
+}
+
+//  writes the data member bool QNetworkReplyHttpImplPrivate::synchronous
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkReplyHttpImplPrivate11synchronous(
+    QNetworkReplyHttpImplPrivate *self,
+    bool value) {
+  self->synchronous = value;
+}
+
+//  reads the data member State QNetworkReplyHttpImplPrivate::state
+extern "C" Q_DECL_EXPORT
+QNetworkReplyPrivate::State ritual_get_28QNetworkReplyHttpImplPrivate5state(
+    QNetworkReplyHttpImplPrivate *self) {
+  return self->state;
+}
+
+//  writes the data member State QNetworkReplyHttpImplPrivate::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkReplyHttpImplPrivate5state(
+    QNetworkReplyHttpImplPrivate *self,
+    QNetworkReplyPrivate::State value) {
+  self->state = value;
+}
+
+//  reads the data member int QNetworkReplyHttpImplPrivate::statusCode
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QNetworkReplyHttpImplPrivate10statusCode(
+    QNetworkReplyHttpImplPrivate *self) {
+  return self->statusCode;
+}
+
+//  writes the data member int QNetworkReplyHttpImplPrivate::statusCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkReplyHttpImplPrivate10statusCode(
+    QNetworkReplyHttpImplPrivate *self,
+    int value) {
+  self->statusCode = value;
+}
+
+//  reads the data member QString QNetworkReplyHttpImplPrivate::reasonPhrase
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_28QNetworkReplyHttpImplPrivate12reasonPhrase(
+    QNetworkReplyHttpImplPrivate *self) {
+  return new QString(self->reasonPhrase);
+}
+
+//  writes the data member QString QNetworkReplyHttpImplPrivate::reasonPhrase
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkReplyHttpImplPrivate12reasonPhrase(
+    QNetworkReplyHttpImplPrivate *self,
+    const QString *value) {
+  self->reasonPhrase = *value;
+}
+
+//  reads the data member qint64
+//      QNetworkReplyHttpImplPrivate::uploadByteDevicePosition
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_28QNetworkReplyHttpImplPrivate24uploadByteDevicePosition(
+    QNetworkReplyHttpImplPrivate *self) {
+  return self->uploadByteDevicePosition;
+}
+
+//  writes the data member qint64
+//      QNetworkReplyHttpImplPrivate::uploadByteDevicePosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkReplyHttpImplPrivate24uploadByteDevicePosition(
+    QNetworkReplyHttpImplPrivate *self,
+    qint64 value) {
+  self->uploadByteDevicePosition = value;
+}
+
+//  reads the data member bool
+//      QNetworkReplyHttpImplPrivate::uploadDeviceChoking
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QNetworkReplyHttpImplPrivate19uploadDeviceChoking(
+    QNetworkReplyHttpImplPrivate *self) {
+  return self->uploadDeviceChoking;
+}
+
+//  writes the data member bool
+//      QNetworkReplyHttpImplPrivate::uploadDeviceChoking
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkReplyHttpImplPrivate19uploadDeviceChoking(
+    QNetworkReplyHttpImplPrivate *self,
+    bool value) {
+  self->uploadDeviceChoking = value;
+}
+
+//  reads the data member QIODevice *
+//      QNetworkReplyHttpImplPrivate::outgoingData
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_get_28QNetworkReplyHttpImplPrivate12outgoingData(
+    QNetworkReplyHttpImplPrivate *self) {
+  return self->outgoingData;
+}
+
+//  writes the data member QIODevice *
+//      QNetworkReplyHttpImplPrivate::outgoingData
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkReplyHttpImplPrivate12outgoingData(
+    QNetworkReplyHttpImplPrivate *self,
+    QIODevice *value) {
+  self->outgoingData = value;
+}
+
+//  reads the data member qint64 QNetworkReplyHttpImplPrivate::bytesUploaded
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_28QNetworkReplyHttpImplPrivate13bytesUploaded(
+    QNetworkReplyHttpImplPrivate *self) {
+  return self->bytesUploaded;
+}
+
+//  writes the data member qint64 QNetworkReplyHttpImplPrivate::bytesUploaded
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkReplyHttpImplPrivate13bytesUploaded(
+    QNetworkReplyHttpImplPrivate *self,
+    qint64 value) {
+  self->bytesUploaded = value;
+}
+
+//  reads the data member QIODevice *
+//      QNetworkReplyHttpImplPrivate::cacheLoadDevice
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_get_28QNetworkReplyHttpImplPrivate15cacheLoadDevice(
+    QNetworkReplyHttpImplPrivate *self) {
+  return self->cacheLoadDevice;
+}
+
+//  writes the data member QIODevice *
+//      QNetworkReplyHttpImplPrivate::cacheLoadDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkReplyHttpImplPrivate15cacheLoadDevice(
+    QNetworkReplyHttpImplPrivate *self,
+    QIODevice *value) {
+  self->cacheLoadDevice = value;
+}
+
+//  reads the data member bool QNetworkReplyHttpImplPrivate::loadingFromCache
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QNetworkReplyHttpImplPrivate16loadingFromCache(
+    QNetworkReplyHttpImplPrivate *self) {
+  return self->loadingFromCache;
+}
+
+//  writes the data member bool
+//      QNetworkReplyHttpImplPrivate::loadingFromCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkReplyHttpImplPrivate16loadingFromCache(
+    QNetworkReplyHttpImplPrivate *self,
+    bool value) {
+  self->loadingFromCache = value;
+}
+
+//  reads the data member QIODevice *
+//      QNetworkReplyHttpImplPrivate::cacheSaveDevice
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_get_28QNetworkReplyHttpImplPrivate15cacheSaveDevice(
+    QNetworkReplyHttpImplPrivate *self) {
+  return self->cacheSaveDevice;
+}
+
+//  writes the data member QIODevice *
+//      QNetworkReplyHttpImplPrivate::cacheSaveDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkReplyHttpImplPrivate15cacheSaveDevice(
+    QNetworkReplyHttpImplPrivate *self,
+    QIODevice *value) {
+  self->cacheSaveDevice = value;
+}
+
+//  reads the data member bool QNetworkReplyHttpImplPrivate::cacheEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QNetworkReplyHttpImplPrivate12cacheEnabled(
+    QNetworkReplyHttpImplPrivate *self) {
+  return self->cacheEnabled;
+}
+
+//  writes the data member bool QNetworkReplyHttpImplPrivate::cacheEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkReplyHttpImplPrivate12cacheEnabled(
+    QNetworkReplyHttpImplPrivate *self,
+    bool value) {
+  self->cacheEnabled = value;
+}
+
+//  reads the data member QUrl
+//      QNetworkReplyHttpImplPrivate::urlForLastAuthentication
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_28QNetworkReplyHttpImplPrivate24urlForLastAuthentication(
+    QNetworkReplyHttpImplPrivate *self) {
+  return &self->urlForLastAuthentication;
+}
+
+//  writes the data member QUrl
+//      QNetworkReplyHttpImplPrivate::urlForLastAuthentication
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkReplyHttpImplPrivate24urlForLastAuthentication(
+    QNetworkReplyHttpImplPrivate *self,
+    const QUrl *value) {
+  self->urlForLastAuthentication = *value;
+}
+
+#if !defined(QT_NO_NETWORKPROXY)
+//  reads the data member QNetworkProxy
+//      QNetworkReplyHttpImplPrivate::lastProxyAuthentication
+extern "C" Q_DECL_EXPORT
+QNetworkProxy *ritual_get_28QNetworkReplyHttpImplPrivate23lastProxyAuthentication(
+    QNetworkReplyHttpImplPrivate *self) {
+  return &self->lastProxyAuthentication;
+}
+#endif  // !defined(QT_NO_NETWORKPROXY)
+
+#if !defined(QT_NO_NETWORKPROXY)
+//  writes the data member QNetworkProxy
+//      QNetworkReplyHttpImplPrivate::lastProxyAuthentication
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkReplyHttpImplPrivate23lastProxyAuthentication(
+    QNetworkReplyHttpImplPrivate *self,
+    const QNetworkProxy *value) {
+  self->lastProxyAuthentication = *value;
+}
+#endif  // !defined(QT_NO_NETWORKPROXY)
+
+//  reads the data member quint64 QNetworkReplyHttpImplPrivate::resumeOffset
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_28QNetworkReplyHttpImplPrivate12resumeOffset(
+    QNetworkReplyHttpImplPrivate *self) {
+  return self->resumeOffset;
+}
+
+//  writes the data member quint64 QNetworkReplyHttpImplPrivate::resumeOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkReplyHttpImplPrivate12resumeOffset(
+    QNetworkReplyHttpImplPrivate *self,
+    quint64 value) {
+  self->resumeOffset = value;
+}
+
+//  reads the data member qint64
+//      QNetworkReplyHttpImplPrivate::bytesDownloaded
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_28QNetworkReplyHttpImplPrivate15bytesDownloaded(
+    QNetworkReplyHttpImplPrivate *self) {
+  return self->bytesDownloaded;
+}
+
+//  writes the data member qint64
+//      QNetworkReplyHttpImplPrivate::bytesDownloaded
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkReplyHttpImplPrivate15bytesDownloaded(
+    QNetworkReplyHttpImplPrivate *self,
+    qint64 value) {
+  self->bytesDownloaded = value;
+}
+
+//  reads the data member qint64 QNetworkReplyHttpImplPrivate::bytesBuffered
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_28QNetworkReplyHttpImplPrivate13bytesBuffered(
+    QNetworkReplyHttpImplPrivate *self) {
+  return self->bytesBuffered;
+}
+
+//  writes the data member qint64 QNetworkReplyHttpImplPrivate::bytesBuffered
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkReplyHttpImplPrivate13bytesBuffered(
+    QNetworkReplyHttpImplPrivate *self,
+    qint64 value) {
+  self->bytesBuffered = value;
+}
+
+//  reads the data member qint64
+//      QNetworkReplyHttpImplPrivate::lastReadyReadEmittedSize
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_28QNetworkReplyHttpImplPrivate24lastReadyReadEmittedSize(
+    QNetworkReplyHttpImplPrivate *self) {
+  return self->lastReadyReadEmittedSize;
+}
+
+//  writes the data member qint64
+//      QNetworkReplyHttpImplPrivate::lastReadyReadEmittedSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkReplyHttpImplPrivate24lastReadyReadEmittedSize(
+    QNetworkReplyHttpImplPrivate *self,
+    qint64 value) {
+  self->lastReadyReadEmittedSize = value;
+}
+
+//  reads the data member QTimer *
+//      QNetworkReplyHttpImplPrivate::transferTimeout
+extern "C" Q_DECL_EXPORT
+QTimer *ritual_get_28QNetworkReplyHttpImplPrivate15transferTimeout(
+    QNetworkReplyHttpImplPrivate *self) {
+  return self->transferTimeout;
+}
+
+//  writes the data member QTimer *
+//      QNetworkReplyHttpImplPrivate::transferTimeout
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkReplyHttpImplPrivate15transferTimeout(
+    QNetworkReplyHttpImplPrivate *self,
+    QTimer *value) {
+  self->transferTimeout = value;
+}
+
+//  reads the data member qint64
+//      QNetworkReplyHttpImplPrivate::downloadBufferReadPosition
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_28QNetworkReplyHttpImplPrivate26downloadBufferReadPosition(
+    QNetworkReplyHttpImplPrivate *self) {
+  return self->downloadBufferReadPosition;
+}
+
+//  writes the data member qint64
+//      QNetworkReplyHttpImplPrivate::downloadBufferReadPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkReplyHttpImplPrivate26downloadBufferReadPosition(
+    QNetworkReplyHttpImplPrivate *self,
+    qint64 value) {
+  self->downloadBufferReadPosition = value;
+}
+
+//  reads the data member qint64
+//      QNetworkReplyHttpImplPrivate::downloadBufferCurrentSize
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_28QNetworkReplyHttpImplPrivate25downloadBufferCurrentSize(
+    QNetworkReplyHttpImplPrivate *self) {
+  return self->downloadBufferCurrentSize;
+}
+
+//  writes the data member qint64
+//      QNetworkReplyHttpImplPrivate::downloadBufferCurrentSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkReplyHttpImplPrivate25downloadBufferCurrentSize(
+    QNetworkReplyHttpImplPrivate *self,
+    qint64 value) {
+  self->downloadBufferCurrentSize = value;
+}
+
+//  reads the data member char *
+//      QNetworkReplyHttpImplPrivate::downloadZerocopyBuffer
+extern "C" Q_DECL_EXPORT
+char *ritual_get_28QNetworkReplyHttpImplPrivate22downloadZerocopyBuffer(
+    QNetworkReplyHttpImplPrivate *self) {
+  return self->downloadZerocopyBuffer;
+}
+
+//  writes the data member char *
+//      QNetworkReplyHttpImplPrivate::downloadZerocopyBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkReplyHttpImplPrivate22downloadZerocopyBuffer(
+    QNetworkReplyHttpImplPrivate *self,
+    char *value) {
+  self->downloadZerocopyBuffer = value;
+}
+
+#if !defined(QT_NO_SSL)
+//  reads the data member bool
+//      QNetworkReplyHttpImplPrivate::pendingIgnoreAllSslErrors
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QNetworkReplyHttpImplPrivate25pendingIgnoreAllSslErrors(
+    QNetworkReplyHttpImplPrivate *self) {
+  return self->pendingIgnoreAllSslErrors;
+}
+#endif  // !defined(QT_NO_SSL)
+
+#if !defined(QT_NO_SSL)
+//  writes the data member bool
+//      QNetworkReplyHttpImplPrivate::pendingIgnoreAllSslErrors
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkReplyHttpImplPrivate25pendingIgnoreAllSslErrors(
+    QNetworkReplyHttpImplPrivate *self,
+    bool value) {
+  self->pendingIgnoreAllSslErrors = value;
+}
+#endif  // !defined(QT_NO_SSL)
+
+#if !defined(QT_NO_SSL)
+//  reads the data member QList<QSslError>
+//      QNetworkReplyHttpImplPrivate::pendingIgnoreSslErrorsList
+extern "C" Q_DECL_EXPORT
+QList<QSslError> *ritual_get_28QNetworkReplyHttpImplPrivate26pendingIgnoreSslErrorsList(
+    QNetworkReplyHttpImplPrivate *self) {
+  return &self->pendingIgnoreSslErrorsList;
+}
+#endif  // !defined(QT_NO_SSL)
+
+#if !defined(QT_NO_SSL)
+//  writes the data member QList<QSslError>
+//      QNetworkReplyHttpImplPrivate::pendingIgnoreSslErrorsList
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkReplyHttpImplPrivate26pendingIgnoreSslErrorsList(
+    QNetworkReplyHttpImplPrivate *self,
+    const QList<QSslError> *value) {
+  self->pendingIgnoreSslErrorsList = *value;
+}
+#endif  // !defined(QT_NO_SSL)
+
+//  reads the data member QNetworkRequest
+//      QNetworkReplyHttpImplPrivate::redirectRequest
+extern "C" Q_DECL_EXPORT
+QNetworkRequest *ritual_get_28QNetworkReplyHttpImplPrivate15redirectRequest(
+    QNetworkReplyHttpImplPrivate *self) {
+  return &self->redirectRequest;
+}
+
+//  writes the data member QNetworkRequest
+//      QNetworkReplyHttpImplPrivate::redirectRequest
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkReplyHttpImplPrivate15redirectRequest(
+    QNetworkReplyHttpImplPrivate *self,
+    const QNetworkRequest *value) {
+  self->redirectRequest = *value;
+}
+
+#endif  // QT_CONFIG(http)
+#endif  // QT_CONFIG(http)

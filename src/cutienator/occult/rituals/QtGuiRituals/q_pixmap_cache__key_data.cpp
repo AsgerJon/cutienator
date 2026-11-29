@@ -25,3 +25,66 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN12QPixmapCache7KeyDataD1Ev(QPixmapCache::KeyData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  reads the data member QString QPixmapCache::KeyData::stringKey
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_12QPixmapCache7KeyData9stringKey(
+    QPixmapCache::KeyData *self) {
+  return new QString(self->stringKey);
+}
+
+//  writes the data member QString QPixmapCache::KeyData::stringKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QPixmapCache7KeyData9stringKey(
+    QPixmapCache::KeyData *self,
+    const QString *value) {
+  self->stringKey = *value;
+}
+
+//  reads the data member bool QPixmapCache::KeyData::isValid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QPixmapCache7KeyData7isValid(QPixmapCache::KeyData *self) {
+  return self->isValid;
+}
+
+//  writes the data member bool QPixmapCache::KeyData::isValid
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QPixmapCache7KeyData7isValid(
+    QPixmapCache::KeyData *self,
+    bool value) {
+  self->isValid = value;
+}
+
+//  reads the data member int QPixmapCache::KeyData::key
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QPixmapCache7KeyData3key(QPixmapCache::KeyData *self) {
+  return self->key;
+}
+
+//  writes the data member int QPixmapCache::KeyData::key
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QPixmapCache7KeyData3key(
+    QPixmapCache::KeyData *self,
+    int value) {
+  self->key = value;
+}
+
+//  reads the data member int QPixmapCache::KeyData::ref
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QPixmapCache7KeyData3ref(QPixmapCache::KeyData *self) {
+  return self->ref;
+}
+
+//  writes the data member int QPixmapCache::KeyData::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QPixmapCache7KeyData3ref(
+    QPixmapCache::KeyData *self,
+    int value) {
+  self->ref = value;
+}

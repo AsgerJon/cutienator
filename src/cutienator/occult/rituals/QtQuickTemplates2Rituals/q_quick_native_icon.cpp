@@ -140,3 +140,62 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN16QQuickNativeIconD1Ev(QQuickNativeIcon *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickNativeIcon::QQuickNativeIcon()
+extern "C" Q_DECL_EXPORT
+QQuickNativeIcon *ritual_ZN16QQuickNativeIconC1Ev() {
+  return new QQuickNativeIcon();
+}
+
+//  QQuickNativeIcon::QQuickNativeIcon(const QQuickNativeIcon &other)
+extern "C" Q_DECL_EXPORT
+QQuickNativeIcon *ritual_ZN16QQuickNativeIconC1ERKS_(
+    const QQuickNativeIcon *other) {
+  return new QQuickNativeIcon(*other);
+}
+
+//  reads the data member bool QQuickNativeIcon::m_mask
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickNativeIcon6m_mask(QQuickNativeIcon *self) {
+  return self->m_mask;
+}
+
+//  writes the data member bool QQuickNativeIcon::m_mask
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickNativeIcon6m_mask(
+    QQuickNativeIcon *self,
+    bool value) {
+  self->m_mask = value;
+}
+
+//  reads the data member QUrl QQuickNativeIcon::m_source
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_16QQuickNativeIcon8m_source(QQuickNativeIcon *self) {
+  return &self->m_source;
+}
+
+//  writes the data member QUrl QQuickNativeIcon::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickNativeIcon8m_source(
+    QQuickNativeIcon *self,
+    const QUrl *value) {
+  self->m_source = *value;
+}
+
+//  reads the data member QString QQuickNativeIcon::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16QQuickNativeIcon6m_name(QQuickNativeIcon *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString QQuickNativeIcon::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickNativeIcon6m_name(
+    QQuickNativeIcon *self,
+    const QString *value) {
+  self->m_name = *value;
+}

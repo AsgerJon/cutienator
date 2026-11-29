@@ -86,6 +86,10 @@
     "ritual_ZN14QObjectPrivate28getPropertyAdaptorSlotObjectERK13QMetaProperty": [
       "address", "address", "address"
     ],
-    "ritual_drop_QObjectPrivate__std_string": ["nothing", "address"]
+    "ritual_drop_QObjectPrivate__std_string": ["nothing", "address"],
+    "ritual_get_14QObjectPrivate9extraData": ["address", "address"],
+    "ritual_set_14QObjectPrivate9extraData": [
+      "nothing", "address", "address"
+    ]
   }
 }

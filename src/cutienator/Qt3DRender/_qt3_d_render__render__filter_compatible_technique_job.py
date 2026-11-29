@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -46,7 +48,10 @@ class FilterCompatibleTechniqueJob(Qt3DCore.QAspectJob):
   Every function of Qt's Qt3DRender::Render::FilterCompatibleTechniqueJob
   that has a ritual and that Python can call so far, 5 names in all:
   'setManager', 'manager', 'setRenderer', 'renderer', 'run'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::FilterCompatibleTechniqueJob that Python can read are
+  attributes, 2 in all: 'm_manager', 'm_renderer'; see the section
+  'NAMESPACE'.
 
   What to expect
   --------------
@@ -80,12 +85,48 @@ class FilterCompatibleTechniqueJob(Qt3DCore.QAspectJob):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's
+  #  Qt3DRender::Render::FilterCompatibleTechniqueJob, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_manager = Field()
+  m_renderer = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_manager.GET
+  def _getM_manager(self) -> Optional[Qt3DRender.Render.TechniqueManager]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::TechniqueManager *
+    Qt3DRender::Render::FilterCompatibleTechniqueJob::m_manager'.
+    """
+    #  reads the data member TechniqueManager *
+    #      Qt3DRender::Render::FilterCompatibleTechniqueJob::m_manager
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render28FilterCompatibleTechniqueJob9m_man'
+        'ager',
+    )
+    return Qt3DRender.Render.TechniqueManager._cuteAt(address)
+
+  @m_renderer.GET
+  def _getM_renderer(self) -> Optional[Qt3DRender.Render.AbstractRenderer]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::AbstractRenderer *
+    Qt3DRender::Render::FilterCompatibleTechniqueJob::m_renderer'.
+    """
+    #  reads the data member AbstractRenderer *
+    #      Qt3DRender::Render::FilterCompatibleTechniqueJob::m_renderer
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render28FilterCompatibleTechniqueJob10m_re'
+        'nderer',
+    )
+    return Qt3DRender.Render.AbstractRenderer._cuteAt(address)
 
   def manager(self) -> Optional[Qt3DRender.Render.TechniqueManager]:
     """
@@ -137,6 +178,45 @@ class FilterCompatibleTechniqueJob(Qt3DCore.QAspectJob):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_manager.SET
+  def _setM_manager(self, value: Qt3DRender.Render.TechniqueManager) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::TechniqueManager *
+    Qt3DRender::Render::FilterCompatibleTechniqueJob::m_manager'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.TechniqueManager, NoneType)):
+      raise TypeException(
+          'm_manager', value, Qt3DRender.Render.TechniqueManager, NoneType)
+    #  writes the data member TechniqueManager *
+    #      Qt3DRender::Render::FilterCompatibleTechniqueJob::m_manager
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render28FilterCompatibleTechniqueJob9m_man'
+        'ager',
+        self._addressOf(value),
+    )
+
+  @m_renderer.SET
+  def _setM_renderer(
+      self,
+      value: Qt3DRender.Render.AbstractRenderer,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::AbstractRenderer *
+    Qt3DRender::Render::FilterCompatibleTechniqueJob::m_renderer'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.AbstractRenderer, NoneType)):
+      raise TypeException(
+          'm_renderer', value, Qt3DRender.Render.AbstractRenderer, NoneType)
+    #  writes the data member AbstractRenderer *
+    #      Qt3DRender::Render::FilterCompatibleTechniqueJob::m_renderer
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render28FilterCompatibleTechniqueJob10m_re'
+        'nderer',
+        self._addressOf(value),
+    )
 
   @overload(WAIT['Qt3DRender.Render.TechniqueManager'])
   @overload(NoneType)

@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class QTreeWidgetItemIteratorPrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QTreeWidgetItemIteratorPrivate that has a ritual and
   that Python can call so far, 5 names in all: 'q_func', 'nextSibling',
   'ensureValidIterator', 'next', 'previous'. It can be made from Python, in 2
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's
+  QTreeWidgetItemIteratorPrivate that Python can read are attributes, 3 in
+  all: 'm_currentIndex', 'm_model', 'q_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,12 +111,60 @@ class QTreeWidgetItemIteratorPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTreeWidgetItemIteratorPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_currentIndex = Field()
+  m_model = Field()
+  q_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_currentIndex.GET
+  def _getM_currentIndex(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QTreeWidgetItemIteratorPrivate::m_currentIndex'.
+    """
+    #  reads the data member int
+    #      QTreeWidgetItemIteratorPrivate::m_currentIndex
+    return self.uglySide.call(
+        'ritual_get_30QTreeWidgetItemIteratorPrivate14m_currentIndex',
+    )
+
+  @m_model.GET
+  def _getM_model(self) -> Optional[QTreeModel]:
+    """
+    Reads Qt's data member 'QTreeModel *
+    QTreeWidgetItemIteratorPrivate::m_model'.
+    """
+    #  reads the data member QTreeModel *
+    #      QTreeWidgetItemIteratorPrivate::m_model
+    address = self.uglySide.call(
+        'ritual_get_30QTreeWidgetItemIteratorPrivate7m_model',
+    )
+    from . import QTreeModel
+    return QTreeModel._cuteAt(address)
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QTreeWidgetItemIterator]:
+    """
+    Reads Qt's data member 'QTreeWidgetItemIterator *
+    QTreeWidgetItemIteratorPrivate::q_ptr'.
+    """
+    #  reads the data member QTreeWidgetItemIterator *
+    #      QTreeWidgetItemIteratorPrivate::q_ptr
+    address = self.uglySide.call(
+        'ritual_get_30QTreeWidgetItemIteratorPrivate5q_ptr',
+    )
+    from . import QTreeWidgetItemIterator
+    return QTreeWidgetItemIterator._cuteAt(address)
 
   @overload(QTreeWidgetItem)
   @overload(NoneType)
@@ -156,6 +208,55 @@ class QTreeWidgetItemIteratorPrivate(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_currentIndex.SET
+  def _setM_currentIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QTreeWidgetItemIteratorPrivate::m_currentIndex'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currentIndex', value, int)
+    #  writes the data member int
+    #      QTreeWidgetItemIteratorPrivate::m_currentIndex
+    self.uglySide.call(
+        'ritual_set_30QTreeWidgetItemIteratorPrivate14m_currentIndex', value,
+    )
+
+  @m_model.SET
+  def _setM_model(self, value: QTreeModel) -> None:
+    """
+    Writes Qt's data member 'QTreeModel *
+    QTreeWidgetItemIteratorPrivate::m_model'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QTreeModel
+    if not isinstance(value, (QTreeModel, NoneType)):
+      raise TypeException('m_model', value, QTreeModel, NoneType)
+    #  writes the data member QTreeModel *
+    #      QTreeWidgetItemIteratorPrivate::m_model
+    self.uglySide.call(
+        'ritual_set_30QTreeWidgetItemIteratorPrivate7m_model',
+        self._addressOf(value),
+    )
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QTreeWidgetItemIterator) -> None:
+    """
+    Writes Qt's data member 'QTreeWidgetItemIterator *
+    QTreeWidgetItemIteratorPrivate::q_ptr'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QTreeWidgetItemIterator
+    if not isinstance(value, (QTreeWidgetItemIterator, NoneType)):
+      raise TypeException('q_ptr', value, QTreeWidgetItemIterator, NoneType)
+    #  writes the data member QTreeWidgetItemIterator *
+    #      QTreeWidgetItemIteratorPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_30QTreeWidgetItemIteratorPrivate5q_ptr',
+        self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -163,6 +264,18 @@ class QTreeWidgetItemIteratorPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QTreeWidgetItemIteratorPrivate:
+    """
+    Gives a new QTreeWidgetItemIteratorPrivate made by Qt's copy constructor:
+    a C++ QTreeWidgetItemIteratorPrivate of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QTreeWidgetItemIteratorPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QTreeWidgetItemIteratorPrivate:
+    """As '__copy__': C++ copies a QTreeWidgetItemIteratorPrivate whole."""
+    return QTreeWidgetItemIteratorPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

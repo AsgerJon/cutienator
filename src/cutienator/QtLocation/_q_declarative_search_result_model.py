@@ -16,12 +16,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QHash, QList, QMap, QObject
-from . import QDeclarativePlace, QDeclarativeSearchModelBase
+from . import QLocation, QDeclarativePlace, QDeclarativeSearchModelBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -70,7 +72,11 @@ class QDeclarativeSearchResultModel(QDeclarativeSearchModelBase):
   'sendQuery', 'initializePlugin', 'queryFinished', 'onContentUpdated',
   'updateLayout', 'placeUpdated', 'placeRemoved', 'getRow',
   'resultsFromPages', 'removePageRow'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QDeclarativeSearchResultModel that
+  Python can read are attributes, 9 in all: 'm_categories',
+  'm_visibilityScope', 'm_results', 'm_resultsBuffer', 'm_places', 'm_icons',
+  'm_favoritesPlugin', 'm_matchParameters', 'm_incremental'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -215,12 +221,167 @@ class QDeclarativeSearchResultModel(QDeclarativeSearchModelBase):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativeSearchResultModel, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_categories = Field()
+  m_visibilityScope = Field()
+  m_results = Field()
+  m_resultsBuffer = Field()
+  m_places = Field()
+  m_icons = Field()
+  m_favoritesPlugin = Field()
+  m_matchParameters = Field()
+  m_incremental = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_categories.GET
+  def _getM_categories(self) -> QList[QDeclarativeCategory]:
+    """
+    Reads Qt's data member 'QList<QDeclarativeCategory *>
+    QDeclarativeSearchResultModel::m_categories' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QDeclarativeSearchResultModel. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QDeclarativeCategory *>
+    #      QDeclarativeSearchResultModel::m_categories
+    address = self.uglySide.call(
+        'ritual_get_29QDeclarativeSearchResultModel12m_categories',
+    )
+    from . import QDeclarativeCategory
+    return QList[QDeclarativeCategory]._cuteInside(address, self)
+
+  @m_visibilityScope.GET
+  def _getM_visibilityScope(self) -> QLocation.VisibilityScope:
+    """
+    Reads Qt's data member 'QLocation::VisibilityScope
+    QDeclarativeSearchResultModel::m_visibilityScope'.
+    """
+    #  reads the data member QLocation::VisibilityScope
+    #      QDeclarativeSearchResultModel::m_visibilityScope
+    return QLocation.VisibilityScope(self.uglySide.call(
+        'ritual_get_29QDeclarativeSearchResultModel17m_visibilityScope',
+    ))
+
+  @m_results.GET
+  def _getM_results(self) -> QList[QPlaceSearchResult]:
+    """
+    Reads Qt's data member 'QList<QPlaceSearchResult>
+    QDeclarativeSearchResultModel::m_results' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QDeclarativeSearchResultModel. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QPlaceSearchResult>
+    #      QDeclarativeSearchResultModel::m_results
+    address = self.uglySide.call(
+        'ritual_get_29QDeclarativeSearchResultModel9m_results',
+    )
+    from . import QPlaceSearchResult
+    return QList[QPlaceSearchResult]._cuteInside(address, self)
+
+  @m_resultsBuffer.GET
+  def _getM_resultsBuffer(self) -> QList[QPlaceSearchResult]:
+    """
+    Reads Qt's data member 'QList<QPlaceSearchResult>
+    QDeclarativeSearchResultModel::m_resultsBuffer' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QDeclarativeSearchResultModel. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QPlaceSearchResult>
+    #      QDeclarativeSearchResultModel::m_resultsBuffer
+    address = self.uglySide.call(
+        'ritual_get_29QDeclarativeSearchResultModel15m_resultsBuffer',
+    )
+    from . import QPlaceSearchResult
+    return QList[QPlaceSearchResult]._cuteInside(address, self)
+
+  @m_places.GET
+  def _getM_places(self) -> QList[QDeclarativePlace]:
+    """
+    Reads Qt's data member 'QList<QDeclarativePlace *>
+    QDeclarativeSearchResultModel::m_places' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QDeclarativeSearchResultModel. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QDeclarativePlace *>
+    #      QDeclarativeSearchResultModel::m_places
+    address = self.uglySide.call(
+        'ritual_get_29QDeclarativeSearchResultModel8m_places',
+    )
+    return QList[QDeclarativePlace]._cuteInside(address, self)
+
+  @m_icons.GET
+  def _getM_icons(self) -> QList[QPlaceIcon]:
+    """
+    Reads Qt's data member 'QList<QPlaceIcon>
+    QDeclarativeSearchResultModel::m_icons' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QDeclarativeSearchResultModel. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QPlaceIcon>
+    #      QDeclarativeSearchResultModel::m_icons
+    address = self.uglySide.call(
+        'ritual_get_29QDeclarativeSearchResultModel7m_icons',
+    )
+    from . import QPlaceIcon
+    return QList[QPlaceIcon]._cuteInside(address, self)
+
+  @m_favoritesPlugin.GET
+  def _getM_favoritesPlugin(
+      self,
+  ) -> Optional[QDeclarativeGeoServiceProvider]:
+    """
+    Reads Qt's data member 'QDeclarativeGeoServiceProvider *
+    QDeclarativeSearchResultModel::m_favoritesPlugin'.
+    """
+    #  reads the data member QDeclarativeGeoServiceProvider *
+    #      QDeclarativeSearchResultModel::m_favoritesPlugin
+    address = self.uglySide.call(
+        'ritual_get_29QDeclarativeSearchResultModel17m_favoritesPlugin',
+    )
+    from . import QDeclarativeGeoServiceProvider
+    return QDeclarativeGeoServiceProvider._cuteAt(address)
+
+  @m_matchParameters.GET
+  def _getM_matchParameters(self) -> QMap[str, QVariant]:
+    """
+    Reads Qt's data member 'QVariantMap
+    QDeclarativeSearchResultModel::m_matchParameters' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QDeclarativeSearchResultModel. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVariantMap
+    #      QDeclarativeSearchResultModel::m_matchParameters
+    address = self.uglySide.call(
+        'ritual_get_29QDeclarativeSearchResultModel17m_matchParameters',
+    )
+    from ..QtCore import QVariant
+    return QMap[str, QVariant]._cuteInside(address, self)
+
+  @m_incremental.GET
+  def _getM_incremental(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QDeclarativeSearchResultModel::m_incremental'.
+    """
+    #  reads the data member bool
+    #      QDeclarativeSearchResultModel::m_incremental
+    return self.uglySide.call(
+        'ritual_get_29QDeclarativeSearchResultModel13m_incremental',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -542,6 +703,173 @@ class QDeclarativeSearchResultModel(QDeclarativeSearchModelBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_categories.SET
+  def _setM_categories(self, value: QList[QDeclarativeCategory]) -> None:
+    """
+    Writes Qt's data member 'QList<QDeclarativeCategory *>
+    QDeclarativeSearchResultModel::m_categories'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QDeclarativeCategory
+    if isinstance(value, (list, tuple)):
+      value = QList[QDeclarativeCategory](value)
+    if not isinstance(value, QList[QDeclarativeCategory]):
+      raise TypeException('m_categories', value, QList[QDeclarativeCategory])
+    #  writes the data member QList<QDeclarativeCategory *>
+    #      QDeclarativeSearchResultModel::m_categories
+    self.uglySide.call(
+        'ritual_set_29QDeclarativeSearchResultModel12m_categories',
+        self._valueOf(value),
+    )
+
+  @m_visibilityScope.SET
+  def _setM_visibilityScope(self, value: QLocation.VisibilityScope) -> None:
+    """
+    Writes Qt's data member 'QLocation::VisibilityScope
+    QDeclarativeSearchResultModel::m_visibilityScope'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QLocation.VisibilityScope):
+      raise TypeException(
+          'm_visibilityScope', value, QLocation.VisibilityScope)
+    #  writes the data member QLocation::VisibilityScope
+    #      QDeclarativeSearchResultModel::m_visibilityScope
+    self.uglySide.call(
+        'ritual_set_29QDeclarativeSearchResultModel17m_visibilityScope',
+        value.value,
+    )
+
+  @m_results.SET
+  def _setM_results(self, value: QList[QPlaceSearchResult]) -> None:
+    """
+    Writes Qt's data member 'QList<QPlaceSearchResult>
+    QDeclarativeSearchResultModel::m_results'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QPlaceSearchResult
+    if isinstance(value, (list, tuple)):
+      value = QList[QPlaceSearchResult](value)
+    if not isinstance(value, QList[QPlaceSearchResult]):
+      raise TypeException('m_results', value, QList[QPlaceSearchResult])
+    #  writes the data member QList<QPlaceSearchResult>
+    #      QDeclarativeSearchResultModel::m_results
+    self.uglySide.call(
+        'ritual_set_29QDeclarativeSearchResultModel9m_results',
+        self._valueOf(value),
+    )
+
+  @m_resultsBuffer.SET
+  def _setM_resultsBuffer(self, value: QList[QPlaceSearchResult]) -> None:
+    """
+    Writes Qt's data member 'QList<QPlaceSearchResult>
+    QDeclarativeSearchResultModel::m_resultsBuffer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QPlaceSearchResult
+    if isinstance(value, (list, tuple)):
+      value = QList[QPlaceSearchResult](value)
+    if not isinstance(value, QList[QPlaceSearchResult]):
+      raise TypeException(
+          'm_resultsBuffer', value, QList[QPlaceSearchResult])
+    #  writes the data member QList<QPlaceSearchResult>
+    #      QDeclarativeSearchResultModel::m_resultsBuffer
+    self.uglySide.call(
+        'ritual_set_29QDeclarativeSearchResultModel15m_resultsBuffer',
+        self._valueOf(value),
+    )
+
+  @m_places.SET
+  def _setM_places(self, value: QList[QDeclarativePlace]) -> None:
+    """
+    Writes Qt's data member 'QList<QDeclarativePlace *>
+    QDeclarativeSearchResultModel::m_places'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QDeclarativePlace](value)
+    if not isinstance(value, QList[QDeclarativePlace]):
+      raise TypeException('m_places', value, QList[QDeclarativePlace])
+    #  writes the data member QList<QDeclarativePlace *>
+    #      QDeclarativeSearchResultModel::m_places
+    self.uglySide.call(
+        'ritual_set_29QDeclarativeSearchResultModel8m_places',
+        self._valueOf(value),
+    )
+
+  @m_icons.SET
+  def _setM_icons(self, value: QList[QPlaceIcon]) -> None:
+    """
+    Writes Qt's data member 'QList<QPlaceIcon>
+    QDeclarativeSearchResultModel::m_icons'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QPlaceIcon
+    if isinstance(value, (list, tuple)):
+      value = QList[QPlaceIcon](value)
+    if not isinstance(value, QList[QPlaceIcon]):
+      raise TypeException('m_icons', value, QList[QPlaceIcon])
+    #  writes the data member QList<QPlaceIcon>
+    #      QDeclarativeSearchResultModel::m_icons
+    self.uglySide.call(
+        'ritual_set_29QDeclarativeSearchResultModel7m_icons',
+        self._valueOf(value),
+    )
+
+  @m_favoritesPlugin.SET
+  def _setM_favoritesPlugin(
+      self,
+      value: QDeclarativeGeoServiceProvider,
+  ) -> None:
+    """
+    Writes Qt's data member 'QDeclarativeGeoServiceProvider *
+    QDeclarativeSearchResultModel::m_favoritesPlugin'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QDeclarativeGeoServiceProvider
+    if not isinstance(value, (QDeclarativeGeoServiceProvider, NoneType)):
+      raise TypeException(
+          'm_favoritesPlugin', value, QDeclarativeGeoServiceProvider, NoneType)
+    #  writes the data member QDeclarativeGeoServiceProvider *
+    #      QDeclarativeSearchResultModel::m_favoritesPlugin
+    self.uglySide.call(
+        'ritual_set_29QDeclarativeSearchResultModel17m_favoritesPlugin',
+        self._addressOf(value),
+    )
+
+  @m_matchParameters.SET
+  def _setM_matchParameters(self, value: QMap[str, QVariant]) -> None:
+    """
+    Writes Qt's data member 'QVariantMap
+    QDeclarativeSearchResultModel::m_matchParameters'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QMap[str, QVariant](value)
+    if not isinstance(value, QMap[str, QVariant]):
+      raise TypeException('m_matchParameters', value, QMap[str, QVariant])
+    #  writes the data member QVariantMap
+    #      QDeclarativeSearchResultModel::m_matchParameters
+    self.uglySide.call(
+        'ritual_set_29QDeclarativeSearchResultModel17m_matchParameters',
+        self._valueOf(value),
+    )
+
+  @m_incremental.SET
+  def _setM_incremental(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QDeclarativeSearchResultModel::m_incremental'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_incremental', value, bool)
+    #  writes the data member bool
+    #      QDeclarativeSearchResultModel::m_incremental
+    self.uglySide.call(
+        'ritual_set_29QDeclarativeSearchResultModel13m_incremental', value,
+    )
 
   @overload(str)
   def setSearchTerm(self, searchTerm: str) -> None:

@@ -59,3 +59,13 @@ bool ritual_take_Qt3DAnimation_QAnimationCallback(
     void *call) {
   return static_cast<CuteQt3DAnimation_QAnimationCallback *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DAnimation::QAnimationCallback::QAnimationCallback()
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QAnimationCallback *ritual_ZN13Qt3DAnimation18QAnimationCallbackC1Ev() {
+  return new CuteQt3DAnimation_QAnimationCallback();
+}

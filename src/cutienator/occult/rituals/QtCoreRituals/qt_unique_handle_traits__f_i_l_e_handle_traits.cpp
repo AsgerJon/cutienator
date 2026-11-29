@@ -26,3 +26,21 @@ void ritual_ZN20QtUniqueHandleTraits16FILEHandleTraitsD1Ev(
     QtUniqueHandleTraits::FILEHandleTraits *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtUniqueHandleTraits::FILEHandleTraits::FILEHandleTraits()
+extern "C" Q_DECL_EXPORT
+QtUniqueHandleTraits::FILEHandleTraits *ritual_ZN20QtUniqueHandleTraits16FILEHandleTraitsC1Ev() {
+  return new QtUniqueHandleTraits::FILEHandleTraits();
+}
+
+//  QtUniqueHandleTraits::FILEHandleTraits::FILEHandleTraits(const
+//      QtUniqueHandleTraits::FILEHandleTraits &other)
+extern "C" Q_DECL_EXPORT
+QtUniqueHandleTraits::FILEHandleTraits *ritual_ZN20QtUniqueHandleTraits16FILEHandleTraitsC1ERKS0_(
+    const QtUniqueHandleTraits::FILEHandleTraits *other) {
+  return new QtUniqueHandleTraits::FILEHandleTraits(*other);
+}

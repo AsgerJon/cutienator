@@ -281,3 +281,37 @@ int ritual_own_ZNK21QSGStyledTextMaterial7compareEPK11QSGMaterial(
     const QSGMaterial *other) {
   return self->QSGStyledTextMaterial::compare(other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QVector2D QSGStyledTextMaterial::m_styleShift
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_get_21QSGStyledTextMaterial12m_styleShift(
+    QSGStyledTextMaterial *self) {
+  return &self->m_styleShift;
+}
+
+//  writes the data member QVector2D QSGStyledTextMaterial::m_styleShift
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGStyledTextMaterial12m_styleShift(
+    QSGStyledTextMaterial *self,
+    const QVector2D *value) {
+  self->m_styleShift = *value;
+}
+
+//  reads the data member QVector4D QSGStyledTextMaterial::m_styleColor
+extern "C" Q_DECL_EXPORT
+QVector4D *ritual_get_21QSGStyledTextMaterial12m_styleColor(
+    QSGStyledTextMaterial *self) {
+  return &self->m_styleColor;
+}
+
+//  writes the data member QVector4D QSGStyledTextMaterial::m_styleColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGStyledTextMaterial12m_styleColor(
+    QSGStyledTextMaterial *self,
+    const QVector4D *value) {
+  self->m_styleColor = *value;
+}

@@ -189,3 +189,32 @@ void ritual_own_ZNK9Qt3DInput5Input19MouseHandlerFunctor7destroyEN8Qt3DCore7QNod
     const Qt3DCore::QNodeId *id) {
   self->Qt3DInput::Input::MouseHandlerFunctor::destroy(*id);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DInput::Input::MouseHandlerFunctor::MouseHandlerFunctor(const
+//      Qt3DInput::Input::MouseHandlerFunctor &other)
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::MouseHandlerFunctor *ritual_ZN9Qt3DInput5Input19MouseHandlerFunctorC1ERKS1_(
+    const Qt3DInput::Input::MouseHandlerFunctor *other) {
+  return new Qt3DInput::Input::MouseHandlerFunctor(*other);
+}
+
+//  reads the data member InputHandler *
+//      Qt3DInput::Input::MouseHandlerFunctor::m_handler
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::InputHandler *ritual_get_9Qt3DInput5Input19MouseHandlerFunctor9m_handler(
+    Qt3DInput::Input::MouseHandlerFunctor *self) {
+  return self->m_handler;
+}
+
+//  writes the data member InputHandler *
+//      Qt3DInput::Input::MouseHandlerFunctor::m_handler
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input19MouseHandlerFunctor9m_handler(
+    Qt3DInput::Input::MouseHandlerFunctor *self,
+    Qt3DInput::Input::InputHandler *value) {
+  self->m_handler = value;
+}

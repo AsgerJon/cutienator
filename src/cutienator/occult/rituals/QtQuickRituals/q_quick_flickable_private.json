@@ -141,6 +141,168 @@
     ],
     "ritual_own_ZN22QQuickFlickablePrivate17wantsPointerEventEPK13QPointerEvent": [
       "bool", "address", "address"
+    ],
+    "ritual_get_22QQuickFlickablePrivate11contentItem": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate11contentItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickFlickablePrivate10moveReason": ["int", "address"],
+    "ritual_set_22QQuickFlickablePrivate10moveReason": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickFlickablePrivate6hMoved": ["bool", "address"],
+    "ritual_set_22QQuickFlickablePrivate6hMoved": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickFlickablePrivate6vMoved": ["bool", "address"],
+    "ritual_set_22QQuickFlickablePrivate6vMoved": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickFlickablePrivate9stealGrab": ["bool", "address"],
+    "ritual_set_22QQuickFlickablePrivate9stealGrab": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickFlickablePrivate7pressed": ["bool", "address"],
+    "ritual_set_22QQuickFlickablePrivate7pressed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickFlickablePrivate14scrollingPhase": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate14scrollingPhase": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickFlickablePrivate11interactive": ["bool", "address"],
+    "ritual_set_22QQuickFlickablePrivate11interactive": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickFlickablePrivate12calcVelocity": ["bool", "address"],
+    "ritual_set_22QQuickFlickablePrivate12calcVelocity": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickFlickablePrivate12pixelAligned": ["bool", "address"],
+    "ritual_set_22QQuickFlickablePrivate12pixelAligned": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8syncDrag": ["bool", "address"],
+    "ritual_set_22QQuickFlickablePrivate8syncDrag": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickFlickablePrivate15acceptedButtons": [
+      "int", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate15acceptedButtons": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickFlickablePrivate5timer": ["address", "address"],
+    "ritual_set_22QQuickFlickablePrivate5timer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickFlickablePrivate11lastPosTime": [
+      "long long", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate11lastPosTime": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_22QQuickFlickablePrivate13lastPressTime": [
+      "long long", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate13lastPressTime": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_22QQuickFlickablePrivate7lastPos": ["address", "address"],
+    "ritual_set_22QQuickFlickablePrivate7lastPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8pressPos": ["address", "address"],
+    "ritual_set_22QQuickFlickablePrivate8pressPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickFlickablePrivate26accumulatedWheelPixelDelta": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate26accumulatedWheelPixelDelta": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickFlickablePrivate12deceleration": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate12deceleration": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickFlickablePrivate17wheelDeceleration": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate17wheelDeceleration": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickFlickablePrivate11maxVelocity": ["double", "address"],
+    "ritual_set_22QQuickFlickablePrivate11maxVelocity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickFlickablePrivate17delayedPressEvent": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate17delayedPressEvent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickFlickablePrivate10pressDelay": ["int", "address"],
+    "ritual_set_22QQuickFlickablePrivate10pressDelay": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickFlickablePrivate13fixupDuration": ["int", "address"],
+    "ritual_set_22QQuickFlickablePrivate13fixupDuration": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickFlickablePrivate10flickBoost": ["double", "address"],
+    "ritual_set_22QQuickFlickablePrivate10flickBoost": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickFlickablePrivate25initialWheelFlickDistance": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate25initialWheelFlickDistance": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickFlickablePrivate9fixupMode": ["int", "address"],
+    "ritual_set_22QQuickFlickablePrivate9fixupMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickFlickablePrivate5vTime": ["int", "address"],
+    "ritual_set_22QQuickFlickablePrivate5vTime": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickFlickablePrivate11visibleArea": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate11visibleArea": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickFlickablePrivate18flickableDirection": [
+      "int", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate18flickableDirection": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickFlickablePrivate14boundsBehavior": ["int", "address"],
+    "ritual_set_22QQuickFlickablePrivate14boundsBehavior": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickFlickablePrivate14boundsMovement": ["int", "address"],
+    "ritual_set_22QQuickFlickablePrivate14boundsMovement": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickFlickablePrivate7rebound": ["address", "address"],
+    "ritual_set_22QQuickFlickablePrivate7rebound": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickFlickablePrivate18m_scrollEventTimer": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate18m_scrollEventTimer": [
+      "nothing", "address", "address"
     ]
   }
 }

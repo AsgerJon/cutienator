@@ -111,3 +111,64 @@ void ritual_own_ZN19QOpenGLGlyphTexture18invalidateResourceEv(
     QOpenGLGlyphTexture *self) {
   self->QOpenGLGlyphTexture::invalidateResource();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member GLuint QOpenGLGlyphTexture::m_texture
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_19QOpenGLGlyphTexture9m_texture(
+    QOpenGLGlyphTexture *self) {
+  return self->m_texture;
+}
+
+//  writes the data member GLuint QOpenGLGlyphTexture::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QOpenGLGlyphTexture9m_texture(
+    QOpenGLGlyphTexture *self,
+    GLuint value) {
+  self->m_texture = value;
+}
+
+//  reads the data member GLuint QOpenGLGlyphTexture::m_fbo
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_19QOpenGLGlyphTexture5m_fbo(QOpenGLGlyphTexture *self) {
+  return self->m_fbo;
+}
+
+//  writes the data member GLuint QOpenGLGlyphTexture::m_fbo
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QOpenGLGlyphTexture5m_fbo(
+    QOpenGLGlyphTexture *self,
+    GLuint value) {
+  self->m_fbo = value;
+}
+
+//  reads the data member int QOpenGLGlyphTexture::m_width
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QOpenGLGlyphTexture7m_width(QOpenGLGlyphTexture *self) {
+  return self->m_width;
+}
+
+//  writes the data member int QOpenGLGlyphTexture::m_width
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QOpenGLGlyphTexture7m_width(
+    QOpenGLGlyphTexture *self,
+    int value) {
+  self->m_width = value;
+}
+
+//  reads the data member int QOpenGLGlyphTexture::m_height
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QOpenGLGlyphTexture8m_height(QOpenGLGlyphTexture *self) {
+  return self->m_height;
+}
+
+//  writes the data member int QOpenGLGlyphTexture::m_height
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QOpenGLGlyphTexture8m_height(
+    QOpenGLGlyphTexture *self,
+    int value) {
+  self->m_height = value;
+}

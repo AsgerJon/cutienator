@@ -29,6 +29,28 @@
     "ritual_ZN3QV415SparseArrayNode10upperBoundEj": [
       "address", "address", "unsigned int"
     ],
-    "ritual_ZN3QV415SparseArrayNodeD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV415SparseArrayNodeD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV415SparseArrayNodeC1Ev": ["address"],
+    "ritual_ZN3QV415SparseArrayNodeC1ERKS0_": ["address", "address"],
+    "ritual_get_3QV415SparseArrayNode1p": ["unsigned long long", "address"],
+    "ritual_set_3QV415SparseArrayNode1p": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_3QV415SparseArrayNode4left": ["address", "address"],
+    "ritual_set_3QV415SparseArrayNode4left": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV415SparseArrayNode5right": ["address", "address"],
+    "ritual_set_3QV415SparseArrayNode5right": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV415SparseArrayNode9size_left": ["unsigned int", "address"],
+    "ritual_set_3QV415SparseArrayNode9size_left": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV415SparseArrayNode5value": ["unsigned int", "address"],
+    "ritual_set_3QV415SparseArrayNode5value": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

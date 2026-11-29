@@ -17,10 +17,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
@@ -113,7 +116,11 @@ class QCollisionQueryResult(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's Qt3DRender::RayCasting::QCollisionQueryResult::Hit
-    yet. It can be made from Python, in 2 ways; see '__init__'.
+    yet. It can be made from Python, in 3 ways; see '__init__'. The data
+    members of Qt's Qt3DRender::RayCasting::QCollisionQueryResult::Hit that
+    Python can read are attributes, 6 in all: 'm_entityId', 'm_type',
+    'm_intersection', 'm_distance', 'm_primitiveIndex', 'm_uvw'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -185,6 +192,19 @@ class QCollisionQueryResult(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  Qt3DRender::RayCasting::QCollisionQueryResult::Hit, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    m_entityId = Field()
+    m_type = Field()
+    m_intersection = Field()
+    m_distance = Field()
+    m_primitiveIndex = Field()
+    m_uvw = Field()
 
     #  Virtual Variables
 
@@ -192,9 +212,214 @@ class QCollisionQueryResult(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @m_entityId.GET
+    def _getM_entityId(self) -> Qt3DCore.QNodeId:
+      """
+      Reads Qt's data member 'Qt3DCore::QNodeId
+      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_entityId' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this
+      Qt3DRender::RayCasting::QCollisionQueryResult::Hit. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member Qt3DCore::QNodeId
+      #      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_entityId
+      address = self.uglySide.call(
+          'ritual_get_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit10'
+          'm_entityId',
+      )
+      return Qt3DCore.QNodeId._cuteInside(address, self)
+
+    @m_type.GET
+    def _getM_type(self) -> HitType:
+      """
+      Reads Qt's data member
+      'Qt3DRender::RayCasting::QCollisionQueryResult::Hit::HitType
+      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_type'.
+      """
+      #  reads the data member HitType
+      #      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_type
+      return QCollisionQueryResult.Hit.HitType(self.uglySide.call(
+          'ritual_get_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit6m'
+          '_type',
+      ))
+
+    @m_intersection.GET
+    def _getM_intersection(self) -> QVector3D:
+      """
+      Reads Qt's data member 'Vector3D
+      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_intersection' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this
+      Qt3DRender::RayCasting::QCollisionQueryResult::Hit. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member Vector3D
+      #      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::
+      #      m_intersection
+      address = self.uglySide.call(
+          'ritual_get_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit14'
+          'm_intersection',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    @m_distance.GET
+    def _getM_distance(self) -> float:
+      """
+      Reads Qt's data member 'float
+      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_distance'.
+      """
+      #  reads the data member float
+      #      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_distance
+      return self.uglySide.call(
+          'ritual_get_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit10'
+          'm_distance',
+      )
+
+    @m_primitiveIndex.GET
+    def _getM_primitiveIndex(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_primitiveIndex'.
+      """
+      #  reads the data member uint
+      #      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::
+      #      m_primitiveIndex
+      return self.uglySide.call(
+          'ritual_get_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit16'
+          'm_primitiveIndex',
+      )
+
+    @m_uvw.GET
+    def _getM_uvw(self) -> QVector3D:
+      """
+      Reads Qt's data member 'Vector3D
+      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_uvw' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this Qt3DRender::RayCasting::QCollisionQueryResult::Hit. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member Vector3D
+      #      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_uvw
+      address = self.uglySide.call(
+          'ritual_get_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit5m'
+          '_uvw',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_entityId.SET
+    def _setM_entityId(self, value: Qt3DCore.QNodeId) -> None:
+      """
+      Writes Qt's data member 'Qt3DCore::QNodeId
+      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_entityId'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt3DCore.QNodeId):
+        raise TypeException('m_entityId', value, Qt3DCore.QNodeId)
+      #  writes the data member Qt3DCore::QNodeId
+      #      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_entityId
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit10'
+          'm_entityId',
+          self._valueOf(value),
+      )
+
+    @m_type.SET
+    def _setM_type(self, value: HitType) -> None:
+      """
+      Writes Qt's data member
+      'Qt3DRender::RayCasting::QCollisionQueryResult::Hit::HitType
+      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_type'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QCollisionQueryResult.Hit.HitType):
+        raise TypeException(
+            'm_type', value, QCollisionQueryResult.Hit.HitType)
+      #  writes the data member HitType
+      #      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_type
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit6m'
+          '_type',
+          value.value,
+      )
+
+    @m_intersection.SET
+    def _setM_intersection(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'Vector3D
+      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_intersection'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('m_intersection', value, QVector3D)
+      #  writes the data member Vector3D
+      #      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::
+      #      m_intersection
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit14'
+          'm_intersection',
+          self._valueOf(value),
+      )
+
+    @m_distance.SET
+    def _setM_distance(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_distance'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('m_distance', value, int, float)
+      #  writes the data member float
+      #      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_distance
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit10'
+          'm_distance',
+          value,
+      )
+
+    @m_primitiveIndex.SET
+    def _setM_primitiveIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_primitiveIndex'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('m_primitiveIndex', value, int)
+      #  writes the data member uint
+      #      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::
+      #      m_primitiveIndex
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit16'
+          'm_primitiveIndex',
+          value,
+      )
+
+    @m_uvw.SET
+    def _setM_uvw(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'Vector3D
+      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_uvw'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('m_uvw', value, QVector3D)
+      #  writes the data member Vector3D
+      #      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_uvw
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit5m'
+          '_uvw',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -203,6 +428,19 @@ class QCollisionQueryResult(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Hit:
+      """
+      Gives a new Qt3DRender::RayCasting::QCollisionQueryResult::Hit made by
+      Qt's copy constructor: a C++
+      Qt3DRender::RayCasting::QCollisionQueryResult::Hit of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QCollisionQueryResult.Hit(self)
+
+    def __deepcopy__(self, memo: dict) -> Hit:
+      """As '__copy__': C++ copies a Qt3DRender::RayCasting::QCollisionQueryResult::Hit whole."""
+      return QCollisionQueryResult.Hit(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -266,6 +504,33 @@ class QCollisionQueryResult(CuteMixin, metaclass=MetaCute):
           '8Qt3DCore7QNodeIdERK9QVector3DfS7_',
           self._valueOf(entity), self._valueOf(intersection), distance,
           self._valueOf(uvw),
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QCollisionQueryResult.Hit) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DRender::RayCasting::QCollisionQueryResult::Hit::Hit(const
+      Qt3DRender::RayCasting::QCollisionQueryResult::Hit &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-raycasting-qcollisionqueryresult-hit.html
+
+      Parameters
+      ----------
+
+      other : QCollisionQueryResult.Hit
+        Passed on as a value: Qt reads the C++
+        Qt3DRender::RayCasting::QCollisionQueryResult::Hit, which stays
+        Python's own.
+      """
+      #  Qt3DRender::RayCasting::QCollisionQueryResult::Hit::Hit(const
+      #      Qt3DRender::RayCasting::QCollisionQueryResult::Hit &other)
+      self._noteCreation(QCollisionQueryResult.Hit, lambda: Rituals.call(
+          'ritual_ZN10Qt3DRender10RayCasting21QCollisionQueryResult3HitC1ER'
+          'KS2_',
+          self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -344,6 +609,18 @@ class QCollisionQueryResult(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QCollisionQueryResult:
+    """
+    Gives a new Qt3DRender::RayCasting::QCollisionQueryResult made by Qt's
+    copy constructor: a C++ Qt3DRender::RayCasting::QCollisionQueryResult of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QCollisionQueryResult(self)
+
+  def __deepcopy__(self, memo: dict) -> QCollisionQueryResult:
+    """As '__copy__': C++ copies a Qt3DRender::RayCasting::QCollisionQueryResult whole."""
+    return QCollisionQueryResult(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -513,3 +790,18 @@ class QCollisionQueryResult(CuteMixin, metaclass=MetaCute):
         "gives "
         "'std::vector<Qt3DRender::RayCasting::QCollisionQueryResult::Hit>', "
         "which has no cute class yet.")
+
+
+#  Qt's 'QList<Qt3DRender::RayCasting::QCollisionQueryResult>': the list of
+#  Qt3DRender::RayCasting::QCollisionQueryResult, which
+#  'QList[QCollisionQueryResult]' gives. It is made here, so that there is
+#  one as soon as there can be a
+#  Qt3DRender::RayCasting::QCollisionQueryResult.
+QList.createKind(
+    QCollisionQueryResult, 'value',
+    make='ritual_list_make_Qt3DRender__RayCasting__QCollisionQueryResult',
+    add='ritual_list_add_Qt3DRender__RayCasting__QCollisionQueryResult',
+    size='ritual_list_size_Qt3DRender__RayCasting__QCollisionQueryResult',
+    at='ritual_list_at_Qt3DRender__RayCasting__QCollisionQueryResult',
+    drop='ritual_list_drop_Qt3DRender__RayCasting__QCollisionQueryResult',
+)

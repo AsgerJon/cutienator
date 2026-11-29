@@ -27,6 +27,12 @@
     ],
     "ritual_ZNK3QV44Heap15QQmlTypeWrapper14queryNamespaceEPKNS_6StringEPNS_15ExecutionEngineE": [
       "address", "address", "address", "address"
+    ],
+    "ritual_get_3QV44Heap15QQmlTypeWrapper5flags": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_3QV44Heap15QQmlTypeWrapper5flags": [
+      "nothing", "address", "unsigned char"
     ]
   }
 }

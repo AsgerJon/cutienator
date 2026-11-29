@@ -34,3 +34,82 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QQuickRevertActionD1Ev(QQuickRevertAction *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QQuickRevertAction::QQuickRevertAction(const QQuickRevertAction &other)
+extern "C" Q_DECL_EXPORT
+QQuickRevertAction *ritual_ZN18QQuickRevertActionC1ERKS_(
+    const QQuickRevertAction *other) {
+  return new QQuickRevertAction(*other);
+}
+
+//  reads the data member QQmlProperty QQuickRevertAction::property
+extern "C" Q_DECL_EXPORT
+QQmlProperty *ritual_get_18QQuickRevertAction8property(
+    QQuickRevertAction *self) {
+  return &self->property;
+}
+
+//  writes the data member QQmlProperty QQuickRevertAction::property
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickRevertAction8property(
+    QQuickRevertAction *self,
+    const QQmlProperty *value) {
+  self->property = *value;
+}
+
+//  reads the data member QQuickStateActionEvent * QQuickRevertAction::event
+extern "C" Q_DECL_EXPORT
+QQuickStateActionEvent *ritual_get_18QQuickRevertAction5event(
+    QQuickRevertAction *self) {
+  return self->event;
+}
+
+//  writes the data member QQuickStateActionEvent * QQuickRevertAction::event
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickRevertAction5event(
+    QQuickRevertAction *self,
+    QQuickStateActionEvent *value) {
+  self->event = value;
+}
+
+//  QList<QQuickRevertAction>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickRevertAction> *ritual_list_make_QQuickRevertAction() {
+  return new QList<QQuickRevertAction>();
+}
+
+//  void QList<QQuickRevertAction>::append(const QQuickRevertAction &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickRevertAction(
+    QList<QQuickRevertAction> *self,
+    const QQuickRevertAction *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQuickRevertAction>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickRevertAction(
+    const QList<QQuickRevertAction> *self) {
+  return self->size();
+}
+
+//  const QQuickRevertAction &QList<QQuickRevertAction>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QQuickRevertAction *ritual_list_at_QQuickRevertAction(
+    const QList<QQuickRevertAction> *self,
+    long long index) {
+  return new QQuickRevertAction(self->at(index));
+}
+
+//  QList<QQuickRevertAction>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickRevertAction(QList<QQuickRevertAction> *self) {
+  delete self;
+}

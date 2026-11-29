@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -67,7 +68,7 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
   'isComponentComplete', 'borderWidth', 'refreshExpressions', 'setRootItem',
   'isValidWidth', 'isValidHeight', 'updateDirtyNode', 'activateDesignerMode',
   'disableComponentComplete', 'enableComponentComplete', 'polishItems'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -824,6 +825,18 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickDesignerSupport:
+    """
+    Gives a new QQuickDesignerSupport made by Qt's copy constructor: a C++
+    QQuickDesignerSupport of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQuickDesignerSupport(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickDesignerSupport:
+    """As '__copy__': C++ copies a QQuickDesignerSupport whole."""
+    return QQuickDesignerSupport(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -841,6 +854,29 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
     #  QQuickDesignerSupport::QQuickDesignerSupport()
     self._noteCreation(QQuickDesignerSupport, lambda: Rituals.call(
         'ritual_ZN21QQuickDesignerSupportC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickDesignerSupport) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickDesignerSupport::QQuickDesignerSupport(const QQuickDesignerSupport
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickdesignersupport.html#QQuickDesignerSupport
+
+    Parameters
+    ----------
+
+    other : QQuickDesignerSupport
+      Passed on as a value: Qt reads the C++ QQuickDesignerSupport, which
+      stays Python's own.
+    """
+    #  QQuickDesignerSupport::QQuickDesignerSupport(const
+    #      QQuickDesignerSupport &other)
+    self._noteCreation(QQuickDesignerSupport, lambda: Rituals.call(
+        'ritual_ZN21QQuickDesignerSupportC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

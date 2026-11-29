@@ -157,3 +157,123 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9DomString16clearAttributeIdEv(DomString *self) {
   self->clearAttributeId();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString DomString::m_text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9DomString6m_text(DomString *self) {
+  return new QString(self->m_text);
+}
+
+//  writes the data member QString DomString::m_text
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomString6m_text(DomString *self, const QString *value) {
+  self->m_text = *value;
+}
+
+//  reads the data member QString DomString::m_attr_notr
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9DomString11m_attr_notr(DomString *self) {
+  return new QString(self->m_attr_notr);
+}
+
+//  writes the data member QString DomString::m_attr_notr
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomString11m_attr_notr(
+    DomString *self,
+    const QString *value) {
+  self->m_attr_notr = *value;
+}
+
+//  reads the data member bool DomString::m_has_attr_notr
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9DomString15m_has_attr_notr(DomString *self) {
+  return self->m_has_attr_notr;
+}
+
+//  writes the data member bool DomString::m_has_attr_notr
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomString15m_has_attr_notr(DomString *self, bool value) {
+  self->m_has_attr_notr = value;
+}
+
+//  reads the data member QString DomString::m_attr_comment
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9DomString14m_attr_comment(DomString *self) {
+  return new QString(self->m_attr_comment);
+}
+
+//  writes the data member QString DomString::m_attr_comment
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomString14m_attr_comment(
+    DomString *self,
+    const QString *value) {
+  self->m_attr_comment = *value;
+}
+
+//  reads the data member bool DomString::m_has_attr_comment
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9DomString18m_has_attr_comment(DomString *self) {
+  return self->m_has_attr_comment;
+}
+
+//  writes the data member bool DomString::m_has_attr_comment
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomString18m_has_attr_comment(DomString *self, bool value) {
+  self->m_has_attr_comment = value;
+}
+
+//  reads the data member QString DomString::m_attr_extraComment
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9DomString19m_attr_extraComment(DomString *self) {
+  return new QString(self->m_attr_extraComment);
+}
+
+//  writes the data member QString DomString::m_attr_extraComment
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomString19m_attr_extraComment(
+    DomString *self,
+    const QString *value) {
+  self->m_attr_extraComment = *value;
+}
+
+//  reads the data member bool DomString::m_has_attr_extraComment
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9DomString23m_has_attr_extraComment(DomString *self) {
+  return self->m_has_attr_extraComment;
+}
+
+//  writes the data member bool DomString::m_has_attr_extraComment
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomString23m_has_attr_extraComment(
+    DomString *self,
+    bool value) {
+  self->m_has_attr_extraComment = value;
+}
+
+//  reads the data member QString DomString::m_attr_id
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9DomString9m_attr_id(DomString *self) {
+  return new QString(self->m_attr_id);
+}
+
+//  writes the data member QString DomString::m_attr_id
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomString9m_attr_id(DomString *self, const QString *value) {
+  self->m_attr_id = *value;
+}
+
+//  reads the data member bool DomString::m_has_attr_id
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9DomString13m_has_attr_id(DomString *self) {
+  return self->m_has_attr_id;
+}
+
+//  writes the data member bool DomString::m_has_attr_id
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomString13m_has_attr_id(DomString *self, bool value) {
+  self->m_has_attr_id = value;
+}

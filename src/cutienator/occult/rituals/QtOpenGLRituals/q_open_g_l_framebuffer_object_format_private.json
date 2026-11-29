@@ -14,6 +14,45 @@
     ],
     "ritual_ZN37QOpenGLFramebufferObjectFormatPrivateD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN37QOpenGLFramebufferObjectFormatPrivateC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_37QOpenGLFramebufferObjectFormatPrivate3ref": [
+      "address", "address"
+    ],
+    "ritual_set_37QOpenGLFramebufferObjectFormatPrivate3ref": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_37QOpenGLFramebufferObjectFormatPrivate7samples": [
+      "int", "address"
+    ],
+    "ritual_set_37QOpenGLFramebufferObjectFormatPrivate7samples": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_37QOpenGLFramebufferObjectFormatPrivate10attachment": [
+      "int", "address"
+    ],
+    "ritual_set_37QOpenGLFramebufferObjectFormatPrivate10attachment": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_37QOpenGLFramebufferObjectFormatPrivate6target": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_37QOpenGLFramebufferObjectFormatPrivate6target": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_37QOpenGLFramebufferObjectFormatPrivate15internal_format": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_37QOpenGLFramebufferObjectFormatPrivate15internal_format": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_37QOpenGLFramebufferObjectFormatPrivate6mipmap": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_37QOpenGLFramebufferObjectFormatPrivate6mipmap": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

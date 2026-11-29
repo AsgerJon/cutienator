@@ -415,3 +415,82 @@ bool ritual_take_QQuick3DFileInstancing(
     void *call) {
   return static_cast<CuteQQuick3DFileInstancing *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QQuick3DFileInstancing::m_instanceCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuick3DFileInstancing15m_instanceCount(
+    QQuick3DFileInstancing *self) {
+  return self->m_instanceCount;
+}
+
+//  writes the data member int QQuick3DFileInstancing::m_instanceCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DFileInstancing15m_instanceCount(
+    QQuick3DFileInstancing *self,
+    int value) {
+  self->m_instanceCount = value;
+}
+
+//  reads the data member QByteArray QQuick3DFileInstancing::m_instanceData
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_22QQuick3DFileInstancing14m_instanceData(
+    QQuick3DFileInstancing *self) {
+  return &self->m_instanceData;
+}
+
+//  writes the data member QByteArray QQuick3DFileInstancing::m_instanceData
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DFileInstancing14m_instanceData(
+    QQuick3DFileInstancing *self,
+    const QByteArray *value) {
+  self->m_instanceData = *value;
+}
+
+//  reads the data member QFile * QQuick3DFileInstancing::m_dataFile
+extern "C" Q_DECL_EXPORT
+QFile *ritual_get_22QQuick3DFileInstancing10m_dataFile(
+    QQuick3DFileInstancing *self) {
+  return self->m_dataFile;
+}
+
+//  writes the data member QFile * QQuick3DFileInstancing::m_dataFile
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DFileInstancing10m_dataFile(
+    QQuick3DFileInstancing *self,
+    QFile *value) {
+  self->m_dataFile = value;
+}
+
+//  reads the data member bool QQuick3DFileInstancing::m_dirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuick3DFileInstancing7m_dirty(
+    QQuick3DFileInstancing *self) {
+  return self->m_dirty;
+}
+
+//  writes the data member bool QQuick3DFileInstancing::m_dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DFileInstancing7m_dirty(
+    QQuick3DFileInstancing *self,
+    bool value) {
+  self->m_dirty = value;
+}
+
+//  reads the data member QUrl QQuick3DFileInstancing::m_source
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_22QQuick3DFileInstancing8m_source(
+    QQuick3DFileInstancing *self) {
+  return &self->m_source;
+}
+
+//  writes the data member QUrl QQuick3DFileInstancing::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DFileInstancing8m_source(
+    QQuick3DFileInstancing *self,
+    const QUrl *value) {
+  self->m_source = *value;
+}

@@ -245,3 +245,55 @@ void ritual_drop_QQmlTypeLoaderQmldirContent__QQmlDirImports(
     QQmlDirImports *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qqmldirparser_p.h>
+
+//  reads the data member QQmlDirParser QQmlTypeLoaderQmldirContent::m_parser
+extern "C" Q_DECL_EXPORT
+QQmlDirParser *ritual_get_27QQmlTypeLoaderQmldirContent8m_parser(
+    QQmlTypeLoaderQmldirContent *self) {
+  return &self->m_parser;
+}
+
+//  writes the data member QQmlDirParser
+//      QQmlTypeLoaderQmldirContent::m_parser
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQmlTypeLoaderQmldirContent8m_parser(
+    QQmlTypeLoaderQmldirContent *self,
+    const QQmlDirParser *value) {
+  self->m_parser = *value;
+}
+
+//  reads the data member QString QQmlTypeLoaderQmldirContent::m_location
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QQmlTypeLoaderQmldirContent10m_location(
+    QQmlTypeLoaderQmldirContent *self) {
+  return new QString(self->m_location);
+}
+
+//  writes the data member QString QQmlTypeLoaderQmldirContent::m_location
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQmlTypeLoaderQmldirContent10m_location(
+    QQmlTypeLoaderQmldirContent *self,
+    const QString *value) {
+  self->m_location = *value;
+}
+
+//  reads the data member bool QQmlTypeLoaderQmldirContent::m_hasContent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQmlTypeLoaderQmldirContent12m_hasContent(
+    QQmlTypeLoaderQmldirContent *self) {
+  return self->m_hasContent;
+}
+
+//  writes the data member bool QQmlTypeLoaderQmldirContent::m_hasContent
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQmlTypeLoaderQmldirContent12m_hasContent(
+    QQmlTypeLoaderQmldirContent *self,
+    bool value) {
+  self->m_hasContent = value;
+}

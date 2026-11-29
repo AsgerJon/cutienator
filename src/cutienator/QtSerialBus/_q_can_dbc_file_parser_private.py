@@ -14,10 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
-from ..QtCore import QList
+from ..occult import Rituals
+from ..QtCore import QList, QStringList
+from . import QCanDbcFileParser
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -45,9 +50,12 @@ class QCanDbcFileParserPrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QCanDbcFileParserPrivate that has a ritual and that
   Python can call so far, 6 names in all: 'reset', 'parseFile',
-  'extractMessage', 'parseSignal', 'addCurrentMessage', 'getMessages'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  'extractMessage', 'parseSignal', 'addCurrentMessage', 'getMessages'. It can
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QCanDbcFileParserPrivate that Python can read are attributes, 8 in all:
+  'm_fileName', 'm_error', 'm_errorString', 'm_warnings', 'm_lineOffset',
+  'm_isProcessingMessage', 'm_seenExtraData', 'm_currentMessage'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,7 +69,7 @@ class QCanDbcFileParserPrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  9 of the 17 functions Qt declares: 9 Qt's library has no name for it, and
+  9 of the 19 functions Qt declares: 9 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -106,12 +114,120 @@ class QCanDbcFileParserPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCanDbcFileParserPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_fileName = Field()
+  m_error = Field()
+  m_errorString = Field()
+  m_warnings = Field()
+  m_lineOffset = Field()
+  m_isProcessingMessage = Field()
+  m_seenExtraData = Field()
+  m_currentMessage = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fileName.GET
+  def _getM_fileName(self) -> str:
+    """
+    Reads Qt's data member 'QString QCanDbcFileParserPrivate::m_fileName'.
+    """
+    #  reads the data member QString QCanDbcFileParserPrivate::m_fileName
+    return self.uglySide.call(
+        'ritual_get_24QCanDbcFileParserPrivate10m_fileName',
+    )
+
+  @m_error.GET
+  def _getM_error(self) -> QCanDbcFileParser.Error:
+    """
+    Reads Qt's data member 'QCanDbcFileParser::Error
+    QCanDbcFileParserPrivate::m_error'.
+    """
+    #  reads the data member QCanDbcFileParser::Error
+    #      QCanDbcFileParserPrivate::m_error
+    return QCanDbcFileParser.Error(self.uglySide.call(
+        'ritual_get_24QCanDbcFileParserPrivate7m_error',
+    ))
+
+  @m_errorString.GET
+  def _getM_errorString(self) -> str:
+    """
+    Reads Qt's data member 'QString QCanDbcFileParserPrivate::m_errorString'.
+    """
+    #  reads the data member QString QCanDbcFileParserPrivate::m_errorString
+    return self.uglySide.call(
+        'ritual_get_24QCanDbcFileParserPrivate13m_errorString',
+    )
+
+  @m_warnings.GET
+  def _getM_warnings(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QCanDbcFileParserPrivate::m_warnings'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QCanDbcFileParserPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QStringList QCanDbcFileParserPrivate::m_warnings
+    address = self.uglySide.call(
+        'ritual_get_24QCanDbcFileParserPrivate10m_warnings',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_lineOffset.GET
+  def _getM_lineOffset(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype
+    QCanDbcFileParserPrivate::m_lineOffset'.
+    """
+    #  reads the data member qsizetype QCanDbcFileParserPrivate::m_lineOffset
+    return self.uglySide.call(
+        'ritual_get_24QCanDbcFileParserPrivate12m_lineOffset',
+    )
+
+  @m_isProcessingMessage.GET
+  def _getM_isProcessingMessage(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QCanDbcFileParserPrivate::m_isProcessingMessage'.
+    """
+    #  reads the data member bool
+    #      QCanDbcFileParserPrivate::m_isProcessingMessage
+    return self.uglySide.call(
+        'ritual_get_24QCanDbcFileParserPrivate21m_isProcessingMessage',
+    )
+
+  @m_seenExtraData.GET
+  def _getM_seenExtraData(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCanDbcFileParserPrivate::m_seenExtraData'.
+    """
+    #  reads the data member bool QCanDbcFileParserPrivate::m_seenExtraData
+    return self.uglySide.call(
+        'ritual_get_24QCanDbcFileParserPrivate15m_seenExtraData',
+    )
+
+  @m_currentMessage.GET
+  def _getM_currentMessage(self) -> QCanMessageDescription:
+    """
+    Reads Qt's data member 'QCanMessageDescription
+    QCanDbcFileParserPrivate::m_currentMessage' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QCanDbcFileParserPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QCanMessageDescription
+    #      QCanDbcFileParserPrivate::m_currentMessage
+    address = self.uglySide.call(
+        'ritual_get_24QCanDbcFileParserPrivate16m_currentMessage',
+    )
+    from . import QCanMessageDescription
+    return QCanMessageDescription._cuteInside(address, self)
 
   def getMessages(self) -> QList[QCanMessageDescription]:
     """
@@ -139,6 +255,127 @@ class QCanDbcFileParserPrivate(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_fileName.SET
+  def _setM_fileName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QCanDbcFileParserPrivate::m_fileName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_fileName', value, str)
+    #  writes the data member QString QCanDbcFileParserPrivate::m_fileName
+    self.uglySide.call(
+        'ritual_set_24QCanDbcFileParserPrivate10m_fileName', value,
+    )
+
+  @m_error.SET
+  def _setM_error(self, value: QCanDbcFileParser.Error) -> None:
+    """
+    Writes Qt's data member 'QCanDbcFileParser::Error
+    QCanDbcFileParserPrivate::m_error'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QCanDbcFileParser.Error):
+      raise TypeException('m_error', value, QCanDbcFileParser.Error)
+    #  writes the data member QCanDbcFileParser::Error
+    #      QCanDbcFileParserPrivate::m_error
+    self.uglySide.call(
+        'ritual_set_24QCanDbcFileParserPrivate7m_error', value.value,
+    )
+
+  @m_errorString.SET
+  def _setM_errorString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QCanDbcFileParserPrivate::m_errorString'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_errorString', value, str)
+    #  writes the data member QString QCanDbcFileParserPrivate::m_errorString
+    self.uglySide.call(
+        'ritual_set_24QCanDbcFileParserPrivate13m_errorString', value,
+    )
+
+  @m_warnings.SET
+  def _setM_warnings(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QCanDbcFileParserPrivate::m_warnings'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_warnings', value, QStringList)
+    #  writes the data member QStringList
+    #      QCanDbcFileParserPrivate::m_warnings
+    self.uglySide.call(
+        'ritual_set_24QCanDbcFileParserPrivate10m_warnings',
+        self._valueOf(value),
+    )
+
+  @m_lineOffset.SET
+  def _setM_lineOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype
+    QCanDbcFileParserPrivate::m_lineOffset'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lineOffset', value, int)
+    #  writes the data member qsizetype
+    #      QCanDbcFileParserPrivate::m_lineOffset
+    self.uglySide.call(
+        'ritual_set_24QCanDbcFileParserPrivate12m_lineOffset', value,
+    )
+
+  @m_isProcessingMessage.SET
+  def _setM_isProcessingMessage(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QCanDbcFileParserPrivate::m_isProcessingMessage'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isProcessingMessage', value, bool)
+    #  writes the data member bool
+    #      QCanDbcFileParserPrivate::m_isProcessingMessage
+    self.uglySide.call(
+        'ritual_set_24QCanDbcFileParserPrivate21m_isProcessingMessage',
+        value,
+    )
+
+  @m_seenExtraData.SET
+  def _setM_seenExtraData(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCanDbcFileParserPrivate::m_seenExtraData'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_seenExtraData', value, bool)
+    #  writes the data member bool QCanDbcFileParserPrivate::m_seenExtraData
+    self.uglySide.call(
+        'ritual_set_24QCanDbcFileParserPrivate15m_seenExtraData', value,
+    )
+
+  @m_currentMessage.SET
+  def _setM_currentMessage(self, value: QCanMessageDescription) -> None:
+    """
+    Writes Qt's data member 'QCanMessageDescription
+    QCanDbcFileParserPrivate::m_currentMessage'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QCanMessageDescription
+    if not isinstance(value, QCanMessageDescription):
+      raise TypeException('m_currentMessage', value, QCanMessageDescription)
+    #  writes the data member QCanMessageDescription
+    #      QCanDbcFileParserPrivate::m_currentMessage
+    self.uglySide.call(
+        'ritual_set_24QCanDbcFileParserPrivate16m_currentMessage',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -147,9 +384,59 @@ class QCanDbcFileParserPrivate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCanDbcFileParserPrivate:
+    """
+    Gives a new QCanDbcFileParserPrivate made by Qt's copy constructor: a C++
+    QCanDbcFileParserPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QCanDbcFileParserPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QCanDbcFileParserPrivate:
+    """As '__copy__': C++ copies a QCanDbcFileParserPrivate whole."""
+    return QCanDbcFileParserPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCanDbcFileParserPrivate::QCanDbcFileParserPrivate()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcandbcfileparserprivate.html
+    """
+    #  QCanDbcFileParserPrivate::QCanDbcFileParserPrivate()
+    self._noteCreation(QCanDbcFileParserPrivate, lambda: Rituals.call(
+        'ritual_ZN24QCanDbcFileParserPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QCanDbcFileParserPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCanDbcFileParserPrivate::QCanDbcFileParserPrivate(const
+    QCanDbcFileParserPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcandbcfileparserprivate.html
+
+    Parameters
+    ----------
+
+    other : QCanDbcFileParserPrivate
+      Passed on as a value: Qt reads the C++ QCanDbcFileParserPrivate, which
+      stays Python's own.
+    """
+    #  QCanDbcFileParserPrivate::QCanDbcFileParserPrivate(const
+    #      QCanDbcFileParserPrivate &other)
+    self._noteCreation(QCanDbcFileParserPrivate, lambda: Rituals.call(
+        'ritual_ZN24QCanDbcFileParserPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -14,10 +14,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QDBusArgumentPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QDBusDemarshaller(QDBusArgumentPrivate):
@@ -33,7 +40,9 @@ class QDBusDemarshaller(QDBusArgumentPrivate):
 
   Every function of Qt's QDBusDemarshaller that has a ritual and that Python
   can call so far, 1 name in all: 'close'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QDBusDemarshaller that Python can read are attributes, 1 in
+  all: 'parent'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -85,6 +94,12 @@ class QDBusDemarshaller(QDBusArgumentPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDBusDemarshaller, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  parent = Field()
 
   #  Virtual Variables
 
@@ -92,9 +107,31 @@ class QDBusDemarshaller(QDBusArgumentPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @parent.GET
+  def _getParent(self) -> Optional[QDBusDemarshaller]:
+    """
+    Reads Qt's data member 'QDBusDemarshaller * QDBusDemarshaller::parent'.
+    """
+    #  reads the data member QDBusDemarshaller * QDBusDemarshaller::parent
+    address = self.uglySide.call('ritual_get_17QDBusDemarshaller6parent')
+    return QDBusDemarshaller._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @parent.SET
+  def _setParent(self, value: QDBusDemarshaller) -> None:
+    """
+    Writes Qt's data member 'QDBusDemarshaller * QDBusDemarshaller::parent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QDBusDemarshaller, NoneType)):
+      raise TypeException('parent', value, QDBusDemarshaller, NoneType)
+    #  writes the data member QDBusDemarshaller * QDBusDemarshaller::parent
+    self.uglySide.call(
+        'ritual_set_17QDBusDemarshaller6parent', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

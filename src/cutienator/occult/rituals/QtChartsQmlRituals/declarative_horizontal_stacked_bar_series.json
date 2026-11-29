@@ -97,6 +97,12 @@
     ],
     "ritual_drop_DeclarativeHorizontalStackedBarSeries__QQmlListProperty_QObject": [
       "nothing", "address"
+    ],
+    "ritual_get_37DeclarativeHorizontalStackedBarSeries6m_axes": [
+      "address", "address"
+    ],
+    "ritual_set_37DeclarativeHorizontalStackedBarSeries6m_axes": [
+      "nothing", "address", "address"
     ]
   }
 }

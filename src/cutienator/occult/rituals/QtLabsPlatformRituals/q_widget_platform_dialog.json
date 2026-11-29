@@ -8,6 +8,8 @@
     "ritual_ZN21QWidgetPlatformDialog4showEP7QDialog6QFlagsIN2Qt10WindowTypeEENS3_14WindowModalityEP7QWindow": [
       "bool", "address", "int", "int", "address"
     ],
-    "ritual_ZN21QWidgetPlatformDialogD1Ev": ["nothing", "address"]
+    "ritual_ZN21QWidgetPlatformDialogD1Ev": ["nothing", "address"],
+    "ritual_ZN21QWidgetPlatformDialogC1Ev": ["address"],
+    "ritual_ZN21QWidgetPlatformDialogC1ERKS_": ["address", "address"]
   }
 }

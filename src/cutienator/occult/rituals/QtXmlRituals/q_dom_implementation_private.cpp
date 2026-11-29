@@ -81,3 +81,36 @@ void ritual_ZN25QDomImplementationPrivateD1Ev(
 
 #endif  // QT_CONFIG(dom)
 #endif  // QT_CONFIG(dom)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(dom)
+#if QT_CONFIG(dom)
+
+//  QDomImplementationPrivate::QDomImplementationPrivate(const
+//      QDomImplementationPrivate &other)
+extern "C" Q_DECL_EXPORT
+QDomImplementationPrivate *ritual_ZN25QDomImplementationPrivateC1ERKS_(
+    const QDomImplementationPrivate *other) {
+  return new QDomImplementationPrivate(*other);
+}
+
+//  reads the data member QAtomicInt QDomImplementationPrivate::ref
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_25QDomImplementationPrivate3ref(
+    QDomImplementationPrivate *self) {
+  return &self->ref;
+}
+
+//  writes the data member QAtomicInt QDomImplementationPrivate::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QDomImplementationPrivate3ref(
+    QDomImplementationPrivate *self,
+    const QAtomicInt *value) {
+  self->ref = *value;
+}
+
+#endif  // QT_CONFIG(dom)
+#endif  // QT_CONFIG(dom)

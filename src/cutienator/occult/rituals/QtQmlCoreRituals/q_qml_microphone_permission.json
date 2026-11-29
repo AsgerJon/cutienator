@@ -21,6 +21,12 @@
     "ritual_ZN24QQmlMicrophonePermission7requestEv": ["nothing", "address"],
     "ritual_take_QQmlMicrophonePermission": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_24QQmlMicrophonePermission12m_permission": [
+      "address", "address"
+    ],
+    "ritual_set_24QQmlMicrophonePermission12m_permission": [
+      "nothing", "address", "address"
     ]
   }
 }

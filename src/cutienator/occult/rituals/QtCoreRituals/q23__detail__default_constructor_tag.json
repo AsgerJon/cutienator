@@ -8,6 +8,9 @@
     "ritual_ZN3q236detail23default_constructor_tagC1Ev": ["address"],
     "ritual_ZN3q236detail23default_constructor_tagD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3q236detail23default_constructor_tagC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

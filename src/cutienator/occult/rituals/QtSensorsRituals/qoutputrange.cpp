@@ -42,3 +42,55 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_qoutputrange(QList<qoutputrange> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  qoutputrange::qoutputrange()
+extern "C" Q_DECL_EXPORT
+qoutputrange *ritual_ZN12qoutputrangeC1Ev() {
+  return new qoutputrange();
+}
+
+//  qoutputrange::qoutputrange(const qoutputrange &other)
+extern "C" Q_DECL_EXPORT
+qoutputrange *ritual_ZN12qoutputrangeC1ERKS_(const qoutputrange *other) {
+  return new qoutputrange(*other);
+}
+
+//  reads the data member qreal qoutputrange::minimum
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12qoutputrange7minimum(qoutputrange *self) {
+  return self->minimum;
+}
+
+//  writes the data member qreal qoutputrange::minimum
+extern "C" Q_DECL_EXPORT
+void ritual_set_12qoutputrange7minimum(qoutputrange *self, qreal value) {
+  self->minimum = value;
+}
+
+//  reads the data member qreal qoutputrange::maximum
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12qoutputrange7maximum(qoutputrange *self) {
+  return self->maximum;
+}
+
+//  writes the data member qreal qoutputrange::maximum
+extern "C" Q_DECL_EXPORT
+void ritual_set_12qoutputrange7maximum(qoutputrange *self, qreal value) {
+  self->maximum = value;
+}
+
+//  reads the data member qreal qoutputrange::accuracy
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12qoutputrange8accuracy(qoutputrange *self) {
+  return self->accuracy;
+}
+
+//  writes the data member qreal qoutputrange::accuracy
+extern "C" Q_DECL_EXPORT
+void ritual_set_12qoutputrange8accuracy(qoutputrange *self, qreal value) {
+  self->accuracy = value;
+}

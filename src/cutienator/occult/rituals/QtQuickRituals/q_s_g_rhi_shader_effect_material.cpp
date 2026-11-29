@@ -326,3 +326,213 @@ QSGMaterialType *ritual_own_ZNK26QSGRhiShaderEffectMaterial4typeEv(
     const QSGRhiShaderEffectMaterial *self) {
   return self->QSGRhiShaderEffectMaterial::type();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/QtGui>
+#include <QtGui/6.12.0/QtGui/rhi/qshader.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QSGRhiShaderEffectNode *
+//      QSGRhiShaderEffectMaterial::m_node
+extern "C" Q_DECL_EXPORT
+QSGRhiShaderEffectNode *ritual_get_26QSGRhiShaderEffectMaterial6m_node(
+    QSGRhiShaderEffectMaterial *self) {
+  return self->m_node;
+}
+
+//  writes the data member QSGRhiShaderEffectNode *
+//      QSGRhiShaderEffectMaterial::m_node
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSGRhiShaderEffectMaterial6m_node(
+    QSGRhiShaderEffectMaterial *self,
+    QSGRhiShaderEffectNode *value) {
+  self->m_node = value;
+}
+
+//  reads the data member QSGMaterialType *
+//      QSGRhiShaderEffectMaterial::m_materialType
+extern "C" Q_DECL_EXPORT
+QSGMaterialType *ritual_get_26QSGRhiShaderEffectMaterial14m_materialType(
+    QSGRhiShaderEffectMaterial *self) {
+  return self->m_materialType;
+}
+
+//  writes the data member QSGMaterialType *
+//      QSGRhiShaderEffectMaterial::m_materialType
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSGRhiShaderEffectMaterial14m_materialType(
+    QSGRhiShaderEffectMaterial *self,
+    QSGMaterialType *value) {
+  self->m_materialType = value;
+}
+
+//  reads the data member void *
+//      QSGRhiShaderEffectMaterial::m_materialTypeCacheKey
+extern "C" Q_DECL_EXPORT
+void *ritual_get_26QSGRhiShaderEffectMaterial22m_materialTypeCacheKey(
+    QSGRhiShaderEffectMaterial *self) {
+  return self->m_materialTypeCacheKey;
+}
+
+//  writes the data member void *
+//      QSGRhiShaderEffectMaterial::m_materialTypeCacheKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSGRhiShaderEffectMaterial22m_materialTypeCacheKey(
+    QSGRhiShaderEffectMaterial *self,
+    void *value) {
+  self->m_materialTypeCacheKey = value;
+}
+
+//  reads the data member QSGRhiShaderLinker
+//      QSGRhiShaderEffectMaterial::m_linker
+extern "C" Q_DECL_EXPORT
+QSGRhiShaderLinker *ritual_get_26QSGRhiShaderEffectMaterial8m_linker(
+    QSGRhiShaderEffectMaterial *self) {
+  return &self->m_linker;
+}
+
+//  writes the data member QSGRhiShaderLinker
+//      QSGRhiShaderEffectMaterial::m_linker
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSGRhiShaderEffectMaterial8m_linker(
+    QSGRhiShaderEffectMaterial *self,
+    const QSGRhiShaderLinker *value) {
+  self->m_linker = *value;
+}
+
+//  reads the data member QList<QSGTextureProvider *>
+//      QSGRhiShaderEffectMaterial::m_textureProviders
+extern "C" Q_DECL_EXPORT
+QList<QSGTextureProvider *> *ritual_get_26QSGRhiShaderEffectMaterial18m_textureProviders(
+    QSGRhiShaderEffectMaterial *self) {
+  return &self->m_textureProviders;
+}
+
+//  writes the data member QList<QSGTextureProvider *>
+//      QSGRhiShaderEffectMaterial::m_textureProviders
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSGRhiShaderEffectMaterial18m_textureProviders(
+    QSGRhiShaderEffectMaterial *self,
+    const QList<QSGTextureProvider *> *value) {
+  self->m_textureProviders = *value;
+}
+
+//  reads the data member bool
+//      QSGRhiShaderEffectMaterial::m_geometryUsesTextureSubRect
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QSGRhiShaderEffectMaterial28m_geometryUsesTextureSubRect(
+    QSGRhiShaderEffectMaterial *self) {
+  return self->m_geometryUsesTextureSubRect;
+}
+
+//  writes the data member bool
+//      QSGRhiShaderEffectMaterial::m_geometryUsesTextureSubRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSGRhiShaderEffectMaterial28m_geometryUsesTextureSubRect(
+    QSGRhiShaderEffectMaterial *self,
+    bool value) {
+  self->m_geometryUsesTextureSubRect = value;
+}
+
+//  reads the data member QSGShaderEffectNode::CullMode
+//      QSGRhiShaderEffectMaterial::m_cullMode
+extern "C" Q_DECL_EXPORT
+QSGShaderEffectNode::CullMode ritual_get_26QSGRhiShaderEffectMaterial10m_cullMode(
+    QSGRhiShaderEffectMaterial *self) {
+  return self->m_cullMode;
+}
+
+//  writes the data member QSGShaderEffectNode::CullMode
+//      QSGRhiShaderEffectMaterial::m_cullMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSGRhiShaderEffectMaterial10m_cullMode(
+    QSGRhiShaderEffectMaterial *self,
+    QSGShaderEffectNode::CullMode value) {
+  self->m_cullMode = value;
+}
+
+//  reads the data member bool
+//      QSGRhiShaderEffectMaterial::m_hasCustomVertexShader
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QSGRhiShaderEffectMaterial23m_hasCustomVertexShader(
+    QSGRhiShaderEffectMaterial *self) {
+  return self->m_hasCustomVertexShader;
+}
+
+//  writes the data member bool
+//      QSGRhiShaderEffectMaterial::m_hasCustomVertexShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSGRhiShaderEffectMaterial23m_hasCustomVertexShader(
+    QSGRhiShaderEffectMaterial *self,
+    bool value) {
+  self->m_hasCustomVertexShader = value;
+}
+
+//  reads the data member bool
+//      QSGRhiShaderEffectMaterial::m_hasCustomFragmentShader
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QSGRhiShaderEffectMaterial25m_hasCustomFragmentShader(
+    QSGRhiShaderEffectMaterial *self) {
+  return self->m_hasCustomFragmentShader;
+}
+
+//  writes the data member bool
+//      QSGRhiShaderEffectMaterial::m_hasCustomFragmentShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSGRhiShaderEffectMaterial25m_hasCustomFragmentShader(
+    QSGRhiShaderEffectMaterial *self,
+    bool value) {
+  self->m_hasCustomFragmentShader = value;
+}
+
+//  reads the data member QShader QSGRhiShaderEffectMaterial::m_vertexShader
+extern "C" Q_DECL_EXPORT
+QShader *ritual_get_26QSGRhiShaderEffectMaterial14m_vertexShader(
+    QSGRhiShaderEffectMaterial *self) {
+  return &self->m_vertexShader;
+}
+
+//  writes the data member QShader QSGRhiShaderEffectMaterial::m_vertexShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSGRhiShaderEffectMaterial14m_vertexShader(
+    QSGRhiShaderEffectMaterial *self,
+    const QShader *value) {
+  self->m_vertexShader = *value;
+}
+
+//  reads the data member QShader
+//      QSGRhiShaderEffectMaterial::m_fragmentShader
+extern "C" Q_DECL_EXPORT
+QShader *ritual_get_26QSGRhiShaderEffectMaterial16m_fragmentShader(
+    QSGRhiShaderEffectMaterial *self) {
+  return &self->m_fragmentShader;
+}
+
+//  writes the data member QShader
+//      QSGRhiShaderEffectMaterial::m_fragmentShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSGRhiShaderEffectMaterial16m_fragmentShader(
+    QSGRhiShaderEffectMaterial *self,
+    const QShader *value) {
+  self->m_fragmentShader = *value;
+}
+
+//  reads the data member QSGPlainTexture *
+//      QSGRhiShaderEffectMaterial::m_dummyTexture
+extern "C" Q_DECL_EXPORT
+QSGPlainTexture *ritual_get_26QSGRhiShaderEffectMaterial14m_dummyTexture(
+    QSGRhiShaderEffectMaterial *self) {
+  return self->m_dummyTexture;
+}
+
+//  writes the data member QSGPlainTexture *
+//      QSGRhiShaderEffectMaterial::m_dummyTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSGRhiShaderEffectMaterial14m_dummyTexture(
+    QSGRhiShaderEffectMaterial *self,
+    QSGPlainTexture *value) {
+  self->m_dummyTexture = value;
+}

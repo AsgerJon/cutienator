@@ -21,7 +21,7 @@ from ..cute import WAIT
 from . import QAbstractSocket, QSocketEngineHandler
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QObject
   from . import QAbstractSocketEngine, QNetworkProxy
@@ -66,6 +66,11 @@ class QSocks5SocketEngineHandler(QSocketEngineHandler):
     destructor: Python removes its C++ QSocks5SocketEngineHandler by it, and
     has no other use for it.
 
+  What has no ritual
+  ------------------
+
+  2 of the 5 functions Qt declares: 2 leans on 'QSocketEngineHandler.
+
   What to expect
   --------------
 
@@ -78,6 +83,9 @@ class QSocks5SocketEngineHandler(QSocketEngineHandler):
     is as in C++.
   - A function giving a QSocks5SocketEngineHandler back gives a copy the
     ritual made for Python, in a new cute QSocks5SocketEngineHandler.
+  - Each name of Qt's QSocks5SocketEngineHandler that has no cute function
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -129,6 +137,31 @@ class QSocks5SocketEngineHandler(QSocketEngineHandler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    - Qt's 'QSocks5SocketEngineHandler::QSocks5SocketEngineHandler()': leans
+      on 'QSocketEngineHandler::QSocketEngineHandler()', which Qt's source
+      does not mark for use from outside Qt and has no code for that could be
+      taken.
+    - Qt's 'QSocks5SocketEngineHandler::QSocks5SocketEngineHandler(const
+      QSocks5SocketEngineHandler &other)': leans on
+      'QSocketEngineHandler::~QSocketEngineHandler()', which Qt's source does
+      not mark for use from outside Qt and has no code for that could be
+      taken.
+    """
+    raise NotImplementedError(
+        "'QSocks5SocketEngineHandler.__init__' has no cute function yet. "
+        "Qt's 'QSocks5SocketEngineHandler::QSocks5SocketEngineHandler()': "
+        "leans on 'QSocketEngineHandler::QSocketEngineHandler()', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken. Qt's "
+        "'QSocks5SocketEngineHandler::QSocks5SocketEngineHandler(const "
+        "QSocks5SocketEngineHandler &other)': leans on "
+        "'QSocketEngineHandler::~QSocketEngineHandler()', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

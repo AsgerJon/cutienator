@@ -68,3 +68,58 @@ bool ritual_take_Qt3DRender_QDispatchComputePrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QDispatchComputePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int
+//      Qt3DRender::QDispatchComputePrivate::m_workGroupX
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender23QDispatchComputePrivate12m_workGroupX(
+    Qt3DRender::QDispatchComputePrivate *self) {
+  return self->m_workGroupX;
+}
+
+//  writes the data member int
+//      Qt3DRender::QDispatchComputePrivate::m_workGroupX
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender23QDispatchComputePrivate12m_workGroupX(
+    Qt3DRender::QDispatchComputePrivate *self,
+    int value) {
+  self->m_workGroupX = value;
+}
+
+//  reads the data member int
+//      Qt3DRender::QDispatchComputePrivate::m_workGroupY
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender23QDispatchComputePrivate12m_workGroupY(
+    Qt3DRender::QDispatchComputePrivate *self) {
+  return self->m_workGroupY;
+}
+
+//  writes the data member int
+//      Qt3DRender::QDispatchComputePrivate::m_workGroupY
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender23QDispatchComputePrivate12m_workGroupY(
+    Qt3DRender::QDispatchComputePrivate *self,
+    int value) {
+  self->m_workGroupY = value;
+}
+
+//  reads the data member int
+//      Qt3DRender::QDispatchComputePrivate::m_workGroupZ
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender23QDispatchComputePrivate12m_workGroupZ(
+    Qt3DRender::QDispatchComputePrivate *self) {
+  return self->m_workGroupZ;
+}
+
+//  writes the data member int
+//      Qt3DRender::QDispatchComputePrivate::m_workGroupZ
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender23QDispatchComputePrivate12m_workGroupZ(
+    Qt3DRender::QDispatchComputePrivate *self,
+    int value) {
+  self->m_workGroupZ = value;
+}

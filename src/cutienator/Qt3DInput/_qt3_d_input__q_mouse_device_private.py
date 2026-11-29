@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -40,7 +42,9 @@ class QMouseDevicePrivate(Qt3DInput.QAbstractPhysicalDevicePrivate):
 
   Every function of Qt's Qt3DInput::QMouseDevicePrivate that has a ritual and
   that Python can call so far, 1 name in all: 'q_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DInput::QMouseDevicePrivate that Python can read are attributes, 2 in
+  all: 'm_sensitivity', 'm_updateContinuously'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,6 +88,13 @@ class QMouseDevicePrivate(Qt3DInput.QAbstractPhysicalDevicePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::QMouseDevicePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_sensitivity = Field()
+  m_updateContinuously = Field()
 
   #  Virtual Variables
 
@@ -91,9 +102,64 @@ class QMouseDevicePrivate(Qt3DInput.QAbstractPhysicalDevicePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_sensitivity.GET
+  def _getM_sensitivity(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DInput::QMouseDevicePrivate::m_sensitivity'.
+    """
+    #  reads the data member float
+    #      Qt3DInput::QMouseDevicePrivate::m_sensitivity
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput19QMouseDevicePrivate13m_sensitivity',
+    )
+
+  @m_updateContinuously.GET
+  def _getM_updateContinuously(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DInput::QMouseDevicePrivate::m_updateContinuously'.
+    """
+    #  reads the data member bool
+    #      Qt3DInput::QMouseDevicePrivate::m_updateContinuously
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput19QMouseDevicePrivate20m_updateContinuously',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sensitivity.SET
+  def _setM_sensitivity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DInput::QMouseDevicePrivate::m_sensitivity'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_sensitivity', value, int, float)
+    #  writes the data member float
+    #      Qt3DInput::QMouseDevicePrivate::m_sensitivity
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput19QMouseDevicePrivate13m_sensitivity', value,
+    )
+
+  @m_updateContinuously.SET
+  def _setM_updateContinuously(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DInput::QMouseDevicePrivate::m_updateContinuously'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_updateContinuously', value, bool)
+    #  writes the data member bool
+    #      Qt3DInput::QMouseDevicePrivate::m_updateContinuously
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput19QMouseDevicePrivate20m_updateContinuously',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

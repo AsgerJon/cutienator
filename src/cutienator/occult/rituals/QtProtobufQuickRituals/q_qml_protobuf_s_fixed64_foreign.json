@@ -8,6 +8,8 @@
     "ritual_ZN27QQmlProtobufSFixed64Foreign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN27QQmlProtobufSFixed64ForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN27QQmlProtobufSFixed64ForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN27QQmlProtobufSFixed64ForeignC1Ev": ["address"],
+    "ritual_ZN27QQmlProtobufSFixed64ForeignC1ERKS_": ["address", "address"]
   }
 }

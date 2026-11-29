@@ -16,13 +16,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
 
 
 class BufferManager(CuteMixin, metaclass=MetaCute):
@@ -34,21 +34,18 @@ class BufferManager(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DRender::Render::BufferManager that has a ritual
-  and that Python can call so far, 3 names in all: 'addDirtyBuffer',
-  'addBufferReference', 'removeBufferReference'. It can be made from Python,
-  in 1 way; see '__init__'.
+  and that Python can call so far, 5 names in all: 'addDirtyBuffer',
+  'takeDirtyBuffers', 'addBufferReference', 'removeBufferReference',
+  'takeBuffersToRelease'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's Qt3DRender::Render::BufferManager that
+  Python can read are attributes, 1 in all: 'm_dirtyBuffers'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'Qt3DRender::Render::BufferManager::~BufferManager()': the
     destructor: Python never removes a C++ Qt3DRender::Render::BufferManager.
-  - Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DRender::Render::BufferManager::takeDirtyBuffers()': gives a type
-    Python has no way to take yet.
-  - Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DRender::Render::BufferManager::takeBuffersToRelease()': gives a type
-    Python has no way to take yet.
 
   What to expect
   --------------
@@ -61,9 +58,6 @@ class BufferManager(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DRender::Render::BufferManager.
-  - Each name of Qt's Qt3DRender::Render::BufferManager that has no cute
-    function yet, 'takeBuffersToRelease', 'takeDirtyBuffers', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -83,6 +77,12 @@ class BufferManager(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::BufferManager, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_dirtyBuffers = Field()
 
   #  Virtual Variables
 
@@ -90,9 +90,43 @@ class BufferManager(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_dirtyBuffers.GET
+  def _getM_dirtyBuffers(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Reads Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::BufferManager::m_dirtyBuffers' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DRender::Render::BufferManager. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DRender::Render::BufferManager::m_dirtyBuffers
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render13BufferManager14m_dirtyBuffers',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dirtyBuffers.SET
+  def _setM_dirtyBuffers(self, value: QList[Qt3DCore.QNodeId]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::BufferManager::m_dirtyBuffers'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.QNodeId](value)
+    if not isinstance(value, QList[Qt3DCore.QNodeId]):
+      raise TypeException('m_dirtyBuffers', value, QList[Qt3DCore.QNodeId])
+    #  writes the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DRender::Render::BufferManager::m_dirtyBuffers
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render13BufferManager14m_dirtyBuffers',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -166,6 +200,27 @@ class BufferManager(CuteMixin, metaclass=MetaCute):
         self._valueOf(bufferId),
     )
 
+  def takeDirtyBuffers(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Calls Qt's 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::BufferManager::takeDirtyBuffers()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-buffermanager.html
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QNodeId]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Qt3DCore::QNodeId>
+    #      Qt3DRender::Render::BufferManager::takeDirtyBuffers()
+    address = self.uglySide.call(
+        'ritual_ZN10Qt3DRender6Render13BufferManager16takeDirtyBuffersEv',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteOwning(address)
+
   @overload(WAIT['Qt3DCore.QNodeId'])
   def addBufferReference(self, bufferId: Qt3DCore.QNodeId) -> None:
     """
@@ -216,28 +271,24 @@ class BufferManager(CuteMixin, metaclass=MetaCute):
         self._valueOf(bufferId),
     )
 
-  @staticmethod
-  def takeBuffersToRelease(*__, **_) -> Never:
+  def takeBuffersToRelease(self) -> QList[Qt3DCore.QNodeId]:
     """
-    Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DRender::Render::BufferManager::takeBuffersToRelease()': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.BufferManager.takeBuffersToRelease' has no cute "
-        "function yet. Qt's 'QList<Qt3DCore::QNodeId> "
-        "Qt3DRender::Render::BufferManager::takeBuffersToRelease()': gives "
-        "a type Python has no way to take yet.")
+    Calls Qt's 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::BufferManager::takeBuffersToRelease()'.
 
-  @staticmethod
-  def takeDirtyBuffers(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-buffermanager.html
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QNodeId]
+      A new cute list around the copy Qt gave back. Python owns it.
     """
-    Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DRender::Render::BufferManager::takeDirtyBuffers()': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.BufferManager.takeDirtyBuffers' has no cute "
-        "function yet. Qt's 'QList<Qt3DCore::QNodeId> "
-        "Qt3DRender::Render::BufferManager::takeDirtyBuffers()': gives a "
-        "type Python has no way to take yet.")
+    #  QList<Qt3DCore::QNodeId>
+    #      Qt3DRender::Render::BufferManager::takeBuffersToRelease()
+    address = self.uglySide.call(
+        'ritual_ZN10Qt3DRender6Render13BufferManager20takeBuffersToReleaseE'
+        'v',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteOwning(address)

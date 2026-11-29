@@ -7,6 +7,28 @@
   "sigils": {
     "ritual_ZN3QV44Heap27ArgumentsObjectOffsetStructD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV44Heap27ArgumentsObjectOffsetStructC1Ev": ["address"],
+    "ritual_ZN3QV44Heap27ArgumentsObjectOffsetStructC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV44Heap27ArgumentsObjectOffsetStruct12fullyCreated": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV44Heap27ArgumentsObjectOffsetStruct12fullyCreated": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV44Heap27ArgumentsObjectOffsetStruct8argCount": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV44Heap27ArgumentsObjectOffsetStruct8argCount": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV44Heap27ArgumentsObjectOffsetStruct6mapped": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_3QV44Heap27ArgumentsObjectOffsetStruct6mapped": [
+      "nothing", "address", "unsigned long long"
     ]
   }
 }

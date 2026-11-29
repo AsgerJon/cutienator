@@ -461,3 +461,268 @@ void ritual_ZN15QPdfViewPrivate20updateDocumentLayoutEv(
     QPdfViewPrivate *self) {
   self->updateDocumentLayout();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qmargins.h>
+#include <QtCore/qobjectdefs.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QPdfView * QPdfViewPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QPdfView *ritual_get_15QPdfViewPrivate5q_ptr(QPdfViewPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QPdfView * QPdfViewPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPdfViewPrivate5q_ptr(
+    QPdfViewPrivate *self,
+    QPdfView *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member QPdfPageNavigator *
+//      QPdfViewPrivate::m_pageNavigator
+extern "C" Q_DECL_EXPORT
+QPdfPageNavigator *ritual_get_15QPdfViewPrivate15m_pageNavigator(
+    QPdfViewPrivate *self) {
+  return self->m_pageNavigator;
+}
+
+//  writes the data member QPdfPageNavigator *
+//      QPdfViewPrivate::m_pageNavigator
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPdfViewPrivate15m_pageNavigator(
+    QPdfViewPrivate *self,
+    QPdfPageNavigator *value) {
+  self->m_pageNavigator = value;
+}
+
+//  reads the data member QPdfPageRenderer * QPdfViewPrivate::m_pageRenderer
+extern "C" Q_DECL_EXPORT
+QPdfPageRenderer *ritual_get_15QPdfViewPrivate14m_pageRenderer(
+    QPdfViewPrivate *self) {
+  return self->m_pageRenderer;
+}
+
+//  writes the data member QPdfPageRenderer * QPdfViewPrivate::m_pageRenderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPdfViewPrivate14m_pageRenderer(
+    QPdfViewPrivate *self,
+    QPdfPageRenderer *value) {
+  self->m_pageRenderer = value;
+}
+
+//  reads the data member QPdfView::PageMode QPdfViewPrivate::m_pageMode
+extern "C" Q_DECL_EXPORT
+QPdfView::PageMode ritual_get_15QPdfViewPrivate10m_pageMode(
+    QPdfViewPrivate *self) {
+  return self->m_pageMode;
+}
+
+//  writes the data member QPdfView::PageMode QPdfViewPrivate::m_pageMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPdfViewPrivate10m_pageMode(
+    QPdfViewPrivate *self,
+    QPdfView::PageMode value) {
+  self->m_pageMode = value;
+}
+
+//  reads the data member QPdfView::ZoomMode QPdfViewPrivate::m_zoomMode
+extern "C" Q_DECL_EXPORT
+QPdfView::ZoomMode ritual_get_15QPdfViewPrivate10m_zoomMode(
+    QPdfViewPrivate *self) {
+  return self->m_zoomMode;
+}
+
+//  writes the data member QPdfView::ZoomMode QPdfViewPrivate::m_zoomMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPdfViewPrivate10m_zoomMode(
+    QPdfViewPrivate *self,
+    QPdfView::ZoomMode value) {
+  self->m_zoomMode = value;
+}
+
+//  reads the data member qreal QPdfViewPrivate::m_zoomFactor
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_15QPdfViewPrivate12m_zoomFactor(QPdfViewPrivate *self) {
+  return self->m_zoomFactor;
+}
+
+//  writes the data member qreal QPdfViewPrivate::m_zoomFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPdfViewPrivate12m_zoomFactor(
+    QPdfViewPrivate *self,
+    qreal value) {
+  self->m_zoomFactor = value;
+}
+
+//  reads the data member int QPdfViewPrivate::m_currentSearchResultIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QPdfViewPrivate26m_currentSearchResultIndex(
+    QPdfViewPrivate *self) {
+  return self->m_currentSearchResultIndex;
+}
+
+//  writes the data member int QPdfViewPrivate::m_currentSearchResultIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPdfViewPrivate26m_currentSearchResultIndex(
+    QPdfViewPrivate *self,
+    int value) {
+  self->m_currentSearchResultIndex = value;
+}
+
+//  reads the data member int QPdfViewPrivate::m_pageSpacing
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QPdfViewPrivate13m_pageSpacing(QPdfViewPrivate *self) {
+  return self->m_pageSpacing;
+}
+
+//  writes the data member int QPdfViewPrivate::m_pageSpacing
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPdfViewPrivate13m_pageSpacing(
+    QPdfViewPrivate *self,
+    int value) {
+  self->m_pageSpacing = value;
+}
+
+//  reads the data member QMargins QPdfViewPrivate::m_documentMargins
+extern "C" Q_DECL_EXPORT
+QMargins *ritual_get_15QPdfViewPrivate17m_documentMargins(
+    QPdfViewPrivate *self) {
+  return &self->m_documentMargins;
+}
+
+//  writes the data member QMargins QPdfViewPrivate::m_documentMargins
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPdfViewPrivate17m_documentMargins(
+    QPdfViewPrivate *self,
+    const QMargins *value) {
+  self->m_documentMargins = *value;
+}
+
+//  reads the data member bool QPdfViewPrivate::m_blockPageScrolling
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QPdfViewPrivate20m_blockPageScrolling(
+    QPdfViewPrivate *self) {
+  return self->m_blockPageScrolling;
+}
+
+//  writes the data member bool QPdfViewPrivate::m_blockPageScrolling
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPdfViewPrivate20m_blockPageScrolling(
+    QPdfViewPrivate *self,
+    bool value) {
+  self->m_blockPageScrolling = value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QPdfViewPrivate::m_documentStatusChangedConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_15QPdfViewPrivate33m_documentStatusChangedConnection(
+    QPdfViewPrivate *self) {
+  return &self->m_documentStatusChangedConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QPdfViewPrivate::m_documentStatusChangedConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPdfViewPrivate33m_documentStatusChangedConnection(
+    QPdfViewPrivate *self,
+    const QMetaObject::Connection *value) {
+  self->m_documentStatusChangedConnection = *value;
+}
+
+//  reads the data member QRect QPdfViewPrivate::m_viewport
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_15QPdfViewPrivate10m_viewport(QPdfViewPrivate *self) {
+  return &self->m_viewport;
+}
+
+//  writes the data member QRect QPdfViewPrivate::m_viewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPdfViewPrivate10m_viewport(
+    QPdfViewPrivate *self,
+    const QRect *value) {
+  self->m_viewport = *value;
+}
+
+//  reads the data member QHash<int, QImage> QPdfViewPrivate::m_pageCache
+extern "C" Q_DECL_EXPORT
+QHash<int, QImage> *ritual_get_15QPdfViewPrivate11m_pageCache(
+    QPdfViewPrivate *self) {
+  return &self->m_pageCache;
+}
+
+//  writes the data member QHash<int, QImage> QPdfViewPrivate::m_pageCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPdfViewPrivate11m_pageCache(
+    QPdfViewPrivate *self,
+    const QHash<int, QImage> *value) {
+  self->m_pageCache = *value;
+}
+
+//  reads the data member QList<int> QPdfViewPrivate::m_cachedPagesLRU
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_15QPdfViewPrivate16m_cachedPagesLRU(
+    QPdfViewPrivate *self) {
+  return &self->m_cachedPagesLRU;
+}
+
+//  writes the data member QList<int> QPdfViewPrivate::m_cachedPagesLRU
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPdfViewPrivate16m_cachedPagesLRU(
+    QPdfViewPrivate *self,
+    const QList<int> *value) {
+  self->m_cachedPagesLRU = *value;
+}
+
+//  reads the data member int QPdfViewPrivate::m_pageCacheLimit
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QPdfViewPrivate16m_pageCacheLimit(QPdfViewPrivate *self) {
+  return self->m_pageCacheLimit;
+}
+
+//  writes the data member int QPdfViewPrivate::m_pageCacheLimit
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPdfViewPrivate16m_pageCacheLimit(
+    QPdfViewPrivate *self,
+    int value) {
+  self->m_pageCacheLimit = value;
+}
+
+//  reads the data member DocumentLayout QPdfViewPrivate::m_documentLayout
+extern "C" Q_DECL_EXPORT
+QPdfViewPrivate::DocumentLayout *ritual_get_15QPdfViewPrivate16m_documentLayout(
+    QPdfViewPrivate *self) {
+  return &self->m_documentLayout;
+}
+
+//  writes the data member DocumentLayout QPdfViewPrivate::m_documentLayout
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPdfViewPrivate16m_documentLayout(
+    QPdfViewPrivate *self,
+    const QPdfViewPrivate::DocumentLayout *value) {
+  self->m_documentLayout = *value;
+}
+
+//  reads the data member qreal QPdfViewPrivate::m_screenResolution
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_15QPdfViewPrivate18m_screenResolution(
+    QPdfViewPrivate *self) {
+  return self->m_screenResolution;
+}
+
+//  writes the data member qreal QPdfViewPrivate::m_screenResolution
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPdfViewPrivate18m_screenResolution(
+    QPdfViewPrivate *self,
+    qreal value) {
+  self->m_screenResolution = value;
+}

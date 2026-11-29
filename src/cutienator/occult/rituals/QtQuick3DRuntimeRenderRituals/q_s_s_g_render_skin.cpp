@@ -24,3 +24,21 @@ extern "C" Q_DECL_EXPORT
 QByteArray *ritual_ZN14QSSGRenderSkin8boneDataEv(QSSGRenderSkin *self) {
   return &(self->boneData());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member quint32 QSSGRenderSkin::boneCount
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_14QSSGRenderSkin9boneCount(QSSGRenderSkin *self) {
+  return self->boneCount;
+}
+
+//  writes the data member quint32 QSSGRenderSkin::boneCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSSGRenderSkin9boneCount(
+    QSSGRenderSkin *self,
+    quint32 value) {
+  self->boneCount = value;
+}

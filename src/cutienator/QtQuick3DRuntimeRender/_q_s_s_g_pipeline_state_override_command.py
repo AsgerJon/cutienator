@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -49,7 +50,7 @@ class QSSGPipelineStateOverrideCommand(QSSGCommand):
 
   Every function of Qt's QSSGPipelineStateOverrideCommand that has a ritual
   and that Python can call so far, 1 name in all: 'addDebug'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -115,6 +116,18 @@ class QSSGPipelineStateOverrideCommand(QSSGCommand):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGPipelineStateOverrideCommand:
+    """
+    Gives a new QSSGPipelineStateOverrideCommand made by Qt's copy
+    constructor: a C++ QSSGPipelineStateOverrideCommand of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QSSGPipelineStateOverrideCommand(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGPipelineStateOverrideCommand:
+    """As '__copy__': C++ copies a QSSGPipelineStateOverrideCommand whole."""
+    return QSSGPipelineStateOverrideCommand(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -133,6 +146,33 @@ class QSSGPipelineStateOverrideCommand(QSSGCommand):
     self._noteCreation(
         QSSGPipelineStateOverrideCommand, lambda: Rituals.call(
             'ritual_ZN32QSSGPipelineStateOverrideCommandC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGPipelineStateOverrideCommand) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGPipelineStateOverrideCommand::QSSGPipelineStateOverrideCommand(const
+    QSSGPipelineStateOverrideCommand &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgpipelinestateoverridecommand.html
+
+    Parameters
+    ----------
+
+    other : QSSGPipelineStateOverrideCommand
+      Passed on as a value: Qt reads the C++
+      QSSGPipelineStateOverrideCommand, which stays Python's own.
+    """
+    #  QSSGPipelineStateOverrideCommand::
+    #      QSSGPipelineStateOverrideCommand(const
+    #      QSSGPipelineStateOverrideCommand &other)
+    self._noteCreation(
+        QSSGPipelineStateOverrideCommand, lambda: Rituals.call(
+            'ritual_ZN32QSSGPipelineStateOverrideCommandC1ERKS_',
+            self._valueOf(other),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,6 +15,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
 from ..QtCore import QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -37,9 +40,8 @@ class QQuickMessageDialogImplAttachedPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QQuickMessageDialogImplAttachedPrivate that has a
-  ritual and that Python can call so far, 1 name in all: 'q_func'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  ritual and that Python can call so far, 1 name in all: 'q_func'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,6 +103,23 @@ class QQuickMessageDialogImplAttachedPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQuickMessageDialogImplAttachedPrivate::
+    QQuickMessageDialogImplAttachedPrivate()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickmessagedialogimplattachedprivate.html
+    """
+    #  QQuickMessageDialogImplAttachedPrivate::
+    #      QQuickMessageDialogImplAttachedPrivate()
+    self._noteCreation(
+        QQuickMessageDialogImplAttachedPrivate, lambda: Rituals.call(
+            'ritual_ZN38QQuickMessageDialogImplAttachedPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

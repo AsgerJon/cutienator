@@ -15,11 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -41,6 +43,14 @@ class ComplexString(QV4.Heap.String):
   Every function of Qt's QV4::Heap::ComplexString that has a ritual and that
   Python can call so far, 1 name in all: 'init'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QV4::Heap::ComplexString that Python can read are
+  attributes, 3 in all: 'left', 'right', 'len'; see the section 'NAMESPACE'.
+
+  What has no ritual
+  ------------------
+
+  1 of the 3 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
 
   What to expect
   --------------
@@ -53,6 +63,9 @@ class ComplexString(QV4.Heap.String):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::ComplexString.
+  - Each name of Qt's QV4::Heap::ComplexString that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -72,6 +85,14 @@ class ComplexString(QV4.Heap.String):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Heap::ComplexString, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  left = Field()
+  right = Field()
+  len = Field()
 
   #  Virtual Variables
 
@@ -79,9 +100,76 @@ class ComplexString(QV4.Heap.String):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @left.GET
+  def _getLeft(self) -> Optional[QV4.Heap.String]:
+    """
+    Reads Qt's data member 'QV4::Heap::String *
+    QV4::Heap::ComplexString::left'.
+    """
+    #  reads the data member String * QV4::Heap::ComplexString::left
+    address = self.uglySide.call('ritual_get_3QV44Heap13ComplexString4left')
+    return QV4.Heap.String._cuteAt(address)
+
+  @right.GET
+  def _getRight(self) -> Optional[QV4.Heap.String]:
+    """
+    Reads Qt's data member 'QV4::Heap::String *
+    QV4::Heap::ComplexString::right'.
+    """
+    #  reads the data member String * QV4::Heap::ComplexString::right
+    address = self.uglySide.call('ritual_get_3QV44Heap13ComplexString5right')
+    return QV4.Heap.String._cuteAt(address)
+
+  @len.GET
+  def _getLen(self) -> int:
+    """
+    Reads Qt's data member 'int QV4::Heap::ComplexString::len'.
+    """
+    #  reads the data member int QV4::Heap::ComplexString::len
+    return self.uglySide.call('ritual_get_3QV44Heap13ComplexString3len')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @left.SET
+  def _setLeft(self, value: QV4.Heap.String) -> None:
+    """
+    Writes Qt's data member 'QV4::Heap::String *
+    QV4::Heap::ComplexString::left'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Heap.String, NoneType)):
+      raise TypeException('left', value, QV4.Heap.String, NoneType)
+    #  writes the data member String * QV4::Heap::ComplexString::left
+    self.uglySide.call(
+        'ritual_set_3QV44Heap13ComplexString4left', self._addressOf(value),
+    )
+
+  @right.SET
+  def _setRight(self, value: QV4.Heap.String) -> None:
+    """
+    Writes Qt's data member 'QV4::Heap::String *
+    QV4::Heap::ComplexString::right'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Heap.String, NoneType)):
+      raise TypeException('right', value, QV4.Heap.String, NoneType)
+    #  writes the data member String * QV4::Heap::ComplexString::right
+    self.uglySide.call(
+        'ritual_set_3QV44Heap13ComplexString5right', self._addressOf(value),
+    )
+
+  @len.SET
+  def _setLen(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QV4::Heap::ComplexString::len'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('len', value, int)
+    #  writes the data member int QV4::Heap::ComplexString::len
+    self.uglySide.call('ritual_set_3QV44Heap13ComplexString3len', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,6 +182,19 @@ class ComplexString(QV4.Heap.String):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::Heap::ComplexString::ComplexString()': the compiler refuses
+    its ritual as it would be written here: call to deleted function
+    'operator new'.
+    """
+    raise NotImplementedError(
+        "'QV4.Heap.ComplexString.__init__' has no cute function yet. Qt's "
+        "'QV4::Heap::ComplexString::ComplexString()': the compiler refuses "
+        "its ritual as it would be written here: call to deleted function "
+        "'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

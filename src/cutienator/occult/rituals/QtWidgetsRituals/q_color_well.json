@@ -64,6 +64,14 @@
     ],
     "ritual_own_ZN10QColorWell9dropEventEP10QDropEvent": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_10QColorWell6values": ["address", "address"],
+    "ritual_set_10QColorWell6values": ["nothing", "address", "address"],
+    "ritual_get_10QColorWell12mousePressed": ["bool", "address"],
+    "ritual_set_10QColorWell12mousePressed": ["nothing", "address", "bool"],
+    "ritual_get_10QColorWell8pressPos": ["address", "address"],
+    "ritual_set_10QColorWell8pressPos": ["nothing", "address", "address"],
+    "ritual_get_10QColorWell10oldCurrent": ["address", "address"],
+    "ritual_set_10QColorWell10oldCurrent": ["nothing", "address", "address"]
   }
 }

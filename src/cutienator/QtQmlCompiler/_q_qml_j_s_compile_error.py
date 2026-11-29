@@ -14,13 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
 from ..QtQml import QQmlJS
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
 
 
 class QQmlJSCompileError(CuteMixin, metaclass=MetaCute):
@@ -36,16 +38,14 @@ class QQmlJSCompileError(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlJSCompileError that has a ritual and that Python
-  can call so far, 3 names in all: 'print', 'augment', 'appendDiagnostic'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  can call so far, 4 names in all: 'print', 'augment', 'appendDiagnostics',
+  'appendDiagnostic'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QQmlJSCompileError that Python can read are
+  attributes, 1 in all: 'message'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QQmlJSCompileError::appendDiagnostics(const QString
-    &inputFileName, const QList<QQmlJS::DiagnosticMessage> &diagnostics)':
-    names 'QList<QQmlJS::DiagnosticMessage>', which has no cute class yet.
   - Qt's 'QQmlJSCompileError::~QQmlJSCompileError()': the destructor: Python
     removes its C++ QQmlJSCompileError by it, and has no other use for it.
 
@@ -61,9 +61,6 @@ class QQmlJSCompileError(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQmlJSCompileError back gives a copy the ritual made
     for Python, in a new cute QQmlJSCompileError.
-  - Each name of Qt's QQmlJSCompileError that has no cute function yet,
-    'appendDiagnostics', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -88,12 +85,26 @@ class QQmlJSCompileError(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJSCompileError, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  message = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @message.GET
+  def _getMessage(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSCompileError::message'.
+    """
+    #  reads the data member QString QQmlJSCompileError::message
+    return self.uglySide.call('ritual_get_18QQmlJSCompileError7message')
 
   @overload(str)
   def augment(self, contextErrorMessage: str) -> QQmlJSCompileError:
@@ -128,6 +139,17 @@ class QQmlJSCompileError(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @message.SET
+  def _setMessage(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSCompileError::message'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('message', value, str)
+    #  writes the data member QString QQmlJSCompileError::message
+    self.uglySide.call('ritual_set_18QQmlJSCompileError7message', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -136,9 +158,59 @@ class QQmlJSCompileError(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlJSCompileError:
+    """
+    Gives a new QQmlJSCompileError made by Qt's copy constructor: a C++
+    QQmlJSCompileError of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlJSCompileError(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlJSCompileError:
+    """As '__copy__': C++ copies a QQmlJSCompileError whole."""
+    return QQmlJSCompileError(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJSCompileError::QQmlJSCompileError()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljscompileerror.html#QQmlJSCompileError
+    """
+    #  QQmlJSCompileError::QQmlJSCompileError()
+    self._noteCreation(QQmlJSCompileError, lambda: Rituals.call(
+        'ritual_ZN18QQmlJSCompileErrorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlJSCompileError) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJSCompileError::QQmlJSCompileError(const QQmlJSCompileError
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljscompileerror.html#QQmlJSCompileError
+
+    Parameters
+    ----------
+
+    other : QQmlJSCompileError
+      Passed on as a value: Qt reads the C++ QQmlJSCompileError, which stays
+      Python's own.
+    """
+    #  QQmlJSCompileError::QQmlJSCompileError(const QQmlJSCompileError
+    #      &other)
+    self._noteCreation(QQmlJSCompileError, lambda: Rituals.call(
+        'ritual_ZN18QQmlJSCompileErrorC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -168,6 +240,39 @@ class QQmlJSCompileError(CuteMixin, metaclass=MetaCute):
     """
     #  void QQmlJSCompileError::print()
     self.uglySide.call('ritual_ZN18QQmlJSCompileError5printEv')
+
+  @overload(str, QList[WAIT['QQmlJS.DiagnosticMessage']])
+  def appendDiagnostics(
+      self,
+      inputFileName: str,
+      diagnostics: QList[QQmlJS.DiagnosticMessage],
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlJSCompileError::appendDiagnostics(const QString
+    &inputFileName, const QList<QQmlJS::DiagnosticMessage> &diagnostics)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljscompileerror.html#appendDiagnostics
+
+    Parameters
+    ----------
+
+    inputFileName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    diagnostics : QList[QQmlJS.DiagnosticMessage]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QQmlJSCompileError::appendDiagnostics(const QString
+    #      &inputFileName, const QList<QQmlJS::DiagnosticMessage>
+    #      &diagnostics)
+    self.uglySide.call(
+        'ritual_ZN18QQmlJSCompileError17appendDiagnosticsERK7QStringRK5QLis'
+        'tIN6QQmlJS17DiagnosticMessageEE',
+        inputFileName, self._valueOf(diagnostics),
+    )
 
   @overload(str, WAIT['QQmlJS.DiagnosticMessage'])
   def appendDiagnostic(
@@ -199,17 +304,3 @@ class QQmlJSCompileError(CuteMixin, metaclass=MetaCute):
         'JS17DiagnosticMessageE',
         inputFileName, self._valueOf(diagnostic),
     )
-
-  @staticmethod
-  def appendDiagnostics(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlJSCompileError::appendDiagnostics(const QString
-    &inputFileName, const QList<QQmlJS::DiagnosticMessage> &diagnostics)':
-    names 'QList<QQmlJS::DiagnosticMessage>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSCompileError.appendDiagnostics' has no cute function yet. "
-        "Qt's 'void QQmlJSCompileError::appendDiagnostics(const QString "
-        "&inputFileName, const QList<QQmlJS::DiagnosticMessage> "
-        "&diagnostics)': names 'QList<QQmlJS::DiagnosticMessage>', which "
-        "has no cute class yet.")

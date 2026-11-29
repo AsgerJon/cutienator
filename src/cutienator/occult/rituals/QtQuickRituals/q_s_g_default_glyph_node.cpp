@@ -1071,3 +1071,195 @@ void ritual_own_ZN19QSGDefaultGlyphNode7recycleEv(
     QSGDefaultGlyphNode *self) {
   self->QSGDefaultGlyphNode::recycle();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick/qsgnode.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QSGRenderContext * QSGDefaultGlyphNode::m_context
+extern "C" Q_DECL_EXPORT
+QSGRenderContext *ritual_get_19QSGDefaultGlyphNode9m_context(
+    QSGDefaultGlyphNode *self) {
+  return self->m_context;
+}
+
+//  writes the data member QSGRenderContext * QSGDefaultGlyphNode::m_context
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGDefaultGlyphNode9m_context(
+    QSGDefaultGlyphNode *self,
+    QSGRenderContext *value) {
+  self->m_context = value;
+}
+
+//  reads the data member DefaultGlyphNodeType
+//      QSGDefaultGlyphNode::m_glyphNodeType
+extern "C" Q_DECL_EXPORT
+QSGDefaultGlyphNode::DefaultGlyphNodeType ritual_get_19QSGDefaultGlyphNode15m_glyphNodeType(
+    QSGDefaultGlyphNode *self) {
+  return self->m_glyphNodeType;
+}
+
+//  writes the data member DefaultGlyphNodeType
+//      QSGDefaultGlyphNode::m_glyphNodeType
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGDefaultGlyphNode15m_glyphNodeType(
+    QSGDefaultGlyphNode *self,
+    QSGDefaultGlyphNode::DefaultGlyphNodeType value) {
+  self->m_glyphNodeType = value;
+}
+
+//  reads the data member QList<QSGNode *>
+//      QSGDefaultGlyphNode::m_nodesToDelete
+extern "C" Q_DECL_EXPORT
+QList<QSGNode *> *ritual_get_19QSGDefaultGlyphNode15m_nodesToDelete(
+    QSGDefaultGlyphNode *self) {
+  return &self->m_nodesToDelete;
+}
+
+//  writes the data member QList<QSGNode *>
+//      QSGDefaultGlyphNode::m_nodesToDelete
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGDefaultGlyphNode15m_nodesToDelete(
+    QSGDefaultGlyphNode *self,
+    const QList<QSGNode *> *value) {
+  self->m_nodesToDelete = *value;
+}
+
+//  reads the data member uint QSGDefaultGlyphNode::m_dirtyGeometry
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QSGDefaultGlyphNode15m_dirtyGeometry(
+    QSGDefaultGlyphNode *self) {
+  return self->m_dirtyGeometry;
+}
+
+//  writes the data member uint QSGDefaultGlyphNode::m_dirtyGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGDefaultGlyphNode15m_dirtyGeometry(
+    QSGDefaultGlyphNode *self,
+    uint value) {
+  self->m_dirtyGeometry = value;
+}
+
+//  reads the data member uint QSGDefaultGlyphNode::m_recycled
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QSGDefaultGlyphNode10m_recycled(
+    QSGDefaultGlyphNode *self) {
+  return self->m_recycled;
+}
+
+//  writes the data member uint QSGDefaultGlyphNode::m_recycled
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGDefaultGlyphNode10m_recycled(
+    QSGDefaultGlyphNode *self,
+    uint value) {
+  self->m_recycled = value;
+}
+
+//  reads the data member AntialiasingMode
+//      QSGDefaultGlyphNode::m_preferredAntialiasingMode
+extern "C" Q_DECL_EXPORT
+QSGGlyphNode::AntialiasingMode ritual_get_19QSGDefaultGlyphNode27m_preferredAntialiasingMode(
+    QSGDefaultGlyphNode *self) {
+  return self->m_preferredAntialiasingMode;
+}
+
+//  writes the data member AntialiasingMode
+//      QSGDefaultGlyphNode::m_preferredAntialiasingMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGDefaultGlyphNode27m_preferredAntialiasingMode(
+    QSGDefaultGlyphNode *self,
+    QSGGlyphNode::AntialiasingMode value) {
+  self->m_preferredAntialiasingMode = value;
+}
+
+//  reads the data member QGlyphRun QSGDefaultGlyphNode::m_glyphs
+extern "C" Q_DECL_EXPORT
+QGlyphRun *ritual_get_19QSGDefaultGlyphNode8m_glyphs(
+    QSGDefaultGlyphNode *self) {
+  return &self->m_glyphs;
+}
+
+//  writes the data member QGlyphRun QSGDefaultGlyphNode::m_glyphs
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGDefaultGlyphNode8m_glyphs(
+    QSGDefaultGlyphNode *self,
+    const QGlyphRun *value) {
+  self->m_glyphs = *value;
+}
+
+//  reads the data member QPointF QSGDefaultGlyphNode::m_position
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_19QSGDefaultGlyphNode10m_position(
+    QSGDefaultGlyphNode *self) {
+  return &self->m_position;
+}
+
+//  writes the data member QPointF QSGDefaultGlyphNode::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGDefaultGlyphNode10m_position(
+    QSGDefaultGlyphNode *self,
+    const QPointF *value) {
+  self->m_position = *value;
+}
+
+//  reads the data member QColor QSGDefaultGlyphNode::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_19QSGDefaultGlyphNode7m_color(QSGDefaultGlyphNode *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QSGDefaultGlyphNode::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGDefaultGlyphNode7m_color(
+    QSGDefaultGlyphNode *self,
+    const QColor *value) {
+  self->m_color = *value;
+}
+
+//  reads the data member QQuickText::TextStyle QSGDefaultGlyphNode::m_style
+extern "C" Q_DECL_EXPORT
+QQuickText::TextStyle ritual_get_19QSGDefaultGlyphNode7m_style(
+    QSGDefaultGlyphNode *self) {
+  return self->m_style;
+}
+
+//  writes the data member QQuickText::TextStyle QSGDefaultGlyphNode::m_style
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGDefaultGlyphNode7m_style(
+    QSGDefaultGlyphNode *self,
+    QQuickText::TextStyle value) {
+  self->m_style = value;
+}
+
+//  reads the data member QColor QSGDefaultGlyphNode::m_styleColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_19QSGDefaultGlyphNode12m_styleColor(
+    QSGDefaultGlyphNode *self) {
+  return &self->m_styleColor;
+}
+
+//  writes the data member QColor QSGDefaultGlyphNode::m_styleColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGDefaultGlyphNode12m_styleColor(
+    QSGDefaultGlyphNode *self,
+    const QColor *value) {
+  self->m_styleColor = *value;
+}
+
+//  reads the data member QPointF QSGDefaultGlyphNode::m_baseLine
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_19QSGDefaultGlyphNode10m_baseLine(
+    QSGDefaultGlyphNode *self) {
+  return &self->m_baseLine;
+}
+
+//  writes the data member QPointF QSGDefaultGlyphNode::m_baseLine
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGDefaultGlyphNode10m_baseLine(
+    QSGDefaultGlyphNode *self,
+    const QPointF *value) {
+  self->m_baseLine = *value;
+}

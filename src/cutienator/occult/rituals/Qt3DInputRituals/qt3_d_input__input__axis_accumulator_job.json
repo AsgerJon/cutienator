@@ -8,6 +8,24 @@
     "ritual_ZN9Qt3DInput5Input18AxisAccumulatorJob12setDeltaTimeEf": [
       "nothing", "address", "float"
     ],
-    "ritual_ZN9Qt3DInput5Input18AxisAccumulatorJob3runEv": ["nothing", "address"]
+    "ritual_ZN9Qt3DInput5Input18AxisAccumulatorJob3runEv": ["nothing", "address"],
+    "ritual_get_9Qt3DInput5Input18AxisAccumulatorJob24m_axisAccumulatorManager": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input18AxisAccumulatorJob24m_axisAccumulatorManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input18AxisAccumulatorJob13m_axisManager": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input18AxisAccumulatorJob13m_axisManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input18AxisAccumulatorJob4m_dt": [
+      "float", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input18AxisAccumulatorJob4m_dt": [
+      "nothing", "address", "float"
+    ]
   }
 }

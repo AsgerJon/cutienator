@@ -9,7 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -27,8 +31,8 @@ class UnwrapHandler(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtPrivate::UnwrapHandler yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QtPrivate::UnwrapHandler yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -40,7 +44,7 @@ class UnwrapHandler(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 2 functions Qt declares: 1 a template.
+  1 of the 4 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -100,9 +104,59 @@ class UnwrapHandler(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> UnwrapHandler:
+    """
+    Gives a new QtPrivate::UnwrapHandler made by Qt's copy constructor: a C++
+    QtPrivate::UnwrapHandler of its own, which Python owns, holding what this
+    one holds.
+    """
+    return UnwrapHandler(self)
+
+  def __deepcopy__(self, memo: dict) -> UnwrapHandler:
+    """As '__copy__': C++ copies a QtPrivate::UnwrapHandler whole."""
+    return UnwrapHandler(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::UnwrapHandler::UnwrapHandler()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-unwraphandler.html#UnwrapHandler
+    """
+    #  QtPrivate::UnwrapHandler::UnwrapHandler()
+    self._noteCreation(UnwrapHandler, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate13UnwrapHandlerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: UnwrapHandler) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::UnwrapHandler::UnwrapHandler(const QtPrivate::UnwrapHandler
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-unwraphandler.html#UnwrapHandler
+
+    Parameters
+    ----------
+
+    other : UnwrapHandler
+      Passed on as a value: Qt reads the C++ QtPrivate::UnwrapHandler, which
+      stays Python's own.
+    """
+    #  QtPrivate::UnwrapHandler::UnwrapHandler(const QtPrivate::UnwrapHandler
+    #      &other)
+    self._noteCreation(UnwrapHandler, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate13UnwrapHandlerC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

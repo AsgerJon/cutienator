@@ -8,6 +8,8 @@
     "ritual_ZN24QEnvironmentLightForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN24QEnvironmentLightForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN24QEnvironmentLightForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN24QEnvironmentLightForeignC1Ev": ["address"],
+    "ritual_ZN24QEnvironmentLightForeignC1ERKS_": ["address", "address"]
   }
 }

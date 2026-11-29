@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtQuick import QQuickItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -56,7 +59,9 @@ class QDeclarativeCircleMapItemPrivate(CuteMixin, metaclass=MetaCute):
   'onGeoGeometryChanged', 'onItemGeometryChanged', 'updatePolish',
   'afterViewportChanged', 'updateMapItemPaintNode', 'contains',
   'updateCirclePath', 'crossEarthPole'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QDeclarativeCircleMapItemPrivate
+  that Python can read are attributes, 2 in all: 'm_circle', 'm_circlePath';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -220,12 +225,50 @@ class QDeclarativeCircleMapItemPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativeCircleMapItemPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_circle = Field()
+  m_circlePath = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_circle.GET
+  def _getM_circle(self) -> Optional[QDeclarativeCircleMapItem]:
+    """
+    Reads Qt's data member 'QDeclarativeCircleMapItem &
+    QDeclarativeCircleMapItemPrivate::m_circle'.
+    """
+    #  reads the data member QDeclarativeCircleMapItem &
+    #      QDeclarativeCircleMapItemPrivate::m_circle
+    address = self.uglySide.call(
+        'ritual_get_32QDeclarativeCircleMapItemPrivate8m_circle',
+    )
+    from . import QDeclarativeCircleMapItem
+    return QDeclarativeCircleMapItem._cuteAt(address)
+
+  @m_circlePath.GET
+  def _getM_circlePath(self) -> QList[QDoubleVector2D]:
+    """
+    Reads Qt's data member 'QList<QDoubleVector2D>
+    QDeclarativeCircleMapItemPrivate::m_circlePath' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QDeclarativeCircleMapItemPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QDoubleVector2D>
+    #      QDeclarativeCircleMapItemPrivate::m_circlePath
+    address = self.uglySide.call(
+        'ritual_get_32QDeclarativeCircleMapItemPrivate12m_circlePath',
+    )
+    from ..QtPositioning import QDoubleVector2D
+    return QList[QDoubleVector2D]._cuteInside(address, self)
 
   @overload(QPointF)
   def contains(self, point: QPointF) -> bool:
@@ -253,6 +296,25 @@ class QDeclarativeCircleMapItemPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_circlePath.SET
+  def _setM_circlePath(self, value: QList[QDoubleVector2D]) -> None:
+    """
+    Writes Qt's data member 'QList<QDoubleVector2D>
+    QDeclarativeCircleMapItemPrivate::m_circlePath'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QDoubleVector2D
+    if isinstance(value, (list, tuple)):
+      value = QList[QDoubleVector2D](value)
+    if not isinstance(value, QList[QDoubleVector2D]):
+      raise TypeException('m_circlePath', value, QList[QDoubleVector2D])
+    #  writes the data member QList<QDoubleVector2D>
+    #      QDeclarativeCircleMapItemPrivate::m_circlePath
+    self.uglySide.call(
+        'ritual_set_32QDeclarativeCircleMapItemPrivate12m_circlePath',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

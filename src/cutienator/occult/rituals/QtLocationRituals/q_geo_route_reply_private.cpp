@@ -51,3 +51,85 @@ QGeoRouteReplyPrivate *ritual_ZN21QGeoRouteReplyPrivateC1EN14QGeoRouteReply5Erro
     const QString *errorString) {
   return new QGeoRouteReplyPrivate(error, *errorString);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtLocation/qgeoroute.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QGeoRouteReply::Error QGeoRouteReplyPrivate::error
+extern "C" Q_DECL_EXPORT
+QGeoRouteReply::Error ritual_get_21QGeoRouteReplyPrivate5error(
+    QGeoRouteReplyPrivate *self) {
+  return self->error;
+}
+
+//  writes the data member QGeoRouteReply::Error QGeoRouteReplyPrivate::error
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGeoRouteReplyPrivate5error(
+    QGeoRouteReplyPrivate *self,
+    QGeoRouteReply::Error value) {
+  self->error = value;
+}
+
+//  reads the data member QString QGeoRouteReplyPrivate::errorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QGeoRouteReplyPrivate11errorString(
+    QGeoRouteReplyPrivate *self) {
+  return new QString(self->errorString);
+}
+
+//  writes the data member QString QGeoRouteReplyPrivate::errorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGeoRouteReplyPrivate11errorString(
+    QGeoRouteReplyPrivate *self,
+    const QString *value) {
+  self->errorString = *value;
+}
+
+//  reads the data member bool QGeoRouteReplyPrivate::isFinished
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QGeoRouteReplyPrivate10isFinished(
+    QGeoRouteReplyPrivate *self) {
+  return self->isFinished;
+}
+
+//  writes the data member bool QGeoRouteReplyPrivate::isFinished
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGeoRouteReplyPrivate10isFinished(
+    QGeoRouteReplyPrivate *self,
+    bool value) {
+  self->isFinished = value;
+}
+
+//  reads the data member QGeoRouteRequest QGeoRouteReplyPrivate::request
+extern "C" Q_DECL_EXPORT
+QGeoRouteRequest *ritual_get_21QGeoRouteReplyPrivate7request(
+    QGeoRouteReplyPrivate *self) {
+  return &self->request;
+}
+
+//  writes the data member QGeoRouteRequest QGeoRouteReplyPrivate::request
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGeoRouteReplyPrivate7request(
+    QGeoRouteReplyPrivate *self,
+    const QGeoRouteRequest *value) {
+  self->request = *value;
+}
+
+//  reads the data member QList<QGeoRoute> QGeoRouteReplyPrivate::routes
+extern "C" Q_DECL_EXPORT
+QList<QGeoRoute> *ritual_get_21QGeoRouteReplyPrivate6routes(
+    QGeoRouteReplyPrivate *self) {
+  return &self->routes;
+}
+
+//  writes the data member QList<QGeoRoute> QGeoRouteReplyPrivate::routes
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGeoRouteReplyPrivate6routes(
+    QGeoRouteReplyPrivate *self,
+    const QList<QGeoRoute> *value) {
+  self->routes = *value;
+}

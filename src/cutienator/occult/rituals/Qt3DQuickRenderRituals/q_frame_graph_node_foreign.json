@@ -8,6 +8,8 @@
     "ritual_ZN22QFrameGraphNodeForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN22QFrameGraphNodeForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN22QFrameGraphNodeForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN22QFrameGraphNodeForeignC1Ev": ["address"],
+    "ritual_ZN22QFrameGraphNodeForeignC1ERKS_": ["address", "address"]
   }
 }

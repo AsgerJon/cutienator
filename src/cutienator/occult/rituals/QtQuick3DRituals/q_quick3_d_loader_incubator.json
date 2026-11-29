@@ -19,6 +19,10 @@
     ],
     "ritual_own_ZN23QQuick3DLoaderIncubator15setInitialStateEP7QObject": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DLoaderIncubator8m_loader": ["address", "address"],
+    "ritual_set_23QQuick3DLoaderIncubator8m_loader": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -20,3 +20,57 @@ void ritual_ZN4QCss13StyleSelector7NodePtrD1Ev(
 
 #endif  // !defined(QT_NO_CSSPARSER)
 #endif  // QT_CONFIG(cssparser)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(cssparser)
+#if !defined(QT_NO_CSSPARSER)
+
+//  QCss::StyleSelector::NodePtr::NodePtr()
+extern "C" Q_DECL_EXPORT
+QCss::StyleSelector::NodePtr *ritual_ZN4QCss13StyleSelector7NodePtrC1Ev() {
+  return new QCss::StyleSelector::NodePtr();
+}
+
+//  QCss::StyleSelector::NodePtr::NodePtr(const QCss::StyleSelector::NodePtr
+//      &other)
+extern "C" Q_DECL_EXPORT
+QCss::StyleSelector::NodePtr *ritual_ZN4QCss13StyleSelector7NodePtrC1ERKS1_(
+    const QCss::StyleSelector::NodePtr *other) {
+  return new QCss::StyleSelector::NodePtr(*other);
+}
+
+//  reads the data member void * QCss::StyleSelector::NodePtr::ptr
+extern "C" Q_DECL_EXPORT
+void *ritual_get_4QCss13StyleSelector7NodePtr3ptr(
+    QCss::StyleSelector::NodePtr *self) {
+  return self->ptr;
+}
+
+//  writes the data member void * QCss::StyleSelector::NodePtr::ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QCss13StyleSelector7NodePtr3ptr(
+    QCss::StyleSelector::NodePtr *self,
+    void *value) {
+  self->ptr = value;
+}
+
+//  reads the data member int QCss::StyleSelector::NodePtr::id
+extern "C" Q_DECL_EXPORT
+int ritual_get_4QCss13StyleSelector7NodePtr2id(
+    QCss::StyleSelector::NodePtr *self) {
+  return self->id;
+}
+
+//  writes the data member int QCss::StyleSelector::NodePtr::id
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QCss13StyleSelector7NodePtr2id(
+    QCss::StyleSelector::NodePtr *self,
+    int value) {
+  self->id = value;
+}
+
+#endif  // !defined(QT_NO_CSSPARSER)
+#endif  // QT_CONFIG(cssparser)

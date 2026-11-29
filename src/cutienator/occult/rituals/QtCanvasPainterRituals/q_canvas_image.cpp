@@ -184,3 +184,43 @@ QDebug *ritual_Zls6QDebugRK12QCanvasImage(
   return new QDebug(operator<<(*a0, *a1));
 }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<QCanvasImage>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QCanvasImage> *ritual_list_make_QCanvasImage() {
+  return new QList<QCanvasImage>();
+}
+
+//  void QList<QCanvasImage>::append(const QCanvasImage &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QCanvasImage(
+    QList<QCanvasImage> *self,
+    const QCanvasImage *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QCanvasImage>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QCanvasImage(const QList<QCanvasImage> *self) {
+  return self->size();
+}
+
+//  const QCanvasImage &QList<QCanvasImage>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QCanvasImage *ritual_list_at_QCanvasImage(
+    const QList<QCanvasImage> *self,
+    long long index) {
+  return new QCanvasImage(self->at(index));
+}
+
+//  QList<QCanvasImage>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QCanvasImage(QList<QCanvasImage> *self) {
+  delete self;
+}

@@ -8,6 +8,15 @@
     "ritual_ZN3QV416ScopedStackFrameC1ERKNS_5ScopeEPNS_16ExecutionContextE": [
       "address", "address", "address"
     ],
-    "ritual_ZN3QV416ScopedStackFrameD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV416ScopedStackFrameD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV416ScopedStackFrameC1ERKS0_": ["address", "address"],
+    "ritual_get_3QV416ScopedStackFrame6engine": ["address", "address"],
+    "ritual_set_3QV416ScopedStackFrame6engine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV416ScopedStackFrame5frame": ["address", "address"],
+    "ritual_set_3QV416ScopedStackFrame5frame": [
+      "nothing", "address", "address"
+    ]
   }
 }

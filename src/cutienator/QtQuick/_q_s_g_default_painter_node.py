@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -59,7 +61,16 @@ class QSGDefaultPainterNode(QSGPainterNode):
   'fastFBOResizing', 'setTextureSize', 'textureSize', 'toImage', 'update',
   'paint', 'texture', 'updateTexture', 'updateGeometry',
   'updateRenderTarget', 'updateFBOSize'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QSGDefaultPainterNode that
+  Python can read are attributes, 27 in all: 'm_context',
+  'm_preferredRenderTarget', 'm_actualRenderTarget', 'm_item', 'm_image',
+  'm_texture', 'm_fbo', 'm_multisampledFbo', 'm_gl_device',
+  'm_wrapperTexture', 'm_fboSize', 'm_size', 'm_textureSize', 'm_dirtyRect',
+  'm_fillColor', 'm_contentsScale', 'm_dirtyContents', 'm_opaquePainting',
+  'm_linear_filtering', 'm_mipmapping', 'm_smoothPainting',
+  'm_extensionsChecked', 'm_multisamplingSupported', 'm_fastFBOResizing',
+  'm_dirtyGeometry', 'm_dirtyRenderTarget', 'm_dirtyTexture'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,12 +119,371 @@ class QSGDefaultPainterNode(QSGPainterNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGDefaultPainterNode, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_context = Field()
+  m_preferredRenderTarget = Field()
+  m_actualRenderTarget = Field()
+  m_item = Field()
+  m_image = Field()
+  m_texture = Field()
+  m_fbo = Field()
+  m_multisampledFbo = Field()
+  m_gl_device = Field()
+  m_wrapperTexture = Field()
+  m_fboSize = Field()
+  m_size = Field()
+  m_textureSize = Field()
+  m_dirtyRect = Field()
+  m_fillColor = Field()
+  m_contentsScale = Field()
+  m_dirtyContents = Field()
+  m_opaquePainting = Field()
+  m_linear_filtering = Field()
+  m_mipmapping = Field()
+  m_smoothPainting = Field()
+  m_extensionsChecked = Field()
+  m_multisamplingSupported = Field()
+  m_fastFBOResizing = Field()
+  m_dirtyGeometry = Field()
+  m_dirtyRenderTarget = Field()
+  m_dirtyTexture = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_context.GET
+  def _getM_context(self) -> Optional[QSGDefaultRenderContext]:
+    """
+    Reads Qt's data member 'QSGDefaultRenderContext *
+    QSGDefaultPainterNode::m_context'.
+    """
+    #  reads the data member QSGDefaultRenderContext *
+    #      QSGDefaultPainterNode::m_context
+    address = self.uglySide.call(
+        'ritual_get_21QSGDefaultPainterNode9m_context',
+    )
+    from . import QSGDefaultRenderContext
+    return QSGDefaultRenderContext._cuteAt(address)
+
+  @m_preferredRenderTarget.GET
+  def _getM_preferredRenderTarget(self) -> QQuickPaintedItem.RenderTarget:
+    """
+    Reads Qt's data member 'QQuickPaintedItem::RenderTarget
+    QSGDefaultPainterNode::m_preferredRenderTarget'.
+    """
+    #  reads the data member QQuickPaintedItem::RenderTarget
+    #      QSGDefaultPainterNode::m_preferredRenderTarget
+    return QQuickPaintedItem.RenderTarget(self.uglySide.call(
+        'ritual_get_21QSGDefaultPainterNode23m_preferredRenderTarget',
+    ))
+
+  @m_actualRenderTarget.GET
+  def _getM_actualRenderTarget(self) -> QQuickPaintedItem.RenderTarget:
+    """
+    Reads Qt's data member 'QQuickPaintedItem::RenderTarget
+    QSGDefaultPainterNode::m_actualRenderTarget'.
+    """
+    #  reads the data member QQuickPaintedItem::RenderTarget
+    #      QSGDefaultPainterNode::m_actualRenderTarget
+    return QQuickPaintedItem.RenderTarget(self.uglySide.call(
+        'ritual_get_21QSGDefaultPainterNode20m_actualRenderTarget',
+    ))
+
+  @m_item.GET
+  def _getM_item(self) -> Optional[QQuickPaintedItem]:
+    """
+    Reads Qt's data member 'QQuickPaintedItem *
+    QSGDefaultPainterNode::m_item'.
+    """
+    #  reads the data member QQuickPaintedItem *
+    #      QSGDefaultPainterNode::m_item
+    address = self.uglySide.call('ritual_get_21QSGDefaultPainterNode6m_item')
+    return QQuickPaintedItem._cuteAt(address)
+
+  @m_image.GET
+  def _getM_image(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage QSGDefaultPainterNode::m_image' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSGDefaultPainterNode. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QImage QSGDefaultPainterNode::m_image
+    address = self.uglySide.call(
+        'ritual_get_21QSGDefaultPainterNode7m_image',
+    )
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
+
+  @m_texture.GET
+  def _getM_texture(self) -> Optional[QSGPainterTexture]:
+    """
+    Reads Qt's data member 'QSGPainterTexture *
+    QSGDefaultPainterNode::m_texture'.
+    """
+    #  reads the data member QSGPainterTexture *
+    #      QSGDefaultPainterNode::m_texture
+    address = self.uglySide.call(
+        'ritual_get_21QSGDefaultPainterNode9m_texture',
+    )
+    from . import QSGPainterTexture
+    return QSGPainterTexture._cuteAt(address)
+
+  @m_fbo.GET
+  def _getM_fbo(self) -> Optional[QOpenGLFramebufferObject]:
+    """
+    Reads Qt's data member 'QOpenGLFramebufferObject *
+    QSGDefaultPainterNode::m_fbo'.
+    """
+    #  reads the data member QOpenGLFramebufferObject *
+    #      QSGDefaultPainterNode::m_fbo
+    address = self.uglySide.call('ritual_get_21QSGDefaultPainterNode5m_fbo')
+    from ..QtOpenGL import QOpenGLFramebufferObject
+    return QOpenGLFramebufferObject._cuteAt(address)
+
+  @m_multisampledFbo.GET
+  def _getM_multisampledFbo(self) -> Optional[QOpenGLFramebufferObject]:
+    """
+    Reads Qt's data member 'QOpenGLFramebufferObject *
+    QSGDefaultPainterNode::m_multisampledFbo'.
+    """
+    #  reads the data member QOpenGLFramebufferObject *
+    #      QSGDefaultPainterNode::m_multisampledFbo
+    address = self.uglySide.call(
+        'ritual_get_21QSGDefaultPainterNode17m_multisampledFbo',
+    )
+    from ..QtOpenGL import QOpenGLFramebufferObject
+    return QOpenGLFramebufferObject._cuteAt(address)
+
+  @m_gl_device.GET
+  def _getM_gl_device(self) -> Optional[QOpenGLPaintDevice]:
+    """
+    Reads Qt's data member 'QOpenGLPaintDevice *
+    QSGDefaultPainterNode::m_gl_device'.
+    """
+    #  reads the data member QOpenGLPaintDevice *
+    #      QSGDefaultPainterNode::m_gl_device
+    address = self.uglySide.call(
+        'ritual_get_21QSGDefaultPainterNode11m_gl_device',
+    )
+    from ..QtOpenGL import QOpenGLPaintDevice
+    return QOpenGLPaintDevice._cuteAt(address)
+
+  @m_wrapperTexture.GET
+  def _getM_wrapperTexture(self) -> Optional[QRhiTexture]:
+    """
+    Reads Qt's data member 'QRhiTexture *
+    QSGDefaultPainterNode::m_wrapperTexture'.
+    """
+    #  reads the data member QRhiTexture *
+    #      QSGDefaultPainterNode::m_wrapperTexture
+    address = self.uglySide.call(
+        'ritual_get_21QSGDefaultPainterNode16m_wrapperTexture',
+    )
+    from ..QtGui import QRhiTexture
+    return QRhiTexture._cuteAt(address)
+
+  @m_fboSize.GET
+  def _getM_fboSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QSGDefaultPainterNode::m_fboSize' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSGDefaultPainterNode. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QSize QSGDefaultPainterNode::m_fboSize
+    address = self.uglySide.call(
+        'ritual_get_21QSGDefaultPainterNode9m_fboSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_size.GET
+  def _getM_size(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QSGDefaultPainterNode::m_size' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSGDefaultPainterNode. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QSize QSGDefaultPainterNode::m_size
+    address = self.uglySide.call('ritual_get_21QSGDefaultPainterNode6m_size')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_textureSize.GET
+  def _getM_textureSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QSGDefaultPainterNode::m_textureSize' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGDefaultPainterNode. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSize QSGDefaultPainterNode::m_textureSize
+    address = self.uglySide.call(
+        'ritual_get_21QSGDefaultPainterNode13m_textureSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_dirtyRect.GET
+  def _getM_dirtyRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QSGDefaultPainterNode::m_dirtyRect' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGDefaultPainterNode. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRect QSGDefaultPainterNode::m_dirtyRect
+    address = self.uglySide.call(
+        'ritual_get_21QSGDefaultPainterNode11m_dirtyRect',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @m_fillColor.GET
+  def _getM_fillColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QSGDefaultPainterNode::m_fillColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGDefaultPainterNode. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor QSGDefaultPainterNode::m_fillColor
+    address = self.uglySide.call(
+        'ritual_get_21QSGDefaultPainterNode11m_fillColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_contentsScale.GET
+  def _getM_contentsScale(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSGDefaultPainterNode::m_contentsScale'.
+    """
+    #  reads the data member qreal QSGDefaultPainterNode::m_contentsScale
+    return self.uglySide.call(
+        'ritual_get_21QSGDefaultPainterNode15m_contentsScale',
+    )
+
+  @m_dirtyContents.GET
+  def _getM_dirtyContents(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGDefaultPainterNode::m_dirtyContents'.
+    """
+    #  reads the data member bool QSGDefaultPainterNode::m_dirtyContents
+    return self.uglySide.call(
+        'ritual_get_21QSGDefaultPainterNode15m_dirtyContents',
+    )
+
+  @m_opaquePainting.GET
+  def _getM_opaquePainting(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGDefaultPainterNode::m_opaquePainting'.
+    """
+    #  reads the data member bool QSGDefaultPainterNode::m_opaquePainting
+    return self.uglySide.call(
+        'ritual_get_21QSGDefaultPainterNode16m_opaquePainting',
+    )
+
+  @m_linear_filtering.GET
+  def _getM_linear_filtering(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGDefaultPainterNode::m_linear_filtering'.
+    """
+    #  reads the data member bool QSGDefaultPainterNode::m_linear_filtering
+    return self.uglySide.call(
+        'ritual_get_21QSGDefaultPainterNode18m_linear_filtering',
+    )
+
+  @m_mipmapping.GET
+  def _getM_mipmapping(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGDefaultPainterNode::m_mipmapping'.
+    """
+    #  reads the data member bool QSGDefaultPainterNode::m_mipmapping
+    return self.uglySide.call(
+        'ritual_get_21QSGDefaultPainterNode12m_mipmapping',
+    )
+
+  @m_smoothPainting.GET
+  def _getM_smoothPainting(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGDefaultPainterNode::m_smoothPainting'.
+    """
+    #  reads the data member bool QSGDefaultPainterNode::m_smoothPainting
+    return self.uglySide.call(
+        'ritual_get_21QSGDefaultPainterNode16m_smoothPainting',
+    )
+
+  @m_extensionsChecked.GET
+  def _getM_extensionsChecked(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGDefaultPainterNode::m_extensionsChecked'.
+    """
+    #  reads the data member bool QSGDefaultPainterNode::m_extensionsChecked
+    return self.uglySide.call(
+        'ritual_get_21QSGDefaultPainterNode19m_extensionsChecked',
+    )
+
+  @m_multisamplingSupported.GET
+  def _getM_multisamplingSupported(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSGDefaultPainterNode::m_multisamplingSupported'.
+    """
+    #  reads the data member bool
+    #      QSGDefaultPainterNode::m_multisamplingSupported
+    return self.uglySide.call(
+        'ritual_get_21QSGDefaultPainterNode24m_multisamplingSupported',
+    )
+
+  @m_fastFBOResizing.GET
+  def _getM_fastFBOResizing(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGDefaultPainterNode::m_fastFBOResizing'.
+    """
+    #  reads the data member bool QSGDefaultPainterNode::m_fastFBOResizing
+    return self.uglySide.call(
+        'ritual_get_21QSGDefaultPainterNode17m_fastFBOResizing',
+    )
+
+  @m_dirtyGeometry.GET
+  def _getM_dirtyGeometry(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGDefaultPainterNode::m_dirtyGeometry'.
+    """
+    #  reads the data member bool QSGDefaultPainterNode::m_dirtyGeometry
+    return self.uglySide.call(
+        'ritual_get_21QSGDefaultPainterNode15m_dirtyGeometry',
+    )
+
+  @m_dirtyRenderTarget.GET
+  def _getM_dirtyRenderTarget(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGDefaultPainterNode::m_dirtyRenderTarget'.
+    """
+    #  reads the data member bool QSGDefaultPainterNode::m_dirtyRenderTarget
+    return self.uglySide.call(
+        'ritual_get_21QSGDefaultPainterNode19m_dirtyRenderTarget',
+    )
+
+  @m_dirtyTexture.GET
+  def _getM_dirtyTexture(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGDefaultPainterNode::m_dirtyTexture'.
+    """
+    #  reads the data member bool QSGDefaultPainterNode::m_dirtyTexture
+    return self.uglySide.call(
+        'ritual_get_21QSGDefaultPainterNode14m_dirtyTexture',
+    )
 
   def size(self) -> QSize:
     """
@@ -288,6 +658,412 @@ class QSGDefaultPainterNode(QSGPainterNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_context.SET
+  def _setM_context(self, value: QSGDefaultRenderContext) -> None:
+    """
+    Writes Qt's data member 'QSGDefaultRenderContext *
+    QSGDefaultPainterNode::m_context'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSGDefaultRenderContext
+    if not isinstance(value, (QSGDefaultRenderContext, NoneType)):
+      raise TypeException(
+          'm_context', value, QSGDefaultRenderContext, NoneType)
+    #  writes the data member QSGDefaultRenderContext *
+    #      QSGDefaultPainterNode::m_context
+    self.uglySide.call(
+        'ritual_set_21QSGDefaultPainterNode9m_context',
+        self._addressOf(value),
+    )
+
+  @m_preferredRenderTarget.SET
+  def _setM_preferredRenderTarget(
+      self,
+      value: QQuickPaintedItem.RenderTarget,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuickPaintedItem::RenderTarget
+    QSGDefaultPainterNode::m_preferredRenderTarget'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickPaintedItem.RenderTarget):
+      raise TypeException(
+          'm_preferredRenderTarget', value, QQuickPaintedItem.RenderTarget)
+    #  writes the data member QQuickPaintedItem::RenderTarget
+    #      QSGDefaultPainterNode::m_preferredRenderTarget
+    self.uglySide.call(
+        'ritual_set_21QSGDefaultPainterNode23m_preferredRenderTarget',
+        value.value,
+    )
+
+  @m_actualRenderTarget.SET
+  def _setM_actualRenderTarget(
+      self,
+      value: QQuickPaintedItem.RenderTarget,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuickPaintedItem::RenderTarget
+    QSGDefaultPainterNode::m_actualRenderTarget'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickPaintedItem.RenderTarget):
+      raise TypeException(
+          'm_actualRenderTarget', value, QQuickPaintedItem.RenderTarget)
+    #  writes the data member QQuickPaintedItem::RenderTarget
+    #      QSGDefaultPainterNode::m_actualRenderTarget
+    self.uglySide.call(
+        'ritual_set_21QSGDefaultPainterNode20m_actualRenderTarget',
+        value.value,
+    )
+
+  @m_item.SET
+  def _setM_item(self, value: QQuickPaintedItem) -> None:
+    """
+    Writes Qt's data member 'QQuickPaintedItem *
+    QSGDefaultPainterNode::m_item'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuickPaintedItem, NoneType)):
+      raise TypeException('m_item', value, QQuickPaintedItem, NoneType)
+    #  writes the data member QQuickPaintedItem *
+    #      QSGDefaultPainterNode::m_item
+    self.uglySide.call(
+        'ritual_set_21QSGDefaultPainterNode6m_item', self._addressOf(value),
+    )
+
+  @m_image.SET
+  def _setM_image(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage QSGDefaultPainterNode::m_image'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('m_image', value, QImage)
+    #  writes the data member QImage QSGDefaultPainterNode::m_image
+    self.uglySide.call(
+        'ritual_set_21QSGDefaultPainterNode7m_image', self._valueOf(value),
+    )
+
+  @m_texture.SET
+  def _setM_texture(self, value: QSGPainterTexture) -> None:
+    """
+    Writes Qt's data member 'QSGPainterTexture *
+    QSGDefaultPainterNode::m_texture'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSGPainterTexture
+    if not isinstance(value, (QSGPainterTexture, NoneType)):
+      raise TypeException('m_texture', value, QSGPainterTexture, NoneType)
+    #  writes the data member QSGPainterTexture *
+    #      QSGDefaultPainterNode::m_texture
+    self.uglySide.call(
+        'ritual_set_21QSGDefaultPainterNode9m_texture',
+        self._addressOf(value),
+    )
+
+  @m_fbo.SET
+  def _setM_fbo(self, value: QOpenGLFramebufferObject) -> None:
+    """
+    Writes Qt's data member 'QOpenGLFramebufferObject *
+    QSGDefaultPainterNode::m_fbo'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtOpenGL import QOpenGLFramebufferObject
+    if not isinstance(value, (QOpenGLFramebufferObject, NoneType)):
+      raise TypeException('m_fbo', value, QOpenGLFramebufferObject, NoneType)
+    #  writes the data member QOpenGLFramebufferObject *
+    #      QSGDefaultPainterNode::m_fbo
+    self.uglySide.call(
+        'ritual_set_21QSGDefaultPainterNode5m_fbo', self._addressOf(value),
+    )
+
+  @m_multisampledFbo.SET
+  def _setM_multisampledFbo(self, value: QOpenGLFramebufferObject) -> None:
+    """
+    Writes Qt's data member 'QOpenGLFramebufferObject *
+    QSGDefaultPainterNode::m_multisampledFbo'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtOpenGL import QOpenGLFramebufferObject
+    if not isinstance(value, (QOpenGLFramebufferObject, NoneType)):
+      raise TypeException(
+          'm_multisampledFbo', value, QOpenGLFramebufferObject, NoneType)
+    #  writes the data member QOpenGLFramebufferObject *
+    #      QSGDefaultPainterNode::m_multisampledFbo
+    self.uglySide.call(
+        'ritual_set_21QSGDefaultPainterNode17m_multisampledFbo',
+        self._addressOf(value),
+    )
+
+  @m_gl_device.SET
+  def _setM_gl_device(self, value: QOpenGLPaintDevice) -> None:
+    """
+    Writes Qt's data member 'QOpenGLPaintDevice *
+    QSGDefaultPainterNode::m_gl_device'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtOpenGL import QOpenGLPaintDevice
+    if not isinstance(value, (QOpenGLPaintDevice, NoneType)):
+      raise TypeException('m_gl_device', value, QOpenGLPaintDevice, NoneType)
+    #  writes the data member QOpenGLPaintDevice *
+    #      QSGDefaultPainterNode::m_gl_device
+    self.uglySide.call(
+        'ritual_set_21QSGDefaultPainterNode11m_gl_device',
+        self._addressOf(value),
+    )
+
+  @m_wrapperTexture.SET
+  def _setM_wrapperTexture(self, value: QRhiTexture) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture *
+    QSGDefaultPainterNode::m_wrapperTexture'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiTexture
+    if not isinstance(value, (QRhiTexture, NoneType)):
+      raise TypeException('m_wrapperTexture', value, QRhiTexture, NoneType)
+    #  writes the data member QRhiTexture *
+    #      QSGDefaultPainterNode::m_wrapperTexture
+    self.uglySide.call(
+        'ritual_set_21QSGDefaultPainterNode16m_wrapperTexture',
+        self._addressOf(value),
+    )
+
+  @m_fboSize.SET
+  def _setM_fboSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QSGDefaultPainterNode::m_fboSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_fboSize', value, QSize)
+    #  writes the data member QSize QSGDefaultPainterNode::m_fboSize
+    self.uglySide.call(
+        'ritual_set_21QSGDefaultPainterNode9m_fboSize', self._valueOf(value),
+    )
+
+  @m_size.SET
+  def _setM_size(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QSGDefaultPainterNode::m_size'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_size', value, QSize)
+    #  writes the data member QSize QSGDefaultPainterNode::m_size
+    self.uglySide.call(
+        'ritual_set_21QSGDefaultPainterNode6m_size', self._valueOf(value),
+    )
+
+  @m_textureSize.SET
+  def _setM_textureSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QSGDefaultPainterNode::m_textureSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_textureSize', value, QSize)
+    #  writes the data member QSize QSGDefaultPainterNode::m_textureSize
+    self.uglySide.call(
+        'ritual_set_21QSGDefaultPainterNode13m_textureSize',
+        self._valueOf(value),
+    )
+
+  @m_dirtyRect.SET
+  def _setM_dirtyRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QSGDefaultPainterNode::m_dirtyRect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_dirtyRect', value, QRect)
+    #  writes the data member QRect QSGDefaultPainterNode::m_dirtyRect
+    self.uglySide.call(
+        'ritual_set_21QSGDefaultPainterNode11m_dirtyRect',
+        self._valueOf(value),
+    )
+
+  @m_fillColor.SET
+  def _setM_fillColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QSGDefaultPainterNode::m_fillColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_fillColor', value, QColor)
+    #  writes the data member QColor QSGDefaultPainterNode::m_fillColor
+    self.uglySide.call(
+        'ritual_set_21QSGDefaultPainterNode11m_fillColor',
+        self._valueOf(value),
+    )
+
+  @m_contentsScale.SET
+  def _setM_contentsScale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSGDefaultPainterNode::m_contentsScale'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_contentsScale', value, int, float)
+    #  writes the data member qreal QSGDefaultPainterNode::m_contentsScale
+    self.uglySide.call(
+        'ritual_set_21QSGDefaultPainterNode15m_contentsScale', value,
+    )
+
+  @m_dirtyContents.SET
+  def _setM_dirtyContents(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSGDefaultPainterNode::m_dirtyContents'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dirtyContents', value, bool)
+    #  writes the data member bool QSGDefaultPainterNode::m_dirtyContents
+    self.uglySide.call(
+        'ritual_set_21QSGDefaultPainterNode15m_dirtyContents', value,
+    )
+
+  @m_opaquePainting.SET
+  def _setM_opaquePainting(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSGDefaultPainterNode::m_opaquePainting'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_opaquePainting', value, bool)
+    #  writes the data member bool QSGDefaultPainterNode::m_opaquePainting
+    self.uglySide.call(
+        'ritual_set_21QSGDefaultPainterNode16m_opaquePainting', value,
+    )
+
+  @m_linear_filtering.SET
+  def _setM_linear_filtering(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSGDefaultPainterNode::m_linear_filtering'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_linear_filtering', value, bool)
+    #  writes the data member bool QSGDefaultPainterNode::m_linear_filtering
+    self.uglySide.call(
+        'ritual_set_21QSGDefaultPainterNode18m_linear_filtering', value,
+    )
+
+  @m_mipmapping.SET
+  def _setM_mipmapping(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSGDefaultPainterNode::m_mipmapping'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_mipmapping', value, bool)
+    #  writes the data member bool QSGDefaultPainterNode::m_mipmapping
+    self.uglySide.call(
+        'ritual_set_21QSGDefaultPainterNode12m_mipmapping', value,
+    )
+
+  @m_smoothPainting.SET
+  def _setM_smoothPainting(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSGDefaultPainterNode::m_smoothPainting'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_smoothPainting', value, bool)
+    #  writes the data member bool QSGDefaultPainterNode::m_smoothPainting
+    self.uglySide.call(
+        'ritual_set_21QSGDefaultPainterNode16m_smoothPainting', value,
+    )
+
+  @m_extensionsChecked.SET
+  def _setM_extensionsChecked(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSGDefaultPainterNode::m_extensionsChecked'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_extensionsChecked', value, bool)
+    #  writes the data member bool QSGDefaultPainterNode::m_extensionsChecked
+    self.uglySide.call(
+        'ritual_set_21QSGDefaultPainterNode19m_extensionsChecked', value,
+    )
+
+  @m_multisamplingSupported.SET
+  def _setM_multisamplingSupported(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSGDefaultPainterNode::m_multisamplingSupported'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_multisamplingSupported', value, bool)
+    #  writes the data member bool
+    #      QSGDefaultPainterNode::m_multisamplingSupported
+    self.uglySide.call(
+        'ritual_set_21QSGDefaultPainterNode24m_multisamplingSupported',
+        value,
+    )
+
+  @m_fastFBOResizing.SET
+  def _setM_fastFBOResizing(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSGDefaultPainterNode::m_fastFBOResizing'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_fastFBOResizing', value, bool)
+    #  writes the data member bool QSGDefaultPainterNode::m_fastFBOResizing
+    self.uglySide.call(
+        'ritual_set_21QSGDefaultPainterNode17m_fastFBOResizing', value,
+    )
+
+  @m_dirtyGeometry.SET
+  def _setM_dirtyGeometry(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSGDefaultPainterNode::m_dirtyGeometry'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dirtyGeometry', value, bool)
+    #  writes the data member bool QSGDefaultPainterNode::m_dirtyGeometry
+    self.uglySide.call(
+        'ritual_set_21QSGDefaultPainterNode15m_dirtyGeometry', value,
+    )
+
+  @m_dirtyRenderTarget.SET
+  def _setM_dirtyRenderTarget(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSGDefaultPainterNode::m_dirtyRenderTarget'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dirtyRenderTarget', value, bool)
+    #  writes the data member bool QSGDefaultPainterNode::m_dirtyRenderTarget
+    self.uglySide.call(
+        'ritual_set_21QSGDefaultPainterNode19m_dirtyRenderTarget', value,
+    )
+
+  @m_dirtyTexture.SET
+  def _setM_dirtyTexture(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSGDefaultPainterNode::m_dirtyTexture'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dirtyTexture', value, bool)
+    #  writes the data member bool QSGDefaultPainterNode::m_dirtyTexture
+    self.uglySide.call(
+        'ritual_set_21QSGDefaultPainterNode14m_dirtyTexture', value,
+    )
 
   @overload(QQuickPaintedItem.RenderTarget)
   def setPreferredRenderTarget(

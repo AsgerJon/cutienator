@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..Qt3DCore import Qt3DCore
@@ -45,7 +47,9 @@ class BuildBlendTreesJob(Qt3DCore.QAspectJob):
   Every function of Qt's Qt3DAnimation::Animation::BuildBlendTreesJob that
   has a ritual and that Python can call so far, 3 names in all: 'setHandler',
   'handler', 'run'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  of another class that gives one back. The data members of Qt's
+  Qt3DAnimation::Animation::BuildBlendTreesJob that Python can read are
+  attributes, 1 in all: 'm_handler'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,12 +99,32 @@ class BuildBlendTreesJob(Qt3DCore.QAspectJob):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DAnimation::Animation::BuildBlendTreesJob,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_handler = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_handler.GET
+  def _getM_handler(self) -> Optional[Qt3DAnimation.Animation.Handler]:
+    """
+    Reads Qt's data member 'Qt3DAnimation::Animation::Handler *
+    Qt3DAnimation::Animation::BuildBlendTreesJob::m_handler'.
+    """
+    #  reads the data member Handler *
+    #      Qt3DAnimation::Animation::BuildBlendTreesJob::m_handler
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation18BuildBlendTreesJob9m_handler',
+    )
+    return Qt3DAnimation.Animation.Handler._cuteAt(address)
 
   def handler(self) -> Optional[Qt3DAnimation.Animation.Handler]:
     """
@@ -126,6 +150,23 @@ class BuildBlendTreesJob(Qt3DCore.QAspectJob):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_handler.SET
+  def _setM_handler(self, value: Qt3DAnimation.Animation.Handler) -> None:
+    """
+    Writes Qt's data member 'Qt3DAnimation::Animation::Handler *
+    Qt3DAnimation::Animation::BuildBlendTreesJob::m_handler'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DAnimation.Animation.Handler, NoneType)):
+      raise TypeException(
+          'm_handler', value, Qt3DAnimation.Animation.Handler, NoneType)
+    #  writes the data member Handler *
+    #      Qt3DAnimation::Animation::BuildBlendTreesJob::m_handler
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation18BuildBlendTreesJob9m_handler',
+        self._addressOf(value),
+    )
 
   @overload(WAIT['Qt3DAnimation.Animation.Handler'])
   @overload(NoneType)

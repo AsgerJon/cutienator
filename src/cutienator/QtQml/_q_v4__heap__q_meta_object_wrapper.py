@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QV4
@@ -50,12 +52,15 @@ class QMetaObjectWrapper(QV4.Heap.FunctionObject):
   Every function of Qt's QV4::Heap::QMetaObjectWrapper that has a ritual and
   that Python can call so far, 4 names in all: 'init', 'destroy',
   'metaObject', 'metaType'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QV4::Heap::QMetaObjectWrapper that Python can read are attributes, 2 in
+  all: 'm_metaObject', 'm_constructors'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
 
-  2 of the 6 functions Qt declares: 2 leans on 'QQmlPropertyData.
+  3 of the 7 functions Qt declares: 2 leans on 'QQmlPropertyData; 1 the
+  compiler refuses its ritual as it would be written here.
 
   What to expect
   --------------
@@ -69,8 +74,8 @@ class QMetaObjectWrapper(QV4.Heap.FunctionObject):
     is as in C++.
   - Python never removes the C++ QV4::Heap::QMetaObjectWrapper.
   - Each name of Qt's QV4::Heap::QMetaObjectWrapper that has no cute function
-    yet, 'createConstructors', 'ensureConstructorsCache', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    yet, '__init__', 'createConstructors', 'ensureConstructorsCache', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -90,12 +95,47 @@ class QMetaObjectWrapper(QV4.Heap.FunctionObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Heap::QMetaObjectWrapper, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_metaObject = Field()
+  m_constructors = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_metaObject.GET
+  def _getM_metaObject(self) -> Optional[QMetaObject]:
+    """
+    Reads Qt's data member 'const QMetaObject *
+    QV4::Heap::QMetaObjectWrapper::m_metaObject'.
+    """
+    #  reads the data member const QMetaObject *
+    #      QV4::Heap::QMetaObjectWrapper::m_metaObject
+    address = self.uglySide.call(
+        'ritual_get_3QV44Heap18QMetaObjectWrapper12m_metaObject',
+    )
+    from ..QtCore import QMetaObject
+    return QMetaObject._cuteAt(address)
+
+  @m_constructors.GET
+  def _getM_constructors(self) -> Optional[QQmlPropertyData]:
+    """
+    Reads Qt's data member 'const QQmlPropertyData *
+    QV4::Heap::QMetaObjectWrapper::m_constructors'.
+    """
+    #  reads the data member const QQmlPropertyData *
+    #      QV4::Heap::QMetaObjectWrapper::m_constructors
+    address = self.uglySide.call(
+        'ritual_get_3QV44Heap18QMetaObjectWrapper14m_constructors',
+    )
+    from . import QQmlPropertyData
+    return QQmlPropertyData._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -143,6 +183,41 @@ class QMetaObjectWrapper(QV4.Heap.FunctionObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_metaObject.SET
+  def _setM_metaObject(self, value: QMetaObject) -> None:
+    """
+    Writes Qt's data member 'const QMetaObject *
+    QV4::Heap::QMetaObjectWrapper::m_metaObject'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMetaObject
+    if not isinstance(value, (QMetaObject, NoneType)):
+      raise TypeException('m_metaObject', value, QMetaObject, NoneType)
+    #  writes the data member const QMetaObject *
+    #      QV4::Heap::QMetaObjectWrapper::m_metaObject
+    self.uglySide.call(
+        'ritual_set_3QV44Heap18QMetaObjectWrapper12m_metaObject',
+        self._addressOf(value, 'QMetaObject'),
+    )
+
+  @m_constructors.SET
+  def _setM_constructors(self, value: QQmlPropertyData) -> None:
+    """
+    Writes Qt's data member 'const QQmlPropertyData *
+    QV4::Heap::QMetaObjectWrapper::m_constructors'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQmlPropertyData
+    if not isinstance(value, (QQmlPropertyData, NoneType)):
+      raise TypeException(
+          'm_constructors', value, QQmlPropertyData, NoneType)
+    #  writes the data member const QQmlPropertyData *
+    #      QV4::Heap::QMetaObjectWrapper::m_constructors
+    self.uglySide.call(
+        'ritual_set_3QV44Heap18QMetaObjectWrapper14m_constructors',
+        self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -154,6 +229,19 @@ class QMetaObjectWrapper(QV4.Heap.FunctionObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::Heap::QMetaObjectWrapper::QMetaObjectWrapper()': the compiler
+    refuses its ritual as it would be written here: call to deleted function
+    'operator new'.
+    """
+    raise NotImplementedError(
+        "'QV4.Heap.QMetaObjectWrapper.__init__' has no cute function yet. "
+        "Qt's 'QV4::Heap::QMetaObjectWrapper::QMetaObjectWrapper()': the "
+        "compiler refuses its ritual as it would be written here: call to "
+        "deleted function 'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

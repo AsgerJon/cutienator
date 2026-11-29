@@ -1112,3 +1112,21 @@ extern "C" Q_DECL_EXPORT
 bool ritual_own_ZN10QSqlResult10nextResultEv(QSqlResult *self) {
   return static_cast<OwnQSqlResult *>(self)->OwnQSqlResult::nextResult();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSqlResultPrivate * QSqlResult::d_ptr
+extern "C" Q_DECL_EXPORT
+QSqlResultPrivate *ritual_get_10QSqlResult5d_ptr(QSqlResult *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QSqlResultPrivate * QSqlResult::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QSqlResult5d_ptr(
+    QSqlResult *self,
+    QSqlResultPrivate *value) {
+  self->d_ptr = value;
+}

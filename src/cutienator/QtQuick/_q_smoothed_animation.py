@@ -15,12 +15,15 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtQml import QAbstractAnimationJob
+from . import QQuickSmoothedAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QDebug
 else:
@@ -28,6 +31,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDebug = WAIT['QDebug']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSmoothedAnimation(QAbstractAnimationJob):
@@ -46,7 +53,12 @@ class QSmoothedAnimation(QAbstractAnimationJob):
   'prepareForRestart', 'clearTemplate', 'updateCurrentTime', 'updateState',
   'debugAnimation', 'easeFollow', 'recalc', 'delayedStop'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QSmoothedAnimation that Python can read are
+  attributes, 25 in all: 'to', 'velocity', 'userDuration',
+  'maximumEasingTime', 'reversingMode', 'initialVelocity', 'trackVelocity',
+  'target', 'initialValue', 'invert', 'finalDuration', 'a', 'd', 'tf', 'tp',
+  'td', 'vp', 'sp', 'sd', 'vi', 's', 'lastTime', 'skipUpdate',
+  'delayedStopTimer', 'animationTemplate'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,12 +111,277 @@ class QSmoothedAnimation(QAbstractAnimationJob):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSmoothedAnimation, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  to = Field()
+  velocity = Field()
+  userDuration = Field()
+  maximumEasingTime = Field()
+  reversingMode = Field()
+  initialVelocity = Field()
+  trackVelocity = Field()
+  target = Field()
+  initialValue = Field()
+  invert = Field()
+  finalDuration = Field()
+  a = Field()
+  d = Field()
+  tf = Field()
+  tp = Field()
+  td = Field()
+  vp = Field()
+  sp = Field()
+  sd = Field()
+  vi = Field()
+  s = Field()
+  lastTime = Field()
+  skipUpdate = Field()
+  delayedStopTimer = Field()
+  animationTemplate = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @to.GET
+  def _getTo(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSmoothedAnimation::to'.
+    """
+    #  reads the data member qreal QSmoothedAnimation::to
+    return self.uglySide.call('ritual_get_18QSmoothedAnimation2to')
+
+  @velocity.GET
+  def _getVelocity(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSmoothedAnimation::velocity'.
+    """
+    #  reads the data member qreal QSmoothedAnimation::velocity
+    return self.uglySide.call('ritual_get_18QSmoothedAnimation8velocity')
+
+  @userDuration.GET
+  def _getUserDuration(self) -> int:
+    """
+    Reads Qt's data member 'int QSmoothedAnimation::userDuration'.
+    """
+    #  reads the data member int QSmoothedAnimation::userDuration
+    return self.uglySide.call(
+        'ritual_get_18QSmoothedAnimation12userDuration',
+    )
+
+  @maximumEasingTime.GET
+  def _getMaximumEasingTime(self) -> int:
+    """
+    Reads Qt's data member 'int QSmoothedAnimation::maximumEasingTime'.
+    """
+    #  reads the data member int QSmoothedAnimation::maximumEasingTime
+    return self.uglySide.call(
+        'ritual_get_18QSmoothedAnimation17maximumEasingTime',
+    )
+
+  @reversingMode.GET
+  def _getReversingMode(self) -> QQuickSmoothedAnimation.ReversingMode:
+    """
+    Reads Qt's data member 'QQuickSmoothedAnimation::ReversingMode
+    QSmoothedAnimation::reversingMode'.
+    """
+    #  reads the data member QQuickSmoothedAnimation::ReversingMode
+    #      QSmoothedAnimation::reversingMode
+    return QQuickSmoothedAnimation.ReversingMode(self.uglySide.call(
+        'ritual_get_18QSmoothedAnimation13reversingMode',
+    ))
+
+  @initialVelocity.GET
+  def _getInitialVelocity(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSmoothedAnimation::initialVelocity'.
+    """
+    #  reads the data member qreal QSmoothedAnimation::initialVelocity
+    return self.uglySide.call(
+        'ritual_get_18QSmoothedAnimation15initialVelocity',
+    )
+
+  @trackVelocity.GET
+  def _getTrackVelocity(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSmoothedAnimation::trackVelocity'.
+    """
+    #  reads the data member qreal QSmoothedAnimation::trackVelocity
+    return self.uglySide.call(
+        'ritual_get_18QSmoothedAnimation13trackVelocity',
+    )
+
+  @target.GET
+  def _getTarget(self) -> QQmlProperty:
+    """
+    Reads Qt's data member 'QQmlProperty QSmoothedAnimation::target' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSmoothedAnimation. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QQmlProperty QSmoothedAnimation::target
+    address = self.uglySide.call('ritual_get_18QSmoothedAnimation6target')
+    from ..QtQml import QQmlProperty
+    return QQmlProperty._cuteInside(address, self)
+
+  @initialValue.GET
+  def _getInitialValue(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSmoothedAnimation::initialValue'.
+    """
+    #  reads the data member qreal QSmoothedAnimation::initialValue
+    return self.uglySide.call(
+        'ritual_get_18QSmoothedAnimation12initialValue',
+    )
+
+  @invert.GET
+  def _getInvert(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSmoothedAnimation::invert'.
+    """
+    #  reads the data member bool QSmoothedAnimation::invert
+    return self.uglySide.call('ritual_get_18QSmoothedAnimation6invert')
+
+  @finalDuration.GET
+  def _getFinalDuration(self) -> int:
+    """
+    Reads Qt's data member 'int QSmoothedAnimation::finalDuration'.
+    """
+    #  reads the data member int QSmoothedAnimation::finalDuration
+    return self.uglySide.call(
+        'ritual_get_18QSmoothedAnimation13finalDuration',
+    )
+
+  @a.GET
+  def _getA(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSmoothedAnimation::a'.
+    """
+    #  reads the data member qreal QSmoothedAnimation::a
+    return self.uglySide.call('ritual_get_18QSmoothedAnimation1a')
+
+  @d.GET
+  def _getD(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSmoothedAnimation::d'.
+    """
+    #  reads the data member qreal QSmoothedAnimation::d
+    return self.uglySide.call('ritual_get_18QSmoothedAnimation1d')
+
+  @tf.GET
+  def _getTf(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSmoothedAnimation::tf'.
+    """
+    #  reads the data member qreal QSmoothedAnimation::tf
+    return self.uglySide.call('ritual_get_18QSmoothedAnimation2tf')
+
+  @tp.GET
+  def _getTp(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSmoothedAnimation::tp'.
+    """
+    #  reads the data member qreal QSmoothedAnimation::tp
+    return self.uglySide.call('ritual_get_18QSmoothedAnimation2tp')
+
+  @td.GET
+  def _getTd(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSmoothedAnimation::td'.
+    """
+    #  reads the data member qreal QSmoothedAnimation::td
+    return self.uglySide.call('ritual_get_18QSmoothedAnimation2td')
+
+  @vp.GET
+  def _getVp(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSmoothedAnimation::vp'.
+    """
+    #  reads the data member qreal QSmoothedAnimation::vp
+    return self.uglySide.call('ritual_get_18QSmoothedAnimation2vp')
+
+  @sp.GET
+  def _getSp(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSmoothedAnimation::sp'.
+    """
+    #  reads the data member qreal QSmoothedAnimation::sp
+    return self.uglySide.call('ritual_get_18QSmoothedAnimation2sp')
+
+  @sd.GET
+  def _getSd(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSmoothedAnimation::sd'.
+    """
+    #  reads the data member qreal QSmoothedAnimation::sd
+    return self.uglySide.call('ritual_get_18QSmoothedAnimation2sd')
+
+  @vi.GET
+  def _getVi(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSmoothedAnimation::vi'.
+    """
+    #  reads the data member qreal QSmoothedAnimation::vi
+    return self.uglySide.call('ritual_get_18QSmoothedAnimation2vi')
+
+  @s.GET
+  def _getS(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSmoothedAnimation::s'.
+    """
+    #  reads the data member qreal QSmoothedAnimation::s
+    return self.uglySide.call('ritual_get_18QSmoothedAnimation1s')
+
+  @lastTime.GET
+  def _getLastTime(self) -> int:
+    """
+    Reads Qt's data member 'int QSmoothedAnimation::lastTime'.
+    """
+    #  reads the data member int QSmoothedAnimation::lastTime
+    return self.uglySide.call('ritual_get_18QSmoothedAnimation8lastTime')
+
+  @skipUpdate.GET
+  def _getSkipUpdate(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSmoothedAnimation::skipUpdate'.
+    """
+    #  reads the data member bool QSmoothedAnimation::skipUpdate
+    return self.uglySide.call('ritual_get_18QSmoothedAnimation10skipUpdate')
+
+  @delayedStopTimer.GET
+  def _getDelayedStopTimer(self) -> Optional[QSmoothedAnimationTimer]:
+    """
+    Reads Qt's data member 'QSmoothedAnimationTimer *
+    QSmoothedAnimation::delayedStopTimer'.
+    """
+    #  reads the data member QSmoothedAnimationTimer *
+    #      QSmoothedAnimation::delayedStopTimer
+    address = self.uglySide.call(
+        'ritual_get_18QSmoothedAnimation16delayedStopTimer',
+    )
+    from . import QSmoothedAnimationTimer
+    return QSmoothedAnimationTimer._cuteAt(address)
+
+  @animationTemplate.GET
+  def _getAnimationTemplate(
+      self,
+  ) -> Optional[QQuickSmoothedAnimationPrivate]:
+    """
+    Reads Qt's data member 'QQuickSmoothedAnimationPrivate *
+    QSmoothedAnimation::animationTemplate'.
+    """
+    #  reads the data member QQuickSmoothedAnimationPrivate *
+    #      QSmoothedAnimation::animationTemplate
+    address = self.uglySide.call(
+        'ritual_get_18QSmoothedAnimation17animationTemplate',
+    )
+    from . import QQuickSmoothedAnimationPrivate
+    return QQuickSmoothedAnimationPrivate._cuteAt(address)
 
   def duration(self) -> int:
     """
@@ -121,6 +398,321 @@ class QSmoothedAnimation(QAbstractAnimationJob):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @to.SET
+  def _setTo(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSmoothedAnimation::to'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('to', value, int, float)
+    #  writes the data member qreal QSmoothedAnimation::to
+    self.uglySide.call('ritual_set_18QSmoothedAnimation2to', value)
+
+  @velocity.SET
+  def _setVelocity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSmoothedAnimation::velocity'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('velocity', value, int, float)
+    #  writes the data member qreal QSmoothedAnimation::velocity
+    self.uglySide.call('ritual_set_18QSmoothedAnimation8velocity', value)
+
+  @userDuration.SET
+  def _setUserDuration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSmoothedAnimation::userDuration'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('userDuration', value, int)
+    #  writes the data member int QSmoothedAnimation::userDuration
+    self.uglySide.call(
+        'ritual_set_18QSmoothedAnimation12userDuration', value,
+    )
+
+  @maximumEasingTime.SET
+  def _setMaximumEasingTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSmoothedAnimation::maximumEasingTime'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maximumEasingTime', value, int)
+    #  writes the data member int QSmoothedAnimation::maximumEasingTime
+    self.uglySide.call(
+        'ritual_set_18QSmoothedAnimation17maximumEasingTime', value,
+    )
+
+  @reversingMode.SET
+  def _setReversingMode(
+      self,
+      value: QQuickSmoothedAnimation.ReversingMode,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuickSmoothedAnimation::ReversingMode
+    QSmoothedAnimation::reversingMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickSmoothedAnimation.ReversingMode):
+      raise TypeException(
+          'reversingMode', value, QQuickSmoothedAnimation.ReversingMode)
+    #  writes the data member QQuickSmoothedAnimation::ReversingMode
+    #      QSmoothedAnimation::reversingMode
+    self.uglySide.call(
+        'ritual_set_18QSmoothedAnimation13reversingMode', value.value,
+    )
+
+  @initialVelocity.SET
+  def _setInitialVelocity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSmoothedAnimation::initialVelocity'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('initialVelocity', value, int, float)
+    #  writes the data member qreal QSmoothedAnimation::initialVelocity
+    self.uglySide.call(
+        'ritual_set_18QSmoothedAnimation15initialVelocity', value,
+    )
+
+  @trackVelocity.SET
+  def _setTrackVelocity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSmoothedAnimation::trackVelocity'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('trackVelocity', value, int, float)
+    #  writes the data member qreal QSmoothedAnimation::trackVelocity
+    self.uglySide.call(
+        'ritual_set_18QSmoothedAnimation13trackVelocity', value,
+    )
+
+  @target.SET
+  def _setTarget(self, value: QQmlProperty) -> None:
+    """
+    Writes Qt's data member 'QQmlProperty QSmoothedAnimation::target'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlProperty
+    if not isinstance(value, QQmlProperty):
+      raise TypeException('target', value, QQmlProperty)
+    #  writes the data member QQmlProperty QSmoothedAnimation::target
+    self.uglySide.call(
+        'ritual_set_18QSmoothedAnimation6target', self._valueOf(value),
+    )
+
+  @initialValue.SET
+  def _setInitialValue(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSmoothedAnimation::initialValue'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('initialValue', value, int, float)
+    #  writes the data member qreal QSmoothedAnimation::initialValue
+    self.uglySide.call(
+        'ritual_set_18QSmoothedAnimation12initialValue', value,
+    )
+
+  @invert.SET
+  def _setInvert(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSmoothedAnimation::invert'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('invert', value, bool)
+    #  writes the data member bool QSmoothedAnimation::invert
+    self.uglySide.call('ritual_set_18QSmoothedAnimation6invert', value)
+
+  @finalDuration.SET
+  def _setFinalDuration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSmoothedAnimation::finalDuration'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('finalDuration', value, int)
+    #  writes the data member int QSmoothedAnimation::finalDuration
+    self.uglySide.call(
+        'ritual_set_18QSmoothedAnimation13finalDuration', value,
+    )
+
+  @a.SET
+  def _setA(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSmoothedAnimation::a'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('a', value, int, float)
+    #  writes the data member qreal QSmoothedAnimation::a
+    self.uglySide.call('ritual_set_18QSmoothedAnimation1a', value)
+
+  @d.SET
+  def _setD(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSmoothedAnimation::d'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('d', value, int, float)
+    #  writes the data member qreal QSmoothedAnimation::d
+    self.uglySide.call('ritual_set_18QSmoothedAnimation1d', value)
+
+  @tf.SET
+  def _setTf(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSmoothedAnimation::tf'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('tf', value, int, float)
+    #  writes the data member qreal QSmoothedAnimation::tf
+    self.uglySide.call('ritual_set_18QSmoothedAnimation2tf', value)
+
+  @tp.SET
+  def _setTp(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSmoothedAnimation::tp'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('tp', value, int, float)
+    #  writes the data member qreal QSmoothedAnimation::tp
+    self.uglySide.call('ritual_set_18QSmoothedAnimation2tp', value)
+
+  @td.SET
+  def _setTd(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSmoothedAnimation::td'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('td', value, int, float)
+    #  writes the data member qreal QSmoothedAnimation::td
+    self.uglySide.call('ritual_set_18QSmoothedAnimation2td', value)
+
+  @vp.SET
+  def _setVp(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSmoothedAnimation::vp'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('vp', value, int, float)
+    #  writes the data member qreal QSmoothedAnimation::vp
+    self.uglySide.call('ritual_set_18QSmoothedAnimation2vp', value)
+
+  @sp.SET
+  def _setSp(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSmoothedAnimation::sp'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('sp', value, int, float)
+    #  writes the data member qreal QSmoothedAnimation::sp
+    self.uglySide.call('ritual_set_18QSmoothedAnimation2sp', value)
+
+  @sd.SET
+  def _setSd(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSmoothedAnimation::sd'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('sd', value, int, float)
+    #  writes the data member qreal QSmoothedAnimation::sd
+    self.uglySide.call('ritual_set_18QSmoothedAnimation2sd', value)
+
+  @vi.SET
+  def _setVi(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSmoothedAnimation::vi'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('vi', value, int, float)
+    #  writes the data member qreal QSmoothedAnimation::vi
+    self.uglySide.call('ritual_set_18QSmoothedAnimation2vi', value)
+
+  @s.SET
+  def _setS(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSmoothedAnimation::s'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('s', value, int, float)
+    #  writes the data member qreal QSmoothedAnimation::s
+    self.uglySide.call('ritual_set_18QSmoothedAnimation1s', value)
+
+  @lastTime.SET
+  def _setLastTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSmoothedAnimation::lastTime'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastTime', value, int)
+    #  writes the data member int QSmoothedAnimation::lastTime
+    self.uglySide.call('ritual_set_18QSmoothedAnimation8lastTime', value)
+
+  @skipUpdate.SET
+  def _setSkipUpdate(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSmoothedAnimation::skipUpdate'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('skipUpdate', value, bool)
+    #  writes the data member bool QSmoothedAnimation::skipUpdate
+    self.uglySide.call('ritual_set_18QSmoothedAnimation10skipUpdate', value)
+
+  @delayedStopTimer.SET
+  def _setDelayedStopTimer(self, value: QSmoothedAnimationTimer) -> None:
+    """
+    Writes Qt's data member 'QSmoothedAnimationTimer *
+    QSmoothedAnimation::delayedStopTimer'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSmoothedAnimationTimer
+    if not isinstance(value, (QSmoothedAnimationTimer, NoneType)):
+      raise TypeException(
+          'delayedStopTimer', value, QSmoothedAnimationTimer, NoneType)
+    #  writes the data member QSmoothedAnimationTimer *
+    #      QSmoothedAnimation::delayedStopTimer
+    self.uglySide.call(
+        'ritual_set_18QSmoothedAnimation16delayedStopTimer',
+        self._addressOf(value),
+    )
+
+  @animationTemplate.SET
+  def _setAnimationTemplate(
+      self,
+      value: QQuickSmoothedAnimationPrivate,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuickSmoothedAnimationPrivate *
+    QSmoothedAnimation::animationTemplate'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickSmoothedAnimationPrivate
+    if not isinstance(value, (QQuickSmoothedAnimationPrivate, NoneType)):
+      raise TypeException(
+          'animationTemplate', value, QQuickSmoothedAnimationPrivate, NoneType)
+    #  writes the data member QQuickSmoothedAnimationPrivate *
+    #      QSmoothedAnimation::animationTemplate
+    self.uglySide.call(
+        'ritual_set_18QSmoothedAnimation17animationTemplate',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

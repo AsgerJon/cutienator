@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QHttpServerResponder, QHttpServerStream
@@ -54,7 +56,11 @@ class QHttpServerHttp1ProtocolHandler(QHttpServerStream):
   'startHandlingRequest', 'socketDisconnected', 'write', 'writeBeginChunked',
   'writeHeader', 'addConnectionAndKeepAliveHeaders', 'checkKeepAliveTimeout',
   'closeConnection'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QHttpServerHttp1ProtocolHandler that Python can read are attributes, 11 in
+  all: 'server', 'socket', 'tcpSocket', 'localSocket', 'm_filter',
+  'm_configuration', 'handlingRequest', 'protocolChanged', 'lastActiveTimer',
+  'useHttp1_1', 'keepAlive'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,12 +114,174 @@ class QHttpServerHttp1ProtocolHandler(QHttpServerStream):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHttpServerHttp1ProtocolHandler, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  server = Field()
+  socket = Field()
+  tcpSocket = Field()
+  localSocket = Field()
+  m_filter = Field()
+  m_configuration = Field()
+  handlingRequest = Field()
+  protocolChanged = Field()
+  lastActiveTimer = Field()
+  useHttp1_1 = Field()
+  keepAlive = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @server.GET
+  def _getServer(self) -> Optional[QAbstractHttpServer]:
+    """
+    Reads Qt's data member 'QAbstractHttpServer *
+    QHttpServerHttp1ProtocolHandler::server'.
+    """
+    #  reads the data member QAbstractHttpServer *
+    #      QHttpServerHttp1ProtocolHandler::server
+    address = self.uglySide.call(
+        'ritual_get_31QHttpServerHttp1ProtocolHandler6server',
+    )
+    from . import QAbstractHttpServer
+    return QAbstractHttpServer._cuteAt(address)
+
+  @socket.GET
+  def _getSocket(self) -> Optional[QIODevice]:
+    """
+    Reads Qt's data member 'QIODevice *
+    QHttpServerHttp1ProtocolHandler::socket'.
+    """
+    #  reads the data member QIODevice *
+    #      QHttpServerHttp1ProtocolHandler::socket
+    address = self.uglySide.call(
+        'ritual_get_31QHttpServerHttp1ProtocolHandler6socket',
+    )
+    from ..QtCore import QIODevice
+    return QIODevice._cuteAt(address)
+
+  @tcpSocket.GET
+  def _getTcpSocket(self) -> Optional[QTcpSocket]:
+    """
+    Reads Qt's data member 'QTcpSocket *
+    QHttpServerHttp1ProtocolHandler::tcpSocket'.
+    """
+    #  reads the data member QTcpSocket *
+    #      QHttpServerHttp1ProtocolHandler::tcpSocket
+    address = self.uglySide.call(
+        'ritual_get_31QHttpServerHttp1ProtocolHandler9tcpSocket',
+    )
+    from ..QtNetwork import QTcpSocket
+    return QTcpSocket._cuteAt(address)
+
+  @localSocket.GET
+  def _getLocalSocket(self) -> Optional[QLocalSocket]:
+    """
+    Reads Qt's data member 'QLocalSocket *
+    QHttpServerHttp1ProtocolHandler::localSocket'.
+    """
+    #  reads the data member QLocalSocket *
+    #      QHttpServerHttp1ProtocolHandler::localSocket
+    address = self.uglySide.call(
+        'ritual_get_31QHttpServerHttp1ProtocolHandler11localSocket',
+    )
+    from ..QtNetwork import QLocalSocket
+    return QLocalSocket._cuteAt(address)
+
+  @m_filter.GET
+  def _getM_filter(self) -> Optional[QHttpServerRequestFilter]:
+    """
+    Reads Qt's data member 'QHttpServerRequestFilter *
+    QHttpServerHttp1ProtocolHandler::m_filter'.
+    """
+    #  reads the data member QHttpServerRequestFilter *
+    #      QHttpServerHttp1ProtocolHandler::m_filter
+    address = self.uglySide.call(
+        'ritual_get_31QHttpServerHttp1ProtocolHandler8m_filter',
+    )
+    from . import QHttpServerRequestFilter
+    return QHttpServerRequestFilter._cuteAt(address)
+
+  @m_configuration.GET
+  def _getM_configuration(self) -> Optional[QHttpServerConfiguration]:
+    """
+    Reads Qt's data member 'QHttpServerConfiguration *
+    QHttpServerHttp1ProtocolHandler::m_configuration'.
+    """
+    #  reads the data member QHttpServerConfiguration *
+    #      QHttpServerHttp1ProtocolHandler::m_configuration
+    address = self.uglySide.call(
+        'ritual_get_31QHttpServerHttp1ProtocolHandler15m_configuration',
+    )
+    from . import QHttpServerConfiguration
+    return QHttpServerConfiguration._cuteAt(address)
+
+  @handlingRequest.GET
+  def _getHandlingRequest(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QHttpServerHttp1ProtocolHandler::handlingRequest'.
+    """
+    #  reads the data member bool
+    #      QHttpServerHttp1ProtocolHandler::handlingRequest
+    return self.uglySide.call(
+        'ritual_get_31QHttpServerHttp1ProtocolHandler15handlingRequest',
+    )
+
+  @protocolChanged.GET
+  def _getProtocolChanged(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QHttpServerHttp1ProtocolHandler::protocolChanged'.
+    """
+    #  reads the data member bool
+    #      QHttpServerHttp1ProtocolHandler::protocolChanged
+    return self.uglySide.call(
+        'ritual_get_31QHttpServerHttp1ProtocolHandler15protocolChanged',
+    )
+
+  @lastActiveTimer.GET
+  def _getLastActiveTimer(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer
+    QHttpServerHttp1ProtocolHandler::lastActiveTimer' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QHttpServerHttp1ProtocolHandler. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QElapsedTimer
+    #      QHttpServerHttp1ProtocolHandler::lastActiveTimer
+    address = self.uglySide.call(
+        'ritual_get_31QHttpServerHttp1ProtocolHandler15lastActiveTimer',
+    )
+    from ..QtCore import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
+
+  @useHttp1_1.GET
+  def _getUseHttp1_1(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QHttpServerHttp1ProtocolHandler::useHttp1_1'.
+    """
+    #  reads the data member bool QHttpServerHttp1ProtocolHandler::useHttp1_1
+    return self.uglySide.call(
+        'ritual_get_31QHttpServerHttp1ProtocolHandler10useHttp1_1',
+    )
+
+  @keepAlive.GET
+  def _getKeepAlive(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttpServerHttp1ProtocolHandler::keepAlive'.
+    """
+    #  reads the data member bool QHttpServerHttp1ProtocolHandler::keepAlive
+    return self.uglySide.call(
+        'ritual_get_31QHttpServerHttp1ProtocolHandler9keepAlive',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -140,6 +308,188 @@ class QHttpServerHttp1ProtocolHandler(QHttpServerStream):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @server.SET
+  def _setServer(self, value: QAbstractHttpServer) -> None:
+    """
+    Writes Qt's data member 'QAbstractHttpServer *
+    QHttpServerHttp1ProtocolHandler::server'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QAbstractHttpServer
+    if not isinstance(value, (QAbstractHttpServer, NoneType)):
+      raise TypeException('server', value, QAbstractHttpServer, NoneType)
+    #  writes the data member QAbstractHttpServer *
+    #      QHttpServerHttp1ProtocolHandler::server
+    self.uglySide.call(
+        'ritual_set_31QHttpServerHttp1ProtocolHandler6server',
+        self._addressOf(value),
+    )
+
+  @socket.SET
+  def _setSocket(self, value: QIODevice) -> None:
+    """
+    Writes Qt's data member 'QIODevice *
+    QHttpServerHttp1ProtocolHandler::socket'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QIODevice
+    if not isinstance(value, (QIODevice, NoneType)):
+      raise TypeException('socket', value, QIODevice, NoneType)
+    #  writes the data member QIODevice *
+    #      QHttpServerHttp1ProtocolHandler::socket
+    self.uglySide.call(
+        'ritual_set_31QHttpServerHttp1ProtocolHandler6socket',
+        self._addressOf(value),
+    )
+
+  @tcpSocket.SET
+  def _setTcpSocket(self, value: QTcpSocket) -> None:
+    """
+    Writes Qt's data member 'QTcpSocket *
+    QHttpServerHttp1ProtocolHandler::tcpSocket'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QTcpSocket
+    if not isinstance(value, (QTcpSocket, NoneType)):
+      raise TypeException('tcpSocket', value, QTcpSocket, NoneType)
+    #  writes the data member QTcpSocket *
+    #      QHttpServerHttp1ProtocolHandler::tcpSocket
+    self.uglySide.call(
+        'ritual_set_31QHttpServerHttp1ProtocolHandler9tcpSocket',
+        self._addressOf(value),
+    )
+
+  @localSocket.SET
+  def _setLocalSocket(self, value: QLocalSocket) -> None:
+    """
+    Writes Qt's data member 'QLocalSocket *
+    QHttpServerHttp1ProtocolHandler::localSocket'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QLocalSocket
+    if not isinstance(value, (QLocalSocket, NoneType)):
+      raise TypeException('localSocket', value, QLocalSocket, NoneType)
+    #  writes the data member QLocalSocket *
+    #      QHttpServerHttp1ProtocolHandler::localSocket
+    self.uglySide.call(
+        'ritual_set_31QHttpServerHttp1ProtocolHandler11localSocket',
+        self._addressOf(value),
+    )
+
+  @m_filter.SET
+  def _setM_filter(self, value: QHttpServerRequestFilter) -> None:
+    """
+    Writes Qt's data member 'QHttpServerRequestFilter *
+    QHttpServerHttp1ProtocolHandler::m_filter'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QHttpServerRequestFilter
+    if not isinstance(value, (QHttpServerRequestFilter, NoneType)):
+      raise TypeException(
+          'm_filter', value, QHttpServerRequestFilter, NoneType)
+    #  writes the data member QHttpServerRequestFilter *
+    #      QHttpServerHttp1ProtocolHandler::m_filter
+    self.uglySide.call(
+        'ritual_set_31QHttpServerHttp1ProtocolHandler8m_filter',
+        self._addressOf(value),
+    )
+
+  @m_configuration.SET
+  def _setM_configuration(self, value: QHttpServerConfiguration) -> None:
+    """
+    Writes Qt's data member 'QHttpServerConfiguration *
+    QHttpServerHttp1ProtocolHandler::m_configuration'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QHttpServerConfiguration
+    if not isinstance(value, (QHttpServerConfiguration, NoneType)):
+      raise TypeException(
+          'm_configuration', value, QHttpServerConfiguration, NoneType)
+    #  writes the data member QHttpServerConfiguration *
+    #      QHttpServerHttp1ProtocolHandler::m_configuration
+    self.uglySide.call(
+        'ritual_set_31QHttpServerHttp1ProtocolHandler15m_configuration',
+        self._addressOf(value),
+    )
+
+  @handlingRequest.SET
+  def _setHandlingRequest(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QHttpServerHttp1ProtocolHandler::handlingRequest'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('handlingRequest', value, bool)
+    #  writes the data member bool
+    #      QHttpServerHttp1ProtocolHandler::handlingRequest
+    self.uglySide.call(
+        'ritual_set_31QHttpServerHttp1ProtocolHandler15handlingRequest',
+        value,
+    )
+
+  @protocolChanged.SET
+  def _setProtocolChanged(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QHttpServerHttp1ProtocolHandler::protocolChanged'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('protocolChanged', value, bool)
+    #  writes the data member bool
+    #      QHttpServerHttp1ProtocolHandler::protocolChanged
+    self.uglySide.call(
+        'ritual_set_31QHttpServerHttp1ProtocolHandler15protocolChanged',
+        value,
+    )
+
+  @lastActiveTimer.SET
+  def _setLastActiveTimer(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer
+    QHttpServerHttp1ProtocolHandler::lastActiveTimer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException('lastActiveTimer', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer
+    #      QHttpServerHttp1ProtocolHandler::lastActiveTimer
+    self.uglySide.call(
+        'ritual_set_31QHttpServerHttp1ProtocolHandler15lastActiveTimer',
+        self._valueOf(value),
+    )
+
+  @useHttp1_1.SET
+  def _setUseHttp1_1(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QHttpServerHttp1ProtocolHandler::useHttp1_1'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('useHttp1_1', value, bool)
+    #  writes the data member bool
+    #      QHttpServerHttp1ProtocolHandler::useHttp1_1
+    self.uglySide.call(
+        'ritual_set_31QHttpServerHttp1ProtocolHandler10useHttp1_1', value,
+    )
+
+  @keepAlive.SET
+  def _setKeepAlive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QHttpServerHttp1ProtocolHandler::keepAlive'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('keepAlive', value, bool)
+    #  writes the data member bool QHttpServerHttp1ProtocolHandler::keepAlive
+    self.uglySide.call(
+        'ritual_set_31QHttpServerHttp1ProtocolHandler9keepAlive', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -312,9 +662,8 @@ class QHttpServerHttp1ProtocolHandler(QHttpServerStream):
         self._valueOf(data),
     )
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def write(self, body: Optional[str], size: int) -> None:
+  @overload(bytes)
+  def write(self, body: bytes) -> None:
     """
     Calls Qt's 'void QHttpServerHttp1ProtocolHandler::write(const char *body,
     qint64 size)'.
@@ -325,17 +674,15 @@ class QHttpServerHttp1ProtocolHandler(QHttpServerStream):
     Parameters
     ----------
 
-    body : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    size : int
-      Passed on as it is.
+    body : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  void QHttpServerHttp1ProtocolHandler::write(const char *body, qint64
     #      size)
     self.uglySide.call(
         'ritual_ZN31QHttpServerHttp1ProtocolHandler5writeEPKcx',
-        self._bytesOf(body), size,
+        body, len(body),
     )
 
   @overload(QHttpHeaders, QHttpServerResponder.StatusCode, int)

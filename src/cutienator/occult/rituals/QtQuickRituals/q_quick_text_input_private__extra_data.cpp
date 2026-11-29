@@ -67,3 +67,182 @@ void ritual_ZN22QQuickTextInputPrivate9ExtraDataD1Ev(
     QQuickTextInputPrivate::ExtraData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickTextInputPrivate::ExtraData::ExtraData(const
+//      QQuickTextInputPrivate::ExtraData &other)
+extern "C" Q_DECL_EXPORT
+QQuickTextInputPrivate::ExtraData *ritual_ZN22QQuickTextInputPrivate9ExtraDataC1ERKS0_(
+    const QQuickTextInputPrivate::ExtraData *other) {
+  return new QQuickTextInputPrivate::ExtraData(*other);
+}
+
+//  reads the data member qreal QQuickTextInputPrivate::ExtraData::padding
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickTextInputPrivate9ExtraData7padding(
+    QQuickTextInputPrivate::ExtraData *self) {
+  return self->padding;
+}
+
+//  writes the data member qreal QQuickTextInputPrivate::ExtraData::padding
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate9ExtraData7padding(
+    QQuickTextInputPrivate::ExtraData *self,
+    qreal value) {
+  self->padding = value;
+}
+
+//  reads the data member qreal QQuickTextInputPrivate::ExtraData::topPadding
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickTextInputPrivate9ExtraData10topPadding(
+    QQuickTextInputPrivate::ExtraData *self) {
+  return self->topPadding;
+}
+
+//  writes the data member qreal
+//      QQuickTextInputPrivate::ExtraData::topPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate9ExtraData10topPadding(
+    QQuickTextInputPrivate::ExtraData *self,
+    qreal value) {
+  self->topPadding = value;
+}
+
+//  reads the data member qreal
+//      QQuickTextInputPrivate::ExtraData::leftPadding
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickTextInputPrivate9ExtraData11leftPadding(
+    QQuickTextInputPrivate::ExtraData *self) {
+  return self->leftPadding;
+}
+
+//  writes the data member qreal
+//      QQuickTextInputPrivate::ExtraData::leftPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate9ExtraData11leftPadding(
+    QQuickTextInputPrivate::ExtraData *self,
+    qreal value) {
+  self->leftPadding = value;
+}
+
+//  reads the data member qreal
+//      QQuickTextInputPrivate::ExtraData::rightPadding
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickTextInputPrivate9ExtraData12rightPadding(
+    QQuickTextInputPrivate::ExtraData *self) {
+  return self->rightPadding;
+}
+
+//  writes the data member qreal
+//      QQuickTextInputPrivate::ExtraData::rightPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate9ExtraData12rightPadding(
+    QQuickTextInputPrivate::ExtraData *self,
+    qreal value) {
+  self->rightPadding = value;
+}
+
+//  reads the data member qreal
+//      QQuickTextInputPrivate::ExtraData::bottomPadding
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickTextInputPrivate9ExtraData13bottomPadding(
+    QQuickTextInputPrivate::ExtraData *self) {
+  return self->bottomPadding;
+}
+
+//  writes the data member qreal
+//      QQuickTextInputPrivate::ExtraData::bottomPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate9ExtraData13bottomPadding(
+    QQuickTextInputPrivate::ExtraData *self,
+    qreal value) {
+  self->bottomPadding = value;
+}
+
+//  reads the data member bool
+//      QQuickTextInputPrivate::ExtraData::explicitTopPadding
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate9ExtraData18explicitTopPadding(
+    QQuickTextInputPrivate::ExtraData *self) {
+  return self->explicitTopPadding;
+}
+
+//  writes the data member bool
+//      QQuickTextInputPrivate::ExtraData::explicitTopPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate9ExtraData18explicitTopPadding(
+    QQuickTextInputPrivate::ExtraData *self,
+    bool value) {
+  self->explicitTopPadding = value;
+}
+
+//  reads the data member bool
+//      QQuickTextInputPrivate::ExtraData::explicitLeftPadding
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate9ExtraData19explicitLeftPadding(
+    QQuickTextInputPrivate::ExtraData *self) {
+  return self->explicitLeftPadding;
+}
+
+//  writes the data member bool
+//      QQuickTextInputPrivate::ExtraData::explicitLeftPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate9ExtraData19explicitLeftPadding(
+    QQuickTextInputPrivate::ExtraData *self,
+    bool value) {
+  self->explicitLeftPadding = value;
+}
+
+//  reads the data member bool
+//      QQuickTextInputPrivate::ExtraData::explicitRightPadding
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate9ExtraData20explicitRightPadding(
+    QQuickTextInputPrivate::ExtraData *self) {
+  return self->explicitRightPadding;
+}
+
+//  writes the data member bool
+//      QQuickTextInputPrivate::ExtraData::explicitRightPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate9ExtraData20explicitRightPadding(
+    QQuickTextInputPrivate::ExtraData *self,
+    bool value) {
+  self->explicitRightPadding = value;
+}
+
+//  reads the data member bool
+//      QQuickTextInputPrivate::ExtraData::explicitBottomPadding
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate9ExtraData21explicitBottomPadding(
+    QQuickTextInputPrivate::ExtraData *self) {
+  return self->explicitBottomPadding;
+}
+
+//  writes the data member bool
+//      QQuickTextInputPrivate::ExtraData::explicitBottomPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate9ExtraData21explicitBottomPadding(
+    QQuickTextInputPrivate::ExtraData *self,
+    bool value) {
+  self->explicitBottomPadding = value;
+}
+
+//  reads the data member bool
+//      QQuickTextInputPrivate::ExtraData::implicitResize
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTextInputPrivate9ExtraData14implicitResize(
+    QQuickTextInputPrivate::ExtraData *self) {
+  return self->implicitResize;
+}
+
+//  writes the data member bool
+//      QQuickTextInputPrivate::ExtraData::implicitResize
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate9ExtraData14implicitResize(
+    QQuickTextInputPrivate::ExtraData *self,
+    bool value) {
+  self->implicitResize = value;
+}

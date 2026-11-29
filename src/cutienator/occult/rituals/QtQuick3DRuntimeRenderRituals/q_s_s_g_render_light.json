@@ -17,6 +17,122 @@
     ],
     "ritual_ZN15QSSGRenderLight10clearDirtyENS_9DirtyFlagE": [
       "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QSSGRenderLight7m_scope": ["address", "address"],
+    "ritual_set_15QSSGRenderLight7m_scope": ["nothing", "address", "address"],
+    "ritual_get_15QSSGRenderLight14m_diffuseColor": ["address", "address"],
+    "ritual_set_15QSSGRenderLight14m_diffuseColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderLight15m_specularColor": ["address", "address"],
+    "ritual_set_15QSSGRenderLight15m_specularColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderLight14m_ambientColor": ["address", "address"],
+    "ritual_set_15QSSGRenderLight14m_ambientColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderLight12m_brightness": ["float", "address"],
+    "ritual_set_15QSSGRenderLight12m_brightness": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderLight14m_constantFade": ["float", "address"],
+    "ritual_set_15QSSGRenderLight14m_constantFade": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderLight12m_linearFade": ["float", "address"],
+    "ritual_set_15QSSGRenderLight12m_linearFade": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderLight15m_quadraticFade": ["float", "address"],
+    "ritual_set_15QSSGRenderLight15m_quadraticFade": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderLight11m_coneAngle": ["float", "address"],
+    "ritual_set_15QSSGRenderLight11m_coneAngle": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderLight16m_innerConeAngle": ["float", "address"],
+    "ritual_set_15QSSGRenderLight16m_innerConeAngle": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderLight17m_lightDirtyFlags": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_15QSSGRenderLight17m_lightDirtyFlags": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QSSGRenderLight12m_castShadow": ["bool", "address"],
+    "ritual_set_15QSSGRenderLight12m_castShadow": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderLight12m_shadowBias": ["float", "address"],
+    "ritual_set_15QSSGRenderLight12m_shadowBias": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderLight14m_shadowFactor": ["float", "address"],
+    "ritual_set_15QSSGRenderLight14m_shadowFactor": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderLight14m_shadowMapRes": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QSSGRenderLight14m_shadowMapRes": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QSSGRenderLight14m_shadowMapFar": ["float", "address"],
+    "ritual_set_15QSSGRenderLight14m_shadowMapFar": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderLight14m_shadowFilter": ["float", "address"],
+    "ritual_set_15QSSGRenderLight14m_shadowFilter": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderLight19m_softShadowQuality": ["int", "address"],
+    "ritual_set_15QSSGRenderLight19m_softShadowQuality": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QSSGRenderLight11m_pcfFactor": ["float", "address"],
+    "ritual_set_15QSSGRenderLight11m_pcfFactor": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderLight19m_use32BitShadowmap": ["bool", "address"],
+    "ritual_set_15QSSGRenderLight19m_use32BitShadowmap": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderLight15m_bakingEnabled": ["bool", "address"],
+    "ritual_set_15QSSGRenderLight15m_bakingEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderLight12m_fullyBaked": ["bool", "address"],
+    "ritual_set_15QSSGRenderLight12m_fullyBaked": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderLight11m_csmSplit1": ["float", "address"],
+    "ritual_set_15QSSGRenderLight11m_csmSplit1": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderLight11m_csmSplit2": ["float", "address"],
+    "ritual_set_15QSSGRenderLight11m_csmSplit2": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderLight11m_csmSplit3": ["float", "address"],
+    "ritual_set_15QSSGRenderLight11m_csmSplit3": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderLight14m_csmNumSplits": ["int", "address"],
+    "ritual_set_15QSSGRenderLight14m_csmNumSplits": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QSSGRenderLight15m_csmBlendRatio": ["float", "address"],
+    "ritual_set_15QSSGRenderLight15m_csmBlendRatio": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderLight21m_lockShadowmapTexels": [
+      "bool", "address"
+    ],
+    "ritual_set_15QSSGRenderLight21m_lockShadowmapTexels": [
+      "nothing", "address", "bool"
     ]
   }
 }

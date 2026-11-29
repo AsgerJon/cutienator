@@ -397,3 +397,59 @@ void ritual_drop_QCss_StyleSelector__QList_QCss_Declaration(
 
 #endif  // !defined(QT_NO_CSSPARSER)
 #endif  // QT_CONFIG(cssparser)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(cssparser)
+#if !defined(QT_NO_CSSPARSER)
+
+//  reads the data member QList<StyleSheet> QCss::StyleSelector::styleSheets
+extern "C" Q_DECL_EXPORT
+QList<QCss::StyleSheet> *ritual_get_4QCss13StyleSelector11styleSheets(
+    QCss::StyleSelector *self) {
+  return &self->styleSheets;
+}
+
+//  writes the data member QList<StyleSheet> QCss::StyleSelector::styleSheets
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QCss13StyleSelector11styleSheets(
+    QCss::StyleSelector *self,
+    const QList<QCss::StyleSheet> *value) {
+  self->styleSheets = *value;
+}
+
+//  reads the data member QString QCss::StyleSelector::medium
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_4QCss13StyleSelector6medium(QCss::StyleSelector *self) {
+  return new QString(self->medium);
+}
+
+//  writes the data member QString QCss::StyleSelector::medium
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QCss13StyleSelector6medium(
+    QCss::StyleSelector *self,
+    const QString *value) {
+  self->medium = *value;
+}
+
+//  reads the data member Qt::CaseSensitivity
+//      QCss::StyleSelector::nameCaseSensitivity
+extern "C" Q_DECL_EXPORT
+Qt::CaseSensitivity ritual_get_4QCss13StyleSelector19nameCaseSensitivity(
+    QCss::StyleSelector *self) {
+  return self->nameCaseSensitivity;
+}
+
+//  writes the data member Qt::CaseSensitivity
+//      QCss::StyleSelector::nameCaseSensitivity
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QCss13StyleSelector19nameCaseSensitivity(
+    QCss::StyleSelector *self,
+    Qt::CaseSensitivity value) {
+  self->nameCaseSensitivity = value;
+}
+
+#endif  // !defined(QT_NO_CSSPARSER)
+#endif  // QT_CONFIG(cssparser)

@@ -45,6 +45,13 @@
     "ritual_ZNK13QGestureEvent18mapToGraphicsSceneERK7QPointF": [
       "address", "address", "address"
     ],
-    "ritual_take_QGestureEvent": ["bool", "address", "chars", "address"]
+    "ritual_take_QGestureEvent": ["bool", "address", "chars", "address"],
+    "ritual_ZN13QGestureEventC1ERKS_": ["address", "address"],
+    "ritual_get_13QGestureEvent10m_gestures": ["address", "address"],
+    "ritual_set_13QGestureEvent10m_gestures": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QGestureEvent8m_widget": ["address", "address"],
+    "ritual_set_13QGestureEvent8m_widget": ["nothing", "address", "address"]
   }
 }

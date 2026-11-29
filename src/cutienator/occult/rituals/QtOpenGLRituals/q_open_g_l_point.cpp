@@ -43,3 +43,37 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN12QOpenGLPointD1Ev(QOpenGLPoint *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QOpenGLPoint::QOpenGLPoint(const QOpenGLPoint &other)
+extern "C" Q_DECL_EXPORT
+QOpenGLPoint *ritual_ZN12QOpenGLPointC1ERKS_(const QOpenGLPoint *other) {
+  return new QOpenGLPoint(*other);
+}
+
+//  reads the data member GLfloat QOpenGLPoint::x
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_12QOpenGLPoint1x(QOpenGLPoint *self) {
+  return self->x;
+}
+
+//  writes the data member GLfloat QOpenGLPoint::x
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QOpenGLPoint1x(QOpenGLPoint *self, GLfloat value) {
+  self->x = value;
+}
+
+//  reads the data member GLfloat QOpenGLPoint::y
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_12QOpenGLPoint1y(QOpenGLPoint *self) {
+  return self->y;
+}
+
+//  writes the data member GLfloat QOpenGLPoint::y
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QOpenGLPoint1y(QOpenGLPoint *self, GLfloat value) {
+  self->y = value;
+}

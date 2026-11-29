@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from . import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -48,8 +52,10 @@ class QueuePage(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QueuePage that has a ritual and that Python can call
   so far, 8 names in all: 'isFull', 'isFinished', 'push', 'skipToNextOrEnd',
-  'first', 'pop', 'tryTake', 'priority'. It can be made from Python, in 1
-  way; see '__init__'.
+  'first', 'pop', 'tryTake', 'priority'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QueuePage that Python can
+  read are attributes, 3 in all: 'm_priority', 'm_firstIndex', 'm_lastIndex';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,12 +97,44 @@ class QueuePage(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QueuePage, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_priority = Field()
+  m_firstIndex = Field()
+  m_lastIndex = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_priority.GET
+  def _getM_priority(self) -> int:
+    """
+    Reads Qt's data member 'int QueuePage::m_priority'.
+    """
+    #  reads the data member int QueuePage::m_priority
+    return self.uglySide.call('ritual_get_9QueuePage10m_priority')
+
+  @m_firstIndex.GET
+  def _getM_firstIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QueuePage::m_firstIndex'.
+    """
+    #  reads the data member int QueuePage::m_firstIndex
+    return self.uglySide.call('ritual_get_9QueuePage12m_firstIndex')
+
+  @m_lastIndex.GET
+  def _getM_lastIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QueuePage::m_lastIndex'.
+    """
+    #  reads the data member int QueuePage::m_lastIndex
+    return self.uglySide.call('ritual_get_9QueuePage11m_lastIndex')
 
   def priority(self) -> int:
     """
@@ -111,6 +149,39 @@ class QueuePage(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_priority.SET
+  def _setM_priority(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QueuePage::m_priority'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_priority', value, int)
+    #  writes the data member int QueuePage::m_priority
+    self.uglySide.call('ritual_set_9QueuePage10m_priority', value)
+
+  @m_firstIndex.SET
+  def _setM_firstIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QueuePage::m_firstIndex'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_firstIndex', value, int)
+    #  writes the data member int QueuePage::m_firstIndex
+    self.uglySide.call('ritual_set_9QueuePage12m_firstIndex', value)
+
+  @m_lastIndex.SET
+  def _setM_lastIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QueuePage::m_lastIndex'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lastIndex', value, int)
+    #  writes the data member int QueuePage::m_lastIndex
+    self.uglySide.call('ritual_set_9QueuePage11m_lastIndex', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -118,6 +189,17 @@ class QueuePage(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QueuePage:
+    """
+    Gives a new QueuePage made by Qt's copy constructor: a C++ QueuePage of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QueuePage(self)
+
+  def __deepcopy__(self, memo: dict) -> QueuePage:
+    """As '__copy__': C++ copies a QueuePage whole."""
+    return QueuePage(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -146,6 +228,26 @@ class QueuePage(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QueuePage, lambda: Rituals.call(
         'ritual_ZN9QueuePageC1EP9QRunnablei',
         self._addressOf(runnable, 'QRunnable'), pri,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QueuePage) -> None:
+    """
+    Notes what was given, for Qt's 'QueuePage::QueuePage(const QueuePage
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/queuepage.html#QueuePage
+
+    Parameters
+    ----------
+
+    other : QueuePage
+      Passed on as a value: Qt reads the C++ QueuePage, which stays Python's
+      own.
+    """
+    #  QueuePage::QueuePage(const QueuePage &other)
+    self._noteCreation(QueuePage, lambda: Rituals.call(
+        'ritual_ZN9QueuePageC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -272,3 +374,16 @@ class QueuePage(CuteMixin, metaclass=MetaCute):
         'ritual_ZN9QueuePage7tryTakeEP9QRunnable',
         self._addressOf(runnable, 'QRunnable'),
     )
+
+
+#  Qt's 'QList<QueuePage *>': the list of QueuePage, which 'QList[QueuePage]'
+#  gives. It is made here, so that there is one as soon as there can be a
+#  QueuePage.
+QList.createKind(
+    QueuePage, 'address',
+    make='ritual_list_make_QueuePage_ptr',
+    add='ritual_list_add_QueuePage_ptr',
+    size='ritual_list_size_QueuePage_ptr',
+    at='ritual_list_at_QueuePage_ptr',
+    drop='ritual_list_drop_QueuePage_ptr',
+)

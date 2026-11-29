@@ -21,6 +21,12 @@
     ],
     "ritual_own_ZNK29QWebEngineHistoryModelPrivate5indexEi": [
       "int", "address", "int"
+    ],
+    "ritual_get_29QWebEngineHistoryModelPrivate7history": [
+      "address", "address"
+    ],
+    "ritual_set_29QWebEngineHistoryModelPrivate7history": [
+      "nothing", "address", "address"
     ]
   }
 }

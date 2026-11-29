@@ -5,6 +5,46 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN15QCharAttributesD1Ev": ["nothing", "address"]
+    "ritual_ZN15QCharAttributesD1Ev": ["nothing", "address"],
+    "ritual_ZN15QCharAttributesC1Ev": ["address"],
+    "ritual_ZN15QCharAttributesC1ERKS_": ["address", "address"],
+    "ritual_get_15QCharAttributes16graphemeBoundary": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_15QCharAttributes16graphemeBoundary": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QCharAttributes9wordBreak": ["unsigned char", "address"],
+    "ritual_set_15QCharAttributes9wordBreak": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QCharAttributes16sentenceBoundary": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_15QCharAttributes16sentenceBoundary": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QCharAttributes9lineBreak": ["unsigned char", "address"],
+    "ritual_set_15QCharAttributes9lineBreak": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QCharAttributes10whiteSpace": ["unsigned char", "address"],
+    "ritual_set_15QCharAttributes10whiteSpace": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QCharAttributes9wordStart": ["unsigned char", "address"],
+    "ritual_set_15QCharAttributes9wordStart": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QCharAttributes7wordEnd": ["unsigned char", "address"],
+    "ritual_set_15QCharAttributes7wordEnd": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QCharAttributes14mandatoryBreak": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_15QCharAttributes14mandatoryBreak": [
+      "nothing", "address", "unsigned char"
+    ]
   }
 }

@@ -19,7 +19,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 from . import QPageLayout, QPaintDevice, QPaintEngine
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -584,6 +584,27 @@ class QPdfEngine(QPaintEngine):
       ritual = 'ritual_own_ZN10QPdfEngine3endEv'
     return self.uglySide.call(ritual)
 
+  @overload(QList[QPointF])
+  def drawPoints(self, points: QList[QPointF]) -> None:
+    """
+    Calls Qt's 'void QPdfEngine::drawPoints(const QList<QPointF> &points)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpdfengine.html#drawPoints
+
+    Parameters
+    ----------
+
+    points : QList[QPointF]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QPdfEngine::drawPoints(const QList<QPointF> &points)
+    self.uglySide.call(
+        'ritual_listed_ZN10QPdfEngine10drawPointsEPK7QPointFi',
+        self._valueOf(points),
+    )
+
   @overload(QPointF, int)
   @overload(NoneType, int)
   def drawPoints(self, points: Optional[QPointF], pointCount: int) -> None:
@@ -604,11 +625,30 @@ class QPdfEngine(QPaintEngine):
       Passed on as it is.
     """
     #  void QPdfEngine::drawPoints(const QPointF *points, int pointCount)
-    ritual = 'ritual_ZN10QPdfEngine10drawPointsEPK7QPointFi'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN10QPdfEngine10drawPointsEPK7QPointFi'
     self.uglySide.call(
-        ritual, self._addressOf(points, 'QPointF'), pointCount,
+        'ritual_own_ZN10QPdfEngine10drawPointsEPK7QPointFi',
+        self._addressOf(points, 'QPointF'), pointCount,
+    )
+
+  @overload(QList[QLineF])
+  def drawLines(self, lines: QList[QLineF]) -> None:
+    """
+    Calls Qt's 'void QPdfEngine::drawLines(const QList<QLineF> &lines)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpdfengine.html#drawLines
+
+    Parameters
+    ----------
+
+    lines : QList[QLineF]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QPdfEngine::drawLines(const QList<QLineF> &lines)
+    self.uglySide.call(
+        'ritual_listed_ZN10QPdfEngine9drawLinesEPK6QLineFi',
+        self._valueOf(lines),
     )
 
   @overload(QLineF, int)
@@ -631,10 +671,31 @@ class QPdfEngine(QPaintEngine):
       Passed on as it is.
     """
     #  void QPdfEngine::drawLines(const QLineF *lines, int lineCount)
-    ritual = 'ritual_ZN10QPdfEngine9drawLinesEPK6QLineFi'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN10QPdfEngine9drawLinesEPK6QLineFi'
-    self.uglySide.call(ritual, self._addressOf(lines), lineCount)
+    self.uglySide.call(
+        'ritual_own_ZN10QPdfEngine9drawLinesEPK6QLineFi',
+        self._addressOf(lines), lineCount,
+    )
+
+  @overload(QList[QRectF])
+  def drawRects(self, rects: QList[QRectF]) -> None:
+    """
+    Calls Qt's 'void QPdfEngine::drawRects(const QList<QRectF> &rects)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpdfengine.html#drawRects
+
+    Parameters
+    ----------
+
+    rects : QList[QRectF]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QPdfEngine::drawRects(const QList<QRectF> &rects)
+    self.uglySide.call(
+        'ritual_listed_ZN10QPdfEngine9drawRectsEPK6QRectFi',
+        self._valueOf(rects),
+    )
 
   @overload(QRectF, int)
   @overload(NoneType, int)
@@ -656,10 +717,41 @@ class QPdfEngine(QPaintEngine):
       Passed on as it is.
     """
     #  void QPdfEngine::drawRects(const QRectF *rects, int rectCount)
-    ritual = 'ritual_ZN10QPdfEngine9drawRectsEPK6QRectFi'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN10QPdfEngine9drawRectsEPK6QRectFi'
-    self.uglySide.call(ritual, self._addressOf(rects), rectCount)
+    self.uglySide.call(
+        'ritual_own_ZN10QPdfEngine9drawRectsEPK6QRectFi',
+        self._addressOf(rects), rectCount,
+    )
+
+  @overload(QList[QPointF], QPaintEngine.PolygonDrawMode)
+  def drawPolygon(
+      self,
+      points: QList[QPointF],
+      mode: QPaintEngine.PolygonDrawMode,
+  ) -> None:
+    """
+    Calls Qt's 'void QPdfEngine::drawPolygon(const QList<QPointF> &points,
+    PolygonDrawMode mode)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpdfengine.html#drawPolygon
+
+    Parameters
+    ----------
+
+    points : QList[QPointF]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    mode : QPaintEngine.PolygonDrawMode
+      Passed on as its number.
+    """
+    #  void QPdfEngine::drawPolygon(const QList<QPointF> &points,
+    #      PolygonDrawMode mode)
+    self.uglySide.call(
+        'ritual_listed_ZN10QPdfEngine11drawPolygonEPK7QPointFiN12QPaintEngi'
+        'ne15PolygonDrawModeE',
+        self._valueOf(points), mode.value,
+    )
 
   @overload(QPointF, int, QPaintEngine.PolygonDrawMode)
   @overload(NoneType, int, QPaintEngine.PolygonDrawMode)
@@ -690,15 +782,10 @@ class QPdfEngine(QPaintEngine):
     """
     #  void QPdfEngine::drawPolygon(const QPointF *points, int pointCount,
     #      PolygonDrawMode mode)
-    ritual = (
-        'ritual_ZN10QPdfEngine11drawPolygonEPK7QPointFiN12QPaintEngine15Pol'
-        'ygonDrawModeE')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN10QPdfEngine11drawPolygonEPK7QPointFiN12QPaintEngin'
-          'e15PolygonDrawModeE')
     self.uglySide.call(
-        ritual, self._addressOf(points, 'QPointF'), pointCount, mode.value,
+        'ritual_own_ZN10QPdfEngine11drawPolygonEPK7QPointFiN12QPaintEngine1'
+        '5PolygonDrawModeE',
+        self._addressOf(points, 'QPointF'), pointCount, mode.value,
     )
 
   @overload(QPainterPath)

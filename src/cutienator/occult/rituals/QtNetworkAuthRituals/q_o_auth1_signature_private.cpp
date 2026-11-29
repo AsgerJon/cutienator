@@ -84,3 +84,92 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN23QOAuth1SignaturePrivateD1Ev(QOAuth1SignaturePrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QOAuth1SignaturePrivate::QOAuth1SignaturePrivate(const
+//      QOAuth1SignaturePrivate &other)
+extern "C" Q_DECL_EXPORT
+QOAuth1SignaturePrivate *ritual_ZN23QOAuth1SignaturePrivateC1ERKS_(
+    const QOAuth1SignaturePrivate *other) {
+  return new QOAuth1SignaturePrivate(*other);
+}
+
+//  reads the data member QOAuth1Signature::HttpRequestMethod
+//      QOAuth1SignaturePrivate::method
+extern "C" Q_DECL_EXPORT
+QOAuth1Signature::HttpRequestMethod ritual_get_23QOAuth1SignaturePrivate6method(
+    QOAuth1SignaturePrivate *self) {
+  return self->method;
+}
+
+//  writes the data member QOAuth1Signature::HttpRequestMethod
+//      QOAuth1SignaturePrivate::method
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QOAuth1SignaturePrivate6method(
+    QOAuth1SignaturePrivate *self,
+    QOAuth1Signature::HttpRequestMethod value) {
+  self->method = value;
+}
+
+//  reads the data member QByteArray QOAuth1SignaturePrivate::customVerb
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_23QOAuth1SignaturePrivate10customVerb(
+    QOAuth1SignaturePrivate *self) {
+  return &self->customVerb;
+}
+
+//  writes the data member QByteArray QOAuth1SignaturePrivate::customVerb
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QOAuth1SignaturePrivate10customVerb(
+    QOAuth1SignaturePrivate *self,
+    const QByteArray *value) {
+  self->customVerb = *value;
+}
+
+//  reads the data member QUrl QOAuth1SignaturePrivate::url
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_23QOAuth1SignaturePrivate3url(
+    QOAuth1SignaturePrivate *self) {
+  return &self->url;
+}
+
+//  writes the data member QUrl QOAuth1SignaturePrivate::url
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QOAuth1SignaturePrivate3url(
+    QOAuth1SignaturePrivate *self,
+    const QUrl *value) {
+  self->url = *value;
+}
+
+//  reads the data member QString QOAuth1SignaturePrivate::clientSharedKey
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QOAuth1SignaturePrivate15clientSharedKey(
+    QOAuth1SignaturePrivate *self) {
+  return new QString(self->clientSharedKey);
+}
+
+//  writes the data member QString QOAuth1SignaturePrivate::clientSharedKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QOAuth1SignaturePrivate15clientSharedKey(
+    QOAuth1SignaturePrivate *self,
+    const QString *value) {
+  self->clientSharedKey = *value;
+}
+
+//  reads the data member QString QOAuth1SignaturePrivate::tokenSecret
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QOAuth1SignaturePrivate11tokenSecret(
+    QOAuth1SignaturePrivate *self) {
+  return new QString(self->tokenSecret);
+}
+
+//  writes the data member QString QOAuth1SignaturePrivate::tokenSecret
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QOAuth1SignaturePrivate11tokenSecret(
+    QOAuth1SignaturePrivate *self,
+    const QString *value) {
+  self->tokenSecret = *value;
+}

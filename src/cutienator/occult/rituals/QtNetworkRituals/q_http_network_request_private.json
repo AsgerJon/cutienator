@@ -15,6 +15,102 @@
     ],
     "ritual_ZN26QHttpNetworkRequestPrivate6headerERK19QHttpNetworkRequestb": [
       "address", "address", "bool"
+    ],
+    "ritual_get_26QHttpNetworkRequestPrivate9operation": ["int", "address"],
+    "ritual_set_26QHttpNetworkRequestPrivate9operation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QHttpNetworkRequestPrivate10customVerb": [
+      "address", "address"
+    ],
+    "ritual_set_26QHttpNetworkRequestPrivate10customVerb": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QHttpNetworkRequestPrivate19fullLocalServerName": [
+      "text", "address"
+    ],
+    "ritual_set_26QHttpNetworkRequestPrivate19fullLocalServerName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_26QHttpNetworkRequestPrivate8priority": ["int", "address"],
+    "ritual_set_26QHttpNetworkRequestPrivate8priority": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QHttpNetworkRequestPrivate16uploadByteDevice": [
+      "address", "address"
+    ],
+    "ritual_set_26QHttpNetworkRequestPrivate16uploadByteDevice": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QHttpNetworkRequestPrivate14autoDecompress": [
+      "bool", "address"
+    ],
+    "ritual_set_26QHttpNetworkRequestPrivate14autoDecompress": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QHttpNetworkRequestPrivate17pipeliningAllowed": [
+      "bool", "address"
+    ],
+    "ritual_set_26QHttpNetworkRequestPrivate17pipeliningAllowed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QHttpNetworkRequestPrivate12http2Allowed": [
+      "bool", "address"
+    ],
+    "ritual_set_26QHttpNetworkRequestPrivate12http2Allowed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QHttpNetworkRequestPrivate11http2Direct": [
+      "bool", "address"
+    ],
+    "ritual_set_26QHttpNetworkRequestPrivate11http2Direct": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QHttpNetworkRequestPrivate10h2cAllowed": [
+      "bool", "address"
+    ],
+    "ritual_set_26QHttpNetworkRequestPrivate10h2cAllowed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QHttpNetworkRequestPrivate15withCredentials": [
+      "bool", "address"
+    ],
+    "ritual_set_26QHttpNetworkRequestPrivate15withCredentials": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QHttpNetworkRequestPrivate3ssl": ["bool", "address"],
+    "ritual_set_26QHttpNetworkRequestPrivate3ssl": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QHttpNetworkRequestPrivate10preConnect": [
+      "bool", "address"
+    ],
+    "ritual_set_26QHttpNetworkRequestPrivate10preConnect": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QHttpNetworkRequestPrivate25needResendWithCredentials": [
+      "bool", "address"
+    ],
+    "ritual_set_26QHttpNetworkRequestPrivate25needResendWithCredentials": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QHttpNetworkRequestPrivate13redirectCount": [
+      "int", "address"
+    ],
+    "ritual_set_26QHttpNetworkRequestPrivate13redirectCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QHttpNetworkRequestPrivate14redirectPolicy": [
+      "int", "address"
+    ],
+    "ritual_set_26QHttpNetworkRequestPrivate14redirectPolicy": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QHttpNetworkRequestPrivate14peerVerifyName": [
+      "text", "address"
+    ],
+    "ritual_set_26QHttpNetworkRequestPrivate14peerVerifyName": [
+      "nothing", "address", "text"
     ]
   }
 }

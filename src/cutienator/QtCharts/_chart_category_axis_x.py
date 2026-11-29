@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 from ..QtWidgets import QGraphicsItem
 from . import HorizontalAxis
 
@@ -51,9 +53,11 @@ class ChartCategoryAxisX(HorizontalAxis):
   -----------
 
   Every function of Qt's ChartCategoryAxisX that has a ritual and that Python
-  can call so far, 5 names in all: 'metaObject', 'tr', 'sizeHint',
-  'handleCategoriesChanged', 'updateGeometry'. It can be made from Python, in
-  1 way; see '__init__'.
+  can call so far, 6 names in all: 'metaObject', 'tr', 'sizeHint',
+  'handleCategoriesChanged', 'calculateLayout', 'updateGeometry'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  ChartCategoryAxisX that Python can read are attributes, 1 in all: 'm_axis';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,8 +68,6 @@ class ChartCategoryAxisX(HorizontalAxis):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'ChartCategoryAxisX::~ChartCategoryAxisX()': the destructor: Python
     never removes a C++ ChartCategoryAxisX.
-  - Qt's 'QList<qreal> ChartCategoryAxisX::calculateLayout() const': gives a
-    type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -159,12 +161,28 @@ class ChartCategoryAxisX(HorizontalAxis):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ChartCategoryAxisX, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_axis = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_axis.GET
+  def _getM_axis(self) -> Optional[QCategoryAxis]:
+    """
+    Reads Qt's data member 'QCategoryAxis * ChartCategoryAxisX::m_axis'.
+    """
+    #  reads the data member QCategoryAxis * ChartCategoryAxisX::m_axis
+    address = self.uglySide.call('ritual_get_18ChartCategoryAxisX6m_axis')
+    from . import QCategoryAxis
+    return QCategoryAxis._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -224,9 +242,42 @@ class ChartCategoryAxisX(HorizontalAxis):
     from ..QtCore import QSizeF
     return QSizeF._cuteOwning(address)
 
+  def calculateLayout(self) -> QList[float]:
+    """
+    Calls Qt's 'QList<qreal> ChartCategoryAxisX::calculateLayout() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/chartcategoryaxisx.html#calculateLayout
+
+    Returns
+    -------
+
+    QList[float]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<qreal> ChartCategoryAxisX::calculateLayout() const
+    address = self.uglySide.call(
+        'ritual_ZNK18ChartCategoryAxisX15calculateLayoutEv',
+    )
+    return QList[float]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_axis.SET
+  def _setM_axis(self, value: QCategoryAxis) -> None:
+    """
+    Writes Qt's data member 'QCategoryAxis * ChartCategoryAxisX::m_axis'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QCategoryAxis
+    if not isinstance(value, (QCategoryAxis, NoneType)):
+      raise TypeException('m_axis', value, QCategoryAxis, NoneType)
+    #  writes the data member QCategoryAxis * ChartCategoryAxisX::m_axis
+    self.uglySide.call(
+        'ritual_set_18ChartCategoryAxisX6m_axis', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,8 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QSSGRenderGraphObject
 
 
@@ -33,7 +36,9 @@ class QSSGRenderResourceLoader(QSSGRenderGraphObject):
   -----------
 
   No function of Qt's QSSGRenderResourceLoader yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QSSGRenderResourceLoader that Python can read are attributes, 3 in all:
+  'geometries', 'textures', 'meshes'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -65,6 +70,14 @@ class QSSGRenderResourceLoader(QSSGRenderGraphObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRenderResourceLoader, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  geometries = Field()
+  textures = Field()
+  meshes = Field()
 
   #  Virtual Variables
 
@@ -72,9 +85,109 @@ class QSSGRenderResourceLoader(QSSGRenderGraphObject):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @geometries.GET
+  def _getGeometries(self) -> QList[QSSGRenderGraphObject]:
+    """
+    Reads Qt's data member 'QVector<QSSGRenderGraphObject *>
+    QSSGRenderResourceLoader::geometries' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSSGRenderResourceLoader. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QSSGRenderGraphObject *>
+    #      QSSGRenderResourceLoader::geometries
+    address = self.uglySide.call(
+        'ritual_get_24QSSGRenderResourceLoader10geometries',
+    )
+    return QList[QSSGRenderGraphObject]._cuteInside(address, self)
+
+  @textures.GET
+  def _getTextures(self) -> QList[QSSGRenderGraphObject]:
+    """
+    Reads Qt's data member 'QVector<QSSGRenderGraphObject *>
+    QSSGRenderResourceLoader::textures' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSSGRenderResourceLoader. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QSSGRenderGraphObject *>
+    #      QSSGRenderResourceLoader::textures
+    address = self.uglySide.call(
+        'ritual_get_24QSSGRenderResourceLoader8textures',
+    )
+    return QList[QSSGRenderGraphObject]._cuteInside(address, self)
+
+  @meshes.GET
+  def _getMeshes(self) -> QList[QSSGRenderPath]:
+    """
+    Reads Qt's data member 'QVector<QSSGRenderPath>
+    QSSGRenderResourceLoader::meshes' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSSGRenderResourceLoader. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QSSGRenderPath>
+    #      QSSGRenderResourceLoader::meshes
+    address = self.uglySide.call(
+        'ritual_get_24QSSGRenderResourceLoader6meshes',
+    )
+    from . import QSSGRenderPath
+    return QList[QSSGRenderPath]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @geometries.SET
+  def _setGeometries(self, value: QList[QSSGRenderGraphObject]) -> None:
+    """
+    Writes Qt's data member 'QVector<QSSGRenderGraphObject *>
+    QSSGRenderResourceLoader::geometries'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGRenderGraphObject](value)
+    if not isinstance(value, QList[QSSGRenderGraphObject]):
+      raise TypeException('geometries', value, QList[QSSGRenderGraphObject])
+    #  writes the data member QVector<QSSGRenderGraphObject *>
+    #      QSSGRenderResourceLoader::geometries
+    self.uglySide.call(
+        'ritual_set_24QSSGRenderResourceLoader10geometries',
+        self._valueOf(value),
+    )
+
+  @textures.SET
+  def _setTextures(self, value: QList[QSSGRenderGraphObject]) -> None:
+    """
+    Writes Qt's data member 'QVector<QSSGRenderGraphObject *>
+    QSSGRenderResourceLoader::textures'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGRenderGraphObject](value)
+    if not isinstance(value, QList[QSSGRenderGraphObject]):
+      raise TypeException('textures', value, QList[QSSGRenderGraphObject])
+    #  writes the data member QVector<QSSGRenderGraphObject *>
+    #      QSSGRenderResourceLoader::textures
+    self.uglySide.call(
+        'ritual_set_24QSSGRenderResourceLoader8textures',
+        self._valueOf(value),
+    )
+
+  @meshes.SET
+  def _setMeshes(self, value: QList[QSSGRenderPath]) -> None:
+    """
+    Writes Qt's data member 'QVector<QSSGRenderPath>
+    QSSGRenderResourceLoader::meshes'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSSGRenderPath
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGRenderPath](value)
+    if not isinstance(value, QList[QSSGRenderPath]):
+      raise TypeException('meshes', value, QList[QSSGRenderPath])
+    #  writes the data member QVector<QSSGRenderPath>
+    #      QSSGRenderResourceLoader::meshes
+    self.uglySide.call(
+        'ritual_set_24QSSGRenderResourceLoader6meshes', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

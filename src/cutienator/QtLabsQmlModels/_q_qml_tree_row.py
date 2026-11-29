@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -52,7 +54,8 @@ class QQmlTreeRow(CuteMixin, metaclass=MetaCute):
   call so far, 12 names in all: 'parent', 'setParent', 'getRow', 'addChild',
   'rowCount', 'subTreeSize', 'data', 'removeChildAt', 'setData', 'setField',
   'toVariant', 'unpackVariantMap'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQmlTreeRow that Python can read are
+  attributes, 2 in all: 'm_parent', 'dataMap'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,8 +76,9 @@ class QQmlTreeRow(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 22 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
+  2 of the 23 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here; 1 the compiler refuses code it writes itself for the
+  class, where the file stands, and names no line of the ritual.
 
   What to expect
   --------------
@@ -114,12 +118,40 @@ class QQmlTreeRow(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlTreeRow, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_parent = Field()
+  dataMap = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_parent.GET
+  def _getM_parent(self) -> Optional[QQmlTreeRow]:
+    """
+    Reads Qt's data member 'QQmlTreeRow * QQmlTreeRow::m_parent'.
+    """
+    #  reads the data member QQmlTreeRow * QQmlTreeRow::m_parent
+    address = self.uglySide.call('ritual_get_11QQmlTreeRow8m_parent')
+    return QQmlTreeRow._cuteAt(address)
+
+  @dataMap.GET
+  def _getDataMap(self) -> QMap[str, QVariant]:
+    """
+    Reads Qt's data member 'QVariantMap QQmlTreeRow::dataMap' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QQmlTreeRow. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVariantMap QQmlTreeRow::dataMap
+    address = self.uglySide.call('ritual_get_11QQmlTreeRow7dataMap')
+    from ..QtCore import QVariant
+    return QMap[str, QVariant]._cuteInside(address, self)
 
   def parent(self) -> Optional[QQmlTreeRow]:
     """
@@ -244,6 +276,35 @@ class QQmlTreeRow(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_parent.SET
+  def _setM_parent(self, value: QQmlTreeRow) -> None:
+    """
+    Writes Qt's data member 'QQmlTreeRow * QQmlTreeRow::m_parent'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlTreeRow, NoneType)):
+      raise TypeException('m_parent', value, QQmlTreeRow, NoneType)
+    #  writes the data member QQmlTreeRow * QQmlTreeRow::m_parent
+    self.uglySide.call(
+        'ritual_set_11QQmlTreeRow8m_parent', self._addressOf(value),
+    )
+
+  @dataMap.SET
+  def _setDataMap(self, value: QMap[str, QVariant]) -> None:
+    """
+    Writes Qt's data member 'QVariantMap QQmlTreeRow::dataMap'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QMap[str, QVariant](value)
+    if not isinstance(value, QMap[str, QVariant]):
+      raise TypeException('dataMap', value, QMap[str, QVariant])
+    #  writes the data member QVariantMap QQmlTreeRow::dataMap
+    self.uglySide.call(
+        'ritual_set_11QQmlTreeRow7dataMap', self._valueOf(value),
+    )
 
   @overload(THIS)
   @overload(NoneType)

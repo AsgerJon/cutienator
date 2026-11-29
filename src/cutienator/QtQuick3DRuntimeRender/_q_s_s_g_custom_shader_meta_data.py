@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, CuteFlags, MetaCute
+from ..occult import Rituals
 
 
 class QSSGCustomShaderMetaData(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,10 @@ class QSSGCustomShaderMetaData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSSGCustomShaderMetaData yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QSSGCustomShaderMetaData yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSSGCustomShaderMetaData that Python can read are attributes, 2 in all:
+  'flags', 'features'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,6 +119,13 @@ class QSSGCustomShaderMetaData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGCustomShaderMetaData, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  flags = Field()
+  features = Field()
 
   #  Virtual Variables
 
@@ -118,9 +133,67 @@ class QSSGCustomShaderMetaData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @flags.GET
+  def _getFlags(self) -> Flags:
+    """
+    Reads Qt's data member 'QSSGCustomShaderMetaData::Flags
+    QSSGCustomShaderMetaData::flags'.
+    """
+    #  reads the data member Flags QSSGCustomShaderMetaData::flags
+    return QSSGCustomShaderMetaData.Flags(self.uglySide.call(
+        'ritual_get_24QSSGCustomShaderMetaData5flags',
+    ))
+
+  @features.GET
+  def _getFeatures(self) -> QSSGShaderFeatures:
+    """
+    Reads Qt's data member 'QSSGShaderFeatures
+    QSSGCustomShaderMetaData::features' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSSGCustomShaderMetaData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGShaderFeatures
+    #      QSSGCustomShaderMetaData::features
+    address = self.uglySide.call(
+        'ritual_get_24QSSGCustomShaderMetaData8features',
+    )
+    from . import QSSGShaderFeatures
+    return QSSGShaderFeatures._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @flags.SET
+  def _setFlags(self, value: Flags) -> None:
+    """
+    Writes Qt's data member 'QSSGCustomShaderMetaData::Flags
+    QSSGCustomShaderMetaData::flags'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGCustomShaderMetaData.Flags):
+      raise TypeException('flags', value, QSSGCustomShaderMetaData.Flags)
+    #  writes the data member Flags QSSGCustomShaderMetaData::flags
+    self.uglySide.call(
+        'ritual_set_24QSSGCustomShaderMetaData5flags', value.value,
+    )
+
+  @features.SET
+  def _setFeatures(self, value: QSSGShaderFeatures) -> None:
+    """
+    Writes Qt's data member 'QSSGShaderFeatures
+    QSSGCustomShaderMetaData::features'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSSGShaderFeatures
+    if not isinstance(value, QSSGShaderFeatures):
+      raise TypeException('features', value, QSSGShaderFeatures)
+    #  writes the data member QSSGShaderFeatures
+    #      QSSGCustomShaderMetaData::features
+    self.uglySide.call(
+        'ritual_set_24QSSGCustomShaderMetaData8features',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -130,9 +203,59 @@ class QSSGCustomShaderMetaData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGCustomShaderMetaData:
+    """
+    Gives a new QSSGCustomShaderMetaData made by Qt's copy constructor: a C++
+    QSSGCustomShaderMetaData of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QSSGCustomShaderMetaData(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGCustomShaderMetaData:
+    """As '__copy__': C++ copies a QSSGCustomShaderMetaData whole."""
+    return QSSGCustomShaderMetaData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGCustomShaderMetaData::QSSGCustomShaderMetaData()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgcustomshadermetadata.html
+    """
+    #  QSSGCustomShaderMetaData::QSSGCustomShaderMetaData()
+    self._noteCreation(QSSGCustomShaderMetaData, lambda: Rituals.call(
+        'ritual_ZN24QSSGCustomShaderMetaDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGCustomShaderMetaData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGCustomShaderMetaData::QSSGCustomShaderMetaData(const
+    QSSGCustomShaderMetaData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgcustomshadermetadata.html
+
+    Parameters
+    ----------
+
+    other : QSSGCustomShaderMetaData
+      Passed on as a value: Qt reads the C++ QSSGCustomShaderMetaData, which
+      stays Python's own.
+    """
+    #  QSSGCustomShaderMetaData::QSSGCustomShaderMetaData(const
+    #      QSSGCustomShaderMetaData &other)
+    self._noteCreation(QSSGCustomShaderMetaData, lambda: Rituals.call(
+        'ritual_ZN24QSSGCustomShaderMetaDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

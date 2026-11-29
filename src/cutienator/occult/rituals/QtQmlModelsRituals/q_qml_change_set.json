@@ -48,6 +48,14 @@
     ],
     "ritual_ZN13QQmlChangeSet6changeEP5QListINS_6ChangeEE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_13QQmlChangeSet9m_removes": ["address", "address"],
+    "ritual_set_13QQmlChangeSet9m_removes": ["nothing", "address", "address"],
+    "ritual_get_13QQmlChangeSet9m_inserts": ["address", "address"],
+    "ritual_set_13QQmlChangeSet9m_inserts": ["nothing", "address", "address"],
+    "ritual_get_13QQmlChangeSet9m_changes": ["address", "address"],
+    "ritual_set_13QQmlChangeSet9m_changes": ["nothing", "address", "address"],
+    "ritual_get_13QQmlChangeSet12m_difference": ["int", "address"],
+    "ritual_set_13QQmlChangeSet12m_difference": ["nothing", "address", "int"]
   }
 }

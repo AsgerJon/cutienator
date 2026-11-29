@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -51,7 +53,10 @@ class QWindowsStylePrivate(QCommonStylePrivate):
   Python can call so far, 6 names in all: 'q_func',
   'pixelMetricFromSystemDp', 'fixedPixelMetric', 'nativeMetricScaleFactor',
   'hasSeenAlt', 'altDown'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QWindowsStylePrivate that Python can
+  read are attributes, 6 in all: 'alt_down', 'inactiveCaptionText',
+  'activeCaptionColor', 'activeGradientCaptionColor', 'inactiveCaptionColor',
+  'inactiveGradientCaptionColor'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -187,12 +192,109 @@ class QWindowsStylePrivate(QCommonStylePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWindowsStylePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  alt_down = Field()
+  inactiveCaptionText = Field()
+  activeCaptionColor = Field()
+  activeGradientCaptionColor = Field()
+  inactiveCaptionColor = Field()
+  inactiveGradientCaptionColor = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @alt_down.GET
+  def _getAlt_down(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWindowsStylePrivate::alt_down'.
+    """
+    #  reads the data member bool QWindowsStylePrivate::alt_down
+    return self.uglySide.call('ritual_get_20QWindowsStylePrivate8alt_down')
+
+  @inactiveCaptionText.GET
+  def _getInactiveCaptionText(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QWindowsStylePrivate::inactiveCaptionText'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QWindowsStylePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor QWindowsStylePrivate::inactiveCaptionText
+    address = self.uglySide.call(
+        'ritual_get_20QWindowsStylePrivate19inactiveCaptionText',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @activeCaptionColor.GET
+  def _getActiveCaptionColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QWindowsStylePrivate::activeCaptionColor'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QWindowsStylePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor QWindowsStylePrivate::activeCaptionColor
+    address = self.uglySide.call(
+        'ritual_get_20QWindowsStylePrivate18activeCaptionColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @activeGradientCaptionColor.GET
+  def _getActiveGradientCaptionColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor
+    QWindowsStylePrivate::activeGradientCaptionColor' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QWindowsStylePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor
+    #      QWindowsStylePrivate::activeGradientCaptionColor
+    address = self.uglySide.call(
+        'ritual_get_20QWindowsStylePrivate26activeGradientCaptionColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @inactiveCaptionColor.GET
+  def _getInactiveCaptionColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor
+    QWindowsStylePrivate::inactiveCaptionColor' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QWindowsStylePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor
+    #      QWindowsStylePrivate::inactiveCaptionColor
+    address = self.uglySide.call(
+        'ritual_get_20QWindowsStylePrivate20inactiveCaptionColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @inactiveGradientCaptionColor.GET
+  def _getInactiveGradientCaptionColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor
+    QWindowsStylePrivate::inactiveGradientCaptionColor' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QWindowsStylePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor
+    #      QWindowsStylePrivate::inactiveGradientCaptionColor
+    address = self.uglySide.call(
+        'ritual_get_20QWindowsStylePrivate28inactiveGradientCaptionColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
 
   @overload(QWidget)
   @overload(NoneType)
@@ -229,6 +331,101 @@ class QWindowsStylePrivate(QCommonStylePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @alt_down.SET
+  def _setAlt_down(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWindowsStylePrivate::alt_down'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('alt_down', value, bool)
+    #  writes the data member bool QWindowsStylePrivate::alt_down
+    self.uglySide.call('ritual_set_20QWindowsStylePrivate8alt_down', value)
+
+  @inactiveCaptionText.SET
+  def _setInactiveCaptionText(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QWindowsStylePrivate::inactiveCaptionText'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('inactiveCaptionText', value, QColor)
+    #  writes the data member QColor
+    #      QWindowsStylePrivate::inactiveCaptionText
+    self.uglySide.call(
+        'ritual_set_20QWindowsStylePrivate19inactiveCaptionText',
+        self._valueOf(value),
+    )
+
+  @activeCaptionColor.SET
+  def _setActiveCaptionColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QWindowsStylePrivate::activeCaptionColor'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('activeCaptionColor', value, QColor)
+    #  writes the data member QColor QWindowsStylePrivate::activeCaptionColor
+    self.uglySide.call(
+        'ritual_set_20QWindowsStylePrivate18activeCaptionColor',
+        self._valueOf(value),
+    )
+
+  @activeGradientCaptionColor.SET
+  def _setActiveGradientCaptionColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QWindowsStylePrivate::activeGradientCaptionColor'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('activeGradientCaptionColor', value, QColor)
+    #  writes the data member QColor
+    #      QWindowsStylePrivate::activeGradientCaptionColor
+    self.uglySide.call(
+        'ritual_set_20QWindowsStylePrivate26activeGradientCaptionColor',
+        self._valueOf(value),
+    )
+
+  @inactiveCaptionColor.SET
+  def _setInactiveCaptionColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QWindowsStylePrivate::inactiveCaptionColor'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('inactiveCaptionColor', value, QColor)
+    #  writes the data member QColor
+    #      QWindowsStylePrivate::inactiveCaptionColor
+    self.uglySide.call(
+        'ritual_set_20QWindowsStylePrivate20inactiveCaptionColor',
+        self._valueOf(value),
+    )
+
+  @inactiveGradientCaptionColor.SET
+  def _setInactiveGradientCaptionColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QWindowsStylePrivate::inactiveGradientCaptionColor'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('inactiveGradientCaptionColor', value, QColor)
+    #  writes the data member QColor
+    #      QWindowsStylePrivate::inactiveGradientCaptionColor
+    self.uglySide.call(
+        'ritual_set_20QWindowsStylePrivate28inactiveGradientCaptionColor',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

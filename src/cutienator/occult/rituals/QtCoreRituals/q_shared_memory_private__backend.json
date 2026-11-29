@@ -6,6 +6,18 @@
   ],
   "sigils": {
     "ritual_ZN20QSharedMemoryPrivate7BackendC1Ev": ["address"],
-    "ritual_ZN20QSharedMemoryPrivate7BackendD1Ev": ["nothing", "address"]
+    "ritual_ZN20QSharedMemoryPrivate7BackendD1Ev": ["nothing", "address"],
+    "ritual_get_20QSharedMemoryPrivate7Backend5posix": ["address", "address"],
+    "ritual_set_20QSharedMemoryPrivate7Backend5posix": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSharedMemoryPrivate7Backend4sysv": ["address", "address"],
+    "ritual_set_20QSharedMemoryPrivate7Backend4sysv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSharedMemoryPrivate7Backend5win32": ["address", "address"],
+    "ritual_set_20QSharedMemoryPrivate7Backend5win32": [
+      "nothing", "address", "address"
+    ]
   }
 }

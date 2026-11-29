@@ -95,6 +95,17 @@
     ],
     "ritual_own_ZN24AbstractItemModelHandler20handlePendingResolveEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_24AbstractItemModelHandler14resolvePending": [
+      "bool", "address"
+    ],
+    "ritual_set_24AbstractItemModelHandler14resolvePending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24AbstractItemModelHandler11m_fullReset": ["bool", "address"],
+    "ritual_set_24AbstractItemModelHandler11m_fullReset": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24AbstractItemModelHandler11noRoleIndex": ["int", "address"]
   }
 }

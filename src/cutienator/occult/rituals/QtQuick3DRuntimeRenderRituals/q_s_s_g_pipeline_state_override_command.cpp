@@ -27,3 +27,15 @@ void ritual_ZN32QSSGPipelineStateOverrideCommandD1Ev(
     QSSGPipelineStateOverrideCommand *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGPipelineStateOverrideCommand::QSSGPipelineStateOverrideCommand(const
+//      QSSGPipelineStateOverrideCommand &other)
+extern "C" Q_DECL_EXPORT
+QSSGPipelineStateOverrideCommand *ritual_ZN32QSSGPipelineStateOverrideCommandC1ERKS_(
+    const QSSGPipelineStateOverrideCommand *other) {
+  return new QSSGPipelineStateOverrideCommand(*other);
+}

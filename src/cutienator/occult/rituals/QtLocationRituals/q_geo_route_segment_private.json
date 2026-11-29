@@ -44,6 +44,35 @@
     "ritual_ZN23QGeoRouteSegmentPrivateD1Ev": ["nothing", "address"],
     "ritual_drop_QGeoRouteSegmentPrivate__QExplicitlySharedDataPointer_QGeoRouteSegmentPrivate": [
       "nothing", "address"
+    ],
+    "ritual_ZN23QGeoRouteSegmentPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_23QGeoRouteSegmentPrivate7m_valid": ["bool", "address"],
+    "ritual_set_23QGeoRouteSegmentPrivate7m_valid": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QGeoRouteSegmentPrivate16m_legLastSegment": [
+      "bool", "address"
+    ],
+    "ritual_set_23QGeoRouteSegmentPrivate16m_legLastSegment": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QGeoRouteSegmentPrivate12m_travelTime": ["int", "address"],
+    "ritual_set_23QGeoRouteSegmentPrivate12m_travelTime": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QGeoRouteSegmentPrivate10m_distance": ["double", "address"],
+    "ritual_set_23QGeoRouteSegmentPrivate10m_distance": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_23QGeoRouteSegmentPrivate6m_path": ["address", "address"],
+    "ritual_set_23QGeoRouteSegmentPrivate6m_path": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QGeoRouteSegmentPrivate10m_maneuver": [
+      "address", "address"
+    ],
+    "ritual_set_23QGeoRouteSegmentPrivate10m_maneuver": [
+      "nothing", "address", "address"
     ]
   }
 }

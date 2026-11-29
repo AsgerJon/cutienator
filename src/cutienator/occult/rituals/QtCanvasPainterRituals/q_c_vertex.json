@@ -5,6 +5,21 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN8QCVertexD1Ev": ["nothing", "address"]
+    "ritual_ZN8QCVertexD1Ev": ["nothing", "address"],
+    "ritual_ZN8QCVertexC1Ev": ["address"],
+    "ritual_ZN8QCVertexC1ERKS_": ["address", "address"],
+    "ritual_get_8QCVertex1x": ["float", "address"],
+    "ritual_set_8QCVertex1x": ["nothing", "address", "float"],
+    "ritual_get_8QCVertex1y": ["float", "address"],
+    "ritual_set_8QCVertex1y": ["nothing", "address", "float"],
+    "ritual_get_8QCVertex1u": ["float", "address"],
+    "ritual_set_8QCVertex1u": ["nothing", "address", "float"],
+    "ritual_get_8QCVertex1v": ["float", "address"],
+    "ritual_set_8QCVertex1v": ["nothing", "address", "float"],
+    "ritual_list_make_QCVertex": ["address"],
+    "ritual_list_add_QCVertex": ["nothing", "address", "address"],
+    "ritual_list_size_QCVertex": ["long long", "address"],
+    "ritual_list_at_QCVertex": ["address", "address", "long long"],
+    "ritual_list_drop_QCVertex": ["nothing", "address"]
   }
 }

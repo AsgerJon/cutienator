@@ -35,3 +35,64 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QStyleOptionFrameD1Ev(QStyleOptionFrame *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QStyleOptionFrame::lineWidth
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QStyleOptionFrame9lineWidth(QStyleOptionFrame *self) {
+  return self->lineWidth;
+}
+
+//  writes the data member int QStyleOptionFrame::lineWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QStyleOptionFrame9lineWidth(
+    QStyleOptionFrame *self,
+    int value) {
+  self->lineWidth = value;
+}
+
+//  reads the data member int QStyleOptionFrame::midLineWidth
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QStyleOptionFrame12midLineWidth(QStyleOptionFrame *self) {
+  return self->midLineWidth;
+}
+
+//  writes the data member int QStyleOptionFrame::midLineWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QStyleOptionFrame12midLineWidth(
+    QStyleOptionFrame *self,
+    int value) {
+  self->midLineWidth = value;
+}
+
+//  reads the data member FrameFeatures QStyleOptionFrame::features
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QStyleOptionFrame8features(QStyleOptionFrame *self) {
+  return static_cast<int>(self->features.toInt());
+}
+
+//  writes the data member FrameFeatures QStyleOptionFrame::features
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QStyleOptionFrame8features(
+    QStyleOptionFrame *self,
+    int value) {
+  self->features = QFlags<QStyleOptionFrame::FrameFeature>::fromInt(value);
+}
+
+//  reads the data member QFrame::Shape QStyleOptionFrame::frameShape
+extern "C" Q_DECL_EXPORT
+QFrame::Shape ritual_get_17QStyleOptionFrame10frameShape(
+    QStyleOptionFrame *self) {
+  return self->frameShape;
+}
+
+//  writes the data member QFrame::Shape QStyleOptionFrame::frameShape
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QStyleOptionFrame10frameShape(
+    QStyleOptionFrame *self,
+    QFrame::Shape value) {
+  self->frameShape = value;
+}

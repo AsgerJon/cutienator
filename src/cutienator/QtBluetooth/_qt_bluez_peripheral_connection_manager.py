@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObject
@@ -30,6 +32,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QBluetoothAddress = WAIT['QBluetoothAddress']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QtBluezPeripheralConnectionManager(QObject):
@@ -49,6 +55,9 @@ class QtBluezPeripheralConnectionManager(QObject):
   'remoteDeviceAccessEvent', 'connectivityStateChanged',
   'remoteDeviceChanged', 'remoteDeviceDisconnected'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QtBluezPeripheralConnectionManager that Python can
+  read are attributes, 3 in all: 'm_connected', 'm_hostAdapterPath',
+  'm_localDevice'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,12 +111,58 @@ class QtBluezPeripheralConnectionManager(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtBluezPeripheralConnectionManager, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_connected = Field()
+  m_hostAdapterPath = Field()
+  m_localDevice = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_connected.GET
+  def _getM_connected(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QtBluezPeripheralConnectionManager::m_connected'.
+    """
+    #  reads the data member bool
+    #      QtBluezPeripheralConnectionManager::m_connected
+    return self.uglySide.call(
+        'ritual_get_34QtBluezPeripheralConnectionManager11m_connected',
+    )
+
+  @m_hostAdapterPath.GET
+  def _getM_hostAdapterPath(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QtBluezPeripheralConnectionManager::m_hostAdapterPath'.
+    """
+    #  reads the data member QString
+    #      QtBluezPeripheralConnectionManager::m_hostAdapterPath
+    return self.uglySide.call(
+        'ritual_get_34QtBluezPeripheralConnectionManager17m_hostAdapterPath',
+    )
+
+  @m_localDevice.GET
+  def _getM_localDevice(self) -> Optional[QBluetoothLocalDevice]:
+    """
+    Reads Qt's data member 'QBluetoothLocalDevice *
+    QtBluezPeripheralConnectionManager::m_localDevice'.
+    """
+    #  reads the data member QBluetoothLocalDevice *
+    #      QtBluezPeripheralConnectionManager::m_localDevice
+    address = self.uglySide.call(
+        'ritual_get_34QtBluezPeripheralConnectionManager13m_localDevice',
+    )
+    from . import QBluetoothLocalDevice
+    return QBluetoothLocalDevice._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -135,6 +190,56 @@ class QtBluezPeripheralConnectionManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_connected.SET
+  def _setM_connected(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QtBluezPeripheralConnectionManager::m_connected'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_connected', value, bool)
+    #  writes the data member bool
+    #      QtBluezPeripheralConnectionManager::m_connected
+    self.uglySide.call(
+        'ritual_set_34QtBluezPeripheralConnectionManager11m_connected',
+        value,
+    )
+
+  @m_hostAdapterPath.SET
+  def _setM_hostAdapterPath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QtBluezPeripheralConnectionManager::m_hostAdapterPath'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_hostAdapterPath', value, str)
+    #  writes the data member QString
+    #      QtBluezPeripheralConnectionManager::m_hostAdapterPath
+    self.uglySide.call(
+        'ritual_set_34QtBluezPeripheralConnectionManager17m_hostAdapterPath',
+        value,
+    )
+
+  @m_localDevice.SET
+  def _setM_localDevice(self, value: QBluetoothLocalDevice) -> None:
+    """
+    Writes Qt's data member 'QBluetoothLocalDevice *
+    QtBluezPeripheralConnectionManager::m_localDevice'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QBluetoothLocalDevice
+    if not isinstance(value, (QBluetoothLocalDevice, NoneType)):
+      raise TypeException(
+          'm_localDevice', value, QBluetoothLocalDevice, NoneType)
+    #  writes the data member QBluetoothLocalDevice *
+    #      QtBluezPeripheralConnectionManager::m_localDevice
+    self.uglySide.call(
+        'ritual_set_34QtBluezPeripheralConnectionManager13m_localDevice',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

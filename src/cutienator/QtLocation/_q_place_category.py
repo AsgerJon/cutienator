@@ -281,6 +281,18 @@ class QPlaceCategory(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPlaceCategory:
+    """
+    Gives a new QPlaceCategory made by Qt's copy constructor: a C++
+    QPlaceCategory of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QPlaceCategory(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlaceCategory:
+    """As '__copy__': C++ copies a QPlaceCategory whole."""
+    return QPlaceCategory(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QPlaceCategory) -> bool:
     """

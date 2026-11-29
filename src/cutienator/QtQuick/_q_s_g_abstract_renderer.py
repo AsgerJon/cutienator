@@ -18,7 +18,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, CuteFlags, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from . import QSGNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -866,3 +866,16 @@ class QSGAbstractRenderer(QObject):
     address = self.uglySide.call('ritual_ZN19QSGAbstractRenderer6d_funcEv')
     from . import QSGAbstractRendererPrivate
     return QSGAbstractRendererPrivate._cuteAt(address)
+
+
+#  Qt's 'QList<QSGAbstractRenderer *>': the list of QSGAbstractRenderer,
+#  which 'QList[QSGAbstractRenderer]' gives. It is made here, so that there
+#  is one as soon as there can be a QSGAbstractRenderer.
+QList.createKind(
+    QSGAbstractRenderer, 'address',
+    make='ritual_list_make_QSGAbstractRenderer_ptr',
+    add='ritual_list_add_QSGAbstractRenderer_ptr',
+    size='ritual_list_size_QSGAbstractRenderer_ptr',
+    at='ritual_list_at_QSGAbstractRenderer_ptr',
+    drop='ritual_list_drop_QSGAbstractRenderer_ptr',
+)

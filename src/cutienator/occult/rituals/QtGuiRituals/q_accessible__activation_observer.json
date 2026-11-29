@@ -10,6 +10,7 @@
     ],
     "ritual_take_QAccessible_ActivationObserver": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_ZN11QAccessible18ActivationObserverC1Ev": ["address"]
   }
 }

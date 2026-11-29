@@ -41,6 +41,72 @@
       "nothing", "address", "address"
     ],
     "ritual_cast_SelectionPointer_QOpenGLFunctions": ["address", "address"],
-    "ritual_take_SelectionPointer": ["bool", "address", "chars", "address"]
+    "ritual_take_SelectionPointer": ["bool", "address", "chars", "address"],
+    "ritual_get_16SelectionPointer13m_labelShader": ["address", "address"],
+    "ritual_set_16SelectionPointer13m_labelShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16SelectionPointer13m_pointShader": ["address", "address"],
+    "ritual_set_16SelectionPointer13m_pointShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16SelectionPointer10m_labelObj": ["address", "address"],
+    "ritual_set_16SelectionPointer10m_labelObj": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16SelectionPointer10m_pointObj": ["address", "address"],
+    "ritual_set_16SelectionPointer10m_pointObj": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16SelectionPointer15m_textureHelper": ["address", "address"],
+    "ritual_set_16SelectionPointer15m_textureHelper": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16SelectionPointer13m_cachedTheme": ["address", "address"],
+    "ritual_set_16SelectionPointer13m_cachedTheme": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16SelectionPointer17m_labelBackground": ["bool", "address"],
+    "ritual_set_16SelectionPointer17m_labelBackground": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16SelectionPointer8m_drawer": ["address", "address"],
+    "ritual_set_16SelectionPointer8m_drawer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16SelectionPointer14m_mainViewPort": ["address", "address"],
+    "ritual_set_16SelectionPointer14m_mainViewPort": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16SelectionPointer10m_position": ["address", "address"],
+    "ritual_set_16SelectionPointer10m_position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16SelectionPointer13m_cachedScene": ["address", "address"],
+    "ritual_set_16SelectionPointer13m_cachedScene": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16SelectionPointer7m_label": ["text", "address"],
+    "ritual_set_16SelectionPointer7m_label": ["nothing", "address", "text"],
+    "ritual_get_16SelectionPointer26m_cachedIsSlicingActivated": [
+      "bool", "address"
+    ],
+    "ritual_set_16SelectionPointer26m_cachedIsSlicingActivated": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16SelectionPointer21m_autoScaleAdjustment": [
+      "float", "address"
+    ],
+    "ritual_set_16SelectionPointer21m_autoScaleAdjustment": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16SelectionPointer16m_highlightColor": ["address", "address"],
+    "ritual_set_16SelectionPointer16m_highlightColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16SelectionPointer10m_rotation": ["address", "address"],
+    "ritual_set_16SelectionPointer10m_rotation": [
+      "nothing", "address", "address"
+    ]
   }
 }

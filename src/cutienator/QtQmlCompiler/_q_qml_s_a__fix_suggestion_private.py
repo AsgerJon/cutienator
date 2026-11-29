@@ -17,13 +17,16 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQmlSA
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QQmlJSFixSuggestion
 else:
@@ -51,11 +54,13 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlSA::FixSuggestionPrivate that has a ritual and
-  that Python can call so far, 10 names in all: 'q_func', 'location',
-  'description', 'addDocumentEdit', 'setFileName', 'fileName',
-  'setAutoApplicable', 'isAutoApplicable', 'fixSuggestion',
-  'createQQmlSAFixSuggestion'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  that Python can call so far, 11 names in all: 'q_func', 'location',
+  'description', 'addDocumentEdit', 'documentEdits', 'setFileName',
+  'fileName', 'setAutoApplicable', 'isAutoApplicable', 'fixSuggestion',
+  'createQQmlSAFixSuggestion'. It can be made from Python, in 4 ways; see
+  '__init__'. The data members of Qt's QQmlSA::FixSuggestionPrivate that
+  Python can read are attributes, 2 in all: 'm_fixSuggestion', 'q_ptr'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,22 +69,16 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
     takes in Python what 'FixSuggestion
     *QQmlSA::FixSuggestionPrivate::q_func()' takes.
   - Qt's 'QQmlSA::FixSuggestionPrivate::FixSuggestionPrivate(FixSuggestion
-    *a0, const QString &description, const SourceLocation &location, const
-    QList<DocumentEdit> &documentEdits)': names
-    'QList<QQmlSA::DocumentEdit>', which has no cute class yet.
-  - Qt's 'QQmlSA::FixSuggestionPrivate::FixSuggestionPrivate(FixSuggestion
     *a0, FixSuggestionPrivate &&a1)': takes a type Python has no way to hand
     over yet.
   - Qt's 'QQmlSA::FixSuggestionPrivate::~FixSuggestionPrivate()': the
     destructor: Python removes its C++ QQmlSA::FixSuggestionPrivate by it,
     and has no other use for it.
-  - Qt's 'QList<DocumentEdit> QQmlSA::FixSuggestionPrivate::documentEdits()
-    const': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
 
-  1 of the 18 functions Qt declares: 1 leans on 'QQmlSA.
+  1 of the 19 functions Qt declares: 1 leans on 'QQmlSA.
 
   What to expect
   --------------
@@ -93,9 +92,6 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQmlSA::FixSuggestionPrivate back gives a copy the
     ritual made for Python, in a new cute QQmlSA::FixSuggestionPrivate.
-  - Each name of Qt's QQmlSA::FixSuggestionPrivate that has no cute function
-    yet, 'documentEdits', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -194,12 +190,49 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlSA::FixSuggestionPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_fixSuggestion = Field()
+  q_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fixSuggestion.GET
+  def _getM_fixSuggestion(self) -> QQmlJSFixSuggestion:
+    """
+    Reads Qt's data member 'QQmlJSFixSuggestion
+    QQmlSA::FixSuggestionPrivate::m_fixSuggestion' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlSA::FixSuggestionPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QQmlJSFixSuggestion
+    #      QQmlSA::FixSuggestionPrivate::m_fixSuggestion
+    address = self.uglySide.call(
+        'ritual_get_6QQmlSA20FixSuggestionPrivate15m_fixSuggestion',
+    )
+    from . import QQmlJSFixSuggestion
+    return QQmlJSFixSuggestion._cuteInside(address, self)
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QQmlSA.FixSuggestion]:
+    """
+    Reads Qt's data member 'QQmlSA::FixSuggestion *
+    QQmlSA::FixSuggestionPrivate::q_ptr'.
+    """
+    #  reads the data member QQmlSA::FixSuggestion *
+    #      QQmlSA::FixSuggestionPrivate::q_ptr
+    address = self.uglySide.call(
+        'ritual_get_6QQmlSA20FixSuggestionPrivate5q_ptr',
+    )
+    return QQmlSA.FixSuggestion._cuteAt(address)
 
   def location(self) -> QQmlSA.SourceLocation:
     """
@@ -240,6 +273,27 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK6QQmlSA20FixSuggestionPrivate11descriptionEv',
     )
 
+  def documentEdits(self) -> QList[QQmlSA.DocumentEdit]:
+    """
+    Calls Qt's 'QList<DocumentEdit>
+    QQmlSA::FixSuggestionPrivate::documentEdits() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsa-fixsuggestionprivate.html#documentEdits
+
+    Returns
+    -------
+
+    QList[QQmlSA.DocumentEdit]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<DocumentEdit> QQmlSA::FixSuggestionPrivate::documentEdits()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK6QQmlSA20FixSuggestionPrivate13documentEditsEv',
+    )
+    return QList[QQmlSA.DocumentEdit]._cuteOwning(address)
+
   def fileName(self) -> str:
     """
     Calls Qt's 'QString QQmlSA::FixSuggestionPrivate::fileName() const'.
@@ -273,6 +327,39 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fixSuggestion.SET
+  def _setM_fixSuggestion(self, value: QQmlJSFixSuggestion) -> None:
+    """
+    Writes Qt's data member 'QQmlJSFixSuggestion
+    QQmlSA::FixSuggestionPrivate::m_fixSuggestion'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQmlJSFixSuggestion
+    if not isinstance(value, QQmlJSFixSuggestion):
+      raise TypeException('m_fixSuggestion', value, QQmlJSFixSuggestion)
+    #  writes the data member QQmlJSFixSuggestion
+    #      QQmlSA::FixSuggestionPrivate::m_fixSuggestion
+    self.uglySide.call(
+        'ritual_set_6QQmlSA20FixSuggestionPrivate15m_fixSuggestion',
+        self._valueOf(value),
+    )
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QQmlSA.FixSuggestion) -> None:
+    """
+    Writes Qt's data member 'QQmlSA::FixSuggestion *
+    QQmlSA::FixSuggestionPrivate::q_ptr'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlSA.FixSuggestion, NoneType)):
+      raise TypeException('q_ptr', value, QQmlSA.FixSuggestion, NoneType)
+    #  writes the data member QQmlSA::FixSuggestion *
+    #      QQmlSA::FixSuggestionPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_6QQmlSA20FixSuggestionPrivate5q_ptr',
+        self._addressOf(value),
+    )
 
   @overload(str)
   def setFileName(self, fileName: str) -> None:
@@ -326,6 +413,18 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> FixSuggestionPrivate:
+    """
+    Gives a new QQmlSA::FixSuggestionPrivate made by Qt's copy constructor: a
+    C++ QQmlSA::FixSuggestionPrivate of its own, which Python owns, holding
+    what this one holds.
+    """
+    return FixSuggestionPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> FixSuggestionPrivate:
+    """As '__copy__': C++ copies a QQmlSA::FixSuggestionPrivate whole."""
+    return FixSuggestionPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -352,6 +451,59 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(FixSuggestionPrivate, lambda: Rituals.call(
         'ritual_ZN6QQmlSA20FixSuggestionPrivateC1EPNS_13FixSuggestionE',
         self._addressOf(iface),
+    ))
+
+  @overload(
+      WAIT['QQmlSA.FixSuggestion'], str, WAIT['QQmlSA.SourceLocation'],
+      QList[WAIT['QQmlSA.DocumentEdit']],
+  )
+  @overload(
+      NoneType, str, WAIT['QQmlSA.SourceLocation'],
+      QList[WAIT['QQmlSA.DocumentEdit']],
+  )
+  def __init__(
+      self,
+      iface: Optional[QQmlSA.FixSuggestion],
+      description: str,
+      location: QQmlSA.SourceLocation,
+      documentEdits: QList[QQmlSA.DocumentEdit],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlSA::FixSuggestionPrivate::FixSuggestionPrivate(FixSuggestion *a0,
+    const QString &description, const SourceLocation &location, const
+    QList<DocumentEdit> &documentEdits)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsa-fixsuggestionprivate.html
+
+    Parameters
+    ----------
+
+    iface : Optional[QQmlSA.FixSuggestion]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    description : str
+      Passed on as it is: a QString is made of it for the call.
+
+    location : QQmlSA.SourceLocation
+      Passed on as a value: Qt reads the C++ QQmlSA::SourceLocation, which
+      stays Python's own.
+
+    documentEdits : QList[QQmlSA.DocumentEdit]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  QQmlSA::FixSuggestionPrivate::FixSuggestionPrivate(FixSuggestion *a0,
+    #      const QString &description, const SourceLocation &location, const
+    #      QList<DocumentEdit> &documentEdits)
+    self._noteCreation(FixSuggestionPrivate, lambda: Rituals.call(
+        'ritual_ZN6QQmlSA20FixSuggestionPrivateC1EPNS_13FixSuggestionERK7QS'
+        'tringRKNS_14SourceLocationERK5QListINS_12DocumentEditEE',
+        self._addressOf(iface), description, self._valueOf(location),
+        self._valueOf(documentEdits),
     ))
 
   @overload(WAIT['QQmlSA.FixSuggestion'], THIS)
@@ -385,6 +537,30 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(FixSuggestionPrivate, lambda: Rituals.call(
         'ritual_ZN6QQmlSA20FixSuggestionPrivateC1EPNS_13FixSuggestionERKS0_',
         self._addressOf(iface), self._valueOf(other),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: FixSuggestionPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlSA::FixSuggestionPrivate::FixSuggestionPrivate(const
+    QQmlSA::FixSuggestionPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsa-fixsuggestionprivate.html
+
+    Parameters
+    ----------
+
+    other : FixSuggestionPrivate
+      Passed on as a value: Qt reads the C++ QQmlSA::FixSuggestionPrivate,
+      which stays Python's own.
+    """
+    #  QQmlSA::FixSuggestionPrivate::FixSuggestionPrivate(const
+    #      QQmlSA::FixSuggestionPrivate &other)
+    self._noteCreation(FixSuggestionPrivate, lambda: Rituals.call(
+        'ritual_ZN6QQmlSA20FixSuggestionPrivateC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -450,15 +626,3 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
         'umentEditE',
         self._valueOf(editSA),
     )
-
-  @staticmethod
-  def documentEdits(*__, **_) -> Never:
-    """
-    Qt's 'QList<DocumentEdit> QQmlSA::FixSuggestionPrivate::documentEdits()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlSA.FixSuggestionPrivate.documentEdits' has no cute function "
-        "yet. Qt's 'QList<DocumentEdit> "
-        "QQmlSA::FixSuggestionPrivate::documentEdits() const': gives a type "
-        "Python has no way to take yet.")

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -39,6 +41,10 @@ class Catch(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::Catch that has a ritual and that Python
   can call so far, 2 names in all: 'firstSourceLocation',
   'lastSourceLocation'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQmlJS::AST::Catch that Python can read are
+  attributes, 6 in all: 'patternElement', 'statement', 'catchToken',
+  'lparenToken', 'identifierToken', 'rparenToken'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,12 +90,97 @@ class Catch(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::Catch, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  patternElement = Field()
+  statement = Field()
+  catchToken = Field()
+  lparenToken = Field()
+  identifierToken = Field()
+  rparenToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @patternElement.GET
+  def _getPatternElement(self) -> Optional[QQmlJS.AST.PatternElement]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::PatternElement *
+    QQmlJS::AST::Catch::patternElement'.
+    """
+    #  reads the data member PatternElement *
+    #      QQmlJS::AST::Catch::patternElement
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST5Catch14patternElement',
+    )
+    return QQmlJS.AST.PatternElement._cuteAt(address)
+
+  @statement.GET
+  def _getStatement(self) -> Optional[QQmlJS.AST.Block]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::Block *
+    QQmlJS::AST::Catch::statement'.
+    """
+    #  reads the data member Block * QQmlJS::AST::Catch::statement
+    address = self.uglySide.call('ritual_get_6QQmlJS3AST5Catch9statement')
+    return QQmlJS.AST.Block._cuteAt(address)
+
+  @catchToken.GET
+  def _getCatchToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::Catch::catchToken' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlJS::AST::Catch. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation QQmlJS::AST::Catch::catchToken
+    address = self.uglySide.call('ritual_get_6QQmlJS3AST5Catch10catchToken')
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @lparenToken.GET
+  def _getLparenToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::Catch::lparenToken' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlJS::AST::Catch. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation QQmlJS::AST::Catch::lparenToken
+    address = self.uglySide.call('ritual_get_6QQmlJS3AST5Catch11lparenToken')
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @identifierToken.GET
+  def _getIdentifierToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::Catch::identifierToken' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlJS::AST::Catch. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::Catch::identifierToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST5Catch15identifierToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @rparenToken.GET
+  def _getRparenToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::Catch::rparenToken' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlJS::AST::Catch. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation QQmlJS::AST::Catch::rparenToken
+    address = self.uglySide.call('ritual_get_6QQmlJS3AST5Catch11rparenToken')
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -138,6 +229,95 @@ class Catch(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @patternElement.SET
+  def _setPatternElement(self, value: QQmlJS.AST.PatternElement) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::PatternElement *
+    QQmlJS::AST::Catch::patternElement'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.PatternElement, NoneType)):
+      raise TypeException(
+          'patternElement', value, QQmlJS.AST.PatternElement, NoneType)
+    #  writes the data member PatternElement *
+    #      QQmlJS::AST::Catch::patternElement
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST5Catch14patternElement',
+        self._addressOf(value),
+    )
+
+  @statement.SET
+  def _setStatement(self, value: QQmlJS.AST.Block) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::Block *
+    QQmlJS::AST::Catch::statement'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.Block, NoneType)):
+      raise TypeException('statement', value, QQmlJS.AST.Block, NoneType)
+    #  writes the data member Block * QQmlJS::AST::Catch::statement
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST5Catch9statement', self._addressOf(value),
+    )
+
+  @catchToken.SET
+  def _setCatchToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::Catch::catchToken'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('catchToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation QQmlJS::AST::Catch::catchToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST5Catch10catchToken', self._valueOf(value),
+    )
+
+  @lparenToken.SET
+  def _setLparenToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::Catch::lparenToken'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('lparenToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation QQmlJS::AST::Catch::lparenToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST5Catch11lparenToken', self._valueOf(value),
+    )
+
+  @identifierToken.SET
+  def _setIdentifierToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::Catch::identifierToken'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('identifierToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::Catch::identifierToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST5Catch15identifierToken',
+        self._valueOf(value),
+    )
+
+  @rparenToken.SET
+  def _setRparenToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::Catch::rparenToken'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('rparenToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation QQmlJS::AST::Catch::rparenToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST5Catch11rparenToken', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

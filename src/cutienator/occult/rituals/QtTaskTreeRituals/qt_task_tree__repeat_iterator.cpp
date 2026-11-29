@@ -15,3 +15,15 @@ void ritual_ZN10QtTaskTree14RepeatIteratorD1Ev(
     QtTaskTree::RepeatIterator *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtTaskTree::RepeatIterator::RepeatIterator(const
+//      QtTaskTree::RepeatIterator &other)
+extern "C" Q_DECL_EXPORT
+QtTaskTree::RepeatIterator *ritual_ZN10QtTaskTree14RepeatIteratorC1ERKS0_(
+    const QtTaskTree::RepeatIterator *other) {
+  return new QtTaskTree::RepeatIterator(*other);
+}

@@ -16,6 +16,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -48,7 +50,11 @@ class QBarSetPrivate(QObjectPrivate):
   call so far, 13 names in all: 'q_func', 'append', 'insert', 'remove',
   'replace', 'pos', 'value', 'setVisualsDirty', 'visualsDirty',
   'setLabelsDirty', 'labelsDirty', 'setBarSelected', 'isBarSelected'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QBarSetPrivate that Python can read are attributes, 9 in all: 'm_label',
+  'm_values', 'm_color', 'm_borderColor', 'm_labelColor', 'm_selectedColor',
+  'm_borderWidth', 'm_visualsDirty', 'm_labelsDirty'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,8 +63,6 @@ class QBarSetPrivate(QObjectPrivate):
     what 'QBarSet *QBarSetPrivate::q_func()' takes.
   - Qt's 'QBarSetPrivate::~QBarSetPrivate()': the destructor: Python never
     removes a C++ QBarSetPrivate.
-  - Qt's 'void QBarSetPrivate::append(const QList<qreal> &values)': names
-    'QList<qreal>', which has no cute class yet.
 
   What to expect
   --------------
@@ -98,12 +102,123 @@ class QBarSetPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBarSetPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_label = Field()
+  m_values = Field()
+  m_color = Field()
+  m_borderColor = Field()
+  m_labelColor = Field()
+  m_selectedColor = Field()
+  m_borderWidth = Field()
+  m_visualsDirty = Field()
+  m_labelsDirty = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_label.GET
+  def _getM_label(self) -> str:
+    """
+    Reads Qt's data member 'QString QBarSetPrivate::m_label'.
+    """
+    #  reads the data member QString QBarSetPrivate::m_label
+    return self.uglySide.call('ritual_get_14QBarSetPrivate7m_label')
+
+  @m_values.GET
+  def _getM_values(self) -> QList[QPointF]:
+    """
+    Reads Qt's data member 'QList<QPointF> QBarSetPrivate::m_values' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QBarSetPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QPointF> QBarSetPrivate::m_values
+    address = self.uglySide.call('ritual_get_14QBarSetPrivate8m_values')
+    from ..QtCore import QPointF
+    return QList[QPointF]._cuteInside(address, self)
+
+  @m_color.GET
+  def _getM_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QBarSetPrivate::m_color' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QBarSetPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor QBarSetPrivate::m_color
+    address = self.uglySide.call('ritual_get_14QBarSetPrivate7m_color')
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_borderColor.GET
+  def _getM_borderColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QBarSetPrivate::m_borderColor' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QBarSetPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor QBarSetPrivate::m_borderColor
+    address = self.uglySide.call(
+        'ritual_get_14QBarSetPrivate13m_borderColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_labelColor.GET
+  def _getM_labelColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QBarSetPrivate::m_labelColor' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QBarSetPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor QBarSetPrivate::m_labelColor
+    address = self.uglySide.call('ritual_get_14QBarSetPrivate12m_labelColor')
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_selectedColor.GET
+  def _getM_selectedColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QBarSetPrivate::m_selectedColor' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QBarSetPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor QBarSetPrivate::m_selectedColor
+    address = self.uglySide.call(
+        'ritual_get_14QBarSetPrivate15m_selectedColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_borderWidth.GET
+  def _getM_borderWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal QBarSetPrivate::m_borderWidth'.
+    """
+    #  reads the data member qreal QBarSetPrivate::m_borderWidth
+    return self.uglySide.call('ritual_get_14QBarSetPrivate13m_borderWidth')
+
+  @m_visualsDirty.GET
+  def _getM_visualsDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QBarSetPrivate::m_visualsDirty'.
+    """
+    #  reads the data member bool QBarSetPrivate::m_visualsDirty
+    return self.uglySide.call('ritual_get_14QBarSetPrivate14m_visualsDirty')
+
+  @m_labelsDirty.GET
+  def _getM_labelsDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QBarSetPrivate::m_labelsDirty'.
+    """
+    #  reads the data member bool QBarSetPrivate::m_labelsDirty
+    return self.uglySide.call('ritual_get_14QBarSetPrivate13m_labelsDirty')
 
   @overload(int)
   def pos(self, index: int) -> float:
@@ -176,6 +291,122 @@ class QBarSetPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_label.SET
+  def _setM_label(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QBarSetPrivate::m_label'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_label', value, str)
+    #  writes the data member QString QBarSetPrivate::m_label
+    self.uglySide.call('ritual_set_14QBarSetPrivate7m_label', value)
+
+  @m_values.SET
+  def _setM_values(self, value: QList[QPointF]) -> None:
+    """
+    Writes Qt's data member 'QList<QPointF> QBarSetPrivate::m_values'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if isinstance(value, (list, tuple)):
+      value = QList[QPointF](value)
+    if not isinstance(value, QList[QPointF]):
+      raise TypeException('m_values', value, QList[QPointF])
+    #  writes the data member QList<QPointF> QBarSetPrivate::m_values
+    self.uglySide.call(
+        'ritual_set_14QBarSetPrivate8m_values', self._valueOf(value),
+    )
+
+  @m_color.SET
+  def _setM_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QBarSetPrivate::m_color'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_color', value, QColor)
+    #  writes the data member QColor QBarSetPrivate::m_color
+    self.uglySide.call(
+        'ritual_set_14QBarSetPrivate7m_color', self._valueOf(value),
+    )
+
+  @m_borderColor.SET
+  def _setM_borderColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QBarSetPrivate::m_borderColor'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_borderColor', value, QColor)
+    #  writes the data member QColor QBarSetPrivate::m_borderColor
+    self.uglySide.call(
+        'ritual_set_14QBarSetPrivate13m_borderColor', self._valueOf(value),
+    )
+
+  @m_labelColor.SET
+  def _setM_labelColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QBarSetPrivate::m_labelColor'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_labelColor', value, QColor)
+    #  writes the data member QColor QBarSetPrivate::m_labelColor
+    self.uglySide.call(
+        'ritual_set_14QBarSetPrivate12m_labelColor', self._valueOf(value),
+    )
+
+  @m_selectedColor.SET
+  def _setM_selectedColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QBarSetPrivate::m_selectedColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_selectedColor', value, QColor)
+    #  writes the data member QColor QBarSetPrivate::m_selectedColor
+    self.uglySide.call(
+        'ritual_set_14QBarSetPrivate15m_selectedColor', self._valueOf(value),
+    )
+
+  @m_borderWidth.SET
+  def _setM_borderWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QBarSetPrivate::m_borderWidth'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_borderWidth', value, int, float)
+    #  writes the data member qreal QBarSetPrivate::m_borderWidth
+    self.uglySide.call('ritual_set_14QBarSetPrivate13m_borderWidth', value)
+
+  @m_visualsDirty.SET
+  def _setM_visualsDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QBarSetPrivate::m_visualsDirty'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_visualsDirty', value, bool)
+    #  writes the data member bool QBarSetPrivate::m_visualsDirty
+    self.uglySide.call('ritual_set_14QBarSetPrivate14m_visualsDirty', value)
+
+  @m_labelsDirty.SET
+  def _setM_labelsDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QBarSetPrivate::m_labelsDirty'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_labelsDirty', value, bool)
+    #  writes the data member bool QBarSetPrivate::m_labelsDirty
+    self.uglySide.call('ritual_set_14QBarSetPrivate13m_labelsDirty', value)
 
   @overload(bool)
   def setVisualsDirty(self, dirty: bool) -> None:
@@ -358,6 +589,27 @@ class QBarSetPrivate(QObjectPrivate):
     #  void QBarSetPrivate::append(const QList<QPointF> &values)
     self.uglySide.call(
         'ritual_ZN14QBarSetPrivate6appendERK5QListI7QPointFE',
+        self._valueOf(values),
+    )
+
+  @overload(QList[float])
+  def append(self, values: QList[float]) -> None:
+    """
+    Calls Qt's 'void QBarSetPrivate::append(const QList<qreal> &values)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbarsetprivate.html#append
+
+    Parameters
+    ----------
+
+    values : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QBarSetPrivate::append(const QList<qreal> &values)
+    self.uglySide.call(
+        'ritual_ZN14QBarSetPrivate6appendERK5QListIdE',
         self._valueOf(values),
     )
 

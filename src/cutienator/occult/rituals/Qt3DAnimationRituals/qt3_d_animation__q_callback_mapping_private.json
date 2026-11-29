@@ -14,6 +14,30 @@
     ],
     "ritual_take_Qt3DAnimation_QCallbackMappingPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_13Qt3DAnimation23QCallbackMappingPrivate13m_channelName": [
+      "text", "address"
+    ],
+    "ritual_set_13Qt3DAnimation23QCallbackMappingPrivate13m_channelName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13Qt3DAnimation23QCallbackMappingPrivate6m_type": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation23QCallbackMappingPrivate6m_type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13Qt3DAnimation23QCallbackMappingPrivate10m_callback": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation23QCallbackMappingPrivate10m_callback": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation23QCallbackMappingPrivate15m_callbackFlags": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation23QCallbackMappingPrivate15m_callbackFlags": [
+      "nothing", "address", "int"
     ]
   }
 }

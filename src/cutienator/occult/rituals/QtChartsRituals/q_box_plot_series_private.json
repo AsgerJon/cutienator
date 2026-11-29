@@ -118,6 +118,36 @@
     ],
     "ritual_own_ZNK21QBoxPlotSeriesPrivate17createDefaultAxisEN2Qt11OrientationE": [
       "address", "address", "int"
+    ],
+    "ritual_get_21QBoxPlotSeriesPrivate9m_boxSets": ["address", "address"],
+    "ritual_set_21QBoxPlotSeriesPrivate9m_boxSets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QBoxPlotSeriesPrivate5m_pen": ["address", "address"],
+    "ritual_set_21QBoxPlotSeriesPrivate5m_pen": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QBoxPlotSeriesPrivate7m_brush": ["address", "address"],
+    "ritual_set_21QBoxPlotSeriesPrivate7m_brush": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QBoxPlotSeriesPrivate19m_boxOutlineVisible": [
+      "bool", "address"
+    ],
+    "ritual_set_21QBoxPlotSeriesPrivate19m_boxOutlineVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QBoxPlotSeriesPrivate7m_index": ["int", "address"],
+    "ritual_set_21QBoxPlotSeriesPrivate7m_index": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QBoxPlotSeriesPrivate11m_animation": ["address", "address"],
+    "ritual_set_21QBoxPlotSeriesPrivate11m_animation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QBoxPlotSeriesPrivate10m_boxWidth": ["double", "address"],
+    "ritual_set_21QBoxPlotSeriesPrivate10m_boxWidth": [
+      "nothing", "address", "double"
     ]
   }
 }

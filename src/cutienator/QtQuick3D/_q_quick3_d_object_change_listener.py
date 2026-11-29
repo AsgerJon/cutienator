@@ -15,9 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -51,8 +53,7 @@ class QQuick3DObjectChangeListener(CuteMixin, metaclass=MetaCute):
   that Python can call so far, 8 names in all: 'itemSiblingOrderChanged',
   'itemVisibilityChanged', 'itemEnabledChanged', 'itemOpacityChanged',
   'itemDestroyed', 'itemChildAdded', 'itemChildRemoved', 'itemParentChanged'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -195,9 +196,60 @@ class QQuick3DObjectChangeListener(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuick3DObjectChangeListener:
+    """
+    Gives a new QQuick3DObjectChangeListener made by Qt's copy constructor: a
+    C++ QQuick3DObjectChangeListener of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QQuick3DObjectChangeListener(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuick3DObjectChangeListener:
+    """As '__copy__': C++ copies a QQuick3DObjectChangeListener whole."""
+    return QQuick3DObjectChangeListener(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuick3DObjectChangeListener::QQuick3DObjectChangeListener()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dobjectchangelistener.html
+    """
+    #  QQuick3DObjectChangeListener::QQuick3DObjectChangeListener()
+    self._noteCreation(QQuick3DObjectChangeListener, lambda: Rituals.call(
+        'ritual_ZN28QQuick3DObjectChangeListenerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuick3DObjectChangeListener) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuick3DObjectChangeListener::QQuick3DObjectChangeListener(const
+    QQuick3DObjectChangeListener &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dobjectchangelistener.html
+
+    Parameters
+    ----------
+
+    other : QQuick3DObjectChangeListener
+      Passed on as a value: Qt reads the C++ QQuick3DObjectChangeListener,
+      which stays Python's own.
+    """
+    #  QQuick3DObjectChangeListener::QQuick3DObjectChangeListener(const
+    #      QQuick3DObjectChangeListener &other)
+    self._noteCreation(QQuick3DObjectChangeListener, lambda: Rituals.call(
+        'ritual_ZN28QQuick3DObjectChangeListenerC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

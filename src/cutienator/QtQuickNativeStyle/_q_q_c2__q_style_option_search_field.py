@@ -17,7 +17,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -37,7 +39,10 @@ class QStyleOptionSearchField(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QQC2::QStyleOptionSearchField yet. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QQC2::QStyleOptionSearchField that Python can read are attributes, 5 in
+  all: 'popupRect', 'frame', 'text', 'currentIcon', 'iconSize'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -112,6 +117,16 @@ class QStyleOptionSearchField(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQC2::QStyleOptionSearchField, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  popupRect = Field()
+  frame = Field()
+  text = Field()
+  currentIcon = Field()
+  iconSize = Field()
 
   #  Virtual Variables
 
@@ -119,9 +134,147 @@ class QStyleOptionSearchField(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @popupRect.GET
+  def _getPopupRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QQC2::QStyleOptionSearchField::popupRect'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQC2::QStyleOptionSearchField. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QRect QQC2::QStyleOptionSearchField::popupRect
+    address = self.uglySide.call(
+        'ritual_get_4QQC223QStyleOptionSearchField9popupRect',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @frame.GET
+  def _getFrame(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQC2::QStyleOptionSearchField::frame'.
+    """
+    #  reads the data member bool QQC2::QStyleOptionSearchField::frame
+    return self.uglySide.call(
+        'ritual_get_4QQC223QStyleOptionSearchField5frame',
+    )
+
+  @text.GET
+  def _getText(self) -> str:
+    """
+    Reads Qt's data member 'QString QQC2::QStyleOptionSearchField::text'.
+    """
+    #  reads the data member QString QQC2::QStyleOptionSearchField::text
+    return self.uglySide.call(
+        'ritual_get_4QQC223QStyleOptionSearchField4text',
+    )
+
+  @currentIcon.GET
+  def _getCurrentIcon(self) -> QIcon:
+    """
+    Reads Qt's data member 'QIcon QQC2::QStyleOptionSearchField::currentIcon'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQC2::QStyleOptionSearchField. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QIcon QQC2::QStyleOptionSearchField::currentIcon
+    address = self.uglySide.call(
+        'ritual_get_4QQC223QStyleOptionSearchField11currentIcon',
+    )
+    from ..QtGui import QIcon
+    return QIcon._cuteInside(address, self)
+
+  @iconSize.GET
+  def _getIconSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QQC2::QStyleOptionSearchField::iconSize' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQC2::QStyleOptionSearchField. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QSize QQC2::QStyleOptionSearchField::iconSize
+    address = self.uglySide.call(
+        'ritual_get_4QQC223QStyleOptionSearchField8iconSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @popupRect.SET
+  def _setPopupRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QQC2::QStyleOptionSearchField::popupRect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('popupRect', value, QRect)
+    #  writes the data member QRect QQC2::QStyleOptionSearchField::popupRect
+    self.uglySide.call(
+        'ritual_set_4QQC223QStyleOptionSearchField9popupRect',
+        self._valueOf(value),
+    )
+
+  @frame.SET
+  def _setFrame(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQC2::QStyleOptionSearchField::frame'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('frame', value, bool)
+    #  writes the data member bool QQC2::QStyleOptionSearchField::frame
+    self.uglySide.call(
+        'ritual_set_4QQC223QStyleOptionSearchField5frame', value,
+    )
+
+  @text.SET
+  def _setText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQC2::QStyleOptionSearchField::text'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('text', value, str)
+    #  writes the data member QString QQC2::QStyleOptionSearchField::text
+    self.uglySide.call(
+        'ritual_set_4QQC223QStyleOptionSearchField4text', value,
+    )
+
+  @currentIcon.SET
+  def _setCurrentIcon(self, value: QIcon) -> None:
+    """
+    Writes Qt's data member 'QIcon
+    QQC2::QStyleOptionSearchField::currentIcon'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QIcon
+    if not isinstance(value, QIcon):
+      raise TypeException('currentIcon', value, QIcon)
+    #  writes the data member QIcon
+    #      QQC2::QStyleOptionSearchField::currentIcon
+    self.uglySide.call(
+        'ritual_set_4QQC223QStyleOptionSearchField11currentIcon',
+        self._valueOf(value),
+    )
+
+  @iconSize.SET
+  def _setIconSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QQC2::QStyleOptionSearchField::iconSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('iconSize', value, QSize)
+    #  writes the data member QSize QQC2::QStyleOptionSearchField::iconSize
+    self.uglySide.call(
+        'ritual_set_4QQC223QStyleOptionSearchField8iconSize',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -130,6 +283,18 @@ class QStyleOptionSearchField(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStyleOptionSearchField:
+    """
+    Gives a new QQC2::QStyleOptionSearchField made by Qt's copy constructor:
+    a C++ QQC2::QStyleOptionSearchField of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QStyleOptionSearchField(self)
+
+  def __deepcopy__(self, memo: dict) -> QStyleOptionSearchField:
+    """As '__copy__': C++ copies a QQC2::QStyleOptionSearchField whole."""
+    return QStyleOptionSearchField(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

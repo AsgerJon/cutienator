@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -48,7 +50,9 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
   call so far, 18 names in all: 'row', 'column', 'internalId', 'parent',
   'sibling', 'siblingAtColumn', 'siblingAtRow', 'data', 'multiData', 'flags',
   'model', 'isValid', '__eq__', '__ne__', '__lt__', '__gt__', '__le__',
-  '__ge__'. It can be made from Python, in 2 ways; see '__init__'.
+  '__ge__'. It can be made from Python, in 3 ways; see '__init__'. The data
+  members of Qt's QModelIndex that Python can read are attributes, 3 in all:
+  'r', 'c', 'i'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,12 +105,44 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QModelIndex, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  r = Field()
+  c = Field()
+  i = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @r.GET
+  def _getR(self) -> int:
+    """
+    Reads Qt's data member 'int QModelIndex::r'.
+    """
+    #  reads the data member int QModelIndex::r
+    return self.uglySide.call('ritual_get_11QModelIndex1r')
+
+  @c.GET
+  def _getC(self) -> int:
+    """
+    Reads Qt's data member 'int QModelIndex::c'.
+    """
+    #  reads the data member int QModelIndex::c
+    return self.uglySide.call('ritual_get_11QModelIndex1c')
+
+  @i.GET
+  def _getI(self) -> int:
+    """
+    Reads Qt's data member 'quintptr QModelIndex::i'.
+    """
+    #  reads the data member quintptr QModelIndex::i
+    return self.uglySide.call('ritual_get_11QModelIndex1i')
 
   def row(self) -> int:
     """
@@ -302,6 +338,39 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @r.SET
+  def _setR(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QModelIndex::r'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('r', value, int)
+    #  writes the data member int QModelIndex::r
+    self.uglySide.call('ritual_set_11QModelIndex1r', value)
+
+  @c.SET
+  def _setC(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QModelIndex::c'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('c', value, int)
+    #  writes the data member int QModelIndex::c
+    self.uglySide.call('ritual_set_11QModelIndex1c', value)
+
+  @i.SET
+  def _setI(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quintptr QModelIndex::i'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('i', value, int)
+    #  writes the data member quintptr QModelIndex::i
+    self.uglySide.call('ritual_set_11QModelIndex1i', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -309,6 +378,17 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QModelIndex:
+    """
+    Gives a new QModelIndex made by Qt's copy constructor: a C++ QModelIndex
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QModelIndex(self)
+
+  def __deepcopy__(self, memo: dict) -> QModelIndex:
+    """As '__copy__': C++ copies a QModelIndex whole."""
+    return QModelIndex(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QModelIndex) -> bool:
@@ -544,6 +624,26 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QModelIndex, lambda: Rituals.call(
         'ritual_ZN11QModelIndexC1EiiyPK18QAbstractItemModel',
         arow, acolumn, id, self._addressOf(amodel),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QModelIndex) -> None:
+    """
+    Notes what was given, for Qt's 'QModelIndex::QModelIndex(const
+    QModelIndex &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmodelindex.html#QModelIndex
+
+    Parameters
+    ----------
+
+    other : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+    """
+    #  QModelIndex::QModelIndex(const QModelIndex &other)
+    self._noteCreation(QModelIndex, lambda: Rituals.call(
+        'ritual_ZN11QModelIndexC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

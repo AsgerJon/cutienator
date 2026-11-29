@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtMultimedia import QImageCapture
@@ -45,7 +47,10 @@ class QQuickImageCapture(QImageCapture):
   Every function of Qt's QQuickImageCapture that has a ritual and that Python
   can call so far, 4 names in all: 'metaObject', 'preview', 'previewChanged',
   '_q_imageCaptured'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQuickImageCapture that Python can read are attributes, 3 in all:
+  'm_instanceId', 'm_lastImage', 'm_capturedImagePath'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,12 +110,60 @@ class QQuickImageCapture(QImageCapture):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickImageCapture, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_instanceId = Field()
+  m_lastImage = Field()
+  m_capturedImagePath = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_instanceId.GET
+  def _getM_instanceId(self) -> QUuid:
+    """
+    Reads Qt's data member 'QUuid QQuickImageCapture::m_instanceId' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickImageCapture. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QUuid QQuickImageCapture::m_instanceId
+    address = self.uglySide.call(
+        'ritual_get_18QQuickImageCapture12m_instanceId',
+    )
+    from ..QtCore import QUuid
+    return QUuid._cuteInside(address, self)
+
+  @m_lastImage.GET
+  def _getM_lastImage(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage QQuickImageCapture::m_lastImage' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickImageCapture. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QImage QQuickImageCapture::m_lastImage
+    address = self.uglySide.call(
+        'ritual_get_18QQuickImageCapture11m_lastImage',
+    )
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
+
+  @m_capturedImagePath.GET
+  def _getM_capturedImagePath(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickImageCapture::m_capturedImagePath'.
+    """
+    #  reads the data member QString QQuickImageCapture::m_capturedImagePath
+    return self.uglySide.call(
+        'ritual_get_18QQuickImageCapture19m_capturedImagePath',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -150,6 +203,49 @@ class QQuickImageCapture(QImageCapture):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_instanceId.SET
+  def _setM_instanceId(self, value: QUuid) -> None:
+    """
+    Writes Qt's data member 'QUuid QQuickImageCapture::m_instanceId'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUuid
+    if not isinstance(value, QUuid):
+      raise TypeException('m_instanceId', value, QUuid)
+    #  writes the data member QUuid QQuickImageCapture::m_instanceId
+    self.uglySide.call(
+        'ritual_set_18QQuickImageCapture12m_instanceId',
+        self._valueOf(value),
+    )
+
+  @m_lastImage.SET
+  def _setM_lastImage(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage QQuickImageCapture::m_lastImage'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('m_lastImage', value, QImage)
+    #  writes the data member QImage QQuickImageCapture::m_lastImage
+    self.uglySide.call(
+        'ritual_set_18QQuickImageCapture11m_lastImage', self._valueOf(value),
+    )
+
+  @m_capturedImagePath.SET
+  def _setM_capturedImagePath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuickImageCapture::m_capturedImagePath'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_capturedImagePath', value, str)
+    #  writes the data member QString QQuickImageCapture::m_capturedImagePath
+    self.uglySide.call(
+        'ritual_set_18QQuickImageCapture19m_capturedImagePath', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

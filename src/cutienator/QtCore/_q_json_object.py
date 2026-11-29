@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -188,7 +190,9 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     '__getitem__', '__add__', '__sub__', '__iadd__', '__isub__',
     'comparesEqual_helper', 'compareThreeWay_helper', '__eq__', '__ne__',
     '__lt__', '__gt__', '__le__', '__ge__'. It can be made from Python, in 3
-    ways; see '__init__'.
+    ways; see '__init__'. The data members of Qt's
+    QJsonObject::const_iterator that Python can read are attributes, 1 in
+    all: 'item'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -333,12 +337,36 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QJsonObject::const_iterator, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    item = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @item.GET
+    def _getItem(self) -> QJsonValueConstRef:
+      """
+      Reads Qt's data member 'QJsonValueConstRef
+      QJsonObject::const_iterator::item' in place: what it gives stands for
+      the member itself, and a change made through it changes this
+      QJsonObject::const_iterator. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QJsonValueConstRef
+      #      QJsonObject::const_iterator::item
+      address = self.uglySide.call(
+          'ritual_get_11QJsonObject14const_iterator4item',
+      )
+      from . import QJsonValueConstRef
+      return QJsonValueConstRef._cuteInside(address, self)
 
     def key(self) -> str:
       """
@@ -410,6 +438,18 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> const_iterator:
+      """
+      Gives a new QJsonObject::const_iterator made by Qt's copy constructor:
+      a C++ QJsonObject::const_iterator of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QJsonObject.const_iterator(self)
+
+    def __deepcopy__(self, memo: dict) -> const_iterator:
+      """As '__copy__': C++ copies a QJsonObject::const_iterator whole."""
+      return QJsonObject.const_iterator(self)
 
     @overload(int)
     def __getitem__(self, j: int) -> QJsonValueConstRef:
@@ -893,7 +933,9 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     '__getitem__', '__add__', '__sub__', '__iadd__', '__isub__',
     'comparesEqual_helper', 'compareThreeWay_helper', '__eq__', '__ne__',
     '__lt__', '__gt__', '__le__', '__ge__'. It can be made from Python, in 3
-    ways; see '__init__'.
+    ways; see '__init__'. The data members of Qt's QJsonObject::iterator that
+    Python can read are attributes, 1 in all: 'item'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1077,12 +1119,31 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QJsonObject::iterator, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    item = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @item.GET
+    def _getItem(self) -> QJsonValueRef:
+      """
+      Reads Qt's data member 'QJsonValueRef QJsonObject::iterator::item' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QJsonObject::iterator. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QJsonValueRef QJsonObject::iterator::item
+      address = self.uglySide.call('ritual_get_11QJsonObject8iterator4item')
+      from . import QJsonValueRef
+      return QJsonValueRef._cuteInside(address, self)
 
     def key(self) -> str:
       """
@@ -1139,6 +1200,20 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @item.SET
+    def _setItem(self, value: QJsonValueRef) -> None:
+      """
+      Writes Qt's data member 'QJsonValueRef QJsonObject::iterator::item'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QJsonValueRef
+      if not isinstance(value, QJsonValueRef):
+        raise TypeException('item', value, QJsonValueRef)
+      #  writes the data member QJsonValueRef QJsonObject::iterator::item
+      self.uglySide.call(
+          'ritual_set_11QJsonObject8iterator4item', self._valueOf(value),
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1146,6 +1221,18 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> iterator:
+      """
+      Gives a new QJsonObject::iterator made by Qt's copy constructor: a C++
+      QJsonObject::iterator of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QJsonObject.iterator(self)
+
+    def __deepcopy__(self, memo: dict) -> iterator:
+      """As '__copy__': C++ copies a QJsonObject::iterator whole."""
+      return QJsonObject.iterator(self)
 
     @overload(int)
     def __getitem__(self, j: int) -> QJsonValueRef:
@@ -2072,6 +2159,17 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QJsonObject:
+    """
+    Gives a new QJsonObject made by Qt's copy constructor: a C++ QJsonObject
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QJsonObject(self)
+
+  def __deepcopy__(self, memo: dict) -> QJsonObject:
+    """As '__copy__': C++ copies a QJsonObject whole."""
+    return QJsonObject(self)
+
   @overload(str)
   def __getitem__(self, key: str) -> QJsonValue:
     """
@@ -2889,4 +2987,20 @@ QMap.createKind(
     has='ritual_map_has_QMap_QString_QJsonObject',
     get='ritual_map_get_QMap_QString_QJsonObject',
     drop='ritual_map_drop_QMap_QString_QJsonObject',
+)
+
+
+#  Qt's 'QHash<int, QJsonObject>': the QHash from a number to QJsonObject,
+#  which 'QHash[int, QJsonObject]' gives. It is completed here, in the file
+#  of the class of its values.
+QHash.createKind(
+    int, QJsonObject, 'value',
+    make='ritual_map_make_QHash_int_QJsonObject',
+    put='ritual_map_put_QHash_int_QJsonObject',
+    size='ritual_map_size_QHash_int_QJsonObject',
+    key='ritual_map_key_QHash_int_QJsonObject',
+    value='ritual_map_value_QHash_int_QJsonObject',
+    has='ritual_map_has_QHash_int_QJsonObject',
+    get='ritual_map_get_QHash_int_QJsonObject',
+    drop='ritual_map_drop_QHash_int_QJsonObject',
 )

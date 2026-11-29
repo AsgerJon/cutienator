@@ -66,7 +66,7 @@ class QQuickPropertyChangesParser(QQmlCustomParser):
   What has no ritual
   ------------------
 
-  1 of the 5 functions Qt declares: 1 leans on 'QQuickPropertyChangesParser.
+  2 of the 6 functions Qt declares: 2 leans on 'QQuickPropertyChangesParser.
 
   What to expect
   --------------
@@ -133,16 +133,31 @@ class QQuickPropertyChangesParser(QQmlCustomParser):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QQuickPropertyChangesParser::QQuickPropertyChangesParser()': leans
-    on 'QQuickPropertyChangesParser::applyBindings(QObject*,
-    QQmlRefPointer<QV4::ExecutableCompilationUnit> const&,
-    QList<QV4::CompiledData::Binding const*> const&)', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
+    - Qt's 'QQuickPropertyChangesParser::QQuickPropertyChangesParser()':
+      leans on 'QQuickPropertyChangesParser::applyBindings(QObject*,
+      QQmlRefPointer<QV4::ExecutableCompilationUnit> const&,
+      QList<QV4::CompiledData::Binding const*> const&)', which Qt's source
+      does not mark for use from outside Qt and has no code for that could be
+      taken.
+    - Qt's 'QQuickPropertyChangesParser::QQuickPropertyChangesParser(const
+      QQuickPropertyChangesParser &other)': leans on
+      'QQuickPropertyChangesParser::applyBindings(QObject*,
+      QQmlRefPointer<QV4::ExecutableCompilationUnit> const&,
+      QList<QV4::CompiledData::Binding const*> const&)', which Qt's source
+      does not mark for use from outside Qt and has no code for that could be
+      taken.
     """
     raise NotImplementedError(
         "'QQuickPropertyChangesParser.__init__' has no cute function yet. "
         "Qt's 'QQuickPropertyChangesParser::QQuickPropertyChangesParser()': "
         "leans on 'QQuickPropertyChangesParser::applyBindings(QObject*, "
+        "QQmlRefPointer<QV4::ExecutableCompilationUnit> const&, "
+        "QList<QV4::CompiledData::Binding const*> const&)', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken. Qt's "
+        "'QQuickPropertyChangesParser::QQuickPropertyChangesParser(const "
+        "QQuickPropertyChangesParser &other)': leans on "
+        "'QQuickPropertyChangesParser::applyBindings(QObject*, "
         "QQmlRefPointer<QV4::ExecutableCompilationUnit> const&, "
         "QList<QV4::CompiledData::Binding const*> const&)', which Qt's "
         "source does not mark for use from outside Qt and has no code for "

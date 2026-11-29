@@ -10,6 +10,21 @@
     ],
     "ritual_ZN22QGuiApplicationPrivate20SynthesizedMouseDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN22QGuiApplicationPrivate20SynthesizedMouseDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_22QGuiApplicationPrivate20SynthesizedMouseData3pos": [
+      "address", "address"
+    ],
+    "ritual_set_22QGuiApplicationPrivate20SynthesizedMouseData3pos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QGuiApplicationPrivate20SynthesizedMouseData9screenPos": [
+      "address", "address"
+    ],
+    "ritual_set_22QGuiApplicationPrivate20SynthesizedMouseData9screenPos": [
+      "nothing", "address", "address"
     ]
   }
 }

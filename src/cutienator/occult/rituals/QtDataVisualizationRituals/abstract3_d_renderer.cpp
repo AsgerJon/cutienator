@@ -4250,3 +4250,1173 @@ void ritual_own_ZN18Abstract3DRenderer12handleResizeEv(
     Abstract3DRenderer *self) {
   static_cast<OwnAbstract3DRenderer *>(self)->OwnAbstract3DRenderer::handleResize();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qrect.h>
+#include <QtCore/qlocale.h>
+
+//  reads the data member bool Abstract3DRenderer::m_hasNegativeValues
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18Abstract3DRenderer19m_hasNegativeValues(
+    Abstract3DRenderer *self) {
+  return self->m_hasNegativeValues;
+}
+
+//  writes the data member bool Abstract3DRenderer::m_hasNegativeValues
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer19m_hasNegativeValues(
+    Abstract3DRenderer *self,
+    bool value) {
+  self->m_hasNegativeValues = value;
+}
+
+//  reads the data member Q3DTheme * Abstract3DRenderer::m_cachedTheme
+extern "C" Q_DECL_EXPORT
+Q3DTheme *ritual_get_18Abstract3DRenderer13m_cachedTheme(
+    Abstract3DRenderer *self) {
+  return self->m_cachedTheme;
+}
+
+//  writes the data member Q3DTheme * Abstract3DRenderer::m_cachedTheme
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer13m_cachedTheme(
+    Abstract3DRenderer *self,
+    Q3DTheme *value) {
+  self->m_cachedTheme = value;
+}
+
+//  reads the data member Drawer * Abstract3DRenderer::m_drawer
+extern "C" Q_DECL_EXPORT
+Drawer *ritual_get_18Abstract3DRenderer8m_drawer(Abstract3DRenderer *self) {
+  return self->m_drawer;
+}
+
+//  writes the data member Drawer * Abstract3DRenderer::m_drawer
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer8m_drawer(
+    Abstract3DRenderer *self,
+    Drawer *value) {
+  self->m_drawer = value;
+}
+
+//  reads the data member QRect Abstract3DRenderer::m_viewport
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_18Abstract3DRenderer10m_viewport(
+    Abstract3DRenderer *self) {
+  return &self->m_viewport;
+}
+
+//  writes the data member QRect Abstract3DRenderer::m_viewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer10m_viewport(
+    Abstract3DRenderer *self,
+    const QRect *value) {
+  self->m_viewport = *value;
+}
+
+//  reads the data member QAbstract3DGraph::ShadowQuality
+//      Abstract3DRenderer::m_cachedShadowQuality
+extern "C" Q_DECL_EXPORT
+QAbstract3DGraph::ShadowQuality ritual_get_18Abstract3DRenderer21m_cachedShadowQuality(
+    Abstract3DRenderer *self) {
+  return self->m_cachedShadowQuality;
+}
+
+//  writes the data member QAbstract3DGraph::ShadowQuality
+//      Abstract3DRenderer::m_cachedShadowQuality
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer21m_cachedShadowQuality(
+    Abstract3DRenderer *self,
+    QAbstract3DGraph::ShadowQuality value) {
+  self->m_cachedShadowQuality = value;
+}
+
+//  reads the data member GLfloat Abstract3DRenderer::m_autoScaleAdjustment
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_18Abstract3DRenderer21m_autoScaleAdjustment(
+    Abstract3DRenderer *self) {
+  return self->m_autoScaleAdjustment;
+}
+
+//  writes the data member GLfloat Abstract3DRenderer::m_autoScaleAdjustment
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer21m_autoScaleAdjustment(
+    Abstract3DRenderer *self,
+    GLfloat value) {
+  self->m_autoScaleAdjustment = value;
+}
+
+//  reads the data member QAbstract3DGraph::SelectionFlags
+//      Abstract3DRenderer::m_cachedSelectionMode
+extern "C" Q_DECL_EXPORT
+int ritual_get_18Abstract3DRenderer21m_cachedSelectionMode(
+    Abstract3DRenderer *self) {
+  return static_cast<int>(self->m_cachedSelectionMode.toInt());
+}
+
+//  writes the data member QAbstract3DGraph::SelectionFlags
+//      Abstract3DRenderer::m_cachedSelectionMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer21m_cachedSelectionMode(
+    Abstract3DRenderer *self,
+    int value) {
+  self->m_cachedSelectionMode = QFlags<QAbstract3DGraph::SelectionFlag>::fromInt(value);
+}
+
+//  reads the data member QAbstract3DGraph::OptimizationHints
+//      Abstract3DRenderer::m_cachedOptimizationHint
+extern "C" Q_DECL_EXPORT
+int ritual_get_18Abstract3DRenderer24m_cachedOptimizationHint(
+    Abstract3DRenderer *self) {
+  return static_cast<int>(self->m_cachedOptimizationHint.toInt());
+}
+
+//  writes the data member QAbstract3DGraph::OptimizationHints
+//      Abstract3DRenderer::m_cachedOptimizationHint
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer24m_cachedOptimizationHint(
+    Abstract3DRenderer *self,
+    int value) {
+  self->m_cachedOptimizationHint = QFlags<QAbstract3DGraph::OptimizationHint>::fromInt(value);
+}
+
+//  reads the data member TextureHelper * Abstract3DRenderer::m_textureHelper
+extern "C" Q_DECL_EXPORT
+TextureHelper *ritual_get_18Abstract3DRenderer15m_textureHelper(
+    Abstract3DRenderer *self) {
+  return self->m_textureHelper;
+}
+
+//  writes the data member TextureHelper *
+//      Abstract3DRenderer::m_textureHelper
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer15m_textureHelper(
+    Abstract3DRenderer *self,
+    TextureHelper *value) {
+  self->m_textureHelper = value;
+}
+
+//  reads the data member GLuint Abstract3DRenderer::m_depthTexture
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_18Abstract3DRenderer14m_depthTexture(
+    Abstract3DRenderer *self) {
+  return self->m_depthTexture;
+}
+
+//  writes the data member GLuint Abstract3DRenderer::m_depthTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer14m_depthTexture(
+    Abstract3DRenderer *self,
+    GLuint value) {
+  self->m_depthTexture = value;
+}
+
+//  reads the data member Q3DScene * Abstract3DRenderer::m_cachedScene
+extern "C" Q_DECL_EXPORT
+Q3DScene *ritual_get_18Abstract3DRenderer13m_cachedScene(
+    Abstract3DRenderer *self) {
+  return self->m_cachedScene;
+}
+
+//  writes the data member Q3DScene * Abstract3DRenderer::m_cachedScene
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer13m_cachedScene(
+    Abstract3DRenderer *self,
+    Q3DScene *value) {
+  self->m_cachedScene = value;
+}
+
+//  reads the data member bool Abstract3DRenderer::m_selectionDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18Abstract3DRenderer16m_selectionDirty(
+    Abstract3DRenderer *self) {
+  return self->m_selectionDirty;
+}
+
+//  writes the data member bool Abstract3DRenderer::m_selectionDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer16m_selectionDirty(
+    Abstract3DRenderer *self,
+    bool value) {
+  self->m_selectionDirty = value;
+}
+
+//  reads the data member SelectionState Abstract3DRenderer::m_selectionState
+extern "C" Q_DECL_EXPORT
+Abstract3DRenderer::SelectionState ritual_get_18Abstract3DRenderer16m_selectionState(
+    Abstract3DRenderer *self) {
+  return self->m_selectionState;
+}
+
+//  writes the data member SelectionState
+//      Abstract3DRenderer::m_selectionState
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer16m_selectionState(
+    Abstract3DRenderer *self,
+    Abstract3DRenderer::SelectionState value) {
+  self->m_selectionState = value;
+}
+
+//  reads the data member QPoint Abstract3DRenderer::m_inputPosition
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_18Abstract3DRenderer15m_inputPosition(
+    Abstract3DRenderer *self) {
+  return &self->m_inputPosition;
+}
+
+//  writes the data member QPoint Abstract3DRenderer::m_inputPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer15m_inputPosition(
+    Abstract3DRenderer *self,
+    const QPoint *value) {
+  self->m_inputPosition = *value;
+}
+
+//  reads the data member QList<QCustom3DItem *>
+//      Abstract3DRenderer::m_customItemDrawOrder
+extern "C" Q_DECL_EXPORT
+QList<QCustom3DItem *> *ritual_get_18Abstract3DRenderer21m_customItemDrawOrder(
+    Abstract3DRenderer *self) {
+  return &self->m_customItemDrawOrder;
+}
+
+//  writes the data member QList<QCustom3DItem *>
+//      Abstract3DRenderer::m_customItemDrawOrder
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer21m_customItemDrawOrder(
+    Abstract3DRenderer *self,
+    const QList<QCustom3DItem *> *value) {
+  self->m_customItemDrawOrder = *value;
+}
+
+//  reads the data member QRect Abstract3DRenderer::m_primarySubViewport
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_18Abstract3DRenderer20m_primarySubViewport(
+    Abstract3DRenderer *self) {
+  return &self->m_primarySubViewport;
+}
+
+//  writes the data member QRect Abstract3DRenderer::m_primarySubViewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer20m_primarySubViewport(
+    Abstract3DRenderer *self,
+    const QRect *value) {
+  self->m_primarySubViewport = *value;
+}
+
+//  reads the data member QRect Abstract3DRenderer::m_secondarySubViewport
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_18Abstract3DRenderer22m_secondarySubViewport(
+    Abstract3DRenderer *self) {
+  return &self->m_secondarySubViewport;
+}
+
+//  writes the data member QRect Abstract3DRenderer::m_secondarySubViewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer22m_secondarySubViewport(
+    Abstract3DRenderer *self,
+    const QRect *value) {
+  self->m_secondarySubViewport = *value;
+}
+
+//  reads the data member float Abstract3DRenderer::m_devicePixelRatio
+extern "C" Q_DECL_EXPORT
+float ritual_get_18Abstract3DRenderer18m_devicePixelRatio(
+    Abstract3DRenderer *self) {
+  return self->m_devicePixelRatio;
+}
+
+//  writes the data member float Abstract3DRenderer::m_devicePixelRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer18m_devicePixelRatio(
+    Abstract3DRenderer *self,
+    float value) {
+  self->m_devicePixelRatio = value;
+}
+
+//  reads the data member bool Abstract3DRenderer::m_selectionLabelDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18Abstract3DRenderer21m_selectionLabelDirty(
+    Abstract3DRenderer *self) {
+  return self->m_selectionLabelDirty;
+}
+
+//  writes the data member bool Abstract3DRenderer::m_selectionLabelDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer21m_selectionLabelDirty(
+    Abstract3DRenderer *self,
+    bool value) {
+  self->m_selectionLabelDirty = value;
+}
+
+//  reads the data member bool Abstract3DRenderer::m_clickResolved
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18Abstract3DRenderer15m_clickResolved(
+    Abstract3DRenderer *self) {
+  return self->m_clickResolved;
+}
+
+//  writes the data member bool Abstract3DRenderer::m_clickResolved
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer15m_clickResolved(
+    Abstract3DRenderer *self,
+    bool value) {
+  self->m_clickResolved = value;
+}
+
+//  reads the data member bool
+//      Abstract3DRenderer::m_graphPositionQueryPending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18Abstract3DRenderer27m_graphPositionQueryPending(
+    Abstract3DRenderer *self) {
+  return self->m_graphPositionQueryPending;
+}
+
+//  writes the data member bool
+//      Abstract3DRenderer::m_graphPositionQueryPending
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer27m_graphPositionQueryPending(
+    Abstract3DRenderer *self,
+    bool value) {
+  self->m_graphPositionQueryPending = value;
+}
+
+//  reads the data member bool
+//      Abstract3DRenderer::m_graphPositionQueryResolved
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18Abstract3DRenderer28m_graphPositionQueryResolved(
+    Abstract3DRenderer *self) {
+  return self->m_graphPositionQueryResolved;
+}
+
+//  writes the data member bool
+//      Abstract3DRenderer::m_graphPositionQueryResolved
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer28m_graphPositionQueryResolved(
+    Abstract3DRenderer *self,
+    bool value) {
+  self->m_graphPositionQueryResolved = value;
+}
+
+//  reads the data member QAbstract3DSeries *
+//      Abstract3DRenderer::m_clickedSeries
+extern "C" Q_DECL_EXPORT
+QAbstract3DSeries *ritual_get_18Abstract3DRenderer15m_clickedSeries(
+    Abstract3DRenderer *self) {
+  return self->m_clickedSeries;
+}
+
+//  writes the data member QAbstract3DSeries *
+//      Abstract3DRenderer::m_clickedSeries
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer15m_clickedSeries(
+    Abstract3DRenderer *self,
+    QAbstract3DSeries *value) {
+  self->m_clickedSeries = value;
+}
+
+//  reads the data member QAbstract3DGraph::ElementType
+//      Abstract3DRenderer::m_clickedType
+extern "C" Q_DECL_EXPORT
+QAbstract3DGraph::ElementType ritual_get_18Abstract3DRenderer13m_clickedType(
+    Abstract3DRenderer *self) {
+  return self->m_clickedType;
+}
+
+//  writes the data member QAbstract3DGraph::ElementType
+//      Abstract3DRenderer::m_clickedType
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer13m_clickedType(
+    Abstract3DRenderer *self,
+    QAbstract3DGraph::ElementType value) {
+  self->m_clickedType = value;
+}
+
+//  reads the data member int Abstract3DRenderer::m_selectedLabelIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_18Abstract3DRenderer20m_selectedLabelIndex(
+    Abstract3DRenderer *self) {
+  return self->m_selectedLabelIndex;
+}
+
+//  writes the data member int Abstract3DRenderer::m_selectedLabelIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer20m_selectedLabelIndex(
+    Abstract3DRenderer *self,
+    int value) {
+  self->m_selectedLabelIndex = value;
+}
+
+//  reads the data member int Abstract3DRenderer::m_selectedCustomItemIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_18Abstract3DRenderer25m_selectedCustomItemIndex(
+    Abstract3DRenderer *self) {
+  return self->m_selectedCustomItemIndex;
+}
+
+//  writes the data member int Abstract3DRenderer::m_selectedCustomItemIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer25m_selectedCustomItemIndex(
+    Abstract3DRenderer *self,
+    int value) {
+  self->m_selectedCustomItemIndex = value;
+}
+
+//  reads the data member QVector3D
+//      Abstract3DRenderer::m_queriedGraphPosition
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_18Abstract3DRenderer22m_queriedGraphPosition(
+    Abstract3DRenderer *self) {
+  return &self->m_queriedGraphPosition;
+}
+
+//  writes the data member QVector3D
+//      Abstract3DRenderer::m_queriedGraphPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer22m_queriedGraphPosition(
+    Abstract3DRenderer *self,
+    const QVector3D *value) {
+  self->m_queriedGraphPosition = *value;
+}
+
+//  reads the data member QPoint Abstract3DRenderer::m_graphPositionQuery
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_18Abstract3DRenderer20m_graphPositionQuery(
+    Abstract3DRenderer *self) {
+  return &self->m_graphPositionQuery;
+}
+
+//  writes the data member QPoint Abstract3DRenderer::m_graphPositionQuery
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer20m_graphPositionQuery(
+    Abstract3DRenderer *self,
+    const QPoint *value) {
+  self->m_graphPositionQuery = *value;
+}
+
+//  reads the data member QString Abstract3DRenderer::m_selectionLabel
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18Abstract3DRenderer16m_selectionLabel(
+    Abstract3DRenderer *self) {
+  return new QString(self->m_selectionLabel);
+}
+
+//  writes the data member QString Abstract3DRenderer::m_selectionLabel
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer16m_selectionLabel(
+    Abstract3DRenderer *self,
+    const QString *value) {
+  self->m_selectionLabel = *value;
+}
+
+//  reads the data member LabelItem *
+//      Abstract3DRenderer::m_selectionLabelItem
+extern "C" Q_DECL_EXPORT
+LabelItem *ritual_get_18Abstract3DRenderer20m_selectionLabelItem(
+    Abstract3DRenderer *self) {
+  return self->m_selectionLabelItem;
+}
+
+//  writes the data member LabelItem *
+//      Abstract3DRenderer::m_selectionLabelItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer20m_selectionLabelItem(
+    Abstract3DRenderer *self,
+    LabelItem *value) {
+  self->m_selectionLabelItem = value;
+}
+
+//  reads the data member int Abstract3DRenderer::m_visibleSeriesCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_18Abstract3DRenderer20m_visibleSeriesCount(
+    Abstract3DRenderer *self) {
+  return self->m_visibleSeriesCount;
+}
+
+//  writes the data member int Abstract3DRenderer::m_visibleSeriesCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer20m_visibleSeriesCount(
+    Abstract3DRenderer *self,
+    int value) {
+  self->m_visibleSeriesCount = value;
+}
+
+//  reads the data member ShaderHelper *
+//      Abstract3DRenderer::m_customItemShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_18Abstract3DRenderer18m_customItemShader(
+    Abstract3DRenderer *self) {
+  return self->m_customItemShader;
+}
+
+//  writes the data member ShaderHelper *
+//      Abstract3DRenderer::m_customItemShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer18m_customItemShader(
+    Abstract3DRenderer *self,
+    ShaderHelper *value) {
+  self->m_customItemShader = value;
+}
+
+//  reads the data member ShaderHelper *
+//      Abstract3DRenderer::m_volumeTextureShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_18Abstract3DRenderer21m_volumeTextureShader(
+    Abstract3DRenderer *self) {
+  return self->m_volumeTextureShader;
+}
+
+//  writes the data member ShaderHelper *
+//      Abstract3DRenderer::m_volumeTextureShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer21m_volumeTextureShader(
+    Abstract3DRenderer *self,
+    ShaderHelper *value) {
+  self->m_volumeTextureShader = value;
+}
+
+//  reads the data member ShaderHelper *
+//      Abstract3DRenderer::m_volumeTextureLowDefShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_18Abstract3DRenderer27m_volumeTextureLowDefShader(
+    Abstract3DRenderer *self) {
+  return self->m_volumeTextureLowDefShader;
+}
+
+//  writes the data member ShaderHelper *
+//      Abstract3DRenderer::m_volumeTextureLowDefShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer27m_volumeTextureLowDefShader(
+    Abstract3DRenderer *self,
+    ShaderHelper *value) {
+  self->m_volumeTextureLowDefShader = value;
+}
+
+//  reads the data member ShaderHelper *
+//      Abstract3DRenderer::m_volumeTextureSliceShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_18Abstract3DRenderer26m_volumeTextureSliceShader(
+    Abstract3DRenderer *self) {
+  return self->m_volumeTextureSliceShader;
+}
+
+//  writes the data member ShaderHelper *
+//      Abstract3DRenderer::m_volumeTextureSliceShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer26m_volumeTextureSliceShader(
+    Abstract3DRenderer *self,
+    ShaderHelper *value) {
+  self->m_volumeTextureSliceShader = value;
+}
+
+//  reads the data member ShaderHelper *
+//      Abstract3DRenderer::m_volumeSliceFrameShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_18Abstract3DRenderer24m_volumeSliceFrameShader(
+    Abstract3DRenderer *self) {
+  return self->m_volumeSliceFrameShader;
+}
+
+//  writes the data member ShaderHelper *
+//      Abstract3DRenderer::m_volumeSliceFrameShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer24m_volumeSliceFrameShader(
+    Abstract3DRenderer *self,
+    ShaderHelper *value) {
+  self->m_volumeSliceFrameShader = value;
+}
+
+//  reads the data member ShaderHelper * Abstract3DRenderer::m_labelShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_18Abstract3DRenderer13m_labelShader(
+    Abstract3DRenderer *self) {
+  return self->m_labelShader;
+}
+
+//  writes the data member ShaderHelper * Abstract3DRenderer::m_labelShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer13m_labelShader(
+    Abstract3DRenderer *self,
+    ShaderHelper *value) {
+  self->m_labelShader = value;
+}
+
+//  reads the data member ShaderHelper *
+//      Abstract3DRenderer::m_cursorPositionShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_18Abstract3DRenderer22m_cursorPositionShader(
+    Abstract3DRenderer *self) {
+  return self->m_cursorPositionShader;
+}
+
+//  writes the data member ShaderHelper *
+//      Abstract3DRenderer::m_cursorPositionShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer22m_cursorPositionShader(
+    Abstract3DRenderer *self,
+    ShaderHelper *value) {
+  self->m_cursorPositionShader = value;
+}
+
+//  reads the data member GLuint
+//      Abstract3DRenderer::m_cursorPositionFrameBuffer
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_18Abstract3DRenderer27m_cursorPositionFrameBuffer(
+    Abstract3DRenderer *self) {
+  return self->m_cursorPositionFrameBuffer;
+}
+
+//  writes the data member GLuint
+//      Abstract3DRenderer::m_cursorPositionFrameBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer27m_cursorPositionFrameBuffer(
+    Abstract3DRenderer *self,
+    GLuint value) {
+  self->m_cursorPositionFrameBuffer = value;
+}
+
+//  reads the data member GLuint Abstract3DRenderer::m_cursorPositionTexture
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_18Abstract3DRenderer23m_cursorPositionTexture(
+    Abstract3DRenderer *self) {
+  return self->m_cursorPositionTexture;
+}
+
+//  writes the data member GLuint Abstract3DRenderer::m_cursorPositionTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer23m_cursorPositionTexture(
+    Abstract3DRenderer *self,
+    GLuint value) {
+  self->m_cursorPositionTexture = value;
+}
+
+//  reads the data member bool Abstract3DRenderer::m_useOrthoProjection
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18Abstract3DRenderer20m_useOrthoProjection(
+    Abstract3DRenderer *self) {
+  return self->m_useOrthoProjection;
+}
+
+//  writes the data member bool Abstract3DRenderer::m_useOrthoProjection
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer20m_useOrthoProjection(
+    Abstract3DRenderer *self,
+    bool value) {
+  self->m_useOrthoProjection = value;
+}
+
+//  reads the data member bool Abstract3DRenderer::m_xFlipped
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18Abstract3DRenderer10m_xFlipped(Abstract3DRenderer *self) {
+  return self->m_xFlipped;
+}
+
+//  writes the data member bool Abstract3DRenderer::m_xFlipped
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer10m_xFlipped(
+    Abstract3DRenderer *self,
+    bool value) {
+  self->m_xFlipped = value;
+}
+
+//  reads the data member bool Abstract3DRenderer::m_yFlipped
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18Abstract3DRenderer10m_yFlipped(Abstract3DRenderer *self) {
+  return self->m_yFlipped;
+}
+
+//  writes the data member bool Abstract3DRenderer::m_yFlipped
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer10m_yFlipped(
+    Abstract3DRenderer *self,
+    bool value) {
+  self->m_yFlipped = value;
+}
+
+//  reads the data member bool Abstract3DRenderer::m_zFlipped
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18Abstract3DRenderer10m_zFlipped(Abstract3DRenderer *self) {
+  return self->m_zFlipped;
+}
+
+//  writes the data member bool Abstract3DRenderer::m_zFlipped
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer10m_zFlipped(
+    Abstract3DRenderer *self,
+    bool value) {
+  self->m_zFlipped = value;
+}
+
+//  reads the data member bool Abstract3DRenderer::m_yFlippedForGrid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18Abstract3DRenderer17m_yFlippedForGrid(
+    Abstract3DRenderer *self) {
+  return self->m_yFlippedForGrid;
+}
+
+//  writes the data member bool Abstract3DRenderer::m_yFlippedForGrid
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer17m_yFlippedForGrid(
+    Abstract3DRenderer *self,
+    bool value) {
+  self->m_yFlippedForGrid = value;
+}
+
+//  reads the data member ObjectHelper * Abstract3DRenderer::m_backgroundObj
+extern "C" Q_DECL_EXPORT
+ObjectHelper *ritual_get_18Abstract3DRenderer15m_backgroundObj(
+    Abstract3DRenderer *self) {
+  return self->m_backgroundObj;
+}
+
+//  writes the data member ObjectHelper * Abstract3DRenderer::m_backgroundObj
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer15m_backgroundObj(
+    Abstract3DRenderer *self,
+    ObjectHelper *value) {
+  self->m_backgroundObj = value;
+}
+
+//  reads the data member ObjectHelper * Abstract3DRenderer::m_gridLineObj
+extern "C" Q_DECL_EXPORT
+ObjectHelper *ritual_get_18Abstract3DRenderer13m_gridLineObj(
+    Abstract3DRenderer *self) {
+  return self->m_gridLineObj;
+}
+
+//  writes the data member ObjectHelper * Abstract3DRenderer::m_gridLineObj
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer13m_gridLineObj(
+    Abstract3DRenderer *self,
+    ObjectHelper *value) {
+  self->m_gridLineObj = value;
+}
+
+//  reads the data member ObjectHelper * Abstract3DRenderer::m_labelObj
+extern "C" Q_DECL_EXPORT
+ObjectHelper *ritual_get_18Abstract3DRenderer10m_labelObj(
+    Abstract3DRenderer *self) {
+  return self->m_labelObj;
+}
+
+//  writes the data member ObjectHelper * Abstract3DRenderer::m_labelObj
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer10m_labelObj(
+    Abstract3DRenderer *self,
+    ObjectHelper *value) {
+  self->m_labelObj = value;
+}
+
+//  reads the data member ObjectHelper *
+//      Abstract3DRenderer::m_positionMapperObj
+extern "C" Q_DECL_EXPORT
+ObjectHelper *ritual_get_18Abstract3DRenderer19m_positionMapperObj(
+    Abstract3DRenderer *self) {
+  return self->m_positionMapperObj;
+}
+
+//  writes the data member ObjectHelper *
+//      Abstract3DRenderer::m_positionMapperObj
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer19m_positionMapperObj(
+    Abstract3DRenderer *self,
+    ObjectHelper *value) {
+  self->m_positionMapperObj = value;
+}
+
+//  reads the data member float Abstract3DRenderer::m_graphAspectRatio
+extern "C" Q_DECL_EXPORT
+float ritual_get_18Abstract3DRenderer18m_graphAspectRatio(
+    Abstract3DRenderer *self) {
+  return self->m_graphAspectRatio;
+}
+
+//  writes the data member float Abstract3DRenderer::m_graphAspectRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer18m_graphAspectRatio(
+    Abstract3DRenderer *self,
+    float value) {
+  self->m_graphAspectRatio = value;
+}
+
+//  reads the data member float
+//      Abstract3DRenderer::m_graphHorizontalAspectRatio
+extern "C" Q_DECL_EXPORT
+float ritual_get_18Abstract3DRenderer28m_graphHorizontalAspectRatio(
+    Abstract3DRenderer *self) {
+  return self->m_graphHorizontalAspectRatio;
+}
+
+//  writes the data member float
+//      Abstract3DRenderer::m_graphHorizontalAspectRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer28m_graphHorizontalAspectRatio(
+    Abstract3DRenderer *self,
+    float value) {
+  self->m_graphHorizontalAspectRatio = value;
+}
+
+//  reads the data member bool Abstract3DRenderer::m_polarGraph
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18Abstract3DRenderer12m_polarGraph(
+    Abstract3DRenderer *self) {
+  return self->m_polarGraph;
+}
+
+//  writes the data member bool Abstract3DRenderer::m_polarGraph
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer12m_polarGraph(
+    Abstract3DRenderer *self,
+    bool value) {
+  self->m_polarGraph = value;
+}
+
+//  reads the data member float Abstract3DRenderer::m_radialLabelOffset
+extern "C" Q_DECL_EXPORT
+float ritual_get_18Abstract3DRenderer19m_radialLabelOffset(
+    Abstract3DRenderer *self) {
+  return self->m_radialLabelOffset;
+}
+
+//  writes the data member float Abstract3DRenderer::m_radialLabelOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer19m_radialLabelOffset(
+    Abstract3DRenderer *self,
+    float value) {
+  self->m_radialLabelOffset = value;
+}
+
+//  reads the data member float Abstract3DRenderer::m_polarRadius
+extern "C" Q_DECL_EXPORT
+float ritual_get_18Abstract3DRenderer13m_polarRadius(
+    Abstract3DRenderer *self) {
+  return self->m_polarRadius;
+}
+
+//  writes the data member float Abstract3DRenderer::m_polarRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer13m_polarRadius(
+    Abstract3DRenderer *self,
+    float value) {
+  self->m_polarRadius = value;
+}
+
+//  reads the data member QQuaternion
+//      Abstract3DRenderer::m_xRightAngleRotation
+extern "C" Q_DECL_EXPORT
+QQuaternion *ritual_get_18Abstract3DRenderer21m_xRightAngleRotation(
+    Abstract3DRenderer *self) {
+  return &self->m_xRightAngleRotation;
+}
+
+//  writes the data member QQuaternion
+//      Abstract3DRenderer::m_xRightAngleRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer21m_xRightAngleRotation(
+    Abstract3DRenderer *self,
+    const QQuaternion *value) {
+  self->m_xRightAngleRotation = *value;
+}
+
+//  reads the data member QQuaternion
+//      Abstract3DRenderer::m_yRightAngleRotation
+extern "C" Q_DECL_EXPORT
+QQuaternion *ritual_get_18Abstract3DRenderer21m_yRightAngleRotation(
+    Abstract3DRenderer *self) {
+  return &self->m_yRightAngleRotation;
+}
+
+//  writes the data member QQuaternion
+//      Abstract3DRenderer::m_yRightAngleRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer21m_yRightAngleRotation(
+    Abstract3DRenderer *self,
+    const QQuaternion *value) {
+  self->m_yRightAngleRotation = *value;
+}
+
+//  reads the data member QQuaternion
+//      Abstract3DRenderer::m_zRightAngleRotation
+extern "C" Q_DECL_EXPORT
+QQuaternion *ritual_get_18Abstract3DRenderer21m_zRightAngleRotation(
+    Abstract3DRenderer *self) {
+  return &self->m_zRightAngleRotation;
+}
+
+//  writes the data member QQuaternion
+//      Abstract3DRenderer::m_zRightAngleRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer21m_zRightAngleRotation(
+    Abstract3DRenderer *self,
+    const QQuaternion *value) {
+  self->m_zRightAngleRotation = *value;
+}
+
+//  reads the data member QQuaternion
+//      Abstract3DRenderer::m_xRightAngleRotationNeg
+extern "C" Q_DECL_EXPORT
+QQuaternion *ritual_get_18Abstract3DRenderer24m_xRightAngleRotationNeg(
+    Abstract3DRenderer *self) {
+  return &self->m_xRightAngleRotationNeg;
+}
+
+//  writes the data member QQuaternion
+//      Abstract3DRenderer::m_xRightAngleRotationNeg
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer24m_xRightAngleRotationNeg(
+    Abstract3DRenderer *self,
+    const QQuaternion *value) {
+  self->m_xRightAngleRotationNeg = *value;
+}
+
+//  reads the data member QQuaternion
+//      Abstract3DRenderer::m_yRightAngleRotationNeg
+extern "C" Q_DECL_EXPORT
+QQuaternion *ritual_get_18Abstract3DRenderer24m_yRightAngleRotationNeg(
+    Abstract3DRenderer *self) {
+  return &self->m_yRightAngleRotationNeg;
+}
+
+//  writes the data member QQuaternion
+//      Abstract3DRenderer::m_yRightAngleRotationNeg
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer24m_yRightAngleRotationNeg(
+    Abstract3DRenderer *self,
+    const QQuaternion *value) {
+  self->m_yRightAngleRotationNeg = *value;
+}
+
+//  reads the data member QQuaternion
+//      Abstract3DRenderer::m_zRightAngleRotationNeg
+extern "C" Q_DECL_EXPORT
+QQuaternion *ritual_get_18Abstract3DRenderer24m_zRightAngleRotationNeg(
+    Abstract3DRenderer *self) {
+  return &self->m_zRightAngleRotationNeg;
+}
+
+//  writes the data member QQuaternion
+//      Abstract3DRenderer::m_zRightAngleRotationNeg
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer24m_zRightAngleRotationNeg(
+    Abstract3DRenderer *self,
+    const QQuaternion *value) {
+  self->m_zRightAngleRotationNeg = *value;
+}
+
+//  reads the data member QQuaternion Abstract3DRenderer::m_xFlipRotation
+extern "C" Q_DECL_EXPORT
+QQuaternion *ritual_get_18Abstract3DRenderer15m_xFlipRotation(
+    Abstract3DRenderer *self) {
+  return &self->m_xFlipRotation;
+}
+
+//  writes the data member QQuaternion Abstract3DRenderer::m_xFlipRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer15m_xFlipRotation(
+    Abstract3DRenderer *self,
+    const QQuaternion *value) {
+  self->m_xFlipRotation = *value;
+}
+
+//  reads the data member QQuaternion Abstract3DRenderer::m_zFlipRotation
+extern "C" Q_DECL_EXPORT
+QQuaternion *ritual_get_18Abstract3DRenderer15m_zFlipRotation(
+    Abstract3DRenderer *self) {
+  return &self->m_zFlipRotation;
+}
+
+//  writes the data member QQuaternion Abstract3DRenderer::m_zFlipRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer15m_zFlipRotation(
+    Abstract3DRenderer *self,
+    const QQuaternion *value) {
+  self->m_zFlipRotation = *value;
+}
+
+//  reads the data member float Abstract3DRenderer::m_requestedMargin
+extern "C" Q_DECL_EXPORT
+float ritual_get_18Abstract3DRenderer17m_requestedMargin(
+    Abstract3DRenderer *self) {
+  return self->m_requestedMargin;
+}
+
+//  writes the data member float Abstract3DRenderer::m_requestedMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer17m_requestedMargin(
+    Abstract3DRenderer *self,
+    float value) {
+  self->m_requestedMargin = value;
+}
+
+//  reads the data member float Abstract3DRenderer::m_vBackgroundMargin
+extern "C" Q_DECL_EXPORT
+float ritual_get_18Abstract3DRenderer19m_vBackgroundMargin(
+    Abstract3DRenderer *self) {
+  return self->m_vBackgroundMargin;
+}
+
+//  writes the data member float Abstract3DRenderer::m_vBackgroundMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer19m_vBackgroundMargin(
+    Abstract3DRenderer *self,
+    float value) {
+  self->m_vBackgroundMargin = value;
+}
+
+//  reads the data member float Abstract3DRenderer::m_hBackgroundMargin
+extern "C" Q_DECL_EXPORT
+float ritual_get_18Abstract3DRenderer19m_hBackgroundMargin(
+    Abstract3DRenderer *self) {
+  return self->m_hBackgroundMargin;
+}
+
+//  writes the data member float Abstract3DRenderer::m_hBackgroundMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer19m_hBackgroundMargin(
+    Abstract3DRenderer *self,
+    float value) {
+  self->m_hBackgroundMargin = value;
+}
+
+//  reads the data member float Abstract3DRenderer::m_scaleXWithBackground
+extern "C" Q_DECL_EXPORT
+float ritual_get_18Abstract3DRenderer22m_scaleXWithBackground(
+    Abstract3DRenderer *self) {
+  return self->m_scaleXWithBackground;
+}
+
+//  writes the data member float Abstract3DRenderer::m_scaleXWithBackground
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer22m_scaleXWithBackground(
+    Abstract3DRenderer *self,
+    float value) {
+  self->m_scaleXWithBackground = value;
+}
+
+//  reads the data member float Abstract3DRenderer::m_scaleYWithBackground
+extern "C" Q_DECL_EXPORT
+float ritual_get_18Abstract3DRenderer22m_scaleYWithBackground(
+    Abstract3DRenderer *self) {
+  return self->m_scaleYWithBackground;
+}
+
+//  writes the data member float Abstract3DRenderer::m_scaleYWithBackground
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer22m_scaleYWithBackground(
+    Abstract3DRenderer *self,
+    float value) {
+  self->m_scaleYWithBackground = value;
+}
+
+//  reads the data member float Abstract3DRenderer::m_scaleZWithBackground
+extern "C" Q_DECL_EXPORT
+float ritual_get_18Abstract3DRenderer22m_scaleZWithBackground(
+    Abstract3DRenderer *self) {
+  return self->m_scaleZWithBackground;
+}
+
+//  writes the data member float Abstract3DRenderer::m_scaleZWithBackground
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer22m_scaleZWithBackground(
+    Abstract3DRenderer *self,
+    float value) {
+  self->m_scaleZWithBackground = value;
+}
+
+//  reads the data member QVector3D Abstract3DRenderer::m_oldCameraTarget
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_18Abstract3DRenderer17m_oldCameraTarget(
+    Abstract3DRenderer *self) {
+  return &self->m_oldCameraTarget;
+}
+
+//  writes the data member QVector3D Abstract3DRenderer::m_oldCameraTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer17m_oldCameraTarget(
+    Abstract3DRenderer *self,
+    const QVector3D *value) {
+  self->m_oldCameraTarget = *value;
+}
+
+//  reads the data member bool Abstract3DRenderer::m_reflectionEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18Abstract3DRenderer19m_reflectionEnabled(
+    Abstract3DRenderer *self) {
+  return self->m_reflectionEnabled;
+}
+
+//  writes the data member bool Abstract3DRenderer::m_reflectionEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer19m_reflectionEnabled(
+    Abstract3DRenderer *self,
+    bool value) {
+  self->m_reflectionEnabled = value;
+}
+
+//  reads the data member qreal Abstract3DRenderer::m_reflectivity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18Abstract3DRenderer14m_reflectivity(
+    Abstract3DRenderer *self) {
+  return self->m_reflectivity;
+}
+
+//  writes the data member qreal Abstract3DRenderer::m_reflectivity
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer14m_reflectivity(
+    Abstract3DRenderer *self,
+    qreal value) {
+  self->m_reflectivity = value;
+}
+
+//  reads the data member QLocale Abstract3DRenderer::m_locale
+extern "C" Q_DECL_EXPORT
+QLocale *ritual_get_18Abstract3DRenderer8m_locale(Abstract3DRenderer *self) {
+  return &self->m_locale;
+}
+
+//  writes the data member QLocale Abstract3DRenderer::m_locale
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer8m_locale(
+    Abstract3DRenderer *self,
+    const QLocale *value) {
+  self->m_locale = *value;
+}
+
+#if !QT_CONFIG(opengles2)
+//  reads the data member QOpenGLFunctions_2_1 *
+//      Abstract3DRenderer::m_funcs_2_1
+extern "C" Q_DECL_EXPORT
+QOpenGLFunctions_2_1 *ritual_get_18Abstract3DRenderer11m_funcs_2_1(
+    Abstract3DRenderer *self) {
+  return self->m_funcs_2_1;
+}
+#endif  // !QT_CONFIG(opengles2)
+
+#if !QT_CONFIG(opengles2)
+//  writes the data member QOpenGLFunctions_2_1 *
+//      Abstract3DRenderer::m_funcs_2_1
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer11m_funcs_2_1(
+    Abstract3DRenderer *self,
+    QOpenGLFunctions_2_1 *value) {
+  self->m_funcs_2_1 = value;
+}
+#endif  // !QT_CONFIG(opengles2)
+
+//  reads the data member bool Abstract3DRenderer::m_isOpenGLES
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18Abstract3DRenderer12m_isOpenGLES(
+    Abstract3DRenderer *self) {
+  return self->m_isOpenGLES;
+}
+
+//  writes the data member bool Abstract3DRenderer::m_isOpenGLES
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer12m_isOpenGLES(
+    Abstract3DRenderer *self,
+    bool value) {
+  self->m_isOpenGLES = value;
+}

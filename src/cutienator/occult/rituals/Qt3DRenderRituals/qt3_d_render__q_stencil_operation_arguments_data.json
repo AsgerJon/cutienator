@@ -7,6 +7,34 @@
   "sigils": {
     "ritual_ZN10Qt3DRender30QStencilOperationArgumentsDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender30QStencilOperationArgumentsDataC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender30QStencilOperationArgumentsDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender30QStencilOperationArgumentsData4face": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender30QStencilOperationArgumentsData4face": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender30QStencilOperationArgumentsData27stencilTestFailureOperation": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender30QStencilOperationArgumentsData27stencilTestFailureOperation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender30QStencilOperationArgumentsData25depthTestFailureOperation": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender30QStencilOperationArgumentsData25depthTestFailureOperation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender30QStencilOperationArgumentsData21allTestsPassOperation": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender30QStencilOperationArgumentsData21allTestsPassOperation": [
+      "nothing", "address", "int"
     ]
   }
 }

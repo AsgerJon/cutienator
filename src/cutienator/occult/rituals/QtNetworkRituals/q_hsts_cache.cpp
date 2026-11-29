@@ -175,3 +175,35 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN10QHstsCacheD1Ev(QHstsCache *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QHstsCache::QHstsCache()
+extern "C" Q_DECL_EXPORT
+QHstsCache *ritual_ZN10QHstsCacheC1Ev() {
+  return new QHstsCache();
+}
+
+//  QHstsCache::QHstsCache(const QHstsCache &other)
+extern "C" Q_DECL_EXPORT
+QHstsCache *ritual_ZN10QHstsCacheC1ERKS_(const QHstsCache *other) {
+  return new QHstsCache(*other);
+}
+
+#if QT_CONFIG(settings)
+//  reads the data member QHstsStore * QHstsCache::hstsStore
+extern "C" Q_DECL_EXPORT
+QHstsStore *ritual_get_10QHstsCache9hstsStore(QHstsCache *self) {
+  return self->hstsStore;
+}
+#endif  // QT_CONFIG(settings)
+
+#if QT_CONFIG(settings)
+//  writes the data member QHstsStore * QHstsCache::hstsStore
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QHstsCache9hstsStore(QHstsCache *self, QHstsStore *value) {
+  self->hstsStore = value;
+}
+#endif  // QT_CONFIG(settings)

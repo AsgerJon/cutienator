@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QSvgPatternPaint(QSvgPaintServer):
 
   Every function of Qt's QSvgPatternPaint that has a ritual and that Python
   can call so far, 3 names in all: 'type', 'brush', 'patternNode'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSvgPatternPaint that Python can read are attributes, 2 in all:
+  'm_pattern', 'm_parentBound'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,12 +105,44 @@ class QSvgPatternPaint(QSvgPaintServer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgPatternPaint, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_pattern = Field()
+  m_parentBound = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pattern.GET
+  def _getM_pattern(self) -> Optional[QSvgPattern]:
+    """
+    Reads Qt's data member 'QSvgPattern * QSvgPatternPaint::m_pattern'.
+    """
+    #  reads the data member QSvgPattern * QSvgPatternPaint::m_pattern
+    address = self.uglySide.call('ritual_get_16QSvgPatternPaint9m_pattern')
+    from . import QSvgPattern
+    return QSvgPattern._cuteAt(address)
+
+  @m_parentBound.GET
+  def _getM_parentBound(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QSvgPatternPaint::m_parentBound' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSvgPatternPaint. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRectF QSvgPatternPaint::m_parentBound
+    address = self.uglySide.call(
+        'ritual_get_16QSvgPatternPaint13m_parentBound',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
 
   def type(self) -> QSvgPaintServer.Type:
     """
@@ -131,6 +167,34 @@ class QSvgPatternPaint(QSvgPaintServer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pattern.SET
+  def _setM_pattern(self, value: QSvgPattern) -> None:
+    """
+    Writes Qt's data member 'QSvgPattern * QSvgPatternPaint::m_pattern'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSvgPattern
+    if not isinstance(value, (QSvgPattern, NoneType)):
+      raise TypeException('m_pattern', value, QSvgPattern, NoneType)
+    #  writes the data member QSvgPattern * QSvgPatternPaint::m_pattern
+    self.uglySide.call(
+        'ritual_set_16QSvgPatternPaint9m_pattern', self._addressOf(value),
+    )
+
+  @m_parentBound.SET
+  def _setM_parentBound(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QSvgPatternPaint::m_parentBound'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_parentBound', value, QRectF)
+    #  writes the data member QRectF QSvgPatternPaint::m_parentBound
+    self.uglySide.call(
+        'ritual_set_16QSvgPatternPaint13m_parentBound', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

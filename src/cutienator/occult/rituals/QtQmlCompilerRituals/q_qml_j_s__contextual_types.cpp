@@ -305,3 +305,47 @@ void ritual_drop_QQmlJS_ContextualTypes__std_optional_QQmlJS_ContextualType(
     std::optional<QQmlJS::ContextualType> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlJS::ContextualTypes::ContextualTypes(const QQmlJS::ContextualTypes
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlJS::ContextualTypes *ritual_ZN6QQmlJS15ContextualTypesC1ERKS0_(
+    const QQmlJS::ContextualTypes *other) {
+  return new QQmlJS::ContextualTypes(*other);
+}
+
+//  reads the data member QString
+//      QQmlJS::ContextualTypes::m_currentFileSelector
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS15ContextualTypes21m_currentFileSelector(
+    QQmlJS::ContextualTypes *self) {
+  return new QString(self->m_currentFileSelector);
+}
+
+//  writes the data member QString
+//      QQmlJS::ContextualTypes::m_currentFileSelector
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS15ContextualTypes21m_currentFileSelector(
+    QQmlJS::ContextualTypes *self,
+    const QString *value) {
+  self->m_currentFileSelector = *value;
+}
+
+//  reads the data member CompileContext QQmlJS::ContextualTypes::m_context
+extern "C" Q_DECL_EXPORT
+QQmlJS::ContextualTypes::CompileContext ritual_get_6QQmlJS15ContextualTypes9m_context(
+    QQmlJS::ContextualTypes *self) {
+  return self->m_context;
+}
+
+//  writes the data member CompileContext QQmlJS::ContextualTypes::m_context
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS15ContextualTypes9m_context(
+    QQmlJS::ContextualTypes *self,
+    QQmlJS::ContextualTypes::CompileContext value) {
+  self->m_context = value;
+}

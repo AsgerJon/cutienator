@@ -19,6 +19,28 @@
     ],
     "ritual_ZN20QQmlDebugTranslation16TranslationIssueD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN20QQmlDebugTranslation16TranslationIssueC1Ev": ["address"],
+    "ritual_ZN20QQmlDebugTranslation16TranslationIssueC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_20QQmlDebugTranslation16TranslationIssue8language": [
+      "text", "address"
+    ],
+    "ritual_set_20QQmlDebugTranslation16TranslationIssue8language": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QQmlDebugTranslation16TranslationIssue4type": [
+      "int", "address"
+    ],
+    "ritual_set_20QQmlDebugTranslation16TranslationIssue4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQmlDebugTranslation16TranslationIssue10codeMarker": [
+      "address", "address"
+    ],
+    "ritual_set_20QQmlDebugTranslation16TranslationIssue10codeMarker": [
+      "nothing", "address", "address"
     ]
   }
 }

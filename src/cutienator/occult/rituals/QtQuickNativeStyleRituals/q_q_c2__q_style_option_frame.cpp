@@ -14,3 +14,76 @@
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 #endif  // defined(Q_OS_MACOS) || defined(Q_OS_WIN)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QStyleOptionFrame &QQC2::QStyleOptionFrame::operator=(const
+//      QStyleOptionFrame &a0)
+extern "C" Q_DECL_EXPORT
+QQC2::QStyleOptionFrame *ritual_ZN4QQC217QStyleOptionFrameaSERKS0_(
+    QQC2::QStyleOptionFrame *self,
+    const QQC2::QStyleOptionFrame *a0) {
+  return &(self->operator=(*a0));
+}
+
+//  reads the data member int QQC2::QStyleOptionFrame::lineWidth
+extern "C" Q_DECL_EXPORT
+int ritual_get_4QQC217QStyleOptionFrame9lineWidth(
+    QQC2::QStyleOptionFrame *self) {
+  return self->lineWidth;
+}
+
+//  writes the data member int QQC2::QStyleOptionFrame::lineWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QQC217QStyleOptionFrame9lineWidth(
+    QQC2::QStyleOptionFrame *self,
+    int value) {
+  self->lineWidth = value;
+}
+
+//  reads the data member int QQC2::QStyleOptionFrame::midLineWidth
+extern "C" Q_DECL_EXPORT
+int ritual_get_4QQC217QStyleOptionFrame12midLineWidth(
+    QQC2::QStyleOptionFrame *self) {
+  return self->midLineWidth;
+}
+
+//  writes the data member int QQC2::QStyleOptionFrame::midLineWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QQC217QStyleOptionFrame12midLineWidth(
+    QQC2::QStyleOptionFrame *self,
+    int value) {
+  self->midLineWidth = value;
+}
+
+//  reads the data member FrameFeatures QQC2::QStyleOptionFrame::features
+extern "C" Q_DECL_EXPORT
+int ritual_get_4QQC217QStyleOptionFrame8features(
+    QQC2::QStyleOptionFrame *self) {
+  return static_cast<int>(self->features.toInt());
+}
+
+//  writes the data member FrameFeatures QQC2::QStyleOptionFrame::features
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QQC217QStyleOptionFrame8features(
+    QQC2::QStyleOptionFrame *self,
+    int value) {
+  self->features = QFlags<QQC2::QStyleOptionFrame::FrameFeature>::fromInt(value);
+}
+
+//  reads the data member Shape QQC2::QStyleOptionFrame::frameShape
+extern "C" Q_DECL_EXPORT
+QQC2::QStyleOptionFrame::Shape ritual_get_4QQC217QStyleOptionFrame10frameShape(
+    QQC2::QStyleOptionFrame *self) {
+  return self->frameShape;
+}
+
+//  writes the data member Shape QQC2::QStyleOptionFrame::frameShape
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QQC217QStyleOptionFrame10frameShape(
+    QQC2::QStyleOptionFrame *self,
+    QQC2::QStyleOptionFrame::Shape value) {
+  self->frameShape = value;
+}

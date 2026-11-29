@@ -15,12 +15,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QBinaryJsonArray(CuteMixin, metaclass=MetaCute):
@@ -33,7 +39,9 @@ class QBinaryJsonArray(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QBinaryJsonArray that has a ritual and that Python
   can call so far, 2 names in all: 'compact', 'detach'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's QBinaryJsonArray
+  that Python can read are attributes, 2 in all: 'd', 'a'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,6 +94,13 @@ class QBinaryJsonArray(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBinaryJsonArray, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
+  a = Field()
 
   #  Virtual Variables
 
@@ -93,9 +108,59 @@ class QBinaryJsonArray(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d.GET
+  def _getD(self) -> Optional[QBinaryJsonPrivate.MutableData]:
+    """
+    Reads Qt's data member 'QBinaryJsonPrivate::MutableData *
+    QBinaryJsonArray::d'.
+    """
+    #  reads the data member QBinaryJsonPrivate::MutableData *
+    #      QBinaryJsonArray::d
+    address = self.uglySide.call('ritual_get_16QBinaryJsonArray1d')
+    return QBinaryJsonPrivate.MutableData._cuteAt(address)
+
+  @a.GET
+  def _getA(self) -> Optional[QBinaryJsonPrivate.Array]:
+    """
+    Reads Qt's data member 'QBinaryJsonPrivate::Array * QBinaryJsonArray::a'.
+    """
+    #  reads the data member QBinaryJsonPrivate::Array * QBinaryJsonArray::a
+    address = self.uglySide.call('ritual_get_16QBinaryJsonArray1a')
+    return QBinaryJsonPrivate.Array._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.SET
+  def _setD(self, value: QBinaryJsonPrivate.MutableData) -> None:
+    """
+    Writes Qt's data member 'QBinaryJsonPrivate::MutableData *
+    QBinaryJsonArray::d'. Anything but what the member holds is refused with
+    'TypeException'.
+    """
+    if not isinstance(value, (QBinaryJsonPrivate.MutableData, NoneType)):
+      raise TypeException(
+          'd', value, QBinaryJsonPrivate.MutableData, NoneType)
+    #  writes the data member QBinaryJsonPrivate::MutableData *
+    #      QBinaryJsonArray::d
+    self.uglySide.call(
+        'ritual_set_16QBinaryJsonArray1d', self._addressOf(value),
+    )
+
+  @a.SET
+  def _setA(self, value: QBinaryJsonPrivate.Array) -> None:
+    """
+    Writes Qt's data member 'QBinaryJsonPrivate::Array *
+    QBinaryJsonArray::a'. Anything but what the member holds is refused with
+    'TypeException'.
+    """
+    if not isinstance(value, (QBinaryJsonPrivate.Array, NoneType)):
+      raise TypeException('a', value, QBinaryJsonPrivate.Array, NoneType)
+    #  writes the data member QBinaryJsonPrivate::Array * QBinaryJsonArray::a
+    self.uglySide.call(
+        'ritual_set_16QBinaryJsonArray1a', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

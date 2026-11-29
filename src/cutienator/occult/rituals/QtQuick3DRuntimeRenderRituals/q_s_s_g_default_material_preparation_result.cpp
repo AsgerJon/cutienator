@@ -66,3 +66,82 @@ void ritual_ZN36QSSGDefaultMaterialPreparationResultD1Ev(
     QSSGDefaultMaterialPreparationResult *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderableobjects_p.h>
+
+//  QSSGDefaultMaterialPreparationResult::QSSGDefaultMaterialPreparationResul
+//      t(const QSSGDefaultMaterialPreparationResult &other)
+extern "C" Q_DECL_EXPORT
+QSSGDefaultMaterialPreparationResult *ritual_ZN36QSSGDefaultMaterialPreparationResultC1ERKS_(
+    const QSSGDefaultMaterialPreparationResult *other) {
+  return new QSSGDefaultMaterialPreparationResult(*other);
+}
+
+//  reads the data member QSSGRenderableImage *
+//      QSSGDefaultMaterialPreparationResult::firstImage
+extern "C" Q_DECL_EXPORT
+QSSGRenderableImage *ritual_get_36QSSGDefaultMaterialPreparationResult10firstImage(
+    QSSGDefaultMaterialPreparationResult *self) {
+  return self->firstImage;
+}
+
+//  writes the data member QSSGRenderableImage *
+//      QSSGDefaultMaterialPreparationResult::firstImage
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QSSGDefaultMaterialPreparationResult10firstImage(
+    QSSGDefaultMaterialPreparationResult *self,
+    QSSGRenderableImage *value) {
+  self->firstImage = value;
+}
+
+//  reads the data member float QSSGDefaultMaterialPreparationResult::opacity
+extern "C" Q_DECL_EXPORT
+float ritual_get_36QSSGDefaultMaterialPreparationResult7opacity(
+    QSSGDefaultMaterialPreparationResult *self) {
+  return self->opacity;
+}
+
+//  writes the data member float
+//      QSSGDefaultMaterialPreparationResult::opacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QSSGDefaultMaterialPreparationResult7opacity(
+    QSSGDefaultMaterialPreparationResult *self,
+    float value) {
+  self->opacity = value;
+}
+
+//  reads the data member QSSGRenderableObjectFlags
+//      QSSGDefaultMaterialPreparationResult::renderableFlags
+extern "C" Q_DECL_EXPORT
+QSSGRenderableObjectFlags *ritual_get_36QSSGDefaultMaterialPreparationResult15renderableFlags(
+    QSSGDefaultMaterialPreparationResult *self) {
+  return &self->renderableFlags;
+}
+
+//  writes the data member QSSGRenderableObjectFlags
+//      QSSGDefaultMaterialPreparationResult::renderableFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QSSGDefaultMaterialPreparationResult15renderableFlags(
+    QSSGDefaultMaterialPreparationResult *self,
+    const QSSGRenderableObjectFlags *value) {
+  self->renderableFlags = *value;
+}
+
+//  reads the data member bool QSSGDefaultMaterialPreparationResult::dirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_36QSSGDefaultMaterialPreparationResult5dirty(
+    QSSGDefaultMaterialPreparationResult *self) {
+  return self->dirty;
+}
+
+//  writes the data member bool QSSGDefaultMaterialPreparationResult::dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QSSGDefaultMaterialPreparationResult5dirty(
+    QSSGDefaultMaterialPreparationResult *self,
+    bool value) {
+  self->dirty = value;
+}

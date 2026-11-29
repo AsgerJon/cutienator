@@ -6,6 +6,177 @@
   ],
   "sigils": {
     "ritual_ZN17QQuickItemPrivate9ExtraDataC1Ev": ["address"],
-    "ritual_ZN17QQuickItemPrivate9ExtraDataD1Ev": ["nothing", "address"]
+    "ritual_ZN17QQuickItemPrivate9ExtraDataD1Ev": ["nothing", "address"],
+    "ritual_ZN17QQuickItemPrivate9ExtraDataC1ERKS0_": ["address", "address"],
+    "ritual_get_17QQuickItemPrivate9ExtraData1z": ["double", "address"],
+    "ritual_set_17QQuickItemPrivate9ExtraData1z": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_17QQuickItemPrivate9ExtraData5scale": ["double", "address"],
+    "ritual_set_17QQuickItemPrivate9ExtraData5scale": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_17QQuickItemPrivate9ExtraData8rotation": [
+      "double", "address"
+    ],
+    "ritual_set_17QQuickItemPrivate9ExtraData8rotation": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_17QQuickItemPrivate9ExtraData7opacity": ["double", "address"],
+    "ritual_set_17QQuickItemPrivate9ExtraData7opacity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_17QQuickItemPrivate9ExtraData32biggestPointerHandlerMarginCache": [
+      "double", "address"
+    ],
+    "ritual_set_17QQuickItemPrivate9ExtraData32biggestPointerHandlerMarginCache": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_17QQuickItemPrivate9ExtraData8contents": [
+      "address", "address"
+    ],
+    "ritual_set_17QQuickItemPrivate9ExtraData8contents": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickItemPrivate9ExtraData14screenAttached": [
+      "address", "address"
+    ],
+    "ritual_set_17QQuickItemPrivate9ExtraData14screenAttached": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickItemPrivate9ExtraData23layoutDirectionAttached": [
+      "address", "address"
+    ],
+    "ritual_set_17QQuickItemPrivate9ExtraData23layoutDirectionAttached": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickItemPrivate9ExtraData16enterKeyAttached": [
+      "address", "address"
+    ],
+    "ritual_set_17QQuickItemPrivate9ExtraData16enterKeyAttached": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickItemPrivate9ExtraData10keyHandler": [
+      "address", "address"
+    ],
+    "ritual_set_17QQuickItemPrivate9ExtraData10keyHandler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickItemPrivate9ExtraData15pointerHandlers": [
+      "address", "address"
+    ],
+    "ritual_set_17QQuickItemPrivate9ExtraData15pointerHandlers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickItemPrivate9ExtraData11contextMenu": [
+      "address", "address"
+    ],
+    "ritual_set_17QQuickItemPrivate9ExtraData11contextMenu": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickItemPrivate9ExtraData5layer": ["address", "address"],
+    "ritual_set_17QQuickItemPrivate9ExtraData5layer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickItemPrivate9ExtraData6cursor": ["address", "address"],
+    "ritual_set_17QQuickItemPrivate9ExtraData6cursor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickItemPrivate9ExtraData24userTransformOriginPoint": [
+      "address", "address"
+    ],
+    "ritual_set_17QQuickItemPrivate9ExtraData24userTransformOriginPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickItemPrivate9ExtraData14effectRefCount": [
+      "int", "address"
+    ],
+    "ritual_set_17QQuickItemPrivate9ExtraData14effectRefCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQuickItemPrivate9ExtraData12hideRefCount": [
+      "int", "address"
+    ],
+    "ritual_set_17QQuickItemPrivate9ExtraData12hideRefCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQuickItemPrivate9ExtraData23recursiveEffectRefCount": [
+      "int", "address"
+    ],
+    "ritual_set_17QQuickItemPrivate9ExtraData23recursiveEffectRefCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQuickItemPrivate9ExtraData17maskContainsIndex": [
+      "int", "address"
+    ],
+    "ritual_set_17QQuickItemPrivate9ExtraData17maskContainsIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQuickItemPrivate9ExtraData11opacityNode": [
+      "address", "address"
+    ],
+    "ritual_set_17QQuickItemPrivate9ExtraData11opacityNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickItemPrivate9ExtraData8clipNode": [
+      "address", "address"
+    ],
+    "ritual_set_17QQuickItemPrivate9ExtraData8clipNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickItemPrivate9ExtraData8rootNode": [
+      "address", "address"
+    ],
+    "ritual_set_17QQuickItemPrivate9ExtraData8rootNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickItemPrivate9ExtraData21subsceneDeliveryAgent": [
+      "address", "address"
+    ],
+    "ritual_set_17QQuickItemPrivate9ExtraData21subsceneDeliveryAgent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickItemPrivate9ExtraData13resourcesList": [
+      "address", "address"
+    ],
+    "ritual_set_17QQuickItemPrivate9ExtraData13resourcesList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickItemPrivate9ExtraData20acceptedMouseButtons": [
+      "int", "address"
+    ],
+    "ritual_set_17QQuickItemPrivate9ExtraData20acceptedMouseButtons": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQuickItemPrivate9ExtraData35acceptedMouseButtonsWithoutHandlers": [
+      "int", "address"
+    ],
+    "ritual_set_17QQuickItemPrivate9ExtraData35acceptedMouseButtonsWithoutHandlers": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQuickItemPrivate9ExtraData6origin": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17QQuickItemPrivate9ExtraData6origin": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17QQuickItemPrivate9ExtraData24transparentForPositioner": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17QQuickItemPrivate9ExtraData24transparentForPositioner": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17QQuickItemPrivate9ExtraData15mutabilityGroup": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17QQuickItemPrivate9ExtraData15mutabilityGroup": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17QQuickItemPrivate9ExtraData18mutabilityGroupSet": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17QQuickItemPrivate9ExtraData18mutabilityGroupSet": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

@@ -31,3 +31,32 @@ void ritual_ZN29QWindowSystemInterfacePrivate13FileOpenEventD1Ev(
     QWindowSystemInterfacePrivate::FileOpenEvent *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWindowSystemInterfacePrivate::FileOpenEvent::FileOpenEvent(const
+//      QWindowSystemInterfacePrivate::FileOpenEvent &other)
+extern "C" Q_DECL_EXPORT
+QWindowSystemInterfacePrivate::FileOpenEvent *ritual_ZN29QWindowSystemInterfacePrivate13FileOpenEventC1ERKS0_(
+    const QWindowSystemInterfacePrivate::FileOpenEvent *other) {
+  return new QWindowSystemInterfacePrivate::FileOpenEvent(*other);
+}
+
+//  reads the data member QUrl
+//      QWindowSystemInterfacePrivate::FileOpenEvent::url
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_29QWindowSystemInterfacePrivate13FileOpenEvent3url(
+    QWindowSystemInterfacePrivate::FileOpenEvent *self) {
+  return &self->url;
+}
+
+//  writes the data member QUrl
+//      QWindowSystemInterfacePrivate::FileOpenEvent::url
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate13FileOpenEvent3url(
+    QWindowSystemInterfacePrivate::FileOpenEvent *self,
+    const QUrl *value) {
+  self->url = *value;
+}

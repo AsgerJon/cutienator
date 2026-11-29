@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import Qt
@@ -53,6 +55,8 @@ class QToolBarSeparator(QWidget):
   can call so far, 6 names in all: 'metaObject', 'orientation', 'sizeHint',
   'paintEvent', 'initStyleOption', 'setOrientation'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QToolBarSeparator that Python can read are
+  attributes, 1 in all: 'orient'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -109,12 +113,28 @@ class QToolBarSeparator(QWidget):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QToolBarSeparator, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  orient = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @orient.GET
+  def _getOrient(self) -> Qt.Orientation:
+    """
+    Reads Qt's data member 'Qt::Orientation QToolBarSeparator::orient'.
+    """
+    #  reads the data member Qt::Orientation QToolBarSeparator::orient
+    return Qt.Orientation(self.uglySide.call(
+        'ritual_get_17QToolBarSeparator6orient',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -178,6 +198,17 @@ class QToolBarSeparator(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @orient.SET
+  def _setOrient(self, value: Qt.Orientation) -> None:
+    """
+    Writes Qt's data member 'Qt::Orientation QToolBarSeparator::orient'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Orientation):
+      raise TypeException('orient', value, Qt.Orientation)
+    #  writes the data member Qt::Orientation QToolBarSeparator::orient
+    self.uglySide.call('ritual_set_17QToolBarSeparator6orient', value.value)
 
   @overload(Qt.Orientation)
   def setOrientation(self, orientation: Qt.Orientation) -> None:

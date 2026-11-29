@@ -286,3 +286,41 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST18UiObjectMemberList18lastSourc
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::UiObjectMemberList::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member UiObjectMemberList *
+//      QQmlJS::AST::UiObjectMemberList::next
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::UiObjectMemberList *ritual_get_6QQmlJS3AST18UiObjectMemberList4next(
+    QQmlJS::AST::UiObjectMemberList *self) {
+  return self->next;
+}
+
+//  writes the data member UiObjectMemberList *
+//      QQmlJS::AST::UiObjectMemberList::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST18UiObjectMemberList4next(
+    QQmlJS::AST::UiObjectMemberList *self,
+    QQmlJS::AST::UiObjectMemberList *value) {
+  self->next = value;
+}
+
+//  reads the data member UiObjectMember *
+//      QQmlJS::AST::UiObjectMemberList::member
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::UiObjectMember *ritual_get_6QQmlJS3AST18UiObjectMemberList6member(
+    QQmlJS::AST::UiObjectMemberList *self) {
+  return self->member;
+}
+
+//  writes the data member UiObjectMember *
+//      QQmlJS::AST::UiObjectMemberList::member
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST18UiObjectMemberList6member(
+    QQmlJS::AST::UiObjectMemberList *self,
+    QQmlJS::AST::UiObjectMember *value) {
+  self->member = value;
+}

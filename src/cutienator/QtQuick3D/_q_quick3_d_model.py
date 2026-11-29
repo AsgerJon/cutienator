@@ -15,16 +15,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QList, QMetaObject, QObject
 from . import QQuick3DNode, QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QMetaObject, QUrl
+  from ..QtCore import QUrl
   from ..QtGui import QMatrix4x4, QVector3D
   from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
   from . import QQuick3DBakedLightmap, QQuick3DBounds3, QQuick3DGeometry
@@ -88,7 +90,18 @@ class QQuick3DModel(QQuick3DNode):
   'motionVectorEnabledChanged', 'motionVectorScaleChanged',
   'updateSpatialNode', 'markAllDirty', 'itemChange', 'onMaterialDestroyed',
   'onMorphTargetDestroyed', 'updateSceneManager'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QQuick3DModel that
+  Python can read are attributes, 29 in all: 'm_source', 'm_dirtyAttributes',
+  'm_morphTargets', 'm_geometry', 'm_bounds', 'm_skeleton',
+  'm_inverseBindPoses', 'm_instancing', 'm_instanceRoot',
+  'm_geometryConnection', 'm_instancingConnection', 'm_depthBias',
+  'm_castsShadows', 'm_receivesShadows', 'm_pickable',
+  'm_receivesReflections', 'm_castsReflections', 'm_usedInBakedLighting',
+  'm_lightmapBaseResolution', 'm_bakedLightmap',
+  'm_bakedLightmapSignalConnection', 'm_skin', 'm_instancingLodMin',
+  'm_instancingLodMax', 'm_instancingLodFactor', 'm_levelOfDetailBias',
+  'm_texelsPerUnit', 'm_motionVectorEnabled', 'm_motionVectorScale'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -270,12 +283,366 @@ class QQuick3DModel(QQuick3DNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DModel, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_source = Field()
+  m_dirtyAttributes = Field()
+  m_morphTargets = Field()
+  m_geometry = Field()
+  m_bounds = Field()
+  m_skeleton = Field()
+  m_inverseBindPoses = Field()
+  m_instancing = Field()
+  m_instanceRoot = Field()
+  m_geometryConnection = Field()
+  m_instancingConnection = Field()
+  m_depthBias = Field()
+  m_castsShadows = Field()
+  m_receivesShadows = Field()
+  m_pickable = Field()
+  m_receivesReflections = Field()
+  m_castsReflections = Field()
+  m_usedInBakedLighting = Field()
+  m_lightmapBaseResolution = Field()
+  m_bakedLightmap = Field()
+  m_bakedLightmapSignalConnection = Field()
+  m_skin = Field()
+  m_instancingLodMin = Field()
+  m_instancingLodMax = Field()
+  m_instancingLodFactor = Field()
+  m_levelOfDetailBias = Field()
+  m_texelsPerUnit = Field()
+  m_motionVectorEnabled = Field()
+  m_motionVectorScale = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.GET
+  def _getM_source(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuick3DModel::m_source' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuick3DModel. It keeps this object alive while it is held.
+    """
+    #  reads the data member QUrl QQuick3DModel::m_source
+    address = self.uglySide.call('ritual_get_13QQuick3DModel8m_source')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_dirtyAttributes.GET
+  def _getM_dirtyAttributes(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuick3DModel::m_dirtyAttributes'.
+    """
+    #  reads the data member quint32 QQuick3DModel::m_dirtyAttributes
+    return self.uglySide.call(
+        'ritual_get_13QQuick3DModel17m_dirtyAttributes',
+    )
+
+  @m_morphTargets.GET
+  def _getM_morphTargets(self) -> QList[QQuick3DMorphTarget]:
+    """
+    Reads Qt's data member 'QVector<QQuick3DMorphTarget *>
+    QQuick3DModel::m_morphTargets' in place: what it gives stands for the
+    member itself, and a change made through it changes this QQuick3DModel.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QQuick3DMorphTarget *>
+    #      QQuick3DModel::m_morphTargets
+    address = self.uglySide.call(
+        'ritual_get_13QQuick3DModel14m_morphTargets',
+    )
+    from . import QQuick3DMorphTarget
+    return QList[QQuick3DMorphTarget]._cuteInside(address, self)
+
+  @m_geometry.GET
+  def _getM_geometry(self) -> Optional[QQuick3DGeometry]:
+    """
+    Reads Qt's data member 'QQuick3DGeometry * QQuick3DModel::m_geometry'.
+    """
+    #  reads the data member QQuick3DGeometry * QQuick3DModel::m_geometry
+    address = self.uglySide.call('ritual_get_13QQuick3DModel10m_geometry')
+    from . import QQuick3DGeometry
+    return QQuick3DGeometry._cuteAt(address)
+
+  @m_bounds.GET
+  def _getM_bounds(self) -> QQuick3DBounds3:
+    """
+    Reads Qt's data member 'QQuick3DBounds3 QQuick3DModel::m_bounds' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DModel. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QQuick3DBounds3 QQuick3DModel::m_bounds
+    address = self.uglySide.call('ritual_get_13QQuick3DModel8m_bounds')
+    from . import QQuick3DBounds3
+    return QQuick3DBounds3._cuteInside(address, self)
+
+  @m_skeleton.GET
+  def _getM_skeleton(self) -> Optional[QQuick3DSkeleton]:
+    """
+    Reads Qt's data member 'QQuick3DSkeleton * QQuick3DModel::m_skeleton'.
+    """
+    #  reads the data member QQuick3DSkeleton * QQuick3DModel::m_skeleton
+    address = self.uglySide.call('ritual_get_13QQuick3DModel10m_skeleton')
+    from . import QQuick3DSkeleton
+    return QQuick3DSkeleton._cuteAt(address)
+
+  @m_inverseBindPoses.GET
+  def _getM_inverseBindPoses(self) -> QList[QMatrix4x4]:
+    """
+    Reads Qt's data member 'QList<QMatrix4x4>
+    QQuick3DModel::m_inverseBindPoses' in place: what it gives stands for the
+    member itself, and a change made through it changes this QQuick3DModel.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QMatrix4x4>
+    #      QQuick3DModel::m_inverseBindPoses
+    address = self.uglySide.call(
+        'ritual_get_13QQuick3DModel18m_inverseBindPoses',
+    )
+    from ..QtGui import QMatrix4x4
+    return QList[QMatrix4x4]._cuteInside(address, self)
+
+  @m_instancing.GET
+  def _getM_instancing(self) -> Optional[QQuick3DInstancing]:
+    """
+    Reads Qt's data member 'QQuick3DInstancing *
+    QQuick3DModel::m_instancing'.
+    """
+    #  reads the data member QQuick3DInstancing * QQuick3DModel::m_instancing
+    address = self.uglySide.call('ritual_get_13QQuick3DModel12m_instancing')
+    from . import QQuick3DInstancing
+    return QQuick3DInstancing._cuteAt(address)
+
+  @m_instanceRoot.GET
+  def _getM_instanceRoot(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QQuick3DNode * QQuick3DModel::m_instanceRoot'.
+    """
+    #  reads the data member QQuick3DNode * QQuick3DModel::m_instanceRoot
+    address = self.uglySide.call(
+        'ritual_get_13QQuick3DModel14m_instanceRoot',
+    )
+    return QQuick3DNode._cuteAt(address)
+
+  @m_geometryConnection.GET
+  def _getM_geometryConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QQuick3DModel::m_geometryConnection' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuick3DModel. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QQuick3DModel::m_geometryConnection
+    address = self.uglySide.call(
+        'ritual_get_13QQuick3DModel20m_geometryConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @m_instancingConnection.GET
+  def _getM_instancingConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QQuick3DModel::m_instancingConnection' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuick3DModel. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QQuick3DModel::m_instancingConnection
+    address = self.uglySide.call(
+        'ritual_get_13QQuick3DModel22m_instancingConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @m_depthBias.GET
+  def _getM_depthBias(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DModel::m_depthBias'.
+    """
+    #  reads the data member float QQuick3DModel::m_depthBias
+    return self.uglySide.call('ritual_get_13QQuick3DModel11m_depthBias')
+
+  @m_castsShadows.GET
+  def _getM_castsShadows(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DModel::m_castsShadows'.
+    """
+    #  reads the data member bool QQuick3DModel::m_castsShadows
+    return self.uglySide.call('ritual_get_13QQuick3DModel14m_castsShadows')
+
+  @m_receivesShadows.GET
+  def _getM_receivesShadows(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DModel::m_receivesShadows'.
+    """
+    #  reads the data member bool QQuick3DModel::m_receivesShadows
+    return self.uglySide.call(
+        'ritual_get_13QQuick3DModel17m_receivesShadows',
+    )
+
+  @m_pickable.GET
+  def _getM_pickable(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DModel::m_pickable'.
+    """
+    #  reads the data member bool QQuick3DModel::m_pickable
+    return self.uglySide.call('ritual_get_13QQuick3DModel10m_pickable')
+
+  @m_receivesReflections.GET
+  def _getM_receivesReflections(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DModel::m_receivesReflections'.
+    """
+    #  reads the data member bool QQuick3DModel::m_receivesReflections
+    return self.uglySide.call(
+        'ritual_get_13QQuick3DModel21m_receivesReflections',
+    )
+
+  @m_castsReflections.GET
+  def _getM_castsReflections(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DModel::m_castsReflections'.
+    """
+    #  reads the data member bool QQuick3DModel::m_castsReflections
+    return self.uglySide.call(
+        'ritual_get_13QQuick3DModel18m_castsReflections',
+    )
+
+  @m_usedInBakedLighting.GET
+  def _getM_usedInBakedLighting(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DModel::m_usedInBakedLighting'.
+    """
+    #  reads the data member bool QQuick3DModel::m_usedInBakedLighting
+    return self.uglySide.call(
+        'ritual_get_13QQuick3DModel21m_usedInBakedLighting',
+    )
+
+  @m_lightmapBaseResolution.GET
+  def _getM_lightmapBaseResolution(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DModel::m_lightmapBaseResolution'.
+    """
+    #  reads the data member int QQuick3DModel::m_lightmapBaseResolution
+    return self.uglySide.call(
+        'ritual_get_13QQuick3DModel24m_lightmapBaseResolution',
+    )
+
+  @m_bakedLightmap.GET
+  def _getM_bakedLightmap(self) -> Optional[QQuick3DBakedLightmap]:
+    """
+    Reads Qt's data member 'QQuick3DBakedLightmap *
+    QQuick3DModel::m_bakedLightmap'.
+    """
+    #  reads the data member QQuick3DBakedLightmap *
+    #      QQuick3DModel::m_bakedLightmap
+    address = self.uglySide.call(
+        'ritual_get_13QQuick3DModel15m_bakedLightmap',
+    )
+    from . import QQuick3DBakedLightmap
+    return QQuick3DBakedLightmap._cuteAt(address)
+
+  @m_bakedLightmapSignalConnection.GET
+  def _getM_bakedLightmapSignalConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QQuick3DModel::m_bakedLightmapSignalConnection' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DModel. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QQuick3DModel::m_bakedLightmapSignalConnection
+    address = self.uglySide.call(
+        'ritual_get_13QQuick3DModel31m_bakedLightmapSignalConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @m_skin.GET
+  def _getM_skin(self) -> Optional[QQuick3DSkin]:
+    """
+    Reads Qt's data member 'QQuick3DSkin * QQuick3DModel::m_skin'.
+    """
+    #  reads the data member QQuick3DSkin * QQuick3DModel::m_skin
+    address = self.uglySide.call('ritual_get_13QQuick3DModel6m_skin')
+    from . import QQuick3DSkin
+    return QQuick3DSkin._cuteAt(address)
+
+  @m_instancingLodMin.GET
+  def _getM_instancingLodMin(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DModel::m_instancingLodMin'.
+    """
+    #  reads the data member float QQuick3DModel::m_instancingLodMin
+    return self.uglySide.call(
+        'ritual_get_13QQuick3DModel18m_instancingLodMin',
+    )
+
+  @m_instancingLodMax.GET
+  def _getM_instancingLodMax(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DModel::m_instancingLodMax'.
+    """
+    #  reads the data member float QQuick3DModel::m_instancingLodMax
+    return self.uglySide.call(
+        'ritual_get_13QQuick3DModel18m_instancingLodMax',
+    )
+
+  @m_instancingLodFactor.GET
+  def _getM_instancingLodFactor(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DModel::m_instancingLodFactor'.
+    """
+    #  reads the data member float QQuick3DModel::m_instancingLodFactor
+    return self.uglySide.call(
+        'ritual_get_13QQuick3DModel21m_instancingLodFactor',
+    )
+
+  @m_levelOfDetailBias.GET
+  def _getM_levelOfDetailBias(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DModel::m_levelOfDetailBias'.
+    """
+    #  reads the data member float QQuick3DModel::m_levelOfDetailBias
+    return self.uglySide.call(
+        'ritual_get_13QQuick3DModel19m_levelOfDetailBias',
+    )
+
+  @m_texelsPerUnit.GET
+  def _getM_texelsPerUnit(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DModel::m_texelsPerUnit'.
+    """
+    #  reads the data member float QQuick3DModel::m_texelsPerUnit
+    return self.uglySide.call('ritual_get_13QQuick3DModel15m_texelsPerUnit')
+
+  @m_motionVectorEnabled.GET
+  def _getM_motionVectorEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DModel::m_motionVectorEnabled'.
+    """
+    #  reads the data member bool QQuick3DModel::m_motionVectorEnabled
+    return self.uglySide.call(
+        'ritual_get_13QQuick3DModel21m_motionVectorEnabled',
+    )
+
+  @m_motionVectorScale.GET
+  def _getM_motionVectorScale(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DModel::m_motionVectorScale'.
+    """
+    #  reads the data member float QQuick3DModel::m_motionVectorScale
+    return self.uglySide.call(
+        'ritual_get_13QQuick3DModel19m_motionVectorScale',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -292,7 +659,6 @@ class QQuick3DModel(QQuick3DNode):
     """
     #  const QMetaObject *QQuick3DModel::metaObject() const
     address = self.uglySide.call('ritual_ZNK13QQuick3DModel10metaObjectEv')
-    from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
   def source(self) -> QUrl:
@@ -627,6 +993,419 @@ class QQuick3DModel(QQuick3DNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.SET
+  def _setM_source(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuick3DModel::m_source'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_source', value, QUrl)
+    #  writes the data member QUrl QQuick3DModel::m_source
+    self.uglySide.call(
+        'ritual_set_13QQuick3DModel8m_source', self._valueOf(value),
+    )
+
+  @m_dirtyAttributes.SET
+  def _setM_dirtyAttributes(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuick3DModel::m_dirtyAttributes'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dirtyAttributes', value, int)
+    #  writes the data member quint32 QQuick3DModel::m_dirtyAttributes
+    self.uglySide.call(
+        'ritual_set_13QQuick3DModel17m_dirtyAttributes', value,
+    )
+
+  @m_morphTargets.SET
+  def _setM_morphTargets(self, value: QList[QQuick3DMorphTarget]) -> None:
+    """
+    Writes Qt's data member 'QVector<QQuick3DMorphTarget *>
+    QQuick3DModel::m_morphTargets'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DMorphTarget
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DMorphTarget](value)
+    if not isinstance(value, QList[QQuick3DMorphTarget]):
+      raise TypeException(
+          'm_morphTargets', value, QList[QQuick3DMorphTarget])
+    #  writes the data member QVector<QQuick3DMorphTarget *>
+    #      QQuick3DModel::m_morphTargets
+    self.uglySide.call(
+        'ritual_set_13QQuick3DModel14m_morphTargets', self._valueOf(value),
+    )
+
+  @m_geometry.SET
+  def _setM_geometry(self, value: QQuick3DGeometry) -> None:
+    """
+    Writes Qt's data member 'QQuick3DGeometry * QQuick3DModel::m_geometry'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DGeometry
+    if not isinstance(value, (QQuick3DGeometry, NoneType)):
+      raise TypeException('m_geometry', value, QQuick3DGeometry, NoneType)
+    #  writes the data member QQuick3DGeometry * QQuick3DModel::m_geometry
+    self.uglySide.call(
+        'ritual_set_13QQuick3DModel10m_geometry', self._addressOf(value),
+    )
+
+  @m_bounds.SET
+  def _setM_bounds(self, value: QQuick3DBounds3) -> None:
+    """
+    Writes Qt's data member 'QQuick3DBounds3 QQuick3DModel::m_bounds'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DBounds3
+    if not isinstance(value, QQuick3DBounds3):
+      raise TypeException('m_bounds', value, QQuick3DBounds3)
+    #  writes the data member QQuick3DBounds3 QQuick3DModel::m_bounds
+    self.uglySide.call(
+        'ritual_set_13QQuick3DModel8m_bounds', self._valueOf(value),
+    )
+
+  @m_skeleton.SET
+  def _setM_skeleton(self, value: QQuick3DSkeleton) -> None:
+    """
+    Writes Qt's data member 'QQuick3DSkeleton * QQuick3DModel::m_skeleton'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DSkeleton
+    if not isinstance(value, (QQuick3DSkeleton, NoneType)):
+      raise TypeException('m_skeleton', value, QQuick3DSkeleton, NoneType)
+    #  writes the data member QQuick3DSkeleton * QQuick3DModel::m_skeleton
+    self.uglySide.call(
+        'ritual_set_13QQuick3DModel10m_skeleton', self._addressOf(value),
+    )
+
+  @m_inverseBindPoses.SET
+  def _setM_inverseBindPoses(self, value: QList[QMatrix4x4]) -> None:
+    """
+    Writes Qt's data member 'QList<QMatrix4x4>
+    QQuick3DModel::m_inverseBindPoses'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if isinstance(value, (list, tuple)):
+      value = QList[QMatrix4x4](value)
+    if not isinstance(value, QList[QMatrix4x4]):
+      raise TypeException('m_inverseBindPoses', value, QList[QMatrix4x4])
+    #  writes the data member QList<QMatrix4x4>
+    #      QQuick3DModel::m_inverseBindPoses
+    self.uglySide.call(
+        'ritual_set_13QQuick3DModel18m_inverseBindPoses',
+        self._valueOf(value),
+    )
+
+  @m_instancing.SET
+  def _setM_instancing(self, value: QQuick3DInstancing) -> None:
+    """
+    Writes Qt's data member 'QQuick3DInstancing *
+    QQuick3DModel::m_instancing'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DInstancing
+    if not isinstance(value, (QQuick3DInstancing, NoneType)):
+      raise TypeException(
+          'm_instancing', value, QQuick3DInstancing, NoneType)
+    #  writes the data member QQuick3DInstancing *
+    #      QQuick3DModel::m_instancing
+    self.uglySide.call(
+        'ritual_set_13QQuick3DModel12m_instancing', self._addressOf(value),
+    )
+
+  @m_instanceRoot.SET
+  def _setM_instanceRoot(self, value: QQuick3DNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DNode * QQuick3DModel::m_instanceRoot'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuick3DNode, NoneType)):
+      raise TypeException('m_instanceRoot', value, QQuick3DNode, NoneType)
+    #  writes the data member QQuick3DNode * QQuick3DModel::m_instanceRoot
+    self.uglySide.call(
+        'ritual_set_13QQuick3DModel14m_instanceRoot', self._addressOf(value),
+    )
+
+  @m_geometryConnection.SET
+  def _setM_geometryConnection(self, value: QMetaObject.Connection) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QQuick3DModel::m_geometryConnection'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_geometryConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QQuick3DModel::m_geometryConnection
+    self.uglySide.call(
+        'ritual_set_13QQuick3DModel20m_geometryConnection',
+        self._valueOf(value),
+    )
+
+  @m_instancingConnection.SET
+  def _setM_instancingConnection(
+      self,
+      value: QMetaObject.Connection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QQuick3DModel::m_instancingConnection'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_instancingConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QQuick3DModel::m_instancingConnection
+    self.uglySide.call(
+        'ritual_set_13QQuick3DModel22m_instancingConnection',
+        self._valueOf(value),
+    )
+
+  @m_depthBias.SET
+  def _setM_depthBias(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DModel::m_depthBias'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_depthBias', value, int, float)
+    #  writes the data member float QQuick3DModel::m_depthBias
+    self.uglySide.call('ritual_set_13QQuick3DModel11m_depthBias', value)
+
+  @m_castsShadows.SET
+  def _setM_castsShadows(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DModel::m_castsShadows'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_castsShadows', value, bool)
+    #  writes the data member bool QQuick3DModel::m_castsShadows
+    self.uglySide.call('ritual_set_13QQuick3DModel14m_castsShadows', value)
+
+  @m_receivesShadows.SET
+  def _setM_receivesShadows(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DModel::m_receivesShadows'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_receivesShadows', value, bool)
+    #  writes the data member bool QQuick3DModel::m_receivesShadows
+    self.uglySide.call(
+        'ritual_set_13QQuick3DModel17m_receivesShadows', value,
+    )
+
+  @m_pickable.SET
+  def _setM_pickable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DModel::m_pickable'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pickable', value, bool)
+    #  writes the data member bool QQuick3DModel::m_pickable
+    self.uglySide.call('ritual_set_13QQuick3DModel10m_pickable', value)
+
+  @m_receivesReflections.SET
+  def _setM_receivesReflections(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DModel::m_receivesReflections'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_receivesReflections', value, bool)
+    #  writes the data member bool QQuick3DModel::m_receivesReflections
+    self.uglySide.call(
+        'ritual_set_13QQuick3DModel21m_receivesReflections', value,
+    )
+
+  @m_castsReflections.SET
+  def _setM_castsReflections(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DModel::m_castsReflections'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_castsReflections', value, bool)
+    #  writes the data member bool QQuick3DModel::m_castsReflections
+    self.uglySide.call(
+        'ritual_set_13QQuick3DModel18m_castsReflections', value,
+    )
+
+  @m_usedInBakedLighting.SET
+  def _setM_usedInBakedLighting(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DModel::m_usedInBakedLighting'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_usedInBakedLighting', value, bool)
+    #  writes the data member bool QQuick3DModel::m_usedInBakedLighting
+    self.uglySide.call(
+        'ritual_set_13QQuick3DModel21m_usedInBakedLighting', value,
+    )
+
+  @m_lightmapBaseResolution.SET
+  def _setM_lightmapBaseResolution(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DModel::m_lightmapBaseResolution'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lightmapBaseResolution', value, int)
+    #  writes the data member int QQuick3DModel::m_lightmapBaseResolution
+    self.uglySide.call(
+        'ritual_set_13QQuick3DModel24m_lightmapBaseResolution', value,
+    )
+
+  @m_bakedLightmap.SET
+  def _setM_bakedLightmap(self, value: QQuick3DBakedLightmap) -> None:
+    """
+    Writes Qt's data member 'QQuick3DBakedLightmap *
+    QQuick3DModel::m_bakedLightmap'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DBakedLightmap
+    if not isinstance(value, (QQuick3DBakedLightmap, NoneType)):
+      raise TypeException(
+          'm_bakedLightmap', value, QQuick3DBakedLightmap, NoneType)
+    #  writes the data member QQuick3DBakedLightmap *
+    #      QQuick3DModel::m_bakedLightmap
+    self.uglySide.call(
+        'ritual_set_13QQuick3DModel15m_bakedLightmap',
+        self._addressOf(value),
+    )
+
+  @m_bakedLightmapSignalConnection.SET
+  def _setM_bakedLightmapSignalConnection(
+      self,
+      value: QMetaObject.Connection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QQuick3DModel::m_bakedLightmapSignalConnection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_bakedLightmapSignalConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QQuick3DModel::m_bakedLightmapSignalConnection
+    self.uglySide.call(
+        'ritual_set_13QQuick3DModel31m_bakedLightmapSignalConnection',
+        self._valueOf(value),
+    )
+
+  @m_skin.SET
+  def _setM_skin(self, value: QQuick3DSkin) -> None:
+    """
+    Writes Qt's data member 'QQuick3DSkin * QQuick3DModel::m_skin'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DSkin
+    if not isinstance(value, (QQuick3DSkin, NoneType)):
+      raise TypeException('m_skin', value, QQuick3DSkin, NoneType)
+    #  writes the data member QQuick3DSkin * QQuick3DModel::m_skin
+    self.uglySide.call(
+        'ritual_set_13QQuick3DModel6m_skin', self._addressOf(value),
+    )
+
+  @m_instancingLodMin.SET
+  def _setM_instancingLodMin(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DModel::m_instancingLodMin'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_instancingLodMin', value, int, float)
+    #  writes the data member float QQuick3DModel::m_instancingLodMin
+    self.uglySide.call(
+        'ritual_set_13QQuick3DModel18m_instancingLodMin', value,
+    )
+
+  @m_instancingLodMax.SET
+  def _setM_instancingLodMax(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DModel::m_instancingLodMax'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_instancingLodMax', value, int, float)
+    #  writes the data member float QQuick3DModel::m_instancingLodMax
+    self.uglySide.call(
+        'ritual_set_13QQuick3DModel18m_instancingLodMax', value,
+    )
+
+  @m_instancingLodFactor.SET
+  def _setM_instancingLodFactor(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DModel::m_instancingLodFactor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_instancingLodFactor', value, int, float)
+    #  writes the data member float QQuick3DModel::m_instancingLodFactor
+    self.uglySide.call(
+        'ritual_set_13QQuick3DModel21m_instancingLodFactor', value,
+    )
+
+  @m_levelOfDetailBias.SET
+  def _setM_levelOfDetailBias(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DModel::m_levelOfDetailBias'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_levelOfDetailBias', value, int, float)
+    #  writes the data member float QQuick3DModel::m_levelOfDetailBias
+    self.uglySide.call(
+        'ritual_set_13QQuick3DModel19m_levelOfDetailBias', value,
+    )
+
+  @m_texelsPerUnit.SET
+  def _setM_texelsPerUnit(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DModel::m_texelsPerUnit'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_texelsPerUnit', value, int, float)
+    #  writes the data member float QQuick3DModel::m_texelsPerUnit
+    self.uglySide.call('ritual_set_13QQuick3DModel15m_texelsPerUnit', value)
+
+  @m_motionVectorEnabled.SET
+  def _setM_motionVectorEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DModel::m_motionVectorEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_motionVectorEnabled', value, bool)
+    #  writes the data member bool QQuick3DModel::m_motionVectorEnabled
+    self.uglySide.call(
+        'ritual_set_13QQuick3DModel21m_motionVectorEnabled', value,
+    )
+
+  @m_motionVectorScale.SET
+  def _setM_motionVectorScale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DModel::m_motionVectorScale'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_motionVectorScale', value, int, float)
+    #  writes the data member float QQuick3DModel::m_motionVectorScale
+    self.uglySide.call(
+        'ritual_set_13QQuick3DModel19m_motionVectorScale', value,
+    )
 
   @overload(float)
   def setTexelsPerUnit(self, newTexelsPerUnit: float) -> None:

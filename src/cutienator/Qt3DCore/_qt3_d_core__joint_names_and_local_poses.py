@@ -15,7 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList, QStringList
 
 
 class JointNamesAndLocalPoses(CuteMixin, metaclass=MetaCute):
@@ -31,9 +38,10 @@ class JointNamesAndLocalPoses(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DCore::JointNamesAndLocalPoses yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's Qt3DCore::JointNamesAndLocalPoses yet. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DCore::JointNamesAndLocalPoses that Python can read are attributes, 2 in
+  all: 'names', 'localPoses'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,6 +87,13 @@ class JointNamesAndLocalPoses(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::JointNamesAndLocalPoses, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  names = Field()
+  localPoses = Field()
 
   #  Virtual Variables
 
@@ -86,9 +101,77 @@ class JointNamesAndLocalPoses(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @names.GET
+  def _getNames(self) -> QStringList:
+    """
+    Reads Qt's data member 'QList<QString>
+    Qt3DCore::JointNamesAndLocalPoses::names' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DCore::JointNamesAndLocalPoses. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QString>
+    #      Qt3DCore::JointNamesAndLocalPoses::names
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore23JointNamesAndLocalPoses5names',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @localPoses.GET
+  def _getLocalPoses(self) -> QList[Qt3DCore.Sqt]:
+    """
+    Reads Qt's data member 'QList<Qt3DCore::Sqt>
+    Qt3DCore::JointNamesAndLocalPoses::localPoses' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DCore::JointNamesAndLocalPoses. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<Sqt>
+    #      Qt3DCore::JointNamesAndLocalPoses::localPoses
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore23JointNamesAndLocalPoses10localPoses',
+    )
+    return QList[Qt3DCore.Sqt]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @names.SET
+  def _setNames(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QList<QString>
+    Qt3DCore::JointNamesAndLocalPoses::names'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('names', value, QStringList)
+    #  writes the data member QList<QString>
+    #      Qt3DCore::JointNamesAndLocalPoses::names
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore23JointNamesAndLocalPoses5names',
+        self._valueOf(value),
+    )
+
+  @localPoses.SET
+  def _setLocalPoses(self, value: QList[Qt3DCore.Sqt]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DCore::Sqt>
+    Qt3DCore::JointNamesAndLocalPoses::localPoses'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.Sqt](value)
+    if not isinstance(value, QList[Qt3DCore.Sqt]):
+      raise TypeException('localPoses', value, QList[Qt3DCore.Sqt])
+    #  writes the data member QList<Sqt>
+    #      Qt3DCore::JointNamesAndLocalPoses::localPoses
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore23JointNamesAndLocalPoses10localPoses',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -98,9 +181,61 @@ class JointNamesAndLocalPoses(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> JointNamesAndLocalPoses:
+    """
+    Gives a new Qt3DCore::JointNamesAndLocalPoses made by Qt's copy
+    constructor: a C++ Qt3DCore::JointNamesAndLocalPoses of its own, which
+    Python owns, holding what this one holds.
+    """
+    return JointNamesAndLocalPoses(self)
+
+  def __deepcopy__(self, memo: dict) -> JointNamesAndLocalPoses:
+    """As '__copy__': C++ copies a Qt3DCore::JointNamesAndLocalPoses whole."""
+    return JointNamesAndLocalPoses(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::JointNamesAndLocalPoses::JointNamesAndLocalPoses()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-jointnamesandlocalposes.html
+    """
+    #  Qt3DCore::JointNamesAndLocalPoses::JointNamesAndLocalPoses()
+    self._noteCreation(JointNamesAndLocalPoses, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore23JointNamesAndLocalPosesC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: JointNamesAndLocalPoses) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::JointNamesAndLocalPoses::JointNamesAndLocalPoses(const
+    Qt3DCore::JointNamesAndLocalPoses &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-jointnamesandlocalposes.html
+
+    Parameters
+    ----------
+
+    other : JointNamesAndLocalPoses
+      Passed on as a value: Qt reads the C++
+      Qt3DCore::JointNamesAndLocalPoses, which stays Python's own.
+    """
+    #  Qt3DCore::JointNamesAndLocalPoses::JointNamesAndLocalPoses(const
+    #      Qt3DCore::JointNamesAndLocalPoses &other)
+    self._noteCreation(JointNamesAndLocalPoses, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore23JointNamesAndLocalPosesC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtQuick import QSGGeometryNode
@@ -51,7 +53,9 @@ class Scene3DSGNode(QSGGeometryNode):
   Every function of Qt's Qt3DRender::Scene3DSGNode that has a ritual and that
   Python can call so far, 5 names in all: 'setTexture', 'texture', 'setRect',
   'rect', 'show'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  of another class that gives one back. The data members of Qt's
+  Qt3DRender::Scene3DSGNode that Python can read are attributes, 1 in all:
+  'm_rect'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,12 +106,33 @@ class Scene3DSGNode(QSGGeometryNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Scene3DSGNode, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_rect = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rect.GET
+  def _getM_rect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF Qt3DRender::Scene3DSGNode::m_rect' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DRender::Scene3DSGNode. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRectF Qt3DRender::Scene3DSGNode::m_rect
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender13Scene3DSGNode6m_rect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
 
   def texture(self) -> Optional[QSGTexture]:
     """
@@ -152,6 +177,21 @@ class Scene3DSGNode(QSGGeometryNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rect.SET
+  def _setM_rect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF Qt3DRender::Scene3DSGNode::m_rect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_rect', value, QRectF)
+    #  writes the data member QRectF Qt3DRender::Scene3DSGNode::m_rect
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender13Scene3DSGNode6m_rect',
+        self._valueOf(value),
+    )
 
   @overload(QSGTexture)
   @overload(NoneType)

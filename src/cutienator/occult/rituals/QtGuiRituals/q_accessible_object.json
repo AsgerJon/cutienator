@@ -24,6 +24,8 @@
     ],
     "ritual_own_ZNK17QAccessibleObject7childAtEii": [
       "address", "address", "int", "int"
-    ]
+    ],
+    "ritual_get_17QAccessibleObject1d": ["address", "address"],
+    "ritual_set_17QAccessibleObject1d": ["nothing", "address", "address"]
   }
 }

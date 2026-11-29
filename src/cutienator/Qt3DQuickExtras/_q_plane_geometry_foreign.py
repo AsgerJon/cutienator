@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QPlaneGeometryForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QPlaneGeometryForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QPlaneGeometryForeign yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QPlaneGeometryForeign yet. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,7 +48,7 @@ class QPlaneGeometryForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -101,9 +105,59 @@ class QPlaneGeometryForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPlaneGeometryForeign:
+    """
+    Gives a new QPlaneGeometryForeign made by Qt's copy constructor: a C++
+    QPlaneGeometryForeign of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QPlaneGeometryForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlaneGeometryForeign:
+    """As '__copy__': C++ copies a QPlaneGeometryForeign whole."""
+    return QPlaneGeometryForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlaneGeometryForeign::QPlaneGeometryForeign()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplanegeometryforeign.html#QPlaneGeometryForeign
+    """
+    #  QPlaneGeometryForeign::QPlaneGeometryForeign()
+    self._noteCreation(QPlaneGeometryForeign, lambda: Rituals.call(
+        'ritual_ZN21QPlaneGeometryForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPlaneGeometryForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlaneGeometryForeign::QPlaneGeometryForeign(const QPlaneGeometryForeign
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplanegeometryforeign.html#QPlaneGeometryForeign
+
+    Parameters
+    ----------
+
+    other : QPlaneGeometryForeign
+      Passed on as a value: Qt reads the C++ QPlaneGeometryForeign, which
+      stays Python's own.
+    """
+    #  QPlaneGeometryForeign::QPlaneGeometryForeign(const
+    #      QPlaneGeometryForeign &other)
+    self._noteCreation(QPlaneGeometryForeign, lambda: Rituals.call(
+        'ritual_ZN21QPlaneGeometryForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

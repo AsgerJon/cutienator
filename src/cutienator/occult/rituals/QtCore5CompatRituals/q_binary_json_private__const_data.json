@@ -10,6 +10,9 @@
     ],
     "ritual_ZNK18QBinaryJsonPrivate9ConstData14toJsonDocumentEv": [
       "address", "address"
+    ],
+    "ritual_get_18QBinaryJsonPrivate9ConstData5alloc": [
+      "unsigned int", "address"
     ]
   }
 }

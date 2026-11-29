@@ -150,3 +150,119 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QHstsHeaderParserD1Ev(QHstsHeaderParser *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QHstsHeaderParser::QHstsHeaderParser()
+extern "C" Q_DECL_EXPORT
+QHstsHeaderParser *ritual_ZN17QHstsHeaderParserC1Ev() {
+  return new QHstsHeaderParser();
+}
+
+//  QHstsHeaderParser::QHstsHeaderParser(const QHstsHeaderParser &other)
+extern "C" Q_DECL_EXPORT
+QHstsHeaderParser *ritual_ZN17QHstsHeaderParserC1ERKS_(
+    const QHstsHeaderParser *other) {
+  return new QHstsHeaderParser(*other);
+}
+
+//  reads the data member QByteArray QHstsHeaderParser::header
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_17QHstsHeaderParser6header(QHstsHeaderParser *self) {
+  return &self->header;
+}
+
+//  writes the data member QByteArray QHstsHeaderParser::header
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHstsHeaderParser6header(
+    QHstsHeaderParser *self,
+    const QByteArray *value) {
+  self->header = *value;
+}
+
+//  reads the data member QByteArray QHstsHeaderParser::token
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_17QHstsHeaderParser5token(QHstsHeaderParser *self) {
+  return &self->token;
+}
+
+//  writes the data member QByteArray QHstsHeaderParser::token
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHstsHeaderParser5token(
+    QHstsHeaderParser *self,
+    const QByteArray *value) {
+  self->token = *value;
+}
+
+//  reads the data member QDateTime QHstsHeaderParser::expiry
+extern "C" Q_DECL_EXPORT
+QDateTime *ritual_get_17QHstsHeaderParser6expiry(QHstsHeaderParser *self) {
+  return &self->expiry;
+}
+
+//  writes the data member QDateTime QHstsHeaderParser::expiry
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHstsHeaderParser6expiry(
+    QHstsHeaderParser *self,
+    const QDateTime *value) {
+  self->expiry = *value;
+}
+
+//  reads the data member int QHstsHeaderParser::tokenPos
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QHstsHeaderParser8tokenPos(QHstsHeaderParser *self) {
+  return self->tokenPos;
+}
+
+//  writes the data member int QHstsHeaderParser::tokenPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHstsHeaderParser8tokenPos(
+    QHstsHeaderParser *self,
+    int value) {
+  self->tokenPos = value;
+}
+
+//  reads the data member bool QHstsHeaderParser::maxAgeFound
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QHstsHeaderParser11maxAgeFound(QHstsHeaderParser *self) {
+  return self->maxAgeFound;
+}
+
+//  writes the data member bool QHstsHeaderParser::maxAgeFound
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHstsHeaderParser11maxAgeFound(
+    QHstsHeaderParser *self,
+    bool value) {
+  self->maxAgeFound = value;
+}
+
+//  reads the data member qint64 QHstsHeaderParser::maxAge
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_17QHstsHeaderParser6maxAge(QHstsHeaderParser *self) {
+  return self->maxAge;
+}
+
+//  writes the data member qint64 QHstsHeaderParser::maxAge
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHstsHeaderParser6maxAge(
+    QHstsHeaderParser *self,
+    qint64 value) {
+  self->maxAge = value;
+}
+
+//  reads the data member bool QHstsHeaderParser::subDomainsFound
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QHstsHeaderParser15subDomainsFound(
+    QHstsHeaderParser *self) {
+  return self->subDomainsFound;
+}
+
+//  writes the data member bool QHstsHeaderParser::subDomainsFound
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHstsHeaderParser15subDomainsFound(
+    QHstsHeaderParser *self,
+    bool value) {
+  self->subDomainsFound = value;
+}

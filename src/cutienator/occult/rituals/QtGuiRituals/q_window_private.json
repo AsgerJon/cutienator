@@ -107,6 +107,122 @@
     "ritual_own_ZNK14QWindowPrivate14treatAsVisibleEv": ["bool", "address"],
     "ritual_own_ZN14QWindowPrivate31maybeSynthesizeContextMenuEventEP11QMouseEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_14QWindowPrivate11windowFlags": ["int", "address"],
+    "ritual_set_14QWindowPrivate11windowFlags": ["nothing", "address", "int"],
+    "ritual_get_14QWindowPrivate12parentWindow": ["address", "address"],
+    "ritual_set_14QWindowPrivate12parentWindow": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QWindowPrivate14platformWindow": ["address", "address"],
+    "ritual_set_14QWindowPrivate14platformWindow": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QWindowPrivate7visible": ["bool", "address"],
+    "ritual_set_14QWindowPrivate7visible": ["nothing", "address", "bool"],
+    "ritual_get_14QWindowPrivate19visibilityOnDestroy": ["bool", "address"],
+    "ritual_set_14QWindowPrivate19visibilityOnDestroy": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14QWindowPrivate7exposed": ["bool", "address"],
+    "ritual_set_14QWindowPrivate7exposed": ["nothing", "address", "bool"],
+    "ritual_get_14QWindowPrivate7inClose": ["bool", "address"],
+    "ritual_set_14QWindowPrivate7inClose": ["nothing", "address", "bool"],
+    "ritual_get_14QWindowPrivate15requestedFormat": ["address", "address"],
+    "ritual_set_14QWindowPrivate15requestedFormat": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QWindowPrivate11windowTitle": ["text", "address"],
+    "ritual_set_14QWindowPrivate11windowTitle": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_14QWindowPrivate14windowFilePath": ["text", "address"],
+    "ritual_set_14QWindowPrivate14windowFilePath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_14QWindowPrivate10windowIcon": ["address", "address"],
+    "ritual_set_14QWindowPrivate10windowIcon": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QWindowPrivate8geometry": ["address", "address"],
+    "ritual_set_14QWindowPrivate8geometry": ["nothing", "address", "address"],
+    "ritual_get_14QWindowPrivate16devicePixelRatio": ["double", "address"],
+    "ritual_set_14QWindowPrivate16devicePixelRatio": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_14QWindowPrivate11windowState": ["int", "address"],
+    "ritual_set_14QWindowPrivate11windowState": ["nothing", "address", "int"],
+    "ritual_get_14QWindowPrivate10visibility": ["int", "address"],
+    "ritual_set_14QWindowPrivate10visibility": ["nothing", "address", "int"],
+    "ritual_get_14QWindowPrivate18resizeEventPending": ["bool", "address"],
+    "ritual_set_14QWindowPrivate18resizeEventPending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14QWindowPrivate14receivedExpose": ["bool", "address"],
+    "ritual_set_14QWindowPrivate14receivedExpose": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14QWindowPrivate14positionPolicy": ["int", "address"],
+    "ritual_set_14QWindowPrivate14positionPolicy": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QWindowPrivate17positionAutomatic": ["bool", "address"],
+    "ritual_set_14QWindowPrivate17positionAutomatic": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14QWindowPrivate15resizeAutomatic": ["bool", "address"],
+    "ritual_set_14QWindowPrivate15resizeAutomatic": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14QWindowPrivate18contentOrientation": ["int", "address"],
+    "ritual_set_14QWindowPrivate18contentOrientation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QWindowPrivate7opacity": ["double", "address"],
+    "ritual_set_14QWindowPrivate7opacity": ["nothing", "address", "double"],
+    "ritual_get_14QWindowPrivate4mask": ["address", "address"],
+    "ritual_set_14QWindowPrivate4mask": ["nothing", "address", "address"],
+    "ritual_get_14QWindowPrivate11minimumSize": ["address", "address"],
+    "ritual_set_14QWindowPrivate11minimumSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QWindowPrivate11maximumSize": ["address", "address"],
+    "ritual_set_14QWindowPrivate11maximumSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QWindowPrivate8baseSize": ["address", "address"],
+    "ritual_set_14QWindowPrivate8baseSize": ["nothing", "address", "address"],
+    "ritual_get_14QWindowPrivate13sizeIncrement": ["address", "address"],
+    "ritual_set_14QWindowPrivate13sizeIncrement": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QWindowPrivate8modality": ["int", "address"],
+    "ritual_set_14QWindowPrivate8modality": ["nothing", "address", "int"],
+    "ritual_get_14QWindowPrivate20blockedByModalWindow": ["bool", "address"],
+    "ritual_set_14QWindowPrivate20blockedByModalWindow": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14QWindowPrivate20updateRequestPending": ["bool", "address"],
+    "ritual_set_14QWindowPrivate20updateRequestPending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14QWindowPrivate26transientParentPropertySet": [
+      "bool", "address"
+    ],
+    "ritual_set_14QWindowPrivate26transientParentPropertySet": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14QWindowPrivate6cursor": ["address", "address"],
+    "ritual_set_14QWindowPrivate6cursor": ["nothing", "address", "address"],
+    "ritual_get_14QWindowPrivate9hasCursor": ["bool", "address"],
+    "ritual_set_14QWindowPrivate9hasCursor": ["nothing", "address", "bool"],
+    "ritual_get_14QWindowPrivate15lastComposeTime": ["address", "address"],
+    "ritual_set_14QWindowPrivate15lastComposeTime": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QWindowPrivate14vulkanInstance": ["address", "address"],
+    "ritual_set_14QWindowPrivate14vulkanInstance": [
+      "nothing", "address", "address"
     ]
   }
 }

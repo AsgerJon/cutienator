@@ -362,3 +362,37 @@ bool ritual_take_QDeclarativeGeoJsonData(
     void *call) {
   return static_cast<CuteQDeclarativeGeoJsonData *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QVariant QDeclarativeGeoJsonData::m_content
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_23QDeclarativeGeoJsonData9m_content(
+    QDeclarativeGeoJsonData *self) {
+  return &self->m_content;
+}
+
+//  writes the data member QVariant QDeclarativeGeoJsonData::m_content
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QDeclarativeGeoJsonData9m_content(
+    QDeclarativeGeoJsonData *self,
+    const QVariant *value) {
+  self->m_content = *value;
+}
+
+//  reads the data member QUrl QDeclarativeGeoJsonData::m_url
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_23QDeclarativeGeoJsonData5m_url(
+    QDeclarativeGeoJsonData *self) {
+  return &self->m_url;
+}
+
+//  writes the data member QUrl QDeclarativeGeoJsonData::m_url
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QDeclarativeGeoJsonData5m_url(
+    QDeclarativeGeoJsonData *self,
+    const QUrl *value) {
+  self->m_url = *value;
+}

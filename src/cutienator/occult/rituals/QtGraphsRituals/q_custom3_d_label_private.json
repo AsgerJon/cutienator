@@ -17,6 +17,46 @@
     "ritual_ZN21QCustom3DLabelPrivateD1Ev": ["nothing", "address"],
     "ritual_ZN21QCustom3DLabelPrivate14resetDirtyBitsEv": [
       "nothing", "address"
+    ],
+    "ritual_get_21QCustom3DLabelPrivate6m_text": ["text", "address"],
+    "ritual_set_21QCustom3DLabelPrivate6m_text": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_21QCustom3DLabelPrivate6m_font": ["address", "address"],
+    "ritual_set_21QCustom3DLabelPrivate6m_font": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QCustom3DLabelPrivate10m_bgrColor": ["address", "address"],
+    "ritual_set_21QCustom3DLabelPrivate10m_bgrColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QCustom3DLabelPrivate10m_txtColor": ["address", "address"],
+    "ritual_set_21QCustom3DLabelPrivate10m_txtColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QCustom3DLabelPrivate12m_background": ["bool", "address"],
+    "ritual_set_21QCustom3DLabelPrivate12m_background": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QCustom3DLabelPrivate9m_borders": ["bool", "address"],
+    "ritual_set_21QCustom3DLabelPrivate9m_borders": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QCustom3DLabelPrivate14m_facingCamera": ["bool", "address"],
+    "ritual_set_21QCustom3DLabelPrivate14m_facingCamera": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QCustom3DLabelPrivate15m_customVisuals": [
+      "bool", "address"
+    ],
+    "ritual_set_21QCustom3DLabelPrivate15m_customVisuals": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QCustom3DLabelPrivate19m_facingCameraDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_21QCustom3DLabelPrivate19m_facingCameraDirty": [
+      "nothing", "address", "bool"
     ]
   }
 }

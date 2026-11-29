@@ -17,6 +17,16 @@
     ],
     "ritual_ZN27QDBusAbstractAdaptorPrivate20saveIntrospectionXmlEP20QDBusAbstractAdaptorRK7QString": [
       "nothing", "address", "text"
+    ],
+    "ritual_get_27QDBusAbstractAdaptorPrivate3xml": ["text", "address"],
+    "ritual_set_27QDBusAbstractAdaptorPrivate3xml": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_27QDBusAbstractAdaptorPrivate16autoRelaySignals": [
+      "bool", "address"
+    ],
+    "ritual_set_27QDBusAbstractAdaptorPrivate16autoRelaySignals": [
+      "nothing", "address", "bool"
     ]
   }
 }

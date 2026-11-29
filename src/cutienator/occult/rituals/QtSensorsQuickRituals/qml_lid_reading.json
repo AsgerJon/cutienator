@@ -43,6 +43,8 @@
     "ritual_take_QmlLidReading": ["bool", "address", "chars", "address"],
     "ritual_own_ZNK13QmlLidReading7readingEv": ["address", "address"],
     "ritual_own_ZN13QmlLidReading13readingUpdateEv": ["nothing", "address"],
-    "ritual_drop_QmlLidReading__QBindable_bool": ["nothing", "address"]
+    "ritual_drop_QmlLidReading__QBindable_bool": ["nothing", "address"],
+    "ritual_get_13QmlLidReading8m_sensor": ["address", "address"],
+    "ritual_set_13QmlLidReading8m_sensor": ["nothing", "address", "address"]
   }
 }

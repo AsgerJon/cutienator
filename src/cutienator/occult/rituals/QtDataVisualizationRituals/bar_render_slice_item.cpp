@@ -196,3 +196,89 @@ QString *ritual_ZNK18BarRenderSliceItem10sliceLabelEv(
     const BarRenderSliceItem *self) {
   return new QString(self->sliceLabel());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QString BarRenderSliceItem::m_sliceLabel
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18BarRenderSliceItem12m_sliceLabel(
+    BarRenderSliceItem *self) {
+  return new QString(self->m_sliceLabel);
+}
+
+//  writes the data member QString BarRenderSliceItem::m_sliceLabel
+extern "C" Q_DECL_EXPORT
+void ritual_set_18BarRenderSliceItem12m_sliceLabel(
+    BarRenderSliceItem *self,
+    const QString *value) {
+  self->m_sliceLabel = *value;
+}
+
+//  reads the data member LabelItem * BarRenderSliceItem::m_sliceLabelItem
+extern "C" Q_DECL_EXPORT
+LabelItem *ritual_get_18BarRenderSliceItem16m_sliceLabelItem(
+    BarRenderSliceItem *self) {
+  return self->m_sliceLabelItem;
+}
+
+//  writes the data member LabelItem * BarRenderSliceItem::m_sliceLabelItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_18BarRenderSliceItem16m_sliceLabelItem(
+    BarRenderSliceItem *self,
+    LabelItem *value) {
+  self->m_sliceLabelItem = value;
+}
+
+//  reads the data member bool BarRenderSliceItem::m_isNull
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18BarRenderSliceItem8m_isNull(BarRenderSliceItem *self) {
+  return self->m_isNull;
+}
+
+//  writes the data member bool BarRenderSliceItem::m_isNull
+extern "C" Q_DECL_EXPORT
+void ritual_set_18BarRenderSliceItem8m_isNull(
+    BarRenderSliceItem *self,
+    bool value) {
+  self->m_isNull = value;
+}
+
+//  QList<BarRenderSliceItem>::QList()
+extern "C" Q_DECL_EXPORT
+QList<BarRenderSliceItem> *ritual_list_make_BarRenderSliceItem() {
+  return new QList<BarRenderSliceItem>();
+}
+
+//  void QList<BarRenderSliceItem>::append(const BarRenderSliceItem &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_BarRenderSliceItem(
+    QList<BarRenderSliceItem> *self,
+    const BarRenderSliceItem *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<BarRenderSliceItem>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_BarRenderSliceItem(
+    const QList<BarRenderSliceItem> *self) {
+  return self->size();
+}
+
+//  const BarRenderSliceItem &QList<BarRenderSliceItem>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+BarRenderSliceItem *ritual_list_at_BarRenderSliceItem(
+    const QList<BarRenderSliceItem> *self,
+    long long index) {
+  return new BarRenderSliceItem(self->at(index));
+}
+
+//  QList<BarRenderSliceItem>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_BarRenderSliceItem(QList<BarRenderSliceItem> *self) {
+  delete self;
+}

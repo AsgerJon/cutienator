@@ -9,8 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -65,7 +68,15 @@ class QRhiGraphicsPipeline(QRhiResource):
   'setRenderPassDescriptor', 'patchControlPointCount',
   'setPatchControlPointCount', 'polygonMode', 'setPolygonMode',
   'multiViewCount', 'setMultiViewCount', 'create'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QRhiGraphicsPipeline that Python can read are attributes, 23 in all:
+  'm_flags', 'm_topology', 'm_cullMode', 'm_frontFace', 'm_depthTest',
+  'm_depthWrite', 'm_depthClamp', 'm_depthOp', 'm_stencilTest',
+  'm_stencilFront', 'm_stencilBack', 'm_stencilReadMask',
+  'm_stencilWriteMask', 'm_sampleCount', 'm_lineWidth', 'm_depthBias',
+  'm_slopeScaledDepthBias', 'm_patchControlPointCount', 'm_polygonMode',
+  'm_multiViewCount', 'm_vertexInputLayout', 'm_shaderResourceBindings',
+  'm_renderPassDesc'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -258,9 +269,8 @@ class QRhiGraphicsPipeline(QRhiResource):
     What exists
     -----------
 
-    No function of Qt's QRhiGraphicsPipeline::StencilOpState yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QRhiGraphicsPipeline::StencilOpState yet. It can be
+    made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -268,6 +278,18 @@ class QRhiGraphicsPipeline(QRhiResource):
     - Qt's 'QRhiGraphicsPipeline::StencilOpState::~StencilOpState()': the
       destructor: Python removes its C++ QRhiGraphicsPipeline::StencilOpState
       by it, and has no other use for it.
+    - Qt's 'reads the data member StencilOp
+      QRhiGraphicsPipeline::StencilOpState::failOp': gives the enum
+      'QRhiGraphicsPipeline::StencilOp', whose class cannot be named here.
+    - Qt's 'reads the data member StencilOp
+      QRhiGraphicsPipeline::StencilOpState::depthFailOp': gives the enum
+      'QRhiGraphicsPipeline::StencilOp', whose class cannot be named here.
+    - Qt's 'reads the data member StencilOp
+      QRhiGraphicsPipeline::StencilOpState::passOp': gives the enum
+      'QRhiGraphicsPipeline::StencilOp', whose class cannot be named here.
+    - Qt's 'reads the data member CompareOp
+      QRhiGraphicsPipeline::StencilOpState::compareOp': gives the enum
+      'QRhiGraphicsPipeline::CompareOp', whose class cannot be named here.
 
     What to expect
     --------------
@@ -326,9 +348,63 @@ class QRhiGraphicsPipeline(QRhiResource):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> StencilOpState:
+      """
+      Gives a new QRhiGraphicsPipeline::StencilOpState made by Qt's copy
+      constructor: a C++ QRhiGraphicsPipeline::StencilOpState of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QRhiGraphicsPipeline.StencilOpState(self)
+
+    def __deepcopy__(self, memo: dict) -> StencilOpState:
+      """As '__copy__': C++ copies a QRhiGraphicsPipeline::StencilOpState whole."""
+      return QRhiGraphicsPipeline.StencilOpState(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiGraphicsPipeline::StencilOpState::StencilOpState()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhigraphicspipeline-stencilopstate.html
+      """
+      #  QRhiGraphicsPipeline::StencilOpState::StencilOpState()
+      self._noteCreation(
+          QRhiGraphicsPipeline.StencilOpState, lambda: Rituals.call(
+              'ritual_ZN20QRhiGraphicsPipeline14StencilOpStateC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QRhiGraphicsPipeline.StencilOpState) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiGraphicsPipeline::StencilOpState::StencilOpState(const
+      QRhiGraphicsPipeline::StencilOpState &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhigraphicspipeline-stencilopstate.html
+
+      Parameters
+      ----------
+
+      other : QRhiGraphicsPipeline.StencilOpState
+        Passed on as a value: Qt reads the C++
+        QRhiGraphicsPipeline::StencilOpState, which stays Python's own.
+      """
+      #  QRhiGraphicsPipeline::StencilOpState::StencilOpState(const
+      #      QRhiGraphicsPipeline::StencilOpState &other)
+      self._noteCreation(
+          QRhiGraphicsPipeline.StencilOpState, lambda: Rituals.call(
+              'ritual_ZN20QRhiGraphicsPipeline14StencilOpStateC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -363,9 +439,10 @@ class QRhiGraphicsPipeline(QRhiResource):
     What exists
     -----------
 
-    No function of Qt's QRhiGraphicsPipeline::TargetBlend yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QRhiGraphicsPipeline::TargetBlend yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QRhiGraphicsPipeline::TargetBlend that Python can read are attributes, 1
+    in all: 'enable'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -373,6 +450,28 @@ class QRhiGraphicsPipeline(QRhiResource):
     - Qt's 'QRhiGraphicsPipeline::TargetBlend::~TargetBlend()': the
       destructor: Python removes its C++ QRhiGraphicsPipeline::TargetBlend by
       it, and has no other use for it.
+    - Qt's 'reads the data member ColorMask
+      QRhiGraphicsPipeline::TargetBlend::colorWrite': gives the enum
+      'QRhiGraphicsPipeline::ColorMaskComponent', whose class cannot be named
+      here.
+    - Qt's 'reads the data member BlendFactor
+      QRhiGraphicsPipeline::TargetBlend::srcColor': gives the enum
+      'QRhiGraphicsPipeline::BlendFactor', whose class cannot be named here.
+    - Qt's 'reads the data member BlendFactor
+      QRhiGraphicsPipeline::TargetBlend::dstColor': gives the enum
+      'QRhiGraphicsPipeline::BlendFactor', whose class cannot be named here.
+    - Qt's 'reads the data member BlendOp
+      QRhiGraphicsPipeline::TargetBlend::opColor': gives the enum
+      'QRhiGraphicsPipeline::BlendOp', whose class cannot be named here.
+    - Qt's 'reads the data member BlendFactor
+      QRhiGraphicsPipeline::TargetBlend::srcAlpha': gives the enum
+      'QRhiGraphicsPipeline::BlendFactor', whose class cannot be named here.
+    - Qt's 'reads the data member BlendFactor
+      QRhiGraphicsPipeline::TargetBlend::dstAlpha': gives the enum
+      'QRhiGraphicsPipeline::BlendFactor', whose class cannot be named here.
+    - Qt's 'reads the data member BlendOp
+      QRhiGraphicsPipeline::TargetBlend::opAlpha': gives the enum
+      'QRhiGraphicsPipeline::BlendOp', whose class cannot be named here.
 
     What to expect
     --------------
@@ -411,6 +510,13 @@ class QRhiGraphicsPipeline(QRhiResource):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QRhiGraphicsPipeline::TargetBlend, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    enable = Field()
 
     #  Virtual Variables
 
@@ -418,9 +524,35 @@ class QRhiGraphicsPipeline(QRhiResource):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @enable.GET
+    def _getEnable(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QRhiGraphicsPipeline::TargetBlend::enable'.
+      """
+      #  reads the data member bool QRhiGraphicsPipeline::TargetBlend::enable
+      return self.uglySide.call(
+          'ritual_get_20QRhiGraphicsPipeline11TargetBlend6enable',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @enable.SET
+    def _setEnable(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QRhiGraphicsPipeline::TargetBlend::enable'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('enable', value, bool)
+      #  writes the data member bool
+      #      QRhiGraphicsPipeline::TargetBlend::enable
+      self.uglySide.call(
+          'ritual_set_20QRhiGraphicsPipeline11TargetBlend6enable', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -430,9 +562,63 @@ class QRhiGraphicsPipeline(QRhiResource):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> TargetBlend:
+      """
+      Gives a new QRhiGraphicsPipeline::TargetBlend made by Qt's copy
+      constructor: a C++ QRhiGraphicsPipeline::TargetBlend of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QRhiGraphicsPipeline.TargetBlend(self)
+
+    def __deepcopy__(self, memo: dict) -> TargetBlend:
+      """As '__copy__': C++ copies a QRhiGraphicsPipeline::TargetBlend whole."""
+      return QRhiGraphicsPipeline.TargetBlend(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiGraphicsPipeline::TargetBlend::TargetBlend()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhigraphicspipeline-targetblend.html
+      """
+      #  QRhiGraphicsPipeline::TargetBlend::TargetBlend()
+      self._noteCreation(
+          QRhiGraphicsPipeline.TargetBlend, lambda: Rituals.call(
+              'ritual_ZN20QRhiGraphicsPipeline11TargetBlendC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QRhiGraphicsPipeline.TargetBlend) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiGraphicsPipeline::TargetBlend::TargetBlend(const
+      QRhiGraphicsPipeline::TargetBlend &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhigraphicspipeline-targetblend.html
+
+      Parameters
+      ----------
+
+      other : QRhiGraphicsPipeline.TargetBlend
+        Passed on as a value: Qt reads the C++
+        QRhiGraphicsPipeline::TargetBlend, which stays Python's own.
+      """
+      #  QRhiGraphicsPipeline::TargetBlend::TargetBlend(const
+      #      QRhiGraphicsPipeline::TargetBlend &other)
+      self._noteCreation(
+          QRhiGraphicsPipeline.TargetBlend, lambda: Rituals.call(
+              'ritual_ZN20QRhiGraphicsPipeline11TargetBlendC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -494,12 +680,307 @@ class QRhiGraphicsPipeline(QRhiResource):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiGraphicsPipeline, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_flags = Field()
+  m_topology = Field()
+  m_cullMode = Field()
+  m_frontFace = Field()
+  m_depthTest = Field()
+  m_depthWrite = Field()
+  m_depthClamp = Field()
+  m_depthOp = Field()
+  m_stencilTest = Field()
+  m_stencilFront = Field()
+  m_stencilBack = Field()
+  m_stencilReadMask = Field()
+  m_stencilWriteMask = Field()
+  m_sampleCount = Field()
+  m_lineWidth = Field()
+  m_depthBias = Field()
+  m_slopeScaledDepthBias = Field()
+  m_patchControlPointCount = Field()
+  m_polygonMode = Field()
+  m_multiViewCount = Field()
+  m_vertexInputLayout = Field()
+  m_shaderResourceBindings = Field()
+  m_renderPassDesc = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_flags.GET
+  def _getM_flags(self) -> Flags:
+    """
+    Reads Qt's data member 'QRhiGraphicsPipeline::Flags
+    QRhiGraphicsPipeline::m_flags'.
+    """
+    #  reads the data member Flags QRhiGraphicsPipeline::m_flags
+    return QRhiGraphicsPipeline.Flags(self.uglySide.call(
+        'ritual_get_20QRhiGraphicsPipeline7m_flags',
+    ))
+
+  @m_topology.GET
+  def _getM_topology(self) -> Topology:
+    """
+    Reads Qt's data member 'QRhiGraphicsPipeline::Topology
+    QRhiGraphicsPipeline::m_topology'.
+    """
+    #  reads the data member Topology QRhiGraphicsPipeline::m_topology
+    return QRhiGraphicsPipeline.Topology(self.uglySide.call(
+        'ritual_get_20QRhiGraphicsPipeline10m_topology',
+    ))
+
+  @m_cullMode.GET
+  def _getM_cullMode(self) -> CullMode:
+    """
+    Reads Qt's data member 'QRhiGraphicsPipeline::CullMode
+    QRhiGraphicsPipeline::m_cullMode'.
+    """
+    #  reads the data member CullMode QRhiGraphicsPipeline::m_cullMode
+    return QRhiGraphicsPipeline.CullMode(self.uglySide.call(
+        'ritual_get_20QRhiGraphicsPipeline10m_cullMode',
+    ))
+
+  @m_frontFace.GET
+  def _getM_frontFace(self) -> FrontFace:
+    """
+    Reads Qt's data member 'QRhiGraphicsPipeline::FrontFace
+    QRhiGraphicsPipeline::m_frontFace'.
+    """
+    #  reads the data member FrontFace QRhiGraphicsPipeline::m_frontFace
+    return QRhiGraphicsPipeline.FrontFace(self.uglySide.call(
+        'ritual_get_20QRhiGraphicsPipeline11m_frontFace',
+    ))
+
+  @m_depthTest.GET
+  def _getM_depthTest(self) -> bool:
+    """
+    Reads Qt's data member 'bool QRhiGraphicsPipeline::m_depthTest'.
+    """
+    #  reads the data member bool QRhiGraphicsPipeline::m_depthTest
+    return self.uglySide.call(
+        'ritual_get_20QRhiGraphicsPipeline11m_depthTest',
+    )
+
+  @m_depthWrite.GET
+  def _getM_depthWrite(self) -> bool:
+    """
+    Reads Qt's data member 'bool QRhiGraphicsPipeline::m_depthWrite'.
+    """
+    #  reads the data member bool QRhiGraphicsPipeline::m_depthWrite
+    return self.uglySide.call(
+        'ritual_get_20QRhiGraphicsPipeline12m_depthWrite',
+    )
+
+  @m_depthClamp.GET
+  def _getM_depthClamp(self) -> bool:
+    """
+    Reads Qt's data member 'bool QRhiGraphicsPipeline::m_depthClamp'.
+    """
+    #  reads the data member bool QRhiGraphicsPipeline::m_depthClamp
+    return self.uglySide.call(
+        'ritual_get_20QRhiGraphicsPipeline12m_depthClamp',
+    )
+
+  @m_depthOp.GET
+  def _getM_depthOp(self) -> CompareOp:
+    """
+    Reads Qt's data member 'QRhiGraphicsPipeline::CompareOp
+    QRhiGraphicsPipeline::m_depthOp'.
+    """
+    #  reads the data member CompareOp QRhiGraphicsPipeline::m_depthOp
+    return QRhiGraphicsPipeline.CompareOp(self.uglySide.call(
+        'ritual_get_20QRhiGraphicsPipeline9m_depthOp',
+    ))
+
+  @m_stencilTest.GET
+  def _getM_stencilTest(self) -> bool:
+    """
+    Reads Qt's data member 'bool QRhiGraphicsPipeline::m_stencilTest'.
+    """
+    #  reads the data member bool QRhiGraphicsPipeline::m_stencilTest
+    return self.uglySide.call(
+        'ritual_get_20QRhiGraphicsPipeline13m_stencilTest',
+    )
+
+  @m_stencilFront.GET
+  def _getM_stencilFront(self) -> StencilOpState:
+    """
+    Reads Qt's data member 'QRhiGraphicsPipeline::StencilOpState
+    QRhiGraphicsPipeline::m_stencilFront' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QRhiGraphicsPipeline. It keeps this object alive while it is held.
+    """
+    #  reads the data member StencilOpState
+    #      QRhiGraphicsPipeline::m_stencilFront
+    address = self.uglySide.call(
+        'ritual_get_20QRhiGraphicsPipeline14m_stencilFront',
+    )
+    return QRhiGraphicsPipeline.StencilOpState._cuteInside(address, self)
+
+  @m_stencilBack.GET
+  def _getM_stencilBack(self) -> StencilOpState:
+    """
+    Reads Qt's data member 'QRhiGraphicsPipeline::StencilOpState
+    QRhiGraphicsPipeline::m_stencilBack' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QRhiGraphicsPipeline. It keeps this object alive while it is held.
+    """
+    #  reads the data member StencilOpState
+    #      QRhiGraphicsPipeline::m_stencilBack
+    address = self.uglySide.call(
+        'ritual_get_20QRhiGraphicsPipeline13m_stencilBack',
+    )
+    return QRhiGraphicsPipeline.StencilOpState._cuteInside(address, self)
+
+  @m_stencilReadMask.GET
+  def _getM_stencilReadMask(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QRhiGraphicsPipeline::m_stencilReadMask'.
+    """
+    #  reads the data member quint32 QRhiGraphicsPipeline::m_stencilReadMask
+    return self.uglySide.call(
+        'ritual_get_20QRhiGraphicsPipeline17m_stencilReadMask',
+    )
+
+  @m_stencilWriteMask.GET
+  def _getM_stencilWriteMask(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QRhiGraphicsPipeline::m_stencilWriteMask'.
+    """
+    #  reads the data member quint32 QRhiGraphicsPipeline::m_stencilWriteMask
+    return self.uglySide.call(
+        'ritual_get_20QRhiGraphicsPipeline18m_stencilWriteMask',
+    )
+
+  @m_sampleCount.GET
+  def _getM_sampleCount(self) -> int:
+    """
+    Reads Qt's data member 'int QRhiGraphicsPipeline::m_sampleCount'.
+    """
+    #  reads the data member int QRhiGraphicsPipeline::m_sampleCount
+    return self.uglySide.call(
+        'ritual_get_20QRhiGraphicsPipeline13m_sampleCount',
+    )
+
+  @m_lineWidth.GET
+  def _getM_lineWidth(self) -> float:
+    """
+    Reads Qt's data member 'float QRhiGraphicsPipeline::m_lineWidth'.
+    """
+    #  reads the data member float QRhiGraphicsPipeline::m_lineWidth
+    return self.uglySide.call(
+        'ritual_get_20QRhiGraphicsPipeline11m_lineWidth',
+    )
+
+  @m_depthBias.GET
+  def _getM_depthBias(self) -> int:
+    """
+    Reads Qt's data member 'int QRhiGraphicsPipeline::m_depthBias'.
+    """
+    #  reads the data member int QRhiGraphicsPipeline::m_depthBias
+    return self.uglySide.call(
+        'ritual_get_20QRhiGraphicsPipeline11m_depthBias',
+    )
+
+  @m_slopeScaledDepthBias.GET
+  def _getM_slopeScaledDepthBias(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QRhiGraphicsPipeline::m_slopeScaledDepthBias'.
+    """
+    #  reads the data member float
+    #      QRhiGraphicsPipeline::m_slopeScaledDepthBias
+    return self.uglySide.call(
+        'ritual_get_20QRhiGraphicsPipeline22m_slopeScaledDepthBias',
+    )
+
+  @m_patchControlPointCount.GET
+  def _getM_patchControlPointCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QRhiGraphicsPipeline::m_patchControlPointCount'.
+    """
+    #  reads the data member int
+    #      QRhiGraphicsPipeline::m_patchControlPointCount
+    return self.uglySide.call(
+        'ritual_get_20QRhiGraphicsPipeline24m_patchControlPointCount',
+    )
+
+  @m_polygonMode.GET
+  def _getM_polygonMode(self) -> PolygonMode:
+    """
+    Reads Qt's data member 'QRhiGraphicsPipeline::PolygonMode
+    QRhiGraphicsPipeline::m_polygonMode'.
+    """
+    #  reads the data member PolygonMode QRhiGraphicsPipeline::m_polygonMode
+    return QRhiGraphicsPipeline.PolygonMode(self.uglySide.call(
+        'ritual_get_20QRhiGraphicsPipeline13m_polygonMode',
+    ))
+
+  @m_multiViewCount.GET
+  def _getM_multiViewCount(self) -> int:
+    """
+    Reads Qt's data member 'int QRhiGraphicsPipeline::m_multiViewCount'.
+    """
+    #  reads the data member int QRhiGraphicsPipeline::m_multiViewCount
+    return self.uglySide.call(
+        'ritual_get_20QRhiGraphicsPipeline16m_multiViewCount',
+    )
+
+  @m_vertexInputLayout.GET
+  def _getM_vertexInputLayout(self) -> QRhiVertexInputLayout:
+    """
+    Reads Qt's data member 'QRhiVertexInputLayout
+    QRhiGraphicsPipeline::m_vertexInputLayout' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QRhiGraphicsPipeline. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRhiVertexInputLayout
+    #      QRhiGraphicsPipeline::m_vertexInputLayout
+    address = self.uglySide.call(
+        'ritual_get_20QRhiGraphicsPipeline19m_vertexInputLayout',
+    )
+    from . import QRhiVertexInputLayout
+    return QRhiVertexInputLayout._cuteInside(address, self)
+
+  @m_shaderResourceBindings.GET
+  def _getM_shaderResourceBindings(
+      self,
+  ) -> Optional[QRhiShaderResourceBindings]:
+    """
+    Reads Qt's data member 'QRhiShaderResourceBindings *
+    QRhiGraphicsPipeline::m_shaderResourceBindings'.
+    """
+    #  reads the data member QRhiShaderResourceBindings *
+    #      QRhiGraphicsPipeline::m_shaderResourceBindings
+    address = self.uglySide.call(
+        'ritual_get_20QRhiGraphicsPipeline24m_shaderResourceBindings',
+    )
+    from . import QRhiShaderResourceBindings
+    return QRhiShaderResourceBindings._cuteAt(address)
+
+  @m_renderPassDesc.GET
+  def _getM_renderPassDesc(self) -> Optional[QRhiRenderPassDescriptor]:
+    """
+    Reads Qt's data member 'QRhiRenderPassDescriptor *
+    QRhiGraphicsPipeline::m_renderPassDesc'.
+    """
+    #  reads the data member QRhiRenderPassDescriptor *
+    #      QRhiGraphicsPipeline::m_renderPassDesc
+    address = self.uglySide.call(
+        'ritual_get_20QRhiGraphicsPipeline16m_renderPassDesc',
+    )
+    from . import QRhiRenderPassDescriptor
+    return QRhiRenderPassDescriptor._cuteAt(address)
 
   def resourceType(self) -> QRhiResource.Type:
     """
@@ -1054,6 +1535,346 @@ class QRhiGraphicsPipeline(QRhiResource):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_flags.SET
+  def _setM_flags(self, value: Flags) -> None:
+    """
+    Writes Qt's data member 'QRhiGraphicsPipeline::Flags
+    QRhiGraphicsPipeline::m_flags'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiGraphicsPipeline.Flags):
+      raise TypeException('m_flags', value, QRhiGraphicsPipeline.Flags)
+    #  writes the data member Flags QRhiGraphicsPipeline::m_flags
+    self.uglySide.call(
+        'ritual_set_20QRhiGraphicsPipeline7m_flags', value.value,
+    )
+
+  @m_topology.SET
+  def _setM_topology(self, value: Topology) -> None:
+    """
+    Writes Qt's data member 'QRhiGraphicsPipeline::Topology
+    QRhiGraphicsPipeline::m_topology'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiGraphicsPipeline.Topology):
+      raise TypeException('m_topology', value, QRhiGraphicsPipeline.Topology)
+    #  writes the data member Topology QRhiGraphicsPipeline::m_topology
+    self.uglySide.call(
+        'ritual_set_20QRhiGraphicsPipeline10m_topology', value.value,
+    )
+
+  @m_cullMode.SET
+  def _setM_cullMode(self, value: CullMode) -> None:
+    """
+    Writes Qt's data member 'QRhiGraphicsPipeline::CullMode
+    QRhiGraphicsPipeline::m_cullMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiGraphicsPipeline.CullMode):
+      raise TypeException('m_cullMode', value, QRhiGraphicsPipeline.CullMode)
+    #  writes the data member CullMode QRhiGraphicsPipeline::m_cullMode
+    self.uglySide.call(
+        'ritual_set_20QRhiGraphicsPipeline10m_cullMode', value.value,
+    )
+
+  @m_frontFace.SET
+  def _setM_frontFace(self, value: FrontFace) -> None:
+    """
+    Writes Qt's data member 'QRhiGraphicsPipeline::FrontFace
+    QRhiGraphicsPipeline::m_frontFace'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiGraphicsPipeline.FrontFace):
+      raise TypeException(
+          'm_frontFace', value, QRhiGraphicsPipeline.FrontFace)
+    #  writes the data member FrontFace QRhiGraphicsPipeline::m_frontFace
+    self.uglySide.call(
+        'ritual_set_20QRhiGraphicsPipeline11m_frontFace', value.value,
+    )
+
+  @m_depthTest.SET
+  def _setM_depthTest(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QRhiGraphicsPipeline::m_depthTest'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_depthTest', value, bool)
+    #  writes the data member bool QRhiGraphicsPipeline::m_depthTest
+    self.uglySide.call(
+        'ritual_set_20QRhiGraphicsPipeline11m_depthTest', value,
+    )
+
+  @m_depthWrite.SET
+  def _setM_depthWrite(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QRhiGraphicsPipeline::m_depthWrite'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_depthWrite', value, bool)
+    #  writes the data member bool QRhiGraphicsPipeline::m_depthWrite
+    self.uglySide.call(
+        'ritual_set_20QRhiGraphicsPipeline12m_depthWrite', value,
+    )
+
+  @m_depthClamp.SET
+  def _setM_depthClamp(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QRhiGraphicsPipeline::m_depthClamp'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_depthClamp', value, bool)
+    #  writes the data member bool QRhiGraphicsPipeline::m_depthClamp
+    self.uglySide.call(
+        'ritual_set_20QRhiGraphicsPipeline12m_depthClamp', value,
+    )
+
+  @m_depthOp.SET
+  def _setM_depthOp(self, value: CompareOp) -> None:
+    """
+    Writes Qt's data member 'QRhiGraphicsPipeline::CompareOp
+    QRhiGraphicsPipeline::m_depthOp'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiGraphicsPipeline.CompareOp):
+      raise TypeException('m_depthOp', value, QRhiGraphicsPipeline.CompareOp)
+    #  writes the data member CompareOp QRhiGraphicsPipeline::m_depthOp
+    self.uglySide.call(
+        'ritual_set_20QRhiGraphicsPipeline9m_depthOp', value.value,
+    )
+
+  @m_stencilTest.SET
+  def _setM_stencilTest(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QRhiGraphicsPipeline::m_stencilTest'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_stencilTest', value, bool)
+    #  writes the data member bool QRhiGraphicsPipeline::m_stencilTest
+    self.uglySide.call(
+        'ritual_set_20QRhiGraphicsPipeline13m_stencilTest', value,
+    )
+
+  @m_stencilFront.SET
+  def _setM_stencilFront(self, value: StencilOpState) -> None:
+    """
+    Writes Qt's data member 'QRhiGraphicsPipeline::StencilOpState
+    QRhiGraphicsPipeline::m_stencilFront'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiGraphicsPipeline.StencilOpState):
+      raise TypeException(
+          'm_stencilFront', value, QRhiGraphicsPipeline.StencilOpState)
+    #  writes the data member StencilOpState
+    #      QRhiGraphicsPipeline::m_stencilFront
+    self.uglySide.call(
+        'ritual_set_20QRhiGraphicsPipeline14m_stencilFront',
+        self._valueOf(value),
+    )
+
+  @m_stencilBack.SET
+  def _setM_stencilBack(self, value: StencilOpState) -> None:
+    """
+    Writes Qt's data member 'QRhiGraphicsPipeline::StencilOpState
+    QRhiGraphicsPipeline::m_stencilBack'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiGraphicsPipeline.StencilOpState):
+      raise TypeException(
+          'm_stencilBack', value, QRhiGraphicsPipeline.StencilOpState)
+    #  writes the data member StencilOpState
+    #      QRhiGraphicsPipeline::m_stencilBack
+    self.uglySide.call(
+        'ritual_set_20QRhiGraphicsPipeline13m_stencilBack',
+        self._valueOf(value),
+    )
+
+  @m_stencilReadMask.SET
+  def _setM_stencilReadMask(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QRhiGraphicsPipeline::m_stencilReadMask'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_stencilReadMask', value, int)
+    #  writes the data member quint32 QRhiGraphicsPipeline::m_stencilReadMask
+    self.uglySide.call(
+        'ritual_set_20QRhiGraphicsPipeline17m_stencilReadMask', value,
+    )
+
+  @m_stencilWriteMask.SET
+  def _setM_stencilWriteMask(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QRhiGraphicsPipeline::m_stencilWriteMask'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_stencilWriteMask', value, int)
+    #  writes the data member quint32
+    #      QRhiGraphicsPipeline::m_stencilWriteMask
+    self.uglySide.call(
+        'ritual_set_20QRhiGraphicsPipeline18m_stencilWriteMask', value,
+    )
+
+  @m_sampleCount.SET
+  def _setM_sampleCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRhiGraphicsPipeline::m_sampleCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_sampleCount', value, int)
+    #  writes the data member int QRhiGraphicsPipeline::m_sampleCount
+    self.uglySide.call(
+        'ritual_set_20QRhiGraphicsPipeline13m_sampleCount', value,
+    )
+
+  @m_lineWidth.SET
+  def _setM_lineWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QRhiGraphicsPipeline::m_lineWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_lineWidth', value, int, float)
+    #  writes the data member float QRhiGraphicsPipeline::m_lineWidth
+    self.uglySide.call(
+        'ritual_set_20QRhiGraphicsPipeline11m_lineWidth', value,
+    )
+
+  @m_depthBias.SET
+  def _setM_depthBias(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRhiGraphicsPipeline::m_depthBias'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_depthBias', value, int)
+    #  writes the data member int QRhiGraphicsPipeline::m_depthBias
+    self.uglySide.call(
+        'ritual_set_20QRhiGraphicsPipeline11m_depthBias', value,
+    )
+
+  @m_slopeScaledDepthBias.SET
+  def _setM_slopeScaledDepthBias(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QRhiGraphicsPipeline::m_slopeScaledDepthBias'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_slopeScaledDepthBias', value, int, float)
+    #  writes the data member float
+    #      QRhiGraphicsPipeline::m_slopeScaledDepthBias
+    self.uglySide.call(
+        'ritual_set_20QRhiGraphicsPipeline22m_slopeScaledDepthBias', value,
+    )
+
+  @m_patchControlPointCount.SET
+  def _setM_patchControlPointCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QRhiGraphicsPipeline::m_patchControlPointCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_patchControlPointCount', value, int)
+    #  writes the data member int
+    #      QRhiGraphicsPipeline::m_patchControlPointCount
+    self.uglySide.call(
+        'ritual_set_20QRhiGraphicsPipeline24m_patchControlPointCount', value,
+    )
+
+  @m_polygonMode.SET
+  def _setM_polygonMode(self, value: PolygonMode) -> None:
+    """
+    Writes Qt's data member 'QRhiGraphicsPipeline::PolygonMode
+    QRhiGraphicsPipeline::m_polygonMode'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiGraphicsPipeline.PolygonMode):
+      raise TypeException(
+          'm_polygonMode', value, QRhiGraphicsPipeline.PolygonMode)
+    #  writes the data member PolygonMode QRhiGraphicsPipeline::m_polygonMode
+    self.uglySide.call(
+        'ritual_set_20QRhiGraphicsPipeline13m_polygonMode', value.value,
+    )
+
+  @m_multiViewCount.SET
+  def _setM_multiViewCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRhiGraphicsPipeline::m_multiViewCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_multiViewCount', value, int)
+    #  writes the data member int QRhiGraphicsPipeline::m_multiViewCount
+    self.uglySide.call(
+        'ritual_set_20QRhiGraphicsPipeline16m_multiViewCount', value,
+    )
+
+  @m_vertexInputLayout.SET
+  def _setM_vertexInputLayout(self, value: QRhiVertexInputLayout) -> None:
+    """
+    Writes Qt's data member 'QRhiVertexInputLayout
+    QRhiGraphicsPipeline::m_vertexInputLayout'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QRhiVertexInputLayout
+    if not isinstance(value, QRhiVertexInputLayout):
+      raise TypeException(
+          'm_vertexInputLayout', value, QRhiVertexInputLayout)
+    #  writes the data member QRhiVertexInputLayout
+    #      QRhiGraphicsPipeline::m_vertexInputLayout
+    self.uglySide.call(
+        'ritual_set_20QRhiGraphicsPipeline19m_vertexInputLayout',
+        self._valueOf(value),
+    )
+
+  @m_shaderResourceBindings.SET
+  def _setM_shaderResourceBindings(
+      self,
+      value: QRhiShaderResourceBindings,
+  ) -> None:
+    """
+    Writes Qt's data member 'QRhiShaderResourceBindings *
+    QRhiGraphicsPipeline::m_shaderResourceBindings'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QRhiShaderResourceBindings
+    if not isinstance(value, (QRhiShaderResourceBindings, NoneType)):
+      raise TypeException(
+          'm_shaderResourceBindings', value, QRhiShaderResourceBindings, NoneType)
+    #  writes the data member QRhiShaderResourceBindings *
+    #      QRhiGraphicsPipeline::m_shaderResourceBindings
+    self.uglySide.call(
+        'ritual_set_20QRhiGraphicsPipeline24m_shaderResourceBindings',
+        self._addressOf(value),
+    )
+
+  @m_renderPassDesc.SET
+  def _setM_renderPassDesc(self, value: QRhiRenderPassDescriptor) -> None:
+    """
+    Writes Qt's data member 'QRhiRenderPassDescriptor *
+    QRhiGraphicsPipeline::m_renderPassDesc'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QRhiRenderPassDescriptor
+    if not isinstance(value, (QRhiRenderPassDescriptor, NoneType)):
+      raise TypeException(
+          'm_renderPassDesc', value, QRhiRenderPassDescriptor, NoneType)
+    #  writes the data member QRhiRenderPassDescriptor *
+    #      QRhiGraphicsPipeline::m_renderPassDesc
+    self.uglySide.call(
+        'ritual_set_20QRhiGraphicsPipeline16m_renderPassDesc',
+        self._addressOf(value),
+    )
 
   @overload(Flags)
   def setFlags(self, f: Flags) -> None:

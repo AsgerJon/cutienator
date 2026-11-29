@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN3QV44Moth5Instr28instr_ThrowOnNullOrUndefinedD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV44Moth5Instr28instr_ThrowOnNullOrUndefinedC1Ev": ["address"],
+    "ritual_ZN3QV44Moth5Instr28instr_ThrowOnNullOrUndefinedC1ERKS2_": [
+      "address", "address"
     ]
   }
 }

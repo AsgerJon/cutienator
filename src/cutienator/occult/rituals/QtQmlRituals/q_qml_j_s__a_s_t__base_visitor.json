@@ -711,6 +711,12 @@
     ],
     "ritual_take_QQmlJS_AST_BaseVisitor": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_6QQmlJS3AST11BaseVisitor16m_recursionDepth": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_6QQmlJS3AST11BaseVisitor16m_recursionDepth": [
+      "nothing", "address", "unsigned short"
     ]
   }
 }

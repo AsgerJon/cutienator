@@ -313,3 +313,75 @@ quint64 ritual_ZNK5HPack10BitIStream8peekBitsIyEEyyyPT_(
 }
 
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http)
+
+//  HPack::BitIStream::BitIStream(const HPack::BitIStream &other)
+extern "C" Q_DECL_EXPORT
+HPack::BitIStream *ritual_ZN5HPack10BitIStreamC1ERKS0_(
+    const HPack::BitIStream *other) {
+  return new HPack::BitIStream(*other);
+}
+
+//  reads the data member const uchar * HPack::BitIStream::first
+extern "C" Q_DECL_EXPORT
+const uchar *ritual_get_5HPack10BitIStream5first(HPack::BitIStream *self) {
+  return self->first;
+}
+
+//  writes the data member const uchar * HPack::BitIStream::first
+extern "C" Q_DECL_EXPORT
+void ritual_set_5HPack10BitIStream5first(
+    HPack::BitIStream *self,
+    const uchar *value) {
+  self->first = value;
+}
+
+//  reads the data member const uchar * HPack::BitIStream::last
+extern "C" Q_DECL_EXPORT
+const uchar *ritual_get_5HPack10BitIStream4last(HPack::BitIStream *self) {
+  return self->last;
+}
+
+//  writes the data member const uchar * HPack::BitIStream::last
+extern "C" Q_DECL_EXPORT
+void ritual_set_5HPack10BitIStream4last(
+    HPack::BitIStream *self,
+    const uchar *value) {
+  self->last = value;
+}
+
+//  reads the data member quint64 HPack::BitIStream::offset
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_5HPack10BitIStream6offset(HPack::BitIStream *self) {
+  return self->offset;
+}
+
+//  writes the data member quint64 HPack::BitIStream::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_5HPack10BitIStream6offset(
+    HPack::BitIStream *self,
+    quint64 value) {
+  self->offset = value;
+}
+
+//  reads the data member Error HPack::BitIStream::streamError
+extern "C" Q_DECL_EXPORT
+HPack::BitIStream::Error ritual_get_5HPack10BitIStream11streamError(
+    HPack::BitIStream *self) {
+  return self->streamError;
+}
+
+//  writes the data member Error HPack::BitIStream::streamError
+extern "C" Q_DECL_EXPORT
+void ritual_set_5HPack10BitIStream11streamError(
+    HPack::BitIStream *self,
+    HPack::BitIStream::Error value) {
+  self->streamError = value;
+}
+
+#endif  // QT_CONFIG(http)

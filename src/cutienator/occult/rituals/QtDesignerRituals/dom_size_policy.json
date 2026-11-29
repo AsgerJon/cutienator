@@ -64,6 +64,34 @@
     "ritual_ZNK13DomSizePolicy20hasElementVerStretchEv": ["bool", "address"],
     "ritual_ZN13DomSizePolicy22clearElementVerStretchEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_13DomSizePolicy16m_attr_hSizeType": ["text", "address"],
+    "ritual_set_13DomSizePolicy16m_attr_hSizeType": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13DomSizePolicy20m_has_attr_hSizeType": ["bool", "address"],
+    "ritual_set_13DomSizePolicy20m_has_attr_hSizeType": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13DomSizePolicy16m_attr_vSizeType": ["text", "address"],
+    "ritual_set_13DomSizePolicy16m_attr_vSizeType": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13DomSizePolicy20m_has_attr_vSizeType": ["bool", "address"],
+    "ritual_set_13DomSizePolicy20m_has_attr_vSizeType": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13DomSizePolicy10m_children": ["unsigned int", "address"],
+    "ritual_set_13DomSizePolicy10m_children": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13DomSizePolicy11m_hSizeType": ["int", "address"],
+    "ritual_set_13DomSizePolicy11m_hSizeType": ["nothing", "address", "int"],
+    "ritual_get_13DomSizePolicy11m_vSizeType": ["int", "address"],
+    "ritual_set_13DomSizePolicy11m_vSizeType": ["nothing", "address", "int"],
+    "ritual_get_13DomSizePolicy12m_horStretch": ["int", "address"],
+    "ritual_set_13DomSizePolicy12m_horStretch": ["nothing", "address", "int"],
+    "ritual_get_13DomSizePolicy12m_verStretch": ["int", "address"],
+    "ritual_set_13DomSizePolicy12m_verStretch": ["nothing", "address", "int"]
   }
 }

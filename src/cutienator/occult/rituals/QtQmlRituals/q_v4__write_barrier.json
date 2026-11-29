@@ -17,6 +17,8 @@
     "ritual_ZN3QV412WriteBarrier14write_slowpathEPNS_10EngineBaseEPNS_4Heap4BaseEPS5_S5_": [
       "nothing", "address", "address", "address", "address"
     ],
-    "ritual_ZN3QV412WriteBarrierD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV412WriteBarrierD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV412WriteBarrierC1Ev": ["address"],
+    "ritual_ZN3QV412WriteBarrierC1ERKS0_": ["address", "address"]
   }
 }

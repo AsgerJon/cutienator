@@ -199,3 +199,29 @@ QVariant *ritual_own_ZNK17QTextEditMimeData12retrieveDataERK7QString9QMetaType(
 
 #endif  // QT_CONFIG(widgettextcontrol)
 #endif  // QT_CONFIG(widgettextcontrol)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(widgettextcontrol)
+#if QT_CONFIG(widgettextcontrol)
+#include <QtGui/qtextdocumentfragment.h>
+
+//  reads the data member QTextDocumentFragment QTextEditMimeData::fragment
+extern "C" Q_DECL_EXPORT
+QTextDocumentFragment *ritual_get_17QTextEditMimeData8fragment(
+    QTextEditMimeData *self) {
+  return &self->fragment;
+}
+
+//  writes the data member QTextDocumentFragment QTextEditMimeData::fragment
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextEditMimeData8fragment(
+    QTextEditMimeData *self,
+    const QTextDocumentFragment *value) {
+  self->fragment = *value;
+}
+
+#endif  // QT_CONFIG(widgettextcontrol)
+#endif  // QT_CONFIG(widgettextcontrol)

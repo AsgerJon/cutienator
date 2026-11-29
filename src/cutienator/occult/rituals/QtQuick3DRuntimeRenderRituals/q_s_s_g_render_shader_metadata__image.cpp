@@ -26,3 +26,51 @@ void ritual_ZN24QSSGRenderShaderMetadata5ImageD1Ev(
     QSSGRenderShaderMetadata::Image *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+
+//  QSSGRenderShaderMetadata::Image::Image(const
+//      QSSGRenderShaderMetadata::Image &other)
+extern "C" Q_DECL_EXPORT
+QSSGRenderShaderMetadata::Image *ritual_ZN24QSSGRenderShaderMetadata5ImageC1ERKS0_(
+    const QSSGRenderShaderMetadata::Image *other) {
+  return new QSSGRenderShaderMetadata::Image(*other);
+}
+
+//  reads the data member QByteArray
+//      QSSGRenderShaderMetadata::Image::imageType
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_24QSSGRenderShaderMetadata5Image9imageType(
+    QSSGRenderShaderMetadata::Image *self) {
+  return &self->imageType;
+}
+
+//  writes the data member QByteArray
+//      QSSGRenderShaderMetadata::Image::imageType
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGRenderShaderMetadata5Image9imageType(
+    QSSGRenderShaderMetadata::Image *self,
+    const QByteArray *value) {
+  self->imageType = *value;
+}
+
+//  reads the data member QByteArray
+//      QSSGRenderShaderMetadata::Image::qualifiers
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_24QSSGRenderShaderMetadata5Image10qualifiers(
+    QSSGRenderShaderMetadata::Image *self) {
+  return &self->qualifiers;
+}
+
+//  writes the data member QByteArray
+//      QSSGRenderShaderMetadata::Image::qualifiers
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGRenderShaderMetadata5Image10qualifiers(
+    QSSGRenderShaderMetadata::Image *self,
+    const QByteArray *value) {
+  self->qualifiers = *value;
+}

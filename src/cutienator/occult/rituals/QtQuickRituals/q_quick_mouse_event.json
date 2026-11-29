@@ -43,6 +43,28 @@
     "ritual_ZN16QQuickMouseEvent11setAcceptedEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZNK16QQuickMouseEvent5flagsEv": ["int", "address"]
+    "ritual_ZNK16QQuickMouseEvent5flagsEv": ["int", "address"],
+    "ritual_get_16QQuickMouseEvent2_x": ["double", "address"],
+    "ritual_set_16QQuickMouseEvent2_x": ["nothing", "address", "double"],
+    "ritual_get_16QQuickMouseEvent2_y": ["double", "address"],
+    "ritual_set_16QQuickMouseEvent2_y": ["nothing", "address", "double"],
+    "ritual_get_16QQuickMouseEvent7_button": ["int", "address"],
+    "ritual_set_16QQuickMouseEvent7_button": ["nothing", "address", "int"],
+    "ritual_get_16QQuickMouseEvent8_buttons": ["int", "address"],
+    "ritual_set_16QQuickMouseEvent8_buttons": ["nothing", "address", "int"],
+    "ritual_get_16QQuickMouseEvent10_modifiers": ["int", "address"],
+    "ritual_set_16QQuickMouseEvent10_modifiers": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQuickMouseEvent7_source": ["int", "address"],
+    "ritual_set_16QQuickMouseEvent7_source": ["nothing", "address", "int"],
+    "ritual_get_16QQuickMouseEvent8_wasHeld": ["bool", "address"],
+    "ritual_set_16QQuickMouseEvent8_wasHeld": ["nothing", "address", "bool"],
+    "ritual_get_16QQuickMouseEvent8_isClick": ["bool", "address"],
+    "ritual_set_16QQuickMouseEvent8_isClick": ["nothing", "address", "bool"],
+    "ritual_get_16QQuickMouseEvent9_accepted": ["bool", "address"],
+    "ritual_set_16QQuickMouseEvent9_accepted": ["nothing", "address", "bool"],
+    "ritual_get_16QQuickMouseEvent6_flags": ["int", "address"],
+    "ritual_set_16QQuickMouseEvent6_flags": ["nothing", "address", "int"]
   }
 }

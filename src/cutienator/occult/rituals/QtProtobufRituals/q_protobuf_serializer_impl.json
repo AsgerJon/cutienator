@@ -13,6 +13,18 @@
     ],
     "ritual_ZN23QProtobufSerializerImpl26serializeMessageFieldBeginEv": [
       "nothing", "address"
+    ],
+    "ritual_get_23QProtobufSerializerImpl8m_parent": ["address", "address"],
+    "ritual_set_23QProtobufSerializerImpl8m_parent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QProtobufSerializerImpl8m_result": ["address", "address"],
+    "ritual_set_23QProtobufSerializerImpl8m_result": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QProtobufSerializerImpl7m_state": ["address", "address"],
+    "ritual_set_23QProtobufSerializerImpl7m_state": [
+      "nothing", "address", "address"
     ]
   }
 }

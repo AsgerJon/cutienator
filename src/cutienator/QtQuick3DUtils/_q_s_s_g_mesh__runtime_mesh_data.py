@@ -14,9 +14,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
+from ..occult import Rituals
+from ..QtCore import QList
+from . import QSSGMesh
 
 
 class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
@@ -33,8 +40,11 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSSGMesh::RuntimeMeshData that has a ritual and that
   Python can call so far, 3 names in all: 'clear', 'clearVertexAndIndex',
-  'clearTarget'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'clearTarget'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QSSGMesh::RuntimeMeshData that Python can read are
+  attributes, 7 in all: 'm_vertexBuffer', 'm_indexBuffer', 'm_targetBuffer',
+  'm_subsets', 'm_attributeCount', 'm_targetAttributeCount', 'm_stride'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -42,6 +52,9 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSSGMesh::RuntimeMeshData::~RuntimeMeshData()': the destructor:
     Python removes its C++ QSSGMesh::RuntimeMeshData by it, and has no other
     use for it.
+  - Qt's 'reads the data member Mesh::DrawMode
+    QSSGMesh::RuntimeMeshData::m_primitiveType': gives the enum
+    'QSSGRenderDrawMode', whose class cannot be named here.
 
   What to expect
   --------------
@@ -76,8 +89,9 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QSSGMesh::RuntimeMeshData::Attribute that has a
     ritual and that Python can call so far, 1 name in all: 'componentCount'.
-    None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    It can be made from Python, in 2 ways; see '__init__'. The data members
+    of Qt's QSSGMesh::RuntimeMeshData::Attribute that Python can read are
+    attributes, 2 in all: 'semantic', 'offset'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -85,6 +99,9 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
     - Qt's 'QSSGMesh::RuntimeMeshData::Attribute::~Attribute()': the
       destructor: Python removes its C++ QSSGMesh::RuntimeMeshData::Attribute
       by it, and has no other use for it.
+    - Qt's 'reads the data member Mesh::ComponentType
+      QSSGMesh::RuntimeMeshData::Attribute::componentType': gives the enum
+      'QSSGRenderComponentType', whose class cannot be named here.
 
     What to expect
     --------------
@@ -146,12 +163,44 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGMesh::RuntimeMeshData::Attribute, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    semantic = Field()
+    offset = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @semantic.GET
+    def _getSemantic(self) -> Semantic:
+      """
+      Reads Qt's data member 'QSSGMesh::RuntimeMeshData::Attribute::Semantic
+      QSSGMesh::RuntimeMeshData::Attribute::semantic'.
+      """
+      #  reads the data member Semantic
+      #      QSSGMesh::RuntimeMeshData::Attribute::semantic
+      return RuntimeMeshData.Attribute.Semantic(self.uglySide.call(
+          'ritual_get_8QSSGMesh15RuntimeMeshData9Attribute8semantic',
+      ))
+
+    @offset.GET
+    def _getOffset(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QSSGMesh::RuntimeMeshData::Attribute::offset'.
+      """
+      #  reads the data member int
+      #      QSSGMesh::RuntimeMeshData::Attribute::offset
+      return self.uglySide.call(
+          'ritual_get_8QSSGMesh15RuntimeMeshData9Attribute6offset',
+      )
 
     def componentCount(self) -> int:
       """
@@ -170,6 +219,38 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @semantic.SET
+    def _setSemantic(self, value: Semantic) -> None:
+      """
+      Writes Qt's data member 'QSSGMesh::RuntimeMeshData::Attribute::Semantic
+      QSSGMesh::RuntimeMeshData::Attribute::semantic'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, RuntimeMeshData.Attribute.Semantic):
+        raise TypeException(
+            'semantic', value, RuntimeMeshData.Attribute.Semantic)
+      #  writes the data member Semantic
+      #      QSSGMesh::RuntimeMeshData::Attribute::semantic
+      self.uglySide.call(
+          'ritual_set_8QSSGMesh15RuntimeMeshData9Attribute8semantic',
+          value.value,
+      )
+
+    @offset.SET
+    def _setOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QSSGMesh::RuntimeMeshData::Attribute::offset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('offset', value, int)
+      #  writes the data member int
+      #      QSSGMesh::RuntimeMeshData::Attribute::offset
+      self.uglySide.call(
+          'ritual_set_8QSSGMesh15RuntimeMeshData9Attribute6offset', value,
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -178,9 +259,61 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Attribute:
+      """
+      Gives a new QSSGMesh::RuntimeMeshData::Attribute made by Qt's copy
+      constructor: a C++ QSSGMesh::RuntimeMeshData::Attribute of its own,
+      which Python owns, holding what this one holds.
+      """
+      return RuntimeMeshData.Attribute(self)
+
+    def __deepcopy__(self, memo: dict) -> Attribute:
+      """As '__copy__': C++ copies a QSSGMesh::RuntimeMeshData::Attribute whole."""
+      return RuntimeMeshData.Attribute(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGMesh::RuntimeMeshData::Attribute::Attribute()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgmesh-runtimemeshdata-attribute.html
+      """
+      #  QSSGMesh::RuntimeMeshData::Attribute::Attribute()
+      self._noteCreation(RuntimeMeshData.Attribute, lambda: Rituals.call(
+          'ritual_ZN8QSSGMesh15RuntimeMeshData9AttributeC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: RuntimeMeshData.Attribute) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGMesh::RuntimeMeshData::Attribute::Attribute(const
+      QSSGMesh::RuntimeMeshData::Attribute &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgmesh-runtimemeshdata-attribute.html
+
+      Parameters
+      ----------
+
+      other : RuntimeMeshData.Attribute
+        Passed on as a value: Qt reads the C++
+        QSSGMesh::RuntimeMeshData::Attribute, which stays Python's own.
+      """
+      #  QSSGMesh::RuntimeMeshData::Attribute::Attribute(const
+      #      QSSGMesh::RuntimeMeshData::Attribute &other)
+      self._noteCreation(RuntimeMeshData.Attribute, lambda: Rituals.call(
+          'ritual_ZN8QSSGMesh15RuntimeMeshData9AttributeC1ERKS1_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -216,9 +349,10 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QSSGMesh::RuntimeMeshData::TargetAttribute yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QSSGMesh::RuntimeMeshData::TargetAttribute yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QSSGMesh::RuntimeMeshData::TargetAttribute that Python can read are
+    attributes, 2 in all: 'targetId', 'stride'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -227,6 +361,10 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
       the destructor: Python removes its C++
       QSSGMesh::RuntimeMeshData::TargetAttribute by it, and has no other use
       for it.
+    - Qt's 'reads the data member Attribute
+      QSSGMesh::RuntimeMeshData::TargetAttribute::attr': names
+      'QSSGMesh::RuntimeMeshData::Attribute', which stands beside this class
+      inside 'QSSGMesh::RuntimeMeshData' and cannot be named from here.
 
     What to expect
     --------------
@@ -267,6 +405,14 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGMesh::RuntimeMeshData::TargetAttribute,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    targetId = Field()
+    stride = Field()
 
     #  Virtual Variables
 
@@ -274,9 +420,65 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @targetId.GET
+    def _getTargetId(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QSSGMesh::RuntimeMeshData::TargetAttribute::targetId'.
+      """
+      #  reads the data member int
+      #      QSSGMesh::RuntimeMeshData::TargetAttribute::targetId
+      return self.uglySide.call(
+          'ritual_get_8QSSGMesh15RuntimeMeshData15TargetAttribute8targetId',
+      )
+
+    @stride.GET
+    def _getStride(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QSSGMesh::RuntimeMeshData::TargetAttribute::stride'.
+      """
+      #  reads the data member int
+      #      QSSGMesh::RuntimeMeshData::TargetAttribute::stride
+      return self.uglySide.call(
+          'ritual_get_8QSSGMesh15RuntimeMeshData15TargetAttribute6stride',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @targetId.SET
+    def _setTargetId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QSSGMesh::RuntimeMeshData::TargetAttribute::targetId'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('targetId', value, int)
+      #  writes the data member int
+      #      QSSGMesh::RuntimeMeshData::TargetAttribute::targetId
+      self.uglySide.call(
+          'ritual_set_8QSSGMesh15RuntimeMeshData15TargetAttribute8targetId',
+          value,
+      )
+
+    @stride.SET
+    def _setStride(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QSSGMesh::RuntimeMeshData::TargetAttribute::stride'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('stride', value, int)
+      #  writes the data member int
+      #      QSSGMesh::RuntimeMeshData::TargetAttribute::stride
+      self.uglySide.call(
+          'ritual_set_8QSSGMesh15RuntimeMeshData15TargetAttribute6stride',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -286,9 +488,63 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> TargetAttribute:
+      """
+      Gives a new QSSGMesh::RuntimeMeshData::TargetAttribute made by Qt's
+      copy constructor: a C++ QSSGMesh::RuntimeMeshData::TargetAttribute of
+      its own, which Python owns, holding what this one holds.
+      """
+      return RuntimeMeshData.TargetAttribute(self)
+
+    def __deepcopy__(self, memo: dict) -> TargetAttribute:
+      """As '__copy__': C++ copies a QSSGMesh::RuntimeMeshData::TargetAttribute whole."""
+      return RuntimeMeshData.TargetAttribute(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGMesh::RuntimeMeshData::TargetAttribute::TargetAttribute()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgmesh-runtimemeshdata-targetattribute.html
+      """
+      #  QSSGMesh::RuntimeMeshData::TargetAttribute::TargetAttribute()
+      self._noteCreation(
+          RuntimeMeshData.TargetAttribute, lambda: Rituals.call(
+              'ritual_ZN8QSSGMesh15RuntimeMeshData15TargetAttributeC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: RuntimeMeshData.TargetAttribute) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGMesh::RuntimeMeshData::TargetAttribute::TargetAttribute(const
+      QSSGMesh::RuntimeMeshData::TargetAttribute &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgmesh-runtimemeshdata-targetattribute.html
+
+      Parameters
+      ----------
+
+      other : RuntimeMeshData.TargetAttribute
+        Passed on as a value: Qt reads the C++
+        QSSGMesh::RuntimeMeshData::TargetAttribute, which stays Python's own.
+      """
+      #  QSSGMesh::RuntimeMeshData::TargetAttribute::TargetAttribute(const
+      #      QSSGMesh::RuntimeMeshData::TargetAttribute &other)
+      self._noteCreation(
+          RuntimeMeshData.TargetAttribute, lambda: Rituals.call(
+              'ritual_ZN8QSSGMesh15RuntimeMeshData15TargetAttributeC1ERKS1_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -332,6 +588,18 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGMesh::RuntimeMeshData, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_vertexBuffer = Field()
+  m_indexBuffer = Field()
+  m_targetBuffer = Field()
+  m_subsets = Field()
+  m_attributeCount = Field()
+  m_targetAttributeCount = Field()
+  m_stride = Field()
 
   #  Virtual Variables
 
@@ -339,9 +607,216 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_vertexBuffer.GET
+  def _getM_vertexBuffer(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QSSGMesh::RuntimeMeshData::m_vertexBuffer' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGMesh::RuntimeMeshData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QSSGMesh::RuntimeMeshData::m_vertexBuffer
+    address = self.uglySide.call(
+        'ritual_get_8QSSGMesh15RuntimeMeshData14m_vertexBuffer',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_indexBuffer.GET
+  def _getM_indexBuffer(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QSSGMesh::RuntimeMeshData::m_indexBuffer' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGMesh::RuntimeMeshData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QSSGMesh::RuntimeMeshData::m_indexBuffer
+    address = self.uglySide.call(
+        'ritual_get_8QSSGMesh15RuntimeMeshData13m_indexBuffer',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_targetBuffer.GET
+  def _getM_targetBuffer(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QSSGMesh::RuntimeMeshData::m_targetBuffer' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGMesh::RuntimeMeshData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QSSGMesh::RuntimeMeshData::m_targetBuffer
+    address = self.uglySide.call(
+        'ritual_get_8QSSGMesh15RuntimeMeshData14m_targetBuffer',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_subsets.GET
+  def _getM_subsets(self) -> QList[QSSGMesh.Mesh.Subset]:
+    """
+    Reads Qt's data member 'QVector<QSSGMesh::Mesh::Subset>
+    QSSGMesh::RuntimeMeshData::m_subsets' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSSGMesh::RuntimeMeshData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<Mesh::Subset>
+    #      QSSGMesh::RuntimeMeshData::m_subsets
+    address = self.uglySide.call(
+        'ritual_get_8QSSGMesh15RuntimeMeshData9m_subsets',
+    )
+    return QList[QSSGMesh.Mesh.Subset]._cuteInside(address, self)
+
+  @m_attributeCount.GET
+  def _getM_attributeCount(self) -> int:
+    """
+    Reads Qt's data member 'int QSSGMesh::RuntimeMeshData::m_attributeCount'.
+    """
+    #  reads the data member int QSSGMesh::RuntimeMeshData::m_attributeCount
+    return self.uglySide.call(
+        'ritual_get_8QSSGMesh15RuntimeMeshData16m_attributeCount',
+    )
+
+  @m_targetAttributeCount.GET
+  def _getM_targetAttributeCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QSSGMesh::RuntimeMeshData::m_targetAttributeCount'.
+    """
+    #  reads the data member int
+    #      QSSGMesh::RuntimeMeshData::m_targetAttributeCount
+    return self.uglySide.call(
+        'ritual_get_8QSSGMesh15RuntimeMeshData22m_targetAttributeCount',
+    )
+
+  @m_stride.GET
+  def _getM_stride(self) -> int:
+    """
+    Reads Qt's data member 'int QSSGMesh::RuntimeMeshData::m_stride'.
+    """
+    #  reads the data member int QSSGMesh::RuntimeMeshData::m_stride
+    return self.uglySide.call(
+        'ritual_get_8QSSGMesh15RuntimeMeshData8m_stride',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_vertexBuffer.SET
+  def _setM_vertexBuffer(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QSSGMesh::RuntimeMeshData::m_vertexBuffer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_vertexBuffer', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QSSGMesh::RuntimeMeshData::m_vertexBuffer
+    self.uglySide.call(
+        'ritual_set_8QSSGMesh15RuntimeMeshData14m_vertexBuffer',
+        self._valueOf(value),
+    )
+
+  @m_indexBuffer.SET
+  def _setM_indexBuffer(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QSSGMesh::RuntimeMeshData::m_indexBuffer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_indexBuffer', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QSSGMesh::RuntimeMeshData::m_indexBuffer
+    self.uglySide.call(
+        'ritual_set_8QSSGMesh15RuntimeMeshData13m_indexBuffer',
+        self._valueOf(value),
+    )
+
+  @m_targetBuffer.SET
+  def _setM_targetBuffer(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QSSGMesh::RuntimeMeshData::m_targetBuffer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_targetBuffer', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QSSGMesh::RuntimeMeshData::m_targetBuffer
+    self.uglySide.call(
+        'ritual_set_8QSSGMesh15RuntimeMeshData14m_targetBuffer',
+        self._valueOf(value),
+    )
+
+  @m_subsets.SET
+  def _setM_subsets(self, value: QList[QSSGMesh.Mesh.Subset]) -> None:
+    """
+    Writes Qt's data member 'QVector<QSSGMesh::Mesh::Subset>
+    QSSGMesh::RuntimeMeshData::m_subsets'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGMesh.Mesh.Subset](value)
+    if not isinstance(value, QList[QSSGMesh.Mesh.Subset]):
+      raise TypeException('m_subsets', value, QList[QSSGMesh.Mesh.Subset])
+    #  writes the data member QVector<Mesh::Subset>
+    #      QSSGMesh::RuntimeMeshData::m_subsets
+    self.uglySide.call(
+        'ritual_set_8QSSGMesh15RuntimeMeshData9m_subsets',
+        self._valueOf(value),
+    )
+
+  @m_attributeCount.SET
+  def _setM_attributeCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QSSGMesh::RuntimeMeshData::m_attributeCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_attributeCount', value, int)
+    #  writes the data member int QSSGMesh::RuntimeMeshData::m_attributeCount
+    self.uglySide.call(
+        'ritual_set_8QSSGMesh15RuntimeMeshData16m_attributeCount', value,
+    )
+
+  @m_targetAttributeCount.SET
+  def _setM_targetAttributeCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QSSGMesh::RuntimeMeshData::m_targetAttributeCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_targetAttributeCount', value, int)
+    #  writes the data member int
+    #      QSSGMesh::RuntimeMeshData::m_targetAttributeCount
+    self.uglySide.call(
+        'ritual_set_8QSSGMesh15RuntimeMeshData22m_targetAttributeCount',
+        value,
+    )
+
+  @m_stride.SET
+  def _setM_stride(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSSGMesh::RuntimeMeshData::m_stride'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_stride', value, int)
+    #  writes the data member int QSSGMesh::RuntimeMeshData::m_stride
+    self.uglySide.call(
+        'ritual_set_8QSSGMesh15RuntimeMeshData8m_stride', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -351,9 +826,59 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> RuntimeMeshData:
+    """
+    Gives a new QSSGMesh::RuntimeMeshData made by Qt's copy constructor: a
+    C++ QSSGMesh::RuntimeMeshData of its own, which Python owns, holding what
+    this one holds.
+    """
+    return RuntimeMeshData(self)
+
+  def __deepcopy__(self, memo: dict) -> RuntimeMeshData:
+    """As '__copy__': C++ copies a QSSGMesh::RuntimeMeshData whole."""
+    return RuntimeMeshData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGMesh::RuntimeMeshData::RuntimeMeshData()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmesh-runtimemeshdata.html#RuntimeMeshData
+    """
+    #  QSSGMesh::RuntimeMeshData::RuntimeMeshData()
+    self._noteCreation(RuntimeMeshData, lambda: Rituals.call(
+        'ritual_ZN8QSSGMesh15RuntimeMeshDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: RuntimeMeshData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGMesh::RuntimeMeshData::RuntimeMeshData(const
+    QSSGMesh::RuntimeMeshData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmesh-runtimemeshdata.html#RuntimeMeshData
+
+    Parameters
+    ----------
+
+    other : RuntimeMeshData
+      Passed on as a value: Qt reads the C++ QSSGMesh::RuntimeMeshData, which
+      stays Python's own.
+    """
+    #  QSSGMesh::RuntimeMeshData::RuntimeMeshData(const
+    #      QSSGMesh::RuntimeMeshData &other)
+    self._noteCreation(RuntimeMeshData, lambda: Rituals.call(
+        'ritual_ZN8QSSGMesh15RuntimeMeshDataC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

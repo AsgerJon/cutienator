@@ -14,7 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from ..QtCore import QStringList
 
 
 class QQmlJSMetaSignalHandler(CuteMixin, metaclass=MetaCute):
@@ -29,8 +36,10 @@ class QQmlJSMetaSignalHandler(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQmlJSMetaSignalHandler yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QQmlJSMetaSignalHandler yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlJSMetaSignalHandler that Python can read are attributes, 2 in all:
+  'signalParameters', 'isMultiline'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +84,13 @@ class QQmlJSMetaSignalHandler(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJSMetaSignalHandler, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  signalParameters = Field()
+  isMultiline = Field()
 
   #  Virtual Variables
 
@@ -82,9 +98,65 @@ class QQmlJSMetaSignalHandler(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @signalParameters.GET
+  def _getSignalParameters(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QQmlJSMetaSignalHandler::signalParameters' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJSMetaSignalHandler. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList
+    #      QQmlJSMetaSignalHandler::signalParameters
+    address = self.uglySide.call(
+        'ritual_get_23QQmlJSMetaSignalHandler16signalParameters',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @isMultiline.GET
+  def _getIsMultiline(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJSMetaSignalHandler::isMultiline'.
+    """
+    #  reads the data member bool QQmlJSMetaSignalHandler::isMultiline
+    return self.uglySide.call(
+        'ritual_get_23QQmlJSMetaSignalHandler11isMultiline',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @signalParameters.SET
+  def _setSignalParameters(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QQmlJSMetaSignalHandler::signalParameters'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('signalParameters', value, QStringList)
+    #  writes the data member QStringList
+    #      QQmlJSMetaSignalHandler::signalParameters
+    self.uglySide.call(
+        'ritual_set_23QQmlJSMetaSignalHandler16signalParameters',
+        self._valueOf(value),
+    )
+
+  @isMultiline.SET
+  def _setIsMultiline(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlJSMetaSignalHandler::isMultiline'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isMultiline', value, bool)
+    #  writes the data member bool QQmlJSMetaSignalHandler::isMultiline
+    self.uglySide.call(
+        'ritual_set_23QQmlJSMetaSignalHandler11isMultiline', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,9 +166,59 @@ class QQmlJSMetaSignalHandler(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlJSMetaSignalHandler:
+    """
+    Gives a new QQmlJSMetaSignalHandler made by Qt's copy constructor: a C++
+    QQmlJSMetaSignalHandler of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQmlJSMetaSignalHandler(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlJSMetaSignalHandler:
+    """As '__copy__': C++ copies a QQmlJSMetaSignalHandler whole."""
+    return QQmlJSMetaSignalHandler(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJSMetaSignalHandler::QQmlJSMetaSignalHandler()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsmetasignalhandler.html
+    """
+    #  QQmlJSMetaSignalHandler::QQmlJSMetaSignalHandler()
+    self._noteCreation(QQmlJSMetaSignalHandler, lambda: Rituals.call(
+        'ritual_ZN23QQmlJSMetaSignalHandlerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlJSMetaSignalHandler) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJSMetaSignalHandler::QQmlJSMetaSignalHandler(const
+    QQmlJSMetaSignalHandler &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsmetasignalhandler.html
+
+    Parameters
+    ----------
+
+    other : QQmlJSMetaSignalHandler
+      Passed on as a value: Qt reads the C++ QQmlJSMetaSignalHandler, which
+      stays Python's own.
+    """
+    #  QQmlJSMetaSignalHandler::QQmlJSMetaSignalHandler(const
+    #      QQmlJSMetaSignalHandler &other)
+    self._noteCreation(QQmlJSMetaSignalHandler, lambda: Rituals.call(
+        'ritual_ZN23QQmlJSMetaSignalHandlerC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

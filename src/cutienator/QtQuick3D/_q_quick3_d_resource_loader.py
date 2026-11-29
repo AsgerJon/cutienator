@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -56,6 +58,9 @@ class QQuick3DResourceLoader(QQuick3DObject):
   'setMeshSources', 'meshSourcesChanged', 'onGeometryDestroyed',
   'onTextureDestroyed', 'updateSpatialNode', 'markAllDirty', 'itemChange',
   'updateSceneManager'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQuick3DResourceLoader that Python can read are
+  attributes, 4 in all: 'm_dirtyAttributes', 'm_meshSources', 'm_geometries',
+  'm_textures'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -193,12 +198,81 @@ class QQuick3DResourceLoader(QQuick3DObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DResourceLoader, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_dirtyAttributes = Field()
+  m_meshSources = Field()
+  m_geometries = Field()
+  m_textures = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dirtyAttributes.GET
+  def _getM_dirtyAttributes(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QQuick3DResourceLoader::m_dirtyAttributes'.
+    """
+    #  reads the data member quint32
+    #      QQuick3DResourceLoader::m_dirtyAttributes
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DResourceLoader17m_dirtyAttributes',
+    )
+
+  @m_meshSources.GET
+  def _getM_meshSources(self) -> QList[QUrl]:
+    """
+    Reads Qt's data member 'QList<QUrl>
+    QQuick3DResourceLoader::m_meshSources' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuick3DResourceLoader. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QUrl>
+    #      QQuick3DResourceLoader::m_meshSources
+    address = self.uglySide.call(
+        'ritual_get_22QQuick3DResourceLoader13m_meshSources',
+    )
+    from ..QtCore import QUrl
+    return QList[QUrl]._cuteInside(address, self)
+
+  @m_geometries.GET
+  def _getM_geometries(self) -> QList[QQuick3DGeometry]:
+    """
+    Reads Qt's data member 'QList<QQuick3DGeometry *>
+    QQuick3DResourceLoader::m_geometries' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuick3DResourceLoader. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuick3DGeometry *>
+    #      QQuick3DResourceLoader::m_geometries
+    address = self.uglySide.call(
+        'ritual_get_22QQuick3DResourceLoader12m_geometries',
+    )
+    from . import QQuick3DGeometry
+    return QList[QQuick3DGeometry]._cuteInside(address, self)
+
+  @m_textures.GET
+  def _getM_textures(self) -> QList[QQuick3DTexture]:
+    """
+    Reads Qt's data member 'QList<QQuick3DTexture *>
+    QQuick3DResourceLoader::m_textures' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuick3DResourceLoader. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuick3DTexture *>
+    #      QQuick3DResourceLoader::m_textures
+    address = self.uglySide.call(
+        'ritual_get_22QQuick3DResourceLoader10m_textures',
+    )
+    from . import QQuick3DTexture
+    return QList[QQuick3DTexture]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -246,6 +320,78 @@ class QQuick3DResourceLoader(QQuick3DObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dirtyAttributes.SET
+  def _setM_dirtyAttributes(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QQuick3DResourceLoader::m_dirtyAttributes'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dirtyAttributes', value, int)
+    #  writes the data member quint32
+    #      QQuick3DResourceLoader::m_dirtyAttributes
+    self.uglySide.call(
+        'ritual_set_22QQuick3DResourceLoader17m_dirtyAttributes', value,
+    )
+
+  @m_meshSources.SET
+  def _setM_meshSources(self, value: QList[QUrl]) -> None:
+    """
+    Writes Qt's data member 'QList<QUrl>
+    QQuick3DResourceLoader::m_meshSources'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if isinstance(value, (list, tuple)):
+      value = QList[QUrl](value)
+    if not isinstance(value, QList[QUrl]):
+      raise TypeException('m_meshSources', value, QList[QUrl])
+    #  writes the data member QList<QUrl>
+    #      QQuick3DResourceLoader::m_meshSources
+    self.uglySide.call(
+        'ritual_set_22QQuick3DResourceLoader13m_meshSources',
+        self._valueOf(value),
+    )
+
+  @m_geometries.SET
+  def _setM_geometries(self, value: QList[QQuick3DGeometry]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuick3DGeometry *>
+    QQuick3DResourceLoader::m_geometries'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuick3DGeometry
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DGeometry](value)
+    if not isinstance(value, QList[QQuick3DGeometry]):
+      raise TypeException('m_geometries', value, QList[QQuick3DGeometry])
+    #  writes the data member QList<QQuick3DGeometry *>
+    #      QQuick3DResourceLoader::m_geometries
+    self.uglySide.call(
+        'ritual_set_22QQuick3DResourceLoader12m_geometries',
+        self._valueOf(value),
+    )
+
+  @m_textures.SET
+  def _setM_textures(self, value: QList[QQuick3DTexture]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuick3DTexture *>
+    QQuick3DResourceLoader::m_textures'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuick3DTexture
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DTexture](value)
+    if not isinstance(value, QList[QQuick3DTexture]):
+      raise TypeException('m_textures', value, QList[QQuick3DTexture])
+    #  writes the data member QList<QQuick3DTexture *>
+    #      QQuick3DResourceLoader::m_textures
+    self.uglySide.call(
+        'ritual_set_22QQuick3DResourceLoader10m_textures',
+        self._valueOf(value),
+    )
 
   @overload(QList[QUrl])
   def setMeshSources(self, newMeshSources: QList[QUrl]) -> None:

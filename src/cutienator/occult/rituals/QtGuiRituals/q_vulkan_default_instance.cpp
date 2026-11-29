@@ -51,3 +51,27 @@ void ritual_ZN22QVulkanDefaultInstanceD1Ev(QVulkanDefaultInstance *self) {
 
 #endif  // QT_CONFIG(vulkan)
 #endif  // QT_CONFIG(vulkan)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(vulkan)
+#if QT_CONFIG(vulkan)
+
+//  QVulkanDefaultInstance::QVulkanDefaultInstance()
+extern "C" Q_DECL_EXPORT
+QVulkanDefaultInstance *ritual_ZN22QVulkanDefaultInstanceC1Ev() {
+  return new QVulkanDefaultInstance();
+}
+
+//  QVulkanDefaultInstance::QVulkanDefaultInstance(const
+//      QVulkanDefaultInstance &other)
+extern "C" Q_DECL_EXPORT
+QVulkanDefaultInstance *ritual_ZN22QVulkanDefaultInstanceC1ERKS_(
+    const QVulkanDefaultInstance *other) {
+  return new QVulkanDefaultInstance(*other);
+}
+
+#endif  // QT_CONFIG(vulkan)
+#endif  // QT_CONFIG(vulkan)

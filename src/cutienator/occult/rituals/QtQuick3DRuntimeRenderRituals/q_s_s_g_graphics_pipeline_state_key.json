@@ -8,6 +8,24 @@
     "ritual_ZN28QSSGGraphicsPipelineStateKey6createERK28QSSGRhiGraphicsPipelineStatePK24QRhiRenderPassDescriptorPK26QRhiShaderResourceBindings": [
       "address", "address", "address", "address"
     ],
-    "ritual_ZN28QSSGGraphicsPipelineStateKeyD1Ev": ["nothing", "address"]
+    "ritual_ZN28QSSGGraphicsPipelineStateKeyD1Ev": ["nothing", "address"],
+    "ritual_ZN28QSSGGraphicsPipelineStateKeyC1Ev": ["address"],
+    "ritual_ZN28QSSGGraphicsPipelineStateKeyC1ERKS_": ["address", "address"],
+    "ritual_get_28QSSGGraphicsPipelineStateKey5state": ["address", "address"],
+    "ritual_set_28QSSGGraphicsPipelineStateKey5state": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSSGGraphicsPipelineStateKey23renderTargetDescription": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGGraphicsPipelineStateKey23renderTargetDescription": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSSGGraphicsPipelineStateKey20srbLayoutDescription": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGGraphicsPipelineStateKey20srbLayoutDescription": [
+      "nothing", "address", "address"
+    ]
   }
 }

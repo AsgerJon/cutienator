@@ -14,12 +14,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import WAIT
+from ..QtCore import QList
 from . import QtBluezPeripheralGattObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QtBluezPeripheralService(QtBluezPeripheralGattObject):
@@ -37,6 +46,9 @@ class QtBluezPeripheralService(QtBluezPeripheralGattObject):
   Every function of Qt's QtBluezPeripheralService that has a ritual and that
   Python can call so far, 1 name in all: 'metaObject'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QtBluezPeripheralService that Python can read are
+  attributes, 3 in all: 'm_isPrimary', 'm_adaptor', 'm_includedServices'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,12 +103,61 @@ class QtBluezPeripheralService(QtBluezPeripheralGattObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtBluezPeripheralService, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_isPrimary = Field()
+  m_adaptor = Field()
+  m_includedServices = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_isPrimary.GET
+  def _getM_isPrimary(self) -> bool:
+    """
+    Reads Qt's data member 'bool QtBluezPeripheralService::m_isPrimary'.
+    """
+    #  reads the data member const bool QtBluezPeripheralService::m_isPrimary
+    return self.uglySide.call(
+        'ritual_get_24QtBluezPeripheralService11m_isPrimary',
+    )
+
+  @m_adaptor.GET
+  def _getM_adaptor(
+      self,
+  ) -> Optional[QtBluetoothPrivate.OrgBluezGattService1Adaptor]:
+    """
+    Reads Qt's data member 'QtBluetoothPrivate::OrgBluezGattService1Adaptor *
+    QtBluezPeripheralService::m_adaptor'.
+    """
+    #  reads the data member QtBluetoothPrivate::OrgBluezGattService1Adaptor
+    #      * QtBluezPeripheralService::m_adaptor
+    address = self.uglySide.call(
+        'ritual_get_24QtBluezPeripheralService9m_adaptor',
+    )
+    return QtBluetoothPrivate.OrgBluezGattService1Adaptor._cuteAt(address)
+
+  @m_includedServices.GET
+  def _getM_includedServices(self) -> QList[QDBusObjectPath]:
+    """
+    Reads Qt's data member 'QList<QDBusObjectPath>
+    QtBluezPeripheralService::m_includedServices' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QtBluezPeripheralService. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QDBusObjectPath>
+    #      QtBluezPeripheralService::m_includedServices
+    address = self.uglySide.call(
+        'ritual_get_24QtBluezPeripheralService18m_includedServices',
+    )
+    from ..QtDBus import QDBusObjectPath
+    return QList[QDBusObjectPath]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -123,6 +184,46 @@ class QtBluezPeripheralService(QtBluezPeripheralGattObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_adaptor.SET
+  def _setM_adaptor(
+      self,
+      value: QtBluetoothPrivate.OrgBluezGattService1Adaptor,
+  ) -> None:
+    """
+    Writes Qt's data member 'QtBluetoothPrivate::OrgBluezGattService1Adaptor
+    * QtBluezPeripheralService::m_adaptor'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtBluetoothPrivate.OrgBluezGattService1Adaptor, NoneType)):
+      raise TypeException(
+          'm_adaptor', value, QtBluetoothPrivate.OrgBluezGattService1Adaptor, NoneType)
+    #  writes the data member QtBluetoothPrivate::OrgBluezGattService1Adaptor
+    #      * QtBluezPeripheralService::m_adaptor
+    self.uglySide.call(
+        'ritual_set_24QtBluezPeripheralService9m_adaptor',
+        self._addressOf(value),
+    )
+
+  @m_includedServices.SET
+  def _setM_includedServices(self, value: QList[QDBusObjectPath]) -> None:
+    """
+    Writes Qt's data member 'QList<QDBusObjectPath>
+    QtBluezPeripheralService::m_includedServices'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtDBus import QDBusObjectPath
+    if isinstance(value, (list, tuple)):
+      value = QList[QDBusObjectPath](value)
+    if not isinstance(value, QList[QDBusObjectPath]):
+      raise TypeException(
+          'm_includedServices', value, QList[QDBusObjectPath])
+    #  writes the data member QList<QDBusObjectPath>
+    #      QtBluezPeripheralService::m_includedServices
+    self.uglySide.call(
+        'ritual_set_24QtBluezPeripheralService18m_includedServices',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

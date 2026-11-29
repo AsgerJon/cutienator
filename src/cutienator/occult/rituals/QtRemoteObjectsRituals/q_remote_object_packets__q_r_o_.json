@@ -12,6 +12,37 @@
     "ritual_ZN20QRemoteObjectPackets4QRO_C1ERK8QVariant": [
       "address", "address"
     ],
-    "ritual_ZN20QRemoteObjectPackets4QRO_D1Ev": ["nothing", "address"]
+    "ritual_ZN20QRemoteObjectPackets4QRO_D1Ev": ["nothing", "address"],
+    "ritual_ZN20QRemoteObjectPackets4QRO_C1ERKS0_": ["address", "address"],
+    "ritual_get_20QRemoteObjectPackets4QRO_4name": ["text", "address"],
+    "ritual_set_20QRemoteObjectPackets4QRO_4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QRemoteObjectPackets4QRO_8typeName": ["text", "address"],
+    "ritual_set_20QRemoteObjectPackets4QRO_8typeName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QRemoteObjectPackets4QRO_4type": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_20QRemoteObjectPackets4QRO_4type": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_20QRemoteObjectPackets4QRO_6isNull": ["bool", "address"],
+    "ritual_set_20QRemoteObjectPackets4QRO_6isNull": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QRemoteObjectPackets4QRO_15classDefinition": [
+      "address", "address"
+    ],
+    "ritual_set_20QRemoteObjectPackets4QRO_15classDefinition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QRemoteObjectPackets4QRO_10parameters": [
+      "address", "address"
+    ],
+    "ritual_set_20QRemoteObjectPackets4QRO_10parameters": [
+      "nothing", "address", "address"
+    ]
   }
 }

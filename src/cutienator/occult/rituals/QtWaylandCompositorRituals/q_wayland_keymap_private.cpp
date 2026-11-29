@@ -40,3 +40,82 @@ QWaylandKeymapPrivate *ritual_ZN21QWaylandKeymapPrivateC1ERK7QStringS2_S2_S2_S2_
       *model,
       *rules);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString QWaylandKeymapPrivate::m_layout
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QWaylandKeymapPrivate8m_layout(
+    QWaylandKeymapPrivate *self) {
+  return new QString(self->m_layout);
+}
+
+//  writes the data member QString QWaylandKeymapPrivate::m_layout
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QWaylandKeymapPrivate8m_layout(
+    QWaylandKeymapPrivate *self,
+    const QString *value) {
+  self->m_layout = *value;
+}
+
+//  reads the data member QString QWaylandKeymapPrivate::m_variant
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QWaylandKeymapPrivate9m_variant(
+    QWaylandKeymapPrivate *self) {
+  return new QString(self->m_variant);
+}
+
+//  writes the data member QString QWaylandKeymapPrivate::m_variant
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QWaylandKeymapPrivate9m_variant(
+    QWaylandKeymapPrivate *self,
+    const QString *value) {
+  self->m_variant = *value;
+}
+
+//  reads the data member QString QWaylandKeymapPrivate::m_options
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QWaylandKeymapPrivate9m_options(
+    QWaylandKeymapPrivate *self) {
+  return new QString(self->m_options);
+}
+
+//  writes the data member QString QWaylandKeymapPrivate::m_options
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QWaylandKeymapPrivate9m_options(
+    QWaylandKeymapPrivate *self,
+    const QString *value) {
+  self->m_options = *value;
+}
+
+//  reads the data member QString QWaylandKeymapPrivate::m_rules
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QWaylandKeymapPrivate7m_rules(
+    QWaylandKeymapPrivate *self) {
+  return new QString(self->m_rules);
+}
+
+//  writes the data member QString QWaylandKeymapPrivate::m_rules
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QWaylandKeymapPrivate7m_rules(
+    QWaylandKeymapPrivate *self,
+    const QString *value) {
+  self->m_rules = *value;
+}
+
+//  reads the data member QString QWaylandKeymapPrivate::m_model
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QWaylandKeymapPrivate7m_model(
+    QWaylandKeymapPrivate *self) {
+  return new QString(self->m_model);
+}
+
+//  writes the data member QString QWaylandKeymapPrivate::m_model
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QWaylandKeymapPrivate7m_model(
+    QWaylandKeymapPrivate *self,
+    const QString *value) {
+  self->m_model = *value;
+}

@@ -9,6 +9,21 @@
     "ritual_ZN16QLockFilePrivate16processNameByPidEx": ["text", "long long"],
     "ritual_ZN16QLockFilePrivate17getLockFileHandleEP9QLockFile": [
       "long long", "address"
-    ]
+    ],
+    "ritual_ZN16QLockFilePrivateC1ERKS_": ["address", "address"],
+    "ritual_get_16QLockFilePrivate8fileName": ["text", "address"],
+    "ritual_set_16QLockFilePrivate8fileName": ["nothing", "address", "text"],
+    "ritual_get_16QLockFilePrivate10fileHandle": ["int", "address"],
+    "ritual_set_16QLockFilePrivate10fileHandle": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QLockFilePrivate13staleLockTime": ["long long", "address"],
+    "ritual_set_16QLockFilePrivate13staleLockTime": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_16QLockFilePrivate9lockError": ["int", "address"],
+    "ritual_set_16QLockFilePrivate9lockError": ["nothing", "address", "int"],
+    "ritual_get_16QLockFilePrivate8isLocked": ["bool", "address"],
+    "ritual_set_16QLockFilePrivate8isLocked": ["nothing", "address", "bool"]
   }
 }

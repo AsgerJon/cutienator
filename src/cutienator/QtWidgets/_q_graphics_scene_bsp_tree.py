@@ -14,11 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -46,7 +50,9 @@ class QGraphicsSceneBspTree(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QGraphicsSceneBspTree that has a ritual and that
   Python can call so far, 7 names in all: 'initialize', 'clear', 'leafCount',
   'firstChildIndex', 'parentIndex', 'debug', 'rectForIndex'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QGraphicsSceneBspTree that Python can read are attributes, 3 in all:
+  'nodes', 'leafCnt', 'rect'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,7 +66,7 @@ class QGraphicsSceneBspTree(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 15 functions Qt declares: 3 leans on 'void QGraphicsSceneBspTree;
+  4 of the 16 functions Qt declares: 3 leans on 'void QGraphicsSceneBspTree;
   1 a template.
 
   What to expect
@@ -96,9 +102,10 @@ class QGraphicsSceneBspTree(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QGraphicsSceneBspTree::Node yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QGraphicsSceneBspTree::Node yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QGraphicsSceneBspTree::Node that Python can read are attributes, 1 in
+    all: 'type'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -157,6 +164,13 @@ class QGraphicsSceneBspTree(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QGraphicsSceneBspTree::Node, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    type = Field()
 
     #  Virtual Variables
 
@@ -164,9 +178,34 @@ class QGraphicsSceneBspTree(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @type.GET
+    def _getType(self) -> Type:
+      """
+      Reads Qt's data member 'QGraphicsSceneBspTree::Node::Type
+      QGraphicsSceneBspTree::Node::type'.
+      """
+      #  reads the data member Type QGraphicsSceneBspTree::Node::type
+      return QGraphicsSceneBspTree.Node.Type(self.uglySide.call(
+          'ritual_get_21QGraphicsSceneBspTree4Node4type',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @type.SET
+    def _setType(self, value: Type) -> None:
+      """
+      Writes Qt's data member 'QGraphicsSceneBspTree::Node::Type
+      QGraphicsSceneBspTree::Node::type'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      if not isinstance(value, QGraphicsSceneBspTree.Node.Type):
+        raise TypeException('type', value, QGraphicsSceneBspTree.Node.Type)
+      #  writes the data member Type QGraphicsSceneBspTree::Node::type
+      self.uglySide.call(
+          'ritual_set_21QGraphicsSceneBspTree4Node4type', value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -176,9 +215,58 @@ class QGraphicsSceneBspTree(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Node:
+      """
+      Gives a new QGraphicsSceneBspTree::Node made by Qt's copy constructor:
+      a C++ QGraphicsSceneBspTree::Node of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QGraphicsSceneBspTree.Node(self)
+
+    def __deepcopy__(self, memo: dict) -> Node:
+      """As '__copy__': C++ copies a QGraphicsSceneBspTree::Node whole."""
+      return QGraphicsSceneBspTree.Node(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QGraphicsSceneBspTree::Node::Node()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qgraphicsscenebsptree-node.html#Node
+      """
+      #  QGraphicsSceneBspTree::Node::Node()
+      self._noteCreation(QGraphicsSceneBspTree.Node, lambda: Rituals.call(
+          'ritual_ZN21QGraphicsSceneBspTree4NodeC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QGraphicsSceneBspTree.Node) -> None:
+      """
+      Notes what was given, for Qt's 'QGraphicsSceneBspTree::Node::Node(const
+      QGraphicsSceneBspTree::Node &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qgraphicsscenebsptree-node.html#Node
+
+      Parameters
+      ----------
+
+      other : QGraphicsSceneBspTree.Node
+        Passed on as a value: Qt reads the C++ QGraphicsSceneBspTree::Node,
+        which stays Python's own.
+      """
+      #  QGraphicsSceneBspTree::Node::Node(const QGraphicsSceneBspTree::Node
+      #      &other)
+      self._noteCreation(QGraphicsSceneBspTree.Node, lambda: Rituals.call(
+          'ritual_ZN21QGraphicsSceneBspTree4NodeC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -199,6 +287,19 @@ class QGraphicsSceneBspTree(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QGraphicsSceneBspTree::Node>': the list of
+  #  QGraphicsSceneBspTree::Node, which 'QList[Node]' gives. It is made here,
+  #  so that there is one as soon as there can be a
+  #  QGraphicsSceneBspTree::Node.
+  QList.createKind(
+      Node, 'value',
+      make='ritual_list_make_QGraphicsSceneBspTree__Node',
+      add='ritual_list_add_QGraphicsSceneBspTree__Node',
+      size='ritual_list_size_QGraphicsSceneBspTree__Node',
+      at='ritual_list_at_QGraphicsSceneBspTree__Node',
+      drop='ritual_list_drop_QGraphicsSceneBspTree__Node',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -222,12 +323,53 @@ class QGraphicsSceneBspTree(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGraphicsSceneBspTree, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  nodes = Field()
+  leafCnt = Field()
+  rect = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @nodes.GET
+  def _getNodes(self) -> QList[Node]:
+    """
+    Reads Qt's data member 'QList<QGraphicsSceneBspTree::Node>
+    QGraphicsSceneBspTree::nodes' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QGraphicsSceneBspTree. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<Node> QGraphicsSceneBspTree::nodes
+    address = self.uglySide.call('ritual_get_21QGraphicsSceneBspTree5nodes')
+    return QList[QGraphicsSceneBspTree.Node]._cuteInside(address, self)
+
+  @leafCnt.GET
+  def _getLeafCnt(self) -> int:
+    """
+    Reads Qt's data member 'int QGraphicsSceneBspTree::leafCnt'.
+    """
+    #  reads the data member int QGraphicsSceneBspTree::leafCnt
+    return self.uglySide.call('ritual_get_21QGraphicsSceneBspTree7leafCnt')
+
+  @rect.GET
+  def _getRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QGraphicsSceneBspTree::rect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QGraphicsSceneBspTree. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QRectF QGraphicsSceneBspTree::rect
+    address = self.uglySide.call('ritual_get_21QGraphicsSceneBspTree4rect')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
 
   def leafCount(self) -> int:
     """
@@ -334,6 +476,47 @@ class QGraphicsSceneBspTree(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @nodes.SET
+  def _setNodes(self, value: QList[Node]) -> None:
+    """
+    Writes Qt's data member 'QList<QGraphicsSceneBspTree::Node>
+    QGraphicsSceneBspTree::nodes'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QGraphicsSceneBspTree.Node](value)
+    if not isinstance(value, QList[QGraphicsSceneBspTree.Node]):
+      raise TypeException('nodes', value, QList[QGraphicsSceneBspTree.Node])
+    #  writes the data member QList<Node> QGraphicsSceneBspTree::nodes
+    self.uglySide.call(
+        'ritual_set_21QGraphicsSceneBspTree5nodes', self._valueOf(value),
+    )
+
+  @leafCnt.SET
+  def _setLeafCnt(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGraphicsSceneBspTree::leafCnt'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('leafCnt', value, int)
+    #  writes the data member int QGraphicsSceneBspTree::leafCnt
+    self.uglySide.call('ritual_set_21QGraphicsSceneBspTree7leafCnt', value)
+
+  @rect.SET
+  def _setRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QGraphicsSceneBspTree::rect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('rect', value, QRectF)
+    #  writes the data member QRectF QGraphicsSceneBspTree::rect
+    self.uglySide.call(
+        'ritual_set_21QGraphicsSceneBspTree4rect', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -341,6 +524,18 @@ class QGraphicsSceneBspTree(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QGraphicsSceneBspTree:
+    """
+    Gives a new QGraphicsSceneBspTree made by Qt's copy constructor: a C++
+    QGraphicsSceneBspTree of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QGraphicsSceneBspTree(self)
+
+  def __deepcopy__(self, memo: dict) -> QGraphicsSceneBspTree:
+    """As '__copy__': C++ copies a QGraphicsSceneBspTree whole."""
+    return QGraphicsSceneBspTree(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -359,6 +554,29 @@ class QGraphicsSceneBspTree(CuteMixin, metaclass=MetaCute):
     #  QGraphicsSceneBspTree::QGraphicsSceneBspTree()
     self._noteCreation(QGraphicsSceneBspTree, lambda: Rituals.call(
         'ritual_ZN21QGraphicsSceneBspTreeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGraphicsSceneBspTree) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGraphicsSceneBspTree::QGraphicsSceneBspTree(const QGraphicsSceneBspTree
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsscenebsptree.html#QGraphicsSceneBspTree
+
+    Parameters
+    ----------
+
+    other : QGraphicsSceneBspTree
+      Passed on as a value: Qt reads the C++ QGraphicsSceneBspTree, which
+      stays Python's own.
+    """
+    #  QGraphicsSceneBspTree::QGraphicsSceneBspTree(const
+    #      QGraphicsSceneBspTree &other)
+    self._noteCreation(QGraphicsSceneBspTree, lambda: Rituals.call(
+        'ritual_ZN21QGraphicsSceneBspTreeC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

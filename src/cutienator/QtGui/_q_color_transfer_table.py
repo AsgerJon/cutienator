@@ -16,10 +16,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -52,17 +55,13 @@ class QColorTransferTable(CuteMixin, metaclass=MetaCute):
   Python can call so far, 9 names in all: 'isEmpty', 'isIdentity',
   'checkValidity', 'checkInvertibility', 'apply', 'applyInverse',
   'asColorTransferFunction', '__ne__', '__eq__'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 4 ways; see '__init__'. The data members of Qt's QColorTransferTable
+  that Python can read are attributes, 4 in all: 'm_type', 'm_tableSize',
+  'm_table8', 'm_table16'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QColorTransferTable::QColorTransferTable(uint32_t size, const
-    QList<uint8_t> &table, Type type)': names 'QList<uint8_t>', which has no
-    cute class yet.
-  - Qt's 'QColorTransferTable::QColorTransferTable(uint32_t size, const
-    QList<uint16_t> &table, Type type)': names 'QList<uint16_t>', which has
-    no cute class yet.
   - Qt's 'QColorTransferTable::~QColorTransferTable()': the destructor:
     Python removes its C++ QColorTransferTable by it, and has no other use
     for it.
@@ -70,7 +69,7 @@ class QColorTransferTable(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 14 functions Qt declares: 1 a template.
+  1 of the 15 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -123,12 +122,68 @@ class QColorTransferTable(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QColorTransferTable, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_type = Field()
+  m_tableSize = Field()
+  m_table8 = Field()
+  m_table16 = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.GET
+  def _getM_type(self) -> Type:
+    """
+    Reads Qt's data member 'QColorTransferTable::Type
+    QColorTransferTable::m_type'.
+    """
+    #  reads the data member Type QColorTransferTable::m_type
+    return QColorTransferTable.Type(self.uglySide.call(
+        'ritual_get_19QColorTransferTable6m_type',
+    ))
+
+  @m_tableSize.GET
+  def _getM_tableSize(self) -> int:
+    """
+    Reads Qt's data member 'uint32_t QColorTransferTable::m_tableSize'.
+    """
+    #  reads the data member uint32_t QColorTransferTable::m_tableSize
+    return self.uglySide.call(
+        'ritual_get_19QColorTransferTable11m_tableSize',
+    )
+
+  @m_table8.GET
+  def _getM_table8(self) -> QList['quint8']:
+    """
+    Reads Qt's data member 'QList<uint8_t> QColorTransferTable::m_table8' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QColorTransferTable. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<uint8_t> QColorTransferTable::m_table8
+    address = self.uglySide.call('ritual_get_19QColorTransferTable8m_table8')
+    return QList['quint8']._cuteInside(address, self)
+
+  @m_table16.GET
+  def _getM_table16(self) -> QList['quint16']:
+    """
+    Reads Qt's data member 'QList<uint16_t> QColorTransferTable::m_table16'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QColorTransferTable. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<uint16_t> QColorTransferTable::m_table16
+    address = self.uglySide.call(
+        'ritual_get_19QColorTransferTable9m_table16',
+    )
+    return QList['quint16']._cuteInside(address, self)
 
   def isEmpty(self) -> bool:
     """
@@ -221,6 +276,63 @@ class QColorTransferTable(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_type.SET
+  def _setM_type(self, value: Type) -> None:
+    """
+    Writes Qt's data member 'QColorTransferTable::Type
+    QColorTransferTable::m_type'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QColorTransferTable.Type):
+      raise TypeException('m_type', value, QColorTransferTable.Type)
+    #  writes the data member Type QColorTransferTable::m_type
+    self.uglySide.call(
+        'ritual_set_19QColorTransferTable6m_type', value.value,
+    )
+
+  @m_tableSize.SET
+  def _setM_tableSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint32_t QColorTransferTable::m_tableSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_tableSize', value, int)
+    #  writes the data member uint32_t QColorTransferTable::m_tableSize
+    self.uglySide.call(
+        'ritual_set_19QColorTransferTable11m_tableSize', value,
+    )
+
+  @m_table8.SET
+  def _setM_table8(self, value: QList['quint8']) -> None:
+    """
+    Writes Qt's data member 'QList<uint8_t> QColorTransferTable::m_table8'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['quint8'](value)
+    if not isinstance(value, QList['quint8']):
+      raise TypeException('m_table8', value, QList['quint8'])
+    #  writes the data member QList<uint8_t> QColorTransferTable::m_table8
+    self.uglySide.call(
+        'ritual_set_19QColorTransferTable8m_table8', self._valueOf(value),
+    )
+
+  @m_table16.SET
+  def _setM_table16(self, value: QList['quint16']) -> None:
+    """
+    Writes Qt's data member 'QList<uint16_t> QColorTransferTable::m_table16'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['quint16'](value)
+    if not isinstance(value, QList['quint16']):
+      raise TypeException('m_table16', value, QList['quint16'])
+    #  writes the data member QList<uint16_t> QColorTransferTable::m_table16
+    self.uglySide.call(
+        'ritual_set_19QColorTransferTable9m_table16', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -228,6 +340,18 @@ class QColorTransferTable(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QColorTransferTable:
+    """
+    Gives a new QColorTransferTable made by Qt's copy constructor: a C++
+    QColorTransferTable of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QColorTransferTable(self)
+
+  def __deepcopy__(self, memo: dict) -> QColorTransferTable:
+    """As '__copy__': C++ copies a QColorTransferTable whole."""
+    return QColorTransferTable(self)
 
   @overload(THIS)
   def __ne__(self, t2: QColorTransferTable) -> bool:
@@ -310,6 +434,105 @@ class QColorTransferTable(CuteMixin, metaclass=MetaCute):
     #  QColorTransferTable::QColorTransferTable()
     self._noteCreation(QColorTransferTable, lambda: Rituals.call(
         'ritual_ZN19QColorTransferTableC1Ev',
+    ))
+
+  @overload(int, QList['quint8'])
+  @overload(int, QList['quint8'], Type)
+  def __init__(
+      self,
+      size: int,
+      table: QList['quint8'],
+      type: Type = Type.TwoWay,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QColorTransferTable::QColorTransferTable(uint32_t size, const
+    QList<uint8_t> &table, Type type)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcolortransfertable.html#QColorTransferTable
+
+    Parameters
+    ----------
+
+    size : int
+      Passed on as it is.
+
+    table : QList['quint8']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    type : Type
+      Passed on as its number. May be left out, as in Qt: it is then
+      Type.TwoWay.
+    """
+    #  QColorTransferTable::QColorTransferTable(uint32_t size, const
+    #      QList<uint8_t> &table, Type type)
+    self._noteCreation(QColorTransferTable, lambda: Rituals.call(
+        'ritual_ZN19QColorTransferTableC1EjRK5QListIhENS_4TypeE',
+        size, self._valueOf(table), type.value,
+    ))
+
+  @overload(int, QList['quint16'])
+  @overload(int, QList['quint16'], Type)
+  def __init__(
+      self,
+      size: int,
+      table: QList['quint16'],
+      type: Type = Type.TwoWay,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QColorTransferTable::QColorTransferTable(uint32_t size, const
+    QList<uint16_t> &table, Type type)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcolortransfertable.html#QColorTransferTable
+
+    Parameters
+    ----------
+
+    size : int
+      Passed on as it is.
+
+    table : QList['quint16']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    type : Type
+      Passed on as its number. May be left out, as in Qt: it is then
+      Type.TwoWay.
+    """
+    #  QColorTransferTable::QColorTransferTable(uint32_t size, const
+    #      QList<uint16_t> &table, Type type)
+    self._noteCreation(QColorTransferTable, lambda: Rituals.call(
+        'ritual_ZN19QColorTransferTableC1EjRK5QListItENS_4TypeE',
+        size, self._valueOf(table), type.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QColorTransferTable) -> None:
+    """
+    Notes what was given, for Qt's
+    'QColorTransferTable::QColorTransferTable(const QColorTransferTable
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcolortransfertable.html#QColorTransferTable
+
+    Parameters
+    ----------
+
+    other : QColorTransferTable
+      Passed on as a value: Qt reads the C++ QColorTransferTable, which stays
+      Python's own.
+    """
+    #  QColorTransferTable::QColorTransferTable(const QColorTransferTable
+    #      &other)
+    self._noteCreation(QColorTransferTable, lambda: Rituals.call(
+        'ritual_ZN19QColorTransferTableC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

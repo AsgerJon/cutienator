@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -64,7 +66,13 @@ class QDeclarativeSatelliteSource(QObject, QQmlParserStatus):
   'onParameterInitialized', 'satellitesInViewUpdateReceived',
   'satellitesInUseUpdateReceived', 'parameterMap', 'createSource',
   'handleSingleUpdateReceived', 'executeStart', 'executeSingleUpdate'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QDeclarativeSatelliteSource that Python can read are attributes, 15 in all:
+  'm_parameters', 'm_updateInterval', 'm_error', 'm_name',
+  'm_satellitesInView', 'm_satellitesInUse', 'm_singleUpdateDesiredTimeout',
+  'm_active', 'm_componentComplete', 'm_parametersInitialized',
+  'm_startRequested', 'm_defaultSourceUsed', 'm_regularUpdates',
+  'm_singleUpdate', 'm_singleUpdateRequested'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -217,12 +225,220 @@ class QDeclarativeSatelliteSource(QObject, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativeSatelliteSource, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_parameters = Field()
+  m_updateInterval = Field()
+  m_error = Field()
+  m_name = Field()
+  m_satellitesInView = Field()
+  m_satellitesInUse = Field()
+  m_singleUpdateDesiredTimeout = Field()
+  m_active = Field()
+  m_componentComplete = Field()
+  m_parametersInitialized = Field()
+  m_startRequested = Field()
+  m_defaultSourceUsed = Field()
+  m_regularUpdates = Field()
+  m_singleUpdate = Field()
+  m_singleUpdateRequested = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_parameters.GET
+  def _getM_parameters(self) -> QList[QDeclarativePluginParameter]:
+    """
+    Reads Qt's data member 'QList<QDeclarativePluginParameter *>
+    QDeclarativeSatelliteSource::m_parameters' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QDeclarativeSatelliteSource. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QDeclarativePluginParameter *>
+    #      QDeclarativeSatelliteSource::m_parameters
+    address = self.uglySide.call(
+        'ritual_get_27QDeclarativeSatelliteSource12m_parameters',
+    )
+    from . import QDeclarativePluginParameter
+    return QList[QDeclarativePluginParameter]._cuteInside(address, self)
+
+  @m_updateInterval.GET
+  def _getM_updateInterval(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QDeclarativeSatelliteSource::m_updateInterval'.
+    """
+    #  reads the data member int
+    #      QDeclarativeSatelliteSource::m_updateInterval
+    return self.uglySide.call(
+        'ritual_get_27QDeclarativeSatelliteSource16m_updateInterval',
+    )
+
+  @m_error.GET
+  def _getM_error(self) -> SourceError:
+    """
+    Reads Qt's data member 'QDeclarativeSatelliteSource::SourceError
+    QDeclarativeSatelliteSource::m_error'.
+    """
+    #  reads the data member SourceError QDeclarativeSatelliteSource::m_error
+    return QDeclarativeSatelliteSource.SourceError(self.uglySide.call(
+        'ritual_get_27QDeclarativeSatelliteSource7m_error',
+    ))
+
+  @m_name.GET
+  def _getM_name(self) -> str:
+    """
+    Reads Qt's data member 'QString QDeclarativeSatelliteSource::m_name'.
+    """
+    #  reads the data member QString QDeclarativeSatelliteSource::m_name
+    return self.uglySide.call(
+        'ritual_get_27QDeclarativeSatelliteSource6m_name',
+    )
+
+  @m_satellitesInView.GET
+  def _getM_satellitesInView(self) -> QList[QGeoSatelliteInfo]:
+    """
+    Reads Qt's data member 'QList<QGeoSatelliteInfo>
+    QDeclarativeSatelliteSource::m_satellitesInView' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QDeclarativeSatelliteSource. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QGeoSatelliteInfo>
+    #      QDeclarativeSatelliteSource::m_satellitesInView
+    address = self.uglySide.call(
+        'ritual_get_27QDeclarativeSatelliteSource18m_satellitesInView',
+    )
+    from ..QtPositioning import QGeoSatelliteInfo
+    return QList[QGeoSatelliteInfo]._cuteInside(address, self)
+
+  @m_satellitesInUse.GET
+  def _getM_satellitesInUse(self) -> QList[QGeoSatelliteInfo]:
+    """
+    Reads Qt's data member 'QList<QGeoSatelliteInfo>
+    QDeclarativeSatelliteSource::m_satellitesInUse' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QDeclarativeSatelliteSource. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QGeoSatelliteInfo>
+    #      QDeclarativeSatelliteSource::m_satellitesInUse
+    address = self.uglySide.call(
+        'ritual_get_27QDeclarativeSatelliteSource17m_satellitesInUse',
+    )
+    from ..QtPositioning import QGeoSatelliteInfo
+    return QList[QGeoSatelliteInfo]._cuteInside(address, self)
+
+  @m_singleUpdateDesiredTimeout.GET
+  def _getM_singleUpdateDesiredTimeout(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QDeclarativeSatelliteSource::m_singleUpdateDesiredTimeout'.
+    """
+    #  reads the data member int
+    #      QDeclarativeSatelliteSource::m_singleUpdateDesiredTimeout
+    return self.uglySide.call(
+        'ritual_get_27QDeclarativeSatelliteSource28m_singleUpdateDesiredTim'
+        'eout',
+    )
+
+  @m_active.GET
+  def _getM_active(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QDeclarativeSatelliteSource::m_active'.
+    """
+    #  reads the data member quint8 QDeclarativeSatelliteSource::m_active
+    return self.uglySide.call(
+        'ritual_get_27QDeclarativeSatelliteSource8m_active',
+    )
+
+  @m_componentComplete.GET
+  def _getM_componentComplete(self) -> int:
+    """
+    Reads Qt's data member 'quint8
+    QDeclarativeSatelliteSource::m_componentComplete'.
+    """
+    #  reads the data member quint8
+    #      QDeclarativeSatelliteSource::m_componentComplete
+    return self.uglySide.call(
+        'ritual_get_27QDeclarativeSatelliteSource19m_componentComplete',
+    )
+
+  @m_parametersInitialized.GET
+  def _getM_parametersInitialized(self) -> int:
+    """
+    Reads Qt's data member 'quint8
+    QDeclarativeSatelliteSource::m_parametersInitialized'.
+    """
+    #  reads the data member quint8
+    #      QDeclarativeSatelliteSource::m_parametersInitialized
+    return self.uglySide.call(
+        'ritual_get_27QDeclarativeSatelliteSource23m_parametersInitialized',
+    )
+
+  @m_startRequested.GET
+  def _getM_startRequested(self) -> int:
+    """
+    Reads Qt's data member 'quint8
+    QDeclarativeSatelliteSource::m_startRequested'.
+    """
+    #  reads the data member quint8
+    #      QDeclarativeSatelliteSource::m_startRequested
+    return self.uglySide.call(
+        'ritual_get_27QDeclarativeSatelliteSource16m_startRequested',
+    )
+
+  @m_defaultSourceUsed.GET
+  def _getM_defaultSourceUsed(self) -> int:
+    """
+    Reads Qt's data member 'quint8
+    QDeclarativeSatelliteSource::m_defaultSourceUsed'.
+    """
+    #  reads the data member quint8
+    #      QDeclarativeSatelliteSource::m_defaultSourceUsed
+    return self.uglySide.call(
+        'ritual_get_27QDeclarativeSatelliteSource19m_defaultSourceUsed',
+    )
+
+  @m_regularUpdates.GET
+  def _getM_regularUpdates(self) -> int:
+    """
+    Reads Qt's data member 'quint8
+    QDeclarativeSatelliteSource::m_regularUpdates'.
+    """
+    #  reads the data member quint8
+    #      QDeclarativeSatelliteSource::m_regularUpdates
+    return self.uglySide.call(
+        'ritual_get_27QDeclarativeSatelliteSource16m_regularUpdates',
+    )
+
+  @m_singleUpdate.GET
+  def _getM_singleUpdate(self) -> int:
+    """
+    Reads Qt's data member 'quint8
+    QDeclarativeSatelliteSource::m_singleUpdate'.
+    """
+    #  reads the data member quint8
+    #      QDeclarativeSatelliteSource::m_singleUpdate
+    return self.uglySide.call(
+        'ritual_get_27QDeclarativeSatelliteSource14m_singleUpdate',
+    )
+
+  @m_singleUpdateRequested.GET
+  def _getM_singleUpdateRequested(self) -> int:
+    """
+    Reads Qt's data member 'quint8
+    QDeclarativeSatelliteSource::m_singleUpdateRequested'.
+    """
+    #  reads the data member quint8
+    #      QDeclarativeSatelliteSource::m_singleUpdateRequested
+    return self.uglySide.call(
+        'ritual_get_27QDeclarativeSatelliteSource23m_singleUpdateRequested',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -420,6 +636,252 @@ class QDeclarativeSatelliteSource(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_parameters.SET
+  def _setM_parameters(
+      self,
+      value: QList[QDeclarativePluginParameter],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QDeclarativePluginParameter *>
+    QDeclarativeSatelliteSource::m_parameters'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QDeclarativePluginParameter
+    if isinstance(value, (list, tuple)):
+      value = QList[QDeclarativePluginParameter](value)
+    if not isinstance(value, QList[QDeclarativePluginParameter]):
+      raise TypeException(
+          'm_parameters', value, QList[QDeclarativePluginParameter])
+    #  writes the data member QList<QDeclarativePluginParameter *>
+    #      QDeclarativeSatelliteSource::m_parameters
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeSatelliteSource12m_parameters',
+        self._valueOf(value),
+    )
+
+  @m_updateInterval.SET
+  def _setM_updateInterval(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QDeclarativeSatelliteSource::m_updateInterval'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_updateInterval', value, int)
+    #  writes the data member int
+    #      QDeclarativeSatelliteSource::m_updateInterval
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeSatelliteSource16m_updateInterval', value,
+    )
+
+  @m_error.SET
+  def _setM_error(self, value: SourceError) -> None:
+    """
+    Writes Qt's data member 'QDeclarativeSatelliteSource::SourceError
+    QDeclarativeSatelliteSource::m_error'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QDeclarativeSatelliteSource.SourceError):
+      raise TypeException(
+          'm_error', value, QDeclarativeSatelliteSource.SourceError)
+    #  writes the data member SourceError
+    #      QDeclarativeSatelliteSource::m_error
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeSatelliteSource7m_error', value.value,
+    )
+
+  @m_name.SET
+  def _setM_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDeclarativeSatelliteSource::m_name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_name', value, str)
+    #  writes the data member QString QDeclarativeSatelliteSource::m_name
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeSatelliteSource6m_name', value,
+    )
+
+  @m_satellitesInView.SET
+  def _setM_satellitesInView(self, value: QList[QGeoSatelliteInfo]) -> None:
+    """
+    Writes Qt's data member 'QList<QGeoSatelliteInfo>
+    QDeclarativeSatelliteSource::m_satellitesInView'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QGeoSatelliteInfo
+    if isinstance(value, (list, tuple)):
+      value = QList[QGeoSatelliteInfo](value)
+    if not isinstance(value, QList[QGeoSatelliteInfo]):
+      raise TypeException(
+          'm_satellitesInView', value, QList[QGeoSatelliteInfo])
+    #  writes the data member QList<QGeoSatelliteInfo>
+    #      QDeclarativeSatelliteSource::m_satellitesInView
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeSatelliteSource18m_satellitesInView',
+        self._valueOf(value),
+    )
+
+  @m_satellitesInUse.SET
+  def _setM_satellitesInUse(self, value: QList[QGeoSatelliteInfo]) -> None:
+    """
+    Writes Qt's data member 'QList<QGeoSatelliteInfo>
+    QDeclarativeSatelliteSource::m_satellitesInUse'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QGeoSatelliteInfo
+    if isinstance(value, (list, tuple)):
+      value = QList[QGeoSatelliteInfo](value)
+    if not isinstance(value, QList[QGeoSatelliteInfo]):
+      raise TypeException(
+          'm_satellitesInUse', value, QList[QGeoSatelliteInfo])
+    #  writes the data member QList<QGeoSatelliteInfo>
+    #      QDeclarativeSatelliteSource::m_satellitesInUse
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeSatelliteSource17m_satellitesInUse',
+        self._valueOf(value),
+    )
+
+  @m_singleUpdateDesiredTimeout.SET
+  def _setM_singleUpdateDesiredTimeout(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QDeclarativeSatelliteSource::m_singleUpdateDesiredTimeout'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_singleUpdateDesiredTimeout', value, int)
+    #  writes the data member int
+    #      QDeclarativeSatelliteSource::m_singleUpdateDesiredTimeout
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeSatelliteSource28m_singleUpdateDesiredTim'
+        'eout',
+        value,
+    )
+
+  @m_active.SET
+  def _setM_active(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QDeclarativeSatelliteSource::m_active'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_active', value, int)
+    #  writes the data member quint8 QDeclarativeSatelliteSource::m_active
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeSatelliteSource8m_active', value,
+    )
+
+  @m_componentComplete.SET
+  def _setM_componentComplete(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8
+    QDeclarativeSatelliteSource::m_componentComplete'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_componentComplete', value, int)
+    #  writes the data member quint8
+    #      QDeclarativeSatelliteSource::m_componentComplete
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeSatelliteSource19m_componentComplete',
+        value,
+    )
+
+  @m_parametersInitialized.SET
+  def _setM_parametersInitialized(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8
+    QDeclarativeSatelliteSource::m_parametersInitialized'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_parametersInitialized', value, int)
+    #  writes the data member quint8
+    #      QDeclarativeSatelliteSource::m_parametersInitialized
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeSatelliteSource23m_parametersInitialized',
+        value,
+    )
+
+  @m_startRequested.SET
+  def _setM_startRequested(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8
+    QDeclarativeSatelliteSource::m_startRequested'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_startRequested', value, int)
+    #  writes the data member quint8
+    #      QDeclarativeSatelliteSource::m_startRequested
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeSatelliteSource16m_startRequested', value,
+    )
+
+  @m_defaultSourceUsed.SET
+  def _setM_defaultSourceUsed(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8
+    QDeclarativeSatelliteSource::m_defaultSourceUsed'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_defaultSourceUsed', value, int)
+    #  writes the data member quint8
+    #      QDeclarativeSatelliteSource::m_defaultSourceUsed
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeSatelliteSource19m_defaultSourceUsed',
+        value,
+    )
+
+  @m_regularUpdates.SET
+  def _setM_regularUpdates(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8
+    QDeclarativeSatelliteSource::m_regularUpdates'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_regularUpdates', value, int)
+    #  writes the data member quint8
+    #      QDeclarativeSatelliteSource::m_regularUpdates
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeSatelliteSource16m_regularUpdates', value,
+    )
+
+  @m_singleUpdate.SET
+  def _setM_singleUpdate(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8
+    QDeclarativeSatelliteSource::m_singleUpdate'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_singleUpdate', value, int)
+    #  writes the data member quint8
+    #      QDeclarativeSatelliteSource::m_singleUpdate
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeSatelliteSource14m_singleUpdate', value,
+    )
+
+  @m_singleUpdateRequested.SET
+  def _setM_singleUpdateRequested(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8
+    QDeclarativeSatelliteSource::m_singleUpdateRequested'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_singleUpdateRequested', value, int)
+    #  writes the data member quint8
+    #      QDeclarativeSatelliteSource::m_singleUpdateRequested
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeSatelliteSource23m_singleUpdateRequested',
+        value,
+    )
 
   @overload(int)
   def setUpdateInterval(self, updateInterval: int) -> None:

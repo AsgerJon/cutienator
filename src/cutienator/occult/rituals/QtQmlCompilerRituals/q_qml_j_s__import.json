@@ -16,6 +16,19 @@
     "ritual_ZNK6QQmlJS6Import6isFileEv": ["bool", "address"],
     "ritual_ZNK6QQmlJS6Import12isDependencyEv": ["bool", "address"],
     "ritual_ZN6QQmlJSeqERKNS_6ImportES2_": ["bool", "address", "address"],
-    "ritual_ZN6QQmlJS6ImportD1Ev": ["nothing", "address"]
+    "ritual_ZN6QQmlJS6ImportD1Ev": ["nothing", "address"],
+    "ritual_ZN6QQmlJS6ImportC1ERKS0_": ["address", "address"],
+    "ritual_get_6QQmlJS6Import8m_prefix": ["text", "address"],
+    "ritual_set_6QQmlJS6Import8m_prefix": ["nothing", "address", "text"],
+    "ritual_get_6QQmlJS6Import6m_name": ["text", "address"],
+    "ritual_set_6QQmlJS6Import6m_name": ["nothing", "address", "text"],
+    "ritual_get_6QQmlJS6Import9m_version": ["address", "address"],
+    "ritual_set_6QQmlJS6Import9m_version": ["nothing", "address", "address"],
+    "ritual_get_6QQmlJS6Import8m_isFile": ["bool", "address"],
+    "ritual_set_6QQmlJS6Import8m_isFile": ["nothing", "address", "bool"],
+    "ritual_get_6QQmlJS6Import14m_isDependency": ["bool", "address"],
+    "ritual_set_6QQmlJS6Import14m_isDependency": [
+      "nothing", "address", "bool"
+    ]
   }
 }

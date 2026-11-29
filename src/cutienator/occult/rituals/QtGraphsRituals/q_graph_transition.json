@@ -34,6 +34,14 @@
     "ritual_own_ZN16QGraphTransition10classBeginEv": ["nothing", "address"],
     "ritual_drop_QGraphTransition__QQmlListProperty_QObject": [
       "nothing", "address"
+    ],
+    "ritual_get_16QGraphTransition12m_animations": ["address", "address"],
+    "ritual_set_16QGraphTransition12m_animations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QGraphTransition13m_initialized": ["bool", "address"],
+    "ritual_set_16QGraphTransition13m_initialized": [
+      "nothing", "address", "bool"
     ]
   }
 }

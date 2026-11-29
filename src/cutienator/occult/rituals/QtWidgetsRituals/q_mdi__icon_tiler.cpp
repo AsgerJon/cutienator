@@ -44,3 +44,26 @@ QMdi::Rearranger::Type ritual_own_ZNK4QMdi9IconTiler4typeEv(
 
 #endif  // QT_CONFIG(mdiarea)
 #endif  // QT_CONFIG(mdiarea)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(mdiarea)
+#if QT_CONFIG(mdiarea)
+
+//  QMdi::IconTiler::IconTiler()
+extern "C" Q_DECL_EXPORT
+QMdi::IconTiler *ritual_ZN4QMdi9IconTilerC1Ev() {
+  return new QMdi::IconTiler();
+}
+
+//  QMdi::IconTiler::IconTiler(const QMdi::IconTiler &other)
+extern "C" Q_DECL_EXPORT
+QMdi::IconTiler *ritual_ZN4QMdi9IconTilerC1ERKS0_(
+    const QMdi::IconTiler *other) {
+  return new QMdi::IconTiler(*other);
+}
+
+#endif  // QT_CONFIG(mdiarea)
+#endif  // QT_CONFIG(mdiarea)

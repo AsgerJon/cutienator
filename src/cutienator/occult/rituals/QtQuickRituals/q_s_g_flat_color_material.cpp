@@ -74,3 +74,22 @@ int ritual_own_ZNK20QSGFlatColorMaterial7compareEPK11QSGMaterial(
     const QSGMaterial *other) {
   return self->QSGFlatColorMaterial::compare(other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QColor QSGFlatColorMaterial::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_20QSGFlatColorMaterial7m_color(
+    QSGFlatColorMaterial *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QSGFlatColorMaterial::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGFlatColorMaterial7m_color(
+    QSGFlatColorMaterial *self,
+    const QColor *value) {
+  self->m_color = *value;
+}

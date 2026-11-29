@@ -65,6 +65,24 @@
     ],
     "ritual_ZNK21QTextFormatCollection17defaultTextFormatEv": [
       "address", "address"
+    ],
+    "ritual_get_21QTextFormatCollection7formats": ["address", "address"],
+    "ritual_set_21QTextFormatCollection7formats": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QTextFormatCollection10objFormats": ["address", "address"],
+    "ritual_set_21QTextFormatCollection10objFormats": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QTextFormatCollection10defaultFnt": ["address", "address"],
+    "ritual_set_21QTextFormatCollection10defaultFnt": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QTextFormatCollection13defaultFormat": [
+      "address", "address"
+    ],
+    "ritual_set_21QTextFormatCollection13defaultFormat": [
+      "nothing", "address", "address"
     ]
   }
 }

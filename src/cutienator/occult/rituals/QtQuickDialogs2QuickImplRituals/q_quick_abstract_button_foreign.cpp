@@ -27,3 +27,21 @@ void ritual_ZN27QQuickAbstractButtonForeignD1Ev(
     QQuickAbstractButtonForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickAbstractButtonForeign::QQuickAbstractButtonForeign()
+extern "C" Q_DECL_EXPORT
+QQuickAbstractButtonForeign *ritual_ZN27QQuickAbstractButtonForeignC1Ev() {
+  return new QQuickAbstractButtonForeign();
+}
+
+//  QQuickAbstractButtonForeign::QQuickAbstractButtonForeign(const
+//      QQuickAbstractButtonForeign &other)
+extern "C" Q_DECL_EXPORT
+QQuickAbstractButtonForeign *ritual_ZN27QQuickAbstractButtonForeignC1ERKS_(
+    const QQuickAbstractButtonForeign *other) {
+  return new QQuickAbstractButtonForeign(*other);
+}

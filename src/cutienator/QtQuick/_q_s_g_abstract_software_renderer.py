@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -62,7 +64,11 @@ class QSGAbstractSoftwareRenderer(QSGRenderer):
   'setBackgroundRect', 'backgroundColor', 'backgroundRect', 'isOpaque',
   'renderableNodes', 'nodeAdded', 'nodeRemoved', 'nodeGeometryUpdated',
   'nodeMaterialUpdated', 'nodeMatrixUpdated', 'nodeOpacityUpdated'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSGAbstractSoftwareRenderer that Python can read are attributes, 8 in all:
+  'm_renderableNodes', 'm_background', 'm_dirtyRegion', 'm_obscuredRegion',
+  'm_devicePixelRatio', 'm_isOpaque', 'm_clearColorEnabled', 'm_nodeUpdater';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -115,12 +121,135 @@ class QSGAbstractSoftwareRenderer(QSGRenderer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGAbstractSoftwareRenderer, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_renderableNodes = Field()
+  m_background = Field()
+  m_dirtyRegion = Field()
+  m_obscuredRegion = Field()
+  m_devicePixelRatio = Field()
+  m_isOpaque = Field()
+  m_clearColorEnabled = Field()
+  m_nodeUpdater = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_renderableNodes.GET
+  def _getM_renderableNodes(self) -> QList[QSGSoftwareRenderableNode]:
+    """
+    Reads Qt's data member 'QList<QSGSoftwareRenderableNode *>
+    QSGAbstractSoftwareRenderer::m_renderableNodes' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSGAbstractSoftwareRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QSGSoftwareRenderableNode *>
+    #      QSGAbstractSoftwareRenderer::m_renderableNodes
+    address = self.uglySide.call(
+        'ritual_get_27QSGAbstractSoftwareRenderer17m_renderableNodes',
+    )
+    from . import QSGSoftwareRenderableNode
+    return QList[QSGSoftwareRenderableNode]._cuteInside(address, self)
+
+  @m_background.GET
+  def _getM_background(self) -> Optional[QSGSimpleRectNode]:
+    """
+    Reads Qt's data member 'QSGSimpleRectNode *
+    QSGAbstractSoftwareRenderer::m_background'.
+    """
+    #  reads the data member QSGSimpleRectNode *
+    #      QSGAbstractSoftwareRenderer::m_background
+    address = self.uglySide.call(
+        'ritual_get_27QSGAbstractSoftwareRenderer12m_background',
+    )
+    from . import QSGSimpleRectNode
+    return QSGSimpleRectNode._cuteAt(address)
+
+  @m_dirtyRegion.GET
+  def _getM_dirtyRegion(self) -> QRegion:
+    """
+    Reads Qt's data member 'QRegion
+    QSGAbstractSoftwareRenderer::m_dirtyRegion' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSGAbstractSoftwareRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRegion
+    #      QSGAbstractSoftwareRenderer::m_dirtyRegion
+    address = self.uglySide.call(
+        'ritual_get_27QSGAbstractSoftwareRenderer13m_dirtyRegion',
+    )
+    from ..QtGui import QRegion
+    return QRegion._cuteInside(address, self)
+
+  @m_obscuredRegion.GET
+  def _getM_obscuredRegion(self) -> QRegion:
+    """
+    Reads Qt's data member 'QRegion
+    QSGAbstractSoftwareRenderer::m_obscuredRegion' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSGAbstractSoftwareRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRegion
+    #      QSGAbstractSoftwareRenderer::m_obscuredRegion
+    address = self.uglySide.call(
+        'ritual_get_27QSGAbstractSoftwareRenderer16m_obscuredRegion',
+    )
+    from ..QtGui import QRegion
+    return QRegion._cuteInside(address, self)
+
+  @m_devicePixelRatio.GET
+  def _getM_devicePixelRatio(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QSGAbstractSoftwareRenderer::m_devicePixelRatio'.
+    """
+    #  reads the data member qreal
+    #      QSGAbstractSoftwareRenderer::m_devicePixelRatio
+    return self.uglySide.call(
+        'ritual_get_27QSGAbstractSoftwareRenderer18m_devicePixelRatio',
+    )
+
+  @m_isOpaque.GET
+  def _getM_isOpaque(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGAbstractSoftwareRenderer::m_isOpaque'.
+    """
+    #  reads the data member bool QSGAbstractSoftwareRenderer::m_isOpaque
+    return self.uglySide.call(
+        'ritual_get_27QSGAbstractSoftwareRenderer10m_isOpaque',
+    )
+
+  @m_clearColorEnabled.GET
+  def _getM_clearColorEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSGAbstractSoftwareRenderer::m_clearColorEnabled'.
+    """
+    #  reads the data member bool
+    #      QSGAbstractSoftwareRenderer::m_clearColorEnabled
+    return self.uglySide.call(
+        'ritual_get_27QSGAbstractSoftwareRenderer19m_clearColorEnabled',
+    )
+
+  @m_nodeUpdater.GET
+  def _getM_nodeUpdater(self) -> Optional[QSGSoftwareRenderableNodeUpdater]:
+    """
+    Reads Qt's data member 'QSGSoftwareRenderableNodeUpdater *
+    QSGAbstractSoftwareRenderer::m_nodeUpdater'.
+    """
+    #  reads the data member QSGSoftwareRenderableNodeUpdater *
+    #      QSGAbstractSoftwareRenderer::m_nodeUpdater
+    address = self.uglySide.call(
+        'ritual_get_27QSGAbstractSoftwareRenderer13m_nodeUpdater',
+    )
+    from . import QSGSoftwareRenderableNodeUpdater
+    return QSGSoftwareRenderableNodeUpdater._cuteAt(address)
 
   @overload(QSGNode)
   @overload(NoneType)
@@ -207,6 +336,146 @@ class QSGAbstractSoftwareRenderer(QSGRenderer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_renderableNodes.SET
+  def _setM_renderableNodes(
+      self,
+      value: QList[QSGSoftwareRenderableNode],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QSGSoftwareRenderableNode *>
+    QSGAbstractSoftwareRenderer::m_renderableNodes'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QSGSoftwareRenderableNode
+    if isinstance(value, (list, tuple)):
+      value = QList[QSGSoftwareRenderableNode](value)
+    if not isinstance(value, QList[QSGSoftwareRenderableNode]):
+      raise TypeException(
+          'm_renderableNodes', value, QList[QSGSoftwareRenderableNode])
+    #  writes the data member QList<QSGSoftwareRenderableNode *>
+    #      QSGAbstractSoftwareRenderer::m_renderableNodes
+    self.uglySide.call(
+        'ritual_set_27QSGAbstractSoftwareRenderer17m_renderableNodes',
+        self._valueOf(value),
+    )
+
+  @m_background.SET
+  def _setM_background(self, value: QSGSimpleRectNode) -> None:
+    """
+    Writes Qt's data member 'QSGSimpleRectNode *
+    QSGAbstractSoftwareRenderer::m_background'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSGSimpleRectNode
+    if not isinstance(value, (QSGSimpleRectNode, NoneType)):
+      raise TypeException('m_background', value, QSGSimpleRectNode, NoneType)
+    #  writes the data member QSGSimpleRectNode *
+    #      QSGAbstractSoftwareRenderer::m_background
+    self.uglySide.call(
+        'ritual_set_27QSGAbstractSoftwareRenderer12m_background',
+        self._addressOf(value),
+    )
+
+  @m_dirtyRegion.SET
+  def _setM_dirtyRegion(self, value: QRegion) -> None:
+    """
+    Writes Qt's data member 'QRegion
+    QSGAbstractSoftwareRenderer::m_dirtyRegion'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRegion
+    if not isinstance(value, QRegion):
+      raise TypeException('m_dirtyRegion', value, QRegion)
+    #  writes the data member QRegion
+    #      QSGAbstractSoftwareRenderer::m_dirtyRegion
+    self.uglySide.call(
+        'ritual_set_27QSGAbstractSoftwareRenderer13m_dirtyRegion',
+        self._valueOf(value),
+    )
+
+  @m_obscuredRegion.SET
+  def _setM_obscuredRegion(self, value: QRegion) -> None:
+    """
+    Writes Qt's data member 'QRegion
+    QSGAbstractSoftwareRenderer::m_obscuredRegion'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRegion
+    if not isinstance(value, QRegion):
+      raise TypeException('m_obscuredRegion', value, QRegion)
+    #  writes the data member QRegion
+    #      QSGAbstractSoftwareRenderer::m_obscuredRegion
+    self.uglySide.call(
+        'ritual_set_27QSGAbstractSoftwareRenderer16m_obscuredRegion',
+        self._valueOf(value),
+    )
+
+  @m_devicePixelRatio.SET
+  def _setM_devicePixelRatio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QSGAbstractSoftwareRenderer::m_devicePixelRatio'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_devicePixelRatio', value, int, float)
+    #  writes the data member qreal
+    #      QSGAbstractSoftwareRenderer::m_devicePixelRatio
+    self.uglySide.call(
+        'ritual_set_27QSGAbstractSoftwareRenderer18m_devicePixelRatio',
+        value,
+    )
+
+  @m_isOpaque.SET
+  def _setM_isOpaque(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSGAbstractSoftwareRenderer::m_isOpaque'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isOpaque', value, bool)
+    #  writes the data member bool QSGAbstractSoftwareRenderer::m_isOpaque
+    self.uglySide.call(
+        'ritual_set_27QSGAbstractSoftwareRenderer10m_isOpaque', value,
+    )
+
+  @m_clearColorEnabled.SET
+  def _setM_clearColorEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSGAbstractSoftwareRenderer::m_clearColorEnabled'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_clearColorEnabled', value, bool)
+    #  writes the data member bool
+    #      QSGAbstractSoftwareRenderer::m_clearColorEnabled
+    self.uglySide.call(
+        'ritual_set_27QSGAbstractSoftwareRenderer19m_clearColorEnabled',
+        value,
+    )
+
+  @m_nodeUpdater.SET
+  def _setM_nodeUpdater(
+      self,
+      value: QSGSoftwareRenderableNodeUpdater,
+  ) -> None:
+    """
+    Writes Qt's data member 'QSGSoftwareRenderableNodeUpdater *
+    QSGAbstractSoftwareRenderer::m_nodeUpdater'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSGSoftwareRenderableNodeUpdater
+    if not isinstance(value, (QSGSoftwareRenderableNodeUpdater, NoneType)):
+      raise TypeException(
+          'm_nodeUpdater', value, QSGSoftwareRenderableNodeUpdater, NoneType)
+    #  writes the data member QSGSoftwareRenderableNodeUpdater *
+    #      QSGAbstractSoftwareRenderer::m_nodeUpdater
+    self.uglySide.call(
+        'ritual_set_27QSGAbstractSoftwareRenderer13m_nodeUpdater',
+        self._addressOf(value),
+    )
 
   @overload(bool)
   def setClearColorEnabled(self, enable: bool) -> None:

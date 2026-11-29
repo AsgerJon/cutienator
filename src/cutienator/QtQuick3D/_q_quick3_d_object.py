@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -130,7 +132,10 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     -----------
 
     No function of Qt's QQuick3DObject::ItemChangeData yet. It can be made
-    from Python, in 4 ways; see '__init__'.
+    from Python, in 5 ways; see '__init__'. The data members of Qt's
+    QQuick3DObject::ItemChangeData that Python can read are attributes, 4 in
+    all: 'item', 'sceneManager', 'realValue', 'boolValue'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -192,6 +197,16 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuick3DObject::ItemChangeData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    item = Field()
+    sceneManager = Field()
+    realValue = Field()
+    boolValue = Field()
 
     #  Virtual Variables
 
@@ -199,9 +214,123 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @item.GET
+    def _getItem(self) -> Optional[QQuick3DObject]:
+      """
+      Reads Qt's data member 'QQuick3DObject *
+      QQuick3DObject::ItemChangeData::item'.
+      """
+      #  reads the data member QQuick3DObject *
+      #      QQuick3DObject::ItemChangeData::item
+      address = self.uglySide.call(
+          'ritual_get_14QQuick3DObject14ItemChangeData4item',
+      )
+      return QQuick3DObject._cuteAt(address)
+
+    @sceneManager.GET
+    def _getSceneManager(self) -> Optional[QQuick3DSceneManager]:
+      """
+      Reads Qt's data member 'QQuick3DSceneManager *
+      QQuick3DObject::ItemChangeData::sceneManager'.
+      """
+      #  reads the data member QQuick3DSceneManager *
+      #      QQuick3DObject::ItemChangeData::sceneManager
+      address = self.uglySide.call(
+          'ritual_get_14QQuick3DObject14ItemChangeData12sceneManager',
+      )
+      from . import QQuick3DSceneManager
+      return QQuick3DSceneManager._cuteAt(address)
+
+    @realValue.GET
+    def _getRealValue(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuick3DObject::ItemChangeData::realValue'.
+      """
+      #  reads the data member qreal
+      #      QQuick3DObject::ItemChangeData::realValue
+      return self.uglySide.call(
+          'ritual_get_14QQuick3DObject14ItemChangeData9realValue',
+      )
+
+    @boolValue.GET
+    def _getBoolValue(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuick3DObject::ItemChangeData::boolValue'.
+      """
+      #  reads the data member bool QQuick3DObject::ItemChangeData::boolValue
+      return self.uglySide.call(
+          'ritual_get_14QQuick3DObject14ItemChangeData9boolValue',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @item.SET
+    def _setItem(self, value: QQuick3DObject) -> None:
+      """
+      Writes Qt's data member 'QQuick3DObject *
+      QQuick3DObject::ItemChangeData::item'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (QQuick3DObject, NoneType)):
+        raise TypeException('item', value, QQuick3DObject, NoneType)
+      #  writes the data member QQuick3DObject *
+      #      QQuick3DObject::ItemChangeData::item
+      self.uglySide.call(
+          'ritual_set_14QQuick3DObject14ItemChangeData4item',
+          self._addressOf(value),
+      )
+
+    @sceneManager.SET
+    def _setSceneManager(self, value: QQuick3DSceneManager) -> None:
+      """
+      Writes Qt's data member 'QQuick3DSceneManager *
+      QQuick3DObject::ItemChangeData::sceneManager'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QQuick3DSceneManager
+      if not isinstance(value, (QQuick3DSceneManager, NoneType)):
+        raise TypeException(
+            'sceneManager', value, QQuick3DSceneManager, NoneType)
+      #  writes the data member QQuick3DSceneManager *
+      #      QQuick3DObject::ItemChangeData::sceneManager
+      self.uglySide.call(
+          'ritual_set_14QQuick3DObject14ItemChangeData12sceneManager',
+          self._addressOf(value),
+      )
+
+    @realValue.SET
+    def _setRealValue(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuick3DObject::ItemChangeData::realValue'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('realValue', value, int, float)
+      #  writes the data member qreal
+      #      QQuick3DObject::ItemChangeData::realValue
+      self.uglySide.call(
+          'ritual_set_14QQuick3DObject14ItemChangeData9realValue', value,
+      )
+
+    @boolValue.SET
+    def _setBoolValue(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuick3DObject::ItemChangeData::boolValue'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('boolValue', value, bool)
+      #  writes the data member bool
+      #      QQuick3DObject::ItemChangeData::boolValue
+      self.uglySide.call(
+          'ritual_set_14QQuick3DObject14ItemChangeData9boolValue', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -210,6 +339,18 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ItemChangeData:
+      """
+      Gives a new QQuick3DObject::ItemChangeData made by Qt's copy
+      constructor: a C++ QQuick3DObject::ItemChangeData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuick3DObject.ItemChangeData(self)
+
+    def __deepcopy__(self, memo: dict) -> ItemChangeData:
+      """As '__copy__': C++ copies a QQuick3DObject::ItemChangeData whole."""
+      return QQuick3DObject.ItemChangeData(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -304,6 +445,31 @@ class QQuick3DObject(QObject, QQmlParserStatus):
       #  QQuick3DObject::ItemChangeData::ItemChangeData(bool v)
       self._noteCreation(QQuick3DObject.ItemChangeData, lambda: Rituals.call(
           'ritual_ZN14QQuick3DObject14ItemChangeDataC1Eb', v,
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuick3DObject.ItemChangeData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DObject::ItemChangeData::ItemChangeData(const
+      QQuick3DObject::ItemChangeData &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dobject-itemchangedata.html
+
+      Parameters
+      ----------
+
+      other : QQuick3DObject.ItemChangeData
+        Passed on as a value: Qt reads the C++
+        QQuick3DObject::ItemChangeData, which stays Python's own.
+      """
+      #  QQuick3DObject::ItemChangeData::ItemChangeData(const
+      #      QQuick3DObject::ItemChangeData &other)
+      self._noteCreation(QQuick3DObject.ItemChangeData, lambda: Rituals.call(
+          'ritual_ZN14QQuick3DObject14ItemChangeDataC1ERKS0_',
+          self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

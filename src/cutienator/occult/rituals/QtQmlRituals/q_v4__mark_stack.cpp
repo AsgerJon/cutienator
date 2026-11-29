@@ -76,3 +76,101 @@ extern "C" Q_DECL_EXPORT
 QV4::Heap::Base *ritual_ZN3QV49MarkStack3popEv(QV4::MarkStack *self) {
   return self->pop();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::MarkStack::MarkStack(const QV4::MarkStack &other)
+extern "C" Q_DECL_EXPORT
+QV4::MarkStack *ritual_ZN3QV49MarkStackC1ERKS0_(
+    const QV4::MarkStack *other) {
+  return new QV4::MarkStack(*other);
+}
+
+//  reads the data member Heap::Base ** QV4::MarkStack::m_top
+extern "C" Q_DECL_EXPORT
+QV4::Heap::Base **ritual_get_3QV49MarkStack5m_top(QV4::MarkStack *self) {
+  return self->m_top;
+}
+
+//  writes the data member Heap::Base ** QV4::MarkStack::m_top
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV49MarkStack5m_top(
+    QV4::MarkStack *self,
+    QV4::Heap::Base **value) {
+  self->m_top = value;
+}
+
+//  reads the data member Heap::Base ** QV4::MarkStack::m_base
+extern "C" Q_DECL_EXPORT
+QV4::Heap::Base **ritual_get_3QV49MarkStack6m_base(QV4::MarkStack *self) {
+  return self->m_base;
+}
+
+//  writes the data member Heap::Base ** QV4::MarkStack::m_base
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV49MarkStack6m_base(
+    QV4::MarkStack *self,
+    QV4::Heap::Base **value) {
+  self->m_base = value;
+}
+
+//  reads the data member Heap::Base ** QV4::MarkStack::m_softLimit
+extern "C" Q_DECL_EXPORT
+QV4::Heap::Base **ritual_get_3QV49MarkStack11m_softLimit(
+    QV4::MarkStack *self) {
+  return self->m_softLimit;
+}
+
+//  writes the data member Heap::Base ** QV4::MarkStack::m_softLimit
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV49MarkStack11m_softLimit(
+    QV4::MarkStack *self,
+    QV4::Heap::Base **value) {
+  self->m_softLimit = value;
+}
+
+//  reads the data member Heap::Base ** QV4::MarkStack::m_hardLimit
+extern "C" Q_DECL_EXPORT
+QV4::Heap::Base **ritual_get_3QV49MarkStack11m_hardLimit(
+    QV4::MarkStack *self) {
+  return self->m_hardLimit;
+}
+
+//  writes the data member Heap::Base ** QV4::MarkStack::m_hardLimit
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV49MarkStack11m_hardLimit(
+    QV4::MarkStack *self,
+    QV4::Heap::Base **value) {
+  self->m_hardLimit = value;
+}
+
+//  reads the data member ExecutionEngine * QV4::MarkStack::m_engine
+extern "C" Q_DECL_EXPORT
+QV4::ExecutionEngine *ritual_get_3QV49MarkStack8m_engine(
+    QV4::MarkStack *self) {
+  return self->m_engine;
+}
+
+//  writes the data member ExecutionEngine * QV4::MarkStack::m_engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV49MarkStack8m_engine(
+    QV4::MarkStack *self,
+    QV4::ExecutionEngine *value) {
+  self->m_engine = value;
+}
+
+//  reads the data member quintptr QV4::MarkStack::m_drainRecursion
+extern "C" Q_DECL_EXPORT
+quintptr ritual_get_3QV49MarkStack16m_drainRecursion(QV4::MarkStack *self) {
+  return self->m_drainRecursion;
+}
+
+//  writes the data member quintptr QV4::MarkStack::m_drainRecursion
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV49MarkStack16m_drainRecursion(
+    QV4::MarkStack *self,
+    quintptr value) {
+  self->m_drainRecursion = value;
+}

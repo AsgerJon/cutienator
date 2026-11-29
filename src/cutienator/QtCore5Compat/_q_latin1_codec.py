@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
 from ..QtCore import QList
 from . import QTextCodec
 
@@ -33,9 +36,8 @@ class QLatin1Codec(QTextCodec):
   -----------
 
   Every function of Qt's QLatin1Codec that has a ritual and that Python can
-  call so far, 3 names in all: 'name', 'aliases', 'mibEnum'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  call so far, 3 names in all: 'name', 'aliases', 'mibEnum'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -155,6 +157,19 @@ class QLatin1Codec(QTextCodec):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QLatin1Codec::QLatin1Codec()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1codec.html#QLatin1Codec
+    """
+    #  QLatin1Codec::QLatin1Codec()
+    self._noteCreation(QLatin1Codec, lambda: Rituals.call(
+        'ritual_ZN12QLatin1CodecC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

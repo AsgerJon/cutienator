@@ -14,9 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from ..QtCore import QStringList
 from . import QFont, QFontDatabasePrivate, QFreeTypeFontDatabase
 
@@ -57,8 +59,8 @@ class QFontconfigDatabase(QFreeTypeFontDatabase):
   Python can call so far, 9 names in all: 'populateFontDatabase',
   'invalidate', 'supportsVariableApplicationFonts', 'fontEngineMulti',
   'fontEngine', 'fallbacksForFamily', 'addApplicationFont',
-  'resolveFontFamilyAlias', 'defaultFont'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'resolveFontFamilyAlias', 'defaultFont'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -253,9 +255,59 @@ class QFontconfigDatabase(QFreeTypeFontDatabase):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QFontconfigDatabase:
+    """
+    Gives a new QFontconfigDatabase made by Qt's copy constructor: a C++
+    QFontconfigDatabase of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QFontconfigDatabase(self)
+
+  def __deepcopy__(self, memo: dict) -> QFontconfigDatabase:
+    """As '__copy__': C++ copies a QFontconfigDatabase whole."""
+    return QFontconfigDatabase(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QFontconfigDatabase::QFontconfigDatabase()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfontconfigdatabase.html#QFontconfigDatabase
+    """
+    #  QFontconfigDatabase::QFontconfigDatabase()
+    self._noteCreation(QFontconfigDatabase, lambda: Rituals.call(
+        'ritual_ZN19QFontconfigDatabaseC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QFontconfigDatabase) -> None:
+    """
+    Notes what was given, for Qt's
+    'QFontconfigDatabase::QFontconfigDatabase(const QFontconfigDatabase
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfontconfigdatabase.html#QFontconfigDatabase
+
+    Parameters
+    ----------
+
+    other : QFontconfigDatabase
+      Passed on as a value: Qt reads the C++ QFontconfigDatabase, which stays
+      Python's own.
+    """
+    #  QFontconfigDatabase::QFontconfigDatabase(const QFontconfigDatabase
+    #      &other)
+    self._noteCreation(QFontconfigDatabase, lambda: Rituals.call(
+        'ritual_ZN19QFontconfigDatabaseC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

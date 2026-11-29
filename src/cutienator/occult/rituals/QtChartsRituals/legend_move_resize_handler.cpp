@@ -117,3 +117,90 @@ void ritual_ZN23LegendMoveResizeHandler22determineMousePositionE7QPointF(
     const QPointF *fromPoint) {
   self->determineMousePosition(*fromPoint);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  LegendMoveResizeHandler::LegendMoveResizeHandler(const
+//      LegendMoveResizeHandler &other)
+extern "C" Q_DECL_EXPORT
+LegendMoveResizeHandler *ritual_ZN23LegendMoveResizeHandlerC1ERKS_(
+    const LegendMoveResizeHandler *other) {
+  return new LegendMoveResizeHandler(*other);
+}
+
+//  reads the data member QLegend * LegendMoveResizeHandler::m_legend
+extern "C" Q_DECL_EXPORT
+QLegend *ritual_get_23LegendMoveResizeHandler8m_legend(
+    LegendMoveResizeHandler *self) {
+  return self->m_legend;
+}
+
+//  writes the data member QLegend * LegendMoveResizeHandler::m_legend
+extern "C" Q_DECL_EXPORT
+void ritual_set_23LegendMoveResizeHandler8m_legend(
+    LegendMoveResizeHandler *self,
+    QLegend *value) {
+  self->m_legend = value;
+}
+
+//  reads the data member QPointF LegendMoveResizeHandler::m_moveOffset
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_23LegendMoveResizeHandler12m_moveOffset(
+    LegendMoveResizeHandler *self) {
+  return &self->m_moveOffset;
+}
+
+//  writes the data member QPointF LegendMoveResizeHandler::m_moveOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_23LegendMoveResizeHandler12m_moveOffset(
+    LegendMoveResizeHandler *self,
+    const QPointF *value) {
+  self->m_moveOffset = *value;
+}
+
+//  reads the data member Action LegendMoveResizeHandler::m_action
+extern "C" Q_DECL_EXPORT
+LegendMoveResizeHandler::Action ritual_get_23LegendMoveResizeHandler8m_action(
+    LegendMoveResizeHandler *self) {
+  return self->m_action;
+}
+
+//  writes the data member Action LegendMoveResizeHandler::m_action
+extern "C" Q_DECL_EXPORT
+void ritual_set_23LegendMoveResizeHandler8m_action(
+    LegendMoveResizeHandler *self,
+    LegendMoveResizeHandler::Action value) {
+  self->m_action = value;
+}
+
+//  reads the data member MousePosition LegendMoveResizeHandler::m_mode
+extern "C" Q_DECL_EXPORT
+LegendMoveResizeHandler::MousePosition ritual_get_23LegendMoveResizeHandler6m_mode(
+    LegendMoveResizeHandler *self) {
+  return self->m_mode;
+}
+
+//  writes the data member MousePosition LegendMoveResizeHandler::m_mode
+extern "C" Q_DECL_EXPORT
+void ritual_set_23LegendMoveResizeHandler6m_mode(
+    LegendMoveResizeHandler *self,
+    LegendMoveResizeHandler::MousePosition value) {
+  self->m_mode = value;
+}
+
+//  reads the data member qreal LegendMoveResizeHandler::m_reattachThreshold
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_23LegendMoveResizeHandler19m_reattachThreshold(
+    LegendMoveResizeHandler *self) {
+  return self->m_reattachThreshold;
+}
+
+//  writes the data member qreal LegendMoveResizeHandler::m_reattachThreshold
+extern "C" Q_DECL_EXPORT
+void ritual_set_23LegendMoveResizeHandler19m_reattachThreshold(
+    LegendMoveResizeHandler *self,
+    qreal value) {
+  self->m_reattachThreshold = value;
+}

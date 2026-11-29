@@ -116,6 +116,9 @@
     "ritual_ZN5QCharC1IDiLb1EEET_": ["address", "unsigned int"],
     "ritual_ZN5QCharC1IiLb1EEET_": ["address", "int"],
     "ritual_ZN5QCharC1IcLb1EEET_": ["address", "char"],
-    "ritual_ZN5QChar7unicodeEv": ["address", "address"]
+    "ritual_ZN5QChar7unicodeEv": ["address", "address"],
+    "ritual_ZN5QCharC1ERKS_": ["address", "address"],
+    "ritual_get_5QChar3ucs": ["unsigned short", "address"],
+    "ritual_set_5QChar3ucs": ["nothing", "address", "unsigned short"]
   }
 }

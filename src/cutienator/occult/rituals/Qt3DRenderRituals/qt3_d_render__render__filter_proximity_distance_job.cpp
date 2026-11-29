@@ -151,3 +151,78 @@ bool ritual_own_ZN10Qt3DRender6Render26FilterProximityDistanceJob10isRequiredEv(
     Qt3DRender::Render::FilterProximityDistanceJob *self) {
   return self->Qt3DRender::Render::FilterProximityDistanceJob::isRequired();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qnodeid.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member NodeManagers *
+//      Qt3DRender::Render::FilterProximityDistanceJob::m_manager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::NodeManagers *ritual_get_10Qt3DRender6Render26FilterProximityDistanceJob9m_manager(
+    Qt3DRender::Render::FilterProximityDistanceJob *self) {
+  return self->m_manager;
+}
+
+//  writes the data member NodeManagers *
+//      Qt3DRender::Render::FilterProximityDistanceJob::m_manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render26FilterProximityDistanceJob9m_manager(
+    Qt3DRender::Render::FilterProximityDistanceJob *self,
+    Qt3DRender::Render::NodeManagers *value) {
+  self->m_manager = value;
+}
+
+//  reads the data member Qt3DCore::QNodeIdVector
+//      Qt3DRender::Render::FilterProximityDistanceJob::m_proximityFilterIds
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_10Qt3DRender6Render26FilterProximityDistanceJob20m_proximityFilterIds(
+    Qt3DRender::Render::FilterProximityDistanceJob *self) {
+  return &self->m_proximityFilterIds;
+}
+
+//  writes the data member Qt3DCore::QNodeIdVector
+//      Qt3DRender::Render::FilterProximityDistanceJob::m_proximityFilterIds
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render26FilterProximityDistanceJob20m_proximityFilterIds(
+    Qt3DRender::Render::FilterProximityDistanceJob *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_proximityFilterIds = *value;
+}
+
+//  reads the data member Entity *
+//      Qt3DRender::Render::FilterProximityDistanceJob::m_targetEntity
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::Entity *ritual_get_10Qt3DRender6Render26FilterProximityDistanceJob14m_targetEntity(
+    Qt3DRender::Render::FilterProximityDistanceJob *self) {
+  return self->m_targetEntity;
+}
+
+//  writes the data member Entity *
+//      Qt3DRender::Render::FilterProximityDistanceJob::m_targetEntity
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render26FilterProximityDistanceJob14m_targetEntity(
+    Qt3DRender::Render::FilterProximityDistanceJob *self,
+    Qt3DRender::Render::Entity *value) {
+  self->m_targetEntity = value;
+}
+
+//  reads the data member float Qt3DRender::Render::FilterProximityDistanceJo
+//      b::m_distanceThresholdSquared
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DRender6Render26FilterProximityDistanceJob26m_distanceThresholdSquared(
+    Qt3DRender::Render::FilterProximityDistanceJob *self) {
+  return self->m_distanceThresholdSquared;
+}
+
+//  writes the data member float Qt3DRender::Render::FilterProximityDistanceJ
+//      ob::m_distanceThresholdSquared
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render26FilterProximityDistanceJob26m_distanceThresholdSquared(
+    Qt3DRender::Render::FilterProximityDistanceJob *self,
+    float value) {
+  self->m_distanceThresholdSquared = value;
+}

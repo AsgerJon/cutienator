@@ -18,11 +18,12 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtQuickShapes import QQuickShapePath
 from ..QtQuick import QQuickItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QQuickStarShapePrivate
@@ -49,18 +50,19 @@ class QQuickStarShape(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickStarShape that has a ritual and that Python
-  can call so far, 42 names in all: 'metaObject', 'tr', 'dashOffset',
+  can call so far, 44 names in all: 'metaObject', 'tr', 'dashOffset',
   'setDashOffset', 'cornerRadius', 'setCornerRadius', 'ratio', 'setRatio',
   'pointCount', 'setPointCount', 'strokeWidth', 'setStrokeWidth',
   'fillColor', 'setFillColor', 'strokeColor', 'setStrokeColor', 'capStyle',
   'setCapStyle', 'joinStyle', 'setJoinStyle', 'strokeStyle',
-  'setStrokeStyle', 'fillGradient', 'setFillGradient', 'resetFillGradient',
-  'fillItem', 'setFillItem', 'cornerRadiusChanged', 'ratioChanged',
-  'pointCountChanged', 'strokeColorChanged', 'strokeWidthChanged',
-  'fillColorChanged', 'joinStyleChanged', 'capStyleChanged',
-  'strokeStyleChanged', 'dashOffsetChanged', 'dashPatternChanged',
-  'fillGradientChanged', 'fillItemChanged', 'itemChange', 'd_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'setStrokeStyle', 'dashPattern', 'setDashPattern', 'fillGradient',
+  'setFillGradient', 'resetFillGradient', 'fillItem', 'setFillItem',
+  'cornerRadiusChanged', 'ratioChanged', 'pointCountChanged',
+  'strokeColorChanged', 'strokeWidthChanged', 'fillColorChanged',
+  'joinStyleChanged', 'capStyleChanged', 'strokeStyleChanged',
+  'dashOffsetChanged', 'dashPatternChanged', 'fillGradientChanged',
+  'fillItemChanged', 'itemChange', 'd_func'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,10 +73,6 @@ class QQuickStarShape(CuteMixin, metaclass=MetaCute):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickStarShape::~QQuickStarShape()': the destructor: Python never
     removes a C++ QQuickStarShape.
-  - Qt's 'QList<qreal> QQuickStarShape::dashPattern() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'void QQuickStarShape::setDashPattern(const QList<qreal> &array)':
-    names 'QList<qreal>', which has no cute class yet.
   - Qt's 'const QQuickStarShapePrivate *QQuickStarShape::d_func() const':
     takes in Python what 'QQuickStarShapePrivate *QQuickStarShape::d_func()'
     takes.
@@ -98,9 +96,6 @@ class QQuickStarShape(CuteMixin, metaclass=MetaCute):
   - Qt tells when it has removed the C++ QQuickStarShape. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickStarShape that has no cute function yet,
-    'dashPattern', 'setDashPattern', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -339,6 +334,24 @@ class QQuickStarShape(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK15QQuickStarShape11strokeStyleEv',
     ))
 
+  def dashPattern(self) -> QList[float]:
+    """
+    Calls Qt's 'QList<qreal> QQuickStarShape::dashPattern() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickstarshape.html#dashPattern
+
+    Returns
+    -------
+
+    QList[float]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<qreal> QQuickStarShape::dashPattern() const
+    address = self.uglySide.call(
+        'ritual_ZNK15QQuickStarShape11dashPatternEv',
+    )
+    return QList[float]._cuteOwning(address)
+
   def fillGradient(self) -> Optional[QQuickShapeGradient]:
     """
     Calls Qt's 'QQuickShapeGradient *QQuickStarShape::fillGradient() const'.
@@ -568,6 +581,29 @@ class QQuickStarShape(CuteMixin, metaclass=MetaCute):
         'ritual_ZN15QQuickStarShape14setStrokeStyleEN15QQuickShapePath11Str'
         'okeStyleE',
         style.value,
+    )
+
+  @overload(QList[float])
+  def setDashPattern(self, array: QList[float]) -> None:
+    """
+    Calls Qt's 'void QQuickStarShape::setDashPattern(const QList<qreal>
+    &array)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstarshape.html#setDashPattern
+
+    Parameters
+    ----------
+
+    array : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QQuickStarShape::setDashPattern(const QList<qreal> &array)
+    self.uglySide.call(
+        'ritual_ZN15QQuickStarShape14setDashPatternERK5QListIdE',
+        self._valueOf(array),
     )
 
   @overload(QQuickShapeGradient)
@@ -864,25 +900,3 @@ class QQuickStarShape(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN15QQuickStarShape6d_funcEv')
     from . import QQuickStarShapePrivate
     return QQuickStarShapePrivate._cuteAt(address)
-
-  @staticmethod
-  def dashPattern(*__, **_) -> Never:
-    """
-    Qt's 'QList<qreal> QQuickStarShape::dashPattern() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuickStarShape.dashPattern' has no cute function yet. Qt's "
-        "'QList<qreal> QQuickStarShape::dashPattern() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def setDashPattern(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickStarShape::setDashPattern(const QList<qreal> &array)':
-    names 'QList<qreal>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickStarShape.setDashPattern' has no cute function yet. Qt's "
-        "'void QQuickStarShape::setDashPattern(const QList<qreal> &array)': "
-        "names 'QList<qreal>', which has no cute class yet.")

@@ -47,3 +47,30 @@ void ritual_ZN3QV421OptionalReturnedValueD1Ev(
     QV4::OptionalReturnedValue *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::OptionalReturnedValue::OptionalReturnedValue(const
+//      QV4::OptionalReturnedValue &other)
+extern "C" Q_DECL_EXPORT
+QV4::OptionalReturnedValue *ritual_ZN3QV421OptionalReturnedValueC1ERKS0_(
+    const QV4::OptionalReturnedValue *other) {
+  return new QV4::OptionalReturnedValue(*other);
+}
+
+//  reads the data member ReturnedValue QV4::OptionalReturnedValue::value
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_get_3QV421OptionalReturnedValue5value(
+    QV4::OptionalReturnedValue *self) {
+  return self->value;
+}
+
+//  writes the data member ReturnedValue QV4::OptionalReturnedValue::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV421OptionalReturnedValue5value(
+    QV4::OptionalReturnedValue *self,
+    QV4::ReturnedValue value) {
+  self->value = value;
+}

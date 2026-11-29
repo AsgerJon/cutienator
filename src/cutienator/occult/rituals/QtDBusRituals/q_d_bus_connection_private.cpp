@@ -1165,3 +1165,254 @@ bool ritual_take_QDBusConnectionPrivate(
 
 #endif  // !defined(QT_BOOTSTRAPPED)
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_DBUS)
+#if !defined(QT_BOOTSTRAPPED)
+#include <QtCore/qatomic.h>
+#include <QtDBus/6.12.0/QtDBus/private/qdbusmetaobject_p.h>
+#include <QtDBus/6.12.0/QtDBus/private/qdbuspendingcall_p.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QAtomicInt QDBusConnectionPrivate::ref
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_22QDBusConnectionPrivate3ref(
+    QDBusConnectionPrivate *self) {
+  return &self->ref;
+}
+
+//  writes the data member QAtomicInt QDBusConnectionPrivate::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDBusConnectionPrivate3ref(
+    QDBusConnectionPrivate *self,
+    const QAtomicInt *value) {
+  self->ref = *value;
+}
+
+//  reads the data member QAtomicInt QDBusConnectionPrivate::capabilities
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_22QDBusConnectionPrivate12capabilities(
+    QDBusConnectionPrivate *self) {
+  return &self->capabilities;
+}
+
+//  writes the data member QAtomicInt QDBusConnectionPrivate::capabilities
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDBusConnectionPrivate12capabilities(
+    QDBusConnectionPrivate *self,
+    const QAtomicInt *value) {
+  self->capabilities = *value;
+}
+
+//  reads the data member QString QDBusConnectionPrivate::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QDBusConnectionPrivate4name(
+    QDBusConnectionPrivate *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString QDBusConnectionPrivate::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDBusConnectionPrivate4name(
+    QDBusConnectionPrivate *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member QString QDBusConnectionPrivate::baseService
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QDBusConnectionPrivate11baseService(
+    QDBusConnectionPrivate *self) {
+  return new QString(self->baseService);
+}
+
+//  writes the data member QString QDBusConnectionPrivate::baseService
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDBusConnectionPrivate11baseService(
+    QDBusConnectionPrivate *self,
+    const QString *value) {
+  self->baseService = *value;
+}
+
+//  reads the data member QStringList
+//      QDBusConnectionPrivate::serverConnectionNames
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_22QDBusConnectionPrivate21serverConnectionNames(
+    QDBusConnectionPrivate *self) {
+  return &self->serverConnectionNames;
+}
+
+//  writes the data member QStringList
+//      QDBusConnectionPrivate::serverConnectionNames
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDBusConnectionPrivate21serverConnectionNames(
+    QDBusConnectionPrivate *self,
+    const QList<QString> *value) {
+  self->serverConnectionNames = *value;
+}
+
+//  reads the data member ConnectionMode QDBusConnectionPrivate::mode
+extern "C" Q_DECL_EXPORT
+QDBusConnectionPrivate::ConnectionMode ritual_get_22QDBusConnectionPrivate4mode(
+    QDBusConnectionPrivate *self) {
+  return self->mode;
+}
+
+//  writes the data member ConnectionMode QDBusConnectionPrivate::mode
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDBusConnectionPrivate4mode(
+    QDBusConnectionPrivate *self,
+    QDBusConnectionPrivate::ConnectionMode value) {
+  self->mode = value;
+}
+
+//  reads the data member PendingMessageList
+//      QDBusConnectionPrivate::pendingMessages
+extern "C" Q_DECL_EXPORT
+QList<QDBusMessage> *ritual_get_22QDBusConnectionPrivate15pendingMessages(
+    QDBusConnectionPrivate *self) {
+  return &self->pendingMessages;
+}
+
+//  writes the data member PendingMessageList
+//      QDBusConnectionPrivate::pendingMessages
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDBusConnectionPrivate15pendingMessages(
+    QDBusConnectionPrivate *self,
+    const QList<QDBusMessage> *value) {
+  self->pendingMessages = *value;
+}
+
+//  reads the data member QDBusError QDBusConnectionPrivate::lastError
+extern "C" Q_DECL_EXPORT
+QDBusError *ritual_get_22QDBusConnectionPrivate9lastError(
+    QDBusConnectionPrivate *self) {
+  return &self->lastError;
+}
+
+//  writes the data member QDBusError QDBusConnectionPrivate::lastError
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDBusConnectionPrivate9lastError(
+    QDBusConnectionPrivate *self,
+    const QDBusError *value) {
+  self->lastError = *value;
+}
+
+//  reads the data member QStringList QDBusConnectionPrivate::serviceNames
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_22QDBusConnectionPrivate12serviceNames(
+    QDBusConnectionPrivate *self) {
+  return &self->serviceNames;
+}
+
+//  writes the data member QStringList QDBusConnectionPrivate::serviceNames
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDBusConnectionPrivate12serviceNames(
+    QDBusConnectionPrivate *self,
+    const QList<QString> *value) {
+  self->serviceNames = *value;
+}
+
+//  reads the data member ObjectTreeNode QDBusConnectionPrivate::rootNode
+extern "C" Q_DECL_EXPORT
+QDBusConnectionPrivate::ObjectTreeNode *ritual_get_22QDBusConnectionPrivate8rootNode(
+    QDBusConnectionPrivate *self) {
+  return &self->rootNode;
+}
+
+//  writes the data member ObjectTreeNode QDBusConnectionPrivate::rootNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDBusConnectionPrivate8rootNode(
+    QDBusConnectionPrivate *self,
+    const QDBusConnectionPrivate::ObjectTreeNode *value) {
+  self->rootNode = *value;
+}
+
+//  reads the data member MetaObjectHash
+//      QDBusConnectionPrivate::cachedMetaObjects
+extern "C" Q_DECL_EXPORT
+QHash<QString, QDBusMetaObject *> *ritual_get_22QDBusConnectionPrivate17cachedMetaObjects(
+    QDBusConnectionPrivate *self) {
+  return &self->cachedMetaObjects;
+}
+
+//  writes the data member MetaObjectHash
+//      QDBusConnectionPrivate::cachedMetaObjects
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDBusConnectionPrivate17cachedMetaObjects(
+    QDBusConnectionPrivate *self,
+    const QHash<QString, QDBusMetaObject *> *value) {
+  self->cachedMetaObjects = *value;
+}
+
+//  reads the data member PendingCallList
+//      QDBusConnectionPrivate::pendingCalls
+extern "C" Q_DECL_EXPORT
+QList<QDBusPendingCallPrivate *> *ritual_get_22QDBusConnectionPrivate12pendingCalls(
+    QDBusConnectionPrivate *self) {
+  return &self->pendingCalls;
+}
+
+//  writes the data member PendingCallList
+//      QDBusConnectionPrivate::pendingCalls
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDBusConnectionPrivate12pendingCalls(
+    QDBusConnectionPrivate *self,
+    const QList<QDBusPendingCallPrivate *> *value) {
+  self->pendingCalls = *value;
+}
+
+//  reads the data member bool
+//      QDBusConnectionPrivate::anonymousAuthenticationAllowed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QDBusConnectionPrivate30anonymousAuthenticationAllowed(
+    QDBusConnectionPrivate *self) {
+  return self->anonymousAuthenticationAllowed;
+}
+
+//  writes the data member bool
+//      QDBusConnectionPrivate::anonymousAuthenticationAllowed
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDBusConnectionPrivate30anonymousAuthenticationAllowed(
+    QDBusConnectionPrivate *self,
+    bool value) {
+  self->anonymousAuthenticationAllowed = value;
+}
+
+//  reads the data member bool QDBusConnectionPrivate::dispatchEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QDBusConnectionPrivate15dispatchEnabled(
+    QDBusConnectionPrivate *self) {
+  return self->dispatchEnabled;
+}
+
+//  writes the data member bool QDBusConnectionPrivate::dispatchEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDBusConnectionPrivate15dispatchEnabled(
+    QDBusConnectionPrivate *self,
+    bool value) {
+  self->dispatchEnabled = value;
+}
+
+//  reads the data member bool QDBusConnectionPrivate::isAuthenticated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QDBusConnectionPrivate15isAuthenticated(
+    QDBusConnectionPrivate *self) {
+  return self->isAuthenticated;
+}
+
+//  writes the data member bool QDBusConnectionPrivate::isAuthenticated
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDBusConnectionPrivate15isAuthenticated(
+    QDBusConnectionPrivate *self,
+    bool value) {
+  self->isAuthenticated = value;
+}
+
+#endif  // !defined(QT_BOOTSTRAPPED)
+#endif  // !defined(QT_NO_DBUS)

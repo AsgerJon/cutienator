@@ -132,6 +132,40 @@
     ],
     "ritual_drop_QDeclarativeGeoServiceProvider__QQmlListProperty_QDeclarativePluginParameter": [
       "nothing", "address"
+    ],
+    "ritual_get_30QDeclarativeGeoServiceProvider5name_": ["text", "address"],
+    "ritual_set_30QDeclarativeGeoServiceProvider5name_": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_30QDeclarativeGeoServiceProvider11parameters_": [
+      "address", "address"
+    ],
+    "ritual_set_30QDeclarativeGeoServiceProvider11parameters_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QDeclarativeGeoServiceProvider9complete_": [
+      "bool", "address"
+    ],
+    "ritual_set_30QDeclarativeGeoServiceProvider9complete_": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QDeclarativeGeoServiceProvider13experimental_": [
+      "bool", "address"
+    ],
+    "ritual_set_30QDeclarativeGeoServiceProvider13experimental_": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QDeclarativeGeoServiceProvider8locales_": [
+      "address", "address"
+    ],
+    "ritual_set_30QDeclarativeGeoServiceProvider8locales_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QDeclarativeGeoServiceProvider7prefer_": [
+      "address", "address"
+    ],
+    "ritual_set_30QDeclarativeGeoServiceProvider7prefer_": [
+      "nothing", "address", "address"
     ]
   }
 }

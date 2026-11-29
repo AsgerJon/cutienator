@@ -1428,3 +1428,113 @@ bool ritual_own_ZN17QIconModeViewBase15filterStartDragE6QFlagsIN2Qt10DropActionE
 
 #endif  // QT_CONFIG(listview)
 #endif  // QT_CONFIG(listview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(listview)
+#if QT_CONFIG(listview)
+#include <QtCore/qbitarray.h>
+
+#if QT_CONFIG(draganddrop)
+//  QIconModeViewBase::QIconModeViewBase(const QIconModeViewBase &other)
+extern "C" Q_DECL_EXPORT
+QIconModeViewBase *ritual_ZN17QIconModeViewBaseC1ERKS_(
+    const QIconModeViewBase *other) {
+  return new QIconModeViewBase(*other);
+}
+#endif  // QT_CONFIG(draganddrop)
+
+//  reads the data member QBspTree QIconModeViewBase::tree
+extern "C" Q_DECL_EXPORT
+QBspTree *ritual_get_17QIconModeViewBase4tree(QIconModeViewBase *self) {
+  return &self->tree;
+}
+
+//  writes the data member QBspTree QIconModeViewBase::tree
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QIconModeViewBase4tree(
+    QIconModeViewBase *self,
+    const QBspTree *value) {
+  self->tree = *value;
+}
+
+//  reads the data member QList<QListViewItem> QIconModeViewBase::items
+extern "C" Q_DECL_EXPORT
+QList<QListViewItem> *ritual_get_17QIconModeViewBase5items(
+    QIconModeViewBase *self) {
+  return &self->items;
+}
+
+//  writes the data member QList<QListViewItem> QIconModeViewBase::items
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QIconModeViewBase5items(
+    QIconModeViewBase *self,
+    const QList<QListViewItem> *value) {
+  self->items = *value;
+}
+
+//  reads the data member QBitArray QIconModeViewBase::moved
+extern "C" Q_DECL_EXPORT
+QBitArray *ritual_get_17QIconModeViewBase5moved(QIconModeViewBase *self) {
+  return &self->moved;
+}
+
+//  writes the data member QBitArray QIconModeViewBase::moved
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QIconModeViewBase5moved(
+    QIconModeViewBase *self,
+    const QBitArray *value) {
+  self->moved = *value;
+}
+
+//  reads the data member QList<QModelIndex> QIconModeViewBase::draggedItems
+extern "C" Q_DECL_EXPORT
+QList<QModelIndex> *ritual_get_17QIconModeViewBase12draggedItems(
+    QIconModeViewBase *self) {
+  return &self->draggedItems;
+}
+
+//  writes the data member QList<QModelIndex> QIconModeViewBase::draggedItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QIconModeViewBase12draggedItems(
+    QIconModeViewBase *self,
+    const QList<QModelIndex> *value) {
+  self->draggedItems = *value;
+}
+
+//  reads the data member QPoint QIconModeViewBase::draggedItemsPos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_17QIconModeViewBase15draggedItemsPos(
+    QIconModeViewBase *self) {
+  return &self->draggedItemsPos;
+}
+
+//  writes the data member QPoint QIconModeViewBase::draggedItemsPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QIconModeViewBase15draggedItemsPos(
+    QIconModeViewBase *self,
+    const QPoint *value) {
+  self->draggedItemsPos = *value;
+}
+
+//  reads the data member QList<QModelIndex> *
+//      QIconModeViewBase::interSectingVector
+extern "C" Q_DECL_EXPORT
+QList<QModelIndex> *ritual_get_17QIconModeViewBase18interSectingVector(
+    QIconModeViewBase *self) {
+  return self->interSectingVector;
+}
+
+//  writes the data member QList<QModelIndex> *
+//      QIconModeViewBase::interSectingVector
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QIconModeViewBase18interSectingVector(
+    QIconModeViewBase *self,
+    QList<QModelIndex> *value) {
+  self->interSectingVector = value;
+}
+
+#endif  // QT_CONFIG(listview)
+#endif  // QT_CONFIG(listview)

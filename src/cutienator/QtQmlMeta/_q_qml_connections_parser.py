@@ -16,6 +16,9 @@ from typing import TYPE_CHECKING
 
 from ..QtQml import QQmlCustomParser
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
 
 class QQmlConnectionsParser(QQmlCustomParser):
   """
@@ -52,6 +55,11 @@ class QQmlConnectionsParser(QQmlCustomParser):
     Python removes its C++ QQmlConnectionsParser by it, and has no other use
     for it.
 
+  What has no ritual
+  ------------------
+
+  2 of the 5 functions Qt declares: 2 leans on 'QQmlConnectionsParser.
+
   What to expect
   --------------
 
@@ -64,6 +72,9 @@ class QQmlConnectionsParser(QQmlCustomParser):
     is as in C++.
   - A function giving a QQmlConnectionsParser back gives a copy the ritual
     made for Python, in a new cute QQmlConnectionsParser.
+  - Each name of Qt's QQmlConnectionsParser that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -110,6 +121,39 @@ class QQmlConnectionsParser(QQmlCustomParser):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    - Qt's 'QQmlConnectionsParser::QQmlConnectionsParser()': leans on
+      'QQmlConnectionsParser::applyBindings(QObject*,
+      QQmlRefPointer<QV4::ExecutableCompilationUnit> const&,
+      QList<QV4::CompiledData::Binding const*> const&)', which Qt's source
+      does not mark for use from outside Qt and has no code for that could be
+      taken.
+    - Qt's 'QQmlConnectionsParser::QQmlConnectionsParser(const
+      QQmlConnectionsParser &other)': leans on
+      'QQmlConnectionsParser::applyBindings(QObject*,
+      QQmlRefPointer<QV4::ExecutableCompilationUnit> const&,
+      QList<QV4::CompiledData::Binding const*> const&)', which Qt's source
+      does not mark for use from outside Qt and has no code for that could be
+      taken.
+    """
+    raise NotImplementedError(
+        "'QQmlConnectionsParser.__init__' has no cute function yet. Qt's "
+        "'QQmlConnectionsParser::QQmlConnectionsParser()': leans on "
+        "'QQmlConnectionsParser::applyBindings(QObject*, "
+        "QQmlRefPointer<QV4::ExecutableCompilationUnit> const&, "
+        "QList<QV4::CompiledData::Binding const*> const&)', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken. Qt's "
+        "'QQmlConnectionsParser::QQmlConnectionsParser(const "
+        "QQmlConnectionsParser &other)': leans on "
+        "'QQmlConnectionsParser::applyBindings(QObject*, "
+        "QQmlRefPointer<QV4::ExecutableCompilationUnit> const&, "
+        "QList<QV4::CompiledData::Binding const*> const&)', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

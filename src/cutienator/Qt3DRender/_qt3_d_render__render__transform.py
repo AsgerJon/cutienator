@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -48,7 +50,10 @@ class Transform(Qt3DRender.Render.BackendNode):
   that Python can call so far, 9 names in all: 'cleanup', 'transformMatrix',
   'hasViewMatrix', 'viewMatrix', 'scale', 'rotation', 'translation',
   'syncFromFrontEnd', 'updateMatrix'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's Qt3DRender::Render::Transform that
+  Python can read are attributes, 6 in all: 'm_hasViewMatrix',
+  'm_viewMatrix', 'm_transformMatrix', 'm_rotation', 'm_scale',
+  'm_translation'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -80,12 +85,118 @@ class Transform(Qt3DRender.Render.BackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::Transform, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_hasViewMatrix = Field()
+  m_viewMatrix = Field()
+  m_transformMatrix = Field()
+  m_rotation = Field()
+  m_scale = Field()
+  m_translation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_hasViewMatrix.GET
+  def _getM_hasViewMatrix(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Render::Transform::m_hasViewMatrix'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::Render::Transform::m_hasViewMatrix
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render9Transform15m_hasViewMatrix',
+    )
+
+  @m_viewMatrix.GET
+  def _getM_viewMatrix(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'Matrix4x4
+    Qt3DRender::Render::Transform::m_viewMatrix' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::Transform. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Matrix4x4
+    #      Qt3DRender::Render::Transform::m_viewMatrix
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render9Transform12m_viewMatrix',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteInside(address, self)
+
+  @m_transformMatrix.GET
+  def _getM_transformMatrix(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'Matrix4x4
+    Qt3DRender::Render::Transform::m_transformMatrix' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::Transform. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Matrix4x4
+    #      Qt3DRender::Render::Transform::m_transformMatrix
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render9Transform17m_transformMatrix',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteInside(address, self)
+
+  @m_rotation.GET
+  def _getM_rotation(self) -> QQuaternion:
+    """
+    Reads Qt's data member 'QQuaternion
+    Qt3DRender::Render::Transform::m_rotation' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DRender::Render::Transform. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QQuaternion
+    #      Qt3DRender::Render::Transform::m_rotation
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render9Transform10m_rotation',
+    )
+    from ..QtGui import QQuaternion
+    return QQuaternion._cuteInside(address, self)
+
+  @m_scale.GET
+  def _getM_scale(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D Qt3DRender::Render::Transform::m_scale'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DRender::Render::Transform. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QVector3D Qt3DRender::Render::Transform::m_scale
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render9Transform7m_scale',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_translation.GET
+  def _getM_translation(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    Qt3DRender::Render::Transform::m_translation' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::Transform. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector3D
+    #      Qt3DRender::Render::Transform::m_translation
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render9Transform13m_translation',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
 
   def transformMatrix(self) -> QMatrix4x4:
     """
@@ -205,6 +316,106 @@ class Transform(Qt3DRender.Render.BackendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_hasViewMatrix.SET
+  def _setM_hasViewMatrix(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Render::Transform::m_hasViewMatrix'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasViewMatrix', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::Render::Transform::m_hasViewMatrix
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render9Transform15m_hasViewMatrix', value,
+    )
+
+  @m_viewMatrix.SET
+  def _setM_viewMatrix(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'Matrix4x4
+    Qt3DRender::Render::Transform::m_viewMatrix'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if not isinstance(value, QMatrix4x4):
+      raise TypeException('m_viewMatrix', value, QMatrix4x4)
+    #  writes the data member Matrix4x4
+    #      Qt3DRender::Render::Transform::m_viewMatrix
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render9Transform12m_viewMatrix',
+        self._valueOf(value),
+    )
+
+  @m_transformMatrix.SET
+  def _setM_transformMatrix(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'Matrix4x4
+    Qt3DRender::Render::Transform::m_transformMatrix'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if not isinstance(value, QMatrix4x4):
+      raise TypeException('m_transformMatrix', value, QMatrix4x4)
+    #  writes the data member Matrix4x4
+    #      Qt3DRender::Render::Transform::m_transformMatrix
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render9Transform17m_transformMatrix',
+        self._valueOf(value),
+    )
+
+  @m_rotation.SET
+  def _setM_rotation(self, value: QQuaternion) -> None:
+    """
+    Writes Qt's data member 'QQuaternion
+    Qt3DRender::Render::Transform::m_rotation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QQuaternion
+    if not isinstance(value, QQuaternion):
+      raise TypeException('m_rotation', value, QQuaternion)
+    #  writes the data member QQuaternion
+    #      Qt3DRender::Render::Transform::m_rotation
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render9Transform10m_rotation',
+        self._valueOf(value),
+    )
+
+  @m_scale.SET
+  def _setM_scale(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    Qt3DRender::Render::Transform::m_scale'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_scale', value, QVector3D)
+    #  writes the data member QVector3D
+    #      Qt3DRender::Render::Transform::m_scale
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render9Transform7m_scale',
+        self._valueOf(value),
+    )
+
+  @m_translation.SET
+  def _setM_translation(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    Qt3DRender::Render::Transform::m_translation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_translation', value, QVector3D)
+    #  writes the data member QVector3D
+    #      Qt3DRender::Render::Transform::m_translation
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render9Transform13m_translation',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

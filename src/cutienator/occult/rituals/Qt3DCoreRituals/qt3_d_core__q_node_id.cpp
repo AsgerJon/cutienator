@@ -75,3 +75,65 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN8Qt3DCore7QNodeIdD1Ev(Qt3DCore::QNodeId *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  Qt3DCore::QNodeId::QNodeId(const Qt3DCore::QNodeId &other)
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_ZN8Qt3DCore7QNodeIdC1ERKS0_(
+    const Qt3DCore::QNodeId *other) {
+  return new Qt3DCore::QNodeId(*other);
+}
+
+//  reads the data member quint64 Qt3DCore::QNodeId::m_id
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_8Qt3DCore7QNodeId4m_id(Qt3DCore::QNodeId *self) {
+  return self->m_id;
+}
+
+//  writes the data member quint64 Qt3DCore::QNodeId::m_id
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore7QNodeId4m_id(
+    Qt3DCore::QNodeId *self,
+    quint64 value) {
+  self->m_id = value;
+}
+
+//  QList<Qt3DCore::QNodeId>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_list_make_Qt3DCore__QNodeId() {
+  return new QList<Qt3DCore::QNodeId>();
+}
+
+//  void QList<Qt3DCore::QNodeId>::append(const Qt3DCore::QNodeId &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DCore__QNodeId(
+    QList<Qt3DCore::QNodeId> *self,
+    const Qt3DCore::QNodeId *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<Qt3DCore::QNodeId>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DCore__QNodeId(
+    const QList<Qt3DCore::QNodeId> *self) {
+  return self->size();
+}
+
+//  const Qt3DCore::QNodeId &QList<Qt3DCore::QNodeId>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_list_at_Qt3DCore__QNodeId(
+    const QList<Qt3DCore::QNodeId> *self,
+    long long index) {
+  return new Qt3DCore::QNodeId(self->at(index));
+}
+
+//  QList<Qt3DCore::QNodeId>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DCore__QNodeId(QList<Qt3DCore::QNodeId> *self) {
+  delete self;
+}

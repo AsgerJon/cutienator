@@ -25,3 +25,54 @@ void ritual_ZN10Qt3DRender16QShaderGeneratorD1Ev(
     Qt3DRender::QShaderGenerator *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DRender/6.12.0/Qt3DRender/private/qshadergraph_p.h>
+#include <Qt3DRender/6.12.0/Qt3DRender/private/qshaderformat_p.h>
+
+//  Qt3DRender::QShaderGenerator::QShaderGenerator()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderGenerator *ritual_ZN10Qt3DRender16QShaderGeneratorC1Ev() {
+  return new Qt3DRender::QShaderGenerator();
+}
+
+//  Qt3DRender::QShaderGenerator::QShaderGenerator(const
+//      Qt3DRender::QShaderGenerator &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderGenerator *ritual_ZN10Qt3DRender16QShaderGeneratorC1ERKS0_(
+    const Qt3DRender::QShaderGenerator *other) {
+  return new Qt3DRender::QShaderGenerator(*other);
+}
+
+//  reads the data member QShaderGraph Qt3DRender::QShaderGenerator::graph
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderGraph *ritual_get_10Qt3DRender16QShaderGenerator5graph(
+    Qt3DRender::QShaderGenerator *self) {
+  return &self->graph;
+}
+
+//  writes the data member QShaderGraph Qt3DRender::QShaderGenerator::graph
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender16QShaderGenerator5graph(
+    Qt3DRender::QShaderGenerator *self,
+    const Qt3DRender::QShaderGraph *value) {
+  self->graph = *value;
+}
+
+//  reads the data member QShaderFormat Qt3DRender::QShaderGenerator::format
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderFormat *ritual_get_10Qt3DRender16QShaderGenerator6format(
+    Qt3DRender::QShaderGenerator *self) {
+  return &self->format;
+}
+
+//  writes the data member QShaderFormat Qt3DRender::QShaderGenerator::format
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender16QShaderGenerator6format(
+    Qt3DRender::QShaderGenerator *self,
+    const Qt3DRender::QShaderFormat *value) {
+  self->format = *value;
+}

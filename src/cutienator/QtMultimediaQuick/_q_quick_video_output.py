@@ -15,10 +15,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import Qt
+from ..QtMultimedia import QtVideo
 from ..QtQuick import QQuickItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -65,6 +69,12 @@ class QQuickVideoOutput(QQuickItem):
   'updateGeometry', 'adjustedViewport', 'setFrame', 'initRhiForSink',
   'updateHdr', 'disconnectWindowConnections', '_q_newFrame',
   '_q_updateGeometry'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQuickVideoOutput that Python can read are
+  attributes, 15 in all: 'm_nativeSize', 'm_geometryDirty', 'm_lastRect',
+  'm_contentRect', 'm_orientation', 'm_mirrored',
+  'm_frameDisplayingRotation', 'm_aspectRatioMode', 'm_sink',
+  'm_videoFormat', 'm_frame', 'm_frameChanged', 'm_renderedRect',
+  'm_sourceTextureRect', 'm_endOfStreamPolicy'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -196,12 +206,220 @@ class QQuickVideoOutput(QQuickItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickVideoOutput, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_nativeSize = Field()
+  m_geometryDirty = Field()
+  m_lastRect = Field()
+  m_contentRect = Field()
+  m_orientation = Field()
+  m_mirrored = Field()
+  m_frameDisplayingRotation = Field()
+  m_aspectRatioMode = Field()
+  m_sink = Field()
+  m_videoFormat = Field()
+  m_frame = Field()
+  m_frameChanged = Field()
+  m_renderedRect = Field()
+  m_sourceTextureRect = Field()
+  m_endOfStreamPolicy = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_nativeSize.GET
+  def _getM_nativeSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QQuickVideoOutput::m_nativeSize' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickVideoOutput. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSize QQuickVideoOutput::m_nativeSize
+    address = self.uglySide.call(
+        'ritual_get_17QQuickVideoOutput12m_nativeSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_geometryDirty.GET
+  def _getM_geometryDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickVideoOutput::m_geometryDirty'.
+    """
+    #  reads the data member bool QQuickVideoOutput::m_geometryDirty
+    return self.uglySide.call(
+        'ritual_get_17QQuickVideoOutput15m_geometryDirty',
+    )
+
+  @m_lastRect.GET
+  def _getM_lastRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QQuickVideoOutput::m_lastRect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickVideoOutput. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRectF QQuickVideoOutput::m_lastRect
+    address = self.uglySide.call(
+        'ritual_get_17QQuickVideoOutput10m_lastRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_contentRect.GET
+  def _getM_contentRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QQuickVideoOutput::m_contentRect' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickVideoOutput. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRectF QQuickVideoOutput::m_contentRect
+    address = self.uglySide.call(
+        'ritual_get_17QQuickVideoOutput13m_contentRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_orientation.GET
+  def _getM_orientation(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickVideoOutput::m_orientation'.
+    """
+    #  reads the data member int QQuickVideoOutput::m_orientation
+    return self.uglySide.call(
+        'ritual_get_17QQuickVideoOutput13m_orientation',
+    )
+
+  @m_mirrored.GET
+  def _getM_mirrored(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickVideoOutput::m_mirrored'.
+    """
+    #  reads the data member bool QQuickVideoOutput::m_mirrored
+    return self.uglySide.call('ritual_get_17QQuickVideoOutput10m_mirrored')
+
+  @m_frameDisplayingRotation.GET
+  def _getM_frameDisplayingRotation(self) -> QtVideo.Rotation:
+    """
+    Reads Qt's data member 'QtVideo::Rotation
+    QQuickVideoOutput::m_frameDisplayingRotation'.
+    """
+    #  reads the data member QtVideo::Rotation
+    #      QQuickVideoOutput::m_frameDisplayingRotation
+    return QtVideo.Rotation(self.uglySide.call(
+        'ritual_get_17QQuickVideoOutput25m_frameDisplayingRotation',
+    ))
+
+  @m_aspectRatioMode.GET
+  def _getM_aspectRatioMode(self) -> Qt.AspectRatioMode:
+    """
+    Reads Qt's data member 'Qt::AspectRatioMode
+    QQuickVideoOutput::m_aspectRatioMode'.
+    """
+    #  reads the data member Qt::AspectRatioMode
+    #      QQuickVideoOutput::m_aspectRatioMode
+    return Qt.AspectRatioMode(self.uglySide.call(
+        'ritual_get_17QQuickVideoOutput17m_aspectRatioMode',
+    ))
+
+  @m_sink.GET
+  def _getM_sink(self) -> Optional[QVideoSink]:
+    """
+    Reads Qt's data member 'QVideoSink * QQuickVideoOutput::m_sink'.
+    """
+    #  reads the data member QVideoSink * QQuickVideoOutput::m_sink
+    address = self.uglySide.call('ritual_get_17QQuickVideoOutput6m_sink')
+    from ..QtMultimedia import QVideoSink
+    return QVideoSink._cuteAt(address)
+
+  @m_videoFormat.GET
+  def _getM_videoFormat(self) -> QVideoFrameFormat:
+    """
+    Reads Qt's data member 'QVideoFrameFormat
+    QQuickVideoOutput::m_videoFormat' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickVideoOutput. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVideoFrameFormat
+    #      QQuickVideoOutput::m_videoFormat
+    address = self.uglySide.call(
+        'ritual_get_17QQuickVideoOutput13m_videoFormat',
+    )
+    from ..QtMultimedia import QVideoFrameFormat
+    return QVideoFrameFormat._cuteInside(address, self)
+
+  @m_frame.GET
+  def _getM_frame(self) -> QVideoFrame:
+    """
+    Reads Qt's data member 'QVideoFrame QQuickVideoOutput::m_frame' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickVideoOutput. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVideoFrame QQuickVideoOutput::m_frame
+    address = self.uglySide.call('ritual_get_17QQuickVideoOutput7m_frame')
+    from ..QtMultimedia import QVideoFrame
+    return QVideoFrame._cuteInside(address, self)
+
+  @m_frameChanged.GET
+  def _getM_frameChanged(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickVideoOutput::m_frameChanged'.
+    """
+    #  reads the data member bool QQuickVideoOutput::m_frameChanged
+    return self.uglySide.call(
+        'ritual_get_17QQuickVideoOutput14m_frameChanged',
+    )
+
+  @m_renderedRect.GET
+  def _getM_renderedRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QQuickVideoOutput::m_renderedRect' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickVideoOutput. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRectF QQuickVideoOutput::m_renderedRect
+    address = self.uglySide.call(
+        'ritual_get_17QQuickVideoOutput14m_renderedRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_sourceTextureRect.GET
+  def _getM_sourceTextureRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QQuickVideoOutput::m_sourceTextureRect' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickVideoOutput. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRectF QQuickVideoOutput::m_sourceTextureRect
+    address = self.uglySide.call(
+        'ritual_get_17QQuickVideoOutput19m_sourceTextureRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_endOfStreamPolicy.GET
+  def _getM_endOfStreamPolicy(self) -> EndOfStreamPolicy:
+    """
+    Reads Qt's data member 'QQuickVideoOutput::EndOfStreamPolicy
+    QQuickVideoOutput::m_endOfStreamPolicy'.
+    """
+    #  reads the data member EndOfStreamPolicy
+    #      QQuickVideoOutput::m_endOfStreamPolicy
+    return QQuickVideoOutput.EndOfStreamPolicy(self.uglySide.call(
+        'ritual_get_17QQuickVideoOutput19m_endOfStreamPolicy',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -378,6 +596,222 @@ class QQuickVideoOutput(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_nativeSize.SET
+  def _setM_nativeSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QQuickVideoOutput::m_nativeSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_nativeSize', value, QSize)
+    #  writes the data member QSize QQuickVideoOutput::m_nativeSize
+    self.uglySide.call(
+        'ritual_set_17QQuickVideoOutput12m_nativeSize', self._valueOf(value),
+    )
+
+  @m_geometryDirty.SET
+  def _setM_geometryDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickVideoOutput::m_geometryDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_geometryDirty', value, bool)
+    #  writes the data member bool QQuickVideoOutput::m_geometryDirty
+    self.uglySide.call(
+        'ritual_set_17QQuickVideoOutput15m_geometryDirty', value,
+    )
+
+  @m_lastRect.SET
+  def _setM_lastRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QQuickVideoOutput::m_lastRect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_lastRect', value, QRectF)
+    #  writes the data member QRectF QQuickVideoOutput::m_lastRect
+    self.uglySide.call(
+        'ritual_set_17QQuickVideoOutput10m_lastRect', self._valueOf(value),
+    )
+
+  @m_contentRect.SET
+  def _setM_contentRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QQuickVideoOutput::m_contentRect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_contentRect', value, QRectF)
+    #  writes the data member QRectF QQuickVideoOutput::m_contentRect
+    self.uglySide.call(
+        'ritual_set_17QQuickVideoOutput13m_contentRect',
+        self._valueOf(value),
+    )
+
+  @m_orientation.SET
+  def _setM_orientation(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickVideoOutput::m_orientation'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_orientation', value, int)
+    #  writes the data member int QQuickVideoOutput::m_orientation
+    self.uglySide.call(
+        'ritual_set_17QQuickVideoOutput13m_orientation', value,
+    )
+
+  @m_mirrored.SET
+  def _setM_mirrored(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickVideoOutput::m_mirrored'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_mirrored', value, bool)
+    #  writes the data member bool QQuickVideoOutput::m_mirrored
+    self.uglySide.call('ritual_set_17QQuickVideoOutput10m_mirrored', value)
+
+  @m_frameDisplayingRotation.SET
+  def _setM_frameDisplayingRotation(self, value: QtVideo.Rotation) -> None:
+    """
+    Writes Qt's data member 'QtVideo::Rotation
+    QQuickVideoOutput::m_frameDisplayingRotation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtVideo.Rotation):
+      raise TypeException(
+          'm_frameDisplayingRotation', value, QtVideo.Rotation)
+    #  writes the data member QtVideo::Rotation
+    #      QQuickVideoOutput::m_frameDisplayingRotation
+    self.uglySide.call(
+        'ritual_set_17QQuickVideoOutput25m_frameDisplayingRotation',
+        value.value,
+    )
+
+  @m_aspectRatioMode.SET
+  def _setM_aspectRatioMode(self, value: Qt.AspectRatioMode) -> None:
+    """
+    Writes Qt's data member 'Qt::AspectRatioMode
+    QQuickVideoOutput::m_aspectRatioMode'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.AspectRatioMode):
+      raise TypeException('m_aspectRatioMode', value, Qt.AspectRatioMode)
+    #  writes the data member Qt::AspectRatioMode
+    #      QQuickVideoOutput::m_aspectRatioMode
+    self.uglySide.call(
+        'ritual_set_17QQuickVideoOutput17m_aspectRatioMode', value.value,
+    )
+
+  @m_sink.SET
+  def _setM_sink(self, value: QVideoSink) -> None:
+    """
+    Writes Qt's data member 'QVideoSink * QQuickVideoOutput::m_sink'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtMultimedia import QVideoSink
+    if not isinstance(value, (QVideoSink, NoneType)):
+      raise TypeException('m_sink', value, QVideoSink, NoneType)
+    #  writes the data member QVideoSink * QQuickVideoOutput::m_sink
+    self.uglySide.call(
+        'ritual_set_17QQuickVideoOutput6m_sink', self._addressOf(value),
+    )
+
+  @m_videoFormat.SET
+  def _setM_videoFormat(self, value: QVideoFrameFormat) -> None:
+    """
+    Writes Qt's data member 'QVideoFrameFormat
+    QQuickVideoOutput::m_videoFormat'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtMultimedia import QVideoFrameFormat
+    if not isinstance(value, QVideoFrameFormat):
+      raise TypeException('m_videoFormat', value, QVideoFrameFormat)
+    #  writes the data member QVideoFrameFormat
+    #      QQuickVideoOutput::m_videoFormat
+    self.uglySide.call(
+        'ritual_set_17QQuickVideoOutput13m_videoFormat',
+        self._valueOf(value),
+    )
+
+  @m_frame.SET
+  def _setM_frame(self, value: QVideoFrame) -> None:
+    """
+    Writes Qt's data member 'QVideoFrame QQuickVideoOutput::m_frame'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtMultimedia import QVideoFrame
+    if not isinstance(value, QVideoFrame):
+      raise TypeException('m_frame', value, QVideoFrame)
+    #  writes the data member QVideoFrame QQuickVideoOutput::m_frame
+    self.uglySide.call(
+        'ritual_set_17QQuickVideoOutput7m_frame', self._valueOf(value),
+    )
+
+  @m_frameChanged.SET
+  def _setM_frameChanged(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickVideoOutput::m_frameChanged'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_frameChanged', value, bool)
+    #  writes the data member bool QQuickVideoOutput::m_frameChanged
+    self.uglySide.call(
+        'ritual_set_17QQuickVideoOutput14m_frameChanged', value,
+    )
+
+  @m_renderedRect.SET
+  def _setM_renderedRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QQuickVideoOutput::m_renderedRect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_renderedRect', value, QRectF)
+    #  writes the data member QRectF QQuickVideoOutput::m_renderedRect
+    self.uglySide.call(
+        'ritual_set_17QQuickVideoOutput14m_renderedRect',
+        self._valueOf(value),
+    )
+
+  @m_sourceTextureRect.SET
+  def _setM_sourceTextureRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QQuickVideoOutput::m_sourceTextureRect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_sourceTextureRect', value, QRectF)
+    #  writes the data member QRectF QQuickVideoOutput::m_sourceTextureRect
+    self.uglySide.call(
+        'ritual_set_17QQuickVideoOutput19m_sourceTextureRect',
+        self._valueOf(value),
+    )
+
+  @m_endOfStreamPolicy.SET
+  def _setM_endOfStreamPolicy(self, value: EndOfStreamPolicy) -> None:
+    """
+    Writes Qt's data member 'QQuickVideoOutput::EndOfStreamPolicy
+    QQuickVideoOutput::m_endOfStreamPolicy'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickVideoOutput.EndOfStreamPolicy):
+      raise TypeException(
+          'm_endOfStreamPolicy', value, QQuickVideoOutput.EndOfStreamPolicy)
+    #  writes the data member EndOfStreamPolicy
+    #      QQuickVideoOutput::m_endOfStreamPolicy
+    self.uglySide.call(
+        'ritual_set_17QQuickVideoOutput19m_endOfStreamPolicy', value.value,
+    )
 
   @overload(FillMode)
   def setFillMode(self, mode: FillMode) -> None:

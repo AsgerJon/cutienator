@@ -116,3 +116,38 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN22QColorTransformPrivateD1Ev(QColorTransformPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/6.12.0/QtGui/private/qcolormatrix_p.h>
+
+//  QColorTransformPrivate::QColorTransformPrivate()
+extern "C" Q_DECL_EXPORT
+QColorTransformPrivate *ritual_ZN22QColorTransformPrivateC1Ev() {
+  return new QColorTransformPrivate();
+}
+
+//  QColorTransformPrivate::QColorTransformPrivate(const
+//      QColorTransformPrivate &other)
+extern "C" Q_DECL_EXPORT
+QColorTransformPrivate *ritual_ZN22QColorTransformPrivateC1ERKS_(
+    const QColorTransformPrivate *other) {
+  return new QColorTransformPrivate(*other);
+}
+
+//  reads the data member QColorMatrix QColorTransformPrivate::colorMatrix
+extern "C" Q_DECL_EXPORT
+QColorMatrix *ritual_get_22QColorTransformPrivate11colorMatrix(
+    QColorTransformPrivate *self) {
+  return &self->colorMatrix;
+}
+
+//  writes the data member QColorMatrix QColorTransformPrivate::colorMatrix
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QColorTransformPrivate11colorMatrix(
+    QColorTransformPrivate *self,
+    const QColorMatrix *value) {
+  self->colorMatrix = *value;
+}

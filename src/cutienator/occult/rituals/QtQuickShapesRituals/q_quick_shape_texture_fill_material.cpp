@@ -333,3 +333,41 @@ QSGMaterialShader *ritual_own_ZNK30QQuickShapeTextureFillMaterial12createShaderE
     QSGRendererInterface::RenderMode renderMode) {
   return self->QQuickShapeTextureFillMaterial::createShader(renderMode);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickShapeGenericStrokeFillNode *
+//      QQuickShapeTextureFillMaterial::m_node
+extern "C" Q_DECL_EXPORT
+QQuickShapeGenericStrokeFillNode *ritual_get_30QQuickShapeTextureFillMaterial6m_node(
+    QQuickShapeTextureFillMaterial *self) {
+  return self->m_node;
+}
+
+//  writes the data member QQuickShapeGenericStrokeFillNode *
+//      QQuickShapeTextureFillMaterial::m_node
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickShapeTextureFillMaterial6m_node(
+    QQuickShapeTextureFillMaterial *self,
+    QQuickShapeGenericStrokeFillNode *value) {
+  self->m_node = value;
+}
+
+//  reads the data member QSGPlainTexture *
+//      QQuickShapeTextureFillMaterial::m_dummyTexture
+extern "C" Q_DECL_EXPORT
+QSGPlainTexture *ritual_get_30QQuickShapeTextureFillMaterial14m_dummyTexture(
+    QQuickShapeTextureFillMaterial *self) {
+  return self->m_dummyTexture;
+}
+
+//  writes the data member QSGPlainTexture *
+//      QQuickShapeTextureFillMaterial::m_dummyTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickShapeTextureFillMaterial14m_dummyTexture(
+    QQuickShapeTextureFillMaterial *self,
+    QSGPlainTexture *value) {
+  self->m_dummyTexture = value;
+}

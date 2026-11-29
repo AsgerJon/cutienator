@@ -36,6 +36,46 @@
     ],
     "ritual_ZN30QRhiResourceUpdateBatchPrivate8BufferOpD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN30QRhiResourceUpdateBatchPrivate8BufferOpC1Ev": ["address"],
+    "ritual_ZN30QRhiResourceUpdateBatchPrivate8BufferOpC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_30QRhiResourceUpdateBatchPrivate8BufferOp4type": [
+      "int", "address"
+    ],
+    "ritual_set_30QRhiResourceUpdateBatchPrivate8BufferOp4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QRhiResourceUpdateBatchPrivate8BufferOp3buf": [
+      "address", "address"
+    ],
+    "ritual_set_30QRhiResourceUpdateBatchPrivate8BufferOp3buf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QRhiResourceUpdateBatchPrivate8BufferOp6offset": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_30QRhiResourceUpdateBatchPrivate8BufferOp6offset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_30QRhiResourceUpdateBatchPrivate8BufferOp4data": [
+      "address", "address"
+    ],
+    "ritual_set_30QRhiResourceUpdateBatchPrivate8BufferOp4data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QRhiResourceUpdateBatchPrivate8BufferOp8readSize": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_30QRhiResourceUpdateBatchPrivate8BufferOp8readSize": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_30QRhiResourceUpdateBatchPrivate8BufferOp6result": [
+      "address", "address"
+    ],
+    "ritual_set_30QRhiResourceUpdateBatchPrivate8BufferOp6result": [
+      "nothing", "address", "address"
     ]
   }
 }

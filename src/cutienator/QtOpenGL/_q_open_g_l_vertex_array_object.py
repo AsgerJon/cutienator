@@ -11,6 +11,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -95,7 +97,9 @@ class QOpenGLVertexArrayObject(QObject):
 
     Every function of Qt's QOpenGLVertexArrayObject::Binder that has a ritual
     and that Python can call so far, 2 names in all: 'release', 'rebind'. It
-    can be made from Python, in 1 way; see '__init__'.
+    can be made from Python, in 1 way; see '__init__'. The data members of
+    Qt's QOpenGLVertexArrayObject::Binder that Python can read are
+    attributes, 1 in all: 'vao'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -151,6 +155,13 @@ class QOpenGLVertexArrayObject(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QOpenGLVertexArrayObject::Binder, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    vao = Field()
 
     #  Virtual Variables
 
@@ -158,9 +169,38 @@ class QOpenGLVertexArrayObject(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @vao.GET
+    def _getVao(self) -> Optional[QOpenGLVertexArrayObject]:
+      """
+      Reads Qt's data member 'QOpenGLVertexArrayObject *
+      QOpenGLVertexArrayObject::Binder::vao'.
+      """
+      #  reads the data member QOpenGLVertexArrayObject *
+      #      QOpenGLVertexArrayObject::Binder::vao
+      address = self.uglySide.call(
+          'ritual_get_24QOpenGLVertexArrayObject6Binder3vao',
+      )
+      return QOpenGLVertexArrayObject._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @vao.SET
+    def _setVao(self, value: QOpenGLVertexArrayObject) -> None:
+      """
+      Writes Qt's data member 'QOpenGLVertexArrayObject *
+      QOpenGLVertexArrayObject::Binder::vao'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (QOpenGLVertexArrayObject, NoneType)):
+        raise TypeException('vao', value, QOpenGLVertexArrayObject, NoneType)
+      #  writes the data member QOpenGLVertexArrayObject *
+      #      QOpenGLVertexArrayObject::Binder::vao
+      self.uglySide.call(
+          'ritual_set_24QOpenGLVertexArrayObject6Binder3vao',
+          self._addressOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

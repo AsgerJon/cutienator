@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from . import QAbstractProtobufSerializer, QtProtobufPrivate
@@ -48,7 +50,9 @@ class QProtobufDeserializerBase(CuteMixin, metaclass=MetaCute):
   Python can call so far, 6 names in all: 'clearCachedValue', 'setError',
   'deserializeMessageField', 'deserializeEnum', 'nextFieldIndex',
   'deserializeScalarField'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QProtobufDeserializerBase that Python can read are attributes, 2 in all:
+  'm_cachedPropertyValue', 'm_cachedIndex'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -140,6 +144,13 @@ class QProtobufDeserializerBase(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QProtobufDeserializerBase, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_cachedPropertyValue = Field()
+  m_cachedIndex = Field()
 
   #  Virtual Variables
 
@@ -147,9 +158,65 @@ class QProtobufDeserializerBase(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_cachedPropertyValue.GET
+  def _getM_cachedPropertyValue(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant
+    QProtobufDeserializerBase::m_cachedPropertyValue' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QProtobufDeserializerBase. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVariant
+    #      QProtobufDeserializerBase::m_cachedPropertyValue
+    address = self.uglySide.call(
+        'ritual_get_25QProtobufDeserializerBase21m_cachedPropertyValue',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @m_cachedIndex.GET
+  def _getM_cachedIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QProtobufDeserializerBase::m_cachedIndex'.
+    """
+    #  reads the data member int QProtobufDeserializerBase::m_cachedIndex
+    return self.uglySide.call(
+        'ritual_get_25QProtobufDeserializerBase13m_cachedIndex',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cachedPropertyValue.SET
+  def _setM_cachedPropertyValue(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant
+    QProtobufDeserializerBase::m_cachedPropertyValue'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_cachedPropertyValue', value, QVariant)
+    #  writes the data member QVariant
+    #      QProtobufDeserializerBase::m_cachedPropertyValue
+    self.uglySide.call(
+        'ritual_set_25QProtobufDeserializerBase21m_cachedPropertyValue',
+        self._valueOf(value),
+    )
+
+  @m_cachedIndex.SET
+  def _setM_cachedIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QProtobufDeserializerBase::m_cachedIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_cachedIndex', value, int)
+    #  writes the data member int QProtobufDeserializerBase::m_cachedIndex
+    self.uglySide.call(
+        'ritual_set_25QProtobufDeserializerBase13m_cachedIndex', value,
+    )
 
   @overload(QAbstractProtobufSerializer.Error, str)
   def setError(

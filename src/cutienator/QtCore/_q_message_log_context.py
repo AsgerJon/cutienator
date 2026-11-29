@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -33,7 +35,10 @@ class QMessageLogContext(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QMessageLogContext that has a ritual and that Python
   can call so far, 1 name in all: 'copyContextFrom'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QMessageLogContext that Python can read are attributes, 5 in all:
+  'version', 'line', 'file', 'function', 'category'; see the section
+  'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -70,6 +75,16 @@ class QMessageLogContext(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMessageLogContext, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  version = Field()
+  line = Field()
+  file = Field()
+  function = Field()
+  category = Field()
 
   #  Virtual Variables
 
@@ -77,9 +92,113 @@ class QMessageLogContext(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @version.GET
+  def _getVersion(self) -> int:
+    """
+    Reads Qt's data member 'int QMessageLogContext::version'.
+    """
+    #  reads the data member int QMessageLogContext::version
+    return self.uglySide.call('ritual_get_18QMessageLogContext7version')
+
+  @line.GET
+  def _getLine(self) -> int:
+    """
+    Reads Qt's data member 'int QMessageLogContext::line'.
+    """
+    #  reads the data member int QMessageLogContext::line
+    return self.uglySide.call('ritual_get_18QMessageLogContext4line')
+
+  @file.GET
+  def _getFile(self) -> Optional[str]:
+    """
+    Reads Qt's data member 'const char * QMessageLogContext::file'.
+    """
+    #  reads the data member const char * QMessageLogContext::file
+    chars = self.uglySide.call('ritual_get_18QMessageLogContext4file')
+    return None if not chars else ctypes.string_at(chars).decode()
+
+  @function.GET
+  def _getFunction(self) -> Optional[str]:
+    """
+    Reads Qt's data member 'const char * QMessageLogContext::function'.
+    """
+    #  reads the data member const char * QMessageLogContext::function
+    chars = self.uglySide.call('ritual_get_18QMessageLogContext8function')
+    return None if not chars else ctypes.string_at(chars).decode()
+
+  @category.GET
+  def _getCategory(self) -> Optional[str]:
+    """
+    Reads Qt's data member 'const char * QMessageLogContext::category'.
+    """
+    #  reads the data member const char * QMessageLogContext::category
+    chars = self.uglySide.call('ritual_get_18QMessageLogContext8category')
+    return None if not chars else ctypes.string_at(chars).decode()
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @version.SET
+  def _setVersion(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMessageLogContext::version'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('version', value, int)
+    #  writes the data member int QMessageLogContext::version
+    self.uglySide.call('ritual_set_18QMessageLogContext7version', value)
+
+  @line.SET
+  def _setLine(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMessageLogContext::line'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('line', value, int)
+    #  writes the data member int QMessageLogContext::line
+    self.uglySide.call('ritual_set_18QMessageLogContext4line', value)
+
+  @file.SET
+  def _setFile(self, value: str) -> None:
+    """
+    Writes Qt's data member 'const char * QMessageLogContext::file'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('file', value, str)
+    #  writes the data member const char * QMessageLogContext::file
+    self.uglySide.call(
+        'ritual_set_18QMessageLogContext4file', self._bytesOf(value),
+    )
+
+  @function.SET
+  def _setFunction(self, value: str) -> None:
+    """
+    Writes Qt's data member 'const char * QMessageLogContext::function'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('function', value, str)
+    #  writes the data member const char * QMessageLogContext::function
+    self.uglySide.call(
+        'ritual_set_18QMessageLogContext8function', self._bytesOf(value),
+    )
+
+  @category.SET
+  def _setCategory(self, value: str) -> None:
+    """
+    Writes Qt's data member 'const char * QMessageLogContext::category'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('category', value, str)
+    #  writes the data member const char * QMessageLogContext::category
+    self.uglySide.call(
+        'ritual_set_18QMessageLogContext8category', self._bytesOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

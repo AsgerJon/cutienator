@@ -13,6 +13,27 @@
     ],
     "ritual_ZN31QOpenGLFramebufferObjectPrivate15ColorAttachmentD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN31QOpenGLFramebufferObjectPrivate15ColorAttachmentC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_31QOpenGLFramebufferObjectPrivate15ColorAttachment4size": [
+      "address", "address"
+    ],
+    "ritual_set_31QOpenGLFramebufferObjectPrivate15ColorAttachment4size": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QOpenGLFramebufferObjectPrivate15ColorAttachment14internalFormat": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_31QOpenGLFramebufferObjectPrivate15ColorAttachment14internalFormat": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_31QOpenGLFramebufferObjectPrivate15ColorAttachment5guard": [
+      "address", "address"
+    ],
+    "ritual_set_31QOpenGLFramebufferObjectPrivate15ColorAttachment5guard": [
+      "nothing", "address", "address"
     ]
   }
 }

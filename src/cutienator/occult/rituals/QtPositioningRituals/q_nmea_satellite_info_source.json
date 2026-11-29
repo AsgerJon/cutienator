@@ -87,6 +87,10 @@
     ],
     "ritual_own_ZN24QNmeaSatelliteInfoSource13requestUpdateEi": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_24QNmeaSatelliteInfoSource1d": ["address", "address"],
+    "ritual_set_24QNmeaSatelliteInfoSource1d": [
+      "nothing", "address", "address"
     ]
   }
 }

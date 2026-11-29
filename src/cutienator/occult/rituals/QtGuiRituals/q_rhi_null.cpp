@@ -3124,3 +3124,39 @@ void ritual_own_ZN8QRhiNull20setPipelineCacheDataERK10QByteArray(
     const QByteArray *data) {
   self->QRhiNull::setPipelineCacheData(*data);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/6.12.0/QtGui/rhi/qrhi_platform.h>
+
+//  reads the data member QRhiNullNativeHandles QRhiNull::nativeHandlesStruct
+extern "C" Q_DECL_EXPORT
+QRhiNullNativeHandles *ritual_get_8QRhiNull19nativeHandlesStruct(
+    QRhiNull *self) {
+  return &self->nativeHandlesStruct;
+}
+
+//  writes the data member QRhiNullNativeHandles
+//      QRhiNull::nativeHandlesStruct
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QRhiNull19nativeHandlesStruct(
+    QRhiNull *self,
+    const QRhiNullNativeHandles *value) {
+  self->nativeHandlesStruct = *value;
+}
+
+//  reads the data member QRhiSwapChain * QRhiNull::currentSwapChain
+extern "C" Q_DECL_EXPORT
+QRhiSwapChain *ritual_get_8QRhiNull16currentSwapChain(QRhiNull *self) {
+  return self->currentSwapChain;
+}
+
+//  writes the data member QRhiSwapChain * QRhiNull::currentSwapChain
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QRhiNull16currentSwapChain(
+    QRhiNull *self,
+    QRhiSwapChain *value) {
+  self->currentSwapChain = value;
+}

@@ -41,6 +41,12 @@
     "ritual_drop_QQuickGradient__QQmlListProperty_QQuickGradientStop": [
       "nothing", "address"
     ],
-    "ritual_drop_QQuickGradient__QGradientStops": ["nothing", "address"]
+    "ritual_drop_QQuickGradient__QGradientStops": ["nothing", "address"],
+    "ritual_get_14QQuickGradient7m_stops": ["address", "address"],
+    "ritual_set_14QQuickGradient7m_stops": ["nothing", "address", "address"],
+    "ritual_get_14QQuickGradient13m_orientation": ["int", "address"],
+    "ritual_set_14QQuickGradient13m_orientation": [
+      "nothing", "address", "int"
+    ]
   }
 }

@@ -182,6 +182,37 @@
     "ritual_ZN5QmlIR9IRBuilder3NewINS_9EnumValueEEEPT_v": [
       "address", "address"
     ],
-    "ritual_ZN5QmlIR9IRBuilder3NewINS_6SignalEEEPT_v": ["address", "address"]
+    "ritual_ZN5QmlIR9IRBuilder3NewINS_6SignalEEEPT_v": ["address", "address"],
+    "ritual_ZN5QmlIR9IRBuilderC1ERKS0_": ["address", "address"],
+    "ritual_get_5QmlIR9IRBuilder6errors": ["address", "address"],
+    "ritual_set_5QmlIR9IRBuilder6errors": ["nothing", "address", "address"],
+    "ritual_get_5QmlIR9IRBuilder8_pragmas": ["address", "address"],
+    "ritual_set_5QmlIR9IRBuilder8_pragmas": ["nothing", "address", "address"],
+    "ritual_get_5QmlIR9IRBuilder8_objects": ["address", "address"],
+    "ritual_set_5QmlIR9IRBuilder8_objects": ["nothing", "address", "address"],
+    "ritual_get_5QmlIR9IRBuilder15_typeReferences": ["address", "address"],
+    "ritual_set_5QmlIR9IRBuilder15_typeReferences": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_5QmlIR9IRBuilder7_object": ["address", "address"],
+    "ritual_set_5QmlIR9IRBuilder7_object": ["nothing", "address", "address"],
+    "ritual_get_5QmlIR9IRBuilder20_propertyDeclaration": [
+      "address", "address"
+    ],
+    "ritual_set_5QmlIR9IRBuilder20_propertyDeclaration": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_5QmlIR9IRBuilder4pool": ["address", "address"],
+    "ritual_set_5QmlIR9IRBuilder4pool": ["nothing", "address", "address"],
+    "ritual_get_5QmlIR9IRBuilder10sourceCode": ["text", "address"],
+    "ritual_set_5QmlIR9IRBuilder10sourceCode": ["nothing", "address", "text"],
+    "ritual_get_5QmlIR9IRBuilder11jsGenerator": ["address", "address"],
+    "ritual_set_5QmlIR9IRBuilder11jsGenerator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_5QmlIR9IRBuilder21insideInlineComponent": ["bool", "address"],
+    "ritual_set_5QmlIR9IRBuilder21insideInlineComponent": [
+      "nothing", "address", "bool"
+    ]
   }
 }

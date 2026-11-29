@@ -15,7 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from . import Qt3DRender
 
 
 class QBlendEquationData(CuteMixin, metaclass=MetaCute):
@@ -31,9 +38,10 @@ class QBlendEquationData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DRender::QBlendEquationData yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's Qt3DRender::QBlendEquationData yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DRender::QBlendEquationData that Python can read are attributes, 1 in
+  all: 'blendFunction'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +86,12 @@ class QBlendEquationData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QBlendEquationData, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  blendFunction = Field()
 
   #  Virtual Variables
 
@@ -85,9 +99,41 @@ class QBlendEquationData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @blendFunction.GET
+  def _getBlendFunction(self) -> Qt3DRender.QBlendEquation.BlendFunction:
+    """
+    Reads Qt's data member 'Qt3DRender::QBlendEquation::BlendFunction
+    Qt3DRender::QBlendEquationData::blendFunction'.
+    """
+    #  reads the data member QBlendEquation::BlendFunction
+    #      Qt3DRender::QBlendEquationData::blendFunction
+    return Qt3DRender.QBlendEquation.BlendFunction(self.uglySide.call(
+        'ritual_get_10Qt3DRender18QBlendEquationData13blendFunction',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @blendFunction.SET
+  def _setBlendFunction(
+      self,
+      value: Qt3DRender.QBlendEquation.BlendFunction,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QBlendEquation::BlendFunction
+    Qt3DRender::QBlendEquationData::blendFunction'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QBlendEquation.BlendFunction):
+      raise TypeException(
+          'blendFunction', value, Qt3DRender.QBlendEquation.BlendFunction)
+    #  writes the data member QBlendEquation::BlendFunction
+    #      Qt3DRender::QBlendEquationData::blendFunction
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender18QBlendEquationData13blendFunction',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,9 +143,61 @@ class QBlendEquationData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QBlendEquationData:
+    """
+    Gives a new Qt3DRender::QBlendEquationData made by Qt's copy constructor:
+    a C++ Qt3DRender::QBlendEquationData of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QBlendEquationData(self)
+
+  def __deepcopy__(self, memo: dict) -> QBlendEquationData:
+    """As '__copy__': C++ copies a Qt3DRender::QBlendEquationData whole."""
+    return QBlendEquationData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QBlendEquationData::QBlendEquationData()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qblendequationdata.html
+    """
+    #  Qt3DRender::QBlendEquationData::QBlendEquationData()
+    self._noteCreation(QBlendEquationData, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender18QBlendEquationDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QBlendEquationData) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QBlendEquationData::QBlendEquationData(const
+    Qt3DRender::QBlendEquationData &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qblendequationdata.html
+
+    Parameters
+    ----------
+
+    other : QBlendEquationData
+      Passed on as a value: Qt reads the C++ Qt3DRender::QBlendEquationData,
+      which stays Python's own.
+    """
+    #  Qt3DRender::QBlendEquationData::QBlendEquationData(const
+    #      Qt3DRender::QBlendEquationData &other)
+    self._noteCreation(QBlendEquationData, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender18QBlendEquationDataC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

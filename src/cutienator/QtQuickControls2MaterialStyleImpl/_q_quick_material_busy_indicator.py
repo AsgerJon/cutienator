@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..QtQuick import QQuickItem
@@ -50,7 +52,9 @@ class QQuickMaterialBusyIndicator(CuteMixin, metaclass=MetaCute):
   that Python can call so far, 8 names in all: 'metaObject', 'color',
   'setColor', 'isRunning', 'setRunning', 'elapsed', 'itemChange',
   'updatePaintNode'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQuickMaterialBusyIndicator that Python can read are attributes, 3 in all:
+  'm_running', 'm_elapsed', 'm_color'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,12 +108,55 @@ class QQuickMaterialBusyIndicator(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickMaterialBusyIndicator, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_running = Field()
+  m_elapsed = Field()
+  m_color = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_running.GET
+  def _getM_running(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickMaterialBusyIndicator::m_running'.
+    """
+    #  reads the data member bool QQuickMaterialBusyIndicator::m_running
+    return self.uglySide.call(
+        'ritual_get_27QQuickMaterialBusyIndicator9m_running',
+    )
+
+  @m_elapsed.GET
+  def _getM_elapsed(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickMaterialBusyIndicator::m_elapsed'.
+    """
+    #  reads the data member int QQuickMaterialBusyIndicator::m_elapsed
+    return self.uglySide.call(
+        'ritual_get_27QQuickMaterialBusyIndicator9m_elapsed',
+    )
+
+  @m_color.GET
+  def _getM_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuickMaterialBusyIndicator::m_color' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickMaterialBusyIndicator. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QColor QQuickMaterialBusyIndicator::m_color
+    address = self.uglySide.call(
+        'ritual_get_27QQuickMaterialBusyIndicator7m_color',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -180,6 +227,47 @@ class QQuickMaterialBusyIndicator(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_running.SET
+  def _setM_running(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickMaterialBusyIndicator::m_running'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_running', value, bool)
+    #  writes the data member bool QQuickMaterialBusyIndicator::m_running
+    self.uglySide.call(
+        'ritual_set_27QQuickMaterialBusyIndicator9m_running', value,
+    )
+
+  @m_elapsed.SET
+  def _setM_elapsed(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickMaterialBusyIndicator::m_elapsed'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_elapsed', value, int)
+    #  writes the data member int QQuickMaterialBusyIndicator::m_elapsed
+    self.uglySide.call(
+        'ritual_set_27QQuickMaterialBusyIndicator9m_elapsed', value,
+    )
+
+  @m_color.SET
+  def _setM_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuickMaterialBusyIndicator::m_color'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_color', value, QColor)
+    #  writes the data member QColor QQuickMaterialBusyIndicator::m_color
+    self.uglySide.call(
+        'ritual_set_27QQuickMaterialBusyIndicator7m_color',
+        self._valueOf(value),
+    )
 
   @overload(QColor)
   def setColor(self, color: QColor) -> None:

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -45,7 +47,9 @@ class QKqueueFileSystemWatcherEngine(QFileSystemWatcherEngine):
 
   Every function of Qt's QKqueueFileSystemWatcherEngine that has a ritual and
   that Python can call so far, 4 names in all: 'metaObject', 'tr', 'create',
-  'readFromKqueue'. It can be made from Python, in 1 way; see '__init__'.
+  'readFromKqueue'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QKqueueFileSystemWatcherEngine that Python can read
+  are attributes, 1 in all: 'kqfd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -187,12 +191,28 @@ class QKqueueFileSystemWatcherEngine(QFileSystemWatcherEngine):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QKqueueFileSystemWatcherEngine, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  kqfd = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @kqfd.GET
+  def _getKqfd(self) -> int:
+    """
+    Reads Qt's data member 'int QKqueueFileSystemWatcherEngine::kqfd'.
+    """
+    #  reads the data member int QKqueueFileSystemWatcherEngine::kqfd
+    return self.uglySide.call(
+        'ritual_get_30QKqueueFileSystemWatcherEngine4kqfd',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -219,6 +239,19 @@ class QKqueueFileSystemWatcherEngine(QFileSystemWatcherEngine):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @kqfd.SET
+  def _setKqfd(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QKqueueFileSystemWatcherEngine::kqfd'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('kqfd', value, int)
+    #  writes the data member int QKqueueFileSystemWatcherEngine::kqfd
+    self.uglySide.call(
+        'ritual_set_30QKqueueFileSystemWatcherEngine4kqfd', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

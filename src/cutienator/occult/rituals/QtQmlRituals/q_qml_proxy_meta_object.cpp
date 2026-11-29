@@ -155,3 +155,93 @@ void ritual_own_ZN19QQmlProxyMetaObject15objectDestroyedEP7QObject(
   static_cast<OwnQQmlProxyMetaObject *>(self)->OwnQQmlProxyMetaObject::objectDestroyed(
       object);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlProxyMetaObject::QQmlProxyMetaObject(const QQmlProxyMetaObject
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlProxyMetaObject *ritual_ZN19QQmlProxyMetaObjectC1ERKS_(
+    const QQmlProxyMetaObject *other) {
+  return new CuteQQmlProxyMetaObject(*other);
+}
+
+//  reads the data member const QList<ProxyData> *
+//      QQmlProxyMetaObject::metaObjects
+extern "C" Q_DECL_EXPORT
+const QList<QQmlProxyMetaObject::ProxyData> *ritual_get_19QQmlProxyMetaObject11metaObjects(
+    QQmlProxyMetaObject *self) {
+  return self->metaObjects;
+}
+
+//  writes the data member const QList<ProxyData> *
+//      QQmlProxyMetaObject::metaObjects
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlProxyMetaObject11metaObjects(
+    QQmlProxyMetaObject *self,
+    const QList<QQmlProxyMetaObject::ProxyData> *value) {
+  self->metaObjects = value;
+}
+
+//  reads the data member QObject ** QQmlProxyMetaObject::proxies
+extern "C" Q_DECL_EXPORT
+QObject **ritual_get_19QQmlProxyMetaObject7proxies(
+    QQmlProxyMetaObject *self) {
+  return self->proxies;
+}
+
+//  writes the data member QObject ** QQmlProxyMetaObject::proxies
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlProxyMetaObject7proxies(
+    QQmlProxyMetaObject *self,
+    QObject **value) {
+  self->proxies = value;
+}
+
+//  reads the data member QDynamicMetaObjectData *
+//      QQmlProxyMetaObject::parent
+extern "C" Q_DECL_EXPORT
+QDynamicMetaObjectData *ritual_get_19QQmlProxyMetaObject6parent(
+    QQmlProxyMetaObject *self) {
+  return self->parent;
+}
+
+//  writes the data member QDynamicMetaObjectData *
+//      QQmlProxyMetaObject::parent
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlProxyMetaObject6parent(
+    QQmlProxyMetaObject *self,
+    QDynamicMetaObjectData *value) {
+  self->parent = value;
+}
+
+//  reads the data member QMetaObject * QQmlProxyMetaObject::metaObject
+extern "C" Q_DECL_EXPORT
+QMetaObject *ritual_get_19QQmlProxyMetaObject10metaObject(
+    QQmlProxyMetaObject *self) {
+  return self->metaObject;
+}
+
+//  writes the data member QMetaObject * QQmlProxyMetaObject::metaObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlProxyMetaObject10metaObject(
+    QQmlProxyMetaObject *self,
+    QMetaObject *value) {
+  self->metaObject = value;
+}
+
+//  reads the data member QObject * QQmlProxyMetaObject::object
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_19QQmlProxyMetaObject6object(QQmlProxyMetaObject *self) {
+  return self->object;
+}
+
+//  writes the data member QObject * QQmlProxyMetaObject::object
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlProxyMetaObject6object(
+    QQmlProxyMetaObject *self,
+    QObject *value) {
+  self->object = value;
+}

@@ -8,6 +8,20 @@
     "ritual_ZNK25QSSGMeshProcessingOptions12isCompatibleERKS_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN25QSSGMeshProcessingOptionsD1Ev": ["nothing", "address"]
+    "ritual_ZN25QSSGMeshProcessingOptionsD1Ev": ["nothing", "address"],
+    "ritual_ZN25QSSGMeshProcessingOptionsC1Ev": ["address"],
+    "ritual_ZN25QSSGMeshProcessingOptionsC1ERKS_": ["address", "address"],
+    "ritual_get_25QSSGMeshProcessingOptions12lightmapPath": [
+      "text", "address"
+    ],
+    "ritual_set_25QSSGMeshProcessingOptions12lightmapPath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_25QSSGMeshProcessingOptions11lightmapKey": [
+      "text", "address"
+    ],
+    "ritual_set_25QSSGMeshProcessingOptions11lightmapKey": [
+      "nothing", "address", "text"
+    ]
   }
 }

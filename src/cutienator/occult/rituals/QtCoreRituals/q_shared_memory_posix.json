@@ -24,6 +24,10 @@
     "ritual_ZN18QSharedMemoryPosix6detachEP20QSharedMemoryPrivate": [
       "bool", "address", "address"
     ],
-    "ritual_ZN18QSharedMemoryPosixD1Ev": ["nothing", "address"]
+    "ritual_ZN18QSharedMemoryPosixD1Ev": ["nothing", "address"],
+    "ritual_ZN18QSharedMemoryPosixC1Ev": ["address"],
+    "ritual_ZN18QSharedMemoryPosixC1ERKS_": ["address", "address"],
+    "ritual_get_18QSharedMemoryPosix4hand": ["int", "address"],
+    "ritual_set_18QSharedMemoryPosix4hand": ["nothing", "address", "int"]
   }
 }

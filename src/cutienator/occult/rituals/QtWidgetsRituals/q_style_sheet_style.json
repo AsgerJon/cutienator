@@ -110,6 +110,12 @@
     ],
     "ritual_drop_QStyleSheetStyle__QHash_QStyle_SubControl_QRect": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_16QStyleSheetStyle4base": ["address", "address"],
+    "ritual_set_16QStyleSheetStyle4base": ["nothing", "address", "address"],
+    "ritual_get_16QStyleSheetStyle8refcount": ["int", "address"],
+    "ritual_set_16QStyleSheetStyle8refcount": ["nothing", "address", "int"],
+    "ritual_get_16QStyleSheetStyle6parser": ["address", "address"],
+    "ritual_set_16QStyleSheetStyle6parser": ["nothing", "address", "address"]
   }
 }

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -39,8 +40,8 @@ class QQmlSignalNames(CuteMixin, metaclass=MetaCute):
   can call so far, 7 names in all: 'propertyNameToChangedSignalName',
   'propertyNameToChangedHandlerName', 'signalNameToHandlerName',
   'isChangedHandlerName', 'isChangedSignalName', 'isHandlerName',
-  'addPrefixToPropertyName'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'addPrefixToPropertyName'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -319,9 +320,56 @@ class QQmlSignalNames(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlSignalNames:
+    """
+    Gives a new QQmlSignalNames made by Qt's copy constructor: a C++
+    QQmlSignalNames of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlSignalNames(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlSignalNames:
+    """As '__copy__': C++ copies a QQmlSignalNames whole."""
+    return QQmlSignalNames(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlSignalNames::QQmlSignalNames()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsignalnames.html#QQmlSignalNames
+    """
+    #  QQmlSignalNames::QQmlSignalNames()
+    self._noteCreation(QQmlSignalNames, lambda: Rituals.call(
+        'ritual_ZN15QQmlSignalNamesC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlSignalNames) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlSignalNames::QQmlSignalNames(const
+    QQmlSignalNames &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsignalnames.html#QQmlSignalNames
+
+    Parameters
+    ----------
+
+    other : QQmlSignalNames
+      Passed on as a value: Qt reads the C++ QQmlSignalNames, which stays
+      Python's own.
+    """
+    #  QQmlSignalNames::QQmlSignalNames(const QQmlSignalNames &other)
+    self._noteCreation(QQmlSignalNames, lambda: Rituals.call(
+        'ritual_ZN15QQmlSignalNamesC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

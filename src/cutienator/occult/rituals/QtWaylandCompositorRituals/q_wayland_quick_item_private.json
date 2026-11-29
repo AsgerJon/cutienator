@@ -48,6 +48,91 @@
     "ritual_own_ZN24QWaylandQuickItemPrivate5raiseEv": [
       "nothing", "address"
     ],
-    "ritual_own_ZN24QWaylandQuickItemPrivate5lowerEv": ["nothing", "address"]
+    "ritual_own_ZN24QWaylandQuickItemPrivate5lowerEv": ["nothing", "address"],
+    "ritual_ZN24QWaylandQuickItemPrivateC1Ev": ["address"],
+    "ritual_get_24QWaylandQuickItemPrivate8provider": ["address", "address"],
+    "ritual_set_24QWaylandQuickItemPrivate8provider": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QWaylandQuickItemPrivate21texProviderConnection": [
+      "address", "address"
+    ],
+    "ritual_set_24QWaylandQuickItemPrivate21texProviderConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QWaylandQuickItemPrivate12paintEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_24QWaylandQuickItemPrivate12paintEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QWaylandQuickItemPrivate18touchEventsEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_24QWaylandQuickItemPrivate18touchEventsEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QWaylandQuickItemPrivate18inputEventsEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_24QWaylandQuickItemPrivate18inputEventsEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QWaylandQuickItemPrivate10isDragging": ["bool", "address"],
+    "ritual_set_24QWaylandQuickItemPrivate10isDragging": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QWaylandQuickItemPrivate10newTexture": ["bool", "address"],
+    "ritual_set_24QWaylandQuickItemPrivate10newTexture": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QWaylandQuickItemPrivate12focusOnClick": [
+      "bool", "address"
+    ],
+    "ritual_set_24QWaylandQuickItemPrivate12focusOnClick": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QWaylandQuickItemPrivate11belowParent": ["bool", "address"],
+    "ritual_set_24QWaylandQuickItemPrivate11belowParent": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QWaylandQuickItemPrivate15paintByProvider": [
+      "bool", "address"
+    ],
+    "ritual_set_24QWaylandQuickItemPrivate15paintByProvider": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QWaylandQuickItemPrivate8hoverPos": ["address", "address"],
+    "ritual_set_24QWaylandQuickItemPrivate8hoverPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QWaylandQuickItemPrivate10lastMatrix": [
+      "address", "address"
+    ],
+    "ritual_set_24QWaylandQuickItemPrivate10lastMatrix": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QWaylandQuickItemPrivate15connectedWindow": [
+      "address", "address"
+    ],
+    "ritual_set_24QWaylandQuickItemPrivate15connectedWindow": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QWaylandQuickItemPrivate15connectedOutput": [
+      "address", "address"
+    ],
+    "ritual_set_24QWaylandQuickItemPrivate15connectedOutput": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QWaylandQuickItemPrivate6origin": ["int", "address"],
+    "ritual_set_24QWaylandQuickItemPrivate6origin": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QWaylandQuickItemPrivate13touchingSeats": [
+      "address", "address"
+    ],
+    "ritual_set_24QWaylandQuickItemPrivate13touchingSeats": [
+      "nothing", "address", "address"
+    ]
   }
 }

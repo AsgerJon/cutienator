@@ -15,17 +15,19 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QByteArray, QMetaObject
+  from . import QImage
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QImage = WAIT['QImage']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,10 +46,11 @@ class QPlatformSharedGraphicsCache(QObject):
   -----------
 
   Every function of Qt's QPlatformSharedGraphicsCache that has a ritual and
-  that Python can call so far, 6 names in all: 'metaObject', 'tr',
-  'beginRequestBatch', 'ensureCacheInitialized', 'endRequestBatch',
-  'requestBatchStarted'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  that Python can call so far, 11 names in all: 'metaObject', 'tr',
+  'beginRequestBatch', 'ensureCacheInitialized', 'requestItems',
+  'insertItems', 'releaseItems', 'endRequestBatch', 'requestBatchStarted',
+  'itemsMissing', 'itemsInvalidated'. None can be made from Python: one comes
+  out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,15 +59,6 @@ class QPlatformSharedGraphicsCache(QObject):
     one of Qt's own inner workings.
   - Qt's 'int QPlatformSharedGraphicsCache::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'void QPlatformSharedGraphicsCache::requestItems(const QByteArray
-    &cacheId, const QList<quint32> &itemIds)': names 'QList<quint32>', which
-    has no cute class yet.
-  - Qt's 'void QPlatformSharedGraphicsCache::insertItems(const QByteArray
-    &cacheId, const QList<quint32> &itemIds, const QList<QImage> &items)':
-    names 'QList<quint32>', which has no cute class yet.
-  - Qt's 'void QPlatformSharedGraphicsCache::releaseItems(const QByteArray
-    &cacheId, const QList<quint32> &itemIds)': names 'QList<quint32>', which
-    has no cute class yet.
   - Qt's 'uint QPlatformSharedGraphicsCache::textureIdForBuffer(void
     *bufferId)': names 'void', which has no cute class yet.
   - Qt's 'void QPlatformSharedGraphicsCache::referenceBuffer(void
@@ -75,16 +69,10 @@ class QPlatformSharedGraphicsCache(QObject):
     names 'void', which has no cute class yet.
   - Qt's 'void *QPlatformSharedGraphicsCache::eglImageForBuffer(void
     *bufferId)': names 'void', which has no cute class yet.
-  - Qt's 'void QPlatformSharedGraphicsCache::itemsMissing(const QByteArray
-    &cacheId, const QList<quint32> &itemIds)': names 'QList<quint32>', which
-    has no cute class yet.
   - Qt's 'void QPlatformSharedGraphicsCache::itemsAvailable(const QByteArray
     &cacheId, void *bufferId, const QList<quint32> &itemIds, const
     QList<QPoint> &positionsInBuffer)': names 'void', which has no cute class
     yet.
-  - Qt's 'void QPlatformSharedGraphicsCache::itemsInvalidated(const
-    QByteArray &cacheId, const QList<quint32> &itemIds)': names
-    'QList<quint32>', which has no cute class yet.
   - Qt's 'void QPlatformSharedGraphicsCache::itemsUpdated(const QByteArray
     &cacheId, void *bufferId, const QList<quint32> &itemIds, const
     QList<QPoint> &positionsInBuffer)': names 'void', which has no cute class
@@ -112,9 +100,8 @@ class QPlatformSharedGraphicsCache(QObject):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QPlatformSharedGraphicsCache that has no cute function
-    yet, '__init__', 'dereferenceBuffer', 'eglImageForBuffer', 'insertItems',
-    'itemsAvailable', 'itemsInvalidated', 'itemsMissing', 'itemsUpdated',
-    'referenceBuffer', 'releaseItems', 'requestItems', 'sizeOfBuffer',
+    yet, '__init__', 'dereferenceBuffer', 'eglImageForBuffer',
+    'itemsAvailable', 'itemsUpdated', 'referenceBuffer', 'sizeOfBuffer',
     'textureIdForBuffer', holds a function that raises 'NotImplementedError',
     and its docstring says why.
   """
@@ -416,6 +403,113 @@ class QPlatformSharedGraphicsCache(QObject):
         self._valueOf(cacheId), bufferType.value, pixelFormat.value,
     )
 
+  @overload(QByteArray, QList['quint32'])
+  def requestItems(
+      self,
+      cacheId: QByteArray,
+      itemIds: QList['quint32'],
+  ) -> None:
+    """
+    Calls Qt's 'void QPlatformSharedGraphicsCache::requestItems(const
+    QByteArray &cacheId, const QList<quint32> &itemIds)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformsharedgraphicscache.html#requestItems
+
+    Parameters
+    ----------
+
+    cacheId : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    itemIds : QList['quint32']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QPlatformSharedGraphicsCache::requestItems(const QByteArray
+    #      &cacheId, const QList<quint32> &itemIds)
+    self.uglySide.call(
+        'ritual_ZN28QPlatformSharedGraphicsCache12requestItemsERK10QByteArr'
+        'ayRK5QListIjE',
+        self._valueOf(cacheId), self._valueOf(itemIds),
+    )
+
+  @overload(QByteArray, QList['quint32'], QList[QImage])
+  def insertItems(
+      self,
+      cacheId: QByteArray,
+      itemIds: QList['quint32'],
+      items: QList[QImage],
+  ) -> None:
+    """
+    Calls Qt's 'void QPlatformSharedGraphicsCache::insertItems(const
+    QByteArray &cacheId, const QList<quint32> &itemIds, const QList<QImage>
+    &items)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformsharedgraphicscache.html#insertItems
+
+    Parameters
+    ----------
+
+    cacheId : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    itemIds : QList['quint32']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    items : QList[QImage]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QPlatformSharedGraphicsCache::insertItems(const QByteArray
+    #      &cacheId, const QList<quint32> &itemIds, const QList<QImage>
+    #      &items)
+    self.uglySide.call(
+        'ritual_ZN28QPlatformSharedGraphicsCache11insertItemsERK10QByteArra'
+        'yRK5QListIjERKS3_I6QImageE',
+        self._valueOf(cacheId), self._valueOf(itemIds), self._valueOf(items),
+    )
+
+  @overload(QByteArray, QList['quint32'])
+  def releaseItems(
+      self,
+      cacheId: QByteArray,
+      itemIds: QList['quint32'],
+  ) -> None:
+    """
+    Calls Qt's 'void QPlatformSharedGraphicsCache::releaseItems(const
+    QByteArray &cacheId, const QList<quint32> &itemIds)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformsharedgraphicscache.html#releaseItems
+
+    Parameters
+    ----------
+
+    cacheId : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    itemIds : QList['quint32']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QPlatformSharedGraphicsCache::releaseItems(const QByteArray
+    #      &cacheId, const QList<quint32> &itemIds)
+    self.uglySide.call(
+        'ritual_ZN28QPlatformSharedGraphicsCache12releaseItemsERK10QByteArr'
+        'ayRK5QListIjE',
+        self._valueOf(cacheId), self._valueOf(itemIds),
+    )
+
   def endRequestBatch(self) -> None:
     """
     Calls Qt's 'void QPlatformSharedGraphicsCache::endRequestBatch()'.
@@ -426,6 +520,72 @@ class QPlatformSharedGraphicsCache(QObject):
     #  void QPlatformSharedGraphicsCache::endRequestBatch()
     self.uglySide.call(
         'ritual_ZN28QPlatformSharedGraphicsCache15endRequestBatchEv',
+    )
+
+  @overload(QByteArray, QList['quint32'])
+  def itemsMissing(
+      self,
+      cacheId: QByteArray,
+      itemIds: QList['quint32'],
+  ) -> None:
+    """
+    Calls Qt's 'void QPlatformSharedGraphicsCache::itemsMissing(const
+    QByteArray &cacheId, const QList<quint32> &itemIds)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformsharedgraphicscache.html#itemsMissing
+
+    Parameters
+    ----------
+
+    cacheId : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    itemIds : QList['quint32']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QPlatformSharedGraphicsCache::itemsMissing(const QByteArray
+    #      &cacheId, const QList<quint32> &itemIds)
+    self.uglySide.call(
+        'ritual_ZN28QPlatformSharedGraphicsCache12itemsMissingERK10QByteArr'
+        'ayRK5QListIjE',
+        self._valueOf(cacheId), self._valueOf(itemIds),
+    )
+
+  @overload(QByteArray, QList['quint32'])
+  def itemsInvalidated(
+      self,
+      cacheId: QByteArray,
+      itemIds: QList['quint32'],
+  ) -> None:
+    """
+    Calls Qt's 'void QPlatformSharedGraphicsCache::itemsInvalidated(const
+    QByteArray &cacheId, const QList<quint32> &itemIds)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformsharedgraphicscache.html#itemsInvalidated
+
+    Parameters
+    ----------
+
+    cacheId : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    itemIds : QList['quint32']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QPlatformSharedGraphicsCache::itemsInvalidated(const QByteArray
+    #      &cacheId, const QList<quint32> &itemIds)
+    self.uglySide.call(
+        'ritual_ZN28QPlatformSharedGraphicsCache16itemsInvalidatedERK10QByt'
+        'eArrayRK5QListIjE',
+        self._valueOf(cacheId), self._valueOf(itemIds),
     )
 
   @staticmethod
@@ -453,20 +613,6 @@ class QPlatformSharedGraphicsCache(QObject):
         "names 'void', which has no cute class yet.")
 
   @staticmethod
-  def insertItems(*__, **_) -> Never:
-    """
-    Qt's 'void QPlatformSharedGraphicsCache::insertItems(const QByteArray
-    &cacheId, const QList<quint32> &itemIds, const QList<QImage> &items)':
-    names 'QList<quint32>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformSharedGraphicsCache.insertItems' has no cute function "
-        "yet. Qt's 'void QPlatformSharedGraphicsCache::insertItems(const "
-        "QByteArray &cacheId, const QList<quint32> &itemIds, const "
-        "QList<QImage> &items)': names 'QList<quint32>', which has no cute "
-        "class yet.")
-
-  @staticmethod
   def itemsAvailable(*__, **_) -> Never:
     """
     Qt's 'void QPlatformSharedGraphicsCache::itemsAvailable(const QByteArray
@@ -480,33 +626,6 @@ class QPlatformSharedGraphicsCache(QObject):
         "QByteArray &cacheId, void *bufferId, const QList<quint32> "
         "&itemIds, const QList<QPoint> &positionsInBuffer)': names 'void', "
         "which has no cute class yet.")
-
-  @staticmethod
-  def itemsInvalidated(*__, **_) -> Never:
-    """
-    Qt's 'void QPlatformSharedGraphicsCache::itemsInvalidated(const
-    QByteArray &cacheId, const QList<quint32> &itemIds)': names
-    'QList<quint32>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformSharedGraphicsCache.itemsInvalidated' has no cute "
-        "function yet. Qt's 'void "
-        "QPlatformSharedGraphicsCache::itemsInvalidated(const QByteArray "
-        "&cacheId, const QList<quint32> &itemIds)': names 'QList<quint32>', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def itemsMissing(*__, **_) -> Never:
-    """
-    Qt's 'void QPlatformSharedGraphicsCache::itemsMissing(const QByteArray
-    &cacheId, const QList<quint32> &itemIds)': names 'QList<quint32>', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformSharedGraphicsCache.itemsMissing' has no cute function "
-        "yet. Qt's 'void QPlatformSharedGraphicsCache::itemsMissing(const "
-        "QByteArray &cacheId, const QList<quint32> &itemIds)': names "
-        "'QList<quint32>', which has no cute class yet.")
 
   @staticmethod
   def itemsUpdated(*__, **_) -> Never:
@@ -534,32 +653,6 @@ class QPlatformSharedGraphicsCache(QObject):
         "function yet. Qt's 'void "
         "QPlatformSharedGraphicsCache::referenceBuffer(void *bufferId)': "
         "names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def releaseItems(*__, **_) -> Never:
-    """
-    Qt's 'void QPlatformSharedGraphicsCache::releaseItems(const QByteArray
-    &cacheId, const QList<quint32> &itemIds)': names 'QList<quint32>', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformSharedGraphicsCache.releaseItems' has no cute function "
-        "yet. Qt's 'void QPlatformSharedGraphicsCache::releaseItems(const "
-        "QByteArray &cacheId, const QList<quint32> &itemIds)': names "
-        "'QList<quint32>', which has no cute class yet.")
-
-  @staticmethod
-  def requestItems(*__, **_) -> Never:
-    """
-    Qt's 'void QPlatformSharedGraphicsCache::requestItems(const QByteArray
-    &cacheId, const QList<quint32> &itemIds)': names 'QList<quint32>', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformSharedGraphicsCache.requestItems' has no cute function "
-        "yet. Qt's 'void QPlatformSharedGraphicsCache::requestItems(const "
-        "QByteArray &cacheId, const QList<quint32> &itemIds)': names "
-        "'QList<quint32>', which has no cute class yet.")
 
   @staticmethod
   def sizeOfBuffer(*__, **_) -> Never:

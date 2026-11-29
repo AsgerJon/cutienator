@@ -7,6 +7,53 @@
   "sigils": {
     "ritual_ZN12PieSliceDataC1Ev": ["address"],
     "ritual_ZNK12PieSliceDataneERKS_": ["bool", "address", "address"],
-    "ritual_ZN12PieSliceDataD1Ev": ["nothing", "address"]
+    "ritual_ZN12PieSliceDataD1Ev": ["nothing", "address"],
+    "ritual_ZN12PieSliceDataC1ERKS_": ["address", "address"],
+    "ritual_get_12PieSliceData7m_value": ["double", "address"],
+    "ritual_set_12PieSliceData7m_value": ["nothing", "address", "double"],
+    "ritual_get_12PieSliceData12m_isExploded": ["bool", "address"],
+    "ritual_set_12PieSliceData12m_isExploded": ["nothing", "address", "bool"],
+    "ritual_get_12PieSliceData23m_explodeDistanceFactor": [
+      "double", "address"
+    ],
+    "ritual_set_12PieSliceData23m_explodeDistanceFactor": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_12PieSliceData16m_isLabelVisible": ["bool", "address"],
+    "ritual_set_12PieSliceData16m_isLabelVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12PieSliceData11m_labelText": ["text", "address"],
+    "ritual_set_12PieSliceData11m_labelText": ["nothing", "address", "text"],
+    "ritual_get_12PieSliceData15m_labelPosition": ["int", "address"],
+    "ritual_set_12PieSliceData15m_labelPosition": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12PieSliceData22m_labelArmLengthFactor": [
+      "double", "address"
+    ],
+    "ritual_set_12PieSliceData22m_labelArmLengthFactor": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_12PieSliceData12m_percentage": ["double", "address"],
+    "ritual_set_12PieSliceData12m_percentage": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_12PieSliceData8m_center": ["address", "address"],
+    "ritual_set_12PieSliceData8m_center": ["nothing", "address", "address"],
+    "ritual_get_12PieSliceData8m_radius": ["double", "address"],
+    "ritual_set_12PieSliceData8m_radius": ["nothing", "address", "double"],
+    "ritual_get_12PieSliceData12m_startAngle": ["double", "address"],
+    "ritual_set_12PieSliceData12m_startAngle": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_12PieSliceData11m_angleSpan": ["double", "address"],
+    "ritual_set_12PieSliceData11m_angleSpan": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_12PieSliceData12m_holeRadius": ["double", "address"],
+    "ritual_set_12PieSliceData12m_holeRadius": [
+      "nothing", "address", "double"
+    ]
   }
 }

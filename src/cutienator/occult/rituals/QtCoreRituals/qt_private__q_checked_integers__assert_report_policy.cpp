@@ -21,3 +21,21 @@ void ritual_ZN9QtPrivate16QCheckedIntegers18AssertReportPolicyD1Ev(
     QtPrivate::QCheckedIntegers::AssertReportPolicy *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtPrivate::QCheckedIntegers::AssertReportPolicy::AssertReportPolicy()
+extern "C" Q_DECL_EXPORT
+QtPrivate::QCheckedIntegers::AssertReportPolicy *ritual_ZN9QtPrivate16QCheckedIntegers18AssertReportPolicyC1Ev() {
+  return new QtPrivate::QCheckedIntegers::AssertReportPolicy();
+}
+
+//  QtPrivate::QCheckedIntegers::AssertReportPolicy::AssertReportPolicy(const
+//      QtPrivate::QCheckedIntegers::AssertReportPolicy &other)
+extern "C" Q_DECL_EXPORT
+QtPrivate::QCheckedIntegers::AssertReportPolicy *ritual_ZN9QtPrivate16QCheckedIntegers18AssertReportPolicyC1ERKS1_(
+    const QtPrivate::QCheckedIntegers::AssertReportPolicy *other) {
+  return new QtPrivate::QCheckedIntegers::AssertReportPolicy(*other);
+}

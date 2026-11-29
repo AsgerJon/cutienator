@@ -44,3 +44,79 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN8QQmlData12DeferredDataD1Ev(QQmlData::DeferredData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member unsigned int QQmlData::DeferredData::deferredIdx
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_8QQmlData12DeferredData11deferredIdx(
+    QQmlData::DeferredData *self) {
+  return self->deferredIdx;
+}
+
+//  writes the data member unsigned int QQmlData::DeferredData::deferredIdx
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QQmlData12DeferredData11deferredIdx(
+    QQmlData::DeferredData *self,
+    unsigned int value) {
+  self->deferredIdx = value;
+}
+
+//  reads the data member QString QQmlData::DeferredData::inlineComponentName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_8QQmlData12DeferredData19inlineComponentName(
+    QQmlData::DeferredData *self) {
+  return new QString(self->inlineComponentName);
+}
+
+//  writes the data member QString
+//      QQmlData::DeferredData::inlineComponentName
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QQmlData12DeferredData19inlineComponentName(
+    QQmlData::DeferredData *self,
+    const QString *value) {
+  self->inlineComponentName = *value;
+}
+
+//  QList<QQmlData::DeferredData *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlData::DeferredData *> *ritual_list_make_QQmlData__DeferredData_ptr() {
+  return new QList<QQmlData::DeferredData *>();
+}
+
+//  void QList<QQmlData::DeferredData *>::append(const QQmlData::DeferredData
+//      * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlData__DeferredData_ptr(
+    QList<QQmlData::DeferredData *> *self,
+    QQmlData::DeferredData *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQmlData::DeferredData *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlData__DeferredData_ptr(
+    const QList<QQmlData::DeferredData *> *self) {
+  return self->size();
+}
+
+//  const QQmlData::DeferredData * &QList<QQmlData::DeferredData
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQmlData::DeferredData *ritual_list_at_QQmlData__DeferredData_ptr(
+    const QList<QQmlData::DeferredData *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQmlData::DeferredData *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlData__DeferredData_ptr(
+    QList<QQmlData::DeferredData *> *self) {
+  delete self;
+}

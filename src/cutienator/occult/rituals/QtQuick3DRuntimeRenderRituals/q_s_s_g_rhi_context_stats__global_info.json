@@ -5,6 +5,34 @@
     "xt_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN19QSSGRhiContextStats10GlobalInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN19QSSGRhiContextStats10GlobalInfoD1Ev": ["nothing", "address"],
+    "ritual_ZN19QSSGRhiContextStats10GlobalInfoC1Ev": ["address"],
+    "ritual_ZN19QSSGRhiContextStats10GlobalInfoC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_19QSSGRhiContextStats10GlobalInfo12meshDataSize": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_19QSSGRhiContextStats10GlobalInfo12meshDataSize": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_19QSSGRhiContextStats10GlobalInfo13imageDataSize": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_19QSSGRhiContextStats10GlobalInfo13imageDataSize": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_19QSSGRhiContextStats10GlobalInfo22materialGenerationTime": [
+      "long long", "address"
+    ],
+    "ritual_set_19QSSGRhiContextStats10GlobalInfo22materialGenerationTime": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_19QSSGRhiContextStats10GlobalInfo20effectGenerationTime": [
+      "long long", "address"
+    ],
+    "ritual_set_19QSSGRhiContextStats10GlobalInfo20effectGenerationTime": [
+      "nothing", "address", "long long"
+    ]
   }
 }

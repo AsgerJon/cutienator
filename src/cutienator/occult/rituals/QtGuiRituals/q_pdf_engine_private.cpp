@@ -446,3 +446,626 @@ void ritual_ZN17QPdfEnginePrivate7xprintfEPKcz(
 }
 
 #endif  // !defined(QT_NO_PDF)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_PDF)
+#include <QtGui/qpen.h>
+#include <QtGui/qpainterpath.h>
+#include <QtCore/quuid.h>
+#include <QtGui/qpdfoutputintent.h>
+#include <QtGui/qpagelayout.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member int QPdfEnginePrivate::currentObject
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QPdfEnginePrivate13currentObject(QPdfEnginePrivate *self) {
+  return self->currentObject;
+}
+
+//  writes the data member int QPdfEnginePrivate::currentObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate13currentObject(
+    QPdfEnginePrivate *self,
+    int value) {
+  self->currentObject = value;
+}
+
+//  reads the data member QPdfPage * QPdfEnginePrivate::currentPage
+extern "C" Q_DECL_EXPORT
+QPdfPage *ritual_get_17QPdfEnginePrivate11currentPage(
+    QPdfEnginePrivate *self) {
+  return self->currentPage;
+}
+
+//  writes the data member QPdfPage * QPdfEnginePrivate::currentPage
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate11currentPage(
+    QPdfEnginePrivate *self,
+    QPdfPage *value) {
+  self->currentPage = value;
+}
+
+//  reads the data member QPointF QPdfEnginePrivate::brushOrigin
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_17QPdfEnginePrivate11brushOrigin(
+    QPdfEnginePrivate *self) {
+  return &self->brushOrigin;
+}
+
+//  writes the data member QPointF QPdfEnginePrivate::brushOrigin
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate11brushOrigin(
+    QPdfEnginePrivate *self,
+    const QPointF *value) {
+  self->brushOrigin = *value;
+}
+
+//  reads the data member QBrush QPdfEnginePrivate::brush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_17QPdfEnginePrivate5brush(QPdfEnginePrivate *self) {
+  return &self->brush;
+}
+
+//  writes the data member QBrush QPdfEnginePrivate::brush
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate5brush(
+    QPdfEnginePrivate *self,
+    const QBrush *value) {
+  self->brush = *value;
+}
+
+//  reads the data member QPen QPdfEnginePrivate::pen
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_17QPdfEnginePrivate3pen(QPdfEnginePrivate *self) {
+  return &self->pen;
+}
+
+//  writes the data member QPen QPdfEnginePrivate::pen
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate3pen(
+    QPdfEnginePrivate *self,
+    const QPen *value) {
+  self->pen = *value;
+}
+
+//  reads the data member QList<QPainterPath> QPdfEnginePrivate::clips
+extern "C" Q_DECL_EXPORT
+QList<QPainterPath> *ritual_get_17QPdfEnginePrivate5clips(
+    QPdfEnginePrivate *self) {
+  return &self->clips;
+}
+
+//  writes the data member QList<QPainterPath> QPdfEnginePrivate::clips
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate5clips(
+    QPdfEnginePrivate *self,
+    const QList<QPainterPath> *value) {
+  self->clips = *value;
+}
+
+//  reads the data member bool QPdfEnginePrivate::clipEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QPdfEnginePrivate11clipEnabled(QPdfEnginePrivate *self) {
+  return self->clipEnabled;
+}
+
+//  writes the data member bool QPdfEnginePrivate::clipEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate11clipEnabled(
+    QPdfEnginePrivate *self,
+    bool value) {
+  self->clipEnabled = value;
+}
+
+//  reads the data member bool QPdfEnginePrivate::allClipped
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QPdfEnginePrivate10allClipped(QPdfEnginePrivate *self) {
+  return self->allClipped;
+}
+
+//  writes the data member bool QPdfEnginePrivate::allClipped
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate10allClipped(
+    QPdfEnginePrivate *self,
+    bool value) {
+  self->allClipped = value;
+}
+
+//  reads the data member bool QPdfEnginePrivate::hasPen
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QPdfEnginePrivate6hasPen(QPdfEnginePrivate *self) {
+  return self->hasPen;
+}
+
+//  writes the data member bool QPdfEnginePrivate::hasPen
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate6hasPen(
+    QPdfEnginePrivate *self,
+    bool value) {
+  self->hasPen = value;
+}
+
+//  reads the data member bool QPdfEnginePrivate::hasBrush
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QPdfEnginePrivate8hasBrush(QPdfEnginePrivate *self) {
+  return self->hasBrush;
+}
+
+//  writes the data member bool QPdfEnginePrivate::hasBrush
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate8hasBrush(
+    QPdfEnginePrivate *self,
+    bool value) {
+  self->hasBrush = value;
+}
+
+//  reads the data member bool QPdfEnginePrivate::simplePen
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QPdfEnginePrivate9simplePen(QPdfEnginePrivate *self) {
+  return self->simplePen;
+}
+
+//  writes the data member bool QPdfEnginePrivate::simplePen
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate9simplePen(
+    QPdfEnginePrivate *self,
+    bool value) {
+  self->simplePen = value;
+}
+
+//  reads the data member bool QPdfEnginePrivate::needsTransform
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QPdfEnginePrivate14needsTransform(
+    QPdfEnginePrivate *self) {
+  return self->needsTransform;
+}
+
+//  writes the data member bool QPdfEnginePrivate::needsTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate14needsTransform(
+    QPdfEnginePrivate *self,
+    bool value) {
+  self->needsTransform = value;
+}
+
+//  reads the data member qreal QPdfEnginePrivate::opacity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QPdfEnginePrivate7opacity(QPdfEnginePrivate *self) {
+  return self->opacity;
+}
+
+//  writes the data member qreal QPdfEnginePrivate::opacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate7opacity(
+    QPdfEnginePrivate *self,
+    qreal value) {
+  self->opacity = value;
+}
+
+//  reads the data member QPdfEngine::PdfVersion
+//      QPdfEnginePrivate::pdfVersion
+extern "C" Q_DECL_EXPORT
+QPdfEngine::PdfVersion ritual_get_17QPdfEnginePrivate10pdfVersion(
+    QPdfEnginePrivate *self) {
+  return self->pdfVersion;
+}
+
+//  writes the data member QPdfEngine::PdfVersion
+//      QPdfEnginePrivate::pdfVersion
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate10pdfVersion(
+    QPdfEnginePrivate *self,
+    QPdfEngine::PdfVersion value) {
+  self->pdfVersion = value;
+}
+
+//  reads the data member QPdfEngine::ColorModel
+//      QPdfEnginePrivate::colorModel
+extern "C" Q_DECL_EXPORT
+QPdfEngine::ColorModel ritual_get_17QPdfEnginePrivate10colorModel(
+    QPdfEnginePrivate *self) {
+  return self->colorModel;
+}
+
+//  writes the data member QPdfEngine::ColorModel
+//      QPdfEnginePrivate::colorModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate10colorModel(
+    QPdfEnginePrivate *self,
+    QPdfEngine::ColorModel value) {
+  self->colorModel = value;
+}
+
+//  reads the data member QPaintDevice * QPdfEnginePrivate::pdev
+extern "C" Q_DECL_EXPORT
+QPaintDevice *ritual_get_17QPdfEnginePrivate4pdev(QPdfEnginePrivate *self) {
+  return self->pdev;
+}
+
+//  writes the data member QPaintDevice * QPdfEnginePrivate::pdev
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate4pdev(
+    QPdfEnginePrivate *self,
+    QPaintDevice *value) {
+  self->pdev = value;
+}
+
+//  reads the data member QIODevice * QPdfEnginePrivate::outDevice
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_get_17QPdfEnginePrivate9outDevice(
+    QPdfEnginePrivate *self) {
+  return self->outDevice;
+}
+
+//  writes the data member QIODevice * QPdfEnginePrivate::outDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate9outDevice(
+    QPdfEnginePrivate *self,
+    QIODevice *value) {
+  self->outDevice = value;
+}
+
+//  reads the data member bool QPdfEnginePrivate::ownsDevice
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QPdfEnginePrivate10ownsDevice(QPdfEnginePrivate *self) {
+  return self->ownsDevice;
+}
+
+//  writes the data member bool QPdfEnginePrivate::ownsDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate10ownsDevice(
+    QPdfEnginePrivate *self,
+    bool value) {
+  self->ownsDevice = value;
+}
+
+//  reads the data member QString QPdfEnginePrivate::outputFileName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QPdfEnginePrivate14outputFileName(
+    QPdfEnginePrivate *self) {
+  return new QString(self->outputFileName);
+}
+
+//  writes the data member QString QPdfEnginePrivate::outputFileName
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate14outputFileName(
+    QPdfEnginePrivate *self,
+    const QString *value) {
+  self->outputFileName = *value;
+}
+
+//  reads the data member QString QPdfEnginePrivate::title
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QPdfEnginePrivate5title(QPdfEnginePrivate *self) {
+  return new QString(self->title);
+}
+
+//  writes the data member QString QPdfEnginePrivate::title
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate5title(
+    QPdfEnginePrivate *self,
+    const QString *value) {
+  self->title = *value;
+}
+
+//  reads the data member QString QPdfEnginePrivate::creator
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QPdfEnginePrivate7creator(QPdfEnginePrivate *self) {
+  return new QString(self->creator);
+}
+
+//  writes the data member QString QPdfEnginePrivate::creator
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate7creator(
+    QPdfEnginePrivate *self,
+    const QString *value) {
+  self->creator = *value;
+}
+
+//  reads the data member QString QPdfEnginePrivate::author
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QPdfEnginePrivate6author(QPdfEnginePrivate *self) {
+  return new QString(self->author);
+}
+
+//  writes the data member QString QPdfEnginePrivate::author
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate6author(
+    QPdfEnginePrivate *self,
+    const QString *value) {
+  self->author = *value;
+}
+
+//  reads the data member QUuid QPdfEnginePrivate::documentId
+extern "C" Q_DECL_EXPORT
+QUuid *ritual_get_17QPdfEnginePrivate10documentId(QPdfEnginePrivate *self) {
+  return &self->documentId;
+}
+
+//  writes the data member QUuid QPdfEnginePrivate::documentId
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate10documentId(
+    QPdfEnginePrivate *self,
+    const QUuid *value) {
+  self->documentId = *value;
+}
+
+//  reads the data member bool QPdfEnginePrivate::embedFonts
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QPdfEnginePrivate10embedFonts(QPdfEnginePrivate *self) {
+  return self->embedFonts;
+}
+
+//  writes the data member bool QPdfEnginePrivate::embedFonts
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate10embedFonts(
+    QPdfEnginePrivate *self,
+    bool value) {
+  self->embedFonts = value;
+}
+
+//  reads the data member int QPdfEnginePrivate::resolution
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QPdfEnginePrivate10resolution(QPdfEnginePrivate *self) {
+  return self->resolution;
+}
+
+//  writes the data member int QPdfEnginePrivate::resolution
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate10resolution(
+    QPdfEnginePrivate *self,
+    int value) {
+  self->resolution = value;
+}
+
+//  reads the data member QPdfOutputIntent QPdfEnginePrivate::outputIntent
+extern "C" Q_DECL_EXPORT
+QPdfOutputIntent *ritual_get_17QPdfEnginePrivate12outputIntent(
+    QPdfEnginePrivate *self) {
+  return &self->outputIntent;
+}
+
+//  writes the data member QPdfOutputIntent QPdfEnginePrivate::outputIntent
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate12outputIntent(
+    QPdfEnginePrivate *self,
+    const QPdfOutputIntent *value) {
+  self->outputIntent = *value;
+}
+
+//  reads the data member QPageLayout QPdfEnginePrivate::m_pageLayout
+extern "C" Q_DECL_EXPORT
+QPageLayout *ritual_get_17QPdfEnginePrivate12m_pageLayout(
+    QPdfEnginePrivate *self) {
+  return &self->m_pageLayout;
+}
+
+//  writes the data member QPageLayout QPdfEnginePrivate::m_pageLayout
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate12m_pageLayout(
+    QPdfEnginePrivate *self,
+    const QPageLayout *value) {
+  self->m_pageLayout = *value;
+}
+
+//  reads the data member QList<int> QPdfEnginePrivate::xrefPositions
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_17QPdfEnginePrivate13xrefPositions(
+    QPdfEnginePrivate *self) {
+  return &self->xrefPositions;
+}
+
+//  writes the data member QList<int> QPdfEnginePrivate::xrefPositions
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate13xrefPositions(
+    QPdfEnginePrivate *self,
+    const QList<int> *value) {
+  self->xrefPositions = *value;
+}
+
+//  reads the data member QDataStream * QPdfEnginePrivate::stream
+extern "C" Q_DECL_EXPORT
+QDataStream *ritual_get_17QPdfEnginePrivate6stream(QPdfEnginePrivate *self) {
+  return self->stream;
+}
+
+//  writes the data member QDataStream * QPdfEnginePrivate::stream
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate6stream(
+    QPdfEnginePrivate *self,
+    QDataStream *value) {
+  self->stream = value;
+}
+
+//  reads the data member int QPdfEnginePrivate::streampos
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QPdfEnginePrivate9streampos(QPdfEnginePrivate *self) {
+  return self->streampos;
+}
+
+//  writes the data member int QPdfEnginePrivate::streampos
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate9streampos(
+    QPdfEnginePrivate *self,
+    int value) {
+  self->streampos = value;
+}
+
+//  reads the data member int QPdfEnginePrivate::pageRoot
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QPdfEnginePrivate8pageRoot(QPdfEnginePrivate *self) {
+  return self->pageRoot;
+}
+
+//  writes the data member int QPdfEnginePrivate::pageRoot
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate8pageRoot(
+    QPdfEnginePrivate *self,
+    int value) {
+  self->pageRoot = value;
+}
+
+//  reads the data member int QPdfEnginePrivate::namesRoot
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QPdfEnginePrivate9namesRoot(QPdfEnginePrivate *self) {
+  return self->namesRoot;
+}
+
+//  writes the data member int QPdfEnginePrivate::namesRoot
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate9namesRoot(
+    QPdfEnginePrivate *self,
+    int value) {
+  self->namesRoot = value;
+}
+
+//  reads the data member int QPdfEnginePrivate::destsRoot
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QPdfEnginePrivate9destsRoot(QPdfEnginePrivate *self) {
+  return self->destsRoot;
+}
+
+//  writes the data member int QPdfEnginePrivate::destsRoot
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate9destsRoot(
+    QPdfEnginePrivate *self,
+    int value) {
+  self->destsRoot = value;
+}
+
+//  reads the data member int QPdfEnginePrivate::attachmentsRoot
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QPdfEnginePrivate15attachmentsRoot(
+    QPdfEnginePrivate *self) {
+  return self->attachmentsRoot;
+}
+
+//  writes the data member int QPdfEnginePrivate::attachmentsRoot
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate15attachmentsRoot(
+    QPdfEnginePrivate *self,
+    int value) {
+  self->attachmentsRoot = value;
+}
+
+//  reads the data member int QPdfEnginePrivate::catalog
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QPdfEnginePrivate7catalog(QPdfEnginePrivate *self) {
+  return self->catalog;
+}
+
+//  writes the data member int QPdfEnginePrivate::catalog
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate7catalog(
+    QPdfEnginePrivate *self,
+    int value) {
+  self->catalog = value;
+}
+
+//  reads the data member int QPdfEnginePrivate::info
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QPdfEnginePrivate4info(QPdfEnginePrivate *self) {
+  return self->info;
+}
+
+//  writes the data member int QPdfEnginePrivate::info
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate4info(
+    QPdfEnginePrivate *self,
+    int value) {
+  self->info = value;
+}
+
+//  reads the data member int QPdfEnginePrivate::graphicsState
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QPdfEnginePrivate13graphicsState(QPdfEnginePrivate *self) {
+  return self->graphicsState;
+}
+
+//  writes the data member int QPdfEnginePrivate::graphicsState
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate13graphicsState(
+    QPdfEnginePrivate *self,
+    int value) {
+  self->graphicsState = value;
+}
+
+//  reads the data member int QPdfEnginePrivate::patternColorSpaceRGB
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QPdfEnginePrivate20patternColorSpaceRGB(
+    QPdfEnginePrivate *self) {
+  return self->patternColorSpaceRGB;
+}
+
+//  writes the data member int QPdfEnginePrivate::patternColorSpaceRGB
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate20patternColorSpaceRGB(
+    QPdfEnginePrivate *self,
+    int value) {
+  self->patternColorSpaceRGB = value;
+}
+
+//  reads the data member int QPdfEnginePrivate::patternColorSpaceGrayscale
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QPdfEnginePrivate26patternColorSpaceGrayscale(
+    QPdfEnginePrivate *self) {
+  return self->patternColorSpaceGrayscale;
+}
+
+//  writes the data member int QPdfEnginePrivate::patternColorSpaceGrayscale
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate26patternColorSpaceGrayscale(
+    QPdfEnginePrivate *self,
+    int value) {
+  self->patternColorSpaceGrayscale = value;
+}
+
+//  reads the data member int QPdfEnginePrivate::patternColorSpaceCMYK
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QPdfEnginePrivate21patternColorSpaceCMYK(
+    QPdfEnginePrivate *self) {
+  return self->patternColorSpaceCMYK;
+}
+
+//  writes the data member int QPdfEnginePrivate::patternColorSpaceCMYK
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate21patternColorSpaceCMYK(
+    QPdfEnginePrivate *self,
+    int value) {
+  self->patternColorSpaceCMYK = value;
+}
+
+//  reads the data member QList<uint> QPdfEnginePrivate::pages
+extern "C" Q_DECL_EXPORT
+QList<unsigned int> *ritual_get_17QPdfEnginePrivate5pages(
+    QPdfEnginePrivate *self) {
+  return &self->pages;
+}
+
+//  writes the data member QList<uint> QPdfEnginePrivate::pages
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate5pages(
+    QPdfEnginePrivate *self,
+    const QList<unsigned int> *value) {
+  self->pages = *value;
+}
+
+//  reads the data member QByteArray QPdfEnginePrivate::xmpDocumentMetadata
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_17QPdfEnginePrivate19xmpDocumentMetadata(
+    QPdfEnginePrivate *self) {
+  return &self->xmpDocumentMetadata;
+}
+
+//  writes the data member QByteArray QPdfEnginePrivate::xmpDocumentMetadata
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate19xmpDocumentMetadata(
+    QPdfEnginePrivate *self,
+    const QByteArray *value) {
+  self->xmpDocumentMetadata = *value;
+}
+
+#endif  // !defined(QT_NO_PDF)

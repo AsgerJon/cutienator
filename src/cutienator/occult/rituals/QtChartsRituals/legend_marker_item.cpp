@@ -1389,3 +1389,284 @@ void ritual_own_ZN16LegendMarkerItem15hoverLeaveEventEP24QGraphicsSceneHoverEven
     QGraphicsSceneHoverEvent *event) {
   self->LegendMarkerItem::hoverLeaveEvent(event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QLegendMarkerPrivate * LegendMarkerItem::m_marker
+extern "C" Q_DECL_EXPORT
+QLegendMarkerPrivate *ritual_get_16LegendMarkerItem8m_marker(
+    LegendMarkerItem *self) {
+  return self->m_marker;
+}
+
+//  writes the data member QLegendMarkerPrivate * LegendMarkerItem::m_marker
+extern "C" Q_DECL_EXPORT
+void ritual_set_16LegendMarkerItem8m_marker(
+    LegendMarkerItem *self,
+    QLegendMarkerPrivate *value) {
+  self->m_marker = value;
+}
+
+//  reads the data member QRectF LegendMarkerItem::m_defaultMarkerRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_16LegendMarkerItem19m_defaultMarkerRect(
+    LegendMarkerItem *self) {
+  return &self->m_defaultMarkerRect;
+}
+
+//  writes the data member QRectF LegendMarkerItem::m_defaultMarkerRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_16LegendMarkerItem19m_defaultMarkerRect(
+    LegendMarkerItem *self,
+    const QRectF *value) {
+  self->m_defaultMarkerRect = *value;
+}
+
+//  reads the data member QRectF LegendMarkerItem::m_markerRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_16LegendMarkerItem12m_markerRect(LegendMarkerItem *self) {
+  return &self->m_markerRect;
+}
+
+//  writes the data member QRectF LegendMarkerItem::m_markerRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_16LegendMarkerItem12m_markerRect(
+    LegendMarkerItem *self,
+    const QRectF *value) {
+  self->m_markerRect = *value;
+}
+
+//  reads the data member QRectF LegendMarkerItem::m_boundingRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_16LegendMarkerItem14m_boundingRect(
+    LegendMarkerItem *self) {
+  return &self->m_boundingRect;
+}
+
+//  writes the data member QRectF LegendMarkerItem::m_boundingRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_16LegendMarkerItem14m_boundingRect(
+    LegendMarkerItem *self,
+    const QRectF *value) {
+  self->m_boundingRect = *value;
+}
+
+//  reads the data member QGraphicsTextItem * LegendMarkerItem::m_textItem
+extern "C" Q_DECL_EXPORT
+QGraphicsTextItem *ritual_get_16LegendMarkerItem10m_textItem(
+    LegendMarkerItem *self) {
+  return self->m_textItem;
+}
+
+//  writes the data member QGraphicsTextItem * LegendMarkerItem::m_textItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_16LegendMarkerItem10m_textItem(
+    LegendMarkerItem *self,
+    QGraphicsTextItem *value) {
+  self->m_textItem = value;
+}
+
+//  reads the data member QGraphicsItem * LegendMarkerItem::m_markerItem
+extern "C" Q_DECL_EXPORT
+QGraphicsItem *ritual_get_16LegendMarkerItem12m_markerItem(
+    LegendMarkerItem *self) {
+  return self->m_markerItem;
+}
+
+//  writes the data member QGraphicsItem * LegendMarkerItem::m_markerItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_16LegendMarkerItem12m_markerItem(
+    LegendMarkerItem *self,
+    QGraphicsItem *value) {
+  self->m_markerItem = value;
+}
+
+//  reads the data member qreal LegendMarkerItem::m_margin
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16LegendMarkerItem8m_margin(LegendMarkerItem *self) {
+  return self->m_margin;
+}
+
+//  writes the data member qreal LegendMarkerItem::m_margin
+extern "C" Q_DECL_EXPORT
+void ritual_set_16LegendMarkerItem8m_margin(
+    LegendMarkerItem *self,
+    qreal value) {
+  self->m_margin = value;
+}
+
+//  reads the data member qreal LegendMarkerItem::m_space
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16LegendMarkerItem7m_space(LegendMarkerItem *self) {
+  return self->m_space;
+}
+
+//  writes the data member qreal LegendMarkerItem::m_space
+extern "C" Q_DECL_EXPORT
+void ritual_set_16LegendMarkerItem7m_space(
+    LegendMarkerItem *self,
+    qreal value) {
+  self->m_space = value;
+}
+
+//  reads the data member QString LegendMarkerItem::m_label
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16LegendMarkerItem7m_label(LegendMarkerItem *self) {
+  return new QString(self->m_label);
+}
+
+//  writes the data member QString LegendMarkerItem::m_label
+extern "C" Q_DECL_EXPORT
+void ritual_set_16LegendMarkerItem7m_label(
+    LegendMarkerItem *self,
+    const QString *value) {
+  self->m_label = *value;
+}
+
+//  reads the data member QLegend::MarkerShape
+//      LegendMarkerItem::m_markerShape
+extern "C" Q_DECL_EXPORT
+QLegend::MarkerShape ritual_get_16LegendMarkerItem13m_markerShape(
+    LegendMarkerItem *self) {
+  return self->m_markerShape;
+}
+
+//  writes the data member QLegend::MarkerShape
+//      LegendMarkerItem::m_markerShape
+extern "C" Q_DECL_EXPORT
+void ritual_set_16LegendMarkerItem13m_markerShape(
+    LegendMarkerItem *self,
+    QLegend::MarkerShape value) {
+  self->m_markerShape = value;
+}
+
+//  reads the data member QImage LegendMarkerItem::m_seriesLightMarker
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_16LegendMarkerItem19m_seriesLightMarker(
+    LegendMarkerItem *self) {
+  return &self->m_seriesLightMarker;
+}
+
+//  writes the data member QImage LegendMarkerItem::m_seriesLightMarker
+extern "C" Q_DECL_EXPORT
+void ritual_set_16LegendMarkerItem19m_seriesLightMarker(
+    LegendMarkerItem *self,
+    const QImage *value) {
+  self->m_seriesLightMarker = *value;
+}
+
+//  reads the data member QBrush LegendMarkerItem::m_labelBrush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_16LegendMarkerItem12m_labelBrush(LegendMarkerItem *self) {
+  return &self->m_labelBrush;
+}
+
+//  writes the data member QBrush LegendMarkerItem::m_labelBrush
+extern "C" Q_DECL_EXPORT
+void ritual_set_16LegendMarkerItem12m_labelBrush(
+    LegendMarkerItem *self,
+    const QBrush *value) {
+  self->m_labelBrush = *value;
+}
+
+//  reads the data member QPen LegendMarkerItem::m_pen
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_16LegendMarkerItem5m_pen(LegendMarkerItem *self) {
+  return &self->m_pen;
+}
+
+//  writes the data member QPen LegendMarkerItem::m_pen
+extern "C" Q_DECL_EXPORT
+void ritual_set_16LegendMarkerItem5m_pen(
+    LegendMarkerItem *self,
+    const QPen *value) {
+  self->m_pen = *value;
+}
+
+//  reads the data member QBrush LegendMarkerItem::m_brush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_16LegendMarkerItem7m_brush(LegendMarkerItem *self) {
+  return &self->m_brush;
+}
+
+//  writes the data member QBrush LegendMarkerItem::m_brush
+extern "C" Q_DECL_EXPORT
+void ritual_set_16LegendMarkerItem7m_brush(
+    LegendMarkerItem *self,
+    const QBrush *value) {
+  self->m_brush = *value;
+}
+
+//  reads the data member QPen LegendMarkerItem::m_seriesPen
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_16LegendMarkerItem11m_seriesPen(LegendMarkerItem *self) {
+  return &self->m_seriesPen;
+}
+
+//  writes the data member QPen LegendMarkerItem::m_seriesPen
+extern "C" Q_DECL_EXPORT
+void ritual_set_16LegendMarkerItem11m_seriesPen(
+    LegendMarkerItem *self,
+    const QPen *value) {
+  self->m_seriesPen = *value;
+}
+
+//  reads the data member QBrush LegendMarkerItem::m_seriesBrush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_16LegendMarkerItem13m_seriesBrush(
+    LegendMarkerItem *self) {
+  return &self->m_seriesBrush;
+}
+
+//  writes the data member QBrush LegendMarkerItem::m_seriesBrush
+extern "C" Q_DECL_EXPORT
+void ritual_set_16LegendMarkerItem13m_seriesBrush(
+    LegendMarkerItem *self,
+    const QBrush *value) {
+  self->m_seriesBrush = *value;
+}
+
+//  reads the data member QFont LegendMarkerItem::m_font
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_16LegendMarkerItem6m_font(LegendMarkerItem *self) {
+  return &self->m_font;
+}
+
+//  writes the data member QFont LegendMarkerItem::m_font
+extern "C" Q_DECL_EXPORT
+void ritual_set_16LegendMarkerItem6m_font(
+    LegendMarkerItem *self,
+    const QFont *value) {
+  self->m_font = *value;
+}
+
+//  reads the data member bool LegendMarkerItem::m_hovering
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16LegendMarkerItem10m_hovering(LegendMarkerItem *self) {
+  return self->m_hovering;
+}
+
+//  writes the data member bool LegendMarkerItem::m_hovering
+extern "C" Q_DECL_EXPORT
+void ritual_set_16LegendMarkerItem10m_hovering(
+    LegendMarkerItem *self,
+    bool value) {
+  self->m_hovering = value;
+}
+
+//  reads the data member ItemType LegendMarkerItem::m_itemType
+extern "C" Q_DECL_EXPORT
+LegendMarkerItem::ItemType ritual_get_16LegendMarkerItem10m_itemType(
+    LegendMarkerItem *self) {
+  return self->m_itemType;
+}
+
+//  writes the data member ItemType LegendMarkerItem::m_itemType
+extern "C" Q_DECL_EXPORT
+void ritual_set_16LegendMarkerItem10m_itemType(
+    LegendMarkerItem *self,
+    LegendMarkerItem::ItemType value) {
+  self->m_itemType = value;
+}

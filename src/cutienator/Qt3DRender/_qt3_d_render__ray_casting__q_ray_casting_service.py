@@ -19,6 +19,7 @@ from worktoy.dispatch import overload
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -45,16 +46,13 @@ class QRayCastingService(Qt3DRender.RayCasting.QAbstractCollisionQueryService):
   -----------
 
   Every function of Qt's Qt3DRender::RayCasting::QRayCastingService that has
-  a ritual and that Python can call so far, 3 names in all: 'query',
-  'fetchResult', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  a ritual and that Python can call so far, 4 names in all: 'query',
+  'fetchResult', 'fetchAllResults', 'd_func'. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QList<QCollisionQueryResult>
-    Qt3DRender::RayCasting::QRayCastingService::fetchAllResults() const':
-    gives a type Python has no way to take yet.
   - Qt's 'const QRayCastingServicePrivate
     *Qt3DRender::RayCasting::QRayCastingService::d_func() const': takes in
     Python what 'QRayCastingServicePrivate
@@ -112,6 +110,31 @@ class QRayCastingService(Qt3DRender.RayCasting.QAbstractCollisionQueryService):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def fetchAllResults(
+      self,
+  ) -> QList[Qt3DRender.RayCasting.QCollisionQueryResult]:
+    """
+    Calls Qt's 'QList<QCollisionQueryResult>
+    Qt3DRender::RayCasting::QRayCastingService::fetchAllResults() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-raycasting-qraycastingservice.html
+
+    Returns
+    -------
+
+    QList[Qt3DRender.RayCasting.QCollisionQueryResult]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QCollisionQueryResult>
+    #      Qt3DRender::RayCasting::QRayCastingService::fetchAllResults()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender10RayCasting18QRayCastingService15fetchAllRe'
+        'sultsEv',
+    )
+    return QList[Qt3DRender.RayCasting.QCollisionQueryResult]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

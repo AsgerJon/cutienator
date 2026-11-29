@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QSvgCssValues, QSvgCssEasing
@@ -33,7 +35,9 @@ class QSvgCssStepsEasing(QSvgCssEasing):
 
   Every function of Qt's QSvgCssStepsEasing that has a ritual and that Python
   can call so far, 3 names in all: 'progress', 'stops', 'stepPosition'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSvgCssStepsEasing that Python can read are attributes, 2 in all:
+  'm_stops', 'm_stepPosition'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,12 +80,39 @@ class QSvgCssStepsEasing(QSvgCssEasing):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgCssStepsEasing, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_stops = Field()
+  m_stepPosition = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_stops.GET
+  def _getM_stops(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QSvgCssStepsEasing::m_stops'.
+    """
+    #  reads the data member quint32 QSvgCssStepsEasing::m_stops
+    return self.uglySide.call('ritual_get_18QSvgCssStepsEasing7m_stops')
+
+  @m_stepPosition.GET
+  def _getM_stepPosition(self) -> QSvgCssValues.StepPosition:
+    """
+    Reads Qt's data member 'QSvgCssValues::StepPosition
+    QSvgCssStepsEasing::m_stepPosition'.
+    """
+    #  reads the data member QSvgCssValues::StepPosition
+    #      QSvgCssStepsEasing::m_stepPosition
+    return QSvgCssValues.StepPosition(self.uglySide.call(
+        'ritual_get_18QSvgCssStepsEasing14m_stepPosition',
+    ))
 
   @overload(float)
   def progress(self, t: float) -> float:
@@ -135,6 +166,33 @@ class QSvgCssStepsEasing(QSvgCssEasing):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_stops.SET
+  def _setM_stops(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QSvgCssStepsEasing::m_stops'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_stops', value, int)
+    #  writes the data member quint32 QSvgCssStepsEasing::m_stops
+    self.uglySide.call('ritual_set_18QSvgCssStepsEasing7m_stops', value)
+
+  @m_stepPosition.SET
+  def _setM_stepPosition(self, value: QSvgCssValues.StepPosition) -> None:
+    """
+    Writes Qt's data member 'QSvgCssValues::StepPosition
+    QSvgCssStepsEasing::m_stepPosition'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSvgCssValues.StepPosition):
+      raise TypeException(
+          'm_stepPosition', value, QSvgCssValues.StepPosition)
+    #  writes the data member QSvgCssValues::StepPosition
+    #      QSvgCssStepsEasing::m_stepPosition
+    self.uglySide.call(
+        'ritual_set_18QSvgCssStepsEasing14m_stepPosition', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

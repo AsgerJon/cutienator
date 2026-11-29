@@ -11,6 +11,8 @@
     "ritual_ZN25QAbstractItemModelForeign24qt_qmlMarker_uncreatableEv": [
       "nothing", "address"
     ],
-    "ritual_ZN25QAbstractItemModelForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN25QAbstractItemModelForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN25QAbstractItemModelForeignC1Ev": ["address"],
+    "ritual_ZN25QAbstractItemModelForeignC1ERKS_": ["address", "address"]
   }
 }

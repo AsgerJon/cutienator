@@ -22,6 +22,18 @@
     ],
     "ritual_ZN23QScxmlExecutableContent10StateTable5Array14const_iteratorD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN23QScxmlExecutableContent10StateTable5Array14const_iteratorC1ERKS2_": [
+      "address", "address"
+    ],
+    "ritual_get_23QScxmlExecutableContent10StateTable5Array14const_iterator1a": [
+      "address", "address"
+    ],
+    "ritual_get_23QScxmlExecutableContent10StateTable5Array14const_iterator3pos": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent10StateTable5Array14const_iterator3pos": [
+      "nothing", "address", "int"
     ]
   }
 }

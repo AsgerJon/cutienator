@@ -23,6 +23,10 @@
     ],
     "ritual_ZN30QOpenGLVersionFunctionsFactory3getI34QOpenGLFunctions_4_5_CompatibilityEEPT_P14QOpenGLContext": [
       "address", "address"
+    ],
+    "ritual_ZN30QOpenGLVersionFunctionsFactoryC1Ev": ["address"],
+    "ritual_ZN30QOpenGLVersionFunctionsFactoryC1ERKS_": [
+      "address", "address"
     ]
   }
 }

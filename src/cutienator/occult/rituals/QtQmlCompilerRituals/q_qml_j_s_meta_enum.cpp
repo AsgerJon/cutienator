@@ -286,3 +286,136 @@ void ritual_drop_QQmlJSMetaEnum__QSharedPointer_const_QQmlJSScope(
     QSharedPointer<const QQmlJSScope> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlJSMetaEnum::QQmlJSMetaEnum(const QQmlJSMetaEnum &other)
+extern "C" Q_DECL_EXPORT
+QQmlJSMetaEnum *ritual_ZN14QQmlJSMetaEnumC1ERKS_(
+    const QQmlJSMetaEnum *other) {
+  return new QQmlJSMetaEnum(*other);
+}
+
+//  reads the data member QStringList QQmlJSMetaEnum::m_keys
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_14QQmlJSMetaEnum6m_keys(QQmlJSMetaEnum *self) {
+  return &self->m_keys;
+}
+
+//  writes the data member QStringList QQmlJSMetaEnum::m_keys
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlJSMetaEnum6m_keys(
+    QQmlJSMetaEnum *self,
+    const QList<QString> *value) {
+  self->m_keys = *value;
+}
+
+//  reads the data member QList<int> QQmlJSMetaEnum::m_values
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_14QQmlJSMetaEnum8m_values(QQmlJSMetaEnum *self) {
+  return &self->m_values;
+}
+
+//  writes the data member QList<int> QQmlJSMetaEnum::m_values
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlJSMetaEnum8m_values(
+    QQmlJSMetaEnum *self,
+    const QList<int> *value) {
+  self->m_values = *value;
+}
+
+//  reads the data member QString QQmlJSMetaEnum::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QQmlJSMetaEnum6m_name(QQmlJSMetaEnum *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString QQmlJSMetaEnum::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlJSMetaEnum6m_name(
+    QQmlJSMetaEnum *self,
+    const QString *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member QString QQmlJSMetaEnum::m_alias
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QQmlJSMetaEnum7m_alias(QQmlJSMetaEnum *self) {
+  return new QString(self->m_alias);
+}
+
+//  writes the data member QString QQmlJSMetaEnum::m_alias
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlJSMetaEnum7m_alias(
+    QQmlJSMetaEnum *self,
+    const QString *value) {
+  self->m_alias = *value;
+}
+
+//  reads the data member QString QQmlJSMetaEnum::m_typeName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QQmlJSMetaEnum10m_typeName(QQmlJSMetaEnum *self) {
+  return new QString(self->m_typeName);
+}
+
+//  writes the data member QString QQmlJSMetaEnum::m_typeName
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlJSMetaEnum10m_typeName(
+    QQmlJSMetaEnum *self,
+    const QString *value) {
+  self->m_typeName = *value;
+}
+
+//  reads the data member int QQmlJSMetaEnum::m_lineNumber
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QQmlJSMetaEnum12m_lineNumber(QQmlJSMetaEnum *self) {
+  return self->m_lineNumber;
+}
+
+//  writes the data member int QQmlJSMetaEnum::m_lineNumber
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlJSMetaEnum12m_lineNumber(
+    QQmlJSMetaEnum *self,
+    int value) {
+  self->m_lineNumber = value;
+}
+
+//  reads the data member bool QQmlJSMetaEnum::m_isFlag
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QQmlJSMetaEnum8m_isFlag(QQmlJSMetaEnum *self) {
+  return self->m_isFlag;
+}
+
+//  writes the data member bool QQmlJSMetaEnum::m_isFlag
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlJSMetaEnum8m_isFlag(QQmlJSMetaEnum *self, bool value) {
+  self->m_isFlag = value;
+}
+
+//  reads the data member bool QQmlJSMetaEnum::m_isScoped
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QQmlJSMetaEnum10m_isScoped(QQmlJSMetaEnum *self) {
+  return self->m_isScoped;
+}
+
+//  writes the data member bool QQmlJSMetaEnum::m_isScoped
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlJSMetaEnum10m_isScoped(
+    QQmlJSMetaEnum *self,
+    bool value) {
+  self->m_isScoped = value;
+}
+
+//  reads the data member bool QQmlJSMetaEnum::m_isQml
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QQmlJSMetaEnum7m_isQml(QQmlJSMetaEnum *self) {
+  return self->m_isQml;
+}
+
+//  writes the data member bool QQmlJSMetaEnum::m_isQml
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlJSMetaEnum7m_isQml(QQmlJSMetaEnum *self, bool value) {
+  self->m_isQml = value;
+}

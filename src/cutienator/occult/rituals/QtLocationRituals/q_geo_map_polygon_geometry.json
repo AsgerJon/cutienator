@@ -16,6 +16,18 @@
     "ritual_ZNK22QGeoMapPolygonGeometry8maxCoordEv": ["double", "address"],
     "ritual_take_QGeoMapPolygonGeometry": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_22QGeoMapPolygonGeometry8srcPath_": ["address", "address"],
+    "ritual_set_22QGeoMapPolygonGeometry8srcPath_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QGeoMapPolygonGeometry9maxCoord_": ["double", "address"],
+    "ritual_set_22QGeoMapPolygonGeometry9maxCoord_": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QGeoMapPolygonGeometry13assumeSimple_": ["bool", "address"],
+    "ritual_set_22QGeoMapPolygonGeometry13assumeSimple_": [
+      "nothing", "address", "bool"
     ]
   }
 }

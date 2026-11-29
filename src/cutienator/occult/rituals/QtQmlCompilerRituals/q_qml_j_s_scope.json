@@ -298,6 +298,132 @@
       "bool", "address"
     ],
     "ritual_ZNK11QQmlJSScope16hasCreatableFlagEv": ["bool", "address"],
-    "ritual_ZNK11QQmlJSScope17hasStructuredFlagEv": ["bool", "address"]
+    "ritual_ZNK11QQmlJSScope17hasStructuredFlagEv": ["bool", "address"],
+    "ritual_ZN11QQmlJSScopeC1EOS_": ["address", "address"],
+    "ritual_ZN11QQmlJSScopeaSEOS_": ["address", "address", "address"],
+    "ritual_ZN11QQmlJSScopeC1ERKS_": ["address", "address"],
+    "ritual_ZN11QQmlJSScopeaSERKS_": ["address", "address", "address"],
+    "ritual_get_11QQmlJSScope12m_properties": ["address", "address"],
+    "ritual_set_11QQmlJSScope12m_properties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlJSScope24m_runtimeFunctionIndices": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlJSScope24m_runtimeFunctionIndices": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlJSScope14m_enumerations": ["address", "address"],
+    "ritual_set_11QQmlJSScope14m_enumerations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlJSScope13m_annotations": ["address", "address"],
+    "ritual_set_11QQmlJSScope13m_annotations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlJSScope10m_filePath": ["text", "address"],
+    "ritual_set_11QQmlJSScope10m_filePath": ["nothing", "address", "text"],
+    "ritual_get_11QQmlJSScope18m_resolvedFilePath": ["text", "address"],
+    "ritual_set_11QQmlJSScope18m_resolvedFilePath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_11QQmlJSScope14m_internalName": ["text", "address"],
+    "ritual_set_11QQmlJSScope14m_internalName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_11QQmlJSScope21m_baseTypeNameOrError": ["text", "address"],
+    "ritual_set_11QQmlJSScope21m_baseTypeNameOrError": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_11QQmlJSScope11m_scopeType": ["int", "address"],
+    "ritual_set_11QQmlJSScope11m_scopeType": ["nothing", "address", "int"],
+    "ritual_get_11QQmlJSScope9m_aliases": ["address", "address"],
+    "ritual_set_11QQmlJSScope9m_aliases": ["nothing", "address", "address"],
+    "ritual_get_11QQmlJSScope16m_interfaceNames": ["address", "address"],
+    "ritual_set_11QQmlJSScope16m_interfaceNames": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlJSScope18m_ownDeferredNames": ["address", "address"],
+    "ritual_set_11QQmlJSScope18m_ownDeferredNames": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlJSScope19m_ownImmediateNames": ["address", "address"],
+    "ritual_set_11QQmlJSScope19m_ownImmediateNames": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlJSScope21m_defaultPropertyName": ["text", "address"],
+    "ritual_set_11QQmlJSScope21m_defaultPropertyName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_11QQmlJSScope20m_parentPropertyName": ["text", "address"],
+    "ritual_set_11QQmlJSScope20m_parentPropertyName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_11QQmlJSScope18m_attachedTypeName": ["text", "address"],
+    "ritual_set_11QQmlJSScope18m_attachedTypeName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_11QQmlJSScope23m_requiredPropertyNames": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlJSScope23m_requiredPropertyNames": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlJSScope17m_elementTypeName": ["text", "address"],
+    "ritual_set_11QQmlJSScope17m_elementTypeName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_11QQmlJSScope19m_extensionTypeName": ["text", "address"],
+    "ritual_set_11QQmlJSScope19m_extensionTypeName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_11QQmlJSScope7m_flags": ["int", "address"],
+    "ritual_set_11QQmlJSScope7m_flags": ["nothing", "address", "int"],
+    "ritual_get_11QQmlJSScope11m_semantics": ["int", "address"],
+    "ritual_set_11QQmlJSScope11m_semantics": ["nothing", "address", "int"],
+    "ritual_get_11QQmlJSScope16m_sourceLocation": ["address", "address"],
+    "ritual_set_11QQmlJSScope16m_sourceLocation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlJSScope18m_idSourceLocation": ["address", "address"],
+    "ritual_set_11QQmlJSScope18m_idSourceLocation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlJSScope12m_moduleName": ["text", "address"],
+    "ritual_set_11QQmlJSScope12m_moduleName": ["nothing", "address", "text"],
+    "ritual_get_11QQmlJSScope26m_lineNumberInResolvedFile": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_11QQmlJSScope26m_lineNumberInResolvedFile": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_drop_QQmlJSScope__QQmlJSScope_Ptr": ["nothing", "address"],
+    "ritual_drop_QQmlJSScope__QQmlJSScope_ConstPtr": ["nothing", "address"],
+    "ritual_drop_QQmlJSScope__QHash_QString_QQmlJSScope_JavaScriptIdentifier": [
+      "nothing", "address"
+    ],
+    "ritual_drop_QQmlJSScope__QMultiHash_QString_QQmlJSMetaMethod": [
+      "nothing", "address"
+    ],
+    "ritual_drop_QQmlJSScope__QMultiHash_QString_QQmlJSMetaPropertyBinding": [
+      "nothing", "address"
+    ],
+    "ritual_drop_QQmlJSScope__std_pair_QMultiHash_QString_QQmlJSMetaPropertyBinding_const_iterator_QMultiHash_QString_QQmlJSMetaPropertyBinding_const_iterator": [
+      "nothing", "address"
+    ],
+    "ritual_drop_QQmlJSScope__std_optional_QQmlJSScope_JavaScriptIdentifier": [
+      "nothing", "address"
+    ],
+    "ritual_drop_QQmlJSScope__QQmlJS_ChildScopesIterator": [
+      "nothing", "address"
+    ],
+    "ritual_drop_QQmlJSScope__std_optional_QString": ["nothing", "address"],
+    "ritual_drop_QQmlJSScope__QQmlJSScope_InlineComponentOrDocumentRootName": [
+      "nothing", "address"
+    ],
+    "ritual_drop_QQmlJSScope__QList_QQmlJSScope_Ptr": ["nothing", "address"],
+    "ritual_drop_QQmlJSScope__QList_QQmlJSScope_ConstPtr": [
+      "nothing", "address"
+    ]
   }
 }

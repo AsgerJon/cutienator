@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import WAIT
 from . import QIcon, QPixmapIconEngine, QPlatformTheme
@@ -47,7 +48,9 @@ class QAbstractFileIconEngine(QPixmapIconEngine):
   Python can call so far, 8 names in all: 'pixmap', 'scaledPixmap',
   'actualSize', 'isNull', 'fileInfo', 'options', 'filePixmap', 'cacheKey'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's QAbstractFileIconEngine that
+  Python can read are attributes, 2 in all: 'm_fileInfo', 'm_options'; see
+  the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -111,12 +114,44 @@ class QAbstractFileIconEngine(QPixmapIconEngine):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractFileIconEngine, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_fileInfo = Field()
+  m_options = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fileInfo.GET
+  def _getM_fileInfo(self) -> QFileInfo:
+    """
+    Reads Qt's data member 'QFileInfo QAbstractFileIconEngine::m_fileInfo'.
+    """
+    #  reads the data member const QFileInfo
+    #      QAbstractFileIconEngine::m_fileInfo
+    address = self.uglySide.call(
+        'ritual_get_23QAbstractFileIconEngine10m_fileInfo',
+    )
+    from ..QtCore import QFileInfo
+    return QFileInfo._cuteOwning(address)
+
+  @m_options.GET
+  def _getM_options(self) -> QPlatformTheme.IconOptions:
+    """
+    Reads Qt's data member 'QPlatformTheme::IconOptions
+    QAbstractFileIconEngine::m_options'.
+    """
+    #  reads the data member const QPlatformTheme::IconOptions
+    #      QAbstractFileIconEngine::m_options
+    return QPlatformTheme.IconOptions(self.uglySide.call(
+        'ritual_get_23QAbstractFileIconEngine9m_options',
+    ))
 
   def fileInfo(self) -> QFileInfo:
     """

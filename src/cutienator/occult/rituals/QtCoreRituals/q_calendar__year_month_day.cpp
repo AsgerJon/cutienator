@@ -29,3 +29,58 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9QCalendar12YearMonthDayD1Ev(QCalendar::YearMonthDay *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QCalendar::YearMonthDay::YearMonthDay(const QCalendar::YearMonthDay
+//      &other)
+extern "C" Q_DECL_EXPORT
+QCalendar::YearMonthDay *ritual_ZN9QCalendar12YearMonthDayC1ERKS0_(
+    const QCalendar::YearMonthDay *other) {
+  return new QCalendar::YearMonthDay(*other);
+}
+
+//  reads the data member int QCalendar::YearMonthDay::year
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QCalendar12YearMonthDay4year(QCalendar::YearMonthDay *self) {
+  return self->year;
+}
+
+//  writes the data member int QCalendar::YearMonthDay::year
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QCalendar12YearMonthDay4year(
+    QCalendar::YearMonthDay *self,
+    int value) {
+  self->year = value;
+}
+
+//  reads the data member int QCalendar::YearMonthDay::month
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QCalendar12YearMonthDay5month(
+    QCalendar::YearMonthDay *self) {
+  return self->month;
+}
+
+//  writes the data member int QCalendar::YearMonthDay::month
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QCalendar12YearMonthDay5month(
+    QCalendar::YearMonthDay *self,
+    int value) {
+  self->month = value;
+}
+
+//  reads the data member int QCalendar::YearMonthDay::day
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QCalendar12YearMonthDay3day(QCalendar::YearMonthDay *self) {
+  return self->day;
+}
+
+//  writes the data member int QCalendar::YearMonthDay::day
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QCalendar12YearMonthDay3day(
+    QCalendar::YearMonthDay *self,
+    int value) {
+  self->day = value;
+}

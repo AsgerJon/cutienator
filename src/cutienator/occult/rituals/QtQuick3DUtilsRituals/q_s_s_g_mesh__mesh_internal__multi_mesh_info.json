@@ -13,6 +13,22 @@
     ],
     "ritual_ZN8QSSGMesh12MeshInternal13MultiMeshInfoD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN8QSSGMesh12MeshInternal13MultiMeshInfoC1Ev": ["address"],
+    "ritual_ZN8QSSGMesh12MeshInternal13MultiMeshInfoC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_8QSSGMesh12MeshInternal13MultiMeshInfo6fileId": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_8QSSGMesh12MeshInternal13MultiMeshInfo6fileId": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_8QSSGMesh12MeshInternal13MultiMeshInfo11fileVersion": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_8QSSGMesh12MeshInternal13MultiMeshInfo11fileVersion": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

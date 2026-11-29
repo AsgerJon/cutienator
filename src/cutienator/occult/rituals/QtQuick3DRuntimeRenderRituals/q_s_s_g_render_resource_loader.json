@@ -5,6 +5,20 @@
     "sourceloader_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN24QSSGRenderResourceLoaderC1Ev": ["address"]
+    "ritual_ZN24QSSGRenderResourceLoaderC1Ev": ["address"],
+    "ritual_get_24QSSGRenderResourceLoader10geometries": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGRenderResourceLoader10geometries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRenderResourceLoader8textures": ["address", "address"],
+    "ritual_set_24QSSGRenderResourceLoader8textures": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRenderResourceLoader6meshes": ["address", "address"],
+    "ritual_set_24QSSGRenderResourceLoader6meshes": [
+      "nothing", "address", "address"
+    ]
   }
 }

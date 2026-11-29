@@ -53,3 +53,21 @@ QSSGModelContext *ritual_ZN16QSSGModelContextC1ERK15QSSGRenderModelRK10QMatrix4x
       *inNormalMatrix,
       *inModelViewProjections);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const QSSGRenderModel & QSSGModelContext::model
+extern "C" Q_DECL_EXPORT
+const QSSGRenderModel *ritual_get_16QSSGModelContext5model(
+    QSSGModelContext *self) {
+  return &(self->model);
+}
+
+//  reads the data member const QMatrix4x4 QSSGModelContext::globalTransform
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_16QSSGModelContext15globalTransform(
+    QSSGModelContext *self) {
+  return new QMatrix4x4(self->globalTransform);
+}

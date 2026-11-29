@@ -44,6 +44,30 @@
     ],
     "ritual_take_QRemoteObjectSourceIo": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_21QRemoteObjectSourceIo15m_sourceObjects": [
+      "address", "address"
+    ],
+    "ritual_set_21QRemoteObjectSourceIo15m_sourceObjects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QRemoteObjectSourceIo13m_sourceRoots": [
+      "address", "address"
+    ],
+    "ritual_set_21QRemoteObjectSourceIo13m_sourceRoots": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QRemoteObjectSourceIo8m_rxName": ["text", "address"],
+    "ritual_set_21QRemoteObjectSourceIo8m_rxName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_21QRemoteObjectSourceIo8m_rxArgs": ["address", "address"],
+    "ritual_set_21QRemoteObjectSourceIo8m_rxArgs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QRemoteObjectSourceIo9m_address": ["address", "address"],
+    "ritual_set_21QRemoteObjectSourceIo9m_address": [
+      "nothing", "address", "address"
     ]
   }
 }

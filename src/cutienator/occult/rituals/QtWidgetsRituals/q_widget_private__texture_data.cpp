@@ -13,3 +13,55 @@ void ritual_ZN14QWidgetPrivate11TextureDataD1Ev(
     QWidgetPrivate::TextureData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWidgetPrivate::TextureData::TextureData()
+extern "C" Q_DECL_EXPORT
+QWidgetPrivate::TextureData *ritual_ZN14QWidgetPrivate11TextureDataC1Ev() {
+  return new QWidgetPrivate::TextureData();
+}
+
+//  QWidgetPrivate::TextureData::TextureData(const
+//      QWidgetPrivate::TextureData &other)
+extern "C" Q_DECL_EXPORT
+QWidgetPrivate::TextureData *ritual_ZN14QWidgetPrivate11TextureDataC1ERKS0_(
+    const QWidgetPrivate::TextureData *other) {
+  return new QWidgetPrivate::TextureData(*other);
+}
+
+//  reads the data member QRhiTexture *
+//      QWidgetPrivate::TextureData::textureLeft
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_14QWidgetPrivate11TextureData11textureLeft(
+    QWidgetPrivate::TextureData *self) {
+  return self->textureLeft;
+}
+
+//  writes the data member QRhiTexture *
+//      QWidgetPrivate::TextureData::textureLeft
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate11TextureData11textureLeft(
+    QWidgetPrivate::TextureData *self,
+    QRhiTexture *value) {
+  self->textureLeft = value;
+}
+
+//  reads the data member QRhiTexture *
+//      QWidgetPrivate::TextureData::textureRight
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_14QWidgetPrivate11TextureData12textureRight(
+    QWidgetPrivate::TextureData *self) {
+  return self->textureRight;
+}
+
+//  writes the data member QRhiTexture *
+//      QWidgetPrivate::TextureData::textureRight
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate11TextureData12textureRight(
+    QWidgetPrivate::TextureData *self,
+    QRhiTexture *value) {
+  self->textureRight = value;
+}

@@ -33,6 +33,14 @@
     "ritual_ZN32QSSGRhiShaderResourceBindingList16addStorageBufferEi6QFlagsIN25QRhiShaderResourceBinding9StageFlagEEP10QRhiBufferiib": [
       "nothing", "address", "int", "int", "address", "int", "int", "bool"
     ],
-    "ritual_ZN32QSSGRhiShaderResourceBindingListD1Ev": ["nothing", "address"]
+    "ritual_ZN32QSSGRhiShaderResourceBindingListD1Ev": ["nothing", "address"],
+    "ritual_get_32QSSGRhiShaderResourceBindingList1p": ["int", "address"],
+    "ritual_set_32QSSGRhiShaderResourceBindingList1p": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_32QSSGRhiShaderResourceBindingList1h": ["size_t", "address"],
+    "ritual_set_32QSSGRhiShaderResourceBindingList1h": [
+      "nothing", "address", "size_t"
+    ]
   }
 }

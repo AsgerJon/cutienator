@@ -44,3 +44,119 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20QCameraFormatPrivateD1Ev(QCameraFormatPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qsize.h>
+
+//  QCameraFormatPrivate::QCameraFormatPrivate()
+extern "C" Q_DECL_EXPORT
+QCameraFormatPrivate *ritual_ZN20QCameraFormatPrivateC1Ev() {
+  return new QCameraFormatPrivate();
+}
+
+//  QCameraFormatPrivate::QCameraFormatPrivate(const QCameraFormatPrivate
+//      &other)
+extern "C" Q_DECL_EXPORT
+QCameraFormatPrivate *ritual_ZN20QCameraFormatPrivateC1ERKS_(
+    const QCameraFormatPrivate *other) {
+  return new QCameraFormatPrivate(*other);
+}
+
+//  reads the data member QVideoFrameFormat::PixelFormat
+//      QCameraFormatPrivate::pixelFormat
+extern "C" Q_DECL_EXPORT
+QVideoFrameFormat::PixelFormat ritual_get_20QCameraFormatPrivate11pixelFormat(
+    QCameraFormatPrivate *self) {
+  return self->pixelFormat;
+}
+
+//  writes the data member QVideoFrameFormat::PixelFormat
+//      QCameraFormatPrivate::pixelFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCameraFormatPrivate11pixelFormat(
+    QCameraFormatPrivate *self,
+    QVideoFrameFormat::PixelFormat value) {
+  self->pixelFormat = value;
+}
+
+//  reads the data member QSize QCameraFormatPrivate::resolution
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_20QCameraFormatPrivate10resolution(
+    QCameraFormatPrivate *self) {
+  return &self->resolution;
+}
+
+//  writes the data member QSize QCameraFormatPrivate::resolution
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCameraFormatPrivate10resolution(
+    QCameraFormatPrivate *self,
+    const QSize *value) {
+  self->resolution = *value;
+}
+
+//  reads the data member float QCameraFormatPrivate::minFrameRate
+extern "C" Q_DECL_EXPORT
+float ritual_get_20QCameraFormatPrivate12minFrameRate(
+    QCameraFormatPrivate *self) {
+  return self->minFrameRate;
+}
+
+//  writes the data member float QCameraFormatPrivate::minFrameRate
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCameraFormatPrivate12minFrameRate(
+    QCameraFormatPrivate *self,
+    float value) {
+  self->minFrameRate = value;
+}
+
+//  reads the data member float QCameraFormatPrivate::maxFrameRate
+extern "C" Q_DECL_EXPORT
+float ritual_get_20QCameraFormatPrivate12maxFrameRate(
+    QCameraFormatPrivate *self) {
+  return self->maxFrameRate;
+}
+
+//  writes the data member float QCameraFormatPrivate::maxFrameRate
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCameraFormatPrivate12maxFrameRate(
+    QCameraFormatPrivate *self,
+    float value) {
+  self->maxFrameRate = value;
+}
+
+//  reads the data member QVideoFrameFormat::ColorRange
+//      QCameraFormatPrivate::colorRange
+extern "C" Q_DECL_EXPORT
+QVideoFrameFormat::ColorRange ritual_get_20QCameraFormatPrivate10colorRange(
+    QCameraFormatPrivate *self) {
+  return self->colorRange;
+}
+
+//  writes the data member QVideoFrameFormat::ColorRange
+//      QCameraFormatPrivate::colorRange
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCameraFormatPrivate10colorRange(
+    QCameraFormatPrivate *self,
+    QVideoFrameFormat::ColorRange value) {
+  self->colorRange = value;
+}
+
+//  reads the data member QVideoFrameFormat::ColorSpace
+//      QCameraFormatPrivate::colorSpace
+extern "C" Q_DECL_EXPORT
+QVideoFrameFormat::ColorSpace ritual_get_20QCameraFormatPrivate10colorSpace(
+    QCameraFormatPrivate *self) {
+  return self->colorSpace;
+}
+
+//  writes the data member QVideoFrameFormat::ColorSpace
+//      QCameraFormatPrivate::colorSpace
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCameraFormatPrivate10colorSpace(
+    QCameraFormatPrivate *self,
+    QVideoFrameFormat::ColorSpace value) {
+  self->colorSpace = value;
+}

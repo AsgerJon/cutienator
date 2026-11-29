@@ -111,3 +111,75 @@ void ritual_ZN18qdesigner_internal22ActionInsertionCommand4initEP7QWidgetP7QActi
     bool update) {
   self->init(parentWidget, action, beforeAction, update);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QWidget *
+//      qdesigner_internal::ActionInsertionCommand::m_parentWidget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18qdesigner_internal22ActionInsertionCommand14m_parentWidget(
+    qdesigner_internal::ActionInsertionCommand *self) {
+  return self->m_parentWidget;
+}
+
+//  writes the data member QWidget *
+//      qdesigner_internal::ActionInsertionCommand::m_parentWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal22ActionInsertionCommand14m_parentWidget(
+    qdesigner_internal::ActionInsertionCommand *self,
+    QWidget *value) {
+  self->m_parentWidget = value;
+}
+
+//  reads the data member QAction *
+//      qdesigner_internal::ActionInsertionCommand::m_action
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18qdesigner_internal22ActionInsertionCommand8m_action(
+    qdesigner_internal::ActionInsertionCommand *self) {
+  return self->m_action;
+}
+
+//  writes the data member QAction *
+//      qdesigner_internal::ActionInsertionCommand::m_action
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal22ActionInsertionCommand8m_action(
+    qdesigner_internal::ActionInsertionCommand *self,
+    QAction *value) {
+  self->m_action = value;
+}
+
+//  reads the data member QAction *
+//      qdesigner_internal::ActionInsertionCommand::m_beforeAction
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18qdesigner_internal22ActionInsertionCommand14m_beforeAction(
+    qdesigner_internal::ActionInsertionCommand *self) {
+  return self->m_beforeAction;
+}
+
+//  writes the data member QAction *
+//      qdesigner_internal::ActionInsertionCommand::m_beforeAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal22ActionInsertionCommand14m_beforeAction(
+    qdesigner_internal::ActionInsertionCommand *self,
+    QAction *value) {
+  self->m_beforeAction = value;
+}
+
+//  reads the data member bool
+//      qdesigner_internal::ActionInsertionCommand::m_update
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18qdesigner_internal22ActionInsertionCommand8m_update(
+    qdesigner_internal::ActionInsertionCommand *self) {
+  return self->m_update;
+}
+
+//  writes the data member bool
+//      qdesigner_internal::ActionInsertionCommand::m_update
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal22ActionInsertionCommand8m_update(
+    qdesigner_internal::ActionInsertionCommand *self,
+    bool value) {
+  self->m_update = value;
+}

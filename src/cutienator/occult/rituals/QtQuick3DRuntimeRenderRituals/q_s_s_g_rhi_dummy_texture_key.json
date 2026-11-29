@@ -5,6 +5,24 @@
     "xt_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN22QSSGRhiDummyTextureKeyD1Ev": ["nothing", "address"]
+    "ritual_ZN22QSSGRhiDummyTextureKeyD1Ev": ["nothing", "address"],
+    "ritual_ZN22QSSGRhiDummyTextureKeyC1Ev": ["address"],
+    "ritual_ZN22QSSGRhiDummyTextureKeyC1ERKS_": ["address", "address"],
+    "ritual_get_22QSSGRhiDummyTextureKey5flags": ["int", "address"],
+    "ritual_set_22QSSGRhiDummyTextureKey5flags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QSSGRhiDummyTextureKey4size": ["address", "address"],
+    "ritual_set_22QSSGRhiDummyTextureKey4size": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGRhiDummyTextureKey5color": ["address", "address"],
+    "ritual_set_22QSSGRhiDummyTextureKey5color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGRhiDummyTextureKey9arraySize": ["int", "address"],
+    "ritual_set_22QSSGRhiDummyTextureKey9arraySize": [
+      "nothing", "address", "int"
+    ]
   }
 }

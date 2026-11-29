@@ -41,6 +41,31 @@
     ],
     "ritual_own_ZN25QSpatialAudioSoundPrivate17updateRoomEffectsEv": [
       "nothing", "address"
+    ],
+    "ritual_get_25QSpatialAudioSoundPrivate9nchannels": ["int", "address"],
+    "ritual_get_25QSpatialAudioSoundPrivate6engine": ["address", "address"],
+    "ritual_get_25QSpatialAudioSoundPrivate8sourceId": ["int", "address"],
+    "ritual_get_25QSpatialAudioSoundPrivate7m_state": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_25QSpatialAudioSoundPrivate7m_state": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_25QSpatialAudioSoundPrivate10m_autoPlay": ["bool", "address"],
+    "ritual_set_25QSpatialAudioSoundPrivate10m_autoPlay": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QSpatialAudioSoundPrivate8m_volume": ["float", "address"],
+    "ritual_set_25QSpatialAudioSoundPrivate8m_volume": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_25QSpatialAudioSoundPrivate7m_loops": ["int", "address"],
+    "ritual_set_25QSpatialAudioSoundPrivate7m_loops": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QSpatialAudioSoundPrivate5m_url": ["address", "address"],
+    "ritual_set_25QSpatialAudioSoundPrivate5m_url": [
+      "nothing", "address", "address"
     ]
   }
 }

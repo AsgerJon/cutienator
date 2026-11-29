@@ -109,6 +109,54 @@
     ],
     "ritual_drop_QPlacePrivateDefault__QMap_QString_QList_QPlaceContactDetail": [
       "nothing", "address"
+    ],
+    "ritual_get_20QPlacePrivateDefault12m_categories": ["address", "address"],
+    "ritual_set_20QPlacePrivateDefault12m_categories": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QPlacePrivateDefault10m_location": ["address", "address"],
+    "ritual_set_20QPlacePrivateDefault10m_location": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QPlacePrivateDefault9m_ratings": ["address", "address"],
+    "ritual_set_20QPlacePrivateDefault9m_ratings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QPlacePrivateDefault10m_supplier": ["address", "address"],
+    "ritual_set_20QPlacePrivateDefault10m_supplier": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QPlacePrivateDefault6m_name": ["text", "address"],
+    "ritual_set_20QPlacePrivateDefault6m_name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QPlacePrivateDefault9m_placeId": ["text", "address"],
+    "ritual_set_20QPlacePrivateDefault9m_placeId": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QPlacePrivateDefault13m_attribution": ["text", "address"],
+    "ritual_set_20QPlacePrivateDefault13m_attribution": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QPlacePrivateDefault20m_extendedAttributes": [
+      "address", "address"
+    ],
+    "ritual_set_20QPlacePrivateDefault20m_extendedAttributes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QPlacePrivateDefault12m_visibility": ["int", "address"],
+    "ritual_set_20QPlacePrivateDefault12m_visibility": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QPlacePrivateDefault6m_icon": ["address", "address"],
+    "ritual_set_20QPlacePrivateDefault6m_icon": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QPlacePrivateDefault16m_detailsFetched": [
+      "bool", "address"
+    ],
+    "ritual_set_20QPlacePrivateDefault16m_detailsFetched": [
+      "nothing", "address", "bool"
     ]
   }
 }

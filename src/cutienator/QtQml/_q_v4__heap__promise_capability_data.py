@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class PromiseCapabilityData(CuteMixin, metaclass=MetaCute):
@@ -31,9 +35,8 @@ class PromiseCapabilityData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::Heap::PromiseCapabilityData yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's QV4::Heap::PromiseCapabilityData yet. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,9 +101,61 @@ class PromiseCapabilityData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> PromiseCapabilityData:
+    """
+    Gives a new QV4::Heap::PromiseCapabilityData made by Qt's copy
+    constructor: a C++ QV4::Heap::PromiseCapabilityData of its own, which
+    Python owns, holding what this one holds.
+    """
+    return PromiseCapabilityData(self)
+
+  def __deepcopy__(self, memo: dict) -> PromiseCapabilityData:
+    """As '__copy__': C++ copies a QV4::Heap::PromiseCapabilityData whole."""
+    return PromiseCapabilityData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::PromiseCapabilityData::PromiseCapabilityData()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-promisecapabilitydata.html
+    """
+    #  QV4::Heap::PromiseCapabilityData::PromiseCapabilityData()
+    self._noteCreation(PromiseCapabilityData, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap21PromiseCapabilityDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: PromiseCapabilityData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::PromiseCapabilityData::PromiseCapabilityData(const
+    QV4::Heap::PromiseCapabilityData &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-promisecapabilitydata.html
+
+    Parameters
+    ----------
+
+    other : PromiseCapabilityData
+      Passed on as a value: Qt reads the C++
+      QV4::Heap::PromiseCapabilityData, which stays Python's own.
+    """
+    #  QV4::Heap::PromiseCapabilityData::PromiseCapabilityData(const
+    #      QV4::Heap::PromiseCapabilityData &other)
+    self._noteCreation(PromiseCapabilityData, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap21PromiseCapabilityDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::PromiseCapabilityData'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

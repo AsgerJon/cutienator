@@ -50,7 +50,7 @@ class CppStackFrame(QV4.CppStackFrameBase):
   'isMetaTypesFrame', 'source', 'function', 'lineNumber', 'statementNumber',
   'missingLineNumber', 'parentFrame', 'setParentFrame', 'argc', 'context',
   'callContext', 'thisObject', 'push', 'pop'. It can be made from Python, in
-  1 way; see '__init__'.
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -333,6 +333,18 @@ class CppStackFrame(QV4.CppStackFrameBase):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> CppStackFrame:
+    """
+    Gives a new QV4::CppStackFrame made by Qt's copy constructor: a C++
+    QV4::CppStackFrame of its own, which Python owns, holding what this one
+    holds.
+    """
+    return CppStackFrame(self)
+
+  def __deepcopy__(self, memo: dict) -> CppStackFrame:
+    """As '__copy__': C++ copies a QV4::CppStackFrame whole."""
+    return CppStackFrame(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -349,6 +361,27 @@ class CppStackFrame(QV4.CppStackFrameBase):
     #  QV4::CppStackFrame::CppStackFrame()
     self._noteCreation(CppStackFrame, lambda: Rituals.call(
         'ritual_ZN3QV413CppStackFrameC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: CppStackFrame) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::CppStackFrame::CppStackFrame(const
+    QV4::CppStackFrame &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-cppstackframe.html#CppStackFrame
+
+    Parameters
+    ----------
+
+    other : CppStackFrame
+      Passed on as a value: Qt reads the C++ QV4::CppStackFrame, which stays
+      Python's own.
+    """
+    #  QV4::CppStackFrame::CppStackFrame(const QV4::CppStackFrame &other)
+    self._noteCreation(CppStackFrame, lambda: Rituals.call(
+        'ritual_ZN3QV413CppStackFrameC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

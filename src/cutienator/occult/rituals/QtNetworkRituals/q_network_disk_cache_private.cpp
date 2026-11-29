@@ -267,3 +267,73 @@ const QNetworkDiskCache *ritual_ZNK24QNetworkDiskCachePrivate6q_funcEv(
 
 #endif  // QT_CONFIG(networkdiskcache)
 #endif  // QT_CONFIG(networkdiskcache)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(networkdiskcache)
+#if QT_CONFIG(networkdiskcache)
+
+//  reads the data member QString QNetworkDiskCachePrivate::cacheDirectory
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QNetworkDiskCachePrivate14cacheDirectory(
+    QNetworkDiskCachePrivate *self) {
+  return new QString(self->cacheDirectory);
+}
+
+//  writes the data member QString QNetworkDiskCachePrivate::cacheDirectory
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QNetworkDiskCachePrivate14cacheDirectory(
+    QNetworkDiskCachePrivate *self,
+    const QString *value) {
+  self->cacheDirectory = *value;
+}
+
+//  reads the data member QString QNetworkDiskCachePrivate::dataDirectory
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QNetworkDiskCachePrivate13dataDirectory(
+    QNetworkDiskCachePrivate *self) {
+  return new QString(self->dataDirectory);
+}
+
+//  writes the data member QString QNetworkDiskCachePrivate::dataDirectory
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QNetworkDiskCachePrivate13dataDirectory(
+    QNetworkDiskCachePrivate *self,
+    const QString *value) {
+  self->dataDirectory = *value;
+}
+
+//  reads the data member qint64 QNetworkDiskCachePrivate::maximumCacheSize
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_24QNetworkDiskCachePrivate16maximumCacheSize(
+    QNetworkDiskCachePrivate *self) {
+  return self->maximumCacheSize;
+}
+
+//  writes the data member qint64 QNetworkDiskCachePrivate::maximumCacheSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QNetworkDiskCachePrivate16maximumCacheSize(
+    QNetworkDiskCachePrivate *self,
+    qint64 value) {
+  self->maximumCacheSize = value;
+}
+
+//  reads the data member qint64 QNetworkDiskCachePrivate::currentCacheSize
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_24QNetworkDiskCachePrivate16currentCacheSize(
+    QNetworkDiskCachePrivate *self) {
+  return self->currentCacheSize;
+}
+
+//  writes the data member qint64 QNetworkDiskCachePrivate::currentCacheSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QNetworkDiskCachePrivate16currentCacheSize(
+    QNetworkDiskCachePrivate *self,
+    qint64 value) {
+  self->currentCacheSize = value;
+}
+
+#endif  // QT_CONFIG(networkdiskcache)
+#endif  // QT_CONFIG(networkdiskcache)

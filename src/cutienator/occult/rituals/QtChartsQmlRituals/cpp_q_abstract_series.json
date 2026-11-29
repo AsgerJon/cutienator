@@ -11,6 +11,8 @@
     "ritual_ZN18CppQAbstractSeries24qt_qmlMarker_uncreatableEv": [
       "nothing", "address"
     ],
-    "ritual_ZN18CppQAbstractSeriesD1Ev": ["nothing", "address"]
+    "ritual_ZN18CppQAbstractSeriesD1Ev": ["nothing", "address"],
+    "ritual_ZN18CppQAbstractSeriesC1Ev": ["address"],
+    "ritual_ZN18CppQAbstractSeriesC1ERKS_": ["address", "address"]
   }
 }

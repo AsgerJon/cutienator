@@ -13,3 +13,21 @@ void ritual_ZN9QtPrivate25QBindingStatusAccessTokenD1Ev(
     QtPrivate::QBindingStatusAccessToken *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtPrivate::QBindingStatusAccessToken::QBindingStatusAccessToken()
+extern "C" Q_DECL_EXPORT
+QtPrivate::QBindingStatusAccessToken *ritual_ZN9QtPrivate25QBindingStatusAccessTokenC1Ev() {
+  return new QtPrivate::QBindingStatusAccessToken();
+}
+
+//  QtPrivate::QBindingStatusAccessToken::QBindingStatusAccessToken(const
+//      QtPrivate::QBindingStatusAccessToken &other)
+extern "C" Q_DECL_EXPORT
+QtPrivate::QBindingStatusAccessToken *ritual_ZN9QtPrivate25QBindingStatusAccessTokenC1ERKS0_(
+    const QtPrivate::QBindingStatusAccessToken *other) {
+  return new QtPrivate::QBindingStatusAccessToken(*other);
+}

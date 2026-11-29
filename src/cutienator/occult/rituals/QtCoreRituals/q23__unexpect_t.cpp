@@ -18,3 +18,14 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN3q2310unexpect_tD1Ev(q23::unexpect_t *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  q23::unexpect_t::unexpect_t(const q23::unexpect_t &other)
+extern "C" Q_DECL_EXPORT
+q23::unexpect_t *ritual_ZN3q2310unexpect_tC1ERKS0_(
+    const q23::unexpect_t *other) {
+  return new q23::unexpect_t(*other);
+}

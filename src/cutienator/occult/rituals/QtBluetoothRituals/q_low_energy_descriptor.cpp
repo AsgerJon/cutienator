@@ -161,3 +161,24 @@ void ritual_list_drop_QLowEnergyDescriptor(
     QList<QLowEnergyDescriptor> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QLowEnergyDescriptorPrivate *
+//      QLowEnergyDescriptor::data
+extern "C" Q_DECL_EXPORT
+QLowEnergyDescriptorPrivate *ritual_get_20QLowEnergyDescriptor4data(
+    QLowEnergyDescriptor *self) {
+  return self->data;
+}
+
+//  writes the data member QLowEnergyDescriptorPrivate *
+//      QLowEnergyDescriptor::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLowEnergyDescriptor4data(
+    QLowEnergyDescriptor *self,
+    QLowEnergyDescriptorPrivate *value) {
+  self->data = value;
+}

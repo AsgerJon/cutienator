@@ -5,6 +5,18 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN25QCoapInternalReplyPrivateC1Ev": ["address"]
+    "ritual_ZN25QCoapInternalReplyPrivateC1Ev": ["address"],
+    "ritual_get_25QCoapInternalReplyPrivate12responseCode": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_25QCoapInternalReplyPrivate12responseCode": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_25QCoapInternalReplyPrivate13senderAddress": [
+      "address", "address"
+    ],
+    "ritual_set_25QCoapInternalReplyPrivate13senderAddress": [
+      "nothing", "address", "address"
+    ]
   }
 }

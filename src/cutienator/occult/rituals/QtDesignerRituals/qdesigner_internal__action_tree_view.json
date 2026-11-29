@@ -61,6 +61,12 @@
     ],
     "ritual_own_ZN18qdesigner_internal14ActionTreeView9startDragE6QFlagsIN2Qt10DropActionEE": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_18qdesigner_internal14ActionTreeView7m_model": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal14ActionTreeView7m_model": [
+      "nothing", "address", "address"
     ]
   }
 }

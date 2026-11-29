@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import QSharedData
+from ..QtCore import QList, QSharedData
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -52,7 +54,17 @@ class QDBusPendingCallPrivate(QSharedData):
   Every function of Qt's QDBusPendingCallPrivate that has a ritual and that
   Python can call so far, 3 names in all: 'waitForFinished', 'setMetaTypes',
   'checkReceivedSignature'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QDBusPendingCallPrivate that Python
+  can read are attributes, 7 in all: 'sentMessage', 'connection',
+  'metaTypes', 'methodIdx', 'watcherHelper', 'replyMessage',
+  'expectedReplySignature'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'reads the data member DBusPendingCall *
+    QDBusPendingCallPrivate::pending': gives 'DBusPendingCall', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
@@ -97,6 +109,18 @@ class QDBusPendingCallPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDBusPendingCallPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  sentMessage = Field()
+  connection = Field()
+  metaTypes = Field()
+  methodIdx = Field()
+  watcherHelper = Field()
+  replyMessage = Field()
+  expectedReplySignature = Field()
 
   #  Virtual Variables
 
@@ -104,9 +128,188 @@ class QDBusPendingCallPrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @sentMessage.GET
+  def _getSentMessage(self) -> QDBusMessage:
+    """
+    Reads Qt's data member 'QDBusMessage
+    QDBusPendingCallPrivate::sentMessage'.
+    """
+    #  reads the data member const QDBusMessage
+    #      QDBusPendingCallPrivate::sentMessage
+    address = self.uglySide.call(
+        'ritual_get_23QDBusPendingCallPrivate11sentMessage',
+    )
+    from . import QDBusMessage
+    return QDBusMessage._cuteOwning(address)
+
+  @connection.GET
+  def _getConnection(self) -> Optional[QDBusConnectionPrivate]:
+    """
+    Reads Qt's data member 'QDBusConnectionPrivate *
+    QDBusPendingCallPrivate::connection'.
+    """
+    #  reads the data member QDBusConnectionPrivate *const
+    #      QDBusPendingCallPrivate::connection
+    address = self.uglySide.call(
+        'ritual_get_23QDBusPendingCallPrivate10connection',
+    )
+    from . import QDBusConnectionPrivate
+    return QDBusConnectionPrivate._cuteAt(address)
+
+  @metaTypes.GET
+  def _getMetaTypes(self) -> QList[QMetaType]:
+    """
+    Reads Qt's data member 'QList<QMetaType>
+    QDBusPendingCallPrivate::metaTypes' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QDBusPendingCallPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QMetaType>
+    #      QDBusPendingCallPrivate::metaTypes
+    address = self.uglySide.call(
+        'ritual_get_23QDBusPendingCallPrivate9metaTypes',
+    )
+    from ..QtCore import QMetaType
+    return QList[QMetaType]._cuteInside(address, self)
+
+  @methodIdx.GET
+  def _getMethodIdx(self) -> int:
+    """
+    Reads Qt's data member 'int QDBusPendingCallPrivate::methodIdx'.
+    """
+    #  reads the data member int QDBusPendingCallPrivate::methodIdx
+    return self.uglySide.call(
+        'ritual_get_23QDBusPendingCallPrivate9methodIdx',
+    )
+
+  @watcherHelper.GET
+  def _getWatcherHelper(self) -> Optional[QDBusPendingCallWatcherHelper]:
+    """
+    Reads Qt's data member 'QDBusPendingCallWatcherHelper *
+    QDBusPendingCallPrivate::watcherHelper'.
+    """
+    #  reads the data member QDBusPendingCallWatcherHelper *
+    #      QDBusPendingCallPrivate::watcherHelper
+    address = self.uglySide.call(
+        'ritual_get_23QDBusPendingCallPrivate13watcherHelper',
+    )
+    from . import QDBusPendingCallWatcherHelper
+    return QDBusPendingCallWatcherHelper._cuteAt(address)
+
+  @replyMessage.GET
+  def _getReplyMessage(self) -> QDBusMessage:
+    """
+    Reads Qt's data member 'QDBusMessage
+    QDBusPendingCallPrivate::replyMessage' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QDBusPendingCallPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QDBusMessage
+    #      QDBusPendingCallPrivate::replyMessage
+    address = self.uglySide.call(
+        'ritual_get_23QDBusPendingCallPrivate12replyMessage',
+    )
+    from . import QDBusMessage
+    return QDBusMessage._cuteInside(address, self)
+
+  @expectedReplySignature.GET
+  def _getExpectedReplySignature(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QDBusPendingCallPrivate::expectedReplySignature'.
+    """
+    #  reads the data member QString
+    #      QDBusPendingCallPrivate::expectedReplySignature
+    return self.uglySide.call(
+        'ritual_get_23QDBusPendingCallPrivate22expectedReplySignature',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @metaTypes.SET
+  def _setMetaTypes(self, value: QList[QMetaType]) -> None:
+    """
+    Writes Qt's data member 'QList<QMetaType>
+    QDBusPendingCallPrivate::metaTypes'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QMetaType
+    if isinstance(value, (list, tuple)):
+      value = QList[QMetaType](value)
+    if not isinstance(value, QList[QMetaType]):
+      raise TypeException('metaTypes', value, QList[QMetaType])
+    #  writes the data member QList<QMetaType>
+    #      QDBusPendingCallPrivate::metaTypes
+    self.uglySide.call(
+        'ritual_set_23QDBusPendingCallPrivate9metaTypes',
+        self._valueOf(value),
+    )
+
+  @methodIdx.SET
+  def _setMethodIdx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QDBusPendingCallPrivate::methodIdx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('methodIdx', value, int)
+    #  writes the data member int QDBusPendingCallPrivate::methodIdx
+    self.uglySide.call(
+        'ritual_set_23QDBusPendingCallPrivate9methodIdx', value,
+    )
+
+  @watcherHelper.SET
+  def _setWatcherHelper(self, value: QDBusPendingCallWatcherHelper) -> None:
+    """
+    Writes Qt's data member 'QDBusPendingCallWatcherHelper *
+    QDBusPendingCallPrivate::watcherHelper'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QDBusPendingCallWatcherHelper
+    if not isinstance(value, (QDBusPendingCallWatcherHelper, NoneType)):
+      raise TypeException(
+          'watcherHelper', value, QDBusPendingCallWatcherHelper, NoneType)
+    #  writes the data member QDBusPendingCallWatcherHelper *
+    #      QDBusPendingCallPrivate::watcherHelper
+    self.uglySide.call(
+        'ritual_set_23QDBusPendingCallPrivate13watcherHelper',
+        self._addressOf(value),
+    )
+
+  @replyMessage.SET
+  def _setReplyMessage(self, value: QDBusMessage) -> None:
+    """
+    Writes Qt's data member 'QDBusMessage
+    QDBusPendingCallPrivate::replyMessage'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QDBusMessage
+    if not isinstance(value, QDBusMessage):
+      raise TypeException('replyMessage', value, QDBusMessage)
+    #  writes the data member QDBusMessage
+    #      QDBusPendingCallPrivate::replyMessage
+    self.uglySide.call(
+        'ritual_set_23QDBusPendingCallPrivate12replyMessage',
+        self._valueOf(value),
+    )
+
+  @expectedReplySignature.SET
+  def _setExpectedReplySignature(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QDBusPendingCallPrivate::expectedReplySignature'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('expectedReplySignature', value, str)
+    #  writes the data member QString
+    #      QDBusPendingCallPrivate::expectedReplySignature
+    self.uglySide.call(
+        'ritual_set_23QDBusPendingCallPrivate22expectedReplySignature',
+        value,
+    )
 
   @overload(int, QMetaType)
   @overload(int, NoneType)

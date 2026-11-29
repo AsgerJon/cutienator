@@ -118,3 +118,51 @@ void ritual_ZN26QCollisionDebugMeshBuilderD1Ev(
     QCollisionDebugMeshBuilder *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QCollisionDebugMeshBuilder::QCollisionDebugMeshBuilder(const
+//      QCollisionDebugMeshBuilder &other)
+extern "C" Q_DECL_EXPORT
+QCollisionDebugMeshBuilder *ritual_ZN26QCollisionDebugMeshBuilderC1ERKS_(
+    const QCollisionDebugMeshBuilder *other) {
+  return new QCollisionDebugMeshBuilder(*other);
+}
+
+//  reads the data member QVector<QVector3D>
+//      QCollisionDebugMeshBuilder::m_vertices
+extern "C" Q_DECL_EXPORT
+QList<QVector3D> *ritual_get_26QCollisionDebugMeshBuilder10m_vertices(
+    QCollisionDebugMeshBuilder *self) {
+  return &self->m_vertices;
+}
+
+//  writes the data member QVector<QVector3D>
+//      QCollisionDebugMeshBuilder::m_vertices
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QCollisionDebugMeshBuilder10m_vertices(
+    QCollisionDebugMeshBuilder *self,
+    const QList<QVector3D> *value) {
+  self->m_vertices = *value;
+}
+
+//  reads the data member QVector<QVector3D>
+//      QCollisionDebugMeshBuilder::m_normals
+extern "C" Q_DECL_EXPORT
+QList<QVector3D> *ritual_get_26QCollisionDebugMeshBuilder9m_normals(
+    QCollisionDebugMeshBuilder *self) {
+  return &self->m_normals;
+}
+
+//  writes the data member QVector<QVector3D>
+//      QCollisionDebugMeshBuilder::m_normals
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QCollisionDebugMeshBuilder9m_normals(
+    QCollisionDebugMeshBuilder *self,
+    const QList<QVector3D> *value) {
+  self->m_normals = *value;
+}

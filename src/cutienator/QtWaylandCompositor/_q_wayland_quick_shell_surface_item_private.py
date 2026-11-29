@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -52,7 +54,10 @@ class QWaylandQuickShellSurfaceItemPrivate(QWaylandQuickItemPrivate):
   Every function of Qt's QWaylandQuickShellSurfaceItemPrivate that has a
   ritual and that Python can call so far, 6 names in all: 'q_func',
   'setShellSurface', 'maybeCreateAutoPopup', 'get', 'raise_', 'lower'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QWaylandQuickShellSurfaceItemPrivate that Python can read are attributes, 5
+  in all: 'm_shellIntegration', 'm_moveItem', 'm_autoCreatePopupItems',
+  'staysOnTop', 'staysOnBottom'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -135,6 +140,16 @@ class QWaylandQuickShellSurfaceItemPrivate(QWaylandQuickItemPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWaylandQuickShellSurfaceItemPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_shellIntegration = Field()
+  m_moveItem = Field()
+  m_autoCreatePopupItems = Field()
+  staysOnTop = Field()
+  staysOnBottom = Field()
 
   #  Virtual Variables
 
@@ -142,9 +157,165 @@ class QWaylandQuickShellSurfaceItemPrivate(QWaylandQuickItemPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_shellIntegration.GET
+  def _getM_shellIntegration(
+      self,
+  ) -> Optional[QWaylandQuickShellIntegration]:
+    """
+    Reads Qt's data member 'QWaylandQuickShellIntegration *
+    QWaylandQuickShellSurfaceItemPrivate::m_shellIntegration'.
+    """
+    #  reads the data member QWaylandQuickShellIntegration *
+    #      QWaylandQuickShellSurfaceItemPrivate::m_shellIntegration
+    address = self.uglySide.call(
+        'ritual_get_36QWaylandQuickShellSurfaceItemPrivate18m_shellIntegrat'
+        'ion',
+    )
+    from . import QWaylandQuickShellIntegration
+    return QWaylandQuickShellIntegration._cuteAt(address)
+
+  @m_moveItem.GET
+  def _getM_moveItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem *
+    QWaylandQuickShellSurfaceItemPrivate::m_moveItem'.
+    """
+    #  reads the data member QQuickItem *
+    #      QWaylandQuickShellSurfaceItemPrivate::m_moveItem
+    address = self.uglySide.call(
+        'ritual_get_36QWaylandQuickShellSurfaceItemPrivate10m_moveItem',
+    )
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @m_autoCreatePopupItems.GET
+  def _getM_autoCreatePopupItems(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QWaylandQuickShellSurfaceItemPrivate::m_autoCreatePopupItems'.
+    """
+    #  reads the data member bool
+    #      QWaylandQuickShellSurfaceItemPrivate::m_autoCreatePopupItems
+    return self.uglySide.call(
+        'ritual_get_36QWaylandQuickShellSurfaceItemPrivate22m_autoCreatePop'
+        'upItems',
+    )
+
+  @staysOnTop.GET
+  def _getStaysOnTop(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QWaylandQuickShellSurfaceItemPrivate::staysOnTop'.
+    """
+    #  reads the data member bool
+    #      QWaylandQuickShellSurfaceItemPrivate::staysOnTop
+    return self.uglySide.call(
+        'ritual_get_36QWaylandQuickShellSurfaceItemPrivate10staysOnTop',
+    )
+
+  @staysOnBottom.GET
+  def _getStaysOnBottom(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QWaylandQuickShellSurfaceItemPrivate::staysOnBottom'.
+    """
+    #  reads the data member bool
+    #      QWaylandQuickShellSurfaceItemPrivate::staysOnBottom
+    return self.uglySide.call(
+        'ritual_get_36QWaylandQuickShellSurfaceItemPrivate13staysOnBottom',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_shellIntegration.SET
+  def _setM_shellIntegration(
+      self,
+      value: QWaylandQuickShellIntegration,
+  ) -> None:
+    """
+    Writes Qt's data member 'QWaylandQuickShellIntegration *
+    QWaylandQuickShellSurfaceItemPrivate::m_shellIntegration'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QWaylandQuickShellIntegration
+    if not isinstance(value, (QWaylandQuickShellIntegration, NoneType)):
+      raise TypeException(
+          'm_shellIntegration', value, QWaylandQuickShellIntegration, NoneType)
+    #  writes the data member QWaylandQuickShellIntegration *
+    #      QWaylandQuickShellSurfaceItemPrivate::m_shellIntegration
+    self.uglySide.call(
+        'ritual_set_36QWaylandQuickShellSurfaceItemPrivate18m_shellIntegrat'
+        'ion',
+        self._addressOf(value),
+    )
+
+  @m_moveItem.SET
+  def _setM_moveItem(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem *
+    QWaylandQuickShellSurfaceItemPrivate::m_moveItem'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('m_moveItem', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem *
+    #      QWaylandQuickShellSurfaceItemPrivate::m_moveItem
+    self.uglySide.call(
+        'ritual_set_36QWaylandQuickShellSurfaceItemPrivate10m_moveItem',
+        self._addressOf(value),
+    )
+
+  @m_autoCreatePopupItems.SET
+  def _setM_autoCreatePopupItems(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QWaylandQuickShellSurfaceItemPrivate::m_autoCreatePopupItems'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_autoCreatePopupItems', value, bool)
+    #  writes the data member bool
+    #      QWaylandQuickShellSurfaceItemPrivate::m_autoCreatePopupItems
+    self.uglySide.call(
+        'ritual_set_36QWaylandQuickShellSurfaceItemPrivate22m_autoCreatePop'
+        'upItems',
+        value,
+    )
+
+  @staysOnTop.SET
+  def _setStaysOnTop(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QWaylandQuickShellSurfaceItemPrivate::staysOnTop'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('staysOnTop', value, bool)
+    #  writes the data member bool
+    #      QWaylandQuickShellSurfaceItemPrivate::staysOnTop
+    self.uglySide.call(
+        'ritual_set_36QWaylandQuickShellSurfaceItemPrivate10staysOnTop',
+        value,
+    )
+
+  @staysOnBottom.SET
+  def _setStaysOnBottom(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QWaylandQuickShellSurfaceItemPrivate::staysOnBottom'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('staysOnBottom', value, bool)
+    #  writes the data member bool
+    #      QWaylandQuickShellSurfaceItemPrivate::staysOnBottom
+    self.uglySide.call(
+        'ritual_set_36QWaylandQuickShellSurfaceItemPrivate13staysOnBottom',
+        value,
+    )
 
   @overload(QWaylandShellSurface)
   @overload(NoneType)

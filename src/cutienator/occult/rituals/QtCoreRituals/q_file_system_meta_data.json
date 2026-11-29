@@ -49,6 +49,50 @@
     "ritual_ZN19QFileSystemMetaData14fillFromDirEntERK8dirent64": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN19QFileSystemMetaDataD1Ev": ["nothing", "address"]
+    "ritual_ZN19QFileSystemMetaDataD1Ev": ["nothing", "address"],
+    "ritual_ZN19QFileSystemMetaDataC1ERKS_": ["address", "address"],
+    "ritual_get_19QFileSystemMetaData14knownFlagsMask": ["int", "address"],
+    "ritual_set_19QFileSystemMetaData14knownFlagsMask": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QFileSystemMetaData10entryFlags": ["int", "address"],
+    "ritual_set_19QFileSystemMetaData10entryFlags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QFileSystemMetaData5size_": ["long long", "address"],
+    "ritual_set_19QFileSystemMetaData5size_": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_19QFileSystemMetaData11accessTime_": ["long long", "address"],
+    "ritual_set_19QFileSystemMetaData11accessTime_": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_19QFileSystemMetaData10birthTime_": ["long long", "address"],
+    "ritual_set_19QFileSystemMetaData10birthTime_": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_19QFileSystemMetaData19metadataChangeTime_": [
+      "long long", "address"
+    ],
+    "ritual_set_19QFileSystemMetaData19metadataChangeTime_": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_19QFileSystemMetaData17modificationTime_": [
+      "long long", "address"
+    ],
+    "ritual_set_19QFileSystemMetaData17modificationTime_": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_19QFileSystemMetaData7userId_": ["unsigned int", "address"],
+    "ritual_set_19QFileSystemMetaData7userId_": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QFileSystemMetaData8groupId_": ["unsigned int", "address"],
+    "ritual_set_19QFileSystemMetaData8groupId_": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_drop_QFileSystemMetaData__QFile_Permissions": [
+      "nothing", "address"
+    ]
   }
 }

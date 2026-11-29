@@ -65,6 +65,18 @@
     ],
     "ritual_drop_QQmlJSImporter_ImportedTypes__QQmlJS_ImportedScope_QQmlJSScope_ConstPtr": [
       "nothing", "address"
+    ],
+    "ritual_get_14QQmlJSImporter13ImportedTypes7m_types": [
+      "address", "address"
+    ],
+    "ritual_set_14QQmlJSImporter13ImportedTypes7m_types": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQmlJSImporter13ImportedTypes10m_warnings": [
+      "address", "address"
+    ],
+    "ritual_set_14QQmlJSImporter13ImportedTypes10m_warnings": [
+      "nothing", "address", "address"
     ]
   }
 }

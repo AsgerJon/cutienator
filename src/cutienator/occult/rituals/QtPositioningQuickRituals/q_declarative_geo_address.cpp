@@ -308,3 +308,22 @@ void ritual_ZN22QDeclarativeGeoAddress22isTextGeneratedChangedEv(
     QDeclarativeGeoAddress *self) {
   self->isTextGeneratedChanged();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QGeoAddress QDeclarativeGeoAddress::m_address
+extern "C" Q_DECL_EXPORT
+QGeoAddress *ritual_get_22QDeclarativeGeoAddress9m_address(
+    QDeclarativeGeoAddress *self) {
+  return &self->m_address;
+}
+
+//  writes the data member QGeoAddress QDeclarativeGeoAddress::m_address
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDeclarativeGeoAddress9m_address(
+    QDeclarativeGeoAddress *self,
+    const QGeoAddress *value) {
+  self->m_address = *value;
+}

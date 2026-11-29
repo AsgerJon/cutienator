@@ -100,3 +100,47 @@ QString *ritual_ZNK6QQmlSA12DocumentEdit11replacementEv(
     const QQmlSA::DocumentEdit *self) {
   return new QString(self->replacement());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<QQmlSA::DocumentEdit>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlSA::DocumentEdit> *ritual_list_make_QQmlSA__DocumentEdit() {
+  return new QList<QQmlSA::DocumentEdit>();
+}
+
+//  void QList<QQmlSA::DocumentEdit>::append(const QQmlSA::DocumentEdit
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlSA__DocumentEdit(
+    QList<QQmlSA::DocumentEdit> *self,
+    const QQmlSA::DocumentEdit *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQmlSA::DocumentEdit>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlSA__DocumentEdit(
+    const QList<QQmlSA::DocumentEdit> *self) {
+  return self->size();
+}
+
+//  const QQmlSA::DocumentEdit &QList<QQmlSA::DocumentEdit>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QQmlSA::DocumentEdit *ritual_list_at_QQmlSA__DocumentEdit(
+    const QList<QQmlSA::DocumentEdit> *self,
+    long long index) {
+  return new QQmlSA::DocumentEdit(self->at(index));
+}
+
+//  QList<QQmlSA::DocumentEdit>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlSA__DocumentEdit(
+    QList<QQmlSA::DocumentEdit> *self) {
+  delete self;
+}

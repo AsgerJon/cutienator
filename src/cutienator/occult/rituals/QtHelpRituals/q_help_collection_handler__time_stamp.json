@@ -5,6 +5,38 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN22QHelpCollectionHandler9TimeStampD1Ev": ["nothing", "address"]
+    "ritual_ZN22QHelpCollectionHandler9TimeStampD1Ev": ["nothing", "address"],
+    "ritual_ZN22QHelpCollectionHandler9TimeStampC1Ev": ["address"],
+    "ritual_ZN22QHelpCollectionHandler9TimeStampC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_22QHelpCollectionHandler9TimeStamp11namespaceId": [
+      "int", "address"
+    ],
+    "ritual_set_22QHelpCollectionHandler9TimeStamp11namespaceId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QHelpCollectionHandler9TimeStamp8folderId": [
+      "int", "address"
+    ],
+    "ritual_set_22QHelpCollectionHandler9TimeStamp8folderId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QHelpCollectionHandler9TimeStamp8fileName": [
+      "text", "address"
+    ],
+    "ritual_set_22QHelpCollectionHandler9TimeStamp8fileName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QHelpCollectionHandler9TimeStamp4size": ["int", "address"],
+    "ritual_set_22QHelpCollectionHandler9TimeStamp4size": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QHelpCollectionHandler9TimeStamp9timeStamp": [
+      "address", "address"
+    ],
+    "ritual_set_22QHelpCollectionHandler9TimeStamp9timeStamp": [
+      "nothing", "address", "address"
+    ]
   }
 }

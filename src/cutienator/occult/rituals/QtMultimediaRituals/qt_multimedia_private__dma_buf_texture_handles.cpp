@@ -48,3 +48,43 @@ quint64 ritual_ZN19QtMultimediaPrivate20DmaBufTextureHandles13textureHandleER4QR
 }
 
 #endif  // QT_CONFIG(linux_dmabuf)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(linux_dmabuf)
+
+//  QtMultimediaPrivate::DmaBufTextureHandles::DmaBufTextureHandles(const
+//      QtMultimediaPrivate::DmaBufTextureHandles &other)
+extern "C" Q_DECL_EXPORT
+QtMultimediaPrivate::DmaBufTextureHandles *ritual_ZN19QtMultimediaPrivate20DmaBufTextureHandlesC1ERKS0_(
+    const QtMultimediaPrivate::DmaBufTextureHandles *other) {
+  return new QtMultimediaPrivate::DmaBufTextureHandles(*other);
+}
+
+//  reads the data member QRhi &
+//      QtMultimediaPrivate::DmaBufTextureHandles::m_rhi
+extern "C" Q_DECL_EXPORT
+QRhi *ritual_get_19QtMultimediaPrivate20DmaBufTextureHandles5m_rhi(
+    QtMultimediaPrivate::DmaBufTextureHandles *self) {
+  return &(self->m_rhi);
+}
+
+//  reads the data member QOpenGLContext *const
+//      QtMultimediaPrivate::DmaBufTextureHandles::m_glContext
+extern "C" Q_DECL_EXPORT
+QOpenGLContext *ritual_get_19QtMultimediaPrivate20DmaBufTextureHandles11m_glContext(
+    QtMultimediaPrivate::DmaBufTextureHandles *self) {
+  return self->m_glContext;
+}
+
+//  reads the data member const int
+//      QtMultimediaPrivate::DmaBufTextureHandles::m_nPlanes
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QtMultimediaPrivate20DmaBufTextureHandles9m_nPlanes(
+    QtMultimediaPrivate::DmaBufTextureHandles *self) {
+  return self->m_nPlanes;
+}
+
+#endif  // QT_CONFIG(linux_dmabuf)

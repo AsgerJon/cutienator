@@ -10,6 +10,10 @@
     ],
     "ritual_ZN8Qt3DCore5Quick22QSkeletonLoaderForeignD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN8Qt3DCore5Quick22QSkeletonLoaderForeignC1Ev": ["address"],
+    "ritual_ZN8Qt3DCore5Quick22QSkeletonLoaderForeignC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

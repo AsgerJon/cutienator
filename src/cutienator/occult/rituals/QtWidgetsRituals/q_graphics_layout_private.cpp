@@ -271,3 +271,95 @@ void ritual_ZN22QGraphicsLayoutPrivateD1Ev(QGraphicsLayoutPrivate *self) {
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  QGraphicsLayoutPrivate::QGraphicsLayoutPrivate(const
+//      QGraphicsLayoutPrivate &other)
+extern "C" Q_DECL_EXPORT
+QGraphicsLayoutPrivate *ritual_ZN22QGraphicsLayoutPrivateC1ERKS_(
+    const QGraphicsLayoutPrivate *other) {
+  return new QGraphicsLayoutPrivate(*other);
+}
+
+//  reads the data member qreal QGraphicsLayoutPrivate::left
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QGraphicsLayoutPrivate4left(
+    QGraphicsLayoutPrivate *self) {
+  return self->left;
+}
+
+//  writes the data member qreal QGraphicsLayoutPrivate::left
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsLayoutPrivate4left(
+    QGraphicsLayoutPrivate *self,
+    qreal value) {
+  self->left = value;
+}
+
+//  reads the data member qreal QGraphicsLayoutPrivate::top
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QGraphicsLayoutPrivate3top(QGraphicsLayoutPrivate *self) {
+  return self->top;
+}
+
+//  writes the data member qreal QGraphicsLayoutPrivate::top
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsLayoutPrivate3top(
+    QGraphicsLayoutPrivate *self,
+    qreal value) {
+  self->top = value;
+}
+
+//  reads the data member qreal QGraphicsLayoutPrivate::right
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QGraphicsLayoutPrivate5right(
+    QGraphicsLayoutPrivate *self) {
+  return self->right;
+}
+
+//  writes the data member qreal QGraphicsLayoutPrivate::right
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsLayoutPrivate5right(
+    QGraphicsLayoutPrivate *self,
+    qreal value) {
+  self->right = value;
+}
+
+//  reads the data member qreal QGraphicsLayoutPrivate::bottom
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QGraphicsLayoutPrivate6bottom(
+    QGraphicsLayoutPrivate *self) {
+  return self->bottom;
+}
+
+//  writes the data member qreal QGraphicsLayoutPrivate::bottom
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsLayoutPrivate6bottom(
+    QGraphicsLayoutPrivate *self,
+    qreal value) {
+  self->bottom = value;
+}
+
+//  reads the data member bool QGraphicsLayoutPrivate::activated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QGraphicsLayoutPrivate9activated(
+    QGraphicsLayoutPrivate *self) {
+  return self->activated;
+}
+
+//  writes the data member bool QGraphicsLayoutPrivate::activated
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsLayoutPrivate9activated(
+    QGraphicsLayoutPrivate *self,
+    bool value) {
+  self->activated = value;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -44,7 +45,7 @@ class QXmlInputSource(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QXmlInputSource that has a ritual and that Python
   can call so far, 7 names in all: 'setData', 'fetchData', 'data', 'next',
-  'reset', 'fromRawData', 'init'. It can be made from Python, in 2 ways; see
+  'reset', 'fromRawData', 'init'. It can be made from Python, in 3 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -52,6 +53,8 @@ class QXmlInputSource(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QXmlInputSource::~QXmlInputSource()': the destructor: Python
     removes its C++ QXmlInputSource by it, and has no other use for it.
+  - Qt's 'reads the data member QXmlInputSourcePrivate * QXmlInputSource::d':
+    gives 'QXmlInputSourcePrivate', which has no cute class yet.
 
   What to expect
   --------------
@@ -217,6 +220,18 @@ class QXmlInputSource(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QXmlInputSource:
+    """
+    Gives a new QXmlInputSource made by Qt's copy constructor: a C++
+    QXmlInputSource of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QXmlInputSource(self)
+
+  def __deepcopy__(self, memo: dict) -> QXmlInputSource:
+    """As '__copy__': C++ copies a QXmlInputSource whole."""
+    return QXmlInputSource(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -256,6 +271,27 @@ class QXmlInputSource(CuteMixin, metaclass=MetaCute):
     #  QXmlInputSource::QXmlInputSource(QIODevice *dev)
     self._noteCreation(QXmlInputSource, lambda: Rituals.call(
         'ritual_ZN15QXmlInputSourceC1EP9QIODevice', self._addressOf(dev),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QXmlInputSource) -> None:
+    """
+    Notes what was given, for Qt's 'QXmlInputSource::QXmlInputSource(const
+    QXmlInputSource &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlinputsource.html#QXmlInputSource
+
+    Parameters
+    ----------
+
+    other : QXmlInputSource
+      Passed on as a value: Qt reads the C++ QXmlInputSource, which stays
+      Python's own.
+    """
+    #  QXmlInputSource::QXmlInputSource(const QXmlInputSource &other)
+    self._noteCreation(QXmlInputSource, lambda: Rituals.call(
+        'ritual_ZN15QXmlInputSourceC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

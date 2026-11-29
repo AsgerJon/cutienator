@@ -1470,3 +1470,152 @@ void ritual_own_ZN19Surface3DController12removeSeriesEP17QAbstract3DSeries(
     QAbstract3DSeries *series) {
   self->Surface3DController::removeSeries(series);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Surface3DChangeBitField
+//      Surface3DController::m_changeTracker
+extern "C" Q_DECL_EXPORT
+Surface3DChangeBitField *ritual_get_19Surface3DController15m_changeTracker(
+    Surface3DController *self) {
+  return &self->m_changeTracker;
+}
+
+//  writes the data member Surface3DChangeBitField
+//      Surface3DController::m_changeTracker
+extern "C" Q_DECL_EXPORT
+void ritual_set_19Surface3DController15m_changeTracker(
+    Surface3DController *self,
+    const Surface3DChangeBitField *value) {
+  self->m_changeTracker = *value;
+}
+
+//  reads the data member Surface3DRenderer * Surface3DController::m_renderer
+extern "C" Q_DECL_EXPORT
+Surface3DRenderer *ritual_get_19Surface3DController10m_renderer(
+    Surface3DController *self) {
+  return self->m_renderer;
+}
+
+//  writes the data member Surface3DRenderer *
+//      Surface3DController::m_renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_19Surface3DController10m_renderer(
+    Surface3DController *self,
+    Surface3DRenderer *value) {
+  self->m_renderer = value;
+}
+
+//  reads the data member QPoint Surface3DController::m_selectedPoint
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_19Surface3DController15m_selectedPoint(
+    Surface3DController *self) {
+  return &self->m_selectedPoint;
+}
+
+//  writes the data member QPoint Surface3DController::m_selectedPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_19Surface3DController15m_selectedPoint(
+    Surface3DController *self,
+    const QPoint *value) {
+  self->m_selectedPoint = *value;
+}
+
+//  reads the data member QSurface3DSeries *
+//      Surface3DController::m_selectedSeries
+extern "C" Q_DECL_EXPORT
+QSurface3DSeries *ritual_get_19Surface3DController16m_selectedSeries(
+    Surface3DController *self) {
+  return self->m_selectedSeries;
+}
+
+//  writes the data member QSurface3DSeries *
+//      Surface3DController::m_selectedSeries
+extern "C" Q_DECL_EXPORT
+void ritual_set_19Surface3DController16m_selectedSeries(
+    Surface3DController *self,
+    QSurface3DSeries *value) {
+  self->m_selectedSeries = value;
+}
+
+//  reads the data member bool Surface3DController::m_flatShadingSupported
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19Surface3DController22m_flatShadingSupported(
+    Surface3DController *self) {
+  return self->m_flatShadingSupported;
+}
+
+//  writes the data member bool Surface3DController::m_flatShadingSupported
+extern "C" Q_DECL_EXPORT
+void ritual_set_19Surface3DController22m_flatShadingSupported(
+    Surface3DController *self,
+    bool value) {
+  self->m_flatShadingSupported = value;
+}
+
+//  reads the data member QList<ChangeItem>
+//      Surface3DController::m_changedItems
+extern "C" Q_DECL_EXPORT
+QList<Surface3DController::ChangeItem> *ritual_get_19Surface3DController14m_changedItems(
+    Surface3DController *self) {
+  return &self->m_changedItems;
+}
+
+//  writes the data member QList<ChangeItem>
+//      Surface3DController::m_changedItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_19Surface3DController14m_changedItems(
+    Surface3DController *self,
+    const QList<Surface3DController::ChangeItem> *value) {
+  self->m_changedItems = *value;
+}
+
+//  reads the data member QList<ChangeRow> Surface3DController::m_changedRows
+extern "C" Q_DECL_EXPORT
+QList<Surface3DController::ChangeRow> *ritual_get_19Surface3DController13m_changedRows(
+    Surface3DController *self) {
+  return &self->m_changedRows;
+}
+
+//  writes the data member QList<ChangeRow>
+//      Surface3DController::m_changedRows
+extern "C" Q_DECL_EXPORT
+void ritual_set_19Surface3DController13m_changedRows(
+    Surface3DController *self,
+    const QList<Surface3DController::ChangeRow> *value) {
+  self->m_changedRows = *value;
+}
+
+//  reads the data member bool Surface3DController::m_flipHorizontalGrid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19Surface3DController20m_flipHorizontalGrid(
+    Surface3DController *self) {
+  return self->m_flipHorizontalGrid;
+}
+
+//  writes the data member bool Surface3DController::m_flipHorizontalGrid
+extern "C" Q_DECL_EXPORT
+void ritual_set_19Surface3DController20m_flipHorizontalGrid(
+    Surface3DController *self,
+    bool value) {
+  self->m_flipHorizontalGrid = value;
+}
+
+//  reads the data member QList<QSurface3DSeries *>
+//      Surface3DController::m_changedTextures
+extern "C" Q_DECL_EXPORT
+QList<QSurface3DSeries *> *ritual_get_19Surface3DController17m_changedTextures(
+    Surface3DController *self) {
+  return &self->m_changedTextures;
+}
+
+//  writes the data member QList<QSurface3DSeries *>
+//      Surface3DController::m_changedTextures
+extern "C" Q_DECL_EXPORT
+void ritual_set_19Surface3DController17m_changedTextures(
+    Surface3DController *self,
+    const QList<QSurface3DSeries *> *value) {
+  self->m_changedTextures = *value;
+}

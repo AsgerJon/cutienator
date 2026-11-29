@@ -29,6 +29,10 @@
     "ritual_own_ZN12QLottieRound16updatePropertiesEi": [
       "nothing", "address", "int"
     ],
-    "ritual_own_ZNK12QLottieRound11acceptsTrimEv": ["bool", "address"]
+    "ritual_own_ZNK12QLottieRound11acceptsTrimEv": ["bool", "address"],
+    "ritual_get_12QLottieRound10m_position": ["address", "address"],
+    "ritual_set_12QLottieRound10m_position": [
+      "nothing", "address", "address"
+    ]
   }
 }

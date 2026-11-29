@@ -14,7 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -774,6 +774,17 @@ class QEventPoint(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QEventPoint:
+    """
+    Gives a new QEventPoint made by Qt's copy constructor: a C++ QEventPoint
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QEventPoint(self)
+
+  def __deepcopy__(self, memo: dict) -> QEventPoint:
+    """As '__copy__': C++ copies a QEventPoint whole."""
+    return QEventPoint(self)
+
   @overload(THIS)
   def __eq__(self, other: QEventPoint) -> bool:
     """
@@ -977,4 +988,20 @@ QList.createKind(
     size='ritual_list_size_QEventPoint',
     at='ritual_list_at_QEventPoint',
     drop='ritual_list_drop_QEventPoint',
+)
+
+
+#  Qt's 'QMap<int, QEventPoint>': the QMap from a number to QEventPoint,
+#  which 'QMap[int, QEventPoint]' gives. It is completed here, in the file of
+#  the class of its values.
+QMap.createKind(
+    int, QEventPoint, 'value',
+    make='ritual_map_make_QMap_int_QEventPoint',
+    put='ritual_map_put_QMap_int_QEventPoint',
+    size='ritual_map_size_QMap_int_QEventPoint',
+    key='ritual_map_key_QMap_int_QEventPoint',
+    value='ritual_map_value_QMap_int_QEventPoint',
+    has='ritual_map_has_QMap_int_QEventPoint',
+    get='ritual_map_get_QMap_int_QEventPoint',
+    drop='ritual_map_drop_QMap_int_QEventPoint',
 )

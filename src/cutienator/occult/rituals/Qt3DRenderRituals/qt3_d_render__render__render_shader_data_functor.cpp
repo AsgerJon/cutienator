@@ -114,3 +114,49 @@ void ritual_ZN10Qt3DRender6Render23RenderShaderDataFunctorD1Ev(
     Qt3DRender::Render::RenderShaderDataFunctor *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::Render::RenderShaderDataFunctor::RenderShaderDataFunctor(cons
+//      t Qt3DRender::Render::RenderShaderDataFunctor &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::RenderShaderDataFunctor *ritual_ZN10Qt3DRender6Render23RenderShaderDataFunctorC1ERKS1_(
+    const Qt3DRender::Render::RenderShaderDataFunctor *other) {
+  return new Qt3DRender::Render::RenderShaderDataFunctor(*other);
+}
+
+//  reads the data member NodeManagers *
+//      Qt3DRender::Render::RenderShaderDataFunctor::m_managers
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::NodeManagers *ritual_get_10Qt3DRender6Render23RenderShaderDataFunctor10m_managers(
+    Qt3DRender::Render::RenderShaderDataFunctor *self) {
+  return self->m_managers;
+}
+
+//  writes the data member NodeManagers *
+//      Qt3DRender::Render::RenderShaderDataFunctor::m_managers
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render23RenderShaderDataFunctor10m_managers(
+    Qt3DRender::Render::RenderShaderDataFunctor *self,
+    Qt3DRender::Render::NodeManagers *value) {
+  self->m_managers = value;
+}
+
+//  reads the data member AbstractRenderer *
+//      Qt3DRender::Render::RenderShaderDataFunctor::m_renderer
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::AbstractRenderer *ritual_get_10Qt3DRender6Render23RenderShaderDataFunctor10m_renderer(
+    Qt3DRender::Render::RenderShaderDataFunctor *self) {
+  return self->m_renderer;
+}
+
+//  writes the data member AbstractRenderer *
+//      Qt3DRender::Render::RenderShaderDataFunctor::m_renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render23RenderShaderDataFunctor10m_renderer(
+    Qt3DRender::Render::RenderShaderDataFunctor *self,
+    Qt3DRender::Render::AbstractRenderer *value) {
+  self->m_renderer = value;
+}

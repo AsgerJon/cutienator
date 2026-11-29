@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,7 +52,10 @@ class QQmlListReferencePrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlListReferencePrivate that has a ritual and that
   Python can call so far, 4 names in all: 'addref', 'release', 'get',
-  'elementType'. It can be made from Python, in 1 way; see '__init__'.
+  'elementType'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QQmlListReferencePrivate that Python can read are
+  attributes, 3 in all: 'propertyType', 'refCount', 'm_elementType'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -134,6 +140,14 @@ class QQmlListReferencePrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlListReferencePrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  propertyType = Field()
+  refCount = Field()
+  m_elementType = Field()
 
   #  Virtual Variables
 
@@ -141,9 +155,95 @@ class QQmlListReferencePrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @propertyType.GET
+  def _getPropertyType(self) -> QMetaType:
+    """
+    Reads Qt's data member 'QMetaType QQmlListReferencePrivate::propertyType'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlListReferencePrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QMetaType QQmlListReferencePrivate::propertyType
+    address = self.uglySide.call(
+        'ritual_get_24QQmlListReferencePrivate12propertyType',
+    )
+    from ..QtCore import QMetaType
+    return QMetaType._cuteInside(address, self)
+
+  @refCount.GET
+  def _getRefCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlListReferencePrivate::refCount'.
+    """
+    #  reads the data member int QQmlListReferencePrivate::refCount
+    return self.uglySide.call(
+        'ritual_get_24QQmlListReferencePrivate8refCount',
+    )
+
+  @m_elementType.GET
+  def _getM_elementType(self) -> Optional[QMetaObject]:
+    """
+    Reads Qt's data member 'const QMetaObject *
+    QQmlListReferencePrivate::m_elementType'.
+    """
+    #  reads the data member const QMetaObject *
+    #      QQmlListReferencePrivate::m_elementType
+    address = self.uglySide.call(
+        'ritual_get_24QQmlListReferencePrivate13m_elementType',
+    )
+    from ..QtCore import QMetaObject
+    return QMetaObject._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @propertyType.SET
+  def _setPropertyType(self, value: QMetaType) -> None:
+    """
+    Writes Qt's data member 'QMetaType
+    QQmlListReferencePrivate::propertyType'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMetaType
+    if not isinstance(value, QMetaType):
+      raise TypeException('propertyType', value, QMetaType)
+    #  writes the data member QMetaType
+    #      QQmlListReferencePrivate::propertyType
+    self.uglySide.call(
+        'ritual_set_24QQmlListReferencePrivate12propertyType',
+        self._valueOf(value),
+    )
+
+  @refCount.SET
+  def _setRefCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlListReferencePrivate::refCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('refCount', value, int)
+    #  writes the data member int QQmlListReferencePrivate::refCount
+    self.uglySide.call(
+        'ritual_set_24QQmlListReferencePrivate8refCount', value,
+    )
+
+  @m_elementType.SET
+  def _setM_elementType(self, value: QMetaObject) -> None:
+    """
+    Writes Qt's data member 'const QMetaObject *
+    QQmlListReferencePrivate::m_elementType'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMetaObject
+    if not isinstance(value, (QMetaObject, NoneType)):
+      raise TypeException('m_elementType', value, QMetaObject, NoneType)
+    #  writes the data member const QMetaObject *
+    #      QQmlListReferencePrivate::m_elementType
+    self.uglySide.call(
+        'ritual_set_24QQmlListReferencePrivate13m_elementType',
+        self._addressOf(value, 'QMetaObject'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,6 +252,18 @@ class QQmlListReferencePrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlListReferencePrivate:
+    """
+    Gives a new QQmlListReferencePrivate made by Qt's copy constructor: a C++
+    QQmlListReferencePrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQmlListReferencePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlListReferencePrivate:
+    """As '__copy__': C++ copies a QQmlListReferencePrivate whole."""
+    return QQmlListReferencePrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -170,6 +282,29 @@ class QQmlListReferencePrivate(CuteMixin, metaclass=MetaCute):
     #  QQmlListReferencePrivate::QQmlListReferencePrivate()
     self._noteCreation(QQmlListReferencePrivate, lambda: Rituals.call(
         'ritual_ZN24QQmlListReferencePrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlListReferencePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlListReferencePrivate::QQmlListReferencePrivate(const
+    QQmlListReferencePrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmllistreferenceprivate.html
+
+    Parameters
+    ----------
+
+    other : QQmlListReferencePrivate
+      Passed on as a value: Qt reads the C++ QQmlListReferencePrivate, which
+      stays Python's own.
+    """
+    #  QQmlListReferencePrivate::QQmlListReferencePrivate(const
+    #      QQmlListReferencePrivate &other)
+    self._noteCreation(QQmlListReferencePrivate, lambda: Rituals.call(
+        'ritual_ZN24QQmlListReferencePrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

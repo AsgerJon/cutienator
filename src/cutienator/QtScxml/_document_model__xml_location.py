@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -35,7 +38,9 @@ class XmlLocation(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's DocumentModel::XmlLocation yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  DocumentModel::XmlLocation that Python can read are attributes, 2 in all:
+  'line', 'column'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,6 +85,13 @@ class XmlLocation(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DocumentModel::XmlLocation, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  line = Field()
+  column = Field()
 
   #  Virtual Variables
 
@@ -87,9 +99,51 @@ class XmlLocation(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @line.GET
+  def _getLine(self) -> int:
+    """
+    Reads Qt's data member 'int DocumentModel::XmlLocation::line'.
+    """
+    #  reads the data member int DocumentModel::XmlLocation::line
+    return self.uglySide.call('ritual_get_13DocumentModel11XmlLocation4line')
+
+  @column.GET
+  def _getColumn(self) -> int:
+    """
+    Reads Qt's data member 'int DocumentModel::XmlLocation::column'.
+    """
+    #  reads the data member int DocumentModel::XmlLocation::column
+    return self.uglySide.call(
+        'ritual_get_13DocumentModel11XmlLocation6column',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @line.SET
+  def _setLine(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DocumentModel::XmlLocation::line'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('line', value, int)
+    #  writes the data member int DocumentModel::XmlLocation::line
+    self.uglySide.call('ritual_set_13DocumentModel11XmlLocation4line', value)
+
+  @column.SET
+  def _setColumn(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DocumentModel::XmlLocation::column'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('column', value, int)
+    #  writes the data member int DocumentModel::XmlLocation::column
+    self.uglySide.call(
+        'ritual_set_13DocumentModel11XmlLocation6column', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -98,6 +152,18 @@ class XmlLocation(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> XmlLocation:
+    """
+    Gives a new DocumentModel::XmlLocation made by Qt's copy constructor: a
+    C++ DocumentModel::XmlLocation of its own, which Python owns, holding
+    what this one holds.
+    """
+    return XmlLocation(self)
+
+  def __deepcopy__(self, memo: dict) -> XmlLocation:
+    """As '__copy__': C++ copies a DocumentModel::XmlLocation whole."""
+    return XmlLocation(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -125,6 +191,30 @@ class XmlLocation(CuteMixin, metaclass=MetaCute):
     #  DocumentModel::XmlLocation::XmlLocation(int theLine, int theColumn)
     self._noteCreation(XmlLocation, lambda: Rituals.call(
         'ritual_ZN13DocumentModel11XmlLocationC1Eii', theLine, theColumn,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: XmlLocation) -> None:
+    """
+    Notes what was given, for Qt's
+    'DocumentModel::XmlLocation::XmlLocation(const DocumentModel::XmlLocation
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/documentmodel-xmllocation.html#XmlLocation
+
+    Parameters
+    ----------
+
+    other : XmlLocation
+      Passed on as a value: Qt reads the C++ DocumentModel::XmlLocation,
+      which stays Python's own.
+    """
+    #  DocumentModel::XmlLocation::XmlLocation(const
+    #      DocumentModel::XmlLocation &other)
+    self._noteCreation(XmlLocation, lambda: Rituals.call(
+        'ritual_ZN13DocumentModel11XmlLocationC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -41,6 +41,24 @@
     ],
     "ritual_drop_QQmlJSLookupSignaturesRecorder__std_optional_QQmlPrivate_AOTLookupValidation_Type": [
       "nothing", "address"
+    ],
+    "ritual_ZN30QQmlJSLookupSignaturesRecorderC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_30QQmlJSLookupSignaturesRecorder17m_currentFilePath": [
+      "text", "address"
+    ],
+    "ritual_get_30QQmlJSLookupSignaturesRecorder14m_typeResolver": [
+      "address", "address"
+    ],
+    "ritual_set_30QQmlJSLookupSignaturesRecorder14m_typeResolver": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQmlJSLookupSignaturesRecorder15m_rejectMessage": [
+      "text", "address"
+    ],
+    "ritual_set_30QQmlJSLookupSignaturesRecorder15m_rejectMessage": [
+      "nothing", "address", "text"
     ]
   }
 }

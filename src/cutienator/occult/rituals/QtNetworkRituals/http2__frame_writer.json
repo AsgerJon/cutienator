@@ -61,6 +61,9 @@
     ],
     "ritual_ZN5Http211FrameWriter6appendIjEEvT_": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_ZN5Http211FrameWriterC1ERKS0_": ["address", "address"],
+    "ritual_get_5Http211FrameWriter5frame": ["address", "address"],
+    "ritual_set_5Http211FrameWriter5frame": ["nothing", "address", "address"]
   }
 }

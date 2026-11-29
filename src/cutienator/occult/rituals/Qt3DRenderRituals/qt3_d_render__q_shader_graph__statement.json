@@ -13,6 +13,41 @@
     ],
     "ritual_ZN10Qt3DRender12QShaderGraph9StatementD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender12QShaderGraph9StatementC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender12QShaderGraph9StatementC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender12QShaderGraph9Statement4node": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender12QShaderGraph9Statement4node": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender12QShaderGraph9Statement6inputs": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender12QShaderGraph9Statement6inputs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender12QShaderGraph9Statement7outputs": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender12QShaderGraph9Statement7outputs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_Qt3DRender__QShaderGraph__Statement": ["address"],
+    "ritual_list_add_Qt3DRender__QShaderGraph__Statement": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Qt3DRender__QShaderGraph__Statement": [
+      "long long", "address"
+    ],
+    "ritual_list_at_Qt3DRender__QShaderGraph__Statement": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DRender__QShaderGraph__Statement": [
+      "nothing", "address"
     ]
   }
 }

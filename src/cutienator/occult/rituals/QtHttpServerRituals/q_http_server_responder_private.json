@@ -27,6 +27,13 @@
     "ritual_ZN27QHttpServerResponderPrivate15writeEndChunkedERK10QByteArrayRK12QHttpHeaders": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_ZN27QHttpServerResponderPrivate6cancelEv": ["nothing", "address"]
+    "ritual_ZN27QHttpServerResponderPrivate6cancelEv": ["nothing", "address"],
+    "ritual_ZN27QHttpServerResponderPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_27QHttpServerResponderPrivate10m_streamId": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_27QHttpServerResponderPrivate10m_streamId": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

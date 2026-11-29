@@ -14,10 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from . import QOpenGLExtraFunctionsPrivate
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+from ..occult import Rituals
+from . import QOpenGLExtraFunctionsPrivate
 
 
 class QOpenGLExtensionsPrivate(QOpenGLExtraFunctionsPrivate):
@@ -36,8 +39,11 @@ class QOpenGLExtensionsPrivate(QOpenGLExtraFunctionsPrivate):
   What exists
   -----------
 
-  No function of Qt's QOpenGLExtensionsPrivate yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QOpenGLExtensionsPrivate yet. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QOpenGLExtensionsPrivate that Python can read are attributes, 2 in all:
+  'flushVendorChecked', 'flushIsSufficientToSyncContexts'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,11 +51,21 @@ class QOpenGLExtensionsPrivate(QOpenGLExtraFunctionsPrivate):
   - Qt's 'QOpenGLExtensionsPrivate::~QOpenGLExtensionsPrivate()': the
     destructor: Python removes its C++ QOpenGLExtensionsPrivate by it, and
     has no other use for it.
+  - Qt's 'reads the data member GLvoid *(*)(GLenum, GLenum)
+    QOpenGLExtensionsPrivate::MapBuffer': gives a type Python has no way to
+    take yet.
+  - Qt's 'reads the data member void (*)(GLenum, qopengl_GLintptr,
+    qopengl_GLsizeiptr, GLvoid *)
+    QOpenGLExtensionsPrivate::GetBufferSubData': gives a type Python has no
+    way to take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLsizei, const GLenum *)
+    QOpenGLExtensionsPrivate::DiscardFramebuffer': gives a type Python has no
+    way to take yet.
 
   What has no ritual
   ------------------
 
-  1 of the 2 functions Qt declares: 1 Qt's library has no name for it, and
+  1 of the 3 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -64,9 +80,6 @@ class QOpenGLExtensionsPrivate(QOpenGLExtraFunctionsPrivate):
     is as in C++.
   - A function giving a QOpenGLExtensionsPrivate back gives a copy the ritual
     made for Python, in a new cute QOpenGLExtensionsPrivate.
-  - Each name of Qt's QOpenGLExtensionsPrivate that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -91,6 +104,13 @@ class QOpenGLExtensionsPrivate(QOpenGLExtraFunctionsPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpenGLExtensionsPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  flushVendorChecked = Field()
+  flushIsSufficientToSyncContexts = Field()
 
   #  Virtual Variables
 
@@ -98,9 +118,66 @@ class QOpenGLExtensionsPrivate(QOpenGLExtraFunctionsPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @flushVendorChecked.GET
+  def _getFlushVendorChecked(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QOpenGLExtensionsPrivate::flushVendorChecked'.
+    """
+    #  reads the data member bool
+    #      QOpenGLExtensionsPrivate::flushVendorChecked
+    return self.uglySide.call(
+        'ritual_get_24QOpenGLExtensionsPrivate18flushVendorChecked',
+    )
+
+  @flushIsSufficientToSyncContexts.GET
+  def _getFlushIsSufficientToSyncContexts(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QOpenGLExtensionsPrivate::flushIsSufficientToSyncContexts'.
+    """
+    #  reads the data member bool
+    #      QOpenGLExtensionsPrivate::flushIsSufficientToSyncContexts
+    return self.uglySide.call(
+        'ritual_get_24QOpenGLExtensionsPrivate31flushIsSufficientToSyncCont'
+        'exts',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @flushVendorChecked.SET
+  def _setFlushVendorChecked(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QOpenGLExtensionsPrivate::flushVendorChecked'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('flushVendorChecked', value, bool)
+    #  writes the data member bool
+    #      QOpenGLExtensionsPrivate::flushVendorChecked
+    self.uglySide.call(
+        'ritual_set_24QOpenGLExtensionsPrivate18flushVendorChecked', value,
+    )
+
+  @flushIsSufficientToSyncContexts.SET
+  def _setFlushIsSufficientToSyncContexts(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QOpenGLExtensionsPrivate::flushIsSufficientToSyncContexts'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('flushIsSufficientToSyncContexts', value, bool)
+    #  writes the data member bool
+    #      QOpenGLExtensionsPrivate::flushIsSufficientToSyncContexts
+    self.uglySide.call(
+        'ritual_set_24QOpenGLExtensionsPrivate31flushIsSufficientToSyncCont'
+        'exts',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -110,23 +187,44 @@ class QOpenGLExtensionsPrivate(QOpenGLExtraFunctionsPrivate):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpenGLExtensionsPrivate:
+    """
+    Gives a new QOpenGLExtensionsPrivate made by Qt's copy constructor: a C++
+    QOpenGLExtensionsPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QOpenGLExtensionsPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpenGLExtensionsPrivate:
+    """As '__copy__': C++ copies a QOpenGLExtensionsPrivate whole."""
+    return QOpenGLExtensionsPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QOpenGLExtensionsPrivate) -> None:
     """
-    Qt's 'QOpenGLExtensionsPrivate::QOpenGLExtensionsPrivate(QOpenGLContext
-    *ctx)': Qt's library has no name for it, and its code in Qt's source does
-    not compile apart from its file: use of undeclared identifier 'RESOLVE'.
+    Notes what was given, for Qt's
+    'QOpenGLExtensionsPrivate::QOpenGLExtensionsPrivate(const
+    QOpenGLExtensionsPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglextensionsprivate.html
+
+    Parameters
+    ----------
+
+    other : QOpenGLExtensionsPrivate
+      Passed on as a value: Qt reads the C++ QOpenGLExtensionsPrivate, which
+      stays Python's own.
     """
-    raise NotImplementedError(
-        "'QOpenGLExtensionsPrivate.__init__' has no cute function yet. Qt's "
-        "'QOpenGLExtensionsPrivate::QOpenGLExtensionsPrivate(QOpenGLContext "
-        "*ctx)': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: use of undeclared "
-        "identifier 'RESOLVE'.")
+    #  QOpenGLExtensionsPrivate::QOpenGLExtensionsPrivate(const
+    #      QOpenGLExtensionsPrivate &other)
+    self._noteCreation(QOpenGLExtensionsPrivate, lambda: Rituals.call(
+        'ritual_ZN24QOpenGLExtensionsPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -47,7 +48,7 @@ class QQmlMarginsValueType(QMargins):
   Every function of Qt's QQmlMarginsValueType that has a ritual and that
   Python can call so far, 9 names in all: 'toString', 'left', 'right', 'top',
   'bottom', 'setLeft', 'setRight', 'setTop', 'setBottom'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,7 +66,7 @@ class QQmlMarginsValueType(QMargins):
   What has no ritual
   ------------------
 
-  3 of the 19 functions Qt declares: 3 not a gap.
+  3 of the 20 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -244,6 +245,18 @@ class QQmlMarginsValueType(QMargins):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlMarginsValueType:
+    """
+    Gives a new QQmlMarginsValueType made by Qt's copy constructor: a C++
+    QQmlMarginsValueType of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlMarginsValueType(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlMarginsValueType:
+    """As '__copy__': C++ copies a QQmlMarginsValueType whole."""
+    return QQmlMarginsValueType(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -261,6 +274,29 @@ class QQmlMarginsValueType(QMargins):
     #  QQmlMarginsValueType::QQmlMarginsValueType()
     self._noteCreation(QQmlMarginsValueType, lambda: Rituals.call(
         'ritual_ZN20QQmlMarginsValueTypeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlMarginsValueType) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlMarginsValueType::QQmlMarginsValueType(const QQmlMarginsValueType
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlmarginsvaluetype.html#QQmlMarginsValueType
+
+    Parameters
+    ----------
+
+    other : QQmlMarginsValueType
+      Passed on as a value: Qt reads the C++ QQmlMarginsValueType, which
+      stays Python's own.
+    """
+    #  QQmlMarginsValueType::QQmlMarginsValueType(const QQmlMarginsValueType
+    #      &other)
+    self._noteCreation(QQmlMarginsValueType, lambda: Rituals.call(
+        'ritual_ZN20QQmlMarginsValueTypeC1ERKS_', self._valueOf(other),
     ))
 
   @overload(QMargins)

@@ -17,6 +17,19 @@
     ],
     "ritual_ZN26QAccessibilityHintsPrivate3getEP19QAccessibilityHints": [
       "address", "address"
+    ],
+    "ritual_ZN26QAccessibilityHintsPrivateC1Ev": ["address"],
+    "ritual_get_26QAccessibilityHintsPrivate20m_contrastPreference": [
+      "int", "address"
+    ],
+    "ritual_set_26QAccessibilityHintsPrivate20m_contrastPreference": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QAccessibilityHintsPrivate18m_motionPreference": [
+      "int", "address"
+    ],
+    "ritual_set_26QAccessibilityHintsPrivate18m_motionPreference": [
+      "nothing", "address", "int"
     ]
   }
 }

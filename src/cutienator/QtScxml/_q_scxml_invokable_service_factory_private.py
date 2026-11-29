@@ -15,8 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import WAIT
-from ..QtCore import QObjectPrivate
+from ..QtCore import QList, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -36,7 +39,9 @@ class QScxmlInvokableServiceFactoryPrivate(QObjectPrivate):
 
   No function of Qt's QScxmlInvokableServiceFactoryPrivate yet. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QScxmlInvokableServiceFactoryPrivate
+  that Python can read are attributes, 3 in all: 'invokeInfo', 'names',
+  'parameters'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,6 +86,14 @@ class QScxmlInvokableServiceFactoryPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QScxmlInvokableServiceFactoryPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  invokeInfo = Field()
+  names = Field()
+  parameters = Field()
 
   #  Virtual Variables
 
@@ -88,9 +101,117 @@ class QScxmlInvokableServiceFactoryPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @invokeInfo.GET
+  def _getInvokeInfo(self) -> QScxmlExecutableContent.InvokeInfo:
+    """
+    Reads Qt's data member 'QScxmlExecutableContent::InvokeInfo
+    QScxmlInvokableServiceFactoryPrivate::invokeInfo' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QScxmlInvokableServiceFactoryPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QScxmlExecutableContent::InvokeInfo
+    #      QScxmlInvokableServiceFactoryPrivate::invokeInfo
+    address = self.uglySide.call(
+        'ritual_get_36QScxmlInvokableServiceFactoryPrivate10invokeInfo',
+    )
+    return QScxmlExecutableContent.InvokeInfo._cuteInside(address, self)
+
+  @names.GET
+  def _getNames(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<QScxmlExecutableContent::StringId>
+    QScxmlInvokableServiceFactoryPrivate::names' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QScxmlInvokableServiceFactoryPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<QScxmlExecutableContent::StringId>
+    #      QScxmlInvokableServiceFactoryPrivate::names
+    address = self.uglySide.call(
+        'ritual_get_36QScxmlInvokableServiceFactoryPrivate5names',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @parameters.GET
+  def _getParameters(self) -> QList[QScxmlExecutableContent.ParameterInfo]:
+    """
+    Reads Qt's data member 'QList<QScxmlExecutableContent::ParameterInfo>
+    QScxmlInvokableServiceFactoryPrivate::parameters' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QScxmlInvokableServiceFactoryPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<QScxmlExecutableContent::ParameterInfo>
+    #      QScxmlInvokableServiceFactoryPrivate::parameters
+    address = self.uglySide.call(
+        'ritual_get_36QScxmlInvokableServiceFactoryPrivate10parameters',
+    )
+    return QList[QScxmlExecutableContent.ParameterInfo]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @invokeInfo.SET
+  def _setInvokeInfo(
+      self,
+      value: QScxmlExecutableContent.InvokeInfo,
+  ) -> None:
+    """
+    Writes Qt's data member 'QScxmlExecutableContent::InvokeInfo
+    QScxmlInvokableServiceFactoryPrivate::invokeInfo'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QScxmlExecutableContent.InvokeInfo):
+      raise TypeException(
+          'invokeInfo', value, QScxmlExecutableContent.InvokeInfo)
+    #  writes the data member QScxmlExecutableContent::InvokeInfo
+    #      QScxmlInvokableServiceFactoryPrivate::invokeInfo
+    self.uglySide.call(
+        'ritual_set_36QScxmlInvokableServiceFactoryPrivate10invokeInfo',
+        self._valueOf(value),
+    )
+
+  @names.SET
+  def _setNames(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<QScxmlExecutableContent::StringId>
+    QScxmlInvokableServiceFactoryPrivate::names'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('names', value, QList[int])
+    #  writes the data member QList<QScxmlExecutableContent::StringId>
+    #      QScxmlInvokableServiceFactoryPrivate::names
+    self.uglySide.call(
+        'ritual_set_36QScxmlInvokableServiceFactoryPrivate5names',
+        self._valueOf(value),
+    )
+
+  @parameters.SET
+  def _setParameters(
+      self,
+      value: QList[QScxmlExecutableContent.ParameterInfo],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QScxmlExecutableContent::ParameterInfo>
+    QScxmlInvokableServiceFactoryPrivate::parameters'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QScxmlExecutableContent.ParameterInfo](value)
+    if not isinstance(value, QList[QScxmlExecutableContent.ParameterInfo]):
+      raise TypeException(
+          'parameters', value, QList[QScxmlExecutableContent.ParameterInfo])
+    #  writes the data member QList<QScxmlExecutableContent::ParameterInfo>
+    #      QScxmlInvokableServiceFactoryPrivate::parameters
+    self.uglySide.call(
+        'ritual_set_36QScxmlInvokableServiceFactoryPrivate10parameters',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

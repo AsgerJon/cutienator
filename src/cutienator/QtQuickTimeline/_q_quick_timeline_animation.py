@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -46,7 +48,10 @@ class QQuickTimelineAnimation(QQuickNumberAnimation):
   Every function of Qt's QQuickTimelineAnimation that has a ritual and that
   Python can call so far, 8 names in all: 'metaObject', 'tr', 'setPingPong',
   'pingPong', 'pingPongChanged', 'finished', 'handleStarted',
-  'handleStopped'. It can be made from Python, in 1 way; see '__init__'.
+  'handleStopped'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuickTimelineAnimation that Python can read are
+  attributes, 5 in all: 'm_pinpong', 'm_reversed', 'm_originalStart',
+  'm_currentLoop', 'm_originalLoop'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -138,12 +143,72 @@ class QQuickTimelineAnimation(QQuickNumberAnimation):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTimelineAnimation, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_pinpong = Field()
+  m_reversed = Field()
+  m_originalStart = Field()
+  m_currentLoop = Field()
+  m_originalLoop = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pinpong.GET
+  def _getM_pinpong(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTimelineAnimation::m_pinpong'.
+    """
+    #  reads the data member bool QQuickTimelineAnimation::m_pinpong
+    return self.uglySide.call(
+        'ritual_get_23QQuickTimelineAnimation9m_pinpong',
+    )
+
+  @m_reversed.GET
+  def _getM_reversed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTimelineAnimation::m_reversed'.
+    """
+    #  reads the data member bool QQuickTimelineAnimation::m_reversed
+    return self.uglySide.call(
+        'ritual_get_23QQuickTimelineAnimation10m_reversed',
+    )
+
+  @m_originalStart.GET
+  def _getM_originalStart(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTimelineAnimation::m_originalStart'.
+    """
+    #  reads the data member bool QQuickTimelineAnimation::m_originalStart
+    return self.uglySide.call(
+        'ritual_get_23QQuickTimelineAnimation15m_originalStart',
+    )
+
+  @m_currentLoop.GET
+  def _getM_currentLoop(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTimelineAnimation::m_currentLoop'.
+    """
+    #  reads the data member int QQuickTimelineAnimation::m_currentLoop
+    return self.uglySide.call(
+        'ritual_get_23QQuickTimelineAnimation13m_currentLoop',
+    )
+
+  @m_originalLoop.GET
+  def _getM_originalLoop(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTimelineAnimation::m_originalLoop'.
+    """
+    #  reads the data member int QQuickTimelineAnimation::m_originalLoop
+    return self.uglySide.call(
+        'ritual_get_23QQuickTimelineAnimation14m_originalLoop',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -182,6 +247,71 @@ class QQuickTimelineAnimation(QQuickNumberAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pinpong.SET
+  def _setM_pinpong(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTimelineAnimation::m_pinpong'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pinpong', value, bool)
+    #  writes the data member bool QQuickTimelineAnimation::m_pinpong
+    self.uglySide.call(
+        'ritual_set_23QQuickTimelineAnimation9m_pinpong', value,
+    )
+
+  @m_reversed.SET
+  def _setM_reversed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTimelineAnimation::m_reversed'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_reversed', value, bool)
+    #  writes the data member bool QQuickTimelineAnimation::m_reversed
+    self.uglySide.call(
+        'ritual_set_23QQuickTimelineAnimation10m_reversed', value,
+    )
+
+  @m_originalStart.SET
+  def _setM_originalStart(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTimelineAnimation::m_originalStart'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_originalStart', value, bool)
+    #  writes the data member bool QQuickTimelineAnimation::m_originalStart
+    self.uglySide.call(
+        'ritual_set_23QQuickTimelineAnimation15m_originalStart', value,
+    )
+
+  @m_currentLoop.SET
+  def _setM_currentLoop(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickTimelineAnimation::m_currentLoop'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currentLoop', value, int)
+    #  writes the data member int QQuickTimelineAnimation::m_currentLoop
+    self.uglySide.call(
+        'ritual_set_23QQuickTimelineAnimation13m_currentLoop', value,
+    )
+
+  @m_originalLoop.SET
+  def _setM_originalLoop(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickTimelineAnimation::m_originalLoop'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_originalLoop', value, int)
+    #  writes the data member int QQuickTimelineAnimation::m_originalLoop
+    self.uglySide.call(
+        'ritual_set_23QQuickTimelineAnimation14m_originalLoop', value,
+    )
 
   @overload(bool)
   def setPingPong(self, b: bool) -> None:

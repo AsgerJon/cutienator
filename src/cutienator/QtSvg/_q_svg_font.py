@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QSvgNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -52,7 +55,9 @@ class QSvgFont(QSvgNode):
   Every function of Qt's QSvgFont that has a ritual and that Python can call
   so far, 6 names in all: 'type', 'setUnitsPerEm', 'addGlyph',
   'addMissingGlyph', 'drawCommand', 'findFirstGlyphFor'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's QSvgFont that
+  Python can read are attributes, 4 in all: 'm_unitsPerEm', 'm_horizAdvX',
+  'm_glyphs', 'm_firstUnscannedGlyphIdx'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -117,12 +122,59 @@ class QSvgFont(QSvgNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgFont, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_unitsPerEm = Field()
+  m_horizAdvX = Field()
+  m_glyphs = Field()
+  m_firstUnscannedGlyphIdx = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_unitsPerEm.GET
+  def _getM_unitsPerEm(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSvgFont::m_unitsPerEm'.
+    """
+    #  reads the data member qreal QSvgFont::m_unitsPerEm
+    return self.uglySide.call('ritual_get_8QSvgFont12m_unitsPerEm')
+
+  @m_horizAdvX.GET
+  def _getM_horizAdvX(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSvgFont::m_horizAdvX'.
+    """
+    #  reads the data member qreal QSvgFont::m_horizAdvX
+    return self.uglySide.call('ritual_get_8QSvgFont11m_horizAdvX')
+
+  @m_glyphs.GET
+  def _getM_glyphs(self) -> QList[QSvgGlyph]:
+    """
+    Reads Qt's data member 'QList<QSvgGlyph> QSvgFont::m_glyphs' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSvgFont. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QSvgGlyph> QSvgFont::m_glyphs
+    address = self.uglySide.call('ritual_get_8QSvgFont8m_glyphs')
+    from . import QSvgGlyph
+    return QList[QSvgGlyph]._cuteInside(address, self)
+
+  @m_firstUnscannedGlyphIdx.GET
+  def _getM_firstUnscannedGlyphIdx(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QSvgFont::m_firstUnscannedGlyphIdx'.
+    """
+    #  reads the data member qsizetype QSvgFont::m_firstUnscannedGlyphIdx
+    return self.uglySide.call(
+        'ritual_get_8QSvgFont24m_firstUnscannedGlyphIdx',
+    )
 
   def type(self) -> QSvgNode.Type:
     """
@@ -175,6 +227,55 @@ class QSvgFont(QSvgNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_unitsPerEm.SET
+  def _setM_unitsPerEm(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSvgFont::m_unitsPerEm'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_unitsPerEm', value, int, float)
+    #  writes the data member qreal QSvgFont::m_unitsPerEm
+    self.uglySide.call('ritual_set_8QSvgFont12m_unitsPerEm', value)
+
+  @m_horizAdvX.SET
+  def _setM_horizAdvX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSvgFont::m_horizAdvX'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_horizAdvX', value, int, float)
+    #  writes the data member qreal QSvgFont::m_horizAdvX
+    self.uglySide.call('ritual_set_8QSvgFont11m_horizAdvX', value)
+
+  @m_glyphs.SET
+  def _setM_glyphs(self, value: QList[QSvgGlyph]) -> None:
+    """
+    Writes Qt's data member 'QList<QSvgGlyph> QSvgFont::m_glyphs'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSvgGlyph
+    if isinstance(value, (list, tuple)):
+      value = QList[QSvgGlyph](value)
+    if not isinstance(value, QList[QSvgGlyph]):
+      raise TypeException('m_glyphs', value, QList[QSvgGlyph])
+    #  writes the data member QList<QSvgGlyph> QSvgFont::m_glyphs
+    self.uglySide.call('ritual_set_8QSvgFont8m_glyphs', self._valueOf(value))
+
+  @m_firstUnscannedGlyphIdx.SET
+  def _setM_firstUnscannedGlyphIdx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QSvgFont::m_firstUnscannedGlyphIdx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_firstUnscannedGlyphIdx', value, int)
+    #  writes the data member qsizetype QSvgFont::m_firstUnscannedGlyphIdx
+    self.uglySide.call(
+        'ritual_set_8QSvgFont24m_firstUnscannedGlyphIdx', value,
+    )
 
   @overload(float)
   def setUnitsPerEm(self, upem: float) -> None:

@@ -9,6 +9,167 @@
     "ritual_ZN24QSslConfigurationPrivate20peerSessionWasSharedERK17QSslConfiguration": [
       "bool", "address"
     ],
-    "ritual_ZN24QSslConfigurationPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN24QSslConfigurationPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN24QSslConfigurationPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_24QSslConfigurationPrivate15peerCertificate": [
+      "address", "address"
+    ],
+    "ritual_set_24QSslConfigurationPrivate15peerCertificate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSslConfigurationPrivate20peerCertificateChain": [
+      "address", "address"
+    ],
+    "ritual_set_24QSslConfigurationPrivate20peerCertificateChain": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSslConfigurationPrivate21localCertificateChain": [
+      "address", "address"
+    ],
+    "ritual_set_24QSslConfigurationPrivate21localCertificateChain": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSslConfigurationPrivate10privateKey": [
+      "address", "address"
+    ],
+    "ritual_set_24QSslConfigurationPrivate10privateKey": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSslConfigurationPrivate13sessionCipher": [
+      "address", "address"
+    ],
+    "ritual_set_24QSslConfigurationPrivate13sessionCipher": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSslConfigurationPrivate15sessionProtocol": [
+      "int", "address"
+    ],
+    "ritual_set_24QSslConfigurationPrivate15sessionProtocol": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QSslConfigurationPrivate7ciphers": ["address", "address"],
+    "ritual_set_24QSslConfigurationPrivate7ciphers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSslConfigurationPrivate14caCertificates": [
+      "address", "address"
+    ],
+    "ritual_set_24QSslConfigurationPrivate14caCertificates": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSslConfigurationPrivate8protocol": ["int", "address"],
+    "ritual_set_24QSslConfigurationPrivate8protocol": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QSslConfigurationPrivate14peerVerifyMode": [
+      "int", "address"
+    ],
+    "ritual_set_24QSslConfigurationPrivate14peerVerifyMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QSslConfigurationPrivate15peerVerifyDepth": [
+      "int", "address"
+    ],
+    "ritual_set_24QSslConfigurationPrivate15peerVerifyDepth": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QSslConfigurationPrivate28allowRootCertOnDemandLoading": [
+      "bool", "address"
+    ],
+    "ritual_set_24QSslConfigurationPrivate28allowRootCertOnDemandLoading": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QSslConfigurationPrivate17peerSessionShared": [
+      "bool", "address"
+    ],
+    "ritual_set_24QSslConfigurationPrivate17peerSessionShared": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QSslConfigurationPrivate10sslOptions": ["int", "address"],
+    "ritual_set_24QSslConfigurationPrivate10sslOptions": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QSslConfigurationPrivate14ellipticCurves": [
+      "address", "address"
+    ],
+    "ritual_set_24QSslConfigurationPrivate14ellipticCurves": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSslConfigurationPrivate8dhParams": ["address", "address"],
+    "ritual_set_24QSslConfigurationPrivate8dhParams": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSslConfigurationPrivate10sslSession": [
+      "address", "address"
+    ],
+    "ritual_set_24QSslConfigurationPrivate10sslSession": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSslConfigurationPrivate28sslSessionTicketLifeTimeHint": [
+      "int", "address"
+    ],
+    "ritual_set_24QSslConfigurationPrivate28sslSessionTicketLifeTimeHint": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QSslConfigurationPrivate18ephemeralServerKey": [
+      "address", "address"
+    ],
+    "ritual_set_24QSslConfigurationPrivate18ephemeralServerKey": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSslConfigurationPrivate24preSharedKeyIdentityHint": [
+      "address", "address"
+    ],
+    "ritual_set_24QSslConfigurationPrivate24preSharedKeyIdentityHint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSslConfigurationPrivate20nextAllowedProtocols": [
+      "address", "address"
+    ],
+    "ritual_set_24QSslConfigurationPrivate20nextAllowedProtocols": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSslConfigurationPrivate22nextNegotiatedProtocol": [
+      "address", "address"
+    ],
+    "ritual_set_24QSslConfigurationPrivate22nextNegotiatedProtocol": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSslConfigurationPrivate29nextProtocolNegotiationStatus": [
+      "int", "address"
+    ],
+    "ritual_set_24QSslConfigurationPrivate29nextProtocolNegotiationStatus": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QSslConfigurationPrivate14keyingMaterial": [
+      "address", "address"
+    ],
+    "ritual_set_24QSslConfigurationPrivate14keyingMaterial": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSslConfigurationPrivate17dtlsCookieEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_24QSslConfigurationPrivate17dtlsCookieEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QSslConfigurationPrivate19ocspStaplingEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_24QSslConfigurationPrivate19ocspStaplingEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QSslConfigurationPrivate18reportFromCallback": [
+      "bool", "address"
+    ],
+    "ritual_set_24QSslConfigurationPrivate18reportFromCallback": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QSslConfigurationPrivate18missingCertIsFatal": [
+      "bool", "address"
+    ],
+    "ritual_set_24QSslConfigurationPrivate18missingCertIsFatal": [
+      "nothing", "address", "bool"
+    ]
   }
 }

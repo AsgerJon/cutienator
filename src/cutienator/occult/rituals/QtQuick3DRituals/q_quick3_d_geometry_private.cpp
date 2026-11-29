@@ -70,3 +70,227 @@ bool ritual_take_QQuick3DGeometryPrivate(
     void *call) {
   return static_cast<CuteQQuick3DGeometryPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qvectornd.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QByteArray QQuick3DGeometryPrivate::m_vertexBuffer
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_23QQuick3DGeometryPrivate14m_vertexBuffer(
+    QQuick3DGeometryPrivate *self) {
+  return &self->m_vertexBuffer;
+}
+
+//  writes the data member QByteArray QQuick3DGeometryPrivate::m_vertexBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DGeometryPrivate14m_vertexBuffer(
+    QQuick3DGeometryPrivate *self,
+    const QByteArray *value) {
+  self->m_vertexBuffer = *value;
+}
+
+//  reads the data member QByteArray QQuick3DGeometryPrivate::m_targetBuffer
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_23QQuick3DGeometryPrivate14m_targetBuffer(
+    QQuick3DGeometryPrivate *self) {
+  return &self->m_targetBuffer;
+}
+
+//  writes the data member QByteArray QQuick3DGeometryPrivate::m_targetBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DGeometryPrivate14m_targetBuffer(
+    QQuick3DGeometryPrivate *self,
+    const QByteArray *value) {
+  self->m_targetBuffer = *value;
+}
+
+//  reads the data member QByteArray QQuick3DGeometryPrivate::m_indexBuffer
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_23QQuick3DGeometryPrivate13m_indexBuffer(
+    QQuick3DGeometryPrivate *self) {
+  return &self->m_indexBuffer;
+}
+
+//  writes the data member QByteArray QQuick3DGeometryPrivate::m_indexBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DGeometryPrivate13m_indexBuffer(
+    QQuick3DGeometryPrivate *self,
+    const QByteArray *value) {
+  self->m_indexBuffer = *value;
+}
+
+//  reads the data member QVector<Subset> QQuick3DGeometryPrivate::m_subsets
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DGeometryPrivate::Subset> *ritual_get_23QQuick3DGeometryPrivate9m_subsets(
+    QQuick3DGeometryPrivate *self) {
+  return &self->m_subsets;
+}
+
+//  writes the data member QVector<Subset> QQuick3DGeometryPrivate::m_subsets
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DGeometryPrivate9m_subsets(
+    QQuick3DGeometryPrivate *self,
+    const QList<QQuick3DGeometryPrivate::Subset> *value) {
+  self->m_subsets = *value;
+}
+
+//  reads the data member int QQuick3DGeometryPrivate::m_attributeCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QQuick3DGeometryPrivate16m_attributeCount(
+    QQuick3DGeometryPrivate *self) {
+  return self->m_attributeCount;
+}
+
+//  writes the data member int QQuick3DGeometryPrivate::m_attributeCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DGeometryPrivate16m_attributeCount(
+    QQuick3DGeometryPrivate *self,
+    int value) {
+  self->m_attributeCount = value;
+}
+
+//  reads the data member int QQuick3DGeometryPrivate::m_targetAttributeCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QQuick3DGeometryPrivate22m_targetAttributeCount(
+    QQuick3DGeometryPrivate *self) {
+  return self->m_targetAttributeCount;
+}
+
+//  writes the data member int
+//      QQuick3DGeometryPrivate::m_targetAttributeCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DGeometryPrivate22m_targetAttributeCount(
+    QQuick3DGeometryPrivate *self,
+    int value) {
+  self->m_targetAttributeCount = value;
+}
+
+//  reads the data member QQuick3DGeometry::PrimitiveType
+//      QQuick3DGeometryPrivate::m_primitiveType
+extern "C" Q_DECL_EXPORT
+QQuick3DGeometry::PrimitiveType ritual_get_23QQuick3DGeometryPrivate15m_primitiveType(
+    QQuick3DGeometryPrivate *self) {
+  return self->m_primitiveType;
+}
+
+//  writes the data member QQuick3DGeometry::PrimitiveType
+//      QQuick3DGeometryPrivate::m_primitiveType
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DGeometryPrivate15m_primitiveType(
+    QQuick3DGeometryPrivate *self,
+    QQuick3DGeometry::PrimitiveType value) {
+  self->m_primitiveType = value;
+}
+
+//  reads the data member QVector3D QQuick3DGeometryPrivate::m_min
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_23QQuick3DGeometryPrivate5m_min(
+    QQuick3DGeometryPrivate *self) {
+  return &self->m_min;
+}
+
+//  writes the data member QVector3D QQuick3DGeometryPrivate::m_min
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DGeometryPrivate5m_min(
+    QQuick3DGeometryPrivate *self,
+    const QVector3D *value) {
+  self->m_min = *value;
+}
+
+//  reads the data member QVector3D QQuick3DGeometryPrivate::m_max
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_23QQuick3DGeometryPrivate5m_max(
+    QQuick3DGeometryPrivate *self) {
+  return &self->m_max;
+}
+
+//  writes the data member QVector3D QQuick3DGeometryPrivate::m_max
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DGeometryPrivate5m_max(
+    QQuick3DGeometryPrivate *self,
+    const QVector3D *value) {
+  self->m_max = *value;
+}
+
+//  reads the data member int QQuick3DGeometryPrivate::m_stride
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QQuick3DGeometryPrivate8m_stride(
+    QQuick3DGeometryPrivate *self) {
+  return self->m_stride;
+}
+
+//  writes the data member int QQuick3DGeometryPrivate::m_stride
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DGeometryPrivate8m_stride(
+    QQuick3DGeometryPrivate *self,
+    int value) {
+  self->m_stride = value;
+}
+
+//  reads the data member bool QQuick3DGeometryPrivate::m_geometryChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QQuick3DGeometryPrivate17m_geometryChanged(
+    QQuick3DGeometryPrivate *self) {
+  return self->m_geometryChanged;
+}
+
+//  writes the data member bool QQuick3DGeometryPrivate::m_geometryChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DGeometryPrivate17m_geometryChanged(
+    QQuick3DGeometryPrivate *self,
+    bool value) {
+  self->m_geometryChanged = value;
+}
+
+//  reads the data member bool
+//      QQuick3DGeometryPrivate::m_geometryBoundsChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QQuick3DGeometryPrivate23m_geometryBoundsChanged(
+    QQuick3DGeometryPrivate *self) {
+  return self->m_geometryBoundsChanged;
+}
+
+//  writes the data member bool
+//      QQuick3DGeometryPrivate::m_geometryBoundsChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DGeometryPrivate23m_geometryBoundsChanged(
+    QQuick3DGeometryPrivate *self,
+    bool value) {
+  self->m_geometryBoundsChanged = value;
+}
+
+//  reads the data member bool QQuick3DGeometryPrivate::m_targetChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QQuick3DGeometryPrivate15m_targetChanged(
+    QQuick3DGeometryPrivate *self) {
+  return self->m_targetChanged;
+}
+
+//  writes the data member bool QQuick3DGeometryPrivate::m_targetChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DGeometryPrivate15m_targetChanged(
+    QQuick3DGeometryPrivate *self,
+    bool value) {
+  self->m_targetChanged = value;
+}
+
+//  reads the data member bool
+//      QQuick3DGeometryPrivate::m_usesOldTargetSemantics
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QQuick3DGeometryPrivate24m_usesOldTargetSemantics(
+    QQuick3DGeometryPrivate *self) {
+  return self->m_usesOldTargetSemantics;
+}
+
+//  writes the data member bool
+//      QQuick3DGeometryPrivate::m_usesOldTargetSemantics
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DGeometryPrivate24m_usesOldTargetSemantics(
+    QQuick3DGeometryPrivate *self,
+    bool value) {
+  self->m_usesOldTargetSemantics = value;
+}

@@ -34,3 +34,21 @@ void ritual_ZN29QQmlProtobufSInt32ListForeignD1Ev(
     QQmlProtobufSInt32ListForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlProtobufSInt32ListForeign::QQmlProtobufSInt32ListForeign()
+extern "C" Q_DECL_EXPORT
+QQmlProtobufSInt32ListForeign *ritual_ZN29QQmlProtobufSInt32ListForeignC1Ev() {
+  return new QQmlProtobufSInt32ListForeign();
+}
+
+//  QQmlProtobufSInt32ListForeign::QQmlProtobufSInt32ListForeign(const
+//      QQmlProtobufSInt32ListForeign &other)
+extern "C" Q_DECL_EXPORT
+QQmlProtobufSInt32ListForeign *ritual_ZN29QQmlProtobufSInt32ListForeignC1ERKS_(
+    const QQmlProtobufSInt32ListForeign *other) {
+  return new QQmlProtobufSInt32ListForeign(*other);
+}

@@ -13,6 +13,12 @@
     ],
     "ritual_ZNK29QScxmlInvokableServicePrivate13calculateDataEP18QScxmlStateMachineRK5QListIN23QScxmlExecutableContent13ParameterInfoEERKS2_IiEPb": [
       "address", "address", "address", "address", "address", "address"
+    ],
+    "ritual_get_29QScxmlInvokableServicePrivate18parentStateMachine": [
+      "address", "address"
+    ],
+    "ritual_set_29QScxmlInvokableServicePrivate18parentStateMachine": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtCore import QObjectPrivate
@@ -40,8 +42,10 @@ class QGeoPositionInfoSourcePrivate(QObjectPrivate):
   Every function of Qt's QGeoPositionInfoSourcePrivate that has a ritual and
   that Python can call so far, 4 names in all: 'q_func',
   'setPositioningMethods', '_qt_property_interval_offset',
-  '_qt_property_methods_offset'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  '_qt_property_methods_offset'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QGeoPositionInfoSourcePrivate that
+  Python can read are attributes, 1 in all: 'sourceName'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,7 +59,7 @@ class QGeoPositionInfoSourcePrivate(QObjectPrivate):
   What has no ritual
   ------------------
 
-  5 of the 11 functions Qt declares: 3 leans on
+  5 of the 12 functions Qt declares: 3 leans on
   'QGeoPositionInfoSourcePrivate; 2 Qt's library has no name for it, and its
   code in Qt's source does not compile apart from its file.
 
@@ -123,6 +127,12 @@ class QGeoPositionInfoSourcePrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoPositionInfoSourcePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  sourceName = Field()
 
   #  Virtual Variables
 
@@ -130,9 +140,36 @@ class QGeoPositionInfoSourcePrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @sourceName.GET
+  def _getSourceName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QGeoPositionInfoSourcePrivate::sourceName'.
+    """
+    #  reads the data member QString
+    #      QGeoPositionInfoSourcePrivate::sourceName
+    return self.uglySide.call(
+        'ritual_get_29QGeoPositionInfoSourcePrivate10sourceName',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sourceName.SET
+  def _setSourceName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QGeoPositionInfoSourcePrivate::sourceName'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('sourceName', value, str)
+    #  writes the data member QString
+    #      QGeoPositionInfoSourcePrivate::sourceName
+    self.uglySide.call(
+        'ritual_set_29QGeoPositionInfoSourcePrivate10sourceName', value,
+    )
 
   @overload(QGeoPositionInfoSource.PositioningMethods)
   def setPositioningMethods(
@@ -171,6 +208,21 @@ class QGeoPositionInfoSourcePrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGeoPositionInfoSourcePrivate::QGeoPositionInfoSourcePrivate()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeopositioninfosourceprivate.html
+    """
+    #  QGeoPositionInfoSourcePrivate::QGeoPositionInfoSourcePrivate()
+    self._noteCreation(QGeoPositionInfoSourcePrivate, lambda: Rituals.call(
+        'ritual_ZN29QGeoPositionInfoSourcePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

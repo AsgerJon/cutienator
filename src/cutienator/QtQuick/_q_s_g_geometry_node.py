@@ -10,9 +10,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 from . import QSGBasicGeometryNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -46,7 +49,10 @@ class QSGGeometryNode(QSGBasicGeometryNode):
   can call so far, 9 names in all: 'setMaterial', 'material',
   'setOpaqueMaterial', 'opaqueMaterial', 'activeMaterial', 'setRenderOrder',
   'renderOrder', 'setInheritedOpacity', 'inheritedOpacity'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSGGeometryNode that Python can read are attributes, 4 in all:
+  'm_render_order', 'm_material', 'm_opaque_material', 'm_opacity'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,12 +101,66 @@ class QSGGeometryNode(QSGBasicGeometryNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGGeometryNode, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_render_order = Field()
+  m_material = Field()
+  m_opaque_material = Field()
+  m_opacity = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_render_order.GET
+  def _getM_render_order(self) -> int:
+    """
+    Reads Qt's data member 'int QSGGeometryNode::m_render_order'.
+    """
+    #  reads the data member int QSGGeometryNode::m_render_order
+    return self._callAs(
+        'QSGGeometryNode', 'ritual_get_15QSGGeometryNode14m_render_order',
+    )
+
+  @m_material.GET
+  def _getM_material(self) -> Optional[QSGMaterial]:
+    """
+    Reads Qt's data member 'QSGMaterial * QSGGeometryNode::m_material'.
+    """
+    #  reads the data member QSGMaterial * QSGGeometryNode::m_material
+    address = self._callAs(
+        'QSGGeometryNode', 'ritual_get_15QSGGeometryNode10m_material',
+    )
+    from . import QSGMaterial
+    return QSGMaterial._cuteAt(address)
+
+  @m_opaque_material.GET
+  def _getM_opaque_material(self) -> Optional[QSGMaterial]:
+    """
+    Reads Qt's data member 'QSGMaterial *
+    QSGGeometryNode::m_opaque_material'.
+    """
+    #  reads the data member QSGMaterial * QSGGeometryNode::m_opaque_material
+    address = self._callAs(
+        'QSGGeometryNode', 'ritual_get_15QSGGeometryNode17m_opaque_material',
+    )
+    from . import QSGMaterial
+    return QSGMaterial._cuteAt(address)
+
+  @m_opacity.GET
+  def _getM_opacity(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSGGeometryNode::m_opacity'.
+    """
+    #  reads the data member qreal QSGGeometryNode::m_opacity
+    return self._callAs(
+        'QSGGeometryNode', 'ritual_get_15QSGGeometryNode9m_opacity',
+    )
 
   def material(self) -> Optional[QSGMaterial]:
     """
@@ -190,6 +250,65 @@ class QSGGeometryNode(QSGBasicGeometryNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_render_order.SET
+  def _setM_render_order(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSGGeometryNode::m_render_order'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_render_order', value, int)
+    #  writes the data member int QSGGeometryNode::m_render_order
+    self._callAs(
+        'QSGGeometryNode', 'ritual_set_15QSGGeometryNode14m_render_order',
+        value,
+    )
+
+  @m_material.SET
+  def _setM_material(self, value: QSGMaterial) -> None:
+    """
+    Writes Qt's data member 'QSGMaterial * QSGGeometryNode::m_material'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSGMaterial
+    if not isinstance(value, (QSGMaterial, NoneType)):
+      raise TypeException('m_material', value, QSGMaterial, NoneType)
+    #  writes the data member QSGMaterial * QSGGeometryNode::m_material
+    self._callAs(
+        'QSGGeometryNode', 'ritual_set_15QSGGeometryNode10m_material',
+        self._addressOf(value),
+    )
+
+  @m_opaque_material.SET
+  def _setM_opaque_material(self, value: QSGMaterial) -> None:
+    """
+    Writes Qt's data member 'QSGMaterial *
+    QSGGeometryNode::m_opaque_material'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSGMaterial
+    if not isinstance(value, (QSGMaterial, NoneType)):
+      raise TypeException('m_opaque_material', value, QSGMaterial, NoneType)
+    #  writes the data member QSGMaterial *
+    #      QSGGeometryNode::m_opaque_material
+    self._callAs(
+        'QSGGeometryNode', 'ritual_set_15QSGGeometryNode17m_opaque_material',
+        self._addressOf(value),
+    )
+
+  @m_opacity.SET
+  def _setM_opacity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSGGeometryNode::m_opacity'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_opacity', value, int, float)
+    #  writes the data member qreal QSGGeometryNode::m_opacity
+    self._callAs(
+        'QSGGeometryNode', 'ritual_set_15QSGGeometryNode9m_opacity', value,
+    )
 
   @overload(QSGMaterial)
   @overload(NoneType)
@@ -346,3 +465,19 @@ class QSGGeometryNode(QSGBasicGeometryNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QHash<int, QSGGeometryNode *>': the QHash from a number to
+#  QSGGeometryNode, which 'QHash[int, QSGGeometryNode]' gives. It is
+#  completed here, in the file of the class of its values.
+QHash.createKind(
+    int, QSGGeometryNode, 'address',
+    make='ritual_map_make_QHash_int_QSGGeometryNode_ptr',
+    put='ritual_map_put_QHash_int_QSGGeometryNode_ptr',
+    size='ritual_map_size_QHash_int_QSGGeometryNode_ptr',
+    key='ritual_map_key_QHash_int_QSGGeometryNode_ptr',
+    value='ritual_map_value_QHash_int_QSGGeometryNode_ptr',
+    has='ritual_map_has_QHash_int_QSGGeometryNode_ptr',
+    get='ritual_map_get_QHash_int_QSGGeometryNode_ptr',
+    drop='ritual_map_drop_QHash_int_QSGGeometryNode_ptr',
+)

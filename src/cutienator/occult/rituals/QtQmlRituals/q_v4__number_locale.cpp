@@ -49,3 +49,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN3QV412NumberLocaleD1Ev(QV4::NumberLocale *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::NumberLocale::NumberLocale(const QV4::NumberLocale &other)
+extern "C" Q_DECL_EXPORT
+QV4::NumberLocale *ritual_ZN3QV412NumberLocaleC1ERKS0_(
+    const QV4::NumberLocale *other) {
+  return new QV4::NumberLocale(*other);
+}
+
+//  reads the data member const int QV4::NumberLocale::defaultDoublePrecision
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV412NumberLocale22defaultDoublePrecision(
+    QV4::NumberLocale *self) {
+  return self->defaultDoublePrecision;
+}

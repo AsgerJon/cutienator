@@ -37,3 +37,79 @@ void ritual_ZN3QV49Profiling16FunctionLocationD1Ev(
 }
 
 #endif  // !(!QT_CONFIG(qml_debug))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !(!QT_CONFIG(qml_debug))
+
+//  QV4::Profiling::FunctionLocation::FunctionLocation(const
+//      QV4::Profiling::FunctionLocation &other)
+extern "C" Q_DECL_EXPORT
+QV4::Profiling::FunctionLocation *ritual_ZN3QV49Profiling16FunctionLocationC1ERKS1_(
+    const QV4::Profiling::FunctionLocation *other) {
+  return new QV4::Profiling::FunctionLocation(*other);
+}
+
+//  reads the data member QString QV4::Profiling::FunctionLocation::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_3QV49Profiling16FunctionLocation4name(
+    QV4::Profiling::FunctionLocation *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString QV4::Profiling::FunctionLocation::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV49Profiling16FunctionLocation4name(
+    QV4::Profiling::FunctionLocation *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member QString QV4::Profiling::FunctionLocation::file
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_3QV49Profiling16FunctionLocation4file(
+    QV4::Profiling::FunctionLocation *self) {
+  return new QString(self->file);
+}
+
+//  writes the data member QString QV4::Profiling::FunctionLocation::file
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV49Profiling16FunctionLocation4file(
+    QV4::Profiling::FunctionLocation *self,
+    const QString *value) {
+  self->file = *value;
+}
+
+//  reads the data member int QV4::Profiling::FunctionLocation::line
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV49Profiling16FunctionLocation4line(
+    QV4::Profiling::FunctionLocation *self) {
+  return self->line;
+}
+
+//  writes the data member int QV4::Profiling::FunctionLocation::line
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV49Profiling16FunctionLocation4line(
+    QV4::Profiling::FunctionLocation *self,
+    int value) {
+  self->line = value;
+}
+
+//  reads the data member int QV4::Profiling::FunctionLocation::column
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV49Profiling16FunctionLocation6column(
+    QV4::Profiling::FunctionLocation *self) {
+  return self->column;
+}
+
+//  writes the data member int QV4::Profiling::FunctionLocation::column
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV49Profiling16FunctionLocation6column(
+    QV4::Profiling::FunctionLocation *self,
+    int value) {
+  self->column = value;
+}
+
+#endif  // !(!QT_CONFIG(qml_debug))

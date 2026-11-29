@@ -129,6 +129,40 @@
     ],
     "ritual_drop_QQmlJavaScriptExpression__QQmlRefPointer_QQmlContextData": [
       "nothing", "address"
+    ],
+    "ritual_get_24QQmlJavaScriptExpression9m_context": ["address", "address"],
+    "ritual_set_24QQmlJavaScriptExpression9m_context": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQmlJavaScriptExpression16m_prevExpression": [
+      "address", "address"
+    ],
+    "ritual_set_24QQmlJavaScriptExpression16m_prevExpression": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQmlJavaScriptExpression16m_nextExpression": [
+      "address", "address"
+    ],
+    "ritual_set_24QQmlJavaScriptExpression16m_nextExpression": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQmlJavaScriptExpression10m_qmlScope": [
+      "address", "address"
+    ],
+    "ritual_set_24QQmlJavaScriptExpression10m_qmlScope": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQmlJavaScriptExpression12m_v4Function": [
+      "address", "address"
+    ],
+    "ritual_set_24QQmlJavaScriptExpression12m_v4Function": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQmlJavaScriptExpression23qpropertyChangeTriggers": [
+      "address", "address"
+    ],
+    "ritual_set_24QQmlJavaScriptExpression23qpropertyChangeTriggers": [
+      "nothing", "address", "address"
     ]
   }
 }

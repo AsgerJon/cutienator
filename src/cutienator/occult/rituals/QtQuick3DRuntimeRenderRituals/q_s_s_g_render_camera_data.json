@@ -5,6 +5,22 @@
     "leobjects_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN20QSSGRenderCameraDataD1Ev": ["nothing", "address"]
+    "ritual_ZN20QSSGRenderCameraDataD1Ev": ["nothing", "address"],
+    "ritual_ZN20QSSGRenderCameraDataC1Ev": ["address"],
+    "ritual_ZN20QSSGRenderCameraDataC1ERKS_": ["address", "address"],
+    "ritual_get_20QSSGRenderCameraData14viewProjection": [
+      "address", "address"
+    ],
+    "ritual_set_20QSSGRenderCameraData14viewProjection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGRenderCameraData9direction": ["address", "address"],
+    "ritual_set_20QSSGRenderCameraData9direction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGRenderCameraData8position": ["address", "address"],
+    "ritual_set_20QSSGRenderCameraData8position": [
+      "nothing", "address", "address"
+    ]
   }
 }

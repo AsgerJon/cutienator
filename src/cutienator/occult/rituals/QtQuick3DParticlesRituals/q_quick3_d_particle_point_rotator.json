@@ -58,6 +58,36 @@
     ],
     "ritual_own_ZN28QQuick3DParticlePointRotator14affectParticleERK20QQuick3DParticleDataP27QQuick3DParticleDataCurrentf": [
       "nothing", "address", "address", "address", "float"
+    ],
+    "ritual_get_28QQuick3DParticlePointRotator11m_magnitude": [
+      "float", "address"
+    ],
+    "ritual_set_28QQuick3DParticlePointRotator11m_magnitude": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_28QQuick3DParticlePointRotator11m_direction": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuick3DParticlePointRotator11m_direction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuick3DParticlePointRotator21m_directionNormalized": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuick3DParticlePointRotator21m_directionNormalized": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuick3DParticlePointRotator12m_pivotPoint": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuick3DParticlePointRotator12m_pivotPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuick3DParticlePointRotator16m_rotationMatrix": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuick3DParticlePointRotator16m_rotationMatrix": [
+      "nothing", "address", "address"
     ]
   }
 }

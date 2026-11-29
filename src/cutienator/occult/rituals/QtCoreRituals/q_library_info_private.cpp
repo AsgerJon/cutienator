@@ -95,3 +95,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QLibraryInfoPrivateD1Ev(QLibraryInfoPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QLibraryInfoPrivate::QLibraryInfoPrivate()
+extern "C" Q_DECL_EXPORT
+QLibraryInfoPrivate *ritual_ZN19QLibraryInfoPrivateC1Ev() {
+  return new QLibraryInfoPrivate();
+}
+
+//  QLibraryInfoPrivate::QLibraryInfoPrivate(const QLibraryInfoPrivate
+//      &other)
+extern "C" Q_DECL_EXPORT
+QLibraryInfoPrivate *ritual_ZN19QLibraryInfoPrivateC1ERKS_(
+    const QLibraryInfoPrivate *other) {
+  return new QLibraryInfoPrivate(*other);
+}

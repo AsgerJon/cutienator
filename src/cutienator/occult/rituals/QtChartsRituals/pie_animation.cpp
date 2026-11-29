@@ -441,3 +441,55 @@ void ritual_own_ZN12PieAnimation18updateCurrentValueERK8QVariant(
 }
 
 #endif  // QT_CONFIG(charts_pie_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_pie_chart)
+#include <QtCore/qeasingcurve.h>
+
+//  reads the data member PieChartItem * PieAnimation::m_item
+extern "C" Q_DECL_EXPORT
+PieChartItem *ritual_get_12PieAnimation6m_item(PieAnimation *self) {
+  return self->m_item;
+}
+
+//  writes the data member PieChartItem * PieAnimation::m_item
+extern "C" Q_DECL_EXPORT
+void ritual_set_12PieAnimation6m_item(
+    PieAnimation *self,
+    PieChartItem *value) {
+  self->m_item = value;
+}
+
+//  reads the data member int PieAnimation::m_animationDuration
+extern "C" Q_DECL_EXPORT
+int ritual_get_12PieAnimation19m_animationDuration(PieAnimation *self) {
+  return self->m_animationDuration;
+}
+
+//  writes the data member int PieAnimation::m_animationDuration
+extern "C" Q_DECL_EXPORT
+void ritual_set_12PieAnimation19m_animationDuration(
+    PieAnimation *self,
+    int value) {
+  self->m_animationDuration = value;
+}
+
+//  reads the data member QEasingCurve PieAnimation::m_animationCurve
+extern "C" Q_DECL_EXPORT
+QEasingCurve *ritual_get_12PieAnimation16m_animationCurve(
+    PieAnimation *self) {
+  return &self->m_animationCurve;
+}
+
+//  writes the data member QEasingCurve PieAnimation::m_animationCurve
+extern "C" Q_DECL_EXPORT
+void ritual_set_12PieAnimation16m_animationCurve(
+    PieAnimation *self,
+    const QEasingCurve *value) {
+  self->m_animationCurve = *value;
+}
+
+#endif  // QT_CONFIG(charts_pie_chart)

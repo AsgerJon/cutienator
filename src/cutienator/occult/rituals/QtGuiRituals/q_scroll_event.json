@@ -15,6 +15,16 @@
     "ritual_ZNK12QScrollEvent17overshootDistanceEv": ["address", "address"],
     "ritual_ZNK12QScrollEvent11scrollStateEv": ["int", "address"],
     "ritual_take_QScrollEvent": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK12QScrollEvent5cloneEv": ["address", "address"]
+    "ritual_own_ZNK12QScrollEvent5cloneEv": ["address", "address"],
+    "ritual_get_12QScrollEvent12m_contentPos": ["address", "address"],
+    "ritual_set_12QScrollEvent12m_contentPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QScrollEvent11m_overshoot": ["address", "address"],
+    "ritual_set_12QScrollEvent11m_overshoot": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QScrollEvent7m_state": ["int", "address"],
+    "ritual_set_12QScrollEvent7m_state": ["nothing", "address", "int"]
   }
 }

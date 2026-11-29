@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -50,7 +53,10 @@ class RenderLightFunctor(Qt3DCore.QBackendNodeMapper):
 
   Every function of Qt's Qt3DRender::Render::RenderLightFunctor that has a
   ritual and that Python can call so far, 3 names in all: 'create', 'get',
-  'destroy'. It can be made from Python, in 1 way; see '__init__'.
+  'destroy'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's Qt3DRender::Render::RenderLightFunctor that Python can read
+  are attributes, 2 in all: 'm_managers', 'm_renderer'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,12 +103,46 @@ class RenderLightFunctor(Qt3DCore.QBackendNodeMapper):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::RenderLightFunctor, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_managers = Field()
+  m_renderer = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_managers.GET
+  def _getM_managers(self) -> Optional[Qt3DRender.Render.NodeManagers]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::NodeManagers *
+    Qt3DRender::Render::RenderLightFunctor::m_managers'.
+    """
+    #  reads the data member NodeManagers *
+    #      Qt3DRender::Render::RenderLightFunctor::m_managers
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render18RenderLightFunctor10m_managers',
+    )
+    return Qt3DRender.Render.NodeManagers._cuteAt(address)
+
+  @m_renderer.GET
+  def _getM_renderer(self) -> Optional[Qt3DRender.Render.AbstractRenderer]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::AbstractRenderer *
+    Qt3DRender::Render::RenderLightFunctor::m_renderer'.
+    """
+    #  reads the data member AbstractRenderer *
+    #      Qt3DRender::Render::RenderLightFunctor::m_renderer
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render18RenderLightFunctor10m_renderer',
+    )
+    return Qt3DRender.Render.AbstractRenderer._cuteAt(address)
 
   @overload(WAIT['Qt3DCore.QNodeId'])
   def create(self, id: Qt3DCore.QNodeId) -> Optional[Qt3DCore.QBackendNode]:
@@ -179,6 +219,43 @@ class RenderLightFunctor(Qt3DCore.QBackendNodeMapper):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_managers.SET
+  def _setM_managers(self, value: Qt3DRender.Render.NodeManagers) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::NodeManagers *
+    Qt3DRender::Render::RenderLightFunctor::m_managers'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.NodeManagers, NoneType)):
+      raise TypeException(
+          'm_managers', value, Qt3DRender.Render.NodeManagers, NoneType)
+    #  writes the data member NodeManagers *
+    #      Qt3DRender::Render::RenderLightFunctor::m_managers
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render18RenderLightFunctor10m_managers',
+        self._addressOf(value),
+    )
+
+  @m_renderer.SET
+  def _setM_renderer(
+      self,
+      value: Qt3DRender.Render.AbstractRenderer,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::AbstractRenderer *
+    Qt3DRender::Render::RenderLightFunctor::m_renderer'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.AbstractRenderer, NoneType)):
+      raise TypeException(
+          'm_renderer', value, Qt3DRender.Render.AbstractRenderer, NoneType)
+    #  writes the data member AbstractRenderer *
+    #      Qt3DRender::Render::RenderLightFunctor::m_renderer
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render18RenderLightFunctor10m_renderer',
+        self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,6 +263,18 @@ class RenderLightFunctor(Qt3DCore.QBackendNodeMapper):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> RenderLightFunctor:
+    """
+    Gives a new Qt3DRender::Render::RenderLightFunctor made by Qt's copy
+    constructor: a C++ Qt3DRender::Render::RenderLightFunctor of its own,
+    which Python owns, holding what this one holds.
+    """
+    return RenderLightFunctor(self)
+
+  def __deepcopy__(self, memo: dict) -> RenderLightFunctor:
+    """As '__copy__': C++ copies a Qt3DRender::Render::RenderLightFunctor whole."""
+    return RenderLightFunctor(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -229,6 +318,31 @@ class RenderLightFunctor(Qt3DCore.QBackendNodeMapper):
         'ritual_ZN10Qt3DRender6Render18RenderLightFunctorC1EPNS0_16Abstract'
         'RendererEPNS0_12NodeManagersE',
         self._addressOf(renderer), self._addressOf(managers),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: RenderLightFunctor) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::RenderLightFunctor::RenderLightFunctor(const
+    Qt3DRender::Render::RenderLightFunctor &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-renderlightfunctor.html
+
+    Parameters
+    ----------
+
+    other : RenderLightFunctor
+      Passed on as a value: Qt reads the C++
+      Qt3DRender::Render::RenderLightFunctor, which stays Python's own.
+    """
+    #  Qt3DRender::Render::RenderLightFunctor::RenderLightFunctor(const
+    #      Qt3DRender::Render::RenderLightFunctor &other)
+    self._noteCreation(RenderLightFunctor, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render18RenderLightFunctorC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -358,3 +358,13 @@ void ritual_own_ZN19QSGShaderEffectNode6acceptEP16QSGNodeVisitorEx(
     QSGNodeVisitorEx *visitor) {
   self->QSGShaderEffectNode::accept(visitor);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGShaderEffectNode::QSGShaderEffectNode()
+extern "C" Q_DECL_EXPORT
+QSGShaderEffectNode *ritual_ZN19QSGShaderEffectNodeC1Ev() {
+  return new CuteQSGShaderEffectNode();
+}

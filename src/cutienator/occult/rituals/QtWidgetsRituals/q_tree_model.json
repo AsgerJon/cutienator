@@ -180,6 +180,20 @@
     ],
     "ritual_drop_QTreeModel__QList_QTreeWidgetItem_iterator": [
       "nothing", "address"
+    ],
+    "ritual_get_10QTreeModel8rootItem": ["address", "address"],
+    "ritual_set_10QTreeModel8rootItem": ["nothing", "address", "address"],
+    "ritual_get_10QTreeModel10headerItem": ["address", "address"],
+    "ritual_set_10QTreeModel10headerItem": ["nothing", "address", "address"],
+    "ritual_get_10QTreeModel13cachedIndexes": ["address", "address"],
+    "ritual_set_10QTreeModel13cachedIndexes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QTreeModel9iterators": ["address", "address"],
+    "ritual_set_10QTreeModel9iterators": ["nothing", "address", "address"],
+    "ritual_get_10QTreeModel15skipPendingSort": ["bool", "address"],
+    "ritual_set_10QTreeModel15skipPendingSort": [
+      "nothing", "address", "bool"
     ]
   }
 }

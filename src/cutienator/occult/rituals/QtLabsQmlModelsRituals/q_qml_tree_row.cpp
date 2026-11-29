@@ -315,3 +315,42 @@ void ritual_drop_QQmlTreeRow__std_unique_ptr_QQmlTreeRow(
 
 #endif  // QT_CONFIG(qml_tree_model)
 #endif  // QT_CONFIG(qml_tree_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_tree_model)
+#if QT_CONFIG(qml_tree_model)
+
+//  reads the data member QQmlTreeRow * QQmlTreeRow::m_parent
+extern "C" Q_DECL_EXPORT
+QQmlTreeRow *ritual_get_11QQmlTreeRow8m_parent(QQmlTreeRow *self) {
+  return self->m_parent;
+}
+
+//  writes the data member QQmlTreeRow * QQmlTreeRow::m_parent
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlTreeRow8m_parent(
+    QQmlTreeRow *self,
+    QQmlTreeRow *value) {
+  self->m_parent = value;
+}
+
+//  reads the data member QVariantMap QQmlTreeRow::dataMap
+extern "C" Q_DECL_EXPORT
+QMap<QString, QVariant> *ritual_get_11QQmlTreeRow7dataMap(
+    QQmlTreeRow *self) {
+  return &self->dataMap;
+}
+
+//  writes the data member QVariantMap QQmlTreeRow::dataMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlTreeRow7dataMap(
+    QQmlTreeRow *self,
+    const QMap<QString, QVariant> *value) {
+  self->dataMap = *value;
+}
+
+#endif  // QT_CONFIG(qml_tree_model)
+#endif  // QT_CONFIG(qml_tree_model)

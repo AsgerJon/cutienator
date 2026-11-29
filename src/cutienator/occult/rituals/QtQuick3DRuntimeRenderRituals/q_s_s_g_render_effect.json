@@ -19,6 +19,48 @@
     "ritual_ZNK16QSSGRenderEffect8testFlagENS_5FlagsE": [
       "bool", "address", "unsigned char"
     ],
-    "ritual_ZN16QSSGRenderEffect13resetCommandsEv": ["nothing", "address"]
+    "ritual_ZN16QSSGRenderEffect13resetCommandsEv": ["nothing", "address"],
+    "ritual_get_16QSSGRenderEffect17textureProperties": [
+      "address", "address"
+    ],
+    "ritual_set_16QSSGRenderEffect17textureProperties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSSGRenderEffect10properties": ["address", "address"],
+    "ritual_set_16QSSGRenderEffect10properties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSSGRenderEffect12m_nextEffect": ["address", "address"],
+    "ritual_set_16QSSGRenderEffect12m_nextEffect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSSGRenderEffect8commands": ["address", "address"],
+    "ritual_set_16QSSGRenderEffect8commands": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSSGRenderEffect9className": ["chars", "address"],
+    "ritual_set_16QSSGRenderEffect9className": [
+      "nothing", "address", "chars"
+    ],
+    "ritual_get_16QSSGRenderEffect5flags": ["unsigned char", "address"],
+    "ritual_set_16QSSGRenderEffect5flags": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_16QSSGRenderEffect25incompleteBuildTimeObject": [
+      "bool", "address"
+    ],
+    "ritual_set_16QSSGRenderEffect25incompleteBuildTimeObject": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QSSGRenderEffect12outputFormat": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_16QSSGRenderEffect12outputFormat": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_16QSSGRenderEffect15debugObjectName": ["text", "address"],
+    "ritual_set_16QSSGRenderEffect15debugObjectName": [
+      "nothing", "address", "text"
+    ]
   }
 }

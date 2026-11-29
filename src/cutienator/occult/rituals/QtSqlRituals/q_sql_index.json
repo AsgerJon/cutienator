@@ -26,6 +26,12 @@
     "ritual_ZNK9QSqlIndex12isDescendingEi": ["bool", "address", "int"],
     "ritual_ZN9QSqlIndex13setDescendingEib": [
       "nothing", "address", "int", "bool"
-    ]
+    ],
+    "ritual_get_9QSqlIndex6cursor": ["text", "address"],
+    "ritual_set_9QSqlIndex6cursor": ["nothing", "address", "text"],
+    "ritual_get_9QSqlIndex2nm": ["text", "address"],
+    "ritual_set_9QSqlIndex2nm": ["nothing", "address", "text"],
+    "ritual_get_9QSqlIndex5sorts": ["address", "address"],
+    "ritual_set_9QSqlIndex5sorts": ["nothing", "address", "address"]
   }
 }

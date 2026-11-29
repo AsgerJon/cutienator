@@ -1514,3 +1514,24 @@ void ritual_drop_Qt3DAnimation_Animation_Handler__std_vector_Qt3DCore_QAspectJob
     std::vector<Qt3DCore::QAspectJobPtr> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qint64
+//      Qt3DAnimation::Animation::Handler::m_simulationTime
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_13Qt3DAnimation9Animation7Handler16m_simulationTime(
+    Qt3DAnimation::Animation::Handler *self) {
+  return self->m_simulationTime;
+}
+
+//  writes the data member qint64
+//      Qt3DAnimation::Animation::Handler::m_simulationTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation7Handler16m_simulationTime(
+    Qt3DAnimation::Animation::Handler *self,
+    qint64 value) {
+  self->m_simulationTime = value;
+}

@@ -15,6 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
 from ..QtMultimedia import QCameraDevice
 
 
@@ -36,9 +40,8 @@ class QCameraDeviceDerived(QCameraDevice):
   What exists
   -----------
 
-  No function of Qt's QtMultimediaPrivate::QCameraDeviceDerived yet. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  No function of Qt's QtMultimediaPrivate::QCameraDeviceDerived yet. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,7 +55,7 @@ class QCameraDeviceDerived(QCameraDevice):
   What has no ritual
   ------------------
 
-  3 of the 4 functions Qt declares: 3 not a gap.
+  3 of the 6 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -112,9 +115,61 @@ class QCameraDeviceDerived(QCameraDevice):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCameraDeviceDerived:
+    """
+    Gives a new QtMultimediaPrivate::QCameraDeviceDerived made by Qt's copy
+    constructor: a C++ QtMultimediaPrivate::QCameraDeviceDerived of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QCameraDeviceDerived(self)
+
+  def __deepcopy__(self, memo: dict) -> QCameraDeviceDerived:
+    """As '__copy__': C++ copies a QtMultimediaPrivate::QCameraDeviceDerived whole."""
+    return QCameraDeviceDerived(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::QCameraDeviceDerived::QCameraDeviceDerived()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-qcameradevicederived.html
+    """
+    #  QtMultimediaPrivate::QCameraDeviceDerived::QCameraDeviceDerived()
+    self._noteCreation(QCameraDeviceDerived, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate20QCameraDeviceDerivedC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QCameraDeviceDerived) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::QCameraDeviceDerived::QCameraDeviceDerived(const
+    QtMultimediaPrivate::QCameraDeviceDerived &other)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-qcameradevicederived.html
+
+    Parameters
+    ----------
+
+    other : QCameraDeviceDerived
+      Passed on as a value: Qt reads the C++
+      QtMultimediaPrivate::QCameraDeviceDerived, which stays Python's own.
+    """
+    #  QtMultimediaPrivate::QCameraDeviceDerived::QCameraDeviceDerived(const
+    #      QtMultimediaPrivate::QCameraDeviceDerived &other)
+    self._noteCreation(QCameraDeviceDerived, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate20QCameraDeviceDerivedC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

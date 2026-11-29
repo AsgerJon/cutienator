@@ -23,6 +23,18 @@
     ],
     "ritual_take_DefaultNotificationPresenter": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_28DefaultNotificationPresenter16m_systemTrayIcon": [
+      "address", "address"
+    ],
+    "ritual_set_28DefaultNotificationPresenter16m_systemTrayIcon": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28DefaultNotificationPresenter18m_notificationIcon": [
+      "address", "address"
+    ],
+    "ritual_set_28DefaultNotificationPresenter18m_notificationIcon": [
+      "nothing", "address", "address"
     ]
   }
 }

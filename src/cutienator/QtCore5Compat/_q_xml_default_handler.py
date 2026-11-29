@@ -70,6 +70,8 @@ class QXmlDefaultHandler(QXmlContentHandler, QXmlErrorHandler, QXmlDTDHandler, Q
 
   - Qt's 'QXmlDefaultHandler::~QXmlDefaultHandler()': the destructor: Python
     never removes a C++ QXmlDefaultHandler.
+  - Qt's 'reads the data member void * QXmlDefaultHandler::unusable': gives
+    'void', which has no cute class yet.
 
   What has no ritual
   ------------------

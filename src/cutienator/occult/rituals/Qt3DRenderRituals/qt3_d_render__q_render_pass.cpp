@@ -372,3 +372,45 @@ void ritual_drop_Qt3DRender_QRenderPass__QList_Qt3DRender_QParameter(
     QList<Qt3DRender::QParameter *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QList<Qt3DRender::QRenderPass *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QRenderPass *> *ritual_list_make_Qt3DRender__QRenderPass_ptr() {
+  return new QList<Qt3DRender::QRenderPass *>();
+}
+
+//  void QList<Qt3DRender::QRenderPass *>::append(const
+//      Qt3DRender::QRenderPass * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DRender__QRenderPass_ptr(
+    QList<Qt3DRender::QRenderPass *> *self,
+    Qt3DRender::QRenderPass *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<Qt3DRender::QRenderPass *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DRender__QRenderPass_ptr(
+    const QList<Qt3DRender::QRenderPass *> *self) {
+  return self->size();
+}
+
+//  const Qt3DRender::QRenderPass * &QList<Qt3DRender::QRenderPass
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderPass *ritual_list_at_Qt3DRender__QRenderPass_ptr(
+    const QList<Qt3DRender::QRenderPass *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<Qt3DRender::QRenderPass *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DRender__QRenderPass_ptr(
+    QList<Qt3DRender::QRenderPass *> *self) {
+  delete self;
+}

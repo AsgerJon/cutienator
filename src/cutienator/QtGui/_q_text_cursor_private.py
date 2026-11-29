@@ -17,7 +17,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -64,7 +66,11 @@ class QTextCursorPrivate(QSharedData):
   'insertBlock', 'movePosition', 'block', 'blockFormat', 'blockLayout',
   'complexSelectionTable', 'selectedTableCells', 'setBlockCharFormat',
   'setBlockFormat', 'setCharFormat', 'aboutToRemoveCell', 'fromPosition'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QTextCursorPrivate that Python can read are attributes, 9 in all:
+  'priv', 'x', 'position', 'anchor', 'adjusted_anchor', 'currentCharFormat',
+  'visualNavigation', 'keepPositionOnInsert', 'changed'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -196,12 +202,107 @@ class QTextCursorPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTextCursorPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  priv = Field()
+  x = Field()
+  position = Field()
+  anchor = Field()
+  adjusted_anchor = Field()
+  currentCharFormat = Field()
+  visualNavigation = Field()
+  keepPositionOnInsert = Field()
+  changed = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @priv.GET
+  def _getPriv(self) -> Optional[QTextDocumentPrivate]:
+    """
+    Reads Qt's data member 'QTextDocumentPrivate * QTextCursorPrivate::priv'.
+    """
+    #  reads the data member QTextDocumentPrivate * QTextCursorPrivate::priv
+    address = self.uglySide.call('ritual_get_18QTextCursorPrivate4priv')
+    return QTextDocumentPrivate._cuteAt(address)
+
+  @x.GET
+  def _getX(self) -> float:
+    """
+    Reads Qt's data member 'qreal QTextCursorPrivate::x'.
+    """
+    #  reads the data member qreal QTextCursorPrivate::x
+    return self.uglySide.call('ritual_get_18QTextCursorPrivate1x')
+
+  @position.GET
+  def _getPosition(self) -> int:
+    """
+    Reads Qt's data member 'int QTextCursorPrivate::position'.
+    """
+    #  reads the data member int QTextCursorPrivate::position
+    return self.uglySide.call('ritual_get_18QTextCursorPrivate8position')
+
+  @anchor.GET
+  def _getAnchor(self) -> int:
+    """
+    Reads Qt's data member 'int QTextCursorPrivate::anchor'.
+    """
+    #  reads the data member int QTextCursorPrivate::anchor
+    return self.uglySide.call('ritual_get_18QTextCursorPrivate6anchor')
+
+  @adjusted_anchor.GET
+  def _getAdjusted_anchor(self) -> int:
+    """
+    Reads Qt's data member 'int QTextCursorPrivate::adjusted_anchor'.
+    """
+    #  reads the data member int QTextCursorPrivate::adjusted_anchor
+    return self.uglySide.call(
+        'ritual_get_18QTextCursorPrivate15adjusted_anchor',
+    )
+
+  @currentCharFormat.GET
+  def _getCurrentCharFormat(self) -> int:
+    """
+    Reads Qt's data member 'int QTextCursorPrivate::currentCharFormat'.
+    """
+    #  reads the data member int QTextCursorPrivate::currentCharFormat
+    return self.uglySide.call(
+        'ritual_get_18QTextCursorPrivate17currentCharFormat',
+    )
+
+  @visualNavigation.GET
+  def _getVisualNavigation(self) -> int:
+    """
+    Reads Qt's data member 'uint QTextCursorPrivate::visualNavigation'.
+    """
+    #  reads the data member uint QTextCursorPrivate::visualNavigation
+    return self.uglySide.call(
+        'ritual_get_18QTextCursorPrivate16visualNavigation',
+    )
+
+  @keepPositionOnInsert.GET
+  def _getKeepPositionOnInsert(self) -> int:
+    """
+    Reads Qt's data member 'uint QTextCursorPrivate::keepPositionOnInsert'.
+    """
+    #  reads the data member uint QTextCursorPrivate::keepPositionOnInsert
+    return self.uglySide.call(
+        'ritual_get_18QTextCursorPrivate20keepPositionOnInsert',
+    )
+
+  @changed.GET
+  def _getChanged(self) -> int:
+    """
+    Reads Qt's data member 'uint QTextCursorPrivate::changed'.
+    """
+    #  reads the data member uint QTextCursorPrivate::changed
+    return self.uglySide.call('ritual_get_18QTextCursorPrivate7changed')
 
   @overload(int)
   def canDelete(self, pos: int) -> bool:
@@ -315,6 +416,116 @@ class QTextCursorPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @priv.SET
+  def _setPriv(self, value: QTextDocumentPrivate) -> None:
+    """
+    Writes Qt's data member 'QTextDocumentPrivate *
+    QTextCursorPrivate::priv'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, (QTextDocumentPrivate, NoneType)):
+      raise TypeException('priv', value, QTextDocumentPrivate, NoneType)
+    #  writes the data member QTextDocumentPrivate * QTextCursorPrivate::priv
+    self.uglySide.call(
+        'ritual_set_18QTextCursorPrivate4priv', self._addressOf(value),
+    )
+
+  @x.SET
+  def _setX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QTextCursorPrivate::x'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('x', value, int, float)
+    #  writes the data member qreal QTextCursorPrivate::x
+    self.uglySide.call('ritual_set_18QTextCursorPrivate1x', value)
+
+  @position.SET
+  def _setPosition(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextCursorPrivate::position'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('position', value, int)
+    #  writes the data member int QTextCursorPrivate::position
+    self.uglySide.call('ritual_set_18QTextCursorPrivate8position', value)
+
+  @anchor.SET
+  def _setAnchor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextCursorPrivate::anchor'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('anchor', value, int)
+    #  writes the data member int QTextCursorPrivate::anchor
+    self.uglySide.call('ritual_set_18QTextCursorPrivate6anchor', value)
+
+  @adjusted_anchor.SET
+  def _setAdjusted_anchor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextCursorPrivate::adjusted_anchor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('adjusted_anchor', value, int)
+    #  writes the data member int QTextCursorPrivate::adjusted_anchor
+    self.uglySide.call(
+        'ritual_set_18QTextCursorPrivate15adjusted_anchor', value,
+    )
+
+  @currentCharFormat.SET
+  def _setCurrentCharFormat(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextCursorPrivate::currentCharFormat'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentCharFormat', value, int)
+    #  writes the data member int QTextCursorPrivate::currentCharFormat
+    self.uglySide.call(
+        'ritual_set_18QTextCursorPrivate17currentCharFormat', value,
+    )
+
+  @visualNavigation.SET
+  def _setVisualNavigation(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QTextCursorPrivate::visualNavigation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('visualNavigation', value, int)
+    #  writes the data member uint QTextCursorPrivate::visualNavigation
+    self.uglySide.call(
+        'ritual_set_18QTextCursorPrivate16visualNavigation', value,
+    )
+
+  @keepPositionOnInsert.SET
+  def _setKeepPositionOnInsert(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QTextCursorPrivate::keepPositionOnInsert'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('keepPositionOnInsert', value, int)
+    #  writes the data member uint QTextCursorPrivate::keepPositionOnInsert
+    self.uglySide.call(
+        'ritual_set_18QTextCursorPrivate20keepPositionOnInsert', value,
+    )
+
+  @changed.SET
+  def _setChanged(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QTextCursorPrivate::changed'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('changed', value, int)
+    #  writes the data member uint QTextCursorPrivate::changed
+    self.uglySide.call('ritual_set_18QTextCursorPrivate7changed', value)
 
   @overload(int)
   def setPosition(self, newPosition: int) -> bool:
@@ -446,6 +657,18 @@ class QTextCursorPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QTextCursorPrivate:
+    """
+    Gives a new QTextCursorPrivate made by Qt's copy constructor: a C++
+    QTextCursorPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QTextCursorPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextCursorPrivate:
+    """As '__copy__': C++ copies a QTextCursorPrivate whole."""
+    return QTextCursorPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

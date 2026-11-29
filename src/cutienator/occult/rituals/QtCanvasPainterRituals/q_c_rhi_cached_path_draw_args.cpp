@@ -12,3 +12,55 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN23QCRhiCachedPathDrawArgsD1Ev(QCRhiCachedPathDrawArgs *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qtransform.h>
+
+//  QCRhiCachedPathDrawArgs::QCRhiCachedPathDrawArgs(const
+//      QCRhiCachedPathDrawArgs &other)
+extern "C" Q_DECL_EXPORT
+QCRhiCachedPathDrawArgs *ritual_ZN23QCRhiCachedPathDrawArgsC1ERKS_(
+    const QCRhiCachedPathDrawArgs *other) {
+  return new QCRhiCachedPathDrawArgs(*other);
+}
+
+//  reads the data member QCanvasPath * QCRhiCachedPathDrawArgs::canvasPath
+extern "C" Q_DECL_EXPORT
+QCanvasPath *ritual_get_23QCRhiCachedPathDrawArgs10canvasPath(
+    QCRhiCachedPathDrawArgs *self) {
+  return self->canvasPath;
+}
+
+//  writes the data member QCanvasPath * QCRhiCachedPathDrawArgs::canvasPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QCRhiCachedPathDrawArgs10canvasPath(
+    QCRhiCachedPathDrawArgs *self,
+    QCanvasPath *value) {
+  self->canvasPath = value;
+}
+
+//  reads the data member int QCRhiCachedPathDrawArgs::pathGroup
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QCRhiCachedPathDrawArgs9pathGroup(
+    QCRhiCachedPathDrawArgs *self) {
+  return self->pathGroup;
+}
+
+//  writes the data member int QCRhiCachedPathDrawArgs::pathGroup
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QCRhiCachedPathDrawArgs9pathGroup(
+    QCRhiCachedPathDrawArgs *self,
+    int value) {
+  self->pathGroup = value;
+}
+
+//  reads the data member const QTransform &
+//      QCRhiCachedPathDrawArgs::pathTransform
+extern "C" Q_DECL_EXPORT
+QTransform *ritual_get_23QCRhiCachedPathDrawArgs13pathTransform(
+    QCRhiCachedPathDrawArgs *self) {
+  return new QTransform(self->pathTransform);
+}

@@ -663,3 +663,90 @@ bool ritual_take_QXYSeriesAnimation(
 }
 
 #endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_area) || QT_CONFIG(graphs_2d_line) || QT_CONFIG(graphs_2d_scatter) || QT_CONFIG(graphs_2d_spline))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_area) || QT_CONFIG(graphs_2d_line) || QT_CONFIG(graphs_2d_scatter) || QT_CONFIG(graphs_2d_spline))
+
+//  reads the data member QGraphTransition::TransitionType
+//      QXYSeriesAnimation::m_currentTransitionType
+extern "C" Q_DECL_EXPORT
+QGraphTransition::TransitionType ritual_get_18QXYSeriesAnimation23m_currentTransitionType(
+    QXYSeriesAnimation *self) {
+  return self->m_currentTransitionType;
+}
+
+//  writes the data member QGraphTransition::TransitionType
+//      QXYSeriesAnimation::m_currentTransitionType
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QXYSeriesAnimation23m_currentTransitionType(
+    QXYSeriesAnimation *self,
+    QGraphTransition::TransitionType value) {
+  self->m_currentTransitionType = value;
+}
+
+//  reads the data member QGraphTransition::TransitionType
+//      QXYSeriesAnimation::m_previousTransitionType
+extern "C" Q_DECL_EXPORT
+QGraphTransition::TransitionType ritual_get_18QXYSeriesAnimation24m_previousTransitionType(
+    QXYSeriesAnimation *self) {
+  return self->m_previousTransitionType;
+}
+
+//  writes the data member QGraphTransition::TransitionType
+//      QXYSeriesAnimation::m_previousTransitionType
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QXYSeriesAnimation24m_previousTransitionType(
+    QXYSeriesAnimation *self,
+    QGraphTransition::TransitionType value) {
+  self->m_previousTransitionType = value;
+}
+
+//  reads the data member int QXYSeriesAnimation::m_activePointIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QXYSeriesAnimation18m_activePointIndex(
+    QXYSeriesAnimation *self) {
+  return self->m_activePointIndex;
+}
+
+//  writes the data member int QXYSeriesAnimation::m_activePointIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QXYSeriesAnimation18m_activePointIndex(
+    QXYSeriesAnimation *self,
+    int value) {
+  self->m_activePointIndex = value;
+}
+
+//  reads the data member int QXYSeriesAnimation::m_newPointIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QXYSeriesAnimation15m_newPointIndex(
+    QXYSeriesAnimation *self) {
+  return self->m_newPointIndex;
+}
+
+//  writes the data member int QXYSeriesAnimation::m_newPointIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QXYSeriesAnimation15m_newPointIndex(
+    QXYSeriesAnimation *self,
+    int value) {
+  self->m_newPointIndex = value;
+}
+
+//  reads the data member QPointF QXYSeriesAnimation::m_newPoint
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_18QXYSeriesAnimation10m_newPoint(
+    QXYSeriesAnimation *self) {
+  return &self->m_newPoint;
+}
+
+//  writes the data member QPointF QXYSeriesAnimation::m_newPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QXYSeriesAnimation10m_newPoint(
+    QXYSeriesAnimation *self,
+    const QPointF *value) {
+  self->m_newPoint = *value;
+}
+
+#endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_area) || QT_CONFIG(graphs_2d_line) || QT_CONFIG(graphs_2d_scatter) || QT_CONFIG(graphs_2d_spline))

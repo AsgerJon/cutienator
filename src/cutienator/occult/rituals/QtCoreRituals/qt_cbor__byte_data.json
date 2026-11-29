@@ -18,6 +18,10 @@
     "ritual_ZNK6QtCbor8ByteData12asStringViewEv": ["text", "address"],
     "ritual_ZNK6QtCbor8ByteData12asQStringRawEv": ["text", "address"],
     "ritual_ZN6QtCbor8ByteDataD1Ev": ["nothing", "address"],
-    "ritual_drop_QtCbor_ByteData__QUtf8StringView": ["nothing", "address"]
+    "ritual_drop_QtCbor_ByteData__QUtf8StringView": ["nothing", "address"],
+    "ritual_ZN6QtCbor8ByteDataC1Ev": ["address"],
+    "ritual_ZN6QtCbor8ByteDataC1ERKS0_": ["address", "address"],
+    "ritual_get_6QtCbor8ByteData3len": ["long long", "address"],
+    "ritual_set_6QtCbor8ByteData3len": ["nothing", "address", "long long"]
   }
 }

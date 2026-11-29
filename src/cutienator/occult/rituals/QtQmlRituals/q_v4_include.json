@@ -26,6 +26,19 @@
     "ritual_ZN10QV4IncludeC1EPN3QV46ObjectEPNS0_14FunctionObjectEPNS0_10QmlContextE": [
       "address", "address", "address", "address"
     ],
-    "ritual_ZN10QV4IncludeD1Ev": ["nothing", "address"]
+    "ritual_ZN10QV4IncludeD1Ev": ["nothing", "address"],
+    "ritual_ZN10QV4IncludeC1ERKS_": ["address", "address"],
+    "ritual_get_10QV4Include18m_callbackFunction": ["address", "address"],
+    "ritual_set_10QV4Include18m_callbackFunction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QV4Include14m_resultObject": ["address", "address"],
+    "ritual_set_10QV4Include14m_resultObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QV4Include12m_qmlContext": ["address", "address"],
+    "ritual_set_10QV4Include12m_qmlContext": [
+      "nothing", "address", "address"
+    ]
   }
 }

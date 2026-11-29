@@ -1162,3 +1162,309 @@ void ritual_drop_QQmlDelegateModelPrivate__QQmlDelegateModel_ReleaseFlags(
 
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+#include <QtQmlModels/6.12.0/QtQmlModels/private/qqmllistcompositor_p.h>
+#include <QtCore/qobjectdefs.h>
+#include <QtCore/qbytearray.h>
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QQmlListCompositor
+//      QQmlDelegateModelPrivate::m_compositor
+extern "C" Q_DECL_EXPORT
+QQmlListCompositor *ritual_get_24QQmlDelegateModelPrivate12m_compositor(
+    QQmlDelegateModelPrivate *self) {
+  return &self->m_compositor;
+}
+
+//  writes the data member QQmlListCompositor
+//      QQmlDelegateModelPrivate::m_compositor
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlDelegateModelPrivate12m_compositor(
+    QQmlDelegateModelPrivate *self,
+    const QQmlListCompositor *value) {
+  self->m_compositor = *value;
+}
+
+//  reads the data member QQmlAbstractDelegateComponent *
+//      QQmlDelegateModelPrivate::m_delegateChooser
+extern "C" Q_DECL_EXPORT
+QQmlAbstractDelegateComponent *ritual_get_24QQmlDelegateModelPrivate17m_delegateChooser(
+    QQmlDelegateModelPrivate *self) {
+  return self->m_delegateChooser;
+}
+
+//  writes the data member QQmlAbstractDelegateComponent *
+//      QQmlDelegateModelPrivate::m_delegateChooser
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlDelegateModelPrivate17m_delegateChooser(
+    QQmlDelegateModelPrivate *self,
+    QQmlAbstractDelegateComponent *value) {
+  self->m_delegateChooser = value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QQmlDelegateModelPrivate::m_delegateChooserChanged
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_24QQmlDelegateModelPrivate24m_delegateChooserChanged(
+    QQmlDelegateModelPrivate *self) {
+  return &self->m_delegateChooserChanged;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QQmlDelegateModelPrivate::m_delegateChooserChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlDelegateModelPrivate24m_delegateChooserChanged(
+    QQmlDelegateModelPrivate *self,
+    const QMetaObject::Connection *value) {
+  self->m_delegateChooserChanged = *value;
+}
+
+//  reads the data member QQmlDelegateModelParts *
+//      QQmlDelegateModelPrivate::m_parts
+extern "C" Q_DECL_EXPORT
+QQmlDelegateModelParts *ritual_get_24QQmlDelegateModelPrivate7m_parts(
+    QQmlDelegateModelPrivate *self) {
+  return self->m_parts;
+}
+
+//  writes the data member QQmlDelegateModelParts *
+//      QQmlDelegateModelPrivate::m_parts
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlDelegateModelPrivate7m_parts(
+    QQmlDelegateModelPrivate *self,
+    QQmlDelegateModelParts *value) {
+  self->m_parts = value;
+}
+
+//  reads the data member QList<QQmlDelegateModelItem *>
+//      QQmlDelegateModelPrivate::m_cache
+extern "C" Q_DECL_EXPORT
+QList<QQmlDelegateModelItem *> *ritual_get_24QQmlDelegateModelPrivate7m_cache(
+    QQmlDelegateModelPrivate *self) {
+  return &self->m_cache;
+}
+
+//  writes the data member QList<QQmlDelegateModelItem *>
+//      QQmlDelegateModelPrivate::m_cache
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlDelegateModelPrivate7m_cache(
+    QQmlDelegateModelPrivate *self,
+    const QList<QQmlDelegateModelItem *> *value) {
+  self->m_cache = *value;
+}
+
+//  reads the data member QQmlReusableDelegateModelItemsPool
+//      QQmlDelegateModelPrivate::m_reusableItemsPool
+extern "C" Q_DECL_EXPORT
+QQmlReusableDelegateModelItemsPool *ritual_get_24QQmlDelegateModelPrivate19m_reusableItemsPool(
+    QQmlDelegateModelPrivate *self) {
+  return &self->m_reusableItemsPool;
+}
+
+//  writes the data member QQmlReusableDelegateModelItemsPool
+//      QQmlDelegateModelPrivate::m_reusableItemsPool
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlDelegateModelPrivate19m_reusableItemsPool(
+    QQmlDelegateModelPrivate *self,
+    const QQmlReusableDelegateModelItemsPool *value) {
+  self->m_reusableItemsPool = *value;
+}
+
+//  reads the data member QList<QQDMIncubationTask *>
+//      QQmlDelegateModelPrivate::m_finishedIncubating
+extern "C" Q_DECL_EXPORT
+QList<QQDMIncubationTask *> *ritual_get_24QQmlDelegateModelPrivate20m_finishedIncubating(
+    QQmlDelegateModelPrivate *self) {
+  return &self->m_finishedIncubating;
+}
+
+//  writes the data member QList<QQDMIncubationTask *>
+//      QQmlDelegateModelPrivate::m_finishedIncubating
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlDelegateModelPrivate20m_finishedIncubating(
+    QQmlDelegateModelPrivate *self,
+    const QList<QQDMIncubationTask *> *value) {
+  self->m_finishedIncubating = *value;
+}
+
+//  reads the data member QList<QByteArray>
+//      QQmlDelegateModelPrivate::m_watchedRoles
+extern "C" Q_DECL_EXPORT
+QList<QByteArray> *ritual_get_24QQmlDelegateModelPrivate14m_watchedRoles(
+    QQmlDelegateModelPrivate *self) {
+  return &self->m_watchedRoles;
+}
+
+//  writes the data member QList<QByteArray>
+//      QQmlDelegateModelPrivate::m_watchedRoles
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlDelegateModelPrivate14m_watchedRoles(
+    QQmlDelegateModelPrivate *self,
+    const QList<QByteArray> *value) {
+  self->m_watchedRoles = *value;
+}
+
+//  reads the data member QString QQmlDelegateModelPrivate::m_filterGroup
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QQmlDelegateModelPrivate13m_filterGroup(
+    QQmlDelegateModelPrivate *self) {
+  return new QString(self->m_filterGroup);
+}
+
+//  writes the data member QString QQmlDelegateModelPrivate::m_filterGroup
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlDelegateModelPrivate13m_filterGroup(
+    QQmlDelegateModelPrivate *self,
+    const QString *value) {
+  self->m_filterGroup = *value;
+}
+
+//  reads the data member int QQmlDelegateModelPrivate::m_count
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QQmlDelegateModelPrivate7m_count(
+    QQmlDelegateModelPrivate *self) {
+  return self->m_count;
+}
+
+//  writes the data member int QQmlDelegateModelPrivate::m_count
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlDelegateModelPrivate7m_count(
+    QQmlDelegateModelPrivate *self,
+    int value) {
+  self->m_count = value;
+}
+
+//  reads the data member int QQmlDelegateModelPrivate::m_groupCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QQmlDelegateModelPrivate12m_groupCount(
+    QQmlDelegateModelPrivate *self) {
+  return self->m_groupCount;
+}
+
+//  writes the data member int QQmlDelegateModelPrivate::m_groupCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlDelegateModelPrivate12m_groupCount(
+    QQmlDelegateModelPrivate *self,
+    int value) {
+  self->m_groupCount = value;
+}
+
+//  reads the data member QQmlListCompositor::Group
+//      QQmlDelegateModelPrivate::m_compositorGroup
+extern "C" Q_DECL_EXPORT
+QQmlListCompositor::Group ritual_get_24QQmlDelegateModelPrivate17m_compositorGroup(
+    QQmlDelegateModelPrivate *self) {
+  return self->m_compositorGroup;
+}
+
+//  writes the data member QQmlListCompositor::Group
+//      QQmlDelegateModelPrivate::m_compositorGroup
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlDelegateModelPrivate17m_compositorGroup(
+    QQmlDelegateModelPrivate *self,
+    QQmlListCompositor::Group value) {
+  self->m_compositorGroup = value;
+}
+
+//  reads the data member bool QQmlDelegateModelPrivate::m_complete
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQmlDelegateModelPrivate10m_complete(
+    QQmlDelegateModelPrivate *self) {
+  return self->m_complete;
+}
+
+//  writes the data member bool QQmlDelegateModelPrivate::m_complete
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlDelegateModelPrivate10m_complete(
+    QQmlDelegateModelPrivate *self,
+    bool value) {
+  self->m_complete = value;
+}
+
+//  reads the data member bool QQmlDelegateModelPrivate::m_delegateValidated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQmlDelegateModelPrivate19m_delegateValidated(
+    QQmlDelegateModelPrivate *self) {
+  return self->m_delegateValidated;
+}
+
+//  writes the data member bool QQmlDelegateModelPrivate::m_delegateValidated
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlDelegateModelPrivate19m_delegateValidated(
+    QQmlDelegateModelPrivate *self,
+    bool value) {
+  self->m_delegateValidated = value;
+}
+
+//  reads the data member bool QQmlDelegateModelPrivate::m_reset
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQmlDelegateModelPrivate7m_reset(
+    QQmlDelegateModelPrivate *self) {
+  return self->m_reset;
+}
+
+//  writes the data member bool QQmlDelegateModelPrivate::m_reset
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlDelegateModelPrivate7m_reset(
+    QQmlDelegateModelPrivate *self,
+    bool value) {
+  self->m_reset = value;
+}
+
+//  reads the data member bool QQmlDelegateModelPrivate::m_transaction
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQmlDelegateModelPrivate13m_transaction(
+    QQmlDelegateModelPrivate *self) {
+  return self->m_transaction;
+}
+
+//  writes the data member bool QQmlDelegateModelPrivate::m_transaction
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlDelegateModelPrivate13m_transaction(
+    QQmlDelegateModelPrivate *self,
+    bool value) {
+  self->m_transaction = value;
+}
+
+//  reads the data member bool
+//      QQmlDelegateModelPrivate::m_incubatorCleanupScheduled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQmlDelegateModelPrivate27m_incubatorCleanupScheduled(
+    QQmlDelegateModelPrivate *self) {
+  return self->m_incubatorCleanupScheduled;
+}
+
+//  writes the data member bool
+//      QQmlDelegateModelPrivate::m_incubatorCleanupScheduled
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlDelegateModelPrivate27m_incubatorCleanupScheduled(
+    QQmlDelegateModelPrivate *self,
+    bool value) {
+  self->m_incubatorCleanupScheduled = value;
+}
+
+//  reads the data member bool QQmlDelegateModelPrivate::m_waitingToFetchMore
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQmlDelegateModelPrivate20m_waitingToFetchMore(
+    QQmlDelegateModelPrivate *self) {
+  return self->m_waitingToFetchMore;
+}
+
+//  writes the data member bool
+//      QQmlDelegateModelPrivate::m_waitingToFetchMore
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlDelegateModelPrivate20m_waitingToFetchMore(
+    QQmlDelegateModelPrivate *self,
+    bool value) {
+  self->m_waitingToFetchMore = value;
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_delegate_model)

@@ -82,6 +82,30 @@
     "ritual_list_add_QLottieBase_ptr": ["nothing", "address", "address"],
     "ritual_list_size_QLottieBase_ptr": ["long long", "address"],
     "ritual_list_at_QLottieBase_ptr": ["address", "address", "long long"],
-    "ritual_list_drop_QLottieBase_ptr": ["nothing", "address"]
+    "ritual_list_drop_QLottieBase_ptr": ["nothing", "address"],
+    "ritual_get_11QLottieBase12m_definition": ["address", "address"],
+    "ritual_set_11QLottieBase12m_definition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QLottieBase6m_type": ["int", "address"],
+    "ritual_set_11QLottieBase6m_type": ["nothing", "address", "int"],
+    "ritual_get_11QLottieBase8m_hidden": ["bool", "address"],
+    "ritual_set_11QLottieBase8m_hidden": ["nothing", "address", "bool"],
+    "ritual_get_11QLottieBase18m_structureDumping": [
+      "signed char", "address"
+    ],
+    "ritual_set_11QLottieBase18m_structureDumping": [
+      "nothing", "address", "signed char"
+    ],
+    "ritual_get_11QLottieBase6m_name": ["text", "address"],
+    "ritual_set_11QLottieBase6m_name": ["nothing", "address", "text"],
+    "ritual_get_11QLottieBase11m_matchName": ["text", "address"],
+    "ritual_set_11QLottieBase11m_matchName": ["nothing", "address", "text"],
+    "ritual_get_11QLottieBase8m_parent": ["address", "address"],
+    "ritual_set_11QLottieBase8m_parent": ["nothing", "address", "address"],
+    "ritual_get_11QLottieBase10m_children": ["address", "address"],
+    "ritual_set_11QLottieBase10m_children": ["nothing", "address", "address"],
+    "ritual_get_11QLottieBase9m_topRoot": ["address", "address"],
+    "ritual_set_11QLottieBase9m_topRoot": ["nothing", "address", "address"]
   }
 }

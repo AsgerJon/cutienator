@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -30,7 +32,9 @@ class QSocketDescriptor(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSocketDescriptor that has a ritual and that Python
   can call so far, 3 names in all: 'isValid', '__eq__', '__ne__'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSocketDescriptor that Python can read are attributes, 1 in all: 'sockfd';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,12 +80,27 @@ class QSocketDescriptor(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSocketDescriptor, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  sockfd = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sockfd.GET
+  def _getSockfd(self) -> int:
+    """
+    Reads Qt's data member 'QSocketDescriptor::DescriptorType
+    QSocketDescriptor::sockfd'.
+    """
+    #  reads the data member DescriptorType QSocketDescriptor::sockfd
+    return self.uglySide.call('ritual_get_17QSocketDescriptor6sockfd')
 
   def isValid(self) -> bool:
     """
@@ -96,6 +115,18 @@ class QSocketDescriptor(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @sockfd.SET
+  def _setSockfd(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QSocketDescriptor::DescriptorType
+    QSocketDescriptor::sockfd'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('sockfd', value, int)
+    #  writes the data member DescriptorType QSocketDescriptor::sockfd
+    self.uglySide.call('ritual_set_17QSocketDescriptor6sockfd', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -103,6 +134,18 @@ class QSocketDescriptor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSocketDescriptor:
+    """
+    Gives a new QSocketDescriptor made by Qt's copy constructor: a C++
+    QSocketDescriptor of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSocketDescriptor(self)
+
+  def __deepcopy__(self, memo: dict) -> QSocketDescriptor:
+    """As '__copy__': C++ copies a QSocketDescriptor whole."""
+    return QSocketDescriptor(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QSocketDescriptor) -> bool:
@@ -190,6 +233,28 @@ class QSocketDescriptor(CuteMixin, metaclass=MetaCute):
     #  QSocketDescriptor::QSocketDescriptor(DescriptorType descriptor)
     self._noteCreation(QSocketDescriptor, lambda: Rituals.call(
         'ritual_ZN17QSocketDescriptorC1Ei', descriptor,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSocketDescriptor) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSocketDescriptor::QSocketDescriptor(const QSocketDescriptor &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsocketdescriptor.html#QSocketDescriptor
+
+    Parameters
+    ----------
+
+    other : QSocketDescriptor
+      Passed on as a value: Qt reads the C++ QSocketDescriptor, which stays
+      Python's own.
+    """
+    #  QSocketDescriptor::QSocketDescriptor(const QSocketDescriptor &other)
+    self._noteCreation(QSocketDescriptor, lambda: Rituals.call(
+        'ritual_ZN17QSocketDescriptorC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

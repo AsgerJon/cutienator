@@ -12,3 +12,38 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN8Qt3DCore13QArmatureDataD1Ev(Qt3DCore::QArmatureData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qnodeid.h>
+
+//  Qt3DCore::QArmatureData::QArmatureData()
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QArmatureData *ritual_ZN8Qt3DCore13QArmatureDataC1Ev() {
+  return new Qt3DCore::QArmatureData();
+}
+
+//  Qt3DCore::QArmatureData::QArmatureData(const Qt3DCore::QArmatureData
+//      &other)
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QArmatureData *ritual_ZN8Qt3DCore13QArmatureDataC1ERKS0_(
+    const Qt3DCore::QArmatureData *other) {
+  return new Qt3DCore::QArmatureData(*other);
+}
+
+//  reads the data member QNodeId Qt3DCore::QArmatureData::skeletonId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_8Qt3DCore13QArmatureData10skeletonId(
+    Qt3DCore::QArmatureData *self) {
+  return &self->skeletonId;
+}
+
+//  writes the data member QNodeId Qt3DCore::QArmatureData::skeletonId
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore13QArmatureData10skeletonId(
+    Qt3DCore::QArmatureData *self,
+    const Qt3DCore::QNodeId *value) {
+  self->skeletonId = *value;
+}

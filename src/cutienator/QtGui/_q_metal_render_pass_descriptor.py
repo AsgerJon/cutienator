@@ -16,7 +16,10 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
+from ..QtCore import QList
 from . import QRhiRenderPassDescriptor
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -42,7 +45,11 @@ class QMetalRenderPassDescriptor(QRhiRenderPassDescriptor):
   Every function of Qt's QMetalRenderPassDescriptor that has a ritual and
   that Python can call so far, 3 names in all: 'destroy', 'isCompatible',
   'newCompatibleRenderPassDescriptor'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QMetalRenderPassDescriptor that Python can read are
+  attributes, 5 in all: 'colorAttachmentCount', 'hasDepthStencil',
+  'dsFormat', 'hasShadingRateMap', 'serializedFormatData'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,12 +101,82 @@ class QMetalRenderPassDescriptor(QRhiRenderPassDescriptor):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMetalRenderPassDescriptor, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  colorAttachmentCount = Field()
+  hasDepthStencil = Field()
+  dsFormat = Field()
+  hasShadingRateMap = Field()
+  serializedFormatData = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @colorAttachmentCount.GET
+  def _getColorAttachmentCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QMetalRenderPassDescriptor::colorAttachmentCount'.
+    """
+    #  reads the data member int
+    #      QMetalRenderPassDescriptor::colorAttachmentCount
+    return self.uglySide.call(
+        'ritual_get_26QMetalRenderPassDescriptor20colorAttachmentCount',
+    )
+
+  @hasDepthStencil.GET
+  def _getHasDepthStencil(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QMetalRenderPassDescriptor::hasDepthStencil'.
+    """
+    #  reads the data member bool QMetalRenderPassDescriptor::hasDepthStencil
+    return self.uglySide.call(
+        'ritual_get_26QMetalRenderPassDescriptor15hasDepthStencil',
+    )
+
+  @dsFormat.GET
+  def _getDsFormat(self) -> int:
+    """
+    Reads Qt's data member 'int QMetalRenderPassDescriptor::dsFormat'.
+    """
+    #  reads the data member int QMetalRenderPassDescriptor::dsFormat
+    return self.uglySide.call(
+        'ritual_get_26QMetalRenderPassDescriptor8dsFormat',
+    )
+
+  @hasShadingRateMap.GET
+  def _getHasShadingRateMap(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QMetalRenderPassDescriptor::hasShadingRateMap'.
+    """
+    #  reads the data member bool
+    #      QMetalRenderPassDescriptor::hasShadingRateMap
+    return self.uglySide.call(
+        'ritual_get_26QMetalRenderPassDescriptor17hasShadingRateMap',
+    )
+
+  @serializedFormatData.GET
+  def _getSerializedFormatData(self) -> QList['quint32']:
+    """
+    Reads Qt's data member 'QVector<quint32>
+    QMetalRenderPassDescriptor::serializedFormatData' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QMetalRenderPassDescriptor. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<quint32>
+    #      QMetalRenderPassDescriptor::serializedFormatData
+    address = self.uglySide.call(
+        'ritual_get_26QMetalRenderPassDescriptor20serializedFormatData',
+    )
+    return QList['quint32']._cuteInside(address, self)
 
   @overload(QRhiRenderPassDescriptor)
   @overload(NoneType)
@@ -155,6 +232,83 @@ class QMetalRenderPassDescriptor(QRhiRenderPassDescriptor):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @colorAttachmentCount.SET
+  def _setColorAttachmentCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QMetalRenderPassDescriptor::colorAttachmentCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('colorAttachmentCount', value, int)
+    #  writes the data member int
+    #      QMetalRenderPassDescriptor::colorAttachmentCount
+    self.uglySide.call(
+        'ritual_set_26QMetalRenderPassDescriptor20colorAttachmentCount',
+        value,
+    )
+
+  @hasDepthStencil.SET
+  def _setHasDepthStencil(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QMetalRenderPassDescriptor::hasDepthStencil'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasDepthStencil', value, bool)
+    #  writes the data member bool
+    #      QMetalRenderPassDescriptor::hasDepthStencil
+    self.uglySide.call(
+        'ritual_set_26QMetalRenderPassDescriptor15hasDepthStencil', value,
+    )
+
+  @dsFormat.SET
+  def _setDsFormat(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMetalRenderPassDescriptor::dsFormat'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('dsFormat', value, int)
+    #  writes the data member int QMetalRenderPassDescriptor::dsFormat
+    self.uglySide.call(
+        'ritual_set_26QMetalRenderPassDescriptor8dsFormat', value,
+    )
+
+  @hasShadingRateMap.SET
+  def _setHasShadingRateMap(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QMetalRenderPassDescriptor::hasShadingRateMap'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasShadingRateMap', value, bool)
+    #  writes the data member bool
+    #      QMetalRenderPassDescriptor::hasShadingRateMap
+    self.uglySide.call(
+        'ritual_set_26QMetalRenderPassDescriptor17hasShadingRateMap', value,
+    )
+
+  @serializedFormatData.SET
+  def _setSerializedFormatData(self, value: QList['quint32']) -> None:
+    """
+    Writes Qt's data member 'QVector<quint32>
+    QMetalRenderPassDescriptor::serializedFormatData'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['quint32'](value)
+    if not isinstance(value, QList['quint32']):
+      raise TypeException('serializedFormatData', value, QList['quint32'])
+    #  writes the data member QVector<quint32>
+    #      QMetalRenderPassDescriptor::serializedFormatData
+    self.uglySide.call(
+        'ritual_set_26QMetalRenderPassDescriptor20serializedFormatData',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

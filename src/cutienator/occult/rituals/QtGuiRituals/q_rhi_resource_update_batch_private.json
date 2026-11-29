@@ -17,6 +17,36 @@
     "ritual_ZN30QRhiResourceUpdateBatchPrivate3getEP23QRhiResourceUpdateBatch": [
       "address", "address"
     ],
-    "ritual_ZN30QRhiResourceUpdateBatchPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN30QRhiResourceUpdateBatchPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN30QRhiResourceUpdateBatchPrivateC1Ev": ["address"],
+    "ritual_ZN30QRhiResourceUpdateBatchPrivateC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_30QRhiResourceUpdateBatchPrivate19activeBufferOpCount": [
+      "int", "address"
+    ],
+    "ritual_set_30QRhiResourceUpdateBatchPrivate19activeBufferOpCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QRhiResourceUpdateBatchPrivate20activeTextureOpCount": [
+      "int", "address"
+    ],
+    "ritual_set_30QRhiResourceUpdateBatchPrivate20activeTextureOpCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QRhiResourceUpdateBatchPrivate1q": ["address", "address"],
+    "ritual_set_30QRhiResourceUpdateBatchPrivate1q": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QRhiResourceUpdateBatchPrivate3rhi": ["address", "address"],
+    "ritual_set_30QRhiResourceUpdateBatchPrivate3rhi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QRhiResourceUpdateBatchPrivate9poolIndex": [
+      "int", "address"
+    ],
+    "ritual_set_30QRhiResourceUpdateBatchPrivate9poolIndex": [
+      "nothing", "address", "int"
+    ]
   }
 }

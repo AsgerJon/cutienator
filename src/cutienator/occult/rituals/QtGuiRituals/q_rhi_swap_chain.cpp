@@ -415,3 +415,140 @@ QRhiSwapChainHdrInfo *ritual_own_ZN13QRhiSwapChain7hdrInfoEv(
     QRhiSwapChain *self) {
   return new QRhiSwapChainHdrInfo(self->QRhiSwapChain::hdrInfo());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QWindow * QRhiSwapChain::m_window
+extern "C" Q_DECL_EXPORT
+QWindow *ritual_get_13QRhiSwapChain8m_window(QRhiSwapChain *self) {
+  return self->m_window;
+}
+
+//  writes the data member QWindow * QRhiSwapChain::m_window
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QRhiSwapChain8m_window(
+    QRhiSwapChain *self,
+    QWindow *value) {
+  self->m_window = value;
+}
+
+//  reads the data member Flags QRhiSwapChain::m_flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QRhiSwapChain7m_flags(QRhiSwapChain *self) {
+  return static_cast<int>(self->m_flags.toInt());
+}
+
+//  writes the data member Flags QRhiSwapChain::m_flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QRhiSwapChain7m_flags(QRhiSwapChain *self, int value) {
+  self->m_flags = QFlags<QRhiSwapChain::Flag>::fromInt(value);
+}
+
+//  reads the data member Format QRhiSwapChain::m_format
+extern "C" Q_DECL_EXPORT
+QRhiSwapChain::Format ritual_get_13QRhiSwapChain8m_format(
+    QRhiSwapChain *self) {
+  return self->m_format;
+}
+
+//  writes the data member Format QRhiSwapChain::m_format
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QRhiSwapChain8m_format(
+    QRhiSwapChain *self,
+    QRhiSwapChain::Format value) {
+  self->m_format = value;
+}
+
+//  reads the data member QRhiRenderBuffer * QRhiSwapChain::m_depthStencil
+extern "C" Q_DECL_EXPORT
+QRhiRenderBuffer *ritual_get_13QRhiSwapChain14m_depthStencil(
+    QRhiSwapChain *self) {
+  return self->m_depthStencil;
+}
+
+//  writes the data member QRhiRenderBuffer * QRhiSwapChain::m_depthStencil
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QRhiSwapChain14m_depthStencil(
+    QRhiSwapChain *self,
+    QRhiRenderBuffer *value) {
+  self->m_depthStencil = value;
+}
+
+//  reads the data member int QRhiSwapChain::m_sampleCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QRhiSwapChain13m_sampleCount(QRhiSwapChain *self) {
+  return self->m_sampleCount;
+}
+
+//  writes the data member int QRhiSwapChain::m_sampleCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QRhiSwapChain13m_sampleCount(
+    QRhiSwapChain *self,
+    int value) {
+  self->m_sampleCount = value;
+}
+
+//  reads the data member QRhiRenderPassDescriptor *
+//      QRhiSwapChain::m_renderPassDesc
+extern "C" Q_DECL_EXPORT
+QRhiRenderPassDescriptor *ritual_get_13QRhiSwapChain16m_renderPassDesc(
+    QRhiSwapChain *self) {
+  return self->m_renderPassDesc;
+}
+
+//  writes the data member QRhiRenderPassDescriptor *
+//      QRhiSwapChain::m_renderPassDesc
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QRhiSwapChain16m_renderPassDesc(
+    QRhiSwapChain *self,
+    QRhiRenderPassDescriptor *value) {
+  self->m_renderPassDesc = value;
+}
+
+//  reads the data member QSize QRhiSwapChain::m_currentPixelSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_13QRhiSwapChain18m_currentPixelSize(QRhiSwapChain *self) {
+  return &self->m_currentPixelSize;
+}
+
+//  writes the data member QSize QRhiSwapChain::m_currentPixelSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QRhiSwapChain18m_currentPixelSize(
+    QRhiSwapChain *self,
+    const QSize *value) {
+  self->m_currentPixelSize = *value;
+}
+
+//  reads the data member QRhiSwapChainProxyData QRhiSwapChain::m_proxyData
+extern "C" Q_DECL_EXPORT
+QRhiSwapChainProxyData *ritual_get_13QRhiSwapChain11m_proxyData(
+    QRhiSwapChain *self) {
+  return &self->m_proxyData;
+}
+
+//  writes the data member QRhiSwapChainProxyData QRhiSwapChain::m_proxyData
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QRhiSwapChain11m_proxyData(
+    QRhiSwapChain *self,
+    const QRhiSwapChainProxyData *value) {
+  self->m_proxyData = *value;
+}
+
+//  reads the data member QRhiShadingRateMap *
+//      QRhiSwapChain::m_shadingRateMap
+extern "C" Q_DECL_EXPORT
+QRhiShadingRateMap *ritual_get_13QRhiSwapChain16m_shadingRateMap(
+    QRhiSwapChain *self) {
+  return self->m_shadingRateMap;
+}
+
+//  writes the data member QRhiShadingRateMap *
+//      QRhiSwapChain::m_shadingRateMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QRhiSwapChain16m_shadingRateMap(
+    QRhiSwapChain *self,
+    QRhiShadingRateMap *value) {
+  self->m_shadingRateMap = value;
+}

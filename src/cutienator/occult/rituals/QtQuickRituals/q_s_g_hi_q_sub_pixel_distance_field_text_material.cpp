@@ -151,3 +151,14 @@ void ritual_own_ZN39QSGHiQSubPixelDistanceFieldTextMaterial8setColorERK6QColor(
     const QColor *color) {
   self->QSGHiQSubPixelDistanceFieldTextMaterial::setColor(*color);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGHiQSubPixelDistanceFieldTextMaterial::QSGHiQSubPixelDistanceFieldTextM
+//      aterial()
+extern "C" Q_DECL_EXPORT
+QSGHiQSubPixelDistanceFieldTextMaterial *ritual_ZN39QSGHiQSubPixelDistanceFieldTextMaterialC1Ev() {
+  return new CuteQSGHiQSubPixelDistanceFieldTextMaterial();
+}

@@ -23,6 +23,12 @@
     ],
     "ritual_drop_QQmlXmlListModelQueryRunnable__QFuture_QQmlXmlListModelQueryResult": [
       "nothing", "address"
+    ],
+    "ritual_get_29QQmlXmlListModelQueryRunnable5m_job": [
+      "address", "address"
+    ],
+    "ritual_set_29QQmlXmlListModelQueryRunnable5m_job": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -66,3 +66,25 @@ void ritual_drop_QScxmlStateMachineExtended__QQmlListProperty_QObject(
     QQmlListProperty<QObject> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobject.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QObjectList QScxmlStateMachineExtended::m_children
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_26QScxmlStateMachineExtended10m_children(
+    QScxmlStateMachineExtended *self) {
+  return &self->m_children;
+}
+
+//  writes the data member QObjectList QScxmlStateMachineExtended::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QScxmlStateMachineExtended10m_children(
+    QScxmlStateMachineExtended *self,
+    const QList<QObject *> *value) {
+  self->m_children = *value;
+}

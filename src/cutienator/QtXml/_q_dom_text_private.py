@@ -60,7 +60,7 @@ class QDomTextPrivate(QDomCharacterDataPrivate):
   What has no ritual
   ------------------
 
-  3 of the 7 functions Qt declares: 3 leans on 'QDomNodePrivate.
+  4 of the 8 functions Qt declares: 4 leans on 'QDomNodePrivate.
 
   What to expect
   --------------
@@ -154,10 +154,14 @@ class QDomTextPrivate(QDomCharacterDataPrivate):
     """
     - Qt's 'QDomTextPrivate::QDomTextPrivate(QDomDocumentPrivate *a0,
       QDomNodePrivate *parent, const QString &val)': leans on
-      'QDomNodePrivate::QDomNodePrivate(QDomDocumentPrivate*,
-      QDomNodePrivate*)', which Qt's source does not mark for use from
-      outside Qt and has no code for that could be taken.
+      'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which Qt's
+      source does not mark for use from outside Qt and has no code for that
+      could be taken.
     - Qt's 'QDomTextPrivate::QDomTextPrivate(QDomTextPrivate *n, bool deep)':
+      leans on 'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)',
+      which Qt's source does not mark for use from outside Qt and has no code
+      for that could be taken.
+    - Qt's 'QDomTextPrivate::QDomTextPrivate(const QDomTextPrivate &other)':
       leans on 'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)',
       which Qt's source does not mark for use from outside Qt and has no code
       for that could be taken.
@@ -166,10 +170,14 @@ class QDomTextPrivate(QDomCharacterDataPrivate):
         "'QDomTextPrivate.__init__' has no cute function yet. Qt's "
         "'QDomTextPrivate::QDomTextPrivate(QDomDocumentPrivate *a0, "
         "QDomNodePrivate *parent, const QString &val)': leans on "
-        "'QDomNodePrivate::QDomNodePrivate(QDomDocumentPrivate*, "
-        "QDomNodePrivate*)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken. Qt's "
+        "'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken. Qt's "
         "'QDomTextPrivate::QDomTextPrivate(QDomTextPrivate *n, bool deep)': "
+        "leans on 'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, "
+        "bool)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken. Qt's "
+        "'QDomTextPrivate::QDomTextPrivate(const QDomTextPrivate &other)': "
         "leans on 'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, "
         "bool)', which Qt's source does not mark for use from outside Qt "
         "and has no code for that could be taken.")
@@ -252,13 +260,13 @@ class QDomTextPrivate(QDomCharacterDataPrivate):
   def splitText(*__, **_) -> Never:
     """
     Qt's 'QDomTextPrivate *QDomTextPrivate::splitText(int offset)': leans on
-    'QDomNodePrivate::QDomNodePrivate(QDomDocumentPrivate*,
-    QDomNodePrivate*)', which Qt's source does not mark for use from outside
-    Qt and has no code for that could be taken.
+    'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which Qt's
+    source does not mark for use from outside Qt and has no code for that
+    could be taken.
     """
     raise NotImplementedError(
         "'QDomTextPrivate.splitText' has no cute function yet. Qt's "
         "'QDomTextPrivate *QDomTextPrivate::splitText(int offset)': leans "
-        "on 'QDomNodePrivate::QDomNodePrivate(QDomDocumentPrivate*, "
-        "QDomNodePrivate*)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+        "on 'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")

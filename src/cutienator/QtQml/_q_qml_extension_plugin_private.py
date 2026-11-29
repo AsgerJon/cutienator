@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -49,9 +51,10 @@ class QQmlExtensionPluginPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QQmlExtensionPluginPrivate that has a ritual and
-  that Python can call so far, 2 names in all: 'q_func', 'get'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  that Python can call so far, 2 names in all: 'q_func', 'get'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlExtensionPluginPrivate that Python can read are attributes, 1 in all:
+  'baseUrl'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -125,6 +128,12 @@ class QQmlExtensionPluginPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlExtensionPluginPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  baseUrl = Field()
 
   #  Virtual Variables
 
@@ -132,9 +141,39 @@ class QQmlExtensionPluginPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @baseUrl.GET
+  def _getBaseUrl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQmlExtensionPluginPrivate::baseUrl' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlExtensionPluginPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QUrl QQmlExtensionPluginPrivate::baseUrl
+    address = self.uglySide.call(
+        'ritual_get_26QQmlExtensionPluginPrivate7baseUrl',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @baseUrl.SET
+  def _setBaseUrl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQmlExtensionPluginPrivate::baseUrl'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('baseUrl', value, QUrl)
+    #  writes the data member QUrl QQmlExtensionPluginPrivate::baseUrl
+    self.uglySide.call(
+        'ritual_set_26QQmlExtensionPluginPrivate7baseUrl',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -147,6 +186,21 @@ class QQmlExtensionPluginPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlExtensionPluginPrivate::QQmlExtensionPluginPrivate()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlextensionpluginprivate.html
+    """
+    #  QQmlExtensionPluginPrivate::QQmlExtensionPluginPrivate()
+    self._noteCreation(QQmlExtensionPluginPrivate, lambda: Rituals.call(
+        'ritual_ZN26QQmlExtensionPluginPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

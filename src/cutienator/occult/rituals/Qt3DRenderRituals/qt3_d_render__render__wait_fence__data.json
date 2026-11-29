@@ -5,6 +5,34 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN10Qt3DRender6Render9WaitFence4DataD1Ev": ["nothing", "address"]
+    "ritual_ZN10Qt3DRender6Render9WaitFence4DataD1Ev": ["nothing", "address"],
+    "ritual_ZN10Qt3DRender6Render9WaitFence4DataC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender6Render9WaitFence4DataC1ERKS2_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render9WaitFence4Data10handleType": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9WaitFence4Data10handleType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render9WaitFence4Data6handle": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9WaitFence4Data6handle": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render9WaitFence4Data9waitOnCPU": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9WaitFence4Data9waitOnCPU": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render9WaitFence4Data7timeout": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9WaitFence4Data7timeout": [
+      "nothing", "address", "unsigned long long"
+    ]
   }
 }

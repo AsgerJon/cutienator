@@ -29,3 +29,49 @@ void ritual_ZN18QSGSoftwareHelpers10QTileRulesD1Ev(
     QSGSoftwareHelpers::QTileRules *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGSoftwareHelpers::QTileRules::QTileRules(const
+//      QSGSoftwareHelpers::QTileRules &other)
+extern "C" Q_DECL_EXPORT
+QSGSoftwareHelpers::QTileRules *ritual_ZN18QSGSoftwareHelpers10QTileRulesC1ERKS0_(
+    const QSGSoftwareHelpers::QTileRules *other) {
+  return new QSGSoftwareHelpers::QTileRules(*other);
+}
+
+//  reads the data member Qt::TileRule
+//      QSGSoftwareHelpers::QTileRules::horizontal
+extern "C" Q_DECL_EXPORT
+Qt::TileRule ritual_get_18QSGSoftwareHelpers10QTileRules10horizontal(
+    QSGSoftwareHelpers::QTileRules *self) {
+  return self->horizontal;
+}
+
+//  writes the data member Qt::TileRule
+//      QSGSoftwareHelpers::QTileRules::horizontal
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSGSoftwareHelpers10QTileRules10horizontal(
+    QSGSoftwareHelpers::QTileRules *self,
+    Qt::TileRule value) {
+  self->horizontal = value;
+}
+
+//  reads the data member Qt::TileRule
+//      QSGSoftwareHelpers::QTileRules::vertical
+extern "C" Q_DECL_EXPORT
+Qt::TileRule ritual_get_18QSGSoftwareHelpers10QTileRules8vertical(
+    QSGSoftwareHelpers::QTileRules *self) {
+  return self->vertical;
+}
+
+//  writes the data member Qt::TileRule
+//      QSGSoftwareHelpers::QTileRules::vertical
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSGSoftwareHelpers10QTileRules8vertical(
+    QSGSoftwareHelpers::QTileRules *self,
+    Qt::TileRule value) {
+  self->vertical = value;
+}

@@ -26,6 +26,39 @@
     "ritual_ZN17QScrollBarPrivate12setTransientEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_take_QScrollBarPrivate": ["bool", "address", "chars", "address"]
+    "ritual_take_QScrollBarPrivate": ["bool", "address", "chars", "address"],
+    "ritual_ZN17QScrollBarPrivateC1Ev": ["address"],
+    "ritual_get_17QScrollBarPrivate14pressedControl": ["int", "address"],
+    "ritual_set_17QScrollBarPrivate14pressedControl": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QScrollBarPrivate28pointerOutsidePressedControl": [
+      "bool", "address"
+    ],
+    "ritual_set_17QScrollBarPrivate28pointerOutsidePressedControl": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QScrollBarPrivate11clickOffset": ["int", "address"],
+    "ritual_set_17QScrollBarPrivate11clickOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QScrollBarPrivate16snapBackPosition": ["int", "address"],
+    "ritual_set_17QScrollBarPrivate16snapBackPosition": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QScrollBarPrivate12hoverControl": ["int", "address"],
+    "ritual_set_17QScrollBarPrivate12hoverControl": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QScrollBarPrivate9hoverRect": ["address", "address"],
+    "ritual_set_17QScrollBarPrivate9hoverRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QScrollBarPrivate9transient": ["bool", "address"],
+    "ritual_set_17QScrollBarPrivate9transient": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QScrollBarPrivate7flashed": ["bool", "address"],
+    "ritual_set_17QScrollBarPrivate7flashed": ["nothing", "address", "bool"]
   }
 }

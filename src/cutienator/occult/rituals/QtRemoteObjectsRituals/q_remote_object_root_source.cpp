@@ -428,3 +428,22 @@ QString *ritual_own_ZNK23QRemoteObjectRootSource4nameEv(
     const QRemoteObjectRootSource *self) {
   return new QString(self->QRemoteObjectRootSource::name());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString QRemoteObjectRootSource::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QRemoteObjectRootSource6m_name(
+    QRemoteObjectRootSource *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString QRemoteObjectRootSource::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QRemoteObjectRootSource6m_name(
+    QRemoteObjectRootSource *self,
+    const QString *value) {
+  self->m_name = *value;
+}

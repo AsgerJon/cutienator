@@ -17,6 +17,12 @@
     "ritual_ZN20QNativeIpcKeyPrivate12makeExtendedER13QNativeIpcKey": [
       "address", "address"
     ],
-    "ritual_ZN20QNativeIpcKeyPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN20QNativeIpcKeyPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN20QNativeIpcKeyPrivateC1Ev": ["address"],
+    "ritual_ZN20QNativeIpcKeyPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_20QNativeIpcKeyPrivate10legacyKey_": ["text", "address"],
+    "ritual_set_20QNativeIpcKeyPrivate10legacyKey_": [
+      "nothing", "address", "text"
+    ]
   }
 }

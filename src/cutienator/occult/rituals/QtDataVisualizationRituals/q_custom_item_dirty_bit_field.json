@@ -6,6 +6,47 @@
   ],
   "sigils": {
     "ritual_ZN24QCustomItemDirtyBitFieldC1Ev": ["address"],
-    "ritual_ZN24QCustomItemDirtyBitFieldD1Ev": ["nothing", "address"]
+    "ritual_ZN24QCustomItemDirtyBitFieldD1Ev": ["nothing", "address"],
+    "ritual_ZN24QCustomItemDirtyBitFieldC1ERKS_": ["address", "address"],
+    "ritual_get_24QCustomItemDirtyBitField12textureDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_24QCustomItemDirtyBitField12textureDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QCustomItemDirtyBitField9meshDirty": ["bool", "address"],
+    "ritual_set_24QCustomItemDirtyBitField9meshDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QCustomItemDirtyBitField13positionDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_24QCustomItemDirtyBitField13positionDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QCustomItemDirtyBitField12scalingDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_24QCustomItemDirtyBitField12scalingDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QCustomItemDirtyBitField13rotationDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_24QCustomItemDirtyBitField13rotationDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QCustomItemDirtyBitField12visibleDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_24QCustomItemDirtyBitField12visibleDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QCustomItemDirtyBitField18shadowCastingDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_24QCustomItemDirtyBitField18shadowCastingDirty": [
+      "nothing", "address", "bool"
+    ]
   }
 }

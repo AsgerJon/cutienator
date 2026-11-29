@@ -160,3 +160,24 @@ QVariant *ritual_own_ZNK22QQuickTextEditMimeData12retrieveDataERK7QString9QMetaT
           *type));
 }
 #endif  // !defined(QT_NO_TEXTCONTROL)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QTextDocumentFragment
+//      QQuickTextEditMimeData::fragment
+extern "C" Q_DECL_EXPORT
+QTextDocumentFragment *ritual_get_22QQuickTextEditMimeData8fragment(
+    QQuickTextEditMimeData *self) {
+  return &self->fragment;
+}
+
+//  writes the data member QTextDocumentFragment
+//      QQuickTextEditMimeData::fragment
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextEditMimeData8fragment(
+    QQuickTextEditMimeData *self,
+    const QTextDocumentFragment *value) {
+  self->fragment = *value;
+}

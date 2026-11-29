@@ -53,6 +53,13 @@
     ],
     "ritual_ZN16QPieSlicePrivate6q_funcEv": ["address", "address"],
     "ritual_ZNK16QPieSlicePrivate6q_funcEv": ["address", "address"],
-    "ritual_take_QPieSlicePrivate": ["bool", "address", "chars", "address"]
+    "ritual_take_QPieSlicePrivate": ["bool", "address", "chars", "address"],
+    "ritual_get_16QPieSlicePrivate5q_ptr": ["address", "address"],
+    "ritual_get_16QPieSlicePrivate6m_data": ["address", "address"],
+    "ritual_set_16QPieSlicePrivate6m_data": ["nothing", "address", "address"],
+    "ritual_get_16QPieSlicePrivate8m_series": ["address", "address"],
+    "ritual_set_16QPieSlicePrivate8m_series": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -10,9 +10,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -40,8 +44,8 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDesignerPromotionInterface that has a ritual and
-  that Python can call so far, 5 names in all: 'addPromotedClass',
-  'removePromotedClass', 'changePromotedClassName',
+  that Python can call so far, 6 names in all: 'promotedClasses',
+  'addPromotedClass', 'removePromotedClass', 'changePromotedClassName',
   'setPromotedClassIncludeFile', 'promotionBaseClasses'. None can be made
   from Python: one comes out of a function of another class that gives one
   back.
@@ -51,8 +55,6 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QDesignerPromotionInterface::~QDesignerPromotionInterface()': the
     destructor: Python never removes a C++ QDesignerPromotionInterface.
-  - Qt's 'PromotedClasses QDesignerPromotionInterface::promotedClasses()
-    const': gives a type Python has no way to take yet.
   - Qt's 'QSet<QString>
     QDesignerPromotionInterface::referencedPromotedClassNames() const': gives
     a type Python has no way to take yet.
@@ -76,8 +78,8 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QDesignerPromotionInterface.
   - Each name of Qt's QDesignerPromotionInterface that has no cute function
-    yet, '__init__', 'promotedClasses', 'referencedPromotedClassNames', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    yet, '__init__', 'referencedPromotedClassNames', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QDesignerPromotionInterface, each a class
@@ -97,9 +99,11 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QDesignerPromotionInterface::PromotedClass yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QDesignerPromotionInterface::PromotedClass yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QDesignerPromotionInterface::PromotedClass that Python can read are
+    attributes, 2 in all: 'baseItem', 'promotedItem'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -148,6 +152,14 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QDesignerPromotionInterface::PromotedClass,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    baseItem = Field()
+    promotedItem = Field()
 
     #  Virtual Variables
 
@@ -155,9 +167,83 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @baseItem.GET
+    def _getBaseItem(self) -> Optional[QDesignerWidgetDataBaseItemInterface]:
+      """
+      Reads Qt's data member 'QDesignerWidgetDataBaseItemInterface *
+      QDesignerPromotionInterface::PromotedClass::baseItem'.
+      """
+      #  reads the data member QDesignerWidgetDataBaseItemInterface *
+      #      QDesignerPromotionInterface::PromotedClass::baseItem
+      address = self.uglySide.call(
+          'ritual_get_27QDesignerPromotionInterface13PromotedClass8baseItem',
+      )
+      from . import QDesignerWidgetDataBaseItemInterface
+      return QDesignerWidgetDataBaseItemInterface._cuteAt(address)
+
+    @promotedItem.GET
+    def _getPromotedItem(
+        self,
+    ) -> Optional[QDesignerWidgetDataBaseItemInterface]:
+      """
+      Reads Qt's data member 'QDesignerWidgetDataBaseItemInterface *
+      QDesignerPromotionInterface::PromotedClass::promotedItem'.
+      """
+      #  reads the data member QDesignerWidgetDataBaseItemInterface *
+      #      QDesignerPromotionInterface::PromotedClass::promotedItem
+      address = self.uglySide.call(
+          'ritual_get_27QDesignerPromotionInterface13PromotedClass12promote'
+          'dItem',
+      )
+      from . import QDesignerWidgetDataBaseItemInterface
+      return QDesignerWidgetDataBaseItemInterface._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @baseItem.SET
+    def _setBaseItem(
+        self,
+        value: QDesignerWidgetDataBaseItemInterface,
+    ) -> None:
+      """
+      Writes Qt's data member 'QDesignerWidgetDataBaseItemInterface *
+      QDesignerPromotionInterface::PromotedClass::baseItem'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from . import QDesignerWidgetDataBaseItemInterface
+      if not isinstance(value, (QDesignerWidgetDataBaseItemInterface, NoneType)):
+        raise TypeException(
+            'baseItem', value, QDesignerWidgetDataBaseItemInterface, NoneType)
+      #  writes the data member QDesignerWidgetDataBaseItemInterface *
+      #      QDesignerPromotionInterface::PromotedClass::baseItem
+      self.uglySide.call(
+          'ritual_set_27QDesignerPromotionInterface13PromotedClass8baseItem',
+          self._addressOf(value),
+      )
+
+    @promotedItem.SET
+    def _setPromotedItem(
+        self,
+        value: QDesignerWidgetDataBaseItemInterface,
+    ) -> None:
+      """
+      Writes Qt's data member 'QDesignerWidgetDataBaseItemInterface *
+      QDesignerPromotionInterface::PromotedClass::promotedItem'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from . import QDesignerWidgetDataBaseItemInterface
+      if not isinstance(value, (QDesignerWidgetDataBaseItemInterface, NoneType)):
+        raise TypeException(
+            'promotedItem', value, QDesignerWidgetDataBaseItemInterface, NoneType)
+      #  writes the data member QDesignerWidgetDataBaseItemInterface *
+      #      QDesignerPromotionInterface::PromotedClass::promotedItem
+      self.uglySide.call(
+          'ritual_set_27QDesignerPromotionInterface13PromotedClass12promote'
+          'dItem',
+          self._addressOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -167,9 +253,67 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> PromotedClass:
+      """
+      Gives a new QDesignerPromotionInterface::PromotedClass made by Qt's
+      copy constructor: a C++ QDesignerPromotionInterface::PromotedClass of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QDesignerPromotionInterface.PromotedClass(self)
+
+    def __deepcopy__(self, memo: dict) -> PromotedClass:
+      """As '__copy__': C++ copies a QDesignerPromotionInterface::PromotedClass whole."""
+      return QDesignerPromotionInterface.PromotedClass(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QDesignerPromotionInterface::PromotedClass::PromotedClass()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdesignerpromotioninterface-promotedclass.html
+      """
+      #  QDesignerPromotionInterface::PromotedClass::PromotedClass()
+      self._noteCreation(
+          QDesignerPromotionInterface.PromotedClass, lambda: Rituals.call(
+              'ritual_ZN27QDesignerPromotionInterface13PromotedClassC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QDesignerPromotionInterface.PromotedClass,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QDesignerPromotionInterface::PromotedClass::PromotedClass(const
+      QDesignerPromotionInterface::PromotedClass &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdesignerpromotioninterface-promotedclass.html
+
+      Parameters
+      ----------
+
+      other : QDesignerPromotionInterface.PromotedClass
+        Passed on as a value: Qt reads the C++
+        QDesignerPromotionInterface::PromotedClass, which stays Python's own.
+      """
+      #  QDesignerPromotionInterface::PromotedClass::PromotedClass(const
+      #      QDesignerPromotionInterface::PromotedClass &other)
+      self._noteCreation(
+          QDesignerPromotionInterface.PromotedClass, lambda: Rituals.call(
+              'ritual_ZN27QDesignerPromotionInterface13PromotedClassC1ERKS0'
+              '_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -287,6 +431,26 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def promotedClasses(self) -> QList[PromotedClass]:
+    """
+    Calls Qt's 'PromotedClasses
+    QDesignerPromotionInterface::promotedClasses() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesignerpromotioninterface.html#promotedClasses
+
+    Returns
+    -------
+
+    QList[PromotedClass]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  PromotedClasses QDesignerPromotionInterface::promotedClasses() const
+    address = self.uglySide.call(
+        'ritual_ZNK27QDesignerPromotionInterface15promotedClassesEv',
+    )
+    return QList[QDesignerPromotionInterface.PromotedClass]._cuteOwning(address)
 
   def promotionBaseClasses(
       self,
@@ -510,18 +674,6 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
         '7QStringS2_PS0_',
         oldClassName, newClassName, self._addressOf(errorMessage),
     )
-
-  @staticmethod
-  def promotedClasses(*__, **_) -> Never:
-    """
-    Qt's 'PromotedClasses QDesignerPromotionInterface::promotedClasses()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QDesignerPromotionInterface.promotedClasses' has no cute function "
-        "yet. Qt's 'PromotedClasses "
-        "QDesignerPromotionInterface::promotedClasses() const': gives a "
-        "type Python has no way to take yet.")
 
   @staticmethod
   def referencedPromotedClassNames(*__, **_) -> Never:

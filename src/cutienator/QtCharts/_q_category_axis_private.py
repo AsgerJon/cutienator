@@ -15,22 +15,23 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from . import QValueAxisPrivate
+from ..QtCore import QStringList
+from . import QCategoryAxis, QValueAxisPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtWidgets import QGraphicsItem
-  from . import QCategoryAxis
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QCategoryAxis = WAIT['QCategoryAxis']
   QGraphicsItem = WAIT['QGraphicsItem']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -52,7 +53,9 @@ class QCategoryAxisPrivate(QValueAxisPrivate):
   Every function of Qt's QCategoryAxisPrivate that has a ritual and that
   Python can call so far, 5 names in all: 'metaObject', 'tr',
   'initializeGraphics', 'ticksCount', 'q_func'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QCategoryAxisPrivate
+  that Python can read are attributes, 3 in all: 'm_categories',
+  'm_categoryMinimum', 'm_labelsPosition'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -158,12 +161,56 @@ class QCategoryAxisPrivate(QValueAxisPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCategoryAxisPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_categories = Field()
+  m_categoryMinimum = Field()
+  m_labelsPosition = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_categories.GET
+  def _getM_categories(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QCategoryAxisPrivate::m_categories'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QCategoryAxisPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QStringList QCategoryAxisPrivate::m_categories
+    address = self.uglySide.call(
+        'ritual_get_20QCategoryAxisPrivate12m_categories',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_categoryMinimum.GET
+  def _getM_categoryMinimum(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCategoryAxisPrivate::m_categoryMinimum'.
+    """
+    #  reads the data member qreal QCategoryAxisPrivate::m_categoryMinimum
+    return self.uglySide.call(
+        'ritual_get_20QCategoryAxisPrivate17m_categoryMinimum',
+    )
+
+  @m_labelsPosition.GET
+  def _getM_labelsPosition(self) -> QCategoryAxis.AxisLabelsPosition:
+    """
+    Reads Qt's data member 'QCategoryAxis::AxisLabelsPosition
+    QCategoryAxisPrivate::m_labelsPosition'.
+    """
+    #  reads the data member QCategoryAxis::AxisLabelsPosition
+    #      QCategoryAxisPrivate::m_labelsPosition
+    return QCategoryAxis.AxisLabelsPosition(self.uglySide.call(
+        'ritual_get_20QCategoryAxisPrivate16m_labelsPosition',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -201,6 +248,54 @@ class QCategoryAxisPrivate(QValueAxisPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_categories.SET
+  def _setM_categories(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QCategoryAxisPrivate::m_categories'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_categories', value, QStringList)
+    #  writes the data member QStringList QCategoryAxisPrivate::m_categories
+    self.uglySide.call(
+        'ritual_set_20QCategoryAxisPrivate12m_categories',
+        self._valueOf(value),
+    )
+
+  @m_categoryMinimum.SET
+  def _setM_categoryMinimum(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCategoryAxisPrivate::m_categoryMinimum'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_categoryMinimum', value, int, float)
+    #  writes the data member qreal QCategoryAxisPrivate::m_categoryMinimum
+    self.uglySide.call(
+        'ritual_set_20QCategoryAxisPrivate17m_categoryMinimum', value,
+    )
+
+  @m_labelsPosition.SET
+  def _setM_labelsPosition(
+      self,
+      value: QCategoryAxis.AxisLabelsPosition,
+  ) -> None:
+    """
+    Writes Qt's data member 'QCategoryAxis::AxisLabelsPosition
+    QCategoryAxisPrivate::m_labelsPosition'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QCategoryAxis.AxisLabelsPosition):
+      raise TypeException(
+          'm_labelsPosition', value, QCategoryAxis.AxisLabelsPosition)
+    #  writes the data member QCategoryAxis::AxisLabelsPosition
+    #      QCategoryAxisPrivate::m_labelsPosition
+    self.uglySide.call(
+        'ritual_set_20QCategoryAxisPrivate16m_labelsPosition', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -300,5 +395,4 @@ class QCategoryAxisPrivate(QValueAxisPrivate):
     """
     #  QCategoryAxis *QCategoryAxisPrivate::q_func()
     address = self.uglySide.call('ritual_ZN20QCategoryAxisPrivate6q_funcEv')
-    from . import QCategoryAxis
     return QCategoryAxis._cuteAt(address)

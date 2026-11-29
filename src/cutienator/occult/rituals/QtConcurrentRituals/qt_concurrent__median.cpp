@@ -44,3 +44,76 @@ void ritual_ZN12QtConcurrent6MedianD1Ev(QtConcurrent::Median *self) {
 }
 
 #endif  // !defined(QT_NO_CONCURRENT) || defined(Q_QDOC)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_CONCURRENT) || defined(Q_QDOC)
+
+//  QtConcurrent::Median::Median(const QtConcurrent::Median &other)
+extern "C" Q_DECL_EXPORT
+QtConcurrent::Median *ritual_ZN12QtConcurrent6MedianC1ERKS0_(
+    const QtConcurrent::Median *other) {
+  return new QtConcurrent::Median(*other);
+}
+
+//  reads the data member double QtConcurrent::Median::currentMedian
+extern "C" Q_DECL_EXPORT
+double ritual_get_12QtConcurrent6Median13currentMedian(
+    QtConcurrent::Median *self) {
+  return self->currentMedian;
+}
+
+//  writes the data member double QtConcurrent::Median::currentMedian
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QtConcurrent6Median13currentMedian(
+    QtConcurrent::Median *self,
+    double value) {
+  self->currentMedian = value;
+}
+
+//  reads the data member int QtConcurrent::Median::currentIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QtConcurrent6Median12currentIndex(
+    QtConcurrent::Median *self) {
+  return self->currentIndex;
+}
+
+//  writes the data member int QtConcurrent::Median::currentIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QtConcurrent6Median12currentIndex(
+    QtConcurrent::Median *self,
+    int value) {
+  self->currentIndex = value;
+}
+
+//  reads the data member bool QtConcurrent::Median::valid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QtConcurrent6Median5valid(QtConcurrent::Median *self) {
+  return self->valid;
+}
+
+//  writes the data member bool QtConcurrent::Median::valid
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QtConcurrent6Median5valid(
+    QtConcurrent::Median *self,
+    bool value) {
+  self->valid = value;
+}
+
+//  reads the data member bool QtConcurrent::Median::dirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QtConcurrent6Median5dirty(QtConcurrent::Median *self) {
+  return self->dirty;
+}
+
+//  writes the data member bool QtConcurrent::Median::dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QtConcurrent6Median5dirty(
+    QtConcurrent::Median *self,
+    bool value) {
+  self->dirty = value;
+}
+
+#endif  // !defined(QT_NO_CONCURRENT) || defined(Q_QDOC)

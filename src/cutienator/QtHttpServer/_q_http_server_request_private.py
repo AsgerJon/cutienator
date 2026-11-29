@@ -16,10 +16,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import QSharedData
+from . import QHttpServerRequest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -49,7 +52,11 @@ class QHttpServerRequestPrivate(QSharedData):
   -----------
 
   No function of Qt's QHttpServerRequestPrivate yet. It can be made from
-  Python, in 4 ways; see '__init__'.
+  Python, in 4 ways; see '__init__'. The data members of Qt's
+  QHttpServerRequestPrivate that Python can read are attributes, 11 in all:
+  'url', 'method', 'headers', 'remoteAddress', 'remotePort', 'localAddress',
+  'localPort', 'majorVersion', 'minorVersion', 'sslConfiguration', 'body';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,6 +110,22 @@ class QHttpServerRequestPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHttpServerRequestPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  url = Field()
+  method = Field()
+  headers = Field()
+  remoteAddress = Field()
+  remotePort = Field()
+  localAddress = Field()
+  localPort = Field()
+  majorVersion = Field()
+  minorVersion = Field()
+  sslConfiguration = Field()
+  body = Field()
 
   #  Virtual Variables
 
@@ -110,9 +133,316 @@ class QHttpServerRequestPrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @url.GET
+  def _getUrl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QHttpServerRequestPrivate::url' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QHttpServerRequestPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QUrl QHttpServerRequestPrivate::url
+    address = self.uglySide.call(
+        'ritual_get_25QHttpServerRequestPrivate3url',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @method.GET
+  def _getMethod(self) -> QHttpServerRequest.Method:
+    """
+    Reads Qt's data member 'QHttpServerRequest::Method
+    QHttpServerRequestPrivate::method'.
+    """
+    #  reads the data member QHttpServerRequest::Method
+    #      QHttpServerRequestPrivate::method
+    return QHttpServerRequest.Method(self.uglySide.call(
+        'ritual_get_25QHttpServerRequestPrivate6method',
+    ))
+
+  @headers.GET
+  def _getHeaders(self) -> QHttpHeaders:
+    """
+    Reads Qt's data member 'QHttpHeaders QHttpServerRequestPrivate::headers'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QHttpServerRequestPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QHttpHeaders QHttpServerRequestPrivate::headers
+    address = self.uglySide.call(
+        'ritual_get_25QHttpServerRequestPrivate7headers',
+    )
+    from ..QtNetwork import QHttpHeaders
+    return QHttpHeaders._cuteInside(address, self)
+
+  @remoteAddress.GET
+  def _getRemoteAddress(self) -> QHostAddress:
+    """
+    Reads Qt's data member 'QHostAddress
+    QHttpServerRequestPrivate::remoteAddress' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QHttpServerRequestPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHostAddress
+    #      QHttpServerRequestPrivate::remoteAddress
+    address = self.uglySide.call(
+        'ritual_get_25QHttpServerRequestPrivate13remoteAddress',
+    )
+    from ..QtNetwork import QHostAddress
+    return QHostAddress._cuteInside(address, self)
+
+  @remotePort.GET
+  def _getRemotePort(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QHttpServerRequestPrivate::remotePort'.
+    """
+    #  reads the data member quint16 QHttpServerRequestPrivate::remotePort
+    return self.uglySide.call(
+        'ritual_get_25QHttpServerRequestPrivate10remotePort',
+    )
+
+  @localAddress.GET
+  def _getLocalAddress(self) -> QHostAddress:
+    """
+    Reads Qt's data member 'QHostAddress
+    QHttpServerRequestPrivate::localAddress' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QHttpServerRequestPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHostAddress
+    #      QHttpServerRequestPrivate::localAddress
+    address = self.uglySide.call(
+        'ritual_get_25QHttpServerRequestPrivate12localAddress',
+    )
+    from ..QtNetwork import QHostAddress
+    return QHostAddress._cuteInside(address, self)
+
+  @localPort.GET
+  def _getLocalPort(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QHttpServerRequestPrivate::localPort'.
+    """
+    #  reads the data member quint16 QHttpServerRequestPrivate::localPort
+    return self.uglySide.call(
+        'ritual_get_25QHttpServerRequestPrivate9localPort',
+    )
+
+  @majorVersion.GET
+  def _getMajorVersion(self) -> int:
+    """
+    Reads Qt's data member 'int QHttpServerRequestPrivate::majorVersion'.
+    """
+    #  reads the data member int QHttpServerRequestPrivate::majorVersion
+    return self.uglySide.call(
+        'ritual_get_25QHttpServerRequestPrivate12majorVersion',
+    )
+
+  @minorVersion.GET
+  def _getMinorVersion(self) -> int:
+    """
+    Reads Qt's data member 'int QHttpServerRequestPrivate::minorVersion'.
+    """
+    #  reads the data member int QHttpServerRequestPrivate::minorVersion
+    return self.uglySide.call(
+        'ritual_get_25QHttpServerRequestPrivate12minorVersion',
+    )
+
+  @sslConfiguration.GET
+  def _getSslConfiguration(self) -> QSslConfiguration:
+    """
+    Reads Qt's data member 'QSslConfiguration
+    QHttpServerRequestPrivate::sslConfiguration' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QHttpServerRequestPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSslConfiguration
+    #      QHttpServerRequestPrivate::sslConfiguration
+    address = self.uglySide.call(
+        'ritual_get_25QHttpServerRequestPrivate16sslConfiguration',
+    )
+    from ..QtNetwork import QSslConfiguration
+    return QSslConfiguration._cuteInside(address, self)
+
+  @body.GET
+  def _getBody(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QHttpServerRequestPrivate::body' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QHttpServerRequestPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QByteArray QHttpServerRequestPrivate::body
+    address = self.uglySide.call(
+        'ritual_get_25QHttpServerRequestPrivate4body',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @url.SET
+  def _setUrl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QHttpServerRequestPrivate::url'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('url', value, QUrl)
+    #  writes the data member QUrl QHttpServerRequestPrivate::url
+    self.uglySide.call(
+        'ritual_set_25QHttpServerRequestPrivate3url', self._valueOf(value),
+    )
+
+  @method.SET
+  def _setMethod(self, value: QHttpServerRequest.Method) -> None:
+    """
+    Writes Qt's data member 'QHttpServerRequest::Method
+    QHttpServerRequestPrivate::method'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QHttpServerRequest.Method):
+      raise TypeException('method', value, QHttpServerRequest.Method)
+    #  writes the data member QHttpServerRequest::Method
+    #      QHttpServerRequestPrivate::method
+    self.uglySide.call(
+        'ritual_set_25QHttpServerRequestPrivate6method', value.value,
+    )
+
+  @headers.SET
+  def _setHeaders(self, value: QHttpHeaders) -> None:
+    """
+    Writes Qt's data member 'QHttpHeaders
+    QHttpServerRequestPrivate::headers'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QHttpHeaders
+    if not isinstance(value, QHttpHeaders):
+      raise TypeException('headers', value, QHttpHeaders)
+    #  writes the data member QHttpHeaders QHttpServerRequestPrivate::headers
+    self.uglySide.call(
+        'ritual_set_25QHttpServerRequestPrivate7headers',
+        self._valueOf(value),
+    )
+
+  @remoteAddress.SET
+  def _setRemoteAddress(self, value: QHostAddress) -> None:
+    """
+    Writes Qt's data member 'QHostAddress
+    QHttpServerRequestPrivate::remoteAddress'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QHostAddress
+    if not isinstance(value, QHostAddress):
+      raise TypeException('remoteAddress', value, QHostAddress)
+    #  writes the data member QHostAddress
+    #      QHttpServerRequestPrivate::remoteAddress
+    self.uglySide.call(
+        'ritual_set_25QHttpServerRequestPrivate13remoteAddress',
+        self._valueOf(value),
+    )
+
+  @remotePort.SET
+  def _setRemotePort(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QHttpServerRequestPrivate::remotePort'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('remotePort', value, int)
+    #  writes the data member quint16 QHttpServerRequestPrivate::remotePort
+    self.uglySide.call(
+        'ritual_set_25QHttpServerRequestPrivate10remotePort', value,
+    )
+
+  @localAddress.SET
+  def _setLocalAddress(self, value: QHostAddress) -> None:
+    """
+    Writes Qt's data member 'QHostAddress
+    QHttpServerRequestPrivate::localAddress'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QHostAddress
+    if not isinstance(value, QHostAddress):
+      raise TypeException('localAddress', value, QHostAddress)
+    #  writes the data member QHostAddress
+    #      QHttpServerRequestPrivate::localAddress
+    self.uglySide.call(
+        'ritual_set_25QHttpServerRequestPrivate12localAddress',
+        self._valueOf(value),
+    )
+
+  @localPort.SET
+  def _setLocalPort(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QHttpServerRequestPrivate::localPort'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('localPort', value, int)
+    #  writes the data member quint16 QHttpServerRequestPrivate::localPort
+    self.uglySide.call(
+        'ritual_set_25QHttpServerRequestPrivate9localPort', value,
+    )
+
+  @majorVersion.SET
+  def _setMajorVersion(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHttpServerRequestPrivate::majorVersion'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('majorVersion', value, int)
+    #  writes the data member int QHttpServerRequestPrivate::majorVersion
+    self.uglySide.call(
+        'ritual_set_25QHttpServerRequestPrivate12majorVersion', value,
+    )
+
+  @minorVersion.SET
+  def _setMinorVersion(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHttpServerRequestPrivate::minorVersion'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('minorVersion', value, int)
+    #  writes the data member int QHttpServerRequestPrivate::minorVersion
+    self.uglySide.call(
+        'ritual_set_25QHttpServerRequestPrivate12minorVersion', value,
+    )
+
+  @sslConfiguration.SET
+  def _setSslConfiguration(self, value: QSslConfiguration) -> None:
+    """
+    Writes Qt's data member 'QSslConfiguration
+    QHttpServerRequestPrivate::sslConfiguration'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QSslConfiguration
+    if not isinstance(value, QSslConfiguration):
+      raise TypeException('sslConfiguration', value, QSslConfiguration)
+    #  writes the data member QSslConfiguration
+    #      QHttpServerRequestPrivate::sslConfiguration
+    self.uglySide.call(
+        'ritual_set_25QHttpServerRequestPrivate16sslConfiguration',
+        self._valueOf(value),
+    )
+
+  @body.SET
+  def _setBody(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QHttpServerRequestPrivate::body'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('body', value, QByteArray)
+    #  writes the data member QByteArray QHttpServerRequestPrivate::body
+    self.uglySide.call(
+        'ritual_set_25QHttpServerRequestPrivate4body', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -121,6 +451,18 @@ class QHttpServerRequestPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QHttpServerRequestPrivate:
+    """
+    Gives a new QHttpServerRequestPrivate made by Qt's copy constructor: a
+    C++ QHttpServerRequestPrivate of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QHttpServerRequestPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QHttpServerRequestPrivate:
+    """As '__copy__': C++ copies a QHttpServerRequestPrivate whole."""
+    return QHttpServerRequestPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

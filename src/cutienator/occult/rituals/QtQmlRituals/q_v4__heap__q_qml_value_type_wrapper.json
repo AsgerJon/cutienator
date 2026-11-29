@@ -56,6 +56,24 @@
     ],
     "ritual_cast_QV4_Heap_QQmlValueTypeWrapper_QV4_Heap_QQmlValueTypeWrapperData": [
       "address", "address"
+    ],
+    "ritual_get_3QV44Heap20QQmlValueTypeWrapper11m_gadgetPtr": [
+      "address", "address"
+    ],
+    "ritual_set_3QV44Heap20QQmlValueTypeWrapper11m_gadgetPtr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Heap20QQmlValueTypeWrapper10m_metaType": [
+      "address", "address"
+    ],
+    "ritual_set_3QV44Heap20QQmlValueTypeWrapper10m_metaType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Heap20QQmlValueTypeWrapper12m_metaObject": [
+      "address", "address"
+    ],
+    "ritual_set_3QV44Heap20QQmlValueTypeWrapper12m_metaObject": [
+      "nothing", "address", "address"
     ]
   }
 }

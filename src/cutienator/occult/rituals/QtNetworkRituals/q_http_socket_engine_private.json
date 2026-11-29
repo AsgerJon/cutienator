@@ -8,6 +8,80 @@
     "ritual_ZN24QHttpSocketEnginePrivate6q_funcEv": ["address", "address"],
     "ritual_ZNK24QHttpSocketEnginePrivate6q_funcEv": ["address", "address"],
     "ritual_ZN24QHttpSocketEnginePrivateC1Ev": ["address"],
-    "ritual_ZN24QHttpSocketEnginePrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN24QHttpSocketEnginePrivateD1Ev": ["nothing", "address"],
+    "ritual_get_24QHttpSocketEnginePrivate5proxy": ["address", "address"],
+    "ritual_set_24QHttpSocketEnginePrivate5proxy": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QHttpSocketEnginePrivate8peerName": ["text", "address"],
+    "ritual_set_24QHttpSocketEnginePrivate8peerName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QHttpSocketEnginePrivate6socket": ["address", "address"],
+    "ritual_set_24QHttpSocketEnginePrivate6socket": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QHttpSocketEnginePrivate5reply": ["address", "address"],
+    "ritual_set_24QHttpSocketEnginePrivate5reply": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QHttpSocketEnginePrivate5state": ["int", "address"],
+    "ritual_set_24QHttpSocketEnginePrivate5state": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QHttpSocketEnginePrivate13authenticator": [
+      "address", "address"
+    ],
+    "ritual_set_24QHttpSocketEnginePrivate13authenticator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QHttpSocketEnginePrivate23readNotificationEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_24QHttpSocketEnginePrivate23readNotificationEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QHttpSocketEnginePrivate24writeNotificationEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_24QHttpSocketEnginePrivate24writeNotificationEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QHttpSocketEnginePrivate25exceptNotificationEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_24QHttpSocketEnginePrivate25exceptNotificationEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QHttpSocketEnginePrivate23readNotificationPending": [
+      "bool", "address"
+    ],
+    "ritual_set_24QHttpSocketEnginePrivate23readNotificationPending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QHttpSocketEnginePrivate24writeNotificationPending": [
+      "bool", "address"
+    ],
+    "ritual_set_24QHttpSocketEnginePrivate24writeNotificationPending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QHttpSocketEnginePrivate29connectionNotificationPending": [
+      "bool", "address"
+    ],
+    "ritual_set_24QHttpSocketEnginePrivate29connectionNotificationPending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QHttpSocketEnginePrivate15credentialsSent": [
+      "bool", "address"
+    ],
+    "ritual_set_24QHttpSocketEnginePrivate15credentialsSent": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QHttpSocketEnginePrivate19pendingResponseData": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QHttpSocketEnginePrivate19pendingResponseData": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

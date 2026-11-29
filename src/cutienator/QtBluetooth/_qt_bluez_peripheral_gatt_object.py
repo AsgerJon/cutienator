@@ -16,13 +16,20 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
+from ..cute import WAIT
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QtBluezPeripheralGattObject(QObject):
@@ -39,7 +46,10 @@ class QtBluezPeripheralGattObject(QObject):
   Every function of Qt's QtBluezPeripheralGattObject that has a ritual and
   that Python can call so far, 2 names in all: 'metaObject',
   'remoteDeviceAccessEvent'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QtBluezPeripheralGattObject that Python can read are attributes, 5 in all:
+  'objectPath', 'uuid', 'handle', 'propertiesAdaptor', 'm_registered'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -115,12 +125,81 @@ class QtBluezPeripheralGattObject(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtBluezPeripheralGattObject, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  objectPath = Field()
+  uuid = Field()
+  handle = Field()
+  propertiesAdaptor = Field()
+  m_registered = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @objectPath.GET
+  def _getObjectPath(self) -> str:
+    """
+    Reads Qt's data member 'QString QtBluezPeripheralGattObject::objectPath'.
+    """
+    #  reads the data member QString QtBluezPeripheralGattObject::objectPath
+    return self.uglySide.call(
+        'ritual_get_27QtBluezPeripheralGattObject10objectPath',
+    )
+
+  @uuid.GET
+  def _getUuid(self) -> str:
+    """
+    Reads Qt's data member 'QString QtBluezPeripheralGattObject::uuid'.
+    """
+    #  reads the data member QString QtBluezPeripheralGattObject::uuid
+    return self.uglySide.call(
+        'ritual_get_27QtBluezPeripheralGattObject4uuid',
+    )
+
+  @handle.GET
+  def _getHandle(self) -> int:
+    """
+    Reads Qt's data member 'QLowEnergyHandle
+    QtBluezPeripheralGattObject::handle'.
+    """
+    #  reads the data member QLowEnergyHandle
+    #      QtBluezPeripheralGattObject::handle
+    return self.uglySide.call(
+        'ritual_get_27QtBluezPeripheralGattObject6handle',
+    )
+
+  @propertiesAdaptor.GET
+  def _getPropertiesAdaptor(
+      self,
+  ) -> Optional[QtBluetoothPrivate.OrgFreedesktopDBusPropertiesAdaptor]:
+    """
+    Reads Qt's data member
+    'QtBluetoothPrivate::OrgFreedesktopDBusPropertiesAdaptor *
+    QtBluezPeripheralGattObject::propertiesAdaptor'.
+    """
+    #  reads the data member
+    #      QtBluetoothPrivate::OrgFreedesktopDBusPropertiesAdaptor *
+    #      QtBluezPeripheralGattObject::propertiesAdaptor
+    address = self.uglySide.call(
+        'ritual_get_27QtBluezPeripheralGattObject17propertiesAdaptor',
+    )
+    return QtBluetoothPrivate.OrgFreedesktopDBusPropertiesAdaptor._cuteAt(address)
+
+  @m_registered.GET
+  def _getM_registered(self) -> bool:
+    """
+    Reads Qt's data member 'bool QtBluezPeripheralGattObject::m_registered'.
+    """
+    #  reads the data member bool QtBluezPeripheralGattObject::m_registered
+    return self.uglySide.call(
+        'ritual_get_27QtBluezPeripheralGattObject12m_registered',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -147,6 +226,83 @@ class QtBluezPeripheralGattObject(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @objectPath.SET
+  def _setObjectPath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QtBluezPeripheralGattObject::objectPath'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('objectPath', value, str)
+    #  writes the data member QString QtBluezPeripheralGattObject::objectPath
+    self.uglySide.call(
+        'ritual_set_27QtBluezPeripheralGattObject10objectPath', value,
+    )
+
+  @uuid.SET
+  def _setUuid(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QtBluezPeripheralGattObject::uuid'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('uuid', value, str)
+    #  writes the data member QString QtBluezPeripheralGattObject::uuid
+    self.uglySide.call(
+        'ritual_set_27QtBluezPeripheralGattObject4uuid', value,
+    )
+
+  @handle.SET
+  def _setHandle(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QLowEnergyHandle
+    QtBluezPeripheralGattObject::handle'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('handle', value, int)
+    #  writes the data member QLowEnergyHandle
+    #      QtBluezPeripheralGattObject::handle
+    self.uglySide.call(
+        'ritual_set_27QtBluezPeripheralGattObject6handle', value,
+    )
+
+  @propertiesAdaptor.SET
+  def _setPropertiesAdaptor(
+      self,
+      value: QtBluetoothPrivate.OrgFreedesktopDBusPropertiesAdaptor,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QtBluetoothPrivate::OrgFreedesktopDBusPropertiesAdaptor *
+    QtBluezPeripheralGattObject::propertiesAdaptor'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtBluetoothPrivate.OrgFreedesktopDBusPropertiesAdaptor, NoneType)):
+      raise TypeException(
+          'propertiesAdaptor', value, QtBluetoothPrivate.OrgFreedesktopDBusPropertiesAdaptor, NoneType)
+    #  writes the data member
+    #      QtBluetoothPrivate::OrgFreedesktopDBusPropertiesAdaptor *
+    #      QtBluezPeripheralGattObject::propertiesAdaptor
+    self.uglySide.call(
+        'ritual_set_27QtBluezPeripheralGattObject17propertiesAdaptor',
+        self._addressOf(value),
+    )
+
+  @m_registered.SET
+  def _setM_registered(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QtBluezPeripheralGattObject::m_registered'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_registered', value, bool)
+    #  writes the data member bool QtBluezPeripheralGattObject::m_registered
+    self.uglySide.call(
+        'ritual_set_27QtBluezPeripheralGattObject12m_registered', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -720,3 +720,413 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN5DomUI24clearElementButtonGroupsEv(DomUI *self) {
   self->clearElementButtonGroups();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString DomUI::m_attr_version
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_5DomUI14m_attr_version(DomUI *self) {
+  return new QString(self->m_attr_version);
+}
+
+//  writes the data member QString DomUI::m_attr_version
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI14m_attr_version(DomUI *self, const QString *value) {
+  self->m_attr_version = *value;
+}
+
+//  reads the data member bool DomUI::m_has_attr_version
+extern "C" Q_DECL_EXPORT
+bool ritual_get_5DomUI18m_has_attr_version(DomUI *self) {
+  return self->m_has_attr_version;
+}
+
+//  writes the data member bool DomUI::m_has_attr_version
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI18m_has_attr_version(DomUI *self, bool value) {
+  self->m_has_attr_version = value;
+}
+
+//  reads the data member QString DomUI::m_attr_language
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_5DomUI15m_attr_language(DomUI *self) {
+  return new QString(self->m_attr_language);
+}
+
+//  writes the data member QString DomUI::m_attr_language
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI15m_attr_language(DomUI *self, const QString *value) {
+  self->m_attr_language = *value;
+}
+
+//  reads the data member bool DomUI::m_has_attr_language
+extern "C" Q_DECL_EXPORT
+bool ritual_get_5DomUI19m_has_attr_language(DomUI *self) {
+  return self->m_has_attr_language;
+}
+
+//  writes the data member bool DomUI::m_has_attr_language
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI19m_has_attr_language(DomUI *self, bool value) {
+  self->m_has_attr_language = value;
+}
+
+//  reads the data member QString DomUI::m_attr_displayname
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_5DomUI18m_attr_displayname(DomUI *self) {
+  return new QString(self->m_attr_displayname);
+}
+
+//  writes the data member QString DomUI::m_attr_displayname
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI18m_attr_displayname(
+    DomUI *self,
+    const QString *value) {
+  self->m_attr_displayname = *value;
+}
+
+//  reads the data member bool DomUI::m_has_attr_displayname
+extern "C" Q_DECL_EXPORT
+bool ritual_get_5DomUI22m_has_attr_displayname(DomUI *self) {
+  return self->m_has_attr_displayname;
+}
+
+//  writes the data member bool DomUI::m_has_attr_displayname
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI22m_has_attr_displayname(DomUI *self, bool value) {
+  self->m_has_attr_displayname = value;
+}
+
+//  reads the data member bool DomUI::m_attr_idbasedtr
+extern "C" Q_DECL_EXPORT
+bool ritual_get_5DomUI16m_attr_idbasedtr(DomUI *self) {
+  return self->m_attr_idbasedtr;
+}
+
+//  writes the data member bool DomUI::m_attr_idbasedtr
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI16m_attr_idbasedtr(DomUI *self, bool value) {
+  self->m_attr_idbasedtr = value;
+}
+
+//  reads the data member bool DomUI::m_has_attr_idbasedtr
+extern "C" Q_DECL_EXPORT
+bool ritual_get_5DomUI20m_has_attr_idbasedtr(DomUI *self) {
+  return self->m_has_attr_idbasedtr;
+}
+
+//  writes the data member bool DomUI::m_has_attr_idbasedtr
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI20m_has_attr_idbasedtr(DomUI *self, bool value) {
+  self->m_has_attr_idbasedtr = value;
+}
+
+//  reads the data member QString DomUI::m_attr_label
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_5DomUI12m_attr_label(DomUI *self) {
+  return new QString(self->m_attr_label);
+}
+
+//  writes the data member QString DomUI::m_attr_label
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI12m_attr_label(DomUI *self, const QString *value) {
+  self->m_attr_label = *value;
+}
+
+//  reads the data member bool DomUI::m_has_attr_label
+extern "C" Q_DECL_EXPORT
+bool ritual_get_5DomUI16m_has_attr_label(DomUI *self) {
+  return self->m_has_attr_label;
+}
+
+//  writes the data member bool DomUI::m_has_attr_label
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI16m_has_attr_label(DomUI *self, bool value) {
+  self->m_has_attr_label = value;
+}
+
+//  reads the data member bool DomUI::m_attr_connectslotsbyname
+extern "C" Q_DECL_EXPORT
+bool ritual_get_5DomUI25m_attr_connectslotsbyname(DomUI *self) {
+  return self->m_attr_connectslotsbyname;
+}
+
+//  writes the data member bool DomUI::m_attr_connectslotsbyname
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI25m_attr_connectslotsbyname(DomUI *self, bool value) {
+  self->m_attr_connectslotsbyname = value;
+}
+
+//  reads the data member bool DomUI::m_has_attr_connectslotsbyname
+extern "C" Q_DECL_EXPORT
+bool ritual_get_5DomUI29m_has_attr_connectslotsbyname(DomUI *self) {
+  return self->m_has_attr_connectslotsbyname;
+}
+
+//  writes the data member bool DomUI::m_has_attr_connectslotsbyname
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI29m_has_attr_connectslotsbyname(
+    DomUI *self,
+    bool value) {
+  self->m_has_attr_connectslotsbyname = value;
+}
+
+//  reads the data member int DomUI::m_attr_stdsetdef
+extern "C" Q_DECL_EXPORT
+int ritual_get_5DomUI16m_attr_stdsetdef(DomUI *self) {
+  return self->m_attr_stdsetdef;
+}
+
+//  writes the data member int DomUI::m_attr_stdsetdef
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI16m_attr_stdsetdef(DomUI *self, int value) {
+  self->m_attr_stdsetdef = value;
+}
+
+//  reads the data member bool DomUI::m_has_attr_stdsetdef
+extern "C" Q_DECL_EXPORT
+bool ritual_get_5DomUI20m_has_attr_stdsetdef(DomUI *self) {
+  return self->m_has_attr_stdsetdef;
+}
+
+//  writes the data member bool DomUI::m_has_attr_stdsetdef
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI20m_has_attr_stdsetdef(DomUI *self, bool value) {
+  self->m_has_attr_stdsetdef = value;
+}
+
+//  reads the data member int DomUI::m_attr_stdSetDef
+extern "C" Q_DECL_EXPORT
+int ritual_get_5DomUI16m_attr_stdSetDef(DomUI *self) {
+  return self->m_attr_stdSetDef;
+}
+
+//  writes the data member int DomUI::m_attr_stdSetDef
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI16m_attr_stdSetDef(DomUI *self, int value) {
+  self->m_attr_stdSetDef = value;
+}
+
+//  reads the data member bool DomUI::m_has_attr_stdSetDef
+extern "C" Q_DECL_EXPORT
+bool ritual_get_5DomUI20m_has_attr_stdSetDef(DomUI *self) {
+  return self->m_has_attr_stdSetDef;
+}
+
+//  writes the data member bool DomUI::m_has_attr_stdSetDef
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI20m_has_attr_stdSetDef(DomUI *self, bool value) {
+  self->m_has_attr_stdSetDef = value;
+}
+
+//  reads the data member uint DomUI::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_5DomUI10m_children(DomUI *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomUI::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI10m_children(DomUI *self, uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member QString DomUI::m_author
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_5DomUI8m_author(DomUI *self) {
+  return new QString(self->m_author);
+}
+
+//  writes the data member QString DomUI::m_author
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI8m_author(DomUI *self, const QString *value) {
+  self->m_author = *value;
+}
+
+//  reads the data member QString DomUI::m_comment
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_5DomUI9m_comment(DomUI *self) {
+  return new QString(self->m_comment);
+}
+
+//  writes the data member QString DomUI::m_comment
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI9m_comment(DomUI *self, const QString *value) {
+  self->m_comment = *value;
+}
+
+//  reads the data member QString DomUI::m_exportMacro
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_5DomUI13m_exportMacro(DomUI *self) {
+  return new QString(self->m_exportMacro);
+}
+
+//  writes the data member QString DomUI::m_exportMacro
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI13m_exportMacro(DomUI *self, const QString *value) {
+  self->m_exportMacro = *value;
+}
+
+//  reads the data member QString DomUI::m_class
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_5DomUI7m_class(DomUI *self) {
+  return new QString(self->m_class);
+}
+
+//  writes the data member QString DomUI::m_class
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI7m_class(DomUI *self, const QString *value) {
+  self->m_class = *value;
+}
+
+//  reads the data member DomWidget * DomUI::m_widget
+extern "C" Q_DECL_EXPORT
+DomWidget *ritual_get_5DomUI8m_widget(DomUI *self) {
+  return self->m_widget;
+}
+
+//  writes the data member DomWidget * DomUI::m_widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI8m_widget(DomUI *self, DomWidget *value) {
+  self->m_widget = value;
+}
+
+//  reads the data member DomLayoutDefault * DomUI::m_layoutDefault
+extern "C" Q_DECL_EXPORT
+DomLayoutDefault *ritual_get_5DomUI15m_layoutDefault(DomUI *self) {
+  return self->m_layoutDefault;
+}
+
+//  writes the data member DomLayoutDefault * DomUI::m_layoutDefault
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI15m_layoutDefault(
+    DomUI *self,
+    DomLayoutDefault *value) {
+  self->m_layoutDefault = value;
+}
+
+//  reads the data member DomLayoutFunction * DomUI::m_layoutFunction
+extern "C" Q_DECL_EXPORT
+DomLayoutFunction *ritual_get_5DomUI16m_layoutFunction(DomUI *self) {
+  return self->m_layoutFunction;
+}
+
+//  writes the data member DomLayoutFunction * DomUI::m_layoutFunction
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI16m_layoutFunction(
+    DomUI *self,
+    DomLayoutFunction *value) {
+  self->m_layoutFunction = value;
+}
+
+//  reads the data member QString DomUI::m_pixmapFunction
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_5DomUI16m_pixmapFunction(DomUI *self) {
+  return new QString(self->m_pixmapFunction);
+}
+
+//  writes the data member QString DomUI::m_pixmapFunction
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI16m_pixmapFunction(DomUI *self, const QString *value) {
+  self->m_pixmapFunction = *value;
+}
+
+//  reads the data member DomCustomWidgets * DomUI::m_customWidgets
+extern "C" Q_DECL_EXPORT
+DomCustomWidgets *ritual_get_5DomUI15m_customWidgets(DomUI *self) {
+  return self->m_customWidgets;
+}
+
+//  writes the data member DomCustomWidgets * DomUI::m_customWidgets
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI15m_customWidgets(
+    DomUI *self,
+    DomCustomWidgets *value) {
+  self->m_customWidgets = value;
+}
+
+//  reads the data member DomTabStops * DomUI::m_tabStops
+extern "C" Q_DECL_EXPORT
+DomTabStops *ritual_get_5DomUI10m_tabStops(DomUI *self) {
+  return self->m_tabStops;
+}
+
+//  writes the data member DomTabStops * DomUI::m_tabStops
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI10m_tabStops(DomUI *self, DomTabStops *value) {
+  self->m_tabStops = value;
+}
+
+//  reads the data member DomIncludes * DomUI::m_includes
+extern "C" Q_DECL_EXPORT
+DomIncludes *ritual_get_5DomUI10m_includes(DomUI *self) {
+  return self->m_includes;
+}
+
+//  writes the data member DomIncludes * DomUI::m_includes
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI10m_includes(DomUI *self, DomIncludes *value) {
+  self->m_includes = value;
+}
+
+//  reads the data member DomResources * DomUI::m_resources
+extern "C" Q_DECL_EXPORT
+DomResources *ritual_get_5DomUI11m_resources(DomUI *self) {
+  return self->m_resources;
+}
+
+//  writes the data member DomResources * DomUI::m_resources
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI11m_resources(DomUI *self, DomResources *value) {
+  self->m_resources = value;
+}
+
+//  reads the data member DomConnections * DomUI::m_connections
+extern "C" Q_DECL_EXPORT
+DomConnections *ritual_get_5DomUI13m_connections(DomUI *self) {
+  return self->m_connections;
+}
+
+//  writes the data member DomConnections * DomUI::m_connections
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI13m_connections(DomUI *self, DomConnections *value) {
+  self->m_connections = value;
+}
+
+//  reads the data member DomDesignerData * DomUI::m_designerdata
+extern "C" Q_DECL_EXPORT
+DomDesignerData *ritual_get_5DomUI14m_designerdata(DomUI *self) {
+  return self->m_designerdata;
+}
+
+//  writes the data member DomDesignerData * DomUI::m_designerdata
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI14m_designerdata(DomUI *self, DomDesignerData *value) {
+  self->m_designerdata = value;
+}
+
+//  reads the data member DomSlots * DomUI::m_slots
+extern "C" Q_DECL_EXPORT
+DomSlots *ritual_get_5DomUI7m_slots(DomUI *self) {
+  return self->m_slots;
+}
+
+//  writes the data member DomSlots * DomUI::m_slots
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI7m_slots(DomUI *self, DomSlots *value) {
+  self->m_slots = value;
+}
+
+//  reads the data member DomButtonGroups * DomUI::m_buttonGroups
+extern "C" Q_DECL_EXPORT
+DomButtonGroups *ritual_get_5DomUI14m_buttonGroups(DomUI *self) {
+  return self->m_buttonGroups;
+}
+
+//  writes the data member DomButtonGroups * DomUI::m_buttonGroups
+extern "C" Q_DECL_EXPORT
+void ritual_set_5DomUI14m_buttonGroups(DomUI *self, DomButtonGroups *value) {
+  self->m_buttonGroups = value;
+}

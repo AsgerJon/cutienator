@@ -8,6 +8,8 @@
     "ritual_ZN9CppQBrush20qt_qmlMarker_foreignEv": ["nothing", "address"],
     "ritual_ZN9CppQBrush21qt_qmlMarker_extendedEv": ["nothing", "address"],
     "ritual_ZN9CppQBrush22qt_qmlMarker_anonymousEv": ["nothing", "address"],
-    "ritual_ZN9CppQBrushD1Ev": ["nothing", "address"]
+    "ritual_ZN9CppQBrushD1Ev": ["nothing", "address"],
+    "ritual_ZN9CppQBrushC1Ev": ["address"],
+    "ritual_ZN9CppQBrushC1ERKS_": ["address", "address"]
   }
 }

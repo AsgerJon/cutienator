@@ -44,3 +44,30 @@ void ritual_ZN32QGraphicsDropShadowEffectPrivateD1Ev(
 
 #endif  // QT_CONFIG(graphicseffect)
 #endif  // QT_CONFIG(graphicseffect)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicseffect)
+#if QT_CONFIG(graphicseffect)
+
+//  reads the data member QPixmapDropShadowFilter *
+//      QGraphicsDropShadowEffectPrivate::filter
+extern "C" Q_DECL_EXPORT
+QPixmapDropShadowFilter *ritual_get_32QGraphicsDropShadowEffectPrivate6filter(
+    QGraphicsDropShadowEffectPrivate *self) {
+  return self->filter;
+}
+
+//  writes the data member QPixmapDropShadowFilter *
+//      QGraphicsDropShadowEffectPrivate::filter
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QGraphicsDropShadowEffectPrivate6filter(
+    QGraphicsDropShadowEffectPrivate *self,
+    QPixmapDropShadowFilter *value) {
+  self->filter = value;
+}
+
+#endif  // QT_CONFIG(graphicseffect)
+#endif  // QT_CONFIG(graphicseffect)

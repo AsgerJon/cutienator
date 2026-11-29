@@ -7,6 +7,60 @@
   "sigils": {
     "ritual_ZN23QRasterPaintEngineStateC1ERKS_": ["address", "address"],
     "ritual_ZN23QRasterPaintEngineStateC1Ev": ["address"],
-    "ritual_ZN23QRasterPaintEngineStateD1Ev": ["nothing", "address"]
+    "ritual_ZN23QRasterPaintEngineStateD1Ev": ["nothing", "address"],
+    "ritual_get_23QRasterPaintEngineState7lastPen": ["address", "address"],
+    "ritual_set_23QRasterPaintEngineState7lastPen": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QRasterPaintEngineState7penData": ["address", "address"],
+    "ritual_set_23QRasterPaintEngineState7penData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QRasterPaintEngineState7stroker": ["address", "address"],
+    "ritual_set_23QRasterPaintEngineState7stroker": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QRasterPaintEngineState11strokeFlags": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QRasterPaintEngineState11strokeFlags": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QRasterPaintEngineState9lastBrush": ["address", "address"],
+    "ritual_set_23QRasterPaintEngineState9lastBrush": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QRasterPaintEngineState9brushData": ["address", "address"],
+    "ritual_set_23QRasterPaintEngineState9brushData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QRasterPaintEngineState9fillFlags": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QRasterPaintEngineState9fillFlags": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QRasterPaintEngineState11pixmapFlags": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QRasterPaintEngineState11pixmapFlags": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QRasterPaintEngineState10intOpacity": ["int", "address"],
+    "ritual_set_23QRasterPaintEngineState10intOpacity": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QRasterPaintEngineState7txscale": ["double", "address"],
+    "ritual_set_23QRasterPaintEngineState7txscale": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_23QRasterPaintEngineState4clip": ["address", "address"],
+    "ritual_set_23QRasterPaintEngineState4clip": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QRasterPaintEngineState5dirty": ["unsigned int", "address"],
+    "ritual_set_23QRasterPaintEngineState5dirty": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

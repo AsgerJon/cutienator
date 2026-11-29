@@ -445,6 +445,18 @@ class QOpcUaApplicationDescription(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaApplicationDescription:
+    """
+    Gives a new QOpcUaApplicationDescription made by Qt's copy constructor: a
+    C++ QOpcUaApplicationDescription of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QOpcUaApplicationDescription(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaApplicationDescription:
+    """As '__copy__': C++ copies a QOpcUaApplicationDescription whole."""
+    return QOpcUaApplicationDescription(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaApplicationDescription) -> bool:
     """

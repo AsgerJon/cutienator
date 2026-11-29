@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -53,7 +55,8 @@ class QGles2SwapChainRenderTarget(QRhiSwapChainRenderTarget):
   Every function of Qt's QGles2SwapChainRenderTarget that has a ritual and
   that Python can call so far, 4 names in all: 'destroy', 'pixelSize',
   'devicePixelRatio', 'sampleCount'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QGles2SwapChainRenderTarget that
+  Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,12 +99,34 @@ class QGles2SwapChainRenderTarget(QRhiSwapChainRenderTarget):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGles2SwapChainRenderTarget, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> QGles2RenderTargetData:
+    """
+    Reads Qt's data member 'QGles2RenderTargetData
+    QGles2SwapChainRenderTarget::d' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QGles2SwapChainRenderTarget. It keeps this object alive while it is held.
+    """
+    #  reads the data member QGles2RenderTargetData
+    #      QGles2SwapChainRenderTarget::d
+    address = self.uglySide.call(
+        'ritual_get_27QGles2SwapChainRenderTarget1d',
+    )
+    from . import QGles2RenderTargetData
+    return QGles2RenderTargetData._cuteInside(address, self)
 
   def pixelSize(self) -> QSize:
     """
@@ -154,6 +179,22 @@ class QGles2SwapChainRenderTarget(QRhiSwapChainRenderTarget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.SET
+  def _setD(self, value: QGles2RenderTargetData) -> None:
+    """
+    Writes Qt's data member 'QGles2RenderTargetData
+    QGles2SwapChainRenderTarget::d'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGles2RenderTargetData
+    if not isinstance(value, QGles2RenderTargetData):
+      raise TypeException('d', value, QGles2RenderTargetData)
+    #  writes the data member QGles2RenderTargetData
+    #      QGles2SwapChainRenderTarget::d
+    self.uglySide.call(
+        'ritual_set_27QGles2SwapChainRenderTarget1d', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

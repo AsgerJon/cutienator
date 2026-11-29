@@ -28,6 +28,45 @@
     "ritual_ZN24QSGMaterialShaderPrivate10loadShaderERK7QString": [
       "address", "text"
     ],
-    "ritual_ZN24QSGMaterialShaderPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN24QSGMaterialShaderPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN24QSGMaterialShaderPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_24QSGMaterialShaderPrivate5q_ptr": ["address", "address"],
+    "ritual_set_24QSGMaterialShaderPrivate5q_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSGMaterialShaderPrivate5flags": ["int", "address"],
+    "ritual_set_24QSGMaterialShaderPrivate5flags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QSGMaterialShaderPrivate11ubufBinding": ["int", "address"],
+    "ritual_set_24QSGMaterialShaderPrivate11ubufBinding": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QSGMaterialShaderPrivate8ubufSize": ["int", "address"],
+    "ritual_set_24QSGMaterialShaderPrivate8ubufSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QSGMaterialShaderPrivate10ubufStages": ["int", "address"],
+    "ritual_set_24QSGMaterialShaderPrivate10ubufStages": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QSGMaterialShaderPrivate12vertexShader": [
+      "address", "address"
+    ],
+    "ritual_set_24QSGMaterialShaderPrivate12vertexShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSGMaterialShaderPrivate14fragmentShader": [
+      "address", "address"
+    ],
+    "ritual_set_24QSGMaterialShaderPrivate14fragmentShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSGMaterialShaderPrivate17masterUniformData": [
+      "address", "address"
+    ],
+    "ritual_set_24QSGMaterialShaderPrivate17masterUniformData": [
+      "nothing", "address", "address"
+    ]
   }
 }

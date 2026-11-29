@@ -41,6 +41,8 @@
     "ritual_ZNK9QHostInfo6d_funcEv": ["address", "address"],
     "ritual_ZN9QHostInfo14lookupHostImplERK7QStringPK7QObjectPN9QtPrivate15QSlotObjectBaseEPKc": [
       "int", "text", "address", "address", "chars"
-    ]
+    ],
+    "ritual_get_9QHostInfo5d_ptr": ["address", "address"],
+    "ritual_set_9QHostInfo5d_ptr": ["nothing", "address", "address"]
   }
 }

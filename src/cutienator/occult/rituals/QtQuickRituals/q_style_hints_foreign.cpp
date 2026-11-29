@@ -26,3 +26,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QStyleHintsForeignD1Ev(QStyleHintsForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QStyleHintsForeign::QStyleHintsForeign()
+extern "C" Q_DECL_EXPORT
+QStyleHintsForeign *ritual_ZN18QStyleHintsForeignC1Ev() {
+  return new QStyleHintsForeign();
+}
+
+//  QStyleHintsForeign::QStyleHintsForeign(const QStyleHintsForeign &other)
+extern "C" Q_DECL_EXPORT
+QStyleHintsForeign *ritual_ZN18QStyleHintsForeignC1ERKS_(
+    const QStyleHintsForeign *other) {
+  return new QStyleHintsForeign(*other);
+}

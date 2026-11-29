@@ -64,6 +64,80 @@
     ],
     "ritual_drop_QQuickShaderEffectPrivate__std_optional_int": [
       "nothing", "address"
+    ],
+    "ritual_get_25QQuickShaderEffectPrivate12inDestructor": [
+      "bool", "address"
+    ],
+    "ritual_set_25QQuickShaderEffectPrivate12inDestructor": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuickShaderEffectPrivate16m_itemMetaObject": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickShaderEffectPrivate16m_itemMetaObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickShaderEffectPrivate16m_meshResolution": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickShaderEffectPrivate16m_meshResolution": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickShaderEffectPrivate6m_mesh": ["address", "address"],
+    "ritual_set_25QQuickShaderEffectPrivate6m_mesh": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickShaderEffectPrivate16m_meshConnection": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickShaderEffectPrivate16m_meshConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickShaderEffectPrivate10m_cullMode": ["int", "address"],
+    "ritual_set_25QQuickShaderEffectPrivate10m_cullMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QQuickShaderEffectPrivate10m_blending": ["bool", "address"],
+    "ritual_set_25QQuickShaderEffectPrivate10m_blending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuickShaderEffectPrivate23m_supportsAtlasTextures": [
+      "bool", "address"
+    ],
+    "ritual_set_25QQuickShaderEffectPrivate23m_supportsAtlasTextures": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuickShaderEffectPrivate5m_mgr": ["address", "address"],
+    "ritual_set_25QQuickShaderEffectPrivate5m_mgr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickShaderEffectPrivate12m_fragShader": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickShaderEffectPrivate12m_fragShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickShaderEffectPrivate17m_fragNeedsUpdate": [
+      "bool", "address"
+    ],
+    "ritual_set_25QQuickShaderEffectPrivate17m_fragNeedsUpdate": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuickShaderEffectPrivate12m_vertShader": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickShaderEffectPrivate12m_vertShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickShaderEffectPrivate17m_vertNeedsUpdate": [
+      "bool", "address"
+    ],
+    "ritual_set_25QQuickShaderEffectPrivate17m_vertNeedsUpdate": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuickShaderEffectPrivate7m_dirty": ["int", "address"],
+    "ritual_set_25QQuickShaderEffectPrivate7m_dirty": [
+      "nothing", "address", "int"
     ]
   }
 }

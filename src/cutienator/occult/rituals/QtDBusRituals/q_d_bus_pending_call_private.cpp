@@ -219,3 +219,125 @@ void ritual_ZN23QDBusPendingCallPrivate22checkReceivedSignatureEv(
 #endif  // !defined(QT_NO_DBUS)
 
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_DBUS)
+#include <QtCore/qmetatype.h>
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member const QDBusMessage
+//      QDBusPendingCallPrivate::sentMessage
+extern "C" Q_DECL_EXPORT
+QDBusMessage *ritual_get_23QDBusPendingCallPrivate11sentMessage(
+    QDBusPendingCallPrivate *self) {
+  return new QDBusMessage(self->sentMessage);
+}
+
+//  reads the data member QDBusConnectionPrivate *const
+//      QDBusPendingCallPrivate::connection
+extern "C" Q_DECL_EXPORT
+QDBusConnectionPrivate *ritual_get_23QDBusPendingCallPrivate10connection(
+    QDBusPendingCallPrivate *self) {
+  return self->connection;
+}
+
+//  reads the data member QList<QMetaType> QDBusPendingCallPrivate::metaTypes
+extern "C" Q_DECL_EXPORT
+QList<QMetaType> *ritual_get_23QDBusPendingCallPrivate9metaTypes(
+    QDBusPendingCallPrivate *self) {
+  return &self->metaTypes;
+}
+
+//  writes the data member QList<QMetaType>
+//      QDBusPendingCallPrivate::metaTypes
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QDBusPendingCallPrivate9metaTypes(
+    QDBusPendingCallPrivate *self,
+    const QList<QMetaType> *value) {
+  self->metaTypes = *value;
+}
+
+//  reads the data member int QDBusPendingCallPrivate::methodIdx
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QDBusPendingCallPrivate9methodIdx(
+    QDBusPendingCallPrivate *self) {
+  return self->methodIdx;
+}
+
+//  writes the data member int QDBusPendingCallPrivate::methodIdx
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QDBusPendingCallPrivate9methodIdx(
+    QDBusPendingCallPrivate *self,
+    int value) {
+  self->methodIdx = value;
+}
+
+//  reads the data member QDBusPendingCallWatcherHelper *
+//      QDBusPendingCallPrivate::watcherHelper
+extern "C" Q_DECL_EXPORT
+QDBusPendingCallWatcherHelper *ritual_get_23QDBusPendingCallPrivate13watcherHelper(
+    QDBusPendingCallPrivate *self) {
+  return self->watcherHelper;
+}
+
+//  writes the data member QDBusPendingCallWatcherHelper *
+//      QDBusPendingCallPrivate::watcherHelper
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QDBusPendingCallPrivate13watcherHelper(
+    QDBusPendingCallPrivate *self,
+    QDBusPendingCallWatcherHelper *value) {
+  self->watcherHelper = value;
+}
+
+//  reads the data member QDBusMessage QDBusPendingCallPrivate::replyMessage
+extern "C" Q_DECL_EXPORT
+QDBusMessage *ritual_get_23QDBusPendingCallPrivate12replyMessage(
+    QDBusPendingCallPrivate *self) {
+  return &self->replyMessage;
+}
+
+//  writes the data member QDBusMessage QDBusPendingCallPrivate::replyMessage
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QDBusPendingCallPrivate12replyMessage(
+    QDBusPendingCallPrivate *self,
+    const QDBusMessage *value) {
+  self->replyMessage = *value;
+}
+
+//  reads the data member DBusPendingCall * QDBusPendingCallPrivate::pending
+extern "C" Q_DECL_EXPORT
+DBusPendingCall *ritual_get_23QDBusPendingCallPrivate7pending(
+    QDBusPendingCallPrivate *self) {
+  return self->pending;
+}
+
+//  writes the data member DBusPendingCall * QDBusPendingCallPrivate::pending
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QDBusPendingCallPrivate7pending(
+    QDBusPendingCallPrivate *self,
+    DBusPendingCall *value) {
+  self->pending = value;
+}
+
+//  reads the data member QString
+//      QDBusPendingCallPrivate::expectedReplySignature
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QDBusPendingCallPrivate22expectedReplySignature(
+    QDBusPendingCallPrivate *self) {
+  return new QString(self->expectedReplySignature);
+}
+
+//  writes the data member QString
+//      QDBusPendingCallPrivate::expectedReplySignature
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QDBusPendingCallPrivate22expectedReplySignature(
+    QDBusPendingCallPrivate *self,
+    const QString *value) {
+  self->expectedReplySignature = *value;
+}
+
+#endif  // !defined(QT_NO_DBUS)

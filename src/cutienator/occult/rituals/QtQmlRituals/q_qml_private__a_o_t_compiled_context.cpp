@@ -706,3 +706,71 @@ void ritual_ZNK11QQmlPrivate18AOTCompiledContext23setImplicitDestructibleI7QStri
     const QString *value) {
   self->setImplicitDestructible<QString>(*value);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlPrivate::AOTCompiledContext::AOTCompiledContext()
+extern "C" Q_DECL_EXPORT
+QQmlPrivate::AOTCompiledContext *ritual_ZN11QQmlPrivate18AOTCompiledContextC1Ev() {
+  return new QQmlPrivate::AOTCompiledContext();
+}
+
+//  QQmlPrivate::AOTCompiledContext::AOTCompiledContext(const
+//      QQmlPrivate::AOTCompiledContext &other)
+extern "C" Q_DECL_EXPORT
+QQmlPrivate::AOTCompiledContext *ritual_ZN11QQmlPrivate18AOTCompiledContextC1ERKS0_(
+    const QQmlPrivate::AOTCompiledContext *other) {
+  return new QQmlPrivate::AOTCompiledContext(*other);
+}
+
+//  reads the data member QQmlContextData *
+//      QQmlPrivate::AOTCompiledContext::qmlContext
+extern "C" Q_DECL_EXPORT
+QQmlContextData *ritual_get_11QQmlPrivate18AOTCompiledContext10qmlContext(
+    QQmlPrivate::AOTCompiledContext *self) {
+  return self->qmlContext;
+}
+
+//  writes the data member QQmlContextData *
+//      QQmlPrivate::AOTCompiledContext::qmlContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlPrivate18AOTCompiledContext10qmlContext(
+    QQmlPrivate::AOTCompiledContext *self,
+    QQmlContextData *value) {
+  self->qmlContext = value;
+}
+
+//  reads the data member QObject *
+//      QQmlPrivate::AOTCompiledContext::qmlScopeObject
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_11QQmlPrivate18AOTCompiledContext14qmlScopeObject(
+    QQmlPrivate::AOTCompiledContext *self) {
+  return self->qmlScopeObject;
+}
+
+//  writes the data member QObject *
+//      QQmlPrivate::AOTCompiledContext::qmlScopeObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlPrivate18AOTCompiledContext14qmlScopeObject(
+    QQmlPrivate::AOTCompiledContext *self,
+    QObject *value) {
+  self->qmlScopeObject = value;
+}
+
+//  reads the data member QJSEngine * QQmlPrivate::AOTCompiledContext::engine
+extern "C" Q_DECL_EXPORT
+QJSEngine *ritual_get_11QQmlPrivate18AOTCompiledContext6engine(
+    QQmlPrivate::AOTCompiledContext *self) {
+  return self->engine;
+}
+
+//  writes the data member QJSEngine *
+//      QQmlPrivate::AOTCompiledContext::engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlPrivate18AOTCompiledContext6engine(
+    QQmlPrivate::AOTCompiledContext *self,
+    QJSEngine *value) {
+  self->engine = value;
+}

@@ -19,3 +19,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QSortPolicyForeignD1Ev(QSortPolicyForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSortPolicyForeign::QSortPolicyForeign()
+extern "C" Q_DECL_EXPORT
+QSortPolicyForeign *ritual_ZN18QSortPolicyForeignC1Ev() {
+  return new QSortPolicyForeign();
+}
+
+//  QSortPolicyForeign::QSortPolicyForeign(const QSortPolicyForeign &other)
+extern "C" Q_DECL_EXPORT
+QSortPolicyForeign *ritual_ZN18QSortPolicyForeignC1ERKS_(
+    const QSortPolicyForeign *other) {
+  return new QSortPolicyForeign(*other);
+}

@@ -167,3 +167,165 @@ void ritual_drop_QSSGMeshBVHBuilder__QSSGMeshBVHBuilder_Split(
     QSSGMeshBVHBuilder::Split *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGMeshBVHBuilder::QSSGMeshBVHBuilder(const QSSGMeshBVHBuilder &other)
+extern "C" Q_DECL_EXPORT
+QSSGMeshBVHBuilder *ritual_ZN18QSSGMeshBVHBuilderC1ERKS_(
+    const QSSGMeshBVHBuilder *other) {
+  return new QSSGMeshBVHBuilder(*other);
+}
+
+//  reads the data member QSSGMesh::Mesh QSSGMeshBVHBuilder::m_mesh
+extern "C" Q_DECL_EXPORT
+QSSGMesh::Mesh *ritual_get_18QSSGMeshBVHBuilder6m_mesh(
+    QSSGMeshBVHBuilder *self) {
+  return &self->m_mesh;
+}
+
+//  writes the data member QSSGMesh::Mesh QSSGMeshBVHBuilder::m_mesh
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGMeshBVHBuilder6m_mesh(
+    QSSGMeshBVHBuilder *self,
+    const QSSGMesh::Mesh *value) {
+  self->m_mesh = *value;
+}
+
+//  reads the data member QSSGRenderComponentType
+//      QSSGMeshBVHBuilder::m_indexBufferComponentType
+extern "C" Q_DECL_EXPORT
+QSSGRenderComponentType ritual_get_18QSSGMeshBVHBuilder26m_indexBufferComponentType(
+    QSSGMeshBVHBuilder *self) {
+  return self->m_indexBufferComponentType;
+}
+
+//  writes the data member QSSGRenderComponentType
+//      QSSGMeshBVHBuilder::m_indexBufferComponentType
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGMeshBVHBuilder26m_indexBufferComponentType(
+    QSSGMeshBVHBuilder *self,
+    QSSGRenderComponentType value) {
+  self->m_indexBufferComponentType = value;
+}
+
+//  reads the data member QByteArray QSSGMeshBVHBuilder::m_indexBufferData
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_18QSSGMeshBVHBuilder17m_indexBufferData(
+    QSSGMeshBVHBuilder *self) {
+  return &self->m_indexBufferData;
+}
+
+//  writes the data member QByteArray QSSGMeshBVHBuilder::m_indexBufferData
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGMeshBVHBuilder17m_indexBufferData(
+    QSSGMeshBVHBuilder *self,
+    const QByteArray *value) {
+  self->m_indexBufferData = *value;
+}
+
+//  reads the data member QByteArray QSSGMeshBVHBuilder::m_vertexBufferData
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_18QSSGMeshBVHBuilder18m_vertexBufferData(
+    QSSGMeshBVHBuilder *self) {
+  return &self->m_vertexBufferData;
+}
+
+//  writes the data member QByteArray QSSGMeshBVHBuilder::m_vertexBufferData
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGMeshBVHBuilder18m_vertexBufferData(
+    QSSGMeshBVHBuilder *self,
+    const QByteArray *value) {
+  self->m_vertexBufferData = *value;
+}
+
+//  reads the data member quint32 QSSGMeshBVHBuilder::m_vertexStride
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_18QSSGMeshBVHBuilder14m_vertexStride(
+    QSSGMeshBVHBuilder *self) {
+  return self->m_vertexStride;
+}
+
+//  writes the data member quint32 QSSGMeshBVHBuilder::m_vertexStride
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGMeshBVHBuilder14m_vertexStride(
+    QSSGMeshBVHBuilder *self,
+    quint32 value) {
+  self->m_vertexStride = value;
+}
+
+//  reads the data member bool QSSGMeshBVHBuilder::m_hasPositionData
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QSSGMeshBVHBuilder17m_hasPositionData(
+    QSSGMeshBVHBuilder *self) {
+  return self->m_hasPositionData;
+}
+
+//  writes the data member bool QSSGMeshBVHBuilder::m_hasPositionData
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGMeshBVHBuilder17m_hasPositionData(
+    QSSGMeshBVHBuilder *self,
+    bool value) {
+  self->m_hasPositionData = value;
+}
+
+//  reads the data member quint32 QSSGMeshBVHBuilder::m_vertexPosOffset
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_18QSSGMeshBVHBuilder17m_vertexPosOffset(
+    QSSGMeshBVHBuilder *self) {
+  return self->m_vertexPosOffset;
+}
+
+//  writes the data member quint32 QSSGMeshBVHBuilder::m_vertexPosOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGMeshBVHBuilder17m_vertexPosOffset(
+    QSSGMeshBVHBuilder *self,
+    quint32 value) {
+  self->m_vertexPosOffset = value;
+}
+
+//  reads the data member bool QSSGMeshBVHBuilder::m_hasUVData
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QSSGMeshBVHBuilder11m_hasUVData(QSSGMeshBVHBuilder *self) {
+  return self->m_hasUVData;
+}
+
+//  writes the data member bool QSSGMeshBVHBuilder::m_hasUVData
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGMeshBVHBuilder11m_hasUVData(
+    QSSGMeshBVHBuilder *self,
+    bool value) {
+  self->m_hasUVData = value;
+}
+
+//  reads the data member quint32 QSSGMeshBVHBuilder::m_vertexUVOffset
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_18QSSGMeshBVHBuilder16m_vertexUVOffset(
+    QSSGMeshBVHBuilder *self) {
+  return self->m_vertexUVOffset;
+}
+
+//  writes the data member quint32 QSSGMeshBVHBuilder::m_vertexUVOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGMeshBVHBuilder16m_vertexUVOffset(
+    QSSGMeshBVHBuilder *self,
+    quint32 value) {
+  self->m_vertexUVOffset = value;
+}
+
+//  reads the data member bool QSSGMeshBVHBuilder::m_hasIndexBuffer
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QSSGMeshBVHBuilder16m_hasIndexBuffer(
+    QSSGMeshBVHBuilder *self) {
+  return self->m_hasIndexBuffer;
+}
+
+//  writes the data member bool QSSGMeshBVHBuilder::m_hasIndexBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGMeshBVHBuilder16m_hasIndexBuffer(
+    QSSGMeshBVHBuilder *self,
+    bool value) {
+  self->m_hasIndexBuffer = value;
+}

@@ -11,14 +11,16 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QPointF, QRectF
   from . import QFont, QGlyphRun, QPaintDevice, QPainter, QRawFont
@@ -32,6 +34,7 @@ else:
   QPainter = WAIT['QPainter']
   QPointF = WAIT['QPointF']
   QRawFont = WAIT['QRawFont']
+  QRectF = WAIT['QRectF']
   QTextBlock = WAIT['QTextBlock']
   QTextEngine = WAIT['QTextEngine']
   QTextOption = WAIT['QTextOption']
@@ -50,29 +53,24 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTextLayout that has a ritual and that Python can
-  call so far, 36 names in all: 'setFont', 'font', 'setRawFont', 'setText',
+  call so far, 39 names in all: 'setFont', 'font', 'setRawFont', 'setText',
   'text', 'setTextOption', 'textOption', 'setPreeditArea',
-  'preeditAreaPosition', 'preeditAreaText', 'clearFormats',
-  'setCacheEnabled', 'cacheEnabled', 'setCursorMoveStyle', 'cursorMoveStyle',
-  'beginLayout', 'endLayout', 'clearLayout', 'createLine', 'lineCount',
-  'lineAt', 'lineForTextPosition', 'isValidCursorPosition',
+  'preeditAreaPosition', 'preeditAreaText', 'setFormats', 'formats',
+  'clearFormats', 'setCacheEnabled', 'cacheEnabled', 'setCursorMoveStyle',
+  'cursorMoveStyle', 'beginLayout', 'endLayout', 'clearLayout', 'createLine',
+  'lineCount', 'lineAt', 'lineForTextPosition', 'isValidCursorPosition',
   'nextCursorPosition', 'previousCursorPosition', 'leftCursorPosition',
-  'rightCursorPosition', 'drawCursor', 'position', 'setPosition',
+  'rightCursorPosition', 'draw', 'drawCursor', 'position', 'setPosition',
   'boundingRect', 'minimumWidth', 'maximumWidth', 'glyphRuns', 'engine',
-  'setFlags'. It can be made from Python, in 5 ways; see '__init__'.
+  'setFlags'. It can be made from Python, in 5 ways; see '__init__'. The data
+  members of Qt's QTextLayout that Python can read are attributes, 1 in all:
+  'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QTextLayout::~QTextLayout()': the destructor: Python never removes
     a C++ QTextLayout.
-  - Qt's 'void QTextLayout::setFormats(const QList<FormatRange> &overrides)':
-    names 'QList<QTextLayout::FormatRange>', which has no cute class yet.
-  - Qt's 'QList<FormatRange> QTextLayout::formats() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'void QTextLayout::draw(QPainter *p, const QPointF &pos, const
-    QList<FormatRange> &selections, const QRectF &clip) const': names
-    'QList<QTextLayout::FormatRange>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -90,9 +88,6 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QTextLayout.
-  - Each name of Qt's QTextLayout that has no cute function yet, 'draw',
-    'formats', 'setFormats', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QTextLayout, each a class in here as in C++,
@@ -140,9 +135,10 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QTextLayout::FormatRange that has a ritual and
-    that Python can call so far, 2 names in all: '__eq__', '__ne__'. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    that Python can call so far, 2 names in all: '__eq__', '__ne__'. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QTextLayout::FormatRange that Python can read are attributes, 3 in all:
+    'start', 'length', 'format'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -187,6 +183,15 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QTextLayout::FormatRange, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    start = Field()
+    length = Field()
+    format = Field()
 
     #  Virtual Variables
 
@@ -194,9 +199,88 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @start.GET
+    def _getStart(self) -> int:
+      """
+      Reads Qt's data member 'int QTextLayout::FormatRange::start'.
+      """
+      #  reads the data member int QTextLayout::FormatRange::start
+      return self.uglySide.call(
+          'ritual_get_11QTextLayout11FormatRange5start',
+      )
+
+    @length.GET
+    def _getLength(self) -> int:
+      """
+      Reads Qt's data member 'int QTextLayout::FormatRange::length'.
+      """
+      #  reads the data member int QTextLayout::FormatRange::length
+      return self.uglySide.call(
+          'ritual_get_11QTextLayout11FormatRange6length',
+      )
+
+    @format.GET
+    def _getFormat(self) -> QTextCharFormat:
+      """
+      Reads Qt's data member 'QTextCharFormat
+      QTextLayout::FormatRange::format' in place: what it gives stands for
+      the member itself, and a change made through it changes this
+      QTextLayout::FormatRange. It keeps this object alive while it is held.
+      """
+      #  reads the data member QTextCharFormat
+      #      QTextLayout::FormatRange::format
+      address = self.uglySide.call(
+          'ritual_get_11QTextLayout11FormatRange6format',
+      )
+      from . import QTextCharFormat
+      return QTextCharFormat._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @start.SET
+    def _setStart(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QTextLayout::FormatRange::start'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('start', value, int)
+      #  writes the data member int QTextLayout::FormatRange::start
+      self.uglySide.call(
+          'ritual_set_11QTextLayout11FormatRange5start', value,
+      )
+
+    @length.SET
+    def _setLength(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QTextLayout::FormatRange::length'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('length', value, int)
+      #  writes the data member int QTextLayout::FormatRange::length
+      self.uglySide.call(
+          'ritual_set_11QTextLayout11FormatRange6length', value,
+      )
+
+    @format.SET
+    def _setFormat(self, value: QTextCharFormat) -> None:
+      """
+      Writes Qt's data member 'QTextCharFormat
+      QTextLayout::FormatRange::format'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from . import QTextCharFormat
+      if not isinstance(value, QTextCharFormat):
+        raise TypeException('format', value, QTextCharFormat)
+      #  writes the data member QTextCharFormat
+      #      QTextLayout::FormatRange::format
+      self.uglySide.call(
+          'ritual_set_11QTextLayout11FormatRange6format',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -205,6 +289,18 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> FormatRange:
+      """
+      Gives a new QTextLayout::FormatRange made by Qt's copy constructor: a
+      C++ QTextLayout::FormatRange of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QTextLayout.FormatRange(self)
+
+    def __deepcopy__(self, memo: dict) -> FormatRange:
+      """As '__copy__': C++ copies a QTextLayout::FormatRange whole."""
+      return QTextLayout.FormatRange(self)
 
     @overload(THIS)
     def __eq__(self, rhs: QTextLayout.FormatRange) -> bool:
@@ -272,6 +368,45 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QTextLayout::FormatRange::FormatRange()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qtextlayout-formatrange.html#FormatRange
+      """
+      #  QTextLayout::FormatRange::FormatRange()
+      self._noteCreation(QTextLayout.FormatRange, lambda: Rituals.call(
+          'ritual_ZN11QTextLayout11FormatRangeC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QTextLayout.FormatRange) -> None:
+      """
+      Notes what was given, for Qt's
+      'QTextLayout::FormatRange::FormatRange(const QTextLayout::FormatRange
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qtextlayout-formatrange.html#FormatRange
+
+      Parameters
+      ----------
+
+      other : QTextLayout.FormatRange
+        Passed on as a value: Qt reads the C++ QTextLayout::FormatRange,
+        which stays Python's own.
+      """
+      #  QTextLayout::FormatRange::FormatRange(const QTextLayout::FormatRange
+      #      &other)
+      self._noteCreation(QTextLayout.FormatRange, lambda: Rituals.call(
+          'ritual_ZN11QTextLayout11FormatRangeC1ERKS0_',
+          self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -291,6 +426,19 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QTextLayout::FormatRange>': the list of
+  #  QTextLayout::FormatRange, which 'QList[FormatRange]' gives. It is made
+  #  here, so that there is one as soon as there can be a
+  #  QTextLayout::FormatRange.
+  QList.createKind(
+      FormatRange, 'value',
+      make='ritual_list_make_QTextLayout__FormatRange',
+      add='ritual_list_add_QTextLayout__FormatRange',
+      size='ritual_list_size_QTextLayout__FormatRange',
+      at='ritual_list_at_QTextLayout__FormatRange',
+      drop='ritual_list_drop_QTextLayout__FormatRange',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -315,12 +463,28 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTextLayout, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QTextEngine]:
+    """
+    Reads Qt's data member 'QTextEngine * QTextLayout::d'.
+    """
+    #  reads the data member QTextEngine * QTextLayout::d
+    address = self.uglySide.call('ritual_get_11QTextLayout1d')
+    from . import QTextEngine
+    return QTextEngine._cuteAt(address)
 
   def font(self) -> QFont:
     """
@@ -397,6 +561,22 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
     """
     #  QString QTextLayout::preeditAreaText() const
     return self.uglySide.call('ritual_ZNK11QTextLayout15preeditAreaTextEv')
+
+  def formats(self) -> QList[FormatRange]:
+    """
+    Calls Qt's 'QList<FormatRange> QTextLayout::formats() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextlayout.html#formats
+
+    Returns
+    -------
+
+    QList[FormatRange]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<FormatRange> QTextLayout::formats() const
+    address = self.uglySide.call('ritual_ZNK11QTextLayout7formatsEv')
+    return QList[QTextLayout.FormatRange]._cuteOwning(address)
 
   def cacheEnabled(self) -> bool:
     """
@@ -751,6 +931,18 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d.SET
+  def _setD(self, value: QTextEngine) -> None:
+    """
+    Writes Qt's data member 'QTextEngine * QTextLayout::d'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QTextEngine
+    if not isinstance(value, (QTextEngine, NoneType)):
+      raise TypeException('d', value, QTextEngine, NoneType)
+    #  writes the data member QTextEngine * QTextLayout::d
+    self.uglySide.call('ritual_set_11QTextLayout1d', self._addressOf(value))
+
   @overload(QFont)
   def setFont(self, f: QFont) -> None:
     """
@@ -845,6 +1037,28 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
     #  void QTextLayout::setPreeditArea(int position, const QString &text)
     self.uglySide.call(
         'ritual_ZN11QTextLayout14setPreeditAreaEiRK7QString', position, text,
+    )
+
+  @overload(QList[FormatRange])
+  def setFormats(self, overrides: QList[FormatRange]) -> None:
+    """
+    Calls Qt's 'void QTextLayout::setFormats(const QList<FormatRange>
+    &overrides)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextlayout.html#setFormats
+
+    Parameters
+    ----------
+
+    overrides : QList[FormatRange]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QTextLayout::setFormats(const QList<FormatRange> &overrides)
+    self.uglySide.call(
+        'ritual_ZN11QTextLayout10setFormatsERK5QListINS_11FormatRangeEE',
+        self._valueOf(overrides),
     )
 
   @overload(bool)
@@ -1115,6 +1329,55 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
     from . import QTextLine
     return QTextLine._cuteOwning(address)
 
+  @overload(QPainter, QPointF, QList[FormatRange])
+  @overload(NoneType, QPointF, QList[FormatRange])
+  @overload(QPainter, QPointF, QList[FormatRange], QRectF)
+  @overload(NoneType, QPointF, QList[FormatRange], QRectF)
+  def draw(
+      self,
+      p: Optional[QPainter],
+      pos: QPointF,
+      selections: QList[FormatRange],
+      clip: Optional[QRectF] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QTextLayout::draw(QPainter *p, const QPointF &pos, const
+    QList<FormatRange> &selections, const QRectF &clip) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextlayout.html#draw
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    pos : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    selections : QList[FormatRange]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    clip : Optional[QRectF]
+      Passed on as a value: Qt reads the C++ QRectF, which stays Python's
+      own. May be left out, as in Qt: a new 'QRectF()' is then passed on.
+    """
+    #  void QTextLayout::draw(QPainter *p, const QPointF &pos, const
+    #      QList<FormatRange> &selections, const QRectF &clip) const
+    if clip is None:
+      from ..QtCore import QRectF
+      clip = QRectF()
+    self.uglySide.call(
+        'ritual_ZNK11QTextLayout4drawEP8QPainterRK7QPointFRK5QListINS_11For'
+        'matRangeEERK6QRectF',
+        self._addressOf(p), self._valueOf(pos, 'QPointF'),
+        self._valueOf(selections), self._valueOf(clip),
+    )
+
   @overload(QPainter, QPointF, int)
   @overload(NoneType, QPointF, int)
   def drawCursor(
@@ -1189,39 +1452,3 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
         self._addressOf(p), self._valueOf(pos, 'QPointF'), cursorPosition,
         width,
     )
-
-  @staticmethod
-  def draw(*__, **_) -> Never:
-    """
-    Qt's 'void QTextLayout::draw(QPainter *p, const QPointF &pos, const
-    QList<FormatRange> &selections, const QRectF &clip) const': names
-    'QList<QTextLayout::FormatRange>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTextLayout.draw' has no cute function yet. Qt's 'void "
-        "QTextLayout::draw(QPainter *p, const QPointF &pos, const "
-        "QList<FormatRange> &selections, const QRectF &clip) const': names "
-        "'QList<QTextLayout::FormatRange>', which has no cute class yet.")
-
-  @staticmethod
-  def formats(*__, **_) -> Never:
-    """
-    Qt's 'QList<FormatRange> QTextLayout::formats() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QTextLayout.formats' has no cute function yet. Qt's "
-        "'QList<FormatRange> QTextLayout::formats() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def setFormats(*__, **_) -> Never:
-    """
-    Qt's 'void QTextLayout::setFormats(const QList<FormatRange> &overrides)':
-    names 'QList<QTextLayout::FormatRange>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTextLayout.setFormats' has no cute function yet. Qt's 'void "
-        "QTextLayout::setFormats(const QList<FormatRange> &overrides)': "
-        "names 'QList<QTextLayout::FormatRange>', which has no cute class "
-        "yet.")

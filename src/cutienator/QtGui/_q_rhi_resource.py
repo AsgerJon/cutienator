@@ -10,7 +10,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -43,7 +45,9 @@ class QRhiResource(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QRhiResource that has a ritual and that Python can
   call so far, 7 names in all: 'resourceType', 'destroy', 'deleteLater',
   'name', 'setName', 'globalResourceId', 'rhi'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QRhiResource that Python
+  can read are attributes, 3 in all: 'm_rhi', 'm_id', 'm_objectName'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -136,12 +140,50 @@ class QRhiResource(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiResource, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_rhi = Field()
+  m_id = Field()
+  m_objectName = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rhi.GET
+  def _getM_rhi(self) -> Optional[QRhiImplementation]:
+    """
+    Reads Qt's data member 'QRhiImplementation * QRhiResource::m_rhi'.
+    """
+    #  reads the data member QRhiImplementation * QRhiResource::m_rhi
+    address = self.uglySide.call('ritual_get_12QRhiResource5m_rhi')
+    from . import QRhiImplementation
+    return QRhiImplementation._cuteAt(address)
+
+  @m_id.GET
+  def _getM_id(self) -> int:
+    """
+    Reads Qt's data member 'quint64 QRhiResource::m_id'.
+    """
+    #  reads the data member quint64 QRhiResource::m_id
+    return self.uglySide.call('ritual_get_12QRhiResource4m_id')
+
+  @m_objectName.GET
+  def _getM_objectName(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QRhiResource::m_objectName' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QRhiResource. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray QRhiResource::m_objectName
+    address = self.uglySide.call('ritual_get_12QRhiResource12m_objectName')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
 
   def resourceType(self) -> Type:
     """
@@ -208,6 +250,45 @@ class QRhiResource(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rhi.SET
+  def _setM_rhi(self, value: QRhiImplementation) -> None:
+    """
+    Writes Qt's data member 'QRhiImplementation * QRhiResource::m_rhi'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QRhiImplementation
+    if not isinstance(value, (QRhiImplementation, NoneType)):
+      raise TypeException('m_rhi', value, QRhiImplementation, NoneType)
+    #  writes the data member QRhiImplementation * QRhiResource::m_rhi
+    self.uglySide.call(
+        'ritual_set_12QRhiResource5m_rhi', self._addressOf(value),
+    )
+
+  @m_id.SET
+  def _setM_id(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64 QRhiResource::m_id'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_id', value, int)
+    #  writes the data member quint64 QRhiResource::m_id
+    self.uglySide.call('ritual_set_12QRhiResource4m_id', value)
+
+  @m_objectName.SET
+  def _setM_objectName(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QRhiResource::m_objectName'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_objectName', value, QByteArray)
+    #  writes the data member QByteArray QRhiResource::m_objectName
+    self.uglySide.call(
+        'ritual_set_12QRhiResource12m_objectName', self._valueOf(value),
+    )
 
   @overload(QByteArray)
   def setName(self, name: QByteArray) -> None:

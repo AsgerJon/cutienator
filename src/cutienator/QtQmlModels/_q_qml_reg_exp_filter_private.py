@@ -14,6 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..occult import Rituals
 from . import QQmlRoleFilterPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -35,8 +40,10 @@ class QQmlRegExpFilterPrivate(QQmlRoleFilterPrivate):
   -----------
 
   Every function of Qt's QQmlRegExpFilterPrivate that has a ritual and that
-  Python can call so far, 1 name in all: 'q_func'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 1 name in all: 'q_func'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlRegExpFilterPrivate that Python can read are attributes, 1 in all:
+  'regExp'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +82,12 @@ class QQmlRegExpFilterPrivate(QQmlRoleFilterPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlRegExpFilterPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  regExp = Field()
 
   #  Virtual Variables
 
@@ -82,9 +95,41 @@ class QQmlRegExpFilterPrivate(QQmlRoleFilterPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @regExp.GET
+  def _getRegExp(self) -> QRegularExpression:
+    """
+    Reads Qt's data member 'QRegularExpression
+    QQmlRegExpFilterPrivate::regExp' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlRegExpFilterPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRegularExpression
+    #      QQmlRegExpFilterPrivate::regExp
+    address = self.uglySide.call(
+        'ritual_get_23QQmlRegExpFilterPrivate6regExp',
+    )
+    from ..QtCore import QRegularExpression
+    return QRegularExpression._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @regExp.SET
+  def _setRegExp(self, value: QRegularExpression) -> None:
+    """
+    Writes Qt's data member 'QRegularExpression
+    QQmlRegExpFilterPrivate::regExp'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QRegularExpression
+    if not isinstance(value, QRegularExpression):
+      raise TypeException('regExp', value, QRegularExpression)
+    #  writes the data member QRegularExpression
+    #      QQmlRegExpFilterPrivate::regExp
+    self.uglySide.call(
+        'ritual_set_23QQmlRegExpFilterPrivate6regExp', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,6 +142,21 @@ class QQmlRegExpFilterPrivate(QQmlRoleFilterPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlRegExpFilterPrivate::QQmlRegExpFilterPrivate()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlregexpfilterprivate.html
+    """
+    #  QQmlRegExpFilterPrivate::QQmlRegExpFilterPrivate()
+    self._noteCreation(QQmlRegExpFilterPrivate, lambda: Rituals.call(
+        'ritual_ZN23QQmlRegExpFilterPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

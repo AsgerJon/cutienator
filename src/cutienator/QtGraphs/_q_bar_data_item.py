@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -30,7 +33,9 @@ class QBarDataItem(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QBarDataItem that has a ritual and that Python can
   call so far, 4 names in all: 'setValue', 'value', 'setRotation',
-  'rotation'. It can be made from Python, in 3 ways; see '__init__'.
+  'rotation'. It can be made from Python, in 4 ways; see '__init__'. The data
+  members of Qt's QBarDataItem that Python can read are attributes, 2 in all:
+  'm_value', 'm_angle'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,12 +80,35 @@ class QBarDataItem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBarDataItem, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_value = Field()
+  m_angle = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_value.GET
+  def _getM_value(self) -> float:
+    """
+    Reads Qt's data member 'float QBarDataItem::m_value'.
+    """
+    #  reads the data member float QBarDataItem::m_value
+    return self.uglySide.call('ritual_get_12QBarDataItem7m_value')
+
+  @m_angle.GET
+  def _getM_angle(self) -> float:
+    """
+    Reads Qt's data member 'float QBarDataItem::m_angle'.
+    """
+    #  reads the data member float QBarDataItem::m_angle
+    return self.uglySide.call('ritual_get_12QBarDataItem7m_angle')
 
   def value(self) -> float:
     """
@@ -103,6 +131,28 @@ class QBarDataItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_value.SET
+  def _setM_value(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QBarDataItem::m_value'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_value', value, int, float)
+    #  writes the data member float QBarDataItem::m_value
+    self.uglySide.call('ritual_set_12QBarDataItem7m_value', value)
+
+  @m_angle.SET
+  def _setM_angle(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QBarDataItem::m_angle'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_angle', value, int, float)
+    #  writes the data member float QBarDataItem::m_angle
+    self.uglySide.call('ritual_set_12QBarDataItem7m_angle', value)
 
   @overload(float)
   def setValue(self, val: float) -> None:
@@ -143,6 +193,17 @@ class QBarDataItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QBarDataItem:
+    """
+    Gives a new QBarDataItem made by Qt's copy constructor: a C++
+    QBarDataItem of its own, which Python owns, holding what this one holds.
+    """
+    return QBarDataItem(self)
+
+  def __deepcopy__(self, memo: dict) -> QBarDataItem:
+    """As '__copy__': C++ copies a QBarDataItem whole."""
+    return QBarDataItem(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -200,6 +261,26 @@ class QBarDataItem(CuteMixin, metaclass=MetaCute):
     #  QBarDataItem::QBarDataItem(float value, float angle)
     self._noteCreation(QBarDataItem, lambda: Rituals.call(
         'ritual_ZN12QBarDataItemC1Eff', value, angle,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QBarDataItem) -> None:
+    """
+    Notes what was given, for Qt's 'QBarDataItem::QBarDataItem(const
+    QBarDataItem &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbardataitem.html#QBarDataItem
+
+    Parameters
+    ----------
+
+    other : QBarDataItem
+      Passed on as a value: Qt reads the C++ QBarDataItem, which stays
+      Python's own.
+    """
+    #  QBarDataItem::QBarDataItem(const QBarDataItem &other)
+    self._noteCreation(QBarDataItem, lambda: Rituals.call(
+        'ritual_ZN12QBarDataItemC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

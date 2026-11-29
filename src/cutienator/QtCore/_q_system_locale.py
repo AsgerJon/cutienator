@@ -14,16 +14,23 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from . import QLocale, QVariant
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSystemLocale(CuteMixin, metaclass=MetaCute):
@@ -36,7 +43,9 @@ class QSystemLocale(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSystemLocale that has a ritual and that Python can
   call so far, 2 names in all: 'fallbackLocale', 'fallbackLocaleIndex'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSystemLocale that Python can read are attributes, 1 in all: 'next'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -146,7 +155,9 @@ class QSystemLocale(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QSystemLocale::CurrencyToStringArgument yet. It can
-    be made from Python, in 2 ways; see '__init__'.
+    be made from Python, in 3 ways; see '__init__'. The data members of Qt's
+    QSystemLocale::CurrencyToStringArgument that Python can read are
+    attributes, 2 in all: 'value', 'symbol'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -202,6 +213,14 @@ class QSystemLocale(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSystemLocale::CurrencyToStringArgument, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    value = Field()
+    symbol = Field()
 
     #  Virtual Variables
 
@@ -209,9 +228,71 @@ class QSystemLocale(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @value.GET
+    def _getValue(self) -> QVariant:
+      """
+      Reads Qt's data member 'QVariant
+      QSystemLocale::CurrencyToStringArgument::value' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QSystemLocale::CurrencyToStringArgument. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QVariant
+      #      QSystemLocale::CurrencyToStringArgument::value
+      address = self.uglySide.call(
+          'ritual_get_13QSystemLocale24CurrencyToStringArgument5value',
+      )
+      from . import QVariant
+      return QVariant._cuteInside(address, self)
+
+    @symbol.GET
+    def _getSymbol(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QSystemLocale::CurrencyToStringArgument::symbol'.
+      """
+      #  reads the data member QString
+      #      QSystemLocale::CurrencyToStringArgument::symbol
+      return self.uglySide.call(
+          'ritual_get_13QSystemLocale24CurrencyToStringArgument6symbol',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @value.SET
+    def _setValue(self, value: QVariant) -> None:
+      """
+      Writes Qt's data member 'QVariant
+      QSystemLocale::CurrencyToStringArgument::value'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QVariant
+      if not isinstance(value, QVariant):
+        raise TypeException('value', value, QVariant)
+      #  writes the data member QVariant
+      #      QSystemLocale::CurrencyToStringArgument::value
+      self.uglySide.call(
+          'ritual_set_13QSystemLocale24CurrencyToStringArgument5value',
+          self._valueOf(value),
+      )
+
+    @symbol.SET
+    def _setSymbol(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QSystemLocale::CurrencyToStringArgument::symbol'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('symbol', value, str)
+      #  writes the data member QString
+      #      QSystemLocale::CurrencyToStringArgument::symbol
+      self.uglySide.call(
+          'ritual_set_13QSystemLocale24CurrencyToStringArgument6symbol',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -220,6 +301,18 @@ class QSystemLocale(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> CurrencyToStringArgument:
+      """
+      Gives a new QSystemLocale::CurrencyToStringArgument made by Qt's copy
+      constructor: a C++ QSystemLocale::CurrencyToStringArgument of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QSystemLocale.CurrencyToStringArgument(self)
+
+    def __deepcopy__(self, memo: dict) -> CurrencyToStringArgument:
+      """As '__copy__': C++ copies a QSystemLocale::CurrencyToStringArgument whole."""
+      return QSystemLocale.CurrencyToStringArgument(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -269,6 +362,36 @@ class QSystemLocale(CuteMixin, metaclass=MetaCute):
               'ritual_ZN13QSystemLocale24CurrencyToStringArgumentC1ERK8QVar'
               'iantRK7QString',
               self._valueOf(v), s,
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QSystemLocale.CurrencyToStringArgument,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSystemLocale::CurrencyToStringArgument::CurrencyToStringArgument(
+      const QSystemLocale::CurrencyToStringArgument &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsystemlocale-currencytostringargument.html
+
+      Parameters
+      ----------
+
+      other : QSystemLocale.CurrencyToStringArgument
+        Passed on as a value: Qt reads the C++
+        QSystemLocale::CurrencyToStringArgument, which stays Python's own.
+      """
+      #  QSystemLocale::CurrencyToStringArgument::
+      #      CurrencyToStringArgument(const
+      #      QSystemLocale::CurrencyToStringArgument &other)
+      self._noteCreation(
+          QSystemLocale.CurrencyToStringArgument, lambda: Rituals.call(
+              'ritual_ZN13QSystemLocale24CurrencyToStringArgumentC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -335,12 +458,27 @@ class QSystemLocale(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSystemLocale, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  next = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @next.GET
+  def _getNext(self) -> Optional[QSystemLocale]:
+    """
+    Reads Qt's data member 'QSystemLocale * QSystemLocale::next'.
+    """
+    #  reads the data member QSystemLocale * QSystemLocale::next
+    address = self.uglySide.call('ritual_get_13QSystemLocale4next')
+    return QSystemLocale._cuteAt(address)
 
   def fallbackLocale(self) -> QLocale:
     """
@@ -377,6 +515,19 @@ class QSystemLocale(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @next.SET
+  def _setNext(self, value: QSystemLocale) -> None:
+    """
+    Writes Qt's data member 'QSystemLocale * QSystemLocale::next'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSystemLocale, NoneType)):
+      raise TypeException('next', value, QSystemLocale, NoneType)
+    #  writes the data member QSystemLocale * QSystemLocale::next
+    self.uglySide.call(
+        'ritual_set_13QSystemLocale4next', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,6 +16,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -56,6 +58,8 @@ class QQuickGridMesh(QQuickShaderEffectMesh):
   call so far, 8 names in all: 'metaObject', 'tr', 'validateAttributes',
   'updateGeometry', 'log', 'setResolution', 'resolution',
   'resolutionChanged'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQuickGridMesh that Python can read are
+  attributes, 2 in all: 'm_resolution', 'm_log'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -152,12 +156,39 @@ class QQuickGridMesh(QQuickShaderEffectMesh):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickGridMesh, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_resolution = Field()
+  m_log = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_resolution.GET
+  def _getM_resolution(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QQuickGridMesh::m_resolution' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickGridMesh. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize QQuickGridMesh::m_resolution
+    address = self.uglySide.call('ritual_get_14QQuickGridMesh12m_resolution')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_log.GET
+  def _getM_log(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickGridMesh::m_log'.
+    """
+    #  reads the data member QString QQuickGridMesh::m_log
+    return self.uglySide.call('ritual_get_14QQuickGridMesh5m_log')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -215,6 +246,31 @@ class QQuickGridMesh(QQuickShaderEffectMesh):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_resolution.SET
+  def _setM_resolution(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QQuickGridMesh::m_resolution'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_resolution', value, QSize)
+    #  writes the data member QSize QQuickGridMesh::m_resolution
+    self.uglySide.call(
+        'ritual_set_14QQuickGridMesh12m_resolution', self._valueOf(value),
+    )
+
+  @m_log.SET
+  def _setM_log(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickGridMesh::m_log'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_log', value, str)
+    #  writes the data member QString QQuickGridMesh::m_log
+    self.uglySide.call('ritual_set_14QQuickGridMesh5m_log', value)
 
   @overload(QSize)
   def setResolution(self, res: QSize) -> None:

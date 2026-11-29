@@ -13,6 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtGui import QAccessible, QAccessibleAttributesInterface
 from . import QAccessibleWidget
 
@@ -47,8 +48,8 @@ class QAccessibleWidgetV2(QAccessibleWidget, QAccessibleAttributesInterface):
   -----------
 
   Every function of Qt's QAccessibleWidgetV2 that has a ritual and that
-  Python can call so far, 1 name in all: 'attributeValue'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  Python can call so far, 2 names in all: 'attributeKeys', 'attributeValue'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,8 +59,6 @@ class QAccessibleWidgetV2(QAccessibleWidget, QAccessibleAttributesInterface):
   - Qt's 'void
     *QAccessibleWidgetV2::interface_cast(QAccessible::InterfaceType t)':
     gives 'void', which has no cute class yet.
-  - Qt's 'QList<QAccessible::Attribute> QAccessibleWidgetV2::attributeKeys()
-    const': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -116,6 +115,28 @@ class QAccessibleWidgetV2(QAccessibleWidget, QAccessibleAttributesInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def attributeKeys(self) -> QList[QAccessible.Attribute]:
+    """
+    Calls Qt's 'QList<QAccessible::Attribute>
+    QAccessibleWidgetV2::attributeKeys() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessiblewidgetv2.html#attributeKeys
+
+    Returns
+    -------
+
+    QList[QAccessible.Attribute]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QAccessible::Attribute> QAccessibleWidgetV2::attributeKeys()
+    #      const
+    address = self._callAs(
+        'QAccessibleWidgetV2',
+        'ritual_ZNK19QAccessibleWidgetV213attributeKeysEv',
+    )
+    return QList[QAccessible.Attribute]._cuteOwning(address)
 
   @overload(QAccessible.Attribute)
   def attributeValue(self, key: QAccessible.Attribute) -> QVariant:

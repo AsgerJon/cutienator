@@ -8,6 +8,10 @@
     "ritual_ZN25QPhysicsCommandSetDensityD1Ev": ["nothing", "address"],
     "ritual_ZN25QPhysicsCommandSetDensity7executeERK17QDynamicRigidBodyRN5physx11PxRigidBodyE": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_25QPhysicsCommandSetDensity7density": ["float", "address"],
+    "ritual_set_25QPhysicsCommandSetDensity7density": [
+      "nothing", "address", "float"
     ]
   }
 }

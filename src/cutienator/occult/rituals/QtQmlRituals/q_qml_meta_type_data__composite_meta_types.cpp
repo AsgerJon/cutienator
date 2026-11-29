@@ -13,3 +13,55 @@ void ritual_ZN16QQmlMetaTypeData18CompositeMetaTypesD1Ev(
     QQmlMetaTypeData::CompositeMetaTypes *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlMetaTypeData::CompositeMetaTypes::CompositeMetaTypes()
+extern "C" Q_DECL_EXPORT
+QQmlMetaTypeData::CompositeMetaTypes *ritual_ZN16QQmlMetaTypeData18CompositeMetaTypesC1Ev() {
+  return new QQmlMetaTypeData::CompositeMetaTypes();
+}
+
+//  QQmlMetaTypeData::CompositeMetaTypes::CompositeMetaTypes(const
+//      QQmlMetaTypeData::CompositeMetaTypes &other)
+extern "C" Q_DECL_EXPORT
+QQmlMetaTypeData::CompositeMetaTypes *ritual_ZN16QQmlMetaTypeData18CompositeMetaTypesC1ERKS0_(
+    const QQmlMetaTypeData::CompositeMetaTypes *other) {
+  return new QQmlMetaTypeData::CompositeMetaTypes(*other);
+}
+
+//  reads the data member QQmlMetaTypeInterface *
+//      QQmlMetaTypeData::CompositeMetaTypes::type
+extern "C" Q_DECL_EXPORT
+QQmlMetaTypeInterface *ritual_get_16QQmlMetaTypeData18CompositeMetaTypes4type(
+    QQmlMetaTypeData::CompositeMetaTypes *self) {
+  return self->type;
+}
+
+//  writes the data member QQmlMetaTypeInterface *
+//      QQmlMetaTypeData::CompositeMetaTypes::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlMetaTypeData18CompositeMetaTypes4type(
+    QQmlMetaTypeData::CompositeMetaTypes *self,
+    QQmlMetaTypeInterface *value) {
+  self->type = value;
+}
+
+//  reads the data member QQmlListMetaTypeInterface *
+//      QQmlMetaTypeData::CompositeMetaTypes::listType
+extern "C" Q_DECL_EXPORT
+QQmlListMetaTypeInterface *ritual_get_16QQmlMetaTypeData18CompositeMetaTypes8listType(
+    QQmlMetaTypeData::CompositeMetaTypes *self) {
+  return self->listType;
+}
+
+//  writes the data member QQmlListMetaTypeInterface *
+//      QQmlMetaTypeData::CompositeMetaTypes::listType
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlMetaTypeData18CompositeMetaTypes8listType(
+    QQmlMetaTypeData::CompositeMetaTypes *self,
+    QQmlListMetaTypeInterface *value) {
+  self->listType = value;
+}

@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,8 +47,10 @@ class QAspectJobPrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's Qt3DCore::QAspectJobPrivate that has a ritual and
   that Python can call so far, 4 names in all: 'get', 'isRequired',
-  'postFrame', 'clearDependencies'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'postFrame', 'clearDependencies'. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's Qt3DCore::QAspectJobPrivate that
+  Python can read are attributes, 2 in all: 'm_jobId', 'm_jobName'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -146,12 +151,43 @@ class QAspectJobPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::QAspectJobPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_jobId = Field()
+  m_jobName = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_jobId.GET
+  def _getM_jobId(self) -> Qt3DCore.JobId:
+    """
+    Reads Qt's data member 'Qt3DCore::JobId
+    Qt3DCore::QAspectJobPrivate::m_jobId' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    Qt3DCore::QAspectJobPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member JobId Qt3DCore::QAspectJobPrivate::m_jobId
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore17QAspectJobPrivate7m_jobId',
+    )
+    return Qt3DCore.JobId._cuteInside(address, self)
+
+  @m_jobName.GET
+  def _getM_jobName(self) -> str:
+    """
+    Reads Qt's data member 'QString Qt3DCore::QAspectJobPrivate::m_jobName'.
+    """
+    #  reads the data member QString Qt3DCore::QAspectJobPrivate::m_jobName
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore17QAspectJobPrivate9m_jobName',
+    )
 
   def isRequired(self) -> bool:
     """
@@ -170,6 +206,34 @@ class QAspectJobPrivate(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_jobId.SET
+  def _setM_jobId(self, value: Qt3DCore.JobId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::JobId
+    Qt3DCore::QAspectJobPrivate::m_jobId'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.JobId):
+      raise TypeException('m_jobId', value, Qt3DCore.JobId)
+    #  writes the data member JobId Qt3DCore::QAspectJobPrivate::m_jobId
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore17QAspectJobPrivate7m_jobId',
+        self._valueOf(value),
+    )
+
+  @m_jobName.SET
+  def _setM_jobName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString Qt3DCore::QAspectJobPrivate::m_jobName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_jobName', value, str)
+    #  writes the data member QString Qt3DCore::QAspectJobPrivate::m_jobName
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore17QAspectJobPrivate9m_jobName', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -177,6 +241,18 @@ class QAspectJobPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QAspectJobPrivate:
+    """
+    Gives a new Qt3DCore::QAspectJobPrivate made by Qt's copy constructor: a
+    C++ Qt3DCore::QAspectJobPrivate of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QAspectJobPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QAspectJobPrivate:
+    """As '__copy__': C++ copies a Qt3DCore::QAspectJobPrivate whole."""
+    return QAspectJobPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -195,6 +271,30 @@ class QAspectJobPrivate(CuteMixin, metaclass=MetaCute):
     #  Qt3DCore::QAspectJobPrivate::QAspectJobPrivate()
     self._noteCreation(QAspectJobPrivate, lambda: Rituals.call(
         'ritual_ZN8Qt3DCore17QAspectJobPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QAspectJobPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::QAspectJobPrivate::QAspectJobPrivate(const
+    Qt3DCore::QAspectJobPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qaspectjobprivate.html#QAspectJobPrivate
+
+    Parameters
+    ----------
+
+    other : QAspectJobPrivate
+      Passed on as a value: Qt reads the C++ Qt3DCore::QAspectJobPrivate,
+      which stays Python's own.
+    """
+    #  Qt3DCore::QAspectJobPrivate::QAspectJobPrivate(const
+    #      Qt3DCore::QAspectJobPrivate &other)
+    self._noteCreation(QAspectJobPrivate, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore17QAspectJobPrivateC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

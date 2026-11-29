@@ -10,6 +10,32 @@
       "address", "address", "address"
     ],
     "ritual_ZN19QStyleOptionToolBarC1Ei": ["address", "int"],
-    "ritual_ZN19QStyleOptionToolBarD1Ev": ["nothing", "address"]
+    "ritual_ZN19QStyleOptionToolBarD1Ev": ["nothing", "address"],
+    "ritual_get_19QStyleOptionToolBar14positionOfLine": ["int", "address"],
+    "ritual_set_19QStyleOptionToolBar14positionOfLine": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QStyleOptionToolBar18positionWithinLine": [
+      "int", "address"
+    ],
+    "ritual_set_19QStyleOptionToolBar18positionWithinLine": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QStyleOptionToolBar11toolBarArea": ["int", "address"],
+    "ritual_set_19QStyleOptionToolBar11toolBarArea": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QStyleOptionToolBar8features": ["int", "address"],
+    "ritual_set_19QStyleOptionToolBar8features": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QStyleOptionToolBar9lineWidth": ["int", "address"],
+    "ritual_set_19QStyleOptionToolBar9lineWidth": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QStyleOptionToolBar12midLineWidth": ["int", "address"],
+    "ritual_set_19QStyleOptionToolBar12midLineWidth": [
+      "nothing", "address", "int"
+    ]
   }
 }

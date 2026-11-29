@@ -128,3 +128,75 @@ bool ritual_take_Qt3DRender_Render_UpdateLevelOfDetailJob(
     void *call) {
   return static_cast<CuteQt3DRender_Render_UpdateLevelOfDetailJob *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member NodeManagers *
+//      Qt3DRender::Render::UpdateLevelOfDetailJob::m_manager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::NodeManagers *ritual_get_10Qt3DRender6Render22UpdateLevelOfDetailJob9m_manager(
+    Qt3DRender::Render::UpdateLevelOfDetailJob *self) {
+  return self->m_manager;
+}
+
+//  writes the data member NodeManagers *
+//      Qt3DRender::Render::UpdateLevelOfDetailJob::m_manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render22UpdateLevelOfDetailJob9m_manager(
+    Qt3DRender::Render::UpdateLevelOfDetailJob *self,
+    Qt3DRender::Render::NodeManagers *value) {
+  self->m_manager = value;
+}
+
+//  reads the data member FrameGraphNode *
+//      Qt3DRender::Render::UpdateLevelOfDetailJob::m_frameGraphRoot
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::FrameGraphNode *ritual_get_10Qt3DRender6Render22UpdateLevelOfDetailJob16m_frameGraphRoot(
+    Qt3DRender::Render::UpdateLevelOfDetailJob *self) {
+  return self->m_frameGraphRoot;
+}
+
+//  writes the data member FrameGraphNode *
+//      Qt3DRender::Render::UpdateLevelOfDetailJob::m_frameGraphRoot
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render22UpdateLevelOfDetailJob16m_frameGraphRoot(
+    Qt3DRender::Render::UpdateLevelOfDetailJob *self,
+    Qt3DRender::Render::FrameGraphNode *value) {
+  self->m_frameGraphRoot = value;
+}
+
+//  reads the data member Entity *
+//      Qt3DRender::Render::UpdateLevelOfDetailJob::m_root
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::Entity *ritual_get_10Qt3DRender6Render22UpdateLevelOfDetailJob6m_root(
+    Qt3DRender::Render::UpdateLevelOfDetailJob *self) {
+  return self->m_root;
+}
+
+//  writes the data member Entity *
+//      Qt3DRender::Render::UpdateLevelOfDetailJob::m_root
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render22UpdateLevelOfDetailJob6m_root(
+    Qt3DRender::Render::UpdateLevelOfDetailJob *self,
+    Qt3DRender::Render::Entity *value) {
+  self->m_root = value;
+}
+
+//  reads the data member double
+//      Qt3DRender::Render::UpdateLevelOfDetailJob::m_filterValue
+extern "C" Q_DECL_EXPORT
+double ritual_get_10Qt3DRender6Render22UpdateLevelOfDetailJob13m_filterValue(
+    Qt3DRender::Render::UpdateLevelOfDetailJob *self) {
+  return self->m_filterValue;
+}
+
+//  writes the data member double
+//      Qt3DRender::Render::UpdateLevelOfDetailJob::m_filterValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render22UpdateLevelOfDetailJob13m_filterValue(
+    Qt3DRender::Render::UpdateLevelOfDetailJob *self,
+    double value) {
+  self->m_filterValue = value;
+}

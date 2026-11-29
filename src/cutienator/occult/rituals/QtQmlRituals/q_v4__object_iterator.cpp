@@ -56,3 +56,75 @@ QV4::ReturnedValue ritual_ZN3QV414ObjectIterator24nextPropertyNameAsStringEv(
     QV4::ObjectIterator *self) {
   return self->nextPropertyNameAsString();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::ObjectIterator::ObjectIterator(const QV4::ObjectIterator &other)
+extern "C" Q_DECL_EXPORT
+QV4::ObjectIterator *ritual_ZN3QV414ObjectIteratorC1ERKS0_(
+    const QV4::ObjectIterator *other) {
+  return new QV4::ObjectIterator(*other);
+}
+
+//  reads the data member ExecutionEngine * QV4::ObjectIterator::engine
+extern "C" Q_DECL_EXPORT
+QV4::ExecutionEngine *ritual_get_3QV414ObjectIterator6engine(
+    QV4::ObjectIterator *self) {
+  return self->engine;
+}
+
+//  writes the data member ExecutionEngine * QV4::ObjectIterator::engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV414ObjectIterator6engine(
+    QV4::ObjectIterator *self,
+    QV4::ExecutionEngine *value) {
+  self->engine = value;
+}
+
+//  reads the data member Object * QV4::ObjectIterator::object
+extern "C" Q_DECL_EXPORT
+QV4::Object *ritual_get_3QV414ObjectIterator6object(
+    QV4::ObjectIterator *self) {
+  return self->object;
+}
+
+//  writes the data member Object * QV4::ObjectIterator::object
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV414ObjectIterator6object(
+    QV4::ObjectIterator *self,
+    QV4::Object *value) {
+  self->object = value;
+}
+
+//  reads the data member OwnPropertyKeyIterator *
+//      QV4::ObjectIterator::iterator
+extern "C" Q_DECL_EXPORT
+QV4::OwnPropertyKeyIterator *ritual_get_3QV414ObjectIterator8iterator(
+    QV4::ObjectIterator *self) {
+  return self->iterator;
+}
+
+//  writes the data member OwnPropertyKeyIterator *
+//      QV4::ObjectIterator::iterator
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV414ObjectIterator8iterator(
+    QV4::ObjectIterator *self,
+    QV4::OwnPropertyKeyIterator *value) {
+  self->iterator = value;
+}
+
+//  reads the data member uint QV4::ObjectIterator::flags
+extern "C" Q_DECL_EXPORT
+uint ritual_get_3QV414ObjectIterator5flags(QV4::ObjectIterator *self) {
+  return self->flags;
+}
+
+//  writes the data member uint QV4::ObjectIterator::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV414ObjectIterator5flags(
+    QV4::ObjectIterator *self,
+    uint value) {
+  self->flags = value;
+}

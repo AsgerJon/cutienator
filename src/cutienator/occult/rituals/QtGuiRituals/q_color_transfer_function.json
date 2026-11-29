@@ -40,6 +40,39 @@
     "ritual_ZNK22QColorTransferFunction11updateHintsEv": [
       "nothing", "address"
     ],
-    "ritual_ZN22QColorTransferFunctionD1Ev": ["nothing", "address"]
+    "ritual_ZN22QColorTransferFunctionD1Ev": ["nothing", "address"],
+    "ritual_ZN22QColorTransferFunctionC1ERKS_": ["address", "address"],
+    "ritual_get_22QColorTransferFunction3m_a": ["float", "address"],
+    "ritual_set_22QColorTransferFunction3m_a": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_22QColorTransferFunction3m_b": ["float", "address"],
+    "ritual_set_22QColorTransferFunction3m_b": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_22QColorTransferFunction3m_c": ["float", "address"],
+    "ritual_set_22QColorTransferFunction3m_c": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_22QColorTransferFunction3m_d": ["float", "address"],
+    "ritual_set_22QColorTransferFunction3m_d": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_22QColorTransferFunction3m_e": ["float", "address"],
+    "ritual_set_22QColorTransferFunction3m_e": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_22QColorTransferFunction3m_f": ["float", "address"],
+    "ritual_set_22QColorTransferFunction3m_f": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_22QColorTransferFunction3m_g": ["float", "address"],
+    "ritual_set_22QColorTransferFunction3m_g": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_22QColorTransferFunction7m_flags": ["int", "address"],
+    "ritual_set_22QColorTransferFunction7m_flags": [
+      "nothing", "address", "int"
+    ]
   }
 }

@@ -11,10 +11,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
 from ..occult import Rituals
+from ..QtCore import Qt
 from . import QStyleOption
 
 
@@ -34,7 +37,10 @@ class QStyleOptionHeader(QStyleOption):
   -----------
 
   No function of Qt's QStyleOptionHeader yet. It can be made from Python, in
-  3 ways; see '__init__'.
+  3 ways; see '__init__'. The data members of Qt's QStyleOptionHeader that
+  Python can read are attributes, 9 in all: 'section', 'text',
+  'textAlignment', 'icon', 'iconAlignment', 'position', 'selectedPosition',
+  'sortIndicator', 'orientation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -138,6 +144,20 @@ class QStyleOptionHeader(QStyleOption):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStyleOptionHeader, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  section = Field()
+  text = Field()
+  textAlignment = Field()
+  icon = Field()
+  iconAlignment = Field()
+  position = Field()
+  selectedPosition = Field()
+  sortIndicator = Field()
+  orientation = Field()
 
   #  Virtual Variables
 
@@ -145,9 +165,225 @@ class QStyleOptionHeader(QStyleOption):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @section.GET
+  def _getSection(self) -> int:
+    """
+    Reads Qt's data member 'int QStyleOptionHeader::section'.
+    """
+    #  reads the data member int QStyleOptionHeader::section
+    return self.uglySide.call('ritual_get_18QStyleOptionHeader7section')
+
+  @text.GET
+  def _getText(self) -> str:
+    """
+    Reads Qt's data member 'QString QStyleOptionHeader::text'.
+    """
+    #  reads the data member QString QStyleOptionHeader::text
+    return self.uglySide.call('ritual_get_18QStyleOptionHeader4text')
+
+  @textAlignment.GET
+  def _getTextAlignment(self) -> Qt.Alignment:
+    """
+    Reads Qt's data member 'Qt::Alignment QStyleOptionHeader::textAlignment'.
+    """
+    #  reads the data member Qt::Alignment QStyleOptionHeader::textAlignment
+    return Qt.Alignment(self.uglySide.call(
+        'ritual_get_18QStyleOptionHeader13textAlignment',
+    ))
+
+  @icon.GET
+  def _getIcon(self) -> QIcon:
+    """
+    Reads Qt's data member 'QIcon QStyleOptionHeader::icon' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QStyleOptionHeader. It keeps this object alive while it is held.
+    """
+    #  reads the data member QIcon QStyleOptionHeader::icon
+    address = self.uglySide.call('ritual_get_18QStyleOptionHeader4icon')
+    from ..QtGui import QIcon
+    return QIcon._cuteInside(address, self)
+
+  @iconAlignment.GET
+  def _getIconAlignment(self) -> Qt.Alignment:
+    """
+    Reads Qt's data member 'Qt::Alignment QStyleOptionHeader::iconAlignment'.
+    """
+    #  reads the data member Qt::Alignment QStyleOptionHeader::iconAlignment
+    return Qt.Alignment(self.uglySide.call(
+        'ritual_get_18QStyleOptionHeader13iconAlignment',
+    ))
+
+  @position.GET
+  def _getPosition(self) -> SectionPosition:
+    """
+    Reads Qt's data member 'QStyleOptionHeader::SectionPosition
+    QStyleOptionHeader::position'.
+    """
+    #  reads the data member SectionPosition QStyleOptionHeader::position
+    return QStyleOptionHeader.SectionPosition(self.uglySide.call(
+        'ritual_get_18QStyleOptionHeader8position',
+    ))
+
+  @selectedPosition.GET
+  def _getSelectedPosition(self) -> SelectedPosition:
+    """
+    Reads Qt's data member 'QStyleOptionHeader::SelectedPosition
+    QStyleOptionHeader::selectedPosition'.
+    """
+    #  reads the data member SelectedPosition
+    #      QStyleOptionHeader::selectedPosition
+    return QStyleOptionHeader.SelectedPosition(self.uglySide.call(
+        'ritual_get_18QStyleOptionHeader16selectedPosition',
+    ))
+
+  @sortIndicator.GET
+  def _getSortIndicator(self) -> SortIndicator:
+    """
+    Reads Qt's data member 'QStyleOptionHeader::SortIndicator
+    QStyleOptionHeader::sortIndicator'.
+    """
+    #  reads the data member SortIndicator QStyleOptionHeader::sortIndicator
+    return QStyleOptionHeader.SortIndicator(self.uglySide.call(
+        'ritual_get_18QStyleOptionHeader13sortIndicator',
+    ))
+
+  @orientation.GET
+  def _getOrientation(self) -> Qt.Orientation:
+    """
+    Reads Qt's data member 'Qt::Orientation QStyleOptionHeader::orientation'.
+    """
+    #  reads the data member Qt::Orientation QStyleOptionHeader::orientation
+    return Qt.Orientation(self.uglySide.call(
+        'ritual_get_18QStyleOptionHeader11orientation',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @section.SET
+  def _setSection(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStyleOptionHeader::section'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('section', value, int)
+    #  writes the data member int QStyleOptionHeader::section
+    self.uglySide.call('ritual_set_18QStyleOptionHeader7section', value)
+
+  @text.SET
+  def _setText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QStyleOptionHeader::text'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('text', value, str)
+    #  writes the data member QString QStyleOptionHeader::text
+    self.uglySide.call('ritual_set_18QStyleOptionHeader4text', value)
+
+  @textAlignment.SET
+  def _setTextAlignment(self, value: Qt.Alignment) -> None:
+    """
+    Writes Qt's data member 'Qt::Alignment
+    QStyleOptionHeader::textAlignment'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Alignment):
+      raise TypeException('textAlignment', value, Qt.Alignment)
+    #  writes the data member Qt::Alignment QStyleOptionHeader::textAlignment
+    self.uglySide.call(
+        'ritual_set_18QStyleOptionHeader13textAlignment', value.value,
+    )
+
+  @icon.SET
+  def _setIcon(self, value: QIcon) -> None:
+    """
+    Writes Qt's data member 'QIcon QStyleOptionHeader::icon'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QIcon
+    if not isinstance(value, QIcon):
+      raise TypeException('icon', value, QIcon)
+    #  writes the data member QIcon QStyleOptionHeader::icon
+    self.uglySide.call(
+        'ritual_set_18QStyleOptionHeader4icon', self._valueOf(value),
+    )
+
+  @iconAlignment.SET
+  def _setIconAlignment(self, value: Qt.Alignment) -> None:
+    """
+    Writes Qt's data member 'Qt::Alignment
+    QStyleOptionHeader::iconAlignment'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Alignment):
+      raise TypeException('iconAlignment', value, Qt.Alignment)
+    #  writes the data member Qt::Alignment QStyleOptionHeader::iconAlignment
+    self.uglySide.call(
+        'ritual_set_18QStyleOptionHeader13iconAlignment', value.value,
+    )
+
+  @position.SET
+  def _setPosition(self, value: SectionPosition) -> None:
+    """
+    Writes Qt's data member 'QStyleOptionHeader::SectionPosition
+    QStyleOptionHeader::position'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyleOptionHeader.SectionPosition):
+      raise TypeException(
+          'position', value, QStyleOptionHeader.SectionPosition)
+    #  writes the data member SectionPosition QStyleOptionHeader::position
+    self.uglySide.call(
+        'ritual_set_18QStyleOptionHeader8position', value.value,
+    )
+
+  @selectedPosition.SET
+  def _setSelectedPosition(self, value: SelectedPosition) -> None:
+    """
+    Writes Qt's data member 'QStyleOptionHeader::SelectedPosition
+    QStyleOptionHeader::selectedPosition'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyleOptionHeader.SelectedPosition):
+      raise TypeException(
+          'selectedPosition', value, QStyleOptionHeader.SelectedPosition)
+    #  writes the data member SelectedPosition
+    #      QStyleOptionHeader::selectedPosition
+    self.uglySide.call(
+        'ritual_set_18QStyleOptionHeader16selectedPosition', value.value,
+    )
+
+  @sortIndicator.SET
+  def _setSortIndicator(self, value: SortIndicator) -> None:
+    """
+    Writes Qt's data member 'QStyleOptionHeader::SortIndicator
+    QStyleOptionHeader::sortIndicator'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyleOptionHeader.SortIndicator):
+      raise TypeException(
+          'sortIndicator', value, QStyleOptionHeader.SortIndicator)
+    #  writes the data member SortIndicator QStyleOptionHeader::sortIndicator
+    self.uglySide.call(
+        'ritual_set_18QStyleOptionHeader13sortIndicator', value.value,
+    )
+
+  @orientation.SET
+  def _setOrientation(self, value: Qt.Orientation) -> None:
+    """
+    Writes Qt's data member 'Qt::Orientation
+    QStyleOptionHeader::orientation'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Orientation):
+      raise TypeException('orientation', value, Qt.Orientation)
+    #  writes the data member Qt::Orientation QStyleOptionHeader::orientation
+    self.uglySide.call(
+        'ritual_set_18QStyleOptionHeader11orientation', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -156,6 +392,18 @@ class QStyleOptionHeader(QStyleOption):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStyleOptionHeader:
+    """
+    Gives a new QStyleOptionHeader made by Qt's copy constructor: a C++
+    QStyleOptionHeader of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QStyleOptionHeader(self)
+
+  def __deepcopy__(self, memo: dict) -> QStyleOptionHeader:
+    """As '__copy__': C++ copies a QStyleOptionHeader whole."""
+    return QStyleOptionHeader(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

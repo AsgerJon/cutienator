@@ -111,3 +111,77 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QColorTransferTableD1Ev(QColorTransferTable *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QColorTransferTable::QColorTransferTable(const QColorTransferTable
+//      &other)
+extern "C" Q_DECL_EXPORT
+QColorTransferTable *ritual_ZN19QColorTransferTableC1ERKS_(
+    const QColorTransferTable *other) {
+  return new QColorTransferTable(*other);
+}
+
+//  reads the data member Type QColorTransferTable::m_type
+extern "C" Q_DECL_EXPORT
+QColorTransferTable::Type ritual_get_19QColorTransferTable6m_type(
+    QColorTransferTable *self) {
+  return self->m_type;
+}
+
+//  writes the data member Type QColorTransferTable::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QColorTransferTable6m_type(
+    QColorTransferTable *self,
+    QColorTransferTable::Type value) {
+  self->m_type = value;
+}
+
+//  reads the data member uint32_t QColorTransferTable::m_tableSize
+extern "C" Q_DECL_EXPORT
+uint32_t ritual_get_19QColorTransferTable11m_tableSize(
+    QColorTransferTable *self) {
+  return self->m_tableSize;
+}
+
+//  writes the data member uint32_t QColorTransferTable::m_tableSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QColorTransferTable11m_tableSize(
+    QColorTransferTable *self,
+    uint32_t value) {
+  self->m_tableSize = value;
+}
+
+//  reads the data member QList<uint8_t> QColorTransferTable::m_table8
+extern "C" Q_DECL_EXPORT
+QList<unsigned char> *ritual_get_19QColorTransferTable8m_table8(
+    QColorTransferTable *self) {
+  return &self->m_table8;
+}
+
+//  writes the data member QList<uint8_t> QColorTransferTable::m_table8
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QColorTransferTable8m_table8(
+    QColorTransferTable *self,
+    const QList<unsigned char> *value) {
+  self->m_table8 = *value;
+}
+
+//  reads the data member QList<uint16_t> QColorTransferTable::m_table16
+extern "C" Q_DECL_EXPORT
+QList<unsigned short> *ritual_get_19QColorTransferTable9m_table16(
+    QColorTransferTable *self) {
+  return &self->m_table16;
+}
+
+//  writes the data member QList<uint16_t> QColorTransferTable::m_table16
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QColorTransferTable9m_table16(
+    QColorTransferTable *self,
+    const QList<unsigned short> *value) {
+  self->m_table16 = *value;
+}

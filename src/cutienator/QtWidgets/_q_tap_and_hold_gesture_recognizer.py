@@ -70,7 +70,7 @@ class QTapAndHoldGestureRecognizer(QGestureRecognizer):
   What has no ritual
   ------------------
 
-  1 of the 5 functions Qt declares: 1 leans on 'QTapAndHoldGestureRecognizer.
+  2 of the 6 functions Qt declares: 2 leans on 'QTapAndHoldGestureRecognizer.
 
   What to expect
   --------------
@@ -142,10 +142,15 @@ class QTapAndHoldGestureRecognizer(QGestureRecognizer):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QTapAndHoldGestureRecognizer::QTapAndHoldGestureRecognizer()':
-    leans on 'QTapAndHoldGestureRecognizer::recognize(QGesture*, QObject*,
-    QEvent*)', which Qt's source does not mark for use from outside Qt and
-    has no code for that could be taken.
+    - Qt's 'QTapAndHoldGestureRecognizer::QTapAndHoldGestureRecognizer()':
+      leans on 'QTapAndHoldGestureRecognizer::recognize(QGesture*, QObject*,
+      QEvent*)', which Qt's source does not mark for use from outside Qt and
+      has no code for that could be taken.
+    - Qt's 'QTapAndHoldGestureRecognizer::QTapAndHoldGestureRecognizer(const
+      QTapAndHoldGestureRecognizer &other)': leans on
+      'QTapAndHoldGestureRecognizer::recognize(QGesture*, QObject*,
+      QEvent*)', which Qt's source does not mark for use from outside Qt and
+      has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QTapAndHoldGestureRecognizer.__init__' has no cute function yet. "
@@ -153,7 +158,12 @@ class QTapAndHoldGestureRecognizer(QGestureRecognizer):
         "'QTapAndHoldGestureRecognizer::QTapAndHoldGestureRecognizer()': "
         "leans on 'QTapAndHoldGestureRecognizer::recognize(QGesture*, "
         "QObject*, QEvent*)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+        "outside Qt and has no code for that could be taken. Qt's "
+        "'QTapAndHoldGestureRecognizer::QTapAndHoldGestureRecognizer(const "
+        "QTapAndHoldGestureRecognizer &other)': leans on "
+        "'QTapAndHoldGestureRecognizer::recognize(QGesture*, QObject*, "
+        "QEvent*)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

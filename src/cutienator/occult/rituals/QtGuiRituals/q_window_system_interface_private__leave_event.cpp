@@ -20,3 +20,15 @@ void ritual_ZN29QWindowSystemInterfacePrivate10LeaveEventD1Ev(
     QWindowSystemInterfacePrivate::LeaveEvent *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWindowSystemInterfacePrivate::LeaveEvent::LeaveEvent(const
+//      QWindowSystemInterfacePrivate::LeaveEvent &other)
+extern "C" Q_DECL_EXPORT
+QWindowSystemInterfacePrivate::LeaveEvent *ritual_ZN29QWindowSystemInterfacePrivate10LeaveEventC1ERKS0_(
+    const QWindowSystemInterfacePrivate::LeaveEvent *other) {
+  return new QWindowSystemInterfacePrivate::LeaveEvent(*other);
+}

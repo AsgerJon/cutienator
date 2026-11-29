@@ -19,6 +19,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtWidgets import QGraphicsItem
 from . import PolarChartAxisAngular
 
@@ -51,9 +52,9 @@ class PolarChartCategoryAxisAngular(PolarChartAxisAngular):
   -----------
 
   Every function of Qt's PolarChartCategoryAxisAngular that has a ritual and
-  that Python can call so far, 3 names in all: 'metaObject', 'tr',
-  'handleCategoriesChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  that Python can call so far, 5 names in all: 'metaObject', 'tr',
+  'calculateLayout', 'createAxisLabels', 'handleCategoriesChanged'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,11 +65,6 @@ class PolarChartCategoryAxisAngular(PolarChartAxisAngular):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'PolarChartCategoryAxisAngular::~PolarChartCategoryAxisAngular()':
     the destructor: Python never removes a C++ PolarChartCategoryAxisAngular.
-  - Qt's 'QList<qreal> PolarChartCategoryAxisAngular::calculateLayout()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'void PolarChartCategoryAxisAngular::createAxisLabels(const
-    QList<qreal> &layout)': names 'QList<qreal>', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -187,6 +183,26 @@ class PolarChartCategoryAxisAngular(PolarChartAxisAngular):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  def calculateLayout(self) -> QList[float]:
+    """
+    Calls Qt's 'QList<qreal> PolarChartCategoryAxisAngular::calculateLayout()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/polarchartcategoryaxisangular.html#calculateLayout
+
+    Returns
+    -------
+
+    QList[float]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<qreal> PolarChartCategoryAxisAngular::calculateLayout() const
+    address = self.uglySide.call(
+        'ritual_ZNK29PolarChartCategoryAxisAngular15calculateLayoutEv',
+    )
+    return QList[float]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -259,6 +275,31 @@ class PolarChartCategoryAxisAngular(PolarChartAxisAngular):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QList[float])
+  def createAxisLabels(self, layout: QList[float]) -> None:
+    """
+    Calls Qt's 'void PolarChartCategoryAxisAngular::createAxisLabels(const
+    QList<qreal> &layout)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/polarchartcategoryaxisangular.html
+
+    Parameters
+    ----------
+
+    layout : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void PolarChartCategoryAxisAngular::createAxisLabels(const
+    #      QList<qreal> &layout)
+    self.uglySide.call(
+        'ritual_ZN29PolarChartCategoryAxisAngular16createAxisLabelsERK5QLis'
+        'tIdE',
+        self._valueOf(layout),
+    )
 
   def handleCategoriesChanged(self) -> None:
     """

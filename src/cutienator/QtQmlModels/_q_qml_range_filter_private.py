@@ -14,6 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..occult import Rituals
 from . import QQmlRoleFilterPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -35,8 +40,11 @@ class QQmlRangeFilterPrivate(QQmlRoleFilterPrivate):
   -----------
 
   Every function of Qt's QQmlRangeFilterPrivate that has a ritual and that
-  Python can call so far, 1 name in all: 'q_func'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 1 name in all: 'q_func'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlRangeFilterPrivate that Python can read are attributes, 4 in all:
+  'm_minimum', 'm_maximum', 'm_minimumInclusive', 'm_maximumInclusive'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +83,15 @@ class QQmlRangeFilterPrivate(QQmlRoleFilterPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlRangeFilterPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_minimum = Field()
+  m_maximum = Field()
+  m_minimumInclusive = Field()
+  m_maximumInclusive = Field()
 
   #  Virtual Variables
 
@@ -82,9 +99,117 @@ class QQmlRangeFilterPrivate(QQmlRoleFilterPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_minimum.GET
+  def _getM_minimum(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QQmlRangeFilterPrivate::m_minimum' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlRangeFilterPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVariant QQmlRangeFilterPrivate::m_minimum
+    address = self.uglySide.call(
+        'ritual_get_22QQmlRangeFilterPrivate9m_minimum',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @m_maximum.GET
+  def _getM_maximum(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QQmlRangeFilterPrivate::m_maximum' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlRangeFilterPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVariant QQmlRangeFilterPrivate::m_maximum
+    address = self.uglySide.call(
+        'ritual_get_22QQmlRangeFilterPrivate9m_maximum',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @m_minimumInclusive.GET
+  def _getM_minimumInclusive(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlRangeFilterPrivate::m_minimumInclusive'.
+    """
+    #  reads the data member bool QQmlRangeFilterPrivate::m_minimumInclusive
+    return self.uglySide.call(
+        'ritual_get_22QQmlRangeFilterPrivate18m_minimumInclusive',
+    )
+
+  @m_maximumInclusive.GET
+  def _getM_maximumInclusive(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlRangeFilterPrivate::m_maximumInclusive'.
+    """
+    #  reads the data member bool QQmlRangeFilterPrivate::m_maximumInclusive
+    return self.uglySide.call(
+        'ritual_get_22QQmlRangeFilterPrivate18m_maximumInclusive',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_minimum.SET
+  def _setM_minimum(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QQmlRangeFilterPrivate::m_minimum'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_minimum', value, QVariant)
+    #  writes the data member QVariant QQmlRangeFilterPrivate::m_minimum
+    self.uglySide.call(
+        'ritual_set_22QQmlRangeFilterPrivate9m_minimum',
+        self._valueOf(value),
+    )
+
+  @m_maximum.SET
+  def _setM_maximum(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QQmlRangeFilterPrivate::m_maximum'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_maximum', value, QVariant)
+    #  writes the data member QVariant QQmlRangeFilterPrivate::m_maximum
+    self.uglySide.call(
+        'ritual_set_22QQmlRangeFilterPrivate9m_maximum',
+        self._valueOf(value),
+    )
+
+  @m_minimumInclusive.SET
+  def _setM_minimumInclusive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlRangeFilterPrivate::m_minimumInclusive'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_minimumInclusive', value, bool)
+    #  writes the data member bool QQmlRangeFilterPrivate::m_minimumInclusive
+    self.uglySide.call(
+        'ritual_set_22QQmlRangeFilterPrivate18m_minimumInclusive', value,
+    )
+
+  @m_maximumInclusive.SET
+  def _setM_maximumInclusive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlRangeFilterPrivate::m_maximumInclusive'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_maximumInclusive', value, bool)
+    #  writes the data member bool QQmlRangeFilterPrivate::m_maximumInclusive
+    self.uglySide.call(
+        'ritual_set_22QQmlRangeFilterPrivate18m_maximumInclusive', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,6 +222,21 @@ class QQmlRangeFilterPrivate(QQmlRoleFilterPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlRangeFilterPrivate::QQmlRangeFilterPrivate()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlrangefilterprivate.html#QQmlRangeFilterPrivate
+    """
+    #  QQmlRangeFilterPrivate::QQmlRangeFilterPrivate()
+    self._noteCreation(QQmlRangeFilterPrivate, lambda: Rituals.call(
+        'ritual_ZN22QQmlRangeFilterPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

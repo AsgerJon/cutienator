@@ -137,3 +137,36 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QPaintEngineStateD1Ev(QPaintEngineState *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPaintEngineState::QPaintEngineState()
+extern "C" Q_DECL_EXPORT
+QPaintEngineState *ritual_ZN17QPaintEngineStateC1Ev() {
+  return new QPaintEngineState();
+}
+
+//  QPaintEngineState::QPaintEngineState(const QPaintEngineState &other)
+extern "C" Q_DECL_EXPORT
+QPaintEngineState *ritual_ZN17QPaintEngineStateC1ERKS_(
+    const QPaintEngineState *other) {
+  return new QPaintEngineState(*other);
+}
+
+//  reads the data member QPaintEngine::DirtyFlags
+//      QPaintEngineState::dirtyFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QPaintEngineState10dirtyFlags(QPaintEngineState *self) {
+  return static_cast<int>(self->dirtyFlags.toInt());
+}
+
+//  writes the data member QPaintEngine::DirtyFlags
+//      QPaintEngineState::dirtyFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPaintEngineState10dirtyFlags(
+    QPaintEngineState *self,
+    int value) {
+  self->dirtyFlags = QFlags<QPaintEngine::DirtyFlag>::fromInt(value);
+}

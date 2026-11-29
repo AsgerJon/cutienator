@@ -16,21 +16,23 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QObjectPrivate
-from . import QAbstractSocket, QNetworkReply
+from . import QAbstractSocket, QHttpNetworkConnection, QNetworkReply
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
 
   from ..QtCore import QIODevice, QUrl
-  from . import QAuthenticator, QHttpNetworkConnection
-  from . import QHttpNetworkConnectionChannel, QHttpNetworkReply
-  from . import QHttpNetworkRequest, QNetworkProxy
+  from . import QAuthenticator, QHttpNetworkConnectionChannel
+  from . import QHttpNetworkReply, QHttpNetworkRequest, QNetworkProxy
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -68,7 +70,13 @@ class QHttpNetworkConnectionPrivate(QObjectPrivate):
   'uncompressedBytesAvailable', 'uncompressedBytesAvailableNextBlock',
   'emitReplyError', 'handleAuthenticateChallenge', 'parseRedirectResponse',
   'emitProxyAuthenticationRequired'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's QHttpNetworkConnectionPrivate that Python can read are attributes, 16
+  in all: 'state', 'networkLayerState', 'hostName', 'port', 'encrypt',
+  'isLocalSocket', 'delayIpv4', 'activeChannelCount', 'channelCount',
+  'channels', 'networkProxy', 'preConnectRequests', 'connectionType',
+  'http2Parameters', 'peerVerifyName', 'tcpKeepAliveConfiguration'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -162,8 +170,10 @@ class QHttpNetworkConnectionPrivate(QObjectPrivate):
     -----------
 
     No function of Qt's QHttpNetworkConnectionPrivate::ParseRedirectResult
-    yet. None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    yet. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QHttpNetworkConnectionPrivate::ParseRedirectResult that
+    Python can read are attributes, 2 in all: 'redirectUrl', 'errorCode'; see
+    the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -213,6 +223,15 @@ class QHttpNetworkConnectionPrivate(QObjectPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QHttpNetworkConnectionPrivate::ParseRedirectResult, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    redirectUrl = Field()
+    errorCode = Field()
 
     #  Virtual Variables
 
@@ -220,9 +239,76 @@ class QHttpNetworkConnectionPrivate(QObjectPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @redirectUrl.GET
+    def _getRedirectUrl(self) -> QUrl:
+      """
+      Reads Qt's data member 'QUrl
+      QHttpNetworkConnectionPrivate::ParseRedirectResult::redirectUrl' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this
+      QHttpNetworkConnectionPrivate::ParseRedirectResult. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QUrl
+      #      QHttpNetworkConnectionPrivate::ParseRedirectResult::redirectUrl
+      address = self.uglySide.call(
+          'ritual_get_29QHttpNetworkConnectionPrivate19ParseRedirectResult1'
+          '1redirectUrl',
+      )
+      from ..QtCore import QUrl
+      return QUrl._cuteInside(address, self)
+
+    @errorCode.GET
+    def _getErrorCode(self) -> QNetworkReply.NetworkError:
+      """
+      Reads Qt's data member 'QNetworkReply::NetworkError
+      QHttpNetworkConnectionPrivate::ParseRedirectResult::errorCode'.
+      """
+      #  reads the data member QNetworkReply::NetworkError
+      #      QHttpNetworkConnectionPrivate::ParseRedirectResult::errorCode
+      return QNetworkReply.NetworkError(self.uglySide.call(
+          'ritual_get_29QHttpNetworkConnectionPrivate19ParseRedirectResult9'
+          'errorCode',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @redirectUrl.SET
+    def _setRedirectUrl(self, value: QUrl) -> None:
+      """
+      Writes Qt's data member 'QUrl
+      QHttpNetworkConnectionPrivate::ParseRedirectResult::redirectUrl'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QUrl
+      if not isinstance(value, QUrl):
+        raise TypeException('redirectUrl', value, QUrl)
+      #  writes the data member QUrl
+      #      QHttpNetworkConnectionPrivate::ParseRedirectResult::redirectUrl
+      self.uglySide.call(
+          'ritual_set_29QHttpNetworkConnectionPrivate19ParseRedirectResult1'
+          '1redirectUrl',
+          self._valueOf(value),
+      )
+
+    @errorCode.SET
+    def _setErrorCode(self, value: QNetworkReply.NetworkError) -> None:
+      """
+      Writes Qt's data member 'QNetworkReply::NetworkError
+      QHttpNetworkConnectionPrivate::ParseRedirectResult::errorCode'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QNetworkReply.NetworkError):
+        raise TypeException('errorCode', value, QNetworkReply.NetworkError)
+      #  writes the data member QNetworkReply::NetworkError
+      #      QHttpNetworkConnectionPrivate::ParseRedirectResult::errorCode
+      self.uglySide.call(
+          'ritual_set_29QHttpNetworkConnectionPrivate19ParseRedirectResult9'
+          'errorCode',
+          value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -232,9 +318,73 @@ class QHttpNetworkConnectionPrivate(QObjectPrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ParseRedirectResult:
+      """
+      Gives a new QHttpNetworkConnectionPrivate::ParseRedirectResult made by
+      Qt's copy constructor: a C++
+      QHttpNetworkConnectionPrivate::ParseRedirectResult of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QHttpNetworkConnectionPrivate.ParseRedirectResult(self)
+
+    def __deepcopy__(self, memo: dict) -> ParseRedirectResult:
+      """As '__copy__': C++ copies a QHttpNetworkConnectionPrivate::ParseRedirectResult whole."""
+      return QHttpNetworkConnectionPrivate.ParseRedirectResult(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QHttpNetworkConnectionPrivate::ParseRedirectResult::
+      ParseRedirectResult()', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qhttpnetworkconnectionprivate-parseredirectresult.html
+      """
+      #  QHttpNetworkConnectionPrivate::ParseRedirectResult::
+      #      ParseRedirectResult()
+      self._noteCreation(
+          QHttpNetworkConnectionPrivate.ParseRedirectResult, lambda: Rituals.call(
+              'ritual_ZN29QHttpNetworkConnectionPrivate19ParseRedirectResul'
+              'tC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QHttpNetworkConnectionPrivate.ParseRedirectResult,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QHttpNetworkConnectionPrivate::ParseRedirectResult::
+      ParseRedirectResult(const
+      QHttpNetworkConnectionPrivate::ParseRedirectResult &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qhttpnetworkconnectionprivate-parseredirectresult.html
+
+      Parameters
+      ----------
+
+      other : QHttpNetworkConnectionPrivate.ParseRedirectResult
+        Passed on as a value: Qt reads the C++
+        QHttpNetworkConnectionPrivate::ParseRedirectResult, which stays
+        Python's own.
+      """
+      #  QHttpNetworkConnectionPrivate::ParseRedirectResult::
+      #      ParseRedirectResult(const
+      #      QHttpNetworkConnectionPrivate::ParseRedirectResult &other)
+      self._noteCreation(
+          QHttpNetworkConnectionPrivate.ParseRedirectResult, lambda: Rituals.call(
+              'ritual_ZN29QHttpNetworkConnectionPrivate19ParseRedirectResul'
+              'tC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -355,12 +505,236 @@ class QHttpNetworkConnectionPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHttpNetworkConnectionPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  state = Field()
+  networkLayerState = Field()
+  hostName = Field()
+  port = Field()
+  encrypt = Field()
+  isLocalSocket = Field()
+  delayIpv4 = Field()
+  activeChannelCount = Field()
+  channelCount = Field()
+  channels = Field()
+  networkProxy = Field()
+  preConnectRequests = Field()
+  connectionType = Field()
+  http2Parameters = Field()
+  peerVerifyName = Field()
+  tcpKeepAliveConfiguration = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @state.GET
+  def _getState(self) -> ConnectionState:
+    """
+    Reads Qt's data member 'QHttpNetworkConnectionPrivate::ConnectionState
+    QHttpNetworkConnectionPrivate::state'.
+    """
+    #  reads the data member ConnectionState
+    #      QHttpNetworkConnectionPrivate::state
+    return QHttpNetworkConnectionPrivate.ConnectionState(self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionPrivate5state',
+    ))
+
+  @networkLayerState.GET
+  def _getNetworkLayerState(self) -> NetworkLayerPreferenceState:
+    """
+    Reads Qt's data member
+    'QHttpNetworkConnectionPrivate::NetworkLayerPreferenceState
+    QHttpNetworkConnectionPrivate::networkLayerState'.
+    """
+    #  reads the data member NetworkLayerPreferenceState
+    #      QHttpNetworkConnectionPrivate::networkLayerState
+    return QHttpNetworkConnectionPrivate.NetworkLayerPreferenceState(
+        self.uglySide.call(
+            'ritual_get_29QHttpNetworkConnectionPrivate17networkLayerState',
+        ))
+
+  @hostName.GET
+  def _getHostName(self) -> str:
+    """
+    Reads Qt's data member 'QString QHttpNetworkConnectionPrivate::hostName'.
+    """
+    #  reads the data member QString QHttpNetworkConnectionPrivate::hostName
+    return self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionPrivate8hostName',
+    )
+
+  @port.GET
+  def _getPort(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QHttpNetworkConnectionPrivate::port'.
+    """
+    #  reads the data member quint16 QHttpNetworkConnectionPrivate::port
+    return self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionPrivate4port',
+    )
+
+  @encrypt.GET
+  def _getEncrypt(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttpNetworkConnectionPrivate::encrypt'.
+    """
+    #  reads the data member bool QHttpNetworkConnectionPrivate::encrypt
+    return self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionPrivate7encrypt',
+    )
+
+  @isLocalSocket.GET
+  def _getIsLocalSocket(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QHttpNetworkConnectionPrivate::isLocalSocket'.
+    """
+    #  reads the data member bool
+    #      QHttpNetworkConnectionPrivate::isLocalSocket
+    return self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionPrivate13isLocalSocket',
+    )
+
+  @delayIpv4.GET
+  def _getDelayIpv4(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttpNetworkConnectionPrivate::delayIpv4'.
+    """
+    #  reads the data member bool QHttpNetworkConnectionPrivate::delayIpv4
+    return self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionPrivate9delayIpv4',
+    )
+
+  @activeChannelCount.GET
+  def _getActiveChannelCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QHttpNetworkConnectionPrivate::activeChannelCount'.
+    """
+    #  reads the data member int
+    #      QHttpNetworkConnectionPrivate::activeChannelCount
+    return self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionPrivate18activeChannelCount',
+    )
+
+  @channelCount.GET
+  def _getChannelCount(self) -> int:
+    """
+    Reads Qt's data member 'int QHttpNetworkConnectionPrivate::channelCount'.
+    """
+    #  reads the data member const int
+    #      QHttpNetworkConnectionPrivate::channelCount
+    return self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionPrivate12channelCount',
+    )
+
+  @channels.GET
+  def _getChannels(self) -> Optional[QHttpNetworkConnectionChannel]:
+    """
+    Reads Qt's data member 'QHttpNetworkConnectionChannel *
+    QHttpNetworkConnectionPrivate::channels'.
+    """
+    #  reads the data member QHttpNetworkConnectionChannel *const
+    #      QHttpNetworkConnectionPrivate::channels
+    address = self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionPrivate8channels',
+    )
+    from . import QHttpNetworkConnectionChannel
+    return QHttpNetworkConnectionChannel._cuteAt(address)
+
+  @networkProxy.GET
+  def _getNetworkProxy(self) -> QNetworkProxy:
+    """
+    Reads Qt's data member 'QNetworkProxy
+    QHttpNetworkConnectionPrivate::networkProxy' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QHttpNetworkConnectionPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QNetworkProxy
+    #      QHttpNetworkConnectionPrivate::networkProxy
+    address = self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionPrivate12networkProxy',
+    )
+    from . import QNetworkProxy
+    return QNetworkProxy._cuteInside(address, self)
+
+  @preConnectRequests.GET
+  def _getPreConnectRequests(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QHttpNetworkConnectionPrivate::preConnectRequests'.
+    """
+    #  reads the data member int
+    #      QHttpNetworkConnectionPrivate::preConnectRequests
+    return self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionPrivate18preConnectRequests',
+    )
+
+  @connectionType.GET
+  def _getConnectionType(self) -> QHttpNetworkConnection.ConnectionType:
+    """
+    Reads Qt's data member 'QHttpNetworkConnection::ConnectionType
+    QHttpNetworkConnectionPrivate::connectionType'.
+    """
+    #  reads the data member QHttpNetworkConnection::ConnectionType
+    #      QHttpNetworkConnectionPrivate::connectionType
+    return QHttpNetworkConnection.ConnectionType(self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionPrivate14connectionType',
+    ))
+
+  @http2Parameters.GET
+  def _getHttp2Parameters(self) -> QHttp2Configuration:
+    """
+    Reads Qt's data member 'QHttp2Configuration
+    QHttpNetworkConnectionPrivate::http2Parameters' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QHttpNetworkConnectionPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QHttp2Configuration
+    #      QHttpNetworkConnectionPrivate::http2Parameters
+    address = self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionPrivate15http2Parameters',
+    )
+    from . import QHttp2Configuration
+    return QHttp2Configuration._cuteInside(address, self)
+
+  @peerVerifyName.GET
+  def _getPeerVerifyName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QHttpNetworkConnectionPrivate::peerVerifyName'.
+    """
+    #  reads the data member QString
+    #      QHttpNetworkConnectionPrivate::peerVerifyName
+    return self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionPrivate14peerVerifyName',
+    )
+
+  @tcpKeepAliveConfiguration.GET
+  def _getTcpKeepAliveConfiguration(self) -> QTcpKeepAliveConfiguration:
+    """
+    Reads Qt's data member 'QTcpKeepAliveConfiguration
+    QHttpNetworkConnectionPrivate::tcpKeepAliveConfiguration' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QHttpNetworkConnectionPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QTcpKeepAliveConfiguration
+    #      QHttpNetworkConnectionPrivate::tcpKeepAliveConfiguration
+    address = self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionPrivate25tcpKeepAliveConfigurat'
+        'ion',
+    )
+    from . import QTcpKeepAliveConfiguration
+    return QTcpKeepAliveConfiguration._cuteInside(address, self)
 
   @overload(QIODevice)
   @overload(NoneType)
@@ -490,6 +864,234 @@ class QHttpNetworkConnectionPrivate(QObjectPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @state.SET
+  def _setState(self, value: ConnectionState) -> None:
+    """
+    Writes Qt's data member 'QHttpNetworkConnectionPrivate::ConnectionState
+    QHttpNetworkConnectionPrivate::state'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QHttpNetworkConnectionPrivate.ConnectionState):
+      raise TypeException(
+          'state', value, QHttpNetworkConnectionPrivate.ConnectionState)
+    #  writes the data member ConnectionState
+    #      QHttpNetworkConnectionPrivate::state
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionPrivate5state', value.value,
+    )
+
+  @networkLayerState.SET
+  def _setNetworkLayerState(
+      self,
+      value: NetworkLayerPreferenceState,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QHttpNetworkConnectionPrivate::NetworkLayerPreferenceState
+    QHttpNetworkConnectionPrivate::networkLayerState'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QHttpNetworkConnectionPrivate.NetworkLayerPreferenceState):
+      raise TypeException(
+          'networkLayerState', value, QHttpNetworkConnectionPrivate.NetworkLayerPreferenceState)
+    #  writes the data member NetworkLayerPreferenceState
+    #      QHttpNetworkConnectionPrivate::networkLayerState
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionPrivate17networkLayerState',
+        value.value,
+    )
+
+  @hostName.SET
+  def _setHostName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QHttpNetworkConnectionPrivate::hostName'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('hostName', value, str)
+    #  writes the data member QString QHttpNetworkConnectionPrivate::hostName
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionPrivate8hostName', value,
+    )
+
+  @port.SET
+  def _setPort(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QHttpNetworkConnectionPrivate::port'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('port', value, int)
+    #  writes the data member quint16 QHttpNetworkConnectionPrivate::port
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionPrivate4port', value,
+    )
+
+  @encrypt.SET
+  def _setEncrypt(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHttpNetworkConnectionPrivate::encrypt'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('encrypt', value, bool)
+    #  writes the data member bool QHttpNetworkConnectionPrivate::encrypt
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionPrivate7encrypt', value,
+    )
+
+  @isLocalSocket.SET
+  def _setIsLocalSocket(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QHttpNetworkConnectionPrivate::isLocalSocket'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isLocalSocket', value, bool)
+    #  writes the data member bool
+    #      QHttpNetworkConnectionPrivate::isLocalSocket
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionPrivate13isLocalSocket', value,
+    )
+
+  @delayIpv4.SET
+  def _setDelayIpv4(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHttpNetworkConnectionPrivate::delayIpv4'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('delayIpv4', value, bool)
+    #  writes the data member bool QHttpNetworkConnectionPrivate::delayIpv4
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionPrivate9delayIpv4', value,
+    )
+
+  @activeChannelCount.SET
+  def _setActiveChannelCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QHttpNetworkConnectionPrivate::activeChannelCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('activeChannelCount', value, int)
+    #  writes the data member int
+    #      QHttpNetworkConnectionPrivate::activeChannelCount
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionPrivate18activeChannelCount',
+        value,
+    )
+
+  @networkProxy.SET
+  def _setNetworkProxy(self, value: QNetworkProxy) -> None:
+    """
+    Writes Qt's data member 'QNetworkProxy
+    QHttpNetworkConnectionPrivate::networkProxy'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QNetworkProxy
+    if not isinstance(value, QNetworkProxy):
+      raise TypeException('networkProxy', value, QNetworkProxy)
+    #  writes the data member QNetworkProxy
+    #      QHttpNetworkConnectionPrivate::networkProxy
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionPrivate12networkProxy',
+        self._valueOf(value),
+    )
+
+  @preConnectRequests.SET
+  def _setPreConnectRequests(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QHttpNetworkConnectionPrivate::preConnectRequests'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('preConnectRequests', value, int)
+    #  writes the data member int
+    #      QHttpNetworkConnectionPrivate::preConnectRequests
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionPrivate18preConnectRequests',
+        value,
+    )
+
+  @connectionType.SET
+  def _setConnectionType(
+      self,
+      value: QHttpNetworkConnection.ConnectionType,
+  ) -> None:
+    """
+    Writes Qt's data member 'QHttpNetworkConnection::ConnectionType
+    QHttpNetworkConnectionPrivate::connectionType'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QHttpNetworkConnection.ConnectionType):
+      raise TypeException(
+          'connectionType', value, QHttpNetworkConnection.ConnectionType)
+    #  writes the data member QHttpNetworkConnection::ConnectionType
+    #      QHttpNetworkConnectionPrivate::connectionType
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionPrivate14connectionType',
+        value.value,
+    )
+
+  @http2Parameters.SET
+  def _setHttp2Parameters(self, value: QHttp2Configuration) -> None:
+    """
+    Writes Qt's data member 'QHttp2Configuration
+    QHttpNetworkConnectionPrivate::http2Parameters'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QHttp2Configuration
+    if not isinstance(value, QHttp2Configuration):
+      raise TypeException('http2Parameters', value, QHttp2Configuration)
+    #  writes the data member QHttp2Configuration
+    #      QHttpNetworkConnectionPrivate::http2Parameters
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionPrivate15http2Parameters',
+        self._valueOf(value),
+    )
+
+  @peerVerifyName.SET
+  def _setPeerVerifyName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QHttpNetworkConnectionPrivate::peerVerifyName'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('peerVerifyName', value, str)
+    #  writes the data member QString
+    #      QHttpNetworkConnectionPrivate::peerVerifyName
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionPrivate14peerVerifyName', value,
+    )
+
+  @tcpKeepAliveConfiguration.SET
+  def _setTcpKeepAliveConfiguration(
+      self,
+      value: QTcpKeepAliveConfiguration,
+  ) -> None:
+    """
+    Writes Qt's data member 'QTcpKeepAliveConfiguration
+    QHttpNetworkConnectionPrivate::tcpKeepAliveConfiguration'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QTcpKeepAliveConfiguration
+    if not isinstance(value, QTcpKeepAliveConfiguration):
+      raise TypeException(
+          'tcpKeepAliveConfiguration', value, QTcpKeepAliveConfiguration)
+    #  writes the data member QTcpKeepAliveConfiguration
+    #      QHttpNetworkConnectionPrivate::tcpKeepAliveConfiguration
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionPrivate25tcpKeepAliveConfigurat'
+        'ion',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -562,7 +1164,6 @@ class QHttpNetworkConnectionPrivate(QObjectPrivate):
     address = self.uglySide.call(
         'ritual_ZN29QHttpNetworkConnectionPrivate6q_funcEv',
     )
-    from . import QHttpNetworkConnection
     return QHttpNetworkConnection._cuteAt(address)
 
   def init(self) -> None:

@@ -57,6 +57,8 @@ class QNullBuffer(QRhiBuffer):
     a C++ QNullBuffer.
   - Qt's 'char *QNullBuffer::beginFullDynamicBufferUpdateForCurrentFrame()':
     gives 'char', which has no cute class yet.
+  - Qt's 'reads the data member char * QNullBuffer::data': gives 'char',
+    which has no cute class yet.
 
   What to expect
   --------------

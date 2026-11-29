@@ -42,3 +42,107 @@ QOffscreenSurfacePrivate *ritual_ZN24QOffscreenSurfacePrivate3getEP17QOffscreenS
     QOffscreenSurface *surface) {
   return QOffscreenSurfacePrivate::get(surface);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qsurfaceformat.h>
+#include <QtCore/qsize.h>
+
+//  reads the data member QSurface::SurfaceType
+//      QOffscreenSurfacePrivate::surfaceType
+extern "C" Q_DECL_EXPORT
+QSurface::SurfaceType ritual_get_24QOffscreenSurfacePrivate11surfaceType(
+    QOffscreenSurfacePrivate *self) {
+  return self->surfaceType;
+}
+
+//  writes the data member QSurface::SurfaceType
+//      QOffscreenSurfacePrivate::surfaceType
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QOffscreenSurfacePrivate11surfaceType(
+    QOffscreenSurfacePrivate *self,
+    QSurface::SurfaceType value) {
+  self->surfaceType = value;
+}
+
+//  reads the data member QPlatformOffscreenSurface *
+//      QOffscreenSurfacePrivate::platformOffscreenSurface
+extern "C" Q_DECL_EXPORT
+QPlatformOffscreenSurface *ritual_get_24QOffscreenSurfacePrivate24platformOffscreenSurface(
+    QOffscreenSurfacePrivate *self) {
+  return self->platformOffscreenSurface;
+}
+
+//  writes the data member QPlatformOffscreenSurface *
+//      QOffscreenSurfacePrivate::platformOffscreenSurface
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QOffscreenSurfacePrivate24platformOffscreenSurface(
+    QOffscreenSurfacePrivate *self,
+    QPlatformOffscreenSurface *value) {
+  self->platformOffscreenSurface = value;
+}
+
+//  reads the data member QWindow * QOffscreenSurfacePrivate::offscreenWindow
+extern "C" Q_DECL_EXPORT
+QWindow *ritual_get_24QOffscreenSurfacePrivate15offscreenWindow(
+    QOffscreenSurfacePrivate *self) {
+  return self->offscreenWindow;
+}
+
+//  writes the data member QWindow *
+//      QOffscreenSurfacePrivate::offscreenWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QOffscreenSurfacePrivate15offscreenWindow(
+    QOffscreenSurfacePrivate *self,
+    QWindow *value) {
+  self->offscreenWindow = value;
+}
+
+//  reads the data member QSurfaceFormat
+//      QOffscreenSurfacePrivate::requestedFormat
+extern "C" Q_DECL_EXPORT
+QSurfaceFormat *ritual_get_24QOffscreenSurfacePrivate15requestedFormat(
+    QOffscreenSurfacePrivate *self) {
+  return &self->requestedFormat;
+}
+
+//  writes the data member QSurfaceFormat
+//      QOffscreenSurfacePrivate::requestedFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QOffscreenSurfacePrivate15requestedFormat(
+    QOffscreenSurfacePrivate *self,
+    const QSurfaceFormat *value) {
+  self->requestedFormat = *value;
+}
+
+//  reads the data member QScreen * QOffscreenSurfacePrivate::screen
+extern "C" Q_DECL_EXPORT
+QScreen *ritual_get_24QOffscreenSurfacePrivate6screen(
+    QOffscreenSurfacePrivate *self) {
+  return self->screen;
+}
+
+//  writes the data member QScreen * QOffscreenSurfacePrivate::screen
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QOffscreenSurfacePrivate6screen(
+    QOffscreenSurfacePrivate *self,
+    QScreen *value) {
+  self->screen = value;
+}
+
+//  reads the data member QSize QOffscreenSurfacePrivate::size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_24QOffscreenSurfacePrivate4size(
+    QOffscreenSurfacePrivate *self) {
+  return &self->size;
+}
+
+//  writes the data member QSize QOffscreenSurfacePrivate::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QOffscreenSurfacePrivate4size(
+    QOffscreenSurfacePrivate *self,
+    const QSize *value) {
+  self->size = *value;
+}

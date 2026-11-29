@@ -1462,3 +1462,53 @@ void ritual_drop_QLatin1String__QLatin1String_const_reverse_iterator(
 }
 
 #endif  // !(defined(Q_L1S_VIEW_IS_PRIMARY))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !(defined(Q_L1S_VIEW_IS_PRIMARY))
+
+//  QLatin1String::QLatin1String(const QLatin1String &other)
+extern "C" Q_DECL_EXPORT
+QLatin1String *ritual_ZN13QLatin1StringC1ERKS_(const QLatin1String *other) {
+  return new QLatin1String(*other);
+}
+
+#if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0) || defined(QT_BOOTSTRAPPED))
+//  reads the data member qsizetype QLatin1String::m_size
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_13QLatin1String6m_size(QLatin1String *self) {
+  return self->m_size;
+}
+#endif
+
+#if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0) || defined(QT_BOOTSTRAPPED))
+//  writes the data member qsizetype QLatin1String::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLatin1String6m_size(
+    QLatin1String *self,
+    qsizetype value) {
+  self->m_size = value;
+}
+#endif
+
+#if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0) || defined(QT_BOOTSTRAPPED))
+//  reads the data member const char * QLatin1String::m_data
+extern "C" Q_DECL_EXPORT
+const char *ritual_get_13QLatin1String6m_data(QLatin1String *self) {
+  return self->m_data;
+}
+#endif
+
+#if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0) || defined(QT_BOOTSTRAPPED))
+//  writes the data member const char * QLatin1String::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLatin1String6m_data(
+    QLatin1String *self,
+    const char *value) {
+  self->m_data = value;
+}
+#endif
+
+#endif  // !(defined(Q_L1S_VIEW_IS_PRIMARY))

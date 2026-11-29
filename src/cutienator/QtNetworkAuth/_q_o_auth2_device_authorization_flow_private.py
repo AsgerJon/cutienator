@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -58,7 +60,11 @@ class QOAuth2DeviceAuthorizationFlowPrivate(QAbstractOAuth2Private):
   'setVerificationUrlComplete', 'setUserCodeExpiration', 'stopTokenPolling',
   'isNextPollAfterExpiration', 'resetCurrentTokenReply',
   'resetCurrentAuthorizationReply', 'network'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's
+  QOAuth2DeviceAuthorizationFlowPrivate that Python can read are attributes,
+  7 in all: 'useAutoTestDurations', 'userCode', 'deviceCode',
+  'userCodeExpirationUtc', 'verificationUrl', 'completeVerificationUrl',
+  'restAccessManager'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -120,12 +126,131 @@ class QOAuth2DeviceAuthorizationFlowPrivate(QAbstractOAuth2Private):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOAuth2DeviceAuthorizationFlowPrivate, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  useAutoTestDurations = Field()
+  userCode = Field()
+  deviceCode = Field()
+  userCodeExpirationUtc = Field()
+  verificationUrl = Field()
+  completeVerificationUrl = Field()
+  restAccessManager = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @useAutoTestDurations.GET
+  def _getUseAutoTestDurations(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QOAuth2DeviceAuthorizationFlowPrivate::useAutoTestDurations'.
+    """
+    #  reads the data member bool
+    #      QOAuth2DeviceAuthorizationFlowPrivate::useAutoTestDurations
+    return self.uglySide.call(
+        'ritual_get_37QOAuth2DeviceAuthorizationFlowPrivate20useAutoTestDur'
+        'ations',
+    )
+
+  @userCode.GET
+  def _getUserCode(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QOAuth2DeviceAuthorizationFlowPrivate::userCode'.
+    """
+    #  reads the data member QString
+    #      QOAuth2DeviceAuthorizationFlowPrivate::userCode
+    return self.uglySide.call(
+        'ritual_get_37QOAuth2DeviceAuthorizationFlowPrivate8userCode',
+    )
+
+  @deviceCode.GET
+  def _getDeviceCode(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QOAuth2DeviceAuthorizationFlowPrivate::deviceCode'.
+    """
+    #  reads the data member QString
+    #      QOAuth2DeviceAuthorizationFlowPrivate::deviceCode
+    return self.uglySide.call(
+        'ritual_get_37QOAuth2DeviceAuthorizationFlowPrivate10deviceCode',
+    )
+
+  @userCodeExpirationUtc.GET
+  def _getUserCodeExpirationUtc(self) -> QDateTime:
+    """
+    Reads Qt's data member 'QDateTime
+    QOAuth2DeviceAuthorizationFlowPrivate::userCodeExpirationUtc' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QOAuth2DeviceAuthorizationFlowPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QDateTime
+    #      QOAuth2DeviceAuthorizationFlowPrivate::userCodeExpirationUtc
+    address = self.uglySide.call(
+        'ritual_get_37QOAuth2DeviceAuthorizationFlowPrivate21userCodeExpira'
+        'tionUtc',
+    )
+    from ..QtCore import QDateTime
+    return QDateTime._cuteInside(address, self)
+
+  @verificationUrl.GET
+  def _getVerificationUrl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl
+    QOAuth2DeviceAuthorizationFlowPrivate::verificationUrl' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QOAuth2DeviceAuthorizationFlowPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QUrl
+    #      QOAuth2DeviceAuthorizationFlowPrivate::verificationUrl
+    address = self.uglySide.call(
+        'ritual_get_37QOAuth2DeviceAuthorizationFlowPrivate15verificationUr'
+        'l',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @completeVerificationUrl.GET
+  def _getCompleteVerificationUrl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl
+    QOAuth2DeviceAuthorizationFlowPrivate::completeVerificationUrl' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QOAuth2DeviceAuthorizationFlowPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QUrl
+    #      QOAuth2DeviceAuthorizationFlowPrivate::completeVerificationUrl
+    address = self.uglySide.call(
+        'ritual_get_37QOAuth2DeviceAuthorizationFlowPrivate23completeVerifi'
+        'cationUrl',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @restAccessManager.GET
+  def _getRestAccessManager(self) -> Optional[QRestAccessManager]:
+    """
+    Reads Qt's data member 'QRestAccessManager *
+    QOAuth2DeviceAuthorizationFlowPrivate::restAccessManager'.
+    """
+    #  reads the data member QRestAccessManager *
+    #      QOAuth2DeviceAuthorizationFlowPrivate::restAccessManager
+    address = self.uglySide.call(
+        'ritual_get_37QOAuth2DeviceAuthorizationFlowPrivate17restAccessMana'
+        'ger',
+    )
+    from ..QtNetwork import QRestAccessManager
+    return QRestAccessManager._cuteAt(address)
 
   def isNextPollAfterExpiration(self) -> bool:
     """
@@ -147,6 +272,127 @@ class QOAuth2DeviceAuthorizationFlowPrivate(QAbstractOAuth2Private):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @useAutoTestDurations.SET
+  def _setUseAutoTestDurations(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QOAuth2DeviceAuthorizationFlowPrivate::useAutoTestDurations'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('useAutoTestDurations', value, bool)
+    #  writes the data member bool
+    #      QOAuth2DeviceAuthorizationFlowPrivate::useAutoTestDurations
+    self.uglySide.call(
+        'ritual_set_37QOAuth2DeviceAuthorizationFlowPrivate20useAutoTestDur'
+        'ations',
+        value,
+    )
+
+  @userCode.SET
+  def _setUserCode(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QOAuth2DeviceAuthorizationFlowPrivate::userCode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('userCode', value, str)
+    #  writes the data member QString
+    #      QOAuth2DeviceAuthorizationFlowPrivate::userCode
+    self.uglySide.call(
+        'ritual_set_37QOAuth2DeviceAuthorizationFlowPrivate8userCode', value,
+    )
+
+  @deviceCode.SET
+  def _setDeviceCode(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QOAuth2DeviceAuthorizationFlowPrivate::deviceCode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('deviceCode', value, str)
+    #  writes the data member QString
+    #      QOAuth2DeviceAuthorizationFlowPrivate::deviceCode
+    self.uglySide.call(
+        'ritual_set_37QOAuth2DeviceAuthorizationFlowPrivate10deviceCode',
+        value,
+    )
+
+  @userCodeExpirationUtc.SET
+  def _setUserCodeExpirationUtc(self, value: QDateTime) -> None:
+    """
+    Writes Qt's data member 'QDateTime
+    QOAuth2DeviceAuthorizationFlowPrivate::userCodeExpirationUtc'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QDateTime
+    if not isinstance(value, QDateTime):
+      raise TypeException('userCodeExpirationUtc', value, QDateTime)
+    #  writes the data member QDateTime
+    #      QOAuth2DeviceAuthorizationFlowPrivate::userCodeExpirationUtc
+    self.uglySide.call(
+        'ritual_set_37QOAuth2DeviceAuthorizationFlowPrivate21userCodeExpira'
+        'tionUtc',
+        self._valueOf(value),
+    )
+
+  @verificationUrl.SET
+  def _setVerificationUrl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl
+    QOAuth2DeviceAuthorizationFlowPrivate::verificationUrl'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('verificationUrl', value, QUrl)
+    #  writes the data member QUrl
+    #      QOAuth2DeviceAuthorizationFlowPrivate::verificationUrl
+    self.uglySide.call(
+        'ritual_set_37QOAuth2DeviceAuthorizationFlowPrivate15verificationUr'
+        'l',
+        self._valueOf(value),
+    )
+
+  @completeVerificationUrl.SET
+  def _setCompleteVerificationUrl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl
+    QOAuth2DeviceAuthorizationFlowPrivate::completeVerificationUrl'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('completeVerificationUrl', value, QUrl)
+    #  writes the data member QUrl
+    #      QOAuth2DeviceAuthorizationFlowPrivate::completeVerificationUrl
+    self.uglySide.call(
+        'ritual_set_37QOAuth2DeviceAuthorizationFlowPrivate23completeVerifi'
+        'cationUrl',
+        self._valueOf(value),
+    )
+
+  @restAccessManager.SET
+  def _setRestAccessManager(self, value: QRestAccessManager) -> None:
+    """
+    Writes Qt's data member 'QRestAccessManager *
+    QOAuth2DeviceAuthorizationFlowPrivate::restAccessManager'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QRestAccessManager
+    if not isinstance(value, (QRestAccessManager, NoneType)):
+      raise TypeException(
+          'restAccessManager', value, QRestAccessManager, NoneType)
+    #  writes the data member QRestAccessManager *
+    #      QOAuth2DeviceAuthorizationFlowPrivate::restAccessManager
+    self.uglySide.call(
+        'ritual_set_37QOAuth2DeviceAuthorizationFlowPrivate17restAccessMana'
+        'ger',
+        self._addressOf(value),
+    )
 
   @overload(str)
   def setUserCode(self, code: str) -> None:

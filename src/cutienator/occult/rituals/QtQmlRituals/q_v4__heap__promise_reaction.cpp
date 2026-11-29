@@ -92,3 +92,22 @@ QV4::Heap::PromiseReactionData *ritual_cast_QV4_Heap_PromiseReaction_QV4_Heap_Pr
     QV4::Heap::PromiseReaction *self) {
   return static_cast<QV4::Heap::PromiseReactionData *>(self);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Type QV4::Heap::PromiseReaction::type
+extern "C" Q_DECL_EXPORT
+QV4::Heap::PromiseReaction::Type ritual_get_3QV44Heap15PromiseReaction4type(
+    QV4::Heap::PromiseReaction *self) {
+  return self->type;
+}
+
+//  writes the data member Type QV4::Heap::PromiseReaction::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap15PromiseReaction4type(
+    QV4::Heap::PromiseReaction *self,
+    QV4::Heap::PromiseReaction::Type value) {
+  self->type = value;
+}

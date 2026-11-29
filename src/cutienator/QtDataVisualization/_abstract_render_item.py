@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,7 +47,9 @@ class AbstractRenderItem(CuteMixin, metaclass=MetaCute):
   Every function of Qt's AbstractRenderItem that has a ritual and that Python
   can call so far, 4 names in all: 'setTranslation', 'translation',
   'rotation', 'setRotation'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's AbstractRenderItem that Python can
+  read are attributes, 2 in all: 'm_translation', 'm_rotation'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,12 +96,49 @@ class AbstractRenderItem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's AbstractRenderItem, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_translation = Field()
+  m_rotation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_translation.GET
+  def _getM_translation(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D AbstractRenderItem::m_translation' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this AbstractRenderItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D AbstractRenderItem::m_translation
+    address = self.uglySide.call(
+        'ritual_get_18AbstractRenderItem13m_translation',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_rotation.GET
+  def _getM_rotation(self) -> QQuaternion:
+    """
+    Reads Qt's data member 'QQuaternion AbstractRenderItem::m_rotation' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this AbstractRenderItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QQuaternion AbstractRenderItem::m_rotation
+    address = self.uglySide.call(
+        'ritual_get_18AbstractRenderItem10m_rotation',
+    )
+    from ..QtGui import QQuaternion
+    return QQuaternion._cuteInside(address, self)
 
   def translation(self) -> QVector3D:
     """
@@ -139,6 +180,35 @@ class AbstractRenderItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_translation.SET
+  def _setM_translation(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D AbstractRenderItem::m_translation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_translation', value, QVector3D)
+    #  writes the data member QVector3D AbstractRenderItem::m_translation
+    self.uglySide.call(
+        'ritual_set_18AbstractRenderItem13m_translation',
+        self._valueOf(value),
+    )
+
+  @m_rotation.SET
+  def _setM_rotation(self, value: QQuaternion) -> None:
+    """
+    Writes Qt's data member 'QQuaternion AbstractRenderItem::m_rotation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QQuaternion
+    if not isinstance(value, QQuaternion):
+      raise TypeException('m_rotation', value, QQuaternion)
+    #  writes the data member QQuaternion AbstractRenderItem::m_rotation
+    self.uglySide.call(
+        'ritual_set_18AbstractRenderItem10m_rotation', self._valueOf(value),
+    )
 
   @overload(QVector3D)
   def setTranslation(self, translation: QVector3D) -> None:
@@ -191,6 +261,18 @@ class AbstractRenderItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> AbstractRenderItem:
+    """
+    Gives a new AbstractRenderItem made by Qt's copy constructor: a C++
+    AbstractRenderItem of its own, which Python owns, holding what this one
+    holds.
+    """
+    return AbstractRenderItem(self)
+
+  def __deepcopy__(self, memo: dict) -> AbstractRenderItem:
+    """As '__copy__': C++ copies a AbstractRenderItem whole."""
+    return AbstractRenderItem(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

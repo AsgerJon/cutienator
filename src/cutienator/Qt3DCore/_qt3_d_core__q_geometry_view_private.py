@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -43,7 +45,12 @@ class QGeometryViewPrivate(Qt3DCore.QNodePrivate):
 
   Every function of Qt's Qt3DCore::QGeometryViewPrivate that has a ritual and
   that Python can call so far, 3 names in all: 'get', 'update', 'q_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DCore::QGeometryViewPrivate that Python can read are attributes, 12 in
+  all: 'm_instanceCount', 'm_vertexCount', 'm_indexOffset',
+  'm_firstInstance', 'm_firstVertex', 'm_indexBufferByteOffset',
+  'm_restartIndexValue', 'm_verticesPerPatch', 'm_primitiveRestart',
+  'm_geometry', 'm_primitiveType', 'm_dirty'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -124,6 +131,23 @@ class QGeometryViewPrivate(Qt3DCore.QNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::QGeometryViewPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_instanceCount = Field()
+  m_vertexCount = Field()
+  m_indexOffset = Field()
+  m_firstInstance = Field()
+  m_firstVertex = Field()
+  m_indexBufferByteOffset = Field()
+  m_restartIndexValue = Field()
+  m_verticesPerPatch = Field()
+  m_primitiveRestart = Field()
+  m_geometry = Field()
+  m_primitiveType = Field()
+  m_dirty = Field()
 
   #  Virtual Variables
 
@@ -131,9 +155,342 @@ class QGeometryViewPrivate(Qt3DCore.QNodePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_instanceCount.GET
+  def _getM_instanceCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DCore::QGeometryViewPrivate::m_instanceCount'.
+    """
+    #  reads the data member int
+    #      Qt3DCore::QGeometryViewPrivate::m_instanceCount
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore20QGeometryViewPrivate15m_instanceCount',
+    )
+
+  @m_vertexCount.GET
+  def _getM_vertexCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DCore::QGeometryViewPrivate::m_vertexCount'.
+    """
+    #  reads the data member int
+    #      Qt3DCore::QGeometryViewPrivate::m_vertexCount
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore20QGeometryViewPrivate13m_vertexCount',
+    )
+
+  @m_indexOffset.GET
+  def _getM_indexOffset(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DCore::QGeometryViewPrivate::m_indexOffset'.
+    """
+    #  reads the data member int
+    #      Qt3DCore::QGeometryViewPrivate::m_indexOffset
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore20QGeometryViewPrivate13m_indexOffset',
+    )
+
+  @m_firstInstance.GET
+  def _getM_firstInstance(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DCore::QGeometryViewPrivate::m_firstInstance'.
+    """
+    #  reads the data member int
+    #      Qt3DCore::QGeometryViewPrivate::m_firstInstance
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore20QGeometryViewPrivate15m_firstInstance',
+    )
+
+  @m_firstVertex.GET
+  def _getM_firstVertex(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DCore::QGeometryViewPrivate::m_firstVertex'.
+    """
+    #  reads the data member int
+    #      Qt3DCore::QGeometryViewPrivate::m_firstVertex
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore20QGeometryViewPrivate13m_firstVertex',
+    )
+
+  @m_indexBufferByteOffset.GET
+  def _getM_indexBufferByteOffset(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DCore::QGeometryViewPrivate::m_indexBufferByteOffset'.
+    """
+    #  reads the data member int
+    #      Qt3DCore::QGeometryViewPrivate::m_indexBufferByteOffset
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore20QGeometryViewPrivate23m_indexBufferByteOffse'
+        't',
+    )
+
+  @m_restartIndexValue.GET
+  def _getM_restartIndexValue(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DCore::QGeometryViewPrivate::m_restartIndexValue'.
+    """
+    #  reads the data member int
+    #      Qt3DCore::QGeometryViewPrivate::m_restartIndexValue
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore20QGeometryViewPrivate19m_restartIndexValue',
+    )
+
+  @m_verticesPerPatch.GET
+  def _getM_verticesPerPatch(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DCore::QGeometryViewPrivate::m_verticesPerPatch'.
+    """
+    #  reads the data member int
+    #      Qt3DCore::QGeometryViewPrivate::m_verticesPerPatch
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore20QGeometryViewPrivate18m_verticesPerPatch',
+    )
+
+  @m_primitiveRestart.GET
+  def _getM_primitiveRestart(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DCore::QGeometryViewPrivate::m_primitiveRestart'.
+    """
+    #  reads the data member bool
+    #      Qt3DCore::QGeometryViewPrivate::m_primitiveRestart
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore20QGeometryViewPrivate18m_primitiveRestart',
+    )
+
+  @m_geometry.GET
+  def _getM_geometry(self) -> Optional[Qt3DCore.QGeometry]:
+    """
+    Reads Qt's data member 'Qt3DCore::QGeometry *
+    Qt3DCore::QGeometryViewPrivate::m_geometry'.
+    """
+    #  reads the data member QGeometry *
+    #      Qt3DCore::QGeometryViewPrivate::m_geometry
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore20QGeometryViewPrivate10m_geometry',
+    )
+    return Qt3DCore.QGeometry._cuteAt(address)
+
+  @m_primitiveType.GET
+  def _getM_primitiveType(self) -> Qt3DCore.QGeometryView.PrimitiveType:
+    """
+    Reads Qt's data member 'Qt3DCore::QGeometryView::PrimitiveType
+    Qt3DCore::QGeometryViewPrivate::m_primitiveType'.
+    """
+    #  reads the data member QGeometryView::PrimitiveType
+    #      Qt3DCore::QGeometryViewPrivate::m_primitiveType
+    return Qt3DCore.QGeometryView.PrimitiveType(self.uglySide.call(
+        'ritual_get_8Qt3DCore20QGeometryViewPrivate15m_primitiveType',
+    ))
+
+  @m_dirty.GET
+  def _getM_dirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool Qt3DCore::QGeometryViewPrivate::m_dirty'.
+    """
+    #  reads the data member bool Qt3DCore::QGeometryViewPrivate::m_dirty
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore20QGeometryViewPrivate7m_dirty',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_instanceCount.SET
+  def _setM_instanceCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DCore::QGeometryViewPrivate::m_instanceCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_instanceCount', value, int)
+    #  writes the data member int
+    #      Qt3DCore::QGeometryViewPrivate::m_instanceCount
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore20QGeometryViewPrivate15m_instanceCount', value,
+    )
+
+  @m_vertexCount.SET
+  def _setM_vertexCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DCore::QGeometryViewPrivate::m_vertexCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_vertexCount', value, int)
+    #  writes the data member int
+    #      Qt3DCore::QGeometryViewPrivate::m_vertexCount
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore20QGeometryViewPrivate13m_vertexCount', value,
+    )
+
+  @m_indexOffset.SET
+  def _setM_indexOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DCore::QGeometryViewPrivate::m_indexOffset'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_indexOffset', value, int)
+    #  writes the data member int
+    #      Qt3DCore::QGeometryViewPrivate::m_indexOffset
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore20QGeometryViewPrivate13m_indexOffset', value,
+    )
+
+  @m_firstInstance.SET
+  def _setM_firstInstance(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DCore::QGeometryViewPrivate::m_firstInstance'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_firstInstance', value, int)
+    #  writes the data member int
+    #      Qt3DCore::QGeometryViewPrivate::m_firstInstance
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore20QGeometryViewPrivate15m_firstInstance', value,
+    )
+
+  @m_firstVertex.SET
+  def _setM_firstVertex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DCore::QGeometryViewPrivate::m_firstVertex'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_firstVertex', value, int)
+    #  writes the data member int
+    #      Qt3DCore::QGeometryViewPrivate::m_firstVertex
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore20QGeometryViewPrivate13m_firstVertex', value,
+    )
+
+  @m_indexBufferByteOffset.SET
+  def _setM_indexBufferByteOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DCore::QGeometryViewPrivate::m_indexBufferByteOffset'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_indexBufferByteOffset', value, int)
+    #  writes the data member int
+    #      Qt3DCore::QGeometryViewPrivate::m_indexBufferByteOffset
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore20QGeometryViewPrivate23m_indexBufferByteOffse'
+        't',
+        value,
+    )
+
+  @m_restartIndexValue.SET
+  def _setM_restartIndexValue(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DCore::QGeometryViewPrivate::m_restartIndexValue'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_restartIndexValue', value, int)
+    #  writes the data member int
+    #      Qt3DCore::QGeometryViewPrivate::m_restartIndexValue
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore20QGeometryViewPrivate19m_restartIndexValue',
+        value,
+    )
+
+  @m_verticesPerPatch.SET
+  def _setM_verticesPerPatch(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DCore::QGeometryViewPrivate::m_verticesPerPatch'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_verticesPerPatch', value, int)
+    #  writes the data member int
+    #      Qt3DCore::QGeometryViewPrivate::m_verticesPerPatch
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore20QGeometryViewPrivate18m_verticesPerPatch',
+        value,
+    )
+
+  @m_primitiveRestart.SET
+  def _setM_primitiveRestart(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DCore::QGeometryViewPrivate::m_primitiveRestart'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_primitiveRestart', value, bool)
+    #  writes the data member bool
+    #      Qt3DCore::QGeometryViewPrivate::m_primitiveRestart
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore20QGeometryViewPrivate18m_primitiveRestart',
+        value,
+    )
+
+  @m_geometry.SET
+  def _setM_geometry(self, value: Qt3DCore.QGeometry) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QGeometry *
+    Qt3DCore::QGeometryViewPrivate::m_geometry'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QGeometry, NoneType)):
+      raise TypeException('m_geometry', value, Qt3DCore.QGeometry, NoneType)
+    #  writes the data member QGeometry *
+    #      Qt3DCore::QGeometryViewPrivate::m_geometry
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore20QGeometryViewPrivate10m_geometry',
+        self._addressOf(value),
+    )
+
+  @m_primitiveType.SET
+  def _setM_primitiveType(
+      self,
+      value: Qt3DCore.QGeometryView.PrimitiveType,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QGeometryView::PrimitiveType
+    Qt3DCore::QGeometryViewPrivate::m_primitiveType'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QGeometryView.PrimitiveType):
+      raise TypeException(
+          'm_primitiveType', value, Qt3DCore.QGeometryView.PrimitiveType)
+    #  writes the data member QGeometryView::PrimitiveType
+    #      Qt3DCore::QGeometryViewPrivate::m_primitiveType
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore20QGeometryViewPrivate15m_primitiveType',
+        value.value,
+    )
+
+  @m_dirty.SET
+  def _setM_dirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Qt3DCore::QGeometryViewPrivate::m_dirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dirty', value, bool)
+    #  writes the data member bool Qt3DCore::QGeometryViewPrivate::m_dirty
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore20QGeometryViewPrivate7m_dirty', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

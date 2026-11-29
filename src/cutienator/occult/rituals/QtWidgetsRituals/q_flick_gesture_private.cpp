@@ -69,3 +69,58 @@ QFlickGesturePrivate *ritual_ZN20QFlickGesturePrivateC1Ev() {
 
 #endif  // !defined(QT_NO_GESTURES)
 #endif  // QT_CONFIG(scroller)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(scroller)
+#if !defined(QT_NO_GESTURES)
+
+//  reads the data member QScroller * QFlickGesturePrivate::receiverScroller
+extern "C" Q_DECL_EXPORT
+QScroller *ritual_get_20QFlickGesturePrivate16receiverScroller(
+    QFlickGesturePrivate *self) {
+  return self->receiverScroller;
+}
+
+//  writes the data member QScroller * QFlickGesturePrivate::receiverScroller
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QFlickGesturePrivate16receiverScroller(
+    QFlickGesturePrivate *self,
+    QScroller *value) {
+  self->receiverScroller = value;
+}
+
+//  reads the data member Qt::MouseButton QFlickGesturePrivate::button
+extern "C" Q_DECL_EXPORT
+Qt::MouseButton ritual_get_20QFlickGesturePrivate6button(
+    QFlickGesturePrivate *self) {
+  return self->button;
+}
+
+//  writes the data member Qt::MouseButton QFlickGesturePrivate::button
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QFlickGesturePrivate6button(
+    QFlickGesturePrivate *self,
+    Qt::MouseButton value) {
+  self->button = value;
+}
+
+//  reads the data member bool QFlickGesturePrivate::macIgnoreWheel
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QFlickGesturePrivate14macIgnoreWheel(
+    QFlickGesturePrivate *self) {
+  return self->macIgnoreWheel;
+}
+
+//  writes the data member bool QFlickGesturePrivate::macIgnoreWheel
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QFlickGesturePrivate14macIgnoreWheel(
+    QFlickGesturePrivate *self,
+    bool value) {
+  self->macIgnoreWheel = value;
+}
+
+#endif  // !defined(QT_NO_GESTURES)
+#endif  // QT_CONFIG(scroller)

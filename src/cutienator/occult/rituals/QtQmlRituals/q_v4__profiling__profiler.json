@@ -38,6 +38,30 @@
     ],
     "ritual_ZN3QV49Profiling8Profiler9dataReadyERK5QHashIyNS0_16FunctionLocationEERK5QListINS0_22FunctionCallPropertiesEERKS7_INS0_26MemoryAllocationPropertiesEE": [
       "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_get_3QV49Profiling8Profiler15featuresEnabled": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_3QV49Profiling8Profiler15featuresEnabled": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_3QV49Profiling8Profiler8m_engine": ["address", "address"],
+    "ritual_set_3QV49Profiling8Profiler8m_engine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV49Profiling8Profiler7m_timer": ["address", "address"],
+    "ritual_set_3QV49Profiling8Profiler7m_timer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV49Profiling8Profiler6m_data": ["address", "address"],
+    "ritual_set_3QV49Profiling8Profiler6m_data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV49Profiling8Profiler13m_memory_data": [
+      "address", "address"
+    ],
+    "ritual_set_3QV49Profiling8Profiler13m_memory_data": [
+      "nothing", "address", "address"
     ]
   }
 }

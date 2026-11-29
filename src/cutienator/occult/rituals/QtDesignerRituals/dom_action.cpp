@@ -154,3 +154,99 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_DomAction_ptr(QList<DomAction *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString DomAction::m_attr_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9DomAction11m_attr_name(DomAction *self) {
+  return new QString(self->m_attr_name);
+}
+
+//  writes the data member QString DomAction::m_attr_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomAction11m_attr_name(
+    DomAction *self,
+    const QString *value) {
+  self->m_attr_name = *value;
+}
+
+//  reads the data member bool DomAction::m_has_attr_name
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9DomAction15m_has_attr_name(DomAction *self) {
+  return self->m_has_attr_name;
+}
+
+//  writes the data member bool DomAction::m_has_attr_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomAction15m_has_attr_name(DomAction *self, bool value) {
+  self->m_has_attr_name = value;
+}
+
+//  reads the data member QString DomAction::m_attr_menu
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9DomAction11m_attr_menu(DomAction *self) {
+  return new QString(self->m_attr_menu);
+}
+
+//  writes the data member QString DomAction::m_attr_menu
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomAction11m_attr_menu(
+    DomAction *self,
+    const QString *value) {
+  self->m_attr_menu = *value;
+}
+
+//  reads the data member bool DomAction::m_has_attr_menu
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9DomAction15m_has_attr_menu(DomAction *self) {
+  return self->m_has_attr_menu;
+}
+
+//  writes the data member bool DomAction::m_has_attr_menu
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomAction15m_has_attr_menu(DomAction *self, bool value) {
+  self->m_has_attr_menu = value;
+}
+
+//  reads the data member uint DomAction::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_9DomAction10m_children(DomAction *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomAction::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomAction10m_children(DomAction *self, uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member QList<DomProperty *> DomAction::m_property
+extern "C" Q_DECL_EXPORT
+QList<DomProperty *> *ritual_get_9DomAction10m_property(DomAction *self) {
+  return &self->m_property;
+}
+
+//  writes the data member QList<DomProperty *> DomAction::m_property
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomAction10m_property(
+    DomAction *self,
+    const QList<DomProperty *> *value) {
+  self->m_property = *value;
+}
+
+//  reads the data member QList<DomProperty *> DomAction::m_attribute
+extern "C" Q_DECL_EXPORT
+QList<DomProperty *> *ritual_get_9DomAction11m_attribute(DomAction *self) {
+  return &self->m_attribute;
+}
+
+//  writes the data member QList<DomProperty *> DomAction::m_attribute
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomAction11m_attribute(
+    DomAction *self,
+    const QList<DomProperty *> *value) {
+  self->m_attribute = *value;
+}

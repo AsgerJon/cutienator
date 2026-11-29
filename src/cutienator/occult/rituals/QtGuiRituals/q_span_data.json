@@ -9,6 +9,55 @@
     "ritual_ZN9QSpanDataD1Ev": ["nothing", "address"],
     "ritual_ZN9QSpanData4initEP13QRasterBufferPK18QRasterPaintEngine": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_ZN9QSpanDataC1ERKS_": ["address", "address"],
+    "ritual_get_9QSpanData12rasterBuffer": ["address", "address"],
+    "ritual_set_9QSpanData12rasterBuffer": ["nothing", "address", "address"],
+    "ritual_get_9QSpanData5blend": ["address", "address"],
+    "ritual_set_9QSpanData5blend": ["nothing", "address", "address"],
+    "ritual_get_9QSpanData15unclipped_blend": ["address", "address"],
+    "ritual_set_9QSpanData15unclipped_blend": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QSpanData10bitmapBlit": ["address", "address"],
+    "ritual_set_9QSpanData10bitmapBlit": ["nothing", "address", "address"],
+    "ritual_get_9QSpanData12alphamapBlit": ["address", "address"],
+    "ritual_set_9QSpanData12alphamapBlit": ["nothing", "address", "address"],
+    "ritual_get_9QSpanData12alphaRGBBlit": ["address", "address"],
+    "ritual_set_9QSpanData12alphaRGBBlit": ["nothing", "address", "address"],
+    "ritual_get_9QSpanData8fillRect": ["address", "address"],
+    "ritual_set_9QSpanData8fillRect": ["nothing", "address", "address"],
+    "ritual_get_9QSpanData3m11": ["double", "address"],
+    "ritual_set_9QSpanData3m11": ["nothing", "address", "double"],
+    "ritual_get_9QSpanData3m12": ["double", "address"],
+    "ritual_set_9QSpanData3m12": ["nothing", "address", "double"],
+    "ritual_get_9QSpanData3m13": ["double", "address"],
+    "ritual_set_9QSpanData3m13": ["nothing", "address", "double"],
+    "ritual_get_9QSpanData3m21": ["double", "address"],
+    "ritual_set_9QSpanData3m21": ["nothing", "address", "double"],
+    "ritual_get_9QSpanData3m22": ["double", "address"],
+    "ritual_set_9QSpanData3m22": ["nothing", "address", "double"],
+    "ritual_get_9QSpanData3m23": ["double", "address"],
+    "ritual_set_9QSpanData3m23": ["nothing", "address", "double"],
+    "ritual_get_9QSpanData3m33": ["double", "address"],
+    "ritual_set_9QSpanData3m33": ["nothing", "address", "double"],
+    "ritual_get_9QSpanData2dx": ["double", "address"],
+    "ritual_set_9QSpanData2dx": ["nothing", "address", "double"],
+    "ritual_get_9QSpanData2dy": ["double", "address"],
+    "ritual_set_9QSpanData2dy": ["nothing", "address", "double"],
+    "ritual_get_9QSpanData4clip": ["address", "address"],
+    "ritual_set_9QSpanData4clip": ["nothing", "address", "address"],
+    "ritual_get_9QSpanData4txop": ["int", "address"],
+    "ritual_set_9QSpanData4txop": ["nothing", "address", "int"],
+    "ritual_get_9QSpanData11fast_matrix": ["unsigned int", "address"],
+    "ritual_set_9QSpanData11fast_matrix": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QSpanData8bilinear": ["bool", "address"],
+    "ritual_set_9QSpanData8bilinear": ["nothing", "address", "bool"],
+    "ritual_get_9QSpanData9tempImage": ["address", "address"],
+    "ritual_set_9QSpanData9tempImage": ["nothing", "address", "address"],
+    "ritual_get_9QSpanData10solidColor": ["address", "address"],
+    "ritual_set_9QSpanData10solidColor": ["nothing", "address", "address"]
   }
 }

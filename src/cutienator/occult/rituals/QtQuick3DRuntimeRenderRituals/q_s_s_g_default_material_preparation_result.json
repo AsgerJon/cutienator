@@ -10,6 +10,33 @@
     ],
     "ritual_ZN36QSSGDefaultMaterialPreparationResultD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN36QSSGDefaultMaterialPreparationResultC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_36QSSGDefaultMaterialPreparationResult10firstImage": [
+      "address", "address"
+    ],
+    "ritual_set_36QSSGDefaultMaterialPreparationResult10firstImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_36QSSGDefaultMaterialPreparationResult7opacity": [
+      "float", "address"
+    ],
+    "ritual_set_36QSSGDefaultMaterialPreparationResult7opacity": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_36QSSGDefaultMaterialPreparationResult15renderableFlags": [
+      "address", "address"
+    ],
+    "ritual_set_36QSSGDefaultMaterialPreparationResult15renderableFlags": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_36QSSGDefaultMaterialPreparationResult5dirty": [
+      "bool", "address"
+    ],
+    "ritual_set_36QSSGDefaultMaterialPreparationResult5dirty": [
+      "nothing", "address", "bool"
     ]
   }
 }

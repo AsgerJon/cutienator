@@ -13,3 +13,57 @@ void ritual_ZN10Qt3DRender21QStencilOperationDataD1Ev(
     Qt3DRender::QStencilOperationData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DRender/6.12.0/Qt3DRender/private/qstenciloperationarguments_p.h>
+
+//  Qt3DRender::QStencilOperationData::QStencilOperationData()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QStencilOperationData *ritual_ZN10Qt3DRender21QStencilOperationDataC1Ev() {
+  return new Qt3DRender::QStencilOperationData();
+}
+
+//  Qt3DRender::QStencilOperationData::QStencilOperationData(const
+//      Qt3DRender::QStencilOperationData &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QStencilOperationData *ritual_ZN10Qt3DRender21QStencilOperationDataC1ERKS0_(
+    const Qt3DRender::QStencilOperationData *other) {
+  return new Qt3DRender::QStencilOperationData(*other);
+}
+
+//  reads the data member QStencilOperationArgumentsData
+//      Qt3DRender::QStencilOperationData::front
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QStencilOperationArgumentsData *ritual_get_10Qt3DRender21QStencilOperationData5front(
+    Qt3DRender::QStencilOperationData *self) {
+  return &self->front;
+}
+
+//  writes the data member QStencilOperationArgumentsData
+//      Qt3DRender::QStencilOperationData::front
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender21QStencilOperationData5front(
+    Qt3DRender::QStencilOperationData *self,
+    const Qt3DRender::QStencilOperationArgumentsData *value) {
+  self->front = *value;
+}
+
+//  reads the data member QStencilOperationArgumentsData
+//      Qt3DRender::QStencilOperationData::back
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QStencilOperationArgumentsData *ritual_get_10Qt3DRender21QStencilOperationData4back(
+    Qt3DRender::QStencilOperationData *self) {
+  return &self->back;
+}
+
+//  writes the data member QStencilOperationArgumentsData
+//      Qt3DRender::QStencilOperationData::back
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender21QStencilOperationData4back(
+    Qt3DRender::QStencilOperationData *self,
+    const Qt3DRender::QStencilOperationArgumentsData *value) {
+  self->back = *value;
+}

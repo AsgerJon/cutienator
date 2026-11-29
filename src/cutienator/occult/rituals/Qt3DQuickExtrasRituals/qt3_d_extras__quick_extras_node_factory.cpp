@@ -55,3 +55,21 @@ void ritual_ZN10Qt3DExtras22QuickExtrasNodeFactoryD1Ev(
     Qt3DExtras::QuickExtrasNodeFactory *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DExtras::QuickExtrasNodeFactory::QuickExtrasNodeFactory()
+extern "C" Q_DECL_EXPORT
+Qt3DExtras::QuickExtrasNodeFactory *ritual_ZN10Qt3DExtras22QuickExtrasNodeFactoryC1Ev() {
+  return new Qt3DExtras::QuickExtrasNodeFactory();
+}
+
+//  Qt3DExtras::QuickExtrasNodeFactory::QuickExtrasNodeFactory(const
+//      Qt3DExtras::QuickExtrasNodeFactory &other)
+extern "C" Q_DECL_EXPORT
+Qt3DExtras::QuickExtrasNodeFactory *ritual_ZN10Qt3DExtras22QuickExtrasNodeFactoryC1ERKS0_(
+    const Qt3DExtras::QuickExtrasNodeFactory *other) {
+  return new Qt3DExtras::QuickExtrasNodeFactory(*other);
+}

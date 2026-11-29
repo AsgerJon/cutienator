@@ -5,6 +5,14 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN8Qt3DCore13QSkeletonDataD1Ev": ["nothing", "address"]
+    "ritual_ZN8Qt3DCore13QSkeletonDataD1Ev": ["nothing", "address"],
+    "ritual_ZN8Qt3DCore13QSkeletonDataC1Ev": ["address"],
+    "ritual_ZN8Qt3DCore13QSkeletonDataC1ERKS0_": ["address", "address"],
+    "ritual_get_8Qt3DCore13QSkeletonData11rootJointId": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore13QSkeletonData11rootJointId": [
+      "nothing", "address", "address"
+    ]
   }
 }

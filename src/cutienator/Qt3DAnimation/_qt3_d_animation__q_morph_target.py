@@ -13,12 +13,12 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject, QStringList
+from ..QtCore import QList, QObject, QStringList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -39,10 +39,10 @@ class QMorphTarget(QObject):
   -----------
 
   Every function of Qt's Qt3DAnimation::QMorphTarget that has a ritual and
-  that Python can call so far, 8 names in all: 'metaObject', 'tr',
-  'attributeNames', 'addAttribute', 'removeAttribute', 'fromGeometry',
-  'attributeNamesChanged', 'd_func'. It can be made from Python, in 1 way;
-  see '__init__'.
+  that Python can call so far, 10 names in all: 'metaObject', 'tr',
+  'attributeList', 'attributeNames', 'setAttributes', 'addAttribute',
+  'removeAttribute', 'fromGeometry', 'attributeNamesChanged', 'd_func'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,12 +51,6 @@ class QMorphTarget(QObject):
     one of Qt's own inner workings.
   - Qt's 'int Qt3DAnimation::QMorphTarget::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QList<Qt3DCore::QAttribute *>
-    Qt3DAnimation::QMorphTarget::attributeList() const': gives a type Python
-    has no way to take yet.
-  - Qt's 'void Qt3DAnimation::QMorphTarget::setAttributes(const
-    QList<Qt3DCore::QAttribute *> &attributes)': names
-    'QList<Qt3DCore::QAttribute *>', which has no cute class yet.
   - Qt's 'const QMorphTargetPrivate *Qt3DAnimation::QMorphTarget::d_func()
     const': takes in Python what 'QMorphTargetPrivate
     *Qt3DAnimation::QMorphTarget::d_func()' takes.
@@ -80,9 +74,6 @@ class QMorphTarget(QObject):
   - Qt tells when it has removed the C++ Qt3DAnimation::QMorphTarget. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DAnimation::QMorphTarget that has no cute function
-    yet, 'attributeList', 'setAttributes', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -219,6 +210,27 @@ class QMorphTarget(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  def attributeList(self) -> QList[Qt3DCore.QAttribute]:
+    """
+    Calls Qt's 'QList<Qt3DCore::QAttribute *>
+    Qt3DAnimation::QMorphTarget::attributeList() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qmorphtarget.html#attributeList
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QAttribute]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Qt3DCore::QAttribute *>
+    #      Qt3DAnimation::QMorphTarget::attributeList() const
+    address = self.uglySide.call(
+        'ritual_ZNK13Qt3DAnimation12QMorphTarget13attributeListEv',
+    )
+    return QList[Qt3DCore.QAttribute]._cuteOwning(address)
+
   def attributeNames(self) -> QStringList:
     """
     Calls Qt's 'QStringList Qt3DAnimation::QMorphTarget::attributeNames()
@@ -242,6 +254,31 @@ class QMorphTarget(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QList[WAIT['Qt3DCore.QAttribute']])
+  def setAttributes(self, attributes: QList[Qt3DCore.QAttribute]) -> None:
+    """
+    Calls Qt's 'void Qt3DAnimation::QMorphTarget::setAttributes(const
+    QList<Qt3DCore::QAttribute *> &attributes)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qmorphtarget.html#setAttributes
+
+    Parameters
+    ----------
+
+    attributes : QList[Qt3DCore.QAttribute]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DAnimation::QMorphTarget::setAttributes(const
+    #      QList<Qt3DCore::QAttribute *> &attributes)
+    self.uglySide.call(
+        'ritual_ZN13Qt3DAnimation12QMorphTarget13setAttributesERK5QListIPN8'
+        'Qt3DCore10QAttributeEE',
+        self._valueOf(attributes),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -400,28 +437,16 @@ class QMorphTarget(QObject):
     )
     return Qt3DAnimation.QMorphTargetPrivate._cuteAt(address)
 
-  @staticmethod
-  def attributeList(*__, **_) -> Never:
-    """
-    Qt's 'QList<Qt3DCore::QAttribute *>
-    Qt3DAnimation::QMorphTarget::attributeList() const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QMorphTarget.attributeList' has no cute function "
-        "yet. Qt's 'QList<Qt3DCore::QAttribute *> "
-        "Qt3DAnimation::QMorphTarget::attributeList() const': gives a type "
-        "Python has no way to take yet.")
 
-  @staticmethod
-  def setAttributes(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DAnimation::QMorphTarget::setAttributes(const
-    QList<Qt3DCore::QAttribute *> &attributes)': names
-    'QList<Qt3DCore::QAttribute *>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QMorphTarget.setAttributes' has no cute function "
-        "yet. Qt's 'void Qt3DAnimation::QMorphTarget::setAttributes(const "
-        "QList<Qt3DCore::QAttribute *> &attributes)': names "
-        "'QList<Qt3DCore::QAttribute *>', which has no cute class yet.")
+#  Qt's 'QList<Qt3DAnimation::QMorphTarget *>': the list of
+#  Qt3DAnimation::QMorphTarget, which 'QList[QMorphTarget]' gives. It is made
+#  here, so that there is one as soon as there can be a
+#  Qt3DAnimation::QMorphTarget.
+QList.createKind(
+    QMorphTarget, 'address',
+    make='ritual_list_make_Qt3DAnimation__QMorphTarget_ptr',
+    add='ritual_list_add_Qt3DAnimation__QMorphTarget_ptr',
+    size='ritual_list_size_Qt3DAnimation__QMorphTarget_ptr',
+    at='ritual_list_at_Qt3DAnimation__QMorphTarget_ptr',
+    drop='ritual_list_drop_Qt3DAnimation__QMorphTarget_ptr',
+)

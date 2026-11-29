@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -62,7 +65,9 @@ class ExecutableCompilationUnit(QV4.CompilationUnitRuntimeData):
   'value', 'setValue', 'unitData', 'stringAt', 'rootFunction', 'populate',
   'clear', 'totalStringCount', 'urlAt', 'createNamedObjectsPerComponent',
   'lookupNameInExportTable'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QV4::ExecutableCompilationUnit that
+  Python can read are attributes, 2 in all: 'engine', 'm_valueOrModule'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -149,8 +154,10 @@ class ExecutableCompilationUnit(QV4.CompilationUnitRuntimeData):
     -----------
 
     No function of Qt's QV4::ExecutableCompilationUnit::TranslationDataIndex
-    yet. None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    yet. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QV4::ExecutableCompilationUnit::TranslationDataIndex that
+    Python can read are attributes, 2 in all: 'index', 'byId'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -201,6 +208,15 @@ class ExecutableCompilationUnit(QV4.CompilationUnitRuntimeData):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QV4::ExecutableCompilationUnit::TranslationDataIndex, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    index = Field()
+    byId = Field()
 
     #  Virtual Variables
 
@@ -208,9 +224,69 @@ class ExecutableCompilationUnit(QV4.CompilationUnitRuntimeData):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QV4::ExecutableCompilationUnit::TranslationDataIndex::index'.
+      """
+      #  reads the data member uint
+      #      QV4::ExecutableCompilationUnit::TranslationDataIndex::index
+      return self.uglySide.call(
+          'ritual_get_3QV425ExecutableCompilationUnit20TranslationDataIndex'
+          '5index',
+      )
+
+    @byId.GET
+    def _getById(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QV4::ExecutableCompilationUnit::TranslationDataIndex::byId'.
+      """
+      #  reads the data member bool
+      #      QV4::ExecutableCompilationUnit::TranslationDataIndex::byId
+      return self.uglySide.call(
+          'ritual_get_3QV425ExecutableCompilationUnit20TranslationDataIndex'
+          '4byId',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QV4::ExecutableCompilationUnit::TranslationDataIndex::index'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member uint
+      #      QV4::ExecutableCompilationUnit::TranslationDataIndex::index
+      self.uglySide.call(
+          'ritual_set_3QV425ExecutableCompilationUnit20TranslationDataIndex'
+          '5index',
+          value,
+      )
+
+    @byId.SET
+    def _setById(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QV4::ExecutableCompilationUnit::TranslationDataIndex::byId'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('byId', value, bool)
+      #  writes the data member bool
+      #      QV4::ExecutableCompilationUnit::TranslationDataIndex::byId
+      self.uglySide.call(
+          'ritual_set_3QV425ExecutableCompilationUnit20TranslationDataIndex'
+          '4byId',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -220,9 +296,73 @@ class ExecutableCompilationUnit(QV4.CompilationUnitRuntimeData):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> TranslationDataIndex:
+      """
+      Gives a new QV4::ExecutableCompilationUnit::TranslationDataIndex made
+      by Qt's copy constructor: a C++
+      QV4::ExecutableCompilationUnit::TranslationDataIndex of its own, which
+      Python owns, holding what this one holds.
+      """
+      return ExecutableCompilationUnit.TranslationDataIndex(self)
+
+    def __deepcopy__(self, memo: dict) -> TranslationDataIndex:
+      """As '__copy__': C++ copies a QV4::ExecutableCompilationUnit::TranslationDataIndex whole."""
+      return ExecutableCompilationUnit.TranslationDataIndex(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::ExecutableCompilationUnit::TranslationDataIndex::
+      TranslationDataIndex()', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-executablecompilationunit-translationdataindex.html
+      """
+      #  QV4::ExecutableCompilationUnit::TranslationDataIndex::
+      #      TranslationDataIndex()
+      self._noteCreation(
+          ExecutableCompilationUnit.TranslationDataIndex, lambda: Rituals.call(
+              'ritual_ZN3QV425ExecutableCompilationUnit20TranslationDataInd'
+              'exC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: ExecutableCompilationUnit.TranslationDataIndex,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::ExecutableCompilationUnit::TranslationDataIndex::
+      TranslationDataIndex(const
+      QV4::ExecutableCompilationUnit::TranslationDataIndex &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-executablecompilationunit-translationdataindex.html
+
+      Parameters
+      ----------
+
+      other : ExecutableCompilationUnit.TranslationDataIndex
+        Passed on as a value: Qt reads the C++
+        QV4::ExecutableCompilationUnit::TranslationDataIndex, which stays
+        Python's own.
+      """
+      #  QV4::ExecutableCompilationUnit::TranslationDataIndex::
+      #      TranslationDataIndex(const
+      #      QV4::ExecutableCompilationUnit::TranslationDataIndex &other)
+      self._noteCreation(
+          ExecutableCompilationUnit.TranslationDataIndex, lambda: Rituals.call(
+              'ritual_ZN3QV425ExecutableCompilationUnit20TranslationDataInd'
+              'exC1ERKS1_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -261,12 +401,48 @@ class ExecutableCompilationUnit(QV4.CompilationUnitRuntimeData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::ExecutableCompilationUnit, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  engine = Field()
+  m_valueOrModule = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @engine.GET
+  def _getEngine(self) -> Optional[QV4.ExecutionEngine]:
+    """
+    Reads Qt's data member 'QV4::ExecutionEngine *
+    QV4::ExecutableCompilationUnit::engine'.
+    """
+    #  reads the data member ExecutionEngine *
+    #      QV4::ExecutableCompilationUnit::engine
+    address = self.uglySide.call(
+        'ritual_get_3QV425ExecutableCompilationUnit6engine',
+    )
+    return QV4.ExecutionEngine._cuteAt(address)
+
+  @m_valueOrModule.GET
+  def _getM_valueOrModule(self) -> QV4.Value:
+    """
+    Reads Qt's data member 'QV4::Value
+    QV4::ExecutableCompilationUnit::m_valueOrModule' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QV4::ExecutableCompilationUnit. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Value
+    #      QV4::ExecutableCompilationUnit::m_valueOrModule
+    address = self.uglySide.call(
+        'ritual_get_3QV425ExecutableCompilationUnit15m_valueOrModule',
+    )
+    return QV4.Value._cuteInside(address, self)
 
   def finalUrlString(self) -> str:
     """
@@ -1019,6 +1195,38 @@ class ExecutableCompilationUnit(QV4.CompilationUnitRuntimeData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @engine.SET
+  def _setEngine(self, value: QV4.ExecutionEngine) -> None:
+    """
+    Writes Qt's data member 'QV4::ExecutionEngine *
+    QV4::ExecutableCompilationUnit::engine'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.ExecutionEngine, NoneType)):
+      raise TypeException('engine', value, QV4.ExecutionEngine, NoneType)
+    #  writes the data member ExecutionEngine *
+    #      QV4::ExecutableCompilationUnit::engine
+    self.uglySide.call(
+        'ritual_set_3QV425ExecutableCompilationUnit6engine',
+        self._addressOf(value),
+    )
+
+  @m_valueOrModule.SET
+  def _setM_valueOrModule(self, value: QV4.Value) -> None:
+    """
+    Writes Qt's data member 'QV4::Value
+    QV4::ExecutableCompilationUnit::m_valueOrModule'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Value):
+      raise TypeException('m_valueOrModule', value, QV4.Value)
+    #  writes the data member Value
+    #      QV4::ExecutableCompilationUnit::m_valueOrModule
+    self.uglySide.call(
+        'ritual_set_3QV425ExecutableCompilationUnit15m_valueOrModule',
+        self._valueOf(value),
+    )
 
   @overload(WAIT['QV4.Heap.Module'])
   @overload(NoneType)

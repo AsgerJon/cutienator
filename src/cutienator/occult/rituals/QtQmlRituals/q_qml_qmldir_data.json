@@ -14,6 +14,8 @@
     ],
     "ritual_ZN14QQmlQmldirData24initializeFromCachedUnitEPKN11QQmlPrivate13CachedQmlUnitE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_14QQmlQmldirData9m_content": ["text", "address"],
+    "ritual_set_14QQmlQmldirData9m_content": ["nothing", "address", "text"]
   }
 }

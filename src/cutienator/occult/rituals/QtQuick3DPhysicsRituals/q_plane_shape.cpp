@@ -398,3 +398,24 @@ extern "C" Q_DECL_EXPORT
 bool ritual_own_ZNK11QPlaneShape13isStaticShapeEv(const QPlaneShape *self) {
   return self->QPlaneShape::isStaticShape();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member physx::PxPlaneGeometry *
+//      QPlaneShape::m_planeGeometry
+extern "C" Q_DECL_EXPORT
+physx::PxPlaneGeometry *ritual_get_11QPlaneShape15m_planeGeometry(
+    QPlaneShape *self) {
+  return self->m_planeGeometry;
+}
+
+//  writes the data member physx::PxPlaneGeometry *
+//      QPlaneShape::m_planeGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QPlaneShape15m_planeGeometry(
+    QPlaneShape *self,
+    physx::PxPlaneGeometry *value) {
+  self->m_planeGeometry = value;
+}

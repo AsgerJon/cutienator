@@ -63,6 +63,26 @@
     ],
     "ritual_own_ZN20QDesktopUnixServices27unregisterDBusMenuForWindowEP7QWindow": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_20QDesktopUnixServices12m_webBrowser": ["text", "address"],
+    "ritual_set_20QDesktopUnixServices12m_webBrowser": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QDesktopUnixServices18m_documentLauncher": [
+      "text", "address"
+    ],
+    "ritual_set_20QDesktopUnixServices18m_documentLauncher": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QDesktopUnixServices13m_hasNoPortal": ["bool", "address"],
+    "ritual_set_20QDesktopUnixServices13m_hasNoPortal": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QDesktopUnixServices37m_hasScreenshotPortalWithColorPicking": [
+      "bool", "address"
+    ],
+    "ritual_set_20QDesktopUnixServices37m_hasScreenshotPortalWithColorPicking": [
+      "nothing", "address", "bool"
     ]
   }
 }

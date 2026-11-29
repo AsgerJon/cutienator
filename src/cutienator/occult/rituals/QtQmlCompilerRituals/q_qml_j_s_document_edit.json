@@ -12,6 +12,20 @@
     "ritual_list_add_QQmlJSDocumentEdit": ["nothing", "address", "address"],
     "ritual_list_size_QQmlJSDocumentEdit": ["long long", "address"],
     "ritual_list_at_QQmlJSDocumentEdit": ["address", "address", "long long"],
-    "ritual_list_drop_QQmlJSDocumentEdit": ["nothing", "address"]
+    "ritual_list_drop_QQmlJSDocumentEdit": ["nothing", "address"],
+    "ritual_ZN18QQmlJSDocumentEditC1Ev": ["address"],
+    "ritual_ZN18QQmlJSDocumentEditC1ERKS_": ["address", "address"],
+    "ritual_get_18QQmlJSDocumentEdit10m_filename": ["text", "address"],
+    "ritual_set_18QQmlJSDocumentEdit10m_filename": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QQmlJSDocumentEdit10m_location": ["address", "address"],
+    "ritual_set_18QQmlJSDocumentEdit10m_location": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQmlJSDocumentEdit13m_replacement": ["text", "address"],
+    "ritual_set_18QQmlJSDocumentEdit13m_replacement": [
+      "nothing", "address", "text"
+    ]
   }
 }

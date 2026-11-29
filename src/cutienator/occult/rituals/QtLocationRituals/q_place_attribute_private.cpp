@@ -56,3 +56,53 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN22QPlaceAttributePrivateD1Ev(QPlaceAttributePrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  QPlaceAttributePrivate::QPlaceAttributePrivate()
+extern "C" Q_DECL_EXPORT
+QPlaceAttributePrivate *ritual_ZN22QPlaceAttributePrivateC1Ev() {
+  return new QPlaceAttributePrivate();
+}
+
+//  QPlaceAttributePrivate::QPlaceAttributePrivate(const
+//      QPlaceAttributePrivate &other)
+extern "C" Q_DECL_EXPORT
+QPlaceAttributePrivate *ritual_ZN22QPlaceAttributePrivateC1ERKS_(
+    const QPlaceAttributePrivate *other) {
+  return new QPlaceAttributePrivate(*other);
+}
+
+//  reads the data member QString QPlaceAttributePrivate::label
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QPlaceAttributePrivate5label(
+    QPlaceAttributePrivate *self) {
+  return new QString(self->label);
+}
+
+//  writes the data member QString QPlaceAttributePrivate::label
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPlaceAttributePrivate5label(
+    QPlaceAttributePrivate *self,
+    const QString *value) {
+  self->label = *value;
+}
+
+//  reads the data member QString QPlaceAttributePrivate::text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QPlaceAttributePrivate4text(
+    QPlaceAttributePrivate *self) {
+  return new QString(self->text);
+}
+
+//  writes the data member QString QPlaceAttributePrivate::text
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPlaceAttributePrivate4text(
+    QPlaceAttributePrivate *self,
+    const QString *value) {
+  self->text = *value;
+}

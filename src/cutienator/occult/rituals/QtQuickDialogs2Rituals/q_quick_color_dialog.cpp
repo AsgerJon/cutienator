@@ -172,3 +172,22 @@ void ritual_own_ZN17QQuickColorDialog6onShowEP21QPlatformDialogHelper(
   static_cast<OwnQQuickColorDialog *>(self)->OwnQQuickColorDialog::onShow(
       dialog);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QColor QQuickColorDialog::m_selectedColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_17QQuickColorDialog15m_selectedColor(
+    QQuickColorDialog *self) {
+  return &self->m_selectedColor;
+}
+
+//  writes the data member QColor QQuickColorDialog::m_selectedColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickColorDialog15m_selectedColor(
+    QQuickColorDialog *self,
+    const QColor *value) {
+  self->m_selectedColor = *value;
+}

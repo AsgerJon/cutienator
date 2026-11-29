@@ -37,3 +37,13 @@ void ritual_drop_Qt3DRender_Render_SkeletonManager__QList_Qt3DRender_Render_HSke
     QList<Qt3DRender::Render::HSkeleton> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::Render::SkeletonManager::SkeletonManager()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::SkeletonManager *ritual_ZN10Qt3DRender6Render15SkeletonManagerC1Ev() {
+  return new Qt3DRender::Render::SkeletonManager();
+}

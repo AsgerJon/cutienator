@@ -2046,3 +2046,269 @@ void ritual_own_ZNK11QFontEngine23initializeHeightMetricsEv(
     const QFontEngine *self) {
   static_cast<const OwnQFontEngine *>(self)->OwnQFontEngine::initializeHeightMetrics();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qatomic.h>
+#include <QtGui/6.12.0/QtGui/private/qfont_p.h>
+
+//  reads the data member const Type QFontEngine::m_type
+extern "C" Q_DECL_EXPORT
+QFontEngine::Type ritual_get_11QFontEngine6m_type(QFontEngine *self) {
+  return self->m_type;
+}
+
+//  reads the data member QAtomicInt QFontEngine::ref
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_11QFontEngine3ref(QFontEngine *self) {
+  return &self->ref;
+}
+
+//  writes the data member QAtomicInt QFontEngine::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QFontEngine3ref(
+    QFontEngine *self,
+    const QAtomicInt *value) {
+  self->ref = *value;
+}
+
+//  reads the data member QFontDef QFontEngine::fontDef
+extern "C" Q_DECL_EXPORT
+QFontDef *ritual_get_11QFontEngine7fontDef(QFontEngine *self) {
+  return &self->fontDef;
+}
+
+//  writes the data member QFontDef QFontEngine::fontDef
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QFontEngine7fontDef(
+    QFontEngine *self,
+    const QFontDef *value) {
+  self->fontDef = *value;
+}
+
+//  reads the data member uint QFontEngine::cache_cost
+extern "C" Q_DECL_EXPORT
+uint ritual_get_11QFontEngine10cache_cost(QFontEngine *self) {
+  return self->cache_cost;
+}
+
+//  writes the data member uint QFontEngine::cache_cost
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QFontEngine10cache_cost(QFontEngine *self, uint value) {
+  self->cache_cost = value;
+}
+
+//  reads the data member uint QFontEngine::fsType
+extern "C" Q_DECL_EXPORT
+uint ritual_get_11QFontEngine6fsType(QFontEngine *self) {
+  return self->fsType;
+}
+
+//  writes the data member uint QFontEngine::fsType
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QFontEngine6fsType(QFontEngine *self, uint value) {
+  self->fsType = value;
+}
+
+//  reads the data member bool QFontEngine::symbol
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11QFontEngine6symbol(QFontEngine *self) {
+  return self->symbol;
+}
+
+//  writes the data member bool QFontEngine::symbol
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QFontEngine6symbol(QFontEngine *self, bool value) {
+  self->symbol = value;
+}
+
+//  reads the data member bool QFontEngine::isSmoothlyScalable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11QFontEngine18isSmoothlyScalable(QFontEngine *self) {
+  return self->isSmoothlyScalable;
+}
+
+//  writes the data member bool QFontEngine::isSmoothlyScalable
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QFontEngine18isSmoothlyScalable(
+    QFontEngine *self,
+    bool value) {
+  self->isSmoothlyScalable = value;
+}
+
+//  reads the data member QList<KernPair> QFontEngine::kerning_pairs
+extern "C" Q_DECL_EXPORT
+QList<QFontEngine::KernPair> *ritual_get_11QFontEngine13kerning_pairs(
+    QFontEngine *self) {
+  return &self->kerning_pairs;
+}
+
+//  writes the data member QList<KernPair> QFontEngine::kerning_pairs
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QFontEngine13kerning_pairs(
+    QFontEngine *self,
+    const QList<QFontEngine::KernPair> *value) {
+  self->kerning_pairs = *value;
+}
+
+//  reads the data member GlyphFormat QFontEngine::glyphFormat
+extern "C" Q_DECL_EXPORT
+QFontEngine::GlyphFormat ritual_get_11QFontEngine11glyphFormat(
+    QFontEngine *self) {
+  return self->glyphFormat;
+}
+
+//  writes the data member GlyphFormat QFontEngine::glyphFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QFontEngine11glyphFormat(
+    QFontEngine *self,
+    QFontEngine::GlyphFormat value) {
+  self->glyphFormat = value;
+}
+
+//  reads the data member int QFontEngine::m_subPixelPositionCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QFontEngine23m_subPixelPositionCount(QFontEngine *self) {
+  return self->m_subPixelPositionCount;
+}
+
+//  writes the data member int QFontEngine::m_subPixelPositionCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QFontEngine23m_subPixelPositionCount(
+    QFontEngine *self,
+    int value) {
+  self->m_subPixelPositionCount = value;
+}
+
+//  reads the data member QFixed QFontEngine::m_ascent
+extern "C" Q_DECL_EXPORT
+QFixed *ritual_get_11QFontEngine8m_ascent(QFontEngine *self) {
+  return &self->m_ascent;
+}
+
+//  writes the data member QFixed QFontEngine::m_ascent
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QFontEngine8m_ascent(
+    QFontEngine *self,
+    const QFixed *value) {
+  self->m_ascent = *value;
+}
+
+//  reads the data member QFixed QFontEngine::m_descent
+extern "C" Q_DECL_EXPORT
+QFixed *ritual_get_11QFontEngine9m_descent(QFontEngine *self) {
+  return &self->m_descent;
+}
+
+//  writes the data member QFixed QFontEngine::m_descent
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QFontEngine9m_descent(
+    QFontEngine *self,
+    const QFixed *value) {
+  self->m_descent = *value;
+}
+
+//  reads the data member QFixed QFontEngine::m_leading
+extern "C" Q_DECL_EXPORT
+QFixed *ritual_get_11QFontEngine9m_leading(QFontEngine *self) {
+  return &self->m_leading;
+}
+
+//  writes the data member QFixed QFontEngine::m_leading
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QFontEngine9m_leading(
+    QFontEngine *self,
+    const QFixed *value) {
+  self->m_leading = *value;
+}
+
+//  reads the data member bool QFontEngine::m_heightMetricsQueried
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11QFontEngine22m_heightMetricsQueried(QFontEngine *self) {
+  return self->m_heightMetricsQueried;
+}
+
+//  writes the data member bool QFontEngine::m_heightMetricsQueried
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QFontEngine22m_heightMetricsQueried(
+    QFontEngine *self,
+    bool value) {
+  self->m_heightMetricsQueried = value;
+}
+
+//  reads the data member qreal QFontEngine::m_minLeftBearing
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QFontEngine16m_minLeftBearing(QFontEngine *self) {
+  return self->m_minLeftBearing;
+}
+
+//  writes the data member qreal QFontEngine::m_minLeftBearing
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QFontEngine16m_minLeftBearing(
+    QFontEngine *self,
+    qreal value) {
+  self->m_minLeftBearing = value;
+}
+
+//  reads the data member qreal QFontEngine::m_minRightBearing
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QFontEngine17m_minRightBearing(QFontEngine *self) {
+  return self->m_minRightBearing;
+}
+
+//  writes the data member qreal QFontEngine::m_minRightBearing
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QFontEngine17m_minRightBearing(
+    QFontEngine *self,
+    qreal value) {
+  self->m_minRightBearing = value;
+}
+
+//  reads the data member int QFontEngine::m_hasHinting
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QFontEngine12m_hasHinting(QFontEngine *self) {
+  return self->m_hasHinting;
+}
+
+//  writes the data member int QFontEngine::m_hasHinting
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QFontEngine12m_hasHinting(QFontEngine *self, int value) {
+  self->m_hasHinting = value;
+}
+
+//  QList<QFontEngine *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QFontEngine *> *ritual_list_make_QFontEngine_ptr() {
+  return new QList<QFontEngine *>();
+}
+
+//  void QList<QFontEngine *>::append(const QFontEngine * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QFontEngine_ptr(
+    QList<QFontEngine *> *self,
+    QFontEngine *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QFontEngine *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QFontEngine_ptr(
+    const QList<QFontEngine *> *self) {
+  return self->size();
+}
+
+//  const QFontEngine * &QList<QFontEngine *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QFontEngine *ritual_list_at_QFontEngine_ptr(
+    const QList<QFontEngine *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QFontEngine *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QFontEngine_ptr(QList<QFontEngine *> *self) {
+  delete self;
+}

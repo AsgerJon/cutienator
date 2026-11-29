@@ -19,6 +19,12 @@
     ],
     "ritual_take_QRemoteObjectRegistryHostPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_32QRemoteObjectRegistryHostPrivate14registrySource": [
+      "address", "address"
+    ],
+    "ritual_set_32QRemoteObjectRegistryHostPrivate14registrySource": [
+      "nothing", "address", "address"
     ]
   }
 }

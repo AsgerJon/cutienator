@@ -40,3 +40,15 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN23QScatterDataItemPrivateD1Ev(QScatterDataItemPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QScatterDataItemPrivate::QScatterDataItemPrivate(const
+//      QScatterDataItemPrivate &other)
+extern "C" Q_DECL_EXPORT
+QScatterDataItemPrivate *ritual_ZN23QScatterDataItemPrivateC1ERKS_(
+    const QScatterDataItemPrivate *other) {
+  return new QScatterDataItemPrivate(*other);
+}

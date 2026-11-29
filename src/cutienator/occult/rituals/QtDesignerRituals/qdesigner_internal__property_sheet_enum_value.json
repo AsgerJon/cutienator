@@ -11,6 +11,21 @@
     "ritual_ZN18qdesigner_internal22PropertySheetEnumValueC1Ev": ["address"],
     "ritual_ZN18qdesigner_internal22PropertySheetEnumValueD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN18qdesigner_internal22PropertySheetEnumValueC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal22PropertySheetEnumValue5value": [
+      "int", "address"
+    ],
+    "ritual_set_18qdesigner_internal22PropertySheetEnumValue5value": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18qdesigner_internal22PropertySheetEnumValue8metaEnum": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal22PropertySheetEnumValue8metaEnum": [
+      "nothing", "address", "address"
     ]
   }
 }

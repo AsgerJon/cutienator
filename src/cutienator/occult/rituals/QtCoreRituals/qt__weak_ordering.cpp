@@ -178,3 +178,31 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN2Qt13weak_orderingD1Ev(Qt::weak_ordering *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt::weak_ordering::weak_ordering(const Qt::weak_ordering &other)
+extern "C" Q_DECL_EXPORT
+Qt::weak_ordering *ritual_ZN2Qt13weak_orderingC1ERKS0_(
+    const Qt::weak_ordering *other) {
+  return new Qt::weak_ordering(*other);
+}
+
+//  reads the data member QtPrivate::CompareUnderlyingType
+//      Qt::weak_ordering::m_order
+extern "C" Q_DECL_EXPORT
+QtPrivate::CompareUnderlyingType ritual_get_2Qt13weak_ordering7m_order(
+    Qt::weak_ordering *self) {
+  return self->m_order;
+}
+
+//  writes the data member QtPrivate::CompareUnderlyingType
+//      Qt::weak_ordering::m_order
+extern "C" Q_DECL_EXPORT
+void ritual_set_2Qt13weak_ordering7m_order(
+    Qt::weak_ordering *self,
+    QtPrivate::CompareUnderlyingType value) {
+  self->m_order = value;
+}

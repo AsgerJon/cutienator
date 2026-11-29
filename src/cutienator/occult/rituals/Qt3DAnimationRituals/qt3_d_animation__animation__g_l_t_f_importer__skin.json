@@ -11,6 +11,42 @@
     ],
     "ritual_ZN13Qt3DAnimation9Animation12GLTFImporter4SkinD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN13Qt3DAnimation9Animation12GLTFImporter4SkinC1ERKS2_": [
+      "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12GLTFImporter4Skin4name": [
+      "text", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12GLTFImporter4Skin4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12GLTFImporter4Skin24inverseBindAccessorIndex": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12GLTFImporter4Skin24inverseBindAccessorIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12GLTFImporter4Skin16jointNodeIndices": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12GLTFImporter4Skin16jointNodeIndices": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_Qt3DAnimation__Animation__GLTFImporter__Skin": [
+      "address"
+    ],
+    "ritual_list_add_Qt3DAnimation__Animation__GLTFImporter__Skin": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Qt3DAnimation__Animation__GLTFImporter__Skin": [
+      "long long", "address"
+    ],
+    "ritual_list_at_Qt3DAnimation__Animation__GLTFImporter__Skin": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DAnimation__Animation__GLTFImporter__Skin": [
+      "nothing", "address"
     ]
   }
 }

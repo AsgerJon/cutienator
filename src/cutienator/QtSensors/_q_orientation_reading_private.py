@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -35,7 +38,9 @@ class QOrientationReadingPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QOrientationReadingPrivate yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QOrientationReadingPrivate that Python can read are attributes, 1 in all:
+  'orientation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,6 +85,12 @@ class QOrientationReadingPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOrientationReadingPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  orientation = Field()
 
   #  Virtual Variables
 
@@ -87,9 +98,32 @@ class QOrientationReadingPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @orientation.GET
+  def _getOrientation(self) -> int:
+    """
+    Reads Qt's data member 'int QOrientationReadingPrivate::orientation'.
+    """
+    #  reads the data member int QOrientationReadingPrivate::orientation
+    return self.uglySide.call(
+        'ritual_get_26QOrientationReadingPrivate11orientation',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @orientation.SET
+  def _setOrientation(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QOrientationReadingPrivate::orientation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('orientation', value, int)
+    #  writes the data member int QOrientationReadingPrivate::orientation
+    self.uglySide.call(
+        'ritual_set_26QOrientationReadingPrivate11orientation', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -98,6 +132,18 @@ class QOrientationReadingPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QOrientationReadingPrivate:
+    """
+    Gives a new QOrientationReadingPrivate made by Qt's copy constructor: a
+    C++ QOrientationReadingPrivate of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QOrientationReadingPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QOrientationReadingPrivate:
+    """As '__copy__': C++ copies a QOrientationReadingPrivate whole."""
+    return QOrientationReadingPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -116,6 +162,29 @@ class QOrientationReadingPrivate(CuteMixin, metaclass=MetaCute):
     #  QOrientationReadingPrivate::QOrientationReadingPrivate()
     self._noteCreation(QOrientationReadingPrivate, lambda: Rituals.call(
         'ritual_ZN26QOrientationReadingPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QOrientationReadingPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QOrientationReadingPrivate::QOrientationReadingPrivate(const
+    QOrientationReadingPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qorientationreadingprivate.html
+
+    Parameters
+    ----------
+
+    other : QOrientationReadingPrivate
+      Passed on as a value: Qt reads the C++ QOrientationReadingPrivate,
+      which stays Python's own.
+    """
+    #  QOrientationReadingPrivate::QOrientationReadingPrivate(const
+    #      QOrientationReadingPrivate &other)
+    self._noteCreation(QOrientationReadingPrivate, lambda: Rituals.call(
+        'ritual_ZN26QOrientationReadingPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

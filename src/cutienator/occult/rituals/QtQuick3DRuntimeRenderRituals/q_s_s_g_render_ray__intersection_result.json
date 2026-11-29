@@ -12,6 +12,51 @@
     ],
     "ritual_ZN13QSSGRenderRay18IntersectionResultD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN13QSSGRenderRay18IntersectionResultC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_13QSSGRenderRay18IntersectionResult10intersects": [
+      "bool", "address"
+    ],
+    "ritual_set_13QSSGRenderRay18IntersectionResult10intersects": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13QSSGRenderRay18IntersectionResult16rayLengthSquared": [
+      "float", "address"
+    ],
+    "ritual_set_13QSSGRenderRay18IntersectionResult16rayLengthSquared": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13QSSGRenderRay18IntersectionResult5relXY": [
+      "address", "address"
+    ],
+    "ritual_set_13QSSGRenderRay18IntersectionResult5relXY": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QSSGRenderRay18IntersectionResult13scenePosition": [
+      "address", "address"
+    ],
+    "ritual_set_13QSSGRenderRay18IntersectionResult13scenePosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QSSGRenderRay18IntersectionResult13localPosition": [
+      "address", "address"
+    ],
+    "ritual_set_13QSSGRenderRay18IntersectionResult13localPosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QSSGRenderRay18IntersectionResult10faceNormal": [
+      "address", "address"
+    ],
+    "ritual_set_13QSSGRenderRay18IntersectionResult10faceNormal": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QSSGRenderRay18IntersectionResult15sceneFaceNormal": [
+      "address", "address"
+    ],
+    "ritual_set_13QSSGRenderRay18IntersectionResult15sceneFaceNormal": [
+      "nothing", "address", "address"
     ]
   }
 }

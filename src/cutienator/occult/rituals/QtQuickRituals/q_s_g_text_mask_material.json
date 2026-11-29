@@ -42,6 +42,36 @@
     "ritual_own_ZNK19QSGTextMaskMaterial4typeEv": ["address", "address"],
     "ritual_own_ZNK19QSGTextMaskMaterial7compareEPK11QSGMaterial": [
       "int", "address", "address"
+    ],
+    "ritual_get_19QSGTextMaskMaterial4m_rc": ["address", "address"],
+    "ritual_set_19QSGTextMaskMaterial4m_rc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSGTextMaskMaterial9m_texture": ["address", "address"],
+    "ritual_set_19QSGTextMaskMaterial9m_texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSGTextMaskMaterial6m_font": ["address", "address"],
+    "ritual_set_19QSGTextMaskMaterial6m_font": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSGTextMaskMaterial20m_retainedFontEngine": [
+      "address", "address"
+    ],
+    "ritual_set_19QSGTextMaskMaterial20m_retainedFontEngine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSGTextMaskMaterial5m_rhi": ["address", "address"],
+    "ritual_set_19QSGTextMaskMaterial5m_rhi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSGTextMaskMaterial7m_color": ["address", "address"],
+    "ritual_set_19QSGTextMaskMaterial7m_color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSGTextMaskMaterial6m_size": ["address", "address"],
+    "ritual_set_19QSGTextMaskMaterial6m_size": [
+      "nothing", "address", "address"
     ]
   }
 }

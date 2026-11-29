@@ -753,3 +753,30 @@ bool ritual_ZN9QMetaType32hasRegisteredDebugStreamOperatorI8QVariantEEbv() {
   return QMetaType::hasRegisteredDebugStreamOperator<QVariant>();
 }
 #endif  // QT_DEPRECATED_SINCE(6, 0) && !defined(QT_NO_DEBUG_STREAM)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QMetaType::QMetaType(const QMetaType &other)
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_ZN9QMetaTypeC1ERKS_(const QMetaType *other) {
+  return new QMetaType(*other);
+}
+
+//  reads the data member const QtPrivate::QMetaTypeInterface *
+//      QMetaType::d_ptr
+extern "C" Q_DECL_EXPORT
+const QtPrivate::QMetaTypeInterface *ritual_get_9QMetaType5d_ptr(
+    QMetaType *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member const QtPrivate::QMetaTypeInterface *
+//      QMetaType::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QMetaType5d_ptr(
+    QMetaType *self,
+    const QtPrivate::QMetaTypeInterface *value) {
+  self->d_ptr = value;
+}

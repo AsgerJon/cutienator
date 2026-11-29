@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -122,7 +124,8 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
   'generate_Construct_SCDate', 'generate_Construct_SCArray',
   'isLoggingMethod', 'addError', 'setVarAccumulatorAndError'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QQmlJSTypePropagator that Python can
+  read are attributes, 1 in all: 'm_returnType'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -154,6 +157,12 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
     QQmlJSScope::ConstPtr &convertTo)': names 'QQmlJSScope::ConstPtr', which
     has no cute class yet.
 
+  What has no ritual
+  ------------------
+
+  1 of the 187 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
+
   What to expect
   --------------
 
@@ -166,7 +175,7 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
     is as in C++.
   - Python never removes the C++ QQmlJSTypePropagator.
   - Each name of Qt's QQmlJSTypePropagator that has no cute function yet,
-    'bestMatchForCall', 'checkDeprecated', 'isCallingProperty',
+    '__init__', 'bestMatchForCall', 'checkDeprecated', 'isCallingProperty',
     'propertyResolution', holds a function that raises 'NotImplementedError',
     and its docstring says why.
   """
@@ -315,12 +324,34 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJSTypePropagator, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_returnType = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_returnType.GET
+  def _getM_returnType(self) -> QQmlJSRegisterContent:
+    """
+    Reads Qt's data member 'QQmlJSRegisterContent
+    QQmlJSTypePropagator::m_returnType' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlJSTypePropagator. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlJSRegisterContent
+    #      QQmlJSTypePropagator::m_returnType
+    address = self.uglySide.call(
+        'ritual_get_20QQmlJSTypePropagator12m_returnType',
+    )
+    from . import QQmlJSRegisterContent
+    return QQmlJSRegisterContent._cuteInside(address, self)
 
   @overload(int)
   def registerName(self, registerIndex: int) -> str:
@@ -396,6 +427,23 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_returnType.SET
+  def _setM_returnType(self, value: QQmlJSRegisterContent) -> None:
+    """
+    Writes Qt's data member 'QQmlJSRegisterContent
+    QQmlJSTypePropagator::m_returnType'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQmlJSRegisterContent
+    if not isinstance(value, QQmlJSRegisterContent):
+      raise TypeException('m_returnType', value, QQmlJSRegisterContent)
+    #  writes the data member QQmlJSRegisterContent
+    #      QQmlJSTypePropagator::m_returnType
+    self.uglySide.call(
+        'ritual_set_20QQmlJSTypePropagator12m_returnType',
+        self._valueOf(value),
+    )
+
   @overload(QQmlJSRegisterContent)
   def setAccumulator(self, content: QQmlJSRegisterContent) -> None:
     """
@@ -470,6 +518,20 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QQmlJSTypePropagator::QQmlJSTypePropagator()': the compiler refuses
+    its ritual as it would be written here: call to implicitly-deleted
+    default constructor of 'CuteQQmlJSTypePropagator'.
+    """
+    raise NotImplementedError(
+        "'QQmlJSTypePropagator.__init__' has no cute function yet. Qt's "
+        "'QQmlJSTypePropagator::QQmlJSTypePropagator()': the compiler "
+        "refuses its ritual as it would be written here: call to "
+        "implicitly-deleted default constructor of "
+        "'CuteQQmlJSTypePropagator'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

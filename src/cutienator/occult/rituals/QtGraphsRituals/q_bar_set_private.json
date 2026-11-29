@@ -48,6 +48,36 @@
     ],
     "ritual_ZNK14QBarSetPrivate13isBarSelectedEx": [
       "bool", "address", "long long"
+    ],
+    "ritual_get_14QBarSetPrivate7m_label": ["text", "address"],
+    "ritual_set_14QBarSetPrivate7m_label": ["nothing", "address", "text"],
+    "ritual_get_14QBarSetPrivate8m_values": ["address", "address"],
+    "ritual_set_14QBarSetPrivate8m_values": ["nothing", "address", "address"],
+    "ritual_get_14QBarSetPrivate7m_color": ["address", "address"],
+    "ritual_set_14QBarSetPrivate7m_color": ["nothing", "address", "address"],
+    "ritual_get_14QBarSetPrivate13m_borderColor": ["address", "address"],
+    "ritual_set_14QBarSetPrivate13m_borderColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QBarSetPrivate12m_labelColor": ["address", "address"],
+    "ritual_set_14QBarSetPrivate12m_labelColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QBarSetPrivate15m_selectedColor": ["address", "address"],
+    "ritual_set_14QBarSetPrivate15m_selectedColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QBarSetPrivate13m_borderWidth": ["double", "address"],
+    "ritual_set_14QBarSetPrivate13m_borderWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_14QBarSetPrivate14m_visualsDirty": ["bool", "address"],
+    "ritual_set_14QBarSetPrivate14m_visualsDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14QBarSetPrivate13m_labelsDirty": ["bool", "address"],
+    "ritual_set_14QBarSetPrivate13m_labelsDirty": [
+      "nothing", "address", "bool"
     ]
   }
 }

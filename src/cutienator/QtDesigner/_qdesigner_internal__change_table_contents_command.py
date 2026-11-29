@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -54,7 +56,10 @@ class ChangeTableContentsCommand(qdesigner_internal.QDesignerFormWindowCommand):
 
   Every function of Qt's qdesigner_internal::ChangeTableContentsCommand that
   has a ritual and that Python can call so far, 3 names in all: 'init',
-  'redo', 'undo'. It can be made from Python, in 1 way; see '__init__'.
+  'redo', 'undo'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's qdesigner_internal::ChangeTableContentsCommand that
+  Python can read are attributes, 3 in all: 'm_oldContents', 'm_newContents',
+  'm_iconCache'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -87,6 +92,15 @@ class ChangeTableContentsCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::ChangeTableContentsCommand,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_oldContents = Field()
+  m_newContents = Field()
+  m_iconCache = Field()
 
   #  Virtual Variables
 
@@ -94,9 +108,122 @@ class ChangeTableContentsCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_oldContents.GET
+  def _getM_oldContents(self) -> qdesigner_internal.TableWidgetContents:
+    """
+    Reads Qt's data member 'qdesigner_internal::TableWidgetContents
+    qdesigner_internal::ChangeTableContentsCommand::m_oldContents' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this qdesigner_internal::ChangeTableContentsCommand. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member TableWidgetContents
+    #      qdesigner_internal::ChangeTableContentsCommand::m_oldContents
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal26ChangeTableContentsCommand13m_old'
+        'Contents',
+    )
+    return qdesigner_internal.TableWidgetContents._cuteInside(address, self)
+
+  @m_newContents.GET
+  def _getM_newContents(self) -> qdesigner_internal.TableWidgetContents:
+    """
+    Reads Qt's data member 'qdesigner_internal::TableWidgetContents
+    qdesigner_internal::ChangeTableContentsCommand::m_newContents' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this qdesigner_internal::ChangeTableContentsCommand. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member TableWidgetContents
+    #      qdesigner_internal::ChangeTableContentsCommand::m_newContents
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal26ChangeTableContentsCommand13m_new'
+        'Contents',
+    )
+    return qdesigner_internal.TableWidgetContents._cuteInside(address, self)
+
+  @m_iconCache.GET
+  def _getM_iconCache(
+      self,
+  ) -> Optional[qdesigner_internal.DesignerIconCache]:
+    """
+    Reads Qt's data member 'qdesigner_internal::DesignerIconCache *
+    qdesigner_internal::ChangeTableContentsCommand::m_iconCache'.
+    """
+    #  reads the data member DesignerIconCache *
+    #      qdesigner_internal::ChangeTableContentsCommand::m_iconCache
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal26ChangeTableContentsCommand11m_ico'
+        'nCache',
+    )
+    return qdesigner_internal.DesignerIconCache._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_oldContents.SET
+  def _setM_oldContents(
+      self,
+      value: qdesigner_internal.TableWidgetContents,
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::TableWidgetContents
+    qdesigner_internal::ChangeTableContentsCommand::m_oldContents'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, qdesigner_internal.TableWidgetContents):
+      raise TypeException(
+          'm_oldContents', value, qdesigner_internal.TableWidgetContents)
+    #  writes the data member TableWidgetContents
+    #      qdesigner_internal::ChangeTableContentsCommand::m_oldContents
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal26ChangeTableContentsCommand13m_old'
+        'Contents',
+        self._valueOf(value),
+    )
+
+  @m_newContents.SET
+  def _setM_newContents(
+      self,
+      value: qdesigner_internal.TableWidgetContents,
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::TableWidgetContents
+    qdesigner_internal::ChangeTableContentsCommand::m_newContents'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, qdesigner_internal.TableWidgetContents):
+      raise TypeException(
+          'm_newContents', value, qdesigner_internal.TableWidgetContents)
+    #  writes the data member TableWidgetContents
+    #      qdesigner_internal::ChangeTableContentsCommand::m_newContents
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal26ChangeTableContentsCommand13m_new'
+        'Contents',
+        self._valueOf(value),
+    )
+
+  @m_iconCache.SET
+  def _setM_iconCache(
+      self,
+      value: qdesigner_internal.DesignerIconCache,
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::DesignerIconCache *
+    qdesigner_internal::ChangeTableContentsCommand::m_iconCache'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (qdesigner_internal.DesignerIconCache, NoneType)):
+      raise TypeException(
+          'm_iconCache', value, qdesigner_internal.DesignerIconCache, NoneType)
+    #  writes the data member DesignerIconCache *
+    #      qdesigner_internal::ChangeTableContentsCommand::m_iconCache
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal26ChangeTableContentsCommand11m_ico'
+        'nCache',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -19,6 +19,7 @@ from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -40,8 +41,8 @@ class QQuickStateActionEvent(CuteMixin, metaclass=MetaCute):
   Python can call so far, 14 names in all: 'type', 'execute', 'isReversable',
   'reverse', 'saveOriginals', 'needsCopy', 'copyOriginals', 'isRewindable',
   'rewind', 'saveCurrentValues', 'saveTargetValues', 'changesBindings',
-  'clearBindings', 'mayOverride'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  'clearBindings', 'mayOverride'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -220,6 +221,21 @@ class QQuickStateActionEvent(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickStateActionEvent::QQuickStateActionEvent()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstateactionevent.html#QQuickStateActionEvent
+    """
+    #  QQuickStateActionEvent::QQuickStateActionEvent()
+    self._noteCreation(QQuickStateActionEvent, lambda: Rituals.call(
+        'ritual_ZN22QQuickStateActionEventC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

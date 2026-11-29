@@ -682,3 +682,142 @@ void ritual_drop_QSettingsPrivate__std_optional_QVariant(
 }
 
 #endif  // QT_CONFIG(settings)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(settings)
+
+//  reads the data member QSettings::Format QSettingsPrivate::format
+extern "C" Q_DECL_EXPORT
+QSettings::Format ritual_get_16QSettingsPrivate6format(
+    QSettingsPrivate *self) {
+  return self->format;
+}
+
+//  writes the data member QSettings::Format QSettingsPrivate::format
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSettingsPrivate6format(
+    QSettingsPrivate *self,
+    QSettings::Format value) {
+  self->format = value;
+}
+
+//  reads the data member QSettings::Scope QSettingsPrivate::scope
+extern "C" Q_DECL_EXPORT
+QSettings::Scope ritual_get_16QSettingsPrivate5scope(
+    QSettingsPrivate *self) {
+  return self->scope;
+}
+
+//  writes the data member QSettings::Scope QSettingsPrivate::scope
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSettingsPrivate5scope(
+    QSettingsPrivate *self,
+    QSettings::Scope value) {
+  self->scope = value;
+}
+
+//  reads the data member QString QSettingsPrivate::organizationName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16QSettingsPrivate16organizationName(
+    QSettingsPrivate *self) {
+  return new QString(self->organizationName);
+}
+
+//  writes the data member QString QSettingsPrivate::organizationName
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSettingsPrivate16organizationName(
+    QSettingsPrivate *self,
+    const QString *value) {
+  self->organizationName = *value;
+}
+
+//  reads the data member QString QSettingsPrivate::applicationName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16QSettingsPrivate15applicationName(
+    QSettingsPrivate *self) {
+  return new QString(self->applicationName);
+}
+
+//  writes the data member QString QSettingsPrivate::applicationName
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSettingsPrivate15applicationName(
+    QSettingsPrivate *self,
+    const QString *value) {
+  self->applicationName = *value;
+}
+
+//  reads the data member QString QSettingsPrivate::groupPrefix
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16QSettingsPrivate11groupPrefix(QSettingsPrivate *self) {
+  return new QString(self->groupPrefix);
+}
+
+//  writes the data member QString QSettingsPrivate::groupPrefix
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSettingsPrivate11groupPrefix(
+    QSettingsPrivate *self,
+    const QString *value) {
+  self->groupPrefix = *value;
+}
+
+//  reads the data member bool QSettingsPrivate::fallbacks
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QSettingsPrivate9fallbacks(QSettingsPrivate *self) {
+  return self->fallbacks;
+}
+
+//  writes the data member bool QSettingsPrivate::fallbacks
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSettingsPrivate9fallbacks(
+    QSettingsPrivate *self,
+    bool value) {
+  self->fallbacks = value;
+}
+
+//  reads the data member bool QSettingsPrivate::pendingChanges
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QSettingsPrivate14pendingChanges(QSettingsPrivate *self) {
+  return self->pendingChanges;
+}
+
+//  writes the data member bool QSettingsPrivate::pendingChanges
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSettingsPrivate14pendingChanges(
+    QSettingsPrivate *self,
+    bool value) {
+  self->pendingChanges = value;
+}
+
+//  reads the data member bool QSettingsPrivate::atomicSyncOnly
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QSettingsPrivate14atomicSyncOnly(QSettingsPrivate *self) {
+  return self->atomicSyncOnly;
+}
+
+//  writes the data member bool QSettingsPrivate::atomicSyncOnly
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSettingsPrivate14atomicSyncOnly(
+    QSettingsPrivate *self,
+    bool value) {
+  self->atomicSyncOnly = value;
+}
+
+//  reads the data member QSettings::Status QSettingsPrivate::status
+extern "C" Q_DECL_EXPORT
+QSettings::Status ritual_get_16QSettingsPrivate6status(
+    QSettingsPrivate *self) {
+  return self->status;
+}
+
+//  writes the data member QSettings::Status QSettingsPrivate::status
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSettingsPrivate6status(
+    QSettingsPrivate *self,
+    QSettings::Status value) {
+  self->status = value;
+}
+
+#endif  // QT_CONFIG(settings)

@@ -59,6 +59,102 @@
     ],
     "ritual_own_ZN30QNmeaPositionInfoSourcePrivate10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_30QNmeaPositionInfoSourcePrivate12m_updateMode": [
+      "int", "address"
+    ],
+    "ritual_set_30QNmeaPositionInfoSourcePrivate12m_updateMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QNmeaPositionInfoSourcePrivate12m_lastUpdate": [
+      "address", "address"
+    ],
+    "ritual_set_30QNmeaPositionInfoSourcePrivate12m_lastUpdate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QNmeaPositionInfoSourcePrivate14m_invokedStart": [
+      "bool", "address"
+    ],
+    "ritual_set_30QNmeaPositionInfoSourcePrivate14m_invokedStart": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QNmeaPositionInfoSourcePrivate15m_positionError": [
+      "int", "address"
+    ],
+    "ritual_set_30QNmeaPositionInfoSourcePrivate15m_positionError": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QNmeaPositionInfoSourcePrivate26m_userEquivalentRangeError": [
+      "double", "address"
+    ],
+    "ritual_set_30QNmeaPositionInfoSourcePrivate26m_userEquivalentRangeError": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_30QNmeaPositionInfoSourcePrivate8m_source": [
+      "address", "address"
+    ],
+    "ritual_set_30QNmeaPositionInfoSourcePrivate8m_source": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QNmeaPositionInfoSourcePrivate12m_nmeaReader": [
+      "address", "address"
+    ],
+    "ritual_set_30QNmeaPositionInfoSourcePrivate12m_nmeaReader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QNmeaPositionInfoSourcePrivate15m_pendingUpdate": [
+      "address", "address"
+    ],
+    "ritual_set_30QNmeaPositionInfoSourcePrivate15m_pendingUpdate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QNmeaPositionInfoSourcePrivate13m_currentDate": [
+      "address", "address"
+    ],
+    "ritual_set_30QNmeaPositionInfoSourcePrivate13m_currentDate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QNmeaPositionInfoSourcePrivate13m_updateTimer": [
+      "address", "address"
+    ],
+    "ritual_set_30QNmeaPositionInfoSourcePrivate13m_updateTimer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QNmeaPositionInfoSourcePrivate14m_requestTimer": [
+      "address", "address"
+    ],
+    "ritual_set_30QNmeaPositionInfoSourcePrivate14m_requestTimer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QNmeaPositionInfoSourcePrivate20m_horizontalAccuracy": [
+      "double", "address"
+    ],
+    "ritual_set_30QNmeaPositionInfoSourcePrivate20m_horizontalAccuracy": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_30QNmeaPositionInfoSourcePrivate18m_verticalAccuracy": [
+      "double", "address"
+    ],
+    "ritual_set_30QNmeaPositionInfoSourcePrivate18m_verticalAccuracy": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_30QNmeaPositionInfoSourcePrivate22m_noUpdateLastInterval": [
+      "bool", "address"
+    ],
+    "ritual_set_30QNmeaPositionInfoSourcePrivate22m_noUpdateLastInterval": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QNmeaPositionInfoSourcePrivate19m_updateTimeoutSent": [
+      "bool", "address"
+    ],
+    "ritual_set_30QNmeaPositionInfoSourcePrivate19m_updateTimeoutSent": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QNmeaPositionInfoSourcePrivate20m_connectedReadyRead": [
+      "bool", "address"
+    ],
+    "ritual_set_30QNmeaPositionInfoSourcePrivate20m_connectedReadyRead": [
+      "nothing", "address", "bool"
     ]
   }
 }

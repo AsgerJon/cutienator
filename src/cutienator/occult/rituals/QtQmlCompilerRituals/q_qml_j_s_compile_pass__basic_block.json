@@ -5,6 +5,46 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN17QQmlJSCompilePass10BasicBlockD1Ev": ["nothing", "address"]
+    "ritual_ZN17QQmlJSCompilePass10BasicBlockD1Ev": ["nothing", "address"],
+    "ritual_ZN17QQmlJSCompilePass10BasicBlockC1Ev": ["address"],
+    "ritual_ZN17QQmlJSCompilePass10BasicBlockC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_17QQmlJSCompilePass10BasicBlock11jumpOrigins": [
+      "address", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass10BasicBlock11jumpOrigins": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlJSCompilePass10BasicBlock13readRegisters": [
+      "address", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass10BasicBlock13readRegisters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlJSCompilePass10BasicBlock10jumpTarget": [
+      "int", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass10BasicBlock10jumpTarget": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQmlJSCompilePass10BasicBlock19jumpIsUnconditional": [
+      "bool", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass10BasicBlock19jumpIsUnconditional": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQmlJSCompilePass10BasicBlock13isReturnBlock": [
+      "bool", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass10BasicBlock13isReturnBlock": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQmlJSCompilePass10BasicBlock12isThrowBlock": [
+      "bool", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass10BasicBlock12isThrowBlock": [
+      "nothing", "address", "bool"
+    ]
   }
 }

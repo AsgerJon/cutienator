@@ -8,6 +8,16 @@
     "ritual_ZNK15QtParseTimeZone10ParsedZone11resolveTypeEv": [
       "int", "address"
     ],
-    "ritual_ZN15QtParseTimeZone10ParsedZoneD1Ev": ["nothing", "address"]
+    "ritual_ZN15QtParseTimeZone10ParsedZoneD1Ev": ["nothing", "address"],
+    "ritual_ZN15QtParseTimeZone10ParsedZoneC1Ev": ["address"],
+    "ritual_ZN15QtParseTimeZone10ParsedZoneC1ERKS0_": ["address", "address"],
+    "ritual_get_15QtParseTimeZone10ParsedZone4zone": ["address", "address"],
+    "ritual_set_15QtParseTimeZone10ParsedZone4zone": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QtParseTimeZone10ParsedZone8timeType": ["int", "address"],
+    "ritual_set_15QtParseTimeZone10ParsedZone8timeType": [
+      "nothing", "address", "int"
+    ]
   }
 }

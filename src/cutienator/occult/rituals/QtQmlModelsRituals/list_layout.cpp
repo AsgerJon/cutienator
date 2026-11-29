@@ -291,3 +291,60 @@ ListLayout::Role *ritual_ZN10ListLayout10createRoleERK7QStringNS_4Role8DataTypeE
 
 #endif  // QT_CONFIG(qml_list_model)
 #endif  // QT_CONFIG(qml_list_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_list_model)
+#if QT_CONFIG(qml_list_model)
+#include <QtCore/qlist.h>
+
+//  ListLayout::ListLayout(const ListLayout &other)
+extern "C" Q_DECL_EXPORT
+ListLayout *ritual_ZN10ListLayoutC1ERKS_(const ListLayout *other) {
+  return new ListLayout(*other);
+}
+
+//  reads the data member int ListLayout::currentBlock
+extern "C" Q_DECL_EXPORT
+int ritual_get_10ListLayout12currentBlock(ListLayout *self) {
+  return self->currentBlock;
+}
+
+//  writes the data member int ListLayout::currentBlock
+extern "C" Q_DECL_EXPORT
+void ritual_set_10ListLayout12currentBlock(ListLayout *self, int value) {
+  self->currentBlock = value;
+}
+
+//  reads the data member int ListLayout::currentBlockOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_10ListLayout18currentBlockOffset(ListLayout *self) {
+  return self->currentBlockOffset;
+}
+
+//  writes the data member int ListLayout::currentBlockOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_10ListLayout18currentBlockOffset(
+    ListLayout *self,
+    int value) {
+  self->currentBlockOffset = value;
+}
+
+//  reads the data member QList<Role *> ListLayout::roles
+extern "C" Q_DECL_EXPORT
+QList<ListLayout::Role *> *ritual_get_10ListLayout5roles(ListLayout *self) {
+  return &self->roles;
+}
+
+//  writes the data member QList<Role *> ListLayout::roles
+extern "C" Q_DECL_EXPORT
+void ritual_set_10ListLayout5roles(
+    ListLayout *self,
+    const QList<ListLayout::Role *> *value) {
+  self->roles = *value;
+}
+
+#endif  // QT_CONFIG(qml_list_model)
+#endif  // QT_CONFIG(qml_list_model)

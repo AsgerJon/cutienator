@@ -475,6 +475,30 @@
     ],
     "ritual_ZN20QOpenGLShaderProgram15setUniformValueEPKcPA4_Kf": [
       "nothing", "address", "chars", "address"
+    ],
+    "ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPK9QVector2Di": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPK9QVector3Di": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPK9QVector4Di": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPK10QMatrix4x4i": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPK9QVector2Di": [
+      "nothing", "address", "chars", "address"
+    ],
+    "ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPK9QVector3Di": [
+      "nothing", "address", "chars", "address"
+    ],
+    "ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPK9QVector4Di": [
+      "nothing", "address", "chars", "address"
+    ],
+    "ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPK10QMatrix4x4i": [
+      "nothing", "address", "chars", "address"
     ]
   }
 }

@@ -238,3 +238,35 @@ QRhiTexture::Format ritual_own_ZNK17QNullRenderBuffer13backingFormatEv(
     const QNullRenderBuffer *self) {
   return self->QNullRenderBuffer::backingFormat();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QNullRenderBuffer::valid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QNullRenderBuffer5valid(QNullRenderBuffer *self) {
+  return self->valid;
+}
+
+//  writes the data member bool QNullRenderBuffer::valid
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QNullRenderBuffer5valid(
+    QNullRenderBuffer *self,
+    bool value) {
+  self->valid = value;
+}
+
+//  reads the data member uint QNullRenderBuffer::generation
+extern "C" Q_DECL_EXPORT
+uint ritual_get_17QNullRenderBuffer10generation(QNullRenderBuffer *self) {
+  return self->generation;
+}
+
+//  writes the data member uint QNullRenderBuffer::generation
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QNullRenderBuffer10generation(
+    QNullRenderBuffer *self,
+    uint value) {
+  self->generation = value;
+}

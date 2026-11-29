@@ -17,6 +17,18 @@
     ],
     "ritual_own_ZN30DynamicRoleModelNodeMetaObject13propertyWriteEi": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_30DynamicRoleModelNodeMetaObject9m_enabled": [
+      "bool", "address"
+    ],
+    "ritual_set_30DynamicRoleModelNodeMetaObject9m_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30DynamicRoleModelNodeMetaObject7m_owner": [
+      "address", "address"
+    ],
+    "ritual_set_30DynamicRoleModelNodeMetaObject7m_owner": [
+      "nothing", "address", "address"
     ]
   }
 }

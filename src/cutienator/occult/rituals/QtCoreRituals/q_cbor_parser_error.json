@@ -5,6 +5,14 @@
   ],
   "sigils": {
     "ritual_ZNK16QCborParserError11errorStringEv": ["text", "address"],
-    "ritual_ZN16QCborParserErrorD1Ev": ["nothing", "address"]
+    "ritual_ZN16QCborParserErrorD1Ev": ["nothing", "address"],
+    "ritual_ZN16QCborParserErrorC1Ev": ["address"],
+    "ritual_ZN16QCborParserErrorC1ERKS_": ["address", "address"],
+    "ritual_get_16QCborParserError6offset": ["long long", "address"],
+    "ritual_set_16QCborParserError6offset": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_16QCborParserError5error": ["address", "address"],
+    "ritual_set_16QCborParserError5error": ["nothing", "address", "address"]
   }
 }

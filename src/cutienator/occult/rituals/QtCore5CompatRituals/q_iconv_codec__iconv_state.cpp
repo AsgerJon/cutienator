@@ -86,3 +86,58 @@ void ritual_ZN11QIconvCodec10IconvState9saveCharsEPKci(
 
 #endif  // QT_CONFIG(iconv)
 #endif  // QT_CONFIG(iconv) && QT_CONFIG(textcodec) && !QT_CONFIG(icu)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(iconv) && QT_CONFIG(textcodec) && !QT_CONFIG(icu)
+#if QT_CONFIG(iconv)
+
+//  reads the data member char * QIconvCodec::IconvState::buffer
+extern "C" Q_DECL_EXPORT
+char *ritual_get_11QIconvCodec10IconvState6buffer(
+    QIconvCodec::IconvState *self) {
+  return self->buffer;
+}
+
+//  writes the data member char * QIconvCodec::IconvState::buffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QIconvCodec10IconvState6buffer(
+    QIconvCodec::IconvState *self,
+    char *value) {
+  self->buffer = value;
+}
+
+//  reads the data member int QIconvCodec::IconvState::bufferLen
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QIconvCodec10IconvState9bufferLen(
+    QIconvCodec::IconvState *self) {
+  return self->bufferLen;
+}
+
+//  writes the data member int QIconvCodec::IconvState::bufferLen
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QIconvCodec10IconvState9bufferLen(
+    QIconvCodec::IconvState *self,
+    int value) {
+  self->bufferLen = value;
+}
+
+//  reads the data member iconv_t QIconvCodec::IconvState::cd
+extern "C" Q_DECL_EXPORT
+iconv_t ritual_get_11QIconvCodec10IconvState2cd(
+    QIconvCodec::IconvState *self) {
+  return self->cd;
+}
+
+//  writes the data member iconv_t QIconvCodec::IconvState::cd
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QIconvCodec10IconvState2cd(
+    QIconvCodec::IconvState *self,
+    iconv_t value) {
+  self->cd = value;
+}
+
+#endif  // QT_CONFIG(iconv)
+#endif  // QT_CONFIG(iconv) && QT_CONFIG(textcodec) && !QT_CONFIG(icu)

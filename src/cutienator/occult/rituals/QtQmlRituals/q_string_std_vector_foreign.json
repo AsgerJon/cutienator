@@ -14,6 +14,8 @@
     "ritual_ZN23QStringStdVectorForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN23QStringStdVectorForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN23QStringStdVectorForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN23QStringStdVectorForeignC1Ev": ["address"],
+    "ritual_ZN23QStringStdVectorForeignC1ERKS_": ["address", "address"]
   }
 }

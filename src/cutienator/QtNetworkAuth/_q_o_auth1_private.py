@@ -14,17 +14,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtNetwork import QNetworkReply
-from . import QAbstractOAuthPrivate
+from . import QAbstractOAuthPrivate, QOAuth1
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QByteArray
-  from . import QOAuth1, QOAuth1Signature
+  from . import QOAuth1Signature
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -46,7 +50,11 @@ class QOAuth1Private(QAbstractOAuthPrivate):
   Every function of Qt's QOAuth1Private that has a ritual and that Python can
   call so far, 4 names in all: 'q_func', 'signatureMethodString',
   'formatSignature', '_q_onTokenRequestError'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QOAuth1Private that Python can read are attributes, 8 in
+  all: 'clientIdentifierSharedKey', 'tokenSecret', 'verifier',
+  'temporaryCredentialsUrl', 'tokenCredentialsUrl', 'signatureMethod',
+  'oauthVersion', 'tokenRequested'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,9 +113,8 @@ class QOAuth1Private(QAbstractOAuthPrivate):
     What exists
     -----------
 
-    No function of Qt's QOAuth1Private::OAuth1KeyString yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QOAuth1Private::OAuth1KeyString yet. It can be made
+    from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -172,9 +179,63 @@ class QOAuth1Private(QAbstractOAuthPrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> OAuth1KeyString:
+      """
+      Gives a new QOAuth1Private::OAuth1KeyString made by Qt's copy
+      constructor: a C++ QOAuth1Private::OAuth1KeyString of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QOAuth1Private.OAuth1KeyString(self)
+
+    def __deepcopy__(self, memo: dict) -> OAuth1KeyString:
+      """As '__copy__': C++ copies a QOAuth1Private::OAuth1KeyString whole."""
+      return QOAuth1Private.OAuth1KeyString(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QOAuth1Private::OAuth1KeyString::OAuth1KeyString()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qoauth1private-oauth1keystring.html
+      """
+      #  QOAuth1Private::OAuth1KeyString::OAuth1KeyString()
+      self._noteCreation(
+          QOAuth1Private.OAuth1KeyString, lambda: Rituals.call(
+              'ritual_ZN14QOAuth1Private15OAuth1KeyStringC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QOAuth1Private.OAuth1KeyString) -> None:
+      """
+      Notes what was given, for Qt's
+      'QOAuth1Private::OAuth1KeyString::OAuth1KeyString(const
+      QOAuth1Private::OAuth1KeyString &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qoauth1private-oauth1keystring.html
+
+      Parameters
+      ----------
+
+      other : QOAuth1Private.OAuth1KeyString
+        Passed on as a value: Qt reads the C++
+        QOAuth1Private::OAuth1KeyString, which stays Python's own.
+      """
+      #  QOAuth1Private::OAuth1KeyString::OAuth1KeyString(const
+      #      QOAuth1Private::OAuth1KeyString &other)
+      self._noteCreation(
+          QOAuth1Private.OAuth1KeyString, lambda: Rituals.call(
+              'ritual_ZN14QOAuth1Private15OAuth1KeyStringC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -213,12 +274,111 @@ class QOAuth1Private(QAbstractOAuthPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOAuth1Private, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  clientIdentifierSharedKey = Field()
+  tokenSecret = Field()
+  verifier = Field()
+  temporaryCredentialsUrl = Field()
+  tokenCredentialsUrl = Field()
+  signatureMethod = Field()
+  oauthVersion = Field()
+  tokenRequested = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @clientIdentifierSharedKey.GET
+  def _getClientIdentifierSharedKey(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QOAuth1Private::clientIdentifierSharedKey'.
+    """
+    #  reads the data member QString
+    #      QOAuth1Private::clientIdentifierSharedKey
+    return self.uglySide.call(
+        'ritual_get_14QOAuth1Private25clientIdentifierSharedKey',
+    )
+
+  @tokenSecret.GET
+  def _getTokenSecret(self) -> str:
+    """
+    Reads Qt's data member 'QString QOAuth1Private::tokenSecret'.
+    """
+    #  reads the data member QString QOAuth1Private::tokenSecret
+    return self.uglySide.call('ritual_get_14QOAuth1Private11tokenSecret')
+
+  @verifier.GET
+  def _getVerifier(self) -> str:
+    """
+    Reads Qt's data member 'QString QOAuth1Private::verifier'.
+    """
+    #  reads the data member QString QOAuth1Private::verifier
+    return self.uglySide.call('ritual_get_14QOAuth1Private8verifier')
+
+  @temporaryCredentialsUrl.GET
+  def _getTemporaryCredentialsUrl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QOAuth1Private::temporaryCredentialsUrl' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QOAuth1Private. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QUrl QOAuth1Private::temporaryCredentialsUrl
+    address = self.uglySide.call(
+        'ritual_get_14QOAuth1Private23temporaryCredentialsUrl',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @tokenCredentialsUrl.GET
+  def _getTokenCredentialsUrl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QOAuth1Private::tokenCredentialsUrl' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QOAuth1Private. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QUrl QOAuth1Private::tokenCredentialsUrl
+    address = self.uglySide.call(
+        'ritual_get_14QOAuth1Private19tokenCredentialsUrl',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @signatureMethod.GET
+  def _getSignatureMethod(self) -> QOAuth1.SignatureMethod:
+    """
+    Reads Qt's data member 'QOAuth1::SignatureMethod
+    QOAuth1Private::signatureMethod'.
+    """
+    #  reads the data member QOAuth1::SignatureMethod
+    #      QOAuth1Private::signatureMethod
+    return QOAuth1.SignatureMethod(self.uglySide.call(
+        'ritual_get_14QOAuth1Private15signatureMethod',
+    ))
+
+  @oauthVersion.GET
+  def _getOauthVersion(self) -> str:
+    """
+    Reads Qt's data member 'QString QOAuth1Private::oauthVersion'.
+    """
+    #  reads the data member const QString QOAuth1Private::oauthVersion
+    return self.uglySide.call('ritual_get_14QOAuth1Private12oauthVersion')
+
+  @tokenRequested.GET
+  def _getTokenRequested(self) -> bool:
+    """
+    Reads Qt's data member 'bool QOAuth1Private::tokenRequested'.
+    """
+    #  reads the data member bool QOAuth1Private::tokenRequested
+    return self.uglySide.call('ritual_get_14QOAuth1Private14tokenRequested')
 
   def signatureMethodString(self) -> str:
     """
@@ -272,6 +432,99 @@ class QOAuth1Private(QAbstractOAuthPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @clientIdentifierSharedKey.SET
+  def _setClientIdentifierSharedKey(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QOAuth1Private::clientIdentifierSharedKey'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('clientIdentifierSharedKey', value, str)
+    #  writes the data member QString
+    #      QOAuth1Private::clientIdentifierSharedKey
+    self.uglySide.call(
+        'ritual_set_14QOAuth1Private25clientIdentifierSharedKey', value,
+    )
+
+  @tokenSecret.SET
+  def _setTokenSecret(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QOAuth1Private::tokenSecret'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('tokenSecret', value, str)
+    #  writes the data member QString QOAuth1Private::tokenSecret
+    self.uglySide.call('ritual_set_14QOAuth1Private11tokenSecret', value)
+
+  @verifier.SET
+  def _setVerifier(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QOAuth1Private::verifier'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('verifier', value, str)
+    #  writes the data member QString QOAuth1Private::verifier
+    self.uglySide.call('ritual_set_14QOAuth1Private8verifier', value)
+
+  @temporaryCredentialsUrl.SET
+  def _setTemporaryCredentialsUrl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QOAuth1Private::temporaryCredentialsUrl'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('temporaryCredentialsUrl', value, QUrl)
+    #  writes the data member QUrl QOAuth1Private::temporaryCredentialsUrl
+    self.uglySide.call(
+        'ritual_set_14QOAuth1Private23temporaryCredentialsUrl',
+        self._valueOf(value),
+    )
+
+  @tokenCredentialsUrl.SET
+  def _setTokenCredentialsUrl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QOAuth1Private::tokenCredentialsUrl'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('tokenCredentialsUrl', value, QUrl)
+    #  writes the data member QUrl QOAuth1Private::tokenCredentialsUrl
+    self.uglySide.call(
+        'ritual_set_14QOAuth1Private19tokenCredentialsUrl',
+        self._valueOf(value),
+    )
+
+  @signatureMethod.SET
+  def _setSignatureMethod(self, value: QOAuth1.SignatureMethod) -> None:
+    """
+    Writes Qt's data member 'QOAuth1::SignatureMethod
+    QOAuth1Private::signatureMethod'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QOAuth1.SignatureMethod):
+      raise TypeException('signatureMethod', value, QOAuth1.SignatureMethod)
+    #  writes the data member QOAuth1::SignatureMethod
+    #      QOAuth1Private::signatureMethod
+    self.uglySide.call(
+        'ritual_set_14QOAuth1Private15signatureMethod', value.value,
+    )
+
+  @tokenRequested.SET
+  def _setTokenRequested(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QOAuth1Private::tokenRequested'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('tokenRequested', value, bool)
+    #  writes the data member bool QOAuth1Private::tokenRequested
+    self.uglySide.call('ritual_set_14QOAuth1Private14tokenRequested', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -333,7 +586,6 @@ class QOAuth1Private(QAbstractOAuthPrivate):
     """
     #  QOAuth1 *QOAuth1Private::q_func()
     address = self.uglySide.call('ritual_ZN14QOAuth1Private6q_funcEv')
-    from . import QOAuth1
     return QOAuth1._cuteAt(address)
 
   @overload(QNetworkReply.NetworkError)

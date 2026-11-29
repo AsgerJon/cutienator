@@ -48,3 +48,34 @@ void ritual_ZN10QRhiVulkan14OffscreenFrameD1Ev(
 }
 
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(vulkan)
+
+//  QRhiVulkan::OffscreenFrame::OffscreenFrame(const
+//      QRhiVulkan::OffscreenFrame &other)
+extern "C" Q_DECL_EXPORT
+QRhiVulkan::OffscreenFrame *ritual_ZN10QRhiVulkan14OffscreenFrameC1ERKS0_(
+    const QRhiVulkan::OffscreenFrame *other) {
+  return new QRhiVulkan::OffscreenFrame(*other);
+}
+
+//  reads the data member bool QRhiVulkan::OffscreenFrame::active
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10QRhiVulkan14OffscreenFrame6active(
+    QRhiVulkan::OffscreenFrame *self) {
+  return self->active;
+}
+
+//  writes the data member bool QRhiVulkan::OffscreenFrame::active
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan14OffscreenFrame6active(
+    QRhiVulkan::OffscreenFrame *self,
+    bool value) {
+  self->active = value;
+}
+
+#endif  // QT_CONFIG(vulkan)

@@ -85,6 +85,19 @@
     ],
     "ritual_own_ZNK34QVirtualKeyboardSelectionListModel4dataERK11QModelIndexi": [
       "address", "address", "address", "int"
+    ],
+    "ritual_list_make_QVirtualKeyboardSelectionListModel__Type": ["address"],
+    "ritual_list_add_QVirtualKeyboardSelectionListModel__Type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_size_QVirtualKeyboardSelectionListModel__Type": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QVirtualKeyboardSelectionListModel__Type": [
+      "int", "address", "long long"
+    ],
+    "ritual_list_drop_QVirtualKeyboardSelectionListModel__Type": [
+      "nothing", "address"
     ]
   }
 }

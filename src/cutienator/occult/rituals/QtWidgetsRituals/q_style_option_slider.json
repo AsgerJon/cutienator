@@ -10,6 +10,52 @@
       "address", "address", "address"
     ],
     "ritual_ZN18QStyleOptionSliderC1Ei": ["address", "int"],
-    "ritual_ZN18QStyleOptionSliderD1Ev": ["nothing", "address"]
+    "ritual_ZN18QStyleOptionSliderD1Ev": ["nothing", "address"],
+    "ritual_get_18QStyleOptionSlider11orientation": ["int", "address"],
+    "ritual_set_18QStyleOptionSlider11orientation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QStyleOptionSlider7minimum": ["int", "address"],
+    "ritual_set_18QStyleOptionSlider7minimum": ["nothing", "address", "int"],
+    "ritual_get_18QStyleOptionSlider7maximum": ["int", "address"],
+    "ritual_set_18QStyleOptionSlider7maximum": ["nothing", "address", "int"],
+    "ritual_get_18QStyleOptionSlider12tickPosition": ["int", "address"],
+    "ritual_set_18QStyleOptionSlider12tickPosition": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QStyleOptionSlider12tickInterval": ["int", "address"],
+    "ritual_set_18QStyleOptionSlider12tickInterval": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QStyleOptionSlider10upsideDown": ["bool", "address"],
+    "ritual_set_18QStyleOptionSlider10upsideDown": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QStyleOptionSlider14sliderPosition": ["int", "address"],
+    "ritual_set_18QStyleOptionSlider14sliderPosition": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QStyleOptionSlider11sliderValue": ["int", "address"],
+    "ritual_set_18QStyleOptionSlider11sliderValue": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QStyleOptionSlider10singleStep": ["int", "address"],
+    "ritual_set_18QStyleOptionSlider10singleStep": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QStyleOptionSlider8pageStep": ["int", "address"],
+    "ritual_set_18QStyleOptionSlider8pageStep": ["nothing", "address", "int"],
+    "ritual_get_18QStyleOptionSlider11notchTarget": ["double", "address"],
+    "ritual_set_18QStyleOptionSlider11notchTarget": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QStyleOptionSlider12dialWrapping": ["bool", "address"],
+    "ritual_set_18QStyleOptionSlider12dialWrapping": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QStyleOptionSlider17keyboardModifiers": ["int", "address"],
+    "ritual_set_18QStyleOptionSlider17keyboardModifiers": [
+      "nothing", "address", "int"
+    ]
   }
 }

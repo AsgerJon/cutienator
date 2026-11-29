@@ -15,24 +15,25 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from . import QAbstractAxisPrivate
+from . import QAbstractAxisPrivate, QValueAxis
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QVariant
   from ..QtWidgets import QGraphicsItem
-  from . import AbstractDomain, QValueAxis
+  from . import AbstractDomain
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   AbstractDomain = WAIT['AbstractDomain']
   QGraphicsItem = WAIT['QGraphicsItem']
-  QValueAxis = WAIT['QtCharts:QValueAxis']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -55,7 +56,10 @@ class QValueAxisPrivate(QAbstractAxisPrivate):
   can call so far, 12 names in all: 'metaObject', 'tr', 'initializeGraphics',
   'initializeDomain', 'min', 'max', 'setRange', 'tickInterval', 'tickAnchor',
   'setMin', 'setMax', 'q_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QValueAxisPrivate that Python can read
+  are attributes, 9 in all: 'm_min', 'm_max', 'm_tickCount',
+  'm_minorTickCount', 'm_format', 'm_applying', 'm_tickInterval',
+  'm_tickAnchor', 'm_tickType'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -163,12 +167,106 @@ class QValueAxisPrivate(QAbstractAxisPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QValueAxisPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_min = Field()
+  m_max = Field()
+  m_tickCount = Field()
+  m_minorTickCount = Field()
+  m_format = Field()
+  m_applying = Field()
+  m_tickInterval = Field()
+  m_tickAnchor = Field()
+  m_tickType = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_min.GET
+  def _getM_min(self) -> float:
+    """
+    Reads Qt's data member 'qreal QValueAxisPrivate::m_min'.
+    """
+    #  reads the data member qreal QValueAxisPrivate::m_min
+    return self.uglySide.call('ritual_get_17QValueAxisPrivate5m_min')
+
+  @m_max.GET
+  def _getM_max(self) -> float:
+    """
+    Reads Qt's data member 'qreal QValueAxisPrivate::m_max'.
+    """
+    #  reads the data member qreal QValueAxisPrivate::m_max
+    return self.uglySide.call('ritual_get_17QValueAxisPrivate5m_max')
+
+  @m_tickCount.GET
+  def _getM_tickCount(self) -> int:
+    """
+    Reads Qt's data member 'int QValueAxisPrivate::m_tickCount'.
+    """
+    #  reads the data member int QValueAxisPrivate::m_tickCount
+    return self.uglySide.call('ritual_get_17QValueAxisPrivate11m_tickCount')
+
+  @m_minorTickCount.GET
+  def _getM_minorTickCount(self) -> int:
+    """
+    Reads Qt's data member 'int QValueAxisPrivate::m_minorTickCount'.
+    """
+    #  reads the data member int QValueAxisPrivate::m_minorTickCount
+    return self.uglySide.call(
+        'ritual_get_17QValueAxisPrivate16m_minorTickCount',
+    )
+
+  @m_format.GET
+  def _getM_format(self) -> str:
+    """
+    Reads Qt's data member 'QString QValueAxisPrivate::m_format'.
+    """
+    #  reads the data member QString QValueAxisPrivate::m_format
+    return self.uglySide.call('ritual_get_17QValueAxisPrivate8m_format')
+
+  @m_applying.GET
+  def _getM_applying(self) -> bool:
+    """
+    Reads Qt's data member 'bool QValueAxisPrivate::m_applying'.
+    """
+    #  reads the data member bool QValueAxisPrivate::m_applying
+    return self.uglySide.call('ritual_get_17QValueAxisPrivate10m_applying')
+
+  @m_tickInterval.GET
+  def _getM_tickInterval(self) -> float:
+    """
+    Reads Qt's data member 'qreal QValueAxisPrivate::m_tickInterval'.
+    """
+    #  reads the data member qreal QValueAxisPrivate::m_tickInterval
+    return self.uglySide.call(
+        'ritual_get_17QValueAxisPrivate14m_tickInterval',
+    )
+
+  @m_tickAnchor.GET
+  def _getM_tickAnchor(self) -> float:
+    """
+    Reads Qt's data member 'qreal QValueAxisPrivate::m_tickAnchor'.
+    """
+    #  reads the data member qreal QValueAxisPrivate::m_tickAnchor
+    return self.uglySide.call('ritual_get_17QValueAxisPrivate12m_tickAnchor')
+
+  @m_tickType.GET
+  def _getM_tickType(self) -> QValueAxis.TickType:
+    """
+    Reads Qt's data member 'QValueAxis::TickType
+    QValueAxisPrivate::m_tickType'.
+    """
+    #  reads the data member QValueAxis::TickType
+    #      QValueAxisPrivate::m_tickType
+    return QValueAxis.TickType(self.uglySide.call(
+        'ritual_get_17QValueAxisPrivate10m_tickType',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -193,6 +291,113 @@ class QValueAxisPrivate(QAbstractAxisPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_min.SET
+  def _setM_min(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QValueAxisPrivate::m_min'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_min', value, int, float)
+    #  writes the data member qreal QValueAxisPrivate::m_min
+    self.uglySide.call('ritual_set_17QValueAxisPrivate5m_min', value)
+
+  @m_max.SET
+  def _setM_max(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QValueAxisPrivate::m_max'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_max', value, int, float)
+    #  writes the data member qreal QValueAxisPrivate::m_max
+    self.uglySide.call('ritual_set_17QValueAxisPrivate5m_max', value)
+
+  @m_tickCount.SET
+  def _setM_tickCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QValueAxisPrivate::m_tickCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_tickCount', value, int)
+    #  writes the data member int QValueAxisPrivate::m_tickCount
+    self.uglySide.call('ritual_set_17QValueAxisPrivate11m_tickCount', value)
+
+  @m_minorTickCount.SET
+  def _setM_minorTickCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QValueAxisPrivate::m_minorTickCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_minorTickCount', value, int)
+    #  writes the data member int QValueAxisPrivate::m_minorTickCount
+    self.uglySide.call(
+        'ritual_set_17QValueAxisPrivate16m_minorTickCount', value,
+    )
+
+  @m_format.SET
+  def _setM_format(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QValueAxisPrivate::m_format'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_format', value, str)
+    #  writes the data member QString QValueAxisPrivate::m_format
+    self.uglySide.call('ritual_set_17QValueAxisPrivate8m_format', value)
+
+  @m_applying.SET
+  def _setM_applying(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QValueAxisPrivate::m_applying'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_applying', value, bool)
+    #  writes the data member bool QValueAxisPrivate::m_applying
+    self.uglySide.call('ritual_set_17QValueAxisPrivate10m_applying', value)
+
+  @m_tickInterval.SET
+  def _setM_tickInterval(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QValueAxisPrivate::m_tickInterval'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_tickInterval', value, int, float)
+    #  writes the data member qreal QValueAxisPrivate::m_tickInterval
+    self.uglySide.call(
+        'ritual_set_17QValueAxisPrivate14m_tickInterval', value,
+    )
+
+  @m_tickAnchor.SET
+  def _setM_tickAnchor(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QValueAxisPrivate::m_tickAnchor'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_tickAnchor', value, int, float)
+    #  writes the data member qreal QValueAxisPrivate::m_tickAnchor
+    self.uglySide.call('ritual_set_17QValueAxisPrivate12m_tickAnchor', value)
+
+  @m_tickType.SET
+  def _setM_tickType(self, value: QValueAxis.TickType) -> None:
+    """
+    Writes Qt's data member 'QValueAxis::TickType
+    QValueAxisPrivate::m_tickType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QValueAxis.TickType):
+      raise TypeException('m_tickType', value, QValueAxis.TickType)
+    #  writes the data member QValueAxis::TickType
+    #      QValueAxisPrivate::m_tickType
+    self.uglySide.call(
+        'ritual_set_17QValueAxisPrivate10m_tickType', value.value,
+    )
 
   @overload(float, float)
   def setRange(self, min: float, max: float) -> None:
@@ -447,5 +652,4 @@ class QValueAxisPrivate(QAbstractAxisPrivate):
     """
     #  QValueAxis *QValueAxisPrivate::q_func()
     address = self.uglySide.call('ritual_ZN17QValueAxisPrivate6q_funcEv')
-    from . import QValueAxis
     return QValueAxis._cuteAt(address)

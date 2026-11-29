@@ -354,6 +354,18 @@ class QWebEngineHttpRequest(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWebEngineHttpRequest:
+    """
+    Gives a new QWebEngineHttpRequest made by Qt's copy constructor: a C++
+    QWebEngineHttpRequest of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QWebEngineHttpRequest(self)
+
+  def __deepcopy__(self, memo: dict) -> QWebEngineHttpRequest:
+    """As '__copy__': C++ copies a QWebEngineHttpRequest whole."""
+    return QWebEngineHttpRequest(self)
+
   @overload(THIS)
   def __eq__(self, other: QWebEngineHttpRequest) -> bool:
     """

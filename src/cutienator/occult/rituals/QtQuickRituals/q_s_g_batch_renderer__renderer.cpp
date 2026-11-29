@@ -1000,3 +1000,448 @@ bool ritual_own_ZNK16QSGBatchRenderer8Renderer40hasVisualizationModeWithContinuo
     const QSGBatchRenderer::Renderer *self) {
   return self->QSGBatchRenderer::Renderer::hasVisualizationModeWithContinuousUpdate();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSGDefaultRenderContext *
+//      QSGBatchRenderer::Renderer::m_context
+extern "C" Q_DECL_EXPORT
+QSGDefaultRenderContext *ritual_get_16QSGBatchRenderer8Renderer9m_context(
+    QSGBatchRenderer::Renderer *self) {
+  return self->m_context;
+}
+
+//  writes the data member QSGDefaultRenderContext *
+//      QSGBatchRenderer::Renderer::m_context
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer8Renderer9m_context(
+    QSGBatchRenderer::Renderer *self,
+    QSGDefaultRenderContext *value) {
+  self->m_context = value;
+}
+
+//  reads the data member QSGRendererInterface::RenderMode
+//      QSGBatchRenderer::Renderer::m_renderMode
+extern "C" Q_DECL_EXPORT
+QSGRendererInterface::RenderMode ritual_get_16QSGBatchRenderer8Renderer12m_renderMode(
+    QSGBatchRenderer::Renderer *self) {
+  return self->m_renderMode;
+}
+
+//  writes the data member QSGRendererInterface::RenderMode
+//      QSGBatchRenderer::Renderer::m_renderMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer8Renderer12m_renderMode(
+    QSGBatchRenderer::Renderer *self,
+    QSGRendererInterface::RenderMode value) {
+  self->m_renderMode = value;
+}
+
+//  reads the data member int QSGBatchRenderer::Renderer::m_nextRenderOrder
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QSGBatchRenderer8Renderer17m_nextRenderOrder(
+    QSGBatchRenderer::Renderer *self) {
+  return self->m_nextRenderOrder;
+}
+
+//  writes the data member int QSGBatchRenderer::Renderer::m_nextRenderOrder
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer8Renderer17m_nextRenderOrder(
+    QSGBatchRenderer::Renderer *self,
+    int value) {
+  self->m_nextRenderOrder = value;
+}
+
+//  reads the data member bool QSGBatchRenderer::Renderer::m_partialRebuild
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QSGBatchRenderer8Renderer16m_partialRebuild(
+    QSGBatchRenderer::Renderer *self) {
+  return self->m_partialRebuild;
+}
+
+//  writes the data member bool QSGBatchRenderer::Renderer::m_partialRebuild
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer8Renderer16m_partialRebuild(
+    QSGBatchRenderer::Renderer *self,
+    bool value) {
+  self->m_partialRebuild = value;
+}
+
+//  reads the data member QSGNode *
+//      QSGBatchRenderer::Renderer::m_partialRebuildRoot
+extern "C" Q_DECL_EXPORT
+QSGNode *ritual_get_16QSGBatchRenderer8Renderer20m_partialRebuildRoot(
+    QSGBatchRenderer::Renderer *self) {
+  return self->m_partialRebuildRoot;
+}
+
+//  writes the data member QSGNode *
+//      QSGBatchRenderer::Renderer::m_partialRebuildRoot
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer8Renderer20m_partialRebuildRoot(
+    QSGBatchRenderer::Renderer *self,
+    QSGNode *value) {
+  self->m_partialRebuildRoot = value;
+}
+
+//  reads the data member bool
+//      QSGBatchRenderer::Renderer::m_forceNoDepthBuffer
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QSGBatchRenderer8Renderer20m_forceNoDepthBuffer(
+    QSGBatchRenderer::Renderer *self) {
+  return self->m_forceNoDepthBuffer;
+}
+
+//  writes the data member bool
+//      QSGBatchRenderer::Renderer::m_forceNoDepthBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer8Renderer20m_forceNoDepthBuffer(
+    QSGBatchRenderer::Renderer *self,
+    bool value) {
+  self->m_forceNoDepthBuffer = value;
+}
+
+//  reads the data member quint32 QSGBatchRenderer::Renderer::m_vboPoolCost
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_16QSGBatchRenderer8Renderer13m_vboPoolCost(
+    QSGBatchRenderer::Renderer *self) {
+  return self->m_vboPoolCost;
+}
+
+//  writes the data member quint32 QSGBatchRenderer::Renderer::m_vboPoolCost
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer8Renderer13m_vboPoolCost(
+    QSGBatchRenderer::Renderer *self,
+    quint32 value) {
+  self->m_vboPoolCost = value;
+}
+
+//  reads the data member quint32 QSGBatchRenderer::Renderer::m_iboPoolCost
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_16QSGBatchRenderer8Renderer13m_iboPoolCost(
+    QSGBatchRenderer::Renderer *self) {
+  return self->m_iboPoolCost;
+}
+
+//  writes the data member quint32 QSGBatchRenderer::Renderer::m_iboPoolCost
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer8Renderer13m_iboPoolCost(
+    QSGBatchRenderer::Renderer *self,
+    quint32 value) {
+  self->m_iboPoolCost = value;
+}
+
+//  reads the data member uint QSGBatchRenderer::Renderer::m_rebuild
+extern "C" Q_DECL_EXPORT
+uint ritual_get_16QSGBatchRenderer8Renderer9m_rebuild(
+    QSGBatchRenderer::Renderer *self) {
+  return self->m_rebuild;
+}
+
+//  writes the data member uint QSGBatchRenderer::Renderer::m_rebuild
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer8Renderer9m_rebuild(
+    QSGBatchRenderer::Renderer *self,
+    uint value) {
+  self->m_rebuild = value;
+}
+
+//  reads the data member qreal QSGBatchRenderer::Renderer::m_zRange
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QSGBatchRenderer8Renderer8m_zRange(
+    QSGBatchRenderer::Renderer *self) {
+  return self->m_zRange;
+}
+
+//  writes the data member qreal QSGBatchRenderer::Renderer::m_zRange
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer8Renderer8m_zRange(
+    QSGBatchRenderer::Renderer *self,
+    qreal value) {
+  self->m_zRange = value;
+}
+
+//  reads the data member int
+//      QSGBatchRenderer::Renderer::m_batchNodeThreshold
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QSGBatchRenderer8Renderer20m_batchNodeThreshold(
+    QSGBatchRenderer::Renderer *self) {
+  return self->m_batchNodeThreshold;
+}
+
+//  writes the data member int
+//      QSGBatchRenderer::Renderer::m_batchNodeThreshold
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer8Renderer20m_batchNodeThreshold(
+    QSGBatchRenderer::Renderer *self,
+    int value) {
+  self->m_batchNodeThreshold = value;
+}
+
+//  reads the data member int
+//      QSGBatchRenderer::Renderer::m_batchVertexThreshold
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QSGBatchRenderer8Renderer22m_batchVertexThreshold(
+    QSGBatchRenderer::Renderer *self) {
+  return self->m_batchVertexThreshold;
+}
+
+//  writes the data member int
+//      QSGBatchRenderer::Renderer::m_batchVertexThreshold
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer8Renderer22m_batchVertexThreshold(
+    QSGBatchRenderer::Renderer *self,
+    int value) {
+  self->m_batchVertexThreshold = value;
+}
+
+//  reads the data member int QSGBatchRenderer::Renderer::m_srbPoolThreshold
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QSGBatchRenderer8Renderer18m_srbPoolThreshold(
+    QSGBatchRenderer::Renderer *self) {
+  return self->m_srbPoolThreshold;
+}
+
+//  writes the data member int QSGBatchRenderer::Renderer::m_srbPoolThreshold
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer8Renderer18m_srbPoolThreshold(
+    QSGBatchRenderer::Renderer *self,
+    int value) {
+  self->m_srbPoolThreshold = value;
+}
+
+//  reads the data member int
+//      QSGBatchRenderer::Renderer::m_bufferPoolSizeLimit
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QSGBatchRenderer8Renderer21m_bufferPoolSizeLimit(
+    QSGBatchRenderer::Renderer *self) {
+  return self->m_bufferPoolSizeLimit;
+}
+
+//  writes the data member int
+//      QSGBatchRenderer::Renderer::m_bufferPoolSizeLimit
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer8Renderer21m_bufferPoolSizeLimit(
+    QSGBatchRenderer::Renderer *self,
+    int value) {
+  self->m_bufferPoolSizeLimit = value;
+}
+
+//  reads the data member int
+//      QSGBatchRenderer::Renderer::m_minimumOrderPadding
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QSGBatchRenderer8Renderer21m_minimumOrderPadding(
+    QSGBatchRenderer::Renderer *self) {
+  return self->m_minimumOrderPadding;
+}
+
+//  writes the data member int
+//      QSGBatchRenderer::Renderer::m_minimumOrderPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer8Renderer21m_minimumOrderPadding(
+    QSGBatchRenderer::Renderer *self,
+    int value) {
+  self->m_minimumOrderPadding = value;
+}
+
+//  reads the data member Visualizer *
+//      QSGBatchRenderer::Renderer::m_visualizer
+extern "C" Q_DECL_EXPORT
+QSGBatchRenderer::Visualizer *ritual_get_16QSGBatchRenderer8Renderer12m_visualizer(
+    QSGBatchRenderer::Renderer *self) {
+  return self->m_visualizer;
+}
+
+//  writes the data member Visualizer *
+//      QSGBatchRenderer::Renderer::m_visualizer
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer8Renderer12m_visualizer(
+    QSGBatchRenderer::Renderer *self,
+    QSGBatchRenderer::Visualizer *value) {
+  self->m_visualizer = value;
+}
+
+//  reads the data member ShaderManager *
+//      QSGBatchRenderer::Renderer::m_shaderManager
+extern "C" Q_DECL_EXPORT
+QSGBatchRenderer::ShaderManager *ritual_get_16QSGBatchRenderer8Renderer15m_shaderManager(
+    QSGBatchRenderer::Renderer *self) {
+  return self->m_shaderManager;
+}
+
+//  writes the data member ShaderManager *
+//      QSGBatchRenderer::Renderer::m_shaderManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer8Renderer15m_shaderManager(
+    QSGBatchRenderer::Renderer *self,
+    QSGBatchRenderer::ShaderManager *value) {
+  self->m_shaderManager = value;
+}
+
+//  reads the data member QSGMaterial *
+//      QSGBatchRenderer::Renderer::m_currentMaterial
+extern "C" Q_DECL_EXPORT
+QSGMaterial *ritual_get_16QSGBatchRenderer8Renderer17m_currentMaterial(
+    QSGBatchRenderer::Renderer *self) {
+  return self->m_currentMaterial;
+}
+
+//  writes the data member QSGMaterial *
+//      QSGBatchRenderer::Renderer::m_currentMaterial
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer8Renderer17m_currentMaterial(
+    QSGBatchRenderer::Renderer *self,
+    QSGMaterial *value) {
+  self->m_currentMaterial = value;
+}
+
+//  reads the data member QSGMaterialShader *
+//      QSGBatchRenderer::Renderer::m_currentProgram
+extern "C" Q_DECL_EXPORT
+QSGMaterialShader *ritual_get_16QSGBatchRenderer8Renderer16m_currentProgram(
+    QSGBatchRenderer::Renderer *self) {
+  return self->m_currentProgram;
+}
+
+//  writes the data member QSGMaterialShader *
+//      QSGBatchRenderer::Renderer::m_currentProgram
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer8Renderer16m_currentProgram(
+    QSGBatchRenderer::Renderer *self,
+    QSGMaterialShader *value) {
+  self->m_currentProgram = value;
+}
+
+//  reads the data member ShaderManager::Shader *
+//      QSGBatchRenderer::Renderer::m_currentShader
+extern "C" Q_DECL_EXPORT
+QSGBatchRenderer::ShaderManager::Shader *ritual_get_16QSGBatchRenderer8Renderer15m_currentShader(
+    QSGBatchRenderer::Renderer *self) {
+  return self->m_currentShader;
+}
+
+//  writes the data member ShaderManager::Shader *
+//      QSGBatchRenderer::Renderer::m_currentShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer8Renderer15m_currentShader(
+    QSGBatchRenderer::Renderer *self,
+    QSGBatchRenderer::ShaderManager::Shader *value) {
+  self->m_currentShader = value;
+}
+
+//  reads the data member ClipState
+//      QSGBatchRenderer::Renderer::m_currentClipState
+extern "C" Q_DECL_EXPORT
+QSGBatchRenderer::ClipState *ritual_get_16QSGBatchRenderer8Renderer18m_currentClipState(
+    QSGBatchRenderer::Renderer *self) {
+  return &self->m_currentClipState;
+}
+
+//  writes the data member ClipState
+//      QSGBatchRenderer::Renderer::m_currentClipState
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer8Renderer18m_currentClipState(
+    QSGBatchRenderer::Renderer *self,
+    const QSGBatchRenderer::ClipState *value) {
+  self->m_currentClipState = *value;
+}
+
+//  reads the data member QRhiResourceUpdateBatch *
+//      QSGBatchRenderer::Renderer::m_resourceUpdates
+extern "C" Q_DECL_EXPORT
+QRhiResourceUpdateBatch *ritual_get_16QSGBatchRenderer8Renderer17m_resourceUpdates(
+    QSGBatchRenderer::Renderer *self) {
+  return self->m_resourceUpdates;
+}
+
+//  writes the data member QRhiResourceUpdateBatch *
+//      QSGBatchRenderer::Renderer::m_resourceUpdates
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer8Renderer17m_resourceUpdates(
+    QSGBatchRenderer::Renderer *self,
+    QRhiResourceUpdateBatch *value) {
+  self->m_resourceUpdates = value;
+}
+
+//  reads the data member uint QSGBatchRenderer::Renderer::m_ubufAlignment
+extern "C" Q_DECL_EXPORT
+uint ritual_get_16QSGBatchRenderer8Renderer15m_ubufAlignment(
+    QSGBatchRenderer::Renderer *self) {
+  return self->m_ubufAlignment;
+}
+
+//  writes the data member uint QSGBatchRenderer::Renderer::m_ubufAlignment
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer8Renderer15m_ubufAlignment(
+    QSGBatchRenderer::Renderer *self,
+    uint value) {
+  self->m_ubufAlignment = value;
+}
+
+//  reads the data member bool
+//      QSGBatchRenderer::Renderer::m_uint32IndexForRhi
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QSGBatchRenderer8Renderer19m_uint32IndexForRhi(
+    QSGBatchRenderer::Renderer *self) {
+  return self->m_uint32IndexForRhi;
+}
+
+//  writes the data member bool
+//      QSGBatchRenderer::Renderer::m_uint32IndexForRhi
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer8Renderer19m_uint32IndexForRhi(
+    QSGBatchRenderer::Renderer *self,
+    bool value) {
+  self->m_uint32IndexForRhi = value;
+}
+
+//  reads the data member GraphicsState QSGBatchRenderer::Renderer::m_gstate
+extern "C" Q_DECL_EXPORT
+QSGBatchRenderer::GraphicsState *ritual_get_16QSGBatchRenderer8Renderer8m_gstate(
+    QSGBatchRenderer::Renderer *self) {
+  return &self->m_gstate;
+}
+
+//  writes the data member GraphicsState QSGBatchRenderer::Renderer::m_gstate
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer8Renderer8m_gstate(
+    QSGBatchRenderer::Renderer *self,
+    const QSGBatchRenderer::GraphicsState *value) {
+  self->m_gstate = *value;
+}
+
+//  reads the data member RenderPassState
+//      QSGBatchRenderer::Renderer::m_pstate
+extern "C" Q_DECL_EXPORT
+QSGBatchRenderer::RenderPassState *ritual_get_16QSGBatchRenderer8Renderer8m_pstate(
+    QSGBatchRenderer::Renderer *self) {
+  return &self->m_pstate;
+}
+
+//  writes the data member RenderPassState
+//      QSGBatchRenderer::Renderer::m_pstate
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer8Renderer8m_pstate(
+    QSGBatchRenderer::Renderer *self,
+    const QSGBatchRenderer::RenderPassState *value) {
+  self->m_pstate = *value;
+}
+
+//  reads the data member QRhiTexture *
+//      QSGBatchRenderer::Renderer::m_dummyTexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_16QSGBatchRenderer8Renderer14m_dummyTexture(
+    QSGBatchRenderer::Renderer *self) {
+  return self->m_dummyTexture;
+}
+
+//  writes the data member QRhiTexture *
+//      QSGBatchRenderer::Renderer::m_dummyTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer8Renderer14m_dummyTexture(
+    QSGBatchRenderer::Renderer *self,
+    QRhiTexture *value) {
+  self->m_dummyTexture = value;
+}

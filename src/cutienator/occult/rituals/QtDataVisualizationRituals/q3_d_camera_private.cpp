@@ -997,3 +997,266 @@ bool ritual_take_Q3DCameraPrivate(
     void *call) {
   return static_cast<CuteQ3DCameraPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Q3DCamera * Q3DCameraPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+Q3DCamera *ritual_get_16Q3DCameraPrivate5q_ptr(Q3DCameraPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member Q3DCamera * Q3DCameraPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Q3DCameraPrivate5q_ptr(
+    Q3DCameraPrivate *self,
+    Q3DCamera *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member QVector3D Q3DCameraPrivate::m_actualTarget
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16Q3DCameraPrivate14m_actualTarget(
+    Q3DCameraPrivate *self) {
+  return &self->m_actualTarget;
+}
+
+//  writes the data member QVector3D Q3DCameraPrivate::m_actualTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Q3DCameraPrivate14m_actualTarget(
+    Q3DCameraPrivate *self,
+    const QVector3D *value) {
+  self->m_actualTarget = *value;
+}
+
+//  reads the data member QVector3D Q3DCameraPrivate::m_up
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16Q3DCameraPrivate4m_up(Q3DCameraPrivate *self) {
+  return &self->m_up;
+}
+
+//  writes the data member QVector3D Q3DCameraPrivate::m_up
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Q3DCameraPrivate4m_up(
+    Q3DCameraPrivate *self,
+    const QVector3D *value) {
+  self->m_up = *value;
+}
+
+//  reads the data member QMatrix4x4 Q3DCameraPrivate::m_viewMatrix
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_16Q3DCameraPrivate12m_viewMatrix(
+    Q3DCameraPrivate *self) {
+  return &self->m_viewMatrix;
+}
+
+//  writes the data member QMatrix4x4 Q3DCameraPrivate::m_viewMatrix
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Q3DCameraPrivate12m_viewMatrix(
+    Q3DCameraPrivate *self,
+    const QMatrix4x4 *value) {
+  self->m_viewMatrix = *value;
+}
+
+//  reads the data member bool Q3DCameraPrivate::m_isViewMatrixUpdateActive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16Q3DCameraPrivate26m_isViewMatrixUpdateActive(
+    Q3DCameraPrivate *self) {
+  return self->m_isViewMatrixUpdateActive;
+}
+
+//  writes the data member bool Q3DCameraPrivate::m_isViewMatrixUpdateActive
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Q3DCameraPrivate26m_isViewMatrixUpdateActive(
+    Q3DCameraPrivate *self,
+    bool value) {
+  self->m_isViewMatrixUpdateActive = value;
+}
+
+//  reads the data member float Q3DCameraPrivate::m_xRotation
+extern "C" Q_DECL_EXPORT
+float ritual_get_16Q3DCameraPrivate11m_xRotation(Q3DCameraPrivate *self) {
+  return self->m_xRotation;
+}
+
+//  writes the data member float Q3DCameraPrivate::m_xRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Q3DCameraPrivate11m_xRotation(
+    Q3DCameraPrivate *self,
+    float value) {
+  self->m_xRotation = value;
+}
+
+//  reads the data member float Q3DCameraPrivate::m_yRotation
+extern "C" Q_DECL_EXPORT
+float ritual_get_16Q3DCameraPrivate11m_yRotation(Q3DCameraPrivate *self) {
+  return self->m_yRotation;
+}
+
+//  writes the data member float Q3DCameraPrivate::m_yRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Q3DCameraPrivate11m_yRotation(
+    Q3DCameraPrivate *self,
+    float value) {
+  self->m_yRotation = value;
+}
+
+//  reads the data member float Q3DCameraPrivate::m_minXRotation
+extern "C" Q_DECL_EXPORT
+float ritual_get_16Q3DCameraPrivate14m_minXRotation(Q3DCameraPrivate *self) {
+  return self->m_minXRotation;
+}
+
+//  writes the data member float Q3DCameraPrivate::m_minXRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Q3DCameraPrivate14m_minXRotation(
+    Q3DCameraPrivate *self,
+    float value) {
+  self->m_minXRotation = value;
+}
+
+//  reads the data member float Q3DCameraPrivate::m_minYRotation
+extern "C" Q_DECL_EXPORT
+float ritual_get_16Q3DCameraPrivate14m_minYRotation(Q3DCameraPrivate *self) {
+  return self->m_minYRotation;
+}
+
+//  writes the data member float Q3DCameraPrivate::m_minYRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Q3DCameraPrivate14m_minYRotation(
+    Q3DCameraPrivate *self,
+    float value) {
+  self->m_minYRotation = value;
+}
+
+//  reads the data member float Q3DCameraPrivate::m_maxXRotation
+extern "C" Q_DECL_EXPORT
+float ritual_get_16Q3DCameraPrivate14m_maxXRotation(Q3DCameraPrivate *self) {
+  return self->m_maxXRotation;
+}
+
+//  writes the data member float Q3DCameraPrivate::m_maxXRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Q3DCameraPrivate14m_maxXRotation(
+    Q3DCameraPrivate *self,
+    float value) {
+  self->m_maxXRotation = value;
+}
+
+//  reads the data member float Q3DCameraPrivate::m_maxYRotation
+extern "C" Q_DECL_EXPORT
+float ritual_get_16Q3DCameraPrivate14m_maxYRotation(Q3DCameraPrivate *self) {
+  return self->m_maxYRotation;
+}
+
+//  writes the data member float Q3DCameraPrivate::m_maxYRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Q3DCameraPrivate14m_maxYRotation(
+    Q3DCameraPrivate *self,
+    float value) {
+  self->m_maxYRotation = value;
+}
+
+//  reads the data member float Q3DCameraPrivate::m_zoomLevel
+extern "C" Q_DECL_EXPORT
+float ritual_get_16Q3DCameraPrivate11m_zoomLevel(Q3DCameraPrivate *self) {
+  return self->m_zoomLevel;
+}
+
+//  writes the data member float Q3DCameraPrivate::m_zoomLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Q3DCameraPrivate11m_zoomLevel(
+    Q3DCameraPrivate *self,
+    float value) {
+  self->m_zoomLevel = value;
+}
+
+//  reads the data member float Q3DCameraPrivate::m_minZoomLevel
+extern "C" Q_DECL_EXPORT
+float ritual_get_16Q3DCameraPrivate14m_minZoomLevel(Q3DCameraPrivate *self) {
+  return self->m_minZoomLevel;
+}
+
+//  writes the data member float Q3DCameraPrivate::m_minZoomLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Q3DCameraPrivate14m_minZoomLevel(
+    Q3DCameraPrivate *self,
+    float value) {
+  self->m_minZoomLevel = value;
+}
+
+//  reads the data member float Q3DCameraPrivate::m_maxZoomLevel
+extern "C" Q_DECL_EXPORT
+float ritual_get_16Q3DCameraPrivate14m_maxZoomLevel(Q3DCameraPrivate *self) {
+  return self->m_maxZoomLevel;
+}
+
+//  writes the data member float Q3DCameraPrivate::m_maxZoomLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Q3DCameraPrivate14m_maxZoomLevel(
+    Q3DCameraPrivate *self,
+    float value) {
+  self->m_maxZoomLevel = value;
+}
+
+//  reads the data member bool Q3DCameraPrivate::m_wrapXRotation
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16Q3DCameraPrivate15m_wrapXRotation(Q3DCameraPrivate *self) {
+  return self->m_wrapXRotation;
+}
+
+//  writes the data member bool Q3DCameraPrivate::m_wrapXRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Q3DCameraPrivate15m_wrapXRotation(
+    Q3DCameraPrivate *self,
+    bool value) {
+  self->m_wrapXRotation = value;
+}
+
+//  reads the data member bool Q3DCameraPrivate::m_wrapYRotation
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16Q3DCameraPrivate15m_wrapYRotation(Q3DCameraPrivate *self) {
+  return self->m_wrapYRotation;
+}
+
+//  writes the data member bool Q3DCameraPrivate::m_wrapYRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Q3DCameraPrivate15m_wrapYRotation(
+    Q3DCameraPrivate *self,
+    bool value) {
+  self->m_wrapYRotation = value;
+}
+
+//  reads the data member Q3DCamera::CameraPreset
+//      Q3DCameraPrivate::m_activePreset
+extern "C" Q_DECL_EXPORT
+Q3DCamera::CameraPreset ritual_get_16Q3DCameraPrivate14m_activePreset(
+    Q3DCameraPrivate *self) {
+  return self->m_activePreset;
+}
+
+//  writes the data member Q3DCamera::CameraPreset
+//      Q3DCameraPrivate::m_activePreset
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Q3DCameraPrivate14m_activePreset(
+    Q3DCameraPrivate *self,
+    Q3DCamera::CameraPreset value) {
+  self->m_activePreset = value;
+}
+
+//  reads the data member QVector3D Q3DCameraPrivate::m_requestedTarget
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16Q3DCameraPrivate17m_requestedTarget(
+    Q3DCameraPrivate *self) {
+  return &self->m_requestedTarget;
+}
+
+//  writes the data member QVector3D Q3DCameraPrivate::m_requestedTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Q3DCameraPrivate17m_requestedTarget(
+    Q3DCameraPrivate *self,
+    const QVector3D *value) {
+  self->m_requestedTarget = *value;
+}

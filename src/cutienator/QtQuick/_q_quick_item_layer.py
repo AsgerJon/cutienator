@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -70,7 +72,12 @@ class QQuickItemLayer(QObject):
   'effectChanged', 'smoothChanged', 'liveChanged', 'formatChanged',
   'sourceRectChanged', 'textureMirroringChanged', 'samplesChanged',
   'activate', 'deactivate', 'activateEffect', 'deactivateEffect'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickItemLayer that Python can read are attributes, 16 in all: 'm_item',
+  'm_enabled', 'm_mipmap', 'm_smooth', 'm_live', 'm_componentComplete',
+  'm_wrapMode', 'm_format', 'm_size', 'm_sourceRect', 'm_name',
+  'm_effectComponent', 'm_effect', 'm_effectSource', 'm_textureMirroring',
+  'm_samples'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -222,12 +229,208 @@ class QQuickItemLayer(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickItemLayer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_item = Field()
+  m_enabled = Field()
+  m_mipmap = Field()
+  m_smooth = Field()
+  m_live = Field()
+  m_componentComplete = Field()
+  m_wrapMode = Field()
+  m_format = Field()
+  m_size = Field()
+  m_sourceRect = Field()
+  m_name = Field()
+  m_effectComponent = Field()
+  m_effect = Field()
+  m_effectSource = Field()
+  m_textureMirroring = Field()
+  m_samples = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_item.GET
+  def _getM_item(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem * QQuickItemLayer::m_item'.
+    """
+    #  reads the data member QQuickItem * QQuickItemLayer::m_item
+    address = self.uglySide.call('ritual_get_15QQuickItemLayer6m_item')
+    from . import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @m_enabled.GET
+  def _getM_enabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickItemLayer::m_enabled'.
+    """
+    #  reads the data member bool QQuickItemLayer::m_enabled
+    return self.uglySide.call('ritual_get_15QQuickItemLayer9m_enabled')
+
+  @m_mipmap.GET
+  def _getM_mipmap(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickItemLayer::m_mipmap'.
+    """
+    #  reads the data member bool QQuickItemLayer::m_mipmap
+    return self.uglySide.call('ritual_get_15QQuickItemLayer8m_mipmap')
+
+  @m_smooth.GET
+  def _getM_smooth(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickItemLayer::m_smooth'.
+    """
+    #  reads the data member bool QQuickItemLayer::m_smooth
+    return self.uglySide.call('ritual_get_15QQuickItemLayer8m_smooth')
+
+  @m_live.GET
+  def _getM_live(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickItemLayer::m_live'.
+    """
+    #  reads the data member bool QQuickItemLayer::m_live
+    return self.uglySide.call('ritual_get_15QQuickItemLayer6m_live')
+
+  @m_componentComplete.GET
+  def _getM_componentComplete(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickItemLayer::m_componentComplete'.
+    """
+    #  reads the data member bool QQuickItemLayer::m_componentComplete
+    return self.uglySide.call(
+        'ritual_get_15QQuickItemLayer19m_componentComplete',
+    )
+
+  @m_wrapMode.GET
+  def _getM_wrapMode(self) -> QQuickShaderEffectSource.WrapMode:
+    """
+    Reads Qt's data member 'QQuickShaderEffectSource::WrapMode
+    QQuickItemLayer::m_wrapMode'.
+    """
+    #  reads the data member QQuickShaderEffectSource::WrapMode
+    #      QQuickItemLayer::m_wrapMode
+    return QQuickShaderEffectSource.WrapMode(self.uglySide.call(
+        'ritual_get_15QQuickItemLayer10m_wrapMode',
+    ))
+
+  @m_format.GET
+  def _getM_format(self) -> QQuickShaderEffectSource.Format:
+    """
+    Reads Qt's data member 'QQuickShaderEffectSource::Format
+    QQuickItemLayer::m_format'.
+    """
+    #  reads the data member QQuickShaderEffectSource::Format
+    #      QQuickItemLayer::m_format
+    return QQuickShaderEffectSource.Format(self.uglySide.call(
+        'ritual_get_15QQuickItemLayer8m_format',
+    ))
+
+  @m_size.GET
+  def _getM_size(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QQuickItemLayer::m_size' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuickItemLayer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize QQuickItemLayer::m_size
+    address = self.uglySide.call('ritual_get_15QQuickItemLayer6m_size')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_sourceRect.GET
+  def _getM_sourceRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QQuickItemLayer::m_sourceRect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickItemLayer. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRectF QQuickItemLayer::m_sourceRect
+    address = self.uglySide.call(
+        'ritual_get_15QQuickItemLayer12m_sourceRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_name.GET
+  def _getM_name(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QQuickItemLayer::m_name' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickItemLayer. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray QQuickItemLayer::m_name
+    address = self.uglySide.call('ritual_get_15QQuickItemLayer6m_name')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_effectComponent.GET
+  def _getM_effectComponent(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    QQuickItemLayer::m_effectComponent'.
+    """
+    #  reads the data member QQmlComponent *
+    #      QQuickItemLayer::m_effectComponent
+    address = self.uglySide.call(
+        'ritual_get_15QQuickItemLayer17m_effectComponent',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @m_effect.GET
+  def _getM_effect(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem * QQuickItemLayer::m_effect'.
+    """
+    #  reads the data member QQuickItem * QQuickItemLayer::m_effect
+    address = self.uglySide.call('ritual_get_15QQuickItemLayer8m_effect')
+    from . import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @m_effectSource.GET
+  def _getM_effectSource(self) -> Optional[QQuickShaderEffectSource]:
+    """
+    Reads Qt's data member 'QQuickShaderEffectSource *
+    QQuickItemLayer::m_effectSource'.
+    """
+    #  reads the data member QQuickShaderEffectSource *
+    #      QQuickItemLayer::m_effectSource
+    address = self.uglySide.call(
+        'ritual_get_15QQuickItemLayer14m_effectSource',
+    )
+    return QQuickShaderEffectSource._cuteAt(address)
+
+  @m_textureMirroring.GET
+  def _getM_textureMirroring(
+      self,
+  ) -> QQuickShaderEffectSource.TextureMirroring:
+    """
+    Reads Qt's data member 'QQuickShaderEffectSource::TextureMirroring
+    QQuickItemLayer::m_textureMirroring'.
+    """
+    #  reads the data member QQuickShaderEffectSource::TextureMirroring
+    #      QQuickItemLayer::m_textureMirroring
+    return QQuickShaderEffectSource.TextureMirroring(self.uglySide.call(
+        'ritual_get_15QQuickItemLayer18m_textureMirroring',
+    ))
+
+  @m_samples.GET
+  def _getM_samples(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickItemLayer::m_samples'.
+    """
+    #  reads the data member int QQuickItemLayer::m_samples
+    return self.uglySide.call('ritual_get_15QQuickItemLayer9m_samples')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -446,6 +649,227 @@ class QQuickItemLayer(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_item.SET
+  def _setM_item(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem * QQuickItemLayer::m_item'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('m_item', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem * QQuickItemLayer::m_item
+    self.uglySide.call(
+        'ritual_set_15QQuickItemLayer6m_item', self._addressOf(value),
+    )
+
+  @m_enabled.SET
+  def _setM_enabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickItemLayer::m_enabled'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enabled', value, bool)
+    #  writes the data member bool QQuickItemLayer::m_enabled
+    self.uglySide.call('ritual_set_15QQuickItemLayer9m_enabled', value)
+
+  @m_mipmap.SET
+  def _setM_mipmap(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickItemLayer::m_mipmap'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_mipmap', value, bool)
+    #  writes the data member bool QQuickItemLayer::m_mipmap
+    self.uglySide.call('ritual_set_15QQuickItemLayer8m_mipmap', value)
+
+  @m_smooth.SET
+  def _setM_smooth(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickItemLayer::m_smooth'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_smooth', value, bool)
+    #  writes the data member bool QQuickItemLayer::m_smooth
+    self.uglySide.call('ritual_set_15QQuickItemLayer8m_smooth', value)
+
+  @m_live.SET
+  def _setM_live(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickItemLayer::m_live'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_live', value, bool)
+    #  writes the data member bool QQuickItemLayer::m_live
+    self.uglySide.call('ritual_set_15QQuickItemLayer6m_live', value)
+
+  @m_componentComplete.SET
+  def _setM_componentComplete(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickItemLayer::m_componentComplete'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_componentComplete', value, bool)
+    #  writes the data member bool QQuickItemLayer::m_componentComplete
+    self.uglySide.call(
+        'ritual_set_15QQuickItemLayer19m_componentComplete', value,
+    )
+
+  @m_wrapMode.SET
+  def _setM_wrapMode(self, value: QQuickShaderEffectSource.WrapMode) -> None:
+    """
+    Writes Qt's data member 'QQuickShaderEffectSource::WrapMode
+    QQuickItemLayer::m_wrapMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickShaderEffectSource.WrapMode):
+      raise TypeException(
+          'm_wrapMode', value, QQuickShaderEffectSource.WrapMode)
+    #  writes the data member QQuickShaderEffectSource::WrapMode
+    #      QQuickItemLayer::m_wrapMode
+    self.uglySide.call(
+        'ritual_set_15QQuickItemLayer10m_wrapMode', value.value,
+    )
+
+  @m_format.SET
+  def _setM_format(self, value: QQuickShaderEffectSource.Format) -> None:
+    """
+    Writes Qt's data member 'QQuickShaderEffectSource::Format
+    QQuickItemLayer::m_format'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QQuickShaderEffectSource.Format):
+      raise TypeException('m_format', value, QQuickShaderEffectSource.Format)
+    #  writes the data member QQuickShaderEffectSource::Format
+    #      QQuickItemLayer::m_format
+    self.uglySide.call('ritual_set_15QQuickItemLayer8m_format', value.value)
+
+  @m_size.SET
+  def _setM_size(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QQuickItemLayer::m_size'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_size', value, QSize)
+    #  writes the data member QSize QQuickItemLayer::m_size
+    self.uglySide.call(
+        'ritual_set_15QQuickItemLayer6m_size', self._valueOf(value),
+    )
+
+  @m_sourceRect.SET
+  def _setM_sourceRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QQuickItemLayer::m_sourceRect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_sourceRect', value, QRectF)
+    #  writes the data member QRectF QQuickItemLayer::m_sourceRect
+    self.uglySide.call(
+        'ritual_set_15QQuickItemLayer12m_sourceRect', self._valueOf(value),
+    )
+
+  @m_name.SET
+  def _setM_name(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QQuickItemLayer::m_name'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_name', value, QByteArray)
+    #  writes the data member QByteArray QQuickItemLayer::m_name
+    self.uglySide.call(
+        'ritual_set_15QQuickItemLayer6m_name', self._valueOf(value),
+    )
+
+  @m_effectComponent.SET
+  def _setM_effectComponent(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    QQuickItemLayer::m_effectComponent'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException(
+          'm_effectComponent', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      QQuickItemLayer::m_effectComponent
+    self.uglySide.call(
+        'ritual_set_15QQuickItemLayer17m_effectComponent',
+        self._addressOf(value),
+    )
+
+  @m_effect.SET
+  def _setM_effect(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem * QQuickItemLayer::m_effect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('m_effect', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem * QQuickItemLayer::m_effect
+    self.uglySide.call(
+        'ritual_set_15QQuickItemLayer8m_effect', self._addressOf(value),
+    )
+
+  @m_effectSource.SET
+  def _setM_effectSource(self, value: QQuickShaderEffectSource) -> None:
+    """
+    Writes Qt's data member 'QQuickShaderEffectSource *
+    QQuickItemLayer::m_effectSource'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuickShaderEffectSource, NoneType)):
+      raise TypeException(
+          'm_effectSource', value, QQuickShaderEffectSource, NoneType)
+    #  writes the data member QQuickShaderEffectSource *
+    #      QQuickItemLayer::m_effectSource
+    self.uglySide.call(
+        'ritual_set_15QQuickItemLayer14m_effectSource',
+        self._addressOf(value),
+    )
+
+  @m_textureMirroring.SET
+  def _setM_textureMirroring(
+      self,
+      value: QQuickShaderEffectSource.TextureMirroring,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuickShaderEffectSource::TextureMirroring
+    QQuickItemLayer::m_textureMirroring'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickShaderEffectSource.TextureMirroring):
+      raise TypeException(
+          'm_textureMirroring', value, QQuickShaderEffectSource.TextureMirroring)
+    #  writes the data member QQuickShaderEffectSource::TextureMirroring
+    #      QQuickItemLayer::m_textureMirroring
+    self.uglySide.call(
+        'ritual_set_15QQuickItemLayer18m_textureMirroring', value.value,
+    )
+
+  @m_samples.SET
+  def _setM_samples(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickItemLayer::m_samples'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_samples', value, int)
+    #  writes the data member int QQuickItemLayer::m_samples
+    self.uglySide.call('ritual_set_15QQuickItemLayer9m_samples', value)
 
   @overload(bool)
   def setEnabled(self, enabled: bool) -> None:

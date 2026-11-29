@@ -128,6 +128,32 @@
     ],
     "ritual_own_ZN21QSGThreadedRenderLoop11eventFilterEP7QObjectP6QEvent": [
       "bool", "address", "address", "address"
+    ],
+    "ritual_get_21QSGThreadedRenderLoop2sg": ["address", "address"],
+    "ritual_set_21QSGThreadedRenderLoop2sg": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSGThreadedRenderLoop18m_animation_driver": [
+      "address", "address"
+    ],
+    "ritual_set_21QSGThreadedRenderLoop18m_animation_driver": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSGThreadedRenderLoop17m_animation_timer": [
+      "int", "address"
+    ],
+    "ritual_set_21QSGThreadedRenderLoop17m_animation_timer": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSGThreadedRenderLoop15m_lockedForSync": [
+      "bool", "address"
+    ],
+    "ritual_set_21QSGThreadedRenderLoop15m_lockedForSync": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QSGThreadedRenderLoop10m_inPolish": ["bool", "address"],
+    "ritual_set_21QSGThreadedRenderLoop10m_inPolish": [
+      "nothing", "address", "bool"
     ]
   }
 }

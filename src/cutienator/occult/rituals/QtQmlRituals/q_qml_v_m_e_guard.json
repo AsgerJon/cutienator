@@ -11,6 +11,21 @@
       "nothing", "address", "address"
     ],
     "ritual_ZN12QQmlVMEGuard5clearEv": ["nothing", "address"],
-    "ritual_ZNK12QQmlVMEGuard4isOKEv": ["bool", "address"]
+    "ritual_ZNK12QQmlVMEGuard4isOKEv": ["bool", "address"],
+    "ritual_ZN12QQmlVMEGuardC1ERKS_": ["address", "address"],
+    "ritual_get_12QQmlVMEGuard13m_objectCount": ["size_t", "address"],
+    "ritual_set_12QQmlVMEGuard13m_objectCount": [
+      "nothing", "address", "size_t"
+    ],
+    "ritual_get_12QQmlVMEGuard9m_objects": ["address", "address"],
+    "ritual_set_12QQmlVMEGuard9m_objects": ["nothing", "address", "address"],
+    "ritual_get_12QQmlVMEGuard14m_contextCount": ["int", "address"],
+    "ritual_set_12QQmlVMEGuard14m_contextCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12QQmlVMEGuard10m_contexts": ["address", "address"],
+    "ritual_set_12QQmlVMEGuard10m_contexts": [
+      "nothing", "address", "address"
+    ]
   }
 }

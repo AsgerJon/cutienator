@@ -48,6 +48,60 @@
     "ritual_own_ZN19QSGDefaultGlyphNode28setPreferredAntialiasingModeEN12QSGGlyphNode16AntialiasingModeE": [
       "nothing", "address", "int"
     ],
-    "ritual_own_ZN19QSGDefaultGlyphNode7recycleEv": ["nothing", "address"]
+    "ritual_own_ZN19QSGDefaultGlyphNode7recycleEv": ["nothing", "address"],
+    "ritual_get_19QSGDefaultGlyphNode9m_context": ["address", "address"],
+    "ritual_set_19QSGDefaultGlyphNode9m_context": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSGDefaultGlyphNode15m_glyphNodeType": ["int", "address"],
+    "ritual_set_19QSGDefaultGlyphNode15m_glyphNodeType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QSGDefaultGlyphNode15m_nodesToDelete": [
+      "address", "address"
+    ],
+    "ritual_set_19QSGDefaultGlyphNode15m_nodesToDelete": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSGDefaultGlyphNode15m_dirtyGeometry": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QSGDefaultGlyphNode15m_dirtyGeometry": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QSGDefaultGlyphNode10m_recycled": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QSGDefaultGlyphNode10m_recycled": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QSGDefaultGlyphNode27m_preferredAntialiasingMode": [
+      "int", "address"
+    ],
+    "ritual_set_19QSGDefaultGlyphNode27m_preferredAntialiasingMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QSGDefaultGlyphNode8m_glyphs": ["address", "address"],
+    "ritual_set_19QSGDefaultGlyphNode8m_glyphs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSGDefaultGlyphNode10m_position": ["address", "address"],
+    "ritual_set_19QSGDefaultGlyphNode10m_position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSGDefaultGlyphNode7m_color": ["address", "address"],
+    "ritual_set_19QSGDefaultGlyphNode7m_color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSGDefaultGlyphNode7m_style": ["int", "address"],
+    "ritual_set_19QSGDefaultGlyphNode7m_style": ["nothing", "address", "int"],
+    "ritual_get_19QSGDefaultGlyphNode12m_styleColor": ["address", "address"],
+    "ritual_set_19QSGDefaultGlyphNode12m_styleColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSGDefaultGlyphNode10m_baseLine": ["address", "address"],
+    "ritual_set_19QSGDefaultGlyphNode10m_baseLine": [
+      "nothing", "address", "address"
+    ]
   }
 }

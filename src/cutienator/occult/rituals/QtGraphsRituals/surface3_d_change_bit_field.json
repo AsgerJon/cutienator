@@ -9,6 +9,33 @@
   ],
   "sigils": {
     "ritual_ZN23Surface3DChangeBitFieldC1Ev": ["address"],
-    "ritual_ZN23Surface3DChangeBitFieldD1Ev": ["nothing", "address"]
+    "ritual_ZN23Surface3DChangeBitFieldD1Ev": ["nothing", "address"],
+    "ritual_ZN23Surface3DChangeBitFieldC1ERKS_": ["address", "address"],
+    "ritual_get_23Surface3DChangeBitField20selectedPointChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_23Surface3DChangeBitField20selectedPointChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23Surface3DChangeBitField11rowsChanged": ["bool", "address"],
+    "ritual_set_23Surface3DChangeBitField11rowsChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23Surface3DChangeBitField11itemChanged": ["bool", "address"],
+    "ritual_set_23Surface3DChangeBitField11itemChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23Surface3DChangeBitField25flipHorizontalGridChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_23Surface3DChangeBitField25flipHorizontalGridChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23Surface3DChangeBitField21surfaceTextureChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_23Surface3DChangeBitField21surfaceTextureChanged": [
+      "nothing", "address", "bool"
+    ]
   }
 }

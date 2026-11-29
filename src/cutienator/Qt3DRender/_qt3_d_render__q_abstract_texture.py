@@ -14,11 +14,12 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QVariant
 else:
@@ -45,18 +46,18 @@ class QAbstractTexture(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DRender::QAbstractTexture that has a ritual and
-  that Python can call so far, 58 names in all: 'metaObject', 'tr', 'target',
+  that Python can call so far, 59 names in all: 'metaObject', 'tr', 'target',
   'format', 'generateMipMaps', 'status', 'addTextureImage',
-  'removeTextureImage', 'setWrapMode', 'wrapMode', 'setSize',
-  'minificationFilter', 'magnificationFilter', 'maximumAnisotropy',
-  'comparisonFunction', 'comparisonMode', 'width', 'height', 'depth',
-  'layers', 'samples', 'mipLevels', 'handleType', 'handle', 'updateData',
-  'setFormat', 'setGenerateMipMaps', 'setWidth', 'setHeight', 'setDepth',
-  'setMinificationFilter', 'setMagnificationFilter', 'setMaximumAnisotropy',
-  'setComparisonFunction', 'setComparisonMode', 'setLayers', 'setSamples',
-  'setMipLevels', 'formatChanged', 'statusChanged', 'generateMipMapsChanged',
-  'widthChanged', 'heightChanged', 'depthChanged',
-  'magnificationFilterChanged', 'minificationFilterChanged',
+  'removeTextureImage', 'textureImages', 'setWrapMode', 'wrapMode',
+  'setSize', 'minificationFilter', 'magnificationFilter',
+  'maximumAnisotropy', 'comparisonFunction', 'comparisonMode', 'width',
+  'height', 'depth', 'layers', 'samples', 'mipLevels', 'handleType',
+  'handle', 'updateData', 'setFormat', 'setGenerateMipMaps', 'setWidth',
+  'setHeight', 'setDepth', 'setMinificationFilter', 'setMagnificationFilter',
+  'setMaximumAnisotropy', 'setComparisonFunction', 'setComparisonMode',
+  'setLayers', 'setSamples', 'setMipLevels', 'formatChanged',
+  'statusChanged', 'generateMipMapsChanged', 'widthChanged', 'heightChanged',
+  'depthChanged', 'magnificationFilterChanged', 'minificationFilterChanged',
   'maximumAnisotropyChanged', 'comparisonFunctionChanged',
   'comparisonModeChanged', 'layersChanged', 'samplesChanged',
   'handleTypeChanged', 'handleChanged', 'mipLevelsChanged', 'setStatus',
@@ -72,9 +73,6 @@ class QAbstractTexture(Qt3DCore.QNode):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QAbstractTexture::~QAbstractTexture()': the destructor:
     Python never removes a C++ Qt3DRender::QAbstractTexture.
-  - Qt's 'QList<QAbstractTextureImage *>
-    Qt3DRender::QAbstractTexture::textureImages() const': gives a type Python
-    has no way to take yet.
   - Qt's 'const QAbstractTexturePrivate
     *Qt3DRender::QAbstractTexture::d_func() const': takes in Python what
     'QAbstractTexturePrivate *Qt3DRender::QAbstractTexture::d_func()' takes.
@@ -98,9 +96,6 @@ class QAbstractTexture(Qt3DCore.QNode):
   - Qt tells when it has removed the C++ Qt3DRender::QAbstractTexture. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DRender::QAbstractTexture that has no cute function
-    yet, 'textureImages', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The enums Qt writes inside Qt3DRender::QAbstractTexture, each a class in
@@ -469,6 +464,27 @@ class QAbstractTexture(Qt3DCore.QNode):
     return QAbstractTexture.Status(self.uglySide.call(
         'ritual_ZNK10Qt3DRender16QAbstractTexture6statusEv',
     ))
+
+  def textureImages(self) -> QList[Qt3DRender.QAbstractTextureImage]:
+    """
+    Calls Qt's 'QList<QAbstractTextureImage *>
+    Qt3DRender::QAbstractTexture::textureImages() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qabstracttexture.html#textureImages
+
+    Returns
+    -------
+
+    QList[Qt3DRender.QAbstractTextureImage]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QAbstractTextureImage *>
+    #      Qt3DRender::QAbstractTexture::textureImages() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender16QAbstractTexture13textureImagesEv',
+    )
+    return QList[Qt3DRender.QAbstractTextureImage]._cuteOwning(address)
 
   def minificationFilter(self) -> Filter:
     """
@@ -1673,16 +1689,3 @@ class QAbstractTexture(Qt3DCore.QNode):
         'ritual_ZN10Qt3DRender16QAbstractTexture6d_funcEv',
     )
     return Qt3DRender.QAbstractTexturePrivate._cuteAt(address)
-
-  @staticmethod
-  def textureImages(*__, **_) -> Never:
-    """
-    Qt's 'QList<QAbstractTextureImage *>
-    Qt3DRender::QAbstractTexture::textureImages() const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QAbstractTexture.textureImages' has no cute function "
-        "yet. Qt's 'QList<QAbstractTextureImage *> "
-        "Qt3DRender::QAbstractTexture::textureImages() const': gives a type "
-        "Python has no way to take yet.")

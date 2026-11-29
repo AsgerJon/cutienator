@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,14 +52,23 @@ class QStaticTextItem(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QStaticTextItem that has a ritual and that Python
   can call so far, 4 names in all: 'setUserData', 'userData',
-  'setFontEngine', 'fontEngine'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'setFontEngine', 'fontEngine'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QStaticTextItem that Python can read
+  are attributes, 3 in all: 'numGlyphs', 'font', 'color'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QStaticTextItem::~QStaticTextItem()': the destructor: Python
     removes its C++ QStaticTextItem by it, and has no other use for it.
+  - Qt's 'reads the data member char
+    QStaticTextItem::useBackendOptimizations': gives a single letter as C has
+    it.
+  - Qt's 'reads the data member char QStaticTextItem::userDataNeedsUpdate':
+    gives a single letter as C has it.
+  - Qt's 'reads the data member char QStaticTextItem::usesRawFont': gives a
+    single letter as C has it.
 
   What to expect
   --------------
@@ -94,12 +106,52 @@ class QStaticTextItem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStaticTextItem, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  numGlyphs = Field()
+  font = Field()
+  color = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @numGlyphs.GET
+  def _getNumGlyphs(self) -> int:
+    """
+    Reads Qt's data member 'int QStaticTextItem::numGlyphs'.
+    """
+    #  reads the data member int QStaticTextItem::numGlyphs
+    return self.uglySide.call('ritual_get_15QStaticTextItem9numGlyphs')
+
+  @font.GET
+  def _getFont(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont QStaticTextItem::font' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QStaticTextItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QFont QStaticTextItem::font
+    address = self.uglySide.call('ritual_get_15QStaticTextItem4font')
+    from . import QFont
+    return QFont._cuteInside(address, self)
+
+  @color.GET
+  def _getColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QStaticTextItem::color' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QStaticTextItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor QStaticTextItem::color
+    address = self.uglySide.call('ritual_get_15QStaticTextItem5color')
+    from . import QColor
+    return QColor._cuteInside(address, self)
 
   def userData(self) -> Optional[QStaticTextUserData]:
     """
@@ -140,6 +192,45 @@ class QStaticTextItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @numGlyphs.SET
+  def _setNumGlyphs(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStaticTextItem::numGlyphs'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('numGlyphs', value, int)
+    #  writes the data member int QStaticTextItem::numGlyphs
+    self.uglySide.call('ritual_set_15QStaticTextItem9numGlyphs', value)
+
+  @font.SET
+  def _setFont(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont QStaticTextItem::font'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('font', value, QFont)
+    #  writes the data member QFont QStaticTextItem::font
+    self.uglySide.call(
+        'ritual_set_15QStaticTextItem4font', self._valueOf(value),
+    )
+
+  @color.SET
+  def _setColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QStaticTextItem::color'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('color', value, QColor)
+    #  writes the data member QColor QStaticTextItem::color
+    self.uglySide.call(
+        'ritual_set_15QStaticTextItem5color', self._valueOf(value),
+    )
 
   @overload(QStaticTextUserData)
   @overload(NoneType)
@@ -192,6 +283,18 @@ class QStaticTextItem(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QStaticTextItem:
+    """
+    Gives a new QStaticTextItem made by Qt's copy constructor: a C++
+    QStaticTextItem of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QStaticTextItem(self)
+
+  def __deepcopy__(self, memo: dict) -> QStaticTextItem:
+    """As '__copy__': C++ copies a QStaticTextItem whole."""
+    return QStaticTextItem(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -208,6 +311,27 @@ class QStaticTextItem(CuteMixin, metaclass=MetaCute):
     #  QStaticTextItem::QStaticTextItem()
     self._noteCreation(QStaticTextItem, lambda: Rituals.call(
         'ritual_ZN15QStaticTextItemC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QStaticTextItem) -> None:
+    """
+    Notes what was given, for Qt's 'QStaticTextItem::QStaticTextItem(const
+    QStaticTextItem &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qstatictextitem.html#QStaticTextItem
+
+    Parameters
+    ----------
+
+    other : QStaticTextItem
+      Passed on as a value: Qt reads the C++ QStaticTextItem, which stays
+      Python's own.
+    """
+    #  QStaticTextItem::QStaticTextItem(const QStaticTextItem &other)
+    self._noteCreation(QStaticTextItem, lambda: Rituals.call(
+        'ritual_ZN15QStaticTextItemC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

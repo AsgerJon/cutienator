@@ -369,3 +369,56 @@ bool ritual_take_QQuick3DShaderUtilsTextureInput(
     void *call) {
   return static_cast<CuteQQuick3DShaderUtilsTextureInput *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DShaderUtilsTextureInput::m_texture
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_31QQuick3DShaderUtilsTextureInput9m_texture(
+    QQuick3DShaderUtilsTextureInput *self) {
+  return self->m_texture;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DShaderUtilsTextureInput::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuick3DShaderUtilsTextureInput9m_texture(
+    QQuick3DShaderUtilsTextureInput *self,
+    QQuick3DTexture *value) {
+  self->m_texture = value;
+}
+
+//  reads the data member bool QQuick3DShaderUtilsTextureInput::enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QQuick3DShaderUtilsTextureInput7enabled(
+    QQuick3DShaderUtilsTextureInput *self) {
+  return self->enabled;
+}
+
+//  writes the data member bool QQuick3DShaderUtilsTextureInput::enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuick3DShaderUtilsTextureInput7enabled(
+    QQuick3DShaderUtilsTextureInput *self,
+    bool value) {
+  self->enabled = value;
+}
+
+//  reads the data member QByteArray QQuick3DShaderUtilsTextureInput::name
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_31QQuick3DShaderUtilsTextureInput4name(
+    QQuick3DShaderUtilsTextureInput *self) {
+  return &self->name;
+}
+
+//  writes the data member QByteArray QQuick3DShaderUtilsTextureInput::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuick3DShaderUtilsTextureInput4name(
+    QQuick3DShaderUtilsTextureInput *self,
+    const QByteArray *value) {
+  self->name = *value;
+}

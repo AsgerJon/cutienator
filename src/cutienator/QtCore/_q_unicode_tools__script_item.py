@@ -14,7 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from . import QChar
 
 
 class ScriptItem(CuteMixin, metaclass=MetaCute):
@@ -29,8 +36,10 @@ class ScriptItem(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QUnicodeTools::ScriptItem yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QUnicodeTools::ScriptItem yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QUnicodeTools::ScriptItem that Python can read are attributes, 2 in all:
+  'position', 'script'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +84,13 @@ class ScriptItem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QUnicodeTools::ScriptItem, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  position = Field()
+  script = Field()
 
   #  Virtual Variables
 
@@ -82,9 +98,56 @@ class ScriptItem(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @position.GET
+  def _getPosition(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QUnicodeTools::ScriptItem::position'.
+    """
+    #  reads the data member qsizetype QUnicodeTools::ScriptItem::position
+    return self.uglySide.call(
+        'ritual_get_13QUnicodeTools10ScriptItem8position',
+    )
+
+  @script.GET
+  def _getScript(self) -> QChar.Script:
+    """
+    Reads Qt's data member 'QChar::Script QUnicodeTools::ScriptItem::script'.
+    """
+    #  reads the data member QChar::Script QUnicodeTools::ScriptItem::script
+    return QChar.Script(self.uglySide.call(
+        'ritual_get_13QUnicodeTools10ScriptItem6script',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @position.SET
+  def _setPosition(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QUnicodeTools::ScriptItem::position'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('position', value, int)
+    #  writes the data member qsizetype QUnicodeTools::ScriptItem::position
+    self.uglySide.call(
+        'ritual_set_13QUnicodeTools10ScriptItem8position', value,
+    )
+
+  @script.SET
+  def _setScript(self, value: QChar.Script) -> None:
+    """
+    Writes Qt's data member 'QChar::Script
+    QUnicodeTools::ScriptItem::script'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QChar.Script):
+      raise TypeException('script', value, QChar.Script)
+    #  writes the data member QChar::Script QUnicodeTools::ScriptItem::script
+    self.uglySide.call(
+        'ritual_set_13QUnicodeTools10ScriptItem6script', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,9 +157,58 @@ class ScriptItem(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ScriptItem:
+    """
+    Gives a new QUnicodeTools::ScriptItem made by Qt's copy constructor: a
+    C++ QUnicodeTools::ScriptItem of its own, which Python owns, holding what
+    this one holds.
+    """
+    return ScriptItem(self)
+
+  def __deepcopy__(self, memo: dict) -> ScriptItem:
+    """As '__copy__': C++ copies a QUnicodeTools::ScriptItem whole."""
+    return ScriptItem(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QUnicodeTools::ScriptItem::ScriptItem()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qunicodetools-scriptitem.html#ScriptItem
+    """
+    #  QUnicodeTools::ScriptItem::ScriptItem()
+    self._noteCreation(ScriptItem, lambda: Rituals.call(
+        'ritual_ZN13QUnicodeTools10ScriptItemC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ScriptItem) -> None:
+    """
+    Notes what was given, for Qt's
+    'QUnicodeTools::ScriptItem::ScriptItem(const QUnicodeTools::ScriptItem
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qunicodetools-scriptitem.html#ScriptItem
+
+    Parameters
+    ----------
+
+    other : ScriptItem
+      Passed on as a value: Qt reads the C++ QUnicodeTools::ScriptItem, which
+      stays Python's own.
+    """
+    #  QUnicodeTools::ScriptItem::ScriptItem(const QUnicodeTools::ScriptItem
+    #      &other)
+    self._noteCreation(ScriptItem, lambda: Rituals.call(
+        'ritual_ZN13QUnicodeTools10ScriptItemC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

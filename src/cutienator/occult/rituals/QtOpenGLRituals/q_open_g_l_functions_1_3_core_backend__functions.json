@@ -7,6 +7,64 @@
   "sigils": {
     "ritual_ZN32QOpenGLFunctions_1_3_CoreBackend9FunctionsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN32QOpenGLFunctions_1_3_CoreBackend9FunctionsC1Ev": ["address"],
+    "ritual_ZN32QOpenGLFunctions_1_3_CoreBackend9FunctionsC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_3_CoreBackend9Functions21GetCompressedTexImage": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_3_CoreBackend9Functions21GetCompressedTexImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_3_CoreBackend9Functions23CompressedTexSubImage1D": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_3_CoreBackend9Functions23CompressedTexSubImage1D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_3_CoreBackend9Functions23CompressedTexSubImage2D": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_3_CoreBackend9Functions23CompressedTexSubImage2D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_3_CoreBackend9Functions23CompressedTexSubImage3D": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_3_CoreBackend9Functions23CompressedTexSubImage3D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_3_CoreBackend9Functions20CompressedTexImage1D": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_3_CoreBackend9Functions20CompressedTexImage1D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_3_CoreBackend9Functions20CompressedTexImage2D": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_3_CoreBackend9Functions20CompressedTexImage2D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_3_CoreBackend9Functions20CompressedTexImage3D": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_3_CoreBackend9Functions20CompressedTexImage3D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_3_CoreBackend9Functions14SampleCoverage": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_3_CoreBackend9Functions14SampleCoverage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_3_CoreBackend9Functions13ActiveTexture": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_3_CoreBackend9Functions13ActiveTexture": [
+      "nothing", "address", "address"
     ]
   }
 }

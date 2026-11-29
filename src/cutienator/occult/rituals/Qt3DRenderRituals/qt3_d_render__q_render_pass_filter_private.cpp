@@ -83,3 +83,63 @@ bool ritual_take_Qt3DRender_QRenderPassFilterPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QRenderPassFilterPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <Qt3DRender/qfilterkey.h>
+#include <Qt3DRender/qparameter.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QString
+//      Qt3DRender::QRenderPassFilterPrivate::m_renderPassName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_10Qt3DRender24QRenderPassFilterPrivate16m_renderPassName(
+    Qt3DRender::QRenderPassFilterPrivate *self) {
+  return new QString(self->m_renderPassName);
+}
+
+//  writes the data member QString
+//      Qt3DRender::QRenderPassFilterPrivate::m_renderPassName
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender24QRenderPassFilterPrivate16m_renderPassName(
+    Qt3DRender::QRenderPassFilterPrivate *self,
+    const QString *value) {
+  self->m_renderPassName = *value;
+}
+
+//  reads the data member QList<QFilterKey *>
+//      Qt3DRender::QRenderPassFilterPrivate::m_matchList
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QFilterKey *> *ritual_get_10Qt3DRender24QRenderPassFilterPrivate11m_matchList(
+    Qt3DRender::QRenderPassFilterPrivate *self) {
+  return &self->m_matchList;
+}
+
+//  writes the data member QList<QFilterKey *>
+//      Qt3DRender::QRenderPassFilterPrivate::m_matchList
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender24QRenderPassFilterPrivate11m_matchList(
+    Qt3DRender::QRenderPassFilterPrivate *self,
+    const QList<Qt3DRender::QFilterKey *> *value) {
+  self->m_matchList = *value;
+}
+
+//  reads the data member QList<QParameter *>
+//      Qt3DRender::QRenderPassFilterPrivate::m_parameters
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QParameter *> *ritual_get_10Qt3DRender24QRenderPassFilterPrivate12m_parameters(
+    Qt3DRender::QRenderPassFilterPrivate *self) {
+  return &self->m_parameters;
+}
+
+//  writes the data member QList<QParameter *>
+//      Qt3DRender::QRenderPassFilterPrivate::m_parameters
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender24QRenderPassFilterPrivate12m_parameters(
+    Qt3DRender::QRenderPassFilterPrivate *self,
+    const QList<Qt3DRender::QParameter *> *value) {
+  self->m_parameters = *value;
+}

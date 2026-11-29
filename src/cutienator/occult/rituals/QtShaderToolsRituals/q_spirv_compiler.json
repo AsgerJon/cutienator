@@ -29,6 +29,8 @@
       "nothing", "address", "int"
     ],
     "ritual_ZN14QSpirvCompiler14compileToSpirvEv": ["address", "address"],
-    "ritual_ZNK14QSpirvCompiler12errorMessageEv": ["text", "address"]
+    "ritual_ZNK14QSpirvCompiler12errorMessageEv": ["text", "address"],
+    "ritual_get_14QSpirvCompiler1d": ["address", "address"],
+    "ritual_set_14QSpirvCompiler1d": ["nothing", "address", "address"]
   }
 }

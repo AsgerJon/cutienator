@@ -43,3 +43,26 @@ void ritual_own_ZN18qdesigner_internal24DeleteConnectionsCommand4undoEv(
     qdesigner_internal::DeleteConnectionsCommand *self) {
   self->qdesigner_internal::DeleteConnectionsCommand::undo();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member ConnectionList
+//      qdesigner_internal::DeleteConnectionsCommand::m_con_list
+extern "C" Q_DECL_EXPORT
+QList<qdesigner_internal::Connection *> *ritual_get_18qdesigner_internal24DeleteConnectionsCommand10m_con_list(
+    qdesigner_internal::DeleteConnectionsCommand *self) {
+  return &self->m_con_list;
+}
+
+//  writes the data member ConnectionList
+//      qdesigner_internal::DeleteConnectionsCommand::m_con_list
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal24DeleteConnectionsCommand10m_con_list(
+    qdesigner_internal::DeleteConnectionsCommand *self,
+    const QList<qdesigner_internal::Connection *> *value) {
+  self->m_con_list = *value;
+}

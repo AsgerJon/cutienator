@@ -32,3 +32,130 @@ void ritual_ZN22QQuickTextInputPrivate7CommandD1Ev(
     QQuickTextInputPrivate::Command *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QQuickTextInputPrivate::Command::Command(const
+//      QQuickTextInputPrivate::Command &other)
+extern "C" Q_DECL_EXPORT
+QQuickTextInputPrivate::Command *ritual_ZN22QQuickTextInputPrivate7CommandC1ERKS0_(
+    const QQuickTextInputPrivate::Command *other) {
+  return new QQuickTextInputPrivate::Command(*other);
+}
+
+//  reads the data member uint QQuickTextInputPrivate::Command::type
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QQuickTextInputPrivate7Command4type(
+    QQuickTextInputPrivate::Command *self) {
+  return self->type;
+}
+
+//  writes the data member uint QQuickTextInputPrivate::Command::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate7Command4type(
+    QQuickTextInputPrivate::Command *self,
+    uint value) {
+  self->type = value;
+}
+
+//  reads the data member QChar QQuickTextInputPrivate::Command::uc
+extern "C" Q_DECL_EXPORT
+QChar *ritual_get_22QQuickTextInputPrivate7Command2uc(
+    QQuickTextInputPrivate::Command *self) {
+  return &self->uc;
+}
+
+//  writes the data member QChar QQuickTextInputPrivate::Command::uc
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate7Command2uc(
+    QQuickTextInputPrivate::Command *self,
+    const QChar *value) {
+  self->uc = *value;
+}
+
+//  reads the data member int QQuickTextInputPrivate::Command::pos
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTextInputPrivate7Command3pos(
+    QQuickTextInputPrivate::Command *self) {
+  return self->pos;
+}
+
+//  writes the data member int QQuickTextInputPrivate::Command::pos
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate7Command3pos(
+    QQuickTextInputPrivate::Command *self,
+    int value) {
+  self->pos = value;
+}
+
+//  reads the data member int QQuickTextInputPrivate::Command::selStart
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTextInputPrivate7Command8selStart(
+    QQuickTextInputPrivate::Command *self) {
+  return self->selStart;
+}
+
+//  writes the data member int QQuickTextInputPrivate::Command::selStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate7Command8selStart(
+    QQuickTextInputPrivate::Command *self,
+    int value) {
+  self->selStart = value;
+}
+
+//  reads the data member int QQuickTextInputPrivate::Command::selEnd
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTextInputPrivate7Command6selEnd(
+    QQuickTextInputPrivate::Command *self) {
+  return self->selEnd;
+}
+
+//  writes the data member int QQuickTextInputPrivate::Command::selEnd
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate7Command6selEnd(
+    QQuickTextInputPrivate::Command *self,
+    int value) {
+  self->selEnd = value;
+}
+
+//  QList<QQuickTextInputPrivate::Command>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickTextInputPrivate::Command> *ritual_list_make_QQuickTextInputPrivate__Command() {
+  return new QList<QQuickTextInputPrivate::Command>();
+}
+
+//  void QList<QQuickTextInputPrivate::Command>::append(const
+//      QQuickTextInputPrivate::Command &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickTextInputPrivate__Command(
+    QList<QQuickTextInputPrivate::Command> *self,
+    const QQuickTextInputPrivate::Command *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQuickTextInputPrivate::Command>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickTextInputPrivate__Command(
+    const QList<QQuickTextInputPrivate::Command> *self) {
+  return self->size();
+}
+
+//  const QQuickTextInputPrivate::Command
+//      &QList<QQuickTextInputPrivate::Command>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuickTextInputPrivate::Command *ritual_list_at_QQuickTextInputPrivate__Command(
+    const QList<QQuickTextInputPrivate::Command> *self,
+    long long index) {
+  return new QQuickTextInputPrivate::Command(self->at(index));
+}
+
+//  QList<QQuickTextInputPrivate::Command>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickTextInputPrivate__Command(
+    QList<QQuickTextInputPrivate::Command> *self) {
+  delete self;
+}

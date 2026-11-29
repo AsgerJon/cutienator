@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -83,7 +85,18 @@ class QQuick3DDefaultMaterial(QQuick3DMaterial):
   'roughnessChannelChanged', 'opacityChannelChanged',
   'translucencyChannelChanged', 'pointSizeChanged', 'lineWidthChanged',
   'updateSpatialNode', 'markAllDirty', 'itemChange', 'updateSceneManager'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DDefaultMaterial that Python can read are attributes, 30 in all:
+  'm_lighting', 'm_blendMode', 'm_diffuseColor', 'm_diffuseMap',
+  'm_emissiveFactor', 'm_emissiveMap', 'm_specularReflectionMap',
+  'm_specularMap', 'm_specularModel', 'm_specularTint',
+  'm_indexOfRefraction', 'm_fresnelPower', 'm_specularAmount',
+  'm_specularRoughness', 'm_roughnessMap', 'm_opacity', 'm_opacityMap',
+  'm_bumpMap', 'm_bumpAmount', 'm_normalMap', 'm_translucencyMap',
+  'm_translucentFalloff', 'm_diffuseLightWrap', 'm_vertexColorsEnabled',
+  'm_roughnessChannel', 'm_opacityChannel', 'm_translucencyChannel',
+  'm_pointSize', 'm_lineWidth', 'm_dirtyAttributes'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -219,12 +232,423 @@ class QQuick3DDefaultMaterial(QQuick3DMaterial):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DDefaultMaterial, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_lighting = Field()
+  m_blendMode = Field()
+  m_diffuseColor = Field()
+  m_diffuseMap = Field()
+  m_emissiveFactor = Field()
+  m_emissiveMap = Field()
+  m_specularReflectionMap = Field()
+  m_specularMap = Field()
+  m_specularModel = Field()
+  m_specularTint = Field()
+  m_indexOfRefraction = Field()
+  m_fresnelPower = Field()
+  m_specularAmount = Field()
+  m_specularRoughness = Field()
+  m_roughnessMap = Field()
+  m_opacity = Field()
+  m_opacityMap = Field()
+  m_bumpMap = Field()
+  m_bumpAmount = Field()
+  m_normalMap = Field()
+  m_translucencyMap = Field()
+  m_translucentFalloff = Field()
+  m_diffuseLightWrap = Field()
+  m_vertexColorsEnabled = Field()
+  m_roughnessChannel = Field()
+  m_opacityChannel = Field()
+  m_translucencyChannel = Field()
+  m_pointSize = Field()
+  m_lineWidth = Field()
+  m_dirtyAttributes = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_lighting.GET
+  def _getM_lighting(self) -> Lighting:
+    """
+    Reads Qt's data member 'QQuick3DDefaultMaterial::Lighting
+    QQuick3DDefaultMaterial::m_lighting'.
+    """
+    #  reads the data member Lighting QQuick3DDefaultMaterial::m_lighting
+    return QQuick3DDefaultMaterial.Lighting(self.uglySide.call(
+        'ritual_get_23QQuick3DDefaultMaterial10m_lighting',
+    ))
+
+  @m_blendMode.GET
+  def _getM_blendMode(self) -> BlendMode:
+    """
+    Reads Qt's data member 'QQuick3DDefaultMaterial::BlendMode
+    QQuick3DDefaultMaterial::m_blendMode'.
+    """
+    #  reads the data member BlendMode QQuick3DDefaultMaterial::m_blendMode
+    return QQuick3DDefaultMaterial.BlendMode(self.uglySide.call(
+        'ritual_get_23QQuick3DDefaultMaterial11m_blendMode',
+    ))
+
+  @m_diffuseColor.GET
+  def _getM_diffuseColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuick3DDefaultMaterial::m_diffuseColor'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DDefaultMaterial. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QColor QQuick3DDefaultMaterial::m_diffuseColor
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DDefaultMaterial14m_diffuseColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_diffuseMap.GET
+  def _getM_diffuseMap(self) -> Optional[QQuick3DTexture]:
+    """
+    Reads Qt's data member 'QQuick3DTexture *
+    QQuick3DDefaultMaterial::m_diffuseMap'.
+    """
+    #  reads the data member QQuick3DTexture *
+    #      QQuick3DDefaultMaterial::m_diffuseMap
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DDefaultMaterial12m_diffuseMap',
+    )
+    from . import QQuick3DTexture
+    return QQuick3DTexture._cuteAt(address)
+
+  @m_emissiveFactor.GET
+  def _getM_emissiveFactor(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuick3DDefaultMaterial::m_emissiveFactor' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DDefaultMaterial. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D
+    #      QQuick3DDefaultMaterial::m_emissiveFactor
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DDefaultMaterial16m_emissiveFactor',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_emissiveMap.GET
+  def _getM_emissiveMap(self) -> Optional[QQuick3DTexture]:
+    """
+    Reads Qt's data member 'QQuick3DTexture *
+    QQuick3DDefaultMaterial::m_emissiveMap'.
+    """
+    #  reads the data member QQuick3DTexture *
+    #      QQuick3DDefaultMaterial::m_emissiveMap
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DDefaultMaterial13m_emissiveMap',
+    )
+    from . import QQuick3DTexture
+    return QQuick3DTexture._cuteAt(address)
+
+  @m_specularReflectionMap.GET
+  def _getM_specularReflectionMap(self) -> Optional[QQuick3DTexture]:
+    """
+    Reads Qt's data member 'QQuick3DTexture *
+    QQuick3DDefaultMaterial::m_specularReflectionMap'.
+    """
+    #  reads the data member QQuick3DTexture *
+    #      QQuick3DDefaultMaterial::m_specularReflectionMap
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DDefaultMaterial23m_specularReflectionMap',
+    )
+    from . import QQuick3DTexture
+    return QQuick3DTexture._cuteAt(address)
+
+  @m_specularMap.GET
+  def _getM_specularMap(self) -> Optional[QQuick3DTexture]:
+    """
+    Reads Qt's data member 'QQuick3DTexture *
+    QQuick3DDefaultMaterial::m_specularMap'.
+    """
+    #  reads the data member QQuick3DTexture *
+    #      QQuick3DDefaultMaterial::m_specularMap
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DDefaultMaterial13m_specularMap',
+    )
+    from . import QQuick3DTexture
+    return QQuick3DTexture._cuteAt(address)
+
+  @m_specularModel.GET
+  def _getM_specularModel(self) -> SpecularModel:
+    """
+    Reads Qt's data member 'QQuick3DDefaultMaterial::SpecularModel
+    QQuick3DDefaultMaterial::m_specularModel'.
+    """
+    #  reads the data member SpecularModel
+    #      QQuick3DDefaultMaterial::m_specularModel
+    return QQuick3DDefaultMaterial.SpecularModel(self.uglySide.call(
+        'ritual_get_23QQuick3DDefaultMaterial15m_specularModel',
+    ))
+
+  @m_specularTint.GET
+  def _getM_specularTint(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuick3DDefaultMaterial::m_specularTint'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DDefaultMaterial. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QColor QQuick3DDefaultMaterial::m_specularTint
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DDefaultMaterial14m_specularTint',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_indexOfRefraction.GET
+  def _getM_indexOfRefraction(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuick3DDefaultMaterial::m_indexOfRefraction'.
+    """
+    #  reads the data member float
+    #      QQuick3DDefaultMaterial::m_indexOfRefraction
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DDefaultMaterial19m_indexOfRefraction',
+    )
+
+  @m_fresnelPower.GET
+  def _getM_fresnelPower(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DDefaultMaterial::m_fresnelPower'.
+    """
+    #  reads the data member float QQuick3DDefaultMaterial::m_fresnelPower
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DDefaultMaterial14m_fresnelPower',
+    )
+
+  @m_specularAmount.GET
+  def _getM_specularAmount(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DDefaultMaterial::m_specularAmount'.
+    """
+    #  reads the data member float QQuick3DDefaultMaterial::m_specularAmount
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DDefaultMaterial16m_specularAmount',
+    )
+
+  @m_specularRoughness.GET
+  def _getM_specularRoughness(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuick3DDefaultMaterial::m_specularRoughness'.
+    """
+    #  reads the data member float
+    #      QQuick3DDefaultMaterial::m_specularRoughness
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DDefaultMaterial19m_specularRoughness',
+    )
+
+  @m_roughnessMap.GET
+  def _getM_roughnessMap(self) -> Optional[QQuick3DTexture]:
+    """
+    Reads Qt's data member 'QQuick3DTexture *
+    QQuick3DDefaultMaterial::m_roughnessMap'.
+    """
+    #  reads the data member QQuick3DTexture *
+    #      QQuick3DDefaultMaterial::m_roughnessMap
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DDefaultMaterial14m_roughnessMap',
+    )
+    from . import QQuick3DTexture
+    return QQuick3DTexture._cuteAt(address)
+
+  @m_opacity.GET
+  def _getM_opacity(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DDefaultMaterial::m_opacity'.
+    """
+    #  reads the data member float QQuick3DDefaultMaterial::m_opacity
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DDefaultMaterial9m_opacity',
+    )
+
+  @m_opacityMap.GET
+  def _getM_opacityMap(self) -> Optional[QQuick3DTexture]:
+    """
+    Reads Qt's data member 'QQuick3DTexture *
+    QQuick3DDefaultMaterial::m_opacityMap'.
+    """
+    #  reads the data member QQuick3DTexture *
+    #      QQuick3DDefaultMaterial::m_opacityMap
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DDefaultMaterial12m_opacityMap',
+    )
+    from . import QQuick3DTexture
+    return QQuick3DTexture._cuteAt(address)
+
+  @m_bumpMap.GET
+  def _getM_bumpMap(self) -> Optional[QQuick3DTexture]:
+    """
+    Reads Qt's data member 'QQuick3DTexture *
+    QQuick3DDefaultMaterial::m_bumpMap'.
+    """
+    #  reads the data member QQuick3DTexture *
+    #      QQuick3DDefaultMaterial::m_bumpMap
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DDefaultMaterial9m_bumpMap',
+    )
+    from . import QQuick3DTexture
+    return QQuick3DTexture._cuteAt(address)
+
+  @m_bumpAmount.GET
+  def _getM_bumpAmount(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DDefaultMaterial::m_bumpAmount'.
+    """
+    #  reads the data member float QQuick3DDefaultMaterial::m_bumpAmount
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DDefaultMaterial12m_bumpAmount',
+    )
+
+  @m_normalMap.GET
+  def _getM_normalMap(self) -> Optional[QQuick3DTexture]:
+    """
+    Reads Qt's data member 'QQuick3DTexture *
+    QQuick3DDefaultMaterial::m_normalMap'.
+    """
+    #  reads the data member QQuick3DTexture *
+    #      QQuick3DDefaultMaterial::m_normalMap
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DDefaultMaterial11m_normalMap',
+    )
+    from . import QQuick3DTexture
+    return QQuick3DTexture._cuteAt(address)
+
+  @m_translucencyMap.GET
+  def _getM_translucencyMap(self) -> Optional[QQuick3DTexture]:
+    """
+    Reads Qt's data member 'QQuick3DTexture *
+    QQuick3DDefaultMaterial::m_translucencyMap'.
+    """
+    #  reads the data member QQuick3DTexture *
+    #      QQuick3DDefaultMaterial::m_translucencyMap
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DDefaultMaterial17m_translucencyMap',
+    )
+    from . import QQuick3DTexture
+    return QQuick3DTexture._cuteAt(address)
+
+  @m_translucentFalloff.GET
+  def _getM_translucentFalloff(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuick3DDefaultMaterial::m_translucentFalloff'.
+    """
+    #  reads the data member float
+    #      QQuick3DDefaultMaterial::m_translucentFalloff
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DDefaultMaterial20m_translucentFalloff',
+    )
+
+  @m_diffuseLightWrap.GET
+  def _getM_diffuseLightWrap(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuick3DDefaultMaterial::m_diffuseLightWrap'.
+    """
+    #  reads the data member float
+    #      QQuick3DDefaultMaterial::m_diffuseLightWrap
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DDefaultMaterial18m_diffuseLightWrap',
+    )
+
+  @m_vertexColorsEnabled.GET
+  def _getM_vertexColorsEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DDefaultMaterial::m_vertexColorsEnabled'.
+    """
+    #  reads the data member bool
+    #      QQuick3DDefaultMaterial::m_vertexColorsEnabled
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DDefaultMaterial21m_vertexColorsEnabled',
+    )
+
+  @m_roughnessChannel.GET
+  def _getM_roughnessChannel(self) -> QQuick3DMaterial.TextureChannelMapping:
+    """
+    Reads Qt's data member 'QQuick3DMaterial::TextureChannelMapping
+    QQuick3DDefaultMaterial::m_roughnessChannel'.
+    """
+    #  reads the data member TextureChannelMapping
+    #      QQuick3DDefaultMaterial::m_roughnessChannel
+    return QQuick3DMaterial.TextureChannelMapping(self.uglySide.call(
+        'ritual_get_23QQuick3DDefaultMaterial18m_roughnessChannel',
+    ))
+
+  @m_opacityChannel.GET
+  def _getM_opacityChannel(self) -> QQuick3DMaterial.TextureChannelMapping:
+    """
+    Reads Qt's data member 'QQuick3DMaterial::TextureChannelMapping
+    QQuick3DDefaultMaterial::m_opacityChannel'.
+    """
+    #  reads the data member TextureChannelMapping
+    #      QQuick3DDefaultMaterial::m_opacityChannel
+    return QQuick3DMaterial.TextureChannelMapping(self.uglySide.call(
+        'ritual_get_23QQuick3DDefaultMaterial16m_opacityChannel',
+    ))
+
+  @m_translucencyChannel.GET
+  def _getM_translucencyChannel(
+      self,
+  ) -> QQuick3DMaterial.TextureChannelMapping:
+    """
+    Reads Qt's data member 'QQuick3DMaterial::TextureChannelMapping
+    QQuick3DDefaultMaterial::m_translucencyChannel'.
+    """
+    #  reads the data member TextureChannelMapping
+    #      QQuick3DDefaultMaterial::m_translucencyChannel
+    return QQuick3DMaterial.TextureChannelMapping(self.uglySide.call(
+        'ritual_get_23QQuick3DDefaultMaterial21m_translucencyChannel',
+    ))
+
+  @m_pointSize.GET
+  def _getM_pointSize(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DDefaultMaterial::m_pointSize'.
+    """
+    #  reads the data member float QQuick3DDefaultMaterial::m_pointSize
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DDefaultMaterial11m_pointSize',
+    )
+
+  @m_lineWidth.GET
+  def _getM_lineWidth(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DDefaultMaterial::m_lineWidth'.
+    """
+    #  reads the data member float QQuick3DDefaultMaterial::m_lineWidth
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DDefaultMaterial11m_lineWidth',
+    )
+
+  @m_dirtyAttributes.GET
+  def _getM_dirtyAttributes(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QQuick3DDefaultMaterial::m_dirtyAttributes'.
+    """
+    #  reads the data member quint32
+    #      QQuick3DDefaultMaterial::m_dirtyAttributes
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DDefaultMaterial17m_dirtyAttributes',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -764,6 +1188,483 @@ class QQuick3DDefaultMaterial(QQuick3DMaterial):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_lighting.SET
+  def _setM_lighting(self, value: Lighting) -> None:
+    """
+    Writes Qt's data member 'QQuick3DDefaultMaterial::Lighting
+    QQuick3DDefaultMaterial::m_lighting'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DDefaultMaterial.Lighting):
+      raise TypeException(
+          'm_lighting', value, QQuick3DDefaultMaterial.Lighting)
+    #  writes the data member Lighting QQuick3DDefaultMaterial::m_lighting
+    self.uglySide.call(
+        'ritual_set_23QQuick3DDefaultMaterial10m_lighting', value.value,
+    )
+
+  @m_blendMode.SET
+  def _setM_blendMode(self, value: BlendMode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DDefaultMaterial::BlendMode
+    QQuick3DDefaultMaterial::m_blendMode'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DDefaultMaterial.BlendMode):
+      raise TypeException(
+          'm_blendMode', value, QQuick3DDefaultMaterial.BlendMode)
+    #  writes the data member BlendMode QQuick3DDefaultMaterial::m_blendMode
+    self.uglySide.call(
+        'ritual_set_23QQuick3DDefaultMaterial11m_blendMode', value.value,
+    )
+
+  @m_diffuseColor.SET
+  def _setM_diffuseColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuick3DDefaultMaterial::m_diffuseColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_diffuseColor', value, QColor)
+    #  writes the data member QColor QQuick3DDefaultMaterial::m_diffuseColor
+    self.uglySide.call(
+        'ritual_set_23QQuick3DDefaultMaterial14m_diffuseColor',
+        self._valueOf(value),
+    )
+
+  @m_diffuseMap.SET
+  def _setM_diffuseMap(self, value: QQuick3DTexture) -> None:
+    """
+    Writes Qt's data member 'QQuick3DTexture *
+    QQuick3DDefaultMaterial::m_diffuseMap'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DTexture
+    if not isinstance(value, (QQuick3DTexture, NoneType)):
+      raise TypeException('m_diffuseMap', value, QQuick3DTexture, NoneType)
+    #  writes the data member QQuick3DTexture *
+    #      QQuick3DDefaultMaterial::m_diffuseMap
+    self.uglySide.call(
+        'ritual_set_23QQuick3DDefaultMaterial12m_diffuseMap',
+        self._addressOf(value),
+    )
+
+  @m_emissiveFactor.SET
+  def _setM_emissiveFactor(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DDefaultMaterial::m_emissiveFactor'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_emissiveFactor', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DDefaultMaterial::m_emissiveFactor
+    self.uglySide.call(
+        'ritual_set_23QQuick3DDefaultMaterial16m_emissiveFactor',
+        self._valueOf(value),
+    )
+
+  @m_emissiveMap.SET
+  def _setM_emissiveMap(self, value: QQuick3DTexture) -> None:
+    """
+    Writes Qt's data member 'QQuick3DTexture *
+    QQuick3DDefaultMaterial::m_emissiveMap'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DTexture
+    if not isinstance(value, (QQuick3DTexture, NoneType)):
+      raise TypeException('m_emissiveMap', value, QQuick3DTexture, NoneType)
+    #  writes the data member QQuick3DTexture *
+    #      QQuick3DDefaultMaterial::m_emissiveMap
+    self.uglySide.call(
+        'ritual_set_23QQuick3DDefaultMaterial13m_emissiveMap',
+        self._addressOf(value),
+    )
+
+  @m_specularReflectionMap.SET
+  def _setM_specularReflectionMap(self, value: QQuick3DTexture) -> None:
+    """
+    Writes Qt's data member 'QQuick3DTexture *
+    QQuick3DDefaultMaterial::m_specularReflectionMap'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DTexture
+    if not isinstance(value, (QQuick3DTexture, NoneType)):
+      raise TypeException(
+          'm_specularReflectionMap', value, QQuick3DTexture, NoneType)
+    #  writes the data member QQuick3DTexture *
+    #      QQuick3DDefaultMaterial::m_specularReflectionMap
+    self.uglySide.call(
+        'ritual_set_23QQuick3DDefaultMaterial23m_specularReflectionMap',
+        self._addressOf(value),
+    )
+
+  @m_specularMap.SET
+  def _setM_specularMap(self, value: QQuick3DTexture) -> None:
+    """
+    Writes Qt's data member 'QQuick3DTexture *
+    QQuick3DDefaultMaterial::m_specularMap'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DTexture
+    if not isinstance(value, (QQuick3DTexture, NoneType)):
+      raise TypeException('m_specularMap', value, QQuick3DTexture, NoneType)
+    #  writes the data member QQuick3DTexture *
+    #      QQuick3DDefaultMaterial::m_specularMap
+    self.uglySide.call(
+        'ritual_set_23QQuick3DDefaultMaterial13m_specularMap',
+        self._addressOf(value),
+    )
+
+  @m_specularModel.SET
+  def _setM_specularModel(self, value: SpecularModel) -> None:
+    """
+    Writes Qt's data member 'QQuick3DDefaultMaterial::SpecularModel
+    QQuick3DDefaultMaterial::m_specularModel'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DDefaultMaterial.SpecularModel):
+      raise TypeException(
+          'm_specularModel', value, QQuick3DDefaultMaterial.SpecularModel)
+    #  writes the data member SpecularModel
+    #      QQuick3DDefaultMaterial::m_specularModel
+    self.uglySide.call(
+        'ritual_set_23QQuick3DDefaultMaterial15m_specularModel', value.value,
+    )
+
+  @m_specularTint.SET
+  def _setM_specularTint(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuick3DDefaultMaterial::m_specularTint'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_specularTint', value, QColor)
+    #  writes the data member QColor QQuick3DDefaultMaterial::m_specularTint
+    self.uglySide.call(
+        'ritual_set_23QQuick3DDefaultMaterial14m_specularTint',
+        self._valueOf(value),
+    )
+
+  @m_indexOfRefraction.SET
+  def _setM_indexOfRefraction(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DDefaultMaterial::m_indexOfRefraction'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_indexOfRefraction', value, int, float)
+    #  writes the data member float
+    #      QQuick3DDefaultMaterial::m_indexOfRefraction
+    self.uglySide.call(
+        'ritual_set_23QQuick3DDefaultMaterial19m_indexOfRefraction', value,
+    )
+
+  @m_fresnelPower.SET
+  def _setM_fresnelPower(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DDefaultMaterial::m_fresnelPower'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_fresnelPower', value, int, float)
+    #  writes the data member float QQuick3DDefaultMaterial::m_fresnelPower
+    self.uglySide.call(
+        'ritual_set_23QQuick3DDefaultMaterial14m_fresnelPower', value,
+    )
+
+  @m_specularAmount.SET
+  def _setM_specularAmount(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DDefaultMaterial::m_specularAmount'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_specularAmount', value, int, float)
+    #  writes the data member float QQuick3DDefaultMaterial::m_specularAmount
+    self.uglySide.call(
+        'ritual_set_23QQuick3DDefaultMaterial16m_specularAmount', value,
+    )
+
+  @m_specularRoughness.SET
+  def _setM_specularRoughness(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DDefaultMaterial::m_specularRoughness'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_specularRoughness', value, int, float)
+    #  writes the data member float
+    #      QQuick3DDefaultMaterial::m_specularRoughness
+    self.uglySide.call(
+        'ritual_set_23QQuick3DDefaultMaterial19m_specularRoughness', value,
+    )
+
+  @m_roughnessMap.SET
+  def _setM_roughnessMap(self, value: QQuick3DTexture) -> None:
+    """
+    Writes Qt's data member 'QQuick3DTexture *
+    QQuick3DDefaultMaterial::m_roughnessMap'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DTexture
+    if not isinstance(value, (QQuick3DTexture, NoneType)):
+      raise TypeException('m_roughnessMap', value, QQuick3DTexture, NoneType)
+    #  writes the data member QQuick3DTexture *
+    #      QQuick3DDefaultMaterial::m_roughnessMap
+    self.uglySide.call(
+        'ritual_set_23QQuick3DDefaultMaterial14m_roughnessMap',
+        self._addressOf(value),
+    )
+
+  @m_opacity.SET
+  def _setM_opacity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DDefaultMaterial::m_opacity'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_opacity', value, int, float)
+    #  writes the data member float QQuick3DDefaultMaterial::m_opacity
+    self.uglySide.call(
+        'ritual_set_23QQuick3DDefaultMaterial9m_opacity', value,
+    )
+
+  @m_opacityMap.SET
+  def _setM_opacityMap(self, value: QQuick3DTexture) -> None:
+    """
+    Writes Qt's data member 'QQuick3DTexture *
+    QQuick3DDefaultMaterial::m_opacityMap'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DTexture
+    if not isinstance(value, (QQuick3DTexture, NoneType)):
+      raise TypeException('m_opacityMap', value, QQuick3DTexture, NoneType)
+    #  writes the data member QQuick3DTexture *
+    #      QQuick3DDefaultMaterial::m_opacityMap
+    self.uglySide.call(
+        'ritual_set_23QQuick3DDefaultMaterial12m_opacityMap',
+        self._addressOf(value),
+    )
+
+  @m_bumpMap.SET
+  def _setM_bumpMap(self, value: QQuick3DTexture) -> None:
+    """
+    Writes Qt's data member 'QQuick3DTexture *
+    QQuick3DDefaultMaterial::m_bumpMap'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuick3DTexture
+    if not isinstance(value, (QQuick3DTexture, NoneType)):
+      raise TypeException('m_bumpMap', value, QQuick3DTexture, NoneType)
+    #  writes the data member QQuick3DTexture *
+    #      QQuick3DDefaultMaterial::m_bumpMap
+    self.uglySide.call(
+        'ritual_set_23QQuick3DDefaultMaterial9m_bumpMap',
+        self._addressOf(value),
+    )
+
+  @m_bumpAmount.SET
+  def _setM_bumpAmount(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DDefaultMaterial::m_bumpAmount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_bumpAmount', value, int, float)
+    #  writes the data member float QQuick3DDefaultMaterial::m_bumpAmount
+    self.uglySide.call(
+        'ritual_set_23QQuick3DDefaultMaterial12m_bumpAmount', value,
+    )
+
+  @m_normalMap.SET
+  def _setM_normalMap(self, value: QQuick3DTexture) -> None:
+    """
+    Writes Qt's data member 'QQuick3DTexture *
+    QQuick3DDefaultMaterial::m_normalMap'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuick3DTexture
+    if not isinstance(value, (QQuick3DTexture, NoneType)):
+      raise TypeException('m_normalMap', value, QQuick3DTexture, NoneType)
+    #  writes the data member QQuick3DTexture *
+    #      QQuick3DDefaultMaterial::m_normalMap
+    self.uglySide.call(
+        'ritual_set_23QQuick3DDefaultMaterial11m_normalMap',
+        self._addressOf(value),
+    )
+
+  @m_translucencyMap.SET
+  def _setM_translucencyMap(self, value: QQuick3DTexture) -> None:
+    """
+    Writes Qt's data member 'QQuick3DTexture *
+    QQuick3DDefaultMaterial::m_translucencyMap'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DTexture
+    if not isinstance(value, (QQuick3DTexture, NoneType)):
+      raise TypeException(
+          'm_translucencyMap', value, QQuick3DTexture, NoneType)
+    #  writes the data member QQuick3DTexture *
+    #      QQuick3DDefaultMaterial::m_translucencyMap
+    self.uglySide.call(
+        'ritual_set_23QQuick3DDefaultMaterial17m_translucencyMap',
+        self._addressOf(value),
+    )
+
+  @m_translucentFalloff.SET
+  def _setM_translucentFalloff(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DDefaultMaterial::m_translucentFalloff'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_translucentFalloff', value, int, float)
+    #  writes the data member float
+    #      QQuick3DDefaultMaterial::m_translucentFalloff
+    self.uglySide.call(
+        'ritual_set_23QQuick3DDefaultMaterial20m_translucentFalloff', value,
+    )
+
+  @m_diffuseLightWrap.SET
+  def _setM_diffuseLightWrap(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DDefaultMaterial::m_diffuseLightWrap'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_diffuseLightWrap', value, int, float)
+    #  writes the data member float
+    #      QQuick3DDefaultMaterial::m_diffuseLightWrap
+    self.uglySide.call(
+        'ritual_set_23QQuick3DDefaultMaterial18m_diffuseLightWrap', value,
+    )
+
+  @m_vertexColorsEnabled.SET
+  def _setM_vertexColorsEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DDefaultMaterial::m_vertexColorsEnabled'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_vertexColorsEnabled', value, bool)
+    #  writes the data member bool
+    #      QQuick3DDefaultMaterial::m_vertexColorsEnabled
+    self.uglySide.call(
+        'ritual_set_23QQuick3DDefaultMaterial21m_vertexColorsEnabled', value,
+    )
+
+  @m_roughnessChannel.SET
+  def _setM_roughnessChannel(
+      self,
+      value: QQuick3DMaterial.TextureChannelMapping,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuick3DMaterial::TextureChannelMapping
+    QQuick3DDefaultMaterial::m_roughnessChannel'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DMaterial.TextureChannelMapping):
+      raise TypeException(
+          'm_roughnessChannel', value, QQuick3DMaterial.TextureChannelMapping)
+    #  writes the data member TextureChannelMapping
+    #      QQuick3DDefaultMaterial::m_roughnessChannel
+    self.uglySide.call(
+        'ritual_set_23QQuick3DDefaultMaterial18m_roughnessChannel',
+        value.value,
+    )
+
+  @m_opacityChannel.SET
+  def _setM_opacityChannel(
+      self,
+      value: QQuick3DMaterial.TextureChannelMapping,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuick3DMaterial::TextureChannelMapping
+    QQuick3DDefaultMaterial::m_opacityChannel'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DMaterial.TextureChannelMapping):
+      raise TypeException(
+          'm_opacityChannel', value, QQuick3DMaterial.TextureChannelMapping)
+    #  writes the data member TextureChannelMapping
+    #      QQuick3DDefaultMaterial::m_opacityChannel
+    self.uglySide.call(
+        'ritual_set_23QQuick3DDefaultMaterial16m_opacityChannel',
+        value.value,
+    )
+
+  @m_translucencyChannel.SET
+  def _setM_translucencyChannel(
+      self,
+      value: QQuick3DMaterial.TextureChannelMapping,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuick3DMaterial::TextureChannelMapping
+    QQuick3DDefaultMaterial::m_translucencyChannel'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DMaterial.TextureChannelMapping):
+      raise TypeException(
+          'm_translucencyChannel', value, QQuick3DMaterial.TextureChannelMapping)
+    #  writes the data member TextureChannelMapping
+    #      QQuick3DDefaultMaterial::m_translucencyChannel
+    self.uglySide.call(
+        'ritual_set_23QQuick3DDefaultMaterial21m_translucencyChannel',
+        value.value,
+    )
+
+  @m_pointSize.SET
+  def _setM_pointSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DDefaultMaterial::m_pointSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_pointSize', value, int, float)
+    #  writes the data member float QQuick3DDefaultMaterial::m_pointSize
+    self.uglySide.call(
+        'ritual_set_23QQuick3DDefaultMaterial11m_pointSize', value,
+    )
+
+  @m_lineWidth.SET
+  def _setM_lineWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DDefaultMaterial::m_lineWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_lineWidth', value, int, float)
+    #  writes the data member float QQuick3DDefaultMaterial::m_lineWidth
+    self.uglySide.call(
+        'ritual_set_23QQuick3DDefaultMaterial11m_lineWidth', value,
+    )
+
+  @m_dirtyAttributes.SET
+  def _setM_dirtyAttributes(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QQuick3DDefaultMaterial::m_dirtyAttributes'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dirtyAttributes', value, int)
+    #  writes the data member quint32
+    #      QQuick3DDefaultMaterial::m_dirtyAttributes
+    self.uglySide.call(
+        'ritual_set_23QQuick3DDefaultMaterial17m_dirtyAttributes', value,
+    )
 
   @overload(Lighting)
   def setLighting(self, lighting: Lighting) -> None:

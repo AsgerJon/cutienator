@@ -13,6 +13,70 @@
     ],
     "ritual_ZN10Qt3DRender6Render17TexturePropertiesD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render17TexturePropertiesC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender6Render17TexturePropertiesC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render17TextureProperties5width": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render17TextureProperties5width": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render17TextureProperties6height": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render17TextureProperties6height": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render17TextureProperties5depth": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render17TextureProperties5depth": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render17TextureProperties6layers": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render17TextureProperties6layers": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render17TextureProperties9mipLevels": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render17TextureProperties9mipLevels": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render17TextureProperties7samples": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render17TextureProperties7samples": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render17TextureProperties6target": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render17TextureProperties6target": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render17TextureProperties6format": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render17TextureProperties6format": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render17TextureProperties15generateMipMaps": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render17TextureProperties15generateMipMaps": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render17TextureProperties6status": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render17TextureProperties6status": [
+      "nothing", "address", "int"
     ]
   }
 }

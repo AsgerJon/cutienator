@@ -13,6 +13,12 @@
     ],
     "ritual_ZN19QtMultimediaPrivate28QGStreamerVideoSourceForeignD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QtMultimediaPrivate28QGStreamerVideoSourceForeignC1Ev": [
+      "address"
+    ],
+    "ritual_ZN19QtMultimediaPrivate28QGStreamerVideoSourceForeignC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

@@ -48,3 +48,105 @@ void ritual_ZN36QSslPreSharedKeyAuthenticatorPrivateD1Ev(
 }
 
 #endif  // QT_CONFIG(ssl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(ssl)
+#include <QtCore/qbytearray.h>
+
+//  QSslPreSharedKeyAuthenticatorPrivate::QSslPreSharedKeyAuthenticatorPrivat
+//      e(const QSslPreSharedKeyAuthenticatorPrivate &other)
+extern "C" Q_DECL_EXPORT
+QSslPreSharedKeyAuthenticatorPrivate *ritual_ZN36QSslPreSharedKeyAuthenticatorPrivateC1ERKS_(
+    const QSslPreSharedKeyAuthenticatorPrivate *other) {
+  return new QSslPreSharedKeyAuthenticatorPrivate(*other);
+}
+
+//  reads the data member QByteArray
+//      QSslPreSharedKeyAuthenticatorPrivate::identityHint
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_36QSslPreSharedKeyAuthenticatorPrivate12identityHint(
+    QSslPreSharedKeyAuthenticatorPrivate *self) {
+  return &self->identityHint;
+}
+
+//  writes the data member QByteArray
+//      QSslPreSharedKeyAuthenticatorPrivate::identityHint
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QSslPreSharedKeyAuthenticatorPrivate12identityHint(
+    QSslPreSharedKeyAuthenticatorPrivate *self,
+    const QByteArray *value) {
+  self->identityHint = *value;
+}
+
+//  reads the data member QByteArray
+//      QSslPreSharedKeyAuthenticatorPrivate::identity
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_36QSslPreSharedKeyAuthenticatorPrivate8identity(
+    QSslPreSharedKeyAuthenticatorPrivate *self) {
+  return &self->identity;
+}
+
+//  writes the data member QByteArray
+//      QSslPreSharedKeyAuthenticatorPrivate::identity
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QSslPreSharedKeyAuthenticatorPrivate8identity(
+    QSslPreSharedKeyAuthenticatorPrivate *self,
+    const QByteArray *value) {
+  self->identity = *value;
+}
+
+//  reads the data member int
+//      QSslPreSharedKeyAuthenticatorPrivate::maximumIdentityLength
+extern "C" Q_DECL_EXPORT
+int ritual_get_36QSslPreSharedKeyAuthenticatorPrivate21maximumIdentityLength(
+    QSslPreSharedKeyAuthenticatorPrivate *self) {
+  return self->maximumIdentityLength;
+}
+
+//  writes the data member int
+//      QSslPreSharedKeyAuthenticatorPrivate::maximumIdentityLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QSslPreSharedKeyAuthenticatorPrivate21maximumIdentityLength(
+    QSslPreSharedKeyAuthenticatorPrivate *self,
+    int value) {
+  self->maximumIdentityLength = value;
+}
+
+//  reads the data member QByteArray
+//      QSslPreSharedKeyAuthenticatorPrivate::preSharedKey
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_36QSslPreSharedKeyAuthenticatorPrivate12preSharedKey(
+    QSslPreSharedKeyAuthenticatorPrivate *self) {
+  return &self->preSharedKey;
+}
+
+//  writes the data member QByteArray
+//      QSslPreSharedKeyAuthenticatorPrivate::preSharedKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QSslPreSharedKeyAuthenticatorPrivate12preSharedKey(
+    QSslPreSharedKeyAuthenticatorPrivate *self,
+    const QByteArray *value) {
+  self->preSharedKey = *value;
+}
+
+//  reads the data member int
+//      QSslPreSharedKeyAuthenticatorPrivate::maximumPreSharedKeyLength
+extern "C" Q_DECL_EXPORT
+int ritual_get_36QSslPreSharedKeyAuthenticatorPrivate25maximumPreSharedKeyLength(
+    QSslPreSharedKeyAuthenticatorPrivate *self) {
+  return self->maximumPreSharedKeyLength;
+}
+
+//  writes the data member int
+//      QSslPreSharedKeyAuthenticatorPrivate::maximumPreSharedKeyLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QSslPreSharedKeyAuthenticatorPrivate25maximumPreSharedKeyLength(
+    QSslPreSharedKeyAuthenticatorPrivate *self,
+    int value) {
+  self->maximumPreSharedKeyLength = value;
+}
+
+#endif  // QT_CONFIG(ssl)

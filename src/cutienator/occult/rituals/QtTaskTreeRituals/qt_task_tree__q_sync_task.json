@@ -4,6 +4,7 @@
     "QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN10QtTaskTree9QSyncTaskD1Ev": ["nothing", "address"]
+    "ritual_ZN10QtTaskTree9QSyncTaskD1Ev": ["nothing", "address"],
+    "ritual_ZN10QtTaskTree9QSyncTaskC1ERKS0_": ["address", "address"]
   }
 }

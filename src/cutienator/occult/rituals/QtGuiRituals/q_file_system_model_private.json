@@ -92,6 +92,56 @@
     ],
     "ritual_take_QFileSystemModelPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_23QFileSystemModelPrivate7rootDir": ["address", "address"],
+    "ritual_set_23QFileSystemModelPrivate7rootDir": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QFileSystemModelPrivate11nameFilters": [
+      "address", "address"
+    ],
+    "ritual_set_23QFileSystemModelPrivate11nameFilters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QFileSystemModelPrivate7toFetch": ["address", "address"],
+    "ritual_set_23QFileSystemModelPrivate7toFetch": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QFileSystemModelPrivate7filters": ["int", "address"],
+    "ritual_set_23QFileSystemModelPrivate7filters": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QFileSystemModelPrivate10sortColumn": ["int", "address"],
+    "ritual_set_23QFileSystemModelPrivate10sortColumn": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QFileSystemModelPrivate9sortOrder": ["int", "address"],
+    "ritual_set_23QFileSystemModelPrivate9sortOrder": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QFileSystemModelPrivate9forceSort": ["bool", "address"],
+    "ritual_set_23QFileSystemModelPrivate9forceSort": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QFileSystemModelPrivate8readOnly": ["bool", "address"],
+    "ritual_set_23QFileSystemModelPrivate8readOnly": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QFileSystemModelPrivate11setRootPath": ["bool", "address"],
+    "ritual_set_23QFileSystemModelPrivate11setRootPath": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QFileSystemModelPrivate18nameFilterDisables": [
+      "bool", "address"
+    ],
+    "ritual_set_23QFileSystemModelPrivate18nameFilterDisables": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QFileSystemModelPrivate20disableRecursiveSort": [
+      "bool", "address"
+    ],
+    "ritual_set_23QFileSystemModelPrivate20disableRecursiveSort": [
+      "nothing", "address", "bool"
     ]
   }
 }

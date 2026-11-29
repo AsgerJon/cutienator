@@ -292,3 +292,59 @@ bool ritual_take_CandlestickAnimation(
 }
 
 #endif  // QT_CONFIG(charts_candlestick_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_candlestick_chart)
+#include <QtCore/qeasingcurve.h>
+
+//  reads the data member CandlestickChartItem * CandlestickAnimation::m_item
+extern "C" Q_DECL_EXPORT
+CandlestickChartItem *ritual_get_20CandlestickAnimation6m_item(
+    CandlestickAnimation *self) {
+  return self->m_item;
+}
+
+//  writes the data member CandlestickChartItem *
+//      CandlestickAnimation::m_item
+extern "C" Q_DECL_EXPORT
+void ritual_set_20CandlestickAnimation6m_item(
+    CandlestickAnimation *self,
+    CandlestickChartItem *value) {
+  self->m_item = value;
+}
+
+//  reads the data member int CandlestickAnimation::m_animationDuration
+extern "C" Q_DECL_EXPORT
+int ritual_get_20CandlestickAnimation19m_animationDuration(
+    CandlestickAnimation *self) {
+  return self->m_animationDuration;
+}
+
+//  writes the data member int CandlestickAnimation::m_animationDuration
+extern "C" Q_DECL_EXPORT
+void ritual_set_20CandlestickAnimation19m_animationDuration(
+    CandlestickAnimation *self,
+    int value) {
+  self->m_animationDuration = value;
+}
+
+//  reads the data member QEasingCurve CandlestickAnimation::m_animationCurve
+extern "C" Q_DECL_EXPORT
+QEasingCurve *ritual_get_20CandlestickAnimation16m_animationCurve(
+    CandlestickAnimation *self) {
+  return &self->m_animationCurve;
+}
+
+//  writes the data member QEasingCurve
+//      CandlestickAnimation::m_animationCurve
+extern "C" Q_DECL_EXPORT
+void ritual_set_20CandlestickAnimation16m_animationCurve(
+    CandlestickAnimation *self,
+    const QEasingCurve *value) {
+  self->m_animationCurve = *value;
+}
+
+#endif  // QT_CONFIG(charts_candlestick_chart)

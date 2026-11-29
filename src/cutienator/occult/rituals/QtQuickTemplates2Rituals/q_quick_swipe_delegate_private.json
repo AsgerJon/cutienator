@@ -32,6 +32,12 @@
     ],
     "ritual_own_ZNK26QQuickSwipeDelegatePrivate14defaultPaletteEv": [
       "address", "address"
+    ],
+    "ritual_get_26QQuickSwipeDelegatePrivate11pressedItem": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickSwipeDelegatePrivate11pressedItem": [
+      "nothing", "address", "address"
     ]
   }
 }

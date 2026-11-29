@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -61,7 +63,9 @@ class QQuickPathCubic(QQuickCurve):
   'control1YChanged', 'control2XChanged', 'control2YChanged',
   'relativeControl1XChanged', 'relativeControl1YChanged',
   'relativeControl2XChanged', 'relativeControl2YChanged'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's QQuickPathCubic
+  that Python can read are attributes, 4 in all: '_control1X', '_control1Y',
+  '_control2X', '_control2Y'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -158,12 +162,53 @@ class QQuickPathCubic(QQuickCurve):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPathCubic, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _control1X = Field()
+  _control1Y = Field()
+  _control2X = Field()
+  _control2Y = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_control1X.GET
+  def _getControl1X(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathCubic::_control1X'.
+    """
+    #  reads the data member qreal QQuickPathCubic::_control1X
+    return self.uglySide.call('ritual_get_15QQuickPathCubic10_control1X')
+
+  @_control1Y.GET
+  def _getControl1Y(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathCubic::_control1Y'.
+    """
+    #  reads the data member qreal QQuickPathCubic::_control1Y
+    return self.uglySide.call('ritual_get_15QQuickPathCubic10_control1Y')
+
+  @_control2X.GET
+  def _getControl2X(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathCubic::_control2X'.
+    """
+    #  reads the data member qreal QQuickPathCubic::_control2X
+    return self.uglySide.call('ritual_get_15QQuickPathCubic10_control2X')
+
+  @_control2Y.GET
+  def _getControl2Y(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathCubic::_control2Y'.
+    """
+    #  reads the data member qreal QQuickPathCubic::_control2Y
+    return self.uglySide.call('ritual_get_15QQuickPathCubic10_control2Y')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -270,6 +315,50 @@ class QQuickPathCubic(QQuickCurve):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_control1X.SET
+  def _setControl1X(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathCubic::_control1X'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_control1X', value, int, float)
+    #  writes the data member qreal QQuickPathCubic::_control1X
+    self.uglySide.call('ritual_set_15QQuickPathCubic10_control1X', value)
+
+  @_control1Y.SET
+  def _setControl1Y(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathCubic::_control1Y'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_control1Y', value, int, float)
+    #  writes the data member qreal QQuickPathCubic::_control1Y
+    self.uglySide.call('ritual_set_15QQuickPathCubic10_control1Y', value)
+
+  @_control2X.SET
+  def _setControl2X(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathCubic::_control2X'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_control2X', value, int, float)
+    #  writes the data member qreal QQuickPathCubic::_control2X
+    self.uglySide.call('ritual_set_15QQuickPathCubic10_control2X', value)
+
+  @_control2Y.SET
+  def _setControl2Y(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathCubic::_control2Y'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_control2Y', value, int, float)
+    #  writes the data member qreal QQuickPathCubic::_control2Y
+    self.uglySide.call('ritual_set_15QQuickPathCubic10_control2Y', value)
 
   @overload(float)
   def setControl1X(self, x: float) -> None:

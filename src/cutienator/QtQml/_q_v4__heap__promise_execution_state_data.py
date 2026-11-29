@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class PromiseExecutionStateData(CuteMixin, metaclass=MetaCute):
@@ -31,9 +35,8 @@ class PromiseExecutionStateData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::Heap::PromiseExecutionStateData yet. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  No function of Qt's QV4::Heap::PromiseExecutionStateData yet. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,9 +102,61 @@ class PromiseExecutionStateData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> PromiseExecutionStateData:
+    """
+    Gives a new QV4::Heap::PromiseExecutionStateData made by Qt's copy
+    constructor: a C++ QV4::Heap::PromiseExecutionStateData of its own, which
+    Python owns, holding what this one holds.
+    """
+    return PromiseExecutionStateData(self)
+
+  def __deepcopy__(self, memo: dict) -> PromiseExecutionStateData:
+    """As '__copy__': C++ copies a QV4::Heap::PromiseExecutionStateData whole."""
+    return PromiseExecutionStateData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::PromiseExecutionStateData::PromiseExecutionStateData()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-promiseexecutionstatedata.html
+    """
+    #  QV4::Heap::PromiseExecutionStateData::PromiseExecutionStateData()
+    self._noteCreation(PromiseExecutionStateData, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap25PromiseExecutionStateDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: PromiseExecutionStateData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::PromiseExecutionStateData::PromiseExecutionStateData(const
+    QV4::Heap::PromiseExecutionStateData &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-promiseexecutionstatedata.html
+
+    Parameters
+    ----------
+
+    other : PromiseExecutionStateData
+      Passed on as a value: Qt reads the C++
+      QV4::Heap::PromiseExecutionStateData, which stays Python's own.
+    """
+    #  QV4::Heap::PromiseExecutionStateData::PromiseExecutionStateData(const
+    #      QV4::Heap::PromiseExecutionStateData &other)
+    self._noteCreation(PromiseExecutionStateData, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap25PromiseExecutionStateDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::PromiseExecutionStateData'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -889,3 +889,133 @@ void ritual_drop_QWebSocketServerPrivate__QList_QWebSocketProtocol_Version(
     QList<QWebSocketProtocol::Version> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QTcpServer * QWebSocketServerPrivate::m_pTcpServer
+extern "C" Q_DECL_EXPORT
+QTcpServer *ritual_get_23QWebSocketServerPrivate12m_pTcpServer(
+    QWebSocketServerPrivate *self) {
+  return self->m_pTcpServer;
+}
+
+//  writes the data member QTcpServer * QWebSocketServerPrivate::m_pTcpServer
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QWebSocketServerPrivate12m_pTcpServer(
+    QWebSocketServerPrivate *self,
+    QTcpServer *value) {
+  self->m_pTcpServer = value;
+}
+
+//  reads the data member QString QWebSocketServerPrivate::m_serverName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QWebSocketServerPrivate12m_serverName(
+    QWebSocketServerPrivate *self) {
+  return new QString(self->m_serverName);
+}
+
+//  writes the data member QString QWebSocketServerPrivate::m_serverName
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QWebSocketServerPrivate12m_serverName(
+    QWebSocketServerPrivate *self,
+    const QString *value) {
+  self->m_serverName = *value;
+}
+
+//  reads the data member SslMode QWebSocketServerPrivate::m_secureMode
+extern "C" Q_DECL_EXPORT
+QWebSocketServerPrivate::SslMode ritual_get_23QWebSocketServerPrivate12m_secureMode(
+    QWebSocketServerPrivate *self) {
+  return self->m_secureMode;
+}
+
+//  writes the data member SslMode QWebSocketServerPrivate::m_secureMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QWebSocketServerPrivate12m_secureMode(
+    QWebSocketServerPrivate *self,
+    QWebSocketServerPrivate::SslMode value) {
+  self->m_secureMode = value;
+}
+
+//  reads the data member QStringList
+//      QWebSocketServerPrivate::m_supportedSubprotocols
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_23QWebSocketServerPrivate23m_supportedSubprotocols(
+    QWebSocketServerPrivate *self) {
+  return &self->m_supportedSubprotocols;
+}
+
+//  writes the data member QStringList
+//      QWebSocketServerPrivate::m_supportedSubprotocols
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QWebSocketServerPrivate23m_supportedSubprotocols(
+    QWebSocketServerPrivate *self,
+    const QList<QString> *value) {
+  self->m_supportedSubprotocols = *value;
+}
+
+//  reads the data member QWebSocketProtocol::CloseCode
+//      QWebSocketServerPrivate::m_error
+extern "C" Q_DECL_EXPORT
+QWebSocketProtocol::CloseCode ritual_get_23QWebSocketServerPrivate7m_error(
+    QWebSocketServerPrivate *self) {
+  return self->m_error;
+}
+
+//  writes the data member QWebSocketProtocol::CloseCode
+//      QWebSocketServerPrivate::m_error
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QWebSocketServerPrivate7m_error(
+    QWebSocketServerPrivate *self,
+    QWebSocketProtocol::CloseCode value) {
+  self->m_error = value;
+}
+
+//  reads the data member QString QWebSocketServerPrivate::m_errorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QWebSocketServerPrivate13m_errorString(
+    QWebSocketServerPrivate *self) {
+  return new QString(self->m_errorString);
+}
+
+//  writes the data member QString QWebSocketServerPrivate::m_errorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QWebSocketServerPrivate13m_errorString(
+    QWebSocketServerPrivate *self,
+    const QString *value) {
+  self->m_errorString = *value;
+}
+
+//  reads the data member int
+//      QWebSocketServerPrivate::m_maxPendingConnections
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QWebSocketServerPrivate23m_maxPendingConnections(
+    QWebSocketServerPrivate *self) {
+  return self->m_maxPendingConnections;
+}
+
+//  writes the data member int
+//      QWebSocketServerPrivate::m_maxPendingConnections
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QWebSocketServerPrivate23m_maxPendingConnections(
+    QWebSocketServerPrivate *self,
+    int value) {
+  self->m_maxPendingConnections = value;
+}
+
+//  reads the data member int QWebSocketServerPrivate::m_handshakeTimeout
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QWebSocketServerPrivate18m_handshakeTimeout(
+    QWebSocketServerPrivate *self) {
+  return self->m_handshakeTimeout;
+}
+
+//  writes the data member int QWebSocketServerPrivate::m_handshakeTimeout
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QWebSocketServerPrivate18m_handshakeTimeout(
+    QWebSocketServerPrivate *self,
+    int value) {
+  self->m_handshakeTimeout = value;
+}

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,7 +49,11 @@ class DomSizePolicy(CuteMixin, metaclass=MetaCute):
   'elementHorStretch', 'setElementHorStretch', 'hasElementHorStretch',
   'clearElementHorStretch', 'elementVerStretch', 'setElementVerStretch',
   'hasElementVerStretch', 'clearElementVerStretch'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's DomSizePolicy
+  that Python can read are attributes, 9 in all: 'm_attr_hSizeType',
+  'm_has_attr_hSizeType', 'm_attr_vSizeType', 'm_has_attr_vSizeType',
+  'm_children', 'm_hSizeType', 'm_vSizeType', 'm_horStretch', 'm_verStretch';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,12 +96,102 @@ class DomSizePolicy(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomSizePolicy, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_attr_hSizeType = Field()
+  m_has_attr_hSizeType = Field()
+  m_attr_vSizeType = Field()
+  m_has_attr_vSizeType = Field()
+  m_children = Field()
+  m_hSizeType = Field()
+  m_vSizeType = Field()
+  m_horStretch = Field()
+  m_verStretch = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_hSizeType.GET
+  def _getM_attr_hSizeType(self) -> str:
+    """
+    Reads Qt's data member 'QString DomSizePolicy::m_attr_hSizeType'.
+    """
+    #  reads the data member QString DomSizePolicy::m_attr_hSizeType
+    return self.uglySide.call('ritual_get_13DomSizePolicy16m_attr_hSizeType')
+
+  @m_has_attr_hSizeType.GET
+  def _getM_has_attr_hSizeType(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomSizePolicy::m_has_attr_hSizeType'.
+    """
+    #  reads the data member bool DomSizePolicy::m_has_attr_hSizeType
+    return self.uglySide.call(
+        'ritual_get_13DomSizePolicy20m_has_attr_hSizeType',
+    )
+
+  @m_attr_vSizeType.GET
+  def _getM_attr_vSizeType(self) -> str:
+    """
+    Reads Qt's data member 'QString DomSizePolicy::m_attr_vSizeType'.
+    """
+    #  reads the data member QString DomSizePolicy::m_attr_vSizeType
+    return self.uglySide.call('ritual_get_13DomSizePolicy16m_attr_vSizeType')
+
+  @m_has_attr_vSizeType.GET
+  def _getM_has_attr_vSizeType(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomSizePolicy::m_has_attr_vSizeType'.
+    """
+    #  reads the data member bool DomSizePolicy::m_has_attr_vSizeType
+    return self.uglySide.call(
+        'ritual_get_13DomSizePolicy20m_has_attr_vSizeType',
+    )
+
+  @m_children.GET
+  def _getM_children(self) -> int:
+    """
+    Reads Qt's data member 'uint DomSizePolicy::m_children'.
+    """
+    #  reads the data member uint DomSizePolicy::m_children
+    return self.uglySide.call('ritual_get_13DomSizePolicy10m_children')
+
+  @m_hSizeType.GET
+  def _getM_hSizeType(self) -> int:
+    """
+    Reads Qt's data member 'int DomSizePolicy::m_hSizeType'.
+    """
+    #  reads the data member int DomSizePolicy::m_hSizeType
+    return self.uglySide.call('ritual_get_13DomSizePolicy11m_hSizeType')
+
+  @m_vSizeType.GET
+  def _getM_vSizeType(self) -> int:
+    """
+    Reads Qt's data member 'int DomSizePolicy::m_vSizeType'.
+    """
+    #  reads the data member int DomSizePolicy::m_vSizeType
+    return self.uglySide.call('ritual_get_13DomSizePolicy11m_vSizeType')
+
+  @m_horStretch.GET
+  def _getM_horStretch(self) -> int:
+    """
+    Reads Qt's data member 'int DomSizePolicy::m_horStretch'.
+    """
+    #  reads the data member int DomSizePolicy::m_horStretch
+    return self.uglySide.call('ritual_get_13DomSizePolicy12m_horStretch')
+
+  @m_verStretch.GET
+  def _getM_verStretch(self) -> int:
+    """
+    Reads Qt's data member 'int DomSizePolicy::m_verStretch'.
+    """
+    #  reads the data member int DomSizePolicy::m_verStretch
+    return self.uglySide.call('ritual_get_13DomSizePolicy12m_verStretch')
 
   def hasAttributeHSizeType(self) -> bool:
     """
@@ -256,6 +352,109 @@ class DomSizePolicy(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_hSizeType.SET
+  def _setM_attr_hSizeType(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomSizePolicy::m_attr_hSizeType'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_hSizeType', value, str)
+    #  writes the data member QString DomSizePolicy::m_attr_hSizeType
+    self.uglySide.call('ritual_set_13DomSizePolicy16m_attr_hSizeType', value)
+
+  @m_has_attr_hSizeType.SET
+  def _setM_has_attr_hSizeType(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomSizePolicy::m_has_attr_hSizeType'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_hSizeType', value, bool)
+    #  writes the data member bool DomSizePolicy::m_has_attr_hSizeType
+    self.uglySide.call(
+        'ritual_set_13DomSizePolicy20m_has_attr_hSizeType', value,
+    )
+
+  @m_attr_vSizeType.SET
+  def _setM_attr_vSizeType(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomSizePolicy::m_attr_vSizeType'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_vSizeType', value, str)
+    #  writes the data member QString DomSizePolicy::m_attr_vSizeType
+    self.uglySide.call('ritual_set_13DomSizePolicy16m_attr_vSizeType', value)
+
+  @m_has_attr_vSizeType.SET
+  def _setM_has_attr_vSizeType(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomSizePolicy::m_has_attr_vSizeType'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_vSizeType', value, bool)
+    #  writes the data member bool DomSizePolicy::m_has_attr_vSizeType
+    self.uglySide.call(
+        'ritual_set_13DomSizePolicy20m_has_attr_vSizeType', value,
+    )
+
+  @m_children.SET
+  def _setM_children(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint DomSizePolicy::m_children'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_children', value, int)
+    #  writes the data member uint DomSizePolicy::m_children
+    self.uglySide.call('ritual_set_13DomSizePolicy10m_children', value)
+
+  @m_hSizeType.SET
+  def _setM_hSizeType(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomSizePolicy::m_hSizeType'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_hSizeType', value, int)
+    #  writes the data member int DomSizePolicy::m_hSizeType
+    self.uglySide.call('ritual_set_13DomSizePolicy11m_hSizeType', value)
+
+  @m_vSizeType.SET
+  def _setM_vSizeType(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomSizePolicy::m_vSizeType'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_vSizeType', value, int)
+    #  writes the data member int DomSizePolicy::m_vSizeType
+    self.uglySide.call('ritual_set_13DomSizePolicy11m_vSizeType', value)
+
+  @m_horStretch.SET
+  def _setM_horStretch(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomSizePolicy::m_horStretch'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_horStretch', value, int)
+    #  writes the data member int DomSizePolicy::m_horStretch
+    self.uglySide.call('ritual_set_13DomSizePolicy12m_horStretch', value)
+
+  @m_verStretch.SET
+  def _setM_verStretch(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomSizePolicy::m_verStretch'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_verStretch', value, int)
+    #  writes the data member int DomSizePolicy::m_verStretch
+    self.uglySide.call('ritual_set_13DomSizePolicy12m_verStretch', value)
 
   @overload(str)
   def setAttributeHSizeType(self, a: str) -> None:

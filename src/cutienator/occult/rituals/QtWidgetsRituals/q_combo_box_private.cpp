@@ -1552,3 +1552,398 @@ bool ritual_take_QComboBoxPrivate(
 
 #endif  // QT_CONFIG(combobox)
 #endif  // QT_CONFIG(combobox)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(combobox)
+#if QT_CONFIG(combobox)
+
+//  reads the data member QAbstractItemModel * QComboBoxPrivate::model
+extern "C" Q_DECL_EXPORT
+QAbstractItemModel *ritual_get_16QComboBoxPrivate5model(
+    QComboBoxPrivate *self) {
+  return self->model;
+}
+
+//  writes the data member QAbstractItemModel * QComboBoxPrivate::model
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QComboBoxPrivate5model(
+    QComboBoxPrivate *self,
+    QAbstractItemModel *value) {
+  self->model = value;
+}
+
+//  reads the data member QLineEdit * QComboBoxPrivate::lineEdit
+extern "C" Q_DECL_EXPORT
+QLineEdit *ritual_get_16QComboBoxPrivate8lineEdit(QComboBoxPrivate *self) {
+  return self->lineEdit;
+}
+
+//  writes the data member QLineEdit * QComboBoxPrivate::lineEdit
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QComboBoxPrivate8lineEdit(
+    QComboBoxPrivate *self,
+    QLineEdit *value) {
+  self->lineEdit = value;
+}
+
+//  reads the data member QPersistentModelIndex
+//      QComboBoxPrivate::currentIndex
+extern "C" Q_DECL_EXPORT
+QPersistentModelIndex *ritual_get_16QComboBoxPrivate12currentIndex(
+    QComboBoxPrivate *self) {
+  return &self->currentIndex;
+}
+
+//  writes the data member QPersistentModelIndex
+//      QComboBoxPrivate::currentIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QComboBoxPrivate12currentIndex(
+    QComboBoxPrivate *self,
+    const QPersistentModelIndex *value) {
+  self->currentIndex = *value;
+}
+
+//  reads the data member QPersistentModelIndex QComboBoxPrivate::root
+extern "C" Q_DECL_EXPORT
+QPersistentModelIndex *ritual_get_16QComboBoxPrivate4root(
+    QComboBoxPrivate *self) {
+  return &self->root;
+}
+
+//  writes the data member QPersistentModelIndex QComboBoxPrivate::root
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QComboBoxPrivate4root(
+    QComboBoxPrivate *self,
+    const QPersistentModelIndex *value) {
+  self->root = *value;
+}
+
+//  reads the data member QString QComboBoxPrivate::placeholderText
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16QComboBoxPrivate15placeholderText(
+    QComboBoxPrivate *self) {
+  return new QString(self->placeholderText);
+}
+
+//  writes the data member QString QComboBoxPrivate::placeholderText
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QComboBoxPrivate15placeholderText(
+    QComboBoxPrivate *self,
+    const QString *value) {
+  self->placeholderText = *value;
+}
+
+//  reads the data member QString QComboBoxPrivate::currentText
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16QComboBoxPrivate11currentText(QComboBoxPrivate *self) {
+  return new QString(self->currentText);
+}
+
+//  writes the data member QString QComboBoxPrivate::currentText
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QComboBoxPrivate11currentText(
+    QComboBoxPrivate *self,
+    const QString *value) {
+  self->currentText = *value;
+}
+
+//  reads the data member QRect QComboBoxPrivate::hoverRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_16QComboBoxPrivate9hoverRect(QComboBoxPrivate *self) {
+  return &self->hoverRect;
+}
+
+//  writes the data member QRect QComboBoxPrivate::hoverRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QComboBoxPrivate9hoverRect(
+    QComboBoxPrivate *self,
+    const QRect *value) {
+  self->hoverRect = *value;
+}
+
+//  reads the data member QSize QComboBoxPrivate::iconSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_16QComboBoxPrivate8iconSize(QComboBoxPrivate *self) {
+  return &self->iconSize;
+}
+
+//  writes the data member QSize QComboBoxPrivate::iconSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QComboBoxPrivate8iconSize(
+    QComboBoxPrivate *self,
+    const QSize *value) {
+  self->iconSize = *value;
+}
+
+//  reads the data member QSize QComboBoxPrivate::minimumSizeHint
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_16QComboBoxPrivate15minimumSizeHint(
+    QComboBoxPrivate *self) {
+  return &self->minimumSizeHint;
+}
+
+//  writes the data member QSize QComboBoxPrivate::minimumSizeHint
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QComboBoxPrivate15minimumSizeHint(
+    QComboBoxPrivate *self,
+    const QSize *value) {
+  self->minimumSizeHint = *value;
+}
+
+//  reads the data member QSize QComboBoxPrivate::sizeHint
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_16QComboBoxPrivate8sizeHint(QComboBoxPrivate *self) {
+  return &self->sizeHint;
+}
+
+//  writes the data member QSize QComboBoxPrivate::sizeHint
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QComboBoxPrivate8sizeHint(
+    QComboBoxPrivate *self,
+    const QSize *value) {
+  self->sizeHint = *value;
+}
+
+//  reads the data member QComboBox::InsertPolicy
+//      QComboBoxPrivate::insertPolicy
+extern "C" Q_DECL_EXPORT
+QComboBox::InsertPolicy ritual_get_16QComboBoxPrivate12insertPolicy(
+    QComboBoxPrivate *self) {
+  return self->insertPolicy;
+}
+
+//  writes the data member QComboBox::InsertPolicy
+//      QComboBoxPrivate::insertPolicy
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QComboBoxPrivate12insertPolicy(
+    QComboBoxPrivate *self,
+    QComboBox::InsertPolicy value) {
+  self->insertPolicy = value;
+}
+
+//  reads the data member QComboBox::SizeAdjustPolicy
+//      QComboBoxPrivate::sizeAdjustPolicy
+extern "C" Q_DECL_EXPORT
+QComboBox::SizeAdjustPolicy ritual_get_16QComboBoxPrivate16sizeAdjustPolicy(
+    QComboBoxPrivate *self) {
+  return self->sizeAdjustPolicy;
+}
+
+//  writes the data member QComboBox::SizeAdjustPolicy
+//      QComboBoxPrivate::sizeAdjustPolicy
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QComboBoxPrivate16sizeAdjustPolicy(
+    QComboBoxPrivate *self,
+    QComboBox::SizeAdjustPolicy value) {
+  self->sizeAdjustPolicy = value;
+}
+
+//  reads the data member QStyle::StateFlag QComboBoxPrivate::arrowState
+extern "C" Q_DECL_EXPORT
+QStyle::StateFlag ritual_get_16QComboBoxPrivate10arrowState(
+    QComboBoxPrivate *self) {
+  return self->arrowState;
+}
+
+//  writes the data member QStyle::StateFlag QComboBoxPrivate::arrowState
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QComboBoxPrivate10arrowState(
+    QComboBoxPrivate *self,
+    QStyle::StateFlag value) {
+  self->arrowState = value;
+}
+
+//  reads the data member QStyle::SubControl QComboBoxPrivate::hoverControl
+extern "C" Q_DECL_EXPORT
+QStyle::SubControl ritual_get_16QComboBoxPrivate12hoverControl(
+    QComboBoxPrivate *self) {
+  return self->hoverControl;
+}
+
+//  writes the data member QStyle::SubControl QComboBoxPrivate::hoverControl
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QComboBoxPrivate12hoverControl(
+    QComboBoxPrivate *self,
+    QStyle::SubControl value) {
+  self->hoverControl = value;
+}
+
+//  reads the data member QComboBox::LabelDrawingMode
+//      QComboBoxPrivate::labelDrawingMode
+extern "C" Q_DECL_EXPORT
+QComboBox::LabelDrawingMode ritual_get_16QComboBoxPrivate16labelDrawingMode(
+    QComboBoxPrivate *self) {
+  return self->labelDrawingMode;
+}
+
+//  writes the data member QComboBox::LabelDrawingMode
+//      QComboBoxPrivate::labelDrawingMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QComboBoxPrivate16labelDrawingMode(
+    QComboBoxPrivate *self,
+    QComboBox::LabelDrawingMode value) {
+  self->labelDrawingMode = value;
+}
+
+//  reads the data member int QComboBoxPrivate::minimumContentsLength
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QComboBoxPrivate21minimumContentsLength(
+    QComboBoxPrivate *self) {
+  return self->minimumContentsLength;
+}
+
+//  writes the data member int QComboBoxPrivate::minimumContentsLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QComboBoxPrivate21minimumContentsLength(
+    QComboBoxPrivate *self,
+    int value) {
+  self->minimumContentsLength = value;
+}
+
+//  reads the data member int QComboBoxPrivate::indexBeforeChange
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QComboBoxPrivate17indexBeforeChange(
+    QComboBoxPrivate *self) {
+  return self->indexBeforeChange;
+}
+
+//  writes the data member int QComboBoxPrivate::indexBeforeChange
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QComboBoxPrivate17indexBeforeChange(
+    QComboBoxPrivate *self,
+    int value) {
+  self->indexBeforeChange = value;
+}
+
+//  reads the data member int QComboBoxPrivate::maxVisibleItems
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QComboBoxPrivate15maxVisibleItems(QComboBoxPrivate *self) {
+  return self->maxVisibleItems;
+}
+
+//  writes the data member int QComboBoxPrivate::maxVisibleItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QComboBoxPrivate15maxVisibleItems(
+    QComboBoxPrivate *self,
+    int value) {
+  self->maxVisibleItems = value;
+}
+
+//  reads the data member int QComboBoxPrivate::maxCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QComboBoxPrivate8maxCount(QComboBoxPrivate *self) {
+  return self->maxCount;
+}
+
+//  writes the data member int QComboBoxPrivate::maxCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QComboBoxPrivate8maxCount(
+    QComboBoxPrivate *self,
+    int value) {
+  self->maxCount = value;
+}
+
+//  reads the data member int QComboBoxPrivate::modelColumn
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QComboBoxPrivate11modelColumn(QComboBoxPrivate *self) {
+  return self->modelColumn;
+}
+
+//  writes the data member int QComboBoxPrivate::modelColumn
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QComboBoxPrivate11modelColumn(
+    QComboBoxPrivate *self,
+    int value) {
+  self->modelColumn = value;
+}
+
+//  reads the data member int QComboBoxPrivate::placeholderIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QComboBoxPrivate16placeholderIndex(QComboBoxPrivate *self) {
+  return self->placeholderIndex;
+}
+
+//  writes the data member int QComboBoxPrivate::placeholderIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QComboBoxPrivate16placeholderIndex(
+    QComboBoxPrivate *self,
+    int value) {
+  self->placeholderIndex = value;
+}
+
+//  reads the data member bool QComboBoxPrivate::shownOnce
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QComboBoxPrivate9shownOnce(QComboBoxPrivate *self) {
+  return self->shownOnce;
+}
+
+//  writes the data member bool QComboBoxPrivate::shownOnce
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QComboBoxPrivate9shownOnce(
+    QComboBoxPrivate *self,
+    bool value) {
+  self->shownOnce = value;
+}
+
+//  reads the data member bool QComboBoxPrivate::duplicatesEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QComboBoxPrivate17duplicatesEnabled(
+    QComboBoxPrivate *self) {
+  return self->duplicatesEnabled;
+}
+
+//  writes the data member bool QComboBoxPrivate::duplicatesEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QComboBoxPrivate17duplicatesEnabled(
+    QComboBoxPrivate *self,
+    bool value) {
+  self->duplicatesEnabled = value;
+}
+
+//  reads the data member bool QComboBoxPrivate::frame
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QComboBoxPrivate5frame(QComboBoxPrivate *self) {
+  return self->frame;
+}
+
+//  writes the data member bool QComboBoxPrivate::frame
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QComboBoxPrivate5frame(
+    QComboBoxPrivate *self,
+    bool value) {
+  self->frame = value;
+}
+
+//  reads the data member bool QComboBoxPrivate::inserting
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QComboBoxPrivate9inserting(QComboBoxPrivate *self) {
+  return self->inserting;
+}
+
+//  writes the data member bool QComboBoxPrivate::inserting
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QComboBoxPrivate9inserting(
+    QComboBoxPrivate *self,
+    bool value) {
+  self->inserting = value;
+}
+
+//  reads the data member bool QComboBoxPrivate::hidingPopup
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QComboBoxPrivate11hidingPopup(QComboBoxPrivate *self) {
+  return self->hidingPopup;
+}
+
+//  writes the data member bool QComboBoxPrivate::hidingPopup
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QComboBoxPrivate11hidingPopup(
+    QComboBoxPrivate *self,
+    bool value) {
+  self->hidingPopup = value;
+}
+
+#endif  // QT_CONFIG(combobox)
+#endif  // QT_CONFIG(combobox)

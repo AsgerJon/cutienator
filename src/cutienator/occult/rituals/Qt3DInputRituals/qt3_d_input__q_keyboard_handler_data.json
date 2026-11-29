@@ -5,6 +5,20 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN9Qt3DInput20QKeyboardHandlerDataD1Ev": ["nothing", "address"]
+    "ritual_ZN9Qt3DInput20QKeyboardHandlerDataD1Ev": ["nothing", "address"],
+    "ritual_ZN9Qt3DInput20QKeyboardHandlerDataC1Ev": ["address"],
+    "ritual_ZN9Qt3DInput20QKeyboardHandlerDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_9Qt3DInput20QKeyboardHandlerData16keyboardDeviceId": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput20QKeyboardHandlerData16keyboardDeviceId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput20QKeyboardHandlerData5focus": ["bool", "address"],
+    "ritual_set_9Qt3DInput20QKeyboardHandlerData5focus": [
+      "nothing", "address", "bool"
+    ]
   }
 }

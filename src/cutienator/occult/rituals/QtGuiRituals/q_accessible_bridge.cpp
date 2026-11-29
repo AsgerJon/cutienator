@@ -97,3 +97,19 @@ bool ritual_take_QAccessibleBridge(
 
 #endif  // QT_CONFIG(accessibility)
 #endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+
+//  QAccessibleBridge::QAccessibleBridge()
+extern "C" Q_DECL_EXPORT
+QAccessibleBridge *ritual_ZN17QAccessibleBridgeC1Ev() {
+  return new CuteQAccessibleBridge();
+}
+
+#endif  // QT_CONFIG(accessibility)
+#endif  // QT_CONFIG(accessibility)

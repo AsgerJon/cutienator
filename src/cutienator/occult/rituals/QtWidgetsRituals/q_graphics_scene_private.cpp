@@ -2499,3 +2499,1011 @@ void ritual_ZN21QGraphicsScenePrivate35updateInputMethodSensitivityInViewsEv(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+#include <QtGui/qbrush.h>
+#include <QtGui/qeventpoint.h>
+#include <QtCore/qmap.h>
+
+//  reads the data member int QGraphicsScenePrivate::changedSignalIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QGraphicsScenePrivate18changedSignalIndex(
+    QGraphicsScenePrivate *self) {
+  return self->changedSignalIndex;
+}
+
+//  writes the data member int QGraphicsScenePrivate::changedSignalIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate18changedSignalIndex(
+    QGraphicsScenePrivate *self,
+    int value) {
+  self->changedSignalIndex = value;
+}
+
+//  reads the data member int QGraphicsScenePrivate::processDirtyItemsIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QGraphicsScenePrivate22processDirtyItemsIndex(
+    QGraphicsScenePrivate *self) {
+  return self->processDirtyItemsIndex;
+}
+
+//  writes the data member int QGraphicsScenePrivate::processDirtyItemsIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate22processDirtyItemsIndex(
+    QGraphicsScenePrivate *self,
+    int value) {
+  self->processDirtyItemsIndex = value;
+}
+
+//  reads the data member int QGraphicsScenePrivate::polishItemsIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QGraphicsScenePrivate16polishItemsIndex(
+    QGraphicsScenePrivate *self) {
+  return self->polishItemsIndex;
+}
+
+//  writes the data member int QGraphicsScenePrivate::polishItemsIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate16polishItemsIndex(
+    QGraphicsScenePrivate *self,
+    int value) {
+  self->polishItemsIndex = value;
+}
+
+//  reads the data member QGraphicsScene::ItemIndexMethod
+//      QGraphicsScenePrivate::indexMethod
+extern "C" Q_DECL_EXPORT
+QGraphicsScene::ItemIndexMethod ritual_get_21QGraphicsScenePrivate11indexMethod(
+    QGraphicsScenePrivate *self) {
+  return self->indexMethod;
+}
+
+//  writes the data member QGraphicsScene::ItemIndexMethod
+//      QGraphicsScenePrivate::indexMethod
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate11indexMethod(
+    QGraphicsScenePrivate *self,
+    QGraphicsScene::ItemIndexMethod value) {
+  self->indexMethod = value;
+}
+
+//  reads the data member QGraphicsSceneIndex * QGraphicsScenePrivate::index
+extern "C" Q_DECL_EXPORT
+QGraphicsSceneIndex *ritual_get_21QGraphicsScenePrivate5index(
+    QGraphicsScenePrivate *self) {
+  return self->index;
+}
+
+//  writes the data member QGraphicsSceneIndex * QGraphicsScenePrivate::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate5index(
+    QGraphicsScenePrivate *self,
+    QGraphicsSceneIndex *value) {
+  self->index = value;
+}
+
+//  reads the data member int QGraphicsScenePrivate::lastItemCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QGraphicsScenePrivate13lastItemCount(
+    QGraphicsScenePrivate *self) {
+  return self->lastItemCount;
+}
+
+//  writes the data member int QGraphicsScenePrivate::lastItemCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate13lastItemCount(
+    QGraphicsScenePrivate *self,
+    int value) {
+  self->lastItemCount = value;
+}
+
+//  reads the data member QRectF QGraphicsScenePrivate::sceneRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_21QGraphicsScenePrivate9sceneRect(
+    QGraphicsScenePrivate *self) {
+  return &self->sceneRect;
+}
+
+//  writes the data member QRectF QGraphicsScenePrivate::sceneRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate9sceneRect(
+    QGraphicsScenePrivate *self,
+    const QRectF *value) {
+  self->sceneRect = *value;
+}
+
+//  reads the data member quint32 QGraphicsScenePrivate::hasSceneRect
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_21QGraphicsScenePrivate12hasSceneRect(
+    QGraphicsScenePrivate *self) {
+  return self->hasSceneRect;
+}
+
+//  writes the data member quint32 QGraphicsScenePrivate::hasSceneRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate12hasSceneRect(
+    QGraphicsScenePrivate *self,
+    quint32 value) {
+  self->hasSceneRect = value;
+}
+
+//  reads the data member quint32
+//      QGraphicsScenePrivate::dirtyGrowingItemsBoundingRect
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_21QGraphicsScenePrivate29dirtyGrowingItemsBoundingRect(
+    QGraphicsScenePrivate *self) {
+  return self->dirtyGrowingItemsBoundingRect;
+}
+
+//  writes the data member quint32
+//      QGraphicsScenePrivate::dirtyGrowingItemsBoundingRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate29dirtyGrowingItemsBoundingRect(
+    QGraphicsScenePrivate *self,
+    quint32 value) {
+  self->dirtyGrowingItemsBoundingRect = value;
+}
+
+//  reads the data member quint32 QGraphicsScenePrivate::updateAll
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_21QGraphicsScenePrivate9updateAll(
+    QGraphicsScenePrivate *self) {
+  return self->updateAll;
+}
+
+//  writes the data member quint32 QGraphicsScenePrivate::updateAll
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate9updateAll(
+    QGraphicsScenePrivate *self,
+    quint32 value) {
+  self->updateAll = value;
+}
+
+//  reads the data member quint32 QGraphicsScenePrivate::calledEmitUpdated
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_21QGraphicsScenePrivate17calledEmitUpdated(
+    QGraphicsScenePrivate *self) {
+  return self->calledEmitUpdated;
+}
+
+//  writes the data member quint32 QGraphicsScenePrivate::calledEmitUpdated
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate17calledEmitUpdated(
+    QGraphicsScenePrivate *self,
+    quint32 value) {
+  self->calledEmitUpdated = value;
+}
+
+//  reads the data member quint32
+//      QGraphicsScenePrivate::processDirtyItemsEmitted
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_21QGraphicsScenePrivate24processDirtyItemsEmitted(
+    QGraphicsScenePrivate *self) {
+  return self->processDirtyItemsEmitted;
+}
+
+//  writes the data member quint32
+//      QGraphicsScenePrivate::processDirtyItemsEmitted
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate24processDirtyItemsEmitted(
+    QGraphicsScenePrivate *self,
+    quint32 value) {
+  self->processDirtyItemsEmitted = value;
+}
+
+//  reads the data member quint32
+//      QGraphicsScenePrivate::needSortTopLevelItems
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_21QGraphicsScenePrivate21needSortTopLevelItems(
+    QGraphicsScenePrivate *self) {
+  return self->needSortTopLevelItems;
+}
+
+//  writes the data member quint32
+//      QGraphicsScenePrivate::needSortTopLevelItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate21needSortTopLevelItems(
+    QGraphicsScenePrivate *self,
+    quint32 value) {
+  self->needSortTopLevelItems = value;
+}
+
+//  reads the data member quint32
+//      QGraphicsScenePrivate::holesInTopLevelSiblingIndex
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_21QGraphicsScenePrivate27holesInTopLevelSiblingIndex(
+    QGraphicsScenePrivate *self) {
+  return self->holesInTopLevelSiblingIndex;
+}
+
+//  writes the data member quint32
+//      QGraphicsScenePrivate::holesInTopLevelSiblingIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate27holesInTopLevelSiblingIndex(
+    QGraphicsScenePrivate *self,
+    quint32 value) {
+  self->holesInTopLevelSiblingIndex = value;
+}
+
+//  reads the data member quint32
+//      QGraphicsScenePrivate::topLevelSequentialOrdering
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_21QGraphicsScenePrivate26topLevelSequentialOrdering(
+    QGraphicsScenePrivate *self) {
+  return self->topLevelSequentialOrdering;
+}
+
+//  writes the data member quint32
+//      QGraphicsScenePrivate::topLevelSequentialOrdering
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate26topLevelSequentialOrdering(
+    QGraphicsScenePrivate *self,
+    quint32 value) {
+  self->topLevelSequentialOrdering = value;
+}
+
+//  reads the data member quint32
+//      QGraphicsScenePrivate::scenePosDescendantsUpdatePending
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_21QGraphicsScenePrivate32scenePosDescendantsUpdatePending(
+    QGraphicsScenePrivate *self) {
+  return self->scenePosDescendantsUpdatePending;
+}
+
+//  writes the data member quint32
+//      QGraphicsScenePrivate::scenePosDescendantsUpdatePending
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate32scenePosDescendantsUpdatePending(
+    QGraphicsScenePrivate *self,
+    quint32 value) {
+  self->scenePosDescendantsUpdatePending = value;
+}
+
+//  reads the data member quint32 QGraphicsScenePrivate::stickyFocus
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_21QGraphicsScenePrivate11stickyFocus(
+    QGraphicsScenePrivate *self) {
+  return self->stickyFocus;
+}
+
+//  writes the data member quint32 QGraphicsScenePrivate::stickyFocus
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate11stickyFocus(
+    QGraphicsScenePrivate *self,
+    quint32 value) {
+  self->stickyFocus = value;
+}
+
+//  reads the data member quint32 QGraphicsScenePrivate::hasFocus
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_21QGraphicsScenePrivate8hasFocus(
+    QGraphicsScenePrivate *self) {
+  return self->hasFocus;
+}
+
+//  writes the data member quint32 QGraphicsScenePrivate::hasFocus
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate8hasFocus(
+    QGraphicsScenePrivate *self,
+    quint32 value) {
+  self->hasFocus = value;
+}
+
+//  reads the data member quint32
+//      QGraphicsScenePrivate::lastMouseGrabberItemHasImplicitMouseGrab
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_21QGraphicsScenePrivate40lastMouseGrabberItemHasImplicitMouseGrab(
+    QGraphicsScenePrivate *self) {
+  return self->lastMouseGrabberItemHasImplicitMouseGrab;
+}
+
+//  writes the data member quint32
+//      QGraphicsScenePrivate::lastMouseGrabberItemHasImplicitMouseGrab
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate40lastMouseGrabberItemHasImplicitMouseGrab(
+    QGraphicsScenePrivate *self,
+    quint32 value) {
+  self->lastMouseGrabberItemHasImplicitMouseGrab = value;
+}
+
+//  reads the data member quint32
+//      QGraphicsScenePrivate::allItemsIgnoreHoverEvents
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_21QGraphicsScenePrivate25allItemsIgnoreHoverEvents(
+    QGraphicsScenePrivate *self) {
+  return self->allItemsIgnoreHoverEvents;
+}
+
+//  writes the data member quint32
+//      QGraphicsScenePrivate::allItemsIgnoreHoverEvents
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate25allItemsIgnoreHoverEvents(
+    QGraphicsScenePrivate *self,
+    quint32 value) {
+  self->allItemsIgnoreHoverEvents = value;
+}
+
+//  reads the data member quint32
+//      QGraphicsScenePrivate::allItemsUseDefaultCursor
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_21QGraphicsScenePrivate24allItemsUseDefaultCursor(
+    QGraphicsScenePrivate *self) {
+  return self->allItemsUseDefaultCursor;
+}
+
+//  writes the data member quint32
+//      QGraphicsScenePrivate::allItemsUseDefaultCursor
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate24allItemsUseDefaultCursor(
+    QGraphicsScenePrivate *self,
+    quint32 value) {
+  self->allItemsUseDefaultCursor = value;
+}
+
+//  reads the data member quint32
+//      QGraphicsScenePrivate::painterStateProtection
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_21QGraphicsScenePrivate22painterStateProtection(
+    QGraphicsScenePrivate *self) {
+  return self->painterStateProtection;
+}
+
+//  writes the data member quint32
+//      QGraphicsScenePrivate::painterStateProtection
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate22painterStateProtection(
+    QGraphicsScenePrivate *self,
+    quint32 value) {
+  self->painterStateProtection = value;
+}
+
+//  reads the data member quint32 QGraphicsScenePrivate::sortCacheEnabled
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_21QGraphicsScenePrivate16sortCacheEnabled(
+    QGraphicsScenePrivate *self) {
+  return self->sortCacheEnabled;
+}
+
+//  writes the data member quint32 QGraphicsScenePrivate::sortCacheEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate16sortCacheEnabled(
+    QGraphicsScenePrivate *self,
+    quint32 value) {
+  self->sortCacheEnabled = value;
+}
+
+//  reads the data member quint32
+//      QGraphicsScenePrivate::allItemsIgnoreTouchEvents
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_21QGraphicsScenePrivate25allItemsIgnoreTouchEvents(
+    QGraphicsScenePrivate *self) {
+  return self->allItemsIgnoreTouchEvents;
+}
+
+//  writes the data member quint32
+//      QGraphicsScenePrivate::allItemsIgnoreTouchEvents
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate25allItemsIgnoreTouchEvents(
+    QGraphicsScenePrivate *self,
+    quint32 value) {
+  self->allItemsIgnoreTouchEvents = value;
+}
+
+//  reads the data member quint32 QGraphicsScenePrivate::focusOnTouch
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_21QGraphicsScenePrivate12focusOnTouch(
+    QGraphicsScenePrivate *self) {
+  return self->focusOnTouch;
+}
+
+//  writes the data member quint32 QGraphicsScenePrivate::focusOnTouch
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate12focusOnTouch(
+    QGraphicsScenePrivate *self,
+    quint32 value) {
+  self->focusOnTouch = value;
+}
+
+//  reads the data member quint32 QGraphicsScenePrivate::padding
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_21QGraphicsScenePrivate7padding(
+    QGraphicsScenePrivate *self) {
+  return self->padding;
+}
+
+//  writes the data member quint32 QGraphicsScenePrivate::padding
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate7padding(
+    QGraphicsScenePrivate *self,
+    quint32 value) {
+  self->padding = value;
+}
+
+//  reads the data member qreal QGraphicsScenePrivate::minimumRenderSize
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QGraphicsScenePrivate17minimumRenderSize(
+    QGraphicsScenePrivate *self) {
+  return self->minimumRenderSize;
+}
+
+//  writes the data member qreal QGraphicsScenePrivate::minimumRenderSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate17minimumRenderSize(
+    QGraphicsScenePrivate *self,
+    qreal value) {
+  self->minimumRenderSize = value;
+}
+
+//  reads the data member QRectF
+//      QGraphicsScenePrivate::growingItemsBoundingRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_21QGraphicsScenePrivate24growingItemsBoundingRect(
+    QGraphicsScenePrivate *self) {
+  return &self->growingItemsBoundingRect;
+}
+
+//  writes the data member QRectF
+//      QGraphicsScenePrivate::growingItemsBoundingRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate24growingItemsBoundingRect(
+    QGraphicsScenePrivate *self,
+    const QRectF *value) {
+  self->growingItemsBoundingRect = *value;
+}
+
+//  reads the data member QPainterPath QGraphicsScenePrivate::selectionArea
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_21QGraphicsScenePrivate13selectionArea(
+    QGraphicsScenePrivate *self) {
+  return &self->selectionArea;
+}
+
+//  writes the data member QPainterPath QGraphicsScenePrivate::selectionArea
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate13selectionArea(
+    QGraphicsScenePrivate *self,
+    const QPainterPath *value) {
+  self->selectionArea = *value;
+}
+
+//  reads the data member int QGraphicsScenePrivate::selectionChanging
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QGraphicsScenePrivate17selectionChanging(
+    QGraphicsScenePrivate *self) {
+  return self->selectionChanging;
+}
+
+//  writes the data member int QGraphicsScenePrivate::selectionChanging
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate17selectionChanging(
+    QGraphicsScenePrivate *self,
+    int value) {
+  self->selectionChanging = value;
+}
+
+//  reads the data member QList<QGraphicsItem *>
+//      QGraphicsScenePrivate::unpolishedItems
+extern "C" Q_DECL_EXPORT
+QList<QGraphicsItem *> *ritual_get_21QGraphicsScenePrivate15unpolishedItems(
+    QGraphicsScenePrivate *self) {
+  return &self->unpolishedItems;
+}
+
+//  writes the data member QList<QGraphicsItem *>
+//      QGraphicsScenePrivate::unpolishedItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate15unpolishedItems(
+    QGraphicsScenePrivate *self,
+    const QList<QGraphicsItem *> *value) {
+  self->unpolishedItems = *value;
+}
+
+//  reads the data member QList<QGraphicsItem *>
+//      QGraphicsScenePrivate::topLevelItems
+extern "C" Q_DECL_EXPORT
+QList<QGraphicsItem *> *ritual_get_21QGraphicsScenePrivate13topLevelItems(
+    QGraphicsScenePrivate *self) {
+  return &self->topLevelItems;
+}
+
+//  writes the data member QList<QGraphicsItem *>
+//      QGraphicsScenePrivate::topLevelItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate13topLevelItems(
+    QGraphicsScenePrivate *self,
+    const QList<QGraphicsItem *> *value) {
+  self->topLevelItems = *value;
+}
+
+//  reads the data member QBrush QGraphicsScenePrivate::backgroundBrush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_21QGraphicsScenePrivate15backgroundBrush(
+    QGraphicsScenePrivate *self) {
+  return &self->backgroundBrush;
+}
+
+//  writes the data member QBrush QGraphicsScenePrivate::backgroundBrush
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate15backgroundBrush(
+    QGraphicsScenePrivate *self,
+    const QBrush *value) {
+  self->backgroundBrush = *value;
+}
+
+//  reads the data member QBrush QGraphicsScenePrivate::foregroundBrush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_21QGraphicsScenePrivate15foregroundBrush(
+    QGraphicsScenePrivate *self) {
+  return &self->foregroundBrush;
+}
+
+//  writes the data member QBrush QGraphicsScenePrivate::foregroundBrush
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate15foregroundBrush(
+    QGraphicsScenePrivate *self,
+    const QBrush *value) {
+  self->foregroundBrush = *value;
+}
+
+//  reads the data member quint32 QGraphicsScenePrivate::rectAdjust
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_21QGraphicsScenePrivate10rectAdjust(
+    QGraphicsScenePrivate *self) {
+  return self->rectAdjust;
+}
+
+//  writes the data member quint32 QGraphicsScenePrivate::rectAdjust
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate10rectAdjust(
+    QGraphicsScenePrivate *self,
+    quint32 value) {
+  self->rectAdjust = value;
+}
+
+//  reads the data member QGraphicsItem * QGraphicsScenePrivate::focusItem
+extern "C" Q_DECL_EXPORT
+QGraphicsItem *ritual_get_21QGraphicsScenePrivate9focusItem(
+    QGraphicsScenePrivate *self) {
+  return self->focusItem;
+}
+
+//  writes the data member QGraphicsItem * QGraphicsScenePrivate::focusItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate9focusItem(
+    QGraphicsScenePrivate *self,
+    QGraphicsItem *value) {
+  self->focusItem = value;
+}
+
+//  reads the data member QGraphicsItem *
+//      QGraphicsScenePrivate::lastFocusItem
+extern "C" Q_DECL_EXPORT
+QGraphicsItem *ritual_get_21QGraphicsScenePrivate13lastFocusItem(
+    QGraphicsScenePrivate *self) {
+  return self->lastFocusItem;
+}
+
+//  writes the data member QGraphicsItem *
+//      QGraphicsScenePrivate::lastFocusItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate13lastFocusItem(
+    QGraphicsScenePrivate *self,
+    QGraphicsItem *value) {
+  self->lastFocusItem = value;
+}
+
+//  reads the data member QGraphicsItem *
+//      QGraphicsScenePrivate::passiveFocusItem
+extern "C" Q_DECL_EXPORT
+QGraphicsItem *ritual_get_21QGraphicsScenePrivate16passiveFocusItem(
+    QGraphicsScenePrivate *self) {
+  return self->passiveFocusItem;
+}
+
+//  writes the data member QGraphicsItem *
+//      QGraphicsScenePrivate::passiveFocusItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate16passiveFocusItem(
+    QGraphicsScenePrivate *self,
+    QGraphicsItem *value) {
+  self->passiveFocusItem = value;
+}
+
+//  reads the data member QGraphicsWidget *
+//      QGraphicsScenePrivate::tabFocusFirst
+extern "C" Q_DECL_EXPORT
+QGraphicsWidget *ritual_get_21QGraphicsScenePrivate13tabFocusFirst(
+    QGraphicsScenePrivate *self) {
+  return self->tabFocusFirst;
+}
+
+//  writes the data member QGraphicsWidget *
+//      QGraphicsScenePrivate::tabFocusFirst
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate13tabFocusFirst(
+    QGraphicsScenePrivate *self,
+    QGraphicsWidget *value) {
+  self->tabFocusFirst = value;
+}
+
+//  reads the data member QGraphicsItem * QGraphicsScenePrivate::activePanel
+extern "C" Q_DECL_EXPORT
+QGraphicsItem *ritual_get_21QGraphicsScenePrivate11activePanel(
+    QGraphicsScenePrivate *self) {
+  return self->activePanel;
+}
+
+//  writes the data member QGraphicsItem * QGraphicsScenePrivate::activePanel
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate11activePanel(
+    QGraphicsScenePrivate *self,
+    QGraphicsItem *value) {
+  self->activePanel = value;
+}
+
+//  reads the data member QGraphicsItem *
+//      QGraphicsScenePrivate::lastActivePanel
+extern "C" Q_DECL_EXPORT
+QGraphicsItem *ritual_get_21QGraphicsScenePrivate15lastActivePanel(
+    QGraphicsScenePrivate *self) {
+  return self->lastActivePanel;
+}
+
+//  writes the data member QGraphicsItem *
+//      QGraphicsScenePrivate::lastActivePanel
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate15lastActivePanel(
+    QGraphicsScenePrivate *self,
+    QGraphicsItem *value) {
+  self->lastActivePanel = value;
+}
+
+//  reads the data member int QGraphicsScenePrivate::activationRefCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QGraphicsScenePrivate18activationRefCount(
+    QGraphicsScenePrivate *self) {
+  return self->activationRefCount;
+}
+
+//  writes the data member int QGraphicsScenePrivate::activationRefCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate18activationRefCount(
+    QGraphicsScenePrivate *self,
+    int value) {
+  self->activationRefCount = value;
+}
+
+//  reads the data member int QGraphicsScenePrivate::childExplicitActivation
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QGraphicsScenePrivate23childExplicitActivation(
+    QGraphicsScenePrivate *self) {
+  return self->childExplicitActivation;
+}
+
+//  writes the data member int QGraphicsScenePrivate::childExplicitActivation
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate23childExplicitActivation(
+    QGraphicsScenePrivate *self,
+    int value) {
+  self->childExplicitActivation = value;
+}
+
+//  reads the data member QList<QGraphicsWidget *>
+//      QGraphicsScenePrivate::popupWidgets
+extern "C" Q_DECL_EXPORT
+QList<QGraphicsWidget *> *ritual_get_21QGraphicsScenePrivate12popupWidgets(
+    QGraphicsScenePrivate *self) {
+  return &self->popupWidgets;
+}
+
+//  writes the data member QList<QGraphicsWidget *>
+//      QGraphicsScenePrivate::popupWidgets
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate12popupWidgets(
+    QGraphicsScenePrivate *self,
+    const QList<QGraphicsWidget *> *value) {
+  self->popupWidgets = *value;
+}
+
+//  reads the data member QGraphicsItem *
+//      QGraphicsScenePrivate::lastMouseGrabberItem
+extern "C" Q_DECL_EXPORT
+QGraphicsItem *ritual_get_21QGraphicsScenePrivate20lastMouseGrabberItem(
+    QGraphicsScenePrivate *self) {
+  return self->lastMouseGrabberItem;
+}
+
+//  writes the data member QGraphicsItem *
+//      QGraphicsScenePrivate::lastMouseGrabberItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate20lastMouseGrabberItem(
+    QGraphicsScenePrivate *self,
+    QGraphicsItem *value) {
+  self->lastMouseGrabberItem = value;
+}
+
+//  reads the data member QList<QGraphicsItem *>
+//      QGraphicsScenePrivate::mouseGrabberItems
+extern "C" Q_DECL_EXPORT
+QList<QGraphicsItem *> *ritual_get_21QGraphicsScenePrivate17mouseGrabberItems(
+    QGraphicsScenePrivate *self) {
+  return &self->mouseGrabberItems;
+}
+
+//  writes the data member QList<QGraphicsItem *>
+//      QGraphicsScenePrivate::mouseGrabberItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate17mouseGrabberItems(
+    QGraphicsScenePrivate *self,
+    const QList<QGraphicsItem *> *value) {
+  self->mouseGrabberItems = *value;
+}
+
+//  reads the data member QList<QGraphicsItem *>
+//      QGraphicsScenePrivate::keyboardGrabberItems
+extern "C" Q_DECL_EXPORT
+QList<QGraphicsItem *> *ritual_get_21QGraphicsScenePrivate20keyboardGrabberItems(
+    QGraphicsScenePrivate *self) {
+  return &self->keyboardGrabberItems;
+}
+
+//  writes the data member QList<QGraphicsItem *>
+//      QGraphicsScenePrivate::keyboardGrabberItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate20keyboardGrabberItems(
+    QGraphicsScenePrivate *self,
+    const QList<QGraphicsItem *> *value) {
+  self->keyboardGrabberItems = *value;
+}
+
+//  reads the data member QGraphicsItem * QGraphicsScenePrivate::dragDropItem
+extern "C" Q_DECL_EXPORT
+QGraphicsItem *ritual_get_21QGraphicsScenePrivate12dragDropItem(
+    QGraphicsScenePrivate *self) {
+  return self->dragDropItem;
+}
+
+//  writes the data member QGraphicsItem *
+//      QGraphicsScenePrivate::dragDropItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate12dragDropItem(
+    QGraphicsScenePrivate *self,
+    QGraphicsItem *value) {
+  self->dragDropItem = value;
+}
+
+//  reads the data member QGraphicsWidget *
+//      QGraphicsScenePrivate::enterWidget
+extern "C" Q_DECL_EXPORT
+QGraphicsWidget *ritual_get_21QGraphicsScenePrivate11enterWidget(
+    QGraphicsScenePrivate *self) {
+  return self->enterWidget;
+}
+
+//  writes the data member QGraphicsWidget *
+//      QGraphicsScenePrivate::enterWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate11enterWidget(
+    QGraphicsScenePrivate *self,
+    QGraphicsWidget *value) {
+  self->enterWidget = value;
+}
+
+//  reads the data member Qt::DropAction
+//      QGraphicsScenePrivate::lastDropAction
+extern "C" Q_DECL_EXPORT
+Qt::DropAction ritual_get_21QGraphicsScenePrivate14lastDropAction(
+    QGraphicsScenePrivate *self) {
+  return self->lastDropAction;
+}
+
+//  writes the data member Qt::DropAction
+//      QGraphicsScenePrivate::lastDropAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate14lastDropAction(
+    QGraphicsScenePrivate *self,
+    Qt::DropAction value) {
+  self->lastDropAction = value;
+}
+
+//  reads the data member QList<QGraphicsItem *>
+//      QGraphicsScenePrivate::cachedItemsUnderMouse
+extern "C" Q_DECL_EXPORT
+QList<QGraphicsItem *> *ritual_get_21QGraphicsScenePrivate21cachedItemsUnderMouse(
+    QGraphicsScenePrivate *self) {
+  return &self->cachedItemsUnderMouse;
+}
+
+//  writes the data member QList<QGraphicsItem *>
+//      QGraphicsScenePrivate::cachedItemsUnderMouse
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate21cachedItemsUnderMouse(
+    QGraphicsScenePrivate *self,
+    const QList<QGraphicsItem *> *value) {
+  self->cachedItemsUnderMouse = *value;
+}
+
+//  reads the data member QList<QGraphicsItem *>
+//      QGraphicsScenePrivate::hoverItems
+extern "C" Q_DECL_EXPORT
+QList<QGraphicsItem *> *ritual_get_21QGraphicsScenePrivate10hoverItems(
+    QGraphicsScenePrivate *self) {
+  return &self->hoverItems;
+}
+
+//  writes the data member QList<QGraphicsItem *>
+//      QGraphicsScenePrivate::hoverItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate10hoverItems(
+    QGraphicsScenePrivate *self,
+    const QList<QGraphicsItem *> *value) {
+  self->hoverItems = *value;
+}
+
+//  reads the data member QPointF QGraphicsScenePrivate::lastSceneMousePos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_21QGraphicsScenePrivate17lastSceneMousePos(
+    QGraphicsScenePrivate *self) {
+  return &self->lastSceneMousePos;
+}
+
+//  writes the data member QPointF QGraphicsScenePrivate::lastSceneMousePos
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate17lastSceneMousePos(
+    QGraphicsScenePrivate *self,
+    const QPointF *value) {
+  self->lastSceneMousePos = *value;
+}
+
+//  reads the data member QList<QGraphicsView *> QGraphicsScenePrivate::views
+extern "C" Q_DECL_EXPORT
+QList<QGraphicsView *> *ritual_get_21QGraphicsScenePrivate5views(
+    QGraphicsScenePrivate *self) {
+  return &self->views;
+}
+
+//  writes the data member QList<QGraphicsView *>
+//      QGraphicsScenePrivate::views
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate5views(
+    QGraphicsScenePrivate *self,
+    const QList<QGraphicsView *> *value) {
+  self->views = *value;
+}
+
+//  reads the data member QStyle * QGraphicsScenePrivate::style
+extern "C" Q_DECL_EXPORT
+QStyle *ritual_get_21QGraphicsScenePrivate5style(
+    QGraphicsScenePrivate *self) {
+  return self->style;
+}
+
+//  writes the data member QStyle * QGraphicsScenePrivate::style
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate5style(
+    QGraphicsScenePrivate *self,
+    QStyle *value) {
+  self->style = value;
+}
+
+//  reads the data member QFont QGraphicsScenePrivate::font
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_21QGraphicsScenePrivate4font(QGraphicsScenePrivate *self) {
+  return &self->font;
+}
+
+//  writes the data member QFont QGraphicsScenePrivate::font
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate4font(
+    QGraphicsScenePrivate *self,
+    const QFont *value) {
+  self->font = *value;
+}
+
+//  reads the data member QPalette QGraphicsScenePrivate::palette
+extern "C" Q_DECL_EXPORT
+QPalette *ritual_get_21QGraphicsScenePrivate7palette(
+    QGraphicsScenePrivate *self) {
+  return &self->palette;
+}
+
+//  writes the data member QPalette QGraphicsScenePrivate::palette
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate7palette(
+    QGraphicsScenePrivate *self,
+    const QPalette *value) {
+  self->palette = *value;
+}
+
+//  reads the data member QStyleOptionGraphicsItem
+//      QGraphicsScenePrivate::styleOptionTmp
+extern "C" Q_DECL_EXPORT
+QStyleOptionGraphicsItem *ritual_get_21QGraphicsScenePrivate14styleOptionTmp(
+    QGraphicsScenePrivate *self) {
+  return &self->styleOptionTmp;
+}
+
+//  writes the data member QStyleOptionGraphicsItem
+//      QGraphicsScenePrivate::styleOptionTmp
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate14styleOptionTmp(
+    QGraphicsScenePrivate *self,
+    const QStyleOptionGraphicsItem *value) {
+  self->styleOptionTmp = *value;
+}
+
+//  reads the data member QMap<int, QEventPoint>
+//      QGraphicsScenePrivate::sceneCurrentTouchPoints
+extern "C" Q_DECL_EXPORT
+QMap<int, QEventPoint> *ritual_get_21QGraphicsScenePrivate23sceneCurrentTouchPoints(
+    QGraphicsScenePrivate *self) {
+  return &self->sceneCurrentTouchPoints;
+}
+
+//  writes the data member QMap<int, QEventPoint>
+//      QGraphicsScenePrivate::sceneCurrentTouchPoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate23sceneCurrentTouchPoints(
+    QGraphicsScenePrivate *self,
+    const QMap<int, QEventPoint> *value) {
+  self->sceneCurrentTouchPoints = *value;
+}
+
+//  reads the data member QMap<int, QGraphicsItem *>
+//      QGraphicsScenePrivate::itemForTouchPointId
+extern "C" Q_DECL_EXPORT
+QMap<int, QGraphicsItem *> *ritual_get_21QGraphicsScenePrivate19itemForTouchPointId(
+    QGraphicsScenePrivate *self) {
+  return &self->itemForTouchPointId;
+}
+
+//  writes the data member QMap<int, QGraphicsItem *>
+//      QGraphicsScenePrivate::itemForTouchPointId
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate19itemForTouchPointId(
+    QGraphicsScenePrivate *self,
+    const QMap<int, QGraphicsItem *> *value) {
+  self->itemForTouchPointId = *value;
+}
+
+//  reads the data member QList<QGraphicsObject *>
+//      QGraphicsScenePrivate::cachedTargetItems
+extern "C" Q_DECL_EXPORT
+QList<QGraphicsObject *> *ritual_get_21QGraphicsScenePrivate17cachedTargetItems(
+    QGraphicsScenePrivate *self) {
+  return &self->cachedTargetItems;
+}
+
+//  writes the data member QList<QGraphicsObject *>
+//      QGraphicsScenePrivate::cachedTargetItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate17cachedTargetItems(
+    QGraphicsScenePrivate *self,
+    const QList<QGraphicsObject *> *value) {
+  self->cachedTargetItems = *value;
+}
+
+//  reads the data member QList<QGraphicsItem *>
+//      QGraphicsScenePrivate::modalPanels
+extern "C" Q_DECL_EXPORT
+QList<QGraphicsItem *> *ritual_get_21QGraphicsScenePrivate11modalPanels(
+    QGraphicsScenePrivate *self) {
+  return &self->modalPanels;
+}
+
+//  writes the data member QList<QGraphicsItem *>
+//      QGraphicsScenePrivate::modalPanels
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate11modalPanels(
+    QGraphicsScenePrivate *self,
+    const QList<QGraphicsItem *> *value) {
+  self->modalPanels = *value;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

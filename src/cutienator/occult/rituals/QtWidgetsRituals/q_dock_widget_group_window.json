@@ -47,6 +47,24 @@
     ],
     "ritual_own_ZN22QDockWidgetGroupWindow10paintEventEP11QPaintEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_22QDockWidgetGroupWindow14currentGapRect": [
+      "address", "address"
+    ],
+    "ritual_set_22QDockWidgetGroupWindow14currentGapRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QDockWidgetGroupWindow13currentGapPos": [
+      "address", "address"
+    ],
+    "ritual_set_22QDockWidgetGroupWindow13currentGapPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QDockWidgetGroupWindow18m_removedFrameSize": [
+      "address", "address"
+    ],
+    "ritual_set_22QDockWidgetGroupWindow18m_removedFrameSize": [
+      "nothing", "address", "address"
     ]
   }
 }

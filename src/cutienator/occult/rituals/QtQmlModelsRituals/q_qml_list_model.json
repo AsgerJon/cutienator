@@ -95,6 +95,30 @@
     ],
     "ritual_own_ZN13QQmlListModel7setDataERK11QModelIndexRK8QVarianti": [
       "bool", "address", "address", "address", "int"
-    ]
+    ],
+    "ritual_get_13QQmlListModel7m_agent": ["address", "address"],
+    "ritual_set_13QQmlListModel7m_agent": ["nothing", "address", "address"],
+    "ritual_get_13QQmlListModel8m_engine": ["address", "address"],
+    "ritual_set_13QQmlListModel8m_engine": ["nothing", "address", "address"],
+    "ritual_get_13QQmlListModel12m_mainThread": ["bool", "address"],
+    "ritual_set_13QQmlListModel12m_mainThread": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13QQmlListModel9m_primary": ["bool", "address"],
+    "ritual_set_13QQmlListModel9m_primary": ["nothing", "address", "bool"],
+    "ritual_get_13QQmlListModel10m_ownAgent": ["bool", "address"],
+    "ritual_set_13QQmlListModel10m_ownAgent": ["nothing", "address", "bool"],
+    "ritual_get_13QQmlListModel14m_dynamicRoles": ["bool", "address"],
+    "ritual_set_13QQmlListModel14m_dynamicRoles": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13QQmlListModel8m_layout": ["address", "address"],
+    "ritual_set_13QQmlListModel8m_layout": ["nothing", "address", "address"],
+    "ritual_get_13QQmlListModel11m_listModel": ["address", "address"],
+    "ritual_set_13QQmlListModel11m_listModel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QQmlListModel7m_roles": ["address", "address"],
+    "ritual_set_13QQmlListModel7m_roles": ["nothing", "address", "address"]
   }
 }

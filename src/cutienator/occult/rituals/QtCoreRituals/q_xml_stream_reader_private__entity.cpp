@@ -49,3 +49,129 @@ void ritual_ZN23QXmlStreamReaderPrivate6EntityD1Ev(
 
 #endif  // QT_CONFIG(xmlstreamreader)
 #endif  // QT_CONFIG(xmlstream)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+
+//  QXmlStreamReaderPrivate::Entity::Entity(const
+//      QXmlStreamReaderPrivate::Entity &other)
+extern "C" Q_DECL_EXPORT
+QXmlStreamReaderPrivate::Entity *ritual_ZN23QXmlStreamReaderPrivate6EntityC1ERKS0_(
+    const QXmlStreamReaderPrivate::Entity *other) {
+  return new QXmlStreamReaderPrivate::Entity(*other);
+}
+
+//  reads the data member QString QXmlStreamReaderPrivate::Entity::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QXmlStreamReaderPrivate6Entity4name(
+    QXmlStreamReaderPrivate::Entity *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString QXmlStreamReaderPrivate::Entity::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlStreamReaderPrivate6Entity4name(
+    QXmlStreamReaderPrivate::Entity *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member QString QXmlStreamReaderPrivate::Entity::value
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QXmlStreamReaderPrivate6Entity5value(
+    QXmlStreamReaderPrivate::Entity *self) {
+  return new QString(self->value);
+}
+
+//  writes the data member QString QXmlStreamReaderPrivate::Entity::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlStreamReaderPrivate6Entity5value(
+    QXmlStreamReaderPrivate::Entity *self,
+    const QString *value) {
+  self->value = *value;
+}
+
+//  reads the data member uint QXmlStreamReaderPrivate::Entity::external
+extern "C" Q_DECL_EXPORT
+uint ritual_get_23QXmlStreamReaderPrivate6Entity8external(
+    QXmlStreamReaderPrivate::Entity *self) {
+  return self->external;
+}
+
+//  writes the data member uint QXmlStreamReaderPrivate::Entity::external
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlStreamReaderPrivate6Entity8external(
+    QXmlStreamReaderPrivate::Entity *self,
+    uint value) {
+  self->external = value;
+}
+
+//  reads the data member uint QXmlStreamReaderPrivate::Entity::unparsed
+extern "C" Q_DECL_EXPORT
+uint ritual_get_23QXmlStreamReaderPrivate6Entity8unparsed(
+    QXmlStreamReaderPrivate::Entity *self) {
+  return self->unparsed;
+}
+
+//  writes the data member uint QXmlStreamReaderPrivate::Entity::unparsed
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlStreamReaderPrivate6Entity8unparsed(
+    QXmlStreamReaderPrivate::Entity *self,
+    uint value) {
+  self->unparsed = value;
+}
+
+//  reads the data member uint QXmlStreamReaderPrivate::Entity::literal
+extern "C" Q_DECL_EXPORT
+uint ritual_get_23QXmlStreamReaderPrivate6Entity7literal(
+    QXmlStreamReaderPrivate::Entity *self) {
+  return self->literal;
+}
+
+//  writes the data member uint QXmlStreamReaderPrivate::Entity::literal
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlStreamReaderPrivate6Entity7literal(
+    QXmlStreamReaderPrivate::Entity *self,
+    uint value) {
+  self->literal = value;
+}
+
+//  reads the data member uint QXmlStreamReaderPrivate::Entity::hasBeenParsed
+extern "C" Q_DECL_EXPORT
+uint ritual_get_23QXmlStreamReaderPrivate6Entity13hasBeenParsed(
+    QXmlStreamReaderPrivate::Entity *self) {
+  return self->hasBeenParsed;
+}
+
+//  writes the data member uint
+//      QXmlStreamReaderPrivate::Entity::hasBeenParsed
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlStreamReaderPrivate6Entity13hasBeenParsed(
+    QXmlStreamReaderPrivate::Entity *self,
+    uint value) {
+  self->hasBeenParsed = value;
+}
+
+//  reads the data member uint
+//      QXmlStreamReaderPrivate::Entity::isCurrentlyReferenced
+extern "C" Q_DECL_EXPORT
+uint ritual_get_23QXmlStreamReaderPrivate6Entity21isCurrentlyReferenced(
+    QXmlStreamReaderPrivate::Entity *self) {
+  return self->isCurrentlyReferenced;
+}
+
+//  writes the data member uint
+//      QXmlStreamReaderPrivate::Entity::isCurrentlyReferenced
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlStreamReaderPrivate6Entity21isCurrentlyReferenced(
+    QXmlStreamReaderPrivate::Entity *self,
+    uint value) {
+  self->isCurrentlyReferenced = value;
+}
+
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)

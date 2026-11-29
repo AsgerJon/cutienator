@@ -185,3 +185,92 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZNK10LoadHelper15couldFindModuleEv(const LoadHelper *self) {
   return self->couldFindModule();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  reads the data member QString LoadHelper::m_uri
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_10LoadHelper5m_uri(LoadHelper *self) {
+  return new QString(self->m_uri);
+}
+
+//  writes the data member QString LoadHelper::m_uri
+extern "C" Q_DECL_EXPORT
+void ritual_set_10LoadHelper5m_uri(LoadHelper *self, const QString *value) {
+  self->m_uri = *value;
+}
+
+//  reads the data member QString LoadHelper::m_typeName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_10LoadHelper10m_typeName(LoadHelper *self) {
+  return new QString(self->m_typeName);
+}
+
+//  writes the data member QString LoadHelper::m_typeName
+extern "C" Q_DECL_EXPORT
+void ritual_set_10LoadHelper10m_typeName(
+    LoadHelper *self,
+    const QString *value) {
+  self->m_typeName = *value;
+}
+
+//  reads the data member QQmlType LoadHelper::m_type
+extern "C" Q_DECL_EXPORT
+QQmlType *ritual_get_10LoadHelper6m_type(LoadHelper *self) {
+  return &self->m_type;
+}
+
+//  writes the data member QQmlType LoadHelper::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_10LoadHelper6m_type(
+    LoadHelper *self,
+    const QQmlType *value) {
+  self->m_type = *value;
+}
+
+//  reads the data member QQmlComponentPrivate * LoadHelper::m_callback
+extern "C" Q_DECL_EXPORT
+QQmlComponentPrivate *ritual_get_10LoadHelper10m_callback(LoadHelper *self) {
+  return self->m_callback;
+}
+
+//  writes the data member QQmlComponentPrivate * LoadHelper::m_callback
+extern "C" Q_DECL_EXPORT
+void ritual_set_10LoadHelper10m_callback(
+    LoadHelper *self,
+    QQmlComponentPrivate *value) {
+  self->m_callback = value;
+}
+
+//  reads the data member QQmlTypeLoader::Mode LoadHelper::m_mode
+extern "C" Q_DECL_EXPORT
+QQmlTypeLoader::Mode ritual_get_10LoadHelper6m_mode(LoadHelper *self) {
+  return self->m_mode;
+}
+
+//  writes the data member QQmlTypeLoader::Mode LoadHelper::m_mode
+extern "C" Q_DECL_EXPORT
+void ritual_set_10LoadHelper6m_mode(
+    LoadHelper *self,
+    QQmlTypeLoader::Mode value) {
+  self->m_mode = value;
+}
+
+//  reads the data member ResolveTypeResult LoadHelper::m_resolveTypeResult
+extern "C" Q_DECL_EXPORT
+LoadHelper::ResolveTypeResult ritual_get_10LoadHelper19m_resolveTypeResult(
+    LoadHelper *self) {
+  return self->m_resolveTypeResult;
+}
+
+//  writes the data member ResolveTypeResult LoadHelper::m_resolveTypeResult
+extern "C" Q_DECL_EXPORT
+void ritual_set_10LoadHelper19m_resolveTypeResult(
+    LoadHelper *self,
+    LoadHelper::ResolveTypeResult value) {
+  self->m_resolveTypeResult = value;
+}

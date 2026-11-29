@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -53,7 +56,10 @@ class QGeoRouteSegmentPrivate(QSharedData):
   Python can call so far, 13 names in all: 'get', 'valid', 'setValid',
   'isLegLastSegment', 'setLegLastSegment', 'travelTime', 'setTravelTime',
   'distance', 'setDistance', 'path', 'setPath', 'maneuver', 'setManeuver'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QGeoRouteSegmentPrivate that Python can read are attributes, 6 in all:
+  'm_valid', 'm_legLastSegment', 'm_travelTime', 'm_distance', 'm_path',
+  'm_maneuver'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,7 +78,7 @@ class QGeoRouteSegmentPrivate(QSharedData):
   What has no ritual
   ------------------
 
-  1 of the 18 functions Qt declares: 1 leans on
+  1 of the 19 functions Qt declares: 1 leans on
   'operator==(QGeoRouteSegmentPrivate const&, QGeoRouteSegmentPrivate
   const&)', which Qt's source does not mark for use from outside Qt and has
   no code for that could be taken.
@@ -147,12 +153,92 @@ class QGeoRouteSegmentPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoRouteSegmentPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_valid = Field()
+  m_legLastSegment = Field()
+  m_travelTime = Field()
+  m_distance = Field()
+  m_path = Field()
+  m_maneuver = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_valid.GET
+  def _getM_valid(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGeoRouteSegmentPrivate::m_valid'.
+    """
+    #  reads the data member bool QGeoRouteSegmentPrivate::m_valid
+    return self.uglySide.call('ritual_get_23QGeoRouteSegmentPrivate7m_valid')
+
+  @m_legLastSegment.GET
+  def _getM_legLastSegment(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGeoRouteSegmentPrivate::m_legLastSegment'.
+    """
+    #  reads the data member bool QGeoRouteSegmentPrivate::m_legLastSegment
+    return self.uglySide.call(
+        'ritual_get_23QGeoRouteSegmentPrivate16m_legLastSegment',
+    )
+
+  @m_travelTime.GET
+  def _getM_travelTime(self) -> int:
+    """
+    Reads Qt's data member 'int QGeoRouteSegmentPrivate::m_travelTime'.
+    """
+    #  reads the data member int QGeoRouteSegmentPrivate::m_travelTime
+    return self.uglySide.call(
+        'ritual_get_23QGeoRouteSegmentPrivate12m_travelTime',
+    )
+
+  @m_distance.GET
+  def _getM_distance(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGeoRouteSegmentPrivate::m_distance'.
+    """
+    #  reads the data member qreal QGeoRouteSegmentPrivate::m_distance
+    return self.uglySide.call(
+        'ritual_get_23QGeoRouteSegmentPrivate10m_distance',
+    )
+
+  @m_path.GET
+  def _getM_path(self) -> QList[QGeoCoordinate]:
+    """
+    Reads Qt's data member 'QList<QGeoCoordinate>
+    QGeoRouteSegmentPrivate::m_path' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QGeoRouteSegmentPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QGeoCoordinate>
+    #      QGeoRouteSegmentPrivate::m_path
+    address = self.uglySide.call(
+        'ritual_get_23QGeoRouteSegmentPrivate6m_path',
+    )
+    from ..QtPositioning import QGeoCoordinate
+    return QList[QGeoCoordinate]._cuteInside(address, self)
+
+  @m_maneuver.GET
+  def _getM_maneuver(self) -> QGeoManeuver:
+    """
+    Reads Qt's data member 'QGeoManeuver QGeoRouteSegmentPrivate::m_maneuver'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QGeoRouteSegmentPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QGeoManeuver QGeoRouteSegmentPrivate::m_maneuver
+    address = self.uglySide.call(
+        'ritual_get_23QGeoRouteSegmentPrivate10m_maneuver',
+    )
+    from . import QGeoManeuver
+    return QGeoManeuver._cuteInside(address, self)
 
   def valid(self) -> bool:
     """
@@ -241,6 +327,91 @@ class QGeoRouteSegmentPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_valid.SET
+  def _setM_valid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGeoRouteSegmentPrivate::m_valid'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_valid', value, bool)
+    #  writes the data member bool QGeoRouteSegmentPrivate::m_valid
+    self.uglySide.call('ritual_set_23QGeoRouteSegmentPrivate7m_valid', value)
+
+  @m_legLastSegment.SET
+  def _setM_legLastSegment(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGeoRouteSegmentPrivate::m_legLastSegment'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_legLastSegment', value, bool)
+    #  writes the data member bool QGeoRouteSegmentPrivate::m_legLastSegment
+    self.uglySide.call(
+        'ritual_set_23QGeoRouteSegmentPrivate16m_legLastSegment', value,
+    )
+
+  @m_travelTime.SET
+  def _setM_travelTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGeoRouteSegmentPrivate::m_travelTime'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_travelTime', value, int)
+    #  writes the data member int QGeoRouteSegmentPrivate::m_travelTime
+    self.uglySide.call(
+        'ritual_set_23QGeoRouteSegmentPrivate12m_travelTime', value,
+    )
+
+  @m_distance.SET
+  def _setM_distance(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGeoRouteSegmentPrivate::m_distance'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_distance', value, int, float)
+    #  writes the data member qreal QGeoRouteSegmentPrivate::m_distance
+    self.uglySide.call(
+        'ritual_set_23QGeoRouteSegmentPrivate10m_distance', value,
+    )
+
+  @m_path.SET
+  def _setM_path(self, value: QList[QGeoCoordinate]) -> None:
+    """
+    Writes Qt's data member 'QList<QGeoCoordinate>
+    QGeoRouteSegmentPrivate::m_path'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtPositioning import QGeoCoordinate
+    if isinstance(value, (list, tuple)):
+      value = QList[QGeoCoordinate](value)
+    if not isinstance(value, QList[QGeoCoordinate]):
+      raise TypeException('m_path', value, QList[QGeoCoordinate])
+    #  writes the data member QList<QGeoCoordinate>
+    #      QGeoRouteSegmentPrivate::m_path
+    self.uglySide.call(
+        'ritual_set_23QGeoRouteSegmentPrivate6m_path', self._valueOf(value),
+    )
+
+  @m_maneuver.SET
+  def _setM_maneuver(self, value: QGeoManeuver) -> None:
+    """
+    Writes Qt's data member 'QGeoManeuver
+    QGeoRouteSegmentPrivate::m_maneuver'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QGeoManeuver
+    if not isinstance(value, QGeoManeuver):
+      raise TypeException('m_maneuver', value, QGeoManeuver)
+    #  writes the data member QGeoManeuver
+    #      QGeoRouteSegmentPrivate::m_maneuver
+    self.uglySide.call(
+        'ritual_set_23QGeoRouteSegmentPrivate10m_maneuver',
+        self._valueOf(value),
+    )
 
   @overload(bool)
   def setValid(self, valid: bool) -> None:
@@ -376,6 +547,18 @@ class QGeoRouteSegmentPrivate(QSharedData):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGeoRouteSegmentPrivate:
+    """
+    Gives a new QGeoRouteSegmentPrivate made by Qt's copy constructor: a C++
+    QGeoRouteSegmentPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QGeoRouteSegmentPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoRouteSegmentPrivate:
+    """As '__copy__': C++ copies a QGeoRouteSegmentPrivate whole."""
+    return QGeoRouteSegmentPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -393,6 +576,29 @@ class QGeoRouteSegmentPrivate(QSharedData):
     #  QGeoRouteSegmentPrivate::QGeoRouteSegmentPrivate()
     self._noteCreation(QGeoRouteSegmentPrivate, lambda: Rituals.call(
         'ritual_ZN23QGeoRouteSegmentPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGeoRouteSegmentPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGeoRouteSegmentPrivate::QGeoRouteSegmentPrivate(const
+    QGeoRouteSegmentPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeoroutesegmentprivate.html
+
+    Parameters
+    ----------
+
+    other : QGeoRouteSegmentPrivate
+      Passed on as a value: Qt reads the C++ QGeoRouteSegmentPrivate, which
+      stays Python's own.
+    """
+    #  QGeoRouteSegmentPrivate::QGeoRouteSegmentPrivate(const
+    #      QGeoRouteSegmentPrivate &other)
+    self._noteCreation(QGeoRouteSegmentPrivate, lambda: Rituals.call(
+        'ritual_ZN23QGeoRouteSegmentPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

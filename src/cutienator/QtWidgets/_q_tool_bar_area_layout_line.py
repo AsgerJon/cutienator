@@ -14,11 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -40,7 +43,9 @@ class QToolBarAreaLayoutLine(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QToolBarAreaLayoutLine that has a ritual and that
   Python can call so far, 3 names in all: 'sizeHint', 'minimumSize', 'skip'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  It can be made from Python, in 3 ways; see '__init__'. The data members of
+  Qt's QToolBarAreaLayoutLine that Python can read are attributes, 3 in all:
+  'rect', 'o', 'toolBarItems'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,7 +57,7 @@ class QToolBarAreaLayoutLine(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 7 functions Qt declares: 1 leans on 'QToolBarLayout.
+  1 of the 8 functions Qt declares: 1 leans on 'QToolBarLayout.
 
   What to expect
   --------------
@@ -99,12 +104,59 @@ class QToolBarAreaLayoutLine(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QToolBarAreaLayoutLine, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  rect = Field()
+  o = Field()
+  toolBarItems = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @rect.GET
+  def _getRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QToolBarAreaLayoutLine::rect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QToolBarAreaLayoutLine. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QRect QToolBarAreaLayoutLine::rect
+    address = self.uglySide.call('ritual_get_22QToolBarAreaLayoutLine4rect')
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @o.GET
+  def _getO(self) -> Qt.Orientation:
+    """
+    Reads Qt's data member 'Qt::Orientation QToolBarAreaLayoutLine::o'.
+    """
+    #  reads the data member Qt::Orientation QToolBarAreaLayoutLine::o
+    return Qt.Orientation(self.uglySide.call(
+        'ritual_get_22QToolBarAreaLayoutLine1o',
+    ))
+
+  @toolBarItems.GET
+  def _getToolBarItems(self) -> QList[QToolBarAreaLayoutItem]:
+    """
+    Reads Qt's data member 'QList<QToolBarAreaLayoutItem>
+    QToolBarAreaLayoutLine::toolBarItems' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QToolBarAreaLayoutLine. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QToolBarAreaLayoutItem>
+    #      QToolBarAreaLayoutLine::toolBarItems
+    address = self.uglySide.call(
+        'ritual_get_22QToolBarAreaLayoutLine12toolBarItems',
+    )
+    from . import QToolBarAreaLayoutItem
+    return QList[QToolBarAreaLayoutItem]._cuteInside(address, self)
 
   def sizeHint(self) -> QSize:
     """
@@ -159,6 +211,51 @@ class QToolBarAreaLayoutLine(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @rect.SET
+  def _setRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QToolBarAreaLayoutLine::rect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('rect', value, QRect)
+    #  writes the data member QRect QToolBarAreaLayoutLine::rect
+    self.uglySide.call(
+        'ritual_set_22QToolBarAreaLayoutLine4rect', self._valueOf(value),
+    )
+
+  @o.SET
+  def _setO(self, value: Qt.Orientation) -> None:
+    """
+    Writes Qt's data member 'Qt::Orientation QToolBarAreaLayoutLine::o'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Orientation):
+      raise TypeException('o', value, Qt.Orientation)
+    #  writes the data member Qt::Orientation QToolBarAreaLayoutLine::o
+    self.uglySide.call('ritual_set_22QToolBarAreaLayoutLine1o', value.value)
+
+  @toolBarItems.SET
+  def _setToolBarItems(self, value: QList[QToolBarAreaLayoutItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QToolBarAreaLayoutItem>
+    QToolBarAreaLayoutLine::toolBarItems'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QToolBarAreaLayoutItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QToolBarAreaLayoutItem](value)
+    if not isinstance(value, QList[QToolBarAreaLayoutItem]):
+      raise TypeException(
+          'toolBarItems', value, QList[QToolBarAreaLayoutItem])
+    #  writes the data member QList<QToolBarAreaLayoutItem>
+    #      QToolBarAreaLayoutLine::toolBarItems
+    self.uglySide.call(
+        'ritual_set_22QToolBarAreaLayoutLine12toolBarItems',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -166,6 +263,18 @@ class QToolBarAreaLayoutLine(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QToolBarAreaLayoutLine:
+    """
+    Gives a new QToolBarAreaLayoutLine made by Qt's copy constructor: a C++
+    QToolBarAreaLayoutLine of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QToolBarAreaLayoutLine(self)
+
+  def __deepcopy__(self, memo: dict) -> QToolBarAreaLayoutLine:
+    """As '__copy__': C++ copies a QToolBarAreaLayoutLine whole."""
+    return QToolBarAreaLayoutLine(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -209,6 +318,29 @@ class QToolBarAreaLayoutLine(CuteMixin, metaclass=MetaCute):
         orientation.value,
     ))
 
+  @overload(THIS)
+  def __init__(self, other: QToolBarAreaLayoutLine) -> None:
+    """
+    Notes what was given, for Qt's
+    'QToolBarAreaLayoutLine::QToolBarAreaLayoutLine(const
+    QToolBarAreaLayoutLine &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtoolbararealayoutline.html#QToolBarAreaLayoutLine
+
+    Parameters
+    ----------
+
+    other : QToolBarAreaLayoutLine
+      Passed on as a value: Qt reads the C++ QToolBarAreaLayoutLine, which
+      stays Python's own.
+    """
+    #  QToolBarAreaLayoutLine::QToolBarAreaLayoutLine(const
+    #      QToolBarAreaLayoutLine &other)
+    self._noteCreation(QToolBarAreaLayoutLine, lambda: Rituals.call(
+        'ritual_ZN22QToolBarAreaLayoutLineC1ERKS_', self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -242,3 +374,16 @@ class QToolBarAreaLayoutLine(CuteMixin, metaclass=MetaCute):
         "'QToolBarLayout::staticMetaObject', which Qt's source does not "
         "mark for use from outside Qt and has no code for that could be "
         "taken.")
+
+
+#  Qt's 'QList<QToolBarAreaLayoutLine>': the list of QToolBarAreaLayoutLine,
+#  which 'QList[QToolBarAreaLayoutLine]' gives. It is made here, so that
+#  there is one as soon as there can be a QToolBarAreaLayoutLine.
+QList.createKind(
+    QToolBarAreaLayoutLine, 'value',
+    make='ritual_list_make_QToolBarAreaLayoutLine',
+    add='ritual_list_add_QToolBarAreaLayoutLine',
+    size='ritual_list_size_QToolBarAreaLayoutLine',
+    at='ritual_list_at_QToolBarAreaLayoutLine',
+    drop='ritual_list_drop_QToolBarAreaLayoutLine',
+)

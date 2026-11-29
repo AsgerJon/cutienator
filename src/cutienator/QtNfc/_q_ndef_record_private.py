@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtCore import QSharedData
@@ -36,7 +39,9 @@ class QNdefRecordPrivate(QSharedData):
   -----------
 
   No function of Qt's QNdefRecordPrivate yet. It can be made from Python, in
-  1 way; see '__init__'.
+  2 ways; see '__init__'. The data members of Qt's QNdefRecordPrivate that
+  Python can read are attributes, 4 in all: 'typeNameFormat', 'type', 'id',
+  'payload'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,6 +85,15 @@ class QNdefRecordPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNdefRecordPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  typeNameFormat = Field()
+  type = Field()
+  id = Field()
+  payload = Field()
 
   #  Virtual Variables
 
@@ -87,9 +101,114 @@ class QNdefRecordPrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @typeNameFormat.GET
+  def _getTypeNameFormat(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int QNdefRecordPrivate::typeNameFormat'.
+    """
+    #  reads the data member unsigned int QNdefRecordPrivate::typeNameFormat
+    return self.uglySide.call(
+        'ritual_get_18QNdefRecordPrivate14typeNameFormat',
+    )
+
+  @type.GET
+  def _getType(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QNdefRecordPrivate::type' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QNdefRecordPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray QNdefRecordPrivate::type
+    address = self.uglySide.call('ritual_get_18QNdefRecordPrivate4type')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @id.GET
+  def _getId(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QNdefRecordPrivate::id' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QNdefRecordPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray QNdefRecordPrivate::id
+    address = self.uglySide.call('ritual_get_18QNdefRecordPrivate2id')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @payload.GET
+  def _getPayload(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QNdefRecordPrivate::payload' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QNdefRecordPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray QNdefRecordPrivate::payload
+    address = self.uglySide.call('ritual_get_18QNdefRecordPrivate7payload')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @typeNameFormat.SET
+  def _setTypeNameFormat(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QNdefRecordPrivate::typeNameFormat'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('typeNameFormat', value, int)
+    #  writes the data member unsigned int QNdefRecordPrivate::typeNameFormat
+    self.uglySide.call(
+        'ritual_set_18QNdefRecordPrivate14typeNameFormat', value,
+    )
+
+  @type.SET
+  def _setType(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QNdefRecordPrivate::type'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('type', value, QByteArray)
+    #  writes the data member QByteArray QNdefRecordPrivate::type
+    self.uglySide.call(
+        'ritual_set_18QNdefRecordPrivate4type', self._valueOf(value),
+    )
+
+  @id.SET
+  def _setId(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QNdefRecordPrivate::id'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('id', value, QByteArray)
+    #  writes the data member QByteArray QNdefRecordPrivate::id
+    self.uglySide.call(
+        'ritual_set_18QNdefRecordPrivate2id', self._valueOf(value),
+    )
+
+  @payload.SET
+  def _setPayload(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QNdefRecordPrivate::payload'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('payload', value, QByteArray)
+    #  writes the data member QByteArray QNdefRecordPrivate::payload
+    self.uglySide.call(
+        'ritual_set_18QNdefRecordPrivate7payload', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -98,6 +217,18 @@ class QNdefRecordPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QNdefRecordPrivate:
+    """
+    Gives a new QNdefRecordPrivate made by Qt's copy constructor: a C++
+    QNdefRecordPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QNdefRecordPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QNdefRecordPrivate:
+    """As '__copy__': C++ copies a QNdefRecordPrivate whole."""
+    return QNdefRecordPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -116,6 +247,29 @@ class QNdefRecordPrivate(QSharedData):
     #  QNdefRecordPrivate::QNdefRecordPrivate()
     self._noteCreation(QNdefRecordPrivate, lambda: Rituals.call(
         'ritual_ZN18QNdefRecordPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QNdefRecordPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QNdefRecordPrivate::QNdefRecordPrivate(const QNdefRecordPrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qndefrecordprivate.html#QNdefRecordPrivate
+
+    Parameters
+    ----------
+
+    other : QNdefRecordPrivate
+      Passed on as a value: Qt reads the C++ QNdefRecordPrivate, which stays
+      Python's own.
+    """
+    #  QNdefRecordPrivate::QNdefRecordPrivate(const QNdefRecordPrivate
+    #      &other)
+    self._noteCreation(QNdefRecordPrivate, lambda: Rituals.call(
+        'ritual_ZN18QNdefRecordPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

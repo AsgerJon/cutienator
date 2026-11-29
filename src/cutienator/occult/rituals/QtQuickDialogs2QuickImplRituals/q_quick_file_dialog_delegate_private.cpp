@@ -990,3 +990,101 @@ bool ritual_own_ZNK31QQuickFileDialogDelegatePrivate14acceptKeyClickEN2Qt3KeyE(
 }
 
 #endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+#include <QtCore/qurl.h>
+
+//  QQuickFileDialogDelegatePrivate::QQuickFileDialogDelegatePrivate()
+extern "C" Q_DECL_EXPORT
+QQuickFileDialogDelegatePrivate *ritual_ZN31QQuickFileDialogDelegatePrivateC1Ev() {
+  return new CuteQQuickFileDialogDelegatePrivate();
+}
+
+//  reads the data member QQuickDialog *
+//      QQuickFileDialogDelegatePrivate::dialog
+extern "C" Q_DECL_EXPORT
+QQuickDialog *ritual_get_31QQuickFileDialogDelegatePrivate6dialog(
+    QQuickFileDialogDelegatePrivate *self) {
+  return self->dialog;
+}
+
+//  writes the data member QQuickDialog *
+//      QQuickFileDialogDelegatePrivate::dialog
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuickFileDialogDelegatePrivate6dialog(
+    QQuickFileDialogDelegatePrivate *self,
+    QQuickDialog *value) {
+  self->dialog = value;
+}
+
+//  reads the data member QQuickFileDialogImpl *
+//      QQuickFileDialogDelegatePrivate::fileDialog
+extern "C" Q_DECL_EXPORT
+QQuickFileDialogImpl *ritual_get_31QQuickFileDialogDelegatePrivate10fileDialog(
+    QQuickFileDialogDelegatePrivate *self) {
+  return self->fileDialog;
+}
+
+//  writes the data member QQuickFileDialogImpl *
+//      QQuickFileDialogDelegatePrivate::fileDialog
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuickFileDialogDelegatePrivate10fileDialog(
+    QQuickFileDialogDelegatePrivate *self,
+    QQuickFileDialogImpl *value) {
+  self->fileDialog = value;
+}
+
+//  reads the data member QQuickFolderDialogImpl *
+//      QQuickFileDialogDelegatePrivate::folderDialog
+extern "C" Q_DECL_EXPORT
+QQuickFolderDialogImpl *ritual_get_31QQuickFileDialogDelegatePrivate12folderDialog(
+    QQuickFileDialogDelegatePrivate *self) {
+  return self->folderDialog;
+}
+
+//  writes the data member QQuickFolderDialogImpl *
+//      QQuickFileDialogDelegatePrivate::folderDialog
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuickFileDialogDelegatePrivate12folderDialog(
+    QQuickFileDialogDelegatePrivate *self,
+    QQuickFolderDialogImpl *value) {
+  self->folderDialog = value;
+}
+
+//  reads the data member QQuickFileDialogTapHandler *
+//      QQuickFileDialogDelegatePrivate::tapHandler
+extern "C" Q_DECL_EXPORT
+QQuickFileDialogTapHandler *ritual_get_31QQuickFileDialogDelegatePrivate10tapHandler(
+    QQuickFileDialogDelegatePrivate *self) {
+  return self->tapHandler;
+}
+
+//  writes the data member QQuickFileDialogTapHandler *
+//      QQuickFileDialogDelegatePrivate::tapHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuickFileDialogDelegatePrivate10tapHandler(
+    QQuickFileDialogDelegatePrivate *self,
+    QQuickFileDialogTapHandler *value) {
+  self->tapHandler = value;
+}
+
+//  reads the data member QUrl QQuickFileDialogDelegatePrivate::file
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_31QQuickFileDialogDelegatePrivate4file(
+    QQuickFileDialogDelegatePrivate *self) {
+  return &self->file;
+}
+
+//  writes the data member QUrl QQuickFileDialogDelegatePrivate::file
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuickFileDialogDelegatePrivate4file(
+    QQuickFileDialogDelegatePrivate *self,
+    const QUrl *value) {
+  self->file = *value;
+}
+
+#endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)

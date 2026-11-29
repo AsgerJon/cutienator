@@ -262,3 +262,103 @@ void ritual_own_ZN28QSGDistanceFieldTextMaterial8setColorERK6QColor(
     const QColor *color) {
   self->QSGDistanceFieldTextMaterial::setColor(*color);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSize QSGDistanceFieldTextMaterial::m_size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_28QSGDistanceFieldTextMaterial6m_size(
+    QSGDistanceFieldTextMaterial *self) {
+  return &self->m_size;
+}
+
+//  writes the data member QSize QSGDistanceFieldTextMaterial::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSGDistanceFieldTextMaterial6m_size(
+    QSGDistanceFieldTextMaterial *self,
+    const QSize *value) {
+  self->m_size = *value;
+}
+
+//  reads the data member QVector4D QSGDistanceFieldTextMaterial::m_color
+extern "C" Q_DECL_EXPORT
+QVector4D *ritual_get_28QSGDistanceFieldTextMaterial7m_color(
+    QSGDistanceFieldTextMaterial *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QVector4D QSGDistanceFieldTextMaterial::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSGDistanceFieldTextMaterial7m_color(
+    QSGDistanceFieldTextMaterial *self,
+    const QVector4D *value) {
+  self->m_color = *value;
+}
+
+//  reads the data member QSGDistanceFieldGlyphCache *
+//      QSGDistanceFieldTextMaterial::m_glyph_cache
+extern "C" Q_DECL_EXPORT
+QSGDistanceFieldGlyphCache *ritual_get_28QSGDistanceFieldTextMaterial13m_glyph_cache(
+    QSGDistanceFieldTextMaterial *self) {
+  return self->m_glyph_cache;
+}
+
+//  writes the data member QSGDistanceFieldGlyphCache *
+//      QSGDistanceFieldTextMaterial::m_glyph_cache
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSGDistanceFieldTextMaterial13m_glyph_cache(
+    QSGDistanceFieldTextMaterial *self,
+    QSGDistanceFieldGlyphCache *value) {
+  self->m_glyph_cache = value;
+}
+
+//  reads the data member const QSGDistanceFieldGlyphCache::Texture *
+//      QSGDistanceFieldTextMaterial::m_texture
+extern "C" Q_DECL_EXPORT
+const QSGDistanceFieldGlyphCache::Texture *ritual_get_28QSGDistanceFieldTextMaterial9m_texture(
+    QSGDistanceFieldTextMaterial *self) {
+  return self->m_texture;
+}
+
+//  writes the data member const QSGDistanceFieldGlyphCache::Texture *
+//      QSGDistanceFieldTextMaterial::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSGDistanceFieldTextMaterial9m_texture(
+    QSGDistanceFieldTextMaterial *self,
+    const QSGDistanceFieldGlyphCache::Texture *value) {
+  self->m_texture = value;
+}
+
+//  reads the data member qreal QSGDistanceFieldTextMaterial::m_fontScale
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_28QSGDistanceFieldTextMaterial11m_fontScale(
+    QSGDistanceFieldTextMaterial *self) {
+  return self->m_fontScale;
+}
+
+//  writes the data member qreal QSGDistanceFieldTextMaterial::m_fontScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSGDistanceFieldTextMaterial11m_fontScale(
+    QSGDistanceFieldTextMaterial *self,
+    qreal value) {
+  self->m_fontScale = value;
+}
+
+//  reads the data member QSGPlainTexture *
+//      QSGDistanceFieldTextMaterial::m_sgTexture
+extern "C" Q_DECL_EXPORT
+QSGPlainTexture *ritual_get_28QSGDistanceFieldTextMaterial11m_sgTexture(
+    QSGDistanceFieldTextMaterial *self) {
+  return self->m_sgTexture;
+}
+
+//  writes the data member QSGPlainTexture *
+//      QSGDistanceFieldTextMaterial::m_sgTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSGDistanceFieldTextMaterial11m_sgTexture(
+    QSGDistanceFieldTextMaterial *self,
+    QSGPlainTexture *value) {
+  self->m_sgTexture = value;
+}

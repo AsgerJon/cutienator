@@ -29,6 +29,20 @@
     "ritual_ZNK19QQmlVMEResolvedList10removeLastEv": ["nothing", "address"],
     "ritual_ZNK19QQmlVMEResolvedList14activateSignalEv": [
       "nothing", "address"
+    ],
+    "ritual_get_19QQmlVMEResolvedList12m_metaObject": ["address", "address"],
+    "ritual_set_19QQmlVMEResolvedList12m_metaObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQmlVMEResolvedList6m_list": ["address", "address"],
+    "ritual_set_19QQmlVMEResolvedList6m_list": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQmlVMEResolvedList4m_id": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_19QQmlVMEResolvedList4m_id": [
+      "nothing", "address", "unsigned long long"
     ]
   }
 }

@@ -11,6 +11,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -40,7 +42,9 @@ class QVirtualKeyboardDictionary(QObject):
   Every function of Qt's QVirtualKeyboardDictionary that has a ritual and
   that Python can call so far, 7 names in all: 'metaObject', 'tr', 'name',
   'contents', 'setContents', 'resetContents', 'contentsChanged'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QVirtualKeyboardDictionary that Python can read are attributes, 2 in all:
+  '_name', '_wordList'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -132,12 +136,44 @@ class QVirtualKeyboardDictionary(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QVirtualKeyboardDictionary, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  _name = Field()
+  _wordList = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString QVirtualKeyboardDictionary::_name'.
+    """
+    #  reads the data member const QString QVirtualKeyboardDictionary::_name
+    return self.uglySide.call(
+        'ritual_get_26QVirtualKeyboardDictionary5_name',
+    )
+
+  @_wordList.GET
+  def _getWordList(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QVirtualKeyboardDictionary::_wordList' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QVirtualKeyboardDictionary. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList
+    #      QVirtualKeyboardDictionary::_wordList
+    address = self.uglySide.call(
+        'ritual_get_26QVirtualKeyboardDictionary9_wordList',
+    )
+    return QStringList._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -201,6 +237,24 @@ class QVirtualKeyboardDictionary(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_wordList.SET
+  def _setWordList(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QVirtualKeyboardDictionary::_wordList'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('_wordList', value, QStringList)
+    #  writes the data member QStringList
+    #      QVirtualKeyboardDictionary::_wordList
+    self.uglySide.call(
+        'ritual_set_26QVirtualKeyboardDictionary9_wordList',
+        self._valueOf(value),
+    )
 
   @overload(QStringList)
   def setContents(self, contents: QStringList) -> None:

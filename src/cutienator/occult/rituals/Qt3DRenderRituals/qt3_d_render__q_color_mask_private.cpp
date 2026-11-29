@@ -82,3 +82,67 @@ bool ritual_take_Qt3DRender_QColorMaskPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QColorMaskPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool Qt3DRender::QColorMaskPrivate::m_redMasked
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender17QColorMaskPrivate11m_redMasked(
+    Qt3DRender::QColorMaskPrivate *self) {
+  return self->m_redMasked;
+}
+
+//  writes the data member bool Qt3DRender::QColorMaskPrivate::m_redMasked
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17QColorMaskPrivate11m_redMasked(
+    Qt3DRender::QColorMaskPrivate *self,
+    bool value) {
+  self->m_redMasked = value;
+}
+
+//  reads the data member bool Qt3DRender::QColorMaskPrivate::m_greenMasked
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender17QColorMaskPrivate13m_greenMasked(
+    Qt3DRender::QColorMaskPrivate *self) {
+  return self->m_greenMasked;
+}
+
+//  writes the data member bool Qt3DRender::QColorMaskPrivate::m_greenMasked
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17QColorMaskPrivate13m_greenMasked(
+    Qt3DRender::QColorMaskPrivate *self,
+    bool value) {
+  self->m_greenMasked = value;
+}
+
+//  reads the data member bool Qt3DRender::QColorMaskPrivate::m_blueMasked
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender17QColorMaskPrivate12m_blueMasked(
+    Qt3DRender::QColorMaskPrivate *self) {
+  return self->m_blueMasked;
+}
+
+//  writes the data member bool Qt3DRender::QColorMaskPrivate::m_blueMasked
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17QColorMaskPrivate12m_blueMasked(
+    Qt3DRender::QColorMaskPrivate *self,
+    bool value) {
+  self->m_blueMasked = value;
+}
+
+//  reads the data member bool Qt3DRender::QColorMaskPrivate::m_alphaMasked
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender17QColorMaskPrivate13m_alphaMasked(
+    Qt3DRender::QColorMaskPrivate *self) {
+  return self->m_alphaMasked;
+}
+
+//  writes the data member bool Qt3DRender::QColorMaskPrivate::m_alphaMasked
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17QColorMaskPrivate13m_alphaMasked(
+    Qt3DRender::QColorMaskPrivate *self,
+    bool value) {
+  self->m_alphaMasked = value;
+}

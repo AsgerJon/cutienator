@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -51,8 +52,8 @@ class QSSGRhiGraphicsPipelineStatePrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSSGRhiGraphicsPipelineStatePrivate that has a
   ritual and that Python can call so far, 2 names in all:
-  'setShaderPipeline', 'getShaderPipeline'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'setShaderPipeline', 'getShaderPipeline'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -191,9 +192,64 @@ class QSSGRhiGraphicsPipelineStatePrivate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGRhiGraphicsPipelineStatePrivate:
+    """
+    Gives a new QSSGRhiGraphicsPipelineStatePrivate made by Qt's copy
+    constructor: a C++ QSSGRhiGraphicsPipelineStatePrivate of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QSSGRhiGraphicsPipelineStatePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGRhiGraphicsPipelineStatePrivate:
+    """As '__copy__': C++ copies a QSSGRhiGraphicsPipelineStatePrivate whole."""
+    return QSSGRhiGraphicsPipelineStatePrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGRhiGraphicsPipelineStatePrivate::
+    QSSGRhiGraphicsPipelineStatePrivate()', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhigraphicspipelinestateprivate.html
+    """
+    #  QSSGRhiGraphicsPipelineStatePrivate::
+    #      QSSGRhiGraphicsPipelineStatePrivate()
+    self._noteCreation(
+        QSSGRhiGraphicsPipelineStatePrivate, lambda: Rituals.call(
+            'ritual_ZN35QSSGRhiGraphicsPipelineStatePrivateC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGRhiGraphicsPipelineStatePrivate) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGRhiGraphicsPipelineStatePrivate::
+    QSSGRhiGraphicsPipelineStatePrivate(const
+    QSSGRhiGraphicsPipelineStatePrivate &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhigraphicspipelinestateprivate.html
+
+    Parameters
+    ----------
+
+    other : QSSGRhiGraphicsPipelineStatePrivate
+      Passed on as a value: Qt reads the C++
+      QSSGRhiGraphicsPipelineStatePrivate, which stays Python's own.
+    """
+    #  QSSGRhiGraphicsPipelineStatePrivate::
+    #      QSSGRhiGraphicsPipelineStatePrivate(const
+    #      QSSGRhiGraphicsPipelineStatePrivate &other)
+    self._noteCreation(
+        QSSGRhiGraphicsPipelineStatePrivate, lambda: Rituals.call(
+            'ritual_ZN35QSSGRhiGraphicsPipelineStatePrivateC1ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

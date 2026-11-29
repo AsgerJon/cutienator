@@ -368,3 +368,88 @@ void ritual_ZN5Http26StreamD1Ev(Http2::Stream *self) {
 
 #endif  // QT_CONFIG(http)
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http)
+#if QT_CONFIG(http)
+
+//  Http2::Stream::Stream(const Http2::Stream &other)
+extern "C" Q_DECL_EXPORT
+Http2::Stream *ritual_ZN5Http26StreamC1ERKS0_(const Http2::Stream *other) {
+  return new Http2::Stream(*other);
+}
+
+//  reads the data member quint32 Http2::Stream::streamID
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_5Http26Stream8streamID(Http2::Stream *self) {
+  return self->streamID;
+}
+
+//  writes the data member quint32 Http2::Stream::streamID
+extern "C" Q_DECL_EXPORT
+void ritual_set_5Http26Stream8streamID(Http2::Stream *self, quint32 value) {
+  self->streamID = value;
+}
+
+//  reads the data member qint32 Http2::Stream::sendWindow
+extern "C" Q_DECL_EXPORT
+qint32 ritual_get_5Http26Stream10sendWindow(Http2::Stream *self) {
+  return self->sendWindow;
+}
+
+//  writes the data member qint32 Http2::Stream::sendWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_5Http26Stream10sendWindow(
+    Http2::Stream *self,
+    qint32 value) {
+  self->sendWindow = value;
+}
+
+//  reads the data member qint32 Http2::Stream::recvWindow
+extern "C" Q_DECL_EXPORT
+qint32 ritual_get_5Http26Stream10recvWindow(Http2::Stream *self) {
+  return self->recvWindow;
+}
+
+//  writes the data member qint32 Http2::Stream::recvWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_5Http26Stream10recvWindow(
+    Http2::Stream *self,
+    qint32 value) {
+  self->recvWindow = value;
+}
+
+//  reads the data member StreamState Http2::Stream::state
+extern "C" Q_DECL_EXPORT
+Http2::Stream::StreamState ritual_get_5Http26Stream5state(
+    Http2::Stream *self) {
+  return self->state;
+}
+
+//  writes the data member StreamState Http2::Stream::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_5Http26Stream5state(
+    Http2::Stream *self,
+    Http2::Stream::StreamState value) {
+  self->state = value;
+}
+
+//  reads the data member QString Http2::Stream::key
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_5Http26Stream3key(Http2::Stream *self) {
+  return new QString(self->key);
+}
+
+//  writes the data member QString Http2::Stream::key
+extern "C" Q_DECL_EXPORT
+void ritual_set_5Http26Stream3key(
+    Http2::Stream *self,
+    const QString *value) {
+  self->key = *value;
+}
+
+#endif  // QT_CONFIG(http)
+#endif  // QT_CONFIG(http)

@@ -9,6 +9,11 @@
     "ritual_ZN19QQmlAbstractBinding8RefCount3refEv": ["nothing", "address"],
     "ritual_ZN19QQmlAbstractBinding8RefCount5derefEv": ["int", "address"],
     "ritual_ZNK19QQmlAbstractBinding8RefCountcviEv": ["int", "address"],
-    "ritual_ZN19QQmlAbstractBinding8RefCountD1Ev": ["nothing", "address"]
+    "ritual_ZN19QQmlAbstractBinding8RefCountD1Ev": ["nothing", "address"],
+    "ritual_ZN19QQmlAbstractBinding8RefCountC1ERKS0_": ["address", "address"],
+    "ritual_get_19QQmlAbstractBinding8RefCount8refCount": ["int", "address"],
+    "ritual_set_19QQmlAbstractBinding8RefCount8refCount": [
+      "nothing", "address", "int"
+    ]
   }
 }

@@ -15,6 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..occult import Rituals
 from . import QScxmlExecutableContent
 
@@ -37,9 +42,10 @@ class DoneData(QScxmlExecutableContent.Instruction):
   -----------
 
   Every function of Qt's QScxmlExecutableContent::DoneData that has a ritual
-  and that Python can call so far, 1 name in all: 'kind'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  and that Python can call so far, 1 name in all: 'kind'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QScxmlExecutableContent::DoneData that Python can read are attributes, 3 in
+  all: 'location', 'contents', 'expr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -106,6 +112,14 @@ class DoneData(QScxmlExecutableContent.Instruction):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QScxmlExecutableContent::DoneData, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  location = Field()
+  contents = Field()
+  expr = Field()
 
   #  Virtual Variables
 
@@ -113,9 +127,90 @@ class DoneData(QScxmlExecutableContent.Instruction):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @location.GET
+  def _getLocation(self) -> int:
+    """
+    Reads Qt's data member 'QScxmlExecutableContent::StringId
+    QScxmlExecutableContent::DoneData::location'.
+    """
+    #  reads the data member StringId
+    #      QScxmlExecutableContent::DoneData::location
+    return self.uglySide.call(
+        'ritual_get_23QScxmlExecutableContent8DoneData8location',
+    )
+
+  @contents.GET
+  def _getContents(self) -> int:
+    """
+    Reads Qt's data member 'QScxmlExecutableContent::StringId
+    QScxmlExecutableContent::DoneData::contents'.
+    """
+    #  reads the data member StringId
+    #      QScxmlExecutableContent::DoneData::contents
+    return self.uglySide.call(
+        'ritual_get_23QScxmlExecutableContent8DoneData8contents',
+    )
+
+  @expr.GET
+  def _getExpr(self) -> int:
+    """
+    Reads Qt's data member 'QScxmlExecutableContent::EvaluatorId
+    QScxmlExecutableContent::DoneData::expr'.
+    """
+    #  reads the data member EvaluatorId
+    #      QScxmlExecutableContent::DoneData::expr
+    return self.uglySide.call(
+        'ritual_get_23QScxmlExecutableContent8DoneData4expr',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @location.SET
+  def _setLocation(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QScxmlExecutableContent::StringId
+    QScxmlExecutableContent::DoneData::location'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('location', value, int)
+    #  writes the data member StringId
+    #      QScxmlExecutableContent::DoneData::location
+    self.uglySide.call(
+        'ritual_set_23QScxmlExecutableContent8DoneData8location', value,
+    )
+
+  @contents.SET
+  def _setContents(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QScxmlExecutableContent::StringId
+    QScxmlExecutableContent::DoneData::contents'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('contents', value, int)
+    #  writes the data member StringId
+    #      QScxmlExecutableContent::DoneData::contents
+    self.uglySide.call(
+        'ritual_set_23QScxmlExecutableContent8DoneData8contents', value,
+    )
+
+  @expr.SET
+  def _setExpr(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QScxmlExecutableContent::EvaluatorId
+    QScxmlExecutableContent::DoneData::expr'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('expr', value, int)
+    #  writes the data member EvaluatorId
+    #      QScxmlExecutableContent::DoneData::expr
+    self.uglySide.call(
+        'ritual_set_23QScxmlExecutableContent8DoneData4expr', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -125,9 +220,61 @@ class DoneData(QScxmlExecutableContent.Instruction):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> DoneData:
+    """
+    Gives a new QScxmlExecutableContent::DoneData made by Qt's copy
+    constructor: a C++ QScxmlExecutableContent::DoneData of its own, which
+    Python owns, holding what this one holds.
+    """
+    return DoneData(self)
+
+  def __deepcopy__(self, memo: dict) -> DoneData:
+    """As '__copy__': C++ copies a QScxmlExecutableContent::DoneData whole."""
+    return DoneData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QScxmlExecutableContent::DoneData::DoneData()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlexecutablecontent-donedata.html#DoneData
+    """
+    #  QScxmlExecutableContent::DoneData::DoneData()
+    self._noteCreation(DoneData, lambda: Rituals.call(
+        'ritual_ZN23QScxmlExecutableContent8DoneDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: DoneData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QScxmlExecutableContent::DoneData::DoneData(const
+    QScxmlExecutableContent::DoneData &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlexecutablecontent-donedata.html#DoneData
+
+    Parameters
+    ----------
+
+    other : DoneData
+      Passed on as a value: Qt reads the C++
+      QScxmlExecutableContent::DoneData, which stays Python's own.
+    """
+    #  QScxmlExecutableContent::DoneData::DoneData(const
+    #      QScxmlExecutableContent::DoneData &other)
+    self._noteCreation(DoneData, lambda: Rituals.call(
+        'ritual_ZN23QScxmlExecutableContent8DoneDataC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

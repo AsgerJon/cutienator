@@ -53,3 +53,29 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QMetaObject9SuperDataD1Ev(QMetaObject::SuperData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QMetaObject::SuperData::SuperData(const QMetaObject::SuperData &other)
+extern "C" Q_DECL_EXPORT
+QMetaObject::SuperData *ritual_ZN11QMetaObject9SuperDataC1ERKS0_(
+    const QMetaObject::SuperData *other) {
+  return new QMetaObject::SuperData(*other);
+}
+
+//  reads the data member const QMetaObject * QMetaObject::SuperData::direct
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_get_11QMetaObject9SuperData6direct(
+    QMetaObject::SuperData *self) {
+  return self->direct;
+}
+
+//  writes the data member const QMetaObject * QMetaObject::SuperData::direct
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QMetaObject9SuperData6direct(
+    QMetaObject::SuperData *self,
+    const QMetaObject *value) {
+  self->direct = value;
+}

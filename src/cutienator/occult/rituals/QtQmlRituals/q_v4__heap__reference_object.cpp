@@ -287,3 +287,105 @@ QV4::Heap::ReferenceObjectData *ritual_cast_QV4_Heap_ReferenceObject_QV4_Heap_Re
     QV4::Heap::ReferenceObject *self) {
   return static_cast<QV4::Heap::ReferenceObjectData *>(self);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const Function *
+//      QV4::Heap::ReferenceObject::m_function
+extern "C" Q_DECL_EXPORT
+const QV4::Function *ritual_get_3QV44Heap15ReferenceObject10m_function(
+    QV4::Heap::ReferenceObject *self) {
+  return self->m_function;
+}
+
+//  writes the data member const Function *
+//      QV4::Heap::ReferenceObject::m_function
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap15ReferenceObject10m_function(
+    QV4::Heap::ReferenceObject *self,
+    const QV4::Function *value) {
+  self->m_function = value;
+}
+
+//  reads the data member int QV4::Heap::ReferenceObject::m_property
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Heap15ReferenceObject10m_property(
+    QV4::Heap::ReferenceObject *self) {
+  return self->m_property;
+}
+
+//  writes the data member int QV4::Heap::ReferenceObject::m_property
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap15ReferenceObject10m_property(
+    QV4::Heap::ReferenceObject *self,
+    int value) {
+  self->m_property = value;
+}
+
+//  reads the data member quint16
+//      QV4::Heap::ReferenceObject::m_statementIndex
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_3QV44Heap15ReferenceObject16m_statementIndex(
+    QV4::Heap::ReferenceObject *self) {
+  return self->m_statementIndex;
+}
+
+//  writes the data member quint16
+//      QV4::Heap::ReferenceObject::m_statementIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap15ReferenceObject16m_statementIndex(
+    QV4::Heap::ReferenceObject *self,
+    quint16 value) {
+  self->m_statementIndex = value;
+}
+
+//  reads the data member quint8 QV4::Heap::ReferenceObject::m_flags
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_3QV44Heap15ReferenceObject7m_flags(
+    QV4::Heap::ReferenceObject *self) {
+  return self->m_flags;
+}
+
+//  writes the data member quint8 QV4::Heap::ReferenceObject::m_flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap15ReferenceObject7m_flags(
+    QV4::Heap::ReferenceObject *self,
+    quint8 value) {
+  self->m_flags = value;
+}
+
+//  reads the data member ReferenceObjectEndpoint *
+//      QV4::Heap::ReferenceObject::referenceEndpoint
+extern "C" Q_DECL_EXPORT
+QV4::Heap::ReferenceObjectEndpoint *ritual_get_3QV44Heap15ReferenceObject17referenceEndpoint(
+    QV4::Heap::ReferenceObject *self) {
+  return self->referenceEndpoint;
+}
+
+//  writes the data member ReferenceObjectEndpoint *
+//      QV4::Heap::ReferenceObject::referenceEndpoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap15ReferenceObject17referenceEndpoint(
+    QV4::Heap::ReferenceObject *self,
+    QV4::Heap::ReferenceObjectEndpoint *value) {
+  self->referenceEndpoint = value;
+}
+
+//  reads the data member QPropertyNotifier *
+//      QV4::Heap::ReferenceObject::bindableNotifier
+extern "C" Q_DECL_EXPORT
+QPropertyNotifier *ritual_get_3QV44Heap15ReferenceObject16bindableNotifier(
+    QV4::Heap::ReferenceObject *self) {
+  return self->bindableNotifier;
+}
+
+//  writes the data member QPropertyNotifier *
+//      QV4::Heap::ReferenceObject::bindableNotifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap15ReferenceObject16bindableNotifier(
+    QV4::Heap::ReferenceObject *self,
+    QPropertyNotifier *value) {
+  self->bindableNotifier = value;
+}

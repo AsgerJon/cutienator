@@ -4,6 +4,18 @@
     "QtCore/qobjectdefs.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN19QMetaMethodArgumentD1Ev": ["nothing", "address"]
+    "ritual_ZN19QMetaMethodArgumentD1Ev": ["nothing", "address"],
+    "ritual_ZN19QMetaMethodArgumentC1Ev": ["address"],
+    "ritual_ZN19QMetaMethodArgumentC1ERKS_": ["address", "address"],
+    "ritual_get_19QMetaMethodArgument8metaType": ["address", "address"],
+    "ritual_set_19QMetaMethodArgument8metaType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QMetaMethodArgument4name": ["chars", "address"],
+    "ritual_set_19QMetaMethodArgument4name": ["nothing", "address", "chars"],
+    "ritual_get_19QMetaMethodArgument4data": ["address", "address"],
+    "ritual_set_19QMetaMethodArgument4data": [
+      "nothing", "address", "address"
+    ]
   }
 }

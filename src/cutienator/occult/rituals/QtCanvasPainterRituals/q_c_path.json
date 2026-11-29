@@ -5,6 +5,28 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN6QCPathD1Ev": ["nothing", "address"]
+    "ritual_ZN6QCPathD1Ev": ["nothing", "address"],
+    "ritual_ZN6QCPathC1Ev": ["address"],
+    "ritual_ZN6QCPathC1ERKS_": ["address", "address"],
+    "ritual_get_6QCPath10fillOffset": ["int", "address"],
+    "ritual_set_6QCPath10fillOffset": ["nothing", "address", "int"],
+    "ritual_get_6QCPath9fillCount": ["int", "address"],
+    "ritual_set_6QCPath9fillCount": ["nothing", "address", "int"],
+    "ritual_get_6QCPath12strokeOffset": ["int", "address"],
+    "ritual_set_6QCPath12strokeOffset": ["nothing", "address", "int"],
+    "ritual_get_6QCPath11strokeCount": ["int", "address"],
+    "ritual_set_6QCPath11strokeCount": ["nothing", "address", "int"],
+    "ritual_get_6QCPath12pointsOffset": ["int", "address"],
+    "ritual_set_6QCPath12pointsOffset": ["nothing", "address", "int"],
+    "ritual_get_6QCPath11pointsCount": ["int", "address"],
+    "ritual_set_6QCPath11pointsCount": ["nothing", "address", "int"],
+    "ritual_get_6QCPath10bevelCount": ["int", "address"],
+    "ritual_set_6QCPath10bevelCount": ["nothing", "address", "int"],
+    "ritual_get_6QCPath7winding": ["unsigned char", "address"],
+    "ritual_set_6QCPath7winding": ["nothing", "address", "unsigned char"],
+    "ritual_get_6QCPath8isConvex": ["bool", "address"],
+    "ritual_set_6QCPath8isConvex": ["nothing", "address", "bool"],
+    "ritual_get_6QCPath8isClosed": ["bool", "address"],
+    "ritual_set_6QCPath8isClosed": ["nothing", "address", "bool"]
   }
 }

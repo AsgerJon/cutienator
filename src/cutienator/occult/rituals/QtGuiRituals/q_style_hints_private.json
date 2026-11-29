@@ -19,6 +19,97 @@
     ],
     "ritual_ZN18QStyleHintsPrivate3getEP11QStyleHints": [
       "address", "address"
+    ],
+    "ritual_ZN18QStyleHintsPrivateC1Ev": ["address"],
+    "ritual_get_18QStyleHintsPrivate26m_mouseDoubleClickInterval": [
+      "int", "address"
+    ],
+    "ritual_set_18QStyleHintsPrivate26m_mouseDoubleClickInterval": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QStyleHintsPrivate27m_mousePressAndHoldInterval": [
+      "int", "address"
+    ],
+    "ritual_set_18QStyleHintsPrivate27m_mousePressAndHoldInterval": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QStyleHintsPrivate19m_startDragDistance": [
+      "int", "address"
+    ],
+    "ritual_set_18QStyleHintsPrivate19m_startDragDistance": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QStyleHintsPrivate15m_startDragTime": ["int", "address"],
+    "ritual_set_18QStyleHintsPrivate15m_startDragTime": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QStyleHintsPrivate23m_keyboardInputInterval": [
+      "int", "address"
+    ],
+    "ritual_set_18QStyleHintsPrivate23m_keyboardInputInterval": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QStyleHintsPrivate17m_cursorFlashTime": ["int", "address"],
+    "ritual_set_18QStyleHintsPrivate17m_cursorFlashTime": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QStyleHintsPrivate18m_tabFocusBehavior": ["int", "address"],
+    "ritual_set_18QStyleHintsPrivate18m_tabFocusBehavior": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QStyleHintsPrivate11m_uiEffects": ["int", "address"],
+    "ritual_set_18QStyleHintsPrivate11m_uiEffects": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QStyleHintsPrivate29m_showShortcutsInContextMenus": [
+      "int", "address"
+    ],
+    "ritual_set_18QStyleHintsPrivate29m_showShortcutsInContextMenus": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QStyleHintsPrivate20m_contextMenuTrigger": [
+      "int", "address"
+    ],
+    "ritual_set_18QStyleHintsPrivate20m_contextMenuTrigger": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QStyleHintsPrivate18m_wheelScrollLines": ["int", "address"],
+    "ritual_set_18QStyleHintsPrivate18m_wheelScrollLines": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QStyleHintsPrivate30m_mouseQuickSelectionThreshold": [
+      "int", "address"
+    ],
+    "ritual_set_18QStyleHintsPrivate30m_mouseQuickSelectionThreshold": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QStyleHintsPrivate26m_mouseDoubleClickDistance": [
+      "int", "address"
+    ],
+    "ritual_set_18QStyleHintsPrivate26m_mouseDoubleClickDistance": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QStyleHintsPrivate24m_touchDoubleTapDistance": [
+      "int", "address"
+    ],
+    "ritual_set_18QStyleHintsPrivate24m_touchDoubleTapDistance": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QStyleHintsPrivate20m_toolTipWakeUpDelay": [
+      "long long", "address"
+    ],
+    "ritual_set_18QStyleHintsPrivate20m_toolTipWakeUpDelay": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_18QStyleHintsPrivate13m_colorScheme": ["int", "address"],
+    "ritual_set_18QStyleHintsPrivate13m_colorScheme": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QStyleHintsPrivate20m_accessibilityHints": [
+      "address", "address"
+    ],
+    "ritual_set_18QStyleHintsPrivate20m_accessibilityHints": [
+      "nothing", "address", "address"
     ]
   }
 }

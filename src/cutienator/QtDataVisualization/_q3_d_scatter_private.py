@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QAbstract3DGraphPrivate
@@ -51,6 +53,8 @@ class Q3DScatterPrivate(QAbstract3DGraphPrivate):
   can call so far, 5 names in all: 'metaObject', 'handleAxisXChanged',
   'handleAxisYChanged', 'handleAxisZChanged', 'qptr'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's Q3DScatterPrivate that Python can read are
+  attributes, 1 in all: 'm_shared'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -109,12 +113,30 @@ class Q3DScatterPrivate(QAbstract3DGraphPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Q3DScatterPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_shared = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_shared.GET
+  def _getM_shared(self) -> Optional[Scatter3DController]:
+    """
+    Reads Qt's data member 'Scatter3DController *
+    Q3DScatterPrivate::m_shared'.
+    """
+    #  reads the data member Scatter3DController *
+    #      Q3DScatterPrivate::m_shared
+    address = self.uglySide.call('ritual_get_17Q3DScatterPrivate8m_shared')
+    from . import Scatter3DController
+    return Scatter3DController._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -139,6 +161,22 @@ class Q3DScatterPrivate(QAbstract3DGraphPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_shared.SET
+  def _setM_shared(self, value: Scatter3DController) -> None:
+    """
+    Writes Qt's data member 'Scatter3DController *
+    Q3DScatterPrivate::m_shared'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import Scatter3DController
+    if not isinstance(value, (Scatter3DController, NoneType)):
+      raise TypeException('m_shared', value, Scatter3DController, NoneType)
+    #  writes the data member Scatter3DController *
+    #      Q3DScatterPrivate::m_shared
+    self.uglySide.call(
+        'ritual_set_17Q3DScatterPrivate8m_shared', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

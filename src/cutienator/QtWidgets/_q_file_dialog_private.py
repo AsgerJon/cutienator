@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -80,7 +83,13 @@ class QFileDialogPrivate(QDialogPrivate):
   'selectMimeTypeFilter_sys', 'selectedMimeTypeFilter_sys',
   'selectNameFilter_sys', 'selectedNameFilter_sys', 'initHelper',
   'helperPrepareShow', 'helperDone', 'itemNotFound', 'itemAlreadyExists'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QFileDialogPrivate that Python can read are attributes, 18 in all:
+  'proxyModel', 'watching', 'model', 'completer', 'setWindowTitle',
+  'currentHistory', 'currentHistoryLocation', 'renameAction', 'deleteAction',
+  'showHiddenAction', 'newFolderAction', 'useDefaultCaption', 'acceptLabel',
+  'memberToDisconnectOnClose', 'signalToDisconnectOnClose', 'splitterState',
+  'headerData', 'sidebarUrls'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -130,9 +139,10 @@ class QFileDialogPrivate(QDialogPrivate):
     What exists
     -----------
 
-    No function of Qt's QFileDialogPrivate::HistoryItem yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QFileDialogPrivate::HistoryItem yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QFileDialogPrivate::HistoryItem that Python can read are attributes, 2 in
+    all: 'path', 'selection'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -178,6 +188,14 @@ class QFileDialogPrivate(QDialogPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QFileDialogPrivate::HistoryItem, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    path = Field()
+    selection = Field()
 
     #  Virtual Variables
 
@@ -185,9 +203,69 @@ class QFileDialogPrivate(QDialogPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @path.GET
+    def _getPath(self) -> str:
+      """
+      Reads Qt's data member 'QString QFileDialogPrivate::HistoryItem::path'.
+      """
+      #  reads the data member QString QFileDialogPrivate::HistoryItem::path
+      return self.uglySide.call(
+          'ritual_get_18QFileDialogPrivate11HistoryItem4path',
+      )
+
+    @selection.GET
+    def _getSelection(self) -> QList[QPersistentModelIndex]:
+      """
+      Reads Qt's data member 'QFileDialogPrivate::PersistentModelIndexList
+      QFileDialogPrivate::HistoryItem::selection' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QFileDialogPrivate::HistoryItem. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member PersistentModelIndexList
+      #      QFileDialogPrivate::HistoryItem::selection
+      address = self.uglySide.call(
+          'ritual_get_18QFileDialogPrivate11HistoryItem9selection',
+      )
+      from ..QtCore import QPersistentModelIndex
+      return QList[QPersistentModelIndex]._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @path.SET
+    def _setPath(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QFileDialogPrivate::HistoryItem::path'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('path', value, str)
+      #  writes the data member QString QFileDialogPrivate::HistoryItem::path
+      self.uglySide.call(
+          'ritual_set_18QFileDialogPrivate11HistoryItem4path', value,
+      )
+
+    @selection.SET
+    def _setSelection(self, value: QList[QPersistentModelIndex]) -> None:
+      """
+      Writes Qt's data member 'QFileDialogPrivate::PersistentModelIndexList
+      QFileDialogPrivate::HistoryItem::selection'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPersistentModelIndex
+      if isinstance(value, (list, tuple)):
+        value = QList[QPersistentModelIndex](value)
+      if not isinstance(value, QList[QPersistentModelIndex]):
+        raise TypeException('selection', value, QList[QPersistentModelIndex])
+      #  writes the data member PersistentModelIndexList
+      #      QFileDialogPrivate::HistoryItem::selection
+      self.uglySide.call(
+          'ritual_set_18QFileDialogPrivate11HistoryItem9selection',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -197,9 +275,63 @@ class QFileDialogPrivate(QDialogPrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> HistoryItem:
+      """
+      Gives a new QFileDialogPrivate::HistoryItem made by Qt's copy
+      constructor: a C++ QFileDialogPrivate::HistoryItem of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QFileDialogPrivate.HistoryItem(self)
+
+    def __deepcopy__(self, memo: dict) -> HistoryItem:
+      """As '__copy__': C++ copies a QFileDialogPrivate::HistoryItem whole."""
+      return QFileDialogPrivate.HistoryItem(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QFileDialogPrivate::HistoryItem::HistoryItem()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qfiledialogprivate-historyitem.html#HistoryItem
+      """
+      #  QFileDialogPrivate::HistoryItem::HistoryItem()
+      self._noteCreation(
+          QFileDialogPrivate.HistoryItem, lambda: Rituals.call(
+              'ritual_ZN18QFileDialogPrivate11HistoryItemC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QFileDialogPrivate.HistoryItem) -> None:
+      """
+      Notes what was given, for Qt's
+      'QFileDialogPrivate::HistoryItem::HistoryItem(const
+      QFileDialogPrivate::HistoryItem &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qfiledialogprivate-historyitem.html#HistoryItem
+
+      Parameters
+      ----------
+
+      other : QFileDialogPrivate.HistoryItem
+        Passed on as a value: Qt reads the C++
+        QFileDialogPrivate::HistoryItem, which stays Python's own.
+      """
+      #  QFileDialogPrivate::HistoryItem::HistoryItem(const
+      #      QFileDialogPrivate::HistoryItem &other)
+      self._noteCreation(
+          QFileDialogPrivate.HistoryItem, lambda: Rituals.call(
+              'ritual_ZN18QFileDialogPrivate11HistoryItemC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -220,6 +352,19 @@ class QFileDialogPrivate(QDialogPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QFileDialogPrivate::HistoryItem>': the list of
+  #  QFileDialogPrivate::HistoryItem, which 'QList[HistoryItem]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  QFileDialogPrivate::HistoryItem.
+  QList.createKind(
+      HistoryItem, 'value',
+      make='ritual_list_make_QFileDialogPrivate__HistoryItem',
+      add='ritual_list_add_QFileDialogPrivate__HistoryItem',
+      size='ritual_list_size_QFileDialogPrivate__HistoryItem',
+      at='ritual_list_at_QFileDialogPrivate__HistoryItem',
+      drop='ritual_list_drop_QFileDialogPrivate__HistoryItem',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -310,12 +455,259 @@ class QFileDialogPrivate(QDialogPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFileDialogPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  proxyModel = Field()
+  watching = Field()
+  model = Field()
+  completer = Field()
+  setWindowTitle = Field()
+  currentHistory = Field()
+  currentHistoryLocation = Field()
+  renameAction = Field()
+  deleteAction = Field()
+  showHiddenAction = Field()
+  newFolderAction = Field()
+  useDefaultCaption = Field()
+  acceptLabel = Field()
+  memberToDisconnectOnClose = Field()
+  signalToDisconnectOnClose = Field()
+  splitterState = Field()
+  headerData = Field()
+  sidebarUrls = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @proxyModel.GET
+  def _getProxyModel(self) -> Optional[QAbstractProxyModel]:
+    """
+    Reads Qt's data member 'QAbstractProxyModel *
+    QFileDialogPrivate::proxyModel'.
+    """
+    #  reads the data member QAbstractProxyModel *
+    #      QFileDialogPrivate::proxyModel
+    address = self.uglySide.call(
+        'ritual_get_18QFileDialogPrivate10proxyModel',
+    )
+    from ..QtCore import QAbstractProxyModel
+    return QAbstractProxyModel._cuteAt(address)
+
+  @watching.GET
+  def _getWatching(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QFileDialogPrivate::watching' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QFileDialogPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QStringList QFileDialogPrivate::watching
+    address = self.uglySide.call('ritual_get_18QFileDialogPrivate8watching')
+    return QStringList._cuteInside(address, self)
+
+  @model.GET
+  def _getModel(self) -> Optional[QFileSystemModel]:
+    """
+    Reads Qt's data member 'QFileSystemModel * QFileDialogPrivate::model'.
+    """
+    #  reads the data member QFileSystemModel * QFileDialogPrivate::model
+    address = self.uglySide.call('ritual_get_18QFileDialogPrivate5model')
+    from ..QtGui import QFileSystemModel
+    return QFileSystemModel._cuteAt(address)
+
+  @completer.GET
+  def _getCompleter(self) -> Optional[QFSCompleter]:
+    """
+    Reads Qt's data member 'QFSCompleter * QFileDialogPrivate::completer'.
+    """
+    #  reads the data member QFSCompleter * QFileDialogPrivate::completer
+    address = self.uglySide.call('ritual_get_18QFileDialogPrivate9completer')
+    from . import QFSCompleter
+    return QFSCompleter._cuteAt(address)
+
+  @setWindowTitle.GET
+  def _getSetWindowTitle(self) -> str:
+    """
+    Reads Qt's data member 'QString QFileDialogPrivate::setWindowTitle'.
+    """
+    #  reads the data member QString QFileDialogPrivate::setWindowTitle
+    return self.uglySide.call(
+        'ritual_get_18QFileDialogPrivate14setWindowTitle',
+    )
+
+  @currentHistory.GET
+  def _getCurrentHistory(self) -> QList[HistoryItem]:
+    """
+    Reads Qt's data member 'QList<QFileDialogPrivate::HistoryItem>
+    QFileDialogPrivate::currentHistory' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QFileDialogPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<HistoryItem>
+    #      QFileDialogPrivate::currentHistory
+    address = self.uglySide.call(
+        'ritual_get_18QFileDialogPrivate14currentHistory',
+    )
+    return QList[QFileDialogPrivate.HistoryItem]._cuteInside(address, self)
+
+  @currentHistoryLocation.GET
+  def _getCurrentHistoryLocation(self) -> int:
+    """
+    Reads Qt's data member 'int QFileDialogPrivate::currentHistoryLocation'.
+    """
+    #  reads the data member int QFileDialogPrivate::currentHistoryLocation
+    return self.uglySide.call(
+        'ritual_get_18QFileDialogPrivate22currentHistoryLocation',
+    )
+
+  @renameAction.GET
+  def _getRenameAction(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction * QFileDialogPrivate::renameAction'.
+    """
+    #  reads the data member QAction * QFileDialogPrivate::renameAction
+    address = self.uglySide.call(
+        'ritual_get_18QFileDialogPrivate12renameAction',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @deleteAction.GET
+  def _getDeleteAction(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction * QFileDialogPrivate::deleteAction'.
+    """
+    #  reads the data member QAction * QFileDialogPrivate::deleteAction
+    address = self.uglySide.call(
+        'ritual_get_18QFileDialogPrivate12deleteAction',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @showHiddenAction.GET
+  def _getShowHiddenAction(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction * QFileDialogPrivate::showHiddenAction'.
+    """
+    #  reads the data member QAction * QFileDialogPrivate::showHiddenAction
+    address = self.uglySide.call(
+        'ritual_get_18QFileDialogPrivate16showHiddenAction',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @newFolderAction.GET
+  def _getNewFolderAction(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction * QFileDialogPrivate::newFolderAction'.
+    """
+    #  reads the data member QAction * QFileDialogPrivate::newFolderAction
+    address = self.uglySide.call(
+        'ritual_get_18QFileDialogPrivate15newFolderAction',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @useDefaultCaption.GET
+  def _getUseDefaultCaption(self) -> bool:
+    """
+    Reads Qt's data member 'bool QFileDialogPrivate::useDefaultCaption'.
+    """
+    #  reads the data member bool QFileDialogPrivate::useDefaultCaption
+    return self.uglySide.call(
+        'ritual_get_18QFileDialogPrivate17useDefaultCaption',
+    )
+
+  @acceptLabel.GET
+  def _getAcceptLabel(self) -> str:
+    """
+    Reads Qt's data member 'QString QFileDialogPrivate::acceptLabel'.
+    """
+    #  reads the data member QString QFileDialogPrivate::acceptLabel
+    return self.uglySide.call('ritual_get_18QFileDialogPrivate11acceptLabel')
+
+  @memberToDisconnectOnClose.GET
+  def _getMemberToDisconnectOnClose(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QFileDialogPrivate::memberToDisconnectOnClose' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QFileDialogPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QFileDialogPrivate::memberToDisconnectOnClose
+    address = self.uglySide.call(
+        'ritual_get_18QFileDialogPrivate25memberToDisconnectOnClose',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @signalToDisconnectOnClose.GET
+  def _getSignalToDisconnectOnClose(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QFileDialogPrivate::signalToDisconnectOnClose' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QFileDialogPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QFileDialogPrivate::signalToDisconnectOnClose
+    address = self.uglySide.call(
+        'ritual_get_18QFileDialogPrivate25signalToDisconnectOnClose',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @splitterState.GET
+  def _getSplitterState(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QFileDialogPrivate::splitterState' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QFileDialogPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArray QFileDialogPrivate::splitterState
+    address = self.uglySide.call(
+        'ritual_get_18QFileDialogPrivate13splitterState',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @headerData.GET
+  def _getHeaderData(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QFileDialogPrivate::headerData' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QFileDialogPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArray QFileDialogPrivate::headerData
+    address = self.uglySide.call(
+        'ritual_get_18QFileDialogPrivate10headerData',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @sidebarUrls.GET
+  def _getSidebarUrls(self) -> QList[QUrl]:
+    """
+    Reads Qt's data member 'QList<QUrl> QFileDialogPrivate::sidebarUrls' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QFileDialogPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QUrl> QFileDialogPrivate::sidebarUrls
+    address = self.uglySide.call(
+        'ritual_get_18QFileDialogPrivate11sidebarUrls',
+    )
+    from ..QtCore import QUrl
+    return QList[QUrl]._cuteInside(address, self)
 
   def platformFileDialogHelper(self) -> Optional[QPlatformFileDialogHelper]:
     """
@@ -718,6 +1110,274 @@ class QFileDialogPrivate(QDialogPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @proxyModel.SET
+  def _setProxyModel(self, value: QAbstractProxyModel) -> None:
+    """
+    Writes Qt's data member 'QAbstractProxyModel *
+    QFileDialogPrivate::proxyModel'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QAbstractProxyModel
+    if not isinstance(value, (QAbstractProxyModel, NoneType)):
+      raise TypeException('proxyModel', value, QAbstractProxyModel, NoneType)
+    #  writes the data member QAbstractProxyModel *
+    #      QFileDialogPrivate::proxyModel
+    self.uglySide.call(
+        'ritual_set_18QFileDialogPrivate10proxyModel',
+        self._addressOf(value),
+    )
+
+  @watching.SET
+  def _setWatching(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QFileDialogPrivate::watching'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('watching', value, QStringList)
+    #  writes the data member QStringList QFileDialogPrivate::watching
+    self.uglySide.call(
+        'ritual_set_18QFileDialogPrivate8watching', self._valueOf(value),
+    )
+
+  @model.SET
+  def _setModel(self, value: QFileSystemModel) -> None:
+    """
+    Writes Qt's data member 'QFileSystemModel * QFileDialogPrivate::model'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFileSystemModel
+    if not isinstance(value, (QFileSystemModel, NoneType)):
+      raise TypeException('model', value, QFileSystemModel, NoneType)
+    #  writes the data member QFileSystemModel * QFileDialogPrivate::model
+    self.uglySide.call(
+        'ritual_set_18QFileDialogPrivate5model', self._addressOf(value),
+    )
+
+  @completer.SET
+  def _setCompleter(self, value: QFSCompleter) -> None:
+    """
+    Writes Qt's data member 'QFSCompleter * QFileDialogPrivate::completer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QFSCompleter
+    if not isinstance(value, (QFSCompleter, NoneType)):
+      raise TypeException('completer', value, QFSCompleter, NoneType)
+    #  writes the data member QFSCompleter * QFileDialogPrivate::completer
+    self.uglySide.call(
+        'ritual_set_18QFileDialogPrivate9completer', self._addressOf(value),
+    )
+
+  @setWindowTitle.SET
+  def _setSetWindowTitle(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QFileDialogPrivate::setWindowTitle'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('setWindowTitle', value, str)
+    #  writes the data member QString QFileDialogPrivate::setWindowTitle
+    self.uglySide.call(
+        'ritual_set_18QFileDialogPrivate14setWindowTitle', value,
+    )
+
+  @currentHistory.SET
+  def _setCurrentHistory(self, value: QList[HistoryItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QFileDialogPrivate::HistoryItem>
+    QFileDialogPrivate::currentHistory'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QFileDialogPrivate.HistoryItem](value)
+    if not isinstance(value, QList[QFileDialogPrivate.HistoryItem]):
+      raise TypeException(
+          'currentHistory', value, QList[QFileDialogPrivate.HistoryItem])
+    #  writes the data member QList<HistoryItem>
+    #      QFileDialogPrivate::currentHistory
+    self.uglySide.call(
+        'ritual_set_18QFileDialogPrivate14currentHistory',
+        self._valueOf(value),
+    )
+
+  @currentHistoryLocation.SET
+  def _setCurrentHistoryLocation(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QFileDialogPrivate::currentHistoryLocation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentHistoryLocation', value, int)
+    #  writes the data member int QFileDialogPrivate::currentHistoryLocation
+    self.uglySide.call(
+        'ritual_set_18QFileDialogPrivate22currentHistoryLocation', value,
+    )
+
+  @renameAction.SET
+  def _setRenameAction(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction * QFileDialogPrivate::renameAction'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('renameAction', value, QAction, NoneType)
+    #  writes the data member QAction * QFileDialogPrivate::renameAction
+    self.uglySide.call(
+        'ritual_set_18QFileDialogPrivate12renameAction',
+        self._addressOf(value),
+    )
+
+  @deleteAction.SET
+  def _setDeleteAction(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction * QFileDialogPrivate::deleteAction'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('deleteAction', value, QAction, NoneType)
+    #  writes the data member QAction * QFileDialogPrivate::deleteAction
+    self.uglySide.call(
+        'ritual_set_18QFileDialogPrivate12deleteAction',
+        self._addressOf(value),
+    )
+
+  @showHiddenAction.SET
+  def _setShowHiddenAction(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction * QFileDialogPrivate::showHiddenAction'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('showHiddenAction', value, QAction, NoneType)
+    #  writes the data member QAction * QFileDialogPrivate::showHiddenAction
+    self.uglySide.call(
+        'ritual_set_18QFileDialogPrivate16showHiddenAction',
+        self._addressOf(value),
+    )
+
+  @newFolderAction.SET
+  def _setNewFolderAction(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction * QFileDialogPrivate::newFolderAction'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('newFolderAction', value, QAction, NoneType)
+    #  writes the data member QAction * QFileDialogPrivate::newFolderAction
+    self.uglySide.call(
+        'ritual_set_18QFileDialogPrivate15newFolderAction',
+        self._addressOf(value),
+    )
+
+  @useDefaultCaption.SET
+  def _setUseDefaultCaption(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QFileDialogPrivate::useDefaultCaption'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('useDefaultCaption', value, bool)
+    #  writes the data member bool QFileDialogPrivate::useDefaultCaption
+    self.uglySide.call(
+        'ritual_set_18QFileDialogPrivate17useDefaultCaption', value,
+    )
+
+  @acceptLabel.SET
+  def _setAcceptLabel(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QFileDialogPrivate::acceptLabel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('acceptLabel', value, str)
+    #  writes the data member QString QFileDialogPrivate::acceptLabel
+    self.uglySide.call('ritual_set_18QFileDialogPrivate11acceptLabel', value)
+
+  @memberToDisconnectOnClose.SET
+  def _setMemberToDisconnectOnClose(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QFileDialogPrivate::memberToDisconnectOnClose'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('memberToDisconnectOnClose', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QFileDialogPrivate::memberToDisconnectOnClose
+    self.uglySide.call(
+        'ritual_set_18QFileDialogPrivate25memberToDisconnectOnClose',
+        self._valueOf(value),
+    )
+
+  @signalToDisconnectOnClose.SET
+  def _setSignalToDisconnectOnClose(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QFileDialogPrivate::signalToDisconnectOnClose'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('signalToDisconnectOnClose', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QFileDialogPrivate::signalToDisconnectOnClose
+    self.uglySide.call(
+        'ritual_set_18QFileDialogPrivate25signalToDisconnectOnClose',
+        self._valueOf(value),
+    )
+
+  @splitterState.SET
+  def _setSplitterState(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QFileDialogPrivate::splitterState'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('splitterState', value, QByteArray)
+    #  writes the data member QByteArray QFileDialogPrivate::splitterState
+    self.uglySide.call(
+        'ritual_set_18QFileDialogPrivate13splitterState',
+        self._valueOf(value),
+    )
+
+  @headerData.SET
+  def _setHeaderData(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QFileDialogPrivate::headerData'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('headerData', value, QByteArray)
+    #  writes the data member QByteArray QFileDialogPrivate::headerData
+    self.uglySide.call(
+        'ritual_set_18QFileDialogPrivate10headerData', self._valueOf(value),
+    )
+
+  @sidebarUrls.SET
+  def _setSidebarUrls(self, value: QList[QUrl]) -> None:
+    """
+    Writes Qt's data member 'QList<QUrl> QFileDialogPrivate::sidebarUrls'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if isinstance(value, (list, tuple)):
+      value = QList[QUrl](value)
+    if not isinstance(value, QList[QUrl]):
+      raise TypeException('sidebarUrls', value, QList[QUrl])
+    #  writes the data member QList<QUrl> QFileDialogPrivate::sidebarUrls
+    self.uglySide.call(
+        'ritual_set_18QFileDialogPrivate11sidebarUrls', self._valueOf(value),
+    )
 
   @overload(QFileDialog.DialogLabel, str)
   def setLabelTextControl(

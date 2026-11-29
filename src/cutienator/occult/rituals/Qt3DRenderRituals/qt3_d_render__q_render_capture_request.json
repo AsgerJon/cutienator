@@ -7,6 +7,35 @@
   "sigils": {
     "ritual_ZN10Qt3DRender21QRenderCaptureRequestD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender21QRenderCaptureRequestC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender21QRenderCaptureRequestC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender21QRenderCaptureRequest9captureId": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender21QRenderCaptureRequest9captureId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender21QRenderCaptureRequest4rect": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender21QRenderCaptureRequest4rect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_Qt3DRender__QRenderCaptureRequest": ["address"],
+    "ritual_list_add_Qt3DRender__QRenderCaptureRequest": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Qt3DRender__QRenderCaptureRequest": [
+      "long long", "address"
+    ],
+    "ritual_list_at_Qt3DRender__QRenderCaptureRequest": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DRender__QRenderCaptureRequest": [
+      "nothing", "address"
     ]
   }
 }

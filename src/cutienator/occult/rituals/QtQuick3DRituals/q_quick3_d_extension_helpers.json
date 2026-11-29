@@ -33,6 +33,7 @@
     ],
     "ritual_ZN24QQuick3DExtensionHelpers6isNullI15QSSGExtensionIdEEbT_": [
       "bool", "long long"
-    ]
+    ],
+    "ritual_ZN24QQuick3DExtensionHelpersC1ERKS_": ["address", "address"]
   }
 }

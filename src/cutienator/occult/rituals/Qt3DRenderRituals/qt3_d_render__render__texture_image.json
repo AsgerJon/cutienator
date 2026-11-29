@@ -37,6 +37,28 @@
     ],
     "ritual_drop_Qt3DRender_Render_TextureImage__Qt3DRender_QTextureImageDataGeneratorPtr": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12TextureImage7m_dirty": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12TextureImage7m_dirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render12TextureImage7m_layer": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12TextureImage7m_layer": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render12TextureImage10m_mipLevel": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12TextureImage10m_mipLevel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render12TextureImage6m_face": ["int", "address"],
+    "ritual_set_10Qt3DRender6Render12TextureImage6m_face": [
+      "nothing", "address", "int"
     ]
   }
 }

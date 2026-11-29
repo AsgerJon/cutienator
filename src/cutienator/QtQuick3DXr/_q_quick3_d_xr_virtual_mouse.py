@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import Qt, QEvent, QObject
@@ -60,6 +62,11 @@ class QQuick3DXrVirtualMouse(QObject):
   'scrollTimerIntervalChanged', 'scrollPixelDeltaChanged', 'sourceChanged',
   'viewChanged', 'enabledChanged', 'generateEvent'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QQuick3DXrVirtualMouse that Python can read are
+  attributes, 11 in all: 'm_scrollTimer', 'm_rightMouseButton',
+  'm_leftMouseButton', 'm_middleMouseButton', 'm_scrollWheelX',
+  'm_scrollWheelY', 'm_scrollTimerInterval', 'm_scrollPixelDelta',
+  'm_source', 'm_view', 'm_enabled'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -113,12 +120,147 @@ class QQuick3DXrVirtualMouse(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DXrVirtualMouse, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_scrollTimer = Field()
+  m_rightMouseButton = Field()
+  m_leftMouseButton = Field()
+  m_middleMouseButton = Field()
+  m_scrollWheelX = Field()
+  m_scrollWheelY = Field()
+  m_scrollTimerInterval = Field()
+  m_scrollPixelDelta = Field()
+  m_source = Field()
+  m_view = Field()
+  m_enabled = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_scrollTimer.GET
+  def _getM_scrollTimer(self) -> Optional[QTimer]:
+    """
+    Reads Qt's data member 'QTimer * QQuick3DXrVirtualMouse::m_scrollTimer'.
+    """
+    #  reads the data member QTimer * QQuick3DXrVirtualMouse::m_scrollTimer
+    address = self.uglySide.call(
+        'ritual_get_22QQuick3DXrVirtualMouse13m_scrollTimer',
+    )
+    from ..QtCore import QTimer
+    return QTimer._cuteAt(address)
+
+  @m_rightMouseButton.GET
+  def _getM_rightMouseButton(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DXrVirtualMouse::m_rightMouseButton'.
+    """
+    #  reads the data member bool QQuick3DXrVirtualMouse::m_rightMouseButton
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DXrVirtualMouse18m_rightMouseButton',
+    )
+
+  @m_leftMouseButton.GET
+  def _getM_leftMouseButton(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DXrVirtualMouse::m_leftMouseButton'.
+    """
+    #  reads the data member bool QQuick3DXrVirtualMouse::m_leftMouseButton
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DXrVirtualMouse17m_leftMouseButton',
+    )
+
+  @m_middleMouseButton.GET
+  def _getM_middleMouseButton(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DXrVirtualMouse::m_middleMouseButton'.
+    """
+    #  reads the data member bool QQuick3DXrVirtualMouse::m_middleMouseButton
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DXrVirtualMouse19m_middleMouseButton',
+    )
+
+  @m_scrollWheelX.GET
+  def _getM_scrollWheelX(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DXrVirtualMouse::m_scrollWheelX'.
+    """
+    #  reads the data member float QQuick3DXrVirtualMouse::m_scrollWheelX
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DXrVirtualMouse14m_scrollWheelX',
+    )
+
+  @m_scrollWheelY.GET
+  def _getM_scrollWheelY(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DXrVirtualMouse::m_scrollWheelY'.
+    """
+    #  reads the data member float QQuick3DXrVirtualMouse::m_scrollWheelY
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DXrVirtualMouse14m_scrollWheelY',
+    )
+
+  @m_scrollTimerInterval.GET
+  def _getM_scrollTimerInterval(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuick3DXrVirtualMouse::m_scrollTimerInterval'.
+    """
+    #  reads the data member int
+    #      QQuick3DXrVirtualMouse::m_scrollTimerInterval
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DXrVirtualMouse21m_scrollTimerInterval',
+    )
+
+  @m_scrollPixelDelta.GET
+  def _getM_scrollPixelDelta(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DXrVirtualMouse::m_scrollPixelDelta'.
+    """
+    #  reads the data member int QQuick3DXrVirtualMouse::m_scrollPixelDelta
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DXrVirtualMouse18m_scrollPixelDelta',
+    )
+
+  @m_source.GET
+  def _getM_source(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QQuick3DNode * QQuick3DXrVirtualMouse::m_source'.
+    """
+    #  reads the data member QQuick3DNode * QQuick3DXrVirtualMouse::m_source
+    address = self.uglySide.call(
+        'ritual_get_22QQuick3DXrVirtualMouse8m_source',
+    )
+    from ..QtQuick3D import QQuick3DNode
+    return QQuick3DNode._cuteAt(address)
+
+  @m_view.GET
+  def _getM_view(self) -> Optional[QQuick3DXrView]:
+    """
+    Reads Qt's data member 'QQuick3DXrView * QQuick3DXrVirtualMouse::m_view'.
+    """
+    #  reads the data member QQuick3DXrView * QQuick3DXrVirtualMouse::m_view
+    address = self.uglySide.call(
+        'ritual_get_22QQuick3DXrVirtualMouse6m_view',
+    )
+    from . import QQuick3DXrView
+    return QQuick3DXrView._cuteAt(address)
+
+  @m_enabled.GET
+  def _getM_enabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DXrVirtualMouse::m_enabled'.
+    """
+    #  reads the data member bool QQuick3DXrVirtualMouse::m_enabled
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DXrVirtualMouse9m_enabled',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -277,6 +419,161 @@ class QQuick3DXrVirtualMouse(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_scrollTimer.SET
+  def _setM_scrollTimer(self, value: QTimer) -> None:
+    """
+    Writes Qt's data member 'QTimer * QQuick3DXrVirtualMouse::m_scrollTimer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QTimer
+    if not isinstance(value, (QTimer, NoneType)):
+      raise TypeException('m_scrollTimer', value, QTimer, NoneType)
+    #  writes the data member QTimer * QQuick3DXrVirtualMouse::m_scrollTimer
+    self.uglySide.call(
+        'ritual_set_22QQuick3DXrVirtualMouse13m_scrollTimer',
+        self._addressOf(value),
+    )
+
+  @m_rightMouseButton.SET
+  def _setM_rightMouseButton(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DXrVirtualMouse::m_rightMouseButton'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_rightMouseButton', value, bool)
+    #  writes the data member bool QQuick3DXrVirtualMouse::m_rightMouseButton
+    self.uglySide.call(
+        'ritual_set_22QQuick3DXrVirtualMouse18m_rightMouseButton', value,
+    )
+
+  @m_leftMouseButton.SET
+  def _setM_leftMouseButton(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DXrVirtualMouse::m_leftMouseButton'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_leftMouseButton', value, bool)
+    #  writes the data member bool QQuick3DXrVirtualMouse::m_leftMouseButton
+    self.uglySide.call(
+        'ritual_set_22QQuick3DXrVirtualMouse17m_leftMouseButton', value,
+    )
+
+  @m_middleMouseButton.SET
+  def _setM_middleMouseButton(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DXrVirtualMouse::m_middleMouseButton'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_middleMouseButton', value, bool)
+    #  writes the data member bool
+    #      QQuick3DXrVirtualMouse::m_middleMouseButton
+    self.uglySide.call(
+        'ritual_set_22QQuick3DXrVirtualMouse19m_middleMouseButton', value,
+    )
+
+  @m_scrollWheelX.SET
+  def _setM_scrollWheelX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DXrVirtualMouse::m_scrollWheelX'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_scrollWheelX', value, int, float)
+    #  writes the data member float QQuick3DXrVirtualMouse::m_scrollWheelX
+    self.uglySide.call(
+        'ritual_set_22QQuick3DXrVirtualMouse14m_scrollWheelX', value,
+    )
+
+  @m_scrollWheelY.SET
+  def _setM_scrollWheelY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DXrVirtualMouse::m_scrollWheelY'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_scrollWheelY', value, int, float)
+    #  writes the data member float QQuick3DXrVirtualMouse::m_scrollWheelY
+    self.uglySide.call(
+        'ritual_set_22QQuick3DXrVirtualMouse14m_scrollWheelY', value,
+    )
+
+  @m_scrollTimerInterval.SET
+  def _setM_scrollTimerInterval(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuick3DXrVirtualMouse::m_scrollTimerInterval'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_scrollTimerInterval', value, int)
+    #  writes the data member int
+    #      QQuick3DXrVirtualMouse::m_scrollTimerInterval
+    self.uglySide.call(
+        'ritual_set_22QQuick3DXrVirtualMouse21m_scrollTimerInterval', value,
+    )
+
+  @m_scrollPixelDelta.SET
+  def _setM_scrollPixelDelta(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DXrVirtualMouse::m_scrollPixelDelta'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_scrollPixelDelta', value, int)
+    #  writes the data member int QQuick3DXrVirtualMouse::m_scrollPixelDelta
+    self.uglySide.call(
+        'ritual_set_22QQuick3DXrVirtualMouse18m_scrollPixelDelta', value,
+    )
+
+  @m_source.SET
+  def _setM_source(self, value: QQuick3DNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DNode *
+    QQuick3DXrVirtualMouse::m_source'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DNode
+    if not isinstance(value, (QQuick3DNode, NoneType)):
+      raise TypeException('m_source', value, QQuick3DNode, NoneType)
+    #  writes the data member QQuick3DNode * QQuick3DXrVirtualMouse::m_source
+    self.uglySide.call(
+        'ritual_set_22QQuick3DXrVirtualMouse8m_source',
+        self._addressOf(value),
+    )
+
+  @m_view.SET
+  def _setM_view(self, value: QQuick3DXrView) -> None:
+    """
+    Writes Qt's data member 'QQuick3DXrView *
+    QQuick3DXrVirtualMouse::m_view'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DXrView
+    if not isinstance(value, (QQuick3DXrView, NoneType)):
+      raise TypeException('m_view', value, QQuick3DXrView, NoneType)
+    #  writes the data member QQuick3DXrView * QQuick3DXrVirtualMouse::m_view
+    self.uglySide.call(
+        'ritual_set_22QQuick3DXrVirtualMouse6m_view', self._addressOf(value),
+    )
+
+  @m_enabled.SET
+  def _setM_enabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DXrVirtualMouse::m_enabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enabled', value, bool)
+    #  writes the data member bool QQuick3DXrVirtualMouse::m_enabled
+    self.uglySide.call(
+        'ritual_set_22QQuick3DXrVirtualMouse9m_enabled', value,
+    )
 
   @overload(bool)
   def setRightMouseButton(self, rightMouseButton: bool) -> None:

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -41,7 +43,9 @@ class DomSlots(CuteMixin, metaclass=MetaCute):
   Every function of Qt's DomSlots that has a ritual and that Python can call
   so far, 6 names in all: 'read', 'write', 'elementSignal',
   'setElementSignal', 'elementSlot', 'setElementSlot'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's DomSlots that
+  Python can read are attributes, 3 in all: 'm_children', 'm_signal',
+  'm_slot'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,12 +87,50 @@ class DomSlots(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomSlots, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_children = Field()
+  m_signal = Field()
+  m_slot = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.GET
+  def _getM_children(self) -> int:
+    """
+    Reads Qt's data member 'uint DomSlots::m_children'.
+    """
+    #  reads the data member uint DomSlots::m_children
+    return self.uglySide.call('ritual_get_8DomSlots10m_children')
+
+  @m_signal.GET
+  def _getM_signal(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList DomSlots::m_signal' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this DomSlots. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList DomSlots::m_signal
+    address = self.uglySide.call('ritual_get_8DomSlots8m_signal')
+    return QStringList._cuteInside(address, self)
+
+  @m_slot.GET
+  def _getM_slot(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList DomSlots::m_slot' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this DomSlots. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList DomSlots::m_slot
+    address = self.uglySide.call('ritual_get_8DomSlots6m_slot')
+    return QStringList._cuteInside(address, self)
 
   def elementSignal(self) -> QStringList:
     """
@@ -125,6 +167,43 @@ class DomSlots(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.SET
+  def _setM_children(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint DomSlots::m_children'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_children', value, int)
+    #  writes the data member uint DomSlots::m_children
+    self.uglySide.call('ritual_set_8DomSlots10m_children', value)
+
+  @m_signal.SET
+  def _setM_signal(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList DomSlots::m_signal'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_signal', value, QStringList)
+    #  writes the data member QStringList DomSlots::m_signal
+    self.uglySide.call('ritual_set_8DomSlots8m_signal', self._valueOf(value))
+
+  @m_slot.SET
+  def _setM_slot(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList DomSlots::m_slot'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_slot', value, QStringList)
+    #  writes the data member QStringList DomSlots::m_slot
+    self.uglySide.call('ritual_set_8DomSlots6m_slot', self._valueOf(value))
 
   @overload(QStringList)
   def setElementSignal(self, a: QStringList) -> None:

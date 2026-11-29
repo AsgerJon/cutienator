@@ -19,3 +19,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN21QBufferCaptureForeignD1Ev(QBufferCaptureForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QBufferCaptureForeign::QBufferCaptureForeign()
+extern "C" Q_DECL_EXPORT
+QBufferCaptureForeign *ritual_ZN21QBufferCaptureForeignC1Ev() {
+  return new QBufferCaptureForeign();
+}
+
+//  QBufferCaptureForeign::QBufferCaptureForeign(const QBufferCaptureForeign
+//      &other)
+extern "C" Q_DECL_EXPORT
+QBufferCaptureForeign *ritual_ZN21QBufferCaptureForeignC1ERKS_(
+    const QBufferCaptureForeign *other) {
+  return new QBufferCaptureForeign(*other);
+}

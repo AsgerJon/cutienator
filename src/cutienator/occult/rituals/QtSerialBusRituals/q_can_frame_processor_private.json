@@ -20,6 +20,30 @@
     "ritual_ZN25QCanFrameProcessorPrivateD1Ev": ["nothing", "address"],
     "ritual_drop_QCanFrameProcessorPrivate__std_optional_QtCanBus_UniqueId": [
       "nothing", "address"
+    ],
+    "ritual_ZN25QCanFrameProcessorPrivateC1Ev": ["address"],
+    "ritual_ZN25QCanFrameProcessorPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_25QCanFrameProcessorPrivate5error": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_25QCanFrameProcessorPrivate5error": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_25QCanFrameProcessorPrivate11errorString": [
+      "text", "address"
+    ],
+    "ritual_set_25QCanFrameProcessorPrivate11errorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_25QCanFrameProcessorPrivate8warnings": ["address", "address"],
+    "ritual_set_25QCanFrameProcessorPrivate8warnings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QCanFrameProcessorPrivate14uidDescription": [
+      "address", "address"
+    ],
+    "ritual_set_25QCanFrameProcessorPrivate14uidDescription": [
+      "nothing", "address", "address"
     ]
   }
 }

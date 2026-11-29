@@ -31,3 +31,23 @@ void ritual_ZN49QQuickFileNameFilterQuickDialogs2QuickImplForeignD1Ev(
     QQuickFileNameFilterQuickDialogs2QuickImplForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickFileNameFilterQuickDialogs2QuickImplForeign::QQuickFileNameFilterQu
+//      ickDialogs2QuickImplForeign()
+extern "C" Q_DECL_EXPORT
+QQuickFileNameFilterQuickDialogs2QuickImplForeign *ritual_ZN49QQuickFileNameFilterQuickDialogs2QuickImplForeignC1Ev() {
+  return new QQuickFileNameFilterQuickDialogs2QuickImplForeign();
+}
+
+//  QQuickFileNameFilterQuickDialogs2QuickImplForeign::QQuickFileNameFilterQu
+//      ickDialogs2QuickImplForeign(const
+//      QQuickFileNameFilterQuickDialogs2QuickImplForeign &other)
+extern "C" Q_DECL_EXPORT
+QQuickFileNameFilterQuickDialogs2QuickImplForeign *ritual_ZN49QQuickFileNameFilterQuickDialogs2QuickImplForeignC1ERKS_(
+    const QQuickFileNameFilterQuickDialogs2QuickImplForeign *other) {
+  return new QQuickFileNameFilterQuickDialogs2QuickImplForeign(*other);
+}

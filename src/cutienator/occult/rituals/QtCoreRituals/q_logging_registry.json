@@ -21,6 +21,10 @@
     "ritual_ZN16QLoggingRegistry11updateRulesEv": ["nothing", "address"],
     "ritual_ZN16QLoggingRegistry21defaultCategoryFilterEP16QLoggingCategory": [
       "nothing", "address"
+    ],
+    "ritual_get_16QLoggingRegistry14categoryFilter": ["address", "address"],
+    "ritual_set_16QLoggingRegistry14categoryFilter": [
+      "nothing", "address", "address"
     ]
   }
 }

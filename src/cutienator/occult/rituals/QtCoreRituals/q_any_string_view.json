@@ -97,6 +97,9 @@
     "ritual_ZN14QAnyStringViewC1IPKDsLb1EEERKT_": ["address", "address"],
     "ritual_ZN14QAnyStringViewC2ILb0EEE20QBasicUtf8StringViewIXT_EE": [
       "address", "address"
-    ]
+    ],
+    "ritual_ZN14QAnyStringViewC1ERKS_": ["address", "text"],
+    "ritual_get_14QAnyStringView6m_size": ["size_t", "address"],
+    "ritual_set_14QAnyStringView6m_size": ["nothing", "address", "size_t"]
   }
 }

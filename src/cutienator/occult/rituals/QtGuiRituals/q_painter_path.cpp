@@ -783,3 +783,59 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QPainterPath(QList<QPainterPath> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPainterPathPrivate * QPainterPath::d_ptr
+extern "C" Q_DECL_EXPORT
+QPainterPathPrivate *ritual_get_12QPainterPath5d_ptr(QPainterPath *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QPainterPathPrivate * QPainterPath::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QPainterPath5d_ptr(
+    QPainterPath *self,
+    QPainterPathPrivate *value) {
+  self->d_ptr = value;
+}
+
+//  QList<QPainterPath::ElementType>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QPainterPath::ElementType> *ritual_list_make_QPainterPath__ElementType() {
+  return new QList<QPainterPath::ElementType>();
+}
+
+//  void QList<QPainterPath::ElementType>::append(const
+//      QPainterPath::ElementType &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QPainterPath__ElementType(
+    QList<QPainterPath::ElementType> *self,
+    QPainterPath::ElementType element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QPainterPath::ElementType>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QPainterPath__ElementType(
+    const QList<QPainterPath::ElementType> *self) {
+  return self->size();
+}
+
+//  const QPainterPath::ElementType
+//      &QList<QPainterPath::ElementType>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QPainterPath::ElementType ritual_list_at_QPainterPath__ElementType(
+    const QList<QPainterPath::ElementType> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QPainterPath::ElementType>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QPainterPath__ElementType(
+    QList<QPainterPath::ElementType> *self) {
+  delete self;
+}

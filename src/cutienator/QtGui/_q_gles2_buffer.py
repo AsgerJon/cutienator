@@ -14,9 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
+from ..occult import Rituals
 from . import QRhiBuffer
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -37,7 +42,10 @@ class QGles2Buffer(QRhiBuffer):
   Every function of Qt's QGles2Buffer that has a ritual and that Python can
   call so far, 4 names in all: 'destroy', 'create', 'nativeBuffer',
   'endFullDynamicBufferUpdateForCurrentFrame'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QGles2Buffer that Python can read are attributes, 5 in all:
+  'nonZeroSize', 'buffer', 'targetForDataOps', 'data', 'usageState'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,8 +112,8 @@ class QGles2Buffer(QRhiBuffer):
     What exists
     -----------
 
-    No function of Qt's QGles2Buffer::UsageState yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QGles2Buffer::UsageState yet. It can be made from
+    Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -113,6 +121,9 @@ class QGles2Buffer(QRhiBuffer):
     - Qt's 'QGles2Buffer::UsageState::~UsageState()': the destructor: Python
       removes its C++ QGles2Buffer::UsageState by it, and has no other use
       for it.
+    - Qt's 'reads the data member Access QGles2Buffer::UsageState::access':
+      gives the enum 'QGles2Buffer::Access', whose class cannot be named
+      here.
 
     What to expect
     --------------
@@ -169,9 +180,60 @@ class QGles2Buffer(QRhiBuffer):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> UsageState:
+      """
+      Gives a new QGles2Buffer::UsageState made by Qt's copy constructor: a
+      C++ QGles2Buffer::UsageState of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QGles2Buffer.UsageState(self)
+
+    def __deepcopy__(self, memo: dict) -> UsageState:
+      """As '__copy__': C++ copies a QGles2Buffer::UsageState whole."""
+      return QGles2Buffer.UsageState(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QGles2Buffer::UsageState::UsageState()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qgles2buffer-usagestate.html#UsageState
+      """
+      #  QGles2Buffer::UsageState::UsageState()
+      self._noteCreation(QGles2Buffer.UsageState, lambda: Rituals.call(
+          'ritual_ZN12QGles2Buffer10UsageStateC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QGles2Buffer.UsageState) -> None:
+      """
+      Notes what was given, for Qt's
+      'QGles2Buffer::UsageState::UsageState(const QGles2Buffer::UsageState
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qgles2buffer-usagestate.html#UsageState
+
+      Parameters
+      ----------
+
+      other : QGles2Buffer.UsageState
+        Passed on as a value: Qt reads the C++ QGles2Buffer::UsageState,
+        which stays Python's own.
+      """
+      #  QGles2Buffer::UsageState::UsageState(const QGles2Buffer::UsageState
+      #      &other)
+      self._noteCreation(QGles2Buffer.UsageState, lambda: Rituals.call(
+          'ritual_ZN12QGles2Buffer10UsageStateC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -215,6 +277,16 @@ class QGles2Buffer(QRhiBuffer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGles2Buffer, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  nonZeroSize = Field()
+  buffer = Field()
+  targetForDataOps = Field()
+  data = Field()
+  usageState = Field()
 
   #  Virtual Variables
 
@@ -222,9 +294,118 @@ class QGles2Buffer(QRhiBuffer):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @nonZeroSize.GET
+  def _getNonZeroSize(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QGles2Buffer::nonZeroSize'.
+    """
+    #  reads the data member quint32 QGles2Buffer::nonZeroSize
+    return self.uglySide.call('ritual_get_12QGles2Buffer11nonZeroSize')
+
+  @buffer.GET
+  def _getBuffer(self) -> int:
+    """
+    Reads Qt's data member 'GLuint QGles2Buffer::buffer'.
+    """
+    #  reads the data member GLuint QGles2Buffer::buffer
+    return self.uglySide.call('ritual_get_12QGles2Buffer6buffer')
+
+  @targetForDataOps.GET
+  def _getTargetForDataOps(self) -> int:
+    """
+    Reads Qt's data member 'GLenum QGles2Buffer::targetForDataOps'.
+    """
+    #  reads the data member GLenum QGles2Buffer::targetForDataOps
+    return self.uglySide.call('ritual_get_12QGles2Buffer16targetForDataOps')
+
+  @data.GET
+  def _getData(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QGles2Buffer::data' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QGles2Buffer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray QGles2Buffer::data
+    address = self.uglySide.call('ritual_get_12QGles2Buffer4data')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @usageState.GET
+  def _getUsageState(self) -> UsageState:
+    """
+    Reads Qt's data member 'QGles2Buffer::UsageState
+    QGles2Buffer::usageState' in place: what it gives stands for the member
+    itself, and a change made through it changes this QGles2Buffer. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member UsageState QGles2Buffer::usageState
+    address = self.uglySide.call('ritual_get_12QGles2Buffer10usageState')
+    return QGles2Buffer.UsageState._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @nonZeroSize.SET
+  def _setNonZeroSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QGles2Buffer::nonZeroSize'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('nonZeroSize', value, int)
+    #  writes the data member quint32 QGles2Buffer::nonZeroSize
+    self.uglySide.call('ritual_set_12QGles2Buffer11nonZeroSize', value)
+
+  @buffer.SET
+  def _setBuffer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint QGles2Buffer::buffer'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('buffer', value, int)
+    #  writes the data member GLuint QGles2Buffer::buffer
+    self.uglySide.call('ritual_set_12QGles2Buffer6buffer', value)
+
+  @targetForDataOps.SET
+  def _setTargetForDataOps(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLenum QGles2Buffer::targetForDataOps'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('targetForDataOps', value, int)
+    #  writes the data member GLenum QGles2Buffer::targetForDataOps
+    self.uglySide.call('ritual_set_12QGles2Buffer16targetForDataOps', value)
+
+  @data.SET
+  def _setData(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QGles2Buffer::data'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('data', value, QByteArray)
+    #  writes the data member QByteArray QGles2Buffer::data
+    self.uglySide.call(
+        'ritual_set_12QGles2Buffer4data', self._valueOf(value),
+    )
+
+  @usageState.SET
+  def _setUsageState(self, value: UsageState) -> None:
+    """
+    Writes Qt's data member 'QGles2Buffer::UsageState
+    QGles2Buffer::usageState'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QGles2Buffer.UsageState):
+      raise TypeException('usageState', value, QGles2Buffer.UsageState)
+    #  writes the data member UsageState QGles2Buffer::usageState
+    self.uglySide.call(
+        'ritual_set_12QGles2Buffer10usageState', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

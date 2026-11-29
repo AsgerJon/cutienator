@@ -90,3 +90,107 @@ void ritual_ZN23QQuickParticleGroupData15prepareRecyclerEP18QQuickParticleData(
     QQuickParticleData *d) {
   self->prepareRecycler(d);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QQuickParticleGroupData::QQuickParticleGroupData(const
+//      QQuickParticleGroupData &other)
+extern "C" Q_DECL_EXPORT
+QQuickParticleGroupData *ritual_ZN23QQuickParticleGroupDataC1ERKS_(
+    const QQuickParticleGroupData *other) {
+  return new QQuickParticleGroupData(*other);
+}
+
+//  reads the data member const ID QQuickParticleGroupData::index
+extern "C" Q_DECL_EXPORT
+QQuickParticleGroupData::ID ritual_get_23QQuickParticleGroupData5index(
+    QQuickParticleGroupData *self) {
+  return self->index;
+}
+
+//  reads the data member QList<QQuickParticleData *>
+//      QQuickParticleGroupData::data
+extern "C" Q_DECL_EXPORT
+QList<QQuickParticleData *> *ritual_get_23QQuickParticleGroupData4data(
+    QQuickParticleGroupData *self) {
+  return &self->data;
+}
+
+//  writes the data member QList<QQuickParticleData *>
+//      QQuickParticleGroupData::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickParticleGroupData4data(
+    QQuickParticleGroupData *self,
+    const QList<QQuickParticleData *> *value) {
+  self->data = *value;
+}
+
+//  reads the data member QQuickParticleDataHeap
+//      QQuickParticleGroupData::dataHeap
+extern "C" Q_DECL_EXPORT
+QQuickParticleDataHeap *ritual_get_23QQuickParticleGroupData8dataHeap(
+    QQuickParticleGroupData *self) {
+  return &self->dataHeap;
+}
+
+//  writes the data member QQuickParticleDataHeap
+//      QQuickParticleGroupData::dataHeap
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickParticleGroupData8dataHeap(
+    QQuickParticleGroupData *self,
+    const QQuickParticleDataHeap *value) {
+  self->dataHeap = *value;
+}
+
+//  reads the data member int QQuickParticleGroupData::m_size
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QQuickParticleGroupData6m_size(
+    QQuickParticleGroupData *self) {
+  return self->m_size;
+}
+
+//  writes the data member int QQuickParticleGroupData::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickParticleGroupData6m_size(
+    QQuickParticleGroupData *self,
+    int value) {
+  self->m_size = value;
+}
+
+//  reads the data member QQuickParticleSystem *
+//      QQuickParticleGroupData::m_system
+extern "C" Q_DECL_EXPORT
+QQuickParticleSystem *ritual_get_23QQuickParticleGroupData8m_system(
+    QQuickParticleGroupData *self) {
+  return self->m_system;
+}
+
+//  writes the data member QQuickParticleSystem *
+//      QQuickParticleGroupData::m_system
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickParticleGroupData8m_system(
+    QQuickParticleGroupData *self,
+    QQuickParticleSystem *value) {
+  self->m_system = value;
+}
+
+//  reads the data member QList<QQuickParticleData *>
+//      QQuickParticleGroupData::m_latestAliveParticles
+extern "C" Q_DECL_EXPORT
+QList<QQuickParticleData *> *ritual_get_23QQuickParticleGroupData22m_latestAliveParticles(
+    QQuickParticleGroupData *self) {
+  return &self->m_latestAliveParticles;
+}
+
+//  writes the data member QList<QQuickParticleData *>
+//      QQuickParticleGroupData::m_latestAliveParticles
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickParticleGroupData22m_latestAliveParticles(
+    QQuickParticleGroupData *self,
+    const QList<QQuickParticleData *> *value) {
+  self->m_latestAliveParticles = *value;
+}

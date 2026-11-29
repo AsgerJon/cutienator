@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DInput
 
@@ -39,7 +42,9 @@ class QAxisPrivate(Qt3DCore.QNodePrivate):
 
   Every function of Qt's Qt3DInput::QAxisPrivate that has a ritual and that
   Python can call so far, 2 names in all: 'q_func', 'setValue'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DInput::QAxisPrivate that Python can read are attributes, 2 in all:
+  'm_inputs', 'm_value'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,6 +87,13 @@ class QAxisPrivate(Qt3DCore.QNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::QAxisPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_inputs = Field()
+  m_value = Field()
 
   #  Virtual Variables
 
@@ -89,9 +101,61 @@ class QAxisPrivate(Qt3DCore.QNodePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_inputs.GET
+  def _getM_inputs(self) -> QList[Qt3DInput.QAbstractAxisInput]:
+    """
+    Reads Qt's data member 'QList<Qt3DInput::QAbstractAxisInput *>
+    Qt3DInput::QAxisPrivate::m_inputs' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    Qt3DInput::QAxisPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QAbstractAxisInput *>
+    #      Qt3DInput::QAxisPrivate::m_inputs
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput12QAxisPrivate8m_inputs',
+    )
+    return QList[Qt3DInput.QAbstractAxisInput]._cuteInside(address, self)
+
+  @m_value.GET
+  def _getM_value(self) -> float:
+    """
+    Reads Qt's data member 'float Qt3DInput::QAxisPrivate::m_value'.
+    """
+    #  reads the data member float Qt3DInput::QAxisPrivate::m_value
+    return self.uglySide.call('ritual_get_9Qt3DInput12QAxisPrivate7m_value')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_inputs.SET
+  def _setM_inputs(self, value: QList[Qt3DInput.QAbstractAxisInput]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DInput::QAbstractAxisInput *>
+    Qt3DInput::QAxisPrivate::m_inputs'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DInput.QAbstractAxisInput](value)
+    if not isinstance(value, QList[Qt3DInput.QAbstractAxisInput]):
+      raise TypeException(
+          'm_inputs', value, QList[Qt3DInput.QAbstractAxisInput])
+    #  writes the data member QList<QAbstractAxisInput *>
+    #      Qt3DInput::QAxisPrivate::m_inputs
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput12QAxisPrivate8m_inputs', self._valueOf(value),
+    )
+
+  @m_value.SET
+  def _setM_value(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Qt3DInput::QAxisPrivate::m_value'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_value', value, int, float)
+    #  writes the data member float Qt3DInput::QAxisPrivate::m_value
+    self.uglySide.call('ritual_set_9Qt3DInput12QAxisPrivate7m_value', value)
 
   @overload(float)
   def setValue(self, value: float) -> None:

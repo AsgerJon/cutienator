@@ -15,12 +15,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from . import QPainter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from . import QPen
 else:
@@ -28,6 +30,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QPen = WAIT['QPen']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class Stroker(CuteMixin, metaclass=MetaCute):
@@ -40,7 +46,10 @@ class Stroker(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QPdf::Stroker that has a ritual and that Python can
   call so far, 1 name in all: 'setPen'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QPdf::Stroker that Python can read are attributes, 5 in
+  all: 'stream', 'first', 'matrix', 'cosmeticPen', 'stroker'; see the section
+  'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -80,6 +89,16 @@ class Stroker(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPdf::Stroker, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  stream = Field()
+  first = Field()
+  matrix = Field()
+  cosmeticPen = Field()
+  stroker = Field()
 
   #  Virtual Variables
 
@@ -87,9 +106,119 @@ class Stroker(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @stream.GET
+  def _getStream(self) -> Optional[QPdf.ByteStream]:
+    """
+    Reads Qt's data member 'QPdf::ByteStream * QPdf::Stroker::stream'.
+    """
+    #  reads the data member ByteStream * QPdf::Stroker::stream
+    address = self.uglySide.call('ritual_get_4QPdf7Stroker6stream')
+    return QPdf.ByteStream._cuteAt(address)
+
+  @first.GET
+  def _getFirst(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPdf::Stroker::first'.
+    """
+    #  reads the data member bool QPdf::Stroker::first
+    return self.uglySide.call('ritual_get_4QPdf7Stroker5first')
+
+  @matrix.GET
+  def _getMatrix(self) -> QTransform:
+    """
+    Reads Qt's data member 'QTransform QPdf::Stroker::matrix' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QPdf::Stroker. It keeps this object alive while it is held.
+    """
+    #  reads the data member QTransform QPdf::Stroker::matrix
+    address = self.uglySide.call('ritual_get_4QPdf7Stroker6matrix')
+    from . import QTransform
+    return QTransform._cuteInside(address, self)
+
+  @cosmeticPen.GET
+  def _getCosmeticPen(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPdf::Stroker::cosmeticPen'.
+    """
+    #  reads the data member bool QPdf::Stroker::cosmeticPen
+    return self.uglySide.call('ritual_get_4QPdf7Stroker11cosmeticPen')
+
+  @stroker.GET
+  def _getStroker(self) -> Optional[QStrokerOps]:
+    """
+    Reads Qt's data member 'QStrokerOps * QPdf::Stroker::stroker'.
+    """
+    #  reads the data member QStrokerOps * QPdf::Stroker::stroker
+    address = self.uglySide.call('ritual_get_4QPdf7Stroker7stroker')
+    from . import QStrokerOps
+    return QStrokerOps._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @stream.SET
+  def _setStream(self, value: QPdf.ByteStream) -> None:
+    """
+    Writes Qt's data member 'QPdf::ByteStream * QPdf::Stroker::stream'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QPdf.ByteStream, NoneType)):
+      raise TypeException('stream', value, QPdf.ByteStream, NoneType)
+    #  writes the data member ByteStream * QPdf::Stroker::stream
+    self.uglySide.call(
+        'ritual_set_4QPdf7Stroker6stream', self._addressOf(value),
+    )
+
+  @first.SET
+  def _setFirst(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPdf::Stroker::first'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('first', value, bool)
+    #  writes the data member bool QPdf::Stroker::first
+    self.uglySide.call('ritual_set_4QPdf7Stroker5first', value)
+
+  @matrix.SET
+  def _setMatrix(self, value: QTransform) -> None:
+    """
+    Writes Qt's data member 'QTransform QPdf::Stroker::matrix'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QTransform
+    if not isinstance(value, QTransform):
+      raise TypeException('matrix', value, QTransform)
+    #  writes the data member QTransform QPdf::Stroker::matrix
+    self.uglySide.call(
+        'ritual_set_4QPdf7Stroker6matrix', self._valueOf(value),
+    )
+
+  @cosmeticPen.SET
+  def _setCosmeticPen(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPdf::Stroker::cosmeticPen'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('cosmeticPen', value, bool)
+    #  writes the data member bool QPdf::Stroker::cosmeticPen
+    self.uglySide.call('ritual_set_4QPdf7Stroker11cosmeticPen', value)
+
+  @stroker.SET
+  def _setStroker(self, value: QStrokerOps) -> None:
+    """
+    Writes Qt's data member 'QStrokerOps * QPdf::Stroker::stroker'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QStrokerOps
+    if not isinstance(value, (QStrokerOps, NoneType)):
+      raise TypeException('stroker', value, QStrokerOps, NoneType)
+    #  writes the data member QStrokerOps * QPdf::Stroker::stroker
+    self.uglySide.call(
+        'ritual_set_4QPdf7Stroker7stroker', self._addressOf(value),
+    )
 
   @overload(QPen, QPainter.RenderHints)
   def setPen(self, pen: QPen, hints: QPainter.RenderHints) -> None:

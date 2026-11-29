@@ -24,6 +24,16 @@
     ],
     "ritual_take_QDBusAdaptorConnector": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_21QDBusAdaptorConnector8adaptors": ["address", "address"],
+    "ritual_set_21QDBusAdaptorConnector8adaptors": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QDBusAdaptorConnector16waitingForPolish": [
+      "bool", "address"
+    ],
+    "ritual_set_21QDBusAdaptorConnector16waitingForPolish": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -37,6 +37,26 @@
     "ritual_ZN19HeightFieldGeometry14extentsChangedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN19HeightFieldGeometry10updateDataEv": ["nothing", "address"]
+    "ritual_ZN19HeightFieldGeometry10updateDataEv": ["nothing", "address"],
+    "ritual_get_19HeightFieldGeometry9m_extents": ["address", "address"],
+    "ritual_set_19HeightFieldGeometry9m_extents": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19HeightFieldGeometry17m_heightMapSource": [
+      "address", "address"
+    ],
+    "ritual_set_19HeightFieldGeometry17m_heightMapSource": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19HeightFieldGeometry15m_smoothShading": ["bool", "address"],
+    "ritual_set_19HeightFieldGeometry15m_smoothShading": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19HeightFieldGeometry22m_extentsSetExplicitly": [
+      "bool", "address"
+    ],
+    "ritual_set_19HeightFieldGeometry22m_extentsSetExplicitly": [
+      "nothing", "address", "bool"
+    ]
   }
 }

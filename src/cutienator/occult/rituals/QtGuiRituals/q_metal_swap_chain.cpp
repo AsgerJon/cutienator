@@ -259,3 +259,107 @@ bool ritual_take_QMetalSwapChain(
 }
 
 #endif  // QT_CONFIG(metal)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(metal)
+
+//  reads the data member QWindow * QMetalSwapChain::window
+extern "C" Q_DECL_EXPORT
+QWindow *ritual_get_15QMetalSwapChain6window(QMetalSwapChain *self) {
+  return self->window;
+}
+
+//  writes the data member QWindow * QMetalSwapChain::window
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMetalSwapChain6window(
+    QMetalSwapChain *self,
+    QWindow *value) {
+  self->window = value;
+}
+
+//  reads the data member QSize QMetalSwapChain::pixelSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_15QMetalSwapChain9pixelSize(QMetalSwapChain *self) {
+  return &self->pixelSize;
+}
+
+//  writes the data member QSize QMetalSwapChain::pixelSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMetalSwapChain9pixelSize(
+    QMetalSwapChain *self,
+    const QSize *value) {
+  self->pixelSize = *value;
+}
+
+//  reads the data member int QMetalSwapChain::currentFrameSlot
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QMetalSwapChain16currentFrameSlot(QMetalSwapChain *self) {
+  return self->currentFrameSlot;
+}
+
+//  writes the data member int QMetalSwapChain::currentFrameSlot
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMetalSwapChain16currentFrameSlot(
+    QMetalSwapChain *self,
+    int value) {
+  self->currentFrameSlot = value;
+}
+
+//  reads the data member int QMetalSwapChain::frameCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QMetalSwapChain10frameCount(QMetalSwapChain *self) {
+  return self->frameCount;
+}
+
+//  writes the data member int QMetalSwapChain::frameCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMetalSwapChain10frameCount(
+    QMetalSwapChain *self,
+    int value) {
+  self->frameCount = value;
+}
+
+//  reads the data member int QMetalSwapChain::samples
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QMetalSwapChain7samples(QMetalSwapChain *self) {
+  return self->samples;
+}
+
+//  writes the data member int QMetalSwapChain::samples
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMetalSwapChain7samples(QMetalSwapChain *self, int value) {
+  self->samples = value;
+}
+
+//  reads the data member QMetalRenderBuffer * QMetalSwapChain::ds
+extern "C" Q_DECL_EXPORT
+QMetalRenderBuffer *ritual_get_15QMetalSwapChain2ds(QMetalSwapChain *self) {
+  return self->ds;
+}
+
+//  writes the data member QMetalRenderBuffer * QMetalSwapChain::ds
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMetalSwapChain2ds(
+    QMetalSwapChain *self,
+    QMetalRenderBuffer *value) {
+  self->ds = value;
+}
+
+//  reads the data member QMetalSwapChainData * QMetalSwapChain::d
+extern "C" Q_DECL_EXPORT
+QMetalSwapChainData *ritual_get_15QMetalSwapChain1d(QMetalSwapChain *self) {
+  return self->d;
+}
+
+//  writes the data member QMetalSwapChainData * QMetalSwapChain::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMetalSwapChain1d(
+    QMetalSwapChain *self,
+    QMetalSwapChainData *value) {
+  self->d = value;
+}
+
+#endif  // QT_CONFIG(metal)

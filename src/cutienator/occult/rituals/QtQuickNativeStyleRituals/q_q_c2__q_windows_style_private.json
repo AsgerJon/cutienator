@@ -10,6 +10,42 @@
     ],
     "ritual_ZN4QQC220QWindowsStylePrivate16devicePixelRatioEPK7QWindow": [
       "double", "address"
+    ],
+    "ritual_get_4QQC220QWindowsStylePrivate12menuBarTimer": [
+      "int", "address"
+    ],
+    "ritual_set_4QQC220QWindowsStylePrivate12menuBarTimer": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC220QWindowsStylePrivate19inactiveCaptionText": [
+      "address", "address"
+    ],
+    "ritual_set_4QQC220QWindowsStylePrivate19inactiveCaptionText": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QQC220QWindowsStylePrivate18activeCaptionColor": [
+      "address", "address"
+    ],
+    "ritual_set_4QQC220QWindowsStylePrivate18activeCaptionColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QQC220QWindowsStylePrivate26activeGradientCaptionColor": [
+      "address", "address"
+    ],
+    "ritual_set_4QQC220QWindowsStylePrivate26activeGradientCaptionColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QQC220QWindowsStylePrivate20inactiveCaptionColor": [
+      "address", "address"
+    ],
+    "ritual_set_4QQC220QWindowsStylePrivate20inactiveCaptionColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QQC220QWindowsStylePrivate28inactiveGradientCaptionColor": [
+      "address", "address"
+    ],
+    "ritual_set_4QQC220QWindowsStylePrivate28inactiveGradientCaptionColor": [
+      "nothing", "address", "address"
     ]
   }
 }

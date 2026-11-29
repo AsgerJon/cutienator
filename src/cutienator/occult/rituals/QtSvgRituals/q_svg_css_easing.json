@@ -12,6 +12,12 @@
     "ritual_ZNK13QSvgCssEasing14easingFunctionEv": [
       "unsigned char", "address"
     ],
-    "ritual_take_QSvgCssEasing": ["bool", "address", "chars", "address"]
+    "ritual_take_QSvgCssEasing": ["bool", "address", "chars", "address"],
+    "ritual_get_13QSvgCssEasing16m_easingFunction": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_13QSvgCssEasing16m_easingFunction": [
+      "nothing", "address", "unsigned char"
+    ]
   }
 }

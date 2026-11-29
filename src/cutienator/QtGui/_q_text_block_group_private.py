@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QTextObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -49,7 +52,9 @@ class QTextBlockGroupPrivate(QTextObjectPrivate):
 
   Every function of Qt's QTextBlockGroupPrivate that has a ritual and that
   Python can call so far, 2 names in all: 'q_func', 'markBlocksDirty'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QTextBlockGroupPrivate that Python can read are attributes, 1 in all:
+  'blocks'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,6 +99,12 @@ class QTextBlockGroupPrivate(QTextObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTextBlockGroupPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  blocks = Field()
 
   #  Virtual Variables
 
@@ -101,9 +112,41 @@ class QTextBlockGroupPrivate(QTextObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @blocks.GET
+  def _getBlocks(self) -> QList[QTextBlock]:
+    """
+    Reads Qt's data member 'QTextBlockGroupPrivate::BlockList
+    QTextBlockGroupPrivate::blocks' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QTextBlockGroupPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member BlockList QTextBlockGroupPrivate::blocks
+    address = self.uglySide.call(
+        'ritual_get_22QTextBlockGroupPrivate6blocks',
+    )
+    from . import QTextBlock
+    return QList[QTextBlock]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @blocks.SET
+  def _setBlocks(self, value: QList[QTextBlock]) -> None:
+    """
+    Writes Qt's data member 'QTextBlockGroupPrivate::BlockList
+    QTextBlockGroupPrivate::blocks'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QTextBlock
+    if isinstance(value, (list, tuple)):
+      value = QList[QTextBlock](value)
+    if not isinstance(value, QList[QTextBlock]):
+      raise TypeException('blocks', value, QList[QTextBlock])
+    #  writes the data member BlockList QTextBlockGroupPrivate::blocks
+    self.uglySide.call(
+        'ritual_set_22QTextBlockGroupPrivate6blocks', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

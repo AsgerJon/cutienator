@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,6 +42,9 @@ class DefaultClause(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::DefaultClause that has a ritual and
   that Python can call so far, 2 names in all: 'firstSourceLocation',
   'lastSourceLocation'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQmlJS::AST::DefaultClause that Python can read
+  are attributes, 3 in all: 'statements', 'defaultToken', 'colonToken'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,12 +90,63 @@ class DefaultClause(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::DefaultClause, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  statements = Field()
+  defaultToken = Field()
+  colonToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @statements.GET
+  def _getStatements(self) -> Optional[QQmlJS.AST.StatementList]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::StatementList *
+    QQmlJS::AST::DefaultClause::statements'.
+    """
+    #  reads the data member StatementList *
+    #      QQmlJS::AST::DefaultClause::statements
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST13DefaultClause10statements',
+    )
+    return QQmlJS.AST.StatementList._cuteAt(address)
+
+  @defaultToken.GET
+  def _getDefaultToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::DefaultClause::defaultToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::DefaultClause. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::DefaultClause::defaultToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST13DefaultClause12defaultToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @colonToken.GET
+  def _getColonToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::DefaultClause::colonToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::DefaultClause. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::DefaultClause::colonToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST13DefaultClause10colonToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -141,6 +197,55 @@ class DefaultClause(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @statements.SET
+  def _setStatements(self, value: QQmlJS.AST.StatementList) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::StatementList *
+    QQmlJS::AST::DefaultClause::statements'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.StatementList, NoneType)):
+      raise TypeException(
+          'statements', value, QQmlJS.AST.StatementList, NoneType)
+    #  writes the data member StatementList *
+    #      QQmlJS::AST::DefaultClause::statements
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST13DefaultClause10statements',
+        self._addressOf(value),
+    )
+
+  @defaultToken.SET
+  def _setDefaultToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::DefaultClause::defaultToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('defaultToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::DefaultClause::defaultToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST13DefaultClause12defaultToken',
+        self._valueOf(value),
+    )
+
+  @colonToken.SET
+  def _setColonToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::DefaultClause::colonToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('colonToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::DefaultClause::colonToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST13DefaultClause10colonToken',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

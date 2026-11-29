@@ -257,3 +257,194 @@ void ritual_own_ZN13DocumentModel6Invoke6acceptEPNS_11NodeVisitorE(
     DocumentModel::NodeVisitor *visitor) {
   self->DocumentModel::Invoke::accept(visitor);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString DocumentModel::Invoke::type
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel6Invoke4type(
+    DocumentModel::Invoke *self) {
+  return new QString(self->type);
+}
+
+//  writes the data member QString DocumentModel::Invoke::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel6Invoke4type(
+    DocumentModel::Invoke *self,
+    const QString *value) {
+  self->type = *value;
+}
+
+//  reads the data member QString DocumentModel::Invoke::typeexpr
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel6Invoke8typeexpr(
+    DocumentModel::Invoke *self) {
+  return new QString(self->typeexpr);
+}
+
+//  writes the data member QString DocumentModel::Invoke::typeexpr
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel6Invoke8typeexpr(
+    DocumentModel::Invoke *self,
+    const QString *value) {
+  self->typeexpr = *value;
+}
+
+//  reads the data member QString DocumentModel::Invoke::src
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel6Invoke3src(DocumentModel::Invoke *self) {
+  return new QString(self->src);
+}
+
+//  writes the data member QString DocumentModel::Invoke::src
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel6Invoke3src(
+    DocumentModel::Invoke *self,
+    const QString *value) {
+  self->src = *value;
+}
+
+//  reads the data member QString DocumentModel::Invoke::srcexpr
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel6Invoke7srcexpr(
+    DocumentModel::Invoke *self) {
+  return new QString(self->srcexpr);
+}
+
+//  writes the data member QString DocumentModel::Invoke::srcexpr
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel6Invoke7srcexpr(
+    DocumentModel::Invoke *self,
+    const QString *value) {
+  self->srcexpr = *value;
+}
+
+//  reads the data member QString DocumentModel::Invoke::id
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel6Invoke2id(DocumentModel::Invoke *self) {
+  return new QString(self->id);
+}
+
+//  writes the data member QString DocumentModel::Invoke::id
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel6Invoke2id(
+    DocumentModel::Invoke *self,
+    const QString *value) {
+  self->id = *value;
+}
+
+//  reads the data member QString DocumentModel::Invoke::idLocation
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel6Invoke10idLocation(
+    DocumentModel::Invoke *self) {
+  return new QString(self->idLocation);
+}
+
+//  writes the data member QString DocumentModel::Invoke::idLocation
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel6Invoke10idLocation(
+    DocumentModel::Invoke *self,
+    const QString *value) {
+  self->idLocation = *value;
+}
+
+//  reads the data member QStringList DocumentModel::Invoke::namelist
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_13DocumentModel6Invoke8namelist(
+    DocumentModel::Invoke *self) {
+  return &self->namelist;
+}
+
+//  writes the data member QStringList DocumentModel::Invoke::namelist
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel6Invoke8namelist(
+    DocumentModel::Invoke *self,
+    const QList<QString> *value) {
+  self->namelist = *value;
+}
+
+//  reads the data member bool DocumentModel::Invoke::autoforward
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13DocumentModel6Invoke11autoforward(
+    DocumentModel::Invoke *self) {
+  return self->autoforward;
+}
+
+//  writes the data member bool DocumentModel::Invoke::autoforward
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel6Invoke11autoforward(
+    DocumentModel::Invoke *self,
+    bool value) {
+  self->autoforward = value;
+}
+
+//  reads the data member QList<Param *> DocumentModel::Invoke::params
+extern "C" Q_DECL_EXPORT
+QList<DocumentModel::Param *> *ritual_get_13DocumentModel6Invoke6params(
+    DocumentModel::Invoke *self) {
+  return &self->params;
+}
+
+//  writes the data member QList<Param *> DocumentModel::Invoke::params
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel6Invoke6params(
+    DocumentModel::Invoke *self,
+    const QList<DocumentModel::Param *> *value) {
+  self->params = *value;
+}
+
+//  reads the data member InstructionSequence DocumentModel::Invoke::finalize
+extern "C" Q_DECL_EXPORT
+QList<DocumentModel::Instruction *> *ritual_get_13DocumentModel6Invoke8finalize(
+    DocumentModel::Invoke *self) {
+  return &self->finalize;
+}
+
+//  writes the data member InstructionSequence
+//      DocumentModel::Invoke::finalize
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel6Invoke8finalize(
+    DocumentModel::Invoke *self,
+    const QList<DocumentModel::Instruction *> *value) {
+  self->finalize = *value;
+}
+
+//  QList<DocumentModel::Invoke *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<DocumentModel::Invoke *> *ritual_list_make_DocumentModel__Invoke_ptr() {
+  return new QList<DocumentModel::Invoke *>();
+}
+
+//  void QList<DocumentModel::Invoke *>::append(const DocumentModel::Invoke *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_DocumentModel__Invoke_ptr(
+    QList<DocumentModel::Invoke *> *self,
+    DocumentModel::Invoke *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<DocumentModel::Invoke *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_DocumentModel__Invoke_ptr(
+    const QList<DocumentModel::Invoke *> *self) {
+  return self->size();
+}
+
+//  const DocumentModel::Invoke * &QList<DocumentModel::Invoke
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+DocumentModel::Invoke *ritual_list_at_DocumentModel__Invoke_ptr(
+    const QList<DocumentModel::Invoke *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<DocumentModel::Invoke *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_DocumentModel__Invoke_ptr(
+    QList<DocumentModel::Invoke *> *self) {
+  delete self;
+}

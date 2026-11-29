@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from . import QNmeaSatelliteReader
 
@@ -38,7 +40,9 @@ class QNmeaSatelliteSimulationReader(QNmeaSatelliteReader):
   Every function of Qt's QNmeaSatelliteSimulationReader that has a ritual and
   that Python can call so far, 3 names in all: 'readAvailableData',
   'setUpdateInterval', 'updateInterval'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QNmeaSatelliteSimulationReader that Python can read are
+  attributes, 1 in all: 'm_updateInterval'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -79,12 +83,30 @@ class QNmeaSatelliteSimulationReader(QNmeaSatelliteReader):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNmeaSatelliteSimulationReader, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_updateInterval = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_updateInterval.GET
+  def _getM_updateInterval(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QNmeaSatelliteSimulationReader::m_updateInterval'.
+    """
+    #  reads the data member int
+    #      QNmeaSatelliteSimulationReader::m_updateInterval
+    return self.uglySide.call(
+        'ritual_get_30QNmeaSatelliteSimulationReader16m_updateInterval',
+    )
 
   def updateInterval(self) -> int:
     """
@@ -101,6 +123,22 @@ class QNmeaSatelliteSimulationReader(QNmeaSatelliteReader):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_updateInterval.SET
+  def _setM_updateInterval(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QNmeaSatelliteSimulationReader::m_updateInterval'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_updateInterval', value, int)
+    #  writes the data member int
+    #      QNmeaSatelliteSimulationReader::m_updateInterval
+    self.uglySide.call(
+        'ritual_set_30QNmeaSatelliteSimulationReader16m_updateInterval',
+        value,
+    )
 
   @overload(int)
   def setUpdateInterval(self, msec: int) -> None:

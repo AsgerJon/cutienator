@@ -37,6 +37,24 @@
     "ritual_list_add_DomInclude_ptr": ["nothing", "address", "address"],
     "ritual_list_size_DomInclude_ptr": ["long long", "address"],
     "ritual_list_at_DomInclude_ptr": ["address", "address", "long long"],
-    "ritual_list_drop_DomInclude_ptr": ["nothing", "address"]
+    "ritual_list_drop_DomInclude_ptr": ["nothing", "address"],
+    "ritual_get_10DomInclude6m_text": ["text", "address"],
+    "ritual_set_10DomInclude6m_text": ["nothing", "address", "text"],
+    "ritual_get_10DomInclude15m_attr_location": ["text", "address"],
+    "ritual_set_10DomInclude15m_attr_location": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_10DomInclude19m_has_attr_location": ["bool", "address"],
+    "ritual_set_10DomInclude19m_has_attr_location": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10DomInclude15m_attr_impldecl": ["text", "address"],
+    "ritual_set_10DomInclude15m_attr_impldecl": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_10DomInclude19m_has_attr_impldecl": ["bool", "address"],
+    "ritual_set_10DomInclude19m_has_attr_impldecl": [
+      "nothing", "address", "bool"
+    ]
   }
 }

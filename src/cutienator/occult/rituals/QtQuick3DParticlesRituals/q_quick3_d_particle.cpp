@@ -871,3 +871,315 @@ void ritual_own_ZN16QQuick3DParticle12setDepthBiasEf(
   static_cast<OwnQQuick3DParticle *>(self)->OwnQQuick3DParticle::setDepthBias(
       bias);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DParticles/6.12.0/QtQuick3DParticles/private/qquick3dparticledata_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QQuick3DParticleData>
+//      QQuick3DParticle::m_particleData
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DParticleData> *ritual_get_16QQuick3DParticle14m_particleData(
+    QQuick3DParticle *self) {
+  return &self->m_particleData;
+}
+
+//  writes the data member QList<QQuick3DParticleData>
+//      QQuick3DParticle::m_particleData
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DParticle14m_particleData(
+    QQuick3DParticle *self,
+    const QList<QQuick3DParticleData> *value) {
+  self->m_particleData = *value;
+}
+
+//  reads the data member QQuick3DParticleSpriteSequence *
+//      QQuick3DParticle::m_spriteSequence
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleSpriteSequence *ritual_get_16QQuick3DParticle16m_spriteSequence(
+    QQuick3DParticle *self) {
+  return self->m_spriteSequence;
+}
+
+//  writes the data member QQuick3DParticleSpriteSequence *
+//      QQuick3DParticle::m_spriteSequence
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DParticle16m_spriteSequence(
+    QQuick3DParticle *self,
+    QQuick3DParticleSpriteSequence *value) {
+  self->m_spriteSequence = value;
+}
+
+//  reads the data member int QQuick3DParticle::m_maxAmount
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQuick3DParticle11m_maxAmount(QQuick3DParticle *self) {
+  return self->m_maxAmount;
+}
+
+//  writes the data member int QQuick3DParticle::m_maxAmount
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DParticle11m_maxAmount(
+    QQuick3DParticle *self,
+    int value) {
+  self->m_maxAmount = value;
+}
+
+//  reads the data member int QQuick3DParticle::m_currentIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQuick3DParticle14m_currentIndex(QQuick3DParticle *self) {
+  return self->m_currentIndex;
+}
+
+//  writes the data member int QQuick3DParticle::m_currentIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DParticle14m_currentIndex(
+    QQuick3DParticle *self,
+    int value) {
+  self->m_currentIndex = value;
+}
+
+//  reads the data member int QQuick3DParticle::m_lastBurstIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQuick3DParticle16m_lastBurstIndex(QQuick3DParticle *self) {
+  return self->m_lastBurstIndex;
+}
+
+//  writes the data member int QQuick3DParticle::m_lastBurstIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DParticle16m_lastBurstIndex(
+    QQuick3DParticle *self,
+    int value) {
+  self->m_lastBurstIndex = value;
+}
+
+//  reads the data member AlignMode QQuick3DParticle::m_alignMode
+extern "C" Q_DECL_EXPORT
+QQuick3DParticle::AlignMode ritual_get_16QQuick3DParticle11m_alignMode(
+    QQuick3DParticle *self) {
+  return self->m_alignMode;
+}
+
+//  writes the data member AlignMode QQuick3DParticle::m_alignMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DParticle11m_alignMode(
+    QQuick3DParticle *self,
+    QQuick3DParticle::AlignMode value) {
+  self->m_alignMode = value;
+}
+
+//  reads the data member QVector3D QQuick3DParticle::m_alignTarget
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16QQuick3DParticle13m_alignTarget(
+    QQuick3DParticle *self) {
+  return &self->m_alignTarget;
+}
+
+//  writes the data member QVector3D QQuick3DParticle::m_alignTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DParticle13m_alignTarget(
+    QQuick3DParticle *self,
+    const QVector3D *value) {
+  self->m_alignTarget = *value;
+}
+
+//  reads the data member QQuick3DParticleSystem * QQuick3DParticle::m_system
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleSystem *ritual_get_16QQuick3DParticle8m_system(
+    QQuick3DParticle *self) {
+  return self->m_system;
+}
+
+//  writes the data member QQuick3DParticleSystem *
+//      QQuick3DParticle::m_system
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DParticle8m_system(
+    QQuick3DParticle *self,
+    QQuick3DParticleSystem *value) {
+  self->m_system = value;
+}
+
+//  reads the data member QColor QQuick3DParticle::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_16QQuick3DParticle7m_color(QQuick3DParticle *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QQuick3DParticle::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DParticle7m_color(
+    QQuick3DParticle *self,
+    const QColor *value) {
+  self->m_color = *value;
+}
+
+//  reads the data member QVector4D QQuick3DParticle::m_colorVariation
+extern "C" Q_DECL_EXPORT
+QVector4D *ritual_get_16QQuick3DParticle16m_colorVariation(
+    QQuick3DParticle *self) {
+  return &self->m_colorVariation;
+}
+
+//  writes the data member QVector4D QQuick3DParticle::m_colorVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DParticle16m_colorVariation(
+    QQuick3DParticle *self,
+    const QVector4D *value) {
+  self->m_colorVariation = *value;
+}
+
+//  reads the data member bool QQuick3DParticle::m_unifiedColorVariation
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuick3DParticle23m_unifiedColorVariation(
+    QQuick3DParticle *self) {
+  return self->m_unifiedColorVariation;
+}
+
+//  writes the data member bool QQuick3DParticle::m_unifiedColorVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DParticle23m_unifiedColorVariation(
+    QQuick3DParticle *self,
+    bool value) {
+  self->m_unifiedColorVariation = value;
+}
+
+//  reads the data member FadeType QQuick3DParticle::m_fadeInEffect
+extern "C" Q_DECL_EXPORT
+QQuick3DParticle::FadeType ritual_get_16QQuick3DParticle14m_fadeInEffect(
+    QQuick3DParticle *self) {
+  return self->m_fadeInEffect;
+}
+
+//  writes the data member FadeType QQuick3DParticle::m_fadeInEffect
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DParticle14m_fadeInEffect(
+    QQuick3DParticle *self,
+    QQuick3DParticle::FadeType value) {
+  self->m_fadeInEffect = value;
+}
+
+//  reads the data member FadeType QQuick3DParticle::m_fadeOutEffect
+extern "C" Q_DECL_EXPORT
+QQuick3DParticle::FadeType ritual_get_16QQuick3DParticle15m_fadeOutEffect(
+    QQuick3DParticle *self) {
+  return self->m_fadeOutEffect;
+}
+
+//  writes the data member FadeType QQuick3DParticle::m_fadeOutEffect
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DParticle15m_fadeOutEffect(
+    QQuick3DParticle *self,
+    QQuick3DParticle::FadeType value) {
+  self->m_fadeOutEffect = value;
+}
+
+//  reads the data member int QQuick3DParticle::m_fadeInDuration
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQuick3DParticle16m_fadeInDuration(QQuick3DParticle *self) {
+  return self->m_fadeInDuration;
+}
+
+//  writes the data member int QQuick3DParticle::m_fadeInDuration
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DParticle16m_fadeInDuration(
+    QQuick3DParticle *self,
+    int value) {
+  self->m_fadeInDuration = value;
+}
+
+//  reads the data member int QQuick3DParticle::m_fadeOutDuration
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQuick3DParticle17m_fadeOutDuration(
+    QQuick3DParticle *self) {
+  return self->m_fadeOutDuration;
+}
+
+//  writes the data member int QQuick3DParticle::m_fadeOutDuration
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DParticle17m_fadeOutDuration(
+    QQuick3DParticle *self,
+    int value) {
+  self->m_fadeOutDuration = value;
+}
+
+//  reads the data member float QQuick3DParticle::m_depthBias
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuick3DParticle11m_depthBias(QQuick3DParticle *self) {
+  return self->m_depthBias;
+}
+
+//  writes the data member float QQuick3DParticle::m_depthBias
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DParticle11m_depthBias(
+    QQuick3DParticle *self,
+    float value) {
+  self->m_depthBias = value;
+}
+
+//  reads the data member bool QQuick3DParticle::m_hasTransparency
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuick3DParticle17m_hasTransparency(
+    QQuick3DParticle *self) {
+  return self->m_hasTransparency;
+}
+
+//  writes the data member bool QQuick3DParticle::m_hasTransparency
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DParticle17m_hasTransparency(
+    QQuick3DParticle *self,
+    bool value) {
+  self->m_hasTransparency = value;
+}
+
+//  reads the data member SortMode QQuick3DParticle::m_sortMode
+extern "C" Q_DECL_EXPORT
+QQuick3DParticle::SortMode ritual_get_16QQuick3DParticle10m_sortMode(
+    QQuick3DParticle *self) {
+  return self->m_sortMode;
+}
+
+//  writes the data member SortMode QQuick3DParticle::m_sortMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DParticle10m_sortMode(
+    QQuick3DParticle *self,
+    QQuick3DParticle::SortMode value) {
+  self->m_sortMode = value;
+}
+
+//  QList<QQuick3DParticle *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DParticle *> *ritual_list_make_QQuick3DParticle_ptr() {
+  return new QList<QQuick3DParticle *>();
+}
+
+//  void QList<QQuick3DParticle *>::append(const QQuick3DParticle * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuick3DParticle_ptr(
+    QList<QQuick3DParticle *> *self,
+    QQuick3DParticle *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuick3DParticle *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuick3DParticle_ptr(
+    const QList<QQuick3DParticle *> *self) {
+  return self->size();
+}
+
+//  const QQuick3DParticle * &QList<QQuick3DParticle *>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QQuick3DParticle *ritual_list_at_QQuick3DParticle_ptr(
+    const QList<QQuick3DParticle *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuick3DParticle *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuick3DParticle_ptr(QList<QQuick3DParticle *> *self) {
+  delete self;
+}

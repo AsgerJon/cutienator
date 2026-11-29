@@ -262,3 +262,22 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST8ESModule18lastSourceLocationEv
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::ESModule::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member StatementList * QQmlJS::AST::ESModule::body
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::StatementList *ritual_get_6QQmlJS3AST8ESModule4body(
+    QQmlJS::AST::ESModule *self) {
+  return self->body;
+}
+
+//  writes the data member StatementList * QQmlJS::AST::ESModule::body
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST8ESModule4body(
+    QQmlJS::AST::ESModule *self,
+    QQmlJS::AST::StatementList *value) {
+  self->body = value;
+}

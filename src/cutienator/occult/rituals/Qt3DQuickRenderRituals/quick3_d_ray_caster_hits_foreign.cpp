@@ -34,3 +34,21 @@ void ritual_ZN27Quick3DRayCasterHitsForeignD1Ev(
     Quick3DRayCasterHitsForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Quick3DRayCasterHitsForeign::Quick3DRayCasterHitsForeign()
+extern "C" Q_DECL_EXPORT
+Quick3DRayCasterHitsForeign *ritual_ZN27Quick3DRayCasterHitsForeignC1Ev() {
+  return new Quick3DRayCasterHitsForeign();
+}
+
+//  Quick3DRayCasterHitsForeign::Quick3DRayCasterHitsForeign(const
+//      Quick3DRayCasterHitsForeign &other)
+extern "C" Q_DECL_EXPORT
+Quick3DRayCasterHitsForeign *ritual_ZN27Quick3DRayCasterHitsForeignC1ERKS_(
+    const Quick3DRayCasterHitsForeign *other) {
+  return new Quick3DRayCasterHitsForeign(*other);
+}

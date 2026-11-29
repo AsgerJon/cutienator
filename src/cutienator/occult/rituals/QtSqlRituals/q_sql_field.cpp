@@ -289,3 +289,19 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9QSqlField6detachEv(QSqlField *self) {
   self->detach();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QVariant QSqlField::val
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_9QSqlField3val(QSqlField *self) {
+  return &self->val;
+}
+
+//  writes the data member QVariant QSqlField::val
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QSqlField3val(QSqlField *self, const QVariant *value) {
+  self->val = *value;
+}

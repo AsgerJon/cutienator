@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -67,7 +69,12 @@ class QQuick3DAbstractLight(QQuick3DNode):
   'bakeModeChanged', 'softShadowQualityChanged', 'pcfFactorChanged',
   'use32BitShadowmapChanged', 'updateSpatialNode', 'markAllDirty',
   'mapToShadowResolution'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuick3DAbstractLight that Python can
+  read are attributes, 14 in all: 'm_color', 'm_ambientColor',
+  'm_brightness', 'm_scope', 'm_castsShadow', 'm_shadowBias',
+  'm_shadowFactor', 'm_shadowMapQuality', 'm_softShadowQuality',
+  'm_shadowMapFar', 'm_shadowFilter', 'm_pcfFactor', 'm_bakeMode',
+  'm_use32BitShadowmap'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,6 +87,9 @@ class QQuick3DAbstractLight(QQuick3DNode):
     Qt's own inner workings.
   - Qt's 'QQuick3DAbstractLight::~QQuick3DAbstractLight()': the destructor:
     Python never removes a C++ QQuick3DAbstractLight.
+  - Qt's 'reads the data member DirtyFlags
+    QQuick3DAbstractLight::m_dirtyFlags': gives the enum
+    'QQuick3DAbstractLight::DirtyFlag', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -208,12 +218,187 @@ class QQuick3DAbstractLight(QQuick3DNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DAbstractLight, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_color = Field()
+  m_ambientColor = Field()
+  m_brightness = Field()
+  m_scope = Field()
+  m_castsShadow = Field()
+  m_shadowBias = Field()
+  m_shadowFactor = Field()
+  m_shadowMapQuality = Field()
+  m_softShadowQuality = Field()
+  m_shadowMapFar = Field()
+  m_shadowFilter = Field()
+  m_pcfFactor = Field()
+  m_bakeMode = Field()
+  m_use32BitShadowmap = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_color.GET
+  def _getM_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuick3DAbstractLight::m_color' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuick3DAbstractLight. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QColor QQuick3DAbstractLight::m_color
+    address = self.uglySide.call(
+        'ritual_get_21QQuick3DAbstractLight7m_color',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_ambientColor.GET
+  def _getM_ambientColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuick3DAbstractLight::m_ambientColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DAbstractLight. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor QQuick3DAbstractLight::m_ambientColor
+    address = self.uglySide.call(
+        'ritual_get_21QQuick3DAbstractLight14m_ambientColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_brightness.GET
+  def _getM_brightness(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DAbstractLight::m_brightness'.
+    """
+    #  reads the data member float QQuick3DAbstractLight::m_brightness
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DAbstractLight12m_brightness',
+    )
+
+  @m_scope.GET
+  def _getM_scope(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QQuick3DNode * QQuick3DAbstractLight::m_scope'.
+    """
+    #  reads the data member QQuick3DNode * QQuick3DAbstractLight::m_scope
+    address = self.uglySide.call(
+        'ritual_get_21QQuick3DAbstractLight7m_scope',
+    )
+    return QQuick3DNode._cuteAt(address)
+
+  @m_castsShadow.GET
+  def _getM_castsShadow(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DAbstractLight::m_castsShadow'.
+    """
+    #  reads the data member bool QQuick3DAbstractLight::m_castsShadow
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DAbstractLight13m_castsShadow',
+    )
+
+  @m_shadowBias.GET
+  def _getM_shadowBias(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DAbstractLight::m_shadowBias'.
+    """
+    #  reads the data member float QQuick3DAbstractLight::m_shadowBias
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DAbstractLight12m_shadowBias',
+    )
+
+  @m_shadowFactor.GET
+  def _getM_shadowFactor(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DAbstractLight::m_shadowFactor'.
+    """
+    #  reads the data member float QQuick3DAbstractLight::m_shadowFactor
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DAbstractLight14m_shadowFactor',
+    )
+
+  @m_shadowMapQuality.GET
+  def _getM_shadowMapQuality(self) -> QSSGShadowMapQuality:
+    """
+    Reads Qt's data member 'QQuick3DAbstractLight::QSSGShadowMapQuality
+    QQuick3DAbstractLight::m_shadowMapQuality'.
+    """
+    #  reads the data member QSSGShadowMapQuality
+    #      QQuick3DAbstractLight::m_shadowMapQuality
+    return QQuick3DAbstractLight.QSSGShadowMapQuality(self.uglySide.call(
+        'ritual_get_21QQuick3DAbstractLight18m_shadowMapQuality',
+    ))
+
+  @m_softShadowQuality.GET
+  def _getM_softShadowQuality(self) -> QSSGSoftShadowQuality:
+    """
+    Reads Qt's data member 'QQuick3DAbstractLight::QSSGSoftShadowQuality
+    QQuick3DAbstractLight::m_softShadowQuality'.
+    """
+    #  reads the data member QSSGSoftShadowQuality
+    #      QQuick3DAbstractLight::m_softShadowQuality
+    return QQuick3DAbstractLight.QSSGSoftShadowQuality(self.uglySide.call(
+        'ritual_get_21QQuick3DAbstractLight19m_softShadowQuality',
+    ))
+
+  @m_shadowMapFar.GET
+  def _getM_shadowMapFar(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DAbstractLight::m_shadowMapFar'.
+    """
+    #  reads the data member float QQuick3DAbstractLight::m_shadowMapFar
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DAbstractLight14m_shadowMapFar',
+    )
+
+  @m_shadowFilter.GET
+  def _getM_shadowFilter(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DAbstractLight::m_shadowFilter'.
+    """
+    #  reads the data member float QQuick3DAbstractLight::m_shadowFilter
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DAbstractLight14m_shadowFilter',
+    )
+
+  @m_pcfFactor.GET
+  def _getM_pcfFactor(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DAbstractLight::m_pcfFactor'.
+    """
+    #  reads the data member float QQuick3DAbstractLight::m_pcfFactor
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DAbstractLight11m_pcfFactor',
+    )
+
+  @m_bakeMode.GET
+  def _getM_bakeMode(self) -> QSSGBakeMode:
+    """
+    Reads Qt's data member 'QQuick3DAbstractLight::QSSGBakeMode
+    QQuick3DAbstractLight::m_bakeMode'.
+    """
+    #  reads the data member QSSGBakeMode QQuick3DAbstractLight::m_bakeMode
+    return QQuick3DAbstractLight.QSSGBakeMode(self.uglySide.call(
+        'ritual_get_21QQuick3DAbstractLight10m_bakeMode',
+    ))
+
+  @m_use32BitShadowmap.GET
+  def _getM_use32BitShadowmap(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DAbstractLight::m_use32BitShadowmap'.
+    """
+    #  reads the data member bool QQuick3DAbstractLight::m_use32BitShadowmap
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DAbstractLight19m_use32BitShadowmap',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -452,6 +637,202 @@ class QQuick3DAbstractLight(QQuick3DNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_color.SET
+  def _setM_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuick3DAbstractLight::m_color'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_color', value, QColor)
+    #  writes the data member QColor QQuick3DAbstractLight::m_color
+    self.uglySide.call(
+        'ritual_set_21QQuick3DAbstractLight7m_color', self._valueOf(value),
+    )
+
+  @m_ambientColor.SET
+  def _setM_ambientColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuick3DAbstractLight::m_ambientColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_ambientColor', value, QColor)
+    #  writes the data member QColor QQuick3DAbstractLight::m_ambientColor
+    self.uglySide.call(
+        'ritual_set_21QQuick3DAbstractLight14m_ambientColor',
+        self._valueOf(value),
+    )
+
+  @m_brightness.SET
+  def _setM_brightness(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DAbstractLight::m_brightness'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_brightness', value, int, float)
+    #  writes the data member float QQuick3DAbstractLight::m_brightness
+    self.uglySide.call(
+        'ritual_set_21QQuick3DAbstractLight12m_brightness', value,
+    )
+
+  @m_scope.SET
+  def _setM_scope(self, value: QQuick3DNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DNode * QQuick3DAbstractLight::m_scope'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuick3DNode, NoneType)):
+      raise TypeException('m_scope', value, QQuick3DNode, NoneType)
+    #  writes the data member QQuick3DNode * QQuick3DAbstractLight::m_scope
+    self.uglySide.call(
+        'ritual_set_21QQuick3DAbstractLight7m_scope', self._addressOf(value),
+    )
+
+  @m_castsShadow.SET
+  def _setM_castsShadow(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DAbstractLight::m_castsShadow'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_castsShadow', value, bool)
+    #  writes the data member bool QQuick3DAbstractLight::m_castsShadow
+    self.uglySide.call(
+        'ritual_set_21QQuick3DAbstractLight13m_castsShadow', value,
+    )
+
+  @m_shadowBias.SET
+  def _setM_shadowBias(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DAbstractLight::m_shadowBias'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_shadowBias', value, int, float)
+    #  writes the data member float QQuick3DAbstractLight::m_shadowBias
+    self.uglySide.call(
+        'ritual_set_21QQuick3DAbstractLight12m_shadowBias', value,
+    )
+
+  @m_shadowFactor.SET
+  def _setM_shadowFactor(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DAbstractLight::m_shadowFactor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_shadowFactor', value, int, float)
+    #  writes the data member float QQuick3DAbstractLight::m_shadowFactor
+    self.uglySide.call(
+        'ritual_set_21QQuick3DAbstractLight14m_shadowFactor', value,
+    )
+
+  @m_shadowMapQuality.SET
+  def _setM_shadowMapQuality(self, value: QSSGShadowMapQuality) -> None:
+    """
+    Writes Qt's data member 'QQuick3DAbstractLight::QSSGShadowMapQuality
+    QQuick3DAbstractLight::m_shadowMapQuality'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DAbstractLight.QSSGShadowMapQuality):
+      raise TypeException(
+          'm_shadowMapQuality', value, QQuick3DAbstractLight.QSSGShadowMapQuality)
+    #  writes the data member QSSGShadowMapQuality
+    #      QQuick3DAbstractLight::m_shadowMapQuality
+    self.uglySide.call(
+        'ritual_set_21QQuick3DAbstractLight18m_shadowMapQuality',
+        value.value,
+    )
+
+  @m_softShadowQuality.SET
+  def _setM_softShadowQuality(self, value: QSSGSoftShadowQuality) -> None:
+    """
+    Writes Qt's data member 'QQuick3DAbstractLight::QSSGSoftShadowQuality
+    QQuick3DAbstractLight::m_softShadowQuality'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DAbstractLight.QSSGSoftShadowQuality):
+      raise TypeException(
+          'm_softShadowQuality', value, QQuick3DAbstractLight.QSSGSoftShadowQuality)
+    #  writes the data member QSSGSoftShadowQuality
+    #      QQuick3DAbstractLight::m_softShadowQuality
+    self.uglySide.call(
+        'ritual_set_21QQuick3DAbstractLight19m_softShadowQuality',
+        value.value,
+    )
+
+  @m_shadowMapFar.SET
+  def _setM_shadowMapFar(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DAbstractLight::m_shadowMapFar'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_shadowMapFar', value, int, float)
+    #  writes the data member float QQuick3DAbstractLight::m_shadowMapFar
+    self.uglySide.call(
+        'ritual_set_21QQuick3DAbstractLight14m_shadowMapFar', value,
+    )
+
+  @m_shadowFilter.SET
+  def _setM_shadowFilter(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DAbstractLight::m_shadowFilter'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_shadowFilter', value, int, float)
+    #  writes the data member float QQuick3DAbstractLight::m_shadowFilter
+    self.uglySide.call(
+        'ritual_set_21QQuick3DAbstractLight14m_shadowFilter', value,
+    )
+
+  @m_pcfFactor.SET
+  def _setM_pcfFactor(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DAbstractLight::m_pcfFactor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_pcfFactor', value, int, float)
+    #  writes the data member float QQuick3DAbstractLight::m_pcfFactor
+    self.uglySide.call(
+        'ritual_set_21QQuick3DAbstractLight11m_pcfFactor', value,
+    )
+
+  @m_bakeMode.SET
+  def _setM_bakeMode(self, value: QSSGBakeMode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DAbstractLight::QSSGBakeMode
+    QQuick3DAbstractLight::m_bakeMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DAbstractLight.QSSGBakeMode):
+      raise TypeException(
+          'm_bakeMode', value, QQuick3DAbstractLight.QSSGBakeMode)
+    #  writes the data member QSSGBakeMode QQuick3DAbstractLight::m_bakeMode
+    self.uglySide.call(
+        'ritual_set_21QQuick3DAbstractLight10m_bakeMode', value.value,
+    )
+
+  @m_use32BitShadowmap.SET
+  def _setM_use32BitShadowmap(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DAbstractLight::m_use32BitShadowmap'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_use32BitShadowmap', value, bool)
+    #  writes the data member bool QQuick3DAbstractLight::m_use32BitShadowmap
+    self.uglySide.call(
+        'ritual_set_21QQuick3DAbstractLight19m_use32BitShadowmap', value,
+    )
 
   @overload(QColor)
   def setColor(self, color: QColor) -> None:

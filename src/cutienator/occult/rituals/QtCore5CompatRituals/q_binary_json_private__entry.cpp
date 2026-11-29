@@ -126,3 +126,35 @@ void ritual_ZN18QBinaryJsonPrivate5EntryD1Ev(
     QBinaryJsonPrivate::Entry *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QBinaryJsonPrivate::Entry::Entry()
+extern "C" Q_DECL_EXPORT
+QBinaryJsonPrivate::Entry *ritual_ZN18QBinaryJsonPrivate5EntryC1Ev() {
+  return new QBinaryJsonPrivate::Entry();
+}
+
+//  QBinaryJsonPrivate::Entry::Entry(const QBinaryJsonPrivate::Entry &other)
+extern "C" Q_DECL_EXPORT
+QBinaryJsonPrivate::Entry *ritual_ZN18QBinaryJsonPrivate5EntryC1ERKS0_(
+    const QBinaryJsonPrivate::Entry *other) {
+  return new QBinaryJsonPrivate::Entry(*other);
+}
+
+//  reads the data member Value QBinaryJsonPrivate::Entry::value
+extern "C" Q_DECL_EXPORT
+QBinaryJsonPrivate::Value *ritual_get_18QBinaryJsonPrivate5Entry5value(
+    QBinaryJsonPrivate::Entry *self) {
+  return &self->value;
+}
+
+//  writes the data member Value QBinaryJsonPrivate::Entry::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QBinaryJsonPrivate5Entry5value(
+    QBinaryJsonPrivate::Entry *self,
+    const QBinaryJsonPrivate::Value *value) {
+  self->value = *value;
+}

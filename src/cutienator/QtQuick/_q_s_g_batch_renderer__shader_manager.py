@@ -15,12 +15,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..QtCore import QObject
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class ShaderManager(QObject):
@@ -37,7 +44,10 @@ class ShaderManager(QObject):
   Every function of Qt's QSGBatchRenderer::ShaderManager that has a ritual
   and that Python can call so far, 3 names in all: 'metaObject',
   'clearCachedRendererData', 'invalidated'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QSGBatchRenderer::ShaderManager that Python can read are
+  attributes, 2 in all: 'srbLayoutDescSerializeWorkspace', 'context'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,12 +108,50 @@ class ShaderManager(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGBatchRenderer::ShaderManager, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  srbLayoutDescSerializeWorkspace = Field()
+  context = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @srbLayoutDescSerializeWorkspace.GET
+  def _getSrbLayoutDescSerializeWorkspace(self) -> QList['quint32']:
+    """
+    Reads Qt's data member 'QList<quint32>
+    QSGBatchRenderer::ShaderManager::srbLayoutDescSerializeWorkspace' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGBatchRenderer::ShaderManager. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QList<quint32>
+    #      QSGBatchRenderer::ShaderManager::srbLayoutDescSerializeWorkspace
+    address = self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer13ShaderManager31srbLayoutDescSeriali'
+        'zeWorkspace',
+    )
+    return QList['quint32']._cuteInside(address, self)
+
+  @context.GET
+  def _getContext(self) -> Optional[QSGDefaultRenderContext]:
+    """
+    Reads Qt's data member 'QSGDefaultRenderContext *
+    QSGBatchRenderer::ShaderManager::context'.
+    """
+    #  reads the data member QSGDefaultRenderContext *
+    #      QSGBatchRenderer::ShaderManager::context
+    address = self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer13ShaderManager7context',
+    )
+    from . import QSGDefaultRenderContext
+    return QSGDefaultRenderContext._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -130,6 +178,47 @@ class ShaderManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @srbLayoutDescSerializeWorkspace.SET
+  def _setSrbLayoutDescSerializeWorkspace(
+      self,
+      value: QList['quint32'],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<quint32>
+    QSGBatchRenderer::ShaderManager::srbLayoutDescSerializeWorkspace'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['quint32'](value)
+    if not isinstance(value, QList['quint32']):
+      raise TypeException(
+          'srbLayoutDescSerializeWorkspace', value, QList['quint32'])
+    #  writes the data member QList<quint32>
+    #      QSGBatchRenderer::ShaderManager::srbLayoutDescSerializeWorkspace
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer13ShaderManager31srbLayoutDescSeriali'
+        'zeWorkspace',
+        self._valueOf(value),
+    )
+
+  @context.SET
+  def _setContext(self, value: QSGDefaultRenderContext) -> None:
+    """
+    Writes Qt's data member 'QSGDefaultRenderContext *
+    QSGBatchRenderer::ShaderManager::context'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSGDefaultRenderContext
+    if not isinstance(value, (QSGDefaultRenderContext, NoneType)):
+      raise TypeException(
+          'context', value, QSGDefaultRenderContext, NoneType)
+    #  writes the data member QSGDefaultRenderContext *
+    #      QSGBatchRenderer::ShaderManager::context
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer13ShaderManager7context',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

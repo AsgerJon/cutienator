@@ -15,7 +15,14 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Tuple
@@ -35,8 +42,9 @@ class Selector(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QCss::Selector that has a ritual and that Python can
   call so far, 3 names in all: 'specificity', 'pseudoClass', 'pseudoElement'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QCss::Selector that Python can read are attributes, 1 in all:
+  'basicSelectors'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,12 +88,31 @@ class Selector(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCss::Selector, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  basicSelectors = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @basicSelectors.GET
+  def _getBasicSelectors(self) -> QList[QCss.BasicSelector]:
+    """
+    Reads Qt's data member 'QList<QCss::BasicSelector>
+    QCss::Selector::basicSelectors' in place: what it gives stands for the
+    member itself, and a change made through it changes this QCss::Selector.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<BasicSelector>
+    #      QCss::Selector::basicSelectors
+    address = self.uglySide.call('ritual_get_4QCss8Selector14basicSelectors')
+    return QList[QCss.BasicSelector]._cuteInside(address, self)
 
   def specificity(self) -> int:
     """
@@ -135,6 +162,23 @@ class Selector(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @basicSelectors.SET
+  def _setBasicSelectors(self, value: QList[QCss.BasicSelector]) -> None:
+    """
+    Writes Qt's data member 'QList<QCss::BasicSelector>
+    QCss::Selector::basicSelectors'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QCss.BasicSelector](value)
+    if not isinstance(value, QList[QCss.BasicSelector]):
+      raise TypeException('basicSelectors', value, QList[QCss.BasicSelector])
+    #  writes the data member QList<BasicSelector>
+    #      QCss::Selector::basicSelectors
+    self.uglySide.call(
+        'ritual_set_4QCss8Selector14basicSelectors', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,9 +187,54 @@ class Selector(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Selector:
+    """
+    Gives a new QCss::Selector made by Qt's copy constructor: a C++
+    QCss::Selector of its own, which Python owns, holding what this one
+    holds.
+    """
+    return Selector(self)
+
+  def __deepcopy__(self, memo: dict) -> Selector:
+    """As '__copy__': C++ copies a QCss::Selector whole."""
+    return Selector(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QCss::Selector::Selector()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcss-selector.html#Selector
+    """
+    #  QCss::Selector::Selector()
+    self._noteCreation(Selector, lambda: Rituals.call(
+        'ritual_ZN4QCss8SelectorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Selector) -> None:
+    """
+    Notes what was given, for Qt's 'QCss::Selector::Selector(const
+    QCss::Selector &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcss-selector.html#Selector
+
+    Parameters
+    ----------
+
+    other : Selector
+      Passed on as a value: Qt reads the C++ QCss::Selector, which stays
+      Python's own.
+    """
+    #  QCss::Selector::Selector(const QCss::Selector &other)
+    self._noteCreation(Selector, lambda: Rituals.call(
+        'ritual_ZN4QCss8SelectorC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -166,3 +255,16 @@ class Selector(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QCss::Selector>': the list of QCss::Selector, which
+#  'QList[Selector]' gives. It is made here, so that there is one as soon as
+#  there can be a QCss::Selector.
+QList.createKind(
+    Selector, 'value',
+    make='ritual_list_make_QCss__Selector',
+    add='ritual_list_add_QCss__Selector',
+    size='ritual_list_size_QCss__Selector',
+    at='ritual_list_at_QCss__Selector',
+    drop='ritual_list_drop_QCss__Selector',
+)

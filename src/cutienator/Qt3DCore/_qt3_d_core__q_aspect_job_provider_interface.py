@@ -45,6 +45,13 @@ class QAspectJobProviderInterface(CuteMixin, metaclass=MetaCute):
     Qt3DCore::QAspectJobProviderInterface::jobsToExecute(qint64 time)': gives
     a type Python has no way to take yet.
 
+  What has no ritual
+  ------------------
+
+  1 of the 5 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -57,7 +64,7 @@ class QAspectJobProviderInterface(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ Qt3DCore::QAspectJobProviderInterface.
   - Each name of Qt's Qt3DCore::QAspectJobProviderInterface that has no cute
-    function yet, 'jobsToExecute', holds a function that raises
+    function yet, '__init__', 'jobsToExecute', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -134,6 +141,21 @@ class QAspectJobProviderInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's
+    'Qt3DCore::QAspectJobProviderInterface::QAspectJobProviderInterface()':
+    the class is abstract, so C++ cannot make one, and the C++ class of ours
+    does not fill in every function it leaves open.
+    """
+    raise NotImplementedError(
+        "'Qt3DCore.QAspectJobProviderInterface.__init__' has no cute "
+        "function yet. Qt's "
+        "'Qt3DCore::QAspectJobProviderInterface::QAspectJobProviderInterface"
+        "()': the class is abstract, so C++ cannot make one, and the C++ "
+        "class of ours does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

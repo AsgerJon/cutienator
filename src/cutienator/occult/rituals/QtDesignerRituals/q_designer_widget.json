@@ -30,6 +30,10 @@
     ],
     "ritual_own_ZN15QDesignerWidget10paintEventEP11QPaintEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_15QDesignerWidget12m_formWindow": ["address", "address"],
+    "ritual_set_15QDesignerWidget12m_formWindow": [
+      "nothing", "address", "address"
     ]
   }
 }

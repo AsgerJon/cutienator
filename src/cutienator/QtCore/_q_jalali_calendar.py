@@ -40,8 +40,8 @@ class QJalaliCalendar(QCalendarBackend):
   Every function of Qt's QJalaliCalendar that has a ritual and that Python
   can call so far, 10 names in all: 'name', 'nameList', 'daysInMonth',
   'isLeapYear', 'isLunar', 'isLuniSolar', 'isSolar', 'dateToJulianDay',
-  'julianDayToDate', 'localeMonthIndexData'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  'julianDayToDate', 'localeMonthIndexData'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -312,6 +312,20 @@ class QJalaliCalendar(QCalendarBackend):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QJalaliCalendar::QJalaliCalendar()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qjalalicalendar.html#QJalaliCalendar
+    """
+    #  QJalaliCalendar::QJalaliCalendar()
+    self._noteCreation(QJalaliCalendar, lambda: Rituals.call(
+        'ritual_ZN15QJalaliCalendarC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

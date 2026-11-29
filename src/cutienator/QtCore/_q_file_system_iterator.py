@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -29,7 +32,16 @@ class QFileSystemIterator(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QFileSystemIterator yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QFileSystemIterator that Python can read are attributes, 2
+  in all: 'dirPath', 'lastError'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'reads the data member struct dirent *
+    QFileSystemIterator::dirEntry': gives 'struct dirent', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
@@ -70,6 +82,13 @@ class QFileSystemIterator(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFileSystemIterator, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  dirPath = Field()
+  lastError = Field()
 
   #  Virtual Variables
 
@@ -77,9 +96,47 @@ class QFileSystemIterator(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @dirPath.GET
+  def _getDirPath(self) -> str:
+    """
+    Reads Qt's data member 'QString QFileSystemIterator::dirPath'.
+    """
+    #  reads the data member QString QFileSystemIterator::dirPath
+    return self.uglySide.call('ritual_get_19QFileSystemIterator7dirPath')
+
+  @lastError.GET
+  def _getLastError(self) -> int:
+    """
+    Reads Qt's data member 'int QFileSystemIterator::lastError'.
+    """
+    #  reads the data member int QFileSystemIterator::lastError
+    return self.uglySide.call('ritual_get_19QFileSystemIterator9lastError')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @dirPath.SET
+  def _setDirPath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QFileSystemIterator::dirPath'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('dirPath', value, str)
+    #  writes the data member QString QFileSystemIterator::dirPath
+    self.uglySide.call('ritual_set_19QFileSystemIterator7dirPath', value)
+
+  @lastError.SET
+  def _setLastError(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QFileSystemIterator::lastError'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastError', value, int)
+    #  writes the data member int QFileSystemIterator::lastError
+    self.uglySide.call('ritual_set_19QFileSystemIterator9lastError', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

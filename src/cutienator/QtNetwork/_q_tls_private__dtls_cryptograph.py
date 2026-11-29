@@ -22,7 +22,7 @@ from ..QtCore import QList
 from . import QSsl, QDtls, QSslSocket, QTlsPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QByteArray
   from . import QHostAddress, QSslCipher, QSslError, QUdpSocket
@@ -63,6 +63,13 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
   'decryptDatagram'. None can be made from Python: one comes out of a
   function of another class that gives one back.
 
+  What has no ritual
+  ------------------
+
+  1 of the 23 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -74,6 +81,9 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QTlsPrivate::DtlsCryptograph.
+  - Each name of Qt's QTlsPrivate::DtlsCryptograph that has no cute function
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -539,6 +549,19 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QTlsPrivate::DtlsCryptograph::DtlsCryptograph()': the class is
+    abstract, so C++ cannot make one, and the C++ class of ours does not fill
+    in every function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QTlsPrivate.DtlsCryptograph.__init__' has no cute function yet. "
+        "Qt's 'QTlsPrivate::DtlsCryptograph::DtlsCryptograph()': the class "
+        "is abstract, so C++ cannot make one, and the C++ class of ours "
+        "does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
